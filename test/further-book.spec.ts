@@ -1,0 +1,132 @@
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { test, expect } from './support/fixtures';
+import { ALL_PAGES } from './support/pages';
+import { FURTHER_PAGES, FURTHER_TOPICS, FURTHER_TOPIC_DATA } from './support/further-pages';
+
+// The Further Pure book is a hidden preview (docs/further-pure-engine-design.md, build step E1): noindex, out of the
+// sitemap, the main menu and the Books page, nothing sent anywhere. Whether to index it is still the owner's decision.
+const PUBLIC = join(__dirname, '..', 'public');
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+async function violations(page: import('@playwright/test').Page) {
+  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
+}
+
+test.describe('the Further Pure book is a hidden preview: linked from nowhere, never indexed', () => {
+  test('no other page links to it, and the sitemap and robots.txt never mention it', async ({ page }) => {
+    const toBook = 'a[href*="further-pure"], a[href*="further"][href*="courses"]';
+    for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/404.html' }]) {
+      await page.goto(sitePage.path);
+      await expect(page.locator(toBook), `${sitePage.path} links to the Further Pure book`).toHaveCount(0);
+    }
+    for (const file of ['sitemap.xml', 'robots.txt']) {
+      expect(readFileSync(join(PUBLIC, file), 'utf8'), file).not.toMatch(/further/i);
+    }
+  });
+
+  for (const bookPage of FURTHER_PAGES) {
+    test(`${bookPage.path} is noindex, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
+      await page.goto(bookPage.path);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page).toHaveTitle(new RegExp(bookPage.titleContains));
+      await expect(page.locator('h1')).toHaveText(bookPage.heading);
+      await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveCount(0);
+      await expect(page.locator('main.book')).toHaveAttribute('data-book-id', 'further');
+      await expect(page.locator('main.book')).toHaveAttribute('data-audio', 'off');
+    });
+  }
+});
+
+test.describe('the Further Pure book sends nothing anywhere', () => {
+  test('no page asks another website for anything, and none has a voice control', async ({ page }) => {
+    for (const bookPage of FURTHER_PAGES) {
+      const outside: string[] = [];
+      page.on('request', (req) => { if (!req.url().startsWith('http://localhost') && !req.url().startsWith('data:')) outside.push(req.url()); });
+      await page.goto(bookPage.path);
+      await expect(page.locator('.listen, button[aria-label*="Listen" i]'), bookPage.path).toHaveCount(0);
+      await page.getByText('Reading options').first().click();
+      await expect(page.locator('.read-tools')).not.toContainText(/listen|voice|speed/i);
+      expect(outside, `${bookPage.path} asked another website for something`).toEqual([]);
+      page.removeAllListeners('request');
+    }
+  });
+
+  test('progress would be kept under its own key (wm-further-v1), never the GCSE or A-level ones', async ({ page }) => {
+    await page.goto('/courses/further-pure/');
+    const keys = await page.evaluate(() => Object.keys(window.localStorage));
+    expect(keys.filter((k) => /^wm-(gcse|a-level|ks2|ks3)/.test(k))).toEqual([]);
+    const source = readFileSync(join(PUBLIC, 'js', 'book.mjs'), 'utf8');
+    expect(source).toContain('`wm-${BOOK_ID}-v1`');
+  });
+
+  test('no page has the feedback form or rating, and the Worker\'s page list does not know the book', async ({ page }) => {
+    for (const bookPage of FURTHER_PAGES) {
+      await page.goto(bookPage.path);
+      await expect(page.locator('[data-page-feedback]'), bookPage.path).toHaveCount(0);
+    }
+    const pageList = readFileSync(join(__dirname, '..', 'worker', 'generated', 'page-list.json'), 'utf8');
+    expect(pageList).not.toContain('/courses/further-pure/');
+  });
+
+  test('there are no recorded audio clips for the book, and no page points at any', async () => {
+    expect(readdirSync(join(PUBLIC, 'audio')).filter((f) => /further/i.test(f))).toEqual([]);
+    for (const file of readdirSync(join(PUBLIC, 'courses', 'further-pure')).filter((f) => f.endsWith('.html'))) {
+      expect(readFileSync(join(PUBLIC, 'courses', 'further-pure', file), 'utf8'), file).not.toMatch(/data-say|\.ogg|audio\/book/);
+    }
+  });
+});
+
+test.describe('the Further Pure hub', () => {
+  test('lists every topic in three parts, with a pyramid node for each, and says honestly that none is ready yet', async ({ page }) => {
+    await page.goto('/courses/further-pure/');
+    await expect(page.locator('.year-list').nth(0).locator('li')).toHaveCount(FURTHER_TOPIC_DATA.filter((t) => t.part === 1).length);
+    await expect(page.locator('.year-list').nth(1).locator('li')).toHaveCount(FURTHER_TOPIC_DATA.filter((t) => t.part === 2).length);
+    await expect(page.locator('.year-list').nth(2).locator('li')).toHaveCount(FURTHER_TOPIC_DATA.filter((t) => t.part === 3).length);
+    await expect(page.locator('.pyr-node')).toHaveCount(FURTHER_TOPIC_DATA.length);
+    // A topic is a link only when its page exists, and every other one says so.
+    await expect(page.locator('.year-list li a')).toHaveCount(FURTHER_TOPICS.length);
+    await expect(page.locator('.year-list li .soon')).toHaveCount(FURTHER_TOPIC_DATA.length - FURTHER_TOPICS.length);
+    if (FURTHER_TOPICS.length === 0) await expect(page.locator('.hero')).toContainText('no topic has been written yet');
+  });
+
+  test('the pyramid names the A-level topics a topic builds on, and the legend names every strand', async ({ page }) => {
+    await page.goto('/courses/further-pure/');
+    await expect(page.locator('.pyr-node:has(.node-title:text-is("Complex numbers"))')).toContainText('builds on A-level Quadratics');
+    await expect(page.locator('ul.legend li')).toHaveCount(10);
+  });
+
+  test('the part links jump to their sections', async ({ page }) => {
+    await page.goto('/courses/further-pure/');
+    for (const [name, id] of [['See the Part 1 topics', 'part-1'], ['Part 2', 'part-2'], ['Part 3', 'part-3'], ['Open the pyramid', 'pyramid']]) {
+      await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
+      await expect(page.locator(`section#${id}`)).toHaveCount(1);
+    }
+  });
+
+  test('the search index covers the hub and has no entry for a topic that is not live', async () => {
+    const index: { u: string }[] = JSON.parse(readFileSync(join(PUBLIC, 'courses', 'further-pure', 'search-index.json'), 'utf8'));
+    expect(index.some((entry) => entry.u === 'index.html')).toBe(true);
+    for (const topic of FURTHER_TOPIC_DATA) {
+      const isLive = existsSync(join(__dirname, '..', 'src', 'pages', 'courses', 'further-pure', `${topic.id}.html`));
+      expect(index.some((entry) => entry.u.startsWith(`${topic.id}.html`)), topic.id).toBe(isLive);
+    }
+  });
+});
+
+test.describe('the Further Pure pages are accessible and fit a phone', () => {
+  for (const bookPage of FURTHER_PAGES) {
+    test(`${bookPage.path} has no axe violations, light and dark, at 320px wide, and does not scroll sideways`, async ({ page }) => {
+      test.setTimeout(60_000);
+      await page.setViewportSize({ width: 320, height: 640 });
+      for (const scheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme: scheme });
+        await page.goto(bookPage.path);
+        expect(await violations(page), `${bookPage.path} ${scheme}`).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+      }
+    });
+  }
+});

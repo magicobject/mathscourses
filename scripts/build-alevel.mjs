@@ -17,7 +17,7 @@ import { TERM_FIGURES } from '../src/book/alevel/term-figures.mjs';
 import { ALEVEL_PAGES, alevelTopicTitle, alevelTopicDescription, alevelKeyTitle } from '../src/book/alevel/pages.mjs';
 import { figuresFor } from '../src/book/term-figures.mjs';
 import {
-  buildGraph, expandInline, addQuestionIds, countQuestions,
+  buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes, checkLearnEarlyFlags, renderLearnEarly,
   renderPrereqs, renderUnlocks, renderPyramid, renderGlossaryPage, renderWords,
   buildAutoPatterns, autoLinkQuestionTerms, NEVER_AUTO,
   renderAnswerKey, plainText, addHeadingIds,
@@ -54,6 +54,7 @@ const shell = loadShell(root);
 
 const topics = TOPICS.map((t) => ({ ...t, strandName: STRANDS[t.strand].short }));
 const graph = buildGraph(topics, { hasPage: (id) => existsSync(join(root, `${SRC}/${id}.html`)) });
+checkLearnEarlyFlags(graph);
 
 const glossaryById = new Map(GLOSSARY.map((g) => [g.id, g]));
 if (glossaryById.size !== GLOSSARY.length) throw new Error('a-level glossary: duplicate term id');
@@ -98,6 +99,7 @@ const levelChip = (g) => (g.level === 'Y2' ? '<span class="chip chip-year2">Year
 
 function renderBookContent(page, raw) {
   const topic = page.bookTopic ? graph.get(page.bookTopic) : null;
+  checkClosedAttributes(raw, page.slug);
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
   else if (page.questionIdPrefix) html = addQuestionIds(html, page.questionIdPrefix);
@@ -110,7 +112,7 @@ function renderBookContent(page, raw) {
     });
   }
   html = html
-    .replaceAll('{prereqs}', () => (topic ? renderPrereqs(topic.id, graph) : ''))
+    .replaceAll('{prereqs}', () => (topic ? renderPrereqs(topic.id, graph) + (topic.learnEarly ? renderLearnEarly() : '') : ''))
     .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))
     .replaceAll('{pyramid}', () => renderPyramid(graph))
     .replaceAll('{words}', () => (topic ? renderWords(topic.id, graph, glossaryById) : ''))

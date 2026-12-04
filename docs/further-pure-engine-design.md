@@ -55,8 +55,16 @@ Book id, URL, progress key and position-based question ids; the answer-key text 
 ## Topic authoring notes
 - **Mod-arg topics must include questions over a non-default range** (a decision): at least a few whose text states 0 <= theta < 2pi, or degrees, and at least one general-solution question (answer theta + 2k*pi). Each needs a "right angle, wrong range" wrong-answer message, and the range stated in the question text itself, never only in a heading.
 
+## Build status
+
+- **E1 built (4 Dec 2026).** `src/book/further/` (topics, pages, empty glossary), `scripts/build-further.mjs` and `scripts/further-lib.mjs`, the hub at `/courses/further-pure/` (noindex, linked from nowhere, out of the sitemap), `al:` prerequisites in `buildGraph`, `renderPrereqs` and `renderPyramid`, a `further` course in `scripts/test-scope.mjs`, derived test lists (`test/support/further-pages.ts`), and the closed `data-mode` and `data-type` check (`checkClosedAttributes` in `scripts/book-lib.mjs`, run by every book's build). The closed sets hold only what the readers support today (`value`, `exact`; `mc`, `show`): E2 adds `complex` and E3 adds `matrix`, each with its reader.
+- Strands: ten, reusing the ten verified A-level colour pairs (`public/css/book-further.css`): proof, complex numbers, matrices, algebra and graphs, calculus (with numerical methods), vectors, polar, hyperbolic, differential equations, pure options.
+- `src/book/further/glossary.mjs` is one shared array, so two topic PRs that add words can conflict (a known cost, kept for now). The build refuses a non-empty glossary until a Further glossary page exists. A topic's `topics/<id>.mjs` may export only `TOPIC_EXTRAS = { words?, aka? }`.
+- No Further page has the feedback form or rating, and none is in the Worker's page list (`feedbackCourseFor` only knows the four older courses): nothing is sent anywhere.
+- Not in E1 (later steps): the glossary page and `{term:al:<id>}`, the how-to-use page, figures, `parseAnswerMode`, complex and matrix modes.
+
 ## Open questions
-1. **Indexing:** indexed like GCSE, or `noindex` like the A-level preview? Recommended: match A-level until decided.
+1. **Indexing:** indexed like GCSE, or `noindex` like the A-level preview? Recommended: match A-level until decided. Note: a live `al:` prerequisite links into `/courses/a-level/`, which is still a hidden preview, so if Further went public before the A-level book, those links would expose it.
 2. **URL:** settled by the owner (4 Dec 2026): `/courses/further-pure/`. Fixed once released.
 3. **Principal argument:** settled by the owner; see "Angle range" under Answer equivalence.
 4. **Inverse matrices:** settled by the owner (4 Dec 2026): the answer is typed into a grid of small inputs laid out as the matrix, one box per entry (fractions allowed in each box).

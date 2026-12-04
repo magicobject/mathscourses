@@ -22,7 +22,7 @@ import { outlineTopicPage, planLessons, renderLessonIndex, renderLessonPage, les
 import { namesOnly } from './know-more-lib.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
-  buildGraph, expandInline, addQuestionIds, countQuestions,
+  buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes,
   renderPrereqs, renderUnlocks, renderKnowMore, checkExtensionCoverage, renderPyramid, renderGlossaryPage, renderWords, renderPracticeTopics,
   buildAutoPatterns, autoLinkQuestionTerms,
   renderAnswerKey,
@@ -73,6 +73,7 @@ const questionCounts = new Map(
 
 function renderBookContent(page, raw) {
   const topic = page.bookTopic ? graph.get(page.bookTopic) : null;
+  checkClosedAttributes(raw, page.slug);
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
   html = html
@@ -274,6 +275,7 @@ console.log(`built public/courses/gcse/search-index.json (${searchIndex.length} 
 
 // The A-level book is built from its own script (it shares the helpers above).
 await import('./build-alevel.mjs');
+await import('./build-further.mjs');
 await import('./build-ks2.mjs');
 await import('./build-ks3.mjs');
 
