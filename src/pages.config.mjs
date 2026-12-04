@@ -22,6 +22,12 @@ export const PAGES = [
     active: 'teachers.html',
   },
   {
+    slug: 'privacy',
+    title: 'Privacy: What We Keep | Maths Courses',
+    description: 'What this site collects, who else handles it, and how long it is kept. The site is designed not to collect personal data.',
+    active: null,
+  },
+  {
     slug: 'courses/index',
     title: 'Courses | Maths Courses',
     description: 'Free online maths courses for KS2, KS3 and GCSE, with help whenever you are stuck.',

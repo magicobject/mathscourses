@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadWorker, loadFakes } from './support/worker-loader.mjs';
+import { checkBuiltPrivacyPage, findPrivacyPlaceholders, readSendingApproved } from '../scripts/privacy-placeholders.mjs';
+import { fileURLToPath } from 'node:url';
 
 const { FEEDBACK_SENDING_APPROVED, applyGoLiveGate } = await loadWorker('go-live-gate');
 const { handleFeedbackRequest } = await loadWorker('handler');
@@ -41,4 +43,19 @@ test('with the gate closed, a well-formed note is answered "paused" and nothing 
 test('the Worker entry point applies the gate to its settings', () => {
   const entry = readFileSync(new URL('../worker/index.ts', import.meta.url), 'utf8');
   assert.match(entry, /applyGoLiveGate\(/);
+});
+
+// ---------- the privacy page's placeholders must be filled in before the form can send (F5) ----------
+
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+
+test('the build reads the same gate value the Worker uses', () => {
+  assert.equal(readSendingApproved(repoRoot), FEEDBACK_SENDING_APPROVED);
+});
+
+test('once the gate is approved the privacy page may have no placeholder, and the build fails if it does', () => {
+  const built = readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8');
+  if (FEEDBACK_SENDING_APPROVED) assert.deepEqual(findPrivacyPlaceholders(built), [], 'approving the gate needs the owner wording filled in');
+  if (findPrivacyPlaceholders(built).length > 0) assert.throws(() => checkBuiltPrivacyPage(repoRoot, true), /placeholder/i, 'with a placeholder on the page, an open gate fails the build');
+  if (!FEEDBACK_SENDING_APPROVED) assert.doesNotThrow(() => checkBuiltPrivacyPage(repoRoot, false));
 });

@@ -33,4 +33,12 @@ export const PAGES: SitePage[] = [
 ];
 
 // Every generated page, used by specs that should run against literally everything (footer, canonical URLs).
-export const ALL_PAGES: SitePage[] = [...PAGES];
+/** The privacy page: reached from the footer and the feedback form, not the main menu, so it is not in PAGES. */
+export const PRIVACY_PAGE: SitePage = {
+  path: '/privacy.html',
+  navLabel: 'Privacy',
+  titleContains: 'Privacy',
+  heading: /What we keep/i,
+};
+
+export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE];

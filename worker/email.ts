@@ -30,6 +30,11 @@ function assertNever(value: never): never {
   throw new Error(`Unhandled value: ${String(value)}`);
 }
 
+/** The time a note arrived, cut back to the hour (UTC) so an email cannot be matched to a moment: "2026-12-03 10:00". */
+function receivedToTheHour(receivedAt: Date): string {
+  return `${receivedAt.toISOString().slice(0, 13).replace('T', ' ')}:00 UTC`;
+}
+
 /** The link in an email: the site's address plus a path that was checked against the build's list. */
 export function pageLink(page: PageEntry): string {
   return `${SITE_ORIGIN}${page.path}`;
@@ -45,7 +50,7 @@ export function buildFeedbackEmail(body: FeedbackBody, page: PageEntry, recipien
     `Link: ${pageLink(page)}`,
     `Role: ${roleWording(body.role)}`,
     ...(body.rating === undefined ? [] : [`Rating: ${ratingWording(body.rating)}`]),
-    `Received: ${receivedAt.toISOString()}`,
+    `Received: ${receivedToTheHour(receivedAt)}`,
     '',
     box('What do you like about this page?', body.liked),
     '',

@@ -593,3 +593,51 @@ test('static pages are still served on any host (F1)', async () => {
   const fakes = makeFakes();
   assert.equal((await handle(fakes, makeRequest('/index.html', { method: 'GET', host: 'mathscourses.magicobject.workers.dev' }))).status, 200);
 });
+
+// ---------- the personal-details screen (worker/personal-details.mjs): reject, never redact ----------
+
+test('a note that looks as if it holds personal details is refused with 422, sends nothing, and the marker is never echoed or logged', async () => {
+  const fakes = makeFakes();
+  const marker = 'MARKER-07123-456789';
+  for (const box of ['liked', 'problem', 'improve']) {
+    const response = await sendNote(fakes, { [box]: `ring me on 07123 456789 ${marker}` });
+    assert.equal(response.status, 422, box);
+    const text = await response.text();
+    assert.deepEqual(JSON.parse(text), { status: 'personal-details' }, box);
+    assert.ok(!text.includes('07123') && !text.includes(marker), 'the reply never echoes the note');
+    assertWorkerHeaders(response, box);
+  }
+  assert.equal(fakes.sent.length, 0, 'nothing is emailed');
+  assert.deepEqual(fakes.logs, Array(3).fill({ outcome: 'refused', status: 422, errorCode: 'personal-details' }));
+  assert.ok(!JSON.stringify(fakes.logs).includes('07123') && !JSON.stringify(fakes.logs).includes(marker), 'the log never holds the matched text');
+});
+
+test('the screen runs on the cleaned text, so hidden characters do not get a number past it', async () => {
+  const fakes = makeFakes();
+  const response = await sendNote(fakes, { liked: '0712\u200B3 456\u200D789' });
+  assert.equal(response.status, 422);
+  assert.equal(fakes.sent.length, 0);
+});
+
+test('a box that is more than twice the limit once normalised is refused with 400 before any screening (F2)', async () => {
+  const fakes = makeFakes();
+  // 600 look-alike letters is within the 1000 limit as typed but 2,400 characters after NFKC.
+  const response = await sendNote(fakes, { liked: '\u2177'.repeat(600) });
+  assert.equal(response.status, 400);
+  assert.deepEqual(await json(response), { status: 'invalid' });
+  assert.equal(fakes.sent.length, 0);
+});
+
+test('ordinary maths in a note still goes through the screen', async () => {
+  const fakes = makeFakes();
+  const response = await sendNote(fakes, { liked: 'x^2 + 7x + 12 = 0 is wrong', problem: '0.7123456789 and (3, -2)', improve: 'Year 9 mark scheme' });
+  assert.equal(response.status, 202);
+  assert.equal(fakes.sent.length, 1);
+});
+
+test('a refused note does not use up the note allowance or the burst limiter', async () => {
+  const fakes = makeFakes();
+  await sendNote(fakes, { liked: 'my name is Sam' });
+  const response = await sendNote(fakes, { liked: 'Nice page' });
+  assert.equal(response.status, 202);
+});

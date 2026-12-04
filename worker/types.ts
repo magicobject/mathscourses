@@ -69,7 +69,7 @@ export type LogOutcome = 'sent' | 'dropped' | 'counted' | 'ticket' | 'refused' |
 export type LogErrorCode =
   | 'none' | 'kill-switch' | 'origin' | 'method' | 'content-type' | 'too-large' | 'bad-json' | 'invalid'
   | 'bad-ticket' | 'honeypot' | 'bad-path' | 'rate-limited' | 'cap' | 'quota-unavailable' | 'limiter-unavailable'
-  | 'page-list-unavailable' | 'store-unavailable' | 'send-failed' | 'config' | 'not-found' | 'internal';
+  | 'page-list-unavailable' | 'store-unavailable' | 'send-failed' | 'config' | 'not-found' | 'internal' | 'personal-details';
 export interface LogLine {
   readonly outcome: LogOutcome;
   readonly status: number;
