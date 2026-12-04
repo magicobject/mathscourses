@@ -232,6 +232,18 @@ export function renderPrereqs(id, graph, wording = 'standard') {
   </aside>`;
 }
 
+/** The build refuses a `learnEarly` flag that is not the boolean `true` (leave the flag off instead of writing false). */
+export function checkLearnEarlyFlags(graph) {
+  for (const topic of graph.values()) {
+    if ('learnEarly' in topic && topic.learnEarly !== true) throw new Error(`topics: "${topic.id}" has learnEarly ${JSON.stringify(topic.learnEarly)}; it must be true, or left out`);
+  }
+}
+
+/** The "learn this early" note shown near the top of a flagged A-level topic. It reuses the `.key` callout, so it adds no new colour pairing. */
+export function renderLearnEarly() {
+  return '<div class="key learn-early"><p><b>Further Maths students: learn this early.</b> AS Further Maths uses this in Year 1, so study it before the rest of Year 2.</p></div>';
+}
+
 /** @param {Wording} [wording] */
 export function renderUnlocks(id, graph, wording = 'standard') {
   const t = graph.get(id);
