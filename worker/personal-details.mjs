@@ -65,12 +65,26 @@ const EMAIL_SPELLED_AT_A_MAIL_PROVIDER = /[a-z0-9._-]{2,}\s*(?:\(at\)|\[at\]|\ba
 const EMAIL_SPELLED_WITH_DOT = /[a-z0-9._-]{2,}\s+(?:at|\(at\))\s+[a-z0-9-]+\s*(?:dot|\(dot\)|\.)\s*(?:com|co|uk|net|org|edu)\b/;
 
 // ---- phone numbers: spaces, hyphens and brackets between digits are ignored, dots are not (so 0.7123456789 is a number) ----
-const BETWEEN_DIGITS = /(?<=\d)[\s\-()]+(?=\d)/g;
+const BRACKETED_ZERO = /(?<=\d)\s*\(0\)\s*(?=\d)/g;
+const NUMBER_RUN = /(?<![\d.])\+?\d+(?:[\s\-()]+\d+)*/g;
+
+/**
+ * Joins the groups of digits in a run such as "07123 456 789" or "020-7946-0123" into one number, but only when every
+ * group has two or more digits, so a spaced list of single digits ("0 1 2 3 4 5 6 7 8 9") is left alone.
+ * @param {string} text
+ */
+function joinGroupedNumbers(text) {
+  return text.replace(BRACKETED_ZERO, ' ').replace(NUMBER_RUN, (run) => {
+    const groups = run.split(/[\s\-()]+/);
+    return groups.every((group) => group.replace('+', '').length >= 2) ? groups.join('') : run;
+  });
+}
 const UK_MOBILE_NUMBER = /(?<![\d.])(?:\+?440?|0)7\d{9}/;
 const UK_LANDLINE_NUMBER = /(?<![\d.])(?:\+?440?|0)[1-3]\d{8,9}/;
 
 // ---- postcodes ----
-const UK_POSTCODE = /(?<![a-z\d])[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}(?![a-z\d])/;
+// The inward letters of a real postcode never use C, I, K, M, O or V, so units such as "5cm" or "4kg" do not match.
+const UK_POSTCODE = /(?<![a-z\d])[a-z]{1,2}\d[a-z\d]?\s*\d(?!(?:gb|hz|ft|lb|oz)\b)[abd-hjlnp-uw-z]{2}(?![a-z\d])/;
 
 // ---- street addresses: a house number, one or two words (not everyday words such as "is the"), then a street word ----
 const EVERYDAY_WORDS = 'is|are|the|a|an|to|of|in|on|at|and|or|so|if|as|by|for|then|each|every|this|that|which|one|way|from|with|we|you|it';
@@ -80,11 +94,14 @@ const STREET_ADDRESS = new RegExp(
 
 // ---- phrases people use to say who or where they are ----
 const SELF_NAMING_PHRASES = [
-  "my name is", "my name's", "my names", "i'm called", "im called", "i am called", "call me", "i live at", "i live in", "i live on",
-  "my address", "my school is", "i go to", "my teacher is", "my number", "add me on", "follow me",
+  "my name is", "my name's", "my names", "i'm called", "im called", "i am called", "i live at", "i live on",
+  "my address", "my school is", "my teacher is", "add me on", "follow me",
   "my snap", "my snapchat", "my insta", "my instagram", "my tiktok", "my discord", "my whatsapp",
 ];
 const SELF_NAMING = new RegExp(`\\b(?:${SELF_NAMING_PHRASES.map((phrase) => phrase.replaceAll(' ', '\\s+')).join('|')})(?![a-z])`);
+
+// "I live in" only counts when a capitalised word follows ("I live in Leeds", not "I live in fear of fractions").
+const LIVES_IN_A_NAMED_PLACE = /\b[Ii]\s+live\s+in\s+(?:the\s+)?[A-Z]/;
 
 // ---- handles ----
 const HANDLE = /@[a-z0-9_.]{3,}/;
@@ -103,13 +120,13 @@ const SCHOOL_NAME = new RegExp(
 export function findPersonalDetails(text) {
   const original = normalise(text);
   const lower = original.toLowerCase();
-  const compactDigits = lower.replace(BETWEEN_DIGITS, '');
+  const compactDigits = joinGroupedNumbers(lower);
 
   if (EMAIL_ADDRESS.test(lower) || EMAIL_SPELLED_AT_A_MAIL_PROVIDER.test(lower) || EMAIL_SPELLED_WITH_DOT.test(lower)) return 'email';
   if (UK_MOBILE_NUMBER.test(compactDigits) || UK_LANDLINE_NUMBER.test(compactDigits)) return 'phone';
   if (UK_POSTCODE.test(lower)) return 'postcode';
   if (STREET_ADDRESS.test(lower)) return 'address';
-  if (SELF_NAMING.test(lower)) return 'self';
+  if (SELF_NAMING.test(lower) || LIVES_IN_A_NAMED_PLACE.test(original)) return 'self';
   if (HANDLE.test(lower)) return 'handle';
   if (SCHOOL_NAME.test(original)) return 'school';
   return null;

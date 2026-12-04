@@ -2,6 +2,7 @@
 // whether a note looks as if it holds someone's personal details. It never returns or logs what it matched: only the kind.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { findPersonalDetails, personalDetailsMessage, PERSONAL_DETAILS_KINDS } from '../worker/personal-details.mjs';
 
 /** [what it is, text that must be caught, the kind it must be reported as] */
@@ -33,15 +34,14 @@ const MUST_CATCH = [
   ['my name is, curly apostrophe', 'my name\u2019s Sam', 'self'],
   ['my name is, straight apostrophe', "my name's Sam", 'self'],
   ['i am called', "i'm called Sam", 'self'],
-  ['call me', 'You can call me Sam', 'self'],
-  ['i live in', 'I live in Leeds', 'self'],
+  ['i live in a named place', 'I live in Leeds', 'self'],
+  ['a mobile number written with groups of digits', 'x = 07 1234 56789', 'phone'],
+  ['a mobile number with a stray capital', 'Phone 07123 456 789', 'phone'],
   ['i live at', 'I live at number five', 'self'],
   ['i live on', 'i live on a farm', 'self'],
   ['my address', 'my address is on the card', 'self'],
   ['my school is', 'my school is big', 'self'],
-  ['i go to', 'I go to the one near the park', 'self'],
   ['my teacher is', 'My teacher is nice', 'self'],
-  ['my number', 'my number is on the sheet', 'self'],
   ['add me on', 'add me on there', 'self'],
   ['follow me', 'follow me for more', 'self'],
   ['my snap', 'my snap is cool', 'self'],
@@ -81,6 +81,15 @@ const MUST_PASS = [
   'Step 3 is the way',
   '1.5 2.5 3.5 4.5',
   'Sam',
+  '0 1 2 3 4 5 6 7 8 9',
+  '1 2 3 4 5 6 7 8 9 10 11',
+  'd2 5cm',
+  'a2 5mm and b3 4kg',
+  'my number line',
+  'I go to the next question',
+  'You can call me back',
+  'I live in fear of fractions',
+  'I live in a world of x and y',
   '',
 ];
 
@@ -123,4 +132,9 @@ test('a very long note is screened quickly (no runaway matching)', () => {
   const started = Date.now();
   findPersonalDetails('a '.repeat(500) + '1 '.repeat(500) + 'Aa '.repeat(300));
   assert.ok(Date.now() - started < 1000);
+});
+
+test("the page uses a built copy that is identical to the Worker's file (AC90)", () => {
+  const same = readFileSync(new URL("../public/js/personal-details.mjs", import.meta.url), "utf8") === readFileSync(new URL("../worker/personal-details.mjs", import.meta.url), "utf8");
+  assert.ok(same);
 });
