@@ -1,0 +1,57 @@
+// scripts/test-scope.mjs decides which browser tests a change needs (Stop hook and CI gate). One course's files map to
+// that course's tests; anything shared runs everything; docs run nothing.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { testScopeFor } from '../scripts/test-scope.mjs';
+
+test('docs and Markdown only: no browser tests', () => {
+  assert.deepEqual(testScopeFor(['docs/further-pure-plan.md', 'README.md']), { course: 'docs', unitTests: '', playwrightFilters: 'none' });
+});
+
+test('KS2-only and KS3-only changes run that course\'s tests', () => {
+  assert.equal(testScopeFor(['src/book/ks2/load.mjs', 'test/ks2-book.spec.ts']).course, 'ks2');
+  assert.equal(testScopeFor(['scripts/build-ks3.mjs']).course, 'ks3');
+});
+
+test('a GCSE topic page alone runs the GCSE book specs', () => {
+  const scope = testScopeFor(['src/pages/courses/gcse/fractions.html']);
+  assert.equal(scope.course, 'gcse');
+  assert.deepEqual(scope.playwrightFilters, ['test/book.spec.ts', 'test/book-search.spec.ts']);
+});
+
+test('A-level topic pages run their own spec and the shared A-level specs', () => {
+  const scope = testScopeFor(['src/pages/courses/a-level/quadratics.html']);
+  assert.equal(scope.course, 'alevel');
+  assert.ok(scope.playwrightFilters.includes('test/alevel-book.spec.ts'));
+});
+
+test('Further Pure-only changes run the Further Pure book spec and nothing else', () => {
+  for (const files of [
+    ['src/book/further/topics.mjs'],
+    ['src/pages/courses/further-pure/index.html', 'src/pages/courses/further-pure/complex-arithmetic.html'],
+    ['scripts/build-further.mjs', 'scripts/further-lib.mjs'],
+    ['public/css/book-further.css', 'test/further-book.spec.ts', 'test/support/further-pages.ts', 'test-unit/further.test.mjs'],
+    ['src/book/further/glossary.mjs', 'docs/further-pure-plan.md'],
+  ]) {
+    assert.deepEqual(testScopeFor(files), { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-'] }, files.join(', '));
+  }
+});
+
+test('every Further Pure spec is in scope, not only the book spec', () => {
+  assert.deepEqual(testScopeFor(['test/further-structure.spec.ts']).playwrightFilters, ['test/further-']);
+});
+
+test('shared engine files, even with Further Pure files beside them, run everything', () => {
+  for (const shared of ['scripts/book-lib.mjs', 'scripts/build.mjs', 'scripts/test-scope.mjs', 'public/js/book.mjs', 'public/css/book.css', 'public/css/book-alevel.css']) {
+    assert.equal(testScopeFor([shared, 'src/book/further/topics.mjs']).playwrightFilters, 'all', shared);
+  }
+});
+
+test('Further Pure files mixed with another course run everything', () => {
+  assert.equal(testScopeFor(['src/book/further/topics.mjs', 'src/book/ks2/load.mjs']).playwrightFilters, 'all');
+  assert.equal(testScopeFor(['src/book/further/topics.mjs', 'src/pages/courses/a-level/quadratics.html']).playwrightFilters, 'all');
+});
+
+test('an empty change list runs everything', () => {
+  assert.equal(testScopeFor([]).playwrightFilters, 'all');
+});

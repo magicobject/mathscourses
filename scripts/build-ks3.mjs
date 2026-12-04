@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
-import { expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage, extractKey } from './book-lib.mjs';
+import { expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, keepTogether, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
@@ -108,6 +108,7 @@ const usage = new Map();
 
 function renderUnit(u) {
   let html = readFileSync(u.pageFile, 'utf8').trimEnd();
+  checkClosedAttributes(html, `ks3 ${u.id}`);
   html = expandKnowMore(html, { entry: u.more, render: () => renderKnowMore(u.id, u.more, knowMoreContext), where: `ks3 ${u.id}`, entryFile: 'its more.mjs' });
   html = keepTogether(html);
   html = addQuestionIds(html, u.id)

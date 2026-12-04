@@ -17,7 +17,7 @@ import { TERM_FIGURES } from '../src/book/alevel/term-figures.mjs';
 import { ALEVEL_PAGES, alevelTopicTitle, alevelTopicDescription, alevelKeyTitle } from '../src/book/alevel/pages.mjs';
 import { figuresFor } from '../src/book/term-figures.mjs';
 import {
-  buildGraph, expandInline, addQuestionIds, countQuestions,
+  buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes,
   renderPrereqs, renderUnlocks, renderPyramid, renderGlossaryPage, renderWords,
   buildAutoPatterns, autoLinkQuestionTerms, NEVER_AUTO,
   renderAnswerKey, plainText, addHeadingIds,
@@ -98,6 +98,7 @@ const levelChip = (g) => (g.level === 'Y2' ? '<span class="chip chip-year2">Year
 
 function renderBookContent(page, raw) {
   const topic = page.bookTopic ? graph.get(page.bookTopic) : null;
+  checkClosedAttributes(raw, page.slug);
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
   else if (page.questionIdPrefix) html = addQuestionIds(html, page.questionIdPrefix);

@@ -19,12 +19,27 @@ function escapeDefAttr(text) {
 
 // ---------- topic graph ----------
 
-/** Validate the topic list and derive `layer` (depth in the pyramid) and `unlocks`. */
-export function buildGraph(topics, { hasPage = null } = {}) {
+/**
+ * Validate the topic list and derive `layer` (depth in the pyramid) and `unlocks`.
+ *
+ * A need written "book:id" (for example "al:quadratics") is a prerequisite in another book. `resolveExternal(book, id)`
+ * checks it: it returns { title, bookLabel, href? } or undefined for an unknown id (which throws). It is kept in
+ * `externalNeeds` and takes no part in layers, unlocks or cycle checks, which only follow this book's own topics.
+ * Without a resolver a prefixed need throws, so a book that has no such links behaves exactly as before.
+ */
+export function buildGraph(topics, { hasPage = null, resolveExternal = null } = {}) {
   const byId = new Map();
   for (const t of topics) {
     if (byId.has(t.id)) throw new Error(`topics: duplicate id "${t.id}"`);
-    byId.set(t.id, { ...t, unlocks: [], layer: -1 });
+    const externalNeeds = t.needs.filter((need) => need.includes(':')).map((need) => {
+      if (!resolveExternal) throw new Error(`topics: "${t.id}" needs "${need}" in another book, but this book has no cross-book prerequisites`);
+      const parts = /^(al):([a-z0-9-]+)$/.exec(need);
+      if (!parts) throw new Error(`topics: "${t.id}" has a malformed cross-book need "${need}" (it must look like "al:<topic-id>")`);
+      const found = resolveExternal(parts[1], parts[2]);
+      if (!found) throw new Error(`topics: "${t.id}" needs unknown topic "${need}"`);
+      return { ref: need, ...found };
+    });
+    byId.set(t.id, { ...t, needs: t.needs.filter((need) => !need.includes(':')), externalNeeds, unlocks: [], layer: -1 });
   }
   for (const t of byId.values()) {
     for (const need of t.needs) {
@@ -100,6 +115,41 @@ export function expandInline(html, { glossaryById, usage, page }) {
     });
 }
 
+// The answer modes and question types the book's scripts understand. They are CLOSED sets: the readers in public/js
+// treat anything else as the ordinary mode or type, so a misspelt `data-mode="exat"` would mark answers the wrong way
+// with no error. checkClosedAttributes() fails the build instead. Add a value here only when the readers support it.
+export const ANSWER_MODES = Object.freeze(['value', 'exact']);
+export const QUESTION_TYPES = Object.freeze(['mc', 'show']);
+// A manipulative (an element with `data-manip`, such as the KS3 algebra tiles) owns its own `data-mode`: a closed set too.
+export const MANIP_MODES = Object.freeze(['count']);
+
+// A start tag, where a ">" inside a quoted attribute value does not end it (data-answers="x>3").
+const START_TAG = /<[a-zA-Z](?:[^>"']|"[^"]*"|'[^']*')*>/g;
+const attributeValue = (tag, name) => {
+  const found = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`).exec(tag);
+  return found ? (found[1] ?? found[2] ?? found[3]) : undefined;
+};
+
+/**
+ * Throw if `html` has a `data-mode` or `data-type` outside the closed sets (written with double, single or no quotes).
+ * A `data-mode` on a manipulative is checked against MANIP_MODES instead of the answer modes.
+ * @param {string} html page source
+ * @param {string} where the page, for the message
+ */
+export function checkClosedAttributes(html, where) {
+  for (const [tag] of html.matchAll(START_TAG)) {
+    const mode = attributeValue(tag, 'data-mode');
+    if (mode !== undefined) {
+      const allowed = attributeValue(tag, 'data-manip') !== undefined ? MANIP_MODES : ANSWER_MODES;
+      if (!allowed.includes(mode)) throw new Error(`${where}: data-mode="${mode}" is not one of ${allowed.join(', ')}`);
+    }
+    const type = attributeValue(tag, 'data-type');
+    if (type !== undefined && !QUESTION_TYPES.includes(type)) {
+      throw new Error(`${where}: data-type="${type}" is not one of ${QUESTION_TYPES.join(', ')}`);
+    }
+  }
+}
+
 /** Give every <div class="q" ...> a stable data-qid ("fractions-1", "fractions-2" ...). */
 export function addQuestionIds(html, slug) {
   let n = 0;
@@ -132,26 +182,36 @@ function chip(topic) {
  * @typedef {'standard' | 'young'} Wording
  */
 
+/** A prerequisite in another book: linked when its page is live there, named when it is not, always with that book's name. */
+function renderExternalNeed(external) {
+  const name = external.href ? `<a href="${external.href}">${external.title}</a>` : `${external.title} <span class="soon">coming soon</span>`;
+  return `<li class="${external.href ? 'live' : 'planned'}">${name} <span class="chip chip-other-book">${external.bookLabel}</span></li>`;
+}
+
 /** @param {Wording} [wording] */
 export function renderPrereqs(id, graph, wording = 'standard') {
   const t = graph.get(id);
   const isYoung = wording === 'young';
-  if (t.needs.length === 0 && isYoung) {
+  const hasNoPrerequisites = t.needs.length === 0 && (t.externalNeeds ?? []).length === 0;
+  if (hasNoPrerequisites && isYoung) {
     return `<aside class="bys" aria-labelledby="bys-title">
     <h2 id="bys-title">Before you start</h2>
     <p>This is one of the very first missions, so you can start straight away.</p>
   </aside>`;
   }
-  if (t.needs.length === 0) {
+  if (hasNoPrerequisites) {
     return `<aside class="bys" aria-labelledby="bys-title">
     <h2 id="bys-title">Before you start: the base of the pyramid</h2>
     <p>Maths is built like a pyramid, each topic standing on the ones below. This topic is at the very bottom, so there is nothing underneath it to check first. Everything else in the book stands on it.</p>
   </aside>`;
   }
-  const items = t.needs.map((n) => {
-    const need = graph.get(n);
-    return `<li class="${need.status}">${link(n, graph)} ${chip(need)}</li>`;
-  }).join('\n      ');
+  const items = [
+    ...t.needs.map((n) => {
+      const need = graph.get(n);
+      return `<li class="${need.status}">${link(n, graph)} ${chip(need)}</li>`;
+    }),
+    ...(t.externalNeeds ?? []).map(renderExternalNeed),
+  ].join('\n      ');
   if (isYoung) {
     return `<aside class="bys" aria-labelledby="bys-title">
     <h2 id="bys-title">Before you start</h2>
@@ -199,8 +259,9 @@ export function renderPyramid(graph) {
   const rows = [];
   for (let layer = top; layer >= 0; layer -= 1) {
     const nodes = (layers.get(layer) ?? []).map((t) => {
-      const needs = t.needs.length
-        ? `<span class="needs-line">builds on ${t.needs.map((n) => graph.get(n).title).join(', ')}</span>`
+      const builtOn = [...t.needs.map((n) => graph.get(n).title), ...(t.externalNeeds ?? []).map((e) => `${e.bookLabel} ${e.title}`)];
+      const needs = builtOn.length
+        ? `<span class="needs-line">builds on ${builtOn.join(', ')}</span>`
         : '<span class="needs-line">the very base</span>';
       const inner = `<span class="node-title">${t.title}${t.tier === 'H' ? ' <span class="tier-tag">Higher</span>' : ''}${t.year === 2 ? ' <span class="tier-tag">Year 2</span>' : ''}</span>${needs}`;
       const body = t.status === 'live'

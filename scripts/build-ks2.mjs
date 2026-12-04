@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
-import { buildGraph, expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, extractKey } from './book-lib.mjs';
+import { buildGraph, expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { loadUnits as loadKs3Units } from '../src/book/ks3/load.mjs';
@@ -110,6 +110,7 @@ function putTablesInScrollBoxes(html, missionId) {
 
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
+  checkClosedAttributes(html, `ks2 ${m.id}`);
   html = expandKnowMore(html, { entry: m.more, render: () => renderKnowMore(m.id, m.more, knowMoreContext), where: `ks2 ${m.id}`, entryFile: 'its more.mjs' });
   html = addQuestionIds(html, m.id)
     .replaceAll('{prereqs}', () => renderLivePrereqs(graph, m.id, wordingFor(m)))
