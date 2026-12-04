@@ -11,4 +11,4 @@ export const SITE_ORIGIN = `https://${SITE_HOST}`;
  * found: the build then drops the noindex header and robots.txt allows everything and names the sitemap.
  * See CLAUDE.md, "Go-live steps".
  */
-export const SITE_IS_LIVE = false;
+export const SITE_IS_LIVE = true;
