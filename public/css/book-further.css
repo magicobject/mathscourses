@@ -1,0 +1,45 @@
+/* The Further Pure book (public/courses/further-pure/). Hand-maintained, like book.css. Loaded after book.css and
+   book-alevel.css (which holds the maths and figure styles every advanced book shares).
+
+   COLOUR TOKENS: the ten strands reuse the ten A-level colour pairs, which were computed against WCAG AA (text colour
+   on white, paper, paper-dim and its own tint: every pairing 4.86:1 or better; see the table at the top of
+   book-alevel.css). Nothing new is invented here, so there is nothing new to measure. Colour is never the only signal:
+   every chip, node and legend entry carries the strand's name. */
+
+:root{
+  --c-fp-proof:var(--c-al-proof);              --t-fp-proof:var(--t-al-proof);
+  --c-fp-complex:var(--c-al-algebra);          --t-fp-complex:var(--t-al-algebra);
+  --c-fp-matrices:var(--c-al-coordinate);      --t-fp-matrices:var(--t-al-coordinate);
+  --c-fp-algebra:var(--c-al-sequences);        --t-fp-algebra:var(--t-al-sequences);
+  --c-fp-calculus:var(--c-al-integration);     --t-fp-calculus:var(--t-al-integration);
+  --c-fp-vectors:var(--c-al-vectors);          --t-fp-vectors:var(--t-al-vectors);
+  --c-fp-polar:var(--c-al-trigonometry);       --t-fp-polar:var(--t-al-trigonometry);
+  --c-fp-hyperbolic:var(--c-al-exponentials);  --t-fp-hyperbolic:var(--t-al-exponentials);
+  --c-fp-diffeq:var(--c-al-differentiation);   --t-fp-diffeq:var(--t-al-differentiation);
+  --c-fp-options:var(--c-al-numerical);        --t-fp-options:var(--t-al-numerical);
+}
+
+.book.strand-fp-proof,.pyr-node.strand-fp-proof,.g-entry.strand-fp-proof{--strand:var(--c-fp-proof);--tint:var(--t-fp-proof);}
+.book.strand-fp-complex,.pyr-node.strand-fp-complex,.g-entry.strand-fp-complex{--strand:var(--c-fp-complex);--tint:var(--t-fp-complex);}
+.book.strand-fp-matrices,.pyr-node.strand-fp-matrices,.g-entry.strand-fp-matrices{--strand:var(--c-fp-matrices);--tint:var(--t-fp-matrices);}
+.book.strand-fp-algebra,.pyr-node.strand-fp-algebra,.g-entry.strand-fp-algebra{--strand:var(--c-fp-algebra);--tint:var(--t-fp-algebra);}
+.book.strand-fp-calculus,.pyr-node.strand-fp-calculus,.g-entry.strand-fp-calculus{--strand:var(--c-fp-calculus);--tint:var(--t-fp-calculus);}
+.book.strand-fp-vectors,.pyr-node.strand-fp-vectors,.g-entry.strand-fp-vectors{--strand:var(--c-fp-vectors);--tint:var(--t-fp-vectors);}
+.book.strand-fp-polar,.pyr-node.strand-fp-polar,.g-entry.strand-fp-polar{--strand:var(--c-fp-polar);--tint:var(--t-fp-polar);}
+.book.strand-fp-hyperbolic,.pyr-node.strand-fp-hyperbolic,.g-entry.strand-fp-hyperbolic{--strand:var(--c-fp-hyperbolic);--tint:var(--t-fp-hyperbolic);}
+.book.strand-fp-diffeq,.pyr-node.strand-fp-diffeq,.g-entry.strand-fp-diffeq{--strand:var(--c-fp-diffeq);--tint:var(--t-fp-diffeq);}
+.book.strand-fp-options,.pyr-node.strand-fp-options,.g-entry.strand-fp-options{--strand:var(--c-fp-options);--tint:var(--t-fp-options);}
+
+.chip-fp-proof{background:var(--t-fp-proof);color:var(--c-fp-proof);}
+.chip-fp-complex{background:var(--t-fp-complex);color:var(--c-fp-complex);}
+.chip-fp-matrices{background:var(--t-fp-matrices);color:var(--c-fp-matrices);}
+.chip-fp-algebra{background:var(--t-fp-algebra);color:var(--c-fp-algebra);}
+.chip-fp-calculus{background:var(--t-fp-calculus);color:var(--c-fp-calculus);}
+.chip-fp-vectors{background:var(--t-fp-vectors);color:var(--c-fp-vectors);}
+.chip-fp-polar{background:var(--t-fp-polar);color:var(--c-fp-polar);}
+.chip-fp-hyperbolic{background:var(--t-fp-hyperbolic);color:var(--c-fp-hyperbolic);}
+.chip-fp-diffeq{background:var(--t-fp-diffeq);color:var(--c-fp-diffeq);}
+.chip-fp-options{background:var(--t-fp-options);color:var(--c-fp-options);}
+
+/* The chip on a prerequisite that lives in another book (the A-level book). Same style as the "Year 2" chip: navy on white. */
+.chip-other-book{background:var(--white);color:var(--navy);border:2px solid var(--navy);}

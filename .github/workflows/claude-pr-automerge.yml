@@ -75,12 +75,12 @@ jobs:
           node scripts/test-scope.mjs "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
 
   # The browser tests, split four ways so they run at the same time (the whole suite outgrew one 20-minute job
-  # in Dec 2026). Each shard builds the site, then runs its quarter; Playwright splits by test file.
+  # in Dec 2026). Each shard builds the site, then runs its quarter; Playwright splits by test file. The time limit is 45 minutes: shard 4 needed just over 30 once the Further Pure tests arrived.
   tests:
     needs: scope
     if: needs.scope.outputs.playwright != 'none'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
