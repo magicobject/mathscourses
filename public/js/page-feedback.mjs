@@ -2,11 +2,21 @@
 // The section is hidden until every handler below is attached (spec 3.1, AC59), so with JavaScript off nothing shows.
 // Nothing here runs on page load except attaching handlers: the first request happens on a click or the first keystroke.
 // The one thing kept on this device is the rating you chose, under one key (spec AC65). Nothing else is stored.
+// Before a note is posted it is checked by the personal-details screen (worker/personal-details.mjs, copied to
+// js/personal-details.mjs by the build, the same file the Worker uses). A note that looks as if it holds personal
+// details is not sent: the pupil is asked to take them out, and their words stay where they are.
 
 const section = document.querySelector('[data-page-feedback]');
-if (section instanceof HTMLElement) start(section);
+if (section instanceof HTMLElement) void start(section);
 
-function start(root) {
+async function start(root) {
+  // The screen is loaded first and the form stays hidden without it, so a note can never skip the check.
+  let screen;
+  try {
+    screen = await import(new URL(root.dataset.screenSrc ?? '', document.baseURI).href);
+  } catch {
+    return;
+  }
   const pagePath = root.dataset.pagePath ?? '';
   const maxCodePoints = Number(root.dataset.max);
   const waitMs = Number(root.dataset.waitMs);
@@ -180,7 +190,7 @@ function start(root) {
     return ratingChosenInThisView === null ? note : { ...note, rating: ratingChosenInThisView };
   }
 
-  /** One of 'sent', 'rate-limited', 'paused', 'expired', 'error'. */
+  /** One of 'sent', 'rate-limited', 'paused', 'expired', 'personal-details', 'error'. */
   async function postNote() {
     const currentTicket = await readyTicket();
     if (currentTicket === null) return ticketRouteIsPaused ? 'paused' : 'error';
@@ -195,6 +205,7 @@ function start(root) {
       if (response.ok) return 'sent';
       if (response.status === 409) return 'expired';
       if (response.status === 429) return 'rate-limited';
+      if (response.status === 422) return 'personal-details';
       const reply = await response.json().catch(() => ({}));
       return response.status === 503 && reply.status === 'paused' ? 'paused' : 'error';
     } catch {
@@ -241,6 +252,11 @@ function start(root) {
       showError(`That answer is too long. Please keep it under ${maxCodePoints} characters.`, tooLong);
       return;
     }
+    const personalDetails = screen.findPersonalDetailsInAny(boxes.map((box) => box.value));
+    if (personalDetails !== null) {
+      showError(screen.personalDetailsMessage(personalDetails.kind), boxes[personalDetails.index]);
+      return;
+    }
     isSending = true;
     sendButton.disabled = true;
     sendButton.textContent = 'Sending...';
@@ -253,13 +269,17 @@ function start(root) {
     }
     sendButton.disabled = false;
     sendButton.textContent = 'Send';
+    statusLine.textContent = '';
+    if (outcome === 'personal-details') {
+      showError(screen.PERSONAL_DETAILS_FALLBACK_MESSAGE, boxes[0]);
+      return;
+    }
     statusLine.textContent = FAILURE_MESSAGES[outcome];
   }
   // A button, not a form submit: pressing Enter can never post the note into the address bar (spec AC59).
   sendButton.addEventListener('click', () => { void onSend(); });
 
   // ---- everything is attached: now show it ----
-  const earlier = readRemembered()[pagePath];
-  if (earlier) showPressed(earlier);
+  // A remembered rating is not shown as pressed here: it is only revealed after the pupil clicks a face.
   root.hidden = false;
 }

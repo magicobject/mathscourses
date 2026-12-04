@@ -2,7 +2,7 @@
 // (scripts/page-shell.mjs) so no page source holds any of it. This file decides which pages get it, renders the
 // markup from templates/feedback.html, and writes the list of those pages that the Worker checks every note and rating
 // against: worker/generated/page-list.json. That file is bundled into the Worker and is not a public asset.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { MAX_BOX_CODE_POINTS, RATING_STORAGE_KEY, TICKET_CLIENT_WAIT_MS } from '../worker/limits.mjs';
 
@@ -50,6 +50,7 @@ export function renderFeedback({ template, slug, fullTitle, base, buildId }) {
     .replaceAll('{{MAX_CODE_POINTS}}', () => String(MAX_BOX_CODE_POINTS))
     .replaceAll('{{WAIT_MS}}', () => String(TICKET_CLIENT_WAIT_MS))
     .replaceAll('{{STORAGE_KEY}}', () => RATING_STORAGE_KEY)
+    .replaceAll('{{SCREEN_SRC}}', () => `${base}js/personal-details.mjs?v=${buildId}`)
     .replaceAll('{{BASE}}', () => base)
     .replaceAll('{{BUILD_ID}}', () => buildId);
 }
@@ -67,4 +68,13 @@ export function writeFeedbackPageList(root) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify({ pages }, null, 1)}\n`);
   console.log(`built worker/generated/page-list.json (${pages.length} pages)`);
+}
+
+/**
+ * The page uses the very same personal-details screen as the Worker: the build copies worker/personal-details.mjs to
+ * public/js/personal-details.mjs (not in git), so the two can never drift apart.
+ */
+export function copyPersonalDetailsScreen(root) {
+  copyFileSync(join(root, 'worker/personal-details.mjs'), join(root, 'public/js/personal-details.mjs'));
+  console.log('built public/js/personal-details.mjs (a copy of worker/personal-details.mjs)');
 }

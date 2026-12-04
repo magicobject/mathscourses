@@ -25,6 +25,13 @@ const COURSE_PAGES = [
   { course: 'KS2', path: firstPathOf('KS2') },
 ];
 const GCSE_PAGE = COURSE_PAGES[0]!.path;
+
+/** The three lines at the top of the form (decision, 4 Dec 2026): what not to write, where the note goes, who to tell if worried. */
+const FORM_LINES = [
+  "Please don't write your name, anyone else's name, your school, where you live, or any way to contact you. Just tell us about this page.",
+  "Your note is emailed to the person who writes this site. We can't reply.",
+  'If something is worrying you or you feel unsafe, please tell a grown-up you trust, like a teacher or someone at home. You can also contact Childline.',
+];
 const START_MS = Date.UTC(2026, 11, 3, 10, 0, 0);
 
 interface ApiCall { method: string; path: string; body: string | null }
@@ -94,7 +101,9 @@ for (const { course, path } of COURSE_PAGES) {
       await expect(sectionOf(page).getByRole('group', { name: 'How do you feel about this page?' })).toBeVisible();
       for (const name of ['Happy', 'Not sure', 'Unhappy']) await expect(faceButton(page, name)).toBeVisible();
       await openForm(page);
-      await expect(sectionOf(page).getByText("Please don't type your name, school, or any way to contact you. We can't reply.")).toBeVisible();
+      for (const line of FORM_LINES) await expect(sectionOf(page).getByText(line)).toBeVisible();
+      await expect(sectionOf(page).getByRole('link', { name: 'What we keep' })).toHaveAttribute('href', /privacy\.html$/);
+      for (const textarea of await sectionOf(page).locator('textarea').all()) await expect(textarea).toHaveAttribute('autocomplete', 'off');
       const fields = await sectionOf(page).locator('textarea, select, input').evaluateAll((elements) => elements.map((element) => `${element.tagName.toLowerCase()}#${element.id}`));
       expect(fields).toEqual(['textarea#pf-liked', 'textarea#pf-problem', 'textarea#pf-improve', 'select#pf-role', 'input#pf-reference']);
       await expect(sectionOf(page).getByLabel('I am a...')).toHaveValue('rather-not-say');
@@ -129,6 +138,85 @@ for (const { course, path } of COURSE_PAGES) {
     });
   });
 }
+
+test('every course page has the three form lines and the link to the privacy page (C1)', () => {
+  const root = join(__dirname, '..', 'public');
+  const plain = (html: string): string => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  expect(pageListFile.pages.length).toBeGreaterThan(300);
+  for (const entry of pageListFile.pages) {
+    const html = readFileSync(join(root, entry.path), 'utf8');
+    const form = /<section class="page-feedback"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    const formText = plain(form);
+    for (const line of FORM_LINES) expect(formText, `${entry.path}: ${line}`).toContain(line);
+    expect(form, `${entry.path}: link`).toMatch(/<a href="(?:\.\.\/)*privacy\.html">What we keep<\/a>/);
+    expect(form.match(/<textarea [^>]*autocomplete="off"/g), `${entry.path}: autocomplete`).toHaveLength(3);
+    expect(form, `${entry.path}: no external link`).not.toMatch(/href="(?:https?:)?\/\//);
+  }
+});
+
+test.describe('the personal-details screen on the page (C2)', () => {
+  test('a note that looks like it has a phone number is not sent, says why, and keeps the text', async ({ page }) => {
+    const api = await installApi(page);
+    await page.goto(GCSE_PAGE);
+    await openForm(page);
+    await likedBox(page).fill('Great page. Ring me on 07123 456789 if you like.');
+    await sendButton(page).click();
+    await expect(sectionOf(page).locator('#pf-error')).toHaveText("It looks like there's a phone number in your note. Please take it out and press Send again.");
+    await expect(likedBox(page)).toHaveValue('Great page. Ring me on 07123 456789 if you like.');
+    await expect(likedBox(page)).toBeFocused();
+    await expect(likedBox(page)).toHaveAttribute('aria-invalid', 'true');
+    expect(api.callsTo('POST', '/api/feedback')).toHaveLength(0);
+    expect(api.fakes.sent).toHaveLength(0);
+    // Taking it out lets the note go.
+    await likedBox(page).fill('Great page.');
+    await expect(sectionOf(page).locator('#pf-error')).toHaveText('');
+    await sendButton(page).click();
+    await api.pump(async () => (await sectionOf(page).locator('.pf-thanks').count()) > 0);
+    expect(api.fakes.sent).toHaveLength(1);
+  });
+
+  test('each kind gets its own friendly message and the screen reads every box', async ({ page }) => {
+    await installApi(page);
+    await page.goto(GCSE_PAGE);
+    await openForm(page);
+    const cases: ReadonlyArray<readonly [Locator, string, string]> = [
+      [likedBox(page), 'write to sam@example.com', 'an email address'],
+      [problemBox(page), 'I am at 12 Station Road', 'a street address'],
+      [box(page, /could we make it better/), 'my name is Sam', 'something about who you are or where you are'],
+    ];
+    for (const [target, words, what] of cases) {
+      for (const other of [likedBox(page), problemBox(page), box(page, /could we make it better/)]) await other.fill('');
+      await target.fill(words);
+      await sendButton(page).click();
+      await expect(sectionOf(page).locator('#pf-error')).toHaveText(`It looks like there's ${what} in your note. Please take it out and press Send again.`);
+      await expect(target).toBeFocused();
+    }
+  });
+
+  test('ordinary maths is not stopped', async ({ page }) => {
+    const api = await installApi(page);
+    await page.goto(GCSE_PAGE);
+    await openForm(page);
+    await likedBox(page).fill('x^2 + 7x + 12 = 0, 0.7123456789, 07:30, (3, -2), 2x + 3y = 12, Year 9, mark scheme');
+    await sendButton(page).click();
+    await api.pump(async () => (await sectionOf(page).locator('.pf-thanks').count()) > 0);
+    expect(api.fakes.sent).toHaveLength(1);
+  });
+
+  test('if the Worker refuses a note as personal, the page asks for it to be taken out and keeps the text', async ({ page }) => {
+    const api = await installApi(page);
+    api.stub('/api/feedback', 422, { status: 'personal-details' });
+    await page.goto(GCSE_PAGE);
+    await openForm(page);
+    await likedBox(page).fill('A perfectly ordinary note');
+    await sendButton(page).click();
+    await api.pump(async () => (await sectionOf(page).locator('#pf-error').textContent()) !== '');
+    await expect(sectionOf(page).locator('#pf-error')).toHaveText("It looks like there's something personal in your note. Please take it out and press Send again.");
+    await expect(likedBox(page)).toHaveValue('A perfectly ordinary note');
+    await expect(sendButton(page)).toHaveText('Send');
+    await expect(sendButton(page)).toBeEnabled();
+  });
+});
 
 test.describe('sending a note', () => {
   test('a valid note makes one POST, is delivered and the thanks takes focus (AC8, AC11, AC43)', async ({ page }) => {
@@ -287,6 +375,8 @@ test.describe('sending a note', () => {
     await page.keyboard.press('Enter');
     await expect(likedBox(page)).toBeVisible();
     await page.keyboard.press('Tab');
+    await expect(sectionOf(page).getByRole('link', { name: 'What we keep' })).toBeFocused(); // the privacy link comes before the first box
+    await page.keyboard.press('Tab');
     await expect(likedBox(page)).toBeFocused();
     await page.keyboard.type('keyboard only');
     await page.keyboard.press('Tab');
@@ -330,13 +420,14 @@ test.describe('the quick rating', () => {
     expect(JSON.parse(after['wm-page-rating-v1'] ?? '{}')).toEqual({ [GCSE_PAGE]: 'happy' });
   });
 
-  test('a remembered rating shows pressed on reload and a second click sends nothing (AC65, AC84)', async ({ page }) => {
+  test('a remembered rating is not shown as pressed until a click, then says already rated and sends nothing (AC65, AC84)', async ({ page }) => {
     const api = await installApi(page);
     await page.goto(GCSE_PAGE);
     await faceButton(page, 'Unhappy').click();
     await expect(sectionOf(page).locator('#pf-rating-message')).toHaveText('Thanks, your rating was counted.');
     await page.reload();
-    await expect(faceButton(page, 'Unhappy')).toHaveAttribute('aria-pressed', 'true');
+    for (const name of ['Happy', 'Not sure', 'Unhappy']) await expect(faceButton(page, name)).toHaveAttribute('aria-pressed', 'false');
+    await expect(sectionOf(page).locator('#pf-rating-message')).toHaveText('');
     const callsBefore = api.callsTo('POST', '/api/rating').length;
     await faceButton(page, 'Happy').click();
     await expect(sectionOf(page).locator('#pf-rating-message')).toHaveText('You have already rated this page.');
@@ -348,7 +439,7 @@ test.describe('the quick rating', () => {
     const api = await installApi(page);
     await page.addInitScript((path) => { try { if (!window.localStorage.getItem('wm-page-rating-v1')) window.localStorage.setItem('wm-page-rating-v1', JSON.stringify({ [path]: 'unhappy' })); } catch { /* none */ } }, GCSE_PAGE);
     await page.goto(GCSE_PAGE);
-    await expect(faceButton(page, 'Unhappy')).toHaveAttribute('aria-pressed', 'true');
+    await expect(faceButton(page, 'Unhappy')).toHaveAttribute('aria-pressed', 'false');
     await openForm(page);
     await expect(sectionOf(page).locator('#pf-chosen')).toBeHidden();
     await likedBox(page).fill('first note');

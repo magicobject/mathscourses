@@ -149,7 +149,7 @@ test('email: plain text with fixed from, a title-only subject and only the liste
   assert.equal(email.to, 'inbox@example.invalid');
   assert.equal(email.subject, 'Feedback: Fractions');
   assert.ok(email.text.startsWith(TYPED_BY_VISITOR_WARNING));
-  for (const line of ['Course: GCSE', 'Page: Fractions', `Link: https://mathscourses.uk${TEST_PAGE_PATH}`, 'Role: Teacher', 'Rating: Happy', 'Received: 2026-12-03T10:00:00.000Z', 'Great', 'Q4 is wrong', 'More examples']) {
+  for (const line of ['Course: GCSE', 'Page: Fractions', `Link: https://mathscourses.uk${TEST_PAGE_PATH}`, 'Role: Teacher', 'Rating: Happy', 'Received: 2026-12-03 10:00 UTC', 'Great', 'Q4 is wrong', 'More examples']) {
     assert.ok(email.text.includes(line), line);
   }
   assert.ok(!/ip|user-agent|cookie/i.test(email.text.replace(/Rather not say/g, '')), 'no address, browser or cookie details');

@@ -253,7 +253,9 @@ test('every statement that said nothing is sent now describes the feedback box a
   for (const file of ['src/pages/courses/ks2/parents.html', 'src/pages/courses/ks3/parents.html', 'src/pages/courses/gcse/parents.html', 'src/pages/courses/a-level/how-to-use.html']) {
     const text = read(file);
     assert.ok(text.includes('Tell us about this page') && text.includes('wm-page-rating-v1'), file);
-    assert.ok(/Please don(&rsquo;|')t type your name, school or contact details/.test(text), file);
+    assert.ok(text.includes('designed not to collect personal data'), `${file}: says what the form is designed to do`);
+    assert.ok(text.includes('href="../../privacy.html"'), `${file}: links to the privacy page`);
+    assert.ok(!/nowhere else/i.test(text), file);
   }
   assert.ok(!read('src/pages/courses/gcse/how-to-use.html').includes('Nothing you do is sent anywhere.'));
   for (const file of ['CLAUDE.md', 'docs/book-authoring.md', 'docs/alevel-book-authoring.md']) assert.ok(read(file).includes('page feedback box'), file);
@@ -265,7 +267,7 @@ test('every statement that said nothing is sent now describes the feedback box a
 test('a change to the form, the rating or the Worker runs the whole suite (AC29, AC77)', () => {
   for (const file of [
     'templates/feedback.html', 'scripts/feedback-pages.mjs', 'public/js/page-feedback.mjs', 'public/css/page-feedback.css',
-    'worker/handler.ts', 'worker/index.ts', 'worker/limits.mjs', 'wrangler.json', 'test/page-feedback.spec.ts', 'test-unit/page-feedback.test.mjs',
+    'worker/handler.ts', 'worker/index.ts', 'worker/limits.mjs', 'worker/personal-details.mjs', 'src/pages/privacy.html', 'scripts/privacy-placeholders.mjs', 'wrangler.json', 'test/page-feedback.spec.ts', 'test-unit/page-feedback.test.mjs',
   ]) {
     assert.equal(testScopeFor([file]).playwrightFilters, 'all', file);
     assert.equal(testScopeFor([file, 'src/pages/courses/ks2/y3-addition.html']).playwrightFilters, 'all', `${file} with a KS2 page`);

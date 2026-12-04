@@ -1,0 +1,26 @@
+// The privacy page has two lines only the site's owner can write (who runs the site, and how to contact them). They
+// are left as marked placeholders while the site is not live. This check makes the build FAIL if the go-live switch
+// (SITE_IS_LIVE in site.config.mjs) is on while either placeholder is still in the page, so the site cannot go live
+// with a placeholder on it.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SITE_IS_LIVE } from '../site.config.mjs';
+
+/** A square-bracketed placeholder such as "[CONTROLLER WORDING &mdash; owner to decide]" (any dash). */
+const PLACEHOLDER = /\[(?:CONTROLLER WORDING|CONTACT ROUTE)[^\]]*owner to decide\]/g;
+
+export function findPrivacyPlaceholders(html) {
+  return html.match(PLACEHOLDER) ?? [];
+}
+
+export function assertNoPrivacyPlaceholdersWhenLive(html, isLive = SITE_IS_LIVE) {
+  const placeholders = findPrivacyPlaceholders(html);
+  if (isLive && placeholders.length > 0) {
+    throw new Error(`privacy: SITE_IS_LIVE is true but public/privacy.html still has ${placeholders.length} placeholder(s) for the owner to fill in: ${placeholders.join(' ')}`);
+  }
+}
+
+/** Reads the built privacy page and applies the check. Called at the end of the build. */
+export function checkBuiltPrivacyPage(root, isLive = SITE_IS_LIVE) {
+  assertNoPrivacyPlaceholdersWhenLive(readFileSync(join(root, 'public/privacy.html'), 'utf8'), isLive);
+}

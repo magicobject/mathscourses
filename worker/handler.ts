@@ -10,6 +10,7 @@ import { buildCapAlertEmail, buildFeedbackEmail, looksLikeSingleAddress } from '
 import { parseStrictJson } from './strict-json.ts';
 import { utcDayOf } from './quota-logic.ts';
 import { parsePositiveWholeNumber } from './rating-logic.ts';
+import { findPersonalDetailsInAny } from './personal-details.mjs';
 import { hasSomeText, parseFeedbackBody, parseRatingBody } from './validate.ts';
 import type {
   Dependencies, FeedbackSettings, LogErrorCode, LogLine, LogOutcome, PageEntry, PageList, RateLimiter,
@@ -27,7 +28,7 @@ const RESPONSE_HEADERS: Readonly<Record<string, string>> = {
 
 /** The fixed answers the note route and ticket route give. Nothing from the request is ever put in a body. */
 type NoteStatus = 'sent' | 'invalid' | 'refused' | 'not-found' | 'method-not-allowed' | 'ticket-expired' | 'too-large'
-  | 'unsupported-type' | 'rate-limited' | 'paused' | 'error';
+  | 'unsupported-type' | 'rate-limited' | 'paused' | 'error' | 'personal-details';
 /** The only four answers the rating route ever gives (spec A7). */
 type RatingStatus = 'counted' | 'paused' | 'refused' | 'error';
 
@@ -190,6 +191,12 @@ async function postNote(request: Request, url: URL, settings: FeedbackSettings, 
   if (ticketCheck === 'tooOld') return noteVerdict(409, 'ticket-expired', 'refused', 'bad-ticket');
   if (ticketCheck !== 'ok') return noteVerdict(202, 'sent', 'dropped', 'bad-ticket'); // a silent drop: bots learn nothing
   if (body.trap !== '') return noteVerdict(202, 'sent', 'dropped', 'honeypot');
+
+  // The personal-details screen is a second check behind the page's own: refuse the whole note, never redact it, and
+  // never say, log or echo what matched (only the fixed error code below).
+  if (findPersonalDetailsInAny([body.liked, body.problem, body.improve]) !== null) {
+    return noteVerdict(422, 'personal-details', 'refused', 'personal-details');
+  }
 
   const pageList = readPageList(dependencies);
   if (pageList === undefined) return noteVerdict(503, 'error', 'error', 'page-list-unavailable');

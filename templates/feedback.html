@@ -1,4 +1,4 @@
-<section class="page-feedback" aria-label="Feedback on this page" data-page-feedback data-page-path="{{FEEDBACK_PATH}}" data-max="{{MAX_CODE_POINTS}}" data-wait-ms="{{WAIT_MS}}" data-storage-key="{{STORAGE_KEY}}" hidden>
+<section class="page-feedback" aria-label="Feedback on this page" data-page-feedback data-page-path="{{FEEDBACK_PATH}}" data-max="{{MAX_CODE_POINTS}}" data-wait-ms="{{WAIT_MS}}" data-storage-key="{{STORAGE_KEY}}" data-screen-src="{{SCREEN_SRC}}" hidden>
   <div class="pf-wrap">
     <div class="pf-rating" role="group" aria-labelledby="pf-rating-question">
       <p class="pf-question" id="pf-rating-question">How do you feel about this page?</p>
@@ -13,22 +13,24 @@
     <details class="pf-details" id="pf-details">
       <summary>Tell us about this page</summary>
       <div class="pf-body" id="pf-body">
-        <p class="pf-intro">We read every note. Please don't type your name, school, or any way to contact you. We can't reply.</p>
+        <p class="pf-intro">Please don't write your name, anyone else's name, your school, where you live, or any way to contact you. Just tell us about this page.</p>
+        <p class="pf-intro">Your note is emailed to the person who writes this site. We can't reply. <a href="{{BASE}}privacy.html">What we keep</a></p>
+        <p class="pf-intro pf-safety">If something is worrying you or you feel unsafe, please tell a grown-up you trust, like a teacher or someone at home. You can also contact Childline.</p>
         <p class="pf-about"><span class="pf-about-label">About this page:</span> <span class="pf-about-title">{{FEEDBACK_TITLE}}</span></p>
         <p class="pf-chosen" id="pf-chosen" hidden><span id="pf-chosen-text"></span> <button type="button" class="pf-link" id="pf-chosen-remove">Remove</button></p>
         <div class="pf-field">
           <label for="pf-liked">What do you like about this page?</label>
-          <textarea id="pf-liked" rows="3" data-box="liked" aria-describedby="pf-liked-count"></textarea>
+          <textarea id="pf-liked" rows="3" autocomplete="off" data-box="liked" aria-describedby="pf-liked-count"></textarea>
           <span class="pf-count" id="pf-liked-count">0 of {{MAX_CODE_POINTS}}</span>
         </div>
         <div class="pf-field">
           <label for="pf-problem">Is anything wrong, confusing or broken?</label>
-          <textarea id="pf-problem" rows="3" data-box="problem" aria-describedby="pf-problem-count"></textarea>
+          <textarea id="pf-problem" rows="3" autocomplete="off" data-box="problem" aria-describedby="pf-problem-count"></textarea>
           <span class="pf-count" id="pf-problem-count">0 of {{MAX_CODE_POINTS}}</span>
         </div>
         <div class="pf-field">
           <label for="pf-improve">How could we make it better?</label>
-          <textarea id="pf-improve" rows="3" data-box="improve" aria-describedby="pf-improve-count"></textarea>
+          <textarea id="pf-improve" rows="3" autocomplete="off" data-box="improve" aria-describedby="pf-improve-count"></textarea>
           <span class="pf-count" id="pf-improve-count">0 of {{MAX_CODE_POINTS}}</span>
         </div>
         <div class="pf-field">

@@ -31,8 +31,9 @@ import {
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
-import { writeFeedbackPageList } from './feedback-pages.mjs';
+import { copyPersonalDetailsScreen, writeFeedbackPageList } from './feedback-pages.mjs';
 import { writeSiteSwitchFiles } from './site-switch.mjs';
+import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -278,4 +279,6 @@ await import('./build-ks3.mjs');
 
 // The list of pages that have the feedback form, for the Worker (bundled into it, never served).
 writeFeedbackPageList(root);
+copyPersonalDetailsScreen(root);
 writeSiteSwitchFiles(root); // public/robots.txt and public/_headers, from the go-live switch in site.config.mjs
+checkBuiltPrivacyPage(root); // fails the build if the site is live and the privacy page still has a placeholder
