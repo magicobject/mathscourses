@@ -193,6 +193,19 @@ test.describe('the personal-details screen on the page (C2)', () => {
     }
   });
 
+  test('if the screen cannot be loaded the form stays hidden and nothing is posted (F6)', async ({ page }) => {
+    const api = await installApi(page);
+    await page.route('**/js/personal-details.mjs*', (route) => route.abort());
+    await page.goto(GCSE_PAGE);
+    await page.waitForLoadState('load');
+    await expect(sectionOf(page)).toBeHidden();
+    await expect(sectionOf(page).getByText('Tell us about this page', { exact: true })).toBeHidden();
+    await expect(faceButton(page, 'Happy')).toBeHidden();
+    expect(api.callsTo('POST', '/api/feedback')).toHaveLength(0);
+    expect(api.callsTo('POST', '/api/rating')).toHaveLength(0);
+    expect(api.calls).toEqual([]);
+  });
+
   test('ordinary maths is not stopped', async ({ page }) => {
     const api = await installApi(page);
     await page.goto(GCSE_PAGE);

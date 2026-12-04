@@ -16,11 +16,19 @@ export function findPrivacyPlaceholders(html) {
 export function assertNoPrivacyPlaceholdersWhenLive(html, isLive = SITE_IS_LIVE) {
   const placeholders = findPrivacyPlaceholders(html);
   if (isLive && placeholders.length > 0) {
-    throw new Error(`privacy: SITE_IS_LIVE is true but public/privacy.html still has ${placeholders.length} placeholder(s) for the owner to fill in: ${placeholders.join(' ')}`);
+    throw new Error(`privacy: the site is live or the form is approved to send, but public/privacy.html still has ${placeholders.length} placeholder(s) for the owner to fill in: ${placeholders.join(' ')}`);
   }
 }
 
-/** Reads the built privacy page and applies the check. Called at the end of the build. */
-export function checkBuiltPrivacyPage(root, isLive = SITE_IS_LIVE) {
+/** True when the code-level go-live gate for the form (worker/go-live-gate.ts) has been opened. */
+export function readSendingApproved(root) {
+  return /export const FEEDBACK_SENDING_APPROVEDs*=s*true/.test(readFileSync(join(root, 'worker/go-live-gate.ts'), 'utf8'));
+}
+
+/**
+ * Reads the built privacy page and applies the check. Called at the end of the build. The placeholders must be filled
+ * in before the SITE goes live AND before the FORM can send anything, whichever comes first.
+ */
+export function checkBuiltPrivacyPage(root, isLive = SITE_IS_LIVE || readSendingApproved(root)) {
   assertNoPrivacyPlaceholdersWhenLive(readFileSync(join(root, 'public/privacy.html'), 'utf8'), isLive);
 }

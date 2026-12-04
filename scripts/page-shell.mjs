@@ -79,13 +79,9 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
     .map((js) => `\n<script type="module" src="${base}${js}?v={{BUILD_ID}}"></script>`)
     .join('');
 
-  // Book pages load no third-party fonts: a child's IP address must not go to Google. They use the system font stack.
-  const fonts = isBook ? '' : [
-    '<link rel="preconnect" href="https://fonts.googleapis.com">',
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-    '<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">',
-    '',
-  ].join('\n');
+  // No page loads a third-party font: a child's IP address must not go to Google. Book pages use the system font stack;
+  // the main pages use Source Sans 3, served from this site (css/site-fonts.css).
+  const fonts = isBook ? '' : '<link rel="stylesheet" href="{{BASE}}css/site-fonts.css?v={{BUILD_ID}}">\n';
   const skip = isBook ? '<a class="skip-link" href="#main">Skip to the content</a>\n' : '';
   const body = isBook ? content.replace('<main class="book', '<main id="main" tabindex="-1" class="book') : content;
 

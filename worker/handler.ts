@@ -4,7 +4,7 @@
 // Fail closed: a missing switch, secret or number, or a dependency that errors, means "nothing is sent or counted".
 // Every response is JSON with the Worker's own headers (the site's _headers file does not apply to Worker replies),
 // echoes nothing from the request, and the Worker writes exactly one fixed log line per request.
-import { ALLOWED_HOSTNAMES, FEEDBACK_BODY_MAX_BYTES } from './limits.mjs';
+import { ALLOWED_HOSTNAMES, FEEDBACK_BODY_MAX_BYTES, MAX_BOX_CODE_POINTS } from './limits.mjs';
 import { checkTicket, issueTicket, makeAddressKey } from './crypto.ts';
 import { buildCapAlertEmail, buildFeedbackEmail, looksLikeSingleAddress } from './email.ts';
 import { parseStrictJson } from './strict-json.ts';
@@ -191,6 +191,13 @@ async function postNote(request: Request, url: URL, settings: FeedbackSettings, 
   if (ticketCheck === 'tooOld') return noteVerdict(409, 'ticket-expired', 'refused', 'bad-ticket');
   if (ticketCheck !== 'ok') return noteVerdict(202, 'sent', 'dropped', 'bad-ticket'); // a silent drop: bots learn nothing
   if (body.trap !== '') return noteVerdict(202, 'sent', 'dropped', 'honeypot');
+
+  // A box that is far longer than the limit once normalised (look-alike letters can expand several-fold) is refused
+  // before any matching, so the screen's work is always bounded.
+  const longestAllowedAfterNormalising = 2 * MAX_BOX_CODE_POINTS;
+  if ([body.liked, body.problem, body.improve].some((text) => text.normalize('NFKC').length > longestAllowedAfterNormalising)) {
+    return noteVerdict(400, 'invalid', 'refused', 'invalid');
+  }
 
   // The personal-details screen is a second check behind the page's own: refuse the whole note, never redact it, and
   // never say, log or echo what matched (only the fixed error code below).

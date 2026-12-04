@@ -34,6 +34,8 @@ export const PERSONAL_DETAILS_FALLBACK_MESSAGE =
   "It looks like there's something personal in your note. Please take it out and press Send again.";
 
 const FORMAT_CHARACTERS = /\p{Cf}/gu;
+const COMBINING_MARKS = /\p{M}/gu;
+const DASHES = /\p{Pd}/gu;
 const NON_ASCII_DIGITS = /(?![0-9])\p{Nd}/gu;
 const CURLY_APOSTROPHES = /[\u2018\u2019\u02BC`\u00B4]/g;
 
@@ -49,20 +51,27 @@ function toAsciiDigit(character) {
   return String(stepsBackToZero);
 }
 
-/** NFKC, format characters removed, look-alike digits made ordinary, apostrophes made straight. Case is kept. */
+/**
+ * NFKD (so accents split off), then combining marks and format characters removed, every kind of dash made "-",
+ * look-alike digits made ordinary, apostrophes made straight. Case is kept.
+ */
 /** @param {string} text */
 function normalise(text) {
   return text
-    .normalize('NFKC')
+    .normalize('NFKD')
+    .replace(COMBINING_MARKS, '')
     .replace(FORMAT_CHARACTERS, '')
+    .replace(DASHES, '-')
     .replace(NON_ASCII_DIGITS, toAsciiDigit)
     .replace(CURLY_APOSTROPHES, "'");
 }
 
 // ---- emails ----
-const EMAIL_ADDRESS = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/;
-const EMAIL_SPELLED_AT_A_MAIL_PROVIDER = /[a-z0-9._-]{2,}\s*(?:\(at\)|\[at\]|\bat\b)\s*(?:gmail|hotmail|outlook|icloud|yahoo|live)\b/;
-const EMAIL_SPELLED_WITH_DOT = /[a-z0-9._-]{2,}\s+(?:at|\(at\))\s+[a-z0-9-]+\s*(?:dot|\(dot\)|\.)\s*(?:com|co|uk|net|org|edu)\b/;
+// Each starts with a lookbehind so the engine tries a match only at the start of a run of address characters:
+// without it a long run of look-alike letters (which NFKC can expand four-fold) made the search quadratic.
+const EMAIL_ADDRESS = /(?<![a-z0-9._%+-])[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/;
+const EMAIL_SPELLED_AT_A_MAIL_PROVIDER = /(?<![a-z0-9._-])[a-z0-9._-]{2,}\s*(?:\(at\)|\[at\]|\bat\b)\s*(?:gmail|hotmail|outlook|icloud|yahoo|live)\b/;
+const EMAIL_SPELLED_WITH_DOT = /(?<![a-z0-9._-])[a-z0-9._-]{2,}\s+(?:at|\(at\))\s+[a-z0-9-]+\s*(?:dot|\(dot\)|\.)\s*(?:com|co|uk|net|org|edu)\b/;
 
 // ---- phone numbers: spaces, hyphens and brackets between digits are ignored, dots are not (so 0.7123456789 is a number) ----
 const BRACKETED_ZERO = /(?<=\d)\s*\(0\)\s*(?=\d)/g;

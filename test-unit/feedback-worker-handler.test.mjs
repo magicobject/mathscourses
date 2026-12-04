@@ -619,6 +619,15 @@ test('the screen runs on the cleaned text, so hidden characters do not get a num
   assert.equal(fakes.sent.length, 0);
 });
 
+test('a box that is more than twice the limit once normalised is refused with 400 before any screening (F2)', async () => {
+  const fakes = makeFakes();
+  // 600 look-alike letters is within the 1000 limit as typed but 2,400 characters after NFKC.
+  const response = await sendNote(fakes, { liked: '\u2177'.repeat(600) });
+  assert.equal(response.status, 400);
+  assert.deepEqual(await json(response), { status: 'invalid' });
+  assert.equal(fakes.sent.length, 0);
+});
+
 test('ordinary maths in a note still goes through the screen', async () => {
   const fakes = makeFakes();
   const response = await sendNote(fakes, { liked: 'x^2 + 7x + 12 = 0 is wrong', problem: '0.7123456789 and (3, -2)', improve: 'Year 9 mark scheme' });

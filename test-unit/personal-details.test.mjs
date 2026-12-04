@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { findPersonalDetails, personalDetailsMessage, PERSONAL_DETAILS_KINDS } from '../worker/personal-details.mjs';
+import { findPersonalDetails, findPersonalDetailsInAny, personalDetailsMessage, PERSONAL_DETAILS_KINDS } from '../worker/personal-details.mjs';
 
 /** [what it is, text that must be caught, the kind it must be reported as] */
 const MUST_CATCH = [
@@ -51,6 +51,9 @@ const MUST_CATCH = [
   ['my whatsapp', 'my whatsapp is open', 'self'],
   ['a handle', 'message @maths_fan99 about it', 'handle'],
   ['a short handle', 'ask @sam', 'handle'],
+  ['an email with an accent on a letter', 'jo.bloggs@exa\u0301mple.com', 'email'],
+  ['a mobile number split with en dashes', '07123\u2013456\u2010789', 'phone'],
+  ['self-naming with a combining mark', 'my na\u0301me is Sam', 'self'],
   ['a school name', 'We go to Oakfield School and it is fine', 'school'],
   ['an academy name', 'St Mary\u2019s Academy is where', 'school'],
   ['a college name', 'Hill College', 'school'],
@@ -126,6 +129,37 @@ test('the screen reports only a kind, never any of the matched text', () => {
 test('the school rule is case-sensitive on the original text', () => {
   assert.equal(findPersonalDetails('oakfield school'), null);
   assert.equal(findPersonalDetails('Oakfield School'), 'school');
+});
+
+/** The fastest of a few runs, in milliseconds, so one slow moment on a busy machine does not count. */
+function fastestRunMs(texts) {
+  let fastest = Infinity;
+  for (let run = 0; run < 5; run++) {
+    const started = performance.now();
+    findPersonalDetailsInAny(texts);
+    fastest = Math.min(fastest, performance.now() - started);
+  }
+  return fastest;
+}
+
+test('three long boxes are screened in under 25 ms, even look-alike letters that NFKC expands (F2)', () => {
+  for (const unit of ['\u2177', 'a', '1', ' a', '@a', 'a.', '0 ']) {
+    const texts = [unit.repeat(1000), unit.repeat(1000), unit.repeat(1000)];
+    findPersonalDetailsInAny(texts); // warm up
+    const ms = fastestRunMs(texts);
+    assert.ok(ms < 25, `${JSON.stringify(unit)} took ${ms.toFixed(1)} ms`);
+  }
+});
+
+test('doubling the length of a note less than triples the time (no quadratic matching) (F2)', () => {
+  for (const unit of ['\u2177', 'a', 'a.', '0 ']) {
+    const small = [unit.repeat(500), unit.repeat(500), unit.repeat(500)];
+    const large = [unit.repeat(1000), unit.repeat(1000), unit.repeat(1000)];
+    findPersonalDetailsInAny(large); // warm up
+    const smallMs = Math.max(fastestRunMs(small), 0.2);
+    const largeMs = fastestRunMs(large);
+    assert.ok(largeMs < smallMs * 3, `${JSON.stringify(unit)}: ${smallMs.toFixed(2)} ms became ${largeMs.toFixed(2)} ms`);
+  }
 });
 
 test('a very long note is screened quickly (no runaway matching)', () => {

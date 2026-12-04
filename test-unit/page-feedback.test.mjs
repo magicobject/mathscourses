@@ -197,7 +197,7 @@ test('the static pages keep their CSP: same-origin connections, forms and script
     assert.ok(csp.split('; ').includes(directive), directive);
   }
   const hosts = [...csp.matchAll(/https?:\/\/[^\s;]+/g)].map((match) => match[0]).sort();
-  assert.deepEqual(hosts, ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'], 'the same two font hosts as before (course pages load neither)');
+  assert.deepEqual(hosts, [], 'no host at all in the policy: every font, style and script comes from this site');
 });
 
 test('the page script keeps one storage key and sends nothing on load (AC23, AC44, AC71)', () => {
