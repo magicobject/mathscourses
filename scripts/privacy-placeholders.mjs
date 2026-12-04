@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_IS_LIVE } from '../site.config.mjs';
+import { FEEDBACK_SENDING_APPROVED } from '../worker/sending-approved.mjs';
 
 /** A square-bracketed placeholder such as "[CONTROLLER WORDING &mdash; owner to decide]" (any dash). */
 const PLACEHOLDER = /\[(?:CONTROLLER WORDING|CONTACT ROUTE)[^\]]*owner to decide\]/g;
@@ -20,15 +21,18 @@ export function assertNoPrivacyPlaceholdersWhenLive(html, isLive = SITE_IS_LIVE)
   }
 }
 
-/** True when the code-level go-live gate for the form (worker/go-live-gate.ts) has been opened. */
-export function readSendingApproved(root) {
-  return /export const FEEDBACK_SENDING_APPROVEDs*=s*true/.test(readFileSync(join(root, 'worker/go-live-gate.ts'), 'utf8'));
+/**
+ * True when the code-level go-live gate for the form has been opened. The value is imported from
+ * worker/sending-approved.mjs, the same module the Worker uses, so nothing is parsed and it cannot be misread.
+ */
+export function readSendingApproved() {
+  return FEEDBACK_SENDING_APPROVED;
 }
 
 /**
  * Reads the built privacy page and applies the check. Called at the end of the build. The placeholders must be filled
  * in before the SITE goes live AND before the FORM can send anything, whichever comes first.
  */
-export function checkBuiltPrivacyPage(root, isLive = SITE_IS_LIVE || readSendingApproved(root)) {
+export function checkBuiltPrivacyPage(root, isLive = SITE_IS_LIVE || readSendingApproved()) {
   assertNoPrivacyPlaceholdersWhenLive(readFileSync(join(root, 'public/privacy.html'), 'utf8'), isLive);
 }
