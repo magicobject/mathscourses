@@ -1,0 +1,48 @@
+{
+  "name": "mathscourses",
+  "version": "1.0.0",
+  "description": "Maths Courses: free online maths courses (KS2, KS3, GCSE and A-level preview), a static site on Cloudflare Workers.",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "book:audio": "node scripts/book-audio.mjs",
+    "book:review": "node scripts/audio-review.mjs",
+    "book:docx": "npm run build && node scripts/build-docx.mjs",
+    "book:docx:both": "npm run build && node scripts/build-docx.mjs --tier foundation && node scripts/build-docx.mjs --tier higher",
+    "book:pdf-check": "node scripts/pdf-check.mjs",
+    "test": "npm run build && npm run test:unit && playwright test",
+    "test:unit": "node --test test-unit/*.test.mjs",
+    "test:changed": "node scripts/test-changed.mjs",
+    "test:timings": "node scripts/test-timings.mjs",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "serve": "tsx test/support/static-server.ts",
+    "typecheck": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/magicobject/mathscourses.git"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/magicobject/mathscourses/issues"
+  },
+  "homepage": "https://github.com/magicobject/mathscourses#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "5.20261124.2",
+    "@fontsource/source-sans-3": "^5.3.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "docx": "9.16.1",
+    "fflate": "0.8.3",
+    "pdfjs-dist": "6.5.438",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "wrangler": "4.164.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,692 @@
+<main class="book strand-geometry" data-book-page="topic" data-topic="pythagoras">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Geometry &middot; Foundation and Higher</span>
+      <h1>Pythagoras' theorem</h1>
+      <p class="lead">One rule about right-angled triangles that finds missing lengths, and runs both ways: find the long side, find a short side, or test whether a triangle has a right angle at all.</p>
+      <p class="lead"><b>Where you will use this:</b> checking a corner is square with a 3-4-5 triangle, working out how long a diagonal pipe, rafter or ladder must be, and measuring across a room without a tape long enough to reach.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Pythagoras' theorem</span></nav>
+    {prereqs}
+    {words}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you already know?</h2>
+    <p class="intro">Have a go before you read anything. A guess is fine.</p>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A 5 m ladder leans against a vertical wall. Its foot is 3 m from the wall. How high up the wall does the ladder reach, in metres? (The answer is a whole number.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="py1-t py1-d" class="geo-svg"><title id="py1-t">A ladder against a wall</title><desc id="py1-d">A ladder leans against a vertical wall on the left. The ladder is 5 metres long. Its foot is on level ground 3 metres from the wall. The height the ladder reaches up the wall is marked with a question mark.</desc><rect x="38" y="40" width="22" height="120" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><line class="ln" x1="20" y1="160" x2="310" y2="160"/><line class="ln" x1="60" y1="40" x2="150" y2="160" style="stroke-width:4"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="74,160 74,146 60,146"/><text class="svg-t" style="font-size:17px" x="105" y="184" text-anchor="middle">3 m</text><text class="svg-t" style="font-size:17px" x="32" y="105" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="112" y="94" text-anchor="start">5 m</text></svg></figure>
+      <ol class="ladder">
+        <li>The ladder, the wall and the ground make a right-angled triangle. Which side is the ladder?</li>
+        <li>Try 3&sup2; + ?&sup2; = 5&sup2;. What square number added to 9 makes 25?</li>
+      </ol>
+      <ul class="wrong"><li data-if="8">That is 3 + 5. The ladder is the longest side, so the wall must be shorter than 5 m.</li><li data-if="2">That is 5 &minus; 3. Lengths do not subtract like that in a right-angled triangle: work with squares.</li><li data-if="5.8;5.83">That is &radic;(9 + 25). But the ladder (5 m) is the longest side, so the answer must be shorter than 5 m: subtract the squares.</li></ul>
+      <div class="solution"><p>9 + ?&sup2; = 25, so ?&sup2; = 16 and ? = 4. The ladder reaches 4 m up the wall. You have used Pythagoras' theorem.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <div class="q" data-answers="49" data-mode="value">
+      <p class="qtext">Work out 7&sup2;.</p>
+      <ol class="ladder"><li>7 &times; 7.</li></ol>
+      <ul class="wrong"><li data-if="14">That is 7 &times; 2. Squaring means multiplying a number by itself.</li></ul>
+      <div class="solution"><p>7&sup2; = 7 &times; 7 = 49.</p></div>
+    </div>
+    <div class="q" data-answers="144" data-mode="value">
+      <p class="qtext">Work out 12&sup2;.</p>
+      <ol class="ladder"><li>12 &times; 12. Ten twelves are 120, then add two more twelves.</li></ol>
+      <div class="solution"><p>12 &times; 12 = 144.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out &radic;81.</p>
+      <ol class="ladder"><li>Which number multiplied by itself gives 81?</li></ol>
+      <ul class="wrong"><li data-if="40.5">That is 81 &divide; 2. A square root asks "what times itself makes 81?".</li></ul>
+      <div class="solution"><p>9 &times; 9 = 81, so &radic;81 = 9. (Squaring and square-rooting undo each other.)</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext" data-say="Work out the square root of one hundred and sixty-nine.">Work out &radic;169.</p>
+      <ol class="ladder"><li>It is a little more than 12, because 12&sup2; = 144.</li></ol>
+      <div class="solution"><p>13 &times; 13 = 169, so &radic;169 = 13.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The theorem</h2>
+    <p>A triangle with one {term:right-angle|right angle} is a right-angled triangle. Its longest side, always opposite the right angle, is the {term:hypotenuse}. {term:pythagoras-theorem|Pythagoras' theorem} says the squares on the two shorter sides add up to the square on the hypotenuse.</p>
+    <p class="sum-line">a&sup2; + b&sup2; = c&sup2;</p>
+    <figure class="figure">
+      <svg viewBox="0 0 360 380" role="img" aria-labelledby="pyth-t pyth-d" class="pyth-svg">
+        <title id="pyth-t">Squares on the sides of a 3, 4, 5 triangle</title>
+        <desc id="pyth-d">A right-angled triangle with sides 3, 4 and 5. A square of area 9 is drawn on the side of length 3, a square of area 16 on the side of length 4, and a square of area 25 on the longest side. 9 plus 16 equals 25.</desc>
+        <polygon class="sq sq-1" points="30,150 120,150 120,240 30,240"/>
+        <polygon class="sq sq-2" points="120,240 240,240 240,360 120,360"/>
+        <polygon class="sq sq-3" points="120,150 240,240 330,120 210,30"/>
+        <polygon class="tri" points="120,150 120,240 240,240"/>
+        <polyline class="rt" points="132,240 132,228 120,228"/>
+        <text x="75" y="200" text-anchor="middle" class="svg-t">3&#178; = 9</text>
+        <text x="180" y="305" text-anchor="middle" class="svg-t">4&#178; = 16</text>
+        <text x="225" y="140" text-anchor="middle" class="svg-t">5&#178; = 25</text>
+      </svg>
+      <figcaption>The two small squares (9 + 16) have the same total area as the big one (25).</figcaption>
+    </figure>
+    <div class="key">
+      <p><b>Key idea:</b> it only works for right-angled triangles, and the <i>c</i> must be the hypotenuse, the side opposite the right angle.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: find the hypotenuse</h3>
+      <p>A right-angled triangle has shorter sides 6 cm and 8 cm. Find the hypotenuse.</p>
+      <ol class="steps">
+        <li>a&sup2; + b&sup2; = c&sup2;, so 6&sup2; + 8&sup2; = c&sup2;.</li>
+        <li>36 + 64 = 100, so c&sup2; = 100.</li>
+        <li>c = &radic;100 = 10 cm.</li>
+        <li>Sense check: 10 is longer than 6 and 8 &#10003;</li>
+      </ol>
+    </div>
+    <p><b>Units:</b> if the sides are in cm, then <i>a</i>&sup2;, <i>b</i>&sup2; and <i>c</i>&sup2; are areas in cm&sup2; (square units). The square root takes <i>c</i> back to cm.</p>
+    <p>Many triangles do not give a whole number. Then use a calculator and round as asked. Keep the full calculator value while you work and round only at the end. A set of three whole numbers that fits the rule, like 3, 4, 5 or 5, 12, 13, is a {term:pythagorean-triple}.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the hypotenuse</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Triangle PQR has a right angle at Q. Which side is the hypotenuse?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 208" role="img" aria-labelledby="py2-t py2-d" class="geo-svg"><title id="py2-t">Triangle PQR with a right angle at Q</title><desc id="py2-d">A right-angled triangle. The corner Q is at the bottom left and has the right angle marked. P is at the top and R is at the bottom right. No side lengths are given.</desc><polygon points="70,172 260,172 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,172 84,158 70,158"/><text class="svg-t" style="font-size:17px" x="62" y="190" text-anchor="end">Q</text><text class="svg-t" style="font-size:17px" x="268" y="190" text-anchor="start">R</text><text class="svg-t" style="font-size:17px" x="62" y="16" text-anchor="end">P</text></svg></figure>
+      <ul class="options">
+        <li data-why="PQ touches the right angle at Q. The hypotenuse is opposite the right angle, so it is the side that does not touch Q.">PQ</li>
+        <li data-why="QR touches the right angle at Q. The hypotenuse does not touch the right angle.">QR</li>
+        <li data-correct>PR</li>
+      </ul>
+      <ol class="ladder"><li>The hypotenuse is opposite the right angle. Which side is opposite Q?</li></ol>
+      <div class="solution"><p>PR is opposite Q, so PR is the hypotenuse (and the longest side).</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Find the hypotenuse of a right-angled triangle with shorter sides 5 cm and 12 cm. Answer in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 135" role="img" aria-labelledby="py3-t py3-d" class="geo-svg"><title id="py3-t">Right-angled triangle with shorter sides 12 cm and 5 cm</title><desc id="py3-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 12 centimetres and the vertical shorter side is 5 centimetres. The hypotenuse is marked with a question mark.</desc><polygon points="70,99 260,99 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,99 84,85 70,85"/><text class="svg-t" style="font-size:17px" x="165" y="121" text-anchor="middle">12 cm</text><text class="svg-t" style="font-size:17px" x="60" y="65.5" text-anchor="end">5 cm</text><text class="svg-t" style="font-size:17px" x="177" y="51.5" text-anchor="start">?</text></svg></figure>
+      <ol class="ladder"><li>c&sup2; = 5&sup2; + 12&sup2;.</li><li>25 + 144 = ?</li></ol>
+      <ul class="wrong"><li data-if="17">That is 5 + 12. Square first, add, then take the square root.</li><li data-if="169">That is c&sup2;. Take the square root to find c.</li></ul>
+      <div class="solution"><p>c&sup2; = 25 + 144 = 169, so c = 13 cm.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">Find the hypotenuse of a right-angled triangle with shorter sides 8 cm and 15 cm. Answer in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 157" role="img" aria-labelledby="py4-t py4-d" class="geo-svg"><title id="py4-t">Right-angled triangle with shorter sides 15 cm and 8 cm</title><desc id="py4-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 15 centimetres and the vertical shorter side is 8 centimetres. The hypotenuse is marked with a question mark.</desc><polygon points="70,121 260,121 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,121 84,107 70,107"/><text class="svg-t" style="font-size:17px" x="165" y="143" text-anchor="middle">15 cm</text><text class="svg-t" style="font-size:17px" x="60" y="76.5" text-anchor="end">8 cm</text><text class="svg-t" style="font-size:17px" x="177" y="62.5" text-anchor="start">?</text></svg></figure>
+      <ol class="ladder"><li>64 + 225 = ?</li></ol>
+      <ul class="wrong"><li data-if="23">That is 8 + 15. Square first.</li><li data-if="289">That is c&sup2;. Take the square root.</li></ul>
+      <div class="solution"><p>c&sup2; = 64 + 225 = 289, so c = 17 cm.</p></div>
+    </div>
+    <div class="q" data-calc="yes" data-answers="7.2" data-mode="value">
+      <p class="qtext">Find the hypotenuse of a right-angled triangle with shorter sides 4 cm and 6 cm. Give your answer in cm, to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 183" role="img" aria-labelledby="py5-t py5-d" class="geo-svg"><title id="py5-t">Right-angled triangle with shorter sides 6 cm and 4 cm</title><desc id="py5-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 6 centimetres and the vertical shorter side is 4 centimetres. The hypotenuse is marked with a question mark.</desc><polygon points="70,147 260,147 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,147 84,133 70,133"/><text class="svg-t" style="font-size:17px" x="165" y="169" text-anchor="middle">6 cm</text><text class="svg-t" style="font-size:17px" x="60" y="89.5" text-anchor="end">4 cm</text><text class="svg-t" style="font-size:17px" x="177" y="75.5" text-anchor="start">?</text></svg></figure>
+      <ol class="ladder"><li>16 + 36 = 52.</li><li>Use &radic;52 on your calculator, then round to 1 d.p.</li></ol>
+      <ul class="wrong"><li data-if="10">That is 4 + 6. Square, add, then square root.</li><li data-if="52">That is c&sup2;. Take the square root.</li></ul>
+      <div class="solution"><p>c&sup2; = 52, so c = &radic;52 = 7.211&hellip; &asymp; 7.2 cm (1 d.p.). Sense check: longer than 6, shorter than 4 + 6 &#10003;</p></div>
+    </div>
+    <div class="q" data-calc="yes" data-answers="8.6" data-mode="value">
+      <p class="qtext">Find the hypotenuse of a right-angled triangle with shorter sides 5 cm and 7 cm. Give your answer in cm, to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 192" role="img" aria-labelledby="py6-t py6-d" class="geo-svg"><title id="py6-t">Right-angled triangle with shorter sides 7 cm and 5 cm</title><desc id="py6-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 7 centimetres and the vertical shorter side is 5 centimetres. The hypotenuse is marked with a question mark.</desc><polygon points="70,156 260,156 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,156 84,142 70,142"/><text class="svg-t" style="font-size:17px" x="165" y="178" text-anchor="middle">7 cm</text><text class="svg-t" style="font-size:17px" x="60" y="94" text-anchor="end">5 cm</text><text class="svg-t" style="font-size:17px" x="177" y="80" text-anchor="start">?</text></svg></figure>
+      <ol class="ladder"><li>25 + 49 = 74.</li></ol>
+      <ul class="wrong"><li data-if="12">That is 5 + 7. Square, add, square root.</li><li data-if="74">That is c&sup2;. Take the square root.</li></ul>
+      <div class="solution"><p>&radic;74 = 8.602&hellip; &asymp; 8.6 cm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>A proof you can check <span class="chip chip-higher">Higher</span></h2>
+    <p>9 + 16 = 25 is one example. A {term:proof} shows that a rule is true for <i>every</i> case, not just one. Here is a proof of Pythagoras' theorem using areas.</p>
+    <p>Take any right-angled triangle with shorter sides <i>a</i> and <i>b</i> and hypotenuse <i>c</i>. Take four identical copies of this triangle. Draw a big square with side <i>a</i> + <i>b</i>. Now fit the four triangles inside it in two different ways.</p>
+    <figure class="figure">
+      <svg viewBox="0 0 250 250" role="img" aria-labelledby="prf1-t prf1-d" class="geo-svg">
+        <title id="prf1-t">Arrangement 1: four triangles leave two squares</title>
+        <desc id="prf1-d">A big square of side a plus b. Four right-angled triangles sit in it, two in each of two rectangles. The space left over is a small square of area a squared in the top left and a larger square of area b squared in the bottom right.</desc>
+        <rect x="20" y="20" width="210" height="210" fill="#ffffff" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="20,20 110,20 110,110 20,110" fill="#e4eefb" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="110,110 230,110 230,230 110,230" fill="#e1f3e6" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="110,20 230,20 230,110" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="110,20 110,110 230,110" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="20,110 110,110 110,230" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="20,110 20,230 110,230" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <text x="65" y="70" text-anchor="middle" class="svg-t">a&#178;</text>
+        <text x="170" y="175" text-anchor="middle" class="svg-t">b&#178;</text>
+        <text x="65" y="12" text-anchor="middle" class="svg-t">a</text>
+        <text x="170" y="12" text-anchor="middle" class="svg-t">b</text>
+      </svg>
+      <figcaption>Arrangement 1: the four triangles leave a square of area <i>a</i>&sup2; and a square of area <i>b</i>&sup2;.</figcaption>
+    </figure>
+    <figure class="figure">
+      <svg viewBox="0 0 250 250" role="img" aria-labelledby="prf2-t prf2-d" class="geo-svg">
+        <title id="prf2-t">Arrangement 2: four triangles leave one tilted square</title>
+        <desc id="prf2-d">The same big square of side a plus b. Four right-angled triangles sit in the four corners, each with its hypotenuse facing the middle. The space left over is one tilted square whose side is the hypotenuse c, so its area is c squared.</desc>
+        <rect x="20" y="20" width="210" height="210" fill="#ffffff" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="110,20 230,110 140,230 20,140" fill="#e1f3e6" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="20,20 110,20 20,140" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="110,20 230,20 230,110" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="230,110 230,230 140,230" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <polygon points="20,140 20,230 140,230" fill="#fbeadb" stroke="#0f2440" stroke-width="1.5"/>
+        <text x="125" y="130" text-anchor="middle" class="svg-t">c&#178;</text>
+        <text x="65" y="12" text-anchor="middle" class="svg-t">a</text>
+        <text x="170" y="12" text-anchor="middle" class="svg-t">b</text>
+      </svg>
+      <figcaption>Arrangement 2: the same four triangles leave one tilted square of area <i>c</i>&sup2;.</figcaption>
+    </figure>
+    <h3>Is the tilted shape really a square?</h3>
+    <p>All four of its sides are <i>c</i>, because each one is the hypotenuse of one of the four identical triangles. Now check its angles. The three angles of a triangle add to 180&deg; and one of them is 90&deg;, so the two acute angles of each triangle add to 90&deg;. At each corner of the tilted shape, two different acute angles and one angle of the shape sit together on a straight line, which is 180&deg;. So the angle of the shape is 180&deg; &minus; 90&deg; = 90&deg;. Four equal sides and four right angles make a square, so its area is <i>c</i>&sup2;.</p>
+    <h3>The proof in steps</h3>
+    <ol class="steps">
+      <li>The big square is the same size in both pictures. Its side is <i>a</i> + <i>b</i>, so its area is (<i>a</i> + <i>b</i>)&sup2;.</li>
+      <li>Arrangement 1: big square = <i>a</i>&sup2; + <i>b</i>&sup2; + (four triangles).</li>
+      <li>Arrangement 2: big square = <i>c</i>&sup2; + (four triangles).</li>
+      <li>The big squares are equal and the four triangles are the same in both, so <i>a</i>&sup2; + <i>b</i>&sup2; + (four triangles) = <i>c</i>&sup2; + (four triangles).</li>
+      <li>Take away the four triangles from both sides: <b><i>a</i>&sup2; + <i>b</i>&sup2; = <i>c</i>&sup2;</b>.</li>
+    </ol>
+    <h3>The same proof in algebra</h3>
+    <p>The big square has area (<i>a</i> + <i>b</i>)&sup2; = <i>a</i>&sup2; + 2<i>ab</i> + <i>b</i>&sup2;. Each triangle has area {frac:1/2}<i>ab</i>, so four triangles have area 4 &times; {frac:1/2}<i>ab</i> = 2<i>ab</i>. Arrangement 2 gives (<i>a</i> + <i>b</i>)&sup2; = <i>c</i>&sup2; + 2<i>ab</i>. So <i>a</i>&sup2; + 2<i>ab</i> + <i>b</i>&sup2; = <i>c</i>&sup2; + 2<i>ab</i>. Take away 2<i>ab</i> from both sides to leave <i>a</i>&sup2; + <i>b</i>&sup2; = <i>c</i>&sup2;.</p>
+    <div class="key">
+      <p><b>Key idea:</b> nothing in the proof depends on the numbers 3 and 4. It works for any right-angled triangle, which is why it is a proof and not just an example.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the proof <span class="chip chip-higher">Higher</span></h2>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">A big square has side 7 cm. Four right-angled triangles with shorter sides 3 cm and 4 cm sit inside it, leaving a tilted square in the middle. Find the area of the tilted square, in cm&sup2;.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 244" role="img" aria-labelledby="py7-t py7-d" class="geo-svg"><title id="py7-t">A square with four triangles inside</title><desc id="py7-d">A big square of side 7 centimetres. Each side is split into a 3 centimetre part and a 4 centimetre part. Four right-angled triangles with short sides 3 and 4 sit in the corners, leaving a tilted square in the middle. The tilted square is marked as the area to find.</desc><polygon points="55,20 265,20 265,230 55,230" fill="#fff" stroke="#0f2440" stroke-width="2.5"/><polygon points="145,20 265,110 175,230 55,140" fill="#e4eefb" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polygon points="55.0,20.0 145.0,20.0 55.0,140.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="145.0,20.0 265.0,20.0 265.0,110.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="265.0,110.0 265.0,230.0 175.0,230.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="175.0,230.0 55.0,230.0 55.0,140.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:17px" x="160" y="131" text-anchor="middle">area ?</text><text class="svg-t" style="font-size:14px" x="100" y="15" text-anchor="middle">3 cm</text><text class="svg-t" style="font-size:14px" x="205" y="15" text-anchor="middle">4 cm</text><text class="svg-t" style="font-size:14px" x="49" y="85" text-anchor="end">4 cm</text><text class="svg-t" style="font-size:14px" x="49" y="190" text-anchor="end">3 cm</text></svg></figure>
+      <ol class="ladder"><li>Area of the tilted square = area of the big square &minus; area of the four triangles.</li><li>One triangle has area {frac:1/2} &times; 3 &times; 4.</li></ol>
+      <ul class="wrong"><li data-if="49">That is the whole big square. Take away the four triangles as well.</li><li data-if="43">You took away one triangle (6), not four.</li><li data-if="1">You used 3 &times; 4 = 12 for each triangle. A triangle is half of that.</li></ul>
+      <div class="solution"><p>Big square: 7 &times; 7 = 49. One triangle: {frac:1/2} &times; 3 &times; 4 = 6, so four triangles = 24. Tilted square: 49 &minus; 24 = 25 cm&sup2;.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">What is the side length of the tilted square in the last question, in cm?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 244" role="img" aria-labelledby="py8-t py8-d" class="geo-svg"><title id="py8-t">A square with four triangles inside</title><desc id="py8-d">A big square of side 7 centimetres. Each side is split into a 3 centimetre part and a 4 centimetre part. Four right-angled triangles with short sides 3 and 4 sit in the corners, leaving a tilted square in the middle. The side of the tilted square is the length to find.</desc><polygon points="55,20 265,20 265,230 55,230" fill="#fff" stroke="#0f2440" stroke-width="2.5"/><polygon points="145,20 265,110 175,230 55,140" fill="#e4eefb" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polygon points="55.0,20.0 145.0,20.0 55.0,140.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="145.0,20.0 265.0,20.0 265.0,110.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="265.0,110.0 265.0,230.0 175.0,230.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="175.0,230.0 55.0,230.0 55.0,140.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:17px" x="160" y="131" text-anchor="middle">side ?</text><text class="svg-t" style="font-size:14px" x="100" y="15" text-anchor="middle">3 cm</text><text class="svg-t" style="font-size:14px" x="205" y="15" text-anchor="middle">4 cm</text><text class="svg-t" style="font-size:14px" x="49" y="85" text-anchor="end">4 cm</text><text class="svg-t" style="font-size:14px" x="49" y="190" text-anchor="end">3 cm</text></svg></figure>
+      <ol class="ladder"><li>You know its area. Undo the squaring.</li></ol>
+      <ul class="wrong"><li data-if="25">That is the area. The side is the square root of the area.</li><li data-if="12.5">That is 25 &divide; 2. Take the square root.</li></ul>
+      <div class="solution"><p>&radic;25 = 5 cm. This is the hypotenuse of the 3, 4, 5 triangle, as the theorem says: 3&sup2; + 4&sup2; = 5&sup2;.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is the key reason that <i>a</i>&sup2; + <i>b</i>&sup2; = <i>c</i>&sup2; for every right-angled triangle?</p>
+      <ul class="options">
+        <li data-correct>The big square has the same area in both pictures, and both use the same four triangles</li>
+        <li data-why="One example is not a proof. The argument must work for any triangle, whatever the numbers.">3&sup2; + 4&sup2; = 5&sup2;, so the rule must hold for all triangles</li>
+        <li data-why="The triangles are identical in both pictures. If they changed size, the two big squares could not be equal.">The triangles in the second picture are bigger than in the first</li>
+      </ul>
+      <ol class="ladder"><li>What is the same in both pictures? What does that let you cancel?</li></ol>
+      <div class="solution"><p>The big square and the four triangles are the same in both pictures, so what is left over must have the same area: <i>a</i>&sup2; + <i>b</i>&sup2; = <i>c</i>&sup2;.</p></div>
+    </div>
+    <div class="q" data-answers="169" data-mode="value">
+      <p class="qtext">Four right-angled triangles with shorter sides 5 cm and 12 cm sit inside a big square of side 17 cm, leaving a tilted square. Find the area of the tilted square, in cm&sup2;.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 244" role="img" aria-labelledby="py9-t py9-d" class="geo-svg"><title id="py9-t">A square with four triangles inside</title><desc id="py9-d">A big square of side 17 centimetres. Each side is split into a 5 centimetre part and a 12 centimetre part. Four right-angled triangles with short sides 5 and 12 sit in the corners, leaving a tilted square in the middle. The tilted square is marked as the area to find.</desc><polygon points="55,20 265,20 265,230 55,230" fill="#fff" stroke="#0f2440" stroke-width="2.5"/><polygon points="116.8,20 265,81.8 203.2,230 55,168.2" fill="#e4eefb" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polygon points="55.0,20.0 116.8,20.0 55.0,168.2" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="116.8,20.0 265.0,20.0 265.0,81.8" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="265.0,81.8 265.0,230.0 203.2,230.0" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><polygon points="203.2,230.0 55.0,230.0 55.0,168.2" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:17px" x="160" y="131" text-anchor="middle">area ?</text><text class="svg-t" style="font-size:14px" x="85.9" y="15" text-anchor="middle">5 cm</text><text class="svg-t" style="font-size:14px" x="190.9" y="15" text-anchor="middle">12 cm</text><text class="svg-t" style="font-size:14px" x="49" y="99.1" text-anchor="end">12 cm</text><text class="svg-t" style="font-size:14px" x="49" y="204.1" text-anchor="end">5 cm</text></svg></figure>
+      <ol class="ladder"><li>Big square minus four triangles.</li></ol>
+      <ul class="wrong"><li data-if="289">That is the whole big square. Take away the four triangles.</li><li data-if="229">You took away only two triangles. There are four.</li></ul>
+      <div class="solution"><p>17&sup2; = 289. One triangle: {frac:1/2} &times; 5 &times; 12 = 30, so four triangles = 120. Tilted square: 289 &minus; 120 = 169 cm&sup2;, so its side is 13 cm: the 5, 12, 13 triple.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Finding a shorter side</h2>
+    <p>If you know the hypotenuse and one other side, rearrange the rule: a&sup2; = c&sup2; &minus; b&sup2;. You <i>subtract</i> the squares.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the hypotenuse is always the longest side. So when you find a shorter side, your answer must be <i>smaller</i> than the hypotenuse. If it is bigger, you added when you should have subtracted.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>The hypotenuse is 13 cm and one shorter side is 5 cm. Find the other shorter side.</p>
+      <ol class="steps">
+        <li>a&sup2; + 5&sup2; = 13&sup2;, so a&sup2; = 13&sup2; &minus; 5&sup2;.</li>
+        <li>a&sup2; = 169 &minus; 25 = 144.</li>
+        <li>a = &radic;144 = 12 cm.</li>
+        <li>Sense check: 12 is shorter than 13 &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The hypotenuse is 10 cm and one shorter side is 6 cm. Find the other shorter side.</p>
+      <ol class="steps">
+        <li>a&sup2; = 10&sup2; &minus; 6&sup2; = 100 &minus; 36 = <span class="blank" data-answers="64">___</span>.</li>
+        <li>a = &radic;<span class="blank" data-answers="64">___</span> = <span class="blank" data-answers="8">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>a&sup2; = 64 and a = 8 cm. (A 6, 8, 10 triangle: double the 3, 4, 5.)</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a shorter side</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">The hypotenuse is 17 cm and one shorter side is 8 cm. Find the other shorter side, in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 246" role="img" aria-labelledby="py10-t py10-d" class="geo-svg"><title id="py10-t">Right-angled triangle with hypotenuse 17 cm and a side of 8 cm</title><desc id="py10-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 8 centimetres. The vertical shorter side is marked with a question mark. The hypotenuse, the longest side opposite the right angle, is 17 centimetres.</desc><polygon points="70,210 171.3,210 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,210 84,196 70,196"/><text class="svg-t" style="font-size:17px" x="120.7" y="232" text-anchor="middle">8 cm</text><text class="svg-t" style="font-size:17px" x="60" y="121" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="132.7" y="107" text-anchor="start">17 cm</text></svg></figure>
+      <ol class="ladder"><li>Subtract: 17&sup2; &minus; 8&sup2; = 289 &minus; 64.</li></ol>
+      <ul class="wrong"><li data-if="18.8">You added the squares. A short side must be shorter than the 17 cm hypotenuse, so subtract.</li><li data-if="225">That is the square of the answer. Take the square root.</li></ul>
+      <div class="solution"><p>289 &minus; 64 = 225, so the side is &radic;225 = 15 cm.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">The hypotenuse is 25 cm and one shorter side is 7 cm. Find the other shorter side, in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 246" role="img" aria-labelledby="py11-t py11-d" class="geo-svg"><title id="py11-t">Right-angled triangle with hypotenuse 25 cm and a side of 7 cm</title><desc id="py11-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 7 centimetres. The vertical shorter side is marked with a question mark. The hypotenuse is 25 centimetres.</desc><polygon points="70,210 125.4,210 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,210 84,196 70,196"/><text class="svg-t" style="font-size:17px" x="97.7" y="232" text-anchor="middle">7 cm</text><text class="svg-t" style="font-size:17px" x="60" y="121" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="109.7" y="107" text-anchor="start">25 cm</text></svg></figure>
+      <ol class="ladder"><li>625 &minus; 49 = ?</li></ol>
+      <ul class="wrong"><li data-if="26">You added the squares. The other side must be shorter than 25 cm.</li></ul>
+      <div class="solution"><p>625 &minus; 49 = 576, so the side is &radic;576 = 24 cm.</p></div>
+    </div>
+    <div class="q" data-calc="yes" data-answers="7.5" data-mode="value">
+      <p class="qtext">The hypotenuse is 9 cm and one shorter side is 5 cm. Find the other shorter side, in cm, to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 246" role="img" aria-labelledby="py12-t py12-d" class="geo-svg"><title id="py12-t">Right-angled triangle with hypotenuse 9 cm and a side of 5 cm</title><desc id="py12-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 5 centimetres. The vertical shorter side is marked with a question mark. The hypotenuse is 9 centimetres.</desc><polygon points="70,210 196.9,210 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,210 84,196 70,196"/><text class="svg-t" style="font-size:17px" x="133.5" y="232" text-anchor="middle">5 cm</text><text class="svg-t" style="font-size:17px" x="60" y="121" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="145.5" y="107" text-anchor="start">9 cm</text></svg></figure>
+      <ol class="ladder"><li>81 &minus; 25 = 56.</li></ol>
+      <ul class="wrong"><li data-if="10.3">You added the squares, but a short side cannot be longer than the 9 cm hypotenuse. Subtract.</li><li data-if="56">That is the square of the answer. Take the square root.</li></ul>
+      <div class="solution"><p>&radic;56 = 7.483&hellip; &asymp; 7.5 cm.</p></div>
+    </div>
+    <div class="q" data-calc="yes" data-answers="9.7" data-mode="value">
+      <p class="qtext">The hypotenuse is 12 cm and one shorter side is 7 cm. Find the other shorter side, in cm, to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 246" role="img" aria-labelledby="py13-t py13-d" class="geo-svg"><title id="py13-t">Right-angled triangle with hypotenuse 12 cm and a side of 7 cm</title><desc id="py13-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 7 centimetres. The vertical shorter side is marked with a question mark. The hypotenuse is 12 centimetres.</desc><polygon points="70,210 206.5,210 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,210 84,196 70,196"/><text class="svg-t" style="font-size:17px" x="138.2" y="232" text-anchor="middle">7 cm</text><text class="svg-t" style="font-size:17px" x="60" y="121" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="150.2" y="107" text-anchor="start">12 cm</text></svg></figure>
+      <ol class="ladder"><li>144 &minus; 49 = ?</li></ol>
+      <ul class="wrong"><li data-if="13.9">You added. The other side must be shorter than 12 cm.</li><li data-if="95">That is the square of the answer. Take the square root.</li></ul>
+      <div class="solution"><p>144 &minus; 49 = 95, and &radic;95 = 9.746&hellip; &asymp; 9.7 cm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: the theorem backwards</h2>
+    <p>So far you have used the rule to <i>find a length</i>. Flip it, and use it to <i>test a triangle</i>.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 152" role="img" aria-labelledby="ff-pythagoras-0-t ff-pythagoras-0-d" class="geo-svg"><title id="ff-pythagoras-0-t">Forwards: a right angle to a missing side</title><desc id="ff-pythagoras-0-d">A right-angled triangle with a right-angle mark. Two sides are known and the third is a question mark.</desc><polygon class="tri" points="40,110 190,110 40,30"/><polyline class="arrow" points="52,110 52,98 40,98"/><text class="svg-t" style="font-size:15px" x="115" y="126" text-anchor="middle">a</text><text class="svg-t" style="font-size:15px" x="26" y="74" text-anchor="middle">b</text><text class="svg-t" style="font-size:17px" x="128" y="62" text-anchor="middle">?</text><text class="svg-t fl-soft" style="font-size:12px" x="255" y="70" text-anchor="middle">right angle</text><text class="svg-t fl-soft" style="font-size:12px" x="255" y="86" text-anchor="middle">gives the side</text></svg></figure><p>"The triangle is right-angled, so a&sup2; + b&sup2; = c&sup2;."</p><p class="muted">Find the missing length.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 152" role="img" aria-labelledby="ff-pythagoras-1-t ff-pythagoras-1-d" class="geo-svg"><title id="ff-pythagoras-1-t">Backwards: three sides to a right angle</title><desc id="ff-pythagoras-1-d">A triangle with all three sides given. The corner where the two shorter sides meet has a question mark: is it a right angle? Not drawn to scale.</desc><polygon class="tri" points="40,110 190,110 47,30"/><text class="svg-t" style="font-size:15px" x="115" y="126" text-anchor="middle">a</text><text class="svg-t" style="font-size:15px" x="26" y="74" text-anchor="middle">b</text><text class="svg-t" style="font-size:15px" x="128" y="62" text-anchor="middle">c</text><rect class="fl-q" x="40" y="96" width="14" height="14"/><text class="svg-t" style="font-size:14px" x="70" y="98" text-anchor="middle">?</text><text class="svg-t fl-soft" style="font-size:12px" x="255" y="70" text-anchor="middle">sides give</text><text class="svg-t fl-soft" style="font-size:12px" x="255" y="86" text-anchor="middle">the angle</text><text class="svg-t fl-soft" style="font-size:12px" x="255" y="108" text-anchor="middle">Not drawn to scale</text></svg></figure><p>"a&sup2; + b&sup2; = c&sup2;, so the triangle is right-angled."</p><p class="muted">Decide whether the triangle has a right angle (90&deg;).</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the backwards statement is called the {term:converse}. It is not true for every theorem, but it is true for Pythagoras<span data-tier="H"> (it is proved later with the {term:cosine-rule|cosine rule})</span>. Builders use it: lay out a 3, 4, 5 triangle and the corner is a perfect right angle.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Is a triangle with sides 7, 24 and 25 right-angled?</p>
+      <ol class="steps">
+        <li>Test the longest side as c: 7&sup2; + 24&sup2; = 49 + 576 = 625.</li>
+        <li>25&sup2; = 625. They match, so <b>yes</b>.</li>
+      </ol>
+      <p class="muted">If <i>a</i>&sup2; + <i>b</i>&sup2; does not equal <i>c</i>&sup2;, the triangle is not right-angled.</p>
+    </div>
+    <h3>When the sides do not match</h3>
+    <p>The test also says <i>what kind</i> of triangle you have. In the test, <i>c</i> must be the <b>longest side</b>. Add the squares of the two shorter sides and compare with <i>c</i>&sup2;. (In any triangle the longest side is shorter than the other two added together, which is called the triangle inequality. So sides of 3, 4 and 8 cannot make a triangle at all, because 8 is more than 3 + 4 = 7.)</p>
+    <ul class="tick">
+      <li>If <i>a</i>&sup2; + <i>b</i>&sup2; = <i>c</i>&sup2;, the triangle is right-angled.</li>
+      <li>If <i>a</i>&sup2; + <i>b</i>&sup2; &gt; <i>c</i>&sup2;, the triangle is <b>acute</b>: every angle is less than 90&deg;.</li>
+      <li>If <i>a</i>&sup2; + <i>b</i>&sup2; &lt; <i>c</i>&sup2;, the triangle is <b>obtuse</b>: the biggest angle is more than 90&deg;.</li>
+    </ul>
+    <p class="muted">Why: if the angle between the two short sides is wider than a right angle, the third side is longer than it would be for a right angle, so <i>c</i>&sup2; is bigger than <i>a</i>&sup2; + <i>b</i>&sup2;. The triangle in the next set with sides 5, 6 and 8 is an example (25 + 36 = 61 is less than 64).</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A triangle has sides 5 cm, 6 cm and 8 cm. Is it right-angled?</p>
+      <ul class="options">
+        <li data-why="Test it: 25 + 36 = 61, but 8&sup2; = 64. They do not match, so no.">Yes</li>
+        <li data-correct>No, because 5&sup2; + 6&sup2; = 61 but 8&sup2; = 64</li>
+        <li data-why="The numbers are close, but close is not enough: the two sides must match exactly.">It is almost right-angled, so it counts</li>
+      </ul>
+      <ol class="ladder"><li>Put the longest side (8) as c and test a&sup2; + b&sup2; against c&sup2;.</li></ol>
+      <div class="solution"><p>25 + 36 = 61, which is not 64, so the triangle is not right-angled.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A triangle has sides 9 cm, 12 cm and 15 cm. Is it right-angled?</p>
+      <ul class="options">
+        <li data-correct>Yes: 81 + 144 = 225 = 15&sup2;</li>
+        <li data-why="Test it: 9&sup2; + 12&sup2; = 81 + 144 = 225, and 15&sup2; = 225. They match, so yes.">No, because 9 + 12 = 21, not 15</li>
+        <li data-why="You need all three sides to test it, and you have them.">Cannot tell</li>
+      </ul>
+      <ol class="ladder"><li>It is a 3, 4, 5 triangle multiplied by 3.</li></ol>
+      <div class="solution"><p>81 + 144 = 225 and 15&sup2; = 225. Yes, right-angled.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A triangle has sides 4 cm, 5 cm and 6 cm. What type of triangle is it?</p>
+      <ul class="options">
+        <li data-correct>Acute, because 4&sup2; + 5&sup2; = 41 is more than 6&sup2; = 36</li>
+        <li data-why="A right angle needs the two sums to be equal. 41 and 36 are not equal.">Right-angled, because 4&sup2; + 5&sup2; is close to 6&sup2;</li>
+        <li data-why="41 is more than 36, and that means acute. Obtuse needs the sum of the smaller squares to be less than the biggest square.">Obtuse, because 4&sup2; + 5&sup2; = 41 is more than 6&sup2; = 36</li>
+      </ul>
+      <ol class="ladder"><li>The longest side is 6, so use it as <i>c</i>.</li><li>Compare 16 + 25 with 36.</li></ol>
+      <div class="solution"><p>16 + 25 = 41, which is greater than 36, so the triangle is acute.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A triangle has sides 2 cm, 3 cm and 4 cm. What type of triangle is it?</p>
+      <ul class="options">
+        <li data-correct>Obtuse, because 2&sup2; + 3&sup2; = 13 is less than 4&sup2; = 16</li>
+        <li data-why="13 is less than 16, and that means obtuse. Acute needs the sum of the smaller squares to be bigger than the biggest square.">Acute, because 2&sup2; + 3&sup2; = 13 is less than 4&sup2; = 16</li>
+        <li data-why="A right angle needs the two sums to be equal. 13 and 16 are not equal.">Right-angled, because 13 is close to 16</li>
+      </ul>
+      <ol class="ladder"><li>The longest side is 4, so use it as <i>c</i>.</li><li>Compare 4 + 9 with 16.</li></ol>
+      <div class="solution"><p>4 + 9 = 13, which is less than 16, so the triangle is obtuse.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Both 3, 4, 5 and 6, 8, ___ are Pythagorean triples (the second is the first doubled). What is the missing number?</p>
+      <ol class="ladder"><li>Double the 5.</li><li>Or check: 36 + 64 = 100.</li></ol>
+      <div class="solution"><p>Doubling 3, 4, 5 gives 6, 8, 10. Check: 36 + 64 = 100 = 10&sup2; &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Here is another Pythagorean triple: 5, ___, 13. Find the missing shorter side.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 246" role="img" aria-labelledby="py14-t py14-d" class="geo-svg"><title id="py14-t">A triple with sides 5, ? and 13</title><desc id="py14-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 5. The vertical shorter side is marked with a question mark. The hypotenuse is 13.</desc><polygon points="70,210 149.2,210 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,210 84,196 70,196"/><text class="svg-t" style="font-size:17px" x="109.6" y="232" text-anchor="middle">5</text><text class="svg-t" style="font-size:17px" x="60" y="121" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="121.6" y="107" text-anchor="start">13</text></svg></figure>
+      <ol class="ladder"><li>Flip it: this is finding a shorter side. 169 &minus; 25.</li></ol>
+      <div class="solution"><p>169 &minus; 25 = 144 and &radic;144 = 12. So 5, 12, 13.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Using it in the real world</h2>
+    <p>Look for a right angle hiding in the problem. Sketch it, mark the right angle, and decide whether you are finding the hypotenuse or a shorter side.</p>
+    <div class="worked">
+      <h3>Worked example: distance on a grid</h3>
+      <p>Point A is at (1, 2) and point B is at (5, 5). Find the distance from A to B.</p>
+      <ol class="steps">
+        <li>Across: 5 &minus; 1 = 4. Up: 5 &minus; 2 = 3.</li>
+        <li>These are the shorter sides of a right-angled triangle, and AB is the hypotenuse.</li>
+        <li>AB&sup2; = 4&sup2; + 3&sup2; = 25, so AB = 5.</li>
+      </ol>
+    </div>
+    <p>In general, for any two points, <i>d</i>&sup2; = (change in <i>x</i>)&sup2; + (change in <i>y</i>)&sup2;. It does not matter whether a change is positive or negative, because squaring removes the sign.</p>
+    <div class="worked">
+      <h3>Worked example: a hidden right angle</h3>
+      <p>An isosceles triangle has two sides of 13 cm and a base of 10 cm. Find its height.</p>
+      <ol class="steps">
+        <li>The height splits the base in half, so one half is 5 cm.</li>
+        <li>Each half makes a right-angled triangle with hypotenuse 13 and a shorter side 5.</li>
+        <li>h&sup2; = 13&sup2; &minus; 5&sup2; = 144, so h = 12 cm.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: in context</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the distance between the points (0, 0) and (3, 4).</p>
+      <figure class="figure qfig"><svg viewBox="0 -12 320 222" role="img" aria-labelledby="py15-t py15-d" class="geo-svg"><title id="py15-t">Two points on a grid joined by a line</title><desc id="py15-d">A coordinate grid. One point is at the origin (0, 0) and the other at (3, 4). The straight line joining them is marked with a question mark. A right-angled triangle is drawn under the line with a dashed horizontal side of 3 squares and a dashed vertical side of 4 squares.</desc><line x1="50" y1="165" x2="220" y2="165" stroke="#c9d3e0" stroke-width="1"/><line x1="50" y1="131" x2="220" y2="131" stroke="#c9d3e0" stroke-width="1"/><line x1="50" y1="97" x2="220" y2="97" stroke="#c9d3e0" stroke-width="1"/><line x1="50" y1="63" x2="220" y2="63" stroke="#c9d3e0" stroke-width="1"/><line x1="50" y1="29" x2="220" y2="29" stroke="#c9d3e0" stroke-width="1"/><line x1="50" y1="-5" x2="220" y2="-5" stroke="#c9d3e0" stroke-width="1"/><line x1="50" y1="165" x2="50" y2="-5" stroke="#c9d3e0" stroke-width="1"/><line x1="84" y1="165" x2="84" y2="-5" stroke="#c9d3e0" stroke-width="1"/><line x1="118" y1="165" x2="118" y2="-5" stroke="#c9d3e0" stroke-width="1"/><line x1="152" y1="165" x2="152" y2="-5" stroke="#c9d3e0" stroke-width="1"/><line x1="186" y1="165" x2="186" y2="-5" stroke="#c9d3e0" stroke-width="1"/><line x1="220" y1="165" x2="220" y2="-5" stroke="#c9d3e0" stroke-width="1"/><line class="ln" x1="50" y1="165" x2="220" y2="165" style="stroke-width:2"/><line class="ln" x1="50" y1="165" x2="50" y2="-5" style="stroke-width:2"/><text class="svg-t" style="font-size:13px" x="84" y="183" text-anchor="middle">1</text><text class="svg-t" style="font-size:13px" x="42" y="135" text-anchor="end">1</text><text class="svg-t" style="font-size:13px" x="118" y="183" text-anchor="middle">2</text><text class="svg-t" style="font-size:13px" x="42" y="101" text-anchor="end">2</text><text class="svg-t" style="font-size:13px" x="152" y="183" text-anchor="middle">3</text><text class="svg-t" style="font-size:13px" x="42" y="67" text-anchor="end">3</text><text class="svg-t" style="font-size:13px" x="186" y="183" text-anchor="middle">4</text><text class="svg-t" style="font-size:13px" x="42" y="33" text-anchor="end">4</text><text class="svg-t" style="font-size:13px" x="220" y="183" text-anchor="middle">5</text><text class="svg-t" style="font-size:13px" x="42" y="-1" text-anchor="end">5</text><polygon points="50,165 152,165 152,29" fill="#e1f3e6" stroke="none"/><line class="ln" x1="50" y1="165" x2="152" y2="165" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="152" y1="165" x2="152" y2="29" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="50" y1="165" x2="152" y2="29" style="stroke-width:4"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="152,153 140,153 140,165"/><circle cx="50" cy="165" r="5" fill="#ad1f5c" stroke="#0f2440" stroke-width="2"/><circle cx="152" cy="29" r="5" fill="#ad1f5c" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="162" y="25" text-anchor="start">(3, 4)</text><text class="svg-t" style="font-size:13px" x="54" y="197" text-anchor="middle">(0, 0)</text><text class="svg-t" style="font-size:17px" x="93" y="91" text-anchor="end">?</text></svg></figure>
+      <ol class="ladder"><li>Across 3, up 4, then the hypotenuse.</li></ol>
+      <ul class="wrong"><li data-if="7">That is 3 + 4, the distance if you could only travel along the grid. The straight-line distance is shorter.</li></ul>
+      <div class="solution"><p>&radic;(9 + 16) = &radic;25 = 5.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A rectangle is 9 cm by 12 cm. How long is its diagonal, in cm?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 206" role="img" aria-labelledby="py16-t py16-d" class="geo-svg"><title id="py16-t">A rectangle with its diagonal</title><desc id="py16-d">A rectangle 12 centimetres wide and 9 centimetres tall with one diagonal drawn as a dashed line from the bottom left corner to the top right corner. The diagonal is marked with a question mark.</desc><rect x="60" y="22" width="200" height="150" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><line class="ln" x1="60" y1="172" x2="260" y2="22" style="stroke-dasharray:6 5;stroke-width:2.5"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="74,172 74,158 60,158"/><text class="svg-t" style="font-size:17px" x="160" y="194" text-anchor="middle">12 cm</text><text class="svg-t" style="font-size:17px" x="52" y="102" text-anchor="end">9 cm</text><text class="svg-t" style="font-size:17px" x="150" y="85" text-anchor="end">?</text></svg></figure>
+      <ol class="ladder"><li>The diagonal splits the rectangle into two right-angled triangles. It is the hypotenuse.</li></ol>
+      <ul class="wrong"><li data-if="21">That is 9 + 12. Square, add, then square root.</li></ul>
+      <div class="solution"><p>81 + 144 = 225, and &radic;225 = 15 cm.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A 6.5 m ladder leans against a vertical wall with its foot 2.5 m from the wall. How high up the wall does the ladder reach, in m?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="py19-t py19-d" class="geo-svg"><title id="py19-t">A ladder against a wall</title><desc id="py19-d">A ladder leans against a vertical wall on the left. The ladder is 6.5 metres long and its foot is on level ground 2.5 metres from the wall. The height reached up the wall is marked with a question mark.</desc><rect x="38" y="40" width="22" height="120" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><line class="ln" x1="20" y1="160" x2="310" y2="160"/><line class="ln" x1="60" y1="40" x2="110" y2="160" style="stroke-width:4"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="74,160 74,146 60,146"/><text class="svg-t" style="font-size:17px" x="85" y="184" text-anchor="middle">2.5 m</text><text class="svg-t" style="font-size:17px" x="32" y="105" text-anchor="end">? m</text><text class="svg-t" style="font-size:17px" x="95" y="94" text-anchor="start">6.5 m</text></svg></figure>
+      <ol class="ladder"><li>The ladder is the hypotenuse. You want a shorter side, so subtract.</li><li>6.5&sup2; = 42.25 and 2.5&sup2; = 6.25.</li></ol>
+      <ul class="wrong"><li data-if="6.96">You added the squares. The wall is shorter than the ladder, so subtract.</li></ul>
+      <div class="solution"><p>42.25 &minus; 6.25 = 36 and &radic;36 = 6 m.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Pythagoras in three dimensions <span class="chip chip-higher">Higher</span></h2>
+    <p>The longest straight line inside a cuboid runs from one corner to the opposite corner. Find it in two steps, using Pythagoras twice: first the diagonal of the base, then a right-angled triangle that stands up from that diagonal.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a cuboid with sides <i>l</i>, <i>w</i> and <i>h</i>, the base diagonal <i>d</i> has <i>d</i>&sup2; = <i>l</i>&sup2; + <i>w</i>&sup2;. The longest line <i>x</i> has <i>x</i>&sup2; = <i>d</i>&sup2; + <i>h</i>&sup2;, so <i>x</i>&sup2; = <i>l</i>&sup2; + <i>w</i>&sup2; + <i>h</i>&sup2;.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A cuboid measures 3 cm by 4 cm by 12 cm. Find the longest straight line inside it.</p>
+      <ol class="steps">
+        <li>Base diagonal: 3&sup2; + 4&sup2; = 25, so the diagonal is 5 cm.</li>
+        <li>The line from a base corner up to the opposite top corner is the hypotenuse of a triangle with shorter sides 5 cm and 12 cm.</li>
+        <li>x&sup2; = 5&sup2; + 12&sup2; = 25 + 144 = 169, so x = 13 cm.</li>
+      </ol>
+      <p class="muted">Shortcut check: 9 + 16 + 144 = 169. &#10003;</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three dimensions <span class="chip chip-higher">Higher</span></h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A cuboid measures 2 cm by 3 cm by 6 cm. Find the length of the longest straight line inside it, in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 195" role="img" aria-labelledby="py22-t py22-d" class="geo-svg"><title id="py22-t">A cuboid with its longest diagonal</title><desc id="py22-d">A cuboid drawn in perspective. The front face is 3 centimetres wide and 6 centimetres tall, and the cuboid is 2 centimetres deep. A thick line joins the bottom front left corner to the top back right corner and is marked with a question mark.</desc><g transform="translate(30,0)"><polygon points="30,80 180,80 250,35 100,35" fill="#e4eefb"/><polygon points="180,80 180,160 250,115 250,35" fill="#cfe0f6"/><line class="ln" x1="100" y1="115" x2="250" y2="115" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="100" y2="35" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="30" y2="160" style="stroke-dasharray:6 5;stroke-width:2.5"/><polygon points="30,160 180,160 180,80 30,80" fill="#e4eefb" stroke="#0f2440" stroke-width="3"/><line class="ln" x1="30" y1="80" x2="100" y2="35"/><line class="ln" x1="180" y1="80" x2="250" y2="35"/><line class="ln" x1="180" y1="160" x2="250" y2="115"/><line class="ln" x1="100" y1="35" x2="250" y2="35"/><line class="ln" x1="250" y1="35" x2="250" y2="115"/><line x1="30" y1="160" x2="250" y2="35" stroke="#ad1f5c" stroke-width="4" stroke-linecap="round"/><text class="svg-t" style="font-size:17px" x="105" y="182" text-anchor="middle">3 cm</text><text class="svg-t" style="font-size:17px" x="22" y="125" text-anchor="end">6 cm</text><text class="svg-t" style="font-size:17px" x="232" y="152" text-anchor="start">2 cm</text><text class="svg-t" style="font-size:18px" x="140" y="124" text-anchor="middle">?</text></g></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>Find the diagonal of the 2 by 3 base first.</li><li>Then use that diagonal and the height 6 as the shorter sides of a new triangle.</li></ol>
+      <ul class="wrong"><li data-if="11">That is 2 + 3 + 6. Lengths do not add: square, add, then take the root.</li><li data-if="49">That is x&sup2;. Take the square root.</li><li data-if="3.6;3.61">That is only the base diagonal, &radic;13. The line also rises 6 cm: use Pythagoras a second time.</li></ul>
+      <div class="solution"><p>Base diagonal: &radic;(4 + 9) = &radic;13. Longest line: &radic;(13 + 36) = &radic;49 = 7 cm.</p></div>
+    </div>
+    <div class="q" data-calc="yes" data-answers="9.5" data-mode="value">
+      <p class="qtext">A cuboid measures 4 cm by 5 cm by 7 cm. Find the length of the longest straight line inside it, to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 195" role="img" aria-labelledby="py23-t py23-d" class="geo-svg"><title id="py23-t">A cuboid with its longest diagonal</title><desc id="py23-d">A cuboid drawn in perspective. The front face is 4 centimetres wide and 7 centimetres tall, and the cuboid is 5 centimetres deep. A thick line joins the bottom front left corner to the top back right corner and is marked with a question mark.</desc><g transform="translate(30,0)"><polygon points="30,80 180,80 250,35 100,35" fill="#e4eefb"/><polygon points="180,80 180,160 250,115 250,35" fill="#cfe0f6"/><line class="ln" x1="100" y1="115" x2="250" y2="115" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="100" y2="35" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="30" y2="160" style="stroke-dasharray:6 5;stroke-width:2.5"/><polygon points="30,160 180,160 180,80 30,80" fill="#e4eefb" stroke="#0f2440" stroke-width="3"/><line class="ln" x1="30" y1="80" x2="100" y2="35"/><line class="ln" x1="180" y1="80" x2="250" y2="35"/><line class="ln" x1="180" y1="160" x2="250" y2="115"/><line class="ln" x1="100" y1="35" x2="250" y2="35"/><line class="ln" x1="250" y1="35" x2="250" y2="115"/><line x1="30" y1="160" x2="250" y2="35" stroke="#ad1f5c" stroke-width="4" stroke-linecap="round"/><text class="svg-t" style="font-size:17px" x="105" y="182" text-anchor="middle">4 cm</text><text class="svg-t" style="font-size:17px" x="22" y="125" text-anchor="end">7 cm</text><text class="svg-t" style="font-size:17px" x="232" y="152" text-anchor="start">5 cm</text><text class="svg-t" style="font-size:18px" x="140" y="124" text-anchor="middle">?</text></g></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>x&sup2; = 4&sup2; + 5&sup2; + 7&sup2;.</li></ol>
+      <ul class="wrong"><li data-if="16">That is 4 + 5 + 7. Square, add, then take the root.</li><li data-if="90">That is x&sup2;. Take the square root.</li><li data-if="6.4">That is only the base diagonal, &radic;41. Include the height 7 as well.</li></ul>
+      <div class="solution"><p>16 + 25 + 49 = 90, and &radic;90 = 9.486&hellip; &asymp; 9.5 cm.</p></div>
+    </div>
+    <div class="q" data-calc="yes" data-answers="7.1" data-mode="value">
+      <p class="qtext">A room is 4 m long, 5 m wide and 3 m high. What is the longest straight pole that fits inside it, in m, to 1 decimal place?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 195" role="img" aria-labelledby="py24-t py24-d" class="geo-svg"><title id="py24-t">A room as a cuboid with its longest diagonal</title><desc id="py24-d">A cuboid drawn in perspective. The front face is 4 metres wide and 3 metres tall, and the cuboid is 5 metres deep. It represents a room. A thick line joins the bottom front left corner to the top back right corner and is marked with a question mark.</desc><g transform="translate(30,0)"><polygon points="30,80 180,80 250,35 100,35" fill="#e4eefb"/><polygon points="180,80 180,160 250,115 250,35" fill="#cfe0f6"/><line class="ln" x1="100" y1="115" x2="250" y2="115" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="100" y2="35" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="30" y2="160" style="stroke-dasharray:6 5;stroke-width:2.5"/><polygon points="30,160 180,160 180,80 30,80" fill="#e4eefb" stroke="#0f2440" stroke-width="3"/><line class="ln" x1="30" y1="80" x2="100" y2="35"/><line class="ln" x1="180" y1="80" x2="250" y2="35"/><line class="ln" x1="180" y1="160" x2="250" y2="115"/><line class="ln" x1="100" y1="35" x2="250" y2="35"/><line class="ln" x1="250" y1="35" x2="250" y2="115"/><line x1="30" y1="160" x2="250" y2="35" stroke="#ad1f5c" stroke-width="4" stroke-linecap="round"/><text class="svg-t" style="font-size:17px" x="105" y="182" text-anchor="middle">4 m</text><text class="svg-t" style="font-size:17px" x="22" y="125" text-anchor="end">3 m</text><text class="svg-t" style="font-size:17px" x="232" y="152" text-anchor="start">5 m</text><text class="svg-t" style="font-size:18px" x="140" y="124" text-anchor="middle">?</text></g></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>The pole goes from a floor corner to the opposite corner of the ceiling.</li></ol>
+      <ul class="wrong"><li data-if="12">That is 4 + 5 + 3. Square, add, then take the root.</li><li data-if="50">That is x&sup2;. Take the square root.</li><li data-if="6.4">That is the diagonal of the floor only. The pole rises 3 m as well.</li></ul>
+      <div class="solution"><p>16 + 25 + 9 = 50, and &radic;50 = 7.071&hellip; &asymp; 7.1 m.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">The base of a cuboid has a diagonal of 10 cm. The cuboid is 24 cm high. Find the longest line inside it, in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 195" role="img" aria-labelledby="py25-t py25-d" class="geo-svg"><title id="py25-t">A cuboid with a base diagonal and its longest diagonal</title><desc id="py25-d">A cuboid drawn in perspective and 24 centimetres tall. A dashed line across the base, from the front left corner to the back right corner, is 10 centimetres. A thick line from the bottom front left corner to the top back right corner is marked with a question mark.</desc><g transform="translate(30,0)"><polygon points="30,80 180,80 250,35 100,35" fill="#e4eefb"/><polygon points="180,80 180,160 250,115 250,35" fill="#cfe0f6"/><line class="ln" x1="100" y1="115" x2="250" y2="115" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="100" y2="35" style="stroke-dasharray:6 5;stroke-width:2.5"/><line class="ln" x1="100" y1="115" x2="30" y2="160" style="stroke-dasharray:6 5;stroke-width:2.5"/><polygon points="30,160 180,160 180,80 30,80" fill="#e4eefb" stroke="#0f2440" stroke-width="3"/><line class="ln" x1="30" y1="80" x2="100" y2="35"/><line class="ln" x1="180" y1="80" x2="250" y2="35"/><line class="ln" x1="180" y1="160" x2="250" y2="115"/><line class="ln" x1="100" y1="35" x2="250" y2="35"/><line class="ln" x1="250" y1="35" x2="250" y2="115"/><line x1="30" y1="160" x2="250" y2="115" stroke="#0f2440" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="30" y1="160" x2="250" y2="35" stroke="#ad1f5c" stroke-width="4" stroke-linecap="round"/><text class="svg-t" style="font-size:17px" x="22" y="125" text-anchor="end">24 cm</text><text class="svg-t" style="font-size:14px" x="150" y="152" text-anchor="middle">10 cm</text><text class="svg-t" style="font-size:18px" x="140" y="124" text-anchor="middle">?</text></g></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>You already have the base diagonal, so one use of Pythagoras is enough.</li></ol>
+      <ul class="wrong"><li data-if="34">That is 10 + 24. Square, add, then take the root.</li><li data-if="676">That is x&sup2;. Take the square root.</li></ul>
+      <div class="solution"><p>100 + 576 = 676, and &radic;676 = 26 cm. (A 5, 12, 13 triple doubled.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;The shorter sides are 6 and 8, so the hypotenuse is 6 + 8 = 14.&rdquo; What went wrong?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 199" role="img" aria-labelledby="py26-t py26-d" class="geo-svg"><title id="py26-t">Right-angled triangle with shorter sides 8 and 6</title><desc id="py26-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 8 and the vertical shorter side is 6. The hypotenuse is marked with a question mark.</desc><polygon points="70,163 260,163 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,163 84,149 70,149"/><text class="svg-t" style="font-size:17px" x="165" y="185" text-anchor="middle">8</text><text class="svg-t" style="font-size:17px" x="60" y="97.5" text-anchor="end">6</text><text class="svg-t" style="font-size:17px" x="177" y="83.5" text-anchor="start">?</text></svg></figure>
+      <ul class="options">
+        <li data-correct>He added the lengths. Pythagoras adds the <i>squares</i>: 36 + 64 = 100, so it is 10.</li>
+        <li data-why="If 6 + 8 = 14 were the hypotenuse, the two short sides would lie flat in a straight line. The hypotenuse must be shorter than the two sides added together.">14 is correct because the hypotenuse is the longest side</li>
+        <li data-why="The triangle is fine. The error is in the method.">The sides cannot make a triangle</li>
+      </ul>
+      <ol class="ladder"><li>Sense check: the hypotenuse is longer than each shorter side but shorter than the two added together. Does 10 fit between 8 and 14?</li></ol>
+      <div class="solution"><p>Correct: &radic;(36 + 64) = &radic;100 = 10.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> &ldquo;6&sup2; + 8&sup2; = 100, so the hypotenuse is 100.&rdquo; What went wrong?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 199" role="img" aria-labelledby="py27-t py27-d" class="geo-svg"><title id="py27-t">Right-angled triangle with shorter sides 8 and 6</title><desc id="py27-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 8 and the vertical shorter side is 6. The hypotenuse is marked with a question mark.</desc><polygon points="70,163 260,163 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,163 84,149 70,149"/><text class="svg-t" style="font-size:17px" x="165" y="185" text-anchor="middle">8</text><text class="svg-t" style="font-size:17px" x="60" y="97.5" text-anchor="end">6</text><text class="svg-t" style="font-size:17px" x="177" y="83.5" text-anchor="start">?</text></svg></figure>
+      <ul class="options">
+        <li data-why="Her sum is fine. The mistake is the last step.">She added wrongly</li>
+        <li data-correct>She stopped at c&sup2;. She needed to take the square root: &radic;100 = 10.</li>
+        <li data-why="Pythagoras does apply to a triangle with sides 6 and 8. She needs the final step.">Pythagoras does not apply here</li>
+      </ul>
+      <ol class="ladder"><li>Check the size: could the hypotenuse of a triangle with sides 6 and 8 really be 100?</li></ol>
+      <div class="solution"><p>c&sup2; = 100 means c = 10.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <p class="intro">Hypotenuse or shorter side? Add or subtract? Choosing is part of the job.</p>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">The shorter sides of a right-angled triangle are 20 cm and 21 cm. How long is the hypotenuse, in cm?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 237" role="img" aria-labelledby="py28-t py28-d" class="geo-svg"><title id="py28-t">Right-angled triangle with shorter sides 21 cm and 20 cm</title><desc id="py28-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 21 centimetres and the vertical shorter side is 20 centimetres. The hypotenuse is marked with a question mark.</desc><polygon points="70,201 260,201 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,201 84,187 70,187"/><text class="svg-t" style="font-size:17px" x="165" y="223" text-anchor="middle">21 cm</text><text class="svg-t" style="font-size:17px" x="60" y="116.5" text-anchor="end">20 cm</text><text class="svg-t" style="font-size:17px" x="177" y="102.5" text-anchor="start">?</text></svg></figure>
+      <ol class="ladder"><li>400 + 441 = ?</li></ol>
+      <ul class="wrong"><li data-if="41">That is 20 + 21. Square, add, square root.</li><li data-if="841">That is c&sup2;. Take the square root.</li></ul>
+      <div class="solution"><p>400 + 441 = 841 and &radic;841 = 29 cm.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The hypotenuse is 15 cm and one shorter side is 9 cm. Find the other shorter side, in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 246" role="img" aria-labelledby="py29-t py29-d" class="geo-svg"><title id="py29-t">Right-angled triangle with hypotenuse 15 cm and a side of 9 cm</title><desc id="py29-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 9 centimetres. The vertical shorter side is marked with a question mark. The hypotenuse is 15 centimetres.</desc><polygon points="70,210 212.5,210 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,210 84,196 70,196"/><text class="svg-t" style="font-size:17px" x="141.3" y="232" text-anchor="middle">9 cm</text><text class="svg-t" style="font-size:17px" x="60" y="121" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="153.3" y="107" text-anchor="start">15 cm</text></svg></figure>
+      <ol class="ladder"><li>You are finding a shorter side, so subtract: 225 &minus; 81.</li></ol>
+      <ul class="wrong"><li data-if="17.5">You added. The other side must be shorter than 15 cm.</li></ul>
+      <div class="solution"><p>225 &minus; 81 = 144 and &radic;144 = 12 cm. (A 3, 4, 5 triangle times 3.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a Pythagorean triple?</p>
+      <ul class="options">
+        <li data-why="36 + 49 = 85, but 8&sup2; = 64.">6, 7, 8</li>
+        <li data-correct>8, 15, 17</li>
+        <li data-why="81 + 100 = 181, but 11&sup2; = 121.">9, 10, 11</li>
+      </ul>
+      <ol class="ladder"><li>Test each: do the two smaller squares add to the biggest square?</li></ol>
+      <div class="solution"><p>64 + 225 = 289 = 17&sup2;.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">The shorter sides of a right-angled triangle are 1.5 m and 2 m. Find the hypotenuse, in m.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 199" role="img" aria-labelledby="py30-t py30-d" class="geo-svg"><title id="py30-t">Right-angled triangle with shorter sides 2 m and 1.5 m</title><desc id="py30-d">A right-angled triangle with the right angle at the bottom left. The horizontal shorter side is 2 metres and the vertical shorter side is 1.5 metres. The hypotenuse is marked with a question mark.</desc><polygon points="70,163 260,163 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,163 84,149 70,149"/><text class="svg-t" style="font-size:17px" x="165" y="185" text-anchor="middle">2 m</text><text class="svg-t" style="font-size:17px" x="60" y="97.5" text-anchor="end">1.5 m</text><text class="svg-t" style="font-size:17px" x="177" y="83.5" text-anchor="start">?</text></svg></figure>
+      <ol class="ladder"><li>1.5&sup2; = 2.25 and 2&sup2; = 4.</li></ol>
+      <ul class="wrong"><li data-if="3.5">That is 1.5 + 2. Square, add, square root.</li><li data-if="6.25">That is c&sup2;. Take the square root.</li></ul>
+      <div class="solution"><p>2.25 + 4 = 6.25 and &radic;6.25 = 2.5 m. (It is a 3, 4, 5 triangle halved.)</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">The two shorter sides of a right-angled triangle are in the ratio 3 : 4, and the longer of them is 12 cm. Find the hypotenuse, in cm.</p>
+      <ol class="ladder"><li>The 4 parts are 12 cm, so each part is 3 cm. The shorter of the two sides is 3 parts.</li><li>Then it is a 9, 12, ? triangle.</li></ol>
+      <ul class="wrong"><li data-if="12">That is the longer of the two shorter sides. The hypotenuse is longer than both, so find the other side (9 cm) and use Pythagoras.</li></ul>
+      <div class="solution"><p>The other side is 9 cm. 81 + 144 = 225 and &radic;225 = 15 cm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Show your working. The marks tell you how many steps to write.</p>
+    <div class="q" data-answers="50" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] A television screen is 40 cm wide and 30 cm tall. Work out the length of its diagonal, in cm.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 206" role="img" aria-labelledby="py17-t py17-d" class="geo-svg"><title id="py17-t">A television screen with its diagonal</title><desc id="py17-d">A rectangle representing a television screen, 40 centimetres wide and 30 centimetres tall, with a dashed diagonal from the bottom left to the top right marked with a question mark.</desc><rect x="60" y="22" width="200" height="150" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><line class="ln" x1="60" y1="172" x2="260" y2="22" style="stroke-dasharray:6 5;stroke-width:2.5"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="74,172 74,158 60,158"/><text class="svg-t" style="font-size:17px" x="160" y="194" text-anchor="middle">40 cm</text><text class="svg-t" style="font-size:17px" x="52" y="102" text-anchor="end">30 cm</text><text class="svg-t" style="font-size:17px" x="150" y="85" text-anchor="end">?</text></svg></figure>
+      <ol class="ladder"><li>The diagonal is the hypotenuse of a right-angled triangle.</li><li>1600 + 900 = ?</li></ol>
+      <ul class="wrong"><li data-if="70">That is 40 + 30. Square each, add, then take the square root.</li><li data-if="2500">That is the square. Take the square root.</li></ul>
+      <div class="solution">
+        <p>c&sup2; = 40&sup2; + 30&sup2; = 1600 + 900 = 2500, so c = 50 cm. (A 3, 4, 5 triangle times 10.)</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using Pythagoras: c&sup2; = 40&sup2; + 30&sup2;</li>
+          <li><b>M1</b> for 1600 + 900 = 2500</li>
+          <li><b>A1</b> for c = 50</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] A flagpole is held upright by a wire 13 m long from the top to a point on the ground 5 m from the base of the pole. How tall is the pole, in m?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="py20-t py20-d" class="geo-svg"><title id="py20-t">A flagpole held up by a wire</title><desc id="py20-d">A vertical flagpole stands on level ground. A wire 13 metres long runs from the top of the pole to a point on the ground 5 metres from the base of the pole. The height of the pole is marked with a question mark.</desc><rect x="56" y="34" width="8" height="126" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><line class="ln" x1="20" y1="160" x2="310" y2="160"/><line class="ln" x1="60" y1="40" x2="110" y2="160" style="stroke-width:4"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="74,160 74,146 60,146"/><text class="svg-t" style="font-size:17px" x="85" y="184" text-anchor="middle">5 m</text><text class="svg-t" style="font-size:17px" x="50" y="105" text-anchor="end">?</text><text class="svg-t" style="font-size:17px" x="95" y="94" text-anchor="start">13 m</text></svg></figure>
+      <ol class="ladder"><li>The wire is the hypotenuse. You want a shorter side: subtract.</li></ol>
+      <ul class="wrong"><li data-if="13.9">You added the squares. The pole is shorter than the wire.</li><li data-if="8">That is 13 &minus; 5. Lengths do not subtract: work with squares.</li></ul>
+      <div class="solution">
+        <p>13&sup2; &minus; 5&sup2; = 169 &minus; 25 = 144, so the pole is 12 m tall.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using Pythagoras to find a shorter side: 13&sup2; &minus; 5&sup2;</li>
+          <li><b>M1</b> for 169 &minus; 25 = 144</li>
+          <li><b>A1</b> for 12</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Work out the area of the right-angled triangle formed by the pole, the ground and the wire, in m&sup2;.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="py21-t py21-d" class="geo-svg"><title id="py21-t">The triangle made by a pole, the ground and a wire</title><desc id="py21-d">A vertical flagpole stands on level ground with a right angle at its base. A wire 13 metres long runs from the top of the pole to the ground 5 metres from the base. The triangle formed by the pole, the ground and the wire is shaded.</desc><polygon points="60,40 110,160 60,160" fill="#e1f3e6" stroke="none"/><rect x="56" y="34" width="8" height="126" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><line class="ln" x1="20" y1="160" x2="310" y2="160"/><line class="ln" x1="60" y1="40" x2="110" y2="160" style="stroke-width:4"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="74,160 74,146 60,146"/><text class="svg-t" style="font-size:17px" x="85" y="184" text-anchor="middle">5 m</text><text class="svg-t" style="font-size:17px" x="50" y="105" text-anchor="end">pole</text><text class="svg-t" style="font-size:17px" x="95" y="94" text-anchor="start">13 m</text></svg></figure>
+      <ol class="ladder"><li>The pole and the ground meet at a right angle, so they are the base and the height.</li><li>Area of a triangle = {frac:1/2} &times; base &times; height. Use 5 and your answer to (b).</li></ol>
+      <ul class="wrong"><li data-if="60">That is 5 &times; 12, the area of a rectangle. A triangle is half of that.</li><li data-if="32.5">That uses the wire (13) as a base. Use the two sides that meet at the right angle: 5 and 12.</li></ul>
+      <div class="solution">
+        <p>{frac:1/2} &times; 5 &times; 12 = 30 m&sup2;.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using the pole (12 m) and the ground (5 m) as the base and height</li>
+          <li><b>M1</b> for {frac:1/2} &times; 5 &times; 12</li>
+          <li><b>A1</b> for 30</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Squares are areas.</b> The first figure shows a square on each side. The two smaller areas add up to the big one: 9 + 16 = 25. That is one example. The proof above shows why it works for every right-angled triangle.</li>
+      <li><b>Adding vs subtracting.</b> The hypotenuse is the biggest, so it stands alone on one side. Finding it, you add. Finding anything else, you subtract.</li>
+      <li><b>Square root undoes square.</b> The theorem gives c&sup2;, and the square root undoes the squaring to give c.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Adding the lengths instead of the squares.</li>
+      <li>Stopping at c&sup2; and forgetting the square root.</li>
+      <li>Adding when you are finding a shorter side.</li>
+      <li>Using Pythagoras on a triangle with no right angle.</li>
+      <li>Rounding too early.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Going further</h2>
+    <p class="muted">Higher tier: both questions use surds.</p>
+    <div class="q" data-tier="H" data-answers="3√2;3sqrt2;3sqrt(2)" data-mode="exact">
+      <p class="qtext">A right-angled triangle has two shorter sides, both 3 cm. Find the exact length of the hypotenuse as a {term:surd}. (Type it like 2√7 or 2sqrt7.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 246" role="img" aria-labelledby="py31-t py31-d" class="geo-svg"><title id="py31-t">Right-angled triangle with two shorter sides of 3 cm</title><desc id="py31-d">A right-angled triangle with the right angle at the bottom left. Both shorter sides are 3 centimetres. The hypotenuse is marked with a question mark.</desc><polygon points="70,210 260,210 70,20" fill="#e1f3e6" stroke="#0f2440" stroke-width="3" stroke-linejoin="round"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="84,210 84,196 70,196"/><text class="svg-t" style="font-size:17px" x="165" y="232" text-anchor="middle">3 cm</text><text class="svg-t" style="font-size:17px" x="60" y="121" text-anchor="end">3 cm</text><text class="svg-t" style="font-size:17px" x="177" y="107" text-anchor="start">?</text></svg></figure>
+      <ol class="ladder"><li>c&sup2; = 9 + 9 = 18, so c = &radic;18.</li><li>Simplify: &radic;18 = &radic;9 &times; &radic;2.</li></ol>
+      <ul class="wrong"><li data-if="√18;sqrt18">Correct, but it can be simplified: &radic;18 = 3&radic;2.</li></ul>
+      <div class="solution"><p>&radic;18 = &radic;(9 &times; 2) = 3&radic;2 cm, about 4.24 cm.</p></div>
+    </div>
+    <div class="q" data-tier="H" data-answers="5√2;5sqrt2;5sqrt(2)" data-mode="exact">
+      <p class="qtext">A square has sides of 5 cm. Find the exact length of its diagonal. (Type it like 2√7 or 2sqrt7.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 196" role="img" aria-labelledby="py18-t py18-d" class="geo-svg"><title id="py18-t">A square with its diagonal</title><desc id="py18-d">A square with sides of 5 centimetres. A dashed diagonal joins the bottom left corner to the top right corner and is marked with a question mark.</desc><rect x="90" y="22" width="140" height="140" fill="#e1f3e6" stroke="#0f2440" stroke-width="3"/><line class="ln" x1="90" y1="162" x2="230" y2="22" style="stroke-dasharray:6 5;stroke-width:2.5"/><polyline fill="none" stroke="#0f2440" stroke-width="2" points="104,162 104,148 90,148"/><text class="svg-t" style="font-size:17px" x="160" y="184" text-anchor="middle">5 cm</text><text class="svg-t" style="font-size:17px" x="150" y="80" text-anchor="end">?</text></svg></figure>
+      <ol class="ladder"><li>The diagonal is the hypotenuse of a right-angled triangle with shorter sides 5 cm and 5 cm.</li></ol>
+      <div class="solution"><p>c&sup2; = 25 + 25 = 50, so c = &radic;50 = 5&radic;2 cm.</p></div>
+    </div>
+  
+    {know-more}
+  </div>
+</section>
+
+<section class="ckw"><div class="wrap narrow"><h2>Check your knowledge: on the job</h2><p class="intro">Real jobs from the building trades: plumbing, electrics and carpentry.</p><div class="q" data-answers="100" data-mode="value"><p class="qtext">To check that a corner of a room is square, a fitter marks a point 60 cm along one wall and a point 80 cm along the other wall. For the corner to be a right angle, how far apart, in centimetres, should the two marks be?</p><figure class="figure qfig"><svg viewBox="0 0 320 160" role="img" aria-labelledby="oj-py-1-t oj-py-1-d" class="geo-svg"><title id="oj-py-1-t">Checking a corner is square</title><desc id="oj-py-1-d">A right-angled triangle for the corner of a room. The two short sides run along the walls and are labelled 60 centimetres and 80 centimetres. The long side joins the two marks and is labelled with a question mark.</desc><path d="M50 145 L210 145 L50 25 Z" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><path d="M50 133 h12 v12 h-12" fill="none" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:13px" x="130" y="160" text-anchor="middle">80 cm</text><text class="svg-t" style="font-size:13px" x="42" y="90" text-anchor="end">60 cm</text><text class="svg-t" style="font-size:13px" x="150" y="78" text-anchor="start">? cm</text></svg></figure><ol class="ladder"><li>Look at the triangle. Which side is the one you are finding, the longest side or a shorter side?</li><li>The two marks and the corner make a right-angled triangle. Use a&sup2; + b&sup2; = c&sup2;.</li><li>Work out 60&sup2; + 80&sup2;, then take the square root.</li></ol><ul class="wrong"><li data-if="140">You added the two lengths. Square them, add, then take the square root.</li><li data-if="20">You subtracted. The distance between the marks is the longest side, so add the squares.</li></ul><div class="solution"><p>60&sup2; + 80&sup2; = 3600 + 6400 = 10 000. The square root of 10 000 is 100, so the marks should be 100 cm apart. (This is a 3-4-5 triangle made 20 times bigger: 60 : 80 : 100.)</p></div></div>
+<div class="q" data-answers="3" data-mode="value"><p class="qtext">A pipe has to run diagonally across a rectangular floor, from one corner to the opposite corner. The floor is 2.4 m long and 1.8 m wide. How long is the diagonal pipe, in metres?</p><ol class="ladder"><li>Sketch the floor and draw the diagonal. What shape do you get?</li><li>The diagonal is the longest side of a right-angled triangle with sides 2.4 m and 1.8 m.</li><li>Work out 2.4&sup2; + 1.8&sup2; and take the square root.</li></ol><ul class="wrong"><li data-if="4.2">You added 2.4 and 1.8. Square each length first, add, then take the square root.</li><li data-if="9">That is 2.4&sup2; + 1.8&sup2; before the square root. Take the square root to get the length.</li></ul><div class="solution"><p>2.4&sup2; + 1.8&sup2; = 5.76 + 3.24 = 9. The square root of 9 is 3, so the pipe is 3 m long. (Sense check: 3 is longer than 2.4 and shorter than 2.4 + 1.8 = 4.2 &#10003;.)</p></div></div>
+<div class="q" data-calc="yes" data-answers="3.82" data-mode="value"><p class="qtext">A 4 m ladder leans against a vertical wall. Its foot is 1.2 m from the wall. How high up the wall does it reach? Give your answer in metres, to 2 decimal places.</p><ol class="ladder"><li>The ladder is the longest side of the triangle. Which side are you finding?</li><li>The height is a shorter side, so subtract: c&sup2; &minus; a&sup2;.</li><li>Work out 4&sup2; &minus; 1.2&sup2;, then take the square root.</li></ol><ul class="wrong"><li data-if="2.8">You subtracted the lengths. Square them first, subtract, then take the square root.</li><li data-if="4.18">You added the squares. The ladder is the longest side, so subtract to find a shorter side.</li></ul><div class="solution"><p>height&sup2; = 4&sup2; &minus; 1.2&sup2; = 16 &minus; 1.44 = 14.56. The square root of 14.56 is 3.8157..., so the ladder reaches 3.82 m (2 d.p.).</p></div></div>
+<div class="q" data-answers="3.00" data-mode="value" data-marks="3"><p class="qtext">[3 marks] A copper pipe runs along a wall, then goes diagonally to a higher run, then carries on along the wall. The diagonal piece goes 320 mm along and 240 mm up. Copper pipe costs &pound;7.50 per metre. How much does the diagonal piece cost, in pounds? Type it like 42.75.</p><figure class="figure qfig"><svg viewBox="0 0 320 170" role="img" aria-labelledby="oj-py-2-t oj-py-2-d" class="geo-svg"><title id="oj-py-2-t">A pipe offset</title><desc id="oj-py-2-d">A pipe runs along a lower level, then climbs diagonally to a higher level and carries on. The sideways distance of the diagonal piece is labelled 320 millimetres and the height gained is labelled 240 millimetres. The length of the diagonal piece is labelled with a question mark.</desc><polyline points="10,145 70,145 250,10 310,10" fill="none" stroke="#0f2440" stroke-width="4"/><line x1="70" y1="145" x2="250" y2="145" stroke="#0f2440" stroke-width="2" stroke-dasharray="4 4" stroke-width="1.5"/><line x1="250" y1="145" x2="250" y2="10" stroke="#0f2440" stroke-width="2" stroke-dasharray="4 4" stroke-width="1.5"/><text class="svg-t" style="font-size:13px" x="160" y="163" text-anchor="middle">320 mm</text><text class="svg-t" style="font-size:13px" x="256" y="82" text-anchor="start">240 mm</text><text class="svg-t" style="font-size:13px" x="150" y="62" text-anchor="end">? mm</text></svg></figure><ol class="ladder"><li>Look at the diagram. The diagonal piece is the longest side of a right-angled triangle. Find its length first, in millimetres.</li><li>Use a&sup2; + b&sup2; = c&sup2; with 320 and 240, then change millimetres to metres.</li><li>Multiply the length in metres by &pound;7.50.</li></ol><ul class="wrong"><li data-if="4.2">You used 560 mm (320 + 240). Use Pythagoras for the diagonal length instead.</li><li data-if="0.4">That is the length in metres. The question asks for the cost.</li></ul><div class="solution">
+        <p>320&sup2; + 240&sup2; = 102 400 + 57 600 = 160 000. The square root of 160 000 is 400 mm = 0.4 m. Cost = 0.4 &times; 7.50 = &pound;3.00.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for 320&sup2; + 240&sup2; = 160 000</li>
+          <li><b>M1</b> for 400 mm = 0.4 m and multiplying by 7.50</li>
+          <li><b>A1</b> for &pound;3.00</li>
+        </ul>
+      </div></div>
+<div class="q" data-answers="4.5" data-mode="value"><p class="qtext">A shed roof has a rafter that runs from the top of the wall up to the ridge. It goes 3.6 m across and rises 2.7 m. How long is the rafter, in metres?</p><ol class="ladder"><li>Sketch the rafter as the sloping side of a right-angled triangle. Is it the longest side?</li><li>The sloping side is the longest, so add the squares of the other two sides.</li><li>Work out 3.6&sup2; + 2.7&sup2; and take the square root.</li></ol><ul class="wrong"><li data-if="6.3">You added 3.6 and 2.7. Square each, add, then take the square root.</li><li data-if="2.38">You subtracted the squares. The rafter is the longest side, so add them.</li></ul><div class="solution"><p>3.6&sup2; + 2.7&sup2; = 12.96 + 7.29 = 20.25. The square root of 20.25 is 4.5, so the rafter is 4.5 m long. (It is a 3-4-5 triangle: 2.7 : 3.6 : 4.5 is 3 : 4 : 5 times 0.9 &#10003;.)</p></div></div><div class="q" data-answers="4" data-mode="value"><p class="qtext">An electrician fits a steel brace diagonally across a rectangular cable-tray frame, from the bottom left corner to the top right corner. The frame is 3.2 m wide and 2.4 m high. How long is the brace, in metres?</p><ol class="ladder"><li>Sketch the frame and draw the diagonal. What shape do you get? Is the brace the longest side?</li><li>The brace is the longest side of a right-angled triangle with sides 3.2 m and 2.4 m. Use a&sup2; + b&sup2; = c&sup2;.</li><li>Work out 3.2&sup2; + 2.4&sup2; and take the square root.</li></ol><ul class="wrong"><li data-if="5.6">You added 3.2 and 2.4. Square each length first, add, then take the square root.</li><li data-if="16">That is 3.2&sup2; + 2.4&sup2; before the square root. Take the square root to get the length.</li></ul><div class="solution"><p>3.2&sup2; + 2.4&sup2; = 10.24 + 5.76 = 16. The square root of 16 is 4, so the brace is 4 m long. (It is a 3-4-5 triangle: 2.4 : 3.2 : 4 is 3 : 4 : 5 times 0.8 &#10003;.)</p></div></div>
+<div class="q" data-answers="2.1" data-mode="value"><p class="qtext">A 3.5 m length of conduit is fixed diagonally up a wall. It reaches 2.8 m up the wall. How far along the wall does it go, in metres?</p><ol class="ladder"><li>The conduit is the longest side of the triangle. Which side are you finding?</li><li>You are finding a shorter side, so subtract the squares: c&sup2; &minus; a&sup2;.</li><li>Work out 3.5&sup2; &minus; 2.8&sup2;, then take the square root.</li></ol><ul class="wrong"><li data-if="0.7">You subtracted the lengths. Square them first, subtract, then take the square root.</li><li data-if="4.48">You added the squares. The conduit is the longest side, so subtract to find a shorter side.</li></ul><div class="solution"><p>distance&sup2; = 3.5&sup2; &minus; 2.8&sup2; = 12.25 &minus; 7.84 = 4.41. The square root of 4.41 is 2.1, so the conduit goes 2.1 m along the wall. (Sense check: 2.1 is shorter than the 3.5 m conduit &#10003;.)</p></div></div>
+</div></section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="pythagoras">
+      <li><label><input type="checkbox"> pick out the hypotenuse in any right-angled triangle</label></li>
+      <li><label><input type="checkbox"> find the hypotenuse by adding the squares and square-rooting</label></li>
+      <li><label><input type="checkbox"> find a shorter side by subtracting the squares</label></li>
+      <li><label><input type="checkbox"> explain why a&sup2; + b&sup2; = c&sup2; using the two arrangements of four triangles</label></li>
+      <li><label><input type="checkbox"> test whether a triangle is right-angled, acute or obtuse using the converse</label></li>
+      <li><label><input type="checkbox"> find the longest line inside a cuboid</label></li>
+      <li><label><input type="checkbox"> spot a hidden right-angled triangle in a real problem</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

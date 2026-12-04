@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Front matter (print edition)</title>
+<link rel="stylesheet" href="/css/book.css">
+</head>
+<body>
+<!--
+  Front matter for the printed GCSE book (npm run book:docx). Print-only: nothing here is on the website.
+  The words in [SQUARE BRACKETS] are placeholders for the owner and are never invented here. Fill them in this file, then rebuild.
+  "How to use this book" is written for paper: there is nothing about screens, buttons or typing in it.
+  Parts that depend on how the book is built carry data-print-if="...": the element is printed only when every word is in force.
+  The words (featuresFor in scripts/print/render.mjs): hints | no-hints, all-hints | first-hint (with hints), full-answers | short-answers,
+  slips | no-slips. A tier book is short-answers and first-hint unless built with --full-answers or --all-hints.
+  Whatever the build leaves out, this text must not mention; the build reports frontNeedsEdit if it does.
+-->
+<main class="book">
+
+<section class="print-title">
+  <h1>GCSE Mathematics</h1>
+  <p class="lead">Foundation and Higher</p>
+  <p class="lead">Maths Courses</p>
+  <p>First edition, 2026</p>
+</section>
+
+<section class="print-copyright">
+  <p>&copy; 2026 Maths Courses</p>
+  <p>All rights reserved. No part of this book may be reproduced without the written permission of the author.</p>
+  <p>ISBN [ISBN]</p>
+  <p>Independently published</p>
+</section>
+
+<section class="print-how">
+  <h2>How to use this book</h2>
+  <div class="key">
+    <p><b>The short version:</b> work through a chapter in order. Do the questions on paper. Check each answer at the back. <span data-print-if="hints">If you are stuck, use the hints. </span>Nothing in this book needs a computer.</p>
+  </div>
+
+  <h3>How a chapter is laid out</h3>
+  <ul>
+    <li><b>Before you start</b> says what the topic stands on. Maths is built like a pyramid, and each chapter rests on the ones below it. If the &ldquo;Last time&rdquo; questions feel shaky, go back to that chapter first.</li>
+    <li><b>Words you need</b> lists the new words. Each is explained again in the Glossary at the back.</li>
+    <li>A short <b>explanation</b> and a <b>worked example</b> come next, then an example you finish yourself (<b>Now you finish it</b>).</li>
+    <li>After every chunk there is a <b>Check your knowledge</b> set.</li>
+    <li><b>Flip it</b> runs the topic backwards. <b>Exam style</b> questions show their marks.</li>
+    <li>The chapter ends with an <b>I can&hellip;</b> list. Tick a box when you can do it without looking, then come back in a week and tick again.</li>
+  </ul>
+
+  <h3>Question numbers</h3>
+  <p>Question 7.12 is question 12 in Chapter 7. Its answer is in the Answers section at the back under 7.12<span data-print-if="hints all-hints">, and its hints are in the Hints section under 7.12</span><span data-print-if="hints first-hint">, and its hint is in the Hints section under 7.12</span>. The mixed practice papers at the end of the chapters are numbered in the same way.</p>
+
+  <h3 data-print-if="hints">When you are stuck: the hints</h3>
+  <h3 data-print-if="no-hints">When you are stuck</h3>
+  <ol>
+    <li>Read the question again and say what it is asking.</li>
+    <li data-print-if="hints all-hints">Turn to the Hints section and read Hint 1 only. Try again.</li>
+    <li data-print-if="hints first-hint">Turn to the Hints section and read the hint for that question. Try again.</li>
+    <li data-print-if="hints all-hints">Still stuck? Read Hint 2, and so on. Each hint gives away a little more.</li>
+    <li data-print-if="hints first-hint">Still stuck? Look back at the worked example in the chapter, then try again.</li>
+    <li data-print-if="no-hints">Look back at the worked example in the chapter, then try again.</li>
+    <li data-print-if="full-answers">Last of all, read the worked answer. Then cover it up and try the question again on a fresh line.</li>
+    <li data-print-if="short-answers">Last of all, check the answer at the back, then try the question again on a fresh line.</li>
+  </ol>
+  <p data-print-if="hints">Using a hint is not cheating. It is how you learn.</p>
+
+  <h3>Checking your answers</h3>
+  <p data-print-if="full-answers">The Answers section gives the answer and a short worked solution for every question.</p>
+  <p data-print-if="full-answers slips">Many answers also have lines that begin &ldquo;If you got&hellip;&rdquo;. These explain the slip that gives a wrong answer, so you can see what went wrong.</p>
+  <p data-print-if="short-answers">The Answers section gives the answer to every question. Questions with marks also show the mark scheme. A written question with no mark scheme shows its worked answer instead.</p>
+  <p>For questions with marks, write your working first, then mark yourself against the mark scheme. M marks are for a correct method, A marks for an accurate answer, B marks are independent marks (no method is needed), and C marks are for explaining clearly.</p>
+  <p>For &ldquo;Now you finish it&rdquo;, the Answers section gives the missing numbers in the order the gaps appear, then a short check.</p>
+
+  <h3>Calculators</h3>
+  <p>Each question says whether a calculator is allowed. For trigonometry, set your calculator to degrees: look for D or DEG on its display and check that sin 30 gives 0.5.</p>
+
+  <h3>Words in the questions</h3>
+  <p>Some questions use everyday words that you may not know. Here are the common ones. The Glossary at the back has the maths words, and the Index tells you which pages to read about each one.</p>
+  <h4>UK money</h4>
+  <ul>
+    <li><b>Pence (p):</b> 100p is &pound;1.</li>
+    <li><b>Wage:</b> pay for each hour or week worked. <b>Salary:</b> a fixed amount of pay for a year.</li>
+    <li><b>Profit:</b> the money you take in, minus your costs. <b>Loss:</b> when your costs are more than the money you take in.</li>
+    <li><b>Discount:</b> money taken off a price. <b>Deposit:</b> part of the price, paid at the start. <b>Commission:</b> extra pay worked out as a percentage of the sales you make. <b>Tip:</b> a thank-you amount added to a bill.</li>
+    <li><b>VAT:</b> a tax added to many prices. <b>Time and a half:</b> pay at 1.5 times the normal rate.</li>
+    <li><b>Call-out fee:</b> a fixed charge for a worker to come to your home.</li>
+  </ul>
+  <h4>Building and trade words</h4>
+  <ul>
+    <li><b>Skirting board:</b> the wooden strip along the bottom of a wall.</li>
+    <li><b>Joist:</b> a beam under a floor. <b>Stud wall:</b> a wall with a wooden frame inside.</li>
+    <li><b>Turf:</b> rolls of ready-grown grass for a lawn.</li>
+    <li><b>Ring and spur:</b> kinds of electrical cable circuit in a house.</li>
+  </ul>
+  <h4>Games, sport and shops</h4>
+  <ul>
+    <li><b>Raffle:</b> a prize draw with numbered tickets.</li>
+    <li><b>5-a-side:</b> football with five players on each team.</li>
+    <li><b>Squash (the drink):</b> a fruit drink you mix with water.</li>
+    <li><b>Sweets:</b> small sugary things to eat (candy, in American English).</li>
+  </ul>
+  <p>Stuck on a word that is not here? Ask a teacher.</p>
+</section>
+
+</main>
+</body>
+</html>

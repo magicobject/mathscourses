@@ -1,0 +1,760 @@
+<main class="book strand-geometry" data-book-page="topic" data-topic="bearings">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Geometry &middot; Foundation, with Higher parts</span>
+      <h1>Bearings</h1>
+      <p class="lead">A bearing is a direction, written as an angle measured clockwise from north. Learn to read and write them, find the way back, draw journeys to scale, and use right-angled triangles to work out where you end up. Then run it backwards to find a bearing from a position.</p>
+      <p class="lead"><b>Where you will use this:</b> a ship or a walker finding the way, a surveyor setting out the corners of a plot, and reading directions off a site plan.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Bearings</span></nav>
+    {prereqs}
+    {words}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="key"><p data-print="Units and rounding"><b>Units and typing</b></p>
+      <p>A bearing is an angle in degrees, measured clockwise from north. It is always written with three figures, so 45&deg; becomes 045&deg; and 5&deg; becomes 005&deg;.<span data-print=""> You can type either 045 or 45 in the answer box.</span></p>
+      <p>Distances are in km or m. When an answer needs rounding, the question says how many decimal places. A bearing rounded to 1 decimal place looks like 053.1.</p>
+      <p>Do not round until the last step. Keep the full number on your calculator, and check it is in degrees mode.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you already know?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer only shows where to look.</p>
+    <p><a href="#s-1-compass-points">Skip to the lesson</a></p>
+<div class="q" data-answers="360" data-mode="value">
+  <p class="qtext">How many degrees are there in a full turn?</p>
+  <ol class="ladder"><li>Think of turning all the way round until you face the same way again.</li><li>It is the same as four quarter turns of 90&deg;.</li></ol>
+  <ul class="wrong"><li data-if="180">That is a half turn, a straight line. A full turn is twice as much.</li><li data-if="90">That is a quarter turn, a right angle. A full turn is four of those.</li></ul>
+  <div class="solution"><p>A full turn is 4 quarter turns: 4 &times; 90 = 360 degrees.</p></div>
+</div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+<div class="q" data-answers="115" data-mode="value">
+  <p class="qtext">Angles on a straight line add up to 180&deg;. One angle is 65&deg;. What is the other angle, in degrees?</p>
+  <ol class="ladder"><li>Angles on a straight line add up to a fixed total.</li><li>Take the angle you know away from 180.</li></ol>
+  <ul class="wrong"><li data-if="25">That looks like 90 &minus; 65. A straight line is 180&deg;, not 90&deg;.</li><li data-if="245">That looks like 180 + 65. Take 65 away from 180.</li></ul>
+  <div class="solution"><p>The two angles add up to 180&deg;. 180 &minus; 65 = 115&deg;.</p></div>
+</div>
+<div class="q" data-answers="70" data-mode="value">
+  <p class="qtext">Two lines are parallel. A third line crosses both. One angle is 70&deg;. What is the alternate angle, in degrees?</p>
+  <ol class="ladder"><li>Alternate angles are in a Z shape, between the parallel lines.</li><li>Alternate angles on parallel lines are equal.</li></ol>
+  <ul class="wrong"><li data-if="110">That is 180 &minus; 70, a co-interior angle. Alternate angles are equal to each other.</li></ul>
+  <div class="solution"><p>Alternate angles on parallel lines are equal, so the angle is 70&deg;.</p></div>
+</div>
+<div class="q" data-answers="1.5" data-mode="value">
+  <p class="qtext">A map has a scale of 1 : 50 000. Two paths are 3 cm apart on the map. How far apart are they in real life, in km?</p>
+  <ol class="ladder"><li>Multiply the distance on the map by 50 000 to get cm.</li><li>Change cm to km: 100 000 cm is 1 km.</li></ol>
+  <ul class="wrong"><li data-if="150000">That is the distance in cm. Divide by 100 000 to change to km.</li><li data-if="1500">That is the distance in metres. Divide by 1000 to change to km.</li></ul>
+  <div class="solution"><p>3 &times; 50 000 = 150 000 cm = 1500 m = 1.5 km.</p></div>
+</div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Compass points</h2>
+    <p>A {term:compass-point|compass} has four main points: north (N), east (E), south (S) and west (W). Between them are north-east (NE), south-east (SE), south-west (SW) and north-west (NW). Each is measured as a turn from north, going <b>clockwise</b> (the way a clock hand goes).</p>
+    <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be1-t be1-d" class="geo-svg"><title id="be1-t">A compass with eight points</title><desc id="be1-d">A circle with eight lines from the centre. They point to north, north-east, east, south-east, south, south-west, west and north-west. Each point is labelled with its three-figure bearing.</desc><circle cx="160" cy="100" r="52" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><line x1="160" y1="100" x2="160" y2="48" stroke="#0f2440" stroke-width="2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="160" y="32" text-anchor="middle">N 000&deg;</text><line x1="160" y1="100" x2="196.8" y2="63.2" stroke="#0f2440" stroke-width="1.2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="203.8" y="60.2" text-anchor="start">NE 045&deg;</text><line x1="160" y1="100" x2="212" y2="100" stroke="#0f2440" stroke-width="2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="222" y="104" text-anchor="start">E 090&deg;</text><line x1="160" y1="100" x2="196.8" y2="136.8" stroke="#0f2440" stroke-width="1.2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="203.8" y="147.8" text-anchor="start">SE 135&deg;</text><line x1="160" y1="100" x2="160" y2="152" stroke="#0f2440" stroke-width="2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="160" y="178" text-anchor="middle">S 180&deg;</text><line x1="160" y1="100" x2="123.2" y2="136.8" stroke="#0f2440" stroke-width="1.2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="116.2" y="147.8" text-anchor="end">SW 225&deg;</text><line x1="160" y1="100" x2="108" y2="100" stroke="#0f2440" stroke-width="2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="98" y="104" text-anchor="end">W 270&deg;</text><line x1="160" y1="100" x2="123.2" y2="63.2" stroke="#0f2440" stroke-width="1.2" stroke-linecap="round"/><text class="svg-t" style="font-size:12px;font-weight:700" x="116.2" y="60.2" text-anchor="end">NW 315&deg;</text><circle cx="160" cy="100" r="3.5" fill="#0f2440" stroke="#fff" stroke-width="1"/></svg><figcaption>The eight compass points and their bearings.</figcaption></figure>
+    <ul class="tick">
+      <li>N is 000&deg;, E is 090&deg;, S is 180&deg; and W is 270&deg;. Each step is a quarter turn of 90&deg;.</li>
+      <li>NE is 045&deg;, SE is 135&deg;, SW is 225&deg; and NW is 315&deg;. Each is half way between two main points.</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> a bearing is measured from north, turning clockwise. North itself is 000&deg;, east is 090&deg;, south is 180&deg; and west is 270&deg;.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A boat sails due south-west. What is its three-figure bearing?</p>
+      <ol class="steps">
+        <li>South is 180&deg; and west is 270&deg;.</li>
+        <li>South-west is half way between them: (180 + 270) / 2 = 225.</li>
+        <li>The bearing is 225&deg;.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A walker heads north-west. What is her three-figure bearing?</p>
+      <ol class="steps">
+        <li>West is <span class="blank" data-answers="270">___</span>&deg; and north is 360&deg; (a full turn, the same as 000&deg;).</li>
+        <li>Half way between them is (<span class="blank" data-answers="270">___</span> + 360) / 2 = <span class="blank" data-answers="315">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>West is 270&deg; and north is 360&deg;. (270 + 360) / 2 = 315. The bearing is 315&deg;.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: compass points</h2>
+<div class="q" data-answers="270" data-mode="value">
+  <p class="qtext">What is the three-figure bearing of due west?</p>
+  <ol class="ladder"><li>Start at north, which is 000&deg;. Turn clockwise. East is one quarter turn.</li><li>West is three quarter turns from north.</li></ol>
+  <ul class="wrong"><li data-if="90">That is east. West is on the other side, three quarter turns from north.</li><li data-if="180">That is south, half a turn from north.</li></ul>
+  <div class="solution"><p>West is three quarter turns clockwise from north: 3 &times; 90 = 270&deg;.</p></div>
+</div>
+<div class="q" data-answers="045" data-mode="value">
+  <p class="qtext">Which three-figure bearing is exactly half way between north (000&deg;) and east (090&deg;)?</p>
+  <ol class="ladder"><li>The bearing half way between two bearings is their average.</li><li>Add 000 and 090, then divide by 2.</li></ol>
+  <ul class="wrong"><li data-if="90">That is east. Half way between north and east is smaller than that.</li><li data-if="450">That looks like adding 360 and 90. North is 000 here, so half way is (0 + 90) / 2.</li></ul>
+  <div class="solution"><p>(0 + 90) / 2 = 45. As a three-figure bearing that is 045&deg;. This is north-east.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Which compass point is on a bearing of 225&deg;?</p>
+  <ul class="options"><li data-correct>South-west</li><li data-why="South-east is 135&deg;, half way between east (090&deg;) and south (180&deg;).">South-east, because 225 is more than 180</li><li data-why="North-west is 315&deg;. 225&deg; is half way between south (180&deg;) and west (270&deg;).">North-west, because 225 is close to 270</li></ul>
+  <ol class="ladder"><li>South is 180&deg; and west is 270&deg;.</li><li>225 is half way between them.</li></ol>
+  <div class="solution"><p>225 is half way between 180 (south) and 270 (west), so the direction is south-west.</p></div>
+</div>
+<div class="q" data-answers="135" data-mode="value">
+  <p class="qtext">A ferry sails due south-east. What is its three-figure bearing?</p>
+  <ol class="ladder"><li>East is 090&deg; and south is 180&deg;.</li><li>South-east is half way between them.</li></ol>
+  <ul class="wrong"><li data-if="315">That is north-west, the opposite way. South-east is between east and south.</li><li data-if="225">That is south-west, between south and west. South-east is between east and south.</li></ul>
+  <div class="solution"><p>(90 + 180) / 2 = 135. The bearing is 135&deg;.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Three-figure bearings</h2>
+    <p>A {term:bearing} tells you the direction from one point to another. To give a bearing you follow three rules.</p>
+    <ul class="tick">
+      <li><b>Start</b> at the point you are travelling <b>from</b>, and draw a north line.</li>
+      <li>Measure the angle <b>clockwise</b> from the north line to the path.</li>
+      <li>Write it with <b>three figures</b>. Put zeros in front if you need them: 70&deg; becomes 070&deg;.</li>
+    </ul>
+    <p>"The bearing of B from A" means start at A. The words after "from" tell you where to start.</p>
+    <div class="key"><p><b>Key idea:</b> three rules: from north, clockwise, three figures. If the angle you can see is measured anticlockwise, take it away from 360&deg; to get the bearing.</p></div>
+    <div class="worked">
+      <h3>Worked example: clockwise angle</h3>
+      <p>Find the bearing of B from A.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be2-t be2-d" class="geo-svg"><title id="be2-t">Finding the bearing of B from A</title><desc id="be2-d">A north line goes up from point A. A line from A goes to point B, to the right of the north line. The angle clockwise from the north line to the line AB is marked 70 degrees.</desc><line x1="160" y1="98" x2="160" y2="36" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="160,35 155.5,45 164.5,45" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="160" y="29" text-anchor="middle">N</text><line x1="160" y1="98" x2="233.3" y2="71.3" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 160 68 A 30 30 0 0 1 188.2 87.7" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="187.5" y="62.7" text-anchor="middle">70&deg;</text><circle cx="160" cy="98" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="172" y="116" text-anchor="middle">A</text><circle cx="233.3" cy="71.3" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="247.4" y="70.2" text-anchor="middle">B</text></svg><figcaption>The angle is measured clockwise from north.</figcaption></figure>
+      <ol class="steps">
+        <li>The angle is measured clockwise from the north line at A. It is 70&deg;.</li>
+        <li>Write it with three figures: 070&deg;.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: anticlockwise angle</h3>
+      <p>Find the bearing of B from A.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be4-t be4-d" class="geo-svg"><title id="be4-t">A bearing measured anticlockwise</title><desc id="be4-d">A north line goes up from point A. A line from A goes to point B, to the left of the north line. The angle between the north line and AB is marked 50 degrees, measured anticlockwise from north.</desc><line x1="160" y1="98" x2="160" y2="36" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="160,35 155.5,45 164.5,45" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="160" y="29" text-anchor="middle">N</text><line x1="160" y1="98" x2="100.2" y2="47.9" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 160 68 A 30 30 0 0 0 137 78.7" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="140.1" y="59.4" text-anchor="middle">50&deg;</text><circle cx="160" cy="98" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="172" y="116" text-anchor="middle">A</text><circle cx="100.2" cy="47.9" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="88.8" y="42.2" text-anchor="middle">B</text></svg><figcaption>Here 50&deg; is measured anticlockwise.</figcaption></figure>
+      <ol class="steps">
+        <li>The angle 50&deg; is measured <b>anticlockwise</b> from north, so it is not the bearing.</li>
+        <li>A full turn is 360&deg;. The bearing is 360 &minus; 50 = 310&deg;.</li>
+        <li>Check: B is to the north-west of A, and 310 is between west (270) and north (360). &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the bearing of B from A when the angle is measured anticlockwise from north and is 35&deg;.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be3-t be3-d" class="geo-svg"><title id="be3-t">A bearing measured the wrong way round</title><desc id="be3-d">A north line goes up from point A. A line from A goes to point B, to the left of the north line. The angle between the north line and AB is marked 35 degrees, measured anticlockwise from north.</desc><line x1="160" y1="98" x2="160" y2="36" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="160,35 155.5,45 164.5,45" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="160" y="29" text-anchor="middle">N</text><line x1="160" y1="98" x2="115.3" y2="34.1" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 160 68 A 30 30 0 0 0 142.8 73.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="145.9" y="57.2" text-anchor="middle">35&deg;</text><circle cx="160" cy="98" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="172" y="116" text-anchor="middle">A</text><circle cx="115.3" cy="34.1" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="106.7" y="25.8" text-anchor="middle">B</text></svg><figcaption>Here 35&deg; is measured anticlockwise.</figcaption></figure>
+      <ol class="steps">
+        <li>Bearing = 360 &minus; <span class="blank" data-answers="35">___</span> = <span class="blank" data-answers="325">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Bearing = 360 &minus; 35 = 325. The bearing is 325&deg;.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three-figure bearings</h2>
+<div class="q" data-type="mc">
+  <p class="qtext">A bearing is always written with&hellip;</p>
+  <ul class="options"><li data-correct>three figures, like 045</li><li data-why="A bearing needs three figures, so 45&deg; is written 045&deg;.">two figures, like 45 or 08, to save space</li><li data-why="Whole-degree bearings use three figures. A decimal only appears when a question asks for 1 decimal place.">four figures with a decimal point, like 045.0, every time</li></ul>
+  <ol class="ladder"><li>Think about how 5&deg; and 45&deg; and 145&deg; would line up.</li><li>They all use the same number of figures.</li></ol>
+  <div class="solution"><p>A bearing is written with three figures: 005&deg;, 045&deg;, 145&deg;. That gives every bearing the same number of figures, so none can be misread.</p></div>
+</div>
+<div class="q" data-answers="128" data-mode="value">
+  <p class="qtext">Find the bearing of B from A, in degrees. The angle is marked.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be5-t be5-d" class="geo-svg"><title id="be5-t">Finding the bearing of B from A</title><desc id="be5-d">A north line goes up from point A. A line from A goes to point B, down and to the right. The angle clockwise from the north line to AB is marked 128 degrees.</desc><line x1="160" y1="98" x2="160" y2="36" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="160,35 155.5,45 164.5,45" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="160" y="29" text-anchor="middle">N</text><line x1="160" y1="98" x2="221.5" y2="146" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 160 68 A 30 30 0 0 1 183.6 116.5" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="203.1" y="81" text-anchor="middle">128&deg;</text><circle cx="160" cy="98" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="172" y="116" text-anchor="middle">A</text><circle cx="221.5" cy="146" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="233.3" y="159.3" text-anchor="middle">B</text></svg><figcaption>The angle is measured clockwise from north.</figcaption></figure>
+  <ol class="ladder"><li>Look at where the angle starts and which way it turns.</li><li>It starts at north and turns clockwise, so it is already the bearing.</li></ol>
+  <ul class="wrong"><li data-if="52">That looks like 180 &minus; 128. The marked angle is already measured clockwise from north, so it is the bearing.</li></ul>
+  <div class="solution"><p>The angle is measured clockwise from north at A, so the bearing is 128&deg;.</p></div>
+</div>
+<div class="q" data-answers="320" data-mode="value">
+  <p class="qtext">Find the bearing of B from A, in degrees. The angle shown is measured anticlockwise from north.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be6-t be6-d" class="geo-svg"><title id="be6-t">A bearing measured anticlockwise</title><desc id="be6-d">A north line goes up from point A. A line from A goes to point B, up and to the left. The angle between the north line and AB is marked 40 degrees, measured anticlockwise from north.</desc><line x1="160" y1="98" x2="160" y2="36" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="160,35 155.5,45 164.5,45" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="160" y="29" text-anchor="middle">N</text><line x1="160" y1="98" x2="109.9" y2="38.2" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 160 68 A 30 30 0 0 0 140.7 75" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="143.9" y="57.8" text-anchor="middle">40&deg;</text><circle cx="160" cy="98" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="172" y="116" text-anchor="middle">A</text><circle cx="109.9" cy="38.2" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="100.2" y="30.8" text-anchor="middle">B</text></svg><figcaption>Here 40&deg; is measured anticlockwise.</figcaption></figure>
+  <ol class="ladder"><li>A bearing is always measured clockwise. Is the marked angle clockwise?</li><li>Take the marked angle away from a full turn.</li></ol>
+  <ul class="wrong"><li data-if="40">That is the anticlockwise angle. A bearing is measured clockwise, so use 360 &minus; 40.</li><li data-if="140">That looks like 180 &minus; 40. A full turn is 360&deg;, not 180&deg;.</li></ul>
+  <div class="solution"><p>360 &minus; 40 = 320. The bearing of B from A is 320&deg;.</p></div>
+</div>
+<div class="q" data-answers="007" data-mode="value">
+  <p class="qtext">A walker on a hill heads off on a path that is 7&deg; clockwise from north. What is her three-figure bearing? Type it with three figures, like 032.</p>
+  <ol class="ladder"><li>The angle is already clockwise from north.</li><li>Make it up to three figures by putting zeros in front.</li></ol>
+  <ul class="wrong"><li data-if="70">That looks like a zero put at the end. Zeros for a three-figure bearing go at the front: 007.</li></ul>
+  <div class="solution"><p>The angle is 7&deg; clockwise from north. As three figures, that is 007&deg;.</p></div>
+</div>
+<div class="q" data-answers="250" data-mode="value">
+  <p class="qtext">A boat is 20&deg; <b>south of due west</b>. West is 270&deg; and south is 180&deg;. What is the three-figure bearing of the boat? (Moving from west towards south means the angle gets smaller.)</p>
+  <ol class="ladder"><li>Picture the compass. Which way does the angle go if you turn from west towards south?</li><li>Take 20 away from 270.</li></ol>
+  <ul class="wrong"><li data-if="290">That is 270 + 20, which is 20&deg; north of west. Going from west towards south makes the bearing smaller.</li></ul>
+  <div class="solution"><p>Turning from west (270&deg;) towards south (180&deg;) makes the bearing smaller. 270 &minus; 20 = 250&deg;.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Back bearings</h2>
+    <p>The bearing of B from A is not the same as the bearing of A from B. The way back has a different bearing. It is called the {term:back-bearing|back bearing}: you point exactly the opposite way, a half turn of 180&deg;.</p>
+    <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be7-t be7-d" class="geo-svg"><title id="be7-t">A bearing and its back bearing</title><desc id="be7-d">Two points A and B. B is up and to the right of A. A north line goes up from each point. The bearing of B from A is marked 060 degrees. The bearing of A from B is marked 240 degrees, measured clockwise from the north line at B.</desc><line x1="105" y1="150" x2="105" y2="100" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="105,99 100.5,109 109.5,109" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="105" y="93" text-anchor="middle">N</text><line x1="200.3" y1="95" x2="200.3" y2="45" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="200.3,44 195.8,54 204.8,54" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="200.3" y="38" text-anchor="middle">N</text><line x1="105" y1="150" x2="200.3" y2="95" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 105 124 A 26 26 0 0 1 127.5 137" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="131" y="115.9" text-anchor="middle">060&deg;</text><path d="M 200.3 71 A 24 24 0 1 1 179.5 107" fill="none" stroke="#0b5f8a" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#0b5f8a;font-weight:700" x="236.9" y="125" text-anchor="middle">240&deg;</text><circle cx="105" cy="150" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="93" y="166" text-anchor="middle">A</text><circle cx="200.3" cy="95" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="214.3" y="109" text-anchor="middle">B</text></svg><figcaption>The two north lines are parallel.</figcaption></figure>
+    <ul class="tick">
+      <li>If the bearing is <b>less than 180&deg;</b>, <b>add 180</b>.</li>
+      <li>If the bearing is <b>180&deg; or more</b>, <b>subtract 180</b>.</li>
+    </ul>
+    <p>Either way, the answer must end up between 000&deg; and 360&deg;.</p>
+    <div class="key"><p><b>Key idea:</b> the back bearing is the bearing plus or minus 180&deg;. Add if you are below 180&deg;, subtract if you are 180&deg; or more, so you stay between 000&deg; and 360&deg;.</p></div>
+    <div class="worked">
+      <h3>Worked example: add 180</h3>
+      <p>The bearing of B from A is 065&deg;. Find the bearing of A from B.</p>
+      <ol class="steps">
+        <li>65 is less than 180, so add 180.</li>
+        <li>65 + 180 = 245.</li>
+        <li>The bearing of A from B is 245&deg;.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: subtract 180</h3>
+      <p>The bearing of B from A is 285&deg;. Find the bearing of A from B.</p>
+      <ol class="steps">
+        <li>285 is more than 180, so subtract 180.</li>
+        <li>285 &minus; 180 = 105.</li>
+        <li>The bearing of A from B is 105&deg;.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ship sails on a bearing of 130&deg;. What bearing takes it back to where it started?</p>
+      <ol class="steps">
+        <li>130 is less than 180, so <span class="blank" data-answers="add;add on;plus;adding;+;add 180">___</span> 180.</li>
+        <li>130 + 180 = <span class="blank" data-answers="310">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>130 is less than 180, so add 180: 130 + 180 = 310. The bearing back is 310&deg;.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: back bearings</h2>
+<div class="q" data-answers="220" data-mode="value">
+  <p class="qtext">The bearing of B from A is 040&deg;. What is the bearing of A from B, in degrees?</p>
+  <ol class="ladder"><li>The bearing back is a half turn different: 180&deg;.</li><li>040 is less than 180, so add.</li></ol>
+  <ul class="wrong"><li data-if="140">That looks like 180 &minus; 40. For a back bearing, add 180 to a bearing below 180.</li><li data-if="320">That looks like 360 &minus; 40. The back bearing is 180 away.</li></ul>
+  <div class="solution"><p>40 is less than 180, so add 180: 40 + 180 = 220. The bearing of A from B is 220&deg;.</p></div>
+</div>
+<div class="q" data-answers="70" data-mode="value">
+  <p class="qtext">The bearing of B from A is 250&deg;. What is the bearing of A from B, in degrees?</p>
+  <ol class="ladder"><li>250 is more than 180, so adding 180 would go past 360.</li><li>Subtract 180 instead.</li></ol>
+  <ul class="wrong"><li data-if="430">That is 250 + 180. A bearing cannot be more than 360, so subtract 180 instead.</li></ul>
+  <div class="solution"><p>250 is more than 180, so subtract 180: 250 &minus; 180 = 70. The bearing of A from B is 070&deg;.</p></div>
+</div>
+<div class="q" data-answers="315" data-mode="value">
+  <p class="qtext">A ship sails from a port on a bearing of 135&deg;. On what bearing must it sail to return to the port?</p>
+  <ol class="ladder"><li>The return journey points the opposite way.</li><li>135 is less than 180, so add 180.</li></ol>
+  <ul class="wrong"><li data-if="45">That is 180 &minus; 135, which is not the back bearing. Add 180 to 135.</li></ul>
+  <div class="solution"><p>135 + 180 = 315. The ship must sail on a bearing of 315&deg;.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The bearing of a lighthouse from a boat is 072&deg;. What is the bearing of the boat from the lighthouse?</p>
+  <ul class="options"><li data-correct>252&deg;</li><li data-why="That is 180 take away 72. For a back bearing, add 180 to a bearing below 180.">108&deg;, because 180 &minus; 72 = 108</li><li data-why="That is 360 take away 72. For a back bearing you add 180 instead.">288&deg;, because 360 &minus; 72 = 288</li></ul>
+  <ol class="ladder"><li>You want the bearing of the boat from the lighthouse, the way back.</li><li>072 is less than 180, so add 180.</li></ol>
+  <div class="solution"><p>72 is less than 180, so add 180: 72 + 180 = 252. The bearing of the boat from the lighthouse is 252&deg;.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Bearings and scale drawings</h2>
+    <p>You can draw a journey to scale, using a ruler and a protractor, and then measure to find the answer. For each leg:</p>
+    <ul class="tick">
+      <li>Mark the starting point and draw a <b>north line</b> through it.</li>
+      <li>Use the protractor to measure the bearing <b>clockwise</b> from north. Mark it and draw the line.</li>
+      <li>Measure the distance with a ruler, using the scale. Mark the end of the leg.</li>
+      <li>At the end, draw a new north line and repeat for the next leg.</li>
+    </ul>
+    <p>The scale tells you how long to draw each leg. With a scale of 1 cm to 2 km, a 6 km leg is 6 &divide; 2 = 3 cm on the drawing.</p>
+    <div class="key"><p><b>Key idea:</b> the scale works both ways. Real distance &divide; scale gives the drawing length. Drawing length &times; scale gives the real distance.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A walker goes 6 km on a bearing of 040&deg;, then 8 km on a bearing of 130&deg;. Using a scale of 1 cm to 2 km, how long is each leg on the drawing?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be8-t be8-d" class="geo-svg"><title id="be8-t">A two-leg journey drawn to scale</title><desc id="be8-d">A path from A to B and then B to C. At A a north line is drawn, and the path to B leaves on a bearing of 040 degrees. At B another north line is drawn, and the path to C leaves on a bearing of 130 degrees. The path from A to B is 3 centimetres long and from B to C is 4 centimetres long.</desc><line x1="49.3" y1="157.9" x2="49.3" y2="123.9" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="49.3,122.9 44.8,132.9 53.8,132.9" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="49.3" y="116.9" text-anchor="middle">N</text><line x1="134.8" y1="56" x2="134.8" y2="22" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="134.8,21 130.3,31 139.3,31" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="134.8" y="15" text-anchor="middle">N</text><line x1="49.3" y1="157.9" x2="134.8" y2="56" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="134.8" y1="56" x2="270.7" y2="170" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 49.3 135.9 A 22 22 0 0 1 63.5 141" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="62" y="127.1" text-anchor="middle">040&deg;</text><path d="M 134.8 34 A 22 22 0 0 1 151.7 70.1" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="168.4" y="44.4" text-anchor="middle">130&deg;</text><circle cx="49.3" cy="157.9" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="39.7" y="173.4" text-anchor="middle">A</text><circle cx="134.8" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="125.2" y="71.5" text-anchor="middle">B</text><circle cx="270.7" cy="170" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="282.2" y="183.6" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="64.1" y="106.9" text-anchor="middle">3 cm</text><text class="svg-t" style="font-size:12px" x="174.8" y="113" text-anchor="middle">4 cm</text></svg><figcaption>A scale drawing. Scale: 1 cm to 2 km.</figcaption></figure>
+      <ol class="steps">
+        <li>First leg: 6 km &divide; 2 = 3 cm, on a bearing of 040&deg; from A.</li>
+        <li>Second leg: 8 km &divide; 2 = 4 cm, on a bearing of 130&deg; from B.</li>
+        <li>The drawing is shown. A north line is drawn at A and at B.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A boat goes 10 km on a bearing of 090&deg;. Using a scale of 1 cm to 2 km, how long is the leg on the drawing, and in which direction does it go from the north line?</p>
+      <ol class="steps">
+        <li>Length on the drawing = 10 &divide; 2 = <span class="blank" data-answers="5">___</span> cm.</li>
+        <li>Bearing 090&deg; is a <span class="blank" data-answers="quarter;a quarter;one quarter;1/4;quarter turn;a quarter turn">___</span> turn clockwise from north, so it goes straight to the east.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>10 &divide; 2 = 5 cm. A bearing of 090&deg; is a quarter turn clockwise from north, so the leg goes due east.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: bearings and scale drawings</h2>
+<div class="q" data-answers="3.5" data-mode="value">
+  <p class="qtext">A scale drawing uses 1 cm to 2 km. A path is 7 km long in real life. How long is the path on the drawing, in cm?</p>
+  <ol class="ladder"><li>Real distance divided by the scale gives the drawing length.</li><li>How many 2 km are there in 7 km?</li></ol>
+  <ul class="wrong"><li data-if="14">That is 7 &times; 2. The drawing is smaller than real life, so divide by 2, not multiply.</li></ul>
+  <div class="solution"><p>7 &divide; 2 = 3.5 cm.</p></div>
+</div>
+<div class="q" data-answers="32" data-mode="value">
+  <p class="qtext">A scale drawing uses 1 cm to 5 km. A ship's path measures 6.4 cm on the drawing. How long is the real path, in km?</p>
+  <ol class="ladder"><li>Drawing length times the scale gives the real distance.</li><li>Multiply 6.4 by 5.</li></ol>
+  <ul class="wrong"><li data-if="1.28">That is 6.4 &divide; 5. The real path is bigger than the drawing, so multiply by 5.</li></ul>
+  <div class="solution"><p>6.4 &times; 5 = 32 km.</p></div>
+</div>
+<div class="q" data-answers="8" data-mode="value">
+  <p class="qtext">The scale drawing shows a walk from A to B and then B to C. The scale is 1 cm to 2 km. The path from B to C is 4 cm on the drawing. How long is the real path from B to C, in km?</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be9-t be9-d" class="geo-svg"><title id="be9-t">A two-leg journey drawn to scale</title><desc id="be9-d">A path from A to B and then B to C. At A a north line is drawn, and the path to B leaves on a bearing of 040 degrees. At B another north line is drawn, and the path to C leaves on a bearing of 130 degrees. The path from A to B is 3 centimetres long and from B to C is 4 centimetres long.</desc><line x1="49.3" y1="157.9" x2="49.3" y2="123.9" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="49.3,122.9 44.8,132.9 53.8,132.9" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="49.3" y="116.9" text-anchor="middle">N</text><line x1="134.8" y1="56" x2="134.8" y2="22" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="134.8,21 130.3,31 139.3,31" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="134.8" y="15" text-anchor="middle">N</text><line x1="49.3" y1="157.9" x2="134.8" y2="56" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="134.8" y1="56" x2="270.7" y2="170" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 49.3 135.9 A 22 22 0 0 1 63.5 141" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="62" y="127.1" text-anchor="middle">040&deg;</text><path d="M 134.8 34 A 22 22 0 0 1 151.7 70.1" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="168.4" y="44.4" text-anchor="middle">130&deg;</text><circle cx="49.3" cy="157.9" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="39.7" y="173.4" text-anchor="middle">A</text><circle cx="134.8" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="125.2" y="71.5" text-anchor="middle">B</text><circle cx="270.7" cy="170" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="282.2" y="183.6" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="64.1" y="106.9" text-anchor="middle">3 cm</text><text class="svg-t" style="font-size:12px" x="174.8" y="113" text-anchor="middle">4 cm</text></svg><figcaption>A scale drawing. Scale: 1 cm to 2 km.</figcaption></figure>
+  <ol class="ladder"><li>Find the drawing length of the leg from B to C.</li><li>Multiply it by the scale: 2 km for each cm.</li></ol>
+  <ul class="wrong"><li data-if="2">That is 4 &divide; 2. The real path is bigger than the drawing, so multiply by 2.</li><li data-if="6">That is 4 + 2, adding the scale. A scale multiplies.</li></ul>
+  <div class="solution"><p>The leg from B to C is 4 cm on the drawing. 4 &times; 2 = 8 km.</p></div>
+</div>
+<div class="q" data-answers="220" data-mode="value">
+  <p class="qtext">In the same scale drawing, the bearing of C from B is 130&deg; and the bearing of B from A is 040&deg;. What is the bearing of A from B, in degrees?</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be10-t be10-d" class="geo-svg"><title id="be10-t">A two-leg journey drawn to scale</title><desc id="be10-d">A path from A to B and then B to C. At A a north line is drawn, and the path to B leaves on a bearing of 040 degrees. At B another north line is drawn, and the path to C leaves on a bearing of 130 degrees. The path from A to B is 3 centimetres long and from B to C is 4 centimetres long.</desc><line x1="49.3" y1="157.9" x2="49.3" y2="123.9" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="49.3,122.9 44.8,132.9 53.8,132.9" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="49.3" y="116.9" text-anchor="middle">N</text><line x1="134.8" y1="56" x2="134.8" y2="22" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="134.8,21 130.3,31 139.3,31" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="134.8" y="15" text-anchor="middle">N</text><line x1="49.3" y1="157.9" x2="134.8" y2="56" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="134.8" y1="56" x2="270.7" y2="170" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 49.3 135.9 A 22 22 0 0 1 63.5 141" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="62" y="127.1" text-anchor="middle">040&deg;</text><path d="M 134.8 34 A 22 22 0 0 1 151.7 70.1" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="168.4" y="44.4" text-anchor="middle">130&deg;</text><circle cx="49.3" cy="157.9" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="39.7" y="173.4" text-anchor="middle">A</text><circle cx="134.8" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="125.2" y="71.5" text-anchor="middle">B</text><circle cx="270.7" cy="170" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="282.2" y="183.6" text-anchor="middle">C</text></svg><figcaption>The two north lines are parallel.</figcaption></figure>
+  <ol class="ladder"><li>A from B is the way back along the first leg.</li><li>The bearing of B from A is 040, which is less than 180.</li></ol>
+  <ul class="wrong"><li data-if="130">That is the bearing of C from B, the next leg. You want the way back to A.</li><li data-if="140">That looks like 180 &minus; 40. For a back bearing, add 180.</li></ul>
+  <div class="solution"><p>The back bearing of 040&deg; is 040 + 180 = 220&deg;. So the bearing of A from B is 220&deg;.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">You are drawing a journey with a protractor. What do you do first at the start of each leg?</p>
+  <ul class="options"><li data-correct>Draw a north line at the starting point</li><li data-why="You need the direction first. Measure the bearing from the north line, then the distance.">Measure the distance with a ruler and mark the end point first, before any angles are drawn</li><li data-why="Bearings are always measured clockwise from north, not from east.">Measure the bearing anticlockwise from the east</li></ul>
+  <ol class="ladder"><li>Bearings are measured from a particular line.</li><li>Which compass direction is the starting line for a bearing?</li></ol>
+  <div class="solution"><p>A bearing is measured clockwise from north. So you first draw a north line through the start point, then measure the angle from it.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Using a bearing to find where you end up</h2>
+    <p>Suppose you travel a distance on a bearing. How far north have you gone, and how far east? Draw the journey. A line due north from the start and a line due east to the finish make a <b>right-angled triangle</b>.</p>
+    <p>For a bearing between 000&deg; and 090&deg;, the angle at the start between the north line and your path is the bearing itself. The path is the hypotenuse. So you can use {term:soh-cah-toa|SOH CAH TOA}:</p>
+    <ul class="tick">
+      <li>The north distance is <b>next to</b> the angle (adjacent). Use cos: north = distance &times; cos(bearing).</li>
+      <li>The east distance is <b>across from</b> the angle (opposite). Use sin: east = distance &times; sin(bearing).</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> from north, cos gives the north distance and sin gives the east distance. Put your calculator in degrees mode, and round only at the end.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A ship sails 20 km on a bearing of 040&deg;. How far north and how far east has it gone? Give each to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be11-t be11-d" class="geo-svg"><title id="be11-t">A journey split into north and east</title><desc id="be11-d">A right-angled triangle. A ship leaves A and sails 20 kilometres to B on a bearing of 040 degrees. A dashed line goes north from A and a dashed line goes east to B, making a right angle.</desc><line x1="70" y1="150" x2="70" y2="104" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="70,103 65.5,113 74.5,113" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="70" y="97" text-anchor="middle">N</text><line x1="70" y1="150" x2="143.9" y2="61.9" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="70" y1="61.9" x2="143.9" y2="61.9" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="70" y1="150" x2="70" y2="61.9" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><polyline points="79,61.9 79,70.9 70,70.9" fill="none" stroke="#0f2440" stroke-width="1.6"/><path d="M 70 116 A 34 34 0 0 1 91.9 124" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="90.4" y="108.9" text-anchor="middle">040&deg;</text><circle cx="70" cy="150" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="58" y="166" text-anchor="middle">A</text><circle cx="143.9" cy="61.9" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="156.9" y="56.9" text-anchor="middle">B</text><text class="svg-t" style="font-size:13px" x="131" y="110" text-anchor="start">20 km</text><text class="svg-t" style="font-size:13px" x="62" y="110" text-anchor="end">north</text><text class="svg-t" style="font-size:13px" x="107" y="53.9" text-anchor="middle">east</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="steps">
+        <li>The path is the hypotenuse (20 km). The angle at A is 40&deg;.</li>
+        <li>North (adjacent) = 20 &times; cos 40&deg; = 15.320&hellip; &asymp; 15.3 km.</li>
+        <li>East (opposite) = 20 &times; sin 40&deg; = 12.855&hellip; &asymp; 12.9 km.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A walker goes 10 km on a bearing of 060&deg;. How far east does she go? Give your answer to 1 decimal place.</p>
+      <ol class="steps">
+        <li>East is opposite the angle, so use sin.</li>
+        <li>East = 10 &times; sin <span class="blank" data-answers="60">___</span>&deg; = <span class="blank" data-answers="8.7">___</span> km.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>East = 10 &times; sin 60&deg; = 8.660&hellip; &asymp; 8.7 km.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using a bearing</h2>
+<div class="q" data-calc="scientific" data-answers="43.3" data-mode="value">
+  <p class="qtext">A ship sails 50 km on a bearing of 030&deg;. How far north does it go? Give your answer to 1 decimal place, in km.</p>
+  <ol class="ladder"><li>The north distance is next to the angle at the start.</li><li>Next to the angle and the hypotenuse is given: which ratio uses those two?</li></ol>
+  <ul class="wrong"><li data-if="25">That is 50 &times; sin 30&deg;, the east distance. North is next to the angle, so use cos.</li><li data-if="57.7">That looks like 50 &divide; cos 30&deg;. The 50 km is the hypotenuse, so multiply by cos.</li></ul>
+  <div class="solution"><p>North = 50 &times; cos 30&deg; = 43.30&hellip; &asymp; 43.3 km.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="33.8" data-mode="value">
+  <p class="qtext">A hiker walks 80 m on a bearing of 025&deg;. How far east does she go? Give your answer to 1 decimal place, in m.</p>
+  <ol class="ladder"><li>East is across from the angle at the start.</li><li>Across from the angle, with the hypotenuse given: use the sine ratio.</li></ol>
+  <ul class="wrong"><li data-if="72.5">That is 80 &times; cos 25&deg;, the north distance. East is opposite the angle, so use sin.</li><li data-if="0.42;0.423">That looks like sin 25&deg; on its own. Multiply it by the 80 m.</li></ul>
+  <div class="solution"><p>East = 80 &times; sin 25&deg; = 33.809&hellip; &asymp; 33.8 m.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="108.8" data-mode="value">
+  <p class="qtext">A drone flies 120 m on a bearing of 065&deg;. How far east does it go? Give your answer to 1 decimal place, in m.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be12-t be12-d" class="geo-svg"><title id="be12-t">A drone flight split into north and east</title><desc id="be12-d">A right-angled triangle. A drone flies 120 metres from A to B on a bearing of 065 degrees. A dashed line goes north from A and a dashed line goes east to B, making a right angle.</desc><line x1="70" y1="150" x2="70" y2="104" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="70,103 65.5,113 74.5,113" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="70" y="97" text-anchor="middle">N</text><line x1="70" y1="150" x2="174.2" y2="101.4" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="70" y1="101.4" x2="174.2" y2="101.4" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="70" y1="150" x2="70" y2="101.4" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><polyline points="79,101.4 79,110.4 70,110.4" fill="none" stroke="#0f2440" stroke-width="1.6"/><path d="M 70 116 A 34 34 0 0 1 100.8 135.6" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="99.8" y="113.5" text-anchor="middle">065&deg;</text><circle cx="70" cy="150" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="58" y="166" text-anchor="middle">A</text><circle cx="174.2" cy="101.4" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="187.2" y="96.4" text-anchor="middle">B</text><text class="svg-t" style="font-size:13px" x="146.1" y="129.7" text-anchor="start">120 m</text><text class="svg-t" style="font-size:13px" x="62" y="129.7" text-anchor="end">north</text><text class="svg-t" style="font-size:13px" x="122.1" y="93.4" text-anchor="middle">east?</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>The east distance is the side across from the bearing angle.</li><li>The 120 m is the hypotenuse. Which ratio links opposite and hypotenuse?</li></ol>
+  <ul class="wrong"><li data-if="50.7">That is 120 &times; cos 65&deg;, the north distance. East is opposite the angle, so use sin.</li></ul>
+  <div class="solution"><p>East = 120 &times; sin 65&deg; = 108.757&hellip; &asymp; 108.8 m.</p></div>
+</div>
+<div class="q" data-answers="13" data-mode="value">
+  <p class="qtext">A cyclist rides 5 km due north and then 12 km due east. How far is she from her start, in a straight line, in km?</p>
+  <ol class="ladder"><li>Draw the two legs. They meet at a right angle.</li><li>The straight line back is the hypotenuse: use Pythagoras.</li></ol>
+  <ul class="wrong"><li data-if="17">That is 5 + 12. The straight line back is shorter, because it cuts the corner. Use Pythagoras.</li><li data-if="7">That is 12 &minus; 5. The straight-line distance is the hypotenuse of the triangle.</li></ul>
+  <div class="solution"><p>Distance&sup2; = 5&sup2; + 12&sup2; = 25 + 144 = 169. Distance = the square root of 169 = 13 km.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">A plane flies 35 km on a bearing of 070&deg;. Which calculation gives how far north it goes?</p>
+  <ul class="options"><li data-correct>35 &times; cos 70</li><li data-why="The north distance is next to the 70&deg; angle (adjacent), so it uses cos. Sin gives the east distance.">35 &times; sin 70, because the north distance is opposite the 70&deg; angle</li><li data-why="The 35 km is the hypotenuse, which you multiply by cos to find the adjacent side.">35 &divide; cos 70, because you always divide by the angle</li></ul>
+  <ol class="ladder"><li>Draw the north line and the east line to make a right-angled triangle.</li><li>Is the north side next to the 70&deg; angle, or across from it?</li></ol>
+  <div class="solution"><p>The north side is next to the 70&deg; angle, so it is the adjacent side. adjacent = hypotenuse &times; cos(angle) = 35 &times; cos 70&deg; = 12.0 km.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: run it backwards</h2>
+    <p>So far you knew the bearing and the distance, and found how far north and east you went. Now go the other way: you know how far north and east you went, and you find the distance and the bearing.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 152" role="img" aria-labelledby="ff-bearings-0-t ff-bearings-0-d" class="geo-svg"><title id="ff-bearings-0-t">Forwards: a bearing and a distance to north and east</title><desc id="ff-bearings-0-d">A walk of 20 km on a bearing of 040 degrees, drawn as the long side of a right-angled triangle. Its upward side is the distance north and its sideways side is the distance east, both marked with question marks.</desc><line class="ln" x1="60" y1="18" x2="60" y2="108" style="stroke-dasharray:5 4"/><text class="svg-t" style="font-size:13px" x="60" y="14" text-anchor="middle">N</text><polygon class="tri" points="60,108 150,108 150,36"/><line class="ln hyp" x1="60" y1="108" x2="150" y2="36"/><path class="arc" d="M77.6 86.2 A28 28 0 0 0 60 80"/><text class="svg-t" style="font-size:13px" x="28" y="86" text-anchor="middle">040&deg;</text><text class="svg-t" style="font-size:13px" x="96" y="52" text-anchor="middle">20 km</text><text class="svg-t" style="font-size:13px" x="105" y="124" text-anchor="middle">east = ?</text><text class="svg-t" style="font-size:13px" x="162" y="76" text-anchor="start">north = ?</text><text class="svg-t fl-soft" style="font-size:12px" x="205" y="28" text-anchor="start">angle + distance</text><text class="svg-t fl-soft" style="font-size:12px" x="205" y="46" text-anchor="start">to the two sides</text></svg></figure><p>bearing 040&deg;, distance 20 km, north and east = ?</p><p class="muted">Use cos and sin: 15.3 km north and 12.9 km east.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 152" role="img" aria-labelledby="ff-bearings-1-t ff-bearings-1-d" class="geo-svg"><title id="ff-bearings-1-t">Backwards: north and east to a distance and bearing</title><desc id="ff-bearings-1-d">A right-angled triangle with a side of 6 km going north and a side of 8 km going east. The long side joining the start to the end, and its bearing from north, are the question marks.</desc><line class="ln" x1="60" y1="18" x2="60" y2="108" style="stroke-dasharray:5 4"/><text class="svg-t" style="font-size:13px" x="60" y="14" text-anchor="middle">N</text><polygon class="tri" points="60,108 150,108 150,36"/><line class="ln hyp" x1="60" y1="108" x2="150" y2="36"/><path class="arc" d="M77.6 86.2 A28 28 0 0 0 60 80"/><text class="svg-t" style="font-size:12px" x="28" y="86" text-anchor="middle">bearing ?</text><text class="svg-t" style="font-size:12px" x="96" y="52" text-anchor="middle">distance ?</text><text class="svg-t" style="font-size:13px" x="105" y="124" text-anchor="middle">8 km east</text><text class="svg-t" style="font-size:13px" x="162" y="76" text-anchor="start">6 km north</text><text class="svg-t fl-soft" style="font-size:12px" x="205" y="28" text-anchor="start">two sides</text><text class="svg-t fl-soft" style="font-size:12px" x="205" y="46" text-anchor="start">to distance + angle</text></svg></figure><p>6 km north, 8 km east, distance and bearing = ?</p><p class="muted">Use Pythagoras for the distance and tan<sup>&minus;1</sup> for the angle.</p></div>
+    </div>
+    <ul class="tick">
+      <li>The distance is the hypotenuse: <b>distance = the square root of (north&sup2; + east&sup2;)</b>.</li>
+      <li>The bearing angle is opposite the east side and next to the north side, so <b>tan(bearing) = east &divide; north</b>. Use tan<sup>&minus;1</sup> to find the angle.</li>
+      <li>Write the answer as a three-figure bearing, like 053.1&deg;.</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> to go from distances back to a bearing, use tan<sup>&minus;1</sup>(east &divide; north). Put east in the numerator, because east is opposite the angle from north.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A walker goes 6 km north and then 8 km east. Find the distance from her start to her finish, and the bearing of the finish from the start. Give the bearing to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be13-t be13-d" class="geo-svg"><title id="be13-t">North and east distances for a walk</title><desc id="be13-d">A right-angled triangle. A walker goes 6 kilometres north and then 8 kilometres east. A dashed line goes from the start A straight to the finish B. The distance AB and the bearing angle at A are marked with question marks.</desc><line x1="70" y1="150" x2="70" y2="104" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="70,103 65.5,113 74.5,113" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="70" y="97" text-anchor="middle">N</text><line x1="70" y1="150" x2="162" y2="81" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="70" y1="81" x2="162" y2="81" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="70" y1="150" x2="70" y2="81" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><polyline points="79,81 79,90 70,90" fill="none" stroke="#0f2440" stroke-width="1.6"/><path d="M 70 116 A 34 34 0 0 1 97.2 129.6" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="95.5" y="111.1" text-anchor="middle">?</text><circle cx="70" cy="150" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="58" y="166" text-anchor="middle">A</text><circle cx="162" cy="81" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="175" y="76" text-anchor="middle">B</text><text class="svg-t" style="font-size:13px" x="140" y="119.5" text-anchor="start">?</text><text class="svg-t" style="font-size:13px" x="62" y="119.5" text-anchor="end">6 km</text><text class="svg-t" style="font-size:13px" x="116" y="73" text-anchor="middle">8 km</text></svg><figcaption>To scale: 6 km north and 8 km east.</figcaption></figure>
+      <ol class="steps">
+        <li>Distance&sup2; = 6&sup2; + 8&sup2; = 36 + 64 = 100, so the distance is 10 km.</li>
+        <li>tan(bearing) = east &divide; north = 8 &divide; 6.</li>
+        <li>bearing = tan<sup>&minus;1</sup>(8 &divide; 6) = 53.13&hellip;&deg; &asymp; 53.1&deg;.</li>
+        <li>As a three-figure bearing: 053.1&deg;.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A hiker goes 5 km north and then 12 km east. Find the distance from her start, and find the bearing of the finish from the start, giving the bearing to 1 decimal place.</p>
+      <ol class="steps">
+        <li>Distance&sup2; = 5&sup2; + 12&sup2; = <span class="blank" data-answers="169">___</span>, so the distance is <span class="blank" data-answers="13">___</span> km.</li>
+        <li>bearing = tan<sup>&minus;1</sup>(<span class="blank" data-answers="12">___</span> &divide; <span class="blank" data-answers="5">___</span>) = <span class="blank" data-answers="67.4">___</span>&deg;.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Distance&sup2; = 25 + 144 = 169, so the distance is 13 km. Bearing = tan<sup>&minus;1</sup>(12 &divide; 5) = 67.38&hellip;&deg; &asymp; 67.4&deg;, which is 067.4&deg;.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+<div class="q" data-answers="25" data-mode="value">
+  <p class="qtext">A drone flies 7 m north and then 24 m east. How far is it from where it started, in m?</p>
+  <ol class="ladder"><li>The two legs meet at a right angle. The straight line is the hypotenuse.</li><li>Add the squares of the two legs, then take the square root.</li></ol>
+  <ul class="wrong"><li data-if="31">That is 7 + 24. The straight line cuts the corner, so use Pythagoras.</li><li data-if="625">That is 7&sup2; + 24&sup2;, before the square root. Take the square root to get the distance.</li></ul>
+  <div class="solution"><p>Distance&sup2; = 7&sup2; + 24&sup2; = 49 + 576 = 625. Distance = the square root of 625 = 25 m.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="073.7" data-mode="value">
+  <p class="qtext">The same drone ends 7 m north and 24 m east of its start. Find the bearing of the drone from its start. Give your answer to 1 decimal place, as a three-figure bearing, like 123.4.</p>
+  <ol class="ladder"><li>East is opposite the angle from north, and north is next to it.</li><li>Use tan: tan(bearing) = east &divide; north. Then use tan<sup>&minus;1</sup> on your calculator.</li></ol>
+  <ul class="wrong"><li data-if="16.3">That is tan<sup>&minus;1</sup>(7 &divide; 24). The east distance is the numerator, because east is opposite the angle from north.</li></ul>
+  <div class="solution"><p>tan(bearing) = 24 &divide; 7 = 3.428&hellip;. Bearing = tan<sup>&minus;1</sup>(3.428&hellip;) = 73.74&hellip;&deg; &asymp; 73.7&deg;. As a three-figure bearing, 073.7&deg;.</p></div>
+</div>
+<div class="q" data-answers="045" data-mode="value">
+  <p class="qtext">A cyclist rides 10 km north and then 10 km east. What is the three-figure bearing of her finish from her start?</p>
+  <ol class="ladder"><li>Work out east &divide; north.</li><li>What angle has a tan of that number? Use tan<sup>&minus;1</sup> on your calculator.</li></ol>
+  <ul class="wrong"><li data-if="90">That would be due east. She has gone as far north as east, so the bearing is half way between 000 and 090.</li></ul>
+  <div class="solution"><p>tan(bearing) = 10 &divide; 10 = 1. tan<sup>&minus;1</sup>(1) = 45&deg;. As a three-figure bearing, 045&deg;.</p></div>
+</div>
+<div class="q" data-answers="12" data-mode="value">
+  <p class="qtext">A walker finishes on a bearing of 045&deg; from her start. She went 12 km east. How far north did she go, in km? (Hint: what is tan 45&deg;?)</p>
+  <ol class="ladder"><li>tan(bearing) = east &divide; north. What is tan 45&deg;?</li><li>Rearrange to find north.</li></ol>
+  <ul class="wrong"><li data-if="1">That is tan 45&deg;. Use it in tan(bearing) = east &divide; north, with east = 12.</li><li data-if="17">That looks like 12 &times; 1.414&hellip;, the distance walked in a straight line. The question asks for the north distance.</li></ul>
+  <div class="solution"><p>tan 45&deg; = 1, so east &divide; north = 1. The north distance equals the east distance, so north = 12 km.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Two-step bearings problems <span class="chip chip-higher">Higher</span></h2>
+    <p>For a bearing of more than 090&deg;, the right-angled triangle is the same, but the angle in it is not the bearing. Find the angle from the nearer <b>north</b> or <b>south</b> line first.</p>
+    <table class="mini-table"><thead><tr><th scope="col">Bearing</th><th scope="col">Angle to use</th><th scope="col">Directions</th></tr></thead><tbody><tr><td>000&deg; to 090&deg;</td><td>the bearing</td><td>north and east</td></tr><tr><td>090&deg; to 180&deg;</td><td>180 &minus; bearing</td><td>south and east</td></tr><tr><td>180&deg; to 270&deg;</td><td>bearing &minus; 180</td><td>south and west</td></tr><tr><td>270&deg; to 360&deg;</td><td>360 &minus; bearing</td><td>north and west</td></tr></tbody></table>
+    <p>In a journey with two legs, back bearings and the angles at each corner often show that the triangle has a right angle. Then you can use Pythagoras and trigonometry.</p>
+    <div class="key"><p><b>Key idea:</b> draw the triangle, find the angle inside it (not the bearing itself), then use sin, cos or tan. At the end, turn the angle back into a three-figure bearing.</p></div>
+    <div class="worked">
+      <h3>Worked example: a bearing over 090</h3>
+      <p>A ship sails 30 km on a bearing of 130&deg;. How far south and how far east has it gone? Give each to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be14-t be14-d" class="geo-svg"><title id="be14-t">A journey on a bearing of 130 degrees</title><desc id="be14-d">A right-angled triangle. A ship leaves A and sails 30 kilometres to B on a bearing of 130 degrees, which is south-east. A dashed line goes south from A and a dashed line goes east to B, making a right angle.</desc><line x1="70" y1="62" x2="70" y2="16" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="70,15 65.5,25 74.5,25" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="70" y="9" text-anchor="middle">N</text><line x1="70" y1="62" x2="158.1" y2="135.9" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="70" y1="135.9" x2="158.1" y2="135.9" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="70" y1="62" x2="70" y2="135.9" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><polyline points="79,135.9 79,126.9 70,126.9" fill="none" stroke="#0f2440" stroke-width="1.6"/><path d="M 70 28 A 34 34 0 0 1 96 83.9" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="117.5" y="45.7" text-anchor="middle">130&deg;</text><circle cx="70" cy="62" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="58" y="78" text-anchor="middle">A</text><circle cx="158.1" cy="135.9" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="171.1" y="140.9" text-anchor="middle">B</text><text class="svg-t" style="font-size:13px" x="138" y="103" text-anchor="start">30 km</text><text class="svg-t" style="font-size:13px" x="62" y="103" text-anchor="end">south</text><text class="svg-t" style="font-size:13px" x="114" y="152.9" text-anchor="middle">east</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="steps">
+        <li>130&deg; is south-east. The angle from the south line is 180 &minus; 130 = 50&deg;.</li>
+        <li>South (adjacent) = 30 &times; cos 50&deg; = 19.28&hellip; &asymp; 19.3 km.</li>
+        <li>East (opposite) = 30 &times; sin 50&deg; = 22.98&hellip; &asymp; 23.0 km.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-leg journey</h3>
+      <p>A boat sails 6 km on a bearing of 040&deg; from A to B. Then it sails 8 km on a bearing of 130&deg; from B to C. Find the distance AC, and find the bearing of C from A, giving the bearing to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 210" role="img" aria-labelledby="be16-t be16-d" class="geo-svg"><title id="be16-t">A two-leg journey with a right angle at B</title><desc id="be16-d">A path from A to B and then B to C. At A a north line is drawn and the path to B leaves on a bearing of 040 degrees. At B another north line is drawn and the path to C leaves on a bearing of 130 degrees. A dashed line joins A to C.</desc><line x1="46" y1="164.2" x2="46" y2="130.2" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="46,129.2 41.5,139.2 50.5,139.2" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="46" y="123.2" text-anchor="middle">N</text><line x1="134.1" y1="59.3" x2="134.1" y2="25.3" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="134.1,24.3 129.6,34.3 138.6,34.3" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="134.1" y="18.3" text-anchor="middle">N</text><line x1="46" y1="164.2" x2="134.1" y2="59.3" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="134.1" y1="59.3" x2="274" y2="176.7" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="46" y1="164.2" x2="274" y2="176.7" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/><path d="M 46 142.2 A 22 22 0 0 1 60.1 147.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="58.7" y="133.5" text-anchor="middle">040&deg;</text><path d="M 134.1 37.3 A 22 22 0 0 1 150.9 73.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="167.6" y="47.7" text-anchor="middle">130&deg;</text><circle cx="46" cy="164.2" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="36.4" y="179.7" text-anchor="middle">A</text><circle cx="134.1" cy="59.3" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="124.4" y="74.8" text-anchor="middle">B</text><circle cx="274" cy="176.7" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="285.5" y="190.4" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="60" y="111.8" text-anchor="middle">6 km</text><text class="svg-t" style="font-size:12px" x="174" y="118" text-anchor="middle">8 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="steps">
+        <li>The back bearing of A from B is 040 + 180 = 220&deg;. The angle ABC = 220 &minus; 130 = 90&deg;, so the triangle ABC has a right angle at B.</li>
+        <li>AC&sup2; = 6&sup2; + 8&sup2; = 100, so AC = 10 km.</li>
+        <li>Angle BAC = tan<sup>&minus;1</sup>(8 &divide; 6) = 53.13&hellip;&deg; &asymp; 53.1&deg;.</li>
+        <li>The bearing of C from A = 040 + 53.1 = 093.1&deg;.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ship sails 5 km due east (090&deg;) and then 12 km due south (180&deg;). Find the distance from its start, and find the bearing of the finish from the start, giving the bearing to 1 decimal place.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be15-t be15-d" class="geo-svg"><title id="be15-t">A journey east then south</title><desc id="be15-d">A path from A east to B and then from B south to C, with a right angle at B. A dashed line joins A to C. The east leg is 5 kilometres and the south leg is 12 kilometres.</desc><line x1="136.3" y1="56" x2="136.3" y2="22" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="136.3,21 131.8,31 140.8,31" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="136.3" y="15" text-anchor="middle">N</text><line x1="183.8" y1="56" x2="183.8" y2="22" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="183.8,21 179.3,31 188.3,31" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="183.8" y="15" text-anchor="middle">N</text><line x1="136.3" y1="56" x2="183.8" y2="56" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="183.8" y1="56" x2="183.8" y2="170" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="136.3" y1="56" x2="183.8" y2="170" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/><path d="M 136.3 34 A 22 22 0 0 1 158.3 56" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="162.4" y="33.8" text-anchor="middle">090&deg;</text><path d="M 183.8 34 A 22 22 0 0 1 183.8 78" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="220.8" y="60" text-anchor="middle">180&deg;</text><circle cx="136.3" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="121.3" y="60" text-anchor="middle">A</text><circle cx="183.8" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="168.8" y="60" text-anchor="middle">B</text><circle cx="183.8" cy="170" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="183.8" y="189" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="160" y="48" text-anchor="middle">5 km</text><text class="svg-t" style="font-size:12px" x="207.8" y="113" text-anchor="middle">12 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="steps">
+        <li>The two legs meet at a right angle. Distance&sup2; = 5&sup2; + 12&sup2; = <span class="blank" data-answers="169">___</span>, so the distance is <span class="blank" data-answers="13">___</span> km.</li>
+        <li>The angle below the east line at A = tan<sup>&minus;1</sup>(12 &divide; 5) = <span class="blank" data-answers="67.4">___</span>&deg;.</li>
+        <li>Bearing = 090 + <span class="blank" data-answers="67.4">___</span> = <span class="blank" data-answers="157.4">___</span>&deg;.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Distance&sup2; = 25 + 144 = 169, so 13 km. The angle below east is tan<sup>&minus;1</sup>(12 &divide; 5) = 67.38&hellip;&deg; &asymp; 67.4&deg;. Bearing = 090 + 67.4 = 157.4&deg;.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two-step problems <span class="chip chip-higher">Higher</span></h2>
+<div class="q" data-calc="scientific" data-answers="86.6" data-mode="value">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> A plane flies 100 km on a bearing of 150&deg;. How far south does it go? Give your answer to 1 decimal place, in km.</p>
+  <ol class="ladder"><li>150&deg; is south-east. Find the angle from the south line.</li><li>South is next to that angle, with the hypotenuse given: use cos.</li></ol>
+  <ul class="wrong"><li data-if="50">That is the east distance, 100 &times; sin 30&deg;. South uses cos of the angle from the south line.</li></ul>
+  <div class="solution"><p>The angle from the south line is 180 &minus; 150 = 30&deg;. South = 100 &times; cos 30&deg; = 86.60&hellip; &asymp; 86.6 km.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="37.6" data-mode="value">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> A ship sails 40 km on a bearing of 250&deg;. How far west does it go? Give your answer to 1 decimal place, in km.</p>
+  <ol class="ladder"><li>250&deg; is south-west. The angle from the south line is the bearing minus 180.</li><li>West is opposite that angle: use sin.</li></ol>
+  <ul class="wrong"><li data-if="13.7">That is the south distance, 40 &times; cos 70&deg;. West is opposite the angle from the south line, so use sin.</li></ul>
+  <div class="solution"><p>The angle from the south line is 250 &minus; 180 = 70&deg;. West = 40 &times; sin 70&deg; = 37.58&hellip; &asymp; 37.6 km.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="16.1" data-mode="value">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> A walker goes 25 km on a bearing of 310&deg;. How far north does she go? Give your answer to 1 decimal place, in km.</p>
+  <ol class="ladder"><li>310&deg; is north-west. The angle from the north line is 360 minus the bearing.</li><li>North is next to that angle: use cos.</li></ol>
+  <ul class="wrong"><li data-if="19.2;19.15">That is the west distance, 25 &times; sin 50&deg;. North is next to the angle from the north line, so use cos.</li></ul>
+  <div class="solution"><p>The angle from the north line is 360 &minus; 310 = 50&deg;. North = 25 &times; cos 50&deg; = 16.06&hellip; &asymp; 16.1 km.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="306.9" data-mode="value">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> A walker goes 3 km north and then 4 km west. Find the bearing of her finish from her start. Give your answer to 1 decimal place, as a three-figure bearing.</p>
+  <ol class="ladder"><li>Find the angle between the north line and the path first. It is west of north.</li><li>tan of that angle is west &divide; north. Then take the angle away from 360.</li></ol>
+  <ul class="wrong"><li data-if="53.1">That is the angle west of north. A bearing is measured clockwise, so take it away from 360&deg;.</li><li data-if="36.9">That is tan<sup>&minus;1</sup>(3 &divide; 4). The west distance is the numerator: west is opposite the angle from north.</li></ul>
+  <div class="solution"><p>The angle west of north = tan<sup>&minus;1</sup>(4 &divide; 3) = 53.13&hellip;&deg; &asymp; 53.1&deg;. Bearing = 360 &minus; 53.1 = 306.9&deg;.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else's working helps you learn. For each one, decide what went wrong.</p>
+<div class="q" data-type="mc">
+  <p class="qtext"><b>Fay says:</b> the angle from north to the path is 40&deg;, measured anticlockwise, so the bearing is 040&deg;. What went wrong?</p>
+  <ul class="options"><li data-correct>She measured anticlockwise. It is 360 &minus; 40 = 320&deg;</li><li data-why="A bearing is measured clockwise from north. An anticlockwise 40&deg; is a bearing of 320&deg;.">Nothing is wrong. It is 40 degrees from north</li><li data-why="Bearings are always measured from north, never from east.">She should have measured from east instead of north, so the bearing is 130&deg;</li></ul>
+  <ol class="ladder"><li>Which way does a bearing turn from north?</li><li>If the angle goes the other way round, take it away from a full turn.</li></ol>
+  <div class="solution"><p>Bearings are measured clockwise. An angle of 40&deg; anticlockwise from north is 360 &minus; 40 = 320&deg; clockwise, so the bearing is 320&deg;.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext"><b>Gus says:</b> the back bearing of 130&deg; is 130&deg; &minus; 180&deg; = &minus;50&deg;. What went wrong?</p>
+  <ul class="options"><li data-correct>130 is below 180, so add 180: 310&deg;</li><li data-why="A bearing must be between 000&deg; and 360&deg;. Add 180 when the bearing is below 180.">Nothing is wrong. A bearing of &minus;50&deg; is allowed</li><li data-why="That is not a back bearing. A back bearing is exactly 180 away, a half turn.">He should have taken 130 from 360, to get 230&deg;</li></ul>
+  <ol class="ladder"><li>Could a bearing ever be negative?</li><li>Add or subtract 180: which one stays between 000 and 360?</li></ol>
+  <div class="solution"><p>130 is less than 180, so add 180: 130 + 180 = 310&deg;. Subtracting would give a negative number, which cannot be a bearing.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext"><b>Hal says:</b> a ship sailing 20 km on a bearing of 040&deg; goes 20 &times; sin 40&deg; = 12.9 km north. What went wrong?</p>
+  <ul class="options"><li data-correct>North is next to the angle, so use cos: 15.3 km</li><li data-why="Sine uses the opposite side. For a bearing, the east distance is opposite the angle, and north is next to it.">Nothing is wrong. Sine always gives the north distance</li><li data-why="Tan needs two sides of the triangle. Here the hypotenuse is known, so use cos for the north side.">He should have used tan 40&deg;, which gives 16.8 km</li></ul>
+  <ol class="ladder"><li>Draw the triangle. Which side is next to the 40&deg; angle at the start?</li><li>Next to the angle and the hypotenuse is given: which ratio is that?</li></ol>
+  <div class="solution"><p>The north line is next to the 40&deg; angle (adjacent). adjacent = hypotenuse &times; cos(angle) = 20 &times; cos 40&deg; = 15.3 km. The 12.9 km is the east distance.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+<div class="q" data-answers="15" data-mode="value">
+  <p class="qtext">A walker goes 9 km due east and then 12 km due north. How far is she from her start, in km?</p>
+  <ol class="ladder"><li>East and north meet at a right angle.</li><li>Use Pythagoras. The straight line is the hypotenuse.</li></ol>
+  <ul class="wrong"><li data-if="21">That is 9 + 12. The straight line back cuts the corner. Use Pythagoras.</li></ul>
+  <div class="solution"><p>Distance&sup2; = 9&sup2; + 12&sup2; = 81 + 144 = 225. Distance = the square root of 225 = 15 km.</p></div>
+</div>
+<div class="q" data-answers="1.6" data-mode="value">
+  <p class="qtext">A map has a scale of 1 : 20 000. A path is 8 cm long on the map. How long is the real path, in km?</p>
+  <ol class="ladder"><li>Multiply 8 by 20 000 to get cm.</li><li>Change cm to km: 100 000 cm is 1 km.</li></ol>
+  <ul class="wrong"><li data-if="160000">That is the length in cm. Divide by 100 000 to change to km.</li><li data-if="16">That looks like a slip with the zeros. 160 000 cm is 1.6 km.</li></ul>
+  <div class="solution"><p>8 &times; 20 000 = 160 000 cm = 1600 m = 1.6 km.</p></div>
+</div>
+<div class="q" data-answers="60" data-mode="value">
+  <p class="qtext">From a hilltop A, the bearing of a church B is 070&deg; and the bearing of a farm C is 130&deg;. What is the size of angle BAC, in degrees?</p>
+  <ol class="ladder"><li>Both bearings are measured clockwise from the same north line at A.</li><li>The angle between the two paths is the difference of the bearings.</li></ol>
+  <ul class="wrong"><li data-if="200">That is 70 + 130. The angle between them is the difference, not the sum.</li></ul>
+  <div class="solution"><p>Angle BAC = 130 &minus; 70 = 60&deg;.</p></div>
+</div>
+<div class="q" data-answers="100" data-mode="value">
+  <p class="qtext">A ship has sailed {frac:3/5} of a 250 km trip. How many km are left?</p>
+  <ol class="ladder"><li>If {frac:3/5} is done, what fraction is left?</li><li>Find that fraction of 250.</li></ol>
+  <ul class="wrong"><li data-if="150">That is {frac:3/5} of 250, the distance already sailed. The question asks what is left.</li></ul>
+  <div class="solution"><p>{frac:2/5} is left. {frac:2/5} of 250 = 250 &divide; 5 &times; 2 = 100 km.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: on the job</h2>
+<div class="q" data-calc="scientific" data-answers="39.0" data-mode="value">
+  <p class="qtext"><b>Surveying.</b> A surveyor stands at point A. A corner of a plot, B, is 45 m away from A on a bearing of 060&deg;. How far east of A is B? Give your answer to 1 decimal place, in m.</p>
+  <ol class="ladder"><li>Draw the right-angled triangle with a north line and an east line.</li><li>East is opposite the 60&deg; angle, and 45 m is the hypotenuse.</li></ol>
+  <ul class="wrong"><li data-if="22.5">That is 45 &times; cos 60&deg;, the north distance. East is opposite the angle from north, so use sin.</li></ul>
+  <div class="solution"><p>East = 45 &times; sin 60&deg; = 38.97&hellip; &asymp; 39.0 m.</p></div>
+</div>
+<div class="q" data-answers="54.00" data-mode="value">
+  <p class="qtext"><b>Electrical.</b> A cable runs in a straight line across a large floor space from a junction box to a new socket. The socket is 18 m north and 24 m east of the junction box. Twin and earth cable costs &pound;1.80 per metre. How much does the cable cost? Give your answer in pounds, like 12.50.</p>
+  <ol class="ladder"><li>Find the length of the cable: the straight line across the 18 m and 24 m legs.</li><li>Multiply the length in metres by &pound;1.80.</li></ol>
+  <ul class="wrong"><li data-if="30">That is the length of the cable in metres. Multiply by &pound;1.80 to find the cost.</li><li data-if="75.6">That looks like 42 &times; 1.80, adding the two legs. The cable goes straight across, so use Pythagoras.</li></ul>
+  <div class="solution"><p>Length&sup2; = 18&sup2; + 24&sup2; = 324 + 576 = 900. Length = 30 m. Cost = 30 &times; 1.80 = &pound;54.00.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="4.1" data-mode="value">
+  <p class="qtext"><b>Plumbing.</b> On a site plan, north is up the page. A pipe run is 12 m long and goes on a bearing of 070&deg;. How far north does the pipe go? Give your answer to 1 decimal place, in m.</p>
+  <ol class="ladder"><li>Draw the triangle with a north line and an east line.</li><li>North is next to the 70&deg; angle, with the pipe as the hypotenuse.</li></ol>
+  <ul class="wrong"><li data-if="11.3">That is 12 &times; sin 70&deg;, the east distance. North is next to the angle, so use cos.</li></ul>
+  <div class="solution"><p>North = 12 &times; cos 70&deg; = 4.104&hellip; &asymp; 4.1 m.</p></div>
+</div>
+<div class="q" data-answers="292" data-mode="value">
+  <p class="qtext"><b>Setting out.</b> From peg A, peg B is on a bearing of 112&deg;. An engineer at peg B wants to look back at peg A. What bearing should she look on, in degrees?</p>
+  <ol class="ladder"><li>Looking back is the opposite direction: a half turn, 180&deg;.</li><li>112 is below 180. Add or subtract?</li></ol>
+  <ul class="wrong"><li data-if="68">That is 180 &minus; 112, which is not the back bearing. Add 180 to a bearing below 180.</li><li data-if="248">That looks like 360 &minus; 112. For a back bearing, add 180.</li></ul>
+  <div class="solution"><p>112 is less than 180, so add 180: 112 + 180 = 292&deg;.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="053.1" data-mode="value">
+  <p class="qtext"><b>Navigation.</b> A boat leaves a harbour and sails 15 km north and then 20 km east. What is the bearing of the boat from the harbour? Give your answer to 1 decimal place, as a three-figure bearing, like 123.4.</p>
+  <ol class="ladder"><li>Draw the triangle. The legs are 15 km north and 20 km east.</li><li>tan(bearing) = east &divide; north. Use tan<sup>&minus;1</sup> on your calculator.</li></ol>
+  <ul class="wrong"><li data-if="36.9">That is tan<sup>&minus;1</sup>(15 &divide; 20). East is the numerator: east is opposite the angle from north.</li></ul>
+  <div class="solution"><p>tan(bearing) = 20 &divide; 15 = 1.333&hellip;. Bearing = tan<sup>&minus;1</sup>(1.333&hellip;) = 53.13&hellip;&deg; &asymp; 53.1&deg;. As a three-figure bearing, 053.1&deg;.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. A calculator is fine here.</p>
+    <p class="muted">Not sure what a question word means? <a href="command-words.html">Question words explained</a>.</p>
+    <p class="muted">Write your working on paper, then type the answer.</p>
+<div class="q" data-answers="25" data-mode="value" data-marks="3">
+  <p class="qtext">[3 marks] A ship sails 24 km north and then 7 km east. Work out the straight-line distance from its start to its finish, in km.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 190" role="img" aria-labelledby="be17-t be17-d" class="geo-svg"><title id="be17-t">A ship sails north then east</title><desc id="be17-d">A right-angled triangle. A ship sails 24 kilometres north and then 7 kilometres east. A line joins the start to the finish.</desc><line x1="70" y1="150" x2="70" y2="104" stroke="#0f2440" stroke-width="1.8" stroke-linecap="round"/><polygon points="70,103 65.5,113 74.5,113" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="70" y="97" text-anchor="middle">N</text><line x1="70" y1="150" x2="102.2" y2="39.6" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="70" y1="39.6" x2="102.2" y2="39.6" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="70" y1="150" x2="70" y2="39.6" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><polyline points="79,39.6 79,48.6 70,48.6" fill="none" stroke="#0f2440" stroke-width="1.6"/><circle cx="70" cy="150" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="58" y="166" text-anchor="middle">A</text><circle cx="102.2" cy="39.6" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="115.2" y="34.6" text-anchor="middle">B</text><text class="svg-t" style="font-size:13px" x="110.1" y="98.8" text-anchor="start">?</text><text class="svg-t" style="font-size:13px" x="62" y="98.8" text-anchor="end">24 km</text><text class="svg-t" style="font-size:13px" x="86.1" y="31.6" text-anchor="middle">7 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>The north and east legs meet at a right angle.</li><li>Add the squares of the two legs.</li><li>Take the square root.</li></ol>
+  <ul class="wrong"><li data-if="31">That is 24 + 7, the distance along the two legs. The straight line is shorter: use Pythagoras.</li><li data-if="625">That is the sum of the squares. Take the square root to find the distance.</li></ul>
+  <div class="solution"><p>Distance&sup2; = 24&sup2; + 7&sup2; = 576 + 49 = 625.</p><p>Distance = the square root of 625 = 25 km.</p><ul class="markscheme"><li><b>M1</b> for 24&sup2; + 7&sup2; (576 + 49)</li><li><b>M1</b> for the square root of 625</li><li><b>A1</b> for 25</li></ul></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="016.3" data-mode="value" data-marks="4">
+  <p class="qtext">[4 marks] The same ship sails 24 km north and then 7 km east. Work out the bearing of the ship from its start. Give your answer to 1 decimal place, as a three-figure bearing, like 123.4.</p>
+  <ol class="ladder"><li>East is opposite the angle from north, and north is next to it.</li><li>tan(bearing) = east &divide; north.</li><li>Use tan<sup>&minus;1</sup> on your calculator, then write it with three figures.</li></ol>
+  <ul class="wrong"><li data-if="73.7">That is tan<sup>&minus;1</sup>(24 &divide; 7). East is the numerator: east is opposite the angle from north.</li></ul>
+  <div class="solution"><p>tan(bearing) = 7 &divide; 24 = 0.2916&hellip;.</p><p>Bearing = tan<sup>&minus;1</sup>(0.2916&hellip;) = 16.26&hellip;&deg; &asymp; 16.3&deg;.</p><p>As a three-figure bearing, 016.3&deg;.</p><ul class="markscheme"><li><b>M1</b> for tan(bearing) = 7 &divide; 24 (east over north)</li><li><b>M1</b> for tan<sup>&minus;1</sup>(7 &divide; 24)</li><li><b>A1</b> for 16.3</li><li><b>B1</b> for writing the bearing with three figures, 016.3</li></ul></div>
+</div>
+<div class="q" data-answers="90" data-mode="value" data-marks="3">
+  <p class="qtext">[3 marks] A, B and C are three points. The bearing of B from A is 072&deg;. The bearing of C from B is 162&deg;. Work out the size of angle ABC, in degrees.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be18-t be18-d" class="geo-svg"><title id="be18-t">A journey from A to B to C</title><desc id="be18-d">Three points A, B and C. B is to the east and a little north of A on a bearing of 072 degrees from A. C is to the south and east of B on a bearing of 162 degrees from B. A north line is drawn at A and at B.</desc><line x1="70.2" y1="102.3" x2="70.2" y2="68.3" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="70.2,67.3 65.7,77.3 74.7,77.3" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="70.2" y="61.3" text-anchor="middle">N</text><line x1="212.7" y1="56" x2="212.7" y2="22" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="212.7,21 208.2,31 217.2,31" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="212.7" y="15" text-anchor="middle">N</text><line x1="70.2" y1="102.3" x2="212.7" y2="56" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="212.7" y1="56" x2="249.8" y2="170" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 70.2 80.3 A 22 22 0 0 1 91.2 95.5" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="92" y="76.4" text-anchor="middle">072&deg;</text><path d="M 212.7 34 A 22 22 0 0 1 219.5 76.9" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="249.3" y="54.2" text-anchor="middle">162&deg;</text><circle cx="70.2" cy="102.3" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="56" y="110.9" text-anchor="middle">A</text><circle cx="212.7" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="198.5" y="64.6" text-anchor="middle">B</text><circle cx="249.8" cy="170" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="254.4" y="188.3" text-anchor="middle">C</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>Angle ABC is between the line from B back to A and the line from B to C.</li><li>Find the bearing of A from B first (a back bearing).</li><li>Take the bearing of C from B away from it.</li></ol>
+  <ul class="wrong"><li data-if="162">That is the bearing of C from B, not the angle ABC. Angle ABC is between the paths B to A and B to C.</li><li data-if="72">That is the bearing of B from A. Angle ABC is at B, between the paths to A and to C.</li></ul>
+  <div class="solution"><p>The bearing of A from B = 072 + 180 = 252&deg;.</p><p>Angle ABC = 252 &minus; 162 = 90&deg;.</p><ul class="markscheme"><li><b>M1</b> for the bearing of A from B: 072 + 180 = 252</li><li><b>M1</b> for 252 &minus; 162</li><li><b>A1</b> for 90</li></ul></div>
+</div>
+<div class="q" data-type="show" data-marks="4">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> [4 marks] A boat sails 6 km on a bearing of 040&deg; from A to B. It then sails 8 km on a bearing of 130&deg; from B to C. Show that C is 10 km from A.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 210" role="img" aria-labelledby="be19-t be19-d" class="geo-svg"><title id="be19-t">A two-leg journey with a right angle at B</title><desc id="be19-d">A path from A to B and then B to C. At A a north line is drawn and the path to B leaves on a bearing of 040 degrees. At B another north line is drawn and the path to C leaves on a bearing of 130 degrees. A dashed line joins A to C.</desc><line x1="46" y1="164.2" x2="46" y2="130.2" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="46,129.2 41.5,139.2 50.5,139.2" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="46" y="123.2" text-anchor="middle">N</text><line x1="134.1" y1="59.3" x2="134.1" y2="25.3" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="134.1,24.3 129.6,34.3 138.6,34.3" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="134.1" y="18.3" text-anchor="middle">N</text><line x1="46" y1="164.2" x2="134.1" y2="59.3" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="134.1" y1="59.3" x2="274" y2="176.7" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 46 142.2 A 22 22 0 0 1 60.1 147.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="58.7" y="133.5" text-anchor="middle">040&deg;</text><path d="M 134.1 37.3 A 22 22 0 0 1 150.9 73.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="167.6" y="47.7" text-anchor="middle">130&deg;</text><circle cx="46" cy="164.2" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="36.4" y="179.7" text-anchor="middle">A</text><circle cx="134.1" cy="59.3" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="124.4" y="74.8" text-anchor="middle">B</text><circle cx="274" cy="176.7" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="285.5" y="190.4" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="60" y="111.8" text-anchor="middle">6 km</text><text class="svg-t" style="font-size:12px" x="174" y="118" text-anchor="middle">8 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>Find angle ABC first. It uses the back bearing of A from B.</li><li>Say what kind of triangle ABC is, then use Pythagoras.</li></ol>
+  <div class="solution"><p>The bearing of A from B is 040 + 180 = 220&deg;. So angle ABC = 220 &minus; 130 = 90&deg;. Triangle ABC has a right angle at B.</p><p>AC&sup2; = 6&sup2; + 8&sup2; = 36 + 64 = 100.</p><p>AC = the square root of 100 = 10 km.</p><ul class="markscheme"><li><b>C1</b> for the bearing of A from B: 040 + 180 = 220, so angle ABC = 220 &minus; 130</li><li><b>M1</b> for angle ABC = 90&deg;, so AC&sup2; = 6&sup2; + 8&sup2;</li><li><b>M1</b> for AC&sup2; = 36 + 64 = 100</li><li><b>A1</b> for AC = 10 km, shown</li></ul></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="093.1" data-mode="value" data-marks="4">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> [4 marks] The boat in the last question sails 6 km on a bearing of 040&deg; from A to B, then 8 km on a bearing of 130&deg; from B to C. There is a right angle at B. Work out the bearing of C from A. Give your answer to 1 decimal place, as a three-figure bearing.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 210" role="img" aria-labelledby="be20-t be20-d" class="geo-svg"><title id="be20-t">A two-leg journey with a right angle at B</title><desc id="be20-d">A path from A to B and then B to C. At A a north line is drawn and the path to B leaves on a bearing of 040 degrees. At B another north line is drawn and the path to C leaves on a bearing of 130 degrees. A dashed line joins A to C.</desc><line x1="46" y1="164.2" x2="46" y2="130.2" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="46,129.2 41.5,139.2 50.5,139.2" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="46" y="123.2" text-anchor="middle">N</text><line x1="134.1" y1="59.3" x2="134.1" y2="25.3" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="134.1,24.3 129.6,34.3 138.6,34.3" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="134.1" y="18.3" text-anchor="middle">N</text><line x1="46" y1="164.2" x2="134.1" y2="59.3" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="134.1" y1="59.3" x2="274" y2="176.7" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 46 142.2 A 22 22 0 0 1 60.1 147.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="58.7" y="133.5" text-anchor="middle">040&deg;</text><path d="M 134.1 37.3 A 22 22 0 0 1 150.9 73.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="167.6" y="47.7" text-anchor="middle">130&deg;</text><circle cx="46" cy="164.2" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="36.4" y="179.7" text-anchor="middle">A</text><circle cx="134.1" cy="59.3" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="124.4" y="74.8" text-anchor="middle">B</text><circle cx="274" cy="176.7" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="285.5" y="190.4" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="60" y="111.8" text-anchor="middle">6 km</text><text class="svg-t" style="font-size:12px" x="174" y="118" text-anchor="middle">8 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>Angle BAC is in the right-angled triangle. Which sides do you know?</li><li>tan(angle BAC) = opposite &divide; adjacent = BC &divide; AB.</li><li>The bearing of C is the bearing of B plus angle BAC.</li></ol>
+  <ul class="wrong"><li data-if="53.1">That is angle BAC. The bearing of C from A is measured from north, so add the bearing of B (040).</li><li data-if="76.9">That is 040 + tan<sup>&minus;1</sup>(6 &divide; 8). BC (8 km) is opposite angle BAC, so it is the numerator.</li></ul>
+  <div class="solution"><p>Angle BAC = tan<sup>&minus;1</sup>(8 &divide; 6) = 53.13&hellip;&deg; &asymp; 53.1&deg;.</p><p>The bearing of C from A = 040 + 53.1 = 093.1&deg;.</p><ul class="markscheme"><li><b>M1</b> for tan(angle BAC) = 8 &divide; 6</li><li><b>M1</b> for angle BAC = 53.1&deg;</li><li><b>M1</b> for 040 + 53.1</li><li><b>A1</b> for 093.1</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why three figures?</b> A bearing is a number of degrees from 000 to 360. Always writing three figures keeps them the same length, so 045 can never be mixed up with 450 or 4.5.</li>
+      <li><b>Why north?</b> Everyone agrees where north is. Measuring from the same line, the same way round (clockwise), means two people give the same bearing for the same journey.</li>
+      <li><b>Why add or subtract 180 for a back bearing?</b> The two north lines are parallel. The path from A to B crosses them both. The angle at A (the bearing) and the angle at B between north and the path are co-interior angles, so they add to 180&deg;. The back bearing turns that angle into a bearing, which is why it always differs by exactly 180.</li>
+      <li><b>Why cos for north and sin for east?</b> The bearing angle is measured from the north line. So the north side is next to the angle (cos) and the east side is across from it (sin). If you measured from east instead, it would be the other way round.</li>
+      <li><b>Why tan<sup>&minus;1</sup> backwards?</b> When you know both sides but not the angle, the tan ratio (opposite &divide; adjacent) turns into the angle with the inverse button.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Measuring the angle anticlockwise. Bearings go clockwise from north.</li>
+      <li>Forgetting the zeros in front: 45&deg; must be written 045&deg;.</li>
+      <li>Mixing up "bearing of B from A" with "bearing of A from B". Start at the point after the word "from".</li>
+      <li>Adding 180 to a bearing already above 180, and ending up over 360.</li>
+      <li>Using sin for north and cos for east. From the north line, north is cos and east is sin.</li>
+      <li>Putting north in the numerator in tan. The bearing angle is opposite the east side, so use east &divide; north.</li>
+      <li>Using the bearing itself as the angle in the triangle when the bearing is over 090&deg;.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Going further</h2>
+<div class="q" data-answers="330" data-mode="value">
+  <p class="qtext">A walker leaves camp A and walks 5 km on a bearing of 090&deg;. She turns <b>right</b> through 120&deg; (so her bearing goes up by 120&deg;) and walks 5 km. She turns right through 120&deg; again and walks 5 km. What is the bearing of her third leg, in degrees?</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be21-t be21-d" class="geo-svg"><title id="be21-t">A walk with three equal legs</title><desc id="be21-d">A path of three equal legs forming a triangle. The first leg goes due east from A to B. At B and at C the walker turns right and walks the same distance again.</desc><line x1="94.2" y1="56" x2="94.2" y2="22" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="94.2,21 89.7,31 98.7,31" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="94.2" y="15" text-anchor="middle">N</text><line x1="94.2" y1="56" x2="225.8" y2="56" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="225.8" y1="56" x2="160" y2="170" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="160" y1="170" x2="94.2" y2="56" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 94.2 34 A 22 22 0 0 1 116.2 56" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="120.3" y="33.8" text-anchor="middle">090&deg;</text><circle cx="94.2" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="79.2" y="60" text-anchor="middle">A</text><circle cx="225.8" cy="56" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="212.8" y="52.5" text-anchor="middle">B</text><circle cx="160" cy="170" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="173" y="166.5" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="160" y="48" text-anchor="middle">5 km</text><text class="svg-t" style="font-size:12px" x="210.9" y="113" text-anchor="middle">5 km</text><text class="svg-t" style="font-size:12px" x="145.1" y="113" text-anchor="middle">5 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>Her new bearing after a right turn is the old bearing plus the turn.</li><li>Do it twice: 090 plus 120, then plus 120 again.</li></ol>
+  <ul class="wrong"><li data-if="210">That is the bearing of the second leg. She turns right twice, so add 120 again.</li><li data-if="450">That is 090 + 120 + 120 + 120. Only two turns have happened before the third leg.</li></ul>
+  <div class="solution"><p>Leg 1: 090&deg;. After the first turn, leg 2: 090 + 120 = 210&deg;. After the second turn, leg 3: 210 + 120 = 330&deg;. The three legs make an equilateral triangle, so she ends up back at camp.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="3.5" data-mode="value">
+  <p class="qtext">Two lighthouses are 5 km apart, with L2 due east of L1. A ship is seen from L1 on a bearing of 045&deg; and from L2 on a bearing of 315&deg;. How far is the ship from L1? Give your answer to 1 decimal place, in km.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be22-t be22-d" class="geo-svg"><title id="be22-t">Two lighthouses and a ship</title><desc id="be22-d">Two lighthouses L1 and L2, 5 kilometres apart with L2 due east of L1. A ship is to the north of both. From L1 the ship is on a bearing of 045 degrees and from L2 it is on a bearing of 315 degrees.</desc><line x1="60" y1="150" x2="60" y2="100" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="60,99 55.5,109 64.5,109" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="60" y="93" text-anchor="middle">N</text><line x1="250" y1="150" x2="250" y2="100" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="250,99 245.5,109 254.5,109" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="250" y="93" text-anchor="middle">N</text><line x1="60" y1="150" x2="250" y2="150" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="60" y1="150" x2="155" y2="55" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="150" x2="155" y2="55" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 60 124 A 26 26 0 0 1 78.4 131.6" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="82.1" y="115.2" text-anchor="middle">045&deg;</text><path d="M 250 126 A 24 24 0 1 1 233 133" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="257.3" y="191" text-anchor="middle">315&deg;</text><circle cx="60" cy="150" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><circle cx="250" cy="150" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><circle cx="155" cy="55" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="54" y="166" text-anchor="middle">L1</text><text class="svg-t" style="font-size:13px;font-weight:700" x="258" y="166" text-anchor="middle">L2</text><text class="svg-t" style="font-size:13px;font-weight:700" x="155" y="45" text-anchor="middle">Ship</text><text class="svg-t" style="font-size:12px" x="155" y="166" text-anchor="middle">5 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>Find the angles of the triangle L1, L2 and the ship. East from L1 is 090&deg;, and 045&deg; is half way to north.</li><li>Work out all three angles. What kind of triangle is it?</li><li>The ship is at a right angle. L1 to L2 is the hypotenuse, so use cos 45&deg;.</li></ol>
+  <ul class="wrong"><li data-if="2.5">That is half the distance between the lighthouses. The ship is at the top of the triangle, 5 &times; cos 45&deg; from L1.</li><li data-if="7.1">That is 5 &times; 1.414&hellip;. The 5 km is the hypotenuse, so multiply by cos 45&deg;, which is less than 1.</li></ul>
+  <div class="solution"><p>At L1 the angle between the direction L1 to L2 (east, 090&deg;) and the direction L1 to the ship (045&deg;) is 45&deg;. At L2 the angle between the direction L2 to L1 (west, 270&deg;) and the direction L2 to the ship (315&deg;) is 45&deg;. The angle at the ship is 180 &minus; 45 &minus; 45 = 90&deg;. L1 to L2 (5 km) is the hypotenuse. L1 to the ship = 5 &times; cos 45&deg; = 3.535&hellip; &asymp; 3.5 km.</p></div>
+</div>
+<div class="q" data-calc="scientific" data-answers="262.6" data-mode="value">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> A boat leaves a port P and sails 12 km on a bearing of 060&deg; to B. It then sails 5 km on a bearing of 150&deg; to C. Work out the bearing of the port P from C. Give your answer to 1 decimal place.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 200" role="img" aria-labelledby="be23-t be23-d" class="geo-svg"><title id="be23-t">A dog-leg journey from a port</title><desc id="be23-d">A path from port P to B and then B to C with a right angle at B. P to B is 12 kilometres on a bearing of 060 degrees, and B to C is 5 kilometres on a bearing of 150 degrees. A dashed line joins P to C.</desc><line x1="46" y1="166.1" x2="46" y2="132.1" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="46,131.1 41.5,141.1 50.5,141.1" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="46" y="125.1" text-anchor="middle">N</text><line x1="229.8" y1="59.9" x2="229.8" y2="25.9" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="229.8,24.9 225.3,34.9 234.3,34.9" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="229.8" y="18.9" text-anchor="middle">N</text><line x1="46" y1="166.1" x2="229.8" y2="59.9" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="229.8" y1="59.9" x2="274" y2="136.5" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="46" y1="166.1" x2="274" y2="136.5" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/><path d="M 46 144.1 A 22 22 0 0 1 65.1 155.1" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="64.5" y="138" text-anchor="middle">060&deg;</text><path d="M 229.8 37.9 A 22 22 0 0 1 240.8 79" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="265.5" y="54.4" text-anchor="middle">150&deg;</text><circle cx="46" cy="166.1" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="33" y="177.6" text-anchor="middle">P</text><circle cx="229.8" cy="59.9" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="216.8" y="71.4" text-anchor="middle">B</text><circle cx="274" cy="136.5" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="281.5" y="153.5" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="107.9" y="113" text-anchor="middle">12 km</text><text class="svg-t" style="font-size:12px" x="221.9" y="98.2" text-anchor="middle">5 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+  <ol class="ladder"><li>Look for a right angle at B using the back bearing of P from B.</li><li>Find the bearing of C from P first, then think about the way back.</li><li>The bearing of C from P is 060 plus the angle at P in the right-angled triangle.</li></ol>
+  <ul class="wrong"><li data-if="82.6">That is the bearing of C from P. The question asks for the bearing of P from C, the way back, so add 180.</li><li data-if="22.6">That is the angle at P, tan<sup>&minus;1</sup>(5 &divide; 12). Add the bearing of B (060) first, then find the back bearing.</li></ul>
+  <div class="solution"><p>The bearing of P from B is 060 + 180 = 240&deg;. Angle PBC = 240 &minus; 150 = 90&deg;. Angle BPC = tan<sup>&minus;1</sup>(5 &divide; 12) = 22.62&hellip;&deg;. The bearing of C from P = 060 + 22.62 = 82.62&deg;. The bearing of P from C is the back bearing: 82.62 + 180 = 262.62&hellip;&deg; &asymp; 262.6&deg;.</p></div>
+</div>
+  
+    {know-more}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="bearings">
+      <li><label><input type="checkbox"> give and read three-figure bearings, measured clockwise from north</label></li>
+      <li><label><input type="checkbox"> name the eight compass points and give their bearings</label></li>
+      <li><label><input type="checkbox"> find a back bearing by adding or subtracting 180</label></li>
+      <li><label><input type="checkbox"> draw and read a journey on a scale drawing</label></li>
+      <li><label><input type="checkbox"> use sin, cos and Pythagoras to find where a journey ends, and tan<sup>&minus;1</sup> to find a bearing from distances</label></li>
+      <li><label><input type="checkbox"> (Higher) solve two-step bearings problems with bearings over 090&deg; and two-leg journeys</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+
+</main>

@@ -1,0 +1,338 @@
+// Figures for the convexity and points of inflection topic page
+// (src/pages/courses/a-level/curve-sketching.html).
+//
+// Every curve is drawn FROM the function listed for it in CURVES, and every marked point and straight piece (a tangent, an
+// asymptote, the mirror line) is drawn from the numbers listed in ITEMS, so a picture cannot disagree with its equation. Each
+// picture is a sketch: no grid and no scale numbers. What matters is marked on the picture itself, with its coordinates.
+//
+// Angles are in radians throughout.
+//
+// Labels are placed by place(): a label never touches a curve, an axis, a tangent, a dot or another label, it stays within
+// 30px of the thing it names, and it is nearer that thing than any other. test/alevel-curve-sketching.spec.ts reads
+// GEOM, CURVES and ITEMS and the SVG itself to check every curve, every point and every label.
+import { plane, label } from '../figure-lib.mjs';
+
+const PI = Math.PI;
+const MINUS = String.fromCharCode(0x2212);
+const PIC = String.fromCharCode(0x3c0);
+
+/** The size and range of each picture, kept so a test can turn a pixel back into graph coordinates. */
+export const GEOM = {};
+/** The curves of each picture in the order they are drawn: { name, cls, fn, from, to }. */
+export const CURVES = {};
+/**
+ * What is marked on each picture:
+ *   { name, kind: 'point', x, y, text, open }   a dot, with a label that is its coordinates
+ *   { name, kind: 'seg', x1, y1, x2, y2, cls, text }   a straight piece (a tangent or an asymptote), with an optional label
+ *   { name, kind: 'tag', x, y, text }           a name for a curve, written beside the curve near (x, y)
+ */
+export const ITEMS = {};
+
+const W = 600; // a narrow picture, so the labels are drawn large when it is scaled down to a phone
+const LEFT = 64;
+const RIGHT = 48;
+const TOP = 48;
+const BOTTOM = 52;
+const CHAR = 13; // the width allowed for one character of a label
+const f2 = (n) => (Math.round(n * 100) / 100).toString();
+
+const PENDING = {};
+
+/** A plane with no grid and no scale numbers. */
+function sketch(id, { xmin, xmax, ymin, ymax, height, xlabel = 'x', ylabel = 'y' }) {
+  GEOM[id] = { width: W, height, left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, xmin, xmax, ymin, ymax };
+  CURVES[id] = [];
+  ITEMS[id] = [];
+  const p = plane({ grid: false, ticks: false, tickLabels: false, width: W, height, top: TOP, left: LEFT, right: RIGHT, bottom: BOTTOM, xmin, xmax, ymin, ymax, xlabel, ylabel });
+  PENDING[id] = { p, trace: [], taken: [] };
+  const g = GEOM[id];
+  // the axes and the two axis letters are things a label must keep clear of
+  if (ymin < 0 && ymax > 0) PENDING[id].trace.push(...walk(p.X(xmin), p.Y(0), p.X(xmax), p.Y(0)));
+  if (xmin < 0 && xmax > 0) PENDING[id].trace.push(...walk(p.X(0), p.Y(ymin), p.X(0), p.Y(ymax)));
+  PENDING[id].taken.push({ x0: p.X(xmax) + 8, x1: p.X(xmax) + 44, y0: p.Y(Math.min(Math.max(0, ymin), ymax)) - 22, y1: p.Y(Math.min(Math.max(0, ymin), ymax)) + 22 });
+  PENDING[id].taken.push({ x0: p.X(Math.min(Math.max(0, xmin), xmax)) - 24, x1: p.X(Math.min(Math.max(0, xmin), xmax)) + 24, y0: g.top - 52, y1: g.top - 6 });
+  return p;
+}
+
+/** Pixel points every 3px along a straight piece. */
+function walk(x1, y1, x2, y2) {
+  const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 3));
+  return Array.from({ length: n + 1 }, (_, i) => ({ x: x1 + ((x2 - x1) * i) / n, y: y1 + ((y2 - y1) * i) / n }));
+}
+
+/** Draw a curve, and remember it (for the test) and its pixels (for the label placement). */
+function curve(p, id, name, fn, { cls = 'curve', from, to } = {}) {
+  const g = GEOM[id];
+  const a = from ?? g.xmin;
+  const b = to ?? g.xmax;
+  p.curve(fn, { cls, from: a, to: b });
+  CURVES[id].push({ name, cls, fn, from: a, to: b });
+  const n = 900;
+  let prev = null;
+  const mine = [];
+  for (let i = 0; i <= n; i += 1) {
+    const x = a + ((b - a) * i) / n;
+    const y = fn(x);
+    if (!Number.isFinite(y) || y < g.ymin || y > g.ymax) { prev = null; continue; }
+    const q = { x: p.X(x), y: p.Y(y) };
+    if (prev) mine.push(...walk(prev.x, prev.y, q.x, q.y));
+    prev = q;
+  }
+  PENDING[id].trace.push(...mine);
+  PENDING[id].curves[name] = mine;
+}
+
+/** A straight piece between two points of the picture (both inside it). `text` and `prefer` (graph coordinates) label it. */
+function seg(p, id, name, x1, y1, x2, y2, { cls = 'tangent', text = '', prefer = null } = {}) {
+  ITEMS[id].push({ name, kind: 'seg', x1, y1, x2, y2, cls, text });
+  p.raw(`<line class="${cls}" x1="${f2(p.X(x1))}" y1="${f2(p.Y(y1))}" x2="${f2(p.X(x2))}" y2="${f2(p.Y(y2))}"/>`);
+  const pts = walk(p.X(x1), p.Y(y1), p.X(x2), p.Y(y2));
+  PENDING[id].trace.push(...pts);
+  if (text) PENDING[id].labels.push({ name, text, kind: 'seg', pts, prefer });
+}
+
+const tangentAt = (p, id, name, fn, dfn, a, span, opts = {}) => seg(p, id, name, a - span, fn(a) - dfn(a) * span, a + span, fn(a) + dfn(a) * span, opts);
+
+function dot(p, id, name, x, y, text, { open = false } = {}) {
+  ITEMS[id].push({ name, kind: 'point', x, y, text, open });
+  PENDING[id].dots.push({ name, x, y, open });
+  if (text) PENDING[id].labels.push({ name, text, kind: 'point', pts: [{ x: p.X(x), y: p.Y(y) }], prefer: null });
+}
+
+/** A name written beside a curve, near the graph point (x, y) if there is room. */
+function tag(p, id, name, curveName, x, y, text) {
+  ITEMS[id].push({ name, kind: 'tag', curve: curveName, x, y, text });
+  PENDING[id].labels.push({ name, text, kind: 'tag', pts: PENDING[id].curves[curveName], prefer: [x, y] });
+}
+
+const HALO = 'paint-order:stroke;stroke:var(--paper,#fff);stroke-width:8px;stroke-linejoin:round';
+
+/**
+ * Place every label. A label is a box (14px a character, 32px tall). It must stay inside the picture; keep 7px clear of every
+ * curve, tangent and axis, and of every dot and other label; sit within 30px of the thing it names; and, for a dot, be nearer
+ * that dot than any other dot (for a tangent or a curve name: nearer that one than any other of its kind). Candidates are tried
+ * from the closest to the thing outwards, starting near the spot the picture prefers.
+ */
+function place(p, id) {
+  const g = GEOM[id];
+  const { trace, taken, labels, dots } = PENDING[id];
+  const circles = dots.map((d) => ({ name: d.name, cx: p.X(d.x), cy: p.Y(d.y), open: d.open }));
+  const placed = [];
+  const out = [];
+  const boxOf = (n, x, y, anchor) => {
+    const width = n * CHAR;
+    const x0 = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+    return { x0, x1: x0 + width, y0: y - 24, y1: y + 8, cx: x0 + width / 2, cy: y - 8 };
+  };
+  const toBox = (b, q) => Math.hypot(Math.max(b.x0 - q.x, 0, q.x - b.x1), Math.max(b.y0 - q.y, 0, q.y - b.y1));
+  const nearest = (b, pts) => pts.reduce((m, q) => Math.min(m, toBox(b, q)), Infinity);
+  const centre = (b, pts) => pts.reduce((m, q) => Math.min(m, Math.hypot(b.cx - q.x, b.cy - q.y)), Infinity);
+  const clearWhy = (b, own) => {
+    if (b.x0 < 4 || b.x1 > W - 4 || b.y0 < 4 || b.y1 > g.height - 4) return 'edge';
+    for (const t of [...taken, ...placed]) if (Math.max(t.x0 - b.x1, b.x0 - t.x1) < 6 && Math.max(t.y0 - b.y1, b.y0 - t.y1) < 6) return 'label';
+    for (const q of trace) if (q.x > b.x0 - 5 && q.x < b.x1 + 5 && q.y > b.y0 - 5 && q.y < b.y1 + 5) return 'curve';
+    for (const c of circles) if (c.cx > b.x0 - 14 && c.cx < b.x1 + 14 && c.cy > b.y0 - 14 && c.cy < b.y1 + 14) return 'dot';
+    const reach = own.kind === 'point' ? 7 : 0;
+    if (nearest(b, own.pts) - reach > (own.kind === 'point' ? 30 : 48)) return 'far';
+    const mine = centre(b, own.pts);
+    for (const other of labels) if (other !== own && other.kind === own.kind && centre(b, other.pts) < mine + 2) return 'other';
+    return '';
+  };
+  const clear = (b, own) => clearWhy(b, own) === '';
+  const order = { point: 0, seg: 1, tag: 2 };
+  for (const l of [...labels].sort((u, v) => order[u.kind] - order[v.kind])) {
+    const width = String(l.text).length;
+    const step = Math.max(1, Math.floor(l.pts.length / 40));
+    const anchors = l.pts.filter((_, i) => i % step === 0);
+    const want = l.prefer ? { x: p.X(l.prefer[0]), y: p.Y(l.prefer[1]) } : null;
+    const cands = [];
+    const dys = [-10, -14, -20, -28, -38, -50, -64, 0, 6, 12, 20, 28, 38, 50, 66, 84];
+    for (const a of anchors) {
+      const away = want ? Math.hypot(a.x - want.x, a.y - want.y) * 0.6 : 0;
+      for (const [anchor, dxs] of [['start', [10, 16, 24, 34, 46, 60]], ['end', [-10, -16, -24, -34, -46, -60]], ['middle', [-60, -48, -36, -24, -12, 0, 12, 24, 36, 48, 60]]]) {
+        for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: a.x + dx, y: a.y + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 + away });
+      }
+    }
+    cands.sort((u, v) => u.cost - v.cost);
+    const best = cands.map((c) => ({ ...c, b: boxOf(width, c.x, c.y, c.anchor) })).find((c) => clear(c.b, l));
+    if (!best) throw new Error(`${id}: no place for the label of "${l.name}"`);
+    placed.push(best.b);
+    out.push(`<text style="${HALO}" class="svg-t${l.kind === 'point' ? '' : ' alt'}" data-for="${l.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(l.text)}</text>`);
+  }
+  for (const c of circles) p.raw(`<circle class="${c.open ? 'pt-open' : 'pt'}" data-name="${c.name}" cx="${f2(c.cx)}" cy="${f2(c.cy)}" r="7"/>`);
+  for (const t of out) p.raw(t);
+}
+
+const start = (id, opts) => {
+  const p = sketch(id, opts);
+  PENDING[id].labels = [];
+  PENDING[id].dots = [];
+  PENDING[id].curves = {};
+  return p;
+};
+const finish = (p, meta) => {
+  place(p, meta.id);
+  return p.svg(meta);
+};
+
+
+
+const P = 'curve-sketching-';
+const E = Math.E;
+const PRIME = String.fromCharCode(0x2032);
+
+export const FIGURES = {
+  // ---- 1. convex and concave: y = x^3 - 3x, drawn in three pieces so that each name sits on its own piece ----
+  [`${P}bends`]: () => {
+    const id = `${P}bends`;
+    const fn = (x) => x ** 3 - 3 * x;
+    const p = start(id, { xmin: -2.4, xmax: 2.4, ymin: -4.6, ymax: 4.6, height: 440 });
+    curve(p, id, 'left', fn, { to: 0 });
+    curve(p, id, 'middle', fn, { from: 0, to: 1.25 });
+    curve(p, id, 'right', fn, { from: 1.25 });
+    tag(p, id, 'concave', 'left', -1.7, fn(-1.7), 'concave');
+    tag(p, id, 'eq', 'middle', 0.65, fn(0.65), 'y = x^3 - 3x');
+    tag(p, id, 'convex', 'right', 1.9, fn(1.9), 'convex');
+    return finish(p, {
+      id,
+      title: 'The curve y = x cubed minus 3x, with its left part concave and its right part convex',
+      desc: 'The curve y = x^3 - 3x passes through the origin. On the left, for x below 0, it bends downwards like the top of a hill and is labelled concave. On the right, for x above 0, it bends upwards like a bowl and is labelled convex. It rises to a high point on the left of the y-axis, falls through the origin to a low point on the right, then rises again.',
+    });
+  },
+
+  // ---- 2. a point of inflection: the tangent crosses the curve ----
+  [`${P}inflection`]: () => {
+    const id = `${P}inflection`;
+    const fn = (x) => x ** 3 - 3 * x;
+    const dfn = (x) => 3 * x * x - 3;
+    const p = start(id, { xmin: -2.4, xmax: 2.4, ymin: -4.6, ymax: 4.6, height: 440 });
+    curve(p, id, 'cubic', fn);
+    tangentAt(p, id, 'tan', fn, dfn, 0, 1.1, { cls: 'line', text: 'gradient -3', prefer: [-1.2, 3.1] });
+    dot(p, id, 'o', 0, 0, '(0, 0)');
+    tag(p, id, 'eq', 'cubic', 1.95, fn(1.95), 'y = x^3 - 3x');
+    return finish(p, {
+      id,
+      title: 'The curve y = x cubed minus 3x with its tangent at the origin, which crosses the curve',
+      desc: 'The curve y = x^3 - 3x, with a straight tangent drawn at the origin (0, 0). The tangent has gradient -3 and slopes down to the right. Close to the origin the curve is above the tangent on the right-hand side of the y-axis and below it on the left-hand side, so the tangent crosses the curve there.',
+    });
+  },
+
+  // ---- 3. three special points of y = x^4 - 4x^3 ----
+  [`${P}quartic`]: () => {
+    const id = `${P}quartic`;
+    const fn = (x) => x ** 4 - 4 * x ** 3;
+    const dfn = (x) => 4 * x ** 3 - 12 * x * x;
+    const p = start(id, { xmin: -1.3, xmax: 4.4, ymin: -31, ymax: 11, height: 500 });
+    curve(p, id, 'quartic', fn);
+    tangentAt(p, id, 'flat0', fn, dfn, 0, 0.8, { text: 'gradient 0', prefer: [-0.9, 3.5] });
+    tangentAt(p, id, 'steep2', fn, dfn, 2, 0.55, { cls: 'line', text: 'gradient -16', prefer: [1.0, -6] });
+    tangentAt(p, id, 'flat3', fn, dfn, 3, 0.8, { text: 'gradient 0', prefer: [3.7, -22] });
+    dot(p, id, 'o', 0, 0, '(0, 0)');
+    dot(p, id, 'i', 2, -16, '(2, -16)');
+    dot(p, id, 'm', 3, -27, '(3, -27)');
+    tag(p, id, 'eq', 'quartic', -1.0, fn(-1.0), 'y = x^4 - 4x^3');
+    return finish(p, {
+      id,
+      title: 'The curve y = x to the fourth minus 4 x cubed, with three marked points',
+      desc: 'The curve y = x^4 - 4x^3. It comes down from the upper left to the origin (0, 0), where its tangent is flat with gradient 0 although the curve keeps going down. It then falls steeply through the point (2, -16), where the tangent has gradient -16, to a lowest point at (3, -27), where the tangent is flat with gradient 0. After that it rises steeply on the right.',
+    });
+  },
+
+  // ---- 4. a sketch built from its points: y = x(x - 3)^2 ----
+  [`${P}cubic-sketch`]: () => {
+    const id = `${P}cubic-sketch`;
+    const fn = (x) => x * (x - 3) ** 2;
+    const dfn = (x) => 3 * x * x - 12 * x + 9;
+    const p = start(id, { xmin: -1.0, xmax: 4.4, ymin: -2.4, ymax: 5.6, height: 440 });
+    curve(p, id, 'cubic', fn);
+    tangentAt(p, id, 'tan', fn, dfn, 2, 0.55, { cls: 'line', text: 'gradient -3', prefer: [2.9, 3.3] });
+    dot(p, id, 'o', 0, 0, '(0, 0)');
+    dot(p, id, 'top', 1, 4, '(1, 4)');
+    dot(p, id, 'infl', 2, 2, '(2, 2)');
+    dot(p, id, 'low', 3, 0, '(3, 0)');
+    tag(p, id, 'eq', 'cubic', 3.9, fn(3.9), 'y = x(x - 3)^2');
+    return finish(p, {
+      id,
+      title: 'The curve y = x times (x minus 3) squared, with its four key points',
+      desc: 'The curve y = x(x - 3)^2. It crosses the x-axis at the origin (0, 0), rises to a highest point at (1, 4), then falls through the point (2, 2), where the tangent has gradient -3 and the curve changes from bending downwards to bending upwards. It reaches the x-axis again at (3, 0), where it touches the axis at a lowest point, and then rises steeply.',
+    });
+  },
+
+  // ---- 5. y = x e^(-x): one turning point, one inflection, and the x-axis as an asymptote ----
+  [`${P}x-exp`]: () => {
+    const id = `${P}x-exp`;
+    const fn = (x) => x * Math.exp(-x);
+    const p = start(id, { xmin: -1.4, xmax: 6.6, ymin: -1.9, ymax: 0.85, height: 440 });
+    curve(p, id, 'xexp', fn);
+    dot(p, id, 'top', 1, 1 / E, '(1, 1/e)');
+    dot(p, id, 'infl', 2, 2 / E ** 2, '(2, 2/e^2)');
+    tag(p, id, 'eq', 'xexp', -0.9, fn(-0.9), 'y = x e^(-x)');
+    return finish(p, {
+      id,
+      title: 'The curve y = x e to the minus x, with its highest point and its point of inflection',
+      desc: 'The curve y = x e^(-x). For x below 0 it is below the x-axis and falls steeply to the left. It passes through the origin, rises to a highest point at (1, 1/e), about (1, 0.37), then falls and flattens out. The point (2, 2/e^2), about (2, 0.27), is a point of inflection, where the curve changes from bending downwards to bending upwards. For large x the curve gets closer and closer to the x-axis without reaching it.',
+    });
+  },
+
+  // ---- 6. y = ln x / x^2: a vertical asymptote, a root, a highest point and an inflection ----
+  [`${P}ln-square`]: () => {
+    const id = `${P}ln-square`;
+    const fn = (x) => Math.log(x) / (x * x);
+    const p = start(id, { xmin: -0.6, xmax: 5.6, ymin: -1.0, ymax: 0.55, height: 440 });
+    curve(p, id, 'lnsq', fn, { from: 0.05 });
+    dot(p, id, 'root', 1, 0, '(1, 0)');
+    dot(p, id, 'top', Math.sqrt(E), 1 / (2 * E), '(1.65, 0.18)');
+    dot(p, id, 'infl', Math.exp(5 / 6), (5 / 6) * Math.exp(-5 / 3), '(2.30, 0.16)');
+    tag(p, id, 'eq', 'lnsq', 4.4, fn(4.4), 'y = ln x / x^2');
+    return finish(p, {
+      id,
+      title: 'The curve y = ln x over x squared, with its root, highest point and point of inflection',
+      desc: 'The curve y = (ln x) / x^2, drawn for x above 0. It comes up from far below along the y-axis, which is a vertical asymptote. It crosses the x-axis at (1, 0), rises to a highest point at about (1.65, 0.18), then falls slowly and flattens out towards the x-axis. The point at about (2.30, 0.16) is a point of inflection, where the curve changes from bending downwards to bending upwards. For large x the curve gets closer and closer to the x-axis.',
+    });
+  },
+
+  // ---- 7. the graph of a derivative: y = f'(x) = x^3 - 3x + 2 ----
+  [`${P}gradient-graph`]: () => {
+    const id = `${P}gradient-graph`;
+    const fn = (x) => x ** 3 - 3 * x + 2;
+    const p = start(id, { xmin: -3.3, xmax: 2.8, ymin: -2.6, ymax: 6.4, height: 440 });
+    curve(p, id, 'deriv', fn);
+    dot(p, id, 'zero', -2, 0, '(-2, 0)');
+    dot(p, id, 'top', -1, 4, '(-1, 4)');
+    dot(p, id, 'touch', 1, 0, '(1, 0)');
+    tag(p, id, 'eq', 'deriv', 2.0, fn(2.0), `y = f${PRIME}(x)`);
+    return finish(p, {
+      id,
+      title: 'The graph of y = f prime of x, the gradient function of a curve, with three marked points',
+      desc: 'The graph of the gradient function y = f-prime(x), which is a cubic curve. It crosses the x-axis at (-2, 0), rises to a highest point at (-1, 4), falls back to the x-axis, and touches it at (1, 0), which is a lowest point of this graph, before rising again to the right.',
+    });
+  },
+
+  // ---- exam question 1: the curve y = (x^2 - 3) e^(-x), nothing marked ----
+  [`${P}q-exp`]: () => {
+    const id = `${P}q-exp`;
+    const fn = (x) => (x * x - 3) * Math.exp(-x);
+    const p = start(id, { xmin: -2.2, xmax: 7.2, ymin: -6.4, ymax: 1.6, height: 440 });
+    curve(p, id, 'exp', fn);
+    tag(p, id, 'eq', 'exp', 5.2, fn(5.2), 'C');
+    return finish(p, {
+      id,
+      title: 'The curve C',
+      desc: 'A curve C. It comes down steeply from the upper left, crosses the x-axis, reaches a lowest point below the axis to the left of the y-axis, and then rises through the y-axis below the x-axis. It crosses the x-axis again, reaches a small highest point above the axis on the right, and then falls slowly back towards the x-axis.',
+    });
+  },
+
+  // ---- exam question 2: y = x - 2 sin x for 0 <= x <= 2 pi, nothing marked ----
+  [`${P}q-wavy`]: () => {
+    const id = `${P}q-wavy`;
+    const fn = (x) => x - 2 * Math.sin(x);
+    const p = start(id, { xmin: -0.7, xmax: 7.2, ymin: -1.4, ymax: 7.6, height: 440 });
+    curve(p, id, 'wavy', fn, { from: 0, to: 2 * Math.PI });
+    tag(p, id, 'eq', 'wavy', 5.6, fn(5.6), 'E');
+    return finish(p, {
+      id,
+      title: 'The curve E, for x from 0 to 2 pi',
+      desc: 'A curve E for x from 0 to 2 pi. It starts at the origin, dips to a low point slightly below the x-axis, climbs steeply, reaches a high point near the upper right, and then falls slightly to its end point.',
+    });
+  },
+};

@@ -1,0 +1,1233 @@
+<main class="book strand-al-numerical" data-book-page="topic" data-topic="iteration" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Numerical methods &middot; Year 2</span>
+      <h1>Iterative methods and Newton&ndash;Raphson</h1>
+      <p class="lead">Many equations cannot be solved by algebra. An iterative method finds a solution by repeating one calculation, so that each answer becomes the input for the next. This page shows you how to turn an equation into a repeating rule, and how to see on a diagram whether the rule closes in on a root. You then meet the Newton&ndash;Raphson method, which uses the tangent to the curve to close in much faster. You also learn when each method fails, and how to prove that a root is correct to a stated number of decimal places.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any question that says &ldquo;use the iterative formula&rdquo; or &ldquo;use the Newton&ndash;Raphson method&rdquo;. Further Pure and university courses on numerical methods build on the same ideas.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Iterative methods and Newton&ndash;Raphson</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="roots-change-of-sign.html">Locating roots</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="sequences.html">Sequences and recurrence relations</a>. From Locating roots you need the change-of-sign test and how to show that a root is correct to a stated number of decimal places. From Differentiating standard functions you need the derivatives of powers of x, of {m:e^(kx)}, of {m:ln x}, and of {m:sin x} and {m:cos x} for angles in radians. From Sequences you need a recurrence relation such as {m:u_(n+1)=2u_n+1}, and the idea of a limit. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. AQA and OCR A print the Newton&ndash;Raphson iteration in their formula booklets, and other boards may too; check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
+    <div class="key"><p><b>Boards.</b> This topic follows the content that the English A-level specifications share. One part is board-specific, and it is marked <b>[OCR]</b>: that part is needed for OCR A only. A part marked <b>[Extra]</b> is not asked by any board in this book&rsquo;s check of the specifications. Check your own specification for its exact wording.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a {term:numerator|numerator}, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. Where a question needs {m:e^x}, use the e<sup>x</sup> key on the calculator on this page (the e key gives the number e itself). Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <p><a href="#s-1-repeating-a-rule">Skip to the lesson</a></p>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=4} and {m:u_(n+1)=3u_n-5}. Work out {m:u_3}.</p>
+      <ol class="ladder"><li>Work out {m:u_2} first, by putting 4 in place of {m:u_n}. The topic <a href="sequences.html">Sequences and recurrence relations</a> shows how to use a rule like this.</li><li>Then put your value of {m:u_2} into the rule once more.</li></ol>
+      <ul class="wrong"><li data-if="7">That is {m:u_2}. The question asks for {m:u_3}, so use the rule one more time.</li></ul>
+      <div class="solution"><p>{m:u_2=3*4-5=7}, then {m:u_3=3*7-5=16}.</p></div>
+    </div>
+    <div class="q" data-answers="58.257" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=e^(3x)-x^2}. Work out {m:f'(1)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Differentiate each term first. The derivative of {m:e^(kx)} is {m:k e^(kx)}, and the derivative of {m:x^n} is {m:n x^(n-1)}. The topic <a href="differentiation-standard.html">Differentiating standard functions</a> lists them.</li><li>Then put {m:x=1} into the derivative and use the e<sup>x</sup> key on the calculator on this page.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.086">You left out the 3 that comes down from the power. The derivative of {m:e^(3x)} is {m:3e^(3x)}, not {m:e^(3x)}.</li>
+        <li data-if="19.086">That is {m:f(1)}, the value of the function. The question asks for {m:f'(1)}, the value of the derivative.</li>
+      </ul>
+      <div class="solution"><p>{m:f'(x)=3e^(3x)-2x}, so {m:f'(1)=3e^3-2=60.2566-2=58.2566}. To 3 decimal places that is 58.257.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is continuous. Which pair of values shows that {m:f(x)=0} has a root between 1 and 2?</p>
+      <ul class="options">
+        <li data-correct>f(1) = &minus;2.1 and f(2) = 0.4</li>
+        <li data-why="Both values are positive, so the sign does not change. A change of sign needs one positive value and one negative value.">f(1) = 1.3 and f(2) = 0.4</li>
+        <li data-why="Both values are negative, so the sign does not change. A change of sign needs one positive value and one negative value.">f(1) = &minus;3 and f(2) = &minus;0.5</li>
+      </ul>
+      <ol class="ladder"><li>A change of sign needs one value above 0 and one value below 0.</li><li>The topic <a href="roots-change-of-sign.html">Locating roots</a> states the test and the condition it needs.</li></ol>
+      <div class="solution"><p>The values &minus;2.1 and 0.4 have different signs, and f is continuous, so f has a root between 1 and 2.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.518" data-mode="value">
+      <p class="qtext">Work out {m:root(3, 2.5+1)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Add the numbers under the root first.</li><li>Use the cube root key on your calculator, then round to 3 decimal places.</li></ol>
+      <ul class="wrong"><li data-if="1.167">You divided by 3. A cube root is not a division by 3. Use the cube root key, or the power {m:frac(1, 3)}.</li></ul>
+      <div class="solution"><p>{m:2.5+1=3.5}, and {m:root(3, 3.5)=1.5183}. To 3 decimal places that is 1.518.</p></div>
+    </div>
+    <div class="q" data-answers="5.286" data-mode="value">
+      <p class="qtext">Round 5.28647 to 3 decimal places.</p>
+      <ol class="ladder"><li>Keep three digits after the decimal point.</li><li>Look at the digit that comes next. If it is 5 or more, round up. If it is 4 or less, leave the third digit as it is.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.287">You rounded up. The digit after the third decimal place is 4, so the third decimal place stays as it is.</li>
+        <li data-if="5.29">That is 2 decimal places. The question asks for 3 decimal places, so keep three digits after the point.</li>
+      </ul>
+      <div class="solution"><p>The first three decimal places are 2, 8 and 6. The next digit is 4, which is less than 5, so round down: 5.286.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation is the same as {m:x^2-3x-1=0}?</p>
+      <ul class="options">
+        <li data-correct>x = 3 + 1/x</li>
+        <li data-why="Divide each term of x&sup2; &minus; 3x &minus; 1 = 0 by x. The last term gives &minus;1/x, so moving it across gives +1/x, not &minus;1/x.">x = 3 &minus; 1/x</li>
+        <li data-why="Dividing by x divides the 1 by x, not by x&sup2;. The term &minus;1 becomes &minus;1/x.">x = 3 + 1/x&sup2;</li>
+      </ul>
+      <ol class="ladder"><li>Divide every term by x. This is allowed because x = 0 is not a solution of {m:x^2-3x-1=0}.</li><li>Then move the term with a fraction to the other side, and change its sign.</li></ol>
+      <div class="solution"><p>Dividing by x gives {m:x-3-frac(1, x)=0}. Move {m:-frac(1, x)} across: {m:x=3+frac(1, x)}. Dividing by x is allowed because {m:x=0} gives {m:-1}, not 0, so 0 is not a solution.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Repeating a rule</h2>
+    <p>An {term:iteration} repeats the same calculation. Each answer is put back in as the next input. The rule is written {m:x_(n+1)=g(x_n)}, read as &ldquo;x n plus 1 equals g of x n&rdquo;. It is a {term:recurrence-relation}, like the ones in <a href="sequences.html">Sequences and recurrence relations</a>. The first value {m:x_0} is the {term:starting-value}. Then {m:x_1=g(x_0)}, {m:x_2=g(x_1)}, and so on.</p>
+    <p>Try the rule {m:x_(n+1)=sqrt(x_n+1)} with {m:x_0=1}. The values are 1, 1.4142, 1.5538, 1.5981, &hellip; Each value is bigger than the one before, but the gaps get smaller. The picture shows the first seven values.</p>
+    <figure class="figure-lg">{fig:iteration-values}<figcaption>Look at the dots. Each dot is higher than the one before, but the climb gets smaller each time. The dots level off a little below the dashed line {m:y=1.618}. The first dot is {m:x_0=1}, at {m:(0, 1)}.</figcaption></figure>
+    <p>Your calculator does the repeating for you. Type 1 and press equals. That makes 1 the last answer. The {term:ans-key|Ans key} gives you the last answer. Type the rule with Ans in place of {m:x_n}, then press equals. You get {m:x_1}. Type the same keys again, and press equals, to get {m:x_2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> an iteration repeats {m:x_(n+1)=g(x_n)}, and the Ans key keeps all the digits of each value.</p>
+      <ul class="tick">
+        <li>Start with {m:x_0}. Work out {m:x_1=g(x_0)}, then {m:x_2=g(x_1)}, and so on. Write every value down as you go.</li>
+        <li>On the calculator: type {m:x_0} and press equals. Then type the rule with Ans in place of {m:x_n}, and press equals for each new value. For {m:sqrt(x_n+1)} the keys are the square root key, Ans, +, 1, close bracket, equals. The square root key opens a bracket, so close it before equals.</li>
+        <li>Ans keeps every digit that the calculator holds. Do not retype a rounded value: round only when you write the final answer.</li>
+        <li>Suppose the values get closer and closer to a number L. Then {m:x_n} and {m:x_(n+1)} are both close to L, so {m:L=g(L)}. A number with {m:L=g(L)} is a {term:fixed-point} of g. This equation gives the limit only if the iteration does converge, and it may have more than one solution.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square root rule</h3>
+      <p>Use {m:x_(n+1)=sqrt(x_n+1)} with {m:x_0=1} to find {m:x_1}, {m:x_2}, {m:x_3} and {m:x_4}. Give each to 4 decimal places.</p>
+      <ol class="steps">
+        <li>Type 1 and press equals. Then type the square root key, Ans, +, 1, close bracket, and press equals. The display shows {m:x_1=sqrt(2)=1.4142}.</li>
+        <li>Type the same keys again. {m:x_2=sqrt(2.4142)=1.5538}.</li>
+        <li>Again: {m:x_3=1.5981} and {m:x_4=1.6118}.</li>
+        <li>Each value is bigger than the one before, and the gaps shrink. The values appear to be settling near 1.62.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the values of this example plotted against n. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cube root rule</h3>
+      <p>Use {m:x_(n+1)=root(3, x_n+1)} with {m:x_0=1} to find {m:x_1}, {m:x_2} and {m:x_3}. Give each to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:x_1=root(3, 1+1)=root(3, 2)=1.2599}.</li>
+        <li>{m:x_2=root(3, 2.2599)=1.3123}. The calculator uses the full value of {m:x_1} here, not the rounded 1.2599.</li>
+        <li>{m:x_3=root(3, 2.3123)=1.3224}.</li>
+      </ol>
+      <!-- No figure: the working is three values. Lesson 3 draws an iteration as a picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding where the values settle</h3>
+      <p>The values of {m:x_(n+1)=3-frac(1, x_n)} with {m:x_0=2} are 2.5, 2.6, 2.6154, 2.6176, &hellip; Suppose they settle on L. Find L.</p>
+      <ol class="steps">
+        <li>If the values settle on L, then {m:x_n} and {m:x_(n+1)} are both close to L, so {m:L=3-frac(1, L)}.</li>
+        <li>Multiply both sides by L. This is allowed because {m:frac(1, L)} would not exist if L were 0. Then {m:L^2=3L-1}, so {m:L^2-3L+1=0}.</li>
+        <li>The quadratic formula gives {m:L=frac(3+-sqrt(5), 2)}, which is 2.618 or 0.382 to 3 decimal places.</li>
+        <li>The values 2.5, 2.6, 2.6154, 2.6176 are close to 2.618, so L is {m:frac(3+sqrt(5), 2)}. The other solution, 0.382, is also a fixed point, but these values do not go near it.</li>
+      </ol>
+      <!-- No figure: the working is an equation and its two solutions. Lesson 2 draws a fixed point on a graph. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a different starting value</h3>
+      <p>Use {m:x_(n+1)=sqrt(x_n+1)} with {m:x_0=5}. Find {m:x_1} to {m:x_4}, to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:x_1=sqrt(6)=2.4495}, {m:x_2=1.8573}, {m:x_3=1.6903} and {m:x_4=1.6402}.</li>
+        <li>These values go down, where the values from {m:x_0=1} went up. Both lists head for about 1.62.</li>
+        <li>For this rule the starting values 1 and 5 give the same limit. That is not true of every rule, as lesson 4 shows.</li>
+      </ol>
+      <!-- No figure: the working is four values. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Use {m:x_(n+1)=frac(7, x_n+3)} with {m:x_0=1}. Give each value to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:x_1=frac(7, 1+3)} = <span class="blank" data-answers="1.75">___</span>.</li>
+        <li>Type the rule with the Ans key and press equals again. {m:x_2} = <span class="blank" data-answers="1.4737">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The next values are {m:x_3=1.5647} and {m:x_4=1.5335}. The values go above and below about 1.54, and the gaps get smaller, so they appear to settle there.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: repeating a rule</h2>
+    <div class="q" data-answers="2.828" data-mode="value">
+      <p class="qtext">{m:x_(n+1)=sqrt(x_n+5)} and {m:x_0=4}. Work out {m:x_2}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:x_1} first, by putting 4 in place of {m:x_n}.</li><li>Then put {m:x_1} into the rule, using the Ans key to keep every digit.</li></ol>
+      <ul class="wrong"><li data-if="3">That is {m:x_1}. The question asks for {m:x_2}, so use the rule one more time.</li></ul>
+      <div class="solution"><p>{m:x_1=sqrt(4+5)=3}, then {m:x_2=sqrt(3+5)=sqrt(8)=2.8284}. To 3 decimal places that is 2.828.</p></div>
+    </div>
+    <div class="q" data-answers="0.625" data-mode="value">
+      <p class="qtext">{m:x_(n+1)=frac(1, x_n+1)} and {m:x_0=1}. Work out {m:x_4}.</p>
+      <ol class="ladder"><li>Work out {m:x_1}, {m:x_2}, {m:x_3} and {m:x_4} in turn. Each one uses the one before.</li><li>Use the Ans key, so the calculator keeps every digit of each value.</li></ol>
+      <ul class="wrong"><li data-if="0.6">That is {m:x_3}. The question asks for {m:x_4}, so use the rule one more time.</li></ul>
+      <div class="solution"><p>{m:x_1=frac(1, 2)=0.5}, {m:x_2=frac(1, 1.5)=0.6667}, {m:x_3=frac(1, 1.6667)=0.6} and {m:x_4=frac(1, 1.6)=0.625}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The last answer on your calculator is {m:x_0}. Which keys give {m:x_1} for the rule {m:x_(n+1)=root(3, x_n+7)}?</p>
+      <ul class="options">
+        <li data-correct>cube root key, Ans, +, 7, close bracket, equals</li>
+        <li data-why="This works out the cube root of x first and then adds 7. In the rule the 7 is added inside the root, before the cube root is taken.">cube root key, Ans, close bracket, +, 7, equals</li>
+        <li data-why="This adds 7 but never takes the cube root, so it is not the rule. The cube root key must come first.">Ans, +, 7, equals</li>
+      </ul>
+      <ol class="ladder"><li>Read the rule from the inside out: first add 7 to {m:x_n}, then take the cube root.</li><li>The cube root key opens a bracket. The bracket must close after the 7.</li></ol>
+      <div class="solution"><p>The rule adds 7 to {m:x_n} and then takes the cube root of the whole sum. So the keys are: cube root key, Ans, +, 7, close bracket, equals.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:x_(n+1)=1+frac(2, x_n)}. The values settle on a positive number L. Find L.</p>
+      <ol class="ladder"><li>The values settle on L, so write L in place of both {m:x_(n+1)} and {m:x_n}.</li><li>Multiply by L, and solve the quadratic equation you get. Take the positive solution.</li></ol>
+      <ul class="wrong"><li data-if="-1">That is the other solution of the quadratic, and it is negative. The question says the values settle on a positive number.</li></ul>
+      <div class="solution"><p>{m:L=1+frac(2, L)} gives {m:L^2=L+2}, so {m:L^2-L-2=0}. This factorises as {m:(L-2)(L+1)=0}. The positive solution is 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The values of {m:x_(n+1)=g(x_n)} settle on a number L. Which equation must L satisfy?</p>
+      <ul class="options">
+        <li data-correct>L = g(L)</li>
+        <li data-why="This finds a root of g, not a fixed point. For g(x) = &radic;(x + 1) it gives L = &minus;1, but the values of that rule settle near 1.618.">g(L) = 0</li>
+        <li data-why="This is the value of the rule at 0, which is the first step if the starting value is 0. For g(x) = &radic;(x + 1) it gives 1, but the values settle near 1.618.">L = g(0)</li>
+      </ul>
+      <ol class="ladder"><li>If the values settle on L, the next value is also L.</li><li>The next value comes from putting the present value into g.</li></ol>
+      <div class="solution"><p>When the values have settled, {m:x_n} and {m:x_(n+1)} are both L. So {m:L=g(L)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Rearranging an equation into x = g(x)</h2>
+    <p>To solve {m:f(x)=0} by iteration, you first {term:iteration-rearrangement|rearrange} it so that x is on its own on one side: {m:x=g(x)}. The right-hand side is the rule. For example, {m:x^2-x-1=0} becomes {m:x^2=x+1}, which gives {m:x=sqrt(x+1)} for a positive x. The iterative formula is then {m:x_(n+1)=sqrt(x_n+1)}.</p>
+    <p>Look at the picture. A solution of {m:x=g(x)} is a number that g leaves unchanged, a {term:fixed-point}. On a graph, it is where the curve {m:y=g(x)} meets the line {m:y=x}. The x-coordinate of that point is the root.</p>
+    <figure class="figure-lg">{fig:iteration-meet}<figcaption>Look at the curve and the dashed line. They meet at one point on the right, {m:(1.618, 1.618)}. The dashed vertical line drops from that point to the x-axis, at {m:x=1.618}. That x-value is the root of {m:x^2-x-1=0}, and the fixed point of the rule {m:x=sqrt(x+1)}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a rearrangement of {m:f(x)=0} into {m:x=g(x)} gives an iterative formula, and a root of f is a fixed point of g.</p>
+      <ul class="tick">
+        <li>Get one term in x on its own, and move everything else to the other side. Do the same to both sides each time, and change the sign of a term that you move across.</li>
+        <li>A step is safe if it can be undone. Squaring both sides, or multiplying or dividing by an expression that can be 0, can add or lose solutions. Divide by x only if {m:x=0} is not a solution of the equation.</li>
+        <li>Taking a square root gives the positive root only. So {m:x=sqrt(x+1)} can find a positive root, but never a negative one.</li>
+        <li>The same equation has many rearrangements. Each gives a different iterative formula with the same fixed points. Some of the formulae work much better than others (lesson 4).</li>
+        <li>In a &ldquo;show that&rdquo; question, start from {m:f(x)=0}, write every step, and finish on exactly the formula in the question.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cube root</h3>
+      <p>Show that {m:x^3-x-1=0} can be written as {m:x=root(3, x+1)}.</p>
+      <ol class="steps">
+        <li>Add x and 1 to both sides: {m:x^3=x+1}.</li>
+        <li>Take the cube root of both sides: {m:x=root(3, x+1)}. A real number has only one real cube root, so no solution is lost.</li>
+      </ol>
+      <!-- No figure: the working is two lines of algebra. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: dividing by x</h3>
+      <p>Show that {m:x^2-x-1=0} can be written as {m:x=1+frac(1, x)}.</p>
+      <ol class="steps">
+        <li>{m:x=0} is not a solution, because {m:0-0-1=-1}. So dividing by x does not lose a solution.</li>
+        <li>Divide every term by x: {m:x-1-frac(1, x)=0}.</li>
+        <li>Move {m:-1} and {m:-frac(1, x)} across, changing their signs: {m:x=1+frac(1, x)}.</li>
+      </ol>
+      <!-- No figure: the working is three lines of algebra. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a root that a rearrangement cannot find</h3>
+      <p>The equation {m:x^2-x-1=0} has roots 1.618 and {m:-0.618} to 3 decimal places. Is {m:-0.618} a fixed point of {m:g(x)=sqrt(x+1)}?</p>
+      <ol class="steps">
+        <li>{m:(-0.618)^2-(-0.618)-1=0.382+0.618-1=0}, so {m:-0.618} is a root of the equation.</li>
+        <li>{m:g(-0.618)=sqrt(1-0.618)=sqrt(0.382)=0.618}, which is not {m:-0.618}.</li>
+        <li>So {m:-0.618} is not a fixed point of g. A square root is never negative, so this rearrangement can only find the positive root, as the picture above shows: the curve meets the line only once.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the curve and the line of this example, meeting once. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an equation with e<sup>x</sup></h3>
+      <p>Show that {m:e^x=3x} can be written as {m:x=ln(3x)}.</p>
+      <ol class="steps">
+        <li>Take natural logarithms of both sides: {m:ln(e^x)=ln(3x)}. This is allowed because a solution has {m:3x=e^x}, which is positive, so {m:ln(3x)} exists.</li>
+        <li>{m:ln(e^x)=x}, so {m:x=ln(3x)}.</li>
+        <li>The same equation can also be written {m:x=frac(e^x, 3)}, by dividing both sides by 3.</li>
+      </ol>
+      <!-- No figure: the working is two lines of algebra. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The equation {m:x^3-2x-5=0} can be rearranged two ways. Rearrangement A is {m:x=frac(x^3-5, 2)}. Rearrangement B is {m:x=root(3, 2x+5)}. Start both from {m:x_0=2.2}.</p>
+      <ol class="steps">
+        <li>With A: {m:x_1=frac(2.2^3-5, 2)} = <span class="blank" data-answers="2.824">___</span>.</li>
+        <li>With B: {m:x_1=root(3, 2*2.2+5)} = <span class="blank" data-answers="2.1105">___</span> to 4 decimal places.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The root of {m:x^3-2x-5=0} is about 2.09. Rearrangement A moves away from it, to 2.824. Rearrangement B moves towards it, to 2.1105. Lesson 4 explains why they behave differently.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: rearranging an equation</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a correct rearrangement of {m:x^3-5x+1=0}?</p>
+      <ul class="options">
+        <li data-correct>x = (x&sup3; + 1)/5</li>
+        <li data-why="Moving the 1 across changes its sign, so it becomes +1 on the other side, not &minus;1. From x&sup3; &minus; 5x + 1 = 0, adding 5x and taking away 1 gives 5x = x&sup3; + 1.">x = (x&sup3; &minus; 1)/5</li>
+        <li data-why="The cube root is of 5x &minus; 1, not 5x + 1. From x&sup3; &minus; 5x + 1 = 0 you get x&sup3; = 5x &minus; 1.">x = (5x + 1)^(1/3)</li>
+      </ul>
+      <ol class="ladder"><li>Get the term in x on its own: move {m:-5x} to the right-hand side.</li><li>Then move the constant, and divide both sides by 5.</li></ol>
+      <div class="solution"><p>Add 5x to both sides: {m:x^3+1=5x}. Divide by 5: {m:x=frac(x^3+1, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="(x^3-4)/3;x^3/3-4/3;(1/3)(x^3-4)" data-mode="exact">
+      <p class="qtext">Rearrange {m:x^3-3x-4=0} into the form {m:x=g(x)}, with the term in x on the left. Type only g(x), like (x^2+1)/5.</p>
+      <ol class="ladder"><li>Move the term {m:-3x} to the right-hand side.</li><li>Then divide every term on that side by the number that multiplies x.</li></ol>
+      <ul class="wrong">
+        <li data-if="(x^3+4)/3">You changed the sign of the 4 when you should not have. From {m:x^3-3x-4=0} you get {m:3x=x^3-4}, so the 4 is taken away.</li>
+        <li data-if="x^3-4/3">You divided only the 4 by 3. Every term on the right, {m:x^3} and {m:-4}, must be divided by 3.</li>
+      </ul>
+      <div class="solution"><p>Add 3x to both sides: {m:x^3-4=3x}. Divide by 3: {m:x=frac(x^3-4, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.3572" data-mode="value">
+      <p class="qtext">{m:x_(n+1)=root(3, x_n+1)} and {m:x_0=1.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Put 1.5 in place of {m:x_n}, and add 1 first.</li><li>Then use the cube root key on your calculator.</li></ol>
+      <ul class="wrong"><li data-if="2.5">That is {m:x_0+1}. The rule then takes the cube root of it.</li></ul>
+      <div class="solution"><p>{m:x_1=root(3, 1.5+1)=root(3, 2.5)=1.3572}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the positive fixed point of {m:g(x)=sqrt(2x+3)}.</p>
+      <ol class="ladder"><li>A fixed point has {m:x=g(x)}, so solve {m:x=sqrt(2x+3)}.</li><li>Square both sides to get a quadratic, solve it, and then check each solution in the equation {m:x=sqrt(2x+3)}.</li></ol>
+      <ul class="wrong"><li data-if="-1">Squaring added a solution. Check it: {m:g(-1)=sqrt(1)=1}, which is not {m:-1}. A square root is never negative, so {m:-1} is not a fixed point.</li></ul>
+      <div class="solution"><p>{m:x=sqrt(2x+3)} gives {m:x^2=2x+3}, so {m:x^2-2x-3=0}, which is {m:(x-3)(x+1)=0}. Check: {m:g(3)=sqrt(9)=3}, but {m:g(-1)=sqrt(1)=1}. The only fixed point is 3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Dividing both sides of {m:x^3-4x=0} by x gives {m:x^2-4=0}. What does this division do?</p>
+      <ul class="options">
+        <li data-correct>It loses the solution x = 0, which is not allowed in a division by x</li>
+        <li data-why="x = 0 gives 0 &minus; 0 = 0, so it is a solution of the original equation. The new equation x&sup2; &minus; 4 = 0 has solutions 2 and &minus;2 only, so nothing has been added: something has been lost.">It makes no difference to the solutions</li>
+        <li data-why="x = 2 and x = &minus;2 are solutions of x&sup3; &minus; 4x = 0 and of x&sup2; &minus; 4 = 0. They are kept. The solution that is lost is x = 0.">It loses the solutions x = 2 and x = &minus;2</li>
+      </ul>
+      <ol class="ladder"><li>Factorise {m:x^3-4x} fully and list all the solutions of the original equation.</li><li>Compare that list with the solutions of {m:x^2-4=0}.</li></ol>
+      <div class="solution"><p>{m:x^3-4x=x(x-2)(x+2)}, so the solutions are 0, 2 and {m:-2}. After dividing by x, the solutions of {m:x^2-4=0} are 2 and {m:-2}. The solution {m:x=0} is lost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Staircase and cobweb diagrams</h2>
+    <p>A picture can show what an iteration does. Draw {m:y=g(x)} and the line {m:y=x} on the same axes. Start at the point {m:(x_0, 0)} on the x-axis. Go straight up (or down) to the curve. The height there is {m:g(x_0)=x_1}. Then go straight across to the line {m:y=x}. That makes the x-coordinate {m:x_1} too, because the line has equal x- and y-coordinates. Repeat from that point. The path is a {term:staircase-diagram} or a {term:cobweb-diagram}.</p>
+    <p>First look at {m:g(x)=sqrt(x+1)}, starting at {m:x_0=0.5}.</p>
+    <figure class="figure-lg">{fig:iteration-stair}<figcaption>Look at the path of steps. It starts on the x-axis at {m:x_0=0.5}, goes up to the curve, across to the dashed line, up to the curve, and so on. The steps climb to the right and get smaller. They stay to the left of the dashed vertical line {m:x=1.618}, and move towards it. The dots on the x-axis are {m:x_0}, {m:x_1} and {m:x_2}, the x-coordinates of the corners on the dashed line.</figcaption></figure>
+    <p>Now look at {m:g(x)=1+frac(1, x)}, starting at {m:x_0=1}. The curve falls from left to right, and the path winds in a spiral.</p>
+    <figure class="figure-lg">{fig:iteration-cobweb}<figcaption>Look at the path. It starts on the x-axis at {m:x_0=1}, goes up to the curve, across to the dashed line, down to the curve, and so on. The path crosses the dashed vertical line {m:x=1.618} on every turn. Each turn is smaller than the one before, so the path winds in towards the point where the curve meets the line.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> from {m:x_0}, go to the curve, then across to the line {m:y=x}, and repeat. The shape of the path depends on whether g rises or falls.</p>
+      <ul class="tick">
+        <li>Each corner on the line {m:y=x} is a point {m:(x_n, x_n)}. Its x-coordinate is the next value.</li>
+        <li>Staircase: if g is increasing on an interval that holds all the values, the values only go up, or only go down. The reason: if {m:x_0 < x_1}, then {m:g(x_0) < g(x_1)}, which says {m:x_1 < x_2}.</li>
+        <li>Cobweb: if g is decreasing on an interval that holds all the values, the values go above and below a fixed point in turn. The reason: if {m:x_0} is above the fixed point a, then {m:x_1=g(x_0)} is below {m:g(a)=a}.</li>
+        <li>If the path closes in on the point where the curve meets the line, the iteration converges to that root. If it moves away, it diverges (lesson 4). Both a staircase and a cobweb can do either.</li>
+        <li>For a trigonometric rule, such as {m:x_(n+1)=cos x_n}, work in radians. Set the calculator on this page to RAD.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a staircase</h3>
+      <p>For {m:x_(n+1)=sqrt(x_n+1)} with {m:x_0=0.5}, find the first corners of the staircase.</p>
+      <ol class="steps">
+        <li>The path starts at {m:(0.5, 0)}. It goes up to the curve at {m:(0.5, g(0.5))=(0.5, 1.2247)}, so {m:x_1=1.2247}.</li>
+        <li>It goes across to the line at {m:(1.2247, 1.2247)}, then up to the curve at {m:(1.2247, 1.4916)}, so {m:x_2=1.4916}.</li>
+        <li>Then across to {m:(1.4916, 1.4916)}, and up to {m:(1.4916, 1.5785)}, so {m:x_3=1.5785}.</li>
+        <li>The values only go up, because g is increasing, and the steps shrink towards 1.618.</li>
+      </ol>
+      <!-- The first picture above the Key idea box (the staircase) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cobweb</h3>
+      <p>For {m:x_(n+1)=1+frac(1, x_n)} with {m:x_0=1}, work out the first values and say how they move.</p>
+      <ol class="steps">
+        <li>{m:x_1=1+frac(1, 1)=2}, {m:x_2=1+frac(1, 2)=1.5}, {m:x_3=1.6667}, {m:x_4=1.6} and {m:x_5=1.625}.</li>
+        <li>The values go above 1.618, then below, then above, then below, then above. They alternate, because g is decreasing for {m:x > 0}.</li>
+        <li>The gaps shrink, so the path winds in towards 1.618.</li>
+      </ol>
+      <!-- The second picture above the Key idea box (the cobweb) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: staircase or cobweb?</h3>
+      <p>Say whether each rule gives a staircase or a cobweb, in the interval stated.</p>
+      <ol class="steps">
+        <li>{m:g(x)=root(3, x+1)} for {m:x > -1}: g is increasing, so the values only go one way. It gives a staircase.</li>
+        <li>{m:g(x)=3-frac(1, x)} for {m:x > 0}: {m:frac(1, x)} falls as x rises, so {m:3-frac(1, x)} rises. g is increasing, so it gives a staircase.</li>
+        <li>{m:g(x)=frac(5, x+2)} for {m:x > -2}: the denominator rises as x rises, so g is decreasing. It gives a cobweb.</li>
+      </ol>
+      <!-- No figure: the working is a decision from the shape of each rule. The pictures above show one of each. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cobweb with cosine</h3>
+      <p>Set the calculator to RAD. Use {m:x_(n+1)=cos x_n} with {m:x_0=1}. Find {m:x_1} to {m:x_6}, and say what the path looks like.</p>
+      <ol class="steps">
+        <li>The values are 0.5403, 0.8576, 0.6543, 0.7935, 0.7014 and 0.7640, to 4 decimal places.</li>
+        <li>They go below and above 0.739 in turn, and the gaps shrink. That is a cobweb: {m:cos x} is decreasing for {m:0 <= x <= pi}, and all of these values are in that range.</li>
+        <li>The values appear to close in on 0.739. The number with {m:cos x=x} is the fixed point.</li>
+      </ol>
+      <!-- No figure: the working is six values from the calculator. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For {m:x_(n+1)=sqrt(x_n+12)} with {m:x_0=1}, find the first corners of the path. Give each value to 4 decimal places.</p>
+      <ol class="steps">
+        <li>The path goes up from {m:(1, 0)} to the curve. The height is {m:x_1=sqrt(1+12)} = <span class="blank" data-answers="3.6056">___</span>.</li>
+        <li>It then goes across to the line {m:y=x}. The corner is at {m:(x_1, x_1)}, which is <span class="blank" data-answers="3.6056">___</span> across and <span class="blank" data-answers="3.6056">___</span> up.</li>
+        <li>Use the Ans key to work out {m:x_2=g(x_1)} = <span class="blank" data-answers="3.9504">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>g is increasing, so the path is a staircase. It climbs, and the steps get smaller. The values close in on 4, because {m:sqrt(4+12)=4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: staircase and cobweb diagrams</h2>
+    <div class="q" data-answers="1.333" data-mode="value">
+      <p class="qtext">A cobweb is drawn for {m:x_(n+1)=frac(2, x_n+1)} with {m:x_0=3}. The path goes up from {m:(3, 0)} to the curve, across to the line {m:y=x}, and then back to the curve. Find the y-coordinate of the point where it meets the curve the second time. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The first point on the curve is {m:(x_0, x_1)}. Work out {m:x_1} from the rule.</li><li>The path goes across to {m:(x_1, x_1)} and back to the curve at {m:(x_1, x_2)}.</li></ol>
+      <ul class="wrong"><li data-if="0.5">That is the height of the first point on the curve, {m:x_1}. The second point on the curve has height {m:x_2}.</li></ul>
+      <div class="solution"><p>{m:x_1=frac(2, 3+1)=0.5}, so the first point on the curve is {m:(3, 0.5)}. The path goes across to {m:(0.5, 0.5)}, then to the curve at {m:(0.5, x_2)}, with {m:x_2=frac(2, 1.5)=1.3333}. To 3 decimal places that is 1.333.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In each case x is positive. Which rule gives a staircase, not a cobweb?</p>
+      <ul class="options">
+        <li data-correct>g(x) = &radic;(x + 3)</li>
+        <li data-why="As x rises, 4/x falls, so g is decreasing. A decreasing g gives a cobweb.">g(x) = 4/x</li>
+        <li data-why="As x rises, 3/x falls, so 1 + 3/x falls. g is decreasing, so it gives a cobweb.">g(x) = 1 + 3/x</li>
+      </ul>
+      <ol class="ladder"><li>A staircase needs g to rise as x rises.</li><li>For each rule, say whether the value goes up or down as x gets bigger.</li></ol>
+      <div class="solution"><p>{m:sqrt(x+3)} rises as x rises, so g is increasing and the path is a staircase. {m:frac(4, x)} and {m:1+frac(3, x)} both fall as x rises, so they give cobwebs.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The diagram shows a falling curve and the dashed line {m:y=x}, which meet at {m:(2, 2)}. The path starts at {m:x_0=4}. Which statement describes the values {m:x_1}, {m:x_2} and {m:x_3}?</p>
+      <figure class="qfig-lg">{fig:iteration-q-cobweb}</figure>
+      <ul class="options">
+        <li data-correct>They go below and above 2 in turn, and get closer to 2</li>
+        <li data-why="The path does not climb in one direction. It crosses the dashed vertical line through the meeting point on each turn, so the values alternate either side of it.">They keep rising, step by step, towards 2</li>
+        <li data-why="The turns of the path get smaller, so each value is nearer to 2 than the one before it, not further.">They go below and above 2 in turn, and get further from 2</li>
+      </ul>
+      <ol class="ladder"><li>Follow the path from {m:x_0=4}. Notice which side of {m:x=2} each corner on the dashed line is on.</li><li>Then compare the size of each turn with the one before.</li></ol>
+      <div class="solution"><p>The corners on the dashed line are at x-values about 1.2, 2.7 and 1.6: below 2, above 2, below 2. The turns get smaller, so the values get closer to 2.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The diagram shows {m:y=frac(x^2+4, 5)} and the dashed line {m:y=x}, which meet at {m:(1, 1)} and {m:(4, 4)}. The path shows the start of an iteration from {m:x_0=2.5}. The values get closer to one of the two meeting points. Give its x-coordinate.</p>
+      <figure class="qfig-lg">{fig:iteration-q-stair}</figure>
+      <ol class="ladder"><li>Follow the path from {m:x_0=2.5}. Does the first step go left or right?</li><li>Check that the next steps keep going the same way.</li></ol>
+      <ul class="wrong"><li data-if="4">The path goes left from {m:x_0=2.5}, away from 4. The values get smaller, towards 1.</li></ul>
+      <div class="solution"><p>{m:x_1=frac(2.5^2+4, 5)=2.05}, which is less than 2.5, so the path goes left. The steps carry on to the left and get smaller, towards the point {m:(1, 1)}. The x-coordinate is 1.</p></div>
+    </div>
+    <div class="q" data-answers="0.8027" data-mode="value">
+      <p class="qtext">Set the calculator to RAD. {m:x_(n+1)=cos x_n} and {m:x_0=0.5}. Work out {m:x_3}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:x_1=cos 0.5}, then {m:x_2}, then {m:x_3}, using the Ans key.</li><li>Check that your calculator shows RAD, not DEG.</li></ol>
+      <ul class="wrong"><li data-if="0.9998">Your calculator is in degree mode. The angle must be in radians, so switch the calculator to RAD and work out all three steps again.</li></ul>
+      <div class="solution"><p>{m:x_1=cos 0.5=0.8776}, {m:x_2=cos 0.8776=0.6390} and {m:x_3=cos 0.6390=0.8027}, in radians.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Converging or diverging?</h2>
+    <p>An iteration does not always close in on a root. One equation can give rules that behave very differently. Take {m:x^2-x-1=0}, whose positive root is 1.618. Here are four rearrangements of it.</p>
+    <ul class="tick">
+      <li>{m:x=sqrt(x+1)}, from {m:x^2=x+1}. Lesson 3 showed a staircase that closes in on 1.618.</li>
+      <li>{m:x=1+frac(1, x)}, from dividing by x. Lesson 3 showed a cobweb that closes in on 1.618.</li>
+      <li>{m:x=x^2-1}, from {m:x^2=x+1}. This one is a staircase that moves away.</li>
+      <li>{m:x=frac(1, x-1)}, from {m:x(x-1)=1}. This one is a cobweb that moves away. It is allowed because {m:x=1} is not a root, so dividing by {m:x-1} loses nothing.</li>
+    </ul>
+    <p>Look at the staircase for {m:x_(n+1)=x_n^2-1}, starting at {m:x_0=1.7}. That is close to the root 1.618, but the steps climb away from it.</p>
+    <figure class="figure-lg">{fig:iteration-stair-out}<figcaption>Look at the path of steps. It starts on the x-axis at {m:x_0=1.7}, a little to the right of the point {m:(1.618, 1.618)} where the curve meets the dashed line. The steps climb to the right, and each one is bigger than the one before. The path leaves the top of the picture without coming back.</figcaption></figure>
+    <p>Now look at the cobweb for {m:x_(n+1)=frac(1, x_n-1)}, starting at {m:x_0=1.65}.</p>
+    <figure class="figure-lg">{fig:iteration-cobweb-out}<figcaption>Look at the path. It starts on the x-axis at {m:x_0=1.65}, and winds around the point where the curve meets the dashed line. Each turn is wider than the one before. The last move shoots up the picture, close to the vertical dashed line {m:x=1}, and leaves the top.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> an iteration converges if its values get closer to one root, and diverges if they do not. The rearrangement and the starting value both matter.</p>
+      <ul class="tick">
+        <li>Convergent: the values get closer and closer to a root. Divergent: they do not settle. They may move away from the root, or keep jumping about.</li>
+        <li>To decide, work out several values, or draw the path. If the path closes in on the point where the curve meets the line {m:y=x}, the iteration converges. If it moves away, it diverges.</li>
+        <li>A staircase and a cobweb can each converge or diverge. Whether g rises or falls tells you the shape of the path. It does not tell you whether the path closes in.</li>
+        <li>A list of values suggests convergence but does not prove it. Lesson 7 shows how to prove how accurate a root is.</li>
+        <li>A start close to a root does not guarantee convergence, and a different rearrangement may succeed where one fails. If an iteration diverges, try another rearrangement of the same equation.</li>
+        <li>One rearrangement may find one root of an equation and not another.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a staircase that moves away</h3>
+      <p>Use {m:x_(n+1)=x_n^2-1} with {m:x_0=1.7}. Find {m:x_1}, {m:x_2} and {m:x_3}. Do the values converge to the root 1.618?</p>
+      <ol class="steps">
+        <li>{m:x_1=1.7^2-1=1.89}, {m:x_2=1.89^2-1=2.5721} and {m:x_3=2.5721^2-1=5.6157}, to 4 decimal places.</li>
+        <li>Each value is bigger than the one before, and the gaps grow: 0.19, 0.6821, 3.0436. The values move away from 1.618, so the iteration diverges.</li>
+        <li>The starting value 1.7 is only 0.08 above the root. A start close to a root does not guarantee that the iteration converges.</li>
+      </ol>
+      <!-- The first picture above the Key idea box (the staircase that climbs away) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cobweb that moves away</h3>
+      <p>Use {m:x_(n+1)=frac(1, x_n-1)} with {m:x_0=1.65}. Find {m:x_1} to {m:x_5}, to 4 decimal places. Does the iteration converge?</p>
+      <ol class="steps">
+        <li>{m:x_1=1.5385}, {m:x_2=1.8571}, {m:x_3=1.1667}, {m:x_4=6} and {m:x_5=0.2}.</li>
+        <li>The values go below 1.618, then above, then below, then far above. The turns widen, and then the values jump about. They do not settle, so the iteration diverges.</li>
+        <li>If a value were exactly 1, the rule would divide by 0 and stop.</li>
+      </ol>
+      <!-- The second picture above the Key idea box (the cobweb that opens out) shows the first four values of this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: which root does it find?</h3>
+      <p>The equation {m:e^x=3x} has two roots, 0.619 and 1.512, to 3 decimal places. Two rearrangements are {m:x=ln(3x)} and {m:x=frac(e^x, 3)}. Where do their values go? Use the e<sup>x</sup> key on the calculator.</p>
+      <ol class="steps">
+        <li>{m:x_(n+1)=ln(3x_n)} from {m:x_0=1}: 1.0986, 1.1927, 1.2748, 1.3414, &hellip; and {m:x_10=1.4952}. The values climb towards 1.512.</li>
+        <li>{m:x_(n+1)=frac(e^(x_n), 3)} from {m:x_0=0}: 0.3333, 0.4652, 0.5308, 0.5668, &hellip; The values climb towards 0.619.</li>
+        <li>Each rearrangement fails at the other root. {m:x_(n+1)=frac(e^(x_n), 3)} from {m:x_0=1.6} gives 1.6510, 1.7374, 1.8942, 2.2158: the values go up, away from 1.512. And {m:x_(n+1)=ln(3x_n)} from {m:x_0=0.7} gives 0.7419, 0.8001, 0.8756, 0.9658: the values go up, away from 0.619.</li>
+        <li>So {m:x=ln(3x)} finds 1.512, and {m:x=frac(e^x, 3)} finds 0.619. Neither finds both.</li>
+      </ol>
+      <!-- No figure: the working is lists of values. -->
+    </div>
+    <h3>[OCR] Why the gradient decides</h3>
+    <p><b>[OCR]</b> This part is needed for OCR A only. The other boards ask you to judge from the values or from the diagram, as above. Let a be a fixed point of g, so {m:g(a)=a}. Suppose g has a gradient {m:g'(x)} that is continuous near a. Near a, the curve is close to its tangent, so each step multiplies the distance from a by about the size of {m:g'(a)}.</p>
+    <ul class="tick">
+      <li>If {m:-1 < g'(a) < 1}, the iteration converges to a from any starting value close enough to a.</li>
+      <li>If {m:g'(a) > 1} or {m:g'(a) < -1}, the values move away from a, unless one of them lands exactly on a.</li>
+      <li>If {m:g'(a)=1} or {m:g'(a)=-1}, this test cannot decide.</li>
+      <li>The test is about starts close to a. From a start far from a, it tells you nothing.</li>
+      <li>A positive {m:g'(a)} gives a staircase. A negative {m:g'(a)} gives a cobweb.</li>
+    </ul>
+    <div class="worked">
+      <h3>Worked example: [OCR] the gradient test</h3>
+      <p>Use the gradient test on {m:g(x)=1+frac(1, x)} and on {m:g(x)=x^2-1}, at the root {m:a=1.618}.</p>
+      <ol class="steps">
+        <li>For {m:g(x)=1+x^(-1)}, {m:g'(x)=-x^(-2)=-frac(1, x^2)}. At 1.618 it is {m:-frac(1, 2.618)=-0.382}, between {m:-1} and 1, so the iteration converges. It is negative, so the path is a cobweb.</li>
+        <li>For {m:g(x)=x^2-1}, {m:g'(x)=2x}. At 1.618 it is 3.236, which is bigger than 1, so the values move away. It is positive, so the path is a staircase.</li>
+      </ol>
+      <!-- The pictures above and in lesson 3 show these two rules. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: [OCR] two roots, one rule</h3>
+      <p>Use the gradient test on {m:g(x)=frac(e^x, 3)} at each root of {m:e^x=3x}. The roots are 0.619 and 1.512.</p>
+      <ol class="steps">
+        <li>{m:g'(x)=frac(e^x, 3)}. At {m:x=0.619} it is {m:frac(e^(0.619), 3)=0.619}, between {m:-1} and 1. So the iteration converges to 0.619.</li>
+        <li>At {m:x=1.512} it is {m:frac(e^(1.512), 3)=1.512}, which is bigger than 1. So the values move away from 1.512.</li>
+        <li>This agrees with the worked example above: from 1.6 the values go up and away from 1.512.</li>
+      </ol>
+      <!-- No figure: the working is two gradient values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: [OCR] a gradient of &minus;1</h3>
+      <p>Use {m:g(x)=frac(1, x)}, which has the fixed point {m:a=1}. What does the test say, and what happens from {m:x_0=2}?</p>
+      <ol class="steps">
+        <li>{m:g'(x)=-frac(1, x^2)}, so {m:g'(1)=-1}. The test cannot decide.</li>
+        <li>From {m:x_0=2}: {m:x_1=0.5}, {m:x_2=2}, {m:x_3=0.5}, &hellip; The values repeat. They do not converge to 1, and they do not move away from it.</li>
+      </ol>
+      <!-- No figure: the working is a short list of repeating values. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Test the rearrangement {m:x=x^2-1} of {m:x^2-x-1=0} with {m:x_0=1.5}, which is below the root 1.618. Give each value to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:x_1=1.5^2-1} = <span class="blank" data-answers="1.25">___</span>.</li>
+        <li>Use the Ans key. {m:x_2} = <span class="blank" data-answers="0.5625">___</span>.</li>
+        <li>Press the same keys again. {m:x_3} = <span class="blank" data-answers="-0.6836">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The root 1.618 is above the starting value, but the values go down, away from it, and then jump to a negative value. They do not settle on 1.618. This rearrangement fails from a little below the root as well as from a little above it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: converging or diverging</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which list of values of an iteration suggests that it converges?</p>
+      <ul class="options">
+        <li data-correct>1, 1.8, 1.5517, 1.6211, 1.6011</li>
+        <li data-why="Each value is double the one before. The gaps grow, so these values move away from any number. They suggest divergence.">1, 2, 4, 8, 16</li>
+        <li data-why="The values jump between 1 and 3 and never settle. They suggest divergence.">1, 3, 1, 3, 1</li>
+      </ul>
+      <ol class="ladder"><li>Convergence needs the values to get closer and closer to one number.</li><li>Look at the gaps between neighbouring values. Do they shrink?</li></ol>
+      <div class="solution"><p>The gaps are 0.8, 0.2483, 0.0694, 0.02: they shrink, and the values close in on a number near 1.61. The other two lists do not settle.</p></div>
+    </div>
+    <div class="q" data-answers="1.726" data-mode="value">
+      <p class="qtext">The equation {m:x^2-5x+4=0} has roots 1 and 4. The iteration {m:x_(n+1)=frac(x_n^2+4, 5)} starts at {m:x_0=3}. Work out {m:x_3}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:x_1}, {m:x_2} and {m:x_3} in turn, using the Ans key.</li><li>Round only {m:x_3}, at the end.</li></ol>
+      <ul class="wrong"><li data-if="2.152">That is {m:x_2}. The question asks for {m:x_3}, so use the rule one more time.</li></ul>
+      <div class="solution"><p>{m:x_1=frac(9+4, 5)=2.6}, {m:x_2=frac(6.76+4, 5)=2.152} and {m:x_3=frac(4.6311+4, 5)=1.7262}. To 3 decimal places that is 1.726. The values go down, towards the root 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student says: &ldquo;If the starting value is close to a root, the values of {m:x_(n+1)=g(x_n)} always converge to that root.&rdquo; Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The student is wrong: for x(n+1) = x(n)&sup2; &minus; 6 the fixed point 3 has a start of 3.1 next to it, but the values go 3.61, 7.03, ... away from 3</li>
+        <li data-why="The example x(n+1) = x(n)&sup2; &minus; 6 from 3.1 is only 0.1 from the fixed point 3, but the values go 3.61, 7.03, and so on, away from it. A close start does not make convergence certain.">The student is right: the closer the start is to the root, the surer it is that the values converge</li>
+        <li data-why="The example x(n+1) = x(n)&sup2; &minus; 6 gives a staircase, because x&sup2; &minus; 6 is increasing for x &gt; 0. It still diverges, so a staircase does not guarantee convergence.">The student is right for a staircase, but wrong for a cobweb</li>
+      </ul>
+      <ol class="ladder"><li>Try the first option&rsquo;s example: put 3.1 into {m:x^2-6}, then put your answer in again.</li><li>Is the value closer to 3 or further away?</li></ol>
+      <div class="solution"><p>{m:3.1^2-6=3.61}, and {m:3.61^2-6=7.0321}. The values move away from 3. So a start next to a root does not guarantee convergence.</p></div>
+    </div>
+    <div class="q" data-answers="1.308" data-mode="value">
+      <p class="qtext">The equation {m:x^3+3x-7=0} is rearranged as {m:x=root(3, 7-3x)}. Use {m:x_(n+1)=root(3, 7-3x_n)} with {m:x_0=1}. Work out {m:x_2}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:x_1} first. Take 3 times {m:x_0} away from 7 before taking the cube root.</li><li>Then put {m:x_1} into the rule, using the Ans key.</li></ol>
+      <ul class="wrong"><li data-if="1.587">That is {m:x_1}. The question asks for {m:x_2}, so use the rule one more time.</li></ul>
+      <div class="solution"><p>{m:x_1=root(3, 7-3)=root(3, 4)=1.5874}, then {m:x_2=root(3, 7-3*1.5874)=root(3, 2.2378)=1.3080}. To 3 decimal places that is 1.308.</p></div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">[OCR] Let {m:g(x)=frac(x^2+4, 5)}. Work out {m:g'(4)}.</p>
+      <ol class="ladder"><li>Write g as {m:frac(1, 5)x^2+frac(4, 5)}, then differentiate each term.</li><li>Then put {m:x=4} into the derivative.</li></ol>
+      <ul class="wrong"><li data-if="4">That is {m:g(4)}, the value of g, which is why 4 is a fixed point. The question asks for the gradient {m:g'(4)}.</li></ul>
+      <div class="solution"><p>{m:g'(x)=frac(2x, 5)}, so {m:g'(4)=frac(8, 5)=1.6}. This is bigger than 1, so the iteration moves away from the root 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The Newton&ndash;Raphson method</h2>
+    <p>The {term:newton-raphson|Newton&ndash;Raphson method} is a special iteration. It uses the tangent to the curve to move from one value to the next. Draw the curve {m:y=f(x)}, where the equation is written as {m:f(x)=0}. At a value {m:x_n}, draw the tangent. Follow it down to the x-axis. Where it meets the axis is the next value, {m:x_(n+1)}.</p>
+    <figure class="figure-lg">{fig:iteration-newton}<figcaption>Look at the curve {m:y=x^2-2} and its tangent at {m:(2, 2)}. The tangent is the thick dashed line. It meets the x-axis at {m:(1.5, 0)}, which is closer to the point where the curve meets the axis. The two dots on the axis are {m:x_0=2} and {m:x_1=1.5}.</figcaption></figure>
+    <p>The formula comes from the gradient of that tangent. From {m:(x_n, f(x_n))} down to the axis, the height lost is {m:f(x_n)} and the distance across is {m:x_n-x_(n+1)}. The gradient is {m:f'(x_n)}, so {m:f'(x_n)=frac(f(x_n), x_n-x_(n+1))}. Rearranging gives the formula below. In the picture, {m:f(2)=2}, {m:f'(2)=4} and {m:2-1.5=0.5}, so {m:frac(2, 0.5)=4}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}, where the equation is written as {m:f(x)=0}. Learn this formula.</p>
+      <ul class="tick">
+        <li>To use it: write the equation as {m:f(x)=0}, find {m:f'(x)}, choose a starting value {m:x_0} (a change of sign shows a good one), and apply the formula again and again.</li>
+        <li>The formula needs {m:f'(x_n)} to exist and not be 0. Lesson 6 shows what goes wrong otherwise.</li>
+        <li>On the calculator, type the formula with Ans in every place where {m:x_n} appears, with brackets round the numerator and the denominator. For {m:f(x)=x^3-2x-5} the keys make Ans &minus; (Ans&sup3; &minus; 2 &times; Ans &minus; 5) &divide; (3 &times; Ans&sup2; &minus; 2). Press equals for each new value.</li>
+        <li>Newton&ndash;Raphson is an iteration {m:x_(n+1)=g(x_n)}, with {m:g(x)=x-frac(f(x), f'(x))}.</li>
+        <li>If f contains {m:sin x} or {m:cos x}, work in radians: set the calculator on this page to RAD.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square root</h3>
+      <p>Use Newton&ndash;Raphson on {m:f(x)=x^2-2} with {m:x_0=2}. Find {m:x_1}, {m:x_2} and {m:x_3}, to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:f'(x)=2x}. At 2, {m:f(2)=2} and {m:f'(2)=4}.</li>
+        <li>{m:x_1=2-frac(2, 4)=1.5}. This is the point where the tangent in the picture meets the axis.</li>
+        <li>{m:x_2=1.5-frac(0.25, 3)=1.4167} and {m:x_3=1.4142}.</li>
+        <li>The values close in on {m:sqrt(2)=1.41421356} to 8 decimal places, and the gaps shrink very quickly.</li>
+      </ol>
+      <!-- The picture above the Key idea box (the tangent at (2, 2)) shows the first step of this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic</h3>
+      <p>Use Newton&ndash;Raphson on {m:f(x)=x^3-2x-5} with {m:x_0=2}. Find {m:x_1}, {m:x_2} and {m:x_3}, to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:f'(x)=3x^2-2}. At 2, {m:f(2)=8-4-5=-1} and {m:f'(2)=12-2=10}.</li>
+        <li>{m:x_1=2-frac(-1, 10)=2.1}.</li>
+        <li>At 2.1, {m:f(2.1)=0.061} and {m:f'(2.1)=11.23}. So {m:x_2=2.1-frac(0.061, 11.23)=2.0946}.</li>
+        <li>{m:x_3=2.0946} to 4 decimal places too. The values have stopped changing at this accuracy.</li>
+      </ol>
+      <!-- No figure: the working is three steps with the formula. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an equation with e<sup>x</sup></h3>
+      <p>Use Newton&ndash;Raphson to solve {m:e^x=3x} near {m:x=1.5}. Give {m:x_1} and {m:x_2} to 4 decimal places. Use the e<sup>x</sup> key on the calculator.</p>
+      <ol class="steps">
+        <li>Write the equation as {m:f(x)=0}: {m:f(x)=e^x-3x}, so {m:f'(x)=e^x-3}.</li>
+        <li>With {m:x_0=1.5}: {m:f(1.5)=e^(1.5)-4.5=-0.0183} and {m:f'(1.5)=e^(1.5)-3=1.4817}.</li>
+        <li>{m:x_1=1.5-frac(-0.0183, 1.4817)=1.5124}. Then {m:x_2=1.5121}.</li>
+      </ol>
+      <!-- No figure: the working is values of f and its derivative. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: with cosine</h3>
+      <p>Set the calculator to RAD. Use Newton&ndash;Raphson on {m:cos x=x} with {m:x_0=1}. Give {m:x_1} and {m:x_2} to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:f(x)=cos x-x}, so {m:f'(x)=-sin x-1}.</li>
+        <li>{m:f(1)=cos 1-1=-0.4597} and {m:f'(1)=-sin 1-1=-1.8415}.</li>
+        <li>{m:x_1=1-frac(-0.4597, -1.8415)=1-0.2496=0.7504}. Then {m:x_2=0.7391}.</li>
+      </ol>
+      <!-- No figure: the working is values of f and its derivative in radians. Lesson 3 showed the cobweb for the same equation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Use Newton&ndash;Raphson on {m:f(x)=x^3-5x-4} with {m:x_0=2}. Give {m:x_1} to 4 decimal places.</p>
+      <ol class="steps">
+        <li>{m:f(2)=2^3-5*2-4} = <span class="blank" data-answers="-6">___</span>.</li>
+        <li>{m:f'(x)=3x^2-5}, so {m:f'(2)} = <span class="blank" data-answers="7">___</span>.</li>
+        <li>{m:x_1=2-frac(f(2), f'(2))} = <span class="blank" data-answers="2.8571">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x_1=2-frac(-6, 7)=2.8571}. The next values are 2.5987 and 2.5623, which close in on the root 2.5616.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the Newton&ndash;Raphson method</h2>
+    <div class="q" data-answers="3.1667" data-mode="value">
+      <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=x^2-10} with {m:x_0=3}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:f'(x)}, then {m:f(3)} and {m:f'(3)}.</li><li>Put them into the formula. Take care with the sign: {m:f(3)} is negative.</li></ol>
+      <ul class="wrong"><li data-if="2.8333">You took away {m:frac(1, 6)}. But {m:f(3)=-1}, so the fraction is {m:-frac(1, 6)}, and taking it away adds {m:frac(1, 6)}.</li></ul>
+      <div class="solution"><p>{m:f'(x)=2x}, so {m:f(3)=-1} and {m:f'(3)=6}. Then {m:x_1=3-frac(-1, 6)=3.1667}.</p></div>
+    </div>
+    <div class="q" data-answers="1.875" data-mode="value">
+      <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=x^3-x^2-3} with {m:x_0=1.5}. Work out {m:x_2}.</p>
+      <ol class="ladder"><li>Work out {m:f'(x)}, then use it to work out {m:x_1} from {m:x_0}.</li><li>Then do the same again, from {m:x_1}.</li></ol>
+      <ul class="wrong"><li data-if="2">That is {m:x_1}. The question asks for {m:x_2}, so use the formula one more time.</li></ul>
+      <div class="solution"><p>{m:f'(x)=3x^2-2x}. {m:f(1.5)=-1.875} and {m:f'(1.5)=3.75}, so {m:x_1=1.5+0.5=2}. Then {m:f(2)=1} and {m:f'(2)=8}, so {m:x_2=2-frac(1, 8)=1.875}.</p></div>
+    </div>
+    <div class="q" data-answers="0.9737" data-mode="value">
+      <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=e^(2x)-7} with {m:x_0=1}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:e^(2x)} is {m:2e^(2x)}. Work out {m:f(1)} and {m:f'(1)}, using the e<sup>x</sup> key on the calculator.</li><li>Put them into the formula. {m:f(1)} is positive, so {m:x_1} is smaller than 1.</li></ol>
+      <ul class="wrong"><li data-if="1.0263">You added the fraction. The formula takes it away, and {m:f(1)} is positive, so {m:x_1} is below 1.</li></ul>
+      <div class="solution"><p>{m:f'(x)=2e^(2x)}. {m:f(1)=e^2-7=0.3891} and {m:f'(1)=2e^2=14.7781}. So {m:x_1=1-frac(0.3891, 14.7781)=0.9737}.</p></div>
+    </div>
+    <div class="q" data-answers="2.2930" data-mode="value">
+      <p class="qtext">Set the calculator to RAD. Use Newton&ndash;Raphson on {m:f(x)=3 sin x-x} with {m:x_0=2.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:3 sin x} is {m:3 cos x}. Write {m:f'(x)}.</li><li>Work out {m:f(2.5)} and {m:f'(2.5)} in radians. Both are negative.</li></ol>
+      <ul class="wrong"><li data-if="3.6863">Your calculator is in degree mode. The angle must be in radians, so switch the calculator to RAD and work out {m:f(2.5)} and {m:f'(2.5)} again.</li></ul>
+      <div class="solution"><p>{m:f'(x)=3 cos x-1}. {m:f(2.5)=3 sin 2.5-2.5=-0.7046} and {m:f'(2.5)=3 cos 2.5-1=-3.4034}. So {m:x_1=2.5-frac(-0.7046, -3.4034)=2.2930}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the Newton&ndash;Raphson iteration for {m:f(x)=x^2-5}?</p>
+      <ul class="options">
+        <li data-correct>x_(n+1) = x_n &minus; (x_n&sup2; &minus; 5) / (2x_n)</li>
+        <li data-why="This has f&prime; in the numerator and f underneath. The formula divides f by f&prime;, not f&prime; by f. For f(x) = x&sup2; &minus; 5, the numerator should be x_n&sup2; &minus; 5.">x_(n+1) = x_n &minus; 2x_n / (x_n&sup2; &minus; 5)</li>
+        <li data-why="The fraction is added, but the formula takes it away. Check with x_n = 3: f(3) = 4 and f&prime;(3) = 6, and the tangent at x = 3 meets the axis to the left of 3.">x_(n+1) = x_n + (x_n&sup2; &minus; 5) / (2x_n)</li>
+      </ul>
+      <ol class="ladder"><li>Write f(x) and f&prime;(x). The formula is {m:x_n} minus f over f&prime;.</li><li>Check that f is in the numerator and f&prime; underneath.</li></ol>
+      <div class="solution"><p>{m:f(x)=x^2-5} and {m:f'(x)=2x}. So {m:x_(n+1)=x_n-frac(x_n^2-5, 2x_n)}.</p></div>
+    </div>
+    <div class="q" data-answers="3.1479" data-mode="value">
+      <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=ln x-x+2} with {m:x_0=3}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:ln x} is {m:frac(1, x)}. Write {m:f'(x)}.</li><li>Work out {m:f(3)} and {m:f'(3)}. Take care with the signs: {m:f'(3)} is negative.</li></ol>
+      <ul class="wrong"><li data-if="2.8521">You added the fraction. The formula takes it away, and here the fraction is negative, so taking it away makes {m:x_1} bigger than 3.</li></ul>
+      <div class="solution"><p>{m:f'(x)=frac(1, x)-1}. {m:f(3)=ln 3-3+2=0.0986} and {m:f'(3)=frac(1, 3)-1=-0.6667}. So {m:x_1=3-frac(0.0986, -0.6667)=3.1479}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. When Newton&ndash;Raphson fails</h2>
+    <p>Newton&ndash;Raphson often closes in on a root very quickly, but it can fail. Every failure comes from the tangent. Look at the curve {m:y=x^3-3x+1}. At its lowest point the tangent is horizontal.</p>
+    <figure class="figure-lg">{fig:iteration-newton-flat}<figcaption>Look at the low point of the curve, at {m:(1, -1)}. The dashed line is the tangent there. It is horizontal, so it runs parallel to the x-axis and never meets it. Starting at {m:x_0=1} gives no {m:x_1}.</figcaption></figure>
+    <p>A tangent that is nearly horizontal causes trouble too. It meets the axis a long way away. And a pair of tangents can send the values back and forth.</p>
+    <figure class="figure-lg">{fig:iteration-newton-cycle}<figcaption>Look at the curve {m:y=x^3-2x+2} and its two tangents. The dashed tangent at {m:(0, 2)} meets the x-axis at {m:(1, 0)}. The dotted tangent at {m:(1, 1)}, directly above that point, passes through the origin, {m:(0, 0)}. So the values go from 0 to 1, and then back to 0.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> Newton&ndash;Raphson divides by {m:f'(x_n)}, so it goes wrong where the tangent is flat or nearly flat. Choose {m:x_0} close to the root you want, and away from any stationary point of f.</p>
+      <ul class="tick">
+        <li>If {m:f'(x_n)=0}, the formula divides by 0, so there is no {m:x_(n+1)}. The tangent is horizontal and does not meet the x-axis (unless {m:f(x_n)=0}, when {m:x_n} is already a root).</li>
+        <li>If {m:x_n} is near a stationary point, {m:f'(x_n)} is small, and {m:frac(f(x_n), f'(x_n))} is large. The next value can be far away, and the iteration can end at a different root from the one you wanted.</li>
+        <li>The values can repeat a cycle and never settle, as in the picture above.</li>
+        <li>If f has no real root, no starting value can work.</li>
+        <li>To choose {m:x_0}, use a change of sign or a sketch. Near a root where {m:f'} is not 0, Newton&ndash;Raphson normally closes in very quickly. There is no guarantee, so check the values.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a horizontal tangent</h3>
+      <p>Can Newton&ndash;Raphson be used on {m:f(x)=x^3-3x+1} with {m:x_0=1}?</p>
+      <ol class="steps">
+        <li>{m:f'(x)=3x^2-3}, so {m:f'(1)=3-3=0}.</li>
+        <li>The formula would divide by 0, so there is no {m:x_1}. The tangent at {m:(1, f(1))=(1, -1)} is the horizontal line {m:y=-1}, which never meets the x-axis, as the picture shows.</li>
+        <li>The equation does have roots: {m:f(0)=1} and {m:f(1)=-1} show one between 0 and 1. But {m:x_0=1} is a poor start.</li>
+      </ol>
+      <!-- The first picture above the Key idea box (the horizontal tangent) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a start near a stationary point</h3>
+      <p>Use Newton&ndash;Raphson on {m:f(x)=x^3-3x+1} with {m:x_0=0.95}. The roots are {m:-1.879}, 0.347 and 1.532, to 3 decimal places. Which root does it find?</p>
+      <ol class="steps">
+        <li>{m:f(0.95)=-0.9926} and {m:f'(0.95)=3*0.9025-3=-0.2925}. The derivative is small.</li>
+        <li>{m:x_1=0.95-frac(-0.9926, -0.2925)=0.95-3.3936=-2.4436}. This is far from 0.95.</li>
+        <li>Then {m:x_2=-2.0238}, {m:x_3=-1.8927} and {m:x_4=-1.8795}. The values close in on {m:-1.879}.</li>
+        <li>The roots nearest to 0.95 are 0.347 and 1.532, but the iteration finds {m:-1.879}. A start near a stationary point can end at a different root.</li>
+      </ol>
+      <!-- No figure: the working is five values. The picture of the horizontal tangent above shows the low point near which this start lies. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cycle</h3>
+      <p>Use Newton&ndash;Raphson on {m:f(x)=x^3-2x+2} with {m:x_0=0}. What happens?</p>
+      <ol class="steps">
+        <li>{m:f'(x)=3x^2-2}. At 0, {m:f(0)=2} and {m:f'(0)=-2}, so {m:x_1=0-frac(2, -2)=1}.</li>
+        <li>At 1, {m:f(1)=1} and {m:f'(1)=1}, so {m:x_2=1-frac(1, 1)=0}.</li>
+        <li>So the values are 0, 1, 0, 1, 0, &hellip; They never settle. The only real root is {m:-1.769}, to 3 decimal places, and the iteration never goes near it.</li>
+      </ol>
+      <!-- The second picture above the Key idea box (the two tangents) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing a starting value</h3>
+      <p>Choose a starting value for the root of {m:f(x)=x^3-3x+1} between 0 and 1, and use Newton&ndash;Raphson to find it.</p>
+      <ol class="steps">
+        <li>{m:f(0)=1} and {m:f(1)=-1} have different signs, so there is a root between 0 and 1. Choose the middle, {m:x_0=0.5}, because it is not near the stationary point at {m:x=1}.</li>
+        <li>{m:f(0.5)=-0.375} and {m:f'(0.5)=3*0.25-3=-2.25}, so {m:x_1=0.5-frac(-0.375, -2.25)=0.3333}.</li>
+        <li>Then {m:x_2=0.3472} and {m:x_3=0.3473}. The values close in on 0.3473, to 4 decimal places.</li>
+      </ol>
+      <!-- No figure: the working is three steps. -->
+    </div>
+    <h3>Extra: how fast do the errors shrink?</h3>
+    <p><b>[Extra]</b> No board in this book&rsquo;s check asks for this. You never need it for the lessons above. The <b>error</b> of a value is its distance from the root. Look at the errors of the iterations you have met. When the values are close to a root a, a fixed-point iteration with {m:g'(a) != 0} multiplies the error by about the size of {m:g'(a)} at each step. When Newton&ndash;Raphson works near a root where {m:f'} is not 0, each error is about a constant times the square of the one before. So the number of correct decimal places roughly doubles at each step. This page does not prove either statement.</p>
+    <div class="worked">
+      <h3>Worked example: [Extra] comparing the errors</h3>
+      <p>Compare {m:x_(n+1)=1+frac(1, x_n)} (from {m:x_0=1}) with Newton&ndash;Raphson on {m:x^2-2} (from {m:x_0=2}).</p>
+      <ol class="steps">
+        <li>For {m:x_(n+1)=1+frac(1, x_n)}, the root is 1.618034&hellip; The values {m:x_5=1.625} and {m:x_6=1.61538} have errors 0.00697 and 0.00265. The ratio is {m:frac(0.00265, 0.00697)=0.38}. Here {m:g'(1.618)=-0.382}, and its size is 0.382.</li>
+        <li>For Newton&ndash;Raphson on {m:x^2-2}, the root is {m:sqrt(2)=1.41421356} to 8 decimal places. The errors of {m:x_0}, {m:x_1}, {m:x_2} and {m:x_3} are 0.5858, 0.0858, 0.0025 and 0.0000021.</li>
+        <li>Each error is about a third of the square of the one before: {m:0.0858^2=0.00736}, and a third of that is 0.0025. The value {m:x_1=1.5} agrees with {m:sqrt(2)=1.4142} in none of its decimal places, {m:x_2=1.4167} agrees in its first 2, and {m:x_3=1.414216} agrees in its first 5, so the number of decimal places that agree more than doubles at each step.</li>
+      </ol>
+      <!-- No figure: the working compares four errors. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The function {m:f(x)=x^3-48x+10} has {m:f'(x)=3x^2-48}. Find a starting value where Newton&ndash;Raphson fails.</p>
+      <ol class="steps">
+        <li>Set {m:f'(x)=0}. Then {m:3x^2=48}, so {m:x^2} = <span class="blank" data-answers="16">___</span>.</li>
+        <li>The positive solution is {m:x} = <span class="blank" data-answers="4">___</span>.</li>
+        <li>Work out the height of the curve at that value. The horizontal tangent is the line {m:y} = <span class="blank" data-answers="-118">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Newton&ndash;Raphson fails from {m:x_0=4}, and also from {m:x_0=-4}, where {m:f'} is 0 as well. The tangent at {m:x=4} is the horizontal line {m:y=-118}, which never meets the x-axis.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when Newton&ndash;Raphson fails</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3-75x+8}. Newton&ndash;Raphson cannot be started at one positive value of {m:x_0}. Find it.</p>
+      <ol class="ladder"><li>The method fails where the tangent is horizontal, which is where {m:f'(x)=0}. Find {m:f'(x)}.</li><li>Solve {m:f'(x)=0} and take the positive solution.</li></ol>
+      <ul class="wrong"><li data-if="25">That is the value of {m:x^2}. The question asks for x, so take the square root.</li></ul>
+      <div class="solution"><p>{m:f'(x)=3x^2-75}. Setting {m:f'(x)=0} gives {m:x^2=25}, so {m:x=5} or {m:x=-5}. The positive value is 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student uses Newton&ndash;Raphson on {m:f(x)=x^3-3x+1} with {m:x_0=1.05}, and {m:x_1} is far from {m:x_0}. Which is the best explanation?</p>
+      <ul class="options">
+        <li data-correct>f&prime;(1.05) is close to 0, so f(x_0) divided by f&prime;(x_0) is large</li>
+        <li data-why="The formula works for any function that can be differentiated, as the cubic and exponential examples in lesson 5 show. The problem here is the value of the derivative at the start.">The formula only works for quadratic functions</li>
+        <li data-why="The formula works for either sign. For f(x) = x&sup2; &minus; 2 with a start of 1, f(1) = &minus;1 is negative, and the first step is a sensible one.">f(1.05) is negative, and the formula needs f(x_0) to be positive</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:f'(1.05)}. Is it large or small?</li><li>The formula divides by it.</li></ol>
+      <div class="solution"><p>{m:f'(1.05)=3*1.1025-3=0.3075}, which is small. So {m:frac(f(1.05), f'(1.05))=frac(-0.9924, 0.3075)} is large, and {m:x_1} is far from 1.05.</p></div>
+    </div>
+    <div class="q" data-answers="7.667" data-mode="value">
+      <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=x^3-6x+1} with {m:x_0=1.5}. Work out {m:x_1}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:f'(x)}, then {m:f(1.5)} and {m:f'(1.5)}. One of them is small.</li><li>Put them into the formula. {m:f(1.5)} is negative.</li></ol>
+      <ul class="wrong"><li data-if="-4.667">You used the fraction as a positive number. {m:f(1.5)} is negative and {m:f'(1.5)} is positive, so the fraction is negative, and taking it away adds to 1.5.</li></ul>
+      <div class="solution"><p>{m:f'(x)=3x^2-6}. {m:f(1.5)=-4.625} and {m:f'(1.5)=0.75}. So {m:x_1=1.5-frac(-4.625, 0.75)=1.5+6.1667=7.667}. The step is huge, because {m:f'(1.5)} is small.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=x^2+1} with {m:x_0=2}. Work out {m:x_1}.</p>
+      <ol class="ladder"><li>Work out {m:f'(x)}, then {m:f(2)} and {m:f'(2)}.</li><li>Put them into the formula. Note that {m:x^2+1} is never 0, so f has no real root.</li></ol>
+      <ul class="wrong"><li data-if="3.25">You added the fraction. The formula takes it away: {m:x_1=2-frac(f(2), f'(2))}.</li></ul>
+      <div class="solution"><p>{m:f'(x)=2x}. {m:f(2)=5} and {m:f'(2)=4}, so {m:x_1=2-frac(5, 4)=0.75}. The function has no real root, so the values can never settle on one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function {m:f(x)=x^3-5x+1} has a root between 0 and 1. Which starting value is best for Newton&ndash;Raphson, if you want that root?</p>
+      <ul class="options">
+        <li data-correct>x_0 = 0.2</li>
+        <li data-why="f&prime;(1.29) is about &minus;0.008, which is almost 0, because the curve has a stationary point near x = 1.29. The first step would be huge.">x_0 = 1.29</li>
+        <li data-why="This is far from the root between 0 and 1. Starting from 5, the values close in on the root near 2.13, not on the root you want.">x_0 = 5</li>
+      </ul>
+      <ol class="ladder"><li>Check where f changes sign, and which start is near that place.</li><li>Then check that {m:f'} is not close to 0 at the start.</li></ol>
+      <div class="solution"><p>{m:f(0)=1} and {m:f(1)=-3} show a root between 0 and 1. At 0.2, {m:f'(0.2)=3*0.04-5=-4.88}, which is not small. So {m:x_0=0.2} is a good start.</p></div>
+    </div>
+    <div class="q" data-answers="0.42" data-mode="value">
+      <p class="qtext">[Extra] The rule {m:x_(n+1)=frac(5, x_n+2)} has the fixed point 1.449490&hellip; to 6 decimal places. With {m:x_0=1}, the values are {m:x_5=1.455982} and {m:x_6=1.446767}. The error of a value is its distance from 1.449490. Work out the error of {m:x_6} divided by the error of {m:x_5}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Work out each error as a positive number: the distance of the value from 1.449490.</li><li>Put the error of {m:x_6} in the numerator, and the error of {m:x_5} underneath.</li></ol>
+      <ul class="wrong"><li data-if="2.38">You divided the wrong way round. The question asks for the error of {m:x_6} divided by the error of {m:x_5}, and the errors shrink, so the answer is less than 1.</li></ul>
+      <div class="solution"><p>The error of {m:x_5} is {m:1.455982-1.449490=0.006492}. The error of {m:x_6} is {m:1.449490-1.446767=0.002723}. The ratio is {m:frac(0.002723, 0.006492)=0.4194}, which is 0.42 to 2 decimal places. The next ratio, from {m:x_7=1.450635}, is 0.42 too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Proving how accurate a root is</h2>
+    <p>An iteration gives a decimal, but the values alone cannot prove how accurate it is. To show that a root is correct to a stated number of decimal places, use a change of sign, as in <a href="roots-change-of-sign.html">Locating roots</a>. Take the root 2.095 to 3 decimal places. The numbers that round to 2.095 are those from 2.0945 up to, but not including, 2.0955. So test those two numbers.</p>
+    <figure class="figure-lg">{fig:iteration-bounds}<figcaption>Look at the two marked numbers, 2.0945 and 2.0955, and the shaded stretch between them. Every number in the shaded stretch rounds to 2.095 to 3 decimal places. If f changes sign between the two marked numbers, the root is in the shaded stretch.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to show that a root is r to d decimal places, show that f changes sign between {m:r-0.5*10^(-d)} and {m:r+0.5*10^(-d)}.</p>
+      <ul class="tick">
+        <li>Write the equation as {m:f(x)=0}. Work out f at the two numbers half a unit of the last decimal place either side of r. For 3 decimal places those are r &minus; 0.0005 and r + 0.0005.</li>
+        <li>State both values, say that they have different signs, and say that f is continuous. Then the root is between the two numbers, so it is r to d decimal places. If a value is close to 0, use more decimal places, so that its sign still shows.</li>
+        <li>Use f from the original equation. The iteration only suggested the value of r.</li>
+        <li>Two values that agree to d decimal places do not prove that the root is correct to d decimal places. A slow iteration can have values that agree while still being some way from the root.</li>
+        <li>An error bound: if f is continuous and changes sign between a and b, the root is between a and b. So any number from a to b is within {m:b-a} of the root, and the midpoint is within {m:frac(b-a, 2)} of it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: after Newton&ndash;Raphson</h3>
+      <p>Newton&ndash;Raphson on {m:x^3-2x-5=0} gave 2.0946. Show that the root is 2.095 to 3 decimal places.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=x^3-2x-5}. The numbers to test are {m:2.095-0.0005=2.0945} and {m:2.095+0.0005=2.0955}.</li>
+        <li>{m:f(2.0945)=-0.0006} and {m:f(2.0955)=0.0106}, to 4 decimal places. The first is negative and the second is positive.</li>
+        <li>f is a polynomial, so it is continuous. The signs differ, so the root is between 2.0945 and 2.0955. So it is 2.095 to 3 decimal places.</li>
+      </ol>
+      <!-- The picture above the Key idea box (the number line) shows the two test numbers of this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an equation with e<sup>x</sup></h3>
+      <p>Newton&ndash;Raphson on {m:e^x=3x} gave 1.5121. Show that the root is 1.512 to 3 decimal places. Use the e<sup>x</sup> key on the calculator.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=e^x-3x}. The numbers to test are 1.5115 and 1.5125.</li>
+        <li>{m:f(1.5115)=-0.0010} and {m:f(1.5125)=0.0006}, to 4 decimal places. Both are close to 0, so 4 decimal places are needed to show the signs.</li>
+        <li>f is continuous, and the signs differ, so the root is between 1.5115 and 1.5125. It is 1.512 to 3 decimal places.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an error bound</h3>
+      <p>The first example shows that f changes sign between 2.0945 and 2.0955. How far is 2.095 from the root, at most?</p>
+      <ol class="steps">
+        <li>The root is between 2.0945 and 2.0955. The number 2.095 is the midpoint of that stretch.</li>
+        <li>The stretch is {m:2.0955-2.0945=0.001} long, so the midpoint is within {m:frac(0.001, 2)=0.0005} of the root.</li>
+        <li>So 2.095 is within 0.0005 of the root.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the stretch of this example, with 2.095 in the middle. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: values that agree but are wrong</h3>
+      <p>The iteration {m:x_(n+1)=x_n+0.01(2-x_n^2)} (a slow iteration for {m:sqrt(2)}) starts at {m:x_0=1.4}. It gives {m:x_20=1.40619} and {m:x_21=1.40641}. Both are 1.406 to 3 decimal places. Is the root of {m:x^2=2} equal to 1.406 to 3 decimal places?</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=x^2-2}. The numbers to test are 1.4055 and 1.4065.</li>
+        <li>{m:f(1.4055)=-0.0246} and {m:f(1.4065)=-0.0218}, to 4 decimal places. Both are negative, so there is no change of sign.</li>
+        <li>So the test does not show a root in that stretch. In fact the root is {m:sqrt(2)=1.4142}, which is 1.414 to 3 decimal places. The iteration was still moving, even though neighbouring values agreed.</li>
+      </ol>
+      <!-- No figure: the working is two function values and a comparison. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Newton&ndash;Raphson on {m:x^3-3x-5=0} gave 2.279. Show that the root is 2.279 to 3 decimal places. Give each value to 4 decimal places.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=x^3-3x-5}. The numbers to test are 2.2785 and 2.2795.</li>
+        <li>{m:f(2.2785)} = <span class="blank" data-answers="-0.0065">___</span>.</li>
+        <li>{m:f(2.2795)} = <span class="blank" data-answers="0.0061">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The function f is a polynomial, so it is continuous. The signs differ, so the root is between 2.2785 and 2.2795. It is 2.279 to 3 decimal places.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: proving how accurate a root is</h2>
+    <div class="q" data-answers="-0.0077" data-mode="value">
+      <p class="qtext">The root of {m:f(x)=x^3+x-5} is 1.52 to 2 decimal places. To show this, you test the numbers half a unit of the last place either side. Work out {m:f(1.515)}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Put 1.515 in place of every x. Work out {m:1.515^3} first.</li><li>Then add 1.515 and take away 5. The answer is negative.</li></ol>
+      <ul class="wrong"><li data-if="0.0716">That is {m:f(1.525)}, the value at the other test number. The question asks for {m:f(1.515)}.</li></ul>
+      <div class="solution"><p>{m:f(1.515)=1.515^3+1.515-5=3.4773+1.515-5=-0.0077}. Also {m:f(1.525)=0.0716}. The signs differ, so the root is between 1.515 and 1.525.</p></div>
+    </div>
+    <div class="q" data-answers="0.83905" data-mode="value">
+      <p class="qtext">A root is 0.8391 to 4 decimal places. You prove it with two test numbers. What is the smaller of the two?</p>
+      <ol class="ladder"><li>The test numbers are half a unit of the last place either side of 0.8391.</li><li>Half of 0.0001 is 0.00005.</li></ol>
+      <ul class="wrong"><li data-if="0.839">That is a whole unit in the fourth place below 0.8391, not half a unit. Numbers from 0.839 to 0.83905 round to 0.8390, so they do not prove 0.8391.</li></ul>
+      <div class="solution"><p>The numbers that round to 0.8391 start at {m:0.8391-0.00005=0.83905}. So the smaller test number is 0.83905, and the larger is 0.83915.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two successive values of an iteration, {m:x_n} and {m:x_(n+1)}, agree to 3 decimal places. What can you conclude?</p>
+      <ul class="options">
+        <li data-correct>The iteration may have settled, but this does not prove how accurate the root is. Use a change of sign to prove it</li>
+        <li data-why="The values can agree while the iteration is still moving slowly towards the root, so the root can differ from them in the third decimal place.">The root is equal to those values to 3 decimal places</li>
+        <li data-why="Values that agree are no sign of divergence. They show that the steps are small, which happens when the iteration is converging slowly or has settled.">The iteration must diverge</li>
+      </ul>
+      <ol class="ladder"><li>Think about how big the steps of a slow iteration can be.</li><li>What do you need to do to prove an accuracy?</li></ol>
+      <div class="solution"><p>Small steps do not show that the root is near. A slow iteration can take steps smaller than 0.0005 while still being some distance from the root. To prove an accuracy, show a change of sign between the two test numbers.</p></div>
+    </div>
+    <div class="q" data-answers="0.05" data-mode="value">
+      <p class="qtext">The function f is continuous, {m:f(1.4)} is negative and {m:f(1.5)} is positive. What is the largest possible distance of the root from 1.45?</p>
+      <ol class="ladder"><li>The change of sign shows the root is between 1.4 and 1.5.</li><li>1.45 is the midpoint. How far is it from each end?</li></ol>
+      <ul class="wrong"><li data-if="0.1">That is the length of the whole stretch from 1.4 to 1.5. The midpoint is within half of that distance of the root.</li></ul>
+      <div class="solution"><p>The root is between 1.4 and 1.5, and 1.45 is the midpoint. The ends are each {m:1.45-1.4=0.05} away, so the root is within 0.05 of 1.45.</p></div>
+    </div>
+    <div class="q" data-answers="0.0022" data-mode="value">
+      <p class="qtext">The positive root of {m:f(x)=x^2-2} is 1.41 to 2 decimal places. Work out {m:f(1.415)}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Put 1.415 in place of x, and square it.</li><li>Then take away 2. The answer is small and positive.</li></ol>
+      <ul class="wrong"><li data-if="-0.026">That is {m:f(1.405)}, the value at the other test number. The question asks for {m:f(1.415)}.</li></ul>
+      <div class="solution"><p>{m:f(1.415)=1.415^2-2=2.002225-2=0.0022}. Also {m:f(1.405)=-0.026}. The signs differ, so the root is between 1.405 and 1.415, and is 1.41 to 2 decimal places.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from an equation to a rule, and back again</h2>
+    <p>So far you have started with an equation and built a rule. Now go the other way. Start with a rule, and find the equation that it solves.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From an equation to a rule: rearrange {m:f(x)=0} into {m:x=g(x)}, and use {m:x_(n+1)=g(x_n)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a rule to an equation: write L in place of {m:x_n} and {m:x_(n+1)}, and rearrange to get an equation that L solves.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a rule to its equation</h3>
+      <p>The values of {m:x_(n+1)=root(3, 5x_n+1)} settle on a number L. Find an equation that L solves, in the form {m:f(L)=0}.</p>
+      <ol class="steps">
+        <li>Write L for both {m:x_n} and {m:x_(n+1)}: {m:L=root(3, 5L+1)}.</li>
+        <li>Cube both sides: {m:L^3=5L+1}.</li>
+        <li>Move every term to one side: {m:L^3-5L-1=0}.</li>
+      </ol>
+      <!-- No figure: the working is three lines of algebra. -->
+    </div>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a function to a formula: for {m:f(x)=0}, the Newton&ndash;Raphson formula is {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a formula to a function: the numerator of the fraction is {m:f(x_n)}. The {term:denominator|denominator} must be its derivative {m:f'(x_n)}. Then the formula finds a root of {m:f(x)=0}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what does this formula find?</h3>
+      <p>The iteration {m:x_(n+1)=x_n-frac(x_n^2-7, 2x_n)} is Newton&ndash;Raphson for some function f. What is f, and what does the iteration find?</p>
+      <ol class="steps">
+        <li>The numerator of the fraction is {m:x_n^2-7}, so {m:f(x)=x^2-7}.</li>
+        <li>Check the denominator: {m:f'(x)=2x}, which matches {m:2x_n}.</li>
+        <li>The iteration finds a root of {m:x^2-7=0}, that is {m:sqrt(7)=2.6458}. From {m:x_0=3}, the values are 2.6667, 2.6458, &hellip;</li>
+      </ol>
+      <!-- No figure: the working is reading a formula and checking a derivative. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The values of {m:x_(n+1)=root(3, 4x_n-3)} settle on a number L. Which equation does L solve?</p>
+      <ul class="options">
+        <li data-correct>x&sup3; &minus; 4x + 3 = 0</li>
+        <li data-why="Cubing L = (4L &minus; 3)^(1/3) gives L&sup3; = 4L &minus; 3. Moving the terms across gives L&sup3; &minus; 4L + 3 = 0. The 3 is added, not taken away.">x&sup3; &minus; 4x &minus; 3 = 0</li>
+        <li data-why="Cubing L = (4L &minus; 3)^(1/3) gives L&sup3; = 4L &minus; 3. Moving the 4L across gives &minus;4L, so the term in x should be &minus;4x, not +4x.">x&sup3; + 4x &minus; 3 = 0</li>
+      </ul>
+      <ol class="ladder"><li>Write L in place of {m:x_n} and {m:x_(n+1)}, then cube both sides.</li><li>Move every term to one side, changing signs as you go.</li></ol>
+      <div class="solution"><p>{m:L=root(3, 4L-3)} gives {m:L^3=4L-3}, so {m:L^3-4L+3=0}.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">The iteration {m:x_(n+1)=x_n-frac(x_n^3-30, 3x_n^2)} is Newton&ndash;Raphson for {m:f(x)=x^3-c}, where c is a constant. Find c.</p>
+      <ol class="ladder"><li>The numerator of the fraction is {m:f(x_n)}. Compare it with {m:x_n^3-c}.</li><li>Check that the denominator is the derivative of the numerator.</li></ol>
+      <ul class="wrong"><li data-if="-30">The numerator is {m:x_n^3-30}, which matches {m:x_n^3-c} when {m:c=30}. The number c is what is taken away, so it is positive here.</li></ul>
+      <div class="solution"><p>The numerator is {m:x_n^3-30}, so {m:f(x)=x^3-30} and {m:c=30}. The denominator {m:3x_n^2} is the derivative of {m:x^3-30}, so this is Newton&ndash;Raphson. It finds the cube root of 30.</p></div>
+    </div>
+    <div class="q" data-answers="(7-x^3)/2;7/2-x^3/2;(1/2)(7-x^3)" data-mode="exact">
+      <p class="qtext">Rearrange {m:x^3+2x-7=0} into the form {m:x=g(x)}, with the term in x on the left. Type only g(x), like (x^2+1)/5.</p>
+      <ol class="ladder"><li>Move {m:x^3} and {m:-7} to the right-hand side.</li><li>Then divide every term on that side by the number that multiplies x.</li></ol>
+      <ul class="wrong"><li data-if="(x^3-7)/2">The signs are reversed. Moving {m:x^3} to the right gives {m:-x^3}, and moving {m:-7} gives {m:+7}, so you get {m:7-x^3}, not {m:x^3-7}.</li></ul>
+      <div class="solution"><p>{m:2x=7-x^3}, so {m:x=frac(7-x^3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="0;none;zero" data-mode="value">
+      <p class="qtext">{m:x_(n+1)=4-frac(6, x_n)}. If the values settle on a real number L, then L satisfies a quadratic equation. How many real numbers could the values settle on?</p>
+      <ol class="ladder"><li>Write L in place of {m:x_n} and {m:x_(n+1)}, multiply by L, and rearrange to {m:L^2+bL+c=0}.</li><li>Work out the discriminant. Is it positive, zero or negative?</li></ol>
+      <ul class="wrong"><li data-if="2">A quadratic can have two solutions, but this one does not have any real ones. Its discriminant is negative.</li></ul>
+      <div class="solution"><p>{m:L=4-frac(6, L)} gives {m:L^2=4L-6}, so {m:L^2-4L+6=0}. The discriminant is {m:(-4)^2-4*6=-8}, which is negative. So there are no real solutions, and the values cannot settle on a real number.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> the equation {m:x^2-x-2=0} has the root 2. I use {m:x_(n+1)=x_n^2-2} with {m:x_0=2.1}. The start is close to 2, so the values converge to 2. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A close start does not make the values converge: 2.1 gives 2.41, 3.8081, ..., which move away from 2</li>
+        <li data-why="The values 2.41 and 3.8081 are going up, away from 2, and they are positive. They do not head for the other root.">The values converge to the other root, &minus;1</li>
+        <li data-why="The equation x&sup2; &minus; x &minus; 2 = 0 does have the root 2, but a start close to a root can still move away from it. The values 2.41 and 3.8081 show it.">Nothing is wrong: 2.1 is close to 2, so the values converge</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:x_1} and {m:x_2} from {m:x_0=2.1}.</li><li>Are they closer to 2 or further from it?</li></ol>
+      <div class="solution"><p>{m:x_1=2.1^2-2=2.41} and {m:x_2=2.41^2-2=3.8081}. The values move away from 2. The values are positive, so they do not head for {m:-1} either.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:x_(n+1)=x_n+0.05(7-x_n^2)} with {m:x_0=2.4} gives {m:x_7=2.61549} and {m:x_8=2.62345}. Both are 2.62 to 2 decimal places, so the root of {m:x^2=7} is 2.62 to 2 decimal places. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Values that agree do not prove the root: the root of x&sup2; = 7 is &radic;7, which is 2.65 to 2 decimal places</li>
+        <li data-why="The rule is a correct iteration for x&sup2; = 7, because x = x + 0.05(7 &minus; x&sup2;) gives x&sup2; = 7. The mistake is in using the agreement of two values as a proof.">The rule is not an iteration for x&sup2; = 7</li>
+        <li data-why="Two values that are both 2.62 to 2 decimal places do agree. The problem is that agreement does not prove the accuracy of the root.">2.61549 and 2.62345 do not agree to 2 decimal places</li>
+      </ul>
+      <ol class="ladder"><li>What do you need to show to prove a root is correct to 2 decimal places?</li><li>Work out the root of {m:x^2=7} on your calculator.</li></ol>
+      <div class="solution"><p>The root of {m:x^2=7} is {m:sqrt(7)=2.6458}, which is 2.65 to 2 decimal places. The iteration was still moving, so agreement of two successive values proves nothing. To test 2.62, use {m:f(x)=x^2-7} at 2.615 and 2.625. It gives {m:-0.1618} and {m:-0.1094}, both negative, so there is no change of sign, and the root is not between those numbers.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> Newton&ndash;Raphson is {m:x_(n+1)=x_n-frac(f'(x_n), f(x_n))}. For {m:f(x)=x^2-2} and {m:x_0=2}, that gives {m:x_1=2-frac(4, 2)=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The formula has f and f&prime; the wrong way round: it is x_n &minus; f(x_n)/f&prime;(x_n), which gives 1.5</li>
+        <li data-why="f&prime;(x) = 2x is correct, and f&prime;(2) = 4. The mistake is in the formula, which divides f by f&prime;.">f&prime;(2) should be 2, not 4</li>
+        <li data-why="The formula takes the fraction away. Adding it would give a value to the right of 2, but the tangent at x = 2 meets the axis to the left of 2.">The fraction should be added, not taken away</li>
+      </ul>
+      <ol class="ladder"><li>Write the formula from memory, then compare it with Gus&rsquo;s.</li><li>Which of f and f&prime; is in the numerator?</li></ol>
+      <div class="solution"><p>The formula divides f by f&prime;. With {m:f(2)=2} and {m:f'(2)=4}, {m:x_1=2-frac(2, 4)=1.5}. Gus divided f&prime; by f and got 0, which is not close to the root {m:sqrt(2)=1.414}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hana says:</b> a cobweb means the iteration diverges, and a staircase means it converges. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Both a staircase and a cobweb can converge or diverge. The shape shows whether g rises or falls, not whether the path closes in</li>
+        <li data-why="The reverse is wrong too. A cobweb for 1 + 1/x closes in on 1.618, so a cobweb can converge, and a staircase for x&sup2; &minus; 1 moves away from 1.618, so a staircase can diverge.">A cobweb means convergence, and a staircase means divergence</li>
+        <li data-why="The shape of the path does depend on whether g rises or falls near the root. The mistake is to think the shape decides convergence.">The shape of the path does not depend on g</li>
+      </ul>
+      <ol class="ladder"><li>Recall one cobweb that closes in, and one staircase that moves away.</li><li>What does the shape of the path tell you, then?</li></ol>
+      <div class="solution"><p>A cobweb appears when g is decreasing, and a staircase appears when g is increasing. Convergence depends on whether the path closes in. Lesson 3 showed a staircase and a cobweb that close in, and lesson 4 showed one of each that move away.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2.05" data-mode="value">
+      <p class="qtext">{m:x_(n+1)=1+frac(3, x_n+1)} and {m:x_0=1}. Work out {m:x_3}.</p>
+      <ol class="ladder"><li>Work out {m:x_1}, {m:x_2} and {m:x_3} in turn, using the Ans key.</li><li>Add 1 to {m:x_n} before dividing.</li></ol>
+      <ul class="wrong"><li data-if="1.857">That is {m:x_2} to 3 decimal places. The question asks for {m:x_3}, so use the rule one more time.</li></ul>
+      <div class="solution"><p>{m:x_1=1+frac(3, 2)=2.5}, {m:x_2=1+frac(3, 3.5)=1.8571} and {m:x_3=1+frac(3, 2.8571)=2.05}.</p></div>
+    </div>
+    <div class="q" data-answers="0.5652" data-mode="value">
+      <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=x^3+5x-3} with {m:x_0=1}. Work out {m:x_2}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:f'(x)}, then use it to find {m:x_1} from {m:x_0}.</li><li>Use {m:x_1} to find {m:x_2}. Keep every digit of {m:x_1} with the Ans key.</li></ol>
+      <ul class="wrong"><li data-if="0.625">That is {m:x_1}. The question asks for {m:x_2}, so use the formula one more time.</li></ul>
+      <div class="solution"><p>{m:f'(x)=3x^2+5}. {m:f(1)=3} and {m:f'(1)=8}, so {m:x_1=1-frac(3, 8)=0.625}. Then {m:f(0.625)=0.3691} and {m:f'(0.625)=6.1719}, so {m:x_2=0.625-frac(0.3691, 6.1719)=0.5652}.</p></div>
+    </div>
+    <div class="q" data-answers="3.464" data-mode="value">
+      <p class="qtext">The values of {m:x_(n+1)=frac(1, 2)(x_n+frac(12, x_n))} settle on a positive number L. Find L. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Write L in place of {m:x_n} and {m:x_(n+1)}. Multiply both sides by 2L.</li><li>Solve the equation you get for L, and take the positive solution.</li></ol>
+      <ul class="wrong"><li data-if="12">That is the value of {m:L^2}. The equation gives {m:L^2=12}, so L is the square root of 12.</li></ul>
+      <div class="solution"><p>{m:L=frac(1, 2)(L+frac(12, L))} gives {m:2L=L+frac(12, L)}, so {m:L=frac(12, L)} and {m:L^2=12}. The positive solution is {m:L=sqrt(12)=3.4641}. To 3 decimal places that is 3.464.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The equation {m:x^3+3x-7=0} has a root near 1.4. Two iterations both start at {m:x_0=1.4}. Iteration A is {m:x_(n+1)=frac(7-x_n^3, 3)}, and it gives 1.4187, 1.3816, 1.4543, 1.3081. Iteration B is {m:x_(n+1)=root(3, 7-3x_n)}, and it gives 1.4095, 1.4047, 1.4071, 1.4059. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>B appears to converge, because its values close in. A appears to diverge, because its swings get wider</li>
+        <li data-why="The swings of A get wider: its values go 1.4187, 1.3816, 1.4543, 1.3081, so the gaps between neighbours grow instead of shrinking.">A appears to converge, and B appears to diverge</li>
+        <li data-why="The gaps between the values of A grow: 0.0187, 0.0371, 0.0727, 0.1462. The values of A move away from the root, so A does not close in.">Both appear to converge</li>
+      </ul>
+      <ol class="ladder"><li>Work out the gaps between neighbouring values for each iteration.</li><li>Do the gaps shrink or grow?</li></ol>
+      <div class="solution"><p>For B the gaps are 0.0095, 0.0048, 0.0024, 0.0012, and they halve each time. For A the gaps are 0.0187, 0.0371, 0.0727, 0.1462, and they roughly double each time. So B appears to converge and A appears to diverge.</p></div>
+    </div>
+    <div class="q" data-answers="-0.0014" data-mode="value">
+      <p class="qtext">A root of {m:f(x)=x^3-x^2-3} is 1.864 to 3 decimal places. To show this, you test the numbers half a unit of the last place either side. Work out {m:f(1.8635)}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Put 1.8635 in place of every x. Work out the cube and the square separately.</li><li>The answer is small and negative.</li></ol>
+      <ul class="wrong"><li data-if="0.0053">That is {m:f(1.8645)}, the value at the other test number. The question asks for {m:f(1.8635)}.</li></ul>
+      <div class="solution"><p>{m:f(1.8635)=1.8635^3-1.8635^2-3=6.47125-3.47263-3=-0.00138}, which is {m:-0.0014} to 4 decimal places. Also {m:f(1.8645)=0.0053}. The signs differ, so the root is between 1.8635 and 1.8645.</p></div>
+    </div>
+    <div class="q" data-answers="0.4506" data-mode="value">
+      <p class="qtext">Set the calculator to RAD. Use Newton&ndash;Raphson on {m:f(x)=cos x-2x} with {m:x_0=0.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:cos x} is {m:-sin x}. Write {m:f'(x)}.</li><li>Work out {m:f(0.5)} and {m:f'(0.5)} in radians. Both are negative.</li></ol>
+      <ul class="wrong"><li data-if="0.5">Your calculator is in degree mode, where {m:cos 0.5} is almost 1 and the step is tiny. The angle must be in radians, so switch the calculator to RAD.</li></ul>
+      <div class="solution"><p>{m:f'(x)=-sin x-2}. {m:f(0.5)=cos 0.5-1=-0.1224} and {m:f'(0.5)=-sin 0.5-2=-2.4794}. So {m:x_1=0.5-frac(-0.1224, -2.4794)=0.4506}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct value or statement.</p>
+    <div class="q" data-answers="2.5842" data-mode="value" data-marks="5">
+      <p class="qtext">[5 marks] The function f is given by {m:f(x)=x^3-4x-7}. {m:f(2)=-7} and {m:f(3)=8}, so f has a root between 2 and 3. The equation {m:f(x)=0} can be written as {m:x=root(3, 4x+7)}. Use {m:x_(n+1)=root(3, 4x_n+7)} with {m:x_0=2} to find {m:x_3}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Put {m:x_0=2} into the rule to find {m:x_1}. Add 7 to {m:4x_n} before taking the cube root.</li><li>Use the Ans key to find {m:x_2}, then {m:x_3}.</li></ol>
+      <ul class="wrong"><li data-if="2.5644">That is {m:x_2}. The question asks for {m:x_3}, so use the rule one more time.</li></ul>
+      <div class="solution">
+        <p>{m:x_1=root(3, 4*2+7)=root(3, 15)=2.4662}. {m:x_2=root(3, 4*2.4662+7)=2.5644}. {m:x_3=root(3, 4*2.5644+7)=2.5842}. The values stay between 2 and 3, where f changes sign, and close in on the root.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:x_1=root(3, 4*2+7)}</li>
+          <li><b>A1</b> for {m:x_1=2.4662}</li>
+          <li><b>M1</b> for using the rule again with {m:x_1}</li>
+          <li><b>A1</b> for {m:x_2=2.5644}</li>
+          <li><b>A1</b> for {m:x_3=2.5842}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.9010" data-mode="value" data-marks="5">
+      <p class="qtext">[5 marks] Set the calculator to RAD. The function f is given by {m:f(x)=2 sin x-x}. {m:f(1.8)=0.1477} and {m:f(2)=-0.1814}, to 4 decimal places, so f has a root between 1.8 and 2. Use Newton&ndash;Raphson with {m:x_0=2} to find {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Differentiate: the derivative of {m:2 sin x} is {m:2 cos x}. Write {m:f'(x)}.</li><li>Work out {m:f'(2)} in radians, then put it, and the value of {m:f(2)} given above, into the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.0990">You added the fraction. The formula takes it away, and the fraction {m:frac(f(2), f'(2))} is positive here, so {m:x_1} is less than 2.</li>
+        <li data-if="2.1816">Your calculator is in degree mode, so {m:f'(2)} came out as 0.9988. Switch the calculator to RAD and work out {m:2 cos 2-1} again.</li>
+        <li data-if="3.9326">Your calculator is in degree mode, so you worked out {m:f(2)} and {m:f'(2)} in degrees. Switch the calculator to RAD and work them out again.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f'(x)=2 cos x-1}, so {m:f'(2)=2 cos 2-1=2*(-0.4161)-1=-1.8323}. Then {m:x_1=2-frac(-0.1814, -1.8323)=2-0.0990=1.9010}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:f'(x)=2 cos x-1}</li>
+          <li><b>B1</b> for {m:cos 2=-0.4161}, in radians</li>
+          <li><b>A1</b> for {m:f'(2)=-1.8323}</li>
+          <li><b>M1</b> for substituting into {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}</li>
+          <li><b>A1</b> for {m:x_1=1.9010}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.303" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] The iteration {m:x_(n+1)=1+frac(3, x_n)} converges to a positive number L. Find L. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Write L in place of {m:x_n} and {m:x_(n+1)}, then multiply by L.</li><li>Rearrange to a quadratic equation, and solve it. Take the positive solution.</li></ol>
+      <ul class="wrong"><li data-if="-1.303">That is the other solution of the quadratic. It is negative, but the question says L is positive.</li></ul>
+      <div class="solution">
+        <p>{m:L=1+frac(3, L)} gives {m:L^2=L+3}, so {m:L^2-L-3=0}. The quadratic formula gives {m:L=frac(1+-sqrt(13), 2)}, which is 2.3028 or {m:-1.3028}. The positive solution is 2.3028, which is 2.303 to 3 decimal places.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:L=1+frac(3, L)}</li>
+          <li><b>M1</b> for {m:L^2-L-3=0}</li>
+          <li><b>M1</b> for solving the quadratic, for example with the formula</li>
+          <li><b>A1</b> for {m:L=2.303}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.0048" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] The root of {m:f(x)=ln x+2x-4} is 1.73 to 2 decimal places. To show this, work out f at the two numbers half a unit of the last place either side of 1.73. Give {m:f(1.725)} to 4 decimal places.</p>
+      <ol class="ladder"><li>The two numbers are 1.725 and 1.735. Use the {m:ln x} key on your calculator.</li><li>Put 1.725 in place of every x. The answer is small and negative.</li></ol>
+      <ul class="wrong"><li data-if="0.021">That is {m:f(1.735)}, the value at the other test number. The question asks for {m:f(1.725)}.</li></ul>
+      <div class="solution">
+        <p>{m:f(1.725)=ln 1.725+3.45-4=0.5452+3.45-4=-0.0048}. {m:f(1.735)=ln 1.735+3.47-4=0.0210}. The function is continuous for {m:x > 0}, and the signs differ, so the root is between 1.725 and 1.735. So it is 1.73 to 2 decimal places.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for testing 1.725 and 1.735</li>
+          <li><b>A1</b> for {m:f(1.725)=-0.0048}</li>
+          <li><b>A1</b> for {m:f(1.735)=0.0210}</li>
+          <li><b>B1</b> for 1.73, with the reason that f is continuous and changes sign</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext">[3 marks] The function f is given by {m:f(x)=x^3-12x+5}. Newton&ndash;Raphson cannot be started at one positive value of {m:x_0}. Find it.</p>
+      <ol class="ladder"><li>The method fails where the tangent is horizontal. Find {m:f'(x)}.</li><li>Solve {m:f'(x)=0}, and take the positive solution.</li></ol>
+      <ul class="wrong"><li data-if="4">That is the value of {m:x^2}. The question asks for x, so take the square root.</li></ul>
+      <div class="solution">
+        <p>{m:f'(x)=3x^2-12}. Newton&ndash;Raphson fails where {m:f'(x)=0}, so {m:3x^2=12} and {m:x^2=4}. The positive solution is {m:x=2}. At {m:x=2}, the tangent is the horizontal line {m:y=f(2)=-11}, which never meets the x-axis.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:f'(x)=3x^2-12}</li>
+          <li><b>M1</b> for setting {m:f'(x)=0}</li>
+          <li><b>A1</b> for {m:x=2}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>A limit of an iteration is a fixed point.</b> If {m:x_n} gets close to L, then {m:x_(n+1)=g(x_n)} is also close to L, because it is the next value of the same list. So {m:L=g(L)} for the rules in this topic, where g is a continuous function. But the equation does not show that the iteration converges.</li>
+      <li><b>The line {m:y=x} turns a height into a distance.</b> On the curve, the height above {m:x_n} is {m:x_(n+1)}. Going across to the line {m:y=x} makes the next x-coordinate equal to that height. So the path repeats the rule on the diagram.</li>
+      <li><b>A rising g gives a staircase, and a falling g gives a cobweb.</b> If g is increasing and {m:x_0 < x_1}, then {m:g(x_0) < g(x_1)}, so {m:x_1 < x_2}, and the values keep going the same way. If g is decreasing, a value above a fixed point a gives {m:g(x) < g(a)=a}, below it, so the values alternate.</li>
+      <li><b>[OCR] The gradient sets the size of each step&rsquo;s error.</b> Near a fixed point a, the curve is close to its tangent {m:y=a+g'(a)(x-a)}. So {m:x_(n+1)-a} is about {m:g'(a)(x_n-a)}. The distance from a is multiplied by about the size of {m:g'(a)} at each step. It shrinks if that size is less than 1, and grows if it is more than 1.</li>
+      <li><b>Newton&ndash;Raphson follows the tangent.</b> Near {m:x_n}, a smooth curve is close to its tangent. The tangent is a straight line, and you can see where it meets the axis. That point is usually a better guess than {m:x_n}, so you repeat. When the curve is not close to a straight line, as near a stationary point, the guess can be poor.</li>
+      <li><b>A horizontal tangent never meets the x-axis.</b> A line with gradient 0 does not rise or fall. If it is above the axis, it stays above. If it is below the axis, it stays below. In the formula, {m:f'(x_n)=0} means dividing by 0.</li>
+      <li><b>Agreement of two values is not proof.</b> A slow iteration takes small steps, and small steps can be smaller than the accuracy you test, while the root is still further on. A change of sign between two numbers, with f continuous, is a proof, because a continuous graph cannot skip the x-axis.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Retyping a rounded value into the calculator instead of using the Ans key. The rounding builds up, and the last value drifts.</li>
+      <li>Using degrees when the function has {m:sin x} or {m:cos x}. Set the calculator to RAD.</li>
+      <li>Dividing by an expression that could be 0, or squaring both sides, when rearranging an equation, without checking the roots.</li>
+      <li>Thinking that a start close to a root guarantees convergence.</li>
+      <li>Thinking that a staircase always converges, or that a cobweb always diverges. Either shape can do either.</li>
+      <li>Writing the Newton&ndash;Raphson formula with f&prime; in the numerator and f underneath, or adding the fraction instead of taking it away.</li>
+      <li>Starting Newton&ndash;Raphson at a stationary point, where {m:f'(x_0)=0}.</li>
+      <li>Writing &ldquo;the values agree to 3 decimal places, so the root is that to 3 decimal places&rdquo;. Show a change of sign at the two test numbers instead.</li>
+      <li>Rounding a function value that is close to 0, so that its sign is lost. Use more decimal places.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="iteration">
+      <li><label><input type="checkbox"> use {m:x_(n+1)=g(x_n)} and the Ans key to find the next values of an iteration</label></li>
+      <li><label><input type="checkbox"> rearrange {m:f(x)=0} into {m:x=g(x)} and show that a rearrangement is correct</label></li>
+      <li><label><input type="checkbox"> draw a staircase or a cobweb diagram and say which of the two a rule gives</label></li>
+      <li><label><input type="checkbox"> say from the values or a diagram whether an iteration converges or diverges</label></li>
+      <li><label><input type="checkbox"> use the Newton&ndash;Raphson formula, including with {m:e^x}, {m:ln x} and trigonometric functions in radians</label></li>
+      <li><label><input type="checkbox"> explain when Newton&ndash;Raphson fails, and choose a good starting value</label></li>
+      <li><label><input type="checkbox"> prove that a root is correct to a stated number of decimal places with a change of sign</label></li>
+      <li><label><input type="checkbox"> [OCR] use the gradient of g at a root to decide whether an iteration converges</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>The tangent line in Newton&ndash;Raphson is the first-order Taylor approximation of the function, and Further Pure has Taylor series and a numerical-methods topic with further methods, such as Euler&rsquo;s method for differential equations and Simpson&rsquo;s rule for integrals. At university, the condition {m:abs(g'(a)) < 1} becomes the contraction mapping theorem, which says when a fixed-point iteration is certain to find a fixed point. Newton&rsquo;s method is also used for several equations at once, and for complex numbers, where the points that lead to each root form the patterns called Newton fractals. The methods in this topic are the starting point of numerical analysis, the study of how fast and how reliably an algorithm finds an answer.</p>
+    <p class="practise-it">Practise it with <a href="mixed-numerical-calculus.html">Mixed problems: numerical methods and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

@@ -1,0 +1,218 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { toSpoken, splitSentences } from '../public/js/book-speech.mjs';
+
+test('a question mark is kept, never spoken as words', () => {
+  const out = toSpoken('What is 3 + 4?');
+  assert.equal(out, 'What is three plus four?');
+  assert.doesNotMatch(out, /question mark/i);
+});
+
+test('questions are flagged so the voice can lift its pitch', () => {
+  const s = splitSentences('Here is a sum. What is 3 plus 4? Well done!');
+  assert.deepEqual(s.map((x) => x.question), [false, true, false]);
+});
+
+test('decimals are not split into sentences', () => {
+  assert.equal(splitSentences('It costs 0.4 of a pound. Next.').length, 2);
+});
+
+test('maths symbols and signs are said as words', () => {
+  assert.equal(toSpoken('x = -3'), "x equals minus three");
+  assert.equal(toSpoken('5 − 2'), "five minus two");
+  assert.equal(toSpoken('6 × 7 ÷ 2'), "six times seven divided by two");
+  assert.equal(toSpoken('x²'), 'x squared');
+  assert.equal(toSpoken('√49'), "square root of forty-nine");
+  assert.equal(toSpoken('3/4 of £12.50'), "three over four of twelve pounds fifty");
+  assert.equal(toSpoken('20%'), "twenty percent");
+  assert.equal(toSpoken('x ≤ 5'), "x is less than or equal to five");
+});
+
+test('units are spoken in full only straight after a number', () => {
+  assert.equal(toSpoken('12 cm²'), "twelve centimetres squared");
+  assert.equal(toSpoken('5km and 3 kg'), "five kilometres and three kilograms");
+  assert.equal(toSpoken('the cm is a unit'), 'the cm is a unit');
+});
+
+test('hard words get a spoken form, and abbreviations are expanded', () => {
+  assert.equal(toSpoken('Use BIDMAS, e.g. brackets first.'), 'Use bid mass, for example brackets first.');
+});
+
+test('one of a unit is singular, and a unit that describes a thing is singular too', () => {
+  assert.equal(toSpoken('each 1 cm long'), "each one centimetre long");
+  assert.equal(toSpoken('1 m'), "one metre");
+  assert.equal(toSpoken('1.5 m long'), "one point five metres long");
+  assert.equal(toSpoken('0.5 kg'), "zero point five kilograms");
+  assert.equal(toSpoken('a 3 m length of conduit'), "a three metre length of conduit");
+  assert.equal(toSpoken('a 6 m pole'), "a six metre pole");
+  assert.equal(toSpoken('a 5 kg weight'), "a five kilogram weight");
+  assert.equal(toSpoken('3 m long and 4 m wide'), "three metres long and four metres wide");
+  assert.equal(toSpoken('12 cm²'), "twelve centimetres squared");
+  assert.equal(toSpoken('1 cm²'), "one centimetre squared");
+  assert.equal(toSpoken('the number 21 cm'), "the number twenty-one centimetres");
+});
+
+test('brackets are tidy, quotation marks are not spoken, apostrophes are plain', () => {
+  assert.equal(toSpoken('(−2) × (−2)'), "(minus two) times (minus two)");
+  assert.equal(toSpoken('Work out 7 − (−3).'), "Work out seven minus (minus three).");
+  assert.equal(toSpoken('Tia says: “A regular pentagon.” What went wrong?'), 'Tia says: A regular pentagon. What went wrong?');
+  assert.equal(toSpoken('Don’t forget'), "Don't forget");
+});
+
+test('a pound amount at the end of a sentence keeps its full stop after "pounds"', () => {
+  assert.equal(toSpoken('A board costs £15. The price rises.'), "A board costs fifteen pounds. The price rises.");
+  assert.equal(toSpoken('It costs £8.40. Offcuts are free.'), "It costs eight pounds forty. Offcuts are free.");
+  assert.equal(toSpoken('Pay £1,250.50, then stop.'), "Pay one thousand, two hundred and fifty pounds fifty, then stop.");
+  assert.equal(toSpoken('£12'), "twelve pounds");
+});
+
+test('numbers are spoken as words, in British English', async () => {
+  const { numberToWords, numbersToWords } = await import('../public/js/book-speech.mjs');
+  for (const [n, words] of [['0', 'zero'], ['7', 'seven'], ['13', 'thirteen'], ['20', 'twenty'], ['47', 'forty-seven'], ['100', 'one hundred'],
+    ['180', 'one hundred and eighty'], ['203', 'two hundred and three'], ['1000', 'one thousand'], ['1005', 'one thousand and five'],
+    ['4872', 'four thousand, eight hundred and seventy-two'], ['10000', 'ten thousand'], ['2300000', 'two million, three hundred thousand'],
+    ['045', 'zero four five'], ['007', 'zero zero seven']]) assert.equal(numberToWords(n), words, n);
+  assert.equal(numbersToWords('a 4,872 and 10 000 and 0.643 and 2.5'), 'a four thousand, eight hundred and seventy-two and ten thousand and zero point six four three and two point five');
+  assert.equal(numbersToWords('5x + 3'), 'five x + three');
+  assert.equal(numbersToWords('x2 and T0 and H2O stay as labels, the 3rd too'), 'x2 and T0 and H2O stay as labels, the 3rd too');
+});
+
+test('toSpoken says numbers as words, money as pounds and pence, and bearings digit by digit', () => {
+  assert.equal(toSpoken('What is 4,872 ÷ 24?'), 'What is four thousand, eight hundred and seventy-two divided by twenty-four?');
+  assert.equal(toSpoken('Round 7.456 to 1 decimal place.'), 'Round seven point four five six to one decimal place.');
+  assert.equal(toSpoken('It costs £4.50. Offcuts are £0.50, or £15.'), 'It costs four pounds fifty. Offcuts are fifty pence, or fifteen pounds.');
+  assert.equal(toSpoken('Type 045 for a bearing of 45°.'), 'Type zero four five for a bearing of forty-five degrees.');
+  assert.equal(toSpoken('[3 marks] 20%'), '[three marks] twenty percent');
+});
+
+test('function notation is read as "f of x"', () => {
+  assert.equal(toSpoken('f(x) = 5x − 3. Work out f(4)'), 'f of x equals five x minus three. Work out f of four');
+  assert.equal(toSpoken('Find g(x + 1) when g(t) = t².'), 'Find g of (x plus one) when g of t equals t squared.');
+  assert.equal(toSpoken('f(−2)'), 'f of minus two');
+  assert.equal(toSpoken('a(b) and of(x)'), 'eigh times (b) and of(x)'); // a letter or number before a bracket multiplies
+});
+
+test('composites, inverses and probabilities are read the way a teacher says them', () => {
+  assert.equal(toSpoken('fg(x)'), 'f of g of x');
+  assert.equal(toSpoken('gf(2)'), 'g of f of two');
+  assert.equal(toSpoken('fg(x + 1)'), 'f of g of (x plus one)');
+  assert.equal(toSpoken('f(g(x))'), 'f of (g of x)');
+  assert.equal(toSpoken('f⁻¹(x)'), 'f inverse of x');
+  assert.equal(toSpoken('P(red)'), 'the probability of red');
+  assert.equal(toSpoken('P(A and B)'), 'the probability of eigh and B');
+  assert.equal(toSpoken('P(6) = 1/6'), 'the probability of six equals one over six');
+});
+
+test('only a lone f, g or h (or a pair) before a bracket is a function', () => {
+  assert.equal(toSpoken('a height h (in cm)'), 'a height h (in cm)');
+  assert.equal(toSpoken('6h(2 + 1)'), 'six h(two plus one)');
+  assert.equal(toSpoken('if(x)'), 'if(x)');
+  assert.equal(toSpoken('Sophia(x)'), 'Sophia(x)');
+  assert.equal(toSpoken('fgh(x)'), 'fgh(x)');
+});
+
+test('coordinates are said "three comma four", with minus signs spoken', () => {
+  assert.equal(toSpoken('Plot (3, 4) and (-2, 5).'), 'Plot three comma four and minus two comma five.');
+  assert.equal(toSpoken('Point A(1, 1) goes to (5, -1).'), 'Point eigh one comma one goes to five comma minus one.');
+  assert.equal(toSpoken('Find f(x, y).'), 'Find f of (x, y).', 'a function of two letters is still a function');
+});
+
+test('the letter A is said as a letter name, never as the article', () => {
+  assert.equal(toSpoken('A = 3'), 'eigh equals three');
+  assert.equal(toSpoken('Type it like 3k-7.'), 'Type it like three k minus seven.');
+  assert.equal(toSpoken('Type it like x^2+3x-10.'), 'Type it like x squared plus three x minus ten.');
+  assert.equal(toSpoken('Write a × a as simply as possible.'), 'Write eigh times eigh as simply as possible.');
+  assert.equal(toSpoken('Pipe A fills a tank.'), 'Pipe eigh fills a tank.');
+  assert.equal(toSpoken('a + b and 3a'), 'eigh plus b and three eigh');
+  assert.equal(toSpoken('A tube of blue paint costs 4 pounds.'), 'A tube of blue paint costs four pounds.');
+  assert.equal(toSpoken('Use a minus sign, plus a bit.'), 'Use a minus sign, plus a bit.');
+  assert.equal(toSpoken('The picture shows: A function machine.'), 'The picture shows: A function machine.');
+});
+
+test('a ratio is said with "to", but a sentence colon and a clock time are left alone', () => {
+  assert.equal(toSpoken('Simplify 2 : 6.'), 'Simplify two to six.');
+  assert.equal(toSpoken('like 4:5'), 'like four to five');
+  assert.equal(toSpoken('Share it in the ratio 1 : 2 : 5.'), 'Share it in the ratio one to two to five.');
+  assert.match(toSpoken('A map has a scale of 1 : 50 000.'), /one to fifty thousand/);
+  assert.match(toSpoken('1 : 2.5'), /one to two point five/);
+  assert.doesNotMatch(toSpoken('5 less than 8 is 3: 8 − 5'), / to /);
+  assert.doesNotMatch(toSpoken('It starts at 10:20.'), / to /);
+});
+
+test('counting in 4s, 10s, 50s says the plural of the number, and "12, …" has one comma (KS2, 30 Nov 2026)', () => {
+  assert.equal(toSpoken('Count in 10s: 70, 80, 90, … What comes next?'), 'Count in tens: seventy, eighty, ninety, What comes next?');
+  assert.match(toSpoken('Count in 4s, 8s, 50s, 6s and 100s.'), /fours, eights, fifties, sixes and hundreds/);
+});
+
+test('a number then s in algebra is still a number times s', () => {
+  assert.match(toSpoken('It lasts 4s + 3 minutes.'), /four s plus three/);
+  assert.match(toSpoken('f = 75s + 50 grams'), /seventy-five s plus fifty/);
+});
+
+test('algebra after "in" or "and" is not read as counting in steps', () => {
+  assert.match(toSpoken('x and 5s + c = 48'), /five s plus c/);
+  assert.match(toSpoken('Find x in 3s + 4.'), /three s plus four/);
+});
+
+test('KS2: a missing number "?" is said "what", clock times are said as times, "how many 4s" is "fours"', () => {
+  assert.match(toSpoken('Find the missing number: ? + 238 = 500.'), /missing number: what plus two hundred and thirty-eight equals five hundred/);
+  assert.match(toSpoken('400 − ? = 175'), /minus what equals/);
+  assert.match(toSpoken('What is 3 + 4?'), /four\?$/);
+  assert.match(toSpoken('School starts at 9:00 a.m.'), /nine a\.m\./);
+  assert.match(toSpoken('It is 2:20.'), /two twenty/);
+  assert.match(toSpoken('It is 9:05.'), /nine oh five/);
+  assert.match(toSpoken('Write 15:00 and 00:30.'), /fifteen hundred and zero zero thirty/);
+  assert.match(toSpoken('How many 4s make 24?'), /How many fours make twenty-four/);
+});
+
+test('KS2: "?/8" is "what over eight" and 45p is "forty-five pence"', () => {
+  assert.match(toSpoken('5/8 + ?/8 = 1'), /what over eight/);
+  assert.match(toSpoken('1/2 is the same as ?/8.'), /what over eight/);
+  assert.match(toSpoken('A pen costs 65p and a sweet costs 1p.'), /sixty-five pence and a sweet costs one penny/);
+  assert.doesNotMatch(toSpoken('Find 3p + 4 when p = 2.'), /pence/);
+});
+
+test('KS2 money and times: "85p + 45p", "£1", "3:00 p.m."', () => {
+  assert.match(toSpoken('85p + 45p = 130p'), /eighty-five pence plus forty-five pence equals one hundred and thirty pence/);
+  assert.match(toSpoken('100p = £1'), /one pound\b/);
+  assert.match(toSpoken('The film starts at 3:00 p.m.'), /three p\.m\./);
+});
+
+test('KS2: "count in 10,000s" is "ten thousands"', () => {
+  assert.match(toSpoken('Count on in 10,000s: 270,000, 280,000'), /Count on in ten thousands:/);
+  assert.match(toSpoken('Count in 1000s and 100,000s.'), /thousands and one hundred thousands/);
+});
+
+test('£21 is "twenty-one pounds", £1 is "one pound"', () => {
+  assert.match(toSpoken('It costs £21.'), /twenty-one pounds/);
+  assert.match(toSpoken('It costs £1.'), /one pound\b/);
+});
+
+test('set notation is read as words: n(A) is "the number in", not "n times"; ∪ ∩ ′ ξ and {x: ...} are spoken', () => {
+  assert.equal(toSpoken('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'), 'the number in eigh union B equals the number in eigh plus the number in B minus the number in eigh intersection B');
+  assert.equal(toSpoken('then n(A′) = 9 + 8 = 17.'), 'then the number in eigh prime equals nine plus eight equals seventeen.');
+  assert.equal(toSpoken('{x: x > 1} ∩ {x: x ≤ 6}'), 'the set of x such that x is greater than one intersection the set of x such that x is less than or equal to six');
+  assert.equal(toSpoken('Find n(n + 1) when n = 3.'), 'Find n times (n plus one) when n equals three.'); // algebra keeps "times"
+  assert.equal(toSpoken('Shade A ∩ B′.'), 'Shade eigh intersection B prime.');
+});
+
+test('stem-and-leaf keys, "given", m/s, km/h, typed powers and algebra p are read as words', () => {
+  assert.equal(toSpoken('The key 6 | 4 means 6.4 kg.'), 'The key six stem, four leaf means six point four kilograms.');
+  assert.equal(toSpoken('Find P(B | A).'), 'Find the probability of B given eigh.');
+  assert.equal(toSpoken('a speed of 5 m/s'), 'a speed of five metres per second');
+  assert.equal(toSpoken('in km/h?'), 'in kilometres per hour?');
+  assert.equal(toSpoken('Type it like 5p^4.'), 'Type it like five p to the power of four.');
+  assert.equal(toSpoken('3.2x10^5'), 'three point two times ten to the power of five');
+  assert.equal(toSpoken('Simplify (4p³)².'), 'Simplify (four p cubed) squared.'); // not "four pence cubed"
+  assert.equal(toSpoken('It costs 85p.'), 'It costs eighty-five pence.');
+  assert.equal(toSpoken('Density: g/cm³.'), 'Density: g per cm cubed.');
+});
+
+test('review fixes: nested n((A ∪ B)′), A′B′C′, plain sets, "|" only means given inside P( ), negative powers, m/min', () => {
+  assert.equal(toSpoken('Find n((A ∪ B)′).'), 'Find the number in eigh union B prime.');
+  assert.equal(toSpoken('Triangle ABC is mapped to A′B′C′.'), 'Triangle ABC is mapped to eigh prime B prime C prime.');
+  assert.equal(toSpoken('Let A be {2, 4, 6} and B be {4, 8}.'), 'Let eigh be the set two, four, six and B be the set four, eight.');
+  assert.doesNotMatch(toSpoken('press RAD in the DEG | RAD switch'), /given/);
+  assert.equal(toSpoken('Type it like 7^-3.'), 'Type it like seven to the power of minus three.');
+  assert.equal(toSpoken('5 m/min'), 'five metres per minute');
+});

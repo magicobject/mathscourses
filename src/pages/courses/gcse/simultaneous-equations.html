@@ -1,0 +1,1147 @@
+<main class="book strand-algebra" data-book-page="topic" data-topic="simultaneous-equations">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra &middot; Foundation and Higher</span>
+      <h1>Simultaneous equations</h1>
+      <p class="lead">Two clues, two unknowns. Use both clues together to find both numbers, and then check the answer in both.</p>
+      <p class="lead"><b>Where you will use this:</b> working out two unknown prices from two receipts, or how many of each pipe fitting a plumber ordered from the total count and the total cost.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Simultaneous equations</span></nav>
+    {prereqs}
+    {words}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you already know?</h2>
+    <p class="intro">Have a go before you read anything. Wrong answers are welcome: they show where to look.</p>
+    <div class="q" data-answers="7,4" data-mode="exact">
+      <p class="qtext">Two numbers add up to 11. The bigger number is 3 more than the smaller number. What are the two numbers? Type the bigger first, then the smaller, with a comma and no brackets, like 20,5.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 112" role="img" aria-labelledby="sm1-t sm1-d" class="geo-svg"><title id="sm1-t">Two numbers: a bigger and a smaller</title><desc id="sm1-d">Two bars. The top bar is labelled bigger and the bottom bar is labelled smaller. A dashed piece labelled 3 shows how much more the bigger number is. A note says the two numbers together make 11. Not drawn to scale.</desc><rect x="10" y="22" width="120" height="28" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="70" y="41" text-anchor="middle" >bigger</text><rect x="10" y="58" width="90" height="28" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="55" y="77" text-anchor="middle" >smaller</text><rect x="100" y="58" width="30" height="28" fill="#fff" stroke="#0f2440" stroke-width="2" stroke-dasharray="6 4"/><text class="svg-t" style="font-size:14px" x="115" y="77" text-anchor="middle" >3</text><text class="svg-t" style="font-size:14px" x="144" y="41" text-anchor="start" >together: 11</text><text class="svg-t" style="font-size:12px" x="10" y="106" text-anchor="start" >Not drawn to scale</text></svg></figure>
+      <ol class="ladder">
+        <li>Try some pairs that add to 11: 10 and 1, 9 and 2, and so on. Which pair is 3 apart?</li>
+        <li>Take away the extra 3, then share what is left between the two numbers.</li>
+        <li>11 &minus; 3 = 8. If both numbers were the same size, what would each be?</li>
+      </ol>
+      <ul class="wrong"><li data-if="8,3">8 + 3 = 11, but 8 is 5 more than 3, not 3 more.</li><li data-if="6,5">Those add to 11, but they are only 1 apart. The bigger number must be 3 more.</li></ul>
+      <div class="solution"><p>11 &minus; 3 = 8, and 8 &divide; 2 = 4 is the smaller number. The bigger is 4 + 3 = 7. Answer: 7,4. Check: 7 + 4 = 11 and 7 &minus; 4 = 3.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of the layer below (skip if you are happy)</summary>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Solve 2x + 5 = 17.</p>
+      <ol class="ladder"><li>Undo the adding first.</li><li>Take 5 from both sides, then divide by 2.</li></ol>
+      <ul class="wrong"><li data-if="12">That is 17 &minus; 5. There is still the &times; 2 to undo.</li><li data-if="11">You added 5. Undo an addition by taking away.</li></ul>
+      <div class="solution"><p>2x = 17 &minus; 5 = 12, so x = 6. Check: 2 &times; 6 + 5 = 17.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve x &minus; 7 = &minus;2.</p>
+      <ol class="ladder"><li>Undo the &minus; 7 by adding 7 to both sides.</li></ol>
+      <ul class="wrong"><li data-if="-9">You took 7 away again. Undo a subtraction by adding.</li></ul>
+      <div class="solution"><p>x = &minus;2 + 7 = 5. Check: 5 &minus; 7 = &minus;2.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Work out 3x + 2y when x = 4 and y = &minus;1.</p>
+      <ol class="ladder"><li>Swap in: 3 &times; 4 + 2 &times; (&minus;1).</li><li>2 &times; (&minus;1) = &minus;2.</li></ol>
+      <ul class="wrong"><li data-if="14">You made 2 &times; (&minus;1) positive. A positive times a negative is negative.</li></ul>
+      <div class="solution"><p>3 &times; 4 = 12 and 2 &times; (&minus;1) = &minus;2, so 12 &minus; 2 = 10.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Two clues, two unknowns</h2>
+    <p>Sections 1 to 6 are for Foundation and Higher. The section with the Higher chip goes a step further.</p>
+    <p>One {term:equation} with two {term:unknown|unknowns}, such as x + y = 5, has lots of answers: (1, 4), (2, 3), (3, 2), (0, 5) and many more. A second clue narrows it down to one pair.</p>
+    <p>{term:simultaneous-equations|Simultaneous equations} are two equations that must both be true at the same time. To solve them, find the pair of values that makes <b>both</b> true.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a solution has to work in both equations. A pair that fits only one is not a solution.</p>
+    </div>
+    <p><b>Try it:</b> does x = 3, y = 2 make x + y = 5 true? Does it make x &minus; y = 1 true?</p>
+    <div class="worked">
+      <h3>Worked example: by trying pairs</h3>
+      <p>Find x and y when x + y = 5 and x &minus; y = 1.</p>
+      <ol class="steps">
+        <li>List pairs that add to 5: (1, 4), (2, 3), (3, 2), (4, 1).</li>
+        <li>Work out x &minus; y for each: &minus;3, &minus;1, 1, 3.</li>
+        <li>Only (3, 2) gives 1. So x = 3 and y = 2.</li>
+        <li>Check in both: 3 + 2 = 5 and 3 &minus; 2 = 1.</li>
+      </ol>
+    </div>
+    <p>Trying pairs works for small numbers, but it is slow. The next sections show a method that does not depend on guessing.</p>
+    <p class="muted">Typing answers: type x first, then y, with a comma and no brackets, like 4,1.<span data-print=""> A negative is typed as -2,5.</span></p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: pairs that fit</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair makes both x + y = 8 and x &minus; y = 2 true?</p>
+      <ul class="options">
+        <li data-why="6 + 2 = 8 works, but 6 &minus; 2 = 4, not 2. It fits only one equation.">x = 6, y = 2</li>
+        <li data-correct>x = 5, y = 3</li>
+        <li data-why="4 + 4 = 8 works, but 4 &minus; 4 = 0, not 2. It fits only one equation.">x = 4 and y = 4, because they add to 8</li>
+        <li data-why="7 + 1 = 8 works, but 7 &minus; 1 = 6, not 2. It fits only one equation.">x = 7 and y = 1, because 7 + 1 = 8</li>
+      </ul>
+      <ol class="ladder"><li>Test each pair in both equations.</li><li>The sum x + y must be 8 and the difference x &minus; y must be 2.</li></ol>
+      <div class="solution"><p>5 + 3 = 8 and 5 &minus; 3 = 2, so x = 5, y = 3 works in both. The others each fail one equation.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many pairs of positive whole numbers make x + y = 5 true? (1, 4) and (4, 1) count as different pairs.</p>
+      <ol class="ladder"><li>Start with x = 1. What must y be?</li><li>Then x = 2, x = 3 and so on. Stop when y would no longer be positive.</li></ol>
+      <ul class="wrong"><li data-if="6">You counted (0, 5) and (5, 0). Zero is not a positive number.</li><li data-if="2">You stopped halfway. (1, 4) and (4, 1) are different pairs, and so are (2, 3) and (3, 2).</li></ul>
+      <div class="solution"><p>The pairs are (1, 4), (2, 3), (3, 2) and (4, 1). That is 4 pairs, so one equation alone is not enough to pin down x and y.</p></div>
+    </div>
+    <div class="q" data-answers="8,4" data-mode="exact">
+      <p class="qtext">x + y = 12 and x &minus; y = 4. Find x and y by trying pairs that add to 12. Type x first, then y, like 9,3.</p>
+      <ol class="ladder"><li>List pairs that add to 12: 11 and 1, 10 and 2, and so on.</li><li>x &minus; y = 4 means x is 4 more than y.</li><li>Which pair is 4 apart, with the bigger one as x?</li></ol>
+      <ul class="wrong"><li data-if="4,8">You swapped them. x &minus; y = 4 is positive, so x is the bigger one.</li><li data-if="6,6">Those add to 12 but they are not 4 apart.</li></ul>
+      <div class="solution"><p>8 + 4 = 12 and 8 &minus; 4 = 4. Answer: 8,4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is one equation, such as x + y = 5, not enough to find x and y?</p>
+      <ul class="options">
+        <li data-why="Try x = 1, y = 4 and x = 2, y = 3. Both work, so there is more than one answer.">Only one pair fits it, and you cannot tell which.</li>
+        <li data-correct>Many pairs fit it.</li>
+        <li data-why="It has plenty of answers, such as 1 and 4. So the problem is not that nothing fits.">No pair fits it, so you need another equation.</li>
+      </ul>
+      <ol class="ladder"><li>Find two different pairs of numbers that add to 5.</li></ol>
+      <div class="solution"><p>1 + 4 = 5 and 2 + 3 = 5, so many pairs fit. A second equation is the extra clue that picks out one pair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Elimination: add or subtract</h2>
+    <p>{term:elimination} means making one letter disappear so you are left with a single equation to solve. Look at the {term:coefficient|coefficients}, the numbers in front of the letters. If a letter has the same number in front of it in both equations, subtract. If the numbers are the same size but opposite signs, add.</p>
+    <p>Label the equations (1) and (2). Take care with signs when you subtract.</p>
+    <div class="key">
+      <p><b>Key idea:</b> same signs, subtract. Different signs, add. This is about the letter you want to remove: +2y and +2y have the same sign, so subtract. +3y and &minus;3y have different signs, so add.</p>
+    </div>
+    <p><b>Try it:</b> to remove y from 2x + 4y = 10 and x + 4y = 6, do you add or subtract?</p>
+    <div class="worked">
+      <h3>Worked example: subtract</h3>
+      <p>Solve (1) 3x + 2y = 16 and (2) x + 2y = 8.</p>
+      <ol class="steps">
+        <li>Both have +2y, so subtract: (1) &minus; (2).</li>
+        <li>3x &minus; x = 2x, 2y &minus; 2y = 0 and 16 &minus; 8 = 8. So 2x = 8 and x = 4.</li>
+        <li>Put x = 4 into (2): 4 + 2y = 8, so 2y = 4 and y = 2.</li>
+        <li>Check in (1): 3 &times; 4 + 2 &times; 2 = 16. Check in (2): 4 + 2 &times; 2 = 8. Both work.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: add</h3>
+      <p>Solve (1) 2x + 3y = 12 and (2) 4x &minus; 3y = 6.</p>
+      <ol class="steps">
+        <li>+3y and &minus;3y have different signs, so add: (1) + (2).</li>
+        <li>2x + 4x = 6x, 3y &minus; 3y = 0 and 12 + 6 = 18. So 6x = 18 and x = 3.</li>
+        <li>Put x = 3 into (1): 6 + 3y = 12, so 3y = 6 and y = 2.</li>
+        <li>Check in (2): 4 &times; 3 &minus; 3 &times; 2 = 6. Check in (1): 2 &times; 3 + 3 &times; 2 = 12. Both work.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve (1) 5x + 2y = 21 and (2) 3x &minus; 2y = 3.</p>
+      <ol class="steps">
+        <li>+2y and &minus;2y have different signs, so add: 5x + 3x = 8x and 21 + 3 = <span class="blank" data-answers="24">___</span>.</li>
+        <li>So 8x = <span class="blank" data-answers="24">___</span> and x = <span class="blank" data-answers="3">___</span>.</li>
+        <li>Put x into (1): 5 &times; x + 2y = 21 gives y = <span class="blank" data-answers="3">___</span>.</li>
+        <li>Check in (2).</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>8x = 24, so x = 3. Then 15 + 2y = 21, so y = 3. Check (2): 9 &minus; 6 = 3.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: add or subtract</h2>
+    <p class="intro">Type x first, then y, like 2,5.</p>
+    <div class="q" data-answers="4,3" data-mode="exact">
+      <p class="qtext">Solve x + y = 7 and x &minus; y = 1.</p>
+      <ol class="ladder"><li>The y terms are +y and &minus;y. Different signs, so add or subtract?</li><li>Add the equations: x + x = 2x and 7 + 1 = 8.</li><li>2x = 8. Now find x, then find y.</li></ol>
+      <ul class="wrong"><li data-if="3,4">You swapped x and y. Type x first.</li><li data-if="8,-1">You stopped at 2x = 8. x is half of 8.</li></ul>
+      <div class="solution"><p>Add: 2x = 8, so x = 4. Then 4 + y = 7, so y = 3. Check: 4 &minus; 3 = 1. Answer: 4,3.</p></div>
+    </div>
+    <div class="q" data-answers="5,2" data-mode="exact">
+      <p class="qtext">Solve (1) 2x + y = 12 and (2) x + y = 7.</p>
+      <ol class="ladder"><li>Both equations have +y. Add or subtract?</li><li>Subtract (2) from (1).</li><li>2x &minus; x = x and 12 &minus; 7 = 5.</li></ol>
+      <ul class="wrong"><li data-if="2,5">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>(1) &minus; (2): x = 5. Then 5 + y = 7, so y = 2. Check (1): 10 + 2 = 12. Answer: 5,2.</p></div>
+    </div>
+    <div class="q" data-answers="6,1" data-mode="exact">
+      <p class="qtext">Solve (1) 2x + 3y = 15 and (2) 2x &minus; 3y = 9.</p>
+      <ol class="ladder"><li>The y terms are +3y and &minus;3y.</li><li>Add the equations to remove y.</li><li>2x + 2x = 4x and 15 + 9 = 24.</li></ol>
+      <ul class="wrong"><li data-if="1,6">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>Add: 4x = 24, so x = 6. Then 12 + 3y = 15, so 3y = 3 and y = 1. Check (2): 12 &minus; 3 = 9. Answer: 6,1.</p></div>
+    </div>
+    <div class="q" data-answers="1,3" data-mode="exact">
+      <p class="qtext">Solve (1) x + 5y = 16 and (2) 3x + 5y = 18.</p>
+      <ol class="ladder"><li>Both equations have +5y.</li><li>Subtract (1) from (2), so the answer stays positive.</li><li>3x &minus; x = 2x and 18 &minus; 16 = 2.</li></ol>
+      <ul class="wrong"><li data-if="3,1">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>(2) &minus; (1): 2x = 2, so x = 1. Then 1 + 5y = 16, so y = 3. Check (2): 3 + 15 = 18. Answer: 1,3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To remove y from 4x + y = 9 and 2x + y = 5, what should you do?</p>
+      <ul class="options">
+        <li data-why="Adding gives 6x + 2y = 14, and y is still there. The y terms have the same sign, so subtract.">Add the equations, which makes 2y</li>
+        <li data-correct>Subtract them</li>
+        <li data-why="Dividing does not combine the equations. Subtract to remove y.">Divide one equation by the other</li>
+      </ul>
+      <ol class="ladder"><li>Look at the signs in front of the y terms.</li></ol>
+      <div class="solution"><p>Both y terms are +y, so subtract: 4x &minus; 2x = 2x, y &minus; y = 0 and 9 &minus; 5 = 4. That leaves 2x = 4.</p></div>
+    </div>
+    <div class="q" data-answers="-2,11" data-mode="exact">
+      <p class="qtext">Solve (1) 3x + y = 5 and (2) x + y = 9. One of the answers is negative: type it like -2,5.</p>
+      <ol class="ladder"><li>Both equations have +y, so subtract.</li><li>Do (1) &minus; (2): 3x &minus; x = 2x and 5 &minus; 9 = &minus;4.</li><li>2x = &minus;4. Now find x, then put it into (2).</li></ol>
+      <ul class="wrong"><li data-if="2,7">You lost the minus sign: 5 &minus; 9 is &minus;4, not 4.</li></ul>
+      <div class="solution"><p>(1) &minus; (2): 2x = &minus;4, so x = &minus;2. Then &minus;2 + y = 9, so y = 11. Check (1): &minus;6 + 11 = 5. Answer: -2,11.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Elimination: multiply first</h2>
+    <p>Sometimes no letter matches. Then multiply one equation, or both, so that one letter has the same number in front of it in each equation. You must multiply <b>every</b> term, including the number on the right.</p>
+    <div class="key">
+      <p><b>Key idea:</b> multiplying a whole equation by a number keeps it true, just as doubling both pans of a balance keeps it level. Do it only to make the coefficients match, then add or subtract as before.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiply one equation</h3>
+      <p>Solve (1) 2x + y = 7 and (2) 3x + 2y = 12.</p>
+      <ol class="steps">
+        <li>Multiply (1) by 2 so both have 2y: (3) 4x + 2y = 14.</li>
+        <li>Both +2y, so subtract: (3) &minus; (2) gives x = 2.</li>
+        <li>Put x = 2 into (1): 4 + y = 7, so y = 3.</li>
+        <li>Check in (2): 3 &times; 2 + 2 &times; 3 = 12.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiply both</h3>
+      <p>Solve (1) 3x + 2y = 13 and (2) 2x + 5y = 16.</p>
+      <ol class="steps">
+        <li>To match the x terms, use 6x. Multiply (1) by 2: (3) 6x + 4y = 26. Multiply (2) by 3: (4) 6x + 15y = 48.</li>
+        <li>Both +6x, so subtract: (4) &minus; (3) gives 11y = 22, so y = 2.</li>
+        <li>Put y = 2 into (1): 3x + 4 = 13, so x = 3.</li>
+        <li>Check in (2): 2 &times; 3 + 5 &times; 2 = 16.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve (1) 3x + y = 13 and (2) 5x + 2y = 22.</p>
+      <ol class="steps">
+        <li>Multiply (1) by 2: 6x + 2y = <span class="blank" data-answers="26">___</span>.</li>
+        <li>Both +2y, so subtract (2) from it: x = <span class="blank" data-answers="4">___</span>.</li>
+        <li>Put x into (1) to find y = <span class="blank" data-answers="1">___</span>.</li>
+        <li>Check in (2).</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>6x + 2y = 26. Subtract (2): x = 4. Then 12 + y = 13, so y = 1. Check (2): 20 + 2 = 22.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: multiply first</h2>
+    <p class="intro">Type x first, then y, like 2,5.</p>
+    <div class="q" data-answers="1,4" data-mode="exact">
+      <p class="qtext">Solve (1) x + 2y = 9 and (2) 3x + y = 7.</p>
+      <ol class="ladder"><li>Which letter is easiest to match? Look at y: 2y and y.</li><li>Multiply (2) by 2 to get 6x + 2y = 14.</li><li>Subtract (1) from that.</li></ol>
+      <ul class="wrong"><li data-if="4,1">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>(2) &times; 2: 6x + 2y = 14. Subtract (1): 5x = 5, so x = 1. Then 1 + 2y = 9, so y = 4. Check (2): 3 + 4 = 7. Answer: 1,4.</p></div>
+    </div>
+    <div class="q" data-answers="3,1" data-mode="exact">
+      <p class="qtext">Solve (1) 2x + y = 7 and (2) 3x + 2y = 11.</p>
+      <ol class="ladder"><li>Make the y terms match.</li><li>Multiply (1) by 2.</li><li>You get 4x + 2y = 14. Subtract (2).</li></ol>
+      <ul class="wrong"><li data-if="1,3">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>(1) &times; 2: 4x + 2y = 14. Subtract (2): x = 3. Then 6 + y = 7, so y = 1. Check (2): 9 + 2 = 11. Answer: 3,1.</p></div>
+    </div>
+    <div class="q" data-answers="2,3" data-mode="exact">
+      <p class="qtext">Solve (1) 2x + 3y = 13 and (2) 3x + 2y = 12.</p>
+      <ol class="ladder"><li>Neither letter matches. You will need to multiply both equations.</li><li>Match the x terms: multiply (1) by 3 and (2) by 2 to get 6x in both.</li><li>(1) &times; 3 is 6x + 9y = 39. Now do (2) &times; 2 and subtract.</li></ol>
+      <ul class="wrong"><li data-if="3,2">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>(1) &times; 3: 6x + 9y = 39. (2) &times; 2: 6x + 4y = 24. Subtract: 5y = 15, so y = 3. Then 2x + 9 = 13, so x = 2. Check (2): 6 + 6 = 12. Answer: 2,3.</p></div>
+    </div>
+    <div class="q" data-answers="2,-1" data-mode="exact">
+      <p class="qtext">Solve (1) 3x + 2y = 4 and (2) x &minus; y = 3. Type your answer like 5,-2.</p>
+      <ol class="ladder"><li>Match the y terms: 2y and &minus;y.</li><li>Multiply (2) by 2 to get 2x &minus; 2y = 6.</li><li>Now +2y and &minus;2y have different signs, so add (1) to it.</li></ol>
+      <ul class="wrong"><li data-if="2,1">Check it in (1): 6 + 2 = 8, not 4. From x &minus; y = 3 with x = 2, y must be &minus;1.</li></ul>
+      <div class="solution"><p>(2) &times; 2: 2x &minus; 2y = 6. Add (1): 5x = 10, so x = 2. Then 2 &minus; y = 3, so y = &minus;1. Check (1): 6 &minus; 2 = 4. Answer: 2,-1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You have (1) 4x + 3y = 22 and (2) 2x + y = 10. What should you do first to remove x?</p>
+      <ul class="options">
+        <li data-why="That gives 8x + 6y = 44, and 8x still does not match the 2x in (2).">Multiply (1) by 2, to double everything</li>
+        <li data-why="That gives 8x + 4y = 40, which has 8x, not 4x. The x terms would still not match.">Multiply (2) by 4, to match the 4x</li>
+        <li data-correct>Multiply (2) by 2</li>
+        <li data-why="Adding as they are gives 6x + 4y, and x is still there. You must make the x terms match first.">Add them as they are</li>
+      </ul>
+      <ol class="ladder"><li>What would you multiply 2x by to make 4x?</li></ol>
+      <div class="solution"><p>(2) &times; 2 gives 4x + 2y = 20. Now both equations have 4x, so you can subtract. That leaves y = 2, and then x = 4.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Here are two equations: (1) 4x + 3y = 17 and (2) 4x + y = 11. Find the value of y only.</p>
+      <ol class="ladder"><li>Both equations have 4x. Subtract.</li><li>(1) &minus; (2): 3y &minus; y = 2y and 17 &minus; 11 = 6.</li></ol>
+      <ul class="wrong"><li data-if="6">That is 2y = 6. y is half of that.</li><li data-if="2">That is x. The question asks for y.</li></ul>
+      <div class="solution"><p>(1) &minus; (2): 2y = 6, so y = 3. Then 4x + 3 = 11, so x = 2. Check (1): 8 + 9 = 17.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Substitution</h2>
+    <p>When one equation already says y = (something) or x = (something), you can replace that letter in the other equation. To {term:substitute} is to swap one thing for another that is equal to it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if y = 2x + 1, then wherever you see y you may write 2x + 1. Keep brackets round it if it is being subtracted or multiplied.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve (1) y = 2x + 1 and (2) 3x + y = 16.</p>
+      <ol class="steps">
+        <li>Replace y in (2) with 2x + 1: 3x + 2x + 1 = 16.</li>
+        <li>Collect: 5x + 1 = 16, so 5x = 15 and x = 3.</li>
+        <li>Put x = 3 into (1): y = 2 &times; 3 + 1 = 7.</li>
+        <li>Check in (2): 3 &times; 3 + 7 = 16. Check in (1): 7 = 6 + 1.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve (1) y = x + 3 and (2) 2x + y = 15.</p>
+      <ol class="steps">
+        <li>Replace y in (2): 2x + (x + 3) = 15.</li>
+        <li>So 3x + 3 = 15 and 3x = <span class="blank" data-answers="12">___</span>, giving x = <span class="blank" data-answers="4">___</span>.</li>
+        <li>Put x into (1) to find y = <span class="blank" data-answers="7">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>3x = 12, so x = 4. Then y = 4 + 3 = 7. Check (2): 8 + 7 = 15.</p></details>
+    </div>
+    <p class="muted">Both methods give the same solution. Choose elimination when both equations look like ax + by = c. Choose substitution when one letter is already on its own.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: substitution</h2>
+    <p class="intro">Type x first, then y, like 2,5.</p>
+    <div class="q" data-answers="6,10" data-mode="exact">
+      <p class="qtext">Solve (1) y = x + 4 and (2) 2x + y = 22.</p>
+      <ol class="ladder"><li>Replace y in (2) with x + 4.</li><li>That gives 2x + x + 4 = 22.</li><li>Collect the x terms: 3x + 4 = 22.</li></ol>
+      <ul class="wrong"><li data-if="10,6">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>3x + 4 = 22, so 3x = 18 and x = 6. Then y = 6 + 4 = 10. Check (2): 12 + 10 = 22. Answer: 6,10.</p></div>
+    </div>
+    <div class="q" data-answers="15,5" data-mode="exact">
+      <p class="qtext">Solve (1) x = 3y and (2) x + y = 20.</p>
+      <ol class="ladder"><li>x is already on its own. Replace x in (2) with 3y.</li><li>That gives 3y + y = 20.</li></ol>
+      <ul class="wrong"><li data-if="5,15">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>4y = 20, so y = 5. Then x = 3 &times; 5 = 15. Check (2): 15 + 5 = 20. Answer: 15,5.</p></div>
+    </div>
+    <div class="q" data-answers="4,5" data-mode="exact">
+      <p class="qtext">Solve (1) y = 2x &minus; 3 and (2) 5x + y = 25.</p>
+      <ol class="ladder"><li>Replace y in (2) with 2x &minus; 3.</li><li>5x + 2x &minus; 3 = 25.</li><li>7x &minus; 3 = 25. Add 3 to both sides.</li></ol>
+      <ul class="wrong"><li data-if="5,4">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>7x = 28, so x = 4. Then y = 2 &times; 4 &minus; 3 = 5. Check (2): 20 + 5 = 25. Answer: 4,5.</p></div>
+    </div>
+    <div class="q" data-answers="4,6" data-mode="exact">
+      <p class="qtext">Solve (1) x + y = 10 and (2) 3x &minus; y = 6. Rearrange (1) to get y on its own first.</p>
+      <ol class="ladder"><li>From (1), y = 10 &minus; x.</li><li>Replace y in (2): 3x &minus; (10 &minus; x) = 6. Keep the brackets.</li><li>Taking away (10 &minus; x) means taking away 10 and adding x.</li></ol>
+      <ul class="wrong"><li data-if="8,2">You forgot the brackets. &minus;(10 &minus; x) is &minus;10 + x, not &minus;10 &minus; x.</li><li data-if="6,4">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>3x &minus; 10 + x = 6, so 4x = 16 and x = 4. Then y = 10 &minus; 4 = 6. Check (2): 12 &minus; 6 = 6. Answer: 4,6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You have y = 3x &minus; 2 and 2x + y = 13. Which method is quickest to start?</p>
+      <ul class="options">
+        <li data-correct>Substitution: y is already on its own.</li>
+        <li data-why="Elimination does work here, but y is already on its own, so substitution is shorter. Neither method is compulsory.">Elimination, because you must always use elimination when there are two letters.</li>
+        <li data-why="Two different equations with two letters can usually be solved together. Pick substitution here.">Neither: you cannot solve two equations with two letters.</li>
+      </ul>
+      <ol class="ladder"><li>Which letter is already written on its own?</li></ol>
+      <div class="solution"><p>y = 3x &minus; 2 is on its own, so replace y in the second equation: 2x + 3x &minus; 2 = 13.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Use y = 3x &minus; 2 and 2x + y = 13 to find x.</p>
+      <ol class="ladder"><li>Replace y in the second equation with 3x &minus; 2.</li><li>That gives 2x + 3x &minus; 2 = 13, so 5x &minus; 2 = 13.</li></ol>
+      <ul class="wrong"><li data-if="2.2">You took 2 away instead of adding it. 5x &minus; 2 = 13 means 5x = 15.</li><li data-if="7">That is y. The question asks for x.</li></ul>
+      <div class="solution"><p>5x = 15, so x = 3. Then y = 3 &times; 3 &minus; 2 = 7. Check: 6 + 7 = 13.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. From words to equations</h2>
+    <p>Many exam questions give you a story with two facts. Turn each fact into an equation.</p>
+    <ol class="steps">
+      <li>Say what each letter stands for, with its unit: let a be the price of an adult ticket in pounds.</li>
+      <li>Write one equation for each fact.</li>
+      <li>Solve them with elimination or substitution.</li>
+      <li>Answer in words, with the unit, and check against the story.</li>
+    </ol>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>2 adult tickets and 3 child tickets cost &pound;44. 1 adult ticket and 2 child tickets cost &pound;26. Find the price of each ticket.</p>
+      <ol class="steps">
+        <li>Let a = the price of an adult ticket and c = the price of a child ticket, in pounds.</li>
+        <li>(1) 2a + 3c = 44 and (2) a + 2c = 26.</li>
+        <li>Multiply (2) by 2: (3) 2a + 4c = 52. Subtract (1): c = 8.</li>
+        <li>Put c = 8 into (2): a + 16 = 26, so a = 10.</li>
+        <li>Check in (1): 2 &times; 10 + 3 &times; 8 = 44. An adult ticket costs &pound;10 and a child ticket costs &pound;8.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A plumber buys 3 elbow joints and 2 valves for &pound;19, and 1 elbow joint and 2 valves for &pound;13. Find the price of each. (The prices are made up for practice.)</p>
+      <ol class="steps">
+        <li>Let j = the price of an elbow joint and v = the price of a valve, in pounds.</li>
+        <li>(1) 3j + 2v = 19 and (2) j + 2v = 13.</li>
+        <li>Both +2v, so subtract (2) from (1): 2j = <span class="blank" data-answers="6">___</span>, so j = <span class="blank" data-answers="3">___</span>.</li>
+        <li>Put j into (2) to find v = <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>2j = 6, so j = &pound;3. Then 3 + 2v = 13, so v = &pound;5. Check (1): 9 + 10 = 19.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: word problems</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A band sells T-shirts and posters. 2 T-shirts and 1 poster cost &pound;35. 1 T-shirt and 1 poster cost &pound;22. How much is one T-shirt, in pounds?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 116" role="img" aria-labelledby="sm4-t sm4-d" class="geo-svg"><title id="sm4-t">Bars for T-shirts and posters</title><desc id="sm4-d">Two bars. The top bar is two T-shirts and one poster and is worth 35 pounds. The bottom bar is one T-shirt and one poster and is worth 22 pounds. A T-shirt block is wider than a poster block.</desc><rect x="10" y="22" width="70" height="28" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="45" y="41" text-anchor="middle" >T</text><rect x="80" y="22" width="70" height="28" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="115" y="41" text-anchor="middle" >T</text><rect x="150" y="22" width="50" height="28" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="175" y="41" text-anchor="middle" >P</text><text class="svg-t" style="font-size:14px" x="212" y="41" text-anchor="start" >&pound;35</text><rect x="10" y="60" width="70" height="28" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="45" y="79" text-anchor="middle" >T</text><rect x="80" y="60" width="50" height="28" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="105" y="79" text-anchor="middle" >P</text><text class="svg-t" style="font-size:14px" x="142" y="79" text-anchor="start" >&pound;22</text><text class="svg-t" style="font-size:12px" x="10" y="108" text-anchor="start" >T = T-shirt, P = poster</text></svg></figure>
+      <ol class="ladder"><li>Let t be a T-shirt and p a poster. Write an equation for each line of the story.</li><li>2t + p = 35 and t + p = 22. Both have +p.</li><li>Subtract the second from the first.</li></ol>
+      <ul class="wrong"><li data-if="9">That is the price of a poster. The question asks for a T-shirt.</li><li data-if="22">That is the cost of one T-shirt and one poster together.</li></ul>
+      <div class="solution"><p>(2t + p) &minus; (t + p): t = 35 &minus; 22 = 13. A T-shirt is &pound;13. Then p = 22 &minus; 13 = 9. Check: 26 + 9 = 35.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">At a caf&eacute;, 2 cakes and 3 teas cost &pound;17. 4 cakes and 1 tea cost &pound;19. How much is one tea, in pounds?</p>
+      <ol class="ladder"><li>Let c be a cake and t a tea. Write two equations.</li><li>2c + 3t = 17 and 4c + t = 19. Multiply the second by 3 to match the 3t.</li><li>That gives 12c + 3t = 57. Subtract the first equation.</li></ol>
+      <ul class="wrong"><li data-if="4">That is the price of a cake. The question asks for a tea.</li></ul>
+      <div class="solution"><p>(2) &times; 3: 12c + 3t = 57. Subtract (1): 10c = 40, so c = 4. Then 8 + 3t = 17, so t = 3. A tea is &pound;3. Check (2): 16 + 3 = 19.</p></div>
+    </div>
+    <div class="q" data-answers="4,5" data-mode="exact">
+      <p class="qtext">In a game, 4 coins and 2 gems score 26 points. 3 coins and 5 gems score 37 points. How many points is each coin and each gem worth? Type the coin first, then the gem, like 2,9.</p>
+      <ol class="ladder"><li>Let c be a coin and g a gem. Write two equations.</li><li>4c + 2g = 26 and 3c + 5g = 37. Make the g terms match: use 10g.</li><li>Multiply the first by 5 and the second by 2, then subtract.</li></ol>
+      <ul class="wrong"><li data-if="5,4">You swapped them. The coin comes first.</li></ul>
+      <div class="solution"><p>(1) &times; 5: 20c + 10g = 130. (2) &times; 2: 6c + 10g = 74. Subtract: 14c = 56, so c = 4. Then 16 + 2g = 26, so g = 5. Answer: 4,5. Check (2): 12 + 25 = 37.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A builder pays &pound;47 for 3 bags of sand and 2 bags of cement. She pays &pound;48 for 5 bags of sand and 1 bag of cement. How much is one bag of cement, in pounds? (The prices are made up for practice.)</p>
+      <ol class="ladder"><li>Let s be a bag of sand and c a bag of cement.</li><li>3s + 2c = 47 and 5s + c = 48. Multiply the second by 2 to match the 2c.</li><li>That gives 10s + 2c = 96. Subtract the first equation.</li></ol>
+      <ul class="wrong"><li data-if="7">That is the price of a bag of sand. The question asks for cement.</li></ul>
+      <div class="solution"><p>(2) &times; 2: 10s + 2c = 96. Subtract (1): 7s = 49, so s = 7. Then 35 + c = 48, so c = 13. A bag of cement is &pound;13. Check (1): 21 + 26 = 47.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">There are 16 people on a minibus. Adults pay &pound;4 each and children pay &pound;2 each. The total paid is &pound;44. How many children are on the minibus?</p>
+      <ol class="ladder"><li>Let a be the number of adults and c the number of children.</li><li>a + c = 16 and 4a + 2c = 44. Multiply the first by 2.</li><li>2a + 2c = 32. Subtract that from the second equation.</li></ol>
+      <ul class="wrong"><li data-if="6">That is the number of adults. The question asks for children.</li></ul>
+      <div class="solution"><p>(2) &minus; (1) &times; 2: 2a = 12, so a = 6. Then c = 16 &minus; 6 = 10 children. Check: 4 &times; 6 + 2 &times; 10 = 44.</p></div>
+    </div>
+    <div class="q" data-answers="22" data-mode="value">
+      <p class="qtext">The sum of two numbers is 30. The larger number is 6 more than twice the smaller number. What is the larger number?</p>
+      <ol class="ladder"><li>Let x be the larger number and y the smaller. Write two equations.</li><li>x + y = 30 and x = 2y + 6. x is already on its own: substitute.</li><li>Replace x in the first equation: 2y + 6 + y = 30.</li></ol>
+      <ul class="wrong"><li data-if="8">That is the smaller number. The question asks for the larger.</li></ul>
+      <div class="solution"><p>3y + 6 = 30, so 3y = 24 and y = 8. The larger number is x = 2 &times; 8 + 6 = 22. Check: 22 + 8 = 30.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">2 pens and 1 notebook cost &pound;7. 1 pen and 3 notebooks cost &pound;11. Let p be the price of a pen and n the price of a notebook, in pounds. Which pair of equations matches the story?</p>
+      <ul class="options">
+        <li data-why="The totals are swapped. The first fact has a total of 7, not 11.">2p + n = 11 and p + 3n = 7, with the two totals swapped round</li>
+        <li data-correct>2p + n = 7 and p + 3n = 11</li>
+        <li data-why="The 1 and 3 should multiply the price n, not be added to it. Write 3n for 3 notebooks.">2p + 1 = 7 and p + 3 = 11, adding one and three</li>
+      </ul>
+      <ol class="ladder"><li>Write the first fact as an equation: 2 pens plus 1 notebook equals the total.</li></ol>
+      <div class="solution"><p>2 pens cost 2p and 1 notebook costs n, so 2p + n = 7. 1 pen costs p and 3 notebooks cost 3n, so p + 3n = 11.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. The graph picture</h2>
+    <p>Each equation on its own has lots of pairs of values that fit it. Plot them all and you get a straight line. For two equations you get two lines. The pair that fits <b>both</b> is the point on both lines: where they cross.</p>
+    <figure class="figure"><svg viewBox="0 0 320 196" role="img" aria-labelledby="sm2-t sm2-d" class="geo-svg"><title id="sm2-t">Two lines crossing</title><desc id="sm2-d">A grid. A solid line for x + y = 6 slopes down from top left to bottom right. A dashed line for x minus y = 2 slopes up from the bottom to the top right. They cross at one point, marked with a circle.</desc><line x1="36" y1="168" x2="36" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="64" y1="168" x2="64" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="92" y1="168" x2="92" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="120" y1="168" x2="120" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="148" y1="168" x2="148" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="176" y1="168" x2="176" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="204" y1="168" x2="204" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="232" y1="168" x2="232" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="168" x2="232" y2="168" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="140" x2="232" y2="140" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="112" x2="232" y2="112" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="84" x2="232" y2="84" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="56" x2="232" y2="56" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="28" x2="232" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="168" x2="238" y2="168" stroke="#0f2440" stroke-width="2"/><line x1="36" y1="168" x2="36" y2="22" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="36" y="184" text-anchor="middle" >0</text><text class="svg-t" style="font-size:12px" x="64" y="184" text-anchor="middle" >1</text><text class="svg-t" style="font-size:12px" x="92" y="184" text-anchor="middle" >2</text><text class="svg-t" style="font-size:12px" x="120" y="184" text-anchor="middle" >3</text><text class="svg-t" style="font-size:12px" x="148" y="184" text-anchor="middle" >4</text><text class="svg-t" style="font-size:12px" x="176" y="184" text-anchor="middle" >5</text><text class="svg-t" style="font-size:12px" x="204" y="184" text-anchor="middle" >6</text><text class="svg-t" style="font-size:12px" x="232" y="184" text-anchor="middle" >7</text><text class="svg-t" style="font-size:12px" x="26" y="144" text-anchor="end" >1</text><text class="svg-t" style="font-size:12px" x="26" y="116" text-anchor="end" >2</text><text class="svg-t" style="font-size:12px" x="26" y="88" text-anchor="end" >3</text><text class="svg-t" style="font-size:12px" x="26" y="60" text-anchor="end" >4</text><text class="svg-t" style="font-size:12px" x="26" y="32" text-anchor="end" >5</text><text class="svg-t" style="font-size:13px" x="244" y="184" text-anchor="start" >x</text><text class="svg-t" style="font-size:13px" x="30" y="18" text-anchor="end" >y</text><line x1="64" y1="28" x2="204" y2="168" stroke="#0f2440" stroke-width="3"/><text class="svg-t" style="font-size:13px" x="72" y="20" text-anchor="start" >x + y = 6</text><line x1="92" y1="168" x2="232" y2="28" stroke="#a31d5c" stroke-width="3" stroke-dasharray="8 5"/><text class="svg-t" style="font-size:13px" x="238" y="34" text-anchor="start" >x &minus; y = 2</text><circle cx="148" cy="112" r="5" fill="#fff" stroke="#0f2440" stroke-width="2.5"/></svg><figcaption>Each line is all the pairs that make one equation true. The circle is the one pair that is on both lines.</figcaption></figure>
+    <p>That is why simultaneous equations of this kind usually have exactly one solution: two straight lines usually cross at exactly one point. Here the lines cross at x = 4, y = 2, which you can check: 4 + 2 = 6 and 4 &minus; 2 = 2.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the lines are two clues drawn as pictures, and the crossing point is the answer to both. Algebra finds that point exactly, without drawing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the graph picture</h2>
+    <div class="q" data-answers="3,2" data-mode="exact">
+      <p class="qtext">The diagram shows the lines x + y = 5 and x &minus; y = 1. Read off where they cross. Type x first, then y, like 1,4.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 196" role="img" aria-labelledby="sm3-t sm3-d" class="geo-svg"><title id="sm3-t">Two lines on a grid</title><desc id="sm3-d">A grid with numbered axes. A solid line for x + y = 5 slopes down from the top left. A dashed line for x minus y = 1 slopes up to the top right. The two lines cross.</desc><line x1="36" y1="168" x2="36" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="64" y1="168" x2="64" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="92" y1="168" x2="92" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="120" y1="168" x2="120" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="148" y1="168" x2="148" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="176" y1="168" x2="176" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="204" y1="168" x2="204" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="232" y1="168" x2="232" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="168" x2="232" y2="168" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="140" x2="232" y2="140" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="112" x2="232" y2="112" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="84" x2="232" y2="84" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="56" x2="232" y2="56" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="28" x2="232" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="168" x2="238" y2="168" stroke="#0f2440" stroke-width="2"/><line x1="36" y1="168" x2="36" y2="22" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="36" y="184" text-anchor="middle" >0</text><text class="svg-t" style="font-size:12px" x="64" y="184" text-anchor="middle" >1</text><text class="svg-t" style="font-size:12px" x="92" y="184" text-anchor="middle" >2</text><text class="svg-t" style="font-size:12px" x="120" y="184" text-anchor="middle" >3</text><text class="svg-t" style="font-size:12px" x="148" y="184" text-anchor="middle" >4</text><text class="svg-t" style="font-size:12px" x="176" y="184" text-anchor="middle" >5</text><text class="svg-t" style="font-size:12px" x="204" y="184" text-anchor="middle" >6</text><text class="svg-t" style="font-size:12px" x="232" y="184" text-anchor="middle" >7</text><text class="svg-t" style="font-size:12px" x="26" y="144" text-anchor="end" >1</text><text class="svg-t" style="font-size:12px" x="26" y="116" text-anchor="end" >2</text><text class="svg-t" style="font-size:12px" x="26" y="88" text-anchor="end" >3</text><text class="svg-t" style="font-size:12px" x="26" y="60" text-anchor="end" >4</text><text class="svg-t" style="font-size:12px" x="26" y="32" text-anchor="end" >5</text><text class="svg-t" style="font-size:13px" x="244" y="184" text-anchor="start" >x</text><text class="svg-t" style="font-size:13px" x="30" y="18" text-anchor="end" >y</text><line x1="36" y1="28" x2="176" y2="168" stroke="#0f2440" stroke-width="3"/><text class="svg-t" style="font-size:13px" x="44" y="20" text-anchor="start" >x + y = 5</text><line x1="64" y1="168" x2="204" y2="28" stroke="#a31d5c" stroke-width="3" stroke-dasharray="8 5"/><text class="svg-t" style="font-size:13px" x="210" y="34" text-anchor="start" >x &minus; y = 1</text></svg></figure>
+      <ol class="ladder"><li>Find the one point where the solid line and the dashed line meet.</li><li>Read along the bottom for x, then up the side for y.</li><li>Check your pair in both equations.</li></ol>
+      <ul class="wrong"><li data-if="2,3">You swapped them. Read along (x) first, then up (y).</li></ul>
+      <div class="solution"><p>The lines meet at x = 3, y = 2. Check: 3 + 2 = 5 and 3 &minus; 2 = 1. Answer: 3,2.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The point (1, 4) is on the line x + y = 5. Work out the value of x &minus; y at (1, 4). That tells you whether (1, 4) is also on the line x &minus; y = 1.</p>
+      <ol class="ladder"><li>x = 1 and y = 4.</li><li>Work out 1 &minus; 4.</li></ol>
+      <ul class="wrong"><li data-if="3">That is 4 &minus; 1. Here it is x &minus; y, which is 1 &minus; 4.</li><li data-if="5">That is 1 + 4. The question says subtract.</li></ul>
+      <div class="solution"><p>1 &minus; 4 = &minus;3, which is not 1. So (1, 4) is on the first line but not the second, so it is not where they cross.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two straight lines cross at one point. What does that point tell you about their two equations?</p>
+      <ul class="options">
+        <li data-why="The crossing point does not have to have x equal to y. It could be (3, 2).">It is the point where x and y are equal.</li>
+        <li data-why="The point where a line meets the x-axis has y = 0. That is something else.">It is where each line meets the x-axis.</li>
+        <li data-correct>The values that make both true.</li>
+      </ul>
+      <ol class="ladder"><li>Every point on a line fits that line's equation. What is special about a point on both lines?</li></ol>
+      <div class="solution"><p>A point on a line fits that line's equation. A point on both lines fits both equations, so its x and y are the solution.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Harder pairs <span class="chip chip-higher">Higher</span></h2>
+    <p>Higher questions use the same methods with trickier set-up. The equations may not be written as ax + by = c, so rearrange them first. Both equations may need multiplying, with negatives. Answers may be fractions or decimals.</p>
+    <div class="key">
+      <p><b>Key idea:</b> tidy first. Get every equation into the form ax + by = c, with the letters on the left and the number on the right. Then choose your method.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve (1) 2x = 3y + 1 and (2) 3x + 2y = 21.</p>
+      <ol class="steps">
+        <li>Rearrange (1): take 3y from both sides to get 2x &minus; 3y = 1.</li>
+        <li>Multiply (1) by 2: 4x &minus; 6y = 2. Multiply (2) by 3: 9x + 6y = 63.</li>
+        <li>&minus;6y and +6y have different signs, so add: 13x = 65, so x = 5.</li>
+        <li>Put x = 5 into 2x &minus; 3y = 1: 10 &minus; 3y = 1, so y = 3.</li>
+        <li>Check in (2): 15 + 6 = 21.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: harder pairs <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type x first, then y, like 2,5. If an answer is a fraction, type it as a decimal or a fraction like 1/2.</p>
+    <div class="q" data-answers="4,2" data-mode="exact">
+      <p class="qtext">Solve (1) 3x = 2y + 8 and (2) x + y = 6.</p>
+      <ol class="ladder"><li>Tidy (1) first: take 2y from both sides.</li><li>You get 3x &minus; 2y = 8. Now match the y terms: multiply (2) by 2.</li><li>2x + 2y = 12. Add it to 3x &minus; 2y = 8.</li></ol>
+      <ul class="wrong"><li data-if="2,4">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>Add: 5x = 20, so x = 4. Then 4 + y = 6, so y = 2. Check (1): 12 = 4 + 8. Answer: 4,2.</p></div>
+    </div>
+    <div class="q" data-answers="2,-3" data-mode="exact">
+      <p class="qtext">Solve (1) 2x &minus; 3y = 13 and (2) 5x + 2y = 4. Type your answer like 5,-1.</p>
+      <ol class="ladder"><li>Neither letter matches. Choose y: 3y and 2y make 6y.</li><li>Multiply (1) by 2 and (2) by 3.</li><li>4x &minus; 6y = 26 and 15x + 6y = 12. The y terms have different signs.</li></ol>
+      <ul class="wrong"><li data-if="2,3">Check (1): 4 &minus; 9 = &minus;5, not 13. From 5 &times; 2 + 2y = 4, y is &minus;3.</li></ul>
+      <div class="solution"><p>Add: 19x = 38, so x = 2. Then 10 + 2y = 4, so y = &minus;3. Check (1): 4 + 9 = 13. Answer: 2,-3.</p></div>
+    </div>
+    <div class="q" data-answers="0.5,2;1/2,2" data-mode="exact">
+      <p class="qtext">Solve (1) 4x + y = 4 and (2) 2x + 3y = 7.</p>
+      <ol class="ladder"><li>Make the y terms match: multiply (1) by 3.</li><li>That gives 12x + 3y = 12.</li><li>Subtract (2) from it. The answer for x is not a whole number.</li></ol>
+      <ul class="wrong"><li data-if="2,0.5">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>(1) &times; 3: 12x + 3y = 12. Subtract (2): 10x = 5, so x = 0.5. Then 2 + y = 4, so y = 2. Check (2): 1 + 6 = 7. Answer: 0.5,2.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A rectangle has a perimeter of 34 cm. Its length is 3 cm more than its width. How long is the rectangle, in cm?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 140" role="img" aria-labelledby="sm6-t sm6-d" class="geo-svg"><title id="sm6-t">A rectangle with length l and width w</title><desc id="sm6-d">A rectangle. The longer top edge is labelled l and the side edge is labelled w. Not drawn to scale.</desc><rect x="40" y="28" width="170" height="70" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="125" y="20" text-anchor="middle" >l</text><text class="svg-t" style="font-size:15px" x="220" y="68" text-anchor="start" >w</text><text class="svg-t" style="font-size:12px" x="125" y="128" text-anchor="middle" >Not drawn to scale</text></svg></figure>
+      <ol class="ladder"><li>Let l be the length and w the width. Write two equations.</li><li>2l + 2w = 34 and l = w + 3. Replace l in the first equation.</li><li>2(w + 3) + 2w = 34. Multiply out the bracket.</li></ol>
+      <ul class="wrong"><li data-if="7">That is the width. The question asks for the length.</li><li data-if="17">That is l + w, half the perimeter. Find l on its own.</li></ul>
+      <div class="solution"><p>2w + 6 + 2w = 34, so 4w = 28 and w = 7. The length is l = 7 + 3 = 10 cm. Check: 2 &times; 10 + 2 &times; 7 = 34.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: run it backwards</h2>
+    <p>So far you have been given the equations and asked for the solution. Now run it the other way, starting from the solution.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-simultaneous-equations-0-t ff-simultaneous-equations-0-d" class="geo-svg"><title id="ff-simultaneous-equations-0-t">Forwards: x + y = 5, x &minus; y = 1 and x, y = unknown</title><desc id="ff-simultaneous-equations-0-d">An arrow runs left to right from the box "x + y = 5, x &minus; y = 1" to the box "x, y = ?", labelled "eliminate". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box fl-unk" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:12px" x="52" y="52" text-anchor="middle">x + y = 5</text><text class="svg-t" style="font-size:12px" x="52" y="66" text-anchor="middle">x &minus; y = 1</text><text class="svg-t" style="font-size:17px" x="268" y="62" text-anchor="middle">x, y = ?</text><line class="fl-arr" x1="104" y1="56" x2="206" y2="56"/><polygon class="fl-head" points="216,56 206,50 206,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">eliminate</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">forwards</text></svg></figure><p>Given x + y = 5 and x &minus; y = 1, find x and y.</p><p class="muted">Eliminate or substitute.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-simultaneous-equations-1-t ff-simultaneous-equations-1-d" class="geo-svg"><title id="ff-simultaneous-equations-1-t">Backwards: x = 3, y = 2 and check unknown</title><desc id="ff-simultaneous-equations-1-d">An arrow runs right to left from the box "check ?" to the box "x = 3, y = 2", labelled "substitute". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box fl-unk" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:12px" x="52" y="62" text-anchor="middle">x = 3, y = 2</text><text class="svg-t" style="font-size:17px" x="268" y="62" text-anchor="middle">check ?</text><line class="fl-arr" x1="216" y1="56" x2="114" y2="56"/><polygon class="fl-head" points="104,56 114,50 114,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">substitute</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">backwards</text></svg></figure><p>Given x = 3 and y = 2, check them in both equations, or build equations they solve.</p><p class="muted">Substitute into each equation.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> a solution must work in <i>both</i> equations. Checking in only one equation is not a full check. If the pair fails either equation, something went wrong.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: check a pair</h3>
+      <p>Is x = 3, y = 2 a solution of 2x + y = 8 and x + 3y = 10?</p>
+      <ol class="steps">
+        <li>In 2x + y = 8: 2 &times; 3 + 2 = 8. It works.</li>
+        <li>In x + 3y = 10: 3 + 3 &times; 2 = 9, and 9 is not 10. It fails.</li>
+        <li>So it is not a solution of the pair, even though it fits the first equation.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: build a pair</h3>
+      <p>Write two equations that have x = 2, y = 5 as their solution.</p>
+      <ol class="steps">
+        <li>Choose any combination of x and y. For example x + y: 2 + 5 = 7, so x + y = 7.</li>
+        <li>Choose another. For example 3x &minus; y: 6 &minus; 5 = 1, so 3x &minus; y = 1.</li>
+        <li>Check: x = 2, y = 5 works in both. There are many correct answers.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student says x = 4, y = 1 solves both 3x &minus; y = 11 and x + 2y = 7. Is the student right?</p>
+      <ul class="options">
+        <li data-why="It fits the first equation (12 &minus; 1 = 11) but you must check both. In the second, 4 + 2 = 6, not 7.">Yes: it works in the first equation, 3x &minus; y = 11, so it is a solution.</li>
+        <li data-correct>No: it fails the second equation.</li>
+        <li data-why="Check the second equation: 4 + 2 &times; 1 = 6, which is not 7. So not both work.">Yes: both equations work.</li>
+      </ul>
+      <ol class="ladder"><li>Test the pair in the first equation, then in the second.</li></ol>
+      <div class="solution"><p>3 &times; 4 &minus; 1 = 11 works, but 4 + 2 &times; 1 = 6, not 7. A solution must work in both, so the student is wrong.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The pair x = 4, y = 1 solves x + y = 5 and also ax &minus; y = 7. Find the number a.</p>
+      <ol class="ladder"><li>Put x = 4 and y = 1 into ax &minus; y = 7.</li><li>That gives 4a &minus; 1 = 7. Solve it for a.</li></ol>
+      <ul class="wrong"><li data-if="8">That is 4a = 8. a is a quarter of 8.</li><li data-if="1.5">You took 1 away instead of adding it. From 4a &minus; 1 = 7, add 1 to both sides.</li></ul>
+      <div class="solution"><p>4a &minus; 1 = 7, so 4a = 8 and a = 2. Check: 2 &times; 4 &minus; 1 = 7.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of equations has x = 2, y = 3 as its solution?</p>
+      <ul class="options">
+        <li data-why="The first works (2 + 3 = 5), but in the second 2 &minus; 3 = &minus;1, not 5.">x + y = 5 and x &minus; y = 5, a matching pair</li>
+        <li data-why="2 + 3 = 5, not 6, so the first equation already fails.">x + y = 6 and x &minus; y = &minus;1, adding up to 6</li>
+        <li data-correct>x + y = 5 and 2x &minus; y = 1</li>
+      </ul>
+      <ol class="ladder"><li>Put x = 2 and y = 3 into each equation in turn.</li></ol>
+      <div class="solution"><p>2 + 3 = 5 and 2 &times; 2 &minus; 3 = 1, so this pair works in both. The others each fail one.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">x + y = 10 and x &minus; y = 4. Add the two equations to get 2x equal to a number. What is that number?</p>
+      <ol class="ladder"><li>Add the left sides: x + y + x &minus; y.</li><li>Add the right sides: 10 + 4.</li></ol>
+      <ul class="wrong"><li data-if="6">That is 10 &minus; 4. The y terms have opposite signs, so you add the equations.</li></ul>
+      <div class="solution"><p>x + x = 2x and y &minus; y = 0, so 2x = 10 + 4 = 14. That gives x = 7, and then y = 3.</p></div>
+    </div>
+    <div class="q" data-answers="7,5" data-mode="exact">
+      <p class="qtext">Solve x + y = 12 and x &minus; y = 2, then check your answer in both equations. Type x first, then y.</p>
+      <ol class="ladder"><li>The y terms are +y and &minus;y, so add the equations.</li><li>2x = 14.</li></ol>
+      <ul class="wrong"><li data-if="5,7">You swapped x and y. Check it: 5 &minus; 7 is &minus;2, not 2.</li></ul>
+      <div class="solution"><p>Add: 2x = 14, so x = 7. Then 7 + y = 12, so y = 5. Check: 7 + 5 = 12 and 7 &minus; 5 = 2. Answer: 7,5.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Tia says x = 5, y = 1 solves 3x + 2y = 17 and 2x + y = 9. Work out 2x + y for her numbers. Is she right?</p>
+      <ol class="ladder"><li>Swap in x = 5 and y = 1.</li><li>2 &times; 5 + 1.</li></ol>
+      <ul class="wrong"><li data-if="9">That is the number the equation should give. Work out what her numbers actually give.</li></ul>
+      <div class="solution"><p>2 &times; 5 + 1 = 11, not 9, so Tia is wrong. Her pair fits the first equation (15 + 2 = 17) but not the second.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The pair x = 2, y = 3 solves x + y = 5. It also solves 2x + y = c. Find c.</p>
+      <ol class="ladder"><li>Put x = 2 and y = 3 into 2x + y.</li></ol>
+      <ul class="wrong"><li data-if="5">That is x + y. The second equation has 2x.</li></ul>
+      <div class="solution"><p>2 &times; 2 + 3 = 7, so c = 7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else's working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Leo says:</b> for 3x + 2y = 11 and x + 2y = 5, add the equations to get 4x + 4y = 16. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Adding keeps y. He should subtract.</li>
+        <li data-why="3x + x = 4x, 2y + 2y = 4y and 11 + 5 = 16 are all correct. The sum is right, but it does not remove a letter.">He added 2y and 2y wrongly.</li>
+        <li data-why="Multiplying is not needed here. The y terms already match, so subtract.">He should have multiplied the equations first.</li>
+      </ul>
+      <ol class="ladder"><li>Elimination should remove a letter. Did adding remove x or y?</li></ol>
+      <div class="solution"><p>Both y terms are +2y, so subtract: 2x = 6, so x = 3. Then 3 + 2y = 5, so y = 1. Check: 9 + 2 = 11.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Zara says:</b> for 2x + y = 9 and x &minus; y = 3, adding gives 3x = 12, so x = 4. Then she writes y = 3 + 4 = 7. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The y terms are +y and &minus;y, so adding was the right move. 3x = 12 and x = 4 are correct.">She should have subtracted the equations.</li>
+        <li data-correct>y is 4 &minus; 3 = 1, not 3 + 4.</li>
+        <li data-why="3x = 12 does give x = 4, so x is correct. The slip is in finding y.">x should be 12, not 4.</li>
+      </ul>
+      <ol class="ladder"><li>Put x = 4 into x &minus; y = 3. What must y be? Then check it in 2x + y = 9.</li></ol>
+      <div class="solution"><p>4 &minus; y = 3 gives y = 1. Check: 2 &times; 4 + 1 = 9 and 4 &minus; 1 = 3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ravi says:</b> x = 4, y = 1 solves x + y = 5, so it must solve x + y = 5 and 2x &minus; y = 6. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The first equation does work: 4 + 1 = 5. The slip is that he did not check the second.">4 + 1 is not 5.</li>
+        <li data-why="Nothing in the question makes 6 impossible. The point is that you must test the second equation.">The number 6 cannot be on the right.</li>
+        <li data-correct>He did not check equation two.</li>
+      </ul>
+      <ol class="ladder"><li>A solution must work in both. Test the second equation.</li></ol>
+      <div class="solution"><p>2 &times; 4 &minus; 1 = 7, which is not 6. So the pair fails the second equation and is not a solution of both.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <p class="intro">Mixed up on purpose, like a real paper. Work out which method fits. Type x first, then y, when there are two answers.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Solve 4x &minus; 5 = 19.</p>
+      <ol class="ladder"><li>Undo the &minus; 5 first.</li><li>Add 5 to both sides, then divide by 4.</li></ol>
+      <ul class="wrong"><li data-if="3.5">You took 5 away again. Undo a subtraction by adding.</li><li data-if="24">That is 19 + 5. There is still the &times; 4 to undo.</li></ul>
+      <div class="solution"><p>4x = 19 + 5 = 24, so x = 6. Check: 4 &times; 6 &minus; 5 = 19.</p></div>
+    </div>
+    <div class="q" data-answers="10,5" data-mode="exact">
+      <p class="qtext">Solve x + y = 15 and x &minus; y = 5.</p>
+      <ol class="ladder"><li>The y terms have opposite signs. Add.</li><li>2x = 20.</li></ol>
+      <ul class="wrong"><li data-if="5,10">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>Add: 2x = 20, so x = 10. Then y = 15 &minus; 10 = 5. Check: 10 &minus; 5 = 5. Answer: 10,5.</p></div>
+    </div>
+    <div class="q" data-answers="3,2" data-mode="exact">
+      <p class="qtext">Solve (1) 6x + y = 20 and (2) 2x + y = 8.</p>
+      <ol class="ladder"><li>Both equations have +y.</li><li>Subtract (2) from (1).</li></ol>
+      <ul class="wrong"><li data-if="2,3">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>(1) &minus; (2): 4x = 12, so x = 3. Then 6 + y = 8, so y = 2. Check (1): 18 + 2 = 20. Answer: 3,2.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A plumber buys 3 lengths of 15 mm pipe and 2 lengths of 22 mm pipe for &pound;37. She buys 2 lengths of 15 mm pipe and 1 length of 22 mm pipe for &pound;21. How much is one length of 22 mm pipe, in pounds? (The prices are made up for practice.)</p>
+      <ol class="ladder"><li>Let a be the 15 mm price and b the 22 mm price. Write two equations.</li><li>3a + 2b = 37 and 2a + b = 21. Multiply the second by 2 to match the 2b.</li><li>4a + 2b = 42. Subtract the first equation.</li></ol>
+      <ul class="wrong"><li data-if="5">That is the price of the 15 mm pipe. The question asks for 22 mm.</li></ul>
+      <div class="solution"><p>(2) &times; 2: 4a + 2b = 42. Subtract (1): a = 5. Then 10 + b = 21, so b = 11. A 22 mm length is &pound;11. Check (1): 15 + 22 = 37.</p></div>
+    </div>
+    <div class="q" data-answers="5,15" data-mode="exact">
+      <p class="qtext">Solve y = 3x and x + y = 20.</p>
+      <ol class="ladder"><li>y is already on its own. Substitute.</li><li>Replace y in the second equation with 3x.</li></ol>
+      <ul class="wrong"><li data-if="15,5">You swapped x and y. Type x first.</li></ul>
+      <div class="solution"><p>x + 3x = 20, so 4x = 20 and x = 5. Then y = 3 &times; 5 = 15. Check: 5 + 15 = 20. Answer: 5,15.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A shop hires out bikes for a day. 2 mountain bikes and 3 road bikes cost &pound;96. 1 mountain bike and 2 road bikes cost &pound;58. How much is one mountain bike for the day, in pounds? (The prices are made up for practice.)</p>
+      <ol class="ladder"><li>Let m be a mountain bike and r a road bike. Write two equations.</li><li>2m + 3r = 96 and m + 2r = 58. Multiply the second by 2.</li><li>2m + 4r = 116. Subtract the first equation.</li></ol>
+      <ul class="wrong"><li data-if="20">That is the price of a road bike. The question asks for a mountain bike.</li></ul>
+      <div class="solution"><p>(2) &times; 2: 2m + 4r = 116. Subtract (1): r = 20. Then m + 40 = 58, so m = 18. A mountain bike is &pound;18. Check (1): 36 + 60 = 96.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">Work out 5x &minus; 2y when x = 3 and y = &minus;2.</p>
+      <ol class="ladder"><li>Swap in: 5 &times; 3 &minus; 2 &times; (&minus;2).</li><li>2 &times; (&minus;2) = &minus;4, and taking away &minus;4 adds 4.</li></ol>
+      <ul class="wrong"><li data-if="11">You took 4 away. Subtracting a negative number is the same as adding it.</li></ul>
+      <div class="solution"><p>15 &minus; (&minus;4) = 15 + 4 = 19.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write.</p>
+    <p class="muted">Not sure what a question word means? <a href="command-words.html">Question words explained</a>.</p>
+    <p class="muted">Write your working on paper, then type the answer.</p>
+    <div class="q" data-answers="3,5" data-mode="exact" data-marks="4">
+      <p class="qtext">[4 marks] Solve the simultaneous equations 3x + 2y = 19 and x + 4y = 23. Type x first, then y, like 2,5.</p>
+      <ol class="ladder"><li>Label them (1) and (2). Make the y terms match: 2y and 4y.</li><li>Multiply (1) by 2: 6x + 4y = 38.</li><li>Both +4y, so subtract (2) from it.</li></ol>
+      <ul class="wrong"><li data-if="5,3">You swapped x and y. Type x first.</li></ul>
+      <div class="solution">
+        <p>Multiply (1) by 2: 6x + 4y = 38. Subtract (2): 5x = 15, so x = 3. Then 3 + 4y = 23, so y = 5. Check (1): 9 + 10 = 19. Answer: 3,5.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for eliminating y: 6x + 4y = 38, then subtracting (2) to get 5x = 15</li>
+          <li><b>A1</b> for x = 3</li>
+          <li><b>M1</b> for substituting x = 3: 3 + 4y = 23</li>
+          <li><b>A1</b> for y = 5</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A caf&eacute; sells pizzas and salads. 5 pizzas and 3 salads cost &pound;67. 2 pizzas and 5 salads cost &pound;61. Work out the cost of one salad, in pounds.</p>
+      <ol class="ladder"><li>Let p be a pizza and s a salad. Write two equations.</li><li>5p + 3s = 67 and 2p + 5s = 61. Make the p terms match: 10p.</li><li>Multiply the first by 2 and the second by 5, then subtract.</li></ol>
+      <ul class="wrong"><li data-if="8">That is the price of a pizza. The question asks for a salad.</li></ul>
+      <div class="solution">
+        <p>Write 5p + 3s = 67 and 2p + 5s = 61. Multiply (1) by 2 to get 10p + 6s = 134 and (2) by 5 to get 10p + 25s = 305. Subtract: 19s = 171, so s = 9, and a salad costs &pound;9. Check: p = 8, and 16 + 45 = 61.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for 5p + 3s = 67</li>
+          <li><b>B1</b> for 2p + 5s = 61</li>
+          <li><b>M1</b> for making the p terms match and subtracting: 19s = 171</li>
+          <li><b>A1</b> for s = 9</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Hannah says the solution of x + y = 7 and 3x &minus; y = 5 is x = 2, y = 5. Show that Hannah is wrong. Type the value of 3x &minus; y for her numbers.</p>
+      <ol class="ladder"><li>Swap in x = 2 and y = 5.</li><li>3 &times; 2 &minus; 5.</li></ol>
+      <ul class="wrong"><li data-if="7">That is x + y, the first equation. Work out 3x &minus; y.</li></ul>
+      <div class="solution">
+        <p>3 &times; 2 &minus; 5 = 1. 1 is not 5, so the pair fails the second equation, even though 2 + 5 = 7 fits the first. Hannah is wrong.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for 3 &times; 2 &minus; 5 = 1</li>
+          <li><b>C1</b> for saying 1 is not 5, so the pair fails the second equation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3,4" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Work out the correct solution of x + y = 7 and 3x &minus; y = 5. Type x first, then y.</p>
+      <ol class="ladder"><li>The y terms are +y and &minus;y.</li><li>Add the equations.</li></ol>
+      <ul class="wrong"><li data-if="4,3">You swapped x and y. Check: 3 &times; 4 &minus; 3 = 9, not 5.</li></ul>
+      <div class="solution">
+        <p>Add the equations: 4x = 12, so x = 3. Then 3 + y = 7, so y = 4. Check: 9 &minus; 4 = 5. Answer: 3,4.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for a valid method to eliminate or substitute, such as adding the equations: 4x = 12</li>
+          <li><b>A1</b> for x = 3 and y = 4 both correct</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Adding or subtracting equations is allowed.</b> If two things are equal, adding equal amounts to both sides keeps them equal. Adding two equations adds equal amounts to both sides.</li>
+      <li><b>Multiplying a whole equation is allowed.</b> It is the same balance idea: do the same to both sides, so every term, including the number on the right, must be multiplied.</li>
+      <li><b>Why check in both.</b> Each equation is a separate clue. A pair that fits only one clue is on one line but not where the lines cross.</li>
+      <li><b>One solution.</b> Two different straight lines that are not parallel cross at exactly one point, which is why a pair of equations like this usually has exactly one solution.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Adding when you should subtract, or the other way round, so the letter does not disappear.</li>
+      <li>Multiplying only one term of an equation, and forgetting the number on the right.</li>
+      <li>Losing a minus sign when subtracting, especially with a negative right-hand side.</li>
+      <li>Finding x, then forgetting to find y.</li>
+      <li>Checking the answer in one equation only.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Going further</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Look at the two lines x + y = 5 and x + y = 7. How many pairs of numbers make both equations true?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 196" role="img" aria-labelledby="sm5-t sm5-d" class="geo-svg"><title id="sm5-t">Two parallel lines</title><desc id="sm5-d">A grid. A solid line for x + y = 5 and a dashed line for x + y = 7 both slope down from top left to bottom right. They are the same distance apart all the way and never meet.</desc><line x1="36" y1="168" x2="36" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="64" y1="168" x2="64" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="92" y1="168" x2="92" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="120" y1="168" x2="120" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="148" y1="168" x2="148" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="176" y1="168" x2="176" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="204" y1="168" x2="204" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="232" y1="168" x2="232" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="168" x2="232" y2="168" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="140" x2="232" y2="140" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="112" x2="232" y2="112" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="84" x2="232" y2="84" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="56" x2="232" y2="56" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="28" x2="232" y2="28" stroke="#c9d3e0" stroke-width="1"/><line x1="36" y1="168" x2="238" y2="168" stroke="#0f2440" stroke-width="2"/><line x1="36" y1="168" x2="36" y2="22" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="36" y="184" text-anchor="middle" >0</text><text class="svg-t" style="font-size:12px" x="64" y="184" text-anchor="middle" >1</text><text class="svg-t" style="font-size:12px" x="92" y="184" text-anchor="middle" >2</text><text class="svg-t" style="font-size:12px" x="120" y="184" text-anchor="middle" >3</text><text class="svg-t" style="font-size:12px" x="148" y="184" text-anchor="middle" >4</text><text class="svg-t" style="font-size:12px" x="176" y="184" text-anchor="middle" >5</text><text class="svg-t" style="font-size:12px" x="204" y="184" text-anchor="middle" >6</text><text class="svg-t" style="font-size:12px" x="232" y="184" text-anchor="middle" >7</text><text class="svg-t" style="font-size:12px" x="26" y="144" text-anchor="end" >1</text><text class="svg-t" style="font-size:12px" x="26" y="116" text-anchor="end" >2</text><text class="svg-t" style="font-size:12px" x="26" y="88" text-anchor="end" >3</text><text class="svg-t" style="font-size:12px" x="26" y="60" text-anchor="end" >4</text><text class="svg-t" style="font-size:12px" x="26" y="32" text-anchor="end" >5</text><text class="svg-t" style="font-size:13px" x="244" y="184" text-anchor="start" >x</text><text class="svg-t" style="font-size:13px" x="30" y="18" text-anchor="end" >y</text><line x1="36" y1="28" x2="176" y2="168" stroke="#0f2440" stroke-width="3"/><text class="svg-t" style="font-size:13px" x="44" y="20" text-anchor="start" >x + y = 5</text><line x1="92" y1="28" x2="232" y2="168" stroke="#a31d5c" stroke-width="3" stroke-dasharray="8 5"/><text class="svg-t" style="font-size:13px" x="238" y="160" text-anchor="start" >x + y = 7</text></svg></figure>
+      <ul class="options">
+        <li data-why="There is no crossing point on the diagram, so there is no pair that is on both lines.">Exactly one pair</li>
+        <li data-correct>None: the lines never meet.</li>
+        <li data-why="A pair can only fit both if it is on both lines. These lines never touch, so there are not many pairs, there are none.">As many as you like, because each equation has many pairs</li>
+      </ul>
+      <ol class="ladder"><li>Can x + y be 5 and 7 at the same time?</li><li>Look at the picture: do the lines ever meet?</li></ol>
+      <div class="solution"><p>The same x + y cannot equal both 5 and 7, so no pair works. On the graph the lines are parallel and never meet, so there is no solution.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Look at x + y = 5 and 2x + 2y = 10. How many pairs of numbers make both equations true?</p>
+      <ul class="options">
+        <li data-correct>Infinitely many: they are the same line.</li>
+        <li data-why="The second equation is the first one doubled, so they say exactly the same thing. Any pair that fits one fits the other.">None, because the numbers on the right are different</li>
+        <li data-why="Many pairs fit. For example 1 and 4, and 2 and 3 both fit both equations.">Exactly one pair</li>
+      </ul>
+      <ol class="ladder"><li>Halve every term of 2x + 2y = 10. What do you get?</li></ol>
+      <div class="solution"><p>Dividing 2x + 2y = 10 by 2 gives x + y = 5. They are the same equation, so every pair that fits one fits the other. The lines lie on top of each other.</p></div>
+    </div>
+    <div class="q" data-answers="(s+d)/2;s/2+d/2" data-mode="exact">
+      <p class="qtext">Two numbers x and y have sum S and difference D, so x + y = S and x &minus; y = D. Make x the subject of a formula in terms of S and D. Use brackets where you need them.</p>
+      <ol class="ladder"><li>Add the two equations to remove y.</li><li>The left side becomes 2x. The right side becomes S + D.</li><li>Divide both sides by 2.</li></ol>
+      <ul class="wrong"><li data-if="s+d/2">That halves only D. Put brackets round S + D.</li><li data-if="(s-d)/2">That is y, not x. Add the two equations to get x.</li></ul>
+      <div class="solution"><p>Add: 2x = S + D, so x = {frac:S + D/2}, typed (s+d)/2. For example, a sum of 20 and a difference of 6 gives x = 13 and y = 7.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">x + y = 10 and x &minus; y = 4. Without finding x or y, work out x&sup2; &minus; y&sup2;. <span class="chip chip-higher">Higher</span></p>
+      <ol class="ladder"><li>There is a factorising pattern: x&sup2; &minus; y&sup2; = (x &minus; y)(x + y).</li><li>You are given the value of each bracket.</li></ol>
+      <ul class="wrong"><li data-if="14">That is 10 + 4. Multiply the two brackets instead.</li></ul>
+      <div class="solution"><p>x&sup2; &minus; y&sup2; = (x &minus; y)(x + y) = 4 &times; 10 = 40. Check with x = 7 and y = 3: 49 &minus; 9 = 40.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">Two numbers x and y have x + y = 7 and xy = 10. Without finding x and y first, work out x&sup2; + y&sup2;.</p>
+      <ol class="ladder"><li>You know x + y and xy. Which squared bracket gives both x&sup2; + y&sup2; and xy when you expand it?</li><li>Expand (x + y)&sup2;. You get x&sup2; + y&sup2; plus another term.</li><li>Put 7 in for x + y, and 10 in for xy, then rearrange to find x&sup2; + y&sup2;.</li></ol>
+      <ul class="wrong"><li data-if="49">That is (x + y)&sup2;. It also contains the 2xy from expanding.</li><li data-if="39">That takes xy away once. Expanding (x + y)&sup2; gives 2xy, so take it away twice.</li></ul>
+      <div class="solution"><p>(x + y)&sup2; = x&sup2; + 2xy + y&sup2;, so 7&sup2; = x&sup2; + y&sup2; + 2 &times; 10. That gives 49 = x&sup2; + y&sup2; + 20, so x&sup2; + y&sup2; = 29. Check: the numbers are 2 and 5, and 4 + 25 = 29.</p></div>
+    </div>
+    {know-more}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>A line and a parabola <span class="chip chip-higher">Higher</span></h2>
+    <p class="muted"><b>Before you start:</b> this part uses <a href="quadratic-equations.html">Quadratic equations</a>, to solve the quadratic you get after substituting.</p>
+    <p>So far both equations drew straight lines. In a Higher paper one equation can be a curve, such as the {term:parabola} y = x&sup2; + 1. The method is still substitution: replace y in the curve with the expression for y from the line. The result is a quadratic in x, so there can be two solutions, one, or none.</p>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <div class="q" data-answers="1 and 4;1,4;1 or 4;4 and 1;4,1;4 or 1" data-mode="exact">
+      <p class="qtext">Solve x&sup2; &minus; 5x + 4 = 0. Type both answers with &ldquo;and&rdquo; between them, smaller first, like &minus;2 and 9.</p>
+      <ol class="ladder"><li>Factorise: two numbers that multiply to 4 and add to &minus;5.</li><li>Each bracket gives one solution.</li></ol>
+      <ul class="wrong"><li data-if="-1 and -4;-1,-4;-1 or -4;-4 and -1;-4,-1;-4 or -1">Each bracket gives its solution by changing the sign of the number in it. Check your signs.</li><li data-if="1;4">A quadratic can have two solutions. Each bracket gives one.</li></ul>
+      <div class="solution"><p>(x &minus; 1)(x &minus; 4) = 0, so x = 1 or x = 4. Check: 1 &minus; 5 + 4 = 0 and 16 &minus; 20 + 4 = 0.</p></div>
+    </div>
+    <div class="q" data-answers="x^2+2x+1;x&sup2;+2x+1;1+2x+x^2;1+2x+x&sup2;" data-mode="exact">
+      <p class="qtext">Expand and simplify (x + 1)&sup2;. Type it like x^2+3x+2.</p>
+      <ol class="ladder"><li>(x + 1)&sup2; means (x + 1)(x + 1).</li><li>Multiply every term by every term, then join the like terms.</li></ol>
+      <ul class="wrong"><li data-if="x^2+1;x&sup2;+1">The middle pieces are missing. Multiply every term in one bracket by every term in the other.</li></ul>
+      <div class="solution"><p>(x + 1)(x + 1) = x&sup2; + x + x + 1 = x&sup2; + 2x + 1.</p></div>
+    </div>
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> put the two expressions for y equal to each other, move everything to one side so that it equals 0, and solve the quadratic. That gives the x-values. Then find each y from the <i>straight-line</i> equation, which is easier, and check in the curve.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve (1) y = x&sup2; + 1 and (2) y = x + 7.</p>
+      <ol class="steps">
+        <li>Both equal y, so x&sup2; + 1 = x + 7.</li>
+        <li>Move everything to one side: x&sup2; &minus; x &minus; 6 = 0.</li>
+        <li>Factorise: (x &minus; 3)(x + 2) = 0, so x = 3 or x = &minus;2.</li>
+        <li>Use y = x + 7. When x = 3, y = 10. When x = &minus;2, y = 5.</li>
+        <li>Check in (1): 3&sup2; + 1 = 10 and (&minus;2)&sup2; + 1 = 5. &#10003; There are two solutions: x = 3, y = 10 and x = &minus;2, y = 5.</li>
+      </ol>
+      <figure class="figure"><svg viewBox="0 0 318 282" role="img" aria-labelledby="sm-lq1-t sm-lq1-d" class="geo-svg"><title id="sm-lq1-t">A line crossing a parabola twice</title><desc id="sm-lq1-d">A grid. A pink U-shaped curve for y = x squared + 1 and a blue dashed straight line for y = x + 7 cross at two points, marked with circles. One crossing is left of the y-axis and one is right of it.</desc><path d="M34 252V18M64 252V18M94 252V18M124 252V18M154 252V18M184 252V18M214 252V18M244 252V18M274 252V18M304 252V18M34 252H304M34 234H304M34 216H304M34 198H304M34 180H304M34 162H304M34 144H304M34 126H304M34 108H304M34 90H304M34 72H304M34 54H304M34 36H304M34 18H304" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="234" x2="304" y2="234" stroke="#0f2440" stroke-width="2"/><line x1="154" y1="252" x2="154" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="231" x2="34" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="249" text-anchor="middle">&minus;4</text><line x1="64" y1="231" x2="64" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="249" text-anchor="middle">&minus;3</text><line x1="94" y1="231" x2="94" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="94" y="249" text-anchor="middle">&minus;2</text><line x1="124" y1="231" x2="124" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="124" y="249" text-anchor="middle">&minus;1</text><line x1="184" y1="231" x2="184" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="249" text-anchor="middle">1</text><line x1="214" y1="231" x2="214" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="214" y="249" text-anchor="middle">2</text><line x1="244" y1="231" x2="244" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="244" y="249" text-anchor="middle">3</text><line x1="274" y1="231" x2="274" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="274" y="249" text-anchor="middle">4</text><line x1="304" y1="231" x2="304" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="304" y="249" text-anchor="middle">5</text><line x1="151" y1="252" x2="157" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="256" text-anchor="end">&minus;1</text><line x1="151" y1="216" x2="157" y2="216" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="220" text-anchor="end">1</text><line x1="151" y1="198" x2="157" y2="198" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="202" text-anchor="end">2</text><line x1="151" y1="180" x2="157" y2="180" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="184" text-anchor="end">3</text><line x1="151" y1="162" x2="157" y2="162" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="166" text-anchor="end">4</text><line x1="151" y1="144" x2="157" y2="144" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="148" text-anchor="end">5</text><line x1="151" y1="126" x2="157" y2="126" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="130" text-anchor="end">6</text><line x1="151" y1="108" x2="157" y2="108" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="112" text-anchor="end">7</text><line x1="151" y1="90" x2="157" y2="90" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="94" text-anchor="end">8</text><line x1="151" y1="72" x2="157" y2="72" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="76" text-anchor="end">9</text><line x1="151" y1="54" x2="157" y2="54" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="58" text-anchor="end">10</text><line x1="151" y1="36" x2="157" y2="36" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="40" text-anchor="end">11</text><line x1="151" y1="18" x2="157" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="22" text-anchor="end">12</text><text class="svg-t" style="font-size:13px" x="302" y="226" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="162" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="148" y="249" text-anchor="end">0</text><polyline points="55,19.98 56.5,25.87 58,31.68 59.5,37.39 61,43.02 62.5,48.55 64,54 65.5,59.35 67,64.62 68.5,69.79 70,74.88 71.5,79.87 73,84.78 74.5,89.59 76,94.32 77.5,98.95 79,103.5 80.5,107.95 82,112.32 83.5,116.59 85,120.78 86.5,124.87 88,128.88 89.5,132.79 91,136.62 92.5,140.35 94,144 95.5,147.55 97,151.02 98.5,154.39 100,157.68 101.5,160.87 103,163.98 104.5,166.99 106,169.92 107.5,172.75 109,175.5 110.5,178.15 112,180.72 113.5,183.19 115,185.58 116.5,187.87 118,190.08 119.5,192.19 121,194.22 122.5,196.15 124,198 125.5,199.75 127,201.42 128.5,202.99 130,204.48 131.5,205.87 133,207.18 134.5,208.39 136,209.52 137.5,210.55 139,211.5 140.5,212.35 142,213.12 143.5,213.79 145,214.38 146.5,214.87 148,215.28 149.5,215.59 151,215.82 152.5,215.96 154,216 155.5,215.96 157,215.82 158.5,215.6 160,215.28 161.5,214.88 163,214.38 164.5,213.8 166,213.12 167.5,212.36 169,211.5 170.5,210.56 172,209.52 173.5,208.4 175,207.18 176.5,205.88 178,204.48 179.5,203 181,201.42 182.5,199.76 184,198 185.5,196.16 187,194.22 188.5,192.2 190,190.08 191.5,187.88 193,185.58 194.5,183.2 196,180.72 197.5,178.16 199,175.5 200.5,172.76 202,169.92 203.5,167 205,163.98 206.5,160.88 208,157.68 209.5,154.4 211,151.02 212.5,147.56 214,144 215.5,140.36 217,136.62 218.5,132.8 220,128.88 221.5,124.88 223,120.78 224.5,116.6 226,112.32 227.5,107.96 229,103.5 230.5,98.96 232,94.32 233.5,89.6 235,84.78 236.5,79.88 238,74.88 239.5,69.8 241,64.62 242.5,59.36 244,54 245.5,48.56 247,43.02 248.5,37.4 250,31.68 251.5,25.88 253,19.98" fill="none" stroke="#b0245e" stroke-width="2.5" stroke-linejoin="round"/><line x1="34" y1="180" x2="301" y2="19.8" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/><circle cx="94" cy="144" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="88" y="136" text-anchor="end">(&minus;2, 5)</text><circle cx="244" cy="54" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="252" y="68" text-anchor="start">(3, 10)</text><text class="svg-t" style="font-size:12px" x="236.5" y="117" text-anchor="start">y = x&sup2; + 1</text><text class="svg-t" style="font-size:12px" x="37" y="156.6" text-anchor="start">y = x + 7</text></svg><figcaption>The line crosses the curve at the two points the algebra found.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve (1) y = x&sup2; &minus; 4 and (2) y = 2x &minus; 1.</p>
+      <ol class="steps">
+        <li>Put them equal: x&sup2; &minus; 4 = 2x &minus; 1. Move everything across: x&sup2; &minus; 2x &minus; <span class="blank" data-answers="3">___</span> = 0.</li>
+        <li>Factorise: (x &minus; 3)(x + 1) = 0, so x = 3 or x = <span class="blank" data-answers="-1">___</span>.</li>
+        <li>Use y = 2x &minus; 1. When x = 3, y = <span class="blank" data-answers="5">___</span>. When x = &minus;1, y = <span class="blank" data-answers="-3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>x&sup2; &minus; 2x &minus; 3 = 0 gives x = 3 or x = &minus;1. Then y = 5 and y = &minus;3. Check in (1): 9 &minus; 4 = 5 and 1 &minus; 4 = &minus;3.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a line and a parabola <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Where a question has two solutions it asks for one of them. Type the pair as x first, then y, like 2,5.</p>
+    <div class="q" data-answers="1 or 3;3 or 1;1 and 3;3 and 1;1,3;3,1" data-mode="value">
+      <p class="qtext">The curve y = x&sup2; + 3 and the line y = 4x meet. Put the two expressions for y equal and solve to find both values of x. Type them like 2 or 9.</p>
+      <ol class="ladder"><li>x&sup2; + 3 = 4x.</li><li>Move everything to one side so that it equals 0.</li><li>Factorise, and each bracket gives one x.</li></ol>
+      <ul class="wrong"><li data-if="-1 or -3;-3 or -1;-1,-3;-3,-1">Look at the signs when you move 4x across, and when you read the solutions from the brackets.</li><li data-if="1;3">There are two x-values. Each of the two brackets gives one.</li></ul>
+      <div class="solution"><p>x&sup2; &minus; 4x + 3 = 0, so (x &minus; 1)(x &minus; 3) = 0. Then x = 1 or x = 3.</p></div>
+    </div>
+    <div class="q" data-answers="3,12;x=3,y=12" data-mode="exact">
+      <p class="qtext">The curve y = x&sup2; + 3 and the line y = 4x meet at two points. Find the point with the larger x. Type x first, then y.</p>
+      <ol class="ladder"><li>The x-values come from x&sup2; &minus; 4x + 3 = 0.</li><li>Take the larger x and use the line y = 4x.</li><li>Check your pair in the curve too.</li></ol>
+      <ul class="wrong"><li data-if="12,3">The point is written as x first, then y.</li><li data-if="3,9">Check which equation you used for y. Both equations should give the same y at the crossing.</li><li data-if="1,4;x=1,y=4">That is the crossing with the smaller x. The question asks for the larger x.</li></ul>
+      <div class="solution"><p>x = 3 and y = 4 &times; 3 = 12. Check in the curve: 3&sup2; + 3 = 12. Answer: 3,12.</p></div>
+    </div>
+    <div class="q" data-answers="-2,-1;x=-2,y=-1" data-mode="exact">
+      <p class="qtext">The curve y = x&sup2; &minus; 5 and the line y = x + 1 meet at two points. Find the point with the smaller x. Type x first, then y.</p>
+      <ol class="ladder"><li>Put x&sup2; &minus; 5 = x + 1 and move everything to one side.</li><li>Factorise the quadratic. Each bracket gives an x-value.</li><li>Use y = x + 1 for the y-value.</li></ol>
+      <ul class="wrong"><li data-if="2,3;x=2,y=3">Each bracket gives an x-value by changing the sign. Check yours, then work out y again.</li><li data-if="3,4;x=3,y=4">That is the crossing with the larger x. The question asks for the smaller x.</li></ul>
+      <div class="solution"><p>x&sup2; &minus; x &minus; 6 = 0, so (x &minus; 3)(x + 2) = 0 and x = 3 or x = &minus;2. The smaller x is &minus;2, and y = &minus;2 + 1 = &minus;1. Check in the curve: 4 &minus; 5 = &minus;1. Answer: &minus;2,&minus;1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many points do the curve y = x&sup2; and the line y = 2x &minus; 1 have in common?</p>
+      <ul class="options">
+        <li data-why="A line can cut a parabola twice, but it can also touch it once or miss it. Rearrange to x&sup2; &minus; 2x + 1 = 0 and factorise: how many different x-values are there?">Two, because a line always cuts a parabola twice</li>
+        <li data-correct>One: the line touches the curve at a single point.</li>
+        <li data-why="Put the two expressions for y equal, then check whether the quadratic has any solution at all.">None</li>
+      </ul>
+      <ol class="ladder"><li>Put x&sup2; = 2x &minus; 1 and move everything to one side.</li><li>Factorise, then count the different values of x.</li></ol>
+      <div class="solution"><p>x&sup2; &minus; 2x + 1 = 0 is (x &minus; 1)&sup2; = 0, so there is one repeated solution, x = 1, and the line touches the curve at (1, 1). A line that touches a curve once is a tangent.</p></div>
+    </div>
+    <div class="q" data-answers="2,4;x=2,y=4" data-mode="exact">
+      <p class="qtext">Solve x + y = 6 and y = x&sup2;. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Rearrange the line to y = 6 &minus; x.</li><li>Put x&sup2; = 6 &minus; x and move everything to one side.</li><li>Factorise and choose the positive x.</li></ol>
+      <ul class="wrong"><li data-if="4,2;x=4,y=2">The point is written as x first, then y.</li><li data-if="-3,9;x=-3,y=9">That solution has a negative x. The question asks for the one where x is positive.</li><li data-if="3,9;x=3,y=9">Put your pair into x + y = 6. Does it fit? Check which way the x moved when you rearranged the line to give y.</li></ul>
+      <div class="solution"><p>x&sup2; + x &minus; 6 = 0, so (x + 3)(x &minus; 2) = 0 and x = 2 or x = &minus;3. For x = 2, y = 2&sup2; = 4. Check in the line: 2 + 4 = 6. Answer: 2,4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>A line and a circle <span class="chip chip-higher">Higher</span></h2>
+    <p class="muted"><b>Before you start:</b> this part uses <a href="quadratic-equations.html">Quadratic equations</a> and the circle idea from <a href="circles.html">Circles</a>.</p>
+    <p>The graph of x&sup2; + y&sup2; = r&sup2; is a circle with its centre at the origin and {term:radius} r. To meet a line, substitute the line's y (or x) into the circle's equation. Expand carefully: (x + 1)&sup2; has a middle term.</p>
+    <div class="key">
+      <p><b>Key idea:</b> replace y with the line's expression <i>in brackets</i>, expand the bracket as (x + 1)(x + 1), collect the terms and move everything to one side. Divide by any common number to make the quadratic easier to factorise. Then find each y from the line.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve (1) x&sup2; + y&sup2; = 25 and (2) y = x + 1.</p>
+      <ol class="steps">
+        <li>Replace y in (1): x&sup2; + (x + 1)&sup2; = 25.</li>
+        <li>Expand: x&sup2; + x&sup2; + 2x + 1 = 25, so 2x&sup2; + 2x &minus; 24 = 0.</li>
+        <li>Divide by 2: x&sup2; + x &minus; 12 = 0. Factorise: (x + 4)(x &minus; 3) = 0.</li>
+        <li>So x = &minus;4 or x = 3. Use y = x + 1: when x = &minus;4, y = &minus;3. When x = 3, y = 4.</li>
+        <li>Check in (1): 16 + 9 = 25 and 9 + 16 = 25. &#10003;</li>
+      </ol>
+      <figure class="figure"><svg viewBox="0 0 360 360" role="img" aria-labelledby="sm-lq3-t sm-lq3-d" class="geo-svg"><title id="sm-lq3-t">A line crossing a circle twice</title><desc id="sm-lq3-d">A grid. A pink circle with its centre at the origin and a blue dashed straight line for y = x + 1 cross at two points, marked with circles. The circle is the graph of x squared + y squared = 25.</desc><path d="M34 330V18M60 330V18M86 330V18M112 330V18M138 330V18M164 330V18M190 330V18M216 330V18M242 330V18M268 330V18M294 330V18M320 330V18M346 330V18M34 330H346M34 304H346M34 278H346M34 252H346M34 226H346M34 200H346M34 174H346M34 148H346M34 122H346M34 96H346M34 70H346M34 44H346M34 18H346" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="174" x2="346" y2="174" stroke="#0f2440" stroke-width="2"/><line x1="190" y1="330" x2="190" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="171" x2="34" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="189" text-anchor="middle">&minus;6</text><line x1="60" y1="171" x2="60" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="60" y="189" text-anchor="middle">&minus;5</text><line x1="86" y1="171" x2="86" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="86" y="189" text-anchor="middle">&minus;4</text><line x1="112" y1="171" x2="112" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="112" y="189" text-anchor="middle">&minus;3</text><line x1="138" y1="171" x2="138" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="138" y="189" text-anchor="middle">&minus;2</text><line x1="164" y1="171" x2="164" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="164" y="189" text-anchor="middle">&minus;1</text><line x1="216" y1="171" x2="216" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="216" y="189" text-anchor="middle">1</text><line x1="242" y1="171" x2="242" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="242" y="189" text-anchor="middle">2</text><line x1="268" y1="171" x2="268" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="268" y="189" text-anchor="middle">3</text><line x1="294" y1="171" x2="294" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="294" y="189" text-anchor="middle">4</text><line x1="320" y1="171" x2="320" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="320" y="189" text-anchor="middle">5</text><line x1="346" y1="171" x2="346" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="346" y="189" text-anchor="middle">6</text><line x1="187" y1="330" x2="193" y2="330" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="334" text-anchor="end">&minus;6</text><line x1="187" y1="304" x2="193" y2="304" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="308" text-anchor="end">&minus;5</text><line x1="187" y1="278" x2="193" y2="278" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="282" text-anchor="end">&minus;4</text><line x1="187" y1="252" x2="193" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="256" text-anchor="end">&minus;3</text><line x1="187" y1="226" x2="193" y2="226" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="230" text-anchor="end">&minus;2</text><line x1="187" y1="200" x2="193" y2="200" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="204" text-anchor="end">&minus;1</text><line x1="187" y1="148" x2="193" y2="148" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="152" text-anchor="end">1</text><line x1="187" y1="122" x2="193" y2="122" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="126" text-anchor="end">2</text><line x1="187" y1="96" x2="193" y2="96" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="100" text-anchor="end">3</text><line x1="187" y1="70" x2="193" y2="70" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="74" text-anchor="end">4</text><line x1="187" y1="44" x2="193" y2="44" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="48" text-anchor="end">5</text><line x1="187" y1="18" x2="193" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="22" text-anchor="end">6</text><text class="svg-t" style="font-size:13px" x="344" y="166" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="198" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="184" y="189" text-anchor="end">0</text><circle cx="190" cy="174" r="130" fill="none" stroke="#b0245e" stroke-width="2.5"/><line x1="47" y1="291" x2="320" y2="18" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/><circle cx="86" cy="252" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="94" y="266" text-anchor="start">(&minus;4, &minus;3)</text><circle cx="268" cy="70" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="276" y="74" text-anchor="start">(3, 4)</text></svg><figcaption>The line cuts the circle at the two points the algebra found.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve (1) x&sup2; + y&sup2; = 10 and (2) y = x + 2.</p>
+      <ol class="steps">
+        <li>Replace y: x&sup2; + (x + 2)&sup2; = 10, so 2x&sup2; + 4x + <span class="blank" data-answers="4">___</span> = 10.</li>
+        <li>Move everything across and divide by 2: x&sup2; + 2x &minus; <span class="blank" data-answers="3">___</span> = 0.</li>
+        <li>Factorise: (x + 3)(x &minus; 1) = 0. When x = 1, y = <span class="blank" data-answers="3">___</span>. When x = &minus;3, y = <span class="blank" data-answers="-1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>2x&sup2; + 4x + 4 = 10 gives 2x&sup2; + 4x &minus; 6 = 0, so x&sup2; + 2x &minus; 3 = 0. Then x = 1, y = 3 or x = &minus;3, y = &minus;1. Check: 1 + 9 = 10 and 9 + 1 = 10.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a line and a circle <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type a pair as x first, then y, like 2,5.</p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The circle x&sup2; + y&sup2; = 49 has its centre at the origin. Write down its radius.</p>
+      <ol class="ladder"><li>The circle x&sup2; + y&sup2; = r&sup2; has radius r.</li><li>49 is r&sup2;. What is r?</li></ol>
+      <ul class="wrong"><li data-if="49">49 is the radius squared. The radius is the number that multiplies by itself to make it.</li><li data-if="24.5">The radius is not half of the number. It comes from a square root.</li></ul>
+      <div class="solution"><p>r&sup2; = 49, so r = 7, because 7 &times; 7 = 49.</p></div>
+    </div>
+    <div class="q" data-answers="2,2;x=2,y=2" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + y&sup2; = 8 and y = x. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Replace y with x in the circle's equation.</li><li>That gives x&sup2; + x&sup2; = 8, so 2x&sup2; = 8.</li><li>Divide by 2, then take the square root.</li></ol>
+      <ul class="wrong"><li data-if="4,4;x=4,y=4">Check whether the number you found is x or x&sup2;. What must you do to get x from it?</li><li data-if="-2,-2;x=-2,y=-2">That solution has a negative x. The question asks for the one where x is positive.</li></ul>
+      <div class="solution"><p>2x&sup2; = 8, so x&sup2; = 4 and x = 2 or &minus;2. With y = x, the positive one is x = 2, y = 2. Check: 4 + 4 = 8.</p></div>
+    </div>
+    <div class="q" data-answers="3 or 4;4 or 3;3 and 4;4 and 3;3,4;4,3" data-mode="value">
+      <p class="qtext">The circle x&sup2; + y&sup2; = 25 and the line y = 7 &minus; x meet at two points. Find both values of x. Type them like 1 or 8.</p>
+      <ol class="ladder"><li>Replace y: x&sup2; + (7 &minus; x)&sup2; = 25.</li><li>Expand (7 &minus; x)&sup2; as (7 &minus; x)(7 &minus; x). It has three terms.</li><li>Collect, move everything to one side and divide by 2.</li></ol>
+      <ul class="wrong"><li data-if="-3 or -4;-4 or -3;-3,-4;-4,-3">Each bracket gives its x-value by changing the sign. Check yours.</li><li data-if="3;4">There are two values of x. Each bracket gives one.</li></ul>
+      <div class="solution"><p>x&sup2; + 49 &minus; 14x + x&sup2; = 25, so 2x&sup2; &minus; 14x + 24 = 0 and x&sup2; &minus; 7x + 12 = 0. Then (x &minus; 3)(x &minus; 4) = 0, so x = 3 or x = 4.</p></div>
+    </div>
+    <div class="q" data-answers="2,3;x=2,y=3" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + y&sup2; = 13 and y = x + 1. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Replace y: x&sup2; + (x + 1)&sup2; = 13.</li><li>Expand, move everything to one side and divide by 2.</li><li>Factorise, choose the positive x, then use y = x + 1.</li></ol>
+      <ul class="wrong"><li data-if="3,2;x=3,y=2">Check your pair in the line y = x + 1. Does it fit?</li><li data-if="-3,-2;x=-3,y=-2">That solution has a negative x. The question asks for the one where x is positive.</li></ul>
+      <div class="solution"><p>2x&sup2; + 2x + 1 = 13 gives x&sup2; + x &minus; 6 = 0, so (x + 3)(x &minus; 2) = 0. The positive x is 2, and y = 3. Check: 4 + 9 = 13.</p></div>
+    </div>
+    <div class="q" data-answers="2,4;x=2,y=4" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + y&sup2; = 20 and y = 2x. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Replace y with 2x, keeping brackets: x&sup2; + (2x)&sup2; = 20.</li><li>(2x)&sup2; = 4x&sup2;. Collect the x&sup2; terms.</li></ol>
+      <ul class="wrong"><li data-if="4,8;x=4,y=8">Check whether the number you found is x or x&sup2;. What must you do to get x from it?</li><li data-if="2,2;x=2,y=2">Check your pair in the line y = 2x. Does it fit?</li></ul>
+      <div class="solution"><p>x&sup2; + 4x&sup2; = 20, so 5x&sup2; = 20 and x&sup2; = 4. The positive x is 2 and y = 2 &times; 2 = 4. Check: 4 + 16 = 20.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many points do the circle x&sup2; + y&sup2; = 25 and the line y = 6 have in common?</p>
+      <ul class="options">
+        <li data-why="A line can miss a circle altogether. Put y = 6 into the circle's equation and see what x&sup2; would have to be.">Two, because a line always cuts a circle twice</li>
+        <li data-why="Is the point (0, 5) on the line y = 6? Check its y-value.">One: the line touches the circle at (0, 5)</li>
+        <li data-correct>None: the line misses the circle.</li>
+      </ul>
+      <ol class="ladder"><li>Put y = 6 into x&sup2; + y&sup2; = 25.</li><li>Can x&sup2; equal that number?</li></ol>
+      <div class="solution"><p>x&sup2; + 36 = 25 gives x&sup2; = &minus;11. A square is never negative, so there is no solution. The circle has radius 5, so it never reaches y = 6.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Reading line and curve pairs from a graph <span class="chip chip-higher">Higher</span></h2>
+    <p>As with two lines, the solutions of a pair of equations are the points where their graphs cross. A line can cross a parabola or a circle twice, so you read two pairs of values. A graph gives values you can read off the grid. Algebra gives them exactly, and it is the way to check a reading.</p>
+    <div class="key">
+      <p><b>Key idea:</b> read each crossing as a pair, x along and y up. Then check each pair in <i>both</i> equations: a pair that fits only one of them is a point on one graph, not a solution.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>The graph in the first worked example above shows y = x&sup2; + 1 and y = x + 7. Use it to solve x&sup2; + 1 = x + 7.</p>
+      <ol class="steps">
+        <li>The solutions of x&sup2; + 1 = x + 7 are the x-values where the two graphs meet.</li>
+        <li>Read the crossings: (&minus;2, 5) and (3, 10). So x = &minus;2 or x = 3.</li>
+        <li>Check in the equation: 4 + 1 = 5 and &minus;2 + 7 = 5. Also 9 + 1 = 10 and 3 + 7 = 10. &#10003;</li>
+      </ol>
+    </div>
+    <p><b>Try it:</b> check that (3, 10) fits both the line y = x + 7 and the curve y = x&sup2; + 1.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from the graph <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type a pair as x first, then y, like 2,5.</p>
+    <div class="q" data-answers="3,5;x=3,y=5" data-mode="exact">
+      <p class="qtext">The graph shows the curve y = x&sup2; &minus; 4 and the dashed line y = x + 2. They cross at two points. Read off the crossing where x is larger. Type x first, then y.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 318 282" role="img" aria-labelledby="sm-lq2-t sm-lq2-d" class="geo-svg"><title id="sm-lq2-t">A line and a parabola on a grid</title><desc id="sm-lq2-d">A grid with numbered axes. A pink U-shaped curve for y = x squared minus 4 and a blue dashed straight line for y = x + 2 are drawn. The line cuts the curve at two points.</desc><path d="M34 252V18M64 252V18M94 252V18M124 252V18M154 252V18M184 252V18M214 252V18M244 252V18M274 252V18M304 252V18M34 252H304M34 234H304M34 216H304M34 198H304M34 180H304M34 162H304M34 144H304M34 126H304M34 108H304M34 90H304M34 72H304M34 54H304M34 36H304M34 18H304" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="162" x2="304" y2="162" stroke="#0f2440" stroke-width="2"/><line x1="154" y1="252" x2="154" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="159" x2="34" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="177" text-anchor="middle">&minus;4</text><line x1="64" y1="159" x2="64" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="177" text-anchor="middle">&minus;3</text><line x1="94" y1="159" x2="94" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="94" y="177" text-anchor="middle">&minus;2</text><line x1="124" y1="159" x2="124" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="124" y="177" text-anchor="middle">&minus;1</text><line x1="184" y1="159" x2="184" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="177" text-anchor="middle">1</text><line x1="214" y1="159" x2="214" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="214" y="177" text-anchor="middle">2</text><line x1="244" y1="159" x2="244" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="244" y="177" text-anchor="middle">3</text><line x1="274" y1="159" x2="274" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="274" y="177" text-anchor="middle">4</text><line x1="304" y1="159" x2="304" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="304" y="177" text-anchor="middle">5</text><line x1="151" y1="252" x2="157" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="256" text-anchor="end">&minus;5</text><line x1="151" y1="234" x2="157" y2="234" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="238" text-anchor="end">&minus;4</text><line x1="151" y1="216" x2="157" y2="216" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="220" text-anchor="end">&minus;3</text><line x1="151" y1="198" x2="157" y2="198" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="202" text-anchor="end">&minus;2</text><line x1="151" y1="180" x2="157" y2="180" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="184" text-anchor="end">&minus;1</text><line x1="151" y1="144" x2="157" y2="144" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="148" text-anchor="end">1</text><line x1="151" y1="126" x2="157" y2="126" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="130" text-anchor="end">2</text><line x1="151" y1="108" x2="157" y2="108" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="112" text-anchor="end">3</text><line x1="151" y1="90" x2="157" y2="90" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="94" text-anchor="end">4</text><line x1="151" y1="72" x2="157" y2="72" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="76" text-anchor="end">5</text><line x1="151" y1="54" x2="157" y2="54" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="58" text-anchor="end">6</text><line x1="151" y1="36" x2="157" y2="36" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="40" text-anchor="end">7</text><line x1="151" y1="18" x2="157" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="22" text-anchor="end">8</text><text class="svg-t" style="font-size:13px" x="302" y="154" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="162" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="148" y="177" text-anchor="end">0</text><polyline points="58,49.68 59.5,55.39 61,61.02 62.5,66.55 64,72 65.5,77.35 67,82.62 68.5,87.79 70,92.88 71.5,97.87 73,102.78 74.5,107.59 76,112.32 77.5,116.95 79,121.5 80.5,125.95 82,130.32 83.5,134.59 85,138.78 86.5,142.87 88,146.88 89.5,150.79 91,154.62 92.5,158.35 94,162 95.5,165.55 97,169.02 98.5,172.39 100,175.68 101.5,178.87 103,181.98 104.5,184.99 106,187.92 107.5,190.75 109,193.5 110.5,196.15 112,198.72 113.5,201.19 115,203.58 116.5,205.87 118,208.08 119.5,210.19 121,212.22 122.5,214.15 124,216 125.5,217.75 127,219.42 128.5,220.99 130,222.48 131.5,223.87 133,225.18 134.5,226.39 136,227.52 137.5,228.55 139,229.5 140.5,230.35 142,231.12 143.5,231.79 145,232.38 146.5,232.87 148,233.28 149.5,233.59 151,233.82 152.5,233.96 154,234 155.5,233.96 157,233.82 158.5,233.6 160,233.28 161.5,232.88 163,232.38 164.5,231.8 166,231.12 167.5,230.36 169,229.5 170.5,228.56 172,227.52 173.5,226.4 175,225.18 176.5,223.88 178,222.48 179.5,221 181,219.42 182.5,217.76 184,216 185.5,214.16 187,212.22 188.5,210.2 190,208.08 191.5,205.88 193,203.58 194.5,201.2 196,198.72 197.5,196.16 199,193.5 200.5,190.76 202,187.92 203.5,185 205,181.98 206.5,178.88 208,175.68 209.5,172.4 211,169.02 212.5,165.56 214,162 215.5,158.36 217,154.62 218.5,150.8 220,146.88 221.5,142.88 223,138.78 224.5,134.6 226,130.32 227.5,125.96 229,121.5 230.5,116.96 232,112.32 233.5,107.6 235,102.78 236.5,97.88 238,92.88 239.5,87.8 241,82.62 242.5,77.36 244,72 245.5,66.56 247,61.02 248.5,55.4 250,49.68 251.5,43.88 253,37.98 254.5,32 256,25.92 257.5,19.76" fill="none" stroke="#b0245e" stroke-width="2.5" stroke-linejoin="round"/><line x1="34" y1="198" x2="304" y2="36" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/><text class="svg-t" style="font-size:12px" x="244" y="122.4" text-anchor="start">y = x&sup2; &minus; 4</text><text class="svg-t" style="font-size:12px" x="37" y="178.2" text-anchor="start">y = x + 2</text></svg></figure>
+      <ol class="ladder"><li>Find the two places where the dashed line meets the curve.</li><li>Take the one further to the right.</li><li>Check your pair in both equations.</li></ol>
+      <ul class="wrong"><li data-if="5,3;x=5,y=3">Read along the x-axis first, then up the y-axis.</li><li data-if="-2,0;x=-2,y=0">That is the crossing on the left. The question asks for the one where x is larger.</li></ul>
+      <div class="solution"><p>The line and curve meet at (&minus;2, 0) and (3, 5). The one with the larger x is (3, 5). Check: 3 + 2 = 5 and 9 &minus; 4 = 5. Answer: 3,5.</p></div>
+    </div>
+    <div class="q" data-answers="4,3;x=4,y=3" data-mode="exact">
+      <p class="qtext">The graph shows the circle x&sup2; + y&sup2; = 25 and the dashed line y = x &minus; 1. They cross at two points. Read off the crossing where x is positive. Type x first, then y.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 360 360" role="img" aria-labelledby="sm-lq4-t sm-lq4-d" class="geo-svg"><title id="sm-lq4-t">A line and a circle on a grid</title><desc id="sm-lq4-d">A grid with numbered axes. A pink circle with its centre at the origin and a blue dashed straight line for y = x minus 1 are drawn. The line cuts the circle at two points. The circle is the graph of x squared + y squared = 25.</desc><path d="M34 330V18M60 330V18M86 330V18M112 330V18M138 330V18M164 330V18M190 330V18M216 330V18M242 330V18M268 330V18M294 330V18M320 330V18M346 330V18M34 330H346M34 304H346M34 278H346M34 252H346M34 226H346M34 200H346M34 174H346M34 148H346M34 122H346M34 96H346M34 70H346M34 44H346M34 18H346" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="174" x2="346" y2="174" stroke="#0f2440" stroke-width="2"/><line x1="190" y1="330" x2="190" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="171" x2="34" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="189" text-anchor="middle">&minus;6</text><line x1="60" y1="171" x2="60" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="60" y="189" text-anchor="middle">&minus;5</text><line x1="86" y1="171" x2="86" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="86" y="189" text-anchor="middle">&minus;4</text><line x1="112" y1="171" x2="112" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="112" y="189" text-anchor="middle">&minus;3</text><line x1="138" y1="171" x2="138" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="138" y="189" text-anchor="middle">&minus;2</text><line x1="164" y1="171" x2="164" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="164" y="189" text-anchor="middle">&minus;1</text><line x1="216" y1="171" x2="216" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="216" y="189" text-anchor="middle">1</text><line x1="242" y1="171" x2="242" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="242" y="189" text-anchor="middle">2</text><line x1="268" y1="171" x2="268" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="268" y="189" text-anchor="middle">3</text><line x1="294" y1="171" x2="294" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="294" y="189" text-anchor="middle">4</text><line x1="320" y1="171" x2="320" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="320" y="189" text-anchor="middle">5</text><line x1="346" y1="171" x2="346" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="346" y="189" text-anchor="middle">6</text><line x1="187" y1="330" x2="193" y2="330" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="334" text-anchor="end">&minus;6</text><line x1="187" y1="304" x2="193" y2="304" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="308" text-anchor="end">&minus;5</text><line x1="187" y1="278" x2="193" y2="278" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="282" text-anchor="end">&minus;4</text><line x1="187" y1="252" x2="193" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="256" text-anchor="end">&minus;3</text><line x1="187" y1="226" x2="193" y2="226" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="230" text-anchor="end">&minus;2</text><line x1="187" y1="200" x2="193" y2="200" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="204" text-anchor="end">&minus;1</text><line x1="187" y1="148" x2="193" y2="148" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="152" text-anchor="end">1</text><line x1="187" y1="122" x2="193" y2="122" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="126" text-anchor="end">2</text><line x1="187" y1="96" x2="193" y2="96" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="100" text-anchor="end">3</text><line x1="187" y1="70" x2="193" y2="70" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="74" text-anchor="end">4</text><line x1="187" y1="44" x2="193" y2="44" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="48" text-anchor="end">5</text><line x1="187" y1="18" x2="193" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="22" text-anchor="end">6</text><text class="svg-t" style="font-size:13px" x="344" y="166" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="198" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="184" y="189" text-anchor="end">0</text><circle cx="190" cy="174" r="130" fill="none" stroke="#b0245e" stroke-width="2.5"/><line x1="60" y1="330" x2="346" y2="44" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/></svg></figure>
+      <ol class="ladder"><li>Find where the dashed line meets the circle on the right.</li><li>Read along for x, then up for y.</li><li>Check your pair in the circle's equation.</li></ol>
+      <ul class="wrong"><li data-if="3,4;x=3,y=4">Check your pair in the line y = x &minus; 1. Does it fit?</li><li data-if="-3,-4;x=-3,y=-4">That is the crossing on the left. The question asks for the one where x is positive.</li></ul>
+      <div class="solution"><p>The line meets the circle at (4, 3) and (&minus;3, &minus;4). The positive one is (4, 3). Check: 16 + 9 = 25 and 3 = 4 &minus; 1. Answer: 4,3.</p></div>
+    </div>
+    <div class="q" data-answers="b=-2,c=-24;-2,-24" data-mode="exact">
+      <p class="qtext">Putting y = x &minus; 1 into x&sup2; + y&sup2; = 25 and moving everything to one side gives 2x&sup2; + bx + c = 0. Type b then c, like b=1, c=5.</p>
+      <ol class="ladder"><li>Replace y: x&sup2; + (x &minus; 1)&sup2; = 25.</li><li>Expand (x &minus; 1)(x &minus; 1) term by term.</li><li>Collect the terms and take 25 from both sides.</li></ol>
+      <ul class="wrong"><li data-if="b=2,c=-24;2,-24">Expand (x &minus; 1)(x &minus; 1) term by term. What sign does its x term have?</li><li data-if="b=-2,c=1;-2,1">The 25 has to move across to the left side as well.</li><li data-if="b=-2,c=-26;-2,-26">Check the constant of (x &minus; 1)&sup2;. What is (&minus;1) &times; (&minus;1)?</li><li data-if="b=0,c=-26;0,-26">Squaring a bracket does not square each term. Multiply (x &minus; 1)(x &minus; 1) out. It has three terms.</li></ul>
+      <div class="solution"><p>x&sup2; + x&sup2; &minus; 2x + 1 = 25, so 2x&sup2; &minus; 2x &minus; 24 = 0. That is b = &minus;2 and c = &minus;24. Dividing by 2 gives x&sup2; &minus; x &minus; 12 = 0, which is (x &minus; 4)(x + 3) = 0, so the x-values are 4 and &minus;3.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">The line y = x &minus; 1 meets the circle x&sup2; + y&sup2; = 25 where x = &minus;3. Work out the y-coordinate of that point.</p>
+      <ol class="ladder"><li>Use the line, which is the simpler equation.</li><li>Replace x with &minus;3 in y = x &minus; 1.</li></ol>
+      <ul class="wrong"><li data-if="-3">That is the x-coordinate. The question asks for y.</li><li data-if="-2">Take care with &minus;3 &minus; 1. Taking 1 away from a negative number takes you further from zero.</li></ul>
+      <div class="solution"><p>y = &minus;3 &minus; 1 = &minus;4. Check in the circle: 9 + 16 = 25.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Line and curve pairs run backwards <span class="chip chip-higher">Higher</span></h2>
+    <p>Flip it: instead of finding where a line and a curve meet, you are told where they meet and have to find a missing number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a crossing point fits both equations. Put its x into the line to get y, then put the pair into the curve and solve for the unknown.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>The line y = x + 4 meets the curve y = x&sup2; + c where x = 2. Find c.</p>
+      <ol class="steps">
+        <li>On the line, when x = 2, y = 6.</li>
+        <li>The point (2, 6) is on the curve: 6 = 2&sup2; + c = 4 + c.</li>
+        <li>So c = 2. Check: x&sup2; + 2 = x + 4 gives x&sup2; &minus; x &minus; 2 = 0, which is (x &minus; 2)(x + 1) = 0, so x = 2 is a solution. &#10003;</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: run it backwards <span class="chip chip-higher">Higher</span></h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The line y = 2x + 1 meets the curve y = x&sup2; + c where x = 2. Find c.</p>
+      <ol class="ladder"><li>Use the line to find y when x = 2.</li><li>Put that pair into y = x&sup2; + c and solve for c.</li></ol>
+      <ul class="wrong"><li data-if="5">That is the y-value of the crossing. The number c is what is left once the x&sup2; part is taken away.</li><li data-if="3">Take away x&sup2;, which is 2 &times; 2 = 4. Taking away x alone is not enough.</li></ul>
+      <div class="solution"><p>On the line y = 2 &times; 2 + 1 = 5. Then 5 = 2&sup2; + c = 4 + c, so c = 1. Check: x&sup2; + 1 = 2x + 1 gives x&sup2; &minus; 2x = 0, so x = 0 or x = 2. &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The line y = x + 1 meets the circle x&sup2; + y&sup2; = r&sup2; at the point (3, 4). Find r, where r is positive.</p>
+      <ol class="ladder"><li>Put x = 3 and y = 4 into x&sup2; + y&sup2;.</li><li>That gives r&sup2;. Then find r.</li></ol>
+      <ul class="wrong"><li data-if="25">25 is r&sup2;. The radius is the square root of it.</li><li data-if="7">r is not found by adding the coordinates. Use x&sup2; + y&sup2; = r&sup2;.</li></ul>
+      <div class="solution"><p>r&sup2; = 3&sup2; + 4&sup2; = 25, so r = 5. Check the line: 3 + 1 = 4. &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="m=4,c=-3;4,-3" data-mode="exact">
+      <p class="qtext">The line y = mx + c meets the curve y = x&sup2; where x = 1 and where x = 3. Find m and c. Type m then c, like m=2, c=5.</p>
+      <ol class="ladder"><li>Put x&sup2; = mx + c and move everything to one side.</li><li>That quadratic has solutions 1 and 3, so it equals (x &minus; 1)(x &minus; 3).</li><li>Expand the brackets and compare with x&sup2; &minus; mx &minus; c.</li></ol>
+      <ul class="wrong"><li data-if="m=-4,c=3;-4,3">Compare x&sup2; &minus; mx &minus; c with (x &minus; 1)(x &minus; 3) expanded. Look at the sign of each term.</li><li data-if="m=4,c=3;4,3">The constant in x&sup2; &minus; mx &minus; c is &minus;c. Match it with the constant of the expanded brackets.</li></ul>
+      <div class="solution"><p>(x &minus; 1)(x &minus; 3) = x&sup2; &minus; 4x + 3. Matching with x&sup2; &minus; mx &minus; c gives m = 4 and &minus;c = 3, so c = &minus;3. Check: the line y = 4x &minus; 3 gives y = 1 at x = 1 and y = 9 at x = 3, as y = x&sup2; does.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="simultaneous-equations">
+      <li><label><input type="checkbox"> explain why a solution must make both equations true</label></li>
+      <li><label><input type="checkbox"> solve by elimination, adding or subtracting the equations</label></li>
+      <li><label><input type="checkbox"> multiply one or both equations first so a letter matches</label></li>
+      <li><label><input type="checkbox"> solve by substitution when one letter is on its own</label></li>
+      <li><label><input type="checkbox"> turn a story with two facts into two equations and solve it</label></li>
+      <li><label><input type="checkbox"> check my answer in both equations, and say what the crossing point of two lines means</label></li>
+      <li><label><input type="checkbox"> (Higher) solve a line and a parabola by substitution, giving both pairs of solutions</label></li>
+      <li><label><input type="checkbox"> (Higher) solve a line and the circle x&sup2; + y&sup2; = r&sup2; by substitution</label></li>
+      <li><label><input type="checkbox"> (Higher) read the crossing points of a line and a curve from a graph, and check them in both equations</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

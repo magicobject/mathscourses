@@ -1,0 +1,329 @@
+<main class="book ks3 ks3-y9" data-book-page="topic" data-topic="y9-combined-events">
+<section class="hero book-hero ks3-unit-hero">
+<div class="wrap" style="grid-template-columns:1fr;">
+<div>
+<span class="eyebrow">Year 9 &middot; Probability</span>
+<h1>Combined events</h1>
+<p class="lead">Two things happen one after the other: how likely is a particular pair? This unit shows how to use a grid, how to multiply and add probabilities, and how a tree diagram helps.</p>
+<p class="progress-line" data-topic-progress aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS3 Maths</a> <span aria-hidden="true">/</span> <span>Combined events</span></nav>
+{prereqs}
+{words}
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Warm-up: three quick ones</h2>
+<p class="intro">Three questions from earlier work that this unit uses. No marks.</p>
+<div class="q" data-answers="5/8" data-mode="value">
+<p class="qtext">A bag has 3 red counters and 5 blue counters. One is taken without looking. What is the probability that it is blue? Type it as a fraction.</p>
+<ol class="ladder"><li>The bottom of the fraction is the total number of counters.</li><li>The top is the number of blue counters.</li></ol>
+<ul class="wrong"><li data-if="5/3">You compared blue with red. The bottom of the fraction is all the counters.</li><li data-if="3/8">That is the probability of red, not blue.</li></ul>
+<div class="solution"><p>There are 8 counters and 5 are blue, so the probability is {frac:5/8}.</p></div>
+</div>
+<div class="q" data-answers="2/5" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Write {frac:12/30} in its simplest form.</p>
+<ol class="ladder"><li>Find a number that divides into both 12 and 30.</li><li>Keep dividing until no number divides into both.</li></ol>
+<ul class="wrong"><li data-if="6/15">Both numbers still divide by 3. Keep going.</li></ul>
+<div class="solution"><p>Divide the top and bottom by 6: {frac:12/30} = {frac:2/5}.</p></div>
+</div>
+<div class="q" data-answers="0.65" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> The probability of rain tomorrow is 0.35. What is the probability that it does not rain? Type it as a decimal.</p>
+<ol class="ladder"><li>Rain and no rain cover every possibility.</li><li>Their probabilities add up to 1.</li></ol>
+<ul class="wrong"><li data-if="0.35">That is the probability that it rains. Take it away from 1.</li></ul>
+<div class="solution"><p>{nb:1 &minus; 0.35 = 0.65}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>1. Probabilities from a grid</h2>
+<p class="muted">Questions tagged <b>Non-calculator</b> are for paper and your head. With no tag, use a calculator if you want to.</p>
+<div class="key">
+<p>When two things happen, a grid lists every pair of {term:outcome|outcomes}. Put one event across the top and the other down the side.</p>
+<p>If every cell is {term:equally-likely|equally likely}, the probability is the number of cells you want, written over the total number of cells.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y8-sample-spaces.html">Sample spaces</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>Spinner A has 3 equal sections numbered 1, 2 and 3. Spinner B has 4 equal sections numbered 1, 2, 3 and 4. Both are spun and the numbers are multiplied. What is the probability that the product is even? Give it in its simplest form.</p><div class="qtable-wide"><table class="key-table"><caption>Products of the two spinners (spinner B across the top)</caption><thead><tr><th scope="col">Spinner A</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th scope="row">2</th><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th scope="row">3</th><td>3</td><td>6</td><td>9</td><td>12</td></tr></tbody></table></div><ol class="steps"><li>The grid has {nb:3 &times; 4 = 12} cells, and every cell is equally likely, because each spinner has equal sections.</li><li>Count the even products: 2 and 4 in the first row, all 4 in the second row, and 6 and 12 in the third row. That is {nb:2 + 4 + 2 = 8} cells.</li><li>The probability is {frac:8/12}, which simplifies to {frac:2/3}, because both numbers divide by 4.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>A fair coin is flipped and a fair 4-sided dice numbered 1 to 4 is rolled. What is the probability of heads and an even number? Give it in its simplest form.</p><ol class="steps"><li>Count the cells in a grid with 2 rows (heads, tails) and 4 columns.</li><li>Count the cells with heads and an even number, then simplify.</li></ol><details class="check-line"><summary>Check my answer</summary><p>There are {nb:2 &times; 4 = 8} cells. Heads goes with 2 and with 4, so 2 cells. {frac:2/8} simplifies to {frac:1/4}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: probabilities from a grid</h2>
+<div class="q" data-answers="1/5" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Spinner A has 3 equal sections numbered 1 to 3. Spinner B has 5 equal sections numbered 1 to 5. Both are spun. What is the probability that they show the same number? Give it in its simplest form.</p>
+<ol class="ladder"><li>Draw a grid with 3 rows and 5 columns.</li><li>Which cells have the same number in the row and the column?</li></ol>
+<ul class="wrong"><li data-if="3/15">Both numbers still divide by 3. Keep going.</li><li data-if="3/8">You added 3 and 5 to find the number of cells. The grid has 3 rows of 5 cells.</li></ul>
+<div class="solution"><p>The matching pairs are 1 and 1, 2 and 2, and 3 and 3: 3 cells out of {nb:3 &times; 5 = 15}. {frac:3/15} = {frac:1/5}.</p></div>
+</div>
+<div class="q" data-answers="1/6" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A fair coin is flipped and a fair dice is rolled. What is the probability of tails and a number greater than 4? Give it in its simplest form.</p>
+<ol class="ladder"><li>Which numbers on a dice are greater than 4?</li><li>Count the cells with tails and one of those numbers, out of all the cells.</li></ol>
+<ul class="wrong"><li data-if="2/12">Both numbers still divide by 2. Keep going.</li></ul>
+<div class="solution"><p>The numbers 5 and 6 go with tails: 2 cells out of {nb:2 &times; 6 = 12}. {frac:2/12} = {frac:1/6}.</p></div>
+</div>
+<div class="q" data-answers="1/6" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Two fair dice are rolled. What is the probability that the scores are equal? Give it in its simplest form.</p>
+<ol class="ladder"><li>The grid has 36 cells.</li><li>Which cells have the same score on both dice?</li></ol>
+<ul class="wrong"><li data-if="6/36">Both numbers still divide by 6. Keep going.</li><li data-if="1/36">That is the probability of one particular pair, such as two sixes. Count every pair with equal scores.</li></ul>
+<div class="solution"><p>The pairs 1 and 1, 2 and 2 up to 6 and 6 are 6 cells out of 36. {frac:6/36} = {frac:1/6}.</p></div>
+</div>
+<div class="q" data-answers="3/20" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Spinner A has 4 equal sections numbered 1 to 4. Spinner B has 5 equal sections numbered 1 to 5. Both are spun and the numbers are added. What is the probability of a total of 7? Give it as a fraction.</p>
+<ol class="ladder"><li>The grid has 4 rows and 5 columns.</li><li>List the pairs that add to 7, keeping A fixed and changing B.</li></ol>
+<ul class="wrong"><li data-if="3/9">You added 4 and 5 to find the number of cells. The grid has 4 rows of 5 cells.</li></ul>
+<div class="solution"><p>The pairs are 2 and 5, 3 and 4, and 4 and 3: 3 cells out of {nb:4 &times; 5 = 20}. The probability is {frac:3/20}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>2. And: independent events</h2>
+<div class="key" data-say="Two events are independent if one happening does not change the chance of the other. For independent events, multiply: the probability of A and B equals the probability of A times the probability of B. Check that the answer is smaller than each separate probability, because both things have to happen.">
+<p>Two events are {term:independent-events|independent} if one happening does not change the chance of the other.</p>
+<p>For independent events, multiply: {nb:P(A and B) = P(A) &times; P(B)}.</p>
+<p>Check that the answer is smaller than each separate probability, because both things have to happen.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-probability-intro.html">Probability: the language and the scale</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>A fair coin is flipped and a fair dice is rolled. What is the probability of heads and a 6?</p><ol class="steps"><li>The coin does not change the dice, so the events are independent, because the result of one has no effect on the other.</li><li>The probability of heads is {frac:1/2} and the probability of a 6 is {frac:1/6}.</li><li>Multiply, because both must happen: {nb:1/2 &times; 1/6 = 1/12}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>A spinner has 5 equal sections, 3 red and 2 blue. A fair coin is flipped. What is the probability of red and heads?</p><ol class="steps"><li>Write the probability of red and the probability of heads.</li><li>Multiply them.</li></ol><details class="check-line"><summary>Check my answer</summary><p>The probability of red is {frac:3/5} and of heads is {frac:1/2}. {nb:3/5 &times; 1/2 = 3/10}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: and: independent events</h2>
+<div class="q" data-answers="1/18" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A fair dice is rolled twice. What is the probability that the first roll is a 4 or a 5 and the second roll is a 6? Give it in its simplest form.</p>
+<ol class="ladder"><li>Find the probability that the first roll is a 4 or a 5.</li><li>Multiply it by the probability that the second roll is a 6.</li></ol>
+<ul class="wrong"><li data-if="2/36">Both numbers still divide by 2. Keep going.</li><li data-if="1/2">You added {frac:2/6} and {frac:1/6}. For &ldquo;and&rdquo;, multiply the probabilities.</li></ul>
+<div class="solution"><p>{nb:2/6 &times; 1/6 = 2/36}, which simplifies to {frac:1/18}.</p></div>
+</div>
+<div class="q" data-answers="0.12" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> The probability that it rains on Saturday is 0.3. The probability that it rains on Sunday is 0.4. The two days are independent. What is the probability that it rains on both days? Type it as a decimal.</p>
+<ol class="ladder"><li>For both days, multiply the two probabilities.</li><li>Work out 3 &times; 4 first, then place the decimal point.</li></ol>
+<ul class="wrong"><li data-if="0.7">You added the probabilities. For &ldquo;and&rdquo;, multiply them.</li></ul>
+<div class="solution"><p>{nb:0.3 &times; 0.4 = 0.12}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Which pair of events is independent?</p>
+<ul class="options"><li data-why="Taking the first counter changes the counters left in the bag, so the second event is affected.">Taking a counter from a bag and then a second counter without putting the first back</li><li data-correct>Flipping a coin and rolling a dice</li><li data-why="If the card is a heart it must be red, so the first event changes the chance of the second.">A card being a heart and the same card being red</li></ul>
+<ol class="ladder"><li>Ask: does the first event change the chance of the second?</li><li>Look for a pair where the answer is no.</li></ol>
+<div class="solution"><p>A coin and a dice do not affect each other, so they are independent.</p></div>
+</div>
+<div class="q" data-answers="1/8" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A fair coin is flipped 3 times. What is the probability of 3 heads? Give it as a fraction.</p>
+<ol class="ladder"><li>Each flip is independent of the others.</li><li>Multiply the probability of heads three times.</li></ol>
+<ul class="wrong"><li data-if="3/2">You added {frac:1/2} three times. For &ldquo;and&rdquo;, multiply the probabilities.</li><li data-if="1/2">That is the probability of one head. All 3 flips must show heads.</li></ul>
+<div class="solution"><p>{nb:1/2 &times; 1/2 &times; 1/2 = 1/8}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>3. Or: mutually exclusive events</h2>
+<div class="key" data-say="Events are mutually exclusive if they cannot both happen at once. For these, add: the probability of A or B equals the probability of A plus the probability of B. Find the probability of something not happening by taking its probability from 1. Use a grid of all the outcomes to count the cells for each event.">
+<p>Events are {term:mutually-exclusive} if they cannot both happen at once. For these, add: {nb:P(A or B) = P(A) + P(B)}.</p>
+<p>Find the probability of something not happening by taking its probability from 1. Use a grid of all the outcomes to count the cells for each event.</p>
+</div>
+<div class="qtable-wide"><table class="key-table"><caption>Totals of two dice (second dice across the top)</caption><thead><tr><th scope="col">First dice</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">1</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th scope="row">2</th><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th scope="row">3</th><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th scope="row">4</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope="row">5</th><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr><tr><th scope="row">6</th><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr></tbody></table></div>
+<p class="muted">Not sure? Go back to <a href="y8-sample-spaces.html">Sample spaces</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>Two fair dice are rolled and the scores are added. What is the probability of a total of 7 or a total of 11? Give it in its simplest form.</p><ol class="steps"><li>A total of 7 and a total of 11 cannot both happen on one roll, because a roll has one total. So the events are mutually exclusive and we can add.</li><li>The grid shows 6 cells with a total of 7 and 2 cells with a total of 11, out of 36.</li><li>{nb:6/36 + 2/36 = 8/36}, which simplifies to {frac:2/9}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Two fair dice are rolled and the scores are added. What is the probability of a total of 2 or a total of 3? Give it in its simplest form.</p><ol class="steps"><li>Count the cells with a total of 2 and with a total of 3.</li><li>Add the probabilities and simplify.</li></ol><details class="check-line"><summary>Check my answer</summary><p>A total of 2 has 1 cell and a total of 3 has 2 cells. {nb:1/36 + 2/36 = 3/36}, which simplifies to {frac:1/12}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: or: mutually exclusive events</h2>
+<div class="q" data-answers="0.85" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A bus is on time with probability 0.6 and up to 5 minutes late with probability 0.25. These events cannot both happen. What is the probability that the bus is on time or up to 5 minutes late? Type it as a decimal.</p>
+<ol class="ladder"><li>The two events cannot both happen, so you can add.</li><li>Add 0.6 and 0.25.</li></ol>
+<ul class="wrong"><li data-if="0.35">You subtracted. For &ldquo;or&rdquo; with events that cannot both happen, add.</li><li data-if="0.15">That is the probability that the bus is neither of these. Add the two probabilities instead.</li></ul>
+<div class="solution"><p>{nb:0.6 + 0.25 = 0.85}.</p></div>
+</div>
+<div class="q" data-answers="0.15" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A bus is on time with probability 0.6 and up to 5 minutes late with probability 0.25. Every bus is in one of these groups or is more than 5 minutes late. What is the probability that a bus is more than 5 minutes late? Type it as a decimal.</p>
+<ol class="ladder"><li>The three groups cover every possibility.</li><li>Their probabilities add up to 1.</li></ol>
+<ul class="wrong"><li data-if="0.85">That is the probability that the bus is on time or up to 5 minutes late. Take it away from 1.</li></ul>
+<div class="solution"><p>{nb:0.6 + 0.25 = 0.85} and {nb:1 &minus; 0.85 = 0.15}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Two fair dice are rolled and the scores are added. Which pair of events is mutually exclusive?</p>
+<ul class="options"><li data-why="The roll 2 and 4 gives a total of 6 and both dice are even, so both can happen.">A total of 6 and both dice even</li><li data-correct>A total of 7 and both dice odd</li><li data-why="The roll 4 and 4 gives a total of 8 and a double, so both can happen.">A total of 8 and a double</li></ul>
+<ol class="ladder"><li>Look for a roll that fits both events in each pair.</li><li>If you can find one, the events are not mutually exclusive.</li></ol>
+<div class="solution"><p>Two odd numbers always add to an even total, so a total of 7 cannot happen with both dice odd.</p></div>
+</div>
+<div class="q" data-answers="1/4" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Two fair dice are rolled and the scores are added. What is the probability of a total of 5 or a total of 6? Give it in its simplest form.</p>
+<ol class="ladder"><li>Count the cells with a total of 5 and the cells with a total of 6.</li><li>Add the two probabilities, then simplify.</li></ol>
+<ul class="wrong"><li data-if="9/36">Both numbers still divide by 9. Keep going.</li><li data-if="5/36">That is the probability of a total of 6 only. A total of 5 counts too.</li></ul>
+<div class="solution"><p>A total of 5 has 4 cells and a total of 6 has 5 cells. {nb:4/36 + 5/36 = 9/36}, which simplifies to {frac:1/4}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>4. A first look at tree diagrams</h2>
+<div class="key">
+<p>A {term:tree-diagram} shows one event after another. Each branch has its probability written on it, and the probabilities from one point add up to 1.</p>
+<p>Multiply along the branches to find the probability of a path. Add the paths that give the result you want.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y8-sample-spaces.html">Sample spaces</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>Each of two buses is late with probability 0.2, independently. What is the probability that exactly one of them is late?</p><figure class="figure qfig"><svg viewBox="0 0 360 180" role="img" aria-labelledby="y9ce-w-t y9ce-w-d" class="geo-svg"><title id="y9ce-w-t">Tree diagram for two buses</title><desc id="y9ce-w-d">A tree diagram with two stages. From the start, the first branches are Late with probability 0.2 and On time with probability 0.8. From each of those, the second branches are again Late with probability 0.2 and On time with probability 0.8. The four ends are late and late, late and on time, on time and late, and on time and on time.</desc><line x1="14" y1="90" x2="120" y2="45" stroke="currentColor" stroke-width="1.8"/><line x1="14" y1="90" x2="120" y2="135" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="45" x2="250" y2="22" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="45" x2="250" y2="68" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="135" x2="250" y2="112" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="135" x2="250" y2="158" stroke="currentColor" stroke-width="1.8"/><text x="62" y="56" font-size="10.5" text-anchor="end" fill="currentColor">Late 0.2</text><text x="62" y="128" font-size="10.5" text-anchor="end" fill="currentColor">On time 0.8</text><text x="190" y="24" font-size="10.5" text-anchor="middle" fill="currentColor">Late 0.2</text><text x="190" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">On time 0.8</text><text x="190" y="114" font-size="10.5" text-anchor="middle" fill="currentColor">Late 0.2</text><text x="190" y="160" font-size="10.5" text-anchor="middle" fill="currentColor">On time 0.8</text><text x="262" y="25.5" font-size="10.5" text-anchor="start" fill="currentColor">Late, late</text><text x="262" y="71.5" font-size="10.5" text-anchor="start" fill="currentColor">Late, on time</text><text x="262" y="115.5" font-size="10.5" text-anchor="start" fill="currentColor">On time, late</text><text x="262" y="161.5" font-size="10.5" text-anchor="start" fill="currentColor">On time, on time</text><circle cx="14" cy="90" r="3" fill="currentColor"/></svg></figure><ol class="steps"><li>Exactly one late happens in two ways: late then on time, or on time then late.</li><li>Multiply along each path, because each path needs both events: {nb:0.2 &times; 0.8 = 0.16} for each.</li><li>The two paths cannot both happen, so add them: {nb:0.16 + 0.16 = 0.32}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Each of two traffic lights is green with probability 0.7, independently. What is the probability that exactly one of them is green?</p><ol class="steps"><li>Find the probability that it is not green, then multiply along the two paths that give exactly one green.</li><li>Add the two paths.</li></ol><details class="check-line"><summary>Check my answer</summary><p>The probability of not green is {nb:1 &minus; 0.7 = 0.3}. Each path is {nb:0.7 &times; 0.3 = 0.21}, so the total is {nb:0.21 + 0.21 = 0.42}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: tree diagrams</h2>
+<div class="q" data-answers="0.24" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A spinner lands on red with probability 0.6. It is spun twice. What is the probability of red and then not red? Type it as a decimal.</p>
+<figure class="figure qfig"><svg viewBox="0 0 360 180" role="img" aria-labelledby="y9ce-c-t y9ce-c-d" class="geo-svg"><title id="y9ce-c-t">Tree diagram for two spins</title><desc id="y9ce-c-d">A tree diagram with two stages. From the start, the first branches are Red with probability 0.6 and Not red with probability 0.4. From each of those, the second branches are again Red with probability 0.6 and Not red with probability 0.4. The four ends are red and red, red and not red, not red and red, and not red and not red.</desc><line x1="14" y1="90" x2="120" y2="45" stroke="currentColor" stroke-width="1.8"/><line x1="14" y1="90" x2="120" y2="135" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="45" x2="250" y2="22" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="45" x2="250" y2="68" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="135" x2="250" y2="112" stroke="currentColor" stroke-width="1.8"/><line x1="120" y1="135" x2="250" y2="158" stroke="currentColor" stroke-width="1.8"/><text x="62" y="56" font-size="10.5" text-anchor="end" fill="currentColor">Red 0.6</text><text x="62" y="128" font-size="10.5" text-anchor="end" fill="currentColor">Not red 0.4</text><text x="190" y="24" font-size="10.5" text-anchor="middle" fill="currentColor">Red 0.6</text><text x="190" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">Not red 0.4</text><text x="190" y="114" font-size="10.5" text-anchor="middle" fill="currentColor">Red 0.6</text><text x="190" y="160" font-size="10.5" text-anchor="middle" fill="currentColor">Not red 0.4</text><text x="262" y="25.5" font-size="10.5" text-anchor="start" fill="currentColor">Red, red</text><text x="262" y="71.5" font-size="10.5" text-anchor="start" fill="currentColor">Red, not red</text><text x="262" y="115.5" font-size="10.5" text-anchor="start" fill="currentColor">Not red, red</text><text x="262" y="161.5" font-size="10.5" text-anchor="start" fill="currentColor">Not red, not red</text><circle cx="14" cy="90" r="3" fill="currentColor"/></svg></figure>
+<ol class="ladder"><li>Follow the path that goes red, then not red.</li><li>Multiply the two probabilities on that path.</li></ol>
+<ul class="wrong"><li data-if="0.36">You used red on both branches. The second branch of this path is not red.</li></ul>
+<div class="solution"><p>{nb:0.6 &times; 0.4 = 0.24}.</p></div>
+</div>
+<div class="q" data-answers="9/16" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A bag has 1 blue counter and 3 green counters. A counter is taken, put back, and a second counter is taken. What is the probability that both are green? Give it as a fraction.</p>
+<ol class="ladder"><li>The first counter is put back, so the two draws are independent.</li><li>Multiply the probability of green by itself.</li></ol>
+<ul class="wrong"><li data-if="6/8">You added the tops and the bottoms. For &ldquo;and&rdquo;, multiply the probabilities.</li></ul>
+<div class="solution"><p>{nb:3/4 &times; 3/4 = 9/16}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">How do you use the probabilities on a tree diagram to find the chance of a result that can happen in two ways?</p>
+<ul class="options"><li data-why="The order is the other way round: multiply along a path first.">Add along the branches of each path, then multiply the paths together.</li><li data-correct>Multiply along the branches of each path, then add the paths.</li><li data-why="Probabilities from different paths are added, not multiplied.">Multiply every probability on the whole diagram together.</li></ul>
+<ol class="ladder"><li>A single path is &ldquo;this and then that&rdquo;.</li><li>Two paths that cannot both happen are &ldquo;this or that&rdquo;.</li></ol>
+<div class="solution"><p>&ldquo;And&rdquo; along a path means multiply. &ldquo;Or&rdquo; between paths means add.</p></div>
+</div>
+<div class="q" data-answers="0.45" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Two independent events have probabilities of 0.1 and 0.5. What is the probability that neither of them happens? Type it as a decimal.</p>
+<ol class="ladder"><li>Find the probability that each event does not happen.</li><li>Multiply those two probabilities.</li></ol>
+<ul class="wrong"><li data-if="0.05">That is the probability that both events happen. You need the probability that neither does.</li><li data-if="0.4">You subtracted 0.5 from 0.9. For &ldquo;and&rdquo;, multiply the probabilities.</li></ul>
+<div class="solution"><p>Not happening has probabilities {nb:1 &minus; 0.1 = 0.9} and {nb:1 &minus; 0.5 = 0.5}. {nb:0.9 &times; 0.5 = 0.45}.</p></div>
+</div>
+</div>
+</section>
+
+<section class="flip-section">
+<div class="wrap narrow">
+<h2>Flip it: run it backwards</h2>
+<p>So far you started with separate probabilities and found the chance of both. Now you start with the chance of both and work back to one of the separate probabilities.</p>
+<div class="flip-grid">
+<div class="flip-side"><h3>Forwards</h3><p>Two independent events have probabilities 0.8 and 0.25, so the probability of both is {nb:0.8 &times; 0.25 = 0.2}.</p></div>
+<div class="flip-side"><h3>Backwards</h3><p>The probability of both is 0.2 and one event has probability 0.8, so the other has probability {nb:0.2 &divide; 0.8 = 0.25}.</p></div>
+</div>
+<div class="q" data-answers="0.4" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Two independent events A and B both happen with probability 0.12. The probability of A is 0.3. What is the probability of B? Type it as a decimal.</p>
+<ol class="ladder"><li>The probability of both is the probability of A multiplied by the probability of B.</li><li>Undo the multiplication.</li></ol>
+<ul class="wrong"><li data-if="0.42">You added 0.12 and 0.3. The probabilities were multiplied, so divide to go back.</li><li data-if="0.18">You subtracted. The probabilities were multiplied, so divide to go back.</li></ul>
+<div class="solution"><p>{nb:0.12 &divide; 0.3 = 0.4}.</p></div>
+</div>
+<div class="q" data-answers="3" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> On a grid of all 36 pairs from two dice, an event has a probability of {frac:1/12}. How many cells of the grid does it have? Type the number.</p>
+<ol class="ladder"><li>The probability is the number of cells for the event, over 36.</li><li>Write {frac:1/12} with a bottom number of 36.</li></ol>
+<ul class="wrong"><li data-if="12">That is the bottom number of the fraction. The grid has 36 cells, so scale up the fraction.</li></ul>
+<div class="solution"><p>{frac:1/12} = {frac:3/36}, so the event has 3 cells.</p></div>
+</div>
+<div class="q" data-answers="0.5" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> A counter is taken from a bag and put back, and then a second counter is taken. The probability of two red counters is 0.25. What is the probability of red on one draw? Type it as a decimal.</p>
+<ol class="ladder"><li>Both draws have the same probability of red.</li><li>What number multiplied by itself gives 0.25?</li></ol>
+<ul class="wrong"><li data-if="0.125">You halved 0.25. The two probabilities are multiplied, so find the number that multiplies by itself to make 0.25.</li></ul>
+<div class="solution"><p>{nb:0.5 &times; 0.5 = 0.25}, so the probability of red is 0.5.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Spot the mistake</h2>
+<p class="intro">Each of these students made a slip. Find what went wrong.</p>
+<div class="q" data-type="mc">
+<p class="qtext">Lucy says the probability of tails on a coin and a 5 on a dice is {nb:1/2 + 1/6 = 4/6}. What went wrong?</p>
+<ul class="options"><li data-correct>She added, but both events must happen, so she should multiply.</li><li data-why="Both events must happen, so the probabilities are multiplied, not subtracted.">She should have subtracted {frac:1/6} from {frac:1/2}.</li><li data-why="Probabilities are added for &ldquo;or&rdquo; with events that cannot both happen, not for &ldquo;and&rdquo;.">Nothing is wrong, because probabilities are always added.</li></ul>
+<ol class="ladder"><li>Is it &ldquo;and&rdquo; or &ldquo;or&rdquo;?</li><li>Which operation goes with &ldquo;and&rdquo; for independent events?</li></ol>
+<div class="solution"><p>{nb:1/2 &times; 1/6 = 1/12}. The probability of both can never be bigger than the probability of tails on its own, and 4/6 is.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Amira draws a grid for two spinners with 5 and 2 equal sections and says it has {nb:5 + 2 = 7} cells. What went wrong?</p>
+<ul class="options"><li data-correct>She should multiply, because each section pairs with each section.</li><li data-why="The grid has one cell for every pair, not one for every section.">Nothing is wrong, because each spinner adds its own cells to the grid.</li><li data-why="The cells come from pairing sections, which means multiplying, not subtracting.">She should have subtracted 2 from 5 to find the cells.</li></ul>
+<ol class="ladder"><li>Each section of one spinner can go with any section of the other.</li><li>How many pairs is that?</li></ol>
+<div class="solution"><p>{nb:5 &times; 2 = 10} cells.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="A bag has 3 red and 5 blue counters. Tariq takes out a counter and keeps it, then takes a second. He says the probability of two reds is 3 eighths times 3 eighths. What went wrong?">A bag has 3 red and 5 blue counters. Tariq takes out a counter and keeps it, then takes a second. He says the probability of two reds is {nb:3/8 &times; 3/8}. What went wrong?</p>
+<ul class="options"><li data-correct>After one red is kept, the second draw has fewer red counters in the bag.</li><li data-why="For &ldquo;and&rdquo;, probabilities are multiplied, so that part is right.">He should have added the two fractions, not multiplied.</li><li data-why="The second draw is from the counters left, which is fewer than 8, not more.">The bag has 8 counters, so the second fraction should be {frac:3/16}.</li></ul>
+<ol class="ladder"><li>Does the first draw change what is left in the bag?</li><li>How many counters are left, and how many are red?</li></ol>
+<div class="solution"><p>After a red counter is kept there are 7 counters and 2 are red, so the second probability is {frac:2/7}. The events are not independent.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Always, sometimes or never?</h2>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext">&ldquo;The probability that two independent events both happen is bigger than the probability of either of them on its own.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Try 0.5 and 0.4. Multiply them and compare with each.">Always</li><li data-why="Multiplying by a probability between 0 and 1 makes a number smaller. Is there a case where it does not?">Sometimes</li><li data-correct>Never</li></ul>
+<ol class="ladder"><li>Try some numbers, such as 0.5 and 0.4.</li><li>Multiply them, then compare the answer with each.</li></ol>
+<div class="solution"><p>Both events have to happen, so the probability is never bigger than either on its own. Multiplying by a fraction less than 1 makes it smaller. It is never true.</p></div>
+</div>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext">&ldquo;The probability of A and B is the probability of A multiplied by the probability of B.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Try taking two counters from a bag without putting the first back. Does multiplying the original fractions work?">Always</li><li data-correct>Sometimes</li><li data-why="Try a coin and a dice. Does multiplying work?">Never</li></ul>
+<ol class="ladder"><li>Think about independent events.</li><li>Then think about events where the first changes the second.</li></ol>
+<div class="solution"><p>Multiplying works when the events are independent, such as a coin and a dice. It does not work when one event changes the other. It is sometimes true.</p></div>
+</div>
+<div class="key explain"><p><b>Explain it:</b> in your own words, explain why the probability of getting two heads in a row is smaller than the probability of getting one head.</p><p>Write one or two sentences first. Then open Check my answer.</p></div>
+<details class="check-line"><summary>Check my answer</summary><p>Did you say&hellip;?</p><ul class="say-list" data-checklist="say-y9-combined-events"><li><label><input type="checkbox"> The probability of one head is {frac:1/2}.</label></li><li><label><input type="checkbox"> To get two heads in a row both flips have to be heads, so we multiply: {nb:1/2 &times; 1/2 = 1/4}.</label></li><li><label><input type="checkbox"> Multiplying by a fraction less than 1 makes a number smaller, so {frac:1/4} is less than {frac:1/2}.</label></li></ul></details>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Challenge</h2>
+<p class="intro">These go a step further than the rest of the unit.</p>
+<div class="q" data-answers="11/36" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-challenge">Challenge</span> Two fair dice are rolled. What is the probability of at least one 6? Give it as a fraction.</p>
+<ol class="ladder"><li>At least one 6 means one or both dice show a 6.</li><li>It may be quicker to find the probability that neither dice shows a 6, and take it from 1.</li></ol>
+<ul class="wrong"><li data-if="1/3">You added {frac:1/6} and {frac:1/6}. That counts the roll with two sixes twice, so the answer is a little smaller.</li><li data-if="25/36">That is the probability of no sixes. You need the probability of at least one.</li></ul>
+<div class="solution"><p>Neither dice shows a 6 with probability {nb:5/6 &times; 5/6 = 25/36}. So at least one 6 has probability {nb:1 &minus; 25/36 = 11/36}.</p></div>
+</div>
+<div class="q" data-answers="290" data-mode="value">
+<p class="qtext"><span class="qtag qtag-challenge">Problem</span> A factory tests every phone. A phone passes the screen test with probability 0.95 and passes the battery test with probability 0.9, independently. Out of 2000 phones, how many are expected to fail at least one test?</p>
+<ol class="ladder"><li>First find the probability that a phone passes both tests.</li><li>Then find the probability that it fails at least one, and use it with the 2000 phones.</li></ol>
+<ul class="wrong"><li data-if="1710">That is the number expected to pass both tests. You need the number that fail at least one.</li><li data-if="300">You added the probabilities of failing each test, which counts the phones that fail both twice.</li></ul>
+<div class="solution"><p>A phone passes both with probability {nb:0.95 &times; 0.9 = 0.855}. It fails at least one with probability {nb:1 &minus; 0.855 = 0.145}. {nb:0.145 &times; 2000 = 290} phones.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>I can&hellip;</h2>
+<ul class="ican" data-checklist="ican-y9-combined-events">
+<li><label><input type="checkbox"> use a grid to find the probability of a pair of outcomes</label></li>
+<li><label><input type="checkbox"> multiply the probabilities of independent events for &ldquo;and&rdquo;</label></li>
+<li><label><input type="checkbox"> add the probabilities of mutually exclusive events for &ldquo;or&rdquo;</label></li>
+<li><label><input type="checkbox"> say when two events are not independent</label></li>
+<li><label><input type="checkbox"> use a tree diagram to find the probability of a result with more than one path</label></li>
+</ul>
+{know-more}
+{unlocks}
+</div>
+</section>
+</main>

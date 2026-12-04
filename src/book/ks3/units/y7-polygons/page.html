@@ -1,0 +1,335 @@
+<main class="book ks3 ks3-y7" data-book-page="topic" data-topic="y7-polygons">
+<section class="hero book-hero ks3-unit-hero">
+<div class="wrap" style="grid-template-columns:1fr;">
+<div>
+<span class="eyebrow">Year 7 &middot; Geometry</span>
+<h1>Polygons</h1>
+<p class="lead">A polygon can be split into triangles, and that gives its angles. This unit finds the angles of any polygon, and the number of sides from an angle.</p>
+<p class="progress-line" data-topic-progress aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS3 Maths</a> <span aria-hidden="true">/</span> <span>Polygons</span></nav>
+{prereqs}
+{words}
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Warm-up: three quick ones</h2>
+<p class="intro">Three questions from earlier work that this unit uses. No marks.</p>
+<div class="q" data-answers="63" data-mode="value">
+<p class="qtext">Two angles of a triangle are 38&deg; and 79&deg;. Find the third angle.</p>
+<ol class="ladder"><li>The three angles of a triangle add up to 180 degrees.</li><li>Add the two you know, then subtract from 180.</li></ol>
+<ul class="wrong"><li data-if="117">That is the two known angles added together. Now subtract that total from 180.</li><li data-if="142">That is {nb:180 &minus; 38}. You also need to take away the 79 degree angle.</li></ul>
+<div class="solution"><p>{nb:38 + 79 = 117}, and {nb:180 &minus; 117 = 63}. The third angle is 63&deg;.</p></div>
+</div>
+<div class="q" data-answers="75" data-mode="value">
+<p class="qtext">Three angles of a quadrilateral are 95&deg;, 80&deg; and 110&deg;. Find the fourth angle.</p>
+<ol class="ladder"><li>The four angles of a quadrilateral add up to 360 degrees.</li><li>Add the three you know, then subtract from 360.</li></ol>
+<ul class="wrong"><li data-if="285">That is the three known angles added together. Now subtract that total from 360.</li><li data-if="185">You left out the 110 degree angle. Take all three known angles away from 360.</li></ul>
+<div class="solution"><p>{nb:95 + 80 + 110 = 285}, and {nb:360 &minus; 285 = 75}. The fourth angle is 75&deg;.</p></div>
+</div>
+<div class="q" data-answers="8" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext">Solve {nb:2n + 5 = 21}.</p>
+<ol class="ladder"><li>The last thing done to n was adding 5. Undo that first.</li><li>Then undo the multiplication by 2.</li></ol>
+<ul class="wrong"><li data-if="13">You added 5 to 21. To undo adding 5, take 5 away.</li><li data-if="16">That is what 2n equals. One more step gets back to n.</li></ul>
+<div class="solution"><p>{nb:21 &minus; 5 = 16}, then {nb:16 &divide; 2 = 8}. So {nb:n = 8}. Check: {nb:2 &times; 8 + 5 = 21}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>1. The angles of any polygon</h2>
+<div class="key">
+<p>A {term:polygon} is a flat shape with straight sides. Draw diagonals from one corner to the others. A polygon with n sides splits into {nb:n &minus; 2} triangles.</p>
+<p>Each triangle has angles that add up to 180&deg;, so the angles of the polygon add up to {nb:(n &minus; 2) &times; 180}&deg;.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-triangles-quads.html">Triangles and quadrilaterals</a>.</p>
+<p class="muted"><b>Names of polygons:</b> 5 sides pentagon, 6 hexagon, 7 heptagon, 8 octagon, 9 nonagon, 10 decagon, 12 dodecagon.</p>
+<div class="worked"><h3>Worked example</h3><p>Find the sum of the interior angles of a hexagon.</p><figure class="figure qfig"><svg viewBox="0 0 220 170" role="img" aria-labelledby="figa-t figa-d" class="geo-svg"><title id="figa-t">A hexagon split by diagonals</title><desc id="figa-d">A regular hexagon with three dashed lines, called diagonals, drawn from one corner to each of the corners that are not next to it.</desc><polygon points="110,32 64.1,58.5 64.1,111.5 110,138 155.9,111.5 155.9,58.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="110" y1="32" x2="64.1" y2="111.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="110" y1="32" x2="110" y2="138" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="110" y1="32" x2="155.9" y2="111.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/></svg></figure>
+<ol class="steps"><li>A hexagon has 6 sides. Diagonals from one corner split it into {nb:6 &minus; 2 = 4} triangles, because the two sides next to that corner do not start a new triangle each.</li><li>Each triangle has angles that add up to 180&deg;, so the total is {nb:4 &times; 180 = 720}.</li><li>The interior angles of a hexagon add up to 720&deg;.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Find the sum of the interior angles of an octagon.</p><figure class="figure qfig"><svg viewBox="0 0 220 170" role="img" aria-labelledby="figb-t figb-d" class="geo-svg"><title id="figb-t">An octagon split by diagonals</title><desc id="figb-d">A regular octagon with dashed lines, called diagonals, drawn from one corner to each of the corners that are not next to it.</desc><polygon points="110,32 72.5,47.5 57,85 72.5,122.5 110,138 147.5,122.5 163,85 147.5,47.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="110" y1="32" x2="57" y2="85" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="110" y1="32" x2="72.5" y2="122.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="110" y1="32" x2="110" y2="138" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="110" y1="32" x2="147.5" y2="122.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="110" y1="32" x2="163" y2="85" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/></svg></figure>
+<ol class="steps"><li>An octagon has 8 sides. Number of triangles: {nb:8 &minus; 2 = &hellip;}.</li><li>Multiply by 180&deg;.</li></ol><details class="check-line"><summary>Check my answer</summary><p>{nb:8 &minus; 2 = 6} triangles, and {nb:6 &times; 180 = 1080}. The interior angles of an octagon add up to 1080&deg;.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: angle sums of polygons</h2>
+<div class="q" data-answers="540" data-mode="value">
+<p class="qtext">Find the sum of the interior angles of a pentagon.</p>
+<ol class="ladder"><li>A pentagon has 5 sides. How many triangles do diagonals from one corner make?</li><li>Multiply the number of triangles by 180.</li></ol>
+<ul class="wrong"><li data-if="900">That is {nb:5 &times; 180}. The number of triangles is two fewer than the number of sides.</li><li data-if="720">That is {nb:4 &times; 180}. A pentagon splits into one fewer triangle than that.</li></ul>
+<div class="solution"><p>{nb:5 &minus; 2 = 3} triangles, and {nb:3 &times; 180 = 540}. The sum is 540&deg;.</p></div>
+</div>
+<div class="q" data-answers="1440" data-mode="value">
+<p class="qtext">Find the sum of the interior angles of a polygon with 10 sides.</p>
+<ol class="ladder"><li>The number of triangles is two fewer than the number of sides.</li><li>Multiply the number of triangles by 180.</li></ol>
+<ul class="wrong"><li data-if="1800">That is {nb:10 &times; 180}. The number of triangles is two fewer than the number of sides.</li><li data-if="1620">That is {nb:9 &times; 180}. The number of triangles is two fewer than the number of sides, not one fewer.</li></ul>
+<div class="solution"><p>{nb:10 &minus; 2 = 8} triangles, and {nb:8 &times; 180 = 1440}. The sum is 1440&deg;.</p></div>
+</div>
+<div class="q" data-answers="115" data-mode="value">
+<p class="qtext">Four of the angles of a pentagon are 100&deg;, 110&deg;, 120&deg; and 95&deg;. Find the fifth angle.</p>
+<ol class="ladder"><li>First find the sum of the angles of a pentagon.</li><li>Add the four angles you know, then subtract from that sum.</li></ol>
+<ul class="wrong"><li data-if="425">That is the four known angles added together. Now subtract that total from the sum for a pentagon.</li></ul>
+<div class="solution"><p>The sum for a pentagon is {nb:3 &times; 180 = 540}. {nb:100 + 110 + 120 + 95 = 425}, and {nb:540 &minus; 425 = 115}. The fifth angle is 115&deg;.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">How many triangles do diagonals from one corner split a polygon with 9 sides into?</p>
+<ul class="options"><li data-why="That is one triangle for each side. The two sides next to the chosen corner do not each start a new triangle.">9</li><li data-correct>7</li><li data-why="That is one fewer than the number of sides. It is two fewer.">8</li></ul>
+<ol class="ladder"><li>A polygon with n sides makes n minus 2 triangles.</li><li>Put 9 in place of n.</li></ol>
+<div class="solution"><p>{nb:9 &minus; 2 = 7}. A polygon with 9 sides splits into 7 triangles.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>2. Interior angles of regular polygons</h2>
+<div class="key">
+<p>A {term:regular-polygon|regular polygon} has equal sides and equal angles. An {term:interior-angle} is an angle inside the shape, at a corner.</p>
+<p>Find the sum of the interior angles, then share it between the corners:</p>
+<p>{nb:each interior angle = sum &divide; n}</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="../ks2/y5-shapes.html">3D shapes and regular polygons</a>.</p>
+
+<div class="worked"><h3>Worked example</h3><p>Find each interior angle of a regular hexagon.</p><ol class="steps"><li>The sum of the interior angles of a hexagon is {nb:4 &times; 180 = 720}.</li><li>A regular hexagon has 6 equal angles, because all its angles are equal and it has 6 corners.</li><li>Each angle is {nb:720 &divide; 6 = 120}. Each interior angle is 120&deg;.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Find each interior angle of a regular octagon.</p><ol class="steps"><li>The sum of the interior angles of an octagon is {nb:6 &times; 180 = &hellip;}.</li><li>A regular octagon has 8 equal angles. Share the sum between them.</li></ol><details class="check-line"><summary>Check my answer</summary><p>{nb:6 &times; 180 = 1080}, and {nb:1080 &divide; 8 = 135}. Each interior angle is 135&deg;.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: regular polygons</h2>
+<div class="q" data-answers="108" data-mode="value">
+<p class="qtext">Find each interior angle of a regular pentagon.</p>
+<ol class="ladder"><li>First find the sum of the interior angles of a pentagon.</li><li>Share the sum between the 5 equal angles.</li></ol>
+<ul class="wrong"><li data-if="540">That is the sum of all five angles. Share it between the five.</li><li data-if="120">That is the angle of a regular hexagon. Check how many sides a pentagon has.</li></ul>
+<div class="solution"><p>The sum is {nb:3 &times; 180 = 540}. {nb:540 &divide; 5 = 108}. Each interior angle is 108&deg;.</p></div>
+</div>
+<div class="q" data-answers="140" data-mode="value">
+<p class="qtext">Find each interior angle of a regular nonagon (9 sides).</p>
+<ol class="ladder"><li>A polygon with 9 sides splits into 7 triangles. What is the sum?</li><li>Share the sum between the 9 equal angles.</li></ol>
+<ul class="wrong"><li data-if="1260">That is the sum of all nine angles. Share it between the nine.</li></ul>
+<div class="solution"><p>The sum is {nb:7 &times; 180 = 1260}. {nb:1260 &divide; 9 = 140}. Each interior angle is 140&deg;.</p></div>
+</div>
+<div class="q" data-answers="150" data-mode="value">
+<p class="qtext">The interior angles of a regular polygon with 12 sides add up to 1800&deg;. How big is each interior angle?</p>
+<ol class="ladder"><li>The 12 angles are all equal.</li><li>Share the total between the 12 angles.</li></ol>
+<ul class="wrong"><li data-if="1800">That is the sum of all twelve angles. Share it between the twelve.</li></ul>
+<div class="solution"><p>{nb:1800 &divide; 12 = 150}. Each interior angle is 150&deg;.</p></div>
+</div>
+<div class="q" data-answers="60" data-mode="value">
+<p class="qtext">The regular polygon with 3 sides is the equilateral triangle. How big is each of its interior angles?</p>
+<ol class="ladder"><li>The sum of the angles of a triangle is 180 degrees.</li><li>Share the sum between the 3 equal angles.</li></ol>
+<ul class="wrong"><li data-if="180">That is the sum of all three angles. Share it between the three.</li><li data-if="90">That is {nb:180 &divide; 2}. A triangle has 3 corners.</li></ul>
+<div class="solution"><p>{nb:180 &divide; 3 = 60}. Each interior angle is 60&deg;.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>3. Exterior angles</h2>
+<p class="muted">Questions tagged <b>Non-calculator</b> are for paper and your head. With no tag, use a calculator if you want to.</p><div class="key">
+<p>An {term:exterior-angle} is the angle you turn through at a corner, when one side is extended in a straight line.</p>
+<p>Walk once round any convex polygon and you turn through one full turn, so the exterior angles add up to 360&deg;.</p>
+<p>At a corner, the interior and exterior angles lie on a straight line, so they add up to 180&deg;.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-angles-basic.html">Measuring and drawing angles</a>.</p>
+
+<div class="worked"><h3>Worked example</h3><p>A regular polygon has 10 sides. Find (a) each exterior angle and (b) each interior angle.</p><figure class="figure qfig"><svg viewBox="0 0 220 170" role="img" aria-labelledby="figc-t figc-d" class="geo-svg"><title id="figc-t">A regular polygon with one side extended</title><desc id="figc-d">A regular ten-sided polygon. One side is extended in a straight line past a corner. The angle between that extension and the next side, outside the polygon, is marked with a question mark.</desc><polygon points="110,32 78.8,42.1 59.6,68.6 59.6,101.4 78.8,127.9 110,138 141.2,127.9 160.4,101.4 160.4,68.6 141.2,42.1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="78.8" y1="42.1" x2="57" y2="49.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 63.6 47.1 A 16 16 0 0 0 69.4 55.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.85"/><text x="54.6" y="59.8" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></svg></figure>
+<ol class="steps"><li>(a) The 10 exterior angles are equal and add up to 360&deg;, because they make one full turn. Each is {nb:360 &divide; 10 = 36}&deg;.</li><li>(b) An interior angle and the exterior angle at the same corner lie on a straight line, because the side is extended. So the interior angle is {nb:180 &minus; 36 = 144}&deg;.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>A regular polygon has 20 sides. Find (a) each exterior angle and (b) each interior angle.</p><ol class="steps"><li>(a) The 20 exterior angles are equal and add up to 360&deg;: {nb:360 &divide; 20 = &hellip;}.</li><li>(b) The interior and exterior angles add up to 180&deg;.</li></ol><details class="check-line"><summary>Check my answer</summary><p>(a) {nb:360 &divide; 20 = 18}, so each exterior angle is 18&deg;. (b) {nb:180 &minus; 18 = 162}, so each interior angle is 162&deg;.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: exterior angles</h2>
+<div class="q" data-answers="60" data-mode="value">
+<p class="qtext" data-say="Find the size of the exterior angle marked with a question mark on this regular polygon, which has 6 sides.">Find the size of the exterior angle marked with a question mark on this regular polygon.</p>
+<figure class="figure qfig"><svg viewBox="0 0 220 170" role="img" aria-labelledby="figd-t figd-d" class="geo-svg"><title id="figd-t">A regular polygon with one side extended</title><desc id="figd-d">A regular polygon with six equal sides. One side is extended in a straight line past a corner. The angle between that extension and the next side, outside the polygon, is marked with a question mark.</desc><polygon points="110,32 64.1,58.5 64.1,111.5 110,138 155.9,111.5 155.9,58.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="64.1" y1="58.5" x2="32" y2="77.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 50.2 66.5 A 16 16 0 0 0 64.1 74.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.85"/><text x="49.1" y="84.5" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></svg></figure>
+<ol class="ladder"><li>Count the sides of the polygon. The exterior angles are all equal.</li><li>The exterior angles add up to a full turn.</li></ol>
+<ul class="wrong"><li data-if="120">That is the interior angle. The question mark is outside the polygon.</li><li data-if="720">That is the sum of the interior angles. The exterior angles add up to a full turn.</li></ul>
+<div class="solution"><p>The polygon has 6 sides, so each exterior angle is {nb:360 &divide; 6 = 60}&deg;.</p></div>
+</div>
+<div class="q" data-answers="20" data-mode="value">
+<p class="qtext">Find each exterior angle of a regular polygon with 18 sides.</p>
+<ol class="ladder"><li>The exterior angles are equal.</li><li>They add up to a full turn.</li></ol>
+<ul class="wrong"><li data-if="160">That is the interior angle. An exterior angle is what is left of 180.</li></ul>
+<div class="solution"><p>{nb:360 &divide; 18 = 20}. Each exterior angle is 20&deg;.</p></div>
+</div>
+<div class="q" data-answers="165" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Find each interior angle of a regular polygon with 24 sides.</p>
+<ol class="ladder"><li>Find an exterior angle first.</li><li>The interior and exterior angles at a corner add up to 180 degrees.</li></ol>
+<ul class="wrong"><li data-if="15">That is the exterior angle. The question asks for the interior angle.</li><li data-if="345">That is {nb:360 &minus; 15}. The interior angle is what is left of 180, not of 360.</li></ul>
+<div class="solution"><p>{nb:360 &divide; 24 = 15} for each exterior angle. {nb:180 &minus; 15 = 165}. Each interior angle is 165&deg;.</p></div>
+</div>
+<div class="q" data-answers="115" data-mode="value">
+<p class="qtext">Three exterior angles of a quadrilateral are 80&deg;, 95&deg; and 70&deg;. Find the fourth exterior angle.</p>
+<ol class="ladder"><li>The exterior angles of any convex polygon add up to a full turn.</li><li>Add the three you know, then subtract from the full turn.</li></ol>
+<ul class="wrong"><li data-if="245">That is the three known angles added together. Now subtract that total from 360.</li></ul>
+<div class="solution"><p>{nb:80 + 95 + 70 = 245}, and {nb:360 &minus; 245 = 115}. The fourth exterior angle is 115&deg;.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>4. Finding the number of sides</h2>
+<div class="key">
+<p>If you know an exterior angle of a regular polygon: {nb:n = 360 &divide; exterior angle}.</p>
+<p>If you know an interior angle, find the exterior angle first: {nb:180 &minus; interior angle}.</p>
+<p>If you know the sum of the interior angles, solve {nb:(n &minus; 2) &times; 180 = sum}.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-solve-linear.html">Solving linear equations</a>.</p>
+
+<div class="worked"><h3>Worked example</h3><p>Each exterior angle of a regular polygon is 45&deg;. How many sides does it have?</p><ol class="steps"><li>The exterior angles are equal and add up to 360&deg;, because they make one full turn.</li><li>The number of sides is the number of equal turns that make a full turn: {nb:360 &divide; 45 = 8}.</li><li>The polygon has 8 sides. It is a regular octagon.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Each interior angle of a regular polygon is 150&deg;. How many sides does it have?</p><ol class="steps"><li>Find the exterior angle first: {nb:180 &minus; 150 = &hellip;}.</li><li>Then {nb:n = 360 &divide; exterior angle}.</li></ol><details class="check-line"><summary>Check my answer</summary><p>{nb:180 &minus; 150 = 30}, and {nb:360 &divide; 30 = 12}. The polygon has 12 sides.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: number of sides</h2>
+<div class="q" data-answers="5" data-mode="value">
+<p class="qtext">Each exterior angle of a regular polygon is 72&deg;. How many sides does it have? Type the number.</p>
+<ol class="ladder"><li>The exterior angles add up to 360 degrees.</li><li>How many angles of 72 degrees make a full turn?</li></ol>
+<ul class="wrong"><li data-if="288">That is {nb:360 &minus; 72}. The number of sides is how many exterior angles make a full turn.</li></ul>
+<div class="solution"><p>{nb:360 &divide; 72 = 5}. The polygon has 5 sides.</p></div>
+</div>
+<div class="q" data-answers="36" data-mode="value">
+<p class="qtext">Each exterior angle of a regular polygon is 10&deg;. How many sides does it have? Type the number.</p>
+<ol class="ladder"><li>The exterior angles add up to 360 degrees.</li><li>How many angles of 10 degrees make a full turn?</li></ol>
+<ul class="wrong"><li data-if="350">That is {nb:360 &minus; 10}. The number of sides is how many exterior angles make a full turn.</li></ul>
+<div class="solution"><p>{nb:360 &divide; 10 = 36}. The polygon has 36 sides.</p></div>
+</div>
+<div class="q" data-answers="30" data-mode="value">
+<p class="qtext">Each interior angle of a regular polygon is 168&deg;. How many sides does it have? Type the number.</p>
+<ol class="ladder"><li>Find the exterior angle first.</li><li>Then work out how many exterior angles make a full turn.</li></ol>
+<ul class="wrong"><li data-if="12">That is the exterior angle. The question asks for the number of sides.</li><li data-if="2">That is {nb:360 &divide; 168}, rounded. Use the exterior angle, not the interior angle.</li></ul>
+<div class="solution"><p>{nb:180 &minus; 168 = 12} for the exterior angle. {nb:360 &divide; 12 = 30}. The polygon has 30 sides.</p></div>
+</div>
+<div class="q" data-answers="9" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext">The interior angles of a polygon add up to 1260&deg;. How many sides does it have? Type the number.</p>
+<ol class="ladder"><li>Write an equation: the number of triangles times 180 equals the sum.</li><li>The number of triangles is two fewer than the number of sides, so solve {nb:(n &minus; 2) &times; 180 = 1260}.</li></ol>
+<ul class="wrong"><li data-if="7">That is {nb:n &minus; 2}, the number of triangles. Add 2 to get the number of sides.</li><li data-if="5">You subtracted 2 from the number of triangles. To go back to n, add 2.</li></ul>
+<div class="solution"><p>{nb:1260 &divide; 180 = 7}, so {nb:n &minus; 2 = 7} and {nb:n = 9}. The polygon has 9 sides.</p></div>
+</div>
+</div>
+</section>
+
+<section class="flip-section">
+<div class="wrap narrow">
+<h2>Flip it: run it backwards</h2>
+<p>So far you were given the polygon and found its angles. Now you are given an angle or a total and find the polygon.</p>
+<div class="flip-grid">
+<div class="flip-side"><h3>Forwards</h3><p>A regular polygon with 6 sides has exterior angles of {nb:360 &divide; 6 = 60}&deg;.</p></div>
+<div class="flip-side"><h3>Backwards</h3><p>A regular polygon has exterior angles of 60&deg;. Share the full turn: {nb:360 &divide; 60 = 6}. It has 6 sides.</p></div>
+</div>
+<div class="q" data-answers="15" data-mode="value">
+<p class="qtext">The interior angles of a polygon add up to 2340&deg;. How many sides does it have? Type the number.</p>
+<ol class="ladder"><li>Divide the sum by 180 to find the number of triangles.</li><li>The number of sides is two more than the number of triangles.</li></ol>
+<ul class="wrong"><li data-if="13">That is the number of triangles. The number of sides is two more.</li><li data-if="11">You subtracted 2 from the number of triangles. The number of sides is two more.</li></ul>
+<div class="solution"><p>{nb:2340 &divide; 180 = 13} triangles, so {nb:n = 13 + 2 = 15} sides.</p></div>
+</div>
+<div class="q" data-answers="10" data-mode="value">
+<p class="qtext">Each interior angle of a regular polygon is 4 times as big as each exterior angle. How many sides does it have? Type the number.</p>
+<ol class="ladder"><li>An interior angle and an exterior angle add up to 180 degrees.</li><li>Five equal parts make 180. Find one part, then the number of exterior angles in a full turn.</li></ol>
+<ul class="wrong"><li data-if="36">That is the exterior angle. The question asks for the number of sides.</li><li data-if="144">That is the interior angle. The question asks for the number of sides.</li></ul>
+<div class="solution"><p>The interior angle is 4 parts and the exterior angle is 1 part, so 5 parts make 180&deg;. One part is {nb:180 &divide; 5 = 36}, which is the exterior angle. Then {nb:360 &divide; 36 = 10} sides.</p></div>
+</div>
+<div class="q" data-answers="40" data-mode="value">
+<p class="qtext">Each interior angle of a regular polygon is 171&deg;. How many sides does it have? Type the number.</p>
+<ol class="ladder"><li>Find the exterior angle first.</li><li>Then work out how many exterior angles make a full turn.</li></ol>
+<ul class="wrong"><li data-if="9">That is the exterior angle. The question asks for the number of sides.</li><li data-if="189">That is {nb:360 &minus; 171}. Use the exterior angle, which is what is left of 180.</li></ul>
+<div class="solution"><p>{nb:180 &minus; 171 = 9} for the exterior angle. {nb:360 &divide; 9 = 40}. The polygon has 40 sides.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Spot the mistake</h2>
+<p class="intro">Each of these students made a slip. Find what went wrong.</p>
+<div class="q" data-type="mc">
+<p class="qtext">Tariq finds the sum of the interior angles of an octagon as {nb:8 &times; 180 = 1440}. What went wrong?</p>
+<ul class="options"><li data-why="That would only share the wrong total between the corners. The total itself is wrong.">He should have divided 1440 by 8, which gives 180&deg;.</li><li data-correct>He should have used {nb:8 &minus; 2 = 6} triangles, so the sum is 1080&deg;.</li><li data-why="Draw diagonals from one corner of an octagon. You can only make 6 triangles.">Nothing is wrong. An octagon splits into 8 triangles.</li></ul>
+<ol class="ladder"><li>How many triangles do diagonals from one corner make?</li><li>Is it the number of sides, or two fewer?</li></ol>
+<div class="solution"><p>An octagon has 8 sides, so it splits into {nb:8 &minus; 2 = 6} triangles, not 8. The sum is {nb:6 &times; 180 = 1080}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Lucy says: &ldquo;Each exterior angle of a regular pentagon is 108&deg;.&rdquo; What went wrong?</p>
+<ul class="options"><li data-why="An interior angle and the exterior angle at the same corner add up to 180, so they are only equal when each is 90.">Nothing is wrong. Interior and exterior angles are the same size.</li><li data-correct>108&deg; is the interior angle. The exterior angle is 72&deg;.</li><li data-why="The exterior angle is what is left of 180 after the interior angle, not of 360.">She should have taken 108&deg; from 360&deg;, which gives 252&deg;.</li></ul>
+<ol class="ladder"><li>An interior angle and an exterior angle make a straight line.</li><li>What do they add up to?</li></ol>
+<div class="solution"><p>The interior angle of a regular pentagon is 108&deg;. The exterior angle is {nb:180 &minus; 108 = 72}, which is also {nb:360 &divide; 5}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Callum knows each interior angle of a regular polygon is 140&deg;. He works out the number of sides as {nb:360 &divide; 140 = 2.57}. What went wrong?</p>
+<ul class="options"><li data-correct>He should use the exterior angle, 40&deg;, and get 9 sides.</li><li data-why="That gives a number below 1, which cannot be a number of sides.">He should have divided 140 by 360 to get the sides.</li><li data-why="The number of sides must be a whole number.">Nothing is wrong. A polygon can have 2.57 sides.</li></ul>
+<ol class="ladder"><li>The number of sides is the number of exterior angles that make a full turn.</li><li>Is 140 an interior angle or an exterior angle?</li></ol>
+<div class="solution"><p>The rule {nb:n = 360 &divide; exterior angle} needs the exterior angle. {nb:180 &minus; 140 = 40}, and {nb:360 &divide; 40 = 9} sides.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Always, sometimes or never?</h2>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext">&ldquo;The exterior angles of any convex polygon add up to 360&deg;.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-correct>Always</li><li data-why="Try a triangle, then a hexagon. Do the exterior angles ever add up to something else?">Sometimes</li><li data-why="Try a square. Its four exterior angles are each 90 degrees.">Never</li></ul>
+<ol class="ladder"><li>Try a square first, then a triangle.</li><li>Think about walking once round the edge.</li></ol>
+<div class="solution"><p>Walking once round any convex polygon, you turn through one full turn in total. So the exterior angles always add up to 360&deg;.</p></div>
+</div>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext">&ldquo;Each interior angle of a regular polygon is more than 90&deg;.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="An equilateral triangle is a regular polygon. What is each of its interior angles?">Always</li><li data-correct>Sometimes</li><li data-why="Try a regular hexagon, which has interior angles of 120 degrees.">Never</li></ul>
+<ol class="ladder"><li>Try a triangle, a square and a pentagon.</li><li>Find each interior angle and compare it with 90.</li></ol>
+<div class="solution"><p>A regular triangle has interior angles of 60&deg; and a square has 90&deg;, which are not more than 90&deg;. A regular pentagon has 108&deg;, which is more. So it is sometimes true.</p></div>
+</div>
+<div class="key explain"><p><b>Explain it:</b> in your own words, explain why the exterior angles of any convex polygon add up to 360&deg;.</p><p>Write one or two sentences first. Then open Check my answer.</p></div>
+<details class="check-line"><summary>Check my answer</summary><p>Did you say&hellip;?</p><ul class="say-list" data-checklist="say-y7-polygons"><li><label><input type="checkbox"> Imagine walking round the polygon, turning at each corner.</label></li><li><label><input type="checkbox"> At each corner you turn through the exterior angle.</label></li><li><label><input type="checkbox"> When you are back at the start, facing the way you began, you have turned through one full turn.</label></li><li><label><input type="checkbox"> A full turn is 360&deg;.</label></li></ul></details>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Challenge</h2>
+<p class="intro">These go a step further than the rest of the unit.</p>
+<div class="q" data-answers="12" data-mode="value">
+<p class="qtext"><span class="qtag qtag-challenge">Challenge</span> A square, a regular hexagon and a third regular polygon fit together exactly around a point, with no gaps. How many sides does the third polygon have?</p>
+<ol class="ladder"><li>The three interior angles meet at a point, so they add up to 360 degrees.</li><li>Find the interior angles of the square and the hexagon first. What is left for the third polygon?</li></ol>
+<ul class="wrong"><li data-if="150">That is the interior angle of the third polygon. The question asks for the number of sides.</li><li data-if="30">That is the exterior angle of the third polygon. The question asks for the number of sides.</li></ul>
+<div class="solution"><p>The square has an interior angle of 90&deg; and the hexagon has 120&deg;. {nb:360 &minus; 90 &minus; 120 = 150}, so the third polygon has interior angles of 150&deg;. Its exterior angle is {nb:180 &minus; 150 = 30}, and {nb:360 &divide; 30 = 12}. It has 12 sides.</p></div>
+</div>
+<div class="q" data-answers="3" data-mode="value">
+<p class="qtext"><span class="qtag qtag-challenge">Problem</span> A floor designer wants to fit two regular 12-sided polygons and one other regular polygon exactly around a point, with no gaps. How many sides does the other polygon have? Type the number.</p>
+<ol class="ladder"><li>The three interior angles must add up to 360 degrees.</li><li>Find the interior angle of a regular polygon with 12 sides, then see what is left.</li></ol>
+<ul class="wrong"><li data-if="60">That is the interior angle the third polygon needs. The question asks for the number of sides.</li><li data-if="150">That is the interior angle of each 12-sided polygon. The question asks for the other polygon.</li></ul>
+<div class="solution"><p>Each 12-sided polygon has an interior angle of {nb:180 &minus; 360 &divide; 12 = 150}&deg;. Two of them use {nb:2 &times; 150 = 300}&deg;, which leaves {nb:360 &minus; 300 = 60}&deg;. A regular polygon with an interior angle of 60&deg; is an equilateral triangle, so it has 3 sides.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>I can&hellip;</h2>
+<ul class="ican" data-checklist="ican-y7-polygons">
+<li><label><input type="checkbox"> find the sum of the interior angles of any polygon by splitting it into triangles</label></li>
+<li><label><input type="checkbox"> find each interior angle of a regular polygon</label></li>
+<li><label><input type="checkbox"> use exterior angles, which add up to 360&deg;</label></li>
+<li><label><input type="checkbox"> find the number of sides of a regular polygon from an interior or exterior angle</label></li>
+</ul>
+{know-more}
+{unlocks}
+</div>
+</section>
+</main>

@@ -1,0 +1,691 @@
+<main class="book strand-algebra" data-book-page="topic" data-topic="algebra-basics">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra &middot; Foundation and Higher</span>
+      <h1>Algebra basics</h1>
+      <p class="lead">Letters standing for numbers: writing expressions, substituting, collecting like terms, expanding brackets, and seeing the equals sign as a balance.</p>
+      <p class="lead"><b>Where you will use this:</b> quotes and invoices (a call-out charge plus an hourly rate), working out how many tiles to buy, and spreadsheet formulas in any job.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Algebra basics</span></nav>
+    {prereqs}
+    {words}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you already know?</h2>
+    <p class="intro">Quick warm-up. No marks. Here is one picture to keep in mind for the whole page. A traditional kitchen scale only balances when both pans weigh the same. A letter can stand for a mystery weight on a pan. Have a go at the question, then open the recap if you want a reminder of the earlier layers.</p>
+    <p><a href="#s-1-letters-stand-for-numbers">Skip to the lesson</a></p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A traditional kitchen scale balances. On the left pan there is a mystery weight and a 3 g weight. On the right pan there is a 10 g weight. How heavy is the mystery weight, in grams?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 400 240" role="img" aria-labelledby="ab1-t ab1-d" class="scale-svg"><title id="ab1-t">Kitchen scale with a mystery weight</title><desc id="ab1-d">A kitchen scale that balances. Left pan: a mystery weight (?) and a 3 g weight. Right pan: a 10 g weight.</desc><g class="scale-svg"><rect class="base" x="165" y="214" width="70" height="12" rx="4"/><rect class="post" x="195" y="62" width="10" height="154"/><g><line class="beam" x1="70" y1="70" x2="330" y2="70"/><path class="pan" d="M20 172 H120 Q120 200 70 200 Q20 200 20 172 Z"/><line class="cord" x1="70" y1="70" x2="20" y2="172"/><line class="cord" x1="70" y1="70" x2="120" y2="172"/><rect class="wt wt-x" x="39" y="142" width="30" height="30" rx="4"/><text class="wlab" x="54" y="163" text-anchor="middle">?</text><rect class="wt wt-n" x="72" y="142" width="30" height="30" rx="4"/><text class="wlab" x="87" y="163" text-anchor="middle">3</text><path class="pan" d="M280 172 H380 Q380 200 330 200 Q280 200 280 172 Z"/><line class="cord" x1="330" y1="70" x2="280" y2="172"/><line class="cord" x1="330" y1="70" x2="380" y2="172"/><rect class="wt wt-n" x="315" y="142" width="30" height="30" rx="4"/><text class="wlab" x="330" y="163" text-anchor="middle">10</text></g><circle class="pivot" cx="200" cy="70" r="9"/></g></svg><figcaption>Weights in grams.</figcaption></figure>
+      <ol class="ladder"><li>Both pans must weigh the same.</li><li>What must the mystery weight add to 3 to make 10?</li></ol>
+      <ul class="wrong"><li data-if="13">That adds 3 and 10. The scale balances, so the mystery weight and the 3 g together make 10.</li><li data-if="3">That is the weight you can see. The mystery weight is the one that makes the two sides equal.</li></ul>
+      <div class="solution"><p>Mystery weight + 3 = 10, so the mystery weight is 7 g. You have just solved x + 3 = 10 on a scale.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <p class="intro">These three are from Order of operations and Negative numbers, the two layers this page stands on.</p>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Last time: work out 3 + 4 &times; 2.</p>
+      <ol class="ladder"><li>Multiply before you add.</li></ol>
+      <ul class="wrong"><li data-if="14">You added first. Multiplication comes before addition.</li></ul>
+      <div class="solution"><p>4 &times; 2 = 8, then 3 + 8 = 11.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Work out &minus;2 + 5.</p>
+      <ol class="ladder"><li>Start at &minus;2 and go up 5.</li></ol>
+      <ul class="wrong"><li data-if="-7">Adding moves you up the number line.</li><li data-if="7">The start is &minus;2, not 2.</li></ul>
+      <div class="solution"><p>&minus;2 + 5 = 3.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Work out 2 &times; (3 + 4).</p>
+      <ol class="ladder"><li>Brackets first.</li></ol>
+      <ul class="wrong"><li data-if="10">You multiplied 2 &times; 3 and then added 4. The brackets come first.</li></ul>
+      <div class="solution"><p>3 + 4 = 7, then 2 &times; 7 = 14.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Letters stand for numbers</h2>
+    <p>In algebra a letter stands for a number. If we do not know the number, the letter is an {term:unknown|unknown}. If it can change, it is a variable. Putting letters and numbers together with operations gives an {term:expression}.</p>
+    <div class="pairs">
+      <div><b>n + 5</b><br>a number plus 5</div>
+      <div><b>n &minus; 5</b><br>5 less than a number</div>
+      <div><b>3n</b><br>3 &times; n (3 lots of n)</div>
+      <div><b>{frac:n/2}</b><br>n &divide; 2 (half of n)</div>
+    </div>
+    <div class="key" data-say="Key idea: we leave out the times sign: three n means three times n, and eigh bee means eigh times b. Write the number first: three n, not n three. This is a convention, an agreed habit, so that everyone reads algebra the same way. And eigh times eigh is written eigh squared. The letter is a placeholder for a number, so everything you know about numbers still works."><p><b>Key idea:</b> we leave out the &times; sign: 3n means 3 &times; n, and ab means a &times; b. Write the number first: 3n, not n3. This is a convention, an agreed habit, so that everyone reads algebra the same way. And a &times; a is written a&sup2;. The letter is a placeholder for a number, so everything you know about numbers still works.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Write an expression for &ldquo;double a number, then add 3&rdquo;.</p>
+      <ol class="steps">
+        <li>Call the number n.</li>
+        <li>Double it: 2n.</li>
+        <li>Add 3: 2n + 3.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: letters and expressions</h2>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">If n = 4, what is n + 7?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="ab2-t ab2-d" class="geo-svg"><title id="ab2-t">Function machine: add 7</title><desc id="ab2-d">A function machine. The input is 4. The machine adds 7. The output is unknown.</desc><rect x="8" y="26" width="84" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="50" y="52" text-anchor="middle" >4</text><text class="svg-t" style="font-size:12px" x="50" y="18" text-anchor="middle" >input</text><line x1="95" y1="46" x2="109" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="115,46 107,41 107,51" fill="#0f2440"/><rect x="118" y="26" width="84" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="160" y="52" text-anchor="middle" >+ 7</text><line x1="205" y1="46" x2="219" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="225,46 217,41 217,51" fill="#0f2440"/><rect x="228" y="26" width="84" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="270" y="52" text-anchor="middle" >?</text><text class="svg-t" style="font-size:12px" x="270" y="18" text-anchor="middle" >output</text></svg></figure>
+      <ol class="ladder"><li>Replace n with 4.</li></ol>
+      <ul class="wrong"><li data-if="47">n + 7 means add 7. It does not join the digits.</li></ul>
+      <div class="solution"><p>4 + 7 = 11.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">If n = 5, what is 3n?</p>
+      <ol class="ladder"><li>3n means 3 &times; n.</li></ol>
+      <ul class="wrong"><li data-if="35">3n does not mean &ldquo;3 and 5&rdquo;. It means 3 times n.</li><li data-if="8">That is 3 + 5. 3n means 3 times n.</li></ul>
+      <div class="solution"><p>3 &times; 5 = 15.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">If n = 10, what is {frac:n/2}?</p>
+      <ol class="ladder"><li>{frac:n/2} means n &divide; 2.</li></ol>
+      <ul class="wrong"><li data-if="20">That multiplies by 2. {frac:n/2} is half of n.</li></ul>
+      <div class="solution"><p>10 &divide; 2 = 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression means &ldquo;5 less than n&rdquo;?</p>
+      <ul class="options">
+        <li data-why="That is n taken from 5. &ldquo;5 less than n&rdquo; starts with n.">5 &minus; n</li>
+        <li data-correct>n &minus; 5</li>
+        <li data-why="That is 5 more than n.">n + 5</li>
+      </ul>
+      <ol class="ladder"><li>Start with n and take 5 away.</li></ol>
+      <div class="solution"><p>n &minus; 5. (If n = 8 then 5 less than 8 is 3: 8 &minus; 5.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression means &ldquo;double n, then add 3&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>2n + 3</li>
+        <li data-why="That adds 3 first and then doubles.">2(n + 3)</li>
+        <li data-why="That adds 3 + 3, which is not doubling n.">n + 6</li>
+      </ul>
+      <ol class="ladder"><li>Double first: 2n. Then add.</li></ol>
+      <div class="solution"><p>2n + 3.</p></div>
+    </div>
+    <div class="q" data-answers="3b+2;2+3b" data-mode="exact">
+      <p class="qtext">A tube of blue paint costs &pound;b. Zara buys 3 tubes and a &pound;2 brush. Write an expression for the total cost in pounds. (Type it like 3b+2.)</p>
+      <ol class="ladder"><li>3 tubes cost 3 &times; b = 3b.</li><li>Then add the brush.</li></ol>
+      <ul class="wrong"><li data-if="5b">That treats the brush as another tube. The brush costs a fixed &pound;2, so it stays as a number.</li><li data-if="3(b+2)">That adds a &pound;2 brush to every tube. Only one brush is bought: 3b + 2.</li></ul>
+      <div class="solution"><p>3 tubes cost 3b pounds and the brush costs 2 pounds, so the total is 3b + 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Putting numbers in (substitution)</h2>
+    <p>To {term:substitute} is to replace each letter with a number and work out the value of the expression. Because a letter stands for a number, you must follow the order of operations (BIDMAS): powers before multiplying, brackets first.</p>
+    <div class="key"><p><b>Key idea:</b> write the letter&rsquo;s value in brackets when you substitute, especially for negatives: for x&sup2; with x = &minus;3, write (&minus;3)&sup2; = 9. Without brackets you might compute &minus;3&sup2; = &minus;9, which is not the same.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Work out 2x&sup2; when x = 3.</p>
+      <ol class="steps">
+        <li>Substitute: 2 &times; 3&sup2;.</li>
+        <li>Powers first: 3&sup2; = 9.</li>
+        <li>Then 2 &times; 9 = 18.</li>
+      </ol>
+      <p class="muted">Not (2 &times; 3)&sup2; = 36: the square belongs only to the x.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: substitution</h2>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Work out 2x + 3 when x = 4.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="ab3-t ab3-d" class="geo-svg"><title id="ab3-t">Function machine: 2x + 3</title><desc id="ab3-d">A function machine. The input x is 4. The machine multiplies by 2, then adds 3. The output is unknown.</desc><rect x="8" y="26" width="62" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="39" y="52" text-anchor="middle" >4</text><text class="svg-t" style="font-size:12px" x="39" y="18" text-anchor="middle" >input</text><line x1="73" y1="46" x2="79.66666666666667" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="85.66666666666667,46 77.66666666666667,41 77.66666666666667,51" fill="#0f2440"/><rect x="88.66666666666667" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="119.66666666666667" y="52" text-anchor="middle" >&#215; 2</text><line x1="153.66666666666669" y1="46" x2="160.33333333333334" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="166.33333333333334,46 158.33333333333334,41 158.33333333333334,51" fill="#0f2440"/><rect x="169.33333333333334" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="200.33333333333334" y="52" text-anchor="middle" >+ 3</text><line x1="234.33333333333334" y1="46" x2="241" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="247,46 239,41 239,51" fill="#0f2440"/><rect x="250" y="26" width="62" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="281" y="52" text-anchor="middle" >?</text><text class="svg-t" style="font-size:12px" x="281" y="18" text-anchor="middle" >output</text></svg></figure>
+      <ol class="ladder"><li>2 &times; 4 + 3.</li></ol>
+      <ul class="wrong"><li data-if="27">That puts 4 next to the 2 to make 24. 2x means 2 &times; 4.</li></ul>
+      <div class="solution"><p>8 + 3 = 11.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Work out 5a &minus; 2 when a = 3.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="ab4-t ab4-d" class="geo-svg"><title id="ab4-t">Function machine: 5a &#8722; 2</title><desc id="ab4-d">A function machine. The input a is 3. The machine multiplies by 5, then subtracts 2. The output is unknown.</desc><rect x="8" y="26" width="62" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="39" y="52" text-anchor="middle" >3</text><text class="svg-t" style="font-size:12px" x="39" y="18" text-anchor="middle" >input</text><line x1="73" y1="46" x2="79.66666666666667" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="85.66666666666667,46 77.66666666666667,41 77.66666666666667,51" fill="#0f2440"/><rect x="88.66666666666667" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="119.66666666666667" y="52" text-anchor="middle" >&#215; 5</text><line x1="153.66666666666669" y1="46" x2="160.33333333333334" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="166.33333333333334,46 158.33333333333334,41 158.33333333333334,51" fill="#0f2440"/><rect x="169.33333333333334" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="200.33333333333334" y="52" text-anchor="middle" >&#8722; 2</text><line x1="234.33333333333334" y1="46" x2="241" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="247,46 239,41 239,51" fill="#0f2440"/><rect x="250" y="26" width="62" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="281" y="52" text-anchor="middle" >?</text><text class="svg-t" style="font-size:12px" x="281" y="18" text-anchor="middle" >output</text></svg></figure>
+      <ol class="ladder"><li>5 &times; 3 &minus; 2.</li></ol>
+      <ul class="wrong"><li data-if="51">5a means 5 &times; a. It does not join the digits.</li></ul>
+      <div class="solution"><p>15 &minus; 2 = 13.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out x&sup2; when x = &minus;3.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="ab5-t ab5-d" class="geo-svg"><title id="ab5-t">Function machine: square</title><desc id="ab5-d">A function machine. The input x is &#8722;3. The machine squares it, which means multiplying it by itself. The output is unknown.</desc><rect x="8" y="26" width="84" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="50" y="52" text-anchor="middle" >&#8722;3</text><text class="svg-t" style="font-size:12px" x="50" y="18" text-anchor="middle" >input</text><line x1="95" y1="46" x2="109" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="115,46 107,41 107,51" fill="#0f2440"/><rect x="118" y="26" width="84" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="160" y="52" text-anchor="middle" >square</text><line x1="205" y1="46" x2="219" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="225,46 217,41 217,51" fill="#0f2440"/><rect x="228" y="26" width="84" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="270" y="52" text-anchor="middle" >?</text><text class="svg-t" style="font-size:12px" x="270" y="18" text-anchor="middle" >output</text></svg></figure>
+      <ol class="ladder"><li>(&minus;3) &times; (&minus;3).</li></ol>
+      <ul class="wrong"><li data-if="-9">Squaring a negative gives a positive: (&minus;3) &times; (&minus;3) = 9.</li><li data-if="-6">That is &minus;3 &times; 2. Squaring multiplies the number by itself.</li></ul>
+      <div class="solution"><p>A negative times a negative is positive: (&minus;3)&sup2; = 9.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out 3(y + 2) when y = 1.</p>
+      <ol class="ladder"><li>Brackets first: 1 + 2.</li></ol>
+      <ul class="wrong"><li data-if="5">You may have done 3 &times; 1 + 2. The brackets come first.</li></ul>
+      <div class="solution"><p>3 &times; 3 = 9.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">Work out a + b when a = 2 and b = &minus;5.</p>
+      <ol class="ladder"><li>2 + (&minus;5).</li></ol>
+      <ul class="wrong"><li data-if="7">Adding &minus;5 is the same as subtracting 5.</li><li data-if="3">The answer is negative: 2 is smaller than 5.</li></ul>
+      <div class="solution"><p>2 + (&minus;5) = 2 &minus; 5 = &minus;3.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Work out 3x&sup2; when x = 2.</p>
+      <ol class="ladder"><li>Power first: 2&sup2; = 4.</li></ol>
+      <ul class="wrong"><li data-if="36">That is (3 &times; 2)&sup2;. The square belongs only to the x.</li></ul>
+      <div class="solution"><p>4 &times; 3 = 12.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A tube of blue paint costs &pound;b. Zara buys 3 tubes and a &pound;2 brush, so the cost is 3b + 2 pounds. Work out the cost when b = 4.</p>
+      <ol class="ladder"><li>Put 4 in for b: 3 &times; 4 + 2.</li><li>Multiply before you add.</li></ol>
+      <ul class="wrong"><li data-if="20">That is (3 + 2) &times; 4. The brush is not multiplied by b: work out 3 &times; 4 + 2.</li><li data-if="12">That leaves out the &pound;2 brush: 3 &times; 4 = 12, then add 2.</li><li data-if="9">That adds 3 + 2 + 4. 3b means 3 &times; b.</li></ul>
+      <div class="solution"><p>3 &times; 4 + 2 = 12 + 2 = 14, so the cost is &pound;14.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A playlist has a 3-minute intro and then 4 songs of s minutes each. It lasts 4s + 3 minutes. Work out how long it lasts when s = 3.5.</p>
+      <ol class="ladder"><li>Put 3.5 in for s: 4 &times; 3.5 + 3.</li><li>4 &times; 3.5 = 14.</li></ol>
+      <ul class="wrong"><li data-if="14">That leaves out the 3-minute intro. Add 3.</li><li data-if="7.5">That adds 4 + 3.5. 4s means 4 &times; s.</li><li data-if="26">That multiplies the intro by 4 as well: 4 &times; (3.5 + 3). Only the songs are multiplied.</li></ul>
+      <div class="solution"><p>4 &times; 3.5 + 3 = 14 + 3 = 17 minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Collecting like terms</h2>
+    <p>The {term:term|terms} of an expression are the parts joined by + and &minus;. {term:like-terms|Like terms} have exactly the same letter part, so you can add or subtract their {term:coefficient|coefficients}: 3a + 2a = 5a. You cannot combine a with b, or a with a&sup2;.</p>
+    <div class="key"><p><b>Key idea:</b> 3a + 2a = 5a is like &ldquo;3 apples + 2 apples = 5 apples&rdquo;. It works because a is the same number in both terms: 3a + 2a = (3 + 2)a. A letter is a number, not an object. But 3 apples + 2 bananas stays as 3 apples + 2 bananas, and 3a + 2b stays as it is, because a and b can be different numbers. Each term keeps the sign in front of it, so in 5x + 2 &minus; x + 4 the x terms are 5x and &minus;x (which is &minus;1x).</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Simplify 5x + 2 &minus; x + 4.</p>
+      <ol class="steps">
+        <li>Group the x terms: 5x &minus; x = 4x.</li>
+        <li>Group the numbers: 2 + 4 = 6.</li>
+        <li>Answer: 4x + 6.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: simplifying</h2>
+    <div class="q" data-answers="5a" data-mode="exact">
+      <p class="qtext">Simplify 3a + 2a.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 232 48" role="img" aria-labelledby="ab6-t ab6-d" class="geo-svg"><title id="ab6-t">Tiles for 3a and 2a</title><desc id="ab6-d">Three pink tiles each labelled a, standing for 3a, next to two blue tiles each labelled a, standing for 2a.</desc><rect x="10" y="6" width="34" height="34" rx="3" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="27" y="30" text-anchor="middle" >a</text><rect x="48" y="6" width="34" height="34" rx="3" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="65" y="30" text-anchor="middle" >a</text><rect x="86" y="6" width="34" height="34" rx="3" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="103" y="30" text-anchor="middle" >a</text><rect x="140" y="6" width="34" height="34" rx="3" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="157" y="30" text-anchor="middle" >a</text><rect x="178" y="6" width="34" height="34" rx="3" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="195" y="30" text-anchor="middle" >a</text></svg><figcaption>3a (pink) and 2a (blue): how many a tiles in all?</figcaption></figure>
+      <ol class="ladder"><li>3 apples + 2 apples.</li></ol>
+      <ul class="wrong"><li data-if="5a^2">Adding like terms does not square the letter: 3a + 2a = 5a.</li><li data-if="6a">That multiplies 3 &times; 2. Add the coefficients.</li></ul>
+      <div class="solution"><p>3a + 2a = 5a.</p></div>
+    </div>
+    <div class="q" data-answers="4x" data-mode="exact">
+      <p class="qtext">Simplify 7x &minus; 3x.</p>
+      <ol class="ladder"><li>7 &minus; 3 = 4.</li></ol>
+      <ul class="wrong"><li data-if="21x">That multiplies. Subtract the coefficients.</li><li data-if="4">The letter stays: 4x.</li></ul>
+      <div class="solution"><p>7x &minus; 3x = 4x.</p></div>
+    </div>
+    <div class="q" data-answers="6a+3b;3b+6a" data-mode="exact">
+      <p class="qtext">Simplify 4a + 3b + 2a. (Type it like 5p+2q.)</p>
+      <ol class="ladder"><li>Collect the a terms: 4a + 2a.</li><li>The b term cannot join.</li></ol>
+      <ul class="wrong"><li data-if="9ab">a and b are different letters, so you cannot add them together.</li><li data-if="9a">Only like terms combine. 3b stays as it is.</li></ul>
+      <div class="solution"><p>4a + 2a = 6a, and 3b stays: 6a + 3b.</p></div>
+    </div>
+    <div class="q" data-answers="4y+8;8+4y" data-mode="exact">
+      <p class="qtext">Simplify 6y + 3 &minus; 2y + 5. (Type it like 3k-7.)</p>
+      <ol class="ladder"><li>y terms: 6y &minus; 2y.</li><li>Number terms: 3 + 5.</li></ol>
+      <ul class="wrong"><li data-if="8y+8">The &minus;2y also needs to be taken away: 6y &minus; 2y = 4y, not 8y.</li><li data-if="4y+3">You lost the +5. Group the numbers: 3 + 5 = 8.</li></ul>
+      <div class="solution"><p>6y &minus; 2y = 4y and 3 + 5 = 8: 4y + 8.</p></div>
+    </div>
+    <div class="q" data-answers="a^2;a&sup2;" data-mode="exact">
+      <p class="qtext">Write a &times; a as simply as possible. (Type it like m^2.)</p>
+      <ol class="ladder"><li>a &times; a is a squared.</li></ol>
+      <ul class="wrong"><li data-if="2a">That is a + a. a &times; a is a squared.</li></ul>
+      <div class="solution"><p>a &times; a = a&sup2;.</p></div>
+    </div>
+    <div class="q" data-answers="3ab;3ba" data-mode="exact">
+      <p class="qtext">Write 3 &times; a &times; b as simply as possible. (Type it like 4rs.)</p>
+      <ol class="ladder"><li>Number first, then the letters in order.</li></ol>
+      <ul class="wrong"><li data-if="ab3">Write the number first: 3ab.</li><li data-if="a3b">Write the number first: 3ab.</li></ul>
+      <div class="solution"><p>3 &times; a &times; b = 3ab.</p></div>
+    </div>
+    <div class="q" data-answers="5a+4;4+5a" data-mode="exact">
+      <p class="qtext">Tiles are laid in a row: 3 pink tiles and 2 blue tiles, each a cm long, and 4 gold tiles, each 1 cm long. Write the total length in cm in its simplest form. (Type it like 7b+2.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 300 48" role="img" aria-labelledby="ab15-t ab15-d" class="geo-svg"><title id="ab15-t">A row of tiles</title><desc id="ab15-d">A row of tiles. Three pink tiles and two blue tiles are each a centimetres long. Four small gold tiles are each 1 centimetre long.</desc><rect x="10" y="6" width="34" height="34" rx="3" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="27" y="30" text-anchor="middle">a</text><rect x="48" y="6" width="34" height="34" rx="3" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="65" y="30" text-anchor="middle">a</text><rect x="86" y="6" width="34" height="34" rx="3" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="103" y="30" text-anchor="middle">a</text><rect x="130" y="6" width="34" height="34" rx="3" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="147" y="30" text-anchor="middle">a</text><rect x="168" y="6" width="34" height="34" rx="3" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="185" y="30" text-anchor="middle">a</text><rect x="212" y="6" width="18" height="34" rx="3" fill="#f5e2a8" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:13px" x="221" y="28" text-anchor="middle">1</text><rect x="234" y="6" width="18" height="34" rx="3" fill="#f5e2a8" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:13px" x="243" y="28" text-anchor="middle">1</text><rect x="256" y="6" width="18" height="34" rx="3" fill="#f5e2a8" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:13px" x="265" y="28" text-anchor="middle">1</text><rect x="278" y="6" width="18" height="34" rx="3" fill="#f5e2a8" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:13px" x="287" y="28" text-anchor="middle">1</text></svg><figcaption>Pink and blue tiles are a cm long. Gold tiles are 1 cm long. Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>Pink and blue tiles are the same length, so 3a + 2a.</li><li>The gold tiles are 4 on their own.</li></ol>
+      <ul class="wrong"><li data-if="9a">The gold tiles are 1 cm long, not a cm. Only the pink and blue tiles are a.</li><li data-if="4a+5">Pink and blue make 3 + 2 = 5 lots of a. The 4 gold tiles are the number 4.</li></ul>
+      <div class="solution"><p>3a + 2a = 5a, and the gold tiles add 4, so the length is 5a + 4 cm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Brackets: expanding</h2>
+    <p>To {term:expand} a bracket, multiply <b>every term inside</b> by what is outside. 3(x + 4) means three lots of (x + 4), which is 3x + 12.</p>
+    <figure class="figure"><svg viewBox="0 0 260 112" role="img" aria-labelledby="am-t am-d" class="geo-svg"><title id="am-t">Area model for 3(x + 4)</title><desc id="am-d">A rectangle of height 3 and width x + 4, cut into two parts. The part of width x has area 3x. The part of width 4 has area 12. Together the areas make 3x + 12.</desc><rect x="50" y="34" width="110" height="54" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="105" y="66" text-anchor="middle">3x</text><text class="svg-t" style="font-size:16px" x="105" y="26" text-anchor="middle">x</text><rect x="160" y="34" width="60" height="54" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="190" y="66" text-anchor="middle">12</text><text class="svg-t" style="font-size:16px" x="190" y="26" text-anchor="middle">4</text><text class="svg-t" style="font-size:16px" x="42" y="66" text-anchor="end">3</text><text class="svg-t" style="font-size:15px" x="135" y="108" text-anchor="middle">3(x + 4) = 3x + 12</text></svg><figcaption>The whole rectangle is 3(x + 4). Its two parts have areas 3 &times; x and 3 &times; 4. Not drawn to scale.</figcaption></figure>
+    <p>For a minus inside the bracket, the same idea holds: 2(a &minus; 5) = 2 &times; a + 2 &times; (&minus;5). A positive times a negative is negative, so 2 &times; (&minus;5) = &minus;10 and 2(a &minus; 5) = 2a &minus; 10.</p>
+    <div class="key"><p><b>Key idea:</b> the number outside multiplies <b>both</b> terms. 3(x + 4) = 3x + 12, not 3x + 4. If there is a minus inside, keep the sign: 2(a &minus; 5) = 2a &minus; 10, because 2 &times; (&minus;5) = &minus;10.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Expand 5(2y + 1).</p>
+      <ol class="steps">
+        <li>5 &times; 2y = 10y.</li>
+        <li>5 &times; 1 = 5.</li>
+        <li>5(2y + 1) = 10y + 5.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: expanding</h2>
+    <div class="q" data-answers="3x+12;12+3x" data-mode="exact">
+      <p class="qtext">A sketchbook cover is 3 cm tall and (x + 4) cm wide. Expand 3(x + 4) to write its area. (Type it like 3x+12.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 234 90" role="img" aria-labelledby="ab7-t ab7-d" class="geo-svg"><title id="ab7-t">Area model for 3(x + 4)</title><desc id="ab7-d">A rectangle of height 3 and width x + 4, cut into a piece of width x and a piece of width 4. The area of each piece is unknown.</desc><rect x="44" y="30" width="110" height="50" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="99" y="61" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="99" y="22" text-anchor="middle" >x</text><rect x="154" y="30" width="60" height="50" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="184" y="61" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="184" y="22" text-anchor="middle" >4</text><text class="svg-t" style="font-size:16px" x="36" y="61" text-anchor="end" >3</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>3 &times; x and 3 &times; 4.</li></ol>
+      <ul class="wrong"><li data-if="3x+4">The 3 multiplies the 4 as well: 3 &times; 4 = 12.</li><li data-if="7x">Expanding is multiplying, not adding: 3x + 12.</li></ul>
+      <div class="solution"><p>3x + 12.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">The sketchbook cover&rsquo;s area is 3(x + 4) = 3x + 12 cm&sup2;. Work out the area when x = 5, in cm&sup2;.</p>
+      <ol class="ladder"><li>Put 5 in for x: 3 &times; 5 + 12, or 3 &times; (5 + 4).</li></ol>
+      <ul class="wrong"><li data-if="19">That is 3x + 4. The 3 multiplies the 4 too: 3x + 12.</li><li data-if="9">That is the width, x + 4, not the area. The height 3 multiplies it.</li></ul>
+      <div class="solution"><p>3 &times; 5 + 12 = 27 cm&sup2;. Check: 3 &times; (5 + 4) = 27.</p></div>
+    </div>
+    <div class="q" data-answers="2a-10;-10+2a" data-mode="exact">
+      <p class="qtext">Expand 2(a &minus; 5). (Type it like 4m-6.)</p>
+      <ol class="ladder"><li>2 &times; a and 2 &times; (&minus;5).</li><li>A positive times a negative is negative, so 2 &times; (&minus;5) = &minus;10.</li></ol>
+      <ul class="wrong"><li data-if="2a-5">The 2 multiplies the 5 too: 2 &times; 5 = 10.</li><li data-if="2a+10">Keep the minus: 2 &times; (&minus;5) = &minus;10.</li></ul>
+      <div class="solution"><p>2a &minus; 10.</p></div>
+    </div>
+    <div class="q" data-answers="12y+8;8+12y" data-mode="exact">
+      <p class="qtext">Expand 4(3y + 2). (Type it like 3k+8.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 234 90" role="img" aria-labelledby="ab8-t ab8-d" class="geo-svg"><title id="ab8-t">Area model for 4(3y + 2)</title><desc id="ab8-d">A rectangle of height 4 and width 3y + 2, cut into a piece of width 3y and a piece of width 2. The area of each piece is unknown.</desc><rect x="44" y="30" width="130" height="50" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="109" y="61" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="109" y="22" text-anchor="middle" >3y</text><rect x="174" y="30" width="40" height="50" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="194" y="61" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="194" y="22" text-anchor="middle" >2</text><text class="svg-t" style="font-size:16px" x="36" y="61" text-anchor="end" >4</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>4 &times; 3y and 4 &times; 2.</li></ol>
+      <ul class="wrong"><li data-if="12y+2">The 4 multiplies the 2 as well: 4 &times; 2 = 8.</li><li data-if="7y">Expanding is multiplying, not adding.</li></ul>
+      <div class="solution"><p>12y + 8.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Expand 4(m + 3) and then work out its value when m = 2.</p>
+      <ol class="ladder"><li>4m + 12, then substitute m = 2.</li></ol>
+      <ul class="wrong"><li data-if="11">That expands as 4m + 3. The 4 multiplies the 3 too: 4m + 12.</li></ul>
+      <div class="solution"><p>4(m + 3) = 4m + 12. When m = 2: 8 + 12 = 20. (Check: 4 &times; (2 + 3) = 20.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The equals sign is a balance</h2>
+    <p>The <b>=</b> sign says both sides have the same value. Think of a <b>traditional kitchen scale</b> with a pan on each side. The scale only balances when both pans weigh the same.</p>
+    <figure class="figure"><svg viewBox="0 0 400 240" role="img" aria-labelledby="sc-t1 sc-d1" class="scale-svg"><title id="sc-t1">Kitchen scale balance</title><desc id="sc-d1">A traditional kitchen scale with two pans. On the left: x, 3. On the right: 10. The scale is balanced, so both sides are equal.</desc><rect class="base" x="165" y="214" width="70" height="12" rx="4"/><rect class="post" x="195" y="62" width="10" height="154"/><g><line class="beam" x1="70" y1="70" x2="330" y2="70"/><path class="pan" d="M20 172 H120 Q120 200 70 200 Q20 200 20 172 Z"/><line class="cord" x1="70" y1="70" x2="20" y2="172"/><line class="cord" x1="70" y1="70" x2="120" y2="172"/><rect class="wt wt-x" x="38" y="142" width="30" height="30" rx="4"/><text class="wlab" x="54" y="163" text-anchor="middle">x</text><rect class="wt wt-n" x="72" y="142" width="30" height="30" rx="4"/><text class="wlab" x="86" y="163" text-anchor="middle">3</text><path class="pan" d="M280 172 H380 Q380 200 330 200 Q280 200 280 172 Z"/><line class="cord" x1="330" y1="70" x2="280" y2="172"/><line class="cord" x1="330" y1="70" x2="380" y2="172"/><rect class="wt wt-n" x="315" y="142" width="30" height="30" rx="4"/><text class="wlab" x="330" y="163" text-anchor="middle">10</text></g><circle class="pivot" cx="200" cy="70" r="9"/><text class="eq-sign" x="200" y="40" text-anchor="middle">=</text></svg><figcaption>A mystery weight x and a 3 g weight on the left balance a 10 g weight on the right: x + 3 = 10.</figcaption></figure>
+    <div class="key"><p><b>Key idea:</b> putting the <b>right value for the unknown</b> is what makes both sides of the = the same. That value is the solution. For x + 3 = 10 the right value is x = 7, because 7 + 3 = 10 and the scale balances.</p></div>
+    <p>If you add something to one pan, the scale tips, so to keep it balanced you must do the <b>same amount to the other pan</b> as well. For equations the rule is: <b>do the same thing to both sides</b>. That is the whole idea behind solving equations, and you will use it in <a href="solving-equations.html">Solving equations</a>.</p>
+    <figure class="figure"><svg viewBox="0 0 400 240" role="img" aria-labelledby="sc-t2 sc-d2" class="scale-svg"><title id="sc-t2">Kitchen scale balance</title><desc id="sc-d2">A traditional kitchen scale with two pans. On the left: x, x. On the right: 14. The scale is balanced, so both sides are equal.</desc><rect class="base" x="165" y="214" width="70" height="12" rx="4"/><rect class="post" x="195" y="62" width="10" height="154"/><g><line class="beam" x1="70" y1="70" x2="330" y2="70"/><path class="pan" d="M20 172 H120 Q120 200 70 200 Q20 200 20 172 Z"/><line class="cord" x1="70" y1="70" x2="20" y2="172"/><line class="cord" x1="70" y1="70" x2="120" y2="172"/><rect class="wt wt-x" x="38" y="142" width="30" height="30" rx="4"/><text class="wlab" x="54" y="163" text-anchor="middle">x</text><rect class="wt wt-x" x="72" y="142" width="30" height="30" rx="4"/><text class="wlab" x="86" y="163" text-anchor="middle">x</text><path class="pan" d="M280 172 H380 Q380 200 330 200 Q280 200 280 172 Z"/><line class="cord" x1="330" y1="70" x2="280" y2="172"/><line class="cord" x1="330" y1="70" x2="380" y2="172"/><rect class="wt wt-n" x="315" y="142" width="30" height="30" rx="4"/><text class="wlab" x="330" y="163" text-anchor="middle">14</text></g><circle class="pivot" cx="200" cy="70" r="9"/><text class="eq-sign" x="200" y="40" text-anchor="middle">=</text></svg><figcaption>Two equal mystery weights balance 14 g: x + x = 14, or 2x = 14. Each mystery weight is 7 g.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Two equal mystery weights balance a 14 g weight. How heavy is each?</p>
+      <ol class="steps">
+        <li>The two mystery weights together make 14 g: 2x = 14.</li>
+        <li>Divide both sides by 2: 14 &divide; 2 = 7, so x = 7.</li>
+        <li>Each is 7 g. Check: 7 + 7 = 14. &#10003;</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the balance</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">x + 3 = 10. What value of x makes both sides equal?</p>
+      <ol class="ladder"><li>What must you add to 3 to make 10?</li></ol>
+      <ul class="wrong"><li data-if="13">That adds 3 and 10. The scale needs x + 3 to equal 10.</li><li data-if="3">x is the mystery weight, not the 3 g weight.</li></ul>
+      <div class="solution"><p>x = 7, because 7 + 3 = 10 and the scale balances.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">x + 7 = 12. Does x = 5 make the scale balance?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 400 240" role="img" aria-labelledby="ab9-t ab9-d" class="scale-svg"><title id="ab9-t">Scale for x + 7 = 12</title><desc id="ab9-d">A kitchen scale. Left pan: a weight x and a 7 g weight. Right pan: a 12 g weight.</desc><g class="scale-svg"><rect class="base" x="165" y="214" width="70" height="12" rx="4"/><rect class="post" x="195" y="62" width="10" height="154"/><g><line class="beam" x1="70" y1="70" x2="330" y2="70"/><path class="pan" d="M20 172 H120 Q120 200 70 200 Q20 200 20 172 Z"/><line class="cord" x1="70" y1="70" x2="20" y2="172"/><line class="cord" x1="70" y1="70" x2="120" y2="172"/><rect class="wt wt-x" x="39" y="142" width="30" height="30" rx="4"/><text class="wlab" x="54" y="163" text-anchor="middle">x</text><rect class="wt wt-n" x="72" y="142" width="30" height="30" rx="4"/><text class="wlab" x="87" y="163" text-anchor="middle">7</text><path class="pan" d="M280 172 H380 Q380 200 330 200 Q280 200 280 172 Z"/><line class="cord" x1="330" y1="70" x2="280" y2="172"/><line class="cord" x1="330" y1="70" x2="380" y2="172"/><rect class="wt wt-n" x="315" y="142" width="30" height="30" rx="4"/><text class="wlab" x="330" y="163" text-anchor="middle">12</text></g><circle class="pivot" cx="200" cy="70" r="9"/></g></svg><figcaption>Weights in grams.</figcaption></figure>
+      <ul class="options">
+        <li data-why="5 + 7 = 12, so it does balance.">No: 5 + 7 = 13, so the left side is bigger</li>
+        <li data-why="5 + 7 = 12, not 11, so it does balance.">No: 5 + 7 = 11, so the left side is smaller</li>
+        <li data-correct>Yes: 5 + 7 = 12, so both sides are equal</li>
+      </ul>
+      <ol class="ladder"><li>Put 5 in for x and work out the left side.</li></ol>
+      <div class="solution"><p>5 + 7 = 12 matches the right-hand side, so x = 5 balances it.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">2x = 14. What value of x makes both sides equal?</p>
+      <ol class="ladder"><li>Two equal weights make 14 g. Divide both sides by 2.</li></ol>
+      <ul class="wrong"><li data-if="28">That is 2 &times; 14. Share the 14 between two weights.</li><li data-if="12">That is 14 &minus; 2. 2x means 2 lots of x.</li></ul>
+      <div class="solution"><p>14 &divide; 2 = 7. Check: 2 &times; 7 = 14.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">x &minus; 4 = 9. What value of x makes both sides equal?</p>
+      <ol class="ladder"><li>The mystery weight, with 4 taken off, is 9. So how heavy is x?</li></ol>
+      <ul class="wrong"><li data-if="5">That subtracts 4 from 9. To undo a subtraction, add.</li></ul>
+      <div class="solution"><p>x = 9 + 4 = 13. Check: 13 &minus; 4 = 9.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You put 5 g more in the left pan. What keeps the scale balanced?</p>
+      <ul class="options">
+        <li data-why="That would tip the scale further: the left is already heavier.">Take 5 g away from the right pan</li>
+        <li data-correct>Put 5 g more in the right pan</li>
+        <li data-why="The left is now heavier, so the scale tips.">Leave the right pan as it is</li>
+      </ul>
+      <ol class="ladder"><li>Do the same thing to both sides.</li></ol>
+      <div class="solution"><p>Add 5 g to the right pan as well: the same change to both sides keeps the balance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: put numbers in, or find the number that fits</h2>
+    <p>So far you have gone one way. Now run it <i>backwards</i>: this is where much of the real understanding comes from.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-algebra-basics-0-t ff-algebra-basics-0-d" class="geo-svg"><title id="ff-algebra-basics-0-t">Forwards: x = 4 and 2x + 3 = unknown</title><desc id="ff-algebra-basics-0-d">An arrow runs left to right from the box "x = 4" to the box "2x + 3 = ?", labelled "put x in". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box fl-unk" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:17px" x="52" y="62" text-anchor="middle">x = 4</text><text class="svg-t" style="font-size:15px" x="268" y="62" text-anchor="middle">2x + 3 = ?</text><line class="fl-arr" x1="104" y1="56" x2="206" y2="56"/><polygon class="fl-head" points="216,56 206,50 206,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">put x in</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">forwards</text></svg></figure><p>Given x = 4, work out 2x + 3: 2 &times; 4 + 3 = 11.</p><p class="muted">Substitute: from the letter to the answer.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-algebra-basics-1-t ff-algebra-basics-1-d" class="geo-svg"><title id="ff-algebra-basics-1-t">Backwards: x = unknown and 2x + 3 = 11</title><desc id="ff-algebra-basics-1-d">An arrow runs right to left from the box "2x + 3 = 11" to the box "x = ?", labelled "solve". The box with the question mark is the one to find.</desc><rect class="fl-box fl-unk" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:17px" x="52" y="62" text-anchor="middle">x = ?</text><text class="svg-t" style="font-size:13px" x="268" y="62" text-anchor="middle">2x + 3 = 11</text><line class="fl-arr" x1="216" y1="56" x2="114" y2="56"/><polygon class="fl-head" points="104,56 114,50 114,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">solve</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">backwards</text></svg></figure><p>Given 2x + 3 = 11, find the x that makes the scale balance: x = 4.</p><p class="muted">Solve: from the answer back to the letter.</p></div>
+    </div>
+    <div class="key"><p><b>Key idea:</b> substituting and solving are two directions of the same relationship. In the same way, expanding and factorising are a pair. Both are the one statement 3(x + 4) = 3x + 12, read in opposite directions.</p></div>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-algebra-basics-2-t ff-algebra-basics-2-d" class="geo-svg"><title id="ff-algebra-basics-2-t">Forwards: 3(x + 4) and unknown</title><desc id="ff-algebra-basics-2-d">An arrow runs left to right from the box "3(x + 4)" to the box "?", labelled "expand". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box fl-unk" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:17px" x="52" y="62" text-anchor="middle">3(x + 4)</text><text class="svg-t" style="font-size:17px" x="268" y="62" text-anchor="middle">?</text><line class="fl-arr" x1="104" y1="56" x2="206" y2="56"/><polygon class="fl-head" points="216,56 206,50 206,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">expand</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">forwards</text></svg></figure><p>Expand: 3(x + 4) = 3x + 12</p><p class="muted">Multiply the bracket out.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-algebra-basics-3-t ff-algebra-basics-3-d" class="geo-svg"><title id="ff-algebra-basics-3-t">Backwards: unknown and 3x + 12</title><desc id="ff-algebra-basics-3-d">An arrow runs right to left from the box "3x + 12" to the box "?", labelled "factorise". The box with the question mark is the one to find.</desc><rect class="fl-box fl-unk" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:17px" x="52" y="62" text-anchor="middle">?</text><text class="svg-t" style="font-size:17px" x="268" y="62" text-anchor="middle">3x + 12</text><line class="fl-arr" x1="216" y1="56" x2="114" y2="56"/><polygon class="fl-head" points="104,56 114,50 114,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">factorise</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">backwards</text></svg></figure><p>Factorise: 3x + 12 = 3(x + 4)</p><p class="muted">Take the common factor out.</p></div>
+    </div>
+    <p class="muted">Higher tier: because these two sides are equal for every x, mathematicians write 3(x + 4) {term:identity|&equiv;} 3x + 12. See Identity in the glossary.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">2x + 3 = 11. Find the value of x that makes both sides equal.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 400 240" role="img" aria-labelledby="ab10-t ab10-d" class="scale-svg"><title id="ab10-t">Scale for 2x + 3 = 11</title><desc id="ab10-d">A kitchen scale. Left pan: two equal weights x and a 3 g weight. Right pan: an 11 g weight.</desc><g class="scale-svg"><rect class="base" x="165" y="214" width="70" height="12" rx="4"/><rect class="post" x="195" y="62" width="10" height="154"/><g><line class="beam" x1="70" y1="70" x2="330" y2="70"/><path class="pan" d="M20 172 H120 Q120 200 70 200 Q20 200 20 172 Z"/><line class="cord" x1="70" y1="70" x2="20" y2="172"/><line class="cord" x1="70" y1="70" x2="120" y2="172"/><rect class="wt wt-x" x="22" y="142" width="30" height="30" rx="4"/><text class="wlab" x="37" y="163" text-anchor="middle">x</text><rect class="wt wt-x" x="55" y="142" width="30" height="30" rx="4"/><text class="wlab" x="70" y="163" text-anchor="middle">x</text><rect class="wt wt-n" x="88" y="142" width="30" height="30" rx="4"/><text class="wlab" x="103" y="163" text-anchor="middle">3</text><path class="pan" d="M280 172 H380 Q380 200 330 200 Q280 200 280 172 Z"/><line class="cord" x1="330" y1="70" x2="280" y2="172"/><line class="cord" x1="330" y1="70" x2="380" y2="172"/><rect class="wt wt-n" x="315" y="142" width="30" height="30" rx="4"/><text class="wlab" x="330" y="163" text-anchor="middle">11</text></g><circle class="pivot" cx="200" cy="70" r="9"/></g></svg><figcaption>Weights in grams.</figcaption></figure>
+      <ol class="ladder"><li>Undo the + 3 first, then the &times; 2.</li></ol>
+      <ul class="wrong"><li data-if="8">That is 11 &minus; 3. Now undo the &times; 2 as well by dividing by 2.</li><li data-if="14">That is 11 + 3. Undo a + 3 by taking away 3.</li></ul>
+      <div class="solution"><p>11 &minus; 3 = 8 and 8 &divide; 2 = 4. Check: 2 &times; 4 + 3 = 11.</p></div>
+    </div>
+    <div class="q" data-answers="x+4;4+x" data-mode="exact">
+      <p class="qtext">3x + 12 = 3( ? ). Fill in the bracket. (Type it like n+6.)</p>
+      <ol class="ladder"><li>Each term has a factor of 3. What is left when you take it out?</li></ol>
+      <ul class="wrong"><li data-if="x+12">The 12 also divides by 3: 12 &divide; 3 = 4.</li><li data-if="4x">Take the factor 3 out of both terms: x and 4.</li></ul>
+      <div class="solution"><p>3x &divide; 3 = x and 12 &divide; 3 = 4, so 3(x + 4). Check by expanding: 3x + 12.</p></div>
+    </div>
+    <div class="q" data-answers="2x+3;3+2x" data-mode="exact">
+      <p class="qtext">6x + 9 = 3( ? ). Fill in the bracket. (Type it like 3n+5.)</p>
+      <ol class="ladder"><li>6x &divide; 3 and 9 &divide; 3.</li></ol>
+      <ul class="wrong"><li data-if="2x+9">The 9 also divides by 3.</li><li data-if="x+3">Divide 6x by 3: it is 2x, not x.</li></ul>
+      <div class="solution"><p>6x &divide; 3 = 2x and 9 &divide; 3 = 3, so 3(2x + 3). Check: 6x + 9. &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">A rule: multiply n by 3, then add 1. When n = 1, 2, 3 the answers are 4, 7, 10. What is the answer when n = 10?</p>
+      <ol class="ladder"><li>The rule is 3n + 1.</li></ol>
+      <ul class="wrong"><li data-if="13">That is 10 + 3. The rule is 3 &times; n + 1: multiply first.</li><li data-if="30">You forgot to add 1.</li></ul>
+      <div class="solution"><p>3 &times; 10 + 1 = 31.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A different rule is 3n + 2. When the answer is 17, what was n?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="ab11-t ab11-d" class="geo-svg"><title id="ab11-t">Inverse function machine</title><desc id="ab11-d">An inverse function machine, run backwards from the answer. The start is 17. The first step subtracts 2. The second step divides by 3. The finish is the unknown n.</desc><rect x="8" y="26" width="62" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="39" y="52" text-anchor="middle" >17</text><text class="svg-t" style="font-size:12px" x="39" y="18" text-anchor="middle" >start</text><line x1="73" y1="46" x2="79.66666666666667" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="85.66666666666667,46 77.66666666666667,41 77.66666666666667,51" fill="#0f2440"/><rect x="88.66666666666667" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="119.66666666666667" y="52" text-anchor="middle" >&#8722; 2</text><line x1="153.66666666666669" y1="46" x2="160.33333333333334" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="166.33333333333334,46 158.33333333333334,41 158.33333333333334,51" fill="#0f2440"/><rect x="169.33333333333334" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="200.33333333333334" y="52" text-anchor="middle" >&#247; 3</text><line x1="234.33333333333334" y1="46" x2="241" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="247,46 239,41 239,51" fill="#0f2440"/><rect x="250" y="26" width="62" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="281" y="52" text-anchor="middle" >n</text><text class="svg-t" style="font-size:12px" x="281" y="18" text-anchor="middle" >finish</text></svg><figcaption>The rule 3n + 2 run backwards: undo the + 2 first, then undo the &times; 3.</figcaption></figure>
+      <ol class="ladder"><li>Undo the + 2, then undo the &times; 3.</li></ol>
+      <ul class="wrong"><li data-if="15">That is 17 &minus; 2. Undo the &times; 3 as well: 15 &divide; 3.</li><li data-if="19">That is 17 + 2. Undo a + 2 by taking away 2.</li></ul>
+      <div class="solution"><p>17 &minus; 2 = 15 and 15 &divide; 3 = 5. Check: 3 &times; 5 + 2 = 17.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Pat says:</b> &ldquo;3a + 2b = 5ab.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="Adding terms does not multiply the letters. The terms stay separate.">Nothing is wrong: 3 + 2 = 5, and the letters a and b multiply together.</li>
+        <li data-why="2b is not a lot of a, so the b terms cannot turn into a.">It should be 5a, because you add the numbers and keep the first letter.</li>
+        <li data-correct>a and b are different letters, so they are not like terms. 3a + 2b cannot be simplified.</li>
+      </ul>
+      <ol class="ladder"><li>Apples and bananas do not combine.</li></ol>
+      <div class="solution"><p>3a + 2b stays as it is.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Quin says:</b> &ldquo;2(x + 3) = 2x + 3.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="Check with x = 1: 2(1 + 3) = 8, but 2 + 3 = 5.">Nothing is wrong: the 2 multiplies the x and the 3 stays as it is.</li>
+        <li data-correct>He multiplied only the x. The 2 multiplies everything in the bracket: 2x + 6.</li>
+        <li data-why="Expanding is multiplying, not adding. 2 + 3 is not what the bracket means.">It should be 5x, because you add the 2 and the 3 first.</li>
+      </ul>
+      <ol class="ladder"><li>Try x = 1 in both: do they give the same answer?</li></ol>
+      <div class="solution"><p>2(x + 3) = 2x + 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Rae says:</b> &ldquo;When x = 4, 3x = 34.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="A number next to a letter means multiply, not join the digits.">Nothing is wrong: the 3 and the 4 are written side by side.</li>
+        <li data-why="That is 3 + 4. A number next to a letter means multiply.">It should be 7, because 3x means add the 3 and the x.</li>
+        <li data-correct>3x means 3 &times; x, not &ldquo;3 and x&rdquo;. 3 &times; 4 = 12.</li>
+      </ul>
+      <ol class="ladder"><li>3x is 3 lots of x.</li></ol>
+      <div class="solution"><p>3 &times; 4 = 12.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Work out 5x &minus; x&sup2; when x = 2.</p>
+      <ol class="ladder"><li>5 &times; 2 &minus; 2&sup2;.</li><li>Power first: 2&sup2; = 4.</li></ol>
+      <ul class="wrong"><li data-if="64">That squares the whole of 5x &minus; x. Only the x is squared.</li><li data-if="8">That is 5x &minus; x with x = 2, ignoring the square.</li></ul>
+      <div class="solution"><p>10 &minus; 4 = 6.</p></div>
+    </div>
+    <div class="q" data-answers="7x" data-mode="exact">
+      <p class="qtext">Simplify 8x &minus; 3x + 2x. (Type it like 4k.)</p>
+      <ol class="ladder"><li>8 &minus; 3 + 2.</li></ol>
+      <ul class="wrong"><li data-if="3x">Go left to right: 8 &minus; 3 + 2 = 7, not 8 &minus; (3 + 2).</li></ul>
+      <div class="solution"><p>8x &minus; 3x = 5x, and 5x + 2x = 7x.</p></div>
+    </div>
+    <div class="q" data-answers="4x-8;-8+4x" data-mode="exact">
+      <p class="qtext">Expand 4(x &minus; 2). (Type it like 3m-5.)</p>
+      <ol class="ladder"><li>4 &times; x and 4 &times; (&minus;2).</li></ol>
+      <ul class="wrong"><li data-if="4x-2">The 4 multiplies the 2 as well.</li><li data-if="4x+8">Keep the minus: 4 &times; (&minus;2) = &minus;8.</li></ul>
+      <div class="solution"><p>4x &minus; 8.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Work out 3n + 10 when n = &minus;2.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="ab12-t ab12-d" class="geo-svg"><title id="ab12-t">Function machine: 3n + 10</title><desc id="ab12-d">A function machine. The input n is &#8722;2. The machine multiplies by 3, then adds 10. The output is unknown.</desc><rect x="8" y="26" width="62" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="39" y="52" text-anchor="middle" >&#8722;2</text><text class="svg-t" style="font-size:12px" x="39" y="18" text-anchor="middle" >input</text><line x1="73" y1="46" x2="79.66666666666667" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="85.66666666666667,46 77.66666666666667,41 77.66666666666667,51" fill="#0f2440"/><rect x="88.66666666666667" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="119.66666666666667" y="52" text-anchor="middle" >&#215; 3</text><line x1="153.66666666666669" y1="46" x2="160.33333333333334" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="166.33333333333334,46 158.33333333333334,41 158.33333333333334,51" fill="#0f2440"/><rect x="169.33333333333334" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="200.33333333333334" y="52" text-anchor="middle" >+ 10</text><line x1="234.33333333333334" y1="46" x2="241" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="247,46 239,41 239,51" fill="#0f2440"/><rect x="250" y="26" width="62" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="281" y="52" text-anchor="middle" >?</text><text class="svg-t" style="font-size:12px" x="281" y="18" text-anchor="middle" >output</text></svg></figure>
+      <ol class="ladder"><li>3 &times; (&minus;2) + 10.</li></ol>
+      <ul class="wrong"><li data-if="16">The 3n is negative: 3 &times; (&minus;2) = &minus;6.</li><li data-if="-16">That is &minus;6 &minus; 10. The sum is +10: &minus;6 + 10.</li></ul>
+      <div class="solution"><p>&minus;6 + 10 = 4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is NOT a like term with 3a: 5a, a&sup2; or 7a?</p>
+      <ul class="options">
+        <li data-why="5a is a like term (the same letter part a).">5a</li>
+        <li data-correct>a&sup2;</li>
+        <li data-why="7a is a like term.">7a</li>
+      </ul>
+      <ol class="ladder"><li>Like terms have exactly the same letter part.</li></ol>
+      <div class="solution"><p>a&sup2; has a different letter part (a &times; a), so it is not like 3a.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Show every step: marks are for the method as well as the answer.</p>
+    <div class="q" data-answers="14" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {term:work-out|Work out} the value of 2x&sup2; &minus; 3x when x = &minus;2.</p>
+      <ol class="ladder"><li>Write (&minus;2) for x: 2 &times; (&minus;2)&sup2; &minus; 3 &times; (&minus;2).</li><li>Power first: (&minus;2)&sup2; = 4. Then take care with the signs.</li></ol>
+      <ul class="wrong"><li data-if="2">&minus;3 &times; (&minus;2) is +6, not &minus;6. So 8 + 6.</li><li data-if="-2">Squaring a negative gives a positive: (&minus;2)&sup2; = 4, not &minus;4.</li><li data-if="22">The square belongs only to the x: 2 &times; 4 = 8, not 16.</li></ul>
+      <div class="solution">
+        <p>2 &times; 4 = 8 and &minus;3 &times; (&minus;2) = +6, so 8 + 6 = 14.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for working out both terms: 2 &times; 4 = 8 and &minus;3 &times; (&minus;2) = +6</li>
+          <li><b>A1</b> for 8 + 6 = 14</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3x+8;8+3x" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Simplify 4x + 3 &minus; x + 5. (Type it like 5p-2.)</p>
+      <ol class="ladder"><li>x terms: 4x &minus; x. Numbers: 3 + 5.</li></ol>
+      <ul class="wrong"><li data-if="5x+8">The &minus;x takes one x away: 4x &minus; x = 3x.</li><li data-if="3x+2">Add the numbers: 3 + 5 = 8.</li></ul>
+      <div class="solution">
+        <p>4x &minus; x = 3x and 3 + 5 = 8.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for collecting the x terms (4x &minus; x = 3x) or the numbers (3 + 5 = 8)</li>
+          <li><b>A1</b> for 3x + 8</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5x+3;3+5x" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Expand and simplify 2(x + 3) + 3(x &minus; 1). (Type it like 5x+3.)</p>
+      <ol class="ladder"><li>Expand each bracket first: 2x + 6 and 3x &minus; 3.</li><li>Then collect like terms.</li></ol>
+      <ul class="wrong"><li data-if="5x+9">The 3 multiplies the &minus;1 as well: 3 &times; (&minus;1) = &minus;3, so 6 &minus; 3 = 3.</li><li data-if="5x+6">The 3 multiplies the &minus;1 too: 3(x &minus; 1) = 3x &minus; 3. Do not drop the &minus;3.</li></ul>
+      <div class="solution">
+        <p>2x + 6 + 3x &minus; 3 = 5x + 3.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for expanding the first bracket: 2x + 6</li>
+          <li><b>M1</b> for expanding the second bracket: 3x &minus; 3</li>
+          <li><b>A1</b> for collecting like terms to get 5x + 3</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Going further</h2>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Work out x&sup2; + 3x when x = &minus;2.</p>
+      <ol class="ladder"><li>(&minus;2)&sup2; + 3 &times; (&minus;2).</li></ol>
+      <ul class="wrong"><li data-if="10">The 3x is negative: 3 &times; (&minus;2) = &minus;6.</li><li data-if="2">The answer is negative: 4 &minus; 6.</li><li data-if="-10">Squaring a negative gives a positive: (&minus;2)&sup2; = 4, not &minus;4.</li></ul>
+      <div class="solution"><p>4 + (&minus;6) = &minus;2.</p></div>
+    </div>
+    <div class="q" data-answers="2x+2;2+2x" data-mode="exact">
+      <p class="qtext">Simplify 2(3x + 1) &minus; 4x. (Type it like 6k-1.)</p>
+      <ol class="ladder"><li>Expand first: 6x + 2.</li><li>Then 6x &minus; 4x.</li></ol>
+      <ul class="wrong"><li data-if="2x+1">The 2 multiplies the 1 too: 2 &times; 1 = 2.</li><li data-if="10x+2">Take 4x away: 6x &minus; 4x = 2x.</li></ul>
+      <div class="solution"><p>6x + 2 &minus; 4x = 2x + 2.</p></div>
+    </div>
+    {know-more}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Going further: double brackets</h2>
+    <p>With two brackets, every term in the first bracket multiplies every term in the second. Draw a box for each pair. Two terms times two terms gives four boxes.</p>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Expand (x + 2)(x + 3).</p>
+      <div class="pairs">
+        <div><b>x &times; x = x&sup2;</b><br>first &times; first</div>
+        <div><b>x &times; 3 = 3x</b><br>first &times; second</div>
+        <div><b>2 &times; x = 2x</b><br>second &times; first</div>
+        <div><b>2 &times; 3 = 6</b><br>second &times; second</div>
+      </div>
+      <ol class="steps">
+        <li>Write down the four boxes: x&sup2;, 3x, 2x and 6.</li>
+        <li>Add them: x&sup2; + 3x + 2x + 6.</li>
+        <li>Collect the like terms: 3x + 2x = 5x.</li>
+        <li>Answer: x&sup2; + 5x + 6.</li>
+      </ol>
+      <p class="muted">Check with x = 1: (1 + 2)(1 + 3) = 12 and 1 + 5 + 6 = 12 &#10003;</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: double brackets</h2>
+    <div class="q" data-answers="x^2+5x+4;x&sup2;+5x+4;4+5x+x^2" data-mode="exact">
+      <p class="qtext">Expand (x + 1)(x + 4). (Type it like x^2+3x+2.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 214 136" role="img" aria-labelledby="ab13-t ab13-d" class="geo-svg"><title id="ab13-t">Grid for (x + 1)(x + 4)</title><desc id="ab13-d">A grid with x and 4 across the top and x and 1 down the side. The four cell areas are unknown.</desc><rect x="44" y="30" width="90" height="60" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="89" y="66" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="89" y="22" text-anchor="middle" >x</text><rect x="134" y="30" width="60" height="60" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="164" y="66" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="164" y="22" text-anchor="middle" >4</text><text class="svg-t" style="font-size:16px" x="36" y="66" text-anchor="end" >x</text><rect x="44" y="90" width="90" height="36" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="89" y="114" text-anchor="middle" >?</text><rect x="134" y="90" width="60" height="36" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="164" y="114" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="36" y="114" text-anchor="end" >1</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>Four boxes: x &times; x, x &times; 4, 1 &times; x and 1 &times; 4.</li><li>Collect the two x terms: 4x + x.</li></ol>
+      <ul class="wrong"><li data-if="x^2+4">You multiplied only the first and last terms. Find all four boxes.</li><li data-if="x^2+5x">You missed the 1 &times; 4 box. Add the +4 at the end.</li></ul>
+      <div class="solution"><p>x&sup2; + 4x + x + 4 = x&sup2; + 5x + 4. Check with x = 1: 2 &times; 5 = 10 and 1 + 5 + 4 = 10 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="x^2+7x+10;x&sup2;+7x+10;10+7x+x^2" data-mode="exact">
+      <p class="qtext">Expand (x + 5)(x + 2). (Type it like x^2+6x+8.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 194 150" role="img" aria-labelledby="ab14-t ab14-d" class="geo-svg"><title id="ab14-t">Grid for (x + 5)(x + 2)</title><desc id="ab14-d">A grid with x and 2 across the top and x and 5 down the side. The four cell areas are unknown.</desc><rect x="44" y="30" width="90" height="60" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="89" y="66" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="89" y="22" text-anchor="middle" >x</text><rect x="134" y="30" width="40" height="60" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="154" y="66" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="154" y="22" text-anchor="middle" >2</text><text class="svg-t" style="font-size:16px" x="36" y="66" text-anchor="end" >x</text><rect x="44" y="90" width="90" height="50" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="89" y="121" text-anchor="middle" >?</text><rect x="134" y="90" width="40" height="50" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:16px" x="154" y="121" text-anchor="middle" >?</text><text class="svg-t" style="font-size:16px" x="36" y="121" text-anchor="end" >5</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>Four boxes: x&sup2;, 2x, 5x and 10.</li></ol>
+      <ul class="wrong"><li data-if="x^2+10">You multiplied only the first and last terms. Find all four boxes.</li><li data-if="x^2+7x">You missed the 5 &times; 2 box. Add the +10 at the end.</li></ul>
+      <div class="solution"><p>x&sup2; + 2x + 5x + 10 = x&sup2; + 7x + 10. Check with x = 1: 6 &times; 3 = 18 and 1 + 7 + 10 = 18 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="x^2+2x-3;x&sup2;+2x-3;-3+2x+x^2" data-mode="exact">
+      <p class="qtext">Expand (x + 3)(x &minus; 1). (Type it like x^2-x-6.)</p>
+      <ol class="ladder"><li>Four boxes: x&sup2;, &minus;x, 3x and &minus;3.</li><li>Keep the minus: 3 &times; (&minus;1) = &minus;3.</li></ol>
+      <ul class="wrong"><li data-if="x^2-3">You multiplied only the first and last terms. Find all four boxes.</li><li data-if="x^2+2x+3">3 &times; (&minus;1) is &minus;3, not +3. Keep the minus.</li><li data-if="x^2+4x+3">You dropped the minus. The boxes give &minus;x and &minus;3.</li></ul>
+      <div class="solution"><p>x&sup2; &minus; x + 3x &minus; 3 = x&sup2; + 2x &minus; 3. Check with x = 1: 4 &times; 0 = 0 and 1 + 2 &minus; 3 = 0 &#10003;</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>A letter is a number.</b> So the rules you know for numbers (order of operations, negatives) still apply.</li>
+      <li><b>Like terms combine like apples.</b> 3 apples + 2 apples = 5 apples, but apples and bananas stay separate. With letters, 3a + 2a = (3 + 2)a, because a is the same number in both terms.</li>
+      <li><b>The equals sign is a balance.</b> Putting the right value for the unknown is what makes both sides the same, like a traditional kitchen scale.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Joining the digits when you substitute (3x with x = 4 is 12, not 34).</li>
+      <li>Combining unlike terms (3a + 2b is not 5ab).</li>
+      <li>Multiplying only the first term in a bracket.</li>
+      <li>Losing a negative sign when substituting a negative number.</li>
+      <li>Squaring the coefficient (2x&sup2; is 2 &times; x&sup2;, not (2x)&sup2;).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ckw"><div class="wrap narrow"><h2>Check your knowledge: on the job</h2><p class="intro">Real jobs from the building and plumbing trades. The prices and rates are invented for practice, and VAT is 20%.</p><div class="q" data-answers="178" data-mode="value"><p class="qtext">A plumber works out a quote with C = 45 + 38h, where C is the cost in pounds, 45 is the call-out fee (a fixed charge for coming to the job) and h is the number of hours. Find C when h = 3.5. Give your answer in pounds.</p><ol class="ladder"><li>Which number does h stand for? Replace h with it.</li><li>Write 45 + 38 &times; 3.5. Remember: multiply before you add.</li><li>Work out 38 &times; 3.5 first, then add 45.</li></ol><ul class="wrong"><li data-if="290.5">You added 45 and 38 first. Multiplication comes before addition (BIDMAS).</li><li data-if="133">That is only the labour (38 &times; 3.5). Add the &pound;45 call-out fee.</li></ul><div class="solution"><p>C = 45 + 38 &times; 3.5 = 45 + 133 = 178. The cost is &pound;178.</p></div></div>
+<div class="q" data-answers="251.40" data-mode="value"><p class="qtext">A written estimate for work is given by Total = 60 + 42h + m, where h is the hours of labour and m is the cost of parts in pounds. Find Total when h = 2.5 and m = 86.40. Type it like 42.75.</p><ol class="ladder"><li>Which number replaces each letter?</li><li>Write 60 + 42 &times; 2.5 + 86.40.</li><li>Do the multiplication first, then add the three amounts.</li></ol><ul class="wrong"><li data-if="341.4">You added 60 and 42 before multiplying by 2.5. Multiply first.</li><li data-if="165">That is 60 + 42 &times; 2.5 and you left out the parts, m.</li></ul><div class="solution"><p>Total = 60 + 42 &times; 2.5 + 86.40 = 60 + 105 + 86.40 = 251.40. The estimate is &pound;251.40.</p></div></div>
+<div class="q" data-answers="35" data-mode="value"><p class="qtext">The number of 0.5 m square tiles needed for a floor is n = 4lw, where l is the length and w is the width of the floor, both in metres. Find n when l = 3.5 and w = 2.5.</p><figure class="figure qfig"><svg viewBox="0 0 320 175" role="img" aria-labelledby="oj-al-1-t oj-al-1-d" class="geo-svg"><title id="oj-al-1-t">A floor covered in square tiles</title><desc id="oj-al-1-d">A rectangle made of a grid of square tiles, 7 tiles along the length and 5 tiles across the width. The length is labelled 3.5 metres and the width is labelled 2.5 metres. Each tile is 0.5 metres by 0.5 metres.</desc><rect x="20" y="10" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="20" y="40" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="20" y="70" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="20" y="100" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="20" y="130" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="50" y="10" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="50" y="40" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="50" y="70" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="50" y="100" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="50" y="130" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="80" y="10" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="80" y="40" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="80" y="70" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="80" y="100" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="80" y="130" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="110" y="10" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="110" y="40" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="110" y="70" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="110" y="100" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="110" y="130" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="140" y="10" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="140" y="40" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="140" y="70" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="140" y="100" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="140" y="130" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="170" y="10" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="170" y="40" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="170" y="70" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="170" y="100" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="170" y="130" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="200" y="10" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="200" y="40" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="200" y="70" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="200" y="100" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><rect x="200" y="130" width="30" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:13px" x="125" y="168" text-anchor="middle">3.5 m</text><text class="svg-t" style="font-size:13px" x="236" y="88" text-anchor="start">2.5 m</text><text class="svg-t" style="font-size:12px" x="236" y="40" text-anchor="start">0.5 m tiles</text></svg></figure><ol class="ladder"><li>Look at the figure. What do l and w stand for?</li><li>4lw means 4 &times; l &times; w. Replace l and w with their values.</li><li>Work out 4 &times; 3.5 &times; 2.5.</li></ol><ul class="wrong"><li data-if="8.75">You worked out l &times; w and forgot the 4 (4 tiles fit in every square metre).</li><li data-if="6">You added 3.5 and 2.5. In 4lw the letters are multiplied.</li></ul><div class="solution"><p>n = 4 &times; 3.5 &times; 2.5 = 4 &times; 8.75 = 35 tiles. (Check with the figure: 7 tiles along and 5 across, and 7 &times; 5 = 35 &#10003;.)</p></div></div>
+<div class="q" data-answers="210.60" data-mode="value" data-marks="3"><p class="qtext">[3 marks] A quote with VAT is C = 1.2(45 + 38h + m), where h is the hours of labour and m is the cost of parts in pounds. Find C when h = 2 and m = 54.50. Type it like 42.75.</p><ol class="ladder"><li>The brackets must be worked out first. What goes inside them?</li><li>Replace h with 2 and m with 54.50, then add everything inside the brackets.</li><li>Work out 45 + 38 &times; 2 + 54.50, then multiply by 1.2.</li></ol><ul class="wrong"><li data-if="175.5">That is the total inside the brackets. Multiply it by 1.2 to add the VAT.</li><li data-if="184.5">You multiplied only the 45 by 1.2. The 1.2 multiplies everything inside the brackets.</li></ul><div class="solution">
+        <p>Inside the bracket: 45 + 38 &times; 2 + 54.50 = 45 + 76 + 54.50 = 175.50. C = 1.2 &times; 175.50 = 210.60. The customer pays &pound;210.60.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for substituting h = 2 and m = 54.50 and working out 38 &times; 2 = 76</li>
+          <li><b>M1</b> for the bracket 45 + 76 + 54.50 = 175.50</li>
+          <li><b>M1</b> for multiplying by 1.2 (&times; 1.2 for VAT)</li>
+          <li><b>A1</b> for 210.60</li>
+        </ul>
+      </div></div>
+<div class="q" data-answers="125.6" data-mode="value"><p class="qtext">The volume of water in a round pipe is V = 3.14r<sup>2</sup>h, where r is the radius and h is the length, both in cm. Find V when r = 2 and h = 10, in cm<sup>3</sup>.</p><ol class="ladder"><li>Which number replaces r and which replaces h?</li><li>r<sup>2</sup> means r &times; r. Work that out first.</li><li>Work out 3.14 &times; 4 &times; 10.</li></ol><ul class="wrong"><li data-if="394.38">You squared 3.14 &times; 2 as a whole. Only the r is squared: 2<sup>2</sup> = 4.</li><li data-if="62.8">You used r instead of r<sup>2</sup>. Square the 2 first to get 4.</li></ul><div class="solution"><p>V = 3.14 &times; 2<sup>2</sup> &times; 10 = 3.14 &times; 4 &times; 10 = 125.6 cm<sup>3</sup>.</p></div></div></div></section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="algebra-basics">
+      <li><label><input type="checkbox"> write an expression from words</label></li>
+      <li><label><input type="checkbox"> substitute numbers (including negatives) into an expression</label></li>
+      <li><label><input type="checkbox"> collect like terms</label></li>
+      <li><label><input type="checkbox"> expand a single bracket</label></li>
+      <li><label><input type="checkbox"> say what the equals sign means and find the value that balances it</label></li>
+      <li><label><input type="checkbox"> factorise a simple expression as the reverse of expanding</label></li>
+      <li><label><input type="checkbox"> expand two brackets using the box method (going further)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

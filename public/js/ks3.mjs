@@ -1,0 +1,362 @@
+// KS3 book: the hands-on maths tools ("manipulatives") and the hub's filters. Hand-maintained (not generated).
+// A page writes plain markup, for example <div class="manip" data-manip="number-line" data-min="-5" data-max="5"><p>...</p></div>,
+// and this script turns it into something to use. Every tool works with the keyboard alone and says what changed in
+// words (aria-live). Without JavaScript the markup's own <p> is shown instead. Nothing is stored or sent anywhere.
+// Tools: number-line (negatives and decimals), algebra-tiles (balance an equation), graph-plotter (y = mx + c).
+
+import { make, num, button, live, svg, initFolds, initStartFocus } from './ks-ui.mjs?m=1';
+
+const MINUS = '\u2212';
+const round = (v, places = 6) => Math.round(v * 10 ** places) / 10 ** places;
+// Written form for the picture and the page: a real minus sign.
+const written = (v) => { const r = round(v); return r < 0 ? `${MINUS}${Math.abs(r)}` : String(r); };
+// Spoken form: "minus 2.5", never a symbol a screen reader might skip.
+const spoken = (v) => { const r = round(v); return r < 0 ? `minus ${Math.abs(r)}` : String(r); };
+const places = (...values) => Math.max(0, ...values.map((v) => (String(round(v)).split('.')[1] ?? '').length));
+
+// ---------- number line, with negatives and decimals ----------
+// data-min, data-max, data-step (label spacing), data-jump (one hop; may be a decimal), data-big (optional bigger hop),
+// data-value (start), data-label. The marker is a slider: arrow keys hop, Home/End go to the ends, buttons do the same.
+function numberLine(box) {
+  const min = num(box.dataset.min, -5), max = num(box.dataset.max, 5);
+  const step = num(box.dataset.step, 1), jump = num(box.dataset.jump, 1), big = num(box.dataset.big, 0);
+  const digits = places(jump, step, min, max);
+  const clamp = (v) => round(Math.min(max, Math.max(min, v)), digits);
+  let value = clamp(num(box.dataset.value, min));
+  const W = 600, pad = 40, axisY = 50;
+  const x = (v) => pad + ((v - min) / (max - min)) * (W - 2 * pad);
+  const pic = svg('svg', { viewBox: `0 0 ${W} 118`, class: 'nl-svg', 'aria-hidden': 'true' });
+  pic.append(svg('line', { x1: pad, y1: axisY, x2: W - pad, y2: axisY, class: 'nl-axis' }));
+  const labelCount = Math.round((max - min) / step);
+  // With many labels, every other one (counting from zero) is dropped on a phone so the rest can be big enough to read.
+  const zeroIndex = min < 0 && max > 0 ? Math.round(-min / step) : 0;
+  const labelClass = (i) => (labelCount > 6 && (i - zeroIndex) % 2 !== 0 ? 'nl-label nl-label-minor' : 'nl-label');
+  for (let i = 0; i <= labelCount; i += 1) {
+    const v = round(min + i * step);
+    const isZero = v === 0;
+    pic.append(svg('line', { x1: x(v), y1: axisY - (isZero ? 16 : 10), x2: x(v), y2: axisY + (isZero ? 16 : 10), class: isZero ? 'nl-tick nl-zero' : 'nl-tick' }));
+    const label = svg('text', { x: x(v), y: axisY + 56, class: labelClass(i), 'text-anchor': 'middle' });
+    label.textContent = written(v);
+    pic.append(label);
+  }
+  const marker = svg('circle', { r: 16, cy: axisY, class: 'nl-marker' });
+  pic.append(marker);
+  const out = live();
+  const slider = make('div', {
+    class: 'nl-slider', role: 'slider', tabindex: '0', 'aria-label': box.dataset.label ?? 'Number line marker',
+    'aria-valuemin': String(min), 'aria-valuemax': String(max),
+  }, pic);
+  const where = (v) => (v === 0 ? 'exactly on zero' : v < 0 ? `${Math.abs(v)} to the left of zero` : `${v} to the right of zero`);
+  const set = (v, verb) => {
+    value = clamp(v);
+    marker.setAttribute('cx', x(value));
+    slider.setAttribute('aria-valuenow', String(value));
+    slider.setAttribute('aria-valuetext', spoken(value));
+    out.textContent = `${verb ?? 'The marker is on'} ${spoken(value)}, ${where(value)}.`;
+  };
+  slider.addEventListener('keydown', (e) => {
+    const moves = { ArrowRight: jump, ArrowUp: jump, ArrowLeft: -jump, ArrowDown: -jump, PageUp: big || jump * 10, PageDown: -(big || jump * 10) };
+    if (e.key in moves) { set(value + moves[e.key]); e.preventDefault(); }
+    if (e.key === 'Home') { set(min); e.preventDefault(); }
+    if (e.key === 'End') { set(max); e.preventDefault(); }
+  });
+  const hop = (size) => (size === 0 ? [] : [
+    button(`${MINUS}${size}`, `Hop back ${size}`, () => set(value - size, `Hopped back ${size}. The marker is now on`)),
+    button(`+${size}`, `Hop on ${size}`, () => set(value + size, `Hopped on ${size}. The marker is now on`)),
+  ]);
+  // Pointer and touch: press or drag on the line to put the marker on the nearest hop.
+  const valueAt = (clientX) => {
+    const rect = pic.getBoundingClientRect();
+    const raw = min + ((((clientX - rect.left) / rect.width) * W - pad) / (W - 2 * pad)) * (max - min);
+    return min + Math.round((raw - min) / jump) * jump;
+  };
+  let dragging = false;
+  slider.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    slider.setPointerCapture?.(e.pointerId);
+    slider.focus();
+    set(valueAt(e.clientX), 'Moved to');
+  });
+  slider.addEventListener('pointermove', (e) => { if (dragging) set(valueAt(e.clientX), 'Moved to'); });
+  for (const type of ['pointerup', 'pointercancel']) slider.addEventListener(type, () => { dragging = false; });
+  const row = make('div', { class: 'manip-row' }, ...hop(jump), ...(big && big !== jump ? hop(big) : []));
+  if (min < 0 && max > 0) row.append(button('Go to 0', 'Go to 0', () => set(0, 'The marker is on')));
+  box.replaceChildren(slider, row, out);
+  set(value);
+  out.textContent = '';
+}
+
+// ---------- algebra tiles: balance an equation ----------
+// data-left="2x+3" data-right="11". Each side counts x tiles and one tiles (negative counts are drawn as dashed minus
+// tiles). The buttons do the same thing to both sides, so the balance never breaks. data-divide="2,3" lists the
+// "share into equal groups" buttons.
+const parseSide = (text) => {
+  const side = { x: 0, one: 0 };
+  for (const token of text.replace(/\s+/g, '').split(/(?=[+-])/).filter(Boolean)) {
+    const m = /^([+-]?)(\d*)(x?)$/.exec(token);
+    if (!m || (m[2] === '' && m[3] === '')) throw new Error(`algebra-tiles: cannot read "${token}"`);
+    const amount = (m[2] === '' ? 1 : Number(m[2])) * (m[1] === '-' ? -1 : 1);
+    if (m[3]) side.x += amount; else side.one += amount;
+  }
+  return side;
+};
+const termWords = (count, name) => `${count < 0 ? 'minus ' : ''}${Math.abs(count)} ${name} ${Math.abs(count) === 1 ? 'tile' : 'tiles'}`;
+const sideWords = (s) => {
+  const parts = [];
+  if (s.x !== 0) parts.push(termWords(s.x, 'x'));
+  if (s.one !== 0) parts.push(termWords(s.one, 'one'));
+  return parts.length ? parts.join(' and ') : 'no tiles';
+};
+const sideWritten = (s) => {
+  const parts = [];
+  if (s.x !== 0) parts.push(`${s.x === 1 ? '' : s.x === -1 ? MINUS : written(s.x)}x`);
+  if (s.one !== 0) parts.push(written(s.one));
+  return parts.length ? parts.join(' + ').replace(`+ ${MINUS}`, `${MINUS} `) : '0';
+};
+
+function algebraTiles(box) {
+  const start = { left: parseSide(box.dataset.left ?? '2x+3'), right: parseSide(box.dataset.right ?? '11') };
+  let sides = structuredClone(start);
+  const divisors = (box.dataset.divide ?? '2,3').split(',').map(Number).filter((n) => n > 1);
+  const out = live();
+  const total = make('p', { class: 'manip-total' });
+  const picture = make('div', { class: 'at-board' });
+  const drawSide = (name, s) => {
+    const group = make('div', { class: `at-side at-${name}`, role: 'img', 'aria-label': `${name === 'left' ? 'Left' : 'Right'} side: ${sideWords(s)}` });
+    const tile = (kind, count) => Array.from({ length: Math.abs(count) }, () => make('span', {
+      class: `at-tile at-${kind}${count < 0 ? ' at-neg' : ''}`, 'aria-hidden': 'true', text: kind === 'x' ? `${count < 0 ? MINUS : ''}x` : `${count < 0 ? MINUS : ''}1`,
+    }));
+    group.append(...tile('x', s.x), ...tile('one', s.one));
+    return group;
+  };
+  const render = (message) => {
+    picture.replaceChildren(drawSide('left', sides.left), make('span', { class: 'at-equals', 'aria-hidden': 'true', text: '=' }), drawSide('right', sides.right));
+    const solved = sides.left.x === 1 && sides.left.one === 0 && sides.right.x === 0;
+    total.textContent = `${sideWritten(sides.left)} = ${sideWritten(sides.right)}. Left side: ${sideWords(sides.left)}. Right side: ${sideWords(sides.right)}.${solved ? ` This says x = ${written(sides.right.one)}.` : ''}`;
+    out.textContent = message ?? '';
+    if (message && solved) out.textContent = `${message} x equals ${spoken(sides.right.one)}. The equation is solved.`;
+  };
+  const both = (dx, dOne, doing) => {
+    for (const s of [sides.left, sides.right]) { s.x += dx; s.one += dOne; }
+    render(`${doing} Both sides stay balanced.`);
+  };
+  const share = (n) => {
+    const counts = [sides.left.x, sides.left.one, sides.right.x, sides.right.one];
+    if (counts.some((c) => c % n !== 0)) { out.textContent = `You cannot divide both sides by ${n}: ${sideWords(sides.left)} on the left and ${sideWords(sides.right)} on the right do not all split into ${n} equal groups.`; return; }
+    for (const s of [sides.left, sides.right]) { s.x /= n; s.one /= n; }
+    render(`Divided both sides by ${n}.`);
+  };
+  const group = (caption, ...buttons) => make('div', { class: 'manip-row', role: 'group', 'aria-label': caption }, make('span', { class: 'manip-group-label', 'aria-hidden': 'true', text: `${caption}:` }), ...buttons);
+  const row = make('div', { class: 'manip-rows' },
+    group('Both sides',
+      button('+1', 'Add 1 to both sides', () => both(0, 1, 'Added 1 to both sides.')),
+      button(`${MINUS}1`, 'Take 1 from both sides', () => both(0, -1, 'Took 1 away from both sides.')),
+      button('+x', 'Add x to both sides', () => both(1, 0, 'Added an x tile to both sides.')),
+      button(`${MINUS}x`, 'Take x from both sides', () => both(-1, 0, 'Took an x tile away from both sides.'))),
+    group('Divide both sides', ...divisors.map((n) => button(`\u00F7${n}`, `Divide both sides by ${n}`, () => share(n)))),
+    button('Start again', 'Start again', () => { sides = structuredClone(start); render('Back to the start.'); }));
+  const counting = box.dataset.mode === 'count';
+  box.replaceChildren(picture, total, ...(counting ? [] : [row]), out);
+  render();
+}
+
+// ---------- graph plotter: y = mx + c ----------
+// data-m, data-c (start values), data-range (axes run from minus range to range, default 6). Type m and c; the line is
+// drawn, described in words, and a trace slider reads off points. All values are clamped to the axes' range.
+let plotterCount = 0;
+const equationText = (m, c) => {
+  const slope = m === 0 ? '' : m === 1 ? 'x' : m === -1 ? `${MINUS}x` : `${written(m)}x`;
+  if (m === 0) return `y = ${written(c)}`;
+  if (c === 0) return `y = ${slope}`;
+  return `y = ${slope} ${c < 0 ? MINUS : '+'} ${Math.abs(c)}`;
+};
+const pointWords = (x, y) => `x is ${spoken(x)} and y is ${spoken(y)}`;
+
+function graphPlotter(box) {
+  plotterCount += 1;
+  const range = Math.max(2, Math.min(12, Math.round(num(box.dataset.range, 6))));
+  let m = num(box.dataset.m, 1), c = num(box.dataset.c, 0);
+  const size = 400, edge = 34, span = size - 2 * edge;
+  const px = (v) => edge + ((v + range) / (2 * range)) * span;
+  const py = (v) => edge + ((range - v) / (2 * range)) * span;
+  const pic = svg('svg', { viewBox: `0 0 ${size} ${size}`, class: 'gp-svg', 'aria-hidden': 'true' });
+  const clipId = `gp-clip-${plotterCount}`;
+  const clip = svg('clipPath', { id: clipId });
+  clip.append(svg('rect', { x: edge, y: edge, width: span, height: span }));
+  pic.append(clip);
+  const labelEvery = range > 6 ? 2 : 1;
+  for (let v = -range; v <= range; v += 1) {
+    pic.append(svg('line', { x1: px(v), y1: edge, x2: px(v), y2: edge + span, class: 'gp-grid' }), svg('line', { x1: edge, y1: py(v), x2: edge + span, y2: py(v), class: 'gp-grid' }));
+    if (v !== 0 && v % labelEvery === 0) {
+      const lx = svg('text', { x: px(v), y: py(0) + 18, class: 'gp-label', 'text-anchor': 'middle' });
+      lx.textContent = written(v);
+      const ly = svg('text', { x: px(0) - 6, y: py(v) + 5, class: 'gp-label', 'text-anchor': 'end' });
+      ly.textContent = written(v);
+      if (v % 2 !== 0) { lx.setAttribute('class', 'gp-label gp-label-minor'); ly.setAttribute('class', 'gp-label gp-label-minor'); }
+      pic.append(lx, ly);
+    }
+  }
+  pic.append(svg('line', { x1: edge, y1: py(0), x2: edge + span, y2: py(0), class: 'gp-axis' }), svg('line', { x1: px(0), y1: edge, x2: px(0), y2: edge + span, class: 'gp-axis' }));
+  const line = svg('line', { class: 'gp-line', 'clip-path': `url(#${clipId})` });
+  const dot = svg('circle', { r: 7, class: 'gp-dot' });
+  pic.append(line, dot);
+
+  const mInput = make('input', { type: 'number', id: `gp-m-${plotterCount}`, class: 'gp-input', step: '0.5', min: String(-range), max: String(range), value: String(m), inputmode: 'decimal' });
+  const cInput = make('input', { type: 'number', id: `gp-c-${plotterCount}`, class: 'gp-input', step: '0.5', min: String(-range), max: String(range), value: String(c), inputmode: 'decimal' });
+  const trace = make('input', { type: 'range', id: `gp-x-${plotterCount}`, class: 'gp-trace', min: String(-range), max: String(range), step: '1', value: '0' });
+  const equation = make('p', { class: 'gp-equation', 'aria-hidden': 'true' });
+  const describe = make('p', { class: 'manip-total' });
+  const points = make('p', { class: 'manip-points' });
+  const out = live();
+
+  const clampInput = (value) => Math.max(-range, Math.min(range, value));
+  const descriptionOf = () => {
+    const direction = m > 0 ? `The line goes up ${written(m)} for every 1 along.` : m < 0 ? `The line goes down ${Math.abs(m)} for every 1 along.` : 'The line is flat, because the gradient is 0.';
+    const yCross = `It crosses the y-axis at ${spoken(c)}.`;
+    const xCross = m === 0 ? (c === 0 ? 'It lies along the x-axis.' : 'It never crosses the x-axis.') : `It crosses the x-axis at ${spoken(round(-c / m, 2))}.`;
+    return `The line ${equationText(m, c).replace(/\u2212/g, 'minus ').replace(/\s+/g, ' ')}, with gradient ${spoken(m)} and y-intercept ${spoken(c)}. ${direction} ${yCross} ${xCross}`;
+  };
+  const traceWords = () => {
+    const tx = Number(trace.value), ty = round(m * tx + c, 2);
+    const onGraph = Math.abs(ty) <= range;
+    dot.setAttribute('cx', px(tx));
+    dot.setAttribute('cy', py(Math.max(-range, Math.min(range, ty))));
+    dot.setAttribute('visibility', onGraph ? 'visible' : 'hidden');
+    return onGraph ? `On the line, ${pointWords(tx, ty)}: the point (${written(tx)}, ${written(ty)}).` : `At ${pointWords(tx, ty)}, but that point is off the graph.`;
+  };
+  const draw = (announce) => {
+    line.setAttribute('x1', px(-range)); line.setAttribute('y1', py(m * -range + c));
+    line.setAttribute('x2', px(range)); line.setAttribute('y2', py(m * range + c));
+    equation.textContent = equationText(m, c);
+    describe.textContent = descriptionOf();
+    const sample = [-2, -1, 0, 1, 2].filter((v) => Math.abs(v) <= range).map((v) => `(${written(v)}, ${written(round(m * v + c, 2))})`);
+    points.textContent = `Some points on the line: ${sample.join(', ')}.`;
+    const traced = traceWords();
+    if (announce) out.textContent = `${describe.textContent} ${traced}`;
+  };
+  const mNote = make('p', { class: 'gp-note' });
+  const cNote = make('p', { class: 'gp-note' });
+  // Returns the (possibly clamped) number, or null when the box is empty or not a number. A clamp is said, not silent.
+  const readInput = (input, name, note) => {
+    note.textContent = '';
+    if (input.value === '' || !Number.isFinite(Number(input.value))) { out.textContent = `Type a number for ${name}.`; return null; }
+    const typed = Number(input.value), kept = clampInput(typed);
+    if (kept !== typed) {
+      note.textContent = `The plotter goes from ${written(-range)} to ${range}, so ${name} is set to ${written(kept)}.`;
+      input.value = String(kept);
+    }
+    return kept;
+  };
+  const respond = (note) => { out.textContent = `${note.textContent} ${describe.textContent} ${traceWords()}`.trim(); };
+  mInput.addEventListener('input', () => { const v = readInput(mInput, 'm', mNote); if (v !== null) { m = v; draw(false); respond(mNote); } });
+  cInput.addEventListener('input', () => { const v = readInput(cInput, 'c', cNote); if (v !== null) { c = v; draw(false); respond(cNote); } });
+  trace.addEventListener('input', () => { traceLabel.textContent = `Trace along the line: x = ${written(Number(trace.value))}`; out.textContent = traceWords(); });
+
+  const field = (id, text, input, note) => make('div', { class: 'gp-field' }, make('label', { for: id, text }), input, note);
+  const controls = make('div', { class: 'gp-controls' }, field(mInput.id, 'm (gradient)', mInput, mNote), field(cInput.id, 'c (y-intercept)', cInput, cNote));
+  const traceLabel = make('label', { for: trace.id, text: 'Trace along the line: x = 0' });
+  const traceField = make('div', { class: 'gp-field gp-field-wide' }, traceLabel, trace);
+  box.replaceChildren(make('div', { class: 'gp-wrap' }, pic), equation, controls, traceField, points, describe, out);
+  draw(false);
+}
+
+// ---------- the tools on a page ----------
+const TOOLS = { 'number-line': numberLine, 'algebra-tiles': algebraTiles, 'graph-plotter': graphPlotter };
+const HELP = {
+  'number-line': 'Use the left and right arrow keys, or the buttons, to hop the marker. Home and End go to the ends.',
+  'algebra-tiles': 'Press a button to do the same thing to both sides. The aim is to get x on its own.',
+  'graph-plotter': 'Type a gradient m and an intercept c to draw y = mx + c, then slide the trace to read off points.',
+};
+for (const box of document.querySelectorAll('.ks3 .manip[data-manip]')) {
+  const tool = TOOLS[box.dataset.manip];
+  if (!tool) continue;
+  tool(box);
+  const help = box.dataset.help ?? HELP[box.dataset.manip];
+  if (help) box.prepend(make('p', { class: 'manip-help', text: help }));
+  box.classList.add('manip-ready');
+}
+
+// ---------- folds and the Start button, shared with the other small books ----------
+initFolds('ks3');
+initStartFocus('ks3-start');
+
+// ---------- the hub: filter by strand, and one switch shows the curriculum wording on every card ----------
+const hub = document.querySelector('main.ks3[data-book-page="hub"]');
+if (hub) {
+  hub.classList.add('ks3-hub-js');
+  const cards = [...hub.querySelectorAll('.ks3-card')];
+  const status = make('p', { class: 'ks3-filter-status', 'aria-live': 'polite' });
+  const ORDER = ['n', 'a', 'r', 'g', 'p', 's'];
+  const strands = [...new Set(cards.map((card) => card.dataset.strand))].sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y));
+  const names = new Map(cards.map((card) => [card.dataset.strand, card.querySelector('.ks3-strand')?.textContent ?? card.dataset.strand]));
+  let chosen = null;
+  const buttons = [];
+  const apply = () => {
+    for (const card of cards) card.hidden = chosen !== null && card.dataset.strand !== chosen;
+    for (const b of buttons) b.setAttribute('aria-pressed', String((b.dataset.strand || null) === chosen));
+    const shown = cards.filter((card) => !card.hidden).length;
+    for (const section of hub.querySelectorAll('.ks3-year')) {
+      const count = section.querySelector('.ks3-count');
+      if (!count) continue;
+      count.dataset.all ??= count.textContent;
+      const inScope = [...section.querySelectorAll('.ks3-card')].filter((card) => chosen === null || card.dataset.strand === chosen);
+      const ready = inScope.filter((card) => card.classList.contains('live')).length;
+      count.textContent = chosen === null ? count.dataset.all : `${ready} of ${inScope.length} ${names.get(chosen)} units ready`;
+    }
+    status.textContent = chosen === null ? `Showing all ${cards.length} units.` : `Showing ${shown} ${names.get(chosen)} units.`;
+  };
+  const filterButton = (strand, text) => {
+    const b = make('button', { type: 'button', class: 'ks3-filter', 'aria-pressed': 'false', text, 'data-strand': strand ?? '' });
+    b.addEventListener('click', () => { chosen = strand; apply(); });
+    buttons.push(b);
+    return b;
+  };
+  const filters = make('section', { class: 'ks3-filters', 'aria-label': 'Filter the units' },
+    make('p', { class: 'ks3-filter-label', text: 'Show:' }),
+    make('div', { class: 'ks3-filter-row' }, filterButton(null, 'All strands'), ...strands.map((s) => filterButton(s, names.get(s)))), status);
+  const toggle = make('button', { type: 'button', class: 'ks3-covers-toggle', 'aria-pressed': 'false', text: 'Show curriculum wording' });
+  toggle.addEventListener('click', () => {
+    const on = hub.classList.toggle('show-covers');
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? 'Hide curriculum wording' : 'Show curriculum wording';
+  });
+  (hub.querySelector('.ks3-legend') ?? hub.querySelector('.ks3-years'))?.after(make('section', { class: 'ks3-tools-bar' }, filters, toggle));
+  apply();
+}
+
+// ---------- unit pages: "Your five areas" and "Unit complete" ----------
+// Both read only this device's saved answers (wm-ks3-v1, written by book.mjs) and re-read them after each right answer.
+// Nothing is stored here and nothing is sent anywhere.
+const unitMain = document.querySelector('main.ks3[data-book-page="topic"]');
+if (unitMain) {
+  const savedDone = () => {
+    try {
+      const data = JSON.parse(window.localStorage.getItem('wm-ks3-v1') ?? 'null');
+      return data && typeof data.done === 'object' && data.done ? data.done : {};
+    } catch { return {}; }
+  };
+  const questionIds = (nodes) => nodes.map((q) => q.dataset.qid).filter(Boolean);
+  const update = () => {
+    const done = savedDone();
+    // "Your five areas": each item names a numbered section (data-section="1"); its check set is the next section on the page.
+    for (const item of unitMain.querySelectorAll('[data-ks3-areas] li[data-section]')) {
+      const heading = unitMain.querySelector(`h2[id^="s-${item.dataset.section}-"]`);
+      const checkSet = heading?.closest('section')?.nextElementSibling;
+      const ids = questionIds([...(checkSet?.querySelectorAll('.q') ?? [])]);
+      if (!ids.length) continue;
+      const right = ids.filter((id) => done[id]).length;
+      item.querySelector('.ks3-area-score').textContent = `${right} of ${ids.length}`;
+      const low = right < ids.length;
+      item.dataset.state = low ? 'low' : 'good';
+      const back = item.querySelector('.ks3-area-back');
+      if (back) back.hidden = !low;
+    }
+    // "Unit complete": every question on the page answered.
+    const all = questionIds([...unitMain.querySelectorAll('.q')]);
+    const answered = all.filter((id) => done[id]).length;
+    const state = unitMain.querySelector('[data-ks3-finish-state]');
+    if (state) state.textContent = answered === all.length && all.length > 0 ? 'Unit complete. You have answered every question.' : `${answered} of ${all.length} questions answered so far.`;
+  };
+  update();
+  unitMain.addEventListener('wm-solved', () => setTimeout(update, 0));
+}

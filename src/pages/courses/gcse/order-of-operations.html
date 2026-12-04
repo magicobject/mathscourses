@@ -1,0 +1,468 @@
+<main class="book strand-number" data-book-page="topic" data-topic="order-of-operations">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Number &middot; Foundation and Higher</span>
+      <h1>Order of operations</h1>
+      <p class="lead">Why a calculation has to be read in a particular order, how brackets and powers change it, and how to run it backwards.</p>
+      <p class="lead"><b>Where you will use this:</b> working out a bill with several parts (a call-out fee plus hours at a rate), typing a long sum into a calculator, and spreadsheet formulas.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Order of operations</span></nav>
+    {prereqs}
+    {words}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you already know?</h2>
+    <p class="intro">Quick warm-up. No marks.</p>
+    <p><a href="#s-1-why-there-has-to-be-an-order">Skip to the lesson</a></p>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A gamer starts with 5 coins and wins 2 coins on each of 6 levels. The total is 5 + 2 &times; 6. How many coins is that?</p>
+      <ol class="ladder"><li>Is it (5 + 2) &times; 6 or 5 + (2 &times; 6)? Everyone must get the same answer.</li></ol>
+      <ul class="wrong"><li data-if="42">You added first: 7 &times; 6. Multiply before you add.</li></ul>
+      <div class="solution"><p>Multiplication comes before addition: 2 &times; 6 = 12 coins won, then 5 + 12 = 17.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <div class="q" data-answers="42" data-mode="value">
+      <p class="qtext">Work out 6 &times; 7.</p>
+      <ol class="ladder"><li>Six groups of seven.</li></ol>
+      <ul class="wrong"><li data-if="36">That is 6 &times; 6. Count six groups of seven.</li><li data-if="13">You added 6 + 7. This is a multiplication.</li></ul>
+      <div class="solution"><p>6 &times; 7 = 42.</p></div>
+    </div>
+    <div class="q" data-answers="37" data-mode="value">
+      <p class="qtext">Work out 56 &minus; 19.</p>
+      <ol class="ladder"><li>56 &minus; 20 = 36, then add 1 back.</li></ol>
+      <ul class="wrong"><li data-if="47">That takes away only 9. Take away 20, then add 1 back.</li></ul>
+      <div class="solution"><p>56 &minus; 19 = 37.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Work out 90 &divide; 6.</p>
+      <ol class="ladder"><li>6 &times; 15 = 90.</li></ol>
+      <ul class="wrong"><li data-if="14">6 &times; 14 = 84, not 90. Try 6 &times; 15.</li><li data-if="16">6 &times; 16 = 96, not 90. Try 6 &times; 15.</li></ul>
+      <div class="solution"><p>90 &divide; 6 = 15.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Why there has to be an order</h2>
+    <p>What is 3 + 4 &times; 2? One person adds first and gets 14. Another multiplies first and gets 11. Maths must mean the same to everybody, so there is an <b>agreed order</b> for the {term:operation|operations}. This is a <i>convention</i>: people agreed it so that everyone gets the same answer from the same calculation. It is not a law of nature. The order is {term:bidmas|BIDMAS}:</p>
+    <div class="pairs">
+      <div><b>B</b>rackets first</div>
+      <div><b>I</b>ndices (powers) next</div>
+      <div><b>D</b>ivision and <b>M</b>ultiplication together</div>
+      <div><b>A</b>ddition and <b>S</b>ubtraction together</div>
+    </div>
+    <div class="key"><p><b>Key idea:</b> multiplication and division have equal priority. Addition and subtraction have equal priority. When operations have equal priority, work from left to right.</p></div>
+    <p>10 &minus; 2 + 3 = 8 + 3 = 11</p>
+    <p>8 &divide; 2 &times; 4 = 4 &times; 4 = 16</p>
+    <figure class="figure">
+      <svg class="geo-svg" viewBox="0 0 400 240" role="img" aria-labelledby="bidmas-t bidmas-d">
+        <title id="bidmas-t">The BIDMAS staircase</title>
+        <desc id="bidmas-d">Four steps going down. Step 1 is Brackets, step 2 is Indices, step 3 is Divide and Multiply, step 4 is Add and Subtract. Work down the steps in order.</desc>
+        <rect x="10" y="10" width="290" height="48" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="3"/>
+        <text class="svg-t" x="26" y="40">1  Brackets</text>
+        <rect x="40" y="66" width="290" height="48" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="3"/>
+        <text class="svg-t" x="56" y="96">2  Indices (powers)</text>
+        <rect x="70" y="122" width="290" height="48" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="3"/>
+        <text class="svg-t" x="86" y="152">3  &divide; &times;  (left to right)</text>
+        <rect x="100" y="178" width="290" height="48" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="3"/>
+        <text class="svg-t" x="116" y="208">4  + &minus;  (left to right)</text>
+      </svg>
+      <figcaption>The BIDMAS staircase. Start at the top. Inside step 3, &times; and &divide; have equal priority. Inside step 4, + and &minus; have equal priority. Go left to right in each.</figcaption>
+    </figure>
+    <p><b>Try it:</b> work out 2 + 3 &times; 4.</p>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Work out 20 &minus; 6 &divide; 2.</p>
+      <ol class="steps">
+        <li>Divide before you subtract: 6 &divide; 2 = 3.</li>
+        <li>20 &minus; 3 = 17.</li>
+      </ol>
+      <p class="muted">A scientific calculator gives 17 too. If your calculator gives 7, it is working strictly from left to right and ignoring the order.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the order</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Work out 7 + 2 &times; 4.</p>
+      <ol class="ladder"><li>Multiply first.</li></ol>
+      <ul class="wrong"><li data-if="36">You added first: 9 &times; 4. Multiply before you add.</li></ul>
+      <div class="solution"><p>2 &times; 4 = 8, then 7 + 8 = 15.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">Work out 30 &minus; 12 &divide; 4.</p>
+      <ol class="ladder"><li>Which of the two operations has priority?</li><li>Do that one on its own first, then finish the sum.</li></ol>
+      <ul class="wrong"><li data-if="4.5">You subtracted first. Division has priority over subtraction.</li></ul>
+      <div class="solution"><p>12 &divide; 4 = 3, then 30 &minus; 3 = 27.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A player has 10 lives, loses 2 and then wins 3 back. Work out 10 &minus; 2 + 3.</p>
+      <ol class="ladder"><li>Addition and subtraction have the same priority, so work from left to right.</li></ol>
+      <ul class="wrong"><li data-if="5">You did 2 + 3 first. Go left to right: 10 &minus; 2 first.</li></ul>
+      <div class="solution"><p>10 &minus; 2 = 8, then 8 + 3 = 11.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Work out 8 &divide; 2 &times; 4.</p>
+      <ol class="ladder"><li>Multiplication and division have the same priority, so work from left to right.</li></ol>
+      <ul class="wrong"><li data-if="1">You did 2 &times; 4 first. Go left to right: 8 &divide; 2 first.</li></ul>
+      <div class="solution"><p>8 &divide; 2 = 4, then 4 &times; 4 = 16.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">A playlist has 5 songs. You add 6 albums of 3 songs each, then delete 4 songs. Work out 5 + 6 &times; 3 &minus; 4.</p>
+      <ol class="ladder"><li>Multiplication first: 6 &times; 3.</li><li>Then left to right.</li></ol>
+      <ul class="wrong"><li data-if="29">You added 5 + 6 first. Multiply first.</li></ul>
+      <div class="solution"><p>6 &times; 3 = 18, then 5 + 18 = 23, then 23 &minus; 4 = 19.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Brackets and powers</h2>
+    <p><b>Brackets</b> mean &ldquo;do this first&rdquo;. They change the normal order.</p>
+    <p>(3 + 4) &times; 2 = 7 &times; 2 = 14</p>
+    <p>A fraction line works like brackets. Work out the {term:numerator|numerator} and the {term:denominator|denominator} first, then divide. A square root sign works the same way: work out what is under it first.</p>
+    <p><b>Indices</b> (powers) come next, before multiplying.</p>
+    <p>3 + 2&sup2; = 3 + 4 = 7</p>
+    <p>(3 + 2)&sup2; = 5&sup2; = 25</p>
+    <div class="key"><p><b>Key idea:</b> a power belongs only to the number just before it. In 2 &times; 3&sup2; the square belongs to the 3. So 3&sup2; = 9 first, then 2 &times; 9 = 18. To square both numbers, use brackets: (2 &times; 3)&sup2; = 36.</p></div>
+    <p><b>Try it:</b> work out 4 + 3&sup2;.</p>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Work out 5 + (6 &minus; 2)&sup2; &times; 3.</p>
+      <ol class="steps">
+        <li>Brackets: 6 &minus; 2 = 4.</li>
+        <li>Indices: 4&sup2; = 16.</li>
+        <li>Multiply: 16 &times; 3 = 48.</li>
+        <li>Add: 5 + 48 = 53.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it: a fraction bar</h3>
+      <p>Work out {frac:12 + 8/4}.</p>
+      <ol class="steps">
+        <li>The fraction line works like brackets. Work out the numerator first: 12 + 8 = 20.</li>
+        <li>Then 20 &divide; 4 = <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>20 &divide; 4 = 5. Without the line, 12 + 8 &divide; 4 would be 12 + 2 = 14. The line changes the order.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: brackets and powers</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Zoe mixes 2 batches of paint. Each batch has 5 ml of red and 3 ml of blue. Work out 2 &times; (5 + 3), the total amount of paint in millilitres.</p>
+      <ol class="ladder"><li>Brackets first: 5 + 3.</li></ol>
+      <ul class="wrong"><li data-if="13">You did 2 &times; 5 + 3. Do the brackets first.</li></ul>
+      <div class="solution"><p>5 + 3 = 8, then 2 &times; 8 = 16.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Work out (12 &minus; 4) &divide; 2.</p>
+      <ol class="ladder"><li>Brackets first.</li></ol>
+      <ul class="wrong"><li data-if="10">You did 4 &divide; 2 first. Brackets come first.</li></ul>
+      <div class="solution"><p>12 &minus; 4 = 8, then 8 &divide; 2 = 4.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Work out 3 + 2&sup2;.</p>
+      <ol class="ladder"><li>Powers before adding: 2&sup2; = 4.</li></ol>
+      <ul class="wrong"><li data-if="25">You squared 3 + 2. The square belongs only to the 2.</li><li data-if="10">You added first and then doubled. 2&sup2; means 2 &times; 2, added to 3.</li></ul>
+      <div class="solution"><p>2&sup2; = 4, then 3 + 4 = 7.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Work out (3 + 2)&sup2;.</p>
+      <ol class="ladder"><li>Brackets first: 3 + 2 = 5.</li></ol>
+      <ul class="wrong"><li data-if="7">You squared only the 2. The brackets mean add first.</li><li data-if="10">You doubled 5. Squaring is 5 &times; 5.</li></ul>
+      <div class="solution"><p>5&sup2; = 25.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Work out 2 &times; 3&sup2;.</p>
+      <ol class="ladder"><li>Square the 3 first.</li></ol>
+      <ul class="wrong"><li data-if="36">You squared 2 &times; 3. The square belongs only to the 3.</li><li data-if="12">You worked out 3 &times; 2 = 6 for the square. 3&sup2; = 3 &times; 3 = 9.</li></ul>
+      <div class="solution"><p>3&sup2; = 9, then 2 &times; 9 = 18.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Work out {frac:12 + 8/4}.</p>
+      <ol class="ladder"><li>The numerator of a fraction is worked out first.</li></ol>
+      <ul class="wrong"><li data-if="14">You did 8 &divide; 4 first. The fraction line groups 12 + 8.</li></ul>
+      <div class="solution"><p>12 + 8 = 20, then 20 &divide; 4 = 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: build it and unpick it</h2>
+    <p>So far you have gone one way. Now run it backwards. Same idea, other direction.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-order-of-operations-0-t ff-order-of-operations-0-d" class="geo-svg"><title id="ff-order-of-operations-0-t">Forwards: 2 + 3 &times; 4 and unknown</title><desc id="ff-order-of-operations-0-d">An arrow runs left to right from the box "2 + 3 &times; 4" to the box "?", labelled "rules". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box fl-unk" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:17px" x="52" y="62" text-anchor="middle">2 + 3 &times; 4</text><text class="svg-t" style="font-size:17px" x="268" y="62" text-anchor="middle">?</text><line class="fl-arr" x1="104" y1="56" x2="206" y2="56"/><polygon class="fl-head" points="216,56 206,50 206,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">rules</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">forwards</text></svg></figure><p>Given 2 + 3 &times; 4, work out the answer: 14.</p><p class="muted">Follow the rules to get an answer.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-order-of-operations-1-t ff-order-of-operations-1-d" class="geo-svg"><title id="ff-order-of-operations-1-t">Backwards: 2 3 4 and = 20</title><desc id="ff-order-of-operations-1-d">An arrow runs right to left from the box "= 20" to the box "2 3 4", labelled "add brackets". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:17px" x="52" y="62" text-anchor="middle">2 3 4</text><text class="svg-t" style="font-size:17px" x="268" y="62" text-anchor="middle">= 20</text><line class="fl-arr" x1="216" y1="56" x2="114" y2="56"/><polygon class="fl-head" points="104,56 114,50 114,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">add brackets</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">backwards</text></svg></figure><p>Given the answer 20 and the numbers 2, 3 and 4, put in brackets to make it work: (2 + 3) &times; 4 = 20.</p><p class="muted">Choose the brackets (or operations) to hit a target.</p></div>
+    </div>
+    <div class="key"><p><b>Key idea:</b> you can go forwards (work out the answer). You can go backwards (decide where the brackets go, or find a missing number). Going backwards also checks a calculation.</p></div>
+    <p>For a missing number, undo the operations in the opposite order. For 3 &times; (? + 2) = 21: divide 21 by 3, then take 2 away.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Where must the brackets go to make 2 + 3 &times; 4 = 20?</p>
+      <ul class="options">
+        <li data-why="That is the same as with no brackets: 3 &times; 4 = 12, so 2 + 12 = 14.">2 + (3 &times; 4)</li>
+        <li data-correct>(2 + 3) &times; 4</li>
+        <li data-why="Brackets around a single number change nothing.">2 + 3 &times; (4)</li>
+      </ul>
+      <ol class="ladder"><li>You need the addition done first.</li></ol>
+      <div class="solution"><p>(2 + 3) &times; 4 = 5 &times; 4 = 20.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which operation sign, in place of the ?, makes 6 ? 2 + 3 = 6 true?</p>
+      <ul class="options">
+        <li data-why="6 + 2 + 3 = 11.">+</li>
+        <li data-why="6 &minus; 2 + 3 = 7.">&minus;</li>
+        <li data-correct>&divide;</li>
+        <li data-why="6 &times; 2 + 3 = 15.">&times;</li>
+      </ul>
+      <ol class="ladder"><li>Try each one in turn, using the order of operations.</li></ol>
+      <div class="solution"><p>6 &divide; 2 + 3 = 3 + 3 = 6.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">3 &times; (? + 2) = 21. Find the missing number.</p>
+      <ol class="ladder"><li>Undo the &times; 3 first: 21 &divide; 3.</li><li>Then undo the + 2.</li></ol>
+      <ul class="wrong"><li data-if="7">That is 21 &divide; 3, the whole bracket. Now take away 2.</li><li data-if="19">That is 21 &minus; 2. Undo the &times; 3 first.</li></ul>
+      <div class="solution"><p>21 &divide; 3 = 7, and 7 &minus; 2 = 5. Check: 3 &times; (5 + 2) = 21.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">? &divide; 4 + 1 = 6. Find the missing number.</p>
+      <ol class="ladder"><li>Undo the + 1 first: 6 &minus; 1.</li><li>Then undo the &divide; 4.</li></ol>
+      <ul class="wrong"><li data-if="24">You undid &divide; 4 but forgot to undo the + 1.</li><li data-if="5">That is 6 &minus; 1. Now undo &divide; 4.</li></ul>
+      <div class="solution"><p>6 &minus; 1 = 5, and 5 &times; 4 = 20. Check: 20 &divide; 4 + 1 = 6.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Leo works out the total for a relay kit as 9 + 18 &divide; 3 and gets 9. What is the correct answer?</p>
+      <ol class="ladder"><li>Divide first.</li></ol>
+      <ul class="wrong"><li data-if="9">That is Leo's answer. He added 9 + 18 first.</li></ul>
+      <div class="solution"><p>18 &divide; 3 = 6, then 9 + 6 = 15. Leo added first (27 &divide; 3 = 9).</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> &ldquo;6 + 4 &times; 2 = 20.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He added first, not multiplied first.</li>
+        <li data-why="That goes left to right, but &times; comes before +.">Nothing is wrong: 6 + 4 = 10, then 10 &times; 2 = 20.</li>
+        <li data-why="The question has no subtraction.">He should have subtracted, not added, in the first step.</li>
+      </ul>
+      <ol class="ladder"><li>Which operation should be done first?</li></ol>
+      <div class="solution"><p>He added first, not multiplied first. 4 &times; 2 = 8, then 6 + 8 = 14.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bea says:</b> &ldquo;12 &divide; 3 &times; 2 = 2.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did 3 &times; 2 first.</li>
+        <li data-why="&divide; and &times; are equal. Go left to right.">Nothing is wrong: &times; always comes before &divide;, so 3 &times; 2 first.</li>
+        <li data-why="There is no addition.">She should have added the numbers before dividing.</li>
+      </ul>
+      <ol class="ladder"><li>Equal priority means left to right.</li></ol>
+      <div class="solution"><p>She did 3 &times; 2 first. &divide; and &times; are equal, so go left to right: 12 &divide; 3 = 4, then 4 &times; 2 = 8.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> &ldquo;3&sup2; = 6.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He doubled the 3.</li>
+        <li data-why="The little 2 says how many 3s to multiply.">Nothing is wrong: 3 &times; 2 = 6, so the answer is right.</li>
+        <li data-why="That adds 3 + 2.">It should be 3 + 2, which is 5.</li>
+      </ul>
+      <ol class="ladder"><li>What does the small 2 mean?</li></ol>
+      <div class="solution"><p>He doubled the 3. 3&sup2; = 3 &times; 3 = 9: the little 2 says how many 3s to multiply.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Work out 7 + 3 &times; (8 &minus; 2).</p>
+      <ol class="ladder"><li>Brackets first, then multiply, then add.</li></ol>
+      <ul class="wrong"><li data-if="60">You added 7 + 3 first. Multiply before you add.</li></ul>
+      <div class="solution"><p>8 &minus; 2 = 6, 3 &times; 6 = 18, 7 + 18 = 25.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">Work out 50 &minus; 3&sup2; &times; 2.</p>
+      <ol class="ladder"><li>Power, then multiply, then subtract.</li></ol>
+      <ul class="wrong"><li data-if="82">You did 50 &minus; 9 first. Multiply before you subtract.</li></ul>
+      <div class="solution"><p>3&sup2; = 9, 9 &times; 2 = 18, 50 &minus; 18 = 32.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Work out 2&sup2; + 3&sup2;.</p>
+      <ol class="ladder"><li>Square each, then add.</li></ol>
+      <ul class="wrong"><li data-if="25">That is (2 + 3)&sup2;. Square each number on its own.</li></ul>
+      <div class="solution"><p>4 + 9 = 13.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Work out (10 &minus; 4)&sup2; &divide; 3.</p>
+      <ol class="ladder"><li>Brackets, then the power, then divide.</li></ol>
+      <ul class="wrong"><li data-if="4">You did 6 &divide; 3 first. Powers come before division.</li></ul>
+      <div class="solution"><p>10 &minus; 4 = 6, 6&sup2; = 36, 36 &divide; 3 = 12.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Work out 36 &divide; (2 + 4) &times; 3.</p>
+      <ol class="ladder"><li>Brackets first.</li><li>Then left to right.</li></ol>
+      <ul class="wrong"><li data-if="2">You did 6 &times; 3 first. Go left to right: 36 &divide; 6.</li><li data-if="6">That is 36 &divide; 6. Now multiply by 3.</li><li data-if="30">You ignored the brackets. Do 2 + 4 first.</li></ul>
+      <div class="solution"><p>2 + 4 = 6, 36 &divide; 6 = 6, 6 &times; 3 = 18.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">No calculator. Marks are given for using the right order of operations.</p>
+    <p class="muted">Not sure what a question word means? <a href="command-words.html">Question words explained</a>.</p>
+    <p class="muted">Write your working on paper, then type the answer.</p>
+    <div class="q" data-answers="103" data-mode="value">
+      <p class="qtext"><b>(a)</b> [1 mark] Work out 3 + 4 &times; 5&sup2;.</p>
+      <ol class="ladder"><li>Power first, then multiply, then add.</li></ol>
+      <ul class="wrong"><li data-if="175">You added 3 + 4 first. Power, then multiply, then add.</li></ul>
+      <div class="solution"><p>5&sup2; = 25, 4 &times; 25 = 100, 3 + 100 = 103.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Work out (12 &minus; 3)&sup2; &divide; 3.</p>
+      <ol class="ladder"><li>Brackets: 12 &minus; 3.</li></ol>
+      <ul class="wrong"><li data-if="9">That is only the bracket. Now square it and divide by 3.</li><li data-if="81">That stops before dividing by 3.</li></ul>
+      <div class="solution">
+        <p>9&sup2; = 81 and 81 &divide; 3 = 27.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the bracket first: 12 &minus; 3 = 9, then 9&sup2; = 81</li>
+          <li><b>A1</b> for 81 &divide; 3 = 27</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Sam works out 6 + 18 &divide; 3 and gets 8. What is the correct answer?</p>
+      <ol class="ladder"><li>Divide before you add.</li></ol>
+      <ul class="wrong"><li data-if="8">That is Sam's answer: adding first.</li></ul>
+      <div class="solution">
+        <p>18 &divide; 3 = 6, then 6 + 6 = 12.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for dividing first: 18 &divide; 3 = 6</li>
+          <li><b>A1</b> for 6 + 6 = 12</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Going further</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Work out {frac:2 + 10/3} + 4 &times; 2.</p>
+      <ol class="ladder"><li>Numerator first: 2 + 10 = 12.</li><li>Then 12 &divide; 3, then add 4 &times; 2.</li></ol>
+      <ul class="wrong"><li data-if="20">The top is 12. {frac:12/3} = 4, not 12.</li></ul>
+      <div class="solution"><p>{frac:12/3} = 4 and 4 &times; 2 = 8. 4 + 8 = 12.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Work out 2 &times; 3&sup2; &divide; 6 + (&minus;1).</p>
+      <ol class="ladder"><li>Power, then left to right. Adding (&minus;1) is the same as subtracting 1.</li></ol>
+      <ul class="wrong"><li data-if="4">Adding &minus;1 takes 1 away. It does not add 1.</li><li data-if="0">You did not square the 3. 3&sup2; = 9, so 2 &times; 9 = 18.</li></ul>
+      <div class="solution"><p>3&sup2; = 9, 2 &times; 9 = 18, 18 &divide; 6 = 3, 3 + (&minus;1) = 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A classic puzzle: use four 4s, once each, with the usual operations and brackets, to make a target number. For example, 4 &times; 4 + 4 &divide; 4 = 17. Which sign goes in the gap marked [ ] to make 4 &times; 4 [ ] (4 &divide; 4) = 15?</p>
+      <ul class="options">
+        <li data-why="4 &times; 4 + (4 &divide; 4) = 16 + 1 = 17, which is the example in the question.">+</li>
+        <li data-correct>&minus;</li>
+        <li data-why="4 &times; 4 &times; (4 &divide; 4) = 16 &times; 1 = 16.">&times;</li>
+        <li data-why="4 &times; 4 &divide; (4 &divide; 4) = 16 &divide; 1 = 16.">&divide;</li>
+      </ul>
+      <ol class="ladder"><li>Is 15 bigger or smaller than 4 &times; 4?</li><li>What is 4 &divide; 4? So 4 &times; 4 has to change by that much, in which direction?</li><li>Try each sign in the gap. Brackets first: (4 &divide; 4) = 1, then 16 and 1 with each sign.</li></ol>
+      <div class="solution"><p>(4 &divide; 4) = 1 and 4 &times; 4 = 16. To get 15, take 1 away: 4 &times; 4 &minus; (4 &divide; 4) = 16 &minus; 1 = 15, so the sign is &minus;. Can you make 7, or 0, or 8 with four 4s too?</p></div>
+    </div>
+    {know-more}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Negatives, powers and hidden brackets <span class="chip chip-higher">Higher</span></h2>
+    <p>Two places where the order catches people out.</p>
+    <p><b>A minus sign and a power.</b> The power belongs to the number just before it, so in &minus;3&sup2; the square belongs to the 3 only: &minus;3&sup2; = &minus;(3&sup2;) = &minus;9. With brackets, (&minus;3)&sup2; = (&minus;3) &times; (&minus;3) = 9. Calculator note: some calculators treat the minus sign as part of the number and give 9 for &minus;3&sup2;, and others give &minus;9. To square &minus;3, always put in the brackets, (&minus;3)&sup2;, so it does not matter which kind of calculator you have.</p>
+    <p><b>Hidden brackets.</b> A fraction line groups its numerator and its denominator. On one line, the same thing needs brackets. {frac:1/2}<i>x</i> means half of <i>x</i>, which is (1/2)<i>x</i> = <i>x</i>/2. But typed as 1/2<i>x</i>, some calculators and people read it as 1/(2<i>x</i>), which is different. When you type a fraction on one line, put the brackets in.</p>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">Work out &minus;3&sup2;, using the standard order of operations.</p>
+      <ol class="ladder"><li>Which number does the little 2 belong to: the 3, or the &minus;3?</li><li>Do the power first, then apply the minus sign.</li><li>3&sup2; = 9. Now put the minus in front.</li></ol>
+      <ul class="wrong"><li data-if="9">That is (&minus;3)&sup2;, with brackets. Without brackets the square belongs only to the 3, and then the minus is applied.</li><li data-if="-6">That is &minus;3 &times; 2. The power means 3 &times; 3.</li></ul>
+      <div class="solution"><p>The power comes before the minus sign: 3&sup2; = 9, so &minus;3&sup2; = &minus;9.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Work out &minus;2&sup2; + (&minus;2)&sup2;.</p>
+      <ol class="ladder"><li>Are the two parts the same, or does one have brackets?</li><li>Work out each part on its own. Power first in each.</li><li>&minus;2&sup2; = &minus;4 and (&minus;2)&sup2; = 4. Now add them.</li></ol>
+      <ul class="wrong"><li data-if="8">You treated both as +4. Without brackets, &minus;2&sup2; = &minus;4.</li><li data-if="-8">You treated both as &minus;4. With brackets, (&minus;2)&sup2; = (&minus;2) &times; (&minus;2) = 4.</li></ul>
+      <div class="solution"><p>&minus;2&sup2; = &minus;4 and (&minus;2)&sup2; = 4. &minus;4 + 4 = 0.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">When <i>x</i> = 6, work out the value of (1/2)<i>x</i> (half of <i>x</i>).</p>
+      <ol class="ladder"><li>What does &ldquo;half of <i>x</i>&rdquo; mean when <i>x</i> is 6?</li><li>Put 6 in for <i>x</i> and do the bracket first.</li><li>(1/2) &times; 6 = ?</li></ol>
+      <ul class="wrong"><li data-if="1/12">That is 1/(2<i>x</i>), with 2<i>x</i> as the denominator. The brackets in (1/2)<i>x</i> group only the half.</li><li data-if="12">That doubles <i>x</i>. A half of 6 is smaller than 6.</li></ul>
+      <div class="solution"><p>(1/2) &times; 6 = 3. (By contrast 1/(2<i>x</i>) would be 1/12, which is why the brackets matter.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>An agreed order</b> means everyone gets the same answer from the same calculation, on paper and on a calculator.</li>
+      <li><b>Brackets, fraction bars and root signs</b> all say &ldquo;do this part first&rdquo;.</li>
+      <li><b>Equal priority means left to right</b>: division and multiplication share a level, and so do addition and subtraction.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Working only from left to right.</li>
+      <li>Doing all the multiplication before any division. They have equal priority.</li>
+      <li>Squaring more than the number just before the power.</li>
+      <li>Forgetting that a fraction bar acts like brackets.</li>
+      <li>Undoing steps in the wrong order when finding a missing number.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="order-of-operations">
+      <li><label><input type="checkbox"> use BIDMAS to work out calculations with all four operations</label></li>
+      <li><label><input type="checkbox"> work left to right when operations have equal priority</label></li>
+      <li><label><input type="checkbox"> use brackets, powers and fraction bars correctly</label></li>
+      <li><label><input type="checkbox"> insert brackets or find a missing number to make a calculation work</label></li>
+      <li><label><input type="checkbox"> spot the common slips in someone else&rsquo;s working</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

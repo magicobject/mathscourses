@@ -1,0 +1,887 @@
+<main class="book strand-number" data-book-page="topic" data-topic="bounds">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Number &middot; Higher</span>
+      <h1>Bounds and error intervals</h1>
+      <p class="lead">Every measured or rounded number hides a small range of possible true values. Learn to write the limits of a rounded number, and to find the biggest and smallest answers a calculation could give. Then run it backwards: from the limits, back to the number that was rounded.</p>
+      <p class="lead"><b>Where you will use this:</b> the tolerance on a cut length, the size of a cable or pipe, and a speed or a cost worked out from measurements that were rounded.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Bounds and error intervals</span></nav>
+    {prereqs}
+    {words}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="key"><p data-print="Rounding"><b>Typing and rounding</b></p>
+      <p data-print="Give bounds in full, like 2.35 or 4250. Do not round a bound unless the question says so.">Bounds are numbers, so type them in full, like 2.35 or 4250. Do not round a bound unless the question says so.</p>
+      <p data-print="">Type an error interval with &lt; and &lt;=, using the letter in the question, like 2.35&lt;=x&lt;2.45. Type &lt;= for &le;. The answer box also accepts the &le; sign if you paste it. Spaces do not matter.</p>
+      <p>Keep the full calculator value in a calculation, and round only at the end.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you already know?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer only shows where to look.</p>
+    <p><a href="#s-1-the-limits-of-a-rounded-number">Skip to the lesson</a></p>
+<div class="q" data-answers="3.5" data-mode="value">
+  <p class="qtext">Round 3.46 to 1 decimal place.</p>
+  <ol class="ladder"><li>Look at the digit after the first decimal place.</li><li>It is 5 or more, so round up.</li></ol>
+  <ul class="wrong"><li data-if="3.4">That rounds down. The next digit is 6, which is 5 or more, so round up.</li><li data-if="3.46">That is the original number. Round it to 1 decimal place.</li></ul>
+  <div class="solution"><p>The digit after the 4 is 6, which is 5 or more, so the 4 rounds up: 3.46 &asymp; 3.5.</p></div>
+</div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+<div class="q" data-answers="3900" data-mode="value">
+  <p class="qtext">Round 3862 to the nearest 100.</p>
+  <ol class="ladder"><li>Which digit is in the hundreds place? Look at the digit after it.</li><li>The tens digit is 6, so round up.</li></ol>
+  <ul class="wrong"><li data-if="3800">That rounds down. The tens digit is 6, so the hundreds digit rounds up.</li><li data-if="3860">That is the nearest 10. The question asks for the nearest 100.</li></ul>
+  <div class="solution"><p>The tens digit is 6, so round the 8 up to 9: 3862 &asymp; 3900.</p></div>
+</div>
+<div class="q" data-answers="0.037" data-mode="value">
+  <p class="qtext">Round 0.0367 to 2 significant figures.</p>
+  <ol class="ladder"><li>The first significant figure is the first digit that is not a zero.</li><li>Keep two of them, then look at the next digit.</li></ol>
+  <ul class="wrong"><li data-if="0.036">That rounds down. The next digit is 7, so round up.</li><li data-if="0.04">That is only 1 significant figure. Keep the 3 and the 6, and round the 6 up to 7.</li></ul>
+  <div class="solution"><p>The significant figures start at 3. Keep 3 and 6: 0.036. The next digit is 7, so round up to 0.037.</p></div>
+</div>
+<div class="q" data-answers="2,3,4,5;2, 3, 4, 5" data-mode="exact">
+  <p class="qtext">x is an integer and 2 &le; x &lt; 6. List the values of x. Put commas between them, like 1,2,3.</p>
+  <ol class="ladder"><li>Is 2 allowed? Is 6 allowed?</li><li>List the whole numbers from the smallest allowed to the largest allowed.</li></ol>
+  <ul class="wrong"><li data-if="2,3,4,5,6;2, 3, 4, 5, 6">6 is not allowed, because the sign at that end is &lt;.</li><li data-if="3,4,5;3, 4, 5">2 is allowed, because of the line under the sign at that end.</li></ul>
+  <div class="solution"><p>2 is allowed and 6 is not: 2, 3, 4, 5.</p></div>
+</div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The limits of a rounded number</h2>
+    <p>A length written as 7 cm to the nearest centimetre is not exactly 7 cm. It could be 6.6 cm, or 7.3 cm, or 7.49 cm. Anything from 6.5 cm up to (but not including) 7.5 cm rounds to 7 cm. These limits have names.</p>
+    <ul class="tick">
+      <li>The <b>{term:lower-bound}</b> is the smallest value that rounds to the number. For 7 it is 6.5.</li>
+      <li>The <b>{term:upper-bound}</b> is the limit at the upper end. For 7 it is 7.5. Values just under 7.5 round to 7, but 7.5 itself would round up to 8.</li>
+    </ul>
+    <p>Here is the rule. Find the size of the rounding unit, halve it, then go that far down and up from the rounded number.</p>
+<table style="border-collapse:collapse;margin:12px auto"><caption style="caption-side:top;padding-bottom:6px;font-weight:700">Half the rounding unit</caption><tr><th scope="col" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">Rounded to</th><th scope="col" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">Rounding unit</th><th scope="col" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">Half the unit</th><th scope="col" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">Example</th></tr><tr><th scope="row" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">nearest 10</th><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">10</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">5</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">40 is from 35 up to 45</td></tr><tr><th scope="row" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">nearest whole number</th><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">1</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">0.5</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">7 is from 6.5 up to 7.5</td></tr><tr><th scope="row" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">1 decimal place</th><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">0.1</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">0.05</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">5.3 is from 5.25 up to 5.35</td></tr><tr><th scope="row" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">2 decimal places</th><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">0.01</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">0.005</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">2.46 is from 2.455 up to 2.465</td></tr><tr><th scope="row" style="border:2px solid #0f2440;padding:4px 10px;text-align:center;font-weight:700;background:#fbe3ee;color:#0f2440">2 significant figures</th><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">the place of the last digit</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">half of that</td><td style="border:2px solid #0f2440;padding:4px 10px;text-align:center">4300 is from 4250 up to 4350</td></tr></table>    <p>For {term:significant-figure|significant figures}, look at the place of the last digit. In 4300 to 2 s.f. the 3 is in the hundreds place, so the unit is 100 and half the unit is 50. In 530 to 2 s.f. the 3 is in the tens place, so the unit is 10 and half the unit is 5.</p>
+    <p class="sum-line">lower bound = number &minus; half the unit &nbsp;&nbsp; upper bound = number + half the unit</p>
+<figure class="figure qfig"><svg viewBox="0 0 320 74" role="img" aria-labelledby="bd1-t bd1-d" class="geo-svg"><title id="bd1-t">All the values that round to 7</title><desc id="bd1-d">A number line from 6 to 8 marked in halves. A filled circle on 6.5, an open circle on 7.5, and a thick line joining them. Every value on the line rounds to 7 to the nearest whole number.</desc><line class="ln" x1="12" y1="38" x2="308" y2="38"/><line class="ln" style="stroke-width:2" x1="26" y1="32" x2="26" y2="44"/><text class="svg-t" style="font-size:12px" x="26" y="62" text-anchor="middle">6</text><line class="ln" style="stroke-width:2" x1="93" y1="32" x2="93" y2="44"/><text class="svg-t" style="font-size:12px" x="93" y="62" text-anchor="middle">6.5</text><line class="ln" style="stroke-width:2" x1="160" y1="32" x2="160" y2="44"/><text class="svg-t" style="font-size:12px" x="160" y="62" text-anchor="middle">7</text><line class="ln" style="stroke-width:2" x1="227" y1="32" x2="227" y2="44"/><text class="svg-t" style="font-size:12px" x="227" y="62" text-anchor="middle">7.5</text><line class="ln" style="stroke-width:2" x1="294" y1="32" x2="294" y2="44"/><text class="svg-t" style="font-size:12px" x="294" y="62" text-anchor="middle">8</text><line x1="93" y1="38" x2="227" y2="38" stroke="#ad1f5c" stroke-width="5" stroke-linecap="round"/><circle cx="93" cy="38" r="6.5" fill="#ad1f5c" stroke="#0f2440" stroke-width="2.5"/><circle cx="227" cy="38" r="6.5" fill="#fff" stroke="#0f2440" stroke-width="2.5"/></svg></figure>    <p class="muted">Every value from 6.5 (filled: included) up to 7.5 (open: not included) rounds to 7.</p>    <div class="key"><p><b>Key idea:</b> half the rounding unit, below and above. The most common slip is to use the whole unit, or half of the wrong unit.</p></div>
+    <div class="worked">
+      <h3>Worked example: decimal places</h3>
+      <p>A plank is 2.4 m long, to 1 decimal place. Find its lower and upper bounds.</p>
+      <ol class="steps">
+        <li>The rounding unit is 0.1, so half the unit is 0.05.</li>
+        <li>Lower bound: 2.4 &minus; 0.05 = 2.35 m.</li>
+        <li>Upper bound: 2.4 + 0.05 = 2.45 m.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: significant figures</h3>
+      <p>A mass is 530 g to 2 significant figures. Find its bounds.</p>
+      <ol class="steps">
+        <li>The last significant figure is the 3, in the tens place. The unit is 10, so half the unit is 5.</li>
+        <li>Lower bound: 530 &minus; 5 = 525 g.</li>
+        <li>Upper bound: 530 + 5 = 535 g.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A length is 3.7 cm to 1 decimal place. Find its bounds.</p>
+      <ol class="steps">
+        <li>Half the unit is <span class="blank" data-answers="0.05">___</span>.</li>
+        <li>Lower bound: 3.7 &minus; <span class="blank" data-answers="0.05">___</span> = <span class="blank" data-answers="3.65">___</span>.</li>
+        <li>Upper bound: 3.7 + <span class="blank" data-answers="0.05">___</span> = <span class="blank" data-answers="3.75">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Half of 0.1 is 0.05. Lower bound 3.65 cm, upper bound 3.75 cm.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: lower and upper bounds</h2>
+<div class="q" data-answers="61.5" data-mode="value">
+  <p class="qtext">A mass is 62 kg, to the nearest kg. What is its lower bound, in kg?</p>
+  <ol class="ladder"><li>The rounding unit is 1 kg. What is half of it?</li><li>Subtract half the unit from 62.</li></ol>
+  <ul class="wrong"><li data-if="61">That takes away a whole unit. Take away half a unit, which is 0.5.</li><li data-if="62.5">That is the upper bound. The lower bound is below 62.</li></ul>
+  <div class="solution"><p>Half of 1 kg is 0.5 kg. The lower bound is 62 &minus; 0.5 = 61.5 kg.</p></div>
+</div>
+<div class="q" data-answers="3450" data-mode="value">
+  <p class="qtext">A crowd is 3400 to the nearest 100. What is its upper bound?</p>
+  <ol class="ladder"><li>The rounding unit is 100. What is half of it?</li><li>Add half the unit to 3400.</li></ol>
+  <ul class="wrong"><li data-if="3500">That adds the whole 100. Add half of it, which is 50.</li><li data-if="3405">That uses half of 10. The rounding unit is 100, so half of it is 50.</li></ul>
+  <div class="solution"><p>Half of 100 is 50. The upper bound is 3400 + 50 = 3450.</p></div>
+</div>
+<div class="q" data-answers="1.75" data-mode="value">
+  <p class="qtext">A pipe is 1.8 m long, to 1 decimal place. What is its lower bound, in m?</p>
+  <ol class="ladder"><li>The rounding unit is 0.1 m. What is half of it?</li><li>Subtract half the unit from 1.8.</li></ol>
+  <ul class="wrong"><li data-if="1.7">That takes away a whole unit (0.1). Take away half a unit.</li><li data-if="1.795">That uses half of 0.01. The rounding was to 1 decimal place, so half the unit is 0.05.</li></ul>
+  <div class="solution"><p>Half of 0.1 is 0.05. The lower bound is 1.8 &minus; 0.05 = 1.75 m.</p></div>
+</div>
+<div class="q" data-answers="12.455" data-mode="value">
+  <p class="qtext">A reading is 12.45 volts, to 2 decimal places. What is its upper bound, in volts?</p>
+  <ol class="ladder"><li>The rounding unit is 0.01. What is half of it?</li><li>Add half the unit to 12.45.</li></ol>
+  <ul class="wrong"><li data-if="12.46">That adds a whole unit (0.01). Add half a unit.</li><li data-if="12.5">That uses 0.05 as half the unit, and rounds. The rounding was to 2 decimal places, so half the unit is 0.005.</li></ul>
+  <div class="solution"><p>Half of 0.01 is 0.005. The upper bound is 12.45 + 0.005 = 12.455 volts.</p></div>
+</div>
+<div class="q" data-answers="4250" data-mode="value">
+  <p class="qtext">A distance is 4300 m, to 2 significant figures. What is its lower bound, in m?</p>
+  <ol class="ladder"><li>Which place is the last significant figure in? That gives the rounding unit.</li><li>The 3 is in the hundreds place, so the unit is 100. Take away half of it.</li></ol>
+  <ul class="wrong"><li data-if="4200">That takes away the whole 100. Take away half of it.</li><li data-if="4295">That uses half of 10. The last significant figure is in the hundreds place, so the unit is 100.</li><li data-if="4350">That is the upper bound, because you added half of 100. The lower bound takes it away.</li><li data-if="4299;4299.5">That treats 4300 as if it was rounded to the nearest 1. It is rounded to 2 significant figures, so the unit is 100.</li></ul>
+  <div class="solution"><p>The last significant figure is the 3, in the hundreds place. The unit is 100, so half the unit is 50. The lower bound is 4300 &minus; 50 = 4250 m.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">A length is 9.0 cm to 1 decimal place. What is its upper bound?</p>
+  <ul class="options"><li data-correct>9.05</li><li data-why="That adds a whole unit. The unit is 0.1, so add half of it, 0.05.">9.1, which is 9.0 + 0.1</li><li data-why="Half a centimetre is for rounding to the nearest centimetre. This is 1 decimal place, so the unit is 0.1.">9.5, which is 9.0 + 0.5</li></ul>
+  <ol class="ladder"><li>What is the rounding unit for 1 decimal place?</li><li>Half of that unit is what you add to 9.0.</li></ol>
+  <div class="solution"><p>The unit is 0.1, so half the unit is 0.05. The upper bound is 9.0 + 0.05 = 9.05 cm.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Error intervals</h2>
+    <p>An {term:error-interval} uses an {term:inequality} to write every value a rounded number could really be. The lower bound is <b>included</b>, because it still rounds up to the number. The upper bound is <b>not included</b>, because it would round up to the next number.</p>
+    <p class="sum-line">lower bound &le; x &lt; upper bound</p>
+    <p>So the error interval for 7, to the nearest whole number, is 6.5 &le; x &lt; 7.5. The sign on the left has the line under it, and the sign on the right does not.</p>
+<figure class="figure qfig"><svg viewBox="0 0 320 74" role="img" aria-labelledby="bd2-t bd2-d" class="geo-svg"><title id="bd2-t">The error interval 2.35 up to 2.45</title><desc id="bd2-d">A number line from 2.3 to 2.5 marked in steps of 0.05. A filled circle on 2.35, an open circle on 2.45, and a thick line joining them.</desc><line class="ln" x1="12" y1="38" x2="308" y2="38"/><line class="ln" style="stroke-width:2" x1="26" y1="32" x2="26" y2="44"/><text class="svg-t" style="font-size:12px" x="26" y="62" text-anchor="middle">2.3</text><line class="ln" style="stroke-width:2" x1="93" y1="32" x2="93" y2="44"/><text class="svg-t" style="font-size:12px" x="93" y="62" text-anchor="middle">2.35</text><line class="ln" style="stroke-width:2" x1="160" y1="32" x2="160" y2="44"/><text class="svg-t" style="font-size:12px" x="160" y="62" text-anchor="middle">2.4</text><line class="ln" style="stroke-width:2" x1="227" y1="32" x2="227" y2="44"/><text class="svg-t" style="font-size:12px" x="227" y="62" text-anchor="middle">2.45</text><line class="ln" style="stroke-width:2" x1="294" y1="32" x2="294" y2="44"/><text class="svg-t" style="font-size:12px" x="294" y="62" text-anchor="middle">2.5</text><line x1="93" y1="38" x2="227" y2="38" stroke="#ad1f5c" stroke-width="5" stroke-linecap="round"/><circle cx="93" cy="38" r="6.5" fill="#ad1f5c" stroke="#0f2440" stroke-width="2.5"/><circle cx="227" cy="38" r="6.5" fill="#fff" stroke="#0f2440" stroke-width="2.5"/></svg></figure>    <p class="muted">2.35 &le; l &lt; 2.45: a filled circle at the lower bound, an open circle at the upper bound.</p>    <div class="key"><p><b>Key idea:</b> error interval: lower bound &le; x &lt; upper bound. Include the lower bound, leave out the upper bound.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A mass, m kg, is 2.4 kg to 1 decimal place. Write the error interval for m.</p>
+      <ol class="steps">
+        <li>Half the unit is 0.05.</li>
+        <li>Lower bound: 2.4 &minus; 0.05 = 2.35. Upper bound: 2.4 + 0.05 = 2.45.</li>
+        <li>2.35 &le; m &lt; 2.45.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A mass, m g, is 530 g to 2 significant figures. Write the error interval for m.</p>
+      <ol class="steps">
+        <li>The last digit is in the tens place, so half the unit is <span class="blank" data-answers="5">___</span>.</li>
+        <li>Lower bound <span class="blank" data-answers="525">___</span>, upper bound <span class="blank" data-answers="535">___</span>.</li>
+        <li><span class="blank" data-answers="525">___</span> &le; m &lt; <span class="blank" data-answers="535">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Half the unit is 5, so 525 &le; m &lt; 535.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: error intervals</h2>
+<div class="q" data-answers="6.5&lt;=x&lt;7.5;6.5&le;x&lt;7.5" data-mode="exact">
+  <p class="qtext">x = 7, to the nearest whole number. Write the error interval for x. Type it like 2.5&lt;=x&lt;3.5.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 74" role="img" aria-labelledby="bd4-t bd4-d" class="geo-svg"><title id="bd4-t">The number 7 on a number line</title><desc id="bd4-d">A number line from 5 to 9 with a point marked at 7.</desc><line class="ln" x1="12" y1="38" x2="308" y2="38"/><line class="ln" style="stroke-width:2" x1="26" y1="32" x2="26" y2="44"/><text class="svg-t" style="font-size:12px" x="26" y="62" text-anchor="middle">5</text><line class="ln" style="stroke-width:2" x1="93" y1="32" x2="93" y2="44"/><text class="svg-t" style="font-size:12px" x="93" y="62" text-anchor="middle">6</text><line class="ln" style="stroke-width:2" x1="160" y1="32" x2="160" y2="44"/><text class="svg-t" style="font-size:12px" x="160" y="62" text-anchor="middle">7</text><line class="ln" style="stroke-width:2" x1="227" y1="32" x2="227" y2="44"/><text class="svg-t" style="font-size:12px" x="227" y="62" text-anchor="middle">8</text><line class="ln" style="stroke-width:2" x1="294" y1="32" x2="294" y2="44"/><text class="svg-t" style="font-size:12px" x="294" y="62" text-anchor="middle">9</text><circle cx="160" cy="38" r="6.5" fill="#ad1f5c" stroke="#0f2440" stroke-width="2.5"/><text class="svg-t" style="font-size:13px" x="160" y="20" text-anchor="middle">7</text></svg></figure>
+  <ol class="ladder"><li>What is half the rounding unit?</li><li>Go that far below 7 and that far above 7. Then use &le; on the left and &lt; on the right.</li></ol>
+  <ul class="wrong"><li data-if="6.5&lt;x&lt;7.5">The lower bound 6.5 rounds up to 7, so it is included. Use &le; on the left.</li><li data-if="6.5&lt;=x&lt;=7.5;6.5&le;x&le;7.5">7.5 would round up to 8, so it is not included. Use &lt; on the right.</li></ul>
+  <div class="solution"><p>Half the unit is 0.5. Lower bound 6.5, upper bound 7.5. The error interval is 6.5 &le; x &lt; 7.5.</p></div>
+</div>
+<div class="q" data-answers="2.35&lt;=l&lt;2.45;2.35&le;l&lt;2.45" data-mode="exact">
+  <p class="qtext">A length is l = 2.4 m, to 1 decimal place. Write the error interval for l.</p>
+  <ol class="ladder"><li>The rounding unit is 0.1. What is half of it?</li><li>Subtract it from 2.4 and add it to 2.4.</li></ol>
+  <ul class="wrong"><li data-if="2.3&lt;=l&lt;2.5;2.3&le;l&lt;2.5">That goes a whole unit (0.1) each way. Go half a unit: 0.05.</li><li data-if="2.35&lt;=l&lt;=2.45;2.35&le;l&le;2.45">2.45 would round up to 2.5, so it is not included. Use &lt; on the right.</li></ul>
+  <div class="solution"><p>Half the unit is 0.05. Lower bound 2.35, upper bound 2.45. The error interval is 2.35 &le; l &lt; 2.45.</p></div>
+</div>
+<div class="q" data-answers="555&lt;=n&lt;565;555&le;n&lt;565" data-mode="exact">
+  <p class="qtext">n = 560, to 2 significant figures. Write the error interval for n.</p>
+  <ol class="ladder"><li>The 6 is in the tens place. What is the rounding unit?</li><li>The unit is 10, so half of it is 5.</li></ol>
+  <ul class="wrong"><li data-if="550&lt;=n&lt;570;550&le;n&lt;570">That goes 10 each way. Half the unit is 5.</li><li data-if="555&lt;=n&lt;=565;555&le;n&le;565">565 would round up to 570, so it is not included. Use &lt; on the right.</li></ul>
+  <div class="solution"><p>The last significant figure is in the tens place, so the unit is 10 and half of it is 5. 555 &le; n &lt; 565.</p></div>
+</div>
+<div class="q" data-answers="0.0845&lt;=t&lt;0.0855;0.0845&le;t&lt;0.0855" data-mode="exact">
+  <p class="qtext">t = 0.085, to 2 significant figures. Write the error interval for t.</p>
+  <ol class="ladder"><li>Which place is the last significant figure (the 5) in?</li><li>It is in the thousandths place, so the rounding unit is 0.001.</li></ol>
+  <ul class="wrong"><li data-if="0.08&lt;=t&lt;0.09;0.08&le;t&lt;0.09">That uses a unit of 0.01. The last digit is in the thousandths place.</li><li data-if="0.0845&lt;=t&lt;=0.0855;0.0845&le;t&le;0.0855">0.0855 would round up, so it is not included. Use &lt; on the right.</li></ul>
+  <div class="solution"><p>The 5 is in the thousandths place, so the unit is 0.001 and half of it is 0.0005. Lower bound 0.0845, upper bound 0.0855. 0.0845 &le; t &lt; 0.0855.</p></div>
+</div>
+<div class="q" data-answers="12.5&lt;=m&lt;17.5;12.5&le;m&lt;17.5" data-mode="exact">
+  <p class="qtext">A mass is m = 15 kg, to the nearest 5 kg. Write the error interval for m.</p>
+  <ol class="ladder"><li>The rounding unit is 5 kg this time. What is half of it?</li><li>Go that far below 15 and above 15.</li></ol>
+  <ul class="wrong"><li data-if="14.5&lt;=m&lt;15.5;14.5&le;m&lt;15.5">That uses 1 as the unit. The question rounds to the nearest 5 kg, so half the unit is 2.5.</li><li data-if="10&lt;=m&lt;20;10&le;m&lt;20">That goes a whole unit (5) each way. Go half a unit.</li></ul>
+  <div class="solution"><p>The unit is 5, so half the unit is 2.5. Lower bound 12.5, upper bound 17.5. 12.5 &le; m &lt; 17.5.</p></div>
+</div>
+<div class="q" data-answers="3.595&lt;=l&lt;3.605;3.595&le;l&lt;3.605" data-mode="exact">
+  <p class="qtext">A cable is cut to l = 3.60 m, correct to the nearest centimetre. Write the error interval for l, in metres.</p>
+  <ol class="ladder"><li>1 centimetre is how many metres?</li><li>The rounding unit is 0.01 m. Go half of it each way from 3.60.</li></ol>
+  <ul class="wrong"><li data-if="3.55&lt;=l&lt;3.65;3.55&le;l&lt;3.65">That goes 0.05, half of 0.1. The rounding unit is 1 cm = 0.01 m, so half of it is 0.005.</li><li data-if="3.595&lt;=l&lt;=3.605;3.595&le;l&le;3.605">3.605 m would round up to 3.61, so it is not included. Use &lt; on the right.</li></ul>
+  <div class="solution"><p>1 cm = 0.01 m, so half the unit is 0.005 m. Lower bound 3.595, upper bound 3.605. 3.595 &le; l &lt; 3.605.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Truncated numbers</h2>
+    <p>{term:truncation|Truncating} a number means cutting off the digits after a place, without rounding. A calculator that shows 7.38 as 7.3 to 1 decimal place has truncated it. The number cannot have been rounded up, so the bounds are not half a unit each way.</p>
+    <ul class="tick">
+      <li>The lower bound is the truncated number itself. It is included.</li>
+      <li>The upper bound is one whole unit above. It is not included.</li>
+    </ul>
+    <p class="sum-line">4.6 truncated to 1 d.p. &nbsp; &rarr; &nbsp; 4.6 &le; x &lt; 4.7</p>
+<figure class="figure qfig"><svg viewBox="0 0 320 74" role="img" aria-labelledby="bd3-t bd3-d" class="geo-svg"><title id="bd3-t">Numbers that truncate to 4.6</title><desc id="bd3-d">A number line from 4.5 to 4.8 marked in steps of 0.1. A filled circle on 4.6, an open circle on 4.7, and a thick line joining them.</desc><line class="ln" x1="12" y1="38" x2="308" y2="38"/><line class="ln" style="stroke-width:2" x1="26" y1="32" x2="26" y2="44"/><text class="svg-t" style="font-size:12px" x="26" y="62" text-anchor="middle">4.5</text><line class="ln" style="stroke-width:2" x1="115.33" y1="32" x2="115.33" y2="44"/><text class="svg-t" style="font-size:12px" x="115.33" y="62" text-anchor="middle">4.6</text><line class="ln" style="stroke-width:2" x1="204.67" y1="32" x2="204.67" y2="44"/><text class="svg-t" style="font-size:12px" x="204.67" y="62" text-anchor="middle">4.7</text><line class="ln" style="stroke-width:2" x1="294" y1="32" x2="294" y2="44"/><text class="svg-t" style="font-size:12px" x="294" y="62" text-anchor="middle">4.8</text><line x1="115.33" y1="38" x2="204.67" y2="38" stroke="#ad1f5c" stroke-width="5" stroke-linecap="round"/><circle cx="115.33" cy="38" r="6.5" fill="#ad1f5c" stroke="#0f2440" stroke-width="2.5"/><circle cx="204.67" cy="38" r="6.5" fill="#fff" stroke="#0f2440" stroke-width="2.5"/></svg></figure>    <p class="muted">Numbers from 4.6 (included) up to 4.7 (not included) truncate to 4.6.</p>    <div class="key"><p><b>Key idea:</b> truncating cuts digits off, so the true number is at least the truncated number and below one whole unit more. Rounding goes half a unit each way. Truncating goes a whole unit up, and none down.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A timer shows 4.6 seconds, truncated to 1 decimal place. Write the error interval for the time t.</p>
+      <ol class="steps">
+        <li>The unit is 0.1, so the upper bound is one whole unit above.</li>
+        <li>Lower bound: 4.6. Upper bound: 4.6 + 0.1 = 4.7.</li>
+        <li>4.6 &le; t &lt; 4.7.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A number is 23, truncated to a whole number. Write the error interval for the number, n.</p>
+      <ol class="steps">
+        <li>The lower bound is <span class="blank" data-answers="23">___</span>.</li>
+        <li>The upper bound is one whole unit more: <span class="blank" data-answers="24">___</span>.</li>
+        <li><span class="blank" data-answers="23">___</span> &le; n &lt; <span class="blank" data-answers="24">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>23 &le; n &lt; 24. For example 23.9 truncates to 23, but 23.9 rounds to 24.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: truncation</h2>
+<div class="q" data-answers="5.2&lt;=x&lt;5.3;5.2&le;x&lt;5.3" data-mode="exact">
+  <p class="qtext">x = 5.2, truncated to 1 decimal place. Write the error interval for x.</p>
+  <ol class="ladder"><li>Truncating cuts digits off. What is the smallest number that gives 5.2?</li><li>The upper bound is one whole unit above (the unit is 0.1).</li></ol>
+  <ul class="wrong"><li data-if="5.15&lt;=x&lt;5.25;5.15&le;x&lt;5.25">That is the interval for rounding. When a number is truncated, the true value is at least 5.2.</li><li data-if="5.2&lt;x&lt;5.3">The lower bound 5.2 is possible (5.2 truncated is 5.2), so it is included.</li></ul>
+  <div class="solution"><p>A truncated number is at least 5.2 and below 5.2 + 0.1. So 5.2 &le; x &lt; 5.3.</p></div>
+</div>
+<div class="q" data-answers="12" data-mode="value">
+  <p class="qtext">A number is 12 after it has been truncated to a whole number. What is the smallest it could be?</p>
+  <ol class="ladder"><li>Truncating cuts off the part after the decimal point.</li><li>Which is the smallest number that becomes 12 when the decimals are cut off?</li></ol>
+  <ul class="wrong"><li data-if="11.5">That is the lower bound for rounding. When a number is truncated, nothing is rounded down.</li></ul>
+  <div class="solution"><p>Cutting the decimals off 12.0 gives 12, and any smaller number gives 11 or less. So the smallest is 12.</p></div>
+</div>
+<div class="q" data-answers="13" data-mode="value">
+  <p class="qtext">A number is 12 after it has been truncated to a whole number. What is its upper bound?</p>
+  <ol class="ladder"><li>A number such as 12.99 truncates to 12.</li><li>What is the first number that would truncate to 13?</li></ol>
+  <ul class="wrong"><li data-if="12.5">That is the upper bound for rounding. 12.9 truncates to 12 as well, so the bound is higher.</li><li data-if="12.99">That is a value just below the bound. The bound itself is the first whole unit up.</li></ul>
+  <div class="solution"><p>12.9, 12.99 and 12.999 all truncate to 12. The first number that does not is 13, so the upper bound is 13.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">A number is 3.4 when truncated to 1 decimal place. Which error interval is correct?</p>
+  <ul class="options"><li data-correct>3.4 &le; x &lt; 3.5</li><li data-why="That is for a number that has been rounded. A truncated number is at least 3.4.">3.35 &le; x &lt; 3.45, because half the unit is 0.05</li><li data-why="A truncated number cannot be below 3.4, or it would truncate to 3.3.">3.3 &le; x &lt; 3.5, because the unit is 0.1 both ways</li></ul>
+  <ol class="ladder"><li>Truncating never rounds down, only cuts off.</li><li>The number is at least 3.4. How far up can it go before it would truncate to 3.5?</li></ol>
+  <div class="solution"><p>Truncated to 1 decimal place, the number is at least 3.4 and below 3.5.</p></div>
+</div>
+<div class="q" data-answers="14.8&lt;=t&lt;14.9;14.8&le;t&lt;14.9" data-mode="exact">
+  <p class="qtext">A stopwatch shows 14.8 seconds, truncated to 1 decimal place. Write the error interval for the real time t.</p>
+  <ol class="ladder"><li>The stopwatch cuts digits off, it does not round.</li><li>The time is at least 14.8, and below one whole unit more.</li></ol>
+  <ul class="wrong"><li data-if="14.75&lt;=t&lt;14.85;14.75&le;t&lt;14.85">That is the interval for rounding. The stopwatch truncates, so the real time is at least 14.8.</li></ul>
+  <div class="solution"><p>The real time is at least 14.8 and below 14.8 + 0.1. So 14.8 &le; t &lt; 14.9.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Bounds of sums and differences</h2>
+    <p>Now use the bounds in a calculation. Think about what makes the answer as big as possible, or as small as possible.</p>
+    <ul class="tick">
+      <li><b>Sum a + b.</b> Biggest: upper bound of a + upper bound of b. Smallest: lower bound of a + lower bound of b.</li>
+      <li><b>Difference a &minus; b.</b> Biggest: upper bound of a <b>minus the lower bound of b</b>. Smallest: lower bound of a <b>minus the upper bound of b</b>.</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> for a &minus; b, to make the answer as big as possible you start with the biggest a and take away the smallest b. To make it as small as possible, take away the biggest b from the smallest a.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>a = 8 and b = 5, both to the nearest whole number. Find the greatest and smallest values of a + b and a &minus; b.</p>
+      <ol class="steps">
+        <li>a: 7.5 &le; a &lt; 8.5. b: 4.5 &le; b &lt; 5.5.</li>
+        <li>Greatest a + b: 8.5 + 5.5 = 14. Smallest a + b: 7.5 + 4.5 = 12.</li>
+        <li>Greatest a &minus; b: 8.5 &minus; 4.5 = 4. Smallest a &minus; b: 7.5 &minus; 5.5 = 2.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: lengths</h3>
+      <p>Two planks are 2.4 m and 1.7 m, each to 1 decimal place. Find the greatest possible difference in length.</p>
+      <ol class="steps">
+        <li>The longer plank: upper bound 2.45 m. The shorter plank: lower bound 1.65 m.</li>
+        <li>Greatest difference: 2.45 &minus; 1.65 = 0.8 m.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A pipe is 3.2 m long and a piece 1.5 m long is cut off. Both lengths are to 1 decimal place. Find the greatest possible length left.</p>
+      <ol class="steps">
+        <li>Biggest pipe: upper bound <span class="blank" data-answers="3.25">___</span>.</li>
+        <li>Smallest piece: lower bound <span class="blank" data-answers="1.45">___</span>.</li>
+        <li>Greatest left: <span class="blank" data-answers="3.25">___</span> &minus; <span class="blank" data-answers="1.45">___</span> = <span class="blank" data-answers="1.8">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>3.25 &minus; 1.45 = 1.8 m.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sums and differences</h2>
+<div class="q" data-answers="11" data-mode="value">
+  <p class="qtext">a = 7 and b = 3, both to the nearest whole number. What is the greatest possible value of a + b?</p>
+  <ol class="ladder"><li>To make a sum as big as possible, use the biggest possible a and b.</li><li>Use the upper bounds of both.</li></ol>
+  <ul class="wrong"><li data-if="10">That is 7 + 3. Use the upper bounds, 7.5 and 3.5.</li><li data-if="9">That is the smallest possible sum, from the lower bounds. The question asks for the greatest.</li></ul>
+  <div class="solution"><p>Upper bounds: a = 7.5 and b = 3.5. Greatest a + b = 7.5 + 3.5 = 11.</p></div>
+</div>
+<div class="q" data-answers="9" data-mode="value">
+  <p class="qtext">a = 7 and b = 3, both to the nearest whole number. What is the smallest possible value of a + b?</p>
+  <ol class="ladder"><li>To make a sum as small as possible, use the smallest possible a and b.</li><li>Use the lower bounds of both.</li></ol>
+  <ul class="wrong"><li data-if="11">That is the greatest possible sum, from the upper bounds. The question asks for the smallest.</li></ul>
+  <div class="solution"><p>Lower bounds: a = 6.5 and b = 2.5. Smallest a + b = 6.5 + 2.5 = 9.</p></div>
+</div>
+<div class="q" data-answers="12.6" data-mode="value">
+  <p class="qtext">p = 20.4 and q = 7.9, both to 1 decimal place. What is the greatest possible value of p &minus; q?</p>
+  <ol class="ladder"><li>To make a difference as big as possible, start with the biggest p.</li><li>Then take away the smallest possible q.</li></ol>
+  <ul class="wrong"><li data-if="12.5">That is 20.4 &minus; 7.9 with no bounds. Use the upper bound of p and the lower bound of q.</li><li data-if="12.4">That is the smallest possible difference. For the greatest, take away the smallest q, not the biggest.</li></ul>
+  <div class="solution"><p>Upper bound of p = 20.45. Lower bound of q = 7.85. Greatest p &minus; q = 20.45 &minus; 7.85 = 12.6.</p></div>
+</div>
+<div class="q" data-answers="12.4" data-mode="value">
+  <p class="qtext">p = 20.4 and q = 7.9, both to 1 decimal place. What is the smallest possible value of p &minus; q?</p>
+  <ol class="ladder"><li>To make a difference as small as possible, start with the smallest p.</li><li>Then take away the biggest possible q.</li></ol>
+  <ul class="wrong"><li data-if="12.6">That is the greatest possible difference. For the smallest, take away the biggest q.</li><li data-if="12.5">That is 20.4 &minus; 7.9 with no bounds. Use the lower bound of p and the upper bound of q.</li></ul>
+  <div class="solution"><p>Lower bound of p = 20.35. Upper bound of q = 7.95. Smallest p &minus; q = 20.35 &minus; 7.95 = 12.4.</p></div>
+</div>
+<div class="q" data-answers="2.105" data-mode="value">
+  <p class="qtext">Two lengths of conduit are 1.2 m, to 1 decimal place, and 0.85 m, to 2 decimal places. What is the greatest possible total length, in m?</p>
+  <ol class="ladder"><li>Write the upper bound of each length. They are rounded to different accuracies.</li><li>1.2 to 1 d.p. has half unit 0.05. 0.85 to 2 d.p. has half unit 0.005.</li></ol>
+  <ul class="wrong"><li data-if="2.1">That is 1.25 + 0.85. It uses the upper bound for one length only. Use the upper bound of both.</li><li data-if="2.15">That uses 0.05 as half the unit for both. 0.85 is to 2 d.p., so its half unit is 0.005.</li></ul>
+  <div class="solution"><p>Upper bounds: 1.2 &rarr; 1.25 and 0.85 &rarr; 0.855. Greatest total = 1.25 + 0.855 = 2.105 m.</p></div>
+</div>
+<div class="q" data-answers="1.6" data-mode="value">
+  <p class="qtext">A pipe is 2.5 m long, to 1 decimal place. A piece 0.8 m long, to 1 decimal place, is cut off. What is the smallest possible length left, in m?</p>
+  <ol class="ladder"><li>For the smallest length left, start with the smallest pipe.</li><li>Then take away the biggest possible piece.</li></ol>
+  <ul class="wrong"><li data-if="1.7">That is 2.5 &minus; 0.8 with no bounds. Use the lower bound of the pipe and the upper bound of the piece.</li><li data-if="1.8">That uses the upper bound for the pipe and the lower bound for the piece, which gives the greatest length left.</li></ul>
+  <div class="solution"><p>Lower bound of the pipe = 2.45 m. Upper bound of the piece = 0.85 m. Smallest left = 2.45 &minus; 0.85 = 1.6 m.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Bounds of products and quotients</h2>
+    <p>For positive numbers, the rules are as follows.</p>
+    <ul class="tick">
+      <li><b>Product a &times; b.</b> Biggest: upper bound &times; upper bound. Smallest: lower bound &times; lower bound.</li>
+      <li><b>Quotient a &divide; b.</b> Biggest: upper bound of a <b>divided by the lower bound of b</b>. Smallest: lower bound of a <b>divided by the upper bound of b</b>.</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> to make a division a &divide; b as big as possible, divide the biggest a by the smallest b. To make it as small as possible, divide the smallest a by the biggest b.</p></div>
+    <div class="worked">
+      <h3>Worked example: area</h3>
+      <p>A rectangle is 8 cm by 5 cm, both to the nearest cm. Find the greatest and smallest possible area.</p>
+      <ol class="steps">
+        <li>Length: 7.5 &le; l &lt; 8.5. Width: 4.5 &le; w &lt; 5.5.</li>
+        <li>Greatest area: 8.5 &times; 5.5 = 46.75 cm&sup2;.</li>
+        <li>Smallest area: 7.5 &times; 4.5 = 33.75 cm&sup2;.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quotient</h3>
+      <p>a = 8 and b = 5, both to the nearest whole number. Find the greatest and smallest value of a &divide; b.</p>
+      <ol class="steps">
+        <li>Greatest: upper a over lower b: 8.5 &divide; 4.5 = 1.888&hellip;.</li>
+        <li>Smallest: lower a over upper b: 7.5 &divide; 5.5 = 1.363&hellip;.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rectangle is 6.4 cm by 3.2 cm, both to 1 decimal place. Find the smallest possible area.</p>
+      <ol class="steps">
+        <li>Smallest length: <span class="blank" data-answers="6.35">___</span>. Smallest width: <span class="blank" data-answers="3.15">___</span>.</li>
+        <li>Smallest area: <span class="blank" data-answers="6.35;3.15">___</span> &times; <span class="blank" data-answers="6.35;3.15">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>6.35 &times; 3.15 = 20.0025 cm&sup2;.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: products and quotients</h2>
+<div class="q" data-answers="215.25" data-mode="value">
+  <p class="qtext">A tile is 20 cm by 10 cm, both to the nearest cm. What is the greatest possible area, in cm&sup2;?</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 130" role="img" aria-labelledby="bd5-t bd5-d" class="geo-svg"><title id="bd5-t">A rectangular tile</title><desc id="bd5-d">A rectangle for the tile, with its length of 20 cm along the top and its width of 10 cm down the side.</desc><rect x="90" y="36" width="140" height="70" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><text class="svg-t" style="font-size:14px" x="160" y="28" text-anchor="middle">20 cm</text><text class="svg-t" style="font-size:14px" x="82" y="76" text-anchor="end">10 cm</text><text class="svg-t" style="font-size:11px" x="312" y="124" text-anchor="end">Not drawn to scale</text></svg></figure>
+  <ol class="ladder"><li>Write the upper bound of each side.</li><li>Multiply the two upper bounds.</li></ol>
+  <ul class="wrong"><li data-if="200">That is 20 &times; 10 with no bounds. Use the upper bounds, 20.5 and 10.5.</li><li data-if="210">That adds 0.5 to the 10 only (20 &times; 10.5). Add 0.5 to both sides.</li></ul>
+  <div class="solution"><p>Upper bounds: 20.5 and 10.5. Greatest area = 20.5 &times; 10.5 = 215.25 cm&sup2;.</p></div>
+</div>
+<div class="q" data-answers="185.25" data-mode="value">
+  <p class="qtext">A tile is 20 cm by 10 cm, both to the nearest cm. What is the smallest possible area, in cm&sup2;?</p>
+  <ol class="ladder"><li>Write the lower bound of each side.</li><li>Multiply the two lower bounds.</li></ol>
+  <ul class="wrong"><li data-if="200">That is 20 &times; 10 with no bounds. Use the lower bounds, 19.5 and 9.5.</li><li data-if="190">That takes 0.5 off the 10 only (20 &times; 9.5). Take 0.5 off both sides.</li></ul>
+  <div class="solution"><p>Lower bounds: 19.5 and 9.5. Smallest area = 19.5 &times; 9.5 = 185.25 cm&sup2;.</p></div>
+</div>
+<div class="q" data-answers="19" data-mode="value">
+  <p class="qtext">A rectangle is 6.4 cm by 3.2 cm, both to 1 decimal place. What is the smallest possible perimeter, in cm?</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 130" role="img" aria-labelledby="bd6-t bd6-d" class="geo-svg"><title id="bd6-t">A rectangle</title><desc id="bd6-d">A rectangle with its length of 6.4 cm along the top and its width of 3.2 cm down the side.</desc><rect x="90" y="36" width="140" height="70" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><text class="svg-t" style="font-size:14px" x="160" y="28" text-anchor="middle">6.4 cm</text><text class="svg-t" style="font-size:14px" x="82" y="76" text-anchor="end">3.2 cm</text><text class="svg-t" style="font-size:11px" x="312" y="124" text-anchor="end">Not drawn to scale</text></svg></figure>
+  <ol class="ladder"><li>A perimeter adds sides, so use the lower bound of each side.</li><li>Perimeter = 2 &times; (length + width).</li></ol>
+  <ul class="wrong"><li data-if="19.2">That is 2 &times; (6.4 + 3.2) with no bounds. Use the lower bounds, 6.35 and 3.15.</li><li data-if="19.4">That uses the upper bounds, which gives the greatest perimeter.</li></ul>
+  <div class="solution"><p>Lower bounds: 6.35 and 3.15. Smallest perimeter = 2 &times; (6.35 + 3.15) = 2 &times; 9.5 = 19 cm.</p></div>
+</div>
+<div class="q" data-answers="4.43" data-mode="value">
+  <p class="qtext">x = 15 and y = 4, both to the nearest whole number. What is the greatest possible value of x &divide; y? Give your answer to 2 decimal places.</p>
+  <ol class="ladder"><li>To make a division as big as possible, divide the biggest x by the smallest y.</li><li>Use the upper bound of x and the lower bound of y.</li></ol>
+  <ul class="wrong"><li data-if="3.22">That is the smallest possible value (smallest x over biggest y). The question asks for the greatest.</li><li data-if="3.75">That is 15 &divide; 4 with no bounds. Use 15.5 &divide; 3.5.</li></ul>
+  <div class="solution"><p>Upper bound of x = 15.5. Lower bound of y = 3.5. Greatest x &divide; y = 15.5 &divide; 3.5 = 4.4285&hellip; &asymp; 4.43.</p></div>
+</div>
+<div class="q" data-answers="3.22" data-mode="value">
+  <p class="qtext">x = 15 and y = 4, both to the nearest whole number. What is the smallest possible value of x &divide; y? Give your answer to 2 decimal places.</p>
+  <ol class="ladder"><li>To make a division as small as possible, divide the smallest x by the biggest y.</li><li>Use the lower bound of x and the upper bound of y.</li></ol>
+  <ul class="wrong"><li data-if="4.43">That is the greatest possible value. For the smallest, use the smallest x and the biggest y.</li><li data-if="3.75">That is 15 &divide; 4 with no bounds. Use 14.5 &divide; 4.5.</li></ul>
+  <div class="solution"><p>Lower bound of x = 14.5. Upper bound of y = 4.5. Smallest x &divide; y = 14.5 &divide; 4.5 = 3.2222&hellip; &asymp; 3.22.</p></div>
+</div>
+<div class="q" data-answers="7.12" data-mode="value">
+  <p class="qtext">A 24.5 m cable, to 1 decimal place, is cut into pieces of 3.5 m, to 1 decimal place. What is the greatest possible value of (cable length) &divide; (piece length)? Give your answer to 2 decimal places.</p>
+  <ol class="ladder"><li>Divide the biggest possible cable length by the smallest possible piece.</li><li>Upper bound of 24.5, over lower bound of 3.5.</li></ol>
+  <ul class="wrong"><li data-if="7">That is 24.5 &divide; 3.5 with no bounds. Use 24.55 &divide; 3.45.</li><li data-if="6.89">That is the smallest possible value (smallest cable length over biggest piece length). The question asks for the greatest.</li></ul>
+  <div class="solution"><p>Upper bound of the cable = 24.55 m. Lower bound of a piece = 3.45 m. Greatest value = 24.55 &divide; 3.45 = 7.1159&hellip; &asymp; 7.12.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Bounds in a formula</h2>
+    <p>The same ideas work in any {term:formula}. Decide whether each letter should be as big or as small as possible, then use its upper or lower bound.</p>
+    <p class="sum-line">speed = distance &divide; time</p>
+    <ul class="tick">
+      <li><b>Greatest speed:</b> the greatest distance and the least time. A big distance divided by a small time gives a big speed.</li>
+      <li><b>Smallest speed:</b> the least distance and the greatest time.</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> look at the formula. A quantity that is divided (the distance in distance &divide; time) makes the answer bigger when it is bigger. A quantity you divide by (the time) makes the answer smaller when it is bigger.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A car travels 120 m, to the nearest 10 m, in 8.4 s, to 1 decimal place. Find the greatest and smallest possible speed, to 2 decimal places.</p>
+      <ol class="steps">
+        <li>Distance: 115 &le; d &lt; 125. Time: 8.35 &le; t &lt; 8.45.</li>
+        <li>Greatest speed = greatest distance &divide; least time = 125 &divide; 8.35 = 14.97&hellip; &asymp; 14.97 m/s.</li>
+        <li>Smallest speed = least distance &divide; greatest time = 115 &divide; 8.45 = 13.609&hellip; &asymp; 13.61 m/s.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Time = distance &divide; speed. A journey is 150 km, to the nearest 10 km, at 60 km/h, to the nearest 10 km/h. Find the greatest possible time.</p>
+      <ol class="steps">
+        <li>Greatest time = greatest distance &divide; <span class="blank" data-answers="smallest;least;lowest">___</span> speed.</li>
+        <li>Greatest distance: <span class="blank" data-answers="155">___</span>. Smallest speed: <span class="blank" data-answers="55">___</span>.</li>
+        <li><span class="blank" data-answers="155">___</span> &divide; <span class="blank" data-answers="55">___</span> = <span class="blank" data-answers="2.82;2.818">___</span> hours.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Greatest time = greatest distance &divide; smallest speed = 155 &divide; 55 = 2.818&hellip; hours, which is 2.82 to 2 decimal places.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: bounds in a formula</h2>
+<div class="q" data-answers="8.07" data-mode="value">
+  <p class="qtext">A runner covers 100 m, to the nearest metre, in 12.5 s, to 1 decimal place. What is the greatest possible speed? Give your answer to 2 decimal places, in m/s.</p>
+  <ol class="ladder"><li>Speed = distance &divide; time. For the greatest speed, you want a big distance and a small time.</li><li>Use the upper bound of the distance and the lower bound of the time.</li></ol>
+  <ul class="wrong"><li data-if="8">That is 100 &divide; 12.5 with no bounds. Use 100.5 &divide; 12.45.</li><li data-if="7.93">That is the smallest possible speed (smallest distance over greatest time). The question asks for the greatest.</li></ul>
+  <div class="solution"><p>Upper bound of distance = 100.5 m. Lower bound of time = 12.45 s. Greatest speed = 100.5 &divide; 12.45 = 8.0722&hellip; &asymp; 8.07 m/s.</p></div>
+</div>
+<div class="q" data-answers="7.93" data-mode="value">
+  <p class="qtext">A runner covers 100 m, to the nearest metre, in 12.5 s, to 1 decimal place. What is the smallest possible speed? Give your answer to 2 decimal places, in m/s.</p>
+  <ol class="ladder"><li>Speed = distance &divide; time. For the smallest speed, you want a small distance and a big time.</li><li>Use the lower bound of the distance and the upper bound of the time.</li></ol>
+  <ul class="wrong"><li data-if="8.07">That is the greatest possible speed. For the smallest, use the smallest distance and the biggest time.</li><li data-if="8">That is 100 &divide; 12.5 with no bounds. Use 99.5 &divide; 12.55.</li></ul>
+  <div class="solution"><p>Lower bound of distance = 99.5 m. Upper bound of time = 12.55 s. Smallest speed = 99.5 &divide; 12.55 = 7.9282&hellip; &asymp; 7.93 m/s.</p></div>
+</div>
+<div class="q" data-answers="8.15" data-mode="value">
+  <p class="qtext">The density of a metal is mass &divide; volume. A block has mass 480 g, to the nearest 10 g, and volume 60 cm&sup3;, to the nearest cm&sup3;. What is the greatest possible density? Give your answer to 2 decimal places, in g/cm&sup3;.</p>
+  <ol class="ladder"><li>Density = mass &divide; volume. Which quantity is being divided?</li><li>For the greatest density, use the upper bound of the mass and the lower bound of the volume.</li></ol>
+  <ul class="wrong"><li data-if="7.85">That is the smallest possible density. For the greatest, use the biggest mass and the smallest volume.</li><li data-if="8">That is 480 &divide; 60 with no bounds. Use 485 &divide; 59.5.</li></ul>
+  <div class="solution"><p>Upper bound of mass = 485 g. Lower bound of volume = 59.5 cm&sup3;. Greatest density = 485 &divide; 59.5 = 8.1512&hellip; &asymp; 8.15 g/cm&sup3;.</p></div>
+</div>
+<div class="q" data-answers="20.7025" data-mode="value">
+  <p class="qtext">A square has sides of 4.5 cm, to 1 decimal place. What is the upper bound of its area, in cm&sup2;?</p>
+  <ol class="ladder"><li>The area is side &times; side. Use the upper bound of the side.</li><li>The upper bound of 4.5 to 1 d.p. is 4.55.</li></ol>
+  <ul class="wrong"><li data-if="20.25">That is 4.5 &times; 4.5 with no bounds. Use the upper bound of the side, 4.55.</li><li data-if="4.55">That is the upper bound of the side. The question asks for the area.</li></ul>
+  <div class="solution"><p>Upper bound of the side = 4.55 cm. Upper bound of the area = 4.55 &times; 4.55 = 20.7025 cm&sup2;.</p></div>
+</div>
+<div class="q" data-answers="2.82" data-mode="value">
+  <p class="qtext">A journey is 150 km, to the nearest 10 km, at 60 km/h, to the nearest 10 km/h. What is the greatest possible time? Give your answer to 2 decimal places, in hours.</p>
+  <ol class="ladder"><li>Time = distance &divide; speed. For the greatest time, you want a big distance and a small speed.</li><li>Use the upper bound of the distance and the lower bound of the speed.</li></ol>
+  <ul class="wrong"><li data-if="2.5">That is 150 &divide; 60 with no bounds. Use 155 &divide; 55.</li><li data-if="2.23">That is the smallest possible time (smallest distance over greatest speed). The question asks for the greatest.</li></ul>
+  <div class="solution"><p>Upper bound of distance = 155 km. Lower bound of speed = 55 km/h. Greatest time = 155 &divide; 55 = 2.8181&hellip; &asymp; 2.82 hours.</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. How accurately can you give the answer?</h2>
+    <p>A calculator might show a speed of 8.0 exactly. But if the distance and time were rounded, you cannot be sure of all those digits. To decide how many significant figures you can fairly give:</p>
+    <ul class="tick">
+      <li>Work out the upper and lower bounds of the answer.</li>
+      <li>Round both to 1 s.f., then 2 s.f., then 3 s.f., and so on.</li>
+      <li>Find the most significant figures at which <b>both bounds give the same number</b>. That number is the answer you can justify.</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> if the upper bound and lower bound round to the same value, the true answer must round to that value too. Any more figures would be a guess.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A car goes 36 m, to the nearest metre, in 4.5 s, to 1 decimal place. Find the speed to a degree of accuracy you can justify.</p>
+      <ol class="steps">
+        <li>Upper bound of speed = 36.5 &divide; 4.45 = 8.2022&hellip;.</li>
+        <li>Lower bound of speed = 35.5 &divide; 4.55 = 7.8021&hellip;.</li>
+        <li>To 2 s.f. they are 8.2 and 7.8. These are different, so we cannot give 2 s.f.</li>
+        <li>To 1 s.f. they are both 8. So the speed is 8 m/s, to 1 significant figure.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A drone flies 250 m, to 2 significant figures, in 12 s, to the nearest second. The bounds of the speed are 19.6&hellip; and 22.17&hellip;. Give the speed to a justified accuracy.</p>
+      <ol class="steps">
+        <li>To 2 s.f. the bounds round to <span class="blank" data-answers="20">___</span> and <span class="blank" data-answers="22">___</span>. Are they the same?</li>
+        <li>To 1 s.f. they round to <span class="blank" data-answers="20">___</span> and <span class="blank" data-answers="20">___</span>.</li>
+        <li>The speed is <span class="blank" data-answers="20">___</span> m/s to 1 s.f.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>To 2 s.f.: 20 and 22. Different. To 1 s.f.: 20 and 20. Same. So the speed is 20 m/s, to 1 significant figure.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: justifying the accuracy</h2>
+<div class="q" data-answers="20" data-mode="value">
+  <p class="qtext">A bike travels 320 m, to the nearest metre, in 16.0 s, to 1 decimal place. The bounds of its speed are 19.906&hellip; and 20.094&hellip; m/s. What is the speed to a degree of accuracy you can justify, in m/s?</p>
+  <ol class="ladder"><li>Round both bounds to 1 s.f. and to 2 s.f. Do they agree?</li><li>Go up one significant figure at a time. Stop when they stop agreeing.</li></ol>
+  <ul class="wrong"><li data-if="19.9">That is the lower bound to 3 s.f. The two bounds differ at 3 s.f., so give 2 s.f.</li><li data-if="20.1">That is the upper bound to 3 s.f. The two bounds differ at 3 s.f., so give 2 s.f.</li></ul>
+  <div class="solution"><p>To 2 s.f. both bounds round to 20 (19.9&hellip; &asymp; 20 and 20.09&hellip; &asymp; 20). To 3 s.f. they are 19.9 and 20.1, which differ. So the speed is 20 m/s to 2 s.f.</p></div>
+</div>
+<div class="q" data-answers="24" data-mode="value">
+  <p class="qtext">A drone flies 300 m, to the nearest metre, in 12.5 s, to 1 decimal place. Work out the upper and lower bounds of its speed, then give the speed to a degree of accuracy you can justify, in m/s.</p>
+  <ol class="ladder"><li>Upper bound: the biggest distance over the smallest time. Lower bound: the smallest distance over the biggest time.</li><li>Upper bound is 300.5 &divide; 12.45. Lower bound is 299.5 &divide; 12.55.</li><li>Round both to 1, 2, 3 s.f. and see where they stop agreeing.</li></ol>
+  <ul class="wrong"><li data-if="24.1">That is the upper bound to 3 s.f. The two bounds differ at 3 s.f., so give 2 s.f.</li><li data-if="23.9">That is the lower bound to 3 s.f. The two bounds differ at 3 s.f., so give 2 s.f.</li></ul>
+  <div class="solution"><p>Upper bound = 300.5 &divide; 12.45 = 24.1365&hellip;. Lower bound = 299.5 &divide; 12.55 = 23.8645&hellip;. To 3 s.f. they are 24.1 and 23.9, which differ. To 2 s.f. both are 24. So the speed is 24 m/s to 2 s.f.</p></div>
+</div>
+<div class="q" data-answers="5" data-mode="value">
+  <p class="qtext">A delivery robot moves 24 m, to the nearest metre, in 4.8 minutes, to 1 decimal place. Its speed is 24 &divide; 4.8 = 5 m/min. The upper and lower bounds are 5.158&hellip; and 4.845&hellip; m/min. What speed can you justify? Answer to the number of significant figures the bounds allow.</p>
+  <ol class="ladder"><li>Round both bounds to 2 s.f. Do they match?</li><li>Then try 1 s.f.</li></ol>
+  <ul class="wrong"><li data-if="5.2">That is the upper bound to 2 s.f. The bounds differ at 2 s.f., so give 1 s.f.</li><li data-if="4.8">That is the lower bound to 2 s.f. The bounds differ at 2 s.f., so give 1 s.f.</li></ul>
+  <div class="solution"><p>To 2 s.f. the bounds are 5.2 and 4.8, which differ. To 1 s.f. both are 5. So the speed is 5 m/min to 1 s.f.</p></div>
+</div>
+<div class="q" data-answers="8" data-mode="value">
+  <p class="qtext">A metal block has mass 480 g, to the nearest 10 g, and volume 60 cm&sup3;, to the nearest cm&sup3;. The bounds of its density are 7.85&hellip; and 8.15&hellip; g/cm&sup3;. What density can you justify?</p>
+  <ol class="ladder"><li>Round both bounds to 2 s.f. Do they match?</li><li>Then try 1 s.f.</li></ol>
+  <ul class="wrong"><li data-if="7.9">That is the lower bound to 2 s.f. The bounds differ at 2 s.f., so give 1 s.f.</li><li data-if="8.2">That is the upper bound to 2 s.f. The bounds differ at 2 s.f., so give 1 s.f.</li></ul>
+  <div class="solution"><p>To 2 s.f. the bounds are 7.9 and 8.2, which differ. To 1 s.f. both are 8. So the density is 8 g/cm&sup3; to 1 s.f.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The bounds of a speed are 19.906&hellip; and 20.094&hellip; m/s. Why is giving the speed as &ldquo;20.0 m/s&rdquo; not justified?</p>
+  <ul class="options"><li data-correct>The bounds differ at 3 s.f. (19.9 and 20.1)</li><li data-why="20.0 is between 19.906 and 20.094, so it is a possible speed. The problem is the precision claimed.">20.0 is not between the bounds, so it cannot be right</li><li data-why="There is no such rule. It depends on where the bounds stop agreeing.">The speed must always be given as a whole number, whatever the bounds are</li></ul>
+  <ol class="ladder"><li>Round both bounds to 3 significant figures.</li><li>Do they give the same number?</li></ol>
+  <div class="solution"><p>To 3 s.f. the bounds are 19.9 and 20.1. They are different, so the true speed could round to either, and 3 s.f. is not justified. At 2 s.f., both give 20.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: run it backwards</h2>
+    <p>So far you start with a rounded number and find its limits. Now go the other way: you are given the limits, and you find the number that was rounded, and how it was rounded.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 142" role="img" aria-labelledby="ff-bounds-0-t ff-bounds-0-d" class="geo-svg"><title id="ff-bounds-0-t">Forwards: 7 to the nearest whole number to its limits</title><desc id="ff-bounds-0-d">A number line from 6 to 8 with 7 marked in the middle and a bracket on each side half a unit away, labelled with question marks.</desc><line class="ln" x1="10" y1="60" x2="310" y2="60"/><polygon class="fl-head" points="312,60 302,54 302,66"/><polygon class="fl-head" points="8,60 18,54 18,66"/><line class="ln" x1="20" y1="54" x2="20" y2="66" style="stroke-width:2"/><line class="ln" x1="160" y1="54" x2="160" y2="66" style="stroke-width:2"/><line class="ln" x1="300" y1="54" x2="300" y2="66" style="stroke-width:2"/><circle class="fl-dot" cx="160" cy="60" r="5"/><line class="fl-arr" x1="90" y1="40" x2="90" y2="60"/><line class="fl-arr" x1="230" y1="40" x2="230" y2="60"/><line class="fl-arr" x1="90" y1="40" x2="230" y2="40"/><text class="svg-t" style="font-size:15px" x="90" y="32" text-anchor="middle">?</text><text class="svg-t" style="font-size:15px" x="230" y="32" text-anchor="middle">?</text><text class="svg-t" style="font-size:14px" x="160" y="100" text-anchor="middle">7</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="116" text-anchor="middle">value to limits</text></svg></figure><p>7, to the nearest whole number. Limits?</p><p class="muted">Half the unit each way: 6.5 &le; x &lt; 7.5.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 142" role="img" aria-labelledby="ff-bounds-1-t ff-bounds-1-d" class="geo-svg"><title id="ff-bounds-1-t">Backwards: limits to the original value</title><desc id="ff-bounds-1-d">A number line from 6 to 8 with the limits 6.5 and 7.5 marked. The middle point between them is a question mark.</desc><line class="ln" x1="10" y1="60" x2="310" y2="60"/><polygon class="fl-head" points="312,60 302,54 302,66"/><polygon class="fl-head" points="8,60 18,54 18,66"/><line class="ln" x1="20" y1="54" x2="20" y2="66" style="stroke-width:2"/><line class="ln" x1="160" y1="54" x2="160" y2="66" style="stroke-width:2"/><line class="ln" x1="300" y1="54" x2="300" y2="66" style="stroke-width:2"/><line class="fl-arr" x1="90" y1="40" x2="90" y2="60"/><line class="fl-arr" x1="230" y1="40" x2="230" y2="60"/><line class="fl-arr" x1="90" y1="40" x2="230" y2="40"/><text class="svg-t" style="font-size:13px" x="90" y="32" text-anchor="middle">6.5</text><text class="svg-t" style="font-size:13px" x="230" y="32" text-anchor="middle">7.5</text><circle class="fl-dot" cx="160" cy="60" r="5"/><text class="svg-t" style="font-size:16px" x="160" y="100" text-anchor="middle">?</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="116" text-anchor="middle">limits to value</text></svg></figure><p>6.5 &le; x &lt; 7.5. What was rounded?</p><p class="muted">Halfway between the bounds: (6.5 + 7.5) &divide; 2 = 7.</p></div>
+    </div>
+    <ul class="tick">
+      <li>The rounded number is <b>halfway between</b> the lower and upper bounds. Add them and halve, or take away half the unit from the upper bound.</li>
+      <li>The gap between the bounds is one whole rounding unit. A gap of 1 means &ldquo;nearest whole number&rdquo;. A gap of 0.1 means &ldquo;1 decimal place&rdquo;.</li>
+      <li>If you know the upper bound of a calculation, work backwards through the calculation to find the upper bound of the starting number.</li>
+    </ul>
+    <div class="key"><p><b>Key idea:</b> number = the middle of the interval. Rounding unit = upper bound &minus; lower bound.</p></div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>The error interval for a length is 4.45 &le; l &lt; 4.55. The length was rounded to 1 decimal place. What is the length?</p>
+      <ol class="steps">
+        <li>Add the bounds and halve: (4.45 + 4.55) &divide; 2 = 4.5.</li>
+        <li>Check: the gap is 0.1, which fits 1 decimal place.</li>
+        <li>The length is 4.5.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The upper bound of a mass is 62.5 kg. It was rounded to the nearest kg. What is the mass?</p>
+      <ol class="steps">
+        <li>The unit is 1, so half the unit is <span class="blank" data-answers="0.5">___</span>.</li>
+        <li>Mass = upper bound &minus; half the unit = <span class="blank" data-answers="62.5">___</span> &minus; <span class="blank" data-answers="0.5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>62.5 &minus; 0.5 = 62 kg.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+<div class="q" data-answers="3.5" data-mode="value">
+  <p class="qtext">A number has the error interval 3.45 &le; x &lt; 3.55. It was rounded to 1 decimal place. What is the number?</p>
+  <ol class="ladder"><li>The rounded number is halfway between the bounds.</li><li>Add the two bounds and halve.</li></ol>
+  <ul class="wrong"><li data-if="3.55">That is the upper bound, not the number that was rounded.</li><li data-if="3.4">That rounds the lower bound down. The number is the middle of the interval.</li></ul>
+  <div class="solution"><p>(3.45 + 3.55) &divide; 2 = 3.5. Check: the gap is 0.1, so it is 1 decimal place.</p></div>
+</div>
+<div class="q" data-answers="2500" data-mode="value">
+  <p class="qtext">A number has a lower bound of 2450 and an upper bound of 2550. It was rounded to the nearest 100. What is the number?</p>
+  <ol class="ladder"><li>The number is halfway between the bounds.</li><li>Add the bounds and halve.</li></ol>
+  <ul class="wrong"><li data-if="2450">That is the lower bound. The number is the middle of the interval.</li></ul>
+  <div class="solution"><p>(2450 + 2550) &divide; 2 = 2500. The gap is 100, so it is the nearest 100.</p></div>
+</div>
+<div class="q" data-answers="0.18" data-mode="value">
+  <p class="qtext">A number has the error interval 0.175 &le; x &lt; 0.185. It was rounded to 2 decimal places. What is the number?</p>
+  <ol class="ladder"><li>The number is halfway between the bounds.</li><li>Add the bounds and halve.</li></ol>
+  <ul class="wrong"><li data-if="0.175">That is the lower bound. The number is the middle of the interval.</li><li data-if="0.2">That is 1 decimal place. The gap between the bounds is 0.01, so the unit is 0.01.</li></ul>
+  <div class="solution"><p>(0.175 + 0.185) &divide; 2 = 0.18. The gap is 0.01, so it is 2 decimal places.</p></div>
+</div>
+<div class="q" data-answers="8.3" data-mode="value">
+  <p class="qtext">The upper bound of a number is 8.35. It was rounded to 1 decimal place. What is the number?</p>
+  <ol class="ladder"><li>The upper bound is half a unit above the number.</li><li>Half of 0.1 is 0.05. Take it away from 8.35.</li></ol>
+  <ul class="wrong"><li data-if="8.35">That is the upper bound. The number is half a unit below it.</li><li data-if="8.4">That rounds the upper bound up. The number is half a unit below the upper bound.</li></ul>
+  <div class="solution"><p>Half of 0.1 is 0.05. The number is 8.35 &minus; 0.05 = 8.3.</p></div>
+</div>
+<div class="q" data-answers="4.5" data-mode="value">
+  <p class="qtext">x is a number rounded to 1 decimal place. The upper bound of 2x is 9.1. What is x?</p>
+  <ol class="ladder"><li>If 2x has an upper bound of 9.1, what is the upper bound of x?</li><li>Halve 9.1 to get the upper bound of x. Then take away half a unit.</li></ol>
+  <ul class="wrong"><li data-if="4.55">That is the upper bound of x. The question asks for x itself, which is half a unit below.</li><li data-if="9.1">That is the upper bound of 2x. Work back to x.</li></ul>
+  <div class="solution"><p>Upper bound of x = 9.1 &divide; 2 = 4.55. Half a unit (0.05) below that is 4.55 &minus; 0.05 = 4.5. So x = 4.5. Check: the upper bound of 2x is 2 &times; 4.55 = 9.1.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">A length has the error interval 14.5 &le; l &lt; 15.5, in metres. How was it rounded?</p>
+  <ul class="options"><li data-correct>To the nearest metre</li><li data-why="The gap between the bounds is 1, so the unit is 1, not 0.1. The number of decimals in the bounds only comes from halving.">To 1 decimal place, because the bounds have 1 decimal place</li><li data-why="The gap between the bounds is 1, so the rounding unit is 1 metre, not 10.">To the nearest 10 metres</li></ul>
+  <ol class="ladder"><li>Subtract the lower bound from the upper bound.</li><li>That gap is the rounding unit.</li></ol>
+  <div class="solution"><p>15.5 &minus; 14.5 = 1, so the rounding unit is 1 metre. The length was rounded to the nearest metre (to 15 m).</p></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+<div class="q" data-type="mc">
+  <p class="qtext"><b>Tom says:</b> a length of 5.4 cm, to 1 decimal place, has an upper bound of 5.5 cm. What went wrong?</p>
+  <ul class="options"><li data-correct>He added the whole unit (0.1), not half of it</li><li data-why="Half a centimetre is for the nearest centimetre. This is 1 decimal place, so the unit is 0.1 and half of it is 0.05.">He should have added 0.5, because half a centimetre is the rule</li><li data-why="The upper bound is half a unit above 5.4, which is 5.45. Values up to 5.45 still round to 5.4.">Nothing is wrong, because 5.4 rounds up to 5.5</li></ul>
+  <ol class="ladder"><li>What is the rounding unit for 1 decimal place?</li><li>Half of that is what you add to 5.4.</li></ol>
+  <div class="solution"><p>The unit is 0.1, so half the unit is 0.05. The upper bound is 5.4 + 0.05 = 5.45 cm.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext"><b>Ava says:</b> the greatest possible value of a &minus; b is the upper bound of a minus the upper bound of b. What went wrong?</p>
+  <ul class="options"><li data-correct>She should take away the lower bound of b</li><li data-why="To make a &minus; b big, start with a big a. The lower bound of a makes it smaller.">She should use the lower bound of a, to make the answer big</li><li data-why="Upper bounds give the greatest answer for a sum, but in a difference the second number is taken away, so you want it small.">Nothing is wrong, because upper bounds always give the greatest answer</li></ul>
+  <ol class="ladder"><li>To make a difference big, start with a big number.</li><li>Then take away as little as you can.</li></ol>
+  <div class="solution"><p>Greatest a &minus; b = upper bound of a &minus; lower bound of b. You take away the smallest b possible.</p></div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext"><b>Ben says:</b> the error interval for 12, to the nearest whole number, is 11.5 &lt; x &le; 12.5. What went wrong?</p>
+  <ul class="options"><li data-correct>The signs are the wrong way round: it should be 11.5 &le; x &lt; 12.5</li><li data-why="The bounds 11.5 and 12.5 are right. Only the signs are the wrong way round.">The bounds are wrong, because they should be 11 and 13</li><li data-why="The upper bound 12.5 would round up to 13, so it is not included.">Nothing is wrong, because both ends of an error interval are included</li></ul>
+  <ol class="ladder"><li>Does 11.5 round to 12? Does 12.5 round to 12?</li><li>11.5 rounds up to 12. 12.5 rounds up to 13.</li></ol>
+  <div class="solution"><p>11.5 rounds up to 12, so it is included. 12.5 rounds up to 13, so it is not. The error interval is 11.5 &le; x &lt; 12.5.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+<div class="q" data-answers="0.55&lt;=x&lt;0.65;0.55&le;x&lt;0.65" data-mode="exact">
+  <p class="qtext">x = 0.6, to 1 decimal place. Write the error interval for x.</p>
+  <ol class="ladder"><li>Half the unit for 1 decimal place is 0.05.</li><li>Go 0.05 below and above 0.6.</li></ol>
+  <ul class="wrong"><li data-if="0.5&lt;=x&lt;0.7;0.5&le;x&lt;0.7">That goes a whole unit (0.1) each way. Go half a unit.</li><li data-if="0.55&lt;x&lt;0.65">The lower bound 0.55 rounds up to 0.6, so it is included. Use &le; on the left.</li></ul>
+  <div class="solution"><p>Half the unit is 0.05. Lower bound 0.55, upper bound 0.65. 0.55 &le; x &lt; 0.65.</p></div>
+</div>
+<div class="q" data-answers="5.7" data-mode="value">
+  <p class="qtext">a = 3.5 and b = 2.1, both to 1 decimal place. What is the greatest possible value of a + b?</p>
+  <ol class="ladder"><li>Use the upper bounds of both.</li><li>Half the unit is 0.05.</li></ol>
+  <ul class="wrong"><li data-if="5.6">That is 3.5 + 2.1 with no bounds. Use the upper bounds, 3.55 and 2.15.</li></ul>
+  <div class="solution"><p>Upper bounds: 3.55 and 2.15. Greatest a + b = 3.55 + 2.15 = 5.7.</p></div>
+</div>
+<div class="q" data-answers="7.0725" data-mode="value">
+  <p class="qtext">a = 3.5 and b = 2.1, both to 1 decimal place. What is the smallest possible value of a &times; b?</p>
+  <ol class="ladder"><li>Use the lower bounds of both.</li><li>Lower bounds: 3.45 and 2.05.</li></ol>
+  <ul class="wrong"><li data-if="7.35">That is 3.5 &times; 2.1 with no bounds. Use the lower bounds, 3.45 and 2.05.</li></ul>
+  <div class="solution"><p>Lower bounds: 3.45 and 2.05. Smallest a &times; b = 3.45 &times; 2.05 = 7.0725.</p></div>
+</div>
+<div class="q" data-answers="9.5" data-mode="value">
+  <p class="qtext">A number is 9.4 after being truncated to 1 decimal place. What is its upper bound?</p>
+  <ol class="ladder"><li>Truncating goes a whole unit up, and none down.</li><li>The unit is 0.1.</li></ol>
+  <ul class="wrong"><li data-if="9.45">That is the upper bound if the number were rounded. This one was truncated, so go a whole unit up.</li></ul>
+  <div class="solution"><p>The upper bound is one whole unit above 9.4: 9.4 + 0.1 = 9.5.</p></div>
+</div>
+<div class="q" data-answers="1.73" data-mode="value">
+  <p class="qtext">a = 3.5 and b = 2.1, both to 1 decimal place. What is the greatest possible value of a &divide; b? Give your answer to 2 decimal places.</p>
+  <ol class="ladder"><li>To make a division big, divide the biggest a by the smallest b.</li><li>Upper bound of a over lower bound of b.</li></ol>
+  <ul class="wrong"><li data-if="1.67">That is 3.5 &divide; 2.1 with no bounds. Use 3.55 &divide; 2.05.</li><li data-if="1.60;1.6">That is the smallest possible value (smallest a over biggest b).</li></ul>
+  <div class="solution"><p>Upper bound of a = 3.55. Lower bound of b = 2.05. Greatest a &divide; b = 3.55 &divide; 2.05 = 1.7317&hellip; &asymp; 1.73.</p></div>
+</div>
+<div class="q" data-answers="1.3" data-mode="value">
+  <p class="qtext">a = 3.5 and b = 2.1, both to 1 decimal place. What is the smallest possible value of a &minus; b?</p>
+  <ol class="ladder"><li>To make a difference small, start with the smallest a.</li><li>Then take away the biggest possible b.</li></ol>
+  <ul class="wrong"><li data-if="1.4">That is 3.5 &minus; 2.1 with no bounds. Use the lower bound of a and the upper bound of b.</li><li data-if="1.5">That takes the upper bound of a and lower bound of b, which gives the greatest value.</li></ul>
+  <div class="solution"><p>Lower bound of a = 3.45. Upper bound of b = 2.15. Smallest a &minus; b = 3.45 &minus; 2.15 = 1.3.</p></div>
+</div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. A calculator is fine here.</p>
+    <p class="muted">Not sure what a question word means? <a href="command-words.html">Question words explained</a>.</p>
+    <p class="muted">Write your working on paper, then type the answer.</p>
+<div class="q" data-answers="37.65" data-mode="value" data-marks="3">
+  <p class="qtext">[3 marks] A cable is 12.5 m long, correct to 1 decimal place. Three of these cables are laid end to end. Work out the upper bound of the total length, in m.</p>
+  <ol class="ladder"><li>What is the upper bound of one cable? Half the unit is 0.05.</li><li>Then multiply by 3.</li><li>Do not multiply 12.5 by 3 and then add the 0.05 once.</li></ol>
+  <ul class="wrong"><li data-if="37.5">That is 3 &times; 12.5 with no bounds. Use the upper bound of each cable.</li><li data-if="37.55">That adds 0.05 only once. Each of the three cables has its own 0.05.</li></ul>
+  <div class="solution"><p>Upper bound of one cable = 12.5 + 0.05 = 12.55 m. Three cables: 3 &times; 12.55 = 37.65 m.</p><ul class="markscheme"><li><b>M1</b> for the upper bound 12.55</li><li><b>M1</b> for 3 &times; 12.55</li><li><b>A1</b> for 37.65</li></ul></div>
+</div>
+<div class="q" data-answers="20.00" data-mode="value" data-marks="3">
+  <p class="qtext">[3 marks] A rectangle is 6.4 cm long and 3.2 cm wide, both to 1 decimal place. Work out the lower bound of its area. Give your answer to 2 decimal places, in cm&sup2;.</p>
+  <ol class="ladder"><li>For the smallest area, use the smallest length and the smallest width.</li><li>The lower bounds are 6.35 and 3.15.</li><li>Multiply them, then round to 2 decimal places.</li></ol>
+  <ul class="wrong"><li data-if="20.48">That is 6.4 &times; 3.2 with no bounds. Use the lower bounds.</li><li data-if="20.96">That uses the upper bounds, which give the greatest area.</li></ul>
+  <div class="solution"><p>Lower bounds: 6.35 and 3.15. Lower bound of the area = 6.35 &times; 3.15 = 20.0025 &asymp; 20.00 cm&sup2;.</p><ul class="markscheme"><li><b>M1</b> for the lower bound 6.35</li><li><b>M1</b> for the lower bound 3.15 and multiplying</li><li><b>A1</b> for 20.00 (20.0025 before rounding)</li></ul></div>
+</div>
+<div class="q" data-answers="8" data-mode="value" data-marks="4">
+  <p class="qtext">[4 marks] A runner covers 400 m, to the nearest 10 m, in 52 s, to the nearest second. Work out the speed to a degree of accuracy that is justified. Give your answer in m/s.</p>
+  <ol class="ladder"><li>Greatest speed: greatest distance over least time. Smallest speed: least distance over greatest time.</li><li>Work out both bounds. Then round both to 2 s.f., then to 1 s.f.</li><li>Give the answer at the most significant figures where both bounds agree.</li></ol>
+  <ul class="wrong"><li data-if="7.7">That is 400 &divide; 52 with no bounds. The bounds are 7.52&hellip; and 7.86&hellip;, which differ at 2 s.f.</li><li data-if="7.9">That is the upper bound to 2 s.f. The lower bound is 7.5 to 2 s.f., so 2 s.f. is not justified.</li></ul>
+  <div class="solution"><p>Upper bound = 405 &divide; 51.5 = 7.8640&hellip;. Lower bound = 395 &divide; 52.5 = 7.5238&hellip;. To 2 s.f. these are 7.9 and 7.5, which differ. To 1 s.f. both are 8. So the speed is 8 m/s to 1 s.f.</p><ul class="markscheme"><li><b>M1</b> for 405 &divide; 51.5 (the upper bound of the speed)</li><li><b>M1</b> for 395 &divide; 52.5 (the lower bound of the speed)</li><li><b>A1</b> for 7.86&hellip; and 7.52&hellip;</li><li><b>C1</b> for both bounds rounding to 8 at 1 s.f. (they differ at 2 s.f.), so 8 m/s</li></ul></div>
+</div>
+<div class="q" data-type="show" data-marks="3">
+  <p class="qtext">[3 marks] A rod is 2.4 m long, to 1 decimal place. Pieces of 0.35 m, to 2 decimal places, are cut from it. Show that it might be possible to cut 7 pieces from the rod.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 110" role="img" aria-labelledby="bd7-t bd7-d" class="geo-svg"><title id="bd7-t">A rod and one cut piece</title><desc id="bd7-d">A long bar for the rod, with a short piece at its left end the size of one cut piece.</desc><rect x="20" y="40" width="280" height="30" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><rect x="20" y="40" width="41" height="30" fill="#fbe3ee" stroke="#0f2440" stroke-width="2.5"/><text class="svg-t" style="font-size:14px" x="160" y="30" text-anchor="middle">rod 2.4 m</text><text class="svg-t" style="font-size:13px" x="20" y="92" text-anchor="start">one piece 0.35 m</text><text class="svg-t" style="font-size:11px" x="312" y="104" text-anchor="end">Not drawn to scale</text></svg></figure>
+  <ol class="ladder"><li>For the most pieces you want the longest rod and the shortest pieces.</li><li>Divide the greatest rod length by the smallest piece length.</li></ol>
+  <div class="solution"><p>Longest rod = 2.45 m. Shortest piece = 0.345 m. 2.45 &divide; 0.345 = 7.10&hellip;, which is more than 7. So it might be possible to cut 7 pieces, as required.</p><ul class="markscheme"><li><b>M1</b> for the upper bound of the rod, 2.45</li><li><b>M1</b> for the lower bound of a piece, 0.345, and 2.45 &divide; 0.345</li><li><b>C1</b> for 7.10&hellip; is more than 7, so 7 pieces might fit</li></ul></div>
+</div>
+<div class="q" data-answers="19.8" data-mode="value" data-marks="4">
+  <p class="qtext">[4 marks] <span class="chip chip-higher">Higher</span> p = 4.8, to 1 decimal place, and q = 0.25, to 2 decimal places. Work out the upper bound of p &divide; q. Give your answer to 3 significant figures.</p>
+  <ol class="ladder"><li>For the greatest division, divide the biggest p by the smallest q.</li><li>Upper bound of p over lower bound of q.</li><li>Half the unit for q is 0.005, because q is to 2 decimal places.</li></ol>
+  <ul class="wrong"><li data-if="19.2">That is 4.8 &divide; 0.25 with no bounds. Use 4.85 &divide; 0.245.</li><li data-if="18.6">That is the lower bound. The question asks for the upper bound.</li></ul>
+  <div class="solution"><p>Upper bound of p = 4.85. Lower bound of q = 0.245. Upper bound of p &divide; q = 4.85 &divide; 0.245 = 19.7959&hellip; &asymp; 19.8.</p><ul class="markscheme"><li><b>M1</b> for the upper bound of p, 4.85</li><li><b>M1</b> for the lower bound of q, 0.245</li><li><b>M1</b> for 4.85 &divide; 0.245</li><li><b>A1</b> for 19.8 (19.7959&hellip; before rounding)</li></ul></div>
+</div>
+<div class="q" data-type="show" data-marks="3">
+  <p class="qtext">[3 marks] A square tile has sides of 15 cm, to the nearest cm. Show that the area of the tile cannot be less than 210 cm&sup2;.</p>
+  <figure class="figure qfig"><svg viewBox="0 0 320 130" role="img" aria-labelledby="bd8-t bd8-d" class="geo-svg"><title id="bd8-t">A square tile</title><desc id="bd8-d">A square tile with each side marked 15 cm.</desc><rect x="125" y="36" width="70" height="70" fill="#fbeadb" stroke="#0f2440" stroke-width="2.5"/><text class="svg-t" style="font-size:14px" x="160" y="28" text-anchor="middle">15 cm</text><text class="svg-t" style="font-size:14px" x="117" y="76" text-anchor="end">15 cm</text><text class="svg-t" style="font-size:11px" x="312" y="124" text-anchor="end">Not drawn to scale</text></svg></figure>
+  <ol class="ladder"><li>For the smallest area, use the smallest side.</li><li>The area of a square is side &times; side.</li></ol>
+  <div class="solution"><p>Lower bound of the side = 14.5 cm. Smallest area = 14.5 &times; 14.5 = 210.25 cm&sup2;. This is more than 210, so the area cannot be less than 210 cm&sup2;, as required.</p><ul class="markscheme"><li><b>M1</b> for the lower bound of the side, 14.5</li><li><b>M1</b> for 14.5&sup2; = 210.25</li><li><b>C1</b> for 210.25 is more than 210, as required</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Rounding makes a range, not a single value.</b> A rounded number stands for a whole range of true values. The half-unit rule comes from the middle of the range being the rounded number, and its width being one unit.</li>
+      <li><b>The lower bound is in and the upper bound is out.</b> The number halfway between two rounded values has to go to one of them. The convention is that it goes up. So 6.5 rounds up to 7, and 7.5 rounds up to 8.</li>
+      <li><b>To get the biggest answer, pick the best end of each number.</b> In a sum or product you want both numbers big. In a difference you want the first big and the second small. In a quotient you want the number being divided big and the number you divide by small.</li>
+      <li><b>Why both bounds must agree.</b> The true answer is somewhere between the lower and upper bounds. If both round to the same number, the true answer rounds to it too. If they do not, the extra digits are guesses.</li>
+      <li><b>Truncation only goes one way.</b> Cutting digits off can only make a number smaller, so the true value is at least the truncated number and less than one whole unit more.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the whole rounding unit instead of half of it.</li>
+      <li>Using half of the wrong unit, for example half a metre for a number rounded to 1 decimal place.</li>
+      <li>Using the upper bound of both numbers in a difference. The number being taken away needs its lower bound for the greatest answer.</li>
+      <li>Writing the error interval with the wrong signs: lower bound &le; x &lt; upper bound.</li>
+      <li>Treating a truncated number as if it were rounded.</li>
+      <li>Giving an answer to more significant figures than the bounds support.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Going further</h2>
+    <p class="intro">These need more thinking. Try them, use the hints if you are stuck, and write your own reasons.</p>
+<div class="q" data-type="show">
+  <p class="qtext">A length is 5 m, to the nearest metre. Maya says: &ldquo;Twice the length must be 10 m, to the nearest metre.&rdquo; Show that Maya might be wrong.</p>
+  <ol class="ladder"><li>Find the bounds of the length, then double them.</li><li>Does the whole range from double the lower bound to double the upper bound round to 10?</li></ol>
+  <div class="solution"><p>The length is between 4.5 and 5.5 m. Double the length is between 9 and 11 m. A length of 4.5 m doubles to 9 m, which is 9 to the nearest metre, not 10. So Maya might be wrong. (Doubling an uncertain number doubles the uncertainty.)</p></div>
+</div>
+<div class="q" data-answers="4.5&lt;=x&lt;4.55;4.5&le;x&lt;4.55" data-mode="exact">
+  <p class="qtext">A number x is 4.5 when rounded to 1 decimal place, and 5 when rounded to 1 significant figure. Write the error interval for all the values of x that fit both facts. Type it like 1&lt;=x&lt;2.</p>
+  <ol class="ladder"><li>Find the error interval for each fact separately.</li><li>1 d.p. gives one interval. 1 s.f. gives another. Which numbers are in both?</li><li>The upper end is the smaller of the two upper bounds. The lower end is the larger of the two lower bounds.</li></ol>
+  <ul class="wrong"><li data-if="4.45&lt;=x&lt;4.55;4.45&le;x&lt;4.55">That only uses the 1 d.p. fact. 4.45 rounds to 4 at 1 s.f., not 5.</li><li data-if="4.5&lt;=x&lt;5.5;4.5&le;x&lt;5.5">That only uses the 1 s.f. fact. 5.4 rounds to 5.4 at 1 d.p., not 4.5.</li></ul>
+  <div class="solution"><p>1 d.p.: 4.45 &le; x &lt; 4.55. 1 s.f.: 4.5 &le; x &lt; 5.5. The numbers in both are 4.5 &le; x &lt; 4.55.</p></div>
+</div>
+<div class="q" data-answers="1.79" data-mode="value">
+  <p class="qtext"><span class="chip chip-higher">Higher</span> a = 7.2 and b = 3.1, both to 1 decimal place. Work out the upper bound of a &divide; (a &minus; b). Give your answer to 3 significant figures. (Take care: a appears twice, so the usual rule does not work.)</p>
+  <ol class="ladder"><li>The expression a &divide; (a &minus; b) has a as the number being divided and a inside the brackets. Try some values of a and b to see what happens.</li><li>Make a smaller and b bigger, and the answer grows. Check with a = 7.25 and a = 7.15 if you are unsure.</li><li>Use the lower bound of a and the upper bound of b, everywhere they appear.</li></ol>
+  <ul class="wrong"><li data-if="1.81">That uses the upper bound of a before the division sign and the lower bound of a inside the brackets. The same letter has the same value everywhere, so use one value of a in both places.</li><li data-if="1.76">That is 7.2 &divide; (7.2 &minus; 3.1) with no bounds. Use the bounds, and one value of a in both places.</li></ul>
+  <div class="solution"><p>Write it as 1 &divide; (1 &minus; b &divide; a). It gets bigger when b &divide; a gets bigger, so use the biggest b and smallest a. Upper bound of b = 3.15. Lower bound of a = 7.15. a &divide; (a &minus; b) = 7.15 &divide; (7.15 &minus; 3.15) = 7.15 &divide; 4 = 1.7875 &asymp; 1.79.</p></div>
+</div>
+    {know-more}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: on the job</h2>
+    <p class="intro">Real jobs from the building trades: electrics, plumbing and carpentry. Prices are typical, so check them with your own supplier.</p>
+<div class="q" data-answers="46.55" data-mode="value">
+  <p class="qtext">An electrician measures a cable run as 24 m, to the nearest metre. Cable costs &pound;1.90 per metre. What is the greatest the cable could cost? Give your answer to 2 decimal places, like 12.50.</p>
+  <ol class="ladder"><li>What is the greatest length the run could be? Use the upper bound.</li><li>Multiply that length by &pound;1.90.</li></ol>
+  <ul class="wrong"><li data-if="45.60">That is 24 &times; 1.90 with no bounds. Use the upper bound of the length, 24.5 m.</li><li data-if="44.65">That uses the lower bound, 23.5 m, which gives the smallest cost.</li></ul>
+  <div class="solution"><p>Upper bound of the length = 24.5 m. Greatest cost = 24.5 &times; 1.90 = &pound;46.55.</p></div>
+</div>
+<div class="q" data-answers="14.5&lt;=d&lt;15.5;14.5&le;d&lt;15.5" data-mode="exact">
+  <p class="qtext">A copper pipe has an outside diameter of d = 15 mm, to the nearest millimetre. Write the error interval for d.</p>
+  <ol class="ladder"><li>The rounding unit is 1 mm. What is half of it?</li><li>Go that far below and above 15, with &le; on the left and &lt; on the right.</li></ol>
+  <ul class="wrong"><li data-if="14.95&lt;=d&lt;15.05;14.95&le;d&lt;15.05">That uses half of 0.1. The rounding is to the nearest millimetre, so half the unit is 0.5.</li><li data-if="14.5&lt;=d&lt;=15.5;14.5&le;d&le;15.5">15.5 would round up to 16, so it is not included. Use &lt; on the right.</li></ul>
+  <div class="solution"><p>Half the unit is 0.5 mm. Lower bound 14.5, upper bound 15.5. 14.5 &le; d &lt; 15.5.</p></div>
+</div>
+<div class="q" data-answers="3.96" data-mode="value" data-marks="3">
+  <p class="qtext">[3 marks] A carpenter has a board 2.40 m long, to the nearest centimetre. She cuts shelves 0.60 m long, to the nearest centimetre. What is the smallest possible value of the board length &divide; the shelf length? Give your answer to 3 significant figures.</p>
+  <ol class="ladder"><li>For the smallest quotient, divide the smallest board length by the biggest shelf length.</li><li>Half the unit is 0.005 m, since the rounding is to the nearest centimetre.</li><li>Lower bound of the board over upper bound of a shelf.</li></ol>
+  <ul class="wrong"><li data-if="4">That is 2.40 &divide; 0.60 with no bounds. Use 2.395 &divide; 0.605.</li><li data-if="4.04">That is the greatest possible value (biggest board length over smallest shelf length). The question asks for the smallest.</li></ul>
+  <div class="solution"><p>Lower bound of the board = 2.395 m. Upper bound of a shelf = 0.605 m. Smallest value = 2.395 &divide; 0.605 = 3.9587&hellip; &asymp; 3.96.</p><ul class="markscheme"><li><b>M1</b> for the lower bound of the board, 2.395</li><li><b>M1</b> for the upper bound of a shelf, 0.605, and dividing</li><li><b>A1</b> for 3.96</li></ul></div>
+</div>
+<div class="q" data-answers="0.1" data-mode="value">
+  <p class="qtext">A bolt has diameter 11.8 mm, to 1 decimal place, and fits in a hole of diameter 12.0 mm, to 1 decimal place. What is the smallest possible gap between the bolt and the hole, in mm?</p>
+  <ol class="ladder"><li>The gap is the hole diameter minus the bolt diameter.</li><li>For the smallest gap, use the smallest hole and the biggest bolt.</li></ol>
+  <ul class="wrong"><li data-if="0.2">That is 12.0 &minus; 11.8 with no bounds. Use the lower bound of the hole and the upper bound of the bolt.</li><li data-if="0.3">That is the greatest possible gap. For the smallest, use the smallest hole and the biggest bolt.</li></ul>
+  <div class="solution"><p>Lower bound of the hole = 11.95 mm. Upper bound of the bolt = 11.85 mm. Smallest gap = 11.95 &minus; 11.85 = 0.1 mm.</p></div>
+</div>
+<div class="q" data-answers="5" data-mode="value" data-marks="4">
+  <p class="qtext">[4 marks] The current in a circuit is I = V &divide; R. The voltage V is 230 V, to the nearest 10 V, and the resistance R is 46 ohms, to the nearest ohm. Work out the current to a degree of accuracy that is justified, in amps.</p>
+  <ol class="ladder"><li>Greatest current: greatest voltage over least resistance. Smallest current: least voltage over greatest resistance.</li><li>Work out both bounds, then round both to 2 s.f. and to 1 s.f.</li><li>Give the answer at the most significant figures where both bounds agree.</li></ol>
+  <ul class="wrong"><li data-if="5.2">That is the upper bound to 2 s.f. The bounds differ at 2 s.f., so give 1 s.f.</li><li data-if="4.8">That is the lower bound to 2 s.f. The upper bound is 5.2 to 2 s.f., so 2 s.f. is not justified.</li></ul>
+  <div class="solution"><p>Upper bound = 235 &divide; 45.5 = 5.1648&hellip;. Lower bound = 225 &divide; 46.5 = 4.8387&hellip;. To 2 s.f.: 5.2 and 4.8, which differ. To 1 s.f.: both 5. So the current is 5 A to 1 s.f.</p><ul class="markscheme"><li><b>M1</b> for 235 &divide; 45.5 (the upper bound of the current)</li><li><b>M1</b> for 225 &divide; 46.5 (the lower bound of the current)</li><li><b>A1</b> for 5.16 and 4.84 (to 2 decimal places)</li><li><b>C1</b> for both bounds rounding to 5 at 1 s.f., so 5 A</li></ul></div>
+</div>
+<div class="q" data-answers="13.5" data-mode="value" data-marks="3">
+  <p class="qtext">[3 marks] A plumber fills a tank of 150 litres, to the nearest 10 litres, using a pump that delivers 12 litres per minute, to the nearest litre per minute. What is the greatest possible time to fill the tank? Give your answer to 1 decimal place, in minutes.</p>
+  <ol class="ladder"><li>Time = volume &divide; rate. For the greatest time, use a big volume and a small rate.</li><li>Upper bound of the volume over the lower bound of the rate.</li><li>Half the unit for the volume is 5, and for the rate is 0.5.</li></ol>
+  <ul class="wrong"><li data-if="12.5">That is 150 &divide; 12 with no bounds. Use 155 &divide; 11.5.</li><li data-if="11.6">That is the smallest possible time (smallest volume over greatest rate). The question asks for the greatest.</li></ul>
+  <div class="solution"><p>Upper bound of the volume = 155 litres. Lower bound of the rate = 11.5 litres per minute. Greatest time = 155 &divide; 11.5 = 13.478&hellip; &asymp; 13.5 minutes.</p><ul class="markscheme"><li><b>M1</b> for the upper bound of the volume, 155</li><li><b>M1</b> for the lower bound of the pump rate, 11.5, and dividing</li><li><b>A1</b> for 13.5 (13.478&hellip; before rounding)</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="bounds">
+      <li><label><input type="checkbox"> find the lower and upper bound of a rounded number, using half the rounding unit</label></li>
+      <li><label><input type="checkbox"> write an error interval, like 2.35 &le; x &lt; 2.45</label></li>
+      <li><label><input type="checkbox"> find the bounds of a number that has been truncated</label></li>
+      <li><label><input type="checkbox"> find the greatest and smallest value of a sum, a difference, a product and a quotient</label></li>
+      <li><label><input type="checkbox"> use the bounds in a formula such as speed = distance &divide; time</label></li>
+      <li><label><input type="checkbox"> give an answer to a number of significant figures that the bounds justify</label></li>
+      <li><label><input type="checkbox"> work backwards from an error interval to the number that was rounded</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

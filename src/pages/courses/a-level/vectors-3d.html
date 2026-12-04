@@ -1,0 +1,1234 @@
+<main class="book strand-al-vectors" data-calc="scientific" data-book-page="topic" data-topic="vectors-3d">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Vectors &middot; Year 2</span>
+      <h1>Vectors in three dimensions</h1>
+      <p class="lead">Space has three directions: along, across and up. A vector in space is a journey with three parts, so it needs three numbers. Everything you know about vectors in two dimensions still works. You add the parts, you multiply by a number, and you find a length with Pythagoras&rsquo; theorem. This page adds the third part and uses it. You will find the distance between two points, the midpoint of a line, and the point that divides a line in a ratio. You will also prove that three points lie on one line, and find the lengths in a cuboid and a pyramid.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any question about a solid shape, such as a cuboid or a pyramid. You will also use it for forces and velocities in three dimensions. If you study Further Maths, it is the start of the scalar product, and of lines and planes in space.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Vectors in three dimensions</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="vectors-2d.html">Vectors in two dimensions</a>: column vectors and i, j notation, adding and subtracting vectors, magnitude and unit vectors, position vectors, the vector between two points, and proofs that points are collinear. It also uses Pythagoras&rsquo; theorem and the right-angled triangle from GCSE. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Five reminders.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. In print a vector is a bold letter, such as <b>a</b>. By hand, underline it. The vector from point A to point B is written {m:vec(AB)}. To type an answer that is a vector, give the three parts in the order x, y, z, like (3, -2, 1), or in i, j, k notation, like 3i-2j+k. Either form is accepted, unless the question asks for one of them. Drawings of space are not to scale: the length along the x-axis is drawn shorter, and a right angle does not look like a right angle. Work from the numbers, not from the look of the drawing.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first three questions are about <a href="vectors-2d.html">Vectors in two dimensions</a>.</p>
+    <p><a href="#s-1-points-and-vectors-in-three-dimensions">Skip to the lesson</a></p>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Find the magnitude of {m:col(-6, 8)}.</p>
+      <ol class="ladder"><li>Pythagoras&rsquo; theorem gives the length of the longest side of a right-angled triangle.</li><li>Square each part first. A negative number squared is positive.</li></ol>
+      <ul class="wrong"><li data-if="2">You added the two parts. Square each one, add the squares, then take the square root.</li><li data-if="100">That is the magnitude squared. Take the square root to get the magnitude.</li></ul>
+      <div class="solution"><p>{m:sqrt((-6)^2+8^2)=sqrt(36+64)=sqrt(100)=10}. The magnitude is the length of the arrow.</p></div>
+    </div>
+    <div class="q" data-answers="3,4" data-mode="exact">
+      <p class="qtext">A is the point {m:(1, -2)} and B is the point {m:(4, 2)}. Find {m:vec(AB)}. Type it like (5, -1).</p>
+      <ol class="ladder"><li>The vector from A to B is the end point minus the start point.</li><li>Find the across part first, then the up part.</li></ol>
+      <ul class="wrong"><li data-if="-3,-4">That is {m:vec(BA)}, the journey the other way. The vector {m:vec(AB)} is B minus A.</li><li data-if="5,0">You added the coordinates. Subtract: the end minus the start.</li></ul>
+      <div class="solution"><p>{m:vec(AB)=col(4-1, 2-(-2))=col(3, 4)}. The end minus the start.</p></div>
+    </div>
+    <div class="q" data-answers="5i-6j;-6j+5i" data-mode="exact">
+      <p class="qtext">Given <b>a</b> = 3<b>i</b> &minus; <b>j</b> and <b>b</b> = <b>i</b> + 4<b>j</b>, find 2<b>a</b> &minus; <b>b</b>. Type it like 3i-2j.</p>
+      <ol class="ladder"><li>Work out 2<b>a</b> first.</li><li>Then subtract each part of <b>b</b>. Take care with the sign of the j part.</li></ol>
+      <ul class="wrong"><li data-if="7i+2j;2j+7i">You added <b>b</b>. The question takes <b>b</b> away.</li><li data-if="5i-2j;-2j+5i">You did not take away the j part of <b>b</b>. Subtract the 4 as well.</li></ul>
+      <div class="solution"><p>2<b>a</b> = 6<b>i</b> &minus; 2<b>j</b>. Then 2<b>a</b> &minus; <b>b</b> = {m:(6-1)}<b>i</b> + {m:(-2-4)}<b>j</b> = 5<b>i</b> &minus; 6<b>j</b>.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6sqrt(2);6&#8730;2;6sqrt2;6root2" data-mode="exact">
+      <p class="qtext">Write {m:sqrt(72)} in the form {m:a*sqrt(b)}, with b as small as possible. Type it like 3sqrt(5).</p>
+      <ol class="ladder"><li>Find the largest square number that divides 72.</li><li>Write 72 as that square number times another number.</li></ol>
+      <ul class="wrong"><li data-if="36sqrt(2);36&#8730;2;36sqrt2">The square root of 36 is 6, not 36. Take the square root of the square number.</li>  <li data-if="8.49;8.485">That is the decimal value. The question asks for the exact value, so leave it as a square root.</li>
+        <li data-if="36root2">The square root of 36 is 6, not 36. Take the square root of the square number.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(72)=sqrt(36*2)=sqrt(36)*sqrt(2)=6sqrt(2)}. You will meet lengths like this, because the magnitude of a vector is often a square root that is not a whole number.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">The point P is on the line AB with AP : PB = 1 : 3. What fraction of the way from A to B is P? Type it like 2/5.</p>
+      <ol class="ladder"><li>Count the parts in the whole line AB.</li><li>P is the first part. Write it as a fraction of the whole.</li></ol>
+      <ul class="wrong"><li data-if="1/3">The 3 is the part PB. The whole line is made of all the parts, 1 and 3 together.</li><li data-if="3/4">That is the fraction taken by PB. P is the point after the part AP.</li></ul>
+      <div class="solution"><p>The line has {m:1+3=4} parts. AP is 1 of them, so P is {m:frac(1, 4)} of the way from A to B.</p></div>
+    </div>
+    <div class="q" data-answers="7 or -7;±7;+-7" data-mode="exact">
+      <p class="qtext">Solve {m:x^2=49}. Type your answers like 2 or -2.</p>
+      <ol class="ladder"><li>A positive number has two square roots.</li><li>Write both of them.</li></ol>
+      <ul class="wrong"><li data-if="7">That is one solution. {m:(-7)^2} is also 49, so there is a second solution.</li></ul>
+      <div class="solution"><p>{m:x=sqrt(49)=7} or {m:x=-sqrt(49)=-7}. Check: {m:(-7)^2=49}. You will need both solutions when a question gives a length and asks for a missing coordinate.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Points and vectors in three dimensions</h2>
+    <p>A point on a flat page needs two numbers, because the page has two directions. Space has three. You add a third axis, the z-axis, at right angles to the other two. The three axes meet at the origin O. A point is given by three coordinates {m:(x, y, z)}. These are {term:three-d-axes|three-dimensional axes}.</p>
+    <p>In this book the y-axis goes to the right and the z-axis goes up. The x-axis comes towards you, so it is drawn down and to the left. This layout is called right-handed. To find a point, go along the x-axis, then along the y-axis, then up. A negative number takes you back, to the left or down.</p>
+    <figure class="figure-lg">{fig:vectors-3d-axes}<figcaption>Look at the point P. The dashed lines show how to read its coordinates. It is 3 along the x-axis, 4 along the y-axis and 2 up the z-axis, so it is {m:(3, 4, 2)}. The drawing is not to scale along the x-axis.</figcaption></figure>
+    <p>A vector in space has three {term:component|components}. A {term:column-vector|column vector} lists them in the order x, y, z: the move along the x-axis, then along the y-axis, then up. There is also a third unit vector. The vector <b>k</b> is 1 up the z-axis, so <b>i</b>, <b>j</b> and <b>k</b> are 1 along each axis. This is {term:ijk-notation|i, j, k notation}.</p>
+    <figure class="figure-lg">{fig:vectors-3d-ijk}<figcaption>Look at the three arrows from the origin. <b>i</b> goes 1 along the x-axis, <b>j</b> goes 1 along the y-axis and <b>k</b> goes 1 up. They are at right angles to each other.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a vector in space has three parts, and any vector is a number of <b>i</b>, plus a number of <b>j</b>, plus a number of <b>k</b>.</p>
+      <ul class="tick">
+        <li>{m:col(2, -3, 5)} = 2<b>i</b> &minus; 3<b>j</b> + 5<b>k</b>. The order is always x, y, z.</li>
+        <li>A part that is 0 is left out of i, j, k notation, but it is still in the column. {m:3i+2k} has a j part of 0, so it is {m:col(3, 0, 2)}.</li>
+        <li>The position vector of the point {m:(x, y, z)} is {m:x i+y j+z k}. Its parts are the coordinates.</li>
+        <li>To find where a journey ends, add the vector to the starting point, part by part.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:vectors-3d-ijk-sum}<figcaption>Look at the three solid arrows joined head to tail. The first goes 2 along the x-axis, the second goes 3 along the y-axis and the third goes 4 up. They add to the dashed arrow <b>v</b>, which is 2<b>i</b> + 3<b>j</b> + 4<b>k</b>.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: reading coordinates</h3>
+      <p>The point P is on the figure above. Write its position vector in i, j, k notation.</p>
+      <ol class="steps">
+        <li>Follow the dashed line from P down to the floor. Then follow the dashed lines to the axes.</li>
+        <li>The point is 3 along the x-axis, 4 along the y-axis and 2 up the z-axis.</li>
+        <li>So P is {m:(3, 4, 2)}, and its position vector is {m:3i+4j+2k}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: i, j, k and columns</h3>
+      <p>Write {m:-4i+k} as a column vector.</p>
+      <ol class="steps">
+        <li>The i part is {m:-4}, so the top number is {m:-4}.</li>
+        <li>There is no j in {m:-4i+k}, so the j part is 0. The middle number is 0.</li>
+        <li>The k part is 1, because <b>k</b> on its own means 1 lot of <b>k</b>. The bottom number is 1.</li>
+        <li>So {m:-4i+k} = {m:col(-4, 0, 1)}.</li>
+      </ol>
+      <!-- No figure: this is a change of notation, and the three unit vectors are drawn above. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: where a journey ends</h3>
+      <p>A point starts at {m:(1, -2, 4)} and moves by {m:col(2, 3, -5)}. Find where it finishes.</p>
+      <ol class="steps">
+        <li>Add the x parts: {m:1+2=3}.</li>
+        <li>Add the y parts: {m:-2+3=1}.</li>
+        <li>Add the z parts: {m:4+(-5)=-1}.</li>
+        <li>The point finishes at {m:(3, 1, -1)}.</li>
+      </ol>
+      <!-- No figure: the working is three additions, and a journey in steps is drawn above. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write {m:col(2, 0, -3)} in i, j, k notation.</p>
+      <ol class="steps">
+        <li>The x part gives the <b>i</b> part: <span class="blank" data-answers="2">___</span><b>i</b>.</li>
+        <li>The y part is <span class="blank" data-answers="0">___</span>, so there is no <b>j</b> in the answer.</li>
+        <li>The z part gives the <b>k</b> part: <span class="blank" data-answers="-3">___</span><b>k</b>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:col(2, 0, -3)} = 2<b>i</b> &minus; 3<b>k</b>. The y part is 0, so the <b>j</b> is left out.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: points and vectors in three dimensions</h2>
+    <div class="q" data-answers="2,3,4" data-mode="exact">
+      <p class="qtext">Write down the coordinates of the point P shown. Each tick is 1 unit. Type it like (1, 5, 2).</p>
+      <figure class="qfig-lg">{fig:vectors-3d-q-read}</figure>
+      <ol class="ladder"><li>Follow the dashed lines from P to each axis.</li><li>Read the x-axis first, then the y-axis, then the z-axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="3,2,4">You swapped the x and y numbers. The first number is on the axis that comes towards you.</li>
+        <li data-if="4,3,2">You started with the z number. The order is x, y, z, and z is last.</li>
+      </ul>
+      <div class="solution"><p>The dashed lines meet the x-axis at 2, the y-axis at 3 and the z-axis at 4. So P is {m:(2, 3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="2i-3j+5k" data-mode="exact">
+      <p class="qtext">Write {m:col(2, -3, 5)} in i, j, k notation. Type it like 3i-2j+k.</p>
+      <ol class="ladder"><li>The top number goes with i, the middle with j and the bottom with k.</li><li>Keep the sign of each number.</li></ol>
+      <ul class="wrong">
+        <li data-if="2i+3j+5k">The middle number is negative, so the j part is negative.</li>
+        <li data-if="5i-3j+2k">You swapped the top and the bottom numbers. The top number goes with i.</li>
+        <li data-if="2,-3,5">That is the column vector. The question asks for i, j, k notation.</li>
+      </ul>
+      <div class="solution"><p>The three parts are {m:2}, {m:-3} and 5. So {m:col(2, -3, 5)} = 2<b>i</b> &minus; 3<b>j</b> + 5<b>k</b>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these points lies on the z-axis?</p>
+      <ul class="options">
+        <li data-correct>(0, 0, 6)</li>
+        <li data-why="This point is 6 along the x-axis and 0 along the other two, so it is on the x-axis. On the z-axis, x and y are both 0.">(6, 0, 0)</li>
+        <li data-why="This point is 6 along the y-axis and then 6 up, so it is not on an axis. On the z-axis, the x and y coordinates are both 0.">(0, 6, 6)</li>
+      </ul>
+      <ol class="ladder"><li>A point on the z-axis has not moved along the x-axis or the y-axis.</li></ol>
+      <div class="solution"><p>The z-axis is the line of points that are 0 along x and 0 along y, so the point is {m:(0, 0, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="3,0,-2" data-mode="exact">
+      <p class="qtext">Write {m:3i-2k} as a column vector. Type it like (1, 4, 2).</p>
+      <ol class="ladder"><li>The column has three numbers, in the order x, y, z.</li><li>There is no j part. What number goes in the middle?</li></ol>
+      <ul class="wrong">
+        <li data-if="3,-2">A column in three dimensions needs three numbers. The j part is 0 and must be written.</li>
+        <li data-if="3,-2,0">You put the {m:-2} in the middle. The k part is the third number, so {m:-2} goes last.</li>
+        <li data-if="3i-2k">That is the i, j, k form. The question asks for a column vector.</li>
+      </ul>
+      <div class="solution"><p>The i part is 3, the j part is 0 and the k part is {m:-2}. So {m:3i-2k} = {m:col(3, 0, -2)}.</p></div>
+    </div>
+    <div class="q" data-answers="3,1,-1;3i+j-k" data-mode="exact">
+      <p class="qtext">A point starts at {m:(1, -2, 4)}. It moves by {m:col(2, 3, -5)}. Find its new position. Type it like (2, 5, 1).</p>
+      <ol class="ladder"><li>Add the vector to the starting point.</li><li>Add the x parts, then the y parts, then the z parts.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1,-5,9">You subtracted the vector. A move adds the vector to the start.</li>
+        <li data-if="2,3,-5">That is the vector itself. Add it to the starting point.</li>
+      </ul>
+      <div class="solution"><p>x: {m:1+2=3}. y: {m:-2+3=1}. z: {m:4+(-5)=-1}. The new position is {m:(3, 1, -1)}.</p></div>
+    </div>
+    <div class="q" data-answers="3,0,1;3i+k" data-mode="exact">
+      <p class="qtext">The vector from P to Q is {m:2i-j+4k}. The point P is {m:(1, 1, -3)}. Find the coordinates of Q. Type it like (2, 5, 1).</p>
+      <ol class="ladder"><li>Q is where you finish. Add the vector to P.</li><li>The j part of the vector is {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1,2,-7">You subtracted the vector from P. The journey goes from P to Q, so add it.</li>
+        <li data-if="2,-1,4">That is the vector, not the point. Add it to P.</li>
+      </ul>
+      <div class="solution"><p>Q is P plus the vector: {m:1+2=3}, {m:1+(-1)=0} and {m:-3+4=1}. So Q is {m:(3, 0, 1)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Adding, subtracting and multiplying vectors</h2>
+    <p>Adding vectors in space works as it does on a page. Add the x parts, the y parts and the z parts. In a drawing, start the second arrow at the head of the first. The sum goes from the start of the first arrow to the end of the second. This is the {term:vector-addition|triangle law}, and it holds in space too.</p>
+    <figure class="figure-lg">{fig:vectors-3d-add}<figcaption>Look at the two solid arrows. <b>a</b> goes from the origin to the point {m:(0, 3, 1)}. <b>b</b> starts there and goes to {m:(2, 4, 3)}. The dashed arrow <b>a</b> + <b>b</b> goes straight from the origin to {m:(2, 4, 3)}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: adding</h3>
+      <p>Find <b>a</b> + <b>b</b> when <b>a</b> = {m:col(0, 3, 1)} and <b>b</b> = {m:col(2, 1, 2)}.</p>
+      <ol class="steps">
+        <li>Add the x parts: {m:0+2=2}.</li>
+        <li>Add the y parts: {m:3+1=4}.</li>
+        <li>Add the z parts: {m:1+2=3}.</li>
+        <li>So <b>a</b> + <b>b</b> = {m:col(2, 4, 3)}. This is the dashed arrow in the figure.</li>
+      </ol>
+    </div>
+    <p>To subtract a vector, take away its parts one at a time. To multiply a vector by a number, multiply every part by that number. This gives a {term:scalar-multiple|scalar multiple}. A positive number keeps the direction and multiplies the length by that number. A negative number also reverses the direction.</p>
+    <figure class="figure-lg">{fig:vectors-3d-scalar}<figcaption>Look at the three arrows. They are parallel. <b>a</b> goes from {m:(0, 0, 3)} to {m:(1, 2, 4)}. 2<b>a</b> points the same way and is twice as long. The dashed arrow &minus;<b>a</b> is as long as <b>a</b> and points the opposite way.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: combining</h3>
+      <p>Given <b>a</b> = <b>i</b> + 2<b>j</b> &minus; <b>k</b> and <b>b</b> = 2<b>i</b> &minus; <b>j</b> + 3<b>k</b>, find 2<b>a</b> &minus; 3<b>b</b>.</p>
+      <ol class="steps">
+        <li>2<b>a</b> = 2<b>i</b> + 4<b>j</b> &minus; 2<b>k</b>, and 3<b>b</b> = 6<b>i</b> &minus; 3<b>j</b> + 9<b>k</b>.</li>
+        <li>The <b>i</b> parts: {m:2-6=-4}.</li>
+        <li>The <b>j</b> parts: {m:4-(-3)=7}. Taking away {m:-3} adds 3.</li>
+        <li>The <b>k</b> parts: {m:-2-9=-11}.</li>
+        <li>So 2<b>a</b> &minus; 3<b>b</b> = {m:-4}<b>i</b> + 7<b>j</b> &minus; 11<b>k</b>.</li>
+      </ol>
+      <!-- No figure: this is arithmetic on the parts. -->
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> two non-zero vectors are {term:parallel-vectors|parallel} when one is a scalar multiple of the other: {m:b=k a} for some number k that is not 0.</p>
+      <ul class="tick">
+        <li>Every part of <b>a</b> is multiplied by the same k. So the three parts of <b>b</b> are in the same ratio as the three parts of <b>a</b>.</li>
+        <li>If k is negative, the vectors point in opposite directions.</li>
+        <li>If a part of <b>a</b> is 0, the matching part of <b>b</b> must be 0 as well, because {m:k*0=0}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: are they parallel?</h3>
+      <p>Show that {m:col(2, -4, 6)} and {m:col(-3, 6, -9)} are parallel.</p>
+      <ol class="steps">
+        <li>Look for k with {m:-3=2k}. This gives {m:k=-frac(3, 2)}.</li>
+        <li>Check the other two parts: {m:-4*(-frac(3, 2))=6} and {m:6*(-frac(3, 2))=-9}. Both match.</li>
+        <li>So {m:col(-3, 6, -9)} = {m:-frac(3, 2)} times {m:col(2, -4, 6)}. The vectors are parallel, pointing opposite ways.</li>
+      </ol>
+      <!-- No figure: the scalar multiples figure above shows parallel arrows. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing part</h3>
+      <p>The vector {m:col(p, 9, -6)} is parallel to {m:col(2, 3, -2)}. Find p.</p>
+      <ol class="steps">
+        <li>Compare the y parts: {m:9=3*3}. The scale factor is 3.</li>
+        <li>Check the z parts: {m:-2*3=-6}. It matches, so the vectors can be parallel.</li>
+        <li>The x part scales the same way: {m:p=2*3=6}.</li>
+      </ol>
+      <!-- No figure: the working is one scale factor. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Given <b>a</b> = 2<b>i</b> + <b>j</b> &minus; <b>k</b> and <b>b</b> = &minus;<b>i</b> + 3<b>j</b> + 2<b>k</b>, find <b>a</b> + 3<b>b</b>.</p>
+      <ol class="steps">
+        <li>3<b>b</b> = <span class="blank" data-answers="-3">___</span><b>i</b> + <span class="blank" data-answers="9">___</span><b>j</b> + <span class="blank" data-answers="6">___</span><b>k</b>.</li>
+        <li>Add <b>a</b>: <b>a</b> + 3<b>b</b> = <span class="blank" data-answers="-1">___</span><b>i</b> + <span class="blank" data-answers="10">___</span><b>j</b> + <span class="blank" data-answers="5">___</span><b>k</b>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>3<b>b</b> = &minus;3<b>i</b> + 9<b>j</b> + 6<b>k</b>. Then <b>a</b> + 3<b>b</b> = (2 &minus; 3)<b>i</b> + (1 + 9)<b>j</b> + (&minus;1 + 6)<b>k</b> = &minus;<b>i</b> + 10<b>j</b> + 5<b>k</b>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: adding, subtracting and multiplying</h2>
+    <div class="q" data-answers="6,4,1;6i+4j+k" data-mode="exact">
+      <p class="qtext">Find {m:col(2, -1, 3)} + {m:col(4, 5, -2)}. Type your answer like (3, -2, 1).</p>
+      <ol class="ladder"><li>Add the x parts, then the y parts, then the z parts.</li><li>The last pair of parts is {m:3} and {m:-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2,-6,5">You subtracted the second vector. The question adds it.</li>
+        <li data-if="6,4,3">You did not add the third parts. Add the z parts too.</li>
+      </ul>
+      <div class="solution"><p>x: {m:2+4=6}. y: {m:-1+5=4}. z: {m:3+(-2)=1}. The sum is {m:col(6, 4, 1)}.</p></div>
+    </div>
+    <div class="q" data-answers="2i+5j-3k;2,5,-3" data-mode="exact">
+      <p class="qtext">Given <b>p</b> = 3<b>i</b> + <b>j</b> &minus; 2<b>k</b> and <b>q</b> = <b>i</b> &minus; 4<b>j</b> + <b>k</b>, find <b>p</b> &minus; <b>q</b>. Type it like 3i-2j+k.</p>
+      <ol class="ladder"><li>Subtract the i parts, then the j parts, then the k parts.</li><li>Taking away a negative number adds.</li></ol>
+      <ul class="wrong">
+        <li data-if="4i-3j-k">That is <b>p</b> + <b>q</b>. The question asks for <b>p</b> &minus; <b>q</b>.</li>
+        <li data-if="2i-3j-3k">The j part of <b>q</b> is {m:-4}. Taking it away gives {m:1-(-4)=5}, not {m:1-4}.</li>
+      </ul>
+      <div class="solution"><p>i: {m:3-1=2}. j: {m:1-(-4)=5}. k: {m:-2-1=-3}. So <b>p</b> &minus; <b>q</b> = 2<b>i</b> + 5<b>j</b> &minus; 3<b>k</b>.</p></div>
+    </div>
+    <div class="q" data-answers="6,-3,12;6i-3j+12k" data-mode="exact">
+      <p class="qtext">Given <b>a</b> = {m:col(2, -1, 4)}, find 3<b>a</b>. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>Multiply every part by 3.</li><li>Take care with the negative part.</li></ol>
+      <ul class="wrong">
+        <li data-if="6,-1,4">You multiplied only the first part. Multiply all three.</li>
+        <li data-if="5,2,7">You added 3 to each part. A scalar multiple multiplies.</li>
+      </ul>
+      <div class="solution"><p>{m:3*2=6}, {m:3*(-1)=-3} and {m:3*4=12}. So 3<b>a</b> = {m:col(6, -3, 12)}.</p></div>
+    </div>
+    <div class="q" data-answers="-4i+7j-11k;-4,7,-11" data-mode="exact">
+      <p class="qtext">Given <b>a</b> = <b>i</b> + 2<b>j</b> &minus; <b>k</b> and <b>b</b> = 2<b>i</b> &minus; <b>j</b> + 3<b>k</b>, find 2<b>a</b> &minus; 3<b>b</b>. Type it like 3i-2j+k.</p>
+      <ol class="ladder"><li>Multiply first: find 2<b>a</b> and 3<b>b</b>.</li><li>Then subtract part by part.</li></ol>
+      <ul class="wrong">
+        <li data-if="8i+j+7k">You added 3<b>b</b>. The question takes it away.</li>
+        <li data-if="-4i+j-11k">The j part of 3<b>b</b> is {m:-3}. Taking it away gives {m:4-(-3)=7}, not {m:4-3}.</li>
+      </ul>
+      <div class="solution"><p>2<b>a</b> = 2<b>i</b> + 4<b>j</b> &minus; 2<b>k</b> and 3<b>b</b> = 6<b>i</b> &minus; 3<b>j</b> + 9<b>k</b>. The difference is {m:-4}<b>i</b> + 7<b>j</b> &minus; 11<b>k</b>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these vectors is parallel to {m:col(2, -4, 6)}?</p>
+      <ul class="options">
+        <li data-correct>(&minus;1, 2, &minus;3)</li>
+        <li data-why="The first two parts are half of 2 and &minus;4, but 6 would need to become 3. A multiple changes every part by the same factor.">(1, &minus;2, 4)</li>
+        <li data-why="This reverses the signs of the first two parts but not the third. A multiple of the first vector would have to reverse all three, with k = &minus;1 giving (&minus;2, 4, &minus;6).">(&minus;2, 4, 6)</li>
+      </ul>
+      <ol class="ladder"><li>Find the number that turns 2 into the first part of an option.</li><li>Check that the same number works on the other two parts.</li></ol>
+      <div class="solution"><p>{m:col(-1, 2, -3)} = {m:-frac(1, 2)} times {m:col(2, -4, 6)}: {m:2*(-frac(1, 2))=-1}, {m:-4*(-frac(1, 2))=2} and {m:6*(-frac(1, 2))=-3}. The other two options do not scale all three parts by the same number.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The vector {m:col(p, 6, -3)} is parallel to {m:col(4, 2, -1)}. Find p.</p>
+      <ol class="ladder"><li>Find the number that turns one of the known parts of the second vector into the matching part of the first.</li><li>Check that it works for the third part as well. Then use it on the part you want.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3;1.33">That uses the scale factor the wrong way round. Going from the second vector to the first, the factor is 3, not {m:frac(1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:6=3*2} and {m:-3=3*(-1)}, so the scale factor is 3. Then {m:p=3*4=12}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The vector {m:col(2, 0, -4)} is parallel to {m:col(-3, 0, k)}. Find k.</p>
+      <ol class="ladder"><li>Find the scale factor from the first parts. Is it positive or negative?</li><li>Use the same factor on the third parts.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">The scale factor from 2 to {m:-3} is negative, {m:-frac(3, 2)}. Multiplying {m:-4} by it gives a positive number.</li>
+      </ul>
+      <div class="solution"><p>The scale factor is {m:frac(-3, 2)=-1.5}. The y parts are both 0, which fits. Then {m:k=-4*(-1.5)=6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Magnitude, unit vectors and direction</h2>
+    <p>The {term:magnitude} of a vector is its length. In two dimensions you used Pythagoras&rsquo; theorem once. In three dimensions you use it twice: first across the floor, then up. The magnitude of {m:x i+y j+z k} is {m:sqrt(x^2+y^2+z^2)}.</p>
+    <figure class="figure-lg">{fig:vectors-3d-magnitude}<figcaption>Look at the arrow <b>a</b>, which is 4<b>i</b> + 4<b>j</b> + 2<b>k</b>. The dashed route goes 4 along the x-axis and 4 along the y-axis to reach the floor point {m:(4, 4, 0)}. The dashed line across the floor is root 32 long. Then the route goes 2 up. The arrow is the longest side of the upright triangle.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the magnitude of a vector in three dimensions. <b>[Learn]</b></p>
+      <p>{md:abs(a)=sqrt(x^2+y^2+z^2)}</p>
+      <ul class="tick">
+        <li>This holds for every vector {m:a=x i+y j+z k}. The squares are never negative, so the magnitude is never negative.</li>
+        <li>Only the zero vector has magnitude 0.</li>
+        <li>The magnitude is also the distance from the origin to the point {m:(x, y, z)}.</li>
+      </ul>
+    </div>
+    <span id="proof-3d-vector-length"></span>
+    <div class="key">
+      <p><b>Proof you should be able to write.</b> The formula comes from Pythagoras&rsquo; theorem used twice.</p>
+      <ol class="steps">
+        <li>The floor point is {m:(x, y, 0)}. The line from O to it is the longest side of a right-angled triangle on the floor, with shorter sides {m:abs(x)} and {m:abs(y)}, so its length is {m:sqrt(x^2+y^2)}.</li>
+        <li>The upright line from the floor point to the end of the vector has length {m:abs(z)}. It is at right angles to the floor, so it is at right angles to the floor line. These two lines are the shorter sides of a second right-angled triangle.</li>
+        <li>The vector is the longest side: {m:abs(a)^2=(sqrt(x^2+y^2))^2+z^2=x^2+y^2+z^2}. Take the square root.</li>
+      </ol>
+      <p>A square is the same for a negative number as for a positive one, which is why the signs do not matter.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a magnitude</h3>
+      <p>Find the magnitude of {m:4i+4j+2k}.</p>
+      <ol class="steps">
+        <li>Square each part: {m:4^2=16}, {m:4^2=16} and {m:2^2=4}.</li>
+        <li>Add the squares: {m:16+16+4=36}.</li>
+        <li>Take the square root: {m:abs(a)=sqrt(36)=6}.</li>
+      </ol>
+      <p>The arrow in the figure is 6 units long, even though the drawing makes the x part look short.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact magnitude</h3>
+      <p>Find the exact magnitude of {m:3i-j+5k}. Then give it to 3 significant figures.</p>
+      <ol class="steps">
+        <li>Square each part: {m:3^2=9}, {m:(-1)^2=1} and {m:5^2=25}.</li>
+        <li>Add: {m:9+1+25=35}.</li>
+        <li>The exact magnitude is {m:sqrt(35)}. It is not a whole number, so leave it as a root.</li>
+        <li>To 3 significant figures, {m:sqrt(35)=5.92}.</li>
+      </ol>
+      <!-- No figure: the working is the same as above with different numbers. -->
+    </div>
+    <p>A {term:unit-vector} has magnitude 1. For any non-zero vector <b>a</b>, divide by its magnitude to get the unit vector in the same direction. It is written {m:hat(a)}, read &ldquo;a hat&rdquo;, so {m:hat(a)=frac(a, abs(a))}. To make a vector of length m in the direction of <b>a</b>, multiply the unit vector by m.</p>
+    <div class="worked">
+      <h3>Worked example: unit vectors and vectors of a given length</h3>
+      <p>(a) Find the unit vector in the direction of {m:col(2, -3, 6)}. (b) Find the vector of magnitude 15 in the direction of {m:col(2, 2, 1)}.</p>
+      <ol class="steps">
+        <li>(a) The magnitude is {m:sqrt(4+9+36)=sqrt(49)=7}. Divide each part by 7: {m:hat(a)=col(frac(2, 7), frac(-3, 7), frac(6, 7))}.</li>
+        <li>Check: {m:frac(4, 49)+frac(9, 49)+frac(36, 49)=1}, so the length is 1.</li>
+        <li>(b) The magnitude of {m:col(2, 2, 1)} is {m:sqrt(4+4+1)=3}. The unit vector is one third of it.</li>
+        <li>Multiply by 15: {m:15*frac(1, 3)=5}, so the vector is 5 times {m:col(2, 2, 1)}, which is {m:col(10, 10, 5)}.</li>
+      </ol>
+      <!-- No figure: this uses the same two steps as the first example. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the unit vector in the direction of {m:col(1, -2, 2)}.</p>
+      <ol class="steps">
+        <li>The magnitude is {m:sqrt(1+4+4)=sqrt(9)=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>Divide each part by the magnitude. The first part is {m:frac(1, 3)}, the second is <span class="blank" data-answers="-2/3">___</span> and the third is <span class="blank" data-answers="2/3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The magnitude is 3, so the unit vector is {m:frac(1, 3)}<b>i</b> &minus; {m:frac(2, 3)}<b>j</b> + {m:frac(2, 3)}<b>k</b>. Check: {m:frac(1, 9)+frac(4, 9)+frac(4, 9)=1}.</p></details>
+    </div>
+    <h3>The angle between a vector and an axis <span class="muted">[Not needed for OCR A]</span></h3>
+    <p><b>[Not needed for OCR A]</b> OCR A does not ask for the direction of a three-dimensional vector, so you can skip this part if that is your board. The other boards may ask for it.</p>
+    <p>In space there is no single direction angle. Instead you can give the {term:direction-angle|angle between the vector and an axis}. Take a non-zero vector <b>a</b> and call its angle with the positive x-axis {m:alpha}, where {m:alpha} is between {m:0deg} and {m:180deg}. Drop a perpendicular from the end of the vector to the x-axis. This makes a right-angled triangle in a flat plane, which is drawn here as it really is.</p>
+    <figure class="figure-lg">{fig:vectors-3d-angle}<figcaption>Look at the right-angled triangle OFP. The vector from O to P is {m:2i+2j+k}, and its length is 3. Its foot on the x-axis is F, at distance 2 from O. The angle {m:alpha} is at O. This triangle is drawn flat, so its right angle looks like a right angle.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the angle between a vector and the x-axis. For a non-zero vector {m:a=x i+y j+z k}:</p>
+      <p>{md:cos alpha=frac(x, abs(a))}</p>
+      <ul class="tick">
+        <li>The angle {m:alpha} is measured from the positive x-axis and is between {m:0deg} and {m:180deg}.</li>
+        <li>If x is negative, {m:cos alpha} is negative, so {m:alpha} is more than {m:90deg}.</li>
+        <li>For the y-axis use y in place of x. For the z-axis use z.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the angle with the x-axis</h3>
+      <p>Find the angle between {m:2i+2j+k} and the positive x-axis, to 1 decimal place.</p>
+      <ol class="steps">
+        <li>The magnitude is {m:sqrt(4+4+1)=3}.</li>
+        <li>In the triangle, the side next to {m:alpha} is 2 and the longest side is 3. So {m:cos alpha=frac(2, 3)}.</li>
+        <li>{m:alpha=cos^(-1)(frac(2, 3))=48.2deg}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative part</h3>
+      <p>Find the angle between {m:-i+2j+2k} and the positive x-axis, to 1 decimal place.</p>
+      <ol class="steps">
+        <li>The magnitude is {m:sqrt(1+4+4)=3}.</li>
+        <li>The x part is {m:-1}, so {m:cos alpha=frac(-1, 3)}. A negative cosine means an angle bigger than {m:90deg}.</li>
+        <li>{m:alpha=cos^(-1)(-frac(1, 3))=109.5deg}.</li>
+      </ol>
+      <!-- No figure: it is the same triangle idea. The vector points back from the y-z plane, so the angle with the x-axis is more than 90 degrees. -->
+    </div>
+    <p><b>Extra</b> (not needed for any exam). For any non-zero vector, the three squares {m:cos^2 alpha}, {m:cos^2 beta} and {m:cos^2 gamma} for the angles with the three axes add to 1. This is because {m:frac(x^2+y^2+z^2, abs(a)^2)=1}. For {m:2i+2j+k} the three cosines are {m:frac(2, 3)}, {m:frac(2, 3)} and {m:frac(1, 3)}, and {m:frac(4, 9)+frac(4, 9)+frac(1, 9)=1}.</p>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the angle between {m:2i+j+2k} and the positive x-axis, to 1 decimal place.</p>
+      <ol class="steps">
+        <li>The magnitude is {m:sqrt(4+1+4)=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>Divide the x part by the magnitude to get {m:cos alpha}. Then {m:alpha=cos^(-1)(cos alpha)=}<span class="blank" data-answers="48.2">___</span>&deg;.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The magnitude is 3 and {m:cos alpha=frac(2, 3)}, so {m:alpha=48.2deg} to 1 decimal place.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: magnitude, unit vectors and direction</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the magnitude of {m:col(2, 3, 6)}.</p>
+      <ol class="ladder"><li>Square each of the three parts.</li><li>Add the three squares, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the parts. Square each one first, add the squares, then take the square root.</li>
+        <li data-if="49">That is the magnitude squared. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(2^2+3^2+6^2)=sqrt(4+9+36)=sqrt(49)=7}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(35);&#8730;35;sqrt35" data-mode="exact">
+      <p class="qtext">Find the exact magnitude of {m:3i-j+5k}. Type it like sqrt(13).</p>
+      <ol class="ladder"><li>Square each part. A square is never negative.</li><li>Leave the answer as a square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added the parts: {m:3-1+5=7}. Square each part, add, then take the square root.</li>
+        <li data-if="sqrt(33);&#8730;33;sqrt33">You subtracted the square of the j part. {m:(-1)^2} is {m:+1}, so it is added.</li>
+        <li data-if="5.92;5.916">That is the decimal value. The question asks for the exact value, so leave it as a square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(3^2+(-1)^2+5^2)=sqrt(9+1+25)=sqrt(35)}.</p></div>
+    </div>
+    <div class="q" data-answers="8.31" data-mode="value">
+      <p class="qtext">Find |<b>a</b>| when <b>a</b> = 2<b>i</b> &minus; 7<b>j</b> + 4<b>k</b>. Give your answer to 3 significant figures.</p>
+      <ol class="ladder"><li>Add the three squares of the parts.</li><li>Take the square root and round at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You added the sizes of the parts. Square each part, add, then take the square root.</li>
+        <li data-if="6.08">You subtracted the 4&sup2;. Every square is added, because squares are never negative.</li>
+        <li data-if="sqrt(69);&#8730;69;sqrt69">That is the exact value. Give it to 3 significant figures.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(2^2+(-7)^2+4^2)=sqrt(4+49+16)=sqrt(69)=8.31} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2/7,-3/7,6/7;2/7i-3/7j+6/7k" data-mode="exact">
+      <p class="qtext">Find the unit vector in the direction of {m:col(2, -3, 6)}. Type it as fractions, like (3/5, 0, 4/5).</p>
+      <ol class="ladder"><li>Find the magnitude first.</li><li>Divide each part by the magnitude. Keep the signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/11,-3/11,6/11">You divided by {m:2+3+6}. Divide by the magnitude, which is the square root of the sum of the squares.</li>
+        <li data-if="2/7,3/7,6/7">You lost the minus sign. A unit vector keeps the signs of the parts.</li>
+      </ul>
+      <div class="solution"><p>The magnitude is {m:sqrt(4+9+36)=7}. So the unit vector is {m:col(frac(2, 7), frac(-3, 7), frac(6, 7))}.</p></div>
+    </div>
+    <div class="q" data-answers="10,10,5;10i+10j+5k" data-mode="exact">
+      <p class="qtext">Find the vector of magnitude 15 that points in the same direction as {m:col(2, 2, 1)}. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>Find the magnitude of {m:col(2, 2, 1)}.</li><li>Find the number you multiply by to turn that magnitude into 15.</li></ol>
+      <ul class="wrong">
+        <li data-if="6,6,3">You multiplied by the magnitude of {m:col(2, 2, 1)}. Multiply by the number that turns that magnitude into 15.</li>
+        <li data-if="30,30,15">You multiplied by 15, but {m:col(2, 2, 1)} is not a unit vector. Its magnitude is not 1.</li>
+      </ul>
+      <div class="solution"><p>The magnitude of {m:col(2, 2, 1)} is 3. To get 15, multiply by {m:frac(15, 3)=5}: {m:5*col(2, 2, 1)=col(10, 10, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a unit vector?</p>
+      <ul class="options">
+        <li data-correct>(1/3, 2/3, 2/3)</li>
+        <li data-why="The parts are all 1/2, but the magnitude is the square root of 3/4, which is about 0.87. It is not 1.">(1/2, 1/2, 1/2)</li>
+        <li data-why="The parts are all 1/3, but the magnitude is the square root of 1/3, which is about 0.58. It is not 1.">(1/3, 1/3, 1/3)</li>
+      </ul>
+      <ol class="ladder"><li>A unit vector has magnitude 1, so its three squares must add to 1.</li></ol>
+      <div class="solution"><p>{m:(frac(1, 3))^2+(frac(2, 3))^2+(frac(2, 3))^2=frac(1, 9)+frac(4, 9)+frac(4, 9)=1}. The other two give {m:frac(3, 4)} and {m:frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The vector {m:col(p, 2, 2)} has magnitude 3, and p is positive. Find p.</p>
+      <ol class="ladder"><li>Write the magnitude as an equation: {m:p^2+2^2+2^2=3^2}.</li><li>Solve for {m:p^2}, then take the positive square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">The question says p is positive. {m:(-1)^2} also gives 1, but {m:-1} is not allowed.</li>
+      </ul>
+      <div class="solution"><p>{m:p^2+4+4=9}, so {m:p^2=1}. Then {m:p=1} or {m:p=-1}, and p is positive, so {m:p=1}.</p></div>
+    </div>
+    <div class="q" data-answers="48.2" data-mode="value">
+      <p class="qtext"><b>[Not needed for OCR A]</b> Find the angle between {m:2i+2j+k} and the positive x-axis, to 1 decimal place.</p>
+      <ol class="ladder"><li>Find the magnitude of the vector.</li><li>The cosine of the angle is the x part divided by the magnitude.</li></ol>
+      <ul class="wrong">
+        <li data-if="70.5">You used the z part, 1, in place of the x part, 2. The x-axis goes with the x part.</li>
+        <li data-if="41.8">You used sine. The x part is the side next to the angle, so use cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:cos alpha=frac(2, 3)}, so {m:alpha=cos^(-1)(frac(2, 3))=48.2deg} to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="109.5" data-mode="value">
+      <p class="qtext"><b>[Not needed for OCR A]</b> Find the angle between {m:-i+2j+2k} and the positive x-axis, to 1 decimal place.</p>
+      <ol class="ladder"><li>Find the magnitude of the vector.</li><li>Keep the sign of the x part in the cosine.</li></ol>
+      <ul class="wrong">
+        <li data-if="70.5">You dropped the minus sign, so you found the angle with the negative x-axis. A negative x part gives an angle bigger than 90&deg;.</li>
+      </ul>
+      <div class="solution"><p>{m:cos alpha=frac(-1, 3)}, so {m:alpha=cos^(-1)(-frac(1, 3))=109.5deg} to 1 decimal place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Position vectors, distance and ratio</h2>
+    <p>The {term:position-vector} of a point A is the vector from the origin O to A. If A is {m:(x, y, z)}, its position vector is {m:vec(OA)=a=x i+y j+z k}. The vector from A to B goes back to the origin and out again, as in two dimensions: {m:vec(AB)=b-a}. It is the end minus the start.</p>
+    <figure class="figure-lg">{fig:vectors-3d-position}<figcaption>Look at the two position vectors. <b>a</b> goes from the origin to A at {m:(1, 3, 3)}. <b>b</b> goes to B at {m:(3, 4, 1)}. The dashed arrow from A to B is <b>b</b> &minus; <b>a</b>.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> four facts for any two points A and B, with position vectors <b>a</b> and <b>b</b>.</p>
+      <ul class="tick">
+        <li>{m:vec(AB)=b-a}, the end minus the start.</li>
+        <li>The {term:distance-in-3d|distance} between A and B is the magnitude of {m:vec(AB)}. It is the square root of the sum of the squares of the three differences in the coordinates.</li>
+        <li>The midpoint M of AB has position vector {m:frac(1, 2)(a+b)}.</li>
+        <li>If P is on the line AB, between A and B, with {m:AP : PB = m : n}, then P is {m:frac(m, m+n)} of the way from A to B: {m:p=a+frac(m, m+n)(b-a)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the vector and the distance</h3>
+      <p>A is {m:(1, 3, 3)} and B is {m:(3, 4, 1)}. Find {m:vec(AB)} and the distance AB.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(3-1, 4-3, 1-3)=col(2, 1, -2)}. This is the dashed arrow in the figure.</li>
+        <li>The distance is the magnitude: {m:sqrt(2^2+1^2+(-2)^2)=sqrt(4+1+4)=sqrt(9)=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a longer distance</h3>
+      <p>Find the distance between {m:(1, -2, 3)} and {m:(4, 2, 15)}.</p>
+      <ol class="steps">
+        <li>The differences are {m:4-1=3}, {m:2-(-2)=4} and {m:15-3=12}.</li>
+        <li>{m:sqrt(3^2+4^2+12^2)=sqrt(9+16+144)=sqrt(169)=13}.</li>
+      </ol>
+      <!-- No figure: this is the same method with larger numbers. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a midpoint</h3>
+      <p>Find the position vector of the midpoint of A {m:(2, -4, 6)} and B {m:(8, 0, -2)}.</p>
+      <ol class="steps">
+        <li>Add the position vectors: {m:col(2+8, -4+0, 6+(-2))=col(10, -4, 4)}.</li>
+        <li>Halve every part: {m:frac(1, 2)col(10, -4, 4)=col(5, -2, 2)}.</li>
+        <li>The midpoint is the point {m:(5, -2, 2)}.</li>
+      </ol>
+      <!-- No figure: the midpoint is the average of each coordinate. -->
+    </div>
+    <figure class="figure-lg">{fig:vectors-3d-ratio}<figcaption>Look at the line from A to B. The point P is 1 part of the way along, and PB is 2 parts. So P is one third of the way from A to B.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: dividing in a ratio</h3>
+      <p>A is {m:(3, 1, 0)} and B is {m:(0, 7, 3)}. P is on AB with {m:AP : PB = 1 : 2}. Find P.</p>
+      <ol class="steps">
+        <li>The line has {m:1+2=3} parts. AP is 1 part, so P is {m:frac(1, 3)} of the way from A to B.</li>
+        <li>{m:vec(AB)=col(0-3, 7-1, 3-0)=col(-3, 6, 3)}, so {m:vec(AP)=frac(1, 3)col(-3, 6, 3)=col(-1, 2, 1)}.</li>
+        <li>Add to the position vector of A: {m:col(3, 1, 0)+col(-1, 2, 1)=col(2, 3, 1)}.</li>
+        <li>So P is the point {m:(2, 3, 1)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A is {m:(2, 0, -1)} and B is {m:(8, 6, 5)}. P is on AB with {m:AP : PB = 2 : 1}. Find P.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(6, 6, 6)}. AP is 2 of the 3 parts, so P is <span class="blank" data-answers="2/3">___</span> of the way from A to B.</li>
+        <li>{m:vec(AP)} is that fraction of {m:col(6, 6, 6)}. All three parts are the same: <span class="blank" data-answers="4">___</span>.</li>
+        <li>P = A + {m:vec(AP)} = (6, <span class="blank" data-answers="4">___</span>, 3).</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>P is {m:frac(2, 3)} of the way, {m:vec(AP)=col(4, 4, 4)}, and P = {m:(2+4, 0+4, -1+4)=(6, 4, 3)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: position vectors, distance and ratio</h2>
+    <div class="q" data-answers="5,-5,5;5i-5j+5k" data-mode="exact">
+      <p class="qtext">A is the point {m:(3, 7, -1)} and B is the point {m:(8, 2, 4)}. Find {m:vec(AB)}. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>The vector from A to B is the end minus the start.</li><li>Subtract the coordinates of A from those of B, one at a time.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5,5,-5">That is {m:vec(BA)}, the journey the other way. {m:vec(AB)} is B minus A.</li>
+        <li data-if="11,9,3">You added the coordinates. Subtract: the end minus the start.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(8-3, 2-7, 4-(-1))=col(5, -5, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="2i-3j+4k;2,-3,4" data-mode="exact">
+      <p class="qtext">{m:vec(OA)=2i+j-3k} and {m:vec(OB)=4i-2j+k}. Find {m:vec(AB)} in i, j, k notation. Type it like 3i-2j+k.</p>
+      <ol class="ladder"><li>Use {m:vec(AB)=b-a}.</li><li>Subtract part by part.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2i+3j-4k">That is {m:vec(BA)}. The vector {m:vec(AB)} is <b>b</b> minus <b>a</b>.</li>
+        <li data-if="6i-j-2k">You added the position vectors. Subtract them: <b>b</b> minus <b>a</b>.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=(4-2)i+(-2-1)j+(1-(-3))k=2i-3j+4k}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the distance between P {m:(-1, 2, 5)} and Q {m:(3, -2, 7)}.</p>
+      <ol class="ladder"><li>Find the difference in each coordinate.</li><li>Square the three differences, add them and take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You added the differences, ignoring the signs. Square each one, add the squares, then take the square root.</li>
+        <li data-if="36">That is the distance squared. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>The differences are 4, {m:-4} and 2. {m:sqrt(16+16+4)=sqrt(36)=6}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(17);&#8730;17;sqrt17" data-mode="exact">
+      <p class="qtext">Find the exact length of AB, where A is {m:(1, 1, 1)} and B is {m:(4, 3, -1)}. Type it like sqrt(13).</p>
+      <ol class="ladder"><li>The z difference is {m:-1-1}. Take care with the sign.</li><li>Square each difference. A square is never negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added the sizes of the differences, 3 + 2 + 2. Square each one, add the squares, then take the square root.</li>
+        <li data-if="3">You wrote {m:(-2)^2} as {m:-4}. A square is never negative, so {m:(-2)^2=+4}.</li>
+        <li data-if="4.12;4.123">That is the decimal value. The question asks for the exact value, so leave it as a square root.</li>
+      </ul>
+      <div class="solution"><p>The differences are 3, 2 and {m:-2}. {m:sqrt(9+4+4)=sqrt(17)}.</p></div>
+    </div>
+    <div class="q" data-answers="5,-2,2;5i-2j+2k" data-mode="exact">
+      <p class="qtext">A is {m:(2, -4, 6)} and B is {m:(8, 0, -2)}. Find the position vector of the midpoint of AB. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>The midpoint is halfway between A and B.</li><li>Use {m:frac(1, 2)(a+b)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10,-4,4">That is <b>a</b> + <b>b</b>. Halve it to get the midpoint.</li>
+        <li data-if="3,2,-4">That is half of {m:vec(AB)}. The midpoint is the position vector of A plus that.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)col(2+8, -4+0, 6+(-2))=frac(1, 2)col(10, -4, 4)=col(5, -2, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="4,1,1;4i+j+k" data-mode="exact">
+      <p class="qtext">A is {m:(1, -2, 3)} and B is {m:(10, 7, -3)}. The point P is on AB with AP : PB = 1 : 2. Find P. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>Find what fraction of the way from A to B the point P is.</li><li>Find {m:vec(AB)}, take that fraction of it, then add it to A.</li></ol>
+      <ul class="wrong">
+        <li data-if="7,4,-1">You went 2 parts out of 3. AP is 1 part, so P is one third of the way.</li>
+        <li data-if="3,3,-2">That is the vector {m:vec(AP)}. Add it to the position vector of A.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(9, 9, -6)}, and P is {m:frac(1, 3)} of the way: {m:vec(AP)=col(3, 3, -2)}. Then P = {m:(1+3, -2+3, 3+(-2))=(4, 1, 1)}.</p></div>
+    </div>
+    <div class="q" data-answers="1,5,-3;i+5j-3k" data-mode="exact">
+      <p class="qtext">The vector {m:vec(AB)} is {m:col(-2, 5, 1)} and A is the point {m:(3, 0, -4)}. Find the coordinates of B. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>B is where the journey ends. Add the vector to A.</li></ol>
+      <ul class="wrong">
+        <li data-if="5,-5,-5">You subtracted the vector from A. The journey goes from A to B, so add it.</li>
+        <li data-if="-2,5,1">That is the vector, not the point. Add it to A.</li>
+      </ul>
+      <div class="solution"><p>B = A + {m:vec(AB)}: {m:3+(-2)=1}, {m:0+5=5} and {m:-4+1=-3}. So B is {m:(1, 5, -3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The points A and B have position vectors <b>a</b> and <b>b</b>. Which expression is the position vector of the midpoint of AB?</p>
+      <ul class="options">
+        <li data-correct>1/2(<b>a</b> + <b>b</b>)</li>
+        <li data-why="This is half of the vector from A to B. It takes you from A to the midpoint, but it is not a position vector from the origin.">1/2(<b>b</b> &minus; <b>a</b>)</li>
+        <li data-why="This is the diagonal of the parallelogram on a and b. It is twice the position vector of the midpoint."><b>a</b> + <b>b</b></li>
+      </ul>
+      <ol class="ladder"><li>A position vector starts at the origin.</li><li>The midpoint is the average of the two points.</li></ol>
+      <div class="solution"><p>Go from the origin to A, then half of the way to B: {m:a+frac(1, 2)(b-a)=frac(1, 2)(a+b)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Collinear points, parallel lines and parallelograms</h2>
+    <p>Points are {term:collinear} when they lie on one straight line. To show it, find two vectors between the points and show that they are parallel. The vectors must also share a point, because two parallel lines in different places do not make the points collinear.</p>
+    <figure class="figure-lg">{fig:vectors-3d-collinear}<figcaption>Look at the three points on one line. The arrow AB goes from A at {m:(3, 0, 0)} to B at {m:(2, 2, 1)}. The arrow BC goes from B to C at {m:(0, 6, 3)}. It points the same way as AB and is twice as long.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> three distinct points A, B and C are collinear when {m:vec(AC)=k vec(AB)} for some number k.</p>
+      <ul class="tick">
+        <li>The two vectors are parallel and both start at A, so they lie on the same line.</li>
+        <li>If k is between 0 and 1, then C is between A and B. If k is more than 1, then C is beyond B. If k is negative, then C is on the other side of A.</li>
+        <li>To find a ratio of lengths such as AB : BC, write one vector as a multiple of the other and read off the number.</li>
+        <li>A four-sided shape ABCD, with the corners in that order, is a parallelogram when A, B and C are not on one line and {m:vec(AB)=vec(DC)}. Then {m:d=a+c-b}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: showing that points are collinear</h3>
+      <p>Show that A {m:(3, 0, 0)}, B {m:(2, 2, 1)} and C {m:(0, 6, 3)} are collinear. Find AB : BC.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(2-3, 2-0, 1-0)=col(-1, 2, 1)}.</li>
+        <li>{m:vec(BC)=col(0-2, 6-2, 3-1)=col(-2, 4, 2)}.</li>
+        <li>{m:vec(BC)=2 vec(AB)}, so the vectors are parallel. They share the point B, so A, B and C are collinear.</li>
+        <li>BC is twice as long as AB, so {m:AB : BC = 1 : 2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an unknown coordinate</h3>
+      <p>A {m:(1, 0, 2)}, B {m:(3, 2, 1)} and C {m:(7, p, -1)} are collinear. Find p.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(2, 2, -1)} and {m:vec(AC)=col(6, p, -3)}.</li>
+        <li>Compare the x parts: {m:6=3*2}, so {m:vec(AC)=3 vec(AB)}.</li>
+        <li>Check the z parts: {m:3*(-1)=-3}. It matches.</li>
+        <li>The y part: {m:p=3*2=6}.</li>
+      </ol>
+      <!-- No figure: this is the same idea as the example above, with one unknown. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the fourth corner of a parallelogram</h3>
+      <p>ABCD is a parallelogram with A {m:(1, 2, 0)}, B {m:(4, 3, 2)} and C {m:(5, 6, 5)}. Find D.</p>
+      <ol class="steps">
+        <li>The sides are equal vectors: {m:vec(DC)=vec(AB)}. So {m:c-d=b-a}, which gives {m:d=a+c-b}.</li>
+        <li>{m:d=col(1+5-4, 2+6-3, 0+5-2)=col(2, 5, 3)}.</li>
+        <li>Check: {m:vec(AD)=col(1, 3, 3)} and {m:vec(BC)=col(1, 3, 3)}. They are equal, as the opposite sides must be.</li>
+      </ol>
+      <!-- No figure: the working is three additions and subtractions. -->
+    </div>
+    <p>A solid such as a cuboid has edges that are vectors. Name the edges from one corner, then write every other vector as a sum of them.</p>
+    <figure class="figure-lg">{fig:vectors-3d-cuboid}<figcaption>Look at the cuboid OABCDEFG. The corner O is at the front, bottom, left. The arrows <b>a</b>, <b>c</b> and <b>d</b> go from O along three edges. The bottom face is OABC, and B is the corner of it opposite O. F is above B, so F is the corner of the whole cuboid opposite O. G is above C.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: vectors in a cuboid</h3>
+      <p>{m:vec(OA)=a}, {m:vec(OC)=c} and {m:vec(OD)=d}. Find {m:vec(OF)} and {m:vec(AG)} in terms of <b>a</b>, <b>c</b> and <b>d</b>.</p>
+      <ol class="steps">
+        <li>To reach F from O, go along the three edges: {m:vec(OF)=a+c+d}.</li>
+        <li>G is above C, so {m:vec(OG)=c+d}.</li>
+        <li>{m:vec(AG)=vec(AO)+vec(OG)=-a+c+d}. It is the end minus the start: {m:vec(OG)-vec(OA)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A {m:(0, 1, 2)}, B {m:(2, 2, 3)} and C {m:(6, 4, 5)}. Show that they are collinear.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(2, 1, 1)}.</li>
+        <li>{m:vec(AC)} = (<span class="blank" data-answers="6">___</span>, 3, 3).</li>
+        <li>So {m:vec(AC)} = <span class="blank" data-answers="3">___</span> times {m:vec(AB)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:vec(AC)=col(6, 3, 3)=3 vec(AB)}. The two vectors are parallel and both start at A, so A, B and C are collinear.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: collinear points and parallelograms</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A is {m:(1, 2, 3)}, B is {m:(3, 5, 4)} and C is {m:(7, 11, 6)}. These points are collinear, and {m:vec(AC)=k vec(AB)}. Find k.</p>
+      <ol class="ladder"><li>Find {m:vec(AB)} and {m:vec(AC)}.</li><li>Divide a part of {m:vec(AC)} by the matching part of {m:vec(AB)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3;0.333">That is the number the other way round, {m:vec(AB)=k vec(AC)}. The question asks for {m:vec(AC)=k vec(AB)}.</li>
+        <li data-if="6">6 is a part of {m:vec(AC)}, not the scale factor. Divide it by the matching part of {m:vec(AB)}, which is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(2, 3, 1)} and {m:vec(AC)=col(6, 9, 3)}. Each part of {m:vec(AC)} is 3 times the matching part of {m:vec(AB)}, so {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="1:2" data-mode="exact">
+      <p class="qtext">The points A {m:(1, 2, 3)}, B {m:(3, 5, 4)} and C {m:(7, 11, 6)} are collinear. Find the ratio AB : BC in its simplest form. Type it like 3:5.</p>
+      <ol class="ladder"><li>Find {m:vec(AB)} and {m:vec(BC)}.</li><li>Write {m:vec(BC)} as a multiple of {m:vec(AB)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2:1">That is BC : AB, the ratio the wrong way round. The question asks for AB : BC.</li>
+        <li data-if="1:3">You used AC in place of BC. BC is the part from B to C.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(2, 3, 1)} and {m:vec(BC)=col(4, 6, 2)=2 vec(AB)}. BC is twice AB, so {m:AB : BC = 1 : 2}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The points A {m:(1, 0, 2)}, B {m:(3, 2, 1)} and C {m:(7, p, -1)} are collinear. Find p.</p>
+      <ol class="ladder"><li>Find {m:vec(AB)} and {m:vec(AC)}.</li><li>{m:vec(AC)} is a multiple of {m:vec(AB)}. Find the multiple from the x parts.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">2 is the y part of {m:vec(AB)}. {m:vec(AC)} is a multiple of {m:vec(AB)}, so its y part is that multiple of 2.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(2, 2, -1)} and {m:vec(AC)=col(6, p, -3)}. The x parts give {m:vec(AC)=3 vec(AB)}. The z parts agree: {m:3*(-1)=-3}. So {m:p=3*2=6}.</p></div>
+    </div>
+    <div class="q" data-answers="2,5,3;2i+5j+3k" data-mode="exact">
+      <p class="qtext">ABCD is a parallelogram, with the corners in that order. A is {m:(1, 2, 0)}, B is {m:(4, 3, 2)} and C is {m:(5, 6, 5)}. Find the coordinates of D. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>Opposite sides are equal vectors: {m:vec(AB)=vec(DC)}.</li><li>Write D in terms of A, B and C.</li></ol>
+      <ul class="wrong">
+        <li data-if="8,7,7">That is {m:b+c-a}. Check which way round the equal sides go: {m:vec(DC)=vec(AB)} gives {m:d=a+c-b}.</li>
+        <li data-if="0,-1,-3">That is {m:a+b-c}. Use {m:d=a+c-b}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(DC)=vec(AB)} gives {m:d=a+c-b=col(1+5-4, 2+6-3, 0+5-2)=col(2, 5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="c+d-a;-a+c+d;d+c-a;c-a+d;d-a+c;-a+d+c" data-mode="exact">
+      <p class="qtext">OABCDEFG is a cuboid. {m:vec(OA)=a}, {m:vec(OC)=c} and {m:vec(OD)=d}. Find {m:vec(AG)} in terms of a, c and d. Type it like a+2c-d.</p>
+      <figure class="qfig-lg">{fig:vectors-3d-q-cuboid}</figure>
+      <ol class="ladder"><li>{m:vec(AG)=vec(AO)+vec(OG)}.</li><li>Write G by the edges you walk along from O.</li></ol>
+      <ul class="wrong">
+        <li data-if="a-c-d;a-d-c;-c-d+a">That is {m:vec(GA)}, the journey the other way round. {m:vec(AG)} starts at A.</li>
+        <li data-if="a+c+d;a+d+c;c+a+d;c+d+a;d+a+c;d+c+a">That is {m:vec(OF)}, the diagonal from O. {m:vec(AG)} starts at A, not at O.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AG)=vec(AO)+vec(OC)+vec(CG)=-a+c+d}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2(a+c+d);1/2a+1/2c+1/2d;0.5a+0.5c+0.5d;(a+c+d)/2;0.5(a+c+d);a/2+c/2+d/2" data-mode="exact">
+      <p class="qtext">In the same cuboid, M is the midpoint of OF. Find {m:vec(OM)} in terms of a, c and d. Type it like 1/2a+c.</p>
+      <ol class="ladder"><li>First write {m:vec(OF)}.</li><li>M is halfway along OF.</li></ol>
+      <ul class="wrong">
+        <li data-if="a+c+d;a+d+c;c+a+d;c+d+a;d+a+c;d+c+a">That is the whole diagonal {m:vec(OF)}. M is halfway along it.</li>
+        <li data-if="1/2(a+c);1/2a+1/2c;0.5a+0.5c;(a+c)/2;0.5(a+c);a/2+c/2">That is the midpoint of OB. F is above B, so {m:vec(OF)} also has a d part.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(OF)=a+c+d}, so {m:vec(OM)=frac(1, 2)(a+c+d)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Triangles, solids and vectors in context</h2>
+    <p>The length of a vector gives the sides of a shape. Triangle ABC is isosceles when two of its sides have equal length. It is right-angled at B when {m:AB^2+BC^2=AC^2}. This is the converse of Pythagoras&rsquo; theorem: if the squares of the two shorter sides add to the square of the longest, the triangle has a right angle. It works in space because every triangle lies in one flat plane. You do not need the scalar product.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to describe a triangle in space, find the three side vectors, then the three lengths.</p>
+      <ul class="tick">
+        <li>Two equal lengths mean an isosceles triangle. Three equal lengths mean an equilateral triangle.</li>
+        <li>If the square of the longest side equals the sum of the squares of the other two, the triangle is right-angled, with the right angle opposite the longest side.</li>
+        <li>Compare squares, because squares avoid roots: it is easier to check {m:9+9=18} than to work with 3, 3 and {m:sqrt(18)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: classifying a triangle</h3>
+      <p>A is {m:(1, 1, 1)}, B is {m:(3, 2, 3)} and C is {m:(1, 4, 4)}. Show that ABC is isosceles and right-angled.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(2, 1, 2)}, so {m:AB^2=4+1+4=9}.</li>
+        <li>{m:vec(BC)=col(-2, 2, 1)}, so {m:BC^2=4+4+1=9}.</li>
+        <li>{m:vec(AC)=col(0, 3, 3)}, so {m:AC^2=0+9+9=18}.</li>
+        <li>{m:AB^2=BC^2}, so AB and BC are equal: the triangle is isosceles.</li>
+        <li>{m:AB^2+BC^2=9+9=18=AC^2}, so the right angle is at B.</li>
+      </ol>
+    </div>
+    <p>A square-based pyramid has a square base and a top point above its middle. Work with its coordinates.</p>
+    <figure class="figure-lg">{fig:vectors-3d-pyramid}<figcaption>Look at the pyramid OABCV. The base OABC is a square lying flat, and V is above its middle. O is {m:(0, 0, 0)}, A is {m:(4, 0, 0)}, B is {m:(4, 4, 0)}, C is {m:(0, 4, 0)} and V is {m:(2, 2, 5)}. The dashed upright line is the height of V above the middle of the base.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: lengths in a pyramid</h3>
+      <p>Show that the triangle VAB is isosceles.</p>
+      <ol class="steps">
+        <li>{m:vec(VA)=a-v=col(4-2, 0-2, 0-5)=col(2, -2, -5)}, so {m:VA^2=4+4+25=33}.</li>
+        <li>{m:vec(VB)=col(2, 2, -5)}, so {m:VB^2=4+4+25=33}.</li>
+        <li>{m:VA=VB=sqrt(33)}, so the triangle VAB is isosceles, with {m:AB=4}.</li>
+      </ol>
+    </div>
+    <p>Vectors also describe forces and motion. A force is a vector, in newtons. The {term:resultant} of several forces is their sum. A particle in equilibrium has a resultant of zero. Velocity is a vector, and speed is its magnitude.</p>
+    <div class="worked">
+      <h3>Worked example: forces and speed (in context)</h3>
+      <p>(a) Forces {m:3i-j+2k} N and {m:-i+5j+2k} N act on a particle. Find the magnitude of the resultant. (b) A drone has constant velocity {m:6i+2j-3k} m/s. Find its speed.</p>
+      <ol class="steps">
+        <li>(a) The resultant is the sum: {m:col(3-1, -1+5, 2+2)=col(2, 4, 4)} N.</li>
+        <li>Its magnitude is {m:sqrt(4+16+16)=sqrt(36)=6} N.</li>
+        <li>(b) The speed is the magnitude of the velocity: {m:sqrt(36+4+9)=sqrt(49)=7} m/s.</li>
+      </ol>
+      <!-- No figure: these are two sums and two magnitudes. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Forces {m:4i+j-3k} N and {m:-2i+2j+9k} N act on a particle. Find the magnitude of the resultant.</p>
+      <ol class="steps">
+        <li>The resultant is (<span class="blank" data-answers="2">___</span>, <span class="blank" data-answers="3">___</span>, <span class="blank" data-answers="6">___</span>) N.</li>
+        <li>Its magnitude is {m:sqrt(4+9+36)=}<span class="blank" data-answers="7">___</span> N.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The resultant is {m:col(2, 3, 6)} N and its magnitude is {m:sqrt(4+9+36)=7} N.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: triangles, solids and vectors in context</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A is {m:(1, 1, 1)}, B is {m:(3, 2, 3)} and C is {m:(1, 4, 4)}. Find {m:AC^2}.</p>
+      <ol class="ladder"><li>Find {m:vec(AC)} first.</li><li>{m:AC^2} is the sum of the squares of its parts.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You added the parts. Square each part, then add the squares.</li>
+        <li data-if="4.24">That is the length AC, which is the square root of the answer. The question asks for {m:AC^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AC)=col(0, 3, 3)}, so {m:AC^2=0+9+9=18}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A is (1, 1, 1), B is (3, 2, 3) and C is (1, 4, 4). Which statement shows that ABC has a right angle at B?</p>
+      <ul class="options">
+        <li data-correct>AB&sup2; + BC&sup2; = AC&sup2;, because 9 + 9 = 18</li>
+        <li data-why="AB and BC are both 3, so this is true. It shows that the triangle is isosceles. A right-angled triangle can have three sides of different lengths.">AB = BC</li>
+        <li data-why="This would put the right angle at A, because AC would be a short side. AB&sup2; is 9, AC&sup2; is 18 and BC&sup2; is 9, so 9 + 18 is 27, not 9.">AB&sup2; + AC&sup2; = BC&sup2;</li>
+      </ul>
+      <ol class="ladder"><li>A right angle at B puts B opposite the longest side.</li></ol>
+      <div class="solution"><p>The longest side is AC, which is opposite B. {m:AB^2+BC^2=9+9=18=AC^2}, so the right angle is at B.</p></div>
+    </div>
+    <div class="q" data-answers="2i-2j-5k;-2j+2i-5k;2i-5k-2j;-5k+2i-2j;-5k-2j+2i;-2j-5k+2i;2,-2,-5" data-mode="exact">
+      <p class="qtext">The pyramid OABCV has O {m:(0, 0, 0)}, A {m:(4, 0, 0)}, B {m:(4, 4, 0)}, C {m:(0, 4, 0)} and V {m:(2, 2, 5)}. Find {m:vec(VA)} in i, j, k notation. Type it like 3i-2j+k.</p>
+      <ol class="ladder"><li>The vector from V to A is the end minus the start.</li><li>The z part of V is 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2i+2j+5k;2j-2i+5k;5k-2i+2j;-2i+5k+2j;2j+5k-2i;5k+2j-2i">That is {m:vec(AV)}, the journey the other way. {m:vec(VA)} is A minus V.</li>
+        <li data-if="6i+2j+5k;2j+6i+5k;5k+6i+2j;6i+5k+2j;2j+5k+6i;5k+2j+6i">You added the position vectors. Subtract: the end minus the start.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(VA)=a-v=col(4-2, 0-2, 0-5)=col(2, -2, -5)}, which is 2<b>i</b> &minus; 2<b>j</b> &minus; 5<b>k</b>.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(33);&#8730;33;sqrt33" data-mode="exact">
+      <p class="qtext">In the same pyramid, find the exact length of the edge VA. Type it like sqrt(13).</p>
+      <ol class="ladder"><li>Use the vector {m:vec(VA)}.</li><li>Square all three parts before adding.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added the parts, ignoring the signs. Square each part, add the squares, then take the square root.</li>
+        <li data-if="sqrt(13);&#8730;13;sqrt13">You did not square the 5. The three parts are all squared.</li>
+        <li data-if="5.74;5.745">That is the decimal value. The question asks for the exact value, so leave it as a square root.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(VA)=col(2, -2, -5)}, so {m:VA=sqrt(4+4+25)=sqrt(33)}.</p></div>
+    </div>
+    <div class="q" data-answers="6;6N" data-mode="value">
+      <p class="qtext">Forces {m:3i-j+2k} N and {m:-i+5j+2k} N act on a particle. Find the magnitude of the resultant force, in newtons.</p>
+      <ol class="ladder"><li>Find the resultant first. A resultant is a sum.</li><li>Then find its magnitude.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.22">You added the magnitudes of the two forces. Add the forces as vectors first, then find one magnitude.</li>
+      </ul>
+      <div class="solution"><p>The resultant is {m:col(2, 4, 4)} N, and its magnitude is {m:sqrt(4+16+16)=6} N.</p></div>
+    </div>
+    <div class="q" data-answers="7;7ms^-1;7ms-1" data-mode="value">
+      <p class="qtext">A drone moves with constant velocity {m:6i+2j-3k} m/s. Find its speed in m/s.</p>
+      <ol class="ladder"><li>Speed is the size of the velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the sizes of the parts. Square each part, add the squares, then take the square root.</li>
+        <li data-if="5">You added the parts. Square each part, add the squares, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>The speed is {m:sqrt(6^2+2^2+(-3)^2)=sqrt(49)=7} m/s.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a vector to its length, and back</h2>
+    <p>So far you have started from the parts of a vector and found a length. Now run it backwards: start from a length, or from a midpoint or a ratio, and find the missing part.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the parts to the length. Square the three parts, add and take the square root.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the length to a missing part. Square the length, subtract the squares you know, then take the square root. Take both roots: a missing part can be positive or negative.</p></div>
+    </div>
+    <figure class="figure-lg">{fig:vectors-3d-flip}<figcaption>Look at the arrow of length 9. It goes 4 along the x-axis, then a distance y, then 4 up. The drawing shows one of the two possible vectors. The y part could also be negative.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a missing part</h3>
+      <p>The vector {m:4i+yj+4k} has magnitude 9. Find y.</p>
+      <ol class="steps">
+        <li>Write the magnitude as an equation: {m:4^2+y^2+4^2=9^2}.</li>
+        <li>{m:16+y^2+16=81}, so {m:y^2=81-32=49}.</li>
+        <li>{m:y=7} or {m:y=-7}. Both give a vector of magnitude 9.</li>
+      </ol>
+    </div>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From two points to their midpoint: {m:frac(1, 2)(a+b)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the midpoint and one end to the other end. Double the midpoint, then subtract the end you know: {m:b=2m-a}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the other end of a line</h3>
+      <p>M is the midpoint of AB. A is {m:(2, 1, -3)} and M is {m:(5, -1, 2)}. Find B.</p>
+      <ol class="steps">
+        <li>M is halfway from A to B, so {m:vec(AM)=vec(MB)}.</li>
+        <li>{m:vec(AM)=col(3, -2, 5)}.</li>
+        <li>Add it to M: {m:col(5, -1, 2)+col(3, -2, 5)=col(8, -3, 7)}.</li>
+        <li>So B is {m:(8, -3, 7)}. Check: {m:a+b=col(2+8, 1-3, -3+7)=col(10, -2, 4)}, and half of it is {m:col(5, -1, 2)}, which is M.</li>
+      </ol>
+      <!-- No figure: the working is two vector additions, and the midpoint idea is in lesson 4. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2 or -6" data-mode="exact">
+      <p class="qtext">A is {m:(1, -2, 3)} and B is {m:(4, k, 15)}. The distance AB is 13. Find the two possible values of k. Type them like 3 or -5.</p>
+      <ol class="ladder"><li>Write {m:AB^2} using the three differences.</li><li>Solve for the square of the k difference, then take both roots.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is one of two values. {m:(k+2)^2=16} gives {m:k+2=4} or {m:k+2=-4}.</li>
+        <li data-if="-6">That is one of two values. {m:(k+2)^2=16} gives {m:k+2=4} or {m:k+2=-4}.</li>
+      </ul>
+      <div class="solution"><p>The differences are 3, {m:k+2} and 12. {m:9+(k+2)^2+144=169}, so {m:(k+2)^2=16}. Then {m:k+2=4} or {m:k+2=-4}, so {m:k=2} or {m:k=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="6,-9,18;6i-9j+18k" data-mode="exact">
+      <p class="qtext">Find the vector of magnitude 21 in the same direction as {m:col(2, -3, 6)}. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>Find the magnitude of {m:col(2, -3, 6)}.</li><li>Find the number that turns it into 21.</li></ol>
+      <ul class="wrong">
+        <li data-if="42,-63,126">You multiplied by 21, but {m:col(2, -3, 6)} is not a unit vector. Multiply by the number that turns its magnitude into 21.</li>
+        <li data-if="2/7,-3/7,6/7">That is the unit vector. Multiply it by 21 to get the vector of magnitude 21.</li>
+      </ul>
+      <div class="solution"><p>The magnitude of {m:col(2, -3, 6)} is 7. Multiply by {m:frac(21, 7)=3}: {m:3*col(2, -3, 6)=col(6, -9, 18)}.</p></div>
+    </div>
+    <div class="q" data-answers="7,-2,-5;7i-2j-5k" data-mode="exact">
+      <p class="qtext">M is the midpoint of AB. A is {m:(1, 2, 3)} and M is {m:(4, 0, -1)}. Find the coordinates of B. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>M is halfway from A to B.</li><li>Find {m:vec(AM)}, then go the same distance again from M.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5,1,1">That is the midpoint of A and M. B is the same distance from M as A is, on the other side.</li>
+        <li data-if="-2,4,7">That is {m:2a-m}. Use {m:b=2m-a}: the midpoint is the average of A and B.</li>
+      </ul>
+      <div class="solution"><p>{m:b=2m-a=col(8-1, 0-2, -2-3)=col(7, -2, -5)}. Check: {m:frac(1, 2)(1+7, 2-2, 3-5)=(4, 0, -1)}.</p></div>
+    </div>
+    <div class="q" data-answers="8,5,6;8i+5j+6k" data-mode="exact">
+      <p class="qtext">A is {m:(2, -1, 0)} and P is {m:(4, 1, 2)}. P is on AB with AP : PB = 1 : 2. Find the coordinates of B. Type it like (3, -2, 1).</p>
+      <ol class="ladder"><li>Find {m:vec(AP)}.</li><li>PB is 2 parts when AP is 1 part, so {m:vec(PB)} is a multiple of {m:vec(AP)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6,3,4">You treated PB as the same size as AP. In the ratio 1 : 2, PB is twice AP.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AP)=col(2, 2, 2)}, so {m:vec(PB)=2 vec(AP)=col(4, 4, 4)}. Then B = P + {m:vec(PB)} = {m:(4+4, 1+4, 2+4)=(8, 5, 6)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ella says:</b> the magnitude of 2<b>i</b> &minus; 3<b>j</b> + 6<b>k</b> is {m:sqrt(4+9+6)=sqrt(19)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not square the 6. The magnitude is the square root of 4 + 9 + 36, which is 7</li>
+        <li data-why="Squaring &minus;3 gives +9, not &minus;9. Every square is added, so the 9 stays.">She should have subtracted the 9, because the j part is negative</li>
+        <li data-why="Adding the parts is not the method. 2 &minus; 3 + 6 is 5, and the magnitude is not 5. Use the square root of the sum of the squares.">She should have added the parts, to get 5</li>
+      </ul>
+      <ol class="ladder"><li>Check each part of the vector. Is each one squared in her working?</li></ol>
+      <div class="solution"><p>{m:sqrt(2^2+(-3)^2+6^2)=sqrt(4+9+36)=sqrt(49)=7}. She squared 2 and 3 but left the 6 as it was.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Tom says:</b> {m:vec(AB)=col(1, 2, 3)} and {m:vec(BC)=col(2, 4, 7)}, and 2 times the first is the second, so A, B and C are collinear. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Twice (1, 2, 3) is (2, 4, 6), not (2, 4, 7). The vectors are not parallel, so the points are not collinear</li>
+        <li data-why="If the two vectors were parallel, sharing the point B would be enough. The problem is that they are not parallel.">He should also have shown that AB and BC are equal in length</li>
+        <li data-why="Parallel vectors that share a point are enough. They do not need to be equal, and here the second is meant to be a multiple of the first.">He should have shown that AB and BC are equal vectors</li>
+      </ul>
+      <ol class="ladder"><li>Multiply every part of {m:col(1, 2, 3)} by 2. Is the result the second vector?</li></ol>
+      <div class="solution"><p>{m:2*col(1, 2, 3)=col(2, 4, 6)}. The third part of {m:vec(BC)} is 7, so {m:vec(BC)} is not a multiple of {m:vec(AB)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Priya says:</b> the midpoint of A {m:(2, 4, 6)} and B {m:(4, 0, 2)} is {m:(6, 4, 8)}, because you add the position vectors. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not halve. The midpoint is half of (6, 4, 8), which is (3, 2, 4)</li>
+        <li data-why="Subtracting gives the vector from one point to the other, not the midpoint. The midpoint uses the sum, halved.">She should have subtracted the position vectors</li>
+        <li data-why="All three coordinates are halved. Halving only one of them does not give a point halfway between A and B.">She should have halved only the first part</li>
+      </ul>
+      <ol class="ladder"><li>The midpoint is halfway between two points. How would you find the number halfway between 2 and 4?</li></ol>
+      <div class="solution"><p>The midpoint is {m:frac(1, 2)(a+b)=frac(1, 2)col(6, 4, 8)=col(3, 2, 4)}. Her sum is correct, but it is twice the position vector of the midpoint.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="7.14" data-mode="value">
+      <p class="qtext">Given <b>a</b> = 2<b>i</b> + 3<b>j</b> &minus; <b>k</b> and <b>b</b> = &minus;<b>i</b> + 4<b>j</b> + 2<b>k</b>, find |<b>a</b> + <b>b</b>| to 3 significant figures.</p>
+      <ol class="ladder"><li>Add the vectors first.</li><li>Then find the magnitude of the sum.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.32">You added the two magnitudes. Add the vectors first, then find one magnitude.</li>
+        <li data-if="4.36">You found |<b>a</b> &minus; <b>b</b>|. The question adds.</li>
+        <li data-if="sqrt(51);&#8730;51;sqrt51">That is the exact value. Give it to 3 significant figures.</li>
+      </ul>
+      <div class="solution"><p>{m:a+b=col(1, 7, 1)}. Then {m:sqrt(1+49+1)=sqrt(51)=7.14} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="4.24" data-mode="value">
+      <p class="qtext">{m:vec(OA)=col(1, 5, -2)} and {m:vec(OB)=col(7, -3, 4)}. M is the midpoint of AB. Find |{m:vec(OM)}| to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:vec(OM)} first. The midpoint is the average of A and B.</li><li>Then find its magnitude.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.83">You found the magnitude of half of {m:vec(AB)}. {m:vec(OM)} is a position vector from the origin.</li>
+        <li data-if="sqrt(18);3sqrt(2);&#8730;18;3&#8730;2">That is the exact value. Give it to 3 significant figures.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(OM)=frac(1, 2)col(8, 2, 2)=col(4, 1, 1)}, so {m:sqrt(16+1+1)=sqrt(18)=4.24} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="-2/3,1/3,-2/3;-2/3i+1/3j-2/3k" data-mode="exact">
+      <p class="qtext">Find the unit vector in the direction of {m:col(-2, 1, -2)}. Type it as fractions, like (3/5, 0, 4/5).</p>
+      <ol class="ladder"><li>Find the magnitude first.</li><li>Divide every part by it, and keep the signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3,1/3,2/3">You lost the minus signs. A unit vector keeps the signs of the parts.</li>
+        <li data-if="-2/5,1/5,-2/5">You divided by {m:2+1+2}. Divide by the magnitude, the square root of the sum of the squares.</li>
+      </ul>
+      <div class="solution"><p>The magnitude is {m:sqrt(4+1+4)=3}. The unit vector is {m:col(frac(-2, 3), frac(1, 3), frac(-2, 3))}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The points A {m:(1, 2, 3)}, B {m:(3, 5, 4)} and C {m:(5, k, 5)} are collinear. Find k.</p>
+      <ol class="ladder"><li>Find {m:vec(AB)} and {m:vec(AC)}.</li><li>Find the multiple from a part that has no unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the y part of {m:vec(AC)}, which is {m:k-2}. Add the 2 back to find k.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(2, 3, 1)} and {m:vec(AC)=col(4, k-2, 2)}. The multiple is 2, so {m:k-2=6} and {m:k=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A is the point (1, 2, 3) and B is the point (4, 0, 5). Which is the vector {m:vec(AB)}?</p>
+      <ul class="options">
+        <li data-correct>(3, &minus;2, 2)</li>
+        <li data-why="This is BA, the journey from B to A. AB is B minus A.">(&minus;3, 2, &minus;2)</li>
+        <li data-why="This adds the coordinates of A and B. The vector between two points subtracts them.">(5, 2, 8)</li>
+      </ul>
+      <ol class="ladder"><li>The vector from A to B is the end minus the start.</li></ol>
+      <div class="solution"><p>{m:vec(AB)=col(4-1, 0-2, 5-3)=col(3, -2, 2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or fact.</p>
+    <div class="q" data-answers="sqrt(41);&#8730;41;sqrt41" data-mode="exact" data-marks="3">
+      <p class="qtext">[3 marks] <b>p</b> = 2<b>i</b> &minus; <b>j</b> + 2<b>k</b> and <b>q</b> = <b>i</b> + 3<b>j</b> &minus; <b>k</b>. Find the exact value of |<b>p</b> + 2<b>q</b>|. Type it like sqrt(13).</p>
+      <ol class="ladder"><li>Find 2<b>q</b> first.</li><li>Add it to <b>p</b>, then find the magnitude of the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="sqrt(65);&#8730;65;sqrt65">You found <b>p</b> &minus; 2<b>q</b>. The question adds.</li>
+        <li data-if="9">You added the parts of the sum. Square them, add, then take the square root.</li>
+        <li data-if="6.40;6.4;6.403">That is the decimal value. The question asks for the exact value, so leave it as a square root.</li>
+      </ul>
+      <div class="solution">
+        <p>2<b>q</b> = 2<b>i</b> + 6<b>j</b> &minus; 2<b>k</b>. So <b>p</b> + 2<b>q</b> = 4<b>i</b> + 5<b>j</b> + 0<b>k</b>. Its magnitude is {m:sqrt(16+25+0)=sqrt(41)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for <b>p</b> + 2<b>q</b></li>
+          <li><b>A1</b> for 4<b>i</b> + 5<b>j</b></li>
+          <li><b>A1</b> for {m:sqrt(41)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4 or -2" data-mode="exact" data-marks="4">
+      <p class="qtext">[4 marks] A is the point {m:(1, 2, 3)} and B is the point {m:(t, 4, 9)}. The distance AB is 7. Show that {m:t^2-2t-8=0}, then find the possible values of t. Type them like 3 or -5.</p>
+      <ol class="ladder"><li>Write {m:vec(AB)} using t, then write {m:AB^2=49}.</li><li>Expand the bracket, collect the terms, and factorise the quadratic.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is one of the two values. A quadratic can have two roots, and both give a distance of 7.</li>
+        <li data-if="-4 or 2;2 or -4">The factors of {m:t^2-2t-8} are {m:(t-4)(t+2)}. You changed the sign of both roots. {m:(t-4)(t+2)=0} gives {m:t=4} and {m:t=-2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:vec(AB)=col(t-1, 2, 6)}, so {m:(t-1)^2+4+36=49}. Then {m:t^2-2t+1+40=49}, which gives {m:t^2-2t-8=0}. This factorises as {m:(t-4)(t+2)=0}, so {m:t=4} or {m:t=-2}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:vec(AB)} with t</li>
+          <li><b>M1</b> for setting the sum of squares to 49</li>
+          <li><b>A1</b> for showing {m:t^2-2t-8=0}</li>
+          <li><b>A1</b> for both values of t</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="21.8" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] OABCDEFG is a cuboid with {m:vec(OA)=4i}, {m:vec(OC)=3j} and {m:vec(OD)=2k}. The corner F is opposite O. Find the angle between the diagonal OF and the base OABC, to 1 decimal place.</p>
+      <ol class="ladder"><li>Find the diagonal OB across the base. It is the shadow of OF on the base.</li><li>Use a right-angled triangle with OB along the base and the height of the cuboid.</li></ol>
+      <ul class="wrong">
+        <li data-if="68.2">You used the ratio the wrong way round. The height is the side opposite the angle, and OB is the side next to it.</li>
+        <li data-if="33.7">You used OC, 3, as the side next to the angle. The side next to the angle is the diagonal OB across the base.</li>
+        <li data-if="26.6">You used OA, 4, as the side next to the angle. The side next to the angle is the diagonal OB across the base.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:OB=sqrt(4^2+3^2)=5}. The height of F above the base is 2. The angle {m:theta} has {m:tan theta=frac(2, 5)}, so {m:theta=tan^(-1)(frac(2, 5))=21.8deg} to 1 decimal place.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:OB=5}</li>
+          <li><b>M1</b> for a right-angled triangle with sides 5 and 2</li>
+          <li><b>M1</b> for {m:tan theta=frac(2, 5)}</li>
+          <li><b>A1</b> for {m:21.8deg}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/6a+1/3b;1/6(a+2b);(a+2b)/6;a/6+b/3;1/6a+2/6b;(1/6)a+(1/3)b" data-mode="exact" data-marks="4">
+      <p class="qtext">[4 marks] {m:vec(OA)=a} and {m:vec(OB)=b}. The point P is on AB with AP : PB = 2 : 1. Q is the midpoint of OP. Find {m:vec(OQ)} in terms of a and b. Type it like 1/2a+1/5b.</p>
+      <ol class="ladder"><li>Find {m:vec(AP)} as a fraction of {m:vec(AB)}, then find {m:vec(OP)}.</li><li>Q is halfway along OP.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3a+2/3b;1/3(a+2b);(a+2b)/3;a/3+2b/3;1/3a+2/3b">That is {m:vec(OP)}. Q is the midpoint of OP, so halve it.</li>
+        <li data-if="1/3a+1/6b;1/6(2a+b);(2a+b)/6;a/3+b/6;1/3a+1/6b">You swapped the ratio. AP : PB = 2 : 1 puts P two thirds of the way from A to B.</li>
+      </ul>
+      <div class="solution">
+        <p>P is {m:frac(2, 3)} of the way from A to B: {m:vec(OP)=a+frac(2, 3)(b-a)=frac(1, 3)a+frac(2, 3)b}. Q is the midpoint of OP, so {m:vec(OQ)=frac(1, 2)vec(OP)=frac(1, 6)a+frac(1, 3)b}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:vec(AP)=frac(2, 3)vec(AB)}</li>
+          <li><b>A1</b> for {m:vec(OP)=frac(1, 3)a+frac(2, 3)b}</li>
+          <li><b>M1</b> for halving {m:vec(OP)}</li>
+          <li><b>A1</b> for {m:vec(OQ)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="sqrt(14);&#8730;14;sqrt14;sqrt(14)N;&#8730;14N" data-mode="exact" data-marks="3">
+      <p class="qtext">[3 marks] Three forces act on a particle that is in equilibrium: {m:F_1=2i-j+3k} N, {m:F_2=-i+4j-5k} N and a third force {m:F_3}. Find the exact magnitude of {m:F_3}, in newtons. Type it like sqrt(13).</p>
+      <ol class="ladder"><li>In equilibrium the three forces add to the zero vector.</li><li>Find {m:F_1+F_2} first.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">In equilibrium the resultant of all three forces is zero. That does not make {m:F_3} zero: it cancels the other two.</li>
+        <li data-if="3.74;3.742">That is the decimal value. The question asks for the exact value, so leave it as a square root.</li>
+      </ul>
+      <div class="solution">
+        <p>The forces add to zero, so {m:F_3=-(F_1+F_2)}. {m:F_1+F_2=col(1, 3, -2)}, so {m:F_3=col(-1, -3, 2)}. Its magnitude is {m:sqrt(1+9+4)=sqrt(14)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:F_1+F_2+F_3=0}</li>
+          <li><b>A1</b> for {m:F_3=-i-3j+2k}</li>
+          <li><b>A1</b> for {m:sqrt(14)}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Three numbers locate a point.</b> Space has three independent directions. Along, across and up are enough to reach any point, and no fewer will do.</li>
+      <li><b>Vectors add part by part.</b> Going along the x-axis, the y-axis and up are separate moves that do not interfere. So adding two journeys adds each kind of move separately.</li>
+      <li><b>The magnitude is Pythagoras twice.</b> The floor line is the longest side of a right triangle with sides x and y. The vector is the longest side of a second right triangle, with sides that are the floor line and z. This is why {m:abs(a)^2=x^2+y^2+z^2}.</li>
+      <li><b>End minus start.</b> The journey from A to B can go back to the origin and out again, which is {m:-a+b}. This works in the same way with three parts as with two.</li>
+      <li><b>A ratio is a fraction of a journey.</b> AP : PB = m : n puts P a fraction {m:frac(m, m+n)} of the way along AB, because the line has {m:m+n} equal parts.</li>
+      <li><b>Parallel means a scalar multiple.</b> Sharing a point as well puts both vectors on one line, which is the test for collinear points.</li>
+      <li><b>The angle with an axis is a cosine.</b> In the flat triangle with the vector as its longest side, the part along the axis is the side next to the angle. For a negative part the angle is more than 90 degrees, and the cosine is negative.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Leaving out the middle number when a vector has no j part: {m:3i-2k} is {m:col(3, 0, -2)}, not {m:col(3, -2)}.</li>
+      <li>Writing the parts in the wrong order. The order is x, y, z, whatever the question calls the points.</li>
+      <li>Forgetting to square one of the three parts when finding a magnitude, or subtracting a square because its part is negative.</li>
+      <li>Adding magnitudes: |<b>a</b> + <b>b</b>| is not |<b>a</b>| + |<b>b</b>|, unless the vectors point the same way.</li>
+      <li>Finding {m:vec(AB)} as start minus end. It is end minus start.</li>
+      <li>Forgetting to halve when finding a midpoint, or putting the ratio the wrong way round. In AP : PB = 1 : 2, P is nearer to A.</li>
+      <li>Claiming points are collinear because two vectors are parallel, without saying they share a point.</li>
+      <li>Checking only two of three components when testing for parallel vectors. All three must be in the same ratio.</li>
+      <li>Giving only one value when a missing part is squared. The equation {m:y^2=49} has two solutions.</li>
+      <li>Trusting the drawing. A drawing of space shows the x-axis shorter, and right angles do not look like right angles.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="vectors-3d">
+      <li><label><input type="checkbox"> read and write points and vectors in three dimensions, as coordinates, columns and in i, j, k notation</label></li>
+      <li><label><input type="checkbox"> add and subtract vectors, multiply by a number, and test for parallel vectors</label></li>
+      <li><label><input type="checkbox"> find the magnitude of a vector in three dimensions, and a unit vector</label></li>
+      <li><label><input type="checkbox"> find the vector between two points, the distance between them, and a midpoint</label></li>
+      <li><label><input type="checkbox"> find the point that divides a line in a given ratio, and work backwards from it</label></li>
+      <li><label><input type="checkbox"> show that points are collinear, find a missing coordinate, and find the fourth corner of a parallelogram</label></li>
+      <li><label><input type="checkbox"> use vectors for the lengths in a cuboid, a pyramid and a triangle, and for forces and velocity</label></li>
+      <li><label><input type="checkbox"> find the angle between a vector and an axis (not needed for OCR A)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>In Further Pure, the scalar product of two vectors gives the angle between them and a test for perpendicular lines. The vector product gives a vector at right angles to two others, and the area of a parallelogram. You will write the equation of a line and a plane in space with vectors, and find where they meet and the distance from a point to a plane. At university, linear algebra uses the same rules for adding and scaling with any number of parts, not only three.</p>
+    <p class="practise-it">Practise it with <a href="mixed-vectors-geometry.html">Mixed problems: vectors and geometry</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

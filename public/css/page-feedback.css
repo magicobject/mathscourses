@@ -1,0 +1,125 @@
+/* The "Tell us about this page" form and quick rating (every course page; markup in templates/feedback.html).
+   Hand-maintained, like style.css. The section carries its own surface and its own colours, so it reads the same
+   whatever the page around it is doing (KS2 pages flip their own tokens in dark mode; the others have no dark mode).
+
+   COLOUR TOKENS: every pairing was computed (WCAG relative luminance), not eyeballed. test-unit/page-feedback.test.mjs
+   reads the tokens below and checks every pairing again, so a change here that breaks AA fails the build.
+   Light:   ink on band 13.62, ink on card 15.65, soft on band 8.16, soft on card 9.39,
+            line (borders, UI) on band 4.97, on card 5.71, accent on band 13.56, on card 15.59,
+            white on accent 15.59, error on card 6.69, error on band 5.82, ok on card 6.19, ok on band 5.39
+   Dark:    ink on band 15.69, ink on card 13.99, soft on band 10.57, soft on card 9.42,
+            line on band 6.21, on card 5.54, accent on band 14.49, on card 12.91,
+            on-accent on accent 12.97, error on card 8.85, error on band 9.93, ok on card 9.62, ok on band 10.79
+   Text needs 4.5, borders and icons need 3. Colour is never the only signal: the pressed face also gets a thicker
+   border, a tick and aria-pressed; a chosen choice is always written in words. */
+
+.page-feedback {
+  --pf-band: #f3efe3;
+  --pf-card: #ffffff;
+  --pf-ink: #1b2430;
+  --pf-soft: #3d4757;
+  --pf-line: #5d6778;
+  --pf-accent: #0f2440;
+  --pf-on-accent: #ffffff;
+  --pf-error: #a8321f;
+  --pf-ok: #15702f;
+  background: var(--pf-band);
+  color: var(--pf-ink);
+  border-top: 1px solid var(--pf-line);
+  padding: 28px 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page-feedback {
+    --pf-band: #141a26;
+    --pf-card: #1d2433;
+    --pf-ink: #f1f3f8;
+    --pf-soft: #c3cad6;
+    --pf-line: #8e9bb3;
+    --pf-accent: #e6e9ff;
+    --pf-on-accent: #0f2440;
+    --pf-error: #ffb0a0;
+    --pf-ok: #7be0a0;
+  }
+}
+:root[data-theme="dark"] .page-feedback {
+  --pf-band: #141a26;
+  --pf-card: #1d2433;
+  --pf-ink: #f1f3f8;
+  --pf-soft: #c3cad6;
+  --pf-line: #8e9bb3;
+  --pf-accent: #e6e9ff;
+  --pf-on-accent: #0f2440;
+  --pf-error: #ffb0a0;
+  --pf-ok: #7be0a0;
+}
+
+.page-feedback[hidden] { display: none; }
+.page-feedback p { color: inherit; margin: 0 0 .6em; }
+.pf-wrap { max-width: 800px; margin: 0 auto; }
+
+.pf-question { font-weight: 700; font-size: 1.1rem; }
+.pf-faces { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.pf-face {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; min-width: 48px; padding: 8px 16px;
+  font: inherit; font-weight: 600; color: var(--pf-ink);
+  background: var(--pf-card); border: 2px solid var(--pf-line); border-radius: 999px;
+  cursor: pointer;
+}
+.pf-icon { width: 28px; height: 28px; flex: none; }
+.pf-face:hover { border-color: var(--pf-accent); }
+.pf-face[aria-pressed="true"] {
+  background: var(--pf-accent); color: var(--pf-on-accent);
+  border: 4px solid var(--pf-accent); padding: 6px 14px; /* a thicker border: the state is not colour alone */
+}
+.pf-face[aria-pressed="true"]::after { content: "\2713"; font-weight: 700; }
+
+.pf-message { min-height: 1.5em; color: var(--pf-ink); font-weight: 600; }
+.pf-more, .pf-send {
+  min-height: 44px; padding: 8px 20px; font: inherit; font-weight: 700; cursor: pointer;
+  color: var(--pf-on-accent); background: var(--pf-accent); border: 2px solid var(--pf-accent); border-radius: 8px;
+}
+.pf-more[hidden] { display: none; }
+.pf-send[disabled] { cursor: progress; opacity: 1; background: var(--pf-soft); border-color: var(--pf-soft); color: var(--pf-card); }
+.pf-link {
+  font: inherit; color: var(--pf-ink); background: none; border: 0; padding: 4px 2px; text-decoration: underline; cursor: pointer;
+  min-height: 24px;
+}
+
+.pf-details { margin-top: 18px; background: var(--pf-card); border: 1px solid var(--pf-line); border-radius: 10px; }
+.pf-details > summary {
+  cursor: pointer; padding: 12px 16px; font-weight: 700; font-size: 1.05rem; min-height: 44px; color: var(--pf-ink);
+}
+.pf-body { padding: 4px 16px 18px; }
+.pf-about-label { font-weight: 700; }
+.pf-chosen { font-weight: 600; }
+.pf-field { margin-bottom: 14px; }
+.pf-field label { display: block; font-weight: 700; margin-bottom: 4px; }
+.pf-field textarea, .pf-field select {
+  display: block; width: 100%; font: inherit; color: var(--pf-ink); background: var(--pf-card);
+  border: 2px solid var(--pf-line); border-radius: 8px; padding: 8px 10px;
+}
+.pf-field textarea { resize: vertical; min-height: 5.5em; }
+.pf-count { display: block; font-size: .9rem; color: var(--pf-soft); }
+.pf-count.pf-over { color: var(--pf-error); font-weight: 700; }
+.pf-error { min-height: 1.5em; color: var(--pf-error); font-weight: 700; }
+.pf-status { min-height: 1.5em; color: var(--pf-ink); font-weight: 600; }
+.pf-thanks { font-weight: 700; color: var(--pf-ok); padding: 8px 0; }
+.pf-thanks:focus { outline: 3px solid var(--pf-accent); outline-offset: 3px; }
+/* The spam trap is hidden with CSS (not type="hidden"); a person never sees it, and it is not announced. */
+.pf-trap { display: none !important; }
+
+.page-feedback button:focus-visible,
+.page-feedback summary:focus-visible,
+.page-feedback textarea:focus-visible,
+.page-feedback select:focus-visible { outline: 3px solid var(--pf-accent); outline-offset: 2px; }
+
+@media (max-width: 380px) {
+  .pf-face { padding-left: 12px; padding-right: 12px; }
+  .pf-face[aria-pressed="true"] { padding-left: 10px; padding-right: 10px; }
+}
+
+/* A feedback box means nothing on paper (and pushed lesson plans onto a third side). */
+@media print{.page-feedback{display:none !important;}}

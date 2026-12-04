@@ -1,0 +1,44 @@
+# Cloudflare headers config — applies automatically on deploy.
+# https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  {{ROBOTS_HEADER}}
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/main.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/book.mjs
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/book-boot.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# The helper modules (book-answer.mjs, book-queue.mjs, ...) are imported by book.mjs with a small ?m= tag,
+# not the build number, so they must never be cached for a year: the browser checks for a newer copy every time.
+# (A browser that kept an old copy once broke the page: 'does not provide an export named feedbackFor'.)
+/js/book-*.mjs
+  Cache-Control: no-cache
+
+# Recorded Listen audio. A clip's file name is a hash of the SENTENCE it says, not of the sound itself, so a
+# re-recording of the same sentence keeps its name and a clip cannot be marked "immutable".
+# The list of recordings (manifest.json) must never be stale: a browser holding an old copy does not know about
+# sentences recorded since, so Listen would fall back to the device voice for them. "no-cache" means the browser
+# checks with the server every time (a tiny "not modified" reply when nothing changed).
+/audio/book/manifest.json
+  Cache-Control: no-cache
+
+# Clips are cached for an hour, so a re-recorded sentence is heard within the hour.
+/audio/book/*.ogg
+  Cache-Control: public, max-age=3600

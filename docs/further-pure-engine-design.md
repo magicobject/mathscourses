@@ -1,0 +1,62 @@
+# Further Pure: engine design (architect review, 3 Dec 2026)
+
+Read-only review of `docs/further-pure-plan.md` (backlog section 4, "Engine first") before any code. The outline is sound; five parts change, listed below. Open questions are at the end.
+
+## Risks found
+1. **Silent mode fallback.** Every reader does `dataset.mode === 'exact' ? 'exact' : 'value'` (`book.mjs`, `book-blanks.mjs`, `book-review.mjs`), so `data-mode="complex"` would mark as `value` with no error. Same for question types (`keyAnswer()` in `scripts/book-lib.mjs`).
+2. **`book-answer.mjs` is shared and heuristic.** Complex parsing must not go into the main `matches()` path, and must never switch on because an answer contains `i` (A-level vector answers use it).
+3. **`plane()` scales x and y separately**, so Argand, polar and transformation figures would distort circles and angles.
+4. **3D: reuse the A-level oblique projection** (`src/book/alevel/figures/vectors-3d.mjs`), not a new isometric one.
+5. **A-level-only prerequisites** would make `renderPrereqs` say "base of the pyramid".
+6. **A fixed-size matrix grid gives away the order** of the result: "is AB defined / what order" questions stay typed or multiple choice.
+7. **Do not copy the A-level `status: 'live'` and hand-kept test lists** (backlog 5.1 conflicts).
+8. **Induction** needs `sums-of-series` first.
+
+## Design
+- **Identity (fixed once released):** book id `further`, progress key `wm-further-v1`, sources `src/pages/courses/further-pure/<id>.html` (URL `/courses/further-pure/`, the owner 4 Dec 2026), built by `scripts/build-further.mjs`, `data-audio="off"`.
+- **`src/book/further/topics.mjs`** is the single graph source: `{ id, title, strand, part, needs, flip, boards? }`. No `status`: a topic is live when its page exists. Per-topic `words`/`aka` live in `src/book/further/topics/<id>.mjs` so topic PRs never touch the same lines. Test page lists are derived.
+- **Cross-book prerequisites:** `buildGraph(topics, { hasPage, resolveExternal })`. `al:<id>` needs go to `externalNeeds`, are validated by the resolver (unknown id throws), and are left out of layers, unlocks and cycle checks. Without a resolver a prefixed need throws, so other books are unchanged. `renderPrereqs` shows them with an "A-level" chip.
+- **Build checks:** unknown local or `al:` id, cycle, page with no topic, part outside 1 to 3, Part 3 topic without `boards`, unknown `{term:}`/`{fig:}`/`{m:}`, and (in every book) any `data-mode` or `data-type` outside a closed set. Complex and matrix keys are parsed at build time with the runtime module.
+- **Glossary:** Further's own terms; `{term:al:<id>}` links to the A-level glossary.
+- **Answer modes:** `ANSWER_MODES = ['value','exact','complex','matrix']` and `parseAnswerMode()` (throws on unknown) used everywhere. `matches()` gains one dispatch line; logic lives in new `book-answer-complex.mjs` and `book-answer-matrix.mjs`, reusing the exported `close()` and normalisation. No `eval`; 200-character cap kept.
+- **Matrix grid:** port the KS2 order pattern (`ks2-order.mjs`) so hints, messages, progress and solutions work unchanged. Markup `data-mode="matrix" data-rows data-cols data-answers="3, -1 | 0, 2"`. A `<table>` of labelled inputs writes canonical text into the answer box; per-cell marking after a check; typed fallback without JavaScript.
+- **Markup:** `mat(1, 2; 3, 4)` (rectangular, 1 to 4 by 1 to 4, else the build fails). The determinant form is `dmat(...)`, because `det` is already a word in `book-math.mjs`.
+- **Figures:** `src/book/further/figure-lib.mjs` on `plane()`; `argand()` with equal scale enforced, deterministic clip ids, and `data-z`/`data-centre`/`data-r` for tests. `transform(M)` draws from M. Additions to `plane()` must leave existing output byte-identical. `polar()` in batch 9; 3D in batch 6 by moving the A-level projection into a shared module.
+- **Calculator:** unchanged.
+- **`scripts/test-scope.mjs`:** add a Further course; shared engine files still run everything; add a unit test for the file.
+
+## Answer equivalence
+- **Cartesian complex:** at most one real and one imaginary term in any order (`3-2i`, `-2i+3`, `z = 3 - 2i`, `5`, `-3i`); integer, decimal, fraction or surd coefficients; `2i/3` and `2/3 i` accepted. `2/3i` and `i2` are rejected as ambiguous with a specific message; unsimplified forms get "nearly". Parts compared with the existing `close()`. Root lists in any order.
+- **Mod-arg (batch 5):** `(r, theta)`, `r(cos + i sin)`, later `re^(i theta)`; r > 0; radians by default. Angle range (the owner's rule, below): default -pi < theta <= pi; a question may state another range in its text; an equivalent angle outside the range in force gets "nearly: right angle, wrong range".
+- **Angle range (a decision):**
+  - (a) By default the principal argument is -pi < theta <= pi. All four boards (AQA, Edexcel, OCR A, OCR B MEI) define it this way; OCR A also allows 0 <= theta < 2pi.
+  - (b) A question may state a different range in its own text (for example 0 <= theta < 2pi, or degrees). The stated range replaces the default for that question only. An equivalent angle outside the range in force gets the "nearly: right angle, wrong range" message, not a plain wrong.
+  - (c) General-solution questions accept theta + 2k*pi in any equivalent form (`k` an integer; `2k*pi`, `2*k*pi`, `2pik`, `k*360` in degrees).
+- **Matrices:** each entry checked with the existing `matches()`; no factored scalar in the pilot; never apply the distinct-gaps rule.
+
+## Safety for GCSE and A-level
+- Unit tests first for every case above, for `parseAnswerMode`, for `buildGraph`/`renderPrereqs` with `al:`, for `mat`/`dmat`, for `argand` scale and clip ids, and for `testScopeFor`.
+- Keep `test-unit/book-answer-pages.test.mjs` as the regression guard and extend it to Further pages.
+- Every engine PR: build `main` and the branch with `WM_BUILD_ID` pinned and require `public/courses/{gcse,a-level,ks2,ks3}` to be byte-identical.
+- Browser: no third-party requests, axe light/dark/open/320px, keyboard pass of the grid, no-JavaScript fallback, 3x3 grid at 320px.
+
+## Hard to change later
+Book id, URL, progress key and position-based question ids; the answer-key text formats and `mat`/`dmat` syntax; the argument range and polar conventions; the 3D convention; coupling to A-level ids.
+
+## Build order (one PR each)
+1. **E1:** topics, build script, hub, `al:` prerequisites, test-scope course, derived lists, closed mode/type checks.
+2. **E2:** `parseAnswerMode`, complex Cartesian mode, `argand()` (points and vectors).
+3. **T1:** `complex-arithmetic` (`ux-designer`).
+4. **E3:** `mat`/`dmat`, matrix grid, `transform()` (screen-reader check).
+5. **T2:** `matrices-arithmetic` (`ux-designer`, `tester`).
+6. **T3:** `sums-of-series`, then `induction` (proofs use `data-type="show"`).
+7. Later: mod-arg mode (batch 5), 3D (batch 6), `polar()` (batch 9).
+
+## Topic authoring notes
+- **Mod-arg topics must include questions over a non-default range** (a decision): at least a few whose text states 0 <= theta < 2pi, or degrees, and at least one general-solution question (answer theta + 2k*pi). Each needs a "right angle, wrong range" wrong-answer message, and the range stated in the question text itself, never only in a heading.
+
+## Open questions
+1. **Indexing:** indexed like GCSE, or `noindex` like the A-level preview? Recommended: match A-level until decided.
+2. **URL:** settled by the owner (4 Dec 2026): `/courses/further-pure/`. Fixed once released.
+3. **Principal argument:** settled by the owner; see "Angle range" under Answer equivalence.
+4. **Inverse matrices:** settled by the owner (4 Dec 2026): the answer is typed into a grid of small inputs laid out as the matrix, one box per entry (fractions allowed in each box).

@@ -1,0 +1,389 @@
+/* KS3 maths book (Years 7 to 9). Loaded after book.css. Older and calmer than KS2: a plain system font, more white space,
+   one quiet accent per year, no mascots. Every colour pairing below is computed against WCAG AA in docs/ks3-design.md:
+   add a pairing there before using it here. */
+.ks3 {
+  --ks3-ink: #1b2330;
+  --ks3-paper: #ffffff;
+  --ks3-grid: #c9d1de;
+  --y7: #0b6770; --y7-tint: #e4f2f3;
+  --y8: #2f4fa2; --y8-tint: #e8edf9;
+  --y9: #8a3a7a; --y9-tint: #f5e8f2;
+  color: var(--ks3-ink);
+  background: var(--ks3-paper);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+/* The plain system font, for text and headings alike (book pages load no web fonts). */
+.ks3, .ks3 :is(h1, h2, h3, h4) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+/* Tinted page (reading options): the same cream as book.css. Light mode only: the dark rules below are more specific.
+   Ink on #fdf1d6 is 14.09:1; every year accent clears 4.5:1 on it (lowest: Y7, 5.87:1). */
+html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks3 {
+    /* book.css has no dark mode; on KS3 pages its own tokens flip too, so shared parts (question cards, hero, clues) follow. */
+    --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1a1f2b; --paper: #12151c; --paper-dim: #1f2531;
+    --ink: #eef1f6; --ink-soft: #c3cad8; --line: #3d4658;
+    --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
+    --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+    --ks3-ink: #eef1f6; --ks3-paper: #12151c; --ks3-grid: #3d4658;
+    --y7: #6cd0d6; --y7-tint: #10282b;
+    --y8: #9fb6ff; --y8-tint: #151d38;
+    --y9: #e8a5da; --y9-tint: #2b1727;
+  }
+}
+:root[data-theme="dark"] .ks3 {
+  --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1a1f2b; --paper: #12151c; --paper-dim: #1f2531;
+  --ink: #eef1f6; --ink-soft: #c3cad8; --line: #3d4658;
+  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
+  --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+  --ks3-ink: #eef1f6; --ks3-paper: #12151c; --ks3-grid: #3d4658;
+  --y7: #6cd0d6; --y7-tint: #10282b;
+  --y8: #9fb6ff; --y8-tint: #151d38;
+  --y9: #e8a5da; --y9-tint: #2b1727;
+}
+.ks3 .ks3-y7 { --acc: var(--y7); --tint: var(--y7-tint); }
+.ks3 .ks3-y8 { --acc: var(--y8); --tint: var(--y8-tint); }
+.ks3 .ks3-y9 { --acc: var(--y9); --tint: var(--y9-tint); }
+/* A unit page carries its year on <main>: <main class="book ks3 ks3-y7">. */
+.ks3.ks3-y7 { --acc: var(--y7); --tint: var(--y7-tint); --strand: var(--y7); }
+.ks3.ks3-y8 { --acc: var(--y8); --tint: var(--y8-tint); --strand: var(--y8); }
+.ks3.ks3-y9 { --acc: var(--y9); --tint: var(--y9-tint); --strand: var(--y9); }
+.ks3.ks3-adult-page, .ks3[data-book-page="hub"] { --acc: var(--y8); --tint: var(--y8-tint); --strand: var(--y8); }
+
+.ks3 > section, .ks3 > nav { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; }
+.ks3 a:not(.btn):not(.term) { color: var(--acc); }
+.ks3 :focus-visible { outline: 3px solid var(--ks3-ink); outline-offset: 2px; }
+
+/* ---- Hub ---- */
+.ks3-hero h1 { color: var(--ks3-ink); font-size: clamp(1.9rem, 5.5vw, 2.75rem); margin: 0 0 .5rem; }
+.ks3-lead { font-size: 1.2rem; max-width: 62ch; }
+.ks3-note { max-width: 62ch; }
+.ks3-years ul { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin: 0; }
+.ks3-years a { display: inline-block; min-height: 44px; padding: .55rem 1.2rem; border-radius: 999px; border: 2px solid currentColor; font-weight: 700; }
+.ks3-year { padding-top: 2rem; }
+.ks3-year h2 { color: var(--acc); font-size: 1.75rem; margin: 0; }
+.ks3-count { margin: .25rem 0 1rem; color: var(--ks3-ink); }
+.ks3-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.ks3-card { position: relative; background: var(--ks3-paper); color: var(--ks3-ink); border: 1px solid var(--line); border-left: 6px solid var(--acc); border-radius: .6rem; padding: .9rem 1.1rem; }
+.ks3-card.planned { border-style: dashed; border-left-style: solid; background: var(--tint); }
+.ks3-card[hidden] { display: none; }
+.ks3-card h3 { font-size: 1.1rem; margin: 0 0 .35rem; line-height: 1.3; }
+.ks3 .ks3-card h3 a { color: var(--ks3-ink); }
+.ks3-card p { margin: .3rem 0; }
+.ks3-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .9rem; }
+.ks3-strand { font-weight: 700; }
+.ks3-soon, .ks3-tag { display: inline-block; padding: 0 .55rem; border-radius: 999px; border: 1px solid var(--ks3-ink); font-size: .85rem; line-height: 1.6; }
+.ks3-tag { border-style: dashed; font-weight: 700; }
+.ks3-blurb { font-weight: 600; }
+.ks3-covers { font-size: .95rem; }
+.ks3-covers-label { font-weight: 700; }
+.ks3-hub-js:not(.show-covers) .ks3-covers { display: none; }
+.ks3-card h3 a { display: inline-block; padding: .25rem 0; }
+.ks3-card.live h3 a::after { content: ""; position: absolute; inset: 0; border-radius: .6rem; }
+.ks3-card.live:hover { box-shadow: 0 0 0 3px var(--acc); }
+.ks3-card h3 a:focus-visible { outline: none; }
+.ks3-card h3 a:focus-visible::after { outline: 3px solid var(--ks3-ink); outline-offset: 3px; }
+.ks3-tools-bar { padding-top: 0; padding-bottom: 0; display: grid; gap: .75rem; }
+.ks3-filter-label { margin: 0 0 .35rem; font-weight: 700; }
+.ks3-filter-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ks3-filter, .ks3-covers-toggle {
+  min-height: 44px; padding: .35rem 1rem; font: inherit; font-size: .95rem; font-weight: 700; color: var(--ks3-ink); background: var(--ks3-paper);
+  border: 2px solid var(--ks3-ink); border-radius: 999px; cursor: pointer;
+}
+.ks3-covers-toggle { justify-self: start; }
+.ks3 .ks3-filter[aria-pressed="true"], .ks3 .ks3-covers-toggle[aria-pressed="true"] { background: var(--ks3-ink); color: var(--ks3-paper); }
+.ks3 .ks3-filter[aria-pressed="true"]::before, .ks3 .ks3-covers-toggle[aria-pressed="true"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+.ks3-filter-status { margin: .5rem 0 0; font-size: .95rem; }
+.ks3 > .ks3-adults { max-width: 72rem; margin: .75rem auto 0; padding: 0 1rem; }
+
+/* ---- Tools (public/js/ks3.mjs). Buttons: ink text on paper with an accent border (both >= 4.5:1, docs/ks3-design.md). ---- */
+.ks3 .manip { margin: 1.25rem 0; padding: 1rem; border: 2px solid var(--acc); border-radius: .75rem; background: var(--tint); color: var(--ks3-ink); }
+.ks3 .manip-help { margin: 0 0 .75rem; font-size: 1rem; font-weight: 600; color: var(--ks3-ink); }
+.ks3 .manip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.ks3 .manip-btn {
+  min-width: 44px; min-height: 44px; padding: .25rem .9rem; font: inherit; font-weight: 700;
+  color: var(--ks3-ink); background: var(--ks3-paper); border: 2px solid var(--acc); border-radius: .6rem; cursor: pointer;
+}
+.ks3 .manip-btn:focus-visible, .ks3 .nl-slider:focus-visible, .ks3 .gp-input:focus-visible, .ks3 .gp-trace:focus-visible { outline: 3px solid var(--ks3-ink); outline-offset: 2px; }
+.ks3 .manip-total { font-weight: 600; margin: .5rem 0; }
+.ks3 .manip-say { min-height: 1.5em; font-size: .95rem; margin: .25rem 0 0; }
+.ks3 .manip-points { font-size: .95rem; margin: .25rem 0; }
+@media (prefers-reduced-motion: no-preference) { .ks3 .manip-btn:active { transform: scale(.97); } }
+
+/* Number line: ticks and the zero mark in ink, the marker in the accent with an ink ring. */
+.ks3 .nl-slider { border-radius: .5rem; touch-action: pan-y; }
+.ks3 .nl-svg { width: 100%; height: auto; display: block; }
+.ks3 .nl-axis, .ks3 .nl-tick { stroke: var(--ks3-ink); stroke-width: 3; }
+.ks3 .nl-zero { stroke-width: 5; }
+.ks3 .nl-label { fill: var(--ks3-ink); font-size: 22px; font-weight: 600; }
+.ks3 .nl-marker { fill: var(--acc); stroke: var(--ks3-ink); stroke-width: 4; }
+
+/* Algebra tiles: an x tile is a long rectangle, a one tile a small square; a negative tile is dashed and carries a minus sign. */
+.ks3 .at-board { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
+.ks3 .at-side { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; flex: 1 1 9rem; min-height: 4.5rem; padding: .5rem; background: var(--ks3-paper); border: 2px solid var(--ks3-ink); border-radius: .6rem; }
+.ks3 .at-equals { align-self: center; font-size: 1.75rem; font-weight: 800; }
+.ks3 .at-tile { display: inline-flex; align-items: center; justify-content: center; height: 38px; font-weight: 800; border: 2px solid var(--ks3-ink); border-radius: 4px; box-sizing: border-box; }
+.ks3 .at-x { width: 58px; background: var(--acc); color: var(--ks3-paper); }
+.ks3 .at-one { width: 38px; background: var(--ks3-paper); color: var(--ks3-ink); }
+.ks3 .at-neg { border-style: dashed; background: repeating-linear-gradient(135deg, var(--ks3-paper) 0 6px, var(--tint) 6px 12px); color: var(--ks3-ink); }
+@media (max-width: 400px) { .ks3 .at-x { width: 48px; } .ks3 .at-one { width: 34px; } .ks3 .at-tile { height: 34px; } }
+
+/* Graph plotter: grid in a quiet tone (decorative; the axes and labels carry the information), the line in the accent. */
+.ks3 .gp-wrap { max-width: 28rem; margin: 0 auto; }
+.ks3 .gp-svg { width: 100%; height: auto; display: block; background: var(--ks3-paper); border: 2px solid var(--ks3-ink); border-radius: .5rem; }
+.ks3 .gp-grid { stroke: var(--ks3-grid); stroke-width: 1; }
+.ks3 .gp-axis { stroke: var(--ks3-ink); stroke-width: 2.5; }
+.ks3 .gp-label { fill: var(--ks3-ink); font-size: 16px; }
+.ks3 .gp-line { stroke: var(--acc); stroke-width: 4; stroke-linecap: round; }
+.ks3 .gp-dot { fill: var(--ks3-paper); stroke: var(--ks3-ink); stroke-width: 3; }
+.ks3 .gp-equation { font-size: 1.4rem; font-weight: 800; margin: .75rem 0 .25rem; text-align: center; }
+.ks3 .gp-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin: .5rem 0; }
+.ks3 .gp-field { display: grid; gap: .25rem; }
+.ks3 .gp-field-wide { margin: .5rem 0; }
+.ks3 .gp-field label { font-weight: 700; }
+.ks3 .gp-input { min-height: 44px; width: 8rem; padding: .25rem .6rem; font: inherit; color: var(--ks3-ink); background: var(--ks3-paper); border: 2px solid var(--ks3-ink); border-radius: .5rem; }
+.ks3 .gp-trace { width: 100%; max-width: 28rem; min-height: 44px; accent-color: var(--acc); }
+
+/* ---- Unit page parts shared with KS2 ---- */
+.ks3 .qnum { background: var(--acc); color: var(--ks3-paper); }
+.ks3 .fast-label { color: var(--ks3-ink); }
+.ks3 .hero .progress-line { color: var(--white); }
+.ks3 .ks3-unit-hero :focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.ks3 .ks3-unit-hero .progress-line { margin-top: 12px; }
+.ks3 .hero .bar { box-sizing: border-box; height: 14px; background: transparent; border: 2px solid var(--white); }
+.ks3 .hero .bar-fill { background: var(--white); }
+body:has(main.ks3) .to-top { bottom: 14px; }
+/* The Voice on/off switch in a unit's hero (book.mjs adds it). Ink on paper, accent border: 3:1+ as a UI component. */
+.ks3 .voice-switch { display: inline-block; margin-top: .75rem; min-height: 44px; padding: .35rem 1.1rem; font: inherit; font-weight: 700;
+  color: var(--ks3-ink); background: var(--ks3-paper); border: 2px solid var(--acc); border-radius: 999px; cursor: pointer; }
+.ks3 .voice-switch[aria-pressed="true"] { background: var(--acc); color: var(--ks3-paper); }
+.ks3 .voice-switch:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* The Start button in a unit's hero. The fill is paper, so it stands out from the hero in both modes. */
+.ks3 .ks3-start-wrap { margin: 1.25rem 0 0; }
+.ks3 .ks3-start-wrap a.ks3-start:not(.btn):not(.term) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .5rem 1.75rem;
+  font-size: 1.2rem; font-weight: 800; text-decoration: none; color: var(--ks3-ink); background: var(--ks3-paper);
+  border: 3px solid var(--acc); border-radius: 999px;
+}
+.ks3 .ks3-start-wrap a.ks3-start::after { content: "\2192"; content: "\2192" / ""; margin-left: .6rem; }
+.ks3 .ks3-start-wrap a.ks3-start:not(.btn):not(.term):hover { background: var(--acc); color: var(--ks3-paper); }
+.ks3 h2:target, .ks3 h2:focus { scroll-margin-top: 4.5rem; }
+.ks3 h2:focus { outline: none; }
+
+/* Phones: parts for grown-ups fold into <details> (ks3.mjs). The real h2 stays in the page (visually hidden on phones) so
+   the outline is unchanged. On a bigger screen the part stays open and the summary is hidden. */
+.ks3 .ks3-fold > summary { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .4rem .9rem; font-weight: 700; color: var(--ks3-ink);
+  background: var(--ks3-paper); border: 2px solid var(--ks3-ink); border-radius: .6rem; cursor: pointer; list-style: none; }
+.ks3 .ks3-fold > summary::-webkit-details-marker { display: none; }
+.ks3 .ks3-fold > summary::before { content: "\25B8"; content: "\25B8" / ""; }
+.ks3 .ks3-fold[open] > summary::before { content: "\25BE"; content: "\25BE" / ""; }
+.ks3 .ks3-fold-body { margin-top: .75rem; }
+@media (min-width: 601px) { .ks3 .ks3-fold > summary { display: none; } .ks3 .ks3-fold-body { margin-top: 0; } }
+@media (max-width: 600px) {
+  .ks3 .bys:not(.unlocks) > h2, .ks3 .words-strip > h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .ks3 .bys:not(.unlocks), .ks3 .words-strip { padding-top: 14px; position: relative; }
+  .ks3 .book-hero { padding: 24px 0 28px; }
+  .ks3 .ks3-start-wrap { margin-top: .75rem; }
+}
+.ks3 .fast-route > .ks3-fold { flex: 1 1 100%; }
+.ks3 .fast-route .ks3-fold-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Check sits beside the answer box when it fits; on a phone the symbol keys take their own row underneath. KS3 keeps the
+   symbol keys (minus, divide, point, percent): students type negatives and fractions. */
+.ks3 .q-form { flex-wrap: wrap; align-items: stretch; background: var(--white); }
+.ks3 .q-form .q-input { flex: 1 1 9rem; min-width: 9rem; min-height: 48px; }
+.ks3 .q-form .btn-check { flex: 0 0 auto; min-height: 48px; padding: 9px 1.25rem; }
+.ks3 .q-form .sym-row { flex: 1 1 100%; order: 3; }
+@media (min-width: 641px) { .ks3 .q-form { flex-wrap: nowrap; } .ks3 .q-form .sym-row { flex: 0 1 auto; order: 0; width: auto; } }
+.ks3 .btn-stuck { min-height: 44px; padding: .45rem 1.3rem; }
+.ks3 .q-feedback:empty { min-height: 0; margin: 0; }
+.ks3 .btn-check:disabled { background: var(--paper-dim); color: var(--ink-soft); border-color: var(--line); cursor: default; }
+
+/* Links and summaries are easy to hit. */
+.ks3 .crumbs a, .ks3 .needs a { display: inline-block; min-height: 44px; padding: .5rem .35rem; }
+.ks3 .wrap p a, .ks3 .wrap li a { padding: .5rem .15rem; }
+.ks3 :is(.know-more, .know-more-answer, .know-more-hint, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
+.ks3 .blank-input { min-width: 3rem; }
+.ks3 .term { padding: .5rem .15rem; }
+
+/* A right answer: a green border and a tick badge on the question (words and a tick, never colour alone). The text is also
+   spoken by the question's own live region (book.mjs), so the badge's text is hidden from screen readers. */
+.ks3 .q { position: relative; }
+.ks3 .q.q-correct { border-width: 3px; border-left-width: 8px; padding-top: 2rem; }
+.ks3 .q.q-correct::after {
+  content: "\2713  Right"; content: "\2713  Right" / ""; position: absolute; top: -14px; right: 14px; padding: .15rem .8rem;
+  border-radius: 999px; background: var(--c-right); color: var(--white); font-weight: 800; font-size: 1rem; line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ks3 .q.q-correct::after { animation: ks3-pop .35s ease-out; }
+}
+@keyframes ks3-pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Big screens (classroom boards): bigger text, bigger tools. */
+@media (min-width: 1200px) {
+  .ks3 { font-size: 1.25rem; }
+  .ks3 .wrap.narrow { max-width: 62rem; }
+  .ks3 .manip-btn { min-height: 52px; font-size: 1.15rem; }
+  .ks3 .manip-help { font-size: 1.1rem; }
+  .ks3 .nl-svg { aspect-ratio: 600 / 130; }
+  .ks3 .nl-label { font-size: 28px; }
+  .ks3 .nl-marker { r: 20px; }
+  .ks3 .at-tile { height: 52px; font-size: 1.3rem; }
+  .ks3 .at-x { width: 80px; }
+  .ks3 .at-one { width: 52px; }
+  .ks3 .gp-wrap { max-width: 40rem; }
+  .ks3 .gp-label { font-size: 14px; }
+  .ks3 .gp-input { min-height: 52px; font-size: 1.15rem; }
+  .ks3 .q-input { max-width: 24rem; }
+}
+@media (max-width: 400px) { .ks3 { font-size: 1rem; } }
+
+/* The site hero's decorative gold circle (style.css) is dropped on KS3: it is not needed, and on a phone it sat over the Start button and took its taps. */
+.ks3 .hero::after { display: none; }
+
+/* ---- UX review fixes (30 Nov 2026) ---- */
+
+/* The unit hero keeps its own colours in both modes: dark navy in light mode, a dark panel in dark mode (book.css flips
+   --navy to pale in dark mode, which left the lead and eyebrow unreadable). Pairs are computed in docs/ks3-design.md. */
+.ks3 { --hero-bg: linear-gradient(155deg, #0f2440 0%, #081627 65%); --hero-bg-solid: #0f2440; --hero-fg: #ffffff; --hero-soft: #d9e0ea; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks3 { --hero-bg: #1f2531; --hero-bg-solid: #1f2531; --hero-fg: #eef1f6; --hero-soft: #c3cad8; }
+}
+:root[data-theme="dark"] .ks3 { --hero-bg: #1f2531; --hero-bg-solid: #1f2531; --hero-fg: #eef1f6; --hero-soft: #c3cad8; }
+.ks3 .hero { background: var(--hero-bg); color: var(--hero-fg); }
+.ks3 .hero h1 { color: var(--hero-fg); }
+.ks3 .hero p.lead { color: var(--hero-soft); }
+.ks3 .hero .progress-line { color: var(--hero-fg); }
+.ks3 .ks3-unit-hero :focus-visible, .ks3 .voice-switch:focus-visible { outline-color: var(--hero-fg); }
+.ks3 .hero .bar { border-color: var(--hero-fg); }
+.ks3 .hero .bar-fill { background: var(--hero-fg); }
+
+/* Hub: a calmer top, a legend, tighter gaps, bolder titles and a lighter blurb. */
+.ks3-hero { padding-bottom: .5rem; }
+.ks3-lead { margin-bottom: .5rem; }
+.ks3-years { padding-bottom: .5rem; }
+.ks3-legend { padding-top: 0; padding-bottom: .25rem; }
+.ks3-legend p { margin: 0; font-size: .95rem; max-width: 70ch; }
+.ks3-key { display: inline-block; padding: 0 .55rem; border-radius: 999px; border: 1px solid var(--ks3-ink); font-size: .85rem; line-height: 1.6; }
+.ks3-key-tag { border-style: dashed; font-weight: 700; }
+.ks3-tools-bar { padding-top: 0; }
+.ks3-card h3 { font-size: 1.25rem; font-weight: 700; }
+.ks3-blurb { font-weight: 400; font-size: .95rem; }
+
+/* Number line labels stay readable on a phone (the picture shrinks with the screen, so the labels grow in picture units). */
+@media (max-width: 500px) {
+  .ks3 .nl-label { font-size: 44px; }
+  .ks3 .nl-label-minor { display: none; }
+  .ks3 .gp-label { font-size: 29px; }
+  .ks3 .gp-label-minor { display: none; }
+}
+
+/* Algebra tiles: grouped short buttons; on a phone the two sides stack with the equals sign between them. */
+.ks3 .manip-rows { display: grid; gap: .25rem; }
+.ks3 .manip-group-label { align-self: center; font-weight: 700; font-size: .95rem; margin-right: .25rem; }
+.ks3 .at-tile { flex: none; overflow: hidden; max-width: 100%; }
+.ks3 .at-side { min-width: 0; }
+@media (max-width: 500px) {
+  .ks3 .at-board { flex-direction: column; align-items: stretch; }
+  .ks3 .at-side { flex: none; width: 100%; box-sizing: border-box; }
+  .ks3 .at-equals { align-self: center; }
+}
+
+/* Graph plotter: the "set to" message sits by its field, and the trace readout is a plain line. */
+.ks3 .gp-note { margin: 0; font-size: .9rem; font-weight: 600; max-width: 14rem; }
+.ks3 .gp-note:empty { display: none; }
+.ks3 .gp-field-wide { margin: .5rem 0 0; }
+.ks3 .manip-points { margin: .25rem 0 .5rem; }
+
+/* The question card's buttons, in KS3's own ink and accent (no cream pill, no emoji). */
+.ks3 .btn-check { background: var(--ks3-ink); color: var(--ks3-paper); border: 2px solid var(--ks3-ink); border-radius: .6rem; }
+.ks3 .btn-check:hover:not(:disabled) { background: var(--acc); border-color: var(--acc); color: var(--ks3-paper); }
+.ks3 .btn-check:disabled { background: var(--paper-dim); color: var(--ink-soft); border: 2px solid var(--ink-soft); cursor: default; }
+.ks3 .btn-stuck { background: var(--ks3-paper); color: var(--ks3-ink); border: 2px dashed var(--ks3-ink); border-radius: .6rem; }
+.ks3 .qicon { display: none; }
+
+/* ---- Pilot review fixes (30 Nov 2026). Contrast pairings are recorded in docs/ks3-design.md. ---- */
+/* A wrong multiple-choice option: dark fill in dark mode (ink 12.35:1, label 7.97:1), label on its own line. */
+.ks3 .mc-option.is-wrong::after { display: block; content: "Not this one"; margin-top: .25rem; }
+.ks3 .mc-option.is-right::after { display: block; margin-top: .25rem; }
+/* The floating Top button covered the Check button and the text on a phone. */
+@media (max-width: 600px) { body:has(main.ks3) .to-top { display: none; } }
+/* Short expressions never break across lines: write them with {nb:n + 3} (docs/ks3-authoring.md). */
+.ks3 .m { white-space: nowrap; }
+/* A long formula may wrap, but only at the plain spaces the build leaves before = + − × ÷ (every other space is non-breaking). */
+.ks3 .m.m-long { white-space: normal; }
+/* Questions read at 1.2rem or more; Listen and clue buttons at 15px or more. */
+.ks3 .qtext { font-size: 1.2rem; }
+.ks3 .listen, .ks3 .btn-stuck, .ks3 .help-btn, .ks3 .q .btn-stuck { font-size: max(15px, .95rem); }
+.ks3 .worked > p, .ks3 .worked.faded > p { color: var(--ks3-ink); }
+/* A key idea reads in short lines. */
+.ks3 .key p, .ks3 .steps li, .ks3 .key li { max-width: 68ch; }
+.ks3 .key ul { margin: .25rem 0 .5rem; padding-left: 1.25rem; }
+.ks3 .key p + p, .ks3 .key p + ul { margin-top: .5rem; }
+/* Less side padding on a small screen. */
+@media (max-width: 400px) {
+  .ks3 .wrap, .ks3 > section, .ks3 > nav { padding-left: .75rem; padding-right: .75rem; }
+}
+/* Phone first screen: the Start button sits straight under the title, before the lead. */
+@media (max-width: 600px) {
+  .ks3 .ks3-unit-hero .wrap > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .ks3 .ks3-unit-hero .eyebrow { order: 0; }
+  .ks3 .ks3-unit-hero h1 { order: 1; }
+  .ks3 .ks3-unit-hero .ks3-start-wrap { order: 2; margin: .5rem 0 .75rem; }
+  .ks3 .ks3-unit-hero .lead { order: 3; }
+  .ks3 .ks3-unit-hero .progress-line { order: 4; }
+  .ks3 .ks3-unit-hero .voice-switch { order: 5; }
+  .ks3 .ks3-unit-hero .hero-actions { order: 6; }
+}
+/* Challenge and Problem badges, and the tickable "I can" and "Did you say" lists. */
+.ks3 .qtag-challenge { background: var(--ks3-ink); color: var(--ks3-paper); border-color: var(--ks3-ink); }
+.ks3 .ican, .ks3 .say-list { list-style: none; padding-left: 0; }
+.ks3 .ican li, .ks3 .say-list li { margin: .35rem 0; }
+.ks3 .ican label, .ks3 .say-list label { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; align-items: center; cursor: pointer; }
+.ks3 .ican input, .ks3 .say-list input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--acc); }
+/* "Your five areas" and "Unit complete". */
+.ks3 .ks3-areas ul { list-style: none; padding: 0; margin: .5rem 0; }
+.ks3 .ks3-areas li { margin: .5rem 0; padding: .6rem .9rem; border: 2px solid var(--line); border-left: 6px solid var(--acc); border-radius: .5rem; background: var(--ks3-paper); }
+.ks3 .ks3-areas li[data-state="low"] { border-left-style: dashed; }
+.ks3 .ks3-finish { margin-top: 1.5rem; padding: 1rem; border: 2px solid var(--acc); border-radius: .75rem; background: var(--tint); }
+.ks3 .ks3-finish h2 { margin-top: 0; }
+.ks3 .ks3-finish .ks3-finish-links { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin: .75rem 0 0; }
+.ks3 .ks3-finish .ks3-finish-links a { display: inline-block; min-height: 44px; padding: .55rem 1.1rem; border: 2px solid var(--ks3-ink); border-radius: 999px; color: var(--ks3-ink); background: var(--ks3-paper); font-weight: 700; text-decoration: none; }
+.ks3 .ks3-finish .ks3-finish-links a:hover { background: var(--acc); border-color: var(--acc); color: var(--ks3-paper); }
+/* Tiles in count mode have no buttons. */
+.ks3 .manip[data-mode="count"] .manip-total { margin-bottom: 0; }
+/* Reading options, "On this page" and the skip bar line up with the content column. */
+/* The content sits in a .ks3 > section (72rem, 1rem sides) and, unless data-content-column is "bare", a .wrap inside it
+   (24px sides; .wrap.narrow is 800px, 62rem on big screens), so these controls take both sets of side padding. */
+.ks3 > :is(.toc, .fast-route, .read-tools) { max-width: calc(800px + 2rem); padding-left: calc(1rem + 24px); padding-right: calc(1rem + 24px); }
+@media (min-width: 1200px) { .ks3 > :is(.toc, .fast-route, .read-tools) { max-width: calc(62rem + 2rem); } }
+.ks3[data-content-column="wide"] > :is(.toc, .fast-route, .read-tools) { max-width: 72rem; }
+.ks3[data-content-column="bare"] > :is(.toc, .fast-route, .read-tools) { max-width: 72rem; padding-left: 1rem; padding-right: 1rem; }
+@media (max-width: 400px) {
+  .ks3 > :is(.toc, .fast-route, .read-tools) { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .ks3[data-content-column="bare"] > :is(.toc, .fast-route, .read-tools) { padding-left: .75rem; padding-right: .75rem; }
+}
+/* The glossary page: entries in KS3's own ink and paper, light and dark. */
+.ks3 .g-entry { background: var(--ks3-paper); color: var(--ks3-ink); border-color: var(--line); }
+.ks3 .g-entry h3, .ks3 .g-letter-h { color: var(--ks3-ink); }
+.ks3 .sym-row { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+/* Buttons inside the KS3 hero (grown-up pages and answer keys): hero text colour on the hero background, outlined.
+   Contrast, computed: #ffffff on #0f2440 is 15.6:1 (light); #eef1f6 on #1f2531 is 13.6:1 (dark). Both clear 4.5:1 for text and 3:1 for the border. */
+.ks3 .hero .btn { background: transparent; color: var(--hero-fg); border: 2px solid var(--hero-fg); }
+.ks3 .hero .btn:hover { background: transparent; color: var(--hero-fg); text-decoration: underline; }
+.ks3 .hero .btn[aria-pressed="true"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+/* Pages for grown-ups (1 Dec 2026): the scheme of work and the answer keys. Tables reuse .key-table from book.css.
+   No new colour pairings: links keep the year accent, borders use currentColor. */
+.ks3 .ks3-key-links, .ks3 .ks3-key-jump { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 1rem 0; }
+.ks3 .ks3-key-links a, .ks3 .ks3-key-jump a { display: inline-block; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 2px solid currentColor; font-weight: 700; }
+.ks3 .key-working { margin-top: .35rem; }
+.ks3 .ks3-key-unit h2 { margin-top: 2rem; }
+.ks3[data-book-page="scheme"] h3 { margin-top: 1.5rem; }
+.ks3 .ks3-onward { padding-top: 1rem; }
+@media print {
+  .ks3 .ks3-key-unit { break-before: page; }
+  .ks3 .ks3-key-unit:first-of-type { break-before: auto; }
+  .ks3 .ks3-key-jump, .ks3 .ks3-key-links { display: none; }
+}

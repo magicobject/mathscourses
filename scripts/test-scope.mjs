@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+// Which browser tests a set of changed files needs. One source for both the Stop hook's quick check
+// (scripts/test-changed.mjs) and the CI gate (.github/workflows/claude-pr-automerge.yml), agreed with the owner on
+// 1 Dec 2026: a PR that only touches one course needs a green build for that course; anything shared runs everything.
+//
+// As a command: `node scripts/test-scope.mjs <file-with-changed-paths>` prints one line, `playwright=<args>`,
+// where <args> is `none`, `all`, or the space-separated filters to pass to `playwright test`.
+import { existsSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
+const isKs2 = (f) => /^(src\/book\/ks2\/|src\/pages\/courses\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2[-.]|test\/ks2-|test-unit\/ks2)/.test(f);
+const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test-unit\/ks3)/.test(f);
+const alevelTopicOf = (f) => f.match(/^(?:src\/pages\/courses\/a-level\/|test\/alevel-)([a-z0-9-]+)\.(?:html|spec\.ts)$/)?.[1];
+const sharedAlevelSpecs = ['alevel-book', 'alevel-structure', 'alevel-layout', 'alevel-language', 'alevel-mc', 'alevel-key', 'alevel-math-fit'];
+const isGcsePage = (f) => /^src\/pages\/courses\/gcse\/[a-z0-9-]+\.html$/.test(f);
+
+/**
+ * @param {string[]} changedFiles paths relative to the repo root
+ * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'gcse' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
+ */
+export function testScopeFor(changedFiles) {
+  const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
+  const code = files.filter((f) => !isDoc(f));
+  if (files.length && code.length === 0) return { course: 'docs', unitTests: '', playwrightFilters: 'none' };
+  if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['ks2'] };
+  if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3.test.mjs', playwrightFilters: ['ks3'] };
+  if (code.length && code.every((f) => alevelTopicOf(f))) {
+    const topicSpecs = [...new Set(code.map(alevelTopicOf))]
+      .map((topic) => `alevel-${topic}`)
+      .filter((spec) => existsSync(`test/${spec}.spec.ts`));
+    const specs = [...new Set([...topicSpecs, ...sharedAlevelSpecs])];
+    return { course: 'alevel', unitTests: 'test-unit/*.test.mjs', playwrightFilters: specs.map((spec) => `test/${spec}.spec.ts`) };
+  }
+  if (code.length && code.every(isGcsePage)) {
+    return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts'] };
+  }
+  return { course: 'all', unitTests: 'test-unit/*.test.mjs', playwrightFilters: 'all' };
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const listPath = process.argv[2];
+  const changed = listPath ? readFileSync(listPath, 'utf8').split('\n') : [];
+  const scope = testScopeFor(changed);
+  const args = Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters.join(' ') : scope.playwrightFilters;
+  console.log(`course=${scope.course}`);
+  console.log(`playwright=${args}`);
+}

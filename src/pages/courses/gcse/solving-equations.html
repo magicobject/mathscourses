@@ -1,0 +1,619 @@
+<main class="book strand-algebra" data-book-page="topic" data-topic="solving-equations">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra &middot; Foundation and Higher</span>
+      <h1>Solving equations</h1>
+      <p class="lead">An equation is a puzzle with a missing number. Learn to undo it step by step, then flip it round and build your own puzzles.</p>
+      <p class="lead"><b>Where you will use this:</b> working backwards from a quote to find the hours or the price per item, comparing two tradespeople to see when one becomes cheaper, and checking a bill.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Solving equations</span></nav>
+    {prereqs}
+    {words}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you already know?</h2>
+    <p class="intro">Have a go before you read anything. Wrong answers are welcome: they show where to look.</p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">I think of a number, double it, then add 3. My answer is 17. What was my number?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="se1-t se1-d" class="geo-svg"><title id="se1-t">Number puzzle flow chart</title><desc id="se1-d">A flow chart. The starting number is unknown. It is doubled, then 3 is added, and the result is 17.</desc><rect x="8" y="26" width="62" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="39" y="52" text-anchor="middle" >?</text><text class="svg-t" style="font-size:12px" x="39" y="18" text-anchor="middle" >input</text><line x1="73" y1="46" x2="79.66666666666667" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="85.66666666666667,46 77.66666666666667,41 77.66666666666667,51" fill="#0f2440"/><rect x="88.66666666666667" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="119.66666666666667" y="52" text-anchor="middle" >&#215; 2</text><line x1="153.66666666666669" y1="46" x2="160.33333333333334" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="166.33333333333334,46 158.33333333333334,41 158.33333333333334,51" fill="#0f2440"/><rect x="169.33333333333334" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="200.33333333333334" y="52" text-anchor="middle" >+ 3</text><line x1="234.33333333333334" y1="46" x2="241" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="247,46 239,41 239,51" fill="#0f2440"/><rect x="250" y="26" width="62" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="281" y="52" text-anchor="middle" >17</text><text class="svg-t" style="font-size:12px" x="281" y="18" text-anchor="middle" >output</text></svg></figure>
+      <ol class="ladder">
+        <li>Work backwards from 17. What was the last thing I did?</li>
+        <li>Undo it: take 3 away. Then undo the doubling.</li>
+      </ol>
+      <ul class="wrong"><li data-if="14">That is 17 &minus; 3. I also doubled my number at the start, so there is one more step to undo.</li><li data-if="10">You added 3 instead of taking it away. Working backwards means doing the opposite.</li></ul>
+      <div class="solution"><p>17 &minus; 3 = 14, then 14 &divide; 2 = 7. You just solved 2x + 3 = 17.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Work out &minus;3 + 5.</p>
+      <ol class="ladder"><li>Start at &minus;3 on a number line and move 5 to the right.</li></ol>
+      <ul class="wrong"><li data-if="-8">That is &minus;3 &minus; 5. Adding 5 moves you up the number line.</li><li data-if="8">That is 3 + 5. The start is &minus;3, not 3.</li></ul>
+      <div class="solution"><p>&minus;3 + 5 = 2.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. An equation is a balance</h2>
+    <p>An {term:equation} says two things are equal, like a set of balanced scales. The {term:unknown} is a letter, usually x, standing for the number you want to find. To {term:solve} the equation is to find the value that keeps it true.</p>
+    <p class="sum-line">x + 7 = 12</p>
+    <p>The best picture is a <b>traditional kitchen scale</b>: a pan on each side that only balances when both hold the same amount. The unknown is the mystery weight. <b>Putting the right value for the unknown in is what makes both sides of the = the same.</b></p>
+    <figure class="figure"><svg viewBox="0 0 400 240" role="img" aria-labelledby="sc-t1 sc-d1" class="scale-svg"><title id="sc-t1">Kitchen scale balance</title><desc id="sc-d1">A traditional kitchen scale with two pans. On the left: x, 7. On the right: 12. The scale is balanced, so both sides are equal.</desc><rect class="base" x="165" y="214" width="70" height="12" rx="4"/><rect class="post" x="195" y="62" width="10" height="154"/><g><line class="beam" x1="70" y1="70" x2="330" y2="70"/><path class="pan" d="M20 172 H120 Q120 200 70 200 Q20 200 20 172 Z"/><line class="cord" x1="70" y1="70" x2="20" y2="172"/><line class="cord" x1="70" y1="70" x2="120" y2="172"/><rect class="wt wt-x" x="38" y="142" width="30" height="30" rx="4"/><text class="wlab" x="54" y="163" text-anchor="middle">x</text><rect class="wt wt-n" x="72" y="142" width="30" height="30" rx="4"/><text class="wlab" x="86" y="163" text-anchor="middle">7</text><path class="pan" d="M280 172 H380 Q380 200 330 200 Q280 200 280 172 Z"/><line class="cord" x1="330" y1="70" x2="280" y2="172"/><line class="cord" x1="330" y1="70" x2="380" y2="172"/><rect class="wt wt-n" x="315" y="142" width="30" height="30" rx="4"/><text class="wlab" x="330" y="163" text-anchor="middle">12</text></g><circle class="pivot" cx="200" cy="70" r="9"/><text class="eq-sign" x="200" y="40" text-anchor="middle">=</text></svg><figcaption>A mystery weight x and a 7 g weight on the left balance a 12 g weight on the right: x + 7 = 12.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> do the same thing to both sides, so the kitchen scale stays balanced. For example, take 7 from both sides, or divide both sides by 2. To find x, use the {term:inverse-operation|inverse operation}: the one that undoes what was done to x.</p>
+    </div>
+    <p><b>Where the scale stops:</b> weights cannot be negative, so the scale cannot show negative answers or minus terms. The rule still works for them: do the same thing to both sides. Both sides must always stay equal.</p>
+    <div class="pairs">
+      <div><b>+</b> undoes <b>&minus;</b></div>
+      <div><b>&minus;</b> undoes <b>+</b></div>
+      <div><b>&times;</b> undoes <b>&divide;</b></div>
+      <div><b>&divide;</b> undoes <b>&times;</b></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve x + 7 = 12.</p>
+      <ol class="steps">
+        <li>7 has been added to x. The inverse is to take away 7.</li>
+        <li>Do it to both sides: x + 7 &minus; 7 = 12 &minus; 7.</li>
+        <li>x = 5.</li>
+        <li>Check: 5 + 7 = 12 &#10003;</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one-step equations</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve x + 8 = 15. Give x.</p>
+      <ol class="ladder"><li>What has been done to x?</li><li>Do the opposite to both sides.</li></ol>
+      <ul class="wrong"><li data-if="23">You added 8. The inverse of "+ 8" is "&minus; 8".</li></ul>
+      <div class="solution"><p>x = 15 &minus; 8 = 7.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Solve x &minus; 4 = 9.</p>
+      <ol class="ladder"><li>The inverse of "&minus; 4" is "+ 4".</li></ol>
+      <ul class="wrong"><li data-if="5">You subtracted 4 again. Undo a subtraction by adding.</li></ul>
+      <div class="solution"><p>x = 9 + 4 = 13.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve 3x = 21.</p>
+      <ol class="ladder"><li>3x means 3 &times; x. What undoes multiplying by 3? Divide both sides by 3.</li></ol>
+      <ul class="wrong"><li data-if="18">You subtracted 3. 3x is multiplication, so divide.</li><li data-if="63">You multiplied. Undo a multiplication by dividing.</li></ul>
+      <div class="solution"><p>x = 21 &divide; 3 = 7.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">Solve 5x = 2. Give x as a decimal.</p>
+      <ol class="ladder"><li>Divide both sides by 5.</li><li>2 &divide; 5 is less than 1. Not every answer is a whole number.</li></ol>
+      <ul class="wrong"><li data-if="10">That is 5 &times; 2. To undo "&times; 5", divide both sides by 5.</li><li data-if="2.5">That is 5 &divide; 2, the wrong way round. Divide the 2 by 5.</li></ul>
+      <div class="solution"><p>Divide both sides by 5: x = 2 &divide; 5 = 0.4. Check: 5 &times; 0.4 = 2 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Solve {frac:x/4} = 5.</p>
+      <ol class="ladder"><li>{frac:x/4} means x &divide; 4. What undoes dividing by 4?</li></ol>
+      <ul class="wrong"><li data-if="1.25">You divided again. Undo a division by multiplying.</li><li data-if="9">That adds 4. Undo a division by multiplying.</li></ul>
+      <div class="solution"><p>x = 5 &times; 4 = 20. Check: 20 &divide; 4 = 5 &#10003;</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Two steps</h2>
+    <p>Many equations have two things done to x. Undo them in the <i>reverse</i> order to the way they were done. Think of getting dressed: socks, then shoes. To undo that, you take off the shoes first.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in 3x + 5 = 20, x was first multiplied by 3, then 5 was added. So undo the "+ 5" first, then the "&times; 3".</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve 3x + 5 = 20.</p>
+      <ol class="steps">
+        <li>Take 5 from both sides: 3x = 15.</li>
+        <li>Divide both sides by 3: x = 5.</li>
+        <li>Check: 3 &times; 5 + 5 = 20 &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {frac:x/2} + 3 = 8.</p>
+      <ol class="steps">
+        <li>Take 3 from both sides: {frac:x/2} = 5.</li>
+        <li>Multiply both sides by 2: x = <span class="blank" data-answers="10">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>x = 10. Check: 10 &divide; 2 + 3 = 8 &#10003;</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two-step equations</h2>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <p class="intro">Some answers below are negative. Two quick reminders first.</p>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">Work out 2 &times; (&minus;4).</p>
+      <ol class="ladder"><li>Positive times negative is negative.</li></ol>
+      <ul class="wrong"><li data-if="8">The sign is wrong: a positive times a negative gives a negative.</li></ul>
+      <div class="solution"><p>2 &times; (&minus;4) = &minus;8.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">Work out 18 &divide; (&minus;3).</p>
+      <ol class="ladder"><li>Positive divided by negative is negative.</li></ol>
+      <ul class="wrong"><li data-if="6">The size is right but not the sign. Positive divided by negative is negative.</li></ul>
+      <div class="solution"><p>18 &divide; 3 = 6, and with one negative the answer is &minus;6.</p></div>
+    </div>
+    </details>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve 4x + 1 = 21.</p>
+      <ol class="ladder"><li>Undo the "+ 1" first.</li><li>You get 4x = 20. Now undo the "&times; 4".</li></ol>
+      <ul class="wrong"><li data-if="20">That is 4x. One more step: divide by 4.</li><li data-if="5.25">That is 21 &divide; 4. Take away the 1 first, then divide.</li><li data-if="4.25">You divided 21 by 4 but not the 1. Take away the 1 first.</li></ul>
+      <div class="solution"><p>4x = 20, so x = 5. Check: 4 &times; 5 + 1 = 21 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Solve 2x + 1 = 6. Give x as a decimal.</p>
+      <ol class="ladder"><li>Take 1 from both sides: 2x = 5.</li><li>Divide both sides by 2. The answer is not a whole number.</li></ol>
+      <ul class="wrong"><li data-if="5">That is 2x. Divide both sides by 2 to finish.</li><li data-if="3.5">That adds 1: 6 + 1 = 7, then 7 &divide; 2 = 3.5. To undo "+ 1", take 1 from both sides.</li><li data-if="2">You divided only the 6 by 2, then took 1. Take 1 from both sides first (2x = 5), then divide both sides by 2.</li></ul>
+      <div class="solution"><p>2x = 5, so x = 2.5. Check: 2 &times; 2.5 + 1 = 6 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Solve 7x &minus; 3 = 18.</p>
+      <ol class="ladder"><li>Undo the "&minus; 3" by adding 3 to both sides.</li></ol>
+      <ul class="wrong"><li data-if="15">You subtracted 3 again. To undo a minus, add.</li><li data-if="21">That is 7x. Divide by 7 to finish.</li><li data-if="2.14">You subtracted 3. To undo &minus; 3 you add 3.</li><li data-if="2.143">You subtracted 3. To undo &minus; 3 you add 3.</li></ul>
+      <div class="solution"><p>7x = 21, so x = 3.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">Solve 4x &minus; 3 = 3. Give x as a decimal.</p>
+      <ol class="ladder"><li>Add 3 to both sides: 4x = 6.</li><li>Divide both sides by 4.</li></ol>
+      <ul class="wrong"><li data-if="6">That is 4x. Divide both sides by 4 to finish.</li><li data-if="0">That takes 3 away: 3 &minus; 3 = 0. To undo "&minus; 3", add 3 to both sides.</li><li data-if="0.75">You divided only the 3 on the right by 4. Add 3 to both sides first (4x = 6), then divide.</li></ul>
+      <div class="solution"><p>4x = 6, so x = 1.5. Check: 4 &times; 1.5 &minus; 3 = 3 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Solve {frac:x/3} + 2 = 6.</p>
+      <ol class="ladder"><li>Take 2 from both sides first.</li><li>Then undo the "&divide; 3".</li></ol>
+      <ul class="wrong"><li data-if="4">That is {frac:x/3}. One more step: multiply by 3.</li></ul>
+      <div class="solution"><p>{frac:x/3} = 4, so x = 12. Check: 12 &divide; 3 + 2 = 6 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Solve 12 &minus; 2x = 4.</p>
+      <ol class="ladder">
+        <li>Be careful: x has a minus in front of it. Take 12 from both sides to get &minus;2x = &minus;8.</li>
+        <li>Then divide both sides by &minus;2. A negative divided by a negative is positive, so x is positive.</li>
+        <li>Or, add 2x to both sides to make the x positive: 12 = 4 + 2x.</li>
+      </ol>
+      <ul class="wrong"><li data-if="-4">Check the signs: &minus;8 &divide; (&minus;2) is +4, because a negative divided by a negative is positive.</li><li data-if="8">That is 12 &minus; 4, which is 2x. Divide by 2 to finish.</li></ul>
+      <div class="solution"><p>12 &minus; 2x = 4 gives &minus;2x = &minus;8. A negative divided by a negative is positive, so x = &minus;8 &divide; (&minus;2) = 4. Check: 12 &minus; 2 &times; 4 = 4 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Solve 3x + 10 = 4. The answer is negative.</p>
+      <ol class="ladder"><li>Take 10 from both sides: 3x = 4 &minus; 10.</li></ol>
+      <ul class="wrong"><li data-if="2">The size is right, but 4 &minus; 10 is &minus;6, so x is negative.</li><li data-if="-6">That is 3x. Divide by 3 to finish.</li></ul>
+      <div class="solution"><p>3x = &minus;6, so x = &minus;2. Check: 3 &times; (&minus;2) + 10 = 4 &#10003;</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Brackets and letters on both sides</h2>
+    <p>With brackets you have two options: divide both sides by the number outside, or {term:expand} the bracket first. If x appears on both sides, collect the x terms on one side, then the numbers on the other.</p>
+    <div class="worked">
+      <h3>Worked example: brackets</h3>
+      <p>Solve 3(x + 2) = 21.</p>
+      <ol class="steps">
+        <li>Divide both sides by 3: x + 2 = 7.</li>
+        <li>Take 2 from both sides: x = 5.</li>
+        <li>Check: 3 &times; (5 + 2) = 21 &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: x on both sides</h3>
+      <p>Solve 5x + 3 = 2x + 15.</p>
+      <ol class="steps">
+        <li>Take 2x from both sides, so the x terms are on the left: 3x + 3 = 15.</li>
+        <li>Take 3 from both sides: 3x = 12.</li>
+        <li>Divide by 3: x = 4.</li>
+        <li>Check: left 5 &times; 4 + 3 = 23; right 2 &times; 4 + 15 = 23 &#10003;</li>
+      </ol>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> take away the smaller x term from both sides, so that the x term left over is positive. The other way also works, but then you divide by a negative number.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: brackets and both sides</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Solve 2(x + 3) = 14.</p>
+      <ol class="ladder"><li>Divide both sides by 2.</li></ol>
+      <ul class="wrong"><li data-if="11">You took 3 away but forgot the 2 multiplies the whole bracket. Divide by 2 first.</li><li data-if="7">That is x + 3. One more step.</li></ul>
+      <div class="solution"><p>x + 3 = 7, so x = 4.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Solve 4(x &minus; 1) = 20.</p>
+      <ol class="ladder"><li>Divide both sides by 4, then deal with the &minus; 1.</li></ol>
+      <ul class="wrong"><li data-if="4">You subtracted 1 from 5. To undo "&minus; 1", add 1.</li><li data-if="5">That is x &minus; 1. One more step.</li></ul>
+      <div class="solution"><p>x &minus; 1 = 5, so x = 6.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve 7x &minus; 4 = 3x + 16.</p>
+      <ol class="ladder"><li>Take 3x from both sides.</li><li>Now you have 4x &minus; 4 = 16. Add 4, then divide.</li></ol>
+      <ul class="wrong"><li data-if="20">That is 4x. One more step: divide by 4.</li><li data-if="3">You took 4 from both sides and got 4x = 12. To undo "&minus; 4", add 4 to both sides: 4x = 20.</li></ul>
+      <div class="solution"><p>4x = 20, so x = 5. Check: left 7 &times; 5 &minus; 4 = 31, right 3 &times; 5 + 16 = 31 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve 2(3x &minus; 1) = 4x + 8.</p>
+      <ol class="ladder"><li>Expand the bracket: 6x &minus; 2.</li><li>Collect: 6x &minus; 4x = 8 + 2.</li></ol>
+      <ul class="wrong"><li data-if="3">Check: 8 + 2 = 10, not 6. Add 2 to both sides.</li><li data-if="-5">Both numbers went negative. Add 2 to both sides: 2x = 8 + 2.</li><li data-if="4.5">That has 6x &minus; 1. The 2 multiplies the &minus;1 too: 6x &minus; 2.</li></ul>
+      <div class="solution"><p>6x &minus; 2 = 4x + 8, so 2x = 10, x = 5. Check: 2(15 &minus; 1) = 28 and 20 + 8 = 28 &#10003;</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Equations with fractions</h2>
+    <p>A fraction bar means divide. To remove it, <b>multiply both sides by the denominator</b>. With two fractions, multiply by a number that both denominators go into.</p>
+    <div class="key">
+      <p><b>Key idea:</b> multiply every term on both sides. Put brackets around a {term:numerator} such as x + 1.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve {frac:x + 1/3} = {frac:x &minus; 3/2}.</p>
+      <ol class="steps">
+        <li>The denominators are 3 and 2. Both go into 6, so multiply both sides by 6.</li>
+        <li>This gives 2(x + 1) = 3(x &minus; 3).</li>
+        <li>Expand: 2x + 2 = 3x &minus; 9.</li>
+        <li>Take 2x from both sides: 2 = x &minus; 9. Add 9: x = 11.</li>
+        <li>Check: {frac:12/3} = 4 and {frac:8/2} = 4 &#10003;</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equations with fractions</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Solve {frac:x + 2/3} = 5.</p>
+      <ol class="ladder"><li>Multiply both sides by 3.</li><li>You get x + 2 = 15. Now undo the "+ 2".</li></ol>
+      <ul class="wrong"><li data-if="15">That is x + 2. Take away 2 to finish.</li><li data-if="17">That adds 2. Undo a "+ 2" by taking away 2.</li></ul>
+      <div class="solution"><p>x + 2 = 15, so x = 13. Check: (13 + 2) &divide; 3 = 5 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Solve {frac:2x/5} = 6.</p>
+      <ol class="ladder"><li>Multiply both sides by 5 to get 2x = 30.</li></ol>
+      <ul class="wrong"><li data-if="30">That is 2x. Divide by 2 to finish.</li><li data-if="2.4">That is 6 &times; 2 &divide; 5. Undo &divide; 5 by &times; 5, then undo &times; 2 by &divide; 2.</li></ul>
+      <div class="solution"><p>2x = 30, so x = 15. Check: 2 &times; 15 &divide; 5 = 6 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Solve {frac:x &minus; 1/4} = 3.</p>
+      <ol class="ladder"><li>Multiply both sides by 4.</li><li>You get x &minus; 1 = 12. Now undo the "&minus; 1".</li></ol>
+      <ul class="wrong"><li data-if="12">That is x &minus; 1. Add 1 to finish.</li><li data-if="11">That subtracts 1 again. Undo "&minus; 1" by adding 1.</li></ul>
+      <div class="solution"><p>x &minus; 1 = 12, so x = 13. Check: (13 &minus; 1) &divide; 4 = 3 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Solve {frac:x + 1/2} = {frac:x + 4/5}.</p>
+      <ol class="ladder"><li>Multiply both sides by 10: 5(x + 1) = 2(x + 4).</li><li>Expand: 5x + 5 = 2x + 8. Collect the x terms.</li></ol>
+      <ul class="wrong"><li data-if="3">That is 3x. Divide by 3 to finish.</li><li data-if="4.33">You added 5 instead of taking it away: 3x = 8 &minus; 5.</li></ul>
+      <div class="solution"><p>5x + 5 = 2x + 8 gives 3x = 3, so x = 1. Check: {frac:2/2} = 1 and {frac:5/5} = 1 &#10003;</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: build the equation</h2>
+    <p>Solving goes from an equation to a number. Flip it: go from a number puzzle or a real situation <i>to</i> an equation. Being able to do both is what turns algebra from symbols into a tool.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-solving-equations-0-t ff-solving-equations-0-d" class="geo-svg"><title id="ff-solving-equations-0-t">Forwards: 3x &minus; 4 = 11 and x = unknown</title><desc id="ff-solving-equations-0-d">An arrow runs left to right from the box "3x &minus; 4 = 11" to the box "x = ?", labelled "solve". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box fl-unk" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:13px" x="52" y="62" text-anchor="middle">3x &minus; 4 = 11</text><text class="svg-t" style="font-size:17px" x="268" y="62" text-anchor="middle">x = ?</text><line class="fl-arr" x1="104" y1="56" x2="206" y2="56"/><polygon class="fl-head" points="216,56 206,50 206,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">solve</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">forwards</text></svg></figure><p>Solve 3x &minus; 4 = 11</p><p class="muted">From the equation to x.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 -12 320 122" role="img" aria-labelledby="ff-solving-equations-1-t ff-solving-equations-1-d" class="geo-svg"><title id="ff-solving-equations-1-t">Backwards: words and 3x &minus; 4 = 11</title><desc id="ff-solving-equations-1-d">An arrow runs right to left from the box "3x &minus; 4 = 11" to the box "words", labelled "write it down". The box with the question mark is the one to find.</desc><rect class="fl-box" x="6" y="34" width="92" height="44" rx="8"/><rect class="fl-box" x="222" y="34" width="92" height="44" rx="8"/><text class="svg-t" style="font-size:17px" x="52" y="62" text-anchor="middle">words</text><text class="svg-t" style="font-size:13px" x="268" y="62" text-anchor="middle">3x &minus; 4 = 11</text><line class="fl-arr" x1="216" y1="56" x2="114" y2="56"/><polygon class="fl-head" points="104,56 114,50 114,62"/><text class="svg-t" style="font-size:14px" x="160" y="44" text-anchor="middle">write it down</text><text class="svg-t fl-soft" style="font-size:12px" x="160" y="82" text-anchor="middle">backwards</text></svg></figure><p>"I think of a number, multiply by 3, take away 4, and get 11."</p><p class="muted">From the words to the equation.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> a number puzzle <i>is</i> an equation told in words. Call the number x and write each step in order: 3x &minus; 4 = 11. To solve it, undo the steps in reverse: 11 + 4 = 15, then 15 &divide; 3 = 5.</p>
+    </div>
+    <p>Another reversal: checking. Put your answer back into the equation. If both sides match, you are right. If they do not, there is a slip to find.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Is x = 3 a solution of 4x &minus; 3 = 10?</p>
+      <ul class="options">
+        <li data-why="Try it: 4 &times; 3 = 12 and 12 &minus; 3 = 9, not 10.">Yes: the left-hand side works out as 10</li>
+        <li data-correct>No: the left-hand side works out as 9</li>
+        <li data-why="That forgets the &minus; 3. 4 &times; 3 = 12, then 12 &minus; 3 = 9.">No: the left-hand side works out as 12</li>
+      </ul>
+      <ol class="ladder"><li>Replace x with 3 and work out the left-hand side.</li></ol>
+      <div class="solution"><p>4 &times; 3 &minus; 3 = 9, which is not 10, so x = 3 is not a solution.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation has the solution x = 6?</p>
+      <ul class="options">
+        <li data-why="2x + 3 = 9 gives 2x = 6, so x = 3.">2x + 3 = 9</li>
+        <li data-why="3x &minus; 6 = 9 gives 3x = 15, so x = 5.">3x &minus; 6 = 9</li>
+        <li data-correct>2x &minus; 3 = 9</li>
+      </ul>
+      <ol class="ladder"><li>Put x = 6 into each one and see which gives the right-hand side.</li></ol>
+      <div class="solution"><p>2 &times; 6 &minus; 3 = 9 &#10003;. The other two give 15 and 12 on the left.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">I think of a number, multiply by 4, then subtract 6. The answer is 22. What is my number?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 76" role="img" aria-labelledby="se2-t se2-d" class="geo-svg"><title id="se2-t">Number puzzle flow chart</title><desc id="se2-d">A flow chart. The starting number is unknown. It is multiplied by 4, then 6 is subtracted, and the result is 22.</desc><rect x="8" y="26" width="62" height="40" rx="6" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="39" y="52" text-anchor="middle" >?</text><text class="svg-t" style="font-size:12px" x="39" y="18" text-anchor="middle" >input</text><line x1="73" y1="46" x2="79.66666666666667" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="85.66666666666667,46 77.66666666666667,41 77.66666666666667,51" fill="#0f2440"/><rect x="88.66666666666667" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="119.66666666666667" y="52" text-anchor="middle" >&#215; 4</text><line x1="153.66666666666669" y1="46" x2="160.33333333333334" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="166.33333333333334,46 158.33333333333334,41 158.33333333333334,51" fill="#0f2440"/><rect x="169.33333333333334" y="26" width="62" height="40" rx="6" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="200.33333333333334" y="52" text-anchor="middle" >&#8722; 6</text><line x1="234.33333333333334" y1="46" x2="241" y2="46" stroke="#0f2440" stroke-width="2.5"/><polygon points="247,46 239,41 239,51" fill="#0f2440"/><rect x="250" y="26" width="62" height="40" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:15px" x="281" y="52" text-anchor="middle" >22</text><text class="svg-t" style="font-size:12px" x="281" y="18" text-anchor="middle" >output</text></svg></figure>
+      <ol class="ladder"><li>Call the number x and write the equation: 4x &minus; 6 = 22.</li><li>Undo in reverse: add 6, then divide by 4.</li></ol>
+      <ul class="wrong"><li data-if="4">You subtracted 6, but the puzzle subtracted 6 from 4x, so undo it by adding: 22 + 6 = 28, then divide by 4.</li></ul>
+      <div class="solution"><p>4x &minus; 6 = 22 &rArr; 4x = 28 &rArr; x = 7. Check: 4 &times; 7 &minus; 6 = 22 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A pen costs &pound;x. Four pens and a &pound;2 ruler cost &pound;10 altogether. Form an equation and find x (in pounds).</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 70" role="img" aria-labelledby="se3-t se3-d" class="geo-svg"><title id="se3-t">Bar model for pens and a ruler</title><desc id="se3-d">A bar made of four equal parts, each the price x of a pen, and one smaller part of &#163;2 for the ruler. The whole bar is &#163;10.</desc><path d="M10 24 V18 H236 V24" fill="none" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:13px" x="123" y="13" text-anchor="middle" >&#163;10 altogether</text><rect x="10" y="30" width="48" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="34" y="50" text-anchor="middle" >x</text><rect x="58" y="30" width="48" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="82" y="50" text-anchor="middle" >x</text><rect x="106" y="30" width="48" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="130" y="50" text-anchor="middle" >x</text><rect x="154" y="30" width="48" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="178" y="50" text-anchor="middle" >x</text><rect x="202" y="30" width="34" height="30" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="219" y="50" text-anchor="middle" >&#163;2</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>Four pens cost 4x. Add the ruler: 4x + 2 = 10.</li></ol>
+      <ul class="wrong"><li data-if="3">That adds 2: 10 + 2 = 12. Undo "+ 2" by taking 2 away.</li><li data-if="8">That is 4x. The question asks for the price of one pen.</li></ul>
+      <div class="solution"><p>4x + 2 = 10, so 4x = 8 and x = 2. A pen costs &pound;2.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Tom is x years old. His sister is 3 years older. Their ages add up to 25. How old is Tom?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 82" role="img" aria-labelledby="se4-t se4-d" class="geo-svg"><title id="se4-t">Bar model for the two ages</title><desc id="se4-d">Two bars. Tom's bar is x. His sister's bar is x with 3 more added. Together the two bars make 25.</desc><text class="svg-t" style="font-size:14px" x="58" y="29" text-anchor="end" >Tom</text><rect x="66" y="6" width="100" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="116" y="26" text-anchor="middle" >x</text><text class="svg-t" style="font-size:14px" x="58" y="65" text-anchor="end" >Sister</text><rect x="66" y="42" width="100" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="116" y="62" text-anchor="middle" >x</text><rect x="166" y="42" width="40" height="30" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="186" y="62" text-anchor="middle" >3</text></svg><figcaption>Together the two bars make 25.</figcaption></figure>
+      <ol class="ladder"><li>Sister is x + 3. The sum is x + (x + 3) = 25.</li></ol>
+      <ul class="wrong"><li data-if="22">That is 2x. Divide by 2 to finish.</li><li data-if="12.5">You split 25 equally, but the ages are not equal: sister is 3 years older.</li><li data-if="14">That is the sister&rsquo;s age. The question asks for Tom.</li></ul>
+      <div class="solution"><p>2x + 3 = 25, so 2x = 22 and x = 11. Tom is 11, his sister is 14 and 11 + 14 = 25 &#10003;</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> &ldquo;3x + 5 = 20, so 3x = 25.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="Multiplying makes 3x bigger. 3x is undone by dividing, and that is not where he slipped.">He should have multiplied both sides by 3 to remove the 3 from 3x.</li>
+        <li data-why="That is not where the slip is. Check each line again.">He should have divided both sides by 3 before dealing with the 5.</li>
+        <li data-correct>He added 5 to both sides. To undo "+ 5" he should have subtracted 5.</li>
+      </ul>
+      <ol class="ladder"><li>Check Ali&rsquo;s line by putting x = 25 &divide; 3 back in: it will not give 20.</li></ol>
+      <div class="solution"><p>The correct step is 3x = 20 &minus; 5 = 15, so x = 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Bea says:</b> &ldquo;2(x + 3) = 10, so 2x + 3 = 10.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="2(x + 3) is 2x + 6, not 2x + 3, so her line is wrong.">Nothing went wrong. Multiplying out the bracket gives 2x + 3 on this line.</li>
+        <li data-correct>She multiplied only the x by 2. The 2 multiplies everything in the bracket, giving 2x + 6.</li>
+        <li data-why="That is not where the slip is. Check each line again.">She should have taken 3 from both sides first, then divided by 2.</li>
+      </ul>
+      <ol class="ladder"><li>Expand 2(x + 3). Does every term inside get multiplied by 2?</li></ol>
+      <div class="solution"><p>2x + 6 = 10, so 2x = 4 and x = 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <p class="intro">All kinds of equation shuffled together. Decide what has been done to x, then undo it.</p>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve 5x &minus; 3 = 22.</p>
+      <ol class="ladder"><li>Add 3 to both sides, then divide by 5.</li></ol>
+      <ul class="wrong"><li data-if="19">That is 22 &minus; 3. To undo "&minus; 3" you add 3.</li><li data-if="25">That is 5x. One more step: divide by 5.</li></ul>
+      <div class="solution"><p>5x = 25, so x = 5.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Solve 3(2x + 1) = 27.</p>
+      <ol class="ladder"><li>Divide both sides by 3 first.</li></ol>
+      <ul class="wrong"><li data-if="5">Check: 2x + 1 = 9 means 2x = 8, not 10.</li><li data-if="8">That is 2x. One more step: divide by 2.</li></ul>
+      <div class="solution"><p>2x + 1 = 9, so 2x = 8 and x = 4. Check: 3(8 + 1) = 27 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Solve {frac:x/5} &minus; 2 = 1.</p>
+      <ol class="ladder"><li>Add 2 to both sides, then multiply by 5.</li></ol>
+      <ul class="wrong"><li data-if="3">That is {frac:x/5}. One more step: multiply by 5.</li></ul>
+      <div class="solution"><p>{frac:x/5} = 3, so x = 15.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Solve 9x &minus; 4 = 5x + 12.</p>
+      <ol class="ladder"><li>Take 5x from both sides: 4x &minus; 4 = 12.</li></ol>
+      <ul class="wrong"><li data-if="16">That is 4x. One more step: divide by 4.</li></ul>
+      <div class="solution"><p>4x = 16, so x = 4. Check: 36 &minus; 4 = 32 and 20 + 12 = 32 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">The sum of three consecutive whole numbers is 48. What is the smallest of them?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 118" role="img" aria-labelledby="se5-t se5-d" class="geo-svg"><title id="se5-t">Bar model for three consecutive numbers</title><desc id="se5-d">Three bars. The first is n. The second is n with 1 added. The third is n with 2 added. Together the three bars make 48.</desc><text class="svg-t" style="font-size:14px" x="58" y="29" text-anchor="end" >1st</text><rect x="66" y="6" width="100" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="116" y="26" text-anchor="middle" >n</text><text class="svg-t" style="font-size:14px" x="58" y="65" text-anchor="end" >2nd</text><rect x="66" y="42" width="100" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="116" y="62" text-anchor="middle" >n</text><rect x="166" y="42" width="24" height="30" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="178" y="62" text-anchor="middle" >1</text><text class="svg-t" style="font-size:14px" x="58" y="101" text-anchor="end" >3rd</text><rect x="66" y="78" width="100" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="116" y="98" text-anchor="middle" >n</text><rect x="166" y="78" width="48" height="30" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="190" y="98" text-anchor="middle" >2</text></svg><figcaption>Together the three bars make 48.</figcaption></figure>
+      <ol class="ladder"><li>Call the smallest n. The others are n + 1 and n + 2.</li><li>n + (n + 1) + (n + 2) = 48.</li></ol>
+      <ul class="wrong"><li data-if="16">That is the middle number (48 &divide; 3). The smallest is one less.</li></ul>
+      <div class="solution"><p>3n + 3 = 48, so n = 15. The numbers are 15, 16, 17: 15 + 16 + 17 = 48 &#10003;</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Write your working on paper, then type the answer.</p>
+    <p>There are four questions, 15 marks in all. On a real paper that is about 15 minutes: roughly one mark a minute.</p>
+    <h3>Question 1 (5 marks): perimeter</h3>
+    <p class="muted">A triangle has sides of length x cm, (2x + 1) cm and (3x &minus; 2) cm. Its perimeter is 29 cm.</p>
+    <div class="q" data-answers="6x-1;-1+6x" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {term:write-down|Write down} a simplified expression for the perimeter in terms of x. (Type it like 6x-1.)</p>
+      <figure class="figure qfig"><svg viewBox="0 0 340 176" role="img" aria-labelledby="se6-t se6-d" class="geo-svg"><title id="se6-t">Triangle with sides in terms of x</title><desc id="se6-d">A triangle. The left side is (2x + 1) cm, the right side is (3x &#8722; 2) cm and the base is x cm, the shortest side. The perimeter is 29 cm.</desc><polygon points="97,42 120,150 170,150" fill="#e1f3e6" stroke="#0f2440" stroke-width="3"/><text class="svg-t" style="font-size:14px" x="100" y="100" text-anchor="end" >(2x + 1) cm</text><text class="svg-t" style="font-size:14px" x="146" y="100" text-anchor="start" >(3x &#8722; 2) cm</text><text class="svg-t" style="font-size:14px" x="145" y="170" text-anchor="middle" >x cm</text></svg><figcaption>Perimeter = 29 cm. Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>Add the three sides: x + (2x + 1) + (3x &minus; 2).</li><li>Collect the x terms (x + 2x + 3x) and then the numbers (+1 &minus; 2).</li></ol>
+      <ul class="wrong"><li data-if="6x+1">Check the numbers: +1 and &minus;2 make &minus;1.</li><li data-if="6x-3">+1 and &minus;2 make &minus;1, not &minus;3.</li><li data-if="x+2x+3x-1">Collect the x terms: x + 2x + 3x = 6x.</li></ul>
+      <div class="solution">
+        <p>x + 2x + 3x = 6x and 1 &minus; 2 = &minus;1, so the perimeter is 6x &minus; 1.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for adding the x terms (6x) or the numbers (1 &minus; 2 = &minus;1)</li>
+          <li><b>A1</b> for 6x &minus; 1</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Use the perimeter to form an equation and find x.</p>
+      <ol class="ladder"><li>6x &minus; 1 = 29.</li></ol>
+      <ul class="wrong"><li data-if="30">That is 6x. One more step: divide both sides by 6.</li><li data-if="4.67">That is 28 &divide; 6. Check: 6x = 30, not 28.</li></ul>
+      <div class="solution">
+        <p>Set the perimeter equal to 29: 6x &minus; 1 = 29. Add 1 to both sides: 6x = 30, so x = 5.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for setting 6x &minus; 1 equal to the perimeter and rearranging to 6x = 30</li>
+          <li><b>A1</b> for x = 5</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext"><b>(c)</b> [1 mark] What is the length of the longest side, in cm?</p>
+      <ol class="ladder"><li>Put x = 5 into each side to find all three.</li></ol>
+      <ul class="wrong"><li data-if="5">That is the shortest side. Work out all three first.</li><li data-if="11">That is the middle side, 2x + 1. The longest is 3x &minus; 2.</li></ul>
+      <div class="solution"><p>The sides are 5, 11 and 13 cm. Check: 5 + 11 + 13 = 29 &#10003;</p></div>
+    </div>
+
+    <h3>Question 2 (3 marks): show that</h3>
+    <p class="muted">{term:show-that|Show that} x = 4 is the solution of 3(x + 2) = 5x &minus; 2. Do it by working out each side when x = 4.</p>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext"><b>(a)</b> [1 mark] When x = 4, what is the value of the left side, 3(x + 2)?</p>
+      <ol class="ladder"><li>Brackets first: 4 + 2.</li></ol>
+      <ul class="wrong"><li data-if="14">That is 3 &times; 4 + 2. The 3 multiplies the whole bracket.</li></ul>
+      <div class="solution"><p>3 &times; (4 + 2) = 3 &times; 6 = 18.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext"><b>(b)</b> [1 mark] When x = 4, what is the value of the right side, 5x &minus; 2?</p>
+      <ol class="ladder"><li>5 &times; 4 first, then take away 2.</li></ol>
+      <ul class="wrong"><li data-if="22">That adds 2. The sum is 20 &minus; 2.</li><li data-if="10">That is 5 &times; (4 &minus; 2). The 5 multiplies only the x.</li></ul>
+      <div class="solution"><p>5 &times; 4 &minus; 2 = 20 &minus; 2 = 18.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>(c)</b> [1 mark] What do your two answers show?</p>
+      <ul class="options">
+        <li data-why="Both sides are 18, so they do match.">The two sides are different, so x = 4 is not the solution</li>
+        <li data-correct>Both sides are the same, 18, so x = 4 is the solution</li>
+        <li data-why="18 is the value of each side. The solution is the value of x, which is 4.">Both sides are the same, 18, so x = 18 is the solution</li>
+      </ul>
+      <ol class="ladder"><li>Compare your two answers.</li></ol>
+      <div class="solution"><p>Left side 18 and right side 18 are equal, so x = 4 makes the equation true.</p></div>
+    </div>
+
+    <h3>Question 3 (4 marks): brackets</h3>
+    <p class="muted">A rectangle has length (2x + 3) cm and width (x &minus; 1) cm. Its perimeter is 34 cm.</p>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Form an equation using the perimeter, then {term:work-out|work out} x.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 330 122" role="img" aria-labelledby="se7-t se7-d" class="geo-svg"><title id="se7-t">Rectangle with sides in terms of x</title><desc id="se7-d">A rectangle. The length along the top is (2x + 3) cm and the width down the side is (x &#8722; 1) cm. The perimeter is 34 cm.</desc><rect x="40" y="26" width="180" height="84" fill="#e4eefb" stroke="#0f2440" stroke-width="3"/><text class="svg-t" style="font-size:14px" x="130" y="18" text-anchor="middle" >(2x + 3) cm</text><text class="svg-t" style="font-size:14px" x="228" y="73" text-anchor="start" >(x &#8722; 1) cm</text></svg><figcaption>Perimeter = 34 cm. Not drawn to scale.</figcaption></figure>
+      <ol class="ladder"><li>The perimeter is 2 lengths and 2 widths: 2(2x + 3) + 2(x &minus; 1) = 34.</li><li>Expand both brackets, collect like terms, then solve.</li></ol>
+      <ul class="wrong"><li data-if="10.67">You counted each side once. A rectangle has two lengths and two widths.</li><li data-if="4.83">2(x &minus; 1) is 2x &minus; 2, not 2x &minus; 1. Multiply both terms.</li><li data-if="5.5">2(2x + 3) is 4x + 6, not 4x + 3. Multiply both terms.</li><li data-if="30">That is 6x. Divide by 6 to finish.</li></ul>
+      <div class="solution">
+        <p>4x + 6 + 2x &minus; 2 = 34, so 6x + 4 = 34 and 6x = 30. Then x = 5.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the equation 4x + 6 + 2x &minus; 2 = 34</li>
+          <li><b>M1</b> for collecting terms: 6x + 4 = 34, then 6x = 30</li>
+          <li><b>A1</b> for x = 5</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext"><b>(b)</b> [1 mark] What is the width of the rectangle, in cm?</p>
+      <ol class="ladder"><li>The width is x &minus; 1. Put in x = 5.</li></ol>
+      <ul class="wrong"><li data-if="13">That is the length, 2x + 3. The width is x &minus; 1.</li></ul>
+      <div class="solution"><p>Width = 5 &minus; 1 = 4 cm. The length is 13 cm. Check: 2 &times; 13 + 2 &times; 4 = 34 &#10003;</p></div>
+    </div>
+
+    <h3>Question 4 (3 marks): form and solve</h3>
+    <p class="muted">A plumber charges &pound;25 for a call-out and then &pound;18 for each hour of work. Jo&rsquo;s bill is &pound;97.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="3">
+      <p class="qtext">[3 marks] Form an equation, with h for the number of hours, and solve it. How many hours did the plumber work?</p>
+      <figure class="figure qfig"><svg viewBox="0 0 320 70" role="img" aria-labelledby="se8-t se8-d" class="geo-svg"><title id="se8-t">Bar model for the plumber bill</title><desc id="se8-d">A bar for the &#163;97 bill. It starts with the &#163;25 call-out, then has a &#163;18 part for each hour worked. The number of hours is unknown, so the last part is dashed.</desc><path d="M10 24 V18 H290 V24" fill="none" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:13px" x="150" y="13" text-anchor="middle" >&#163;97 altogether</text><rect x="10" y="30" width="70" height="30" fill="#fbeadb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="45" y="50" text-anchor="middle" >&#163;25</text><rect x="80" y="30" width="60" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="110" y="50" text-anchor="middle" >&#163;18</text><rect x="140" y="30" width="60" height="30" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="170" y="50" text-anchor="middle" >&#163;18</text><rect x="200" y="30" width="90" height="30" fill="#fff" stroke="#0f2440" stroke-width="2" stroke-dasharray="5 3"/><text class="svg-t" style="font-size:14px" x="245" y="50" text-anchor="middle" >&#8230;</text></svg></figure>
+      <ol class="ladder"><li>The bill is 25 + 18h, so 25 + 18h = 97.</li><li>Take 25 from both sides, then divide by 18.</li></ol>
+      <ul class="wrong"><li data-if="72">That is 18h. Divide by 18 to finish.</li><li data-if="5.39">That ignores the &pound;25 call-out. Take 25 from 97 first.</li><li data-if="6.78">That adds 25. Undo "+ 25" by taking 25 away.</li></ul>
+      <div class="solution">
+        <p>25 + 18h = 97, so 18h = 72 and h = 4. Check: 25 + 18 &times; 4 = 97 &#10003;</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the equation 25 + 18h = 97</li>
+          <li><b>M1</b> for 18h = 72</li>
+          <li><b>A1</b> for h = 4</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Same on both sides.</b> If A = B, then A + 5 = B + 5 and 3A = 3B. The equals sign is a promise, and doing the same to both sides keeps it.</li>
+      <li><b>Reverse order.</b> The steps were done in one order, so the undoing happens in the opposite order. Shoes off before socks.</li>
+      <li><b>Checking is a reverse.</b> Substituting your answer runs the equation forwards and tests the solution.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Doing the operation to only one side.</li>
+      <li>Using the same operation instead of the inverse (adding when you should take away).</li>
+      <li>Dividing only one term instead of every term.</li>
+      <li>Forgetting that a bracket multiplies <i>everything</i> inside.</li>
+      <li>Losing a minus sign, especially with "12 &minus; 2x".</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Going further</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Solve {frac:2x + 1/3} = {frac:x + 5/2}.</p>
+      <ol class="ladder"><li>Multiply both sides by 6 to clear the fractions: 2(2x + 1) = 3(x + 5).</li><li>Expand: 4x + 2 = 3x + 15.</li></ol>
+      <ul class="wrong"><li data-if="17">That adds 2. Take 2 from both sides: x = 15 &minus; 2.</li></ul>
+      <div class="solution"><p>4x + 2 = 3x + 15 gives x = 13. Check: {frac:27/3} = 9 and {frac:18/2} = 9 &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Solve 5 &minus; 2x = 3x &minus; 10.</p>
+      <ol class="ladder"><li>Add 2x to both sides so x is positive: 5 = 5x &minus; 10.</li></ol>
+      <ul class="wrong"><li data-if="-3">Check the signs: 5 + 10 = 15, so 5x = 15 and x is positive.</li></ul>
+      <div class="solution"><p>5 = 5x &minus; 10 &rArr; 15 = 5x &rArr; x = 3. Check: 5 &minus; 6 = &minus;1 and 9 &minus; 10 = &minus;1 &#10003;</p></div>
+    </div>
+    {know-more}
+  </div>
+</section>
+
+<section class="ckw"><div class="wrap narrow"><h2>Check your knowledge: on the job</h2><p class="intro">Real jobs from plumbing and electrics. The prices are made up for practice, so check real ones with your own supplier.</p><div class="q" data-answers="3" data-mode="value"><p class="qtext">A plumber charges a &pound;70 call-out fee plus &pound;45 for every hour of work. A job costs &pound;205. How many hours did the job take?</p><ol class="ladder"><li>What does the &pound;205 include apart from the hours?</li><li>Write an equation: 70 + 45h = 205. Undo the +70 first.</li><li>Subtract 70 from both sides, then divide by 45.</li></ol><ul class="wrong"><li data-if="4.56">You divided 205 by 45 without taking off the call-out fee first.</li><li data-if="135">That is the cost of the hours. Divide by 45 to get the number of hours.</li></ul><div class="solution"><p>70 + 45h = 205. Subtract 70: 45h = 135. Divide by 45: h = 3. The job took 3 hours. (Check: 70 + 45 &times; 3 = 70 + 135 = 205 &#10003;.)</p></div></div>
+<div class="q" data-answers="3.75" data-mode="value"><p class="qtext">Plumber A charges a &pound;60 call-out fee plus &pound;48 an hour. Plumber B has no call-out fee and charges &pound;64 an hour. After how many hours do they cost the same? Type it like 2.5.</p><ol class="ladder"><li>Write the cost of each plumber for h hours.</li><li>The costs are the same, so set the two expressions equal: 60 + 48h = 64h.</li><li>Take 48h from both sides, then divide.</li></ol><ul class="wrong"><li data-if="0.54">You added 48h and 64h. Subtract 48h from both sides to get the h terms on one side.</li><li data-if="1.25">You divided 60 by 48 and ignored the 64h. Put the h terms together first.</li></ul><div class="solution"><p>Plumber A: 60 + 48h. Plumber B: 64h. Equal when 60 + 48h = 64h. Subtract 48h: 60 = 16h. Divide by 16: h = 3.75 hours. (Check: A is 60 + 180 = &pound;240 and B is 64 &times; 3.75 = &pound;240 &#10003;.)</p></div></div>
+<div class="q" data-answers="48" data-mode="value" data-marks="3"><p class="qtext">[3 marks] A quote is &pound;60 call-out, plus 4.5 hours of labour at &pound;x an hour, plus &pound;86.40 of parts. The total is &pound;362.40. Form an equation and find x, in pounds per hour.</p><ol class="ladder"><li>List the three parts of the quote and what each costs.</li><li>Form the equation 60 + 4.5x + 86.40 = 362.40.</li><li>Take off the call-out and the parts from 362.40, then divide by 4.5.</li></ol><ul class="wrong"><li data-if="67.2">You forgot to take off the &pound;86.40 of parts as well as the call-out fee.</li><li data-if="216">That is 4.5x, the total labour. Divide by 4.5 to get the hourly rate.</li></ul><div class="solution">
+        <p>Equation: 60 + 4.5x + 86.40 = 362.40. So 4.5x = 362.40 &minus; 60 &minus; 86.40 = 216. x = 216 &divide; 4.5 = 48. The rate is &pound;48 an hour. (Check: 60 + 216 + 86.40 = 362.40 &#10003;.)</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the equation 60 + 4.5x + 86.40 = 362.40</li>
+          <li><b>M1</b> for 4.5x = 362.40 &minus; 60 &minus; 86.40 = 216</li>
+          <li><b>A1</b> for x = 216 &divide; 4.5 = 48</li>
+        </ul>
+      </div></div>
+<div class="q" data-answers="6.25" data-mode="value"><p class="qtext">A fitter buys 8 metres of copper pipe at &pound;x a metre and pays &pound;15 for delivery. The total is &pound;65. Form an equation and find x, in pounds. Type it like 4.50.</p><ol class="ladder"><li>What is the cost of the 8 metres on their own?</li><li>Form the equation 8x + 15 = 65.</li><li>Subtract 15 from both sides, then divide by 8.</li></ol><ul class="wrong"><li data-if="8.125">You forgot to take off the &pound;15 delivery before dividing by 8.</li><li data-if="50">That is 8x, the cost of all 8 metres. Divide by 8 to find one metre.</li></ul><div class="solution"><p>8x + 15 = 65. Subtract 15: 8x = 50. Divide by 8: x = 6.25. Each metre costs &pound;6.25. (Check: 8 &times; 6.25 + 15 = 50 + 15 = 65 &#10003;.)</p></div></div>
+<div class="q" data-answers="165" data-mode="value"><p class="qtext">A plumber cuts one third off a length of pipe, then cuts a further 25 cm off. 85 cm is left. How long was the pipe to start with, in centimetres? Call the starting length x.</p><ol class="ladder"><li>Write what is left in terms of x: x take away a third of x, take away 25.</li><li>Form x &minus; x/3 &minus; 25 = 85. Then x &minus; x/3 is two thirds of x.</li><li>Add 25 to both sides, then multiply by 3 and divide by 2.</li></ol><ul class="wrong"><li data-if="110">That is two thirds of the pipe. Multiply by 3 and divide by 2 to find the whole pipe.</li><li data-if="330">You multiplied by 3 only. Two thirds of x is 110, so x is 110 &times; 3 &divide; 2.</li></ul><div class="solution"><p>x &minus; x/3 &minus; 25 = 85, so 2x/3 = 110. Multiply by 3: 2x = 330. Divide by 2: x = 165. The pipe was 165 cm. (Check: a third is 55, and 165 &minus; 55 &minus; 25 = 85 &#10003;.)</p></div></div><div class="q" data-answers="40" data-mode="value"><p class="qtext">An electrician buys cable at &pound;2.40 a metre and pays &pound;6 for delivery. The total is &pound;102. How many metres of cable did she buy? Call the number of metres x.</p><ol class="ladder"><li>What does the &pound;102 include apart from the cable?</li><li>Write an equation: 2.40x + 6 = 102. Undo the +6 first.</li><li>Subtract 6 from both sides, then divide by 2.40.</li></ol><ul class="wrong"><li data-if="42.5">You divided 102 by 2.40 without taking off the delivery charge first.</li><li data-if="96">That is the cost of the cable. Divide by 2.40 to get the number of metres.</li></ul><div class="solution"><p>2.40x + 6 = 102. Subtract 6: 2.40x = 96. Divide by 2.40: x = 40. She bought 40 m. (Check: 2.40 &times; 40 + 6 = 96 + 6 = 102 &#10003;.)</p></div></div>
+<div class="q" data-answers="23" data-mode="value"><p class="qtext">Ohm&rsquo;s law says V = IR, where V is the voltage in volts, I is the current in amps and R is the resistance in ohms. A heater draws 10 A on a 230 V supply. Solve 230 = 10R to find R, in ohms.</p><ol class="ladder"><li>What is multiplying the R? Which operation undoes it?</li><li>Divide both sides by 10 to get R on its own.</li><li>Work out 230 &divide; 10.</li></ol><ul class="wrong"><li data-if="2300">You multiplied by 10. R is multiplied by 10, so divide both sides by 10.</li><li data-if="220">You subtracted 10. R is multiplied by 10, so divide both sides by 10.</li></ul><div class="solution"><p>230 = 10R. Divide both sides by 10: R = 23. The resistance is 23 ohms. (Check: 10 &times; 23 = 230 &#10003;.)</p></div></div>
+</div></section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="solving-equations">
+      <li><label><input type="checkbox"> use inverse operations to solve one-step and two-step equations</label></li>
+      <li><label><input type="checkbox"> solve equations with brackets and with x on both sides</label></li>
+      <li><label><input type="checkbox"> solve equations with fractions by multiplying both sides</label></li>
+      <li><label><input type="checkbox"> check a solution by substituting it back in</label></li>
+      <li><label><input type="checkbox"> turn a number puzzle or a real situation into an equation</label></li>
+      <li><label><input type="checkbox"> spot sign errors and bracket errors in working</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

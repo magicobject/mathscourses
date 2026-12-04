@@ -1,0 +1,806 @@
+<main class="book strand-al-integration" data-book-page="topic" data-topic="differential-equations" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Integration &middot; Year 2</span>
+      <h1>First-order differential equations</h1>
+      <p class="lead">A bath fills while the plug leaks. A hot drink cools. A population grows. In each story you are told how fast something changes, not what it is. &ldquo;The rate of change is proportional to the amount&rdquo; is a sentence about a derivative. Written in symbols, it is a differential equation, and solving it gives you the formula for the quantity itself. This page shows you how to check a solution, how to separate the variables and integrate, how to build an equation from a story, and how to read what the answer says.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every modelling question that gives you a rate. In Further Pure, the equations get a second kind of term and a second derivative, and the same ideas carry on: general solution, particular solution and a family of curves.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>First-order differential equations</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on two earlier pages. <a href="integration-substitution.html">Integration by substitution</a>: integrals such as {m:int() x e^(x^2) dx} appear when you separate the variables. <a href="exp-modelling.html">Exponential modelling</a>: the model {m:y=A e^(k x)} and what A and k mean. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Reminders.</b> A method marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from ideas you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A first-order equation has one constant, so a general solution has one arbitrary constant. Where a bracket is positive, you may leave the bars out of a logarithm. Put brackets round the {term:denominator|denominator} of a fraction and round the power of e when it has more than one symbol. Type a power of e like e^(5x). Your specification may call the work &ldquo;solving a differential equation by separating the variables&rdquo;.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first two questions use <a href="integration-substitution.html">Integration by substitution</a>. The next two use <a href="exp-modelling.html">Exponential modelling</a>. The recap below uses an older page.</p>
+    <p><a href="#s-1-what-a-differential-equation-says">Skip to the lesson</a></p>
+    <div class="q" data-answers="(x^2+1)^3+c" data-mode="exact">
+      <p class="qtext">Find {m:int() 6x(x^2+1)^2 dx}. Include + c. Type it like (x^2+2)^4/4+c.</p>
+      <ol class="ladder"><li>Name the inside, then differentiate it. Compare the result with the front of the integrand. See <a href="integration-substitution.html">Integration by substitution</a>.</li><li>The inside is {m:x^2+1}, and its derivative is {m:2x}. The front is {m:6x}.</li></ol>
+      <ul class="wrong"><li data-if="(x^2+1)^3/3+c;(1/3)(x^2+1)^3+c">You left out a factor. The front {m:6x} is 3 times {m:2x}, the derivative of the inside, so you multiply the result by 3.</li><li data-if="(x^2+1)^3">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <div class="solution"><p>{m:int() 6x(x^2+1)^2 dx=3*frac((x^2+1)^3, 3)+c=(x^2+1)^3+c}. Check: the derivative is {m:3(x^2+1)^2*2x}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/2)ln(y^2+4)+c;(1/2)ln|y^2+4|+c;1/2ln(y^2+4)+c;1/2ln|y^2+4|+c;ln(y^2+4)/2+c;ln|y^2+4|/2+c;0.5ln(y^2+4)+c" data-mode="exact">
+      <p class="qtext">Find {m:int() frac(y, y^2+4) dy}. Include + c. Type it like (1/3)ln(y^2+1)+c.</p>
+      <ol class="ladder"><li>Differentiate the denominator. Compare it with the numerator. See <a href="integration-substitution.html">Integration by substitution</a>.</li><li>The derivative of {m:y^2+4} is {m:2y}. The numerator is {m:y}, which is half of that.</li></ol>
+      <ul class="wrong"><li data-if="ln(y^2+4)+c;ln|y^2+4|+c">You left out the factor one half. The numerator {m:y} is half of {m:2y}, the derivative of the denominator.</li><li data-if="2ln(y^2+4)+c;2ln|y^2+4|+c">You doubled. The numerator {m:y} is half of {m:2y}, so you multiply by one half, not by 2.</li></ul>
+      <div class="solution"><p>{m:int() frac(y, y^2+4) dy=frac(1, 2) int() frac(2y, y^2+4) dy=frac(1, 2) ln(y^2+4)+c}. The denominator is always positive, so no bars are needed.</p></div>
+    </div>
+    <div class="q" data-answers="1.10" data-mode="value">
+      <p class="qtext">A model is {m:y=A e^(k x)}. The value of y is 4 when {m:x=0}, and 36 when {m:x=2}. Find k to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} first, to find A. Then put {m:x=2} and use a logarithm. See <a href="exp-modelling.html">Exponential modelling</a>.</li><li>You get {m:e^(2k)=9}. Take the natural logarithm of both sides.</li></ol>
+      <ul class="wrong"><li data-if="2.20;2.2;ln(9);ln9">You found {m:2k=ln 9} and gave that as k. Divide by 2 to get k.</li><li data-if="4.5">You divided 9 by 2. From {m:e^(2k)=9}, take the logarithm of both sides first, then divide.</li></ul>
+      <div class="solution"><p>{m:x=0} gives {m:A=4}. Then {m:36=4 e^(2k)}, so {m:e^(2k)=9}. So {m:2k=ln 9} and {m:k=frac(ln 9, 2)=ln 3=1.10}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="15e^(3x)" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=5 e^(3x)}. Give {m:frac(dy, dx)}. Type it like 6e^(2x).</p>
+      <ol class="ladder"><li>The derivative of {m:e^(k x)} is {m:k e^(k x)}. See <a href="exp-modelling.html">Exponential modelling</a>.</li><li>The 5 stays in front. Multiply by the number in front of x.</li></ol>
+      <ul class="wrong"><li data-if="5e^(3x)">You left out the factor that the chain rule brings from the {m:3x}.</li><li data-if="15e^(2x)">You lowered the power by 1, as you would for {m:x^n}. The power of e does not change when you differentiate.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=5*3 e^(3x)=15 e^(3x)}. Notice that this is {m:3y}. You will use that idea in lesson 1.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2e^(2x)+c" data-mode="exact">
+      <p class="qtext">Find {m:int() 4 e^(2x) dx}. Include + c. Type it like 3e^(5x)+c.</p>
+      <ol class="ladder"><li>The integral of {m:e^(k x)} is {m:frac(1, k) e^(k x)}. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>Here k is 2, and the 4 stays in front.</li></ol>
+      <ul class="wrong"><li data-if="8e^(2x)+c">You multiplied by 2. Integrating divides by the number in front of x.</li><li data-if="4e^(2x)+c">You left out the division by 2. Differentiate your answer: you get {m:8 e^(2x)}.</li></ul>
+      <div class="solution"><p>{m:int() 4 e^(2x) dx=frac(4, 2) e^(2x)+c=2 e^(2x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="ln(y-3)+c;ln|y-3|+c" data-mode="exact">
+      <p class="qtext">Find {m:int() frac(1, y-3) dy}, for {m:y>3}. Include + c. Type it like ln(y-1)+c.</p>
+      <ol class="ladder"><li>The integral of {m:frac(1, u)} is {m:ln u}. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>The derivative of {m:y-3} is 1, so nothing else is needed.</li></ol>
+      <ul class="wrong"><li data-if="ln(y)+c;ln|y|+c">You took the logarithm of y only. The denominator of the fraction is {m:y-3}, so the logarithm is of {m:y-3}.</li><li data-if="ln(y-3);ln|y-3|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <div class="solution"><p>{m:int() frac(1, y-3) dy=ln(y-3)+c}, because {m:y>3} makes {m:y-3} positive.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. What a differential equation says</h2>
+    <p>A {term:differential-equation} is an equation with a derivative in it. {m:frac(dy, dx)=2x} is one. It tells you the gradient of a curve at every x, but not the curve. It is first order because the highest derivative in it is the first derivative.</p>
+    <p>You solve it by finding every function y that fits. For {m:frac(dy, dx)=2x}, integrating gives {m:y=x^2+c}. This is the {term:general-solution}. It has one arbitrary constant, so it describes a whole {term:family-of-solution-curves}, one curve for each value of c. Extra information, called an {term:initial-condition}, picks one curve. The result is a {term:particular-solution}.</p>
+    <figure class="figure-lg">{fig:differential-equations-family-direct}<figcaption>Three curves from the family y = x&sup2; + c. They are shifted up and down, so at the same x they have the same gradient, 2x. The solid curve passes through the marked point (1, 3). A worked example below finds its equation.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> solutions of a differential equation. <b>[Rebuild]</b></p>
+      <ul class="tick">
+        <li>If {m:frac(dy, dx)} is a function of x alone, integrate it. Add + c.</li>
+        <li>A general solution of a first-order equation has one arbitrary constant.</li>
+        <li>To find the particular solution, put the given x and y into the general solution and solve for the constant. Do this after you integrate, not before.</li>
+        <li>To check that a function is a solution, differentiate it. Put y and {m:frac(dy, dx)} into the equation. Both sides must be equal for every x.</li>
+        <li>If the question says &ldquo;for every value of A&rdquo;, the constant must disappear when you check.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a general solution and a particular solution</h3>
+      <p>Find the general solution of {m:frac(dy, dx)=2x}. Then find the particular solution with {m:y=3} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>Integrate: {m:y=x^2+c}. This is the general solution.</li>
+        <li>Put in {m:x=1} and {m:y=3}: {m:3=1+c}, so {m:c=2}.</li>
+        <li>The particular solution is {m:y=x^2+2}. This is the solid curve in the picture. It is the only curve of the family through the point {m:(1, 3)}.</li>
+      </ol>
+      <!-- The figure above shows this family and this curve. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a longer integral</h3>
+      <p>Find {m:y} given that {m:frac(dy, dx)=6x^2-4}, and {m:y=3} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>Integrate: {m:y=2x^3-4x+c}.</li>
+        <li>Put in {m:x=1}, {m:y=3}: {m:3=2-4+c}, so {m:c=5}.</li>
+        <li>So {m:y=2x^3-4x+5}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. The graph of a family is drawn above. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking a solution</h3>
+      <p>Show that {m:y=3 e^(2x)} is a solution of {m:frac(dy, dx)=2y}.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:frac(dy, dx)=6 e^(2x)}.</li>
+        <li>The right side is {m:2y=2*3 e^(2x)=6 e^(2x)}.</li>
+        <li>The two sides are equal for every x, so {m:y=3 e^(2x)} is a solution. This is a particular solution. The curves {m:y=A e^(2x)} are the general solution.</li>
+      </ol>
+      <!-- No figure: this is a check by differentiating. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant that must disappear</h3>
+      <p>Show that {m:y=A e^(-x)+2} is a solution of {m:frac(dy, dx)+y=2} for every value of A.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:frac(dy, dx)=-A e^(-x)}.</li>
+        <li>Add y: {m:frac(dy, dx)+y=-A e^(-x)+A e^(-x)+2=2}.</li>
+        <li>The result is 2 for every A, so the equation holds.</li>
+      </ol>
+      <!-- No figure: this is a check by differentiating. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:y} given that {m:frac(dy, dx)=3x^2+2}, and {m:y=4} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>Integrate: {m:y=} <span class="blank" data-answers="x^3+2x" data-mode="exact">___</span> {m:+c}.</li>
+        <li>Put in {m:x=1} and {m:y=4}: {m:4=1+2+c}, so {m:c=} <span class="blank" data-answers="1">___</span>.</li>
+        <li>So the particular solution is {m:y=x^3+2x+1}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y=x^3+2x+c}. Then {m:4=1+2+c} gives {m:c=1}. Differentiate {m:x^3+2x+1}: you get {m:3x^2+2}, and at {m:x=1} the value of y is {m:1+2+1=4}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what a differential equation says</h2>
+    <div class="q" data-answers="x^4-3x^2+c" data-mode="exact">
+      <p class="qtext">Find the general solution of {m:frac(dy, dx)=4x^3-6x}. Give y in terms of x. Include + c. Type it like x^3+5x+c.</p>
+      <ol class="ladder"><li>Integrate each term. Add 1 to the power, then divide by the new power.</li><li>The term {m:-6x} has power 1, so the new power is 2.</li></ol>
+      <ul class="wrong"><li data-if="x^4-6x^2+c">You added 1 to the power of {m:-6x} but did not divide by the new power 2.</li><li data-if="12x^2-6">You differentiated. Integrating adds 1 to each power and divides by the new power.</li><li data-if="x^4-3x^2">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <div class="solution"><p>{m:y=int() (4x^3-6x) dx=x^4-3x^2+c}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Given that {m:frac(dy, dx)=3x^2-2x} and {m:y=5} when {m:x=1}, find the value of y when {m:x=2}. Type only the number.</p>
+      <ol class="ladder"><li>Find the general solution first. Then use {m:x=1}, {m:y=5} to find c.</li><li>The general solution is {m:y=x^3-x^2+c}.</li></ol>
+      <ul class="wrong"><li data-if="4">You left out the constant. The general solution is {m:y=x^3-x^2+c}, and the condition {m:y=5} when {m:x=1} gives its value.</li><li data-if="8">You put {m:x=2} into {m:frac(dy, dx)}. That gives the gradient at {m:x=2}, not the value of y.</li></ul>
+      <div class="solution"><p>{m:y=x^3-x^2+c}. With {m:x=1}, {m:y=5}: {m:5=1-1+c}, so {m:c=5}. Then {m:y=x^3-x^2+5}, and at {m:x=2}, {m:y=8-4+5=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which function is a solution of {m:frac(dy, dx)=2y}?</p>
+      <ul class="options">
+        <li data-correct>y = 5e^(2x)</li>
+        <li data-why="Its derivative is 10e^(5x). That is 5 times y, not 2 times y.">y = 2e^(5x)</li>
+        <li data-why="Its derivative is 2x. The right side, 2y, is 2x^2. The two sides are not equal.">y = x^2</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate each function. Compare the result with 2 times the function.</li><li>The derivative must be 2 times y for every x.</li></ol>
+      <div class="solution"><p>For {m:y=5 e^(2x)}, {m:frac(dy, dx)=10 e^(2x)=2y}. The other two do not fit.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The function {m:y=A e^(-3x)+2} is a solution of {m:frac(dy, dx)=a-3y} for every value of A. Find the number a. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate. Then write {m:A e^(-3x)} in terms of y, using the solution itself.</li><li>From the solution, {m:A e^(-3x)=y-2}.</li></ol>
+      <ul class="wrong"><li data-if="2">You took a to be the constant 2 in the solution. Put both {m:frac(dy, dx)} and y into the equation and match the constant terms.</li><li data-if="-6">You wrote {m:A e^(-3x)} as {m:y+2}. It is {m:y-2}, because the solution is {m:A e^(-3x)} plus 2.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-3A e^(-3x)=-3(y-2)=6-3y}. So {m:a=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curves {m:y=x^2+c}, for different values of c, all solve {m:frac(dy, dx)=2x}. What do they have in common?</p>
+      <ul class="options">
+        <li data-correct>At the same value of x, they all have the same gradient</li>
+        <li data-why="Only the curve with c = 0 passes through the origin. The others are shifted up or down.">They all pass through the origin</li>
+        <li data-why="The lowest point of y = x^2 + c has y-value c. Each curve has a different lowest value.">They all have the same lowest value</li>
+      </ul>
+      <ol class="ladder"><li>What does the equation {m:frac(dy, dx)=2x} say about the gradient?</li><li>Does the letter c appear in the equation {m:frac(dy, dx)=2x}?</li></ol>
+      <div class="solution"><p>{m:frac(dy, dx)=2x} does not contain c. At any x, every curve in the family has gradient {m:2x}. The curves are copies of one curve shifted up or down.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Separating the variables</h2>
+    <p>Most equations you meet have y on the right, such as {m:frac(dy, dx)=3y}. You cannot integrate {m:3y} with respect to x, because y changes with x. The method is to move every y to one side with dy, and every x to the other side with dx. Then each side can be integrated on its own.</p>
+    <p>This works when {m:frac(dy, dx)} is a function of x multiplied by a function of y. The equation is a {term:separable-variables}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> separating the variables. <b>[Rebuild]</b></p>
+      <ul class="tick">
+        <li>Write {m:frac(dy, dx)=f(x) g(y)}. Divide by {m:g(y)} and treat {m:dy} and {m:dx} as separate: {m:frac(1, g(y)) dy=f(x) dx}.</li>
+        <li>Put an integral sign on each side: {m:int() frac(1, g(y)) dy=int() f(x) dx}.</li>
+        <li>Integrate both sides. Put one + c, on one side only. Two constants would join into one.</li>
+        <li>Use the given condition to find c. Then rearrange to y = &hellip; if the question asks for it.</li>
+        <li>A solution of {m:frac(dy, dx)=k y} always has the form {m:y=A e^(k x)}. After a logarithm, write {m:e^(k x+c)=e^c*e^(k x)=A e^(k x)}.</li>
+        <li>Dividing by {m:g(y)} hides any solution where {m:g(y)=0}. Such a solution is a {term:constant-solution}. Check whether the general solution already includes it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the equation of exponential growth</h3>
+      <p>Solve {m:frac(dy, dx)=3y}, given that {m:y=2} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:frac(1, y) dy=3 dx}. Integrate: {m:ln(abs(y))=3x+c}.</li>
+        <li>Then {m:abs(y)=e^c e^(3x)}, so {m:y=A e^(3x)}, where A is any number.</li>
+        <li>Put in {m:x=0}, {m:y=2}: {m:A=2}. So {m:y=2 e^(3x)}.</li>
+      </ol>
+      <!-- No figure: the graph of an exponential is drawn in Exponential modelling. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product of x and y</h3>
+      <p>Solve {m:frac(dy, dx)=x y}, for {m:y>0}, given that {m:y=2} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:frac(1, y) dy=x dx}. Integrate: {m:ln y=frac(x^2, 2)+c}.</li>
+        <li>So {m:y=A e^(x^2/2)}. Put in {m:x=0}, {m:y=2}: {m:A=2}.</li>
+        <li>The solution is {m:y=2 e^(x^2/2)}. Check: {m:frac(dy, dx)=2 e^(x^2/2)*x=x y}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of y</h3>
+      <p>Solve {m:frac(dy, dx)=2x y^2}, given that {m:y=1} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:y^(-2) dy=2x dx}. Integrate: {m:-frac(1, y)=x^2+c}.</li>
+        <li>Put in {m:x=0}, {m:y=1}: {m:-1=c}. So {m:-frac(1, y)=x^2-1}.</li>
+        <li>Rearrange: {m:y=frac(1, 1-x^2)}. The formula breaks down at {m:x=1} and {m:x=-1}. The solution that starts at {m:(0, 1)} is the part of the curve between those two lines.</li>
+      </ol>
+      <!-- The figure below shows this curve. -->
+    </div>
+    <figure class="figure-lg">{fig:differential-equations-reciprocal-solution}<figcaption>The solution of {m:frac(dy, dx)=2x y^2} that passes through (0, 1). The curve climbs towards the dashed lines x = &minus;1 and x = 1 and never reaches them. The solution stops being a single curve there.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a constant is added to y</h3>
+      <p>Solve {m:frac(dy, dx)=2(y+1)}, given that {m:y=2} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:frac(1, y+1) dy=2 dx}. Integrate: {m:ln(abs(y+1))=2x+c}.</li>
+        <li>So {m:y+1=A e^(2x)}. Put in {m:x=0}, {m:y=2}: {m:3=A}.</li>
+        <li>The solution is {m:y=3 e^(2x)-1}. The line {m:y=-1} is a constant solution, and it is in the general solution {m:y=A e^(2x)-1} when {m:A=0}.</li>
+      </ol>
+      <!-- No figure: the graph is an exponential shifted down by 1. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:frac(dy, dx)=3x^2 y}, given that {m:y=5} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:frac(1, y) dy=} <span class="blank" data-answers="3x^2" data-mode="exact">___</span> {m:dx}.</li>
+        <li>Integrate: {m:ln y=} <span class="blank" data-answers="x^3" data-mode="exact">___</span> {m:+c}. Then {m:y=A e^(x^3)}.</li>
+        <li>Put in {m:x=0}, {m:y=5}: {m:A=} <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y=5 e^(x^3)}. Differentiate it: {m:5 e^(x^3)*3x^2=3x^2 y}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: separating the variables</h2>
+    <div class="q" data-answers="3e^(5x)" data-mode="exact">
+      <p class="qtext">Solve {m:frac(dy, dx)=5y}, given that {m:y=3} when {m:x=0}. Give y in terms of x. Type it like 2e^(4x).</p>
+      <ol class="ladder"><li>Separate: {m:frac(1, y) dy=5 dx}. Integrate both sides.</li><li>You get {m:ln y=5x+c}. Then write {m:y=A e^(5x)}.</li></ol>
+      <ul class="wrong"><li data-if="3e^(x/5)">You integrated {m:5 dx} as {m:frac(x, 5)}. Integrating 5 with respect to x gives {m:5x}.</li><li data-if="5e^(3x)">You swapped the two numbers. The 3 is the starting value A, and the 5 is the number in front of x.</li><li data-if="e^(5x)+3">You added the constant at the end. Taking e of {m:5x+c} gives {m:e^c e^(5x)}, so A multiplies the exponential.</li></ul>
+      <div class="solution"><p>{m:int() frac(1, y) dy=int() 5 dx} gives {m:ln y=5x+c}, so {m:y=A e^(5x)}. At {m:x=0}, {m:y=3}, so {m:A=3}. The solution is {m:y=3 e^(5x)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Given that {m:frac(dy, dx)=frac(x, y)}, with {m:y>0}, and {m:y=5} when {m:x=3}, find the value of y when {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>Separate: {m:y dy=x dx}. Integrate both sides, then put in {m:x=3}, {m:y=5}.</li><li>Both sides have a factor one half, so the equation is {m:y^2=x^2+C}.</li></ol>
+      <ul class="wrong"><li data-if="sqrt(7);2.65;2.646">You integrated {m:x dx} as {m:x^2}, with no factor one half, but {m:y dy} as {m:frac(y^2, 2)}. Both integrals have a factor one half.</li><li data-if="-4">You took the negative square root. The question says {m:y>0}, and y is 5 at the start.</li><li data-if="16">You gave {m:y^2}, not y. Take the square root.</li></ul>
+      <div class="solution"><p>{m:y dy=x dx} gives {m:frac(y^2, 2)=frac(x^2, 2)+c}, so {m:y^2=x^2+C}. With {m:x=3}, {m:y=5}: {m:25=9+C}, so {m:C=16}. When {m:x=0}, {m:y^2=16}, and {m:y=4}, because {m:y>0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the correct first step in separating the variables of {m:frac(dy, dx)=x e^y}?</p>
+      <ul class="options">
+        <li data-correct>e^(-y) dy = x dx</li>
+        <li data-why="Dividing both sides by e^y puts e^(-y) next to dy. It does not leave e^y there.">e^y dy = x dx</li>
+        <li data-why="That leaves e^y on the right with x. All the y terms must be on the same side as dy.">dy = x e^y dx</li>
+      </ul>
+      <ol class="ladder"><li>All the y terms go with dy, and all the x terms go with dx.</li><li>What do you do to both sides to move {m:e^y} away from the x?</li></ol>
+      <div class="solution"><p>Divide both sides by {m:e^y} and multiply by dx. This gives {m:e^(-y) dy=x dx}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Given that {m:frac(dy, dx)=y-3} and {m:y=5} when {m:x=0}, find the value of y when {m:x=ln 3}. Type only the number.</p>
+      <ol class="ladder"><li>Separate: {m:frac(1, y-3) dy=dx}. Integrate, and write {m:y-3} as an exponential.</li><li>The general solution has the form {m:y-3=A e^x}. Use {m:x=0}, {m:y=5} to find A.</li></ol>
+      <ul class="wrong"><li data-if="18">You used 5 as A. The solution is {m:y-3=A e^x}, so A is the starting value of {m:y-3}, not of y.</li><li data-if="15">You integrated {m:frac(1, y-3)} as {m:ln y}. The logarithm is of {m:y-3}.</li></ul>
+      <div class="solution"><p>{m:ln(abs(y-3))=x+c}, so {m:y-3=A e^x}. At {m:x=0}, {m:y=5}: {m:2=A}. So {m:y=3+2 e^x}, and at {m:x=ln 3}, {m:e^x=3}, so {m:y=3+6=9}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Harder integrals and awkward constants</h2>
+    <p>After you separate, the integrals may need more work. You may meet a power of y with a fraction, a product that needs a substitution, or a logarithm that you must write as one term. This lesson shows you what to do in each case.</p>
+    <div class="key">
+      <p><b>Key idea:</b> integrals that follow a separation. <b>[Rebuild]</b></p>
+      <ul class="tick">
+        <li>A power of y: write the root as a power and add 1, as for any power. {m:int() y^(-1/2) dy=2y^(1/2)}.</li>
+        <li>An integral that needs a substitution: use the method from <a href="integration-substitution.html">Integration by substitution</a>. For {m:int() x e^(x^2) dx}, take {m:u=x^2}.</li>
+        <li>Two logarithms: if the constant is a logarithm, write it as {m:ln A}. Then {m:ln y=ln(x+1)+ln A} gives {m:y=A(x+1)}, by the product law.</li>
+        <li>An exponential on the left: {m:int() e^y dy=e^y}. Then take the natural logarithm of both sides to get y.</li>
+        <li>Find the constant after you integrate. State where the solution is defined, if the question asks.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a substitution</h3>
+      <p>Solve {m:frac(dy, dx)=frac(x e^(x^2), y)}, given that {m:y=2} when {m:x=0}, and {m:y>0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:y dy=x e^(x^2) dx}. The left side gives {m:frac(y^2, 2)}.</li>
+        <li>For the right side, let {m:u=x^2}, so {m:x dx=frac(1, 2) du}. The integral is {m:frac(1, 2) e^(x^2)}.</li>
+        <li>So {m:y^2=e^(x^2)+C}. Put in {m:x=0}, {m:y=2}: {m:4=1+C}, so {m:C=3}. The solution is {m:y^2=e^(x^2)+3}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square root</h3>
+      <p>Solve {m:frac(dy, dx)=2 sqrt(y)}, given that {m:y=4} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:y^(-1/2) dy=2 dx}. Integrate: {m:2 y^(1/2)=2x+c}.</li>
+        <li>So {m:sqrt(y)=x+k}, where {m:k=frac(c, 2)}. Put in {m:x=0}, {m:y=4}: {m:2=k}.</li>
+        <li>So {m:sqrt(y)=x+2} and {m:y=(x+2)^2}. The line {m:y=0} is also a solution, and no choice of the constant gives it.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm on each side</h3>
+      <p>Solve {m:frac(dy, dx)=frac(y, x+1)}, given that {m:y=6} when {m:x=2}, for {m:x>-1} and {m:y>0}.</p>
+      <ol class="steps">
+        <li>Separate: {m:frac(1, y) dy=frac(1, x+1) dx}. Integrate: {m:ln y=ln(x+1)+ln A}.</li>
+        <li>Combine: {m:ln y=ln(A(x+1))}, so {m:y=A(x+1)}.</li>
+        <li>Put in {m:x=2}, {m:y=6}: {m:6=3A}, so {m:A=2}. The solution is {m:y=2(x+1)}.</li>
+      </ol>
+      <!-- No figure: the solution is a straight line. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: e to the power of minus y</h3>
+      <p>Solve {m:frac(dy, dx)=e^(x-y)}, given that {m:y=ln 2} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>Write {m:e^(x-y)=e^x*e^(-y)}. Separate: {m:e^y dy=e^x dx}.</li>
+        <li>Integrate: {m:e^y=e^x+c}. Put in {m:x=0}, {m:y=ln 2}: {m:2=1+c}, so {m:c=1}.</li>
+        <li>Take logarithms: {m:y=ln(e^x+1)}. Check at {m:x=0}: {m:y=ln 2}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:frac(dy, dx)=frac(2y, x+1)}, given that {m:y=12} when {m:x=1}, for {m:x>-1} and {m:y>0}.</p>
+      <ol class="steps">
+        <li>Separate and integrate: {m:ln y=} <span class="blank" data-answers="2" data-mode="exact">___</span> {m:ln(x+1)+c}.</li>
+        <li>Write the constant as {m:ln A}. Then {m:y=A(x+1)^2}: the power is <span class="blank" data-answers="2">___</span>.</li>
+        <li>Put in {m:x=1}, {m:y=12}: {m:12=4A}, so {m:A=} <span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y=3(x+1)^2}. Differentiate it: {m:6(x+1)=frac(2*3(x+1)^2, x+1)=frac(2y, x+1)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: harder integrals and awkward constants</h2>
+    <div class="q" data-answers="ln(x^2+1)" data-mode="exact">
+      <p class="qtext">Solve {m:frac(dy, dx)=2x e^(-y)}, given that {m:y=0} when {m:x=0}. Give y in terms of x. Type it like ln(x^2+4).</p>
+      <ol class="ladder"><li>Separate: {m:e^y dy=2x dx}. Integrate, then use the condition to find the constant.</li><li>You get {m:e^y=x^2+c}. Put in {m:x=0}, {m:y=0}, and remember {m:e^0=1}.</li></ol>
+      <ul class="wrong"><li data-if="ln(x^2)">You took the constant to be 0. At {m:x=0}, {m:y=0}, the left side {m:e^0} is 1, not 0.</li><li data-if="x^2+1">You found {m:e^y=x^2+1} and stopped. To get y, take the natural logarithm of both sides.</li></ul>
+      <div class="solution"><p>{m:e^y dy=2x dx} gives {m:e^y=x^2+c}. With {m:x=0}, {m:y=0}: {m:1=c}. So {m:e^y=x^2+1} and {m:y=ln(x^2+1)}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Given that {m:frac(dy, dx)=3 sqrt(y)} and {m:y=1} when {m:x=0}, find the value of y when {m:x=2}. Type only the number.</p>
+      <ol class="ladder"><li>Separate: {m:y^(-1/2) dy=3 dx}. The integral of {m:y^(-1/2)} has a factor from the new power.</li><li>You get {m:2 sqrt(y)=3x+c}. Find c, then put in {m:x=2}.</li></ol>
+      <ul class="wrong"><li data-if="49">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="32">You squared only the numerator of {m:sqrt(y)=frac(3x+2, 2)}. The denominator 2 must be squared too.</li></ul>
+      <div class="solution"><p>{m:2 sqrt(y)=3x+c}. With {m:x=0}, {m:y=1}: {m:2=c}. So {m:sqrt(y)=frac(3x+2, 2)}. At {m:x=2}, {m:sqrt(y)=4}, so {m:y=16}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Given that {m:frac(dy, dx)=frac(y, 2x+1)}, for {m:x>0} and {m:y>0}, and {m:y=6} when {m:x=4}, find the value of y when {m:x=12}. Type only the number.</p>
+      <ol class="ladder"><li>Separate: {m:frac(1, y) dy=frac(1, 2x+1) dx}. The integral of {m:frac(1, 2x+1)} has a factor from the 2.</li><li>You get {m:ln y=frac(1, 2) ln(2x+1)+ln A}, which gives {m:y=A sqrt(2x+1)}.</li></ol>
+      <ul class="wrong"><li data-if="50/3;16.7;16.67">You integrated {m:frac(1, 2x+1)} as {m:ln(2x+1)}, with no factor one half. Dividing by the 2 in front of x gives the half.</li><li data-if="30">You took A to be 6, the value of y. A multiplies {m:sqrt(2x+1)}, and that square root is not 1 at the start.</li></ul>
+      <div class="solution"><p>{m:ln y=frac(1, 2) ln(2x+1)+c} gives {m:y=A sqrt(2x+1)}. With {m:x=4}, {m:y=6}: {m:6=3A}, so {m:A=2}. At {m:x=12}, {m:y=2 sqrt(25)=10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You have reached {m:ln y=2x+c}. Which gives y in terms of x?</p>
+      <ul class="options">
+        <li data-correct>y = Ae^(2x)</li>
+        <li data-why="Taking e of both sides gives y = e^(2x + c) = e^(2x) times e^c. The constant multiplies the exponential. It is not added.">y = e^(2x) + c</li>
+        <li data-why="The 2x is in the power of e, so it cannot come out as a factor. The exponential e^(2x + c) is e^c times e^(2x).">y = 2xe^c</li>
+      </ul>
+      <ol class="ladder"><li>Take e to the power of both sides. Use the rule for adding powers.</li><li>{m:e^(a+b)=e^a*e^b}.</li></ol>
+      <div class="solution"><p>{m:y=e^(2x+c)=e^c*e^(2x)}. Write {m:A=e^c}, so {m:y=A e^(2x)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Forming a differential equation from a story</h2>
+    <p>A modelling question gives you words, not symbols. Your first job is to turn the words into an equation. A sentence about how fast something changes is a sentence about a derivative. The phrase to look for is &ldquo;rate of change&rdquo;, and the phrases &ldquo;grows at&rdquo;, &ldquo;decreases at&rdquo; and &ldquo;flows in at&rdquo;.</p>
+    <div class="key">
+      <p><b>Key idea:</b> from words to symbols. <b>[Rebuild]</b></p>
+      <ul class="tick">
+        <li>&ldquo;The rate of change of P with respect to t&rdquo; means {m:frac(dP, dt)}.</li>
+        <li>&ldquo;is proportional to P&rdquo; means &ldquo;equals a constant times P&rdquo;: {m:frac(dP, dt)=k P}. &ldquo;Inversely proportional to P&rdquo; means {m:frac(dP, dt)=frac(k, P)}.</li>
+        <li>Decide the sign. If the quantity is increasing, {m:frac(dP, dt)} is positive. If it is decreasing, {m:frac(dP, dt)} is negative, so write {m:-k P} and keep {m:k>0}.</li>
+        <li>For a rate in and a rate out, write {m:frac(dV, dt)="rate in"-"rate out"}. The rate out may depend on V.</li>
+        <li>If a question gives one value of the rate and one value of the quantity, put both in. This finds k.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: growth</h3>
+      <p>A population P of insects grows at a rate proportional to P. Write a differential equation.</p>
+      <ol class="steps">
+        <li>The rate of change of P with respect to time t is {m:frac(dP, dt)}.</li>
+        <li>It is proportional to P, and P is growing, so {m:frac(dP, dt)=k P} with {m:k>0}.</li>
+      </ol>
+      <!-- No figure: this forms an equation. The solution is drawn in lesson 5. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: decay</h3>
+      <p>The mass x of a radioactive substance decreases at a rate proportional to the mass remaining. Write a differential equation.</p>
+      <ol class="steps">
+        <li>The rate of change of x is {m:frac(dx, dt)}. The mass is decreasing, so this is negative.</li>
+        <li>Write {m:frac(dx, dt)=-k x}, with {m:k>0}. The minus sign says that x is falling.</li>
+      </ol>
+      <!-- No figure: this forms an equation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: cooling</h3>
+      <p>A drink is at temperature {m:theta} degrees Celsius in a room at 20 degrees. It cools at a rate proportional to the difference between its temperature and the room temperature. Write a differential equation.</p>
+      <ol class="steps">
+        <li>The difference is {m:theta-20}. It is positive while the drink is hotter than the room.</li>
+        <li>The drink is cooling, so the rate is negative: {m:frac(d theta, dt)=-k(theta-20)}, with {m:k>0}.</li>
+      </ol>
+      <!-- No figure: this forms an equation. The cooling curve is drawn in lesson 5. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rate in and a rate out</h3>
+      <p>Water flows into a tank at 8 litres per minute. It leaks out at a rate proportional to the volume V litres in the tank. Write a differential equation.</p>
+      <ol class="steps">
+        <li>Rate in: 8. Rate out: {m:k V}, which is proportional to V.</li>
+        <li>The volume changes at the rate in minus the rate out: {m:frac(dV, dt)=8-k V}.</li>
+      </ol>
+      <!-- No figure: this forms an equation. The tank is drawn in lesson 5. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding k from one reading</h3>
+      <p>A population grows at a rate proportional to P, so {m:frac(dP, dt)=k P}. When {m:P=500}, the population grows by 40 each day. Find k.</p>
+      <ol class="steps">
+        <li>The rate of change is 40, and P is 500. Put them in: {m:40=k*500}.</li>
+        <li>So {m:k=frac(40, 500)=0.08}. The units are per day.</li>
+      </ol>
+      <!-- No figure: this is one substitution. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The speed v of a car decreases at a rate proportional to v. When {m:v=20} metres per second, the speed is falling at 3 metres per second every second. Write an equation, and find k.</p>
+      <ol class="steps">
+        <li>The speed is decreasing, so {m:frac(dv, dt)=} <span class="blank" data-answers="-kv;-k*v;-k v" data-mode="exact">___</span>.</li>
+        <li>Put in {m:frac(dv, dt)=-3} and {m:v=} <span class="blank" data-answers="20">___</span>: {m:-3=-k*20}.</li>
+        <li>So {m:k=} <span class="blank" data-answers="0.15;3/20">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dv, dt)=-k v}, and {m:-3=-20k} gives {m:k=frac(3, 20)=0.15}. The rate is negative because the car is slowing down.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: forming a differential equation</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The number N of bacteria grows at a rate proportional to N. Which equation models this, with {m:k>0}?</p>
+      <ul class="options">
+        <li data-correct>dN/dt = kN</li>
+        <li data-why="This says the rate is inversely proportional to N: the rate gets smaller as N gets larger. The question says proportional.">dN/dt = k/N</li>
+        <li data-why="This says N itself is proportional to t, so N is a straight line through the origin. The sentence is about the rate of change of N.">N = kt</li>
+      </ul>
+      <ol class="ladder"><li>Find the words &ldquo;rate of change&rdquo;. Which symbol is that?</li><li>Then decide what the rate is proportional to.</li></ol>
+      <div class="solution"><p>The rate of change of N is {m:frac(dN, dt)}. Proportional to N means a constant times N. So {m:frac(dN, dt)=k N}.</p></div>
+    </div>
+    <div class="q" data-answers="0.075" data-mode="value">
+      <p class="qtext">The mass m grams of a drug in the blood decreases at a rate proportional to m, so {m:frac(dm, dt)=-k m}, with {m:k>0}. When {m:m=80}, the mass is decreasing at 6 grams per hour. Find k. Type only the number.</p>
+      <ol class="ladder"><li>The rate of change is {m:-6}, because the mass is falling. Put it and m into the equation.</li><li>{m:-6=-k*80}.</li></ol>
+      <ul class="wrong"><li data-if="13.3;40/3;13.33">You divided 80 by 6. The rate equals k times m, so k is the rate divided by m.</li><li data-if="480">You multiplied 6 by 80. The rate equals k times m, so you divide the rate by m.</li></ul>
+      <div class="solution"><p>{m:-6=-k*80}, so {m:k=frac(6, 80)=0.075}.</p></div>
+    </div>
+    <div class="q" data-answers="0.06" data-mode="value">
+      <p class="qtext">A cup of coffee at {m:theta} degrees cools in a room at 20 degrees, with {m:frac(d theta, dt)=-k(theta-20)}. When {m:theta=50}, the coffee is cooling at 1.8 degrees per minute. Find k. Type only the number.</p>
+      <ol class="ladder"><li>The rate of change is {m:-1.8}. Put in {m:theta=50}, but remember the bracket.</li><li>The bracket {m:theta-20} is the temperature above the room.</li></ol>
+      <ul class="wrong"><li data-if="0.036;9/250">You divided by the temperature 50. The rate depends on the difference {m:theta-20}, not on the temperature itself.</li></ul>
+      <div class="solution"><p>{m:-1.8=-k(50-20)=-30k}, so {m:k=frac(1.8, 30)=0.06}.</p></div>
+    </div>
+    <div class="q" data-answers="0.05" data-mode="value">
+      <p class="qtext">Water flows into a tank at 6 litres per minute and leaks out at a rate proportional to the volume V, so {m:frac(dV, dt)=6-k V}. When {m:V=40}, the leak is 2 litres per minute. Find k. Type only the number.</p>
+      <ol class="ladder"><li>The leak is the part {m:k V}. It is not the whole of {m:frac(dV, dt)}.</li><li>The leak is 2 litres per minute when {m:V=40}.</li></ol>
+      <ul class="wrong"><li data-if="20">You divided 40 by 2. The leak equals k times V, so k is the leak divided by V.</li><li data-if="0.1">You took 2 as the net rate {m:frac(dV, dt)}. The 2 is the leak alone, {m:k V}.</li></ul>
+      <div class="solution"><p>The leak is {m:k V=2} when {m:V=40}, so {m:k=frac(2, 40)=0.05}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Solving a model and reading the answer</h2>
+    <p>Now you put it all together. You form the equation, separate and integrate, use the information to find A and k, and then answer the question in the words of the story. The last step matters. A number or a formula is not an answer until you say what it means.</p>
+    <figure class="figure-lg">{fig:differential-equations-cooling}<figcaption>A drink cools in a room at 20 degrees. The curve starts at the marked point (0, 80) and passes through the marked point (10, 50). It falls towards the dashed line &theta; = 20. A worked example below finds its equation.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> solving a model. <b>[Rebuild]</b></p>
+      <ul class="tick">
+        <li>Form the equation. Separate the variables and integrate. Write the solution with one constant A.</li>
+        <li>Use the readings: each pair of values gives one equation. With A and k both unknown, you need two readings.</li>
+        <li>For {m:frac(dy, dt)=-k(y-a)}, the solution is {m:y-a=A e^(-k t)}. The graph approaches {m:y=a}, the constant solution.</li>
+        <li>As time grows, {m:e^(-k t)} tends to 0. The limiting value is the value where the rate of change is 0. Find it by setting the derivative to 0.</li>
+        <li>Say what the answer means. Check that it is sensible. Then say where the model is weak: for example, a population cannot grow for ever.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: growth, with two readings</h3>
+      <p>A population satisfies {m:frac(dP, dt)=k P}. It is 200 when {m:t=0} and 300 when {m:t=2}, with t in hours. Find the population when {m:t=6}.</p>
+      <ol class="steps">
+        <li>The solution is {m:P=A e^(k t)}. At {m:t=0}, {m:A=200}.</li>
+        <li>At {m:t=2}: {m:300=200 e^(2k)}, so {m:e^(2k)=1.5}.</li>
+        <li>At {m:t=6}: {m:e^(6k)=(e^(2k))^3=1.5^3=3.375}, so {m:P=200*3.375=675}.</li>
+        <li>This model grows without limit. A real population runs out of food and space, so it is reliable only for a short time.</li>
+      </ol>
+      <!-- No figure: the graph of an exponential is drawn in Exponential modelling. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: cooling</h3>
+      <p>A drink cools in a room at 20 degrees, with {m:frac(d theta, dt)=-k(theta-20)}. Its temperature is 80 when {m:t=0} and 50 when {m:t=10}, with t in minutes. Find {m:theta} in terms of t, and the time at which it reaches 30 degrees. Give the time to 1 decimal place.</p>
+      <ol class="steps">
+        <li>Separate: {m:frac(1, theta-20) d theta=-k dt}. Integrate: {m:ln(theta-20)=-k t+c}. So {m:theta-20=A e^(-k t)}.</li>
+        <li>At {m:t=0}, {m:theta=80}: {m:A=60}. At {m:t=10}, {m:theta=50}: {m:30=60 e^(-10k)}, so {m:e^(-10k)=frac(1, 2)} and {m:k=frac(ln 2, 10)}.</li>
+        <li>So {m:theta=20+60 e^(-k t)}. For {m:theta=30}: {m:10=60 e^(-k t)}, so {m:e^(-k t)=frac(1, 6)} and {m:t=frac(ln 6, k)=frac(10 ln 6, ln 2)=25.8}, to 1 decimal place.</li>
+        <li>The temperature falls towards 20, the room temperature. It never goes below 20, which is sensible.</li>
+      </ol>
+      <!-- The figure above shows this curve. -->
+    </div>
+    <figure class="figure-lg">{fig:differential-equations-tank-family}<figcaption>Two solutions of the tank equation {m:frac(dV, dt)=8-0.2V}. The solid curve starts at the origin. The dashed curve starts at the marked point (0, 60). Both level off at the dashed line V = 40.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a tank with an inflow and a leak</h3>
+      <p>Water flows into a tank at 8 litres per minute and leaks out at a rate {m:0.2 V}, so {m:frac(dV, dt)=8-0.2V}. The tank starts empty. Find V in terms of t, and say what happens in the long run.</p>
+      <ol class="steps">
+        <li>Separate: {m:frac(1, 8-0.2V) dV=dt}. Integrate: {m:-5 ln(8-0.2V)=t+c}.</li>
+        <li>So {m:ln(8-0.2V)=-0.2t+c}, and {m:8-0.2V=A e^(-0.2t)}. At {m:t=0}, {m:V=0}: {m:A=8}.</li>
+        <li>Rearrange: {m:0.2V=8-8 e^(-0.2t)}, so {m:V=40-40 e^(-0.2t)}.</li>
+        <li>As t grows, {m:e^(-0.2t)} tends to 0, so V tends to 40. At {m:V=40} the rate is {m:8-0.2*40=0}: this is the constant solution. A tank that starts above 40 litres falls towards 40, as the dashed curve shows. The leak grows with V until it equals the inflow.</li>
+      </ol>
+      <!-- The figure above shows this solution and one with a different starting volume. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A drink cools in a room at 10 degrees, with {m:frac(d theta, dt)=-k(theta-10)}. Its temperature is 90 when {m:t=0} and 50 when {m:t=4}, with t in minutes. Find its temperature when {m:t=12}.</p>
+      <ol class="steps">
+        <li>The solution is {m:theta-10=A e^(-k t)}. At {m:t=0}, {m:theta-10=80}, so {m:A=} <span class="blank" data-answers="80">___</span>.</li>
+        <li>At {m:t=4}: {m:40=80 e^(-4k)}, so {m:e^(-4k)=} <span class="blank" data-answers="1/2;0.5" data-mode="exact">___</span>.</li>
+        <li>At {m:t=12}: {m:e^(-12k)=(e^(-4k))^3=frac(1, 8)}. So {m:theta=10+80*frac(1, 8)=} <span class="blank" data-answers="20">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The temperature is 20 degrees when {m:t=12}. The distance above the room halves every 4 minutes: 80, then 40, then 20, then 10. After 12 minutes it is 10 above the room, which is 20 degrees.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: solving a model and reading the answer</h2>
+    <div class="q" data-answers="1280" data-mode="value">
+      <p class="qtext">A population satisfies {m:frac(dP, dt)=k P}. It is 500 when {m:t=0} and 800 when {m:t=3}. Find the population when {m:t=6}. Type only the number.</p>
+      <ol class="ladder"><li>The solution is {m:P=500 e^(k t)}. Find {m:e^(3k)} from the second reading.</li><li>{m:e^(3k)=1.6}. The population is multiplied by this factor every 3 time units.</li></ol>
+      <ul class="wrong"><li data-if="1100">You added the same increase, 300, again. An exponential model multiplies P by the same factor over equal times. It does not add.</li></ul>
+      <div class="solution"><p>{m:800=500 e^(3k)} gives {m:e^(3k)=1.6}. Then {m:e^(6k)=1.6^2=2.56}, and {m:P=500*2.56=1280}.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">Water flows into a tank with {m:frac(dV, dt)=12-0.3V}. As t grows, V approaches a limiting value. Find it. Type only the number.</p>
+      <ol class="ladder"><li>In the long run V stops changing. What is {m:frac(dV, dt)} then?</li><li>Set the right side equal to 0 and solve for V.</li></ol>
+      <ul class="wrong"><li data-if="3.6">You multiplied 12 by 0.3. Set {m:12-0.3V=0} and solve for V: that is a division.</li><li data-if="0.025">You divided 0.3 by 12, the wrong way round. Set {m:frac(dV, dt)=0} and rearrange.</li></ul>
+      <div class="solution"><p>{m:frac(dV, dt)=0} gives {m:12-0.3V=0}, so {m:V=frac(12, 0.3)=40}.</p></div>
+    </div>
+    <div class="q" data-answers="11.0;11" data-mode="value">
+      <p class="qtext">A population satisfies {m:frac(dP, dt)=0.1P}, with {m:P=1000} when {m:t=0}. Find the time at which {m:P=3000}. Give your answer to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The solution is {m:P=1000 e^(0.1t)}. Put in {m:P=3000}.</li><li>You get {m:e^(0.1t)=3}. Use the natural logarithm to undo e.</li></ol>
+      <ul class="wrong"><li data-if="30">You divided 3 by 0.1. To solve {m:e^(0.1t)=3} you must take a logarithm of both sides first.</li><li data-if="4.8">You used the logarithm to base 10. The power of e needs the natural logarithm, ln.</li></ul>
+      <div class="solution"><p>{m:3000=1000 e^(0.1t)} gives {m:e^(0.1t)=3}. So {m:0.1t=ln 3} and {m:t=10 ln 3=11.0}, to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the tank model {m:V=40-40 e^(-0.2t)}, what does the number 40 in front of the exponential represent?</p>
+      <ul class="options">
+        <li data-correct>It is the volume that V approaches in the long run</li>
+        <li data-why="At t = 0, V = 40 - 40 = 0. The tank starts empty.">It is the volume of water at the start</li>
+        <li data-why="40 is a volume in litres, not a time. V comes closer and closer to 40 but never equals it.">It is the time the tank takes to fill</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=0} into the formula. Then let t become very large.</li><li>What happens to {m:e^(-0.2t)} as t grows?</li></ol>
+      <div class="solution"><p>When t is large, {m:e^(-0.2t)} is close to 0, so V is close to 40. The tank never holds more than 40 litres in this model, and it starts empty because {m:V=40-40=0} at {m:t=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A population is modelled by {m:P=200 e^(0.2t)}. Which comment about the model is right?</p>
+      <ul class="options">
+        <li data-correct>P grows without limit, so the model cannot be right for large t</li>
+        <li data-why="The power 0.2t is positive once t is above 0, so e^(0.2t) rises. The population grows.">P falls to 0 as t grows</li>
+        <li data-why="The model is exponential. Equal intervals of time multiply P by the same factor, so the graph is a curve, not a straight line.">P grows by the same amount every hour</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:e^(0.2t)} do as t gets large?</li><li>Think about whether a real population can do that.</li></ol>
+      <div class="solution"><p>{m:e^(0.2t)} grows without limit. Real populations are limited by food and space, so the model suits a short time only.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a family of curves back to its equation</h2>
+    <p>You have gone from an equation to its solutions. Now go the other way. Start from a family of curves and differentiate. Then remove the constant A, using the equation of the curve. What is left is a differential equation that every curve in the family satisfies.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>Solve {m:frac(dy, dx)=3y}. The general solution is {m:y=A e^(3x)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Start from {m:y=A e^(3x)}. Differentiate: {m:frac(dy, dx)=3A e^(3x)}. Replace {m:A e^(3x)} by y: {m:frac(dy, dx)=3y}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a family to an equation</h3>
+      <p>Find a differential equation satisfied by every curve {m:y=A(x+1)^2}.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:frac(dy, dx)=2A(x+1)}.</li>
+        <li>Remove A. From the family, {m:A=frac(y, (x+1)^2)}. So {m:frac(dy, dx)=frac(2y, x+1)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. -->
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4y" data-mode="exact">
+      <p class="qtext">Every curve in the family {m:y=A e^(4x)} satisfies an equation {m:frac(dy, dx)=f}, where f is an expression in y. Find f. Type it like 5y.</p>
+      <ol class="ladder"><li>Differentiate {m:y=A e^(4x)}. Then write the result in terms of y.</li><li>{m:A e^(4x)} is y.</li></ol>
+      <ul class="wrong"><li data-if="y">You left out the factor 4 that the chain rule brings when you differentiate {m:e^(4x)}.</li><li data-if="y/4">You divided by 4. Differentiating multiplies by the number in front of x.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=4A e^(4x)=4y}.</p></div>
+    </div>
+    <div class="q" data-answers="-y/x;-(y/x);-1*y/x;(-y)/x;-1/x*y;y/(-x)" data-mode="exact">
+      <p class="qtext">Every curve in the family {m:y=frac(A, x)} satisfies an equation for {m:frac(dy, dx)} in terms of x and y. Find it. Type it like 3y/x.</p>
+      <ol class="ladder"><li>Write {m:y=A x^(-1)} and differentiate. Then replace A.</li><li>The derivative is {m:-A x^(-2)}. From the family, {m:A=x y}.</li></ol>
+      <ul class="wrong"><li data-if="y/x">You lost the minus sign. The derivative of {m:x^(-1)} is {m:-x^(-2)}.</li><li data-if="-y/x^2">You replaced A by y. But {m:frac(A, x)} is y, so {m:frac(A, x^2)} is {m:frac(y, x)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-frac(A, x^2)=-frac(1, x)*frac(A, x)=-frac(y, x)}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The curve {m:y=A x^2} passes through the point {m:(3, 18)}. Find the value of {m:frac(dy, dx)} at that point. Type only the number.</p>
+      <ol class="ladder"><li>Put the point into the equation to find A. Then differentiate.</li><li>{m:18=A*9}.</li></ol>
+      <ul class="wrong"><li data-if="108">You used 18 as A. Put {m:x=3} and {m:y=18} into {m:y=A x^2} to find A first.</li><li data-if="6">You divided y by x. That is the gradient of the line from the origin to the point, not the gradient of the curve there.</li></ul>
+      <div class="solution"><p>{m:18=9A} gives {m:A=2}. Then {m:y=2x^2} and {m:frac(dy, dx)=4x}. At {m:x=3}, the gradient is 12.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> &ldquo;{m:frac(dy, dx)=2x y}, so {m:int() dy=int() 2x y dx=x^2 y+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She integrated 2xy as if y were a number. She must separate the variables first</li>
+        <li data-why="The integral of dy is y, and that part is right. The error is on the right side.">She should have written the left side as y^2</li>
+        <li data-why="Differentiating x^2 y gives 2xy plus x^2 dy/dx, so it is not an integral of 2xy. The working is wrong.">Nothing: it is correct</li>
+      </ul>
+      <ol class="ladder"><li>On the right, y depends on x. Can you integrate a product of x and y with respect to x?</li><li>Differentiate her answer {m:x^2 y}. Does it give {m:2x y}?</li></ol>
+      <div class="solution"><p>She cannot integrate y with respect to x, because y changes with x. The correct step is {m:frac(1, y) dy=2x dx}, giving {m:ln y=x^2+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Raj says:</b> &ldquo;{m:frac(dy, dx)=3y}, so {m:ln y=3x+c}, so {m:y=e^(3x)+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Taking e of both sides gives y = e^c times e^(3x), so the constant is a factor</li>
+        <li data-why="The integral of 3 with respect to x is 3x, so the line ln y = 3x + c is right.">He should have integrated 3 as 3x^2/2</li>
+        <li data-why="The integral of 1/y is ln y, and that part is right. The error is in the last step.">The integral of 1/y is not ln y</li>
+      </ul>
+      <ol class="ladder"><li>Take e to the power of both sides of {m:ln y=3x+c}.</li><li>{m:e^(3x+c)} is a product, not a sum.</li></ol>
+      <div class="solution"><p>{m:y=e^(3x+c)=e^c*e^(3x)=A e^(3x)}. Check {m:y=e^(3x)+c}: its derivative is {m:3 e^(3x)}, which is {m:3y-3c}, not {m:3y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Zoe says:</b> &ldquo;The mass m of a substance decreases at a rate proportional to m, so {m:frac(dm, dt)=k m}, with {m:k>0}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The mass is decreasing, so the rate is negative. It should be dm/dt = -km</li>
+        <li data-why="Proportional to m means a constant times m. Dividing by m would make the rate inversely proportional.">It should be dm/dt = k/m</li>
+        <li data-why="When k and m are both positive, k times m is positive, so this equation makes m grow. The sentence says it decreases.">Nothing: it is correct</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:frac(dm, dt)} positive or negative when m is decreasing?</li><li>Is {m:k m} positive or negative when {m:k>0} and {m:m>0}?</li></ol>
+      <div class="solution"><p>A decreasing quantity has a negative rate of change. With {m:k>0}, write {m:frac(dm, dt)=-k m}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2e^(3x^2)" data-mode="exact">
+      <p class="qtext">Solve {m:frac(dy, dx)=6x y}, for {m:y>0}, given that {m:y=2} when {m:x=0}. Give y in terms of x. Type it like 5e^(4x^2).</p>
+      <ol class="ladder"><li>Separate: {m:frac(1, y) dy=6x dx}. Integrate both sides.</li><li>The integral of {m:6x} is {m:3x^2}.</li></ol>
+      <ul class="wrong"><li data-if="2e^(6x^2)">You integrated {m:6x} as {m:6x^2}. Divide by the new power 2 to get {m:3x^2}.</li><li data-if="e^(3x^2)+2">You added the 2. The constant A multiplies the exponential, and you find A from {m:y=2} at {m:x=0}.</li></ul>
+      <div class="solution"><p>{m:ln y=3x^2+c}, so {m:y=A e^(3x^2)}. At {m:x=0}, {m:y=2}: {m:A=2}. So {m:y=2 e^(3x^2)}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Given that {m:frac(dy, dx)=frac(x, y)}, with {m:y>0}, and {m:y=3} when {m:x=0}, find the value of y when {m:x=4}. Type only the number.</p>
+      <ol class="ladder"><li>Separate: {m:y dy=x dx}. Integrate, then use the condition to find the constant.</li><li>You get {m:y^2=x^2+C}.</li></ol>
+      <ul class="wrong"><li data-if="4">You took the constant to be 0. Put {m:x=0}, {m:y=3} into {m:y^2=x^2+C}: the left side is {m:3^2}.</li><li data-if="25">You gave {m:y^2}, not y. Take the square root, and use the positive one because {m:y>0}.</li></ul>
+      <div class="solution"><p>{m:y^2=x^2+C}. With {m:x=0}, {m:y=3}: {m:C=9}. At {m:x=4}, {m:y^2=25}, so {m:y=5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.139" data-mode="value">
+      <p class="qtext">A population satisfies {m:frac(dP, dt)=k P}. It doubles every 5 hours. Find k to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>The solution is {m:P=A e^(k t)}. After 5 hours, P is twice its starting value.</li><li>{m:e^(5k)=2}.</li></ol>
+      <ul class="wrong"><li data-if="3.47;3.466">You multiplied ln 2 by 5. From {m:e^(5k)=2} you get {m:5k=ln 2}, so you divide by 5.</li><li data-if="0.4">You divided 2 by 5. From {m:e^(5k)=2} take the logarithm of both sides first.</li></ul>
+      <div class="solution"><p>{m:A e^(5k)=2A}, so {m:e^(5k)=2}. Then {m:5k=ln 2}, and {m:k=frac(ln 2, 5)=0.139}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="31.1" data-mode="value">
+      <p class="qtext">Water flows into a tank with {m:frac(dV, dt)=6-0.15V}, and {m:V=0} when {m:t=0}. The solution is {m:V=40-40 e^(-0.15t)}. Find V when {m:t=10}. Give your answer to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:t=10} into the formula. The power is {m:-1.5}.</li><li>{m:e^(-1.5)} is about 0.2231.</li></ol>
+      <ul class="wrong"><li data-if="8.9;8.93">You gave only {m:40 e^(-1.5)}. That is how far V is below 40, not V itself.</li></ul>
+      <div class="solution"><p>{m:V=40-40 e^(-1.5)=40-8.93=31.1}, to 1 decimal place.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <div class="q" data-answers="0.05" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A cup of tea is at temperature {m:theta} degrees Celsius at time t minutes. It cools in a room at 20 degrees, and {m:frac(d theta, dt)=-k(theta-20)}, where k is a positive constant. At {m:t=0}, {m:theta=80} and {m:frac(d theta, dt)=-3}. Find the value of k. Type only the number.</p>
+      <figure class="qfig-lg">{fig:differential-equations-q-cooling}</figure>
+      <ol class="ladder"><li>Put {m:theta=80} and {m:frac(d theta, dt)=-3} into the equation.</li><li>The bracket {m:theta-20} is not 80.</li></ol>
+      <ul class="wrong"><li data-if="0.0375;3/80">You divided by the temperature 80. The equation has the bracket {m:theta-20}, the temperature above the room.</li></ul>
+      <div class="solution"><p>{m:-3=-k(80-20)=-60k}, so {m:k=0.05}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:theta=80} and {m:frac(d theta, dt)=-3}</li><li><b>A1</b> for {m:k=0.05}</li></ul></div>
+    </div>
+    <div class="q" data-answers="20+60e^(-0.05t);60e^(-0.05t)+20;20+60e^(-t/20)" data-mode="exact" data-marks="5">
+      <p class="qtext"><b>(b)</b> [5 marks] Using {m:k=0.05}, solve the differential equation in part (a), with {m:theta=80} when {m:t=0}, to find {m:theta} in terms of t. Type it like 10+30e^(-0.1t).</p>
+      <ol class="ladder"><li>Separate: {m:frac(1, theta-20) d theta=-0.05 dt}. Integrate both sides.</li><li>The solution has the form {m:theta-20=A e^(-0.05t)}.</li></ol>
+      <ul class="wrong"><li data-if="80e^(-0.05t)">You integrated {m:frac(1, theta-20)} as {m:ln theta}. The logarithm is of {m:theta-20}.</li><li data-if="20+80e^(-0.05t)">You took A to be 80. A is the starting value of {m:theta-20}, which is the temperature above the room.</li><li data-if="60e^(-0.05t)">You found {m:theta-20=60 e^(-0.05t)} and gave that as {m:theta}. Add 20 to both sides.</li></ul>
+      <div class="solution"><p>{m:int() frac(1, theta-20) d theta=int() -0.05 dt} gives {m:ln(theta-20)=-0.05t+c}, so {m:theta-20=A e^(-0.05t)}. At {m:t=0}, {m:theta=80}: {m:A=60}. So {m:theta=20+60 e^(-0.05t)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:ln(theta-20)=-0.05t+c}</li><li><b>M1</b> for using {m:theta=80} when {m:t=0}</li><li><b>A1</b> for {m:theta=20+60 e^(-0.05t)}</li></ul></div>
+    </div>
+    <div class="q" data-answers="13.9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the time at which the tea cools to 50 degrees. Give your answer to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:theta=50} into {m:theta=20+60 e^(-0.05t)}. Subtract 20 before you take a logarithm.</li><li>You get {m:e^(-0.05t)=frac(1, 2)}.</li></ol>
+      <ul class="wrong"><li data-if="3.6;3.65">You divided 50 by 60. The equation is {m:50=20+60 e^(-0.05t)}, so subtract 20 from both sides first.</li><li data-if="0.03;0.035">You multiplied ln 2 by 0.05. From {m:e^(-0.05t)=frac(1, 2)} you get {m:-0.05t=-ln 2}, so you divide by 0.05.</li></ul>
+      <div class="solution"><p>{m:50=20+60 e^(-0.05t)} gives {m:e^(-0.05t)=frac(1, 2)}. So {m:-0.05t=ln(frac(1, 2))=-ln 2}, and {m:t=frac(ln 2, 0.05)=13.9}, to 1 decimal place.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:30=60 e^(-0.05t)}</li><li><b>M1</b> for taking natural logarithms</li><li><b>A1</b> for {m:13.9}</li></ul></div>
+    </div>
+    <div class="q" data-answers="(3x^2+4)^2/4;(1/4)(3x^2+4)^2;((3x^2+4)/2)^2;(3x^2/2+2)^2;(1.5x^2+2)^2;9x^4/4+6x^2+4;(9/4)x^4+6x^2+4;2.25x^4+6x^2+4" data-mode="exact" data-marks="5">
+      <p class="qtext"><b>(a)</b> [5 marks] The curve C satisfies {m:frac(dy, dx)=6x sqrt(y)}, for {m:y>0}, and passes through the point {m:(0, 4)}. Find y in terms of x. Type it like (2x^2+1)^2/9.</p>
+      <ol class="ladder"><li>Separate: {m:y^(-1/2) dy=6x dx}. Integrate both sides, then use the point to find the constant.</li><li>The left side gives {m:2 sqrt(y)}. At {m:x=0}, {m:sqrt(y)=2}.</li></ol>
+      <ul class="wrong"><li data-if="(3x^2+2)^2">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="(3x^2+4)^2/2">You squared only the numerator. Square the whole of your expression for {m:sqrt(y)}, denominator included.</li></ul>
+      <div class="solution"><p>{m:y^(-1/2) dy=6x dx} gives {m:2 sqrt(y)=3x^2+c}. At {m:(0, 4)}: {m:4=c}. So {m:sqrt(y)=frac(3x^2+4, 2)} and {m:y=frac((3x^2+4)^2, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:2 sqrt(y)=3x^2+c}</li><li><b>M1</b> for using {m:(0, 4)} to find c</li><li><b>A1</b> for {m:y=frac((3x^2+4)^2, 4)}</li></ul></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the gradient of the curve C in part (a) at the point where {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>Use the differential equation. You need y at {m:x=1}, from part (a).</li><li>At {m:x=1}, {m:sqrt(y)=frac(7, 2)}.</li></ol>
+      <ul class="wrong"><li data-if="42">You took {m:sqrt(y)} to be 7. From part (a), {m:sqrt(y)=frac(3x^2+4, 2)}, which has a division by 2.</li><li data-if="6">You left out {m:sqrt(y)}. The gradient is {m:6x sqrt(y)}, not {m:6x}.</li></ul>
+      <div class="solution"><p>At {m:x=1}, {m:sqrt(y)=frac(3+4, 2)=frac(7, 2)}. So {m:frac(dy, dx)=6*1*frac(7, 2)=21}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sqrt(y)=frac(7, 2)} at {m:x=1}</li><li><b>A1</b> for 21</li></ul></div>
+    </div>
+    <div class="q" data-answers="0.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Water flows into a tank at 5 litres per minute. It leaks out at a rate proportional to the volume V litres in the tank, so {m:frac(dV, dt)=5-k V}. When {m:V=20}, the leak is 2 litres per minute. Find the value of k. Type only the number.</p>
+      <ol class="ladder"><li>The leak is the part {m:k V}. Put in the values for the leak.</li><li>{m:k*20=2}.</li></ol>
+      <ul class="wrong"><li data-if="10">You divided 20 by 2. The leak equals k times V, so k is the leak divided by V.</li><li data-if="0.15;3/20">You took 2 as the net rate {m:frac(dV, dt)}. The 2 is the leak alone, {m:k V}.</li></ul>
+      <div class="solution"><p>The leak is {m:k V=2} when {m:V=20}, so {m:k=frac(2, 20)=0.1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:20k=2}</li><li><b>A1</b> for {m:k=0.1}</li></ul></div>
+    </div>
+    <div class="q" data-answers="50-50e^(-0.1t);50(1-e^(-0.1t));-50e^(-0.1t)+50;50-50e^(-t/10)" data-mode="exact" data-marks="5">
+      <p class="qtext"><b>(b)</b> [5 marks] The tank is empty when {m:t=0}. Using {m:k=0.1}, solve the differential equation {m:frac(dV, dt)=5-0.1V} to find V in terms of t. Type it like 20-20e^(-0.5t).</p>
+      <ol class="ladder"><li>Separate: {m:frac(1, 5-0.1V) dV=dt}. Integrate: the result has a factor from the 0.1.</li><li>You get {m:-10 ln(5-0.1V)=t+c}, and so {m:5-0.1V=A e^(-0.1t)}.</li></ol>
+      <ul class="wrong"><li data-if="5-5e^(-0.1t)">You found {m:5-0.1V=5 e^(-0.1t)} but did not divide by 0.1 when you rearranged for V.</li></ul>
+      <div class="solution"><p>{m:int() frac(1, 5-0.1V) dV=int() dt} gives {m:-10 ln(5-0.1V)=t+c}. So {m:5-0.1V=A e^(-0.1t)}. At {m:t=0}, {m:V=0}: {m:A=5}. Then {m:0.1V=5-5 e^(-0.1t)}, and {m:V=50-50 e^(-0.1t)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:5-0.1V=A e^(-0.1t)}</li><li><b>M1</b> for using {m:V=0} when {m:t=0}</li><li><b>A1</b> for {m:V=50-50 e^(-0.1t)}</li></ul></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] State the value that V approaches as t becomes very large. Type only the number.</p>
+      <ol class="ladder"><li>Use your formula for V from part (b). What does {m:e^(-0.1t)} tend to?</li><li>Put that value back into the formula.</li></ol>
+      <ul class="wrong"><li data-if="0">You gave the value that the exponential term approaches. Put that value back into the formula for V.</li><li data-if="5">You gave the rate of flow into the tank. The question asks for the volume.</li></ul>
+      <div class="solution"><p>As t becomes large, {m:e^(-0.1t)} tends to 0, so V tends to 50.</p>
+        <ul class="markscheme"><li><b>B1</b> for 50</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why you can separate.</b> {m:frac(dy, dx)=f(x) g(y)} can be written as {m:frac(1, g(y)) frac(dy, dx)=f(x)}. Integrate both sides with respect to x. The left side is {m:int() frac(1, g(y)) frac(dy, dx) dx}, and the reverse chain rule turns it into {m:int() frac(1, g(y)) dy}. Treating dy and dx as separate is a short way to write this.</li>
+      <li><b>Why one constant is enough.</b> Integrating each side gives a constant on each. Move both to one side, and they join into one constant. A first-order equation has one arbitrary constant in its general solution.</li>
+      <li><b>Why the answer to {m:frac(dy, dx)=k y} is exponential.</b> The rate of growth is proportional to the size. A bigger quantity grows faster, which makes it bigger still. That is the pattern of an exponential, which you met in Exponential modelling.</li>
+      <li><b>Why you set the rate to 0 for a limit.</b> If a quantity settles at a value, it stops changing there, so its derivative is 0. The values where the derivative is 0 are the constant solutions.</li>
+      <li><b>Why you always check.</b> A solution you rearranged from a logarithm may be valid only for some values of x or y. Differentiating the answer and putting it back in the equation is a short test that you have not lost a factor.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Integrating a term in y with respect to x. Separate first.</li>
+      <li>Putting a constant on both sides, or forgetting it. Put one constant on one side, after you integrate.</li>
+      <li>Writing {m:y=e^(k x)+c} instead of {m:y=A e^(k x)}. The constant is a factor.</li>
+      <li>Using the condition before you integrate. Find the general solution first.</li>
+      <li>Taking a logarithm of y when the denominator of the fraction is {m:y-3} or {m:theta-20}. The logarithm is of the whole bracket.</li>
+      <li>Forgetting the factor from the number in front of x or y, such as the {m:frac(1, 2)} in {m:int() frac(1, 2x+1) dx}.</li>
+      <li>Getting the sign of the rate wrong. A decrease is a negative rate: write {m:-k P} with {m:k>0}.</li>
+      <li>Rounding in the middle of a calculation. Keep k as an exact logarithm or on your calculator, and round at the end.</li>
+      <li>Stopping at a formula. Say what the answer means in the context of the question.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="differential-equations">
+      <li><label><input type="checkbox"> integrate a differential equation of the form dy/dx = f(x), and use a condition to find the constant</label></li>
+      <li><label><input type="checkbox"> check that a given function is a solution by differentiating and substituting</label></li>
+      <li><label><input type="checkbox"> separate the variables, integrate both sides and rearrange to y in terms of x</label></li>
+      <li><label><input type="checkbox"> deal with a root, a logarithm or a substitution in the integrals</label></li>
+      <li><label><input type="checkbox"> turn a statement about a rate of change into a differential equation, with the right sign</label></li>
+      <li><label><input type="checkbox"> find the constants of a model from the readings I am given</label></li>
+      <li><label><input type="checkbox"> find a limiting value, and say what a solution means and where the model is weak</label></li>
+      <li><label><input type="checkbox"> go back from a family of curves to its differential equation</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>In Further Pure, a first-order equation that cannot be separated, such as {m:frac(dy, dx)+2y=x}, is solved by a new method. Equations with a second derivative describe springs and circuits, and their solutions are sines, cosines and exponentials combined. At university, differential equations are the main tool for describing change in physics, biology and economics. Population models that level off, such as the logistic equation, use the same method with a partial fraction in the integral.</p>
+    <p class="practise-it">Practise it with <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

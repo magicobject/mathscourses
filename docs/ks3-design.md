@@ -1,0 +1,78 @@
+# KS3 book: design (draft 1, 30 Nov 2026)
+
+Plan: [ks3-plan.md](ks3-plan.md) (section 2, "Audience and tone", and section 4, what changes compared with KS2). Units: [ks3-syllabus.md](ks3-syllabus.md). Compare [ks2-design.md](ks2-design.md).
+
+## Principles
+- **Older, calmer, cleaner.** Students are 11 to 14. A plain system font for text and headings (the book loads no web fonts), more white space, compact "unit cards", a quiet accent. The site hero's decorative gold circle is dropped on KS3 (it is not needed, and on a phone it sat over the Start button and took its taps).
+- **No mascots.** No Pip, Dot or Captain Count; the page and the guide voice are just the book. A test checks the pages for the old names.
+- **One accent per year**, three of them: Year 7 teal, Year 8 blue, Year 9 plum. They are muted, so a unit page does not shout. The strand (Number, Algebra, Ratio, Geometry, Probability, Statistics) is shown by its word on every card, never by colour (the plan's "one colour per strand" was changed to one per year for the build brief; the strand stays a word and a filter on the hub).
+- **Light and dark both first-class.** book.css has no dark mode, so inside `.ks3` its own tokens (`--white`, `--paper`, `--ink`, `--line` ...) flip too, as KS2 does, and the shared parts (question cards, hero, clues, progress bar) follow.
+- **Quiet rewards.** A right answer gets a green border and a tick badge ("Right"), the Check button switches off, the message says "Well done. Here is why:". The badge animates only under `prefers-reduced-motion: no-preference`. No streaks, timers or confetti.
+- **The tools are operated, not just looked at** (plan section 5): number line with negatives and decimals, algebra tiles, graph plotter. Each is keyboard operable, says what changed in words in a polite live region, and has a plain `<p>` inside its box that shows without JavaScript.
+
+## Colours: one per year, computed against WCAG AA
+Ink `#1b2330` on paper `#ffffff` is 15.79:1. Dark mode ink `#eef1f6` on `#12151c` is 16.13:1. Ink on the tinted page `#fdf1d6` (reading options) is 14.09:1.
+
+| Year | accent (light) | tint (light) | accent on white | ink on tint | accent on tint | accent on tinted page | accent (dark) | tint (dark) | accent on dark bg | dark ink on dark tint | dark accent on dark tint |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Y7 teal | `#0b6770` | `#e4f2f3` | 6.59 | 13.76 | 5.74 | 5.87 | `#6cd0d6` | `#10282b` | 10.12 | 13.63 | 8.55 |
+| Y8 blue | `#2f4fa2` | `#e8edf9` | 7.61 | 13.47 | 6.49 | 6.78 | `#9fb6ff` | `#151d38` | 9.23 | 14.67 | 8.39 |
+| Y9 plum | `#8a3a7a` | `#f5e8f2` | 7.08 | 13.32 | 5.97 | 6.31 | `#e8a5da` | `#2b1727` | 9.42 | 14.78 | 8.63 |
+
+All pairings clear 4.5:1 (normal text). Where a fill is the accent and the text on it is paper (the question number badge, the voice switch when on, a hovered Start button) the ratio is the same as accent on paper: 6.59 / 7.61 / 7.08 light, 10.12 / 9.23 / 9.42 dark. Any new pairing is computed (relative luminance) and added here before use.
+
+### Shared tokens flipped in dark mode
+| Pairing | Where | Ratio |
+|---|---|---|
+| dark ink `#eef1f6` on card `#1a1f2b` | question cards, fold summaries | 14.55 |
+| soft ink `#c3cad8` on `#1f2531` | disabled Check button | 9.33 |
+| right-answer green `#7be0a0` on card `#1a1f2b`, and the card colour on the green badge | green border, "Right" badge | 10.21 |
+| wrong-answer salmon `#ffb0a0` on card `#1a1f2b` | wrong-answer messages | 9.39 |
+| `--white` on `--c-right` `#15702f`, light mode (unchanged from KS2) | "Right" badge | 6.19 |
+
+### Hero controls and the hub
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| white ring on the navy hero `#0f2440` | focus ring, progress track and fill in the unit hero | 15.59 | |
+| dark card colour `#1a1f2b` on the pale hero `#e6e9ff` | same, in dark mode | | 13.70 |
+| ink on paper | Start button, strand filter, "what each unit covers" switch, fold summaries | 15.79 | 16.13 |
+| paper on ink | the strand filter and the switch when pressed (they also gain a tick, so state is never colour alone) | 15.79 | 16.13 |
+| ink on a planned card's tint (worst year: Y9 light) | hub card text | 13.32 | 13.63 (Y7 dark, worst) |
+| ink on the "Coming soon" and "GCSE preview" chips | chips on a tint | 13.32 | 13.63 |
+
+### Graphs and the number line
+Axes, ticks, the zero mark and every label are ink (15.79 light, 16.13 dark). The line is the accent with a round cap and 4px weight (at least 6.59 on white, 5.74 on the tint). The trace dot is paper with an ink ring. The grid lines are `#c9d1de` on white (1.54) and `#3d4658` on `#12151c` (1.93): they are decoration, not information, because the axes, tick labels and the written description and point readout say everything the grid shows (a student who cannot see the grid loses nothing). The algebra tiles use shape as well as colour: an x tile is long and filled with the accent, a one tile is a small paper square, and a negative tile is dashed with hatching and a minus sign.
+
+## Hub
+Hero (h1, one-line lead, privacy note, "Coming soon" and "GCSE preview" note), a "Jump to a year" row, then a "Show: All strands / Number / Algebra ..." filter (toggle buttons, by keyboard, with a polite "Showing 32 units" count), a switch for each card's curriculum wording, then Year 7, 8 and 9 sections of cards. A card is: title (the whole card links once the unit is live), strand word, optional dashed "GCSE preview" chip, "Coming soon" chip, one plain line (`blurb`, at most 70 characters), and the curriculum wording behind the switch. Planned cards are dashed on a year tint; live cards are solid on paper with a coloured left edge.
+
+## Unit page (same markup contract as KS2 missions)
+`<main class="book ks3 ks3-y7" data-book-page="topic" data-topic="...">` with a hero (eyebrow, h1, `<p class="lead">`, progress line), breadcrumb, `{prereqs}` (KS2 missions it needs link into the KS2 book), `{words}`, sections, `{unlocks}`. The build adds the Start button ("Start the unit", after the lead paragraph) and the Voice on/off switch; `ks3.mjs` folds "What to know first", "Words you need" and the skip/print bar into closed `<details>` on a phone (600px or less) and moves focus to the first lesson heading when Start is pressed.
+
+Sizes: tap targets at least 44px; body text 17px (16px at 320px, 20px from 1200px up for a classroom board); no horizontal scroll at 320px; the symbol keys under the answer box stay on (students type negatives, fractions and percentages).
+
+## Private working pages
+`/courses/ks3/tools.html` shows every tool on its own, with a question card, so each tool and the success state are tested before a unit uses them. `/courses/ks3/audio-review.html` is the recordings review page. Both are noindex, not in the sitemap or the search index, and not linked from anywhere.
+
+## Review fixes (30 Nov 2026)
+- **Unit hero in dark mode.** book.css flips `--navy` to a pale colour in dark mode, which left the lead and the gold eyebrow unreadable. The KS3 hero now keeps its own colours (`--hero-bg`, `--hero-fg`, `--hero-soft` in ks3.css): the navy gradient in light mode, a dark panel `#1f2531` in dark mode, with the year accent as the bottom rule. Hero controls (focus ring, progress bar, voice switch ring) use `--hero-fg`.
+
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| hero text `#ffffff` on navy `#0f2440` / `#eef1f6` on `#1f2531` | h1, progress line, focus ring | 15.59 | 13.57 |
+| hero soft text `#d9e0ea` / `#c3cad8` on the same | lead paragraph | 11.73 | 9.33 |
+| eyebrow `#e4c886` on its translucent gold chip over the hero | "Year 7 - Number" | 7.58 | 7.31 |
+| Y9 accent `#e8a5da` on the dark hero `#1f2531` | bottom rule (widest need: 3:1) | | 7.92 |
+| `--ink-soft` `#4a5568` on `--paper-dim` `#efe9db` | disabled Check button text | 6.22 | |
+| `--ink-soft` `#c3cad8` on `--paper-dim` `#1f2531`, and the same colour as its 2px border | disabled Check text and border | | 9.33 |
+
+- Check is ink on paper (`#1b2330` on `#ffffff`, 15.79) with an accent hover (paper on the accent, 6.59 or more); no cream pill, no emoji icon. A disabled Check is a pale panel with soft ink text and a 2px soft-ink border, so it reads as switched off and still has a visible edge.
+- **Labels on a phone.** The pictures scale down with the screen, so labels grow in picture units: number line 44 units (about 14.9px at a 320px screen), graph 29 units. To make room, every other number-line label (counting from zero) and every odd graph label is hidden at 500px and below. A test measures the rendered size at 320 and 375px.
+- **Hub.** Titles 20px bold, blurbs 15px regular. The legend explains "Coming soon" and "GCSE preview" once, beside the filter. Filter chips follow the strand order (Number, Algebra, Ratio, Geometry, Probability, Statistics), and each year's count follows the filter ("0 of 9 Algebra units ready").
+- **Tools.** The number line takes a click, tap or drag (snapping to the hop size). The graph plotter says out loud when a value is clamped, in the polite region and as text by the field. Algebra tiles use short grouped buttons (+1, -1, +x, -x, divide by 2, divide by 3) with full spoken names, and stack the two sides with the equals sign between them below 500px.
+
+## Pilot review fixes, round 2 (30 Nov 2026)
+- **A wrong multiple-choice option in dark mode** used the pale light-mode pink (about 1.2:1). Dark mode now fills it `#4a1f1a` (KS3 and KS2): ink `#eef1f6` on it is 12.35:1, the label and border `#ffb0a0` 7.97:1. The "Not this one" label is on its own line under the option's words.
+- **Phones:** the floating Top button is hidden at 600px and below (it covered Check); Start sits straight under the title and the lead follows; side padding is smaller at 400px and below.
+- **Reading:** questions are 1.2rem or bigger, Listen and clue buttons 15px or bigger, key paragraphs and steps at most 68ch wide, short expressions never wrap (`.m`).
+- **Quiet extras:** a "Challenge" or "Problem" badge (paper on ink, 15.79 light and 16.13 dark), tickable "I can" and "Did you say" lists (accent ticks), "Your five areas" and "Finished?" cards on a year tint (ink on tint, at least 13.32).

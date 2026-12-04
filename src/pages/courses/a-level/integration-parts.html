@@ -1,0 +1,934 @@
+<main class="book strand-al-integration" data-book-page="topic" data-topic="integration-parts" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Integration &middot; Year 2</span>
+      <h1>Integration by parts</h1>
+      <p class="lead">You can integrate {m:e^x} and {m:x^2}, but not yet a product such as {m:x e^x}. You cannot integrate the two factors one at a time. Integration by parts is the product rule run backwards. It swaps a hard integral for a simpler one. This page shows the formula, how to choose which factor to differentiate, the trick for {m:ln x}, what to do when one round is not enough, and how to use limits. It also shows when a product does not need parts at all.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Differential equations (Year 2), where separating the variables can leave a product to integrate. The same idea, used again and again, gives reduction formulae in Further Pure.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Integration by parts</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on two earlier pages. <a href="integration-standard.html">Integrating standard functions</a>: the integrals of {m:e^(k x)}, {m:cos(k x)} and {m:sin(k x)}, the reverse chain rule, and checking an answer by differentiating. <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: the product rule, which this page runs backwards. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Reminders.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Given]</b> is in the AQA and OCR formula booklets, so you must know how to use it. Check your own board&rsquo;s booklet to see what it gives you. A formula marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A definite integral has no + c. Type {m:e^x} as e^x, and put brackets round a power that has more than one symbol: e^(2x). Type {m:ln x} as ln(x). Where a question says {m:x>0}, the logarithm needs no modulus bars. Type a fraction with the whole {term:denominator|denominator} in brackets: 1/(2x^2). The lessons use only integrals that the four specifications this book follows state: a product of a power of x with {m:e^(k x)}, {m:sin(k x)}, {m:cos(k x)} or {m:ln x}, {m:ln x} on its own, and repeated use of the formula. Reduction formulae are excluded by every board.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first and third questions use <a href="integration-standard.html">Integrating standard functions</a>. The second and fourth use <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>. The recap below uses an older page.</p>
+    <p><a href="#s-1-the-formula-and-where-it-comes-from">Skip to the lesson</a></p>
+    <div class="q" data-answers="(1/3)e^(3x)+c;c+(1/3)e^(3x);e^(3x)/3+c;c+e^(3x)/3;1/3e^(3x)+c;c+1/3e^(3x)" data-mode="value">
+      <p class="qtext">Find {m:int() e^(3x) dx}. Include + c. Type it like 2e^(5x)+c.</p>
+      <ol class="ladder"><li>Integrating {m:e^(k x)} divides by k. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>Every integral without limits ends in + c.</li></ol>
+      <ul class="wrong"><li data-if="(1/3)e^(3x);e^(3x)/3;1/3e^(3x)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="e^(3x)+c;c+e^(3x)">You did not divide by 3. Differentiate your answer: the chain rule brings in a factor 3, so it is 3 times too big.</li><li data-if="3e^(3x)+c;c+3e^(3x)">You multiplied by 3. Integrating undoes the chain rule, so you divide by the number in front of x.</li></ul>
+      <div class="solution"><p>{m:int() e^(3x) dx=frac(1, 3) e^(3x)+c}. Check: {m:frac(1, 3)*3 e^(3x)=e^(3x)}.</p></div>
+    </div>
+    <div class="q" data-answers="xe^x+e^x;e^x+xe^x;(x+1)e^x;e^x(x+1);(1+x)e^x;e^x(1+x)" data-mode="value">
+      <p class="qtext">Find {m:frac(d, dx)(x e^x)}. Type it like 2x e^(3x)-5.</p>
+      <ol class="ladder"><li>Use the product rule: {m:frac(d, dx)(u v)=u frac(dv, dx)+v frac(du, dx)}. Let {m:u=x} and {m:v=e^x}. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The product rule adds two terms. It does not multiply the two derivatives.</li></ol>
+      <ul class="wrong"><li data-if="e^x">You multiplied the two derivatives. The product rule adds two terms, and each term keeps one factor whole.</li><li data-if="xe^x">You differentiated only the factor {m:e^x}. The product rule also differentiates the factor x.</li></ul>
+      <div class="solution"><p>{m:u=x} and {m:v=e^x}, so {m:frac(du, dx)=1} and {m:frac(dv, dx)=e^x}. The product rule gives {m:x e^x+e^x*1=x e^x+e^x}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/2)sin(2x)+c;c+(1/2)sin(2x);sin(2x)/2+c;c+sin(2x)/2;1/2sin(2x)+c;c+1/2sin(2x);(1/2)sin2x+c;c+(1/2)sin2x;sin2x/2+c;c+sin2x/2" data-mode="value">
+      <p class="qtext">Find {m:int() cos(2x) dx}. Include + c. Type it like 3sin(4x)+c.</p>
+      <ol class="ladder"><li>Integrating {m:cos(k x)} gives {m:sin(k x)}, divided by k. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>Check by differentiating your answer.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)sin(2x);sin(2x)/2;(1/2)sin2x">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="sin(2x)+c;c+sin(2x);sin2x+c">You did not divide by 2. Differentiate your answer: the chain rule brings in a factor 2, so it is 2 times too big.</li><li data-if="2sin(2x)+c;c+2sin(2x)">You multiplied by 2. Integrating undoes the chain rule, so you divide by the number in front of x.</li><li data-if="-(1/2)sin(2x)+c;-sin(2x)/2+c;c-(1/2)sin(2x)">You used a minus sign. The integral of cos is plus sin. The minus belongs to the integral of sin.</li></ul>
+      <div class="solution"><p>{m:int() cos(2x) dx=frac(1, 2) sin(2x)+c}. Check: {m:frac(1, 2)*2 cos(2x)=cos(2x)}.</p></div>
+    </div>
+    <div class="q" data-answers="ln(x)+1;lnx+1;1+ln(x);1+lnx" data-mode="value">
+      <p class="qtext">Find {m:frac(d, dx)(x ln x)}, for {m:x>0}. Type it like 5-3ln(x).</p>
+      <ol class="ladder"><li>Use the product rule with {m:u=x} and {m:v=ln x}. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The derivative of {m:ln x} is {m:frac(1, x)}. Add the two terms.</li></ol>
+      <ul class="wrong"><li data-if="1/x">You multiplied the two derivatives. The product rule adds two terms, and each term keeps one factor whole.</li><li data-if="ln(x);lnx">You differentiated only the factor x. The product rule has a second term, from differentiating {m:ln x}.</li><li data-if="1">You differentiated only the factor {m:ln x}. The product rule has a second term, from differentiating x.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)(x ln x)=x*frac(1, x)+ln x*1=1+ln x}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="e-1;-1+e" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, 1) e^x dx}. Type it like e^2-3.</p>
+      <ol class="ladder"><li>An integral of {m:e^x} is {m:e^x}. See <a href="definite-integrals.html">Definite integrals and area</a>.</li><li>Put in the upper limit, put in the lower limit, and subtract. Remember {m:e^0=1}.</li></ol>
+      <ul class="wrong"><li data-if="e">You put in only the upper limit. A definite integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="1-e">You subtracted the wrong way round. The upper-limit value comes first, and the curve is above the axis, so the integral is positive.</li></ul>
+      <div class="solution"><p>{m:int(0, 1) e^x dx=[e^x]_0^1=e^1-e^0=e-1}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The formula, and where it comes from</h2>
+    <p>The integral {m:int() x e^x dx} has two factors. Neither factor can be dropped, and no earlier rule integrates the product. The product rule gives a way in. It turns a product of two functions into a sum of two terms, so running it backwards turns an integral of a product into a term and a new integral.</p>
+    <p>The new integral can be simpler than the old one, because you choose which factor to differentiate. Differentiating x leaves a number.</p>
+    <figure class="figure-lg">{fig:integration-parts-xexp-area}<figcaption>The curve y = x e^x starts at the origin and passes through (1, e). The shaded area is under the curve from x = 0 to x = 1. A worked example below finds its value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integration by parts. <b>[Given]</b></p>
+      <p>{md:int() u frac(dv, dx) dx=u v-int() v frac(du, dx) dx}</p>
+      <ul class="tick">
+        <li>It is the product rule run backwards. The product rule says {m:frac(d, dx)(u v)=u frac(dv, dx)+v frac(du, dx)}. Integrate both sides, and move one term across: {m:u v=int() u frac(dv, dx) dx+int() v frac(du, dx) dx}.</li>
+        <li>Step 1: split the product into {m:u} and {m:frac(dv, dx)}. Step 2: differentiate u to get {m:frac(du, dx)}. Step 3: integrate {m:frac(dv, dx)} to get v. You need no + c for v.</li>
+        <li>Step 4: put the four pieces into the formula. Step 5: integrate the new integral {m:int() v frac(du, dx) dx} and add + c.</li>
+        <li>The new integral must be simpler than the old one. If it is not, the split was a poor choice: lesson 2 says how to choose.</li>
+        <li>Check by differentiating the answer. You should get the original product back.</li>
+        <li>A mistake to avoid: {m:int() u v dx} is not {m:int() u dx} times {m:int() v dx}. There is no rule that integrates a product one factor at a time.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of x times an exponential</h3>
+      <p>Find {m:int() x e^x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=e^x}. Then {m:frac(du, dx)=1} and {m:v=e^x}.</li>
+        <li>The formula gives {m:int() x e^x dx=x e^x-int() e^x dx}.</li>
+        <li>The new integral is {m:int() e^x dx=e^x}. So the integral is {m:x e^x-e^x+c}.</li>
+        <li>Check: the derivative of {m:x e^x-e^x} is {m:e^x+x e^x-e^x=x e^x}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. The figure above shows the idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of x times a cosine</h3>
+      <p>Find {m:int() x cos x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=cos x}. Then {m:frac(du, dx)=1} and {m:v=sin x}.</li>
+        <li>The formula gives {m:int() x cos x dx=x sin x-int() sin x dx}.</li>
+        <li>The integral of {m:sin x} is {m:-cos x}, so the new integral is {m:-(-cos x)=+cos x}. The integral is {m:x sin x+cos x+c}.</li>
+        <li>Check: the derivative of {m:x sin x+cos x} is {m:sin x+x cos x-sin x=x cos x}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number in front of x</h3>
+      <p>Find {m:int() x e^(2x) dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=e^(2x)}. Then {m:frac(du, dx)=1}. Integrating {m:e^(2x)} divides by 2, so {m:v=frac(1, 2) e^(2x)}.</li>
+        <li>The formula gives {m:int() x e^(2x) dx=frac(1, 2) x e^(2x)-int() frac(1, 2) e^(2x) dx}.</li>
+        <li>The new integral is {m:frac(1, 2)*frac(1, 2) e^(2x)=frac(1, 4) e^(2x)}. It has the factor {m:frac(1, 2)} from v, and it divides by 2 again.</li>
+        <li>So the integral is {m:frac(1, 2) x e^(2x)-frac(1, 4) e^(2x)+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a definite integral</h3>
+      <p>Find the exact value of {m:int(0, 1) x e^x dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>From the first example, an integral of {m:x e^x} is {m:F(x)=x e^x-e^x}.</li>
+        <li>{m:F(1)=e-e=0} and {m:F(0)=0-1=-1}.</li>
+        <li>So {m:int(0, 1) x e^x dx=F(1)-F(0)=0-(-1)=1}. The area under the curve is exactly 1.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() x sin x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=sin x}. Then {m:frac(du, dx)=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>Integrating {m:sin x} gives {m:v=}<span class="blank" data-answers="-cos(x);-cosx;-cos x" data-mode="exact">___</span>.</li>
+        <li>The formula gives {m:int() x sin x dx=x(-cos x)-int() (-cos x) dx}. The new integral {m:int() cos x dx} is <span class="blank" data-answers="sin(x);sinx;sin x" data-mode="exact">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() x sin x dx=-x cos x+sin x+c}. Differentiate it: {m:-cos x+x sin x+cos x=x sin x}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the formula</h2>
+    <div class="q" data-answers="(1/3)xe^(3x)-(1/9)e^(3x)+c;c+(1/3)xe^(3x)-(1/9)e^(3x);xe^(3x)/3-e^(3x)/9+c;c+xe^(3x)/3-e^(3x)/9;(1/9)e^(3x)(3x-1)+c;c+(1/9)e^(3x)(3x-1);e^(3x)(3x-1)/9+c;c+e^(3x)(3x-1)/9;(3x-1)e^(3x)/9+c;c+(3x-1)e^(3x)/9;(1/3)xe^(3x)-e^(3x)/9+c;c+(1/3)xe^(3x)-e^(3x)/9;xe^(3x)/3-(1/9)e^(3x)+c;c+xe^(3x)/3-(1/9)e^(3x);(1/9)(3x-1)e^(3x)+c;c+(1/9)(3x-1)e^(3x)" data-mode="value">
+      <p class="qtext">Find {m:int() x e^(3x) dx}. Include + c. Type it like 2x e^(4x)+e^(4x)+c.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=e^(3x)}. Integrating {m:e^(3x)} divides by 3.</li><li>The new integral has a factor from v, and its own division by 3.</li></ol>
+      <ul class="wrong"><li data-if="(1/3)xe^(3x)-(1/9)e^(3x);xe^(3x)/3-e^(3x)/9;(1/3)xe^(3x)-e^(3x)/9">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(1/3)xe^(3x)-(1/3)e^(3x)+c;xe^(3x)/3-e^(3x)/3+c;c+(1/3)xe^(3x)-(1/3)e^(3x)">You dropped the factor {m:frac(1, 3)} from v in the new integral. The new integral {m:int() frac(1, 3) e^(3x) dx} divides by 3 as well.</li><li data-if="xe^(3x)-e^(3x)+c;c+xe^(3x)-e^(3x)">You did not divide by 3 when you integrated {m:e^(3x)}. Differentiate your answer: the chain rule brings in a factor 3.</li></ul>
+      <div class="solution"><p>{m:u=x}, {m:frac(du, dx)=1}, {m:v=frac(1, 3) e^(3x)}. The integral is {m:frac(1, 3) x e^(3x)-int() frac(1, 3) e^(3x) dx=frac(1, 3) x e^(3x)-frac(1, 9) e^(3x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/2)xsin(2x)+(1/4)cos(2x)+c;c+(1/2)xsin(2x)+(1/4)cos(2x);xsin(2x)/2+cos(2x)/4+c;c+xsin(2x)/2+cos(2x)/4;(1/4)cos(2x)+(1/2)xsin(2x)+c;c+(1/4)cos(2x)+(1/2)xsin(2x);cos(2x)/4+xsin(2x)/2+c;c+cos(2x)/4+xsin(2x)/2;(2xsin(2x)+cos(2x))/4+c;c+(2xsin(2x)+cos(2x))/4;(1/4)(2xsin(2x)+cos(2x))+c;c+(1/4)(2xsin(2x)+cos(2x));(1/2)xsin2x+(1/4)cos2x+c;c+(1/2)xsin2x+(1/4)cos2x" data-mode="value">
+      <p class="qtext">Find {m:int() x cos(2x) dx}. Include + c. Type it like 3x sin(4x)-cos(4x)+c.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=cos(2x)}. Then {m:v=frac(1, 2) sin(2x)}.</li><li>The formula subtracts the new integral. The integral of {m:sin(2x)} brings its own minus sign.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)xsin(2x)+(1/4)cos(2x);xsin(2x)/2+cos(2x)/4">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(1/2)xsin(2x)-(1/4)cos(2x)+c;xsin(2x)/2-cos(2x)/4+c;c+(1/2)xsin(2x)-(1/4)cos(2x)">You lost a minus sign. The formula subtracts the new integral, and the integral of {m:sin(2x)} is itself negative, so the two minus signs make a plus.</li><li data-if="(1/2)xsin(2x)+(1/2)cos(2x)+c;xsin(2x)/2+cos(2x)/2+c;c+(1/2)xsin(2x)+(1/2)cos(2x)">You dropped the factor {m:frac(1, 2)} from v in the new integral. It divides by 2 as well.</li></ul>
+      <div class="solution"><p>{m:u=x}, {m:v=frac(1, 2) sin(2x)}. The integral is {m:frac(1, 2) x sin(2x)-int() frac(1, 2) sin(2x) dx=frac(1, 2) x sin(2x)-frac(1, 2)*(-frac(1, 2) cos(2x))+c=frac(1, 2) x sin(2x)+frac(1, 4) cos(2x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="-(1/3)xcos(3x)+(1/9)sin(3x)+c;c-(1/3)xcos(3x)+(1/9)sin(3x);-xcos(3x)/3+sin(3x)/9+c;c-xcos(3x)/3+sin(3x)/9;(1/9)sin(3x)-(1/3)xcos(3x)+c;c+(1/9)sin(3x)-(1/3)xcos(3x);sin(3x)/9-xcos(3x)/3+c;c+sin(3x)/9-xcos(3x)/3;(sin(3x)-3xcos(3x))/9+c;c+(sin(3x)-3xcos(3x))/9;(1/9)(sin(3x)-3xcos(3x))+c;c+(1/9)(sin(3x)-3xcos(3x));-(1/3)xcos3x+(1/9)sin3x+c;c-(1/3)xcos3x+(1/9)sin3x" data-mode="value">
+      <p class="qtext">Find {m:int() x sin(3x) dx}. Include + c. Type it like 4x cos(2x)-sin(7x)+c.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=sin(3x)}. Integrating {m:sin(3x)} gives a minus sign and divides by 3.</li><li>The new integral is a cosine, divided by 3 again.</li></ol>
+      <ul class="wrong"><li data-if="-(1/3)xcos(3x)+(1/9)sin(3x);-xcos(3x)/3+sin(3x)/9">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(1/3)xcos(3x)-(1/9)sin(3x)+c;xcos(3x)/3-sin(3x)/9+c;c+(1/3)xcos(3x)-(1/9)sin(3x)">You lost the minus sign when you integrated {m:sin(3x)}. The integral of sin is minus cos.</li><li data-if="-(1/3)xcos(3x)+(1/3)sin(3x)+c;-xcos(3x)/3+sin(3x)/3+c;c-(1/3)xcos(3x)+(1/3)sin(3x)">You dropped the factor {m:frac(1, 3)} from v in the new integral. It divides by 3 as well.</li></ul>
+      <div class="solution"><p>{m:u=x}, {m:v=-frac(1, 3) cos(3x)}. The integral is {m:-frac(1, 3) x cos(3x)-int() (-frac(1, 3) cos(3x)) dx=-frac(1, 3) x cos(3x)+frac(1, 9) sin(3x)+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For {m:int() x e^x dx}, which choice of {m:u} gives a simpler new integral?</p>
+      <ul class="options">
+        <li data-correct>u = x, with dv/dx = e^x</li>
+        <li data-why="Then du/dx is e^x and v is x^2/2. The new integral has x^2 in it, which is harder than the one you started with.">u = e^x, with dv/dx = x</li>
+        <li data-why="Then v is x, and the new integral contains the one you started with.">u = x e^x, with dv/dx = 1</li>
+      </ul>
+      <ol class="ladder"><li>Try each choice: find {m:frac(du, dx)} and v, then look at the new integral.</li><li>Choose u so that {m:frac(du, dx)} is simpler than u.</li></ol>
+      <div class="solution"><p>With {m:u=x}, {m:frac(du, dx)=1} and {m:v=e^x}, so the new integral is {m:int() e^x dx}, which is simpler.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Choosing u and dv by dx</h2>
+    <p>The formula works for every split of a product into u and {m:frac(dv, dx)}. Not every split helps. A good split makes the new integral simpler than the old one. A poor split makes it harder.</p>
+    <p>The integral {m:int() x e^x dx} could be split two ways. Taking {m:u=e^x} gives {m:v=frac(x^2, 2)}, and a new integral with {m:x^2} in it, which is harder. Taking {m:u=x} gave a number. This lesson gives a rule for choosing.</p>
+    <div class="key">
+      <p><b>Key idea:</b> choosing u and dv by dx.</p>
+      <ul class="tick">
+        <li>Two jobs. The factor you call u must get simpler when you differentiate it. The factor you call {m:frac(dv, dx)} must be one you can integrate.</li>
+        <li>A guide, from first choice of u to last: {m:ln x}, then a power of x, then {m:e^(k x)}, {m:sin(k x)} or {m:cos(k x)}. Pick u as the one that comes first in this list. The other factor is {m:frac(dv, dx)}.</li>
+        <li>With a power of x and an exponential, sine or cosine, take u as the power of x. Each round of parts lowers the power by 1.</li>
+        <li>With {m:ln x} and a power of x, take u as {m:ln x}. Its derivative {m:frac(1, x)} cancels against a power of x, and you can integrate the power. (You have no rule yet for integrating {m:ln x}: lesson 3 finds one.)</li>
+        <li>With a bracket such as {m:2x+1}, take the bracket as u. Differentiating a bracket leaves a number.</li>
+        <li>The list is a guide, not a law. If your choice makes the new integral harder, go back and take the other factor as u.</li>
+        <li>Write {m:frac(1, x^2)} as {m:x^(-2)} before you integrate it. Check each answer by differentiating.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of x times ln x</h3>
+      <p>Find {m:int() x ln x dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=x}. Then {m:frac(du, dx)=frac(1, x)} and {m:v=frac(x^2, 2)}.</li>
+        <li>The formula gives {m:int() x ln x dx=frac(x^2, 2) ln x-int() frac(x^2, 2)*frac(1, x) dx}.</li>
+        <li>The new integral simplifies: {m:frac(x^2, 2)*frac(1, x)=frac(x, 2)}, and {m:int() frac(x, 2) dx=frac(x^2, 4)}.</li>
+        <li>So the integral is {m:frac(1, 2) x^2 ln x-frac(1, 4) x^2+c}. Check: the derivative is {m:x ln x+frac(1, 2) x-frac(1, 2) x=x ln x}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a higher power of x</h3>
+      <p>Find {m:int() x^2 ln x dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=x^2}. Then {m:frac(du, dx)=frac(1, x)} and {m:v=frac(x^3, 3)}.</li>
+        <li>The formula gives {m:frac(x^3, 3) ln x-int() frac(x^3, 3)*frac(1, x) dx=frac(x^3, 3) ln x-int() frac(x^2, 3) dx}.</li>
+        <li>So the integral is {m:frac(1, 3) x^3 ln x-frac(1, 9) x^3+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative power</h3>
+      <p>Find {m:int() frac(ln x, x^2) dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Write the integrand as {m:ln x*x^(-2)}. Take {m:u=ln x} and {m:frac(dv, dx)=x^(-2)}. Then {m:frac(du, dx)=frac(1, x)} and {m:v=-x^(-1)=-frac(1, x)}.</li>
+        <li>The formula gives {m:-frac(ln x, x)-int() (-frac(1, x))*frac(1, x) dx=-frac(ln x, x)+int() x^(-2) dx}.</li>
+        <li>The new integral is {m:-x^(-1)=-frac(1, x)}. So the integral is {m:-frac(ln x, x)-frac(1, x)+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bracket as u</h3>
+      <p>Find {m:int() (2x+1) e^x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=2x+1} and {m:frac(dv, dx)=e^x}. Then {m:frac(du, dx)=2} and {m:v=e^x}.</li>
+        <li>The formula gives {m:(2x+1) e^x-int() 2 e^x dx=(2x+1) e^x-2 e^x+c}.</li>
+        <li>Take out the common factor {m:e^x}: the integral is {m:(2x-1) e^x+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() x^4 ln x dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=x^4}. Then {m:frac(du, dx)=}<span class="blank" data-answers="1/x;x^(-1)" data-mode="exact">___</span>.</li>
+        <li>Integrating {m:x^4} gives {m:v=}<span class="blank" data-answers="x^5/5;(1/5)x^5;0.2x^5" data-mode="exact">___</span>.</li>
+        <li>The new integral is {m:int() frac(x^5, 5)*frac(1, x) dx=int() frac(x^4, 5) dx}. This equals <span class="blank" data-answers="1/25;0.04">___</span> times {m:x^5}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() x^4 ln x dx=frac(1, 5) x^5 ln x-frac(1, 25) x^5+c}. Differentiate it: {m:x^4 ln x+frac(1, 5) x^4-frac(1, 5) x^4=x^4 ln x}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing u</h2>
+    <div class="q" data-answers="(1/4)x^4ln(x)-(1/16)x^4+c;c+(1/4)x^4ln(x)-(1/16)x^4;x^4ln(x)/4-x^4/16+c;c+x^4ln(x)/4-x^4/16;(1/16)x^4(4ln(x)-1)+c;c+(1/16)x^4(4ln(x)-1);x^4(4ln(x)-1)/16+c;c+x^4(4ln(x)-1)/16;(1/4)x^4lnx-(1/16)x^4+c;c+(1/4)x^4lnx-(1/16)x^4;x^4lnx/4-x^4/16+c;c+x^4lnx/4-x^4/16;(x^4/16)(4ln(x)-1)+c;c+(x^4/16)(4ln(x)-1)" data-mode="value">
+      <p class="qtext">Find {m:int() x^3 ln x dx}, for {m:x>0}. Include + c. Type it like (1/6)x^6ln(x)-x+c.</p>
+      <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x^3}. Then {m:v=frac(x^4, 4)}.</li><li>The new integral has the factor from v, and its own division by the new power.</li></ol>
+      <ul class="wrong"><li data-if="(1/4)x^4ln(x)-(1/16)x^4;x^4ln(x)/4-x^4/16">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(1/4)x^4ln(x)-(1/4)x^4+c;x^4ln(x)/4-x^4/4+c;c+(1/4)x^4ln(x)-(1/4)x^4">You dropped the factor {m:frac(1, 4)} from v in the new integral. The new integral is {m:int() frac(x^4, 4)*frac(1, x) dx}.</li><li data-if="(1/4)x^4ln(x)+(1/16)x^4+c;x^4ln(x)/4+x^4/16+c;c+(1/4)x^4ln(x)+(1/16)x^4">You added the new integral. The formula subtracts it.</li></ul>
+      <div class="solution"><p>{m:int() x^3 ln x dx=frac(x^4, 4) ln x-int() frac(x^4, 4)*frac(1, x) dx=frac(x^4, 4) ln x-int() frac(x^3, 4) dx=frac(1, 4) x^4 ln x-frac(1, 16) x^4+c}.</p></div>
+    </div>
+    <div class="q" data-answers="(3x-1)e^x+c;c+(3x-1)e^x;e^x(3x-1)+c;c+e^x(3x-1);3xe^x-e^x+c;c+3xe^x-e^x;-e^x+3xe^x+c;c-e^x+3xe^x" data-mode="value">
+      <p class="qtext">Find {m:int() (3x+2) e^x dx}. Include + c. Type it like (2x+7)e^x+c.</p>
+      <ol class="ladder"><li>Take the bracket {m:3x+2} as u. Its derivative is a number.</li><li>The new integral is {m:int() e^x} times that number.</li></ol>
+      <ul class="wrong"><li data-if="(3x-1)e^x;e^x(3x-1);3xe^x-e^x">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(3x+1)e^x+c;e^x(3x+1)+c;c+(3x+1)e^x">You used {m:frac(du, dx)=1}. The derivative of {m:3x+2} is the number in front of x.</li><li data-if="(3x+5)e^x+c;e^x(3x+5)+c;c+(3x+5)e^x">You added the new integral. The formula subtracts it.</li></ul>
+      <div class="solution"><p>{m:u=3x+2}, {m:frac(du, dx)=3}, {m:v=e^x}. The integral is {m:(3x+2) e^x-int() 3 e^x dx=(3x+2) e^x-3 e^x+c=(3x-1) e^x+c}.</p></div>
+    </div>
+    <div class="q" data-answers="-ln(x)/(2x^2)-1/(4x^2)+c;c-ln(x)/(2x^2)-1/(4x^2);-lnx/(2x^2)-1/(4x^2)+c;c-lnx/(2x^2)-1/(4x^2);-(1+2ln(x))/(4x^2)+c;c-(1+2ln(x))/(4x^2);-(2ln(x)+1)/(4x^2)+c;c-(2ln(x)+1)/(4x^2);-(2lnx+1)/(4x^2)+c;c-(2lnx+1)/(4x^2);-(ln(x))/(2x^2)-1/(4x^2)+c;c-(ln(x))/(2x^2)-1/(4x^2)" data-mode="value">
+      <p class="qtext">Find {m:int() frac(ln x, x^3) dx}, for {m:x>0}. Include + c. Type it like -2ln(x)/x-5/x+c.</p>
+      <ol class="ladder"><li>Write the integrand as {m:ln x*x^(-3)}. Take {m:u=ln x} and {m:frac(dv, dx)=x^(-3)}.</li><li>Dividing by the new power {m:-2} brings in a minus sign, and the new integral brings in another.</li></ol>
+      <ul class="wrong"><li data-if="-ln(x)/(2x^2)-1/(4x^2);-lnx/(2x^2)-1/(4x^2)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="-ln(x)/(2x^2)+1/(4x^2)+c;-lnx/(2x^2)+1/(4x^2)+c;c-ln(x)/(2x^2)+1/(4x^2)">You found the sign of the last term wrongly. v is negative, and the formula subtracts the new integral, so the new integral is added. Then integrating {m:x^(-3)} divides by {m:-2}, which makes that term negative.</li><li data-if="-ln(x)/(2x^2)-1/(2x^2)+c;-lnx/(2x^2)-1/(2x^2)+c;c-ln(x)/(2x^2)-1/(2x^2)">You dropped the factor {m:frac(1, 2)} from v in the new integral. The new integral has {m:frac(1, 2)} in front.</li></ul>
+      <div class="solution"><p>{m:v=-frac(1, 2x^2)}, so {m:int() frac(ln x, x^3) dx=-frac(ln x, 2x^2)+int() frac(1, 2x^2)*frac(1, x) dx=-frac(ln x, 2x^2)+frac(1, 2) int() x^(-3) dx=-frac(ln x, 2x^2)-frac(1, 4x^2)+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For {m:int() x ln x dx}, which choice of {m:u} is the better one?</p>
+      <ul class="options">
+        <li data-correct>u = ln x, with dv/dx = x</li>
+        <li data-why="To find v you would need the integral of ln x, which is itself an integral by parts. This choice is longer, not simpler.">u = x, with dv/dx = ln x</li>
+        <li data-why="Then v is x, and the new integral contains the one you started with.">u = x ln x, with dv/dx = 1</li>
+      </ul>
+      <ol class="ladder"><li>Try each choice: find {m:frac(du, dx)} and v.</li><li>Which choice has a v you can already find, and a simpler new integral?</li></ol>
+      <div class="solution"><p>With {m:u=ln x}, {m:frac(du, dx)=frac(1, x)} and {m:v=frac(x^2, 2)}. The product {m:v frac(du, dx)=frac(x, 2)} can be integrated at once.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. The integral of ln x</h2>
+    <p>No earlier rule gives {m:int() ln x dx}. It does not look like a product, but it can be made into one. Write {m:ln x} as {m:1*ln x}. The factor 1 can be integrated at once, and {m:ln x} gets simpler when you differentiate it.</p>
+    <p>This is one of the standard results of the topic, and the same trick finds the integral of any function that you can differentiate but not yet integrate.</p>
+    <figure class="figure-lg">{fig:integration-parts-ln-area}<figcaption>The curve y = ln x crosses the x-axis at (1, 0) and passes through (e, 1). The shaded area is under the curve from x = 1 to x = e. A worked example below finds its value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the integral of {m:ln x}. <b>[Rebuild]</b></p>
+      <ul class="tick">
+        <li>Write {m:ln x} as {m:1*ln x}. Take {m:u=ln x} and {m:frac(dv, dx)=1}. Then {m:frac(du, dx)=frac(1, x)} and {m:v=x}.</li>
+        <li>{m:int() ln x dx=x ln x-int() x*frac(1, x) dx=x ln x-int() 1 dx=x ln x-x+c}, for {m:x>0}.</li>
+        <li>Check by differentiating: the derivative of {m:x ln x-x} is {m:ln x+x*frac(1, x)-1=ln x}.</li>
+        <li>The same trick works for {m:ln(k x)}. The derivative of {m:ln(k x)} is {m:frac(k, k x)=frac(1, x)}, so {m:frac(du, dx)=frac(1, x)} again and {m:int() ln(k x) dx=x ln(k x)-x+c}.</li>
+        <li>A number in front stays in front: {m:int() 4 ln x dx=4(x ln x-x)+c}. Use a log law first where it helps: {m:ln(x^2)=2 ln x}.</li>
+        <li>The logarithm exists only for {m:x>0}, so every answer here is for {m:x>0}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: ln x on its own</h3>
+      <p>Find {m:int() ln x dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=1}. Then {m:frac(du, dx)=frac(1, x)} and {m:v=x}.</li>
+        <li>The formula gives {m:x ln x-int() x*frac(1, x) dx=x ln x-int() 1 dx}.</li>
+        <li>So the integral is {m:x ln x-x+c}. Check: the derivative of {m:x ln x-x} is {m:ln x+1-1=ln x}.</li>
+      </ol>
+      <!-- The figure above shows an area found from this result. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number in the logarithm</h3>
+      <p>Find {m:int() ln(2x) dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln(2x)} and {m:frac(dv, dx)=1}. By the chain rule, {m:frac(du, dx)=frac(2, 2x)=frac(1, x)}. Also {m:v=x}.</li>
+        <li>The formula gives {m:x ln(2x)-int() x*frac(1, x) dx=x ln(2x)-int() 1 dx}.</li>
+        <li>So the integral is {m:x ln(2x)-x+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a log law first</h3>
+      <p>Find {m:int() ln(x^2) dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>By the power law, {m:ln(x^2)=2 ln x}.</li>
+        <li>The number 2 stays in front: {m:int() 2 ln x dx=2(x ln x-x)+c}.</li>
+        <li>So the integral is {m:2x ln x-2x+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a definite integral</h3>
+      <p>Find the exact value of {m:int(1, e) ln x dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>An integral of {m:ln x} is {m:F(x)=x ln x-x}.</li>
+        <li>{m:F(e)=e ln e-e=e-e=0}, because {m:ln e=1}. And {m:F(1)=1*ln 1-1=0-1=-1}, because {m:ln 1=0}.</li>
+        <li>So {m:int(1, e) ln x dx=0-(-1)=1}. The area under the curve is exactly 1.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the exact value of {m:int(1, 3) ln x dx}.</p>
+      <ol class="steps">
+        <li>An integral of {m:ln x} is {m:F(x)=x ln x-x}.</li>
+        <li>{m:F(3)=3 ln 3-3}. Type it: <span class="blank" data-answers="3ln(3)-3;3ln3-3;-3+3ln(3);-3+3ln3" data-mode="value">___</span>. And {m:F(1)=0-1=}<span class="blank" data-answers="-1">___</span>.</li>
+        <li>So the integral is {m:F(3)-F(1)=3 ln 3-3-(-1)=}<span class="blank" data-answers="3ln(3)-2;3ln3-2;-2+3ln(3);-2+3ln3" data-mode="value">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int(1, 3) ln x dx=3 ln 3-2}, which is about 1.30.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the integral of ln x</h2>
+    <div class="q" data-answers="4xln(x)-4x+c;c+4xln(x)-4x;4xlnx-4x+c;c+4xlnx-4x;4x(ln(x)-1)+c;c+4x(ln(x)-1);4x(lnx-1)+c;c+4x(lnx-1);-4x+4xln(x)+c;c-4x+4xln(x)" data-mode="value">
+      <p class="qtext">Find {m:int() 4 ln x dx}, for {m:x>0}. Include + c. Type it like 3x(ln(x)+2)+c.</p>
+      <ol class="ladder"><li>The number 4 stays in front of the whole integral.</li><li>Use {m:int() ln x dx=x ln x-x+c}.</li></ol>
+      <ul class="wrong"><li data-if="4xln(x)-4x;4xlnx-4x;4x(ln(x)-1)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="4xln(x)+c;4xlnx+c;c+4xln(x)">You left out the second term. Differentiate your answer: the product rule gives a second term that {m:4 ln x} does not have.</li><li data-if="4xln(x)-x+c;4xlnx-x+c;c+4xln(x)-x">The factor 4 stays in front of the whole integral, including the second term.</li></ul>
+      <div class="solution"><p>{m:int() 4 ln x dx=4(x ln x-x)+c=4x ln x-4x+c}.</p></div>
+    </div>
+    <div class="q" data-answers="xln(3x)-x+c;c+xln(3x)-x;x(ln(3x)-1)+c;c+x(ln(3x)-1);xln3x-x+c;c+xln3x-x;x(ln3x-1)+c;c+x(ln3x-1);-x+xln(3x)+c;c-x+xln(3x)" data-mode="value">
+      <p class="qtext">Find {m:int() ln(3x) dx}, for {m:x>0}. Include + c. Type it like 2x ln(7x)-2x+c.</p>
+      <ol class="ladder"><li>Take {m:u=ln(3x)} and {m:frac(dv, dx)=1}. Use the chain rule for {m:frac(du, dx)}.</li><li>The 3 in the numerator and the 3 in the denominator cancel.</li></ol>
+      <ul class="wrong"><li data-if="xln(3x)-x;x(ln(3x)-1);xln3x-x">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="xln(3x)-3x+c;c+xln(3x)-3x;xln3x-3x+c">You used {m:frac(du, dx)=frac(3, x)}. The chain rule gives {m:frac(3, 3x)}, and the 3s cancel.</li></ul>
+      <div class="solution"><p>{m:frac(du, dx)=frac(3, 3x)=frac(1, x)} and {m:v=x}, so {m:int() ln(3x) dx=x ln(3x)-int() 1 dx=x ln(3x)-x+c}.</p></div>
+    </div>
+    <div class="q" data-answers="8ln2-3;8ln(2)-3;-3+8ln2;-3+8ln(2)" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(1, 4) ln x dx}. Give your answer in the form {m:a ln 2-b}, where a and b are whole numbers. Type it like 6ln2-1.</p>
+      <ol class="ladder"><li>An integral of {m:ln x} is {m:x ln x-x}. Put in 4 and 1 and subtract.</li><li>Write {m:ln 4} as a multiple of {m:ln 2} with the power law.</li></ol>
+      <ul class="wrong"><li data-if="8ln2-4;8ln(2)-4;-4+8ln2;-4+8ln(2)">You put in only the upper limit. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="4ln4-3;4ln(4)-3;-3+4ln4;-3+4ln(4)">This has {m:ln 4} in it, but the form asked for has {m:ln 2}. Write {m:ln 4} as {m:ln(2^2)}, then use the power law.</li><li data-if="2.55;2.545;2.5452">That is the decimal value. The question asks for an exact answer.</li></ul>
+      <div class="solution"><p>{m:F(x)=x ln x-x}. {m:F(4)=4 ln 4-4=8 ln 2-4} and {m:F(1)=-1}. So the integral is {m:8 ln 2-4-(-1)=8 ln 2-3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is {m:int() ln x dx}, for {m:x>0}?</p>
+      <ul class="options">
+        <li data-correct>x ln x - x + c</li>
+        <li data-why="Differentiate it: the product rule gives ln x + 1, which has an extra 1.">x ln x + c</li>
+        <li data-why="1/x is the derivative of ln x, not its integral. Differentiating 1/x gives something else again.">1/x + c</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate each option, and see which gives {m:ln x}.</li><li>Or write {m:ln x} as {m:1*ln x} and use parts.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(x ln x-x)=ln x+1-1=ln x}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Using parts twice</h2>
+    <p>Sometimes one round is not enough. Try {m:int() x^2 e^x dx}. Taking {m:u=x^2} gives a new integral {m:int() 2x e^x dx}. That is still a product, but it is the kind that lesson 1 solved. Use the formula again.</p>
+    <p>Each round lowers the power of x by 1. After enough rounds the power is gone, and the last integral is a plain exponential, sine or cosine.</p>
+    <figure class="figure-lg">{fig:integration-parts-xsquared-area}<figcaption>The curve y = x^2 e^x starts at the origin and passes through (1, e). The shaded area is under the curve from x = 0 to x = 1. A worked example below finds its value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> using parts more than once.</p>
+      <ul class="tick">
+        <li>After one round, the new integral may still be a product, such as {m:int() 2x e^x dx}. Use the formula again on the new integral.</li>
+        <li>Keep the same choice of u each round: the power of x. Each round lowers the power by 1, so {m:x^2} becomes {m:x}, then a number, and the rounds stop. A power {m:x^n} needs n rounds with an exponential, sine or cosine.</li>
+        <li>Put the result of the second round in brackets before you subtract it: {m:x^2 e^x-(2x e^x-2 e^x)}. The minus sign applies to every term in the bracket.</li>
+        <li>For a power of {m:ln x}, take u as the power of {m:ln x} and {m:frac(dv, dx)=1}. After one round the new integral has {m:ln x} to a lower power, and finally lesson 3 finishes it. {m:int() (ln x)^2 dx=x(ln x)^2-2 int() ln x dx}.</li>
+        <li>Take out the common factor at the end, such as {m:e^x}, to make the answer shorter, and check by differentiating.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: x squared times an exponential</h3>
+      <p>Find {m:int() x^2 e^x dx}.</p>
+      <ol class="steps">
+        <li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=e^x}. Then {m:frac(du, dx)=2x} and {m:v=e^x}. So {m:int() x^2 e^x dx=x^2 e^x-int() 2x e^x dx}.</li>
+        <li>Round 2, on {m:int() 2x e^x dx}: take {m:u=2x}. Then {m:frac(du, dx)=2} and {m:v=e^x}. So {m:int() 2x e^x dx=2x e^x-int() 2 e^x dx=2x e^x-2 e^x}.</li>
+        <li>Put round 2 in brackets: {m:x^2 e^x-(2x e^x-2 e^x)+c=x^2 e^x-2x e^x+2 e^x+c}.</li>
+        <li>Check: the derivative is {m:(2x e^x+x^2 e^x)-(2 e^x+2x e^x)+2 e^x=x^2 e^x}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. The definite example below uses the same result and draws it. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: x squared times a sine</h3>
+      <p>Find {m:int() x^2 sin x dx}.</p>
+      <ol class="steps">
+        <li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=sin x}. Then {m:frac(du, dx)=2x} and {m:v=-cos x}. So {m:int() x^2 sin x dx=-x^2 cos x-int() 2x(-cos x) dx=-x^2 cos x+int() 2x cos x dx}.</li>
+        <li>Round 2, on {m:int() 2x cos x dx}: take {m:u=2x}. Then {m:frac(du, dx)=2} and {m:v=sin x}. So {m:int() 2x cos x dx=2x sin x-int() 2 sin x dx=2x sin x+2 cos x}.</li>
+        <li>So the integral is {m:-x^2 cos x+2x sin x+2 cos x+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of ln x</h3>
+      <p>Find {m:int() (ln x)^2 dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Take {m:u=(ln x)^2} and {m:frac(dv, dx)=1}. Then {m:frac(du, dx)=2 ln x*frac(1, x)=frac(2 ln x, x)} and {m:v=x}.</li>
+        <li>The formula gives {m:x(ln x)^2-int() x*frac(2 ln x, x) dx=x(ln x)^2-2 int() ln x dx}.</li>
+        <li>Use lesson 3: {m:int() ln x dx=x ln x-x}. So the integral is {m:x(ln x)^2-2(x ln x-x)+c=x(ln x)^2-2x ln x+2x+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a definite integral</h3>
+      <p>Find the exact value of {m:int(0, 1) x^2 e^x dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>From the first example, an integral of {m:x^2 e^x} is {m:F(x)=e^x(x^2-2x+2)}.</li>
+        <li>{m:F(1)=e(1-2+2)=e} and {m:F(0)=1*(0-0+2)=2}.</li>
+        <li>So {m:int(0, 1) x^2 e^x dx=e-2}, which is about 0.72.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() x^2 e^(2x) dx}.</p>
+      <ol class="steps">
+        <li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=e^(2x)}. Then {m:frac(du, dx)=}<span class="blank" data-answers="2x" data-mode="exact">___</span> and {m:v=frac(1, 2) e^(2x)}.</li>
+        <li>So {m:int() x^2 e^(2x) dx=frac(1, 2) x^2 e^(2x)-int() x e^(2x) dx}. Round 2: lesson 1 gave {m:int() x e^(2x) dx=frac(1, 2) x e^(2x)-}<span class="blank" data-answers="(1/4)e^(2x);e^(2x)/4;0.25e^(2x)" data-mode="exact">___</span>.</li>
+        <li>Put round 2 in brackets and subtract it. The result is {m:frac(1, 2) x^2 e^(2x)-frac(1, 2) x e^(2x)+frac(1, 4) e^(2x)+c}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() x^2 e^(2x) dx=frac(1, 4) e^(2x)(2x^2-2x+1)+c}. Differentiate it with the product rule: every term except {m:x^2 e^(2x)} cancels.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using parts twice</h2>
+    <div class="q" data-answers="(1/27)e^(3x)(9x^2-6x+2)+c;c+(1/27)e^(3x)(9x^2-6x+2);e^(3x)(9x^2-6x+2)/27+c;c+e^(3x)(9x^2-6x+2)/27;(9x^2-6x+2)e^(3x)/27+c;c+(9x^2-6x+2)e^(3x)/27;(1/3)x^2e^(3x)-(2/9)xe^(3x)+(2/27)e^(3x)+c;c+(1/3)x^2e^(3x)-(2/9)xe^(3x)+(2/27)e^(3x);x^2e^(3x)/3-2xe^(3x)/9+2e^(3x)/27+c;c+x^2e^(3x)/3-2xe^(3x)/9+2e^(3x)/27;(1/27)(9x^2-6x+2)e^(3x)+c;c+(1/27)(9x^2-6x+2)e^(3x)" data-mode="value">
+      <p class="qtext">Find {m:int() x^2 e^(3x) dx}. Include + c. Type it like (1/8)e^(2x)(x^2+3x)+c.</p>
+      <ol class="ladder"><li>Take {m:u=x^2} each time round. Each integration of {m:e^(3x)} divides by 3.</li><li>Round 1 gives {m:frac(1, 3) x^2 e^(3x)} minus an integral that is a multiple of {m:x e^(3x)}.</li></ol>
+      <ul class="wrong"><li data-if="(1/27)e^(3x)(9x^2-6x+2);e^(3x)(9x^2-6x+2)/27;(1/3)x^2e^(3x)-(2/9)xe^(3x)+(2/27)e^(3x)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(1/3)x^2e^(3x)-(2/9)xe^(3x)-(2/27)e^(3x)+c;x^2e^(3x)/3-2xe^(3x)/9-2e^(3x)/27+c;c+(1/3)x^2e^(3x)-(2/9)xe^(3x)-(2/27)e^(3x)">You did not put the whole result of round 2 in brackets after the minus sign. The minus applies to both of its terms.</li></ul>
+      <div class="solution"><p>Round 1: {m:int() x^2 e^(3x) dx=frac(1, 3) x^2 e^(3x)-int() frac(2, 3) x e^(3x) dx}. Round 2: {m:int() x e^(3x) dx=frac(1, 3) x e^(3x)-frac(1, 9) e^(3x)}. So the integral is {m:frac(1, 3) x^2 e^(3x)-frac(2, 3)(frac(1, 3) x e^(3x)-frac(1, 9) e^(3x))+c=frac(1, 3) x^2 e^(3x)-frac(2, 9) x e^(3x)+frac(2, 27) e^(3x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="x^2sin(x)+2xcos(x)-2sin(x)+c;c+x^2sin(x)+2xcos(x)-2sin(x);x^2sinx+2xcosx-2sinx+c;c+x^2sinx+2xcosx-2sinx;2xcos(x)+x^2sin(x)-2sin(x)+c;c+2xcos(x)+x^2sin(x)-2sin(x);x^2sin(x)-2sin(x)+2xcos(x)+c;c+x^2sin(x)-2sin(x)+2xcos(x)" data-mode="value">
+      <p class="qtext">Find {m:int() x^2 cos x dx}. Include + c. Type it like x^2sin(x)-3x cos(x)+c.</p>
+      <ol class="ladder"><li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=cos x}. The new integral is a multiple of {m:int() x sin x dx}.</li><li>Round 2 integrates {m:sin x}, which brings a minus sign. Then subtract the whole result.</li></ol>
+      <ul class="wrong"><li data-if="x^2sin(x)+2xcos(x)-2sin(x);x^2sinx+2xcosx-2sinx">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="x^2sin(x)+2xcos(x)+2sin(x)+c;x^2sinx+2xcosx+2sinx+c;c+x^2sin(x)+2xcos(x)+2sin(x)">You did not put the whole result of round 2 in brackets after the minus sign. The minus applies to both of its terms.</li></ul>
+      <div class="solution"><p>Round 1: {m:int() x^2 cos x dx=x^2 sin x-int() 2x sin x dx}. Round 2: {m:int() 2x sin x dx=-2x cos x+2 sin x}. So the integral is {m:x^2 sin x-(-2x cos x+2 sin x)+c=x^2 sin x+2x cos x-2 sin x+c}.</p></div>
+    </div>
+    <div class="q" data-answers="e^x(x^3-3x^2+6x-6)+c;c+e^x(x^3-3x^2+6x-6);(x^3-3x^2+6x-6)e^x+c;c+(x^3-3x^2+6x-6)e^x;x^3e^x-3x^2e^x+6xe^x-6e^x+c;c+x^3e^x-3x^2e^x+6xe^x-6e^x;e^x(6x-6-3x^2+x^3)+c;c+e^x(6x-6-3x^2+x^3)" data-mode="value">
+      <p class="qtext">Find {m:int() x^3 e^x dx}. Include + c. Type it like e^x(x^3+x-2)+c.</p>
+      <ol class="ladder"><li>This needs three rounds, because the power of x is 3.</li><li>The signs alternate: each round subtracts the next integral.</li></ol>
+      <ul class="wrong"><li data-if="e^x(x^3-3x^2+6x-6);(x^3-3x^2+6x-6)e^x;x^3e^x-3x^2e^x+6xe^x-6e^x">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="e^x(x^3+3x^2+6x+6)+c;(x^3+3x^2+6x+6)e^x+c;c+e^x(x^3+3x^2+6x+6)">The signs should alternate. Each round subtracts the next integral, so the terms are not all added.</li></ul>
+      <div class="solution"><p>{m:int() x^3 e^x dx=x^3 e^x-3 int() x^2 e^x dx=x^3 e^x-3(x^2 e^x-2 int() x e^x dx)}, and {m:int() x e^x dx=x e^x-e^x}. So the integral is {m:x^3 e^x-3x^2 e^x+6x e^x-6 e^x+c=e^x(x^3-3x^2+6x-6)+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many times must you use integration by parts to find {m:int() x^4 e^x dx}?</p>
+      <ul class="options">
+        <li data-correct>4 times</li>
+        <li data-why="Each round lowers the power of x by 1. Two rounds leave x squared, which is still a product with e^x.">2 times</li>
+        <li data-why="One round gives x^4 e^x minus 4 times the integral of x^3 e^x, which is still a product.">1 time</li>
+      </ul>
+      <ol class="ladder"><li>Each round lowers the power of x by 1.</li><li>The rounds stop when the power of x has gone.</li></ol>
+      <div class="solution"><p>The powers go {m:x^4}, {m:x^3}, {m:x^2}, {m:x}, then a number: 4 rounds.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Definite integrals by parts</h2>
+    <p>Most questions give limits. The formula then has a bracket with limits for the {m:u v} part, and limits on the new integral. The limits go into every part, and the final subtraction is always upper minus lower.</p>
+    <p>Where a curve crosses the x-axis, take care with signs. The picture shows the area between {m:y=x sin x} and the axis from 0 to {m:pi}.</p>
+    <figure class="figure-lg">{fig:integration-parts-xsin-area}<figcaption>The curve y = x sin x starts at the origin, rises, and meets the x-axis again at (&pi;, 0). The shaded area is under the curve from x = 0 to x = &pi;. A worked example below finds its value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> definite integrals by parts.</p>
+      <p>{md:int(a, b) u frac(dv, dx) dx=[u v]_a^b-int(a, b) v frac(du, dx) dx}</p>
+      <ul class="tick">
+        <li>Put the limits into both parts: into {m:u v}, as the value at the upper limit minus the value at the lower limit, and into the new integral. The limits stay the x-limits: you are not changing the variable.</li>
+        <li>You may instead find the integral without limits first, with no + c, then put in the limits at the end. Both ways give the same answer.</li>
+        <li>For an exact answer, leave {m:e}, {m:ln} and {m:pi} in the answer, and use {m:e^0=1}, {m:ln 1=0}, {m:e^(ln 2)=2}, {m:sin pi=0}, {m:cos pi=-1}.</li>
+        <li>A definite integral is a number, which can be negative. Where the curve is below the x-axis, the integral counts that area as negative, and the area itself is positive.</li>
+        <li>Check the sign: a curve that is above the axis over the whole range has a positive integral.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the area in the picture</h3>
+      <p>Find the exact value of {m:int(0, pi) x sin x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=sin x}. Then {m:frac(du, dx)=1} and {m:v=-cos x}.</li>
+        <li>The formula gives {m:[-x cos x]_0^pi-int(0, pi) (-cos x) dx=[-x cos x]_0^pi+int(0, pi) cos x dx}.</li>
+        <li>{m:[-x cos x]_0^pi=(-pi cos pi)-0=pi}, because {m:cos pi=-1}. And {m:int(0, pi) cos x dx=[sin x]_0^pi=0-0=0}.</li>
+        <li>So the integral is {m:pi+0=pi}. The area in the picture is exactly {m:pi}.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm between limits</h3>
+      <p>Find the exact value of {m:int(1, 2) x ln x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=x}. Then {m:frac(du, dx)=frac(1, x)} and {m:v=frac(x^2, 2)}.</li>
+        <li>The formula gives {m:[frac(x^2, 2) ln x]_1^2-int(1, 2) frac(x, 2) dx}.</li>
+        <li>{m:[frac(x^2, 2) ln x]_1^2=2 ln 2-0=2 ln 2}, because {m:ln 1=0}. And {m:int(1, 2) frac(x, 2) dx=[frac(x^2, 4)]_1^2=1-frac(1, 4)=frac(3, 4)}.</li>
+        <li>So the integral is {m:2 ln 2-frac(3, 4)}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative exponent</h3>
+      <p>Find the exact value of {m:int(0, 2) x e^(-x) dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=e^(-x)}. Then {m:frac(du, dx)=1} and {m:v=-e^(-x)}.</li>
+        <li>The formula gives {m:[-x e^(-x)]_0^2+int(0, 2) e^(-x) dx}.</li>
+        <li>{m:[-x e^(-x)]_0^2=-2 e^(-2)-0}. And {m:int(0, 2) e^(-x) dx=[-e^(-x)]_0^2=-e^(-2)+1}.</li>
+        <li>So the integral is {m:-2 e^(-2)-e^(-2)+1=1-3 e^(-2)}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve below the axis</h3>
+      <p>Find the exact value of {m:int(pi, 2 pi) x sin x dx}, and say what it means for the curve {m:y=x sin x}.</p>
+      <ol class="steps">
+        <li>From the first example, an integral of {m:x sin x} is {m:F(x)=-x cos x+sin x}.</li>
+        <li>{m:F(2 pi)=-2 pi cos(2 pi)+sin(2 pi)=-2 pi}, because {m:cos(2 pi)=1}. And {m:F(pi)=-pi cos pi+sin pi=pi}.</li>
+        <li>So the integral is {m:-2 pi-pi=-3 pi}. It is negative because the curve is below the x-axis between {m:pi} and {m:2 pi}.</li>
+        <li>The area between the curve and the axis there is {m:3 pi}, a positive number.</li>
+      </ol>
+      <!-- No figure: the figure above shows the first part of this curve; the part below the axis is the mirror of the idea. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the exact value of {m:int(0, frac(pi, 2)) x cos x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=cos x}. Then {m:v=sin x}, and the integral is {m:[x sin x]_0^(pi/2)-int(0, frac(pi, 2)) sin x dx}.</li>
+        <li>{m:[x sin x]_0^(pi/2)=frac(pi, 2)*1-0=}<span class="blank" data-answers="pi/2;(1/2)pi;0.5pi" data-mode="exact">___</span>.</li>
+        <li>{m:int(0, frac(pi, 2)) sin x dx=[-cos x]_0^(pi/2)=0-(-1)=}<span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int(0, frac(pi, 2)) x cos x dx=frac(pi, 2)-1}, which is about 0.57.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: definite integrals by parts</h2>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Find the value of {m:int(0, pi) x cos x dx}. Type it as a whole number.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=cos x}. Work out {m:[u v]} between the limits first.</li><li>Then put the limits into the new integral, and subtract it.</li></ol>
+      <ul class="wrong"><li data-if="2">You added the new integral. The formula subtracts it.</li><li data-if="0">You left out the new integral. After {m:[u v]} the formula still subtracts the integral of {m:v frac(du, dx)}.</li></ul>
+      <div class="solution"><p>{m:[x sin x]_0^pi=0-0=0} and {m:int(0, pi) sin x dx=[-cos x]_0^pi=1-(-1)=2}. So the integral is {m:0-2=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="(1-ln(2))/2;(1-ln2)/2;1/2-ln(2)/2;1/2-(1/2)ln(2);1/2-ln2/2;0.5-0.5ln(2);0.5-0.5ln2;(1/2)(1-ln(2));(1/2)-(1/2)ln(2)" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(1, 2) frac(ln x, x^2) dx}. Type it like (3-ln(5))/4.</p>
+      <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x^(-2)}. Then {m:v=-frac(1, x)}.</li><li>The new integral is {m:int(1, 2) x^(-2) dx}. Put in the limits there too.</li></ol>
+      <ul class="wrong"><li data-if="-ln(2)/2;-(1/2)ln(2);-ln2/2;-(1/2)ln2">You left out the new integral. After {m:[u v]} the formula still has an integral to find.</li><li data-if="-(1+ln(2))/2;-(1+ln2)/2;-1/2-ln(2)/2;-1/2-ln2/2;-(1/2)-(1/2)ln(2)">You found the sign of the new integral wrongly. It is {m:[-frac(1, x)]} between the limits: put in the upper limit, then subtract the lower limit.</li></ul>
+      <div class="solution"><p>{m:[-frac(ln x, x)]_1^2=-frac(ln 2, 2)-0}. {m:int(1, 2) x^(-2) dx=[-frac(1, x)]_1^2=-frac(1, 2)+1=frac(1, 2)}. So the integral is {m:-frac(ln 2, 2)+frac(1, 2)=frac(1-ln 2, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="2ln2-1;2ln(2)-1;-1+2ln2;-1+2ln(2)" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, ln 2) x e^x dx}. Type it like 3ln2-5.</p>
+      <ol class="ladder"><li>An integral of {m:x e^x} is {m:x e^x-e^x}. Put in {m:ln 2} and 0.</li><li>Use {m:e^(ln 2)=2}.</li></ol>
+      <ul class="wrong"><li data-if="2ln2-2;2ln(2)-2;-2+2ln2;-2+2ln(2)">You put in only the upper limit. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="ln2;ln(2)">Check {m:e^(ln 2)}. The exponential and the logarithm undo each other, so {m:e^(ln 2)} is the number inside the logarithm.</li></ul>
+      <div class="solution"><p>{m:F(x)=x e^x-e^x}. {m:F(ln 2)=ln 2*2-2=2 ln 2-2} and {m:F(0)=0-1=-1}. So the integral is {m:2 ln 2-2-(-1)=2 ln 2-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a definite integral by parts, where do the limits go?</p>
+      <ul class="options">
+        <li data-correct>Into the u v part and into the new integral</li>
+        <li data-why="The part u v is also evaluated between the limits. Leaving it out loses a whole term of the answer.">Only into the new integral</li>
+        <li data-why="In parts the limits stay as x-limits. Here u is a function you chose, not a new variable.">They change to limits for u, as in substitution</li>
+      </ul>
+      <ol class="ladder"><li>Look at the formula for a definite integral: which parts have limits?</li><li>Compare with the formula on the Key idea above.</li></ol>
+      <div class="solution"><p>The formula is {m:int(a, b) u frac(dv, dx) dx=[u v]_a^b-int(a, b) v frac(du, dx) dx}. Both parts have the limits a and b.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Choosing the method</h2>
+    <p>Not every product needs parts. Sometimes the second factor is the derivative of the inside of the first, apart from a number. Then the reverse chain rule gives the answer in one line. Look for that link first.</p>
+    <p>This lesson mixes the two methods, so you practise deciding as well as calculating.</p>
+    <div class="key">
+      <p><b>Key idea:</b> choosing between parts and the reverse chain rule.</p>
+      <ul class="tick">
+        <li>Test first: apart from a number, is one factor the derivative of the inside of the other? For {m:x e^(x^2)}, the inside of {m:e^(x^2)} is {m:x^2}, and its derivative is {m:2x}. The factor x matches, so use the reverse chain rule from <a href="integration-standard.html">Integrating standard functions</a>. No parts is needed.</li>
+        <li>If there is no such link, as in {m:x e^x}, a power of x times an exponential, sine or cosine, use parts with u as the power of x.</li>
+        <li>For {m:ln x} on its own, use parts with {m:frac(dv, dx)=1}. For {m:ln x} times a power of x, use parts with u as {m:ln x}.</li>
+        <li>Look for the link before you start: a link makes a long parts question into a one-line answer.</li>
+        <li>Two integrals can look alike and need different methods. {m:int() x e^(x^2) dx} uses the reverse chain rule. {m:int() x e^x dx} uses parts.</li>
+        <li>If a method makes the integral longer, stop and try the other. Check any answer by differentiating.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a link, so no parts</h3>
+      <p>Find {m:int() x e^(x^2) dx}.</p>
+      <ol class="steps">
+        <li>The inside of {m:e^(x^2)} is {m:x^2}. Its derivative is {m:2x}, and the integrand has x, which is half of {m:2x}.</li>
+        <li>Try {m:e^(x^2)}: its derivative is {m:2x e^(x^2)}. This is twice the integrand.</li>
+        <li>So the integral is {m:frac(1, 2) e^(x^2)+c}. Check: the derivative is {m:frac(1, 2)*2x e^(x^2)=x e^(x^2)}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a link with ln x</h3>
+      <p>Find {m:int() frac(ln x, x) dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>The factor {m:frac(1, x)} is the derivative of {m:ln x}. So there is a link, and the reverse chain rule applies.</li>
+        <li>Try {m:(ln x)^2}: its derivative is {m:2 ln x*frac(1, x)}. This is twice the integrand.</li>
+        <li>So the integral is {m:frac(1, 2)(ln x)^2+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: another link</h3>
+      <p>Find {m:int() x^2 e^(x^3) dx}.</p>
+      <ol class="steps">
+        <li>The inside of {m:e^(x^3)} is {m:x^3}. Its derivative is {m:3x^2}, and the integrand has {m:x^2}.</li>
+        <li>The derivative of {m:e^(x^3)} is {m:3x^2 e^(x^3)}, which is 3 times the integrand.</li>
+        <li>So the integral is {m:frac(1, 3) e^(x^3)+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: no link, so parts</h3>
+      <p>Find {m:int() x e^(-x) dx}.</p>
+      <ol class="steps">
+        <li>The inside of {m:e^(-x)} is {m:-x}, and its derivative is {m:-1}. The factor x does not match, so there is no link. Use parts.</li>
+        <li>Take {m:u=x} and {m:frac(dv, dx)=e^(-x)}. Then {m:frac(du, dx)=1} and {m:v=-e^(-x)}.</li>
+        <li>The formula gives {m:-x e^(-x)-int() (-e^(-x)) dx=-x e^(-x)+int() e^(-x) dx=-x e^(-x)-e^(-x)+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() 4x e^(x^2) dx}.</p>
+      <ol class="steps">
+        <li>The inside of {m:e^(x^2)} is {m:x^2}, and its derivative is <span class="blank" data-answers="2x" data-mode="exact">___</span>. So there is a link, and no parts is needed.</li>
+        <li>The integrand {m:4x e^(x^2)} is <span class="blank" data-answers="2">___</span> times {m:2x e^(x^2)}.</li>
+        <li>So the integral is that number times {m:e^(x^2)}, plus c.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 4x e^(x^2) dx=2 e^(x^2)+c}. Differentiate it: {m:2*2x e^(x^2)=4x e^(x^2)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing the method</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which method suits {m:int() x e^(x^2) dx} best?</p>
+      <ul class="options">
+        <li data-correct>The reverse chain rule, because x is a number times the derivative of x^2</li>
+        <li data-why="You would need v, the integral of e^(x^2), and that cannot be found with the methods in this book. Parts does not work here.">Integration by parts, with u = x</li>
+        <li data-why="It can. Differentiate e^(x^2) and compare with the integrand.">No method: it cannot be integrated</li>
+      </ul>
+      <ol class="ladder"><li>Look for a link between the two factors first.</li><li>Differentiate the inside of the exponential and compare.</li></ol>
+      <div class="solution"><p>The inside is {m:x^2}, with derivative {m:2x}. So the integral is {m:frac(1, 2) e^(x^2)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="e^(3x^2)+c;c+e^(3x^2)" data-mode="value">
+      <p class="qtext">Find {m:int() 6x e^(3x^2) dx}. Include + c. Type it like 5e^(2x^2)+c.</p>
+      <ol class="ladder"><li>The inside of the exponential is {m:3x^2}. Differentiate it and compare with {m:6x}.</li><li>No parts is needed.</li></ol>
+      <ul class="wrong"><li data-if="e^(3x^2)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(1/3)e^(3x^2)+c;e^(3x^2)/3+c;c+(1/3)e^(3x^2)">You divided by 3, as for {m:e^(3x)}. Here the inside is {m:3x^2}, and its derivative {m:6x} is already in the integrand.</li></ul>
+      <div class="solution"><p>The derivative of {m:e^(3x^2)} is {m:6x e^(3x^2)}, which is the integrand. So the integral is {m:e^(3x^2)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="(ln(x))^3/3+c;c+(ln(x))^3/3;(1/3)(ln(x))^3+c;c+(1/3)(ln(x))^3;(lnx)^3/3+c;c+(lnx)^3/3;ln(x)^3/3+c;c+ln(x)^3/3;(1/3)(lnx)^3+c;c+(1/3)(lnx)^3;(1/3)ln(x)^3+c;c+(1/3)ln(x)^3" data-mode="value">
+      <p class="qtext">Find {m:int() frac((ln x)^2, x) dx}, for {m:x>0}. Include + c. Type it like (ln(x))^5/5+c.</p>
+      <ol class="ladder"><li>The factor {m:frac(1, x)} is the derivative of {m:ln x}.</li><li>Treat {m:ln x} as the inside, and use the reverse chain rule on the power.</li></ol>
+      <ul class="wrong"><li data-if="(ln(x))^3/3;(1/3)(ln(x))^3;(lnx)^3/3">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(ln(x))^3+c;(lnx)^3+c;c+(ln(x))^3">You did not divide by the new power. Differentiate your answer: the power rule brings the new power down, so it is that many times too big.</li></ul>
+      <div class="solution"><p>The derivative of {m:(ln x)^3} is {m:3(ln x)^2*frac(1, x)}. So the integral is {m:frac(1, 3)(ln x)^3+c}.</p></div>
+    </div>
+    <div class="q" data-answers="-(1/2)xe^(-2x)-(1/4)e^(-2x)+c;c-(1/2)xe^(-2x)-(1/4)e^(-2x);-xe^(-2x)/2-e^(-2x)/4+c;c-xe^(-2x)/2-e^(-2x)/4;-(1/4)e^(-2x)(2x+1)+c;c-(1/4)e^(-2x)(2x+1);-e^(-2x)(2x+1)/4+c;c-e^(-2x)(2x+1)/4;-(2x+1)e^(-2x)/4+c;c-(2x+1)e^(-2x)/4;-(1/4)(2x+1)e^(-2x)+c;c-(1/4)(2x+1)e^(-2x)" data-mode="value">
+      <p class="qtext">Find {m:int() x e^(-2x) dx}. Include + c. Type it like -(1/3)x e^(-3x)-e^(-3x)+c.</p>
+      <ol class="ladder"><li>There is no link, so use parts with {m:u=x}. Integrating {m:e^(-2x)} divides by {m:-2}.</li><li>The new integral divides by {m:-2} again, and the formula subtracts it.</li></ol>
+      <ul class="wrong"><li data-if="-(1/2)xe^(-2x)-(1/4)e^(-2x);-xe^(-2x)/2-e^(-2x)/4">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="-(1/2)xe^(-2x)+(1/4)e^(-2x)+c;-xe^(-2x)/2+e^(-2x)/4+c;c-(1/2)xe^(-2x)+(1/4)e^(-2x)">You lost a minus sign. The factor from v is negative, and the formula subtracts the new integral, which also divides by {m:-2}.</li><li data-if="-(1/2)xe^(-2x)-(1/2)e^(-2x)+c;-xe^(-2x)/2-e^(-2x)/2+c;c-(1/2)xe^(-2x)-(1/2)e^(-2x)">You dropped the factor {m:frac(1, 2)} from v in the new integral. It divides by {m:-2} as well.</li></ul>
+      <div class="solution"><p>{m:u=x}, {m:v=-frac(1, 2) e^(-2x)}. The integral is {m:-frac(1, 2) x e^(-2x)+int() frac(1, 2) e^(-2x) dx=-frac(1, 2) x e^(-2x)-frac(1, 4) e^(-2x)+c}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from an answer back to the product</h2>
+    <p>Integration by parts runs the product rule backwards. Now run it forwards. Start from an answer and differentiate it. The product rule gives back the product you started with, and the extra terms cancel. This is also the best way to check an integral.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>Integrate {m:x e^x}. The answer is {m:x e^x-e^x+c}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Start from {m:x e^x-e^x} and differentiate. The product rule gives {m:(e^x+x e^x)-e^x}. The two {m:e^x} terms cancel, and {m:x e^x} is left.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from an answer to the integrand</h3>
+      <p>Differentiate {m:x^2 e^x-2x e^x+2 e^x}, and say what integral this checks.</p>
+      <ol class="steps">
+        <li>Use the product rule on each product: {m:frac(d, dx)(x^2 e^x)=2x e^x+x^2 e^x} and {m:frac(d, dx)(2x e^x)=2 e^x+2x e^x}.</li>
+        <li>Put the terms together: {m:(2x e^x+x^2 e^x)-(2 e^x+2x e^x)+2 e^x=x^2 e^x}.</li>
+        <li>So the answer is the integral of {m:x^2 e^x}, and this checks the result of lesson 4.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2xln(x);2xlnx;2ln(x)x" data-mode="value">
+      <p class="qtext">Find {m:frac(d, dx)(x^2 ln x-frac(x^2, 2))}, for {m:x>0}. Type it like 6x ln(x)-5.</p>
+      <ol class="ladder"><li>Differentiate {m:x^2 ln x} with the product rule. Then differentiate {m:frac(x^2, 2)} on its own.</li><li>Add the results.</li></ol>
+      <ul class="wrong"><li data-if="2xln(x)+x;x+2xln(x);2xlnx+x">You did not differentiate the second term. The derivative of {m:-frac(x^2, 2)} is not zero.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)(x^2 ln x)=2x ln x+x^2*frac(1, x)=2x ln x+x}, and {m:frac(d, dx)(frac(x^2, 2))=x}. So the result is {m:2x ln x+x-x=2x ln x}. This shows {m:int() 2x ln x dx=x^2 ln x-frac(x^2, 2)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="(2x-1)e^(2x);e^(2x)(2x-1);2xe^(2x)-e^(2x);-e^(2x)+2xe^(2x)" data-mode="value">
+      <p class="qtext">Given that {m:int() f(x) dx=(x-1) e^(2x)+c}, find {m:f(x)}. Type it like (5x+4)e^(3x).</p>
+      <ol class="ladder"><li>The derivative of the integral is {m:f(x)}. Use the product rule on {m:(x-1) e^(2x)}.</li><li>The derivative of {m:e^(2x)} is {m:2 e^(2x)}.</li></ol>
+      <ul class="wrong"><li data-if="e^(2x)">You differentiated only the bracket {m:x-1}. The product rule also differentiates {m:e^(2x)}.</li><li data-if="2(x-1)e^(2x);(2x-2)e^(2x);e^(2x)(2x-2);2e^(2x)(x-1)">You differentiated only {m:e^(2x)}. The product rule also differentiates the bracket {m:x-1}.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)((x-1) e^(2x))=1*e^(2x)+(x-1)*2 e^(2x)=e^(2x)+(2x-2) e^(2x)=(2x-1) e^(2x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which function has the derivative {m:x cos x}?</p>
+      <ul class="options">
+        <li data-correct>x sin x + cos x</li>
+        <li data-why="Differentiate it: the product rule gives sin x + x cos x, and the derivative of -cos x is sin x. The total has an extra 2 sin x in it.">x sin x - cos x</li>
+        <li data-why="Differentiate it: the product rule gives x sin x + (x^2 / 2) cos x, which is not x cos x.">(x^2 / 2) sin x</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate each option with the product rule.</li><li>Compare each result with {m:x cos x}.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(x sin x+cos x)=sin x+x cos x-sin x=x cos x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:int() x e^x dx=frac(x^2, 2) e^x+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He integrated the two factors separately. There is no such rule</li>
+        <li data-why="That choice gives a harder new integral. The slip is the separate integration, not the choice of u.">He should have taken u = e^x</li>
+        <li data-why="Differentiate his answer: the product rule gives two terms, and the result is not x e^x.">Nothing: it is correct</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate his answer with the product rule.</li><li>Compare the result with {m:x e^x}.</li></ol>
+      <div class="solution"><p>{m:int() x e^x dx=x e^x-e^x+c}. Ben integrated x and {m:e^x} one at a time, and there is no rule that does this for a product.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;{m:int() x sin x dx=-x cos x-sin x+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She lost a sign: the new integral is minus (minus cos x), which is plus sin x</li>
+        <li data-why="Then du/dx is cos x and v is x^2/2, and the new integral is harder. Her choice of u was fine.">She should have taken u = sin x</li>
+        <li data-why="Differentiate it: you get -cos x + x sin x - cos x, which is not x sin x.">Nothing: it is correct</li>
+      </ul>
+      <ol class="ladder"><li>Write down u, du/dx, dv/dx and v for her working.</li><li>The formula subtracts the new integral, and v is negative.</li></ol>
+      <div class="solution"><p>{m:u=x}, {m:v=-cos x}. The formula gives {m:-x cos x-int() (-cos x) dx=-x cos x+int() cos x dx=-x cos x+sin x+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> &ldquo;{m:int(1, e) ln x dx=[x ln x-x]_1^e=e ln e-e=0}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not subtract the value at x = 1</li>
+        <li data-why="ln e = 1 is right. The slip is at the lower limit.">He should have used ln e = e</li>
+        <li data-why="The curve is above the x-axis from x = 1 to x = e, so the integral cannot be 0. It is positive.">Nothing: the integral is 0</li>
+      </ul>
+      <ol class="ladder"><li>Which two values does a definite integral subtract?</li><li>Put x = 1 into {m:x ln x-x}.</li></ol>
+      <div class="solution"><p>{m:F(e)=0} and {m:F(1)=-1}, so the integral is {m:0-(-1)=1}. Dan put in only the upper limit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-(x+1)cos(x)+sin(x)+c;c-(x+1)cos(x)+sin(x);sin(x)-(x+1)cos(x)+c;c+sin(x)-(x+1)cos(x);-xcos(x)-cos(x)+sin(x)+c;c-xcos(x)-cos(x)+sin(x);-(x+1)cosx+sinx+c;c-(x+1)cosx+sinx;sinx-(x+1)cosx+c;c+sinx-(x+1)cosx;-xcosx-cosx+sinx+c;c-xcosx-cosx+sinx;sin(x)-xcos(x)-cos(x)+c;c+sin(x)-xcos(x)-cos(x)" data-mode="value">
+      <p class="qtext">Find {m:int() (x+1) sin x dx}. Include + c. Type it like (x+2)sin(x)+cos(x)+c.</p>
+      <ol class="ladder"><li>Take the bracket {m:x+1} as u. Then {m:v=-cos x}.</li><li>The new integral is {m:int() cos x dx}, and the formula subtracts the new integral that comes from a negative v.</li></ol>
+      <ul class="wrong"><li data-if="-(x+1)cos(x)+sin(x);sin(x)-(x+1)cos(x);-xcos(x)-cos(x)+sin(x)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="-(x+1)cos(x)-sin(x)+c;-xcos(x)-cos(x)-sin(x)+c;c-(x+1)cos(x)-sin(x)">You lost a sign. The formula subtracts the new integral, and v is negative, so the two minus signs make a plus.</li></ul>
+      <div class="solution"><p>{m:u=x+1}, {m:frac(du, dx)=1}, {m:v=-cos x}. The integral is {m:-(x+1) cos x-int() (-cos x) dx=-(x+1) cos x+sin x+c}.</p></div>
+    </div>
+    <div class="q" data-answers="-(1/4)e^(-2x)(2x^2+2x+1)+c;c-(1/4)e^(-2x)(2x^2+2x+1);-e^(-2x)(2x^2+2x+1)/4+c;c-e^(-2x)(2x^2+2x+1)/4;-(2x^2+2x+1)e^(-2x)/4+c;c-(2x^2+2x+1)e^(-2x)/4;-(1/2)x^2e^(-2x)-(1/2)xe^(-2x)-(1/4)e^(-2x)+c;c-(1/2)x^2e^(-2x)-(1/2)xe^(-2x)-(1/4)e^(-2x);-x^2e^(-2x)/2-xe^(-2x)/2-e^(-2x)/4+c;c-x^2e^(-2x)/2-xe^(-2x)/2-e^(-2x)/4;-(1/4)(2x^2+2x+1)e^(-2x)+c;c-(1/4)(2x^2+2x+1)e^(-2x)" data-mode="value">
+      <p class="qtext">Find {m:int() x^2 e^(-2x) dx}. Include + c. Type it like (1/5)e^(-x)(x^2-3x)+c.</p>
+      <ol class="ladder"><li>Take {m:u=x^2} each round. Integrating {m:e^(-2x)} divides by {m:-2}.</li><li>Round 1 leaves a multiple of {m:int() x e^(-2x) dx}, which you found in lesson 6.</li></ol>
+      <ul class="wrong"><li data-if="-(1/4)e^(-2x)(2x^2+2x+1);-e^(-2x)(2x^2+2x+1)/4;-(1/2)x^2e^(-2x)-(1/2)xe^(-2x)-(1/4)e^(-2x)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="-(1/2)x^2e^(-2x)+(1/2)xe^(-2x)+(1/4)e^(-2x)+c;-x^2e^(-2x)/2+xe^(-2x)/2+e^(-2x)/4+c;c-(1/2)x^2e^(-2x)+(1/2)xe^(-2x)+(1/4)e^(-2x)">You lost a sign in round 1. The factor from v is negative, and the formula subtracts the new integral, so the new integral is added.</li></ul>
+      <div class="solution"><p>Round 1: {m:int() x^2 e^(-2x) dx=-frac(1, 2) x^2 e^(-2x)+int() x e^(-2x) dx}. Round 2: {m:int() x e^(-2x) dx=-frac(1, 2) x e^(-2x)-frac(1, 4) e^(-2x)}. So the integral is {m:-frac(1, 2) x^2 e^(-2x)-frac(1, 2) x e^(-2x)-frac(1, 4) e^(-2x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="e-2;-2+e" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(1, e) (ln x)^2 dx}. Type it like 2e+1.</p>
+      <ol class="ladder"><li>Use the result of lesson 4: an integral of {m:(ln x)^2} is {m:x(ln x)^2-2x ln x+2x}.</li><li>Put in {m:e} and 1, and subtract. Remember {m:ln e=1} and {m:ln 1=0}.</li></ol>
+      <ul class="wrong"><li data-if="e">You put in only the upper limit. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="2-e">You subtracted the wrong way round. A function that is never negative cannot have a negative integral.</li></ul>
+      <div class="solution"><p>{m:F(x)=x(ln x)^2-2x ln x+2x}. {m:F(e)=e-2e+2e=e} and {m:F(1)=0-0+2=2}. So the integral is {m:e-2}.</p></div>
+    </div>
+    <div class="q" data-answers="2xe^(x/2)-4e^(x/2)+c;c+2xe^(x/2)-4e^(x/2);2e^(x/2)(x-2)+c;c+2e^(x/2)(x-2);e^(x/2)(2x-4)+c;c+e^(x/2)(2x-4);(2x-4)e^(x/2)+c;c+(2x-4)e^(x/2);2(x-2)e^(x/2)+c;c+2(x-2)e^(x/2);2xe^(0.5x)-4e^(0.5x)+c;c+2xe^(0.5x)-4e^(0.5x);(x-2)2e^(x/2)+c;c+(x-2)2e^(x/2)" data-mode="value">
+      <p class="qtext">Find {m:int() x e^(frac(x, 2)) dx}. Include + c. Type it like 3x e^(x/3)-9e^(x/3)+c.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=e^(x/2)}. Integrating {m:e^(x/2)} divides by {m:frac(1, 2)}.</li><li>Dividing by one half is multiplying by 2. The new integral does this too.</li></ol>
+      <ul class="wrong"><li data-if="2xe^(x/2)-4e^(x/2);2e^(x/2)(x-2);(2x-4)e^(x/2)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="2xe^(x/2)-2e^(x/2)+c;c+2xe^(x/2)-2e^(x/2)">You dropped the factor 2 from v in the new integral. It multiplies by 2 as well.</li><li data-if="(1/2)xe^(x/2)-(1/4)e^(x/2)+c;xe^(x/2)/2-e^(x/2)/4+c;c+(1/2)xe^(x/2)-(1/4)e^(x/2)">You divided by 2 instead of multiplying. Integrating {m:e^(x/2)} divides by {m:frac(1, 2)}, which multiplies by 2.</li></ul>
+      <div class="solution"><p>{m:u=x}, {m:v=2 e^(x/2)}. The integral is {m:2x e^(x/2)-int() 2 e^(x/2) dx=2x e^(x/2)-4 e^(x/2)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="16ln2-15/4;16ln(2)-15/4;-15/4+16ln2;-15/4+16ln(2);16ln2-3.75" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(1, 4) x ln x dx}. Give your answer in the form {m:a ln 2-b}, where a is a whole number and b is a fraction. Type it like 5ln2-7/4.</p>
+      <ol class="ladder"><li>An integral of {m:x ln x} is {m:frac(x^2, 2) ln x-frac(x^2, 4)}. Put in 4 and 1.</li><li>Write {m:ln 4} as a multiple of {m:ln 2}.</li></ol>
+      <ul class="wrong"><li data-if="16ln2-4;16ln(2)-4;-4+16ln2;-4+16ln(2)">In the new integral you put in only the upper limit. Subtract the value at the lower limit as well.</li><li data-if="8ln4-15/4;8ln(4)-15/4;-15/4+8ln4;-15/4+8ln(4)">This has {m:ln 4} in it, but the form asked for has {m:ln 2}. Write {m:ln 4} as {m:ln(2^2)}, then use the power law.</li></ul>
+      <div class="solution"><p>{m:F(x)=frac(x^2, 2) ln x-frac(x^2, 4)}. {m:F(4)=8 ln 4-4=16 ln 2-4} and {m:F(1)=0-frac(1, 4)=-frac(1, 4)}. So the integral is {m:16 ln 2-4+frac(1, 4)=16 ln 2-frac(15, 4)}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <div class="q" data-answers="(e^2+1)/4;(1+e^2)/4;e^2/4+1/4;(1/4)(e^2+1);(1/4)e^2+1/4;0.25e^2+0.25" data-mode="value" data-marks="5">
+      <p class="qtext"><b>1.</b> [5 marks] The diagram shows the curve C with equation {m:y=x ln x}, for {m:x>0}. The curve meets the x-axis at the point {m:(1, 0)}. The shaded region R is bounded by C, the x-axis and the line {m:x=e}. Find the exact area of R. Give your answer in the form {m:frac(e^2+a, b)}, where a and b are whole numbers. Type it like (e^2+3)/7.</p>
+      <figure class="qfig-lg">{fig:integration-parts-q-region-a}</figure>
+      <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x}. The limits of the integral are 1 and {m:e}.</li><li>Use {m:ln e=1} and {m:ln 1=0} when you put in the limits.</li></ol>
+      <ul class="wrong"><li data-if="(e^2-1)/4;(-1+e^2)/4;e^2/4-1/4;(1/4)(e^2-1)">The value at the lower limit is negative, so subtracting it adds. Check the sign when you subtract.</li><li data-if="e^2/4;(1/4)e^2">You put in only the upper limit. The integral is the value at the upper limit minus the value at the lower limit.</li></ul>
+      <div class="solution">
+        <p>{m:int(1, e) x ln x dx=[frac(x^2, 2) ln x]_1^e-int(1, e) frac(x, 2) dx=frac(e^2, 2)-[frac(x^2, 4)]_1^e=frac(e^2, 2)-(frac(e^2, 4)-frac(1, 4))=frac(e^2+1, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for choosing {m:u=ln x} and {m:frac(dv, dx)=x}, with {m:frac(du, dx)=frac(1, x)} and {m:v=frac(x^2, 2)}</li><li><b>A1</b> for {m:frac(x^2, 2) ln x-int() frac(x, 2) dx}</li><li><b>A1</b> for {m:frac(x^2, 2) ln x-frac(x^2, 4)}</li><li><b>M1</b> for {m:F(e)-F(1)}</li><li><b>A1</b> for {m:frac(e^2+1, 4)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="pi^2/4-2;(pi^2)/4-2;(pi^2-8)/4;-2+pi^2/4;(1/4)pi^2-2;0.25pi^2-2" data-mode="value" data-marks="6">
+      <p class="qtext"><b>2.</b> [6 marks] The diagram shows the curve D with equation {m:y=x^2 cos x}, for {m:0<=x<=frac(pi, 2)}. The curve meets the x-axis at the point {m:(frac(pi, 2), 0)}. The shaded region R is bounded by D and the x-axis. Find the exact area of R. Type it like pi^2/3-5.</p>
+      <figure class="qfig-lg">{fig:integration-parts-q-region-b}</figure>
+      <ol class="ladder"><li>The power of x is 2, so the formula is used twice. Take {m:u=x^2} each time.</li><li>Put the whole result of round 2 in brackets after the minus sign. Then put in {m:frac(pi, 2)} and 0.</li></ol>
+      <ul class="wrong"><li data-if="pi^2/4+2;(pi^2+8)/4;2+pi^2/4">You did not put the whole result of round 2 in brackets after the minus sign. The minus applies to both of its terms.</li><li data-if="0.467;0.4674;0.47">That is the decimal value. The question asks for an exact answer.</li></ul>
+      <div class="solution">
+        <p>Round 1: {m:int() x^2 cos x dx=x^2 sin x-int() 2x sin x dx}. Round 2: {m:int() 2x sin x dx=-2x cos x+2 sin x}. So {m:F(x)=x^2 sin x+2x cos x-2 sin x}. {m:F(frac(pi, 2))=frac(pi^2, 4)+0-2} and {m:F(0)=0}. The area is {m:frac(pi^2, 4)-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for round 1 with {m:u=x^2} and {m:frac(dv, dx)=cos x}</li><li><b>A1</b> for {m:x^2 sin x-int() 2x sin x dx}</li><li><b>M1</b> for round 2 on {m:int() 2x sin x dx}</li><li><b>A1</b> for {m:F(x)=x^2 sin x+2x cos x-2 sin x}</li><li><b>M1</b> for {m:F(frac(pi, 2))-F(0)}</li><li><b>A1</b> for {m:frac(pi^2, 4)-2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(2e^3+1)/9;(1+2e^3)/9;2e^3/9+1/9;(1/9)(2e^3+1);(2/9)e^3+1/9" data-mode="value" data-marks="5">
+      <p class="qtext"><b>3.</b> [5 marks] Find the exact value of {m:int(1, e) x^2 ln x dx}. Give your answer in the form {m:frac(a e^3+b, 9)}, where a and b are whole numbers. Type it like (4e^3+7)/9.</p>
+      <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x^2}. Then {m:v=frac(x^3, 3)}.</li><li>The new integral has {m:frac(1, 3)} in it. Put in {m:e} and 1 for every part.</li></ol>
+      <ul class="wrong"><li data-if="(2e^3-1)/9;(-1+2e^3)/9">The value at the lower limit is negative, so subtracting it adds. Check the sign when you subtract.</li><li data-if="2e^3/9;(2/9)e^3">You put in only the upper limit. The integral is the value at the upper limit minus the value at the lower limit.</li></ul>
+      <div class="solution">
+        <p>{m:int(1, e) x^2 ln x dx=[frac(x^3, 3) ln x]_1^e-int(1, e) frac(x^2, 3) dx=frac(e^3, 3)-[frac(x^3, 9)]_1^e=frac(e^3, 3)-frac(e^3, 9)+frac(1, 9)=frac(2 e^3+1, 9)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for choosing {m:u=ln x} and {m:frac(dv, dx)=x^2}</li><li><b>A1</b> for {m:frac(x^3, 3) ln x-int() frac(x^2, 3) dx}</li><li><b>A1</b> for {m:frac(x^3, 3) ln x-frac(x^3, 9)}</li><li><b>M1</b> for {m:F(e)-F(1)}</li><li><b>A1</b> for {m:frac(2 e^3+1, 9)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>4(a)</b> [3 marks] The curve E has equation {m:y=x e^(-x)}, for {m:x>=0}. Find the x-coordinate of the stationary point of E. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule to find {m:frac(dy, dx)}. The derivative of {m:e^(-x)} is {m:-e^(-x)}.</li><li>Take out the common factor {m:e^(-x)}, which is never zero, and set the other factor to 0.</li></ol>
+      <ul class="wrong"><li data-if="-1">You lost the minus sign from the chain rule. The derivative of {m:e^(-x)} is {m:-e^(-x)}, so the second factor is not {m:1+x}.</li><li data-if="0">You solved {m:y=0}. A stationary point is where {m:frac(dy, dx)=0}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=e^(-x)-x e^(-x)=(1-x) e^(-x)}. This is 0 when {m:1-x=0}, because {m:e^(-x)} is never 0. So {m:x=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule on {m:x e^(-x)}</li><li><b>A1</b> for {m:(1-x) e^(-x)}</li><li><b>A1</b> for {m:x=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1-2/e;1-2e^(-1);(e-2)/e;-2/e+1;1-2e^-1" data-mode="value" data-marks="5">
+      <p class="qtext"><b>4(b)</b> [5 marks] The region S is bounded by the curve E in part (a), the x-axis, the y-axis and the line {m:x=1}. Find the exact area of S. Type it like 3-4/e.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=e^(-x)}. Then {m:v=-e^(-x)}.</li><li>Put in the limits 1 and 0 for every part, and use {m:e^0=1}.</li></ol>
+      <ul class="wrong"><li data-if="-2/e;-2e^(-1);-2e^-1">You put in only the upper limit. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="0.264;0.2642;0.26">That is the decimal value. The question asks for an exact answer.</li></ul>
+      <div class="solution">
+        <p>{m:int(0, 1) x e^(-x) dx=[-x e^(-x)]_0^1+int(0, 1) e^(-x) dx=-e^(-1)+[-e^(-x)]_0^1=-e^(-1)+(-e^(-1)+1)=1-frac(2, e)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:u=x}, {m:v=-e^(-x)}</li><li><b>A1</b> for {m:-x e^(-x)+int() e^(-x) dx}</li><li><b>A1</b> for {m:-x e^(-x)-e^(-x)}</li><li><b>M1</b> for {m:F(1)-F(0)}</li><li><b>A1</b> for {m:1-frac(2, e)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="e" data-mode="value" data-marks="5">
+      <p class="qtext"><b>5.</b> [5 marks] Given that {m:int(1, k) ln x dx=1}, where {m:k>1}, find the exact value of k. Type it like e^3.</p>
+      <ol class="ladder"><li>An integral of {m:ln x} is {m:x ln x-x}. Put in k and 1 and set the result equal to 1.</li><li>The equation has a common factor k. Use the fact that {m:k>1}.</li></ol>
+      <ul class="wrong"><li data-if="1">The value 1 makes the lower limit equal to the upper limit, so the integral is 0, not 1. Solve the equation again, and keep the value that is more than 1.</li></ul>
+      <div class="solution">
+        <p>{m:F(x)=x ln x-x}, so {m:F(k)-F(1)=k ln k-k+1=1}. This gives {m:k ln k-k=0}, so {m:k(ln k-1)=0}. Since {m:k>1}, {m:ln k=1} and {m:k=e}.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating {m:ln x} by parts</li><li><b>A1</b> for {m:x ln x-x}</li><li><b>M1</b> for {m:F(k)-F(1)=1}</li><li><b>A1</b> for {m:k ln k-k=0}</li><li><b>A1</b> for {m:k=e}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2xln(x)+x;x+2xln(x);2xlnx+x;x(2ln(x)+1);x(1+2ln(x));x(2lnx+1)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>6(a)</b> [3 marks] Find {m:frac(d, dx)(x^2 ln x)}, for {m:x>0}. Type it like 4x ln(x)+3.</p>
+      <ol class="ladder"><li>Use the product rule with {m:u=x^2} and {m:v=ln x}.</li><li>The derivative of {m:ln x} is {m:frac(1, x)}. Add the two terms.</li></ol>
+      <ul class="wrong"><li data-if="2">You multiplied the two derivatives. The product rule adds two terms, and each term keeps one factor whole.</li><li data-if="2xln(x);2xlnx">You left out the term from differentiating {m:ln x}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(d, dx)(x^2 ln x)=2x ln x+x^2*frac(1, x)=2x ln x+x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule</li><li><b>A1</b> for {m:2x ln x}</li><li><b>A1</b> for {m:+x}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(1/2)x^2ln(x)-(1/4)x^2+c;c+(1/2)x^2ln(x)-(1/4)x^2;x^2ln(x)/2-x^2/4+c;c+x^2ln(x)/2-x^2/4;(1/4)x^2(2ln(x)-1)+c;c+(1/4)x^2(2ln(x)-1);x^2(2ln(x)-1)/4+c;c+x^2(2ln(x)-1)/4;(1/2)x^2lnx-(1/4)x^2+c;c+(1/2)x^2lnx-(1/4)x^2;x^2lnx/2-x^2/4+c;c+x^2lnx/2-x^2/4;(x^2(2lnx-1))/4+c;c+(x^2(2lnx-1))/4" data-mode="value" data-marks="4">
+      <p class="qtext"><b>6(b)</b> [4 marks] Hence find {m:int() x ln x dx}, for {m:x>0}. Include + c. Type it like (1/5)x^5 ln(x)-x+c.</p>
+      <ol class="ladder"><li>Integrate both sides of the result in part (a). The left side integrates to {m:x^2 ln x}.</li><li>Then move the integral of x across, and divide by 2.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)x^2ln(x)-(1/4)x^2;x^2ln(x)/2-x^2/4;(1/2)x^2lnx-(1/4)x^2">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="(1/2)x^2ln(x)+c;x^2ln(x)/2+c;(1/2)x^2lnx+c;c+(1/2)x^2ln(x)">You did not take away the integral of the extra term {m:x}. It must be moved to the other side.</li><li data-if="(1/2)x^2ln(x)-(1/2)x^2+c;x^2ln(x)/2-x^2/2+c;c+(1/2)x^2ln(x)-(1/2)x^2">You moved the integral of x across, but you did not divide it by 2 with the rest.</li></ul>
+      <div class="solution">
+        <p>From (a), {m:int() (2x ln x+x) dx=x^2 ln x}, so {m:2 int() x ln x dx+frac(x^2, 2)=x^2 ln x}. Then {m:int() x ln x dx=frac(1, 2)(x^2 ln x-frac(x^2, 2))+c=frac(1, 2) x^2 ln x-frac(1, 4) x^2+c}.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating the result of (a)</li><li><b>A1</b> for {m:2 int() x ln x dx+frac(x^2, 2)=x^2 ln x}</li><li><b>M1</b> for rearranging and dividing by 2</li><li><b>A1</b> for {m:frac(1, 2) x^2 ln x-frac(1, 4) x^2+c}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the formula is true.</b> The product rule says {m:frac(d, dx)(u v)=u frac(dv, dx)+v frac(du, dx)}. Integrating both sides turns the left side into {m:u v}. Moving one integral to the other side gives the formula.</li>
+      <li><b>Why v needs no + c.</b> Any antiderivative of {m:frac(dv, dx)} will do. If you add a constant k to v, the extra term {m:k u} from {m:u v} and the extra term {m:k int() frac(du, dx) dx=k u} in the integral cancel.</li>
+      <li><b>Why we choose u to get simpler.</b> The new integral swaps the roles: it differentiates u and integrates {m:frac(dv, dx)}. Differentiating a power of x or {m:ln x} makes it simpler. Integrating {m:e^x}, {m:sin x} or {m:cos x} does not make it harder.</li>
+      <li><b>Why the trick for ln x works.</b> {m:ln x} has no integral that earlier rules give, but it has a derivative, {m:frac(1, x)}. Writing {m:ln x=1*ln x} lets parts use that derivative, and the factor {m:x} from v cancels the {m:frac(1, x)}.</li>
+      <li><b>Why the rounds stop.</b> Each round differentiates a power of x, which lowers the power by 1. After n rounds the power is gone. A power of {m:ln x} stops the same way, because its derivative has the power lowered by 1.</li>
+      <li><b>Why a link means no parts.</b> If one factor is the derivative of the inside of the other, the integrand is the result of a chain rule, so the reverse chain rule undoes it in one step.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Integrating the two factors separately. There is no such rule for a product.</li>
+      <li>Losing the minus sign: the formula subtracts the new integral, and v can be negative.</li>
+      <li>Forgetting the factor from v in the new integral, such as the {m:frac(1, 3)} from {m:v=frac(1, 3) e^(3x)}.</li>
+      <li>Not putting the result of round 2 in brackets before subtracting it.</li>
+      <li>Choosing u as the exponential or the sine, which makes the new integral harder.</li>
+      <li>Using parts where the reverse chain rule gives a one-line answer.</li>
+      <li>Leaving out the limits on the {m:u v} part of a definite integral.</li>
+      <li>Putting in only the upper limit, or subtracting the wrong way round.</li>
+      <li>Leaving out + c on an integral with no limits.</li>
+      <li>Forgetting that {m:ln x} needs {m:x>0}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="integration-parts">
+      <li><label><input type="checkbox"> use the formula for integration by parts, and say where it comes from</label></li>
+      <li><label><input type="checkbox"> choose u and dv by dx so that the new integral is simpler</label></li>
+      <li><label><input type="checkbox"> integrate {m:ln x}, and a function such as {m:ln(k x)}, with the trick of {m:1*ln x}</label></li>
+      <li><label><input type="checkbox"> use the formula more than once, and keep the signs and brackets right</label></li>
+      <li><label><input type="checkbox"> use limits in a definite integral by parts, and find an exact value or an area</label></li>
+      <li><label><input type="checkbox"> decide between parts and the reverse chain rule</label></li>
+      <li><label><input type="checkbox"> go back from an answer to the product by differentiating</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>In Differential equations, separating the variables often leaves an integral such as {m:int() x e^x dx} on one side. In Further Pure, repeated use of parts gives reduction formulae, which find {m:int() x^n e^x dx} for every n at once. Some integrals, such as {m:e^x sin x}, return to themselves after two rounds of parts, and the equation that results is solved for the integral; none of the four specifications this book follows states them. At university, parts is the starting point for Fourier series and for the Gamma function.</p>
+    <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

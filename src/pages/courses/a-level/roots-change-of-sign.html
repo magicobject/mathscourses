@@ -1,0 +1,1164 @@
+<main class="book strand-al-numerical" data-book-page="topic" data-topic="roots-change-of-sign" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Numerical methods &middot; Year 2</span>
+      <h1>Locating roots</h1>
+      <p class="lead">Many equations cannot be solved by algebra, but you can still prove that a solution is there. This page shows you how. You work out the function at two values of x and look at the signs. If the signs are different, and the graph has no break between them, there is a root in between. You then narrow the gap until the root is fixed to the number of decimal places you need. You also learn when the test fails: at a break in the graph, and at a root where the graph only touches the axis.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Iterative methods and Newton&ndash;Raphson, where a change of sign gives a starting value and checks the answer. Any question that says &ldquo;show that the equation has a root between 1 and 2&rdquo; or &ldquo;show that the root is 1.32 to 2 decimal places&rdquo; uses the method on this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Locating roots</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>. You need function notation {m:f(x)}, the idea that a function gives one output for each input, and the largest domain of a formula. The lessons also use the graph of {m:e^x} and the logarithm {m:ln x} from <a href="exponentials-logs.html">Exponentials and logarithms</a>, and factorising from <a href="quadratics.html">Quadratics</a> and <a href="polynomials.html">Polynomials and the factor theorem</a>. The warm-up shows you where to look if you have forgotten any of it. The functions here are polynomials, fractions, roots and exponentials, so angles and radians are not needed.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> Nothing in this topic is on the formula sheet, because there is no formula to learn. Learn the test in words: if f is continuous on an interval and f has opposite signs at the two ends, then {m:f(x)=0} for at least one x in the interval. Learn also that to show a root is correct to a stated number of decimal places, you test the two numbers half a unit of the last place either side.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> A negative number is typed with a minus sign, as in -1.28. Where the question says how many decimal places, give exactly that many. Two answers are typed like 1 or 4. A domain is typed like x!=3 for &ldquo;x is not equal to 3&rdquo;. Write a power with ^, as in x^2, and write brackets round a factor, as in (x-3)^2.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <p><a href="#s-1-roots-and-sign-changes">Skip to the lesson</a></p>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3-2x-5}. Work out {m:f(3)}.</p>
+      <ol class="ladder"><li>Put 3 in place of every x. The topic <a href="functions.html">Functions</a> shows how to use the notation.</li><li>Work out {m:3^3} first. Then take away {m:2*3}, then take away 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">You did not cube the 3. The term {m:x^3} means 3 times 3 times 3.</li>
+        <li data-if="26">You added the 5. The last term of {m:x^3-2x-5} is {m:-5}, so you take 5 away.</li>
+      </ul>
+      <div class="solution"><p>{m:f(3)=3^3-2*3-5=27-6-5=16}.</p></div>
+    </div>
+    <div class="q" data-answers="x!=2;x&ne;2" data-mode="exact">
+      <p class="qtext">The function g is given by {m:g(x)=frac(1, x-2)}. Find its largest possible domain. Type it like x!=7.</p>
+      <ol class="ladder"><li>A fraction is not defined when its denominator is 0.</li><li>Solve {m:x-2=0}.</li></ol>
+      <ul class="wrong"><li data-if="x!=-2;x&ne;-2">You changed the sign. {m:x-2=0} gives {m:x=2}, so 2 is the value to leave out.</li></ul>
+      <div class="solution"><p>{m:x-2=0} gives {m:x=2}. The domain is every real number except 2: {m:x != 2}.</p></div>
+    </div>
+    <div class="q" data-answers="-1 or 3" data-mode="value">
+      <p class="qtext">The graph of {m:y=f(x)} crosses the x-axis at {m:x=-1} and at {m:x=3}. Solve {m:f(x)=0}. Type both answers like 2 or 5.</p>
+      <ol class="ladder"><li>A solution of {m:f(x)=0} is an x-value where the output is 0.</li><li>On the graph, that is where the curve meets the x-axis.</li></ol>
+      <ul class="wrong"><li data-if="1 or -3">You changed the sign of each number. The graph meets the axis at the x-values themselves, {m:-1} and 3.</li></ul>
+      <div class="solution"><p>The curve meets the x-axis at {m:x=-1} and {m:x=3}. So the solutions of {m:f(x)=0} are {m:-1} and 3. These x-values are called the roots of f.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1 or 3" data-mode="value">
+      <p class="qtext">Solve {m:x^2-4x+3=0}. Type both answers like 2 or 5.</p>
+      <ol class="ladder"><li>Look for two numbers that multiply to 3 and add to {m:-4}. The topic <a href="quadratics.html">Quadratics</a> shows the method.</li><li>Write the brackets, then set each bracket equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="-1 or -3">Each root has the opposite sign to the number in its bracket. {m:(x-1)} is 0 when {m:x=1}, not when {m:x=-1}.</li></ul>
+      <div class="solution"><p>{m:(x-1)(x-3)=0}, so {m:x=1} or {m:x=3}. Check: {m:1-4+3=0} and {m:9-12+3=0}.</p></div>
+    </div>
+    <div class="q" data-answers="1.32" data-mode="value">
+      <p class="qtext">Round 1.3247 to 2 decimal places.</p>
+      <ol class="ladder"><li>Keep two digits after the decimal point.</li><li>Look at the digit that comes next. If it is 5 or more, round up. If it is 4 or less, leave the second digit as it is.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.33">You rounded up. The digit after the second decimal place is 4, so the second decimal place stays as it is.</li>
+        <li data-if="1.3">That is 1 decimal place. The question asks for 2 decimal places, so keep two digits after the point.</li>
+      </ul>
+      <div class="solution"><p>The first two decimal places are 3 and 2. The next digit is 4, which is less than 5, so round down: 1.32.</p></div>
+    </div>
+    <div class="q" data-answers="-0.351" data-mode="value">
+      <p class="qtext">Work out {m:e^(0.5)-2}. Give your answer to 3 significant figures.</p>
+      <ol class="ladder"><li>Use the e<sup>x</sup> key on the calculator to find {m:e^(0.5)}. The topic <a href="exponentials-logs.html">Exponentials and logarithms</a> shows the key.</li><li>Then take away 2. The answer is negative.</li></ol>
+      <ul class="wrong"><li data-if="3.65">You added 2. The expression is {m:e^(0.5)-2}, so you take 2 away.</li></ul>
+      <div class="solution"><p>{m:e^(0.5)=1.6487}, so {m:e^(0.5)-2=-0.3513}. To 3 significant figures that is {m:-0.351}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Roots and sign changes</h2>
+    <p>A {term:root} of a function f is a value of x where {m:f(x)=0}. On the graph, it is where the curve meets the x-axis. Some roots have a neat exact value, and you find them by factorising. Others do not. The equation {m:x^3-x-1=0} has a root near 1.3, but no neat exact value. A {term:numerical-method|numerical method} finds such a root to as many decimal places as you ask for. The first numerical method is the change-of-sign test.</p>
+    <p>Look at the graph of {m:f(x)=x^3-x-1}. At {m:x=1} the curve is below the x-axis. At {m:x=2} it is above the x-axis. The curve has no gaps between them, so it has to cross the axis somewhere on the way.</p>
+    <figure class="figure-lg">{fig:roots-change-of-sign-cubic}<figcaption>Look at the two marked points. The curve is below the x-axis at {m:x=1} and above it at {m:x=2}. You can draw the curve between them without lifting your pen, so it must cross the x-axis between them.</figcaption></figure>
+    <p>A {term:continuous-function|continuous} function has a graph with no gaps, jumps or asymptotes in the interval you are looking at. You can draw it without lifting your pen. The test needs this, because a graph that jumps can skip over the axis (lesson 4).</p>
+    <div class="key">
+      <p><b>Key idea:</b> if f is continuous on an interval and f has opposite signs at the two ends, then f has a root in the interval.</p>
+      <ul class="tick">
+        <li>The {term:change-of-sign|change-of-sign test}: suppose f is continuous for {m:a <= x <= b}, and one of {m:f(a)} and {m:f(b)} is positive and the other is negative. Then {m:f(x)=0} for at least one x between a and b.</li>
+        <li>&ldquo;At least one&rdquo; matters. There may be one root, or three, or more. The test does not say how many.</li>
+        <li>Before you use the test, check that f is continuous on the whole interval. Polynomials and {m:e^x} are continuous for every x. {m:ln x} is continuous for {m:x > 0}. {m:sqrt(x)} is continuous for {m:x >= 0}. {m:frac(1, x-a)} is continuous everywhere except at {m:x=a}.</li>
+        <li>To use the test, work out f at both ends, write down the two values, and compare the signs. If {m:f(a)=0}, then a is itself a root.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic</h3>
+      <p>Show that {m:f(x)=x^3-x-1} has a root between 1 and 2.</p>
+      <ol class="steps">
+        <li>{m:f(1)=1-1-1=-1}, which is negative.</li>
+        <li>{m:f(2)=8-2-1=5}, which is positive.</li>
+        <li>f is a polynomial, so it is continuous. The signs at 1 and 2 are different, so f has a root between 1 and 2.</li>
+      </ol>
+      <!-- The picture above the Key idea box (the graph of x^3 - x - 1 with the points (1, -1) and (2, 5)) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: another cubic</h3>
+      <p>Show that {m:f(x)=x^3+2x-7} has a root between 1 and 2.</p>
+      <ol class="steps">
+        <li>{m:f(1)=1+2-7=-4}, which is negative.</li>
+        <li>{m:f(2)=8+4-7=5}, which is positive.</li>
+        <li>f is continuous, because it is a polynomial. The signs differ, so there is a root between 1 and 2.</li>
+      </ol>
+      <!-- No figure: the working is the two function values; the first example above has the picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a function with e<sup>x</sup></h3>
+      <p>Show that {m:f(x)=e^x-4x} has a root between 0 and 1.</p>
+      <ol class="steps">
+        <li>{m:f(0)=e^0-0=1}, which is positive.</li>
+        <li>{m:f(1)=e-4=-1.28} to 2 decimal places, which is negative.</li>
+        <li>{m:e^x} and {m:4x} are continuous, so f is continuous. The signs differ, so there is a root between 0 and 1.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: which intervals hold a root?</h3>
+      <p>For {m:f(x)=x^3-4x+1}, work out f at 0, 1, 2 and 3. For which of the intervals 0 to 1, 1 to 2 and 2 to 3 does the test show a root?</p>
+      <ol class="steps">
+        <li>{m:f(0)=1}, {m:f(1)=1-4+1=-2}, {m:f(2)=8-8+1=1} and {m:f(3)=27-12+1=16}.</li>
+        <li>The signs go positive, negative, positive, positive. They change between 0 and 1, and between 1 and 2. They do not change between 2 and 3.</li>
+        <li>f is a polynomial, so it is continuous. The test shows a root between 0 and 1, and a root between 1 and 2. For the interval 2 to 3 the test shows nothing either way: no sign change does not prove that there is no root (lesson 5).</li>
+      </ol>
+      <!-- No figure: this example is a table of four values. Lesson 6 draws the table idea again. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that {m:f(x)=x^3+x-4} has a root between 1 and 2.</p>
+      <ol class="steps">
+        <li>{m:f(1)=1+1-4} = <span class="blank" data-answers="-2">___</span>.</li>
+        <li>{m:f(2)=8+2-4} = <span class="blank" data-answers="6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f(1)} is negative and {m:f(2)} is positive. The function f is a polynomial, so it is continuous. The signs differ, so f has a root between 1 and 2.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: roots and sign changes</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is continuous, {m:f(1)=-3} and {m:f(4)=2}. Which statement must be true?</p>
+      <ul class="options">
+        <li data-correct>f(x) = 0 for at least one value of x between 1 and 4</li>
+        <li data-why="The test promises at least one root, not exactly one. The graph can cross the axis three times, as x(x &minus; 1)(x &minus; 2) does between &minus;1 and 3.">f(x) = 0 for exactly one value of x between 1 and 4</li>
+        <li data-why="The test says a root exists somewhere in the interval, not where. For x&sup3; &minus; x &minus; 1 the signs differ at 1 and 2, but f(1.5) = 0.875, not 0.">f(x) = 0 at the midpoint, x = 2.5</li>
+      </ul>
+      <ol class="ladder"><li>One end of the interval gives a negative value and the other a positive value.</li><li>Think about what the test promises: how many roots, and where.</li></ol>
+      <div class="solution"><p>The signs at 1 and 4 are different and f is continuous, so f has a root somewhere between 1 and 4. The test does not say how many roots there are, or where.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3-5x+1}. Work out {m:f(0)}, {m:f(1)}, {m:f(2)} and {m:f(3)}. In how many of the three intervals 0 to 1, 1 to 2 and 2 to 3 does f change sign? Type a number.</p>
+      <ol class="ladder"><li>Work out the four values and write their signs in a row.</li><li>Look at each pair of neighbours. Count the pairs with different signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You counted every interval. {m:f(1)} and {m:f(2)} are both negative, so f does not change sign between 1 and 2.</li>
+        <li data-if="1">There are two changes. The values are {m:1}, {m:-3}, {m:-1} and {m:13}, so the sign changes between 0 and 1, and again between 2 and 3.</li>
+      </ul>
+      <div class="solution"><p>{m:f(0)=1}, {m:f(1)=1-5+1=-3}, {m:f(2)=8-10+1=-1} and {m:f(3)=27-15+1=13}. The signs go positive, negative, negative, positive. They change between 0 and 1, and between 2 and 3. That is 2 intervals.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^2-7}. The equation {m:f(x)=0} has a positive root between n and {m:n+1}, where n is a whole number. Find n.</p>
+      <ol class="ladder"><li>Work out {m:f(1)}, {m:f(2)}, {m:f(3)} and so on, until the sign changes.</li><li>The two neighbouring values with different signs give n and {m:n+1}.</li></ol>
+      <ul class="wrong"><li data-if="3">That is the upper end of the interval. The root is between 2 and 3, and n is the lower end.</li></ul>
+      <div class="solution"><p>{m:f(2)=4-7=-3} and {m:f(3)=9-7=2}. The signs differ between 2 and 3, so the root is between 2 and 3, and {m:n=2}.</p></div>
+    </div>
+    <div class="q" data-answers="-1.28" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=e^x-4x}. Work out {m:f(1)}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Put {m:x=1} in both parts. {m:e^1} is the number e.</li><li>Take 4 away from e. The answer is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.28">You subtracted the wrong way round. {m:f(1)=e-4}, and e is about 2.72, which is less than 4.</li>
+        <li data-if="6.72">You added the 4. The function is {m:e^x-4x}, so at {m:x=1} you take 4 away from e.</li>
+      </ul>
+      <div class="solution"><p>{m:f(1)=e^1-4*1=2.7183-4=-1.2817}. To 2 decimal places that is {m:-1.28}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f has {m:f(1)=-2} and {m:f(3)=4}. Which extra fact lets you use the change-of-sign test to show that {m:f(x)=0} has a root between 1 and 3?</p>
+      <ul class="options">
+        <li data-correct>f is continuous between 1 and 3</li>
+        <li data-why="A function does not need to rise all the way. x&sup3; &minus; 4x + 1 falls from f(0) = 1 to f(1) = &minus;2, and it still has a root between 0 and 1.">f is increasing between 1 and 3</li>
+        <li data-why="That gives a sign change between 1 and 2, but only if f is continuous. Without continuity, no sign change shows a root.">f(2) is positive</li>
+      </ul>
+      <ol class="ladder"><li>Think about how a graph could go from below the axis to above it without touching the axis.</li><li>What property of the graph rules that out?</li></ol>
+      <div class="solution"><p>The graph must have no break between 1 and 3. Then it cannot skip over the x-axis, so it has a root. The function does not have to be increasing.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which function is continuous for every real number x?</p>
+      <ul class="options">
+        <li data-correct>f(x) = x&sup3; &minus; 2x + 1</li>
+        <li data-why="This function is not defined at x = 2, where the denominator is 0. It has an asymptote there, so it is not continuous for every x.">f(x) = 1/(x &minus; 2)</li>
+        <li data-why="This function is not defined for x less than or equal to 0, so it has no graph there. It is continuous only for x greater than 0.">f(x) = ln x</li>
+      </ul>
+      <ol class="ladder"><li>A function is not continuous at an x-value where it is not defined.</li><li>Check each formula for a division by 0 or a logarithm of a number that is not positive.</li></ol>
+      <div class="solution"><p>A polynomial is defined for every x and has no break, so it is continuous everywhere. {m:frac(1, x-2)} breaks at {m:x=2}, and {m:ln x} needs {m:x > 0}.</p></div>
+    </div>
+    <div class="q" data-answers="1.875" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3+x-3}. Work out {m:f(1.5)}.</p>
+      <ol class="ladder"><li>Put 1.5 in place of every x. Work out {m:1.5^3} first.</li><li>Then add 1.5 and take away 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.875">You added the 3. The last term of {m:x^3+x-3} is {m:-3}, so you take 3 away.</li>
+        <li data-if="0.375">You left out the middle term. The function is {m:x^3+x-3}, so add 1.5 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:f(1.5)=1.5^3+1.5-3=3.375+1.5-3=1.875}. This is positive, and {m:f(1)=-1} is negative, so there is a root between 1 and 1.5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Showing that a root lies in an interval</h2>
+    <p>In an exam the equation is rarely given as {m:f(x)=0}. A question may say &ldquo;show that {m:e^x=5-x} has a root between 1 and 2&rdquo;. Or it may give two curves and say they meet between two values of x. Your first job is to {term:rearrange-to-zero|rearrange the equation to f(x) = 0}. Move every term to one side, change the sign of each term you move, and give the left side a name.</p>
+    <p>Two curves {m:y=g(x)} and {m:y=h(x)} meet where {m:g(x)=h(x)}. That is where {m:g(x)-h(x)=0}. So the x-coordinate of a meeting point is a root of {m:f(x)=g(x)-h(x)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> write the equation as {m:f(x)=0}, find the sign of f at each end, and finish with a sentence that says why there is a root.</p>
+      <ul class="tick">
+        <li>Step 1: rearrange to {m:f(x)=0} and write down what f is. Either side may be kept: the roots are the same.</li>
+        <li>Step 2: work out f at both ends of the interval. Write the values, rounded to at least 2 decimal places. If a value is close to 0, use more decimal places, so that its sign still shows. Say which is positive and which is negative.</li>
+        <li>Step 3: write the conclusion: &ldquo;f is continuous, and f changes sign, so there is a root between a and b&rdquo;.</li>
+        <li>The whole interval must be inside the domain of f. For {m:ln x}, both ends must be greater than 0. For {m:sqrt(x)}, both ends must be at least 0.</li>
+        <li>Meeting points: the curves {m:y=g(x)} and {m:y=h(x)} meet at a root of {m:g(x)-h(x)=0}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an equation with e<sup>x</sup></h3>
+      <p>Show that {m:e^x=5-x} has a root between 1 and 2.</p>
+      <ol class="steps">
+        <li>Move every term to one side: {m:e^x+x-5=0}. Let {m:f(x)=e^x+x-5}.</li>
+        <li>{m:f(1)=e+1-5=-1.28} to 2 decimal places, which is negative.</li>
+        <li>{m:f(2)=e^2+2-5=4.39} to 2 decimal places, which is positive.</li>
+        <li>f is continuous, and the signs differ, so there is a root between 1 and 2.</li>
+      </ol>
+      <!-- No figure: the picture of both sides of this equation is in lesson 6. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm</h3>
+      <p>Show that {m:ln x=3-x} has a root between 2 and 3.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=ln x+x-3}.</li>
+        <li>{m:f(2)=ln 2+2-3=-0.31} to 2 decimal places, which is negative.</li>
+        <li>{m:f(3)=ln 3+3-3=1.10} to 2 decimal places, which is positive.</li>
+        <li>{m:ln x} is continuous for {m:x > 0}, and the interval from 2 to 3 is inside that. The signs differ, so there is a root between 2 and 3.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: where two curves meet</h3>
+      <p>The curves {m:y=x^3} and {m:y=5-2x} meet at a point. Show that its x-coordinate is between 1 and 2.</p>
+      <ol class="steps">
+        <li>The curves meet where {m:x^3=5-2x}. Move every term to one side: {m:x^3+2x-5=0}. Let {m:f(x)=x^3+2x-5}.</li>
+        <li>{m:f(1)=1+2-5=-2}, which is negative.</li>
+        <li>{m:f(2)=8+4-5=7}, which is positive.</li>
+        <li>f is a polynomial, so it is continuous. The signs differ, so the x-coordinate of the meeting point is between 1 and 2.</li>
+      </ol>
+      <!-- No figure: this example is about the rearranging. Lesson 6 draws both sides of a similar equation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square root</h3>
+      <p>Show that {m:sqrt(x)=3-x} has a root between 1 and 2.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=sqrt(x)+x-3}.</li>
+        <li>{m:f(1)=1+1-3=-1}, which is negative.</li>
+        <li>{m:f(2)=sqrt(2)+2-3=0.41} to 2 decimal places, which is positive.</li>
+        <li>{m:sqrt(x)} is continuous for {m:x >= 0}, and the interval from 1 to 2 is inside that. The signs differ, so there is a root between 1 and 2.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that {m:e^x=4-x} has a root between 1 and 2. Give each value to 2 decimal places.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=e^x+x-4}.</li>
+        <li>{m:f(1)=e+1-4} = <span class="blank" data-answers="-0.28">___</span>.</li>
+        <li>{m:f(2)=e^2+2-4} = <span class="blank" data-answers="5.39">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f(1)} is negative and {m:f(2)} is positive. The function f is continuous, because {m:e^x} and {m:x-4} are. The signs differ, so there is a root between 1 and 2.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: showing that a root lies in an interval</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The equation {m:x^3=7-2x} is rearranged to the form {m:f(x)=0}. Which is a correct f?</p>
+      <ul class="options">
+        <li data-correct>f(x) = x&sup3; + 2x &minus; 7</li>
+        <li data-why="You moved the 2x across without changing its sign. In x&sup3; = 7 &minus; 2x, taking 7 &minus; 2x to the left gives x&sup3; &minus; 7 + 2x.">f(x) = x&sup3; &minus; 2x &minus; 7</li>
+        <li data-why="You moved the 7 across without changing its sign. In x&sup3; = 7 &minus; 2x, taking the 7 to the left gives x&sup3; &minus; 7.">f(x) = x&sup3; + 2x + 7</li>
+      </ul>
+      <ol class="ladder"><li>Take everything on the right-hand side across to the left.</li><li>Each term changes sign when it crosses the equals sign.</li></ol>
+      <div class="solution"><p>{m:x^3-(7-2x)=x^3-7+2x=x^3+2x-7}. So {m:f(x)=x^3+2x-7}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.31" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=ln x+x-3}. Work out {m:f(2)}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Put 2 in place of every x. {m:ln 2} is on your calculator.</li><li>Add {m:ln 2} and 2, then take away 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.69">You subtracted {m:ln 2}. The function has {m:+ln x}, so you add {m:ln 2}.</li>
+        <li data-if="-1">You left out {m:ln 2}. The function starts with {m:ln x}, which is {m:ln 2} at {m:x=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:f(2)=ln 2+2-3=0.6931+2-3=-0.3069}. To 2 decimal places that is {m:-0.31}.</p></div>
+    </div>
+    <div class="q" data-answers="0.41" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=sqrt(x)+x-3}. Work out {m:f(2)}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Put 2 in place of every x. {m:sqrt(2)} is on your calculator.</li><li>Add {m:sqrt(2)} and 2, then take away 3.</li></ol>
+      <ul class="wrong"><li data-if="6.41">You added the 3. The last term of {m:sqrt(x)+x-3} is {m:-3}, so you take 3 away.</li></ul>
+      <div class="solution"><p>{m:f(2)=sqrt(2)+2-3=1.4142+2-3=0.4142}. To 2 decimal places that is 0.41.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is given by {m:f(x)=e^x+x-5}. Its values are {m:f(0)=-4}, {m:f(1)=-1.28}, {m:f(2)=4.39} and {m:f(3)=18.09}. Between which two whole numbers does the test show a root?</p>
+      <ul class="options">
+        <li data-correct>between 1 and 2</li>
+        <li data-why="f(0) and f(1) are both negative, so the sign does not change between 0 and 1.">between 0 and 1</li>
+        <li data-why="f(2) and f(3) are both positive, so the sign does not change between 2 and 3.">between 2 and 3</li>
+      </ul>
+      <ol class="ladder"><li>Write the sign of each value in a row.</li><li>Find the pair of neighbours with different signs.</li></ol>
+      <div class="solution"><p>The signs are negative, negative, positive, positive. They change between 1 and 2, and f is continuous, so there is a root between 1 and 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is continuous. {m:f(1)} is negative and {m:f(2)} is positive. Which sentence is a complete conclusion?</p>
+      <ul class="options">
+        <li data-correct>f is continuous and f changes sign between 1 and 2, so f(x) = 0 has a root between 1 and 2</li>
+        <li data-why="Two different values do not show a root. For f(x) = x&sup2; + 2, f(1) = 3 and f(2) = 6 are different, but f has no root. The signs must be different.">f(1) and f(2) are different, so f(x) = 0 has a root between 1 and 2</li>
+        <li data-why="The test shows a root somewhere between 1 and 2, not at 1.5. For x&sup3; + x &minus; 3, f(1) &lt; 0 and f(2) &gt; 0, but f(1.5) = 1.875, not 0.">f(1) &lt; 0 and f(2) &gt; 0, so f(1.5) = 0</li>
+      </ul>
+      <ol class="ladder"><li>A full conclusion names the property of f that is needed, the signs, and what follows.</li><li>The root is somewhere in the interval. The test does not say where.</li></ol>
+      <div class="solution"><p>The conclusion needs three things: f is continuous, the signs at the ends are different, and so there is a root in the interval.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The equation {m:2^x=7-x} is written as {m:f(x)=0} with {m:f(x)=2^x+x-7}. Work out {m:f(2)}.</p>
+      <ol class="ladder"><li>Put 2 in place of every x. {m:2^2} means 2 times 2.</li><li>Add the 2, then take away 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">You subtracted the x. The function is {m:2^x+x-7}, so at {m:x=2} you add 2.</li>
+        <li data-if="13">You added the 7. The last term is {m:-7}, so you take 7 away.</li>
+      </ul>
+      <div class="solution"><p>{m:f(2)=2^2+2-7=4+2-7=-1}. Since {m:f(3)=8+3-7=4} is positive, there is a root between 2 and 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Narrowing the interval</h2>
+    <p>A root between 1 and 2 is not very precise. To pin it down, you try values inside the interval and keep the part where the sign still changes. Each time the interval gets shorter, and the root stays inside it. Questions often fix how far you must go: &ldquo;show that the root is 1.32 to 2 decimal places&rdquo;.</p>
+    <p>The numbers that round to 1.32 are those from 1.315 up to, but not including, 1.325. So you test 1.315 and 1.325. A change of sign between them puts the root in that range.</p>
+    <figure class="figure-lg">{fig:roots-change-of-sign-bounds}<figcaption>Look at the shaded stretch between 1.315 and 1.325. Every number in it rounds to 1.32 to 2 decimal places. A sign change of f between the two ends traps the root in this stretch.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to show a root is x to d decimal places, test the two numbers that are half a unit of the last place below and above x.</p>
+      <ul class="tick">
+        <li>To narrow an interval, work out f at a value inside it. The root is between that value and whichever end has the opposite sign.</li>
+        <li>To show a root is 1.3 to 1 decimal place, test 1.25 and 1.35. To show it is 1.32 to 2 decimal places, test 1.315 and 1.325. The test numbers are always half a unit of the last place either side.</li>
+        <li>A change of sign between the two test numbers puts the root between them, and every number there rounds to your answer.</li>
+        <li>Work out f at the two test numbers, not at the answer itself. Write the values to enough decimal places for the sign to be clear. If a value is very close to 0, use more decimal places.</li>
+        <li>State the conclusion: &ldquo;there is a change of sign, so the root is between 1.315 and 1.325, so it is 1.32 to 2 decimal places&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: narrowing to a tenth</h3>
+      <p>The equation {m:x^3-x-1=0} has a root between 1 and 2. Show that it is between 1.3 and 1.4.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=x^3-x-1}. {m:f(1.3)=2.197-1.3-1=-0.103}, which is negative.</li>
+        <li>{m:f(1.4)=2.744-1.4-1=0.344}, which is positive.</li>
+        <li>f is continuous, and the signs differ, so the root is between 1.3 and 1.4.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: 1 decimal place</h3>
+      <p>Show that the root of {m:x^3-x-1=0} is 1.3 to 1 decimal place.</p>
+      <ol class="steps">
+        <li>The numbers that round to 1.3 are from 1.25 up to 1.35. Test those two numbers.</li>
+        <li>{m:f(1.25)=1.9531-1.25-1=-0.297} to 3 decimal places, which is negative.</li>
+        <li>{m:f(1.35)=2.4604-1.35-1=0.110} to 3 decimal places, which is positive.</li>
+        <li>f is continuous, and the signs differ, so the root is between 1.25 and 1.35. So it is 1.3 to 1 decimal place.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: 2 decimal places</h3>
+      <p>Show that the root of {m:x^3-x-1=0} is 1.32 to 2 decimal places.</p>
+      <ol class="steps">
+        <li>Test 1.315 and 1.325, half a hundredth either side of 1.32.</li>
+        <li>{m:f(1.315)=-0.0411} to 4 decimal places, which is negative.</li>
+        <li>{m:f(1.325)=0.0012} to 4 decimal places, which is positive. This value is close to 0. To 2 decimal places it would be 0.00, so give it to 3 or more decimal places to show that it is positive.</li>
+        <li>f is continuous, and the signs differ, so the root is between 1.315 and 1.325. So it is 1.32 to 2 decimal places.</li>
+      </ol>
+      <!-- The number line above (the shaded stretch from 1.315 to 1.325) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm equation</h3>
+      <p>Show that the root of {m:ln x+x-3=0} is 2.21 to 2 decimal places.</p>
+      <ol class="steps">
+        <li>Let {m:f(x)=ln x+x-3}. Test 2.205 and 2.215.</li>
+        <li>{m:f(2.205)=-0.0043} to 4 decimal places, which is negative.</li>
+        <li>{m:f(2.215)=0.0103} to 4 decimal places, which is positive.</li>
+        <li>{m:ln x} is continuous for {m:x > 0}, and both numbers are positive. The signs differ, so the root is between 2.205 and 2.215. So it is 2.21 to 2 decimal places.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <h3>Extra: halving the interval</h3>
+    <p><b>[Extra]</b> The A-level Maths specifications do not name this method, and no question needs it. It is the change-of-sign test used again and again, and it is called interval bisection. You test the middle of the interval, keep the half where the sign changes, and repeat.</p>
+    <div class="worked">
+      <h3>Worked example: halving four times</h3>
+      <p>Start with {m:f(x)=x^3-x-1} on the interval from 1 to 2, where {m:f(1)=-1} and {m:f(2)=5}. Halve the interval four times.</p>
+      <ol class="steps">
+        <li>Middle 1.5: {m:f(1.5)=0.875}, positive. The root is between 1 and 1.5.</li>
+        <li>Middle 1.25: {m:f(1.25)=-0.297}, negative. The root is between 1.25 and 1.5.</li>
+        <li>Middle 1.375: {m:f(1.375)=0.225}, positive. The root is between 1.25 and 1.375.</li>
+        <li>Middle 1.3125: {m:f(1.3125)=-0.052}, negative. The root is between 1.3125 and 1.375. The interval is now 16 times shorter than the start.</li>
+      </ol>
+      <!-- No figure: this example is a list of numbers. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that the root of {m:x^3+x-3=0} is 1.2 to 1 decimal place. Give each value to 3 decimal places.</p>
+      <ol class="steps">
+        <li>Test 1.15 and 1.25, half a tenth either side of 1.2. Let {m:f(x)=x^3+x-3}.</li>
+        <li>{m:f(1.15)=1.521+1.15-3} = <span class="blank" data-answers="-0.329">___</span>.</li>
+        <li>{m:f(1.25)=1.953+1.25-3} = <span class="blank" data-answers="0.203">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f(1.15)} is negative and {m:f(1.25)} is positive. The function f is continuous, because it is a polynomial. The signs differ, so the root is between 1.15 and 1.25. So it is 1.2 to 1 decimal place.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: narrowing the interval</h2>
+    <div class="q" data-answers="0.11" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3-x-1}. Work out {m:f(1.35)}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:1.35^3} first. Use the cube key or multiply three times.</li><li>Then take away 1.35 and take away 1.</li></ol>
+      <ul class="wrong"><li data-if="1.11">You left out the last term. The function is {m:x^3-x-1}, so you take 1 away as well.</li></ul>
+      <div class="solution"><p>{m:f(1.35)=2.460375-1.35-1=0.110375}. To 2 decimal places that is 0.11.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You want to show that a root is 2.4 to 1 decimal place. Which two numbers do you test?</p>
+      <ul class="options">
+        <li data-correct>2.35 and 2.45</li>
+        <li data-why="Numbers from 2.3 to 2.5 round to 2.3, 2.4 or 2.5. A root between 2.3 and 2.5 could be 2.3 to 1 decimal place or 2.5 to 1 decimal place.">2.3 and 2.5</li>
+        <li data-why="2.4 is the answer you want, not an end of the range. Numbers from 2.4 to 2.5 round to 2.4 or to 2.5, so a root there could be 2.5 to 1 decimal place.">2.4 and 2.5</li>
+      </ul>
+      <ol class="ladder"><li>Which numbers round to 2.4 to 1 decimal place? Find the smallest and the largest.</li><li>Half a tenth is 0.05. Which numbers are that far below and above 2.4?</li></ol>
+      <div class="solution"><p>The numbers that round to 2.4 run from 2.35 up to 2.45. Test those two numbers. If f changes sign between them, the root is 2.4 to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="0.73" data-mode="value">
+      <p class="qtext">A change of sign shows that a root of {m:f(x)=0} lies between 0.725 and 0.735. Give the root to 2 decimal places.</p>
+      <ol class="ladder"><li>Which numbers between 0.725 and 0.735 are there? Round a few of them to 2 decimal places.</li><li>Do they all give the same answer?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.74">0.735 rounds to 0.74, but the root is below 0.735. Every number below 0.735 rounds to 0.73.</li>
+        <li data-if="0.72">0.725 rounds to 0.73, not 0.72, and the root is above 0.725. Every number above 0.725 rounds to 0.73.</li>
+      </ul>
+      <div class="solution"><p>Every number from 0.725 up to, but not including, 0.735 rounds to 0.73. So the root is 0.73 to 2 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="-0.0043" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=ln x+x-3}. Work out {m:f(2.205)}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:ln 2.205} on your calculator. Keep all the digits it shows.</li><li>Add 2.205, then take away 3. The answer is a small negative number.</li></ol>
+      <ul class="wrong"><li data-if="0.7907">That is {m:ln 2.205} on its own. The function is {m:ln x+x-3}, so add 2.205 and take away 3 as well.</li></ul>
+      <div class="solution"><p>{m:f(2.205)=ln 2.205+2.205-3=0.79073+2.205-3=-0.00427}. To 4 decimal places that is {m:-0.0043}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">[Extra] For {m:f(x)=x^3-x-1}, {m:f(1)=-1}, {m:f(2)=5} and {m:f(1.5)=0.875}. You halve the interval. Which interval do you use next?</p>
+      <ul class="options">
+        <li data-correct>between 1 and 1.5</li>
+        <li data-why="f(1.5) and f(2) are both positive, so there is no change of sign between 1.5 and 2.">between 1.5 and 2</li>
+        <li data-why="Nothing has been tested at 1.25 or 1.75, so you do not know the signs there. You must test a value first.">between 1.25 and 1.75</li>
+      </ul>
+      <ol class="ladder"><li>Write the sign of f at 1, at 1.5 and at 2.</li><li>Keep the half of the interval where the sign changes.</li></ol>
+      <div class="solution"><p>The signs are negative at 1, positive at 1.5 and positive at 2. They change between 1 and 1.5, so the root is in that half.</p></div>
+    </div>
+    <div class="q" data-answers="0.203" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3+x-3}. Work out {m:f(1.25)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:1.25^3} first.</li><li>Then add 1.25 and take away 3.</li></ol>
+      <ul class="wrong"><li data-if="6.203">You added the 3. The last term of {m:x^3+x-3} is {m:-3}, so you take 3 away.</li></ul>
+      <div class="solution"><p>{m:f(1.25)=1.953125+1.25-3=0.203125}. To 3 decimal places that is 0.203.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. When the test fails: breaks in the graph</h2>
+    <p>The test needs f to be continuous on the whole interval. If the graph has a break between a and b, it can go from below the axis to above it without crossing. There are two kinds of break to watch for. One is an asymptote, as in {m:frac(1, x-1)}. The other is a {term:jump-discontinuity|jump}, where the graph stops at one height and carries on at another. Both are a {term:discontinuity}.</p>
+    <figure class="figure-lg">{fig:roots-change-of-sign-pole}<figcaption>Look at the two marked points. The left one is below the x-axis and the right one is above it. They are on different branches, either side of the dashed line {m:x=1}. The curve gets from below to above by jumping across the asymptote, and it never meets the x-axis.</figcaption></figure>
+    <figure class="figure-lg">{fig:roots-change-of-sign-jump}<figcaption>Look at the open ring at {m:(2, -1)} and the filled dot at {m:(2, 1)}. An open ring means the graph does not include that point. The left piece stops below the axis and the right piece starts above it. The graph jumps over the axis without touching it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a change of sign across a break does not show a root. Check for breaks before you use the test.</p>
+      <ul class="tick">
+        <li>The test works only if f is continuous for every x from a to b, including the ends.</li>
+        <li>To check, find every x where f breaks. For a fraction, solve &ldquo;denominator = 0&rdquo;. Then see whether any of those x-values is in the interval.</li>
+        <li>A break inside the interval can cause a sign change where there is no root. A break outside the interval does not matter.</li>
+        <li>If the test cannot be used, solve {m:f(x)=0} directly, or choose an interval with no break.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an asymptote inside the interval</h3>
+      <p>The function f is given by {m:f(x)=frac(1, x-1)}. Does the change of sign between 0 and 2 show a root?</p>
+      <ol class="steps">
+        <li>{m:f(0)=frac(1, -1)=-1} and {m:f(2)=frac(1, 1)=1}. The signs are different.</li>
+        <li>But f is not defined at {m:x=1}, which is between 0 and 2, so f is not continuous on the interval. The test cannot be used.</li>
+        <li>In fact {m:frac(1, x-1)=0} has no solution, because a fraction with numerator 1 is never 0. So there is no root.</li>
+      </ol>
+      <!-- The first picture above the Key idea box (the graph of 1/(x - 1)) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sign change with a root outside</h3>
+      <p>The function f is given by {m:f(x)=frac(x+3, x-2)}. Show that {m:f(x)=0} has no root between 1 and 3, even though f changes sign.</p>
+      <ol class="steps">
+        <li>{m:f(1)=frac(4, -1)=-4} and {m:f(3)=frac(6, 1)=6}. The signs are different.</li>
+        <li>The denominator {m:x-2} is 0 at {m:x=2}, which is between 1 and 3. So f is not continuous on the interval.</li>
+        <li>A fraction is 0 only when its numerator is 0. {m:x+3=0} gives {m:x=-3}, which is not between 1 and 3. So there is no root between 1 and 3.</li>
+      </ol>
+      <!-- No figure: this example is about checking where the function breaks. The graph of a similar fraction is above. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a jump</h3>
+      <p>A function f is given by {m:f(x)=x-3} for {m:0 <= x < 2} and {m:f(x)=x-1} for {m:2 <= x <= 4}. The values at the ends are {m:f(0)=-3} and {m:f(4)=3}. Is there a root between 0 and 4?</p>
+      <ol class="steps">
+        <li>The signs at the ends are different. But the graph jumps at {m:x=2}, from near {m:-1} up to 1, so f is not continuous. The test cannot be used.</li>
+        <li>Check each piece. On the left piece, {m:x-3=0} gives {m:x=3}, but that piece stops before {m:x=2}. On the right piece, {m:x-1=0} gives {m:x=1}, but that piece starts at {m:x=2}.</li>
+        <li>Neither piece reaches the axis, so there is no root between 0 and 4.</li>
+      </ol>
+      <!-- The second picture above the Key idea box (the graph in two pieces) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a break outside the interval</h3>
+      <p>The function f is given by {m:f(x)=x-frac(3, x)}. Show that {m:f(x)=0} has a root between 1 and 2.</p>
+      <ol class="steps">
+        <li>f is not defined at {m:x=0}. But 0 is not between 1 and 2, so f is continuous for {m:1 <= x <= 2}.</li>
+        <li>{m:f(1)=1-3=-2}, which is negative.</li>
+        <li>{m:f(2)=2-1.5=0.5}, which is positive.</li>
+        <li>f is continuous on the interval and the signs differ, so there is a root between 1 and 2.</li>
+      </ol>
+      <!-- No figure: this example is about where the break is. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The function f is given by {m:f(x)=frac(1, x-2)}. Show that the change of sign between 0 and 4 does not show a root.</p>
+      <ol class="steps">
+        <li>{m:f(0)=frac(1, 0-2)} = <span class="blank" data-answers="-0.5">___</span>.</li>
+        <li>{m:f(4)=frac(1, 4-2)} = <span class="blank" data-answers="0.5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The signs are different. But f is not defined at {m:x=2}, which is between 0 and 4, so f is not continuous on the interval. A fraction with numerator 1 is never 0, so there is no root.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: breaks in the graph</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is given by {m:f(x)=frac(1, x-1)}. {m:f(0)=-1} and {m:f(2)=1}. Why does this not show a root between 0 and 2?</p>
+      <ul class="options">
+        <li data-correct>f is not defined at x = 1, which is between 0 and 2, so f is not continuous on the interval</li>
+        <li data-why="f(0) = &minus;1 and f(2) = 1 have different signs, so the signs are not the problem.">f(0) and f(2) have the same sign</li>
+        <li data-why="1/(x &minus; 1) is negative for x less than 1, as f(0) = &minus;1 shows. A fraction can be negative.">1/(x &minus; 1) is never negative</li>
+      </ul>
+      <ol class="ladder"><li>The test has a condition on f, as well as one on the signs. Which one fails?</li><li>Where is the denominator of the fraction 0?</li></ol>
+      <div class="solution"><p>The signs differ, but f is not defined at {m:x=1}, which is between 0 and 2, so f is not continuous on the interval. The test cannot be used.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=frac(x+3, x-2)}. Find the x-coordinate of the point where the graph of {m:y=f(x)} crosses the x-axis.</p>
+      <ol class="ladder"><li>The graph crosses the x-axis where {m:f(x)=0}.</li><li>A fraction is 0 when its numerator is 0 and its denominator is not.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is where the denominator is 0. There the graph has an asymptote and f is not defined, so it is not a root.</li>
+        <li data-if="3">You changed the sign. {m:x+3=0} gives {m:x=-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:f(x)=0} when {m:x+3=0}, so {m:x=-3}. At {m:x=-3} the denominator is {m:-5}, which is not 0. So the graph crosses the axis at {m:x=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="1.73" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x-frac(3, x)}. {m:f(1)=-2} and {m:f(2)=0.5}. Solve {m:f(x)=0} for the root between 1 and 2. Give your answer to 3 significant figures.</p>
+      <ol class="ladder"><li>Multiply both sides of {m:x-frac(3, x)=0} by x. This is allowed because x is not 0 between 1 and 2.</li><li>You get an equation with {m:x^2}. Take the positive square root, because the root is between 1 and 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.73">That is the other solution of {m:x^2=3}. It is not between 1 and 2.</li>
+        <li data-if="3">That is the value of {m:x^2}. Take the square root to find x.</li>
+      </ul>
+      <div class="solution"><p>Multiply by x: {m:x^2-3=0}, so {m:x^2=3}. The root between 1 and 2 is the positive one, {m:x=sqrt(3)=1.73} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The graph shows {m:y=f(x)} for {m:0 <= x <= 5}. It is made of two pieces. Does {m:f(x)=0} have a root between 0 and 5?</p>
+      <figure class="qfig-lg">{fig:roots-change-of-sign-q-jump}</figure>
+      <ul class="options">
+        <li data-correct>No: the graph jumps from below the x-axis to above it without touching the axis</li>
+        <li data-why="The test needs the graph to have no break. This graph jumps at x = 3, so a change of sign between the two ends does not show a root.">Yes: f(0) is negative and f(5) is positive</li>
+        <li data-why="The right-hand piece starts at the point (3, 1) and rises to (5, 2). It is above the x-axis all the way, so it never reaches the axis.">Yes: the right-hand piece reaches the x-axis</li>
+      </ul>
+      <ol class="ladder"><li>Look at the height of the left-hand piece. Is it ever at 0?</li><li>Then look at the right-hand piece in the same way.</li></ol>
+      <div class="solution"><p>The left piece runs from height {m:-2} up to {m:-0.5}, below the axis. The right piece runs from height 1 up to 2, above the axis. Neither piece touches the axis, so there is no root.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=frac(1, (x-2)(x-5))}. For how many values of x is f not defined?</p>
+      <ol class="ladder"><li>A fraction is not defined when its denominator is 0.</li><li>The denominator is a product. A product is 0 when one of its brackets is 0.</li></ol>
+      <ul class="wrong"><li data-if="1">You found only one value. Both {m:(x-2)} and {m:(x-5)} can be 0, so there are two values.</li></ul>
+      <div class="solution"><p>{m:(x-2)(x-5)=0} when {m:x=2} or {m:x=5}. So f is not defined at 2 values of x.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which interval can you safely use the change-of-sign test on {m:f(x)=frac(1, x-3)}?</p>
+      <ul class="options">
+        <li data-correct>1 &le; x &le; 2</li>
+        <li data-why="The interval includes x = 3, where 1/(x &minus; 3) is not defined. So f is not continuous on the interval.">2 &le; x &le; 4</li>
+        <li data-why="The right-hand end, x = 3, is where 1/(x &minus; 3) is not defined. The test needs f to be defined at both ends and everywhere between.">0 &le; x &le; 3</li>
+      </ul>
+      <ol class="ladder"><li>The break is where the denominator is 0. What is x there?</li><li>Which interval does not contain that value?</li></ol>
+      <div class="solution"><p>The denominator is 0 at {m:x=3}. The interval from 1 to 2 does not contain 3, so f is continuous there.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. When there is a root and no sign change</h2>
+    <p>The test says: a sign change means a root. It does not say the opposite. If f has the same sign at both ends, there may still be roots in between. There are two ways this happens. The graph can cross the axis an even number of times (twice, for example), so it comes back to the side it started on. Or the graph can touch the axis at a {term:repeated-root} and turn back, so it never changes sign.</p>
+    <figure class="figure-lg">{fig:roots-change-of-sign-two}<figcaption>Look at the two end points {m:(0, 3)} and {m:(4, 3)}. Both are above the x-axis. Between them the curve dips below the axis, and it crosses the axis at {m:(1, 0)} and {m:(3, 0)}. The values at the ends have the same sign, but there are two roots.</figcaption></figure>
+    <figure class="figure-lg">{fig:roots-change-of-sign-touch}<figcaption>Look at the lowest point {m:(2, 0)}. The curve touches the x-axis there and turns back up. It is above the axis on both sides, so f never changes sign, even though 2 is a root.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a change of sign proves there is a root. No change of sign proves nothing.</p>
+      <ul class="tick">
+        <li>If f is continuous and f(a) and f(b) have the same sign, the test does not say whether there is a root. There may be no root, one root where the graph touches the axis, two roots, or more.</li>
+        <li>If the graph touches the axis and turns back, f does not change sign at that root. This happens at a repeated root such as the one from the factor {m:(x-2)^2}, and from any factor with an even power. A factor with an odd power, such as {m:(x-2)^3}, still changes sign.</li>
+        <li>A change of sign shows at least one root. There could be three roots in the interval, because the graph can cross the axis three times.</li>
+        <li>If the signs at the ends are the same, try a shorter interval or more values in between. Two roots in a long interval can show up as two sign changes in two shorter ones.</li>
+        <li>Never write &ldquo;no sign change, so no root&rdquo;. Write &ldquo;the test does not show whether there is a root&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two roots, same sign at both ends</h3>
+      <p>The function f is given by {m:f(x)=x^2-4x+3}. Show that f has the same sign at 0 and at 4, and find the roots between them.</p>
+      <ol class="steps">
+        <li>{m:f(0)=3} and {m:f(4)=16-16+3=3}. Both are positive, so the test shows nothing.</li>
+        <li>Factorise: {m:x^2-4x+3=(x-1)(x-3)}. So {m:f(x)=0} at {m:x=1} and {m:x=3}.</li>
+        <li>Both roots are between 0 and 4. The signs at the ends are the same because the graph crosses the axis twice.</li>
+      </ol>
+      <!-- The first picture above the Key idea box (the graph of x^2 - 4x + 3 with its roots) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a root with no sign change</h3>
+      <p>The function f is given by {m:f(x)=(x-2)^2}. Show that f has a root between 1 and 3 even though there is no change of sign.</p>
+      <ol class="steps">
+        <li>{m:f(1)=1} and {m:f(3)=1}. Both are positive.</li>
+        <li>{m:f(2)=0}, so 2 is a root, and it is between 1 and 3.</li>
+        <li>A square is never negative, so f is never below the axis. The graph touches the axis at {m:x=2} and turns back. There is no sign change, and there is still a root.</li>
+      </ol>
+      <!-- The second picture above the Key idea box (the graph of (x - 2)^2 touching the axis) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: at least one, and in fact three</h3>
+      <p>The function f is given by {m:f(x)=x(x-1)(x-2)}. Use the test on the interval from {m:-1} to 3, and say what it shows.</p>
+      <ol class="steps">
+        <li>{m:f(-1)=(-1)(-2)(-3)=-6}, which is negative.</li>
+        <li>{m:f(3)=3*2*1=6}, which is positive.</li>
+        <li>f is a polynomial, so it is continuous. The signs differ, so there is at least one root between {m:-1} and 3.</li>
+        <li>The test says only &ldquo;at least one&rdquo;. In fact there are three roots, at {m:x=0}, {m:x=1} and {m:x=2}.</li>
+      </ol>
+      <!-- No figure: this example is about the words "at least one". -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: shorter intervals</h3>
+      <p>The function f is given by {m:f(x)=x^2-4x+3}. Show that two shorter intervals each show a root.</p>
+      <ol class="steps">
+        <li>Split the interval from 0 to 4 at 2. {m:f(0)=3}, {m:f(2)=4-8+3=-1} and {m:f(4)=3}.</li>
+        <li>The signs change between 0 and 2, and again between 2 and 4.</li>
+        <li>f is continuous, so there is a root between 0 and 2, and another between 2 and 4. Splitting the interval has found the two roots that the whole interval hid.</li>
+      </ol>
+      <!-- The first picture above the Key idea box (the graph of x^2 - 4x + 3) shows both roots. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The function f is given by {m:f(x)=x^2-6x+8}. Show that f has the same sign at 1 and at 5, and say what that shows.</p>
+      <ol class="steps">
+        <li>{m:f(1)=1-6+8} = <span class="blank" data-answers="3">___</span>.</li>
+        <li>{m:f(5)=25-30+8} = <span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Both values are positive, so the test shows nothing. In fact {m:x^2-6x+8=(x-2)(x-4)}, so there are two roots between 1 and 5, at {m:x=2} and {m:x=4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a root and no sign change</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is given by {m:f(x)=x^2-4x+3}. {m:f(0)=3} and {m:f(4)=3}. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The test shows nothing, and f has two roots between 0 and 4</li>
+        <li data-why="Both values are positive, but x&sup2; &minus; 4x + 3 = (x &minus; 1)(x &minus; 3), so f(1) = 0 and f(3) = 0. There are roots between 0 and 4.">f has no root between 0 and 4</li>
+        <li data-why="x&sup2; &minus; 4x + 3 = (x &minus; 1)(x &minus; 3) has two roots, x = 1 and x = 3, and both are between 0 and 4.">f has exactly one root between 0 and 4</li>
+      </ul>
+      <ol class="ladder"><li>Do the two end values have different signs?</li><li>Factorise {m:x^2-4x+3} and find its roots.</li></ol>
+      <div class="solution"><p>The signs are the same, so the test shows nothing. Factorising gives {m:(x-1)(x-3)}, so the roots are 1 and 3, and both are between 0 and 4.</p></div>
+    </div>
+    <div class="q" data-answers="2 or 5" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^2-7x+10}. {m:f(1)=4} and {m:f(6)=4} have the same sign. Find the two roots of {m:f(x)=0} between 1 and 6. Type both answers like 1 or 6.</p>
+      <ol class="ladder"><li>Look for two numbers that multiply to 10 and add to {m:-7}.</li><li>Write the brackets, then set each bracket equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="-2 or -5">Each root has the opposite sign to the number in its bracket. {m:(x-2)} is 0 when {m:x=2}, not when {m:x=-2}.</li></ul>
+      <div class="solution"><p>{m:x^2-7x+10=(x-2)(x-5)}, so the roots are {m:x=2} and {m:x=5}. Both are between 1 and 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is given by {m:f(x)=(x-5)^2}. {m:f(4)=1} and {m:f(6)=1}. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>f(5) = 0, so there is a root at x = 5, where the graph touches the axis</li>
+        <li data-why="f(5) = 0, so there is a root between 4 and 6. Two positive end values do not rule out a root in between.">There is no root between 4 and 6, because f(4) and f(6) are both positive</li>
+        <li data-why="(x &minus; 5)&sup2; is never negative, so the graph does not go below the axis. It touches the axis at x = 5 and turns back.">The graph crosses the axis at x = 5</li>
+      </ul>
+      <ol class="ladder"><li>Work out f(5).</li><li>Can a square ever be negative?</li></ol>
+      <div class="solution"><p>{m:f(5)=0}. The function is a square, so it is never negative. The graph touches the axis at {m:x=5} and turns back, and there is no change of sign.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x(x-1)(x-2)}. {m:f(-1)=-6} and {m:f(3)=6}. How many roots does {m:f(x)=0} have between {m:-1} and 3?</p>
+      <ol class="ladder"><li>The function is already in factors. A product is 0 when one of its factors is 0.</li><li>Write down the value of x that makes each factor 0, and check that each one is between {m:-1} and 3.</li></ol>
+      <ul class="wrong"><li data-if="1">The test says there is at least one root. It does not say there is only one. The factors give three roots.</li></ul>
+      <div class="solution"><p>{m:x(x-1)(x-2)=0} gives {m:x=0}, {m:x=1} and {m:x=2}. All three are between {m:-1} and 3. So there are 3 roots.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=(x-1)^2(x+2)}. At one root the graph touches the x-axis and turns back. Find that x-value.</p>
+      <ol class="ladder"><li>The roots come from the brackets. Which bracket is squared?</li><li>At a root of a squared factor the graph touches the axis.</li></ol>
+      <ul class="wrong"><li data-if="-2">The factor {m:(x+2)} is not squared. At {m:x=-2} the function changes from negative to positive, so the graph crosses the axis there.</li></ul>
+      <div class="solution"><p>The squared factor is {m:(x-1)^2}, so the graph touches the axis at {m:x=1}. At {m:x=-2} the graph crosses the axis, because {m:f(-3)=-16} is negative and {m:f(0)=2} is positive.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The function g is given by {m:g(x)=x^2-2x-3}. {m:g(-2)=5} and {m:g(4)=5} have the same sign. Find the larger of the two roots of {m:g(x)=0}.</p>
+      <ol class="ladder"><li>Look for two numbers that multiply to {m:-3} and add to {m:-2}.</li><li>Write the brackets, then set each bracket equal to 0. Compare the two answers.</li></ol>
+      <ul class="wrong"><li data-if="-1">That is the smaller root. The other root, from the other bracket, is larger.</li></ul>
+      <div class="solution"><p>{m:x^2-2x-3=(x+1)(x-3)}, so the roots are {m:x=-1} and {m:x=3}. The larger root is 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Finding where to look</h2>
+    <p>The test needs two values of x to try. How do you choose them? There are two helpful tools. One is a {term:table-of-values|table of values}: work out f at whole numbers and look for neighbours with different signs. The other is a sketch of both sides of an equation: draw {m:y=g(x)} and {m:y=h(x)} and see where they meet.</p>
+    <figure class="figure-lg">{fig:roots-change-of-sign-cross}<figcaption>Look at the rising curve and the falling line. At the far left the line is above the curve, and further right the curve is above the line. They swap places once, so there is one meeting point. The line crosses the axes at {m:(0, 5)} and {m:(5, 0)}, and the curve passes through {m:(0, 1)}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a table of values shows where the signs change, and a sketch shows how many roots to expect.</p>
+      <ul class="tick">
+        <li>Work out f at equally spaced values, such as 0, 1, 2, 3. Every pair of neighbours with different signs holds a root, if f is continuous.</li>
+        <li>A polynomial of degree n has at most n roots. If a table of a cubic finds 3 sign changes, there are exactly 3 roots, one in each of those intervals.</li>
+        <li>To solve {m:g(x)=h(x)}, sketch both sides. Each meeting point is a root of {m:g(x)-h(x)=0}.</li>
+        <li>A table can miss roots. If two roots lie between neighbouring values, both values have the same sign. Use closer values if you suspect this.</li>
+        <li>The same method finds when a model reaches a target: write the target as {m:f(t)=0}, and look for a change of sign in t.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a table for a cubic</h3>
+      <p>For {m:f(x)=x^3-4x+1}, work out f from {m:x=-3} to {m:x=3}. Find all the roots.</p>
+      <ol class="steps">
+        <li>The values are {m:f(-3)=-14}, {m:f(-2)=1}, {m:f(-1)=4}, {m:f(0)=1}, {m:f(1)=-2}, {m:f(2)=1} and {m:f(3)=16}.</li>
+        <li>The signs change between {m:-3} and {m:-2}, between 0 and 1, and between 1 and 2.</li>
+        <li>f is continuous, so there is a root in each of those three intervals. A cubic has at most 3 roots, so these are all of them.</li>
+      </ol>
+      <!-- No figure: this example is a table of seven values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: sketching both sides</h3>
+      <p>How many roots does {m:e^x=5-x} have?</p>
+      <ol class="steps">
+        <li>Sketch {m:y=e^x} and {m:y=5-x}. The curve rises, and the line falls from {m:(0, 5)} to {m:(5, 0)}.</li>
+        <li>At {m:x=0} the line is above the curve, because 5 is more than 1. For large x the curve is far above the line. So they meet.</li>
+        <li>The curve only rises and the line only falls, so once the curve is above the line it stays above. They meet once. So there is exactly one root, and lesson 2 showed it is between 1 and 2.</li>
+      </ol>
+      <!-- The picture above the Key idea box (the graphs of e^x and 5 - x) shows exactly this example. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: in context</h3>
+      <p>A model says the number of bacteria after t hours is {m:100e^(0.1t)}. Show that the number reaches 500 between 16 and 17 hours.</p>
+      <ol class="steps">
+        <li>Write the target as {m:f(t)=0}, with {m:f(t)=100e^(0.1t)-500}.</li>
+        <li>{m:f(16)=100e^(1.6)-500=-4.7} to 1 decimal place, which is negative.</li>
+        <li>{m:f(17)=100e^(1.7)-500=47.4} to 1 decimal place, which is positive.</li>
+        <li>f is continuous, and the signs differ, so the number reaches 500 between 16 and 17 hours.</li>
+      </ol>
+      <!-- No figure: the working is two function values. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a table that misses two roots</h3>
+      <p>The function f is given by {m:f(x)=x^2-4.3x+4.62}. Work out f at 1, 2 and 3. Do the values show a root?</p>
+      <ol class="steps">
+        <li>{m:f(1)=1-4.3+4.62=1.32}, {m:f(2)=4-8.6+4.62=0.02} and {m:f(3)=9-12.9+4.62=0.72}.</li>
+        <li>All three values are positive, so the table shows no sign change.</li>
+        <li>But {m:x^2-4.3x+4.62=(x-2.1)(x-2.2)}, so there are two roots, at 2.1 and 2.2. They are both between 2 and 3, so f has the same sign at 2 and at 3.</li>
+      </ol>
+      <!-- No figure: this example is about what a table can miss. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The function f is given by {m:f(x)=x^3-3x-1}. It is given that {m:f(-1)=1} and {m:f(1)=-3}. Complete the table and count the sign changes.</p>
+      <ol class="steps">
+        <li>{m:f(-2)=-8+6-1} = <span class="blank" data-answers="-3">___</span>.</li>
+        <li>{m:f(0)} = <span class="blank" data-answers="-1">___</span>.</li>
+        <li>{m:f(2)} = <span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The signs of f at {m:-2}, {m:-1}, 0, 1 and 2 are negative, positive, negative, negative and positive. They change between {m:-2} and {m:-1}, between {m:-1} and 0, and between 1 and 2. That is 3 changes, so 3 roots. A cubic has at most 3, so these are all of them.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding where to look</h2>
+    <div class="q" data-answers="-14" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3-4x+1}. Work out {m:f(-3)}.</p>
+      <ol class="ladder"><li>Put {m:-3} in place of every x. {m:(-3)^3} is negative.</li><li>{m:-4x} with {m:x=-3} is {m:-4*(-3)}. Work out the sign of this term with care.</li></ol>
+      <ul class="wrong"><li data-if="-38">You made the middle term negative. {m:-4*(-3)=+12}, because a negative times a negative is positive.</li></ul>
+      <div class="solution"><p>{m:f(-3)=(-3)^3-4*(-3)+1=-27+12+1=-14}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A table for the cubic {m:f(x)=x^3-4x+1} gives {m:f(-3)=-14}, {m:f(-2)=1}, {m:f(-1)=4}, {m:f(0)=1}, {m:f(1)=-2}, {m:f(2)=1} and {m:f(3)=16}. How many times does the sign change as you go along the list?</p>
+      <ol class="ladder"><li>Write the sign of each value in a row.</li><li>Count the places where neighbours have different signs, in both directions.</li></ol>
+      <ul class="wrong"><li data-if="2">You counted only the changes from negative to positive. The change from positive to negative, between 0 and 1, counts too.</li></ul>
+      <div class="solution"><p>The signs are negative, positive, positive, positive, negative, positive, positive. They change between {m:-3} and {m:-2}, between 0 and 1, and between 1 and 2. That is 3 changes.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The graph shows {m:y=x^2} and the straight line {m:y=6-x}. How many solutions does {m:x^2=6-x} have?</p>
+      <figure class="qfig-lg">{fig:roots-change-of-sign-q-cross}</figure>
+      <ul class="options">
+        <li data-correct>2</li>
+        <li data-why="At x = 0 the line (height 6) is above the curve (height 0), and at x = 4 the curve (height 16) is above the line (height 2). There is a meeting between them. At x = &minus;4 the curve (height 16) is also above the line (height 10), so there is a second meeting between &minus;4 and 0.">1</li>
+        <li data-why="The line starts above the curve at x = 0 and ends below it at x = 4. A line and a curve that swap places must meet. So there is at least one solution.">0</li>
+      </ul>
+      <ol class="ladder"><li>Each solution is an x-value where the two graphs meet.</li><li>Count the places where the curve and the line meet, on both sides of the y-axis.</li></ol>
+      <div class="solution"><p>The curve and the line meet at 2 points, one on each side of the y-axis. Check: {m:x^2+x-6=(x+3)(x-2)=0} gives {m:x=-3} and {m:x=2}.</p></div>
+    </div>
+    <div class="q" data-answers="-4.7" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(t)=100e^(0.1t)-500}. Work out {m:f(16)}. Give your answer to 1 decimal place.</p>
+      <ol class="ladder"><li>Work out {m:0.1*16}, then find {m:e} to that power on your calculator.</li><li>Multiply by 100, then take away 500.</li></ol>
+      <ul class="wrong">
+        <li data-if="495.3">You left out the last term. The function is {m:100e^(0.1t)-500}, so you take 500 away.</li>
+        <li data-if="4.7">You subtracted the wrong way round. {m:100e^(1.6)} is about 495.3, which is less than 500, so the answer is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:f(16)=100e^(1.6)-500=495.30-500=-4.70}. To 1 decimal place that is {m:-4.7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A table for a cubic has three sign changes, in three different intervals. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The cubic has exactly three roots, one in each of the three intervals</li>
+        <li data-why="A cubic has at most three roots, because each root gives a linear factor and a cubic has room for three. Three sign changes already show three roots, so there are no more.">The cubic has at least three roots, and may have more</li>
+        <li data-why="A cubic can cross the axis three times. Each sign change shows a root, and three sign changes show three roots.">The cubic has exactly one root</li>
+      </ul>
+      <ol class="ladder"><li>Each sign change shows a root in that interval.</li><li>How many roots can a cubic have at most?</li></ol>
+      <div class="solution"><p>Each sign change shows a root, so there are at least 3. A cubic has at most 3 roots. So there are exactly 3, one in each interval.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3-6x+2}. It has three roots. The largest root is between n and {m:n+1}, where n is a whole number. Find n.</p>
+      <ol class="ladder"><li>Work out f at whole numbers going up from 0, and look at the signs.</li><li>The largest root is the last sign change.</li></ol>
+      <ul class="wrong"><li data-if="3">That is the upper end of the interval. The root is between 2 and 3, and n is the lower end.</li></ul>
+      <div class="solution"><p>{m:f(2)=8-12+2=-2} and {m:f(3)=27-18+2=11}. The sign changes between 2 and 3, and f has no larger root, so {m:n=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a function to its roots, and back again</h2>
+    <p>So far you have started with a function and found where it has roots. Now go the other way. Start with the roots, and build the function. And start with an answer to some decimal places, and find the two numbers that prove it.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a function to its roots: work out f at values of x and look at the signs.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From roots to a function: write a factor for each root. A factor {m:(x-a)} makes the graph cross the axis at {m:x=a}. A squared factor {m:(x-a)^2} makes it touch the axis.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: building a cubic from its roots</h3>
+      <p>Write down a cubic f with {m:x^3} as its first term. Its graph crosses the x-axis at {m:x=-1} and touches the x-axis at {m:x=3}.</p>
+      <ol class="steps">
+        <li>A crossing at {m:x=-1} needs the factor {m:(x+1)}. A touch at {m:x=3} needs the squared factor {m:(x-3)^2}.</li>
+        <li>So {m:f(x)=(x+1)(x-3)^2}. This is a cubic, and its first term is {m:x^3}.</li>
+        <li>Check the signs: {m:f(-2)=-25} is negative and {m:f(0)=9} is positive, so the graph crosses at {m:x=-1}. {m:f(2)=3} and {m:f(4)=5} are both positive, so there is no sign change at {m:x=3}.</li>
+      </ol>
+      <!-- No figure: this example is about building the factors. The picture of a graph that touches the axis is in lesson 5. -->
+    </div>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a sign change to a root: if f changes sign between two numbers, there is a root between them.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a root to the two numbers that prove it: a root of 2.47 to 2 decimal places is between 2.465 and 2.475. Those are the numbers to test.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the numbers that prove an answer</h3>
+      <p>The root of an equation is 0.73 to 2 decimal places. Which two numbers do you test to prove it?</p>
+      <ol class="steps">
+        <li>The numbers that round to 0.73 run from 0.725 up to, but not including, 0.735.</li>
+        <li>So test 0.725 and 0.735. A change of sign of f between them proves the root is 0.73 to 2 decimal places.</li>
+        <li>The lower number is the answer minus 0.005, and the upper number is the answer plus 0.005.</li>
+      </ol>
+      <!-- The number line in lesson 3 shows the same idea for 1.32. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="(x-3)^2(x+1);(x+1)(x-3)^2" data-mode="exact">
+      <p class="qtext">A cubic function f has {m:x^3} as its first term. Its graph touches the x-axis at {m:x=3} and crosses the x-axis at {m:x=-1}. Write down f(x) in factorised form. Type only the expression, like (x-1)^2(x+4).</p>
+      <ol class="ladder"><li>A crossing needs a factor to the power 1. A touch needs a factor to the power 2.</li><li>The factor for a root at {m:x=a} is {m:(x-a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(x+3)^2(x-1);(x-1)(x+3)^2">You used the wrong sign in each bracket. A root at {m:x=3} gives the factor {m:(x-3)}, and a root at {m:x=-1} gives {m:(x+1)}.</li>
+        <li data-if="(x-3)(x+1)^2;(x+1)^2(x-3)">You squared the wrong factor. The graph touches the axis at {m:x=3}, so {m:(x-3)} is the squared factor. It crosses at {m:x=-1}, so {m:(x+1)} appears once.</li>
+        <li data-if="(x-3)(x+1)">That is a quadratic, and its graph crosses at 3. The graph must touch at {m:x=3}, so that factor is squared.</li>
+      </ul>
+      <div class="solution"><p>The touch at {m:x=3} needs {m:(x-3)^2}. The crossing at {m:x=-1} needs {m:(x+1)}. So {m:f(x)=(x-3)^2(x+1)}, which is {m:x^3-5x^2+3x+9}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">A cubic function f has {m:x^3} as its first term and roots at {m:x=1}, {m:x=2} and {m:x=5}, where its graph crosses the axis. Find {m:f(3)}.</p>
+      <ol class="ladder"><li>Write f as a product of three brackets, one for each root.</li><li>Put 3 in each bracket. Watch the sign of each one.</li></ol>
+      <ul class="wrong"><li data-if="4">You made one bracket positive. At {m:x=3}, the bracket {m:(x-5)} is {m:3-5=-2}, which is negative.</li></ul>
+      <div class="solution"><p>{m:f(x)=(x-1)(x-2)(x-5)}. So {m:f(3)=2*1*(-2)=-4}.</p></div>
+    </div>
+    <div class="q" data-answers="2.465" data-mode="value">
+      <p class="qtext">A root is 2.47 to 2 decimal places. You prove it with two test numbers. What is the smaller of the two?</p>
+      <ol class="ladder"><li>The test numbers are half a unit of the last place either side of 2.47.</li><li>Half of 0.01 is 0.005.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.46">That is one hundredth below, not half a hundredth. Numbers from 2.46 to 2.465 round to 2.46, so they do not prove 2.47.</li>
+        <li data-if="2.47">That is the answer itself. The test numbers are either side of it.</li>
+      </ul>
+      <div class="solution"><p>The numbers that round to 2.47 start at {m:2.47-0.005=2.465}. So the smaller test number is 2.465, and the larger is 2.475.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">The function f is continuous. {m:f(1.45)} is negative and {m:f(1.55)} is positive. Give the root of {m:f(x)=0} to 1 decimal place.</p>
+      <ol class="ladder"><li>The root is between 1.45 and 1.55. Round a few numbers in that range to 1 decimal place.</li><li>Do they all give the same answer?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">1.45 rounds to 1.5, not 1.4. Every number above 1.45 rounds to 1.5.</li>
+        <li data-if="1.6">1.55 rounds to 1.6, but the root is below 1.55. Every number below 1.55 rounds to 1.5.</li>
+      </ul>
+      <div class="solution"><p>Every number from 1.45 up to, but not including, 1.55 rounds to 1.5. So the root is 1.5 to 1 decimal place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Aisha says:</b> {m:f(x)=frac(1, x)}, {m:f(-1)=-1} and {m:f(1)=1}. The signs are different, so there is a root between {m:-1} and 1. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>f is not defined at x = 0, which is between &minus;1 and 1, so f is not continuous on the interval</li>
+        <li data-why="f(&minus;1) = &minus;1 and f(1) = 1 do have different signs, so that part of her working is correct. The problem is the break at x = 0.">f(&minus;1) and f(1) should have the same sign</li>
+        <li data-why="Different signs are not enough. If f has a break between the ends, it can skip over the axis, as 1/x does at x = 0.">Nothing: different signs always give a root</li>
+      </ul>
+      <ol class="ladder"><li>Where is {m:frac(1, x)} not defined?</li><li>Is that value between {m:-1} and 1?</li></ol>
+      <div class="solution"><p>{m:frac(1, x)} is not defined at {m:x=0}, which is between {m:-1} and 1, so f is not continuous on the interval. Also {m:frac(1, x)} is never 0, so it has no root.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:f(x)=x^2-6x+5}, {m:f(0)=5} and {m:f(6)=5}. Both are positive, so there is no root between 0 and 6. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Two positive values do not show there is no root: f(1) = 0 and f(5) = 0</li>
+        <li data-why="f(0) = 5 and f(6) = 5 are both positive, and that is correct. The problem is the conclusion that follows from them.">f(0) and f(6) should both be negative</li>
+        <li data-why="f is a polynomial, so it is continuous everywhere. The test is not the problem. The conclusion &ldquo;no root&rdquo; is.">f is not continuous between 0 and 6</li>
+      </ul>
+      <ol class="ladder"><li>Factorise {m:x^2-6x+5}.</li><li>Are the roots between 0 and 6?</li></ol>
+      <div class="solution"><p>{m:x^2-6x+5=(x-1)(x-5)}, so f has roots at 1 and 5, and both are between 0 and 6. The same signs at the ends show nothing.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> {m:f(1.32)} is negative and {m:f(1.33)} is positive, so the root is 1.32 to 2 decimal places. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The root is between 1.32 and 1.33, so it could round to either. She should test 1.315 and 1.325</li>
+        <li data-why="Testing 1.3 and 1.4 would show only that the root is between those two numbers. That does not fix the root to 2 decimal places.">She should have tested 1.3 and 1.4</li>
+        <li data-why="A function can change sign between any two numbers. The problem is what the change shows, not whether it is possible.">f cannot change sign between 1.32 and 1.33</li>
+      </ul>
+      <ol class="ladder"><li>Which numbers lie between 1.32 and 1.33? Round a few of them to 2 decimal places.</li><li>Do they all give 1.32?</li></ol>
+      <div class="solution"><p>A root between 1.32 and 1.33 could be 1.326, which rounds to 1.33. To prove 1.32, test 1.315 and 1.325, the numbers half a hundredth either side.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Priya says:</b> {m:f(x)=x(x-1)(x-2)}, {m:f(-1)=-6} and {m:f(3)=6}. The function is continuous and the signs differ, so there is exactly one root between {m:-1} and 3. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The test shows at least one root. There could be more, and here there are three</li>
+        <li data-why="f(&minus;1) = &minus;6 and f(3) = 6 are correct, and they have different signs. The problem is the word &ldquo;exactly&rdquo;.">f(&minus;1) and f(3) should both be positive</li>
+        <li data-why="The test does not say where the root is. Here the roots are at 0, 1 and 2, and 1 is the middle of three.">The root must be at x = 1</li>
+      </ul>
+      <ol class="ladder"><li>Read what the test promises. Is it &ldquo;exactly one&rdquo;?</li><li>Find the roots of {m:x(x-1)(x-2)=0}.</li></ol>
+      <div class="solution"><p>The test shows at least one root. {m:x(x-1)(x-2)=0} has three roots, {m:x=0}, {m:x=1} and {m:x=2}, and all are between {m:-1} and 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.56" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^4-x-3}. {m:f(1)=-3} and {m:f(2)=11}. Work out {m:f(1.5)}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:1.5^4} first. It is {m:1.5} multiplied by itself four times.</li><li>Then take away 1.5 and take away 3.</li></ol>
+      <ul class="wrong"><li data-if="5.06">That is {m:1.5^4} on its own. The function is {m:x^4-x-3}, so take away 1.5 and 3 as well.</li></ul>
+      <div class="solution"><p>{m:f(1.5)=1.5^4-1.5-3=5.0625-1.5-3=0.5625}. To 2 decimal places that is 0.56. This is positive, so the root is between 1 and 1.5.</p></div>
+    </div>
+    <div class="q" data-answers="-0.63" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=e^(-x)-x}. Work out {m:f(1)}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Put {m:x=1} in both parts. The power of e is {m:-1}.</li><li>{m:e^(-1)} is about 0.37. Then take away 1.</li></ol>
+      <ul class="wrong"><li data-if="1.72">You used {m:e^1} instead of {m:e^(-1)}. The power in the function is {m:-x}, which is {m:-1} at {m:x=1}.</li></ul>
+      <div class="solution"><p>{m:f(1)=e^(-1)-1=0.3679-1=-0.6321}. To 2 decimal places that is {m:-0.63}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these equations is shown to have a root between 2 and 3 by a change of sign?</p>
+      <ul class="options">
+        <li data-correct>x&sup3; &minus; x &minus; 10 = 0</li>
+        <li data-why="f(2) = 4 &minus; 4 &minus; 9 = &minus;9 and f(3) = 9 &minus; 6 &minus; 9 = &minus;6 are both negative, so there is no change of sign.">x&sup2; &minus; 2x &minus; 9 = 0</li>
+        <li data-why="f(2) = 4 &minus; 8 + 5 = 1 and f(3) = 9 &minus; 12 + 5 = 2 are both positive, so there is no change of sign.">x&sup2; &minus; 4x + 5 = 0</li>
+      </ul>
+      <ol class="ladder"><li>Work out the left-hand side at 2 and at 3 for each equation.</li><li>You need one of each sign.</li></ol>
+      <div class="solution"><p>For {m:x^3-x-10}, {m:f(2)=8-2-10=-4} and {m:f(3)=27-3-10=14}. The signs differ, and f is a polynomial, so there is a root between 2 and 3.</p></div>
+    </div>
+    <div class="q" data-answers="0.193" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=ln x-frac(1, x)}. Work out {m:f(2)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:ln 2} on your calculator.</li><li>Then take away {m:frac(1, 2)}, which is 0.5.</li></ol>
+      <ul class="wrong"><li data-if="-0.193">You subtracted the wrong way round. {m:ln 2} is about 0.693, which is more than 0.5, so the answer is positive.</li></ul>
+      <div class="solution"><p>{m:f(2)=ln 2-frac(1, 2)=0.6931-0.5=0.1931}. To 3 decimal places that is 0.193.</p></div>
+    </div>
+    <div class="q" data-answers="0.725" data-mode="value">
+      <p class="qtext">A root is 0.72 to 2 decimal places. You prove it with two test numbers. What is the larger of the two?</p>
+      <ol class="ladder"><li>The test numbers are half a unit of the last place either side of 0.72.</li><li>Half of 0.01 is 0.005.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.73">That is one hundredth above. Numbers from 0.725 to 0.73 round to 0.73, so they do not prove 0.72.</li>
+        <li data-if="0.72">That is the answer itself. The test numbers are either side of it.</li>
+      </ul>
+      <div class="solution"><p>The numbers that round to 0.72 stop below {m:0.72+0.005=0.725}. So the larger test number is 0.725, and the smaller is 0.715.</p></div>
+    </div>
+    <div class="q" data-answers="-80.6" data-mode="value">
+      <p class="qtext">The value of a machine in pounds after t years is modelled by {m:2000*0.8^t}. The equation {m:2000*0.8^t=500} is written as {m:f(t)=0} with {m:f(t)=2000*0.8^t-500}. Work out {m:f(7)}. Give your answer to 1 decimal place.</p>
+      <ol class="ladder"><li>Work out {m:0.8^7} on your calculator.</li><li>Multiply by 2000, then take away 500.</li></ol>
+      <ul class="wrong"><li data-if="419.4">You left out the last term. The function is {m:2000*0.8^t-500}, so you take 500 away.</li></ul>
+      <div class="solution"><p>{m:f(7)=2000*0.8^7-500=419.43-500=-80.57}. To 1 decimal place that is {m:-80.6}. Since {m:f(6)=24.3} is positive, the value reaches 500 between 6 and 7 years.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^3-x^2-4x+4}. {m:f(-1)=6} and {m:f(4)=36} are both positive. It is given that {m:(x-1)} is a factor of f. How many roots does {m:f(x)=0} have between {m:-1} and 4?</p>
+      <ol class="ladder"><li>Divide f by {m:(x-1)}, then factorise the quadratic you get. The topic <a href="polynomials.html">Polynomials and the factor theorem</a> shows how.</li><li>List all the roots. Count those between {m:-1} and 4.</li></ol>
+      <ul class="wrong"><li data-if="0">Two positive end values do not mean there is no root. The test shows nothing here, and the factors show two roots inside the interval.</li></ul>
+      <div class="solution"><p>{m:x^3-x^2-4x+4=(x-1)(x^2-4)=(x-1)(x-2)(x+2)}. The roots are 1, 2 and {m:-2}. The roots 1 and 2 are between {m:-1} and 4, and {m:-2} is not. So there are 2 roots.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=sqrt(x-2)-1}. {m:f(2)=-1} and {m:f(4)=0.41}, to 2 decimal places. The function is continuous for {m:x >= 2}. Solve {m:f(x)=0}.</p>
+      <ol class="ladder"><li>Write {m:sqrt(x-2)-1=0} as {m:sqrt(x-2)=1}.</li><li>Square both sides, then solve for x.</li></ol>
+      <ul class="wrong"><li data-if="1">You took 2 away instead of adding it. {m:x-2=1} gives {m:x=1+2}.</li></ul>
+      <div class="solution"><p>{m:sqrt(x-2)=1} gives {m:x-2=1}, so {m:x=3}. Check: {m:sqrt(3-2)-1=0}. The root 3 is between 2 and 4, as the change of sign showed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or fact.</p>
+    <div class="q" data-answers="3" data-mode="value" data-marks="3">
+      <p class="qtext">[3 marks] The function f is given by {m:f(x)=x^3-6x^2+9x}. {m:f(0.5)=3.125} and {m:f(4)=4} are both positive. The graph of {m:y=f(x)} touches the x-axis, without crossing it, at one point between {m:x=0.5} and {m:x=4}. Find the x-coordinate of that point.</p>
+      <ol class="ladder"><li>Take out the common factor x, then factorise what is left.</li><li>A squared factor gives a root where the graph touches the axis. Check which root is between 0.5 and 4.</li></ol>
+      <ul class="wrong"><li data-if="0">The factor x gives a root at {m:x=0}, but 0 is not between 0.5 and 4. The point you want comes from the squared bracket.</li></ul>
+      <div class="solution">
+        <p>{m:x^3-6x^2+9x=x(x^2-6x+9)=x(x-3)^2}. The roots are {m:x=0} and {m:x=3}. The squared factor {m:(x-3)^2} makes the graph touch the axis at {m:x=3}, which is between 0.5 and 4. At {m:x=0} the graph crosses, and 0 is outside the interval. So the answer is 3.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for taking out the factor x</li>
+          <li><b>M1</b> for factorising to {m:x(x-3)^2}</li>
+          <li><b>A1</b> for {m:x=3}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.52" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] The equation {m:3^x=10-x} has a root between 1 and 2. It is written as {m:f(x)=0} with {m:f(x)=3^x+x-10}. To show that the root is 1.9 to 1 decimal place, work out {m:f(1.85)} and {m:f(1.95)}. Give {m:f(1.85)} to 2 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:3^(1.85)} on your calculator. Keep all the digits it shows.</li><li>Add 1.85, then take away 10. The answer is negative.</li></ol>
+      <ul class="wrong"><li data-if="-2.37">You left out the term {m:+x}. The function is {m:3^x+x-10}, so add 1.85 as well.</li></ul>
+      <div class="solution">
+        <p>{m:f(1.85)=3^(1.85)+1.85-10=7.6326+1.85-10=-0.5174}, which is {m:-0.52} to 2 decimal places. {m:f(1.95)=3^(1.95)+1.95-10=0.4690}, which is 0.47 to 2 decimal places. The function is continuous and the signs differ, so the root is between 1.85 and 1.95. So it is 1.9 to 1 decimal place.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for testing 1.85 and 1.95</li>
+          <li><b>A1</b> for {m:f(1.85)=-0.52}</li>
+          <li><b>A1</b> for {m:f(1.95)=0.47}</li>
+          <li><b>B1</b> for the conclusion, with the reason that f is continuous and changes sign</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="3">
+      <p class="qtext">[3 marks] The function f is given by {m:f(x)=frac(x+1, x-3)}. {m:f(2)=-3} and {m:f(4)=5}, so f changes sign between 2 and 4. Find the x-coordinate of the point where the graph of {m:y=f(x)} crosses the x-axis, and so decide whether there is a root between 2 and 4.</p>
+      <ol class="ladder"><li>A fraction is 0 when its numerator is 0 and its denominator is not 0.</li><li>Is f continuous between 2 and 4? Find where its denominator is 0.</li></ol>
+      <ul class="wrong"><li data-if="3">That is where the denominator is 0, where f has an asymptote. A fraction is 0 only when its numerator is 0.</li></ul>
+      <div class="solution">
+        <p>{m:f(x)=0} when {m:x+1=0}, so {m:x=-1}. This is not between 2 and 4, so there is no root between 2 and 4. The sign change is caused by the asymptote at {m:x=3}, where f is not continuous.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for setting the numerator equal to 0</li>
+          <li><b>A1</b> for {m:x=-1}</li>
+          <li><b>B1</b> for saying there is no root between 2 and 4, because the only root is {m:x=-1}. The sign change comes from the asymptote at {m:x=3}, where f is not continuous</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10.4;10.4 days" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A population of insects is modelled by {m:P=50e^(0.2t)}, where t is the time in days. The population reaches 400 when {m:f(t)=0}, with {m:f(t)=50e^(0.2t)-400}. A change of sign shows that this happens between {m:t=10} and {m:t=11}. Solve {m:50e^(0.2t)=400} using logarithms. Give t to 3 significant figures.</p>
+      <ol class="ladder"><li>Divide both sides by 50. Then take natural logarithms of both sides.</li><li>{m:ln(e^(0.2t))=0.2t}. Then divide by 0.2.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.08">You forgot to divide by 0.2. {m:0.2t=ln 8} gives {m:t=frac(ln 8, 0.2)}.</li>
+        <li data-if="40">You set {m:0.2t} equal to 8. You must take the natural logarithm of 8 first: {m:0.2t=ln 8}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:e^(0.2t)=8}, so {m:0.2t=ln 8=2.0794} and {m:t=frac(2.0794, 0.2)=10.397}. To 3 significant figures that is 10.4. This agrees with the change of sign between 10 and 11: {m:f(10)=-30.5} and {m:f(11)=51.3}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for dividing by 50 to get {m:e^(0.2t)=8}</li>
+          <li><b>M1</b> for taking natural logarithms</li>
+          <li><b>M1</b> for dividing by 0.2</li>
+          <li><b>A1</b> for {m:t=10.4}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] The function f is given by {m:f(x)=x^3-3x^2-4x+12}. {m:f(-3)=-30} and {m:f(2.5)=-1.125} are both negative, but the equation {m:f(x)=0} has two roots between {m:-3} and 2.5. Given that {m:(x-3)} is a factor of f, find the larger of the two roots.</p>
+      <ol class="ladder"><li>Divide f by {m:(x-3)}, then factorise the quadratic you get. The topic <a href="polynomials.html">Polynomials and the factor theorem</a> shows how.</li><li>List all three roots. Which two are between {m:-3} and 2.5?</li></ol>
+      <ul class="wrong"><li data-if="3">The factor {m:(x-3)} gives a root at {m:x=3}, but 3 is outside the interval from {m:-3} to 2.5. The two roots in the interval come from the quadratic.</li></ul>
+      <div class="solution">
+        <p>{m:x^3-3x^2-4x+12=(x-3)(x^2-4)=(x-3)(x-2)(x+2)}. The roots are 3, 2 and {m:-2}. The roots 2 and {m:-2} are between {m:-3} and 2.5, and 3 is not. The larger of the two is 2.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for dividing by {m:(x-3)}</li>
+          <li><b>M1</b> for factorising {m:x^2-4}</li>
+          <li><b>B1</b> for the roots 3, 2 and {m:-2}</li>
+          <li><b>A1</b> for 2</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>A continuous graph cannot skip a height.</b> To get from below the x-axis to above it, a graph with no breaks must pass through height 0. That is why a sign change between two points gives a root. The words &ldquo;at least one&rdquo; are there because the graph may cross the axis more than once on the way.</li>
+      <li><b>A break lets the graph skip over the axis.</b> The graph of {m:frac(1, x-1)} is far below the axis close to the left of {m:x=1} and far above it close to the right of {m:x=1}. It never takes a value of 0, because the numerator of the fraction is 1. A jump does the same thing.</li>
+      <li><b>A squared factor never changes sign.</b> {m:(x-2)^2} is 0 at {m:x=2} and positive on both sides. So the root at 2 is a root with no sign change. The same is true of any factor with an even power.</li>
+      <li><b>The test numbers sit half a unit of the last place either side.</b> To 2 decimal places, 1.32 stands for every number from 1.315 up to, but not including, 1.325. A sign change between those two numbers puts the root in that range, so it rounds to 1.32.</li>
+      <li><b>A cubic has at most three roots.</b> Each root gives a linear factor, and a cubic has room for only three. So if a table finds three sign changes in a cubic, every root has been found.</li>
+      <li><b>A table can miss close roots.</b> Two roots between neighbouring values give the same sign at both values. The table only shows the points you chose.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the test without saying that f is continuous. The conclusion needs the signs and the continuity.</li>
+      <li>Using the test across an asymptote, as with {m:frac(1, x-1)} on an interval that contains 1.</li>
+      <li>Writing &ldquo;no change of sign, so no root&rdquo;. The correct statement is that the test shows nothing.</li>
+      <li>Writing &ldquo;exactly one root&rdquo; after a sign change. The test shows at least one.</li>
+      <li>Testing 1.32 and 1.33 to prove 1.32 to 2 decimal places. The test numbers are 1.315 and 1.325.</li>
+      <li>Working out f at the answer instead of at the two test numbers.</li>
+      <li>Rounding a value that is close to 0 so that its sign is lost. Use more decimal places.</li>
+      <li>Forgetting to change the sign of a term when moving it to the other side of an equation.</li>
+      <li>Using {m:ln x} or {m:sqrt(x)} on an interval that includes numbers where they are not defined.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="roots-change-of-sign">
+      <li><label><input type="checkbox"> state the change-of-sign test, with the condition that f is continuous</label></li>
+      <li><label><input type="checkbox"> rearrange an equation to {m:f(x)=0} and show that it has a root between two numbers</label></li>
+      <li><label><input type="checkbox"> write a complete conclusion, with the values, the signs and the continuity</label></li>
+      <li><label><input type="checkbox"> show that a root is correct to a stated number of decimal places</label></li>
+      <li><label><input type="checkbox"> say when the test fails because of an asymptote or a jump</label></li>
+      <li><label><input type="checkbox"> explain why a repeated root, or two roots in an interval, show no change of sign</label></li>
+      <li><label><input type="checkbox"> use a table of values or a sketch of both sides of an equation to choose where to look</label></li>
+      <li><label><input type="checkbox"> use a change of sign to find when a model reaches a given value</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>The change-of-sign test is a simple case of a result called the intermediate value theorem, which says that a continuous function takes every value between its values at the two ends of an interval. At university you prove it, and the proof depends on how the real numbers are defined. The next topic in this book, Iterative methods and Newton&ndash;Raphson, uses a change of sign to choose a starting value and to check an answer. In numerical analysis at university, the halving method from lesson 3 is studied as a method in its own right, together with how fast each method closes in on a root.</p>
+    <p class="practise-it">Practise it with <a href="mixed-numerical-calculus.html">Mixed problems: numerical methods and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

@@ -1,0 +1,1227 @@
+<main class="book strand-al-integration" data-book-page="topic" data-topic="integration-standard" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Integration &middot; Year 2</span>
+      <h1>Integrating standard functions</h1>
+      <p class="lead">You can integrate powers of x. This page adds the functions that appear as derivatives on Differentiating standard functions: {m:e^(kx)}, {m:frac(1, x)}, {m:sin(kx)}, {m:cos(kx)} and {m:sec^2(kx)}. Each rule is an earlier derivative read backwards. You also meet a fraction whose {term:numerator|numerator} is the derivative of its {term:denominator|denominator}, and the squares of sine and cosine. Every rule is checked the same way: differentiate your answer and see whether you get back what you started with.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Integration by substitution, Integration by parts and Integrating with partial fractions, where these results often give the last step. They also give the exact values behind the trapezium rule estimates, and the solutions of differential equations.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Integrating standard functions</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on three earlier pages. <a href="integration-basics.html">Integration as reverse differentiation</a>: integrating powers of x, adding + c, and checking an answer by differentiating it. <a href="differentiation-standard.html">Differentiating standard functions</a>: the derivatives of {m:e^(kx)}, {m:ln x}, {m:sin(kx)}, {m:cos(kx)} and {m:tan(kx)}, which this page reads backwards. <a href="definite-integrals.html">Definite integrals and area</a>: putting in the limits as upper minus lower. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Reminders.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Given]</b> is in the AQA and OCR formula booklets, so you must know how to use it. Check your own board&rsquo;s booklet to see what it gives you. A formula marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A definite integral has no + c. In every rule for sine, cosine and secant squared on this page, x is in radians: on this page&rsquo;s calculator, press RAD in the DEG | RAD switch. To type a modulus, write ln|x|. To type {m:pi} in an answer, write pi. Put brackets round a power that has more than one symbol: type e^(2x), because e^2x would mean e squared times x.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. Each question uses one of the three pages above: <a href="integration-basics.html">Integration as reverse differentiation</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="definite-integrals.html">Definite integrals and area</a>.</p>
+    <p><a href="#s-1-integrating-e-to-the-power-kx">Skip to the lesson</a></p>
+    <div class="q" data-answers="2x^3-2x^2+c;-2x^2+2x^3+c;c+2x^3-2x^2" data-mode="exact">
+      <p class="qtext">Find {m:int() (6x^2-4x) dx}. Include + c. Type it like x^3+5x+c.</p>
+      <ol class="ladder"><li>Integrate each term on its own. Add 1 to the power, then divide by the new power. See <a href="integration-basics.html">Integration as reverse differentiation</a>.</li><li>Every integral without limits ends in + c.</li></ol>
+      <ul class="wrong"><li data-if="2x^3-2x^2;-2x^2+2x^3">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="12x-4;-4+12x">That is the derivative. Integrating goes the other way: add 1 to the power, then divide by the new power.</li><li data-if="2x^3-4x^2+c;-4x^2+2x^3+c">You divided the first term by its new power, but not the second. Divide every term by its own new power.</li></ul>
+      <div class="solution"><p>{m:int() 6x^2 dx=frac(6x^3, 3)=2x^3} and {m:int() (-4x) dx=-frac(4x^2, 2)=-2x^2}. So the integral is {m:2x^3-2x^2+c}.</p></div>
+    </div>
+    <div class="q" data-answers="3e^(3x)+8sin(2x);8sin(2x)+3e^(3x);3e^(3x)+8sin2x;8sin2x+3e^(3x)" data-mode="value">
+      <p class="qtext">Differentiate {m:y=e^(3x)-4 cos(2x)}. Type it like 5e^(2x)-3sin(4x).</p>
+      <ol class="ladder"><li>Differentiate each term. The rules are on <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>The derivative of cosine has a minus sign, and the multiplier k comes down.</li></ol>
+      <ul class="wrong"><li data-if="3e^(3x)-8sin(2x);-8sin(2x)+3e^(3x);3e^(3x)-8sin2x;-8sin2x+3e^(3x)">You lost a minus sign. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, and it is multiplied by {m:-4}, so the two minus signs make a plus.</li><li data-if="e^(3x)+8sin(2x);8sin(2x)+e^(3x);e^(3x)+8sin2x;8sin2x+e^(3x)">You left out the factor k = 3 for the exponential. The derivative of {m:e^(kx)} is {m:k*e^(kx)}.</li><li data-if="3e^(3x)+4sin(2x);4sin(2x)+3e^(3x);3e^(3x)+4sin2x;4sin2x+3e^(3x)">You left out the factor k = 2 for the cosine. The derivative of {m:cos(kx)} is {m:-k sin(kx)}.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)(e^(3x))=3e^(3x)} and {m:frac(d, dx)(-4 cos(2x))=-4*(-2 sin(2x))=8 sin(2x)}. So {m:frac(dy, dx)=3e^(3x)+8 sin(2x)}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 3) (2x+1) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate first. Then put in the upper limit, put in the lower limit, and subtract. See <a href="definite-integrals.html">Definite integrals and area</a>.</li><li>No + c is needed when there are limits.</li></ol>
+      <ul class="wrong"><li data-if="14">You added the two values. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="-10">You subtracted the wrong way round. The integral is the value at the upper limit minus the value at the lower limit.</li></ul>
+      <div class="solution"><p>{m:F(x)=x^2+x}. {m:F(3)=12} and {m:F(1)=2}. So the integral is {m:12-2=10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the derivative of {m:tan x}, for x in radians, where {m:cos x != 0}?</p>
+      <ul class="options">
+        <li data-correct>sec^2 x, which is 1/cos^2 x</li>
+        <li data-why="This is the derivative of sec x, not of tan x. The derivative of tan x has the secant squared.">sec x tan x</li>
+        <li data-why="The derivative of tan x is positive wherever it exists, but this is negative. It is the derivative of cot x.">&minus;1/sin^2 x</li>
+      </ul>
+      <ol class="ladder"><li>The rule is on <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>The gradient of tangent is never negative.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(tan x)=sec^2 x=frac(1, cos^2 x)}. You use this backwards in lesson 4.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="ln7;ln(7)" data-mode="value">
+      <p class="qtext">Write {m:ln 14-ln 2} as a single logarithm. Type it like ln 5.</p>
+      <ol class="ladder"><li>Subtracting logarithms means dividing the numbers inside.</li><li>Use the quotient law. See <a href="exponentials-logs.html">Exponentials and logarithms</a>.</li></ol>
+      <ul class="wrong"><li data-if="ln12;ln(12)">That subtracts the numbers inside the logarithm. The quotient law says {m:ln a-ln b=ln(frac(a, b))}: divide, do not subtract.</li></ul>
+      <div class="solution"><p>{m:ln 14-ln 2=ln(frac(14, 2))=ln 7}.</p></div>
+    </div>
+    <div class="q" data-answers="(1-cos(2x))/2;(1-cos2x)/2;1/2-cos(2x)/2;1/2-cos2x/2;(1/2)(1-cos(2x));(1/2)(1-cos2x);1/2(1-cos(2x));1/2(1-cos2x);1/2-(1/2)cos(2x);1/2-(1/2)cos2x;0.5-0.5cos(2x);0.5-0.5cos2x;1/2-1/2cos2x;1/2-1/2cos(2x)" data-mode="value">
+      <p class="qtext">Use {m:cos(2x)=1-2 sin^2 x} to write {m:sin^2 x} in terms of {m:cos(2x)}. Type it like (1+cos(2x))/3.</p>
+      <ol class="ladder"><li>Rearrange the formula to make {m:sin^2 x} the subject. See <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</li><li>Move {m:2 sin^2 x} to one side and the rest to the other.</li></ol>
+      <ul class="wrong"><li data-if="(1+cos(2x))/2;(1+cos2x)/2;1/2+cos(2x)/2;1/2+cos2x/2">That is {m:cos^2 x}. For {m:sin^2 x} the sign in front of {m:cos(2x)} is minus.</li><li data-if="1-cos(2x);1-cos2x">You left out the division by 2. From {m:2 sin^2 x=1-cos(2x)}, divide both sides by 2.</li></ul>
+      <div class="solution"><p>{m:2 sin^2 x=1-cos(2x)}, so {m:sin^2 x=frac(1-cos(2x), 2)}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Integrating e to the power kx</h2>
+    <p>You know that {m:frac(d, dx)(e^(kx))=k*e^(kx)}. The multiplier k comes down in front. To go backwards, divide by k. The power {m:kx} stays as it is. The picture shows an area that the next rule will give exactly.</p>
+    <figure class="figure-lg">{fig:integration-standard-exp-area}<figcaption>The curve y = e^x passes through (0, 1) and (1, e). The shaded area is under the curve from x = 0 to x = 1. A later worked example finds its exact value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integrating {m:e^(kx)}. <b>[Learn]</b></p>
+      <ul class="tick">
+        <li>{m:int() e^x dx=e^x+c}.</li>
+        <li>For any constant {m:k != 0}: {m:int() e^(kx) dx=frac(1, k) e^(kx)+c}. Divide by k, and keep the power.</li>
+        <li>A constant multiplier stays: {m:int() A e^(kx) dx=frac(A, k) e^(kx)+c}.</li>
+        <li>Check by differentiating: the derivative of {m:frac(1, k) e^(kx)} is {m:frac(1, k)*k*e^(kx)=e^(kx)}. The case {m:k=0} is left out, because dividing by 0 is not possible. (When {m:k=0}, {m:e^(kx)} is the number 1.)</li>
+        <li>Do not use the power rule. {m:int() e^x dx} is not {m:frac(e^(x+1), x+1)}: the variable is in the power, not in the base.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple of {m:e^(kx)}</h3>
+      <p>Find {m:int() 6e^(2x) dx}.</p>
+      <ol class="steps">
+        <li>Here {m:A=6} and {m:k=2}.</li>
+        <li>Divide A by k: {m:frac(6, 2)=3}. The power {m:2x} stays.</li>
+        <li>So {m:int() 6e^(2x) dx=3e^(2x)+c}. Check: the derivative of {m:3e^(2x)} is {m:6e^(2x)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. Figure 1 above shows the idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative k</h3>
+      <p>Find {m:int() 4e^(-3x) dx}.</p>
+      <ol class="steps">
+        <li>Here {m:A=4} and {m:k=-3}.</li>
+        <li>Divide A by k: {m:frac(4, -3)=-frac(4, 3)}.</li>
+        <li>So {m:int() 4e^(-3x) dx=-frac(4, 3) e^(-3x)+c}. The minus sign comes from dividing by a negative k.</li>
+      </ol>
+      <!-- No figure: this is a short integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: rewrite first</h3>
+      <p>Find {m:int() frac(e^(3x), e^x) dx}.</p>
+      <ol class="steps">
+        <li>Dividing powers of the same base subtracts the indices: {m:frac(e^(3x), e^x)=e^(3x-x)=e^(2x)}.</li>
+        <li>Now {m:k=2}, so {m:int() e^(2x) dx=frac(1, 2) e^(2x)+c}.</li>
+        <li>Check at {m:x=1}: {m:frac(e^3, e)=e^2}, which is {m:e^(2*1)}.</li>
+      </ol>
+      <!-- No figure: the working is a change of form, then one integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a definite integral</h3>
+      <p>Find the exact value of {m:int(0, 1) e^x dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>An integral of {m:e^x} is {m:F(x)=e^x}.</li>
+        <li>Put in the limits: {m:F(1)-F(0)=e^1-e^0=e-1}, because {m:e^0=1}.</li>
+        <li>So the area is {m:e-1}, which is 1.718 to 3 decimal places. If you have done <a href="trapezium-rule.html">The trapezium rule</a>: it estimated this area as 1.754 with 2 strips, and said the exact value is {m:e-1}. This is where that value comes from. The estimate is a little too big, as that page predicted.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the constant</h3>
+      <p>A curve has gradient {m:frac(dy, dx)=12e^(3x)} and passes through {m:(0, 7)}. Find its equation.</p>
+      <ol class="steps">
+        <li>Integrate: {m:y=frac(12, 3) e^(3x)+c=4e^(3x)+c}.</li>
+        <li>Put in the point: when {m:x=0}, {m:y=7}. So {m:7=4e^0+c=4+c}, which gives {m:c=3}.</li>
+        <li>The curve is {m:y=4e^(3x)+3}.</li>
+      </ol>
+      <!-- No figure: this is a substitution of a point. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() 10e^(-5x) dx}.</p>
+      <ol class="steps">
+        <li>Compare the power with {m:kx}. Then {m:k=}<span class="blank" data-answers="-5">___</span>.</li>
+        <li>Divide the multiplier 10 by k: {m:frac(10, k)=}<span class="blank" data-answers="-2">___</span>.</li>
+        <li>Keep the power as it is. The integral is <span class="blank" data-answers="-2e^(-5x);-2e^(-5x)+c" data-mode="value">___</span> + c.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 10e^(-5x) dx=-2e^(-5x)+c}. Differentiate it: {m:-2*(-5)*e^(-5x)=10e^(-5x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: integrating e to the power kx</h2>
+    <div class="q" data-answers="3e^(4x)+c;c+3e^(4x)" data-mode="value">
+      <p class="qtext">Find {m:int() 12e^(4x) dx}. Include + c. Type it like 5e^(2x)+c.</p>
+      <ol class="ladder"><li>Here k is the number multiplying x in the power.</li><li>Divide the multiplier by k.</li></ol>
+      <ul class="wrong"><li data-if="48e^(4x)+c">You multiplied by k. Differentiating multiplies by k, so integrating divides by k.</li><li data-if="12e^(4x)+c">You did not divide the multiplier 12 by k. Check by differentiating: {m:12e^(4x)} gives {m:48e^(4x)}.</li><li data-if="3e^(4x)">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>{m:A=12} and {m:k=4}, so {m:int() 12e^(4x) dx=frac(12, 4) e^(4x)+c=3e^(4x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="2e^(x/2)+c;2e^((1/2)x)+c;2e^(0.5x)+c;c+2e^(x/2);c+2e^((1/2)x);c+2e^(0.5x)" data-mode="value">
+      <p class="qtext">Find {m:int() e^(x/2) dx}. Include + c. Type it like 4e^(3x)+c.</p>
+      <ol class="ladder"><li>The power {m:frac(x, 2)} is {m:frac(1, 2) x}, so k is a fraction.</li><li>Dividing by a fraction means multiplying by its reciprocal.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)e^(x/2)+c;e^(x/2)/2+c;1/2e^(x/2)+c;0.5e^(x/2)+c">You divided by 2, the number in the denominator of the fraction. Here {m:k=frac(1, 2)}, and dividing by {m:frac(1, 2)} is the same as multiplying by 2.</li><li data-if="e^(x/2)+c">You did not divide by k. Check by differentiating: {m:e^(x/2)} gives {m:frac(1, 2) e^(x/2)}.</li></ul>
+      <div class="solution"><p>{m:k=frac(1, 2)}, so {m:int() e^(x/2) dx=frac(1, frac(1, 2)) e^(x/2)+c=2e^(x/2)+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is {m:int() e^(-2x) dx}?</p>
+      <ul class="options">
+        <li data-correct>&minus;(1/2) e^(&minus;2x) + c</li>
+        <li data-why="The sign is wrong. Differentiate: you get &minus;e^(&minus;2x), not e^(&minus;2x). Dividing by k = &minus;2 gives &minus;1/2.">(1/2) e^(&minus;2x) + c</li>
+        <li data-why="This multiplies by k instead of dividing. Differentiate it: you get 4e^(&minus;2x), not e^(&minus;2x).">&minus;2 e^(&minus;2x) + c</li>
+      </ul>
+      <ol class="ladder"><li>Say what k is, including its sign.</li><li>Check an option by differentiating it.</li></ol>
+      <div class="solution"><p>{m:k=-2}, so the integral is {m:frac(1, -2) e^(-2x)+c=-frac(1, 2) e^(-2x)+c}. Its derivative is {m:-frac(1, 2)*(-2)*e^(-2x)=e^(-2x)}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, ln 3) 4e^(2x) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate first, then put in each limit and subtract.</li><li>Use {m:e^(ln a)=a}. The power {m:2 ln 3} is {m:ln 9}.</li></ol>
+      <ul class="wrong"><li data-if="18">You left out the value at the lower limit. The integral is the value at {m:x=ln 3} minus the value at {m:x=0}.</li><li data-if="32">You did not divide the multiplier 4 by k = 2. The integral of {m:4e^(2x)} is {m:2e^(2x)}.</li></ul>
+      <div class="solution"><p>{m:F(x)=2e^(2x)}. {m:F(ln 3)=2e^(2 ln 3)=2e^(ln 9)=18} and {m:F(0)=2}. So the integral is {m:18-2=16}.</p></div>
+    </div>
+    <div class="q" data-answers="2e^(2x)+1;1+2e^(2x)" data-mode="value">
+      <p class="qtext">A curve has gradient {m:frac(dy, dx)=4e^(2x)} and passes through the point {m:(0, 3)}. Find the equation of the curve. Type only the right-hand side, like 5e^(3x)+4.</p>
+      <ol class="ladder"><li>Integrate to get a general equation with + c.</li><li>Put {m:x=0} and {m:y=3} into it. Remember what {m:e^0} is.</li></ol>
+      <ul class="wrong"><li data-if="2e^(2x)+3;3+2e^(2x)">You used c = 3, the y-value of the point. At {m:x=0} the term {m:2e^(2x)} is {m:2e^0=2}, so {m:3=2+c}.</li><li data-if="2e^(2x)">You left out the constant. Put the point into {m:y=2e^(2x)+c} to find c.</li></ul>
+      <div class="solution"><p>{m:y=frac(4, 2) e^(2x)+c=2e^(2x)+c}. At {m:(0, 3)}: {m:3=2e^0+c=2+c}, so {m:c=1}. The curve is {m:y=2e^(2x)+1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Integrating 1/x</h2>
+    <p>The power rule for integration says add 1 to the power and divide by the new power. For {m:x^(-1)=frac(1, x)} the new power is 0, and you cannot divide by 0. So {m:frac(1, x)} needs its own rule. You already have it: the derivative of {m:ln x} is {m:frac(1, x)}.</p>
+    <p>The function {m:ln x} exists only for {m:x>0}, but {m:frac(1, x)} also exists for {m:x<0}. The fix is the {term:modulus|modulus}, written {m:abs(x)}. It is the size of x with its sign removed, so {m:abs(-3)=3} and {m:abs(3)=3}.</p>
+    <figure class="figure-lg">{fig:integration-standard-recip-area}<figcaption>The curve y = 1/x passes through (1, 1) and (3, 1/3). The shaded area is under the curve from x = 1 to x = 3. A worked example below finds its exact value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integrating {m:frac(1, x)}. <b>[Learn]</b></p>
+      <ul class="tick">
+        <li>{m:int() frac(1, x) dx=ln(abs(x))+c}, on any interval where {m:x != 0}. For {m:x>0} this is {m:ln x+c}.</li>
+        <li>A multiple stays: {m:int() frac(A, x) dx=A ln(abs(x))+c}.</li>
+        <li>Why the modulus: for {m:x<0}, the graph of {m:y=ln(abs(x))} is the graph of {m:y=ln x} reflected in the y-axis. A reflection in the y-axis changes the sign of a gradient. At a point x, the gradient is {m:-frac(1, -x)=frac(1, x)}, which is what we need.</li>
+        <li><b>[Rebuild]</b> For {m:a != 0}: {m:int() frac(1, a x+b) dx=frac(1, a) ln(abs(a x+b))+c}, on an interval where {m:a x+b != 0}. For {m:a>0}, {m:ln(a x+b)=ln a+ln(x+frac(b, a))}. The constant {m:ln a} does not change a gradient. Moving the graph of {m:ln x} sideways by {m:frac(b, a)} moves its gradients with it, so the gradient at x is {m:frac(1, x+b/a)=frac(a, a x+b)}. That is a times too big, so divide by a. For a negative a the same rule holds, with the modulus: check it by differentiating.</li>
+        <li>A definite integral of {m:frac(1, x)} must not run across {m:x=0}. The curve has an asymptote there, and no area can be found.</li>
+        <li>You will use the log laws: {m:ln a-ln b=ln(frac(a, b))}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple of 1/x</h3>
+      <p>Find {m:int() frac(4, x) dx}, for {m:x != 0}.</p>
+      <ol class="steps">
+        <li>The multiplier 4 stays: {m:int() frac(4, x) dx=4 ln(abs(x))+c}.</li>
+        <li>Check: for {m:x>0}, the derivative of {m:4 ln x} is {m:frac(4, x)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. The figure above shows the idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a linear denominator</h3>
+      <p>Find {m:int() frac(1, 3x+2) dx}, on an interval where {m:3x+2 != 0}.</p>
+      <ol class="steps">
+        <li>Compare the denominator with {m:a x+b}: here {m:a=3}.</li>
+        <li>Divide by a: {m:int() frac(1, 3x+2) dx=frac(1, 3) ln(abs(3x+2))+c}.</li>
+        <li>Check: for {m:3x+2>0}, the derivative of {m:frac(1, 3) ln(3x+2)} is {m:frac(1, 3)*frac(3, 3x+2)=frac(1, 3x+2)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a definite integral</h3>
+      <p>Find the exact value of {m:int(1, 3) frac(1, x) dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>An integral of {m:frac(1, x)} is {m:F(x)=ln x}, because both limits are positive.</li>
+        <li>{m:F(3)-F(1)=ln 3-ln 1=ln 3}, because {m:ln 1=0}.</li>
+        <li>So the area is {m:ln 3}, which is 1.099 to 3 decimal places.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: combining logarithms</h3>
+      <p>Find the exact value of {m:int(2, 6) frac(5, x) dx}.</p>
+      <ol class="steps">
+        <li>{m:int(2, 6) frac(5, x) dx=5 ln 6-5 ln 2=5(ln 6-ln 2)}.</li>
+        <li>By the quotient law, {m:ln 6-ln 2=ln(frac(6, 2))=ln 3}.</li>
+        <li>So the value is {m:5 ln 3}, about 5.49.</li>
+      </ol>
+      <!-- No figure: this is a substitution of limits followed by a log law. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: negative limits</h3>
+      <p>Find the exact value of {m:int(-3, -1) frac(1, x) dx}.</p>
+      <ol class="steps">
+        <li>Both limits are negative, so use the modulus. {m:F(x)=ln(abs(x))}.</li>
+        <li>{m:F(-1)-F(-3)=ln 1-ln 3=-ln 3}.</li>
+        <li>The answer is negative, because the curve {m:y=frac(1, x)} is below the x-axis for {m:x<0}. Do not write {m:ln(-1)}: a logarithm of a negative number does not exist.</li>
+      </ol>
+      <!-- No figure: the curve y = 1/x for x < 0 is the mirror image, through the origin, of the picture above. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() frac(6, 2x+1) dx}, on an interval where {m:2x+1>0}.</p>
+      <ol class="steps">
+        <li>Compare the denominator with {m:a x+b}. The number a is <span class="blank" data-answers="2">___</span>.</li>
+        <li>Divide the multiplier 6 by a: {m:frac(6, a)=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The denominator is always positive on this interval, so no modulus is needed. The integral is <span class="blank" data-answers="3">___</span> times {m:ln(2x+1)}, plus c.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() frac(6, 2x+1) dx=3 ln(2x+1)+c}. Differentiate it: {m:3*frac(2, 2x+1)=frac(6, 2x+1)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: integrating 1/x</h2>
+    <div class="q" data-answers="7ln|x|+c;ln|x^7|+c;c+7ln|x|;c+ln|x^7|" data-mode="value">
+      <p class="qtext">Find {m:int() frac(7, x) dx}, for {m:x != 0}. Include + c. Type it like 3ln|x|+c.</p>
+      <ol class="ladder"><li>The multiplier stays in front of the logarithm.</li><li>Use a modulus, because x may be negative.</li></ol>
+      <ul class="wrong"><li data-if="7ln|x|">You left out + c. An integral without limits always ends in + c.</li><li data-if="ln|7x|+c">The derivative of {m:ln(abs(7x))} is {m:frac(1, x)}, because {m:ln(abs(7x))=ln 7+ln(abs(x))}. The 7 must multiply the logarithm.</li><li data-if="7lnx+c;7ln(x)+c;7ln x+c">You left out the modulus. The question allows negative x, and {m:ln x} does not exist there.</li></ul>
+      <div class="solution"><p>{m:int() frac(7, x) dx=7 ln(abs(x))+c}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/5)ln(5x-1)+c;ln(5x-1)/5+c;1/5ln(5x-1)+c;0.2ln(5x-1)+c;(1/5)ln|5x-1|+c;ln|5x-1|/5+c;1/5ln|5x-1|+c;0.2ln|5x-1|+c;c+(1/5)ln(5x-1);c+ln(5x-1)/5;c+1/5ln(5x-1);c+0.2ln(5x-1);c+(1/5)ln|5x-1|;c+ln|5x-1|/5;c+1/5ln|5x-1|;c+0.2ln|5x-1|" data-mode="value">
+      <p class="qtext">Find {m:int() frac(1, 5x-1) dx}, for {m:x>1}. Include + c. Type it like (1/2)ln(2x+3)+c.</p>
+      <ol class="ladder"><li>Compare the denominator with {m:a x+b} and say what a is.</li><li>Divide by a. The denominator is positive for the values of x asked for.</li></ol>
+      <ul class="wrong"><li data-if="ln(5x-1)+c;ln|5x-1|+c">You did not divide by a. Differentiate your answer: you get {m:frac(5, 5x-1)}, which is 5 times too big.</li><li data-if="5ln(5x-1)+c;5ln|5x-1|+c">You multiplied by a. The derivative of a logarithm of {m:5x-1} brings a factor 5 in, so divide by 5.</li><li data-if="(1/5)ln(5x-1);ln(5x-1)/5;1/5ln(5x-1)">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>{m:a=5}, so {m:int() frac(1, 5x-1) dx=frac(1, 5) ln(5x-1)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(1, e) frac(3, x) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate, then put in the limits.</li><li>Use {m:ln e=1} and {m:ln 1=0}.</li></ol>
+      <ul class="wrong"><li data-if="1">You left out the multiplier 3. The integral is {m:3 ln x}, not {m:ln x}.</li></ul>
+      <div class="solution"><p>{m:F(x)=3 ln x}. {m:F(e)-F(1)=3 ln e-3 ln 1=3-0=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can the power rule for integration, {m:int() x^n dx=frac(x^(n+1), n+1)}, not be used on {m:frac(1, x)}?</p>
+      <ul class="options">
+        <li data-correct>Here n = &minus;1, so n + 1 = 0, and you cannot divide by 0</li>
+        <li data-why="Negative powers can be integrated. For example the integral of x^(&minus;2) is &minus;x^(&minus;1) + c. Only n = &minus;1 fails.">Negative powers cannot be integrated</li>
+        <li data-why="The function 1/x can be integrated. Its integral is ln|x| + c. It only needs a different rule from the power rule.">1/x has no integral at all</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:frac(1, x)} as a power of x.</li><li>Look at the new power in the rule.</li></ol>
+      <div class="solution"><p>{m:frac(1, x)=x^(-1)}, so {m:n=-1} and {m:n+1=0}. The rule would need {m:frac(x^0, 0)}, which cannot be worked out. The answer comes from the derivative of {m:ln x}.</p></div>
+    </div>
+    <div class="q" data-answers="ln4;ln(4)" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(2, 8) frac(1, x) dx} as a single logarithm. Type it like ln 7.</p>
+      <ol class="ladder"><li>Integrate, then put in the limits.</li><li>Combine the two logarithms with a log law.</li></ol>
+      <ul class="wrong"><li data-if="ln6;ln(6)">You subtracted the numbers inside the logarithms. The quotient law says {m:ln a-ln b=ln(frac(a, b))}: divide, do not subtract.</li><li data-if="2ln2;2ln(2)">That is the right value, but the question asks for a single logarithm: {m:2 ln 2=ln 4}.</li><li data-if="1.39;1.386;1.3863">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
+      <div class="solution"><p>{m:ln 8-ln 2=ln(frac(8, 2))=ln 4}. This is about 1.386.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Integrating sine and cosine</h2>
+    <p>In radians, {m:frac(d, dx)(sin(kx))=k cos(kx)} and {m:frac(d, dx)(cos(kx))=-k sin(kx)}. Read these backwards, and divide by k. Cosine integrates to sine. Sine integrates to minus cosine. The minus sign has moved to the integral of sine.</p>
+    <figure class="figure-lg">{fig:integration-standard-sin-area}<figcaption>One arch of y = sin x, from (0, 0) to (&pi;, 0). The shaded area is under the arch. A worked example below finds its exact value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integrating sine and cosine. <b>[Learn]</b> In radians only.</p>
+      <ul class="tick">
+        <li>{m:int() cos(kx) dx=frac(1, k) sin(kx)+c} and {m:int() sin(kx) dx=-frac(1, k) cos(kx)+c}, for any constant {m:k != 0} and x in radians.</li>
+        <li>A multiple stays: {m:int() A cos(kx) dx=frac(A, k) sin(kx)+c}.</li>
+        <li>Check by differentiating. The derivative of {m:-frac(1, k) cos(kx)} is {m:-frac(1, k)*(-k sin(kx))=sin(kx)}.</li>
+        <li>The minus sign belongs to the integral of sine. The integral of cosine has no minus sign.</li>
+        <li>These rules need radians. If x were in degrees, the integral of {m:cos x} would be {m:frac(180, pi) sin x}, about {m:57.3 sin x}. Set the calculator to RAD before you work out a value.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple of cosine</h3>
+      <p>Find {m:int() 6 cos(3x) dx}.</p>
+      <ol class="steps">
+        <li>Here {m:A=6} and {m:k=3}.</li>
+        <li>Divide by k: {m:int() 6 cos(3x) dx=frac(6, 3) sin(3x)+c=2 sin(3x)+c}.</li>
+        <li>Check: the derivative of {m:2 sin(3x)} is {m:6 cos(3x)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple of sine</h3>
+      <p>Find {m:int() 8 sin(2x) dx}.</p>
+      <ol class="steps">
+        <li>Here {m:A=8} and {m:k=2}.</li>
+        <li>The integral of sine has a minus sign: {m:int() 8 sin(2x) dx=-frac(8, 2) cos(2x)+c=-4 cos(2x)+c}.</li>
+        <li>Check: the derivative of {m:-4 cos(2x)} is {m:-4*(-2 sin(2x))=8 sin(2x)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the area under one arch</h3>
+      <p>Find the exact value of {m:int(0, pi) sin x dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>An integral of {m:sin x} is {m:F(x)=-cos x}.</li>
+        <li>{m:F(pi)-F(0)=-cos pi-(-cos 0)=-(-1)+1=2}.</li>
+        <li>The area is 2. The calculator must be in RAD for a decimal check.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <figure class="figure-lg">{fig:integration-standard-cos-cancel}<figcaption>The curve y = cos x from x = 0 to x = &pi;. Region A is above the x-axis, from x = 0 to (&pi;/2, 0). Region B is below the x-axis, from x = &pi;/2 to x = &pi;. A and B have the same size.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a region below the axis</h3>
+      <p>Find {m:int(0, pi) cos x dx}. Then find the total area of A and B in the picture.</p>
+      <ol class="steps">
+        <li>{m:F(x)=sin x}, so {m:F(pi)-F(0)=0-0=0}.</li>
+        <li>The integral is 0 because region A counts as positive and region B counts as negative, and they are equal. The integral is a signed area.</li>
+        <li>The area of A is {m:int(0, frac(pi, 2)) cos x dx=sin(frac(pi, 2))-sin 0=1}. The area of B is also 1. The total area is {m:1+1=2}.</li>
+      </ol>
+      <!-- The figure above shows both regions. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction in the angle</h3>
+      <p>Find {m:int() cos(frac(x, 2)) dx}.</p>
+      <ol class="steps">
+        <li>The angle {m:frac(x, 2)} is {m:frac(1, 2) x}, so {m:k=frac(1, 2)}.</li>
+        <li>Divide by k: {m:frac(1, frac(1, 2))=2}.</li>
+        <li>So {m:int() cos(frac(x, 2)) dx=2 sin(frac(x, 2))+c}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() 15 sin(3x) dx}.</p>
+      <ol class="steps">
+        <li>The integral of {m:sin(3x)} is a number times {m:cos(3x)}. Divide by k and put in the minus sign. The number is <span class="blank" data-answers="-1/3;-(1/3)">___</span>.</li>
+        <li>Multiply that number by the 15 in front: <span class="blank" data-answers="-5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 15 sin(3x) dx=-5 cos(3x)+c}. Differentiate it: {m:-5*(-3 sin(3x))=15 sin(3x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sine and cosine</h2>
+    <div class="q" data-answers="5sin(4x)+c;5sin4x+c;c+5sin(4x);c+5sin4x" data-mode="value">
+      <p class="qtext">Find {m:int() 20 cos(4x) dx}. Include + c. Type it like 3sin(2x)+c.</p>
+      <ol class="ladder"><li>Divide the multiplier by k.</li><li>The integral of cosine has no minus sign.</li></ol>
+      <ul class="wrong"><li data-if="-5sin(4x)+c;-5sin4x+c">You put in a minus sign. The integral of cosine is plus sine. The minus sign belongs to the integral of sine.</li><li data-if="80sin(4x)+c;80sin4x+c">You multiplied by k. Integrating divides by k.</li><li data-if="5sin(4x);5sin4x">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>{m:int() 20 cos(4x) dx=frac(20, 4) sin(4x)+c=5 sin(4x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="-3cos(x/3)+c;-3cos((1/3)x)+c;c-3cos(x/3);c-3cos((1/3)x)" data-mode="value">
+      <p class="qtext">Find {m:int() sin(frac(x, 3)) dx}. Include + c. Type it like 4cos(x/2)+c.</p>
+      <ol class="ladder"><li>The angle {m:frac(x, 3)} is {m:frac(1, 3) x}, so k is a fraction.</li><li>The integral of sine starts with a minus sign.</li></ol>
+      <ul class="wrong"><li data-if="3cos(x/3)+c">You left out the minus sign. The integral of sine is minus cosine.</li><li data-if="-(1/3)cos(x/3)+c;-cos(x/3)/3+c;-1/3cos(x/3)+c">You multiplied by {m:frac(1, 3)}. Here {m:k=frac(1, 3)}, and dividing by {m:frac(1, 3)} is the same as multiplying by 3.</li></ul>
+      <div class="solution"><p>{m:k=frac(1, 3)}, so {m:int() sin(frac(x, 3)) dx=-frac(1, 1/3) cos(frac(x, 3))+c=-3 cos(frac(x, 3))+c}.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 6)) cos(3x) dx}. Type it like 1/5.</p>
+      <ol class="ladder"><li>Integrate first. Then work out the angle {m:3x} at each limit.</li><li>Use radians. The angle at the upper limit is a standard angle.</li></ol>
+      <ul class="wrong"><li data-if="3">You multiplied by k = 3. Integrating divides by k.</li><li data-if="1/6">You put {m:x=frac(pi, 6)} into {m:sin x}. The integral is {m:frac(1, 3) sin(3x)}, so the angle is {m:3x}.</li><li class="rounded" data-if="0.33;0.333;0.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:F(x)=frac(1, 3) sin(3x)}. {m:F(frac(pi, 6))=frac(1, 3) sin(frac(pi, 2))=frac(1, 3)} and {m:F(0)=0}. So the integral is {m:frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does {m:int(0, 2*pi) sin x dx} equal 0?</p>
+      <ul class="options">
+        <li data-correct>The part above the x-axis and the part below it are equal, so they cancel</li>
+        <li data-why="The integral of sin x from 0 to pi is 2, although sin 0 and sin pi are both 0. The values of the function at the limits do not decide it.">Because sin 0 and sin 2&pi; are both 0</li>
+        <li data-why="The integral of sin x is &minus;cos x, not cos x. Differentiate cos x to check: you get &minus;sin x.">Because the integral of sin x is cos x, and cos 0 = cos 2&pi;</li>
+      </ul>
+      <ol class="ladder"><li>Sketch one wave of sine from 0 to {m:2*pi}.</li><li>An integral counts area below the axis as negative.</li></ol>
+      <div class="solution"><p>The arch from 0 to {m:pi} has signed area 2 and the arch from {m:pi} to {m:2*pi} has signed area {m:-2}. They add to 0. The working agrees: {m:-cos(2*pi)+cos 0=-1+1=0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Integrating secant squared</h2>
+    <p>In radians, {m:frac(d, dx)(tan(kx))=k sec^2(kx)}, wherever {m:cos(kx) != 0}. Read this backwards. The integral of {m:sec^2(kx)} is {m:tan(kx)}, divided by k.</p>
+    <figure class="figure-lg">{fig:integration-standard-sec-area}<figcaption>The curve y = sec^2 x passes through (0, 1) and (&pi;/4, 2). The shaded area is under the curve from x = 0 to x = &pi;/4. A worked example below finds its exact value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integrating {m:sec^2(kx)}. <b>[Rebuild]</b> In radians only.</p>
+      <ul class="tick">
+        <li>{m:int() sec^2(kx) dx=frac(1, k) tan(kx)+c}, for any constant {m:k != 0}, on an interval where {m:cos(kx) != 0}.</li>
+        <li>{m:sec^2(kx)} is the same as {m:frac(1, cos^2(kx))}. Both forms have the same integral.</li>
+        <li>Also {m:1+tan^2(kx)=sec^2(kx)}, so {m:int() (1+tan^2(kx)) dx=frac(1, k) tan(kx)+c}.</li>
+        <li>Check by differentiating: the derivative of {m:frac(1, k) tan(kx)} is {m:frac(1, k)*k sec^2(kx)=sec^2(kx)}.</li>
+        <li>The curve {m:y=tan(kx)} has vertical asymptotes where {m:cos(kx)=0}. A definite integral must not run across one, because {m:sec^2(kx)} grows without limit there, and the area is not finite.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple of sec squared</h3>
+      <p>Find {m:int() 3 sec^2(2x) dx}.</p>
+      <ol class="steps">
+        <li>Here {m:A=3} and {m:k=2}.</li>
+        <li>Divide by k: {m:int() 3 sec^2(2x) dx=frac(3, 2) tan(2x)+c}.</li>
+        <li>Check: the derivative of {m:frac(3, 2) tan(2x)} is {m:frac(3, 2)*2 sec^2(2x)=3 sec^2(2x)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the area under the curve</h3>
+      <p>Find the exact value of {m:int(0, frac(pi, 4)) sec^2 x dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>An integral of {m:sec^2 x} is {m:F(x)=tan x}.</li>
+        <li>{m:F(frac(pi, 4))-F(0)=tan(frac(pi, 4))-tan 0=1-0=1}.</li>
+        <li>So the area is 1. The curve has no asymptote between 0 and {m:frac(pi, 4)}, because {m:cos x} is not 0 there.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: written as 1 over cos squared</h3>
+      <p>Find {m:int() frac(1, cos^2(5x)) dx}.</p>
+      <ol class="steps">
+        <li>{m:frac(1, cos^2(5x))=sec^2(5x)}, and {m:k=5}.</li>
+        <li>So the integral is {m:frac(1, 5) tan(5x)+c}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: using an identity first</h3>
+      <p>Find {m:int() (1+tan^2(3x)) dx}.</p>
+      <ol class="steps">
+        <li>{m:1+tan^2(3x)=sec^2(3x)}, by the identity {m:1+tan^2 theta=sec^2 theta}.</li>
+        <li>With {m:k=3}: {m:int() (1+tan^2(3x)) dx=frac(1, 3) tan(3x)+c}.</li>
+      </ol>
+      <!-- No figure: the working is a change of form, then one integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: tan squared</h3>
+      <p>Find {m:int() tan^2 x dx}, on an interval where {m:cos x != 0}.</p>
+      <ol class="steps">
+        <li>Use {m:1+tan^2 x=sec^2 x} to write {m:tan^2 x=sec^2 x-1}.</li>
+        <li>Integrate each term: {m:int() sec^2 x dx=tan x} and {m:int() 1 dx=x}.</li>
+        <li>So {m:int() tan^2 x dx=tan x-x+c}. Check: the derivative of {m:tan x-x} is {m:sec^2 x-1=tan^2 x}.</li>
+      </ol>
+      <!-- No figure: this is an identity followed by an integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: limits that cannot be used</h3>
+      <p>A student works out {m:int(0, pi) sec^2 x dx} as {m:tan pi-tan 0=0}. Is that right?</p>
+      <ol class="steps">
+        <li>No. The curve {m:y=sec^2 x} has a vertical asymptote at {m:x=frac(pi, 2)}, because {m:cos(frac(pi, 2))=0}. That is between 0 and {m:pi}.</li>
+        <li>The function {m:tan x} also jumps at {m:x=frac(pi, 2)}, so {m:F(pi)-F(0)} does not measure the area. The integral cannot be found as it stands.</li>
+        <li>Also, {m:sec^2 x} is never negative, so a correct area could not be 0.</li>
+      </ol>
+      <!-- No figure: the asymptote is at x = pi/2, which the tangent graph on the page Differentiating standard functions shows. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() 12 sec^2(4x) dx}.</p>
+      <ol class="steps">
+        <li>Compare the angle with {m:kx}. Then {m:k=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>Divide the multiplier 12 by k: {m:frac(12, k)=}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 12 sec^2(4x) dx=3 tan(4x)+c}. Differentiate it: {m:3*4 sec^2(4x)=12 sec^2(4x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: secant squared</h2>
+    <div class="q" data-answers="2tan(5x)+c;2tan5x+c;c+2tan(5x);c+2tan5x" data-mode="value">
+      <p class="qtext">Find {m:int() 10 sec^2(5x) dx}. Include + c. Type it like 3tan(2x)+c.</p>
+      <ol class="ladder"><li>Divide the multiplier by k.</li><li>The angle inside tangent is the same as in the question.</li></ol>
+      <ul class="wrong"><li data-if="50tan(5x)+c;50tan5x+c">You multiplied by k. Integrating divides by k.</li><li data-if="10tan(5x)+c;10tan5x+c">You did not divide by k. Differentiate your answer: you get {m:50 sec^2(5x)}.</li><li data-if="2tan(5x);2tan5x">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>{m:int() 10 sec^2(5x) dx=frac(10, 5) tan(5x)+c=2 tan(5x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(3);sqrt3;&radic;3" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 3)) sec^2 x dx}. Type it like sqrt(5).</p>
+      <ol class="ladder"><li>Integrate first. Then put in the limits.</li><li>The tangent of this standard angle is a surd.</li></ol>
+      <ul class="wrong"><li data-if="1.73;1.732;1.7321">That is the decimal value. The question asks for an exact answer, so leave it as a surd.</li><li data-if="4">You put {m:x=frac(pi, 3)} into {m:sec^2 x}. Put the limits into the integral, {m:tan x}, not into the function you were given.</li><li data-if="3">You put both limits into {m:sec^2 x}. Put them into {m:tan x}.</li></ul>
+      <div class="solution"><p>{m:F(x)=tan x}. {m:tan(frac(pi, 3))=sqrt(3)} and {m:tan 0=0}. So the integral is {m:sqrt(3)}, about 1.732.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these integrals of {m:sec^2 x} cannot be worked out as the value of tan x at the top limit minus its value at the bottom limit?</p>
+      <ul class="options">
+        <li data-correct>From &pi;/4 to 3&pi;/4</li>
+        <li data-why="Between 0 and &pi;/3 the cosine is never 0, so sec^2 x has no asymptote there and tan x can be used.">From 0 to &pi;/3</li>
+        <li data-why="Between &pi; and 5&pi;/4 the cosine is never 0, so sec^2 x has no asymptote there and tan x can be used.">From &pi; to 5&pi;/4</li>
+      </ul>
+      <ol class="ladder"><li>Look for a value of x between the limits where {m:cos x=0}.</li><li>{m:cos x=0} when x is {m:frac(pi, 2)} plus a multiple of {m:pi}.</li></ol>
+      <div class="solution"><p>The interval from {m:frac(pi, 4)} to {m:frac(3*pi, 4)} contains {m:frac(pi, 2)}, where the curve has an asymptote. The other two intervals contain no value where {m:cos x=0}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/2)tan(2x)+c;tan(2x)/2+c;1/2tan(2x)+c;0.5tan(2x)+c;(1/2)tan2x+c;tan2x/2+c;1/2tan2x+c;0.5tan2x+c;c+(1/2)tan(2x);c+tan(2x)/2;c+1/2tan(2x);c+0.5tan(2x);c+(1/2)tan2x;c+tan2x/2;c+1/2tan2x;c+0.5tan2x" data-mode="value">
+      <p class="qtext">Find {m:int() (1+tan^2(2x)) dx}. Include + c. Type it like 3tan(x)+c.</p>
+      <ol class="ladder"><li>Use an identity to write the bracket as one function.</li><li>Then divide by k.</li></ol>
+      <ul class="wrong"><li data-if="tan(2x)+c;tan2x+c">You did not divide by k. Differentiate your answer: you get {m:2 sec^2(2x)}, which is twice what is needed.</li><li data-if="2tan(2x)+c;2tan2x+c">You multiplied by k. Integrating divides by k.</li></ul>
+      <div class="solution"><p>{m:1+tan^2(2x)=sec^2(2x)}, so the integral is {m:frac(1, 2) tan(2x)+c}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Putting the standard integrals together</h2>
+    <p>Real questions mix these results. Integrate term by term. If a law of indices, of logarithms, or an algebra step makes a term simpler, do that first. For a definite integral, put in the limits at the end. Always check by differentiating.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the standard integrals, with the conditions each one needs. Every one ends in + c when there are no limits.</p>
+      <table class="data">
+        <thead><tr><th scope="col">Function</th><th scope="col">Integral</th><th scope="col">Conditions</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{m:e^(kx)} <b>[Learn]</b></th><td>{m:frac(1, k) e^(kx)}</td><td>{m:k != 0}</td></tr>
+          <tr><th scope="row">{m:frac(1, x)} <b>[Learn]</b></th><td>{m:ln(abs(x))}</td><td>{m:x != 0}, and the limits on the same side of 0</td></tr>
+          <tr><th scope="row">{m:frac(1, a x+b)} <b>[Rebuild]</b></th><td>{m:frac(1, a) ln(abs(a x+b))}</td><td>{m:a != 0}, and {m:a x+b != 0} on the interval</td></tr>
+          <tr><th scope="row">{m:sin(kx)} <b>[Learn]</b></th><td>{m:-frac(1, k) cos(kx)}</td><td>x in radians, {m:k != 0}</td></tr>
+          <tr><th scope="row">{m:cos(kx)} <b>[Learn]</b></th><td>{m:frac(1, k) sin(kx)}</td><td>x in radians, {m:k != 0}</td></tr>
+          <tr><th scope="row">{m:sec^2(kx)} <b>[Rebuild]</b></th><td>{m:frac(1, k) tan(kx)}</td><td>x in radians, {m:k != 0}, {m:cos(kx) != 0} on the interval</td></tr>
+        </tbody>
+      </table>
+      <ul class="tick">
+        <li>Integrate each term on its own. A constant multiplier stays. A sum is integrated term by term. A product or a quotient of functions is not: expand it or split it first.</li>
+        <li>Use the laws of indices and of logarithms before you integrate, as in {m:(e^x)^2=e^(2x)}.</li>
+        <li>To check an answer, differentiate it. It must give back the function you integrated.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: expand first</h3>
+      <p>Find {m:int() (e^x+3)^2 dx}.</p>
+      <ol class="steps">
+        <li>The bracket is squared, so expand it: {m:(e^x+3)^2=e^(2x)+6e^x+9}.</li>
+        <li>Integrate each term: {m:frac(1, 2) e^(2x)}, {m:6e^x} and {m:9x}.</li>
+        <li>So the integral is {m:frac(1, 2) e^(2x)+6e^x+9x+c}. A square cannot be integrated as {m:frac((e^x+3)^3, 3)}. That rule works for a power of x. For a power of a linear bracket it needs one more step: {m:int() (a x+b)^n dx=frac((a x+b)^(n+1), a(n+1))+c}, for {m:n != -1}. The bracket {m:e^x+3} is not linear, so expand it.</li>
+      </ol>
+      <!-- No figure: this is an expansion followed by an integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: split the fraction</h3>
+      <p>Find {m:int() frac(x^2+4, x) dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Divide each term of the numerator by x: {m:frac(x^2+4, x)=x+frac(4, x)}.</li>
+        <li>Integrate: {m:frac(x^2, 2)+4 ln x}.</li>
+        <li>So the integral is {m:frac(x^2, 2)+4 ln x+c}.</li>
+      </ol>
+      <!-- No figure: this is algebra followed by an integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the constant</h3>
+      <p>A curve has gradient {m:frac(dy, dx)=8 cos(2x)} and passes through {m:(frac(pi, 4), 7)}. Find its equation.</p>
+      <ol class="steps">
+        <li>Integrate: {m:y=frac(8, 2) sin(2x)+c=4 sin(2x)+c}.</li>
+        <li>Put in the point: {m:7=4 sin(frac(pi, 2))+c=4+c}, so {m:c=3}.</li>
+        <li>The curve is {m:y=4 sin(2x)+3}.</li>
+      </ol>
+      <!-- No figure: this is a substitution of a point. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a definite integral of two exponentials</h3>
+      <p>Find the exact value of {m:int(0, ln 2) (e^x+e^(-x)) dx}.</p>
+      <ol class="steps">
+        <li>An integral is {m:F(x)=e^x-e^(-x)}, because {m:int() e^(-x) dx=-e^(-x)}.</li>
+        <li>{m:F(ln 2)=2-frac(1, 2)=frac(3, 2)}, because {m:e^(-ln 2)=frac(1, 2)}. And {m:F(0)=1-1=0}.</li>
+        <li>So the value is {m:frac(3, 2)-0=frac(3, 2)}.</li>
+      </ol>
+      <!-- No figure: this is a substitution of limits. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking by differentiating</h3>
+      <p>A student says {m:int() sin(4x) dx=-cos(4x)+c}. Is that right?</p>
+      <ol class="steps">
+        <li>Differentiate the answer: {m:frac(d, dx)(-cos(4x))=4 sin(4x)}.</li>
+        <li>That is 4 times {m:sin(4x)}. It should be {m:sin(4x)}, so the answer is 4 times too big.</li>
+        <li>Divide by 4: {m:int() sin(4x) dx=-frac(1, 4) cos(4x)+c}. Differentiating this gives {m:sin(4x)}.</li>
+      </ol>
+      <!-- No figure: this is a check by differentiating. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() (4e^(2x)-frac(3, x)) dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>The first term is {m:4e^(2x)}. Divide 4 by k: {m:frac(4, k)=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The second term integrates by the rule for {m:frac(A, x)}. Its integral is <span class="blank" data-answers="-3">___</span> times {m:ln x}.</li>
+        <li>Write both results together, with + c: <span class="blank" data-answers="2e^(2x)-3ln(x)+c;2e^(2x)-3lnx+c;-3ln(x)+2e^(2x)+c;-3lnx+2e^(2x)+c;2e^(2x)-3ln|x|+c;-3ln|x|+2e^(2x)+c" data-mode="value">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The integral is {m:2e^(2x)-3 ln x+c}. Differentiate it: {m:2*2 e^(2x)-frac(3, x)=4e^(2x)-frac(3, x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting the integrals together</h2>
+    <div class="q" data-answers="6ln(x)+2sin(5x)+c;2sin(5x)+6ln(x)+c;6ln(x)+2sin5x+c;2sin5x+6ln(x)+c;6lnx+2sin(5x)+c;2sin(5x)+6lnx+c;6lnx+2sin5x+c;2sin5x+6lnx+c;6ln|x|+2sin(5x)+c;2sin(5x)+6ln|x|+c;6ln|x|+2sin5x+c;2sin5x+6ln|x|+c" data-mode="value">
+      <p class="qtext">Find {m:int() (frac(6, x)+10 cos(5x)) dx}, for {m:x>0}. Include + c. Type it like 2ln(x)+3sin(4x)+c.</p>
+      <ol class="ladder"><li>Integrate each term with its own rule.</li><li>Divide the multiplier of the cosine term by k.</li></ol>
+      <ul class="wrong"><li data-if="6ln(x)-2sin(5x)+c;6lnx-2sin(5x)+c;6ln(x)-2sin5x+c;6lnx-2sin5x+c">You put a minus sign in front of the sine term. The integral of cosine is plus sine.</li><li data-if="6ln(x)+50sin(5x)+c;6lnx+50sin(5x)+c;6ln(x)+50sin5x+c;6lnx+50sin5x+c">You multiplied by k = 5 in the cosine term. Integrating divides by k.</li><li data-if="6ln(x)+2sin(5x);6lnx+2sin(5x);6ln(x)+2sin5x;6lnx+2sin5x">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>{m:int() frac(6, x) dx=6 ln x} and {m:int() 10 cos(5x) dx=frac(10, 5) sin(5x)=2 sin(5x)}. So the integral is {m:6 ln x+2 sin(5x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/2)e^(2x)-2e^(-x)+c;e^(2x)/2-2e^(-x)+c;1/2e^(2x)-2e^(-x)+c;-2e^(-x)+(1/2)e^(2x)+c;-2e^(-x)+e^(2x)/2+c;-2e^(-x)+1/2e^(2x)+c;0.5e^(2x)-2e^(-x)+c;-2e^(-x)+0.5e^(2x)+c;c+(1/2)e^(2x)-2e^(-x);c+e^(2x)/2-2e^(-x);c+1/2e^(2x)-2e^(-x);c-2e^(-x)+(1/2)e^(2x);c-2e^(-x)+e^(2x)/2;c-2e^(-x)+1/2e^(2x);c+0.5e^(2x)-2e^(-x);c-2e^(-x)+0.5e^(2x)" data-mode="value">
+      <p class="qtext">Write {m:frac(e^(3x)+2, e^x)} as a sum of two powers of e. Then find {m:int() frac(e^(3x)+2, e^x) dx}. Include + c. Type it like 2e^(3x)-5e^(-x)+c.</p>
+      <ol class="ladder"><li>Divide each term of the numerator by {m:e^x}.</li><li>The second power has a negative k. Divide by it, including its sign.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)e^(2x)+2e^(-x)+c;e^(2x)/2+2e^(-x)+c;1/2e^(2x)+2e^(-x)+c;2e^(-x)+(1/2)e^(2x)+c;2e^(-x)+e^(2x)/2+c;2e^(-x)+1/2e^(2x)+c">You lost a minus sign. For {m:2e^(-x)}, {m:k=-1}, and dividing by {m:-1} changes the sign.</li><li data-if="e^(2x)-2e^(-x)+c;-2e^(-x)+e^(2x)+c">You did not divide the first term by k = 2. Differentiate your answer: the first term gives {m:2e^(2x)}.</li></ul>
+      <div class="solution"><p>{m:frac(e^(3x)+2, e^x)=e^(2x)+2e^(-x)}. Then {m:int() e^(2x) dx=frac(1, 2) e^(2x)} and {m:int() 2e^(-x) dx=-2e^(-x)}. So the integral is {m:frac(1, 2) e^(2x)-2e^(-x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="3x+4ln(x)+2;3x+2+4ln(x);4ln(x)+3x+2;4ln(x)+2+3x;2+3x+4ln(x);2+4ln(x)+3x;3x+4lnx+2;3x+2+4lnx;4lnx+3x+2;4lnx+2+3x;2+3x+4lnx;2+4lnx+3x;3x+4ln|x|+2;3x+2+4ln|x|;4ln|x|+3x+2;4ln|x|+2+3x;2+3x+4ln|x|;2+4ln|x|+3x" data-mode="value">
+      <p class="qtext">A curve has gradient {m:frac(dy, dx)=3+frac(4, x)}, for {m:x>0}, and passes through the point {m:(1, 5)}. Find the equation of the curve. Type only the right-hand side, like 2x+ln(x)+7.</p>
+      <ol class="ladder"><li>Integrate to get a general equation with + c.</li><li>Put {m:x=1} and {m:y=5} into it. Remember the value of {m:ln 1}.</li></ol>
+      <ul class="wrong"><li data-if="3x+4ln(x)+5;3x+5+4ln(x);4ln(x)+3x+5;5+3x+4ln(x);3x+4lnx+5;3x+5+4lnx;4lnx+3x+5;5+3x+4lnx">You used c = 5, the y-value of the point. At {m:x=1} the term {m:3x} is 3 and {m:4 ln 1} is 0, so {m:5=3+c}.</li><li data-if="3x+4ln(x)-2;3x-2+4ln(x);4ln(x)+3x-2;4ln(x)-2+3x;-2+3x+4ln(x);3x+4lnx-2;3x-2+4lnx;4lnx+3x-2;-2+3x+4lnx">You used {m:ln 1=1}. The logarithm of 1 is 0, because {m:e^0=1}.</li></ul>
+      <div class="solution"><p>{m:y=3x+4 ln x+c}. At {m:(1, 5)}: {m:5=3+4 ln 1+c=3+c}, so {m:c=2}. The curve is {m:y=3x+4 ln x+2}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(3)-1;sqrt3-1;-1+sqrt(3);-1+sqrt3;&radic;3-1;-1+&radic;3" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(frac(pi, 6), frac(pi, 3)) 2 sin x dx}. Type it like 2sqrt(3)+5.</p>
+      <ol class="ladder"><li>Integrate first. The integral of sine has a minus sign.</li><li>Work out the cosine at each limit from the exact values of standard angles. Subtract, with the upper limit first.</li></ol>
+      <ul class="wrong"><li data-if="0.73;0.732;0.7321">That is the decimal value. The question asks for an exact answer, so leave it as a surd.</li><li data-if="sqrt(3)+1;sqrt3+1;1+sqrt(3);1+sqrt3">You added the two cosines. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="1-sqrt(3);1-sqrt3;-sqrt(3)+1;-sqrt3+1">Either you subtracted the wrong way round, or you integrated {m:sin x} as {m:+cos x}. The integral of {m:2 sin x} is {m:-2 cos x}, and the upper limit comes first.</li></ul>
+      <div class="solution"><p>{m:F(x)=-2 cos x}. {m:F(frac(pi, 3))=-2*frac(1, 2)=-1} and {m:F(frac(pi, 6))=-2*frac(sqrt(3), 2)=-sqrt(3)}. So the value is {m:-1-(-sqrt(3))=sqrt(3)-1}, about 0.732.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is {m:int() (e^x)^2 dx}?</p>
+      <ul class="options">
+        <li data-correct>(1/2) e^(2x) + c</li>
+        <li data-why="This uses the power rule on a function. The power rule needs x in the base. Here e^x is the base, and the variable is in the power. Differentiate this option: you do not get e^(2x).">(1/3)(e^x)^3 + c</li>
+        <li data-why="This does not divide by k. Differentiate it: you get 2e^(2x), which is twice what is needed.">e^(2x) + c</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:(e^x)^2} as a single power of e.</li><li>Then divide by k.</li></ol>
+      <div class="solution"><p>{m:(e^x)^2=e^(2x)}, so the integral is {m:frac(1, 2) e^(2x)+c}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. When the numerator is the derivative of the denominator</h2>
+    <p>Look at {m:frac(2x, x^2+1)}. The derivative of the denominator, {m:x^2+1}, is {m:2x}. That is exactly the numerator. A fraction like this integrates to a logarithm. Lesson 2 was the simplest case: the derivative of the denominator {m:x} is 1, and the numerator is 1.</p>
+    <figure class="figure-lg">{fig:integration-standard-ratio-area}<figcaption>The curve y = 2x/(x^2 + 1) has a top at (1, 1) and passes through (2, 4/5). The shaded area is under the curve from x = 0 to x = 2. A worked example below finds its exact value.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> an integral of the form {m:frac(f'(x), f(x))}. <b>[Given]</b></p>
+      <ul class="tick">
+        <li>{m:int() frac(f'(x), f(x)) dx=ln(abs(f(x)))+c}, on an interval where {m:f(x) != 0}. This is the simplest case of the {term:reverse-chain-rule|reverse chain rule}.</li>
+        <li>If the denominator is always positive, such as {m:x^2+1}, you may write {m:ln(f(x))} with no modulus.</li>
+        <li>A constant multiple is carried through. If the numerator is {m:k f'(x)}, the integral is {m:k ln(abs(f(x)))+c}. So {m:int() frac(x, x^2+5) dx=frac(1, 2) ln(x^2+5)+c}, because {m:x} is half of {m:2x}, the derivative of the denominator.</li>
+        <li>Why: when x increases by a small amount h, the denominator f changes by about {m:f'(x) h}. So {m:ln f} changes by {m:ln(1+frac(f'(x) h, f(x)))}, which is about {m:frac(f'(x) h, f(x))}, because {m:ln(1+t)} is close to t for small t (the gradient of {m:y=ln x} at {m:x=1} is {m:frac(1, 1)=1}, and {m:ln 1=0}). The gradient of {m:ln f} is therefore {m:frac(f'(x), f(x))}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. A full proof uses the chain rule, on a later page.</li>
+        <li>The numerator must be the derivative of the denominator, or a constant multiple of it. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}: the derivative of the denominator is {m:2x}, and the numerator is 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the numerator is the derivative</h3>
+      <p>Find {m:int() frac(2x, x^2+1) dx}. Then find the exact value of {m:int(0, 2) frac(2x, x^2+1) dx}, the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>The denominator is {m:f(x)=x^2+1}, and {m:f'(x)=2x}, which is the numerator. So the integral is {m:ln(x^2+1)+c}. No modulus is needed, because {m:x^2+1} is always positive.</li>
+        <li>The area is {m:ln 5-ln 1=ln 5}, because {m:x^2+1=5} at {m:x=2} and {m:x^2+1=1} at {m:x=0}.</li>
+        <li>So the area is {m:ln 5}, about 1.61.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a denominator that can be negative</h3>
+      <p>Find {m:int() frac(3x^2, x^3-4) dx}, on an interval where {m:x^3-4 != 0}.</p>
+      <ol class="steps">
+        <li>The denominator is {m:f(x)=x^3-4}, and {m:f'(x)=3x^2}, which is the numerator.</li>
+        <li>So the integral is {m:ln(abs(x^3-4))+c}. The modulus is needed, because {m:x^3-4} is negative for {m:x<root(3, 4)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the numerator is a multiple of the derivative</h3>
+      <p>Find {m:int() frac(x, x^2+5) dx}.</p>
+      <ol class="steps">
+        <li>The denominator is {m:x^2+5}, and its derivative is {m:2x}. The numerator {m:x} is {m:frac(1, 2)} of that.</li>
+        <li>So the integral is {m:frac(1, 2) ln(x^2+5)+c}. The denominator is always positive.</li>
+        <li>Check: the derivative of {m:frac(1, 2) ln(x^2+5)} is {m:frac(1, 2)*frac(2x, x^2+5)=frac(x, x^2+5)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: tan x</h3>
+      <p>Find {m:int() tan x dx}, on an interval where {m:cos x != 0}.</p>
+      <ol class="steps">
+        <li>Write {m:tan x=frac(sin x, cos x)}. The derivative of the denominator {m:cos x} is {m:-sin x}.</li>
+        <li>The numerator is minus that: {m:frac(sin x, cos x)=-frac(-sin x, cos x)}.</li>
+        <li>So {m:int() tan x dx=-ln(abs(cos x))+c}.</li>
+      </ol>
+      <!-- No figure: this is algebra followed by an integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a definite integral with an exponential</h3>
+      <p>Find the exact value of {m:int(0, 1) frac(e^x, e^x+1) dx}.</p>
+      <ol class="steps">
+        <li>The derivative of the denominator {m:e^x+1} is {m:e^x}, which is the numerator. The denominator is positive, so {m:F(x)=ln(e^x+1)}.</li>
+        <li>{m:F(1)-F(0)=ln(e+1)-ln 2=ln(frac(e+1, 2))}.</li>
+        <li>This is about 0.620.</li>
+      </ol>
+      <!-- No figure: this is a substitution of limits. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() frac(4x, x^2-3) dx}, on an interval where {m:x^2-3>0}.</p>
+      <ol class="steps">
+        <li>The derivative of the denominator is <span class="blank" data-answers="2x" data-mode="exact">___</span>.</li>
+        <li>The numerator is this many times that derivative: <span class="blank" data-answers="2">___</span>.</li>
+        <li>So the integral is <span class="blank" data-answers="2">___</span> times {m:ln(x^2-3)}, plus c.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() frac(4x, x^2-3) dx=2 ln(x^2-3)+c}. Differentiate it: {m:2*frac(2x, x^2-3)=frac(4x, x^2-3)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the numerator is the derivative of the denominator</h2>
+    <div class="q" data-answers="ln(x^4+1)+c;ln|x^4+1|+c;ln(1+x^4)+c;ln|1+x^4|+c;c+ln(x^4+1);c+ln|x^4+1|;c+ln(1+x^4);c+ln|1+x^4|" data-mode="value">
+      <p class="qtext">Find {m:int() frac(4x^3, x^4+1) dx}. Include + c. Type it like ln(x^2+3)+c.</p>
+      <ol class="ladder"><li>Differentiate the denominator and compare with the numerator.</li><li>The logarithm is of the denominator. The denominator is always positive.</li></ol>
+      <ul class="wrong"><li data-if="ln(4x^3)+c">You took the logarithm of the numerator. The logarithm is of the denominator, and the numerator is the derivative.</li><li data-if="4ln(x^4+1)+c;4ln|x^4+1|+c">The numerator is already exactly the derivative of the denominator, which is {m:4x^3}. No extra factor is needed.</li><li data-if="ln(x^4+1);ln|x^4+1|">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>The derivative of {m:x^4+1} is {m:4x^3}, which is the numerator. So the integral is {m:ln(x^4+1)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/3)ln(x^3+5)+c;ln(x^3+5)/3+c;1/3ln(x^3+5)+c;(1/3)ln|x^3+5|+c;ln|x^3+5|/3+c;1/3ln|x^3+5|+c;c+(1/3)ln(x^3+5);c+ln(x^3+5)/3;c+1/3ln(x^3+5);c+(1/3)ln|x^3+5|;c+ln|x^3+5|/3;c+1/3ln|x^3+5|" data-mode="value">
+      <p class="qtext">Find {m:int() frac(x^2, x^3+5) dx}, for {m:x>0}. Include + c. Type it like (1/4)ln(x^4+2)+c.</p>
+      <ol class="ladder"><li>The derivative of the denominator is a multiple of the numerator.</li><li>Write the numerator as a fraction of that derivative.</li></ol>
+      <ul class="wrong"><li data-if="ln(x^3+5)+c;ln|x^3+5|+c">You left out the factor. The derivative of the denominator is {m:3x^2}, and the numerator is only one third of that.</li><li data-if="3ln(x^3+5)+c;3ln|x^3+5|+c">You multiplied by 3 instead of dividing. The numerator is one third of the derivative of the denominator, so the factor is one third.</li></ul>
+      <div class="solution"><p>The derivative of the denominator is {m:3x^2}, so the numerator {m:x^2} is {m:frac(1, 3)} of it. The integral is {m:frac(1, 3) ln(x^3+5)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="ln(4/3);ln4-ln3;ln(4)-ln(3)" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, 1) frac(2x, x^2+3) dx} as a single logarithm. Type it like ln(5/2).</p>
+      <ol class="ladder"><li>Check the numerator against the derivative of the denominator. Then integrate.</li><li>Put in the limits, and combine with a log law.</li></ol>
+      <ul class="wrong"><li data-if="ln4;ln(4)">You left out the value at the lower limit. At {m:x=0} the denominator is 3, and {m:ln 3} is taken away.</li><li data-if="ln(3/4);ln3-ln4;ln(3)-ln(4)">You subtracted the wrong way round. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="0.29;0.288;0.2877">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
+      <div class="solution"><p>The numerator is the derivative of the denominator, so {m:F(x)=ln(x^2+3)}. {m:F(1)-F(0)=ln 4-ln 3=ln(frac(4, 3))}, about 0.288.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these can be integrated with the rule for {m:frac(f'(x), f(x))}?</p>
+      <ul class="options">
+        <li data-correct>(2x + 3) / (x^2 + 3x)</li>
+        <li data-why="The denominator is squared, so its derivative is 4x(x^2 + 1). The numerator x is not a constant multiple of that.">x / (x^2 + 1)^2</li>
+        <li data-why="The derivative of the denominator 2x is 2. The numerator x^2 + 1 is not a constant multiple of 2.">(x^2 + 1) / (2x)</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate each denominator.</li><li>Is the numerator a constant multiple of that derivative?</li></ol>
+      <div class="solution"><p>The derivative of {m:x^2+3x} is {m:2x+3}, which is the numerator. In the other two, the numerator is not a constant multiple of the derivative of the denominator.</p></div>
+    </div>
+    <div class="q" data-answers="-(1/2)ln(cos(2x))+c;-(1/2)ln(cos2x)+c;-(1/2)ln|cos(2x)|+c;-(1/2)ln|cos2x|+c;-1/2ln(cos(2x))+c;-1/2ln(cos2x)+c;-1/2ln|cos(2x)|+c;-1/2ln|cos2x|+c;-ln(cos(2x))/2+c;-ln(cos2x)/2+c;-ln|cos(2x)|/2+c;-ln|cos2x|/2+c;-0.5ln(cos(2x))+c;-0.5ln(cos2x)+c;-0.5ln|cos(2x)|+c;-0.5ln|cos2x|+c;(1/2)ln|sec(2x)|+c;1/2ln|sec2x|+c;(1/2)ln(sec(2x))+c;0.5ln|sec(2x)|+c;1/2ln(sec2x)+c;0.5ln(sec(2x))+c" data-mode="value">
+      <p class="qtext">Find {m:int() tan(2x) dx}, for {m:0<x<frac(pi, 4)}. Include + c. Type it like (1/3)ln(cos(x))+c.</p>
+      <ol class="ladder"><li>Write tangent as sine over cosine, and differentiate the denominator.</li><li>The numerator is a constant multiple of that derivative. Say what the multiple is, with its sign.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)ln(cos(2x))+c;(1/2)ln(cos2x)+c;1/2ln(cos(2x))+c;1/2ln(cos2x)+c;ln(cos(2x))/2+c;ln(cos2x)/2+c;0.5ln(cos(2x))+c;0.5ln(cos2x)+c">You lost the minus sign. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, and the numerator {m:sin(2x)} is {m:-frac(1, 2)} of that.</li><li data-if="-ln(cos(2x))+c;-ln(cos2x)+c;-ln|cos(2x)|+c;-ln|cos2x|+c">You left out the factor {m:frac(1, 2)}. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, so the numerator is {m:-frac(1, 2)} of it.</li></ul>
+      <div class="solution"><p>{m:tan(2x)=frac(sin(2x), cos(2x))}. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, so the numerator is {m:-frac(1, 2)} of it. The integral is {m:-frac(1, 2) ln(cos(2x))+c}. For {m:0<x<frac(pi, 4)} the cosine is positive, so no modulus is needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Squares of sine and cosine</h2>
+    <p>You cannot integrate {m:cos^2 x} with the rules so far: it is not a multiple of a power of x, and not {m:cos(kx)}. The double-angle formulae from <a href="trig-compound.html">Addition formulae, double angles and the R-form</a> turn a square into a plain cosine of {m:2x}, which you can integrate. The specifications of Edexcel and OCR list this. Check your own specification if you sit another board.</p>
+    <figure class="figure-lg">{fig:integration-standard-cos-squared}<figcaption>The curve y = cos^2 x from (0, 1) to (&pi;, 1). It swings equally above and below the dashed line y = 1/2. The shaded area is under the curve from x = 0 to x = &pi;.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integrating {m:cos^2(kx)} and {m:sin^2(kx)}. <b>[Rebuild]</b> In radians.</p>
+      <ul class="tick">
+        <li>From {m:cos(2A)=2cos^2 A-1} and {m:cos(2A)=1-2sin^2 A}, for any angle A: {m:cos^2 A=frac(1+cos(2A), 2)} and {m:sin^2 A=frac(1-cos(2A), 2)}.</li>
+        <li>So {m:int() cos^2 x dx=frac(x, 2)+frac(1, 4) sin(2x)+c} and {m:int() sin^2 x dx=frac(x, 2)-frac(1, 4) sin(2x)+c}.</li>
+        <li>For a constant {m:k != 0}: {m:int() cos^2(kx) dx=frac(x, 2)+frac(1, 4k) sin(2kx)+c}.</li>
+        <li>Cosine squared has a plus sign, and sine squared has a minus sign.</li>
+        <li>The power rule does not work on a power of cos x. {m:int() cos^2 x dx} is not {m:frac(cos^3 x, 3)}. Differentiate that to see: you get {m:-cos^2 x sin x}.</li>
+        <li>The picture shows why {m:frac(x, 2)} appears. The curve {m:y=cos^2 x} swings about the height {m:frac(1, 2)}, so over any interval whose length is a multiple of {m:pi} its average height is {m:frac(1, 2)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: cosine squared</h3>
+      <p>Find {m:int() cos^2 x dx}.</p>
+      <ol class="steps">
+        <li>Replace the square: {m:cos^2 x=frac(1+cos(2x), 2)}.</li>
+        <li>Integrate each part: {m:int() frac(1, 2) dx=frac(x, 2)} and {m:int() frac(1, 2) cos(2x) dx=frac(1, 4) sin(2x)}.</li>
+        <li>So {m:int() cos^2 x dx=frac(x, 2)+frac(1, 4) sin(2x)+c}.</li>
+      </ol>
+      <!-- No figure: this is an identity followed by an integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: sine squared, with limits</h3>
+      <p>Find the exact value of {m:int(0, frac(pi, 2)) sin^2 x dx}.</p>
+      <ol class="steps">
+        <li>An integral is {m:F(x)=frac(x, 2)-frac(1, 4) sin(2x)}.</li>
+        <li>{m:F(frac(pi, 2))=frac(pi, 4)-frac(1, 4) sin pi=frac(pi, 4)} and {m:F(0)=0}.</li>
+        <li>So the value is {m:frac(pi, 4)}, about 0.785.</li>
+      </ol>
+      <!-- No figure: this is a substitution of limits. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a different angle</h3>
+      <p>Find {m:int() sin^2(3x) dx}.</p>
+      <ol class="steps">
+        <li>Use {m:sin^2 A=frac(1-cos(2A), 2)} with {m:A=3x}: {m:sin^2(3x)=frac(1-cos(6x), 2)}.</li>
+        <li>{m:int() frac(1, 2) cos(6x) dx=frac(1, 12) sin(6x)}, by dividing by {m:k=6}.</li>
+        <li>So {m:int() sin^2(3x) dx=frac(x, 2)-frac(1, 12) sin(6x)+c}.</li>
+      </ol>
+      <!-- No figure: this is an identity followed by an integration. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the area under cosine squared</h3>
+      <p>Find the exact value of {m:int(0, pi) cos^2 x dx}. This is the shaded area in the picture.</p>
+      <ol class="steps">
+        <li>An integral is {m:F(x)=frac(x, 2)+frac(1, 4) sin(2x)}.</li>
+        <li>{m:F(pi)=frac(pi, 2)+frac(1, 4) sin(2*pi)=frac(pi, 2)} and {m:F(0)=0}.</li>
+        <li>So the area is {m:frac(pi, 2)}. This agrees with the picture: the curve is {m:frac(1, 2)} high on average, and the width is {m:pi}.</li>
+      </ol>
+      <!-- The figure above shows this area. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: expand, then integrate</h3>
+      <p>Find {m:int() (1+cos x)^2 dx}.</p>
+      <ol class="steps">
+        <li>Expand: {m:(1+cos x)^2=1+2 cos x+cos^2 x}.</li>
+        <li>Replace {m:cos^2 x} by {m:frac(1, 2)+frac(1, 2) cos(2x)}. The total is {m:frac(3, 2)+2 cos x+frac(1, 2) cos(2x)}.</li>
+        <li>So the integral is {m:frac(3, 2) x+2 sin x+frac(1, 4) sin(2x)+c}.</li>
+      </ol>
+      <!-- No figure: this is an expansion, an identity and an integration. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int() 6 sin^2 x dx}.</p>
+      <ol class="steps">
+        <li>{m:6 sin^2 x=6*frac(1-cos(2x), 2)}. This is a number minus a multiple of {m:cos(2x)}. The multiple is <span class="blank" data-answers="3">___</span>.</li>
+        <li>Integrate the multiple of {m:cos(2x)}, leaving its minus sign aside, by dividing by k = 2. It is <span class="blank" data-answers="3/2;1.5;(3/2)">___</span> times {m:sin(2x)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 6 sin^2 x dx=3x-frac(3, 2) sin(2x)+c}. Differentiate it: {m:3-3 cos(2x)=6 sin^2 x}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: squares of sine and cosine</h2>
+    <div class="q" data-answers="4x+2sin(2x)+c;4x+2sin2x+c;2sin(2x)+4x+c;2sin2x+4x+c;c+4x+2sin(2x);c+4x+2sin2x;c+2sin(2x)+4x;c+2sin2x+4x" data-mode="value">
+      <p class="qtext">Find {m:int() 8 cos^2 x dx}. Include + c. Type it like 3x+sin(4x)+c.</p>
+      <ol class="ladder"><li>Replace {m:cos^2 x} using the double-angle formula. Then multiply out the 8.</li><li>Integrate {m:cos(2x)} by dividing by k.</li></ol>
+      <ul class="wrong"><li data-if="4x-2sin(2x)+c;4x-2sin2x+c;-2sin(2x)+4x+c;-2sin2x+4x+c">Either you used the formula for sine squared, or you lost a sign. For cosine squared the sign in front of {m:cos(2x)} is plus.</li><li data-if="4x+4sin(2x)+c;4x+4sin2x+c;4sin(2x)+4x+c;4sin2x+4x+c">You did not divide by k = 2 when you integrated {m:4 cos(2x)}.</li><li data-if="4x+2sin(2x);4x+2sin2x;2sin(2x)+4x;2sin2x+4x">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>{m:8 cos^2 x=4+4 cos(2x)}. The integral is {m:4x+frac(4, 2) sin(2x)+c=4x+2 sin(2x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="x/2-(1/8)sin(4x)+c;x/2-sin(4x)/8+c;x/2-1/8sin(4x)+c;(1/2)x-(1/8)sin(4x)+c;-(1/8)sin(4x)+x/2+c;-sin(4x)/8+x/2+c;x/2-(1/8)sin4x+c;x/2-sin4x/8+c;1/2x-1/8sin(4x)+c;(1/2)x-(1/8)sin4x+c;0.5x-0.125sin(4x)+c;x/2-0.125sin(4x)+c" data-mode="value">
+      <p class="qtext">Find {m:int() sin^2(2x) dx}. Include + c. Type it like x/3-(1/5)sin(6x)+c.</p>
+      <ol class="ladder"><li>Use {m:sin^2 A=frac(1-cos(2A), 2)} with A as the angle in the question.</li><li>The new angle is double the angle {m:2x}. Divide by it when you integrate the cosine.</li></ol>
+      <ul class="wrong"><li data-if="x/2-(1/4)sin(4x)+c;x/2-sin(4x)/4+c;x/2-1/4sin(4x)+c;(1/2)x-(1/4)sin(4x)+c;x/2-(1/4)sin4x+c;x/2-sin4x/4+c">You left out the half from the double-angle formula. The cosine term is {m:frac(1, 2) cos(4x)}, so its integral is {m:frac(1, 2)*frac(1, 4) sin(4x)}.</li><li data-if="x/2-(1/4)sin(2x)+c;x/2-sin(2x)/4+c;x/2-1/4sin(2x)+c;(1/2)x-(1/4)sin(2x)+c;x/2-(1/4)sin2x+c;x/2-sin2x/4+c">That is {m:int() sin^2 x dx}. For {m:sin^2(2x)} the angle in the cosine is {m:4x}, not {m:2x}.</li></ul>
+      <div class="solution"><p>{m:sin^2(2x)=frac(1-cos(4x), 2)}. The integral is {m:frac(x, 2)-frac(1, 2)*frac(1, 4) sin(4x)+c=frac(x, 2)-frac(1, 8) sin(4x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/4+1/2;1/2+pi/4;(pi+2)/4;pi/4+0.5;0.5+pi/4;1/4pi+1/2;(2+pi)/4;0.25pi+0.5" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 4)) 2 cos^2 x dx}. Type it like pi/5+1/3.</p>
+      <ol class="ladder"><li>Replace {m:2 cos^2 x} using the double-angle formula, so that no square is left.</li><li>Integrate, then put in the limits and use radians.</li></ol>
+      <ul class="wrong"><li data-if="pi/4">You left out the second term. The integral of {m:cos(2x)} is {m:frac(1, 2) sin(2x)}, and at {m:x=frac(pi, 4)} it is {m:frac(1, 2)}.</li><li data-if="pi/4-1/2;-1/2+pi/4;pi/4-0.5">Either you subtracted the sine term, or you integrated {m:cos(2x)} with a minus sign. For {m:2 cos^2 x} the sign in front of {m:cos(2x)} is plus, and the integral of cosine has no minus sign.</li><li data-if="1.29;1.285;1.2854">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li></ul>
+      <div class="solution"><p>{m:2 cos^2 x=1+cos(2x)}, so {m:F(x)=x+frac(1, 2) sin(2x)}. {m:F(frac(pi, 4))=frac(pi, 4)+frac(1, 2)} and {m:F(0)=0}. The value is {m:frac(pi, 4)+frac(1, 2)}, about 1.285.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is an antiderivative of {m:cos^2(4x)}?</p>
+      <ul class="options">
+        <li data-correct>x/2 + sin(8x)/16</li>
+        <li data-why="This uses the power rule on a function. Differentiate it: you get &minus;cos^2(4x) sin(4x), not cos^2(4x).">cos^3(4x) / 12</li>
+        <li data-why="This is an antiderivative of sin^2(4x), not of cos^2(4x). Differentiate it: you get sin^2(4x).">x/2 &minus; sin(8x)/16</li>
+      </ul>
+      <ol class="ladder"><li>Replace {m:cos^2(4x)} using the double-angle formula, then integrate.</li><li>Check an option by differentiating it.</li></ol>
+      <div class="solution"><p>{m:cos^2(4x)=frac(1+cos(8x), 2)}, so an antiderivative is {m:frac(x, 2)+frac(sin(8x), 16)}. Its derivative is {m:frac(1, 2)+frac(cos(8x), 2)=cos^2(4x)}.</p></div>
+    </div>
+    <div class="q" data-answers="3pi/4+2;2+3pi/4;(3pi+8)/4;3/4pi+2;(3/4)pi+2;2+(3/4)pi;2+3/4pi;0.75pi+2;2+0.75pi" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 2)) (1+sin x)^2 dx}. Type it like pi/3+4.</p>
+      <ol class="ladder"><li>Expand the bracket. One term has a square that needs the double-angle formula.</li><li>Integrate term by term, then put in the limits. The cosine at 0 matters.</li></ol>
+      <ul class="wrong"><li data-if="3pi/4-2;-2+3pi/4;(3pi-8)/4">Either you took the sign of the lower-limit value wrongly, or you integrated {m:sin x} as {m:+cos x}. The term {m:-2 cos x} is {m:-2} at {m:x=0}, and subtracting that adds 2.</li><li data-if="4.36;4.356;4.3562">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li></ul>
+      <div class="solution"><p>{m:(1+sin x)^2=1+2 sin x+frac(1-cos(2x), 2)=frac(3, 2)+2 sin x-frac(1, 2) cos(2x)}. So {m:F(x)=frac(3, 2) x-2 cos x-frac(1, 4) sin(2x)}. {m:F(frac(pi, 2))=frac(3*pi, 4)} and {m:F(0)=-2}. The value is {m:frac(3*pi, 4)+2}, about 4.356.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from an integral back to the function</h2>
+    <p>Integrating and differentiating undo each other. If {m:int() f(x) dx=F(x)+c}, then the derivative of {m:F(x)} is {m:f(x)}. So you can always work backwards from an integral to the function inside it by differentiating.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>Integrate a function. The integral of {m:6 cos(3x)} is {m:2 sin(3x)+c}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Start from an integral and differentiate it. The derivative of {m:2 sin(3x)+c} is {m:6 cos(3x)}, because the constant disappears.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from an integral to the function</h3>
+      <p>Given that {m:int() f(x) dx=5 sin(2x)+3e^x+c}, find {m:f(x)}.</p>
+      <ol class="steps">
+        <li>Differentiate the right-hand side. The constant c gives 0.</li>
+        <li>{m:frac(d, dx)(5 sin(2x))=10 cos(2x)} and {m:frac(d, dx)(3e^x)=3e^x}.</li>
+        <li>So {m:f(x)=10 cos(2x)+3e^x}.</li>
+      </ol>
+      <!-- No figure: this is a differentiation. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="6cos(2x)-2x;-2x+6cos(2x);6cos2x-2x;-2x+6cos2x" data-mode="value">
+      <p class="qtext">Given that {m:int() f(x) dx=3 sin(2x)-x^2+c}, find {m:f(x)}. Type it like 4cos(x)+x.</p>
+      <ol class="ladder"><li>Differentiate the right-hand side.</li><li>The k = 2 comes down in front of the cosine, and the constant disappears.</li></ol>
+      <ul class="wrong"><li data-if="6cos(2x)-x^2;-x^2+6cos(2x);6cos2x-x^2;-x^2+6cos2x">You did not differentiate the second term. The derivative of {m:-x^2} is {m:-2x}.</li><li data-if="3cos(2x)-2x;-2x+3cos(2x);3cos2x-2x;-2x+3cos2x">You left out the factor k = 2 in the first term. The derivative of {m:3 sin(2x)} is {m:6 cos(2x)}.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)(3 sin(2x))=6 cos(2x)} and {m:frac(d, dx)(-x^2)=-2x}. So {m:f(x)=6 cos(2x)-2x}.</p></div>
+    </div>
+    <div class="q" data-answers="2x/(x^2+6);(2x)/(x^2+6)" data-mode="exact">
+      <p class="qtext">Given that {m:int() f(x) dx=ln(x^2+6)+c}, find {m:f(x)}. Type it like 3x/(x^2+4).</p>
+      <ol class="ladder"><li>The integral came from a fraction whose numerator is the derivative of the denominator.</li><li>Lesson 6 says which function is in the numerator.</li></ol>
+      <ul class="wrong"><li data-if="1/(x^2+6)">You left out the derivative of the inside. The derivative of {m:ln(x^2+6)} is {m:frac(2x, x^2+6)}: the numerator is the derivative of {m:x^2+6}.</li></ul>
+      <div class="solution"><p>If {m:int() frac(f'(x), f(x)) dx=ln(f(x))+c}, then {m:ln(x^2+6)} has derivative {m:frac(2x, x^2+6)}. So {m:f(x)=frac(2x, x^2+6)}.</p></div>
+    </div>
+    <div class="q" data-answers="ln5;ln(5)" data-mode="value">
+      <p class="qtext">Given that {m:int(0, k) e^(2x) dx=12}, and {m:k>0}, find the exact value of k as a single logarithm. Type it like ln 7.</p>
+      <ol class="ladder"><li>Integrate and put in the limits, to get an equation in {m:e^(2k)}.</li><li>Solve for {m:e^(2k)}, then take logarithms. A power can be moved by a log law.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)ln25;ln(25)/2;1/2ln25;0.5ln25;ln25/2">Right value, but write it as a single logarithm: {m:frac(1, 2) ln 25=ln 5}.</li><li data-if="ln(13)/2;(1/2)ln(13);0.5ln(13);1/2ln13;ln13/2;1/2ln(13);ln(13)*0.5">You did not multiply 12 by 2 when you cleared the fraction. From {m:frac(e^(2k)-1, 2)=12}, {m:e^(2k)-1=24}.</li><li data-if="ln(24)/2;(1/2)ln(24);0.5ln(24);1/2ln24;ln24/2;1/2ln(24)">You left out the value at the lower limit. At {m:x=0}, {m:frac(1, 2) e^0=frac(1, 2)}, and it is taken away.</li></ul>
+      <div class="solution"><p>{m:int(0, k) e^(2x) dx=frac(e^(2k), 2)-frac(1, 2)=12}, so {m:e^(2k)=25}. Then {m:2k=ln 25=2 ln 5}, so {m:k=ln 5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Given that {m:int() f(x) dx=F(x)+c}, which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The derivative of F(x) is f(x)</li>
+        <li data-why="This is the wrong way round. The derivative of f(x) is not F(x). For f(x) = 2x, F(x) = x^2 and the derivative of f is 2.">The derivative of f(x) is F(x)</li>
+        <li data-why="The integral of f(x) is F(x) + c, but f(x) itself is not F(x) + c. For f(x) = 2x, F(x) = x^2, and 2x is not x^2 + c.">f(x) = F(x) + c</li>
+      </ul>
+      <ol class="ladder"><li>Integrating and differentiating undo each other.</li><li>Test the statement with a simple function.</li></ol>
+      <div class="solution"><p>F is an antiderivative of f, so differentiating F gives f. Example: {m:f(x)=2x} has {m:F(x)=x^2}, and the derivative of {m:x^2} is {m:2x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;{m:int() e^(3x) dx=3e^(3x)+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She multiplied by 3. Integrating divides by 3, so the answer is (1/3) e^(3x) + c</li>
+        <li data-why="The factor k does matter. Differentiate e^(3x) and you get 3e^(3x), so the integral needs the factor 1/3.">Nothing: the integral of e^(3x) is a multiple of e^(3x), and any multiple is right</li>
+        <li data-why="This uses the power rule. The variable is in the power, not in the base, so the power rule does not apply.">The answer should be e^(3x+1)/(3x+1) + c</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate her answer and compare with {m:e^(3x)}.</li><li>Does the factor 3 come down or go underneath?</li></ol>
+      <div class="solution"><p>Her answer differentiates to {m:9e^(3x)}, not {m:e^(3x)}. The integral is {m:frac(1, 3) e^(3x)+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:int(-4, -2) frac(1, x) dx=ln(-2)-ln(-4)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A logarithm of a negative number does not exist. Use the modulus: the value is ln 2 &minus; ln 4 = &minus;ln 2</li>
+        <li data-why="The working cannot be used, because ln(&minus;2) and ln(&minus;4) do not exist. The modulus is needed.">Nothing: ln(&minus;2) &minus; ln(&minus;4) is correct</li>
+        <li data-why="The curve y = 1/x is below the x-axis for x &lt; 0, so the signed area is negative. A positive answer would be wrong.">The answer should be ln 2</li>
+      </ul>
+      <ol class="ladder"><li>Can you take the logarithm of a negative number?</li><li>Which function goes between the limits instead?</li></ol>
+      <div class="solution"><p>The integral is {m:ln(abs(x))}. So {m:ln(abs(-2))-ln(abs(-4))=ln 2-ln 4=-ln 2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cam says:</b> &ldquo;{m:int() cos(2x) dx=-frac(1, 2) sin(2x)+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The minus sign belongs to the integral of sine. The answer is (1/2) sin(2x) + c</li>
+        <li data-why="The factor is 1/2, not 2. Integrating divides by k = 2.">The answer should be 2 sin(2x) + c</li>
+        <li data-why="The integral of cosine is a sine, not a cosine. Differentiate &minus;(1/2) cos(2x) and you get sin(2x).">The answer should be &minus;(1/2) cos(2x) + c</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate her answer.</li><li>Which of sine and cosine has the minus sign in its integral?</li></ol>
+      <div class="solution"><p>Her answer differentiates to {m:-frac(1, 2)*2 cos(2x)=-cos(2x)}. The integral of {m:cos(2x)} is {m:frac(1, 2) sin(2x)+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> &ldquo;{m:int(0, frac(3*pi, 4)) sec^2 x dx=tan(frac(3*pi, 4))-tan 0=-1}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The curve has an asymptote at x = &pi;/2, between the limits, so tan x cannot be used between 0 and 3&pi;/4</li>
+        <li data-why="The tangent of 3&pi;/4 is &minus;1. The working fails for another reason: there is an asymptote at &pi;/2, between the limits.">tan(3&pi;/4) is not &minus;1</li>
+        <li data-why="The integral of sec^2 x is tan x. It is not sec x. The problem is the asymptote at &pi;/2.">The integral of sec^2 x is sec x</li>
+      </ul>
+      <ol class="ladder"><li>Where does the curve {m:y=sec^2 x} have an asymptote? Is that value between 0 and {m:frac(3*pi, 4)}?</li><li>A square is never negative, so can the area be {m:-1}?</li></ol>
+      <div class="solution"><p>{m:cos(frac(pi, 2))=0}, so {m:sec^2 x} has an asymptote at {m:x=frac(pi, 2)}, which is between 0 and {m:frac(3*pi, 4)}. The integral cannot be found by putting in the limits. A function that is never negative cannot give {m:-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> &ldquo;{m:int() frac(1, 4x-3) dx=ln(abs(4x-3))+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not divide by a = 4. The answer is (1/4) ln|4x &minus; 3| + c</li>
+        <li data-why="The factor is 1/a, not a. Differentiate 4 ln|4x &minus; 3| and you get 16/(4x &minus; 3), which is 16 times too big.">The answer should be 4 ln|4x &minus; 3| + c</li>
+        <li data-why="The integral of 1/(4x &minus; 3) is a logarithm of the whole denominator 4x &minus; 3, not of x on its own.">The answer should be ln|x| + c</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate his answer. What do you get?</li><li>Compare with {m:frac(1, 4x-3)}.</li></ol>
+      <div class="solution"><p>His answer differentiates to {m:frac(4, 4x-3)}, which is 4 times {m:frac(1, 4x-3)}. So divide by 4: {m:frac(1, 4) ln(abs(4x-3))+c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> &ldquo;{m:int() cos^2(2x) dx=frac(cos^3(2x), 6)+c}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The power rule is for powers of x, not of cos 2x. Use cos&sup2;(2x) = (1 + cos 4x)/2 first</li>
+        <li data-why="The integral of cos^2(2x) is not a sine squared. Differentiate sin^2(2x) / 4 and you get sin(2x) cos(2x), which is not cos^2(2x).">The answer should be sin^2(2x) / 4 + c</li>
+        <li data-why="The calculation of the integral does not need a calculator. The mistake is in the method: the power rule does not work on cos 2x.">She should have used the calculator in degree mode</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate her answer. Do you get {m:cos^2(2x)}?</li><li>Which identity turns a square into a plain cosine?</li></ol>
+      <div class="solution"><p>Her answer differentiates to {m:-cos^2(2x) sin(2x)}. The correct method is {m:cos^2(2x)=frac(1+cos(4x), 2)}, which gives {m:frac(x, 2)+frac(1, 8) sin(4x)+c}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3+3ln2;3ln2+3;3+3ln(2);3ln(2)+3;3+ln8;ln8+3;3+ln(8);ln(8)+3" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(1, 2) (frac(3, x)+2x) dx}. Type it like 4+5ln3.</p>
+      <ol class="ladder"><li>Integrate each term with its own rule. The second term is a power of x.</li><li>Put in the limits, and use {m:ln 1=0}.</li></ol>
+      <ul class="wrong"><li data-if="5.08;5.079;5.0794">That is the decimal value. The question asks for an exact answer, so leave {m:ln 2} in it.</li><li data-if="3ln2;3ln(2);ln8;ln(8)">You left out the second term. The integral of {m:2x} is {m:x^2}, and between 1 and 2 it adds {m:4-1}.</li><li data-if="3+ln2;ln2+3;3+ln(2);ln(2)+3">You did not multiply the logarithm by 3. The integral of {m:frac(3, x)} is {m:3 ln x}.</li></ul>
+      <div class="solution"><p>{m:F(x)=3 ln x+x^2}. {m:F(2)=3 ln 2+4} and {m:F(1)=0+1}. So the value is {m:3 ln 2+4-1=3+3 ln 2}.</p></div>
+    </div>
+    <div class="q" data-answers="6tan(x/2)+2cos(2x)+c;2cos(2x)+6tan(x/2)+c;6tan(x/2)+2cos2x+c;2cos2x+6tan(x/2)+c;6tan(0.5x)+2cos(2x)+c;6tan((1/2)x)+2cos(2x)+c;2cos(2x)+6tan(0.5x)+c;2cos(2x)+6tan((1/2)x)+c;c+6tan(x/2)+2cos(2x);c+2cos(2x)+6tan(x/2);c+6tan(x/2)+2cos2x;c+2cos2x+6tan(x/2);c+6tan(0.5x)+2cos(2x);c+6tan((1/2)x)+2cos(2x);c+2cos(2x)+6tan(0.5x);c+2cos(2x)+6tan((1/2)x)" data-mode="value">
+      <p class="qtext">Find the integral below. Include + c. Type it like 4tan(x/3)+5cos(x)+c. {md:int() (3 sec^2(frac(x, 2))-4 sin(2x)) dx}</p>
+      <ol class="ladder"><li>Integrate each term with its own rule. The first has a fraction for k.</li><li>The integral of sine has a minus sign, and the term already has one.</li></ol>
+      <ul class="wrong"><li data-if="6tan(x/2)-2cos(2x)+c;-2cos(2x)+6tan(x/2)+c;6tan(x/2)-2cos2x+c;-2cos2x+6tan(x/2)+c">You lost a minus sign. The integral of {m:-4 sin(2x)} is {m:-4*(-frac(1, 2)) cos(2x)}, and two minus signs make a plus.</li><li data-if="(3/2)tan(x/2)+2cos(2x)+c;1.5tan(x/2)+2cos(2x)+c;2cos(2x)+(3/2)tan(x/2)+c;(3/2)tan(x/2)+2cos2x+c;2cos2x+(3/2)tan(x/2)+c">You multiplied by {m:frac(1, 2)} in the first term. Here {m:k=frac(1, 2)}, and dividing by {m:frac(1, 2)} is the same as multiplying by 2.</li></ul>
+      <div class="solution"><p>{m:int() 3 sec^2(frac(x, 2)) dx=frac(3, frac(1, 2)) tan(frac(x, 2))=6 tan(frac(x, 2))} and {m:int() (-4 sin(2x)) dx=-4*(-frac(1, 2)) cos(2x)=2 cos(2x)}. So the integral is {m:6 tan(frac(x, 2))+2 cos(2x)+c}.</p></div>
+    </div>
+    <div class="q" data-answers="8ln2;8ln(2);ln256;ln(256)" data-mode="value">
+      <p class="qtext">Find the exact area under the curve {m:y=frac(8, x)} from {m:x=1} to {m:x=2}. Type it like 7ln3.</p>
+      <ol class="ladder"><li>The area is the integral between the limits. Integrate, then put in the limits.</li><li>Use {m:ln 1=0}.</li></ol>
+      <ul class="wrong"><li data-if="5.55;5.545;5.5452">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li><li data-if="0;8ln1">You subtracted the numbers inside the logarithm: {m:2-1=1}, and {m:ln 1=0}. Subtract the values {m:8 ln 2} and {m:8 ln 1} instead.</li></ul>
+      <div class="solution"><p>{m:int(1, 2) frac(8, x) dx=8 ln 2-8 ln 1=8 ln 2}. This is also {m:ln 256}, and about 5.55.</p></div>
+    </div>
+    <div class="q" data-answers="3sqrt(2)/2;(3/2)sqrt(2);3/2sqrt(2);3sqrt2/2;(3sqrt2)/2;(3/2)sqrt2;3&radic;2/2;(3/2)&radic;2" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 8)) 6 cos(2x) dx}. Type it like 5sqrt(3)/4.</p>
+      <ol class="ladder"><li>Integrate first. Divide by k.</li><li>The angle at the upper limit is a standard angle.</li></ol>
+      <ul class="wrong"><li data-if="2.12;2.121;2.1213">That is the decimal value. The question asks for an exact answer, so leave it as a surd.</li><li data-if="3sqrt(2);3sqrt2;3&radic;2">You did not divide by k = 2. The integral of {m:6 cos(2x)} is {m:3 sin(2x)}.</li></ul>
+      <div class="solution"><p>{m:F(x)=3 sin(2x)}. {m:F(frac(pi, 8))=3 sin(frac(pi, 4))=frac(3*sqrt(2), 2)} and {m:F(0)=0}. So the value is {m:frac(3*sqrt(2), 2)}, about 2.12.</p></div>
+    </div>
+    <div class="q" data-answers="9-4cos(3x);-4cos(3x)+9;9-4cos3x;-4cos3x+9" data-mode="value">
+      <p class="qtext">A curve has gradient {m:frac(dy, dx)=12 sin(3x)} and passes through the point {m:(0, 5)}. Find the equation of the curve. Type only the right-hand side, like 2sin(x)+6.</p>
+      <ol class="ladder"><li>Integrate to get a general equation with + c.</li><li>Put {m:x=0} and {m:y=5} into it. Remember the value of {m:cos 0}.</li></ol>
+      <ul class="wrong"><li data-if="-4cos(3x)+5;5-4cos(3x);-4cos3x+5;5-4cos3x">You used c = 5, the y-value of the point. At {m:x=0}, {m:-4 cos 0=-4}, so {m:5=-4+c}.</li><li data-if="4cos(3x)+1;1+4cos(3x);4cos3x+1;1+4cos3x">You lost the minus sign. The integral of sine is minus cosine, so {m:int() 12 sin(3x) dx=-4 cos(3x)+c}.</li></ul>
+      <div class="solution"><p>{m:y=-frac(12, 3) cos(3x)+c=-4 cos(3x)+c}. At {m:(0, 5)}: {m:5=-4 cos 0+c=-4+c}, so {m:c=9}. The curve is {m:y=9-4 cos(3x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <div class="q" data-answers="(1/2)e^(2x)+2x+c;e^(2x)/2+2x+c;1/2e^(2x)+2x+c;2x+(1/2)e^(2x)+c;2x+e^(2x)/2+c;2x+1/2e^(2x)+c;0.5e^(2x)+2x+c;c+(1/2)e^(2x)+2x;c+e^(2x)/2+2x;c+1/2e^(2x)+2x;c+2x+(1/2)e^(2x);c+2x+e^(2x)/2;c+2x+1/2e^(2x);c+0.5e^(2x)+2x" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=e^(2x)+2}. The shaded region R is bounded by C, the x-axis, the y-axis and the line {m:x=ln 3}. Find {m:int() (e^(2x)+2) dx}. Include + c. Type it like 3e^(4x)+5x+c.</p>
+      <figure class="qfig-lg">{fig:integration-standard-q-exp}</figure>
+      <ol class="ladder"><li>Integrate each term. Divide the exponential term by k.</li><li>The integral of the constant 2 is {m:2x}.</li></ol>
+      <ul class="wrong"><li data-if="e^(2x)+2x+c;2x+e^(2x)+c">You did not divide the exponential term by k = 2. Differentiate your answer: the first term gives {m:2e^(2x)}.</li><li data-if="(1/2)e^(2x)+2x;e^(2x)/2+2x;1/2e^(2x)+2x;2x+(1/2)e^(2x);2x+e^(2x)/2;2x+1/2e^(2x);0.5e^(2x)+2x">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution">
+        <p>{m:int() e^(2x) dx=frac(1, 2) e^(2x)} and {m:int() 2 dx=2x}. So the integral is {m:frac(1, 2) e^(2x)+2x+c}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2) e^(2x)}</li><li><b>A1</b> for {m:frac(1, 2) e^(2x)+2x+c}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4+2ln3;2ln3+4;4+2ln(3);2ln(3)+4;4+ln9;ln9+4;4+ln(9);ln(9)+4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the exact area of the region R. Type it like 5+3ln2.</p>
+      <ol class="ladder"><li>Use your answer to part (a), without + c, and put in the limits {m:x=0} and {m:x=ln 3}.</li><li>Use {m:e^(2 ln 3)=e^(ln 9)}.</li></ol>
+      <ul class="wrong"><li data-if="6.2;6.20;6.197">That is the decimal value. The question asks for an exact answer, so leave {m:ln 3} in it.</li><li data-if="9/2+2ln3;4.5+2ln3;2ln3+9/2;2ln3+4.5;9/2+2ln(3);4.5+2ln(3)">You left out the value at the lower limit. At {m:x=0}, {m:frac(1, 2) e^0+0} is {m:frac(1, 2)}, and it is taken away.</li></ul>
+      <div class="solution">
+        <p>{m:F(x)=frac(1, 2) e^(2x)+2x}. {m:F(ln 3)=frac(1, 2) e^(2 ln 3)+2 ln 3=frac(9, 2)+2 ln 3} and {m:F(0)=frac(1, 2)}. So the area is {m:frac(9, 2)+2 ln 3-frac(1, 2)=4+2 ln 3}, about 6.20.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(ln 3)-F(0)}</li><li><b>B1</b> for {m:frac(1, 2) e^(2 ln 3)=frac(9, 2)}</li><li><b>A1</b> for {m:4+2 ln 3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(1/2)ln3;(1/2)ln(3);ln3/2;ln(3)/2;1/2ln3;1/2ln(3);0.5ln3;0.5ln(3);ln(sqrt(3));ln(sqrt3)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The line {m:y=5} meets the curve C at the point P. Find the exact x-coordinate of P. Type it like (1/3)ln 7.</p>
+      <ol class="ladder"><li>Put {m:y=5} into the equation of C and rearrange for {m:e^(2x)}.</li><li>Take natural logarithms of both sides.</li></ol>
+      <ul class="wrong"><li data-if="ln3;ln(3)">You left out the division by 2. From {m:e^(2x)=3}, taking logarithms gives {m:2x=ln 3}.</li><li data-if="0.55;0.549;0.5493">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
+      <div class="solution">
+        <p>{m:e^(2x)+2=5}, so {m:e^(2x)=3}. Then {m:2x=ln 3}, so {m:x=frac(1, 2) ln 3}, about 0.549.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(2x)=3}</li><li><b>M1</b> for {m:2x=ln 3}</li><li><b>A1</b> for {m:x=frac(1, 2) ln 3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2,-2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=4 sin^2 x}. The shaded region R is bounded by C, the x-axis and the line {m:x=frac(pi, 3)}. Write {m:4 sin^2 x} in the form {m:a+b cos(2x)}. Type the numbers a and b, in that order, like 1 and 3.</p>
+      <figure class="qfig-lg">{fig:integration-standard-q-trig}</figure>
+      <ol class="ladder"><li>Use the double-angle formula for {m:cos(2x)} that contains {m:sin^2 x}.</li><li>Multiply the whole formula by 4.</li></ol>
+      <ul class="wrong"><li data-if="-2,2">You swapped a and b. The form is {m:a+b cos(2x)}, so a is the number on its own and b is the number multiplying {m:cos(2x)}.</li><li data-if="2,2">You used the formula for cosine squared. For sine squared the sign in front of {m:cos(2x)} is minus.</li></ul>
+      <div class="solution">
+        <p>{m:sin^2 x=frac(1-cos(2x), 2)}, so {m:4 sin^2 x=2-2 cos(2x)}. So {m:a=2} and {m:b=-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sin^2 x=frac(1-cos(2x), 2)}</li><li><b>A1</b> for {m:a=2} and {m:b=-2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2pi/3-sqrt(3)/2;2pi/3-sqrt3/2;(2pi)/3-sqrt(3)/2;2/3pi-sqrt(3)/2;(2/3)pi-sqrt(3)/2;-sqrt(3)/2+2pi/3;2pi/3-(1/2)sqrt(3);2pi/3-&radic;3/2" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the exact area of the region R. Type it like 3pi/4-sqrt(2)/5.</p>
+      <ol class="ladder"><li>Integrate your answer to part (a) from 0 to {m:frac(pi, 3)}. Divide the cosine term by k.</li><li>At the upper limit, the angle {m:2x} is {m:frac(2*pi, 3)}, and its sine is a surd.</li></ol>
+      <ul class="wrong"><li data-if="2pi/3+sqrt(3)/2;2pi/3+sqrt3/2;(2pi)/3+sqrt(3)/2;2/3pi+sqrt(3)/2;(2/3)pi+sqrt(3)/2;sqrt(3)/2+2pi/3">You added the sine term. The integral is {m:2x-sin(2x)}, and {m:sin(frac(2*pi, 3))} is subtracted.</li><li data-if="2pi/3;(2pi)/3;2/3pi;(2/3)pi">You left out the second term. The integral of {m:2 cos(2x)} is {m:sin(2x)}, which is not 0 at the upper limit.</li><li data-if="1.23;1.228;1.2284">That is the decimal value. The question asks for an exact answer, so leave {m:pi} and the surd in it.</li></ul>
+      <div class="solution">
+        <p>{m:int(0, frac(pi, 3)) (2-2 cos(2x)) dx=[2x-sin(2x)]_0^(pi/3)}. At the upper limit, {m:2*frac(pi, 3)-sin(frac(2*pi, 3))=frac(2*pi, 3)-frac(sqrt(3), 2)}. At the lower limit the value is 0. So the area is {m:frac(2*pi, 3)-frac(sqrt(3), 2)}, about 1.23.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2x-sin(2x)} as the integral</li><li><b>M1</b> for putting in {m:x=frac(pi, 3)}</li><li><b>B1</b> for {m:sin(frac(2*pi, 3))=frac(sqrt(3), 2)}</li><li><b>A1</b> for {m:frac(2*pi, 3)-frac(sqrt(3), 2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the gradient of the curve C at {m:x=frac(pi, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>Use the form from part (a), and differentiate it.</li><li>The derivative of cosine has a minus sign, and k comes down.</li></ol>
+      <ul class="wrong"><li data-if="-4">You lost a minus sign. {m:-2 cos(2x)} differentiates to {m:-2*(-2 sin(2x))}, and the two minus signs make a plus.</li><li data-if="2">If you left out the factor k = 2: the derivative of {m:cos(2x)} is {m:-2 sin(2x)}. If you worked out y at {m:x=frac(pi, 4)}, that is the height of the curve, not its gradient.</li></ul>
+      <div class="solution">
+        <p>{m:y=2-2 cos(2x)}, so {m:frac(dy, dx)=4 sin(2x)}. At {m:x=frac(pi, 4)}, {m:sin(frac(pi, 2))=1}. So the gradient is 4.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:cos(2x)}</li><li><b>A1</b> for {m:frac(dy, dx)=4 sin(2x)}</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3ln(x^2+4)+c;3ln(4+x^2)+c;3ln|x^2+4|+c;3ln|4+x^2|+c;c+3ln(x^2+4);c+3ln(4+x^2);c+3ln|x^2+4|;c+3ln|4+x^2|" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=frac(6x, x^2+4)}, for {m:x>=0}. The shaded region R is bounded by C, the x-axis and the line {m:x=2}. Find {m:int() frac(6x, x^2+4) dx}. Include + c. Type it like 2ln(x^2+9)+c.</p>
+      <figure class="qfig-lg">{fig:integration-standard-q-ratio}</figure>
+      <ol class="ladder"><li>Differentiate the denominator and compare with the numerator.</li><li>The numerator is a constant multiple of that derivative.</li></ol>
+      <ul class="wrong"><li data-if="ln(x^2+4)+c;ln|x^2+4|+c;ln(4+x^2)+c;ln|4+x^2|+c">You left out the factor. The derivative of the denominator is {m:2x}, and the numerator {m:6x} is 3 times that.</li><li data-if="6ln(x^2+4)+c;6ln|x^2+4|+c">You used the multiplier 6 from the numerator. The numerator is 3 times the derivative of the denominator, so the factor is 3.</li><li data-if="3ln(x^2+4);3ln|x^2+4|;3ln(4+x^2)">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution">
+        <p>The derivative of {m:x^2+4} is {m:2x}, and {m:6x=3*2x}. So the integral is {m:3 ln(x^2+4)+c}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a logarithm of {m:x^2+4}</li><li><b>A1</b> for {m:3 ln(x^2+4)+c}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3ln2;3ln(2);ln8;ln(8)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the exact area of the region R. Type it like 5ln3.</p>
+      <ol class="ladder"><li>Use your answer to part (a), without + c, and put in the limits.</li><li>Use a log law to combine the two logarithms.</li></ol>
+      <ul class="wrong"><li data-if="3ln8;3ln(8)">You left out the value at the lower limit. At {m:x=0} the denominator is 4, and {m:3 ln 4} is taken away.</li><li data-if="2.08;2.079;2.0794">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
+      <div class="solution">
+        <p>{m:F(x)=3 ln(x^2+4)}. {m:F(2)=3 ln 8} and {m:F(0)=3 ln 4}. So the area is {m:3 ln 8-3 ln 4=3 ln(frac(8, 4))=3 ln 2}, about 2.08.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F(2)-F(0)=3 ln 8-3 ln 4}</li><li><b>M1</b> for using a log law: {m:3 ln(frac(8, 4))}</li><li><b>A1</b> for {m:3 ln 2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The area of R can be written as {m:ln k}, where k is a number. Find k. Type only the number.</p>
+      <ol class="ladder"><li>Use the power law of logarithms on your answer to part (b).</li><li>A multiple in front of a logarithm becomes a power inside it.</li></ol>
+      <ul class="wrong"><li data-if="6">You multiplied 3 by 2. The power law says {m:a ln b=ln(b^a)}, so the 3 becomes a power of 2.</li></ul>
+      <div class="solution">
+        <p>{m:3 ln 2=ln(2^3)=ln 8}, so {m:k=8}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3 ln 2=ln(2^3)}</li><li><b>A1</b> for {m:k=8}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2tan(2x)-8x;-8x+2tan(2x);2tan2x-8x;-8x+2tan2x" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] A curve D has gradient {m:frac(dy, dx)=4 sec^2(2x)-8}, for {m:-frac(pi, 4)<x<frac(pi, 4)}. The curve passes through the origin. Find the equation of D. Type only the right-hand side, like 3tan(x)-7x.</p>
+      <ol class="ladder"><li>Integrate each term, with + c. Divide the first term by k.</li><li>Put in the point {m:(0, 0)} to find c.</li></ol>
+      <ul class="wrong"><li data-if="4tan(2x)-8x;-8x+4tan(2x);4tan2x-8x;-8x+4tan2x">You did not divide the first term by k = 2. Differentiate your answer: the first term gives {m:8 sec^2(2x)}.</li><li data-if="2tan(2x)-8x+c;-8x+2tan(2x)+c;2tan2x-8x+c;-8x+2tan2x+c">The curve passes through the origin, so c can be worked out. Put {m:x=0} and {m:y=0} into the equation, to find c, and write it as a number.</li></ul>
+      <div class="solution">
+        <p>{m:y=frac(4, 2) tan(2x)-8x+c=2 tan(2x)-8x+c}. At {m:(0, 0)}: {m:0=0-0+c}, so {m:c=0}. The curve is {m:y=2 tan(2x)-8x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tan(2x)} in the integral</li><li><b>A1</b> for {m:2 tan(2x)-8x+c}</li><li><b>B1</b> for {m:c=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2-pi;-pi+2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The curve D has two stationary points. Find the exact y-coordinate of the stationary point where {m:x>0}. Type it like 3-pi.</p>
+      <ol class="ladder"><li>Set the gradient to 0, and solve for {m:sec^2(2x)}, then for {m:cos(2x)}.</li><li>Use the range of x in the question, then put the x-value into the equation of D.</li></ol>
+      <ul class="wrong"><li data-if="pi-2;-2+pi">That is the y-coordinate of the other stationary point, where {m:x<0}. The question asks for the one with {m:x>0}.</li><li data-if="2+pi;pi+2">You lost a minus sign. At the stationary point, {m:-8x=-pi}, so {m:y=2-pi}.</li><li data-if="-1.14;-1.142;-1.1416">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li></ul>
+      <div class="solution">
+        <p>{m:4 sec^2(2x)=8}, so {m:sec^2(2x)=2} and {m:cos^2(2x)=frac(1, 2)}. In the range, {m:cos(2x)>0}, so {m:cos(2x)=frac(1, sqrt(2))} and {m:2x=frac(pi, 4)} for {m:x>0}. Then {m:x=frac(pi, 8)} and {m:y=2 tan(frac(pi, 4))-pi=2-pi}.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting the gradient to 0</li><li><b>A1</b> for {m:x=frac(pi, 8)}</li><li><b>A1</b> for {m:y=2-pi}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the gradient of the curve D at {m:x=frac(pi, 6)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=frac(pi, 6)} into the gradient function.</li><li>The angle {m:2x} is a standard angle. Find its secant, then square it.</li></ol>
+      <ul class="wrong"><li data-if="-7">You used {m:cos^2} instead of {m:sec^2}. The secant is 1 over the cosine, so {m:sec^2(frac(pi, 3))=4}, not {m:frac(1, 4)}.</li><li data-if="0">You did not square the secant. {m:sec(frac(pi, 3))=2}, but the gradient needs {m:sec^2}, which is 4.</li></ul>
+      <div class="solution">
+        <p>{m:sec^2(frac(pi, 3))=frac(1, cos^2(pi/3))=frac(1, 1/4)=4}. So the gradient is {m:4*4-8=8}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sec^2(frac(pi, 3))}</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why integrating is differentiating backwards.</b> If {m:F'(x)=f(x)}, then F is an antiderivative of f. So each derivative from <a href="differentiation-standard.html">Differentiating standard functions</a> gives an integral. A rule such as {m:int() e^(kx) dx=frac(1, k) e^(kx)+c} is checked in one line, by differentiating the right-hand side.</li>
+      <li><b>Why k goes underneath.</b> Differentiating {m:e^(kx)} multiplies by k. Integrating must undo that, so it divides by k. The same is true for {m:sin(kx)}, {m:cos(kx)}, {m:sec^2(kx)} and {m:frac(1, a x+b)}. This is the simplest case of the reverse chain rule. It works only when the inside of the function is a straight line {m:kx} or {m:a x+b}.</li>
+      <li><b>Why the logarithm has a modulus.</b> The function {m:frac(1, x)} exists for both positive and negative x, but {m:ln x} exists only for {m:x>0}. For {m:x<0}, the graph of {m:ln(abs(x))} is the mirror image of {m:ln x} in the y-axis, so its gradient at x is {m:frac(1, x)}. This is why {m:int() frac(1, x) dx=ln(abs(x))+c} on each side of 0.</li>
+      <li><b>Why a definite integral cannot cross an asymptote.</b> Near {m:x=0}, the area under {m:frac(1, x)} grows without limit. Putting the limits into {m:ln(abs(x))} across 0 would give a number, but that number does not measure any area. The same happens for {m:sec^2 x} across {m:x=frac(pi, 2)}.</li>
+      <li><b>Why {m:frac(f'(x), f(x))} gives a logarithm.</b> For a small h, {m:f(x+h)~=f(x)+f'(x) h}, so {m:ln f(x+h)-ln f(x)=ln(frac(f(x+h), f(x)))~=ln(1+frac(f'(x) h, f(x)))~=frac(f'(x) h, f(x))}. The change in {m:ln f} per unit of h is {m:frac(f'(x), f(x))}. This uses {m:ln(1+t)~=t} for small t, because the gradient of {m:y=ln x} at {m:x=1} is 1 and {m:ln 1=0}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. The proof is complete with the chain rule, on a later page.</li>
+      <li><b>Why {m:cos^2 x} integrates to {m:frac(x, 2)} plus a wave.</b> {m:cos^2 x=frac(1+cos(2x), 2)}. The constant {m:frac(1, 2)} integrates to {m:frac(x, 2)}, which grows steadily. The wave {m:frac(1, 2) cos(2x)} goes up and down, and its integral stays small. So the area under {m:cos^2 x} over many waves is close to {m:frac(x, 2)}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting + c in an integral without limits. A definite integral has no + c.</li>
+      <li>Multiplying by k instead of dividing: the integral of {m:e^(3x)} is {m:frac(1, 3) e^(3x)}, not {m:3e^(3x)}.</li>
+      <li>Using the power rule on {m:e^x} or on {m:frac(1, x)}. The variable in {m:e^x} is in the power, and {m:x^(-1)} needs {m:ln(abs(x))}.</li>
+      <li>Taking the logarithm of a negative number. Use the modulus: {m:ln(abs(x))}.</li>
+      <li>Putting a minus sign in the integral of cosine. The minus sign belongs to the integral of sine.</li>
+      <li>Using sine and cosine rules with the calculator in degree mode, or with x in degrees. The rules need radians.</li>
+      <li>Putting the limits into {m:sec^2 x} instead of into its integral {m:tan x}. And crossing an asymptote such as {m:x=frac(pi, 2)}.</li>
+      <li>Using the rule for {m:frac(f'(x), f(x))} when the numerator is not a constant multiple of the derivative of the denominator. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}.</li>
+      <li>Integrating {m:cos^2 x} as {m:frac(cos^3 x, 3)}. Use the double-angle formula instead.</li>
+      <li>Subtracting inside a logarithm: {m:ln 8-ln 2} is {m:ln 4}, not {m:ln 6}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="integration-standard">
+      <li><label><input type="checkbox"> integrate {m:e^(kx)}, {m:frac(1, x)}, {m:frac(1, a x+b)}, {m:sin(kx)}, {m:cos(kx)} and {m:sec^2(kx)}, and say what each condition is</label></li>
+      <li><label><input type="checkbox"> write + c for an integral without limits, and find c from a point on the curve</label></li>
+      <li><label><input type="checkbox"> work out a definite integral of these functions, with exact answers, in radians</label></li>
+      <li><label><input type="checkbox"> use the modulus in {m:ln(abs(x))}, and say why a definite integral of {m:frac(1, x)} cannot cross 0</label></li>
+      <li><label><input type="checkbox"> integrate {m:frac(f'(x), f(x))}, including a constant multiple of the derivative</label></li>
+      <li><label><input type="checkbox"> integrate {m:cos^2(kx)} and {m:sin^2(kx)} with the double-angle formulae</label></li>
+      <li><label><input type="checkbox"> expand or split first, and check an integral by differentiating it</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>In Integration by substitution you meet the full reverse chain rule, for integrals such as {m:int() 2x e^(x^2) dx}, where the inside of the function is not a straight line. In Integration by parts you integrate a product such as {m:x e^x}, and you find {m:int() ln x dx}. In Integrating with partial fractions you split a fraction into pieces, most of which use the rule for {m:frac(1, a x+b)}. In Further Pure and at university, {m:int() e^(kx) dx=frac(1, k) e^(kx)} works for complex k, and it turns the sine and cosine rules into one rule. The integral of {m:frac(1, x)} also gives the first example of an improper integral: the area under {m:frac(1, x)} from 1 to infinity is not finite, because {m:ln x} has no upper limit. And integrals such as {m:int(0, 2*pi) cos^2 x dx=pi} are the start of Fourier series.</p>
+    <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

@@ -1,0 +1,36 @@
+// Single source of truth for what each page in the main nav should look
+// like. Used by both the nav-behaviour specs and the per-page content specs.
+export interface SitePage {
+  /** Path served by the static test server, e.g. "/teachers.html". */
+  path: string;
+  /** Visible text of this page's link in the main nav / footer. */
+  navLabel: string;
+  /** Substring expected in <title>. */
+  titleContains: string;
+  /** Text expected in the page's <h1>. */
+  heading: RegExp;
+}
+
+export const PAGES: SitePage[] = [
+  {
+    path: '/index.html',
+    navLabel: 'Home',
+    titleContains: 'Free Online Maths Courses',
+    heading: /Free online maths courses, from primary school to GCSE/i,
+  },
+  {
+    path: '/courses/',
+    navLabel: 'Courses',
+    titleContains: 'Courses \| Maths Courses',
+    heading: /Choose a maths course/i,
+  },
+  {
+    path: '/teachers.html',
+    navLabel: 'Teachers',
+    titleContains: 'For Teachers',
+    heading: /Free maths courses to teach from/i,
+  },
+];
+
+// Every generated page, used by specs that should run against literally everything (footer, canonical URLs).
+export const ALL_PAGES: SitePage[] = [...PAGES];

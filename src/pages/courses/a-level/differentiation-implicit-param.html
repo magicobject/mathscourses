@@ -1,0 +1,918 @@
+<main class="book strand-al-differentiation" data-book-page="topic" data-topic="differentiation-implicit-param" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Differentiation &middot; Year 2</span>
+      <h1>Implicit and parametric differentiation</h1>
+      <p class="lead">So far every curve you have differentiated had y on its own, as in {m:y=x^2+1}. Two kinds of curve do not. The first is written as one equation that mixes x and y, such as the circle {m:x^2+y^2=25}. The second is drawn by a moving point, with x and y each given by a third letter, such as {m:x=t^2} and {m:y=2t}. This page shows you how to find the gradient of both, how to write the equation of a tangent or a normal, and how to find the points where the tangent is flat or upright. It ends by turning a sentence about a rate of change into an equation, which is the first step in solving a differential equation. Angles are in radians throughout.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Integration by substitution, where you change the letter and need dx in terms of dt, and in Differential equations, where you solve the equations you learn to write on this page. Exam papers set implicit and parametric curves in the same question as tangents, normals and stationary points.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Implicit and parametric differentiation</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on two earlier pages: <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a> and <a href="parametric.html">Parametric equations</a>. Implicit differentiation is the chain rule and the product rule used on an equation. Parametric differentiation is the chain rule used on a curve drawn by a moving point. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>What to learn and what is given.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. This page has no formula that your formula booklet gives you. The chain rule and the product rule are on the list to learn. The rule for a parametric curve is rebuilt from the chain rule in the lesson that uses it. Angles are in radians: set your own calculator to radians, so the screen shows RAD or R. On this page&rsquo;s calculator, press RAD in the DEG | RAD switch. Type only the answer, without dy/dx = in front. Put brackets round a power or an angle that has more than one symbol: type (2x-5)^2 and sin(3x).</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first four questions use <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a> and <a href="parametric.html">Parametric equations</a>. The recap below uses two older pages.</p>
+    <p><a href="#s-1-differentiating-a-term-in-y">Skip to the lesson</a></p>
+    <div class="q" data-answers="6(2x-5)^2;6(-5+2x)^2" data-mode="exact">
+      <p class="qtext">Find {m:frac(dy, dx)} for {m:y=(2x-5)^3}. Type it like 4(3x+1)^2.</p>
+      <ol class="ladder"><li>Differentiate the outside function first, then multiply by the derivative of the inside. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The inside of the bracket is a straight line in x, so its derivative is a number.</li></ol>
+      <ul class="wrong"><li data-if="3(2x-5)^2;3(-5+2x)^2">You did not multiply by the derivative of the inside. The chain rule needs that factor.</li><li data-if="6(2x-5)^3;6(-5+2x)^3">You did not lower the power. The power 3 becomes 2 when you differentiate.</li></ul>
+      <div class="solution"><p>The outside is the cube and the inside is {m:2x-5}. So {m:frac(dy, dx)=3(2x-5)^2*2=6(2x-5)^2}.</p></div>
+    </div>
+    <div class="q" data-answers="x^2/4;(x^2)/4;0.25x^2;1/4x^2;(1/4)x^2" data-mode="exact">
+      <p class="qtext">A curve has {m:x=2t} and {m:y=t^2}. Write y in terms of x. Type it like 3x^2+1.</p>
+      <ol class="ladder"><li>Make t the subject of {m:x=2t}, then put it into {m:y=t^2}. See <a href="parametric.html">Parametric equations</a>.</li><li>Square the whole of the expression for t, including the number.</li></ol>
+      <ul class="wrong"><li data-if="x^2/2;(x^2)/2;0.5x^2;1/2x^2">You found {m:t=frac(x, 2)} correctly, then squared only the x. The 2 in the denominator must be squared too.</li></ul>
+      <div class="solution"><p>{m:t=frac(x, 2)}, so {m:y=(frac(x, 2))^2=frac(x^2, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the derivative of {m:e^(3x)} with respect to x?</p>
+      <ul class="options">
+        <li data-correct>3e^(3x)</li>
+        <li data-why="The chain rule needs the derivative of the inside, 3x, which is 3. Leaving it out gives the wrong answer.">e^(3x)</li>
+        <li data-why="The power rule is for x to a power. Here the power is the variable, and the derivative of e to the power kx is k times the same expression.">3x e^(3x-1)</li>
+      </ul>
+      <ol class="ladder"><li>Use the chain rule: the derivative of an exponential is the same exponential, times the derivative of its power.</li><li>See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li></ol>
+      <div class="solution"><p>The derivative of {m:e^(3x)} is {m:3e^(3x)}.</p></div>
+    </div>
+    <div class="q" data-answers="-5/2;-2.5" data-mode="value">
+      <p class="qtext">The tangent to a curve at a point has gradient {m:frac(2, 5)}. Find the gradient of the normal at that point. Type it like 3/4.</p>
+      <ol class="ladder"><li>The tangent and the normal are at right angles, so the product of their gradients is {m:-1}.</li><li>See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li></ol>
+      <ul class="wrong"><li data-if="5/2;2.5">You turned the fraction upside down but did not change the sign. The product of the gradients is negative.</li><li data-if="-2/5;-0.4">You changed the sign but did not turn the fraction upside down.</li></ul>
+      <div class="solution"><p>The product of the gradients is {m:-1}. So the normal has gradient {m:-frac(5, 2)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="y=-2x+7;-2x+7;7-2x;y=7-2x" data-mode="exact">
+      <p class="qtext">Find the equation of the line with gradient {m:-2} through the point (1, 5). Type it like y=5x+2.</p>
+      <ol class="ladder"><li>Use {m:y-y_1=m(x-x_1)}, with {m:m=-2}.</li><li>Multiply out the bracket, then add the {m:y_1} term to both sides. See <a href="straight-lines.html">Straight lines</a>.</li></ol>
+      <ul class="wrong"><li data-if="y=-2x+2;-2x+2;2-2x;y=2-2x">You wrote {m:y=-2(x-1)} and left out the 5. The 5 comes from {m:y-5} and must be added back.</li></ul>
+      <div class="solution"><p>{m:y-5=-2(x-1)}, so {m:y=-2x+2+5=-2x+7}.</p></div>
+    </div>
+    <div class="q" data-answers="-1 or 1;1 or -1" data-mode="value">
+      <p class="qtext">Solve {m:3t^2-3=0}. Type the solutions like 2 or 5.</p>
+      <ol class="ladder"><li>Divide both sides by 3.</li><li>A number squared can come from a positive or a negative number. See <a href="quadratics.html">Quadratics</a>.</li></ol>
+      <ul class="wrong"><li data-if="1">You found one solution. The equation {m:t^2=1} has a negative solution as well.</li></ul>
+      <div class="solution"><p>{m:3t^2=3}, so {m:t^2=1} and {m:t=1} or {m:t=-1}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Differentiating a term in y</h2>
+    <p>Until now the equation of a curve has had y on its own, such as {m:y=x^2+1}. Many curves are not written like that. The circle {m:x^2+y^2=25} mixes x and y in one equation. An equation like this is called <b>implicit</b>, because y is hidden inside it. You can find the gradient without first making y the subject. This is {term:implicit-differentiation|implicit differentiation}.</p>
+    <p>The idea is that y depends on x along the curve. So {m:y^2} is a function of a function: square y, where y is itself a function of x. The {term:chain-rule|chain rule} says to differentiate the outside, then multiply by the derivative of the inside. The outside is the squaring. The inside is y, and its derivative is {m:frac(dy, dx)}. So the derivative of {m:y^2} is {m:2y frac(dy, dx)}.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-circle}<figcaption>The circle {m:x^2+y^2=25}, with its tangent at the point (3, 4). The gradient of that tangent comes from differentiating the equation. You do not need to solve it for y.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> differentiating a term in y. <b>[Learn]</b> (the chain rule)</p>
+      <ul class="tick">
+        <li>To differentiate a term in y with respect to x, differentiate it as if y were the variable, then multiply by {m:frac(dy, dx)}.</li>
+        <li>{m:frac(d, dx)(y^n)=n y^(n-1) frac(dy, dx)}</li>
+        <li>{m:frac(d, dx)(ln y)=frac(1, y) frac(dy, dx)} and {m:frac(d, dx)(e^y)=e^y frac(dy, dx)}</li>
+        <li>{m:frac(d, dx)(sin y)=cos y frac(dy, dx)}, with y in radians.</li>
+        <li>A term in x alone is differentiated as usual, with no {m:frac(dy, dx)}. A number on its own differentiates to 0.</li>
+        <li>Differentiate both sides of the equation with respect to x. Then solve for {m:frac(dy, dx)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of y</h3>
+      <p>Differentiate {m:y^3} with respect to x.</p>
+      <ol class="steps">
+        <li>The outside function is the cube. Its derivative is {m:3y^2}.</li>
+        <li>The inside is y, and its derivative is {m:frac(dy, dx)}. Multiply the two.</li>
+        <li>So {m:frac(d, dx)(y^3)=3y^2 frac(dy, dx)}.</li>
+      </ol>
+      <!-- No figure: this is one step of algebra, and the circle above shows the whole method. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential in y</h3>
+      <p>Differentiate {m:e^(2y)} with respect to x.</p>
+      <ol class="steps">
+        <li>The outside is the exponential. Its derivative is the same, {m:e^(2y)}.</li>
+        <li>The inside is {m:2y}, and its derivative is {m:2 frac(dy, dx)}.</li>
+        <li>So {m:frac(d, dx)(e^(2y))=2e^(2y) frac(dy, dx)}.</li>
+      </ol>
+      <!-- No figure: this is one step of algebra. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the circle</h3>
+      <p>Find {m:frac(dy, dx)} for the curve {m:x^2+y^2=25}.</p>
+      <ol class="steps">
+        <li>Differentiate each term with respect to x: {m:2x+2y frac(dy, dx)=0}. The 25 is a number, so it differentiates to 0.</li>
+        <li>Move the term in x across: {m:2y frac(dy, dx)=-2x}.</li>
+        <li>Divide by {m:2y}: {m:frac(dy, dx)=-frac(x, y)}.</li>
+        <li>At the point (3, 4) the gradient is {m:-frac(3, 4)}. This agrees with the circle: the radius from the origin to (3, 4) has gradient {m:frac(4, 3)}, and the tangent is at right angles to the radius.</li>
+      </ol>
+      <!-- The figure above shows this circle and its tangent at (3, 4). The answer has x and y in it, so you need both coordinates of a point to get a number. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:frac(dy, dx)} for the curve {m:x^2+y^3=12}.</p>
+      <ol class="steps">
+        <li>Differentiate each term: {m:2x+}<span class="blank" data-answers="3y^2">___</span>{m:frac(dy, dx)=0}.</li>
+        <li>Move {m:2x} across: {m:3y^2 frac(dy, dx)=}<span class="blank" data-answers="-2x">___</span>.</li>
+        <li>Divide by {m:3y^2}: {m:frac(dy, dx)=}<span class="blank" data-mode="exact" data-answers="-2x/(3y^2);-(2x)/(3y^2);(-2x)/(3y^2)">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=-frac(2x, 3y^2)}. The derivative of {m:y^3} is {m:3y^2 frac(dy, dx)}, which is the chain rule.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: differentiating a term in y</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the derivative of {m:y^3} with respect to x?</p>
+      <ul class="options">
+        <li data-correct>3y^2 dy/dx</li>
+        <li data-why="That is the derivative with respect to y. When you differentiate with respect to x, the chain rule adds a factor of dy/dx.">3y^2</li>
+        <li data-why="The power rule changes the power of y. It does not change the letter, so the term stays in y.">3x^2 dy/dx</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate {m:y^3} as if y were the variable.</li><li>Then think about what the chain rule adds, because y depends on x.</li></ol>
+      <div class="solution"><p>The outside is the cube, with derivative {m:3y^2}. The inside is y, with derivative {m:frac(dy, dx)}. So the derivative is {m:3y^2 frac(dy, dx)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2/3" data-mode="value">
+      <p class="qtext">The curve {m:x^2+y^2=13} passes through the point (2, 3). Find the gradient of the curve at (2, 3). Type it like -4/5.</p>
+      <ol class="ladder"><li>Differentiate each term with respect to x. The term {m:y^2} needs the chain rule.</li><li>Rearrange for {m:frac(dy, dx)} first. Then put in the coordinates.</li></ol>
+      <ul class="wrong"><li data-if="2/3">You lost a minus sign. {m:2x+2y frac(dy, dx)=0} gives {m:2y frac(dy, dx)=-2x}.</li><li data-if="-3/2">You put y in the numerator and x in the denominator. The rearranged equation has x in the numerator.</li></ul>
+      <div class="solution"><p>{m:2x+2y frac(dy, dx)=0}, so {m:frac(dy, dx)=-frac(x, y)}. At (2, 3) this is {m:-frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/3" data-mode="value">
+      <p class="qtext">The curve {m:y^3+4x=12} passes through the point (1, 2). Find the gradient of the curve at (1, 2). Type it like -2/5.</p>
+      <ol class="ladder"><li>The derivative of {m:y^3} has a factor {m:3y^2}, and a factor {m:frac(dy, dx)}.</li><li>Put the y-coordinate into the {m:y^2}, and the x-coordinate into any x.</li></ol>
+      <ul class="wrong"><li data-if="-1">You wrote the derivative of {m:y^3} as {m:y^2 frac(dy, dx)}. The power 3 comes down as a factor.</li><li data-if="-4/3">You put the x-coordinate into {m:3y^2}. The letter in that term is y, so use the y-coordinate.</li></ul>
+      <div class="solution"><p>{m:3y^2 frac(dy, dx)+4=0}, so {m:frac(dy, dx)=-frac(4, 3y^2)}. At (1, 2), {m:y=2}, so {m:frac(dy, dx)=-frac(4, 12)=-frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2/9" data-mode="value">
+      <p class="qtext">The curve {m:e^y=2x+1} passes through the point where {m:x=4}. Find the gradient of the curve at that point. Type it like 3/7.</p>
+      <ol class="ladder"><li>Differentiate both sides with respect to x. The derivative of {m:e^y} is {m:e^y frac(dy, dx)}.</li><li>Find the value of {m:e^y} at the point from the equation of the curve.</li></ol>
+      <ul class="wrong"><li data-if="18">You multiplied by {m:e^y}. The equation {m:e^y frac(dy, dx)=2} needs a division by {m:e^y}.</li><li data-if="2">You left out the division by {m:e^y}. The factor {m:e^y} on the left must be removed.</li></ul>
+      <div class="solution"><p>{m:e^y frac(dy, dx)=2}, so {m:frac(dy, dx)=frac(2, e^y)}. At {m:x=4}, {m:e^y=2*4+1=9}. So {m:frac(dy, dx)=frac(2, 9)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Products, and collecting the terms in dy/dx</h2>
+    <p>Some equations have a term such as {m:xy}. Both x and y change as you move along the curve, so this is a product of two things that change. Use the {term:product-rule|product rule}: the derivative of {m:xy} is {m:x frac(dy, dx)+y}. The first part is x times the derivative of y. The second part is y times the derivative of x, which is 1.</p>
+    <p>An equation can also have {m:frac(dy, dx)} in more than one term. Then you collect those terms on one side, take {m:frac(dy, dx)} out as a common factor, and divide.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-ellipse}<figcaption>The curve {m:x^2+xy+y^2=7} is a tilted oval. For most values of x there are two values of y, so one formula {m:y=f(x)} does not describe it. Implicit differentiation does not need one.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the method for an implicit equation</p>
+      <ul class="tick">
+        <li>Step 1: differentiate every term with respect to x. A term in y gets a factor {m:frac(dy, dx)}. A product such as {m:xy} needs the product rule.</li>
+        <li>Step 2: put every term that contains {m:frac(dy, dx)} on one side, and every other term on the other side.</li>
+        <li>Step 3: take {m:frac(dy, dx)} out as a common factor.</li>
+        <li>Step 4: divide by the bracket that is left. The answer usually has both x and y in it. Do not try to remove y.</li>
+        <li>The product rule is <b>[Learn]</b>: {m:frac(d, dx)(u v)=u frac(dv, dx)+v frac(du, dx)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product and two terms in dy/dx</h3>
+      <p>Find {m:frac(dy, dx)} for the curve {m:x^2+xy+y^2=7}.</p>
+      <ol class="steps">
+        <li>Differentiate each term. The derivative of {m:xy} is {m:x frac(dy, dx)+y}. So {m:2x+x frac(dy, dx)+y+2y frac(dy, dx)=0}.</li>
+        <li>Put the terms in {m:frac(dy, dx)} on the left: {m:x frac(dy, dx)+2y frac(dy, dx)=-2x-y}.</li>
+        <li>Take out the common factor: {m:(x+2y) frac(dy, dx)=-(2x+y)}.</li>
+        <li>Divide: {m:frac(dy, dx)=-frac(2x+y, x+2y)}.</li>
+      </ol>
+      <!-- The figure above shows this curve. The gradient at a point of it is found in the next lesson. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: x cubed plus y cubed</h3>
+      <p>Find {m:frac(dy, dx)} for the curve {m:x^3+y^3=3x y}.</p>
+      <ol class="steps">
+        <li>Differentiate each term: {m:3x^2+3y^2 frac(dy, dx)=3(x frac(dy, dx)+y)}. The right-hand side uses the product rule.</li>
+        <li>Divide every term by 3: {m:x^2+y^2 frac(dy, dx)=x frac(dy, dx)+y}.</li>
+        <li>Collect the terms in {m:frac(dy, dx)} on the left: {m:y^2 frac(dy, dx)-x frac(dy, dx)=y-x^2}.</li>
+        <li>Take out the common factor and divide: {m:(y^2-x) frac(dy, dx)=y-x^2}, so {m:frac(dy, dx)=frac(y-x^2, y^2-x)}.</li>
+      </ol>
+      <!-- No figure: the working is the point here, and the curve needs a longer sketch than a lesson figure has room for. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:frac(dy, dx)} for the curve {m:x y^2=8}.</p>
+      <ol class="steps">
+        <li>The product rule gives {m:x*2y frac(dy, dx)+}<span class="blank" data-answers="y^2">___</span>{m:=0}.</li>
+        <li>Move {m:y^2} across and divide by {m:2x y}: {m:frac(dy, dx)=}<span class="blank" data-mode="exact" data-answers="-y/(2x);-y^2/(2xy);-(y^2)/(2xy)">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2x y frac(dy, dx)=-y^2}, so {m:frac(dy, dx)=-frac(y^2, 2x y)=-frac(y, 2x)}. The y in the numerator and denominator cancels, because y is not 0 on this curve.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: products and collecting terms</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the derivative of {m:xy} with respect to x?</p>
+      <ul class="options">
+        <li data-correct>x dy/dx + y</li>
+        <li data-why="That is not a product rule answer. The product rule has two parts, each with one factor differentiated and the other left alone.">y dy/dx</li>
+        <li data-why="That keeps one part of the product rule. The other part, y times the derivative of x, is missing.">x dy/dx</li>
+      </ul>
+      <ol class="ladder"><li>Use the product rule with {m:u=x} and {m:v=y}.</li><li>The derivative of x is 1. The derivative of y is {m:frac(dy, dx)}.</li></ol>
+      <div class="solution"><p>The product rule gives {m:x frac(dy, dx)+y*1=x frac(dy, dx)+y}.</p></div>
+    </div>
+    <div class="q" data-answers="-2/3" data-mode="value">
+      <p class="qtext">The curve {m:x^2+3y^2=7} passes through the point (2, 1). Find the gradient of the curve at (2, 1). Type it like -5/7.</p>
+      <ol class="ladder"><li>The derivative of {m:3y^2} is {m:6y frac(dy, dx)}.</li><li>Rearrange for {m:frac(dy, dx)} before you put in the coordinates.</li></ol>
+      <ul class="wrong"><li data-if="-2">You differentiated {m:3y^2} as {m:2y frac(dy, dx)}. The 3 is a factor, so it multiplies the 2.</li><li data-if="2/3">You lost a minus sign when you moved {m:2x} across the equals sign.</li></ul>
+      <div class="solution"><p>{m:2x+6y frac(dy, dx)=0}, so {m:frac(dy, dx)=-frac(x, 3y)}. At (2, 1) this is {m:-frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2/7" data-mode="value">
+      <p class="qtext">The curve {m:xy+y^2=10} passes through the point (3, 2). Find the gradient of the curve at (3, 2). Type it like -4/9.</p>
+      <ol class="ladder"><li>Use the product rule on {m:xy}, and the chain rule on {m:y^2}. Both give a term in {m:frac(dy, dx)}.</li><li>Collect the two terms in {m:frac(dy, dx)} and take out the common factor.</li></ol>
+      <ul class="wrong"><li data-if="0">You differentiated {m:xy} as {m:x frac(dy, dx)}, so the term {m:y} is missing. Both parts of the product rule are needed.</li><li data-if="-2/3">You left out the term from {m:y^2}. It gives {m:2y frac(dy, dx)}, and it belongs in the common factor.</li></ul>
+      <div class="solution"><p>{m:x frac(dy, dx)+y+2y frac(dy, dx)=0}, so {m:(x+2y) frac(dy, dx)=-y}. At (3, 2), {m:7 frac(dy, dx)=-2}, so {m:frac(dy, dx)=-frac(2, 7)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The curve {m:x^2 y+x y^2=2} passes through the point (1, 1). Find the gradient of the curve at (1, 1). Type it like -2/5.</p>
+      <ol class="ladder"><li>There are two products. Use the product rule on each, and collect the terms in {m:frac(dy, dx)}.</li><li>Put {m:x=1} and {m:y=1} in only after you have collected the terms.</li></ol>
+      <ul class="wrong"><li data-if="-3">You found the total of the terms without {m:frac(dy, dx)}, and did not divide by the common factor of {m:frac(dy, dx)}.</li><li data-if="1">You lost a sign when you moved the terms across. Terms that move to the other side change sign.</li></ul>
+      <div class="solution"><p>{m:2x y+x^2 frac(dy, dx)+y^2+2x y frac(dy, dx)=0}, so {m:(x^2+2x y) frac(dy, dx)=-(2x y+y^2)}. At (1, 1), {m:3 frac(dy, dx)=-3}, so {m:frac(dy, dx)=-1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Tangents, normals and stationary points of an implicit curve</h2>
+    <p>Once you have {m:frac(dy, dx)}, the gradient at a point comes from putting in both coordinates. The {term:tangent-to-curve|tangent} at the point has that gradient. The {term:normal-to-curve|normal} is the line through the point at right angles to the tangent, so its gradient is the negative reciprocal. You then write the equation of the line with {m:y-y_1=m(x-x_1)}.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-tangent-normal}<figcaption>The curve {m:x^2+xy+y^2=7} at the point (1, 2). The tangent is the solid line. The normal is the dashed line, at right angles to it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> tangents and normals to an implicit curve. <b>[Learn]</b> (the equation of a line, and the gradient of a perpendicular)</p>
+      <ul class="tick">
+        <li>Step 1: check that the point is on the curve, by putting its coordinates into the equation.</li>
+        <li>Step 2: find {m:frac(dy, dx)}, then put in both coordinates to get the gradient m of the tangent.</li>
+        <li>Step 3: the tangent is {m:y-y_1=m(x-x_1)}. The normal has gradient {m:-frac(1, m)}.</li>
+        <li>If the tangent is flat, {m:m=0}, the normal is the vertical line {m:x=x_1}. If the tangent is vertical, the normal is the horizontal line {m:y=y_1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tangent and a normal</h3>
+      <p>Find the equation of the tangent and the equation of the normal to {m:x^2+xy+y^2=7} at the point (1, 2).</p>
+      <ol class="steps">
+        <li>Check the point: {m:1+2+4=7}. It is on the curve.</li>
+        <li>From the last lesson, {m:frac(dy, dx)=-frac(2x+y, x+2y)}. At (1, 2) this is {m:-frac(4, 5)}.</li>
+        <li>The tangent: {m:y-2=-frac(4, 5)(x-1)}. Multiply by 5: {m:5y-10=-4x+4}, so {m:4x+5y=14}.</li>
+        <li>The normal has gradient {m:frac(5, 4)}. So {m:y-2=frac(5, 4)(x-1)}, which gives {m:4y-8=5x-5}, so {m:4y=5x+3}.</li>
+      </ol>
+      <!-- The figure above shows this tangent and normal. -->
+    </div>
+    <p>A {term:stationary-point|stationary point} of an implicit curve is a point where the tangent is flat, so {m:frac(dy, dx)=0}. A fraction is 0 when its {term:numerator|numerator} is 0 and its {term:denominator|denominator} is not. So set the numerator of {m:frac(dy, dx)} equal to 0, put the result into the equation of the curve, and solve. In the same way the tangent is vertical where the denominator is 0 and the numerator is not.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-stationary}<figcaption>The curve {m:x^2-2xy+2y^2=4}. The tangent is flat at the two marked points, one at the top right and one at the bottom left.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> stationary points of an implicit curve</p>
+      <ul class="tick">
+        <li>Find {m:frac(dy, dx)} as a fraction. The tangent is flat where the numerator is 0 and the denominator is not.</li>
+        <li>Put the condition from the numerator into the equation of the curve, to find the other coordinate.</li>
+        <li>Check that the denominator is not 0 at each point you find.</li>
+        <li>The tangent is vertical where the denominator is 0 and the numerator is not.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the tangent is flat</h3>
+      <p>Find the points on {m:x^2-2xy+2y^2=4} where the tangent is flat.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:2x-2x frac(dy, dx)-2y+4y frac(dy, dx)=0}.</li>
+        <li>Collect the terms in {m:frac(dy, dx)}: {m:(4y-2x) frac(dy, dx)=2y-2x}. So {m:frac(dy, dx)=frac(y-x, 2y-x)}.</li>
+        <li>The numerator is 0 when {m:y=x}. Put {m:y=x} into the curve: {m:x^2-2x^2+2x^2=4}, so {m:x^2=4} and {m:x=2} or {m:x=-2}.</li>
+        <li>The points are (2, 2) and {m:(-2, -2)}. At each the denominator is {m:2y-x=x}, which is not 0. So the tangent is flat at both points.</li>
+      </ol>
+      <!-- The figure above shows both points. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the points where the tangent to the circle {m:x^2+y^2-4x=0} is flat.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:2x+2y frac(dy, dx)-4=0}, so {m:frac(dy, dx)=}<span class="blank" data-mode="exact" data-answers="(2-x)/y;(4-2x)/(2y);-(x-2)/y">___</span>.</li>
+        <li>The numerator is 0 when {m:x=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>Put {m:x=2} into the curve: {m:4+y^2-8=0}, so {m:y^2=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The tangent is flat at (2, 2) and {m:(2, -2)}. At each point the denominator, y, is not 0.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tangents, normals and stationary points</h2>
+    <div class="q" data-answers="4x-3y=-25;3y-4x=25;3y=4x+25;y=4x/3+25/3;y=(4x+25)/3;-4x+3y=25;4x+25=3y" data-mode="exact">
+      <p class="qtext">Find the equation of the tangent to the curve {m:x^2+y^2=25} at the point {m:(-4, 3)}. Type it like 2x+5y=9.</p>
+      <ol class="ladder"><li>Find {m:frac(dy, dx)} first, then put in both coordinates of the point.</li><li>Use {m:y-y_1=m(x-x_1)}, then multiply out any fraction.</li></ol>
+      <ul class="wrong"><li data-if="3x-4y=-24;4y-3x=24;4y=3x+24;y=3x/4+6;y=0.75x+6;-3x+4y=24">You used {m:-frac(y, x)} for the gradient. Differentiating gives {m:-frac(x, y)}, with x in the numerator.</li><li data-if="3x+4y=0;4y=-3x;y=-3x/4;y=-0.75x;-3x-4y=0">That is the equation of the normal. The question asks for the tangent, which has the gradient {m:-frac(x, y)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-frac(x, y)}. At {m:(-4, 3)} the gradient is {m:-frac(-4, 3)=frac(4, 3)}. Then {m:y-3=frac(4, 3)(x+4)}, so {m:3y-9=4x+16} and {m:4x-3y=-25}.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">The point (1, 2) is on the curve {m:x y^2+x^2=5}. Find the gradient of the normal to the curve at (1, 2). Type it like 4/7.</p>
+      <ol class="ladder"><li>Find the gradient of the tangent first, using the product rule on {m:x y^2}.</li><li>The gradient of the normal is the negative reciprocal of the gradient of the tangent.</li></ol>
+      <ul class="wrong"><li data-if="-3/2;-1.5">That is the gradient of the tangent. The question asks for the normal, which is at right angles to it.</li><li data-if="3/2;1.5">You changed the sign of the gradient of the tangent but did not turn the fraction upside down.</li><li data-if="-2/3">You turned the fraction upside down but did not change the sign.</li></ul>
+      <div class="solution"><p>{m:y^2+2x y frac(dy, dx)+2x=0}, so {m:frac(dy, dx)=-frac(y^2+2x, 2x y)}. At (1, 2) this is {m:-frac(6, 4)=-frac(3, 2)}. The gradient of the normal is {m:frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The curve {m:x^2+y^2-6x+8y=0} has two points where the tangent is flat. Find the larger y-coordinate. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:frac(dy, dx)} as a fraction. It is 0 when the numerator is 0.</li><li>Put the value of x that you find into the equation of the curve, and solve for y.</li></ol>
+      <ul class="wrong"><li data-if="3">That is the x-coordinate of both points. The question asks for the larger y-coordinate.</li><li data-if="-9">That is the smaller of the two y-coordinates. The question asks for the larger one.</li></ul>
+      <div class="solution"><p>{m:2x+2y frac(dy, dx)-6+8 frac(dy, dx)=0}, so {m:frac(dy, dx)=frac(3-x, y+4)}. This is 0 when {m:x=3}. Then {m:9+y^2-18+8y=0}, so {m:y^2+8y-9=0}, which gives {m:(y+9)(y-1)=0}. The larger y-coordinate is 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve has {m:frac(dy, dx)=frac(3-x, y+4)}. At a point on the curve where {m:y=-4}, and x is not 3, what is the tangent?</p>
+      <ul class="options">
+        <li data-correct>The tangent is vertical</li>
+        <li data-why="A horizontal tangent needs the numerator, 3 - x, to be 0. Here the numerator is not 0, and the denominator is 0.">The tangent is horizontal</li>
+        <li data-why="The formula for the gradient fails there, because the denominator is 0. The curve still has a tangent. It is a line that has no gradient.">The curve has no tangent at that point</li>
+      </ul>
+      <ol class="ladder"><li>What happens to a fraction when its denominator is 0 and its numerator is not?</li><li>Think about what it means for a line to have no gradient.</li></ol>
+      <div class="solution"><p>The denominator is 0 and the numerator is not, so the gradient is undefined. The tangent is the vertical line through the point.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Differentiating parametric equations</h2>
+    <p>A curve can be given by {term:parametric-equations|parametric equations}, such as {m:x=t^2} and {m:y=2t}. The letter t is the {term:parameter}. You want {m:frac(dy, dx)}, the gradient of the curve, but x and y are written in terms of t.</p>
+    <p>The {term:chain-rule|chain rule} links them: {m:frac(dy, dx)=frac(dy, dt)*frac(dt, dx)}. The inverse rule says {m:frac(dt, dx)=frac(1, dx/dt)}. So {m:frac(dy, dx)} is {m:frac(dy, dt)} divided by {m:frac(dx, dt)}. This is {term:parametric-differentiation}.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-parabola}<figcaption>The curve {m:x=t^2}, {m:y=2t}, with its tangent at the point where {m:t=2}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the gradient of a parametric curve. <b>[Rebuild]</b> (from the chain rule)</p>
+      <ul class="tick">
+        <li>{m:frac(dy, dx)=frac(dy/dt, dx/dt)}, as long as {m:frac(dx, dt)} is not 0.</li>
+        <li>Step 1: differentiate x with respect to t, and y with respect to t.</li>
+        <li>Step 2: divide the derivative of y by the derivative of x. The answer is in terms of t.</li>
+        <li>Step 3: put in the value of t for the point you want. To find t from a point, solve the equation for x, and check the equation for y.</li>
+        <li>Put dy in the numerator and dx in the denominator. The other way round gives {m:frac(dx, dy)}, which is a different quantity.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a parabola</h3>
+      <p>Find the gradient of the curve {m:x=t^2}, {m:y=2t} at the point where {m:t=2}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=2t} and {m:frac(dy, dt)=2}.</li>
+        <li>{m:frac(dy, dx)=frac(2, 2t)=frac(1, t)}.</li>
+        <li>At {m:t=2}, {m:frac(dy, dx)=frac(1, 2)}. The point is (4, 4), as the figure shows.</li>
+      </ol>
+      <!-- The figure above shows this tangent. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: sine and cosine</h3>
+      <p>Find {m:frac(dy, dx)} for {m:x=3 cos t}, {m:y=2 sin t}, and its value at {m:t=frac(pi, 4)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=-3 sin t} and {m:frac(dy, dt)=2 cos t}. The derivative of cosine has a minus sign.</li>
+        <li>{m:frac(dy, dx)=frac(2 cos t, -3 sin t)=-frac(2, 3) cot t}.</li>
+        <li>At {m:t=frac(pi, 4)}, {m:cot t=1}, so {m:frac(dy, dx)=-frac(2, 3)}.</li>
+      </ol>
+      <!-- No figure: the next lesson draws a curve with its tangent. The angle is in radians. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a straight stretch of working</h3>
+      <p>Find {m:frac(dy, dx)} for {m:x=2t+1}, {m:y=t^2-4t}, and its value at {m:t=3}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=2} and {m:frac(dy, dt)=2t-4}.</li>
+        <li>{m:frac(dy, dx)=frac(2t-4, 2)=t-2}.</li>
+        <li>At {m:t=3}, {m:frac(dy, dx)=1}.</li>
+      </ol>
+      <!-- No figure: this is a short calculation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the gradient of the curve {m:x=t^3}, {m:y=3t^2} at the point where {m:t=2}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=}<span class="blank" data-answers="3t^2">___</span> and {m:frac(dy, dt)=}<span class="blank" data-answers="6t">___</span>.</li>
+        <li>{m:frac(dy, dx)=}<span class="blank" data-mode="exact" data-answers="2/t;6t/(3t^2);(6t)/(3t^2)">___</span>.</li>
+        <li>At {m:t=2}, {m:frac(dy, dx)=}<span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=frac(6t, 3t^2)=frac(2, t)}. At {m:t=2} this is 1. The value of t is not 0 here, so the division is allowed.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: differentiating parametric equations</h2>
+    <div class="q" data-answers="1/5;0.2" data-mode="value">
+      <p class="qtext">A curve has {m:x=t^2+3t} and {m:y=t^3-2t}. Find {m:frac(dy, dx)} at the point where {m:t=1}. Type it like 3/4.</p>
+      <ol class="ladder"><li>Differentiate x and y with respect to t, then put {m:t=1} into both.</li><li>Divide the derivative of y by the derivative of x.</li></ol>
+      <ul class="wrong"><li data-if="5">You divided {m:frac(dx, dt)} by {m:frac(dy, dt)}. The derivative of y goes in the numerator.</li><li data-if="1">That is {m:frac(dy, dt)} at {m:t=1}. The gradient also needs a division by {m:frac(dx, dt)}.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=2t+3} and {m:frac(dy, dt)=3t^2-2}. At {m:t=1} these are 5 and 1. So {m:frac(dy, dx)=frac(1, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve is given by x and y in terms of t. Which of these is correct?</p>
+      <ul class="options">
+        <li data-correct>dy/dx = (dy/dt) divided by (dx/dt)</li>
+        <li data-why="That is the wrong way round. It gives dx/dy. The derivative of y goes in the numerator, because dy/dx is a change in y over a change in x.">dy/dx = (dx/dt) divided by (dy/dt)</li>
+        <li data-why="The chain rule multiplies dy/dt by dt/dx. That is dy/dt divided by dx/dt, not multiplied.">dy/dx = (dy/dt) multiplied by (dx/dt)</li>
+      </ul>
+      <ol class="ladder"><li>The chain rule gives dy/dx as dy/dt multiplied by dt/dx.</li><li>What is dt/dx in terms of dx/dt?</li></ol>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(dy, dt)*frac(dt, dx)} and {m:frac(dt, dx)=frac(1, dx/dt)}. So {m:frac(dy, dx)=frac(dy/dt, dx/dt)}.</p></div>
+    </div>
+    <div class="q" data-answers="-3/4;-0.75" data-mode="value">
+      <p class="qtext">A curve has {m:x=4 cos t} and {m:y=3 sin t}. Find {m:frac(dy, dx)} at the point where {m:t=frac(pi, 4)}. Angles are in radians. Type it like 2/5.</p>
+      <ol class="ladder"><li>The derivative of {m:cos t} is {m:-sin t}. The derivative of {m:sin t} is {m:cos t}.</li><li>At {m:t=frac(pi, 4)}, sine and cosine have the same value.</li></ol>
+      <ul class="wrong"><li data-if="3/4;0.75">You lost the minus sign in the derivative of {m:cos t}, which is {m:-sin t}.</li><li data-if="-4/3">You divided {m:frac(dx, dt)} by {m:frac(dy, dt)}. The derivative of y goes in the numerator.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=-4 sin t} and {m:frac(dy, dt)=3 cos t}. So {m:frac(dy, dx)=-frac(3 cos t, 4 sin t)}. At {m:t=frac(pi, 4)}, {m:cos t=sin t}, so {m:frac(dy, dx)=-frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A curve has {m:x=ln t} and {m:y=t^2}, for {m:t>0}. Find {m:frac(dy, dx)} at the point where {m:t=2}. Type only the number.</p>
+      <ol class="ladder"><li>The derivative of {m:ln t} is {m:frac(1, t)}.</li><li>Dividing by a fraction is the same as multiplying by the fraction turned upside down.</li></ol>
+      <ul class="wrong"><li data-if="2">You multiplied {m:frac(dy, dt)} by {m:frac(dx, dt)}. The rule divides.</li><li data-if="1/8;0.125">You divided {m:frac(dx, dt)} by {m:frac(dy, dt)}. The derivative of y goes in the numerator.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=frac(1, t)} and {m:frac(dy, dt)=2t}. So {m:frac(dy, dx)=frac(2t, 1/t)=2t^2}. At {m:t=2} this is 8.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Tangents, normals and stationary points of a parametric curve</h2>
+    <p>A question often gives a point, not a value of t. To find t, solve the equation for x (or y) at that point, then check the other equation gives the right coordinate. After that the method is the same as before: find the gradient, then write the line.</p>
+    <p>A {term:stationary-point|stationary point} is where the tangent is flat. For a parametric curve that is where {m:frac(dy, dt)=0} and {m:frac(dx, dt)} is not 0. The tangent is vertical where {m:frac(dx, dt)=0} and {m:frac(dy, dt)} is not 0.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-nodal}<figcaption>The curve {m:x=t^2}, {m:y=t^3-3t}. It crosses itself at (3, 0). The tangent is flat at the two marked points on the line {m:x=1}, and upright at the origin.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> tangents, normals and stationary points of a parametric curve</p>
+      <ul class="tick">
+        <li>Find the value of t at the point. Solve the equation for x or y, and check the other equation.</li>
+        <li>The gradient of the tangent is {m:frac(dy/dt, dx/dt)} at that t. The normal has gradient {m:-frac(dx/dt, dy/dt)}.</li>
+        <li>Stationary point: {m:frac(dy, dt)=0}, with {m:frac(dx, dt)} not 0. Find each t, then find x and y from the parametric equations.</li>
+        <li>Vertical tangent: {m:frac(dx, dt)=0}, with {m:frac(dy, dt)} not 0.</li>
+        <li>If both derivatives are 0 at the same t, this page does not decide the tangent.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tangent</h3>
+      <p>Find the equation of the tangent to the curve {m:x=t^2}, {m:y=t^3-3t} at the point where {m:t=2}.</p>
+      <ol class="steps">
+        <li>At {m:t=2}, {m:x=4} and {m:y=8-6=2}. The point is (4, 2).</li>
+        <li>{m:frac(dx, dt)=2t} and {m:frac(dy, dt)=3t^2-3}. At {m:t=2} these are 4 and 9. So the gradient is {m:frac(9, 4)}.</li>
+        <li>The tangent is {m:y-2=frac(9, 4)(x-4)}. Multiply by 4: {m:4y-8=9x-36}, so {m:9x-4y=28}.</li>
+      </ol>
+      <!-- The curve is shown in the figure above. The tangent at t = 2 is not drawn, so that the figure keeps one idea: the flat and upright tangents. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a normal</h3>
+      <p>Find the equation of the normal to the same curve at {m:t=2}.</p>
+      <ol class="steps">
+        <li>The gradient of the tangent is {m:frac(9, 4)}, so the gradient of the normal is {m:-frac(4, 9)}.</li>
+        <li>The normal is {m:y-2=-frac(4, 9)(x-4)}. Multiply by 9: {m:9y-18=-4x+16}, so {m:4x+9y=34}.</li>
+      </ol>
+      <!-- No figure: this uses the point and the gradient from the example above. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: stationary points and a vertical tangent</h3>
+      <p>Find the stationary points and the point with a vertical tangent on {m:x=t^2}, {m:y=t^3-3t}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dt)=3t^2-3=0} gives {m:t^2=1}, so {m:t=1} or {m:t=-1}. Here {m:frac(dx, dt)=2t} is not 0.</li>
+        <li>At {m:t=1}: {m:x=1} and {m:y=1-3=-2}. At {m:t=-1}: {m:x=1} and {m:y=-1+3=2}. The stationary points are (1, -2) and (1, 2).</li>
+        <li>{m:frac(dx, dt)=2t=0} gives {m:t=0}. Here {m:frac(dy, dt)=-3} is not 0. At {m:t=0}, {m:x=0} and {m:y=0}. The tangent is vertical at the origin.</li>
+      </ol>
+      <!-- The figure above shows all three points. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the equation of the tangent to the curve {m:x=t^2}, {m:y=2t} at the point where {m:t=3}.</p>
+      <ol class="steps">
+        <li>At {m:t=3}, the point is (<span class="blank" data-answers="9">___</span>, <span class="blank" data-answers="6">___</span>).</li>
+        <li>{m:frac(dy, dx)=frac(1, t)}, so the gradient at {m:t=3} is <span class="blank" data-answers="1/3;0.333">___</span>.</li>
+        <li>The tangent is {m:y-6=frac(1, 3)(x-9)}, which is <span class="blank" data-mode="exact" data-answers="y=x/3+3;y=(x+9)/3;x/3+3;3y=x+9;x-3y=-9">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y=frac(x, 3)+3}. Check: at the point (9, 6), {m:frac(9, 3)+3=6}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tangents, normals and stationary points of a parametric curve</h2>
+    <div class="q" data-answers="y=3x-4;3x-4;-4+3x;y=-4+3x;3x-y=4" data-mode="exact">
+      <p class="qtext">Find the equation of the tangent to the curve {m:x=t^2}, {m:y=t^3} at the point where {m:t=2}. Type it like y=5x+2.</p>
+      <ol class="ladder"><li>Find the point first, then the gradient, then use {m:y-y_1=m(x-x_1)}.</li><li>The gradient is {m:frac(dy/dt, dx/dt)} at {m:t=2}.</li></ol>
+      <ul class="wrong"><li data-if="y=12x-40;12x-40;-40+12x;y=-40+12x;12x-y=40">You used {m:frac(dy, dt)} as the gradient. The gradient is {m:frac(dy, dt)} divided by {m:frac(dx, dt)}.</li><li data-if="x+3y=28;3y=28-x;y=-x/3+28/3;y=(28-x)/3;3y+x=28">That is the equation of the normal. The question asks for the tangent.</li></ul>
+      <div class="solution"><p>At {m:t=2} the point is (4, 8). {m:frac(dx, dt)=2t=4} and {m:frac(dy, dt)=3t^2=12}, so the gradient is 3. Then {m:y-8=3(x-4)}, so {m:y=3x-4}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A curve has {m:x=t^2+1} and {m:y=t^3-12t}. The curve has a stationary point where {m:t>0}. Find the value of t at that point. Type only the number.</p>
+      <ol class="ladder"><li>A stationary point has {m:frac(dy, dx)=0}. For a parametric curve, which derivative has to be 0?</li><li>Solve the equation, and take the solution with {m:t>0}.</li></ol>
+      <ul class="wrong"><li data-if="4">You found {m:t^2=4} and stopped. That is the value of t squared. Take the square root, and keep the solution with t&gt;0.</li><li data-if="0">At {m:t=0} the derivative {m:frac(dx, dt)} is 0. That makes the tangent vertical, not flat.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dt)=3t^2-12=0}, so {m:t^2=4}. For {m:t>0}, {m:t=2}. At {m:t=2}, {m:frac(dx, dt)=4}, which is not 0.</p></div>
+    </div>
+    <div class="q" data-answers="-16" data-mode="value">
+      <p class="qtext">The curve {m:x=t^2+1}, {m:y=t^3-12t} has a stationary point where {m:t>0}. Find the y-coordinate of that point. Type only the number.</p>
+      <ol class="ladder"><li>Find the value of t at the stationary point first. Then use the equation for y.</li><li>Put t into {m:y=t^3-12t}, not into the equation for x.</li></ol>
+      <ul class="wrong"><li data-if="16">That is the y-coordinate at the other stationary point, where t is negative. The question asks for the one with {m:t>0}.</li><li data-if="5">That is the x-coordinate of the stationary point. The question asks for the y-coordinate.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dt)=3t^2-12=0} gives {m:t=2} for {m:t>0}. Then {m:y=8-24=-16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a parametric curve, when is the tangent vertical?</p>
+      <ul class="options">
+        <li data-correct>When dx/dt is 0 and dy/dt is not 0</li>
+        <li data-why="That makes dy/dx equal to 0, so the tangent is flat, not vertical.">When dy/dt is 0 and dx/dt is not 0</li>
+        <li data-why="A gradient of 0 means the tangent is flat. A vertical tangent has no gradient.">When dy/dx is 0</li>
+      </ul>
+      <ol class="ladder"><li>A vertical line has no gradient.</li><li>The gradient is dy/dt divided by dx/dt. When does a division fail?</li></ol>
+      <div class="solution"><p>The gradient is {m:frac(dy/dt, dx/dt)}. It does not exist when the denominator is 0 and the numerator is not, and the tangent is then vertical.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Forming a differential equation from a rate of change</h2>
+    <p>A derivative is a rate of change. The symbol {m:frac(dV, dt)} is the rate of change of V with respect to t. A sentence about how a quantity changes can be written as an equation that contains a derivative. An equation like this is a {term:differential-equation|differential equation}. This lesson is about writing it down. You solve it in Differential equations.</p>
+    <p>Many sentences say that one quantity is {term:proportional|proportional} to another. This means one is a fixed number times the other. That fixed number is a constant, and you call it k. If the sentence says the quantity is decreasing, the rate of change is negative.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-decay}<figcaption>The volume V of liquid in a tank, against time t. The tangent at the marked point slopes downwards, so {m:frac(dV, dt)} is negative there. The curve flattens, so the rate of decrease gets smaller.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> turning a sentence into an equation</p>
+      <ul class="tick">
+        <li>&ldquo;The rate of increase of N is proportional to N&rdquo; gives {m:frac(dN, dt)=k N}.</li>
+        <li>&ldquo;The rate of decrease of N is proportional to N&rdquo; gives {m:frac(dN, dt)=-k N}, with {m:k>0}. The minus sign says that N is going down.</li>
+        <li>&ldquo;N increases at a constant rate of 5 per second&rdquo; gives {m:frac(dN, dt)=5}. For a decrease at that rate, {m:frac(dN, dt)=-5}.</li>
+        <li>&ldquo;The rate of change of N is proportional to the square root of N&rdquo; gives {m:frac(dN, dt)=k sqrt(N)}. &ldquo;Inversely proportional to N&rdquo; gives {m:frac(dN, dt)=frac(k, N)}.</li>
+        <li>Say what each letter stands for, and say that k is a positive constant when the sentence names a decrease.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decrease</h3>
+      <p>The mass m of a substance decreases at a rate proportional to m. Write a differential equation for m, in terms of the time t.</p>
+      <ol class="steps">
+        <li>The rate of change of m is {m:frac(dm, dt)}.</li>
+        <li>It is proportional to m, so it is k times m.</li>
+        <li>The mass is decreasing, so the rate is negative: {m:frac(dm, dt)=-k m}, where k is a positive constant.</li>
+      </ol>
+      <!-- The figure above shows a decreasing quantity and the negative gradient of its tangent. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the constant</h3>
+      <p>In the example above, when {m:m=50} the mass is decreasing at 4 grams per hour. Find k.</p>
+      <ol class="steps">
+        <li>Decreasing at 4 means {m:frac(dm, dt)=-4}.</li>
+        <li>Put the values in: {m:-4=-k*50}.</li>
+        <li>So {m:k=frac(4, 50)=0.08}.</li>
+      </ol>
+      <!-- No figure: this is one equation in one unknown. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an inverse relationship</h3>
+      <p>The size x of a growing object increases at a rate inversely proportional to x. Write a differential equation.</p>
+      <ol class="steps">
+        <li>The rate of increase is {m:frac(dx, dt)}, and it is positive.</li>
+        <li>&ldquo;Inversely proportional to x&rdquo; means k divided by x.</li>
+        <li>So {m:frac(dx, dt)=frac(k, x)}, where k is a positive constant.</li>
+      </ol>
+      <!-- No figure: this is a translation of a sentence into an equation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The population p of a colony increases at a rate proportional to p. When {m:p=200} the population is increasing at 30 a day. Write the differential equation with the number in it.</p>
+      <ol class="steps">
+        <li>The rate is proportional to p, and it is increasing: {m:frac(dp, dt)=}<span class="blank" data-mode="exact" data-answers="kp;k*p;pk;p*k">___</span>.</li>
+        <li>Put in the values: {m:30=k*200}, so {m:k=}<span class="blank" data-answers="0.15;3/20">___</span>.</li>
+        <li>The equation is {m:frac(dp, dt)=}<span class="blank" data-mode="exact" data-answers="0.15p;0.15*p;3p/20;(3/20)p">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dp, dt)=0.15 p}. You solve this in Differential equations.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: forming a differential equation</h2>
+    <div class="q" data-answers="ka;k*a;ak;a*k" data-mode="exact">
+      <p class="qtext">The area a of a growing patch of mould increases, with time t, at a rate proportional to a. Use k for the constant. Type the right-hand side of {m:frac(da, dt)=} like k*w.</p>
+      <ol class="ladder"><li>The rate of change of a is {m:frac(da, dt)}.</li><li>Proportional to a means a constant times a.</li></ol>
+      <ul class="wrong"><li data-if="k/a">That says the rate is inversely proportional to a. Proportional means the rate is k times a.</li><li data-if="k">That is a constant rate. The sentence says the rate depends on a, so a must be in the equation.</li></ul>
+      <div class="solution"><p>The rate of change of a is {m:frac(da, dt)}. It is proportional to a, so {m:frac(da, dt)=k a}.</p></div>
+    </div>
+    <div class="q" data-answers="-kn;-k*n;-nk;-n*k" data-mode="exact">
+      <p class="qtext">The number n of bacteria in a dish decreases, with time t, at a rate proportional to n. Use k for a positive constant. Type the right-hand side of {m:frac(dn, dt)=} like k*w.</p>
+      <ol class="ladder"><li>The number is decreasing, so the rate of change is negative.</li><li>Write the proportional relationship first, then decide the sign.</li></ol>
+      <ul class="wrong"><li data-if="kn;k*n;nk;n*k">With k positive, this is an increase. A decrease needs a minus sign in front of k.</li></ul>
+      <div class="solution"><p>The rate of change is negative and proportional to n, so {m:frac(dn, dt)=-k n}, with {m:k>0}.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">Water leaks from a tank at a constant rate of 5 cm&sup3; per second. The volume of water in the tank is V cm&sup3; after t seconds. Find the number on the right-hand side of {m:frac(dV, dt)=}. Type only the number.</p>
+      <ol class="ladder"><li>A constant rate means the right-hand side is a number.</li><li>Is the volume going up or down?</li></ol>
+      <ul class="wrong"><li data-if="5">The leak is a decrease, so the rate of change of V is negative.</li></ul>
+      <div class="solution"><p>The volume is decreasing by 5 each second, so {m:frac(dV, dt)=-5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The population p of a colony increases at a rate proportional to the square root of p. Which equation is right, where k is a positive constant?</p>
+      <ul class="options">
+        <li data-correct>dp/dt = k sqrt(p)</li>
+        <li data-why="That makes the rate proportional to p squared. The square root of p is p to the power one half.">dp/dt = k p^2</li>
+        <li data-why="That says p itself is proportional to the square root of t. The sentence is about the rate of change of p.">p = k sqrt(t)</li>
+      </ul>
+      <ol class="ladder"><li>The rate of change of p is dp/dt.</li><li>Write what it is proportional to: the square root of p.</li></ol>
+      <div class="solution"><p>The rate of increase is {m:frac(dp, dt)}. It is proportional to {m:sqrt(p)}, so {m:frac(dp, dt)=k sqrt(p)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the gradient back to the equation</h2>
+    <p>So far you started with a curve and found the gradient. Now go the other way. You are told the gradient at a point, and you find a number in the equation. You can also reach the same gradient by two different routes, which gives you a check.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>Start with {m:x^2+2y^2=9}. Then {m:frac(dy, dx)=-frac(x, 2y)}. At (1, 2) the gradient is {m:-frac(1, 4)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Start with {m:x^2+k y^2=c} and the fact that the gradient at (1, 2) is {m:-frac(1, 4)}. Then {m:frac(dy, dx)=-frac(x, k y)} must equal {m:-frac(1, 4)} at (1, 2). That is an equation for k.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number from a gradient</h3>
+      <p>The curve {m:x^2+k y^2=c} passes through (1, 2), and its gradient there is {m:-frac(1, 4)}. Find k.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:2x+2k y frac(dy, dx)=0}, so {m:frac(dy, dx)=-frac(x, k y)}.</li>
+        <li>At (1, 2): {m:-frac(1, 2k)=-frac(1, 4)}.</li>
+        <li>So {m:2k=4} and {m:k=2}.</li>
+      </ol>
+      <!-- No figure: the working is the point here. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a parametric number</h3>
+      <p>The curve {m:x=2t}, {m:y=t^2+a t} has gradient 3 where {m:t=1}. Find a.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=2} and {m:frac(dy, dt)=2t+a}.</li>
+        <li>{m:frac(dy, dx)=frac(2t+a, 2)}. At {m:t=1} this is {m:frac(2+a, 2)=3}.</li>
+        <li>So {m:2+a=6} and {m:a=4}.</li>
+      </ol>
+      <!-- No figure: the working is the point here. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two routes to one gradient</h3>
+      <p>The curve {m:x=t^2}, {m:y=2t} is the same curve as {m:y^2=4x}. Find the gradient at {m:t=2} by both routes.</p>
+      <ol class="steps">
+        <li>Route 1, parametric: {m:frac(dy, dx)=frac(2, 2t)=frac(1, t)}. At {m:t=2} this is {m:frac(1, 2)}.</li>
+        <li>Route 2, implicit: differentiate {m:y^2=4x} to get {m:2y frac(dy, dx)=4}, so {m:frac(dy, dx)=frac(2, y)}. At {m:t=2}, {m:y=4}, so the gradient is {m:frac(1, 2)}.</li>
+        <li>The two routes agree. If they did not, one of them has a slip.</li>
+      </ol>
+      <!-- The figure in the lesson on parametric equations shows this curve and this tangent. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The curve {m:x^2+k y^2=c} passes through (1, 2), and its gradient there is {m:-frac(1, 6)}. Find k. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:frac(dy, dx)} in terms of x, y and k.</li><li>Put {m:x=1} and {m:y=2} in, and set the result equal to the given gradient.</li></ol>
+      <ul class="wrong"><li data-if="6">You left the y out of {m:k y} when you put in the point. At (1, 2) the denominator is k times 2.</li><li data-if="1/3;0.333">You divided the wrong way round. If {m:2k=6}, you divide 6 by 2, not 2 by 6.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-frac(x, k y)}. At (1, 2) this is {m:-frac(1, 2k)=-frac(1, 6)}, so {m:2k=6} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The curve {m:x=t^2}, {m:y=t^3+a t} has gradient 4 where {m:t=1}. Find a. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:frac(dy, dx)} in terms of t and a.</li><li>Put {m:t=1} in, and set the result equal to 4.</li></ol>
+      <ul class="wrong"><li data-if="1">You set {m:frac(dy, dt)} equal to 4 and forgot the division by {m:frac(dx, dt)}.</li><li data-if="-1">You multiplied by {m:frac(dx, dt)} when you should have divided.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=2t} and {m:frac(dy, dt)=3t^2+a}. At {m:t=1}, {m:frac(dy, dx)=frac(3+a, 2)=4}. So {m:3+a=8} and {m:a=5}.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">The curve {m:x=t^2}, {m:y=2t} is also the curve {m:y^2=4x}. Differentiate {m:y^2=4x} to find the gradient at the point where {m:t=3}. Type it like 2/7.</p>
+      <ol class="ladder"><li>Differentiate both sides of {m:y^2=4x} with respect to x.</li><li>Find the y-coordinate at {m:t=3} from {m:y=2t}.</li></ol>
+      <ul class="wrong"><li data-if="2/9">You put the x-coordinate into {m:frac(2, y)}. The letter in the formula is y, so use the y-coordinate.</li><li data-if="2/3">You differentiated {m:y^2} as {m:y frac(dy, dx)}, so the 2 is missing from the factor 2y.</li></ul>
+      <div class="solution"><p>{m:2y frac(dy, dx)=4}, so {m:frac(dy, dx)=frac(2, y)}. At {m:t=3}, {m:y=6}, so the gradient is {m:frac(1, 3)}. The parametric route gives {m:frac(1, t)=frac(1, 3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;The curve is {m:x^2+y^2=25}. Differentiating gives {m:2x+2y=0}, so {m:frac(dy, dx)=-frac(x, y)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She missed the factor dy/dx on the term from y squared</li>
+        <li data-why="Every term has to be differentiated. A term in y is differentiated with the chain rule.">She should have differentiated only the terms in x</li>
+        <li data-why="The final answer matches only by luck. The line 2x + 2y = 0 has no dy/dx in it, so the working does not lead to it.">Nothing is wrong, because the answer is right</li>
+      </ul>
+      <ol class="ladder"><li>Look at the derivative she wrote for {m:y^2}.</li><li>What does the chain rule add when y depends on x?</li></ol>
+      <div class="solution"><p>The derivative of {m:y^2} with respect to x is {m:2y frac(dy, dx)}. Ana wrote {m:2y}. Her working has no {m:frac(dy, dx)} to solve for.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;The curve is {m:xy=6}. The derivative of {m:xy} is {m:x frac(dy, dx)}, so {m:frac(dy, dx)=0}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the term y from the product rule</li>
+        <li data-why="The derivative of 6 is 0, so it adds nothing. The missing part is in the product.">He should have differentiated 6 as well</li>
+        <li data-why="The term xy is a product, so the product rule is right. The chain rule is also needed, for the y inside it.">He should have used the chain rule, not the product rule</li>
+      </ul>
+      <ol class="ladder"><li>The product rule has two parts.</li><li>Which part is missing from Ben&rsquo;s answer?</li></ol>
+      <div class="solution"><p>The product rule gives {m:x frac(dy, dx)+y}. Setting this to 0 gives {m:frac(dy, dx)=-frac(y, x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;The curve is {m:x=t^2}, {m:y=t^3}. So {m:frac(dy, dx)=frac(2t, 3t^2)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She put dx/dt in the numerator and dy/dt in the denominator</li>
+        <li data-why="The rule divides one derivative by the other. Multiplying does not give a gradient.">She should have multiplied the two derivatives</li>
+        <li data-why="The answer to a parametric gradient is in terms of t. It stays in t until you put in a value of t.">She should have written the answer without t</li>
+      </ul>
+      <ol class="ladder"><li>Which derivative is in the numerator of her fraction?</li><li>The gradient is a change in y over a change in x.</li></ol>
+      <div class="solution"><p>{m:frac(dx, dt)=2t} and {m:frac(dy, dt)=3t^2}. The gradient is {m:frac(dy, dt)} divided by {m:frac(dx, dt)}, which is {m:frac(3t^2, 2t)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;The tangent at a point has gradient {m:-frac(3, 4)}. So the normal has gradient {m:frac(3, 4)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He changed the sign but did not turn the fraction upside down</li>
+        <li data-why="The normal is at right angles to the tangent. It cannot have the same gradient.">He should have used the same gradient</li>
+        <li data-why="Two lines at right angles have gradients that multiply to -1. Here the product is not -1.">He was right, because the normal has the opposite sign</li>
+      </ul>
+      <ol class="ladder"><li>Multiply the two gradients together.</li><li>What must the product be for two lines at right angles?</li></ol>
+      <div class="solution"><p>The product of {m:-frac(3, 4)} and {m:frac(3, 4)} is {m:-frac(9, 16)}, not {m:-1}. The normal has gradient {m:frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> &ldquo;For stationary points on a parametric curve, I solve {m:frac(dx, dt)=0}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A stationary point needs dy/dt to be 0, not dx/dt</li>
+        <li data-why="The derivative dy/dx is dy/dt divided by dx/dt, so dx/dt does appear in it. The numerator of that fraction, dy/dt, is the one set to 0.">She should solve dy/dx = 0, which does not involve dx/dt</li>
+        <li data-why="Both being 0 is a special case. A stationary point has dy/dt equal to 0 and dx/dt not equal to 0.">Nothing is wrong, because both derivatives must be 0</li>
+      </ul>
+      <ol class="ladder"><li>What is the gradient at a stationary point?</li><li>When is a fraction equal to 0?</li></ol>
+      <div class="solution"><p>The gradient is {m:frac(dy/dt, dx/dt)}. It is 0 when the numerator is 0 and the denominator is not. So solve {m:frac(dy, dt)=0}. The condition {m:frac(dx, dt)=0} gives a vertical tangent.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-1/5;-0.2" data-mode="value">
+      <p class="qtext">The curve {m:x e^y=5} passes through the point (5, 0). Find the gradient of the curve at (5, 0). Type it like -2/3.</p>
+      <ol class="ladder"><li>The left side is a product. The derivative of {m:e^y} is {m:e^y frac(dy, dx)}.</li><li>Collect the terms in {m:frac(dy, dx)}. The factor {m:e^y} is the same in both terms.</li></ol>
+      <ul class="wrong"><li data-if="0">You left out the term {m:e^y} from the product rule. Both parts of the product rule are needed.</li><li data-if="1/5;0.2">You lost a minus sign when you moved the term {m:e^y} across the equals sign.</li></ul>
+      <div class="solution"><p>{m:e^y+x e^y frac(dy, dx)=0}, so {m:frac(dy, dx)=-frac(e^y, x e^y)=-frac(1, x)}. At (5, 0) this is {m:-frac(1, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The curve {m:x=t^2+t}, {m:y=t^3} has gradient 1 at two values of t. Find the positive one. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:frac(dy, dx)} in terms of t, and set it equal to 1.</li><li>Multiply out to get a quadratic equation in t, then factorise it.</li></ol>
+      <ul class="wrong"><li data-if="-1/3;-0.333">That is the other solution, which is negative. The question asks for the positive one.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(3t^2, 2t+1)=1}, so {m:3t^2=2t+1}, which is {m:3t^2-2t-1=0}. This factorises as {m:(3t+1)(t-1)=0}. The positive solution is {m:t=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/4;-0.25" data-mode="value">
+      <p class="qtext">The curve {m:x^3+y^3=9} passes through the point (1, 2). Find the gradient of the curve at (1, 2). Type it like -3/8.</p>
+      <ol class="ladder"><li>The derivative of {m:y^3} is {m:3y^2 frac(dy, dx)}.</li><li>Divide both sides by 3 before you put in the point.</li></ol>
+      <ul class="wrong"><li data-if="-1/2;-0.5">You wrote {m:y^2} as y after cancelling the 3. The y stays squared, so use {m:y^2=4}.</li><li data-if="-4">You turned the fraction upside down. The numerator is {m:x^2}, and the denominator is {m:y^2}.</li></ul>
+      <div class="solution"><p>{m:3x^2+3y^2 frac(dy, dx)=0}, so {m:frac(dy, dx)=-frac(x^2, y^2)}. At (1, 2) this is {m:-frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.16;4/25" data-mode="value">
+      <p class="qtext">The mass m of a substance decreases at a rate proportional to m, so {m:frac(dm, dt)=-k m}. When {m:m=25}, the mass is decreasing at 4 grams per hour. Find k. Type it like 0.3.</p>
+      <ol class="ladder"><li>A decrease of 4 means {m:frac(dm, dt)=-4}.</li><li>Put the values into {m:frac(dm, dt)=-k m} and solve for k.</li></ol>
+      <ul class="wrong"><li data-if="6.25;25/4">You divided 25 by 4. From {m:4=k*25} you divide 4 by 25.</li><li data-if="-0.16;-4/25">The minus sign is already in the equation {m:frac(dm, dt)=-k m}. The constant k is positive.</li></ul>
+      <div class="solution"><p>{m:-4=-k*25}, so {m:k=frac(4, 25)=0.16}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <div class="q" data-answers="(2x+y)/(2y-x);(y+2x)/(2y-x);(2x+y)/(-x+2y);(y+2x)/(-x+2y)" data-mode="exact" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] The diagram shows the curve C with equation {m:x^2+x y-y^2=5}. Find {m:frac(dy, dx)}. Type it like (x+4y)/(2x-y).</p>
+      <figure class="qfig-lg">{fig:differentiation-implicit-param-q-hyperbola}</figure>
+      <ol class="ladder"><li>Differentiate each term with respect to x. Use the product rule on {m:x y}, and the chain rule on {m:y^2}.</li><li>Collect the terms in {m:frac(dy, dx)} on one side, take out the common factor, then divide.</li></ol>
+      <ul class="wrong"><li data-if="(2x+y)/(x-2y);(y+2x)/(x-2y);(2x+y)/(-2y+x);(y+2x)/(-2y+x)">You have the wrong sign. Moving the terms in {m:frac(dy, dx)} to one side gives {m:(x-2y) frac(dy, dx)=-(2x+y)}, and the minus sign must stay.</li><li data-if="(2x+y)/(2y);(y+2x)/(2y)">You differentiated {m:x y} as {m:y}. The product rule also gives {m:x frac(dy, dx)}.</li></ul>
+      <div class="solution">
+        <p>Differentiate: {m:2x+x frac(dy, dx)+y-2y frac(dy, dx)=0}. Collect: {m:(x-2y) frac(dy, dx)=-(2x+y)}. So {m:frac(dy, dx)=frac(2x+y, 2y-x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule on {m:x y}, giving {m:x frac(dy, dx)+y}</li><li><b>B1</b> for {m:-2y frac(dy, dx)} from {m:y^2}</li><li><b>M1</b> for collecting the terms in {m:frac(dy, dx)} and taking out a common factor</li><li><b>A1</b> for {m:frac(2x+y, 2y-x)} or an equivalent form</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="x+2y=11;2y+x=11;11=x+2y;y=-x/2+11/2;2y=11-x;y=-0.5x+5.5;y=11/2-x/2;y=(11-x)/2;x/2+y=11/2" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The point P (3, 4) lies on C in part (a). Find the equation of the normal to C at P. Type it like 2x+5y=9.</p>
+      <ol class="ladder"><li>Use your answer to part (a) to find the gradient of the tangent at P.</li><li>The normal is at right angles to the tangent. Use {m:y-y_1=m(x-x_1)}.</li></ol>
+      <ul class="wrong"><li data-if="2x-y=2;y=2x-2;2x-2;2x-y-2=0;-2x+y=-2">That is the equation of the tangent. The question asks for the normal, which is at right angles to it.</li><li data-if="x-2y=-5;2y=x+5;y=x/2+5/2;y=0.5x+2.5;x-2y+5=0">You turned the gradient of the tangent upside down but did not change its sign.</li></ul>
+      <div class="solution">
+        <p>At (3, 4), {m:frac(dy, dx)=frac(6+4, 8-3)=2}. The normal has gradient {m:-frac(1, 2)}. Then {m:y-4=-frac(1, 2)(x-3)}, so {m:2y-8=-x+3}, which is {m:x+2y=11}.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting {m:x=3} and {m:y=4} into the answer to part (a), giving a gradient of 2</li><li><b>M1</b> for a gradient of {m:-frac(1, 2)} for the normal</li><li><b>A1</b> for {m:x+2y=11} or an equivalent form</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the number of points on C in part (a) where the tangent is flat. Show your working on paper. Type only the number.</p>
+      <ol class="ladder"><li>The tangent is flat where the numerator of {m:frac(dy, dx)} is 0. Use your answer to part (a).</li><li>Put the relation between y and x into the equation of C, and look at the equation for x.</li></ol>
+      <ul class="wrong"><li data-if="2">Check the sign of each {m:x^2} term after putting {m:y=-2x} into C. Can a square equal a negative number?</li></ul>
+      <div class="solution">
+        <p>The numerator of {m:frac(dy, dx)} is {m:2x+y}, which is 0 when {m:y=-2x}. Put this into C: {m:x^2+x(-2x)-4x^2=5}, so {m:-5x^2=5} and {m:x^2=-1}. A square cannot be negative, so there are no solutions. No point on C has a flat tangent.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:2x+y=0}</li><li><b>M1</b> for putting {m:y=-2x} into the equation of C, giving {m:-5x^2=5}</li><li><b>A1</b> for saying that {m:x^2=-1} has no solutions, so the number is 0</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(3t^2-6)/(2t);3(t^2-2)/(2t);(3t^2-6)/(2*t);3t/2-3/t;1.5t-3/t" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The diagram shows the curve D with parametric equations {m:x=t^2+3}, {m:y=t^3-6t}. Find {m:frac(dy, dx)} in terms of t. Type it like (4t^2+1)/(3t).</p>
+      <figure class="qfig-lg">{fig:differentiation-implicit-param-q-nodal}</figure>
+      <ol class="ladder"><li>Differentiate x and y separately with respect to t.</li><li>The derivative of y goes in the numerator.</li></ol>
+      <ul class="wrong"><li data-if="2t/(3t^2-6);(2t)/(3t^2-6);2t/(3(t^2-2))">You divided {m:frac(dx, dt)} by {m:frac(dy, dt)}. The derivative of y goes in the numerator.</li><li data-if="3t^2-6;-6+3t^2;3(t^2-2)">That is {m:frac(dy, dt)}. The gradient also needs a division by {m:frac(dx, dt)}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dx, dt)=2t} and {m:frac(dy, dt)=3t^2-6}. So {m:frac(dy, dx)=frac(3t^2-6, 2t)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:frac(dx, dt)=2t}</li><li><b>B1</b> for {m:frac(dy, dt)=3t^2-6}</li><li><b>A1</b> for {m:frac(3t^2-6, 2t)} or an equivalent form</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3x-2y=29;2y=3x-29;y=3x/2-29/2;y=1.5x-14.5;y=(3x-29)/2;-2y=29-3x;2y-3x=-29" data-mode="exact" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the equation of the tangent to D in part (a) at the point where {m:t=2}. Type it like 2x+5y=9.</p>
+      <ol class="ladder"><li>Put {m:t=2} into both parametric equations to find the point.</li><li>Put {m:t=2} into your answer to part (a) to find the gradient.</li></ol>
+      <ul class="wrong"><li data-if="3x-2y=20;2y=3x-20;y=3x/2-10;y=1.5x-10;y=(3x-20)/2;-2y=20-3x;2y-3x=-20">You found the x-coordinate as {m:t^2}, and left out the +3 in {m:x=t^2+3}.</li><li data-if="2x+3y=2;3y=2-2x;y=-2x/3+2/3;y=(2-2x)/3;3y+2x=2">That is the equation of the normal. The question asks for the tangent.</li></ul>
+      <div class="solution">
+        <p>At {m:t=2}, {m:x=4+3=7} and {m:y=8-12=-4}. The gradient is {m:frac(12-6, 4)=frac(3, 2)}. So {m:y+4=frac(3, 2)(x-7)}, which gives {m:2y+8=3x-21}, so {m:3x-2y=29}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the point (7, -4)</li><li><b>M1</b> for the gradient {m:frac(3, 2)} at {m:t=2}</li><li><b>M1</b> for {m:y-y_1=m(x-x_1)} with these values</li><li><b>A1</b> for {m:3x-2y=29} or an equivalent form</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4sqrt(2);4sqrt2;4&radic;2;sqrt(32);sqrt32;&radic;32;4*sqrt(2)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The curve D in part (a) has two stationary points. Find the exact y-coordinate of the one for which {m:y>0}. Type it like 3sqrt(5).</p>
+      <ol class="ladder"><li>A stationary point has {m:frac(dy, dt)=0}. Solve it for t.</li><li>There are two values of t. Put each into the equation for y, and choose the one with {m:y>0}.</li></ol>
+      <ul class="wrong"><li data-if="-4sqrt(2);-4sqrt2;-4&radic;2;-sqrt(32);-4*sqrt(2)">That is the y-coordinate of the other stationary point. The question asks for the one with {m:y>0}.</li><li data-if="5.66;5.657;5.6569">That is a decimal value. The question asks for an exact answer, so leave the square root in.</li><li data-if="5">That is the x-coordinate of both stationary points. The question asks for the y-coordinate.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dt)=3t^2-6=0} gives {m:t^2=2}, so {m:t=sqrt(2)} or {m:t=-sqrt(2)}. Then {m:y=t^3-6t=t(t^2-6)=-4t}. This is positive for {m:t=-sqrt(2)}, where {m:y=4sqrt(2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3t^2-6=0}, with {m:frac(dx, dt)=2t} not 0</li><li><b>M1</b> for putting {m:t^2=2} into {m:y=t^3-6t}</li><li><b>A1</b> for {m:4sqrt(2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-k*sqrt(h);-ksqrt(h);-k*sqrt h;-sqrt(h)*k;-k*h^(1/2);-k*&radic;h" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Water drains from a tank. After t minutes the depth of the water is h metres. The rate of decrease of h is proportional to the square root of h. Use k for a positive constant. Type the right-hand side of {m:frac(dh, dt)=} like k*w.</p>
+      <ol class="ladder"><li>The rate of change of h is {m:frac(dh, dt)}.</li><li>The depth is decreasing, so the rate of change is negative.</li></ol>
+      <ul class="wrong"><li data-if="k*sqrt(h);ksqrt(h);k*sqrt h;sqrt(h)*k;k*h^(1/2);k*&radic;h">With k positive, this is an increase. A decrease needs a minus sign.</li><li data-if="-k*h;-kh;-hk;-h*k">You made the rate proportional to h. The sentence says it is proportional to the square root of h.</li></ul>
+      <div class="solution">
+        <p>The rate of decrease is proportional to {m:sqrt(h)}, so the rate of change of h is negative. So {m:frac(dh, dt)=-k sqrt(h)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for k times {m:sqrt(h)}</li><li><b>A1</b> for the minus sign, giving {m:-k sqrt(h)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3/2;1.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] When {m:h=16}, the depth is decreasing at 6 metres per minute. Use the differential equation in part (a) to find k. Type it like 0.3.</p>
+      <ol class="ladder"><li>A decrease of 6 means {m:frac(dh, dt)=-6}.</li><li>Put {m:h=16} and {m:frac(dh, dt)=-6} into your equation. The square root of 16 is a whole number.</li></ol>
+      <ul class="wrong"><li data-if="24">You multiplied 6 by 4. From {m:6=k*4} you divide 6 by 4.</li><li data-if="3/8;0.375">You put {m:h=16} where {m:sqrt(h)} belongs. The equation has the square root of h.</li></ul>
+      <div class="solution">
+        <p>{m:-6=-k sqrt(16)=-4k}, so {m:k=frac(6, 4)=frac(3, 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:-6=-k sqrt(16)}</li><li><b>A1</b> for {m:k=frac(3, 2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the rate at which the depth is decreasing when {m:h=4}, in metres per minute. Type only the number.</p>
+      <ol class="ladder"><li>Write the differential equation with your value of k in it.</li><li>Put {m:h=4} into the right-hand side. The question asks for the rate of decrease, which is a positive number.</li></ol>
+      <ul class="wrong"><li data-if="6">You put 4 where {m:sqrt(h)} belongs. The square root of 4 is not 4.</li><li data-if="-3">That is {m:frac(dh, dt)}, which is negative. The question asks for the rate of decrease, which is the positive number.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dh, dt)=-frac(3, 2) sqrt(h)}. At {m:h=4}, {m:sqrt(4)=2}, so {m:frac(dh, dt)=-3}. The depth is decreasing at 3 metres per minute.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dh, dt)=-frac(3, 2) sqrt(h)} with {m:h=4}</li><li><b>B1</b> for {m:sqrt(4)=2}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:y^2} differentiates to {m:2y frac(dy, dx)}.</b> A small change in x changes y by about {m:frac(dy, dx)} times that change. A small change in y changes {m:y^2} by about {m:2y} times that change. Put the two together, and {m:y^2} changes by about {m:2y frac(dy, dx)} times the change in x. This is the chain rule.</li>
+      <li><b>Why the circle gives {m:-frac(x, y)}.</b> The radius from the centre to the point (x, y) has gradient {m:frac(y, x)}. The tangent is at right angles to it, so its gradient is the negative reciprocal, {m:-frac(x, y)}. Implicit differentiation agrees with the geometry.</li>
+      <li><b>Why parametric differentiation divides.</b> A small change in t changes x by about {m:frac(dx, dt)} times it, and y by about {m:frac(dy, dt)} times it. The gradient is the change in y over the change in x, and the change in t cancels. This only works when {m:frac(dx, dt)} is not 0.</li>
+      <li><b>Why a stationary point needs only the numerator to be 0.</b> A fraction is 0 when its numerator is 0 and its denominator is not. If both are 0, the fraction has no value yet, and you need more work to say what the tangent does.</li>
+      <li><b>Why a vertical tangent has no gradient.</b> The gradient is the change in y over the change in x. On a vertical line the change in x is 0, and you cannot divide by 0.</li>
+      <li><b>Why proportional means &ldquo;a constant times&rdquo;.</b> If P is proportional to Q, then doubling Q doubles P. So the ratio of P to Q never changes. Call that ratio k, and you get {m:P=k Q}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing the derivative of {m:y^2} as {m:2y}. The factor {m:frac(dy, dx)} is needed, because y depends on x.</li>
+      <li>Putting a factor {m:frac(dy, dx)} on a term in x. Only terms in y get it.</li>
+      <li>Leaving out the second part of the product rule on {m:x y}, or differentiating {m:x y} as {m:x frac(dy, dx)}.</li>
+      <li>Putting dx in the numerator and dy in the denominator for a parametric curve. The derivative of y goes in the numerator.</li>
+      <li>Putting the x-coordinate of a point into a formula in y, or the other way round. Use the coordinate whose letter is in the formula.</li>
+      <li>Changing the sign of the tangent gradient and calling it the normal gradient. The normal gradient is the negative reciprocal.</li>
+      <li>Setting {m:frac(dx, dt)=0} to find stationary points. That gives vertical tangents. Stationary points need {m:frac(dy, dt)=0}.</li>
+      <li>Forgetting the minus sign when a sentence says a quantity is decreasing, or putting a minus sign when it says increasing.</li>
+      <li>Using degrees. Every derivative of a trigonometric function on this page needs radians.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="differentiation-implicit-param">
+      <li><label><input type="checkbox"> differentiate a term in y with respect to x, with the factor {m:frac(dy, dx)}</label></li>
+      <li><label><input type="checkbox"> differentiate an equation that has products of x and y, and solve for {m:frac(dy, dx)}</label></li>
+      <li><label><input type="checkbox"> find the gradient of an implicit curve at a point, and write the equation of a tangent and a normal</label></li>
+      <li><label><input type="checkbox"> find where the tangent to an implicit curve is flat or vertical</label></li>
+      <li><label><input type="checkbox"> find {m:frac(dy, dx)} for a curve given by parametric equations, including trigonometric ones, in radians</label></li>
+      <li><label><input type="checkbox"> write the equation of a tangent or a normal to a parametric curve at a point, finding t first</label></li>
+      <li><label><input type="checkbox"> find the stationary points and the vertical tangents of a parametric curve</label></li>
+      <li><label><input type="checkbox"> use a given gradient to find an unknown number in an implicit or parametric equation</label></li>
+      <li><label><input type="checkbox"> turn a sentence about a rate of change into a differential equation</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>In Integration by substitution you write {m:frac(dx, dt)} and then use {m:dx=frac(dx, dt) dt} to change the letter in an integral. In Differential equations you solve the equations you learned to write on this page, by separating the variables and integrating. In Further Pure and at university, implicit differentiation extends to curves in three dimensions and to rates of change in several variables, where the tangent is replaced by a tangent plane.</p>
+    <p class="practise-it">Practise it with <a href="mixed-parametric-calculus.html">Mixed problems: parametric equations and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

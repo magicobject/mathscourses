@@ -1,0 +1,133 @@
+<main class="book strand-al-numerical" data-book-page="mixed" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Mixed problems &middot; Year 2</span>
+      <h1>Mixed problems: numerical methods and calculus</h1>
+      <p class="lead">Numerical methods and calculus appear together: a derivative sits inside Newton-Raphson, and an integral is compared with a trapezium estimate. These seven questions and one challenge each use two or more topics, so you practise choosing the method as well as using it.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <a href="index.html#joining-up">Mixed problems and proofs</a> <span aria-hidden="true">/</span> <span>Numerical methods and calculus</span></nav>
+    <div class="key"><details class="uses-list"><summary><b>Topics used on this page</b></summary>
+      <p>This page builds on earlier topics. Each question names the ones it uses. If a question feels out of reach, go back to the topic first and work through its questions.</p>
+      <ul class="tick">
+        <li><a href="roots-change-of-sign.html">Locating roots</a>: locating a root between two values. Question 1.</li>
+        <li><a href="iteration.html">Iterative methods and Newton-Raphson</a>: the iteration {m:x_(n+1)=g(x_n)} and the Newton-Raphson method. Questions 1, 2, 4, 7 and 8.</li>
+        <li><a href="trapezium-rule.html">The trapezium rule</a>: estimating an area, and whether the estimate is high or low. Questions 3 and 6.</li>
+        <li><a href="integration-standard.html">Integrating standard functions</a>: integrating a power of x. Question 5.</li>
+        <li><a href="differentiation-standard.html">Differentiating standard functions</a>: the derivatives of {m:cos x} and powers of x. Questions 2 and 7.</li>
+        <li><a href="differentiation-applications.html">Tangents, normals and stationary points</a>: the second derivative and the shape of a curve. Question 6.</li>
+        <li><a href="exponentials-logs.html">Exponentials and logarithms</a>: rearranging an equation that has {m:e^x} in it. Question 8.</li>
+      </ul>
+    </details></div>
+    <div class="key"><p><b>Formulae used here.</b> Newton-Raphson: {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}. Trapezium rule with strips of width h: the area is {m:frac(h, 2)} times the sum of the first and last y-values and twice all the y-values in between. Check your own board&rsquo;s booklet to see which of these it prints.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Type a whole number like 12, a fraction like 5/7, and a decimal to the number of decimal places the question asks for. Angles are in radians.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks show how much to write, so write your working on paper first. Press &ldquo;Give me a clue&rdquo; for help, and &ldquo;Show me the answer&rdquo; to see the worked solution and its mark scheme.</p>
+
+    <div class="q" data-answers="2.128" data-mode="value" data-marks="4">
+      <p class="qtext"><b>1.</b> [4 marks] The equation {m:x^3-5x+1=0} has a root between 2 and 3. Find this root, to 3 decimal places. <span class="uses"><b>Uses:</b> <a href="roots-change-of-sign.html">Locating roots</a>, <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</span></p>
+      <ol class="ladder"><li>Check the change of sign first: put 2 and 3 into the left-hand side. See <a href="roots-change-of-sign.html">Locating roots</a>.</li><li>Narrow the interval, or use an iteration. Keep going until the third decimal place settles. See <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</li></ol>
+      <ul class="wrong"><li data-if="0.202;0.2016">That is a different root, between 0 and 1. The question asks for the root between 2 and 3.</li></ul>
+      <div class="solution">
+        <p>Let {m:f(x)=x^3-5x+1}. {m:f(2)=-1} and {m:f(3)=13}, so there is a root between 2 and 3. {m:f(2.12)} is negative and {m:f(2.13)} is positive. Narrowing again, {m:f(2.1284)} is negative and {m:f(2.1285)} is positive, so the root is 2.128 to 3 decimal places.</p>
+        <p class="muted">In a mark scheme, M1 is a mark for a correct method, A1 is a mark for a correct answer, and B1 is a mark for a correct fact or value.</p>
+        <ul class="markscheme"><li><b>M1</b> for a change of sign</li><li><b>A1</b> for {m:f(2)=-1} and {m:f(3)=13}</li><li><b>M1</b> for narrowing or iterating</li><li><b>A1</b> for 2.128</li></ul>
+      </div>
+    </div>
+
+    <div class="q" data-answers="8/3;2 2/3" data-mode="value" data-marks="4">
+      <p class="qtext"><b>2.</b> [4 marks] Let {m:f(x)=x^2-7}. Use the Newton-Raphson method once, with {m:x_0=3}, to find {m:x_1} as an exact fraction. <span class="uses"><b>Uses:</b> <a href="iteration.html">Iterative methods and Newton-Raphson</a>, <a href="differentiation-standard.html">Differentiating standard functions</a>.</span></p>
+      <ol class="ladder"><li>Find {m:f'(x)}. See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>Put {m:x_0=3} into {m:x_1=x_0-frac(f(x_0), f'(x_0))}. See <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</li></ol>
+      <ul class="wrong"><li data-if="10/3;3 1/3">Newton-Raphson subtracts {m:frac(f(x_0), f'(x_0))}. You have added it.</li><li data-if="0">You have divided {m:f'(x_0)} by {m:f(x_0)}. The formula divides f by {m:f'}.</li></ul>
+      <div class="solution">
+        <p>{m:f'(x)=2x}. {m:f(3)=2} and {m:f'(3)=6}. So {m:x_1=3-frac(2, 6)=3-frac(1, 3)=frac(8, 3)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f'(x)=2x}</li><li><b>M1</b> for the Newton-Raphson formula</li><li><b>A1</b> for {m:f(3)=2} and {m:f'(3)=6}</li><li><b>A1</b> for {m:frac(8, 3)}</li></ul>
+      </div>
+    </div>
+
+    <div class="q" data-answers="0.7828" data-mode="value" data-marks="4">
+      <p class="qtext"><b>3.</b> [4 marks] Use the trapezium rule with 4 strips of equal width to estimate {m:int(0, 1) frac(1, 1+x^2) dx}. Give your answer to 4 decimal places. <span class="uses"><b>Uses:</b> <a href="trapezium-rule.html">The trapezium rule</a>.</span></p>
+      <ol class="ladder"><li>The strip width is {m:h=frac(1-0, 4)}. Work out y at {m:x=0}, 0.25, 0.5, 0.75 and 1. See <a href="trapezium-rule.html">The trapezium rule</a>.</li><li>The rule has {m:frac(h, 2)} in front of the bracket. The end values are counted once, and the middle values twice.</li></ol>
+      <ul class="wrong"><li data-if="0.7854;0.785">That is the exact value of the integral. The question asks for the estimate from the trapezium rule.</li><li data-if="1.5656;1.566">You used h in front of the bracket. The rule has {m:frac(h, 2)}.</li></ul>
+      <div class="solution">
+        <p>{m:h=0.25}. The y-values are {m:1}, {m:0.9412}, {m:0.8}, {m:0.64} and {m:0.5}. The sum in the bracket is {m:1+0.5+2(0.9412+0.8+0.64)=6.2624}. The estimate is {m:frac(0.25, 2)*6.2624=0.7828}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:h=0.25}</li><li><b>B1</b> for the five y-values</li><li><b>M1</b> for the trapezium rule</li><li><b>A1</b> for 0.7828</li></ul>
+      </div>
+    </div>
+
+    <div class="q" data-answers="3.104" data-mode="value" data-marks="4">
+      <p class="qtext"><b>4.</b> [4 marks] The iteration {m:x_(n+1)=sqrt(2 x_n+3)} starts with {m:x_0=4}. Find {m:x_2}, to 3 decimal places. <span class="uses"><b>Uses:</b> <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</span></p>
+      <ol class="ladder"><li>Work out {m:x_1} first, and keep all the digits on the calculator. See <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</li><li>Then use {m:x_1} in the same formula to get {m:x_2}. Round only at the end.</li></ol>
+      <ul class="wrong"><li data-if="3.317;3.3166">That is {m:x_1}. The question asks for {m:x_2}, one more step.</li><li data-if="3">That is the value the iteration is heading towards. The question asks for {m:x_2}.</li></ul>
+      <div class="solution">
+        <p>{m:x_1=sqrt(2*4+3)=sqrt(11)=3.3166}. {m:x_2=sqrt(2*3.3166+3)=sqrt(9.6332)=3.104}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x_1}</li><li><b>A1</b> for {m:x_1=3.3166}</li><li><b>M1</b> for {m:x_2}</li><li><b>A1</b> for 3.104</li></ul>
+      </div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>5.</b> [3 marks] Find the exact value of {m:int(1, 4) x^(-1/2) dx}. <span class="uses"><b>Uses:</b> <a href="integration-standard.html">Integrating standard functions</a>.</span></p>
+      <ol class="ladder"><li>Add 1 to the power, and divide by the new power. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>Dividing by {m:frac(1, 2)} is multiplying by 2. Then put in the two limits.</li></ol>
+      <ul class="wrong"><li data-if="1">You did not divide by the new power, {m:frac(1, 2)}. Dividing by one half multiplies by 2.</li></ul>
+      <div class="solution">
+        <p>{m:int(1, 4) x^(-1/2) dx=[2 x^(1/2)]_1^4=2*2-2*1=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^(1/2)} divided by {m:frac(1, 2)}</li><li><b>A1</b> for {m:2 x^(1/2)}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>6.</b> [1 mark] The trapezium rule with 3 strips is used to estimate {m:int(1, 4) x^(-1/2) dx}. What can you say about the estimate, without working it out? <span class="uses"><b>Uses:</b> <a href="trapezium-rule.html">The trapezium rule</a>, <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</span></p>
+      <ul class="options">
+        <li data-correct>An overestimate, because the curve is convex</li>
+        <li data-why="On a convex curve each chord lies above the curve, so each trapezium is larger than the area under the curve.">An underestimate, because the curve is convex</li>
+        <li data-why="The rule is exact only when each piece of the curve is a straight line. This curve bends, so the estimate differs from the true area.">The exact value, because the curve is smooth</li>
+      </ul>
+      <ol class="ladder"><li>Find the second derivative of {m:x^(-1/2)}. Its sign tells you which way the curve bends. See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li><li>Think about whether the upper side of each trapezium lies above or below the curve. See <a href="trapezium-rule.html">The trapezium rule</a>.</li></ol>
+      <div class="solution"><p>{m:y=x^(-1/2)} has {m:frac(d^2 y, dx^2)=frac(3, 4) x^(-5/2)}, which is positive, so the curve is convex. Each chord lies above the curve, so the trapezium rule gives an overestimate.</p></div>
+    </div>
+
+    <div class="q" data-answers="0.750" data-mode="value" data-marks="4">
+      <p class="qtext"><b>7.</b> [4 marks] Let {m:f(x)=x-cos x}. Use the Newton-Raphson method once, with {m:x_0=1}, to find {m:x_1} to 3 decimal places. <span class="uses"><b>Uses:</b> <a href="iteration.html">Iterative methods and Newton-Raphson</a>, <a href="differentiation-standard.html">Differentiating standard functions</a>.</span></p>
+      <ol class="ladder"><li>Find {m:f'(x)}. The derivative of {m:cos x} is {m:-sin x}. See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>Put {m:x_0=1} into the formula, with the calculator in radians. See <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</li></ol>
+      <ul class="wrong"><li data-if="1;1.000;0.9999">Your calculator was in degrees. The question works in radians, so set it to radians.</li><li data-if="1.25;1.250">Newton-Raphson subtracts {m:frac(f(x_0), f'(x_0))}. You have added it.</li><li data-if="0.46;0.460">That is {m:f(1)}, the {term:numerator|numerator} of the fraction. The question asks for {m:x_1}.</li></ul>
+      <div class="solution">
+        <p>{m:f'(x)=1+sin x}. {m:f(1)=1-cos(1)=0.4597} and {m:f'(1)=1+sin(1)=1.8415}. So {m:x_1=1-frac(0.4597, 1.8415)=0.750}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f'(x)=1+sin x}</li><li><b>M1</b> for the Newton-Raphson formula</li><li><b>A1</b> for {m:f(1)} and {m:f'(1)}</li><li><b>A1</b> for 0.750</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Challenge</h2>
+    <p class="muted">This one is harder than an exam question usually is, and it has no steps to follow: you choose the method. Two nudges are there if you need them, and neither names the method.</p>
+    <div class="q" data-answers="1.512" data-mode="value" data-marks="6">
+      <p class="qtext"><b>8.</b> [6 marks] The equation {m:e^x=3x} has two roots. Find the larger one, to 3 decimal places. <span class="uses"><b>Uses:</b> <a href="iteration.html">Iterative methods and Newton-Raphson</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
+      <ol class="ladder"><li>Write the equation as x equals a function of x. There is more than one way to do it, and only one of them settles on this root.</li><li>Start near the root. The values may settle slowly, so keep going until the third decimal place stops changing.</li></ol>
+      <ul class="wrong"><li data-if="0.619">That is the smaller root. The question asks for the larger one.</li></ul>
+      <div class="solution">
+        <p>Taking logarithms of {m:e^x=3x} gives {m:x=ln(3x)}. Use {m:x_(n+1)=ln(3 x_n)} from {m:x_0=1.5}: {m:x_1=1.5041}, {m:x_2=1.5068}, {m:x_3=1.5086}, and so on. The values climb slowly, and from {m:x_(11)=1.5120} on they stay at 1.512 to 3 decimal places. The rearrangement {m:x=frac(e^x, 3)} moves away from this root, so it does not work here.</p>
+        <ul class="markscheme"><li><b>M1</b> for a rearrangement {m:x=ln(3x)}</li><li><b>A1</b> for a correct iteration</li><li><b>M1</b> for a starting value near 1.5</li><li><b>A1</b> for terms that settle</li><li><b>M1</b> for a check on the decimal places</li><li><b>A1</b> for 1.512</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <p><a class="btn btn-navy" href="index.html#joining-up">Back to Mixed problems and proofs</a> <a class="btn btn-ghost-dark" href="proofs.html">Proofs index</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary of terms</a></p>
+  </div>
+</section>
+</main>

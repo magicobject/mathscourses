@@ -1,0 +1,344 @@
+<main class="book ks3 ks3-y8" data-book-page="topic" data-topic="y8-sample-spaces">
+<section class="hero book-hero ks3-unit-hero">
+<div class="wrap" style="grid-template-columns:1fr;">
+<div>
+<span class="eyebrow">Year 8 &middot; Probability</span>
+<h1>Sample spaces</h1>
+<p class="lead">To work out a probability, you first need every possible outcome. This unit shows how to list them in order and how to use a grid for 2 events.</p>
+<p class="progress-line" data-topic-progress aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS3 Maths</a> <span aria-hidden="true">/</span> <span>Sample spaces</span></nav>
+{prereqs}
+{words}
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Warm-up: three quick ones</h2>
+<p class="intro">Three questions from earlier work that this unit uses. No marks.</p>
+<div class="q" data-answers="3/8" data-mode="value">
+<p class="qtext">A fair spinner has 8 equal sections numbered 1 to 8. What is the probability of landing on a number greater than 5? Type it as a fraction.</p>
+<ol class="ladder"><li>List the numbers that are greater than 5. Is 5 itself one of them?</li><li>Write the number of those sections over the 8 sections.</li></ol>
+<ul class="wrong"><li data-if="1/2">You counted the 5 as well. 5 is not greater than 5.</li><li data-if="5/8">That is the probability of a number that is 5 or less.</li></ul>
+<div class="solution"><p>The numbers 6, 7 and 8 are greater than 5, so the probability is {frac:3/8}.</p></div>
+</div>
+<div class="q" data-answers="2/9" data-mode="exact">
+<p class="qtext">Write {frac:8/36} in its simplest form.</p>
+<ol class="ladder"><li>Find a number that divides into both 8 and 36.</li><li>Keep dividing until no number divides into both.</li></ol>
+<ul class="wrong"><li data-if="4/18">Both numbers still divide by 2. Keep going.</li></ul>
+<div class="solution"><p>Divide the top and bottom by 4: {frac:8/36} = {frac:2/9}.</p></div>
+</div>
+<div class="q" data-answers="4/9" data-mode="value">
+<p class="qtext">A bag has 4 red counters and 5 blue counters. One is taken out without looking. What is the probability that it is red? Type it as a fraction.</p>
+<ol class="ladder"><li>How many counters are in the bag altogether?</li><li>The bottom of the fraction is the total number of counters.</li></ol>
+<ul class="wrong"><li data-if="4/5">You compared red with blue. The bottom of the fraction is all the counters.</li><li data-if="5/9">That is the probability of blue, not red.</li></ul>
+<div class="solution"><p>There are 9 counters and 4 are red, so the probability is {frac:4/9}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>1. Listing outcomes</h2>
+<p class="muted">Questions tagged <b>Non-calculator</b> are for paper and your head. With no tag, use a calculator if you want to.</p>
+<div class="key">
+<p>A {term:sample-space} is the list of every possible {term:outcome}. List them in order so that none is missed or repeated: keep the first item fixed while the second changes, then move on to the next first item.</p>
+<p>For 2 choices, the number of outcomes is the number of ways for the first choice multiplied by the number for the second.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-probability-intro.html">Probability: the language and the scale</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>A cafe offers soup or salad as a starter, and pasta, curry or pizza as a main. List every starter and main combination. How many are there?</p><ol class="steps"><li>Keep soup fixed and change the main: soup and pasta, soup and curry, soup and pizza. That is 3 combinations.</li><li>Now keep salad fixed: salad and pasta, salad and curry, salad and pizza. That is 3 more.</li><li>Each of the 2 starters goes with each of the 3 mains, because any starter can be chosen with any main: {nb:2 &times; 3 = 6}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>A pupil chooses one of 3 hats (red, blue or green) and one of 5 scarves. How many hat and scarf combinations are there?</p><ol class="steps"><li>Pick one hat. How many scarves can go with it?</li><li>Do the same for each hat, which means multiplying.</li></ol><details class="check-line"><summary>Check my answer</summary><p>Each of the 3 hats can go with each of the 5 scarves, so {nb:3 &times; 5 = 15} combinations.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: listing outcomes</h2>
+<div class="q" data-answers="4" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> 2 coins are flipped, one after the other. How many outcomes are there in the sample space? Type the number.</p>
+<ol class="ladder"><li>List them in order: start with the first coin showing heads.</li><li>Then list the outcomes where the first coin shows tails.</li></ol>
+<ul class="wrong"><li data-if="3">Heads then tails and tails then heads are different outcomes, because the coins are flipped one after the other.</li><li data-if="2">That is the number of outcomes for one coin. The second coin doubles it.</li></ul>
+<div class="solution"><p>HH, HT, TH and TT: {nb:2 &times; 2 = 4} outcomes.</p></div>
+</div>
+<div class="q" data-answers="10" data-mode="value">
+<p class="qtext">A spinner has 5 equal sections and a coin is flipped. How many outcomes are there in the sample space? Type the number.</p>
+<ol class="ladder"><li>Each spinner result can go with heads or with tails.</li><li>Multiply the number of spinner results by the number of coin results.</li></ol>
+<ul class="wrong"><li data-if="7">You added 5 and 2. Each spinner result can go with each coin result, so multiply.</li></ul>
+<div class="solution"><p>{nb:5 &times; 2 = 10}.</p></div>
+</div>
+<div class="q" data-answers="6" data-mode="value">
+<p class="qtext">How many different two-digit numbers can be made from the digits 1, 2 and 3 if a digit cannot be used twice? Type the number.</p>
+<ol class="ladder"><li>Fix the tens digit as 1. Which digits can go in the ones place?</li><li>Do the same for a tens digit of 2, then of 3.</li></ol>
+<ul class="wrong"><li data-if="9">That allows a digit to be used twice, as in 11 or 22. Each digit can be used only once.</li><li data-if="3">That is the number of choices for the tens digit only. Each one has more than one partner.</li></ul>
+<div class="solution"><p>12, 13, 21, 23, 31 and 32: each of the 3 tens digits has 2 partners, so {nb:3 &times; 2 = 6}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">A coin is flipped twice. Which list is the complete sample space?</p>
+<ul class="options"><li data-why="This misses tails then heads. HT and TH are different outcomes.">HH, HT, TT</li><li data-why="This misses the 2 outcomes where the coins show different faces.">HH, TT</li><li data-correct>HH, HT, TH, TT</li></ul>
+<ol class="ladder"><li>Keep the first coin fixed as H, then change the second.</li><li>Then fix the first coin as T and change the second.</li></ol>
+<div class="solution"><p>With the first coin heads: HH and HT. With the first coin tails: TH and TT. That is all 4.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>2. Sample-space grids</h2>
+<div class="key">
+<p>For 2 events, use a table. Put the outcomes of one event along the top and the other down the side. Each cell is one outcome.</p>
+<p>Count the cells that match what you want. Write that count over the total number of cells.</p>
+</div>
+<div class="qtable-wide"><table class="key-table"><caption>Totals of two dice (second dice across the top)</caption><thead><tr><th scope="col">First dice</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th scope="row">2</th><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><th scope="row">3</th><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><th scope="row">4</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">5</th><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><th scope="row">6</th><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+</tbody></table></div>
+<div class="worked"><h3>Worked example</h3><p>2 fair dice are rolled and the scores are added. What is the probability of a total of 5? Give it in its simplest form.</p><ol class="steps"><li>The grid has 36 cells, and each is equally likely, because each dice is fair.</li><li>The cells with a total of 5 are 1 and 4, 2 and 3, 3 and 2, and 4 and 1. That is 4 cells.</li><li>The probability is {frac:4/36}, which simplifies to {frac:1/9}, because both numbers divide by 4.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>2 fair dice are rolled and the scores are added. What is the probability of a total of 10? Give it in its simplest form.</p><ol class="steps"><li>Find the cells in the grid with a total of 10.</li><li>Write the count over 36 and simplify.</li></ol><details class="check-line"><summary>Check my answer</summary><p>The cells are 4 and 6, 5 and 5, and 6 and 4: 3 cells. {frac:3/36} simplifies to {frac:1/12}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: sample-space grids</h2>
+<div class="q" data-answers="5/36" data-mode="value">
+<p class="qtext">2 fair dice are rolled and the scores are added. What is the probability of a total of 8? Type it as a fraction.</p>
+<div class="qtable-wide"><table class="key-table"><caption>Totals of two dice</caption><thead><tr><th scope="col">First dice</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th scope="row">2</th><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><th scope="row">3</th><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><th scope="row">4</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">5</th><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><th scope="row">6</th><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+</tbody></table></div>
+<ol class="ladder"><li>Count the cells in the grid that show 8.</li><li>Write that count over the total number of cells.</li></ol>
+<ul class="wrong"><li data-if="5">That is the number of cells with the total you want. A probability compares it with all the cells.</li><li data-if="5/11">There are 11 different totals, but they are not equally likely. Use the 36 cells.</li></ul>
+<div class="solution"><p>The cells 2 and 6, 3 and 5, 4 and 4, 5 and 3, and 6 and 2 give 5 cells out of 36, so {frac:5/36}.</p></div>
+</div>
+<div class="q" data-answers="1/6" data-mode="exact">
+<p class="qtext">2 fair dice are rolled. What is the probability that both show the same number? Give it in its simplest form.</p>
+<ol class="ladder"><li>Picture the grid of 36 pairs. Which cells have the same score on both dice?</li><li>Count them and write the count over the number of cells.</li></ol>
+<ul class="wrong"><li data-if="1/36">That is the probability of one particular pair, such as 2 sixes. Count all the matching pairs.</li><li data-if="6">That is the number of matching cells. A probability compares it with all the cells.</li><li data-if="6/36">Both numbers still divide by a common factor. Keep going.</li></ul>
+<div class="solution"><p>There are 6 matching cells out of 36: {frac:6/36} = {frac:1/6}.</p></div>
+</div>
+<div class="q" data-answers="1/4" data-mode="exact">
+<p class="qtext">A coin is flipped and a fair spinner numbered 1 to 4 is spun. What is the probability of heads and an even number? Give it in its simplest form.</p>
+<div class="qtable-wide"><table class="key-table"><caption>Outcomes of a coin and a spinner</caption><thead><tr><th scope="col">Coin</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody>
+<tr><th scope="row">H</th><td>H1</td><td>H2</td><td>H3</td><td>H4</td></tr>
+<tr><th scope="row">T</th><td>T1</td><td>T2</td><td>T3</td><td>T4</td></tr>
+</tbody></table></div>
+<ol class="ladder"><li>Which cells show heads and also an even number?</li><li>Write that count over the total number of cells.</li></ol>
+<ul class="wrong"><li data-if="1/2">That counts every outcome with heads. It must also be an even number.</li><li data-if="2/8">Both numbers still divide by a common factor. Keep going.</li></ul>
+<div class="solution"><p>H2 and H4 are the only ones: 2 cells out of 8, so {frac:2/8} = {frac:1/4}.</p></div>
+</div>
+<div class="q" data-answers="2/9" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> 2 fair spinners, each with 3 equal sections numbered 1 to 3, are spun and their numbers are multiplied. What is the probability that the product is 6? Type it as a fraction.</p>
+<ol class="ladder"><li>Draw a 3 by 3 grid and fill each cell with the product.</li><li>Count the cells that show 6.</li></ol>
+<ul class="wrong"><li data-if="1/9">The pairs 2 and 3, and 3 and 2, are different cells. Count both.</li><li data-if="2/6">The grid has 3 times 3 cells, not 6.</li></ul>
+<div class="solution"><p>The cells 2 and 3, and 3 and 2, give 2 cells out of {nb:3 &times; 3 = 9}, so {frac:2/9}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>3. Probability from equally likely outcomes</h2>
+<div class="key">
+<p>When all outcomes are {term:equally-likely}, the probability of an event is the number of outcomes you want, divided by the total number of outcomes.</p>
+<p>The probabilities of all the outcomes add up to 1. So {nb:P(not A) = 1 &minus; P(A)}.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-fractions-calc.html">Calculating with fractions</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>A bag has 3 red, 4 blue and 5 yellow counters. One is taken out at random. What is the probability that it is not yellow?</p><ol class="steps"><li>There are 12 counters, because 3 + 4 + 5 = 12. Each is equally likely to be taken.</li><li>Not yellow means red or blue: {nb:3 + 4 = 7} counters.</li><li>The probability is {frac:7/12}. As a check, {nb:1 &minus; 5/12 = 7/12}, because the probabilities of yellow and not yellow add up to 1.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>A bag has 2 red, 7 blue and 6 green counters. One is taken out at random. What is the probability that it is not green? Give it in its simplest form.</p><ol class="steps"><li>Find the total number of counters.</li><li>Count the counters that are not green, write them over the total and simplify.</li></ol><details class="check-line"><summary>Check my answer</summary><p>The total is {nb:2 + 7 + 6 = 15}. Not green is {nb:2 + 7 = 9} counters, so {frac:9/15} = {frac:3/5}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: probability from equally likely outcomes</h2>
+<div class="q" data-answers="1/2;0.5;50%" data-mode="exact">
+<p class="qtext">A fair spinner has 8 equal sections numbered 1 to 8. What is the probability of landing on a prime number? Give it in its simplest form.</p>
+<ol class="ladder"><li>List the prime numbers from 1 to 8. Remember that 1 is not prime.</li><li>Write the number of primes over 8 and simplify.</li></ol>
+<ul class="wrong"><li data-if="5/8">The number 1 is not a prime number. Count only 2, 3, 5 and 7.</li><li data-if="4/8">Both numbers still divide by a common factor. Keep going.</li></ul>
+<div class="solution"><p>The primes are 2, 3, 5 and 7, so {frac:4/8} = {frac:1/2}.</p></div>
+</div>
+<div class="q" data-answers="2/11" data-mode="value">
+<p class="qtext">A letter is chosen at random from the word PROBABILITY. What is the probability that it is a B? Type it as a fraction.</p>
+<ol class="ladder"><li>Count all the letters in the word.</li><li>Count how many of them are B.</li></ol>
+<ul class="wrong"><li data-if="1/11">The letter B appears twice in the word. Count both.</li><li data-if="2">That is the number of Bs. Write it over the total number of letters.</li></ul>
+<div class="solution"><p>The word has 11 letters and 2 of them are B, so {frac:2/11}.</p></div>
+</div>
+<div class="q" data-answers="0.65;65%;13/20" data-mode="value">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> The probability of rain tomorrow is 0.35. What is the probability that it does not rain? Type it as a decimal.</p>
+<ol class="ladder"><li>Rain and no rain are the only 2 outcomes.</li><li>Their probabilities add up to 1.</li></ol>
+<ul class="wrong"><li data-if="0.35">That is the probability that it does rain. You need the probability that it does not.</li><li data-if="65">A probability is a number from 0 to 1. Write 65 hundredths as a decimal.</li></ul>
+<div class="solution"><p>{nb:1 &minus; 0.35 = 0.65}.</p></div>
+</div>
+<div class="q" data-answers="7/20;0.35;35%" data-mode="value">
+<p class="qtext">A bag has 20 counters. 8 are red, 5 are blue and the rest are green. What is the probability that a counter taken at random is green? Type it as a fraction.</p>
+<ol class="ladder"><li>Find how many counters are green.</li><li>Write that number over 20.</li></ol>
+<ul class="wrong"><li data-if="13/20">That is the probability that the counter is red or blue. You need green.</li><li data-if="7">That is the number of green counters. Write it over the total of 20.</li></ul>
+<div class="solution"><p>{nb:20 &minus; 8 &minus; 5 = 7} green counters, so {frac:7/20}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>4. Mutually exclusive outcomes</h2>
+<div class="key">
+<p>Outcomes are {term:mutually-exclusive} if they cannot happen together. A 2 and a 5 cannot both be rolled on one roll.</p>
+<p>For mutually exclusive outcomes, {nb:P(A or B) = P(A) + P(B)}. If they can happen together, adding counts the shared outcomes twice.</p>
+</div>
+<div class="worked"><h3>Worked example</h3><p>A fair dice is rolled. What is the probability of a 3 or a 6? Give it in its simplest form.</p><ol class="steps"><li>A 3 and a 6 cannot both happen on one roll, because the dice shows one number. So they are mutually exclusive and we can add.</li><li>{nb:1/6 + 1/6 = 2/6}.</li><li>Simplify by dividing top and bottom by 2: {frac:1/3}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>A fair dice is rolled. What is the probability of a 1, a 2 or a 5? Give it in its simplest form.</p><ol class="steps"><li>Check that the outcomes are mutually exclusive.</li><li>Add the 3 probabilities, then simplify.</li></ol><details class="check-line"><summary>Check my answer</summary><p>{nb:1/6 + 1/6 + 1/6 = 3/6}, which simplifies to {frac:1/2}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: mutually exclusive outcomes</h2>
+<div class="q" data-answers="0.6;60%;3/5" data-mode="value">
+<p class="qtext">A spinner lands on red with probability 0.35, on blue with probability 0.25 and on green with probability 0.15. What is the probability that it lands on red or blue? Type it as a decimal.</p>
+<ol class="ladder"><li>Red and blue cannot both happen on one spin.</li><li>So you can add their probabilities.</li></ol>
+<ul class="wrong"><li data-if="0.1">You subtracted. For red or blue, add the probabilities.</li></ul>
+<div class="solution"><p>{nb:0.35 + 0.25 = 0.6}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">A fair dice is rolled. Which pair of outcomes is mutually exclusive?</p>
+<ul class="options"><li data-why="A 4 or a 6 is both even and above 3, so these can happen together.">An even number and a number above 3</li><li data-why="A 3 or a 5 is both prime and odd, so these can happen together.">A prime number and an odd number</li><li data-correct>A 4 and an odd number</li></ul>
+<ol class="ladder"><li>Mutually exclusive means no roll can fit both descriptions.</li><li>Test each pair by looking for a number that fits both.</li></ol>
+<div class="solution"><p>A roll of 4 is even, so it cannot also be odd. The other pairs share at least one number.</p></div>
+</div>
+<div class="q" data-answers="0.25;25%;1/4" data-mode="value">
+<p class="qtext">In a game, the probability of winning is 0.45 and the probability of drawing is 0.3. There are no other results except losing. What is the probability of losing? Type it as a decimal.</p>
+<ol class="ladder"><li>Win, draw and lose are mutually exclusive and cover every result.</li><li>Their probabilities add up to 1.</li></ol>
+<ul class="wrong"><li data-if="0.75">That is the probability of winning or drawing. Losing is what is left of the 1.</li></ul>
+<div class="solution"><p>{nb:0.45 + 0.3 = 0.75} and {nb:1 &minus; 0.75 = 0.25}.</p></div>
+</div>
+<div class="q" data-answers="3/10;0.3;30%" data-mode="value">
+<p class="qtext">10 cards are numbered 1 to 10. One is taken at random. What is the probability that it is a multiple of 5 or a 7? Type it as a fraction.</p>
+<ol class="ladder"><li>List the cards that are a multiple of 5, then add the 7.</li><li>Count them and write the count over 10.</li></ol>
+<ul class="wrong"><li data-if="1/5">That is the probability of a multiple of 5 on its own. The 7 counts too.</li><li data-if="3">That is the number of cards. Write it over the 10 cards.</li></ul>
+<div class="solution"><p>The cards are 5, 10 and 7: 3 cards out of 10, so {frac:3/10}.</p></div>
+</div>
+</div>
+</section>
+
+<section class="flip-section">
+<div class="wrap narrow">
+<h2>Flip it: run it backwards</h2>
+<p>So far you started with the outcomes and worked out a probability. Now you start with the probability and work back to the outcomes.</p>
+<div class="flip-grid">
+<div class="flip-side"><h3>Forwards</h3><p>A bag has 6 red and 14 blue counters, so the probability of red is {nb:6/20 = 3/10}.</p></div>
+<div class="flip-side"><h3>Backwards</h3><p>The probability of red is 3/10 and the bag holds 20 counters, so the number of red counters is {nb:3/10 &times; 20 = 6}.</p></div>
+</div>
+<div class="q" data-answers="12" data-mode="value">
+<p class="qtext">A bag has 20 counters. The probability of taking a blue one is 3/5. How many blue counters are there? Type the number.</p>
+<ol class="ladder"><li>The number of blue counters is 3/5 of the whole bag.</li><li>Find 3/5 of 20.</li></ol>
+<ul class="wrong"><li data-if="3">That is the top of the fraction. Find 3/5 of the 20 counters.</li><li data-if="17">You subtracted 3 from 20. Find 3/5 of 20 instead.</li></ul>
+<div class="solution"><p>{nb:20 &divide; 5 = 4} and {nb:4 &times; 3 = 12}.</p></div>
+</div>
+<div class="q" data-answers="24" data-mode="value">
+<p class="qtext">On a spinner with equal sections, the probability of red is 1/6 and 4 sections are red. How many sections does the spinner have? Type the number.</p>
+<ol class="ladder"><li>4 red sections make one sixth of the spinner.</li><li>So the whole spinner is 6 times as many sections.</li></ol>
+<ul class="wrong"><li data-if="10">You added 4 and 6. The 4 red sections are one sixth of the whole, so multiply.</li><li data-if="6">That is the bottom of the fraction. It is 4 sections that make up one sixth.</li></ul>
+<div class="solution"><p>{nb:4 &times; 6 = 24} sections.</p></div>
+</div>
+<div class="q" data-answers="4" data-mode="value">
+<p class="qtext">A grid for rolling a fair dice and spinning a spinner has 24 cells. The spinner has equal sections. How many sections does it have? Type the number.</p>
+<ol class="ladder"><li>The number of cells is the dice outcomes times the spinner outcomes.</li><li>The dice has 6 outcomes. Undo the multiplying.</li></ol>
+<ul class="wrong"><li data-if="18">You subtracted 6 from 24. The cells are found by multiplying, so divide.</li><li data-if="144">You multiplied 24 by 6. The cells are found by multiplying, so divide to go back.</li></ul>
+<div class="solution"><p>{nb:24 &divide; 6 = 4} sections.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Spot the mistake</h2>
+<p class="intro">Each of these students made a slip. Find what went wrong.</p>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Lucy lists the outcomes of flipping two coins as heads heads, heads tails and tails tails. What went wrong?">Lucy lists the outcomes of flipping two coins as HH, HT and TT. What went wrong?</p>
+<ul class="options"><li data-why="They are different outcomes: in one the first coin is heads, in the other it is tails.">Nothing is wrong. HT and TH are the same outcome.</li><li data-correct>She missed TH, which is tails first and then heads.</li><li data-why="HH is a possible outcome, so it belongs in the sample space.">She should leave out HH, because both coins match.</li></ul>
+<ol class="ladder"><li>Fix the first coin and list what the second coin can do.</li><li>Compare with Lucy&rsquo;s list.</li></ol>
+<div class="solution"><p>The full list is HH, HT, TH and TT. Lucy has no outcome with tails first and then heads.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Kofi says the probability of a total of 7 with 2 dice is 1/11, because there are 11 totals from 2 to 12. What went wrong?</p>
+<ul class="options"><li data-why="The number of totals is not what matters, and 12 is not the number of outcomes either.">The probability should be 1/12, because 12 is the biggest total.</li><li data-why="The totals are not equally likely, so you cannot count them as outcomes of equal chance.">Nothing is wrong. Each total is one outcome out of 11.</li><li data-correct>The 11 totals are not equally likely. Use the 36 equal pairs.</li></ul>
+<ol class="ladder"><li>Is a total of 2 as likely as a total of 7?</li><li>Which list has outcomes that are all equally likely?</li></ol>
+<div class="solution"><p>A total of 7 can be made in 6 ways but a total of 2 in only 1 way. Use the 36 equally likely pairs.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Noor says the probability of an even number or a prime number on a dice is {nb:3/6 + 3/6 = 1}. What went wrong?</p>
+<ul class="options"><li data-correct>2 is even and prime, so adding counts it twice.</li><li data-why="The even numbers on a dice are 2, 4 and 6, which is 3 of them.">There are 4 even numbers on a dice, not 3.</li><li data-why="You can add the probabilities of mutually exclusive outcomes. The slip is using it here.">Probabilities can never be added together.</li></ul>
+<ol class="ladder"><li>List the even numbers and the prime numbers on a dice.</li><li>Is any number in both lists?</li></ol>
+<div class="solution"><p>Even: 2, 4, 6. Prime: 2, 3, 5. The 2 is in both lists, so adding counts it twice. The real answer is 5 numbers out of 6.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Always, sometimes or never?</h2>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext">&ldquo;When 2 dice are rolled, every total from 2 to 12 is equally likely.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Count the pairs that make a total of 2, then the pairs that make a total of 7. Are they the same?">Always</li><li data-why="Compare a total of 2 with a total of 7. Do they have the same number of pairs?">Sometimes</li><li data-correct>Never</li></ul>
+<ol class="ladder"><li>Look at the grid of totals.</li><li>Count how many cells show 2 and how many show 7.</li></ol>
+<div class="solution"><p>A total of 7 appears in 6 cells but a total of 2 in only 1, so the totals are not equally likely. It is never true.</p></div>
+</div>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext">&ldquo;The probability of A or B is the probability of A plus the probability of B.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Try A as an even number and B as a prime number on a dice. Does adding give the right probability?">Always</li><li data-correct>Sometimes</li><li data-why="Try A as rolling a 1 and B as rolling a 2. Does adding give the right probability?">Never</li></ul>
+<ol class="ladder"><li>Think about when you can add probabilities.</li><li>Test an example where A and B can happen together, then one where they cannot.</li></ol>
+<div class="solution"><p>It works only when A and B are mutually exclusive. When they can happen together, adding counts the shared outcomes twice. It is sometimes true.</p></div>
+</div>
+<div class="key explain"><p><b>Explain it:</b> in your own words, explain why a total of 7 is more likely than a total of 12 when you roll 2 dice.</p><p>Write one or two sentences first. Then open Check my answer.</p></div>
+<details class="check-line"><summary>Check my answer</summary><p>Did you say&hellip;?</p><ul class="say-list" data-checklist="say-y8-sample-spaces"><li><label><input type="checkbox"> A total of 7 can be made in 6 different ways.</label></li><li><label><input type="checkbox"> A total of 12 can be made in only 1 way, two sixes.</label></li><li><label><input type="checkbox"> There are 36 equally likely pairs altogether.</label></li><li><label><input type="checkbox"> So the probability of 7 is 6 out of 36, much bigger than 1 out of 36.</label></li></ul></details>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Challenge</h2>
+<p class="intro">These go a step further than the rest of the unit.</p>
+<div class="q" data-answers="1/5;0.2;20%" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-challenge">Challenge</span> Spinner A has 5 equal sections numbered 1 to 5. Spinner B has 4 equal sections numbered 1 to 4. Both are spun and the numbers are added. What is the probability that the total is 5? Give it in its simplest form.</p>
+<ol class="ladder"><li>Draw a grid with 5 columns and 4 rows, and fill in each total.</li><li>Count the cells that show 5 and write the count over the number of cells.</li></ol>
+<ul class="wrong"><li data-if="4">That is the number of cells with a total of 5. A probability compares it with all the cells.</li><li data-if="1/8">There are 8 different totals, but the totals are not equally likely. Use the 20 cells.</li><li data-if="4/20">Both numbers still divide by a common factor. Keep going.</li></ul>
+<div class="solution"><p>The cells 1 and 4, 2 and 3, 3 and 2, and 4 and 1 give 4 cells out of {nb:5 &times; 4 = 20}: {frac:4/20} = {frac:1/5}.</p></div>
+</div>
+<div class="q" data-answers="5/12" data-mode="exact">
+<p class="qtext"><span class="qtag qtag-challenge">Problem</span> In a board game, Zara rolls 2 fair dice and adds the scores. She wins a bonus if the total is a prime number. What is the probability that she wins a bonus? Give it in its simplest form.</p>
+<ol class="ladder"><li>List the prime totals that are possible with 2 dice, from 2 to 12.</li><li>Use the grid to count the cells for each prime total, then add them.</li></ol>
+<ul class="wrong"><li data-if="5/11">There are 5 prime totals out of 11 totals, but the totals are not equally likely. Count cells out of 36.</li><li data-if="15">That is the number of cells with a prime total. A probability compares it with all 36 cells.</li><li data-if="15/36">Both numbers still divide by a common factor. Keep going.</li></ul>
+<div class="solution"><p>The prime totals are 2, 3, 5, 7 and 11, with {nb:1 + 2 + 4 + 6 + 2 = 15} cells out of 36. {frac:15/36} = {frac:5/12}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>I can&hellip;</h2>
+<ul class="ican" data-checklist="ican-y8-sample-spaces">
+<li><label><input type="checkbox"> list all the outcomes of two events in order, without missing any</label></li>
+<li><label><input type="checkbox"> use a grid to show a sample space for 2 events</label></li>
+<li><label><input type="checkbox"> find a probability by counting equally likely outcomes</label></li>
+<li><label><input type="checkbox"> use 1 minus the probability of A to find the probability of not A</label></li>
+<li><label><input type="checkbox"> add the probabilities of mutually exclusive outcomes</label></li>
+</ul>
+{know-more}
+{unlocks}
+</div>
+</section>
+</main>

@@ -1,0 +1,48 @@
+{
+  "name": "mathscourses",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-08-20",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["feedback@mathscourses.uk"] }
+  ],
+  "ratelimits": [
+    { "name": "FEEDBACK_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 1, "period": 10 } },
+    { "name": "RATING_RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "FEEDBACK_QUOTA", "class_name": "FeedbackQuota" },
+      { "name": "RATING_COUNTS", "class_name": "RatingCounts" }
+    ]
+  },
+  "migrations": [
+    { "tag": "page-feedback-v1", "new_sqlite_classes": ["FeedbackQuota", "RatingCounts"] }
+  ],
+  "triggers": {
+    "crons": ["0 7 * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+  "vars": {
+    "RATING_BODY_MAX_BYTES": "1024",
+    "RATING_DAILY_CAP": "2000"
+  },
+  "previews": {
+    "vars": {
+      "FEEDBACK_ENABLED": "false",
+      "RATING_ENABLED": "false"
+    }
+  }
+}

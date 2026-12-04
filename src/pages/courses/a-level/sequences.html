@@ -1,0 +1,1102 @@
+<main class="book strand-al-sequences" data-book-page="topic" data-topic="sequences" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sequences and series &middot; Year 2</span>
+      <h1>Sequences and recurrence relations</h1>
+      <p class="lead">A sequence is a list of numbers in a fixed order. This page shows two ways to describe one. One rule gives each term from its position in the list. Another rule gives each term from the term before it. You sort sequences into increasing, decreasing and periodic ones, and you decide whether the terms settle on one number or do not. At the end you use sequences to model a real situation, and you say where the model stops being sensible.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topics on arithmetic and geometric sequences and series, which are two special kinds of sequence. Repeating a rule to home in on a root, in the topic on iterative methods, is a sequence defined by a recurrence relation. Any question that says &ldquo;find the 50th term&rdquo;, &ldquo;show that the sequence is increasing&rdquo; or &ldquo;find the limit&rdquo; uses the rules on this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Sequences and recurrence relations</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>. A sequence is a function whose inputs are the positive whole numbers 1, 2, 3 and so on. A rule that gives each term from the one before applies a function again and again, as in {m:ff(x)}. Lesson 1 uses solving equations and quadratics from <a href="quadratics.html">Quadratics</a>. Lesson 5 uses a percentage as a multiplier, and powers from <a href="indices-surds.html">Indices and surds</a>. One exam question uses logarithms from <a href="exponentials-logs.html">Exponentials and logarithms</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees, and radians are not needed.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> Nothing in this topic is on the formula sheet. Learn the three definitions. A sequence is increasing when {m:u_(n+1) > u_n} for every {m:n >= 1}. It is decreasing when {m:u_(n+1) < u_n} for every {m:n >= 1}. It is periodic with order k when {m:u_(n+k)=u_n} for every {m:n >= 1}, where k is the smallest positive whole number for which this is true.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> A list of terms is typed like 3,7,15. A pair of numbers is typed like 2,5. An expression in n is typed like 5n-1, and a power is typed with ^, as in n^2. A fraction is typed like 2/3. Money is typed in pounds, like 12.50.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first two questions use <a href="functions.html">Functions</a>.</p>
+    <p><a href="#s-1-sequences-and-position-to-term-rules">Skip to the lesson</a></p>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=3x-2}. Work out {m:f(4)}.</p>
+      <ol class="ladder"><li>Put 4 in place of every x. The topic <a href="functions.html">Functions</a> shows the notation.</li><li>Multiply first, then subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You worked out {m:3(4-2)}. In {m:3x-2} only the x is multiplied by 3, and then 2 is subtracted from the result.</li>
+        <li data-if="14">You added 2. The rule is {m:3x-2}, so 2 is subtracted.</li>
+      </ul>
+      <div class="solution"><p>{m:f(4)=3*4-2=12-2=10}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=2x+1}. Work out {m:ff(2)}.</p>
+      <ol class="ladder"><li>{m:ff(2)} means {m:f(f(2))}. Work out the inside {m:f(2)} first. See <a href="functions.html">Functions</a>.</li><li>Then put that answer into f.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:f(2)}. {m:ff(2)} needs a second use of f, on the answer 5.</li>
+        <li data-if="10">You doubled 5 but did not add 1 the second time. Each use of f doubles and then adds 1.</li>
+      </ul>
+      <div class="solution"><p>{m:f(2)=2*2+1=5}. Then {m:f(5)=2*5+1=11}. So {m:ff(2)=11}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Solve {m:3n-2=40}.</p>
+      <ol class="ladder"><li>Undo the subtraction first. Do the same to both sides.</li><li>Then undo the multiplication.</li></ol>
+      <ul class="wrong"><li data-if="42">You added 2 to both sides, which is right, but you then did not divide by 3. {m:3n=42}, so n is a third of 42.</li></ul>
+      <div class="solution"><p>Add 2 to both sides: {m:3n=42}. Divide by 3: {m:n=14}. Check: {m:3*14-2=40}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">Work out {m:2^5}.</p>
+      <ol class="ladder"><li>{m:2^5} means 2 multiplied by itself 5 times. The topic <a href="indices-surds.html">Indices and surds</a> has the rules.</li><li>It is not 2 times 5.</li></ol>
+      <ul class="wrong"><li data-if="10">You worked out {m:2*5}. The index 5 says how many 2s are multiplied together.</li></ul>
+      <div class="solution"><p>{m:2^5=2*2*2*2*2=32}.</p></div>
+    </div>
+    <div class="q" data-answers="210" data-mode="value">
+      <p class="qtext">A value of &pound;200 goes up by 5%. What is the new value in pounds?</p>
+      <ol class="ladder"><li>The new value is 105% of the old value. As a decimal, 105% is 1.05.</li><li>Multiply the old value by 1.05.</li></ol>
+      <ul class="wrong"><li data-if="205">You added 5 pounds. A rise of 5% is 5 hundredths of the value, which is not 5 pounds.</li></ul>
+      <div class="solution"><p>{m:200*1.05=210}. The new value is &pound;210.</p></div>
+    </div>
+    <div class="q" data-answers="-2 or 5" data-mode="value">
+      <p class="qtext">Solve {m:n^2-3n-10=0}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Look for two numbers that multiply to {m:-10} and add to {m:-3}. The topic <a href="quadratics.html">Quadratics</a> shows the method.</li><li>Write the brackets, then set each bracket equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="2 or -5">Each root has the opposite sign to the number in its bracket. {m:(n-5)} is 0 when {m:n=5}, not when {m:n=-5}.</li></ul>
+      <div class="solution"><p>{m:(n-5)(n+2)=0}, so {m:n=5} or {m:n=-2}. Check: {m:25-15-10=0} and {m:4+6-10=0}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Sequences and position-to-term rules</h2>
+    <p>A {term:sequence} is a list of numbers in a fixed order. Each number in the list is a {term:sequence-term|term}. You write the term in position n as {m:u_n}, read &ldquo;u n&rdquo;, using {term:sequence-notation|sequence notation}. The first term is {m:u_1}, the second term is {m:u_2}, and so on. Some books use a or x in place of u.</p>
+    <p>A {term:nth-term|position-to-term rule} is a formula that gives {m:u_n} from the position n. For {m:u_n=3n-2}, the first term is {m:u_1=3*1-2=1}. A sequence is a function. Its inputs are the positions 1, 2, 3 and so on, and its output is the term in that position. So the graph of a sequence is a set of separate dots, and you never join them.</p>
+    <figure class="figure-lg">{fig:sequences-linear}<figcaption>Look at the dots at {m:n=1}, {m:n=2} and {m:n=3}. Each dot is 3 higher than the one before, because the rule is {m:3n-2}. There is no dot between two positions, because there is no term in position 2.5.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a position-to-term rule gives any term at once. A number is a term of the sequence only if it sits in a whole-number position.</p>
+      <ul class="tick">
+        <li>{m:u_n} is the term in position n. The positions are the whole numbers {m:1, 2, 3}, &hellip;, so n is never 0, negative, or a fraction unless the question says so.</li>
+        <li>To find a term, put the position in place of n. To find {m:u_10} in {m:u_n=n^2+1}, work out {m:10^2+1}.</li>
+        <li>To test whether a number k is a term, solve {m:u_n=k}. It is a term only if n is a positive whole number.</li>
+        <li>If {m:u_n=an+b}, each term is a more than the one before. Two terms give two equations, and you solve them to find a and b.</li>
+        <li>A factor {m:(-1)^n} changes the sign of the terms in turn. {m:(-1)^n} is {m:-1} when n is odd and 1 when n is even.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: writing out terms</h3>
+      <p>A sequence is given by {m:u_n=n^2+1}. Write down the first four terms and find {m:u_10}.</p>
+      <ol class="steps">
+        <li>Put {m:n=1}, 2, 3 and 4 in turn: {m:u_1=1^2+1=2}, {m:u_2=2^2+1=5}, {m:u_3=3^2+1=10}, {m:u_4=4^2+1=17}.</li>
+        <li>The first four terms are 2, 5, 10 and 17.</li>
+        <li>{m:u_10=10^2+1=101}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the notation. The picture above the Key idea box shows the same idea for another rule. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: is a number a term?</h3>
+      <p>A sequence is given by {m:u_n=3n-2}. Is 40 a term? Is 50 a term?</p>
+      <ol class="steps">
+        <li>Solve {m:3n-2=40}. Then {m:3n=42}, so {m:n=14}. This is a positive whole number, so 40 is a term. It is the 14th term.</li>
+        <li>Solve {m:3n-2=50}. Then {m:3n=52}, so {m:n=frac(52, 3)}.</li>
+        <li>This is not a whole number, so 50 is not a term. The terms near it are {m:u_17=49} and {m:u_18=52}.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the same rule: its dots are the terms 1, 4, 7, 10, 13, 16. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic rule</h3>
+      <p>A sequence is given by {m:u_n=n^2+2n}. Is 99 a term? Is 50 a term?</p>
+      <ol class="steps">
+        <li>Solve {m:n^2+2n=99}. Then {m:n^2+2n-99=0}, which factorises as {m:(n+11)(n-9)=0}.</li>
+        <li>So {m:n=9} or {m:n=-11}. A position cannot be negative, so only {m:n=9} counts. 99 is the 9th term.</li>
+        <li>Solve {m:n^2+2n=50}. The quadratic {m:n^2+2n-50=0} has {m:n=-1~plusminus~sqrt(51)}, and neither value is a whole number.</li>
+        <li>So 50 is not a term.</li>
+      </ol>
+      <!-- No figure: this example is about solving a quadratic and rejecting a root. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the rule from two terms</h3>
+      <p>The terms of a sequence follow a rule {m:u_n=an+b}. Given that {m:u_2=7} and {m:u_5=19}, find a and b.</p>
+      <ol class="steps">
+        <li>Write the two terms as equations: {m:2a+b=7} and {m:5a+b=19}.</li>
+        <li>Subtract the first from the second: {m:3a=12}, so {m:a=4}.</li>
+        <li>Put {m:a=4} into the first equation: {m:8+b=7}, so {m:b=-1}.</li>
+        <li>The rule is {m:u_n=4n-1}. Check: {m:u_2=4*2-1=7} and {m:u_5=4*5-1=19}.</li>
+      </ol>
+      <!-- No figure: this example is about solving two equations. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: terms that change sign</h3>
+      <p>A sequence is given by {m:u_n=(-1)^n(2n+1)}. Write down the first four terms.</p>
+      <ol class="steps">
+        <li>For n odd, {m:(-1)^n=-1}. For n even, {m:(-1)^n=1}.</li>
+        <li>{m:u_1=-1*3=-3}, {m:u_2=1*5=5}, {m:u_3=-1*7=-7}, {m:u_4=1*9=9}.</li>
+        <li>The terms are {m:-3, 5, -7, 9}. The sign changes every time, so this sequence is neither increasing nor decreasing.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the notation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sequence is given by {m:u_n=4n-5}. Show that 31 is a term, and say which one.</p>
+      <ol class="steps">
+        <li>Solve {m:4n-5=31}. Add 5 to both sides: {m:4n} = <span class="blank" data-answers="36">___</span>.</li>
+        <li>Divide both sides by 4: {m:n} = <span class="blank" data-answers="9">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:n=9} is a positive whole number, so 31 is a term. It is the 9th term. Check: {m:4*9-5=31}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: position-to-term rules</h2>
+    <div class="q" data-answers="37" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=5n-3}. Find {m:u_8}.</p>
+      <ol class="ladder"><li>Put 8 in place of n.</li><li>Multiply by 5 first, then subtract 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">You worked out {m:5(8-3)}. Only n is multiplied by 5. Then 3 is subtracted from the answer.</li>
+        <li data-if="43">You added 3. The rule is {m:5n-3}, so 3 is subtracted.</li>
+      </ul>
+      <div class="solution"><p>{m:u_8=5*8-3=40-3=37}.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=n^2-2n+3}. Find {m:u_6}.</p>
+      <ol class="ladder"><li>Put 6 in place of n in every place that n appears.</li><li>Square 6 first. Then work out {m:2n} and put the three parts together.</li></ol>
+      <ul class="wrong"><li data-if="21">You subtracted 3. The rule ends with {m:+3}, so 3 is added.</li></ul>
+      <div class="solution"><p>{m:u_6=6^2-2*6+3=36-12+3=27}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=3n+4}. The term 40 is in position n. Find n. Type only the value of n.</p>
+      <ol class="ladder"><li>Solve {m:3n+4=40}.</li><li>Undo the addition first, then undo the multiplication.</li></ol>
+      <ul class="wrong"><li data-if="36">That is the value of {m:3n}. The last step is to divide by 3, because the question asks for n.</li></ul>
+      <div class="solution"><p>{m:3n+4=40} gives {m:3n=36}, so {m:n=12}. Check: {m:3*12+4=40}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sequence is given by {m:u_n=7n-4}. Is 100 a term of the sequence?</p>
+      <ul class="options">
+        <li data-correct>No, because 7n &minus; 4 = 100 gives n = 104/7, which is not a whole number</li>
+        <li data-why="Close is not enough. A term needs a whole-number position, and u_14 = 94 while u_15 = 101, so 100 is not in the list.">Yes, because n is close to 15</li>
+        <li data-why="Check it: u_15 = 7 &times; 15 &minus; 4 = 101, not 100. Solving 7n &minus; 4 = 100 gives n = 104/7, which is not a whole number.">Yes, because it is the 15th term</li>
+      </ul>
+      <ol class="ladder"><li>Solve {m:7n-4=100} for n.</li><li>A term sits in a position that is a positive whole number.</li></ol>
+      <div class="solution"><p>{m:7n-4=100} gives {m:7n=104}, so {m:n=frac(104, 7)}, which is about 14.86. This is not a whole number, so 100 is not a term. The neighbours are {m:u_14=94} and {m:u_15=101}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=n^2+3n}. The term 54 is in position n. Find n. Type only the value of n.</p>
+      <ol class="ladder"><li>Solve {m:n^2+3n=54}. Make one side 0 first.</li><li>Factorise, and then decide which root can be a position.</li></ol>
+      <ul class="wrong"><li data-if="-9">That is the other root. A position cannot be negative, so n is the positive root.</li></ul>
+      <div class="solution"><p>{m:n^2+3n-54=0} factorises as {m:(n+9)(n-6)=0}, so {m:n=-9} or {m:n=6}. A position is positive, so {m:n=6}. Check: {m:6^2+3*6=54}.</p></div>
+    </div>
+    <div class="q" data-answers="3n+1" data-mode="exact">
+      <p class="qtext">A sequence has the rule {m:u_n=an+b}. Given that {m:u_3=10} and {m:u_6=19}, find {m:u_n} in terms of n. Type only the expression, like 5n-2.</p>
+      <ol class="ladder"><li>Write each term as an equation in a and b. Subtract one equation from the other.</li><li>Put the value of a back in to find b.</li></ol>
+      <ul class="wrong">
+        <li data-if="3n">You found a but left out b. With {m:u_n=3n}, the third term would be 9, not 10.</li>
+        <li data-if="3n-1">You subtracted the wrong way round when finding b. {m:3*3=9}, and 10 is 1 more than 9, so b is {m:+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:3a+b=10} and {m:6a+b=19}. Subtract: {m:3a=9}, so {m:a=3}. Then {m:9+b=10}, so {m:b=1}. The rule is {m:u_n=3n+1}.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=(-1)^n(2n-1)}. Find {m:u_5}.</p>
+      <ol class="ladder"><li>Work out {m:(-1)^5} and {m:2*5-1} separately.</li><li>An odd power of {m:-1} is negative.</li></ol>
+      <ul class="wrong"><li data-if="9">You took {m:(-1)^5} as 1. A power of {m:-1} is {m:-1} when the index is odd.</li></ul>
+      <div class="solution"><p>{m:(-1)^5=-1} and {m:2*5-1=9}. So {m:u_5=-1*9=-9}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Term-to-term rules and recurrence relations</h2>
+    <p>A {term:term-to-term-rule|term-to-term rule} gives each term from the term before it. Written with symbols it is a {term:recurrence-relation}. For example {m:u_(n+1)=2u_n+1} says that each term is double the term before, plus 1. The term {m:u_(n+1)} is the term straight after {m:u_n}. It is not {m:u_n+1}, which is one more than {m:u_n}.</p>
+    <p>A recurrence relation needs a {term:initial-term|starting value}, such as {m:u_1=1}. Without one the rule does not give a single sequence. The rule has the form {m:u_(n+1)=f(u_n)}, so {m:u_2=f(u_1)} and {m:u_3=f(f(u_1))}. You use the same function again and again, as with {m:ff(x)} in <a href="functions.html">Functions</a>.</p>
+    <figure class="figure-lg">{fig:sequences-doubling}<figcaption>Look at the dots at {m:n=1} and {m:n=2}. The second dot is {m:2*1+1=3}. Each dot after that is double the dot before, plus 1, so the dots climb faster and faster.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a recurrence relation is a rule and a starting value. You find the terms in order, one at a time.</p>
+      <ul class="tick">
+        <li>{m:u_(n+1)=f(u_n)} with {m:u_1} given: work out {m:u_2=f(u_1)}, then {m:u_3=f(u_2)}, and so on. To find {m:u_10} you normally work out {m:u_2} to {m:u_9} first.</li>
+        <li>The same rule with a different starting value gives a different sequence.</li>
+        <li>A rule may use n as well as {m:u_n}, as in {m:u_(n+1)=u_n+2n}. Here n is the position of the term you start from.</li>
+        <li>An unknown constant in the rule is found by putting two known terms into it and solving.</li>
+        <li>To go back to an earlier term, undo the rule. If {m:u_(n+1)=2u_n+3}, then {m:u_n=frac(u_(n+1)-3, 2)}. This is the inverse function.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: writing out terms</h3>
+      <p>A sequence is given by {m:u_(n+1)=2u_n+1} with {m:u_1=3}. Find {m:u_2}, {m:u_3}, {m:u_4} and {m:u_5}.</p>
+      <ol class="steps">
+        <li>{m:u_2=2*3+1=7}.</li>
+        <li>{m:u_3=2*7+1=15} and {m:u_4=2*15+1=31}.</li>
+        <li>{m:u_5=2*31+1=63}.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the same rule with the starting value 1. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rule that uses n</h3>
+      <p>A sequence is given by {m:u_(n+1)=u_n+2n} with {m:u_1=1}. Find {m:u_2}, {m:u_3} and {m:u_4}.</p>
+      <ol class="steps">
+        <li>To find {m:u_2}, put {m:n=1}: {m:u_2=u_1+2*1=1+2=3}.</li>
+        <li>To find {m:u_3}, put {m:n=2}: {m:u_3=u_2+2*2=3+4=7}.</li>
+        <li>To find {m:u_4}, put {m:n=3}: {m:u_4=u_3+2*3=7+6=13}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the notation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a constant in the rule</h3>
+      <p>A sequence is given by {m:u_(n+1)=ku_n+4} with {m:u_1=2}, where k is a constant. Given that {m:u_2=10}, find k and then find {m:u_3}.</p>
+      <ol class="steps">
+        <li>Put the known terms into the rule: {m:u_2=k*2+4}, so {m:10=2k+4}.</li>
+        <li>Then {m:2k=6}, so {m:k=3}.</li>
+        <li>Now {m:u_3=3*10+4=34}.</li>
+      </ol>
+      <!-- No figure: this example is about solving an equation for the constant. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: going back to an earlier term</h3>
+      <p>A sequence is given by {m:u_(n+1)=2u_n+3}. Given that {m:u_3=25}, find {m:u_1}.</p>
+      <ol class="steps">
+        <li>{m:u_3=2u_2+3}, so {m:25=2u_2+3}. Then {m:2u_2=22}, so {m:u_2=11}.</li>
+        <li>{m:u_2=2u_1+3}, so {m:11=2u_1+3}. Then {m:2u_1=8}, so {m:u_1=4}.</li>
+        <li>Check by going forwards: {m:2*4+3=11} and {m:2*11+3=25}.</li>
+      </ol>
+      <!-- No figure: this example is about undoing the rule twice. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an earlier term from a squared rule</h3>
+      <p>A sequence is given by {m:u_(n+1)=u_n^2-3} with {m:u_1>0}. Given that {m:u_2=13}, find {m:u_1}.</p>
+      <ol class="steps">
+        <li>{m:u_2=u_1^2-3}, so {m:13=u_1^2-3}. Then {m:u_1^2=16}.</li>
+        <li>So {m:u_1=4} or {m:u_1=-4}. The question says {m:u_1>0}, so {m:u_1=4}.</li>
+        <li>Check: {m:4^2-3=13}.</li>
+      </ol>
+      <!-- No figure: this example is about a squared rule and a condition that rejects one root. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sequence is given by {m:u_(n+1)=3u_n-4} with {m:u_1=3}. Find {m:u_2} and {m:u_3}.</p>
+      <ol class="steps">
+        <li>{m:u_2=3*3-4=9-4} = <span class="blank" data-answers="5">___</span>.</li>
+        <li>{m:u_3=3*5-4=15-4} = <span class="blank" data-answers="11">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The first three terms are 3, 5 and 11. Each term is 3 times the one before, minus 4.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: term-to-term rules</h2>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_(n+1)=3u_n-2} with {m:u_1=4}. Find {m:u_3}.</p>
+      <ol class="ladder"><li>Find {m:u_2} first. Put 4 into the rule.</li><li>Then put {m:u_2} into the rule.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:u_2}. The question asks for {m:u_3}, which needs one more use of the rule.</li>
+        <li data-if="12">You subtracted 2 before multiplying: {m:3(4-2)=6} and {m:3(6-2)=12}. The rule multiplies by 3 first and then subtracts 2.</li>
+      </ul>
+      <div class="solution"><p>{m:u_2=3*4-2=10}. {m:u_3=3*10-2=28}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_(n+1)=u_n^2-1} with {m:u_1=2}. Find {m:u_3}.</p>
+      <ol class="ladder"><li>Square the term, then subtract 1. Start with {m:u_2}.</li><li>Squaring is not the same as doubling.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:u_2}. The question asks for {m:u_3}, which needs one more use of the rule.</li>
+        <li data-if="5">You doubled 3 to get 6 instead of squaring it. {m:3^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_2=2^2-1=3}. {m:u_3=3^2-1=8}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_(n+1)=u_n+n} with {m:u_1=5}. Find {m:u_4}.</p>
+      <ol class="ladder"><li>To find {m:u_2}, put {m:n=1}. To find {m:u_3}, put {m:n=2}.</li><li>Which value of n do you use to find {m:u_4}?</li></ol>
+      <ul class="wrong"><li data-if="12">You added 4 to {m:u_3}. In {m:u_(n+1)=u_n+n}, n is the position of the term you start from. To reach {m:u_4} you start from {m:u_3}, so you add 3.</li>
+        <li data-if="14">You added the position of the new term each time. To find {m:u_2} you start from {m:u_1}, so n = 1 and you add 1, not 2.</li></ul>
+      <div class="solution"><p>{m:u_2=5+1=6}. {m:u_3=6+2=8}. {m:u_4=8+3=11}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_(n+1)=ku_n+1} with {m:u_1=3}, where k is a constant. Given that {m:u_2=13}, find k.</p>
+      <ol class="ladder"><li>Put {m:n=1} into the rule and use the two known terms.</li><li>Solve the equation for k.</li></ol>
+      <ul class="wrong"><li data-if="12">That is the value of {m:3k}. The last step is to divide by 3, because the equation is {m:13=3k+1}.</li></ul>
+      <div class="solution"><p>{m:u_2=3k+1=13}, so {m:3k=12} and {m:k=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sequence is given by {m:u_(n+1)=u_n+3}. What does {m:u_(n+1)} mean?</p>
+      <ul class="options">
+        <li data-correct>The term that comes straight after u_n</li>
+        <li data-why="The number u_n + 1 is one more than u_n, which is a different thing. The small n + 1 is a position, not an amount.">The number u_n plus 1</li>
+        <li data-why="The small n + 1 below the letter is the position of the term. It does not multiply anything.">u_n multiplied by n + 1</li>
+      </ul>
+      <ol class="ladder"><li>The small part below the letter says which position the term is in.</li><li>Which position comes straight after position n?</li></ol>
+      <div class="solution"><p>{m:u_(n+1)} is the term in position {m:n+1}, which is the next term after {m:u_n}. In this rule, each term is the one before it plus 3.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_(n+1)=3u_n+2}. Given that {m:u_3=26}, find {m:u_1}.</p>
+      <ol class="ladder"><li>Go backwards. Put {m:u_3=26} into {m:u_3=3u_2+2} and solve for {m:u_2}.</li><li>Repeat once to reach {m:u_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:u_2}. One more step back gives {m:u_1}.</li>
+        <li data-if="80">You used the rule forwards, which gives {m:u_4}. To reach an earlier term, undo the rule.</li>
+      </ul>
+      <div class="solution"><p>{m:26=3u_2+2}, so {m:u_2=8}. {m:8=3u_1+2}, so {m:u_1=2}. Check: {m:3*2+2=8} and {m:3*8+2=26}.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=2x-3}. A sequence has {m:u_1=5} and {m:u_(n+1)=f(u_n)}. Find {m:u_4}.</p>
+      <ol class="ladder"><li>Each term is f of the term before. {m:u_2=f(5)}.</li><li>You apply f three times in all, as in {m:fff(5)}.</li></ol>
+      <ul class="wrong"><li data-if="11">That is {m:u_3}. The term {m:u_4} needs one more use of f.</li></ul>
+      <div class="solution"><p>{m:u_2=2*5-3=7}. {m:u_3=2*7-3=11}. {m:u_4=2*11-3=19}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Increasing, decreasing and periodic sequences</h2>
+    <p>A sequence is an {term:increasing-sequence|increasing sequence} if every term is bigger than the one before. In symbols, {m:u_(n+1) > u_n} for every {m:n >= 1}. It is a {term:decreasing-sequence|decreasing sequence} if {m:u_(n+1) < u_n} for every {m:n >= 1}. Many sequences are neither. A sequence that falls and then rises is neither. So is an {term:oscillating-sequence|oscillating sequence}, whose terms keep going up and then down.</p>
+    <figure class="figure-lg">{fig:sequences-neither}<figcaption>Look at the dots at {m:n=1}, {m:n=2} and {m:n=3}. The second dot is lower than the first, so the sequence is not increasing. The third dot is higher than the second, so it is not decreasing either.</figcaption></figure>
+    <p>A {term:periodic-sequence|periodic sequence} repeats the same block of terms again and again. The sequence is periodic with order k if {m:u_(n+k)=u_n} for every {m:n >= 1}. The order is the number of terms in one block.</p>
+    <figure class="figure-lg">{fig:sequences-periodic}<figcaption>Look at the first three dots, then the next three. They are at the same three heights. After every third dot the block starts again, so this sequence is periodic with order 3.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to prove that a sequence is increasing or decreasing, look at the difference {m:u_(n+1)-u_n} for every n. To use a period, divide the position by the order.</p>
+      <ul class="tick">
+        <li>Increasing means {m:u_(n+1) > u_n} for every {m:n >= 1}. Decreasing means {m:u_(n+1) < u_n} for every {m:n >= 1}. A sequence can be neither.</li>
+        <li>To prove a sequence is increasing, simplify {m:u_(n+1)-u_n} and show that it is positive for every {m:n >= 1}. For decreasing, show it is negative for every {m:n >= 1}.</li>
+        <li>To show a sequence is not increasing, one pair is enough: find one n with {m:u_(n+1) <= u_n}.</li>
+        <li>A periodic sequence has order k when {m:u_(n+k)=u_n} for every {m:n >= 1}, where k is the smallest positive whole number for which this is true.</li>
+        <li>To find {m:u_N} when the order is k, divide N by k. If the remainder r is not 0, {m:u_N=u_r}. If the remainder is 0, {m:u_N=u_k}.</li>
+        <li>A sum of many terms of a periodic sequence is a number of whole blocks, plus the terms left over.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: proving that a sequence is increasing</h3>
+      <p>A sequence is given by {m:u_n=n^2+n}. Show that it is increasing.</p>
+      <ol class="steps">
+        <li>Write {m:u_(n+1)=(n+1)^2+(n+1)=n^2+2n+1+n+1=n^2+3n+2}.</li>
+        <li>Subtract: {m:u_(n+1)-u_n=n^2+3n+2-n^2-n=2n+2}.</li>
+        <li>For every {m:n >= 1}, {m:2n+2 >= 4}, which is positive. So {m:u_(n+1) > u_n} for every n, and the sequence is increasing.</li>
+      </ol>
+      <!-- No figure: this example is an algebra proof. The picture of the next example shows a sequence that is not increasing. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decreasing sequence that stays positive</h3>
+      <p>A sequence is given by {m:u_n=frac(1, n)}. Show that it is decreasing.</p>
+      <ol class="steps">
+        <li>{m:u_(n+1)-u_n=frac(1, n+1)-frac(1, n)=frac(n-(n+1), n(n+1))=frac(-1, n(n+1))}.</li>
+        <li>For every {m:n >= 1}, both n and {m:n+1} are positive, so {m:frac(-1, n(n+1))} is negative.</li>
+        <li>So {m:u_(n+1) < u_n} for every n, and the sequence is decreasing. Every term is still positive: the terms get smaller but never reach 0.</li>
+      </ol>
+      <!-- No figure: this example is an algebra proof with fractions. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sequence that is neither</h3>
+      <p>A sequence is given by {m:u_n=n^2-4n}. Show that it is neither increasing nor decreasing.</p>
+      <ol class="steps">
+        <li>{m:u_1=1-4=-3}, {m:u_2=4-8=-4} and {m:u_3=9-12=-3}.</li>
+        <li>{m:u_2 < u_1}, so the sequence is not increasing.</li>
+        <li>{m:u_3 > u_2}, so the sequence is not decreasing.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows exactly this sequence. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a term far along a periodic sequence</h3>
+      <p>A sequence has {m:u_1=2} and {m:u_(n+1)=frac(1, 1-u_n)}. Find {m:u_2}, {m:u_3} and {m:u_4}, say what the order is, and find {m:u_100}.</p>
+      <ol class="steps">
+        <li>{m:u_2=frac(1, 1-2)=-1}. {m:u_3=frac(1, 1-(-1))=frac(1, 2)}. {m:u_4=frac(1, 1-frac(1, 2))=2}.</li>
+        <li>{m:u_4=u_1}, and each term comes only from the one before. So the terms repeat in blocks of three: {m:2, -1, frac(1, 2)}. The order is 3.</li>
+        <li>Divide: {m:100=3*33+1}. The remainder is 1, so {m:u_100=u_1=2}.</li>
+      </ol>
+      <!-- The picture above the Key idea box (the three-dot blocks) shows exactly this sequence. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sum of many terms</h3>
+      <p>A sequence has {m:u_1=3}, {m:u_2=-1}, {m:u_3=2} and {m:u_(n+3)=u_n}. Find the sum of the first 50 terms.</p>
+      <ol class="steps">
+        <li>One block of three terms adds to {m:3-1+2=4}.</li>
+        <li>{m:50=3*16+2}. So the first 50 terms are 16 whole blocks, and then 2 more terms.</li>
+        <li>The 2 extra terms are {m:u_1=3} and {m:u_2=-1}, which add to 2.</li>
+        <li>The sum is {m:16*4+2=66}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with blocks. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sequence has {m:u_1=4}, {m:u_2=1}, {m:u_3=7} and {m:u_(n+3)=u_n}. Find {m:u_20}.</p>
+      <ol class="steps">
+        <li>The largest multiple of 3 that is not more than 20 is {m:3*6=18}. The remainder is {m:20-18} = <span class="blank" data-answers="2">___</span>.</li>
+        <li>The remainder is not 0, so {m:u_20=u_2} = <span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u_20=1}. The terms {m:u_2}, {m:u_5}, {m:u_8}, ... are all equal to 1, and 20 is in that list.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: increasing, decreasing and periodic</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sequence is given by {m:u_n=n^2-4n}. Which fact shows that the sequence is not increasing?</p>
+      <ul class="options">
+        <li data-correct>u_2 = &minus;4, which is less than u_1 = &minus;3</li>
+        <li data-why="This is a rise, from u_2 = &minus;4 to u_3 = &minus;3, and a rise does not break the rule. To show a sequence is not increasing you need a fall.">u_3 = &minus;3, which is greater than u_2 = &minus;4</li>
+        <li data-why="Negative terms do not stop a sequence being increasing: &minus;5, &minus;3, &minus;1 is increasing. You need a term that is smaller than the one before.">The first terms are negative</li>
+      </ul>
+      <ol class="ladder"><li>Increasing means each term is bigger than the one before.</li><li>Which fact is a term that is smaller than the one before it?</li></ol>
+      <div class="solution"><p>{m:u_1=-3} and {m:u_2=-4}. Since {m:u_2 < u_1}, the sequence is not increasing. One fall is enough.</p></div>
+    </div>
+    <div class="q" data-answers="2n+3" data-mode="exact">
+      <p class="qtext">A sequence is given by {m:u_n=n^2+2n}. Simplify {m:u_(n+1)-u_n}. Type only the expression, like 4n-1.</p>
+      <ol class="ladder"><li>Write {m:u_(n+1)} by putting {m:n+1} in place of every n. Expand {m:(n+1)^2} carefully.</li><li>Subtract {m:u_n} and collect the like terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You expanded {m:(n+1)^2} as {m:n^2+1}. The bracket times itself is {m:n^2+2n+1}, so there is a middle term.</li>
+        <li data-if="2n+1">You changed {m:(n+1)^2} correctly but did not change the {m:2n} to {m:2(n+1)}. Put {m:n+1} in place of every n.</li>
+      </ul>
+      <div class="solution"><p>{m:u_(n+1)=(n+1)^2+2(n+1)=n^2+2n+1+2n+2=n^2+4n+3}. Then {m:u_(n+1)-u_n=n^2+4n+3-n^2-2n=2n+3}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The graph shows the first six terms of a sequence {m:u_n}. The pattern continues in the same way for ever. Find {m:u_40}.</p>
+      <figure class="qfig-lg">{fig:sequences-q-periodic}</figure>
+      <ol class="ladder"><li>Look at how the heights repeat. How many dots are in one block?</li><li>Divide 40 by the number of dots in a block, and use the remainder.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:u_2}. {m:40=3*13+1}, and the remainder 1 matches the first position, not the second.</li>
+        <li data-if="-2">That is {m:u_3}, the last term of a block. You use the last term only when the remainder is 0, and the remainder here is 1.</li>
+      </ul>
+      <div class="solution"><p>The heights 4, 1, {m:-2} repeat, so the order is 3. {m:40=3*13+1}. The remainder is 1, so {m:u_40=u_1=4}.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=3} and {m:u_(n+1)=frac(1, 1-u_n)}. Find {m:u_99}. Type it as a fraction, like 5/8.</p>
+      <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4} until the terms repeat. How many terms are in a block?</li><li>Divide 99 by that number. What does a remainder of 0 mean?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:u_1}. {m:99=3*33}, so the remainder is 0, and a remainder of 0 means the last term of the block, which is {m:u_3}.</li>
+        <li data-if="-1/2">That is {m:u_2}, not the term asked for.</li>
+      </ul>
+      <div class="solution"><p>{m:u_2=frac(1, 1-3)=-frac(1, 2)}. {m:u_3=frac(1, 1+frac(1, 2))=frac(2, 3)}. {m:u_4=frac(1, 1-frac(2, 3))=3}. The order is 3. {m:99=3*33}, so the remainder is 0 and {m:u_99=u_3=frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sequence is given by {m:u_n=(-1)^n}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>It is periodic with order 2, and it is neither increasing nor decreasing</li>
+        <li data-why="The terms are &minus;1, 1, &minus;1, 1, ... The second term is bigger than the first, but the third is smaller than the second. Increasing needs every term to be bigger.">It is increasing, because 1 is bigger than &minus;1</li>
+        <li data-why="The terms are not all the same. The terms are &minus;1, 1, &minus;1, 1, ... and the block of two terms repeats, so the order is 2, not 1.">It is periodic with order 1</li>
+      </ul>
+      <ol class="ladder"><li>Write out the first four terms.</li><li>How many terms are in the block that repeats? Does every term go in the same direction?</li></ol>
+      <div class="solution"><p>The terms are {m:-1, 1, -1, 1}, so {m:u_(n+2)=u_n}, and the order is 2. The terms go up and then down, so the sequence is neither increasing nor decreasing.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=3}, {m:u_2=-1}, {m:u_3=2} and {m:u_(n+3)=u_n}. Find the sum of the first 30 terms.</p>
+      <ol class="ladder"><li>Add the three terms of one block.</li><li>How many whole blocks are in 30 terms?</li></ol>
+      <ul class="wrong"><li data-if="4">That is the sum of one block of three terms. 30 terms are ten blocks.</li></ul>
+      <div class="solution"><p>One block adds to {m:3-1+2=4}. {m:30=3*10}, so there are 10 whole blocks and none left over. The sum is {m:10*4=40}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=n^2-8n}. Find the smallest value of n for which {m:u_(n+1) > u_n}.</p>
+      <ol class="ladder"><li>Simplify {m:u_(n+1)-u_n}. It is a straight-line expression in n.</li><li>Find when it is greater than 0, and remember that n is a whole number.</li></ol>
+      <ul class="wrong"><li data-if="3">You rounded 3.5 down. At {m:n=3} the difference is {m:2*3-7=-1}, which is not greater than 0. Round up to the next whole number.</li></ul>
+      <div class="solution"><p>{m:u_(n+1)-u_n=(n+1)^2-8(n+1)-n^2+8n=2n-7}. This is greater than 0 when {m:n > 3.5}. The smallest whole number is 4. Check: {m:u_4=-16} and {m:u_5=-15}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Convergent and divergent sequences</h2>
+    <p>Some sequences settle down. The terms of {m:u_n=3-frac(1, n)} are 2, 2.5, 2.67, 2.75, and so on. They get closer and closer to 3. A sequence like this is {term:convergent}, and the number it approaches is its {term:limit-of-a-sequence|limit}. The terms need not ever reach the limit, and they may jump from one side of it to the other.</p>
+    <p>A sequence that is not convergent is {term:divergent}. Some divergent sequences grow without limit, such as {m:2, 4, 8, 16}, &hellip;. Others keep changing and never settle, such as {m:1, -1, 1, -1}, &hellip;. In this topic, you decide this by looking at what the terms do as n gets large. You do not need a formal proof.</p>
+    <figure class="figure-lg">{fig:sequences-converge}<figcaption>Look at the dashed line {m:y=6}. The dots rise towards it and each dot is closer to it than the one before. No dot is above the line. The terms settle on 6, so the limit is 6.</figcaption></figure>
+    <figure class="figure-lg">{fig:sequences-diverge}<figcaption>Look at the dots at {m:n=2}, {m:n=3} and {m:n=4}. They are below, above and below the axis, and each is further away than the one before. The terms never settle, so this sequence is divergent.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a sequence converges if its terms get as close as you like to one number. If a recurrence sequence converges, its limit satisfies an equation you can solve.</p>
+      <ul class="tick">
+        <li>Convergent: the terms get closer and closer to one number L, the limit. Divergent: not convergent. Growing without limit, or jumping about without settling, are both divergent.</li>
+        <li>For a rule in n, ask what happens to each part as n gets large. The fraction {m:frac(1, n)} gets close to 0, so {m:3+frac(4, n)} gets close to 3. For a fraction of two expressions in n, divide the numerator and the denominator by the highest power of n.</li>
+        <li>If {m:u_(n+1)=f(u_n)} converges to L, then {m:u_n} and {m:u_(n+1)} are both close to L. So L satisfies {m:L=f(L)}. A value that satisfies this equation is a {term:fixed-point|fixed point} of f.</li>
+        <li>This equation only helps when the sequence does converge. It may have more than one solution, and a solution may not fit the terms. Check the first few terms.</li>
+        <li>A periodic sequence is divergent unless every term is the same number.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a limit from the rule in n</h3>
+      <p>A sequence is given by {m:u_n=4+frac(3, n)}. Is it convergent? What is the limit?</p>
+      <ol class="steps">
+        <li>The first terms are {m:u_1=7}, {m:u_2=5.5}, {m:u_3=5} and {m:u_4=4.75}.</li>
+        <li>As n gets large, {m:frac(3, n)} gets close to 0. So {m:u_n} gets close to 4.</li>
+        <li>The sequence is convergent, and the limit is 4. No term is equal to 4, because {m:frac(3, n)} is never 0.</li>
+      </ol>
+      <!-- No figure: this example is about the size of a fraction. The first picture of this lesson shows the same idea for a recurrence rule. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction of two expressions in n</h3>
+      <p>A sequence is given by {m:u_n=frac(2n+1, n+1)}. Is it convergent? What is the limit?</p>
+      <ol class="steps">
+        <li>Divide the numerator and the denominator by n: {m:u_n=frac(2+frac(1, n), 1+frac(1, n))}.</li>
+        <li>As n gets large, {m:frac(1, n)} gets close to 0. The numerator gets close to 2 and the denominator gets close to 1.</li>
+        <li>So the sequence is convergent, with limit {m:frac(2, 1)=2}. Check: {m:u_100=frac(201, 101)} is about 1.99.</li>
+      </ol>
+      <!-- No figure: this example is an algebra step, dividing the numerator and the denominator by n. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: three divergent sequences</h3>
+      <p>Say why each sequence is divergent: {m:u_n=n^2}, {m:u_n=(-1)^n} and {m:u_n=(-2)^n}.</p>
+      <ol class="steps">
+        <li>{m:n^2} gives 1, 4, 9, 16, ... The terms grow without limit, so the sequence is divergent.</li>
+        <li>{m:(-1)^n} gives {m:-1, 1, -1, 1}, &hellip; The terms alternate between two numbers and never settle, so it is divergent.</li>
+        <li>{m:(-2)^n} gives {m:-2, 4, -8, 16}, &hellip; The terms jump from side to side and get further from 0 each time, so it is divergent.</li>
+      </ol>
+      <!-- The picture of the divergent sequence (the second picture of this lesson) shows terms that jump from side to side and grow, like the third one. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the limit of a recurrence sequence</h3>
+      <p>A sequence has {m:u_1=1} and {m:u_(n+1)=0.5u_n+3}. Given that it is convergent, find its limit.</p>
+      <ol class="steps">
+        <li>Call the limit L. When n is large, {m:u_n} and {m:u_(n+1)} are both close to L.</li>
+        <li>So {m:L=0.5L+3}. Then {m:0.5L=3}, so {m:L=6}.</li>
+        <li>Check with the terms: 1, 3.5, 4.75, 5.375, ... They get closer to 6.</li>
+      </ol>
+      <!-- The first picture of this lesson shows exactly this sequence, with its limit as the dashed line. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a solution that is not a limit</h3>
+      <p>A sequence has {m:u_1=3} and {m:u_(n+1)=2u_n-1}. Solving {m:L=2L-1} gives {m:L=1}. Is the sequence convergent, with limit 1?</p>
+      <ol class="steps">
+        <li>Work out some terms: {m:u_2=2*3-1=5}, {m:u_3=2*5-1=9}, {m:u_4=2*9-1=17}.</li>
+        <li>The terms get bigger and bigger. They move away from 1.</li>
+        <li>So the sequence is divergent. The equation {m:L=2L-1} only gives the limit when the sequence converges, and this one does not.</li>
+      </ol>
+      <!-- No figure: this example is about not trusting the equation without checking the terms. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two solutions for the limit</h3>
+      <p>A sequence has {m:u_1=1} and {m:u_(n+1)=sqrt(u_n+6)}. Given that it is convergent, find its limit.</p>
+      <ol class="steps">
+        <li>Put {m:L=sqrt(L+6)}. Square both sides: {m:L^2=L+6}, so {m:L^2-L-6=0}.</li>
+        <li>Factorise: {m:(L-3)(L+2)=0}, so {m:L=3} or {m:L=-2}.</li>
+        <li>Every term after {m:u_1} is a square root, and {m:u_1=1} is positive, so no term is negative. The limit cannot be {m:-2}, so {m:L=3}.</li>
+        <li>Check with the terms: 1, 2.65, 2.94, 2.99, ... They get closer to 3.</li>
+      </ol>
+      <!-- No figure: this example is about solving a quadratic and rejecting a root. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sequence has {m:u_(n+1)=0.6u_n+8}. Given that it is convergent, find its limit.</p>
+      <ol class="steps">
+        <li>Put L for both terms: {m:L=0.6L+8}. Take 0.6L from both sides: <span class="blank" data-answers="0.4">___</span>{m:L=8}.</li>
+        <li>Divide both sides by 0.4: {m:L=frac(8, 0.4)} = <span class="blank" data-answers="20">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The limit is 20. Check: {m:0.6*20+8=20}.</p></details>
+    </div>
+    <h3>Extra: when does a rule of the form {m:u_(n+1)=au_n+b} settle?</h3>
+    <p><b>[Extra]</b> No board asks for this in the sequences topic. OCR A states a similar condition in iterative methods. You never need it for the lessons above. Take {m:u_(n+1)=au_n+b} with {m:a != 1}. The equation {m:L=aL+b} gives {m:L=frac(b, 1-a)}. Subtract L from both sides of the rule, and use {m:L=aL+b}. You get {m:u_(n+1)-L=a(u_n-L)}. So each step multiplies the gap {m:u_n-L} by a. If a is negative, the gap changes sign each step, so the terms jump from one side of L to the other. The distance from L is multiplied by the size of a, ignoring its sign. If {m:-1 < a < 1}, the distance shrinks, and the sequence converges to L from any starting value. If a is bigger than 1, equal to {m:-1}, or less than {m:-1}, the distance does not shrink, so the sequence diverges unless {m:u_1=L}.</p>
+    <div class="worked">
+      <h3>Worked example: [Extra] a rule with a negative multiplier</h3>
+      <p>A sequence has {m:u_1=0} and {m:u_(n+1)=-0.5u_n+6}. Find the limit and say why the sequence converges.</p>
+      <ol class="steps">
+        <li>{m:L=frac(6, 1-(-0.5))=frac(6, 1.5)=4}.</li>
+        <li>The multiplier is {m:-0.5}, which is between {m:-1} and 1, so the sequence converges.</li>
+        <li>The terms are 0, 6, 3, 4.5, 3.75, ... They jump from one side of 4 to the other and get closer each time.</li>
+      </ol>
+      <!-- No figure: this example is about the size of the multiplier. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: convergent and divergent</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=5+frac(2, n)}. Find the limit of the sequence.</p>
+      <ol class="ladder"><li>What does {m:frac(2, n)} get close to as n gets large?</li><li>The limit is not the first term.</li></ol>
+      <ul class="wrong"><li data-if="7">That is {m:u_1}. The limit is what the terms get close to as n gets large, and for large n the fraction is close to 0.</li></ul>
+      <div class="solution"><p>As n gets large, {m:frac(2, n)} gets close to 0, so {m:u_n} gets close to 5. The limit is 5.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A sequence has {m:u_(n+1)=0.5u_n+4}. Given that it is convergent, find its limit.</p>
+      <ol class="ladder"><li>Put L in place of both {m:u_n} and {m:u_(n+1)}.</li><li>Solve the equation for L.</li></ol>
+      <ul class="wrong"><li data-if="4">That is the value of {m:0.5L}. The equation {m:L=0.5L+4} gives {m:0.5L=4}, and then you double.</li></ul>
+      <div class="solution"><p>{m:L=0.5L+4}, so {m:0.5L=4} and {m:L=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these sequences is convergent?</p>
+      <ul class="options">
+        <li data-correct>1, 1/2, 1/4, 1/8, ... (each term is half the one before)</li>
+        <li data-why="The terms jump between two numbers, 1 and &minus;1, and never settle on one number.">1, &minus;1, 1, &minus;1, ... (the same two numbers in turn)</li>
+        <li data-why="The terms double each time and grow without limit, so they do not approach any number.">1, 2, 4, 8, ... (each term is double the one before)</li>
+      </ul>
+      <ol class="ladder"><li>A convergent sequence gets close to one number. Which list does that?</li><li>Look at what the terms do after the first few.</li></ol>
+      <div class="solution"><p>The terms 1, 1/2, 1/4, 1/8, ... get close to 0, so the sequence is convergent. The other two do not settle.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sequence is given by {m:u_n=3-frac(1, n)}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>It is increasing and convergent, with limit 3</li>
+        <li data-why="The terms keep growing, but they stay below 3 and get close to it. Growing does not mean growing without limit: 2, 2.5, 2.67, ... approach 3.">It is increasing and divergent, because the terms keep growing</li>
+        <li data-why="The terms are 2, 2.5, 2.67, ... and each is bigger than the one before, so the sequence is increasing, not decreasing.">It is decreasing and convergent, with limit 3</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:u_1}, {m:u_2} and {m:u_3}. Do they rise or fall?</li><li>Ask what {m:frac(1, n)} gets close to as n gets large.</li></ol>
+      <div class="solution"><p>{m:u_(n+1)-u_n=frac(1, n)-frac(1, n+1)=frac(1, n(n+1))}, which is positive, so the sequence is increasing. As n gets large, {m:frac(1, n)} gets close to 0, so the terms get close to 3.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=frac(6n-1, 2n+3)}. Find the limit of the sequence.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator by n.</li><li>Then ask what each small fraction gets close to as n gets large.</li></ol>
+      <ul class="wrong"><li data-if="6">You used only the numerator, 6n. The denominator is also growing. Divide both by n: the numerator gets close to 6 and the denominator gets close to 2.</li></ul>
+      <div class="solution"><p>{m:u_n=frac(6-frac(1, n), 2+frac(3, n))}. As n gets large the numerator gets close to 6 and the denominator gets close to 2, so the limit is {m:frac(6, 2)=3}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=1} and {m:u_(n+1)=sqrt(2u_n+3)}. Given that it is convergent, find its limit.</p>
+      <ol class="ladder"><li>Put L in place of both terms and square both sides to get a quadratic.</li><li>Every term after {m:u_1} is a square root. Which solution can the limit be?</li></ol>
+      <ul class="wrong"><li data-if="-1">That solves the equation, but every term after {m:u_1} is a square root and {m:u_1=1} is positive, so no term is negative. A limit of {m:-1} is impossible.</li></ul>
+      <div class="solution"><p>{m:L=sqrt(2L+3)} gives {m:L^2=2L+3}, so {m:L^2-2L-3=0} and {m:(L-3)(L+1)=0}. So {m:L=3} or {m:L=-1}. The terms are at least 0, so {m:L=3}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=4} and {m:u_(n+1)=2u_n-3}. Find the smallest value of n for which {m:u_n > 100}.</p>
+      <ol class="ladder"><li>Write out the terms one at a time. Stop at the first term that is bigger than 100.</li><li>The answer is a position, not a term.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">The seventh term is 67, which is not bigger than 100. Go one term further.</li>
+        <li data-if="131">131 is the term. The question asks for its position n.</li>
+      </ul>
+      <div class="solution"><p>The terms are 4, 5, 7, 11, 19, 35, 67, 131. The first term above 100 is {m:u_8=131}. So {m:n=8}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">[Extra] A sequence has {m:u_(n+1)=-0.5u_n+6}. Given that it is convergent, find its limit.</p>
+      <ol class="ladder"><li>Put L in place of both terms. Collect the L terms on one side.</li><li>Take care with the sign of {m:-0.5L}.</li></ol>
+      <ul class="wrong"><li data-if="12">You moved {m:-0.5L} to the other side without changing its sign. Add {m:0.5L} to both sides: {m:L+0.5L=6}, so {m:1.5L=6}.</li></ul>
+      <div class="solution"><p>{m:L=-0.5L+6}. Add {m:0.5L} to both sides: {m:1.5L=6}. So {m:L=4}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The graph shows the first four terms of a sequence with {m:u_(n+1)=0.5u_n+c}, where c is a constant. Given that the sequence is convergent, find its limit.</p>
+      <figure class="qfig-lg">{fig:sequences-q-limit}</figure>
+      <ol class="ladder"><li>Read two terms from the graph and use them to find c.</li><li>Then put L in place of both terms in the rule.</li></ol>
+      <ul class="wrong"><li data-if="2">That is the value of c. The limit comes from solving {m:L=0.5L+c}.</li></ul>
+      <div class="solution"><p>{m:u_2=0.5*u_1+c} gives {m:7=0.5*10+c}, so {m:c=2}. Then {m:L=0.5L+2}, so {m:0.5L=2} and {m:L=4}. The graph agrees: the dots fall towards 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Sequences in modelling</h2>
+    <p>A sequence can model a quantity that changes in steps, such as a bank balance each year, or the amount of a medicine in the body each day. To build a model, say what {m:u_n} stands for, and say what {m:u_1} is. Then write the change from one step to the next as a recurrence relation.</p>
+    <p>A rise of 5% multiplies by 1.05. A fall of 20% multiplies by 0.8. If something is added after the change, add it after the multiplying. The rule {m:u_(n+1)=0.8u_n+50} means &ldquo;keep 80% of the amount, and then add 50&rdquo;.</p>
+    <figure class="figure-lg">{fig:sequences-medicine}<figcaption>Look at the dashed line {m:y=250}. The dots rise towards it and every dot is below it. In this model the amount rises each day but never reaches 250.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> say what each term stands for. Then find the rule, work out the terms, and say what the answer means and where the model stops being sensible.</p>
+      <ul class="tick">
+        <li>Write down what {m:u_n} stands for and what {m:u_1} is. For example: {m:u_n} is the amount in pounds at the start of year n.</li>
+        <li>An increase of p% multiplies by {m:1+frac(p, 100)}. A decrease of p% multiplies by {m:1-frac(p, 100)}. A fixed amount added or taken away after that goes after the multiplying.</li>
+        <li>To find when a target is reached, list the terms until the first one that passes the target. The answer is its position n. For a rule in n, solve an inequality.</li>
+        <li>If the model converges, the limit L comes from {m:L=f(L)}. Say what L means in the situation.</li>
+        <li>Check that the model can still make sense for large n. A model can give a negative number of fish, or a part of a person. Say where that happens.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: building the rule</h3>
+      <p>&pound;1000 is put in a savings account. Each year, 5% interest is added and then &pound;100 is paid in. Let {m:u_n} be the amount in pounds at the start of year n, so {m:u_1=1000}. Write a recurrence relation and find {m:u_3}.</p>
+      <ol class="steps">
+        <li>The interest multiplies the amount by 1.05. Then 100 is added. So {m:u_(n+1)=1.05u_n+100}.</li>
+        <li>{m:u_2=1.05*1000+100=1150}.</li>
+        <li>{m:u_3=1.05*1150+100=1307.5}. The amount at the start of year 3 is &pound;1307.50.</li>
+      </ol>
+      <!-- No figure: this example is about building a rule from a description. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: when is a target reached?</h3>
+      <p>Use the same savings account. At the start of which year does the amount first go above &pound;2000?</p>
+      <ol class="steps">
+        <li>Keep going from {m:u_3=1307.5}: {m:u_4=1.05*1307.5+100=1472.875}.</li>
+        <li>{m:u_5=1646.52}, {m:u_6=1828.84} and {m:u_7=2020.29}, all to the nearest penny.</li>
+        <li>{m:u_6} is less than 2000 and {m:u_7} is more than 2000. So the amount first goes above &pound;2000 at the start of year 7.</li>
+      </ol>
+      <!-- No figure: this example is a list of terms until a target is passed. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the long-term amount</h3>
+      <p>In a model, the amount of a medicine in the body at the start of day n is {m:u_n} milligrams. Each day, 20% of the medicine leaves the body, and then a dose of 50 milligrams is taken. The first dose is the first day, so {m:u_1=50}. Find the amount that the model settles on.</p>
+      <ol class="steps">
+        <li>20% leaves, so 80% stays. The rule is {m:u_(n+1)=0.8u_n+50}.</li>
+        <li>The terms are 50, 90, 122, 147.6, ... and the picture above the Key idea box shows them rising. Suppose they settle on L. Then {m:L=0.8L+50}.</li>
+        <li>{m:0.2L=50}, so {m:L=250}. The model says the amount gets close to 250 milligrams.</li>
+        <li>The amount never reaches 250: every term of this model is less than 250.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows exactly this sequence, with the limit as the dashed line. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a model with a rule in n</h3>
+      <p>A worker is paid &pound;50 for the first week. The pay rises by &pound;5 each week, so the pay in week n is {m:u_n=45+5n} pounds. In which week does the pay first go above &pound;120?</p>
+      <ol class="steps">
+        <li>Solve {m:45+5n > 120}. Then {m:5n > 75}, so {m:n > 15}.</li>
+        <li>The week number is a whole number, and it must be more than 15. So {m:n=16}.</li>
+        <li>Check: {m:u_15=120}, which is not above 120, and {m:u_16=125}.</li>
+      </ol>
+      <!-- No figure: this example is about an inequality with a whole-number answer. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: where a model breaks down</h3>
+      <p>A fish farm has 200 fish at the start. Each year the fish population grows by 10%, and then 30 fish are removed. Let {m:u_n} be the number of fish at the start of year n. Say what the model predicts, and where it stops being sensible.</p>
+      <ol class="steps">
+        <li>The rule is {m:u_(n+1)=1.1u_n-30} with {m:u_1=200}.</li>
+        <li>The terms are 200, 190, 179, 166.9, ... They fall every year. If the population stayed the same, {m:u=1.1u-30} would give {m:u=300}, but the farm starts below 300.</li>
+        <li>The terms keep falling, and after enough years they are negative. A population cannot be negative, so the model stops making sense when the population reaches 0.</li>
+      </ol>
+      <!-- No figure: this example is about reading what a recurrence sequence does. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A pond has 400 fish. Each year, 10% of the fish die and then 50 more are added. Write a rule for {m:u_n}, the number at the start of year n, and find {m:u_2}.</p>
+      <ol class="steps">
+        <li>10% die, so 90% stay. As a decimal, the multiplier is <span class="blank" data-answers="0.9">___</span>.</li>
+        <li>{m:u_2=0.9*400+50=360+50} = <span class="blank" data-answers="410">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The rule is {m:u_(n+1)=0.9u_n+50} with {m:u_1=400}, and {m:u_2=410}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sequences in modelling</h2>
+    <div class="q" data-answers="540.8" data-mode="value">
+      <p class="qtext">&pound;500 is put in an account that pays 4% interest a year, and nothing else is added. Let {m:u_n} be the amount in pounds at the start of year n, so {m:u_1=500}. Find {m:u_3} in pounds, to the nearest penny.</p>
+      <ol class="ladder"><li>A rise of 4% multiplies by 1.04. Find {m:u_2} first.</li><li>The interest in year 2 is on the new amount, not on the first &pound;500.</li></ol>
+      <ul class="wrong"><li data-if="540">You added 4% of &pound;500 twice, which is &pound;20 each time. The second year&rsquo;s interest is on the larger amount, so multiply by 1.04 twice.</li></ul>
+      <div class="solution"><p>{m:u_2=500*1.04=520}. {m:u_3=520*1.04=540.8}. The amount is &pound;540.80.</p></div>
+    </div>
+    <div class="q" data-answers="419" data-mode="value">
+      <p class="qtext">A pond has {m:u_n} fish at the start of year n, with {m:u_(n+1)=0.9u_n+50} and {m:u_1=400}. Find {m:u_3}.</p>
+      <ol class="ladder"><li>Multiply by 0.9 first, and then add 50.</li><li>Find {m:u_2} first.</li></ol>
+      <ul class="wrong"><li data-if="409.5">You added 50 before multiplying by 0.9. The rule keeps 90% of the fish and then adds 50.</li></ul>
+      <div class="solution"><p>{m:u_2=0.9*400+50=410}. {m:u_3=0.9*410+50=369+50=419}.</p></div>
+    </div>
+    <div class="q" data-answers="120" data-mode="value">
+      <p class="qtext">A model has {m:u_(n+1)=0.75u_n+30}. Given that the terms settle on a limit, find the limit.</p>
+      <ol class="ladder"><li>Put L in place of both terms.</li><li>Collect the L terms on one side before you divide.</li></ol>
+      <ul class="wrong"><li data-if="40">You divided 30 by 0.75. First take 0.75L from both sides: {m:L-0.75L=30}, and {m:L-0.75L} is {m:0.25L}.</li></ul>
+      <div class="solution"><p>{m:L=0.75L+30} gives {m:0.25L=30}, so {m:L=120}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A worker is paid {m:u_n=45+5n} pounds in week n. Find the first week in which the pay is more than &pound;120. Type only the week number.</p>
+      <ol class="ladder"><li>Solve the inequality {m:45+5n > 120}.</li><li>The week number is a whole number. What happens at the boundary?</li></ol>
+      <ul class="wrong"><li data-if="15">In week 15 the pay is exactly &pound;120. The question says more than &pound;120, so week 15 does not count.</li></ul>
+      <div class="solution"><p>{m:5n > 75} gives {m:n > 15}. The first whole number above 15 is 16. In week 16 the pay is &pound;125.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The number of fish in a different farm is modelled by {m:u_(n+1)=1.2u_n-40} with {m:u_1=150}. What does the model predict?</p>
+      <ul class="options">
+        <li data-correct>The number falls every year and eventually becomes negative, so the model stops making sense</li>
+        <li data-why="The number 200 is the value that would stay the same, because 1.2 times 200 minus 40 is 200. But the first term is 150, not 200, and the terms move away from 200.">The number settles at 200</li>
+        <li data-why="The first terms are 150, 140, 128, ... and they fall. The second term is 1.2 times 150 minus 40, which is 140, and that is less than 150.">The number rises without limit</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4}. Do they rise or fall?</li><li>Which number would keep the population the same? Is the first term that number?</li></ol>
+      <div class="solution"><p>{m:u_2=1.2*150-40=140} and {m:u_3=1.2*140-40=128}. The terms fall every year, and in the end they are negative. A population cannot be negative, so the model stops making sense.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The second fish farm has {m:u_(n+1)=1.2u_n-40} with {m:u_1=150}. Find the value of n for which {m:u_n} is first negative.</p>
+      <ol class="ladder"><li>Write out the terms one at a time. Stop at the first negative term.</li><li>The answer is a position, not a term.</li></ol>
+      <ul class="wrong"><li data-if="8">The 8th term is about 20.8, which is still positive. Go one term further.</li></ul>
+      <div class="solution"><p>The terms to 3 significant figures are 150, 140, 128, 114, 96.3, 75.6, 50.7, 20.8, {m:-15.0}. The first negative term is {m:u_9}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the rule to the terms, and back again</h2>
+    <p>So far you have started with a rule and found the terms. Now go the other way. Start with some terms, and find a rule that fits them.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a rule to the terms: put the position in place of n, or work out one term after another.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the terms to a rule: look at how each term is made from the one before, or from its position. Then check the rule on every given term.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a position-to-term rule from the terms</h3>
+      <p>A sequence begins 7, 10, 13, 16, and each term is 3 more than the one before. Find a rule for {m:u_n}.</p>
+      <ol class="steps">
+        <li>The terms go up by 3 each time, so the rule has the form {m:u_n=3n+b}.</li>
+        <li>{m:u_1=7}, so {m:3*1+b=7} and {m:b=4}.</li>
+        <li>The rule is {m:u_n=3n+4}. Check: {m:u_4=3*4+4=16}.</li>
+      </ol>
+      <!-- No figure: this example is about finding a constant from the first term. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a recurrence relation from the terms</h3>
+      <p>A sequence begins 2, 5, 11, 23. It has the form {m:u_(n+1)=au_n+b}. Find a and b.</p>
+      <ol class="steps">
+        <li>Put the first pair into the rule: {m:5=2a+b}. Put the second pair in: {m:11=5a+b}.</li>
+        <li>Subtract the first from the second: {m:6=3a}, so {m:a=2}. Then {m:5=4+b}, so {m:b=1}.</li>
+        <li>The rule is {m:u_(n+1)=2u_n+1}. Check on the third pair: {m:2*11+1=23}.</li>
+      </ol>
+      <!-- No figure: this example is about solving two equations from three terms. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a recurrence relation to a rule in n</h3>
+      <p>A sequence is given by {m:u_(n+1)=u_n+4} with {m:u_1=3}. Find {m:u_n} in terms of n.</p>
+      <ol class="steps">
+        <li>This rule adds the same number every time, so the terms go up by 4 each step, and {m:u_n=4n+b}.</li>
+        <li>{m:u_1=3}, so {m:4+b=3} and {m:b=-1}.</li>
+        <li>So {m:u_n=4n-1}. This only works because the same number is added every time. For a rule such as {m:u_(n+1)=2u_n+1} it does not.</li>
+      </ol>
+      <!-- No figure: this example is about finding a constant from the first term. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="5n-1" data-mode="exact">
+      <p class="qtext">A sequence begins 4, 9, 14, 19, and each term is 5 more than the one before. Find {m:u_n} in terms of n. Type only the expression, like 3n+8.</p>
+      <ol class="ladder"><li>The terms go up by 5, so the rule starts {m:5n}.</li><li>Use {m:u_1=4} to find the constant.</li></ol>
+      <ul class="wrong"><li data-if="5n+4">You put the first term in as the constant. With {m:u_n=5n+4}, the first term would be 9, not 4.</li>
+        <li data-if="5n">You found the step but left out the constant. With {m:u_n=5n}, the first term would be 5, not 4.</li></ul>
+      <div class="solution"><p>{m:u_n=5n+b} and {m:u_1=4}, so {m:5+b=4} and {m:b=-1}. The rule is {m:u_n=5n-1}. Check: {m:u_4=19}.</p></div>
+    </div>
+    <div class="q" data-answers="2,1" data-mode="exact">
+      <p class="qtext">A sequence begins 3, 7, 15, 31, and it has the form {m:u_(n+1)=au_n+b}. Find a and b. Type them like 4,5, with a first.</p>
+      <ol class="ladder"><li>Put the first two terms into the rule, and then the next two. This gives two equations.</li><li>Subtract one equation from the other.</li></ol>
+      <ul class="wrong"><li data-if="1,2">You swapped a and b. The multiplier a goes with {m:u_n}, and b is added. With a = 1 and b = 2, the first term 3 would go to 5, not 7.</li></ul>
+      <div class="solution"><p>{m:7=3a+b} and {m:15=7a+b}. Subtract: {m:8=4a}, so {m:a=2}. Then {m:7=6+b}, so {m:b=1}. Check: {m:2*15+1=31}.</p></div>
+    </div>
+    <div class="q" data-answers="6n-4" data-mode="exact">
+      <p class="qtext">A sequence is given by {m:u_(n+1)=u_n+6} with {m:u_1=2}. Find {m:u_n} in terms of n. Type only the expression, like 3n+8.</p>
+      <ol class="ladder"><li>The same number is added every time, so the rule starts {m:6n}.</li><li>Use {m:u_1=2} to find the constant.</li></ol>
+      <ul class="wrong"><li data-if="6n+2">You put the first term in as the constant. With {m:u_n=6n+2}, the first term would be 8, not 2.</li></ul>
+      <div class="solution"><p>{m:u_n=6n+b} and {m:u_1=2}, so {m:6+b=2} and {m:b=-4}. The rule is {m:u_n=6n-4}. Check: {m:u_2=8}.</p></div>
+    </div>
+    <div class="q" data-answers="7,4" data-mode="exact">
+      <p class="qtext">A sequence is given by {m:u_n=4n+3}. It can also be written as {m:u_(n+1)=u_n+d} with first term {m:u_1=a}. Find a and d. Type them like 2,9, with a first.</p>
+      <ol class="ladder"><li>Find a by putting {m:n=1} in the rule.</li><li>Find {m:u_2-u_1} to see what is added each time.</li></ol>
+      <ul class="wrong"><li data-if="4,7">You swapped the two numbers. The first term is {m:a=u_1=4*1+3}, and d is the amount added each time, which is the 4 in {m:4n}.</li></ul>
+      <div class="solution"><p>{m:u_1=4*1+3=7}. {m:u_2=4*2+3=11}, so {m:d=11-7=4}. The sequence is {m:u_(n+1)=u_n+4} with {m:u_1=a=7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Priya says:</b> 100 is a term of {m:u_n=3n-1}, because {m:frac(100, 3)} is about 33. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>3n &minus; 1 = 100 gives n = 101/3, which is not a whole number, so 100 is not a term</li>
+        <li data-why="The equation is 3n &minus; 1 = 100, not 3n = 100. Rounding 33.7 to a whole number does not make 100 a term: u_33 = 98 and u_34 = 101.">Nothing, because n is close to a whole number</li>
+        <li data-why="The check is on the value of n, not on the value of the term. 100 is a term only if the position n is a positive whole number.">The term 100 is too big to be in the sequence</li>
+      </ul>
+      <ol class="ladder"><li>Solve {m:3n-1=100} properly, and look at the answer for n.</li><li>A term sits in a position that is a whole number.</li></ol>
+      <div class="solution"><p>{m:3n-1=100} gives {m:3n=101}, so {m:n=frac(101, 3)}, about 33.67. This is not a whole number, so 100 is not a term. The terms near it are {m:u_33=98} and {m:u_34=101}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sam says:</b> the sequence {m:1, -1, 1, -1}, &hellip; is convergent, because the terms stay small. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Convergent needs the terms to get close to one number. These terms keep jumping between 1 and &minus;1</li>
+        <li data-why="Staying small is not enough. The terms need to get close to a single number, and 1 and &minus;1 are two different numbers.">Nothing, because every term is between &minus;1 and 1</li>
+        <li data-why="The terms do not grow without limit, but that is not the only way to be divergent. A sequence that keeps jumping between two numbers is divergent too.">The terms grow without limit, so it is divergent</li>
+      </ul>
+      <ol class="ladder"><li>Write out the first six terms.</li><li>Do the terms get close to one number, or do they keep changing?</li></ol>
+      <div class="solution"><p>The terms are always 1 or {m:-1}, so they never settle on one number. The sequence is divergent, and also periodic with order 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> the sequence {m:u_(n+1)=2u_n-1}, {m:u_1=3} has limit 1, because {m:L=2L-1} gives {m:L=1}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The equation only gives a limit if the sequence converges. The terms 3, 5, 9, 17, ... grow, so it diverges</li>
+        <li data-why="The equation is right: 2 times 1 minus 1 is 1. The mistake is to use the equation without checking that the terms do get close to 1.">The equation is solved wrongly, and L is not 1</li>
+        <li data-why="The terms are 3, 5, 9, 17, ... and they move away from 1, so there is no limit. The sequence is divergent.">Nothing is wrong, because the terms do get close to 1</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4}. Are they getting closer to 1?</li><li>When can you use the equation {m:L=f(L)}?</li></ol>
+      <div class="solution"><p>{m:u_2=5}, {m:u_3=9}, {m:u_4=17}. The terms move away from 1. The equation {m:L=2L-1} has the solution {m:L=1}, but only a convergent sequence has a limit. This one is divergent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="96" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=3*2^n}. Find {m:u_5}.</p>
+      <ol class="ladder"><li>The power applies only to the 2. Work out {m:2^5} first.</li><li>Then multiply by 3.</li></ol>
+      <ul class="wrong"><li data-if="7776">You raised 6 to the power 5. The power applies only to the 2, so work out {m:2^5} first and then multiply by 3.</li></ul>
+      <div class="solution"><p>{m:2^5=32}, and {m:3*32=96}. So {m:u_5=96}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=n^2-10n+30}. Find the smallest term of the sequence.</p>
+      <ol class="ladder"><li>Complete the square on {m:n^2-10n+30}. See <a href="quadratics.html">Quadratics</a>.</li><li>The smallest value of a squared bracket is 0.</li></ol>
+      <ul class="wrong"><li data-if="55">You added 25 instead of subtracting it. Half of 10 is 5, and {m:(n-5)^2=n^2-10n+25}, so you take 25 away from 30.</li></ul>
+      <div class="solution"><p>{m:n^2-10n+30=(n-5)^2-25+30=(n-5)^2+5}. The smallest value is 5, when {m:n=5}. 5 is a whole number, so {m:u_5=5} is a term.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=x^2-3}. A sequence has {m:u_1=2} and {m:u_(n+1)=f(u_n)}. Find {m:u_3}.</p>
+      <ol class="ladder"><li>Find {m:u_2=f(2)} first.</li><li>Then put {m:u_2} into f. Square it first, then subtract 3.</li></ol>
+      <ul class="wrong"><li data-if="1">That is {m:u_2}. The question asks for {m:u_3}, which needs one more use of f.</li></ul>
+      <div class="solution"><p>{m:u_2=2^2-3=1}. {m:u_3=1^2-3=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A sequence has {m:u_1=10} and {m:u_(n+1)=u_n-3}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>It is decreasing and divergent, because the terms go down by 3 every time</li>
+        <li data-why="The terms are 10, 7, 4, 1, &minus;2, ... and they pass 0 without stopping. There is no number that they get close to.">It is decreasing and convergent, with limit 0</li>
+        <li data-why="Each term is 3 less than the one before, so the sequence is decreasing, not increasing.">It is increasing and divergent</li>
+      </ul>
+      <ol class="ladder"><li>Write out the first five terms.</li><li>Do the terms get close to one number?</li></ol>
+      <div class="solution"><p>The terms are 10, 7, 4, 1, {m:-2, -5}, &hellip;. Each is smaller than the one before, so the sequence is decreasing. The terms fall without limit, so it is divergent.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=3n^2-100}. Find the smallest value of n for which {m:u_n > 0}.</p>
+      <ol class="ladder"><li>Solve {m:3n^2-100 > 0} for {m:n^2}, and then find n.</li><li>n is a positive whole number. Check your answer by working out two terms.</li></ol>
+      <ul class="wrong"><li data-if="5">At {m:n=5} the term is {m:3*25-100=-25}, which is negative. You rounded 5.77 down. Round up, because the term must be greater than 0.</li></ul>
+      <div class="solution"><p>{m:3n^2 > 100} gives {m:n^2 > 33.3}, so {m:n > 5.77}. The smallest whole number is 6. Check: {m:u_5=-25} and {m:u_6=8}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=(-1)^n*n}. Find the sum of the first 10 terms, {m:u_1+u_2}+&hellip;+{m:u_10}.</p>
+      <ol class="ladder"><li>Write out the terms. The sign changes each time.</li><li>Group the terms in pairs, starting with {m:u_1+u_2}.</li></ol>
+      <ul class="wrong"><li data-if="55">You ignored the signs. The odd terms are negative, so each pair {m:-1+2}, {m:-3+4}, ... adds to 1.</li></ul>
+      <div class="solution"><p>The terms are {m:-1, 2, -3, 4}, &hellip;, {m:10}. Each pair adds to 1, and there are 5 pairs. The sum is 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or fact.</p>
+    <div class="q" data-answers="38" data-mode="value" data-marks="3">
+      <p class="qtext">[3 marks] A sequence is given by {m:u_1=2} and {m:u_(n+1)=ku_n+5}, where k is a constant. Given that {m:u_2=11}, find {m:u_3}.</p>
+      <ol class="ladder"><li>Use {m:u_2=11} in the rule to find k. Then use k to find the next term.</li><li>Solve the equation for k before you work out {m:u_3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You added only 5 to {m:u_2}. The rule multiplies {m:u_2} by k first, and then adds 5.</li>
+        <li data-if="33">You multiplied {m:u_2} by 3 but did not add 5. Every use of the rule ends with {m:+5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:u_2=2k+5=11}, so {m:2k=6} and {m:k=3}. Then {m:u_3=3*11+5=38}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:2k+5=11}</li>
+          <li><b>A1</b> for {m:k=3}</li>
+          <li><b>A1</b> for {m:u_3=38}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="51.5" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A sequence has {m:u_1=2} and {m:u_(n+1)=frac(1, 1-u_n)}. Find the sum of the first 100 terms.</p>
+      <ol class="ladder"><li>Work out the first four terms and look for a block that repeats.</li><li>Divide 100 by the number of terms in a block. The remainder tells you how many terms are left over.</li></ol>
+      <ul class="wrong">
+        <li data-if="49.5">You found 33 whole blocks but left out the extra term. {m:100=3*33+1}, so one more term, {m:u_100=u_1=2}, is added.</li>
+        <li data-if="150">You multiplied the sum of one block by 100. There are 33 whole blocks, and then one term is left over.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:u_2=-1}, {m:u_3=frac(1, 2)} and {m:u_4=2}. The order is 3, and one block adds to {m:2-1+frac(1, 2)=frac(3, 2)}. {m:100=3*33+1}, so the sum is {m:33*frac(3, 2)+u_100=49.5+2=51.5}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for finding the terms {m:2, -1, frac(1, 2)}</li>
+          <li><b>B1</b> for the order 3, or a block sum of {m:frac(3, 2)}</li>
+          <li><b>M1</b> for {m:100=3*33+1}</li>
+          <li><b>A1</b> for 51.5</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A sequence is given by {m:u_n=5*3^n}. Find the smallest value of n for which {m:u_n > 10000}.</p>
+      <ol class="ladder"><li>Solve {m:3^n > 2000} by taking logarithms of both sides. See <a href="exponentials-logs.html">Exponentials and logarithms</a>.</li><li>n is a whole number, so the last step is to round in the right direction.</li></ol>
+      <ul class="wrong"><li data-if="6">You rounded 6.92 down. At {m:n=6}, {m:u_6=3645}, which is less than 10000. Round up.</li></ul>
+      <div class="solution">
+        <p>{m:5*3^n > 10000} gives {m:3^n > 2000}. Take logs: {m:n ln 3 > ln 2000}, so {m:n > frac(ln 2000, ln 3)}, which is about 6.92. The smallest whole number is 7. Check: {m:u_6=3645} and {m:u_7=10935}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:3^n > 2000}</li>
+          <li><b>M1</b> for taking logs</li>
+          <li><b>A1</b> for {m:n > 6.92}</li>
+          <li><b>A1</b> for {m:n=7}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A sequence is given by {m:u_n=2sin(90n deg)+1}. Find {m:u_101}.</p>
+      <ol class="ladder"><li>Work out {m:u_1}, {m:u_2}, {m:u_3}, {m:u_4} and {m:u_5} with a calculator in degrees. Where does the pattern repeat?</li><li>Divide 101 by the order, and use the remainder.</li></ol>
+      <ul class="wrong"><li data-if="1">That is {m:u_2} and {m:u_4}. {m:101=4*25+1}, so the remainder is 1 and {m:u_101} matches {m:u_1}.</li></ul>
+      <div class="solution">
+        <p>{m:u_1=2*1+1=3}, {m:u_2=2*0+1=1}, {m:u_3=2*(-1)+1=-1}, {m:u_4=2*0+1=1} and {m:u_5=3}. The order is 4. {m:101=4*25+1}, so {m:u_101=u_1=3}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for finding at least four terms</li>
+          <li><b>B1</b> for the order 4</li>
+          <li><b>M1</b> for {m:101=4*25+1}</li>
+          <li><b>A1</b> for 3</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A sequence has {m:u_1=1} and {m:u_(n+1)=sqrt(2u_n+8)}. Given that the sequence is convergent, find its limit.</p>
+      <ol class="ladder"><li>Call the limit L and put it in place of both terms. Square both sides.</li><li>Solve the quadratic, and then decide which solution fits the terms.</li></ol>
+      <ul class="wrong"><li data-if="-2">That solves the quadratic, but every term after {m:u_1} is a square root and {m:u_1=1} is positive, so no term is negative. A limit of {m:-2} is impossible.</li></ul>
+      <div class="solution">
+        <p>{m:L=sqrt(2L+8)}, so {m:L^2=2L+8} and {m:L^2-2L-8=0}. Factorise: {m:(L-4)(L+2)=0}. So {m:L=4} or {m:L=-2}. Every term after {m:u_1} is a square root, and {m:u_1=1} is positive, so no term is negative. The limit is 4.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:L=sqrt(2L+8)}</li>
+          <li><b>M1</b> for the quadratic {m:L^2-2L-8=0}</li>
+          <li><b>A1</b> for {m:L=4} or {m:L=-2}</li>
+          <li><b>B1</b> for rejecting {m:-2}, with a reason</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A sequence has {m:u_1=100} and {m:u_(n+1)=0.9u_n+k}, where k is a constant. Given that {m:u_2=95}, find the limit of the sequence.</p>
+      <ol class="ladder"><li>Use {m:u_2=95} in the rule to find k.</li><li>Then put L in place of both terms and solve for L.</li></ol>
+      <ul class="wrong"><li data-if="5">That is the value of k. The limit comes from {m:L=0.9L+k} with that value of k.</li></ul>
+      <div class="solution">
+        <p>{m:u_2=0.9*100+k=95}, so {m:k=5}. For the limit, {m:L=0.9L+5}, so {m:0.1L=5} and {m:L=50}. The terms 100, 95, 90.5, ... fall towards 50.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:0.9*100+k=95}</li>
+          <li><b>A1</b> for {m:k=5}</li>
+          <li><b>M1</b> for {m:L=0.9L+5}</li>
+          <li><b>A1</b> for {m:L=50}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>A sequence is a function on the positive whole numbers.</b> The position n is the input and {m:u_n} is the output. That is why you test whether a number is a term by solving {m:u_n=k}, and then ask whether n is a positive whole number.</li>
+      <li><b>A recurrence relation applies one function again and again.</b> {m:u_(n+1)=f(u_n)} gives {m:u_2=f(u_1)}, {m:u_3=f(f(u_1))}, and so on. The starting value matters because the rule only says how to get the next term.</li>
+      <li><b>Increasing and decreasing are about the difference.</b> {m:u_(n+1) > u_n} is the same as {m:u_(n+1)-u_n > 0}. If the difference is positive for every n, every step goes up, so the whole sequence goes up.</li>
+      <li><b>A periodic recurrence sequence repeats because the rule does.</b> If a rule gives each term from the one before, then once a term appears again, everything after it repeats. That is why the remainder on dividing by the order tells you the place in the block.</li>
+      <li><b>The limit equation comes from letting n get large.</b> If {m:u_n} gets close to L, then {m:u_(n+1)} also gets close to L, because it is the next term of the same list. So {m:L=f(L)}. But the equation cannot tell you that the sequence converges. That has to be checked.</li>
+      <li><b>A rule {m:u_(n+1)=au_n+b} shrinks the distance from L when {m:-1 < a < 1}.</b> Subtract {m:L=aL+b} from {m:u_(n+1)=au_n+b} to get {m:u_(n+1)-L=a(u_n-L)}. The gap {m:u_n-L} is multiplied by a at every step, so the distance from L is multiplied by the size of a.</li>
+      <li><b>A model is a sequence chosen for a purpose.</b> What the terms stand for, how the step is built, and where the numbers stop making sense are part of the answer, as well as the numbers themselves.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Reading {m:u_(n+1)} as {m:u_n+1}. The first is the next term, and the second is one more than the current term.</li>
+      <li>Counting from 0. The first term is {m:u_1}, not {m:u_0}, unless the question says otherwise.</li>
+      <li>Accepting a negative or fractional n when testing whether a number is a term. A position is a positive whole number.</li>
+      <li>Using a rule such as {m:u_(n+1)=u_n+n} with the wrong n. n is the position of the term you start from.</li>
+      <li>Rounding in the wrong direction when n must be a whole number and the question says &ldquo;greater than&rdquo;.</li>
+      <li>Using the first term of a block when the remainder is 0. A remainder of 0 means the last term of the block.</li>
+      <li>Saying a sequence is convergent because it is increasing, or because its terms are small. It converges only if the terms get close to one number.</li>
+      <li>Trusting {m:L=f(L)} without checking the terms. The equation may have a solution that is not a limit, or two solutions where only one fits.</li>
+      <li>Forgetting that a sequence that jumps between two values is divergent.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="sequences">
+      <li><label><input type="checkbox"> use {m:u_n} notation, and find any term from a position-to-term rule</label></li>
+      <li><label><input type="checkbox"> test whether a number is a term, and find which one</label></li>
+      <li><label><input type="checkbox"> find terms from a recurrence relation {m:u_(n+1)=f(u_n)} and a starting value</label></li>
+      <li><label><input type="checkbox"> find an unknown constant in a rule, or an earlier term, from given terms</label></li>
+      <li><label><input type="checkbox"> show that a sequence is increasing or decreasing, and say when it is neither</label></li>
+      <li><label><input type="checkbox"> use the order of a periodic sequence to find a term, or a sum of terms</label></li>
+      <li><label><input type="checkbox"> say whether a sequence is convergent or divergent, and find a limit</label></li>
+      <li><label><input type="checkbox"> use {m:L=f(L)} and check the answer against the terms</label></li>
+      <li><label><input type="checkbox"> build a sequence model from a description, and say where the model stops being sensible</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>Everything on this page prepares for Further Pure and for university. Arithmetic and geometric sequences, in the next two topics, are the two simplest recurrence relations: add the same number each time, and multiply by the same number each time. In Further Maths, a formula for {m:u_n} that someone guesses from a recurrence relation is proved with proof by induction, and relations that use two earlier terms, such as {m:u_(n+2)=u_(n+1)+u_n}, are solved by a method that starts from a quadratic equation. At university, &ldquo;gets close to a limit&rdquo; is made exact in analysis, with the idea of a limit written with two inequalities. The equation {m:L=f(L)} is the starting point for iterative methods in this book, where repeating a rule finds an approximate root of an equation.</p>
+    <p class="practise-it">Practise it with <a href="mixed-sequences-series.html">Mixed problems: sequences and series</a> and <a href="mixed-proof-algebra.html">Mixed problems: proof and algebra</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

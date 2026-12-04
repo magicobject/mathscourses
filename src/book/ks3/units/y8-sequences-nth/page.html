@@ -1,0 +1,372 @@
+<main class="book ks3 ks3-y8" data-book-page="topic" data-topic="y8-sequences-nth">
+<section class="hero book-hero ks3-unit-hero">
+<div class="wrap" style="grid-template-columns:1fr;">
+<div>
+<span class="eyebrow">Year 8 &middot; Algebra</span>
+<h1>The nth term</h1>
+<p class="lead">The nth term is a rule that gives any term straight from its position. You will find it, use it, and test whether a number belongs to a sequence.</p>
+<p class="progress-line" data-topic-progress aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS3 Maths</a> <span aria-hidden="true">/</span> <span>The nth term</span></nav>
+{prereqs}
+{words}
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Warm-up: three quick ones</h2>
+<p class="intro">Three questions from earlier work that this unit uses. No marks.</p>
+<div class="q" data-answers="32" data-mode="value">
+<p class="qtext" data-say="The position to term rule is 3 n plus 2. Find the tenth term.">The position-to-term rule is {nb:3n + 2}. Find the 10th term.</p>
+<ol class="ladder"><li>Replace n with the position. 3n means {nb:3 &times; n}.</li><li>Multiplication comes before addition.</li></ol>
+<ul class="wrong"><li data-if="50">You added 3 and 2 first and then multiplied by 10. Multiplication comes before addition.</li></ul>
+<div class="solution"><p>{nb:3 &times; 10 + 2 = 30 + 2 = 32}.</p></div>
+</div>
+<div class="q" data-answers="32" data-mode="value">
+<p class="qtext">What is the next term in the sequence 4, 11, 18, 25?</p>
+<ol class="ladder"><li>Find the gap between neighbouring terms.</li><li>Add the same gap to the last term.</li></ol>
+<ul class="wrong"><li data-if="7">That is the gap between the terms. The question asks for the next term.</li></ul>
+<div class="solution"><p>The gap is 7, so the next term is {nb:25 + 7 = 32}.</p></div>
+</div>
+<div class="q" data-answers="6" data-mode="value">
+<p class="qtext" data-say="Solve 4 n minus 3 equals 21. What is n?">Solve {nb:4n &minus; 3 = 21}. What is n?</p>
+<ol class="ladder"><li>The last thing done to 4n was taking away 3. Undo that first.</li><li>Then undo the multiplication.</li></ol>
+<ul class="wrong"><li data-if="4.5">You took 3 away again. To undo taking away 3, add 3.</li><li data-if="24">That is what 4n equals. One more step gets back to n.</li></ul>
+<div class="solution"><p>{nb:21 + 3 = 24}, then {nb:24 &divide; 4 = 6}, so {nb:n = 6}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>1. Arithmetic sequences</h2>
+<div class="key">
+<p>In an {term:arithmetic-sequence|arithmetic sequence} the gap between neighbouring terms is always the same. That gap is the {term:common-difference}.</p>
+<p>Find it by taking each term away from the one after it. Check every gap, not only the first.</p>
+<p>If the terms go down, the common difference is negative.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-sequences.html">Sequences</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>Is each sequence arithmetic? If it is, give the common difference. (a) 3, 8, 13, 18 (b) 2, 4, 8, 16</p><ol class="steps"><li>(a) Take each term away from the next: {nb:8 &minus; 3 = 5}, {nb:13 &minus; 8 = 5} and {nb:18 &minus; 13 = 5}.</li><li>Every gap is 5, so it is arithmetic, because the common difference is the same each time. The common difference is 5.</li><li>(b) The gaps are {nb:4 &minus; 2 = 2} and {nb:8 &minus; 4 = 4}. They are different, so this is not arithmetic.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Is each sequence arithmetic? If it is, give the common difference. (a) 20, 17, 14, 11 (b) 1, 4, 9, 16</p><ol class="steps"><li>(a) Take each term away from the next. The terms go down, so expect a negative gap.</li><li>(b) Find the first two or three gaps and compare them.</li></ol><details class="check-line"><summary>Check my answer</summary><p>(a) Every gap is {nb:17 &minus; 20 = &minus;3}, so it is arithmetic with common difference &minus;3. (b) The gaps are 3, 5 and 7. They are different, so it is not arithmetic.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: arithmetic sequences</h2>
+<div class="q" data-answers="5" data-mode="value">
+<p class="qtext">Find the common difference of the arithmetic sequence 6, 11, 16, 21.</p>
+<ol class="ladder"><li>Take one term away from the term after it.</li><li>Check with a second pair of neighbours.</li></ol>
+<ul class="wrong"><li data-if="6">6 is the first term. The common difference is the gap between neighbouring terms.</li></ul>
+<div class="solution"><p>{nb:11 &minus; 6 = 5} and {nb:16 &minus; 11 = 5}, so the common difference is 5.</p></div>
+</div>
+<div class="q" data-answers="-6" data-mode="value">
+<p class="qtext">Find the common difference of the arithmetic sequence 30, 24, 18, 12.</p>
+<ol class="ladder"><li>Take each term away from the one after it, starting with the second take away the first.</li><li>The terms go down, so the answer is a negative number.</li></ol>
+<ul class="wrong"><li data-if="6">The terms go down, so the common difference is negative.</li></ul>
+<div class="solution"><p>{nb:24 &minus; 30 = &minus;6} and {nb:18 &minus; 24 = &minus;6}, so the common difference is &minus;6.</p></div>
+</div>
+<div class="q" data-answers="39" data-mode="value">
+<p class="qtext" data-say="The first three terms of an arithmetic sequence are 7, 15, 23. Find the fifth term.">The first three terms of an arithmetic sequence are 7, 15, 23. Find the 5th term.</p>
+<ol class="ladder"><li>Find the common difference first.</li><li>Keep adding it until you reach the 5th term.</li></ol>
+<ul class="wrong"><li data-if="31">That is the 4th term. Add the common difference once more.</li></ul>
+<div class="solution"><p>The common difference is 8. The terms are 7, 15, 23, 31, 39, so the 5th term is 39.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Which of these sequences is arithmetic?</p>
+<ul class="options"><li data-why="The gaps are 4, 12 and 36. They are not the same.">2, 6, 18, 54</li><li data-correct>11, 8, 5, 2</li><li data-why="The gaps are 1, 2 and 3. They are not the same.">1, 2, 4, 7</li></ul>
+<ol class="ladder"><li>Work out the gap between each pair of neighbouring terms.</li><li>An arithmetic sequence has the same gap every time.</li></ol>
+<div class="solution"><p>11, 8, 5, 2 goes down by 3 each time, so it is arithmetic. The other two have gaps that change.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>2. Finding the nth term</h2>
+<p class="muted">Questions tagged <b>Non-calculator</b> are for paper and your head. With no tag, use a calculator if you want to.</p>
+<div class="key" data-say="The nth term is a rule that gives the term in position n. For an arithmetic sequence, the number in front of n is the common difference. In 4, 7, 10, 13, the common difference is 3, so the rule starts 3 n. Write the first few multiples of the common difference. Compare them with the real terms and add or subtract the gap.">
+<p>The {term:nth-term} is a rule that gives the term in position n. In an arithmetic sequence, the number in front of n is the common difference.</p>
+<ol>
+<li>Find the common difference.</li>
+<li>Write its multiples. For 4, 7, 10, 13 the difference is 3: 3, 6, 9, 12.</li>
+<li>Compare them with the real terms. Add or take away the gap.</li>
+</ol>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-sequences.html">Sequences</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>Find the nth term of the sequence 5, 8, 11, 14.</p><ol class="steps"><li>The common difference is 3, so the nth term starts with 3n.</li><li>The multiples of 3 are 3, 6, 9, 12 for positions 1, 2, 3, 4.</li><li>The real terms are 2 more each time, because {nb:5 &minus; 3 = 2}. So add 2: the nth term is {nb:3n + 2}.</li><li>Check with the 4th term: {nb:3 &times; 4 + 2 = 14}, which matches.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Find the nth term of the sequence 4, 10, 16, 22.</p><ol class="steps"><li>The common difference is &hellip;, so the nth term starts with &hellip;n.</li><li>Write the multiples for positions 1 to 4 and compare them with the real terms.</li><li>The nth term is &hellip;</li><li>Check with the 3rd term.</li></ol><details class="check-line"><summary>Check my answer</summary><p>The common difference is 6, and the multiples of 6 are 6, 12, 18, 24. The real terms are 2 less, so the nth term is {nb:6n &minus; 2}. Check: {nb:6 &times; 3 &minus; 2 = 16}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: finding the nth term</h2>
+<div class="q" data-answers="2n+5;5+2n" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext">Find the nth term of the sequence 7, 9, 11, 13.</p>
+<ol class="ladder"><li>The common difference is the number in front of n. Write its first few multiples.</li><li>Compare each multiple with the real term in the same position.</li></ol>
+<ul class="wrong"><li data-if="5n+2">You have swapped the two numbers. Which one is the gap between terms? That goes in front of n.</li><li data-if="2n+7">{nb:2n + 7} gives 9 for the first term, but the 1st term is 7. Compare the multiples of 2 with the terms again.</li></ul>
+<div class="solution"><p>The common difference is 2 and the multiples of 2 are 2, 4, 6, 8. The real terms are 5 more, so the nth term is {nb:2n + 5}.</p></div>
+</div>
+<div class="q" data-answers="5n-2;-2+5n" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext">Find the nth term of the sequence 3, 8, 13, 18.</p>
+<ol class="ladder"><li>The common difference is the number in front of n.</li><li>The multiples are bigger than the terms, so the number to add is negative.</li></ol>
+<ul class="wrong"><li data-if="5n+3">{nb:5n + 3} gives 8 for the 1st term, but the 1st term is 3.</li><li data-if="5n">5n gives 5, 10, 15, 20, but the terms are 3, 8, 13, 18. The multiples need adjusting.</li></ul>
+<div class="solution"><p>The common difference is 5 and the multiples of 5 are 5, 10, 15, 20. The real terms are 2 less, so the nth term is {nb:5n &minus; 2}.</p></div>
+</div>
+<div class="q" data-answers="7n+2;2+7n" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext"><span class="qtag qtag-calc">Non-calculator</span> Find the nth term of the sequence 9, 16, 23, 30.</p>
+<ol class="ladder"><li>Find the gap between neighbouring terms. That is the number in front of n.</li><li>Compare the first multiple with the first term.</li></ol>
+<ul class="wrong"><li data-if="7n+9">{nb:7n + 9} gives 16 for the 1st term, but the 1st term is 9.</li><li data-if="n+7">The number in front of n is the common difference, which is not 1 here.</li></ul>
+<div class="solution"><p>The common difference is 7 and the multiples of 7 are 7, 14, 21, 28. The real terms are 2 more, so the nth term is {nb:7n + 2}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Which is the nth term of the sequence 5, 9, 13, 17?</p>
+<ul class="options"><li data-why="4n + 5 gives 9 for the 1st term, but the 1st term is 5.">{nb:4n + 5}</li><li data-why="The common difference is 4, so the number in front of n is 4, not 5.">{nb:5n + 4}</li><li data-correct>{nb:4n + 1}</li></ul>
+<ol class="ladder"><li>The number in front of n is the common difference.</li><li>Put {nb:n = 1} into each rule. Which gives the 1st term?</li></ol>
+<div class="solution"><p>The common difference is 4 and the multiples of 4 are 4, 8, 12, 16, which are 1 less than the terms. So the nth term is {nb:4n + 1}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>3. Sequences that go down</h2>
+<div class="key" data-say="When the terms go down, the common difference is negative, so the number in front of n is negative. For 20, 16, 12, 8 the difference is minus 4, so the rule starts minus 4 n. The multiples are minus 4, minus 8, minus 12, minus 16. The first term, 20, is 24 more than minus 4, so the nth term is 24 minus 4 n.">
+<p>When the terms go down, the common difference is negative, so the number in front of n is negative.</p>
+<p>For 20, 16, 12, 8 the difference is &minus;4, so the rule starts &minus;4n. Its values are &minus;4, &minus;8, &minus;12, &minus;16. The real terms are 24 more, so the nth term is {nb:24 &minus; 4n}.</p>
+</div>
+<div class="worked"><h3>Worked example</h3><p>Find the nth term of the sequence 15, 12, 9, 6.</p><ol class="steps"><li>The common difference is &minus;3, so the nth term starts with &minus;3n.</li><li>The values of &minus;3n are &minus;3, &minus;6, &minus;9, &minus;12.</li><li>The first term is 15, which is 18 more than &minus;3, because {nb:15 &minus; (&minus;3) = 18}. So add 18: the nth term is {nb:18 &minus; 3n}.</li><li>Check with the 4th term: {nb:18 &minus; 3 &times; 4 = 18 &minus; 12 = 6}, which matches.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Find the nth term of the sequence 22, 17, 12, 7.</p><ol class="steps"><li>The common difference is &hellip;, so the nth term starts with &hellip;n.</li><li>Write the values of that rule for positions 1 to 4.</li><li>Find how much to add to reach the real terms.</li></ol><details class="check-line"><summary>Check my answer</summary><p>The common difference is &minus;5, so the rule starts &minus;5n, with values &minus;5, &minus;10, &minus;15, &minus;20. The real terms are 27 more, so the nth term is {nb:27 &minus; 5n}. Check: {nb:27 &minus; 5 &times; 4 = 7}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: sequences that go down</h2>
+<div class="q" data-answers="20-3n;-3n+20" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext">Find the nth term of the sequence 17, 14, 11, 8.</p>
+<ol class="ladder"><li>The terms go down, so the number in front of n is negative.</li><li>Compare the first value of that rule with the first term.</li></ol>
+<ul class="wrong"><li data-if="17-3n">{nb:17 &minus; 3n} gives 14 for the 1st term, but the 1st term is 17.</li><li data-if="-3n">&minus;3n gives &minus;3 for the 1st term, but the 1st term is 17. A number needs adding.</li></ul>
+<div class="solution"><p>The common difference is &minus;3, so the rule starts &minus;3n, with values &minus;3, &minus;6, &minus;9, &minus;12. The real terms are 20 more, so the nth term is {nb:20 &minus; 3n}.</p></div>
+</div>
+<div class="q" data-answers="45-5n;-5n+45" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext">Find the nth term of the sequence 40, 35, 30, 25.</p>
+<ol class="ladder"><li>Find the common difference. Is it positive or negative?</li><li>Find how much to add to the first value of the rule to reach the first term.</li></ol>
+<ul class="wrong"><li data-if="40-5n">{nb:40 &minus; 5n} gives 35 for the 1st term, but the 1st term is 40.</li><li data-if="5n+45">That rule goes up. This sequence goes down, so the number in front of n is negative.</li></ul>
+<div class="solution"><p>The common difference is &minus;5, so the rule starts &minus;5n, with values &minus;5, &minus;10, &minus;15, &minus;20. The real terms are 45 more, so the nth term is {nb:45 &minus; 5n}.</p></div>
+</div>
+<div class="q" data-answers="38" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 50 minus 4 n. Find the third term."><span class="qtag qtag-calc">Non-calculator</span> The nth term of a sequence is {nb:50 &minus; 4n}. Find the 3rd term.</p>
+<ol class="ladder"><li>Put {nb:n = 3}. 4n means {nb:4 &times; n}.</li><li>Multiplication comes before subtraction.</li></ol>
+<ul class="wrong"><li data-if="138">You took 4 from 50 first and then multiplied by 3. Multiplication comes before subtraction.</li><li data-if="46">That is the 1st term. Put in {nb:n = 3} instead.</li></ul>
+<div class="solution"><p>{nb:4 &times; 3 = 12}. Then {nb:50 &minus; 12 = 38}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">Which is the nth term of the sequence 12, 9, 6, 3?</p>
+<ul class="options"><li data-why="3n + 9 goes up: it gives 12, 15, 18. This sequence goes down.">{nb:3n + 9}</li><li data-correct>{nb:15 &minus; 3n}</li><li data-why="12 &minus; 3n gives 9 for the 1st term, but the 1st term is 12.">{nb:12 &minus; 3n}</li></ul>
+<ol class="ladder"><li>The terms go down by the same amount each time.</li><li>Put {nb:n = 1} into each rule. Which gives the 1st term?</li></ol>
+<div class="solution"><p>The common difference is &minus;3, and the values of &minus;3n are &minus;3, &minus;6, &minus;9, &minus;12. The terms are 15 more, so the nth term is {nb:15 &minus; 3n}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>4. Using the nth term</h2>
+<div class="key">
+<p>With the nth term you can jump to any term. For the 50th term, put {nb:n = 50}.</p>
+<p>To find which term has a given value, work backwards. Make the nth term equal that value, then solve for n, as you would for any equation.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-solve-linear.html">Linear equations</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>The nth term of a sequence is {nb:4n + 3}. (a) Find the 30th term. (b) Which term is equal to 87?</p><ol class="steps"><li>(a) Put {nb:n = 30}: {nb:4 &times; 30 + 3}. Multiplication comes first because it ranks higher: {nb:4 &times; 30 = 120}, so the term is {nb:120 + 3 = 123}.</li><li>(b) Make the rule equal to 87: {nb:4n + 3 = 87}.</li><li>Take 3 from both sides, because that undoes the adding: {nb:4n = 84}. Then divide by 4: {nb:n = 21}.</li><li>So 87 is the 21st term. Check: {nb:4 &times; 21 + 3 = 87}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>The nth term of a sequence is {nb:6n &minus; 5}. (a) Find the 20th term. (b) Which term is equal to 79?</p><ol class="steps"><li>(a) Put {nb:n = 20} and work out the multiplication first.</li><li>(b) Make the rule equal to 79 and solve for n.</li><li>Check your n in the rule.</li></ol><details class="check-line"><summary>Check my answer</summary><p>(a) {nb:6 &times; 20 &minus; 5 = 120 &minus; 5 = 115}. (b) {nb:6n &minus; 5 = 79}, so {nb:6n = 84} and {nb:n = 14}. 79 is the 14th term, and {nb:6 &times; 14 &minus; 5 = 79}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: using the nth term</h2>
+<div class="q" data-answers="127" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 3 n plus 7. Find the fortieth term."><span class="qtag qtag-calc">Non-calculator</span> The nth term of a sequence is {nb:3n + 7}. Find the 40th term.</p>
+<ol class="ladder"><li>Put {nb:n = 40}. 3n means {nb:3 &times; n}.</li><li>Multiplication comes before addition.</li></ol>
+<ul class="wrong"><li data-if="347">You wrote 3 and 40 side by side as 340. 3n means {nb:3 &times; n}.</li><li data-if="400">You added 3 and 7 first and then multiplied by 40. Multiplication comes before addition.</li></ul>
+<div class="solution"><p>{nb:3 &times; 40 = 120}. Then {nb:120 + 7 = 127}.</p></div>
+</div>
+<div class="q" data-answers="197" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 8 n minus 3. Find the twenty-fifth term.">The nth term of a sequence is {nb:8n &minus; 3}. Find the 25th term.</p>
+<ol class="ladder"><li>Put {nb:n = 25}. 8n means {nb:8 &times; n}.</li><li>Multiplication comes before subtraction.</li></ol>
+<ul class="wrong"><li data-if="125">You took 3 from 8 first and then multiplied by 25. Multiplication comes before subtraction.</li></ul>
+<div class="solution"><p>{nb:8 &times; 25 = 200}. Then {nb:200 &minus; 3 = 197}.</p></div>
+</div>
+<div class="q" data-answers="11" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 5 n plus 2. Which term is equal to 57?">The nth term of a sequence is {nb:5n + 2}. Which term is equal to 57?</p>
+<ol class="ladder"><li>Make the rule equal to 57 and solve for n.</li><li>Undo the adding first, then undo the multiplying.</li></ol>
+<ul class="wrong"><li data-if="55">That is the value of 5n. Divide by 5 to find the position n.</li><li data-if="11.8">You added 2 to 57. To undo adding 2, take 2 away.</li></ul>
+<div class="solution"><p>{nb:5n + 2 = 57}, so {nb:5n = 55} and {nb:n = 11}. 57 is the 11th term.</p></div>
+</div>
+<div class="q" data-answers="19" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 4 n minus 5. Which term is equal to 71?">The nth term of a sequence is {nb:4n &minus; 5}. Which term is equal to 71?</p>
+<ol class="ladder"><li>Make the rule equal to 71 and solve for n.</li><li>Undo the taking away first, then undo the multiplying.</li></ol>
+<ul class="wrong"><li data-if="76">That is the value of 4n. Divide by 4 to find the position n.</li><li data-if="16.5">You took 5 away from 71. To undo taking away 5, add 5.</li></ul>
+<div class="solution"><p>{nb:4n &minus; 5 = 71}, so {nb:4n = 76} and {nb:n = 19}. 71 is the 19th term.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>5. Is this number in the sequence?</h2>
+<div class="key">
+<p>To test a number, make the nth term equal to it and solve for n.</p>
+<p>If n is a whole number, the number is in the sequence, and n is its position. If n is a fraction or a decimal, it is not in the sequence, because positions are the whole numbers 1, 2, 3, &hellip;</p>
+</div>
+<div class="worked"><h3>Worked example</h3><p>The nth term of a sequence is {nb:6n + 1}. Is each number a term of the sequence? (a) 85 (b) 100</p><ol class="steps"><li>(a) Make the rule equal to 85: {nb:6n + 1 = 85}, so {nb:6n = 84} and {nb:n = 14}. 14 is a whole number, so 85 is the 14th term.</li><li>(b) Make the rule equal to 100: {nb:6n + 1 = 100}, so {nb:6n = 99} and {nb:n = 16.5}.</li><li>There is no 16.5th term, because positions are whole numbers. So 100 is not in the sequence.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>The nth term of a sequence is {nb:4n &minus; 3}. Is each number a term of the sequence? (a) 77 (b) 40</p><ol class="steps"><li>(a) Make the rule equal to 77 and solve for n.</li><li>(b) Do the same for 40.</li><li>Decide whether each n is a whole number.</li></ol><details class="check-line"><summary>Check my answer</summary><p>(a) {nb:4n &minus; 3 = 77}, so {nb:4n = 80} and {nb:n = 20}. 77 is the 20th term. (b) {nb:4n &minus; 3 = 40}, so {nb:4n = 43} and {nb:n = 10.75}. That is not a whole number, so 40 is not in the sequence.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: is it in the sequence?</h2>
+<div class="q" data-type="mc">
+<p class="qtext">The nth term of a sequence is {nb:3n + 2}. Is 50 a term of the sequence?</p>
+<ul class="options"><li data-why="48 is the value of 3n, not the position. Divide it by 3 to find the position.">Yes, it is the 48th term</li><li data-correct>Yes, it is the 16th term</li><li data-why="The terms are 2 more than multiples of 3, and 50 is 2 more than 48, which is a multiple of 3.">No, because 50 is not a multiple of 3</li></ul>
+<ol class="ladder"><li>Make {nb:3n + 2} equal to 50.</li><li>Solve for n. Is it a whole number?</li></ol>
+<div class="solution"><p>{nb:3n + 2 = 50}, so {nb:3n = 48} and {nb:n = 16}. That is a whole number, so 50 is the 16th term.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext">The nth term of a sequence is {nb:5n &minus; 1}. Is 62 a term of the sequence?</p>
+<ul class="options"><li data-why="The 12th term is 5 &times; 12 &minus; 1 = 59, not 62.">Yes, it is the 12th term</li><li data-why="The 13th term is 5 &times; 13 &minus; 1 = 64, not 62.">Yes, it is the 13th term</li><li data-correct>No, because n would be 12.6, which is not a whole number</li></ul>
+<ol class="ladder"><li>Make {nb:5n &minus; 1} equal to 62.</li><li>Solve for n. Is it a whole number?</li></ol>
+<div class="solution"><p>{nb:5n &minus; 1 = 62}, so {nb:5n = 63} and {nb:n = 12.6}. That is not a whole number, so 62 is not in the sequence.</p></div>
+</div>
+<div class="q" data-answers="3" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 3 n plus 4. How many of the numbers 19, 25, 30 and 37 are terms of the sequence?">The nth term of a sequence is {nb:3n + 4}. How many of the numbers 19, 25, 30 and 37 are terms of the sequence?</p>
+<ol class="ladder"><li>Test each number in turn: make the rule equal to it and solve for n.</li><li>Count the numbers for which n is a whole number.</li></ol>
+<ul class="wrong"><li data-if="4">You counted all four. Check 30 again: {nb:30 &minus; 4 = 26}, and 26 does not divide exactly by 3.</li></ul>
+<div class="solution"><p>19 gives {nb:3n = 15}, so {nb:n = 5}. 25 gives {nb:3n = 21}, so {nb:n = 7}. 30 gives {nb:3n = 26}, which is not a whole number of threes. 37 gives {nb:3n = 33}, so {nb:n = 11}. Three of the numbers are terms.</p></div>
+</div>
+<div class="q" data-answers="45" data-mode="value">
+<p class="qtext" data-say="Which of the numbers 45, 50 and 60 is a term of the sequence with nth term 8 n minus 3?">Which of the numbers 45, 50 and 60 is a term of the sequence with nth term {nb:8n &minus; 3}?</p>
+<ol class="ladder"><li>For each number, make the rule equal to it and solve for n.</li><li>Look for the number that gives a whole number for n.</li></ol>
+<ul class="wrong"><li data-if="50">{nb:8n &minus; 3 = 50} gives {nb:8n = 53}, and 53 is not a multiple of 8.</li><li data-if="60">{nb:8n &minus; 3 = 60} gives {nb:8n = 63}, and 63 is not a multiple of 8.</li></ul>
+<div class="solution"><p>{nb:8n &minus; 3 = 45} gives {nb:8n = 48}, so {nb:n = 6}. The other two give {nb:8n = 53} and {nb:8n = 63}, which are not multiples of 8. The answer is 45.</p></div>
+</div>
+</div>
+</section>
+
+<section class="flip-section">
+<div class="wrap narrow">
+<h2>Flip it: run it backwards</h2>
+<p>So far you have been given the sequence and found the rule. Now you are given facts about the terms and work backwards.</p>
+<div class="flip-grid">
+<div class="flip-side"><h3>Forwards</h3><p>The nth term {nb:2n + 9} gives the 10th term: {nb:2 &times; 10 + 9 = 29}.</p></div>
+<div class="flip-side"><h3>Backwards</h3><p>You are told the 2nd term is 13 and the 5th term is 25. From the 2nd to the 5th term is 3 steps, so each step is {nb:(25 &minus; 13) &divide; 3 = 4}.</p></div>
+</div>
+<div class="q" data-answers="7" data-mode="value">
+<p class="qtext" data-say="A sequence has nth term 5 n plus k, where k is a number. Its fourth term is 27. Find k.">A sequence has nth term {nb:5n + k}, where k is a number. Its 4th term is 27. Find k.</p>
+<ol class="ladder"><li>Put {nb:n = 4} into {nb:5n + k}. What do you get before adding k?</li><li>The 4th term is 27, so the rest must make up the difference.</li></ol>
+<ul class="wrong"><li data-if="22">You took away 5. The 4th term uses {nb:5 &times; 4}, not 5.</li><li data-if="47">You added {nb:5 &times; 4} to 27. To find k, take it away.</li></ul>
+<div class="solution"><p>{nb:5 &times; 4 = 20}, so {nb:20 + k = 27} and {nb:k = 7}.</p></div>
+</div>
+<div class="q" data-answers="5" data-mode="value">
+<p class="qtext" data-say="The third term of an arithmetic sequence is 17 and the fifth term is 27. Find the common difference.">The 3rd term of an arithmetic sequence is 17 and the 5th term is 27. Find the common difference.</p>
+<ol class="ladder"><li>How many steps are there between those two terms?</li><li>Share the difference between the two terms equally between those steps.</li></ol>
+<ul class="wrong"><li data-if="10">That is the gap between the 3rd and 5th terms. It covers two steps.</li></ul>
+<div class="solution"><p>The terms are {nb:27 &minus; 17 = 10} apart, and there are 2 steps between them. So the common difference is {nb:10 &divide; 2 = 5}.</p></div>
+</div>
+<div class="q" data-answers="6n+3;3+6n" data-mode="value" data-keys="n x y + - / ^">
+<p class="qtext" data-say="The first term of an arithmetic sequence is 9 and the sixth term is 39. Find the nth term.">The 1st term of an arithmetic sequence is 9 and the 6th term is 39. Find the nth term.</p>
+<ol class="ladder"><li>How many steps are there from the 1st term to the 6th term? Use that to find the common difference.</li><li>Then compare the first multiple of the common difference with 9.</li></ol>
+<ul class="wrong"><li data-if="6n+9">{nb:6n + 9} gives 15 for the 1st term, but the 1st term is 9.</li><li data-if="5n+4">The 6th term is 5 steps after the 1st term, not 6, so divide by 5 to find the common difference. Check the 6th term of your rule.</li></ul>
+<div class="solution"><p>There are 5 steps from the 1st term to the 6th, and {nb:39 &minus; 9 = 30}, so the common difference is {nb:30 &divide; 5 = 6}. The first multiple of 6 is 6, and the 1st term is 3 more, so the nth term is {nb:6n + 3}.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Spot the mistake</h2>
+<p class="intro">Each of these students made a slip. Find what went wrong.</p>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Callum finds the nth term of 6, 10, 14, 18 and writes 6 n plus 4. What went wrong?">Callum finds the nth term of 6, 10, 14, 18 and writes {nb:6n + 4}. What went wrong?</p>
+<ul class="options"><li data-why="The rule must fit every term, and 6n + 4 gives 10 for the 1st term, but the 1st term is 6.">Nothing is wrong, because 6 is the first term of the sequence.</li><li data-correct>The number in front of n is the common difference, so it is {nb:4n + 2}.</li><li data-why="4n + 6 gives 10 for the 1st term, but the 1st term is 6.">The two numbers are swapped, so the rule should be {nb:4n + 6}.</li></ul>
+<ol class="ladder"><li>What is the common difference of 6, 10, 14, 18?</li><li>Which number goes in front of n?</li></ol>
+<div class="solution"><p>The common difference is 4, so the rule starts with 4n, which gives 4, 8, 12, 16. The terms are 2 more, so the nth term is {nb:4n + 2}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Tariq looks at 3, 5, 9, 15. He says the nth term is 2 n plus 1, because the first gap is 2. What went wrong?">Tariq looks at 3, 5, 9, 15. He says the nth term is {nb:2n + 1}, because the first gap is 2. What went wrong?</p>
+<ul class="options"><li data-correct>The gaps are 2, 4 and 6, so the sequence is not arithmetic.</li><li data-why="2n + 1 gives 3, 5, 7, 9, which is not the sequence in the question.">Nothing is wrong, because the first gap is the common difference.</li><li data-why="With gaps that change there is no single number to put in front of n. The rule 6n &minus; 3 gives 3, 9, 15, which does not match the sequence.">He should use the last gap, 6, so the nth term is {nb:6n &minus; 3}.</li></ul>
+<ol class="ladder"><li>Work out all three gaps, not only the first.</li><li>What must be true of the gaps in an arithmetic sequence?</li></ol>
+<div class="solution"><p>The gaps are {nb:5 &minus; 3 = 2}, {nb:9 &minus; 5 = 4} and {nb:15 &minus; 9 = 6}. They are not the same, so it is not an arithmetic sequence and a rule of the form {nb:dn + k} cannot fit it.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Lucy says that 40 is not a term of 3 n plus 1, because 40 is not a multiple of 3. What went wrong?">Lucy says that 40 is not a term of {nb:3n + 1}, because 40 is not a multiple of 3. What went wrong?</p>
+<ul class="options"><li data-why="3n + 1 gives 4, 7, 10, and those are not multiples of 3. Look at what each term is compared with a multiple of 3.">Nothing is wrong. All the terms of {nb:3n + 1} are multiples of 3.</li><li data-why="40 is a value of the rule, not a position, so it is not put in for n. Make the rule equal to 40 instead.">She should work out {nb:3 &times; 40 + 1 = 121}, which is not 40, so 40 is not a term.</li><li data-correct>The terms are 1 more than multiples of 3, and 40 is the 13th term.</li></ul>
+<ol class="ladder"><li>Make {nb:3n + 1} equal to 40 and solve for n.</li><li>Is n a whole number?</li></ol>
+<div class="solution"><p>{nb:3n + 1 = 40}, so {nb:3n = 39} and {nb:n = 13}. That is a whole number, so 40 is the 13th term. The terms are 1 more than multiples of 3, not multiples of 3 themselves.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Always, sometimes or never?</h2>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext">&ldquo;If an arithmetic sequence has a positive common difference, then it contains the number 0.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Try 5, 8, 11, 14. It has a positive common difference. Does it contain 0?">Always</li><li data-correct>Sometimes</li><li data-why="Try 0, 4, 8, 12. It has a positive common difference. Does it contain 0?">Never</li></ul>
+<ol class="ladder"><li>Try an arithmetic sequence that goes up and starts at 0.</li><li>Then try one that goes up and starts at a bigger number.</li></ol>
+<div class="solution"><p>0, 4, 8, 12 contains 0. 5, 8, 11, 14 goes up and never reaches 0. So it depends on where the sequence starts, and it is sometimes true.</p></div>
+</div>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext" data-say="A sequence has nth term 4 n plus 2. Is it always, sometimes or never true that it contains an odd number?">&ldquo;The sequence with nth term {nb:4n + 2} contains an odd number.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Write out the first few terms: 6, 10, 14, 18. Is any of them odd?">Always</li><li data-why="Try several values of n. Does 4n + 2 ever come out odd?">Sometimes</li><li data-correct>Never</li></ul>
+<ol class="ladder"><li>Write out the first few terms.</li><li>Is 4n even or odd, whatever whole number n is?</li></ol>
+<div class="solution"><p>4n is a multiple of 4, so it is always even. Adding 2 to an even number gives an even number. So every term is even and the sequence never contains an odd number.</p></div>
+</div>
+<div class="key explain"><p><b>Explain it:</b> in your own words, explain why the number in front of n is the common difference.</p><p>Write one or two sentences first. Then open Check my answer.</p></div>
+<details class="check-line"><summary>Check my answer</summary><p>Did you say&hellip;?</p><ul class="say-list" data-checklist="say-y8-sequences-nth"><li><label><input type="checkbox"> The nth term multiplies the position n by a number.</label></li><li><label><input type="checkbox"> Moving one position along adds one more lot of that number.</label></li><li><label><input type="checkbox"> So each term is that number bigger than the one before.</label></li><li><label><input type="checkbox"> That fixed gap between neighbouring terms is the common difference.</label></li></ul></details>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Challenge</h2>
+<p class="intro">These go a step further than the rest of the unit.</p>
+<div class="q" data-answers="102" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 7 n minus 3. Find the smallest term that is greater than 100."><span class="qtag qtag-challenge">Challenge</span> The nth term of a sequence is {nb:7n &minus; 3}. Find the smallest term that is greater than 100.</p>
+<ol class="ladder"><li>Find n when {nb:7n &minus; 3 = 100}. It will not be a whole number.</li><li>Try the whole numbers either side of it in the rule.</li></ol>
+<ul class="wrong"><li data-if="95">That is the 14th term, and it is less than 100. Try the next position.</li></ul>
+<div class="solution"><p>{nb:7n &minus; 3 = 100} gives {nb:7n = 103}, so n is a little over 14.7. The 14th term is {nb:7 &times; 14 &minus; 3 = 95}, which is too small. The 15th term is {nb:7 &times; 15 &minus; 3 = 102}, so the answer is 102.</p></div>
+</div>
+<div class="q" data-answers="25" data-mode="value">
+<p class="qtext"><span class="qtag qtag-challenge">Problem</span> A theatre has 14 seats in row 1. Each row has 2 more seats than the row in front of it. The last row has 62 seats. How many rows does the theatre have?</p>
+<ol class="ladder"><li>Write the number of seats in the first few rows, and find the nth term for the number of seats in row n.</li><li>Make the nth term equal to 62 and solve for n.</li></ol>
+<ul class="wrong"><li data-if="50">That is the value of 2n, not the row number. One more step gets back to n.</li><li data-if="24">That is the number of rows after the first. Count the first row too.</li></ul>
+<div class="solution"><p>The seats are 14, 16, 18, &hellip;, so the nth term is {nb:2n + 12}. Make it equal to 62: {nb:2n + 12 = 62}, so {nb:2n = 50} and {nb:n = 25}. The theatre has 25 rows.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>I can&hellip;</h2>
+<ul class="ican" data-checklist="ican-y8-sequences-nth">
+<li><label><input type="checkbox"> tell whether a sequence is arithmetic, and find its common difference</label></li>
+<li><label><input type="checkbox"> find the nth term of an arithmetic sequence that goes up</label></li>
+<li><label><input type="checkbox"> find the nth term of a sequence that goes down</label></li>
+<li><label><input type="checkbox"> use the nth term to find a term, or the position of a term</label></li>
+<li><label><input type="checkbox"> test whether a number is in a sequence, and give a reason</label></li>
+</ul>
+{know-more}
+{unlocks}
+</div>
+</section>
+</main>

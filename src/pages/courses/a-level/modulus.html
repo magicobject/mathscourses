@@ -1,0 +1,1430 @@
+<main class="book strand-al-algebra" data-book-page="topic" data-topic="modulus" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra &middot; Year 2</span>
+      <h1>The modulus function</h1>
+      <p class="lead">The modulus of a number is its size, with its sign ignored. It is how far the number is from 0 on a number line. This page starts with that idea and widens it to the distance between any two numbers. You sketch the V-shaped graph of {m:y=abs(ax+b)}. You solve equations and inequalities that have one modulus in them. You use {m:abs(x-a) < b} to say that x is less than b away from a. Then you treat the modulus as a function, with a range, composites and an inverse. Last, you solve equations and inequalities with a modulus on both sides, by squaring.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Locating roots and in Iterative methods, where you say that an answer is within a small distance of the true value. Any question with bars round an expression in it, whether it says &ldquo;solve&rdquo;, &ldquo;sketch&rdquo; or &ldquo;find the range&rdquo;, uses the rules on this page. Lesson 8 covers equations and inequalities with a modulus on both sides.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>The modulus function</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="functions.html">Functions</a> and <a href="inequalities.html">Inequalities</a>. From Functions you need the range, many-to-one and one-to-one functions, composite functions and inverse functions, which lesson 7 uses. From Inequalities you need to solve a linear inequality, show the answer on a number line and write it like {m:-1 < x < 4}. Lesson 2 uses reflections and translations of graphs from <a href="graph-transformations.html">Transformations of graphs</a>, and the exam questions use <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are not used in this topic.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> Nothing in this topic is on the formula sheet, so learn two facts. First, {m:abs(x)=x} when {m:x >= 0}, and {m:abs(x)=-x} when {m:x < 0}. Second, when {m:b > 0}, {m:abs(x-a) < b} means {m:a-b < x < a+b}.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Two or more numbers are typed like 1 or 5. An inequality is typed like -1&lt;x&lt;4, or like x&lt;-2 or x&gt;3. Use &lt;= and &gt;= for &ldquo;or equal to&rdquo;. A point is typed as a pair with x first, like (2, 5). A range is typed like f(x)&gt;=2. Write a fraction with /, as in 7/3, or use a decimal.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <p><a href="#s-1-the-modulus-as-a-distance-from-zero">Skip to the lesson</a></p>
+    <div class="q" data-answers="-13" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=3x-7}. Work out {m:f(-2)}.</p>
+      <ol class="ladder"><li>Put {m:-2} in place of x, in brackets. The topic <a href="functions.html">Functions</a> shows the notation.</li><li>{m:3x} means 3 times x. Work out {m:3*(-2)}, then take away 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You added 7. The formula takes 7 away: {m:3*(-2)=-6}, and {m:-6-7} is not {m:-6+7}.</li>
+        <li data-if="-9">You left out the multiplication by 3. The formula is {m:3x-7}, so the {m:-2} is multiplied by 3 first.</li>
+      </ul>
+      <div class="solution"><p>{m:f(-2)=3*(-2)-7=-6-7=-13}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;6" data-mode="exact">
+      <p class="qtext">Solve {m:2x-5 < 7}. Type it like x&gt;2.</p>
+      <ol class="ladder"><li>Solve it like an equation. The topic <a href="inequalities.html">Inequalities</a> has the rules. Add 5 to both sides first.</li><li>Then divide both sides by 2. Dividing by a positive number keeps the sign the same way round.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;6">You turned the sign round. The sign turns round only when you multiply or divide by a negative number. Here you divide by 2.</li>
+        <li data-if="x&lt;1">You took 5 away from 7. The {m:-5} is on the left, so add 5 to both sides: {m:2x < 12}.</li>
+      </ul>
+      <div class="solution"><p>Add 5: {m:2x < 12}. Divide by 2: {m:x < 6}.</p></div>
+    </div>
+    <div class="q" data-answers="3,-4;3, -4" data-mode="exact">
+      <p class="qtext">The point {m:(3, 4)} is on the graph of {m:y=f(x)}. Find the matching point on the graph of {m:y=-f(x)}. Type it like (2, 5).</p>
+      <ol class="ladder"><li>The topic <a href="graph-transformations.html">Transformations of graphs</a> has the rules. A minus sign outside the function changes every y-coordinate.</li><li>Does the x-coordinate change?</li></ol>
+      <ul class="wrong">
+        <li data-if="-3,4;-3, 4">That is the matching point on {m:y=f(-x)}. Here the minus is outside the bracket, so it changes the y-coordinate, not the x-coordinate.</li>
+        <li data-if="-3,-4;-3, -4">You changed both signs. {m:y=-f(x)} only turns the graph upside down, so only the y-coordinate changes.</li>
+      </ul>
+      <div class="solution"><p>{m:y=-f(x)} is the reflection of the graph in the x-axis. The x-coordinate stays 3 and the y-coordinate changes sign. The matching point is {m:(3, -4)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-2&lt;x&lt;=5" data-mode="exact">
+      <p class="qtext">Write &ldquo;x is greater than {m:-2} and at most 5&rdquo; with inequality signs. Type it like 1&lt;x&lt;=4.</p>
+      <ol class="ladder"><li>&ldquo;Greater than&rdquo; leaves the number out. &ldquo;At most&rdquo; includes it.</li><li>Write the smaller number on the left.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2&lt;=x&lt;5">You have the signs the wrong way round. &ldquo;Greater than {m:-2}&rdquo; does not include {m:-2}, and &ldquo;at most 5&rdquo; does include 5.</li>
+        <li data-if="-2&lt;x&lt;5">&ldquo;At most 5&rdquo; includes 5, so the right-hand sign is {m:<=}.</li>
+      </ul>
+      <div class="solution"><p>{m:-2 < x <= 5}: the left end is not included and the right end is.</p></div>
+    </div>
+    <div class="q" data-answers="f(x)&gt;=2;y&gt;=2;2&lt;=f(x);f&gt;=2" data-mode="exact">
+      <p class="qtext">The function f is given by {m:f(x)=(x-1)^2+2} for all real x. Find the range of f. Type it like f(x)&gt;3 or f(x)&gt;=3.</p>
+      <ol class="ladder"><li>A square is never negative. What is the smallest value of {m:(x-1)^2}?</li><li>Is the lowest output actually reached? Decide whether the sign is {m:>} or {m:>=}.</li></ol>
+      <ul class="wrong">
+        <li data-if="f(x)&gt;=1;y&gt;=1">1 is the value of x where the lowest output happens. The range is made of outputs, and the lowest output is 2.</li>
+        <li data-if="f(x)&gt;2;y&gt;2">The output 2 is reached: {m:f(1)=2}. So the sign is {m:>=}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-1)^2 >= 0}, so {m:f(x) >= 2}. The value 2 is reached when {m:x=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-2 or 3" data-mode="value">
+      <p class="qtext">Solve {m:x^2-x-6=0}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Look for two numbers that multiply to {m:-6} and add to {m:-1}. The topic <a href="quadratics.html">Quadratics</a> shows the method.</li><li>Write the brackets, then set each bracket equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="2 or -3">Each solution has the opposite sign to the number in its bracket. {m:(x-3)} is 0 when {m:x=3}, not when {m:x=-3}.</li></ul>
+      <div class="solution"><p>{m:(x-3)(x+2)=0}, so {m:x=3} or {m:x=-2}. Check: {m:9-3-6=0} and {m:4+2-6=0}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The modulus as a distance from zero</h2>
+    <p>The {term:modulus} of a number is its size with its sign ignored. You write it with two bars, so the modulus of {m:-3} is {m:abs(-3)=3}, and the modulus of 3 is {m:abs(3)=3}. On a number line, the modulus of a number is its distance from 0. Both 3 and {m:-3} are 3 units from 0.</p>
+    <figure class="figure-lg">{fig:modulus-distance}<figcaption>Look at the two brackets above the line. The point {m:-3} is 3 units to the left of 0, and the point 3 is 3 units to the right. So {m:abs(-3)=3} and {m:abs(3)=3}.</figcaption></figure>
+    <p>A distance is never negative, so a modulus is never negative. To write the modulus without bars, you need to know the sign of the number. If x is 0 or positive, {m:abs(x)=x}. If x is negative, then {m:-x} is positive, and {m:abs(x)=-x}.</p>
+    <p>The same idea measures the distance between two numbers. The distance from x to a is {m:abs(x-a)}. It does not matter which number you start from, because the distance between two points is the same both ways.</p>
+    <figure class="figure-lg">{fig:modulus-distance-a}<figcaption>Look at the three marked points. The number 2 is in the middle, and {m:-1} and 5 are each 3 units away from it. So {m:abs(x-2)=3} when {m:x=-1} and when {m:x=5}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the modulus of x is the distance from x to 0. The modulus of {m:x-a} is the distance from x to a.</p>
+      <ul class="tick">
+        <li>{m:abs(x)=x} when {m:x >= 0}, and {m:abs(x)=-x} when {m:x < 0}. A modulus is never negative.</li>
+        <li>{m:abs(x-a)} is the distance between x and a. So {m:abs(x+2)} is the distance from x to {m:-2}, because {m:x+2=x-(-2)}.</li>
+        <li>The bars work like brackets. Work out what is inside first, then take the modulus: {m:abs(2-7)=abs(-5)=5}.</li>
+        <li>{m:abs(-x)=abs(x)}, and {m:abs(a*b)=abs(a)*abs(b)}. But {m:abs(a+b)} is not always the same as {m:abs(a)+abs(b)}. For example {m:abs(3+(-5))=2}, and {m:abs(3)+abs(-5)=8}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: working out a modulus</h3>
+      <p>Work out {m:abs(-7)}, {m:abs(2-9)} and {m:5-abs(3-8)}.</p>
+      <ol class="steps">
+        <li>{m:abs(-7)=7}.</li>
+        <li>Inside first: {m:2-9=-7}, so {m:abs(2-9)=7}.</li>
+        <li>Inside first: {m:3-8=-5}, so {m:abs(3-8)=5}. Then {m:5-abs(3-8)=5-5=0}.</li>
+      </ol>
+      <!-- No figure: this example is about working out the numbers. The pictures above show the distance idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the distance between two numbers</h3>
+      <p>How far is 4 from {m:-3} on the number line?</p>
+      <ol class="steps">
+        <li>The distance is {m:abs(4-(-3))=abs(7)=7}.</li>
+        <li>Check the other way round: {m:abs(-3-4)=abs(-7)=7}. The distance is the same.</li>
+      </ol>
+      <!-- The pictures above show the same idea for other numbers. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two numbers at a given distance</h3>
+      <p>Find every x with {m:abs(x-2)=3}.</p>
+      <ol class="steps">
+        <li>{m:abs(x-2)} is the distance from x to 2. So x is 3 units from 2.</li>
+        <li>Go 3 units to the right: {m:2+3=5}. Go 3 units to the left: {m:2-3=-1}.</li>
+        <li>The solutions are {m:x=5} and {m:x=-1}. Check: {m:abs(5-2)=3} and {m:abs(-1-2)=3}.</li>
+      </ol>
+      <!-- The second picture above (the three marked points 2, -1 and 5) shows exactly this. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: writing a modulus without bars</h3>
+      <p>Write {m:abs(x-2)} without bars, first for {m:x >= 2}, and then for {m:x < 2}.</p>
+      <ol class="steps">
+        <li>For {m:x >= 2}, the inside {m:x-2} is 0 or positive. So {m:abs(x-2)=x-2}.</li>
+        <li>For {m:x < 2}, the inside {m:x-2} is negative. The modulus changes its sign: {m:abs(x-2)=-(x-2)=2-x}.</li>
+        <li>Check with {m:x=0}: {m:abs(0-2)=2} and {m:2-0=2}.</li>
+      </ol>
+      <!-- No figure: this example is about two formulas for one expression. Lesson 2 draws it. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:abs(3-8)}.</p>
+      <ol class="steps">
+        <li>Work out the inside first: 3 &minus; 8 = <span class="blank" data-answers="-5">___</span>.</li>
+        <li>The modulus of that number is <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(3-8)=abs(-5)=5}. The number 3 is 5 units from 8.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the modulus as a distance</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Work out {m:abs(-9)+abs(4)}.</p>
+      <ol class="ladder"><li>Take the modulus of each number first. Each bar pair gives a size.</li><li>Then add the two sizes.</li></ol>
+      <ul class="wrong"><li data-if="-5">You treated {m:abs(-9)} as {m:-9}. A modulus is never negative: {m:abs(-9)=9}.</li></ul>
+      <div class="solution"><p>{m:abs(-9)=9} and {m:abs(4)=4}. So {m:abs(-9)+abs(4)=9+4=13}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Work out {m:abs(3-10)}.</p>
+      <ol class="ladder"><li>Work out the inside of the bars first.</li><li>Then take the size of the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">A modulus is never negative. The inside is {m:-7}, and its modulus is the distance of {m:-7} from 0, which is 7.</li>
+        <li data-if="13">You added 3 and 10. The inside of the bars is {m:3-10}, which is a subtraction.</li>
+      </ul>
+      <div class="solution"><p>{m:3-10=-7}, and {m:abs(-7)=7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is true for every real number x?</p>
+      <ul class="options">
+        <li data-correct>|x| is never negative</li>
+        <li data-why="This is only true when x is 0 or positive. For x = &minus;2, |x| = 2 but x = &minus;2.">|x| is always equal to x</li>
+        <li data-why="This is false at x = 0, where |0| = 0. A modulus is 0 or positive, so it can be 0.">|x| is always greater than 0</li>
+      </ul>
+      <ol class="ladder"><li>The modulus is a distance from 0.</li><li>Try x = 0 and x = &minus;2 in each statement.</li></ol>
+      <div class="solution"><p>A distance is never negative, so {m:abs(x) >= 0}. The other two fail: {m:abs(-2)=2} is not {m:-2}, and {m:abs(0)=0} is not greater than 0.</p></div>
+    </div>
+    <div class="q" data-answers="5-x;-x+5;-(x-5)" data-mode="exact">
+      <p class="qtext">Write {m:abs(x-5)} without bars, for {m:x < 5}. Type only the expression, like 2x+1.</p>
+      <ol class="ladder"><li>For {m:x < 5}, is {m:x-5} positive or negative?</li><li>When the inside is negative, the modulus is the inside with its sign changed.</li></ol>
+      <ul class="wrong">
+        <li data-if="x-5">That is the inside of the bars. For {m:x < 5} it is negative, and a modulus is never negative. Change its sign.</li>
+        <li data-if="-x-5">You changed the sign of x only. The whole of {m:x-5} changes sign: {m:-(x-5)=-x+5}.</li>
+      </ul>
+      <div class="solution"><p>For {m:x < 5}, {m:x-5} is negative, so {m:abs(x-5)=-(x-5)=5-x}. Check with {m:x=2}: {m:abs(-3)=3} and {m:5-2=3}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">How far is the number 2 from {m:-5} on the number line?</p>
+      <ol class="ladder"><li>The distance from 2 to {m:-5} is {m:abs(2-(-5))}.</li><li>Take care with the two minus signs: {m:2-(-5)}.</li></ol>
+      <ul class="wrong"><li data-if="3">You took 2 away from 5. The number {m:-5} is on the other side of 0, so the two numbers are 2 and 5 units from 0 on opposite sides. Add those distances.</li></ul>
+      <div class="solution"><p>{m:abs(2-(-5))=abs(7)=7}. The numbers are on opposite sides of 0, 2 and 5 units away, so they are 7 units apart.</p></div>
+    </div>
+    <div class="q" data-answers="-7 or 7" data-mode="value">
+      <p class="qtext">Solve {m:abs(x)=7}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>The numbers that are 7 units from 0 are on both sides of 0.</li><li>Is there one such number or two?</li></ol>
+      <ul class="wrong"><li data-if="7">You found only the positive number. {m:abs(-7)=7} as well, so {m:-7} also works.</li></ul>
+      <div class="solution"><p>{m:abs(7)=7} and {m:abs(-7)=7}. The solutions are {m:x=7} and {m:x=-7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Graphs of modulus functions</h2>
+    <p>The graph of {m:y=abs(f(x))} is made from the graph of {m:y=f(x)}. A modulus is never negative, so the new graph is never below the x-axis. Where {m:f(x) >= 0}, the modulus changes nothing. Where {m:f(x) < 0}, the modulus gives {m:-f(x)}, which is the same height with the sign changed. So the part of the graph below the x-axis is reflected in the x-axis.</p>
+    <p>When {m:f(x)=ax+b} is a straight line and a is not 0, the result is a V. Its {term:corner-point|corner} is on the x-axis, where {m:ax+b=0}. The picture shows {m:y=abs(2x-4)} and the line it comes from.</p>
+    <figure class="figure-lg">{fig:modulus-graph-v}<figcaption>Look at the dashed line and the solid V. They are the same to the right of the corner {m:(2, 0)}. To the left, the dashed line is below the x-axis and the solid V is its reflection above. So {m:(0, -4)} on the line becomes {m:(0, 4)} on the V.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to sketch {m:y=abs(f(x))}, sketch {m:y=f(x)} first. Keep the parts on or above the x-axis. Reflect the parts below the x-axis in the x-axis.</p>
+      <ul class="tick">
+        <li>For {m:y=abs(ax+b)} with {m:a != 0}, the corner is on the x-axis at {m:x=-frac(b, a)}. The graph crosses the y-axis at {m:(0, abs(b))}. The two arms have gradients {m:a} and {m:-a}.</li>
+        <li>The graph is never below the x-axis. Its lowest value is 0, at the corner.</li>
+        <li>{m:y=abs(x-p)+q} is the V {m:y=abs(x)} moved p to the right and q up, so its corner is at {m:(p, q)}.</li>
+        <li>The corner is where the inside of the bars is 0. For {m:abs(x-3)} that is {m:x=3}, not {m:x=-3}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sketching a V</h3>
+      <p>Sketch {m:y=abs(2x-4)}. Mark the corner and the point where it crosses the y-axis.</p>
+      <ol class="steps">
+        <li>The line {m:y=2x-4} crosses the x-axis where {m:2x-4=0}, at {m:x=2}. So the corner of the V is {m:(2, 0)}.</li>
+        <li>The line crosses the y-axis at {m:(0, -4)}, which is below the x-axis. Reflect it: the V crosses the y-axis at {m:(0, 4)}.</li>
+        <li>Check: {m:abs(2*0-4)=abs(-4)=4}. To the left of the corner the V is the line {m:y=-(2x-4)=4-2x}.</li>
+      </ol>
+      <!-- The picture above this box (the solid V and the dashed line) shows exactly this graph. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the corner and the y-intercept</h3>
+      <p>Find the corner and the y-intercept of {m:y=abs(3x+6)}, and write the graph without bars to the left of the corner.</p>
+      <ol class="steps">
+        <li>The corner is where {m:3x+6=0}, so {m:x=-2}. The corner is {m:(-2, 0)}.</li>
+        <li>When {m:x=0}, {m:y=abs(6)=6}. The y-intercept is {m:(0, 6)}.</li>
+        <li>To the left of the corner, {m:3x+6} is negative, so {m:y=-(3x+6)=-3x-6}. Check with {m:x=-3}: {m:abs(-9+6)=3} and {m:-3*(-3)-6=3}.</li>
+      </ol>
+      <!-- No figure: this example is about the coordinates. The shape is the V in the picture above, with a different corner and steeper arms. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: moving a V</h3>
+      <p>Sketch {m:y=abs(x-1)+2}. Give its corner, its y-intercept and its range.</p>
+      <ol class="steps">
+        <li>{m:y=abs(x-1)} has its corner at {m:(1, 0)}. Adding 2 moves the whole graph up 2, so the corner of {m:y=abs(x-1)+2} is {m:(1, 2)}.</li>
+        <li>When {m:x=0}, {m:y=abs(-1)+2=3}. The y-intercept is {m:(0, 3)}.</li>
+        <li>The lowest point is the corner, at height 2. So every output is at least 2, and the range is {m:y >= 2}. The graph never meets the x-axis.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-graph-shift}<figcaption>Look at the two V shapes. The dashed one has its corner at {m:(1, 0)}. The solid one is the same shape moved up 2, so its corner is {m:(1, 2)}, and it crosses the y-axis at {m:(0, 3)}.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the corner and the y-intercept of {m:y=abs(x-6)}.</p>
+      <ol class="steps">
+        <li>The corner is where the inside of the bars is zero. This is at x = <span class="blank" data-answers="6">___</span>.</li>
+        <li>For the y-intercept, put x = 0 in. The inside is <span class="blank" data-answers="-6">___</span>, so y = <span class="blank" data-answers="6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The corner is {m:(6, 0)} and the y-intercept is {m:(0, 6)}.</p></details>
+    </div>
+    <h3>Extra: the modulus of other functions</h3>
+    <p><b>[Extra for AQA and OCR]</b> If you take Edexcel, you need this: Edexcel asks you to sketch {m:y=abs(f(x))} and {m:y=f(abs(x))} from the graph of {m:y=f(x)}. AQA and OCR ask only for the modulus of a straight line, so you can leave this out. The method is the same: for {m:y=abs(f(x))}, reflect the parts below the x-axis upwards.</p>
+    <div class="worked">
+      <h3>Worked example: the modulus of a quadratic</h3>
+      <p>Sketch {m:y=abs(x^2-1)}.</p>
+      <ol class="steps">
+        <li>Sketch {m:y=x^2-1}. It crosses the x-axis at {m:x=-1} and {m:x=1}, and its lowest point is {m:(0, -1)}.</li>
+        <li>Between {m:x=-1} and {m:x=1} the curve is below the x-axis. Reflect that part upwards. The lowest point {m:(0, -1)} becomes the highest point {m:(0, 1)} of a small hill.</li>
+        <li>Outside {m:-1 <= x <= 1} the curve is on or above the axis, so it stays as it is.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-extra-abs-f}<figcaption>Look at the small hill between {m:(-1, 0)} and {m:(1, 0)}. It is the dashed curve reflected, and its top is {m:(0, 1)}. Outside those two points the solid and dashed curves are the same.</figcaption></figure>
+    </div>
+    <p>A different graph is {m:y=f(abs(x))}. Here the bars are round the x. For {m:x >= 0} it is the same as {m:y=f(x)}. For {m:x < 0} it is the reflection of the right-hand part in the y-axis. The part of the original graph with {m:x < 0} is not used. The graph is symmetric about the y-axis.</p>
+    <div class="worked">
+      <h3>Worked example: f of the modulus of x</h3>
+      <p>The function f is given by {m:f(x)=x^2-2x}. Sketch {m:y=f(abs(x))}.</p>
+      <ol class="steps">
+        <li>For {m:x >= 0}, {m:f(abs(x))=f(x)=x^2-2x}. This crosses the x-axis at {m:(0, 0)} and {m:(2, 0)}, and its lowest point is {m:(1, -1)}.</li>
+        <li>For {m:x < 0}, copy the right-hand part in the y-axis. This gives the points {m:(-1, -1)} and {m:(-2, 0)}.</li>
+        <li>The result is a W shape, symmetric about the y-axis.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-extra-f-abs}<figcaption>Look at the marked points. {m:(1, -1)} and {m:(2, 0)} are on the right, and their mirror images {m:(-1, -1)} and {m:(-2, 0)} are on the left. The dashed curve is the original, and for {m:x < 0} it is not part of the answer.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: graphs of modulus functions</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The graph of {m:y=abs(2x-8)} has its corner on the x-axis. Find the x-coordinate of the corner.</p>
+      <ol class="ladder"><li>The corner is where the inside of the bars is 0.</li><li>Solve {m:2x-8=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You changed the sign. {m:2x-8=0} gives {m:2x=8}, so {m:x=4}.</li>
+        <li data-if="8">8 is the y-coordinate where the graph crosses the y-axis: {m:abs(2*0-8)=8}. The corner is where the inside is 0.</li>
+      </ul>
+      <div class="solution"><p>{m:2x-8=0} gives {m:x=4}. The corner is {m:(4, 0)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the y-coordinate of the point where the graph of {m:y=abs(x+7)-3} crosses the y-axis.</p>
+      <ol class="ladder"><li>Put {m:x=0} into the equation.</li><li>Work out the modulus first, then take away 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You added 3. The equation has {m:-3}, so take 3 away from 7.</li>
+        <li data-if="7">You left out the {m:-3}. The equation is {m:abs(x+7)-3}, not {m:abs(x+7)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=abs(0+7)-3=7-3=4}. The graph crosses the y-axis at {m:(0, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which description fits the graph of {m:y=abs(x-3)}?</p>
+      <ul class="options">
+        <li data-correct>A V with its corner at (3, 0)</li>
+        <li data-why="The corner is where the inside of the bars is 0, and x &minus; 3 = 0 gives x = 3. It is the same pattern as a graph of f(x &minus; 3), which moves the graph to the right.">A V with its corner at (&minus;3, 0)</li>
+        <li data-why="The bars reflect the part below the x-axis, so the graph turns at (3, 0). A straight line would carry on below the axis.">A straight line through (3, 0)</li>
+      </ul>
+      <ol class="ladder"><li>Where is the inside of the bars 0?</li><li>Does the graph go below the x-axis?</li></ol>
+      <div class="solution"><p>{m:x-3=0} at {m:x=3}, and the graph is never below the x-axis. So it is a V with its corner at {m:(3, 0)}.</p></div>
+    </div>
+    <div class="q" data-answers="5,1;5, 1" data-mode="exact">
+      <p class="qtext">Find the coordinates of the corner of {m:y=abs(x-5)+1}. Type it like (2, 7).</p>
+      <ol class="ladder"><li>First find the corner of {m:y=abs(x-5)}.</li><li>Then see what the {m:+1} does to the graph.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5,1;-5, 1">{m:x-5=0} gives {m:x=5}, not {m:x=-5}. The sign flips: take the number that makes the inside 0.</li>
+        <li data-if="5,0;5, 0">That is the corner of {m:y=abs(x-5)}. The {m:+1} moves the graph up 1, so the y-coordinate is 1.</li>
+      </ul>
+      <div class="solution"><p>{m:y=abs(x-5)} has its corner at {m:(5, 0)}. The {m:+1} moves it up 1, so the corner is {m:(5, 1)}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The graph shows {m:y=abs(3x+k)}, where k is a number. The corner is at {m:(-2, 0)}. Find k.</p>
+      <figure class="qfig-lg">{fig:modulus-q-corner}</figure>
+      <ol class="ladder"><li>The corner is where the inside of the bars is 0, so {m:3x+k=0} at the x-coordinate of the corner.</li><li>Put {m:x=-2} into {m:3x+k=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">You changed the sign of k. {m:3*(-2)+k=0} gives {m:-6+k=0}, so {m:k=6}.</li>
+        <li data-if="-2">That is the x-coordinate of the corner. Put it into {m:3x+k=0} to find k.</li>
+      </ul>
+      <div class="solution"><p>The inside is 0 at the corner: {m:3*(-2)+k=0}, so {m:k=6}. The graph is {m:y=abs(3x+6)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many points does the graph of {m:y=abs(2x-5)} have on the x-axis? Type only the number.</p>
+      <ol class="ladder"><li>The graph is a V that is never below the x-axis.</li><li>Where does it touch the x-axis?</li></ol>
+      <ul class="wrong"><li data-if="2">That would need the graph to cross the x-axis twice. The V touches the x-axis only at its corner.</li></ul>
+      <div class="solution"><p>{m:abs(2x-5)=0} only when {m:2x-5=0}, which is {m:x=frac(5, 2)}. So the graph meets the x-axis at one point, its corner.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">[Extra for AQA and OCR] The graph of {m:y=abs(x^2-4)} crosses the y-axis. Find the y-coordinate where it does.</p>
+      <ol class="ladder"><li>Put {m:x=0} into {m:x^2-4}.</li><li>Then take the modulus.</li></ol>
+      <ul class="wrong"><li data-if="-4">That is {m:x^2-4} at {m:x=0}. The bars then make the answer positive.</li></ul>
+      <div class="solution"><p>{m:abs(0^2-4)=abs(-4)=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">[Extra for AQA and OCR] The function f is given by {m:f(x)=x^2-2x}. Find {m:f(abs(x))} when {m:x=-3}.</p>
+      <ol class="ladder"><li>First work out {m:abs(-3)}.</li><li>Put that number into f.</li></ol>
+      <ul class="wrong"><li data-if="15">You put {m:-3} into f. {m:f(abs(x))} first takes the modulus, so f is given 3, not {m:-3}.</li></ul>
+      <div class="solution"><p>{m:abs(-3)=3}, and {m:f(3)=9-6=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Equations with a number on the right</h2>
+    <p>The simplest modulus equation is {m:abs(x)=5}. The numbers 5 units from 0 are 5 and {m:-5}, so there are two solutions. The same idea works when the inside is a longer expression: {m:abs(2x-1)=5} says that {m:2x-1} is 5 or {m:-5}.</p>
+    <figure class="figure-lg">{fig:modulus-eq-intersect}<figcaption>Look at where the dashed line {m:y=5} meets the V {m:y=abs(2x-1)}. It meets the left arm at {m:(-2, 5)} and the right arm at {m:(3, 5)}. The x-coordinates of these two points are the two solutions.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:abs(u)=k} means that u is k or {m:-k}, when k is a positive number. Solve both equations.</p>
+      <ul class="tick">
+        <li>For {m:k > 0}: {m:abs(ax+b)=k} gives {m:ax+b=k} or {m:ax+b=-k}. There are two equations to solve, and each gives one solution.</li>
+        <li>For {m:k=0}: {m:abs(ax+b)=0} means {m:ax+b=0}, which has one solution.</li>
+        <li>For {m:k < 0}: there is no solution, because a modulus is never negative.</li>
+        <li>Get the modulus on its own before you split into two equations. In {m:3*abs(x+2)-4=11}, first write {m:abs(x+2)=5}.</li>
+        <li>For {m:k > 0}, {m:abs(x-a)=k} says that x is k units from a, so {m:x=a+k} or {m:x=a-k}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two equations from one</h3>
+      <p>Solve {m:abs(2x-1)=5}.</p>
+      <ol class="steps">
+        <li>{m:2x-1=5} gives {m:2x=6}, so {m:x=3}.</li>
+        <li>{m:2x-1=-5} gives {m:2x=-4}, so {m:x=-2}.</li>
+        <li>Check {m:x=-2}: {m:abs(2*(-2)-1)=abs(-5)=5}. Check {m:x=3}: {m:abs(6-1)=5}. The solutions are {m:x=-2} and {m:x=3}.</li>
+      </ol>
+      <!-- The picture above this box (the V and the line y = 5) shows exactly these two solutions. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: get the modulus on its own first</h3>
+      <p>Solve {m:3*abs(x+2)-4=11}.</p>
+      <ol class="steps">
+        <li>Add 4: {m:3*abs(x+2)=15}. Divide by 3: {m:abs(x+2)=5}.</li>
+        <li>{m:x+2=5} gives {m:x=3}. {m:x+2=-5} gives {m:x=-7}.</li>
+        <li>Check {m:x=-7}: {m:3*abs(-5)-4=15-4=11}.</li>
+      </ol>
+      <!-- No figure: this example is about getting the modulus on its own. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: no solution, and one solution</h3>
+      <p>How many solutions do {m:abs(x-4)=-3} and {m:abs(x-4)=0} have?</p>
+      <ol class="steps">
+        <li>{m:abs(x-4)=-3}: a modulus is never negative, so no number x works. There is no solution.</li>
+        <li>{m:abs(x-4)=0}: the distance from x to 4 is 0, so {m:x=4}. There is one solution.</li>
+      </ol>
+      <!-- No figure: this example is about when a modulus equation has no solution or only one. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading it as a distance</h3>
+      <p>Solve {m:abs(x+1)=4} by thinking about distance.</p>
+      <ol class="steps">
+        <li>{m:x+1=x-(-1)}, so {m:abs(x+1)} is the distance from x to {m:-1}.</li>
+        <li>The numbers 4 units from {m:-1} are {m:-1+4=3} and {m:-1-4=-5}.</li>
+        <li>So {m:x=3} or {m:x=-5}.</li>
+      </ol>
+      <!-- The second picture in lesson 1 (the marked points 2, -1 and 5) shows the same idea for different numbers. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:abs(2x+3)=9}.</p>
+      <ol class="steps">
+        <li>First equation: {m:2x+3=9}. Take 3 from both sides, so 2x = <span class="blank" data-answers="6">___</span>.</li>
+        <li>Divide by 2: x = <span class="blank" data-answers="3">___</span>.</li>
+        <li>Second equation: {m:2x+3=-9}. Take 3 from both sides, so 2x = <span class="blank" data-answers="-12">___</span>.</li>
+        <li>Divide by 2: x = <span class="blank" data-answers="-6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The solutions are {m:x=3} and {m:x=-6}. Check: {m:abs(2*3+3)=9} and {m:abs(2*(-6)+3)=abs(-9)=9}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equations with a number on the right</h2>
+    <div class="q" data-answers="-2 or 8" data-mode="value">
+      <p class="qtext">Solve {m:abs(x-3)=5}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>The inside {m:x-3} is 5 or {m:-5}.</li><li>Solve both equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You found only the case {m:x-3=5}. The case {m:x-3=-5} gives a second solution.</li>
+        <li data-if="-5 or 5">You wrote {m:x=plusminus 5} and left out the 3. The inside, {m:x-3}, is 5 or {m:-5}, so {m:x=8} or {m:x=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-3=5} gives {m:x=8}. {m:x-3=-5} gives {m:x=-2}. Check: {m:abs(-2-3)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="-4 or 3" data-mode="value">
+      <p class="qtext">Solve {m:abs(2x+1)=7}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Write {m:2x+1=7} and {m:2x+1=-7}.</li><li>Take away 1 from both sides, then divide by 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the first solution only. {m:2x+1=-7} gives a second solution.</li>
+        <li data-if="-3 or 4">You solved {m:abs(2x-1)=7}. The inside is {m:2x+1}, so subtract 1 from both sides.</li>
+      </ul>
+      <div class="solution"><p>{m:2x+1=7} gives {m:x=3}. {m:2x+1=-7} gives {m:2x=-8}, so {m:x=-4}.</p></div>
+    </div>
+    <div class="q" data-answers="-11 or 3" data-mode="value">
+      <p class="qtext">Solve {m:abs(x+4)+2=9}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Get the modulus on its own first. What is {m:abs(x+4)}?</li><li>Then split into two equations.</li></ol>
+      <ul class="wrong"><li data-if="5 or -13">You did not take the 2 away first. {m:abs(x+4)+2=9} gives {m:abs(x+4)=7}, not 9.</li></ul>
+      <div class="solution"><p>{m:abs(x+4)=7}. So {m:x+4=7} or {m:x+4=-7}, giving {m:x=3} or {m:x=-11}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many solutions does {m:abs(3x-5)=-2} have?</p>
+      <ul class="options">
+        <li data-correct>None</li>
+        <li data-why="Two solutions come from a modulus equal to a positive number, k and &minus;k. Here the right-hand side is &minus;2, and a modulus is never negative.">Two</li>
+        <li data-why="One solution happens when the modulus equals 0. Here the right-hand side is &minus;2, and a modulus is never negative.">One</li>
+      </ul>
+      <ol class="ladder"><li>Can a distance be {m:-2}?</li></ol>
+      <div class="solution"><p>{m:abs(3x-5) >= 0} for every x, and {m:-2} is less than 0. So there is no solution.</p></div>
+    </div>
+    <div class="q" data-answers="-3 or 5" data-mode="value">
+      <p class="qtext">Solve {m:3*abs(x-1)=12}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Get the modulus on its own: divide both sides by 3.</li><li>Then {m:x-1} is a number or its negative.</li></ol>
+      <ul class="wrong"><li data-if="-11 or 13">You did not divide by 3 first. {m:3*abs(x-1)=12} gives {m:abs(x-1)=4}, not 12.</li></ul>
+      <div class="solution"><p>{m:abs(x-1)=4}, so {m:x-1=4} or {m:x-1=-4}. That gives {m:x=5} or {m:x=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Find the value of k for which {m:abs(x-2)=k} has exactly one solution.</p>
+      <ol class="ladder"><li>How many solutions are there when k is positive? And when k is negative?</li><li>What value of k is left?</li></ol>
+      <ul class="wrong"><li data-if="2">2 is the solution when the modulus is 0, not the value of k. For {m:k=2} there are two solutions, 0 and 4.</li></ul>
+      <div class="solution"><p>For {m:k > 0} the solutions are {m:x=2+k} and {m:x=2-k}, which are different. For {m:k < 0} there are none. For {m:k=0} the only solution is {m:x=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Equations with x on both sides</h2>
+    <p>Now the right-hand side has x in it too, as in {m:abs(x-2)=2x-5}. The two-part meaning from lesson 1 does the work. Split the problem into two {term:case-split|cases}. In one case the inside of the bars is 0 or positive, and in the other it is negative.</p>
+    <p>Each case gives its own equation. That equation can have an answer that does not fit its own case. The picture of the two graphs shows which answers are real.</p>
+    <figure class="figure-lg">{fig:modulus-eq-two}<figcaption>Look at the two meeting points {m:(0, 2)} and {m:(4, 6)}. The line meets the left arm of the V once and the right arm once, and the corner is at {m:(1, 0)}. Each meeting point is one solution.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:abs(ax+b)=cx+d}, solve the equation in two cases, and keep an answer only if it belongs to its case.</p>
+      <ul class="tick">
+        <li>Case 1, {m:ax+b >= 0}: the bars change nothing. Solve {m:ax+b=cx+d}. Keep the answer only if {m:ax+b >= 0}.</li>
+        <li>Case 2, {m:ax+b < 0}: the bars change the sign. Solve {m:-(ax+b)=cx+d}. Keep the answer only if {m:ax+b < 0}.</li>
+        <li>An answer that does not belong to its case is a {term:rejected-value|rejected value}. It does not solve the original equation.</li>
+        <li>Check each answer in the original equation. A modulus is never negative, so at a solution the right-hand side {m:cx+d} must be 0 or positive.</li>
+        <li>A V and a straight line meet in 0, 1 or 2 points, unless the line runs along one arm of the V. Then every point on that arm is a solution.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two solutions</h3>
+      <p>Solve {m:abs(2x-2)=x+2}.</p>
+      <ol class="steps">
+        <li>Case 1, {m:2x-2 >= 0}, which is {m:x >= 1}: {m:2x-2=x+2} gives {m:x=4}. Since {m:4 >= 1}, keep it.</li>
+        <li>Case 2, {m:x < 1}: {m:-(2x-2)=x+2} gives {m:-2x+2=x+2}, so {m:0=3x} and {m:x=0}. Since {m:0 < 1}, keep it.</li>
+        <li>Check: {m:abs(2*4-2)=6=4+2} and {m:abs(2*0-2)=2=0+2}. The solutions are {m:x=0} and {m:x=4}.</li>
+      </ol>
+      <!-- The picture above the Key idea box (the V and the line y = x + 2) shows exactly these two solutions. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an answer that is rejected</h3>
+      <p>Solve {m:abs(x-2)=2x-5}.</p>
+      <ol class="steps">
+        <li>Case 1, {m:x >= 2}: {m:x-2=2x-5} gives {m:3=x}. Since {m:3 >= 2}, keep it.</li>
+        <li>Case 2, {m:x < 2}: {m:-(x-2)=2x-5} gives {m:2-x=2x-5}, so {m:7=3x} and {m:x=frac(7, 3)}. This is about 2.33, which is not less than 2, so reject it.</li>
+        <li>Check {m:x=frac(7, 3)} in the original equation: the left side is {m:abs(frac(1, 3))=frac(1, 3)}, and the right side is {m:2*frac(7, 3)-5=-frac(1, 3)}. They are not equal.</li>
+        <li>The only solution is {m:x=3}. Check: {m:abs(3-2)=1=2*3-5}.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-eq-reject}<figcaption>Look at the one meeting point {m:(3, 1)}. The line is steeper than the right arm of the V, so it meets that arm once. It never meets the left arm, which is why the second case gave a rejected value.</figcaption></figure>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no solution</h3>
+      <p>Solve {m:abs(x-1)=x-3}.</p>
+      <ol class="steps">
+        <li>Case 1, {m:x >= 1}: {m:x-1=x-3} gives {m:-1=-3}, which is false for every x. There is no solution here.</li>
+        <li>Case 2, {m:x < 1}: {m:-(x-1)=x-3} gives {m:1-x=x-3}, so {m:4=2x} and {m:x=2}. But {m:2 < 1} is false, so reject it.</li>
+        <li>Both cases fail. The equation has no solution.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-eq-none}<figcaption>Look at the dashed line. It is parallel to the right arm of the V and 2 below it, and it stays below the left arm too. The graphs never meet.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:abs(x+2)=2x+1}.</p>
+      <ol class="steps">
+        <li>First case, with the inside at least 0: the bars change nothing. Collect the x terms and the numbers, so x = <span class="blank" data-answers="1">___</span>.</li>
+        <li>Second case, with the inside negative: {m:-(x+2)=2x+1}. Move the x terms to the right and the numbers to the left: <span class="blank" data-answers="-3">___</span> = 3x.</li>
+        <li>So x = <span class="blank" data-answers="-1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The first case needs {m:x >= -2}, and {m:1 >= -2}, so {m:x=1} is kept. The second case needs {m:x < -2}, but {m:-1} is not less than {m:-2}, so it is rejected. The only solution is {m:x=1}. Check: {m:abs(1+2)=3=2*1+1}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equations with x on both sides</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Solve {m:abs(x-1)=2x-5}.</p>
+      <ol class="ladder"><li>Split at {m:x=1}. Case 1 is {m:x >= 1}, and case 2 is {m:x < 1}.</li><li>Check each answer against the condition of its case.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">{m:x=2} comes from case 2, which needs {m:x < 1}. Since 2 is not less than 1, reject it.</li>
+        <li data-if="4 or 2">You kept both answers. Check them: {m:x=2} does not belong to case 2, which needs {m:x < 1}.</li>
+      </ul>
+      <div class="solution"><p>Case 1 ({m:x >= 1}): {m:x-1=2x-5} gives {m:x=4}, kept. Case 2 ({m:x < 1}): {m:1-x=2x-5} gives {m:x=2}, rejected. Check {m:x=4}: {m:abs(3)=3=2*4-5}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">Solve {m:abs(x+3)=x+5}.</p>
+      <ol class="ladder"><li>Split at {m:x=-3}. In case 1 the equation is {m:x+3=x+5}. What does that give?</li><li>In case 2, {m:x < -3}, the equation is {m:-(x+3)=x+5}.</li></ol>
+      <ul class="wrong"><li data-if="4">You made a sign slip. {m:-(x+3)=x+5} gives {m:-x-3=x+5}, so {m:-8=2x} and {m:x=-4}.</li></ul>
+      <div class="solution"><p>Case 1 ({m:x >= -3}): {m:x+3=x+5} gives {m:3=5}, false. Case 2 ({m:x < -3}): {m:-x-3=x+5} gives {m:x=-4}, and {m:-4 < -3}, so kept. Check: {m:abs(-1)=1=-4+5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You solve {m:abs(x-2)=2x-5} in two cases. Why must you check each answer?</p>
+      <ul class="options">
+        <li data-correct>An answer from one case may not belong to that case, so it does not solve the original equation</li>
+        <li data-why="This is false. Some modulus equations have one solution or none. In this equation there is only one.">Every modulus equation has exactly two solutions</li>
+        <li data-why="The modulus of a number is never negative. The check is about whether an answer belongs to its own case.">The bars make every answer negative</li>
+      </ul>
+      <ol class="ladder"><li>Try the answer from case 2 in the original equation.</li></ol>
+      <div class="solution"><p>Case 2 gives {m:x=frac(7, 3)}, which is not less than 2. Put it in the original equation: the left side is {m:frac(1, 3)} and the right side is {m:-frac(1, 3)}. So it is not a solution.</p></div>
+    </div>
+    <div class="q" data-answers="-1 or 3" data-mode="value">
+      <p class="qtext">Solve {m:abs(3x-1)=x+5}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Case 1 is {m:3x-1 >= 0}, which is {m:x >= frac(1, 3)}. Case 2 is {m:x < frac(1, 3)}.</li><li>Check each answer against its case.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the answer from case 1 only. Case 2 gives a second answer, and it belongs to its case.</li>
+        <li data-if="-1">That is the answer from case 2 only. Case 1 gives a second answer, and it belongs to its case.</li>
+      </ul>
+      <div class="solution"><p>Case 1: {m:3x-1=x+5} gives {m:x=3}, and {m:3 >= frac(1, 3)}, kept. Case 2: {m:-(3x-1)=x+5} gives {m:-3x+1=x+5}, so {m:x=-1}, and {m:-1 < frac(1, 3)}, kept. Check {m:x=-1}: {m:abs(-4)=4=-1+5}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many solutions does {m:abs(x-4)=x-6} have? Type only the number.</p>
+      <ol class="ladder"><li>Case 1 is {m:x >= 4}. What does {m:x-4=x-6} give?</li><li>Case 2 is {m:x < 4}. Solve {m:-(x-4)=x-6}, then check the answer.</li></ol>
+      <ul class="wrong"><li data-if="none;no solution;no solutions">Right idea. Type it as the number 0.</li><li data-if="1">Case 2 gives {m:x=5}, but case 2 needs {m:x < 4}. Reject it. Then no solution is left.</li></ul>
+      <div class="solution"><p>Case 1: {m:x-4=x-6} gives {m:-4=-6}, false. Case 2: {m:4-x=x-6} gives {m:x=5}, which is not less than 4, so rejected. There are no solutions.</p></div>
+    </div>
+    <div class="q" data-answers="1 or 5" data-mode="value">
+      <p class="qtext">The graph shows {m:y=abs(x-2)} and the line {m:y=frac(x+1, 2)}. They meet at the points P and Q. Find the x-coordinates of P and Q. Type both answers like 2 or 6.</p>
+      <figure class="qfig-lg">{fig:modulus-q-meet}</figure>
+      <ol class="ladder"><li>At P and Q, {m:abs(x-2)=frac(x+1, 2)}. Solve this in two cases.</li><li>The corner of the V is at {m:x=2}. P is on the left arm and Q is on the right arm.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is Q, on the right arm. P is the second meeting point, on the left arm.</li>
+        <li data-if="1">That is P, on the left arm. Q is the second meeting point, on the right arm.</li>
+      </ul>
+      <div class="solution"><p>Right arm ({m:x >= 2}): {m:x-2=frac(x+1, 2)} gives {m:2x-4=x+1}, so {m:x=5}. Left arm ({m:x < 2}): {m:2-x=frac(x+1, 2)} gives {m:4-2x=x+1}, so {m:x=1}. Both belong to their case. So P has {m:x=1} and Q has {m:x=5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Inequalities with a modulus</h2>
+    <p>{m:abs(u) < k} says that u is closer to 0 than k is. That means u lies between {m:-k} and k. And {m:abs(u) > k} says that u is further from 0 than k is, so u is below {m:-k} or above k. These rules are for a positive number k.</p>
+    <figure class="figure-lg">{fig:modulus-ineq-less}<figcaption>Look at the open circles at {m:-1} and 4. The shaded stretch between them is every x with {m:-1 < x < 4}. This is the solution of {m:abs(2x-3) < 5}.</figcaption></figure>
+    <figure class="figure-lg">{fig:modulus-ineq-outside}<figcaption>Look at the closed circles at {m:-4} and 2. The shading is on the outside, from {m:-4} to the left and from 2 to the right. This is the solution of {m:abs(x+1) >= 3}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:k > 0}, {m:abs(u) < k} gives {m:-k < u < k}, and {m:abs(u) > k} gives {m:u < -k} or {m:u > k}.</p>
+      <ul class="tick">
+        <li>{m:abs(u) < k} is one stretch, &ldquo;between&rdquo;. {m:abs(u) > k} is two pieces, &ldquo;outside&rdquo;. The same holds for {m:<=} and {m:>=}, and then the end points are included.</li>
+        <li>Solve {m:-k < ax+b < k} by doing the same thing to all three parts. If you multiply or divide by a negative number, turn both signs round.</li>
+        <li>Get the modulus on its own before you split.</li>
+        <li>If k is negative, {m:abs(u) < k} has no solution, and {m:abs(u) > k} is true for every x.</li>
+        <li>For {m:abs(ax+b) < cx+d}, sketch both graphs, find where they meet, and read off where the V is below the line. Or use two cases, as in lesson 4.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: between</h3>
+      <p>Solve {m:abs(2x-3) < 5}.</p>
+      <ol class="steps">
+        <li>Write it as one double inequality: {m:-5 < 2x-3 < 5}.</li>
+        <li>Add 3 to all three parts: {m:-2 < 2x < 8}.</li>
+        <li>Divide all three parts by 2: {m:-1 < x < 4}.</li>
+      </ol>
+      <!-- The first number line above this box shows exactly this solution. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: outside</h3>
+      <p>Solve {m:abs(x+1) >= 3}.</p>
+      <ol class="steps">
+        <li>Write the two pieces: {m:x+1 <= -3} or {m:x+1 >= 3}.</li>
+        <li>Take 1 from each side: {m:x <= -4} or {m:x >= 2}.</li>
+        <li>The end points are included, because the sign is {m:>=}.</li>
+      </ol>
+      <!-- The second number line above this box shows exactly this solution. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative number in front of x</h3>
+      <p>Solve {m:abs(5-2x) < 3}.</p>
+      <ol class="steps">
+        <li>{m:-3 < 5-2x < 3}. Take 5 from all three parts: {m:-8 < -2x < -2}.</li>
+        <li>Divide all three parts by {m:-2}. This turns both signs round: {m:4 > x > 1}.</li>
+        <li>Write it with the smaller number on the left: {m:1 < x < 4}. Check with {m:x=2}: {m:abs(5-4)=1 < 3}.</li>
+      </ol>
+      <!-- No figure: this example is about turning the signs round. The number line is like the first one above. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the modulus on its own first</h3>
+      <p>Solve {m:2*abs(x-1)+3 > 9}.</p>
+      <ol class="steps">
+        <li>Take 3 from both sides: {m:2*abs(x-1) > 6}. Divide by 2: {m:abs(x-1) > 3}.</li>
+        <li>So {m:x-1 < -3} or {m:x-1 > 3}.</li>
+        <li>Add 1: {m:x < -2} or {m:x > 4}.</li>
+      </ol>
+      <!-- No figure: this example is about the order of the steps. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a modulus less than a line</h3>
+      <p>Solve {m:abs(x-3) < x+1}.</p>
+      <ol class="steps">
+        <li>Find where the V and the line meet. {m:abs(x-3)=x+1} has a case 1 ({m:x >= 3}) that gives {m:x-3=x+1}, which is false. Case 2 ({m:x < 3}) gives {m:3-x=x+1}, so {m:x=1}. The graphs meet once, at {m:(1, 2)}.</li>
+        <li>The V is below the line when the dashed line is above the solid V. At {m:x=3} the V is 0 and the line is 4, so the V is below the line to the right of the meeting point.</li>
+        <li>Check a point on the left, {m:x=0}: {m:abs(-3)=3} is not less than 1. So the solution is {m:x > 1}.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-ineq-graph}<figcaption>Look at the meeting point {m:(1, 2)}. To the right of it the dashed line is above the V, so {m:abs(x-3) < x+1}. To the left the line is below the V.</figcaption></figure>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when k is negative</h3>
+      <p>Solve {m:abs(x-2) < -1} and {m:abs(x-2) > -1}.</p>
+      <ol class="steps">
+        <li>A modulus is never negative, so it can never be less than {m:-1}. The first inequality has no solution.</li>
+        <li>A modulus is 0 or more, so it is always greater than {m:-1}. The second inequality is true for every real x.</li>
+      </ol>
+      <!-- No figure: this example is about the sign of k. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:abs(2x+1) < 9}.</p>
+      <ol class="steps">
+        <li>Write {m:-9 < 2x+1 < 9}. Take 1 from every part: <span class="blank" data-answers="-10">___</span> &lt; 2x &lt; <span class="blank" data-answers="8">___</span>.</li>
+        <li>Divide every part by 2: <span class="blank" data-answers="-5">___</span> &lt; x &lt; <span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The solution is {m:-5 < x < 4}. Check with {m:x=0}: {m:abs(1)=1 < 9}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: inequalities with a modulus</h2>
+    <div class="q" data-answers="-1&lt;x&lt;5" data-mode="exact">
+      <p class="qtext">Solve {m:abs(x-2) < 3}. Type it like 1&lt;x&lt;6.</p>
+      <ol class="ladder"><li>{m:abs(x-2) < 3} means that {m:x-2} is between two numbers.</li><li>Write {m:-3 < x-2 < 3}, then add 2 to every part.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;5">That is only the upper bound. {m:abs(x-2) < 3} also needs {m:x-2 > -3}, so x must be above {m:-1} as well.</li>
+        <li data-if="x&lt;-1 or x&gt;5;x&gt;5 or x&lt;-1">That is the solution of {m:abs(x-2) > 3}. For {m:abs(x-2) < 3}, x is close to 2, so it is between the two numbers.</li>
+      </ul>
+      <div class="solution"><p>{m:-3 < x-2 < 3} gives {m:-1 < x < 5}. These are the numbers less than 3 units from 2.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;=-5 or x&gt;=1;x&gt;=1 or x&lt;=-5" data-mode="exact">
+      <p class="qtext">Solve {m:abs(2x+4) >= 6}. Type it like x&lt;=1 or x&gt;3.</p>
+      <ol class="ladder"><li>Write the two pieces: {m:2x+4 <= -6} or {m:2x+4 >= 6}.</li><li>Solve each piece. Decide whether the ends are included.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5&lt;=x&lt;=1;1&gt;=x&gt;=-5">That is the solution of {m:abs(2x+4) <= 6}. With {m:>=}, x is far from the middle, so the solution is two pieces.</li>
+        <li data-if="x&lt;-5 or x&gt;1;x&gt;1 or x&lt;-5">The sign is {m:>=}, so the end points are included: at {m:x=1}, {m:abs(6)=6 >= 6} is true.</li>
+      </ul>
+      <div class="solution"><p>{m:2x+4 <= -6} gives {m:2x <= -10}, so {m:x <= -5}. {m:2x+4 >= 6} gives {m:2x >= 2}, so {m:x >= 1}. The solution is {m:x <= -5} or {m:x >= 1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the solution of {m:abs(x-4) > 2}?</p>
+      <ul class="options">
+        <li data-correct>x &lt; 2 or x &gt; 6</li>
+        <li data-why="This is the solution of |x &minus; 4| &lt; 2, which is the set of numbers closer to 4 than 2 units. The sign here is &gt;, so x is further away.">2 &lt; x &lt; 6</li>
+        <li data-why="This is only the upper piece. Numbers below 2 are also more than 2 units from 4, for example x = 0.">x &gt; 6</li>
+      </ul>
+      <ol class="ladder"><li>{m:abs(x-4)} is the distance from x to 4.</li><li>Which numbers are more than 2 units from 4?</li></ol>
+      <div class="solution"><p>More than 2 units from 4 means {m:x < 4-2=2} or {m:x > 4+2=6}.</p></div>
+    </div>
+    <div class="q" data-answers="-2&lt;x&lt;4" data-mode="exact">
+      <p class="qtext">Solve {m:abs(3x-3) < 9}. Type it like 1&lt;x&lt;6.</p>
+      <ol class="ladder"><li>Write {m:-9 < 3x-3 < 9}.</li><li>Add 3 to every part, then divide every part by 3.</li></ol>
+      <ul class="wrong"><li data-if="-3&lt;x&lt;3">You did not add 3 to every part. {m:-9 < 3x-3 < 9} gives {m:-6 < 3x < 12}.</li></ul>
+      <div class="solution"><p>{m:-9 < 3x-3 < 9} gives {m:-6 < 3x < 12}, so {m:-2 < x < 4}.</p></div>
+    </div>
+    <div class="q" data-answers="-1&lt;=x&lt;=6" data-mode="exact">
+      <p class="qtext">Solve {m:abs(5-2x) <= 7}. Type it like 1&lt;=x&lt;6.</p>
+      <ol class="ladder"><li>Write {m:-7 <= 5-2x <= 7} and take 5 from every part.</li><li>When you divide by {m:-2}, turn both signs round.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;=-1 or x&gt;=6;x&gt;=6 or x&lt;=-1">That is the solution of {m:abs(5-2x) >= 7}. The sign here is {m:<=}, so x is between the two numbers.</li>
+        <li data-if="-1&lt;x&lt;6">The sign is {m:<=}, so the end points are included: at {m:x=6}, {m:abs(-7)=7 <= 7} is true.</li>
+      </ul>
+      <div class="solution"><p>{m:-7 <= 5-2x <= 7} gives {m:-12 <= -2x <= 2}. Dividing by {m:-2} turns the signs round: {m:6 >= x >= -1}. So {m:-1 <= x <= 6}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">How many integers x satisfy {m:abs(x-1) <= 3}? Type only the number.</p>
+      <ol class="ladder"><li>Write the solution as {m:-3 <= x-1 <= 3}, then solve for x.</li><li>List the whole numbers in that interval. Are the end points included?</li></ol>
+      <ul class="wrong"><li data-if="5">You left out the end points. The sign is {m:<=}, so both end points are included. The solution is {m:-2 <= x <= 4}, and that has 7 whole numbers.</li></ul>
+      <div class="solution"><p>{m:-3 <= x-1 <= 3} gives {m:-2 <= x <= 4}. The integers are {m:-2}, {m:-1}, 0, 1, 2, 3 and 4. That is 7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Within a distance: a bound on x</h2>
+    <p>{m:abs(x-a) < b} says that the distance from x to a is less than b. In words, x is less than b away from a. When b is positive, x lies between {m:a-b} and {m:a+b}. A measurement can be written in the same way, with {m:<=}. A part is made to be 50 cm long, and it passes the check if its length differs from 50 cm by at most 0.4 cm. That 0.4 is the {term:tolerance}.</p>
+    <figure class="figure-lg">{fig:modulus-bound-nl}<figcaption>Look at the three marked points. The centre is 7, and each half of the shaded stretch is 2 long, so the stretch runs from 5 to 9. The open circles show that 5 and 9 are not included. So {m:abs(x-7) < 2} means {m:5 < x < 9}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> when {m:b > 0}, {m:abs(x-a) < b} means {m:a-b < x < a+b}. The number a is the centre and b is the half-width.</p>
+      <ul class="tick">
+        <li>{m:abs(x-a) <= b} means {m:a-b <= x <= a+b}. {m:abs(x-a) > b} means {m:x < a-b} or {m:x > a+b}.</li>
+        <li>To write an interval from p to q as a modulus, take the centre {m:a=frac(p+q, 2)} and the half-width {m:b=frac(q-p, 2)}.</li>
+        <li>{m:abs(x+3) <= 2} is {m:abs(x-(-3)) <= 2}, so its centre is {m:-3}.</li>
+        <li>The tolerance is the distance each side of the target. The whole allowed stretch is twice as wide.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the modulus to an interval</h3>
+      <p>Solve {m:abs(x-7) < 2}.</p>
+      <ol class="steps">
+        <li>The centre is 7 and the half-width is 2.</li>
+        <li>So {m:7-2 < x < 7+2}, which is {m:5 < x < 9}.</li>
+      </ol>
+      <!-- The picture above this box (the number line with the centre 7) shows exactly this. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from an interval to the modulus</h3>
+      <p>Write {m:3 < x < 11} in the form {m:abs(x-a) < b}.</p>
+      <ol class="steps">
+        <li>The centre is the midpoint: {m:a=frac(3+11, 2)=7}.</li>
+        <li>The half-width is half the length: {m:b=frac(11-3, 2)=4}.</li>
+        <li>So {m:abs(x-7) < 4}. Check: {m:7-4=3} and {m:7+4=11}.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-bound-mid}<figcaption>Look at the middle point 7. It is 4 units from 3 and 4 units from 11, so the shaded stretch from 3 to 11 is the set of x with {m:abs(x-7) < 4}.</figcaption></figure>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tolerance</h3>
+      <p>A rod should be 50 cm long. Its length L cm may differ from 50 by at most 0.4. Write this with a modulus, and give the shortest and longest lengths allowed.</p>
+      <ol class="steps">
+        <li>At most 0.4 from 50 means {m:abs(L-50) <= 0.4}. The sign is {m:<=} because &ldquo;at most&rdquo; includes 0.4 itself.</li>
+        <li>So {m:50-0.4 <= L <= 50+0.4}, which is {m:49.6 <= L <= 50.4}.</li>
+      </ol>
+      <!-- No figure: this is the same pattern as the picture above, with different numbers. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a centre that is negative</h3>
+      <p>Solve {m:abs(x+3) <= 2}.</p>
+      <ol class="steps">
+        <li>{m:x+3=x-(-3)}, so the centre is {m:-3} and the half-width is 2.</li>
+        <li>So {m:-3-2 <= x <= -3+2}, which is {m:-5 <= x <= -1}.</li>
+        <li>Check with {m:x=-5}: {m:abs(-5+3)=abs(-2)=2 <= 2}.</li>
+      </ol>
+      <!-- No figure: this is the same pattern as the pictures above, with a different centre. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two pieces as a modulus</h3>
+      <p>Write {m:x <= -2} or {m:x >= 8} in the form {m:abs(x-a) >= b}.</p>
+      <ol class="steps">
+        <li>The two end points are {m:-2} and 8. The centre is their midpoint: {m:a=frac(-2+8, 2)=3}.</li>
+        <li>The half-width is {m:b=frac(8-(-2), 2)=5}.</li>
+        <li>So {m:abs(x-3) >= 5}. Check: {m:3-5=-2} and {m:3+5=8}.</li>
+      </ol>
+      <!-- No figure: this is the same pattern as the pictures above, with the two outer pieces. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write {m:-1 <= x <= 9} in the form {m:abs(x-a) <= b}.</p>
+      <ol class="steps">
+        <li>The centre is the midpoint: (&minus;1 + 9) &divide; 2 = <span class="blank" data-answers="4">___</span>.</li>
+        <li>The half-width is half the length: (9 &minus; (&minus;1)) &divide; 2 = <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(x-4) <= 5}. Check: {m:4-5=-1} and {m:4+5=9}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: within a distance</h2>
+    <div class="q" data-answers="6&lt;x&lt;14" data-mode="exact">
+      <p class="qtext">Solve {m:abs(x-10) < 4}. Type it like 1&lt;x&lt;9.</p>
+      <ol class="ladder"><li>x is less than 4 away from 10. The centre is 10.</li><li>Go 4 below the centre and 4 above it.</li></ol>
+      <ul class="wrong">
+        <li data-if="10&lt;x&lt;14">You added 4 but did not take 4 away. x can be 4 below 10 as well as 4 above it.</li>
+        <li data-if="-4&lt;x&lt;4">That is the solution of {m:abs(x) < 4}. The centre here is 10, not 0.</li>
+      </ul>
+      <div class="solution"><p>{m:10-4 < x < 10+4}, so {m:6 < x < 14}.</p></div>
+    </div>
+    <div class="q" data-answers="6,4;6, 4" data-mode="exact">
+      <p class="qtext">Write {m:2 < x < 10} in the form {m:abs(x-a) < b}. Type a and b as a pair like (1, 5).</p>
+      <ol class="ladder"><li>The centre a is the midpoint of 2 and 10.</li><li>The half-width b is half of the distance from 2 to 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="4,6;4, 6">You have a and b the wrong way round. Type the centre first, then the half-width.</li>
+        <li data-if="6,8;6, 8">8 is the whole length of the interval. The half-width b is half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(2+10, 2)=6} and {m:b=frac(10-2, 2)=4}. So {m:abs(x-6) < 4}. Check: {m:6-4=2} and {m:6+4=10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement says that x is less than 3 away from 8?</p>
+      <ul class="options">
+        <li data-correct>|x &minus; 8| &lt; 3</li>
+        <li data-why="This says that x is less than 8 away from 3. The distance is the number on the right of the sign.">|x &minus; 3| &lt; 8</li>
+        <li data-why="|x + 8| is the distance from x to &minus;8, not to 8.">|x + 8| &lt; 3</li>
+      </ul>
+      <ol class="ladder"><li>Which number is the centre? Which is the distance?</li></ol>
+      <div class="solution"><p>&ldquo;Less than 3 away from 8&rdquo; means the distance from x to 8 is less than 3: {m:abs(x-8) < 3}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the greatest value of x that satisfies {m:abs(x+2) <= 5}.</p>
+      <ol class="ladder"><li>The centre is {m:-2}, because {m:x+2=x-(-2)}.</li><li>The greatest x is the centre plus the half-width.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">That is the least value of x, not the greatest.</li>
+        <li data-if="7">You used 2 as the centre. {m:x+2=x-(-2)}, so the centre is {m:-2}, and {m:-2+5=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:-5 <= x+2 <= 5} gives {m:-7 <= x <= 3}. The greatest value is 3.</p></div>
+    </div>
+    <div class="q" data-answers="120.3" data-mode="value">
+      <p class="qtext">A machine part has length L mm, and it passes the check if {m:abs(L-120) <= 0.3}. Find the greatest length that passes. Type only the number.</p>
+      <ol class="ladder"><li>The target length is the centre. The tolerance is the distance each side of it.</li><li>The greatest length is the centre plus the tolerance.</li></ol>
+      <ul class="wrong">
+        <li data-if="119.7">That is the shortest length that passes. The question asks for the greatest.</li>
+        <li data-if="0.3">0.3 is the tolerance. The length is the target plus the tolerance.</li>
+      </ul>
+      <div class="solution"><p>{m:-0.3 <= L-120 <= 0.3} gives {m:119.7 <= L <= 120.3}. The greatest length is 120.3 mm.</p></div>
+    </div>
+    <div class="q" data-answers="1,5;1, 5" data-mode="exact">
+      <p class="qtext">Write {m:x <= -4} or {m:x >= 6} in the form {m:abs(x-a) >= b}. Type a and b as a pair like (2, 9).</p>
+      <ol class="ladder"><li>The centre a is the midpoint of the two end points.</li><li>The half-width b is half of the distance between the end points.</li></ol>
+      <ul class="wrong">
+        <li data-if="5,1;5, 1">You have a and b the wrong way round. Type the centre first, then the half-width.</li>
+        <li data-if="1,10;1, 10">10 is the whole distance between the end points. The half-width b is half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(-4+6, 2)=1} and {m:b=frac(6-(-4), 2)=5}. So {m:abs(x-1) >= 5}. Check: {m:1-5=-4} and {m:1+5=6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. The modulus as a function</h2>
+    <p>A function with bars in its rule, such as {m:f(x)=abs(x-1)-2}, is a {term:modulus-function|modulus function}. You treat it like any other function, using {term:range|range}, {term:many-to-one|many-to-one}, {term:inverse-function|inverse} and {term:composite-function|composite} from <a href="functions.html">Functions</a>. The graph gives most of the answers.</p>
+    <p>The graph is a V, so the lowest output is at the corner. Two inputs the same distance either side of the corner give the same output. That makes the function many-to-one.</p>
+    <figure class="figure-lg">{fig:modulus-func-range}<figcaption>Look at the dashed line {m:y=1}. It meets the V at {m:(-2, 1)} and {m:(4, 1)}. Two different inputs give the output 1, so the function is many-to-one. The lowest point is {m:(1, -2)}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:f(x)=abs(ax+b)+c} with {m:a != 0}, the lowest output is c, at the corner. The range is {m:f(x) >= c}. The function is many-to-one on all real numbers, and it has an inverse once the domain is restricted to one side of the corner.</p>
+      <ul class="tick">
+        <li>Range: {m:abs(ax+b) >= 0}, so {m:f(x) >= c}. The value c is reached at the corner.</li>
+        <li>Restrict the domain to one side of the corner. On that side the inside of the bars has one sign, so you can remove the bars and the function is one-to-one.</li>
+        <li>To find the inverse, remove the bars using the sign on the restricted domain, then make x the subject, as in Functions. The domain of {m:f^(-1)} is the range of f.</li>
+        <li>For a composite such as {m:fg(x)}, put g inside f first. Here the bars stay in the answer.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: range and many-to-one</h3>
+      <p>The function f is given by {m:f(x)=abs(x-1)-2} for all real x. Find the range, and show that f is many-to-one.</p>
+      <ol class="steps">
+        <li>{m:abs(x-1) >= 0}, and it is 0 when {m:x=1}. So {m:f(x) >= -2}, and the lowest output is {m:f(1)=-2}.</li>
+        <li>{m:f(-2)=abs(-3)-2=1} and {m:f(4)=abs(3)-2=1}.</li>
+        <li>Two different inputs give the same output, so f is many-to-one. It has no inverse on all real numbers.</li>
+      </ol>
+      <!-- The picture above the Key idea box (the V and the line y = 1) shows exactly this. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the inverse on a restricted domain</h3>
+      <p>The function f is given by {m:f(x)=abs(x-1)-2} for {m:x >= 1}. Find {m:f^(-1)(x)} and its domain.</p>
+      <ol class="steps">
+        <li>For {m:x >= 1}, {m:x-1 >= 0}, so the bars change nothing: {m:f(x)=x-1-2=x-3}.</li>
+        <li>Write {m:y=x-3}, so {m:x=y+3}. Then {m:f^(-1)(x)=x+3}.</li>
+        <li>The range of f is {m:f(x) >= -2}, because f starts at {m:f(1)=-2} and rises. So the domain of {m:f^(-1)} is {m:x >= -2}.</li>
+        <li>Check: {m:f(5)=4-2=2} and {m:f^(-1)(2)=5}.</li>
+      </ol>
+      <figure class="figure-lg">{fig:modulus-func-inverse}<figcaption>Look at the two start points {m:(1, -2)} and {m:(-2, 1)}. The coordinates are swapped, and the two half-lines are mirror images in the dotted line {m:y=x}.</figcaption></figure>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a composite with a modulus</h3>
+      <p>The functions f and g are given by {m:f(x)=abs(x-3)} and {m:g(x)=2x+1}. Find {m:fg(x)} and {m:gf(x)}, and solve {m:fg(x)=6}.</p>
+      <ol class="steps">
+        <li>{m:fg(x)=f(2x+1)=abs(2x+1-3)=abs(2x-2)}.</li>
+        <li>{m:gf(x)=g(abs(x-3))=2*abs(x-3)+1}. The two composites are different.</li>
+        <li>Solve {m:abs(2x-2)=6}. {m:2x-2=6} gives {m:x=4}. {m:2x-2=-6} gives {m:x=-2}.</li>
+        <li>Check {m:x=4}: {m:g(4)=9} and {m:f(9)=6}.</li>
+      </ol>
+      <!-- No figure: this example is about the algebra of composite functions. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the range of a composite</h3>
+      <p>With the same functions, find the range of gf.</p>
+      <ol class="steps">
+        <li>{m:gf(x)=2*abs(x-3)+1}. The modulus is at least 0, and it is 0 when {m:x=3}.</li>
+        <li>So {m:gf(x) >= 2*0+1=1}. The value 1 is reached at {m:x=3}.</li>
+        <li>The range of gf is {m:gf(x) >= 1}.</li>
+      </ol>
+      <!-- No figure: this example is about the range, found from the least value of the modulus. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The function f is given by {m:f(x)=abs(2x-6)} for {m:x >= 3}. Find {m:f^(-1)(x)} and its domain.</p>
+      <ol class="steps">
+        <li>For {m:x >= 3} the bars change nothing, so {m:y=2x-6}.</li>
+        <li>Make x the subject: 2x = y + <span class="blank" data-answers="6">___</span>.</li>
+        <li>So x = (y + 6) &divide; <span class="blank" data-answers="2">___</span>.</li>
+        <li>The domain of the inverse is the range of f. The lowest output is f(3) = <span class="blank" data-answers="0">___</span>, so the domain is x &ge; <span class="blank" data-answers="0">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f^(-1)(x)=frac(x+6, 2)} for {m:x >= 0}. Check: {m:f(5)=4} and {m:frac(4+6, 2)=5}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the modulus as a function</h2>
+    <div class="q" data-answers="f(x)&gt;=-6;y&gt;=-6;-6&lt;=f(x);f&gt;=-6" data-mode="exact">
+      <p class="qtext">The function f is given by {m:f(x)=abs(x+3)-6} for all real x. Find the range of f. Type it like f(x)&gt;1 or f(x)&gt;=1.</p>
+      <ol class="ladder"><li>What is the smallest value of {m:abs(x+3)}?</li><li>Take away 6. Is the lowest output reached? Decide whether the sign is {m:>} or {m:>=}.</li></ol>
+      <ul class="wrong">
+        <li data-if="f(x)&gt;=0;y&gt;=0">That is the range of {m:abs(x+3)}. The function also takes away 6.</li>
+        <li data-if="f(x)&gt;=6;y&gt;=6">You lost the minus sign. The lowest output is {m:0-6=-6}.</li>
+        <li data-if="f(x)&gt;-6;y&gt;-6">The output {m:-6} is reached: {m:f(-3)=-6}. So the sign is {m:>=}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(x+3) >= 0}, and it is 0 at {m:x=-3}. So {m:f(x) >= -6}, and {m:-6} is reached.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The function f is given by {m:f(x)=abs(2x-7)}. Work out {m:f(2)+f(5)}.</p>
+      <ol class="ladder"><li>Work out {m:f(2)} and {m:f(5)} one at a time.</li><li>{m:f(2)=abs(2*2-7)}. Take the modulus before you add.</li></ol>
+      <ul class="wrong"><li data-if="0">You left the sign on {m:f(2)}. {m:f(2)=abs(-3)=3}, not {m:-3}.</li></ul>
+      <div class="solution"><p>{m:f(2)=abs(-3)=3} and {m:f(5)=abs(3)=3}. So {m:f(2)+f(5)=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The function f is given by {m:f(x)=abs(x-2)} for all real x. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>f is many-to-one, because f(0) = f(4)</li>
+        <li data-why="A V has two arms, and a horizontal line above the corner meets both. For example f(0) = 2 and f(4) = 2, so two inputs give one output.">f is one-to-one, because its graph is a V</li>
+        <li data-why="The graph is many-to-one on all real numbers, so it has no inverse there. It would need a restricted domain, such as x &ge; 2.">f has an inverse on all real numbers</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:f(0)} and {m:f(4)}.</li></ol>
+      <div class="solution"><p>{m:f(0)=abs(-2)=2} and {m:f(4)=abs(2)=2}. Two inputs give the output 2, so f is many-to-one and has no inverse on all real numbers.</p></div>
+    </div>
+    <div class="q" data-answers="x+1" data-mode="exact">
+      <p class="qtext">The function f is given by {m:f(x)=abs(x-2)+1} for {m:x >= 2}. Find {m:f^(-1)(x)}. Type only the expression after {m:f^(-1)(x)=}, like 3x+2.</p>
+      <ol class="ladder"><li>For {m:x >= 2}, the inside {m:x-2} is 0 or positive. Remove the bars.</li><li>Then make x the subject of {m:y=x-2+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x-1">That is {m:f(x)} without the bars. The inverse undoes f, so make x the subject of {m:y=x-1}.</li>
+        <li data-if="3-x">That is the formula for {m:x < 2}. The domain here is {m:x >= 2}, so the bars change nothing.</li>
+      </ul>
+      <div class="solution"><p>For {m:x >= 2}, {m:f(x)=x-2+1=x-1}. So {m:y=x-1} gives {m:x=y+1}, and {m:f^(-1)(x)=x+1}. Check: {m:f(f^(-1)(x))=abs(x+1-2)+1=x} for {m:x >= 1}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The functions f and g are given by {m:f(x)=abs(x-3)} and {m:g(x)=2x+1}. Find {m:fg(-2)}.</p>
+      <ol class="ladder"><li>{m:fg(-2)} means {m:f(g(-2))}. Which function goes first?</li><li>Work out {m:g(-2)}, then put the result into f.</li></ol>
+      <ul class="wrong"><li data-if="11">You applied f first. That is {m:gf(-2)}. In {m:fg(-2)} the function next to the number goes first.</li></ul>
+      <div class="solution"><p>{m:g(-2)=-3}, and {m:f(-3)=abs(-6)=6}. So {m:fg(-2)=6}.</p></div>
+    </div>
+    <div class="q" data-answers="gf(x)&gt;=1;y&gt;=1;1&lt;=gf(x);gf&gt;=1" data-mode="exact">
+      <p class="qtext">The functions f and g are given by {m:f(x)=abs(x-3)} and {m:g(x)=2x+1}. Find the range of gf. Type it like gf(x)&gt;2 or gf(x)&gt;=2.</p>
+      <ol class="ladder"><li>Write {m:gf(x)=g(f(x))} as an expression with a modulus in it.</li><li>The modulus is at least 0. Put its smallest value into the expression.</li></ol>
+      <ul class="wrong">
+        <li data-if="gf(x)&gt;=0;y&gt;=0;f(x)&gt;=0">That is the range of f. For gf, the output of f is doubled and then 1 is added.</li>
+        <li data-if="gf(x)&gt;1;y&gt;1">The output 1 is reached: {m:gf(3)=g(0)=1}. So the sign is {m:>=}.</li>
+      </ul>
+      <div class="solution"><p>{m:gf(x)=2*abs(x-3)+1}. The modulus is at least 0, so {m:gf(x) >= 1}, and 1 is reached at {m:x=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>8. A modulus on both sides</h2>
+    <p><b>[Extra for AQA and Edexcel]</b> If you take OCR, you need this lesson: OCR asks you to use {m:abs(a)=abs(b)} exactly when {m:a^2=b^2}. AQA and Edexcel do not name it.</p>
+    <p>Sometimes there is a modulus on each side, as in {m:abs(x+2)=abs(2x-1)}. Both sides are 0 or positive, so you can square both sides. Squaring removes the bars, because {m:abs(a)^2=a^2}. The result is an ordinary equation, with no cases.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for any real numbers a and b, {m:abs(a)=abs(b)} means the same as {m:a^2=b^2}. The same holds for {m:abs(a) < abs(b)} and {m:a^2 < b^2}, and for {m:<=}, {m:>} and {m:>=}.</p>
+      <ul class="tick">
+        <li>Squaring is allowed here because both sides are 0 or positive. Squaring two numbers that are 0 or positive keeps their order. It would not be safe if one side could be negative.</li>
+        <li>Square both sides, collect everything on one side, and solve the quadratic. For an inequality, solve the quadratic inequality as in <a href="inequalities.html">Inequalities</a>.</li>
+        <li>You can also write {m:abs(a)=abs(b)} as {m:a=b} or {m:a=-b}. Both methods give the same answers.</li>
+        <li>Squaring {m:x+2} gives {m:(x+2)^2}, which has a middle term. It is not {m:x^2+4}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an equation</h3>
+      <p>Solve {m:abs(x+2)=abs(2x-1)}.</p>
+      <ol class="steps">
+        <li>Both sides are 0 or positive, so square both sides: {m:(x+2)^2=(2x-1)^2}.</li>
+        <li>Expand: {m:x^2+4x+4=4x^2-4x+1}. Collect on one side: {m:3x^2-8x-3=0}.</li>
+        <li>Factorise: {m:(3x+1)(x-3)=0}, so {m:x=-frac(1, 3)} or {m:x=3}.</li>
+        <li>Check {m:x=3}: {m:abs(5)=5} and {m:abs(5)=5}. Check {m:x=-frac(1, 3)}: {m:abs(frac(5, 3))=frac(5, 3)} and {m:abs(-frac(5, 3))=frac(5, 3)}.</li>
+      </ol>
+      <!-- No figure: the two graphs meet at points with fractional coordinates. The working is algebra. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same equation without squaring</h3>
+      <p>Solve {m:abs(x+2)=abs(2x-1)} again, using {m:a=b} or {m:a=-b}.</p>
+      <ol class="steps">
+        <li>{m:x+2=2x-1} gives {m:x=3}.</li>
+        <li>{m:x+2=-(2x-1)} gives {m:x+2=-2x+1}, so {m:3x=-1} and {m:x=-frac(1, 3)}.</li>
+        <li>The answers match the squared method.</li>
+      </ol>
+      <!-- No figure: this example compares two methods. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an inequality</h3>
+      <p>Solve {m:abs(x+2) <= abs(2x-1)}.</p>
+      <ol class="steps">
+        <li>Both sides are 0 or positive, so square both sides and keep the sign: {m:(x+2)^2 <= (2x-1)^2}.</li>
+        <li>This gives {m:3x^2-8x-3 >= 0}, so {m:(3x+1)(x-3) >= 0}.</li>
+        <li>The curve {m:y=(3x+1)(x-3)} is a U-shape that is 0 or above outside its roots. So {m:x <= -frac(1, 3)} or {m:x >= 3}.</li>
+        <li>Check {m:x=0}, which is between the roots: {m:abs(2)=2} is not at most {m:abs(-1)=1}. Check {m:x=4}: {m:abs(6)=6 <= abs(7)=7}.</li>
+      </ol>
+      <!-- No figure: the end points have fractional coordinates. The working is algebra. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the squared terms cancel</h3>
+      <p>Solve {m:abs(x-1) < abs(x+3)}.</p>
+      <ol class="steps">
+        <li>Square both sides: {m:(x-1)^2 < (x+3)^2}, so {m:x^2-2x+1 < x^2+6x+9}.</li>
+        <li>The {m:x^2} terms cancel: {m:-2x+1 < 6x+9}, so {m:-8 < 8x} and {m:x > -1}.</li>
+        <li>Check {m:x=0}: {m:abs(-1)=1 < abs(3)=3}. Check {m:x=-2}: {m:abs(-3)=3} is not less than {m:abs(1)=1}.</li>
+      </ol>
+      <!-- No figure: this example is about the cancelling. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:abs(x+1)=abs(x-3)}.</p>
+      <ol class="steps">
+        <li>Square both sides: {m:x^2+2x+1=x^2-6x+9}. The {m:x^2} terms cancel. Move the x terms to the left and the numbers to the right: <span class="blank" data-answers="8">___</span>x = 8.</li>
+        <li>So x = <span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=1}. Check: {m:abs(2)=2} and {m:abs(-2)=2}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a modulus on both sides</h2>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Solve {m:abs(x-1)=abs(x+5)}.</p>
+      <ol class="ladder"><li>Both sides are 0 or positive, so square both sides.</li><li>The {m:x^2} terms cancel. Solve the equation that is left.</li></ol>
+      <ul class="wrong"><li data-if="2">Check the sign. {m:-2x+1=10x+25} gives {m:-24=12x}.</li></ul>
+      <div class="solution"><p>{m:(x-1)^2=(x+5)^2} gives {m:-2x+1=10x+25}, so {m:-24=12x} and {m:x=-2}. Check: {m:abs(-3)=3=abs(3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-5 or 1" data-mode="value">
+      <p class="qtext">Solve {m:abs(2x+1)=abs(x-4)}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Square both sides and collect everything on one side.</li><li>You get a quadratic. Divide by a common factor if you can, then factorise.</li></ol>
+      <ul class="wrong">
+        <li data-if="1;-5">That is one of the two solutions. The quadratic has two roots, and both work.</li>
+        <li data-if="5 or -1">You have the signs the wrong way round. Put your answers into both sides of the original equation to see.</li>
+      </ul>
+      <div class="solution"><p>{m:(2x+1)^2=(x-4)^2} gives {m:4x^2+4x+1=x^2-8x+16}, so {m:3x^2+12x-15=0} and {m:x^2+4x-5=0}. That factorises as {m:(x+5)(x-1)=0}, so {m:x=-5} or {m:x=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is true for all real numbers a and b?</p>
+      <ul class="options">
+        <li data-correct>|a| = |b| exactly when a&sup2; = b&sup2;</li>
+        <li data-why="This is false. For a = 2 and b = &minus;2, |a| = |b| = 2, but a is not equal to b.">|a| = |b| exactly when a = b</li>
+        <li data-why="This is false. For a = 1 and b = &minus;3, |a| is less than |b|, but a is not less than b.">|a| &lt; |b| exactly when a &lt; b</li>
+      </ul>
+      <ol class="ladder"><li>Try a = 2 and b = &minus;2 in each statement. Then try a = 1 and b = &minus;3.</li></ol>
+      <div class="solution"><p>{m:abs(a)^2=a^2}, so squaring the two moduli gives {m:a^2} and {m:b^2}. Both moduli are 0 or positive, so {m:abs(a)=abs(b)} exactly when {m:a^2=b^2}.</p></div>
+    </div>
+    <div class="q" data-answers="x&gt;-1" data-mode="exact">
+      <p class="qtext">Solve {m:abs(x-2) < abs(x+4)}. Type it like x&gt;3 or x&gt;=3.</p>
+      <ol class="ladder"><li>Square both sides and keep the sign.</li><li>The {m:x^2} terms cancel. Solve the linear inequality that is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-1">That has the sign the wrong way round. At {m:x=0}, {m:abs(-2)=2 < abs(4)=4} is true, and 0 is bigger than {m:-1}.</li>
+        <li data-if="x&gt;=-1">At {m:x=-1}, both sides are 3, and 3 is not less than 3. The sign is strict, so {m:-1} is not included.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)^2 < (x+4)^2} gives {m:-4x+4 < 8x+16}, so {m:-12 < 12x} and {m:x > -1}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;=1 or x&gt;=3;x&gt;=3 or x&lt;=1" data-mode="exact">
+      <p class="qtext">Solve {m:abs(2x-3) >= abs(x)}. Type it like x&lt;=2 or x&gt;5.</p>
+      <ol class="ladder"><li>Square both sides and keep the sign. Collect everything on one side.</li><li>Factorise the quadratic. The curve is a U-shape, so where is it 0 or above?</li></ol>
+      <ul class="wrong">
+        <li data-if="1&lt;=x&lt;=3;3&gt;=x&gt;=1">That is where {m:abs(2x-3) <= abs(x)}. For {m:>=}, x is outside the two roots.</li>
+        <li data-if="x&lt;1 or x&gt;3;x&gt;3 or x&lt;1">The sign is {m:>=}, so the end points are included: at {m:x=1}, both sides are 1.</li>
+      </ul>
+      <div class="solution"><p>{m:(2x-3)^2 >= x^2} gives {m:3x^2-12x+9 >= 0}, so {m:x^2-4x+3 >= 0} and {m:(x-1)(x-3) >= 0}. So {m:x <= 1} or {m:x >= 3}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Solve {m:abs(x+3)=abs(x-3)}.</p>
+      <ol class="ladder"><li>Square both sides. Do the {m:x^2} terms cancel?</li><li>Solve the linear equation that is left.</li></ol>
+      <ul class="wrong"><li data-if="3 or -3">You solved {m:abs(x)=3}. Square both sides of the original equation: {m:x^2+6x+9=x^2-6x+9}.</li></ul>
+      <div class="solution"><p>{m:(x+3)^2=(x-3)^2} gives {m:6x=-6x}, so {m:12x=0} and {m:x=0}. Check: {m:abs(3)=3=abs(-3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from an equation to its solutions, and back</h2>
+    <p>So far you have started with an equation and found its solutions. Now go the other way. Start with the solutions or the graph, and find the equation.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation {m:abs(x-a)=k}, with {m:k > 0}, to its solutions: {m:x=a-k} and {m:x=a+k}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the two solutions to the equation: the centre a is the midpoint of the solutions, and k is half the distance between them.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a and k from the solutions</h3>
+      <p>The equation {m:abs(x-a)=k}, with {m:k > 0}, has the solutions {m:x=-1} and {m:x=7}. Find a and k.</p>
+      <ol class="steps">
+        <li>The solutions are {m:a-k} and {m:a+k}. The centre is their midpoint: {m:a=frac(-1+7, 2)=3}.</li>
+        <li>The distance between them is {m:7-(-1)=8}, and k is half of it: {m:k=4}.</li>
+        <li>Check: {m:abs(-1-3)=4} and {m:abs(7-3)=4}.</li>
+      </ol>
+      <!-- No figure: this example is about finding two numbers from their midpoint and distance. -->
+    </div>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation {m:y=abs(ax+b)} to its graph: find the corner and the y-intercept.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the graph to the equation: the corner gives the value of x where {m:ax+b=0}, and the y-intercept gives the size of b.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the equation from a graph</h3>
+      <p>A V-shaped graph {m:y=abs(ax+b)}, with {m:a > 0}, has its corner at {m:(3, 0)} and crosses the y-axis at {m:(0, 6)}. Find a and b.</p>
+      <ol class="steps">
+        <li>The inside is 0 at the corner: {m:3a+b=0}, so {m:b=-3a}.</li>
+        <li>At {m:x=0}, {m:y=abs(b)=6}. So {m:abs(-3a)=6}, which is {m:3a=6} because a is positive. That gives {m:a=2}.</li>
+        <li>Then {m:b=-3*2=-6}, and the equation is {m:y=abs(2x-6)}. Check: the corner is at {m:x=3} and {m:abs(-6)=6}.</li>
+      </ol>
+      <!-- No figure: this example is about two equations in a and b. The shape is a V, like the pictures in lesson 2. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The equation {m:abs(x-a)=5} has the solutions {m:x=-3} and {m:x=7}. Find a.</p>
+      <ol class="ladder"><li>The solutions are the same distance either side of a.</li><li>What is a, compared with the two solutions?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You added the two solutions and did not halve. The centre is the midpoint, which is half of that total.</li>
+        <li data-if="5">5 is the distance from a to each solution, not a itself.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(-3+7, 2)=2}. Check: {m:abs(-3-2)=5} and {m:abs(7-2)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The equation {m:abs(x-a)=k}, with {m:k > 0}, has the solutions {m:x=3} and {m:x=11}. Find k.</p>
+      <ol class="ladder"><li>The solutions are {m:a-k} and {m:a+k}. How far apart are they?</li><li>k is the distance from a to each of them.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">8 is the distance between the two solutions. k is the distance from the centre to each, which is half of that.</li>
+        <li data-if="7">7 is the centre a, the midpoint of 3 and 11. The question asks for k.</li>
+      </ul>
+      <div class="solution"><p>The solutions are {m:a-k=3} and {m:a+k=11}. Subtract: {m:2k=8}, so {m:k=4}. And {m:a=7}.</p></div>
+    </div>
+    <div class="q" data-answers="2,-8;2, -8" data-mode="exact">
+      <p class="qtext">A V-shaped graph {m:y=abs(ax+b)}, with {m:a > 0}, has its corner at {m:(4, 0)} and crosses the y-axis at {m:(0, 8)}. Find a and b. Type them as a pair like (1, 5).</p>
+      <ol class="ladder"><li>The inside is 0 at the corner: {m:4a+b=0}.</li><li>At {m:x=0}, the modulus of b is 8. Use the fact that a is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="2,8;2, 8">That graph has {m:2x+8=0} at {m:x=-4}, so its corner is at {m:(-4, 0)}. The corner here is at {m:x=4}, so b is negative.</li>
+        <li data-if="-8,2;-8, 2">You have a and b the wrong way round. Type a first.</li>
+      </ul>
+      <div class="solution"><p>{m:b=-4a} from the corner. {m:abs(b)=8} gives {m:4a=8}, so {m:a=2} and {m:b=-8}. The graph is {m:y=abs(2x-8)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation has the solutions {m:x=2} and {m:x=8}?</p>
+      <ul class="options">
+        <li data-correct>|x &minus; 5| = 3</li>
+        <li data-why="The solutions of |x &minus; 3| = 5 are x = 3 + 5 = 8 and x = 3 &minus; 5 = &minus;2. The solution 2 is not there.">|x &minus; 3| = 5</li>
+        <li data-why="|x + 5| = 3 means x is 3 units from &minus;5, so x = &minus;2 or x = &minus;8.">|x + 5| = 3</li>
+      </ul>
+      <ol class="ladder"><li>Find the midpoint of 2 and 8, and the distance from it to each.</li></ol>
+      <div class="solution"><p>The midpoint of 2 and 8 is 5, and each is 3 units from it. So {m:abs(x-5)=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:abs(x-3)=5} gives {m:x-3=5}, so {m:x=8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He missed the second case, x &minus; 3 = &minus;5, which gives x = &minus;2</li>
+        <li data-why="x &minus; 3 = 5 does give x = 8, and 8 is a solution. The problem is that there is a second solution.">The first case should give x = 2</li>
+        <li data-why="The modulus equation is not rewritten with a plus or minus on the x. The inside, x &minus; 3, is 5 or &minus;5.">He should have written x = &plusmn;5</li>
+      </ul>
+      <ol class="ladder"><li>How many numbers are 5 units away from 3?</li></ol>
+      <div class="solution"><p>{m:abs(x-3)=5} means {m:x-3=5} or {m:x-3=-5}. So {m:x=8} or {m:x=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Meera says:</b> {m:abs(x-1) > 2} gives {m:-2 < x-1 < 2}, so {m:-1 < x < 3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The sign is &gt;, so x is far from 1: x &lt; &minus;1 or x &gt; 3</li>
+        <li data-why="The working is the rule for |x &minus; 1| &lt; 2. With &gt; the rule gives two pieces, not one stretch.">Nothing, because between is the answer for &gt;</li>
+        <li data-why="Adding 1 to &minus;2 and 2 is right. The mistake is earlier: which rule to use for the sign &gt;.">She should subtract 1 from each end</li>
+      </ul>
+      <ol class="ladder"><li>Try x = 0 in {m:abs(x-1) > 2}. Is it true?</li></ol>
+      <div class="solution"><p>At {m:x=0}, {m:abs(-1)=1}, which is not greater than 2, yet 0 is between {m:-1} and 3. For {m:abs(x-1) > 2}, {m:x-1 < -2} or {m:x-1 > 2}, so {m:x < -1} or {m:x > 3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sam says:</b> solving {m:abs(x-2)=2x-5} gives {m:x=3} and {m:x=frac(7, 3)}, so there are two solutions. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not check x = 7/3. It fails the original equation, so only x = 3 is a solution</li>
+        <li data-why="Both cases are needed. The mistake is not checking the answer from each case against its condition.">He should have used only one case</li>
+        <li data-why="Putting x = 3 in gives |1| = 1 and 2(3) &minus; 5 = 1, so x = 3 is right. It is x = 7/3 that fails.">x = 3 is the answer that fails</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=frac(7, 3)} into both sides of the original equation.</li></ol>
+      <div class="solution"><p>At {m:x=frac(7, 3)}, the left side is {m:abs(frac(1, 3))=frac(1, 3)} and the right side is {m:-frac(1, 3)}. They are not equal, so {m:frac(7, 3)} is rejected.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Aisha says:</b> {m:abs(x-5)=x-5} for every real number x. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It is only true when x &ge; 5. For x &lt; 5, |x &minus; 5| = 5 &minus; x</li>
+        <li data-why="At x = 2 the left side is |&minus;3| = 3, and the right side is &minus;3. The statement fails there.">Nothing, because the bars do nothing</li>
+        <li data-why="At x = 7, |2| = 2 and 7 &minus; 5 = 2, which is equal. The statement is true for x at least 5.">It is only true when x &lt; 5</li>
+      </ul>
+      <ol class="ladder"><li>Try x = 2 and x = 7.</li></ol>
+      <div class="solution"><p>{m:abs(x-5)=x-5} only when {m:x-5 >= 0}. For {m:x < 5} the inside is negative, and {m:abs(x-5)=5-x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-3 or 2" data-mode="value">
+      <p class="qtext">Solve {m:abs(4x+2)=10}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Write {m:4x+2=10} and {m:4x+2=-10}.</li><li>Solve both.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the first solution only. {m:4x+2=-10} gives a second one.</li>
+        <li data-if="-2 or 3">You solved {m:abs(4x-2)=10}. The inside is {m:4x+2}, so take 2 from both sides.</li>
+      </ul>
+      <div class="solution"><p>{m:4x+2=10} gives {m:x=2}. {m:4x+2=-10} gives {m:4x=-12}, so {m:x=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;-1 or x&gt;7;x&gt;7 or x&lt;-1" data-mode="exact">
+      <p class="qtext">Solve {m:abs(3-x) > 4}. Type it like x&lt;1 or x&gt;2.</p>
+      <ol class="ladder"><li>Write {m:3-x < -4} or {m:3-x > 4}.</li><li>Take 3 away, then divide by {m:-1}. Dividing by a negative number turns the sign round.</li></ol>
+      <ul class="wrong"><li data-if="-1&lt;x&lt;7;7&gt;x&gt;-1">That is the solution of {m:abs(3-x) < 4}. With {m:>}, x is more than 4 from 3, so it is two pieces.</li></ul>
+      <div class="solution"><p>{m:3-x < -4} gives {m:-x < -7}, so {m:x > 7}. {m:3-x > 4} gives {m:-x > 1}, so {m:x < -1}. Check: {m:abs(3-8)=5 > 4}.</p></div>
+    </div>
+    <div class="q" data-answers="-5 or 1" data-mode="value">
+      <p class="qtext">The graph of {m:y=abs(x+2)-3} crosses the x-axis at two points. Find the x-coordinates of both. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>On the x-axis, {m:y=0}. So {m:abs(x+2)-3=0}.</li><li>Get the modulus on its own, then split into two equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is one of the two points. {m:x+2=-3} gives the other.</li>
+        <li data-if="5 or -1">You have the signs the wrong way round. {m:x+2=3} gives {m:x=1}, not {m:x=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(x+2)=3}, so {m:x+2=3} or {m:x+2=-3}. That gives {m:x=1} or {m:x=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Solve {m:abs(x-3)=2x}.</p>
+      <ol class="ladder"><li>Split at {m:x=3}. Case 1 is {m:x >= 3}, and case 2 is {m:x < 3}.</li><li>Check each answer against its case.</li></ol>
+      <ul class="wrong"><li data-if="-3">That comes from case 1, which needs {m:x >= 3}. {m:-3} does not fit, so reject it.</li></ul>
+      <div class="solution"><p>Case 1: {m:x-3=2x} gives {m:x=-3}, which is not at least 3, rejected. Case 2: {m:3-x=2x} gives {m:x=1}, and {m:1 < 3}, kept. Check: {m:abs(-2)=2=2*1}.</p></div>
+    </div>
+    <div class="q" data-answers="x&gt;1" data-mode="exact">
+      <p class="qtext">Solve {m:abs(x-2) < x}. Type it like x&gt;3 or x&gt;=3.</p>
+      <ol class="ladder"><li>Split at {m:x=2}. In case 1, {m:x >= 2}, the inequality is {m:x-2 < x}. Is that true?</li><li>In case 2, {m:x < 2}, solve {m:2-x < x}, and keep only the part with {m:x < 2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;2">That is case 1 only. Case 2 gives the values with {m:1 < x < 2} as well.</li>
+        <li data-if="x&gt;=1">At {m:x=1}, {m:abs(-1)=1}, which is not less than 1. The sign is strict, so 1 is not included.</li>
+      </ul>
+      <div class="solution"><p>Case 1 ({m:x >= 2}): {m:x-2 < x} is true for every x, so all {m:x >= 2} work. Case 2 ({m:x < 2}): {m:2-x < x} gives {m:x > 1}, so {m:1 < x < 2}. Together, {m:x > 1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or fact.</p>
+    <div class="q" data-answers="-0.5 or 5;-1/2 or 5" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] Solve {m:abs(3x-4)=x+6}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Split at {m:3x-4=0}. Write the equation for each case.</li><li>Check that each answer belongs to its case.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the answer from the case {m:3x-4 >= 0}. The other case gives a second answer that also belongs to its case.</li>
+        <li data-if="-0.5;-1/2">That is the answer from the case {m:3x-4 < 0}. The other case gives a second answer that also belongs to its case.</li>
+      </ul>
+      <div class="solution">
+        <p>Case {m:x >= frac(4, 3)}: {m:3x-4=x+6} gives {m:x=5}, and {m:5 >= frac(4, 3)}, kept. Case {m:x < frac(4, 3)}: {m:4-3x=x+6} gives {m:x=-frac(1, 2)}, kept. Check: {m:abs(-frac(3, 2)-4)=frac(11, 2)=-frac(1, 2)+6}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the two cases {m:3x-4=x+6} and {m:-(3x-4)=x+6}</li>
+          <li><b>A1</b> for {m:x=5}</li>
+          <li><b>A1</b> for {m:x=-0.5}</li>
+          <li><b>B1</b> for checking that both fit their cases</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1 or 4" data-mode="value" data-marks="5">
+      <p class="qtext">[5 marks] Solve {m:abs(2x-3)=x^2-3x+1}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Each case gives a quadratic. Solve both.</li><li>Check every answer against the condition of its case. Two of the four candidates fail.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1 or 1 or 2 or 4;1 or 2 or -1 or 4">You listed the answers of both quadratics and did not check them. Only two of the four belong to their case.</li>
+        <li data-if="4">That is one of the two solutions. The other case also gives a solution that belongs to it.</li>
+      </ul>
+      <div class="solution">
+        <p>Case {m:2x-3 >= 0}: {m:2x-3=x^2-3x+1} gives {m:x^2-5x+4=0}, so {m:x=1} or {m:x=4}. Only {m:x=4} fits, because {m:2*1-3=-1} is negative. Case {m:2x-3 < 0}: {m:3-2x=x^2-3x+1} gives {m:x^2-x-2=0}, so {m:x=2} or {m:x=-1}. Only {m:x=-1} fits, because {m:2*2-3=1} is positive. Check: {m:abs(-5)=5=1+3+1}, and {m:abs(5)=5=16-12+1}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:2x-3=x^2-3x+1} and {m:3-2x=x^2-3x+1}</li>
+          <li><b>M1</b> for solving both quadratics</li>
+          <li><b>A1</b> for the candidates {m:1}, {m:4}, {m:2} and {m:-1}</li>
+          <li><b>M1</b> for rejecting values that do not fit their case</li>
+          <li><b>A1</b> for {m:x=-1} and {m:x=4}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] The graph of {m:y=abs(x-2)} meets the line {m:y=4} at the points A and B. The corner of the graph is C. Find the area of triangle ABC. Type only the number.</p>
+      <ol class="ladder"><li>Find the x-coordinates of A and B by solving {m:abs(x-2)=4}. The corner C is at {m:(2, 0)}.</li><li>The side AB is horizontal. Its length is the base, and the height is the y-coordinate difference to C.</li></ol>
+      <ul class="wrong"><li data-if="32">That is base times height. The area of a triangle is half of this.</li></ul>
+      <div class="solution">
+        <p>{m:abs(x-2)=4} gives {m:x=6} or {m:x=-2}, so A is {m:(-2, 4)} and B is {m:(6, 4)}. The base AB is {m:6-(-2)=8}. The height from C is 4. The area is {m:frac(1, 2)*8*4=16}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for solving {m:abs(x-2)=4}</li>
+          <li><b>A1</b> for {m:x=-2} and {m:x=6}</li>
+          <li><b>M1</b> for base 8 and height 4</li>
+          <li><b>A1</b> for 16</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="3">
+      <p class="qtext">[3 marks] The function f is defined by {m:f(x)=abs(x-3)-2} for {m:x >= 3}. Find {m:f^(-1)(5)}.</p>
+      <ol class="ladder"><li>{m:f^(-1)(5)} is the input that f turns into 5. Solve {m:f(x)=5}.</li><li>The domain {m:x >= 3} tells you the sign of {m:x-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is {m:f(5)}, not {m:f^(-1)(5)}: {m:f(5)=abs(2)-2=0}. You need the input that gives 5.</li>
+        <li data-if="8">You left out the {m:-2}. {m:f(x)=5} gives {m:abs(x-3)=7}, not 5.</li>
+      </ul>
+      <div class="solution">
+        <p>For {m:x >= 3}, {m:f(x)=x-3-2=x-5}. Then {m:x-5=5} gives {m:x=10}. Check: {m:f(10)=abs(7)-2=5}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for removing the bars using {m:x >= 3}</li>
+          <li><b>M1</b> for {m:f(x)=5}</li>
+          <li><b>A1</b> for 10</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2&lt;x&lt;-1 or 3&lt;x&lt;6;3&lt;x&lt;6 or -2&lt;x&lt;-1" data-mode="exact" data-marks="5">
+      <p class="qtext">[5 marks] Find the values of x for which both {m:abs(x-2) < 4} and {m:x^2-2x-3 > 0}. Type it like 1&lt;x&lt;2 or 4&lt;x&lt;5.</p>
+      <ol class="ladder"><li>Solve each inequality separately. For the quadratic, find the roots and decide where the curve is above the x-axis.</li><li>Both inequalities must be true, so keep only the values in both solutions.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2&lt;x&lt;6">That is the solution of {m:abs(x-2) < 4} only. The values must also satisfy the quadratic inequality.</li>
+        <li data-if="x&lt;-1 or x&gt;3;x&gt;3 or x&lt;-1">That is the solution of {m:x^2-2x-3 > 0} only. The values must also satisfy {m:abs(x-2) < 4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:abs(x-2) < 4} gives {m:-2 < x < 6}. {m:x^2-2x-3=(x-3)(x+1)}, which is above the x-axis for {m:x < -1} or {m:x > 3}. Keep the values in both: {m:-2 < x < -1} or {m:3 < x < 6}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:-4 < x-2 < 4}</li>
+          <li><b>A1</b> for {m:-2 < x < 6}</li>
+          <li><b>M1</b> for factorising and the critical values {m:-1} and 3</li>
+          <li><b>A1</b> for {m:x < -1} or {m:x > 3}</li>
+          <li><b>A1</b> for the two ranges where both hold</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The modulus is a distance.</b> The distance between two points on a number line does not depend on which way you measure it. That is why {m:abs(x-a)=abs(a-x)}, and why a modulus is never negative.</li>
+      <li><b>Two cases come from two formulas.</b> For {m:u >= 0} the distance of u from 0 is u itself. For {m:u < 0} it is {m:-u}, which is positive. Every problem with one modulus in it is two ordinary problems, with a condition on each.</li>
+      <li><b>A V comes from a reflection.</b> When {m:f(x) < 0}, the graph of {m:abs(f(x))} is at height {m:-f(x)}, which is the same distance from the axis on the other side. So the part below the axis is reflected in the x-axis. For a straight line this gives the corner where the line crosses the axis.</li>
+      <li><b>{m:abs(u) < k} is a stretch, and {m:abs(u) > k} is two pieces.</b> For a positive k, the numbers closer to 0 than k are those between {m:-k} and k. Those further away are below {m:-k} or above k. Moving the centre from 0 to a gives {m:a-b < x < a+b} for {m:abs(x-a) < b}.</li>
+      <li><b>An answer must belong to its case.</b> The equation of a case is not the original equation. It matches the original only where the case condition holds. An answer outside its case solves a different equation, so it is rejected.</li>
+      <li><b>The sum of the sizes is at least the size of the sum.</b> {m:abs(a+b) <= abs(a)+abs(b)}. The two are equal when a and b have the same sign, or one of them is 0. When a and b have opposite signs they partly cancel inside the bars, so the left side is smaller.</li>
+      <li><b>A modulus function such as {m:abs(ax+b)+c} on all real numbers is many-to-one.</b> The two arms of the V give the same output for inputs the same distance either side of the corner. Restricting to one arm removes the repeat, and then the bars can be taken away, so the inverse is found as in Functions.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Giving only one solution to {m:abs(ax+b)=k}. For {m:k > 0} there are two.</li>
+      <li>Solving {m:abs(x-3)=5} as {m:x=plusminus 5}. The 3 is lost. Write {m:x-3=5} or {m:x-3=-5}.</li>
+      <li>Splitting a modulus equation before the modulus is on its own. In {m:3*abs(x+2)-4=11}, divide and add first.</li>
+      <li>Keeping an answer that does not belong to its case, or not checking in the original equation.</li>
+      <li>Putting the corner of {m:y=abs(x-3)} at {m:x=-3}. The corner is where the inside is 0.</li>
+      <li>Writing a modulus as a negative number. {m:abs(-7)=7}, never {m:-7}.</li>
+      <li>Using &ldquo;between&rdquo; for {m:abs(u) > k}, or &ldquo;outside&rdquo; for {m:abs(u) < k}.</li>
+      <li>Forgetting to turn both signs round when you divide a double inequality by a negative number.</li>
+      <li>Treating {m:abs(a+b)} as {m:abs(a)+abs(b)}. They are different when a and b have opposite signs.</li>
+      <li>Giving the whole width of an interval as the half-width b in {m:abs(x-a) < b}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="modulus">
+      <li><label><input type="checkbox"> say that {m:abs(x-a)} is the distance from x to a, and write a modulus without bars using the sign of the inside</label></li>
+      <li><label><input type="checkbox"> sketch {m:y=abs(ax+b)} and {m:y=abs(x-p)+q}, with the corner and the y-intercept marked</label></li>
+      <li><label><input type="checkbox"> solve {m:abs(ax+b)=k}, and say when there are two solutions, one or none</label></li>
+      <li><label><input type="checkbox"> solve {m:abs(ax+b)=cx+d} in two cases, and reject an answer that does not fit its case</label></li>
+      <li><label><input type="checkbox"> solve {m:abs(ax+b) < k} and {m:abs(ax+b) > k}, and an inequality with x on both sides by using a graph or two cases</label></li>
+      <li><label><input type="checkbox"> turn {m:abs(x-a) < b} into {m:a-b < x < a+b}, and write an interval as a modulus inequality</label></li>
+      <li><label><input type="checkbox"> solve an equation or inequality with a modulus on both sides, by squaring both sides</label></li>
+      <li><label><input type="checkbox"> find the range of {m:abs(ax+b)+c}, restrict its domain, and find the inverse and composites</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>The modulus as a distance carries on in two directions. In Further Pure, the modulus of a complex number is its distance from the origin on an Argand diagram, and the magnitude of a vector, which you met in Vectors in two dimensions, is the same idea in the plane. At university, &ldquo;x is within a small distance of a&rdquo; becomes {m:abs(x-a) < delta}, and it is the language in which a limit is defined. The fact that {m:abs(a+b) <= abs(a)+abs(b)} is called the triangle inequality, and it holds for distance in any space.</p>
+    <p class="practise-it">Practise it with <a href="mixed-algebra-functions.html">Mixed problems: algebra and functions</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

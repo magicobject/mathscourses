@@ -1,0 +1,51 @@
+<section class="page-feedback" aria-label="Feedback on this page" data-page-feedback data-page-path="{{FEEDBACK_PATH}}" data-max="{{MAX_CODE_POINTS}}" data-wait-ms="{{WAIT_MS}}" data-storage-key="{{STORAGE_KEY}}" hidden>
+  <div class="pf-wrap">
+    <div class="pf-rating" role="group" aria-labelledby="pf-rating-question">
+      <p class="pf-question" id="pf-rating-question">How do you feel about this page?</p>
+      <div class="pf-faces">
+        <button type="button" class="pf-face" data-rating="happy" aria-pressed="false"><svg class="pf-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="11.5" cy="13" r="1.8" fill="currentColor"/><circle cx="20.5" cy="13" r="1.8" fill="currentColor"/><path d="M9.5 18.5 Q16 25.5 22.5 18.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Happy</span></button>
+        <button type="button" class="pf-face" data-rating="not-sure" aria-pressed="false"><svg class="pf-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="11.5" cy="13" r="1.8" fill="currentColor"/><circle cx="20.5" cy="13" r="1.8" fill="currentColor"/><path d="M10.5 21.5 H21.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Not sure</span></button>
+        <button type="button" class="pf-face" data-rating="unhappy" aria-pressed="false"><svg class="pf-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="11.5" cy="13" r="1.8" fill="currentColor"/><circle cx="20.5" cy="13" r="1.8" fill="currentColor"/><path d="M9.5 23.5 Q16 16.5 22.5 23.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Unhappy</span></button>
+      </div>
+      <p class="pf-message" id="pf-rating-message" aria-live="polite"></p>
+      <button type="button" class="pf-more" id="pf-more" hidden>Tell us more</button>
+    </div>
+    <details class="pf-details" id="pf-details">
+      <summary>Tell us about this page</summary>
+      <div class="pf-body" id="pf-body">
+        <p class="pf-intro">We read every note. Please don't type your name, school, or any way to contact you. We can't reply.</p>
+        <p class="pf-about"><span class="pf-about-label">About this page:</span> <span class="pf-about-title">{{FEEDBACK_TITLE}}</span></p>
+        <p class="pf-chosen" id="pf-chosen" hidden><span id="pf-chosen-text"></span> <button type="button" class="pf-link" id="pf-chosen-remove">Remove</button></p>
+        <div class="pf-field">
+          <label for="pf-liked">What do you like about this page?</label>
+          <textarea id="pf-liked" rows="3" data-box="liked" aria-describedby="pf-liked-count"></textarea>
+          <span class="pf-count" id="pf-liked-count">0 of {{MAX_CODE_POINTS}}</span>
+        </div>
+        <div class="pf-field">
+          <label for="pf-problem">Is anything wrong, confusing or broken?</label>
+          <textarea id="pf-problem" rows="3" data-box="problem" aria-describedby="pf-problem-count"></textarea>
+          <span class="pf-count" id="pf-problem-count">0 of {{MAX_CODE_POINTS}}</span>
+        </div>
+        <div class="pf-field">
+          <label for="pf-improve">How could we make it better?</label>
+          <textarea id="pf-improve" rows="3" data-box="improve" aria-describedby="pf-improve-count"></textarea>
+          <span class="pf-count" id="pf-improve-count">0 of {{MAX_CODE_POINTS}}</span>
+        </div>
+        <div class="pf-field">
+          <label for="pf-role">I am a...</label>
+          <select id="pf-role">
+            <option value="student">Student</option>
+            <option value="parent">Parent</option>
+            <option value="teacher">Teacher</option>
+            <option value="rather-not-say" selected>Rather not say</option>
+          </select>
+        </div>
+        <div class="pf-trap" aria-hidden="true"><input type="text" id="pf-reference" name="pf-reference" tabindex="-1" autocomplete="off"></div>
+        <p class="pf-error" id="pf-error" role="alert"></p>
+        <button type="button" class="pf-send" id="pf-send">Send</button>
+        <p class="pf-status" id="pf-status" aria-live="polite"></p>
+      </div>
+    </details>
+  </div>
+  <script type="module" src="{{BASE}}js/page-feedback.mjs?v={{BUILD_ID}}"></script>
+</section>

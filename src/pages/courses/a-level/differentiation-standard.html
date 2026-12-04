@@ -1,0 +1,1173 @@
+<main class="book strand-al-differentiation" data-book-page="topic" data-topic="differentiation-standard" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Differentiation &middot; Year 2</span>
+      <h1>Differentiating standard functions</h1>
+      <p class="lead">So far you can differentiate powers of x. This page adds six more families of function: {m:e^x}, {m:a^x}, {m:ln x}, {m:sin x}, {m:cos x} and {m:tan x}. Each has a short rule for its derivative, and you will use all of them again and again in the rest of Year 2. You will also see where the rules come from. Two of them, for sine and for cosine, you must be able to prove from first principles. They work only when angles are in radians.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Chain, product, quotient and inverse rules (Year 2), where these results are the pieces you combine. They also give the reverse results in Integrating standard functions, and the derivative in Newton-Raphson iteration.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Differentiating standard functions</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on five earlier pages. <a href="differentiation-basics.html">Differentiation from first principles</a>: the derivative as a limit, the power rule and the gradient at a point. <a href="exponentials-logs.html">Exponentials and logarithms</a>: the number e, the natural logarithm and the laws of logs. <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>: the formula for {m:sin(A+B)}. <a href="radians.html">Radians, arcs and sectors</a>: angles in radians and the small-angle approximations. <a href="differentiation-applications.html">Tangents, normals and stationary points</a>: the tangent at a point and where the gradient is zero, which lesson 7 uses. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Four reminders.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Given]</b> is in the AQA and OCR formula booklets, so you must know how to use it. Check your own board&rsquo;s booklet to see what it gives you. A formula marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. In every rule for sine, cosine and tangent on this page, x is in radians. Type only the answer, without dy/dx = in front. Set your own calculator to radians: the screen should show RAD or R. On this page&rsquo;s calculator, press RAD in the DEG | RAD switch. To type {m:pi} in an answer, write pi. Put brackets round a power that has more than one symbol: type e^(2x), because e^2x would mean e squared times x.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. Each question uses one of four of the pages above: <a href="differentiation-basics.html">Differentiation from first principles</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>, <a href="trig-compound.html">Addition formulae, double angles and the R-form</a> and <a href="radians.html">Radians, arcs and sectors</a>. Lesson 7 also uses <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</p>
+    <p><a href="#s-1-exponentials-with-base-e">Skip to the lesson</a></p>
+    <div class="q" data-answers="12x^2-5" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=4x^3-5x+2}. Type it like 3x^2+1.</p>
+      <ol class="ladder"><li>Use the power rule on each term. See <a href="differentiation-basics.html">Differentiation from first principles</a>.</li><li>A constant on its own has a gradient of 0.</li></ol>
+      <ul class="wrong"><li data-if="3x^2-5">You brought the power 3 down but dropped the 4 in front of it. Multiply the 4 by the power: {m:4*3=12}.</li><li data-if="12x^2-3;12x^2-5+2;12x^2+2-5">A constant differentiates to 0, so the {m:+2} disappears. It does not stay in the answer.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)(4x^3)=12x^2}, {m:frac(d, dx)(-5x)=-5} and {m:frac(d, dx)(2)=0}. So {m:frac(dy, dx)=12x^2-5}.</p></div>
+    </div>
+    <div class="q" data-answers="ln5;ln(5);ln 5" data-mode="value">
+      <p class="qtext">Solve {m:e^x=5}. Give the exact answer as a single logarithm. Type it like ln 4.</p>
+      <ol class="ladder"><li>The natural logarithm undoes {m:e^x}. See <a href="exponentials-logs.html">Exponentials and logarithms</a>.</li><li>Take {m:ln} of both sides.</li></ol>
+      <ul class="wrong"><li data-if="1.61;1.609;1.6094;1.60944">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li><li data-if="e^5">You raised e to the power 5. The equation says e to the power x equals 5, so x is the power: use ln.</li></ul>
+      <div class="solution"><p>{m:ln(e^x)=x}, so {m:x=ln 5}. The value is 1.609 to 4 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is equal to {m:sin(x+h)}, for any angles x and h?</p>
+      <ul class="options">
+        <li data-correct>sin x cos(h) + cos x sin(h)</li>
+        <li data-why="That is the formula for sin(x &minus; h). In sin(x + h) the sign between the two products is plus.">sin x cos(h) &minus; cos x sin(h)</li>
+        <li data-why="The sine of a sum is not the sum of the sines. Try x = h = 90&deg;: sin 180&deg; is 0, but sin 90&deg; + sin 90&deg; is 2.">sin x + sin(h)</li>
+      </ul>
+      <ol class="ladder"><li>The addition formulae are on the page <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</li><li>Write down {m:sin(A+B)}, then put {m:A=x} and {m:B=h}.</li></ol>
+      <div class="solution"><p>{m:sin(A+B)=sin A cos B+cos A sin B}. With {m:A=x} and {m:B=h} this is {m:sin x cos(h)+cos x sin(h)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For a small angle {m:theta}, in radians, use a small-angle approximation to find the number that {m:frac(sin(8*theta), 2*theta)} is close to. Type only the number.</p>
+      <ol class="ladder"><li>Replace {m:sin(8*theta)} using the approximation for sine. See <a href="radians.html">Radians, arcs and sectors</a>.</li><li>The angle {m:8*theta} is also small. Then cancel {m:theta}.</li></ol>
+      <ul class="wrong"><li data-if="1">That is the value of {m:frac(sin theta, theta)}. Here the angle inside the sine is {m:8*theta}, so the numerator is about {m:8*theta}.</li><li data-if="0.25;1/4">You turned the fraction upside down. The numerator is {m:sin(8*theta)}, which is about {m:8*theta}, and the denominator is {m:2*theta}.</li></ul>
+      <div class="solution"><p>{m:sin(8*theta)~=8*theta}, so {m:frac(sin(8*theta), 2*theta)~=frac(8*theta, 2*theta)=4}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="e^(-3x);e^(-3*x)" data-mode="exact">
+      <p class="qtext">Write {m:frac(1, e^(3x))} as a power of e. Type it like e^(2x).</p>
+      <ol class="ladder"><li>Use {m:frac(1, a^n)=a^(-n)}.</li><li>The power 3x becomes a negative power.</li></ol>
+      <ul class="wrong"><li data-if="e^(3x)">That leaves the power with the same sign. A fraction with the power in the denominator has a negative power: {m:frac(1, a^n)=a^(-n)}.</li></ul>
+      <div class="solution"><p>{m:frac(1, e^(3x))=e^(-3x)}, by the law {m:frac(1, a^n)=a^(-n)}.</p></div>
+    </div>
+    <div class="q" data-answers="ln12;ln(12);ln 12" data-mode="value">
+      <p class="qtext">Write {m:ln 6+ln 2} as a single logarithm. Type it like ln 7.</p>
+      <ol class="ladder"><li>Adding logarithms means multiplying the numbers inside.</li><li>Use the product law. See <a href="exponentials-logs.html">Exponentials and logarithms</a>.</li></ol>
+      <ul class="wrong"><li data-if="ln8;ln(8)">That adds the numbers inside the logarithm. The product law says {m:ln a+ln b=ln(a*b)}: multiply, do not add.</li></ul>
+      <div class="solution"><p>{m:ln 6+ln 2=ln(6*2)=ln 12}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Exponentials with base e</h2>
+    <p>You can already differentiate {m:x^n}. The function {m:e^x} is different: the variable is in the power, not in the base. The power rule does not work on it. Look at the picture to see what does.</p>
+    <p>The number {term:euler-number|e} is about 2.718. Its {term:natural-exponential|exponential function} {m:y=e^x} is the one whose gradient at every point equals its height. The picture marks two points to show this.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-exp-gradient}<figcaption>Look at the two tangents. At (0, 1) the height is 1 and the gradient is 1. At (1, e) the height is e, about 2.72, and the gradient is also e. The same holds at every other point of the curve.</figcaption></figure>
+    <p>So the {term:derivative-of-exponential|derivative of {m:e^x}} is {m:e^x} again. What about {m:e^(2x)}? Its graph is the graph of {m:e^x} stretched parallel to the x-axis by the scale factor {m:frac(1, 2)}, so that it climbs twice as fast. Its gradient is twice as big.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-exp-kx}<figcaption>Both curves go through (0, 1). The dashed curve, y = e^x, has gradient 1 there. The solid curve, y = e^(2x), is the other curve stretched parallel to the x-axis by the scale factor 1/2, so its gradient there is 2.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> differentiating {m:e^(kx)}. <b>[Learn]</b></p>
+      <ul class="tick">
+        <li>{m:frac(d, dx)(e^x)=e^x}.</li>
+        <li>For any constant k: {m:frac(d, dx)(e^(kx))=k*e^(kx)}. The power kx stays, and k comes down in front.</li>
+        <li>A constant multiplier stays: {m:frac(d, dx)(A*e^(kx))=A*k*e^(kx)}.</li>
+        <li>Why: the graph of {m:y=e^(kx)} is the graph of {m:y=e^x} stretched parallel to the x-axis by the scale factor {m:frac(1, k)} (for {m:k>0}), so every gradient is multiplied by k. For a negative k the graph is also reflected in the y-axis, and the rule still holds.</li>
+        <li>Do not use the power rule here. {m:frac(d, dx)(x^n)=n*x^(n-1)} needs the variable in the base and a fixed power.</li>
+      </ul>
+    </div>
+    <p>Sometimes you must rewrite a function before you differentiate it. The laws of indices turn {m:e^(x+3)} into {m:e^3*e^x}, where {m:e^3} is a fixed number.</p>
+    <div class="worked">
+      <h3>Worked example: a multiple of {m:e^(kx)}</h3>
+      <p>Differentiate {m:y=5e^(3x)}.</p>
+      <ol class="steps">
+        <li>Here {m:A=5} and {m:k=3}.</li>
+        <li>The derivative is {m:A*k*e^(kx)=5*3*e^(3x)=15e^(3x)}.</li>
+        <li>So {m:frac(dy, dx)=15e^(3x)}. The power {m:3x} does not change.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. Figure 1 above shows the idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative k and a constant</h3>
+      <p>Differentiate {m:y=6-3e^(-2x)}.</p>
+      <ol class="steps">
+        <li>The constant 6 differentiates to 0.</li>
+        <li>For {m:-3e^(-2x)}: {m:A=-3} and {m:k=-2}, so the derivative is {m:(-3)*(-2)*e^(-2x)=6e^(-2x)}.</li>
+        <li>So {m:frac(dy, dx)=6e^(-2x)}. Two minus signs make a plus.</li>
+      </ol>
+      <!-- No figure: this is a short differentiation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: rewrite first</h3>
+      <p>Differentiate {m:y=e^(2x)*e^x}.</p>
+      <ol class="steps">
+        <li>The variable is in both powers. Add the powers: {m:e^(2x)*e^x=e^(3x)}.</li>
+        <li>Now differentiate {m:e^(3x)} with {m:k=3}: {m:frac(dy, dx)=3e^(3x)}.</li>
+        <li>Check the rewriting at {m:x=1}: {m:e^2*e^1=e^3}, which is {m:e^(3*1)}.</li>
+      </ol>
+      <!-- No figure: the working is a change of form, then one differentiation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the gradient has a given value</h3>
+      <p>The curve {m:y=4e^(2x)} has gradient 24 at one point. Find the exact x-coordinate of the point.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=4*2*e^(2x)=8e^(2x)}.</li>
+        <li>Set the gradient equal to 24: {m:8e^(2x)=24}, so {m:e^(2x)=3}.</li>
+        <li>Take natural logarithms: {m:2x=ln 3}, so {m:x=frac(1, 2) ln 3}.</li>
+        <li>This is about 0.549. Check: {m:2x=ln 3=1.0986}, and {m:8e^(1.0986)=8*3.000=24}.</li>
+      </ol>
+      <!-- No figure: the curve is not needed to solve the equation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Differentiate {m:y=3e^(-5x)+x^2}.</p>
+      <ol class="steps">
+        <li>The derivative of {m:3e^(-5x)} is {m:3*(-5)*e^(-5x)=}<span class="blank" data-answers="-15e^(-5x)">___</span>.</li>
+        <li>Use the power rule on the second term: the derivative of {m:x^2} is <span class="blank" data-answers="2x">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=-15e^(-5x)+2x}. The first term has {m:A=3} and {m:k=-5}, and the second term uses the power rule.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: exponentials with base e</h2>
+    <div class="q" data-answers="2e^(x/3);2e^((1/3)x)" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=6e^(x/3)}. Type it like 5e^(2x).</p>
+      <ol class="ladder"><li>The power is {m:frac(x, 3)=frac(1, 3)*x}, so {m:k} is a fraction.</li><li>Multiply the number in front by k.</li></ol>
+      <ul class="wrong"><li data-if="18e^(x/3)">You multiplied by 3. The number k is the multiplier of x in the power, which is {m:frac(1, 3)}.</li><li data-if="6e^(x/3)">You left out the factor k. The derivative of {m:e^(kx)} is {m:k*e^(kx)}, not {m:e^(kx)}.</li></ul>
+      <div class="solution"><p>Here {m:k=frac(1, 3)}, so {m:frac(dy, dx)=6*frac(1, 3)*e^(x/3)=2e^(x/3)}.</p></div>
+    </div>
+    <div class="q" data-answers="126" data-mode="value">
+      <p class="qtext">The curve {m:y=7e^(2x)} passes through the point where {m:x=ln 3}. Find the gradient of the curve at that point. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate first, then put in the value of x.</li><li>Write {m:2 ln 3} as a single logarithm, then use {m:e^(ln a)=a}.</li></ol>
+      <ul class="wrong"><li data-if="14">You found the multiplier {m:7*2} and stopped. The gradient is {m:14e^(2x)}, so you must still put in {m:x=ln 3}.</li><li data-if="63">You left out the factor k = 2. The gradient function is {m:14e^(2x)}, not {m:7e^(2x)}.</li><li data-if="42">You used {m:e^(2 ln 3)=3}. The power {m:2 ln 3=ln 9}, so {m:e^(2 ln 3)=9}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=14e^(2x)}. At {m:x=ln 3}: {m:14e^(2 ln 3)=14e^(ln 9)=14*9=126}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the derivative of {m:y=e^(-x)}?</p>
+      <ul class="options">
+        <li data-correct>&minus;e^(&minus;x)</li>
+        <li data-why="This leaves out the factor k. Here k = &minus;1, so the derivative is k times e^(kx), which is &minus;e^(&minus;x).">e^(&minus;x)</li>
+        <li data-why="This uses the power rule. The power rule needs the variable in the base. Here the variable is in the power.">&minus;x e^(&minus;x&minus;1)</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:e^(-x)} as {m:e^(kx)} and say what k is.</li><li>The derivative of {m:e^(kx)} is {m:k*e^(kx)}.</li></ol>
+      <div class="solution"><p>Here {m:k=-1}, so the derivative is {m:(-1)*e^(-x)=-e^(-x)}.</p></div>
+    </div>
+    <div class="q" data-answers="4e^(4x)" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=frac(e^(7x), e^(3x))}. Type it like 5e^(2x).</p>
+      <ol class="ladder"><li>Simplify first. Dividing powers of the same base subtracts the indices.</li><li>Then use the rule for {m:e^(kx)}.</li></ol>
+      <ul class="wrong"><li data-if="10e^(10x)">You added the powers. Dividing subtracts them: {m:frac(e^a, e^b)=e^(a-b)}.</li><li data-if="e^(4x)">You simplified correctly but left out the factor k. The derivative of {m:e^(4x)} is {m:4e^(4x)}.</li></ul>
+      <div class="solution"><p>{m:frac(e^(7x), e^(3x))=e^(7x-3x)=e^(4x)}, and its derivative is {m:4e^(4x)}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The curve {m:y=Ae^(4x)} has gradient 20 at the point where {m:x=0}. Find the value of A. Type only the number.</p>
+      <ol class="ladder"><li>Find the gradient function first, in terms of A.</li><li>At {m:x=0}, {m:e^(4x)} is 1.</li></ol>
+      <ul class="wrong"><li data-if="80">You multiplied 20 by 4. The gradient at {m:x=0} is {m:4A}, so divide 20 by 4.</li><li data-if="20">The gradient at {m:x=0} is {m:4A}, not A. Divide 20 by 4.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=4Ae^(4x)}. At {m:x=0} this is {m:4A=20}, so {m:A=5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Exponentials with other bases</h2>
+    <p>Now take {m:y=2^x}. It looks like {m:e^x}, but its derivative is not {m:2^x}. The picture shows two curves through (0, 1), with their tangents at that point.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-a-to-the-x}<figcaption>At (0, 1) the dashed curve y = 2^x has gradient about 0.69 and the solid curve y = 5^x has gradient about 1.61. These two gradients are ln 2 and ln 5. Only the curve y = e^x has gradient exactly 1 there.</figcaption></figure>
+    <p>To see why, write the base as a power of e. The number {m:a} equals {m:e^(ln a)}, because {m:ln} undoes {m:e^x}. Then {m:a^(kx)=(e^(ln a))^(kx)=e^((k ln a)x)}. This is {m:e^(Kx)} with the number {m:K=k ln a}, and you already know how to differentiate that.</p>
+    <div class="key">
+      <p><b>Key idea:</b> differentiating {m:a^(kx)}. <b>[Rebuild]</b></p>
+      <ul class="tick">
+        <li>For {m:a>0} with {m:a != 1}, and any constant k: {m:frac(d, dx)(a^(kx))=k*ln a*a^(kx)}. Edexcel&rsquo;s specification says you are expected to know this result.</li>
+        <li>In particular {m:frac(d, dx)(a^x)=a^x*ln a}. The derivative is the function itself, times the number {m:ln a}.</li>
+        <li>At {m:x=0} the curve {m:y=a^x} has height 1 and gradient {m:ln a}. That gradient is exactly 1 only when {m:a=e}.</li>
+        <li>{m:ln a} is a number. Use the {m:ln} key on your calculator, not the {m:log} key, which is the logarithm to base 10.</li>
+        <li>Do not use the power rule. {m:frac(d, dx)(2^x)} is not {m:x*2^(x-1)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a base 2 exponential</h3>
+      <p>Differentiate {m:y=2^x}. Then find the gradient at {m:x=3}, to 3 significant figures.</p>
+      <ol class="steps">
+        <li>Use {m:frac(d, dx)(a^x)=a^x ln a} with {m:a=2}: {m:frac(dy, dx)=2^x ln 2}.</li>
+        <li>At {m:x=3}: {m:2^3 ln 2=8 ln 2}.</li>
+        <li>On a calculator {m:8*0.6931=5.545}, so the gradient is 5.55 to 3 significant figures.</li>
+      </ol>
+      <!-- No figure: the picture above already shows the idea for bases 2 and 5. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple in the power</h3>
+      <p>Differentiate {m:y=5^(3x)}.</p>
+      <ol class="steps">
+        <li>Here {m:a=5} and {m:k=3}.</li>
+        <li>The derivative is {m:k*ln a*a^(kx)=3 ln 5*5^(3x)}.</li>
+        <li>So {m:frac(dy, dx)=3 ln 5*5^(3x)}. Leave {m:ln 5} in the answer for an exact value, or use 1.609 for a decimal.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact gradient</h3>
+      <p>Find the exact gradient of {m:y=10^x} at {m:x=2}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=10^x ln 10}.</li>
+        <li>At {m:x=2}: {m:10^2 ln 10=100 ln 10}.</li>
+        <li>This is exact. As a decimal it is about 230.3.</li>
+      </ol>
+      <!-- No figure: this is a substitution. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two routes to the same answer</h3>
+      <p>Differentiate {m:y=4^x}. Then write {m:4^x} as {m:2^(2x)} and differentiate again. Do the answers agree?</p>
+      <ol class="steps">
+        <li>First route: {m:frac(dy, dx)=4^x ln 4}.</li>
+        <li>Second route: {m:4^x=2^(2x)}, so {m:a=2} and {m:k=2}. The derivative is {m:2 ln 2*2^(2x)=2 ln 2*4^x}.</li>
+        <li>By the power law of logs, {m:2 ln 2=ln(2^2)=ln 4}. So the second route gives {m:ln 4*4^x}, the same as the first.</li>
+      </ol>
+      <!-- No figure: this is a check by algebra. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Differentiate {m:y=7^(2x)}, and find the gradient at {m:x=0}.</p>
+      <ol class="steps">
+        <li>Here {m:a=7}, and the power is {m:2x}. The derivative is <span class="blank" data-answers="2">___</span> &times; {m:ln 7} &times; {m:7^(2x)}.</li>
+        <li>At {m:x=0} the power {m:2x} is 0, and {m:7^0} is <span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The derivative is {m:2 ln 7*7^(2x)}. At {m:x=0} the gradient is {m:2 ln 7*1=2 ln 7}, which is about 3.89.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: exponentials with other bases</h2>
+    <div class="q" data-answers="3^xln3;3^xln(3);3^x*ln(3)" data-mode="value">
+      <p class="qtext">Differentiate {m:y=3^x}. Type it like 5^x ln 2.</p>
+      <ol class="ladder"><li>Use {m:frac(d, dx)(a^x)=a^x ln a}.</li><li>The base 3 appears twice in the answer.</li></ol>
+      <ul class="wrong"><li data-if="x3^(x-1);x*3^(x-1);3^(x-1)x">You used the power rule. It needs the variable in the base. Here the variable is in the power, so use {m:a^x ln a}.</li><li data-if="3^x">You left out the factor {m:ln 3}. The derivative of {m:a^x} is {m:a^x ln a}, not {m:a^x}.</li></ul>
+      <div class="solution"><p>With {m:a=3}: {m:frac(dy, dx)=3^x ln 3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.693" data-mode="value">
+      <p class="qtext">Find the gradient of {m:y=2^x} at {m:x=0}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate first. Then put in {m:x=0}.</li><li>Use the {m:ln} key.</li></ol>
+      <ul class="wrong"><li data-if="1">That is the height of the curve at {m:x=0}, because {m:2^0=1}. The gradient is {m:2^x ln 2}, which at {m:x=0} is {m:ln 2}.</li><li data-if="0.301;0.30">You used the {m:log} key (base 10). The derivative needs the natural logarithm, so use the {m:ln} key.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=2^x ln 2}. At {m:x=0}: {m:2^0 ln 2=ln 2=0.693} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="32.2" data-mode="value">
+      <p class="qtext">Find the gradient of {m:y=4*5^x} at {m:x=1}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>The multiplier 4 stays in front of the derivative.</li><li>Differentiate {m:5^x}, then put in {m:x=1}.</li></ol>
+      <ul class="wrong"><li data-if="20">You multiplied 4 by 5 but left out {m:ln 5}. The derivative of {m:5^x} is {m:5^x ln 5}.</li><li data-if="8.05;8.047">You left out the multiplier 4. The curve is {m:4*5^x}, so the gradient is {m:4*5^x ln 5}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=4*5^x ln 5}. At {m:x=1}: {m:4*5*ln 5=20*1.6094=32.2} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3ln2;3ln(2);3*ln2;3*ln(2);ln8;ln(8)" data-mode="value">
+      <p class="qtext">Find the exact gradient of {m:y=2^(3x)} at {m:x=0}. Type it like 5 ln 2.</p>
+      <ol class="ladder"><li>Here the power is {m:3x}, so {m:k=3}.</li><li>At {m:x=0} the power is 0.</li></ol>
+      <ul class="wrong"><li data-if="2.08;2.079;2.0794">That is the decimal value. The question asks for an exact answer, so leave {m:ln 2} in it.</li><li data-if="ln2;ln(2);0.693;0.69">You left out the factor k = 3. The derivative of {m:a^(kx)} is {m:k ln a*a^(kx)}.</li><li data-if="3">You found the factor k = 3 and left out {m:ln 2}. The derivative of {m:2^(3x)} is {m:3 ln 2*2^(3x)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3 ln 2*2^(3x)}. At {m:x=0}: {m:3 ln 2*1=3 ln 2}, which is about 2.08.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which base a does the curve {m:y=a^x} have gradient exactly 1 at the point (0, 1)?</p>
+      <ul class="options">
+        <li data-correct>a = e, which is about 2.718</li>
+        <li data-why="At (0, 1) the gradient of y = 2^x is ln 2, which is about 0.69. That is not 1.">a = 2</li>
+        <li data-why="At (0, 1) the gradient of y = 10^x is ln 10, which is about 2.30. That is not 1.">a = 10</li>
+      </ul>
+      <ol class="ladder"><li>At {m:x=0}, the gradient of {m:a^x} is {m:ln a}.</li><li>Which number has natural logarithm 1?</li></ol>
+      <div class="solution"><p>At {m:x=0} the gradient of {m:a^x} is {m:ln a}. This is 1 when {m:a=e}, because {m:ln e=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The natural logarithm</h2>
+    <p>The {term:natural-logarithm|natural logarithm} {m:ln x} is the inverse of {m:e^x}. Its graph is the graph of {m:y=e^x} reflected in the line {m:y=x}. A reflection in that line swaps across and up. So a tangent with gradient m becomes a tangent with gradient {m:frac(1, m)} (when m is not 0).</p>
+    <figure class="figure-lg">{fig:differentiation-standard-ln-reflection}<figcaption>Look at the point (1, e) on the solid curve and its mirror image (e, 1) on the dashed curve. The tangent at (1, e) has gradient e. The mirror-image tangent at (e, 1) has gradient 1/e. At that point x is e, so the gradient is 1/x.</figcaption></figure>
+    <p>The same reasoning works at every point. A point on {m:y=e^x} with height h has gradient h. Its mirror image on {m:y=ln x} has {m:x=h}, and its gradient is {m:frac(1, h)=frac(1, x)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> differentiating {m:ln x}. <b>[Learn]</b></p>
+      <ul class="tick">
+        <li>For {m:x>0}: {m:frac(d, dx)(ln x)=frac(1, x)}. The function {m:ln x} exists only for {m:x>0}, so the rule is only for those x.</li>
+        <li>A multiple stays: {m:frac(d, dx)(A ln x)=frac(A, x)}.</li>
+        <li>Rewrite with the laws of logs first. For {m:k>0} and {m:x>0}: {m:ln(k x)=ln k+ln x}, and {m:ln k} is a constant, so {m:frac(d, dx)(ln(k x))=frac(1, x)}.</li>
+        <li>For {m:x>0}: {m:ln(x^n)=n ln x}, so {m:frac(d, dx)(ln(x^n))=frac(n, x)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a log and a power</h3>
+      <p>Differentiate {m:y=3 ln x+x^2}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>The derivative of {m:3 ln x} is {m:frac(3, x)}.</li>
+        <li>The derivative of {m:x^2} is {m:2x}, by the power rule.</li>
+        <li>So {m:frac(dy, dx)=frac(3, x)+2x}.</li>
+      </ol>
+      <!-- No figure: this is a short differentiation. The figure above shows the idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple inside the log</h3>
+      <p>Differentiate {m:y=ln(5x)}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Use the product law: {m:ln(5x)=ln 5+ln x}.</li>
+        <li>{m:ln 5} is a constant, so it differentiates to 0.</li>
+        <li>So {m:frac(dy, dx)=frac(1, x)}. The 5 makes no difference to the gradient: it only moves the curve up by {m:ln 5}.</li>
+      </ol>
+      <!-- No figure: this is a short differentiation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power inside the log</h3>
+      <p>Differentiate {m:y=ln(x^4)}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Use the power law: {m:ln(x^4)=4 ln x}.</li>
+        <li>So {m:frac(dy, dx)=frac(4, x)}.</li>
+        <li>A common slip is to write {m:frac(1, x^4)}. That is wrong: the power 4 comes to the front of {m:ln x}, so it goes in the numerator.</li>
+      </ol>
+      <!-- No figure: this is a short differentiation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the gradient has a given value</h3>
+      <p>Find the point on the curve {m:y=ln x} where the gradient is 3. Give exact values.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=frac(1, x)}. Set this equal to 3: {m:frac(1, x)=3}, so {m:x=frac(1, 3)}.</li>
+        <li>The y-coordinate is {m:ln(frac(1, 3))=ln(3^(-1))=-ln 3}.</li>
+        <li>The point is {m:(frac(1, 3), -ln 3)}.</li>
+      </ol>
+      <!-- No figure: this is algebra. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Differentiate {m:y=ln(x^6)+2}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Use the power law: {m:ln(x^6)=}<span class="blank" data-answers="6">___</span> &times; {m:ln x}.</li>
+        <li>The constant 2 differentiates to <span class="blank" data-answers="0">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:ln(x^6)=6 ln x}, so {m:frac(dy, dx)=frac(6, x)+0=frac(6, x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the natural logarithm</h2>
+    <div class="q" data-answers="7/x-3;-3+7/x" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=7 ln x-3x}, for {m:x>0}. Type it like 5/x+2.</p>
+      <ol class="ladder"><li>Differentiate each term on its own.</li><li>The derivative of a term {m:Ax} is the number A.</li></ol>
+      <ul class="wrong"><li data-if="7/x">You left out the second term. The derivative of {m:-3x} is {m:-3}.</li><li data-if="7/x-3x">You did not differentiate {m:-3x}. It gives {m:-3}, so the answer has no x in its second term.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)(7 ln x)=frac(7, x)} and {m:frac(d, dx)(-3x)=-3}. So {m:frac(dy, dx)=frac(7, x)-3}.</p></div>
+    </div>
+    <div class="q" data-answers="1/x" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=ln(7x)}, for {m:x>0}. Type it like 3/x.</p>
+      <ol class="ladder"><li>Use the product law to split {m:ln(7x)} into two logarithms.</li><li>One of them is a constant.</li></ol>
+      <ul class="wrong"><li data-if="7/x">You put the 7 in the numerator. Write {m:ln(7x)=ln 7+ln x}: the 7 is in a constant, which differentiates to 0.</li><li data-if="1/(7x)">You wrote 1 over the whole inside, {m:7x}. Split first: {m:ln(7x)=ln 7+ln x}, and only {m:ln x} gives {m:frac(1, x)}.</li></ul>
+      <div class="solution"><p>{m:ln(7x)=ln 7+ln x}, so {m:frac(dy, dx)=0+frac(1, x)=frac(1, x)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">Find the gradient of {m:y=ln(x^5)} at {m:x=4}. Type only the number.</p>
+      <ol class="ladder"><li>Use the power law to bring the 5 to the front.</li><li>Differentiate, then put in {m:x=2}.</li></ol>
+      <ul class="wrong"><li data-if="0.25;1/4">You found the gradient of {m:ln x}. First write {m:ln(x^5)=5 ln x}, so the gradient is 5 times as big.</li></ul>
+      <div class="solution"><p>{m:ln(x^5)=5 ln x}, so {m:frac(dy, dx)=frac(5, x)}. At {m:x=4}: {m:frac(5, 4)=1.25}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the derivative of {m:y=ln(x^2)}, for {m:x>0}?</p>
+      <ul class="options">
+        <li data-correct>2/x</li>
+        <li data-why="This puts x squared in the denominator of 1/x. The rule is not 1/(inside). Write ln(x^2) = 2 ln x first.">1/x^2</li>
+        <li data-why="This is the derivative of x^2 alone. The logarithm is still there, so write ln(x^2) = 2 ln x and differentiate that.">2x</li>
+      </ul>
+      <ol class="ladder"><li>Use a law of logarithms to bring the power to the front.</li><li>Then differentiate a multiple of {m:ln x}.</li></ol>
+      <div class="solution"><p>{m:ln(x^2)=2 ln x}, so the derivative is {m:frac(2, x)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/8;0.125" data-mode="value">
+      <p class="qtext">On the curve {m:y=ln x}, the gradient is 8 at one point. Find the x-coordinate of the point. Type it like 3/4.</p>
+      <ol class="ladder"><li>Write the gradient function, then set it equal to the given gradient.</li><li>The unknown is in the denominator of a fraction.</li></ol>
+      <ul class="wrong"><li data-if="8">You set x equal to the gradient. The gradient is {m:frac(1, x)}, so the equation is {m:frac(1, x)=8}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(1, x)=8}, so {m:x=frac(1, 8)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Sine and cosine</h2>
+    <p>Look at the curve {m:y=sin x}. At the start it climbs steeply. At the top of the wave it is flat. Then it falls. Its gradient goes from positive to zero to negative, and that is how the cosine curve behaves. The picture marks three tangents.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-sin-gradient}<figcaption>Look at the three tangents. At (0, 0) the gradient is 1, and cos 0 = 1. At (&pi;/2, 1) the tangent is flat, so the gradient is 0, and cos(&pi;/2) = 0. At (&pi;, 0) the gradient is &minus;1, and cos &pi; = &minus;1.</figcaption></figure>
+    <p>At each marked point the gradient of the sine curve is the value of cosine. This is true at every point, as lesson 5 shows. It holds only when x is measured in {term:radian|radians}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> differentiating sine and cosine. <b>[Learn]</b> In radians only.</p>
+      <ul class="tick">
+        <li>{m:frac(d, dx)(sin x)=cos x} and {m:frac(d, dx)(cos x)=-sin x}, for x in radians.</li>
+        <li>For any constant k: {m:frac(d, dx)(sin(k x))=k cos(k x)} and {m:frac(d, dx)(cos(k x))=-k sin(k x)}.</li>
+        <li>A multiple stays: {m:frac(d, dx)(A sin(k x))=A k cos(k x)}.</li>
+        <li>Why the k: the graph of {m:y=sin(k x)} is the graph of {m:y=sin x} stretched parallel to the x-axis by the scale factor {m:frac(1, k)} (for {m:k>0}), so every gradient is multiplied by k.</li>
+        <li>The minus sign belongs to cosine. Differentiating cosine gives a minus sine.</li>
+        <li>Put your calculator in radian mode, with RAD showing, before you find a gradient as a decimal. If x were in degrees, the derivative of {m:sin x} would be about 0.01745 times {m:cos x}. The extra factor is {m:frac(pi, 180)}, and it is why the rules need radians.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple of sin kx</h3>
+      <p>Differentiate {m:y=4 sin(3x)}.</p>
+      <ol class="steps">
+        <li>Here {m:A=4} and {m:k=3}.</li>
+        <li>The derivative of {m:A sin(k x)} is {m:A k cos(k x)}, which is {m:4*3 cos(3x)=12 cos(3x)}.</li>
+        <li>So {m:frac(dy, dx)=12 cos(3x)}. The angle {m:3x} stays the same.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. The figure above shows the idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction in the angle</h3>
+      <p>Differentiate {m:y=3 cos(frac(x, 2))}.</p>
+      <ol class="steps">
+        <li>Write {m:frac(x, 2)} as {m:frac(1, 2)*x}, so {m:k=frac(1, 2)}.</li>
+        <li>The derivative of {m:A cos(k x)} is {m:-A k sin(k x)}, which is {m:-3*frac(1, 2) sin(frac(x, 2))}.</li>
+        <li>So {m:frac(dy, dx)=-frac(3, 2) sin(frac(x, 2))}.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact gradient</h3>
+      <p>Find the exact gradient of {m:y=sin(2x)} at {m:x=frac(pi, 6)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=2 cos(2x)}.</li>
+        <li>At {m:x=frac(pi, 6)}, the angle {m:2x} is {m:frac(pi, 3)}. So the gradient is {m:2 cos(frac(pi, 3))}.</li>
+        <li>{m:cos(frac(pi, 3))=frac(1, 2)}, so the gradient is {m:2*frac(1, 2)=1}.</li>
+      </ol>
+      <!-- No figure: this is a substitution of an exact value. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a gradient as a decimal</h3>
+      <p>Find the gradient of {m:y=3 sin(2x)} at {m:x=1}, to 3 significant figures.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=6 cos(2x)}. At {m:x=1} this is {m:6 cos 2}.</li>
+        <li>Put the calculator in radians. {m:cos 2=-0.4161}, so the gradient is {m:6*(-0.4161)=-2.497}.</li>
+        <li>To 3 significant figures the gradient is {m:-2.50}. The curve is falling there. In degree mode the calculator would show {m:cos 2=0.9994}, which gives the wrong answer 5.996.</li>
+      </ol>
+      <!-- No figure: this is a calculator step. Check that RAD is showing. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: differentiating twice</h3>
+      <p>Find {m:frac(d^2y, dx^2)} for {m:y=sin(2x)}, and show that it equals {m:-4y}.</p>
+      <ol class="steps">
+        <li>The first derivative is {m:frac(dy, dx)=2 cos(2x)}.</li>
+        <li>Differentiate again: {m:frac(d^2y, dx^2)=2*(-2) sin(2x)=-4 sin(2x)}.</li>
+        <li>Since {m:y=sin(2x)}, this is {m:-4y}.</li>
+      </ol>
+      <!-- No figure: this is two differentiations in a row. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Differentiate {m:y=5 cos(4x)} twice.</p>
+      <ol class="steps">
+        <li>The first derivative is {m:frac(dy, dx)=-}<span class="blank" data-answers="20">___</span>{m: sin(4x)}.</li>
+        <li>Differentiate again. The second derivative is {m:frac(d^2y, dx^2)=-}<span class="blank" data-answers="80">___</span>{m: cos(4x)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=-5*4 sin(4x)=-20 sin(4x)}. Then {m:frac(d^2y, dx^2)=-20*4 cos(4x)=-80 cos(4x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sine and cosine</h2>
+    <div class="q" data-answers="14cos(7x);14cos7x" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=2 sin(7x)}. Type it like 5cos(2x).</p>
+      <ol class="ladder"><li>Multiply the number in front by k.</li><li>The derivative of sine is cosine, and the angle stays the same.</li></ol>
+      <ul class="wrong"><li data-if="2cos(7x);2cos7x">You did not multiply by k = 7. The derivative of {m:sin(k x)} is {m:k cos(k x)}.</li><li data-if="-14cos(7x);-14cos7x">The minus sign belongs to cosine. The derivative of sine is plus cosine.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=2*7 cos(7x)=14 cos(7x)}.</p></div>
+    </div>
+    <div class="q" data-answers="-10sin(5x);-10sin5x" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=2 cos(5x)}. Type it like 3sin(2x).</p>
+      <ol class="ladder"><li>Differentiating cosine gives a minus sine.</li><li>Multiply the number in front by k.</li></ol>
+      <ul class="wrong"><li data-if="10sin(5x);10sin5x">You left out the minus sign. The derivative of cosine is minus sine.</li><li data-if="-2sin(5x);-2sin5x">You did not multiply by k = 5. The derivative of {m:cos(k x)} is {m:-k sin(k x)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-2*5 sin(5x)=-10 sin(5x)}.</p></div>
+    </div>
+    <div class="q" data-answers="-3sqrt(3)/2;-3sqrt3/2;-(3sqrt(3))/2;-(3sqrt3)/2;-(3/2)sqrt(3);-(3/2)sqrt3;-1.5sqrt(3);-1.5sqrt3" data-mode="exact">
+      <p class="qtext">Find the exact gradient of {m:y=cos(3x)} at {m:x=frac(pi, 9)}. Type it like 5sqrt(2)/3.</p>
+      <ol class="ladder"><li>Differentiate first. Then work out the angle {m:3x} at the given value of x.</li><li>The angle is one of the standard angles.</li></ol>
+      <ul class="wrong"><li data-if="-2.6;-2.598;-2.5981">That is the decimal value. The question asks for an exact answer, with the root left in.</li><li data-if="3sqrt(3)/2;3sqrt3/2;(3sqrt(3))/2;(3sqrt3)/2">You left out the minus sign. The derivative of cosine is minus sine.</li><li data-if="-sqrt(3)/2;-sqrt3/2">You did not multiply by k = 3. The derivative of {m:cos(k x)} is {m:-k sin(k x)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-3 sin(3x)}. At {m:x=frac(pi, 9)}, {m:3x=frac(pi, 3)}, so the gradient is {m:-3 sin(frac(pi, 3))=-3*frac(sqrt(3), 2)=-frac(3*sqrt(3), 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-4.01" data-mode="value">
+      <p class="qtext">Use your calculator in radians. Find the gradient of {m:y=5 sin x} at {m:x=2.5}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate first. Then put in {m:x=2.5} as a number of radians.</li><li>Check that RAD is showing on the calculator.</li></ol>
+      <ul class="wrong"><li data-if="5;5.00;4.995">Your calculator was in degree mode: {m:cos(2.5deg)} is almost 1. Switch to radians so that RAD shows.</li><li data-if="4.01">You lost the sign. In radians, 2.5 is between {m:frac(pi, 2)} and {m:frac(3*pi, 2)}, so {m:cos 2.5} is negative.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=5 cos x}. At {m:x=2.5}: {m:5 cos 2.5=5*(-0.8011)=-4.01} to 3 significant figures. The curve is falling there.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the derivative of {m:y=sin(frac(x, 2))}?</p>
+      <ul class="options">
+        <li data-correct>&frac12; cos(x/2)</li>
+        <li data-why="You multiplied by 2. Here the angle is x/2, which is (1/2)x, so k = 1/2.">2 cos(x/2)</li>
+        <li data-why="This leaves out the factor k = 1/2. The derivative of sin(kx) is k cos(kx).">cos(x/2)</li>
+      </ul>
+      <ol class="ladder"><li>Write the angle as {m:k x} and say what k is.</li><li>The derivative of {m:sin(k x)} is {m:k cos(k x)}.</li></ol>
+      <div class="solution"><p>Here {m:k=frac(1, 2)}, so the derivative is {m:frac(1, 2) cos(frac(x, 2))}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Sine and cosine from first principles</h2>
+    <p>In Differentiation from first principles you found the derivative as a limit. For {m:f(x)=x^2} the chord gradient simplified to {m:2x+h}, and you let h shrink to 0. Sine and cosine need one more tool: the addition formula for {m:sin(x+h)} and {m:cos(x+h)}. You also need two limits, and the picture shows both.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-limits}<figcaption>Look at the two open points. As h gets close to 0 from either side, the solid curve, sin(h) / h, gets close to 1. The dashed curve, (cos(h) &minus; 1) / h, gets close to 0. Neither curve exists at h = 0 itself, because the denominator would be 0. Here h is in radians.</figcaption></figure>
+    <p>This table shows the same thing with numbers. Each value is to 5 decimal places, and h is in radians.</p>
+    <table class="data">
+      <thead><tr><th scope="col">{m:h}</th><th scope="col">{m:frac(sin(h), h)}</th><th scope="col">{m:frac(cos(h)-1, h)}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0.1</th><td>0.99833</td><td>&minus;0.04996</td></tr>
+        <tr><th scope="row">0.01</th><td>0.99998</td><td>&minus;0.00500</td></tr>
+        <tr><th scope="row">0.001</th><td>1.00000</td><td>&minus;0.00050</td></tr>
+      </tbody>
+    </table>
+    <p>The first column of numbers heads towards 1 and the second heads towards 0. These come from the small-angle approximations in <a href="radians.html">Radians, arcs and sectors</a>: for a small angle h in radians, {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)}. Then {m:frac(sin(h), h)~=frac(h, h)=1}, and {m:frac(cos(h)-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}, which heads towards 0. The second limit follows exactly from the first: {m:frac(cos(h)-1, h)=frac(-2 sin^2(frac(h, 2)), h)=-sin(frac(h, 2))*frac(sin(frac(h, 2)), frac(h, 2))}, which heads towards {m:0*1=0}. A complete proof of the first limit squeezes {m:sin(h)} between two areas. It is in the "Why it works" part of that page.</p>
+    <span id="proof-derivative-of-sin"></span>
+    <div class="key">
+      <p><b>Proof you should be able to write:</b> the derivative of {m:sin x}, from first principles. <b>[Learn]</b> the result. The specifications ask you to be able to prove it from first principles.</p>
+      <ol class="steps">
+        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=sin x}.</li>
+        <li>Use the addition formula: {m:sin(x+h)=sin x cos(h)+cos x sin(h)}. Then {m:sin(x+h)-sin x=sin x(cos(h)-1)+cos x sin(h)}.</li>
+        <li>Divide by h: {m:frac(sin(x+h)-sin x, h)=sin x*frac(cos(h)-1, h)+cos x*frac(sin(h), h)}.</li>
+        <li>For h in radians, as {m:h -> 0}: {m:frac(sin(h), h) -> 1} and {m:frac(cos(h)-1, h) -> 0}. State that you are using {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)} for small h.</li>
+        <li>So the gradient of the chord heads towards {m:sin x*0+cos x*1=cos x}. Therefore {m:frac(d, dx)(sin x)=cos x}.</li>
+      </ol>
+    </div>
+    <span id="proof-derivative-of-cos"></span>
+    <div class="key">
+      <p><b>Proof you should be able to write:</b> the derivative of {m:cos x}, from first principles.</p>
+      <ol class="steps">
+        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos(h)-sin x sin(h)}. Then {m:cos(x+h)-cos x=cos x(cos(h)-1)-sin x sin(h)}.</li>
+        <li>Divide by h: {m:frac(cos(x+h)-cos x, h)=cos x*frac(cos(h)-1, h)-sin x*frac(sin(h), h)}.</li>
+        <li>As {m:h -> 0}, with h in radians, this heads towards {m:cos x*0-sin x*1=-sin x}.</li>
+        <li>Therefore {m:frac(d, dx)(cos x)=-sin x}.</li>
+      </ol>
+      <p>The proofs need radians because the limit {m:frac(sin(h), h) -> 1} holds only for h in radians. In degrees the limit is {m:frac(pi, 180)}, about 0.01745, and every result gets that extra factor.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking with a chord</h3>
+      <p>Check the result {m:frac(d, dx)(sin x)=cos x} at {m:x=1}, by finding a chord gradient with {m:h=0.001}. Use radians.</p>
+      <ol class="steps">
+        <li>To 7 decimal places, {m:sin(1.001)=0.8420109} and {m:sin 1=0.8414710}.</li>
+        <li>The chord gradient is {m:frac(0.8420109-0.8414710, 0.001)=frac(0.0005399, 0.001)=0.5399}.</li>
+        <li>The exact gradient is {m:cos 1=0.5403}. The two agree to 3 significant figures, which is 0.540, and the chord gradient gets closer as h gets smaller.</li>
+      </ol>
+      <!-- No figure: this is a numerical check. The figure above shows the two limits. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the limits from small angles</h3>
+      <p>Use {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)} to explain why {m:frac(cos(h)-1, h)} heads towards 0 as h gets small.</p>
+      <ol class="steps">
+        <li>{m:cos(h)-1~=-frac(h^2, 2)}.</li>
+        <li>So {m:frac(cos(h)-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}. Cancel one h, which is allowed because {m:h != 0}.</li>
+        <li>As h gets close to 0, {m:-frac(h, 2)} gets close to 0. So the limit is 0.</li>
+      </ol>
+      <!-- No figure: this is algebra. The figure above shows the same limit as a curve. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a limit with a multiple of h</h3>
+      <p>Find the number that {m:frac(sin(3h), 2h)} heads towards as {m:h -> 0}, for h in radians.</p>
+      <ol class="steps">
+        <li>Write {m:frac(sin(3h), 2h)=frac(3, 2)*frac(sin(3h), 3h)}.</li>
+        <li>As {m:h -> 0}, the angle {m:3h} also heads to 0, so {m:frac(sin(3h), 3h) -> 1}.</li>
+        <li>So the limit is {m:frac(3, 2)*1=frac(3, 2)}.</li>
+      </ol>
+      <!-- No figure: this is algebra. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the number that {m:frac(sin(10h), 4h)} heads towards as {m:h -> 0}, for h in radians.</p>
+      <ol class="steps">
+        <li>Write {m:frac(sin(10h), 4h)=frac(10, 4)*frac(sin(10h), 10h)}.</li>
+        <li>As {m:h -> 0}, the angle {m:10h} also heads to 0, so {m:frac(sin(10h), 10h) -> }<span class="blank" data-answers="1">___</span>.</li>
+        <li>So the limit is {m:frac(10, 4)} times that number, which is <span class="blank" data-answers="5/2;2.5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The limit is {m:frac(10, 4)=frac(5, 2)}. The idea is to make the angle inside the sine match the denominator.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: first principles for sine and cosine</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. What number does B head towards as {m:h -> 0}, for h in radians? Type only the number.</p>
+      <ol class="ladder"><li>Use the small-angle approximation for {m:sin(h)}.</li><li>Then cancel h.</li></ol>
+      <ul class="wrong"><li data-if="0">That is the number that A heads towards. For B, the numerator {m:sin(h)} is close to h, so {m:frac(sin(h), h)} is close to {m:frac(h, h)}.</li></ul>
+      <div class="solution"><p>{m:sin(h)~=h}, so {m:frac(sin(h), h)~=1}. B heads towards 1.</p></div>
+    </div>
+    <div class="q" data-answers="cos(x);cosx;cos x" data-mode="exact">
+      <p class="qtext">This carries on from the last question. In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. As {m:h -> 0}, A heads towards 0. What does the whole chord gradient head towards? Your answer is the derivative of {m:sin x}, written in terms of x. Type it like 3sin(x).</p>
+      <ol class="ladder"><li>A heads towards 0. B heads towards the number you found in the last question.</li><li>Then put those two numbers into the chord gradient.</li></ol>
+      <ul class="wrong"><li data-if="-sin(x);-sinx;-sin x">That is the derivative of cosine. The chord for sine heads towards {m:sin x*0+cos x*1}.</li><li data-if="sin(x);sinx;sin x">That is the original function. A goes to 0, so the {m:sin x} term disappears, and B goes to 1, so the {m:cos x} term stays.</li></ul>
+      <div class="solution"><p>A heads towards 0 and B heads towards 1, so the chord gradient heads towards {m:sin x*0+cos x*1=cos x}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.907" data-mode="value">
+      <p class="qtext">Use radians. Find the gradient of the chord of {m:y=cos x} from {m:x=2} to {m:x=2.01}, that is {m:frac(cos(2.01)-cos 2, 0.01)}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Put the calculator in radians and keep every digit until the end.</li><li>The numerator is a small number, so use all of the digits that the calculator shows.</li></ol>
+      <ul class="wrong"><li data-if="-0.909">That is the exact gradient of the curve, {m:-sin 2}. The chord gradient with {m:h=0.01} is a little different.</li><li data-if="0.907">You lost the sign. The curve {m:y=cos x} is falling at {m:x=2}, so the chord gradient is negative.</li></ul>
+      <div class="solution"><p>{m:cos(2.01)=-0.4252189} and {m:cos 2=-0.4161468}, to 7 decimal places. The numerator is {m:-0.0090721}, so the chord gradient is {m:frac(-0.0090721, 0.01)=-0.907} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7/2;3.5" data-mode="value">
+      <p class="qtext">For h in radians, find the number that {m:frac(sin(7h), 2h)} heads towards as {m:h -> 0}. Type it like 5/6.</p>
+      <ol class="ladder"><li>Write the fraction as a number times {m:frac(sin(7h), 7h)}.</li><li>The angle inside the sine matches the denominator of that second fraction.</li></ol>
+      <ul class="wrong"><li data-if="7">You forgot the 2 in the denominator. {m:frac(sin(7h), 2h)=frac(7, 2)*frac(sin(7h), 7h)}.</li><li data-if="2/7">You turned the fraction upside down. The 7 comes from the angle in the numerator, and the 2 is in the denominator.</li></ul>
+      <div class="solution"><p>{m:frac(sin(7h), 2h)=frac(7, 2)*frac(sin(7h), 7h)}, and {m:frac(sin(7h), 7h) -> 1}. So the limit is {m:frac(7, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why must h be in radians in the first-principles proof for {m:sin x}?</p>
+      <ul class="options">
+        <li data-correct>The limit of sin(h) / h is 1 only when h is in radians. In degrees it is about 0.01745</li>
+        <li data-why="The addition formula is true in any unit, as long as both sides use the same one. The problem is the limit of sin(h) / h.">The addition formula for sin(x + h) is different in degrees</li>
+        <li data-why="The limit does exist in degrees. It is about 0.01745 instead of 1, and that extra factor spoils the result.">The limit of sin(h) / h does not exist in degrees</li>
+      </ul>
+      <ol class="ladder"><li>Look at the number that {m:frac(sin(h), h)} heads towards.</li><li>Compare radians with degrees.</li></ol>
+      <div class="solution"><p>The proof uses {m:frac(sin(h), h) -> 1}, which is true for h in radians. In degrees the limit is {m:frac(pi, 180)}, so the result would carry that extra factor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Tangent</h2>
+    <p>The last standard function is {m:tan x}. Its derivative is written with the {term:secant-function|secant}, {m:sec x}, which means {m:frac(1, cos x)}. So {m:sec^2 x} means {m:(sec x)^2=frac(1, cos^2 x)}. You only need that notation here. <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a> covers secant in full.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-tan-gradient}<figcaption>Look at the two tangents on the branch of tan x between the asymptotes. At (0, 0) the gradient is 1. At (&pi;/4, 1) the curve is steeper and the gradient is 2. The gradient is bigger as the curve nears an asymptote.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> differentiating tangent. <b>[Given]</b> In radians only.</p>
+      <ul class="tick">
+        <li>{m:frac(d, dx)(tan x)=sec^2 x=frac(1, cos^2 x)}, wherever {m:cos x != 0}.</li>
+        <li>For any constant k: {m:frac(d, dx)(tan(k x))=k sec^2(k x)}, wherever {m:cos(k x) != 0}.</li>
+        <li>A multiple stays: {m:frac(d, dx)(A tan(k x))=A k sec^2(k x)}.</li>
+        <li>Since {m:sec^2(k x)=frac(1, cos^2(k x))} is positive wherever it exists, the gradient of {m:tan(k x)} has the same sign as k. For {m:k>0}, each branch of {m:tan(k x)} rises all the way.</li>
+        <li>To find {m:sec^2} of an angle, work out the cosine, square it, then take 1 divided by that. {m:sec^2(frac(pi, 4))=frac(1, (1/sqrt(2))^2)=2}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tan 3x</h3>
+      <p>Differentiate {m:y=tan(3x)}.</p>
+      <ol class="steps">
+        <li>Here {m:k=3}.</li>
+        <li>The derivative of {m:tan(k x)} is {m:k sec^2(k x)}, so {m:frac(dy, dx)=3 sec^2(3x)}.</li>
+        <li>This is also {m:frac(3, cos^2(3x))}, for the values of x where {m:cos(3x) != 0}.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. The figure above shows the idea. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact gradient</h3>
+      <p>Find the exact gradient of {m:y=tan x} at {m:x=frac(pi, 4)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=sec^2 x=frac(1, cos^2 x)}.</li>
+        <li>{m:cos(frac(pi, 4))=frac(1, sqrt(2))}, so {m:cos^2(frac(pi, 4))=frac(1, 2)}.</li>
+        <li>So the gradient is {m:frac(1, 1/2)=2}. This is the steeper tangent on the figure.</li>
+      </ol>
+      <!-- No figure: the figure above shows this tangent. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction in the angle</h3>
+      <p>Differentiate {m:y=5 tan(frac(x, 2))}.</p>
+      <ol class="steps">
+        <li>Write {m:frac(x, 2)} as {m:frac(1, 2)*x}, so {m:k=frac(1, 2)}.</li>
+        <li>The derivative is {m:A k sec^2(k x)=5*frac(1, 2) sec^2(frac(x, 2))}.</li>
+        <li>So {m:frac(dy, dx)=frac(5, 2) sec^2(frac(x, 2))}.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple and an angle</h3>
+      <p>Find the exact gradient of {m:y=2 tan(2x)} at {m:x=frac(pi, 8)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=2*2 sec^2(2x)=4 sec^2(2x)}.</li>
+        <li>At {m:x=frac(pi, 8)}, the angle {m:2x} is {m:frac(pi, 4)}, and {m:sec^2(frac(pi, 4))=2}.</li>
+        <li>So the gradient is {m:4*2=8}.</li>
+      </ol>
+      <!-- No figure: this is a substitution of an exact value. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the exact gradient of {m:y=3 tan x} at {m:x=frac(pi, 3)}.</p>
+      <ol class="steps">
+        <li>The derivative of {m:3 tan x} is <span class="blank" data-answers="3">___</span> &times; {m:sec^2 x}.</li>
+        <li>{m:cos(frac(pi, 3))=frac(1, 2)}, so {m:sec^2(frac(pi, 3))=frac(1, (1/2)^2)=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>The gradient is your first answer times your second, which is <span class="blank" data-answers="12">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=3 sec^2 x}. At {m:x=frac(pi, 3)} the cosine is {m:frac(1, 2)}, so {m:sec^2=4} and the gradient is {m:3*4=12}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tangent</h2>
+    <div class="q" data-answers="5sec^2(5x);5sec&sup2;(5x);5/cos^2(5x);5/(cos(5x))^2;5(sec(5x))^2" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=tan(5x)}. Type it like 3sec^2(2x).</p>
+      <ol class="ladder"><li>Multiply by k. The derivative of tangent is secant squared.</li><li>The angle {m:5x} stays inside the secant.</li></ol>
+      <ul class="wrong"><li data-if="sec^2(5x);sec&sup2;(5x)">You left out the factor k = 5. The derivative of {m:tan(k x)} is {m:k sec^2(k x)}.</li><li data-if="5sec(5x)">You did not square the secant. The derivative of tangent is {m:sec^2}, not {m:sec}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=5 sec^2(5x)}, which is also {m:frac(5, cos^2(5x))}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Find the exact gradient of {m:y=tan(7x)} at {m:x=frac(pi, 28)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate first. Then work out the angle {m:7x} at the given value of x.</li><li>The angle is a standard angle. Find {m:sec^2} of it.</li></ol>
+      <ul class="wrong"><li data-if="7sqrt(2);7sqrt2;9.9;9.899">You did not square the secant. {m:sec(frac(pi, 4))=sqrt(2)}, but the derivative needs {m:sec^2}, which is 2.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=7 sec^2(7x)}. At {m:x=frac(pi, 28)}, {m:7x=frac(pi, 4)} and {m:sec^2(frac(pi, 4))=2}. So the gradient is {m:7*2=14}.</p></div>
+    </div>
+    <div class="q" data-answers="3.43" data-mode="value">
+      <p class="qtext">Use your calculator in radians. Find the gradient of {m:y=tan x} at {m:x=1}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>The gradient function is {m:sec^2 x=frac(1, cos^2 x)}.</li><li>Find {m:cos 1}, square it, then divide 1 by the result. Check that RAD is showing.</li></ol>
+      <ul class="wrong"><li data-if="1.56;1.557">That is {m:tan 1}, the height of the curve. The gradient is {m:sec^2 1=frac(1, cos^2 1)}.</li><li data-if="1;1.00">Your calculator was in degree mode: {m:cos(1deg)} is almost 1. Switch to radians so that RAD shows.</li></ul>
+      <div class="solution"><p>{m:sec^2 1=frac(1, cos^2 1)=frac(1, 0.5403^2)=3.43} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is the gradient of {m:y=tan x} never negative, at the values of x where the curve exists?</p>
+      <ul class="options">
+        <li data-correct>The gradient is 1/cos&sup2;x, which is positive wherever it exists</li>
+        <li data-why="The value of tan x is negative for x between &minus;&pi;/2 and 0. The gradient there is still positive.">Because tan x itself is always positive</li>
+        <li data-why="The gradient of tan x is sec&sup2;x. At x = &minus;&pi;/4, tan x is &minus;1 but the gradient is 2.">Because the gradient of tan x is tan x</li>
+      </ul>
+      <ol class="ladder"><li>Write the gradient function.</li><li>What do you know about the square of any number that is not 0?</li></ol>
+      <div class="solution"><p>The gradient is {m:sec^2 x=frac(1, cos^2 x)}. A square is not negative, and {m:cos x != 0} where the curve exists, so the gradient is positive.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the exact gradient of {m:y=3 tan x} at {m:x=frac(pi, 6)}. Type only the number.</p>
+      <ol class="ladder"><li>The derivative of {m:tan x} is {m:sec^2 x}. Find the cosine of the angle first.</li><li>Square the cosine, then divide 1 by the result.</li></ol>
+      <ul class="wrong"><li data-if="9/4;2.25">You used {m:cos^2} instead of {m:sec^2}. The derivative needs {m:frac(1, cos^2 x)}, not {m:cos^2 x}.</li><li data-if="2sqrt(3);2sqrt3;3.46;3.464">You did not square the secant. {m:sec(frac(pi, 6))=frac(2, sqrt(3))}, but the derivative needs {m:sec^2}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3 sec^2 x}. At {m:x=frac(pi, 6)}, {m:cos(frac(pi, 6))=frac(sqrt(3), 2)}, so {m:cos^2=frac(3, 4)} and {m:sec^2=frac(4, 3)}. So the gradient is {m:3*frac(4, 3)=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Putting the results together</h2>
+    <p>You now have a derivative for each standard function. Real questions mix them. Differentiate term by term. If a law of indices or of logarithms makes a term simpler, use it first. Then use the gradient function to find a gradient, or to solve an equation.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the standard derivatives, with the conditions each one needs.</p>
+      <table class="data">
+        <thead><tr><th scope="col">Function</th><th scope="col">Derivative</th><th scope="col">Conditions</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{m:e^(kx)} <b>[Learn]</b></th><td>{m:k*e^(kx)}</td><td>any constant k</td></tr>
+          <tr><th scope="row">{m:a^(kx)} <b>[Rebuild]</b></th><td>{m:k ln a*a^(kx)}</td><td>{m:a>0}, {m:a != 1}, any constant k</td></tr>
+          <tr><th scope="row">{m:ln x} <b>[Learn]</b></th><td>{m:frac(1, x)}</td><td>{m:x>0}</td></tr>
+          <tr><th scope="row">{m:sin(k x)} <b>[Learn]</b></th><td>{m:k cos(k x)}</td><td>x in radians</td></tr>
+          <tr><th scope="row">{m:cos(k x)} <b>[Learn]</b></th><td>{m:-k sin(k x)}</td><td>x in radians</td></tr>
+          <tr><th scope="row">{m:tan(k x)} <b>[Given]</b></th><td>{m:k sec^2(k x)}</td><td>x in radians, {m:cos(k x) != 0}</td></tr>
+        </tbody>
+      </table>
+      <ul class="tick">
+        <li>Differentiate each term on its own. A constant multiplier stays. A constant term gives 0.</li>
+        <li>Use the laws of indices and of logarithms first when they simplify a term, as in {m:e^(x+3)=e^3*e^x} and {m:ln(5x)=ln 5+ln x}.</li>
+        <li>To find where the gradient is a given number, set the gradient function equal to it and solve. A point where the gradient is 0 is a {term:stationary-point}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: term by term</h3>
+      <p>Differentiate {m:f(x)=2e^(3x)-5 sin(2x)+4 ln x}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>The three terms use three different rules.</li>
+        <li>{m:frac(d, dx)(2e^(3x))=6e^(3x)}, {m:frac(d, dx)(-5 sin(2x))=-10 cos(2x)} and {m:frac(d, dx)(4 ln x)=frac(4, x)}.</li>
+        <li>So f&prime;(x) = {m:6e^(3x)-10 cos(2x)+frac(4, x)}.</li>
+      </ol>
+      <!-- No figure: this is a one-line differentiation of three terms. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: expand first</h3>
+      <p>Differentiate {m:y=(e^x+2)^2}.</p>
+      <ol class="steps">
+        <li>The bracket is squared, so expand it: {m:(e^x+2)^2=e^(2x)+4e^x+4}.</li>
+        <li>Differentiate each term: {m:frac(d, dx)(e^(2x))=2e^(2x)}, {m:frac(d, dx)(4e^x)=4e^x} and {m:frac(d, dx)(4)=0}.</li>
+        <li>So {m:frac(dy, dx)=2e^(2x)+4e^x}.</li>
+      </ol>
+      <!-- No figure: this is an expansion followed by a differentiation. -->
+    </div>
+    <figure class="figure-lg">{fig:differentiation-standard-flat-point}<figcaption>The curve falls to its lowest point at (ln 3, &minus;9), where the tangent is flat. It crosses the y-axis at (0, &minus;5). The next worked example finds the lowest point by solving gradient = 0.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: where the gradient is zero</h3>
+      <p>Find the exact coordinates of the point on {m:y=e^(2x)-6e^x} where the gradient is 0.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=2e^(2x)-6e^x=2e^x(e^x-3)}.</li>
+        <li>Set this to 0. The factor {m:2e^x} is never 0, so {m:e^x-3=0}, which gives {m:e^x=3}.</li>
+        <li>Take natural logarithms: {m:x=ln 3}.</li>
+        <li>Then {m:y=e^(2 ln 3)-6e^(ln 3)=9-18=-9}.</li>
+        <li>The point is {m:(ln 3, -9)}. The second derivative is {m:frac(d^2y, dx^2)=4e^(2x)-6e^x}, which at {m:x=ln 3} is {m:36-18=18}. It is positive, so the point is a minimum, as the figure shows (see <a href="differentiation-applications.html">Tangents, normals and stationary points</a>).</li>
+      </ol>
+      <!-- The figure above shows this curve and its lowest point. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rate of change in context</h3>
+      <p>The mass of a drug in the blood is {m:M=80e^(-0.2t)} grams, where t is the time in hours. Find the rate of change of M at {m:t=5}, to 3 significant figures.</p>
+      <ol class="steps">
+        <li>The rate of change is {m:frac(dM, dt)=80*(-0.2)e^(-0.2t)=-16e^(-0.2t)}.</li>
+        <li>At {m:t=5}: {m:-16e^(-1)=-16*0.3679=-5.89}.</li>
+        <li>The mass is falling at 5.89 grams per hour at that time. The negative sign means it is decreasing.</li>
+      </ol>
+      <!-- No figure: this is a differentiation followed by a substitution. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the value of x where the curve {m:y=4x-12 ln x}, for {m:x>0}, has gradient 0.</p>
+      <ol class="steps">
+        <li>The derivative is {m:frac(dy, dx)=4-}<span class="blank" data-answers="12/x;12x^-1">___</span>.</li>
+        <li>Set it to 0 and solve for x: {m:x=}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=4-frac(12, x)}. Setting this to 0 gives {m:frac(12, x)=4}, so {m:x=3}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting the results together</h2>
+    <div class="q" data-answers="10e^(5x)+6/x;6/x+10e^(5x)" data-mode="exact">
+      <p class="qtext">Differentiate {m:y=2e^(5x)+6 ln x}, for {m:x>0}. Type it like 5e^(3x)+2/x.</p>
+      <ol class="ladder"><li>Differentiate each term with its own rule.</li><li>Multiply the 2 by k for the first term.</li></ol>
+      <ul class="wrong"><li data-if="2e^(5x)+6/x">You left out the factor k = 5 in the first term. The derivative of {m:2e^(5x)} is {m:2*5 e^(5x)}.</li><li data-if="10e^(5x)">You left out the second term. The derivative of {m:6 ln x} is {m:frac(6, x)}.</li></ul>
+      <div class="solution"><p>{m:frac(d, dx)(2e^(5x))=10e^(5x)} and {m:frac(d, dx)(6 ln x)=frac(6, x)}. So {m:frac(dy, dx)=10e^(5x)+frac(6, x)}.</p></div>
+    </div>
+    <div class="q" data-answers="2e^(2x)+5e^x;5e^x+2e^(2x);2e^(2x)+5e^(x);5e^(x)+2e^(2x)" data-mode="exact">
+      <p class="qtext">Expand the bracket, then differentiate {m:y=e^x(e^x+5)}. Type it like 5e^(3x)+2e^x.</p>
+      <ol class="ladder"><li>Multiply out the bracket first, using {m:e^x*e^x=e^(2x)}.</li><li>Then differentiate each term.</li></ol>
+      <ul class="wrong"><li data-if="e^(2x)+5e^x">You left out the factor k = 2 for {m:e^(2x)}. Its derivative is {m:2e^(2x)}.</li><li data-if="2e^(2x)+5">The derivative of {m:5e^x} is {m:5e^x}. It does not change, so the answer keeps its {m:e^x}.</li></ul>
+      <div class="solution"><p>{m:e^x(e^x+5)=e^(2x)+5e^x}. So {m:frac(dy, dx)=2e^(2x)+5e^x}.</p></div>
+    </div>
+    <div class="q" data-answers="ln4;ln(4)" data-mode="value">
+      <p class="qtext">Find the exact value of x where the curve {m:y=e^(2x)-8e^x} has gradient 0. Give it as a single logarithm, like ln 5.</p>
+      <ol class="ladder"><li>Differentiate, then factorise the gradient function.</li><li>The factor {m:e^x} is never 0.</li></ol>
+      <ul class="wrong"><li data-if="1.39;1.386;1.3863">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li><li data-if="2ln2;2ln(2)">That is the right value, but the question asks for a single logarithm: {m:2 ln 2=ln 4}.</li><li data-if="ln8;ln(8);2.08;2.079">You left out the factor k = 2 when you differentiated {m:e^(2x)}. The gradient function is {m:2e^(2x)-8e^x}, not {m:e^(2x)-8e^x}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=2e^(2x)-8e^x=2e^x(e^x-4)}. The factor {m:2e^x} is never 0, so {m:e^x=4} and {m:x=ln 4}. This is about 1.386.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The curve {m:y=x^2-8 ln x}, for {m:x>0}, has a point where the gradient is 0. Find the x-coordinate. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate, set the gradient to 0, and multiply through by x.</li><li>Check the answer against the domain: {m:ln x} needs {m:x>0}.</li></ol>
+      <ul class="wrong"><li data-if="-2 or 2;2 or -2">The equation {m:x^2=4} has two solutions, but {m:ln x} exists only for {m:x>0}. So {m:x=-2} is not on the curve: reject it.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=2x-frac(8, x)=0}, so {m:2x^2=8} and {m:x^2=4}. Since {m:x>0}, {m:x=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is {m:frac(d, dx)(e^2)}?</p>
+      <ul class="options">
+        <li data-correct>0</li>
+        <li data-why="The number e^2 is about 7.39. It is a constant, so its gradient is 0. It is not a function of x.">e^2</li>
+        <li data-why="This treats e as the variable and uses the power rule. But e is a fixed number, about 2.718, not a variable.">2e</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:e^2} a function of x, or a number?</li><li>What is the derivative of any constant?</li></ol>
+      <div class="solution"><p>{m:e^2} is a constant, about 7.39. A constant has gradient 0 at every point, so the derivative is 0.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a derivative back to the function</h2>
+    <p>You have turned a function into its derivative. Now go the other way: start from a derivative and find a function that has it. Each direction undoes the other. Going backwards is called integration, and you will meet it in Integrating standard functions.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>Differentiate a function. The derivative of {m:sin(2x)} is {m:2 cos(2x)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Start from the derivative and ask which function it came from. {m:2 cos(2x)} came from {m:sin(2x)}. A constant disappears when you differentiate, so {m:sin(2x)+5} also has the derivative {m:2 cos(2x)}. Any one answer is enough here.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a derivative to a function</h3>
+      <p>Find a function whose derivative is {m:6e^(2x)}.</p>
+      <ol class="steps">
+        <li>The derivative of {m:e^(2x)} is {m:2e^(2x)}. That is a third of what you want.</li>
+        <li>Multiply by 3: the derivative of {m:3e^(2x)} is {m:3*2 e^(2x)=6e^(2x)}.</li>
+        <li>So {m:3e^(2x)} works. Check by differentiating it: you get {m:6e^(2x)}. To go backwards, divide by k. To go forwards, multiply by k.</li>
+      </ol>
+      <!-- No figure: this is a reverse of a one-line differentiation. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4e^(3x);4e^(3x)+c" data-mode="exact">
+      <p class="qtext">A function has derivative {m:12e^(3x)}. Write down one such function. Type it like 5e^(2x). Leave out any + c.</p>
+      <ol class="ladder"><li>Going backwards means dividing by k, where the power is {m:k x}.</li><li>Check your answer by differentiating it.</li></ol>
+      <ul class="wrong"><li data-if="36e^(3x)">You multiplied by 3, which differentiates again. To go backwards, divide by 3.</li><li data-if="12e^(3x)">That is the derivative itself. Differentiate your answer to check: it would give {m:36e^(3x)}.</li></ul>
+      <div class="solution"><p>The derivative of {m:4e^(3x)} is {m:4*3 e^(3x)=12e^(3x)}. So {m:4e^(3x)} is one answer. Adding any constant also works.</p></div>
+    </div>
+    <div class="q" data-answers="&frac12;sin(2x);1/2sin2x;(1/2)sin(2x);sin(2x)/2;0.5sin(2x);1/2sin(2x);(1/2)sin2x;sin2x/2;0.5sin2x;(1/2)sin(2x)+c;sin(2x)/2+c" data-mode="exact">
+      <p class="qtext">A function has derivative {m:cos(2x)}. Write down one such function. Type it like 3sin(4x). Leave out any + c.</p>
+      <ol class="ladder"><li>Which function differentiates to a cosine?</li><li>The k = 2 comes down when you differentiate, so it must be divided out first.</li></ol>
+      <ul class="wrong"><li data-if="2sin(2x);2sin2x">You multiplied by 2. The derivative of {m:2 sin(2x)} is {m:4 cos(2x)}, not {m:cos(2x)}. To go backwards, divide by 2.</li><li data-if="sin(2x);sin2x">The derivative of {m:sin(2x)} is {m:2 cos(2x)}, which is twice what you want. Divide by 2.</li><li data-if="-(1/2)sin(2x);-sin(2x)/2;-0.5sin(2x)">The derivative of sine is plus cosine, so no minus sign is needed. Check: the derivative of {m:-frac(1, 2) sin(2x)} is {m:-cos(2x)}.</li></ul>
+      <div class="solution"><p>The derivative of {m:sin(2x)} is {m:2 cos(2x)}, so {m:frac(1, 2) sin(2x)} has derivative {m:cos(2x)}.</p></div>
+    </div>
+    <div class="q" data-answers="5ln(x);5lnx;5ln x;ln(x^5);5ln(x)+c" data-mode="value">
+      <p class="qtext">A function has derivative {m:frac(5, x)}, for {m:x>0}. Write down one such function. Type it like 2ln(x). Leave out any + c.</p>
+      <ol class="ladder"><li>Which function has the derivative {m:frac(1, x)}?</li><li>A constant multiplier is carried through.</li></ol>
+      <ul class="wrong"><li data-if="ln(5x);ln5x">The derivative of {m:ln(5x)} is {m:frac(1, x)}, because {m:ln(5x)=ln 5+ln x}. The 5 is not carried over.</li></ul>
+      <div class="solution"><p>The derivative of {m:5 ln x} is {m:frac(5, x)}, for {m:x>0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which function has the derivative {m:-3 sin(3x)}?</p>
+      <ul class="options">
+        <li data-correct>cos(3x)</li>
+        <li data-why="The derivative of sin(3x) is 3 cos(3x). That is a cosine, not a minus sine.">sin(3x)</li>
+        <li data-why="The derivative of &minus;cos(3x) is plus 3 sin(3x). The sign is wrong.">&minus;cos(3x)</li>
+      </ul>
+      <ol class="ladder"><li>Which of sine and cosine differentiates to a minus sine?</li><li>Then check that the factor k = 3 comes down.</li></ol>
+      <div class="solution"><p>The derivative of {m:cos(3x)} is {m:-3 sin(3x)}, which is what the question gives.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;{m:y=e^(3x)}, so {m:frac(dy, dx)=3x*e^(3x-1)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She used the power rule. The variable is in the power, so the derivative is 3e^(3x)</li>
+        <li data-why="Among the curves y = a^x, only y = e^x is its own derivative. For e^(3x) the factor k = 3 comes down in front.">The answer should be e^(3x), the same as y</li>
+        <li data-why="Taking 1 off the power belongs to the power rule for x^n. It has no place in the derivative of e^(kx).">The answer should be 3e^(3x&minus;1)</li>
+      </ul>
+      <ol class="ladder"><li>Is the variable in the base or in the power?</li><li>Which rule is for {m:e^(kx)}?</li></ol>
+      <div class="solution"><p>The power rule is for {m:x^n}, where the variable is in the base. For {m:e^(3x)} the derivative is {m:3e^(3x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:y=2^x}, so {m:frac(dy, dx)=2^x}. Every exponential is its own derivative.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the factor ln 2. The derivative is 2^x ln 2</li>
+        <li data-why="That is the power rule, and it does not apply when the variable is in the power.">He should have used x &times; 2^(x&minus;1)</li>
+        <li data-why="Among the curves y = a^x, only y = e^x is its own derivative. At x = 0 the curve y = 2^x has gradient ln 2, about 0.69, not 1.">Nothing: it is correct</li>
+      </ul>
+      <ol class="ladder"><li>At {m:x=0} the curve {m:y=2^x} has height 1. What is its gradient?</li><li>Which base makes the gradient at that point exactly 1?</li></ol>
+      <div class="solution"><p>The derivative of {m:a^x} is {m:a^x ln a}. For {m:a=2} this is {m:2^x ln 2}. Among the curves {m:y=a^x}, only {m:y=e^x} has {m:ln e=1}, so only it is its own derivative.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cam says:</b> &ldquo;{m:frac(d, dx)(ln(3x))=frac(3, x)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>ln(3x) = ln 3 + ln x, and ln 3 is a constant, so the derivative is 1/x</li>
+        <li data-why="At x = 1 the function ln(3x) = ln 3 + ln x has gradient 1, but 1/(3x) is 1/3 there.">It should be 1/(3x)</li>
+        <li data-why="At x = 1 the formula gives 3. But ln(3x) = ln 3 + ln x, and the constant ln 3 does not change the gradient: it is 1 there.">Nothing: it is correct</li>
+      </ul>
+      <ol class="ladder"><li>Use the product law to split the logarithm.</li><li>What is the derivative of the constant {m:ln 3}?</li></ol>
+      <div class="solution"><p>{m:ln(3x)=ln 3+ln x}. The constant {m:ln 3} gives 0, so the derivative is {m:frac(1, x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> &ldquo;{m:frac(d, dx)(cos(2x))=2 sin(2x)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The derivative of cosine has a minus sign. The answer is &minus;2 sin(2x)</li>
+        <li data-why="The factor k = 2 does come down: the derivative of cos(kx) is &minus;k sin(kx).">It should be &minus;sin(2x), with no 2</li>
+        <li data-why="The derivative of cosine is a sine, not a cosine. The derivative of sin(2x) is 2 cos(2x).">It should be 2 cos(2x)</li>
+      </ul>
+      <ol class="ladder"><li>Compare with the rule for {m:cos(k x)}.</li><li>Look at the sign.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(cos(k x))=-k sin(k x)}. With {m:k=2} this is {m:-2 sin(2x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> &ldquo;The gradient of {m:y=sin x} at {m:x=2} is {m:cos 2=0.9994}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>His calculator was in degree mode. In radians cos 2 = &minus;0.416</li>
+        <li data-why="The derivative of sine is plus cosine, so cos 2 is the right function. The problem is the unit.">He should have used &minus;sin 2</li>
+        <li data-why="It matters a lot. cos 2 in degrees is 0.9994, but x = 2 is in radians, where cos 2 = &minus;0.416.">Nothing: the calculator mode does not matter here</li>
+      </ul>
+      <ol class="ladder"><li>The rule {m:frac(d, dx)(sin x)=cos x} needs x in radians.</li><li>Check what the calculator shows on the screen.</li></ol>
+      <div class="solution"><p>The derivative is {m:cos x}, with x in radians. {m:cos 2=-0.416} in radian mode. The value 0.9994 is {m:cos(2deg)}, from degree mode.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> &ldquo;{m:frac(d, dx)(tan(2x))=sec^2(2x)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She left out the factor k = 2. The answer is 2 sec^2(2x)</li>
+        <li data-why="The secant is squared in the derivative of tangent. The rule is k sec^2(kx).">It should be 2 sec(2x)</li>
+        <li data-why="The angle inside stays as 2x. The rule is k sec^2(kx), which keeps the angle kx.">It should be sec^2(x)</li>
+      </ul>
+      <ol class="ladder"><li>Compare with the rule for {m:tan(k x)}.</li><li>What multiplies the secant?</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(tan(k x))=k sec^2(k x)}. With {m:k=2} this is {m:2 sec^2(2x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Let {m:f(x)=3 sin(2x)+4e^(x/2)}. Find f&prime;(0). Type only the number.</p>
+      <ol class="ladder"><li>Differentiate each term with its own rule, then put in {m:x=0}.</li><li>At {m:x=0}, {m:cos 0=1} and {m:e^0=1}.</li></ol>
+      <ul class="wrong"><li data-if="6">You found the gradient of the sine term only. The exponential term also has a gradient at {m:x=0}.</li><li data-if="10">You left out the factor k = 1/2 in the second term. The derivative of {m:4e^(x/2)} is {m:2e^(x/2)}, not {m:4e^(x/2)}.</li></ul>
+      <div class="solution"><p>f&prime;(x) = {m:6 cos(2x)+2e^(x/2)}. At {m:x=0}: {m:6*1+2*1=8}.</p></div>
+    </div>
+    <div class="q" data-answers="25ln5;25ln(5);25*ln5;25*ln(5)" data-mode="value">
+      <p class="qtext">Find the exact gradient of {m:y=5^x} at {m:x=2}. Type it like 5 ln 2.</p>
+      <ol class="ladder"><li>Differentiate first, then put in the value of x.</li><li>The base appears in two places in the derivative.</li></ol>
+      <ul class="wrong"><li data-if="40.2;40.24;40.236">That is the decimal value. The question asks for an exact answer, so leave {m:ln 5} in it.</li><li data-if="10">You used the power rule, {m:x*5^(x-1)}. The variable is in the power, so use {m:a^x ln a}.</li><li data-if="25">You left out the factor {m:ln 5}. The derivative of {m:5^x} is {m:5^x ln 5}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=5^x ln 5}. At {m:x=2}: {m:5^2 ln 5=25 ln 5}, which is about 40.2.</p></div>
+    </div>
+    <div class="q" data-answers="5/3;1.667" data-mode="value">
+      <p class="qtext">The curve {m:y=5 ln x-3x}, for {m:x>0}, has gradient 0 at one point. Find the x-coordinate. Type it like 7/3.</p>
+      <ol class="ladder"><li>Differentiate each term, then set the gradient function to 0.</li><li>Multiply through by x to clear the fraction.</li></ol>
+      <ul class="wrong"><li data-if="3/5;0.6">You turned the equation over. {m:frac(5, x)-3=0} gives {m:frac(5, x)=3}, so multiplying by x gives {m:5=3x}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(5, x)-3=0}, so {m:frac(5, x)=3} and {m:x=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="7.5;15/2" data-mode="value">
+      <p class="qtext">Find the gradient of {m:y=e^(2x)+e^(-2x)} at {m:x=ln 2}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate each term. The second term has a negative k.</li><li>Use {m:e^(ln a)=a}, and a negative power for the reciprocal.</li></ol>
+      <ul class="wrong"><li data-if="8.5;17/2">You lost a minus sign. With {m:k=-2}, the derivative of {m:e^(-2x)} is {m:-2e^(-2x)}, and it is subtracted.</li><li data-if="8">You found the gradient of the first term only. The second term also contributes to the gradient.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=2e^(2x)-2e^(-2x)}. At {m:x=ln 2}: {m:e^(2 ln 2)=4} and {m:e^(-2 ln 2)=frac(1, 4)}. So the gradient is {m:2*4-2*frac(1, 4)=7.5}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/4 or 5pi/4;pi/4 and 5pi/4;pi/4, 5pi/4;pi/4,5pi/4;&pi;/4 or 5&pi;/4;&pi;/4 and 5&pi;/4;&pi;/4, 5&pi;/4;&pi;/4,5&pi;/4;5pi/4 or pi/4;5pi/4 and pi/4;5pi/4, pi/4;5pi/4,pi/4;5&pi;/4 or &pi;/4;5&pi;/4 and &pi;/4;5&pi;/4, &pi;/4;5&pi;/4,&pi;/4;1/4pi or 5/4pi;1/4pi and 5/4pi;1/4pi, 5/4pi;1/4pi,5/4pi;1/4&pi; or 5/4&pi;;1/4&pi; and 5/4&pi;;1/4&pi;, 5/4&pi;;1/4&pi;,5/4&pi;;5/4pi or 1/4pi;5/4pi and 1/4pi;5/4pi, 1/4pi;5/4pi,1/4pi;5/4&pi; or 1/4&pi;;5/4&pi; and 1/4&pi;;5/4&pi;, 1/4&pi;;5/4&pi;,1/4&pi;" data-mode="exact">
+      <p class="qtext">Let {m:f(x)=sin x+cos x}, for {m:0<=x<=2*pi}. Solve f&prime;(x) = 0. Type your answers like pi/3 or 5pi/6.</p>
+      <ol class="ladder"><li>Differentiate, then write the equation as a tangent equation by dividing by {m:cos x}.</li><li>Tangent repeats every {m:pi}. Check that {m:cos x != 0} at your solutions.</li></ol>
+      <ul class="wrong"><li data-if="pi/4;0.785;0.7854;&pi;/4">That is one solution. The tangent repeats every {m:pi}, so there is another solution in the interval.</li><li data-if="3pi/4 or 7pi/4;3pi/4 and 7pi/4;3pi/4, 7pi/4;3pi/4,7pi/4;3&pi;/4 or 7&pi;/4;3&pi;/4 and 7&pi;/4;3&pi;/4, 7&pi;/4;3&pi;/4,7&pi;/4;7pi/4 or 3pi/4;7pi/4 and 3pi/4;7pi/4, 3pi/4;7pi/4,3pi/4;7&pi;/4 or 3&pi;/4;7&pi;/4 and 3&pi;/4;7&pi;/4, 3&pi;/4;7&pi;/4,3&pi;/4">That solves {m:tan x=-1}. Here {m:cos x-sin x=0}, which gives {m:tan x=1}.</li></ul>
+      <div class="solution"><p>f&prime;(x) = {m:cos x-sin x}. Setting it to 0 gives {m:cos x=sin x}, so {m:tan x=1}. The solutions between 0 and {m:2*pi} are {m:x=frac(pi, 4)} and {m:x=frac(5*pi, 4)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <div class="q" data-answers="2e^(2x)-7e^x;-7e^x+2e^(2x);2e^(2x)-7e^(x);-7e^(x)+2e^(2x)" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=e^(2x)-7e^x+12}. The curve meets the y-axis at the point P. Find {m:frac(dy, dx)}. Type it like 3e^(4x)-2e^x.</p>
+      <figure class="qfig-lg">{fig:differentiation-standard-q-exp}</figure>
+      <ol class="ladder"><li>Differentiate each term. The constant 12 gives 0.</li><li>The first term has k = 2.</li></ol>
+      <ul class="wrong"><li data-if="e^(2x)-7e^x">You left out the factor k = 2 for the first term. The derivative of {m:e^(2x)} is {m:2e^(2x)}.</li><li data-if="2e^(2x)-7">The derivative of {m:-7e^x} is {m:-7e^x}. It does not change, so the answer keeps its {m:e^x}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(d, dx)(e^(2x))=2e^(2x)}, {m:frac(d, dx)(-7e^x)=-7e^x} and {m:frac(d, dx)(12)=0}. So {m:frac(dy, dx)=2e^(2x)-7e^x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2e^(2x)}</li><li><b>A1</b> for {m:2e^(2x)-7e^x}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="ln(7/2);ln(3.5);ln3.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The gradient of the curve {m:y=e^(2x)-7e^x+12} is 0 at one point. Find the exact x-coordinate of this point. Give it as a single logarithm, like ln 5.</p>
+      <ol class="ladder"><li>Set your answer to part (a) equal to 0 and take out a common factor.</li><li>The factor {m:e^x} is never 0.</li></ol>
+      <ul class="wrong"><li data-if="1.25;1.253;1.2528">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li><li data-if="ln(2/7);ln2-ln7;-1.25;-1.253">You turned the fraction upside down. {m:2e^(2x)=7e^x} gives {m:2e^x=7}, so {m:e^x=frac(7, 2)}.</li><li data-if="ln7;ln(7);1.95;1.946">You left out the 2. The equation {m:2e^x-7=0} gives {m:e^x=frac(7, 2)}, not {m:e^x=7}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=2e^(2x)-7e^x=e^x(2e^x-7)}. This is 0 when {m:e^x=frac(7, 2)}, because {m:e^x} is never 0. So {m:x=ln(frac(7, 2))}, which is about 1.253.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:2e^(2x)-7e^x=0}</li><li><b>M1</b> for {m:e^x=frac(7, 2)}</li><li><b>A1</b> for {m:x=ln(frac(7, 2))}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-5x+6;6-5x" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the equation of the tangent to the curve {m:y=e^(2x)-7e^x+12} at the point P, where the curve meets the y-axis. Type it like y=2x+1.</p>
+      <ol class="ladder"><li>P is where {m:x=0}. Put it into the equation of the curve, and into the gradient function.</li><li>A line with gradient m through {m:(0, c)} is {m:y=m x+c}.</li></ol>
+      <ul class="wrong"><li data-if="5x+6">You lost the minus sign in the gradient. At {m:x=0} the gradient is {m:2-7=-5}.</li><li data-if="-5x+12">The y-coordinate of P is not 12. Put {m:x=0} into the whole equation: {m:e^0-7e^0+12=1-7+12=6}.</li></ul>
+      <div class="solution">
+        <p>At P, {m:x=0}, so {m:y=1-7+12=6}. The gradient at P is {m:2e^0-7e^0=2-7=-5}. The line through {m:(0, 6)} with gradient {m:-5} is {m:y=-5x+6}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:y=6} at {m:x=0}</li><li><b>M1</b> for substituting {m:x=0} into {m:frac(dy, dx)} to get {m:-5}</li><li><b>A1</b> for {m:y=-5x+6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3cos(x)-4sin(x);3cosx-4sinx;3cos(x)-4sinx;3cosx-4sin(x);-4sinx+3cos(x);-4sin(x)+3cos(x);3cos x-4sin x;-4sinx+3cosx" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve with equation {m:y=3 sin x+4 cos x}, for {m:0<=x<=2*pi}. Find {m:frac(dy, dx)}. Type it like 5cos(x)+2sin(x).</p>
+      <figure class="qfig-lg">{fig:differentiation-standard-q-wave}</figure>
+      <ol class="ladder"><li>Differentiate each term. Sine and cosine are in radians.</li><li>Differentiating cosine gives a minus sine.</li></ol>
+      <ul class="wrong"><li data-if="3cos(x)+4sin(x);3cosx+4sinx">You lost a minus sign. The derivative of cosine is minus sine, so {m:4 cos x} gives {m:-4 sin x}.</li><li data-if="3sin(x)-4cos(x);3sinx-4cosx">You swapped sine and cosine. The derivative of sine is cosine, and the derivative of cosine is minus sine.</li></ul>
+      <div class="solution">
+        <p>{m:frac(d, dx)(3 sin x)=3 cos x} and {m:frac(d, dx)(4 cos x)=-4 sin x}. So {m:frac(dy, dx)=3 cos x-4 sin x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3 cos x}</li><li><b>A1</b> for {m:3 cos x-4 sin x}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.6435" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] For the curve {m:y=3 sin x+4 cos x}, find the smallest positive value of x for which {m:frac(dy, dx)=0}. Give your answer in radians to 4 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Set the gradient function from part (a) to 0 and rearrange it into an equation for {m:tan x}.</li><li>Put your calculator in radians.</li></ol>
+      <ul class="wrong"><li data-if="36.9;36.87;36.8">Your calculator was in degree mode. The question asks for radians: switch so that RAD shows.</li><li data-if="0.9273;0.927">You solved {m:tan x=frac(4, 3)}. The equation {m:3 cos x=4 sin x} gives {m:tan x=frac(sin x, cos x)=frac(3, 4)}.</li></ul>
+      <div class="solution">
+        <p>{m:3 cos x-4 sin x=0}, so {m:3 cos x=4 sin x} and {m:tan x=frac(3, 4)}. Then {m:x=tan^(-1)(0.75)=0.6435} to 4 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:3 cos x-4 sin x=0}</li><li><b>M1</b> for {m:tan x=frac(3, 4)}</li><li><b>A1</b> for 0.6435</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5 or 0.927;5 and 0.927;5, 0.927;5,0.927;0.927 or 5;0.927 and 5;0.927, 5;0.927,5;5 or 0.9273;5 and 0.9273;5, 0.9273;0.9273 or 5;0.9273 and 5;0.9273, 5;R=5, alpha=0.927;R=5 and alpha=0.927;R=5, alpha=0.9273;R=5 and alpha=0.9273" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Write {m:3 sin x+4 cos x} in the form {m:R sin(x+alpha)}, where {m:R>0} and {m:0<alpha<frac(pi, 2)}. Give R, and give {m:alpha} in radians to 3 significant figures. Type the two numbers like 2 and 0.5.</p>
+      <ol class="ladder"><li>Expand {m:R sin(x+alpha)} with an addition formula. Compare the numbers in front of {m:sin x} and {m:cos x}.</li><li>You get two equations, for {m:R cos alpha} and {m:R sin alpha}.</li></ol>
+      <ul class="wrong"><li data-if="5 or 53.1;5, 53.1;53.1 or 5;53.1, 5">Your calculator was in degree mode. The question asks for {m:alpha} in radians.</li><li data-if="5 or 0.644;5, 0.644;0.644 or 5;0.644, 5">You used {m:tan alpha=frac(3, 4)}. Here {m:R cos alpha=3} and {m:R sin alpha=4}, so {m:tan alpha=frac(4, 3)}.</li></ul>
+      <div class="solution">
+        <p>{m:R sin(x+alpha)=R cos alpha sin x+R sin alpha cos x}. So {m:R cos alpha=3} and {m:R sin alpha=4}. Then {m:R=sqrt(3^2+4^2)=5} and {m:tan alpha=frac(4, 3)}, so {m:alpha=0.927}. Check with part (b): {m:0.6435+0.9273=1.5708=frac(pi, 2)}, where {m:sin(x+alpha)=1}, so the curve is at its greatest height 5.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:R cos alpha=3} and {m:R sin alpha=4}</li><li><b>B1</b> for {m:R=5}</li><li><b>A1</b> for {m:alpha=0.927}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="ln(4/3)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The curve C has equation {m:y=3e^x-4x}. Find the exact x-coordinate of the point on C where the gradient is 0. Give it as a single logarithm, like ln 5.</p>
+      <ol class="ladder"><li>Differentiate, set the gradient function to 0, and rearrange for {m:e^x}.</li><li>Take natural logarithms of both sides.</li></ol>
+      <ul class="wrong"><li data-if="0.288;0.2877;0.29">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li><li data-if="ln(3/4);ln3-ln4;-0.288;-0.2877">You turned the fraction upside down. {m:3e^x-4=0} gives {m:3e^x=4}, so {m:e^x=frac(4, 3)}.</li><li data-if="ln4;ln(4);1.39;1.386">You left out the 3. The equation {m:3e^x=4} gives {m:e^x=frac(4, 3)}, not {m:e^x=4}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=3e^x-4}. Setting it to 0 gives {m:e^x=frac(4, 3)}, so {m:x=ln(frac(4, 3))}, which is about 0.288.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3e^x-4}</li><li><b>M1</b> for {m:e^x=frac(4, 3)}</li><li><b>A1</b> for {m:x=ln(frac(4, 3))}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.85" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the y-coordinate of that point on {m:y=3e^x-4x}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Use the value of {m:e^x} from part (a) for the first term.</li><li>The second term needs the value of x itself.</li></ol>
+      <ul class="wrong"><li data-if="4;4.00">You left out the {m:-4x} term. At the point, {m:3e^x=4} and {m:-4x=-4 ln(frac(4, 3))}, and both are needed.</li><li data-if="1.15;1.151">That is {m:4 ln(frac(4, 3))}, the size of the second term. The first term {m:3e^x=4} is also part of y, and the second term is taken away.</li></ul>
+      <div class="solution">
+        <p>At the point {m:e^x=frac(4, 3)}, so {m:3e^x=4}, and {m:x=ln(frac(4, 3))}. Then {m:y=4-4 ln(frac(4, 3))=4-1.1507=2.85} to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3e^x=4}</li><li><b>M1</b> for {m:-4 ln(frac(4, 3))}</li><li><b>A1</b> for 2.85</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/2;0.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve D has equation {m:y=tan(frac(x, 4))}, for {m:0<=x<2*pi}. Find the exact gradient of D at {m:x=pi}. Type it like 3/5.</p>
+      <ol class="ladder"><li>Write the angle as {m:k x} and say what k is.</li><li>Find {m:sec^2} of the angle that you get at the given value of x.</li></ol>
+      <ul class="wrong"><li data-if="2">You left out the factor k = 1/4. The derivative of {m:tan(k x)} is {m:k sec^2(k x)}.</li><li data-if="1/4;0.25">You used {m:sec^2(frac(pi, 4))=1}. But {m:cos(frac(pi, 4))=frac(1, sqrt(2))}, so {m:sec^2(frac(pi, 4))=2}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=frac(1, 4) sec^2(frac(x, 4))}. At {m:x=pi} the angle is {m:frac(pi, 4)}, and {m:sec^2(frac(pi, 4))=2}. So the gradient is {m:frac(1, 4)*2=frac(1, 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 4) sec^2(frac(x, 4))}</li><li><b>A1</b> for {m:frac(1, 2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="x/2+1-pi/2;1+x/2-pi/2;x/2-pi/2+1;x/2-(pi/2)+1;x/2+1-(pi/2);(x+2-pi)/2;(x-pi+2)/2;x/2+(2-pi)/2;0.5x+1-pi/2;0.5x-pi/2+1;1+0.5x-pi/2;(1/2)x+1-pi/2;(1/2)x-pi/2+1;1/2x+1-pi/2;1/2x-pi/2+1;0.5x+1-0.5pi;x/2+1-&pi;/2;1+x/2-&pi;/2;x/2-&pi;/2+1;x/2-(&pi;/2)+1;x/2+1-(&pi;/2);(x+2-&pi;)/2;(x-&pi;+2)/2;x/2+(2-&pi;)/2;0.5x+1-&pi;/2;0.5x-&pi;/2+1;1+0.5x-&pi;/2;(1/2)x+1-&pi;/2;(1/2)x-&pi;/2+1;1/2x+1-&pi;/2;1/2x-&pi;/2+1;0.5x+1-0.5&pi;" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the equation of the tangent to the curve {m:y=tan(frac(x, 4))} at {m:x=pi}. Write y in terms of x and {m:pi}. Type it like y=3x+pi.</p>
+      <ol class="ladder"><li>The point has x-coordinate {m:pi}. Find its y-coordinate from the curve.</li><li>Use your gradient from part (a) in the equation of a straight line through that point.</li></ol>
+      <ul class="wrong"><li data-if="x/2+1">You left out the {m:frac(pi, 2)}. The line through {m:(pi, 1)} with gradient {m:frac(1, 2)} is {m:y-1=frac(1, 2)(x-pi)}.</li><li data-if="x/2-pi/2;x/2-(pi/2);x/2-&pi;/2">You left out the +1. Rearranging {m:y-1=frac(1, 2)(x-pi)} gives {m:y=frac(x, 2)-frac(pi, 2)+1}.</li><li data-if="x/2-0.571;x/2-0.5708;x/2-0.57">That is the decimal value. The question asks you to write the answer with {m:pi} in it.</li></ul>
+      <div class="solution">
+        <p>At {m:x=pi}, {m:y=tan(frac(pi, 4))=1}. The tangent passes through {m:(pi, 1)} with gradient {m:frac(1, 2)} from part (a), so {m:y-1=frac(1, 2)(x-pi)}. This is {m:y=frac(x, 2)+1-frac(pi, 2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the point {m:(pi, 1)}</li><li><b>M1</b> for {m:y-1=frac(1, 2)(x-pi)}</li><li><b>A1</b> for {m:y=frac(x, 2)+1-frac(pi, 2)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:e^x} is its own derivative.</b> For any base a, {m:a^(x+h)=a^x*a^h}, so the chord gradient is {m:frac(a^(x+h)-a^x, h)=a^x*frac(a^h-1, h)}. The second factor does not depend on x, so the gradient at x is {m:a^x} times the gradient at the point (0, 1). The number e is the base that makes the gradient at (0, 1) exactly 1. For that base the gradient equals the height at every point. In limit form, {m:frac(e^h-1, h) -> 1} as {m:h -> 0}.</li>
+      <li><b>Why k comes down for {m:e^(kx)}, {m:sin(kx)}, {m:cos(kx)} and {m:tan(kx)}.</b> The graph of {m:y=f(kx)} is the graph of {m:y=f(x)} stretched parallel to the x-axis by the scale factor {m:frac(1, k)}, for {m:k>0}. Each point&rsquo;s distance from the y-axis is divided by k, so the run needed for the same rise is divided by k. So every gradient is multiplied by k. For {m:k<0} the graph is also reflected in the y-axis, and the rule still holds.</li>
+      <li><b>Why {m:a^x} gives {m:ln a}.</b> Write {m:a=e^(ln a)}, which is true for {m:a>0}. Then {m:a^x=(e^(ln a))^x=e^(x ln a)}, and the rule for {m:e^(kx)} with {m:k=ln a} gives {m:ln a*e^(x ln a)=ln a*a^x}.</li>
+      <li><b>Why {m:ln x} gives {m:frac(1, x)}.</b> The curve {m:y=ln x} is the curve {m:y=e^x} reflected in the line {m:y=x}. A reflection in that line swaps the run and the rise of a tangent, so a gradient m becomes {m:frac(1, m)}. A point {m:(a, e^a)} on {m:y=e^x} has gradient {m:e^a}. Its mirror image {m:(e^a, a)} on {m:y=ln x} has gradient {m:frac(1, e^a)}, which is {m:frac(1, x)} at {m:x=e^a}. This works for every {m:x>0}, because every positive number is {m:e^a} for some a.</li>
+      <li><b>Why the derivative of cosine is minus sine.</b> The graph of {m:y=cos x} is the graph of {m:y=sin x} moved left by {m:frac(pi, 2)}. So the gradient of cosine at x equals the gradient of sine at {m:x+frac(pi, 2)}, which is {m:cos(x+frac(pi, 2))=-sin x}.</li>
+      <li><b>Why {m:frac(d, dx)(tan x)=sec^2 x}.</b> By the addition formula for tangent, {m:tan(x+h)=frac(tan x+tan(h), 1-tan x tan(h))}. Subtract {m:tan x} and simplify: {m:tan(x+h)-tan x=frac(tan(h)(1+tan^2 x), 1-tan x tan(h))}. Divide by h. As {m:h -> 0}, {m:frac(tan(h), h) -> 1} and {m:tan x tan(h) -> 0}, so the chord gradient heads towards {m:1+tan^2 x}. Dividing {m:sin^2 x+cos^2 x=1} by {m:cos^2 x} gives {m:tan^2 x+1=sec^2 x}, which is where {m:sec^2 x} comes from.</li>
+      <li><b>Why the rules need radians.</b> The rules for sine, cosine and tangent all rest on {m:frac(sin(h), h) -> 1}. In degrees, {m:frac(sin(h), h) -> frac(pi, 180)}, and the extra factor {m:frac(pi, 180)} would appear in each of those rules. Radians are the unit in which the formulae are cleanest.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the power rule on {m:e^x} or {m:2^x}. The variable is in the power, not in the base, so the rule {m:n x^(n-1)} does not apply.</li>
+      <li>Forgetting the factor k: the derivative of {m:e^(3x)} is {m:3e^(3x)}, not {m:e^(3x)}.</li>
+      <li>Writing {m:frac(d, dx)(a^x)=a^x} for a base other than e. The derivative is {m:a^x ln a}.</li>
+      <li>Using the {m:log} key instead of the {m:ln} key when finding {m:ln a} on a calculator.</li>
+      <li>Writing {m:frac(d, dx)(ln(kx))=frac(k, x)}. Split {m:ln(kx)=ln k+ln x} first, and the answer is {m:frac(1, x)}.</li>
+      <li>Putting the power in the denominator: the derivative of {m:ln(x^n)} is {m:frac(n, x)}, not {m:frac(1, x^n)}.</li>
+      <li>Losing the minus sign: the derivative of {m:cos x} is {m:-sin x}.</li>
+      <li>Differentiating sine and cosine with the calculator in degree mode, or with x in degrees. The rules need radians.</li>
+      <li>Forgetting to square the secant: the derivative of {m:tan x} is {m:sec^2 x}.</li>
+      <li>Giving a solution outside the domain, such as {m:x=-2} for an equation that came from {m:ln x}.</li>
+      <li>Treating a constant like {m:e^2} or {m:ln 3} as a variable. A number on its own differentiates to 0.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="differentiation-standard">
+      <li><label><input type="checkbox"> differentiate {m:e^(kx)} and {m:a^(kx)}, and say what the conditions on {m:a} are</label></li>
+      <li><label><input type="checkbox"> differentiate {m:ln x}, and use the laws of logarithms to differentiate {m:ln(kx)} and {m:ln(x^n)}</label></li>
+      <li><label><input type="checkbox"> differentiate {m:sin(kx)}, {m:cos(kx)} and {m:tan(kx)}, and say why x must be in radians</label></li>
+      <li><label><input type="checkbox"> prove from first principles that the derivative of {m:sin x} is {m:cos x}, and the derivative of {m:cos x} is {m:-sin x}</label></li>
+      <li><label><input type="checkbox"> differentiate a sum or multiple of standard functions, after rewriting with a law of indices or logarithms where that helps</label></li>
+      <li><label><input type="checkbox"> use the gradient function to find the gradient at a point, or the x-coordinate where the gradient has a given value</label></li>
+      <li><label><input type="checkbox"> work backwards from a derivative to a function that has it</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>In Chain, product, quotient and inverse rules you will differentiate functions built from these pieces, such as {m:e^(x^2)} or {m:x*sin x}. In Newton-Raphson iteration, the derivative of a function tells you how to home in on a root. In Further Pure and at university, the pattern {m:frac(d, dx)(e^x)=e^x} leads to power series: {m:e^x=1+x+frac(x^2, 2)+"..."}, and the cycle of sine, cosine, minus sine, minus cosine as you differentiate leads to the Maclaurin series of sine and cosine. Put together with complex numbers, it explains why {m:e^(i x)=cos x+i sin x}.</p>
+    <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

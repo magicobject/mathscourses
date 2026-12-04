@@ -1,0 +1,1170 @@
+<main class="book strand-al-sequences" data-book-page="topic" data-topic="series-arithmetic" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sequences and series &middot; Year 2</span>
+      <h1>Arithmetic sequences and series</h1>
+      <p class="lead">An arithmetic sequence goes up or down in equal steps, such as 3, 7, 11, 15. This page shows how to find any term of one, and how to find which term is a given number. You learn the formula for the total of the first n terms, and the proof that it works. You learn sigma notation, a short way to write a sum. At the end you use arithmetic sequences to model real situations, and you say where a model stops being sensible.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, geometric sequences and series, which add up repeated multiplying in place of repeated adding. Any question that says &ldquo;find the sum of the first 20 terms&rdquo;, &ldquo;find the number of terms&rdquo; or &ldquo;show that the terms are in arithmetic progression&rdquo; uses the rules on this page. Savings plans, seating plans and pay scales are often modelled with arithmetic sequences.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Arithmetic sequences and series</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a>. An arithmetic sequence is the sequence whose recurrence relation is {m:u_(n+1)=u_n+d}: the same number is added each time. The page uses the notation {m:u_n}, the idea that a position is a positive whole number, and finding terms from a rule, all from that topic. Lesson 5 solves quadratic equations with the methods in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. No trigonometry appears on this page, so you do not need to choose between degrees and radians.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is on the sheet, so you must know how to use it. The nth term of an arithmetic sequence is <b>[Learn]</b>. The two formulae for the sum of an arithmetic series are <b>[Given]</b>: check your own board&rsquo;s formula sheet to be sure. The sum of the whole numbers from 1 to n is <b>[Learn]</b>, and you can rebuild it from the sum formula. The proof of the sum formula is named in the Edexcel specification, and any board can ask you to prove it, so be ready to write it out.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> A single number is typed like 43 or -7. A list of two numbers is typed like 4,5. A fraction is typed like 3/4. Money is typed in pounds, like 570 or 12.50. For an expression in n, type only the expression, like 5n-1. Type only the number, not S_10 = or u_n =. Type large numbers without spaces, like 13467 or 13,467.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first three questions use <a href="sequences.html">Sequences and recurrence relations</a>.</p>
+    <p><a href="#s-1-arithmetic-sequences-and-the-nth-term">Skip to the lesson</a></p>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=3n-2}. Find {m:u_7}.</p>
+      <ol class="ladder"><li>Put 7 in place of n. The topic <a href="sequences.html">Sequences and recurrence relations</a> shows the notation.</li><li>Multiply first, then subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You worked out {m:3(7-2)}. In {m:3n-2} only the n is multiplied by 3, and then 2 is subtracted from the result.</li>
+        <li data-if="23">You added 2. The rule is {m:3n-2}, so 2 is subtracted.</li>
+      </ul>
+      <div class="solution"><p>{m:u_7=3*7-2=21-2=19}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=5} and {m:u_(n+1)=u_n+3}. Find {m:u_4}.</p>
+      <ol class="ladder"><li>Find {m:u_2} first, then {m:u_3}. Each term is 3 more than the term before. See <a href="sequences.html">Sequences and recurrence relations</a>.</li><li>Count the steps: {m:u_4} comes after three steps from {m:u_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That is {m:u_5}. You added 3 four times, but {m:u_4} needs only three steps from {m:u_1}.</li>
+        <li data-if="11">That is {m:u_3}. {m:u_4} needs one more step of 3.</li>
+      </ul>
+      <div class="solution"><p>{m:u_2=5+3=8}, {m:u_3=8+3=11} and {m:u_4=11+3=14}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=5n-3}. The term 62 is in position n. Find n. Type only the value of n.</p>
+      <ol class="ladder"><li>Solve {m:5n-3=62}. Undo the subtraction first. A position is a positive whole number, as in <a href="sequences.html">Sequences and recurrence relations</a>.</li><li>Then undo the multiplication.</li></ol>
+      <ul class="wrong"><li data-if="65">That is the value of {m:5n}. The last step is to divide by 5, because the question asks for n.</li></ul>
+      <div class="solution"><p>Add 3 to both sides: {m:5n=65}. Divide by 5: {m:n=13}. Check: {m:5*13-3=62}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="42" data-mode="value">
+      <p class="qtext">Work out {m:6+9*4}.</p>
+      <ol class="ladder"><li>Multiplication comes before addition.</li><li>Work out the multiplication first, then add the 6.</li></ol>
+      <ul class="wrong"><li data-if="60">You added 6 and 9 first. Multiply 9 by 4 before you add anything.</li></ul>
+      <div class="solution"><p>{m:9*4=36}, and {m:6+36=42}.</p></div>
+    </div>
+    <div class="q" data-answers="-7 or 4" data-mode="value">
+      <p class="qtext">Solve {m:n^2+3n-28=0}. Type both answers like 1 or 5.</p>
+      <ol class="ladder"><li>Look for two numbers that multiply to {m:-28} and add to 3. The topic <a href="quadratics.html">Quadratics</a> shows the method.</li><li>Write the brackets, then set each bracket equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="7 or -4">Each root has the opposite sign to the number in its bracket. {m:(n+7)} is 0 when {m:n=-7}, not when {m:n=7}.</li></ul>
+      <div class="solution"><p>{m:(n+7)(n-4)=0}, so {m:n=-7} or {m:n=4}. Check: {m:49-21-28=0} and {m:16+12-28=0}.</p></div>
+    </div>
+    <div class="q" data-answers="1,5" data-mode="exact">
+      <p class="qtext">Given that {m:a+2d=11} and {m:a+5d=26}, find a and d. Type them like 9,3, with a first.</p>
+      <ol class="ladder"><li>Subtract the first equation from the second. The a terms cancel.</li><li>Put your value of d into either equation to find a.</li></ol>
+      <ul class="wrong"><li data-if="5,1">You swapped a and d. The subtraction gives d, and the number you find second is a.</li></ul>
+      <div class="solution"><p>Subtract: {m:3d=15}, so {m:d=5}. Then {m:a+10=11}, so {m:a=1}. Check: {m:1+5*5=26}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Arithmetic sequences and the nth term</h2>
+    <p>An {term:arithmetic-sequence} is a sequence in which you add the same number each time to get the next term. That number is the {term:common-difference}, written d. In 3, 7, 11, 15, &hellip; each term is 4 more than the one before, so {m:d=4}. The first term is written a, so here {m:a=3}.</p>
+    <p>To find d, take any term and subtract the term before it: {m:d=u_(n+1)-u_n}. In the language of <a href="sequences.html">Sequences and recurrence relations</a>, an arithmetic sequence is the sequence with {m:u_1=a} and the recurrence relation {m:u_(n+1)=u_n+d}.</p>
+    <p>To reach the nth term from the first, take {m:n-1} steps of size d. So {m:u_n=a+(n-1)d}. This is a position-to-term rule, so you can find any term at once, without finding the ones before it.</p>
+    <figure class="figure-lg">{fig:series-arithmetic-dots}<figcaption>Look at the dots at {m:n=1}, {m:n=2} and {m:n=3}. Each dot is 4 higher than the one before, so the common difference is 4. The dots lie along a straight line, but the line itself is not part of the sequence, because there is no term at a position such as 2.5.</figcaption></figure>
+    <figure class="figure-lg">{fig:series-arithmetic-falling}<figcaption>Look at the dots at {m:n=1} and {m:n=2}. This time each dot is 3 lower than the one before, so {m:d=-3}. A common difference can be negative, and then the sequence is decreasing.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the nth term of an arithmetic sequence. <b>[Learn]</b></p>
+      <ul class="tick">
+        <li>A sequence is arithmetic when {m:u_(n+1)-u_n} is the same number d for every {m:n >= 1}. One difference is not enough: check the difference between every pair of neighbouring terms you are given.</li>
+        <li>The nth term is {m:u_n=a+(n-1)d}, where a is the first term, d is the common difference and n is a positive whole number. Put {m:n=1} to check: you must get a.</li>
+        <li>It is {m:(n-1)d} and not {m:nd}, because there is one fewer step than the position number.</li>
+        <li>If {m:d > 0} the sequence is increasing. If {m:d < 0} it is decreasing. If {m:d=0} every term is the same.</li>
+        <li>Multiplying out the bracket gives {m:u_n=dn+(a-d)}. The number in front of n is d.</li>
+        <li>Two terms give two equations in a and d. Subtract one equation from the other to find d, and then find a.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is the sequence arithmetic?</h3>
+      <p>Decide whether each sequence is arithmetic. (a) 7, 11, 15, 19, 23. (b) 2, 5, 10, 17.</p>
+      <ol class="steps">
+        <li>(a) The differences are {m:11-7=4}, {m:15-11=4}, {m:19-15=4} and {m:23-19=4}. They are all equal, so the sequence is arithmetic, with {m:a=7} and {m:d=4}.</li>
+        <li>(b) The differences are {m:5-2=3}, {m:10-5=5} and {m:17-10=7}. They are not equal, so the sequence is not arithmetic.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the same idea: equal steps make a straight line of dots. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the nth term</h3>
+      <p>Find the nth term of the arithmetic sequence 7, 11, 15, &hellip; and use it to find the 20th term.</p>
+      <ol class="steps">
+        <li>{m:a=7} and {m:d=11-7=4}.</li>
+        <li>{m:u_n=7+(n-1)*4=7+4n-4=4n+3}.</li>
+        <li>{m:u_20=4*20+3=83}. Check with the first form of the rule: {m:7+19*4=7+76=83}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formula. The first picture shows the same kind of sequence. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decreasing sequence</h3>
+      <p>The sequence 50, 43, 36, &hellip; is arithmetic. Find the 12th term.</p>
+      <ol class="steps">
+        <li>{m:a=50} and {m:d=43-50=-7}.</li>
+        <li>{m:u_12=50+11*(-7)=50-77=-27}.</li>
+        <li>The common difference is negative, so the terms fall. By the 12th term they are below 0.</li>
+      </ol>
+      <!-- The second picture above the Key idea box shows the same idea for the sequence 20, 17, 14, ... -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a and d from two terms</h3>
+      <p>An arithmetic sequence has {m:u_2=9} and {m:u_7=-6}. Find a and d, and then find {m:u_n}.</p>
+      <ol class="steps">
+        <li>Write each term with the formula: {m:a+d=9} and {m:a+6d=-6}.</li>
+        <li>Subtract the first equation from the second: {m:5d=-15}, so {m:d=-3}.</li>
+        <li>Put {m:d=-3} into the first equation: {m:a-3=9}, so {m:a=12}. Check: {m:12+6*(-3)=-6}.</li>
+        <li>{m:u_n=12+(n-1)*(-3)=15-3n}.</li>
+      </ol>
+      <!-- No figure: this example is about solving two equations. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a recurrence relation</h3>
+      <p>A sequence has {m:u_1=4} and {m:u_(n+1)=u_n+6}. Show that it is arithmetic, and find {m:u_30}.</p>
+      <ol class="steps">
+        <li>{m:u_(n+1)-u_n=6} for every {m:n >= 1}. This is the same number each time, so the sequence is arithmetic, with {m:a=4} and {m:d=6}.</li>
+        <li>{m:u_30=4+29*6=4+174=178}.</li>
+      </ol>
+      <!-- No figure: this example is about reading a recurrence relation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the 25th term of the arithmetic sequence 8, 13, 18, &hellip;</p>
+      <ol class="steps">
+        <li>The common difference is {m:13-8=}<span class="blank" data-answers="5">___</span>.</li>
+        <li>The 25th term is {m:a+24d=8+24d}. Put in your value of d, and work out {m:24d}: <span class="blank" data-answers="120">___</span>.</li>
+        <li>Add the first term: {m:u_25=}<span class="blank" data-answers="128">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u_25=8+24*5=8+120=128}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: arithmetic sequences and the nth term</h2>
+    <div class="q" data-answers="43" data-mode="value">
+      <p class="qtext">An arithmetic sequence has first term 7 and common difference 4. Find {m:u_10}.</p>
+      <ol class="ladder"><li>Use {m:u_n=a+(n-1)d}. How many steps of size d lead from the first term to the 10th term?</li><li>Multiply the number of steps by d before you add the first term.</li></ol>
+      <ul class="wrong"><li data-if="47">You used {m:a+nd}, which takes 10 steps. The 10th term is only 9 steps after the first term.</li></ul>
+      <div class="solution"><p>{m:u_10=7+9*4=7+36=43}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">Find the common difference of the arithmetic sequence 20, 17, 14, 11, &hellip;</p>
+      <ol class="ladder"><li>Take a term and subtract the term before it.</li><li>The terms are falling, so think about the sign of your answer.</li></ol>
+      <ul class="wrong"><li data-if="3">You subtracted the wrong way round. The difference is the later term minus the earlier term, {m:17-20}.</li></ul>
+      <div class="solution"><p>{m:d=17-20=-3}. Check with the next pair: {m:14-17=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="121" data-mode="value">
+      <p class="qtext">Find the 30th term of the arithmetic sequence 5, 9, 13, &hellip;</p>
+      <ol class="ladder"><li>Find d first. Then use {m:u_n=a+(n-1)d} with {m:n=30}.</li><li>Decide how many steps of size d you need, and do not forget to add the first term.</li></ol>
+      <ul class="wrong">
+        <li data-if="125">You used {m:a+nd}, which takes 30 steps. The 30th term is only 29 steps after the first term.</li>
+        <li data-if="116">You found {m:29d} but did not add the first term, 5.</li>
+      </ul>
+      <div class="solution"><p>{m:d=9-5=4}. {m:u_30=5+29*4=5+116=121}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these sequences is arithmetic?</p>
+      <ul class="options">
+        <li data-correct>10, 3, &minus;4, &minus;11</li>
+        <li data-why="The differences are 3, 5 and 7, which are not equal. The terms are the squares 1, 4, 9, 16.">1, 4, 9, 16</li>
+        <li data-why="The differences are 3, 6 and 12, which are not equal. Each term is double the term before it, so this is a different kind of sequence.">3, 6, 12, 24</li>
+      </ul>
+      <ol class="ladder"><li>Work out the difference between each pair of neighbouring terms.</li><li>An arithmetic sequence can go down as well as up.</li></ol>
+      <div class="solution"><p>For 10, 3, &minus;4, &minus;11 the differences are {m:3-10=-7}, {m:-4-3=-7} and {m:-11-(-4)=-7}. They are equal, so the sequence is arithmetic, with {m:d=-7}. The other two have unequal differences.</p></div>
+    </div>
+    <div class="q" data-answers="4,5" data-mode="exact">
+      <p class="qtext">An arithmetic sequence has {m:u_3=14} and {m:u_8=39}. Find a and d. Type them like 6,2, with a first.</p>
+      <ol class="ladder"><li>Write each term as an equation in a and d, and subtract one from the other.</li><li>Use your d to go back from {m:u_3} to {m:u_1}. How many steps is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="5,4">You swapped a and d. The subtraction gives d, and the number you find second is a.</li>
+        <li data-if="9,5">You went back only one step from {m:u_3}. The first term is two steps before the third term, so subtract {m:2d}.</li>
+      </ul>
+      <div class="solution"><p>{m:a+2d=14} and {m:a+7d=39}. Subtract: {m:5d=25}, so {m:d=5}. Then {m:a+10=14}, so {m:a=4}. Check: {m:4+7*5=39}.</p></div>
+    </div>
+    <div class="q" data-answers="161" data-mode="value">
+      <p class="qtext">The picture shows the first five terms of an arithmetic sequence. Find the 40th term.</p>
+      <figure class="qfig-lg">{fig:series-arithmetic-q-read}</figure>
+      <ol class="ladder"><li>Read the first term and the common difference from the marked dots.</li><li>Use {m:u_n=a+(n-1)d} with {m:n=40}.</li></ol>
+      <ul class="wrong">
+        <li data-if="165">You used {m:a+nd}, which takes 40 steps. The 40th term is only 39 steps after the first term.</li>
+        <li data-if="156">You found {m:39d} but did not add the first term.</li>
+      </ul>
+      <div class="solution"><p>The dots at {m:n=1} and {m:n=2} are at heights 5 and 9, so {m:a=5} and {m:d=4}. {m:u_40=5+39*4=5+156=161}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Using the nth term: positions, number of terms and unknowns</h2>
+    <p>The nth term formula answers three kinds of question. Which term is a given number? How many terms does a sequence have? Which is the first term to go past a given value? Each one starts by writing {m:u_n} with the formula and solving for n. The answer for n must be a positive whole number, because a position is a whole number of places along the list.</p>
+    <p>A number is a term of a sequence only when a dot of the sequence lands exactly on its height. In the picture below, the dashed line is at height 30, and the dots step over it.</p>
+    <figure class="figure-lg">{fig:series-arithmetic-miss}<figcaption>Look at the dots at {m:n=7} and {m:n=8}. They have heights 27 and 31, on either side of the dashed line {m:y=30}. No dot is on the line, so 30 is not a term. The height 31 is a term, because a dot is at that height.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> positions, number of terms and consecutive terms.</p>
+      <ul class="tick">
+        <li>To test whether k is a term, solve {m:a+(n-1)d=k} for n. When {m:d != 0}, k is a term only if n is a positive whole number.</li>
+        <li>A finite arithmetic sequence has first term a, last term l and common difference d. Its number of terms is {m:n=frac(l-a, d)+1}. The fraction counts the steps, and there is one more term than there are steps.</li>
+        <li>When {m:d > 0}, to find the first term greater than a value, solve the inequality for n and take the next whole number above the answer. If the boundary value is itself a term, it is not greater than the boundary, so the answer is the term after it.</li>
+        <li>If you divide both sides of an inequality by a negative number, the inequality sign reverses.</li>
+        <li>Three numbers x, y and z are consecutive terms of an arithmetic sequence when {m:y-x=z-y}. Equivalently, the middle term is the {term:arithmetic-mean} of the other two: {m:y=frac(x+z, 2)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is a number a term?</h3>
+      <p>The sequence 3, 7, 11, 15, &hellip; is arithmetic. Is 30 a term? Is 31 a term?</p>
+      <ol class="steps">
+        <li>{m:a=3} and {m:d=4}, so {m:u_n=3+(n-1)*4=4n-1}.</li>
+        <li>Solve {m:4n-1=30}. Then {m:4n=31}, so {m:n=frac(31, 4)=7.75}. This is not a whole number, so 30 is not a term. The picture shows {m:u_7=27} and {m:u_8=31}.</li>
+        <li>Solve {m:4n-1=31}. Then {m:4n=32}, so {m:n=8}. This is a positive whole number, so 31 is a term. It is the 8th term.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows exactly this sequence, with the dashed line at 30. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: how many terms?</h3>
+      <p>How many terms are there in the arithmetic sequence 7, 11, 15, &hellip;, 143?</p>
+      <ol class="steps">
+        <li>{m:a=7}, {m:d=4} and {m:l=143}.</li>
+        <li>The number of steps is {m:frac(143-7, 4)=frac(136, 4)=34}.</li>
+        <li>There is one more term than there are steps, so {m:n=34+1=35}. Check: {m:u_35=7+34*4=143}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the number of steps. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the first term above a value</h3>
+      <p>Find the first term of the arithmetic sequence 12, 19, 26, &hellip; that is greater than 500.</p>
+      <ol class="steps">
+        <li>{m:a=12} and {m:d=7}, so {m:u_n=12+(n-1)*7=7n+5}.</li>
+        <li>Solve {m:7n+5 > 500}. Then {m:7n > 495}, so {m:n > 70.71}, to 2 decimal places.</li>
+        <li>The smallest whole number above 70.71 is 71. Check: {m:u_70=495}, which is not above 500, and {m:u_71=502}.</li>
+        <li>The first term greater than 500 is 502.</li>
+      </ol>
+      <!-- No figure: this example is an inequality with a whole-number answer. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the first negative term</h3>
+      <p>Find the first negative term of the arithmetic sequence 50, 43, 36, &hellip;</p>
+      <ol class="steps">
+        <li>{m:a=50} and {m:d=-7}, so {m:u_n=50+(n-1)*(-7)=57-7n}.</li>
+        <li>Solve {m:57-7n < 0}. Then {m:57 < 7n}, so {m:n > 8.14}, to 2 decimal places.</li>
+        <li>The smallest whole number above 8.14 is 9. Check: {m:u_8=1}, which is positive, and {m:u_9=-6}.</li>
+        <li>The first negative term is the 9th term, {m:-6}.</li>
+      </ol>
+      <!-- The second picture of lesson 1 shows a falling sequence like this one. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: three consecutive terms</h3>
+      <p>The numbers {m:k}, {m:2k+3} and {m:5k-6} are consecutive terms of an arithmetic sequence. Find k, and the common difference.</p>
+      <ol class="steps">
+        <li>The two differences are equal: {m:(2k+3)-k=(5k-6)-(2k+3)}.</li>
+        <li>This gives {m:k+3=3k-9}, so {m:12=2k} and {m:k=6}.</li>
+        <li>The three terms are 6, 15 and 24. Check: {m:15-6=9} and {m:24-15=9}. So {m:d=9}.</li>
+      </ol>
+      <!-- No figure: this example is about solving an equation from equal differences. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many terms are there in the arithmetic sequence 6, 10, 14, &hellip;, 98?</p>
+      <ol class="steps">
+        <li>The common difference is {m:10-6=4}. The number of steps from the first term to the last is {m:frac(98-6, 4)=}<span class="blank" data-answers="23">___</span>.</li>
+        <li>There is one more term than there are steps, so the number of terms is <span class="blank" data-answers="24">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>There are {m:23+1=24} terms. Check: {m:u_24=6+23*4=98}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using the nth term</h2>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">How many terms are there in the arithmetic sequence 4, 11, 18, &hellip;, 249? Type only the number of terms.</p>
+      <ol class="ladder"><li>Find d, and then the number of steps from the first term to the last.</li><li>Compare the number of terms with the number of steps.</li></ol>
+      <ul class="wrong"><li data-if="35">That is the number of steps. There is one more term than there are steps, because both the first and the last term are counted.</li></ul>
+      <div class="solution"><p>{m:d=11-4=7}. The number of steps is {m:frac(249-4, 7)=35}. So there are {m:35+1=36} terms. Check: {m:u_36=4+35*7=249}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Is 200 a term of the arithmetic sequence 8, 13, 18, &hellip;?</p>
+      <ul class="options">
+        <li data-correct>No, because 5n + 3 = 200 gives n = 39.4, which is not a whole number</li>
+        <li data-why="Check it: the 40th term is 5 &times; 40 + 3 = 203, not 200. Solving 5n + 3 = 200 gives n = 39.4, which is not a whole number.">Yes, because it is the 40th term</li>
+        <li data-why="The terms are 8, 13, 18, 23, &hellip; and they all end in 3 or 8. A multiple of 5 ends in 0 or 5, so no term is a multiple of 5.">Yes, because 200 is a multiple of 5 and the terms go up by 5</li>
+      </ul>
+      <ol class="ladder"><li>Write the nth term as a rule in n, and solve {m:u_n=200}.</li><li>A term sits in a position that is a positive whole number.</li></ol>
+      <div class="solution"><p>{m:u_n=8+(n-1)*5=5n+3}. {m:5n+3=200} gives {m:5n=197}, so {m:n=39.4}. This is not a whole number, so 200 is not a term. The neighbours are {m:u_39=198} and {m:u_40=203}.</p></div>
+    </div>
+    <div class="q" data-answers="307" data-mode="value">
+      <p class="qtext">Find the first term of the arithmetic sequence 6, 13, 20, &hellip; that is greater than 300. Type the value of the term.</p>
+      <ol class="ladder"><li>Write {m:u_n=7n-1} and solve {m:7n-1 > 300}.</li><li>Check whether 300 is itself a term. The question says greater than 300.</li></ol>
+      <ul class="wrong"><li data-if="300">300 is a term (it is {m:u_43}), but it is not greater than 300. The first term that is greater is the next one.</li></ul>
+      <div class="solution"><p>{m:u_n=6+(n-1)*7=7n-1}. {m:7n-1 > 300} gives {m:7n > 301}, so {m:n > 43}. The smallest whole number above 43 is 44, and {m:u_44=7*44-1=307}. Check: {m:u_43=300}, which is not greater than 300.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The first three terms of an arithmetic sequence are x, {m:2x+4} and {m:5x-2}. Find x.</p>
+      <ol class="ladder"><li>The middle term is half of the sum of the other two. Write that as an equation in x.</li><li>Clear the fraction before you collect the x terms.</li></ol>
+      <ul class="wrong"><li data-if="1.5">You left out the halving. The middle term is half of the sum of its neighbours, so {m:2x+4=frac(x+5x-2, 2)}.</li></ul>
+      <div class="solution"><p>{m:2(2x+4)=x+(5x-2)}, so {m:4x+8=6x-2} and {m:10=2x}, so {m:x=5}. Check: the terms are 5, 14 and 23, with differences 9 and 9.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">An arithmetic sequence has first term 40 and common difference {m:-6}. Which term of the sequence is the first to be negative? Type only the position n.</p>
+      <ol class="ladder"><li>Write {m:u_n=40+(n-1)*(-6)} and solve {m:u_n < 0}.</li><li>Round up to the next whole number, and check the two terms either side.</li></ol>
+      <ul class="wrong"><li data-if="7">At {m:n=7} the term is {m:46-42=4}, which is positive. You rounded 7.67 down. The first negative term comes at the next whole number up.</li></ul>
+      <div class="solution"><p>{m:u_n=40-6(n-1)=46-6n}. {m:46-6n < 0} gives {m:n > 7.67}, to 2 decimal places. The smallest whole number above 7.67 is 8. Check: {m:u_7=4} and {m:u_8=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="92" data-mode="value">
+      <p class="qtext">The 5th term of an arithmetic sequence is 17 and the 12th term is 52. Find the 20th term.</p>
+      <ol class="ladder"><li>The 12th term is 7 steps after the 5th term. Use that to find d.</li><li>Count the steps from the 12th term to the 20th term.</li></ol>
+      <ul class="wrong">
+        <li data-if="87">You counted 7 steps from the 12th term to the 20th term. There are 8 steps, because {m:20-12=8}.</li>
+        <li data-if="97">You counted 16 steps from the 5th term to the 20th term. There are 15 steps, because {m:20-5=15}.</li>
+      </ul>
+      <div class="solution"><p>{m:7d=52-17=35}, so {m:d=5}. The 20th term is 8 steps after the 12th: {m:u_20=52+8*5=92}. Check from the 5th term: {m:17+15*5=92}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The sum of an arithmetic series</h2>
+    <p>A {term:series} is the sum of the terms of a sequence. An {term:arithmetic-series} is the sum of the terms of an arithmetic sequence. The {term:partial-sum|sum of the first n terms} is written {m:S_n}. For example, {m:S_4=3+7+11+15=36}. The term {m:u_n} is one term, and {m:S_n} is a total of n terms.</p>
+    <p>Adding the terms one at a time is slow when n is large. There is a formula. It comes from a trick: write the series forwards, write it again backwards, and add. The trick is called {term:reverse-and-add}. The picture shows it, and the box after the Key idea proves it.</p>
+    <figure class="figure-lg">{fig:series-arithmetic-reverse}<figcaption>Look at the five columns. The plain bars are the terms 3, 7, 11, 15 and 19. The hatched bars are the same terms in reverse order. Every column is 22 tall, because {m:3+19=22}. Two copies of the series make 5 columns of 22, so one copy is half of {m:5*22}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the sum of an arithmetic series. <b>[Given]</b> Check your own board&rsquo;s formula sheet to be sure.</p>
+      <ul class="tick">
+        <li>{m:S_n=frac(n, 2)(2a+(n-1)d)}, where n is the number of terms, a is the first term and d is the common difference.</li>
+        <li>{m:S_n=frac(n, 2)(a+l)}, where l is the {term:last-term}, {m:l=a+(n-1)d}. Use this form when you know the first and the last term.</li>
+        <li>Both formulae work for any run of n consecutive terms of an arithmetic sequence: take a as the first term of the run and l as its last term.</li>
+        <li>If you do not know n, find it first: {m:n=frac(l-a, d)+1}.</li>
+        <li>If the nth term is a linear rule, a number times n plus a number, such as {m:u_n=3n+2}, the sequence is arithmetic, and d is the number in front of n.</li>
+        <li>Do not forget the halving. The formula has {m:frac(n, 2)}, and the number of terms n is a positive whole number.</li>
+      </ul>
+    </div>
+    <span id="proof-arithmetic-sum"></span>
+    <div class="key">
+      <p><b>Proofs you should be able to write.</b> The sum of the first n terms of an arithmetic series.</p>
+      <ol class="steps">
+        <li>Write the series, with first term a, common difference d and last term l: {m:S_n=a+(a+d)+(a+2d)+"..."+(l-d)+l}, where {m:l=a+(n-1)d}.</li>
+        <li>Write it again with the terms in reverse order: {m:S_n=l+(l-d)+(l-2d)+"..."+(a+d)+a}.</li>
+        <li>Add the two lines, column by column. Every column adds to {m:a+l}. For example, {m:(a+d)+(l-d)=a+l}. There are n columns, so {m:2S_n=n(a+l)}.</li>
+        <li>Divide by 2: {m:S_n=frac(n, 2)(a+l)}. Then put in {m:l=a+(n-1)d}: {m:S_n=frac(n, 2)(2a+(n-1)d)}.</li>
+      </ol>
+      <p>Every column adds to the same total because one place along the first line adds d, and one place along the second line takes away d, so the total of a column does not change.</p>
+      <p>The sum of the whole numbers from 1 to n is the case {m:a=1}, {m:d=1} and {m:l=n}. It gives {m:1+2+3+"..."+n=frac(n(n+1), 2)}. Lesson 4 uses this result.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using a and d</h3>
+      <p>Find the sum of the first 20 terms of the arithmetic sequence 5, 8, 11, &hellip;</p>
+      <ol class="steps">
+        <li>{m:a=5}, {m:d=8-5=3} and {m:n=20}.</li>
+        <li>{m:S_20=frac(20, 2)(2*5+19*3)=10(10+57)=10*67=670}.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the same method for the series 3 + 7 + 11 + 15 + 19. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the last term</h3>
+      <p>Find the sum {m:4+9+14+"..."+99}.</p>
+      <ol class="steps">
+        <li>{m:a=4}, {m:d=5} and {m:l=99}. First find the number of terms: {m:n=frac(99-4, 5)+1=19+1=20}.</li>
+        <li>{m:S_20=frac(20, 2)(4+99)=10*103=1030}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formula. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decreasing series</h3>
+      <p>Find the sum of the first 15 terms of the arithmetic sequence 40, 37, 34, &hellip;</p>
+      <ol class="steps">
+        <li>{m:a=40}, {m:d=-3} and {m:n=15}.</li>
+        <li>The bracket is {m:2a+14d=80-42=38}. So {m:S_15=frac(15, 2)*38=285}.</li>
+        <li>Some of the terms near the end are negative, because {m:u_15=40-42=-2}. They are included in the total, and they make it smaller.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with a negative common difference. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rule in n</h3>
+      <p>The nth term of a sequence is {m:u_n=3n+2}. Find the sum of the first 12 terms.</p>
+      <ol class="steps">
+        <li>The number in front of n is 3, so the sequence is arithmetic with {m:d=3}. Also {m:u_1=5} and {m:u_12=3*12+2=38}.</li>
+        <li>Use the first and last terms: {m:S_12=frac(12, 2)(5+38)=6*43=258}.</li>
+        <li>Check with the other form: {m:frac(12, 2)(2*5+11*3)=6*43=258}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formula. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum of multiples</h3>
+      <p>Find the sum of all the multiples of 7 between 100 and 500.</p>
+      <ol class="steps">
+        <li>The smallest multiple of 7 above 100 is 105, which is {m:7*15}. The largest below 500 is 497, which is {m:7*71}.</li>
+        <li>{m:a=105}, {m:l=497} and {m:d=7}. The number of terms is {m:n=frac(497-105, 7)+1=56+1=57}.</li>
+        <li>{m:S_57=frac(57, 2)(105+497)=frac(57, 2)*602=57*301=17157}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formula. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the sum of the first 16 terms of the arithmetic sequence 9, 13, 17, &hellip;</p>
+      <ol class="steps">
+        <li>The common difference is {m:13-9=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>The bracket is {m:2a+(n-1)d=18+15d}. Put in your value of d, and work out the bracket: <span class="blank" data-answers="78">___</span>.</li>
+        <li>Multiply the bracket by half of 16: {m:S_16=}<span class="blank" data-answers="624">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:S_16=frac(16, 2)(18+15*4)=8*78=624}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the sum of an arithmetic series</h2>
+    <div class="q" data-answers="210" data-mode="value">
+      <p class="qtext">Find the sum of the first 10 terms of the arithmetic sequence 3, 7, 11, &hellip;</p>
+      <ol class="ladder"><li>Find d, and then put a, d and n into the sum formula.</li><li>The formula has {m:frac(n, 2)} in front, and the bracket has {m:(n-1)d}.</li></ol>
+      <ul class="wrong">
+        <li data-if="420">You left out the halving. The formula has {m:frac(n, 2)}, so multiply the bracket by 5, not by 10.</li>
+        <li data-if="230">You used {m:10d} in the bracket. It is {m:(n-1)d}, which is {m:9d}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=3}, {m:d=4} and {m:n=10}. {m:S_10=frac(10, 2)(2*3+9*4)=5*42=210}.</p></div>
+    </div>
+    <div class="q" data-answers="672" data-mode="value">
+      <p class="qtext">Find the sum {m:2+5+8+"..."+62}.</p>
+      <ol class="ladder"><li>Find the number of terms first. The first term is 2 and the last term is 62.</li><li>Then use the form of the formula with the first and last terms.</li></ol>
+      <ul class="wrong"><li data-if="640">You used 20 terms. {m:frac(62-2, 3)=20} is the number of steps, and there is one more term than there are steps.</li></ul>
+      <div class="solution"><p>{m:n=frac(62-2, 3)+1=21}. {m:S_21=frac(21, 2)(2+62)=frac(21, 2)*64=672}.</p></div>
+    </div>
+    <div class="q" data-answers="108" data-mode="value">
+      <p class="qtext">An arithmetic series has first term 20 and common difference {m:-2}. Find the sum of the first 12 terms.</p>
+      <ol class="ladder"><li>Put {m:d=-2} into {m:2a+(n-1)d} with its sign.</li><li>The second part of the bracket is negative.</li></ol>
+      <ul class="wrong"><li data-if="372">You added 22. The common difference is negative, so {m:(n-1)d=11*(-2)=-22}, and the bracket is {m:40-22}.</li></ul>
+      <div class="solution"><p>{m:S_12=frac(12, 2)(2*20+11*(-2))=6(40-22)=6*18=108}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The series {m:5+9+13+17+21} is written forwards and then backwards, and the two lines are added column by column. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>Every column adds to 26, so the two lines add to 5 &times; 26 = 130, and the series is 65</li>
+        <li data-why="The total 130 is for the two lines together, which is twice the series. Halve it: the series adds to 65. Check: 5 + 9 + 13 + 17 + 21 = 65.">Every column adds to 26, so the series is 5 &times; 26 = 130</li>
+        <li data-why="Every column does add to 26: 9 + 17 = 26 and 13 + 13 = 26. The terms go up by the same amount at one end as they come down at the other.">The columns add to different totals, so the method cannot be used</li>
+      </ul>
+      <ol class="ladder"><li>Write the series forwards and backwards, and add the first two columns.</li><li>The two lines together are a double count of the series.</li></ol>
+      <div class="solution"><p>The columns add to {m:5+21=26}, {m:9+17=26}, {m:13+13=26}, and so on. There are 5 columns, so the two lines add to {m:5*26=130}. The series is half of that, which is 65.</p></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Prove that the sum of the first n terms of an arithmetic series with first term a and common difference d is {m:S_n=frac(n, 2)(2a+(n-1)d)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the series out, and write it again in reverse order underneath.</li><li>Add the two lines column by column. What do you notice about every column?</li><li>Count the columns, and then divide.</li></ol>
+      <div class="solution">
+        <p>{m:S_n=a+(a+d)+"..."+(a+(n-1)d)} and, in reverse, {m:S_n=(a+(n-1)d)+(a+(n-2)d)+"..."+a}. Every column adds to {m:2a+(n-1)d}, and there are n columns, so {m:2S_n=n(2a+(n-1)d)}. Divide by 2.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for writing the series forwards and in reverse order</li>
+          <li><b>M1</b> for adding the two lines column by column</li>
+          <li><b>A1</b> for every column adding to {m:2a+(n-1)d}, with n columns, so {m:2S_n=n(2a+(n-1)d)}</li>
+          <li><b>A1</b> for dividing by 2 to reach the formula</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="175" data-mode="value">
+      <p class="qtext">An arithmetic sequence has first term 4 and 10th term 31. Find the sum of the first 10 terms.</p>
+      <ol class="ladder"><li>You know the first term and the last term of the 10 terms, so you do not need d.</li><li>Use the form of the formula with the first and last terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="350">You left out the halving. The formula has {m:frac(n, 2)}, so multiply by 5, not by 10.</li>
+        <li data-if="35">You added the first and last terms, but did not multiply by {m:frac(n, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_10=frac(10, 2)(4+31)=5*35=175}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Sigma notation and the sum of the whole numbers from 1 to n</h2>
+    <p>The Greek capital letter sigma, &Sigma;, means &ldquo;add up&rdquo;. Writing a sum with it is called {term:sigma-notation}. The number below sigma is the first value of r, and the number above is the last. The expression after sigma says what to add. So {m:sum(r=1, 4) 2r} means: put {m:r=1}, 2, 3 and 4 in turn into {m:2r}, and add. The sum is {m:2+4+6+8=20}.</p>
+    <p>The letter r is the {term:summation-index}. It is only a counter, and the answer does not contain it. The number of terms is the top number minus the bottom number, plus 1. In {m:sum(r=3, 6) 2r} there are {m:6-3+1=4} terms.</p>
+    <p>One sum is used so often that it has its own result: the {term:natural-number-sum|sum of the whole numbers from 1 to n}. The picture shows why it is {m:frac(n(n+1), 2)}.</p>
+    <figure class="figure-lg">{fig:series-arithmetic-staircase}<figcaption>Look at the five columns. The plain bars are the numbers 1 to 5, and the hatched bars are the same numbers in reverse. Every column is 6 tall, so the two staircases make a rectangle that is 5 wide and 6 tall, with 30 squares. One staircase is half of that: {m:1+2+3+4+5=frac(5*6, 2)=15}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> sigma notation. <b>[Learn]</b> the sum of the whole numbers from 1 to n.</p>
+      <ul class="tick">
+        <li>{m:sum(r=k, n)f(r)} means {m:f(k)+f(k+1)+"..."+f(n)}. It has {m:n-k+1} terms, for whole numbers k and n with {m:k <= n}.</li>
+        <li>A constant c does not change as r changes, so {m:sum(r=1, n)c=nc}. There are n terms, and each is c.</li>
+        <li>{m:sum(r=1, n)r=frac(n(n+1), 2)}. This is the sum formula with {m:a=1}, {m:d=1} and {m:l=n}.</li>
+        <li>The constants p and q do not change as r changes, so p comes out of the sum and q is added n times: {m:sum(r=1, n)(pr+q)=p*sum(r=1, n)r+nq}. This sum is an arithmetic series with first term {m:p+q} and common difference p.</li>
+        <li>A sum that starts at a later value of r is a difference of two sums: {m:sum(r=k, n)f(r)=S_n-S_(k-1)}, where {m:S_n} is the sum from {m:r=1}. Take away the terms before k, which are the terms up to {m:k-1}.</li>
+        <li>To write a series in sigma notation, find the rule for the term in position r, and then find the first and last values of r.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: writing out the terms</h3>
+      <p>Write out and evaluate {m:sum(r=1, 5)(3r-1)}.</p>
+      <ol class="steps">
+        <li>Put {m:r=1}, 2, 3, 4 and 5 in turn: {m:3*1-1=2}, {m:3*2-1=5}, {m:3*3-1=8}, {m:3*4-1=11} and {m:3*5-1=14}.</li>
+        <li>The sum is {m:2+5+8+11+14=40}.</li>
+        <li>Check: this is an arithmetic series with {m:a=2}, {m:d=3} and {m:n=5}, and {m:frac(5, 2)(4+12)=40}.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the sum of the whole numbers from 1 to 5: the same idea with a simpler rule. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: splitting a sum</h3>
+      <p>Evaluate {m:sum(r=1, 20)(3r+4)}.</p>
+      <ol class="steps">
+        <li>Take out the constants: {m:sum(r=1, 20)(3r+4)=3*sum(r=1, 20)r+20*4}. The constant 4 is added in each of the 20 terms.</li>
+        <li>{m:sum(r=1, 20)r=frac(20*21, 2)=210}.</li>
+        <li>So the sum is {m:3*210+80=630+80=710}.</li>
+        <li>Check: an arithmetic series with {m:a=7}, {m:d=3} and {m:n=20} has {m:frac(20, 2)(14+57)=710}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formula. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum that starts later</h3>
+      <p>Evaluate {m:sum(r=11, 20)r}.</p>
+      <ol class="steps">
+        <li>The sum of the whole numbers from 1 to 20 is {m:frac(20*21, 2)=210}. The terms before {m:r=11} are 1 to 10, and their sum is {m:frac(10*11, 2)=55}.</li>
+        <li>Take them away: {m:210-55=155}.</li>
+        <li>Check: there are {m:20-11+1=10} terms, with first term 11 and last term 20, and {m:frac(10, 2)(11+20)=155}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formula. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: writing a series in sigma notation</h3>
+      <p>Write {m:5+8+11+"..."+32} using sigma notation, and find its value.</p>
+      <ol class="steps">
+        <li>The terms go up by 3, and the first term is 5, so the term in position r is {m:5+3(r-1)=3r+2}.</li>
+        <li>The last term is 32, so {m:3r+2=32} and {m:r=10}.</li>
+        <li>The series is {m:sum(r=1, 10)(3r+2)}. Its value is {m:3*55+10*2=165+20=185}.</li>
+        <li>Check: {m:frac(10, 2)(5+32)=185}.</li>
+      </ol>
+      <!-- No figure: this example is about finding the rule for the term in position r. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a formula in n</h3>
+      <p>Find {m:sum(r=1, n)(5r-2)} in terms of n.</p>
+      <ol class="steps">
+        <li>Take out the constants: {m:sum(r=1, n)(5r-2)=5*frac(n(n+1), 2)-2n}.</li>
+        <li>Put over a common denominator: {m:frac(5n^2+5n-4n, 2)=frac(5n^2+n, 2)}.</li>
+        <li>So the sum is {m:frac(n(5n+1), 2)}. Check with {m:n=4}: the terms are 3, 8, 13 and 18, which add to 42, and {m:frac(4*21, 2)=42}.</li>
+      </ol>
+      <!-- No figure: this example is algebra with the sum of the whole numbers from 1 to n. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Evaluate {m:sum(r=1, 30)(2r+1)}.</p>
+      <ol class="steps">
+        <li>The sum of the whole numbers from 1 to 30 is {m:frac(30*31, 2)=}<span class="blank" data-answers="465">___</span>.</li>
+        <li>Double that total, and then add the 30 ones: <span class="blank" data-answers="960">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sum(r=1, 30)(2r+1)=2*465+30=930+30=960}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sigma notation</h2>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 4)(2r+3)}.</p>
+      <ol class="ladder"><li>Put {m:r=1}, 2, 3 and 4 into {m:2r+3}, one at a time.</li><li>Add all four values.</li></ol>
+      <ul class="wrong"><li data-if="11">That is the last term only, with {m:r=4}. The sum has a term for each of {m:r=1}, 2, 3 and 4.</li></ul>
+      <div class="solution"><p>The terms are {m:5}, {m:7}, {m:9} and {m:11}. {m:5+7+9+11=32}.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 12)5}.</p>
+      <ol class="ladder"><li>The expression does not contain r, so every term is the same.</li><li>How many terms are there?</li></ol>
+      <ul class="wrong"><li data-if="5">That is one term. The sum has a term for each of {m:r=1} to 12, so there are 12 of them.</li></ul>
+      <div class="solution"><p>There are 12 terms, and each is 5. {m:12*5=60}.</p></div>
+    </div>
+    <div class="q" data-answers="820" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 40)r}.</p>
+      <ol class="ladder"><li>Use the sum of the whole numbers from 1 to n with {m:n=40}.</li><li>The second factor is {m:n+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1640">You left out the halving. The result is {m:frac(n(n+1), 2)}.</li>
+        <li data-if="800">You used {m:frac(40*40, 2)}. The second factor is {m:n+1}, which is 41.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(r=1, 40)r=frac(40*41, 2)=820}.</p></div>
+    </div>
+    <div class="q" data-answers="110" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=5, 15)r}.</p>
+      <ol class="ladder"><li>Find the sum from {m:r=1} to 15, and take away the terms before {m:r=5}.</li><li>Which whole numbers come before 5? Count them carefully.</li></ol>
+      <ul class="wrong">
+        <li data-if="105">You took away the sum from 1 to 5. That also removes the term {m:r=5}, which should stay. Take away only 1 to 4.</li>
+        <li data-if="120">That is the sum from {m:r=1} to 15. The terms 1, 2, 3 and 4 are not in this sum, so they must be taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(r=1, 15)r=frac(15*16, 2)=120} and {m:sum(r=1, 4)r=frac(4*5, 2)=10}. So {m:120-10=110}. Check: 11 terms, first 5 and last 15, and {m:frac(11, 2)(5+15)=110}.</p></div>
+    </div>
+    <div class="q" data-answers="1010" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 20)(5r-2)}.</p>
+      <ol class="ladder"><li>Split it into {m:5} times the sum of r, and a constant part.</li><li>The constant is taken away in each of the 20 terms.</li></ol>
+      <ul class="wrong"><li data-if="1048">You took 2 away only once. The constant part is {m:20*(-2)}, because {m:-2} is in each of the 20 terms.</li></ul>
+      <div class="solution"><p>{m:sum(r=1, 20)(5r-2)=5*210-20*2=1050-40=1010}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the series {m:6+9+12+"..."+33} written in sigma notation?</p>
+      <ul class="options">
+        <li data-correct>&Sigma; from r = 1 to 10 of (3r + 3)</li>
+        <li data-why="This series starts at 3 and ends at 30. The term in position 1 is 3 &times; 1 = 3, but the series starts at 6.">&Sigma; from r = 1 to 10 of 3r</li>
+        <li data-why="The last term would be 3 &times; 11 + 3 = 36, not 33. The term 33 is the 10th term, so r stops at 10.">&Sigma; from r = 1 to 11 of (3r + 3)</li>
+      </ul>
+      <ol class="ladder"><li>Find the rule for the term in position r. Check that {m:r=1} gives 6.</li><li>Solve for the value of r that gives the last term, 33.</li></ol>
+      <div class="solution"><p>The terms go up by 3 and start at 6, so the term in position r is {m:6+3(r-1)=3r+3}. The last term is 33, and {m:3r+3=33} gives {m:r=10}. So the series is {m:sum(r=1, 10)(3r+3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Using sums to find unknowns</h2>
+    <p>Many sum questions give you a total and ask for something else: the number of terms, the first term or the common difference. You put what you know into the sum formula, and solve. When the unknown is n and {m:d != 0}, the equation is a quadratic in n, because {m:S_n=frac(n, 2)(2a+(n-1)d)} has n multiplied by another bracket containing n.</p>
+    <p>The sums {m:S_1}, {m:S_2}, {m:S_3}, &hellip; of an arithmetic series are themselves a list of numbers, which you can plot. The picture shows the sums of 3 + 7 + 11 + &hellip;, with a dashed line at 60.</p>
+    <figure class="figure-lg">{fig:series-arithmetic-sums}<figcaption>Look at the dots at {m:n=5} and {m:n=6}. The dot at {m:n=5} has height 55, which is below the dashed line {m:y=60}. The dot at {m:n=6} has height 78, which is above it. All the terms are positive, so each sum is bigger than the one before, and {m:n=6} is the first time the sum is more than 60.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> finding unknowns from a sum.</p>
+      <ul class="tick">
+        <li>Putting a given total T into {m:S_n=frac(n, 2)(2a+(n-1)d)} gives a quadratic equation in n (when {m:d != 0}). Solve it by factorising or with the quadratic formula. A number of terms is a positive whole number, so reject a negative or fractional root.</li>
+        <li>If you know two facts about a and d, write two equations and solve them together. The sum formula gives an equation in a and d when you know n and {m:S_n}.</li>
+        <li>To find the least n for which {m:S_n > T}, solve {m:S_n=T}. Then work out {m:S_n} for the two whole numbers either side of the root. This works when every term is positive, because then each sum is bigger than the one before.</li>
+        <li>The sum of the terms from the p-th to the q-th is {m:S_q-S_(p-1)}. Take away the terms before the p-th, which are the first {m:p-1} terms.</li>
+        <li>Check your answer by putting the values back into the series, and see whether you get the total you were given.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how many terms?</h3>
+      <p>How many terms of the arithmetic series {m:3+7+11+"..."} must be added to make 465?</p>
+      <ol class="steps">
+        <li>{m:a=3} and {m:d=4}, so {m:S_n=frac(n, 2)(6+4(n-1))=frac(n, 2)(4n+2)=n(2n+1)=2n^2+n}.</li>
+        <li>Set {m:S_n=465}: {m:2n^2+n-465=0}. This factorises as {m:(2n+31)(n-15)=0}.</li>
+        <li>So {m:n=-15.5} or {m:n=15}. A number of terms is a positive whole number, so {m:n=15}.</li>
+        <li>Check: {m:u_15=3+14*4=59}, and {m:frac(15, 2)(3+59)=15*31=465}.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the sums of this same series. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a and d from a term and a sum</h3>
+      <p>An arithmetic series has {m:u_4=11} and {m:S_6=51}. Find a and d.</p>
+      <ol class="steps">
+        <li>{m:u_4=a+3d=11}.</li>
+        <li>{m:S_6=frac(6, 2)(2a+5d)=3(2a+5d)=51}, so {m:2a+5d=17}.</li>
+        <li>From the first equation, {m:a=11-3d}. Put it into the second: {m:2(11-3d)+5d=17}, so {m:22-d=17} and {m:d=5}.</li>
+        <li>Then {m:a=11-15=-4}. Check: the terms are {m:-4}, 1, 6, 11, 16 and 21, and they add to 51.</li>
+      </ol>
+      <!-- No figure: this example is about solving two equations. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the least n for which the sum is more than a value</h3>
+      <p>For the series {m:3+7+11+"..."}, find the least n for which {m:S_n > 60}.</p>
+      <ol class="steps">
+        <li>From above, {m:S_n=2n^2+n}. Solve {m:2n^2+n-60=0} with the quadratic formula: {m:n=frac(-1+sqrt(481), 4)=5.23}, to 2 decimal places. The other root is negative.</li>
+        <li>All the terms are positive, so the sums keep rising. The whole numbers either side of 5.23 are 5 and 6.</li>
+        <li>{m:S_5=2*25+5=55}, which is not more than 60. {m:S_6=2*36+6=78}, which is more than 60.</li>
+        <li>The least n is 6.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows exactly this: the first dot above the dashed line is at n = 6. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sum of the terms from one position to another</h3>
+      <p>Find the sum of the 10th to the 20th terms of {m:3+7+11+"..."}.</p>
+      <ol class="steps">
+        <li>The sum of the first n terms is {m:S_n=2n^2+n}. The terms before the 10th are the first 9, so find {m:S_20} and {m:S_9}.</li>
+        <li>{m:S_20=2*400+20=820} and {m:S_9=2*81+9=171}.</li>
+        <li>The sum is {m:820-171=649}.</li>
+        <li>Check: there are {m:20-10+1=11} terms, the 10th is {m:u_10=39} and the 20th is {m:u_20=79}, and {m:frac(11, 2)(39+79)=649}.</li>
+      </ol>
+      <!-- No figure: this example is a difference of two sums. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many terms of the arithmetic series {m:4+6+8+"..."} must be added to make 180?</p>
+      <ol class="steps">
+        <li>{m:a=4} and {m:d=2}, so {m:S_n=frac(n, 2)(8+2(n-1))=n^2+3n}.</li>
+        <li>Set {m:n^2+3n=180} and factorise: {m:n^2+3n-180=} (n &minus; <span class="blank" data-answers="12">___</span>)(n + <span class="blank" data-answers="15">___</span>).</li>
+        <li>A number of terms is a positive whole number, so {m:n=}<span class="blank" data-answers="12">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(n-12)(n+15)=0} gives {m:n=12} or {m:n=-15}, and only {m:n=12} is possible. Check: {m:u_12=4+11*2=26} and {m:frac(12, 2)(4+26)=180}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using sums to find unknowns</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">How many terms of the arithmetic series {m:7+10+13+"..."} must be added to make 205? Type only the value of n.</p>
+      <ol class="ladder"><li>Write {m:S_n} with {m:a=7} and {m:d=3}, and set it equal to 205. This gives a quadratic equation in n.</li><li>Factorise, and decide which root can be a number of terms.</li></ol>
+      <ul class="wrong"><li data-if="10 or -41/3;10 or -13.67;10 or -13.7">A number of terms is a positive whole number, so reject {m:n=-frac(41, 3)}. The answer is one value of n.</li></ul>
+      <div class="solution"><p>{m:S_n=frac(n, 2)(14+3(n-1))=frac(n(3n+11), 2)}. Set it equal to 205: {m:3n^2+11n=410}, so {m:3n^2+11n-410=0}, which factorises as {m:(3n+41)(n-10)=0}. So {m:n=10} or {m:n=-frac(41, 3)}. A number of terms is a positive whole number, so {m:n=10}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">An arithmetic series has first term 6, and the sum of its first 5 terms is 70. Find the common difference.</p>
+      <ol class="ladder"><li>Put {m:a=6}, {m:n=5} and {m:S_5=70} into the sum formula.</li><li>Solve the equation for d.</li></ol>
+      <ul class="wrong"><li data-if="0.5">You left out the halving. The formula has {m:frac(5, 2)}, so {m:frac(5, 2)(12+4d)=70}, not {m:5(12+4d)=70}.</li></ul>
+      <div class="solution"><p>{m:frac(5, 2)(12+4d)=70}, so {m:12+4d=28} and {m:d=4}. Check: the terms are 6, 10, 14, 18 and 22, and they add to 70.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">For the arithmetic series {m:5+8+11+"..."}, find the least value of n for which {m:S_n > 1000}. Type only the value of n.</p>
+      <ol class="ladder"><li>Write {m:S_n} and solve {m:S_n=1000}. You will get a root that is not a whole number.</li><li>Work out {m:S_n} for the whole numbers either side of the root.</li></ol>
+      <ul class="wrong"><li data-if="24">At {m:n=24} the sum is 948, which is not more than 1000. You rounded the root 24.68 down. You need the first n for which the sum is above 1000.</li></ul>
+      <div class="solution"><p>{m:S_n=frac(n, 2)(10+3(n-1))=frac(n(3n+7), 2)}. {m:3n^2+7n-2000=0} gives {m:n=24.68}, to 2 decimal places. {m:S_24=12*79=948} and {m:S_25=frac(25*82, 2)=1025}. So the least n is 25.</p></div>
+    </div>
+    <div class="q" data-answers="455" data-mode="value">
+      <p class="qtext">Find the sum of the 11th to the 20th terms of the arithmetic series {m:2+5+8+"..."}.</p>
+      <ol class="ladder"><li>Write the answer as one sum minus another sum.</li><li>Take away the sum of the terms before the 11th. How many terms is that?</li></ol>
+      <ul class="wrong"><li data-if="423">You took away {m:S_11}, which includes the 11th term. Take away only the first 10 terms, {m:S_10}.</li></ul>
+      <div class="solution"><p>{m:S_20=frac(20, 2)(4+19*3)=610} and {m:S_10=frac(10, 2)(4+9*3)=155}. So the sum is {m:610-155=455}. Check: {m:u_11=32}, {m:u_20=59}, and {m:frac(10, 2)(32+59)=455}.</p></div>
+    </div>
+    <div class="q" data-answers="230" data-mode="value">
+      <p class="qtext">An arithmetic sequence has {m:u_3=13} and {m:u_7=29}. Find the sum of its first 10 terms.</p>
+      <ol class="ladder"><li>Find d from the two terms, and then a.</li><li>Then use the sum formula with {m:n=10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="250">You used {m:10d} in the bracket. It is {m:(n-1)d}, which is {m:9d}.</li>
+        <li data-if="460">You left out the halving. The formula has {m:frac(n, 2)}, so multiply by 5, not by 10.</li>
+      </ul>
+      <div class="solution"><p>{m:4d=29-13=16}, so {m:d=4}. Then {m:a=13-2*4=5}. {m:S_10=frac(10, 2)(2*5+9*4)=5*46=230}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the series {m:3+7+11+"..."}, the equation {m:S_n=465} gives {m:2n^2+n-465=0}, with solutions {m:n=15} and {m:n=-15.5}. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The number of terms is 15, because it must be a positive whole number</li>
+        <li data-why="A quadratic equation does have two solutions, but a number of terms must be a positive whole number. The value &minus;15.5 is not, so it is rejected.">The number of terms is 15 or &minus;15.5, because a quadratic has two solutions</li>
+        <li data-why="The root is &minus;15.5, not +15.5, so there is nothing to round. Also 16 terms add to 528, not 465.">The number of terms is 16, because 15.5 rounds up</li>
+      </ul>
+      <ol class="ladder"><li>What kind of number can be the number of terms in a series?</li><li>Test the solution in the sum: do the first n terms add to 465?</li></ol>
+      <div class="solution"><p>A number of terms is a positive whole number, so {m:n=-15.5} is rejected. For {m:n=15}, {m:S_15=2*225+15=465}. For {m:n=16}, {m:S_16=2*256+16=528}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Modelling with arithmetic sequences</h2>
+    <p>Some real situations change by the same amount each time. A saving plan adds the same sum each week. A theatre has the same number of extra seats in each row. A pay scale rises by the same amount each year. An arithmetic sequence is a good model for each one. To build the model, say what {m:u_n} stands for, what {m:S_n} stands for, and what n counts (weeks, rows or years).</p>
+    <p>A model is only as good as its assumptions. A model that subtracts the same amount each time will give a negative amount after enough steps. That is not possible for a quantity such as litres of water, so the model cannot be used that far.</p>
+    <figure class="figure-lg">{fig:series-arithmetic-leak}<figcaption>Look at the dots at {m:n=1} and {m:n=8}. The first dot is at 25 litres. The dot at {m:n=8} is below the n-axis, at {m:-3}. A negative number of litres cannot leak out, so the model cannot be used for day 8 or after.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> modelling with an arithmetic sequence.</p>
+      <ul class="tick">
+        <li>Say what {m:u_n} and {m:S_n} stand for, and what n counts. For example: {m:u_n} is the amount saved in week n, and {m:S_n} is the total saved in the first n weeks.</li>
+        <li>Find a, the first amount, and d, the amount added each time. If the amount falls each time, d is negative.</li>
+        <li>Use {m:u_n=a+(n-1)d} for one amount, and {m:S_n=frac(n, 2)(2a+(n-1)d)} for a total.</li>
+        <li>n is a whole number of steps. An answer such as 12.5 weeks does not make sense, so round in the direction the question needs.</li>
+        <li>If {m:d < 0}, the terms eventually become negative. Find the first negative term. A model for a quantity that cannot be negative stops making sense there, and a total must be stopped at the last sensible term.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a saving plan</h3>
+      <p>Ruth saves &pound;20 in week 1, and each week she saves &pound;5 more than in the week before. How much does she save in week 12, and how much has she saved in total after 12 weeks?</p>
+      <ol class="steps">
+        <li>{m:u_n} is the amount saved in week n, so {m:a=20} and {m:d=5}.</li>
+        <li>{m:u_12=20+11*5=75}. She saves &pound;75 in week 12.</li>
+        <li>{m:S_12=frac(12, 2)(2*20+11*5)=6*95=570}. After 12 weeks she has saved &pound;570.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formulae. The first picture shows the same kind of rising sequence. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: rows of seats</h3>
+      <p>A hall has 18 seats in row 1, and each row has 2 more seats than the row in front of it. How many rows are needed for 270 seats?</p>
+      <ol class="steps">
+        <li>{m:a=18} and {m:d=2}, so {m:S_n=frac(n, 2)(36+2(n-1))=n(n+17)}.</li>
+        <li>Set {m:n(n+17)=270}: {m:n^2+17n-270=0}, which factorises as {m:(n+27)(n-10)=0}.</li>
+        <li>So {m:n=-27} or {m:n=10}. The number of rows is positive, so {m:n=10}.</li>
+        <li>Check: the last row has {m:18+9*2=36} seats, and {m:frac(10, 2)(18+36)=270}.</li>
+      </ol>
+      <!-- No figure: this example is about forming and solving a quadratic equation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: where a model breaks down</h3>
+      <p>Water leaks from a tank. On day 1, 25 litres leak out, and each day 4 litres less leak out than on the day before. Find the total leaked in the first 7 days, and say why the model cannot be used for day 8.</p>
+      <ol class="steps">
+        <li>{m:u_n} is the litres leaked on day n, so {m:a=25} and {m:d=-4}. Then {m:u_n=25-4(n-1)=29-4n}.</li>
+        <li>{m:u_7=29-28=1} and {m:u_8=29-32=-3}. The model gives a negative number of litres for day 8, which is not possible.</li>
+        <li>For the first 7 days, {m:S_7=frac(7, 2)(25+1)=7*13=91}. The total leaked is 91 litres.</li>
+        <li>The value {m:S_8=4*(50-28)=88} would take 3 litres away from the total for day 8. That is wrong, because the negative amount is not real water, so 88 is not the total leaked in 8 days.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows exactly this model. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a pay scale</h3>
+      <p>A job pays &pound;24 000 in year 1, and the pay rises by &pound;800 each year. Find the pay in year 10, and the total pay over the first 10 years.</p>
+      <ol class="steps">
+        <li>{m:a=24000} and {m:d=800}.</li>
+        <li>{m:u_10=24000+9*800=31200}. The pay in year 10 is &pound;31 200.</li>
+        <li>{m:S_10=frac(10, 2)(24000+31200)=5*55200=276000}. The total pay is &pound;276 000.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with the formulae. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A stack of logs has 20 logs in the bottom row. Each row has 1 log fewer than the row below it, and there are 12 rows. How many logs are in the stack?</p>
+      <ol class="steps">
+        <li>{m:a=20} and {m:d=-1}. The top row is row 12, which has {m:u_12=20+11*(-1)=}<span class="blank" data-answers="9">___</span> logs.</li>
+        <li>Add the bottom row and the top row, and multiply by half of 12: {m:S_12=}<span class="blank" data-answers="174">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:S_12=frac(12, 2)(20+9)=6*29=174}. There are 174 logs.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: modelling</h2>
+    <div class="q" data-answers="91" data-mode="value">
+      <p class="qtext">Ben saves &pound;15 in week 1, and each week he saves &pound;4 more than in the week before. How much does he save in week 20, in pounds?</p>
+      <ol class="ladder"><li>Say what a and d are. Then use the formula for one term.</li><li>How many weeks of increase have there been by week 20?</li></ol>
+      <ul class="wrong"><li data-if="95">You used {m:a+nd}, which adds 20 increases. In week 20 there have been only 19 increases.</li></ul>
+      <div class="solution"><p>{m:a=15} and {m:d=4}. {m:u_20=15+19*4=91}. He saves &pound;91.</p></div>
+    </div>
+    <div class="q" data-answers="1060" data-mode="value">
+      <p class="qtext">Ben saves &pound;15 in week 1, and each week he saves &pound;4 more than in the week before. How much has he saved in total after 20 weeks, in pounds?</p>
+      <ol class="ladder"><li>You want a total, so use a sum formula.</li><li>A total is not the number of weeks times the last amount, because the amounts are different each week.</li></ol>
+      <ul class="wrong">
+        <li data-if="1820">You multiplied the last week&rsquo;s amount by 20. The amounts are different each week, so use {m:frac(n, 2)(a+l)}.</li>
+        <li data-if="2120">You left out the halving. The formula has {m:frac(n, 2)}, so multiply by 10, not by 20.</li>
+      </ul>
+      <div class="solution"><p>{m:S_20=frac(20, 2)(2*15+19*4)=10*106=1060}. He has saved &pound;1060. Check with the first and last amounts: {m:10(15+91)=1060}.</p></div>
+    </div>
+    <div class="q" data-answers="438" data-mode="value">
+      <p class="qtext">A theatre has 20 seats in row 1, and each row has 3 more seats than the row in front of it. There are 12 rows. How many seats are there altogether?</p>
+      <ol class="ladder"><li>Say what a, d and n are.</li><li>You want the total number of seats, so use a sum formula.</li></ol>
+      <ul class="wrong"><li data-if="456">You used {m:12d} in the bracket. There are 11 steps from row 1 to row 12, so the bracket has {m:11d}.</li></ul>
+      <div class="solution"><p>{m:S_12=frac(12, 2)(2*20+11*3)=6*73=438}. There are 438 seats.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A pump moves 50 litres of water on day 1, and each day it moves 4 litres less than on the day before. On which day does the model first give a negative amount? Type only the day number.</p>
+      <ol class="ladder"><li>Write the rule for {m:u_n} and solve {m:u_n < 0}.</li><li>Check the two days either side of your answer.</li></ol>
+      <ul class="wrong"><li data-if="13">On day 13 the model gives 2 litres, which is positive. The first negative amount is on the next day.</li></ul>
+      <div class="solution"><p>{m:u_n=50-4(n-1)=54-4n}. {m:54-4n < 0} gives {m:n > 13.5}. The first whole number above 13.5 is 14. Check: {m:u_13=2} and {m:u_14=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A pump moves 50 litres on day 1, and each day 4 litres less than the day before. For which value of n is the total moved in the first n days, {m:S_n}, the greatest?</p>
+      <ul class="options">
+        <li data-correct>n = 13, because every amount up to day 13 is positive and adds to the total</li>
+        <li data-why="Day 14 gives &minus;2 litres in the model, which would take the total down: S_13 = 338 and S_14 = 336. So n = 14 is not the greatest.">n = 14, because the model runs for 14 days</li>
+        <li data-why="The amounts fall by 4 each day and become negative from day 14, so later days take away from the total. The total does not keep rising.">There is no greatest total, because every day adds to it</li>
+      </ul>
+      <ol class="ladder"><li>Find the last day on which the amount is positive.</li><li>Compare the total up to that day with the total one day later.</li></ol>
+      <div class="solution"><p>{m:u_13=2} is the last positive amount. {m:S_13=frac(13, 2)(50+2)=338}. {m:S_14=7(50-2)=336}, which is smaller. Later days are negative too, so the totals keep falling after day 13.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the terms to the total, and back again</h2>
+    <p>So far you have started with an arithmetic sequence and found its total. Now go the other way. Start with a total, or with a formula for the totals, and find the terms or the number of terms.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the first term, the common difference and the number of terms to the total: put them in the sum formula.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a total to the terms or to the number of terms. The number of terms comes from a quadratic equation. A single term comes from two totals: {m:u_n=S_n-S_(n-1)}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the sums to a term</h3>
+      <p>The sum of the first n terms of a sequence is {m:S_n=2n^2+n}. Find {m:u_n}.</p>
+      <ol class="steps">
+        <li>The nth term is the total of n terms, minus the total of the first {m:n-1} terms: {m:u_n=S_n-S_(n-1)}. This is for {m:n >= 2}.</li>
+        <li>{m:S_(n-1)=2(n-1)^2+(n-1)=2n^2-4n+2+n-1=2n^2-3n+1}.</li>
+        <li>{m:u_n=(2n^2+n)-(2n^2-3n+1)=4n-1}.</li>
+        <li>For {m:n=1}, {m:u_1=S_1=3}, and {m:4*1-1=3}. So the rule {m:u_n=4n-1} also works for {m:n=1}. The sequence is 3, 7, 11, &hellip;, an arithmetic sequence with {m:d=4}.</li>
+      </ol>
+      <!-- The picture in lesson 5 shows the sums of this same sequence. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the total to the common difference</h3>
+      <p>An arithmetic series has first term 2, and the sum of its first 10 terms is 155. Find the common difference.</p>
+      <ol class="steps">
+        <li>{m:S_10=frac(10, 2)(2*2+9d)=5(4+9d)=155}.</li>
+        <li>Divide by 5: {m:4+9d=31}, so {m:9d=27} and {m:d=3}.</li>
+        <li>Check: {m:u_10=2+9*3=29}, and {m:frac(10, 2)(2+29)=155}.</li>
+      </ol>
+      <!-- No figure: this example is about solving an equation for d. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two values of n</h3>
+      <p>How many terms of the arithmetic series {m:15+13+11+"..."} must be added to make 55?</p>
+      <ol class="steps">
+        <li>{m:a=15} and {m:d=-2}, so {m:S_n=frac(n, 2)(30-2(n-1))=n(16-n)}.</li>
+        <li>Set {m:n(16-n)=55}: {m:n^2-16n+55=0}, which factorises as {m:(n-5)(n-11)=0}.</li>
+        <li>Both {m:n=5} and {m:n=11} are positive whole numbers, so both work. Check: {m:15+13+11+9+7=55}.</li>
+        <li>The terms continue 5, 3, 1, {m:-1}, {m:-3}, {m:-5}. The 6th to the 11th terms add to 0, so the total returns to 55 at {m:n=11}.</li>
+      </ol>
+      <!-- No figure: this example is about solving a quadratic with two valid roots. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="6n-4" data-mode="exact">
+      <p class="qtext">The sum of the first n terms of a sequence is {m:S_n=3n^2-n}. Find {m:u_n} in terms of n. Type only the expression, like 4n+7.</p>
+      <ol class="ladder"><li>The nth term is {m:S_n-S_(n-1)}. Write {m:S_(n-1)} by putting {m:n-1} in place of n everywhere.</li><li>Expand {m:(n-1)^2}, and take care with the signs when you take {m:S_(n-1)} away.</li></ol>
+      <ul class="wrong">
+        <li data-if="3n^2-n">That is {m:S_n}, the total. The nth term is the difference {m:S_n-S_(n-1)}.</li>
+        <li data-if="6n-2">You made a sign slip in {m:S_(n-1)}. The term {m:-(n-1)} is {m:-n+1}, so {m:S_(n-1)=3n^2-7n+4}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(n-1)=3(n-1)^2-(n-1)=3n^2-6n+3-n+1=3n^2-7n+4}. So {m:u_n=(3n^2-n)-(3n^2-7n+4)=6n-4}. Check: {m:u_1=S_1=2} and {m:6*1-4=2}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The sum of the first n terms of an arithmetic series is {m:S_n=3n^2+2n}. Find the common difference.</p>
+      <ol class="ladder"><li>Find {m:u_1} and {m:u_2} from {m:S_1} and {m:S_2}.</li><li>The common difference is {m:u_2-u_1}.</li></ol>
+      <ul class="wrong"><li data-if="3">That is the number in front of {m:n^2}, which is half of the common difference. Find {m:u_2-u_1}.</li></ul>
+      <div class="solution"><p>{m:u_1=S_1=3+2=5}. {m:S_2=12+4=16}, so {m:u_2=16-5=11}. {m:d=11-5=6}. The terms are 5, 11, 17, &hellip;, which is the rule {m:u_n=6n-1}.</p></div>
+    </div>
+    <div class="q" data-answers="5 or 11" data-mode="value">
+      <p class="qtext">How many terms of the arithmetic series {m:15+13+11+"..."} must be added to make 55? There are two answers. Type both, like 2 or 9.</p>
+      <ol class="ladder"><li>Write {m:S_n} with {m:a=15} and {m:d=-2}, and set it equal to 55.</li><li>Both roots of the quadratic equation can be a number of terms. Test each in the series.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is one of two values. The terms become negative after the 8th term, and this takes the total back down to 55 at a second value of n.</li>
+        <li data-if="11">That is one of two values. The total is also 55 after fewer terms, before the negative terms are added.</li>
+      </ul>
+      <div class="solution"><p>{m:S_n=frac(n, 2)(30-2(n-1))=n(16-n)=55} gives {m:n^2-16n+55=0}, so {m:(n-5)(n-11)=0}. So {m:n=5} or {m:n=11}. Check: {m:S_5=5*11=55} and {m:S_11=11*5=55}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Given that {m:sum(r=1, n)(3r+1)=175}, find the value of n. Type only the value of n.</p>
+      <ol class="ladder"><li>Split the sum: {m:sum(r=1, n)(3r+1)=3*sum(r=1, n)r+n}. Use the sum of the whole numbers from 1 to n.</li><li>Clear the fraction, collect the terms, and solve the quadratic equation in n.</li></ol>
+      <div class="solution"><p>{m:sum(r=1, n)(3r+1)=frac(3n(n+1), 2)+n=frac(3n^2+5n, 2)}. Set it equal to 175: {m:3n^2+5n-350=0}, which factorises as {m:(3n+35)(n-10)=0}. So {m:n=10}, because the other root is negative.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> the sequence 2, 5, 9, 14, &hellip; is arithmetic, because every term is bigger than the one before. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The differences are 3, 4 and 5, which are not equal, so the sequence is not arithmetic</li>
+        <li data-why="Going up is not enough. An arithmetic sequence goes up by the same number each time, and here the steps are 3, 4 and 5.">Nothing is wrong, because the terms go up</li>
+        <li data-why="Only the first difference is 3. The next differences are 4 and 5, so there is no single common difference.">It is arithmetic, with common difference 3</li>
+      </ul>
+      <ol class="ladder"><li>Work out the difference between each pair of neighbouring terms.</li><li>What must be true about those differences?</li></ol>
+      <div class="solution"><p>{m:5-2=3}, {m:9-5=4} and {m:14-9=5}. The differences are not equal, so there is no common difference and the sequence is not arithmetic.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Mia says:</b> the 20th term of 7, 10, 13, &hellip; is {m:7+20*3=67}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The formula has (n &minus; 1)d, not nd. The 20th term is 7 + 19 &times; 3 = 64</li>
+        <li data-why="Nothing is wrong with the common difference. It is 10 &minus; 7 = 3, and 3 is the number she used.">The common difference should be 7</li>
+        <li data-why="The first term is 7, and the formula adds a first. The mistake is the number of steps: 19, not 20.">The 7 should not be added</li>
+      </ul>
+      <ol class="ladder"><li>How many steps of size 3 lead from the first term to the 20th term?</li><li>Check the formula with {m:n=1}: you should get the first term.</li></ol>
+      <div class="solution"><p>The 20th term is 19 steps after the first term, so {m:u_20=7+19*3=64}. With Mia&rsquo;s method, {m:n=1} would give {m:7+1*3=10}, which is the second term, not the first.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> the sum of the first 10 terms of 4, 7, 10, &hellip; is {m:frac(10, 2)(2*4+10*3)=190}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The bracket has (n &minus; 1)d, which is 9 &times; 3 = 27, not 10 &times; 3. The sum is 5 &times; 35 = 175</li>
+        <li data-why="The first term is 4, and Ali used 4. The halving is also right: the formula has n/2. The mistake is in the bracket.">The first term should be 7</li>
+        <li data-why="The formula does have n/2, so the halving is right. Without it the answer would be 350, which is twice the real sum of 175.">He should not halve: the sum is 10 &times; 35 = 350</li>
+      </ul>
+      <ol class="ladder"><li>Check each part of the formula: n, a and the bracket.</li><li>How many steps are there from the first term to the 10th term?</li></ol>
+      <div class="solution"><p>{m:S_10=frac(10, 2)(2*4+9*3)=5*35=175}. Check: the 10th term is {m:4+27=31}, and {m:frac(10, 2)(4+31)=175}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="990" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=5n-3}. Find the sum of the first 20 terms.</p>
+      <ol class="ladder"><li>Find {m:u_1} and {m:u_20}, or find a and d from the rule.</li><li>The number in front of n is the common difference.</li></ol>
+      <ul class="wrong"><li data-if="1040">You used {m:20d} in the bracket. It is {m:(n-1)d}, which is {m:19d}.</li></ul>
+      <div class="solution"><p>{m:u_1=2} and {m:u_20=97}. {m:S_20=frac(20, 2)(2+97)=10*99=990}.</p></div>
+    </div>
+    <div class="q" data-answers="1350" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=6} and {m:u_(n+1)=u_n+4}. Find the sum of the first 25 terms.</p>
+      <ol class="ladder"><li>The same number is added each time. What kind of sequence is that?</li><li>Then use the sum formula with {m:n=25}.</li></ol>
+      <ul class="wrong"><li data-if="1400">You used {m:25d} in the bracket. It is {m:(n-1)d}, which is {m:24d}.</li></ul>
+      <div class="solution"><p>The sequence is arithmetic, with {m:a=6} and {m:d=4}. {m:S_25=frac(25, 2)(12+24*4)=frac(25, 2)*108=1350}.</p></div>
+    </div>
+    <div class="q" data-answers="465" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 15)(4r-1)}.</p>
+      <ol class="ladder"><li>Split it into 4 times the sum of r, and a constant part.</li><li>The constant is taken away in each of the 15 terms.</li></ol>
+      <ul class="wrong"><li data-if="479">You took 1 away only once. The constant part is {m:15*(-1)}, because {m:-1} is in each of the 15 terms.</li></ul>
+      <div class="solution"><p>{m:sum(r=1, 15)(4r-1)=4*120-15=480-15=465}.</p></div>
+    </div>
+    <div class="q" data-answers="210" data-mode="value">
+      <p class="qtext">An arithmetic sequence has {m:u_5=22} and {m:u_10=7}. Find the sum of its first 12 terms.</p>
+      <ol class="ladder"><li>Find d from the two terms. The 10th term is 5 steps after the 5th.</li><li>Find a, and then use the sum formula with {m:n=12}.</li></ol>
+      <ul class="wrong"><li data-if="606">You added 33 in the bracket. The common difference is negative, so {m:(n-1)d=11*(-3)=-33}.</li></ul>
+      <div class="solution"><p>{m:5d=7-22=-15}, so {m:d=-3}. Then {m:a=22-4*(-3)=34}. {m:S_12=frac(12, 2)(68-33)=6*35=210}.</p></div>
+    </div>
+    <div class="q" data-answers="13467" data-mode="value">
+      <p class="qtext">Find the sum of all the whole numbers from 1 to 200 that are not multiples of 3.</p>
+      <ol class="ladder"><li>Find the sum of all the whole numbers from 1 to 200, and the sum of the multiples of 3 up to 200.</li><li>Take one away from the other. How many multiples of 3 are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="20100">That is the sum of all the whole numbers from 1 to 200. The multiples of 3 must be taken away.</li>
+        <li data-if="6633">That is the sum of the multiples of 3. The question asks for the numbers that are not multiples of 3.</li>
+      </ul>
+      <div class="solution"><p>All the numbers: {m:frac(200*201, 2)=20100}. The multiples of 3 are 3, 6, &hellip;, 198, and there are {m:frac(198, 3)=66} of them, with sum {m:frac(66, 2)(3+198)=6633}. So the sum is {m:20100-6633=13467}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">The sum of the first n terms of a sequence is {m:S_n=n^2+5n}. Find {m:u_10}.</p>
+      <ol class="ladder"><li>The 10th term is the total of 10 terms minus the total of 9 terms.</li><li>Work out {m:S_10} and {m:S_9} from the formula.</li></ol>
+      <ul class="wrong"><li data-if="150">That is {m:S_10}, the total of 10 terms. The 10th term is {m:S_10-S_9}.</li></ul>
+      <div class="solution"><p>{m:S_10=100+50=150} and {m:S_9=81+45=126}. {m:u_10=150-126=24}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or fact.</p>
+    <div class="q" data-answers="2020" data-mode="value" data-marks="5">
+      <p class="qtext">[5 marks] The first three terms of an arithmetic sequence are {m:x+2}, {m:x^2} and {m:5x+6}, where x is a constant. Given that the common difference is positive, find the sum of the first 20 terms.</p>
+      <ol class="ladder"><li>The middle term is the mean of the other two. Write an equation in x and solve the quadratic.</li><li>Test each value of x: what common difference does it give?</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You used {m:x=-1}. It gives three equal terms, so the common difference is 0, and the question says it is positive.</li>
+        <li data-if="4040">You left out the halving. The formula has {m:frac(n, 2)}, so multiply by 10, not by 20.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2x^2=(x+2)+(5x+6)=6x+8}, so {m:x^2-3x-4=0} and {m:(x-4)(x+1)=0}. If {m:x=-1} the terms are 1, 1, 1, and {m:d=0}, which is not positive. So {m:x=4}, and the terms are 6, 16 and 26, with {m:a=6} and {m:d=10}. {m:S_20=frac(20, 2)(12+19*10)=10*202=2020}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:2x^2=(x+2)+(5x+6)}, or equal differences</li>
+          <li><b>A1</b> for {m:x^2-3x-4=0}</li>
+          <li><b>B1</b> for {m:x=4} with a reason for rejecting {m:x=-1}: it gives {m:d=0}</li>
+          <li><b>M1</b> for {m:S_20=frac(20, 2)(2a+19d)} with {m:a=6} and {m:d=10}</li>
+          <li><b>A1</b> for 2020</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A sequence has {m:u_1=12} and {m:u_(n+1)=u_n-3}. Find the least value of n for which {m:S_n} is negative.</p>
+      <ol class="ladder"><li>Show that the sequence is arithmetic, and write {m:S_n} in terms of n.</li><li>Factorise {m:S_n}. For which positive whole numbers n is it negative? Check the boundary.</li></ol>
+      <ul class="wrong"><li data-if="9">At {m:n=9} the sum is exactly 0, which is not negative. The least n for which {m:S_n} is negative is the next whole number.</li></ul>
+      <div class="solution">
+        <p>The sequence is arithmetic, with {m:a=12} and {m:d=-3}. {m:S_n=frac(n, 2)(24-3(n-1))=frac(n(27-3n), 2)=frac(3n(9-n), 2)}. For positive n this is negative when {m:9-n < 0}, so {m:n > 9}. Check: {m:S_9=0} and {m:S_10=5*(-3)=-15}. The least n is 10.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for an arithmetic sequence with {m:d=-3}</li>
+          <li><b>M1</b> for {m:S_n=frac(n, 2)(24-3(n-1))}</li>
+          <li><b>M1</b> for solving {m:S_n < 0}, giving {m:n > 9}</li>
+          <li><b>A1</b> for {m:n=10}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="140" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] The six interior angles of a hexagon are in arithmetic sequence, and the smallest angle is 100&deg;. The interior angles of a hexagon add up to 720&deg;. Find the size of the largest angle in degrees.</p>
+      <ol class="ladder"><li>The six angles are the first six terms of an arithmetic sequence. What is their sum?</li><li>Use the sum formula to find d, and then find the sixth term.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the common difference. The question asks for the largest angle, which is the sixth term.</li>
+        <li data-if="148">You took 6 steps from the smallest angle. The largest angle is the sixth term, which is 5 steps after the first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S_6=frac(6, 2)(200+5d)=720}, so {m:200+5d=240} and {m:d=8}. The largest angle is {m:u_6=100+5*8=140} degrees. Check: the angles 100, 108, 116, 124, 132 and 140 add to 720.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:S_6=720} with {m:a=100}</li>
+          <li><b>M1</b> for {m:frac(6, 2)(2*100+5d)=720}</li>
+          <li><b>A1</b> for {m:d=8}</li>
+          <li><b>A1</b> for 140</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Prove that the sum of the first n odd numbers is {m:n^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The odd numbers 1, 3, 5, &hellip; form an arithmetic sequence. What are a and d?</li><li>Put them into the sum formula and simplify.</li></ol>
+      <div class="solution">
+        <p>The odd numbers 1, 3, 5, &hellip; are an arithmetic sequence with {m:a=1} and {m:d=2}. {m:S_n=frac(n, 2)(2*1+(n-1)*2)=frac(n, 2)*2n=n^2}. So the sum of the first n odd numbers is {m:n^2}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for an arithmetic sequence with {m:a=1} and {m:d=2}</li>
+          <li><b>M1</b> for substituting into {m:S_n=frac(n, 2)(2a+(n-1)d)}</li>
+          <li><b>A1</b> for {m:frac(n, 2)(2+2n-2)=frac(n, 2)*2n}</li>
+          <li><b>A1</b> for {m:n^2} with a concluding statement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value" data-marks="5">
+      <p class="qtext">[5 marks] Company A pays &pound;22 000 in year 1, and the pay rises by &pound;1500 each year. Company B pays &pound;25 000 in year 1, and the pay rises by &pound;1000 each year. Find the least number of years n for which the total pay from company A over n years is greater than the total pay from company B over n years. Type only the value of n.</p>
+      <ol class="ladder"><li>Write the total for each company with the sum formula, and simplify each one.</li><li>Form the difference of the two totals and factorise it. Check the boundary value.</li></ol>
+      <ul class="wrong"><li data-if="13">At {m:n=13} the two totals are equal, both &pound;403 000, so A is not greater. The least n for which A is greater is the next whole number.</li></ul>
+      <div class="solution">
+        <p>Company A: {m:frac(n, 2)(44000+1500(n-1))=750n^2+21250n}. Company B: {m:frac(n, 2)(50000+1000(n-1))=500n^2+24500n}. The difference is {m:250n^2-3250n=250n(n-13)}. This is positive when {m:n > 13}. At {m:n=13} the totals are equal, so the least n is 14. At {m:n=14} the total from A is &pound;3500 more than the total from B.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for a sum formula for company A</li>
+          <li><b>M1</b> for a sum formula for company B</li>
+          <li><b>M1</b> for the difference {m:250n^2-3250n}, or equivalent</li>
+          <li><b>A1</b> for {m:n > 13}</li>
+          <li><b>A1</b> for {m:n=14}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] Given that {m:sum(r=1, 20)(kr+3)=1110}, where k is a constant, find the value of k.</p>
+      <ol class="ladder"><li>Split the sum into a part with k and a constant part.</li><li>The constant 3 appears in each of the 20 terms.</li></ol>
+      <ul class="wrong"><li data-if="37/7;5.29;5.286;5.2857">You left out the 20 threes. The constant part is {m:20*3=60}, so {m:210k+60=1110}.</li></ul>
+      <div class="solution">
+        <p>{m:sum(r=1, 20)(kr+3)=k*frac(20*21, 2)+20*3=210k+60}. Set it equal to 1110: {m:210k=1050}, so {m:k=5}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for splitting the sum into {m:k*sum(r=1, 20)r} and {m:20*3}</li>
+          <li><b>M1</b> for {m:sum(r=1, 20)r=210}</li>
+          <li><b>A1</b> for {m:210k+60=1110}</li>
+          <li><b>A1</b> for {m:k=5}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The nth term takes n &minus; 1 steps.</b> The first term is already in place, so reaching the nth term takes {m:n-1} steps of size d. That is why the formula is {m:a+(n-1)d}, and why putting {m:n=1} gives a.</li>
+      <li><b>Reverse and add works because every column has the same total.</b> In the first line you move one place right and add d. In the second line the same place is one place from the other end, and you take away d. The two changes cancel, so every column adds to {m:a+l}.</li>
+      <li><b>The sum has a half in it because the proof counts every term twice.</b> The two lines together hold each term twice, so they total {m:n(a+l)}. One copy of the series is half of that.</li>
+      <li><b>{m:S_n} is a quadratic in n when {m:d != 0}.</b> Multiplying out gives {m:S_n=frac(d, 2)n^2+(a-frac(d, 2))n}. There is no constant term, because the sum of no terms is 0. This is why problems about the number of terms lead to quadratic equations, with two roots to test.</li>
+      <li><b>A single term comes from two totals.</b> {m:S_n} contains the terms up to the nth, and {m:S_(n-1)} contains the terms up to the one before. The difference is the nth term. This works for {m:n >= 2}, and {m:u_1=S_1}.</li>
+      <li><b>A sum in sigma notation splits because addition can be regrouped.</b> {m:sum(r=1, n)(pr+q)} is p times the sum of the r values, plus q added n times. The constant is added once for every term.</li>
+      <li><b>A model is an arithmetic sequence chosen for a purpose.</b> What the terms stand for, how many steps there are and where the numbers stop making sense are all part of the answer.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing {m:a+nd} for the nth term. It is {m:a+(n-1)d}.</li>
+      <li>Finding the number of terms as {m:frac(l-a, d)} and forgetting to add 1.</li>
+      <li>Taking a difference the wrong way round, and getting the wrong sign for d.</li>
+      <li>Deciding that a sequence is arithmetic from one difference. Check at least three terms.</li>
+      <li>Leaving out the {m:frac(n, 2)} in the sum formula, or using {m:nd} in place of {m:(n-1)d} in the bracket.</li>
+      <li>Taking away {m:S_k} when you should take away {m:S_(k-1)}, so the k-th term is lost from the sum that starts there.</li>
+      <li>Forgetting that a constant in a sum is added once for every term: {m:sum(r=1, n)5=5n}, not 5.</li>
+      <li>Giving a negative or fractional root of a quadratic as the number of terms.</li>
+      <li>Rounding in the wrong direction when n must be a whole number and the question says &ldquo;greater than&rdquo;, or missing that a boundary value gives equality.</li>
+      <li>Using a model for terms that are negative when the quantity cannot be negative.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="series-arithmetic">
+      <li><label><input type="checkbox"> decide whether a sequence is arithmetic, and find a and d</label></li>
+      <li><label><input type="checkbox"> use {m:u_n=a+(n-1)d} to find a term, a position, or the first term past a value</label></li>
+      <li><label><input type="checkbox"> find the number of terms in a finite arithmetic sequence</label></li>
+      <li><label><input type="checkbox"> use the sum formulae, in both forms, to find a total</label></li>
+      <li><label><input type="checkbox"> write out the proof of the sum formula</label></li>
+      <li><label><input type="checkbox"> read and write sigma notation, and use the sum of the whole numbers from 1 to n</label></li>
+      <li><label><input type="checkbox"> find n, a or d from a given total, and reject a root that is not a number of terms</label></li>
+      <li><label><input type="checkbox"> find a term from two sums, and a sum of terms from one position to another</label></li>
+      <li><label><input type="checkbox"> build an arithmetic model, and say where the model stops being sensible</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>Everything on this page prepares for Further Pure and for university. In Further Pure, you prove formulae for sums by proof by induction, and you find sums of squares and cubes, such as the sum of the first n squares, which is not an arithmetic series. At university, a series that goes on for ever is studied in analysis. An arithmetic series with infinitely many terms never settles on a total, unless every term is 0. The next topic, geometric sequences and series, adds up repeated multiplying, and there you meet infinite series that do settle on a total.</p>
+    <p class="practise-it">Practise it with <a href="mixed-sequences-series.html">Mixed problems: sequences and series</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

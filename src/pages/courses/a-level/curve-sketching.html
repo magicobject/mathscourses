@@ -1,0 +1,1008 @@
+<main class="book strand-al-differentiation" data-book-page="topic" data-topic="curve-sketching" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Differentiation &middot; Year 2</span>
+      <h1>Convexity and points of inflection</h1>
+      <p class="lead">The first derivative tells you how steep a curve is. The second derivative tells you how fast that steepness is changing, and so which way the curve bends. A curve that bends like a bowl is convex. A curve that bends like the top of a hill is concave. A point of inflection is where the bend changes from one kind to the other. This page shows you how to find these points, how to tell them from maximum and minimum points, and how to use every tool at once to sketch a curve. It also runs backwards: from a graph of the derivative to the shape of the curve, and from a point of inflection to an unknown number in an equation. Angles are in radians throughout.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the Trapezium rule, to decide whether an estimate is too big or too small, and in Differential equations, to sketch families of solutions. Exam papers also ask for convexity and points of inflection in questions that mix several topics.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Convexity and points of inflection</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on one earlier page: <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>. You need those rules to differentiate twice, because the second derivative of an exponential or a fraction needs a rule in each step. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>What to learn and what is given.</b> This page has no new formula to remember. It uses the rules for differentiating that you already know, and a handful of tests that you should be able to state in your own words. The meaning of convex, concave and a point of inflection is part of your course. Check your own board&rsquo;s booklet for the formulae it gives you. Angles are in radians: set your own calculator to radians, so the screen shows RAD or R. On this page&rsquo;s calculator, press RAD in the DEG | RAD switch. Type only the answer, without dy/dx = in front. To type {m:pi} in an answer, write pi. Put brackets round a power or an angle that has more than one symbol: type e^(2x) and sin(3x), because e^2x would mean e squared times x.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first four questions use <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a> and the Year 1 work on stationary points. The recap below uses two older pages.</p>
+    <p><a href="#s-1-convex-and-concave-curves">Skip to the lesson</a></p>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">Find the value of {m:frac(d^2y, dx^2)} at {m:x=1} for the curve {m:y=x^3-6x^2+2x}. Type only the number.</p>
+      <ol class="ladder"><li>The second derivative is the derivative of the derivative. Differentiate twice.</li><li>Put {m:x=1} in only after you have the second derivative.</li></ol>
+      <ul class="wrong"><li data-if="-7">You found the first derivative at {m:x=1}. The second derivative comes from differentiating a second time.</li><li data-if="-12">You put in {m:x=0} instead of {m:x=1}. The question asks for the value at {m:x=1}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3x^2-12x+2}, so {m:frac(d^2y, dx^2)=6x-12}. At {m:x=1} this is {m:6-12=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the x-coordinate of the stationary point of {m:y=x e^(-x)}. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule, then set the derivative equal to 0. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The factor {m:e^(-x)} is never 0.</li></ol>
+      <ul class="wrong"><li data-if="-1">You lost a minus sign when you differentiated {m:e^(-x)}.</li><li data-if="0">You solved {m:y=0}. A stationary point is where the derivative is 0, not where y is 0.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=1*e^(-x)+x*(-e^(-x))=(1-x)e^(-x)}. This is 0 when {m:1-x=0}, because {m:e^(-x)} is never 0. So {m:x=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At a point on a curve, {m:frac(dy, dx)=0}. What can you say about the point?</p>
+      <ul class="options">
+        <li data-correct>It is a stationary point</li>
+        <li data-why="A turning point is a stationary point where the gradient changes sign. A gradient of 0 alone does not show that: y = x^3 has gradient 0 at the origin and does not turn.">It is a turning point</li>
+        <li data-why="The curve can have any y-value at a stationary point. A gradient of 0 says nothing about whether y is 0.">The curve crosses the x-axis</li>
+      </ul>
+      <ol class="ladder"><li>The gradient is the derivative.</li><li>See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li></ol>
+      <div class="solution"><p>A point where {m:frac(dy, dx)=0} is a stationary point. Whether it is a maximum, a minimum or neither needs another test.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At a stationary point, {m:frac(d^2y, dx^2)=-4}. What is the point?</p>
+      <ul class="options">
+        <li data-correct>A maximum point</li>
+        <li data-why="A negative second derivative means the gradient is decreasing, so it goes from positive to negative. That is a maximum. A minimum has a positive second derivative.">A minimum point</li>
+        <li data-why="The second derivative is not 0, so the test does give an answer. It is only when the second derivative is 0 that you cannot tell.">The test cannot tell you</li>
+      </ul>
+      <ol class="ladder"><li>A negative second derivative means the gradient is decreasing.</li><li>See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li></ol>
+      <div class="solution"><p>The second derivative is negative, so the gradient is decreasing through the point. It goes from positive to negative, so the point is a maximum.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0 or 3" data-mode="value">
+      <p class="qtext">Solve {m:x^3-3x^2=0}. Type the solutions like 1 or 5.</p>
+      <ol class="ladder"><li>Take out the common factor {m:x^2}.</li><li>A product is 0 when one of its factors is 0. See <a href="polynomials.html">Polynomials and the factor theorem</a>.</li></ol>
+      <ul class="wrong"><li data-if="3">You found one solution. Check what the factor {m:x^2} gives.</li></ul>
+      <div class="solution"><p>{m:x^3-3x^2=x^2(x-3)=0}. So {m:x=0} or {m:x=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which values of x is {m:(x-1)(x+3)} positive?</p>
+      <ul class="options">
+        <li data-correct>x is less than -3, or x is greater than 1</li>
+        <li data-why="The product is negative between the two roots. Between -3 and 1, one bracket is positive and the other is negative.">x is between -3 and 1</li>
+        <li data-why="Both brackets are positive when x is greater than 1. But the product is also positive when both are negative, which happens when x is less than -3.">x is greater than 1 only</li>
+      </ul>
+      <ol class="ladder"><li>Sketch the quadratic. It opens upwards and crosses the x-axis at -3 and 1.</li><li>See <a href="quadratics.html">Quadratics</a> and <a href="inequalities.html">Inequalities</a>.</li></ol>
+      <div class="solution"><p>The quadratic opens upwards, with roots at -3 and 1. It is above the x-axis outside the roots: {m:x<-3} or {m:x>1}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Convex and concave curves</h2>
+    <p>The gradient of a curve changes as you move along it. The {term:second-derivative|second derivative} tells you how. It is the derivative of the gradient, so it is the rate at which the gradient changes. In function notation it is f&Prime;(x), read as &ldquo;f double dash of x&rdquo;. In the other notation it is {m:frac(d^2y, dx^2)}, read as &ldquo;d two y by d x squared&rdquo;.</p>
+    <p>Suppose the second derivative is positive on an interval. Then the gradient is increasing as you move to the right. The curve gets steeper upwards, or less steep downwards. It bends upwards, like a bowl. Suppose it is negative. Then the gradient is decreasing, and the curve bends downwards, like the top of a hill.</p>
+    <figure class="figure-lg">{fig:curve-sketching-bends}<figcaption>The curve {m:y=x^3-3x} has {m:frac(d^2y, dx^2)=6x}. For {m:x<0} this is negative, so the curve is concave. For {m:x>0} it is positive, so the curve is convex.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {term:convex|convex} and {term:concave|concave}.</p>
+      <ul class="tick">
+        <li>A curve is <b>convex</b> on an interval if it bends upwards there, like a bowl. Then {m:frac(d^2y, dx^2)>0} on the interval, and any straight line joining two points of the curve lies above the curve between them.</li>
+        <li>A curve is <b>concave</b> on an interval if it bends downwards there, like the top of a hill. Then {m:frac(d^2y, dx^2)<0} on the interval, and any such line lies below the curve.</li>
+        <li>Convex and concave are about the bend, not about whether the curve goes up or down. {m:y=e^(-x)} goes down all the way, and it is convex.</li>
+        <li>Some books say &ldquo;concave up&rdquo; for convex and &ldquo;concave down&rdquo; for concave. This book uses the shorter words.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve that is convex everywhere</h3>
+      <p>Describe the bend of the curve {m:y=x^2-4x}.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:frac(dy, dx)=2x-4}.</li>
+        <li>Differentiate again: {m:frac(d^2y, dx^2)=2}.</li>
+        <li>The second derivative is 2, which is positive for every x. So the curve is convex for all values of x. It bends upwards everywhere, like a bowl.</li>
+      </ol>
+      <!-- No figure: this is a parabola that opens upwards, which the student has seen many times. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve that changes its bend</h3>
+      <p>Find where the curve {m:y=x^3-3x} is convex and where it is concave.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=3x^2-3}, so {m:frac(d^2y, dx^2)=6x}.</li>
+        <li>The second derivative {m:6x} is positive when {m:x>0}, and negative when {m:x<0}.</li>
+        <li>So the curve is convex for {m:x>0} and concave for {m:x<0}. The figure above shows both parts.</li>
+      </ol>
+      <!-- The figure above shows this curve. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: going down, and still convex</h3>
+      <p>Describe the bend of {m:y=e^(-x)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=-e^(-x)}. This is negative, so the curve goes down as x increases.</li>
+        <li>{m:frac(d^2y, dx^2)=e^(-x)}. This is positive for every x, because {m:e^(-x)} is always positive.</li>
+        <li>So the curve is convex everywhere, although it is always going down. The gradient starts very negative and gets closer to 0, so it is increasing.</li>
+      </ol>
+      <!-- No figure: the derivative step is the point here, and the curve is a plain decay curve met in Exponentials and logarithms. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm</h3>
+      <p>Describe the bend of {m:y=ln x}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=frac(1, x)}, so {m:frac(d^2y, dx^2)=-frac(1, x^2)}.</li>
+        <li>For {m:x>0}, {m:x^2} is positive, so {m:-frac(1, x^2)} is negative.</li>
+        <li>So the curve is concave for every {m:x>0}. It keeps rising, but more and more slowly.</li>
+      </ol>
+      <!-- No figure: the shape of the logarithm curve is met in Exponentials and logarithms. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find where the curve {m:y=x^3-6x^2} is convex.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=3x^2-12x}.</li>
+        <li>Differentiate again: {m:frac(d^2y, dx^2)=}<span class="blank" data-answers="6x-12;-12+6x">___</span>.</li>
+        <li>The curve is convex where the second derivative is positive. That happens when x is greater than <span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(d^2y, dx^2)=6x-12}, which is positive when {m:x>2}. So the curve is convex for {m:x>2} and concave for {m:x<2}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: convex and concave curves</h2>
+    <div class="q" data-answers="12x^2-6;-6+12x^2" data-mode="exact">
+      <p class="qtext">Find {m:frac(d^2y, dx^2)} for {m:y=x^4-3x^2+2x}. Type it like 5x^2+1.</p>
+      <ol class="ladder"><li>Differentiate once, then differentiate your answer.</li><li>The derivative of {m:x^4} is {m:4x^3}. Differentiate every term of your first answer, including the one with x on its own.</li></ol>
+      <ul class="wrong"><li data-if="4x^3-6x+2;2-6x+4x^3;-6x+4x^3+2">You found the first derivative only. The second derivative comes from differentiating a second time.</li><li data-if="12x^2-6x;-6x+12x^2">You left the term {m:-6x} as it was. The derivative of {m:-6x} is {m:-6}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=4x^3-6x+2}. Differentiating again, {m:frac(d^2y, dx^2)=12x^2-6}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2;1.5" data-mode="value">
+      <p class="qtext">The curve {m:y=2x^3-9x^2+5} is convex when {m:x>a}. Find a. Type it like 5/2.</p>
+      <ol class="ladder"><li>Find the second derivative. The curve is convex where it is positive.</li><li>Solve the second derivative equal to 0 to find the boundary value a.</li></ol>
+      <ul class="wrong"><li data-if="3">You solved {m:frac(dy, dx)=0}, which gives {m:x=0} or {m:x=3}. Convexity needs the second derivative, which is {m:12x-18}.</li><li data-if="-3/2;-1.5">You lost a sign when you moved 18 across the equals sign. {m:12x-18=0} gives {m:12x=18}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=6x^2-18x} and {m:frac(d^2y, dx^2)=12x-18}. This is positive when {m:12x>18}, that is {m:x>frac(3, 2)}. So {m:a=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For the curve {m:y=5-x^2}, {m:frac(d^2y, dx^2)=-2}. What does this tell you?</p>
+      <ul class="options">
+        <li data-correct>The curve bends downwards at every point</li>
+        <li data-why="Convex needs a positive second derivative. This one is negative, so the curve bends downwards.">The curve is convex for every x</li>
+        <li data-why="The second derivative does not say whether the curve goes up or down. This curve rises for x below 0 and falls for x above 0, and it is concave all the way.">The curve is going down for every x</li>
+      </ul>
+      <ol class="ladder"><li>Is the second derivative positive or negative?</li><li>A negative second derivative means the gradient is decreasing.</li></ol>
+      <div class="solution"><p>The second derivative is negative for every x, so the curve is concave everywhere.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these curves is convex for every x?</p>
+      <ul class="options">
+        <li data-correct>y = e^(2x)</li>
+        <li data-why="The second derivative of x^3 is 6x. It is negative for x below 0, so the curve is concave there.">y = x^3</li>
+        <li data-why="The second derivative of 4 - x^2 is -2, which is negative, so this curve is concave everywhere.">y = 4 - x^2</li>
+      </ul>
+      <ol class="ladder"><li>Find the second derivative of each curve.</li><li>You need it to be positive for every x.</li></ol>
+      <div class="solution"><p>For {m:y=e^(2x)}, {m:frac(dy, dx)=2e^(2x)} and {m:frac(d^2y, dx^2)=4e^(2x)}, which is positive for every x.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Points of inflection</h2>
+    <p>The curve {m:y=x^3-3x} is concave on the left and convex on the right. The bend changes at the origin. A point where this happens is a {term:point-of-inflection|point of inflection}. At that point the second derivative changes sign.</p>
+    <figure class="figure-lg">{fig:curve-sketching-inflection}<figcaption>At the origin the tangent has gradient {m:-3}. Close to the origin on its right, the curve is above the tangent. Close to the origin on its left, it is below the tangent. At a point of inflection the tangent crosses the curve.</figcaption></figure>
+    <p>The second derivative must be 0 at a point where it changes sign. But being 0 is not enough. The curve {m:y=x^4} has {m:frac(d^2y, dx^2)=12x^2}, which is 0 at the origin. It is positive on both sides, so the curve is convex on both sides and does not change its bend. There is no point of inflection.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:inflection-test|test for a point of inflection}.</p>
+      <ul class="tick">
+        <li>A point of inflection is a point where the curve changes from convex to concave, or from concave to convex.</li>
+        <li>Step 1: solve {m:frac(d^2y, dx^2)=0}. A point of inflection can only be at a solution.</li>
+        <li>Step 2: check the sign of {m:frac(d^2y, dx^2)} immediately before and immediately after each solution. If the sign changes, the point is a point of inflection. If it does not, it is not.</li>
+        <li>Step 3: find the y-coordinate, by putting the x-value into the equation of the curve.</li>
+        <li>This test needs the second derivative to exist at the point.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic</h3>
+      <p>Find the point of inflection of {m:y=x^3-3x}.</p>
+      <ol class="steps">
+        <li>{m:frac(d^2y, dx^2)=6x}. This is 0 when {m:x=0}.</li>
+        <li>For {m:x<0} it is negative, and for {m:x>0} it is positive. The sign changes, so there is a point of inflection.</li>
+        <li>When {m:x=0}, {m:y=0}. The point of inflection is {m:(0, 0)}, as the figure shows.</li>
+      </ol>
+      <!-- The figure above shows this curve and its point of inflection. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: second derivative 0, but no inflection</h3>
+      <p>Show that {m:y=x^4} has no point of inflection.</p>
+      <ol class="steps">
+        <li>{m:frac(d^2y, dx^2)=12x^2}. This is 0 only when {m:x=0}.</li>
+        <li>For {m:x<0} the value {m:12x^2} is positive, and for {m:x>0} it is positive too.</li>
+        <li>The sign does not change. The curve is convex on both sides of the origin, so {m:(0, 0)} is not a point of inflection. It is a minimum point.</li>
+      </ol>
+      <!-- No figure: the curve is a flat-bottomed bowl and the point is made by the signs. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two points of inflection</h3>
+      <p>Find the points of inflection of {m:y=x^4-6x^2}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=4x^3-12x} and {m:frac(d^2y, dx^2)=12x^2-12=12(x-1)(x+1)}.</li>
+        <li>This is 0 when {m:x=1} or {m:x=-1}. It is positive for {m:x<-1}, negative for {m:-1<x<1}, and positive for {m:x>1}.</li>
+        <li>The sign changes at both values, so both are points of inflection. When {m:x=1} or {m:x=-1}, {m:y=1-6=-5}. The points are {m:(-1, -5)} and {m:(1, -5)}.</li>
+      </ol>
+      <!-- No figure: the question is about where the second derivative changes sign, and the working shows it. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a trigonometric curve</h3>
+      <p>Find the point of inflection of {m:y=sin x} for {m:0<x<2 pi}. Angles are in radians.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=cos x} and {m:frac(d^2y, dx^2)=-sin x}.</li>
+        <li>{m:-sin x=0} in this interval when {m:x=pi}.</li>
+        <li>For {m:0<x<pi}, {m:sin x} is positive, so {m:-sin x} is negative. For {m:pi<x<2 pi} it is positive. The sign changes, so there is a point of inflection at {m:(pi, 0)}.</li>
+      </ol>
+      <!-- No figure: the sine curve is met in Trigonometric graphs and exact values. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the point of inflection of {m:y=x^3-12x^2+7x}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=3x^2-24x+7}.</li>
+        <li>Differentiate again: {m:frac(d^2y, dx^2)=}<span class="blank" data-answers="6x-24;-24+6x">___</span>. This is 0 when x equals <span class="blank" data-answers="4">___</span>.</li>
+        <li>This second derivative changes sign at that value, because it is an expression of the form {m:6x+k}. Put the x-value into the equation of the curve to find the y-coordinate: {m:y=}<span class="blank" data-answers="-100">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(d^2y, dx^2)=6x-24=0} gives {m:x=4}. Then {m:y=64-192+28=-100}. The point of inflection is {m:(4, -100)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: points of inflection</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the x-coordinate of the point of inflection of {m:y=2x^3-12x^2+7}. Type only the number.</p>
+      <ol class="ladder"><li>Solve the second derivative equal to 0.</li><li>The second derivative is a linear expression, so its sign changes at its solution.</li></ol>
+      <ul class="wrong"><li data-if="4">You solved {m:frac(dy, dx)=0}, which gives {m:x=0} or {m:x=4}. Those are stationary points. A point of inflection needs the second derivative to be 0.</li><li data-if="-2">You lost a sign. The second derivative is {m:12x-24}, which is 0 when {m:12x=24}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=6x^2-24x} and {m:frac(d^2y, dx^2)=12x-24}. This is 0 when {m:x=2}, and its sign changes there.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the y-coordinate of the point of inflection of {m:y=x^3-3x^2+5x}. Type only the number.</p>
+      <ol class="ladder"><li>Find the x-coordinate first, from the second derivative.</li><li>Then put it into the equation of the curve, not into a derivative.</li></ol>
+      <ul class="wrong"><li data-if="1">That is the x-coordinate. The question asks for the y-coordinate, so put {m:x=1} into the equation of the curve.</li><li data-if="2">You put the x-value into the first derivative, which gives the gradient. Put it into {m:y=x^3-3x^2+5x} instead.</li></ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=6x-6=0} gives {m:x=1}. Then {m:y=1-3+5=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For {m:y=x^6}, {m:frac(d^2y, dx^2)=30x^4}, which is 0 at {m:x=0}. Is the origin a point of inflection?</p>
+      <ul class="options">
+        <li data-correct>No: the second derivative is positive on both sides of 0</li>
+        <li data-why="The second derivative being 0 is not enough. It must also change sign, and 30x^4 does not, because it is never negative.">Yes: the second derivative is 0 there</li>
+        <li data-why="The gradient is 0 at the origin, but that does not make it a point of inflection. The curve has a minimum there, and the test uses the sign of the second derivative.">Yes: the gradient is 0 there</li>
+      </ul>
+      <ol class="ladder"><li>Check the sign of {m:30x^4} for a small negative x and a small positive x.</li><li>A point of inflection needs a change of sign.</li></ol>
+      <div class="solution"><p>{m:30x^4} is positive for every {m:x != 0}. The sign does not change, so there is no point of inflection. The curve is convex on both sides.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve has {m:frac(d^2y, dx^2)=(x-1)(x+3)}. How many points of inflection does it have?</p>
+      <ul class="options">
+        <li data-correct>Two</li>
+        <li data-why="The second derivative is 0 at x = 1 and at x = -3, and each factor changes sign once, so the second derivative changes sign at both.">One</li>
+        <li data-why="The second derivative is 0 at two values, and it changes sign at each of them, so both give points of inflection.">None</li>
+      </ul>
+      <ol class="ladder"><li>Where is the second derivative equal to 0?</li><li>Is each factor to the power 1, or to a higher power? That decides whether the sign changes.</li></ol>
+      <div class="solution"><p>The second derivative is 0 at {m:x=1} and at {m:x=-3}. Each factor is to the power 1, so the sign changes at both. There are two points of inflection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Stationary points when the second derivative is 0</h2>
+    <p>In Year 1 you used the second derivative to find the nature of a {term:stationary-point|stationary point}. A positive value gave a minimum and a negative value gave a maximum. When the second derivative was 0, the test told you nothing. Now you can finish the job. A stationary point where the second derivative is 0 can be a maximum, a minimum, or a {term:stationary-point-of-inflection|stationary point of inflection}. You decide which by looking at the sign of the first derivative on each side.</p>
+    <figure class="figure-lg">{fig:curve-sketching-quartic}<figcaption>The curve {m:y=x^4-4x^3} has three special points. At the origin the gradient is 0 but the curve keeps going down. At {m:(2, -16)} the curve changes its bend, with a steep gradient. At {m:(3, -27)} the curve has its lowest point.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:nature-of-stationary-point|nature of a stationary point}, in full.</p>
+      <ul class="tick">
+        <li>Find the x-values where {m:frac(dy, dx)=0}. Then find {m:frac(d^2y, dx^2)} at each one.</li>
+        <li>If {m:frac(d^2y, dx^2)>0}, the point is a minimum. If {m:frac(d^2y, dx^2)<0}, it is a maximum.</li>
+        <li>If {m:frac(d^2y, dx^2)=0}, the second derivative cannot tell you. Look at the sign of {m:frac(dy, dx)} immediately before and immediately after the point. Negative then positive: a minimum. Positive then negative: a maximum. The same sign on both sides: a stationary point of inflection.</li>
+        <li>At a stationary point of inflection both {m:frac(dy, dx)} and {m:frac(d^2y, dx^2)} are 0, and the curve keeps going the same way.</li>
+        <li>A point of inflection does not have to be a stationary point. If {m:frac(d^2y, dx^2)=0} and the sign changes but {m:frac(dy, dx) != 0}, the tangent is not horizontal.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: all three kinds of point</h3>
+      <p>Find and classify the stationary points and the points of inflection of {m:y=x^4-4x^3}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=4x^3-12x^2=4x^2(x-3)}. This is 0 when {m:x=0} or {m:x=3}. Also {m:frac(d^2y, dx^2)=12x^2-24x=12x(x-2)}.</li>
+        <li>At {m:x=3}: {m:frac(d^2y, dx^2)=36}, which is positive. So there is a minimum at {m:(3, -27)}, because {m:y=81-108=-27}.</li>
+        <li>At {m:x=0}: {m:frac(d^2y, dx^2)=0}, so the test fails. Try {m:frac(dy, dx)=4x^2(x-3)} at {m:x=-1} and {m:x=1}. It is {m:-16} and {m:-8}. Both are negative, so the sign does not change: {m:(0, 0)} is a stationary point of inflection.</li>
+        <li>The second derivative is also 0 at {m:x=2}. It is negative for {m:0<x<2} and positive for {m:x>2}, so the sign changes. Then {m:y=16-32=-16}, and {m:frac(dy, dx)=-16}, which is not 0. So {m:(2, -16)} is a point of inflection that is not stationary.</li>
+      </ol>
+      <!-- The figure above shows this curve and its three special points. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: second derivative 0 at a maximum and at a minimum</h3>
+      <p>Find the nature of the stationary point at the origin of {m:y=x^4}, and of {m:y=-x^4}.</p>
+      <ol class="steps">
+        <li>For {m:y=x^4}: {m:frac(dy, dx)=4x^3} and {m:frac(d^2y, dx^2)=12x^2}. At {m:x=0} both are 0, so the second derivative gives no answer.</li>
+        <li>The gradient {m:4x^3} is negative for {m:x<0} and positive for {m:x>0}. It goes from negative to positive, so the origin is a minimum.</li>
+        <li>For {m:y=-x^4} every sign is reversed. The gradient {m:-4x^3} goes from positive to negative, so the origin is a maximum.</li>
+      </ol>
+      <!-- No figure: both curves are shown by the signs of the gradient, and neither has a point of inflection. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a gradient that never changes sign</h3>
+      <p>Show that {m:y=x^3-3x^2+3x} has one stationary point, and that it is a point of inflection.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=3x^2-6x+3=3(x-1)^2}. This is 0 only when {m:x=1}.</li>
+        <li>A square is never negative, so the gradient is positive on both sides of {m:x=1}. The sign does not change, so the point is not a maximum or a minimum.</li>
+        <li>{m:frac(d^2y, dx^2)=6x-6}, which is 0 at {m:x=1} and changes sign there. So {m:(1, 1)} is a stationary point of inflection.</li>
+      </ol>
+      <!-- No figure: this is a shifted copy of y = x^3, which has been drawn in the figures above. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a point of inflection with no stationary point</h3>
+      <p>Show that {m:y=x^3+x} has no stationary points, but does have a point of inflection.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=3x^2+1}. This is at least 1 for every x, so it is never 0. There are no stationary points.</li>
+        <li>{m:frac(d^2y, dx^2)=6x}, which is 0 at {m:x=0} and changes sign there.</li>
+        <li>So {m:(0, 0)} is a point of inflection. The gradient there is 1, so the tangent is not horizontal.</li>
+      </ol>
+      <!-- No figure: the curve is a stretched version of y = x^3 and the point is made by the derivatives. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the nature of the stationary point of {m:y=(x-2)^4}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=}<span class="blank" data-answers="4(x-2)^3">___</span>, which is 0 only when {m:x=2}.</li>
+        <li>{m:frac(d^2y, dx^2)=12(x-2)^2}, which is 0 at {m:x=2}. The second derivative gives no answer.</li>
+        <li>Check the gradient on each side. At {m:x=1} it is <span class="blank" data-answers="-4">___</span>. At {m:x=3} it is <span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The gradient goes from negative to positive, so {m:(2, 0)} is a minimum point.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: stationary points when the second derivative is 0</h2>
+    <div class="q" data-answers="-432" data-mode="value">
+      <p class="qtext">Find the y-coordinate of the minimum point of {m:y=x^4-8x^3}. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:frac(dy, dx)=0}. There are two x-values. Test each one.</li><li>One of the two stationary points has second derivative 0. Look at the sign of the gradient on each side of it.</li></ol>
+      <ul class="wrong"><li data-if="6">That is the x-coordinate of the minimum point. The question asks for the y-coordinate.</li><li data-if="0">You used the stationary point at the origin. There the gradient is negative on both sides, so it is a stationary point of inflection, not a minimum.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=4x^3-24x^2=4x^2(x-6)}, which is 0 at {m:x=0} and {m:x=6}. {m:frac(d^2y, dx^2)=12x^2-48x}. At {m:x=6} it is 144, which is positive, so there is a minimum. At {m:x=0} it is 0, and the gradient is negative on both sides, so that point is a stationary point of inflection. At {m:x=6}, {m:y=1296-1728=-432}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:y=x^5-5x^4} has a stationary point at the origin. Its gradient is {m:5x^4-20x^3=5x^3(x-4)}. What kind of point is it?</p>
+      <ul class="options">
+        <li data-correct>A maximum point</li>
+        <li data-why="For x slightly below 0, the gradient is positive, and for x slightly above 0 it is negative. It goes from positive to negative, so the point is a maximum, not a minimum.">A minimum point</li>
+        <li data-why="The gradient changes sign at the origin, from positive to negative. At a stationary point of inflection the gradient has the same sign on both sides.">A stationary point of inflection</li>
+      </ul>
+      <ol class="ladder"><li>Put a small negative x and a small positive x into {m:5x^3(x-4)}.</li><li>Compare the sign of the gradient on the two sides of the point.</li></ol>
+      <div class="solution"><p>For small {m:x<0}, {m:x^3<0} and {m:x-4<0}, so the gradient is positive. For small {m:x>0}, {m:x^3>0} and {m:x-4<0}, so it is negative. The gradient goes from positive to negative: a maximum.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The curve {m:y=x^3-6x^2+12x+1} has exactly one stationary point, which is a point of inflection. Find its y-coordinate. Type only the number.</p>
+      <ol class="ladder"><li>Factorise the first derivative. It is a multiple of a square.</li><li>Put the x-value into the equation of the curve.</li></ol>
+      <ul class="wrong"><li data-if="2">That is the x-coordinate. The question asks for the y-coordinate.</li><li data-if="1">You gave the y-intercept, which is the value of y when {m:x=0}. The stationary point is at {m:x=2}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3x^2-12x+12=3(x-2)^2}, which is 0 only at {m:x=2}. Then {m:y=8-24+24+1=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At a stationary point, {m:frac(d^2y, dx^2)=0}. The gradient is negative immediately before the point and positive immediately after it. What is the point?</p>
+      <ul class="options">
+        <li data-correct>A turning point that is a minimum</li>
+        <li data-why="A maximum has the gradient going from positive to negative. Here it goes from negative to positive.">A turning point that is a maximum</li>
+        <li data-why="At a stationary point of inflection the gradient has the same sign on both sides. Here the sign changes, so the point is a turning point.">A stationary point of inflection</li>
+      </ul>
+      <ol class="ladder"><li>Imagine the tangent as you move through the point. It slopes down, is flat, then slopes up.</li><li>Name the kind of point where the gradient goes negative, then zero, then positive.</li></ol>
+      <div class="solution"><p>The gradient goes from negative to zero to positive, so the curve goes down, then up. That is a minimum.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Sketching a curve with every tool</h2>
+    <p>To {term:sketch|sketch} a curve you do not need exact scales. You need the right shape, with the important points marked. You now have four tools: where the curve crosses the axes, what it does for large x, its stationary points and their nature, and its points of inflection. Use them in turn.</p>
+    <figure class="figure-lg">{fig:curve-sketching-cubic-sketch}<figcaption>The curve {m:y=x(x-3)^2}. It touches the x-axis at {m:(3, 0)}, has a highest point at {m:(1, 4)}, and changes its bend at {m:(2, 2)}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a checklist for a sketch.</p>
+      <ul class="tick">
+        <li><b>Axes.</b> Put {m:x=0} into the equation to find where the curve meets the y-axis. Solve {m:y=0} to find where it meets the x-axis, if you can. A factor with an even power, such as a square, means the curve touches the axis there and does not cross it. A repeated factor with an odd power, such as a cube, means the curve crosses the axis with a flat tangent.</li>
+        <li><b>Large x.</b> Look at the {term:end-behaviour|end behaviour}: the term with the highest power decides what happens for large positive and large negative x.</li>
+        <li><b>Stationary points.</b> Solve {m:frac(dy, dx)=0}. Find the y-values. Decide the nature of each point.</li>
+        <li><b>Points of inflection.</b> Solve {m:frac(d^2y, dx^2)=0} and check that the sign changes.</li>
+        <li><b>Draw.</b> Mark every point with its coordinates. Join them with a smooth curve, convex where the second derivative is positive and concave where it is negative. Label the axes.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic with a repeated root</h3>
+      <p>Sketch the curve {m:y=x(x-3)^2}.</p>
+      <ol class="steps">
+        <li>Axes: when {m:x=0}, {m:y=0}. The curve meets the x-axis where {m:x=0} or {m:x=3}. The factor {m:(x-3)^2} is squared, so the curve touches the axis at {m:(3, 0)}.</li>
+        <li>Large x: multiplied out, {m:y=x^3-6x^2+9x}. For large positive x, y is large and positive. For large negative x, y is large and negative.</li>
+        <li>Stationary points: {m:frac(dy, dx)=3x^2-12x+9=3(x-1)(x-3)}, which is 0 at {m:x=1} and {m:x=3}. Also {m:frac(d^2y, dx^2)=6x-12}. At {m:x=1} it is {m:-6}: a maximum at {m:(1, 4)}. At {m:x=3} it is 6: a minimum at {m:(3, 0)}.</li>
+        <li>Inflection: {m:6x-12=0} gives {m:x=2}, and the sign changes. At {m:x=2}, {m:y=2}. So {m:(2, 2)} is a point of inflection, where the gradient is {m:3*4-24+9=-3}.</li>
+        <li>Draw: coming from the lower left, the curve is concave, rises to {m:(1, 4)}, then falls through {m:(2, 2)} to {m:(3, 0)}, where it turns up and is convex.</li>
+      </ol>
+      <!-- The figure above is this sketch. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quartic with two inflections</h3>
+      <p>Sketch the curve {m:y=x^2(x-2)^2}, giving the exact coordinates of its points of inflection.</p>
+      <ol class="steps">
+        <li>Axes: the curve meets the x-axis at {m:x=0} and {m:x=2}. Both factors are squared, so the curve touches the axis at both points. Multiplied out, {m:y=x^4-4x^3+4x^2}. For large positive or negative x, y is large and positive.</li>
+        <li>{m:frac(dy, dx)=4x^3-12x^2+8x=4x(x-1)(x-2)}, which is 0 at {m:x=0}, {m:x=1} and {m:x=2}. Also {m:frac(d^2y, dx^2)=12x^2-24x+8}.</li>
+        <li>At {m:x=0} and {m:x=2} the second derivative is 8, so there are minima at {m:(0, 0)} and {m:(2, 0)}. At {m:x=1} it is {m:-4}, so there is a maximum at {m:(1, 1)}.</li>
+        <li>{m:12x^2-24x+8=0} gives {m:3x^2-6x+2=0}, so {m:x=frac(6+-sqrt(12), 6)=1+-frac(sqrt(3), 3)}. The second derivative is a quadratic with two different roots, so its sign changes at both.</li>
+        <li>At these x-values, {m:x(x-2)=(x-1)^2-1=frac(1, 3)-1=-frac(2, 3)}, so {m:y=frac(4, 9)}. The points of inflection are at height {m:frac(4, 9)}, either side of the maximum. The curve is W-shaped.</li>
+      </ol>
+      <!-- No figure: the curve is a W-shape described step by step, and the lesson figure above already shows a sketch built the same way. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve that never turns</h3>
+      <p>Describe the shape of {m:y=x^3+3x}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=3x^2+3}, which is at least 3 for every x. The curve has no stationary points and always rises.</li>
+        <li>{m:frac(d^2y, dx^2)=6x}, so the curve is concave for {m:x<0} and convex for {m:x>0}, with a point of inflection at {m:(0, 0)}.</li>
+        <li>The gradient at the origin is 3. The curve passes through the origin rising steeply, flattening a little on the way in and steepening on the way out.</li>
+      </ol>
+      <!-- No figure: the curve is a stretched version of y = x^3 and the first lesson figure shows a similar shape. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the key points of {m:y=x^3-3x^2+4}.</p>
+      <ol class="steps">
+        <li>When {m:x=0}, {m:y=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>{m:frac(dy, dx)=3x^2-6x=3x(x-2)}, which is 0 at {m:x=0} and {m:x=2}. Then {m:frac(d^2y, dx^2)=}<span class="blank" data-answers="6x-6;-6+6x">___</span>.</li>
+        <li>At {m:x=0} the second derivative is negative, so there is a maximum at {m:(0, 4)}. At {m:x=2} it is positive, so there is a minimum at {m:(2, 0)}.</li>
+        <li>The second derivative is 0 when {m:x=}<span class="blank" data-answers="1">___</span>. Then {m:y=}<span class="blank" data-answers="2">___</span>, and the sign of the second derivative changes.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The curve has a maximum at {m:(0, 4)}, a minimum at {m:(2, 0)} and a point of inflection at {m:(1, 2)}, which is halfway between them.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sketching a curve with every tool</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the y-coordinate of the maximum point of {m:y=x^3-3x+2}. Type only the number.</p>
+      <ol class="ladder"><li>Solve the first derivative equal to 0. There are two solutions.</li><li>Use the second derivative to decide which one is the maximum.</li></ol>
+      <ul class="wrong"><li data-if="0">That is the y-coordinate of the minimum point, at {m:x=1}. At {m:x=-1} the second derivative is negative, so that is the maximum.</li><li data-if="-1">That is the x-coordinate of the maximum point. The question asks for the y-coordinate.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3x^2-3=0} gives {m:x=1} or {m:x=-1}. {m:frac(d^2y, dx^2)=6x}, which is {m:-6} at {m:x=-1}: a maximum. Then {m:y=-1+3+2=4}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The curve {m:y=x^4-2x^3} has stationary points at {m:x=0} and {m:x=frac(3, 2)}. It has two points of inflection. Find the x-coordinate of the one that is not a stationary point. Type only the number.</p>
+      <ol class="ladder"><li>Solve the second derivative equal to 0. There are two solutions.</li><li>At one of them the first derivative is 0 as well. The other one is your answer.</li></ol>
+      <ul class="wrong"><li data-if="0">At {m:x=0} the first derivative is 0 as well, so that inflection is a stationary point. The question asks for the other one.</li><li data-if="3/2;1.5">At {m:x=frac(3, 2)} the second derivative is 9, not 0. That point is the minimum.</li></ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=12x^2-12x=12x(x-1)}, which is 0 at {m:x=0} and {m:x=1}. Each factor is to the power 1, so the sign changes at both. At {m:x=0} the gradient is 0, so that one is stationary. At {m:x=1}, {m:frac(dy, dx)=4-6=-2}, which is not 0. So the answer is 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">As x becomes large and negative, what does {m:y=-x^3+3x} do?</p>
+      <ul class="options">
+        <li data-correct>y becomes large and positive</li>
+        <li data-why="Try x = -10: y = -(-1000) + (-30) = 970, which is positive. A negative number cubed is negative, and the minus sign in front turns it positive.">y becomes large and negative</li>
+        <li data-why="A cubic grows without limit. Only curves with an asymptote, such as an exponential that decays, get close to 0.">y gets close to 0</li>
+      </ul>
+      <ol class="ladder"><li>The term with the highest power, {m:-x^3}, decides the end behaviour.</li><li>Try a large negative number such as {m:-10}.</li></ol>
+      <div class="solution"><p>For large negative x, {m:-x^3} is large and positive, and {m:3x} is small by comparison. So y is large and positive.</p></div>
+    </div>
+    <div class="q" data-answers="(2,-44);2,-44" data-mode="value">
+      <p class="qtext">The curve {m:y=x^3-6x^2-15x+2} has turning points at {m:x=-1} and {m:x=5}. Find the coordinates of its point of inflection. Type it like (1, 5).</p>
+      <ol class="ladder"><li>Solve the second derivative equal to 0 to find the x-coordinate.</li><li>Put that x-value into the equation of the curve to find the y-coordinate.</li></ol>
+      <ul class="wrong"><li data-if="(2,-27);2,-27">You put {m:x=2} into the first derivative, which gives the gradient. The y-coordinate comes from the equation of the curve.</li><li data-if="(-44,2);-44,2">You wrote the coordinates the wrong way round. A coordinate pair is written with x first.</li></ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=6x-12=0} gives {m:x=2}. Then {m:y=8-24-30+2=-44}. The point of inflection is {m:(2, -44)}, which is halfway between the two turning points in the x-direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Sketching with exponentials and logarithms</h2>
+    <p>The same four tools sketch curves with exponentials and logarithms. Two things are new. First, these curves can have an {term:asymptote|asymptote}: a line that the curve gets close to and does not reach. Second, the derivatives need the product rule, the quotient rule or the chain rule, and you use them twice.</p>
+    <figure class="figure-lg">{fig:curve-sketching-x-exp}<figcaption>The curve {m:y=x e^(-x)}. It has a highest point at {m:(1, frac(1, e))} and a point of inflection at {m:(2, frac(2, e^2))}. For large x it gets close to the x-axis.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> what is different with {m:e^x} and {m:ln x}.</p>
+      <ul class="tick">
+        <li>The factor {m:e^(kx)} is never 0. When you solve a derivative equal to 0, the zeros come from the other factor.</li>
+        <li>As x gets large, {m:e^(-x)} shrinks to 0 faster than any power of x grows. So {m:x e^(-x)} gets close to 0, and the x-axis is an asymptote. This is a fact about the exponential function that you can use in a sketch.</li>
+        <li>{m:ln x} exists only for {m:x>0}. As x gets close to 0 from above, {m:ln x} falls without limit, so the y-axis can be a vertical asymptote.</li>
+        <li>Say what the curve does at each end, mark every key point with its coordinates, and mark any asymptote with a dashed line or a label.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: x times e to the minus x</h3>
+      <p>Sketch {m:y=x e^(-x)}. Give the coordinates of its stationary point and its point of inflection.</p>
+      <ol class="steps">
+        <li>Axes: {m:y=0} only when {m:x=0}, because {m:e^(-x)} is never 0. The curve passes through the origin.</li>
+        <li>Large x: for large positive x, y is positive and close to 0. For large negative x, {m:e^(-x)} is very large and x is negative, so y falls steeply.</li>
+        <li>{m:frac(dy, dx)=1*e^(-x)+x*(-e^(-x))=(1-x)e^(-x)}, which is 0 when {m:x=1}. Then {m:y=frac(1, e)}.</li>
+        <li>{m:frac(d^2y, dx^2)=-e^(-x)+(1-x)(-e^(-x))=(x-2)e^(-x)}. At {m:x=1} it is {m:-frac(1, e)}, which is negative. So {m:(1, frac(1, e))} is a maximum.</li>
+        <li>{m:frac(d^2y, dx^2)=0} when {m:x=2}. The sign is negative for {m:x<2} and positive for {m:x>2}, so there is a point of inflection at {m:(2, frac(2, e^2))}.</li>
+      </ol>
+      <!-- The figure above is this sketch. -->
+    </div>
+    <figure class="figure-lg">{fig:curve-sketching-ln-square}<figcaption>The curve {m:y=frac(ln x, x^2)}, for {m:x>0}. It meets the x-axis at {m:(1, 0)}, has a highest point and a point of inflection, and gets close to the x-axis for large x. The y-axis is a vertical asymptote.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a logarithm over a square</h3>
+      <p>Sketch {m:y=frac(ln x, x^2)} for {m:x>0}. Find the exact x-coordinates of its stationary point and its point of inflection.</p>
+      <ol class="steps">
+        <li>Axes: the curve cannot meet the y-axis, because {m:ln x} needs {m:x>0}. It meets the x-axis when {m:ln x=0}, so at {m:(1, 0)}. As x gets close to 0 from above, {m:ln x} falls without limit and {m:x^2} is small, so y falls without limit: the y-axis is a vertical asymptote. For large x, {m:x^2} grows much faster than {m:ln x}, so y gets close to 0 from above.</li>
+        <li>Quotient rule with {m:u=ln x} and {m:v=x^2}: {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(x-2x ln x, x^4)=frac(1-2 ln x, x^3)}.</li>
+        <li>This is 0 when {m:ln x=frac(1, 2)}, so {m:x=e^(frac(1, 2))=sqrt(e)}. Then {m:y=frac(frac(1, 2), e)=frac(1, 2e)}.</li>
+        <li>Quotient rule again with {m:u=1-2 ln x} and {m:v=x^3}. The numerator is {m:x^3*(-frac(2, x))-(1-2 ln x)*3x^2=x^2(6 ln x-5)}. So {m:frac(d^2y, dx^2)=frac(x^2(6 ln x-5), x^6)=frac(6 ln x-5, x^4)}. At {m:x=sqrt(e)} this is {m:frac(3-5, e^2)=-frac(2, e^2)}, which is negative. So the point is a maximum.</li>
+        <li>{m:frac(d^2y, dx^2)=0} when {m:ln x=frac(5, 6)}, so {m:x=e^(frac(5, 6))}, which is about 2.30. The numerator {m:6 ln x-5} increases with x, so it changes from negative to positive. There is a point of inflection there, at about {m:(2.30, 0.16)}.</li>
+      </ol>
+      <!-- The figure above is this sketch. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bell-shaped curve</h3>
+      <p>Find the points of inflection of {m:y=e^(-x^2)}.</p>
+      <ol class="steps">
+        <li>Chain rule: {m:frac(dy, dx)=-2x e^(-x^2)}.</li>
+        <li>Product rule with the chain rule: {m:frac(d^2y, dx^2)=-2e^(-x^2)+(-2x)(-2x)e^(-x^2)=(4x^2-2)e^(-x^2)}.</li>
+        <li>This is 0 when {m:4x^2=2}, so {m:x=+-frac(sqrt(2), 2)}. The factor {m:4x^2-2} changes sign at each of these values, so there are two points of inflection. At both, {m:y=e^(-frac(1, 2))}, which is about 0.61.</li>
+      </ol>
+      <!-- No figure: the lesson already has two figures, and the bell shape is described by the signs of the second derivative in the working. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the x-coordinate of the point of inflection of {m:y=x e^(2x)}.</p>
+      <ol class="steps">
+        <li>Product rule: {m:frac(dy, dx)=}<span class="blank" data-answers="(1+2x)e^(2x);e^(2x)(1+2x);(2x+1)e^(2x);e^(2x)(2x+1)">___</span>.</li>
+        <li>Product rule again: {m:frac(d^2y, dx^2)=}<span class="blank" data-answers="(4+4x)e^(2x);e^(2x)(4+4x);(4x+4)e^(2x);e^(2x)(4x+4);4(x+1)e^(2x);4e^(2x)(x+1);4(1+x)e^(2x);4e^(2x)(1+x)">___</span>.</li>
+        <li>The factor {m:e^(2x)} is never 0, so the second derivative is 0 when {m:x=}<span class="blank" data-answers="-1">___</span>. The sign changes there.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(d^2y, dx^2)=2e^(2x)+(1+2x)*2e^(2x)=(4+4x)e^(2x)}, which is 0 at {m:x=-1} and changes sign there. The point of inflection is {m:(-1, -e^(-2))}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sketching with exponentials and logarithms</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the x-coordinate of the point of inflection of {m:y=x e^(-frac(x, 2))}. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule twice. The factor {m:e^(-frac(x, 2))} is never 0.</li><li>The derivative of {m:e^(-frac(x, 2))} is {m:-frac(1, 2)e^(-frac(x, 2))}.</li></ol>
+      <ul class="wrong"><li data-if="2">That is the x-coordinate of the stationary point, where the first derivative is 0. A point of inflection needs the second derivative to be 0.</li><li data-if="-4">You lost a sign when you solved the equation {m:frac(x, 4)-1=0}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=e^(-frac(x, 2))-frac(x, 2)e^(-frac(x, 2))=(1-frac(x, 2))e^(-frac(x, 2))}. Then {m:frac(d^2y, dx^2)=-frac(1, 2)e^(-frac(x, 2))-frac(1, 2)(1-frac(x, 2))e^(-frac(x, 2))=(frac(x, 4)-1)e^(-frac(x, 2))}. This is 0 when {m:x=4}, and its sign changes there.</p></div>
+    </div>
+    <div class="q" data-answers="0.614" data-mode="value">
+      <p class="qtext">Find the least value of {m:y=x-2 ln x} for {m:x>0}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Solve the first derivative equal to 0, and use the second derivative to check that the point is a minimum.</li><li>Put the x-value into the equation of the curve. Here ln means the natural logarithm.</li></ol>
+      <ul class="wrong"><li data-if="2">That is the x-coordinate of the minimum point. The question asks for the least value of y.</li><li data-if="1.31">You wrote {m:2 ln 2} as {m:ln 2}. The multiplier 2 stays in front of the logarithm: {m:y=2-2 ln 2}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=1-frac(2, x)}, which is 0 when {m:x=2}. {m:frac(d^2y, dx^2)=frac(2, x^2)}, which is positive, so this is a minimum. Then {m:y=2-2 ln 2=0.614} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What happens to {m:y=x e^(-x)} as x becomes very large and positive?</p>
+      <ul class="options">
+        <li data-correct>y tends to 0</li>
+        <li data-why="The factor x grows, but e^(-x) shrinks much faster. The product shrinks to 0.">y grows without limit</li>
+        <li data-why="1/e is the greatest value of y, at x = 1. For large x the curve is below that value and keeps falling.">y gets close to 1/e</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=10}: {m:10 e^(-10)} is about 0.0005.</li><li>The exponential shrinks to 0 faster than any power of x grows.</li></ol>
+      <div class="solution"><p>{m:e^(-x)} tends to 0 faster than x grows, so {m:x e^(-x)} tends to 0. The x-axis is an asymptote.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about {m:y=ln x} is true?</p>
+      <ul class="options">
+        <li data-correct>The curve is concave for every x greater than 0</li>
+        <li data-why="The second derivative is -1/x^2. It is negative for every x greater than 0 and is never 0, so there is no point of inflection.">The curve has a point of inflection at x = 1</li>
+        <li data-why="The second derivative is -1/x^2, which is negative for every x greater than 0. The curve is concave for x greater than 1 as well as for x less than 1.">The curve is convex for x greater than 1</li>
+      </ul>
+      <ol class="ladder"><li>Find the second derivative.</li><li>Is it ever 0? Is it ever positive?</li></ol>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=-frac(1, x^2)}, which is negative for every {m:x>0}. So the curve is concave everywhere, and has no point of inflection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Reading the graph of the derivative</h2>
+    <p>The graph of {m:y=f'(x)} holds everything you need to know about the shape of {m:y=f(x)}. Read it in the same order as before: where it is above or below the x-axis, where it meets the axis, and where it turns.</p>
+    <figure class="figure-lg">{fig:curve-sketching-gradient-graph}<figcaption>The graph of the gradient function of a curve y = f(x). It crosses the x-axis at {m:x=-2}, has a highest point at {m:x=-1}, and touches the x-axis at {m:x=1}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> reading the shape of {m:y=f(x)} from the graph of {m:y=f'(x)}.</p>
+      <ul class="tick">
+        <li>Where the graph of f&prime; is above the x-axis, the curve f is increasing. Where it is below, f is decreasing.</li>
+        <li>Where the graph of f&prime; crosses the x-axis from below to above, f has a minimum. From above to below, f has a maximum.</li>
+        <li>Where the graph of f&prime; touches the x-axis and turns back, f has a stationary point of inflection.</li>
+        <li>The gradient of the graph of f&prime; is f&Prime;. Where the graph of f&prime; rises, f is convex. Where it falls, f is concave.</li>
+        <li>Where the graph of f&prime; has a maximum or a minimum, f&Prime; changes sign, so f has a point of inflection.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading the figure</h3>
+      <p>The figure shows the graph of {m:y=f'(x)}, which is {m:f'(x)=x^3-3x+2}. Describe the curve {m:y=f(x)}.</p>
+      <ol class="steps">
+        <li>The graph is below the x-axis for {m:x<-2} and above it for {m:x>-2}, except that it touches the axis at {m:x=1}. So f decreases for {m:x<-2} and increases for {m:x>-2}.</li>
+        <li>At {m:x=-2} the graph crosses the x-axis from below to above, so f has a minimum there.</li>
+        <li>At {m:x=1} the graph touches the axis and does not cross it, so f has a stationary point of inflection there.</li>
+        <li>The graph of f&prime; rises for {m:x<-1}, falls for {m:-1<x<1} and rises for {m:x>1}. So f is convex for {m:x<-1}, concave for {m:-1<x<1} and convex for {m:x>1}. The points of inflection are at {m:x=-1} and {m:x=1}.</li>
+      </ol>
+      <!-- The figure above shows this graph. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the formula of the derivative</h3>
+      <p>A curve has {m:f'(x)=3x^2-12x+9}. Find its stationary points, say what they are, and find its point of inflection.</p>
+      <ol class="steps">
+        <li>{m:3x^2-12x+9=3(x-1)(x-3)}, which is 0 at {m:x=1} and {m:x=3}.</li>
+        <li>{m:f''(x)=6x-12}. At {m:x=1} it is {m:-6}: a maximum. At {m:x=3} it is 6: a minimum.</li>
+        <li>{m:6x-12=0} gives {m:x=2}, and the sign changes. So f has a point of inflection at {m:x=2}, halfway between the maximum and the minimum. There the gradient is {m:f'(2)=12-24+9=-3}.</li>
+      </ol>
+      <!-- No figure: this is the same working as the sketching lesson, and the answer is in the signs. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a description to the derivative</h3>
+      <p>A curve has a maximum at {m:x=0}, a minimum at {m:x=4} and a point of inflection at {m:x=2}. What can you say about the graph of {m:y=f'(x)}?</p>
+      <ol class="steps">
+        <li>At a maximum or a minimum, {m:f'=0}. So the graph of f&prime; meets the x-axis at {m:x=0} and {m:x=4}.</li>
+        <li>Between a maximum and a minimum the curve goes down, so f&prime; is negative for {m:0<x<4}. Outside that interval it is positive.</li>
+        <li>At the point of inflection, {m:f''} changes sign. So the graph of f&prime; has a turning point at {m:x=2}. Take f&prime; to be a smooth curve with no other turning point between its two roots. It is 0 at both roots and negative between them, so it falls and then rises, and the turning point is a minimum. It is the lowest part of the graph between the two roots.</li>
+      </ol>
+      <!-- No figure: the description is in words and the figure above shows the same reading in the other direction. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A curve has {m:f'(x)=x^2-4x}. Find the x-coordinate of its point of inflection, and the gradient of the curve there.</p>
+      <ol class="steps">
+        <li>Differentiate the gradient function: {m:f''(x)=}<span class="blank" data-answers="2x-4;-4+2x">___</span>.</li>
+        <li>This is 0 when {m:x=}<span class="blank" data-answers="2">___</span>, and it changes sign there.</li>
+        <li>The gradient of the curve at the point of inflection is {m:f'(2)=}<span class="blank" data-answers="-4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f''(x)=2x-4=0} gives {m:x=2}. Then {m:f'(2)=4-8=-4}. At a point of inflection of this curve the gradient is {m:-4}, the least value that {m:f'} takes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: reading the graph of the derivative</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A curve has {m:f'(x)=x^2-6x+5}. Find the x-coordinate of its point of inflection. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate the gradient function to get {m:f''(x)}.</li><li>Solve {m:f''(x)=0}.</li></ol>
+      <ul class="wrong"><li data-if="1 or 5">Those are the x-coordinates of the stationary points, where {m:f'(x)=0}. A point of inflection needs {m:f''(x)=0}.</li><li data-if="6">You forgot to divide by 2 at the last step.</li></ul>
+      <div class="solution"><p>{m:f''(x)=2x-6}, which is 0 when {m:x=3} and changes sign there.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The graph of {m:y=f'(x)} crosses the x-axis from below to above at {m:x=2}. What does the curve {m:y=f(x)} have at {m:x=2}?</p>
+      <ul class="options">
+        <li data-correct>A turning point that is a minimum</li>
+        <li data-why="At a maximum the gradient goes from positive to negative, so the graph of f' would cross the axis from above to below.">A turning point that is a maximum</li>
+        <li data-why="At a stationary point of inflection the graph of f' touches the axis and does not cross it. Here it crosses, so the gradient changes sign.">A stationary point of inflection</li>
+      </ul>
+      <ol class="ladder"><li>Below the axis means the gradient is negative. Above means positive.</li><li>Negative, then positive: the curve goes down and then up.</li></ol>
+      <div class="solution"><p>The gradient goes from negative to positive, so the curve goes down and then up. That is a minimum.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The graph of {m:y=f'(x)} has a highest point at {m:x=1}, and {m:f'(1)=4}. What is true of the curve {m:y=f(x)} at {m:x=1}?</p>
+      <ul class="options">
+        <li data-correct>It has a point of inflection, and the gradient there is 4</li>
+        <li data-why="At a maximum of f, the gradient f' would be 0. Here f' is 4, which is not 0.">It has a maximum</li>
+        <li data-why="A stationary point needs f' to be 0, and here f' is 4.">It has a stationary point</li>
+      </ul>
+      <ol class="ladder"><li>The gradient of the graph of f&prime; is f&Prime;. What is it at a highest point of that graph?</li><li>What does the gradient of the curve equal at {m:x=1}?</li></ol>
+      <div class="solution"><p>At a highest point of the graph of f&prime;, the gradient of that graph is 0 and changes sign. So {m:f''(1)=0} and changes sign: f has a point of inflection. The gradient of f is {m:f'(1)=4}.</p></div>
+    </div>
+    <div class="q" data-answers="0 or 2" data-mode="value">
+      <p class="qtext">A curve has {m:f'(x)=x^3-3x^2}. Find the x-coordinates of its points of inflection. Type them like 1 or 5.</p>
+      <ol class="ladder"><li>Differentiate the gradient function to get {m:f''(x)}, then factorise it.</li><li>Check that {m:f''} changes sign at each solution.</li></ol>
+      <ul class="wrong"><li data-if="0 or 3">Those are the solutions of {m:f'(x)=0}, so they give the stationary points. Points of inflection need {m:f''(x)=0}.</li><li data-if="2">You found one solution. {m:f''(x)=3x(x-2)} has two factors, so check each one.</li></ul>
+      <div class="solution"><p>{m:f''(x)=3x^2-6x=3x(x-2)}, which is 0 at {m:x=0} and {m:x=2}. Each factor is to the power 1, so the sign changes at both. There are points of inflection at {m:x=0} and {m:x=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the shape back to the equation</h2>
+    <p>So far you have started with an equation and found its points of inflection and turning points. Now go the other way. You are told where a point of inflection or a stationary point is, and you find a number in the equation.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>Start with {m:y=x^3-6x^2+9x}. Then {m:frac(d^2y, dx^2)=6x-12}, which is 0 at {m:x=2}. The point of inflection is at {m:x=2}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Start with {m:y=x^3+a x^2+9x}, where a is an unknown number, and the fact that there is a point of inflection at {m:x=2}. Then {m:frac(d^2y, dx^2)=6x+2a} must be 0 when {m:x=2}. That is an equation for a.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one unknown, from a point of inflection</h3>
+      <p>The curve {m:y=x^3+a x^2+9x} has a point of inflection at {m:x=2}. Find a.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=3x^2+2a x+9} and {m:frac(d^2y, dx^2)=6x+2a}.</li>
+        <li>At a point of inflection the second derivative is 0. So {m:6*2+2a=0}, which gives {m:a=-6}.</li>
+        <li>Check that the sign changes: {m:6x-12} is negative for {m:x<2} and positive for {m:x>2}. The curve is {m:y=x^3-6x^2+9x}.</li>
+      </ol>
+      <!-- No figure: the curve with a = -6 is drawn in the sketching lesson. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: two unknowns</h3>
+      <p>The curve {m:y=x^3+p x^2+q x+1} has a stationary point at {m:x=1} and a point of inflection at {m:x=3}. Find p and q.</p>
+      <ol class="steps">
+        <li>{m:frac(d^2y, dx^2)=6x+2p}. At {m:x=3} it is 0, so {m:18+2p=0} and {m:p=-9}.</li>
+        <li>{m:frac(dy, dx)=3x^2+2p x+q}. At {m:x=1} it is 0, so {m:3+2p+q=0}.</li>
+        <li>Put in {m:p=-9}: {m:3-18+q=0}, so {m:q=15}.</li>
+      </ol>
+      <!-- No figure: the working is two linear equations. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">The curve {m:y=x^3+a x^2+5x} has a point of inflection at {m:x=4}. Find a. Type only the number.</p>
+      <ol class="ladder"><li>Find the second derivative. It contains a.</li><li>Put {m:x=4} into the second derivative and set it equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="12">You lost a sign when you solved {m:24+2a=0}.</li><li data-if="-24">You did not divide by 2 at the last step.</li></ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=6x+2a}. At {m:x=4} this is {m:24+2a=0}, so {m:a=-12}.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">The curve {m:y=x^3+p x^2+q x} has a stationary point at {m:x=3} and a point of inflection at {m:x=1}. Find q. Type only the number.</p>
+      <ol class="ladder"><li>Use the point of inflection to find p first.</li><li>Then use the stationary point to find q.</li></ol>
+      <ul class="wrong"><li data-if="9">You lost a sign when you solved for q, after putting in the value of p.</li><li data-if="-3">That is the value of p. The question asks for q.</li></ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=6x+2p=0} at {m:x=1} gives {m:p=-3}. {m:frac(dy, dx)=3x^2+2p x+q=0} at {m:x=3} gives {m:27+6p+q=0}, so {m:27-18+q=0} and {m:q=-9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:y=a x^3+b x^2+c x+d}, where a is not 0, has how many points of inflection?</p>
+      <ul class="options">
+        <li data-correct>Exactly one, for every choice of the numbers</li>
+        <li data-why="The second derivative is 6ax + 2b, which is linear. A linear expression is 0 only once.">Two</li>
+        <li data-why="A linear expression such as 6ax + 2b always changes sign where it is 0, so the point of inflection always exists when a is not 0.">It depends on the values of a, b, c and d</li>
+      </ul>
+      <ol class="ladder"><li>Find the second derivative.</li><li>How many solutions does a linear equation have, and does the sign change there?</li></ol>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=6a x+2b}. Since a is not 0, this is a linear expression with one solution, {m:x=-frac(b, 3a)}, and its sign changes there. So there is exactly one point of inflection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;For {m:y=x^4}, {m:frac(d^2y, dx^2)=12x^2}, which is 0 at {m:x=0}. So the origin is a point of inflection.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The second derivative does not change sign at 0: it is positive on both sides</li>
+        <li data-why="The first derivative is 4x^3 and the second derivative is 12x^2, so Ana differentiated correctly.">The second derivative of x^4 is not 12x^2</li>
+        <li data-why="Only a stationary point of inflection needs the first derivative to be 0. A point of inflection such as the origin on y = x^3 + x has a gradient of 1.">A point of inflection needs the first derivative to be 0 as well</li>
+      </ul>
+      <ol class="ladder"><li>Check the sign of {m:12x^2} on each side of 0.</li><li>What must the second derivative do at a point of inflection?</li></ol>
+      <div class="solution"><p>{m:12x^2} is positive for {m:x != 0}. The second derivative is 0 at the origin but does not change sign, so the curve is convex on both sides. The origin is a minimum, not a point of inflection.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;For {m:y=x^3-6x^2}, {m:frac(d^2y, dx^2)=6x-12}, which is 0 when {m:x=2}. So the curve is convex for {m:x<2}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The curve is convex where the second derivative is positive, which is for x greater than 2</li>
+        <li data-why="The second derivative of x^3 - 6x^2 is 6x - 12, which is what Ben found.">The second derivative should be 6x^2 - 12x</li>
+        <li data-why="6x - 12 = 0 gives 6x = 12, so x = 2, as Ben found.">The second derivative is 0 at x = -2</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=0} into {m:6x-12}. Is it positive or negative?</li><li>Convex means the second derivative is positive.</li></ol>
+      <div class="solution"><p>At {m:x=0}, {m:6x-12=-12}, which is negative. So the curve is concave for {m:x<2} and convex for {m:x>2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cam says:</b> &ldquo;At {m:x=1}, {m:f'(x)=0} and {m:f''(x)=0}. So the curve has a stationary point of inflection there.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>When f'' is 0 the point could be a maximum, a minimum or an inflection: the sign of f' on each side must be checked</li>
+        <li data-why="Cam did check that: both f' and f'' are 0 at x = 1. The problem is that these two facts do not decide the answer.">A stationary point of inflection needs f' to be 0 as well</li>
+        <li data-why="A point of inflection has f'' equal to 0, and f'' changes sign there. It is not negative at the point.">At a point of inflection, f'' must be negative</li>
+      </ul>
+      <ol class="ladder"><li>Think of {m:y=x^4}, {m:y=-x^4} and {m:y=x^3} at the origin. What are f&prime; and f&Prime; there?</li><li>What extra check separates the three?</li></ol>
+      <div class="solution"><p>All three curves have {m:f'(0)=0} and {m:f''(0)=0}, but they have a minimum, a maximum and a stationary point of inflection. The sign of {m:f'} on each side decides.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> &ldquo;{m:y=e^(-x)} is always decreasing, so it is concave.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Concave depends on the second derivative, which is positive here, so the curve is convex</li>
+        <li data-why="The first derivative of e^(-x) is -e^(-x), which is negative. So the curve is decreasing, as Dee said.">The curve is not decreasing</li>
+        <li data-why="Every curve y = e^(kx) has a second derivative k^2 e^(kx), which is positive, so these curves are convex.">An exponential curve is neither convex nor concave</li>
+      </ul>
+      <ol class="ladder"><li>Find the second derivative of {m:e^(-x)}.</li><li>Going down and bending are different things.</li></ol>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=e^(-x)}, which is positive, so the curve is convex. Dee used the first derivative, which says the curve is decreasing, to decide the bend.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> &ldquo;For {m:y=x e^(-x)}, {m:frac(d^2y, dx^2)=(x-2)e^(-x)}. Setting this to 0 gives {m:x-2=0} and {m:e^(-x)=0}. So there are two points of inflection.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The exponential is never 0, so there is only one solution, x = 2</li>
+        <li data-why="The product rule gives (x - 2)e^(-x), which is what Eli found. The second derivative is correct.">The second derivative should be (2 - x)e^(-x)</li>
+        <li data-why="The factor x - 2 changes sign at x = 2, and the exponential is positive, so the second derivative changes sign. There is a point of inflection at x = 2.">There is no point of inflection at x = 2</li>
+      </ul>
+      <ol class="ladder"><li>Can {m:e^(-x)} ever equal 0?</li><li>How many solutions does {m:(x-2)e^(-x)=0} have?</li></ol>
+      <div class="solution"><p>{m:e^(-x)} is positive for every x, so it is never 0. The only solution is {m:x=2}, and the sign changes there. There is one point of inflection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Find the gradient of the curve {m:y=x^3-6x^2+11x} at its point of inflection. Type only the number.</p>
+      <ol class="ladder"><li>Find the x-coordinate of the point of inflection first.</li><li>Then put it into the first derivative, which gives the gradient.</li></ol>
+      <ul class="wrong"><li data-if="2">That is the x-coordinate of the point of inflection. The question asks for the gradient there, so put it into {m:frac(dy, dx)}.</li><li data-if="11">That is the gradient at {m:x=0}. The point of inflection is at {m:x=2}.</li></ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=6x-12=0} gives {m:x=2}. {m:frac(dy, dx)=3x^2-12x+11}, which at {m:x=2} is {m:12-24+11=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/2;&pi;/2;1/2pi;1/2&pi;;(1/2)pi;(1/2)&pi;" data-mode="value">
+      <p class="qtext">Find the smallest positive x-coordinate of a point of inflection of {m:y=sin(2x)}. Give your answer in terms of pi. Type it like pi/5.</p>
+      <ol class="ladder"><li>Find the second derivative, using the chain rule twice. Angles are in radians.</li><li>Solve {m:sin(2x)=0}, and look for the smallest positive value of x.</li></ol>
+      <ul class="wrong"><li data-if="pi/4;&pi;/4;1/4pi;1/4&pi;;(1/4)pi;(1/4)&pi;">That is where the first derivative is 0, at the highest point of the curve. A point of inflection needs the second derivative to be 0.</li><li data-if="pi;&pi;">You gave the value of {m:2x}. Divide by 2 to find x.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=2 cos(2x)} and {m:frac(d^2y, dx^2)=-4 sin(2x)}. This is 0 when {m:sin(2x)=0}, so {m:2x=pi} for the smallest positive value. Then {m:x=frac(pi, 2)}, and the sign changes there.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the number of points of inflection of the curve {m:y=x^5-5x^4}. Type only the number.</p>
+      <ol class="ladder"><li>The second derivative is {m:20x^3-60x^2}. Factorise it.</li><li>For each solution, check whether the second derivative changes sign.</li></ol>
+      <ul class="wrong"><li data-if="2">You counted both solutions of the second derivative, {m:x=0} and {m:x=3}. At {m:x=0} the factor {m:x^2} is positive on both sides, so the sign does not change there.</li></ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)=20x^3-60x^2=20x^2(x-3)}, which is 0 at {m:x=0} and {m:x=3}. The factor {m:x^2} never changes sign, so the sign changes only at {m:x=3}. There is one point of inflection.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the positive x-coordinate of the point of inflection of {m:y=ln(x^2+4)}. Type only the number.</p>
+      <ol class="ladder"><li>Use the chain rule for the first derivative, then the quotient rule for the second.</li><li>The denominator of the second derivative is a square that is never 0. Solve the numerator equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="0">That is where the first derivative is 0. A point of inflection needs the second derivative to be 0.</li><li data-if="4">You solved {m:x^2=4} and stopped. The values of x are the square roots of 4.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(2x, x^2+4)}. By the quotient rule, {m:frac(d^2y, dx^2)=frac(2(x^2+4)-2x*2x, (x^2+4)^2)=frac(8-2x^2, (x^2+4)^2)}. This is 0 when {m:x^2=4}, so {m:x=+-2}. The positive value is 2, and the sign changes there.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <div class="q" data-answers="(x^2-4x-1)e^(-x);e^(-x)(x^2-4x-1);(-1-4x+x^2)e^(-x);e^(-x)(-1-4x+x^2)" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The diagram shows the curve C with equation {m:y=(x^2-3)e^(-x)}. Find {m:frac(d^2y, dx^2)}. Type it like (x^2+2x)e^(-x).</p>
+      <figure class="qfig-lg">{fig:curve-sketching-q-exp}</figure>
+      <ol class="ladder"><li>Use the product rule for {m:frac(dy, dx)}, with {m:u=x^2-3} and {m:v=e^(-x)}.</li><li>Use the product rule again on your answer. The derivative of {m:e^(-x)} is {m:-e^(-x)}.</li></ol>
+      <ul class="wrong"><li data-if="(-x^2+2x+3)e^(-x);e^(-x)(-x^2+2x+3);(3+2x-x^2)e^(-x);e^(-x)(3+2x-x^2)">That is the first derivative. The question asks for the second derivative, so differentiate again.</li><li data-if="(2-2x)e^(-x);e^(-x)(2-2x);(-2x+2)e^(-x);e^(-x)(-2x+2)">You differentiated the bracket and left the factor {m:e^(-x)} as it was. The product rule gives a second term, from differentiating {m:e^(-x)}.</li></ul>
+      <div class="solution">
+        <p>Let {m:u=x^2-3} and {m:v=e^(-x)}. Then {m:frac(dy, dx)=2x e^(-x)-(x^2-3)e^(-x)=(-x^2+2x+3)e^(-x)}. Differentiate again: {m:frac(d^2y, dx^2)=(-2x+2)e^(-x)-(-x^2+2x+3)e^(-x)=(x^2-4x-1)e^(-x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule with {m:e^(-x)} differentiated to {m:-e^(-x)}</li><li><b>A1</b> for {m:frac(dy, dx)=(-x^2+2x+3)e^(-x)}</li><li><b>A1</b> for {m:frac(d^2y, dx^2)=(x^2-4x-1)e^(-x)} or an equivalent form</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2+sqrt(5);2+sqrt5;sqrt(5)+2;sqrt5+2;2+&radic;5;&radic;5+2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The curve C in part (a) has two points of inflection. Find the exact x-coordinate of the one for which {m:x>0}. Type it like 3+sqrt(2).</p>
+      <ol class="ladder"><li>Set your answer to part (a) equal to 0. The factor {m:e^(-x)} is never 0.</li><li>Use the quadratic formula on the other factor, and keep the answer exact.</li></ol>
+      <ul class="wrong"><li data-if="2-sqrt(5);2-sqrt5;-sqrt(5)+2;-sqrt5+2;2-&radic;5">That is the other solution. It is negative, and the question asks for the one with {m:x>0}.</li><li data-if="4.24;4.236">That is the decimal value of the right answer. The question asks for an exact answer, so leave the square root in.</li></ul>
+      <div class="solution">
+        <p>The second derivative is 0 when {m:(x^2-4x-1)e^(-x)=0}. Since {m:e^(-x)} is never 0, {m:x^2-4x-1=0}. The quadratic formula gives {m:x=frac(4+-sqrt(20), 2)=2+-sqrt(5)}. The positive solution is {m:x=2+sqrt(5)}. The factor {m:x^2-4x-1} has two different roots, so its sign changes at both.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:x^2-4x-1=0}, after removing the factor {m:e^(-x)}</li><li><b>M1</b> for a correct method for solving the quadratic</li><li><b>A1</b> for {m:2+sqrt(5)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2e;-2*e;-e*2;-2e^1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The curve C in part (a) has a minimum point to the left of the y-axis. Find the exact y-coordinate of the minimum point. Type it like 5e.</p>
+      <ol class="ladder"><li>Set {m:frac(dy, dx)=0}. The factor {m:e^(-x)} is never 0. There are two solutions: take the one to the left of the y-axis.</li><li>Put the x-value into the equation of the curve. At a negative x, {m:e^(-x)} is {m:e} to a positive power.</li></ol>
+      <ul class="wrong"><li data-if="2e;2*e">You lost a minus sign. At {m:x=-1}, {m:x^2-3=1-3=-2}, which is negative.</li><li data-if="-2/e;-2*e^(-1);-2e^-1">You put {m:x=1} into {m:e^(-x)}. At {m:x=-1}, {m:e^(-x)=e^1=e}, not {m:e^(-1)}.</li><li data-if="-5.44;-5.437">That is the decimal value of the right answer. The question asks for an exact answer, so leave it in terms of e.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=(-x^2+2x+3)e^(-x)=0} gives {m:x^2-2x-3=0}, so {m:(x-3)(x+1)=0}. The solution to the left of the y-axis is {m:x=-1}. From part (a), {m:frac(d^2y, dx^2)=(1+4-1)e^1=4e}, which is positive, so it is a minimum. Then {m:y=((-1)^2-3)e^1=-2e}.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:frac(dy, dx)=0} and solving the quadratic</li><li><b>A1</b> for {m:x=-1}, with a check that it is a minimum</li><li><b>A1</b> for {m:-2e}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2sin(x);2sinx;2sin x" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve E with equation {m:y=x-2 sin x}, for {m:0<=x<=2 pi}. Find {m:frac(d^2y, dx^2)}. Type it like 7cos(x).</p>
+      <figure class="qfig-lg">{fig:curve-sketching-q-wavy}</figure>
+      <ol class="ladder"><li>The derivative of {m:sin x} is {m:cos x}, for x in radians.</li><li>Differentiate twice. The term {m:x} disappears at the second step.</li></ol>
+      <ul class="wrong"><li data-if="1-2cos(x);1-2cosx;-2cos(x)+1">That is the first derivative. The question asks for the second derivative, so differentiate again.</li><li data-if="-2sin(x);-2sinx;-2sin x">You lost a minus sign in the first step. The derivative of {m:-2 sin x} is {m:-2 cos x}, and the derivative of {m:-2 cos x} is {m:+2 sin x}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=1-2 cos x}. Differentiating again, {m:frac(d^2y, dx^2)=2 sin x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=1-2 cos x}</li><li><b>A1</b> for {m:2 sin x}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="pi;&pi;" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The curve E in part (a) has one point of inflection, for {m:0<x<2 pi}. Find its x-coordinate. Give your answer in terms of pi. Type it like pi/5.</p>
+      <ol class="ladder"><li>Set your answer to part (a) equal to 0, and read the solutions in the interval from the graph of sine.</li><li>Check that the second derivative changes sign. The interval does not include its end points.</li></ol>
+      <ul class="wrong"><li data-if="0">That is an end point of the interval. The question says {m:0<x<2 pi}, so the end points are not counted.</li><li data-if="pi/3;&pi;/3;1/3pi;1/3&pi;">That is where the first derivative is 0. A point of inflection needs the second derivative to be 0.</li></ul>
+      <div class="solution">
+        <p>The second derivative is {m:2 sin x}, which is 0 when {m:sin x=0}. In the interval {m:0<x<2 pi} the only solution is {m:x=pi}. For {m:0<x<pi} the second derivative is positive, and for {m:pi<x<2 pi} it is negative, so the sign changes: the curve goes from convex to concave.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:2 sin x=0}</li><li><b>A1</b> for {m:x=pi}</li><li><b>B1</b> for a check that the sign of {m:2 sin x} changes at {m:x=pi}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the gradient of the curve E at the point of inflection. Type only the number.</p>
+      <ol class="ladder"><li>The gradient comes from the first derivative, not the second.</li><li>Put your x-value from part (b) into the first derivative. The value of {m:cos(pi)} is on the unit circle.</li></ol>
+      <ul class="wrong"><li data-if="-1">You used {m:cos(pi)=1}. Check the value of {m:cos(pi)} on the unit circle.</li><li data-if="2">You left out the 1. The first derivative is {m:1-2 cos x}, which has two terms.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=1-2 cos x}. At {m:x=pi}, {m:cos pi=-1}, so {m:frac(dy, dx)=1+2=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting {m:x=pi} into {m:1-2 cos x}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="sqrt(e);e^(1/2);e^(0.5)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The curve D has equation {m:y=frac(ln x, x^2)}, for {m:x>0}. Find the exact x-coordinate of the stationary point of D. Type it like sqrt(3).</p>
+      <ol class="ladder"><li>Use the quotient rule, and simplify the numerator by taking out a common factor.</li><li>Set the derivative equal to 0. Solve for {m:ln x} first.</li></ol>
+      <ul class="wrong"><li data-if="e">You solved {m:ln x=frac(1, 2)} as {m:x=e}. Raise e to the power {m:frac(1, 2)} instead.</li><li data-if="1/2;0.5">That is the value of {m:ln x}, not of x. Find x by raising e to that power.</li></ul>
+      <div class="solution">
+        <p>Let {m:u=ln x} and {m:v=x^2}. Then {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(1-2 ln x, x^3)}. This is 0 when {m:1-2 ln x=0}, so {m:ln x=frac(1, 2)} and {m:x=e^(frac(1, 2))=sqrt(e)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the quotient rule with a correct numerator</li><li><b>A1</b> for {m:frac(1-2 ln x, x^3)}</li><li><b>A1</b> for {m:x=sqrt(e)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2/e^2;-2e^(-2);-2e^-2;-2*e^(-2)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The second derivative of D is {m:frac(d^2y, dx^2)=frac(6 ln x-5, x^4)}. Find its exact value at the stationary point in part (a). Type it like 3/e^3.</p>
+      <ol class="ladder"><li>At the stationary point, {m:ln x=frac(1, 2)} and {m:x=sqrt(e)}.</li><li>Work out {m:x^4} as {m:(sqrt(e))^4}. Say what the sign of your answer tells you about the point.</li></ol>
+      <ul class="wrong"><li data-if="2/e^2;2e^(-2);2e^-2">You lost a minus sign. {m:6*frac(1, 2)-5=3-5=-2}, which is negative.</li><li data-if="-2/e;-2e^(-1);-2e^-1">You used {m:x^4=e}. In fact {m:(sqrt(e))^4=e^2}.</li></ul>
+      <div class="solution">
+        <p>At {m:x=sqrt(e)}, {m:6 ln x-5=3-5=-2} and {m:x^4=(sqrt(e))^4=e^2}. So {m:frac(d^2y, dx^2)=-frac(2, e^2)}. This is negative, so the stationary point is a maximum.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:ln x=frac(1, 2)}</li><li><b>M1</b> for {m:x^4=e^2}</li><li><b>A1</b> for {m:-frac(2, e^2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="e^(5/6)" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] The curve D has one point of inflection. Find the exact x-coordinate of this point. Type it like e^(2/3).</p>
+      <ol class="ladder"><li>Set the second derivative equal to 0. The denominator, {m:x^4}, is never 0 for {m:x>0}.</li><li>Solve for {m:ln x}, then write x as a power of e. Check that the sign of the second derivative changes.</li></ol>
+      <ul class="wrong"><li data-if="5/6;0.833">That is the value of {m:ln x}, not of x. Find x by raising e to that power.</li><li data-if="e^(6/5);e^(1.2)">You turned the fraction upside down. {m:6 ln x-5=0} gives {m:ln x=frac(5, 6)}.</li></ul>
+      <div class="solution">
+        <p>The second derivative is 0 when {m:6 ln x-5=0}, because {m:x^4} is positive. So {m:ln x=frac(5, 6)} and {m:x=e^(frac(5, 6))}. The numerator {m:6 ln x-5} increases with x and is 0 at this value, so it changes from negative to positive: the sign of the second derivative changes.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting the numerator {m:6 ln x-5=0}</li><li><b>A1</b> for {m:ln x=frac(5, 6)}</li><li><b>A1</b> for {m:x=e^(frac(5, 6))}</li><li><b>B1</b> for a check that the second derivative changes sign</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve F has equation {m:y=x^3+p x^2+q x+2}, where p and q are numbers. F has a point of inflection at {m:x=-1}. Find p. Type only the number.</p>
+      <ol class="ladder"><li>Find the second derivative. It contains p.</li><li>Put {m:x=-1} into it and set it equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="-3">You lost a sign when you solved {m:-6+2p=0}.</li><li data-if="6">You did not divide by 2 at the last step.</li></ul>
+      <div class="solution">
+        <p>{m:frac(d^2y, dx^2)=6x+2p}. At {m:x=-1} this is {m:-6+2p=0}, so {m:p=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(d^2y, dx^2)=6x+2p} and setting it equal to 0 at {m:x=-1}</li><li><b>A1</b> for {m:p=3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The gradient of F at the point of inflection is {m:-15}. Find q. Type only the number.</p>
+      <ol class="ladder"><li>The gradient comes from the first derivative. Put {m:x=-1} and your value of p into it.</li><li>Set the result equal to {m:-15} and solve for q.</li></ol>
+      <ul class="wrong"><li data-if="-24">You used {m:2p x=+6} at {m:x=-1}. In fact {m:2*3*(-1)=-6}.</li><li data-if="-9">You left out the term {m:3x^2}. It has a value at {m:x=-1}, and that value belongs in the equation.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=3x^2+2p x+q=3x^2+6x+q}. At {m:x=-1}, {m:3-6+q=-15}, so {m:q=-12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=3x^2+6x+q} with {m:x=-1} put in</li><li><b>A1</b> for {m:q=-12}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1+sqrt(5);sqrt(5)-1;-1+sqrt5;sqrt5-1;-1+&radic;5;&radic;5-1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the exact x-coordinate of the stationary point of F for which {m:x>0}. Type it like 2+sqrt(3).</p>
+      <ol class="ladder"><li>Write the first derivative with your values of p and q. Set it equal to 0.</li><li>Divide by the common factor, then use the quadratic formula.</li></ol>
+      <ul class="wrong"><li data-if="-1-sqrt(5);-sqrt(5)-1;-1-sqrt5;-sqrt5-1">That is the other solution. It is negative, and the question asks for the one with {m:x>0}.</li><li data-if="1.24;1.236">That is the decimal value of the right answer. The question asks for an exact answer, so leave the square root in.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=3x^2+6x-12=0}, so {m:x^2+2x-4=0}. The quadratic formula gives {m:x=frac(-2+-sqrt(20), 2)=-1+-sqrt(5)}. The positive solution is {m:x=-1+sqrt(5)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3x^2+6x-12=0}, or an equivalent equation</li><li><b>M1</b> for a correct method for solving the quadratic</li><li><b>A1</b> for {m:-1+sqrt(5)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a positive second derivative means convex.</b> The second derivative is the rate at which the gradient changes. If it is positive, the gradient increases as you move right, so the tangent turns anticlockwise. A curve whose tangent keeps turning anticlockwise bends upwards, like a bowl, and lies above each of its tangents.</li>
+      <li><b>Why the second derivative is 0 at a point of inflection.</b> At a point of inflection the second derivative changes sign. The second derivatives on this page are continuous functions, and a continuous function that changes sign passes through 0. So the second derivative is 0 there.</li>
+      <li><b>Why that is not enough.</b> A function can touch 0 without changing sign. {m:12x^2} is 0 at the origin and positive on both sides. That is why the test has a second step: check the sign on both sides.</li>
+      <li><b>Why the tangent crosses the curve at a point of inflection.</b> On one side the curve is convex, so it lies above its tangent. On the other side it is concave, so it lies below it. The curve passes from above the tangent to below it, so the tangent crosses the curve.</li>
+      <li><b>Why a cubic has exactly one point of inflection.</b> The second derivative of {m:a x^3+b x^2+c x+d} is {m:6a x+2b}, a linear expression with one solution where it changes sign. If the cubic has two turning points, they are the solutions of {m:3a x^2+2b x+c=0}, whose mean is {m:-frac(b, 3a)}. That is the solution of {m:6a x+2b=0}, so the point of inflection lies halfway between the turning points in the x-direction.</li>
+      <li><b>Why the x-axis is an asymptote of {m:x e^(-x)}.</b> The exponential {m:e^x} grows faster than any power of x. So {m:e^x} is much larger than x for large x, and {m:frac(x, e^x)} is close to 0. A proof of this uses the series for {m:e^x}, which is beyond this page.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Saying a point is a point of inflection because the second derivative is 0 there. It must change sign. {m:y=x^4} has second derivative 0 at the origin and a minimum there.</li>
+      <li>Using the first derivative to decide convex or concave. A curve can go down and be convex, as {m:y=e^(-x)} does.</li>
+      <li>Saying convex when the second derivative is negative, or the other way round. Positive means convex and negative means concave.</li>
+      <li>Giving only the x-coordinate of a point of inflection when the question asks for the point. Put the x-value into the equation of the curve.</li>
+      <li>Solving {m:frac(dy, dx)=0} when the question asks for a point of inflection. The first derivative gives stationary points. The second derivative gives points of inflection.</li>
+      <li>Stopping when the second derivative is 0 at a stationary point. Check the sign of the first derivative on each side.</li>
+      <li>Forgetting that {m:e^(kx)} is never 0, and writing it as a factor to be solved, or missing a repeated factor such as {m:x^2}, which does not change sign.</li>
+      <li>Giving a decimal when the question asks for an exact answer, or the other solution of a quadratic when the question asks for the positive one.</li>
+      <li>Using degrees. Every derivative of a trigonometric function on this page needs radians.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="curve-sketching">
+      <li><label><input type="checkbox"> use the sign of the second derivative to say where a curve is convex and where it is concave</label></li>
+      <li><label><input type="checkbox"> find points of inflection by solving the second derivative equal to 0 and checking that its sign changes</label></li>
+      <li><label><input type="checkbox"> say why the second derivative being 0 is not enough, and give an example</label></li>
+      <li><label><input type="checkbox"> decide the nature of a stationary point when the second derivative is 0, using the sign of the first derivative on each side</label></li>
+      <li><label><input type="checkbox"> tell a stationary point of inflection from a point of inflection that is not stationary</label></li>
+      <li><label><input type="checkbox"> sketch a polynomial curve using its axis crossings, its end behaviour, its stationary points and its points of inflection</label></li>
+      <li><label><input type="checkbox"> sketch curves with exponentials and logarithms, with their asymptotes and exact key points</label></li>
+      <li><label><input type="checkbox"> read the shape of a curve from the graph of its derivative, and the other way round</label></li>
+      <li><label><input type="checkbox"> use a point of inflection or a stationary point to find unknown numbers in an equation</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>In the Trapezium rule, a convex curve gives an over-estimate and a concave curve gives an under-estimate, so you use the sign of the second derivative to say which. In Differential equations you sketch the solutions of an equation from the sign of the gradient, and the second derivative tells you how those solutions bend. In Further Pure and at university, the second derivative gives the sizes of errors in approximations, and the idea of convexity extends to functions of several variables, where it decides whether an optimisation problem has a single best answer.</p>
+    <p class="practise-it">Practise it with <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

@@ -1,0 +1,897 @@
+<main class="book strand-al-integration" data-book-page="topic" data-topic="area-between-curves" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Integration &middot; Year 2</span>
+      <h1>Area between curves and integration as a limit</h1>
+      <p class="lead">A region with a curved edge is not made of rectangles or triangles, so you cannot find its area with a formula for them. You can fill it with thin rectangles, though. The total area of the rectangles tends to the area of the region as they get thinner. That is what an integral is. This page starts there. Then it uses the same strips to find the area between two curves: each strip is as tall as the upper curve minus the lower curve. You also meet curves that cross, regions with more than one boundary, and finding an unknown from a given area.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the trapezium rule, which estimates an area with strips that have slanted tops. You will also use it to find areas bounded by tangents, lines and curves in longer calculus questions. In Further Pure, the same strips give the volume of a solid made by turning a region about an axis.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Area between curves and integration as a limit</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="definite-integrals.html">Definite integrals and area</a>: integrating powers of x, putting in the limits as upper minus lower, and the area between a line and a curve. Every integral on this page is done by multiplying out any brackets and using the power rule, including roots written as powers. You also solve a quadratic or a simple cubic to find where two curves meet. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Four reminders.</b> A formula marked <b>[Learn]</b> is not given to you in the exam, so you must remember it. The rule for the area between two curves is marked <b>[Learn]</b>: treat it as a rule to remember, and not one to look up. It is the area under a curve with one more step. Most answers on this page are exact fractions, so type them like 7/2. The calculator on this page starts in degrees, and you do not need it for these questions. A strip is a thin rectangle. {m:delta x} is read as &ldquo;delta x&rdquo;: a small step along the x-axis.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first three questions use <a href="definite-integrals.html">Definite integrals and area</a>.</p>
+    <p><a href="#s-1-area-as-the-limit-of-a-sum">Skip to the lesson</a></p>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 3) x^2 dx}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate {m:x^2} first. Add 1 to the power and divide by the new power. See <a href="definite-integrals.html">Definite integrals and area</a>.</li><li>Put in the upper limit, put in the lower limit, and subtract.</li></ol>
+      <ul class="wrong"><li data-if="27">You put in the limit 3 and did not divide by the new power. The integral of {m:x^2} is {m:frac(x^3, 3)}, not {m:x^3}.</li></ul>
+      <div class="solution"><p>{m:int(0, 3) x^2 dx=frac(3^3, 3)-frac(0^3, 3)=9}.</p></div>
+    </div>
+    <div class="q" data-answers="9/2" data-mode="value">
+      <p class="qtext">The line {m:y=3x} meets the curve {m:y=x^2} at {m:x=0} and at {m:x=3}. Between those two points the line is above the curve. Find the area enclosed between them. Type it like 7/2.</p>
+      <ol class="ladder"><li>Subtract the lower function from the upper function, then integrate between the two meeting points. See lesson 6 of <a href="definite-integrals.html">Definite integrals and area</a>.</li><li>Integrate each term, put in the limits, and subtract.</li></ol>
+      <ul class="wrong"><li data-if="27/2;13.5">That is the area under the line only. The region is between the line and the curve, so take away the area under the curve.</li><li data-if="-9/2;-4.5">You took the line away from the curve. The line is above, so subtract the lower function (the curve) from the upper one (the line).</li></ul>
+      <div class="solution"><p>{m:int(0, 3) (3x-x^2) dx=frac(3*3^2, 2)-frac(3^3, 3)=frac(27, 2)-9=frac(9, 2)}. The area is {m:frac(9, 2)} square units.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">Find the area between the curve {m:y=x^2-1} and the x-axis, from {m:x=0} to {m:x=1}. Type it like 5/6.</p>
+      <ol class="ladder"><li>Is the curve above or below the x-axis between 0 and 1? Check the value at {m:x=0}.</li><li>An area is never negative. See &ldquo;Below the axis&rdquo; in <a href="definite-integrals.html">Definite integrals and area</a>.</li></ol>
+      <ul class="wrong"><li data-if="-2/3">The integral is {m:-frac(2, 3)}, because the curve is below the axis. An area cannot be negative, so the area is the size of that number.</li><li data-if="1/3">You integrated {m:x^2} and left out the {m:-1}. Integrate every term: {m:x^2-1} gives {m:frac(x^3, 3)-x}.</li><li class="rounded" data-if="0.7;0.67;0.667;0.6667">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:int(0, 1) (x^2-1) dx=frac(1, 3)-1=-frac(2, 3)}. The curve is below the axis, so the area is {m:frac(2, 3)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1 or 4" data-mode="value">
+      <p class="qtext">Solve {m:x^2-5x+4=0}. Type your answers like 2 or 7.</p>
+      <ol class="ladder"><li>Factorise the left side into two brackets.</li><li>Each bracket gives one solution. Set it equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="-1 or -4">You took the numbers from the brackets as they are. {m:(x-1)(x-4)=0} gives {m:x=1} or {m:x=4}.</li></ul>
+      <div class="solution"><p>{m:x^2-5x+4=(x-1)(x-4)=0}, so {m:x=1} or {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="x^(1/2);x^0.5" data-mode="exact">
+      <p class="qtext">Write {m:sqrt(x)} as a power of x. Type it like x^3.</p>
+      <ol class="ladder"><li>A square root is the opposite of squaring.</li><li>The root laws say {m:sqrt(x)*sqrt(x)=x}. What power, multiplied by itself, gives power 1?</li></ol>
+      <ul class="wrong"><li data-if="x^2">That is x squared. A square root is a power of one half.</li></ul>
+      <div class="solution"><p>{m:sqrt(x)=x^(1/2)}. Two halves add to 1, so {m:x^(1/2)*x^(1/2)=x}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Area as the limit of a sum</h2>
+    <p>A rectangle has an exact area. A curved region does not, but you can fill it with thin rectangles. Cut the interval from a to b into n equal parts. Each part is the base of a {term:strip}. The width of a strip is {m:delta x=frac(b-a, n)}.</p>
+    <p>Take {m:y=x^2} from {m:x=0} to {m:x=3}, with 6 strips of width 0.5. In the first picture, each strip is as tall as the curve at its left edge. The curve rises, so every strip fits inside the region. The total area of these strips is the {term:lower-sum|lower sum}. In the second picture, each strip is as tall as the curve at its right edge. Now the strips cover the region, with a little to spare. Their total is the {term:upper-sum|upper sum}.</p>
+    <figure class="figure-lg">{fig:area-between-curves-strips-lower}<figcaption>Six strips, each as tall as the curve at its left edge. The first strip has height 0. The total is the lower sum, 6.875.</figcaption></figure>
+    <figure class="figure-lg">{fig:area-between-curves-strips-upper}<figcaption>Six strips, each as tall as the curve at its right edge. The last strip reaches the point (3, 9). The total is the upper sum, 11.375.</figcaption></figure>
+    <p>The exact area is {m:int(0, 3) x^2 dx=9}. It lies between the two sums. In this table, n is the number of strips, Lower and Upper are the two sums, and Gap is the upper sum minus the lower sum. Each row uses more strips. Look at the last three columns.</p>
+    <table class="data">
+      <thead><tr><th scope="col">n</th><th scope="col">{m:delta x}</th><th scope="col">Lower</th><th scope="col">Upper</th><th scope="col">Gap</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">3</th><td>1</td><td>5</td><td>14</td><td>9</td></tr>
+        <tr><th scope="row">6</th><td>0.5</td><td>6.875</td><td>11.375</td><td>4.5</td></tr>
+        <tr><th scope="row">12</th><td>0.25</td><td>7.90625</td><td>10.15625</td><td>2.25</td></tr>
+        <tr><th scope="row">24</th><td>0.125</td><td>8.4453125</td><td>9.5703125</td><td>1.125</td></tr>
+      </tbody>
+    </table>
+    <p>Each time the number of strips doubles, the gap between the two sums halves. The lower sum rises towards 9 and the upper sum falls towards 9. With enough strips, both sums are as near to 9 as you like. This is the idea of a limit.</p>
+    <div class="key">
+      <p><b>Key idea:</b> integration as the limit of a sum.</p>
+      <ul class="tick">
+        <li>Take a function f that is continuous, with {m:f(x)>=0} for every x from a to b. Cut the interval into n strips of equal width {m:delta x=frac(b-a, n)}. A strip at x has area about {m:f(x) delta x}.</li>
+        <li>The total of the strips tends to the area as {m:delta x} tends to 0. In symbols: {md:A=lim(delta x -> 0) sum(x=a, b) f(x) delta x=int(a, b) f(x) dx}</li>
+        <li>The integral sign is a stretched S, for &ldquo;sum&rdquo;. The dx is what {m:delta x} becomes when the strips are infinitely thin.</li>
+        <li>If f is rising on the whole interval, the left edges give the lower sum and the right edges give the upper sum. If f is falling on the whole interval, it is the other way round. In either case, with equal strips, the two sums differ by {m:abs(f(b)-f(a)) delta x}.</li>
+      </ul>
+    </div>
+    <p>For a curve that only rises, or only falls, the gap between the two sums depends only on the heights at the two ends and on the width of a strip. Halve the width and you halve the gap. The sums squeeze the area between them.</p>
+    <div class="worked">
+      <h3>Worked example: a lower sum and an upper sum</h3>
+      <p>Use 4 strips of equal width to find a lower sum and an upper sum for the area under {m:y=x^2} from {m:x=0} to {m:x=2}. Show that the exact area lies between them.</p>
+      <figure class="figure-lg">{fig:area-between-curves-strips-four}<figcaption>Four strips, each as tall as the curve at its left edge.</figcaption></figure>
+      <ol class="steps">
+        <li>The width is {m:delta x=frac(2-0, 4)=0.5}. The strip edges are at {m:x=0}, 0.5, 1, 1.5 and 2.</li>
+        <li>The curve rises, so the left edges give the lower sum. The heights are {m:0^2=0}, {m:0.5^2=0.25}, {m:1^2=1} and {m:1.5^2=2.25}. The lower sum is {m:0.5*(0+0.25+1+2.25)=1.75}.</li>
+        <li>The right edges give the upper sum. The heights are 0.25, 1, 2.25 and {m:2^2=4}. The upper sum is {m:0.5*(0.25+1+2.25+4)=3.75}.</li>
+        <li>The exact area is {m:int(0, 2) x^2 dx=frac(8, 3)}, which is 2.67 to 3 significant figures. So {m:1.75<2.67<3.75}, as it must be.</li>
+        <li>Check: upper minus lower is {m:3.75-1.75=2}. The rule gives {m:(2^2-0^2)*0.5=2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the limit worked out exactly</h3>
+      <p>Find the lower sum and the upper sum for the area under {m:y=x} from {m:x=0} to {m:x=2}, with n equal strips. Then find what each sum tends to as n gets very large.</p>
+      <figure class="figure-lg">{fig:area-between-curves-strips-line}<figcaption>Four strips under the line {m:y=x}. The shaded strips give the lower sum, 1.5. Each upper strip is a lower strip with a hatched 0.5 by 0.5 square on top. The four squares add 1, so the upper sum is 2.5.</figcaption></figure>
+      <ol class="steps">
+        <li>The width is {m:delta x=frac(2, n)}. The strip edges are at {m:x=frac(2r, n)}, for {m:r=0, 1, 2, "...", n}.</li>
+        <li>The line rises, so the right edges, at {m:x=frac(2r, n)} for {m:r=1} to {m:n}, set the heights {m:frac(2r, n)}. The upper sum is {m:sum(r=1, n) frac(2r, n)*frac(2, n)=frac(4, n^2) sum(r=1, n) r}.</li>
+        <li>Use {m:1+2+3+"..."+n=frac(n(n+1), 2)}, which holds for every positive whole number n. To see why, write the sum twice, once backwards, and add the two lines. Each of the n columns adds to {m:n+1}, so twice the sum is {m:n(n+1)}.</li>
+        <li>The upper sum is {m:frac(4, n^2)*frac(n(n+1), 2)=frac(2(n+1), n)=2+frac(2, n)}.</li>
+        <li>The lower sum uses the left edges, {m:x=frac(2r, n)} for {m:r=0} to {m:n-1}. It is {m:frac(4, n^2)*frac((n-1)n, 2)=2-frac(2, n)}.</li>
+        <li>As n gets very large, {m:frac(2, n)} tends to 0. So both sums tend to 2.</li>
+        <li>Check: the area under {m:y=x} from 0 to 2 is a triangle with base 2 and height 2, so its area is {m:frac(1, 2)*2*2=2}. Also {m:int(0, 2) x dx=2}. For {m:n=4}, the sums are 1.5 and 2.5, as in the picture.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Use 4 strips of equal width to find a lower sum and an upper sum for the area under {m:y=x^2} from {m:x=0} to {m:x=1}.</p>
+      <!-- No figure: it is the picture of the first worked example, with the interval 0 to 1 instead of 0 to 2. -->
+      <ol class="steps">
+        <li>The width is {m:delta x=}<span class="blank" data-answers="1/4;0.25">___</span>. The left edges are at 0, 0.25, 0.5 and 0.75.</li>
+        <li>The heights at the left edges are {m:0}, {m:frac(1, 16)}, {m:frac(4, 16)} and {m:frac(9, 16)}. The lower sum is {m:frac(1, 4)*frac(14, 16)=}<span class="blank" data-answers="7/32;0.21875">___</span>.</li>
+        <li>The heights at the right edges are {m:frac(1, 16)}, {m:frac(4, 16)}, {m:frac(9, 16)} and 1. The upper sum is {m:frac(1, 4)*frac(30, 16)=}<span class="blank" data-answers="15/32;0.46875">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:delta x=frac(1, 4)}. The lower sum is {m:frac(1, 4)*frac(14, 16)=frac(7, 32)}, and the upper sum is {m:frac(1, 4)*frac(30, 16)=frac(15, 32)}. The exact area is {m:int(0, 1) x^2 dx=frac(1, 3)}. Check: {m:frac(7, 32)=0.219}, {m:frac(1, 3)=0.333} and {m:frac(15, 32)=0.469}, so the area lies between the two sums.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: area as the limit of a sum</h2>
+    <div class="q" data-answers="27/4" data-mode="value">
+      <p class="qtext">Find the lower sum for the area under {m:y=x^2} from {m:x=1} to {m:x=3}, using 4 strips of equal width. Type it like 9/2.</p>
+      <ol class="ladder"><li>Find the width of a strip. The curve rises, so a lower sum uses the left edge of each strip.</li><li>Add the four heights, then multiply the total by the width.</li></ol>
+      <ul class="wrong"><li data-if="43/4;10.75">That is the upper sum, which uses the right edges. A lower sum on a rising curve uses the left edges.</li><li data-if="27/2;13.5">You added the four heights and did not multiply by the width. Each strip has area height times width.</li></ul>
+      <div class="solution"><p>The width is {m:frac(3-1, 4)=0.5}. The left edges are at 1, 1.5, 2 and 2.5, with heights 1, 2.25, 4 and 6.25. The lower sum is {m:0.5*(1+2.25+4+6.25)=6.75}, which is {m:frac(27, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For the same curve, {m:y=x^2} from {m:x=1} to {m:x=3}, with 4 equal strips, find the upper sum minus the lower sum. Type only the number.</p>
+      <ol class="ladder"><li>The two sums share most of their heights, so most of the terms cancel in the difference.</li><li>What is left is the height at one end of the interval minus the height at the other end, multiplied by the width of a strip.</li></ol>
+      <ul class="wrong"><li data-if="8">That is the difference of the two end heights. Multiply it by the width of a strip, 0.5.</li></ul>
+      <div class="solution"><p>The rule gives {m:abs(f(3)-f(1)) delta x=(9-1)*0.5=4}. Check with the sums: the upper sum is {m:frac(43, 4)} and the lower sum is {m:frac(27, 4)}, and {m:frac(43, 4)-frac(27, 4)=4}.</p></div>
+    </div>
+    <div class="q" data-answers="25/4" data-mode="value">
+      <p class="qtext">The picture shows four strips under {m:y=4-x^2} from {m:x=0} to {m:x=2}. Each strip is as tall as the curve at its left edge. Find the total area of the four strips. Type it like 9/2.</p>
+      <figure class="qfig-lg">{fig:area-between-curves-q-strips-down}</figure>
+      <ol class="ladder"><li>Each strip has width 0.5. Find the height at each left edge.</li><li>Add the four heights, then multiply by the width.</li></ol>
+      <ul class="wrong"><li data-if="17/4;4.25">You used the right edges. The strips in the picture are as tall as the curve at their left edges.</li><li data-if="25/2;12.5">You added the four heights and did not multiply by the width of a strip.</li></ul>
+      <div class="solution"><p>The left edges are at 0, 0.5, 1 and 1.5. The heights are {m:4-0^2=4}, {m:4-0.5^2=3.75}, {m:4-1^2=3} and {m:4-1.5^2=1.75}. The total area is {m:0.5*(4+3.75+3+1.75)=6.25}, which is {m:frac(25, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The exact area under {m:y=4-x^2} from {m:x=0} to {m:x=2} is {m:frac(16, 3)}. How does the total of the four strips in the last question compare with it?</p>
+      <ul class="options">
+        <li data-correct>It is larger. The curve falls, so the left edge is the higher edge of each strip</li>
+        <li data-why="Left-edge strips give an underestimate only when the curve rises. This curve falls, so each strip pokes above the curve.">It is smaller. Left-edge strips always give an underestimate</li>
+        <li data-why="Four rectangles with flat tops cannot match a curved edge. The sum only becomes the area in the limit, as the strips get thinner.">It is the same, because there are four strips</li>
+      </ul>
+      <ol class="ladder"><li>Does the curve rise or fall from x = 0 to x = 2?</li><li>Compare 25/4 with 16/3 as decimals.</li></ol>
+      <div class="solution"><p>{m:frac(25, 4)=6.25} and {m:frac(16, 3)=5.33}. The strips cover the region and a little more, because the curve falls and each strip takes its height from the higher left edge.</p></div>
+    </div>
+    <div class="q" data-answers="2700" data-mode="value">
+      <p class="qtext">For {m:y=x^2} from {m:x=0} to {m:x=3}, with n equal strips, you want the upper sum minus the lower sum to be at most 0.01. Find the least whole number n that works. Type only the number.</p>
+      <ol class="ladder"><li>Write the difference using the rule: the end heights, then the width {m:frac(3, n)}.</li><li>Solve the inequality for n, then take the least whole number that satisfies it.</li></ol>
+      <ul class="wrong"><li data-if="900">You used the width as {m:frac(1, n)}. The interval is 3 long, so the width of a strip is {m:frac(3, n)}.</li></ul>
+      <div class="solution"><p>The difference is {m:abs(f(3)-f(0)) delta x=9*frac(3, n)=frac(27, n)}. Then {m:frac(27, n)<=0.01} gives {m:n>=2700}. The least whole number is 2700.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">For {m:y=x} from {m:x=0} to {m:x=2}, the upper sum with n strips is {m:2+frac(2, n)}. What number does it tend to as n gets very large? Type only the number.</p>
+      <ol class="ladder"><li>What does {m:frac(2, n)} tend to as n gets very large?</li><li>The other part of the sum does not depend on n.</li></ol>
+      <ul class="wrong"><li data-if="0">The part {m:frac(2, n)} tends to 0, but the 2 on its own stays. The sum tends to the whole of what is left.</li></ul>
+      <div class="solution"><p>As n gets very large, {m:frac(2, n)} tends to 0, and the 2 stays the same. So the sum tends to 2, the area of the triangle under the line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The area between two curves</h2>
+    <p>In <a href="definite-integrals.html">Definite integrals and area</a> you found the area between a line and a curve. Now see why that method works, and use it for any two curves. Cut the region into vertical strips. At a value x, the strip runs from the lower curve, with height {m:f(x)}, up to the upper curve, with height {m:g(x)}. So the strip is {m:g(x)-f(x)} tall and {m:delta x} wide, and its area is about {m:(g(x)-f(x)) delta x}.</p>
+    <figure class="figure-lg">{fig:area-between-curves-strip-between}<figcaption>The upper curve is at height 5 where x = 1, and the lower curve is at height 1. So the hatched strip at x = 1 is {m:5-1=4} tall.</figcaption></figure>
+    <p>Add up all the strips and let {m:delta x} tend to 0. The total becomes an integral, as in lesson 1. You subtract the lower function inside the integral, because each strip is the gap between the two curves.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the area between two curves. <b>[Learn]</b></p>
+      <ul class="tick">
+        <li>Suppose f and g are continuous, and {m:g(x)>=f(x)} for every x from a to b. The area of the region between the curves, from {m:x=a} to {m:x=b}, is {md:A=int(a, b) (g(x)-f(x)) dx}</li>
+        <li>This is the upper curve minus the lower curve. Put the lower function in brackets, so that the minus sign applies to all of it.</li>
+        <li>It does not matter where the curves are: both above the x-axis, both below it, or one on each side. The height of a strip is still upper minus lower.</li>
+        <li>The limits are the x-values where the curves meet. Find them by solving {m:g(x)=f(x)}. If the question gives vertical lines, such as {m:x=1}, those are the limits.</li>
+        <li>To decide which curve is upper, put one x-value between the limits into both functions, and compare the two heights (this works when the curves do not cross between the limits: see lesson 3).</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a root and a square</h3>
+      <p>Find the area enclosed between {m:y=sqrt(x)} and {m:y=x^2}.</p>
+      <figure class="figure-lg">{fig:area-between-curves-sqrt-parabola}<figcaption>The two curves meet at (0, 0) and (1, 1). The region between them is shaded.</figcaption></figure>
+      <ol class="steps">
+        <li>Find where they meet: {m:sqrt(x)=x^2}. A square root needs {m:x>=0}, and then both sides are positive or zero, so squaring both sides is safe. It gives {m:x=x^4}. Then {m:x^4-x=x(x^3-1)=0}, so {m:x=0} or {m:x=1}.</li>
+        <li>Check which curve is above. At {m:x=0.25}, {m:sqrt(0.25)=0.5} and {m:0.25^2=0.0625}. The root curve is above.</li>
+        <li>The area is {m:int(0, 1) (x^(1/2)-x^2) dx}. Integrate: {m:F(x)=frac(2, 3)x^(3/2)-frac(x^3, 3)}.</li>
+        <li>{m:F(1)=frac(2, 3)-frac(1, 3)=frac(1, 3)}, and {m:F(0)=0}. The area is {m:frac(1, 3)}.</li>
+        <li>Check: both curves are above the x-axis. The area under {m:y=sqrt(x)} is {m:frac(2, 3)}, and under {m:y=x^2} it is {m:frac(1, 3)}. Then {m:frac(2, 3)-frac(1, 3)=frac(1, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: curves on both sides of the axis</h3>
+      <p>Find the area enclosed between {m:y=4-x^2} and {m:y=x^2-4}.</p>
+      <figure class="figure-lg">{fig:area-between-curves-lens}<figcaption>The curves meet at (-2, 0) and (2, 0). The shaded region is partly above the x-axis and partly below it.</figcaption></figure>
+      <ol class="steps">
+        <li>Find where they meet: {m:4-x^2=x^2-4} gives {m:2x^2=8}, so {m:x^2=4}. So {m:x=2} or {m:x=-2}.</li>
+        <li>At {m:x=0}, the first curve has height 4 and the second has height {m:-4}. The first curve, {m:y=4-x^2}, is the upper one.</li>
+        <li>The height of a strip is {m:(4-x^2)-(x^2-4)=8-2x^2}. The brackets matter: the minus sign changes both terms of the lower curve.</li>
+        <li>The area is {m:int(-2, 2) (8-2x^2) dx}. Integrate: {m:F(x)=8x-frac(2x^3, 3)}.</li>
+        <li>{m:F(2)=16-frac(16, 3)=frac(32, 3)} and {m:F(-2)=-frac(32, 3)}. The area is {m:frac(32, 3)-(-frac(32, 3))=frac(64, 3)}.</li>
+        <li>The region crosses the x-axis, but you do not split the integral there. The height of each strip is upper minus lower, whichever side of the axis it is on.</li>
+        <li>Check: the part above the axis is the area under {m:y=4-x^2}, which is {m:int(-2, 2) (4-x^2) dx=frac(32, 3)}. The part below the axis is its mirror image, with the same area. Then {m:frac(32, 3)+frac(32, 3)=frac(64, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the area enclosed between {m:y=6x-x^2} and {m:y=x^2}.</p>
+      <figure class="figure-lg">{fig:area-between-curves-parabolas}<figcaption>The two curves meet at the origin and at one other point. The region between them is shaded.</figcaption></figure>
+      <ol class="steps">
+        <li>Find where they meet: {m:6x-x^2=x^2} gives {m:2x^2-6x=0}, so {m:2x(x-3)=0}. The curves meet at {m:x=0} and {m:x=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>At {m:x=1}, the first curve has height 5 and the second has height 1. So {m:y=6x-x^2} is the upper curve. The height of a strip is {m:(6x-x^2)-x^2=6x-2x^2}.</li>
+        <li>Integrate: {m:F(x)=3x^2-frac(2x^3, 3)}. Then {m:F(3)=27-18=}<span class="blank" data-answers="9">___</span>. Since {m:F(0)=0}, this is the area.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The curves meet at {m:x=0} and {m:x=3}. {m:F(3)=3*9-frac(2*27, 3)=27-18=9}, and {m:F(0)=0}. The area is 9 square units. Check: the area under {m:y=6x-x^2} from 0 to 3 is {m:int(0, 3) (6x-x^2) dx=27-9=18}, and under {m:y=x^2} it is 9. Then {m:18-9=9}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the area between two curves</h2>
+    <div class="q" data-answers="1/6" data-mode="value">
+      <p class="qtext">The line {m:y=x} meets the curve {m:y=x^2} at (0, 0) and (1, 1). Between those points the line is above the curve. Find the area enclosed between them. Type it like 1/5.</p>
+      <ol class="ladder"><li>The height of a strip is the upper function minus the lower function. Put the lower function in brackets.</li><li>Integrate between the two meeting points.</li></ol>
+      <ul class="wrong"><li data-if="1/2;0.5">That is the area under the line only. Take away the area under the curve as well.</li><li data-if="-1/6">You took the line away from the curve. The line is above, so subtract the curve from the line.</li><li class="rounded" data-if="0.2;0.17;0.167;0.1667">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:int(0, 1) (x-x^2) dx=frac(1, 2)-frac(1, 3)=frac(1, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">The picture shows the curve {m:y=x^2-4} and the line {m:y=-3}. Find the area of the shaded region. Type it like 5/6.</p>
+      <figure class="qfig-lg">{fig:area-between-curves-q-both-below}</figure>
+      <ol class="ladder"><li>Solve {m:x^2-4=-3} to find the limits.</li><li>Both are below the x-axis. A strip is still as tall as the upper function minus the lower function.</li></ol>
+      <ul class="wrong"><li data-if="-4/3">You took the line away from the curve. The line {m:y=-3} is above the curve here, so subtract the curve from the line.</li><li data-if="-44/3">You left out the brackets. The strip height is {m:-3-(x^2-4)}, which is {m:1-x^2}, and not {m:-3-x^2-4}.</li><li class="rounded" data-if="1.3;1.33;1.333;1.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:x^2-4=-3} gives {m:x=-1} or {m:x=1}. The line is above the curve between them. The area is {m:int(-1, 1) (-3-(x^2-4)) dx=int(-1, 1) (1-x^2) dx=2-frac(2, 3)=frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="0 or 4" data-mode="value">
+      <p class="qtext">Find the x-values where the curve {m:y=x^2-2x} meets the line {m:y=2x}. Type your answers like 1 or 5.</p>
+      <ol class="ladder"><li>Put the two expressions equal, and move everything to one side.</li><li>Do not divide both sides by x. Factorise instead.</li></ol>
+      <ul class="wrong"><li data-if="4">{m:x=0} is also a solution. Dividing both sides by x lost it. Move everything to one side and factorise instead.</li></ul>
+      <div class="solution"><p>{m:x^2-2x=2x} gives {m:x^2-4x=0}, so {m:x(x-4)=0}. So {m:x=0} or {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="32/3" data-mode="value">
+      <p class="qtext">Between its two meeting points, the line {m:y=2x} is above the curve {m:y=x^2-2x}. Find the area enclosed between them. Type it like 5/2.</p>
+      <ol class="ladder"><li>Subtract the whole lower function from the upper one. Put the lower function in brackets.</li><li>The meeting points are x-values where {m:2x=x^2-2x}.</li></ol>
+      <ul class="wrong"><li data-if="16">That is the area under the line only. Take away the area under the curve as well.</li><li data-if="-32/3">You took the line away from the curve. The line is above, so subtract the curve from the line.</li><li class="rounded" data-if="10.7;10.67;10.667;10.6667">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>The strip height is {m:2x-(x^2-2x)=4x-x^2}. The area is {m:int(0, 4) (4x-x^2) dx=32-frac(64, 3)=frac(32, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A region lies between the line {m:y=5} and the curve {m:y=x^2+1}, from {m:x=-1} to {m:x=1}. Which integral gives its area?</p>
+      <ul class="options">
+        <li data-correct>The integral from -1 to 1 of 5 - (x&sup2; + 1)</li>
+        <li data-why="The line y = 5 is the upper function, so this gives the negative of the area.">The integral from -1 to 1 of (x&sup2; + 1) - 5</li>
+        <li data-why="Adding the two heights does not give the gap between the curves. A strip is as tall as the upper height minus the lower height.">The integral from -1 to 1 of 5 + (x&sup2; + 1)</li>
+      </ul>
+      <ol class="ladder"><li>At x = 0, which function has the greater value?</li><li>The strip height is the upper function minus the lower function.</li></ol>
+      <div class="solution"><p>At {m:x=0}, the line is at 5 and the curve is at 1, so the line is above the curve at x = 0. The curve reaches 5 only at {m:x=-2} and {m:x=2}, outside the limits, so the line stays above the curve for every x from {m:-1} to 1. The area is {m:int(-1, 1) (5-(x^2+1)) dx=int(-1, 1) (4-x^2) dx=frac(22, 3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. When the curves cross</h2>
+    <p>The rule in lesson 2 needs the same curve to be on top for every x between the limits. What if the two curves cross between the limits? Then the upper curve changes at the crossing. Here the line {m:y=x+2} and the curve {m:y=x^2} are drawn from {m:x=0} to {m:x=3}.</p>
+    <figure class="figure-lg">{fig:area-between-curves-cross-two}<figcaption>The line and the curve cross at (2, 4). In the region A the line is above the curve. In the region B the curve is above the line.</figcaption></figure>
+    <p>In A, the line minus the curve is positive. In B, it is negative. A single integral of {m:(x+2)-x^2} from 0 to 3 adds up positive heights and negative heights together. The negative part takes away from the total. So it gives the area of A minus the area of B, which is not the area of the region.</p>
+    <div class="key">
+      <p><b>Key idea:</b> curves that cross between the limits.</p>
+      <ol class="steps">
+        <li>Find every x between the limits where the curves meet: solve {m:g(x)=f(x)}, and keep only the solutions between the limits.</li>
+        <li>For each stretch between neighbouring x-values, put in one x-value to find which curve is upper.</li>
+        <li>Integrate upper minus lower over each stretch. Each part is positive, so add the parts. The total is the area.</li>
+      </ol>
+      <p>A single integral of {m:g(x)-f(x)} across a crossing gives a signed total, with the part where f is above counted as negative. It is not the area. If two curves only touch at a point and stay on the same side, the upper curve does not change, so you do not split there. If the curves meet at three or more points, the region has more than one part, and the limits of the parts are neighbouring meeting points.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: limits that are given</h3>
+      <p>Find the area between the line {m:y=x+2} and the curve {m:y=x^2}, from {m:x=0} to {m:x=3}.</p>
+      <ol class="steps">
+        <li>Find where they meet: {m:x^2=x+2} gives {m:x^2-x-2=0}, so {m:(x-2)(x+1)=0}. The solutions are {m:x=2} and {m:x=-1}. Only {m:x=2} is between 0 and 3.</li>
+        <li>For A, from 0 to 2, test {m:x=1}: the line has height 3 and the curve has height 1, so the line is above. For B, from 2 to 3, test {m:x=2.5}: the line has height 4.5 and the curve has height 6.25, so the curve is above.</li>
+        <li>A: {m:int(0, 2) (x+2-x^2) dx=frac(2^2, 2)+2*2-frac(2^3, 3)=frac(10, 3)}.</li>
+        <li>B: {m:int(2, 3) (x^2-x-2) dx}. Integrate: {m:F(x)=frac(x^3, 3)-frac(x^2, 2)-2x}. {m:F(3)=9-frac(9, 2)-6=-frac(3, 2)} and {m:F(2)=frac(8, 3)-2-4=-frac(10, 3)}. So B is {m:-frac(3, 2)-(-frac(10, 3))=frac(11, 6)}.</li>
+        <li>The area is {m:frac(10, 3)+frac(11, 6)=frac(31, 6)}.</li>
+        <li>Check what the single integral would give: {m:int(0, 3) (x+2-x^2) dx=frac(3^2, 2)+2*3-frac(3^3, 3)=frac(3, 2)}. That is {m:frac(10, 3)-frac(11, 6)}: A with B taken away.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three meeting points, two parts</h3>
+      <p>Find the area enclosed between {m:y=x^3} and {m:y=x}.</p>
+      <figure class="figure-lg">{fig:area-between-curves-cross-cubic}<figcaption>The curve and the line meet at three points. They enclose two regions, A on the left and B on the right.</figcaption></figure>
+      <ol class="steps">
+        <li>Find where they meet: {m:x^3=x} gives {m:x^3-x=x(x-1)(x+1)=0}. So {m:x=-1}, {m:x=0} or {m:x=1}. There are two parts, with limits {m:-1} to 0 and 0 to 1.</li>
+        <li>For B, from 0 to 1, test {m:x=0.5}: the line has height 0.5 and the cubic has height 0.125, so the line is above. For A, from {m:-1} to 0, test {m:x=-0.5}: the line has height {m:-0.5} and the cubic has height {m:-0.125}, so the cubic is above.</li>
+        <li>B: {m:int(0, 1) (x-x^3) dx=frac(1, 2)-frac(1, 4)=frac(1, 4)}.</li>
+        <li>A: {m:int(-1, 0) (x^3-x) dx}. Integrate: {m:F(x)=frac(x^4, 4)-frac(x^2, 2)}. {m:F(0)=0} and {m:F(-1)=frac(1, 4)-frac(1, 2)=-frac(1, 4)}. So A is {m:0-(-frac(1, 4))=frac(1, 4)}.</li>
+        <li>The area is {m:frac(1, 4)+frac(1, 4)=frac(1, 2)}.</li>
+        <li>A single integral {m:int(-1, 1) (x-x^3) dx} would give 0, because the two parts cancel. The area is not 0. Each curve looks the same after a half turn about the origin, so A and B are the same size, which agrees with {m:frac(1, 4)} each.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two parts of different sizes</h3>
+      <p>Find the area enclosed between the curve {m:y=x^3-x^2} and the line {m:y=2x}.</p>
+      <figure class="figure-lg">{fig:area-between-curves-cross-cubic-line}<figcaption>The curve and the line meet at (-1, -2), (0, 0) and (2, 4). The small region is on the left and the larger one is on the right.</figcaption></figure>
+      <ol class="steps">
+        <li>Find where they meet: {m:x^3-x^2=2x} gives {m:x^3-x^2-2x=0}. Factorise: {m:x(x^2-x-2)=x(x-2)(x+1)=0}. So {m:x=-1}, {m:x=0} or {m:x=2}.</li>
+        <li>From {m:-1} to 0, test {m:x=-0.5}: the curve has height {m:-0.375} and the line has height {m:-1}, so the curve is above. From 0 to 2, test {m:x=1}: the curve has height 0 and the line has height 2, so the line is above.</li>
+        <li>Left part: {m:int(-1, 0) (x^3-x^2-2x) dx}. Integrate: {m:F(x)=frac(x^4, 4)-frac(x^3, 3)-x^2}. {m:F(0)=0} and {m:F(-1)=frac(1, 4)+frac(1, 3)-1=-frac(5, 12)}. The left part is {m:frac(5, 12)}.</li>
+        <li>Right part: {m:int(0, 2) (2x-x^3+x^2) dx}. Integrate: {m:G(x)=x^2-frac(x^4, 4)+frac(x^3, 3)}. {m:G(2)=4-4+frac(8, 3)=frac(8, 3)} and {m:G(0)=0}. The right part is {m:frac(8, 3)}.</li>
+        <li>The area is {m:frac(5, 12)+frac(8, 3)=frac(5, 12)+frac(32, 12)=frac(37, 12)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the area between the line {m:y=3x} and the curve {m:y=x^2}, from {m:x=0} to {m:x=4}.</p>
+      <figure class="figure-lg">{fig:area-between-curves-cross-faded}<figcaption>The line and the curve cross once between the limits. The region A is before the crossing and B is after it.</figcaption></figure>
+      <ol class="steps">
+        <li>Find where they meet: {m:3x=x^2} gives {m:x(3-x)=0}. Between the limits, they cross at {m:x=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>Test {m:x=1}: the line (3) is above the curve (1). So A is {m:int(0, 3) (3x-x^2) dx=frac(27, 2)-9=}<span class="blank" data-answers="9/2;4.5">___</span>.</li>
+        <li>Test {m:x=3.5}: the curve (12.25) is above the line (10.5). So B is {m:int(3, 4) (x^2-3x) dx=}<span class="blank" data-answers="11/6">___</span>.</li>
+        <li>The area is {m:frac(9, 2)+frac(11, 6)=}<span class="blank" data-answers="19/3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>They cross at {m:x=3}. A is {m:frac(27, 2)-9=frac(9, 2)}. For B, {m:F(x)=frac(x^3, 3)-frac(3x^2, 2)}, {m:F(4)=frac(64, 3)-24=-frac(8, 3)} and {m:F(3)=9-frac(27, 2)=-frac(9, 2)}, so B is {m:-frac(8, 3)+frac(9, 2)=frac(11, 6)}. The area is {m:frac(9, 2)+frac(11, 6)=frac(27, 6)+frac(11, 6)=frac(19, 3)}. A single integral from 0 to 4 would give {m:frac(9, 2)-frac(11, 6)=frac(8, 3)}, which is not the area.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when the curves cross</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The line {m:y=x} and the curve {m:y=x^2} cross at {m:x=1}. Find the area between them from {m:x=0} to {m:x=2}. Type it like 7/6.</p>
+      <ol class="ladder"><li>Which one is above before the crossing? Which is above after it? Test one x-value in each part.</li><li>Find the area of each part with its own upper minus lower, then add.</li></ol>
+      <ul class="wrong"><li data-if="-2/3">You used one integral across the crossing. The part where the curve is above is counted as negative, so the two parts partly cancel. Split at {m:x=1}.</li><li data-if="1/6">That is only the part from 0 to 1. Split at {m:x=1} and add the part from 1 to 2, after the crossing.</li></ul>
+      <div class="solution"><p>From 0 to 1, the line is above: {m:int(0, 1) (x-x^2) dx=frac(1, 6)}. From 1 to 2, the curve is above: {m:int(1, 2) (x^2-x) dx=frac(8, 3)-2-frac(1, 3)+frac(1, 2)=frac(5, 6)}. The area is {m:frac(1, 6)+frac(5, 6)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-1 or 0 or 2" data-mode="value">
+      <p class="qtext">Solve {m:x^3-x^2=2x}. Type your answers like 1 or 5 or 7.</p>
+      <ol class="ladder"><li>Move everything to one side, so that one side is 0.</li><li>Take out a common factor, then factorise what is left. Do not divide by x.</li></ol>
+      <ul class="wrong"><li data-if="-1 or 2">{m:x=0} is also a solution. Dividing both sides by x lost it. Take x out as a factor instead.</li><li data-if="1 or 0 or -2">You took the numbers from the brackets as they are. {m:(x-2)(x+1)=0} gives {m:x=2} and {m:x=-1}.</li></ul>
+      <div class="solution"><p>{m:x^3-x^2-2x=x(x^2-x-2)=x(x-2)(x+1)=0}. So {m:x=-1}, {m:x=0} or {m:x=2}.</p></div>
+    </div>
+    <div class="q" data-answers="81/2" data-mode="value">
+      <p class="qtext">The curve {m:y=x^3} and the line {m:y=9x} enclose two regions. Find the total area of the two regions. Type it like 7/2.</p>
+      <figure class="qfig-lg">{fig:area-between-curves-q-three}</figure>
+      <ol class="ladder"><li>Solve {m:x^3=9x} to find all the meeting points. Which curve is above on each side of the y-axis?</li><li>The two regions have the same size, because each graph looks the same after a half turn about the origin.</li></ol>
+      <ul class="wrong"><li data-if="0">You used one integral across the origin. The two parts cancel, and their total is not the area. Find each part on its own and add them.</li><li data-if="81/4;20.25">That is the area of one region only. The picture has two.</li></ul>
+      <div class="solution"><p>{m:x^3=9x} gives {m:x(x-3)(x+3)=0}, so the meeting points are at {m:x=-3}, 0 and 3. From 0 to 3, the line is above: {m:int(0, 3) (9x-x^3) dx=frac(81, 2)-frac(81, 4)=frac(81, 4)}. The left region has the same area. The total is {m:2*frac(81, 4)=frac(81, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two curves cross at {m:x=c}, between the limits a and b. Why is {m:int(a, b) (g(x)-f(x)) dx} not the area between them?</p>
+      <ul class="options">
+        <li data-correct>On one side of the crossing, g - f is negative, so that part is taken away from the total</li>
+        <li data-why="Limits can be any numbers. The problem is the sign of g - f between the limits.">The limits must be whole numbers</li>
+        <li data-why="The curve that starts higher at x = a is below the other one after the crossing. Which one is above changes at the crossing.">The curve that starts higher is always the upper curve</li>
+      </ul>
+      <ol class="ladder"><li>What happens to g - f at the crossing?</li><li>An integral adds up the heights it is given, with their signs.</li></ol>
+      <div class="solution"><p>At the crossing, {m:g(x)-f(x)=0}, and its sign changes. A negative height adds a negative number to the integral, so that part is subtracted. Split at {m:x=c} and use upper minus lower on each side.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the area between the line {m:y=2x} and the curve {m:y=x^2}, from {m:x=1} to {m:x=3}. Type it like 5/7.</p>
+      <ol class="ladder"><li>Solve {m:2x=x^2}, and decide which solution is between the limits.</li><li>Split at the crossing. Use upper minus lower on each part, and add the parts.</li></ol>
+      <ul class="wrong"><li data-if="-2/3">You used one integral across the crossing. The part where the curve is above is counted as negative. Split at the crossing.</li><li data-if="2/3">That is only the part before the crossing, or one integral of {m:x^2-2x} across the crossing. Split at {m:x=2} and add the two parts.</li></ul>
+      <div class="solution"><p>{m:2x=x^2} gives {m:x=0} or {m:x=2}, and only {m:x=2} is between the limits. From 1 to 2, the line is above: {m:int(1, 2) (2x-x^2) dx=3-frac(7, 3)=frac(2, 3)}. From 2 to 3, the curve is above: {m:int(2, 3) (x^2-2x) dx=0-(frac(8, 3)-4)=frac(4, 3)}. The area is {m:frac(2, 3)+frac(4, 3)=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Regions with more than one boundary</h2>
+    <p>Some regions are bounded by three or more curves and lines. Then the top edge, or the bottom edge, can change from one curve to another. Here a region is bounded by the curve {m:y=x^2}, the line {m:y=2-x} and the x-axis. Its bottom edge is the x-axis all the way along. Its top edge is the curve from {m:x=0} to {m:x=1}, and then the line from {m:x=1} to {m:x=2}.</p>
+    <figure class="figure-lg">{fig:area-between-curves-piece-line}<figcaption>The curve and the line meet at (1, 1). The line meets the x-axis at (2, 0). The top edge changes at the dashed line {m:x=1}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a region with more than one boundary.</p>
+      <ol class="steps">
+        <li>Sketch the region. Name its top edge, its bottom edge, and any vertical sides.</li>
+        <li>Find every corner, where two boundaries meet. Solve the equations of two boundaries together. The x-axis is the line {m:y=0}, so a line or curve meets it where its y-value is 0.</li>
+        <li>Wherever the top edge changes from one curve to another, or the bottom edge does, split the region with a vertical line through that corner. In each part, one curve is the top and one is the bottom.</li>
+        <li>Integrate top minus bottom over each part, and add the parts.</li>
+      </ol>
+      <p>Draw the sketch before you integrate. Where an edge is straight, a triangle or trapezium gives a quick check.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve, a line and the x-axis</h3>
+      <p>Find the area of the region bounded by the curve {m:y=x^2}, the line {m:y=2-x} and the x-axis, in the figure.</p>
+      <ol class="steps">
+        <li>Find where the curve and the line meet: {m:x^2=2-x} gives {m:x^2+x-2=0}, so {m:(x+2)(x-1)=0}. The solution {m:x=1} gives the corner (1, 1). The other solution, {m:x=-2}, is a corner of a different region, and is not on the edge of the shaded one.</li>
+        <li>The line meets the x-axis where {m:2-x=0}, at {m:x=2}.</li>
+        <li>Split at {m:x=1}. From 0 to 1 the top is the curve: {m:int(0, 1) x^2 dx=frac(1, 3)}. From 1 to 2 the top is the line: {m:int(1, 2) (2-x) dx=(4-2)-(2-frac(1, 2))=frac(1, 2)}.</li>
+        <li>The area is {m:frac(1, 3)+frac(1, 2)=frac(5, 6)}.</li>
+        <li>Check: the second part is a triangle with base 1 and height 1, so its area is {m:frac(1, 2)*1*1=frac(1, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tangent</h3>
+      <p>The line {m:y=4x-4} touches the curve {m:y=x^2} at the point (2, 4). Find the area of the region bounded by the curve, this line and the x-axis.</p>
+      <figure class="figure-lg">{fig:area-between-curves-piece-tangent}<figcaption>The line touches the curve at (2, 4) and meets the x-axis at (1, 0). The region is shaded.</figcaption></figure>
+      <ol class="steps">
+        <li>The line meets the x-axis where {m:4x-4=0}, at {m:x=1}.</li>
+        <li>The curve is above the line for every x except where they touch, because {m:x^2-(4x-4)=x^2-4x+4=(x-2)^2}, which is never negative. So the curve is the top edge of the whole region.</li>
+        <li>From 0 to 1, the bottom edge is the x-axis: {m:int(0, 1) x^2 dx=frac(1, 3)}.</li>
+        <li>From 1 to 2, the bottom edge is the line, and the strip height is {m:x^2-(4x-4)=(x-2)^2}. Multiply out: {m:(x-2)^2=x^2-4x+4}. Integrate: {m:F(x)=frac(x^3, 3)-2x^2+4x}. {m:F(2)=frac(8, 3)} and {m:F(1)=frac(7, 3)}, so this part is {m:frac(8, 3)-frac(7, 3)=frac(1, 3)}.</li>
+        <li>The area is {m:frac(1, 3)+frac(1, 3)=frac(2, 3)}.</li>
+        <li>Check: the area under the curve from 0 to 2 is {m:int(0, 2) x^2 dx=frac(8, 3)}. The triangle under the line, from (1, 0) to (2, 4) to (2, 0), has area {m:frac(1, 2)*1*4=2}. The difference is {m:frac(8, 3)-2=frac(2, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the area of the region bounded by the curve {m:y=x^2}, the line {m:y=6-x} and the x-axis.</p>
+      <figure class="figure-lg">{fig:area-between-curves-piece-faded}<figcaption>The curve and the line meet at one corner above the x-axis. The line meets the x-axis at a second corner.</figcaption></figure>
+      <ol class="steps">
+        <li>The curve and the line meet where {m:x^2=6-x}, so {m:x^2+x-6=(x+3)(x-2)=0}. The corner of the shaded region has {m:x=}<span class="blank" data-answers="2">___</span>. The solution {m:x=-3} belongs to a different region.</li>
+        <li>The line meets the x-axis where {m:6-x=0}, at {m:x=}<span class="blank" data-answers="6">___</span>.</li>
+        <li>From 0 to 2 the top is the curve: {m:int(0, 2) x^2 dx=frac(8, 3)}. From 2 to 6 the top is the line: {m:int(2, 6) (6-x) dx=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>So the area is {m:frac(8, 3)+8}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The corner is at {m:x=2}, and the line meets the x-axis at {m:x=6}. {m:int(2, 6) (6-x) dx=(36-18)-(12-2)=8}. This is a triangle with base 4 and height 4, so {m:frac(1, 2)*4*4=8}. The area is {m:frac(8, 3)+8=frac(32, 3)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: regions with more than one boundary</h2>
+    <div class="q" data-answers="14/3" data-mode="value">
+      <p class="qtext">The picture shows the region bounded by the curve {m:y=x^2}, the line {m:y=12-4x} and the x-axis. Find its area. Type it like 7/2.</p>
+      <figure class="qfig-lg">{fig:area-between-curves-q-piece}</figure>
+      <ol class="ladder"><li>Find where the curve and the line meet, and where the line meets the x-axis.</li><li>Split the region where the top edge changes.</li></ol>
+      <ul class="wrong"><li data-if="8/3">That is the part under the curve only. The region also has a part under the line, between the corner and the x-axis.</li><li data-if="9">You integrated the curve all the way to {m:x=3}. After the corner, the top edge is the line, not the curve.</li><li class="rounded" data-if="4.7;4.67;4.667;4.6667">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:x^2=12-4x} gives {m:x^2+4x-12=(x+6)(x-2)=0}, so the corner is at {m:x=2}. The line meets the x-axis where {m:12-4x=0}, at {m:x=3}. The area is {m:int(0, 2) x^2 dx+int(2, 3) (12-4x) dx=frac(8, 3)+2=frac(14, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="9/4" data-mode="value">
+      <p class="qtext">The line {m:y=6x-9} touches the curve {m:y=x^2} at (3, 9). Find the area of the region bounded by the curve, the line and the x-axis. Type it like 7/2.</p>
+      <figure class="qfig-lg">{fig:area-between-curves-q-tangent}</figure>
+      <ol class="ladder"><li>Where does the line meet the x-axis? Where is the curve above the line?</li><li>Split where the bottom edge changes.</li></ol>
+      <ul class="wrong"><li data-if="9">That is the whole area under the curve from 0 to 3. Take away the part under the line.</li><li data-if="27/4;6.75">That is the area of the triangle under the line. The region is the area under the curve with that triangle taken away.</li></ul>
+      <div class="solution"><p>The line meets the x-axis where {m:6x-9=0}, at {m:x=frac(3, 2)}. The curve is above the line, because {m:x^2-(6x-9)=(x-3)^2}. From 0 to {m:frac(3, 2)}: {m:int(0, 3/2) x^2 dx=frac(9, 8)}. From {m:frac(3, 2)} to 3 the strip height is {m:(x-3)^2=x^2-6x+9}, and {m:F(x)=frac(x^3, 3)-3x^2+9x}. {m:F(3)=9} and {m:F(frac(3, 2))=frac(63, 8)}, so this part is {m:9-frac(63, 8)=frac(9, 8)}. The area is {m:frac(9, 8)+frac(9, 8)=frac(9, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the first worked example of this lesson, the integral is split at {m:x=1}. Why?</p>
+      <ul class="options">
+        <li data-correct>The top edge changes from the curve to the line at x = 1</li>
+        <li data-why="The line meets the x-axis at x = 2, not at x = 1. The point x = 1 is where the line meets the curve.">The line meets the x-axis at x = 1</li>
+        <li data-why="The curve y = x&sup2; touches the x-axis at x = 0 only. At x = 1 its height is 1.">The curve crosses the x-axis at x = 1</li>
+      </ul>
+      <ol class="ladder"><li>Look at the figure. What happens to the top edge of the region at x = 1?</li><li>Where does the line y = 2 - x meet the x-axis?</li></ol>
+      <div class="solution"><p>At {m:x=1}, the curve and the line meet at (1, 1). The top edge follows the curve before that point and the line after it. A single formula for the top edge does not work across the corner, so the integral is split there.</p></div>
+    </div>
+    <div class="q" data-answers="16/3" data-mode="value">
+      <p class="qtext">The region R is bounded by the curve {m:y=x^2}, the line {m:y=4} and the y-axis, with {m:x>=0}. Find its area. Type it like 7/2.</p>
+      <ol class="ladder"><li>Sketch the region. Where does the curve meet the line? Which is the top edge?</li><li>Subtract the lower function from the upper function, between {m:x=0} and the meeting point.</li></ol>
+      <ul class="wrong"><li data-if="8">That is the area under the line y = 4 only. Take away the area under the curve.</li><li data-if="8/3">That is the area under the curve only. The region is between the curve and the line y = 4, above the curve.</li><li class="rounded" data-if="5.3;5.33;5.333;5.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:x^2=4} gives {m:x=2}, because {m:x>=0}. The line is above the curve, so the area is {m:int(0, 2) (4-x^2) dx=8-frac(8, 3)=frac(16, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="7/6" data-mode="value">
+      <p class="qtext">The region S is bounded by the curve {m:y=x^2}, the line {m:y=2-x} and the y-axis, with {m:x>=0}. Find its area. Type it like 7/2.</p>
+      <ol class="ladder"><li>The curve and the line meet at {m:x=1}. Which one is above, between the y-axis and {m:x=1}?</li><li>Subtract the lower function from the upper function, and integrate from 0 to 1.</li></ol>
+      <ul class="wrong"><li data-if="5/6">That is the area between the curve, the line and the x-axis, from the worked example. Region S has the y-axis on its left, and the x-axis is not an edge. Its top edge is the line and its bottom edge is the curve.</li><li class="rounded" data-if="1.2;1.17;1.167;1.1667">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>From 0 to 1, the line is above the curve: at {m:x=0.5} the line has height 1.5 and the curve has height 0.25. The area is {m:int(0, 1) (2-x-x^2) dx=2-frac(1, 2)-frac(1, 3)=frac(7, 6)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Integrating with respect to y <span class="chip chip-year2">Extra</span></h2>
+    <p>This is an extra method. Of AQA, Edexcel, OCR A and MEI, only MEI lists it. Check your own specification. You never need it for the lessons above, because vertical strips work for every region in them. Sometimes horizontal strips are shorter to write down.</p>
+    <p>Cut the region into horizontal strips instead. A strip at height y runs from a left boundary {m:x=p(y)} to a right boundary {m:x=q(y)}. Its length is {m:q(y)-p(y)}, and its thickness is {m:delta y}. Here is the region between the curve {m:y=x^2}, for {m:x>=0}, the y-axis, and the lines {m:y=1} and {m:y=4}. The y-axis is the line {m:x=0}.</p>
+    <figure class="figure-lg">{fig:area-between-curves-y-strip}<figcaption>The hatched strip at {m:y=2} runs from the y-axis to the curve. Its length is the x-value of the curve at that height.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> integrating with respect to y. <span class="chip chip-year2">Extra</span></p>
+      <ul class="tick">
+        <li>Suppose p and q are continuous, and {m:q(y)>=p(y)} for every y from c to d. The area of the region between the curves {m:x=p(y)} and {m:x=q(y)}, from {m:y=c} to {m:y=d}, is {md:A=int(c, d) (q(y)-p(y)) dy}</li>
+        <li>This is the right-hand curve minus the left-hand curve.</li>
+        <li>Write each curve as x in terms of y. A curve such as {m:y=x^2} needs one branch: for {m:x>=0}, it is {m:x=sqrt(y)}.</li>
+        <li>The limits are y-values, so they are heights. They are not x-values.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve and the y-axis</h3>
+      <p>Find the area of the region between the curve {m:y=x^2}, for {m:x>=0}, the y-axis, and the lines {m:y=1} and {m:y=4}.</p>
+      <ol class="steps">
+        <li>Write x in terms of y: {m:x=sqrt(y)}, because {m:x>=0}.</li>
+        <li>A strip at height y runs from the y-axis, {m:x=0}, to the curve, {m:x=sqrt(y)}. Its length is {m:sqrt(y)-0}.</li>
+        <li>The area is {m:int(1, 4) y^(1/2) dy}. Integrate: {m:F(y)=frac(2, 3)y^(3/2)}.</li>
+        <li>{m:F(4)=frac(2, 3)*8=frac(16, 3)} and {m:F(1)=frac(2, 3)}. The area is {m:frac(16, 3)-frac(2, 3)=frac(14, 3)}.</li>
+        <li>Check with vertical strips. From {m:x=0} to {m:x=1} the region is {m:4-1=3} tall, so its area is 3. From {m:x=1} to {m:x=2} it runs from the curve up to {m:y=4}: {m:int(1, 2) (4-x^2) dx=4-frac(7, 3)=frac(5, 3)}. Then {m:3+frac(5, 3)=frac(14, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: between a line and a curve</h3>
+      <p>Find the area enclosed between the line {m:y=x} and the curve {m:y=x^2}, using horizontal strips. This is the same region as in lesson 2.</p>
+      <figure class="figure-lg">{fig:area-between-curves-y-sqrt-line}<figcaption>At height {m:y=0.25}, the strip runs from the line, at {m:x=0.25}, to the curve, at {m:x=0.5}.</figcaption></figure>
+      <ol class="steps">
+        <li>The curves meet at (0, 0) and (1, 1), so the limits are {m:y=0} and {m:y=1}.</li>
+        <li>Write x in terms of y. The line is {m:x=y}. The curve is {m:x=sqrt(y)}, for {m:x>=0}.</li>
+        <li>Test {m:y=0.25}: the line is at {m:x=0.25} and the curve is at {m:x=0.5}. The curve is on the right.</li>
+        <li>The area is {m:int(0, 1) (sqrt(y)-y) dy=frac(2, 3)-frac(1, 2)=frac(1, 6)}.</li>
+        <li>This is the same answer as with vertical strips, {m:frac(1, 6)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the area of the region between the curve {m:y=x^2}, for {m:x>=0}, the y-axis and the line {m:y=9}.</p>
+      <figure class="figure-lg">{fig:area-between-curves-y-faded}<figcaption>The region is to the right of the y-axis, to the left of the curve, and below the line {m:y=9}.</figcaption></figure>
+      <ol class="steps">
+        <li>Write x in terms of y, for {m:x>=0}: {m:x=}<span class="blank" data-answers="sqrt(y);y^(1/2);y^0.5;sqrt y;root y;&radic;y">___</span>.</li>
+        <li>The limits are {m:y=0} and {m:y=9}. Integrate: {m:F(y)=frac(2, 3)y^(3/2)}.</li>
+        <li>{m:F(9)=frac(2, 3)*27=}<span class="blank" data-answers="18">___</span>, and {m:F(0)=0}. So the area is this number.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The area is {m:int(0, 9) sqrt(y) dy=frac(2, 3)*27=18}. Check with vertical strips: the rectangle from {m:x=0} to {m:x=3} and from {m:y=0} to {m:y=9} has area 27. The part of it below the curve is {m:int(0, 3) x^2 dx=9}. Then {m:27-9=18}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: integrating with respect to y <span class="chip chip-year2">Extra</span></h2>
+    <div class="q" data-answers="sqrt(y);y^(1/2);y^0.5;sqrt y;root y;&radic;y" data-mode="exact">
+      <p class="qtext">Write {m:y=x^2}, for {m:x>=0}, as x in terms of y. Type it like 2y+1.</p>
+      <ol class="ladder"><li>Make x the subject. Which operation undoes squaring?</li><li>Only the positive value is needed, because {m:x>=0}.</li></ol>
+      <ul class="wrong"><li data-if="y^2">That squares y, and squaring does not undo squaring. Undo the squaring with a square root.</li><li data-if="y/2;(1/2)y">You halved y, as if the power were a multiplication. The power 2 is undone by a square root.</li></ul>
+      <div class="solution"><p>{m:y=x^2} gives {m:x=sqrt(y)}, taking the positive root because {m:x>=0}.</p></div>
+    </div>
+    <div class="q" data-answers="52/3" data-mode="value">
+      <p class="qtext">The picture shows the region between the curve {m:y=x^2}, for {m:x>=0}, the y-axis and the lines {m:y=1} and {m:y=9}. Use horizontal strips to find its area. Type it like 7/2.</p>
+      <figure class="qfig-lg">{fig:area-between-curves-q-y}</figure>
+      <ol class="ladder"><li>Write x in terms of y. The limits are the heights {m:y=1} and {m:y=9}.</li><li>Integrate with respect to y. Divide by the new power.</li></ol>
+      <ul class="wrong"><li data-if="18">That is the area from {m:y=0} to {m:y=9}. This region starts at {m:y=1}, so take away the part from 0 to 1.</li><li data-if="39">You multiplied by {m:frac(3, 2)} instead of dividing by it. The integral of {m:y^(1/2)} is {m:frac(y^(3/2), 3/2)=frac(2, 3)y^(3/2)}.</li><li class="rounded" data-if="17.3;17.33;17.333;17.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:int(1, 9) y^(1/2) dy=frac(2, 3)*(27-1)=frac(52, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">The line {m:y=2x} and the curve {m:y=x^2}, for {m:x>=0}, meet at (0, 0) and (2, 4). Use horizontal strips to find the area between them. Type it like 7/2.</p>
+      <ol class="ladder"><li>Write both as x in terms of y. Test a value of y between 0 and 4, to see which is on the right.</li><li>The strip length is the right-hand x minus the left-hand x.</li></ol>
+      <ul class="wrong"><li data-if="-4/3">You took the right-hand curve away from the left-hand one. For each y, the curve is on the right, so subtract the line from the curve.</li><li data-if="16/3">That is the area between the curve and the y-axis only. Take away the part between the line and the y-axis.</li><li class="rounded" data-if="1.3;1.33;1.333;1.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>The line is {m:x=frac(y, 2)} and the curve is {m:x=sqrt(y)}. At {m:y=1}, the line is at 0.5 and the curve is at 1, so the curve is on the right. The area is {m:int(0, 4) (sqrt(y)-frac(y, 2)) dy=frac(16, 3)-4=frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A region is between the curve {m:y=x^2}, for {m:x>=0}, the y-axis and the lines {m:y=1} and {m:y=4}. Which limits go with dy?</p>
+      <ul class="options">
+        <li data-correct>1 and 4, the heights of the two lines</li>
+        <li data-why="Those are the x-values where the curve is at heights 1 and 4. With dy, the limits must be y-values.">1 and 2, the x-values on the curve</li>
+        <li data-why="The region starts at y = 1, not at y = 0. Starting at 0 would add an extra piece.">0 and 4, from the x-axis to the line</li>
+      </ul>
+      <ol class="ladder"><li>The letter after d says which variable the limits belong to.</li><li>The lines that bound the region at the bottom and top are given as y = a number.</li></ol>
+      <div class="solution"><p>The limits go with dy, so they are y-values. The region lies between {m:y=1} and {m:y=4}. The area is {m:int(1, 4) sqrt(y) dy=frac(14, 3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the curves to the area, and from the area to the curves</h2>
+    <p>You have found an area from two curves. Now go the other way. Suppose you know the area, and a number in an equation is missing. Put the missing number into the integral, work out the area in terms of it, then solve.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>Given the curves and the limits, find the area. Integrate upper minus lower.</p><p>{m:y=x^2} and {m:y=3x} meet at {m:x=0} and {m:x=3}. The area is {m:int(0, 3) (3x-x^2) dx=frac(9, 2)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Given the area, find the missing number. Write the area with the number left in, then solve an equation for it.</p><p>{m:y=x^2} and {m:y=kx} enclose an area that depends on k. If the area is {m:frac(9, 2)}, solve for k.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding k from an area</h3>
+      <p>The curve {m:y=x^2} and the line {m:y=kx}, where {m:k>0}, enclose a region of area 36. Find k.</p>
+      <figure class="figure-lg">{fig:area-between-curves-flip-k}<figcaption>The picture is drawn with {m:k=3} as an example. The curve and the line meet at {m:x=0} and at {m:x=k}.</figcaption></figure>
+      <ol class="steps">
+        <li>They meet where {m:x^2=kx}, so {m:x(x-k)=0}. That gives {m:x=0} and {m:x=k}.</li>
+        <li>Because {m:k>0}, the line is above the curve between 0 and k. At {m:x=frac(k, 2)} the line has height {m:frac(k^2, 2)} and the curve has height {m:frac(k^2, 4)}.</li>
+        <li>The area is {m:int(0, k) (kx-x^2) dx=frac(k*k^2, 2)-frac(k^3, 3)=frac(k^3, 6)}.</li>
+        <li>Set it equal to 36: {m:frac(k^3, 6)=36}, so {m:k^3=216}. Then {m:k=6}, the real cube root of 216.</li>
+        <li>Check: {m:int(0, 6) (6x-x^2) dx=108-72=36}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The curve {m:y=x^2} and the line {m:y=kx}, where {m:k>0}, enclose a region of area {m:frac(4, 3)}. Find k. Type only the number.</p>
+      <ol class="ladder"><li>Find the area in terms of k first. The meeting points are {m:x=0} and {m:x=k}.</li><li>Set your expression equal to {m:frac(4, 3)}, then solve for k. Take care at the last step.</li></ol>
+      <ul class="wrong"><li data-if="8">That is {m:k^3}, not k. The equation gives {m:k^3=8}, so take the cube root.</li></ul>
+      <div class="solution"><p>The area is {m:frac(k^3, 6)}. Then {m:frac(k^3, 6)=frac(4, 3)} gives {m:k^3=8}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The line {m:y=k}, where {m:k>0}, and the curve {m:y=x^2} enclose a region of area {m:frac(32, 3)}. Find k. Type only the number.</p>
+      <ol class="ladder"><li>They meet where {m:x^2=k}. Call the positive solution a, so that {m:k=a^2}. Integrate from {m:-a} to a.</li><li>Find a first. The question asks for k, which is not the same number.</li></ol>
+      <ul class="wrong"><li data-if="2">That is the x-value where the curves meet. The question asks for k, the height of the line, and {m:k=a^2}.</li></ul>
+      <div class="solution"><p>The area is {m:int(-a, a) (a^2-x^2) dx=2a^3-frac(2a^3, 3)=frac(4a^3, 3)}. Then {m:frac(4a^3, 3)=frac(32, 3)} gives {m:a^3=8}, so {m:a=2}. So {m:k=a^2=4}. Check: {m:int(-2, 2) (4-x^2) dx=16-frac(16, 3)=frac(32, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Given that {m:int(1, a) 3x^2 dx=63}, and that {m:a>1}, find a. Type only the number.</p>
+      <ol class="ladder"><li>Integrate {m:3x^2}, then put in a and 1 in terms of a.</li><li>Solve the equation you get for a.</li></ol>
+      <ul class="wrong"><li data-if="64">That is {m:a^3}. The equation {m:a^3-1=63} gives {m:a^3=64}, so take the cube root.</li></ul>
+      <div class="solution"><p>{m:int(1, a) 3x^2 dx=a^3-1}. Then {m:a^3-1=63} gives {m:a^3=64}, so {m:a=4}. Check: {m:4^3-1=63}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For {m:k>0}, the area between the curve {m:y=x^2} and the line {m:y=kx} is {m:frac(k^3, 6)}. If k is doubled, what happens to the area?</p>
+      <ul class="options">
+        <li data-why="The area depends on k cubed. Doubling k multiplies k cubed by 2 cubed, which is 8, not 2.">It is multiplied by 2</li>
+        <li data-why="A square of k would be multiplied by 4. The area has k cubed, so it is multiplied by 2 cubed.">It is multiplied by 4</li>
+        <li data-correct>It is multiplied by 8</li>
+      </ul>
+      <ol class="ladder"><li>Replace k by 2k in the formula.</li><li>Compare the new area with the old one.</li></ol>
+      <div class="solution"><p>{m:frac((2k)^3, 6)=8*frac(k^3, 6)}, so the area is multiplied by 8.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;The line {m:y=x} is above the curve {m:y=x^2} from {m:x=0} to {m:x=1}. So the area between them is {m:int(0, 1) (x^2-x) dx=-frac(1, 6)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She took the upper function away from the lower one. It should be x - x&sup2;, which gives 1/6</li>
+        <li data-why="The curves meet at x = 0 and x = 1. Those are the limits.">The limits should be -1 and 1</li>
+        <li data-why="Adding the two functions does not give the gap between them. The strip height is upper minus lower.">She should have added the two functions</li>
+      </ul>
+      <ol class="ladder"><li>Which function is the upper one? Which order did she subtract in?</li><li>Can an area be negative?</li></ol>
+      <div class="solution"><p>The line is above, so the strip height is {m:x-x^2}. {m:int(0, 1) (x-x^2) dx=frac(1, 2)-frac(1, 3)=frac(1, 6)}. Ana subtracted in the wrong order, which gives the negative of the area.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;The curves {m:y=x^3} and {m:y=x} enclose a region between {m:x=-1} and {m:x=1}. {m:int(-1, 1) (x-x^3) dx=0}, so the area is 0.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The curves cross at x = 0. One integral lets the two parts cancel, so each part must be found separately and added</li>
+        <li data-why="The integral of x&sup3; - x from -1 to 1 is also 0. Changing the order does not stop the two parts cancelling.">The function should be x&sup3; - x</li>
+        <li data-why="The curves also meet at x = -1, and there is a region between x = -1 and x = 0, so the limit -1 is needed.">The limits should be 0 and 1 only</li>
+      </ul>
+      <ol class="ladder"><li>Where does the line cross the curve? Is the same one above on both sides?</li><li>An area cannot be 0 when the region has any size.</li></ol>
+      <div class="solution"><p>The curves cross at {m:x=0}. From 0 to 1 the line is above: {m:int(0, 1) (x-x^3) dx=frac(1, 4)}. From {m:-1} to 0 the cubic is above, and that part is also {m:frac(1, 4)}. The area is {m:frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cam says:</b> &ldquo;The curves {m:y=4-x^2} and {m:y=x^2-4} enclose a region from {m:x=-2} to {m:x=2}. The area is {m:int(-2, 2) (4-x^2) dx+int(-2, 2) (x^2-4) dx=frac(32, 3)+(-frac(32, 3))=0}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He added the two integrals. The upper function minus the lower one gives 32/3 - (-32/3) = 64/3</li>
+        <li data-why="The region is between x = -2 and x = 2. Limits of 0 and 2 would give only half of it.">He should have integrated from 0 to 2 only</li>
+        <li data-why="A negative integral is correct for a curve below the axis. The mistake is in adding the integrals, not in the sign of the second one.">The second integral should be positive</li>
+      </ul>
+      <ol class="ladder"><li>What is the height of a strip between two curves?</li><li>Look at the sign between the two integrals.</li></ol>
+      <div class="solution"><p>The strip height is {m:(4-x^2)-(x^2-4)}, which means subtracting the second integral from the first. {m:frac(32, 3)-(-frac(32, 3))=frac(64, 3)}. Adding them makes the part above the x-axis cancel the part below it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> &ldquo;The region bounded by {m:y=x^2}, the line {m:y=2-x} and the x-axis has the curve as its top edge from {m:x=0} to {m:x=2}. So its area is {m:int(0, 2) x^2 dx=frac(8, 3)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The top edge is the curve only up to x = 1. From x = 1 to x = 2 it is the line y = 2 - x</li>
+        <li data-why="The region reaches x = 2, where the line meets the x-axis. Stopping at 1 leaves out a part.">The limits should be 0 and 1 only</li>
+        <li data-why="The line is part of the top edge, not a lower boundary. The bottom edge is the x-axis.">She should subtract the line from the curve</li>
+      </ul>
+      <ol class="ladder"><li>Look at the picture. What is the top edge from x = 1 to x = 2?</li><li>Check the height of the curve at x = 2 against the line.</li></ol>
+      <div class="solution"><p>At {m:x=2}, the curve has height 4, but the region has height 0 there. The top edge changes at {m:x=1}. The area is {m:int(0, 1) x^2 dx+int(1, 2) (2-x) dx=frac(1, 3)+frac(1, 2)=frac(5, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> &ldquo;I used 4 strips under {m:y=x^2} from {m:x=0} to {m:x=2}, with the heights taken at the left edges. They add to {m:frac(7, 4)}. So the area under the curve is {m:frac(7, 4)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Strips only give an estimate. This is a lower sum, so the area is more than 7/4</li>
+        <li data-why="The curve rises, so strips with left-edge heights lie inside the region. Their total, 7/4, is less than the area, 8/3.">The sum is bigger than the area, because the curve rises</li>
+        <li data-why="The right edges give the upper sum, 15/4, which is more than the area 8/3. With four strips neither sum is exact.">Right edges give the exact area</li>
+      </ul>
+      <ol class="ladder"><li>Does the curve rise or fall? Which edge gives a lower sum?</li><li>Compare 7/4 with the integral from 0 to 2.</li></ol>
+      <div class="solution"><p>{m:int(0, 2) x^2 dx=frac(8, 3)}, and {m:frac(7, 4)=1.75<frac(8, 3)=2.67}. The lower sum is below the area. The exact area is the limit of the sums as the number of strips tends to infinity.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="8/3" data-mode="value">
+      <p class="qtext">Find the area enclosed between the curves {m:y=x^2+1} and {m:y=3-x^2}. Type it like 7/2.</p>
+      <ol class="ladder"><li>Put the two functions equal to find where they meet.</li><li>Test which is above, then subtract the lower function from the upper one.</li></ol>
+      <ul class="wrong"><li data-if="4/3">That is the part from {m:x=0} to {m:x=1} only. The region goes from {m:x=-1} to {m:x=1}.</li><li class="rounded" data-if="2.7;2.67;2.667;2.6667">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:x^2+1=3-x^2} gives {m:x^2=1}, so {m:x=-1} or {m:x=1}. At {m:x=0}, {m:3-x^2} is higher. The area is {m:int(-1, 1) (2-2x^2) dx=4-frac(4, 3)=frac(8, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the lower sum for the area under {m:y=x} from {m:x=0} to {m:x=3}, using 3 strips of equal width. Type only the number.</p>
+      <ol class="ladder"><li>The width of a strip is 1. The line rises, so a lower sum uses the left edges.</li><li>Add the heights, then multiply by the width.</li></ol>
+      <ul class="wrong"><li data-if="6">That is the upper sum, which uses the right edges. A lower sum on a rising line uses the left edges.</li></ul>
+      <div class="solution"><p>The left edges are at 0, 1 and 2. The lower sum is {m:1*(0+1+2)=3}. The exact area is {m:frac(1, 2)*3*3=frac(9, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="125/6" data-mode="value">
+      <p class="qtext">Find the area enclosed between the curve {m:y=9-x^2} and the line {m:y=x+3}. Type it like 7/2.</p>
+      <ol class="ladder"><li>Solve {m:9-x^2=x+3} to find the limits.</li><li>Test a value between the limits to see which is above.</li></ol>
+      <ul class="wrong"><li data-if="-125/6">You took the upper function away from the lower one. The curve is above the line between the meeting points, so subtract the line from the curve.</li><li class="rounded" data-if="20.8;20.83;20.833;20.8333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:9-x^2=x+3} gives {m:x^2+x-6=(x+3)(x-2)=0}, so {m:x=-3} or {m:x=2}. At {m:x=0}, the curve has height 9 and the line has height 3. The area is {m:int(-3, 2) (6-x-x^2) dx=(12-2-frac(8, 3))-(-18-frac(9, 2)+9)=frac(125, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the area between the line {m:y=2x} and the curve {m:y=x^2}, from {m:x=0} to {m:x=4}. Type it like 7/2.</p>
+      <ol class="ladder"><li>Where do they cross between the limits? Which one is above on each side?</li><li>Split at the crossing, and use upper minus lower on each part.</li></ol>
+      <ul class="wrong"><li data-if="-16/3">You used one integral across the crossing, so the part where the curve is above was counted as negative. Split at the crossing.</li><li data-if="4/3">That is only the part before the crossing. Split at {m:x=2} and add the part from 2 to 4.</li></ul>
+      <div class="solution"><p>They cross at {m:x=2}. From 0 to 2: {m:int(0, 2) (2x-x^2) dx=frac(4, 3)}. From 2 to 4: {m:int(2, 4) (x^2-2x) dx=frac(16, 3)-(-frac(4, 3))=frac(20, 3)}. The area is {m:frac(4, 3)+frac(20, 3)=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:y=f(x)} is positive and rising from {m:x=a} to {m:x=b}. Which statement about its upper sum, with n equal strips, is correct?</p>
+      <ul class="options">
+        <li data-correct>It is never less than the area, and it is more than the area by at most (f(b) - f(a)) &times; the width of a strip</li>
+        <li data-why="That describes the lower sum. On a rising curve the right-edge strips cover the region, so the upper sum is not less than the area.">It is never more than the area</li>
+        <li data-why="A rising curve with a flat-topped strip never gives exactly the area: the strips always overshoot a little. The area is the limit as the number of strips tends to infinity.">It equals the area once there are 100 strips</li>
+      </ul>
+      <ol class="ladder"><li>Which edge gives the upper sum on a rising curve?</li><li>The upper sum minus the lower sum is (f(b) - f(a)) times the width, and the area is between the sums.</li></ol>
+      <div class="solution"><p>The area is between the lower sum and the upper sum. So the upper sum is at least the area. It exceeds the area by at most {m:(f(b)-f(a)) delta x}, which is the gap between the two sums.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">The line {m:y=2x-1} touches the curve {m:y=x^2} at (1, 1). Find the area of the region bounded by the curve, the line and the y-axis, with {m:x>=0}. Type it like 7/2.</p>
+      <ol class="ladder"><li>Find {m:x^2-(2x-1)} and factorise it. What does that tell you about which is above?</li><li>The limits are the y-axis, {m:x=0}, and the point where the line touches the curve.</li></ol>
+      <ul class="wrong"><li data-if="-1/3">You took the curve away from the line. The curve is the upper one, because {m:x^2-(2x-1)=(x-1)^2} is never negative.</li><li class="rounded" data-if="0.3;0.33;0.333;0.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:x^2-(2x-1)=(x-1)^2}, so the curve is above the line. Multiplying out, {m:(x-1)^2=x^2-2x+1}. The area is {m:int(0, 1) (x^2-2x+1) dx=frac(1, 3)-1+1=frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/12" data-mode="value">
+      <p class="qtext">The curves {m:y=x^2} and {m:y=x^3} meet at (0, 0) and (1, 1). Find the area between them. Type it like 1/5.</p>
+      <ol class="ladder"><li>Test an x-value between 0 and 1. Which curve is above?</li><li>The curves touch at the origin, but they do not cross there.</li></ol>
+      <ul class="wrong"><li data-if="-1/12">You took the upper function away from the lower one. For x between 0 and 1, {m:x^2} is above {m:x^3}.</li><li class="rounded" data-if="0.1;0.08;0.083;0.0833">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>At {m:x=0.5}, {m:x^2=0.25} and {m:x^3=0.125}, so {m:x^2} is above. The area is {m:int(0, 1) (x^2-x^3) dx=frac(1, 3)-frac(1, 4)=frac(1, 12)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Several of these questions use earlier topics as well.</p>
+    <div class="q" data-answers="8x-16" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The curve C has equation {m:y=x^2}. The point A (4, 16) lies on C. Find an equation of the tangent to C at A. Type it like y=2x+1.</p>
+      <ol class="ladder"><li>Differentiate {m:y=x^2} to find the gradient of C at {m:x=4}.</li><li>Use {m:y-y_1=m(x-x_1)} with the point A, then make y the subject.</li></ol>
+      <ul class="wrong"><li data-if="8x-32">You multiplied out {m:8(x-4)} but did not add the 16 from {m:y-16}. The equation is {m:y=8(x-4)+16}.</li><li data-if="8x+16">Check the signs. With the point (4, 16), the formula is {m:y-16=8(x-4)}, with a minus sign in both places. That gives {m:y=8x-32+16=8x-16}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=2x}, so the gradient at {m:x=4} is 8. The tangent is {m:y-16=8(x-4)}, so {m:y=8x-16}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=2x}</li><li><b>M1</b> for gradient 8 and {m:y-16=8(x-4)}</li><li><b>A1</b> for {m:y=8x-16}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="16/3" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The tangent meets the x-axis at the point B. The region R is bounded by C, the tangent and the x-axis. Find the area of R. Type it like 7/2.</p>
+      <ol class="ladder"><li>Find where the tangent meets the x-axis. Is C above the tangent?</li><li>Split at B. Integrate the curve from the y-axis to B, and between the curve and the tangent after B.</li></ol>
+      <ul class="wrong"><li data-if="64/3">That is the whole area under the curve from 0 to 4. Take away the triangle under the tangent.</li><li data-if="16">That is the area of the triangle under the tangent only. The region R is the area under the curve with that triangle taken away.</li><li class="rounded" data-if="5.3;5.33;5.333;5.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution">
+        <p>The tangent meets the x-axis where {m:8x-16=0}, at {m:x=2}. The curve is above the tangent, because {m:x^2-(8x-16)=(x-4)^2}. The area under the curve from 0 to 4 is {m:int(0, 4) x^2 dx=frac(64, 3)}. The triangle under the tangent has base 2 and height 16, so its area is {m:frac(1, 2)*2*16=16}. So R has area {m:frac(64, 3)-16=frac(16, 3)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for B at {m:x=2}</li><li><b>M1</b> for the area under the curve, {m:int(0, 4) x^2 dx}, or for {m:int(0, 2) x^2 dx} and {m:int(2, 4) (x-4)^2 dx}</li><li><b>M1</b> for taking away the triangle, or integrating curve minus tangent</li><li><b>A1</b> for {m:frac(16, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3,1" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve C has equation {m:y=x^2-6x+10}, and the line L has equation {m:y=2}. Write {m:x^2-6x+10} in the form {m:(x-a)^2+b}. Type the numbers a and b like 4,7.</p>
+      <ol class="ladder"><li>Complete the square: half of the x-coefficient gives a.</li><li>Expand {m:(x-a)^2} and compare it with the original, to find b.</li></ol>
+      <ul class="wrong"><li data-if="-3,1">The bracket is {m:(x-3)^2}, so {m:a=3}. {m:(x-a)^2} has a minus sign already.</li><li data-if="3,10">{m:(x-3)^2=x^2-6x+9}, so the constant left over is {m:10-9=1}, not 10.</li></ul>
+      <div class="solution">
+        <p>{m:x^2-6x+10=(x-3)^2-9+10=(x-3)^2+1}. So {m:a=3} and {m:b=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x-3)^2}</li><li><b>A1</b> for {m:a=3} and {m:b=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2 or 4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the x-values of the points where L meets C. Type your answers like 1 or 5.</p>
+      <ol class="ladder"><li>Put {m:y=2} into the completed-square form.</li><li>A square equal to a positive number has two square roots.</li></ol>
+      <ul class="wrong"><li data-if="4">That is one of the two values. {m:(x-3)^2=1} gives {m:x-3=1} or {m:x-3=-1}.</li><li data-if="-1 or 1">That is {m:x-3}. The question asks for x, so add 3 to each.</li></ul>
+      <div class="solution">
+        <p>{m:(x-3)^2+1=2} gives {m:(x-3)^2=1}, so {m:x-3=1} or {m:x-3=-1}. So {m:x=4} or {m:x=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x-3)^2=1}</li><li><b>A1</b> for {m:x=2} and {m:x=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4/3" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] The line L is above the curve C between the two points. Find the area of the region between L and C. Type it like 7/2.</p>
+      <ol class="ladder"><li>The height of a strip is the upper function minus the lower function. Use brackets.</li><li>Integrate between your two x-values from part (b).</li></ol>
+      <ul class="wrong"><li data-if="4">That is the area under the line only. Take away the area under the curve.</li><li data-if="-4/3">You took the line away from the curve. The line is above, so subtract the curve from the line.</li><li class="rounded" data-if="1.3;1.33;1.333;1.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution">
+        <p>The strip height is {m:2-(x^2-6x+10)=-x^2+6x-8}. The area is {m:int(2, 4) (-x^2+6x-8) dx}. Integrate: {m:F(x)=-frac(x^3, 3)+3x^2-8x}. {m:F(4)=-frac(64, 3)+48-32=-frac(16, 3)} and {m:F(2)=-frac(8, 3)+12-16=-frac(20, 3)}. The area is {m:-frac(16, 3)-(-frac(20, 3))=frac(4, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2-(x^2-6x+10)}</li><li><b>M1</b> for integrating with limits 2 and 4</li><li><b>M1</b> for substituting both limits</li><li><b>A1</b> for {m:frac(4, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The area under {m:y=x} from {m:x=0} to {m:x=4} is estimated with 8 strips of equal width. Each strip is as tall as the line at its left edge. Find the total area of the strips. Type only the number.</p>
+      <ol class="ladder"><li>Find the width of a strip, then the height at each left edge.</li><li>Add the heights, then multiply by the width.</li></ol>
+      <ul class="wrong"><li data-if="9">That uses the right edges, which gives the upper sum. The strips here use the left edges.</li></ul>
+      <div class="solution">
+        <p>The width is {m:frac(4, 8)=0.5}. The left edges are at 0, 0.5, 1, and so on up to 3.5. The heights add to {m:0+0.5+1+1.5+2+2.5+3+3.5=14}. The total area is {m:0.5*14=7}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the width 0.5</li><li><b>M1</b> for the heights at the left edges</li><li><b>A1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] With n strips of this kind, the total area is {m:8-frac(8, n)}. What number does it tend to as n tends to infinity? Type only the number.</p>
+      <ol class="ladder"><li>What does {m:frac(8, n)} tend to as n gets very large?</li><li>The other part does not depend on n.</li></ol>
+      <ul class="wrong"><li data-if="0">The part {m:frac(8, n)} tends to 0, but the 8 on its own stays.</li></ul>
+      <div class="solution">
+        <p>As n tends to infinity, {m:frac(8, n)} tends to 0. So the total tends to 8.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(8, n)} tending to 0</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Hence write down the exact area under {m:y=x} from {m:x=0} to {m:x=4}. Then check it with a triangle. Type only the number.</p>
+      <ol class="ladder"><li>The limit of the sums is the area.</li><li>The region under the line is a triangle. What are its base and height?</li></ol>
+      <ul class="wrong"><li data-if="16">That is the base times the height, which is a rectangle. A triangle is half of that.</li></ul>
+      <div class="solution">
+        <p>The area is the limit of the sums, which is 8. Check: the triangle has base 4 and height 4, so its area is {m:frac(1, 2)*4*4=8}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 8</li><li><b>B1</b> for the check with a triangle</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="k^3/6;(k^3)/6;(1/6)k^3" data-mode="exact" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] The curve {m:y=x^2} and the line {m:y=kx}, where {m:k>0}, enclose a region. Show that its area is {m:frac(k^3, 6)}, and type that area in terms of k like 2k^2.</p>
+      <ol class="ladder"><li>Solve {m:x^2=kx}, factorising and not dividing by x. Which is above between the meeting points?</li><li>Integrate with k as a constant. The answer has k only.</li></ol>
+      <ul class="wrong"><li data-if="k^3/2">That is the area under the line only. Take away the area under the curve, {m:frac(k^3, 3)}.</li></ul>
+      <div class="solution">
+        <p>{m:x^2=kx} gives {m:x(x-k)=0}, so {m:x=0} or {m:x=k}. Since {m:k>0}, the line is above the curve between them. The area is {m:int(0, k) (kx-x^2) dx=frac(k*k^2, 2)-frac(k^3, 3)=frac(k^3, 6)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for solving {m:x^2=kx}</li><li><b>M1</b> for the integral of {m:kx-x^2}</li><li><b>M1</b> for substituting the limits 0 and k</li><li><b>A1</b> for {m:frac(k^3, 6)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The area is {m:frac(32, 3)}. Find k. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:frac(k^3, 6)=frac(32, 3)} and solve for {m:k^3}.</li><li>Then take the cube root.</li></ol>
+      <ul class="wrong"><li data-if="64">That is {m:k^3}. Take the cube root to get k.</li></ul>
+      <div class="solution">
+        <p>{m:frac(k^3, 6)=frac(32, 3)} gives {m:k^3=64}, so {m:k=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:k^3=64}</li><li><b>A1</b> for {m:k=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7x-10" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The points A (2, 4) and B (5, 25) lie on the curve {m:y=x^2}. Find an equation of the straight line through A and B. Type it like y=2x+1.</p>
+      <ol class="ladder"><li>Find the gradient from the two points.</li><li>Use {m:y-y_1=m(x-x_1)} with either point.</li></ol>
+      <ul class="wrong"><li data-if="7x-14">You multiplied out {m:7(x-2)} but did not add the 4 from {m:y-4}. The equation is {m:y=7(x-2)+4}.</li></ul>
+      <div class="solution">
+        <p>The gradient is {m:frac(25-4, 5-2)=7}. The line is {m:y-4=7(x-2)}, so {m:y=7x-10}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the gradient 7</li><li><b>A1</b> for {m:y=7x-10}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="9/2" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the area of the region between the line AB and the curve. Type it like 7/2.</p>
+      <ol class="ladder"><li>Between A and B, which is above, the line or the curve? Test an x-value.</li><li>Subtract the lower function from the upper one, and integrate from {m:x=2} to {m:x=5}.</li></ol>
+      <ul class="wrong"><li data-if="-9/2">You took the line away from the curve. The line is above the curve between A and B, so subtract the curve from the line.</li><li data-if="87/2;43.5">That is the area under the line only. Take away the area under the curve as well.</li></ul>
+      <div class="solution">
+        <p>At {m:x=3}, the line has height 11 and the curve has height 9, so the line is above. The strip height is {m:7x-10-x^2}. The area is {m:int(2, 5) (7x-10-x^2) dx}. Integrate: {m:F(x)=frac(7x^2, 2)-10x-frac(x^3, 3)}. {m:F(5)=frac(175, 2)-50-frac(125, 3)=-frac(25, 6)} and {m:F(2)=14-20-frac(8, 3)=-frac(26, 3)}. The area is {m:-frac(25, 6)+frac(52, 6)=frac(9, 2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the line above the curve</li><li><b>M1</b> for {m:7x-10-x^2}</li><li><b>M1</b> for integrating and substituting 2 and 5</li><li><b>A1</b> for {m:frac(9, 2)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the two sums squeeze the area.</b> Take a rising function f, and n strips of equal width {m:delta x}. The lower sum is {m:delta x} times the total of the heights at the left edges. The upper sum is {m:delta x} times the total of the heights at the right edges. Label the strip edges {m:x_0=a}, {m:x_1}, &hellip;, {m:x_n=b}. The two lists of heights share every height except two: {m:f(x_0)}, which is only in the lower list, and {m:f(x_n)}, which is only in the upper list. Subtract, and only {m:delta x(f(x_n)-f(x_0))} is left, which is {m:(f(b)-f(a)) delta x}. The area is between the sums, so each sum differs from it by at most that gap. As {m:delta x} tends to 0, the gap tends to 0, so both sums tend to the same number, the area.</li>
+      <li><b>Why the limit of a sum is an integral.</b> Each term {m:f(x) delta x} is the area of one strip. The integral sign is the limit of that sum. The fundamental theorem of calculus says that this number is also {m:F(b)-F(a)}, where F is an antiderivative of f. That is why you can find an area by integrating, and do not need to add up infinitely many strips.</li>
+      <li><b>Why it is upper minus lower, even below the axis.</b> A strip between two curves has height {m:g(x)-f(x)}. If both curves are above the x-axis, that is the area under g minus the area under f. If not, add the same number c to both functions, with c big enough to lift both curves above the axis. The region moves up without changing its size, and {m:(g(x)+c)-(f(x)+c)=g(x)-f(x)}. So the same integral gives the area wherever the region is.</li>
+      <li><b>Why you split where curves cross.</b> On one side of the crossing, {m:g(x)-f(x)} is negative. The integral adds up what it is given, with signs, so that part would be taken away. The height of a strip is never negative, so use upper minus lower, on each stretch where one curve stays above.</li>
+      <li><b>Why a curve and its tangent need no extra work.</b> The line {m:y=4x-4} touches the curve {m:y=x^2} at (2, 4). The gap {m:x^2-(4x-4)=(x-2)^2} is never negative, so the curve is above the tangent everywhere, and the strip height is always {m:(x-2)^2}.</li>
+      <li><b>Why you need a branch for integrating with respect to y.</b> The equation {m:y=x^2} gives {m:x=sqrt(y)} or {m:x=-sqrt(y)}, two values of x for each positive y. A strip needs one value of x on each side. Choosing {m:x>=0} gives the right-hand half of the parabola, so {m:x=sqrt(y)}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Subtracting in the wrong order, which gives the negative of the area, or leaving out the brackets round the lower function.</li>
+      <li>Using the area under the upper curve only, and forgetting to take away the area under the lower one.</li>
+      <li>Using one integral across a crossing. The part where the other curve is above is subtracted, so the answer is too small, and can even be 0 or negative.</li>
+      <li>Dividing both sides by x when finding where curves meet. That loses the solution {m:x=0}. Factorise instead.</li>
+      <li>Finding a sum of heights and forgetting to multiply by the width of a strip.</li>
+      <li>Using the left edges for an upper sum on a rising curve. On a falling curve it is the other way round.</li>
+      <li>Calling a sum of a few strips the exact area. The area is the limit as the strips get thinner.</li>
+      <li>Stopping at {m:k^3=216}, or at any power, without taking the root to find k.</li>
+      <li>Using a top edge that has changed. A region bounded by a curve, a line and the x-axis often needs two integrals, split at the corner.</li>
+      <li>Using x-values as the limits when you integrate with respect to y, or forgetting to write x in terms of y.</li>
+      <li>Writing a negative area. An area is never negative.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="area-between-curves">
+      <li><label><input type="checkbox"> explain integration as the limit of a sum, and find a lower sum and an upper sum with equal strips</label></li>
+      <li><label><input type="checkbox"> say why the two sums squeeze the area, and which edge gives the lower sum for a rising or a falling curve</label></li>
+      <li><label><input type="checkbox"> find the area between two curves, as upper minus lower, with the limits found by solving</label></li>
+      <li><label><input type="checkbox"> find the area when the curves cross between the limits, by splitting at the crossing</label></li>
+      <li><label><input type="checkbox"> find the area of a region with more than one boundary, such as a curve, a tangent and an axis</label></li>
+      <li><label><input type="checkbox"> find a missing number from a given area</label></li>
+      <li><label><input type="checkbox"> [Extra] find an area by integrating with respect to y</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>The next step is the trapezium rule. It also cuts an area into strips, but the top of each strip is slanted. It gives an estimate when you cannot integrate the function. [Edexcel, OCR A] The area under a curve given by parametric equations uses the same strips, with x and y both written in terms of a third letter. It is taught in <a href="parametric.html#s-7-area-under-a-parametric-curve">Parametric equations</a>. In Further Pure, you turn the region between a curve and the x-axis about the x-axis. The solid it makes has a volume that is also a limit of a sum, of thin discs. At university, the limit of a sum is made exact in the definition of the Riemann integral, and the same idea gives double and triple integrals for areas, volumes and masses.</p>
+    <p class="practise-it">Practise it with <a href="mixed-parametric-calculus.html">Mixed problems: parametric equations and calculus</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

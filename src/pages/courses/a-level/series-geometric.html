@@ -1,0 +1,1273 @@
+<main class="book strand-al-sequences" data-book-page="topic" data-topic="series-geometric" data-calc="scientific">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sequences and series &middot; Year 2</span>
+      <h1>Geometric sequences and series</h1>
+      <p class="lead">A geometric sequence is a list where you multiply by the same number each time. This page shows how to find any term, and how to add up the first n terms with one formula. It then asks what happens when the list never ends: for some lists the total settles on one number, and for others it does not. You use logarithms to find how many terms you need. At the end you build models of repeated percentage growth and decay, and say where a model stops being sensible.</p>
+      <p class="where-use"><b>Where you will use this:</b> in compound interest, in savings plans, and in anything that grows or shrinks by the same percentage each time. The condition for a total that never ends to settle comes back in the topic on binomial expansions with fractional and negative powers, where the expansion of {m:frac(1, 1-x)} is a geometric series. Any question that says &ldquo;find the sum to infinity&rdquo;, &ldquo;find the smallest n such that&rdquo; or &ldquo;show that the series converges&rdquo; uses the rules on this page.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Geometric sequences and series</span></nav>
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a> and <a href="indices-surds.html">Indices and surds</a>. A geometric sequence has a term-to-term rule of the form {m:u_(n+1)=r*u_n}, and the idea of a sequence that settles on a limit comes from Sequences. The formulas on this page are built from powers, so the laws of indices, negative indices and surds from Indices and surds are used throughout. Lesson 4 uses logarithms from <a href="exponentials-logs.html">Exponentials and logarithms</a>. Lessons 1 and 2, the Flip it section and the exam questions solve quadratic equations, as in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are not used on this page.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not given in the exam, so you must remember it. A formula marked <b>[Given]</b> is on the formula sheet, so you must know how to use it. The nth term {m:u_n=a*r^(n-1)} is <b>[Learn]</b>. The sum of the first n terms {m:S_n} and the sum to infinity {m:S_(infinity)} are <b>[Given]</b> on the formula sheets for AQA, Edexcel, OCR A and MEI. Check your own sheet to be sure. You must know the condition {m:abs(r) < 1} for the sum to infinity, because the formula only works when it is true. <b>[Edx]</b> The Edexcel specification says that you must know the proof of the sum formula. It is in lesson 2. The AQA, OCR A and MEI specifications do not list it, but it is the best way to remember the formula.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> A fraction is typed like 2/3. A power is typed with ^, as in 2^5, and a rule in n is typed like 5*2^(n-1). Two answers are typed like 1 or 4. An inequality is typed like -1<x<3. A surd is typed like 3sqrt(2). Money is typed in pounds, like 12.50.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first three questions use <a href="sequences.html">Sequences and recurrence relations</a>. The recap uses <a href="indices-surds.html">Indices and surds</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a> and <a href="quadratics.html">Quadratics</a>.</p>
+    <p><a href="#s-1-geometric-sequences-and-the-nth-term">Skip to the lesson</a></p>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A sequence has {m:u_1=3} and {m:u_(n+1)=2u_n}. Work out {m:u_4}.</p>
+      <ol class="ladder"><li>Work out {m:u_2}, then {m:u_3}, then {m:u_4}. The topic <a href="sequences.html">Sequences and recurrence relations</a> shows the notation.</li><li>{m:u_(n+1)=2u_n} says that each term is double the term before it.</li></ol>
+      <ul class="wrong"><li data-if="12">That is {m:u_3}. The question asks for {m:u_4}, which needs one more doubling.</li></ul>
+      <div class="solution"><p>{m:u_2=2*3=6}, {m:u_3=2*6=12} and {m:u_4=2*12=24}.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">A sequence is given by {m:u_n=2n^2}. Find {m:u_5}.</p>
+      <ol class="ladder"><li>Put 5 in place of n. See <a href="sequences.html">Sequences and recurrence relations</a>.</li><li>Only n is squared. Square it first, and then multiply by 2.</li></ol>
+      <ul class="wrong"><li data-if="100">You squared {m:2n}, which gives {m:(2*5)^2=100}. In {m:2n^2} only n is squared, and then the answer is multiplied by 2.</li></ul>
+      <div class="solution"><p>{m:u_5=2*5^2=2*25=50}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A sequence has {m:u_(n+1)=0.5u_n+2} and is convergent. Find its limit.</p>
+      <ol class="ladder"><li>Call the limit L. Put L in place of both {m:u_n} and {m:u_(n+1)}. See the lesson on convergent sequences in <a href="sequences.html">Sequences and recurrence relations</a>.</li><li>Solve the equation for L.</li></ol>
+      <ul class="wrong"><li data-if="2">That is the value of {m:0.5L}. The equation {m:L=0.5L+2} gives {m:0.5L=2}, and the last step is to find L itself.</li></ul>
+      <div class="solution"><p>{m:L=0.5L+2} gives {m:0.5L=2}, so {m:L=4}. Check: {m:0.5*4+2=4}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1/32" data-mode="value">
+      <p class="qtext">Work out {m:(frac(1, 2))^5}. Give your answer as a fraction.</p>
+      <ol class="ladder"><li>The power 5 applies to the numerator and to the denominator of the fraction. The topic <a href="indices-surds.html">Indices and surds</a> has the rules.</li><li>{m:2^5} means 2 multiplied by itself 5 times.</li></ol>
+      <ul class="wrong"><li data-if="1/10">You worked out {m:2*5} in the denominator. The power 5 means 5 factors of {m:frac(1, 2)}, so the denominator is {m:2^5}.</li><li data-if="5/2;2.5">You multiplied {m:frac(1, 2)} by 5. A power is repeated multiplication of the fraction by itself.</li></ul>
+      <div class="solution"><p>{m:(frac(1, 2))^5=frac(1^5, 2^5)=frac(1, 32)}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Simplify {m:frac(2^(n+3), 2^n)}. Your answer is a number.</p>
+      <ol class="ladder"><li>Divide powers of the same base by subtracting the indices. See <a href="indices-surds.html">Indices and surds</a>.</li><li>When you subtract the indices, n disappears. Then work out the power that is left.</li></ol>
+      <ul class="wrong"><li data-if="3">That is the index that is left over. The answer is 2 raised to that index.</li></ul>
+      <div class="solution"><p>{m:frac(2^(n+3), 2^n)=2^(n+3-n)=2^3=8}.</p></div>
+    </div>
+    <div class="q" data-answers="3.56" data-mode="value">
+      <p class="qtext">Solve {m:3^x=50}. Give x to 3 significant figures.</p>
+      <ol class="ladder"><li>Take logarithms of both sides, then use the power law of logarithms. See <a href="exponentials-logs.html">Exponentials and logarithms</a>.</li><li>x multiplies {m:ln 3}, so divide by {m:ln 3} at the end.</li></ol>
+      <ul class="wrong"><li data-if="3.91">That is {m:ln 50}. The equation gives {m:x ln 3=ln 50}, so divide by {m:ln 3} as well.</li><li data-if="16.7">You divided 50 by 3. That does not undo a power. Take logarithms of both sides first.</li></ul>
+      <div class="solution"><p>{m:x ln 3=ln 50}, so {m:x=frac(ln 50, ln 3)}, which is 3.56 to 3 significant figures. Check: {m:3^3.56} is close to 50.</p></div>
+    </div>
+    <div class="q" data-answers="3 or 4" data-mode="value">
+      <p class="qtext">Solve {m:n^2-7n+12=0}. Type both answers like 1 or 4.</p>
+      <ol class="ladder"><li>Look for two numbers that multiply to 12 and add to {m:-7}. The topic <a href="quadratics.html">Quadratics</a> shows the method.</li><li>Write the brackets, then set each bracket equal to 0.</li></ol>
+      <ul class="wrong"><li data-if="-3 or -4">Each root has the opposite sign to the number in its bracket. {m:(n-3)} is 0 when {m:n=3}, not when {m:n=-3}.</li></ul>
+      <div class="solution"><p>{m:(n-3)(n-4)=0}, so {m:n=3} or {m:n=4}. Check: {m:9-21+12=0} and {m:16-28+12=0}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Geometric sequences and the nth term</h2>
+    <p>A {term:geometric-sequence} is a sequence in which you multiply by the same number each time. That number is the {term:common-ratio}, written r. The first term is written a. For example 3, 6, 12, 24 &hellip; has {m:a=3} and {m:r=2}. As a recurrence relation from <a href="sequences.html">Sequences and recurrence relations</a>, the rule is {m:u_(n+1)=r*u_n}.</p>
+    <p>To find r, divide any term by the term before it: {m:r=frac(u_(n+1), u_n)}. The answer must be the same for every pair of neighbouring terms. In this book a and r are never 0.</p>
+    <figure class="figure-lg">{fig:series-geometric-growth}<figcaption>Look at the dots at {m:n=1} and {m:n=2}. The first is at height 3 and the second is at height 6, which is 2 times 3. Each dot is twice the height of the one before it, so the heights rise faster and faster.</figcaption></figure>
+    <p>A negative common ratio makes the signs alternate. In the next picture, {m:r=-0.5}. Every time you multiply by {m:-0.5} the term changes sign and gets half the size.</p>
+    <figure class="figure-lg">{fig:series-geometric-alternate}<figcaption>Look at the dots at {m:n=1} and {m:n=2}. The first is above the n-axis at height 16. The second is below the axis at height {m:-8}, which is {m:-0.5} times 16. The dots jump above and below the axis, and each is closer to it than the one before.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a geometric sequence multiplies by the same number r each time. The nth term is {m:u_n=a*r^(n-1)}. <b>[Learn]</b></p>
+      <ul class="tick">
+        <li>To find r, divide a term by the one before it. Subtracting finds a common difference, which belongs to an arithmetic sequence.</li>
+        <li>The power is {m:n-1}, not n, because the first term {m:u_1=a} has not been multiplied yet. Check by putting {m:n=1} into the formula: {m:a*r^0=a}.</li>
+        <li>Only r is raised to the power. {m:a*r^(n-1)} is not {m:(a*r)^(n-1)}.</li>
+        <li>If r is positive, every term has the same sign as a. If r is negative, the signs alternate. If {m:a > 0} and {m:r > 1}, the terms increase. If {m:a > 0} and {m:0 < r < 1}, the terms decrease and get closer to 0.</li>
+        <li>If you know two terms, divide them. For {m:q > p}, {m:frac(u_q, u_p)=r^(q-p)}. Then take a root. If the power is odd, {m:r^k=c} has one real solution. If the power is even and c is positive, it has two solutions, one positive and one negative.</li>
+        <li>Three numbers x, y and z are consecutive terms of a geometric sequence when {m:frac(y, x)=frac(z, y)}. If x and y are not 0, this gives {m:y^2=x*z}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding r and the nth term</h3>
+      <p>Find the common ratio and the nth term of 5, 10, 20, 40, &hellip;, and then find {m:u_8}.</p>
+      <ol class="steps">
+        <li>{m:r=frac(10, 5)=2}. Check the next pairs: {m:frac(20, 10)=2} and {m:frac(40, 20)=2}.</li>
+        <li>With {m:a=5} and {m:r=2}, {m:u_n=5*2^(n-1)}.</li>
+        <li>{m:u_8=5*2^7=5*128=640}.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the same shape for another sequence that doubles each time. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction as the ratio</h3>
+      <p>Find the common ratio of 81, 27, 9, &hellip;, and find {m:u_6}.</p>
+      <ol class="steps">
+        <li>{m:r=frac(27, 81)=frac(1, 3)}. Check: {m:frac(9, 27)=frac(1, 3)}.</li>
+        <li>{m:u_6=81*(frac(1, 3))^5=frac(81, 243)=frac(1, 3)}.</li>
+        <li>The terms get smaller, because {m:0 < r < 1}, but none of them is 0.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with a fraction. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative ratio</h3>
+      <p>Find the common ratio of 6, {m:-12}, 24, &hellip;, and find {m:u_7}.</p>
+      <ol class="steps">
+        <li>{m:r=frac(-12, 6)=-2}. Check: {m:frac(24, -12)=-2}.</li>
+        <li>{m:u_7=6*(-2)^6=6*64=384}.</li>
+        <li>The power 6 is even, so {m:(-2)^6} is positive. The terms in odd positions are positive, and {m:u_7} is in an odd position.</li>
+      </ol>
+      <!-- The second picture above the Key idea box shows a negative ratio for another sequence. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a and r from two terms</h3>
+      <p>A geometric sequence has {m:u_3=12} and {m:u_6=96}. Find r, a and {m:u_n}.</p>
+      <ol class="steps">
+        <li>Divide: {m:frac(u_6, u_3)=r^3}, so {m:r^3=frac(96, 12)=8}. The only real cube root of 8 is 2, so {m:r=2}.</li>
+        <li>Put {m:r=2} into {m:u_3=a*r^2}: {m:12=4a}, so {m:a=3}.</li>
+        <li>{m:u_n=3*2^(n-1)}. Check: {m:u_6=3*2^5=96}.</li>
+      </ol>
+      <!-- No figure: this example is about dividing two terms. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: an even power gives two ratios</h3>
+      <p>A geometric sequence has {m:u_2=6} and {m:u_4=54}. Find the possible values of r and a.</p>
+      <ol class="steps">
+        <li>{m:frac(u_4, u_2)=r^2=frac(54, 6)=9}, so {m:r=3} or {m:r=-3}.</li>
+        <li>If {m:r=3}, then {m:a*3=6}, so {m:a=2}. The terms are 2, 6, 18, 54, &hellip;</li>
+        <li>If {m:r=-3}, then {m:a*(-3)=6}, so {m:a=-2}. The terms are {m:-2}, 6, {m:-18}, 54, &hellip;</li>
+        <li>Both sequences have {m:u_2=6} and {m:u_4=54}. If the question says that every term is positive, only {m:r=3} is allowed.</li>
+      </ol>
+      <!-- No figure: this example is about two solutions of an equation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: is a number a term?</h3>
+      <p>The sequence 3, 6, 12, &hellip; has {m:u_n=3*2^(n-1)}. Is 96 a term? Is 100 a term?</p>
+      <ol class="steps">
+        <li>Solve {m:3*2^(n-1)=96}. Then {m:2^(n-1)=32=2^5}, so {m:n-1=5} and {m:n=6}. This is a positive whole number, so 96 is the 6th term.</li>
+        <li>The terms are 3, 6, 12, 24, 48, 96, 192, &hellip; The terms increase, and 100 is between 96 and 192, so 100 is not a term.</li>
+      </ol>
+      <!-- The first picture above the Key idea box shows the same kind of dots, for a sequence that starts at 3 and doubles. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: three consecutive terms</h3>
+      <p>The numbers k, {m:k+6} and {m:4k} are the first three terms of a geometric sequence. Find the possible values of k.</p>
+      <ol class="steps">
+        <li>The ratios are equal: {m:frac(k+6, k)=frac(4k, k+6)}. Cross-multiply, which is allowed because k and {m:k+6} are not 0: {m:(k+6)^2=4k^2}.</li>
+        <li>Expand: {m:k^2+12k+36=4k^2}. Rearrange: {m:3k^2-12k-36=0}, so {m:k^2-4k-12=0}.</li>
+        <li>Factorise: {m:(k-6)(k+2)=0}, so {m:k=6} or {m:k=-2}.</li>
+        <li>Check. {m:k=6} gives 6, 12, 24 with {m:r=2}. {m:k=-2} gives {m:-2}, 4, {m:-8} with {m:r=-2}. Both are geometric.</li>
+      </ol>
+      <!-- No figure: this example is about a quadratic equation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The sequence 4, 12, 36, &hellip; is geometric. Find {m:u_5}.</p>
+      <ol class="steps">
+        <li>Divide the second term by the first: {m:r=frac(12, 4)=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The power of r in {m:u_5} is {m:5-1}, which is <span class="blank" data-answers="4">___</span>.</li>
+        <li>Work out r to that power: <span class="blank" data-answers="81">___</span>.</li>
+        <li>Multiply your answer to the last step by the first term: {m:u_5=}<span class="blank" data-answers="324">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u_5=4*3^4=4*81=324}. Check by multiplying by 3 four times: 4, 12, 36, 108, 324.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: geometric sequences</h2>
+    <div class="q" data-answers="405" data-mode="value">
+      <p class="qtext">A geometric sequence has first term 5 and common ratio 3. Find {m:u_5}.</p>
+      <ol class="ladder"><li>Use {m:u_n=a*r^(n-1)} with {m:n=5}.</li><li>The power of r is one less than the position.</li></ol>
+      <ul class="wrong">
+        <li data-if="1215">You used the power 5. The 5th term has {m:n-1=4} multiplications by r.</li>
+        <li data-if="50625">You multiplied 5 by 3 first and then raised 15 to a power. Only r is raised to the power: {m:a*r^(n-1)} is not {m:(a*r)^(n-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_5=5*3^4=5*81=405}.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">Find the common ratio of the geometric sequence 18, 6, 2, &hellip; Give your answer as a fraction.</p>
+      <ol class="ladder"><li>Divide a term by the one before it.</li><li>Put the later term in the numerator of the fraction.</li></ol>
+      <ul class="wrong">
+        <li data-if="-12">You subtracted: {m:6-18=-12}. That is a difference. The ratio comes from dividing.</li>
+        <li data-if="3">You divided the wrong way round: {m:frac(18, 6)=3}. The ratio is the later term divided by the earlier term.</li>
+        <li class="rounded" data-if="0.33;0.333;0.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li>
+      </ul>
+      <div class="solution"><p>{m:r=frac(6, 18)=frac(1, 3)}. Check: {m:frac(2, 6)=frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-486" data-mode="value">
+      <p class="qtext">A geometric sequence is 2, {m:-6}, 18, &hellip; Find {m:u_6}.</p>
+      <ol class="ladder"><li>Find r first. It is negative.</li><li>Work out whether {m:r^5} is positive or negative before you multiply by a.</li></ol>
+      <ul class="wrong">
+        <li data-if="486">You took {m:(-3)^5} as positive. An odd power of a negative number is negative.</li>
+        <li data-if="1458">You used the power 6. The 6th term has {m:n-1=5} multiplications by r.</li>
+      </ul>
+      <div class="solution"><p>{m:r=frac(-6, 2)=-3}. {m:u_6=2*(-3)^5=2*(-243)=-486}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these sequences is geometric?</p>
+      <ul class="options">
+        <li data-correct>2, 6, 18, 54, &hellip; because each term is 3 times the one before</li>
+        <li data-why="This sequence adds 3 each time, so it is arithmetic. The ratios 5 &divide; 2 and 8 &divide; 5 are not equal.">2, 5, 8, 11, &hellip; because each term is 3 more than the one before</li>
+        <li data-why="The ratios are 4, 2.25 and about 1.78, and they are not equal. The terms are square numbers, which do not have a common ratio.">1, 4, 9, 16, &hellip; because the terms keep growing</li>
+      </ul>
+      <ol class="ladder"><li>Divide each term by the one before it.</li><li>A geometric sequence has the same answer every time.</li></ol>
+      <div class="solution"><p>For 2, 6, 18, 54 every ratio is 3. For 2, 5, 8, 11 the ratios are 2.5 and 1.6. For 1, 4, 9, 16 the ratios are 4, 2.25 and about 1.78.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A geometric sequence has {m:u_1=5} and {m:u_4=40}. Find r.</p>
+      <ol class="ladder"><li>Write {m:u_4} using {m:u_n=a*r^(n-1)}, then divide by a.</li><li>The equation has the form {m:r^k=c}. Take a root.</li></ol>
+      <ul class="wrong"><li data-if="8">That is the value of {m:r^3}. The question asks for r, so take the cube root.</li></ul>
+      <div class="solution"><p>{m:u_4=5*r^3=40}, so {m:r^3=8} and {m:r=2}. Check: 5, 10, 20, 40.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A geometric sequence has {m:u_3=18} and {m:u_5=162}. Every term is positive. Find r.</p>
+      <ol class="ladder"><li>Divide {m:u_5} by {m:u_3}. How many times is r multiplied in between?</li><li>An even power has two roots. Use the words &ldquo;every term is positive&rdquo; to choose one.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the value of {m:r^2}. The question asks for r, so take the square root.</li>
+        <li data-if="3 or -3">A negative r makes the signs alternate, so the terms would not all be positive. The question rules out {m:r=-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(u_5, u_3)=r^2=frac(162, 18)=9}, so {m:r=3} or {m:r=-3}. Every term is positive, so {m:r=3}. Check: {m:u_3=a*9=18} gives {m:a=2}, and {m:u_5=2*81=162}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A geometric sequence has {m:r=-2} and {m:u_4=-24}. Find a.</p>
+      <ol class="ladder"><li>Write {m:u_4} using the nth term formula.</li><li>Work out the sign of the power of {m:-2} before you divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You took {m:(-2)^3} as {m:+8}. An odd power of a negative number is negative, so {m:(-2)^3=-8}.</li>
+        <li data-if="192">You multiplied by {m:-8}. The equation is {m:a*(-8)=-24}, so you divide by {m:-8}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_4=a*(-2)^3=-8a=-24}, so {m:a=3}. The terms are 3, {m:-6}, 12, {m:-24}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The geometric sequence 3, 6, 12, &hellip; has a term {m:u_n=768}. Find n.</p>
+      <ol class="ladder"><li>Write {m:3*2^(n-1)=768} and divide both sides by 3.</li><li>Write the number on the right as a power of 2. Then compare the indices.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:n-1}. The question asks for the position n, which is one more.</li>
+        <li data-if="256">That is the value of {m:2^(n-1)}. The question asks for the position n.</li>
+      </ul>
+      <div class="solution"><p>{m:3*2^(n-1)=768} gives {m:2^(n-1)=256=2^8}, so {m:n-1=8} and {m:n=9}.</p></div>
+    </div>
+    <div class="q" data-answers="5*3^(n-1);5(3^(n-1));5*3^n/3;(5/3)*3^n;5/3*3^n" data-mode="exact">
+      <p class="qtext">Find {m:u_n} for the geometric sequence 5, 15, 45, &hellip; Type only the expression, like 4*2^(n-1).</p>
+      <ol class="ladder"><li>Find a and r from the first two terms.</li><li>Put them in {m:u_n=a*r^(n-1)}. Test your rule with {m:n=1} and {m:n=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5*3^n;5(3^n)">Test it with {m:n=1}: this rule gives 15, not 5. The power should be {m:n-1}.</li>
+        <li data-if="5*3^n-1">Put brackets round the power: 5*3^(n-1). Without them, the 1 is taken away after the power.</li>
+        <li data-if="3*5^(n-1);3(5^(n-1))">You swapped a and r. The first term a is 5 and the common ratio r is 3.</li>
+      </ul>
+      <div class="solution"><p>{m:a=5} and {m:r=frac(15, 5)=3}, so {m:u_n=5*3^(n-1)}. Check: {m:u_3=5*9=45}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The sum of the first n terms</h2>
+    <p>Adding the terms of a sequence gives a {term:series}. The sum of the first n terms is written {m:S_n}, as in {term:partial-sum|the sum of the first n terms}. For a geometric sequence, {m:S_n=a+a*r+a*r^2+"..."+a*r^(n-1)}. Adding 8 terms by hand is slow, and adding 100 is not sensible. A formula does it in one step.</p>
+    <figure class="figure-lg">{fig:series-geometric-sums}<figcaption>Look at the dots at {m:n=1}, {m:n=2} and {m:n=3}. Each dot is the total of the terms so far: 3, then {m:3+6=9}, then {m:9+12=21}. Each new term is bigger than the last, so the totals climb faster and faster and do not settle on a height.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the sum of the first n terms of a geometric series is {m:S_n=frac(a(1-r^n), 1-r)}, for {m:r != 1}. <b>[Given]</b></p>
+      <ul class="tick">
+        <li>The same value is {m:S_n=frac(a(r^n-1), r-1)}. Use the form with a positive denominator: {m:frac(a(1-r^n), 1-r)} when {m:r < 1}, and {m:frac(a(r^n-1), r-1)} when {m:r > 1}.</li>
+        <li>If {m:r=1}, every term is a and the formula cannot be used, because {m:1-r=0}. Then {m:S_n=n*a}.</li>
+        <li>The sum of the terms from the pth to the qth, for {m:2 <= p <= q}, is {m:S_q-S_(p-1)}. Take away {m:S_(p-1)}, not {m:S_p}, so that the pth term stays in.</li>
+        <li>If a question gives a sum, put the known values into the formula and solve for the unknown. For an unknown n you need logarithms, which lesson 4 covers.</li>
+        <li>For a small n, such as 3, you can add the terms {m:a+a*r+a*r^2} instead, and solve the equation for r.</li>
+      </ul>
+    </div>
+    <span id="proof-geometric-sum"></span>
+    <div class="key">
+      <p><b>Proofs you should be able to write.</b> The sum of the first n terms of a geometric series. <b>[Edx]</b></p>
+      <ol class="steps">
+        <li><b>Write the sum.</b> {m:S_n=a+a*r+a*r^2+"..."+a*r^(n-1)}. Call this line (1).</li>
+        <li><b>Multiply every term by r.</b> {m:r*S_n=a*r+a*r^2+a*r^3+"..."+a*r^n}. Every term moves one place along. Call this line (2).</li>
+        <li><b>Subtract line (2) from line (1).</b> The terms {m:a*r}, {m:a*r^2}, &hellip;, {m:a*r^(n-1)} are in both lines, so they cancel. {m:S_n-r*S_n=a-a*r^n}.</li>
+        <li><b>Factorise both sides.</b> {m:S_n(1-r)=a(1-r^n)}.</li>
+        <li><b>Divide by {m:1-r}.</b> This is allowed when {m:r != 1}. {m:S_n=frac(a(1-r^n), 1-r)}.</li>
+      </ol>
+      <p>If {m:r=1}, step 5 divides by 0. That is why {m:r=1} has its own rule, {m:S_n=n*a}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the formula</h3>
+      <p>Find the sum of the first 8 terms of the geometric series 3 + 6 + 12 + &hellip;</p>
+      <ol class="steps">
+        <li>{m:a=3}, {m:r=2} and {m:n=8}. Here {m:r > 1}, so use the form {m:frac(a(r^n-1), r-1)}.</li>
+        <li>{m:S_8=frac(3(2^8-1), 2-1)=3*255=765}.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the first five sums of this series. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction as the ratio</h3>
+      <p>Find the sum of the first 6 terms of 64 + 32 + 16 + &hellip;</p>
+      <ol class="steps">
+        <li>{m:a=64}, {m:r=frac(1, 2)} and {m:n=6}. Here {m:r < 1}, so use {m:frac(a(1-r^n), 1-r)}.</li>
+        <li>{m:r^6=(frac(1, 2))^6=frac(1, 64)}. So {m:1-r^6=frac(63, 64)}.</li>
+        <li>{m:a(1-r^6)=64*frac(63, 64)=63}, and {m:1-r=frac(1, 2)}.</li>
+        <li>{m:S_6=frac(63, 1/2)=126}. Check by adding: {m:64+32+16+8+4+2=126}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with fractions. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative ratio</h3>
+      <p>Find the sum of the first 7 terms of 5 &minus; 10 + 20 &minus; &hellip;</p>
+      <ol class="steps">
+        <li>{m:a=5}, {m:r=-2} and {m:n=7}. Use {m:frac(a(1-r^n), 1-r)}.</li>
+        <li>{m:r^7=(-2)^7=-128}, so {m:1-r^7=1-(-128)=129}. Also {m:1-r=1-(-2)=3}.</li>
+        <li>{m:S_7=frac(5*129, 3)=frac(645, 3)=215}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with a negative ratio. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a from a sum</h3>
+      <p>A geometric series has {m:r=3} and {m:S_4=200}. Find a.</p>
+      <ol class="steps">
+        <li>{m:S_4=frac(a(3^4-1), 3-1)=frac(80a, 2)=40a}.</li>
+        <li>{m:40a=200}, so {m:a=5}. Check: {m:5+15+45+135=200}.</li>
+      </ol>
+      <!-- No figure: this example is about solving a linear equation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding r from a sum</h3>
+      <p>A geometric series has {m:a=2} and {m:S_3=14}. Find the possible values of r.</p>
+      <ol class="steps">
+        <li>Add the three terms: {m:2+2r+2r^2=14}, so {m:r^2+r-6=0}.</li>
+        <li>Factorise: {m:(r+3)(r-2)=0}, so {m:r=2} or {m:r=-3}.</li>
+        <li>Check. {m:r=2} gives {m:2+4+8=14}. {m:r=-3} gives {m:2-6+18=14}. Both work.</li>
+      </ol>
+      <!-- No figure: this example is about a quadratic equation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a block of terms</h3>
+      <p>Find the sum of the 5th to the 10th terms of the series 2 + 6 + 18 + &hellip;</p>
+      <ol class="steps">
+        <li>{m:S_n=frac(2(3^n-1), 3-1)=3^n-1}.</li>
+        <li>The sum of the 5th to the 10th terms is {m:S_10-S_4}. Taking away {m:S_4} keeps the 5th term.</li>
+        <li>{m:S_10-S_4=(3^10-1)-(3^4-1)=59049-81=58968}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the sum of the first 6 terms of 5 + 10 + 20 + &hellip;</p>
+      <ol class="steps">
+        <li>Here {m:r > 1}. Work out {m:r^6}, which is {m:2^6}: <span class="blank" data-answers="64">___</span>.</li>
+        <li>Subtract 1 from your answer to the last step: <span class="blank" data-answers="63">___</span>.</li>
+        <li>Multiply by a. The denominator of the fraction is {m:r-1}, which is 1. So {m:S_6=}<span class="blank" data-answers="315">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:S_6=frac(5(2^6-1), 2-1)=5*63=315}. Check by adding: {m:5+10+20+40+80+160=315}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the sum of the first n terms</h2>
+    <div class="q" data-answers="242" data-mode="value">
+      <p class="qtext">Find the sum of the first 5 terms of the geometric series with first term 2 and common ratio 3.</p>
+      <ol class="ladder"><li>Use the form with {m:r^n-1}, because r is bigger than 1.</li><li>Work out {m:3^5} first. Then subtract 1, multiply by a, and divide by {m:r-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="484">You did not divide by {m:r-1}. Here {m:r-1=2}, and the fraction needs it in the denominator.</li>
+        <li data-if="-242">You mixed the two forms. The numerator {m:1-r^n} goes with the denominator {m:1-r}, and the numerator {m:r^n-1} goes with the denominator {m:r-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_5=frac(2(3^5-1), 3-1)=frac(2*242, 2)=242}. Check by adding: {m:2+6+18+54+162=242}.</p></div>
+    </div>
+    <div class="q" data-answers="255/128" data-mode="value">
+      <p class="qtext">Find the sum of the first 8 terms of {m:1+frac(1, 2)+frac(1, 4)+"..."}. Give your answer as a fraction.</p>
+      <ol class="ladder"><li>Here {m:r < 1}, so use the form {m:frac(a(1-r^n), 1-r)}.</li><li>Work out {m:(frac(1, 2))^8} first. Dividing by a fraction is the same as multiplying by its reciprocal.</li></ol>
+      <ul class="wrong">
+        <li data-if="255/256">You stopped before dividing by {m:1-r=frac(1, 2)}. Dividing by a half doubles the answer.</li>
+        <li class="rounded" data-if="1.99;1.992">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li>
+      </ul>
+      <div class="solution"><p>{m:(frac(1, 2))^8=frac(1, 256)}, so {m:1-r^8=frac(255, 256)}. Then {m:S_8=frac(255/256, 1/2)=frac(255, 128)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A geometric series has {m:r=2} and {m:S_6=189}. Find a.</p>
+      <ol class="ladder"><li>Write {m:S_6} using the formula. The part that does not contain a is a number.</li><li>Then solve for a.</li></ol>
+      <ul class="wrong"><li data-if="63">That is the value of {m:frac(r^6-1, r-1)}. The sum is a times that number, so divide 189 by it.</li></ul>
+      <div class="solution"><p>{m:S_6=frac(a(2^6-1), 2-1)=63a=189}, so {m:a=3}. Check: {m:3*63=189}.</p></div>
+    </div>
+    <div class="q" data-answers="720" data-mode="value">
+      <p class="qtext">Find the sum of the 5th to the 8th terms of the series {m:3+6+12+"..."}.</p>
+      <ol class="ladder"><li>Write the sum as the difference of two sums of the first n terms.</li><li>Check that your answer keeps the 5th term and stops at the 8th.</li></ol>
+      <ul class="wrong">
+        <li data-if="765">That is {m:S_8}. It includes the first four terms, which the question leaves out.</li>
+        <li data-if="672">You took away {m:S_5}, which also removes the 5th term. Take away {m:S_4}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_n=3(2^n-1)}. {m:S_8-S_4=3*255-3*15=765-45=720}. Check: {m:48+96+192+384=720}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which value of r can you <b>not</b> use the formula {m:S_n=frac(a(1-r^n), 1-r)}?</p>
+      <ul class="options">
+        <li data-correct>r = 1, because the denominator of the fraction would be 0</li>
+        <li data-why="The formula works for r = -1. The denominator is 1 - (-1) = 2, and the sum is a when n is odd and 0 when n is even.">r = -1, because the terms alternate in sign</li>
+        <li data-why="The formula works for fractions. For r = 0.5 the denominator is 1 - 0.5 = 0.5, which is not 0.">r = 0.5, because it is not a whole number</li>
+      </ul>
+      <ol class="ladder"><li>Look at the denominator of the fraction.</li><li>A fraction cannot have a denominator of 0.</li></ol>
+      <div class="solution"><p>When {m:r=1}, the denominator {m:1-r} is 0, so the formula cannot be used. In that case every term is a, and {m:S_n=n*a}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A geometric series has first term 3 and {m:S_3=21}. Find the positive value of r.</p>
+      <ol class="ladder"><li>Add the three terms, and make the total equal to 21.</li><li>Rearrange to a quadratic equation, then solve it. See <a href="quadratics.html">Quadratics</a>.</li></ol>
+      <ul class="wrong"><li data-if="-3">That is the other solution of the quadratic. It is correct, but the question asks for the positive value of r.</li></ul>
+      <div class="solution"><p>{m:3+3r+3r^2=21} gives {m:r^2+r-6=0}, so {m:(r+3)(r-2)=0} and {m:r=2} or {m:r=-3}. The positive value is {m:r=2}. Check: {m:3+6+12=21}.</p></div>
+    </div>
+    <div class="q" data-answers="70" data-mode="value">
+      <p class="qtext">A geometric series has {m:a=7} and {m:r=1}. Find {m:S_10}.</p>
+      <ol class="ladder"><li>Write out the first few terms. What does each term equal?</li><li>The formula with {m:1-r} cannot be used, so add the terms another way.</li></ol>
+      <ul class="wrong"><li data-if="7">That is one term. Each of the 10 terms is equal to 7.</li></ul>
+      <div class="solution"><p>When {m:r=1}, every term is 7, so {m:S_10=10*7=70}.</p></div>
+    </div>
+    <div class="q" data-answers="2138.4" data-mode="value">
+      <p class="qtext">A geometric series has {m:a=100} and {m:r=1.1}. Find {m:S_12}. Give your answer to 1 decimal place.</p>
+      <ol class="ladder"><li>Here {m:r > 1}. Use the form {m:frac(a(r^n-1), r-1)}, and a calculator for the power.</li><li>Do not round {m:1.1^12} until the end.</li></ol>
+      <ul class="wrong"><li data-if="3138.4">You forgot to subtract 1 from {m:r^n}. The numerator of the fraction is {m:a(r^n-1)}.</li></ul>
+      <div class="solution"><p>{m:1.1^12=3.1384"..."}, so {m:S_12=frac(100(3.1384"..."-1), 0.1)=2138.4} to 1 decimal place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The sum to infinity</h2>
+    <p>Some lists never end. Take {m:8+4+2+1+"..."}. The sums are 8, 12, 14, 15, 15.5, &hellip; Each sum is bigger than the one before, but each new term is smaller, so the sums grow more and more slowly. The sums get closer to 16 and never pass it. A series whose sums settle on one number like this is {term:convergent}. The number is its {term:sum-to-infinity}, written {m:S_(infinity)}. &ldquo;Infinity&rdquo; says that there is no last term. It does not say that the answer is infinite.</p>
+    <p>The size of r decides what happens. The {term:modulus} of r, written {m:abs(r)}, is the size of r with any minus sign removed: {m:abs(-0.5)=0.5}. In the series 8 + 4 + 2 + &hellip; the ratio is {m:r=0.5}, and {m:abs(r) < 1}.</p>
+    <figure class="figure-lg">{fig:series-geometric-settle}<figcaption>Look at the dashed line {m:y=16}. The dots rise towards it and every dot is below it. Each dot is closer to the line than the one before. The sums settle on 16, so the sum to infinity is 16.</figcaption></figure>
+    <p>A negative ratio works in the same way, but the sums jump from one side of the limit to the other. For {m:12-6+3-"..."} the ratio is {m:r=-0.5}.</p>
+    <figure class="figure-lg">{fig:series-geometric-jump}<figcaption>Look at the dashed line {m:y=8}. The first dot is above it, the second is below it, the third is above it, and so on. Each dot is closer to the line than the one before, so the sums settle on 8.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:abs(r) < 1}, the series converges and its sum to infinity is {m:S_(infinity)=frac(a, 1-r)}. <b>[Given]</b></p>
+      <ul class="tick">
+        <li>{m:abs(r) < 1} means {m:-1 < r < 1}. Check it before you use the formula, and write it down: &ldquo;{m:abs(r) < 1}, so the series converges&rdquo;.</li>
+        <li>If {m:abs(r) >= 1}, that is {m:r >= 1} or {m:r <= -1}, the series is divergent and has no sum to infinity. If {m:r=1}, the sums are a, 2a, 3a, &hellip; and keep growing. If {m:r=-1}, the sums switch between a and 0. If {m:abs(r) > 1}, the sums grow in size. These facts need {m:a != 0}.</li>
+        <li>{m:S_(infinity)} is the number that {m:S_n} gets closer to as n grows. No sum {m:S_n} is equal to it.</li>
+        <li>A negative r is allowed. Use the same formula, and take care with the sign in {m:1-r}.</li>
+        <li>If r contains x, the condition {m:-1 < r < 1} gives an inequality for x. Solve it as a double inequality.</li>
+        <li>The repeating part of a recurring decimal is a geometric series with {m:abs(r) < 1}. For 0.2727&hellip; the series is {m:0.27+0.0027+0.000027+"..."}, with {m:a=0.27} and {m:r=0.01}.</li>
+      </ul>
+    </div>
+    <div class="key">
+      <p><b>Why the formula works.</b> Start from the sum to n terms: {m:S_n=frac(a(1-r^n), 1-r)=frac(a, 1-r)-frac(a*r^n, 1-r)}.</p>
+      <ol class="steps">
+        <li>If {m:abs(r) < 1}, then {m:r^n} gets closer to 0 as n grows. For {m:r=0.5}, {m:0.5^10} is about 0.001, and {m:0.5^20} is about 0.000001.</li>
+        <li>So the second part, {m:frac(a*r^n, 1-r)}, gets as close to 0 as you like.</li>
+        <li>That leaves {m:S_n} getting closer to {m:frac(a, 1-r)}.</li>
+      </ol>
+      <p>If {m:abs(r) >= 1}, {m:r^n} does not get close to 0, so this argument fails. This is an informal argument. At university, &ldquo;gets as close as you like&rdquo; is made exact in analysis.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a positive ratio</h3>
+      <p>Find the sum to infinity of {m:8+4+2+1+"..."}</p>
+      <ol class="steps">
+        <li>{m:a=8} and {m:r=frac(4, 8)=frac(1, 2)}. Here {m:abs(r)=frac(1, 2) < 1}, so the series converges.</li>
+        <li>{m:S_(infinity)=frac(8, 1-frac(1, 2))=frac(8, 1/2)=16}.</li>
+        <li>This matches the picture above the Key idea box, where the dots settle on {m:y=16}.</li>
+      </ol>
+      <!-- The first picture above the Key idea box shows the sums of this series. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative ratio</h3>
+      <p>Find the sum to infinity of {m:12-6+3-"..."}</p>
+      <ol class="steps">
+        <li>{m:a=12} and {m:r=frac(-6, 12)=-frac(1, 2)}. Here {m:abs(r)=frac(1, 2) < 1}, so the series converges.</li>
+        <li>{m:S_(infinity)=frac(12, 1-(-frac(1, 2)))=frac(12, 3/2)=8}.</li>
+        <li>This matches the second picture, where the dots settle on {m:y=8}.</li>
+      </ol>
+      <!-- The second picture above the Key idea box shows the sums of this series. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: no sum to infinity</h3>
+      <p>Does {m:5+10+20+"..."} have a sum to infinity? Does {m:4-4+4-4+"..."}?</p>
+      <ol class="steps">
+        <li>For {m:5+10+20+"..."}, {m:r=2}. {m:abs(r)=2}, which is not less than 1. The series is divergent: the sums 5, 15, 35, 75, &hellip; grow without limit. There is no sum to infinity.</li>
+        <li>For {m:4-4+4-4+"..."}, {m:r=-1} and {m:abs(r)=1}, which is not less than 1. The sums are 4, 0, 4, 0, &hellip; They never settle on one number, so there is no sum to infinity.</li>
+      </ol>
+      <!-- The picture in lesson 2 shows sums that grow without limit, for 3 + 6 + 12 + ... -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a from the sum to infinity</h3>
+      <p>A geometric series has {m:r=0.2} and {m:S_(infinity)=20}. Find a.</p>
+      <ol class="steps">
+        <li>{m:abs(0.2) < 1}, so the formula applies. {m:frac(a, 1-0.2)=20}, so {m:frac(a, 0.8)=20}.</li>
+        <li>Multiply both sides by 0.8: {m:a=20*0.8=16}.</li>
+        <li>Check: {m:frac(16, 0.8)=20}.</li>
+      </ol>
+      <!-- No figure: this example is about rearranging a formula. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding r from the sum to infinity</h3>
+      <p>A geometric series has {m:a=6} and {m:S_(infinity)=8}. Find r.</p>
+      <ol class="steps">
+        <li>{m:frac(6, 1-r)=8}, so {m:6=8(1-r)=8-8r}.</li>
+        <li>{m:8r=2}, so {m:r=frac(1, 4)}.</li>
+        <li>{m:abs(frac(1, 4)) < 1}, so the series does converge, and the answer is allowed.</li>
+      </ol>
+      <!-- No figure: this example is about solving an equation for r. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: values of x for which a series converges</h3>
+      <p>A geometric series has first term 4 and common ratio {m:frac(x-1, 3)}. Find the values of x for which the series converges. Find the sum to infinity when {m:x=2}.</p>
+      <ol class="steps">
+        <li>The series converges when {m:-1 < frac(x-1, 3) < 1}.</li>
+        <li>Multiply every part by 3: {m:-3 < x-1 < 3}.</li>
+        <li>Add 1 to every part: {m:-2 < x < 4}.</li>
+        <li>When {m:x=2}, {m:r=frac(1, 3)}, so {m:abs(r) < 1}, which is inside the range. {m:S_(infinity)=frac(4, 1-frac(1, 3))=frac(4, 2/3)=6}.</li>
+      </ol>
+      <!-- No figure: this example is about a double inequality. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a recurring decimal</h3>
+      <p>Write 0.454545&hellip; as a fraction.</p>
+      <ol class="steps">
+        <li>0.454545&hellip; is {m:0.45+0.0045+0.000045+"..."}. This is a geometric series with {m:a=0.45} and {m:r=0.01}.</li>
+        <li>{m:abs(0.01) < 1}, so it converges. {m:S_(infinity)=frac(0.45, 1-0.01)=frac(0.45, 0.99)=frac(45, 99)=frac(5, 11)}.</li>
+        <li>Check: {m:frac(5, 11)=0.4545"..."} on a calculator.</li>
+      </ol>
+      <!-- No figure: this example is about rewriting a decimal as a fraction. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: the terms from the third onwards</h3>
+      <p>Find the sum of all the terms from the 3rd onwards of {m:80+40+20+"..."}</p>
+      <ol class="steps">
+        <li>{m:r=frac(1, 2)}, so {m:abs(r) < 1}. The 3rd term is {m:a*r^2=80*frac(1, 4)=20}.</li>
+        <li>The terms from the 3rd onwards form a new series with first term 20 and the same r. Its sum to infinity is {m:frac(20, 1/2)=40}.</li>
+        <li>Check another way: {m:S_(infinity)=frac(80, 1/2)=160}, and {m:S_2=80+40=120}, so {m:160-120=40}.</li>
+      </ol>
+      <!-- No figure: this example is about a series that starts part-way along. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the sum to infinity of the geometric series with {m:a=18} and {m:r=frac(2, 3)}.</p>
+      <ol class="steps">
+        <li>{m:abs(r)=frac(2, 3)}, which is less than 1, so the series converges. Work out {m:1-r}: <span class="blank" data-answers="1/3">___</span>.</li>
+        <li>Divide a by your answer to the last step: {m:S_(infinity)=}<span class="blank" data-answers="54">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:S_(infinity)=frac(18, 1/3)=54}. Check: the terms are 18, 12, 8, &hellip; and the sums 18, 30, 38, &hellip; head up towards 54.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the sum to infinity</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the sum to infinity of {m:1+frac(1, 2)+frac(1, 4)+frac(1, 8)+"..."}</p>
+      <ol class="ladder"><li>Find a and r. Check that {m:abs(r) < 1}.</li><li>Put the values into {m:frac(a, 1-r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2;0.5">That is the value of r, and also of {m:1-r}. The formula divides a by {m:1-r}, so work out {m:1 / frac(1, 2)}.</li>
+        <li data-if="2/3">You added r to 1. The denominator of the formula is {m:1-r}, which is {m:1-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=1} and {m:r=frac(1, 2)}, and {m:abs(r) < 1}. {m:S_(infinity)=frac(1, 1-frac(1, 2))=frac(1, 1/2)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A geometric series has {m:a=6} and {m:r=0.75}. Find its sum to infinity.</p>
+      <ol class="ladder"><li>Check that {m:abs(r) < 1}.</li><li>The denominator of the formula is {m:1-r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You divided a by r. The formula divides by {m:1-r}.</li>
+        <li data-if="24/7">You added r to 1. The denominator of the formula is {m:1-r}, which is {m:1-0.75}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(0.75) < 1}, so {m:S_(infinity)=frac(6, 1-0.75)=frac(6, 0.25)=24}.</p></div>
+    </div>
+    <div class="q" data-answers="27/2;13.5" data-mode="value">
+      <p class="qtext">Find the sum to infinity of {m:18-6+2-"..."}</p>
+      <ol class="ladder"><li>Find r by dividing the second term by the first. Its sign matters.</li><li>The denominator of the formula is {m:1-r}. Subtracting a negative number adds.</li></ol>
+      <ul class="wrong"><li data-if="27">You took r as {m:+frac(1, 3)}. The terms alternate in sign, so {m:r=-frac(1, 3)} and {m:1-r=frac(4, 3)}.</li></ul>
+      <div class="solution"><p>{m:r=frac(-6, 18)=-frac(1, 3)}, and {m:abs(r) < 1}. {m:S_(infinity)=frac(18, 1-(-frac(1, 3)))=frac(18, 4/3)=frac(27, 2)}, which is 13.5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these geometric series has a sum to infinity?</p>
+      <ul class="options">
+        <li data-correct>9 &minus; 6 + 4 &minus; &hellip;, because r = &minus;2/3 and &minus;1 &lt; r &lt; 1</li>
+        <li data-why="Here r = 2, which is bigger than 1. The sums 2, 6, 14, 30, ... grow without limit, so there is no sum to infinity.">2 + 4 + 8 + &hellip;, because every term is positive</li>
+        <li data-why="Here r = -1, so the size of r is 1, which is not less than 1. The sums are 3, 0, 3, 0, ... and they do not settle on one number.">3 &minus; 3 + 3 &minus; &hellip;, because the terms cancel in pairs</li>
+      </ul>
+      <ol class="ladder"><li>Find r for each series.</li><li>A sum to infinity exists only when r is between {m:-1} and 1.</li></ol>
+      <div class="solution"><p>For {m:9-6+4-"..."}, {m:r=frac(-6, 9)=-frac(2, 3)}, which is between {m:-1} and 1. For {m:2+4+8+"..."}, {m:r=2}. For {m:3-3+3-"..."}, {m:r=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">A geometric series has first term 5 and sum to infinity 20. Find r.</p>
+      <ol class="ladder"><li>Write the equation {m:frac(a, 1-r)=20} with the value of a. Then multiply both sides by {m:1-r}.</li><li>Solve for r. Then check that {m:abs(r) < 1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4;0.25">That is the value of {m:1-r}. The question asks for r.</li>
+        <li data-if="4">That is {m:frac(20, 5)}, which is {m:frac(1, 1-r)}. Find {m:1-r} from it, and then find r.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5, 1-r)=20} gives {m:5=20(1-r)}, so {m:1-r=frac(1, 4)} and {m:r=frac(3, 4)}. {m:abs(frac(3, 4)) < 1}, so the series converges.</p></div>
+    </div>
+    <div class="q" data-answers="-6&lt;x&lt;2" data-mode="exact">
+      <p class="qtext">A geometric series has first term 5 and common ratio {m:frac(x+2, 4)}. Find the values of x for which the series converges. Type your answer like -1<x<3.</p>
+      <ol class="ladder"><li>The series converges when r is between {m:-1} and 1. Write this as a double inequality for {m:frac(x+2, 4)}.</li><li>Do the same step to every part of the inequality.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4&lt;x&lt;4">You multiplied by 4 but did not take away the 2. {m:-4 < x+2 < 4} needs 2 taken away from every part.</li>
+        <li data-if="-2&lt;x&lt;6">You added 2 to every part. {m:x+2} needs 2 taken away, not added.</li>
+      </ul>
+      <div class="solution"><p>{m:-1 < frac(x+2, 4) < 1}. Multiply by 4: {m:-4 < x+2 < 4}. Take away 2 from every part: {m:-6 < x < 2}.</p></div>
+    </div>
+    <div class="q" data-answers="3/11" data-mode="value">
+      <p class="qtext">Write 0.272727&hellip; as a fraction.</p>
+      <ol class="ladder"><li>Write the decimal as a sum: 0.27 + 0.0027 + &hellip; Find a and r.</li><li>Check that {m:abs(r) < 1}, then use {m:frac(a, 1-r)} and simplify the fraction.</li></ol>
+      <ul class="wrong"><li data-if="27/100;0.27">0.27 is not exact. The decimal keeps repeating, so you add infinitely many terms, and the answer is a fraction.</li><li class="rounded" data-if="0.273;0.2727;0.27273">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:a=0.27} and {m:r=0.01}, so {m:abs(r) < 1}. {m:S_(infinity)=frac(0.27, 0.99)=frac(27, 99)=frac(3, 11)}.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">Find the sum of all the terms from the 4th onwards of {m:160+80+40+"..."}</p>
+      <ol class="ladder"><li>Find the 4th term. The terms from the 4th onwards are a new geometric series.</li><li>Find r, and check that {m:abs(r) < 1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="320">That is the sum to infinity of the whole series. It includes the first three terms.</li>
+        <li data-if="280">That is the sum of the first three terms. The question asks for the terms after them.</li>
+      </ul>
+      <div class="solution"><p>{m:r=frac(1, 2)}. The 4th term is {m:160*frac(1, 8)=20}, and {m:abs(r) < 1}. Its sum to infinity is {m:frac(20, 1/2)=40}. Check: {m:S_(infinity)=frac(160, 1/2)=320} and {m:S_3=160+80+40=280}, so {m:320-280=40}.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">The graph shows the first four terms of a geometric sequence. Find the sum to infinity of the geometric series with these terms.</p>
+      <figure class="qfig-lg">{fig:series-geometric-q-terms}</figure>
+      <ol class="ladder"><li>Read two neighbouring terms from the graph, and divide the later one by the earlier one to find r.</li><li>Check that {m:abs(r) < 1}, and then use {m:frac(a, 1-r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the sum of the four terms in the picture. The series goes on for ever, and the question asks for the sum to infinity.</li>
+        <li data-if="32/3">You added r to 1. The denominator of the formula is {m:1-r}.</li>
+      </ul>
+      <div class="solution"><p>The first term is 16, and {m:r=frac(8, 16)=frac(1, 2)}. Check: {m:frac(4, 8)=frac(1, 2)}. {m:abs(r) < 1}, so {m:S_(infinity)=frac(16, 1-frac(1, 2))=32}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">The graph shows the sum of the first n terms of a geometric series, for {m:n=1} to {m:n=4}. Find the sum to infinity of the series.</p>
+      <figure class="qfig-lg">{fig:series-geometric-q-sums}</figure>
+      <ol class="ladder"><li>The first dot is {m:S_1}, which is the first term. Subtract neighbouring dots to find the next terms.</li><li>Find r from the first two terms. Check that {m:abs(r) < 1}, and then use {m:frac(a, 1-r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.75">That is {m:S_4}, the last dot. The sum to infinity is the number that the dots get closer to as n grows, and they are not at it yet.</li>
+        <li data-if="30">You used 15 as the first term. The first dot, at height 10, is {m:S_1}, which is the first term. The second term is {m:S_2-S_1}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_1=S_1=10} and {m:u_2=S_2-S_1=15-10=5}, so {m:r=frac(5, 10)=frac(1, 2)}. Check: {m:u_3=S_3-S_2=17.5-15=2.5}. {m:abs(r) < 1}, so {m:S_(infinity)=frac(10, 1/2)=20}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Finding n with logarithms and inequalities</h2>
+    <p>So far the number of terms n has been given. Often a question asks the other way round: how many terms are needed, or which term is the first to pass a target? In {m:a*r^(n-1)} the unknown n is in an index, so you take logarithms. Use the rules from <a href="exponentials-logs.html">Exponentials and logarithms</a>, especially {m:ln(r^k)=k*ln r}.</p>
+    <figure class="figure-lg">{fig:series-geometric-target}<figcaption>Look at the dashed line {m:y=150}. The dots at {m:n=1} to {m:n=6} are below it. The dot at {m:n=7}, with height 192, is the first above it. The question &ldquo;find the smallest n for which {m:u_n > 150}&rdquo; asks for this position.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to find n, isolate the power, take logarithms of both sides, and divide by {m:ln r}. Then choose a whole number.</p>
+      <ul class="tick">
+        <li>This method needs {m:r > 0}, because ln of a negative number does not exist.</li>
+        <li>For {m:a*r^(n-1) > k}, with {m:a > 0}, divide by a first. Then take ln of both sides, which keeps the direction of the inequality when both sides are positive. Then use {m:ln(r^(n-1))=(n-1)ln r}.</li>
+        <li>Dividing by {m:ln r} depends on the size of r. If {m:r > 1}, then {m:ln r > 0} and the inequality keeps its direction. If {m:0 < r < 1}, then {m:ln r < 0} and the inequality <b>flips</b>.</li>
+        <li>n is a whole number. If the answer is {m:n > 5.64}, the smallest whole number is 6, so round up. If the answer is {m:n < 5.64}, the largest whole number is 5, so round down. If the bound is itself a whole number, a strict inequality does not include it.</li>
+        <li>Check with the original numbers: work out the terms or sums at n and at one less, as the picture above does.</li>
+        <li>For a sum, get the power on its own first. {m:S_n=frac(a(r^n-1), r-1) > k} gives {m:r^n > frac(k(r-1), a)+1}, for {m:a > 0} and {m:r > 1}.</li>
+        <li>ln and log give the same n. Any base works, as long as you use the same base on both sides.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the first term to pass a target</h3>
+      <p>The sequence 3, 6, 12, &hellip; has {m:u_n=3*2^(n-1)}. Find the smallest n for which {m:u_n > 150}.</p>
+      <ol class="steps">
+        <li>Divide by 3: {m:2^(n-1) > 50}.</li>
+        <li>Take logarithms: {m:(n-1) ln 2 > ln 50}. Here {m:ln 2 > 0}, so dividing keeps the direction: {m:n-1 > frac(ln 50, ln 2)=5.64}.</li>
+        <li>{m:n-1} is a whole number bigger than 5.64, so {m:n-1 >= 6} and {m:n >= 7}. The smallest n is 7.</li>
+        <li>Check: {m:u_6=96}, which is not above 150, and {m:u_7=192}, which is. This matches the picture.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows these dots and the line y = 150. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a growth that is close to the target</h3>
+      <p>A sequence has {m:u_n=5*1.2^(n-1)}. Find the smallest n for which {m:u_n > 1000}.</p>
+      <ol class="steps">
+        <li>Divide by 5: {m:1.2^(n-1) > 200}.</li>
+        <li>Take logarithms and divide by {m:ln 1.2}, which is positive: {m:n-1 > frac(ln 200, ln 1.2)=29.06}.</li>
+        <li>So {m:n-1 >= 30}, which gives {m:n >= 31}. The smallest n is 31.</li>
+        <li>Check: {m:u_30=5*1.2^29} is 989.1 to 1 decimal place, which is below 1000, and {m:u_31=1186.9}, which is above.</li>
+      </ol>
+      <!-- No figure: the dots would be too close together to read at this size. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a ratio below 1 flips the inequality</h3>
+      <p>A sequence has {m:u_n=800*0.9^(n-1)}. Find the smallest n for which {m:u_n < 100}.</p>
+      <ol class="steps">
+        <li>Divide by 800: {m:0.9^(n-1) < 0.125}.</li>
+        <li>Take logarithms: {m:(n-1) ln 0.9 < ln 0.125}.</li>
+        <li>{m:ln 0.9} is negative, so dividing by it flips the inequality: {m:n-1 > frac(ln 0.125, ln 0.9)=19.74}.</li>
+        <li>So {m:n-1 >= 20} and {m:n >= 21}. Check: {m:u_20=108.1}, which is not below 100, and {m:u_21=97.3}, which is.</li>
+      </ol>
+      <!-- No figure: this example is about the direction of an inequality. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum that passes a target</h3>
+      <p>Find the smallest n for which the sum of the first n terms of {m:3+6+12+"..."} is greater than 1 000 000.</p>
+      <ol class="steps">
+        <li>{m:S_n=frac(3(2^n-1), 2-1)=3(2^n-1)}. So {m:3(2^n-1) > 1000000}.</li>
+        <li>Divide by 3 and add 1: {m:2^n > 333334.33"..."}.</li>
+        <li>Take logarithms: {m:n > frac(ln 333334.33, ln 2)=18.35}. So the smallest n is 19.</li>
+        <li>Check: {m:S_18=786429}, which is below 1 000 000, and {m:S_19=1572861}, which is above.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with a sum. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum with a ratio below 1</h3>
+      <p>The series {m:40+32+25.6+"..."} has {m:r=0.8}. Find the smallest n for which {m:S_n > 150}.</p>
+      <ol class="steps">
+        <li>{m:S_n=frac(40(1-0.8^n), 1-0.8)=200(1-0.8^n)}. So {m:200(1-0.8^n) > 150}.</li>
+        <li>Divide by 200: {m:1-0.8^n > 0.75}, so {m:0.8^n < 0.25}.</li>
+        <li>Take logarithms and divide by {m:ln 0.8}, which is negative, so flip: {m:n > frac(ln 0.25, ln 0.8)=6.21}.</li>
+        <li>The smallest n is 7. Check: {m:S_6=147.6}, which is below 150, and {m:S_7=158.1}, which is above. Also {m:S_(infinity)=200}, so 150 can be passed.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with a sum. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: how close to the sum to infinity</h3>
+      <p>For {m:8+4+2+"..."}, find the smallest n for which {m:S_n} is within 0.01 of {m:S_(infinity)}.</p>
+      <ol class="steps">
+        <li>{m:abs(0.5) < 1}, and {m:S_(infinity)=frac(8, 0.5)=16}. Also {m:S_n=16(1-0.5^n)}.</li>
+        <li>The gap is {m:S_(infinity)-S_n=16*0.5^n}. We need {m:16*0.5^n < 0.01}, so {m:0.5^n < 0.000625}.</li>
+        <li>Take logarithms and divide by {m:ln 0.5}, which is negative, so flip: {m:n > frac(ln 0.000625, ln 0.5)=10.64}. The smallest n is 11.</li>
+        <li>Check: for {m:n=10} the gap is {m:16*0.5^10=0.0156}, which is too big. For {m:n=11} it is {m:16*0.5^11=0.0078}.</li>
+      </ol>
+      <!-- No figure: the dots would be too close to the line to read. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The sequence {m:u_n=4*3^(n-1)} has terms 4, 12, 36, &hellip; Find the smallest n for which {m:u_n > 5000}.</p>
+      <ol class="steps">
+        <li>Divide both sides by 4: {m:3^(n-1) > }<span class="blank" data-answers="1250">___</span>.</li>
+        <li>Take logarithms of both sides, and divide by {m:ln 3}, which is positive. A calculator gives {m:n-1 > 6.49} to 3 significant figures.</li>
+        <li>{m:n-1} is a whole number bigger than 6.49. The smallest value is <span class="blank" data-answers="7">___</span>.</li>
+        <li>Add 1 to your answer to the last step: {m:n=}<span class="blank" data-answers="8">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The smallest n is 8. Check: {m:u_7=4*3^6=2916}, which is below 5000, and {m:u_8=4*3^7=8748}, which is above.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding n</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A geometric sequence has first term 2 and common ratio 3. Find the smallest n for which {m:u_n > 10000}.</p>
+      <ol class="ladder"><li>Write {m:u_n=2*3^(n-1)}. Divide by 2, and take logarithms.</li><li>The bound for {m:n-1} is not a whole number. Round in the right direction, and then check with the terms.</li></ol>
+      <ul class="wrong"><li data-if="8">{m:u_8=4374}, which is not more than 10000. The inequality is {m:n-1 > 7.75}, so {m:n-1} is at least 8, and n is 9.</li></ul>
+      <div class="solution"><p>{m:2*3^(n-1) > 10000} gives {m:3^(n-1) > 5000}, so {m:n-1 > frac(ln 5000, ln 3)=7.75}. So {m:n-1 >= 8} and {m:n >= 9}. Check: {m:u_8=4374} and {m:u_9=13122}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A geometric sequence has first term 500 and common ratio 0.8. Find the smallest n for which {m:u_n < 50}.</p>
+      <ol class="ladder"><li>Divide by 500, and take logarithms of both sides.</li><li>{m:ln 0.8} is negative. What does dividing by a negative number do to an inequality?</li></ol>
+      <ul class="wrong"><li data-if="11">{m:u_11=53.7} to 3 significant figures, which is not less than 50. The inequality is {m:n-1 > 10.32}, so {m:n-1} is at least 11, and n is 12.</li></ul>
+      <div class="solution"><p>{m:0.8^(n-1) < 0.1}, so {m:(n-1) ln 0.8 < ln 0.1}. Dividing by the negative number {m:ln 0.8} flips the sign: {m:n-1 > frac(ln 0.1, ln 0.8)=10.32}. So {m:n-1 >= 11} and {m:n >= 12}. Check: {m:u_12=42.9}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the smallest n for which the sum of the first n terms of {m:5+10+20+"..."} is greater than 1000.</p>
+      <ol class="ladder"><li>Write {m:S_n} with the form that has {m:r^n-1}. Make the inequality about {m:2^n}.</li><li>Take logarithms. {m:ln 2} is positive, so the direction stays the same.</li></ol>
+      <ul class="wrong"><li data-if="7">{m:S_7=635}, which is not more than 1000. The inequality is {m:n > 7.65}, so the smallest whole number is 8.</li></ul>
+      <div class="solution"><p>{m:S_n=5(2^n-1) > 1000} gives {m:2^n > 201}, so {m:n > frac(ln 201, ln 2)=7.65}. The smallest n is 8. Check: {m:S_7=635} and {m:S_8=1275}.</p></div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">Find the smallest whole number n such that {m:0.8^n < 0.001}.</p>
+      <ol class="ladder"><li>Take logarithms of both sides.</li><li>Check the sign of {m:ln 0.8} before you divide.</li></ol>
+      <ul class="wrong"><li data-if="30">{m:0.8^30} is about 0.00124, which is not less than 0.001. The inequality is {m:n > 30.96}, so the smallest whole number is 31.</li></ul>
+      <div class="solution"><p>{m:n ln 0.8 < ln 0.001}. {m:ln 0.8} is negative, so flip: {m:n > frac(ln 0.001, ln 0.8)=30.96}. The smallest whole number is 31. Check: {m:0.8^31=0.00099}.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">A geometric sequence has first term 4 and common ratio 1.5. Find the smallest n for which {m:u_n > 1000000}.</p>
+      <ol class="ladder"><li>Write {m:4*1.5^(n-1) > 1000000}, and divide by 4.</li><li>Take logarithms, divide by {m:ln 1.5}, and round {m:n-1} up before you add 1.</li></ol>
+      <ul class="wrong"><li data-if="31">{m:u_31=767004} to the nearest whole number, which is not more than 1 000 000. The inequality is {m:n-1 > 30.65}, so {m:n-1} is at least 31, and n is 32.</li></ul>
+      <div class="solution"><p>{m:1.5^(n-1) > 250000}, so {m:n-1 > frac(ln 250000, ln 1.5)=30.65}. So {m:n-1 >= 31} and {m:n >= 32}. Check: {m:u_32=1150506} to the nearest whole number.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Solve {m:0.5^n < 0.01}. Which working is correct?</p>
+      <ul class="options">
+        <li data-correct>n &gt; ln 0.01 &divide; ln 0.5, because ln 0.5 is negative, so dividing by it flips the inequality</li>
+        <li data-why="Dividing by a negative number flips the inequality. Test it: n = 1 gives 0.5, which is not less than 0.01, but 1 is below 6.64, so this option would wrongly accept it.">n &lt; ln 0.01 &divide; ln 0.5, because taking logarithms never changes the direction</li>
+        <li data-why="The logarithms are the wrong way round. From n ln 0.5 &lt; ln 0.01, you divide both sides by ln 0.5, so ln 0.5 goes in the denominator.">n &gt; ln 0.5 &divide; ln 0.01, because the base goes in the numerator</li>
+      </ul>
+      <ol class="ladder"><li>Take ln of both sides, and use the power law on the left.</li><li>Then divide by {m:ln 0.5}. Is {m:ln 0.5} positive or negative?</li></ol>
+      <div class="solution"><p>{m:n ln 0.5 < ln 0.01}. {m:ln 0.5} is negative, so {m:n > frac(ln 0.01, ln 0.5)=6.64}. So the smallest whole number is 7. Check: {m:0.5^6=0.0156} and {m:0.5^7=0.0078}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">For the series {m:6+3+1.5+"..."}, find the smallest n for which the sum to infinity minus {m:S_n} is less than 0.001.</p>
+      <ol class="ladder"><li>Find {m:S_(infinity)} first. Then write {m:S_(infinity)-S_n} as a multiple of {m:0.5^n}.</li><li>Take logarithms and divide by {m:ln 0.5}. Flip the inequality.</li></ol>
+      <ul class="wrong"><li data-if="13">{m:12*0.5^13} is about 0.00146, which is not less than 0.001. The inequality is {m:n > 13.55}, so the smallest whole number is 14.</li></ul>
+      <div class="solution"><p>{m:abs(0.5) < 1}, so {m:S_(infinity)=frac(6, 0.5)=12} and {m:S_n=12(1-0.5^n)}, so the gap is {m:12*0.5^n}. {m:12*0.5^n < 0.001} gives {m:0.5^n < frac(1, 12000)}, so {m:n ln 0.5 < -ln 12000}. {m:ln 0.5} is negative, so dividing flips the inequality: {m:n > frac(-ln 12000, ln 0.5)=frac(ln 12000, ln 2)=13.55}. The smallest n is 14.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">How many terms of {m:2+4+8+"..."} are needed for the sum to be greater than 1 000 000? Type the smallest number of terms.</p>
+      <ol class="ladder"><li>Find a formula for {m:S_n}. Then write an inequality in n.</li><li>Take logarithms and round up. Check {m:S_n} for the number you find and for one less.</li></ol>
+      <ul class="wrong"><li data-if="18">{m:S_18=524286}, which is not more than 1 000 000. The inequality is {m:n > 18.93}, so the smallest whole number is 19.</li></ul>
+      <div class="solution"><p>{m:S_n=2(2^n-1) > 1000000} gives {m:2^n > 500001}, so {m:n > frac(ln 500001, ln 2)=18.93}. The smallest n is 19. Check: {m:S_19=1048574}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Geometric sequences in modelling</h2>
+    <p>A quantity that grows or falls by the same percentage each time follows a geometric sequence. A rise of p% multiplies by {m:1+frac(p, 100)}. A fall of p% multiplies by {m:1-frac(p, 100)}. The multiplier is the common ratio. This is the idea behind {term:compound-interest} and {term:exponential-decay|depreciation}.</p>
+    <figure class="figure-lg">{fig:series-geometric-machine}<figcaption>Look at the dashed line {m:y=5000}. The first dot, at height 7500, is above it. The second, at height 5625, is above it. The third, at height 4218.75, is the first below it. Each dot is three quarters of the one before.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a repeated percentage change is a geometric sequence. After n changes, a starting value V becomes {m:V*r^n}, where r is the multiplier.</p>
+      <ul class="tick">
+        <li>Increase by p%: {m:r=1+frac(p, 100)}. Decrease by p%: {m:r=1-frac(p, 100)}, for p between 0 and 100. For example, a 5% rise has {m:r=1.05} and a 20% fall has {m:r=0.8}.</li>
+        <li>Say what a and n mean. If V is the value at the start, the value after n changes is {m:V*r^n}, which is the term {m:u_(n+1)} when V is {m:u_1}.</li>
+        <li>For a savings plan, each payment earns interest for a different length of time. Write the value of each payment at the end, and look for the pattern. It is a geometric series.</li>
+        <li>A sum to infinity models a total that goes on and on, such as repeated bounces. The condition {m:abs(r) < 1} must hold.</li>
+        <li>A model is a simplification. Say what it assumes, such as the same rate for ever, and where the answer stops being sensible.</li>
+        <li>Round at the end. Money is rounded to the nearest penny, and a count of people or animals to a whole number.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: compound interest</h3>
+      <p>&pound;2000 is invested at 4% compound interest each year. Find the value after 10 years, and the first year in which the value is above &pound;3000.</p>
+      <ol class="steps">
+        <li>The multiplier is {m:r=1.04}. The value after n years is {m:2000*1.04^n}.</li>
+        <li>After 10 years: {m:2000*1.04^10=2960.49}, to the nearest penny.</li>
+        <li>For above &pound;3000: {m:2000*1.04^n > 3000} gives {m:1.04^n > 1.5}, so {m:n > frac(ln 1.5, ln 1.04)=10.34}. {m:ln 1.04 > 0}, so the direction stays the same. The first year is the 11th.</li>
+        <li>Check: after 11 years the value is {m:2000*1.04^11=3078.91}.</li>
+      </ol>
+      <!-- No figure: this example is a calculation with a percentage. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: depreciation</h3>
+      <p>A machine costs &pound;10 000 and loses 25% of its value each year. Find its value after 3 years, and the first year in which it is worth less than &pound;5000.</p>
+      <ol class="steps">
+        <li>The multiplier is {m:r=1-frac(25, 100)=0.75}. The value after n years is {m:10000*0.75^n}.</li>
+        <li>After 3 years: {m:10000*0.75^3=4218.75}. The machine is worth &pound;4218.75.</li>
+        <li>For below &pound;5000: {m:0.75^n < 0.5}. {m:ln 0.75} is negative, so flip: {m:n > frac(ln 0.5, ln 0.75)=2.41}. The first year is the 3rd.</li>
+        <li>This matches the picture: the dot at {m:n=3} is the first below the line.</li>
+      </ol>
+      <!-- The picture above the Key idea box shows the values of this machine. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a savings plan</h3>
+      <p>&pound;1200 is paid into an account at the start of each year. At the end of each year, 5% interest is added. Find the value at the end of year 3.</p>
+      <ol class="steps">
+        <li>The first payment earns interest for 3 years, the second for 2 years, and the third for 1 year.</li>
+        <li>The value is {m:1200*1.05^3+1200*1.05^2+1200*1.05}. Written from the smallest, this is {m:1260+1260*1.05+1260*1.05^2}, a geometric series with {m:a=1260}, {m:r=1.05} and {m:n=3}.</li>
+        <li>{m:S_3=frac(1260(1.05^3-1), 1.05-1)=frac(1260*0.157625, 0.05)=3972.15}.</li>
+        <li>The value is &pound;3972.15. Check by adding: {m:1260+1323+1389.15=3972.15}.</li>
+      </ol>
+      <!-- No figure: this example is about writing a series from a description. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum to infinity in context</h3>
+      <p>A ball is dropped from a height of 5 m. After each bounce it rises to 60% of the height it fell from. Find the total distance it travels before it stops.</p>
+      <ol class="steps">
+        <li>It falls 5 m. After the first bounce it rises 3 m and falls 3 m. After the second it rises and falls 1.8 m, and so on.</li>
+        <li>The distance is {m:5+2T}, where T is the sum {m:3+1.8+1.08+"..."}. T is geometric with {m:a=3} and {m:r=0.6}, and {m:abs(0.6) < 1}.</li>
+        <li>{m:3+1.8+1.08+"..."=frac(3, 1-0.6)=7.5}. So the distance is {m:5+2*7.5=20}.</li>
+        <li>The total is 20 m. This model assumes the bounces go on for ever, and a real ball stops after a finite number of bounces.</li>
+      </ol>
+      <!-- No figure: this example is a calculation. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: where a model stops being sensible</h3>
+      <p>A model for the number of fish in a lake is {m:N=500*1.3^n}, where n is the number of years. Use it to predict the number after 40 years, and comment.</p>
+      <ol class="steps">
+        <li>{m:N=500*1.3^40}, which is about 18 million fish.</li>
+        <li>That is not sensible for one lake. Growth of 30% every year cannot go on for ever, because food and space run out.</li>
+        <li>The model may be reasonable for a few years, while the fish have room to grow. It is not reliable for large n.</li>
+      </ol>
+      <!-- No figure: this example is about a comment on a model. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A van is worth &pound;6000 and loses 20% of its value each year. Find its value after 2 years.</p>
+      <ol class="steps">
+        <li>The multiplier for a fall of 20% is {m:1-frac(20, 100)=}<span class="blank" data-answers="0.8">___</span>.</li>
+        <li>Square your answer to the last step: <span class="blank" data-answers="0.64">___</span>.</li>
+        <li>Multiply your answer to the last step by the starting value: <span class="blank" data-answers="3840">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:6000*0.8^2=6000*0.64=3840}. The van is worth &pound;3840. Check year by year: {m:6000*0.8=4800} and {m:4800*0.8=3840}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: modelling</h2>
+    <div class="q" data-answers="631.24" data-mode="value">
+      <p class="qtext">&pound;500 is invested at 6% compound interest each year. Find the value after 4 years, to the nearest penny.</p>
+      <ol class="ladder"><li>Find the yearly multiplier for a rise of 6%.</li><li>Raise the multiplier to the power 4, and multiply by 500. Round at the end.</li></ol>
+      <ul class="wrong"><li data-if="620">You added 6% of the original &pound;500 each year, which is 4 times &pound;30. In compound interest, each year&rsquo;s 6% is taken from the new total.</li></ul>
+      <div class="solution"><p>{m:500*1.06^4=631.24}, to the nearest penny. The value is &pound;631.24.</p></div>
+    </div>
+    <div class="q" data-answers="1470" data-mode="value">
+      <p class="qtext">A population of 2000 falls by 5% each year. Find the population after 6 years, to the nearest whole number.</p>
+      <ol class="ladder"><li>Find the multiplier for a fall of 5%.</li><li>Raise the multiplier to the power 6 and multiply by 2000.</li></ol>
+      <ul class="wrong">
+        <li data-if="1400">You took 5% of the original 2000 off each year, which is 100 a year. Each year&rsquo;s 5% is taken from the current population, which is smaller.</li>
+        <li data-if="2680">You used the multiplier 1.05, which is for a rise. A fall of 5% has the multiplier 0.95.</li>
+      </ul>
+      <div class="solution"><p>{m:2000*0.95^6=1470.18"..."}, so the population is 1470 to the nearest whole number.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A television costs &pound;300 and loses 10% of its value each year. Find the first year in which it is worth less than &pound;100.</p>
+      <ol class="ladder"><li>Write the value after n years as {m:300*0.9^n}. Make an inequality in n.</li><li>Take logarithms. {m:ln 0.9} is negative.</li></ol>
+      <ul class="wrong"><li data-if="10">After 10 years the value is &pound;104.60, which is not less than &pound;100. The inequality is {m:n > 10.43}, so the first whole year is the 11th.</li></ul>
+      <div class="solution"><p>{m:300*0.9^n < 100} gives {m:0.9^n < frac(1, 3)}, so {m:n > frac(ln(1/3), ln 0.9)=10.43}. The first year is the 11th. Check: {m:300*0.9^11=94.14}.</p></div>
+    </div>
+    <div class="q" data-answers="5632.98" data-mode="value">
+      <p class="qtext">&pound;1000 is paid into an account at the start of each year. At the end of each year, 4% interest is added. Find the value at the end of year 5, to the nearest penny.</p>
+      <ol class="ladder"><li>The first payment earns interest for 5 years. Write the value of the first payment at the end.</li><li>The values of the payments form a geometric series. Find its first term, ratio and number of terms.</li></ol>
+      <ul class="wrong"><li data-if="5416.32">You used {m:a=1000}. Interest is added at the end of every year, so even the last payment earns one year of interest. The smallest term of the series is {m:1000*1.04=1040}, so {m:a=1040}.</li></ul>
+      <div class="solution"><p>The payments are worth {m:1000*1.04}, {m:1000*1.04^2}, &hellip;, {m:1000*1.04^5}. This is a series with {m:a=1040}, {m:r=1.04} and {m:n=5}. {m:S_5=frac(1040(1.04^5-1), 0.04)=5632.98}.</p></div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">A ball is dropped from a height of 4 m. After each bounce it rises to {m:frac(3, 4)} of the height it fell from. Find the total distance it travels before it stops, in metres.</p>
+      <ol class="ladder"><li>The first fall is 4 m. After that, each height is travelled twice: up and then down.</li><li>Find the sum to infinity of the heights after the first bounce, and check that {m:abs(r) < 1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">You left out the first fall of 4 m. The ball falls 4 m before the first bounce, as well as going up and down afterwards.</li>
+        <li data-if="16">You added each height once. After the first fall, each height is travelled twice: up and then down.</li>
+      </ul>
+      <div class="solution"><p>The heights after the bounces are 3, 2.25, &hellip; with {m:a=3} and {m:r=frac(3, 4)}, so {m:abs(r) < 1}. {m:S_(infinity)=frac(3, 1/4)=12}. The distance is {m:4+2*12=28} m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A model says that the number of fish in a lake after n years is {m:500*1.3^n}. A student uses it to predict the number after 40 years. Which comment is best?</p>
+      <ul class="options">
+        <li data-correct>The answer is about 18 million, which is not sensible, because growth of 30% each year cannot go on for ever</li>
+        <li data-why="Being a whole number does not make the model sensible. About 18 million fish is far more than a lake can hold, because food and space run out.">The answer is reliable, because it is a whole number of fish</li>
+        <li data-why="40 is a whole number, so it is allowed. The problem is the size of the answer, which is about 18 million fish.">The model cannot be used, because 40 is not a whole number</li>
+      </ul>
+      <ol class="ladder"><li>Work out the number for {m:n=40} with a calculator.</li><li>Ask whether the answer is sensible for a lake, and what the model assumes.</li></ol>
+      <div class="solution"><p>{m:500*1.3^40} is about 18 million. A lake does not hold that many fish. The model assumes the same percentage growth for ever, so it is only sensible for a short time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the rule to the sum, and back again</h2>
+    <p>So far you have started with a and r and found terms and sums. Now go the other way. Start with some terms or sums, and find a and r.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a and r to the terms and sums: use {m:u_n=a*r^(n-1)}, {m:S_n} and, when {m:abs(r) < 1}, {m:S_(infinity)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From terms or sums to a and r: write each fact as an equation in a and r, and divide one by another to remove a. Check every answer against all the facts, and against {m:abs(r) < 1} where a sum to infinity is used.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from two sums to the ratio</h3>
+      <p>A geometric series has {m:S_3=7} and {m:S_6=63}. Find r and a.</p>
+      <ol class="steps">
+        <li>{m:S_6=S_3+r^3*S_3}, because the 4th to 6th terms are the first three terms each multiplied by {m:r^3}. So {m:S_6=S_3(1+r^3)}.</li>
+        <li>{m:63=7(1+r^3)}, so {m:1+r^3=9} and {m:r^3=8}. So {m:r=2}.</li>
+        <li>{m:S_3=a(1+2+4)=7a=7}, so {m:a=1}. Check: {m:1+2+4+8+16+32=63}.</li>
+      </ol>
+      <!-- No figure: this example is about dividing two sums. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the second term and the sum to infinity</h3>
+      <p>A geometric series has {m:u_2=6} and {m:S_(infinity)=27}. Find the possible values of a and r.</p>
+      <ol class="steps">
+        <li>{m:a*r=6}, so {m:a=frac(6, r)}. And {m:frac(a, 1-r)=27}.</li>
+        <li>Put in a: {m:frac(6, r(1-r))=27}, so {m:6=27r(1-r)} and {m:27r^2-27r+6=0}. Divide by 3: {m:9r^2-9r+2=0}.</li>
+        <li>Factorise: {m:(3r-1)(3r-2)=0}, so {m:r=frac(1, 3)} or {m:r=frac(2, 3)}.</li>
+        <li>Both have {m:abs(r) < 1}, so both are allowed. {m:r=frac(1, 3)} gives {m:a=18}. {m:r=frac(2, 3)} gives {m:a=9}. Check: {m:frac(18, 2/3)=27} and {m:frac(9, 1/3)=27}.</li>
+      </ol>
+      <!-- No figure: this example is about two equations. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a recurrence relation to the nth term</h3>
+      <p>A sequence has {m:u_1=48} and {m:u_(n+1)=0.5u_n}. Find {m:u_n} and the sum to infinity of the series.</p>
+      <ol class="steps">
+        <li>Each term is 0.5 times the term before, so the sequence is geometric with {m:a=48} and {m:r=0.5}.</li>
+        <li>{m:u_n=48*0.5^(n-1)}.</li>
+        <li>{m:abs(0.5) < 1}, so {m:S_(infinity)=frac(48, 0.5)=96}.</li>
+      </ol>
+      <!-- No figure: this example is about writing a rule from a recurrence relation. -->
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4*3^(n-1);4(3^(n-1));4*3^n/3;(4/3)*3^n;4/3*3^n" data-mode="exact">
+      <p class="qtext">A sequence has {m:u_1=4} and {m:u_(n+1)=3u_n}. Find {m:u_n}. Type only the expression, like 5*2^(n-1).</p>
+      <ol class="ladder"><li>The rule multiplies each term by the same number. What are a and r?</li><li>Test your rule with {m:n=1} and {m:n=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4*3^n;4(3^n)">Test it with {m:n=1}: this rule gives 12, not 4. The power should be {m:n-1}.</li>
+        <li data-if="4*3^n-1">Put brackets round the power: 4*3^(n-1). Without them, the 1 is taken away after the power.</li>
+        <li data-if="3*4^(n-1);3(4^(n-1))">You swapped a and r. The first term a is 4 and the multiplier r is 3.</li>
+      </ul>
+      <div class="solution"><p>{m:a=4} and {m:r=3}, so {m:u_n=4*3^(n-1)}. Check: {m:u_3=4*9=36}, and the rule gives {m:u_2=12} and {m:u_3=3*12=36}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A geometric series has {m:S_3=21} and {m:S_6=189}. Find r.</p>
+      <ol class="ladder"><li>The 4th to 6th terms are the first three terms multiplied by the same number. Use this to relate {m:S_6} and {m:S_3}.</li><li>Divide {m:S_6} by {m:S_3} and look at what is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the value of {m:r^3}. The question asks for r, so take the cube root.</li>
+        <li data-if="9">That is {m:frac(S_6, S_3)}, which equals {m:1+r^3}, not {m:r^3}. Take 1 away, and then take the cube root.</li>
+      </ul>
+      <div class="solution"><p>{m:S_6=S_3(1+r^3)}, so {m:189=21(1+r^3)} and {m:1+r^3=9}. So {m:r^3=8} and {m:r=2}. Check: {m:a*7=21} gives {m:a=3}, and {m:3*63=189}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">A geometric series has {m:u_2=2} and {m:S_(infinity)=8}. Find r.</p>
+      <ol class="ladder"><li>Write a in terms of r using {m:u_2}. Put it into {m:frac(a, 1-r)=8}.</li><li>Rearrange to a quadratic in r. Check the solution against {m:abs(r) < 1}.</li></ol>
+      <ul class="wrong"><li data-if="3/4;0.75">You used 2 as the first term. 2 is the second term, so {m:a*r=2}, and a is not 2.</li></ul>
+      <div class="solution"><p>{m:a=frac(2, r)}, so {m:frac(2, r(1-r))=8} and {m:2=8r(1-r)}. Then {m:8r^2-8r+2=0}, which is {m:4r^2-4r+1=0}, so {m:(2r-1)^2=0} and {m:r=frac(1, 2)}. {m:abs(frac(1, 2)) < 1}, so it is allowed. Then {m:a=4}, and {m:frac(4, 1/2)=8}.</p></div>
+    </div>
+    <div class="q" data-answers="100*0.8^(n-1);125*0.8^n;125(0.8^n);100(0.8)^(n-1);100(0.8^(n-1));100*(4/5)^(n-1);100(4/5)^(n-1)" data-mode="exact">
+      <p class="qtext">Find {m:u_n} for the geometric sequence 100, 80, 64, &hellip; Type only the expression, like 7*2^(n-1).</p>
+      <ol class="ladder"><li>Find r by dividing a term by the one before it.</li><li>Test your rule with {m:n=1} and {m:n=3}.</li></ol>
+      <ul class="wrong"><li data-if="100*0.8^n;100(0.8^n);100*(4/5)^n;100(4/5)^n">Test it with {m:n=1}: this rule gives 80, not 100. The power should be {m:n-1}.</li><li data-if="100*0.8^n-1">Put brackets round the power: 100*0.8^(n-1). Without them, the 1 is taken away after the power.</li></ul>
+      <div class="solution"><p>{m:r=frac(80, 100)=0.8}, so {m:u_n=100*0.8^(n-1)}. Check: {m:u_3=100*0.64=64}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Priya says:</b> the series {m:1+3+9+27+"..."} has sum to infinity {m:frac(1, 1-3)=-frac(1, 2)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The ratio is 3, which is not between &minus;1 and 1, so the series has no sum to infinity</li>
+        <li data-why="The arithmetic is right: 1 divided by (1 - 3) is -1/2. The mistake is to use the formula at all, because the formula needs the size of r to be less than 1.">The arithmetic is wrong, because 1 &divide; (1 &minus; 3) is not &minus;1/2</li>
+        <li data-why="Changing the sign does not help. The formula is a divided by (1 - r), and here r = 3, which is not between -1 and 1, so the series has no sum to infinity at all.">The denominator should be 1 + 3, so the sum to infinity is 1/4</li>
+      </ul>
+      <ol class="ladder"><li>Work out r and check the condition for the formula.</li><li>Work out the first few sums: 1, 4, 13, &hellip;</li></ol>
+      <div class="solution"><p>{m:r=3} and {m:abs(r)=3}, which is not less than 1. The sums 1, 4, 13, 40, &hellip; grow without limit, so the series is divergent and has no sum to infinity.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sam says:</b> for {m:4+8+16+"..."}, {m:S_6=frac(4(1-2^6), 1-2)}, which he works out as {m:4*(-63)=-252}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>1 &minus; 2 is &minus;1, not 1, so the answer is &minus;252 divided by &minus;1, which is 252</li>
+        <li data-why="Check the power: 2 to the power 6 is 64, so 1 - 64 is -63. That part of the working is right.">2 to the power 6 is not 64</li>
+        <li data-why="The formula is right for r = 2. Using the other form, 4(2^6 - 1) divided by (2 - 1), also gives 252.">The formula cannot be used when r is bigger than 1</li>
+      </ul>
+      <ol class="ladder"><li>Check each part of the fraction. Look at the denominator.</li><li>The sum of six positive terms cannot be negative.</li></ol>
+      <div class="solution"><p>{m:1-r=1-2=-1}. So {m:S_6=frac(4*(-63), -1)=252}. Check by adding: {m:4+8+16+32+64+128=252}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> the nth term of 5, 10, 20, &hellip; is {m:5*2^n}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The power should be n &minus; 1. For n = 1, the rule gives 10, but the first term is 5</li>
+        <li data-why="The common ratio is 2, since 10 divided by 5 is 2. The mistake is in the power, not the ratio.">The common ratio should be 5, not 2</li>
+        <li data-why="Nothing is wrong with using n in a power, but it must be n - 1. Putting n = 1 gives 5 times 2 = 10, which is not the first term.">Nothing, because the rule gives the right terms</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:n=1} into the rule.</li><li>Compare the answer with the first term.</li></ol>
+      <div class="solution"><p>{m:5*2^1=10}, but the first term is 5. The first term has had no multiplications by r, so the power is {m:n-1}. The correct rule is {m:u_n=5*2^(n-1)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Maya says:</b> to solve {m:0.5^n < 0.01}, take logarithms to get {m:n < frac(ln 0.01, ln 0.5)=6.64}, so the largest n is 6. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>ln 0.5 is negative, so dividing by it flips the inequality. It should be n &gt; 6.64, so the smallest n is 7</li>
+        <li data-why="The calculator value is right: ln 0.01 divided by ln 0.5 is about 6.64. The mistake is the direction of the inequality.">ln 0.01 divided by ln 0.5 is not 6.64</li>
+        <li data-why="Test it: 0.5 to the power 6 is 0.0156, which is bigger than 0.01. So n = 6 does not satisfy the inequality.">Nothing, because 0.5 to the power 6 is less than 0.01</li>
+      </ul>
+      <ol class="ladder"><li>Check the sign of {m:ln 0.5}.</li><li>Test {m:n=6} in the original inequality.</li></ol>
+      <div class="solution"><p>{m:0.5^6=0.0156}, which is not less than 0.01, so {m:n=6} is not a solution. {m:ln 0.5} is negative, so dividing flips the inequality: {m:n > 6.64}. The smallest whole number is 7, and {m:0.5^7=0.0078}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="16" data-mode="exact">
+      <p class="qtext">A geometric sequence has first term 2 and common ratio {m:sqrt(2)}. Find {m:u_7}. Give an exact answer.</p>
+      <ol class="ladder"><li>Use {m:u_n=a*r^(n-1)}. The power of {m:sqrt(2)} is even.</li><li>{m:(sqrt(2))^2=2}. Use this to write {m:(sqrt(2))^k} as a power of 2.</li></ol>
+      <ul class="wrong"><li data-if="16sqrt(2);16sqrt2;16*sqrt(2)">You used the power 7. The 7th term has {m:n-1=6} multiplications by r.</li></ul>
+      <div class="solution"><p>{m:u_7=2*(sqrt(2))^6=2*8=16}, because {m:(sqrt(2))^6=((sqrt(2))^2)^3=2^3=8}.</p></div>
+    </div>
+    <div class="q" data-answers="25/32" data-mode="value">
+      <p class="qtext">Find {m:u_8} of the geometric sequence 100, 50, 25, &hellip; Give your answer as a fraction.</p>
+      <ol class="ladder"><li>Find r. Then use {m:u_n=a*r^(n-1)} with {m:n=8}.</li><li>Write the answer as a fraction.</li></ol>
+      <ul class="wrong">
+        <li data-if="25/16;1.5625">That is {m:u_7}. The question asks for {m:u_8}, which is half of it.</li>
+        <li class="rounded" data-if="0.78;0.781">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li>
+      </ul>
+      <div class="solution"><p>{m:r=frac(1, 2)}, so {m:u_8=100*(frac(1, 2))^7=frac(100, 128)=frac(25, 32)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2;1.5" data-mode="value">
+      <p class="qtext">Find the sum to infinity of {m:1+frac(1, 3)+frac(1, 9)+"..."}</p>
+      <ol class="ladder"><li>Find r, and check that {m:abs(r) < 1}.</li><li>Put the values into {m:frac(a, 1-r)}, and divide by a fraction by multiplying by its reciprocal.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3">That is the value of {m:1-r}. Divide a by it.</li>
+        <li data-if="3">You divided by r instead of {m:1-r}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=frac(1, 3)}, and {m:abs(r) < 1}. {m:S_(infinity)=frac(1, 1-frac(1, 3))=frac(1, 2/3)=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">A geometric series has first term 12 and sum to infinity 18. Find r.</p>
+      <ol class="ladder"><li>Write {m:frac(12, 1-r)=18}, and solve for {m:1-r} first.</li><li>Then find r, and check that {m:abs(r) < 1}.</li></ol>
+      <ul class="wrong"><li data-if="2/3">That is the value of {m:1-r}. The question asks for r.</li><li class="rounded" data-if="0.33;0.333;0.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution"><p>{m:12=18(1-r)}, so {m:1-r=frac(2, 3)} and {m:r=frac(1, 3)}. {m:abs(frac(1, 3)) < 1}, so the series converges.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Find the sum of the first 10 terms of the geometric series {m:3-3+3-3+"..."}</p>
+      <ol class="ladder"><li>Find r. Then use the formula for {m:S_n}, which needs {m:r != 1}.</li><li>Check by pairing up the terms.</li></ol>
+      <ul class="wrong"><li data-if="30">That would be 10 terms that are all {m:+3}. The terms alternate in sign, and each pair {m:3-3} adds to 0.</li></ul>
+      <div class="solution"><p>{m:r=-1}, so {m:S_10=frac(3(1-(-1)^10), 1-(-1))=frac(3*0, 2)=0}. Check: the 10 terms make 5 pairs, and each pair adds to 0.</p></div>
+    </div>
+    <div class="q" data-answers="186" data-mode="value">
+      <p class="qtext">A geometric sequence has first term 6 and third term 24. Every term is positive. Find the sum of the first 5 terms.</p>
+      <ol class="ladder"><li>Find r from {m:u_3=a*r^2}. Use &ldquo;every term is positive&rdquo; to choose r.</li><li>Then use the formula for {m:S_5}.</li></ol>
+      <ul class="wrong"><li data-if="66">You used {m:r=-2}. That gives 6, {m:-12}, 24, so the terms are not all positive. Use {m:r=2}.</li></ul>
+      <div class="solution"><p>{m:6r^2=24}, so {m:r^2=4} and {m:r=2}, because every term is positive. {m:S_5=frac(6(2^5-1), 2-1)=6*31=186}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the series {m:2+6+18+"..."} is true?</p>
+      <ul class="options">
+        <li data-correct>The sum of the first n terms is 3 to the power n, minus 1</li>
+        <li data-why="The ratio is 3, so the size of r is not less than 1. The sum 2 divided by (1 - 3), which is -1, is not a sum to infinity, because the series has none.">The sum to infinity is &minus;1, because 2 divided by (1 &minus; 3) is &minus;1</li>
+        <li data-why="This is the numerator before dividing by r - 1, which is 2. S_n = 2(3^n - 1) divided by 2, so the 2 cancels.">The sum of the first n terms is 2 times (3 to the power n, minus 1)</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:S_n} with {m:a=2} and {m:r=3}.</li><li>Simplify the fraction.</li></ol>
+      <div class="solution"><p>{m:S_n=frac(2(3^n-1), 3-1)=3^n-1}. The series has no sum to infinity, because {m:r=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or fact.</p>
+    <div class="q" data-answers="4/3" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] The numbers {m:x+3}, {m:x+6} and {m:2x+4} are the first three terms of a geometric sequence. All the terms are positive. Find the common ratio. Give your answer as a fraction.</p>
+      <ol class="ladder"><li>The ratio of the second term to the first equals the ratio of the third term to the second. Write this as an equation in x.</li><li>Solve the quadratic equation, then use &ldquo;all the terms are positive&rdquo; to choose x.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is the ratio when {m:x=-4}, but then the terms are {m:-1}, 2 and {m:-4}, which are not all positive.</li>
+        <li data-if="3/4;0.75">You divided the first term by the second. The ratio is the later term divided by the earlier term.</li>
+        <li data-if="6">That is the value of x. The question asks for the common ratio.</li>
+        <li class="rounded" data-if="1.33;1.333;1.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(x+6, x+3)=frac(2x+4, x+6)}, so {m:(x+6)^2=(x+3)(2x+4)}. Expand: {m:x^2+12x+36=2x^2+10x+12}, so {m:x^2-2x-24=0} and {m:(x-6)(x+4)=0}. So {m:x=6} or {m:x=-4}. For {m:x=-4} the terms are {m:-1}, 2 and {m:-4}, which are not all positive, so {m:x=6}. The terms are 9, 12 and 16, and {m:r=frac(12, 9)=frac(4, 3)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:(x+6)^2=(x+3)(2x+4)}</li>
+          <li><b>M1</b> for a correct quadratic and its solutions</li>
+          <li><b>B1</b> for rejecting {m:x=-4}, with a reason</li>
+          <li><b>A1</b> for {m:r=frac(4, 3)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="16+16sqrt(3);16sqrt(3)+16;16(1+sqrt(3));16(sqrt(3)+1)" data-mode="exact" data-marks="4">
+      <p class="qtext">[4 marks] A geometric series has first term 4 and common ratio {m:sqrt(3)}. Find the sum of the first 4 terms. Give your answer in the form {m:p+q*sqrt(3)}, where p and q are integers. Type it like 5+2sqrt(3).</p>
+      <ol class="ladder"><li>Use the form {m:frac(a(r^n-1), r-1)}. Work out {m:r^4} first.</li><li>The denominator has a surd. Rationalise it by multiplying the numerator and denominator by the conjugate. See <a href="indices-surds.html">Indices and surds</a>.</li></ol>
+      <ul class="wrong">
+        <li data-if="32+32sqrt(3);32sqrt(3)+32">{m:(sqrt(3)-1)(sqrt(3)+1)=3-1=2}, so the numerator is divided by 2. You divided by 1.</li>
+        <li data-if="-16-16sqrt(3);-16sqrt(3)-16">You used the denominator {m:1-sqrt(3)} with the numerator {m:r^n-1}. The denominator of {m:frac(a(1-r^n), 1-r)} goes with the numerator {m:1-r^n}, and a mixed pair changes the sign.</li>
+        <li class="rounded" data-if="43.7;43.71">That is the right size, but the question asks for the exact form {m:p+q*sqrt(3)}. Leave the surd in your answer.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r^4=(sqrt(3))^4=9}. {m:S_4=frac(4(9-1), sqrt(3)-1)=frac(32, sqrt(3)-1)}. Multiply the numerator and denominator by {m:sqrt(3)+1}: {m:frac(32(sqrt(3)+1), (sqrt(3))^2-1)=frac(32(sqrt(3)+1), 2)=16+16sqrt(3)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:frac(4(9-1), sqrt(3)-1)} or an equivalent</li>
+          <li><b>M1</b> for multiplying the numerator and denominator by {m:sqrt(3)+1}</li>
+          <li><b>A1</b> for a denominator of 2</li>
+          <li><b>A1</b> for {m:16+16sqrt(3)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A geometric series has first term 4 and common ratio 1.5. Find the smallest value of n for which {m:S_n > 100000}.</p>
+      <ol class="ladder"><li>Write {m:S_n} in a form with {m:1.5^n}. Rearrange the inequality to make {m:1.5^n} the subject.</li><li>Take logarithms. Then round in the right direction, and check {m:S_n} for your answer and for one less.</li></ol>
+      <ul class="wrong"><li data-if="23">{m:S_23=89774} to the nearest whole number, which is not more than 100 000. The inequality is {m:n > 23.27}, so the smallest whole number is 24.</li></ul>
+      <div class="solution">
+        <p>{m:S_n=frac(4(1.5^n-1), 0.5)=8(1.5^n-1)}. {m:8(1.5^n-1) > 100000} gives {m:1.5^n > 12501}. Take logarithms: {m:n > frac(ln 12501, ln 1.5)=23.27}. The smallest whole number is 24. Check: {m:S_23=89774} and {m:S_24=134665}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:S_n=8(1.5^n-1)}</li>
+          <li><b>M1</b> for {m:1.5^n > 12501}</li>
+          <li><b>M1</b> for taking logarithms</li>
+          <li><b>A1</b> for {m:n=24}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="5">
+      <p class="qtext">[5 marks] A geometric series has first term 6 and common ratio {m:frac(x, 4)}. Given that the series converges to 8, find the value of x.</p>
+      <ol class="ladder"><li>Write the sum to infinity with {m:r=frac(x, 4)}, and make it equal to 8.</li><li>Multiply out to get an equation in x, then check the condition for the series to converge.</li></ol>
+      <ul class="wrong"><li data-if="3">You set {m:frac(x, 4)} equal to {m:frac(3, 4)}. But {m:frac(3, 4)} is {m:1-frac(x, 4)}, so {m:frac(x, 4)=frac(1, 4)}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(6, 1-x/4)=8}, so {m:6=8(1-frac(x, 4))=8-2x}. So {m:2x=2} and {m:x=1}. Check: {m:r=frac(1, 4)}, and {m:abs(frac(1, 4)) < 1}, so the series converges. {m:frac(6, 3/4)=8}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:frac(6, 1-x/4)=8}</li>
+          <li><b>M1</b> for removing the fraction correctly, to give {m:6=8-2x}</li>
+          <li><b>A1</b> for {m:x=1}</li>
+          <li><b>B1</b> for the condition for convergence, {m:-1 < frac(x, 4) < 1}, so {m:-4 < x < 4}</li>
+          <li><b>B1</b> for checking that {m:x=1} meets it: {m:r=frac(1, 4)} and {m:abs(frac(1, 4)) < 1}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] A company makes a profit of &pound;40 000 in year 1. The profit then rises by 8% each year. Find the first year in which the profit is greater than &pound;100 000.</p>
+      <ol class="ladder"><li>The profit in year n is the nth term of a geometric sequence. Find a and r.</li><li>Write an inequality in n. Take logarithms, and check your answer by working out the profits in two consecutive years.</li></ol>
+      <ul class="wrong"><li data-if="12">The profit in year 12 is about &pound;93 266, which is not more than &pound;100 000. The inequality is {m:n-1 > 11.9}, so the first year is the 13th.</li></ul>
+      <div class="solution">
+        <p>{m:u_n=40000*1.08^(n-1)}. {m:40000*1.08^(n-1) > 100000} gives {m:1.08^(n-1) > 2.5}, so {m:n-1 > frac(ln 2.5, ln 1.08)=11.9}. So {m:n-1 >= 12} and {m:n >= 13}. Check: {m:u_12=93266} and {m:u_13=100727}, both to the nearest pound.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:r=1.08} and {m:a=40000}</li>
+          <li><b>M1</b> for {m:1.08^(n-1) > 2.5}</li>
+          <li><b>M1</b> for taking logarithms</li>
+          <li><b>A1</b> for year 13</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4/11" data-mode="value" data-marks="3">
+      <p class="qtext">[3 marks] Write 0.363636&hellip; as a fraction. Show that the series you use converges.</p>
+      <ol class="ladder"><li>Write the decimal as {m:0.36+0.0036+"..."}. What are a and r?</li><li>State why the series converges, then use the formula for the sum to infinity.</li></ol>
+      <ul class="wrong"><li data-if="9/25;36/100;0.36">0.36 is not exact. The decimal keeps repeating, so you add infinitely many terms, and the answer is a fraction.</li><li class="rounded" data-if="0.364;0.3636;0.36364">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <div class="solution">
+        <p>{m:0.363636"..."=0.36+0.0036+0.000036+"..."}. This is geometric with {m:a=0.36} and {m:r=0.01}. {m:abs(0.01) < 1}, so the series converges. {m:S_(infinity)=frac(0.36, 0.99)=frac(36, 99)=frac(4, 11)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:a=0.36} and {m:r=0.01}</li>
+          <li><b>B1</b> for {m:abs(r) < 1}, so the series converges</li>
+          <li><b>A1</b> for {m:frac(4, 11)}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The power is {m:n-1} because the first term has had no multiplications.</b> To get from {m:u_1} to {m:u_n} you multiply by r exactly {m:n-1} times. That is why {m:u_n=a*r^(n-1)}.</li>
+      <li><b>The subtraction in the proof cancels almost everything.</b> {m:S_n} and {m:r*S_n} contain the same terms, except that {m:S_n} has an extra {m:a} at the start and {m:r*S_n} has an extra {m:a*r^n} at the end. Subtracting leaves only those two, which is why the formula has {m:a} and {m:a*r^n} in it.</li>
+      <li><b>The formula divides by {m:1-r}, so {m:r=1} needs its own rule.</b> When {m:r=1} every term is a, so the sum of n terms is {m:n*a}.</li>
+      <li><b>The sum to infinity needs {m:abs(r) < 1} so that {m:r^n} shrinks.</b> {m:S_n=frac(a, 1-r)-frac(a*r^n, 1-r)}. The second part goes to 0 only when {m:r^n} does. If {m:abs(r) >= 1}, it does not, and there is no limit.</li>
+      <li><b>The sum to infinity is a limit.</b> No sum {m:S_n} ever equals it, but the sums get as close as you like. That is what convergent means in Sequences.</li>
+      <li><b>A logarithm undoes a power, and the sign of {m:ln r} decides the direction.</b> {m:ln} is increasing, so taking {m:ln} of both sides of an inequality between positive numbers keeps the direction. Dividing by {m:ln r} flips it when {m:ln r} is negative, which happens when {m:0 < r < 1}.</li>
+      <li><b>A repeated percentage change is a multiplication.</b> A rise of p% is a multiplication by {m:1+frac(p, 100)}. Doing it again is another multiplication, so the values form a geometric sequence.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the power n instead of {m:n-1} in {m:u_n=a*r^(n-1)}. Test your rule with {m:n=1}.</li>
+      <li>Subtracting to find the ratio. The ratio comes from dividing: later term over earlier term.</li>
+      <li>Raising the product to the power: {m:a*r^(n-1)} is not {m:(a*r)^(n-1)}.</li>
+      <li>Forgetting that a negative ratio makes the signs alternate, and that {m:(-2)^3} is negative.</li>
+      <li>Losing a solution when {m:r^2=c}. There are two values, {m:r=sqrt(c)} and {m:r=-sqrt(c)}, unless the question rules one out.</li>
+      <li>Using the wrong form of the formula, such as the numerator {m:1-r^n} with the denominator {m:r-1}.</li>
+      <li>Using {m:frac(a(1-r^n), 1-r)} when {m:r=1}. The denominator is 0, so use {m:n*a}.</li>
+      <li>Taking away {m:S_p} instead of {m:S_(p-1)} when summing the pth to the qth terms.</li>
+      <li>Using {m:S_(infinity)=frac(a, 1-r)} without checking {m:abs(r) < 1}.</li>
+      <li>Forgetting to flip the inequality when you divide by {m:ln r} and r is between 0 and 1.</li>
+      <li>Rounding n the wrong way, or not checking the answer with the terms or sums at n and one less.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="series-geometric">
+      <li><label><input type="checkbox"> find the common ratio, and use {m:u_n=a*r^(n-1)} to find a term</label></li>
+      <li><label><input type="checkbox"> find a and r from two terms, and say when there are two possible values of r</label></li>
+      <li><label><input type="checkbox"> use the condition for three numbers to be consecutive terms of a geometric sequence</label></li>
+      <li><label><input type="checkbox"> use {m:S_n} to find a sum, a first term, or a ratio</label></li>
+      <li><label><input type="checkbox"> write the proof of the sum formula</label></li>
+      <li><label><input type="checkbox"> say when a geometric series converges, and find its sum to infinity</label></li>
+      <li><label><input type="checkbox"> find the values of x for which a series converges, and write a recurring decimal as a fraction</label></li>
+      <li><label><input type="checkbox"> use logarithms and inequalities to find the smallest n for a term or a sum</label></li>
+      <li><label><input type="checkbox"> build a model of repeated percentage change, and say where the model stops being sensible</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    <h2>Where this goes next</h2>
+    <p>Everything on this page prepares for Further Pure and for university. The geometric series {m:1+x+x^2+x^3+"..."} has the sum to infinity {m:frac(1, 1-x)} when {m:abs(x) < 1}. It is the first example of a power series. In the topic on binomial expansions with fractional and negative powers, the expansion of {m:(1-x)^(-1)} is this series, and the condition {m:abs(x) < 1} becomes its range of validity. In Further Pure, Maclaurin series write functions such as {m:e^x} and {m:sin x} as power series, and you ask for which x they converge. At university, the set of x where a power series converges has a size called the radius of convergence, and the ratio test finds it by comparing a series with a geometric series. Geometric series also appear in finance, for loans and pensions, and in statistics, where the probabilities in a geometric distribution add up to 1 because they form a geometric series.</p>
+    <p class="practise-it">Practise it with <a href="mixed-sequences-series.html">Mixed problems: sequences and series</a>.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>

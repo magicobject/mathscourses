@@ -1,0 +1,310 @@
+# Every change in this repo gets its own branch and PR (see CLAUDE.md's
+# "Branch and PR workflow") — nobody, including Claude Code, merges their
+# own PR directly any more. This workflow is the "SiteAdmin/Claude API"
+# merge actor: it re-runs the repo's own test gate and audit against the PR
+# head — nothing ever merges on a self-report — then merges, holds, or asks
+# the owner, depending on this repo's AUTO_MERGE_LEVEL and the PR's risk tier.
+#
+# AUTO_MERGE_LEVEL (repo variable, Settings -> Actions -> Variables; unset
+# is treated as "never", so an unconfigured repo fails safe):
+#   always   - merge once the gate is green. No risk judgement.
+#   standard - simple tier merges once green; complex tier needs an
+#              explicit human approval on top of a green gate; gnarly
+#              tier never auto-merges.
+#   careful  - only a green-gated SIMPLE-tier PR auto-merges; anything
+#              else holds for the owner.
+#   never    - always holds for the owner, whatever the gate says.
+#
+# Risk tier comes from a label Claude applies when opening the PR:
+# risk:simple, risk:complex or risk:gnarly (missing/unrecognised defaults
+# to complex, not simple — fail safe). Dependabot PRs carry no such label,
+# so the tier is derived from the version bump itself: patch/minor is
+# simple, major is complex; gnarly is never inferred for a Dependabot PR,
+# only applied by hand after a look.
+#
+# Only applies to this same repository's own claude/* or dependabot/*
+# branches — a PR from anywhere else (an external fork, anyone else's
+# branch) is untouched by this workflow and goes through ordinary review.
+#
+# Actions pinned to exact commits, same convention as vuln-watch.yml.
+# Dependabot (.github/dependabot.yml) proposes updates to these pins.
+
+name: Auto-merge Claude Code PRs
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: claude-pr-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Which tests this PR needs (scripts/test-scope.mjs, agreed with the owner on 1 Dec 2026): a PR that touches only one
+  # course runs that course's browser tests; anything shared runs them all; docs only runs none.
+  scope:
+    if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      course: ${{ steps.scope.outputs.course }}
+      playwright: ${{ steps.scope.outputs.playwright }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Work out which tests this PR needs
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git diff --name-only "$(git merge-base "$BASE_SHA" "$HEAD_SHA")" "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          node scripts/test-scope.mjs "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
+
+  # The browser tests, split four ways so they run at the same time (the whole suite outgrew one 20-minute job
+  # in Dec 2026). Each shard builds the site, then runs its quarter; Playwright splits by test file.
+  tests:
+    needs: scope
+    if: needs.scope.outputs.playwright != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          cache: npm
+
+      # Same cache as volunteer-edit.yml: keeps the Playwright browser
+      # download (the slowest, least predictable step) off the critical
+      # path on a cache hit.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: node scripts/build.mjs
+
+      - name: Browser tests, shard ${{ matrix.shard }} of 4
+        env:
+          WM_ALREADY_BUILT: '1'
+          SCOPE: ${{ needs.scope.outputs.playwright }}
+        run: |
+          if [[ "$SCOPE" == "all" ]]; then filters=(); else read -ra filters <<<"$SCOPE"; fi
+          npx playwright test "${filters[@]}" --shard=${{ matrix.shard }}/4
+
+  # The unit tests (they read the built pages) and the security audit.
+  unit-and-audit:
+    if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          cache: npm
+
+      - run: npm ci
+
+      - run: node scripts/build.mjs
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Security audit
+        run: npm audit --omit=dev
+
+  # The merge decision. It runs after every shard and the unit tests, even when one failed, so a failure is held
+  # (with a note) rather than silently skipped. Its name stays "gate", the check every PR shows.
+  gate:
+    needs: [scope, tests, unit-and-audit]
+    # !cancelled(), not always(): a run cancelled by a newer push or label event is superseded, so it must not post a
+    # hold note or turn the check red; the newer run decides.
+    if: ${{ !cancelled() && (startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Fail the gate if any test job did not pass
+        id: tests
+        continue-on-error: true
+        env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          PLAYWRIGHT_SCOPE: ${{ needs.scope.outputs.playwright }}
+          TESTS_RESULT: ${{ needs.tests.result }}
+          UNIT_RESULT: ${{ needs.unit-and-audit.result }}
+        run: |
+          echo "scope: $PLAYWRIGHT_SCOPE ($SCOPE_RESULT), browser tests: $TESTS_RESULT, unit tests and audit: $UNIT_RESULT"
+          [[ "$SCOPE_RESULT" == "success" && "$UNIT_RESULT" == "success" ]] || exit 1
+          # Docs-only PRs skip the browser tests on purpose; anything else must pass them.
+          if [[ "$PLAYWRIGHT_SCOPE" == "none" ]]; then [[ "$TESTS_RESULT" == "skipped" ]]; else [[ "$TESTS_RESULT" == "success" ]]; fi
+
+      # The audit runs in unit-and-audit; its result is part of the step above.
+      - name: Security audit result
+        id: audit
+        continue-on-error: true
+        env:
+          UNIT_RESULT: ${{ needs.unit-and-audit.result }}
+        run: '[[ "$UNIT_RESULT" == "success" ]]'
+
+      - name: Work out this repo's auto-merge level
+        id: level
+        env:
+          RAW_LEVEL: ${{ vars.AUTO_MERGE_LEVEL }}
+        run: |
+          level="$RAW_LEVEL"
+          case "$level" in
+            always|standard|careful|never) ;;
+            *) level="never" ;;
+          esac
+          echo "level=$level" >> "$GITHUB_OUTPUT"
+
+      - name: Work out this PR's risk tier
+        id: tier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [[ "$HEAD_REF" == dependabot/* ]]; then
+            title=$(gh pr view "$PR_NUMBER" --json title -q '.title')
+            # Dependabot's own title shape: "Bump <name> from <old> to <new>".
+            old_major=$(echo "$title" | grep -oP 'from \K[0-9]+' | head -1 || true)
+            new_major=$(echo "$title" | grep -oP 'to \K[0-9]+' | head -1 || true)
+            if [[ -n "$old_major" && -n "$new_major" && "$old_major" == "$new_major" ]]; then
+              tier=simple
+            else
+              tier=complex
+            fi
+          else
+            labels=$(gh pr view "$PR_NUMBER" --json labels -q '.labels[].name')
+            if grep -qx 'risk:simple' <<<"$labels"; then
+              tier=simple
+            elif grep -qx 'risk:gnarly' <<<"$labels"; then
+              tier=gnarly
+            else
+              tier=complex
+            fi
+          fi
+          echo "tier=$tier" >> "$GITHUB_OUTPUT"
+
+      - name: Check for a human approval
+        id: approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          approved=$(gh pr view "$PR_NUMBER" --json reviews \
+            -q '[.reviews[] | select(.state == "APPROVED" and .author.login != "github-actions")] | length > 0')
+          echo "approved=$approved" >> "$GITHUB_OUTPUT"
+
+      - name: Decide merge, hold, or ask the owner
+        id: decide
+        env:
+          LEVEL: ${{ steps.level.outputs.level }}
+          TIER: ${{ steps.tier.outputs.tier }}
+          APPROVED: ${{ steps.approval.outputs.approved }}
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+        run: |
+          action=hold
+          if [[ "$TESTS_OUTCOME" == "success" && "$AUDIT_OUTCOME" == "success" ]]; then
+            gate_ok=true
+          else
+            gate_ok=false
+          fi
+          reason="level: $LEVEL, tier: $TIER, tests: $TESTS_OUTCOME, audit: $AUDIT_OUTCOME"
+          if [[ "$gate_ok" == "true" ]]; then
+            case "$LEVEL" in
+              always) action=merge ;;
+              standard)
+                if [[ "$TIER" == "simple" ]]; then
+                  action=merge
+                elif [[ "$TIER" == "complex" && "$APPROVED" == "true" ]]; then
+                  action=merge
+                else
+                  reason="$reason, approved: $APPROVED"
+                fi
+                ;;
+              careful)
+                if [[ "$TIER" == "simple" ]]; then action=merge; fi
+                ;;
+              never) ;;
+            esac
+          fi
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+
+      # A direct merge via gh, not `gh pr merge --auto` — the decision step
+      # above is the gate; there's no branch-protection required-status-check
+      # to defer to here, and we want deletion to happen in the same step.
+      - name: Merge and delete the branch if the decision says so
+        if: steps.decide.outputs.action == 'merge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr merge --squash --delete-branch "$PR_NUMBER"
+
+      - name: Leave a note if held for review
+        if: steps.decide.outputs.action != 'merge' && steps.tier.outputs.tier != 'gnarly'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REASON: ${{ steps.decide.outputs.reason }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body "Held for review — $REASON. See this run's logs for the specific reason. Left open rather than merged, closed or deleted."
+
+      # Gnarly never auto-merges regardless of gate or level, and always
+      # asks the owner by name — a plain PR comment doesn't notify him of his
+      # own account's activity, but an @-mention from github-actions[bot]
+      # does (same trick as siteadmin's notify-auto-fix-pr.yml).
+      - name: Ask the owner, for a gnarly change
+        if: steps.tier.outputs.tier == 'gnarly'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REASON: ${{ steps.decide.outputs.reason }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body "@magicobject this PR is tagged gnarly and needs your own look before it merges, whatever the gate says ($REASON). See the PR description for the overview and why it was referred."
+
+      # Last, so the hold note and the "ask the owner" mention above still run: the gate check itself goes red when the
+      # tests or audit failed. (Before Dec 2026 it showed green even then, and only the bot's note said otherwise.)
+      - name: Fail the gate check if the tests or audit failed
+        if: steps.tests.outcome != 'success' || steps.audit.outcome != 'success'
+        env:
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+        run: |
+          echo "tests: $TESTS_OUTCOME, audit: $AUDIT_OUTCOME"
+          exit 1

@@ -1,0 +1,427 @@
+// Figures for the Reciprocal and inverse trigonometric functions topic page
+// (src/pages/courses/a-level/trig-reciprocal-inverse.html).
+//
+// Every curve is drawn FROM the function listed for it in CURVES, and every marked point, segment and guide line is drawn
+// from the numbers listed in ITEMS, so a picture cannot disagree with its equation. Each picture is a sketch: no grid and no
+// scale numbers. What matters is marked on the picture itself, with its coordinates. The equation of each curve sits in a
+// key above the graph, so no label sits on a curve. A horizontal line that stands for the right-hand side of an equation
+// is a dashed guide with its equation written beside it, and a dashed vertical guide marks an asymptote.
+//
+// The graphs of sec, cosec and cot use degrees on the x-axis, as the lessons do. The graphs of the inverse functions
+// use radians on both axes. The pictures of arcsin and arccos use the same scale each way, so the reflection in the line
+// y = x is exact. The picture of arctan is stretched upwards so that its two asymptotes can be seen.
+//
+// test/alevel-trig-reciprocal-inverse.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each marked point, each
+// segment and each guide line against the page's own numbers, and checks that every label is nearest its own item.
+import { plane, label } from '../figure-lib.mjs';
+
+const DEG = String.fromCharCode(0xb0); // kept out of the source so the file stays plain ASCII
+const THETA = String.fromCharCode(0x3b8);
+const PI = String.fromCharCode(0x3c0);
+const MINUS = String.fromCharCode(0x2212);
+
+/** The size and range of each picture, kept so a test can turn a pixel back into graph coordinates. */
+export const GEOM = {};
+/** The curves of each picture in the order they are drawn: { name, cls, fn, from, to }. An arc of a circle also records { arc: { r, a0, a1 } }. */
+export const CURVES = {};
+/** What is marked on each picture: { name, kind: 'point', x, y, text }, { name, kind: 'hline', y, text }, { name, kind: 'vline', x, text }, { name, kind: 'seg', x1, y1, x2, y2, text } or { name, kind: 'tag', x, y, text }. */
+export const ITEMS = {};
+
+const W = 600; // a narrow picture, so the labels are drawn large when it is scaled down to a phone
+const LEFT = 64;
+const RIGHT = 48;
+const BOTTOM = 52;
+const ROW = 46; // the height of one row of the key above the graph
+const SAMPLES = 6000; // how finely the placement (and the test) walk along each curve
+const CHAR = 14; // the width allowed for one character of a label (the test allows 13, so there is a margin)
+const f2 = (n) => (Math.round(n * 100) / 100).toString();
+
+/** What each picture still has to place: its marked points, its guide-line labels, its segment labels, and the boxes already taken. */
+const PENDING = {};
+
+/** A plane with no grid and no scale numbers, and a key above it of `rows` lines. `height` is fixed, or worked out from `equal`. */
+function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height, equal = false, ylabel = 'y' }) {
+  const top = 64 + ROW * (rows - 1) + 46;
+  const plotW = W - LEFT - RIGHT;
+  const h = height ? height : equal ? Math.round(top + BOTTOM + (plotW * (ymax - ymin)) / (xmax - xmin)) : 520;
+  GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
+  CURVES[id] = [];
+  ITEMS[id] = [];
+  PENDING[id] = { points: [], levels: [], vlevels: [], segs: [], tags: [], taken: [] };
+  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, ylabel });
+}
+
+/** A key row: a sample of how a curve is drawn, then what it is. */
+function keyRow(p, id, row, cls, text) {
+  const y = 40 + ROW * row;
+  const x = cls ? LEFT + 72 : LEFT; // a statement (no sample line) starts at the left edge
+  if (cls) p.raw(`<line class="${cls}" x1="${LEFT}" y1="${y - 8}" x2="${LEFT + 56}" y2="${y - 8}"/>`);
+  p.note(x, y, text, { cls: 'alt' });
+  PENDING[id].taken.push({ x0: x, x1: x + text.length * CHAR, y0: y - 26, y1: y + 8 });
+}
+
+/** Draw curves from their functions, and remember them for the test. */
+function draw(p, id, curves) {
+  for (const c of curves) {
+    const g = GEOM[id];
+    const from = c.from ?? g.xmin;
+    const to = c.to ?? g.xmax;
+    CURVES[id].push({ name: c.name, cls: c.cls ?? 'curve', fn: c.fn, from, to, ...(c.arc ? { arc: c.arc } : {}) });
+    p.curve(c.fn, { cls: c.cls ?? 'curve', from, to, samples: c.arc ? 600 : 360 });
+  }
+}
+
+const upperArc = (r) => (x) => Math.sqrt(Math.max(0, r * r - x * x));
+/** The arc of the circle of radius r about the origin from angle a0 to angle a1 (0 <= a0 < a1 <= pi), as a function of x. */
+const arcOf = (name, r, a0, a1, cls = 'curve') => ({ name, cls, fn: upperArc(r), from: r * Math.cos(a1), to: r * Math.cos(a0), arc: { r, a0, a1 } });
+
+/** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. */
+function mark(p, id, { name, x, y, text }) {
+  ITEMS[id].push({ name, kind: 'point', x, y, text });
+  PENDING[id].points.push({ name, x, y, text });
+}
+
+/** A short label (such as the angle) placed inside the picture near the graph position (x, y). */
+function tag(p, id, { name, x, y, text }) {
+  ITEMS[id].push({ name, kind: 'tag', x, y, text });
+  PENDING[id].tags.push({ name, x, y, text });
+}
+
+/** A dashed line across the picture at height y (the right-hand side of an equation). Its equation is written beside it, near `at`. */
+function level(p, id, { name, y, text, at }) {
+  ITEMS[id].push({ name, kind: 'hline', y, text });
+  p.hline(y);
+  PENDING[id].levels.push({ name, y, text, at });
+}
+
+/** A dashed vertical line across the picture at x (an asymptote). Its equation is written beside it, near the height `at`. */
+function vlevel(p, id, { name, x, text, at }) {
+  ITEMS[id].push({ name, kind: 'vline', x, text });
+  p.vline(x);
+  PENDING[id].vlevels.push({ name, x, text, at });
+}
+
+/** A straight segment, drawn as a solid line, with a tag (a short label such as "4") placed beside it. An empty text means no label. */
+function seg(p, id, { name, x1, y1, x2, y2, text = '' }) {
+  ITEMS[id].push({ name, kind: 'seg', x1, y1, x2, y2, text });
+  p.line(x1, y1, x2, y2, { cls: 'line', clip: false });
+  PENDING[id].segs.push({ name, x1, y1, x2, y2, text });
+}
+
+/** The distance from the pixel (qx, qy) to the segment from (ax, ay) to (bx, by). */
+function distToSeg(qx, qy, ax, ay, bx, by) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((qx - ax) * dx + (qy - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(qx - (ax + t * dx), qy - (ay + t * dy));
+}
+
+/**
+ * Place every label. A label is a box (14px a character, 34px tall) that must: stay inside the picture; keep clear of
+ * every curve, segment, key line and other label; stay off every marker; and sit nearer its own item than any other.
+ * Candidates are tried from the closest to the item outwards, so each label lands as near its item as the picture allows.
+ */
+function place(p, id) {
+  const g = GEOM[id];
+  const { points, levels, vlevels, segs, tags, taken } = PENDING[id];
+  const px = (x) => p.X(x);
+  const py = (y) => p.Y(y);
+  // the drawn curves and segments as pixel points, as the test samples them
+  const dots = [];
+  for (const c of CURVES[id]) {
+    if (c.arc) {
+      for (let i = 0; i <= SAMPLES; i += 1) {
+        const a = c.arc.a0 + ((c.arc.a1 - c.arc.a0) * i) / SAMPLES;
+        dots.push([px(c.arc.r * Math.cos(a)), py(c.arc.r * Math.sin(a))]);
+      }
+      continue;
+    }
+    for (let i = 0; i <= SAMPLES; i += 1) {
+      const x = g.xmin + ((g.xmax - g.xmin) * i) / SAMPLES;
+      if (x < c.from || x > c.to) continue;
+      const y = c.fn(x);
+      if (!Number.isFinite(y) || y < g.ymin || y > g.ymax) continue;
+      dots.push([px(x), py(y)]);
+    }
+  }
+  for (const s of segs) {
+    for (let i = 0; i <= 200; i += 1) dots.push([px(s.x1 + ((s.x2 - s.x1) * i) / 200), py(s.y1 + ((s.y2 - s.y1) * i) / 200)]);
+  }
+  // the axes and the guide lines are thin boxes that no label may touch
+  taken.push({ x0: px(g.xmin), x1: px(g.xmax) + 12, y0: py(0) - 3, y1: py(0) + 3 });
+  taken.push({ x0: px(0) - 3, x1: px(0) + 3, y0: py(g.ymax) - 12, y1: py(g.ymin) });
+  for (const l of levels) taken.push({ owner: l.name, x0: px(g.xmin), x1: px(g.xmax), y0: py(l.y) - 3, y1: py(l.y) + 3 });
+  for (const v of vlevels) taken.push({ owner: v.name, x0: px(v.x) - 3, x1: px(v.x) + 3, y0: py(g.ymax), y1: py(g.ymin) });
+  // the two axis letters
+  taken.push({ x0: px(g.xmax) + 8, x1: px(g.xmax) + 40, y0: py(0) - 20, y1: py(0) + 20 });
+  taken.push({ x0: px(0) - 16, x1: px(0) + 16, y0: py(g.ymax) - 50, y1: py(g.ymax) - 6 });
+  const circles = points.map((q) => ({ name: q.name, cx: px(q.x), cy: py(q.y) }));
+  const items = [
+    ...circles.map((c) => ({ name: c.name, at: (qx, qy) => Math.hypot(qx - c.cx, qy - c.cy), point: true })),
+    ...levels.map((l) => ({ name: l.name, at: (qx, qy) => Math.abs(qy - py(l.y)), point: false })),
+    ...vlevels.map((v) => ({ name: v.name, at: (qx) => Math.abs(qx - px(v.x)), point: false })),
+    ...segs.map((s) => ({ name: s.name, at: (qx, qy) => distToSeg(qx, qy, px(s.x1), py(s.y1), px(s.x2), py(s.y2)), point: false })),
+    ...tags.map((t) => ({ name: t.name, at: (qx, qy) => Math.hypot(qx - px(t.x), qy - py(t.y)), point: false })),
+  ];
+  const placed = [];
+  const boxOf = (text, x, y, anchor) => {
+    const width = text.length * CHAR;
+    const x0 = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+    return { x0, x1: x0 + width, y0: y - 26, y1: y + 8, cx: x0 + width / 2, cy: y - 8 };
+  };
+  const why = {};
+  const no = (reason) => { why[reason] = (why[reason] ?? 0) + 1; return false; };
+  const clear = (b, own, isPoint) => {
+    if (b.x0 < 4 || b.x1 > W - 4 || b.y0 < 4 || b.y1 > GEOM[id].height - 4) return no('edge');
+    for (const [qx, qy] of dots) if (qx > b.x0 - 5 && qx < b.x1 + 5 && qy > b.y0 - 5 && qy < b.y1 + 5) return no('curve');
+    for (const t of [...taken, ...placed]) {
+      const margin = t.owner === own.name ? 0 : 10; // a label may sit close beside its own guide line
+      if (Math.max(t.x0 - b.x1, b.x0 - t.x1) < margin && Math.max(t.y0 - b.y1, b.y0 - t.y1) < margin) return no('taken');
+    }
+    for (const c of circles) {
+      if (c.cx > b.x0 - 14 && c.cx < b.x1 + 14 && c.cy > b.y0 - 14 && c.cy < b.y1 + 14) return no('marker'); // a label never covers a marker
+    }
+    const mine = own.at(b.cx, b.cy);
+    for (const other of items) if (other !== own && (!isPoint || other.point) && other.at(b.cx, b.cy) < mine + 2) return no('near');
+    return true;
+  };
+  const out = [];
+  /** Candidate spots round the pixel (ax, ay), nearest first. */
+  const around = (ax, ay) => {
+    const cands = [];
+    const dys = [-16, -22, -30, -40, -52, -66, -82, -98, -114, -130, -148, -168, 4, 10, 16, 22, 28, 34, 40, 46, 54, 64, 76, 90, 106, 124];
+    for (const [anchor, dxs] of [['start', [16, 22, 30, 40, 52, 66, 84, 104, 126, 150, 176, 204]], ['end', [-16, -22, -30, -40, -52, -66, -84, -104, -126, -150, -176, -204]], ['middle', [0, -20, 20, -40, 40]]]) {
+      for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: ax + dx, y: ay + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
+    }
+    return cands.sort((a, b) => a.cost - b.cost);
+  };
+  const put = (own, text, cands, isPoint, cls) => {
+    let best = null;
+    for (const c of cands) {
+      const b = boxOf(text, c.x, c.y, c.anchor);
+      if (clear(b, own, isPoint)) { best = { ...c, b }; break; }
+    }
+    if (!best) throw new Error(`${id}: no place for the label of "${own.name}" ${JSON.stringify(why)}`);
+    placed.push(best.b);
+    out.push(`<text class="svg-t${cls}" data-for="${own.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(text)}</text>`);
+  };
+  for (const q of points) put(items.find((i) => i.name === q.name), q.text, around(px(q.x), py(q.y)), true, '');
+  for (const l of levels) {
+    const cands = [];
+    for (const [anchor, dy] of [['start', -14], ['end', -14], ['start', 36], ['end', 36]]) {
+      for (let x = LEFT; x < W - 40; x += 14) cands.push({ anchor, x, y: py(l.y) + dy, cost: Math.abs(x - px(l.at)) + (dy > 0 ? 6 : 0) });
+    }
+    cands.sort((a, b) => a.cost - b.cost);
+    put(items.find((i) => i.name === l.name), l.text, cands, false, ' alt');
+  }
+  for (const v of vlevels) {
+    const cands = [];
+    for (const [anchor, dx] of [['start', 12], ['end', -12]]) {
+      for (let y = py(g.ymax) + 30; y < py(g.ymin) - 10; y += 12) cands.push({ anchor, x: px(v.x) + dx, y, cost: Math.abs(y - py(v.at)) });
+    }
+    cands.sort((a, b) => a.cost - b.cost);
+    put(items.find((i) => i.name === v.name), v.text, cands, false, ' alt');
+  }
+  for (const t of tags) put(items.find((i) => i.name === t.name), t.text, around(px(t.x), py(t.y)), false, '');
+  for (const s of segs) if (s.text) put(items.find((i) => i.name === s.name), s.text, around((px(s.x1) + px(s.x2)) / 2, (py(s.y1) + py(s.y2)) / 2), false, ' alt');
+  for (const c of circles) p.raw(`<circle class="pt" data-name="${c.name}" cx="${f2(c.cx)}" cy="${f2(c.cy)}" r="7"/>`);
+  for (const t of out) p.raw(t);
+}
+
+/** Labels get a halo in the page colour, so a label that crosses an axis or a guide stays readable. */
+const finish = (p, meta) => {
+  place(p, meta.id);
+  return p.svg(meta).replaceAll('<text class="svg-t', '<text style="paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round" class="svg-t');
+};
+
+// ---- the functions each picture is drawn from (the test holds its own copy of these) ----
+const rad = (d) => (d * Math.PI) / 180;
+const sinD = (x) => Math.sin(rad(x));
+const cosD = (x) => Math.cos(rad(x));
+const secD = (x) => 1 / Math.cos(rad(x));
+const cosecD = (x) => 1 / Math.sin(rad(x));
+const cotD = (x) => Math.cos(rad(x)) / Math.sin(rad(x));
+const clamp1 = (x) => Math.max(-1, Math.min(1, x)); // the last sample can be 1 + 1e-16, which has no arcsin
+const arcsinF = (x) => Math.asin(clamp1(x));
+const arccosF = (x) => Math.acos(clamp1(x));
+const t3 = (v) => (Math.round(v * 1000) / 1000).toString();
+const half = (x) => x; // y = x
+const THETA0 = Math.atan2(3, 4); // the angle of the 3-4-5 triangle
+
+export const FIGURES = {
+  // ---- 1. the 3-4-5 triangle: cos, sin, tan and their reciprocals ----
+  'trig-reciprocal-inverse-triangle': () => {
+    const id = 'trig-reciprocal-inverse-triangle';
+    const p = sketch(id, { xmin: -1.5, xmax: 5.5, ymin: -1.2, ymax: 4, rows: 3, equal: true });
+    keyRow(p, id, 0, '', `cos ${THETA} = 4/5, sec ${THETA} = 5/4`);
+    keyRow(p, id, 1, '', `sin ${THETA} = 3/5, cosec ${THETA} = 5/3`);
+    keyRow(p, id, 2, '', `tan ${THETA} = 3/4, cot ${THETA} = 4/3`);
+    seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: 4, y2: 0, text: '4' });
+    seg(p, id, { name: 'opp', x1: 4, y1: 0, x2: 4, y2: 3, text: '3' });
+    seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: 4, y2: 3, text: '5' });
+    draw(p, id, [arcOf('angle', 1.5, 0, THETA0, 'curve-b')]);
+    tag(p, id, { name: 'ang', x: 2.5 * Math.cos(THETA0 / 2), y: 2.5 * Math.sin(THETA0 / 2), text: THETA });
+    return finish(p, {
+      id,
+      title: 'A right-angled triangle with sides 4, 3 and 5, and the angle theta at the origin',
+      desc: `A right-angled triangle. Its base runs along the x-axis from the origin to the point (4, 0) and is labelled 4. Its upright side runs from (4, 0) up to the point (4, 3) and is labelled 3. Its longest side, the hypotenuse, runs from the origin to (4, 3) and is labelled 5. The angle ${THETA} is at the origin, between the base and the hypotenuse, marked with a small dashed arc. The key above the triangle gives the three ratios and their reciprocals: cos ${THETA} = 4/5 and sec ${THETA} = 5/4, sin ${THETA} = 3/5 and cosec ${THETA} = 5/3, tan ${THETA} = 3/4 and cot ${THETA} = 4/3.`,
+    });
+  },
+
+  // ---- 2. y = sec x and y = cos x ----
+  'trig-reciprocal-inverse-sec': () => {
+    const id = 'trig-reciprocal-inverse-sec';
+    const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve', 'y = sec x');
+    keyRow(p, id, 1, 'curve-b', 'y = cos x');
+    draw(p, id, [{ name: 'f', fn: secD, from: 0, to: 360 }, { name: 'g', cls: 'curve-b', fn: cosD, from: 0, to: 360 }]);
+    vlevel(p, id, { name: 'v1', x: 90, text: `x = 90${DEG}`, at: 3.4 });
+    vlevel(p, id, { name: 'v2', x: 270, text: `x = 270${DEG}`, at: 3.4 });
+    mark(p, id, { name: 'm1', x: 0, y: 1, text: `(0${DEG}, 1)` });
+    mark(p, id, { name: 'm2', x: 180, y: -1, text: `(180${DEG}, -1)` });
+    mark(p, id, { name: 'm3', x: 360, y: 1, text: `(360${DEG}, 1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sec x from 0 degrees to 360 degrees, drawn with y = cos x, with vertical asymptotes at 90 degrees and 270 degrees',
+      desc: `Two graphs from 0${DEG} to 360${DEG}. The dashed wave is y = cos x. The solid curve is y = sec x, in three pieces. Dashed vertical lines, labelled x = 90${DEG} and x = 270${DEG}, are asymptotes, where cos x = 0 and sec x does not exist. The first piece starts at the marked point (0${DEG}, 1) and rises towards the asymptote at 90${DEG}. The middle piece is a bowl that opens downwards, with its highest point at the marked point (180${DEG}, -1). The last piece comes down from the asymptote at 270${DEG} to the marked point (360${DEG}, 1). Wherever cos x is 1 or -1, sec x touches the wave. There is no part of the sec curve between -1 and 1.`,
+    });
+  },
+
+  // ---- 3. y = cosec x and y = sin x ----
+  'trig-reciprocal-inverse-cosec': () => {
+    const id = 'trig-reciprocal-inverse-cosec';
+    const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve', 'y = cosec x');
+    keyRow(p, id, 1, 'curve-b', 'y = sin x');
+    draw(p, id, [{ name: 'f', fn: cosecD, from: 0, to: 360 }, { name: 'g', cls: 'curve-b', fn: sinD, from: 0, to: 360 }]);
+    vlevel(p, id, { name: 'v1', x: 180, text: `x = 180${DEG}`, at: 3.4 });
+    vlevel(p, id, { name: 'v2', x: 360, text: `x = 360${DEG}`, at: 3.4 });
+    mark(p, id, { name: 'm1', x: 90, y: 1, text: `(90${DEG}, 1)` });
+    mark(p, id, { name: 'm2', x: 270, y: -1, text: `(270${DEG}, -1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = cosec x from 0 degrees to 360 degrees, drawn with y = sin x, with vertical asymptotes at 0, 180 and 360 degrees',
+      desc: `Two graphs from 0${DEG} to 360${DEG}. The dashed wave is y = sin x. The solid curve is y = cosec x, in two pieces. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. These are where sin x = 0 and cosec x does not exist. The first piece is a bowl that opens upwards between 0${DEG} and 180${DEG}, with its lowest point at the marked point (90${DEG}, 1). The second piece is a bowl that opens downwards between 180${DEG} and 360${DEG}, with its highest point at the marked point (270${DEG}, -1). Where sin x is 1 or -1, cosec x touches the wave. There is no part of the cosec curve between -1 and 1.`,
+    });
+  },
+
+  // ---- 4. y = cot x ----
+  'trig-reciprocal-inverse-cot': () => {
+    const id = 'trig-reciprocal-inverse-cot';
+    const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 1, height: 560 });
+    keyRow(p, id, 0, 'curve', 'y = cot x');
+    draw(p, id, [{ name: 'f', fn: cotD, from: 0, to: 360 }]);
+    vlevel(p, id, { name: 'v1', x: 180, text: `x = 180${DEG}`, at: 3.4 });
+    vlevel(p, id, { name: 'v2', x: 360, text: `x = 360${DEG}`, at: 3.4 });
+    mark(p, id, { name: 'm1', x: 45, y: 1, text: `(45${DEG}, 1)` });
+    mark(p, id, { name: 'm2', x: 90, y: 0, text: `(90${DEG}, 0)` });
+    mark(p, id, { name: 'm3', x: 135, y: -1, text: `(135${DEG}, -1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = cot x from 0 degrees to 360 degrees, with vertical asymptotes at 0, 180 and 360 degrees',
+      desc: `The graph of y = cot x from 0${DEG} to 360${DEG}, in two pieces that each fall from left to right. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. In the first piece the curve comes down from far above, passes through the marked point (45${DEG}, 1), crosses the x-axis at the marked point (90${DEG}, 0), passes through the marked point (135${DEG}, -1) and goes down towards the asymptote at 180${DEG}. The second piece is the same shape, 180${DEG} further to the right.`,
+    });
+  },
+
+  // ---- 5. sec x = 2: the line y = 2 cuts the graph at 60 and 300 ----
+  'trig-reciprocal-inverse-sec-solve': () => {
+    const id = 'trig-reciprocal-inverse-sec-solve';
+    const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve', 'y = sec x');
+    keyRow(p, id, 1, 'guide', 'y = 2');
+    draw(p, id, [{ name: 'f', fn: secD, from: 0, to: 360 }]);
+    level(p, id, { name: 'k', y: 2, text: 'y = 2', at: 380 });
+    mark(p, id, { name: 's1', x: 60, y: 2, text: `60${DEG}` });
+    mark(p, id, { name: 's2', x: 300, y: 2, text: `300${DEG}` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sec x from 0 degrees to 360 degrees, cut by the line y = 2 at two points',
+      desc: `The graph of y = sec x from 0${DEG} to 360${DEG}, in three pieces, with asymptotes at 90${DEG} and 270${DEG}. A dashed horizontal line, labelled y = 2, cuts the curve at two marked points: (60${DEG}, 2) on the first piece and (300${DEG}, 2) on the last piece. These two angles are the solutions of sec x = 2 between 0${DEG} and 360${DEG}. The middle piece lies below -1, so the line y = 2 does not meet it.`,
+    });
+  },
+
+  // ---- 6. y = arcsin x is the reflection of y = sin x (restricted) in y = x ----
+  'trig-reciprocal-inverse-arcsin': () => {
+    const id = 'trig-reciprocal-inverse-arcsin';
+    const p = sketch(id, { xmin: -2.2, xmax: 2.2, ymin: -2.2, ymax: 2.2, rows: 3, equal: true });
+    keyRow(p, id, 0, 'curve', 'y = arcsin x');
+    keyRow(p, id, 1, 'curve-b', 'y = sin x, restricted');
+    keyRow(p, id, 2, 'line', 'y = x');
+    draw(p, id, [{ name: 'inv', fn: arcsinF, from: -1, to: 1 }, { name: 'orig', cls: 'curve-b', fn: Math.sin, from: -Math.PI / 2, to: Math.PI / 2 }]);
+    seg(p, id, { name: 'diag', x1: -2, y1: -2, x2: 2, y2: 2, text: '' });
+    mark(p, id, { name: 'a1', x: 1, y: Math.PI / 2, text: `(1, ${PI}/2)` });
+    mark(p, id, { name: 'a2', x: -1, y: -Math.PI / 2, text: `(-1, ${MINUS}${PI}/2)` });
+    mark(p, id, { name: 'b1', x: Math.PI / 2, y: 1, text: `(${PI}/2, 1)` });
+    mark(p, id, { name: 'b2', x: -Math.PI / 2, y: -1, text: `(${MINUS}${PI}/2, -1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = arcsin x, the reflection of the restricted sine curve in the line y = x',
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = sin x for x from -${PI}/2 to ${PI}/2. The solid curve is y = arcsin x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The dashed curve has the marked end points (${PI}/2, 1) and (-${PI}/2, -1). The solid curve has the marked end points (1, ${PI}/2) and (-1, -${PI}/2). The solid curve is steepest at its two ends and passes through the origin.`,
+    });
+  },
+
+  // ---- 7. y = arccos x is the reflection of y = cos x (restricted) in y = x ----
+  'trig-reciprocal-inverse-arccos': () => {
+    const id = 'trig-reciprocal-inverse-arccos';
+    const p = sketch(id, { xmin: -1.6, xmax: 3.6, ymin: -1.6, ymax: 3.6, rows: 3, equal: true });
+    keyRow(p, id, 0, 'curve', 'y = arccos x');
+    keyRow(p, id, 1, 'curve-b', 'y = cos x, restricted');
+    keyRow(p, id, 2, 'line', 'y = x');
+    draw(p, id, [{ name: 'inv', fn: arccosF, from: -1, to: 1 }, { name: 'orig', cls: 'curve-b', fn: Math.cos, from: 0, to: Math.PI }]);
+    seg(p, id, { name: 'diag', x1: -1.5, y1: -1.5, x2: 3.5, y2: 3.5, text: '' });
+    mark(p, id, { name: 'a1', x: -1, y: Math.PI, text: `(-1, ${PI})` });
+    mark(p, id, { name: 'a2', x: 0, y: Math.PI / 2, text: `(0, ${PI}/2)` });
+    mark(p, id, { name: 'a3', x: 1, y: 0, text: '(1, 0)' });
+    return finish(p, {
+      id,
+      title: 'The graph of y = arccos x, the reflection of the restricted cosine curve in the line y = x',
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = cos x for x from 0 to ${PI}. The solid curve is y = arccos x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The solid curve falls from the marked point (-1, ${PI}) through the marked point (0, ${PI}/2) to the marked point (1, 0). It lies entirely above the x-axis, between heights 0 and ${PI}.`,
+    });
+  },
+
+  // ---- 8. y = arctan x has two horizontal asymptotes ----
+  'trig-reciprocal-inverse-arctan': () => {
+    const id = 'trig-reciprocal-inverse-arctan';
+    const p = sketch(id, { xmin: -7, xmax: 7, ymin: -2.2, ymax: 2.2, rows: 1, height: 520 });
+    keyRow(p, id, 0, 'curve', 'y = arctan x');
+    draw(p, id, [{ name: 'f', fn: Math.atan }]);
+    level(p, id, { name: 'k1', y: Math.PI / 2, text: `y = ${PI}/2`, at: 5.5 });
+    level(p, id, { name: 'k2', y: -Math.PI / 2, text: `y = ${MINUS}${PI}/2`, at: -5.5 });
+    mark(p, id, { name: 't1', x: 1, y: Math.PI / 4, text: `(1, ${PI}/4)` });
+    mark(p, id, { name: 't2', x: -1, y: -Math.PI / 4, text: `(-1, ${MINUS}${PI}/4)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = arctan x, which levels off at the lines y = pi over 2 and y = minus pi over 2',
+      desc: `The graph of y = arctan x in radians. It rises from left to right through the origin, and it is defined for every value of x. Two dashed horizontal lines, labelled y = ${PI}/2 and y = -${PI}/2, are asymptotes: the curve gets closer and closer to them but never reaches them. The curve passes through the marked points (1, ${PI}/4) and (-1, -${PI}/4), and it is steepest at the origin.`,
+    });
+  },
+
+  // ---- question figures: the picture shows the facts, never the answer ----
+  'trig-reciprocal-inverse-q-sec-line': () => {
+    const id = 'trig-reciprocal-inverse-q-sec-line';
+    const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 1, height: 540 });
+    keyRow(p, id, 0, 'curve', 'y = sec x');
+    draw(p, id, [{ name: 'f', fn: secD, from: 0, to: 360 }]);
+    level(p, id, { name: 'k', y: -3, text: 'y = -3', at: 380 });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sec x from 0 degrees to 360 degrees, with a dashed horizontal line at height -3',
+      desc: `The graph of y = sec x from 0${DEG} to 360${DEG}, in three pieces. A dashed horizontal line, labelled y = -3, is drawn below the x-axis. The middle piece of the curve is a bowl that opens downwards, and the line crosses the curve where the bowl reaches that height.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-q-point': () => {
+    const id = 'trig-reciprocal-inverse-q-point';
+    const p = sketch(id, { xmin: -5, xmax: 3, ymin: -1.2, ymax: 5.5, rows: 0, equal: true });
+    seg(p, id, { name: 'op', x1: 0, y1: 0, x2: -3, y2: 4, text: '' });
+    seg(p, id, { name: 'drop', x1: -3, y1: 0, x2: -3, y2: 4, text: '' });
+    mark(p, id, { name: 'p', x: -3, y: 4, text: `P(-3, 4)` });
+    return finish(p, {
+      id,
+      title: 'The point P at (-3, 4), joined to the origin, with a vertical line down to the x-axis',
+      desc: 'A pair of axes with the same scale on both. The marked point P is at (-3, 4), in the top left quarter. A solid line joins the origin to P. A second solid line drops straight down from P to the x-axis at (-3, 0).',
+    });
+  },
+};
+void half;
+void t3;

@@ -1,0 +1,78 @@
+# KS2 book: design (draft 1, 30 Nov 2026)
+
+Plan: [ks2-plan.md](ks2-plan.md). Missions: [ks2-syllabus.md](ks2-syllabus.md).
+
+## Characters (original; the owner approved Claude's choice for now)
+- **Pip** — a small round robot, the guide. Explains Key ideas, says "Give me a clue" lines. Calm, kind.
+- **Dot** — a curious hedgehog who makes the common mistakes in Spot the mistake ("Dot added the bottom numbers. Can you help?"). Never mocked; Dot always learns.
+- **Duck** — the rubber duck from the GCSE book, for "Explain it to the Duck".
+- **Captain Count** — a cheerful explorer on the mission map; appears in hooks and stickers.
+
+All drawn as simple inline SVG (no images from elsewhere), each with a `title`; decorative copies `aria-hidden`.
+
+## Colours: one per year, computed against WCAG AA
+Body ink `#1d1b2e` on paper `#ffffff`: 16.82:1. Dark mode ink `#f4f2ff` on `#15131f`: 16.59:1.
+
+| Year | accent (light) | tint (light) | accent on white | ink on tint | accent on tint | accent (dark) | tint (dark) | accent on dark bg | dark ink on dark tint | dark accent on dark tint |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Y3 orange | `#a3400a` | `#ffe3cc` | 6.37 | 13.71 | 5.19 | `#ff9a5c` | `#3a2010` | 8.76 | 13.62 | 7.19 |
+| Y4 green | `#1f7a3a` | `#d6f5df` | 5.38 | 14.41 | 4.61 | `#5fd68a` | `#11301c` | 10.02 | 12.98 | 7.84 |
+| Y5 blue | `#1a5fb4` | `#d8e8ff` | 6.29 | 13.54 | 5.06 | `#7fb4ff` | `#0f2440` | 8.63 | 14.10 | 7.33 |
+| Y6 purple | `#7a2db3` | `#efdfff` | 7.36 | 13.35 | 5.84 | `#c79bff` | `#2a1640` | 8.35 | 14.75 | 7.43 |
+
+All pairings clear 4.5:1 (normal text). Strands are shown by **icon and label**, never colour alone. Any new pairing is computed and added here before use.
+
+### Added with backlog 8a (30 Nov 2026)
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| ink on paper | Start button, hub "grown-ups" switch, fold summaries | 16.82 | 16.59 |
+| paper on ink | hub switch when pressed | 16.82 | 16.59 |
+| ink on tint | hub card child line and curriculum line (worst year: Y3) | 13.71 | 13.62 |
+| ink on card/bys background | fold summaries | 16.82 on #ffffff | 15.38 on #1d1a2b |
+| tick text `--white` on `--c-right` | "Right!" badge on a correct question | 6.19 (#ffffff on #15702f) | 10.54 (#1d1a2b on #7be0a0) |
+| `--c-right` on the question card | green border of a correct question | 6.19 on #ffffff, 5.95 on the tinted page #fffaf0 | 10.54 on #1d1a2b |
+
+### Added 3 Dec 2026: hero intro paragraph and the "Swipe sideways" hint
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| `--white` on the hero gradient | `.hero p.lead` (mission, parents, teachers) | 15.59 (#ffffff on navy #0f2440); 14.99 on the cream reading tint | 14.14 / 15.38 (#1d1a2b on #e6e9ff / #f4f2ff) |
+| ink on paper or year tint | `.ks2-scroll-hint` (above a chart or number line that scrolls) | 16.82 on paper; 13.5 or better on the tints | 16.59 on paper; 14.1 or better on the tints |
+
+The lead paragraph was book.css's fixed `#d9e0ea`: 1.11:1 on the pale dark-mode hero. `test/ks2-layout.spec.ts` now computes the contrast of every hero paragraph on the gradient's colour stops, in both colour schemes.
+
+Hero controls (Start, Voice) and the progress track use `--white` for their ring, border and fill: white on the navy hero in light mode, dark ink `#1d1a2b` on the pale hero in dark mode, both far above 3:1 (about 15:1). An ink ring would vanish on the navy hero. The fold summaries and the hub switch are ink on paper (16.82 / 16.59) with an ink border. The badge animation runs only under `prefers-reduced-motion: no-preference`.
+
+## Mission page (top to bottom)
+1. Hook with Captain Count, one tap-to-try question.
+2. **Remember?** 3 warm-up questions from earlier missions.
+3. Chunks (5 minutes each): Pip's Key idea → manipulative to play with → worked example step by step → faded example → Check-your-knowledge (6–8 questions).
+4. Flip it.
+5. Spot Dot's mistake.
+6. Always, sometimes, never? and Explain it to the Duck.
+7. Challenge (deepen, not race ahead).
+8. I can… ticks → sticker → back to the map.
+
+Sizes: tap targets ≥ 44px; body text 20px (18px at 320px); line length ≤ 60ch; one question per screen at 320px. Audio switch in the header (remembered in localStorage); Listen button on every block when on. Celebrations respect `prefers-reduced-motion`.
+
+## Placeholders
+Every mission in the syllabus appears on the map from day one. Unwritten ones show "Coming soon" with the mission title and what it covers, no questions, and are excluded from progress.
+
+### Added with backlog 15: stickers, filled map, confetti (1 Dec 2026)
+A mission is finished when every question outside its Challenge section is done (`wm-ks2-v1`, read by `public/js/ks2-rewards.mjs`). It then wins one sticker, kept as a list of mission ids under `wm-ks2-stickers-v1` (its own key, because `book.mjs` rewrites `wm-ks2-v1` from memory on every save). "Clear my stickers and answers" on the hub (My stickers, under the last year) clears both keys after an in-page two-step (Yes, delete them / No, keep them; no pop-up). Each sticker is a drawn medal (14-point star edge) with one of the four cast (Pip, Dot, Duck, Captain Count), chosen from the mission id, never at random, in the year colours. Its name is "Sticker: <mission title>, with <cast>".
+
+Confetti: 28 paper squares falling once (CSS animation, no sound, nothing to click). It is not drawn at all under `prefers-reduced-motion: reduce` (the message is shown instead), and a second CSS rule also hides it. There is no separate motion setting on the site, so the media query is the only switch. No streaks, timers, leaderboards or random rewards.
+
+The map: on the hub, plain cards are paper; a finished card is filled with its year tint, gets a thick double border, a tick and the word "Finished", and its sticker (not colour alone).
+
+| Pairing | Light | Dark |
+|---|---|---|
+| sticker outlines and faces: ink on paper | 16.82 | 16.59 |
+| sticker medal edge: accent on tint (Y3 / Y4 / Y5 / Y6) | 5.19 / 4.61 / 5.06 / 5.84 | 7.19 / 7.84 / 7.33 / 7.43 |
+| sticker accent parts (hat, spikes, beak) against the medal tint: same as above, so they read as shapes; ink on accent (2.3 to 3.1 light, 1.7 to 2.0 dark) is only an outline and carries no meaning | | |
+| "Finished", earned message, sticker panel text: ink on tint (worst year) | 13.35 (Y6) | 12.98 (Y4) |
+| plain hub card: ink on paper; accent border on paper (lowest Y4) | 16.82; 5.38 | 16.59; 8.35 |
+| links in the panel and message: accent on tint (lowest Y4) | 4.61 | 7.19 |
+| Clear my stickers and answers button and the two-step: ink on paper, ink border | 16.82 | 16.59 |
+
+### Added with backlog 7a: put-in-order rows
+Row text and Up/Down buttons: ink on paper (16.82 light, 16.59 dark). Row border: accent on paper (lowest Y4: 5.38 light; dark 8.35). Position badge: paper on accent (same pairing as the question number, 5.38 to 7.36 light, 8.35 to 10.02 dark). Disabled Up/Down are shown by a dashed border as well as aria-disabled, not by colour.

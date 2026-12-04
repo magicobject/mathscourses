@@ -1,0 +1,323 @@
+<main class="book ks3 ks3-y9" data-book-page="topic" data-topic="y9-sequences-more">
+<section class="hero book-hero ks3-unit-hero">
+<div class="wrap" style="grid-template-columns:1fr;">
+<div>
+<span class="eyebrow">Year 9 &middot; Algebra</span>
+<h1>More sequences</h1>
+<p class="lead">Not every sequence adds the same number each time. Some multiply, some follow a pattern of squares, and some are best described by their differences.</p>
+<p class="progress-line" data-topic-progress aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS3 Maths</a> <span aria-hidden="true">/</span> <span>More sequences</span></nav>
+{prereqs}
+{words}
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Warm-up: three quick ones</h2>
+<p class="intro">Three questions from earlier work that this unit uses. No marks.</p>
+<div class="q" data-answers="3n+2" data-mode="exact" data-keys="n ^ + - ( )">
+<p class="qtext" data-say="Find the nth term of the sequence 5, 8, 11, 14, and so on.">Find the nth term of the sequence 5, 8, 11, 14, &hellip;</p>
+<ol class="ladder"><li>Find the common difference. That is the number in front of n.</li><li>Compare 3n with the first term to find what is added or taken away.</li></ol>
+<ul class="wrong"><li data-if="3n+5">That gives 8 for the first term, but the sequence starts at 5.</li></ul>
+<div class="solution"><p>The common difference is 3, so the nth term starts with {nb:3n}. {nb:3 &times; 1 = 3}, and the first term is 5, so add 2. The nth term is {nb:3n + 2}.</p></div>
+</div>
+<div class="q" data-answers="32" data-mode="value">
+<p class="qtext" data-say="Work out 2 to the power 5.">Work out {nb:2^5}.</p>
+<ol class="ladder"><li>A power means repeated multiplication.</li><li>Multiply five 2s together.</li></ol>
+<ul class="wrong"><li data-if="10">That is {nb:2 &times; 5}. A power means the base is multiplied by itself that many times.</li></ul>
+<div class="solution"><p>{nb:2 &times; 2 &times; 2 &times; 2 &times; 2 = 32}.</p></div>
+</div>
+<div class="q" data-answers="16" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 3 n plus 2. Which position has the term 50?">The nth term of a sequence is {nb:3n + 2}. Which position has the term 50?</p>
+<ol class="ladder"><li>Make {nb:3n + 2} equal to 50.</li><li>Undo the adding, then undo the multiplying.</li></ol>
+<ul class="wrong"><li data-if="48">That is what {nb:3n} equals. One more step gets back to n.</li><li data-if="152">You put 50 in place of n. 50 is the term, and n is its position.</li></ul>
+<div class="solution"><p>{nb:3n + 2 = 50}, so {nb:3n = 48} and {nb:n = 16}.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>1. Geometric sequences</h2>
+<div class="key">
+<p>In a {term:geometric-sequence}, each term is the one before multiplied by the same number. That number is the {term:common-ratio}.</p>
+<p>In 2, 6, 18, 54 the common ratio is 3. Find it by dividing a term by the term before. The ratio can be a fraction: in 80, 40, 20 it is a half.</p>
+</div>
+<p class="muted">Not sure? Go back to <a href="y7-sequences.html">Sequences</a> or <a href="y8-sequences-nth.html">The nth term</a>.</p>
+<div class="worked"><h3>Worked example</h3><p>Find the common ratio of 4, 12, 36, 108, &hellip; and the next two terms.</p><ol class="steps"><li>Divide each term by the term before: {nb:12 &divide; 4 = 3} and {nb:36 &divide; 12 = 3}. The ratio is the same each time, so it is 3.</li><li>Multiply the last term by 3: {nb:108 &times; 3 = 324}.</li><li>Multiply again, because each new term needs the ratio: {nb:324 &times; 3 = 972}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Find the common ratio of 5, 10, 20, 40, &hellip; and the next two terms.</p><ol class="steps"><li>Divide each term by the term before: &hellip;</li><li>Multiply the last term by the ratio: &hellip;</li><li>Multiply again: &hellip;</li></ol><details class="check-line"><summary>Check my answer</summary><p>{nb:10 &divide; 5 = 2} and {nb:20 &divide; 10 = 2}, so the ratio is 2. Then {nb:40 &times; 2 = 80} and {nb:80 &times; 2 = 160}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: geometric sequences</h2>
+<div class="q" data-answers="4" data-mode="value">
+<p class="qtext" data-say="Find the common ratio of the sequence 6, 24, 96, 384, and so on.">Find the common ratio of the sequence 6, 24, 96, 384, &hellip;</p>
+<ol class="ladder"><li>Divide a term by the term before it.</li><li>Check with a second pair of terms.</li></ol>
+<ul class="wrong"><li data-if="18">That is the difference between the first two terms. A ratio is found by dividing.</li></ul>
+<div class="solution"><p>{nb:24 &divide; 6 = 4} and {nb:96 &divide; 24 = 4}. The common ratio is 4.</p></div>
+</div>
+<div class="q" data-answers="1250" data-mode="value">
+<p class="qtext" data-say="Find the next term of the sequence 2, 10, 50, 250, and so on.">Find the next term of the sequence 2, 10, 50, 250, &hellip;</p>
+<ol class="ladder"><li>Find the common ratio by dividing.</li><li>Multiply the last term by it.</li></ol>
+<ul class="wrong"><li data-if="450">You added 200, the last gap. A geometric sequence multiplies by the ratio each time.</li></ul>
+<div class="solution"><p>The ratio is {nb:10 &divide; 2 = 5}. The next term is {nb:250 &times; 5 = 1250}.</p></div>
+</div>
+<div class="q" data-answers="2" data-mode="value">
+<p class="qtext" data-say="Find the next term of the sequence 162, 54, 18, 6, and so on.">Find the next term of the sequence 162, 54, 18, 6, &hellip;</p>
+<ol class="ladder"><li>The terms are getting smaller, so the ratio is less than 1.</li><li>Divide a term by the one before it to find the ratio.</li></ol>
+<ul class="wrong"><li data-if="12">That multiplies by 2. The terms are getting smaller, so the next term is smaller than 6.</li></ul>
+<div class="solution"><p>The ratio is {nb:{frac:54/162} = {frac:1/3}}, so each term is one third of the one before. The next term is {nb:6 &divide; 3 = 2}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Which of these sequences is geometric?">Which of these sequences is geometric?</p>
+<ul class="options"><li data-why="This adds 3 each time. It is arithmetic, not geometric.">3, 6, 9, 12, &hellip;</li><li data-why="These are square numbers. The terms are not multiplied by one number each time.">1, 4, 9, 16, &hellip;</li><li data-correct>1, 3, 9, 27, &hellip;</li></ul>
+<ol class="ladder"><li>A geometric sequence multiplies by the same number each time.</li><li>Divide each term by the one before it, in every sequence.</li></ol>
+<div class="solution"><p>{nb:3 &divide; 1 = 3}, {nb:9 &divide; 3 = 3} and {nb:27 &divide; 9 = 3}, so the last sequence has the common ratio 3. The others do not have a constant ratio.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>2. Square, cube, triangular and Fibonacci sequences</h2>
+<div class="key">
+<ul><li>{term:square-number|Square numbers}: 1, 4, 9, 16, &hellip; The nth term is {nb:n&sup2;}.</li><li>{term:cube-number|Cube numbers}: 1, 8, 27, 64, &hellip; The nth term is {nb:n&sup3;}.</li><li>{term:triangular-number|Triangular numbers}: 1, 3, 6, 10, &hellip; Add 2, then 3, then 4, and so on.</li><li>The {term:fibonacci-sequence|Fibonacci sequence}: 1, 1, 2, 3, 5, 8, &hellip; Each term is the sum of the two before it.</li></ul>
+</div>
+<div class="worked"><h3>Worked example</h3><p>The first five triangular numbers are 1, 3, 6, 10, 15. Find the next two.</p><ol class="steps"><li>The gaps are 2, 3, 4, 5, so each gap is 1 more than the one before.</li><li>The next gap is 6, because the gaps increase by 1 each time: {nb:15 + 6 = 21}.</li><li>The gap after that is 7: {nb:21 + 7 = 28}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Each term of a Fibonacci-type sequence is the sum of the two before. The sequence starts 2, 3, 5, 8, &hellip; Find the next three terms.</p><ol class="steps"><li>Add the last two terms: &hellip;</li><li>Add the last two terms again: &hellip;</li><li>Once more: &hellip;</li></ol><details class="check-line"><summary>Check my answer</summary><p>{nb:5 + 8 = 13}, then {nb:8 + 13 = 21}, then {nb:13 + 21 = 34}. The next three terms are 13, 21 and 34.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: special sequences</h2>
+<div class="q" data-answers="49" data-mode="value">
+<p class="qtext" data-say="What is the 7th square number?">What is the 7th square number?</p>
+<ol class="ladder"><li>The nth square number is {nb:n&sup2;}.</li><li>n squared means {nb:n &times; n}.</li></ol>
+<ul class="wrong"><li data-if="14">That is {nb:7 &times; 2}. A square multiplies the number by itself.</li></ul>
+<div class="solution"><p>{nb:7&sup2; = 7 &times; 7 = 49}.</p></div>
+</div>
+<div class="q" data-answers="29" data-mode="value">
+<p class="qtext" data-say="A Fibonacci-type sequence starts 3, 4, 7, 11, 18, and so on. What is the next term?">A Fibonacci-type sequence starts 3, 4, 7, 11, 18, &hellip; What is the next term?</p>
+<ol class="ladder"><li>Each term is the sum of the two before it.</li><li>Which two terms are the last two?</li></ol>
+<ul class="wrong"><li data-if="36">You doubled the last term. Add the last two terms.</li></ul>
+<div class="solution"><p>{nb:11 + 18 = 29}.</p></div>
+</div>
+<div class="q" data-answers="125" data-mode="value">
+<p class="qtext" data-say="What is the 5th cube number?">What is the 5th cube number?</p>
+<ol class="ladder"><li>The nth cube number is {nb:n&sup3;}.</li><li>n cubed means {nb:n &times; n &times; n}.</li></ol>
+<ul class="wrong"><li data-if="25">That is the 5th square number. A cube multiplies three copies.</li><li data-if="15">That is {nb:5 &times; 3}. A cube multiplies the number by itself, three times.</li></ul>
+<div class="solution"><p>{nb:5&sup3; = 5 &times; 5 &times; 5 = 125}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Which of these is not a square number?">Which of these is not a square number?</p>
+<ul class="options"><li data-why="49 is {nb:7 &times; 7}, so it is a square number.">49</li><li data-why="64 is {nb:8 &times; 8}, so it is a square number.">64</li><li data-correct>72</li></ul>
+<ol class="ladder"><li>A square number is a whole number multiplied by itself.</li><li>Test each number against the squares near it.</li></ol>
+<div class="solution"><p>{nb:8 &times; 8 = 64} and {nb:9 &times; 9 = 81}, so 72 is between two squares and is not a square number.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>3. First and second differences</h2>
+<div class="key">
+<p>The first differences are the gaps between neighbouring terms. The second differences are the gaps between the first differences.</p>
+<p>If the first differences are constant, the sequence is arithmetic. If the second differences are constant, it is a {term:quadratic-sequence}.</p>
+<p>In 1, 3, 7, 13 the first differences are 2, 4, 6, and the second differences are 2, 2.</p>
+</div>
+<div class="worked"><h3>Worked example</h3><p>Find the next term of 4, 7, 12, 19, &hellip;</p><ol class="steps"><li>The first differences are 3, 5, 7.</li><li>The second differences are 2 and 2, so they are constant. The next first difference is 2 more than 7, which is 9.</li><li>Add it to the last term, because each term is the one before plus its difference: {nb:19 + 9 = 28}.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Find the next term of 2, 3, 6, 11, &hellip;</p><ol class="steps"><li>The first differences are: &hellip;</li><li>The second differences are: &hellip; So the next first difference is &hellip;</li><li>The next term is: &hellip;</li></ol><details class="check-line"><summary>Check my answer</summary><p>The first differences are 1, 3, 5, and the second differences are 2, 2. The next first difference is 7, so the next term is {nb:11 + 7 = 18}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: differences</h2>
+<div class="q" data-answers="2" data-mode="value">
+<p class="qtext" data-say="The sequence 5, 8, 13, 20, 29, and so on, has constant second differences. What is the second difference?">The sequence 5, 8, 13, 20, 29, &hellip; has constant second differences. What is the second difference?</p>
+<ol class="ladder"><li>Find the first differences.</li><li>Then find the gaps between those.</li></ol>
+<ul class="wrong"><li data-if="3">That is the first of the first differences, between 5 and 8. The second difference is the gap between first differences.</li></ul>
+<div class="solution"><p>The first differences are 3, 5, 7, 9. The gaps between those are 2, 2, 2, so the second difference is 2.</p></div>
+</div>
+<div class="q" data-answers="17" data-mode="value">
+<p class="qtext" data-say="Find the next term of the sequence 1, 2, 5, 10, and so on.">Find the next term of the sequence 1, 2, 5, 10, &hellip;</p>
+<ol class="ladder"><li>Find the first differences, then the second differences.</li><li>Use the second difference to find the next first difference.</li></ol>
+<ul class="wrong"><li data-if="15">You repeated the last difference, 5. The first differences themselves increase by the second difference.</li></ul>
+<div class="solution"><p>The first differences are 1, 3, 5, so the second differences are 2. The next first difference is 7, and {nb:10 + 7 = 17}.</p></div>
+</div>
+<div class="q" data-answers="8" data-mode="value">
+<p class="qtext" data-say="Find the next term of the sequence 20, 14, 10, 8, and so on.">Find the next term of the sequence 20, 14, 10, 8, &hellip;</p>
+<ol class="ladder"><li>Find the first differences. They can be negative.</li><li>Then find the second differences.</li></ol>
+<ul class="wrong"><li data-if="6">You repeated the last difference, &minus;2. The first differences themselves change by the second difference.</li></ul>
+<div class="solution"><p>The first differences are {nb:&minus;6}, {nb:&minus;4}, {nb:&minus;2}, so the second differences are 2. The next first difference is 0, and the next term is {nb:8 + 0 = 8}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Which sequence has constant second differences of 4?">Which sequence has constant second differences of 4?</p>
+<ul class="options"><li data-why="The first differences are 1, 2, 4. The second differences are 1 and 2, which are not constant.">1, 2, 4, 8, &hellip;</li><li data-correct>2, 6, 14, 26, &hellip;</li><li data-why="The first differences are all 4, so the second differences are 0.">2, 6, 10, 14, &hellip;</li></ul>
+<ol class="ladder"><li>Find the first differences for each sequence.</li><li>Then find the differences of those.</li></ol>
+<div class="solution"><p>For 2, 6, 14, 26 the first differences are 4, 8, 12 and the second differences are 4, 4. The others do not have second differences of 4.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>4. Quadratic sequences and n squared</h2>
+<p class="muted">Questions tagged <b>Non-calculator</b> are for paper and your head. With no tag, use a calculator if you want to.</p>
+<div class="key">
+<p>A quadratic sequence has {nb:n&sup2;} in its nth term. Compare the sequence with the square numbers 1, 4, 9, 16.</p>
+<p>If every term is 5 more than the square number, the nth term is {nb:n&sup2; + 5}. The first terms are 6, 9, 14, 21.</p>
+</div>
+<div class="worked"><h3>Worked example</h3><p>Find the nth term of 3, 6, 11, 18, &hellip;</p><ol class="steps"><li>The second differences are constant, so the sequence uses {nb:n&sup2;}.</li><li>Compare with the square numbers: 1, 4, 9, 16. Each term of the sequence is 2 more than the square.</li><li>So the nth term is {nb:n&sup2; + 2}, because it is the square plus the same extra amount each time.</li></ol></div>
+<div class="worked faded"><h3>Now you finish it</h3><p>Find the nth term of 0, 3, 8, 15, &hellip;</p><ol class="steps"><li>Compare with the square numbers 1, 4, 9, 16: &hellip;</li><li>So the nth term is &hellip;</li></ol><details class="check-line"><summary>Check my answer</summary><p>Each term is 1 less than the square number, so the nth term is {nb:n&sup2; &minus; 1}. Check: {nb:2&sup2; &minus; 1 = 3}.</p></details></div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Check: n squared sequences</h2>
+<div class="q" data-answers="n^2+7" data-mode="exact" data-keys="n ^ + - ( )">
+<p class="qtext" data-say="Find the nth term of the sequence 8, 11, 16, 23, and so on.">Find the nth term of the sequence 8, 11, 16, 23, &hellip;</p>
+<ol class="ladder"><li>Write the square numbers 1, 4, 9, 16 next to the sequence.</li><li>How much more is each term than its square?</li></ol>
+<ul class="wrong"><li data-if="n^2+8">That is the first term, not the amount added. Compare each term with its square number.</li><li data-if="n+7">That adds to n, not to the square. This sequence uses n squared.</li></ul>
+<div class="solution"><p>Each term is 7 more than the square number, so the nth term is {nb:n&sup2; + 7}.</p></div>
+</div>
+<div class="q" data-answers="n^2+1" data-mode="exact" data-keys="n ^ + - ( )">
+<p class="qtext" data-say="Find the nth term of the sequence 2, 5, 10, 17, and so on.">Find the nth term of the sequence 2, 5, 10, 17, &hellip;</p>
+<ol class="ladder"><li>Write the square numbers 1, 4, 9, 16 next to the sequence.</li><li>How much more is each term than its square?</li></ol>
+<ul class="wrong"><li data-if="n^2">That gives 1, 4, 9, 16. Every term in this sequence is bigger than that.</li></ul>
+<div class="solution"><p>Each term is 1 more than the square number, so the nth term is {nb:n&sup2; + 1}.</p></div>
+</div>
+<div class="q" data-answers="106" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is n squared plus 6. Find the 10th term."><span class="qtag qtag-calc">Non-calculator</span> The nth term of a sequence is {nb:n&sup2; + 6}. Find the 10th term.</p>
+<ol class="ladder"><li>Put 10 in for n.</li><li>Square first, then add.</li></ol>
+<ul class="wrong"><li data-if="16">You wrote {nb:10 + 6}. n squared means {nb:n &times; n}.</li><li data-if="26">You doubled 10 instead of squaring it. n squared means {nb:n &times; n}.</li></ul>
+<div class="solution"><p>{nb:10&sup2; + 6 = 100 + 6 = 106}.</p></div>
+</div>
+<div class="q" data-answers="8" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is n squared plus 6. Which position has the term 70?">The nth term of a sequence is {nb:n&sup2; + 6}. Which position has the term 70?</p>
+<ol class="ladder"><li>Make {nb:n&sup2; + 6} equal to 70.</li><li>Undo the adding, then take the square root.</li></ol>
+<ul class="wrong"><li data-if="64">That is what {nb:n&sup2;} equals. One more step gets back to n.</li><li data-if="76">You added 6. To undo adding 6, take it away.</li></ul>
+<div class="solution"><p>{nb:n&sup2; + 6 = 70}, so {nb:n&sup2; = 64} and {nb:n = 8}, because {nb:8 &times; 8 = 64}.</p></div>
+</div>
+</div>
+</section>
+
+<section class="flip-section">
+<div class="wrap narrow">
+<h2>Flip it: run it backwards</h2>
+<p>So far you started from the rule and found terms. Now you are told some terms or differences and work back to the rule.</p>
+<div class="flip-grid">
+<div class="flip-side"><h3>Forwards</h3><p>The nth term {nb:n&sup2; &minus; 3} gives {nb:1 &minus; 3 = &minus;2}, then 1, 6, 13. Substitute 1, 2, 3, 4 for n.</p></div>
+<div class="flip-side"><h3>Backwards</h3><p>Start from {nb:&minus;2}, 1, 6, 13. Compare with the squares 1, 4, 9, 16. Each term is 3 less, so the nth term is {nb:n&sup2; &minus; 3}.</p></div>
+</div>
+<div class="q" data-answers="6" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is n squared plus what. The 3rd term is 15. What number does the question mark stand for?">The nth term of a sequence is {nb:n&sup2; + ?}. The 3rd term is 15. What number does the ? stand for?</p>
+<ol class="ladder"><li>Put 3 in for n and work out the square.</li><li>What must be added to the square to make 15?</li></ol>
+<ul class="wrong"><li data-if="12">You took 3 away from 15. n squared means {nb:n &times; n}, which is more than 3.</li><li data-if="24">You added the square to 15. The ? is what is added to the square.</li></ul>
+<div class="solution"><p>{nb:3&sup2; = 9}, so {nb:9 + ? = 15} and {nb:? = 6}. Check: {nb:3&sup2; + 6 = 15}.</p></div>
+</div>
+<div class="q" data-answers="18" data-mode="value">
+<p class="qtext" data-say="A geometric sequence has common ratio 3. Its 4th term is 54. What is its 3rd term?">A geometric sequence has common ratio 3. Its 4th term is 54. What is its 3rd term?</p>
+<ol class="ladder"><li>Each term is the one before multiplied by 3.</li><li>To go back one term, do the opposite.</li></ol>
+<ul class="wrong"><li data-if="162">You multiplied by 3. The 3rd term comes before the 4th, so go back.</li><li data-if="51">You took 3 away. The terms are multiplied by the ratio, not added to.</li></ul>
+<div class="solution"><p>The 4th term is the 3rd term times 3, so the 3rd term is {nb:54 &divide; 3 = 18}.</p></div>
+</div>
+<div class="q" data-answers="21" data-mode="value">
+<p class="qtext" data-say="A sequence starts at 3. Its first differences are 4, 6, 8. Find its 4th term.">A sequence starts at 3. Its first differences are 4, 6, 8. Find its 4th term.</p>
+<ol class="ladder"><li>Add the first difference to the 1st term to get the 2nd term.</li><li>Keep adding the next difference each time.</li></ol>
+<ul class="wrong"><li data-if="13">That is the 3rd term. The 4th term needs the last difference too.</li></ul>
+<div class="solution"><p>{nb:3 + 4 = 7}, {nb:7 + 6 = 13} and {nb:13 + 8 = 21}. The 4th term is 21.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Spot the mistake</h2>
+<p class="intro">Each of these students made a slip. Find what went wrong.</p>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Amira says the sequence 3, 9, 27, 81 has a common difference of 6, because 9 minus 3 equals 6. What went wrong?">Amira says the sequence 3, 9, 27, 81 has a common difference of 6, because {nb:9 &minus; 3 = 6}. What went wrong?</p>
+<ul class="options"><li data-correct>The gaps are 6, 18 and 54, so they are not the same.</li><li data-why="The gaps are different, so there is no single common difference.">The common difference is 18, because it is the middle gap.</li><li data-why="Check the next gap. 27 minus 9 is 18, not 6.">Nothing is wrong. The common difference is 6.</li></ul>
+<ol class="ladder"><li>Work out the gap between each pair of neighbouring terms.</li><li>Are all the gaps equal?</li></ol>
+<div class="solution"><p>The gaps are 6, 18 and 54, so the sequence is not arithmetic. Each term is 3 times the one before, so it is geometric with common ratio 3.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Callum says the next term of 2, 5, 7, 12, and so on, is 17, because 12 plus 5 equals 17. Each term is the sum of the two before. What went wrong?">Callum says the next term of 2, 5, 7, 12, &hellip; is 17, because {nb:12 + 5 = 17}. Each term is the sum of the two before. What went wrong?</p>
+<ul class="options"><li data-why="That gives 7, which is already in the sequence.">He should have added 5 and 2, the first two terms of the list.</li><li data-why="The rule uses the two terms immediately before the new one, not any two.">Nothing is wrong. Any two earlier terms can be added.</li><li data-correct>He added the wrong terms. The two before the new one are needed.</li></ul>
+<ol class="ladder"><li>Check the rule on the terms you are given.</li><li>Which two terms were added to make 12?</li></ol>
+<div class="solution"><p>{nb:5 + 7 = 12}, so each term is the sum of the two immediately before it. The next term is {nb:7 + 12 = 19}.</p></div>
+</div>
+<div class="q" data-type="mc">
+<p class="qtext" data-say="Noor says the nth term of 7, 10, 15, 22 is n squared plus 7, because the first term is 7. What went wrong?">Noor says the nth term of 7, 10, 15, 22 is {nb:n&sup2; + 7}, because the first term is 7. What went wrong?</p>
+<ul class="options"><li data-correct>She used the first term. She should compare each term with n squared.</li><li data-why="Test it. {nb:n&sup2; + 7} gives 8 for the first term, not 7.">Nothing is wrong. The first term is always the number added.</li><li data-why="Test it. 7n gives 7, 14, 21 and 28, which is a different sequence.">The nth term should be 7n, because the sequence starts at 7.</li></ul>
+<ol class="ladder"><li>Test her nth term for n = 1. Does it give the first term?</li><li>Compare the sequence with the square numbers 1, 4, 9, 16.</li></ol>
+<div class="solution"><p>Her nth term gives 8 for the first term, not 7. Each term is 6 more than the square number, so the nth term is {nb:n&sup2; + 6}.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Always, sometimes or never?</h2>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext" data-say="In a geometric sequence, dividing any term by the term before gives the same number. Is that always, sometimes or never true?">&ldquo;In a geometric sequence, dividing any term by the term before gives the same number.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-correct>Always</li><li data-why="Try 3, 6, 12, 24 and then 80, 40, 20. Divide each term by the one before.">Sometimes</li><li data-why="Try 3, 6, 12, 24. What is 6 divided by 3, and 12 divided by 6?">Never</li></ul>
+<ol class="ladder"><li>Try a geometric sequence that multiplies.</li><li>Try one that divides.</li></ol>
+<div class="solution"><p>Each term is the one before multiplied by the common ratio. So dividing a term by the one before gives that ratio every time. It is always true.</p></div>
+</div>
+<div class="q" data-type="mc" data-fixed-order>
+<p class="qtext" data-say="The first differences of a sequence are all equal. Is that always, sometimes or never true?">&ldquo;The first differences of a sequence are all equal.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Try 1, 4, 9, 16. What are the first differences?">Always</li><li data-correct>Sometimes</li><li data-why="Try 5, 8, 11, 14. What are the first differences?">Never</li></ul>
+<ol class="ladder"><li>Try an arithmetic sequence.</li><li>Try the square numbers.</li></ol>
+<div class="solution"><p>In 5, 8, 11, 14 the first differences are all 3. In 1, 4, 9, 16 they are 3, 5, 7. It depends on the sequence, so it is sometimes true.</p></div>
+</div>
+<div class="key explain"><p><b>Explain it:</b> in your own words, explain how to tell whether a sequence is arithmetic, geometric or quadratic.</p><p>Write one or two sentences first. Then open Check my answer.</p></div>
+<details class="check-line"><summary>Check my answer</summary><p>Did you say&hellip;?</p><ul class="say-list" data-checklist="say-y9-sequences-more"><li><label><input type="checkbox"> Arithmetic: the first differences are all the same.</label></li><li><label><input type="checkbox"> Geometric: dividing each term by the one before always gives the same number.</label></li><li><label><input type="checkbox"> Quadratic: the first differences change, but the second differences are all the same.</label></li></ul></details>
+</div>
+</section>
+
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Challenge</h2>
+<p class="intro">These go a step further than the rest of the unit.</p>
+<div class="q" data-answers="2n^2" data-mode="exact" data-keys="n ^ + - ( )">
+<p class="qtext" data-say="Find the nth term of the sequence 2, 8, 18, 32, and so on."><span class="qtag qtag-challenge">Challenge</span> Find the nth term of the sequence 2, 8, 18, 32, &hellip;</p>
+<ol class="ladder"><li>Compare with the square numbers 1, 4, 9, 16.</li><li>How many times bigger is each term than its square?</li></ol>
+<ul class="wrong"><li data-if="2n">2n gives 2, 4, 6, 8. This sequence grows faster than that.</li><li data-if="n^2">n squared gives 1, 4, 9, 16, which are smaller than these terms.</li></ul>
+<div class="solution"><p>Each term is twice the square number, so the nth term is {nb:2n&sup2;}. Check: {nb:2 &times; 3&sup2; = 18}.</p></div>
+</div>
+<div class="q" data-answers="5" data-mode="value">
+<p class="qtext" data-say="A ball is dropped from a height of 160 centimetres. After each bounce it rises to half of its previous height. How high, in centimetres, does it rise after the 5th bounce?"><span class="qtag qtag-challenge">Problem</span> A ball is dropped from a height of 160 centimetres. After each bounce it rises to half of its previous height. How high, in centimetres, does it rise after the 5th bounce?</p>
+<ol class="ladder"><li>After the 1st bounce the ball rises to half of 160 centimetres.</li><li>Halve again for each bounce, until you reach the bounce the question asks about.</li></ol>
+<ul class="wrong"><li data-if="10">That is the height after the 4th bounce. Halve once more.</li><li data-if="80">That is the height after the 1st bounce. Keep halving until the 5th.</li><li data-if="2.5">That is the height after the 6th bounce. The question asks for the 5th.</li></ul>
+<div class="solution"><p>The heights after each bounce are 80, 40, 20, 10 and 5 centimetres. The 5th bounce rises to 5 centimetres.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap narrow">
+<h2>I can&hellip;</h2>
+<ul class="ican" data-checklist="ican-y9-sequences-more">
+<li><label><input type="checkbox"> recognise a geometric sequence and find its common ratio and next terms</label></li>
+<li><label><input type="checkbox"> continue square, cube, triangular and Fibonacci-type sequences</label></li>
+<li><label><input type="checkbox"> find first and second differences, and use them to continue a sequence</label></li>
+<li><label><input type="checkbox"> find the nth term of a sequence of the form n squared plus or minus a number</label></li>
+<li><label><input type="checkbox"> decide whether a sequence is arithmetic, geometric or quadratic</label></li>
+</ul>
+{know-more}
+{unlocks}
+</div>
+</section>
+</main>
