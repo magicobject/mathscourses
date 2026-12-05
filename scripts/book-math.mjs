@@ -10,6 +10,7 @@
 //   brackets           ( ) [ ]
 //   fraction           frac(a, b)             square root   sqrt(x)         nth root   root(3, x)
 //   modulus            abs(x)                 vector        vec(a)          unit hat  hat(a)
+//   matrix             mat(1, 2; 3, 4)   (rows split on ;  entries on ,  1 to 4 by 1 to 4)   determinant   dmat(1, 2; 3, 4)
 //   integral           int(a, b)  or  int()   then write the rest after it:   int(0, 2) x^2 dx
 //   sum                sum(r=1, n)  or  sum(r=1, infinity)
 //   limit              lim(x -> 0)
@@ -25,7 +26,8 @@ const GREEK = {
   pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ',
   lambda: 'λ', mu: 'μ', sigma: 'σ', phi: 'φ', omega: 'ω', epsilon: 'ε', rho: 'ρ', tau: 'τ',
 };
-const FUNCS = new Set(['frac', 'sqrt', 'root', 'abs', 'vec', 'hat', 'int', 'sum', 'lim', 'col', 'nCr']);
+const FUNCS = new Set(['frac', 'sqrt', 'root', 'abs', 'vec', 'hat', 'int', 'sum', 'lim', 'col', 'nCr', 'mat', 'dmat']);
+const MAX_MATRIX_SIDE = 4;
 // Named symbols: written as a word, drawn as the sign. kind 'set' is a double-struck letter, 'op' an operator sign.
 const SYMS = {
   reals: ['ℝ', 'R', 'set'], integers: ['ℤ', 'Z', 'set'], rationals: ['ℚ', 'Q', 'set'], naturals: ['ℕ', 'N', 'set'],
@@ -136,8 +138,31 @@ function parse(src) {
     }
   }
 
+  // mat(1, 2; 3, 4): entries split on "," and rows on ";". Rectangular, 1 to 4 by 1 to 4.
+  function matrix(name) {
+    const rows = [[]];
+    let cell = [];
+    const finishCell = () => {
+      if (cell.length === 0) fail(src, `${name}(...) has an empty entry: write 0 where an entry is zero`);
+      rows.at(-1).push(cell);
+      cell = [];
+    };
+    while (pos < tokens.length && peek().t !== ')') {
+      if (peek().t === 'op' && peek().lin === ',') { take(); finishCell(); continue; }
+      if (peek().t === 'op' && peek().lin === ';') { take(); finishCell(); rows.push([]); continue; }
+      cell.push(withScripts(atom()));
+    }
+    if (peek()?.t !== ')') fail(src, `${name}( is never closed`);
+    take();
+    finishCell();
+    if (rows.some((row) => row.length !== rows[0].length)) fail(src, 'every row needs the same number of entries');
+    if (rows.length > MAX_MATRIX_SIDE || rows[0].length > MAX_MATRIX_SIDE) fail(src, `a matrix here is no bigger than ${MAX_MATRIX_SIDE} by ${MAX_MATRIX_SIDE}`);
+    return { k: 'matrix', bars: name === 'dmat', rows };
+  }
+
   function func(name) {
     take(); // the opening bracket
+    if (name === 'mat' || name === 'dmat') return matrix(name);
     const args = [];
     let current = [];
     while (pos < tokens.length && peek().t !== ')') {
@@ -219,9 +244,17 @@ function ml(n) {
     case 'row': return `<mrow>${mlSeq(n.body)}</mrow>`;
     case 'sup': return `<msup>${ml(n.base)}${ml(n.arg)}</msup>`;
     case 'sub': return `<msub>${ml(n.base)}${ml(n.arg)}</msub>`;
+    case 'matrix': return mlMatrix(n);
     case 'func': return mlFunc(n);
     default: throw new Error(`maths shorthand: unknown node ${n.k}`);
   }
+}
+
+function mlMatrix({ bars, rows }) {
+  const fence = bars ? '|' : '(';
+  const closeFence = bars ? '|' : ')';
+  const table = rows.map((row) => `<mtr>${row.map((cell) => `<mtd>${mlSeq(cell)}</mtd>`).join('')}</mtr>`).join('');
+  return `<mrow><mo>${fence}</mo><mtable>${table}</mtable><mo>${closeFence}</mo></mrow>`;
 }
 
 function mlFunc({ name, args }) {
@@ -260,7 +293,8 @@ function linSeq(items) {
       const afterBigOperator = prev?.k === 'func' && ['int', 'sum', 'lim'].includes(prev.name);
       const afterWord = prev?.k === 'word' && ['var', 'num', 'greek', 'sup'].includes(n.k);
       const startsDifferential = n.k === 'var' && n.v === 'd' && items[i + 1]?.k === 'var' && prev && prev.k !== 'op' && !(prev.k === 'var' && prev.v === 'd');
-      out += afterBigOperator || afterWord || startsDifferential ? ` ${text}` : text;
+      const besideMatrix = (n.k === 'matrix' && prev && prev.k !== 'op') || prev?.k === 'matrix'; // "(1/2) matrix with rows ..." not "(1/2)matrix"
+      out += afterBigOperator || afterWord || startsDifferential || besideMatrix ? ` ${text}` : text;
       return;
     }
     // "a, b"  "n!"  "-3" (a sign at the start or after another operator) and "x - 1" (a sum).
@@ -287,9 +321,17 @@ function lin(n) {
     case 'row': return linSeq(n.body);
     case 'sup': return `${lin(n.base)}^${scriptLin(n.arg)}`;
     case 'sub': return `${lin(n.base)}_${scriptLin(n.arg)}`;
+    case 'matrix': return linMatrix(n);
     case 'func': return linFunc(n);
     default: return '';
   }
+}
+
+// "matrix with rows (1, 2) and (3, 4)": read out row by row. A determinant says so first.
+function linMatrix({ bars, rows }) {
+  const rowTexts = rows.map((row) => `(${row.map((cell) => linSeq(cell)).join(', ')})`);
+  const list = rowTexts.length === 1 ? rowTexts[0] : `${rowTexts.slice(0, -1).join(', ')} and ${rowTexts.at(-1)}`;
+  return `${bars ? 'determinant of the ' : ''}matrix with row${rows.length === 1 ? '' : 's'} ${list}`;
 }
 
 function scriptLin(arg) {

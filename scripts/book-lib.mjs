@@ -4,6 +4,7 @@
 import { expandMath, mathToLinear, toLinear } from './book-math.mjs';
 import { ANSWER_MODES } from '../public/js/book-answer.mjs';
 import { checkComplexKey } from '../public/js/book-answer-complex.mjs';
+import { checkMatrixKey, MAX_SIDE as MAX_MATRIX_SIDE } from '../public/js/book-answer-matrix.mjs';
 
 export { ANSWER_MODES };
 
@@ -135,6 +136,27 @@ const attributeValue = (tag, name) => {
 };
 
 /**
+ * A data-mode="matrix" question names the size of its answer grid (data-rows, data-cols: whole numbers from 1 to 4) and every
+ * data-answers key (split on ";") must be a matrix of exactly that size, read with the runtime parser.
+ * A fixed grid shows the size of the result, so a question that asks "what order is AB?" must not be a matrix question.
+ */
+function checkMatrixQuestion(tag, where) {
+  const side = (name) => (/^[1-4]$/.test(attributeValue(tag, name) ?? '') ? Number(attributeValue(tag, name)) : null);
+  const rows = side('data-rows');
+  const cols = side('data-cols');
+  if (rows === null || cols === null) throw new Error(`${where}: a matrix question needs data-rows and data-cols, each a whole number from 1 to ${MAX_MATRIX_SIDE}`);
+  const keys = (attributeValue(tag, 'data-answers') ?? '').split(';').map((key) => key.trim()).filter(Boolean);
+  if (keys.length === 0) throw new Error(`${where}: a matrix question needs a matrix answer key in data-answers`);
+  for (const key of keys) {
+    let read;
+    try { read = checkMatrixKey(key); } catch (error) { throw new Error(`${where}: ${error.message}`); }
+    if (read.length !== rows || read[0].length !== cols) {
+      throw new Error(`${where}: matrix answer key "${key}" has ${read.length} rows and ${read[0].length} columns, but data-rows="${rows}" data-cols="${cols}"`);
+    }
+  }
+}
+
+/**
  * Throw if `html` has a `data-mode` or `data-type` outside the closed sets (written with double, single or no quotes).
  * A `data-mode` on a manipulative is checked against MANIP_MODES instead of the answer modes.
  * @param {string} html page source
@@ -152,6 +174,7 @@ export function checkClosedAttributes(html, where) {
           try { checkComplexKey(key); } catch (error) { throw new Error(`${where}: ${error.message}`); }
         }
       }
+      if (mode === 'matrix' && attributeValue(tag, 'data-manip') === undefined) checkMatrixQuestion(tag, where);
     }
     const type = attributeValue(tag, 'data-type');
     if (type !== undefined && !QUESTION_TYPES.includes(type)) {

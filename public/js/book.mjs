@@ -4,15 +4,16 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge } from './book-answer.mjs?m=49';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates } from './book-answer.mjs?m=51';
+import { createMatrixGrid } from './book-matrix-grid.mjs?m=2';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=54';
-import { enhanceFaded } from './book-blanks.mjs?m=49';
+import { enhanceFaded } from './book-blanks.mjs?m=51';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=41';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
-import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=40';
+import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=42';
 
 const REVIEW = isReviewMode(window.location.search);
 
@@ -133,7 +134,7 @@ function duckRung(li, q) {
   const done = el('button', { type: 'button', class: 'btn-check', text: 'Done: let me try again' });
   done.addEventListener('click', () => {
     area.value = '';
-    q.querySelector('.q-input, .mc-option')?.focus();
+    q.querySelector('.q-input:not([hidden]), .mx-cell, .mc-option')?.focus();
   });
   const typed = el('details', { class: 'duck-typed' }, el('summary', { text: 'Type it here' }), chips, area, note);
   li.querySelector('.duck-body-text').append(typed, done);
@@ -356,13 +357,19 @@ export function enhanceQuestion(q, index) {
     // Number-only answers get the number pad on a phone; the symbol row below gives minus, fraction bar, point and percent.
     const numeric = answers.every((a) => /^[0-9.,]+$/.test(a));
     const input = el('input', {
-      id: inputId, type: 'text', class: 'q-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done', maxlength: '60',
+      id: inputId, type: 'text', class: 'q-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done', maxlength: mode === 'matrix' ? '260' : '60',
       ...(numeric ? { inputmode: 'decimal' } : {}),
     });
+    // A matrix answer is written in a grid of small boxes (data-rows by data-cols); the grid keeps the answer box above up to date, and hides it.
+    const grid = mode === 'matrix'
+      ? createMatrixGrid({ rows: Number(q.dataset.rows), cols: Number(q.dataset.cols), questionNumber: index + 1, answerBox: input, idPrefix: inputId })
+      : null;
     const symbols = el('div', { class: 'sym-row', role: 'group', 'aria-label': 'Symbol keys' });
     const symbolList = [['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['%', 'percent']];
     // A complex answer is typed with i, plus and minus, and a fraction bar: no percent key, and a key for i.
     if (mode === 'complex') symbolList.splice(0, symbolList.length, ['i', 'the imaginary unit i'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point']);
+    // A matrix entry is a whole number, a fraction, a decimal or a surd: minus, fraction bar and decimal point, typed into the box that has focus.
+    if (mode === 'matrix') symbolList.splice(0, symbolList.length, ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point']);
     if (answers.some((a) => a.includes('^'))) symbolList.push(['^', 'power']);
     if (answers.some((a) => a.includes(':'))) symbolList.push([':', 'colon']);
     // data-keys="n x y + - / ^": a question names its own symbol keys (algebra answers need letters and signs). Single characters only.
@@ -373,9 +380,12 @@ export function enhanceQuestion(q, index) {
       const b = el('button', { type: 'button', class: 'sym-btn', text: ch, 'aria-label': `Type ${name}`, tabindex: '-1' });
       b.addEventListener('mousedown', (e) => e.preventDefault());
       b.addEventListener('click', () => {
-        const at = input.selectionStart ?? input.value.length;
-        input.setRangeText(ch, at, input.selectionEnd ?? at, 'end');
-        input.focus();
+        const target = grid ? grid.activeCell() : input; // in a matrix grid, the box that last had focus
+        if (target.readOnly) return;
+        const at = target.selectionStart ?? target.value.length;
+        target.setRangeText(ch, at, target.selectionEnd ?? at, 'end');
+        if (grid) target.dispatchEvent(new Event('input', { bubbles: true })); // the grid rewrites the answer box
+        target.focus();
       });
       symbols.append(b);
     }
@@ -384,12 +394,12 @@ export function enhanceQuestion(q, index) {
     });
     const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to question ${index + 1}` });
     const check = el('button', { type: 'submit', class: 'btn-check', text: 'Check' });
-    const form = el('form', { class: 'q-form', novalidate: '' }, label, input, check, symbols);
+    const form = el('form', { class: 'q-form', novalidate: '' }, grid ? grid.element : label, input, check, symbols);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (solved) return;
       const value = input.value;
-      if (value.trim() === '') {
+      if (grid ? grid.isEmpty() : value.trim() === '') {
         say('q-feedback oops', 'Type an answer first.');
         return;
       }
@@ -397,8 +407,9 @@ export function enhanceQuestion(q, index) {
       const unitContext = `${text?.textContent ?? ''} ${solution?.textContent ?? ''}`;
       if (matches(value, answers, mode, unitContext, options)) {
         input.readOnly = true;
+        if (grid) { grid.mark(matrixCellStates(value, answers)); grid.lock(); }
         success();
-        const commaTip = mode === 'complex' ? null : decimalCommaTip(value, answers);
+        const commaTip = mode === 'complex' || mode === 'matrix' ? null : decimalCommaTip(value, answers);
         if (commaTip) feedback.append(` ${commaTip}`);
         return;
       }
@@ -409,7 +420,13 @@ export function enhanceQuestion(q, index) {
       const specific = wrongs.find((w) => matches(value, w.list, mode));
       const rightValue = mode === 'exact' && rightValueWrongForm(value, answers);
       const complexNote = mode === 'complex' ? complexNearly(value, answers) : null; // right value, not written as a + bi
-      if (complexNote) {
+      const matrixNote = mode === 'matrix' ? matrixNearly(value, answers) : null; // every entry has the right value, not all in the form asked for
+      if (grid) grid.mark(matrixCellStates(value, answers)); // each box: right, nearly or not right
+      if (matrixNote) {
+        nearly(specific ? specific.message : matrixNote);
+      } else if (mode === 'matrix' && !specific) {
+        failure(matrixNudge(value, answers) ?? 'Not yet. Check each entry, then have another go.');
+      } else if (complexNote) {
         nearly(specific ? specific.message : complexNote);
       } else if (mode === 'complex' && !specific) {
         failure(complexNudge(value, answers) ?? 'Not yet. Write the number as a real part and an i part, like 3 - 2i, then have another go.');
@@ -811,7 +828,7 @@ function initToc(main, after) {
   const queueDodge = () => { if (!dodgeQueued) { dodgeQueued = true; window.requestAnimationFrame(() => { dodgeQueued = false; dodge(); }); } };
   window.addEventListener('scroll', () => { top.hidden = window.scrollY < 1200; queueDodge(); }, { passive: true });
   document.addEventListener('click', () => setTimeout(queueDodge, 60));
-  document.addEventListener('focusin', (e) => { top.classList.toggle('top-away', Boolean(e.target.matches?.('.q-input, .duck-text, .timed-filter'))); });
+  document.addEventListener('focusin', (e) => { top.classList.toggle('top-away', Boolean(e.target.matches?.('.q-input, .mx-cell, .duck-text, .timed-filter'))); });
   document.addEventListener('focusout', () => top.classList.remove('top-away'));
 }
 
@@ -1319,7 +1336,7 @@ function startTimed() {
     const first = chosen[0];
     first.scrollIntoView({ block: 'start' });
     // Say what the set is first: moving focus straight away would cut that announcement off.
-    focusTimer = window.setTimeout(() => first.querySelector('.q-input, .mc-option, .btn-check')?.focus({ preventScroll: true }), 2500);
+    focusTimer = window.setTimeout(() => first.querySelector('.q-input:not([hidden]), .mx-cell, .mc-option, .btn-check')?.focus({ preventScroll: true }), 2500);
   });
   clockBtn.addEventListener('click', () => { clock.hidden = !clock.hidden; clockBtn.textContent = clock.hidden ? 'Show the clock' : 'Hide the clock'; });
   pauseBtn.addEventListener('click', () => {

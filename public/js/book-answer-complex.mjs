@@ -177,7 +177,7 @@ function strictCartesian(text) {
     if (!body.includes('i')) {
       realTerms += 1;
       re += value.re;
-    } else if ((body.match(/i/g) ?? []).length === 1 && Math.abs(value.re) <= NEAR_ZERO && Math.abs(value.im) > NEAR_ZERO) {
+    } else if ((body.match(/i/g) ?? []).length === 1 && Math.abs(value.re) <= NEAR_ZERO) { // a zero i part is fine: 5+0i, 0i+5, 0i
       imaginaryTerms += 1;
       im += value.im;
     } else return null;

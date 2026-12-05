@@ -43,3 +43,29 @@
 
 /* The chip on a prerequisite that lives in another book (the A-level book). Same style as the "Year 2" chip: navy on white. */
 .chip-other-book{background:var(--white);color:var(--navy);border:2px solid var(--navy);}
+
+/* The matrix answer grid (public/js/book-matrix-grid.mjs): one small box per entry, laid out as the matrix with a bracket each side.
+   COLOURS (computed, WCAG relative luminance): the three marks reuse book.css's tokens. Symbol on the white pill: right #15702f 6.19:1,
+   nearly #7a4a00 7.48:1, not right #a8321f 6.69:1 (text needs 4.5:1). Box border on its own tint (UI needs 3:1): right 5.36:1, not right 5.57:1,
+   nearly on white 7.48:1. Colour is never the only cue: each mark has a symbol (tick, approx, cross) and a word read to a screen reader,
+   and the three borders differ in style (solid, dashed, thick). */
+.mx-grid{border:0;margin:0 0 8px;padding:0;min-width:0;width:100%;}
+.mx-legend{padding:0;margin:0 0 6px;font-weight:700;}
+.mx-grid{--mx-cols:2;}
+.mx-grid[data-cols="1"]{--mx-cols:1;}
+.mx-grid[data-cols="3"]{--mx-cols:3;}
+.mx-grid[data-cols="4"]{--mx-cols:4;}
+.mx-bracket{box-sizing:border-box;width:calc(var(--mx-cols) * 5.5rem + 2.5rem);max-width:100%;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:12px / 28px;}
+.mx-table{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:6px;}
+.mx-box{position:relative;padding:0;}
+.mx-cell{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:1.05rem;text-align:center;padding:10px 2px;border:2px solid var(--navy-mid);border-radius:8px;background:var(--white);color:var(--ink);}
+.mx-cell:read-only{background:var(--t-right);border-color:var(--c-right);}
+.mx-cell.mx-right{background:var(--t-right);border-color:var(--c-right);}
+.mx-cell.mx-nearly{border-color:#7a4a00;border-style:dashed;}
+.mx-cell.mx-wrong{background:var(--t-oops);border-color:var(--c-oops);border-width:3px;padding:9px 1px;}
+.mx-symbol{position:absolute;top:-7px;right:-4px;min-width:1em;padding:0 3px;border-radius:999px;background:var(--white);font-size:.85rem;font-weight:700;line-height:1.2;text-align:center;pointer-events:none;}
+.mx-symbol:empty{display:none;}
+.mx-right + .mx-symbol{color:var(--c-right);}
+.mx-nearly + .mx-symbol{color:#7a4a00;}
+.mx-wrong + .mx-symbol{color:var(--c-oops);}
+@media (forced-colors:active){.mx-cell{border-color:CanvasText;}.mx-cell.mx-wrong{border-width:4px;}}
