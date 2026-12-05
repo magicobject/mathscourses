@@ -54,8 +54,8 @@ test('the privacy page says what is collected, who else handles it, how long it 
     'stored only on your own device',
     'kept for 90 days',
     'ico.org.uk',
-    '[CONTROLLER WORDING \u2014 owner to decide]',
-    '[CONTACT ROUTE \u2014 owner to decide]',
+    'is run by one person, its owner, who is responsible',
+    'switched off for now, so nothing you type is sent',
   ];
   for (const line of lines) assert.ok(privacyText.includes(line), `missing: ${line}`);
 });

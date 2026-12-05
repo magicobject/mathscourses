@@ -154,7 +154,7 @@ test('wrangler.json: entry, assets and the exact set of bindings (AC50)', () => 
 });
 
 test('wrangler.json: no other store of any kind (AC19)', () => {
-  const allowedKeys = new Set(['name', 'main', 'compatibility_date', 'build', 'assets', 'send_email', 'ratelimits', 'durable_objects', 'migrations', 'triggers', 'observability', 'vars', 'previews']);
+  const allowedKeys = new Set(['name', 'main', 'compatibility_date', 'build', 'assets', 'send_email', 'ratelimits', 'durable_objects', 'migrations', 'triggers', 'observability', 'vars', 'previews', 'workers_dev', 'preview_urls']);
   assert.deepEqual(Object.keys(wrangler).filter((key) => !allowedKeys.has(key)), []);
   for (const forbidden of ['kv_namespaces', 'r2_buckets', 'd1_databases', 'queues', 'services', 'ai', 'analytics_engine_datasets', 'hyperdrive', 'browser', 'vectorize']) {
     assert.ok(!(forbidden in wrangler), forbidden);

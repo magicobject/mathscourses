@@ -40,8 +40,12 @@ test('the template contains the placeholder exactly once', () => {
   assert.equal(template.split('{{ROBOTS_HEADER}}').length - 1, 1);
 });
 
-test('the shipped switch is off until go-live (this test is the reminder to read CLAUDE.md first)', () => {
-  assert.equal(SITE_IS_LIVE, false);
+test('the site is live on mathscourses.uk (went live 4 Dec 2026), so only the custom domain serves it', () => {
+  assert.equal(SITE_IS_LIVE, true);
+  const wrangler = JSON.parse(readFileSync(new URL('../wrangler.json', import.meta.url), 'utf8'));
+  // The workers.dev and preview addresses carry the Cloudflare account name, so they are off once live.
+  assert.equal(wrangler.workers_dev, false);
+  assert.equal(wrangler.preview_urls, false);
 });
 
 test('the built public files follow the switch', () => {
