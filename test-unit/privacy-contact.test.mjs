@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs';
-import { contactRouteHtml, fillContactRoute } from '../scripts/privacy-contact.mjs';
+import { contactRouteHtml, contactStatusHtml, fillContactRoute } from '../scripts/privacy-contact.mjs';
 import {
   REQUIRED_PRIVACY_PARTS, assertRequiredPrivacyPartsWhenLive, checkBuiltPrivacyPage, findMissingPrivacyParts, readContactSendingApproved,
 } from '../scripts/privacy-placeholders.mjs';
@@ -92,15 +92,17 @@ test('the retention list names contact messages', () => {
 
 // ---------- the route to the contact page is tied to its own gate (C5) ----------
 
-test('the wording that points to the contact page matches the gate: a link only while it is open, otherwise "coming soon"', () => {
+test('the wording that points to the contact page matches the gate: a link only while it is open, otherwise "not open yet"', () => {
   const route = sectionText('How to contact us');
   const hasLink = /<a href="contact\.html">/.test(privacyHtml);
   if (CONTACT_SENDING_APPROVED) {
     assert.ok(hasLink, 'approved: the page links to /contact.html');
-    assert.doesNotMatch(route, /coming soon/);
+    assert.doesNotMatch(route, /not open yet/);
+    assert.doesNotMatch(sectionText('Contact form'), /not open yet/);
   } else {
     assert.equal(hasLink, false, 'not approved: no link to /contact.html yet');
-    assert.match(route, /The contact page is coming soon/);
+    assert.match(route, /The contact page is not open yet/);
+    assert.match(sectionText('Contact form'), /The contact page is not open yet\. Nothing described in this part is collected until it opens/);
   }
 });
 
@@ -108,13 +110,16 @@ test('the route paragraph for each state of the gate', () => {
   assert.match(contactRouteHtml(true), /<a href="contact\.html">contact page<\/a>/);
   assert.match(contactRouteHtml(true), /any way you like/);
   assert.doesNotMatch(contactRouteHtml(false), /<a /);
-  assert.match(contactRouteHtml(false), /coming soon/);
+  assert.match(contactRouteHtml(false), /not open yet/);
+  assert.equal(contactStatusHtml(true), '');
+  assert.match(contactStatusHtml(false), /not open yet/);
   assert.equal(contactRouteHtml(), contactRouteHtml(CONTACT_SENDING_APPROVED), 'the default is the gate itself');
 });
 
 test('the build fills the route token and fails if the source has none', () => {
-  assert.equal(fillContactRoute('<p>x</p>{{CONTACT_ROUTE}}', false), `<p>x</p>${contactRouteHtml(false)}`);
-  assert.throws(() => fillContactRoute('<p>no token</p>'), /no \{\{CONTACT_ROUTE\}\}/);
+  assert.equal(fillContactRoute('{{CONTACT_STATUS}}<p>x</p>{{CONTACT_ROUTE}}', false), `${contactStatusHtml(false)}<p>x</p>${contactRouteHtml(false)}`);
+  assert.throws(() => fillContactRoute('<p>no token</p>{{CONTACT_STATUS}}'), /no \{\{CONTACT_ROUTE\}\}/);
+  assert.throws(() => fillContactRoute('<p>no token</p>{{CONTACT_ROUTE}}'), /no \{\{CONTACT_STATUS\}\}/);
   assert.ok(!privacyHtml.includes('{{'), 'no token is left in the built page');
 });
 

@@ -11,11 +11,22 @@ export function contactRouteHtml(isApproved = CONTACT_SENDING_APPROVED) {
   if (isApproved) {
     return '<p>You can write to us on the <a href="contact.html">contact page</a>. You do not have to use it: a request about your own information can be made in any way you like.</p>';
   }
-  return '<p>The contact page is coming soon. Until it opens, there is nothing on this site to send a message with.</p>';
+  return '<p>The contact page is not open yet. Until it opens, there is nothing on this site to send a message with.</p>';
+}
+
+export const CONTACT_STATUS_TOKEN = '{{CONTACT_STATUS}}';
+
+/** The first line of the "Contact form" part: says plainly when the form is not open yet, and nothing once it is. */
+export function contactStatusHtml(isApproved = CONTACT_SENDING_APPROVED) {
+  if (isApproved) return '';
+  return '<p><strong>The contact page is not open yet.</strong> Nothing described in this part is collected until it opens. This part says what will happen then.</p>';
 }
 
 /** Fills the token in a page's source. Throws if the token is missing, so the wording can never silently disappear. */
 export function fillContactRoute(html, isApproved = CONTACT_SENDING_APPROVED) {
   if (!html.includes(CONTACT_ROUTE_TOKEN)) throw new Error(`privacy: the page source has no ${CONTACT_ROUTE_TOKEN} to fill`);
-  return html.replaceAll(CONTACT_ROUTE_TOKEN, () => contactRouteHtml(isApproved));
+  if (!html.includes(CONTACT_STATUS_TOKEN)) throw new Error(`privacy: the page source has no ${CONTACT_STATUS_TOKEN} to fill`);
+  return html
+    .replaceAll(CONTACT_ROUTE_TOKEN, () => contactRouteHtml(isApproved))
+    .replaceAll(CONTACT_STATUS_TOKEN, () => contactStatusHtml(isApproved));
 }
