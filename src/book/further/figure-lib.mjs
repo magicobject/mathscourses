@@ -16,7 +16,20 @@
 // like a circle and an angle like the angle. transform() has the same rule, so a rotation looks like a rotation. Every point and arrow is drawn FROM its complex number and carries it as
 // data-z="re,im" (data-from="re,im" for an arrow that does not start at the origin), so a test can read the figure back.
 // The figure has no clip paths, so there are no ids in it except the ones made from the `id` the caller gives.
+//
+// Loci (E4): boundaries of regions such as |z - 1| < 2, arg(z - 1) = pi/4, Re z >= 3 or |z - 1| = |z - i|. Each one is clipped to the axis ranges
+// by arithmetic (no clip paths), drawn solid when the boundary is included and DASHED when the inequality is strict, and a dashed boundary must
+// have a text label (dashing is never the only cue). The labels are listed in a legend under the plot, each beside a sample of its line, so they
+// never sit on the curves. `shade` tints the side the inequality describes; the label (and the figure's desc) must say which side that is in words. Each carries data-kind, data-strict and its numbers, so a test can read the figure back.
+//   a.circle([1, 0], 2, { strict: true, shade: 'inside', label: '|z - 1| < 2' });   // shade: 'inside' | 'outside'
+//   a.ray([1, 0], Math.PI / 4, { label: 'arg(z - 1) = pi/4' });                      // a half-line; { unit: 'degrees' } for degrees; an open dot at its start
+//   a.line({ re: 3 }, { shade: 'right', label: 'Re z >= 3' });                       // { im: c }: shade 'above' | 'below'; { re: c }: 'left' | 'right'
+//   a.line({ bisector: [[0, 0], [2, 2]] }, { shade: 'second', label: '|z| = |z - 2 - 2i|' });   // the perpendicular bisector; shade 'first' | 'second' (nearer that point)
+//   a.line({ through: [0, 1], to: [3, 2] }, { shade: 'left', label: '...' });        // a line through two points; shade 'left' | 'right' of the direction of travel
+//   a.wedge([1, 0], Math.PI / 6, Math.PI / 3, { strict: true, label: 'pi/6 < arg(z - 1) < pi/3' });   // two rays and the region between, turning anticlockwise
+// A locus that lies wholly outside the axis ranges is an error: widen the ranges.
 import { plane, label } from '../alevel/figure-lib.mjs';
+import { clipParametric, circleArcsInRect, discPolygon, halfPlanePolygon, wedgePolygon, isInside, rectCorners } from './loci-geometry.mjs';
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
@@ -25,6 +38,12 @@ const MAX_TICKS_PER_AXIS = 40;
 // An Argand diagram's "Re" label sits just past the end of the real axis, in large type, so it needs more room on the right than
 // transform()'s short "x" does; with the smaller margin it was clipped on a 375px screen.
 const ARGAND_RIGHT_MARGIN = 72;
+// Locus labels (E4) are a legend under the plot: one row for each boundary, with a sample of its line (dashed or solid, shaded or not) and its words, in the
+// figure's 24-unit bold type (about 14 units a character). A legend never sits on the curves, so nothing overlaps at any width.
+const LEGEND_CHARACTER_WIDTH = 14;
+const LEGEND_ROW_HEIGHT = 36;
+const LEGEND_SWATCH_WIDTH = 48;
+const LEGEND_GAP = 14;
 
 /** The imaginary-axis tick words: 1 is "i", -1 is "-i", 2 is "2i". */
 const imaginaryTick = (value) => {
@@ -98,6 +117,39 @@ function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, groupA
 export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {}) {
   const { p, unit } = equalScalePlane('argand', { x: re, y: im, step, width, xlabel: 'Re', ylabel: 'Im', ytickFormat: imaginaryTick, rightMargin: ARGAND_RIGHT_MARGIN });
 
+  // ---- helpers for the loci methods (all work in graph units, and draw on plane `p`) ----
+  const rect = { xMin: re[0], xMax: re[1], yMin: im[0], yMax: im[1] };
+  const pixelPoints = (points) => points.map(([x, y]) => `${fmt(p.X(x))},${fmt(p.Y(y))}`).join(' ');
+  /** The tint is see-through, so the grid and axes show through it. */
+  const regionMarkup = (points) => (points.length === 0 ? '' : `<polygon class="shade locus-shade" fill-opacity="0.55" points="${pixelPoints(points)}"/>`);
+  /** Everything in the picture except the disc: the picture's rectangle with the disc cut out (even-odd fill). */
+  const outsideMarkup = (discPoints) => {
+    const corner = rectCorners(rect);
+    const ring = (points) => `M${pixelPoints(points).replaceAll(' ', ' L')} Z`;
+    return `<path class="shade locus-shade" fill-opacity="0.55" fill-rule="evenodd" d="${ring(corner)}${discPoints.length ? ` ${ring(discPoints)}` : ''}"/>`;
+  };
+  /** The line along the path from (fromRe, fromIm) at `radians`, for the parameters in `along` (graph units). */
+  const segmentMarkup = (fromRe, fromIm, radians, [t0, t1], cls) => {
+    const at = (t) => [fromRe + t * Math.cos(radians), fromIm + t * Math.sin(radians)];
+    const [startRe, startIm] = at(t0);
+    const [endRe, endIm] = at(t1);
+    return `<line class="${cls}" x1="${fmt(p.X(startRe))}" y1="${fmt(p.Y(startIm))}" x2="${fmt(p.X(endRe))}" y2="${fmt(p.Y(endIm))}"/>`;
+  };
+  /** The words that go with a boundary, shown in the legend under the figure (see legendMarkup). */
+  const legend = [];
+  const addToLegend = (text, { strict, shaded }) => {
+    if (text.trim() === '') return;
+    if (text.length * LEGEND_CHARACTER_WIDTH > width - MARGIN.left - LEGEND_SWATCH_WIDTH - LEGEND_GAP - 8) throw new Error(`argand: the label "${text}" is too long for the picture: shorten it`);
+    legend.push({ text, strict, shaded });
+  };
+  /** The legend rows, drawn below the plot starting at y = `top`. */
+  const legendMarkup = (top) => legend.map(({ text, strict, shaded }, index) => {
+    const middle = top + LEGEND_ROW_HEIGHT * index + LEGEND_ROW_HEIGHT / 2;
+    const swatch = shaded ? `<rect class="shade locus-shade" fill-opacity="0.55" x="${MARGIN.left}" y="${fmt(middle - 13)}" width="${LEGEND_SWATCH_WIDTH}" height="26"/>` : '';
+    return `<g class="argand-legend" data-strict="${strict}">${swatch}<line class="${boundaryClass(strict)}" x1="${MARGIN.left}" y1="${fmt(middle)}" x2="${MARGIN.left + LEGEND_SWATCH_WIDTH}" y2="${fmt(middle)}"/>`
+      + `<text class="svg-t" x="${MARGIN.left + LEGEND_SWATCH_WIDTH + LEGEND_GAP}" y="${fmt(middle + 8)}" text-anchor="start">${label(text)}</text></g>`;
+  }).join('');
+
   const api = {
     unit,
     X: p.X,
@@ -124,12 +176,104 @@ export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {
       }));
       return api;
     },
+    /**
+     * The circle |z - centre| = r. `strict` draws it dashed (the boundary is not included) and then needs a `label`; `shade` is 'inside' or 'outside'.
+     */
+    circle(centre, radius, { strict = false, shade = null, label: text = '' } = {}) {
+      checkNumbers('circle', radius, ...centre);
+      if (!(radius > 0)) throw new Error('argand.circle: the radius must be above 0');
+      checkLocusOptions('circle', { strict, shade, text }, ['inside', 'outside']);
+      const [centreRe, centreIm] = centre;
+      const arcs = circleArcsInRect(centreRe, centreIm, radius, rect);
+      if (!arcs.full && arcs.arcs.length === 0) throw new Error('argand.circle: the circle is outside the picture: widen the ranges');
+      let out = `<g class="argand-locus" data-kind="circle" data-centre="${centreRe},${centreIm}" data-r="${radius}" data-strict="${strict}"${shadeAttribute(shade)}>`;
+      if (shade === 'inside') out += regionMarkup(discPolygon(centreRe, centreIm, radius, rect));
+      if (shade === 'outside') out += outsideMarkup(discPolygon(centreRe, centreIm, radius, rect));
+      const radiusPixels = radius * unit;
+      if (arcs.full) {
+        out += `<circle class="${boundaryClass(strict)}" cx="${fmt(p.X(centreRe))}" cy="${fmt(p.Y(centreIm))}" r="${fmt(radiusPixels)}"/>`;
+      } else {
+        const pointAt = (angle) => `${fmt(p.X(centreRe + radius * Math.cos(angle)))} ${fmt(p.Y(centreIm + radius * Math.sin(angle)))}`;
+        const path = arcs.arcs.map(([from, to]) => `M${pointAt(from)} A${fmt(radiusPixels)} ${fmt(radiusPixels)} 0 ${to - from > Math.PI ? 1 : 0} 0 ${pointAt(to)}`).join(' ');
+        out += `<path class="${boundaryClass(strict)}" d="${path}"/>`;
+      }
+      addToLegend(text, { strict, shaded: shade !== null });
+      p.raw(`${out}</g>`);
+      return api;
+    },
+    /**
+     * The half-line from `from` ([re, im]) in the direction `angle` (radians, or degrees with `unit: 'degrees'`), such as arg(z - from) = angle.
+     * It starts with an open dot (the point itself is not on the locus) unless `open: false`. `strict` draws it dashed and then needs a `label`.
+     */
+    ray(from, angle, { strict = false, label: text = '', unit: angleUnit = 'radians', open = true } = {}) {
+      checkNumbers('ray', angle, ...from);
+      checkLocusOptions('ray', { strict, shade: null, text }, []);
+      const radians = toRadians('ray', angle, angleUnit);
+      const [fromRe, fromIm] = from;
+      const along = clipParametric(fromRe, fromIm, Math.cos(radians), Math.sin(radians), 0, Infinity, rect);
+      if (!along) throw new Error('argand.ray: the ray is outside the picture: widen the ranges');
+      let out = `<g class="argand-locus" data-kind="ray" data-from="${fromRe},${fromIm}" data-angle="${number(radians)}" data-strict="${strict}">`;
+      out += segmentMarkup(fromRe, fromIm, radians, along, boundaryClass(strict));
+      if (open && isInside(from, rect)) out += `<circle class="pt-open" cx="${fmt(p.X(fromRe))}" cy="${fmt(p.Y(fromIm))}" r="7"/>`;
+      addToLegend(text, { strict, shaded: false });
+      p.raw(`${out}</g>`);
+      return api;
+    },
+    /**
+     * A whole line, given as ONE of { re: c } (Re z = c), { im: c } (Im z = c), { through: [re, im], to: [re, im] } or
+     * { bisector: [[re, im], [re, im]] } (the perpendicular bisector of the two points, |z - first| = |z - second|).
+     * `shade` names the side: 'left' or 'right' for Re = c and for through/to (as you travel from the first point towards the second), 'above' or 'below' for Im = c,
+     * 'first' or 'second' for a bisector (the side nearer that point). `strict` draws it dashed and then needs a `label`.
+     */
+    line(spec, { strict = false, shade = null, label: text = '' } = {}) {
+      const { a, b, c, sides } = lineCoefficients(spec);
+      checkLocusOptions('line', { strict, shade, text }, Object.keys(sides));
+      const length = Math.hypot(a, b);
+      const [pointRe, pointIm] = Math.abs(a) >= Math.abs(b) ? [c / a, 0] : [0, c / b]; // any point on the line
+      const directionRe = -b / length;
+      const directionIm = a / length;
+      const along = clipParametric(pointRe, pointIm, directionRe, directionIm, -Infinity, Infinity, rect);
+      if (!along) throw new Error('argand.line: the line is outside the picture: widen the ranges');
+      let out = `<g class="argand-locus" data-kind="line" data-coefficients="${number(a / length)},${number(b / length)},${number(c / length)}" data-strict="${strict}"${shadeAttribute(shade)}>`;
+      if (shade) out += regionMarkup(halfPlanePolygon(a, b, c, sides[shade], rect));
+      out += segmentMarkup(pointRe, pointIm, Math.atan2(directionIm, directionRe), along, boundaryClass(strict));
+      addToLegend(text, { strict, shaded: shade !== null });
+      p.raw(`${out}</g>`);
+      return api;
+    },
+    /**
+     * Two rays from `from` and the region between them, turning anticlockwise from angle `start` to angle `end` (at most one turn): the locus
+     * start < arg(z - from) < end. `strict` draws both rays dashed (and then needs a `label`); the region is always shaded.
+     */
+    wedge(from, start, end, { strict = false, label: text = '', unit: angleUnit = 'radians', open = true } = {}) {
+      checkNumbers('wedge', start, end, ...from);
+      checkLocusOptions('wedge', { strict, shade: null, text }, []);
+      const startRadians = toRadians('wedge', start, angleUnit);
+      const endRadians = toRadians('wedge', end, angleUnit);
+      if (!(endRadians > startRadians) || endRadians - startRadians >= 2 * Math.PI) throw new Error('argand.wedge: end must be above start, by less than one turn');
+      const [fromRe, fromIm] = from;
+      const rays = [startRadians, endRadians].map((radians) => [radians, clipParametric(fromRe, fromIm, Math.cos(radians), Math.sin(radians), 0, Infinity, rect)]);
+      const region = wedgePolygon(fromRe, fromIm, startRadians, endRadians, rect);
+      if (region.length === 0) throw new Error('argand.wedge: the region is outside the picture: widen the ranges');
+      let out = `<g class="argand-locus" data-kind="wedge" data-from="${fromRe},${fromIm}" data-start="${number(startRadians)}" data-end="${number(endRadians)}" data-strict="${strict}" data-shade="between">`;
+      out += regionMarkup(region);
+      for (const [radians, along] of rays) if (along) out += segmentMarkup(fromRe, fromIm, radians, along, boundaryClass(strict));
+      if (open && isInside(from, rect)) out += `<circle class="pt-open" cx="${fmt(p.X(fromRe))}" cy="${fmt(p.Y(fromIm))}" r="7"/>`;
+      addToLegend(text, { strict, shaded: true });
+      p.raw(`${out}</g>`);
+      return api;
+    },
     /** The finished <svg>; `id` makes its title and description ids unique on the page. The title and description must not give away an answer. */
     svg({ id, title, desc }) {
       if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error('argand: id must be lower-case letters, digits and hyphens');
       requireTitleAndDescription('argand', title, desc);
-      return p.svg({ id, title, desc, cls: 'graph-svg argand' })
-        .replace('<svg ', `<svg data-unit="${fmt(unit)}" `);
+      const picture = p.svg({ id, title, desc, cls: 'graph-svg argand' });
+      const height = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(picture)[1]);
+      const legendHeight = LEGEND_ROW_HEIGHT * legend.length;
+      return picture
+        .replace('<svg ', `<svg data-unit="${fmt(unit)}" `)
+        .replace(/viewBox="0 0 ([\d.]+) [\d.]+"/, `viewBox="0 0 $1 ${fmt(height + legendHeight)}"`)
+        .replace(/<\/svg>$/, `${legendMarkup(height)}</svg>`);
     },
   };
   return api;
@@ -202,6 +346,56 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
 /** A figure without a title and a description is invisible to a screen reader: refuse to draw it. */
 function requireTitleAndDescription(name, title, desc) {
   if (typeof title !== 'string' || title.trim() === '' || typeof desc !== 'string' || desc.trim() === '') throw new Error(`${name}: a figure needs a title and a description`);
+}
+
+/** Dashed means "the boundary is not included", and colour or dashing alone must never carry that: a dashed boundary needs words. */
+const boundaryClass = (strict) => (strict ? 'curve-b' : 'curve');
+const shadeAttribute = (shade) => (shade ? ` data-shade="${shade}"` : '');
+
+function checkLocusOptions(what, { strict, shade, text }, allowedShades) {
+  if (typeof strict !== 'boolean') throw new Error(`argand.${what}: strict must be true or false`);
+  if (typeof text !== 'string') throw new Error(`argand.${what}: label must be text`);
+  if (strict && text.trim() === '') throw new Error(`argand.${what}: a dashed (strict) boundary needs a label: dashing must not be the only cue`);
+  if (shade !== null && !allowedShades.includes(shade)) throw new Error(`argand.${what}: shade must be ${allowedShades.length ? allowedShades.map((side) => `'${side}'`).join(' or ') : 'left out'}, not ${JSON.stringify(shade)}`);
+}
+
+function toRadians(what, angle, angleUnit) {
+  if (angleUnit === 'radians') return angle;
+  if (angleUnit === 'degrees') return (angle * Math.PI) / 180;
+  throw new Error(`argand.${what}: unit must be 'radians' or 'degrees'`);
+}
+
+/**
+ * A line a*re + b*im = c from one of the four ways of naming it, and the sign (+1 means a*re + b*im > c) of each side's name.
+ */
+function lineCoefficients(spec) {
+  const keys = spec && typeof spec === 'object' ? Object.keys(spec).filter((name) => name !== 'to') : [];
+  if (keys.length !== 1 || ('to' in spec && keys[0] !== 'through')) throw new Error('argand.line: give exactly one of re, im, through (with to) or bisector');
+  const [key] = keys;
+  const pair = (value, what) => {
+    if (!Array.isArray(value) || value.length !== 2 || !value.every(Number.isFinite)) throw new Error(`argand.line: ${what} must be [re, im] with two numbers`);
+    return value;
+  };
+  if (key === 're') { checkNumbers('line', spec.re); return { a: 1, b: 0, c: spec.re, sides: { right: 1, left: -1 } }; }
+  if (key === 'im') { checkNumbers('line', spec.im); return { a: 0, b: 1, c: spec.im, sides: { above: 1, below: -1 } }; }
+  if (key === 'through') {
+    const [fromRe, fromIm] = pair(spec.through, 'through');
+    const [toRe, toIm] = pair(spec.to, 'to');
+    if (fromRe === toRe && fromIm === toIm) throw new Error('argand.line: the two points must be different');
+    const a = -(toIm - fromIm);
+    const b = toRe - fromRe;
+    return { a, b, c: a * fromRe + b * fromIm, sides: { left: 1, right: -1 } };
+  }
+  if (key === 'bisector') {
+    if (!Array.isArray(spec.bisector) || spec.bisector.length !== 2) throw new Error('argand.line: bisector must be two points, [[re, im], [re, im]]');
+    const [firstRe, firstIm] = pair(spec.bisector[0], 'the first point of bisector');
+    const [secondRe, secondIm] = pair(spec.bisector[1], 'the second point of bisector');
+    if (firstRe === secondRe && firstIm === secondIm) throw new Error('argand.line: the two points must be different');
+    const a = secondRe - firstRe;
+    const b = secondIm - firstIm;
+    return { a, b, c: (secondRe ** 2 + secondIm ** 2 - firstRe ** 2 - firstIm ** 2) / 2, sides: { second: 1, first: -1 } };
+  }
+  throw new Error('argand.line: give exactly one of re, im, through (with to) or bisector');
 }
 
 function checkNumbers(what, ...values) {
