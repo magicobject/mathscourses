@@ -4,16 +4,16 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates } from './book-answer.mjs?m=52';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs?m=54';
 import { createMatrixGrid } from './book-matrix-grid.mjs?m=2';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=54';
-import { enhanceFaded } from './book-blanks.mjs?m=52';
+import { enhanceFaded } from './book-blanks.mjs?m=54';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=41';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
-import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=43';
+import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=45';
 
 const REVIEW = isReviewMode(window.location.search);
 
@@ -350,12 +350,14 @@ export function enhanceQuestion(q, index) {
     const mode = parseAnswerMode(q.dataset.mode);
     const options = q.dataset.complete === 'linear' ? { complete: 'linear' } : {}; // "factorise completely": every bracket must be linear
     if (BOOK_ID === 'ks3') options.simplified = true; // KS3: 2x+7*2 and 14(x+1.5) are not simplified
+    if (mode === 'modarg') Object.assign(options, modArgOptions(q.dataset)); // the unit, the range and whether the modulus is asked for (an unknown value throws)
+    const modArgSettings = mode === 'modarg' ? options : null;
     const wrongs = wrongBox
       ? [...wrongBox.children].map((li) => ({ list: splitList(li.dataset.if), message: li.innerHTML }))
       : [];
     const inputId = `ans-${(uid += 1)}`;
     // Number-only answers get the number pad on a phone; the symbol row below gives minus, fraction bar, point and percent.
-    const numeric = answers.every((a) => /^[0-9.,]+$/.test(a));
+    const numeric = mode !== 'modarg' && answers.every((a) => /^[0-9.,]+$/.test(a)); // an angle needs minus, pi and the degree sign, which the number pad lacks
     const input = el('input', {
       id: inputId, type: 'text', class: 'q-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done', maxlength: mode === 'matrix' ? '260' : '60',
       ...(numeric ? { inputmode: 'decimal' } : {}),
@@ -368,6 +370,15 @@ export function enhanceQuestion(q, index) {
     const symbolList = [['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['%', 'percent']];
     // A complex answer is typed with i, plus and minus, and a fraction bar: no percent key, and a key for i.
     if (mode === 'complex') symbolList.splice(0, symbolList.length, ['i', 'the imaginary unit i'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['(', 'open bracket'], [')', 'close bracket'], ['sqrt(', 'sqrt, the square root']);
+    // A modulus and argument: pi, the brackets and comma of (r, theta), i, cos and sin, e^(, a root, the signs, and k and the degree sign where the question needs them.
+    if (mode === 'modarg') {
+      const keys = q.dataset.asks === 'argument'
+        ? [['pi', 'pi'], ['(', 'open bracket'], [')', 'close bracket'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point']]
+        : [['pi', 'pi'], ['(', 'open bracket'], [')', 'close bracket'], [',', 'comma'], ['i', 'the imaginary unit i'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['sqrt(', 'sqrt, the square root'], ['cos(', 'cos'], ['sin(', 'sin'], ['e^(', 'e to the power']];
+      if (q.dataset.angleRange === 'general') keys.push(['k', 'the whole number k']);
+      if (q.dataset.angleUnit === 'degrees') keys.push(['\u00b0', 'degrees sign']);
+      symbolList.splice(0, symbolList.length, ...keys);
+    }
     // A matrix entry is a whole number, a fraction, a decimal or a surd: minus, fraction bar and decimal point, typed into the box that has focus.
     if (mode === 'matrix') symbolList.splice(0, symbolList.length, ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point']);
     if (answers.some((a) => a.includes('^'))) symbolList.push(['^', 'power']);
@@ -417,10 +428,11 @@ export function enhanceQuestion(q, index) {
         failure(null, 'Factorise the quadratic as well.');
         return;
       }
-      const specific = wrongs.find((w) => matches(value, w.list, mode));
+      const specific = wrongs.find((w) => matches(value, w.list, mode, '', modArgSettings ?? {}));
       const rightValue = mode === 'exact' && rightValueWrongForm(value, answers);
       const complexNote = mode === 'complex' ? complexNearly(value, answers) : null; // right value, not written as a + bi
       const matrixNote = mode === 'matrix' ? matrixNearly(value, answers) : null; // every entry has the right value, not all in the form asked for
+      const modArgNote = mode === 'modarg' ? modArgNearly(value, answers, options) : null; // right value, but outside the range or not in the standard form
       if (grid) grid.mark(matrixCellStates(value, answers)); // each box: right, nearly or not right
       if (matrixNote) {
         nearly(specific ? specific.message : matrixNote);
@@ -430,6 +442,10 @@ export function enhanceQuestion(q, index) {
         nearly(specific ? specific.message : complexNote);
       } else if (mode === 'complex' && !specific) {
         failure(complexNudge(value, answers) ?? 'Not yet. Write the number as a real part and an i part, like 3 - 2i, then have another go.');
+      } else if (modArgNote) {
+        nearly(specific ? specific.message : modArgNote);
+      } else if (mode === 'modarg' && !specific) {
+        failure(modArgNudge(value, answers, options) ?? 'Not yet. Check the modulus and the argument, then have another go.');
       } else if (rightValue) {
         nearly(specific ? specific.message : 'Right value! The question wants it in a different form (for example, fully simplified). One more step.');
       } else if (specific) {

@@ -152,7 +152,7 @@ test('renderPartList lists one part\'s topics, linking live ones and marking the
 // ---------- closed answer modes and question types ----------
 
 test('the closed sets are exactly what the readers in public/js understand today', () => {
-  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex', 'matrix']);
+  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex', 'matrix', 'modarg']);
   assert.deepEqual([...QUESTION_TYPES], ['mc', 'show']);
 });
 

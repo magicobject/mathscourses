@@ -19,7 +19,7 @@ const KEY = '3, -1 | 0, 2';
 // ---------- the closed mode set ----------
 
 test('matrix is in the closed mode set, read only by name', () => {
-  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex', 'matrix']);
+  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex', 'matrix', 'modarg']);
   assert.equal(parseAnswerMode('matrix'), 'matrix');
   for (const bad of ['Matrix', 'matrices', ' matrix', 'matrix ', 'mat', 'grid']) assert.throws(() => parseAnswerMode(bad), /Unknown answer mode/, bad);
 });

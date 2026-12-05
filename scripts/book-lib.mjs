@@ -5,6 +5,7 @@ import { expandMath, mathToLinear, toLinear } from './book-math.mjs';
 import { ANSWER_MODES } from '../public/js/book-answer.mjs';
 import { checkComplexKey } from '../public/js/book-answer-complex.mjs';
 import { checkMatrixKey, MAX_SIDE as MAX_MATRIX_SIDE } from '../public/js/book-answer-matrix.mjs';
+import { checkModArgKey, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
 
 export { ANSWER_MODES };
 
@@ -157,6 +158,22 @@ function checkMatrixQuestion(tag, where) {
 }
 
 /**
+ * A data-mode="modarg" question may name its unit (data-angle-unit), its range (data-angle-range) and what it asks for (data-asks),
+ * each from a closed set, and every data-answers key (split on ";") must be readable, in that unit, in the standard form and inside that range.
+ */
+function checkModArgQuestion(tag, where) {
+  let settings;
+  try {
+    settings = readModArgSettings({ angleUnit: attributeValue(tag, 'data-angle-unit'), angleRange: attributeValue(tag, 'data-angle-range'), asks: attributeValue(tag, 'data-asks') });
+  } catch (error) { throw new Error(`${where}: ${error.message}`); }
+  const keys = (attributeValue(tag, 'data-answers') ?? '').split(';').map((key) => key.trim()).filter(Boolean);
+  if (keys.length === 0) throw new Error(`${where}: a modulus-argument question needs a modulus-argument answer key in data-answers`);
+  for (const key of keys) {
+    try { checkModArgKey(key, settings); } catch (error) { throw new Error(`${where}: ${error.message}`); }
+  }
+}
+
+/**
  * Throw if `html` has a `data-mode` or `data-type` outside the closed sets (written with double, single or no quotes).
  * A `data-mode` on a manipulative is checked against MANIP_MODES instead of the answer modes.
  * @param {string} html page source
@@ -168,6 +185,11 @@ export function checkClosedAttributes(html, where) {
     if (mode !== undefined) {
       const allowed = attributeValue(tag, 'data-manip') !== undefined ? MANIP_MODES : ANSWER_MODES;
       if (!allowed.includes(mode)) throw new Error(`${where}: data-mode="${mode}" is not one of ${allowed.join(', ')}`);
+      // A faded blank, its box and a diagnostic item are marked without the question's unit, range and ask, so modarg cannot work there.
+      const classes = (attributeValue(tag, 'class') ?? '').split(/\s+/);
+      if (mode === 'modarg' && ['blank', 'faded', 'dq'].some((name) => classes.includes(name))) {
+        throw new Error(`${where}: data-mode="modarg" is only for a question (.q): not on a blank, a faded example or a diagnostic item`);
+      }
       // A complex key is read here with the runtime parser, so a key a student could never match fails the build, not the page.
       if (mode === 'complex' && attributeValue(tag, 'data-manip') === undefined) {
         for (const key of (attributeValue(tag, 'data-answers') ?? '').split(';').map((k) => k.trim()).filter(Boolean)) {
@@ -175,6 +197,7 @@ export function checkClosedAttributes(html, where) {
         }
       }
       if (mode === 'matrix' && attributeValue(tag, 'data-manip') === undefined) checkMatrixQuestion(tag, where);
+      if (mode === 'modarg' && attributeValue(tag, 'data-manip') === undefined) checkModArgQuestion(tag, where);
     }
     const type = attributeValue(tag, 'data-type');
     if (type !== undefined && !QUESTION_TYPES.includes(type)) {
