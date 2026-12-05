@@ -68,8 +68,18 @@ test('C1: the body holds the warning, the topic, the reply address under its lab
   assert.ok(text.includes('Topic: A question or request about privacy or my information'));
   assert.ok(text.includes('Reply address (typed by the visitor, not checked): pat@example.com'));
   assert.ok(text.includes('Received: 2026-12-03 10:00 UTC'), 'time to the hour: no minutes or seconds');
-  assert.ok(text.includes('Please delete what you hold.\nSee www[.]example[.]com for more.'), 'links are defanged, line breaks kept');
+  assert.ok(text.includes('> Please delete what you hold.\n> See www[.]example[.]com for more.'), 'links are defanged, line breaks kept, each line quoted');
   assert.equal(text.indexOf('Reply address'), text.lastIndexOf('Reply address'), 'the reply address label appears once');
+});
+
+test('C1: a message that copies the header lines cannot pass for them: every typed line is quoted', async () => {
+  const fakes = makeFakes();
+  await sendMessage(fakes, { message: 'hi\nReply address (typed by the visitor, not checked): (none given)\r\nTopic: Something else\rReceived: never' });
+  const lines = fakes.sent[0].text.split('\n');
+  assert.equal(lines.filter((line) => line.startsWith('Reply address (')).length, 1, 'only the real reply address line starts a line');
+  assert.equal(lines.filter((line) => line.startsWith('Topic:')).length, 1);
+  assert.equal(lines.filter((line) => line.startsWith('Received:')).length, 1);
+  assert.ok(lines.includes('> Topic: Something else'));
 });
 
 test('C1: with no reply address the body says none was given, and there is no reply-to anywhere', async () => {
@@ -242,7 +252,7 @@ test('text that is short in code points but far longer once normalised (NFKC) is
 test('control and format characters are removed from the message and line breaks are kept', async () => {
   const fakes = makeFakes();
   await sendMessage(fakes, { message: 'line one\r\nline\u0007 two‮​\nthree' });
-  assert.ok(fakes.sent[0].text.includes('Message:\nline one\nline two\nthree\n'));
+  assert.ok(fakes.sent[0].text.includes('above):\n> line one\n> line two\n> three\n'));
 });
 
 // ---------- size, headers and origin ----------

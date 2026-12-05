@@ -92,8 +92,8 @@ export function buildContactEmail(body: ContactBody, recipient: string, received
     `Reply address (typed by the visitor, not checked): ${body.replyAddress ?? '(none given)'}`,
     `Received: ${receivedToTheHour(receivedAt)}`,
     '',
-    'Message:',
-    defangLinks(body.message.trim()),
+    'Message (each line the visitor typed starts with "> ", so it can never pass for the lines above):',
+    ...defangLinks(body.message.trim()).split(/\r\n|\r|\n/).map((line) => `> ${line}`),
     '',
   ];
   return { from: CONTACT_FROM_ADDRESS, to: recipient, subject: contactSubject(body.topic), text: lines.join('\n') };
