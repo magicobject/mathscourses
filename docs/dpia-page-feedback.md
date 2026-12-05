@@ -303,4 +303,8 @@ Lawful basis: Article 6(1)(c) for a request about the sender's own information (
 ## 13. Owner decisions, 5 Dec 2026
 - **ICO data protection fee:** the owner checked with the ICO: no fee is due yet, because the site is not trading and is not run for profit. Re-check if that ever changes (for example if anything is charged for).
 - **Role addresses:** `privacy@mathscourses.uk`, `security@mathscourses.uk` and `contact@mathscourses.uk` forward to the owner's mailbox (Cloudflare Email Routing). `privacy@` is on the privacy page as a second route besides the contact page (joined up by `public/js/main.js`, never whole in the page source); `security@` is in `/.well-known/security.txt` (renew its `Expires` line within a year; a test fails a month before).
-- **Replies:** forwarding is inbound only. Never reply from the personal mailbox the mail is forwarded to: replies go out as `contact@mathscourses.uk` through the domain mailbox (condition C1), after a header-leak test.
+- **Replies (accepted risk, owner decision 5 Dec 2026):** there is no domain mailbox, so replies are sent from the owner's own Gmail address. Condition C1 (a reply never reveals the owner's personal address) is therefore **not met for replies**, and the owner accepts that: anyone who gets a reply learns that address, and Gmail may show the owner's name and photo. The code side of C1 still holds (the Worker never sets a reply-to and never emails a visitor). Rules that keep the risk small:
+  - Never reply from the address on the other tuition site; that would link the two sites directly.
+  - Reply only when a reply is needed (a rights request, a real question). Most notes need none.
+  - The first reply contains no personal data (section 12), and assumes a stranger may read it.
+  - Revisit if replies become frequent, or if a reply is ever misused: a Gmail "Send mail as" alias for `contact@mathscourses.uk` through a free SMTP relay would fix it without a mailbox.
