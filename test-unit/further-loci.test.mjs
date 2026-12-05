@@ -98,7 +98,7 @@ test('a circle carries its centre and radius, is solid when included and dashed 
 
 test('the drawn circle has the radius the data says, on the figure\'s one scale', () => {
   const a = argand({ re: [-3, 5], im: [-3, 4] });
-  const svg = a.circle([1, 0], 2, { label: 'x' }).svg(meta);
+  const svg = a.circle([1, 0], 2, { label: 'x = 1' }).svg(meta);
   const radius = Number(/<circle class="curve" cx="[\d.]+" cy="[\d.]+" r="([\d.]+)"/.exec(svg)[1]);
   close(radius, 2 * a.unit, 'r = 2 units');
 });
@@ -111,13 +111,13 @@ test('a circle cut by the picture is drawn as arcs that stay inside it, and the 
   const [, width, height] = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg).map(Number);
   const numbersInArcs = [...svg.matchAll(/ d="([^"]+)"/g)].flatMap((m) => m[1].split(/[^\d.-]+/).filter(Boolean).map(Number));
   assert.ok(numbersInArcs.every((value) => value >= -0.01 && value <= Math.max(width, height) + 0.01));
-  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([40, 40], 1, { label: 'x' }), /outside the picture/);
-  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([0, 0], 50, { label: 'x' }), /outside the picture/);
+  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([40, 40], 1, { label: 'x = 1' }), /outside the picture/);
+  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([0, 0], 50, { label: 'x = 1' }), /whole picture is inside the circle/);
 });
 
 test('a ray starts at its point with an open dot, goes the right way, and stops at the edge of the picture', () => {
   const a = argand({ re: [-3, 5], im: [-3, 4] });
-  const svg = a.ray([1, 0], Math.PI / 2, { strict: true, label: 'arg(z - 1) = pi/2' }).svg(meta);
+  const svg = a.ray([1, 0], Math.PI / 2, { strict: true, label: 'arg(z - 1) < pi/2' }).svg(meta);
   assert.match(svg, /<g class="argand-locus" data-kind="ray" data-from="1,0" data-angle="1.571" data-strict="true">/);
   const [, x1, y1, x2, y2] = /<line class="curve-b" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg).map(Number);
   close(x1, a.X(1), 'starts at re = 1'); close(y1, a.Y(0), 'and im = 0'); close(x2, a.X(1), 'goes straight up'); close(y2, a.Y(4), 'to the top of the picture');
@@ -132,7 +132,7 @@ test('a ray starts at its point with an open dot, goes the right way, and stops 
 
 test('lines: Re = c, Im = c, through two points and a perpendicular bisector carry their normalised equation and reach both edges', () => {
   const lineData = (spec, options = {}) => {
-    const svg = argand({ re: [-3, 5], im: [-3, 4] }).line(spec, { label: 'L', ...options }).svg(meta);
+    const svg = argand({ re: [-3, 5], im: [-3, 4] }).line(spec, { label: 'L = 1', ...options }).svg(meta);
     return { svg, coefficients: /data-coefficients="([^"]+)"/.exec(svg)[1] };
   };
   assert.equal(lineData({ re: 3 }).coefficients, '1,0,3');
@@ -146,7 +146,7 @@ test('lines: Re = c, Im = c, through two points and a perpendicular bisector car
 
 test('a bisector is equidistant from its two points, at every point the drawing passes through', () => {
   const a = argand({ re: [-4, 6], im: [-4, 5] });
-  const svg = a.line({ bisector: [[1, 2], [4, -1]] }, { label: 'L' }).svg(meta);
+  const svg = a.line({ bisector: [[1, 2], [4, -1]] }, { label: 'L = 1' }).svg(meta);
   const [, x1, y1, x2, y2] = /<line class="curve" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"/.exec(svg).map(Number);
   for (const share of [0, 0.3, 0.77, 1]) {
     const re = (x1 + share * (x2 - x1) - a.X(0)) / a.unit;
@@ -157,7 +157,7 @@ test('a bisector is equidistant from its two points, at every point the drawing 
 
 test('line shading names its side in words and tints the right side', () => {
   const area = (shade, spec) => {
-    const svg = argand({ re: [-3, 5], im: [-3, 4] }).line(spec, { label: 'L', shade }).svg(meta);
+    const svg = argand({ re: [-3, 5], im: [-3, 4] }).line(spec, { label: 'L = 1', shade }).svg(meta);
     const points = /<polygon class="shade locus-shade"[^>]* points="([^"]+)"/.exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
     return { svg, xs: points.map(([x]) => x), ys: points.map(([, y]) => y) };
   };
@@ -171,9 +171,9 @@ test('line shading names its side in words and tints the right side', () => {
   const leftOfTravel = area('left', { through: [0, 0], to: [1, 0] });
   assert.ok(leftOfTravel.ys.every((y) => y <= reference.Y(0) + 0.01), 'left of travelling along the real axis is above it');
   assert.match(right.svg, /data-shade="right"/);
-  assert.throws(() => argand().line({ re: 3 }, { shade: 'above', label: 'L' }), /shade must be 'right' or 'left'/);
-  assert.throws(() => argand().line({ im: 3 }, { shade: 'right', label: 'L' }), /shade must be 'above' or 'below'/);
-  assert.throws(() => argand().line({ bisector: [[0, 0], [1, 1]] }, { shade: 'left', label: 'L' }), /shade must be 'second' or 'first'/);
+  assert.throws(() => argand().line({ re: 3 }, { shade: 'above', label: 'L = 1' }), /shade must be 'right' or 'left'/);
+  assert.throws(() => argand().line({ im: 3 }, { shade: 'right', label: 'L = 1' }), /shade must be 'above' or 'below'/);
+  assert.throws(() => argand().line({ bisector: [[0, 0], [1, 1]] }, { shade: 'left', label: 'L = 1' }), /shade must be 'second' or 'first'/);
 });
 
 test('line input is checked: one way of naming it, two different points, a line that is in the picture', () => {
@@ -198,12 +198,12 @@ test('a wedge shades the region between two rays, draws both rays and an open do
   const points = /<polygon class="shade locus-shade"[^>]* points="([^"]+)"/.exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
   assert.ok(points.every(([x, y]) => x >= a.X(0) - 0.01 && y <= a.Y(0) + 0.01), 'the first quadrant');
   assert.match(svg, /pt-open/);
-  assert.throws(() => a.wedge([0, 0], 1, 1, { label: 'x' }), /end must be above start/);
-  assert.throws(() => a.wedge([0, 0], 0, 7, { label: 'x' }), /less than one turn/);
+  assert.throws(() => a.wedge([0, 0], 1, 1, { label: 'x = 1' }), /end must be above start/);
+  assert.throws(() => a.wedge([0, 0], 0, 7, { label: 'x = 1' }), /less than one turn/);
   assert.throws(() => a.wedge([0, 0], 0, 1, { strict: true }), /needs a label/);
-  assert.throws(() => a.wedge([0, 0], 0, 1, { unit: 'gradians' }), /unit must be/);
-  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).wedge([20, 20], 0, 1, { label: 'x' }), /outside the picture/);
-  const degrees = argand().wedge([0, 0], 30, 60, { unit: 'degrees', label: 'x' }).svg(meta);
+  assert.throws(() => a.wedge([0, 0], 0, 1, { unit: 'gradians', label: 'x = 1' }), /unit must be/);
+  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).wedge([20, 20], 0, 1, { label: 'x = 1' }), /outside the picture/);
+  const degrees = argand().wedge([0, 0], 30, 60, { unit: 'degrees', label: 'x = 1' }).svg(meta);
   assert.match(degrees, /data-start="0.524" data-end="1.047"/);
 });
 
@@ -228,14 +228,14 @@ test('each label is a legend row under the plot, beside a sample of its line (da
   for (const [, x, y] of svg.matchAll(/<text class="svg-t" x="([\d.]+)" y="([\d.]+)" text-anchor="start">/g)) {
     assert.ok(Number(y) > plainHeight && Number(y) < plainHeight + 72 + 1 && Number(x) > 64, `a legend row at ${x},${y}`);
   }
-  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([1, 0], 2, { label: 'a label far too long to fit across this picture at all' }), /too long for the picture/);
-  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([1, 0], 2, { label: 'x'.repeat(34) }), /too long/);
-  assert.doesNotThrow(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([1, 0], 2, { label: 'x'.repeat(33) }));
+  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([1, 0], 2, { label: 'a label far too long to fit across this picture at all = 1' }), /too long for the picture/);
+  assert.throws(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([1, 0], 2, { label: `${'x'.repeat(29)} = 1` }), /too long/);
+  assert.doesNotThrow(() => argand({ re: [-3, 5], im: [-3, 4] }).circle([1, 0], 2, { label: `${'x'.repeat(28)} = 1` }));
 });
 
 test('the figure stays free of ids, clip paths and anything not ASCII, so the build checks and the CSP still hold', () => {
   const a = argand({ re: [-3, 5], im: [-3, 4] });
-  a.circle([1, 0], 2, { strict: true, shade: 'outside', label: '|z - 1| > 2' }).ray([1, 0], 1, { label: 'r' }).line({ bisector: [[0, 0], [2, 2]] }, { shade: 'first', label: 'b' }).wedge([0, 1], 0.1, 0.9, { label: 'w' });
+  a.circle([1, 0], 2, { strict: true, shade: 'outside', label: '|z - 1| > 2' }).ray([1, 0], 1, { label: 'r = 1' }).line({ bisector: [[0, 0], [2, 2]] }, { shade: 'first', label: 'b = 1' }).wedge([0, 1], 0.1, 0.9, { label: 'w = 1' });
   const svg = a.svg(meta);
   assert.doesNotMatch(svg, /clip-?path|<clipPath|\bid="(?!demo-loci-[td]")/);
   assert.doesNotMatch(svg.replace('xmlns="http://www.w3.org/2000/svg"', ''), /https?:|href=|<script|<image|url\(/);
@@ -259,6 +259,98 @@ test('the loci figures are drawn exactly as they were when this step was built (
 });
 
 test('adding loci changed nothing for figures that do not use them: points and vectors still draw as before', () => {
-  const plain = argand({ re: [-3, 4], im: [-3, 3] }).point(3, -2, { label: 'z' }).vector(1, 2, { label: 'w' }).svg(meta);
+  const plain = argand({ re: [-3, 4], im: [-3, 3] }).point(3, -2, { label: 'z' }).vector(1, 2, { label: 'w = 1' }).svg(meta);
   assert.doesNotMatch(plain, /argand-locus|locus-shade|curve-b/);
+});
+
+// ---- review fixes (PR 25) ----
+
+const arcPaths = (svg) => [...svg.matchAll(/M([\d.-]+) ([\d.-]+) A[\d.]+ [\d.]+ 0 [01] [01] ([\d.-]+) ([\d.-]+)/g)].map((m) => ({ start: `${m[1]} ${m[2]}`, end: `${m[3]} ${m[4]}` }));
+
+test('a circle that touches the picture\'s edge, or barely pokes out of it, still draws a whole ring (no arc whose start and end coincide)', () => {
+  const frame = { re: [-4, 4], im: [-4, 4] };
+  const bounds = { xMin: -4, xMax: 4, yMin: -4, yMax: 4 };
+  assert.deepEqual(circleArcsInRect(0, 0, 4, bounds), { full: true }, 'tangent on all four sides');
+  assert.deepEqual(circleArcsInRect(2, 0, 2, bounds), { full: true }, 'tangent on one side');
+  const cases = [[[0, 0], 4], [[2, 0], 2], [[0, 0], 4.00000002], [[0, 0], 3.99999999], [[-1, 1], 3], [[0, 0], 4.001], [[0, 0], 4.0004], [[1, 2], 2]];
+  for (const [centre, radius] of cases) {
+    const svg = argand(frame).circle(centre, radius, { label: '|z| = r' }).svg(meta);
+    assert.ok(/<circle class="curve" /.test(svg) || arcPaths(svg).length > 0, `${centre} ${radius} draws a ring`);
+    for (const { start, end } of arcPaths(svg)) assert.notEqual(start, end, `${centre} ${radius}: an arc from ${start} to ${end} would not be drawn`);
+  }
+  // Generic: over a grid of centres and radii, no emitted arc starts and ends at the same drawn point.
+  for (let cx = -2; cx <= 2; cx += 0.5) for (let cy = -2; cy <= 2; cy += 0.5) {
+    for (const radius of [0.5, 1, 1.5, 2, 2.5, 3, 4 - Math.abs(cx), 4 - Math.abs(cy), 4 + 1e-9, 4 + 1e-4]) {
+      if (!(radius > 0)) continue;
+      let svg;
+      try { svg = argand(frame).circle([cx, cy], radius, { label: '|z| = r' }).svg(meta); } catch (error) { assert.match(error.message, /picture/); continue; }
+      for (const { start, end } of arcPaths(svg)) assert.notEqual(start, end, `${cx},${cy} r ${radius}`);
+    }
+  }
+});
+
+test('circle, ray and wedge check their [re, im] pairs and their options with clear messages', () => {
+  const a = () => argand();
+  assert.throws(() => a().ray([1], 1), /argand\.ray: from must be \[re, im\]/);
+  assert.throws(() => a().circle(3, 1), /argand\.circle: centre must be \[re, im\]/);
+  assert.throws(() => a().circle([0, 0, 9], 1), /centre must be \[re, im\]/);
+  assert.throws(() => a().circle([0, NaN], 1), /centre must be \[re, im\]/);
+  assert.throws(() => a().circle(undefined, 1), /centre must be \[re, im\]/);
+  assert.throws(() => a().wedge('ab', 0, 1, { label: 'x = 1' }), /argand\.wedge: from must be \[re, im\]/);
+  assert.throws(() => a().wedge([0, 0, 1], 0, 1, { label: 'x = 1' }), /from must be \[re, im\]/);
+  assert.throws(() => a().circle([0, 0], 1, null), /argand\.circle: options must be an object/);
+  assert.throws(() => a().ray([0, 0], 1, 'x'), /argand\.ray: options must be an object/);
+  assert.throws(() => a().wedge([0, 0], 0, 1, 5), /argand\.wedge: options must be an object/);
+  assert.throws(() => a().circle([0, 0], Infinity), /radius/);
+  assert.throws(() => a().ray([0, 0], NaN), /angle/);
+});
+
+test('a circle that encloses the whole picture shades it all for "inside", and says so plainly when there is nothing to draw', () => {
+  const frame = { re: [-3, 5], im: [-3, 4] };
+  const picture = argand(frame);
+  const svg = argand(frame).circle([1, 0], 50, { shade: 'inside', label: '|z - 1| < 50', strict: true }).svg(meta);
+  const points = /<polygon class="shade locus-shade"[^>]* points="([^"]+)"/.exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
+  assert.ok(Math.abs(area(points) - (picture.X(5) - picture.X(-3)) * (picture.Y(-3) - picture.Y(4))) < 1, 'the whole picture is tinted');
+  assert.doesNotMatch(svg.split('argand-legend')[0], /class="curve-b"|class="curve"/, 'no ring is visible, so none is drawn');
+  assert.match(svg, /data-shade="inside"/);
+  assert.throws(() => argand(frame).circle([1, 0], 50, { label: '|z - 1| = 50' }), /whole picture is inside the circle.*nothing of the circle is drawn/);
+  assert.throws(() => argand(frame).circle([1, 0], 50, { shade: 'outside', label: '|z - 1| >= 50' }), /whole picture is inside the circle.*nothing is left to shade/);
+  assert.throws(() => argand(frame).circle([90, 90], 1, { label: '|z| = 1' }), /circle is outside the picture/);
+  assert.throws(() => argand(frame).circle([90, 90], 1, { shade: 'inside', label: '|z| < 1', strict: true }), /circle is outside the picture/);
+});
+
+test('a shaded boundary needs a label, and the label must agree with strict', () => {
+  const frame = { re: [-3, 5], im: [-3, 4] };
+  assert.throws(() => argand(frame).circle([1, 0], 2, { shade: 'inside' }), /shaded boundary needs a label/);
+  assert.throws(() => argand(frame).line({ re: 3 }, { shade: 'right', label: '  ' }), /shaded boundary needs a label/);
+  assert.throws(() => argand(frame).wedge([0, 0], 0, 1), /needs a label/);
+  assert.doesNotThrow(() => argand(frame).circle([1, 0], 2, {}), 'an unshaded, solid, unlabelled boundary is fine');
+  for (const text of ['|z - 1| < 2', 'Re z > 3', 'pi/6 < arg z < pi/3']) assert.doesNotThrow(() => argand(frame).circle([1, 0], 2, { strict: true, label: text }), text);
+  for (const text of ['|z - 1| <= 2', 'Re z >= 3', '|z - 1| = 2', '|z - 1| ≤ 2', '|z - 1| ≥ 2']) {
+    assert.throws(() => argand(frame).circle([1, 0], 2, { strict: true, label: text }), /strict.*< or > and no "="/, text);
+    assert.doesNotThrow(() => argand(frame).circle([1, 0], 2, { label: text }), text);
+  }
+  assert.throws(() => argand(frame).circle([1, 0], 2, { label: '|z - 1| < 2' }), /not strict.*<=, >=/);
+  assert.throws(() => argand(frame).circle([1, 0], 2, { strict: true, label: 'the circle' }), /strict.*< or > and no "="/);
+  assert.throws(() => argand(frame).ray([1, 0], 1, { label: 'a ray' }), /not strict.*<=, >=/);
+});
+
+test('a label can never run past the picture, even in the widest letters', () => {
+  const frame = { re: [-3, 5], im: [-3, 4] };
+  const longestAccepted = (letter) => {
+    let accepted = 0;
+    for (let length = 1; length < 80; length += 1) {
+      try { argand(frame).circle([1, 0], 2, { label: `${letter.repeat(length)} = 1` }); accepted = length; } catch (error) { assert.match(error.message, /too long/); break; }
+    }
+    return accepted;
+  };
+  for (const letter of ['W', 'M', '@', '%', 'm', 'w', 'i', '0']) assert.ok(longestAccepted(letter) >= 1 && longestAccepted(letter) < 79, letter);
+  // The text starts 126 units in and the picture is 600 wide. In 24-unit bold type the widest capitals measure about 26 units each in the browser.
+  const widestCapitals = longestAccepted('W');
+  assert.ok(126 + widestCapitals * 27 + 4 * 14 <= 600, `${widestCapitals} W characters would run past the picture`);
+});
+
+test('the wedge error says how to cross the cut', () => {
+  assert.throws(() => argand().wedge([0, 0], 5, 1, { label: 'x = 1' }), /add 2\*pi \(or 360 degrees\) to end/);
+  assert.throws(() => argand().wedge([0, 0], 300, 30, { unit: 'degrees', label: 'x = 1' }), /add 2\*pi \(or 360 degrees\) to end/);
 });

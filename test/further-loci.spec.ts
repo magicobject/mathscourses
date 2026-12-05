@@ -31,6 +31,12 @@ const FIGURES: string[] = JSON.parse(execFileSync(process.execPath, ['--input-ty
     argand({ re: [-3, 5], im: [-3, 4] }).circle([5, 4], 1.5, { strict: true, label: '|z - 5 - 4i| < 1.5' }).circle([-3, -3], 1.5, { label: '|z + 3 + 3i| = 1.5' })
       .svg(meta('loci-corners', 'Axes marked Re and Im, parts of two circles in opposite corners of the picture.')),
   ];
+  // The widest label the figure accepts, in the widest capital: it must still fit inside the picture.
+  let widest = '';
+  for (let length = 1; length < 80; length += 1) {
+    try { argand(frame).circle([1, 0], 2, { strict: true, label: '< ' + 'W'.repeat(length) }); widest = '< ' + 'W'.repeat(length); } catch { break; }
+  }
+  figures.push(argand(frame).circle([1, 0], 2, { strict: true, label: widest }).svg(meta('loci-widest', 'Axes marked Re and Im, a dashed circle with a very wide label in the key below.')));
   process.stdout.write(JSON.stringify(figures));
 `], { encoding: 'utf8' }));
 
@@ -55,13 +61,13 @@ async function violations(page: Page) {
 }
 
 test.describe('loci figures in a real page', () => {
-  test('there are six figures, each with a title, a description and no third-party request', async ({ page }) => {
+  test('there are seven figures, each with a title, a description and no third-party request', async ({ page }) => {
     const outside: string[] = [];
     page.on('request', (request) => { if (!request.url().startsWith('http://localhost') && !request.url().startsWith('data:')) outside.push(request.url()); });
     await openDemo(page);
     const figures = page.locator('svg.argand');
-    await expect(figures).toHaveCount(6);
-    for (let index = 0; index < 6; index += 1) {
+    await expect(figures).toHaveCount(7);
+    for (let index = 0; index < 7; index += 1) {
       await expect(figures.nth(index)).toHaveAttribute('role', 'img');
       await expect(figures.nth(index).locator('title')).toHaveText('A locus on an Argand diagram');
       expect((await figures.nth(index).locator('desc').textContent()) ?? '').toMatch(/Axes marked Re and Im/);
@@ -82,7 +88,7 @@ test.describe('loci figures in a real page', () => {
         words: row.querySelector('text')?.textContent ?? '',
       })),
     })));
-    expect(report.length).toBe(6);
+    expect(report.length).toBe(7);
     for (const figure of report) {
       expect(figure.loci.length).toBeGreaterThan(0);
       for (const locus of figure.loci) {

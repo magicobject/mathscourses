@@ -102,8 +102,13 @@ export function circleArcsInRect(centreX, centreY, radius, rect) {
     arcs[0][0] = arcs[arcs.length - 1][0] - TURN;
     arcs.pop();
   }
+  // A ring that runs (all but) all the way round is the whole circle: as one arc its start and end would be the same point, and SVG draws nothing.
+  if (arcs.length === 1 && arcs[0][1] - arcs[0][0] >= TURN - 1e-6) return { full: true };
   return { arcs };
 }
+
+/** True when every corner of the rectangle is inside the circle, so the rectangle lies wholly inside the disc. */
+export const rectInsideCircle = (centreX, centreY, radius, rect) => rectCorners(rect).every(([x, y]) => Math.hypot(x - centreX, y - centreY) < radius);
 
 /** The region between two rays from (fromX, fromY), turning anticlockwise from angle `start` to angle `end`, cut to the rectangle. */
 export function wedgePolygon(fromX, fromY, start, end, rect) {
