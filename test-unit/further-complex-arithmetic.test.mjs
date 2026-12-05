@@ -44,7 +44,8 @@ const near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
 const sameNumber = (a, b) => near(a.re, b.re) && near(a.im, b.im);
 
 const find = (fragment) => {
-  const hits = QUESTIONS.filter((question) => question.text.includes(fragment));
+  // The page writes the imaginary unit in prose as {m:i}; the fragments below spell it as a plain i.
+  const hits = QUESTIONS.filter((question) => question.text.replaceAll('{m:i}', 'i').includes(fragment));
   assert.equal(hits.length, 1, `exactly one question contains ${fragment} (found ${hits.length})`);
   return hits[0];
 };
@@ -264,4 +265,22 @@ test('the page says which exam boards need it and what to do about calculators, 
 test('the first Key box links the A-level topics the page builds on, and each exists', () => {
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
   assert.deepEqual([...firstKey.matchAll(/href="([^"]+)"/g)].map((found) => found[1]), ['../a-level/quadratics.html', '../a-level/indices-surds.html']);
+});
+
+test('a How to type box comes before the first complex question, and every "Type it like" example is kept on one line', () => {
+  const howToType = SOURCE.indexOf('How to type a complex number');
+  const firstComplexQuestion = SOURCE.indexOf('data-mode="complex"');
+  assert.ok(howToType > 0 && howToType < firstComplexQuestion, 'the box sits before the first complex question');
+  for (const rule of ['2i/3', '(2/3)i', '2sqrt(3)i', 'sqrt(']) assert.ok(SOURCE.slice(howToType, firstComplexQuestion).includes(rule), rule);
+  assert.doesNotMatch(SOURCE, /Type it like (?!<span class="typed">)/);
+});
+
+test('an answer with a fraction or a root in it shows an example of the same shape', () => {
+  for (const question of QUESTIONS.filter((q) => q.mode === 'complex')) {
+    const example = /Type it like <span class="typed">([^<]*)<\/span>/.exec(question.text)?.[1];
+    if (!example) continue;
+    const key = question.keys[0];
+    if (key.includes('/')) assert.ok(example.includes('/'), `${key}: example ${example} shows a fraction`);
+    if (key.includes('sqrt')) assert.ok(example.includes('sqrt'), `${key}: example ${example} shows a root`);
+  }
 });

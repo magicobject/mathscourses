@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Complex numbers &middot; Part 1</span>
       <h1>Complex numbers</h1>
-      <p class="lead">Square any real number and you never get {m:-1}. So we invent one new number, called i, and define it by {m:i^2=-1}. A number such as {m:3-2i} is called a complex number. This page shows you what the parts of a complex number are, and how to add, subtract, multiply and divide them. It shows you the complex conjugate, which turns a division into something you can finish. It also shows what it means for two complex numbers to be equal, and how to see a complex number as a point on a plane.</p>
+      <p class="lead">Square any real number and you never get {m:-1}. So we invent a new number, {m:i}, defined by {m:i^2=-1}, and a number such as {m:3-2i} is called a complex number. This page shows you how to add, subtract, multiply and divide complex numbers, and how to see one as a point on a plane.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topic, Polynomial equations with complex roots, where every quadratic gets its solutions. Then in the Argand diagram, modulus and argument, loci, Euler&rsquo;s formula and de Moivre&rsquo;s theorem. It comes back in second-order differential equations, and in matrices with complex eigenvalues.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -16,8 +16,9 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Complex numbers</span></nav>
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/quadratics.html">Quadratics</a> and <a href="../a-level/indices-surds.html">Indices and surds</a>. You need to expand brackets, find a discriminant, and simplify and rationalise surds. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this book. All the boards write the conjugate as {m:z^("*")}, and the real and imaginary parts as {m:"Re"~z} and {m:"Im"~z}, and so does this page.</p></div>
-    <div class="key"><p><b>Calculator or by hand?</b> Your exam calculator will probably have a complex mode that does all of this for you. The exams often say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and you need to see why the methods work. So every question here is meant to be done by hand. Use your calculator&rsquo;s complex mode afterwards, to check an answer. Check in its manual how to switch the mode on.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-number-i">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this book. All the boards write the conjugate as {m:z^("*")}, and the real and imaginary parts as {m:"Re"~z} and {m:"Im"~z}, and so does this page.</p>
+    <p><b>Calculator or by hand?</b> Your exam calculator will probably have a complex mode that does all of this for you. The exams often say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and you need to see why the methods work. So every question here is meant to be done by hand. Use your calculator&rsquo;s complex mode afterwards, to check an answer. Check in its manual how to switch the mode on.</p></div>
   </div>
 </section>
 
@@ -25,9 +26,8 @@
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
-    <p><a href="#s-1-the-number-i">Skip to the lesson</a></p>
     <div class="q" data-answers="x^2-9;-9+x^2" data-mode="exact">
-      <p class="qtext">Expand and simplify {m:(x+3)(x-3)}. Type it like x^2+4x+4.</p>
+      <p class="qtext">Expand and simplify {m:(x+3)(x-3)}. Type it like <span class="typed">x^2+4x+4</span>.</p>
       <ol class="ladder"><li>Multiply every term in the first bracket by every term in the second.</li><li>{m:(x+3)(x-3)=x^2-3x+3x-9}. Now collect the x terms.</li></ol>
       <ul class="wrong">
         <li data-if="x^2+9;9+x^2">The last term is {m:3*(-3)=-9}, a positive number times a negative number.</li>
@@ -36,7 +36,7 @@
       <div class="solution"><p>{m:(x+3)(x-3)=x^2-3x+3x-9=x^2-9}. When the two brackets differ only in the sign, the middle terms cancel.</p></div>
     </div>
     <div class="q" data-answers="5sqrt(2);5*sqrt(2);5sqrt2" data-mode="exact">
-      <p class="qtext">Write {m:sqrt(50)} in the form {m:a*sqrt(b)}, with b as small as possible. Type it like 3sqrt(2).</p>
+      <p class="qtext">Write {m:sqrt(50)} in the form {m:a*sqrt(b)}, with b as small as possible. Type it like <span class="typed">3sqrt(2)</span>.</p>
       <ol class="ladder"><li>Look for the biggest square number that divides 50.</li><li>{m:50=25*2}, so {m:sqrt(50)=sqrt(25)*sqrt(2)}.</li></ol>
       <ul class="wrong">
         <li data-if="25sqrt(2);25*sqrt(2);25sqrt2">You took 25 out of the root unchanged. Taking 25 out of the square root gives {m:sqrt(25)=5}.</li>
@@ -44,12 +44,12 @@
       <div class="solution"><p>{m:sqrt(50)=sqrt(25*2)=sqrt(25)*sqrt(2)=5sqrt(2)}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(2)-1;-1+sqrt(2)" data-mode="exact">
-      <p class="qtext">Rationalise the denominator of {m:frac(1, 1+sqrt(2))}. Type it like 3-sqrt(2).</p>
+      <p class="qtext">Rationalise the denominator of {m:frac(1, 1+sqrt(2))}. Type it like <span class="typed">3-sqrt(2)</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1-sqrt(2)}.</li><li>The bottom is {m:(1+sqrt(2))(1-sqrt(2))=1-2}.</li></ol>
       <ul class="wrong">
         <li data-if="1-sqrt(2);-sqrt(2)+1">The bottom is {m:1-2=-1}, not 1. Dividing by {m:-1} changes every sign on the top.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 1+sqrt(2))=frac(1-sqrt(2), (1+sqrt(2))(1-sqrt(2)))=frac(1-sqrt(2), -1)=sqrt(2)-1}. This is the idea you use again on this page, with i in place of the surd.</p></div>
+      <div class="solution"><p>{m:frac(1, 1+sqrt(2))=frac(1-sqrt(2), (1+sqrt(2))(1-sqrt(2)))=frac(1-sqrt(2), -1)=sqrt(2)-1}. This is the idea you use again on this page, with {m:i} in place of the surd.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="-16" data-mode="value">
@@ -61,7 +61,7 @@
       <div class="solution"><p>{m:b^2-4ac=(-2)^2-4*1*5=4-20=-16}.</p></div>
     </div>
     <div class="q" data-answers="2x^2+7x-4;-4+7x+2x^2" data-mode="exact">
-      <p class="qtext">Expand and simplify {m:(2x-1)(x+4)}. Type it like x^2+4x+4.</p>
+      <p class="qtext">Expand and simplify {m:(2x-1)(x+4)}. Type it like <span class="typed">x^2+4x+4</span>.</p>
       <ol class="ladder"><li>Multiply every term by every term: {m:2x*x}, {m:2x*4}, {m:-1*x}, {m:-1*4}.</li><li>Collect the x terms.</li></ol>
       <ul class="wrong">
         <li data-if="2x^2+9x-4;-4+9x+2x^2">The x terms are {m:8x} and {m:-x}. They add to {m:7x}.</li>
@@ -83,18 +83,18 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The number i</h2>
-    <p>The square of a real number is never negative: {m:3^2=9}, {m:(-3)^2=9} and {m:0^2=0}. So no real number is a solution of {m:x^2=-1}. We deal with this by defining a new number, called i, so that {m:i^2=-1}. It is called the <b>imaginary unit</b>.</p>
+    <p>The square of a real number is never negative: {m:3^2=9}, {m:(-3)^2=9} and {m:0^2=0}. So no real number is a solution of {m:x^2=-1}. We deal with this by defining a new number, called {m:i}, so that {m:i^2=-1}. It is called the <b>imaginary unit</b>.</p>
     <p>Every other square root of a negative number follows from it. The number {m:3i} is a square root of {m:-9}, because {m:(3i)^2=3^2*i^2=9*(-1)=-9}. In general, for a positive number k, {m:sqrt(-k)=sqrt(k)*i}.</p>
     <p>A <b>complex number</b> is a number of the form {m:z=a+bi}, where a and b are real numbers. This is its <b>Cartesian form</b>. The real number a is the <b>real part</b>, written {m:"Re"~z}. The real number b is the <b>imaginary part</b>, written {m:"Im"~z}. The imaginary part is b itself, a real number. It is not {m:bi}. For {m:z=3-5i}, {m:"Re"~z=3} and {m:"Im"~z=-5}.</p>
     <p>Every real number is a complex number with imaginary part 0, so {m:7=7+0i}. A number such as {m:4i}, with real part 0, is <b>purely imaginary</b>.</p>
-    <p>Powers of i repeat every four steps: {m:i^1=i}, {m:i^2=-1}, {m:i^3=i^2*i=-i} and {m:i^4=(i^2)^2=1}. After that {m:i^5=i^4*i=i}, and the pattern starts again. To find a high power, divide the power by 4 and use the remainder.</p>
+    <p>Powers of {m:i} repeat every four steps: {m:i^1=i}, {m:i^2=-1}, {m:i^3=i^2*i=-i} and {m:i^4=(i^2)^2=1}. After that {m:i^5=i^4*i=i}, and the pattern starts again. To find a high power, divide the power by 4 and use the remainder.</p>
     <!-- No figure for this lesson: the plane comes in lesson 7, once the algebra is in place. -->
     <div class="key">
-      <p><b>Key idea:</b> {m:i^2=-1}. A complex number is {m:a+bi} with a and b real, and a is the real part and b is the imaginary part. Treat i like a letter, and replace {m:i^2} by {m:-1} whenever it appears.</p>
+      <p><b>Key idea:</b> {m:i^2=-1}. A complex number is {m:a+bi} with a and b real, and a is the real part and b is the imaginary part. Treat {m:i} like a letter, and replace {m:i^2} by {m:-1} whenever it appears.</p>
     </div>
     <div class="worked">
       <h3>Worked example: square roots of negative numbers</h3>
-      <p>Write {m:sqrt(-25)} and {m:sqrt(-18)} using i.</p>
+      <p>Write {m:sqrt(-25)} and {m:sqrt(-18)} using {m:i}.</p>
       <ol class="steps">
         <li>{m:sqrt(-25)=sqrt(25)*i=5i}.</li>
         <li>For {m:sqrt(-18)}, first simplify the root: {m:sqrt(18)=sqrt(9*2)=3sqrt(2)}.</li>
@@ -136,18 +136,21 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the number i</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type a complex number.</b> Write it as {m:a+bi}, for example <span class="typed">3-2i</span>. Type <span class="typed">i</span> or <span class="typed">-i</span> on its own, not <span class="typed">1i</span>. For a fraction, put the bar before the {m:i}: <span class="typed">2i/3</span> or <span class="typed">(2/3)i</span>, never <span class="typed">2/3i</span>. Put a number before the {m:i}, never after it: <span class="typed">5i</span>, not <span class="typed">i5</span>. For a root, type <span class="typed">2sqrt(3)i</span>. The keys under the box give you <span class="typed">i</span>, plus, minus, the fraction bar, the decimal point, brackets and <span class="typed">sqrt(</span>. An answer that is equal to the right one is accepted, so <span class="typed">0.5+1.5i</span> is as good as <span class="typed">1/2+3i/2</span>.</p>
+    </div>
     <div class="q" data-answers="7i" data-mode="complex">
-      <p class="qtext">Write {m:sqrt(-49)} using i. Type it like 3i.</p>
+      <p class="qtext">Write {m:sqrt(-49)} using {m:i}. Type it like <span class="typed">3i</span>.</p>
       <ol class="ladder"><li>{m:sqrt(-49)=sqrt(49)*sqrt(-1)}, and {m:sqrt(-1)=i}.</li><li>What is {m:sqrt(49)}?</li></ol>
       <ul class="wrong">
-        <li data-if="7">There is no real number whose square is {m:-49}. The answer has an i.</li>
+        <li data-if="7">There is no real number whose square is {m:-49}. The answer has an {m:i}.</li>
         <li data-if="-7i">{m:(-7i)^2=49i^2=-49}, so {m:-7i} is also a square root of {m:-49}. The positive one, {m:sqrt(-49)=7i}, is the one the root sign means.</li>
       </ul>
       <div class="solution"><p>{m:sqrt(-49)=7i}. Check: {m:(7i)^2=49i^2=-49}.</p></div>
     </div>
     <div class="q" data-answers="2sqrt(3)i" data-mode="complex">
-      <p class="qtext">Write {m:sqrt(-12)} in the form {m:b*i}, with the root simplified. Type it like 5sqrt(2)i.</p>
-      <ol class="ladder"><li>Simplify {m:sqrt(12)} first. {m:12=4*3}.</li><li>Then put the i on the end.</li></ol>
+      <p class="qtext">Write {m:sqrt(-12)} in the form {m:b*i}, with the root simplified. Type it like <span class="typed">5sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>Simplify {m:sqrt(12)} first. {m:12=4*3}.</li><li>Then put the {m:i} on the end.</li></ol>
       <ul class="wrong">
         <li data-if="6i">{m:sqrt(12)} is not 6. {m:sqrt(12)=sqrt(4)*sqrt(3)=2sqrt(3)}.</li>
         <li data-if="12i">That is {m:12} where {m:sqrt(12)} should be.</li>
@@ -156,9 +159,9 @@
     </div>
     <div class="q" data-answers="-9" data-mode="value">
       <p class="qtext">{m:z=6-9i}. Write down {m:"Im"~z}. Type only the number.</p>
-      <ol class="ladder"><li>The imaginary part is the number that multiplies i, with its sign.</li><li>It does not include the i.</li></ol>
+      <ol class="ladder"><li>The imaginary part is the number that multiplies {m:i}, with its sign.</li><li>It does not include the {m:i}.</li></ol>
       <ul class="wrong">
-        <li data-if="-9i">The imaginary part is the number {m:-9}. It is real. Leave the i off.</li>
+        <li data-if="-9i">The imaginary part is the number {m:-9}. It is real. Leave the {m:i} off.</li>
         <li data-if="6">That is the real part, {m:"Re"~z}.</li>
         <li data-if="9">Keep the sign. {m:z=6+(-9)i}.</li>
       </ul>
@@ -166,15 +169,15 @@
     </div>
     <div class="q" data-answers="-8" data-mode="value">
       <p class="qtext">{m:z=2i-8}. Write down {m:"Re"~z}. Type only the number.</p>
-      <ol class="ladder"><li>Write z in the order {m:a+bi}.</li><li>The real part is the term with no i.</li></ol>
+      <ol class="ladder"><li>Write z in the order {m:a+bi}.</li><li>The real part is the term with no {m:i}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is the imaginary part. The real part is the term with no i.</li>
+        <li data-if="2">That is the imaginary part. The real part is the term with no {m:i}.</li>
         <li data-if="8">Keep the sign. {m:z=-8+2i}.</li>
       </ul>
       <div class="solution"><p>{m:z=-8+2i}, so {m:"Re"~z=-8}.</p></div>
     </div>
     <div class="q" data-answers="-i" data-mode="complex">
-      <p class="qtext">Simplify {m:i^15}. Type it like 3i or -1.</p>
+      <p class="qtext">Simplify {m:i^15}. Type it like <span class="typed">3i or -1</span>.</p>
       <ol class="ladder"><li>Divide 15 by 4 and find the remainder.</li><li>{m:15=4*3+3}, so {m:i^15=i^3}.</li></ol>
       <ul class="wrong">
         <li data-if="i">The remainder is 3, not 1. {m:i^3=i^2*i=-i}.</li>
@@ -190,7 +193,7 @@
         <li data-why="3i is the imaginary term, but the imaginary part is the real number that multiplies i. So Im z is 3, not 3i.">3i</li>
         <li data-why="4 is the real part, the term with no i.">4</li>
       </ul>
-      <ol class="ladder"><li>The imaginary part is the number that multiplies i.</li><li>It is a real number, so it has no i in it.</li></ol>
+      <ol class="ladder"><li>The imaginary part is the number that multiplies {m:i}.</li><li>It is a real number, so it has no {m:i} in it.</li></ol>
       <div class="solution"><p>{m:z=4+3i}, so {m:"Re"~z=4} and {m:"Im"~z=3}.</p></div>
     </div>
   </div>
@@ -199,7 +202,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Adding and subtracting</h2>
-    <p>Add or subtract the real parts, and add or subtract the imaginary parts, separately. This is the same as collecting like terms in algebra, with i as the letter: {m:(a+bi)+(c+di)=(a+c)+(b+d)i}. A number in front of a bracket multiplies both parts.</p>
+    <p>Add or subtract the real parts, and add or subtract the imaginary parts, separately. This is the same as collecting like terms in algebra, with {m:i} as the letter: {m:(a+bi)+(c+di)=(a+c)+(b+d)i}. A number in front of a bracket multiplies both parts.</p>
     <!-- No figure for this lesson: the sum is drawn as arrows in the Argand diagram topic. -->
     <div class="key">
       <p><b>Key idea:</b> keep the real parts together and the imaginary parts together. When you subtract a bracket, change the sign of both parts inside it.</p>
@@ -248,7 +251,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: adding and subtracting</h2>
     <div class="q" data-answers="5+5i" data-mode="complex">
-      <p class="qtext">Work out {m:(3+4i)+(2+i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(3+4i)+(2+i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Add the real parts.</li><li>Add the imaginary parts. Remember {m:i} is {m:1i}.</li></ol>
       <ul class="wrong">
         <li data-if="5+4i">The second number has {m:i}, which is {m:1i}. The imaginary parts are {m:4+1=5}.</li>
@@ -256,7 +259,7 @@
       <div class="solution"><p>Real parts: {m:3+2=5}. Imaginary parts: {m:4+1=5}. The answer is {m:5+5i}.</p></div>
     </div>
     <div class="q" data-answers="4+6i" data-mode="complex">
-      <p class="qtext">Work out {m:(6+i)+(-2+5i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(6+i)+(-2+5i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Real parts: {m:6+(-2)}.</li><li>Imaginary parts: {m:1+5}.</li></ol>
       <ul class="wrong">
         <li data-if="8+6i">{m:6+(-2)=4}. Adding a negative number takes away.</li>
@@ -264,7 +267,7 @@
       <div class="solution"><p>Real parts: {m:6-2=4}. Imaginary parts: {m:1+5=6}. The answer is {m:4+6i}.</p></div>
     </div>
     <div class="q" data-answers="2-5i" data-mode="complex">
-      <p class="qtext">Work out {m:(5+2i)-(3+7i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(5+2i)-(3+7i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Subtract the real parts: {m:5-3}.</li><li>Subtract the imaginary parts: {m:2-7}.</li></ol>
       <ul class="wrong">
         <li data-if="2+5i">{m:2-7=-5}. The imaginary part is negative.</li>
@@ -273,7 +276,7 @@
       <div class="solution"><p>Real parts: {m:5-3=2}. Imaginary parts: {m:2-7=-5}. The answer is {m:2-5i}.</p></div>
     </div>
     <div class="q" data-answers="3+5i" data-mode="complex">
-      <p class="qtext">Work out {m:(4-3i)-(1-8i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(4-3i)-(1-8i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Subtracting {m:(1-8i)} changes both of its signs.</li><li>You get {m:4-3i-1+8i}.</li></ol>
       <ul class="wrong">
         <li data-if="3-11i">You did not change the sign of the {m:-8i}. Subtracting {m:-8i} is the same as adding {m:8i}.</li>
@@ -281,15 +284,15 @@
       <div class="solution"><p>{m:4-3i-1+8i}. Real parts: {m:4-1=3}. Imaginary parts: {m:-3+8=5}. The answer is {m:3+5i}.</p></div>
     </div>
     <div class="q" data-answers="5+2i" data-mode="complex">
-      <p class="qtext">{m:z=2+3i} and {m:w=1-4i}. Work out {m:2z+w}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=2+3i} and {m:w=1-4i}. Work out {m:2z+w}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Work out {m:2z} first.</li><li>{m:2z=4+6i}. Now add {m:w}.</li></ol>
       <ul class="wrong">
-        <li data-if="3+3i">You added {m:z+w} and forgot the 2. Work out {m:2z=4+6i} first.</li>
+        <li data-if="3-i">You added {m:z+w} and forgot the 2. Work out {m:2z=4+6i} first.</li>
       </ul>
       <div class="solution"><p>{m:2z=4+6i}. Then {m:2z+w=(4+6i)+(1-4i)=5+2i}.</p></div>
     </div>
     <div class="q" data-answers="-7i" data-mode="complex">
-      <p class="qtext">{m:z=3-i} and {m:w=1+2i}. Work out {m:z-3w}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=3-i} and {m:w=1+2i}. Work out {m:z-3w}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Work out {m:3w} first. Multiply both parts by 3.</li><li>{m:3w=3+6i}. Then subtract it from z.</li></ol>
       <ul class="wrong">
         <li data-if="2-7i">You multiplied only the imaginary part of w by 3. {m:3w=3+6i}, so the real part of the answer is {m:3-3=0}.</li>
@@ -354,7 +357,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: multiplying</h2>
     <div class="q" data-answers="1+7i" data-mode="complex">
-      <p class="qtext">Work out {m:(1+2i)(3+i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(1+2i)(3+i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Expand: {m:3+i+6i+2i^2}.</li><li>Replace {m:i^2} by {m:-1}.</li></ol>
       <ul class="wrong">
         <li data-if="5+7i">{m:2i^2=2*(-1)=-2}. The real part is {m:3-2=1}.</li>
@@ -362,7 +365,7 @@
       <div class="solution"><p>{m:(1+2i)(3+i)=3+i+6i+2i^2=3+7i-2=1+7i}.</p></div>
     </div>
     <div class="q" data-answers="8+i" data-mode="complex">
-      <p class="qtext">Work out {m:(2-i)(3+2i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(2-i)(3+2i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Expand: {m:6+4i-3i-2i^2}.</li><li>The last term is {m:-2i^2}. What is that as a real number?</li></ol>
       <ul class="wrong">
         <li data-if="4+i">{m:-2i^2=-2*(-1)=+2}, not {m:-2}. The real part is {m:6+2=8}.</li>
@@ -370,7 +373,7 @@
       <div class="solution"><p>{m:(2-i)(3+2i)=6+4i-3i-2i^2=6+i+2=8+i}.</p></div>
     </div>
     <div class="q" data-answers="5-10i" data-mode="complex">
-      <p class="qtext">Work out {m:(4-3i)(2-i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(4-3i)(2-i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Expand: {m:8-4i-6i+3i^2}.</li><li>{m:3i^2=-3}.</li></ol>
       <ul class="wrong">
         <li data-if="11-10i">The last term is {m:(-3i)(-i)=+3i^2=-3}. The real part is {m:8-3=5}.</li>
@@ -378,7 +381,7 @@
       <div class="solution"><p>{m:(4-3i)(2-i)=8-4i-6i+3i^2=8-10i-3=5-10i}.</p></div>
     </div>
     <div class="q" data-answers="5-12i" data-mode="complex">
-      <p class="qtext">Work out {m:(3-2i)^2}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(3-2i)^2}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Write {m:(3-2i)(3-2i)} and expand.</li><li>The middle terms are {m:-6i} and {m:-6i}.</li></ol>
       <ul class="wrong">
         <li data-if="13">{m:(3-2i)^2} has a middle term. It is {m:-12i}, and it does not disappear.</li>
@@ -387,15 +390,15 @@
       <div class="solution"><p>{m:(3-2i)^2=9-6i-6i+4i^2=9-12i-4=5-12i}.</p></div>
     </div>
     <div class="q" data-answers="5+2i" data-mode="complex">
-      <p class="qtext">Work out {m:i(2-5i)}. Type it like 3-2i.</p>
-      <ol class="ladder"><li>Multiply each term in the bracket by i.</li><li>{m:i*(-5i)=-5i^2}.</li></ol>
+      <p class="qtext">Work out {m:i(2-5i)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Multiply each term in the bracket by {m:i}.</li><li>{m:i*(-5i)=-5i^2}.</li></ol>
       <ul class="wrong">
         <li data-if="-5+2i">{m:-5i^2=-5*(-1)=+5}.</li>
       </ul>
       <div class="solution"><p>{m:i(2-5i)=2i-5i^2=2i+5=5+2i}.</p></div>
     </div>
     <div class="q" data-answers="13" data-mode="complex">
-      <p class="qtext">Work out {m:(2+3i)(2-3i)}. Type it like 3-2i, or just the number if it is real.</p>
+      <p class="qtext">Work out {m:(2+3i)(2-3i)}. Type it like <span class="typed">3-2i, or just the number if it is real</span>.</p>
       <ol class="ladder"><li>Expand: {m:4-6i+6i-9i^2}.</li><li>What happens to the imaginary parts?</li></ol>
       <ul class="wrong">
         <li data-if="-5">{m:-9i^2=-9*(-1)=+9}. The real part is {m:4+9=13}.</li>
@@ -403,7 +406,7 @@
       <div class="solution"><p>{m:(2+3i)(2-3i)=4-6i+6i-9i^2=4+9=13}. The imaginary parts cancel.</p></div>
     </div>
     <div class="q" data-answers="-2+2i" data-mode="complex">
-      <p class="qtext">Work out {m:(1+i)^3}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(1+i)^3}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Do it in two steps. First work out {m:(1+i)^2}.</li><li>{m:(1+i)^2=1+2i+i^2=2i}. Now multiply by {m:(1+i)}.</li></ol>
       <ul class="wrong">
         <li data-if="2+2i">{m:2i*i=2i^2=-2}. The real part is {m:-2}.</li>
@@ -468,7 +471,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: the complex conjugate</h2>
     <div class="q" data-answers="5+2i" data-mode="complex">
-      <p class="qtext">{m:z=5-2i}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=5-2i}. Write down {m:z^("*")}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>The conjugate changes the sign of the imaginary part.</li><li>The real part stays the same.</li></ol>
       <ul class="wrong">
         <li data-if="-5+2i">Only the sign of the imaginary part changes. The real part stays {m:5}.</li>
@@ -477,7 +480,7 @@
       <div class="solution"><p>{m:z=5+(-2)i}, so {m:z^("*")=5+2i}.</p></div>
     </div>
     <div class="q" data-answers="-3-7i" data-mode="complex">
-      <p class="qtext">{m:z=-3+7i}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=-3+7i}. Write down {m:z^("*")}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Change the sign of the imaginary part only.</li><li>The real part, {m:-3}, stays as it is.</li></ol>
       <ul class="wrong">
         <li data-if="3-7i">The real part {m:-3} stays as it is. Only the imaginary part changes sign.</li>
@@ -485,7 +488,7 @@
       <div class="solution"><p>{m:z^("*")=-3-7i}.</p></div>
     </div>
     <div class="q" data-answers="-6i" data-mode="complex">
-      <p class="qtext">{m:z=6i}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=6i}. Write down {m:z^("*")}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Write z as {m:0+6i}.</li><li>Change the sign of the imaginary part.</li></ol>
       <ul class="wrong">
         <li data-if="6i">{m:z=0+6i} has imaginary part 6. The conjugate has imaginary part {m:-6}.</li>
@@ -493,7 +496,7 @@
       <div class="solution"><p>{m:z=0+6i}, so {m:z^("*")=0-6i=-6i}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="complex">
-      <p class="qtext">{m:z=4}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=4}. Write down {m:z^("*")}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Write z as {m:4+0i}.</li><li>Changing the sign of the imaginary part 0 gives 0.</li></ol>
       <ul class="wrong">
         <li data-if="-4">{m:z=4+0i}. Changing the sign of the imaginary part 0 gives 0 again. The real part stays 4.</li>
@@ -510,7 +513,7 @@
       <div class="solution"><p>{m:(2+5i)(2-5i)=4-10i+10i-25i^2=4+25=29}. Check: {m:2^2+5^2=29}.</p></div>
     </div>
     <div class="q" data-answers="6i" data-mode="complex">
-      <p class="qtext">{m:z=1+3i}. Work out {m:z-z^("*")}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=1+3i}. Work out {m:z-z^("*")}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>{m:z^("*")=1-3i}.</li><li>Subtract: {m:(1+3i)-(1-3i)}. Change both signs in the second bracket.</li></ol>
       <ul class="wrong">
         <li data-if="2">That is {m:z+z^("*")}. You are asked for {m:z-z^("*")}, so subtract.</li>
@@ -519,7 +522,7 @@
       <div class="solution"><p>{m:(1+3i)-(1-3i)=1+3i-1+3i=6i}. In general {m:z-z^("*")=2bi}, here {m:2*3i}.</p></div>
     </div>
     <div class="q" data-answers="5+i" data-mode="complex">
-      <p class="qtext">{m:z=3+2i} and {m:w=1-i}. Work out {m:(zw)^("*")}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=3+2i} and {m:w=1-i}. Work out {m:(zw)^("*")}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Work out {m:zw} first, then take the conjugate. Or find {m:z^("*")} and {m:w^("*")} and multiply.</li><li>{m:zw=(3+2i)(1-i)=3-3i+2i-2i^2}.</li></ol>
       <ul class="wrong">
         <li data-if="5-i">That is {m:zw}. You need its conjugate, so change the sign of the imaginary part.</li>
@@ -542,9 +545,9 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Dividing</h2>
-    <p>You cannot read a quotient such as {m:frac(7+i, 1-i)} as a real part and an imaginary part. The denominator has an i in it. The fix is the same as when you rationalise a surd in the warm-up. Multiply the top and the bottom by the <b>conjugate of the denominator</b>. The new denominator is {m:c^2+d^2}, a real number, and you can split the top into a real part and an imaginary part.</p>
+    <p>You cannot read a quotient such as {m:frac(7+i, 1-i)} as a real part and an imaginary part. The denominator has an {m:i} in it. The fix is the same as when you rationalise a surd in the warm-up. Multiply the top and the bottom by the <b>conjugate of the denominator</b>. The new denominator is {m:c^2+d^2}, a real number, and you can split the top into a real part and an imaginary part.</p>
     <p>Multiplying the top and the bottom by the same number does not change the value of the fraction. It is multiplying by 1.</p>
-    <p>Divide the real part and the imaginary part by the denominator separately, and leave each as a fraction in its simplest form. When you type an answer, write the fraction on the i as {m:3i/5} or {m:(3/5)i}, never as 3/5i, which could mean something else.</p>
+    <p>Divide the real part and the imaginary part by the denominator separately, and leave each as a fraction in its simplest form. When you type an answer, write the fraction on the {m:i} as {m:3i/5} or {m:(3/5)i}, never as 3/5i, which could mean something else.</p>
     <!-- No figure for this lesson: division has a picture in the Argand diagram topic. -->
     <div class="key">
       <p><b>Key idea:</b> to work out {m:frac(a+bi, c+di)}, multiply the top and the bottom by {m:c-di}. The bottom becomes {m:c^2+d^2}. Expand the top, collect the real and imaginary parts, and divide each by {m:c^2+d^2}.</p>
@@ -568,7 +571,7 @@
         <li>Top: {m:1*(2-i)=2-i}. Bottom: {m:(2+i)(2-i)=4+1=5}.</li>
         <li>Split: {m:frac(2-i, 5)=frac(2, 5)-frac(1, 5)i}.</li>
       </ol>
-      <p>Typed, this is 2/5-i/5. The real part and the imaginary part are each a fraction.</p>
+      <p>Typed, this is <span class="typed">2/5-i/5</span>. The real part and the imaginary part are each a fraction.</p>
     </div>
     <div class="worked">
       <h3>Worked example: dividing by i</h3>
@@ -598,7 +601,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: dividing</h2>
     <div class="q" data-answers="3-i" data-mode="complex">
-      <p class="qtext">Work out {m:frac(4+2i, 1+i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:frac(4+2i, 1+i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}.</li><li>Top: {m:(4+2i)(1-i)=4-4i+2i-2i^2}. Bottom: {m:(1+i)(1-i)}.</li></ol>
       <ul class="wrong">
         <li data-if="6-2i">You forgot to divide by the bottom, which is 2. The top is {m:6-2i}, and {m:frac(6-2i, 2)=3-i}.</li>
@@ -607,7 +610,7 @@
       <div class="solution"><p>Top: {m:4-4i+2i-2i^2=6-2i}. Bottom: {m:1+1=2}. So {m:frac(6-2i, 2)=3-i}.</p></div>
     </div>
     <div class="q" data-answers="1+3i" data-mode="complex">
-      <p class="qtext">Work out {m:frac(5+5i, 2-i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:frac(5+5i, 2-i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:2+i}.</li><li>The bottom is {m:4+1=5}.</li></ol>
       <ul class="wrong">
         <li data-if="5+15i">That is the top. Divide by the bottom, 5.</li>
@@ -615,16 +618,16 @@
       <div class="solution"><p>Top: {m:(5+5i)(2+i)=10+5i+10i+5i^2=5+15i}. Bottom: {m:(2-i)(2+i)=4+1=5}. So the answer is {m:1+3i}.</p></div>
     </div>
     <div class="q" data-answers="-1+2i" data-mode="complex">
-      <p class="qtext">Work out {m:frac(1+3i, 1-i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:frac(1+3i, 1-i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:1+i+3i+3i^2}.</li></ol>
       <ul class="wrong">
         <li data-if="-2+4i">That is the top. Divide both parts by the bottom, which is 2.</li>
-        <li data-if="4+2i">{m:3i^2=-3}, so the real part of the top is {m:1-3=-2}.</li>
+        <li data-if="4+2i">{m:3i^2=-3}, so the real part of the top is {m:1-3=-2}. Then divide both parts of the top by 2.</li>
       </ul>
       <div class="solution"><p>Top: {m:(1+3i)(1+i)=1+i+3i+3i^2=-2+4i}. Bottom: {m:(1-i)(1+i)=2}. So the answer is {m:-1+2i}.</p></div>
     </div>
     <div class="q" data-answers="3/10+i/10" data-mode="complex">
-      <p class="qtext">Write {m:frac(1, 3-i)} in the form {m:a+bi}. Type it like 1/5+3i/5.</p>
+      <p class="qtext">Write {m:frac(1, 3-i)} in the form {m:a+bi}. Type it like <span class="typed">1/5+3i/5</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:3+i}.</li><li>The bottom is {m:(3-i)(3+i)=9+1}. Take care with the sign of the {m:i^2} term.</li></ol>
       <ul class="wrong">
         <li data-if="3/8+i/8">The bottom is {m:9-i^2=9+1=10}, not {m:9-1}. A number times its conjugate is {m:a^2+b^2}.</li>
@@ -633,7 +636,7 @@
       <div class="solution"><p>{m:frac(1, 3-i)=frac(3+i, (3-i)(3+i))=frac(3+i, 10)=frac(3, 10)+frac(1, 10)i}.</p></div>
     </div>
     <div class="q" data-answers="i" data-mode="complex">
-      <p class="qtext">Work out {m:frac(2+i, 1-2i)}. Type it like 3-2i, or just i if the answer is i.</p>
+      <p class="qtext">Work out {m:frac(2+i, 1-2i)}. Type it like <span class="typed">3-2i, or just i if the answer is i</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1+2i}.</li><li>Top: {m:2+4i+i+2i^2}. Bottom: {m:1+4}.</li></ol>
       <ul class="wrong">
         <li data-if="5i">That is the top. Divide by the bottom, 5.</li>
@@ -641,7 +644,7 @@
       <div class="solution"><p>Top: {m:(2+i)(1+2i)=2+4i+i+2i^2=0+5i}. Bottom: {m:(1-2i)(1+2i)=1+4=5}. So the answer is {m:frac(5i, 5)=i}.</p></div>
     </div>
     <div class="q" data-answers="1/2+i/2" data-mode="complex">
-      <p class="qtext">Work out {m:frac(i, 1+i)}. Type it like 1/5+3i/5.</p>
+      <p class="qtext">Work out {m:frac(i, 1+i)}. Type it like <span class="typed">1/5+3i/5</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}.</li><li>Top: {m:i(1-i)=i-i^2}.</li></ol>
       <ul class="wrong">
         <li data-if="-1/2+i/2">{m:-i^2=+1}, so the top is {m:1+i}, not {m:-1+i}.</li>
@@ -650,8 +653,8 @@
       <div class="solution"><p>Top: {m:i(1-i)=i-i^2=1+i}. Bottom: {m:(1+i)(1-i)=2}. So the answer is {m:frac(1+i, 2)=frac(1, 2)+frac(1, 2)i}.</p></div>
     </div>
     <div class="q" data-answers="-1-3i" data-mode="complex">
-      <p class="qtext">Work out {m:frac(3-i, i)}. Type it like 3-2i.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by the conjugate of i, which is {m:-i}.</li><li>Top: {m:(3-i)(-i)=-3i+i^2}. Bottom: {m:i*(-i)=1}.</li></ol>
+      <p class="qtext">Work out {m:frac(3-i, i)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by the conjugate of {m:i}, which is {m:-i}.</li><li>Top: {m:(3-i)(-i)=-3i+i^2}. Bottom: {m:i*(-i)=1}.</li></ol>
       <ul class="wrong">
         <li data-if="1+3i">{m:i^2=-1}, so the real part is {m:-1}. The result is {m:-1-3i}.</li>
         <li data-if="-1+3i">The top is {m:-3i+i^2=-1-3i}. Check the sign of the imaginary part.</li>
@@ -744,7 +747,7 @@
       <div class="solution"><p>Imaginary parts: {m:y-1=3}, so {m:y=4}.</p></div>
     </div>
     <div class="q" data-answers="4+2i" data-mode="complex">
-      <p class="qtext">{m:a} and {m:b} are real numbers, and {m:(a+3i)+(2-bi)=6+i}. Find the complex number {m:a+bi}. Type it like 3-2i.</p>
+      <p class="qtext">{m:a} and {m:b} are real numbers, and {m:(a+3i)+(2-bi)=6+i}. Find the complex number {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Collect the real parts: {m:a+2}. Collect the imaginary parts: {m:3-b}.</li><li>Equate them to 6 and 1.</li></ol>
       <ul class="wrong">
         <li data-if="4-2i">{m:3-b=1}, so {m:b=2}, not {m:-2}. The question asks for {m:a+bi}, with {m:b=2}.</li>
@@ -752,7 +755,7 @@
       <div class="solution"><p>Real parts: {m:a+2=6}, so {m:a=4}. Imaginary parts: {m:3-b=1}, so {m:b=2}. The number is {m:4+2i}.</p></div>
     </div>
     <div class="q" data-answers="1+2i" data-mode="complex">
-      <p class="qtext">{m:z=x+yi}, where x and y are real, and {m:z(2-i)=4+3i}. Find z. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=x+yi}, where x and y are real, and {m:z(2-i)=4+3i}. Find z. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Expand {m:(x+yi)(2-i)}. You get {m:2x-xi+2yi-yi^2}.</li><li>Real part: {m:2x+y}. Imaginary part: {m:2y-x}. Equate to 4 and 3.</li></ol>
       <ul class="wrong">
         <li data-if="1-2i">The equations are {m:2x+y=4} and {m:2y-x=3}. Then {m:y=2}, not {m:-2}.</li>
@@ -760,7 +763,7 @@
       <div class="solution"><p>{m:(x+yi)(2-i)=(2x+y)+(2y-x)i}. So {m:2x+y=4} and {m:2y-x=3}. From the first, {m:y=4-2x}. Put it in the second: {m:8-4x-x=3}, so {m:x=1} and {m:y=2}. So {m:z=1+2i}. Check: {m:(1+2i)(2-i)=2-i+4i-2i^2=4+3i}.</p></div>
     </div>
     <div class="q" data-answers="2+3i" data-mode="complex">
-      <p class="qtext">Find the complex number z with {m:z+3z^("*")=8-6i}. Type it like 3-2i.</p>
+      <p class="qtext">Find the complex number z with {m:z+3z^("*")=8-6i}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Write {m:z=x+yi}, so {m:z^("*")=x-yi}.</li><li>{m:z+3z^("*")=x+yi+3x-3yi}. Collect the real part and the imaginary part.</li></ol>
       <ul class="wrong">
         <li data-if="2-3i">The imaginary part of the left side is {m:y-3y=-2y}. Then {m:-2y=-6} gives {m:y=3}.</li>
@@ -831,7 +834,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: the plane</h2>
     <div class="q" data-answers="-2+3i" data-mode="complex">
-      <p class="qtext">The Argand diagram shows the complex number z. Write z in the form {m:a+bi}. Type it like 3-2i.</p>
+      <p class="qtext">The Argand diagram shows the complex number z. Write z in the form {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
       <figure class="figure qfig">{fig:complex-arithmetic-find-z}</figure>
       <ol class="ladder"><li>Read across first. The real part is how far across, left being negative.</li><li>Then read up or down. That is the imaginary part.</li></ol>
       <ul class="wrong">
@@ -841,7 +844,7 @@
       <div class="solution"><p>The point is 2 to the left and 3 up, so {m:z=-2+3i}.</p></div>
     </div>
     <div class="q" data-answers="-3+2i" data-mode="complex">
-      <p class="qtext">The Argand diagram shows the complex number w. Write down {m:w^("*")}, the conjugate of w, in the form {m:a+bi}. Type it like 3-2i.</p>
+      <p class="qtext">The Argand diagram shows the complex number w. Write down {m:w^("*")}, the conjugate of w, in the form {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
       <figure class="figure qfig">{fig:complex-arithmetic-find-w}</figure>
       <ol class="ladder"><li>First read w from the diagram.</li><li>Then change the sign of the imaginary part.</li></ol>
       <ul class="wrong">
@@ -908,7 +911,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="3-i" data-mode="complex">
-      <p class="qtext">{m:frac(z, 2+i)=1-i}. Find z. Type it like 3-2i.</p>
+      <p class="qtext">{m:frac(z, 2+i)=1-i}. Find z. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Multiply both sides by {m:2+i}.</li><li>{m:z=(1-i)(2+i)}. Expand it.</li></ol>
       <ul class="wrong">
         <li data-if="1/5-3i/5">You divided by {m:2+i}. The question divides z by {m:2+i}, so undo it by multiplying both sides by {m:2+i}.</li>
@@ -917,7 +920,7 @@
       <div class="solution"><p>{m:z=(1-i)(2+i)=2+i-2i-i^2=2-i+1=3-i}. Check: {m:frac(3-i, 2+i)=frac((3-i)(2-i), 5)=frac(5-5i, 5)=1-i}.</p></div>
     </div>
     <div class="q" data-answers="1-2i" data-mode="complex">
-      <p class="qtext">{m:z(1+2i)=5}. Find z. Type it like 3-2i.</p>
+      <p class="qtext">{m:z(1+2i)=5}. Find z. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Divide both sides by {m:1+2i}.</li><li>Multiply the top and the bottom of {m:frac(5, 1+2i)} by {m:1-2i}.</li></ol>
       <ul class="wrong">
         <li data-if="5-10i">You have not divided by the bottom. The bottom is {m:(1+2i)(1-2i)=1+4=5}.</li>
@@ -952,11 +955,11 @@
       <p class="qtext"><b>Ben says:</b> {m:sqrt(-4)*sqrt(-9)=sqrt(36)=6}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The rule {m:sqrt(a)*sqrt(b)=sqrt(ab)} does not work when a and b are negative. The working should be {m:2i*3i=6i^2=-6}</li>
-        <li data-why="The square root of 36 is 6. The mistake is the step before it, where he joined two roots of negative numbers.">{m:sqrt(36)} is not 6</li>
+        <li data-why="Not quite. i times i is i squared, which is -1, so 2i times 3i is 6 times -1, which is -6, not 6i.">The answer should be {m:6i}, because {m:2i*3i=6i}</li>
         <li data-why="The square root of -4 is 2i, because (2i) squared is -4. Writing the roots with i first is the safe way.">{m:sqrt(-4)} is not {m:2i}</li>
       </ul>
-      <ol class="ladder"><li>Write each root with i first: {m:sqrt(-4)=2i} and {m:sqrt(-9)=3i}.</li><li>Then multiply.</li></ol>
-      <div class="solution"><p>{m:2i*3i=6i^2=-6}. Always write the square roots of negative numbers with i before you multiply.</p></div>
+      <ol class="ladder"><li>Write each root with {m:i} first: {m:sqrt(-4)=2i} and {m:sqrt(-9)=3i}.</li><li>Then multiply.</li></ol>
+      <div class="solution"><p>{m:2i*3i=6i^2=-6}. Always write the square roots of negative numbers with {m:i} before you multiply.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cara says:</b> {m:(2+3i)^2=4+9i^2=4-9=-5}. What went wrong?</p>
@@ -971,12 +974,12 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> to work out {m:frac(5, 1+2i)}, multiply the top and the bottom by {m:1+2i}, because that makes the bottom real. What went wrong?</p>
       <ul class="options">
-        <li data-correct>He needs the conjugate, {m:1-2i}. The bottom would become {m:(1+2i)^2=-3+4i}, which still has an i</li>
+        <li data-correct>He needs the conjugate, {m:1-2i}. The bottom would become {m:(1+2i)^2=-3+4i}, which still has an {m:i}</li>
         <li data-why="Multiplying the top and the bottom by the same number is multiplying by 1, so it does not change the value. That step is allowed.">Multiplying the top and the bottom by the same number changes the value</li>
         <li data-why="The result can always be written as a + bi. The fraction is not a problem. The multiplier is.">The answer cannot be written as {m:a+bi}</li>
       </ul>
       <ol class="ladder"><li>Work out {m:(1+2i)(1+2i)}.</li><li>Is the result real?</li></ol>
-      <div class="solution"><p>{m:(1+2i)(1+2i)=1+4i+4i^2=-3+4i}, which has an i. With {m:1-2i}, {m:(1+2i)(1-2i)=1+4=5}, which is real. So {m:frac(5, 1+2i)=frac(5(1-2i), 5)=1-2i}.</p></div>
+      <div class="solution"><p>{m:(1+2i)(1+2i)=1+4i+4i^2=-3+4i}, which has an {m:i}. With {m:1-2i}, {m:(1+2i)(1-2i)=1+4=5}, which is real. So {m:frac(5, 1+2i)=frac(5(1-2i), 5)=1-2i}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> {m:z=3+4i}, so {m:z*z^("*")=(3+4i)(3-4i)=9-16=-7}. What went wrong?</p>
@@ -995,7 +998,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="14+5i" data-mode="complex">
-      <p class="qtext">Work out {m:(2-3i)(1+4i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:(2-3i)(1+4i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Expand: {m:2+8i-3i-12i^2}.</li><li>{m:-12i^2=+12}.</li></ol>
       <ul class="wrong">
         <li data-if="-10+5i">{m:-12i^2=-12*(-1)=+12}, so the real part is {m:2+12=14}.</li>
@@ -1003,7 +1006,7 @@
       <div class="solution"><p>{m:(2-3i)(1+4i)=2+8i-3i-12i^2=2+5i+12=14+5i}.</p></div>
     </div>
     <div class="q" data-answers="9/5-7i/5" data-mode="complex">
-      <p class="qtext">Work out {m:frac(5-i, 2+i)}. Type it like 1/5+3i/5.</p>
+      <p class="qtext">Work out {m:frac(5-i, 2+i)}. Type it like <span class="typed">1/5+3i/5</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:2-i}.</li><li>Top: {m:(5-i)(2-i)=10-5i-2i+i^2}. Bottom: {m:4+1}.</li></ol>
       <ul class="wrong">
         <li data-if="9-7i">That is the top. Divide both parts by the bottom, 5.</li>
@@ -1020,7 +1023,7 @@
       <div class="solution"><p>{m:(1+2i)^2=1+4i+4i^2=-3+4i}. The real part is {m:-3}.</p></div>
     </div>
     <div class="q" data-answers="5+3i" data-mode="complex">
-      <p class="qtext">{m:z=2+i}. Work out {m:z^2+z^("*")}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=2+i}. Work out {m:z^2+z^("*")}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Work out {m:z^2=(2+i)(2+i)} first.</li><li>{m:z^("*")=2-i}. Then add.</li></ol>
       <ul class="wrong">
         <li data-if="3+4i">That is {m:z^2}. You also need to add {m:z^("*")=2-i}.</li>
@@ -1028,7 +1031,7 @@
       <div class="solution"><p>{m:z^2=4+4i+i^2=3+4i}. {m:z^("*")=2-i}. The sum is {m:5+3i}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="complex">
-      <p class="qtext">Simplify {m:i^42}. Type it like 3i, or -1.</p>
+      <p class="qtext">Simplify {m:i^42}. Type it like <span class="typed">3i, or -1</span>.</p>
       <ol class="ladder"><li>Divide 42 by 4. What is the remainder?</li><li>The powers go {m:i}, {m:-1}, {m:-i}, 1, and then repeat. A remainder of 2 is the second one.</li></ol>
       <ul class="wrong">
         <li data-if="1">{m:42=4*10+2}. The remainder is 2, so {m:i^42=i^2=-1}.</li>
@@ -1037,7 +1040,7 @@
       <div class="solution"><p>{m:42=4*10+2}, so {m:i^42=(i^4)^10*i^2=i^2=-1}.</p></div>
     </div>
     <div class="q" data-answers="i" data-mode="complex">
-      <p class="qtext">Work out {m:frac(1+i, 1-i)}. Type it like 3-2i, or just i if the answer is i.</p>
+      <p class="qtext">Work out {m:frac(1+i, 1-i)}. Type it like <span class="typed">3-2i, or just i if the answer is i</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:(1+i)^2}. Bottom: {m:1+1}.</li></ol>
       <ul class="wrong">
         <li data-if="2i">That is the top. Divide by the bottom, 2.</li>
@@ -1049,12 +1052,12 @@
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:3+3i+2i+2i^2=1+5i}. Bottom: 2.</li></ol>
       <ul class="wrong">
         <li data-if="5">That is the imaginary part of the top. Divide by the bottom, 2.</li>
-        <li data-if="1/2;0.5">That is the real part. The imaginary part is the number that multiplies i.</li>
+        <li data-if="1/2;0.5">That is the real part. The imaginary part is the number that multiplies {m:i}.</li>
       </ul>
       <div class="solution"><p>{m:frac(3+2i, 1-i)=frac((3+2i)(1+i), 2)=frac(1+5i, 2)=frac(1, 2)+frac(5, 2)i}. The imaginary part is {m:frac(5, 2)}.</p></div>
     </div>
     <div class="q" data-answers="-5+5i" data-mode="complex">
-      <p class="qtext">Work out {m:3(1+i)-2(4-i)}. Type it like 3-2i.</p>
+      <p class="qtext">Work out {m:3(1+i)-2(4-i)}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Expand each bracket: {m:3+3i} and {m:-8+2i}.</li><li>{m:-2*(-i)=+2i}.</li></ol>
       <ul class="wrong">
         <li data-if="-5+i">{m:-2(4-i)=-8+2i}. The imaginary parts are {m:3i+2i=5i}.</li>
@@ -1062,7 +1065,7 @@
       <div class="solution"><p>{m:3(1+i)=3+3i} and {m:2(4-i)=8-2i}. So {m:3+3i-8+2i=-5+5i}.</p></div>
     </div>
     <div class="q" data-answers="-2-2i" data-mode="complex">
-      <p class="qtext">{m:z=1-i}. Work out {m:z^3}. Type it like 3-2i.</p>
+      <p class="qtext">{m:z=1-i}. Work out {m:z^3}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Find {m:z^2} first, then multiply by z.</li><li>{m:z^2=(1-i)(1-i)=1-2i+i^2=-2i}.</li></ol>
       <ul class="wrong">
         <li data-if="-2+2i">That is {m:(1+i)^3}. Here {m:z=1-i}: {m:-2i(1-i)=-2i+2i^2=-2-2i}.</li>
@@ -1077,7 +1080,7 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
     <div class="q" data-answers="-2+2sqrt(3)i" data-mode="complex" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] {m:z=1+sqrt(3)i}. Find {m:z^2}, giving your answer in the form {m:a+bi} with a and b exact. Type it like 3-2sqrt(5)i.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] {m:z=1+sqrt(3)i}. Find {m:z^2}, giving your answer in the form {m:a+bi} with a and b exact. Type it like <span class="typed">3-2sqrt(5)i</span>.</p>
       <ol class="ladder"><li>Expand {m:(1+sqrt(3)i)(1+sqrt(3)i)}.</li><li>{m:(sqrt(3)i)^2=3i^2}.</li></ol>
       <ul class="wrong">
         <li data-if="4+2sqrt(3)i">{m:(sqrt(3)i)^2=3i^2=-3}, not {m:+3}. The real part is {m:1-3=-2}.</li>
@@ -1105,7 +1108,7 @@
       </div>
     </div>
     <div class="q" data-answers="1/4-sqrt(3)i/4" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Write {m:frac(1, z)} in the form {m:a+bi}, with a and b exact. Type it like 1/5-sqrt(2)i/5.</p>
+      <p class="qtext"><b>(c)</b> [3 marks] Write {m:frac(1, z)} in the form {m:a+bi}, with a and b exact. Type it like <span class="typed">1/5-sqrt(2)i/5</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:z^("*")}.</li><li>The bottom is {m:z*z^("*")}, which you found in part (b).</li></ol>
       <ul class="wrong">
         <li data-if="1-sqrt(3)i">That is {m:z^("*")}. Divide by the bottom, 4.</li>
@@ -1121,7 +1124,7 @@
       </div>
     </div>
     <div class="q" data-answers="5-i" data-mode="complex" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] {m:z_1=3+2i} and {m:z_2=1-i}. Find {m:z_1*z_2}. Type it like 3-2i.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] {m:z_1=3+2i} and {m:z_2=1-i}. Find {m:z_1*z_2}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Expand {m:(3+2i)(1-i)}.</li><li>{m:-2i^2=+2}.</li></ol>
       <ul class="wrong">
         <li data-if="5+i">The imaginary part is {m:-3i+2i=-i}. It is negative.</li>
@@ -1135,7 +1138,7 @@
       </div>
     </div>
     <div class="q" data-answers="1/2+5i/2" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Find {m:frac(z_1, z_2)}, in the form {m:a+bi}. Type it like 1/5+3i/5.</p>
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:frac(z_1, z_2)}, in the form {m:a+bi}. Type it like <span class="typed">1/5+3i/5</span>.</p>
       <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}, the conjugate of {m:z_2}.</li><li>Top: {m:(3+2i)(1+i)}. Bottom: {m:1+1}.</li></ol>
       <ul class="wrong">
         <li data-if="1+5i">That is the top. Divide both parts by the bottom, 2.</li>
@@ -1154,7 +1157,7 @@
       <p class="qtext"><b>(c)</b> [2 marks] Find {m:"Im"~(z_1^2)}, the imaginary part of {m:z_1^2}. Type only the number.</p>
       <ol class="ladder"><li>Expand {m:(3+2i)(3+2i)}.</li><li>Do not forget the middle term.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That is the imaginary part of {m:z_1} squared on its own. The middle term gives {m:6i+6i=12i}.</li>
+        <li data-if="4">That is {m:2^2}. The imaginary part comes from the two middle terms, {m:6i+6i=12i}.</li>
         <li data-if="6">There are two middle terms, {m:6i} and {m:6i}. Together they make {m:12i}.</li>
       </ul>
       <div class="solution">
@@ -1170,7 +1173,7 @@
       <ol class="ladder"><li>{m:a=1}, {m:b=-4}, {m:c=13}.</li><li>{m:b^2=16} and {m:4ac=52}.</li></ol>
       <ul class="wrong">
         <li data-if="36">The discriminant is {m:16-52}, which is negative. Keep the sign.</li>
-        <li data-if="-4">{m:4ac=4*1*13=52}, not 13.</li>
+        <li data-if="3">That is {m:16-13}. {m:4ac=4*1*13=52}, not 13.</li>
       </ul>
       <div class="solution">
         <p>{m:b^2-4ac=(-4)^2-4*1*13=16-52=-36}. The discriminant is negative, so the equation has no real solutions.</p>
@@ -1184,7 +1187,7 @@
       <p class="qtext"><b>(b)</b> [3 marks] {m:z=2+3i}. Work out {m:z^2-4z+13}. Type the answer like 3-2i, or just the number if it is real.</p>
       <ol class="ladder"><li>Work out {m:z^2=(2+3i)^2} first.</li><li>Then {m:-4z=-8-12i}. Add 13 and collect.</li></ol>
       <ul class="wrong">
-        <li data-if="-10+24i">The middle term of {m:(2+3i)^2} is {m:12i}, and {m:-4z} has an imaginary part {m:-12i}. They cancel.</li>
+        <li data-if="8+12i">You left out {m:-4z}. {m:z^2+13=8+12i}, and {m:-4z=-8-12i} brings it to 0.</li>
       </ul>
       <div class="solution">
         <p>{m:z^2=4+12i+9i^2=-5+12i}. {m:-4z=-8-12i}. So {m:z^2-4z+13=(-5-8+13)+(12-12)i=0}. So {m:z=2+3i} is a solution of {m:x^2-4x+13=0}.</p>
@@ -1199,7 +1202,7 @@
       <p class="qtext"><b>(c)</b> [3 marks] Now take {m:w=2-3i}, the conjugate of z. Work out {m:w^2-4w+13}. Type the answer like 3-2i, or just the number if it is real.</p>
       <ol class="ladder"><li>Work out {m:w^2=(2-3i)^2}.</li><li>Then {m:-4w=-8+12i}.</li></ol>
       <ul class="wrong">
-        <li data-if="-10">The imaginary parts are {m:-12i} and {m:+12i}. They cancel, and the real parts are {m:-5-8+13=0}.</li>
+        <li data-if="8-12i">You left out {m:-4w}. {m:w^2+13=8-12i}, and {m:-4w=-8+12i} brings it to 0.</li>
       </ul>
       <div class="solution">
         <p>{m:w^2=4-12i+9i^2=-5-12i}. {m:-4w=-8+12i}. So {m:w^2-4w+13=(-5-8+13)+(-12+12)i=0}. So the conjugate {m:2-3i} is also a solution. The next topic explains why this happens for every quadratic with real coefficients.</p>
@@ -1211,7 +1214,7 @@
       </div>
     </div>
     <div class="q" data-answers="2+2i" data-mode="complex" data-marks="4">
-      <p class="qtext"><b>(a)</b> [4 marks] {m:z=x+yi}, where x and y are real, and {m:3z-z^("*")=4+8i}. Find z. Type it like 3-2i.</p>
+      <p class="qtext"><b>(a)</b> [4 marks] {m:z=x+yi}, where x and y are real, and {m:3z-z^("*")=4+8i}. Find z. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Write {m:z^("*")=x-yi}, and work out {m:3z-z^("*")} in terms of x and y.</li><li>Equate the real parts and the imaginary parts.</li></ol>
       <ul class="wrong">
         <li data-if="2+4i">{m:4yi=8i} gives {m:y=2}. The number is {m:x+yi}, with {m:y=2}, not {m:4y}.</li>
@@ -1228,7 +1231,7 @@
       </div>
     </div>
     <div class="q" data-answers="i" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Hence find {m:frac(z, z^("*"))}, in the form {m:a+bi}. Type it like 3-2i, or just i if the answer is i.</p>
+      <p class="qtext"><b>(b)</b> [3 marks] Hence find {m:frac(z, z^("*"))}, in the form {m:a+bi}. Type it like <span class="typed">3-2i, or just i if the answer is i</span>.</p>
       <ol class="ladder"><li>{m:z=2+2i} and {m:z^("*")=2-2i}.</li><li>Multiply the top and the bottom by the conjugate of the bottom, which is {m:2+2i}.</li></ol>
       <ul class="wrong">
         <li data-if="8i">That is the top. The bottom is {m:(2-2i)(2+2i)=8}, so divide by 8.</li>
@@ -1250,17 +1253,17 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why i is allowed.</b> A complex number is a pair of real numbers, a and b. Add the pairs part by part, and multiply them by the rule {m:(a, b)(c, d)=(ac-bd, ad+bc)}. This is exactly what you get by expanding brackets and writing {m:i^2=-1}. So nothing contradicts the usual rules of arithmetic. The numbers {m:(a, 0)} behave exactly like the real number a, and {m:(0, 1)} squares to {m:(-1, 0)}.</li>
+      <li><b>Why {m:i} is allowed.</b> A complex number is a pair of real numbers, a and b. Add the pairs part by part, and multiply them by the rule {m:(a, b)(c, d)=(ac-bd, ad+bc)}. This is exactly what you get by expanding brackets and writing {m:i^2=-1}. So nothing contradicts the usual rules of arithmetic. The numbers {m:(a, 0)} behave exactly like the real number a, and {m:(0, 1)} squares to {m:(-1, 0)}.</li>
       <li><b>Equal parts.</b> Suppose {m:a+bi=c+di} with real a, b, c, d. Then {m:a-c=(d-b)i}. If {m:d} were not equal to {m:b}, you could divide to get {m:i=frac(a-c, d-b)}, a real number. No real number squares to {m:-1}, so {m:d=b}. Then {m:a=c} too.</li>
       <li><b>A number times its conjugate.</b> {m:(a+bi)(a-bi)} is a difference of two squares: {m:a^2-(bi)^2=a^2-b^2i^2=a^2+b^2}. It is zero only when {m:a=0} and {m:b=0}, that is, only for the number 0. So you can always divide by a number that is not 0.</li>
       <li><b>Division.</b> Multiplying the top and the bottom by the same number is multiplying by 1. Choosing the conjugate of the bottom makes the new bottom real, so the answer splits into a real part and an imaginary part.</li>
       <li><b>The conjugate of a product.</b> {m:(a+bi)(c+di)=(ac-bd)+(ad+bc)i}, whose conjugate is {m:(ac-bd)-(ad+bc)i}. And {m:(a-bi)(c-di)=ac-adi-bci+bdi^2=(ac-bd)-(ad+bc)i}. They are the same, so {m:(zw)^("*")=z^("*")w^("*")}. The same works for sums.</li>
-      <li><b>Powers of i.</b> {m:i^4=(i^2)^2=1}. So every four steps the powers repeat, and only the remainder on dividing by 4 matters.</li>
+      <li><b>Powers of {m:i}.</b> {m:i^4=(i^2)^2=1}. So every four steps the powers repeat, and only the remainder on dividing by 4 matters.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Writing the imaginary part as {m:bi}. For {m:3-5i}, {m:"Im"~z=-5}, not {m:-5i}.</li>
-      <li>Using {m:sqrt(a)*sqrt(b)=sqrt(ab)} with negative numbers. Write each root with i first.</li>
+      <li>Using {m:sqrt(a)*sqrt(b)=sqrt(ab)} with negative numbers. Write each root with {m:i} first.</li>
       <li>Leaving {m:i^2} in an answer. Replace it by {m:-1} and collect.</li>
       <li>Squaring {m:(a+bi)^2} as {m:a^2+b^2i^2}. There is a middle term, {m:2abi}.</li>
       <li>Not changing both signs when you subtract a bracket.</li>
@@ -1268,7 +1271,7 @@
       <li>Multiplying the denominator by itself instead of by its conjugate.</li>
       <li>Working out the new denominator as {m:a^2-b^2}. It is {m:a^2+b^2}, because {m:-b^2i^2=+b^2}.</li>
       <li>Forgetting to divide <i>both</i> parts of the top by the new denominator.</li>
-      <li>Typing {m:2i/3} as 2/3i. Type 2i/3 or (2/3)i.</li>
+      <li>Typing {m:2i/3} as <span class="typed">2/3i</span>. Type <span class="typed">2i/3</span> or <span class="typed">(2/3)i</span>.</li>
       <li>Writing {m:z_1<z_2} for complex numbers that are not real. They cannot be put in order, so do not use {m:<} or {m:>} between them. You can compare their real parts, which are real.</li>
     </ul>
   </div>
@@ -1278,7 +1281,7 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="complex-arithmetic">
-      <li><label><input type="checkbox"> use {m:i^2=-1} to write the square root of a negative number with i, and to simplify powers of i</label></li>
+      <li><label><input type="checkbox"> use {m:i^2=-1} to write the square root of a negative number with {m:i}, and to simplify powers of {m:i}</label></li>
       <li><label><input type="checkbox"> write a complex number as {m:a+bi}, and say its real part and its imaginary part</label></li>
       <li><label><input type="checkbox"> add and subtract complex numbers, and multiply them by a real number</label></li>
       <li><label><input type="checkbox"> multiply two complex numbers, and square one, replacing {m:i^2} by {m:-1}</label></li>

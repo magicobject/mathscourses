@@ -177,7 +177,9 @@ test('complexNudge names the common slips', () => {
   assert.match(nudge('sqrt(-1)', '3-2i'), /square root of a negative/);
   assert.match(nudge('i^2+3', '3-2i'), /i squared is -1/);
   assert.match(nudge('hello', '3-2i'), /real part and an i part/);
-  assert.equal(nudge('7-9i', '3-2i'), null, 'no guess where there is no known slip');
+  assert.equal(nudge('7-9i', '3-2i'), 'That is in the right form but not the right value. Try the clue.', 'no guess where there is no known slip, and no telling a well-formed answer to change shape');
+  assert.match(nudge('1+i', ['3-2i, 3+2i']), /more than one answer/);
+  assert.match(nudge('1+i, 2', ['3-2i, 3+2i']), /Check each number in your list/);
   assert.equal(nudge('3, -2', '3, -2'), null, 'a correct list of real roots is not a pair slip');
 });
 

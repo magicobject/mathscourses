@@ -175,3 +175,29 @@ test.describe('the page is accessible in the states a student sees', () => {
     expect(outside).toEqual([]);
   });
 });
+
+test.describe('typing and reading the Complex numbers page', () => {
+  test('the keys under a complex answer box type brackets and a root', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    const q = page.locator('.q[data-mode="complex"]').first();
+    const box = q.getByLabel('Your answer');
+    await box.fill('');
+    await q.getByRole('button', { name: 'open bracket' }).click();
+    await q.getByRole('button', { name: 'square root' }).click();
+    await expect(box).toHaveValue('(sqrt(');
+  });
+
+  test('the Argand figures beside questions are wide and their labels readable', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    const figure = page.locator('.qfig svg.argand').first();
+    await figure.scrollIntoViewIfNeeded();
+    expect((await figure.boundingBox())!.width).toBeGreaterThan(400);
+    const labelSize = await figure.locator('.svg-t').first().evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    expect(labelSize).toBeGreaterThanOrEqual(26);
+  });
+
+  test('an example to type never breaks across lines', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    expect(await page.locator('.typed').first().evaluate((node) => getComputedStyle(node).whiteSpace)).toBe('nowrap');
+  });
+});

@@ -8,7 +8,7 @@
 //   matrix   a matrix, one entry per box of the answer grid, written "3, -1 | 0, 2" (Further Pure): the rules are in book-answer-matrix.mjs, reached ONLY by this mode
 // Non-numeric answers (such as 6x-1) are compared as normalised text.
 
-import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=2';
+import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=3';
 import * as matrixAnswer from './book-answer-matrix.mjs?m=2';
 
 /** Every answer mode a question may name. A CLOSED list: add a mode here only together with the code that marks it. */

@@ -89,7 +89,7 @@ test.describe('a complex answer in a real page', () => {
     ['-2+3i', /which part is real/],
     ['i2', /number before the i/],
     ['2/3i', /2i\/3 or \(2\/3\)i/],
-    ['7-9i', /Not yet\. Write the number as a real part and an i part/],
+    ['7-9i', /in the right form but not the right value/],
   ];
   for (const [typed, message] of slips) {
     test(`"${typed}" is wrong, with a message that fits the slip`, async ({ page }) => {
@@ -123,7 +123,7 @@ test.describe('a complex answer in a real page', () => {
   test('the symbol row has an i key, and it types an i', async ({ page }) => {
     await openDemo(page);
     const q = page.locator('.q').first();
-    await expect(q.locator('.sym-row .sym-btn')).toHaveText(['i', '+', '-', '/', '.']);
+    await expect(q.locator('.sym-row .sym-btn')).toHaveText(['i', '+', '-', '/', '.', '(', ')', 'sqrt(']);
     await q.getByLabel('Your answer').fill('3-2');
     await q.getByRole('button', { name: 'Type the imaginary unit i' }).click();
     await expect(q.getByLabel('Your answer')).toHaveValue('3-2i');
