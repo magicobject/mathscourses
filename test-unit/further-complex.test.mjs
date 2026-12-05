@@ -21,11 +21,11 @@ test('parseAnswerMode: no attribute is value; every known mode is itself', () =>
   assert.equal(parseAnswerMode(undefined), 'value');
   assert.equal(parseAnswerMode(null), 'value');
   for (const mode of ANSWER_MODES) assert.equal(parseAnswerMode(mode), mode);
-  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex']);
+  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex', 'matrix']);
 });
 
 test('parseAnswerMode throws on anything else: misspellings, other case, spaces, empty, a mode that does not exist yet', () => {
-  for (const bad of ['exat', 'Exact', 'COMPLEX', ' exact', 'exact ', '', 'matrix', 'count', 'value,exact', 'complex2', '0', 'null', 'undefined']) {
+  for (const bad of ['exat', 'Exact', 'COMPLEX', ' exact', 'exact ', '', 'matrices', 'count', 'value,exact', 'complex2', '0', 'null', 'undefined']) {
     assert.throws(() => parseAnswerMode(bad), /Unknown answer mode/, `"${bad}" must be refused`);
   }
 });
@@ -59,7 +59,6 @@ test('a real number, an imaginary number and plain i are complex answers too', (
   assert.equal(complex('i', 'i'), true);
   assert.equal(complex('-i', '0-1i'), true);
   assert.equal(complex('0', '0'), true);
-  assert.equal(complex('0+0i', '0'), false, '0+0i is the right value but not simplified: it gets the nearly message, not a tick');
   assert.equal(complex('5', '5i'), false);
   assert.equal(complex('5i', '5'), false);
 });
@@ -129,6 +128,16 @@ test('a key with repeated roots needs the repeat', () => {
   assert.equal(complex('2', '2, 2'), false);
 });
 
+test('a zero i part is a complex number in a + bi form: 5+0i, 5-0i, 0i+5 for 5 and 0+0i, 0i for 0', () => {
+  for (const typed of ['5+0i', '5-0i', '0i+5', '5 + 0i', 'z = 5+0i', '5+0*i']) assert.equal(complex(typed, '5'), true, typed);
+  for (const typed of ['0+0i', '0i', '0-0i', '0i+0', '-0i']) assert.equal(complex(typed, '0'), true, typed);
+  assert.equal(complexNearly('5+0i', ['5']), null, 'a right answer is not nearly');
+  assert.equal(complex('5+0i', '5i'), false);
+  assert.equal(complex('0i', '5'), false);
+  assert.equal(complex('5+0i', '3'), false);
+  assert.equal(complex('5+0i+0i', '5'), false, 'two i terms are still not simplified');
+});
+
 // ---------- right value, wrong form ("nearly") ----------
 
 test('a right value that is not written as a + bi gets the nearly message, and is not accepted', () => {
@@ -139,7 +148,7 @@ test('a right value that is not written as a + bi gets the nearly message, and i
   assert.match(near('1+2-2i', '3-2i'), /^Right value!.*real part plus an i part/);
   assert.match(near('i^2+4-2i', '3-2i'), /i squared is -1/);
   assert.match(near('i*i+4-2i', '3-2i'), /i squared is -1/);
-  assert.match(near('0+0i', '0'), /^Right value!/);
+  assert.match(near('0+0i+0i', '0'), /^Right value!/); // two i terms: collect them
   assert.equal(near('3-2i', '3-2i'), null, 'a correct answer is not nearly');
   assert.equal(near('4-2i+0', '3-2i'), null, 'a wrong value is not nearly');
   assert.equal(near('abc', '3-2i'), null);

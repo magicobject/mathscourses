@@ -3,7 +3,7 @@
 // open at once. For checking the book (and printing it for a colleague), not for
 // students. It reads the address only: nothing is stored, sent or changed.
 
-import { parseAnswerMode } from './book-answer.mjs?m=49';
+import { parseAnswerMode } from './book-answer.mjs?m=50';
 
 export function isReviewMode(search) {
   try {
@@ -20,9 +20,11 @@ export function answerSummary(q) {
     return right.length ? `Correct option: ${right.join(' / ')}` : '';
   }
   if (q.dataset.type === 'show') return 'Marked against the mark scheme below.';
-  const answers = (q.dataset.answers ?? '').split('|').map((a) => a.trim()).filter(Boolean);
+  const mode = parseAnswerMode(q.dataset.mode);
+  // A matrix key uses the bar between its own rows, so its alternative keys are split on the semicolon (as in every question).
+  const answers = (q.dataset.answers ?? '').split(mode === 'matrix' ? ';' : '|').map((a) => a.trim()).filter(Boolean);
   if (!answers.length) return '';
-  const how = { value: 'any equal value accepted', exact: 'exact form required', complex: 'a complex number a + bi, in any order' }[parseAnswerMode(q.dataset.mode)];
+  const how = { value: 'any equal value accepted', exact: 'exact form required', complex: 'a complex number a + bi, in any order', matrix: 'a matrix, rows separated by a bar, every entry in exact form' }[mode];
   return `Keyed answer: ${answers.join('  or  ')} (${how})`;
 }
 

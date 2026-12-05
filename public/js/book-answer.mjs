@@ -5,12 +5,14 @@
 //   value    accept anything numerically equal: 3/4, 6/8, 0.75 and 75% all match 3/4
 //   exact    accept only the same written form: 6/8 does NOT match 3/4 (used for "simplify")
 //   complex  a complex number as a + bi (Further Pure): the rules are in book-answer-complex.mjs, which matches() calls ONLY for this mode
+//   matrix   a matrix, one entry per box of the answer grid, written "3, -1 | 0, 2" (Further Pure): the rules are in book-answer-matrix.mjs, reached ONLY by this mode
 // Non-numeric answers (such as 6x-1) are compared as normalised text.
 
-import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=1';
+import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=2';
+import * as matrixAnswer from './book-answer-matrix.mjs?m=1';
 
 /** Every answer mode a question may name. A CLOSED list: add a mode here only together with the code that marks it. */
-export const ANSWER_MODES = Object.freeze(['value', 'exact', 'complex']);
+export const ANSWER_MODES = Object.freeze(['value', 'exact', 'complex', 'matrix']);
 
 /**
  * The answer mode a data-mode attribute names. No attribute (undefined or null, as dataset gives) is the ordinary 'value' mode;
@@ -456,6 +458,7 @@ function intervalAsInequality(text, list) {
 export function matches(input, answers, mode = 'value', context = '', options = {}) {
   if (String(input).length > 200) return false;
   if (mode === 'complex') return matchesComplex(input, answers, close); // only a question that says so; never because an answer contains "i"
+  if (mode === 'matrix') return matrixAnswer.matchesMatrix(input, answers, MATRIX_TOOLS); // only a question that says so; never because an answer contains a comma or a bar
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
   let typed = String(input).replace(/^(\s*-?)\.(?=\d)/, (_, sign) => `${sign}0.`); // ".985" is 0.985
   if (typed.trim() === '') return false;
@@ -939,6 +942,24 @@ function digitsSwapped(typed, list) {
     return an !== null && !close(n, an) && digits(a).length >= 2 && new Set(digits(a)).size > 1 && digits(typed) !== digits(a) && sorted(typed) === sorted(a);
   });
 }
+
+/**
+ * What the matrix rules borrow from this file: one entry is judged by matches() itself (never in matrix mode, so there is no loop),
+ * and numbers are read by parseNumber.
+ */
+const MATRIX_TOOLS = Object.freeze({
+  cellMatches: (typed, key, mode) => matches(typed, [key], mode),
+  number: (text) => parseNumber(text),
+});
+
+/** For a data-mode="matrix" question: the "Right values! ..." message when every entry has the right value but not the right form, or null. */
+export const matrixNearly = (input, answers) => matrixAnswer.nearlyMessage(input, answers, MATRIX_TOOLS);
+
+/** For a data-mode="matrix" question: a nudge for a wrong matrix (transposed, one sign wrong, a scalar factor, rows swapped ...), or null. */
+export const matrixNudge = (input, answers) => matrixAnswer.feedback(input, answers, MATRIX_TOOLS);
+
+/** For a data-mode="matrix" question: { rows, cols, states } with each entry 'right', 'nearly' or 'wrong', or null when nothing can be marked box by box. */
+export const matrixCellStates = (input, answers) => matrixAnswer.cellStates(input, answers, MATRIX_TOOLS);
 
 /** For a data-mode="complex" question: the "Right value! ... a + bi" message for a right answer in the wrong form, or null. */
 export const complexNearly = (input, answers) => complexNearlyMessage(input, answers, close);
