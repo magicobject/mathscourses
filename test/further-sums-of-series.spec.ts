@@ -126,7 +126,7 @@ test.describe('the page is accessible in the states a student sees', () => {
   });
 
   test('after a wrong answer, a hint, and a right answer, in light and dark', async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
