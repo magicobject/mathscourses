@@ -29,7 +29,7 @@ test('argand: the viewBox height follows from the width and the two ranges', () 
   const svg = argand({ re: [-3, 4], im: [-3, 3], width: 600 }).svg(meta);
   const [, width, height] = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg).map(Number);
   assert.equal(width, 600);
-  const unit = (600 - 64 - 48) / 7;
+  const unit = (600 - 64 - 72) / 7; // left margin 64, right margin 72 (room for the "Re" label)
   assert.ok(Math.abs(height - (unit * 6 + 44 + 52)) < 0.01);
 });
 

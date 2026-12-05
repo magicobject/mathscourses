@@ -196,6 +196,19 @@ test.describe('typing and reading the Complex numbers page', () => {
     expect(labelSize).toBeGreaterThanOrEqual(26);
   });
 
+  test('the "Re" axis label of an Argand figure is not clipped at the right edge on a 375px phone', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.goto(PAGE_PATH);
+    const figures = page.locator('.qfig svg.argand');
+    for (let index = 0; index < await figures.count(); index += 1) {
+      const figure = figures.nth(index);
+      await figure.scrollIntoViewIfNeeded();
+      const label = figure.locator('text', { hasText: /^Re$/ });
+      const [figureBox, labelBox] = [await figure.boundingBox(), await label.boundingBox()];
+      expect(labelBox!.x + labelBox!.width, `figure ${index}: the label ends inside the picture`).toBeLessThanOrEqual(figureBox!.x + figureBox!.width);
+    }
+  });
+
   test('an example to type never breaks across lines', async ({ page }) => {
     await page.goto(PAGE_PATH);
     expect(await page.locator('.typed').first().evaluate((node) => getComputedStyle(node).whiteSpace)).toBe('nowrap');
