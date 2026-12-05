@@ -37,6 +37,8 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 
 ## 2. Decisions waiting for the owner
 
+**Decided (owner, 5 Dec 2026): items 2 to 6 stay as they are for now.** Once the courses are complete, every course gets a full review with recommendations for improvements; revisit these then.
+
 1. **Calculator has no e^x key.** ~~Add an `eˣ` (and `e`) key to the on-page scientific calculator?~~ **Decided (decision, 3 Dec 2026): yes. Done** on branch `claude/calculator-ex-key`: `eˣ` and `e` keys share the last row with `=`; pages that said "use your own calculator's e^x key" now point at the on-page key.
 2. **Typed labels.** The checker accepts `S_5=1060` when `S_10` was asked only if the question text uses that name; otherwise it now rejects. Is the current rule right, or must the label always match the question exactly?
 3. **Faded examples and the "no repeated number" rule.** The tests stop practice and exam keys repeating a worked example. Should faded-example blanks follow the same rule? (Currently only partly enforced.)
@@ -83,7 +85,7 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 5. **Cap Playwright workers** and add a "quick" and a "full" script.
 6. Flaky under load, to be hardened: `alevel-calculator.spec.ts:210` (phone sheet), `book.spec.ts` internal-link crawl (timeout 3 min), axe timeouts, the `config.webServer` 90 s start-up.
 7. The hand-kept `?m=` cache-bust numbers in `book.mjs` and `book-blanks.mjs` conflict whenever two PRs touch the engine; make the token automatic (a build hash).
-8. Clean up the merged agent worktrees under `.claude/worktrees` (about 40 folders) and the stale local branches; `.claude/worktrees` is large and every folder holds its own `node_modules`.
+8. **Done here (5 Dec 2026):** merged worktrees and local branches removed. Clean up the merged agent worktrees under `.claude/worktrees` (about 40 folders) and the stale local branches; `.claude/worktrees` is large and every folder holds its own `node_modules`.
 9. `secret-guard` blocks commands containing globs such as `test-unit/*.test.mjs` or some `sed`/`python` strings: it has cost several retries. Tighten its matching so only real secret-file names trip it (the owner's call: it is a safety hook).
 10. `tsc --noEmit` reports errors in older specs (TS7016, TS2307: `.mjs` imports without declarations). Add a `.d.mts` shim or `allowJs` so typecheck is useful.
 
@@ -119,3 +121,10 @@ Not started. **When we start building it, review all these ideas first** (with t
 - **Interactives:** drag-into-Euler-diagram, truth table builder, logic gate playground with a bulb, "Valid or fallacy?" sorter with wrong-answer messages, Knights and Knaves generator.
 - **Watch-outs:** the everyday "if" often means "only if" (tidy your room → pudding); spoken "or" is often exclusive, so introduce XOR deliberately; words before symbols, ∧ ∨ ¬ → in KS3 only; the maths accuracy gate applies (truth table keys are easy to get subtly wrong).
 - **Suggested first step:** a one-topic pilot (the four sheep cases, an Euler diagram and a sorter) to test the format before committing to a course.
+
+## Idea: a Key Stage 1 course that gets pupils hooked on maths for life (decision, 5 Dec 2026)
+Design an amazing, really engaging KS1 course (Years 1 and 2, ages 5 to 7) for the National Curriculum, so that pupils love maths from the start and stay hooked for life. Design first, no code yet.
+- **Start with a design round:** business-analyst spec, then architect and ux-designer reviews (and security-architect, as the youngest users yet). Look at what the KS2 course already does (missions, stickers, the counters tool and its Flip it button, Listen) and what needs to change for children who are still learning to read.
+- **Questions for the design:** almost no reading needed (Listen on by default, pictures and spoken instructions); big touch targets; play-based "missions" with characters and stories; concrete, then pictures, then symbols; lots of hands-on tools (counters, ten frames, number tracks, part-whole models, shapes); gentle rewards that celebrate effort and never punish mistakes; short sessions; a grown-up's page for each mission.
+- **Children's data:** the same rules as every course, nothing leaves the device, no accounts, no third-party requests.
+- **Suggested first step:** a one-mission pilot (for example counting to 10 with a ten frame) tested with real children before committing to the whole course.
