@@ -435,7 +435,7 @@ test('lesson 6: products, quotients, reciprocals and conjugates are worked out f
   const p3 = fromPolar(3, PI / 4);
   const p2 = fromPolar(2, PI / 3);
   const first = '{m:z_1=3(cos(frac(pi, 4))+i sin(frac(pi, 4)))} and {m:z_2=2(cos(frac(pi, 3))+i sin(frac(pi, 3)))}';
-  polarCase([first, 'Find {m:z_1z_2}'], both(p3, p2).product, [rt('(5, 7pi/12)', 'addModuli', 5, 7 * PI / 12), rt('(6, pi/12)', 'subtractArguments', 6, PI / 12)]);
+  polarCase([first, 'Find {m:z_1z_2}'], both(p3, p2).product, [rt('(5, 7pi/12)', 'addModuli', 5, 7 * PI / 12), rt('(6, -pi/12)', 'subtractArguments', 6, PI / 4 - PI / 3)]);
   polarCase([first, 'Find {m:frac(z_1, z_2)}'], both(p3, p2).quotient, [
     rt('(3/2, 7pi/12)', 'addArguments', 1.5, 7 * PI / 12), rt('(3/2, pi/12)', 'reversed', 1.5, PI / 12), rt('(2/3, -pi/12)', 'reversed', 2 / 3, -PI / 12)]);
   const q2 = fromPolar(2, 3 * PI / 4);

@@ -586,7 +586,7 @@
       <ol class="ladder"><li>{m:r=sqrt(25+144)}.</li><li>Third quarter, so the argument is negative: {m:theta=alpha-pi}.</li></ol>
       <ul class="wrong">
         <li data-if="(13, 1.176)">That is the acute angle, which is also what a calculator gives for {m:arctan(frac(-12, -5))}. The number is in the third quarter, so {m:theta=alpha-pi}.</li>
-        <li data-if="(13, 4.318);(13, 4.317)">That is the same direction, but {m:4.318} is bigger than {m:pi}. Take away a whole turn: {m:4.318-2pi=-1.966}.</li>
+        <li data-if="(13, 4.318);(13, 4.317)">That is the same direction, but {m:4.318} is bigger than {m:pi}. Take away a whole turn, using the unrounded value: the answer is {m:-1.966}.</li>
       </ul>
       <div class="solution"><p>{m:r=sqrt(25+144)=sqrt(169)=13}. Third quarter: {m:alpha=arctan(frac(12, 5))=1.176}, so {m:theta=1.176-pi=-1.966}. So {m:z=(13, -1.966)}.</p></div>
     </div>
@@ -868,7 +868,7 @@
       <ol class="ladder"><li>Multiply the moduli.</li><li>Add the arguments: {m:frac(pi, 4)+frac(pi, 3)}, with a common denominator of 12.</li></ol>
       <ul class="wrong">
         <li data-if="(5, 7pi/12)">You added the moduli. When you multiply, the moduli multiply: {m:3*2=6}.</li>
-        <li data-if="(6, pi/12)">You subtracted the arguments, which is for division. When you multiply, add them.</li>
+        <li data-if="(6, -pi/12)">You subtracted the arguments, which is for division. When you multiply, add them.</li>
       </ul>
       <div class="solution"><p>Moduli: {m:3*2=6}. Arguments: {m:frac(pi, 4)+frac(pi, 3)=frac(3pi, 12)+frac(4pi, 12)=frac(7pi, 12)}, which is in the range. So {m:z_1z_2=(6, frac(7pi, 12))}.</p></div>
     </div>
@@ -1075,7 +1075,7 @@
       <p class="qtext">{m:abs(z)=4}, {m:"Im"~z=2sqrt(3)} and {m:"Re"~z<0}. Write {m:z} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
       <ol class="ladder"><li>{m:b=r sin theta}, so {m:2sqrt(3)=4 sin theta}.</li><li>There are two angles in the range with this sine. Use {m:"Re"~z<0} to choose.</li></ol>
       <ul class="wrong">
-        <li data-if="(4, pi/3)">{m:sin(frac(pi, 3))=frac(sqrt(3), 2)} does give {m:2sqrt(3)}, but then {m:"Re"~z=4cos(frac(pi, 3))=2} is positive. The condition is {m:"Re"~z<0}, so the angle is in the second quarter.</li>
+        <li data-if="(4, pi/3)">{m:4sin(frac(pi, 3))=2sqrt(3)} does give the imaginary part, but then {m:"Re"~z=4cos(frac(pi, 3))=2} is positive. The condition is {m:"Re"~z<0}, so the angle is in the second quarter.</li>
       </ul>
       <div class="solution"><p>{m:sin theta=frac(2sqrt(3), 4)=frac(sqrt(3), 2)}, so {m:theta=frac(pi, 3)} or {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}. The real part is negative, so the number is in the second quarter: {m:theta=frac(2pi, 3)}. So {m:z=(4, frac(2pi, 3))}. Check: {m:4cos(frac(2pi, 3))=-2}, which is negative.</p></div>
     </div>
