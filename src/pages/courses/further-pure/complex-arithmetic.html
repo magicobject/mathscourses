@@ -1,0 +1,1295 @@
+<main class="book strand-fp-complex" data-calc="scientific" data-book-page="topic" data-topic="complex-arithmetic">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Complex numbers &middot; Part 1</span>
+      <h1>Complex numbers</h1>
+      <p class="lead">Square any real number and you never get {m:-1}. So we invent one new number, called i, and define it by {m:i^2=-1}. A number such as {m:3-2i} is called a complex number. This page shows you what the parts of a complex number are, and how to add, subtract, multiply and divide them. It shows you the complex conjugate, which turns a division into something you can finish. It also shows what it means for two complex numbers to be equal, and how to see a complex number as a point on a plane.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, Polynomial equations with complex roots, where every quadratic gets its solutions. Then in the Argand diagram, modulus and argument, loci, Euler&rsquo;s formula and de Moivre&rsquo;s theorem. It comes back in second-order differential equations, and in matrices with complex eigenvalues.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Complex numbers</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/quadratics.html">Quadratics</a> and <a href="../a-level/indices-surds.html">Indices and surds</a>. You need to expand brackets, find a discriminant, and simplify and rationalise surds. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this book. All the boards write the conjugate as {m:z^("*")}, and the real and imaginary parts as {m:"Re"~z} and {m:"Im"~z}, and so does this page.</p></div>
+    <div class="key"><p><b>Calculator or by hand?</b> Your exam calculator will probably have a complex mode that does all of this for you. The exams often say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and you need to see why the methods work. So every question here is meant to be done by hand. Use your calculator&rsquo;s complex mode afterwards, to check an answer. Check in its manual how to switch the mode on.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <p><a href="#s-1-the-number-i">Skip to the lesson</a></p>
+    <div class="q" data-answers="x^2-9;-9+x^2" data-mode="exact">
+      <p class="qtext">Expand and simplify {m:(x+3)(x-3)}. Type it like x^2+4x+4.</p>
+      <ol class="ladder"><li>Multiply every term in the first bracket by every term in the second.</li><li>{m:(x+3)(x-3)=x^2-3x+3x-9}. Now collect the x terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^2+9;9+x^2">The last term is {m:3*(-3)=-9}, a positive number times a negative number.</li>
+        <li data-if="x^2-6x-9;-9-6x+x^2">The two x terms are {m:-3x} and {m:+3x}. They cancel.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+3)(x-3)=x^2-3x+3x-9=x^2-9}. When the two brackets differ only in the sign, the middle terms cancel.</p></div>
+    </div>
+    <div class="q" data-answers="5sqrt(2);5*sqrt(2);5sqrt2" data-mode="exact">
+      <p class="qtext">Write {m:sqrt(50)} in the form {m:a*sqrt(b)}, with b as small as possible. Type it like 3sqrt(2).</p>
+      <ol class="ladder"><li>Look for the biggest square number that divides 50.</li><li>{m:50=25*2}, so {m:sqrt(50)=sqrt(25)*sqrt(2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25sqrt(2);25*sqrt(2);25sqrt2">You took 25 out of the root unchanged. Taking 25 out of the square root gives {m:sqrt(25)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(50)=sqrt(25*2)=sqrt(25)*sqrt(2)=5sqrt(2)}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(2)-1;-1+sqrt(2)" data-mode="exact">
+      <p class="qtext">Rationalise the denominator of {m:frac(1, 1+sqrt(2))}. Type it like 3-sqrt(2).</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-sqrt(2)}.</li><li>The bottom is {m:(1+sqrt(2))(1-sqrt(2))=1-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1-sqrt(2);-sqrt(2)+1">The bottom is {m:1-2=-1}, not 1. Dividing by {m:-1} changes every sign on the top.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 1+sqrt(2))=frac(1-sqrt(2), (1+sqrt(2))(1-sqrt(2)))=frac(1-sqrt(2), -1)=sqrt(2)-1}. This is the idea you use again on this page, with i in place of the surd.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-16" data-mode="value">
+      <p class="qtext">Work out the discriminant {m:b^2-4ac} of {m:x^2-2x+5}. Type only the number.</p>
+      <ol class="ladder"><li>Here {m:a=1}, {m:b=-2} and {m:c=5}.</li><li>{m:b^2=(-2)^2=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">The sum is {m:4-20}, which is negative. Keep the sign.</li>
+      </ul>
+      <div class="solution"><p>{m:b^2-4ac=(-2)^2-4*1*5=4-20=-16}.</p></div>
+    </div>
+    <div class="q" data-answers="2x^2+7x-4;-4+7x+2x^2" data-mode="exact">
+      <p class="qtext">Expand and simplify {m:(2x-1)(x+4)}. Type it like x^2+4x+4.</p>
+      <ol class="ladder"><li>Multiply every term by every term: {m:2x*x}, {m:2x*4}, {m:-1*x}, {m:-1*4}.</li><li>Collect the x terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="2x^2+9x-4;-4+9x+2x^2">The x terms are {m:8x} and {m:-x}. They add to {m:7x}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2x-1)(x+4)=2x^2+8x-x-4=2x^2+7x-4}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many real solutions does {m:x^2=-4} have? Type only the number.</p>
+      <ol class="ladder"><li>Try {m:x=2}, then {m:x=-2}. What is {m:x^2} each time?</li><li>Can the square of a real number be negative?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">{m:2^2} and {m:(-2)^2} are both {m:+4}. The square of a real number is never {m:-4}.</li>
+      </ul>
+      <div class="solution"><p>The square of a real number is 0 or positive. It is never {m:-4}, so there are no real solutions. This page gives the equation solutions that are not real.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The number i</h2>
+    <p>The square of a real number is never negative: {m:3^2=9}, {m:(-3)^2=9} and {m:0^2=0}. So no real number is a solution of {m:x^2=-1}. We deal with this by defining a new number, called i, so that {m:i^2=-1}. It is called the <b>imaginary unit</b>.</p>
+    <p>Every other square root of a negative number follows from it. The number {m:3i} is a square root of {m:-9}, because {m:(3i)^2=3^2*i^2=9*(-1)=-9}. In general, for a positive number k, {m:sqrt(-k)=sqrt(k)*i}.</p>
+    <p>A <b>complex number</b> is a number of the form {m:z=a+bi}, where a and b are real numbers. This is its <b>Cartesian form</b>. The real number a is the <b>real part</b>, written {m:"Re"~z}. The real number b is the <b>imaginary part</b>, written {m:"Im"~z}. The imaginary part is b itself, a real number. It is not {m:bi}. For {m:z=3-5i}, {m:"Re"~z=3} and {m:"Im"~z=-5}.</p>
+    <p>Every real number is a complex number with imaginary part 0, so {m:7=7+0i}. A number such as {m:4i}, with real part 0, is <b>purely imaginary</b>.</p>
+    <p>Powers of i repeat every four steps: {m:i^1=i}, {m:i^2=-1}, {m:i^3=i^2*i=-i} and {m:i^4=(i^2)^2=1}. After that {m:i^5=i^4*i=i}, and the pattern starts again. To find a high power, divide the power by 4 and use the remainder.</p>
+    <!-- No figure for this lesson: the plane comes in lesson 7, once the algebra is in place. -->
+    <div class="key">
+      <p><b>Key idea:</b> {m:i^2=-1}. A complex number is {m:a+bi} with a and b real, and a is the real part and b is the imaginary part. Treat i like a letter, and replace {m:i^2} by {m:-1} whenever it appears.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: square roots of negative numbers</h3>
+      <p>Write {m:sqrt(-25)} and {m:sqrt(-18)} using i.</p>
+      <ol class="steps">
+        <li>{m:sqrt(-25)=sqrt(25)*i=5i}.</li>
+        <li>For {m:sqrt(-18)}, first simplify the root: {m:sqrt(18)=sqrt(9*2)=3sqrt(2)}.</li>
+        <li>So {m:sqrt(-18)=3sqrt(2)*i}.</li>
+      </ol>
+      <p>Check: {m:(5i)^2=25i^2=-25}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: real and imaginary parts</h3>
+      <p>Write down the real part and the imaginary part of {m:z=3-5i}, of {m:w=2i-8} and of {m:7}.</p>
+      <ol class="steps">
+        <li>{m:z=3-5i}: {m:"Re"~z=3} and {m:"Im"~z=-5}. The imaginary part is {m:-5}, not {m:-5i}.</li>
+        <li>Put {m:w} in the order {m:a+bi}: {m:w=-8+2i}. So {m:"Re"~w=-8} and {m:"Im"~w=2}.</li>
+        <li>{m:7=7+0i}, so the real part is 7 and the imaginary part is 0.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: powers of i</h3>
+      <p>Simplify {m:i^7} and {m:i^22}.</p>
+      <ol class="steps">
+        <li>{m:7=4+3}, so {m:i^7=i^4*i^3=1*(-i)=-i}.</li>
+        <li>{m:22=4*5+2}, so {m:i^22=(i^4)^5*i^2=1*(-1)=-1}.</li>
+      </ol>
+      <p>The remainder on dividing the power by 4 tells you which of {m:i}, {m:-1}, {m:-i} and 1 you get: remainders 1, 2, 3 and 0.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Simplify {m:i^27}.</p>
+      <ol class="steps">
+        <li>Divide 27 by 4: {m:27=4*}<span class="blank" data-answers="6">___</span>{m:+3}.</li>
+        <li>So {m:i^27=(i^4)^6*i^3=i^3}.</li>
+        <li>And {m:i^3=i^2*i=}<span class="blank" data-answers="-1">___</span>{m:*i}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:i^27=i^3=-i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the number i</h2>
+    <div class="q" data-answers="7i" data-mode="complex">
+      <p class="qtext">Write {m:sqrt(-49)} using i. Type it like 3i.</p>
+      <ol class="ladder"><li>{m:sqrt(-49)=sqrt(49)*sqrt(-1)}, and {m:sqrt(-1)=i}.</li><li>What is {m:sqrt(49)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="7">There is no real number whose square is {m:-49}. The answer has an i.</li>
+        <li data-if="-7i">{m:(-7i)^2=49i^2=-49}, so {m:-7i} is also a square root of {m:-49}. The positive one, {m:sqrt(-49)=7i}, is the one the root sign means.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(-49)=7i}. Check: {m:(7i)^2=49i^2=-49}.</p></div>
+    </div>
+    <div class="q" data-answers="2sqrt(3)i" data-mode="complex">
+      <p class="qtext">Write {m:sqrt(-12)} in the form {m:b*i}, with the root simplified. Type it like 5sqrt(2)i.</p>
+      <ol class="ladder"><li>Simplify {m:sqrt(12)} first. {m:12=4*3}.</li><li>Then put the i on the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="6i">{m:sqrt(12)} is not 6. {m:sqrt(12)=sqrt(4)*sqrt(3)=2sqrt(3)}.</li>
+        <li data-if="12i">That is {m:12} where {m:sqrt(12)} should be.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(-12)=sqrt(12)*i=sqrt(4*3)*i=2sqrt(3)i}.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">{m:z=6-9i}. Write down {m:"Im"~z}. Type only the number.</p>
+      <ol class="ladder"><li>The imaginary part is the number that multiplies i, with its sign.</li><li>It does not include the i.</li></ol>
+      <ul class="wrong">
+        <li data-if="-9i">The imaginary part is the number {m:-9}. It is real. Leave the i off.</li>
+        <li data-if="6">That is the real part, {m:"Re"~z}.</li>
+        <li data-if="9">Keep the sign. {m:z=6+(-9)i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=6+(-9)i}, so {m:"Im"~z=-9}.</p></div>
+    </div>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">{m:z=2i-8}. Write down {m:"Re"~z}. Type only the number.</p>
+      <ol class="ladder"><li>Write z in the order {m:a+bi}.</li><li>The real part is the term with no i.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the imaginary part. The real part is the term with no i.</li>
+        <li data-if="8">Keep the sign. {m:z=-8+2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=-8+2i}, so {m:"Re"~z=-8}.</p></div>
+    </div>
+    <div class="q" data-answers="-i" data-mode="complex">
+      <p class="qtext">Simplify {m:i^15}. Type it like 3i or -1.</p>
+      <ol class="ladder"><li>Divide 15 by 4 and find the remainder.</li><li>{m:15=4*3+3}, so {m:i^15=i^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="i">The remainder is 3, not 1. {m:i^3=i^2*i=-i}.</li>
+        <li data-if="-1">The remainder is 3, not 2. {m:i^3=-i}.</li>
+        <li data-if="1">1 is the answer when the remainder is 0. Here the remainder is 3.</li>
+      </ul>
+      <div class="solution"><p>{m:15=4*3+3}, so {m:i^15=(i^4)^3*i^3=i^3=i^2*i=-i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z=4+3i}. What is the imaginary part of z?</p>
+      <ul class="options">
+        <li data-correct>3</li>
+        <li data-why="3i is the imaginary term, but the imaginary part is the real number that multiplies i. So Im z is 3, not 3i.">3i</li>
+        <li data-why="4 is the real part, the term with no i.">4</li>
+      </ul>
+      <ol class="ladder"><li>The imaginary part is the number that multiplies i.</li><li>It is a real number, so it has no i in it.</li></ol>
+      <div class="solution"><p>{m:z=4+3i}, so {m:"Re"~z=4} and {m:"Im"~z=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Adding and subtracting</h2>
+    <p>Add or subtract the real parts, and add or subtract the imaginary parts, separately. This is the same as collecting like terms in algebra, with i as the letter: {m:(a+bi)+(c+di)=(a+c)+(b+d)i}. A number in front of a bracket multiplies both parts.</p>
+    <!-- No figure for this lesson: the sum is drawn as arrows in the Argand diagram topic. -->
+    <div class="key">
+      <p><b>Key idea:</b> keep the real parts together and the imaginary parts together. When you subtract a bracket, change the sign of both parts inside it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: adding</h3>
+      <p>Work out {m:(3+2i)+(5-6i)}.</p>
+      <ol class="steps">
+        <li>Real parts: {m:3+5=8}.</li>
+        <li>Imaginary parts: {m:2-6=-4}.</li>
+      </ol>
+      <p>The answer is {m:8-4i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: subtracting</h3>
+      <p>Work out {m:(7-i)-(2-5i)}.</p>
+      <ol class="steps">
+        <li>Change both signs in the second bracket: {m:7-i-2+5i}.</li>
+        <li>Real parts: {m:7-2=5}.</li>
+        <li>Imaginary parts: {m:-1+5=4}. That is {m:-i+5i=4i}.</li>
+      </ol>
+      <p>The answer is {m:5+4i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiples</h3>
+      <p>{m:z=1+i} and {m:w=2-3i}. Work out {m:2z+3w}.</p>
+      <ol class="steps">
+        <li>{m:2z=2+2i} and {m:3w=6-9i}.</li>
+        <li>Add: real parts {m:2+6=8}, imaginary parts {m:2-9=-7}.</li>
+      </ol>
+      <p>The answer is {m:8-7i}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:(4+3i)-(1+8i)}.</p>
+      <ol class="steps">
+        <li>Real parts: {m:4-1=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>Imaginary parts: {m:3-8=}<span class="blank" data-answers="-5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(4+3i)-(1+8i)=3-5i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: adding and subtracting</h2>
+    <div class="q" data-answers="5+5i" data-mode="complex">
+      <p class="qtext">Work out {m:(3+4i)+(2+i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Add the real parts.</li><li>Add the imaginary parts. Remember {m:i} is {m:1i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5+4i">The second number has {m:i}, which is {m:1i}. The imaginary parts are {m:4+1=5}.</li>
+      </ul>
+      <div class="solution"><p>Real parts: {m:3+2=5}. Imaginary parts: {m:4+1=5}. The answer is {m:5+5i}.</p></div>
+    </div>
+    <div class="q" data-answers="4+6i" data-mode="complex">
+      <p class="qtext">Work out {m:(6+i)+(-2+5i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Real parts: {m:6+(-2)}.</li><li>Imaginary parts: {m:1+5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8+6i">{m:6+(-2)=4}. Adding a negative number takes away.</li>
+      </ul>
+      <div class="solution"><p>Real parts: {m:6-2=4}. Imaginary parts: {m:1+5=6}. The answer is {m:4+6i}.</p></div>
+    </div>
+    <div class="q" data-answers="2-5i" data-mode="complex">
+      <p class="qtext">Work out {m:(5+2i)-(3+7i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Subtract the real parts: {m:5-3}.</li><li>Subtract the imaginary parts: {m:2-7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+5i">{m:2-7=-5}. The imaginary part is negative.</li>
+        <li data-if="8+9i">You added. This is a subtraction.</li>
+      </ul>
+      <div class="solution"><p>Real parts: {m:5-3=2}. Imaginary parts: {m:2-7=-5}. The answer is {m:2-5i}.</p></div>
+    </div>
+    <div class="q" data-answers="3+5i" data-mode="complex">
+      <p class="qtext">Work out {m:(4-3i)-(1-8i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Subtracting {m:(1-8i)} changes both of its signs.</li><li>You get {m:4-3i-1+8i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-11i">You did not change the sign of the {m:-8i}. Subtracting {m:-8i} is the same as adding {m:8i}.</li>
+      </ul>
+      <div class="solution"><p>{m:4-3i-1+8i}. Real parts: {m:4-1=3}. Imaginary parts: {m:-3+8=5}. The answer is {m:3+5i}.</p></div>
+    </div>
+    <div class="q" data-answers="5+2i" data-mode="complex">
+      <p class="qtext">{m:z=2+3i} and {m:w=1-4i}. Work out {m:2z+w}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Work out {m:2z} first.</li><li>{m:2z=4+6i}. Now add {m:w}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+3i">You added {m:z+w} and forgot the 2. Work out {m:2z=4+6i} first.</li>
+      </ul>
+      <div class="solution"><p>{m:2z=4+6i}. Then {m:2z+w=(4+6i)+(1-4i)=5+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="-7i" data-mode="complex">
+      <p class="qtext">{m:z=3-i} and {m:w=1+2i}. Work out {m:z-3w}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Work out {m:3w} first. Multiply both parts by 3.</li><li>{m:3w=3+6i}. Then subtract it from z.</li></ol>
+      <ul class="wrong">
+        <li data-if="2-7i">You multiplied only the imaginary part of w by 3. {m:3w=3+6i}, so the real part of the answer is {m:3-3=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:3w=3+6i}. {m:z-3w=(3-i)-(3+6i)=0-7i=-7i}. A number with real part 0 is written as just {m:-7i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Multiplying</h2>
+    <p>Multiply two complex numbers as you multiply two brackets in algebra: every term by every term. The new thing is that {m:i^2} appears, and it is replaced by {m:-1}. Then collect the real parts and the imaginary parts.</p>
+    <p>The same works for a power. {m:(3+2i)^2} means {m:(3+2i)(3+2i)}. There is a middle term, as in {m:(a+b)^2=a^2+2ab+b^2}.</p>
+    <!-- No figure for this lesson: multiplication has a picture (a rotation and a stretch) in the Argand diagram topic. -->
+    <div class="key">
+      <p><b>Key idea:</b> {m:(a+bi)(c+di)=ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i}. In practice, expand the brackets, write {m:i^2=-1}, and collect.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two brackets</h3>
+      <p>Work out {m:(2+3i)(4-i)}.</p>
+      <ol class="steps">
+        <li>Multiply every term by every term: {m:2*4=8}, {m:2*(-i)=-2i}, {m:3i*4=12i} and {m:3i*(-i)=-3i^2}.</li>
+        <li>Replace {m:i^2} by {m:-1}: {m:-3i^2=+3}.</li>
+        <li>Real parts: {m:8+3=11}. Imaginary parts: {m:-2i+12i=10i}.</li>
+      </ol>
+      <p>The answer is {m:11+10i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square</h3>
+      <p>Work out {m:(3+2i)^2}.</p>
+      <ol class="steps">
+        <li>{m:(3+2i)(3+2i)=9+6i+6i+4i^2}.</li>
+        <li>{m:4i^2=-4}. So the real part is {m:9-4=5}.</li>
+        <li>The imaginary part is {m:6i+6i=12i}.</li>
+      </ol>
+      <p>The answer is {m:5+12i}. Do not square each term on its own: that would miss the {m:12i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiplying by i</h3>
+      <p>Work out {m:i(3+2i)} and {m:(1+i)(1-i)}.</p>
+      <ol class="steps">
+        <li>{m:i(3+2i)=3i+2i^2=3i-2=-2+3i}.</li>
+        <li>{m:(1+i)(1-i)=1-i+i-i^2=1-(-1)=2}.</li>
+      </ol>
+      <p>In the second one the imaginary parts cancel, and the answer is a real number. That is no accident, and lesson 4 shows why.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:(2+i)(3+4i)}.</p>
+      <ol class="steps">
+        <li>Expand: {m:6+8i+3i+4i^2}.</li>
+        <li>{m:4i^2=}<span class="blank" data-answers="-4">___</span>.</li>
+        <li>Real part: {m:6-4=}<span class="blank" data-answers="2">___</span>. Imaginary part: {m:8i+3i=}<span class="blank" data-answers="11">___</span>{m:i}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(2+i)(3+4i)=2+11i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: multiplying</h2>
+    <div class="q" data-answers="1+7i" data-mode="complex">
+      <p class="qtext">Work out {m:(1+2i)(3+i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Expand: {m:3+i+6i+2i^2}.</li><li>Replace {m:i^2} by {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5+7i">{m:2i^2=2*(-1)=-2}. The real part is {m:3-2=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+2i)(3+i)=3+i+6i+2i^2=3+7i-2=1+7i}.</p></div>
+    </div>
+    <div class="q" data-answers="8+i" data-mode="complex">
+      <p class="qtext">Work out {m:(2-i)(3+2i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Expand: {m:6+4i-3i-2i^2}.</li><li>The last term is {m:-2i^2}. What is that as a real number?</li></ol>
+      <ul class="wrong">
+        <li data-if="4+i">{m:-2i^2=-2*(-1)=+2}, not {m:-2}. The real part is {m:6+2=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-i)(3+2i)=6+4i-3i-2i^2=6+i+2=8+i}.</p></div>
+    </div>
+    <div class="q" data-answers="5-10i" data-mode="complex">
+      <p class="qtext">Work out {m:(4-3i)(2-i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Expand: {m:8-4i-6i+3i^2}.</li><li>{m:3i^2=-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11-10i">The last term is {m:(-3i)(-i)=+3i^2=-3}. The real part is {m:8-3=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:(4-3i)(2-i)=8-4i-6i+3i^2=8-10i-3=5-10i}.</p></div>
+    </div>
+    <div class="q" data-answers="5-12i" data-mode="complex">
+      <p class="qtext">Work out {m:(3-2i)^2}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Write {m:(3-2i)(3-2i)} and expand.</li><li>The middle terms are {m:-6i} and {m:-6i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">{m:(3-2i)^2} has a middle term. It is {m:-12i}, and it does not disappear.</li>
+        <li data-if="13-12i">{m:(-2i)^2=4i^2=-4}, not {m:+4}. The real part is {m:9-4=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3-2i)^2=9-6i-6i+4i^2=9-12i-4=5-12i}.</p></div>
+    </div>
+    <div class="q" data-answers="5+2i" data-mode="complex">
+      <p class="qtext">Work out {m:i(2-5i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Multiply each term in the bracket by i.</li><li>{m:i*(-5i)=-5i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5+2i">{m:-5i^2=-5*(-1)=+5}.</li>
+      </ul>
+      <div class="solution"><p>{m:i(2-5i)=2i-5i^2=2i+5=5+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="complex">
+      <p class="qtext">Work out {m:(2+3i)(2-3i)}. Type it like 3-2i, or just the number if it is real.</p>
+      <ol class="ladder"><li>Expand: {m:4-6i+6i-9i^2}.</li><li>What happens to the imaginary parts?</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">{m:-9i^2=-9*(-1)=+9}. The real part is {m:4+9=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2+3i)(2-3i)=4-6i+6i-9i^2=4+9=13}. The imaginary parts cancel.</p></div>
+    </div>
+    <div class="q" data-answers="-2+2i" data-mode="complex">
+      <p class="qtext">Work out {m:(1+i)^3}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Do it in two steps. First work out {m:(1+i)^2}.</li><li>{m:(1+i)^2=1+2i+i^2=2i}. Now multiply by {m:(1+i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+2i">{m:2i*i=2i^2=-2}. The real part is {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+i)^2=1+2i+i^2=2i}. Then {m:(1+i)^3=2i(1+i)=2i+2i^2=-2+2i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The complex conjugate</h2>
+    <p>The <b>complex conjugate</b> of {m:z=a+bi} is {m:a-bi}. It is written {m:z^("*")} and said &ldquo;z star&rdquo;. You get it by changing the sign of the imaginary part and leaving the real part alone. So the conjugate of {m:3+4i} is {m:3-4i}, and the conjugate of {m:3-4i} is {m:3+4i}. A real number is its own conjugate, because its imaginary part is 0.</p>
+    <p>Multiply a number by its conjugate and the imaginary parts cancel: {m:(a+bi)(a-bi)=a^2-abi+abi-b^2i^2=a^2+b^2}. The answer is a real number, and it is never negative. Add the two and you get {m:(a+bi)+(a-bi)=2a}, also real. Subtract them and you get {m:(a+bi)-(a-bi)=2bi}, which is purely imaginary.</p>
+    <p>The conjugate of a sum is the sum of the conjugates. The conjugate of a product is the product of the conjugates: {m:(zw)^("*")=z^("*")w^("*")}. The worked examples show this once with numbers.</p>
+    <!-- The figure for the conjugate (a mirror image) is in lesson 7, where the plane is introduced. -->
+    <div class="key">
+      <p><b>Key idea:</b> {m:z^("*")=a-bi}. Then {m:z+z^("*")=2a} and {m:z-z^("*")=2bi}, and {m:z*z^("*")=a^2+b^2}, which is real and not negative. This product is the reason the conjugate is useful: it makes a number real.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding conjugates</h3>
+      <p>Write down the conjugate of {m:z=-2-5i}, of {m:w=6i} and of {m:4}.</p>
+      <ol class="steps">
+        <li>{m:z=-2-5i} has real part {m:-2} and imaginary part {m:-5}. Change the sign of the imaginary part: {m:z^("*")=-2+5i}.</li>
+        <li>{m:w=0+6i}, so {m:w^("*")=0-6i=-6i}.</li>
+        <li>{m:4=4+0i}, so its conjugate is {m:4-0i=4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number times its conjugate</h3>
+      <p>{m:z=3+4i}. Work out {m:z^("*")}, {m:z+z^("*")} and {m:z*z^("*")}.</p>
+      <ol class="steps">
+        <li>{m:z^("*")=3-4i}.</li>
+        <li>{m:z+z^("*")=(3+4i)+(3-4i)=6}.</li>
+        <li>{m:z*z^("*")=(3+4i)(3-4i)=9-12i+12i-16i^2=9+16=25}. Check with the rule: {m:3^2+4^2=25}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the conjugate of a product</h3>
+      <p>{m:z=2-3i} and {m:w=1+i}. Show that {m:(zw)^("*")=z^("*")w^("*")}.</p>
+      <ol class="steps">
+        <li>{m:zw=(2-3i)(1+i)=2+2i-3i-3i^2=5-i}. So {m:(zw)^("*")=5+i}.</li>
+        <li>{m:z^("*")=2+3i} and {m:w^("*")=1-i}.</li>
+        <li>{m:z^("*")w^("*")=(2+3i)(1-i)=2-2i+3i-3i^2=5+i}.</li>
+      </ol>
+      <p>Both are {m:5+i}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:z=1-2i}. Work out {m:z*z^("*")}.</p>
+      <ol class="steps">
+        <li>{m:z^("*")=1+2i}.</li>
+        <li>The real part of {m:z} is 1, and the imaginary part is {m:-2}. Use {m:a^2+b^2}: {m:1^2+(-2)^2=1+}<span class="blank" data-answers="4">___</span>.</li>
+        <li>So {m:z*z^("*")=}<span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(1-2i)(1+2i)=1+2i-2i-4i^2=1+4=5}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the complex conjugate</h2>
+    <div class="q" data-answers="5+2i" data-mode="complex">
+      <p class="qtext">{m:z=5-2i}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>The conjugate changes the sign of the imaginary part.</li><li>The real part stays the same.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5+2i">Only the sign of the imaginary part changes. The real part stays {m:5}.</li>
+        <li data-if="-5-2i">That is {m:-z}. For the conjugate, change only the sign of the imaginary part.</li>
+      </ul>
+      <div class="solution"><p>{m:z=5+(-2)i}, so {m:z^("*")=5+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="-3-7i" data-mode="complex">
+      <p class="qtext">{m:z=-3+7i}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Change the sign of the imaginary part only.</li><li>The real part, {m:-3}, stays as it is.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-7i">The real part {m:-3} stays as it is. Only the imaginary part changes sign.</li>
+      </ul>
+      <div class="solution"><p>{m:z^("*")=-3-7i}.</p></div>
+    </div>
+    <div class="q" data-answers="-6i" data-mode="complex">
+      <p class="qtext">{m:z=6i}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Write z as {m:0+6i}.</li><li>Change the sign of the imaginary part.</li></ol>
+      <ul class="wrong">
+        <li data-if="6i">{m:z=0+6i} has imaginary part 6. The conjugate has imaginary part {m:-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=0+6i}, so {m:z^("*")=0-6i=-6i}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="complex">
+      <p class="qtext">{m:z=4}. Write down {m:z^("*")}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Write z as {m:4+0i}.</li><li>Changing the sign of the imaginary part 0 gives 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">{m:z=4+0i}. Changing the sign of the imaginary part 0 gives 0 again. The real part stays 4.</li>
+      </ul>
+      <div class="solution"><p>{m:z=4+0i}, so {m:z^("*")=4-0i=4}. A real number is its own conjugate.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">{m:z=2+5i}. Work out {m:z*z^("*")}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z^("*")=2-5i}. Multiply: {m:(2+5i)(2-5i)}.</li><li>The last term is {m:5i*(-5i)=-25i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-21">{m:-25i^2=-25*(-1)=+25}. Then {m:4+25=29}.</li>
+        <li data-if="4-25">{m:-25i^2} is {m:+25}, not {m:-25}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2+5i)(2-5i)=4-10i+10i-25i^2=4+25=29}. Check: {m:2^2+5^2=29}.</p></div>
+    </div>
+    <div class="q" data-answers="6i" data-mode="complex">
+      <p class="qtext">{m:z=1+3i}. Work out {m:z-z^("*")}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>{m:z^("*")=1-3i}.</li><li>Subtract: {m:(1+3i)-(1-3i)}. Change both signs in the second bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:z+z^("*")}. You are asked for {m:z-z^("*")}, so subtract.</li>
+        <li data-if="0">The imaginary parts do not cancel when you subtract: {m:3i-(-3i)=6i}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+3i)-(1-3i)=1+3i-1+3i=6i}. In general {m:z-z^("*")=2bi}, here {m:2*3i}.</p></div>
+    </div>
+    <div class="q" data-answers="5+i" data-mode="complex">
+      <p class="qtext">{m:z=3+2i} and {m:w=1-i}. Work out {m:(zw)^("*")}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Work out {m:zw} first, then take the conjugate. Or find {m:z^("*")} and {m:w^("*")} and multiply.</li><li>{m:zw=(3+2i)(1-i)=3-3i+2i-2i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5-i">That is {m:zw}. You need its conjugate, so change the sign of the imaginary part.</li>
+      </ul>
+      <div class="solution"><p>{m:zw=3-3i+2i-2i^2=5-i}, so {m:(zw)^("*")=5+i}. Check the other way: {m:z^("*")w^("*")=(3-2i)(1+i)=3+3i-2i-2i^2=5+i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">z is any complex number. Which of these is always a real number?</p>
+      <ul class="options">
+        <li data-correct>{m:z+z^("*")}</li>
+        <li data-why="z minus z star is 2bi. For z = 3 + 2i it is 4i, which is not real. It is real only when b is 0.">{m:z-z^("*")}</li>
+        <li data-why="For z = 1 + i this is (1 + i) divided by (1 - i), which works out to i. That is not real. It is not real for most z.">{m:z} divided by {m:z^("*")}</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:z=a+bi} and work out each one.</li><li>Which one has the imaginary parts cancel?</li></ol>
+      <div class="solution"><p>{m:z+z^("*")=2a} is always real. {m:z-z^("*")=2bi} is real only when {m:b=0}. And {m:frac(z, z^("*"))} is {m:i} for {m:z=1+i}, which is not real. (The product {m:z*z^("*")=a^2+b^2} is also always real.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Dividing</h2>
+    <p>You cannot read a quotient such as {m:frac(7+i, 1-i)} as a real part and an imaginary part. The denominator has an i in it. The fix is the same as when you rationalise a surd in the warm-up. Multiply the top and the bottom by the <b>conjugate of the denominator</b>. The new denominator is {m:c^2+d^2}, a real number, and you can split the top into a real part and an imaginary part.</p>
+    <p>Multiplying the top and the bottom by the same number does not change the value of the fraction. It is multiplying by 1.</p>
+    <p>Divide the real part and the imaginary part by the denominator separately, and leave each as a fraction in its simplest form. When you type an answer, write the fraction on the i as {m:3i/5} or {m:(3/5)i}, never as 3/5i, which could mean something else.</p>
+    <!-- No figure for this lesson: division has a picture in the Argand diagram topic. -->
+    <div class="key">
+      <p><b>Key idea:</b> to work out {m:frac(a+bi, c+di)}, multiply the top and the bottom by {m:c-di}. The bottom becomes {m:c^2+d^2}. Expand the top, collect the real and imaginary parts, and divide each by {m:c^2+d^2}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first division</h3>
+      <p>Work out {m:frac(7+i, 1-i)}.</p>
+      <ol class="steps">
+        <li>The conjugate of the bottom is {m:1+i}. Multiply the top and the bottom by it.</li>
+        <li>Top: {m:(7+i)(1+i)=7+7i+i+i^2=6+8i}.</li>
+        <li>Bottom: {m:(1-i)(1+i)=1+1=2}.</li>
+        <li>Divide both parts of the top by 2: {m:frac(6+8i, 2)=3+4i}.</li>
+      </ol>
+      <p>Check by multiplying back: {m:(3+4i)(1-i)=3-3i+4i-4i^2=7+i}. This is what we started with.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction as the answer</h3>
+      <p>Write {m:frac(1, 2+i)} in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>Multiply the top and the bottom by {m:2-i}.</li>
+        <li>Top: {m:1*(2-i)=2-i}. Bottom: {m:(2+i)(2-i)=4+1=5}.</li>
+        <li>Split: {m:frac(2-i, 5)=frac(2, 5)-frac(1, 5)i}.</li>
+      </ol>
+      <p>Typed, this is 2/5-i/5. The real part and the imaginary part are each a fraction.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: dividing by i</h3>
+      <p>Work out {m:frac(4-3i, i)}.</p>
+      <ol class="steps">
+        <li>The conjugate of {m:i=0+1i} is {m:0-1i=-i}. Multiply the top and the bottom by {m:-i}.</li>
+        <li>Top: {m:(4-3i)(-i)=-4i+3i^2=-3-4i}.</li>
+        <li>Bottom: {m:i*(-i)=-i^2=1}.</li>
+      </ol>
+      <p>The answer is {m:-3-4i}. Check: {m:(-3-4i)*i=-3i-4i^2=4-3i}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:frac(6+2i, 1+i)}.</p>
+      <ol class="steps">
+        <li>Multiply the top and the bottom by {m:1-i}.</li>
+        <li>Top: {m:(6+2i)(1-i)=6-6i+2i-2i^2=}<span class="blank" data-answers="8">___</span>{m:-4i}.</li>
+        <li>Bottom: {m:(1+i)(1-i)=1+1=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>Divide by the bottom: {m:frac(8-4i, 2)=4-}<span class="blank" data-answers="2">___</span>{m:i}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(6+2i, 1+i)=4-2i}. Check: {m:(4-2i)(1+i)=4+4i-2i-2i^2=6+2i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: dividing</h2>
+    <div class="q" data-answers="3-i" data-mode="complex">
+      <p class="qtext">Work out {m:frac(4+2i, 1+i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}.</li><li>Top: {m:(4+2i)(1-i)=4-4i+2i-2i^2}. Bottom: {m:(1+i)(1-i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6-2i">You forgot to divide by the bottom, which is 2. The top is {m:6-2i}, and {m:frac(6-2i, 2)=3-i}.</li>
+        <li data-if="3+i">The top is {m:4-4i+2i+2=6-2i}. The imaginary part is negative.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:4-4i+2i-2i^2=6-2i}. Bottom: {m:1+1=2}. So {m:frac(6-2i, 2)=3-i}.</p></div>
+    </div>
+    <div class="q" data-answers="1+3i" data-mode="complex">
+      <p class="qtext">Work out {m:frac(5+5i, 2-i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:2+i}.</li><li>The bottom is {m:4+1=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5+15i">That is the top. Divide by the bottom, 5.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:(5+5i)(2+i)=10+5i+10i+5i^2=5+15i}. Bottom: {m:(2-i)(2+i)=4+1=5}. So the answer is {m:1+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1+2i" data-mode="complex">
+      <p class="qtext">Work out {m:frac(1+3i, 1-i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:1+i+3i+3i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2+4i">That is the top. Divide both parts by the bottom, which is 2.</li>
+        <li data-if="4+2i">{m:3i^2=-3}, so the real part of the top is {m:1-3=-2}.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:(1+3i)(1+i)=1+i+3i+3i^2=-2+4i}. Bottom: {m:(1-i)(1+i)=2}. So the answer is {m:-1+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="3/10+i/10" data-mode="complex">
+      <p class="qtext">Write {m:frac(1, 3-i)} in the form {m:a+bi}. Type it like 1/5+3i/5.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:3+i}.</li><li>The bottom is {m:(3-i)(3+i)=9+1}. Take care with the sign of the {m:i^2} term.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/8+i/8">The bottom is {m:9-i^2=9+1=10}, not {m:9-1}. A number times its conjugate is {m:a^2+b^2}.</li>
+        <li data-if="3+i">That is the top. Divide by the bottom, 10.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 3-i)=frac(3+i, (3-i)(3+i))=frac(3+i, 10)=frac(3, 10)+frac(1, 10)i}.</p></div>
+    </div>
+    <div class="q" data-answers="i" data-mode="complex">
+      <p class="qtext">Work out {m:frac(2+i, 1-2i)}. Type it like 3-2i, or just i if the answer is i.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+2i}.</li><li>Top: {m:2+4i+i+2i^2}. Bottom: {m:1+4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5i">That is the top. Divide by the bottom, 5.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:(2+i)(1+2i)=2+4i+i+2i^2=0+5i}. Bottom: {m:(1-2i)(1+2i)=1+4=5}. So the answer is {m:frac(5i, 5)=i}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2+i/2" data-mode="complex">
+      <p class="qtext">Work out {m:frac(i, 1+i)}. Type it like 1/5+3i/5.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}.</li><li>Top: {m:i(1-i)=i-i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/2+i/2">{m:-i^2=+1}, so the top is {m:1+i}, not {m:-1+i}.</li>
+        <li data-if="1/2-i/2">The top is {m:i-i^2=i+1}. The imaginary part is positive.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:i(1-i)=i-i^2=1+i}. Bottom: {m:(1+i)(1-i)=2}. So the answer is {m:frac(1+i, 2)=frac(1, 2)+frac(1, 2)i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1-3i" data-mode="complex">
+      <p class="qtext">Work out {m:frac(3-i, i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by the conjugate of i, which is {m:-i}.</li><li>Top: {m:(3-i)(-i)=-3i+i^2}. Bottom: {m:i*(-i)=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1+3i">{m:i^2=-1}, so the real part is {m:-1}. The result is {m:-1-3i}.</li>
+        <li data-if="-1+3i">The top is {m:-3i+i^2=-1-3i}. Check the sign of the imaginary part.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:(3-i)(-i)=-3i+i^2=-1-3i}. Bottom: {m:i*(-i)=-i^2=1}. So the answer is {m:-1-3i}. Check: {m:(-1-3i)*i=-i-3i^2=3-i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To write {m:frac(5, 2+3i)} in the form {m:a+bi}, you multiply the top and the bottom by which number?</p>
+      <ul class="options">
+        <li data-correct>{m:2-3i}, the conjugate of the bottom</li>
+        <li data-why="Multiplying the bottom by itself gives (2 + 3i) squared, which is -5 + 12i. It still has an i in it, so nothing is gained.">{m:2+3i}, the bottom itself</li>
+        <li data-why="3 - 2i is not the conjugate of 2 + 3i. The conjugate keeps the real part 2 and changes only the sign of the imaginary part.">{m:3-2i}</li>
+      </ul>
+      <ol class="ladder"><li>You want the bottom to become real.</li><li>Which number times {m:2+3i} gives {m:a^2+b^2}?</li></ol>
+      <div class="solution"><p>{m:(2+3i)(2-3i)=4+9=13}, which is real. So multiply by {m:2-3i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Equal complex numbers</h2>
+    <p>Two complex numbers are equal when their real parts are equal <b>and</b> their imaginary parts are equal: {m:a+bi=c+di} exactly when {m:a=c} and {m:b=d}, for real a, b, c and d. So one equation between complex numbers is really two equations between real numbers. In particular, {m:a+bi=0} only when {m:a=0} and {m:b=0}.</p>
+    <p>This lets you find unknown numbers. Write the unknown number as {m:z=x+yi} with x and y real. Put the equation into the form real part plus imaginary part, then equate the real parts and equate the imaginary parts. Two unknowns need two equations, and that is what you get.</p>
+    <!-- No figure for this lesson: it is algebra on the two parts. -->
+    <div class="key">
+      <p><b>Key idea:</b> {m:a+bi=c+di} means {m:a=c} and {m:b=d}. Put each side in the form real part plus imaginary part. Equate the real parts, and equate the imaginary parts.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: matching parts</h3>
+      <p>{m:a} and {m:b} are real numbers, and {m:(a+bi)+(2-3i)=7+i}. Find a and b.</p>
+      <ol class="steps">
+        <li>Left side: {m:(a+2)+(b-3)i}.</li>
+        <li>Real parts: {m:a+2=7}, so {m:a=5}.</li>
+        <li>Imaginary parts: {m:b-3=1}, so {m:b=4}.</li>
+      </ol>
+      <p>Check: {m:(5+4i)+(2-3i)=7+i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product</h3>
+      <p>{m:x} and {m:y} are real numbers, and {m:(x+yi)(1+i)=3+5i}. Find x and y.</p>
+      <ol class="steps">
+        <li>Expand: {m:(x+yi)(1+i)=x+xi+yi+yi^2=(x-y)+(x+y)i}.</li>
+        <li>Real parts: {m:x-y=3}. Imaginary parts: {m:x+y=5}.</li>
+        <li>Add the two equations: {m:2x=8}, so {m:x=4}. Then {m:y=5-4=1}.</li>
+      </ol>
+      <p>Check: {m:(4+i)(1+i)=4+4i+i+i^2=3+5i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a conjugate in the equation</h3>
+      <p>Find the complex number z with {m:z+2z^("*")=9-2i}.</p>
+      <ol class="steps">
+        <li>Write {m:z=x+yi}, so {m:z^("*")=x-yi}.</li>
+        <li>{m:z+2z^("*")=x+yi+2x-2yi=3x-yi}.</li>
+        <li>Real parts: {m:3x=9}, so {m:x=3}. Imaginary parts: {m:-y=-2}, so {m:y=2}.</li>
+      </ol>
+      <p>So {m:z=3+2i}. Check: {m:z^("*")=3-2i}, and {m:3+2i+2(3-2i)=9-2i}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:x} and {m:y} are real numbers, and {m:(x+yi)+(3-i)=8+6i}. Find x and y.</p>
+      <ol class="steps">
+        <li>Left side: {m:(x+3)+(y-1)i}.</li>
+        <li>Real parts: {m:x+3=8}, so {m:x=}<span class="blank" data-answers="5">___</span>.</li>
+        <li>Imaginary parts: {m:y-1=6}, so {m:y=}<span class="blank" data-answers="7">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=5} and {m:y=7}. Check: {m:(5+7i)+(3-i)=8+6i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equal complex numbers</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:x} and {m:y} are real numbers, and {m:(x+2)+(y-1)i=5+3i}. Find x. Type only the number.</p>
+      <ol class="ladder"><li>Equate the real parts.</li><li>The real part on the left is {m:x+2}. On the right it is 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the real part on the right. The real part on the left is {m:x+2}, so {m:x+2=5}.</li>
+      </ul>
+      <div class="solution"><p>Real parts: {m:x+2=5}, so {m:x=3}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:x} and {m:y} are real numbers, and {m:(x+2)+(y-1)i=5+3i}. Find y. Type only the number.</p>
+      <ol class="ladder"><li>Equate the imaginary parts.</li><li>The imaginary part on the left is {m:y-1}. On the right it is 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the imaginary part on the right. {m:y-1=3}, so y is one more.</li>
+        <li data-if="2">{m:y-1=3}. Add 1 to both sides.</li>
+      </ul>
+      <div class="solution"><p>Imaginary parts: {m:y-1=3}, so {m:y=4}.</p></div>
+    </div>
+    <div class="q" data-answers="4+2i" data-mode="complex">
+      <p class="qtext">{m:a} and {m:b} are real numbers, and {m:(a+3i)+(2-bi)=6+i}. Find the complex number {m:a+bi}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Collect the real parts: {m:a+2}. Collect the imaginary parts: {m:3-b}.</li><li>Equate them to 6 and 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="4-2i">{m:3-b=1}, so {m:b=2}, not {m:-2}. The question asks for {m:a+bi}, with {m:b=2}.</li>
+      </ul>
+      <div class="solution"><p>Real parts: {m:a+2=6}, so {m:a=4}. Imaginary parts: {m:3-b=1}, so {m:b=2}. The number is {m:4+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="1+2i" data-mode="complex">
+      <p class="qtext">{m:z=x+yi}, where x and y are real, and {m:z(2-i)=4+3i}. Find z. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Expand {m:(x+yi)(2-i)}. You get {m:2x-xi+2yi-yi^2}.</li><li>Real part: {m:2x+y}. Imaginary part: {m:2y-x}. Equate to 4 and 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="1-2i">The equations are {m:2x+y=4} and {m:2y-x=3}. Then {m:y=2}, not {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+yi)(2-i)=(2x+y)+(2y-x)i}. So {m:2x+y=4} and {m:2y-x=3}. From the first, {m:y=4-2x}. Put it in the second: {m:8-4x-x=3}, so {m:x=1} and {m:y=2}. So {m:z=1+2i}. Check: {m:(1+2i)(2-i)=2-i+4i-2i^2=4+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="2+3i" data-mode="complex">
+      <p class="qtext">Find the complex number z with {m:z+3z^("*")=8-6i}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Write {m:z=x+yi}, so {m:z^("*")=x-yi}.</li><li>{m:z+3z^("*")=x+yi+3x-3yi}. Collect the real part and the imaginary part.</li></ol>
+      <ul class="wrong">
+        <li data-if="2-3i">The imaginary part of the left side is {m:y-3y=-2y}. Then {m:-2y=-6} gives {m:y=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+3z^("*")=4x-2yi}. So {m:4x=8} gives {m:x=2}, and {m:-2y=-6} gives {m:y=3}. So {m:z=2+3i}. Check: {m:2+3i+3(2-3i)=8-6i}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:a} is a real number, and {m:(3+ai)(1-2i)} is real. Find a. Type only the number.</p>
+      <ol class="ladder"><li>Expand and write the answer as real part plus imaginary part.</li><li>{m:(3+ai)(1-2i)=3-6i+ai-2ai^2}. A real number has imaginary part 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">{m:(3+ai)(1-2i)=(3+2a)+(a-6)i}. Set the imaginary part {m:a-6} equal to 0.</li>
+        <li data-if="-1.5;-3/2">That makes the real part {m:3+2a} equal to 0. For a real number, the imaginary part {m:a-6} is the one that must be 0.</li>
+      </ul>
+      <div class="solution"><p>{m:(3+ai)(1-2i)=3-6i+ai-2ai^2=(3+2a)+(a-6)i}. For this to be real, {m:a-6=0}, so {m:a=6}. The number is then {m:15}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:b} is a real number, and {m:frac(2+bi, 1+i)} is purely imaginary. Find b. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}, and write the answer as real part plus imaginary part.</li><li>Purely imaginary means the real part is 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The real part is {m:frac(2+b, 2)}. Set it equal to 0: {m:2+b=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2+bi, 1+i)=frac((2+bi)(1-i), 2)=frac(2-2i+bi-bi^2, 2)=frac((2+b)+(b-2)i, 2)}. The real part is 0 when {m:2+b=0}, so {m:b=-2}. Check: {m:frac(2-2i, 1+i)=-2i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Seeing complex numbers on a plane</h2>
+    <p>A complex number {m:a+bi} has two parts, so it can be drawn as the point {m:a} across and {m:b} up. The plane is called the <b>Argand diagram</b>. The horizontal axis is the <b>real axis</b>, marked Re. The vertical axis is the <b>imaginary axis</b>, marked Im. Its ticks are written {m:i}, {m:2i} and so on. A real number sits on the real axis, and a purely imaginary number sits on the imaginary axis.</p>
+    <p>Both axes use the same scale, so shapes keep their shape. A later topic, Argand diagram and modulus-argument form, uses this plane for distances and angles. Here it shows what the conjugate does.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:a+bi} is the point {m:a} across (real part) and {m:b} up (imaginary part). The conjugate {m:z^("*")} is the mirror image of {m:z} in the real axis.</p>
+    </div>
+    <figure class="figure-lg">{fig:complex-arithmetic-plot}<figcaption>The point z is 3 across and 2 up. The point w is 2 to the left and 1 up. The point u is on the imaginary axis, 2 below the origin.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: reading the points</h3>
+      <p>Write down the complex numbers z, w and u shown on the diagram.</p>
+      <ol class="steps">
+        <li>z is 3 across and 2 up: {m:z=3+2i}.</li>
+        <li>w is 2 to the left and 1 up. Left is negative: {m:w=-2+i}.</li>
+        <li>u is on the imaginary axis, so its real part is 0. It is 2 below, so {m:u=-2i}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:complex-arithmetic-conjugate}<figcaption>The point z and its conjugate. They are the same distance across and the same distance from the real axis, on opposite sides of it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the conjugate on the plane</h3>
+      <p>{m:z=3+2i}. Mark {m:z^("*")} on the diagram.</p>
+      <ol class="steps">
+        <li>{m:z^("*")=3-2i}, which is 3 across and 2 down.</li>
+        <li>That point is directly below z. The real axis is halfway between them.</li>
+      </ol>
+      <p>So {m:z^("*")} is the reflection of z in the real axis. This is also why {m:z+z^("*")=6} is real: the two upward and downward parts cancel, and 3 across counts twice.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:z=-3+4i}. Describe the point {m:z^("*")}.</p>
+      <ol class="steps">
+        <li>{m:z} is <span class="blank" data-answers="3">___</span> to the left and 4 up.</li>
+        <li>The conjugate is the mirror image in the real axis, so {m:z^("*")} is 3 to the left and <span class="blank" data-answers="4">___</span> down.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z^("*")=-3-4i}, which is 3 to the left and 4 down.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the plane</h2>
+    <div class="q" data-answers="-2+3i" data-mode="complex">
+      <p class="qtext">The Argand diagram shows the complex number z. Write z in the form {m:a+bi}. Type it like 3-2i.</p>
+      <figure class="figure qfig">{fig:complex-arithmetic-find-z}</figure>
+      <ol class="ladder"><li>Read across first. The real part is how far across, left being negative.</li><li>Then read up or down. That is the imaginary part.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-2i">You read up first. The real part is across (the horizontal axis) and the imaginary part is up.</li>
+        <li data-if="2+3i">The point is to the left of the imaginary axis, so the real part is negative.</li>
+      </ul>
+      <div class="solution"><p>The point is 2 to the left and 3 up, so {m:z=-2+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-3+2i" data-mode="complex">
+      <p class="qtext">The Argand diagram shows the complex number w. Write down {m:w^("*")}, the conjugate of w, in the form {m:a+bi}. Type it like 3-2i.</p>
+      <figure class="figure qfig">{fig:complex-arithmetic-find-w}</figure>
+      <ol class="ladder"><li>First read w from the diagram.</li><li>Then change the sign of the imaginary part.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3-2i">That is w itself. The conjugate has the opposite sign for the imaginary part.</li>
+        <li data-if="3-2i;3+2i">The real part stays on the same side. w is 3 to the left, so the real part is {m:-3}.</li>
+      </ul>
+      <div class="solution"><p>The point w is 3 to the left and 2 down, so {m:w=-3-2i}. The conjugate is {m:w^("*")=-3+2i}, the mirror image in the real axis.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z=2+3i}. Which of the labelled points shows {m:z^("*")}?</p>
+      <figure class="figure qfig">{fig:complex-arithmetic-choose}</figure>
+      <ul class="options">
+        <li data-correct>B</li>
+        <li data-why="Point A is z itself, 2 across and 3 up.">A</li>
+        <li data-why="Point C is 2 to the left and 3 up, which is -2 + 3i. That is minus the conjugate. The conjugate keeps the real part 2.">C</li>
+        <li data-why="Point D is 2 to the left and 3 down, which is -2 - 3i. That is minus z. The conjugate keeps the real part 2 and changes only the sign of the imaginary part.">D</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:z^("*")} first.</li><li>{m:z^("*")=2-3i}: 2 across and 3 down.</li></ol>
+      <div class="solution"><p>{m:z^("*")=2-3i}, which is 2 across and 3 down. That is point B, the mirror image of A in the real axis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the answer back to the number</h2>
+    <p>So far you started with complex numbers and worked out a quotient, a product or a conjugate. You can also go the other way. You are told the result, and you find the number that gave it.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From two numbers to their quotient. Multiply the top and the bottom by the conjugate of the bottom, so that the bottom becomes real.</p><p>{m:frac(7+i, 1-i)=frac((7+i)(1+i), (1-i)(1+i))=frac(6+8i, 2)=3+4i}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the quotient to a number inside it. Multiply back: if {m:frac(z, w)=q}, then {m:z=q*w}. Or write {m:z=x+yi} and equate the real and imaginary parts.</p><p>If {m:frac(z, 1-i)=3+4i}, then {m:z=(3+4i)(1-i)=3-3i+4i-4i^2=7+i}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: undoing a division</h3>
+      <p>{m:frac(z, 1-i)=2+3i}. Find z.</p>
+      <ol class="steps">
+        <li>Multiply both sides by {m:1-i}: {m:z=(2+3i)(1-i)}.</li>
+        <li>Expand: {m:2-2i+3i-3i^2=2+i+3=5+i}.</li>
+      </ol>
+      <p>So {m:z=5+i}. Check by dividing: {m:frac(5+i, 1-i)=frac((5+i)(1+i), 2)=frac(4+6i, 2)=2+3i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the number that makes a product real</h3>
+      <p>Find the complex number w with {m:(2+i)w=5}.</p>
+      <ol class="steps">
+        <li>Divide both sides by {m:2+i}: {m:w=frac(5, 2+i)}.</li>
+        <li>Multiply the top and the bottom by {m:2-i}: {m:frac(5(2-i), 5)=2-i}.</li>
+      </ol>
+      <p>So {m:w=2-i}. It is the conjugate of {m:2+i}, because {m:(2+i)(2-i)=5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: building z from facts about z and its conjugate</h3>
+      <p>{m:z+z^("*")=6} and {m:z*z^("*")=13}. Find z.</p>
+      <ol class="steps">
+        <li>Write {m:z=x+yi}. Then {m:z+z^("*")=2x} and {m:z*z^("*")=x^2+y^2}.</li>
+        <li>{m:2x=6}, so {m:x=3}.</li>
+        <li>{m:9+y^2=13}, so {m:y^2=4} and {m:y=2} or {m:y=-2}.</li>
+      </ol>
+      <p>There are two numbers: {m:z=3+2i} or {m:z=3-2i}. They are a conjugate pair, so each one gives the same {m:z+z^("*")} and {m:z*z^("*")}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3-i" data-mode="complex">
+      <p class="qtext">{m:frac(z, 2+i)=1-i}. Find z. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:2+i}.</li><li>{m:z=(1-i)(2+i)}. Expand it.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/5-3i/5">You divided by {m:2+i}. The question divides z by {m:2+i}, so undo it by multiplying both sides by {m:2+i}.</li>
+        <li data-if="3+i">The expansion is {m:2+i-2i-i^2=2-i+1=3-i}. The imaginary part is {m:-i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=(1-i)(2+i)=2+i-2i-i^2=2-i+1=3-i}. Check: {m:frac(3-i, 2+i)=frac((3-i)(2-i), 5)=frac(5-5i, 5)=1-i}.</p></div>
+    </div>
+    <div class="q" data-answers="1-2i" data-mode="complex">
+      <p class="qtext">{m:z(1+2i)=5}. Find z. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Divide both sides by {m:1+2i}.</li><li>Multiply the top and the bottom of {m:frac(5, 1+2i)} by {m:1-2i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5-10i">You have not divided by the bottom. The bottom is {m:(1+2i)(1-2i)=1+4=5}.</li>
+        <li data-if="1+2i">Multiplying by {m:1+2i} again does not make the bottom real. Use the conjugate, {m:1-2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(5, 1+2i)=frac(5(1-2i), (1+2i)(1-2i))=frac(5-10i, 5)=1-2i}. Check: {m:(1-2i)(1+2i)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="4+3i, 4-3i" data-mode="complex">
+      <p class="qtext">{m:z+z^("*")=8} and {m:z*z^("*")=25}. Find z. There are two answers. Type them like 1+2i, 1-2i.</p>
+      <ol class="ladder"><li>Write {m:z=x+yi}. Then {m:z+z^("*")=2x} and {m:z*z^("*")=x^2+y^2}.</li><li>Find x first, then y. Is there more than one y?</li></ol>
+      <ul class="wrong">
+        <li data-if="4+3i;4-3i">That is one of the two numbers. {m:y^2=9}, so y can be 3 or {m:-3}. Give both.</li>
+      </ul>
+      <div class="solution"><p>{m:2x=8}, so {m:x=4}. {m:16+y^2=25}, so {m:y^2=9} and {m:y=3} or {m:y=-3}. So {m:z=4+3i} or {m:z=4-3i}.</p></div>
+    </div>
+    <div class="q" data-answers="1+3i, -1+3i" data-mode="complex">
+      <p class="qtext">{m:z-z^("*")=6i} and {m:z*z^("*")=10}. Find z. There are two answers. Type them like 1+2i, 1-2i.</p>
+      <ol class="ladder"><li>Write {m:z=x+yi}. Then {m:z-z^("*")=2yi} and {m:z*z^("*")=x^2+y^2}.</li><li>Find y first, then x.</li></ol>
+      <ul class="wrong">
+        <li data-if="1+3i;-1+3i">That is one of the two numbers. {m:x^2=1}, so x can be 1 or {m:-1}. Give both.</li>
+      </ul>
+      <div class="solution"><p>{m:2yi=6i}, so {m:y=3}. {m:x^2+9=10}, so {m:x^2=1} and {m:x=1} or {m:x=-1}. So {m:z=1+3i} or {m:z=-1+3i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:sqrt(-4)*sqrt(-9)=sqrt(36)=6}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The rule {m:sqrt(a)*sqrt(b)=sqrt(ab)} does not work when a and b are negative. The working should be {m:2i*3i=6i^2=-6}</li>
+        <li data-why="The square root of 36 is 6. The mistake is the step before it, where he joined two roots of negative numbers.">{m:sqrt(36)} is not 6</li>
+        <li data-why="The square root of -4 is 2i, because (2i) squared is -4. Writing the roots with i first is the safe way.">{m:sqrt(-4)} is not {m:2i}</li>
+      </ul>
+      <ol class="ladder"><li>Write each root with i first: {m:sqrt(-4)=2i} and {m:sqrt(-9)=3i}.</li><li>Then multiply.</li></ol>
+      <div class="solution"><p>{m:2i*3i=6i^2=-6}. Always write the square roots of negative numbers with i before you multiply.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> {m:(2+3i)^2=4+9i^2=4-9=-5}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She left out the middle term. {m:(2+3i)^2=4+12i+9i^2=-5+12i}</li>
+        <li data-why="9 i squared is 9 times -1, which is -9, so her last step is right. The mistake is the missing middle term.">{m:9i^2} should be {m:+9}</li>
+        <li data-why="The square of the first term is 2 squared, which is 4. That is correct. The mistake is the missing middle term.">{m:2^2} should not be {m:4}</li>
+      </ul>
+      <ol class="ladder"><li>{m:(2+3i)^2} means {m:(2+3i)(2+3i)}. Expand it with four terms.</li><li>Count the {m:i} terms you get.</li></ol>
+      <div class="solution"><p>{m:(2+3i)(2+3i)=4+6i+6i+9i^2=4+12i-9=-5+12i}. Her real part {m:-5} is right, but the imaginary part {m:12i} is missing.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> to work out {m:frac(5, 1+2i)}, multiply the top and the bottom by {m:1+2i}, because that makes the bottom real. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He needs the conjugate, {m:1-2i}. The bottom would become {m:(1+2i)^2=-3+4i}, which still has an i</li>
+        <li data-why="Multiplying the top and the bottom by the same number is multiplying by 1, so it does not change the value. That step is allowed.">Multiplying the top and the bottom by the same number changes the value</li>
+        <li data-why="The result can always be written as a + bi. The fraction is not a problem. The multiplier is.">The answer cannot be written as {m:a+bi}</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:(1+2i)(1+2i)}.</li><li>Is the result real?</li></ol>
+      <div class="solution"><p>{m:(1+2i)(1+2i)=1+4i+4i^2=-3+4i}, which has an i. With {m:1-2i}, {m:(1+2i)(1-2i)=1+4=5}, which is real. So {m:frac(5, 1+2i)=frac(5(1-2i), 5)=1-2i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:z=3+4i}, so {m:z*z^("*")=(3+4i)(3-4i)=9-16=-7}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The last term is {m:(4i)(-4i)=-16i^2=+16}. So {m:z*z^("*")=9+16=25}</li>
+        <li data-why="The conjugate of 3 + 4i is 3 - 4i. Changing the sign of the real part as well would give -z, not the conjugate.">The conjugate of {m:3+4i} is {m:-3-4i}</li>
+        <li data-why="Adding z and z star gives 6, a different thing. The product is what the question asks for, and Eve found the right product to work out.">She should have added {m:z} and {m:z^("*")}</li>
+      </ul>
+      <ol class="ladder"><li>Expand {m:(3+4i)(3-4i)} with four terms.</li><li>Work out {m:4i*(-4i)} carefully.</li></ol>
+      <div class="solution"><p>{m:(3+4i)(3-4i)=9-12i+12i-16i^2=9+16=25}. A number times its conjugate is never negative.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="14+5i" data-mode="complex">
+      <p class="qtext">Work out {m:(2-3i)(1+4i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Expand: {m:2+8i-3i-12i^2}.</li><li>{m:-12i^2=+12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10+5i">{m:-12i^2=-12*(-1)=+12}, so the real part is {m:2+12=14}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-3i)(1+4i)=2+8i-3i-12i^2=2+5i+12=14+5i}.</p></div>
+    </div>
+    <div class="q" data-answers="9/5-7i/5" data-mode="complex">
+      <p class="qtext">Work out {m:frac(5-i, 2+i)}. Type it like 1/5+3i/5.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:2-i}.</li><li>Top: {m:(5-i)(2-i)=10-5i-2i+i^2}. Bottom: {m:4+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9-7i">That is the top. Divide both parts by the bottom, 5.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:(5-i)(2-i)=10-5i-2i+i^2=9-7i}. Bottom: {m:(2+i)(2-i)=5}. The answer is {m:frac(9, 5)-frac(7, 5)i}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">Find the real part of {m:(1+2i)^2}. Type only the number.</p>
+      <ol class="ladder"><li>Expand {m:(1+2i)(1+2i)}.</li><li>{m:4i^2=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">{m:(2i)^2=4i^2=-4}, so the real part is {m:1-4=-3}.</li>
+        <li data-if="4">That is the imaginary part. The real part is {m:1-4=-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+2i)^2=1+4i+4i^2=-3+4i}. The real part is {m:-3}.</p></div>
+    </div>
+    <div class="q" data-answers="5+3i" data-mode="complex">
+      <p class="qtext">{m:z=2+i}. Work out {m:z^2+z^("*")}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Work out {m:z^2=(2+i)(2+i)} first.</li><li>{m:z^("*")=2-i}. Then add.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+4i">That is {m:z^2}. You also need to add {m:z^("*")=2-i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z^2=4+4i+i^2=3+4i}. {m:z^("*")=2-i}. The sum is {m:5+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="complex">
+      <p class="qtext">Simplify {m:i^42}. Type it like 3i, or -1.</p>
+      <ol class="ladder"><li>Divide 42 by 4. What is the remainder?</li><li>The powers go {m:i}, {m:-1}, {m:-i}, 1, and then repeat. A remainder of 2 is the second one.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">{m:42=4*10+2}. The remainder is 2, so {m:i^42=i^2=-1}.</li>
+        <li data-if="i;-i">The remainder is 2, not 1 or 3.</li>
+      </ul>
+      <div class="solution"><p>{m:42=4*10+2}, so {m:i^42=(i^4)^10*i^2=i^2=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="i" data-mode="complex">
+      <p class="qtext">Work out {m:frac(1+i, 1-i)}. Type it like 3-2i, or just i if the answer is i.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:(1+i)^2}. Bottom: {m:1+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2i">That is the top. Divide by the bottom, 2.</li>
+      </ul>
+      <div class="solution"><p>Top: {m:(1+i)(1+i)=1+2i+i^2=2i}. Bottom: {m:(1-i)(1+i)=2}. The answer is {m:frac(2i, 2)=i}.</p></div>
+    </div>
+    <div class="q" data-answers="5/2;2.5" data-mode="value">
+      <p class="qtext">Find the imaginary part of {m:frac(3+2i, 1-i)}. Type only the number, like 3/4.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:3+3i+2i+2i^2=1+5i}. Bottom: 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the imaginary part of the top. Divide by the bottom, 2.</li>
+        <li data-if="1/2;0.5">That is the real part. The imaginary part is the number that multiplies i.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3+2i, 1-i)=frac((3+2i)(1+i), 2)=frac(1+5i, 2)=frac(1, 2)+frac(5, 2)i}. The imaginary part is {m:frac(5, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-5+5i" data-mode="complex">
+      <p class="qtext">Work out {m:3(1+i)-2(4-i)}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Expand each bracket: {m:3+3i} and {m:-8+2i}.</li><li>{m:-2*(-i)=+2i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5+i">{m:-2(4-i)=-8+2i}. The imaginary parts are {m:3i+2i=5i}.</li>
+      </ul>
+      <div class="solution"><p>{m:3(1+i)=3+3i} and {m:2(4-i)=8-2i}. So {m:3+3i-8+2i=-5+5i}.</p></div>
+    </div>
+    <div class="q" data-answers="-2-2i" data-mode="complex">
+      <p class="qtext">{m:z=1-i}. Work out {m:z^3}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Find {m:z^2} first, then multiply by z.</li><li>{m:z^2=(1-i)(1-i)=1-2i+i^2=-2i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2+2i">That is {m:(1+i)^3}. Here {m:z=1-i}: {m:-2i(1-i)=-2i+2i^2=-2-2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z^2=1-2i+i^2=-2i}. Then {m:z^3=-2i(1-i)=-2i+2i^2=-2-2i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
+    <div class="q" data-answers="-2+2sqrt(3)i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:z=1+sqrt(3)i}. Find {m:z^2}, giving your answer in the form {m:a+bi} with a and b exact. Type it like 3-2sqrt(5)i.</p>
+      <ol class="ladder"><li>Expand {m:(1+sqrt(3)i)(1+sqrt(3)i)}.</li><li>{m:(sqrt(3)i)^2=3i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4+2sqrt(3)i">{m:(sqrt(3)i)^2=3i^2=-3}, not {m:+3}. The real part is {m:1-3=-2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z^2=1+2sqrt(3)i+(sqrt(3)i)^2=1+2sqrt(3)i-3=-2+2sqrt(3)i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for expanding with three terms, including the middle term {m:2sqrt(3)i}</li>
+          <li><b>A1</b> for {m:-2+2sqrt(3)i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:z*z^("*")}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z^("*")=1-sqrt(3)i}.</li><li>Use {m:(a+bi)(a-bi)=a^2+b^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is {m:1-3}. {m:z*z^("*")=a^2+b^2}, with a plus sign, so {m:1+3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z*z^("*")=(1+sqrt(3)i)(1-sqrt(3)i)=1+3=4}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:(1+sqrt(3)i)(1-sqrt(3)i)}, or {m:1^2+(sqrt(3))^2}</li>
+          <li><b>A1</b> for 4</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/4-sqrt(3)i/4" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Write {m:frac(1, z)} in the form {m:a+bi}, with a and b exact. Type it like 1/5-sqrt(2)i/5.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:z^("*")}.</li><li>The bottom is {m:z*z^("*")}, which you found in part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="1-sqrt(3)i">That is {m:z^("*")}. Divide by the bottom, 4.</li>
+        <li data-if="1/4+sqrt(3)i/4">The top is {m:z^("*")=1-sqrt(3)i}. The imaginary part is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, z)=frac(z^("*"), z*z^("*"))=frac(1-sqrt(3)i, 4)=frac(1, 4)-frac(sqrt(3), 4)i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for multiplying the top and the bottom by {m:1-sqrt(3)i}</li>
+          <li><b>A1</b> for the denominator 4</li>
+          <li><b>A1</b> for {m:frac(1, 4)-frac(sqrt(3), 4)i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5-i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:z_1=3+2i} and {m:z_2=1-i}. Find {m:z_1*z_2}. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Expand {m:(3+2i)(1-i)}.</li><li>{m:-2i^2=+2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5+i">The imaginary part is {m:-3i+2i=-i}. It is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(3+2i)(1-i)=3-3i+2i-2i^2=3-i+2=5-i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for expanding all four terms</li>
+          <li><b>A1</b> for {m:5-i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/2+5i/2" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:frac(z_1, z_2)}, in the form {m:a+bi}. Type it like 1/5+3i/5.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}, the conjugate of {m:z_2}.</li><li>Top: {m:(3+2i)(1+i)}. Bottom: {m:1+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1+5i">That is the top. Divide both parts by the bottom, 2.</li>
+        <li data-if="5/2+i/2">The top is {m:3+3i+2i+2i^2=1+5i}. The real part is {m:3-2=1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(3+2i, 1-i)=frac((3+2i)(1+i), (1-i)(1+i))=frac(3+3i+2i+2i^2, 2)=frac(1+5i, 2)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for multiplying the top and the bottom by {m:1+i}</li>
+          <li><b>A1</b> for the top {m:1+5i} and the bottom 2</li>
+          <li><b>A1</b> for {m:frac(1, 2)+frac(5, 2)i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:"Im"~(z_1^2)}, the imaginary part of {m:z_1^2}. Type only the number.</p>
+      <ol class="ladder"><li>Expand {m:(3+2i)(3+2i)}.</li><li>Do not forget the middle term.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the imaginary part of {m:z_1} squared on its own. The middle term gives {m:6i+6i=12i}.</li>
+        <li data-if="6">There are two middle terms, {m:6i} and {m:6i}. Together they make {m:12i}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z_1^2=9+6i+6i+4i^2=5+12i}. The imaginary part is 12.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for expanding {m:(3+2i)^2} with the middle terms</li>
+          <li><b>A1</b> for 12</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-36" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The quadratic equation {m:x^2-4x+13=0} has discriminant {m:b^2-4ac}. Find its value. Type only the number.</p>
+      <ol class="ladder"><li>{m:a=1}, {m:b=-4}, {m:c=13}.</li><li>{m:b^2=16} and {m:4ac=52}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">The discriminant is {m:16-52}, which is negative. Keep the sign.</li>
+        <li data-if="-4">{m:4ac=4*1*13=52}, not 13.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:b^2-4ac=(-4)^2-4*1*13=16-52=-36}. The discriminant is negative, so the equation has no real solutions.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:(-4)^2-4*1*13}</li>
+          <li><b>A1</b> for {m:-36}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] {m:z=2+3i}. Work out {m:z^2-4z+13}. Type the answer like 3-2i, or just the number if it is real.</p>
+      <ol class="ladder"><li>Work out {m:z^2=(2+3i)^2} first.</li><li>Then {m:-4z=-8-12i}. Add 13 and collect.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10+24i">The middle term of {m:(2+3i)^2} is {m:12i}, and {m:-4z} has an imaginary part {m:-12i}. They cancel.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z^2=4+12i+9i^2=-5+12i}. {m:-4z=-8-12i}. So {m:z^2-4z+13=(-5-8+13)+(12-12)i=0}. So {m:z=2+3i} is a solution of {m:x^2-4x+13=0}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:z^2=-5+12i}</li>
+          <li><b>M1</b> for {m:-4z=-8-12i}</li>
+          <li><b>A1</b> for 0</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Now take {m:w=2-3i}, the conjugate of z. Work out {m:w^2-4w+13}. Type the answer like 3-2i, or just the number if it is real.</p>
+      <ol class="ladder"><li>Work out {m:w^2=(2-3i)^2}.</li><li>Then {m:-4w=-8+12i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10">The imaginary parts are {m:-12i} and {m:+12i}. They cancel, and the real parts are {m:-5-8+13=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:w^2=4-12i+9i^2=-5-12i}. {m:-4w=-8+12i}. So {m:w^2-4w+13=(-5-8+13)+(-12+12)i=0}. So the conjugate {m:2-3i} is also a solution. The next topic explains why this happens for every quadratic with real coefficients.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:w^2=-5-12i}</li>
+          <li><b>M1</b> for {m:-4w=-8+12i}</li>
+          <li><b>A1</b> for 0</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2+2i" data-mode="complex" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] {m:z=x+yi}, where x and y are real, and {m:3z-z^("*")=4+8i}. Find z. Type it like 3-2i.</p>
+      <ol class="ladder"><li>Write {m:z^("*")=x-yi}, and work out {m:3z-z^("*")} in terms of x and y.</li><li>Equate the real parts and the imaginary parts.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+4i">{m:4yi=8i} gives {m:y=2}. The number is {m:x+yi}, with {m:y=2}, not {m:4y}.</li>
+        <li data-if="4+2i">{m:2x=4}, so {m:x=2}. The 4 is the right-hand side, not x.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3z-z^("*")=3x+3yi-x+yi=2x+4yi}. Real parts: {m:2x=4}, so {m:x=2}. Imaginary parts: {m:4y=8}, so {m:y=2}. So {m:z=2+2i}. Check: {m:3(2+2i)-(2-2i)=6+6i-2+2i=4+8i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for writing {m:z=x+yi} and {m:z^("*")=x-yi}</li>
+          <li><b>A1</b> for {m:2x+4yi}</li>
+          <li><b>M1</b> for equating real and imaginary parts</li>
+          <li><b>A1</b> for {m:z=2+2i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence find {m:frac(z, z^("*"))}, in the form {m:a+bi}. Type it like 3-2i, or just i if the answer is i.</p>
+      <ol class="ladder"><li>{m:z=2+2i} and {m:z^("*")=2-2i}.</li><li>Multiply the top and the bottom by the conjugate of the bottom, which is {m:2+2i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8i">That is the top. The bottom is {m:(2-2i)(2+2i)=8}, so divide by 8.</li>
+        <li data-if="1">z and its conjugate are not equal, so the quotient is not 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(2+2i, 2-2i)=frac((2+2i)^2, (2-2i)(2+2i))=frac(4+8i+4i^2, 8)=frac(8i, 8)=i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for multiplying the top and the bottom by {m:2+2i}</li>
+          <li><b>A1</b> for the top {m:8i} and the bottom 8</li>
+          <li><b>A1</b> for {m:i}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why i is allowed.</b> A complex number is a pair of real numbers, a and b. Add the pairs part by part, and multiply them by the rule {m:(a, b)(c, d)=(ac-bd, ad+bc)}. This is exactly what you get by expanding brackets and writing {m:i^2=-1}. So nothing contradicts the usual rules of arithmetic. The numbers {m:(a, 0)} behave exactly like the real number a, and {m:(0, 1)} squares to {m:(-1, 0)}.</li>
+      <li><b>Equal parts.</b> Suppose {m:a+bi=c+di} with real a, b, c, d. Then {m:a-c=(d-b)i}. If {m:d} were not equal to {m:b}, you could divide to get {m:i=frac(a-c, d-b)}, a real number. No real number squares to {m:-1}, so {m:d=b}. Then {m:a=c} too.</li>
+      <li><b>A number times its conjugate.</b> {m:(a+bi)(a-bi)} is a difference of two squares: {m:a^2-(bi)^2=a^2-b^2i^2=a^2+b^2}. It is zero only when {m:a=0} and {m:b=0}, that is, only for the number 0. So you can always divide by a number that is not 0.</li>
+      <li><b>Division.</b> Multiplying the top and the bottom by the same number is multiplying by 1. Choosing the conjugate of the bottom makes the new bottom real, so the answer splits into a real part and an imaginary part.</li>
+      <li><b>The conjugate of a product.</b> {m:(a+bi)(c+di)=(ac-bd)+(ad+bc)i}, whose conjugate is {m:(ac-bd)-(ad+bc)i}. And {m:(a-bi)(c-di)=ac-adi-bci+bdi^2=(ac-bd)-(ad+bc)i}. They are the same, so {m:(zw)^("*")=z^("*")w^("*")}. The same works for sums.</li>
+      <li><b>Powers of i.</b> {m:i^4=(i^2)^2=1}. So every four steps the powers repeat, and only the remainder on dividing by 4 matters.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing the imaginary part as {m:bi}. For {m:3-5i}, {m:"Im"~z=-5}, not {m:-5i}.</li>
+      <li>Using {m:sqrt(a)*sqrt(b)=sqrt(ab)} with negative numbers. Write each root with i first.</li>
+      <li>Leaving {m:i^2} in an answer. Replace it by {m:-1} and collect.</li>
+      <li>Squaring {m:(a+bi)^2} as {m:a^2+b^2i^2}. There is a middle term, {m:2abi}.</li>
+      <li>Not changing both signs when you subtract a bracket.</li>
+      <li>Changing the sign of the real part as well when you take the conjugate. Only the imaginary part changes.</li>
+      <li>Multiplying the denominator by itself instead of by its conjugate.</li>
+      <li>Working out the new denominator as {m:a^2-b^2}. It is {m:a^2+b^2}, because {m:-b^2i^2=+b^2}.</li>
+      <li>Forgetting to divide <i>both</i> parts of the top by the new denominator.</li>
+      <li>Typing {m:2i/3} as 2/3i. Type 2i/3 or (2/3)i.</li>
+      <li>Writing {m:z_1<z_2} for complex numbers that are not real. They cannot be put in order, so do not use {m:<} or {m:>} between them. You can compare their real parts, which are real.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="complex-arithmetic">
+      <li><label><input type="checkbox"> use {m:i^2=-1} to write the square root of a negative number with i, and to simplify powers of i</label></li>
+      <li><label><input type="checkbox"> write a complex number as {m:a+bi}, and say its real part and its imaginary part</label></li>
+      <li><label><input type="checkbox"> add and subtract complex numbers, and multiply them by a real number</label></li>
+      <li><label><input type="checkbox"> multiply two complex numbers, and square one, replacing {m:i^2} by {m:-1}</label></li>
+      <li><label><input type="checkbox"> write down the complex conjugate, and use {m:z*z^("*")=a^2+b^2}</label></li>
+      <li><label><input type="checkbox"> divide one complex number by another using the conjugate of the denominator</label></li>
+      <li><label><input type="checkbox"> equate real parts and imaginary parts to find unknown numbers, including {m:z=x+yi} when the equation has {m:z^("*")} in it</label></li>
+      <li><label><input type="checkbox"> plot a complex number on an Argand diagram, and show its conjugate as a reflection in the real axis</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
