@@ -122,7 +122,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('the next term is {m:(k+1)2^(k+1)}', 4 * 2 ** 4, [3 * 2 ** 3, 4 * 2 ** 3]);
   expectNumber('Work out {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)}', sumTo(3, (r) => 1 / (r * (r + 1))), [1 / 12, 1 / 2 + 1 / 3 + 1 / 4]);
   expectNumber('{m:frac(2, 3)+frac(1, 12)}', 2 / 3 + 1 / 12, [(2 + 1) / (3 + 12)]);
-  expectNumber('{m:sum(r=1, n)3^(r-1)=frac(3^n-1, 2)}. Work out', sumTo(4, (r) => 3 ** (r - 1)), [81 / 2, 81 - 1 / 2]);
+  expectNumber('{m:sum(r=1, n)3^(r-1)=frac(3^n-1, 2)}. Work out', sumTo(4, (r) => 3 ** (r - 1)), [81 / 2, 81 / 2 - 1]);
   expectConstant('{m:(k-1)+(k+1)=c*k}', (c, k) => (k - 1) + (k + 1) - c * k, 2, [1, 0]);
   // lesson 4
   expectNumber('Work out {m:frac(f(2), 6)}', (7 ** 2 - 1) / 6, [7 ** 2 - 1]);
