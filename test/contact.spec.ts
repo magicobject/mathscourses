@@ -156,10 +156,10 @@ test.describe('the page', () => {
     expect(api.calls).toEqual([]);
   });
 
-  test('the page is noindex while its gate is closed and stores nothing on the device', async ({ page }) => {
+  test('the page can be indexed now its gate is open (5 Dec 2026), and stores nothing on the device', async ({ page }) => {
     await installApi(page);
     await page.goto(PATH);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await fillValid(page);
     await replyBox(page).fill('pat@example.com');
     const stored = await page.evaluate(() => ({ local: Object.keys(window.localStorage), session: Object.keys(window.sessionStorage), cookie: document.cookie }));

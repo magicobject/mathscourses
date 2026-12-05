@@ -1,6 +1,6 @@
 # "I want to know more" panels for every course (plan, 3 Dec 2026)
 
-The GCSE book already has an optional **"I want to know more"** panel on all 43 live topics (see `docs/gcse-extension-plan.md` for its history and rules). This plan carries the same idea to the A-level, KS3 and KS2 books. This PR is the infrastructure only: **no panel content is written yet**. The content comes in batches, listed below.
+The GCSE book already has an optional **"I want to know more"** panel on all 43 live topics (see `docs/gcse-extension-plan.md` for its history and rules). This plan carries the same idea to the A-level, KS3 and KS2 books. **Status (checked 5 Dec 2026): done.** Every course now has a panel on every live topic (A-level 47, KS3 94 units, KS2 115 missions), and each coverage flag is on, so the build fails on a missing panel. The sections below describe the design and the order the batches were written in; what remains is the maths accuracy check (review rule 1) for any panel not yet checked.
 
 ## What a panel is
 A closed `<details class="know-more">` box near the end of a topic page. It is extra reading and one or more puzzles for students who want more. Nothing in it is needed for the course, it is not narrated by Listen, it is left out of print and Word editions, and opening it stores nothing.
@@ -18,13 +18,13 @@ A puzzle in a panel is **not a question**. It has no marks, no "Help, I'm stuck!
 | Course | Entry | Coverage flag |
 |---|---|---|
 | GCSE | `src/book/extensions.mjs` (`EXTENSIONS`, one object) | always on |
-| A-level | `src/book/alevel/extensions.mjs` (`EXTENSIONS`, one object, empty today) | `ENFORCE_COVERAGE` in the same file |
+| A-level | `src/book/alevel/extensions.mjs` (`EXTENSIONS`, one object, all 47 topics) | `ENFORCE_COVERAGE` in the same file |
 | KS3 | `src/book/ks3/units/<id>/more.mjs` exporting `MORE` | `ENFORCE_KNOW_MORE` in `src/book/ks3/load.mjs` |
 | KS2 | `src/book/ks2/missions/<id>/more.mjs` exporting `MORE` | `ENFORCE_KNOW_MORE` in `src/book/ks2/load.mjs` |
 
 KS2 and KS3 use one file per unit (like their pages) so a batch PR only adds files and never edits a shared one, which avoids the merge conflicts the A-level book once had. The A-level and GCSE books keep one file because their panels are written by strand in a few big PRs.
 
-All three flags are `false` now. **The final batch of each course turns its flag on**, so from then on a live topic with no panel fails the build.
+All three flags are `true` now (`ENFORCE_COVERAGE` for A-level, `ENFORCE_KNOW_MORE` for KS3 and KS2), so a live topic with no panel fails the build.
 
 ## Fields by age group
 All text fields are HTML paragraphs or strings; `{term:...}` and (A-level) `{m:...}` shorthands work. Every claim must be checkable. Avoid the word "just".
@@ -69,7 +69,7 @@ A KS2 entry with an `alevel`, `gcse`, `deeper` or `subjects` key fails the build
 - **Print and Word:** `public/css/book.css` hides `.know-more` in print, and the print and Word walker skips whatever print CSS hides. Panel styles live in `book.css`, which every course loads.
 - **Third parties:** none. The existing "no third-party requests" tests apply to every page.
 
-## Order of work (content, in later PRs)
+## Order of work (content; all batches are written)
 One PR per batch. Each batch: an author agent writes the entries, a different agent does the maths accuracy check, `ux-designer` looks at one panel per course in the first batch, tests green. Each batch also adds the `{know-more}` marker to its pages.
 
 | Course | Batches | Order |

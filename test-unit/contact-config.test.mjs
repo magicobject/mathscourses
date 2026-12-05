@@ -32,10 +32,10 @@ const walk = (directory, wanted) => readdirSync(directory).flatMap((name) => {
 
 // ---------- the go-live gate (C4) ----------
 
-test('C4: the contact page ships closed, behind its own gate, in its own file', () => {
-  assert.equal(CONTACT_SENDING_APPROVED, false);
+test('C4: the contact page is open (owner decision, 5 Dec 2026), behind its own gate, in its own file', () => {
+  assert.equal(CONTACT_SENDING_APPROVED, true);
   assert.equal(gateConstant, CONTACT_SENDING_APPROVED, 'the Worker reads the same value the build reads');
-  assert.match(read('worker/contact-sending-approved.mjs'), /^export const CONTACT_SENDING_APPROVED = false;$/m);
+  assert.match(read('worker/contact-sending-approved.mjs'), /^export const CONTACT_SENDING_APPROVED = true;$/m);
   assert.notEqual(read('worker/contact-sending-approved.mjs'), read('worker/sending-approved.mjs'));
   assert.ok(!/export const CONTACT_/.test(read('worker/sending-approved.mjs')) && !/export const FEEDBACK_/.test(read('worker/contact-sending-approved.mjs')), 'two gates, kept apart');
 });
@@ -194,7 +194,7 @@ test('C5: a <noscript> says what else to do when JavaScript is off', () => {
 
 test('C5: the page is kept out of search results until its own gate is open, and nothing links to it before then', () => {
   assert.equal(/<meta name="robots" content="noindex, nofollow">/.test(contactHtml), !CONTACT_SENDING_APPROVED);
-  if (!CONTACT_SENDING_APPROVED) assert.ok(!read('public/sitemap.xml').includes('contact.html'), 'not in the sitemap');
+  assert.equal(read('public/sitemap.xml').includes('<loc>https://mathscourses.uk/contact.html</loc>'), CONTACT_SENDING_APPROVED, 'in the sitemap exactly when the gate is open');
   assert.match(contactHtml, /<link rel="canonical" href="https:\/\/mathscourses\.uk\/contact\.html">/);
 });
 
