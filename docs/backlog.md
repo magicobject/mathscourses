@@ -121,3 +121,10 @@ Not started. **When we start building it, review all these ideas first** (with t
 - **Interactives:** drag-into-Euler-diagram, truth table builder, logic gate playground with a bulb, "Valid or fallacy?" sorter with wrong-answer messages, Knights and Knaves generator.
 - **Watch-outs:** the everyday "if" often means "only if" (tidy your room → pudding); spoken "or" is often exclusive, so introduce XOR deliberately; words before symbols, ∧ ∨ ¬ → in KS3 only; the maths accuracy gate applies (truth table keys are easy to get subtly wrong).
 - **Suggested first step:** a one-topic pilot (the four sheep cases, an Euler diagram and a sorter) to test the format before committing to a course.
+
+## Idea: a Key Stage 1 course that gets pupils hooked on maths for life (decision, 5 Dec 2026)
+Design an amazing, really engaging KS1 course (Years 1 and 2, ages 5 to 7) for the National Curriculum, so that pupils love maths from the start and stay hooked for life. Design first, no code yet.
+- **Start with a design round:** business-analyst spec, then architect and ux-designer reviews (and security-architect, as the youngest users yet). Look at what the KS2 course already does (missions, stickers, the counters tool and its Flip it button, Listen) and what needs to change for children who are still learning to read.
+- **Questions for the design:** almost no reading needed (Listen on by default, pictures and spoken instructions); big touch targets; play-based "missions" with characters and stories; concrete, then pictures, then symbols; lots of hands-on tools (counters, ten frames, number tracks, part-whole models, shapes); gentle rewards that celebrate effort and never punish mistakes; short sessions; a grown-up's page for each mission.
+- **Children's data:** the same rules as every course, nothing leaves the device, no accounts, no third-party requests.
+- **Suggested first step:** a one-mission pilot (for example counting to 10 with a ten frame) tested with real children before committing to the whole course.
