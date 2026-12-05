@@ -348,6 +348,8 @@ export function complexFeedback(input, answers, close) {
   if (typed.values.length === 2 && single.length > 0 && typed.values.every((value) => value.strict && value.im === 0 && !/i/.test(value.text))) {
     return 'A complex number is written with i, like 3 - 2i, not as a pair of numbers.';
   }
+  if (typed.values.length > 1 && single.length === 0 && typed.values.every((value) => value.strict) && !keys.some((key) => sameValues(typed.values, key.values, close))) return 'Not yet. Check each number in your list, and make sure you have given all of them.';
+  if (typed.values.length === 1 && single.length === 0 && typed.values[0].strict) return 'Not yet. This question has more than one answer: give them all, in any order.';
   if (typed.values.length !== 1 || single.length === 0) return null;
   const [mine] = typed.values;
   if (!mine.strict) {
@@ -361,5 +363,5 @@ export function complexFeedback(input, answers, close) {
     if (mine.im === 0 && key.im !== 0 && close(mine.re, key.re)) return 'That is only the real part. The answer has an i part as well.';
     if (mine.re === 0 && key.re !== 0 && close(mine.im, key.im)) return 'That is only the i part. The answer has a real part as well.';
   }
-  return null;
+  return 'That is in the right form but not the right value. Try the clue.';
 }

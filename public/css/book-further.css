@@ -69,3 +69,17 @@
 .mx-nearly + .mx-symbol{color:#7a4a00;}
 .mx-wrong + .mx-symbol{color:var(--c-oops);}
 @media (forced-colors:active){.mx-cell{border-color:CanvasText;}.mx-cell.mx-wrong{border-width:4px;}}
+
+/* An example of what to type ("3-2i") never breaks at its minus sign. */
+.typed{white-space:nowrap;}
+
+/* Argand diagrams: larger labels and points, firmer whole-unit gridlines, and a figure beside a question as wide as the column allows. */
+.graph-svg.argand .svg-t{font-size:30px;}
+.graph-svg.argand .svg-t.small{font-size:26px;}
+.graph-svg.argand .pt{r:10px;stroke-width:3;}
+.graph-svg.argand .grid{stroke:var(--ink-soft);stroke-opacity:.4;stroke-width:1.5;}
+.qfig svg.graph-svg.argand,.exam-section .qfig svg.graph-svg.argand{width:100%;max-width:560px;height:auto;}
+@media (max-width:640px){
+  .graph-svg.argand .svg-t{font-size:32px;}
+  .graph-svg.argand .svg-t.small{font-size:28px;}
+}

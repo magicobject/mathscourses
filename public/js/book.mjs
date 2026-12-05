@@ -4,16 +4,16 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates } from './book-answer.mjs?m=51';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates } from './book-answer.mjs?m=52';
 import { createMatrixGrid } from './book-matrix-grid.mjs?m=2';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=54';
-import { enhanceFaded } from './book-blanks.mjs?m=51';
+import { enhanceFaded } from './book-blanks.mjs?m=52';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=41';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
-import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=42';
+import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=43';
 
 const REVIEW = isReviewMode(window.location.search);
 
@@ -367,7 +367,7 @@ export function enhanceQuestion(q, index) {
     const symbols = el('div', { class: 'sym-row', role: 'group', 'aria-label': 'Symbol keys' });
     const symbolList = [['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['%', 'percent']];
     // A complex answer is typed with i, plus and minus, and a fraction bar: no percent key, and a key for i.
-    if (mode === 'complex') symbolList.splice(0, symbolList.length, ['i', 'the imaginary unit i'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point']);
+    if (mode === 'complex') symbolList.splice(0, symbolList.length, ['i', 'the imaginary unit i'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['(', 'open bracket'], [')', 'close bracket'], ['sqrt(', 'sqrt, the square root']);
     // A matrix entry is a whole number, a fraction, a decimal or a surd: minus, fraction bar and decimal point, typed into the box that has focus.
     if (mode === 'matrix') symbolList.splice(0, symbolList.length, ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point']);
     if (answers.some((a) => a.includes('^'))) symbolList.push(['^', 'power']);
