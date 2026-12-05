@@ -13,7 +13,7 @@ The book lives at `/courses/a-level/` (early preview since 26 Nov 2026, at the o
 | Figures | hand-written SVG | **generated** by `src/book/alevel/figure-lib.mjs`, one file per topic (below) |
 | Source | `src/book/topics.mjs`, `glossary.mjs`, `src/pages/courses/gcse/` | `src/book/alevel/topics.mjs`, `glossary.mjs`, `figures/`, `src/pages/courses/a-level/` |
 | Build | `scripts/build.mjs` | `scripts/build-alevel.mjs` (run by `npm run build`) |
-| Progress key | `wm-gcse-v1` | `wm-a-level-v1`, kept separate |
+| Progress key | `mc-gcse-v1` | `mc-a-level-v1`, kept separate |
 
 ## Add a topic
 
@@ -101,7 +101,7 @@ Every topic page is `<main ... data-calc="scientific">` (and nothing else on the
 
 - No Listen button, no recorded audio, no speech code reachable from an A-level page, and no `data-say` attribute. The tests fail if any appears.
 - No third-party request from any page (no fonts, no CDN, no embeds). A test fails if one is made.
-- Progress is `localStorage` only, key `wm-a-level-v1`. Progress is never sent anywhere; the only thing sent is what a visitor chooses to send through the page feedback box and quick rating (`docs/specs/page-feedback-form.md`). Any feature that would send data needs `security-architect` and `security-engineer` first.
+- Progress is `localStorage` only, key `mc-a-level-v1`. Progress is never sent anywhere; the only thing sent is what a visitor chooses to send through the page feedback box and quick rating (`docs/specs/page-feedback-form.md`). Any feature that would send data needs `security-architect` and `security-engineer` first.
 
 ## Accuracy gate
 

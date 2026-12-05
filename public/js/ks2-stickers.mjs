@@ -3,11 +3,11 @@
 // nothing else. Nothing is sent anywhere. There are no streaks, timers, scores against other children or surprise
 // rewards: a sticker is earned by finishing, and every finished mission earns exactly one (docs/ks2-plan.md section 4).
 //
-// The stickers have their own key (not wm-ks2-v1) because book.mjs owns that key and rewrites it from its own memory
+// The stickers have their own key (not mc-ks2-v1) because book.mjs owns that key and rewrites it from its own memory
 // on every save, which would wipe anything added to it from here.
 
-export const STICKER_KEY = 'wm-ks2-stickers-v1';
-export const PROGRESS_KEY = 'wm-ks2-v1';
+export const STICKER_KEY = 'mc-ks2-stickers-v1';
+export const PROGRESS_KEY = 'mc-ks2-v1';
 const MISSION_ID = /^y[3-6]-[a-z0-9-]+$/;
 const MAX_STICKERS = 300;
 

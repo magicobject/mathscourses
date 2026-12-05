@@ -34,7 +34,7 @@ export const SITE_ORIGIN = SITE_ORIGIN_FROM_CONFIG;
 export const FEEDBACK_FROM_ADDRESS = `feedback@${SITE_HOST}`;
 
 /** The one browser-side memory key (spec AC65): page path to the rating chosen. Nothing else is stored. */
-export const RATING_STORAGE_KEY = 'wm-page-rating-v1';
+export const RATING_STORAGE_KEY = 'mc-page-rating-v1';
 
 /** The wording used for each rating (the page, the email and the digest). */
 export const RATING_LABELS = /** @type {const} */ ({ happy: 'Happy', 'not-sure': 'Not sure', unhappy: 'Unhappy' });

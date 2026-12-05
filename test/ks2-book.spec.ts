@@ -67,7 +67,7 @@ test('the parents and teachers pages are public: in the sitemap, indexable, link
 test('the parents page names the real storage keys, and the teachers page links every year key', async ({ page }) => {
   await page.goto('/courses/ks2/parents.html');
   const text = await page.locator('main').innerText();
-  for (const name of ['wm-ks2-v1', 'wm-ks2-read', 'online']) expect(text).toContain(name);
+  for (const name of ['mc-ks2-v1', 'mc-ks2-read', 'online']) expect(text).toContain(name);
   await page.goto('/courses/ks2/teachers.html');
   for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
   expect(await page.locator('[data-mission]').count()).toBe(ALL.length);
@@ -478,7 +478,7 @@ async function openAlmostFinished(page: import('@playwright/test').Page) {
   const ids = await page.locator('.q[data-qid]').evaluateAll((qs) => qs
     .filter((q) => !q.closest('section')?.querySelector('h2')?.textContent?.trim().startsWith('Challenge'))
     .map((q) => (q as HTMLElement).dataset.qid as string));
-  await page.evaluate((done) => window.localStorage.setItem('wm-ks2-v1', JSON.stringify({ done })), Object.fromEntries(ids.slice(1).map((id) => [id, 1])));
+  await page.evaluate((done) => window.localStorage.setItem('mc-ks2-v1', JSON.stringify({ done })), Object.fromEntries(ids.slice(1).map((id) => [id, 1])));
   await page.reload();
   return ids;
 }
@@ -511,7 +511,7 @@ test('finishing a mission earns its sticker: a message, confetti when motion is 
   await expect(confetti).toHaveCount(1);
   expect(await confetti.evaluate((el) => [el.getAttribute('aria-hidden'), getComputedStyle(el).pointerEvents])).toEqual(['true', 'none']);
   expect(await confetti.locator('.ks2-confetti-piece').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('ks2-confetti-fall');
-  expect(await page.evaluate(() => JSON.parse(window.localStorage.getItem('wm-ks2-stickers-v1') ?? '{}').earned)).toEqual([STICKER_MISSION]);
+  expect(await page.evaluate(() => JSON.parse(window.localStorage.getItem('mc-ks2-stickers-v1') ?? '{}').earned)).toEqual([STICKER_MISSION]);
   // Back later: the sticker is still there and nothing celebrates a second time.
   await page.reload();
   await expect(page.locator('.ks2-sticker-panel')).toContainText('won its sticker');
@@ -522,7 +522,7 @@ test('a mission that is not finished earns nothing, and the Challenge is not req
   await page.goto(`/courses/ks2/${STICKER_MISSION}.html`);
   await expect(page.locator('.ks2-sticker-panel')).toContainText(/except the Challenge|the Challenge is extra/i);
   await expect(page.locator('.ks2-sticker-panel')).not.toContainText('won its sticker');
-  expect(await page.evaluate(() => window.localStorage.getItem('wm-ks2-stickers-v1'))).toBeNull();
+  expect(await page.evaluate(() => window.localStorage.getItem('mc-ks2-stickers-v1'))).toBeNull();
   await openAlmostFinished(page);
   const challenge = page.locator('section.ckw', { has: page.getByRole('heading', { name: 'Challenge' }) }).locator('.q');
   expect(await challenge.count()).toBeGreaterThan(0);
@@ -542,7 +542,7 @@ test('with reduced motion there is no confetti at all, only the static message',
 
 test('the hub fills finished missions with colour and shows the sticker collection; Start again clears it', async ({ page }) => {
   await page.goto('/courses/ks2/');
-  await page.evaluate((id) => window.localStorage.setItem('wm-ks2-stickers-v1', JSON.stringify({ earned: [id, '<img src=x>', 'y9-nope'] })), STICKER_MISSION);
+  await page.evaluate((id) => window.localStorage.setItem('mc-ks2-stickers-v1', JSON.stringify({ earned: [id, '<img src=x>', 'y9-nope'] })), STICKER_MISSION);
   await page.reload();
   const section = page.locator('#my-stickers');
   await expect(section.getByRole('heading', { name: 'My stickers' })).toBeVisible();
@@ -566,7 +566,7 @@ test('the hub fills finished missions with colour and shows the sticker collecti
   await expect(page.locator('nav[aria-label="Jump to a year"] a[href="#my-stickers"]')).toHaveText('My stickers');
   await expect(page.locator('.ks2-map-hint')).toHaveText('Finish a mission to colour in its card.');
   // Clear my stickers and answers: a two-step in the page (no pop-up). "No" keeps everything; "Yes" clears both keys.
-  await page.evaluate(() => window.localStorage.setItem('wm-ks2-v1', JSON.stringify({ done: { 'y3-compare-order-1': 1 } })));
+  await page.evaluate(() => window.localStorage.setItem('mc-ks2-v1', JSON.stringify({ done: { 'y3-compare-order-1': 1 } })));
   page.on('dialog', (dialog) => { throw new Error(`unexpected pop-up: ${dialog.message()}`); });
   await expect(section).toContainText('This only changes this device. A grown-up may want to do this.');
   await section.getByRole('button', { name: 'Clear my stickers and answers' }).click();
@@ -577,7 +577,7 @@ test('the hub fills finished missions with colour and shows the sticker collecti
   await expect(section.getByRole('button', { name: 'Clear my stickers and answers' })).toBeFocused();
   await section.getByRole('button', { name: 'Clear my stickers and answers' }).click();
   await Promise.all([page.waitForNavigation(), section.getByRole('button', { name: 'Yes, delete them' }).click()]);
-  expect(await page.evaluate(() => [window.localStorage.getItem('wm-ks2-stickers-v1'), window.localStorage.getItem('wm-ks2-v1')])).toEqual([null, null]);
+  expect(await page.evaluate(() => [window.localStorage.getItem('mc-ks2-stickers-v1'), window.localStorage.getItem('mc-ks2-v1')])).toEqual([null, null]);
   await expect(page.locator('.is-finished')).toHaveCount(0);
   await expect(page.locator('.ks2-sticker-count')).toHaveText('You have no stickers yet. Finish a mission to win your first one.');
 });

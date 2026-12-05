@@ -132,14 +132,14 @@ test('the parents, teachers and scheme pages are public: in the sitemap, indexab
 test('the parents page names the real storage keys and links no removed page; the teachers page links every year key and the scheme', async ({ page }) => {
   await page.goto('/courses/ks3/parents.html');
   const text = (await page.locator('main').textContent()) ?? '';
-  for (const name of ['wm-ks3-v1', 'wm-ks3-read', 'online']) expect(text).toContain(name);
+  for (const name of ['mc-ks3-v1', 'mc-ks3-read', 'online']) expect(text).toContain(name);
   for (const removedPage of ['safeguarding', 'about', 'contact']) {
     await expect(page.locator(`main a[href$="${removedPage}.html"]`), removedPage).toHaveCount(0);
   }
   // the storage names it states are the ones the book really writes
   const code = readFileSync(join(ROOT, 'public/js/book.mjs'), 'utf8');
-  expect(code).toContain('`wm-${BOOK_ID}-v1`');
-  expect(code).toContain('`wm-${BOOK_ID}-read`');
+  expect(code).toContain('`mc-${BOOK_ID}-v1`');
+  expect(code).toContain('`mc-${BOOK_ID}-read`');
   await page.goto('/courses/ks3/teachers.html');
   for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
   await expect(page.locator('a[href="scheme.html"]').first()).toBeVisible();

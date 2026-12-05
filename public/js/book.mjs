@@ -20,7 +20,7 @@ const REVIEW = isReviewMode(window.location.search);
 // it has voice output (data-audio="off" means none at all). Each book keeps its own saved progress.
 const BOOK_ID = /^[a-z0-9-]{1,20}$/.test(document.querySelector('main.book')?.dataset.bookId ?? '') ? document.querySelector('main.book').dataset.bookId : 'gcse';
 const NO_AUDIO = document.querySelector('main.book')?.dataset.audio === 'off';
-const STORE_KEY = `wm-${BOOK_ID}-v1`;
+const STORE_KEY = `mc-${BOOK_ID}-v1`;
 const CHEERS = ['Yes!', 'Spot on.', 'Nailed it.', 'Correct.', 'That is it.', 'Right, nice work.'];
 const NUDGES = [
   'Not this one yet. Have another go.',
@@ -264,7 +264,7 @@ export function enhanceQuestion(q, index) {
   function success() {
     solved = true;
     q.classList.add('q-correct');
-    q.dispatchEvent(new CustomEvent('wm-solved', { bubbles: true }));
+    q.dispatchEvent(new CustomEvent('mc-solved', { bubbles: true }));
     const isKs2 = Boolean(q.closest('main.ks2, main.ks3')); // the small books: shorter success message, Check switched off
     say('q-feedback ok', q.closest('main.ks3') ? 'Right. Here is why:' : isKs2 ? 'Well done. Here is why:' : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
     if (isKs2) q.querySelector('.btn-check')?.setAttribute('disabled', '');
@@ -614,7 +614,7 @@ function enhanceGlossary() {
 // ---------- reading options ----------
 // Size, an easy-read font stack, a tinted page and a reading ruler. Saved on this device only.
 
-const READ_KEY = `wm-${BOOK_ID}-read`;
+const READ_KEY = `mc-${BOOK_ID}-read`;
 
 function loadRead() {
   try {
@@ -679,7 +679,7 @@ function initReadingTools() {
       // A toggle: aria-pressed says whether voice is on, and the visible name says it in words too.
       const voiceSwitch = el('button', { type: 'button', class: 'voice-switch', 'aria-pressed': String(!prefs.nolisten) });
       const label = () => { voiceSwitch.textContent = prefs.nolisten ? 'Voice: off' : 'Voice: on'; };
-      voiceSwitch.addEventListener('wm-sync', () => { voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten)); label(); });
+      voiceSwitch.addEventListener('mc-sync', () => { voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten)); label(); });
       label();
       voiceSwitch.addEventListener('click', () => {
         prefs.nolisten = !prefs.nolisten;
@@ -699,7 +699,7 @@ function initReadingTools() {
     Object.assign(prefs, { size: 0, easy: false, tint: false, ruler: false, nolisten: false, voice: '', rate: 0.92 });
     row.querySelectorAll('[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     persist();
-    main.querySelector('.voice-switch')?.dispatchEvent(new Event('wm-sync')); // the hero switch is outside this row
+    main.querySelector('.voice-switch')?.dispatchEvent(new Event('mc-sync')); // the hero switch is outside this row
   });
   if (!NO_AUDIO && 'speechSynthesis' in window) {
     const voiceField = el('label', { class: 'read-select', text: 'Voice ' });
@@ -846,7 +846,7 @@ function addFastRoute(main, after) {
     const h = find(re);
     if (h && h.id) bar.append(el('a', { href: `#${h.id}`, class: 'fast-link', text: label }));
   }
-  const FAST_KEY = `wm-${BOOK_ID}-fast`;
+  const FAST_KEY = `mc-${BOOK_ID}-fast`;
   const toggle = el('button', { type: 'button', class: 'fast-toggle', 'aria-pressed': 'false', text: 'Skip the basics' });
   const setFast = (on) => {
     main.classList.toggle('fast-route-on', on);
@@ -1029,7 +1029,7 @@ async function startPractice() {
   stopBtn.hidden = true;
   stopBtn.addEventListener('click', () => { status.textContent = 'Done for today. What you finished is saved on this device. See you next time.'; stopBtn.hidden = true; });
   status.after(stopBtn);
-  setBox.addEventListener('wm-solved', () => {
+  setBox.addEventListener('mc-solved', () => {
     const all = setBox.querySelectorAll('.q');
     if (all.length > 0 && setBox.querySelectorAll('.q-correct').length === all.length) status.textContent = 'That is your five. Stop here, or press the button for five more.';
   });
@@ -1054,7 +1054,7 @@ function startDiagnostic() {
     d.append(el('label', { class: 'sr-only', for: id, text: `Your answer to question ${i + 1}` }), input);
   });
   // A half-finished check is kept only until the tab is closed (sessionStorage), so a reload does not lose it.
-  const DRAFT_KEY = `wm-${BOOK_ID}-diag-draft`;
+  const DRAFT_KEY = `mc-${BOOK_ID}-diag-draft`;
   const readDraft = () => { try { const v = JSON.parse(window.sessionStorage.getItem(DRAFT_KEY) ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
   const progress = el('p', { class: 'diag-progress', role: 'status', 'aria-live': 'polite' });
   root.querySelector('[data-diag-finish]').before(progress);

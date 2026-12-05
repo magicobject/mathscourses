@@ -54,12 +54,12 @@ test.describe('the Further Pure book sends nothing anywhere', () => {
     }
   });
 
-  test('progress would be kept under its own key (wm-further-v1), never the GCSE or A-level ones', async ({ page }) => {
+  test('progress would be kept under its own key (mc-further-v1), never the GCSE or A-level ones', async ({ page }) => {
     await page.goto('/courses/further-pure/');
     const keys = await page.evaluate(() => Object.keys(window.localStorage));
-    expect(keys.filter((k) => /^wm-(gcse|a-level|ks2|ks3)/.test(k))).toEqual([]);
+    expect(keys.filter((k) => /^mc-(gcse|a-level|ks2|ks3)/.test(k))).toEqual([]);
     const source = readFileSync(join(PUBLIC, 'js', 'book.mjs'), 'utf8');
-    expect(source).toContain('`wm-${BOOK_ID}-v1`');
+    expect(source).toContain('`mc-${BOOK_ID}-v1`');
   });
 
   test('no page has the feedback form or rating, and the Worker\'s page list does not know the book', async ({ page }) => {

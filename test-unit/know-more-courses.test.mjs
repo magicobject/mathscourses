@@ -208,7 +208,7 @@ test('expandKnowMore: marker and entry must come as a pair, once', () => {
 });
 
 test('loadMore reads MORE from a folder\'s more.mjs, and a folder without one has none', async () => {
-  const folder = mkdtempSync(join(tmpdir(), 'wm-more-'));
+  const folder = mkdtempSync(join(tmpdir(), 'mc-more-'));
   try {
     assert.equal(await loadMore(folder, 'y5-a'), undefined);
     writeFileSync(join(folder, 'more.mjs'), 'export const MORE = { wonder: "w" };\n');
@@ -217,7 +217,7 @@ test('loadMore reads MORE from a folder\'s more.mjs, and a folder without one ha
     rmSync(folder, { recursive: true, force: true });
   }
   // A new folder, because node caches a module by its path.
-  const wrongFolder = mkdtempSync(join(tmpdir(), 'wm-more-'));
+  const wrongFolder = mkdtempSync(join(tmpdir(), 'mc-more-'));
   try {
     writeFileSync(join(wrongFolder, 'more.mjs'), 'export const NOT_MORE = 1;\n');
     await assert.rejects(() => loadMore(wrongFolder, 'y5-a'), /must export MORE/);

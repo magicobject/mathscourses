@@ -1,7 +1,7 @@
 // Private page for listening to every Listen recording and flagging the ones that sound wrong.
 // Reads /audio/book/review.json (written by `npm run book:review`), plays the clips from this
 // site, and keeps the reviewer's marks in this browser only. Nothing is sent anywhere.
-const KEY = 'wm-audio-review-v1';
+const KEY = 'mc-audio-review-v1';
 const PAGE_SIZE = 25;
 const PAUSE_WORDS = /^(dot|period|stop|point)$/;
 const base = new URL('../audio/book/', import.meta.url);

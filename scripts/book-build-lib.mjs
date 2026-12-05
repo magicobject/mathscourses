@@ -63,7 +63,7 @@ export function writeBookPages({ root, shell, nav, bookId, pages, pageDefaults, 
   const searchPages = [];
   for (const page of pages) {
     const merged = { ...pageDefaults, ...page };
-    // Every page carries the book id (progress goes to wm-<id>-v1) and the voice switch hook.
+    // Every page carries the book id (progress goes to mc-<id>-v1) and the voice switch hook.
     const content = merged.content.replace('<main class="book', `<main data-book-id="${bookId}" data-voice-switch class="book`);
     if (!page.isKey && !page.isPrivate) {
       searchPages.push({

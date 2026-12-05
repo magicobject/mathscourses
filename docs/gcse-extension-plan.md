@@ -49,7 +49,7 @@ export const EXTENSIONS = {
 - No third-party requests: no embedded videos, no external images, no CDN. No links to other websites either: panels stay inside mathscourses.uk (decision, 29 Nov 2026).
 - No facts invented: every "elsewhere" claim must be checkable; historical names and dates checked against a source noted in a comment.
 - **Maths accuracy gate** applies: someone other than the author checks every panel before the topic's panel is released.
-- Children's data rule unchanged: opening the panel stores nothing (or at most a `localStorage` "seen" flag inside `wm-gcse-v1`).
+- Children's data rule unchanged: opening the panel stores nothing (or at most a `localStorage` "seen" flag inside `mc-gcse-v1`).
 
 ## Tests (`test/book.spec.ts`, `test/accessibility.spec.ts`)
 - Every live topic has a `details.know-more` with the three `h3`s (once the rollout flag is on).

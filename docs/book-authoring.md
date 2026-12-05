@@ -86,7 +86,7 @@ axe-core now runs on every page (`test/accessibility.spec.ts`). The main site's 
 
 ## Privacy
 
-No accounts, no analytics, no cookies, nothing sent anywhere except what a visitor chooses to send through the page feedback box and quick rating (`docs/specs/page-feedback-form.md`). Progress is stored in `localStorage` under `wm-gcse-v1`, on the student's device only. Any feature that would send data goes through `security-architect` and `security-engineer` first.
+No accounts, no analytics, no cookies, nothing sent anywhere except what a visitor chooses to send through the page feedback box and quick rating (`docs/specs/page-feedback-form.md`). Progress is stored in `localStorage` under `mc-gcse-v1`, on the student's device only. Any feature that would send data goes through `security-architect` and `security-engineer` first.
 
 ## Added in round 2 (feedback from student and expert testers)
 

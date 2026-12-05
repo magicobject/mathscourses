@@ -85,7 +85,7 @@ Same base as A-level pages: 30+ questions, 6+ Check-your-knowledge sets, a Flip-
 | **Matrix transformations** | `plane()` | A `transform()` figure: the unit square and its image. Low risk |
 | **3-D figures** (lines, planes, three-plane configurations) | none | **Static isometric SVG** drawn by a small projection helper in `figure-lib.mjs`, with full titles and descriptions. No 3-D library, no WebGL, no third-party script. An optional rotate control later, only after `ux-designer` and accessibility review |
 | **On-page calculator** | `book-calc.mjs` has scientific layouts | Leave it. Students must learn their own exam calculator's matrix and complex modes; the "Calculator or by hand?" box says how, without naming brands |
-| **Progress** | `wm-a-level-v1` in `localStorage` | `wm-further-v1`, same rules: nothing leaves the device |
+| **Progress** | `mc-a-level-v1` in `localStorage` | `mc-further-v1`, same rules: nothing leaves the device |
 
 ## 8. Risks
 
@@ -103,7 +103,7 @@ Same base as A-level pages: 30+ questions, 6+ Check-your-knowledge sets, a Flip-
 
 - **Maths accuracy gate, per topic.** No topic is released until an agent other than its author has checked every answer, wrong-answer message, hint and solution. For Further Maths the checker also confirms the topic's content against the syllabus row and its board references.
 - **Accessibility.** axe on every page, light and dark, open states and at 320px (`test/accessibility.spec.ts` once each page is in the page list). MathML for matrices and determinants checked with a screen reader before `mat()` is used widely. Every figure has a title and description that do not give the answer.
-- **Privacy.** No third-party requests from book pages (tested on every page); progress stays in `wm-further-v1`.
+- **Privacy.** No third-party requests from book pages (tested on every page); progress stays in `mc-further-v1`.
 - **Design reviews.** `architect` reviews cross-book prerequisites and the complex and matrix answer modes before they are built. `ux-designer` reviews the first pilot pages, the matrix grid input and the first 3-D figure. `tester` does a keyboard-only pass of the matrix grid.
 
 ## 10. Before writing starts

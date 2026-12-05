@@ -317,11 +317,11 @@ test.describe('questions', () => {
     await expect(page.locator('[data-topic-progress]')).toContainText('You have finished 1 of');
     await page.goto('/courses/gcse/');
     await expect(page.locator('[data-progress-for="fractions"]')).toContainText(/^1 of \d+ done$/);
-    expect(await page.evaluate(() => Object.keys(window.localStorage))).toEqual(['wm-gcse-v1']);
+    expect(await page.evaluate(() => Object.keys(window.localStorage))).toEqual(['mc-gcse-v1']);
     page.once('dialog', (d) => d.accept());
     await page.locator('[data-reset-progress]').click();
     await expect(page.locator('[data-progress-for="fractions"]')).toContainText(/questions$/);
-    expect(await page.evaluate(() => window.localStorage.getItem('wm-gcse-read'))).toBeNull();
+    expect(await page.evaluate(() => window.localStorage.getItem('mc-gcse-read'))).toBeNull();
   });
 
   test('the question counts on the pyramid match the pages', async ({ page }) => {
@@ -452,7 +452,7 @@ test.describe('mixed practice', () => {
     await q.getByLabel('Your answer').fill('100');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).toHaveClass(/q-correct/);
-    const days = await page.evaluate(() => JSON.parse(window.localStorage.getItem('wm-gcse-v1') ?? '{}').days);
+    const days = await page.evaluate(() => JSON.parse(window.localStorage.getItem('mc-gcse-v1') ?? '{}').days);
     expect(days).toHaveLength(1);
     expect(days[0]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
@@ -588,14 +588,14 @@ test.describe('ready to revisit', () => {
     await q.getByLabel('Your answer').fill('100');
     await q.getByRole('button', { name: 'Check' }).click();
     const qid = await q.getAttribute('data-qid');
-    const rec = await page.evaluate((id) => JSON.parse(window.localStorage.getItem('wm-gcse-v1') ?? '{}').rq?.[id], qid!);
+    const rec = await page.evaluate((id) => JSON.parse(window.localStorage.getItem('mc-gcse-v1') ?? '{}').rq?.[id], qid!);
     expect(rec.b).toBe(1);
     expect(rec.due).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     // pretend it was answered long ago, then ask for practice on this topic only
     await page.evaluate((id) => {
-      const data = JSON.parse(window.localStorage.getItem('wm-gcse-v1') ?? '{}');
+      const data = JSON.parse(window.localStorage.getItem('mc-gcse-v1') ?? '{}');
       data.rq[id] = { b: 1, due: '2020-01-01', last: '2019-12-31', miss: 0 };
-      window.localStorage.setItem('wm-gcse-v1', JSON.stringify(data));
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify(data));
     }, qid!);
     await page.goto('/courses/gcse/practice.html');
     for (const box of await page.locator('input[name="practice-topic"]').all()) await box.uncheck();
@@ -608,7 +608,7 @@ test.describe('ready to revisit', () => {
 
   test('a hand-edited or hostile store is ignored, not trusted', async ({ page }) => {
     await page.addInitScript(() => {
-      window.localStorage.setItem('wm-gcse-v1', JSON.stringify({ done: {}, ticks: {}, rq: { '__proto__': { b: 1 }, 'x y': 1, 'place-value-1': { b: 99 } }, days: 'nope', diag: [{ score: 'a' }] }));
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done: {}, ticks: {}, rq: { '__proto__': { b: 1 }, 'x y': 1, 'place-value-1': { b: 99 } }, days: 'nope', diag: [{ score: 'a' }] }));
     });
     await page.goto('/courses/gcse/practice.html');
     await expect(page.locator('[data-practice-set] .q')).toHaveCount(5);
@@ -627,7 +627,7 @@ test.describe('find your gaps', () => {
     await expect(page.locator('[data-diag-results]')).toContainText('Where to start');
     const first = page.locator('.diag-start li').first();
     await expect(first).toContainText('Negative numbers');
-    const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem('wm-gcse-v1') ?? '{}').diag);
+    const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem('mc-gcse-v1') ?? '{}').diag);
     expect(stored).toHaveLength(1);
     expect(stored[0].score).toBe(3);
     await page.reload();
@@ -978,7 +978,7 @@ test('marks you give yourself are saved on this device and listed on the hub, lo
   const q = page.locator('.q[data-type="show"]').first();
   await q.getByRole('button', { name: /show me the mark scheme/ }).click();
   await q.locator('.mark-box').first().check();
-  const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem('wm-gcse-v1') ?? '{}').marks);
+  const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem('mc-gcse-v1') ?? '{}').marks);
   expect(Object.keys(stored).length).toBe(1);
   await page.goto('/courses/gcse/');
   await expect(page.locator('[data-marks-summary]')).toBeVisible();
@@ -996,7 +996,7 @@ test.describe('reviewer mode (?review=1)', () => {
     await expect(first.locator('.review-answer')).toHaveText(/Keyed answer: 80/);
     await expect(page.locator('.q ul.options').first()).toBeVisible();
     await expect(page.locator('.q .q-form')).toHaveCount(0);
-    const stored = await page.evaluate(() => window.localStorage.getItem('wm-gcse-v1'));
+    const stored = await page.evaluate(() => window.localStorage.getItem('mc-gcse-v1'));
     expect(stored).toBeNull();
   });
 
@@ -1149,7 +1149,7 @@ test.describe('the calculator', () => {
     await q.locator('.q-input').fill('45');
     await expect(q.locator('.q-input')).toHaveValue('45');
     const keys = await page.evaluate(() => Object.keys(window.localStorage));
-    expect(keys.filter((k) => !k.startsWith('wm-gcse'))).toEqual([]);
+    expect(keys.filter((k) => !k.startsWith('mc-gcse'))).toEqual([]);
   });
 });
 

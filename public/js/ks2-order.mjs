@@ -126,7 +126,7 @@ export function initOrder(question) {
   }
 
   // Once the question is answered right, the column is fixed in place.
-  question.addEventListener('wm-solved', () => {
+  question.addEventListener('mc-solved', () => {
     locked = true;
     question.classList.add('ord-locked');
     for (const item of items) for (const control of [item.grab, item.up, item.down]) control.disabled = true;
