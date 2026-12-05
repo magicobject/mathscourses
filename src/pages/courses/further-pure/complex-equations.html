@@ -1,0 +1,1328 @@
+<main class="book strand-fp-complex" data-calc="scientific" data-book-page="topic" data-topic="complex-equations">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Complex numbers &middot; Part 1</span>
+      <h1>Polynomial equations with complex roots</h1>
+      <p class="lead">{m:x^2+1=0} has no real solution, but with {m:i} it has two: {m:z=i} and {m:z=-i}. This page solves quadratics that have no real roots, and then uses one complex root to find all the roots of a cubic or a quartic. The key fact is that when the coefficients are real, the complex roots come in conjugate pairs. It ends with finding the square root of a complex number.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, Roots and coefficients, which links the roots of a polynomial to its coefficients. Then in the Argand diagram and loci, de Moivre&rsquo;s theorem and the roots of unity, and in second-order differential equations, where complex roots give oscillating solutions.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Polynomial equations with complex roots</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/quadratics.html">Quadratics</a> and <a href="../a-level/polynomials.html">Polynomials</a>, and on <a href="complex-arithmetic.html">Complex numbers</a> in this course. You need to use the quadratic formula and the discriminant, multiply out brackets, and work with {m:i} and conjugates. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-quadratics-with-no-real-roots">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this book. OCR A names finding the square root of a complex number (lesson 6); check your own specification to see whether your board asks for it by name. The exams usually give you one root of a cubic or a quartic, and you find the rest.</p>
+    <p><b>Calculator or by hand?</b> Your exam calculator may have a polynomial solver and a complex mode. Exam questions often say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and the method earns the marks. So every question here is meant to be done by hand. Use your calculator afterwards, to check a root. Learn the quadratic formula.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="-16" data-mode="value">
+      <p class="qtext">Work out the discriminant {m:b^2-4ac} of {m:x^2-6x+13}. Type only the number.</p>
+      <ol class="ladder"><li>Here {m:a=1}, {m:b=-6} and {m:c=13}.</li><li>{m:b^2=(-6)^2=36} and {m:4ac=4*1*13=52}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">The discriminant is {m:36-52}, which is negative. Keep the minus sign.</li>
+        <li data-if="88">That is {m:36+52}. The discriminant is {m:b^2} <em>minus</em> {m:4ac}, so {m:36-52}.</li>
+      </ul>
+      <div class="solution"><p>{m:b^2-4ac=36-52=-16}. A negative discriminant means the quadratic has no real roots.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Work out {m:(2+i)(2-i)}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out the brackets, then replace {m:i^2} by {m:-1}.</li><li>{m:(2+i)(2-i)=4-2i+2i-i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The last term is {m:-i^2}, and {m:i^2=-1}, so it is {m:+1}, not {m:-1}.</li>
+        <li data-if="4">The last term {m:-i^2} is not zero. It is {m:-(-1)=+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2+i)(2-i)=4-2i+2i-i^2=4+1=5}. A number times its conjugate is real.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Work out {m:(1+2i)^2}, then type the number in front of {m:i} in your answer.</p>
+      <ol class="ladder"><li>{m:(1+2i)^2=(1+2i)(1+2i)}. Multiply out all four terms.</li><li>The two middle terms are both {m:2i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is one of the two middle terms. There are two of them, {m:2i} and {m:2i}, so {m:4i}.</li>
+        <li data-if="0">The {m:i} terms do not cancel here: {m:2i+2i=4i}. They would cancel only if one were {m:-2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+2i)^2=1+2i+2i+4i^2=1+4i-4=-3+4i}. The number in front of {m:i} is 4.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Expand {m:(x-2)(x^2+3x+4)}. What is the coefficient of {m:x} in your answer? Type only the number.</p>
+      <ol class="ladder"><li>Two products give an {m:x} term: {m:x*4} and {m:(-2)*3x}.</li><li>{m:4x-6x=-2x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:x*4} only. The product {m:(-2)*3x=-6x} is also an {m:x} term.</li>
+        <li data-if="-6">That is {m:(-2)*3x} only. The product {m:x*4=4x} is also an {m:x} term.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)(x^2+3x+4)=x^3+3x^2+4x-2x^2-6x-8=x^3+x^2-2x-8}. The coefficient of {m:x} is {m:-2}.</p></div>
+    </div>
+    <div class="q" data-answers="2, 3;3, 2;2 or 3;3 or 2;2 and 3;3 and 2" data-mode="value">
+      <p class="qtext">Solve {m:x^2-5x+6=0}. Type your two answers like <span class="typed">1, 4</span>.</p>
+      <ol class="ladder"><li>Find two numbers that multiply to {m:6} and add to {m:-5}.</li><li>{m:x^2-5x+6=(x-2)(x-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2, -3;-3, -2">{m:x-2=0} gives {m:x=2}, not {m:-2}. Each root has the opposite sign to the number in its bracket.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-5x+6=(x-2)(x-3)=0}, so {m:x=2} or {m:x=3}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Quadratics with no real roots</h2>
+    <p>The discriminant {m:b^2-4ac} of a quadratic {m:az^2+bz+c=0} tells you what kind of roots it has. If it is positive there are two different real roots. If it is zero there is one repeated real root. If it is negative there are no real roots, because the quadratic formula needs the square root of a negative number. With complex numbers that is no longer a problem: {m:sqrt(-k)=i*sqrt(k)} for a positive {m:k}, so you can always finish.</p>
+    <p>For a quadratic with real coefficients and a negative discriminant, the two roots are always a pair of complex numbers, and they have the same real part. The formula gives {m:z=frac(-b, 2a)} plus or minus an imaginary number.</p>
+    <p>Write the answer as {m:p+qi}. Simplify the root first: {m:sqrt(-36)=6i} and {m:sqrt(-12)=2sqrt(3)i}. Then divide <em>both</em> parts by {m:2a}.</p>
+    <!-- No figure for this lesson: the roots are plotted in the Argand diagram topic. -->
+    <div class="key">
+      <p><b>Key idea:</b> for {m:az^2+bz+c=0} with {m:b^2-4ac<0}, the roots are {m:z=frac(-b plusminus i*sqrt(4ac-b^2), 2a)}. Work out the discriminant first. A negative one means two complex roots.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative discriminant</h3>
+      <p>Solve {m:z^2+4z+13=0}.</p>
+      <ol class="steps"><li>{m:a=1}, {m:b=4}, {m:c=13}. The discriminant is {m:16-52=-36}, which is negative.</li><li>{m:z=frac(-4 plusminus sqrt(-36), 2)=frac(-4 plusminus 6i, 2)}.</li><li>Divide both parts by 2: {m:z=-2 plusminus 3i}.</li></ol>
+      <p>The roots are {m:-2+3i} and {m:-2-3i}. Check: {m:(-2+3i)^2+4(-2+3i)+13=(4-12i-9)-8+12i+13=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no middle term</h3>
+      <p>Solve {m:z^2+25=0}.</p>
+      <ol class="steps"><li>{m:z^2=-25}.</li><li>{m:z=plusminus sqrt(-25)=plusminus 5i}.</li></ol>
+      <p>The roots are {m:5i} and {m:-5i}. Check: {m:(5i)^2=25i^2=-25}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a leading coefficient that is not 1</h3>
+      <p>Solve {m:2z^2-2z+5=0}.</p>
+      <ol class="steps"><li>{m:a=2}, {m:b=-2}, {m:c=5}. The discriminant is {m:4-40=-36}.</li><li>{m:z=frac(2 plusminus sqrt(-36), 4)=frac(2 plusminus 6i, 4)}.</li><li>The bottom is {m:2a=4}. Divide both parts by 4: {m:z=frac(1, 2) plusminus frac(3, 2)i}.</li></ol>
+      <p>Typed, the roots are <span class="typed">1/2+3i/2</span> and <span class="typed">1/2-3i/2</span>.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a root that is not a whole number</h3>
+      <p>Solve {m:z^2+2z+4=0}.</p>
+      <ol class="steps"><li>The discriminant is {m:4-16=-12}, and {m:sqrt(-12)=sqrt(12)i=2sqrt(3)i}.</li><li>{m:z=frac(-2 plusminus 2sqrt(3)i, 2)=-1 plusminus sqrt(3)i}.</li></ol>
+      <p>Typed, the roots are <span class="typed">-1+sqrt(3)i</span> and <span class="typed">-1-sqrt(3)i</span>.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:z^2-6z+10=0}.</p>
+      <ol class="steps"><li>The discriminant is {m:36-40=}<span class="blank" data-answers="-4">___</span>.</li><li>{m:sqrt(-4)=}<span class="blank" data-answers="2">___</span>{m:i}.</li><li>{m:z=frac(6 plusminus 2i, 2)}. The real part is <span class="blank" data-answers="3">___</span>, and the imaginary part is plus or minus <span class="blank" data-answers="1">___</span>{m:i}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The roots are {m:3+i} and {m:3-i}. Check: {m:(3+i)^2-6(3+i)+10=(8+6i)-18-6i+10=0}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: quadratics with no real roots</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type a complex answer.</b></p>
+      <ul>
+        <li>Write it as {m:a+bi}, for example <span class="typed">3-2i</span>. Type <span class="typed">i</span> or <span class="typed">-i</span> on its own, not <span class="typed">1i</span>.</li>
+        <li>For a fraction, put the bar before the {m:i}: <span class="typed">3i/2</span> or <span class="typed">(3/2)i</span>, never <span class="typed">3/2i</span>.</li>
+        <li>For a root, type <span class="typed">sqrt(3)i</span>, with a number in front if there is one: <span class="typed">2sqrt(3)i</span>.</li>
+        <li>When a question asks for two or more roots, put commas between them, in any order: <span class="typed">1+2i, 1-2i</span>. You must give them all.</li>
+        <li>The keys under the box give you <span class="typed">i</span>, plus, minus, the fraction bar, the decimal point, brackets and <span class="typed">sqrt(</span>. An answer equal to the right one is accepted, so <span class="typed">0.5+1.5i</span> is as good as <span class="typed">1/2+3i/2</span>.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="-16" data-mode="value">
+      <p class="qtext">Work out the discriminant of {m:z^2+2z+5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:a=1}, {m:b=2}, {m:c=5}.</li><li>{m:b^2=4} and {m:4ac=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">{m:4-20} is negative. Keep the minus sign.</li>
+        <li data-if="24">That is {m:4+20}. The discriminant is {m:b^2-4ac}, so {m:4-20}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^2-4*1*5=4-20=-16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z^2+6z+10=0} has discriminant {m:36-40=-4}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>It has no real roots. Its two roots are a pair of complex numbers</li>
+        <li data-why="A repeated real root needs a discriminant of exactly 0. Here it is -4.">It has one repeated real root</li>
+        <li data-why="Two different real roots need a positive discriminant. Here it is negative.">It has two different real roots</li>
+      </ul>
+      <ol class="ladder"><li>Is the discriminant positive, zero or negative?</li><li>A negative discriminant needs the square root of a negative number.</li></ol>
+      <div class="solution"><p>The discriminant is negative, so there are no real roots. The roots are {m:z=frac(-6 plusminus 2i, 2)=-3 plusminus i}.</p></div>
+    </div>
+    <div class="q" data-answers="3i, -3i" data-mode="complex">
+      <p class="qtext">Solve {m:z^2+9=0}. Type your two answers like <span class="typed">1+2i, 1-2i</span>.</p>
+      <ol class="ladder"><li>{m:z^2=-9}.</li><li>{m:sqrt(-9)=sqrt(9)*sqrt(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, -3">{m:3^2=9}, not {m:-9}. A real number squared is never negative, so the roots have an {m:i}.</li>
+        <li data-if="3i">That is one root. {m:z^2=-9} has two roots, {m:3i} and {m:-3i}, because {m:(-3i)^2=9i^2=-9} too.</li>
+      </ul>
+      <div class="solution"><p>{m:z^2=-9}, so {m:z=plusminus 3i}. Check: {m:(3i)^2=9i^2=-9}.</p></div>
+    </div>
+    <div class="q" data-answers="1+2i, 1-2i" data-mode="complex">
+      <p class="qtext">Solve {m:z^2-2z+5=0}. Type your two answers like <span class="typed">1+2i, 1-2i</span>.</p>
+      <ol class="ladder"><li>The discriminant is {m:4-20}.</li><li>{m:sqrt(-16)=4i}. The bottom of the formula is {m:2a=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+4i, 2-4i">You did not divide by {m:2a=2}. {m:frac(2 plusminus 4i, 2)} is {m:1 plusminus 2i}.</li>
+        <li data-if="1+4i, 1-4i">You divided only the real part by 2. Divide the {m:i} part by 2 as well: {m:frac(4i, 2)=2i}.</li>
+        <li data-if="1+2i">That is one root. A quadratic has two, and here they are {m:1+2i} and {m:1-2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(2 plusminus sqrt(-16), 2)=frac(2 plusminus 4i, 2)=1 plusminus 2i}. Check: {m:(1+2i)^2-2(1+2i)+5=(-3+4i)-2-4i+5=0}.</p></div>
+    </div>
+    <div class="q" data-answers="-2+i, -2-i" data-mode="complex">
+      <p class="qtext">Solve {m:z^2+4z+5=0}. Type your two answers like <span class="typed">1+2i, 1-2i</span>.</p>
+      <ol class="ladder"><li>The discriminant is {m:16-20}.</li><li>{m:z=frac(-4 plusminus 2i, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+i, 2-i">The formula starts with {m:-b}, and {m:b=4}, so the real part is {m:frac(-4, 2)=-2}.</li>
+        <li data-if="-2+2i, -2-2i">You divided the real part by 2 but not the {m:i} part. {m:frac(2i, 2)=i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(-4 plusminus sqrt(-4), 2)=frac(-4 plusminus 2i, 2)=-2 plusminus i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2+3i/2, -1/2-3i/2" data-mode="complex">
+      <p class="qtext">Solve {m:2z^2+2z+5=0}. Type your two answers like <span class="typed">1/2+3i/2, 1/2-3i/2</span>.</p>
+      <ol class="ladder"><li>{m:a=2}, {m:b=2}, {m:c=5}. The discriminant is {m:4-40}.</li><li>{m:sqrt(-36)=6i}. The bottom of the formula is {m:2a=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+3i, -1-3i">The bottom of the formula is {m:2a=4}, not 2. Divide both parts by 4.</li>
+        <li data-if="-1/2+3i, -1/2-3i">You divided the {m:i} part by 2, not by 4. Divide both parts by {m:2a=4}: {m:frac(6i, 4)=frac(3, 2)i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(-2 plusminus sqrt(-36), 4)=frac(-2 plusminus 6i, 4)=-frac(1, 2) plusminus frac(3, 2)i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1+sqrt(2)i, -1-sqrt(2)i" data-mode="complex">
+      <p class="qtext">Solve {m:z^2+2z+3=0}. Type your two answers like <span class="typed">-1+sqrt(2)i, -1-sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>The discriminant is {m:4-12=-8}.</li><li>{m:sqrt(-8)=sqrt(8)i=2sqrt(2)i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+2sqrt(2)i, -1-2sqrt(2)i">You did not divide the {m:i} part by 2. {m:frac(2sqrt(2)i, 2)=sqrt(2)i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(-2 plusminus 2sqrt(2)i, 2)=-1 plusminus sqrt(2)i}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the smallest whole number {m:c} for which {m:z^2+4z+c=0} has no real roots. Type only the number.</p>
+      <ol class="ladder"><li>No real roots means the discriminant is negative: {m:16-4c<0}.</li><li>So {m:c>4}. Which whole numbers are bigger than 4?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">With {m:c=4} the discriminant is {m:16-16=0}, which gives one repeated real root, {m:z=-2}. It must be negative.</li>
+      </ul>
+      <div class="solution"><p>{m:16-4c<0} gives {m:c>4}, so the smallest whole number is 5. Check: {m:z^2+4z+5=0} has discriminant {m:16-20=-4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Conjugate pairs and the quadratic factor</h2>
+    <p>Every quadratic in the last lesson had two roots that were conjugates of each other: {m:-2+3i} and {m:-2-3i}, {m:1+2i} and {m:1-2i}. This is not a coincidence. It is true for <b>every polynomial with real coefficients</b>: if {m:a+bi} is a root, then so is its conjugate {m:a-bi}. The roots that are not real come in pairs. (The reason is in &ldquo;Why it works&rdquo;.)</p>
+    <p>This gives you a second root for free, and it gives you a quadratic <b>factor</b> with real coefficients. If the roots are {m:a+bi} and {m:a-bi}, the factors are {m:(z-(a+bi))} and {m:(z-(a-bi))}. Multiply them:</p>
+    <p>{m:(z-a-bi)(z-a+bi)=(z-a)^2-(bi)^2=z^2-2az+a^2+b^2}.</p>
+    <p>The coefficient of {m:z} is {m:-2a} and the constant is {m:a^2+b^2}. Both are real. The constant is a <em>sum</em> of squares, because {m:-(bi)^2=-b^2i^2=+b^2}.</p>
+    <!-- No figure for this lesson: the conjugate pair is shown as a reflection in the Argand diagram topic. -->
+    <div class="key">
+      <p><b>Key idea:</b> the roots of a polynomial with real coefficients that are not real come in conjugate pairs {m:a plusminus bi}. A pair of roots {m:a plusminus bi} gives the factor {m:z^2-2az+(a^2+b^2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the other root</h3>
+      <p>A quadratic with real coefficients has the root {m:4-7i}. Write down the other root.</p>
+      <ol class="steps"><li>The coefficients are real, so the roots are a conjugate pair.</li><li>The conjugate of {m:4-7i} changes the sign of the {m:i} part only: {m:4+7i}.</li></ol>
+      <p>The other root is {m:4+7i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: building the quadratic</h3>
+      <p>A quadratic has real coefficients and a root {m:3+2i}. Find it.</p>
+      <ol class="steps"><li>The other root is {m:3-2i}, so {m:a=3} and {m:b=2}.</li><li>The factor is {m:z^2-2az+(a^2+b^2)=z^2-6z+(9+4)}.</li></ol>
+      <p>The quadratic is {m:z^2-6z+13}. Check by expanding: {m:(z-3-2i)(z-3+2i)=(z-3)^2-(2i)^2=z^2-6z+9+4}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: purely imaginary roots</h3>
+      <p>Find the real quadratic with roots {m:4i} and {m:-4i}.</p>
+      <ol class="steps"><li>Here {m:a=0} and {m:b=4}.</li><li>{m:z^2-2az+(a^2+b^2)=z^2-0+(0+16)}.</li></ol>
+      <p>The quadratic is {m:z^2+16}. Check: {m:(z-4i)(z+4i)=z^2-16i^2=z^2+16}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: is it a root?</h3>
+      <p>Is {m:1+i} a root of {m:z^2-2z+2=0}?</p>
+      <ol class="steps"><li>Substitute: {m:(1+i)^2=1+2i+i^2=2i}.</li><li>{m:z^2-2z+2=2i-2(1+i)+2=2i-2-2i+2=0}.</li></ol>
+      <p>Yes. The value is zero, so {m:1+i} is a root.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A quadratic with real coefficients has the root {m:2+i}. Find it.</p>
+      <ol class="steps"><li>The other root is {m:2-i}, so {m:a=2} and {m:b=}<span class="blank" data-answers="1">___</span>.</li><li>The coefficient of {m:z} is {m:-2a=}<span class="blank" data-answers="-4">___</span>.</li><li>The constant is {m:a^2+b^2=4+1=}<span class="blank" data-answers="5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The quadratic is {m:z^2-4z+5}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: conjugate pairs and the quadratic factor</h2>
+    <div class="q" data-answers="3-5i" data-mode="complex">
+      <p class="qtext">A quadratic with real coefficients has a root {m:3+5i}. Write down the other root. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The roots are a conjugate pair.</li><li>The conjugate changes the sign of the {m:i} part only.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3-5i">That is {m:-z}: it changes both signs. The conjugate keeps the real part, 3, and changes only the sign of the {m:i} part.</li>
+        <li data-if="-3+5i">That changes the sign of the real part, and leaves the {m:i} part alone. The conjugate does the opposite: it keeps the real part and changes only the sign of the {m:i} part.</li>
+      </ul>
+      <div class="solution"><p>The other root is the conjugate, {m:3-5i}.</p></div>
+    </div>
+    <div class="q" data-answers="2i" data-mode="complex">
+      <p class="qtext">A quadratic with real coefficients has a root {m:-2i}. Write down the other root. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:-2i=0-2i}. The real part is 0.</li><li>Change the sign of the {m:i} part.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2i">That is the root you were given. The other root has the opposite sign on the {m:i} part.</li>
+        <li data-if="2">The conjugate of {m:0-2i} is {m:0+2i}. The {m:i} stays.</li>
+      </ul>
+      <div class="solution"><p>{m:-2i=0-2i} has conjugate {m:0+2i=2i}. Check: {m:(z-2i)(z+2i)=z^2+4} has real coefficients.</p></div>
+    </div>
+    <div class="q" data-answers="1+3i" data-mode="complex">
+      <p class="qtext">A cubic with real coefficients has the roots {m:4} and {m:1-3i}. Find the third root. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>A cubic has three roots. One is real, and one is not real.</li><li>A root that is not real has its conjugate as a root too.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+3i">The conjugate keeps the real part. Only the sign of the {m:i} part changes: {m:1+3i}.</li>
+        <li data-if="-4">4 is already a root, and it is real, so it has no partner to find. The root {m:1-3i} is not real, so its conjugate must be a root.</li>
+      </ul>
+      <div class="solution"><p>{m:1-3i} is not real, so its conjugate {m:1+3i} is also a root. The three roots are {m:4}, {m:1-3i} and {m:1+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">The roots of {m:z^2+bz+c=0} are {m:3+2i} and {m:3-2i}, where {m:b} and {m:c} are real. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z^2+bz+c=(z-(3+2i))(z-(3-2i))}.</li><li>The two {m:z} terms are {m:-(3+2i)z} and {m:-(3-2i)z}. Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The {m:z} terms are {m:-3z-2iz} and {m:-3z+2iz}, which add to {m:-6z}. Keep the minus sign.</li>
+      </ul>
+      <div class="solution"><p>{m:(z-3-2i)(z-3+2i)=(z-3)^2-(2i)^2=z^2-6z+9+4=z^2-6z+13}. So {m:b=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">The roots of {m:z^2+bz+c=0} are {m:3+2i} and {m:3-2i}, where {m:b} and {m:c} are real. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>{m:c=(3+2i)(3-2i)}.</li><li>{m:(3+2i)(3-2i)=9-4i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">{m:-4i^2=-4*(-1)=+4}, so the constant is {m:9+4}, not {m:9-4}. A number times its conjugate is a sum of two squares.</li>
+        <li data-if="9">That is {m:3^2} only. The constant is {m:3^2+2^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3+2i)(3-2i)=9-4i^2=9+4=13}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A quadratic with real coefficients has the roots {m:-1+3i} and {m:-1-3i}. It is {m:z^2+bz+c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>{m:c=a^2+b^2} with {m:a=-1} and {m:b=3}.</li><li>{m:(-1)^2=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">{m:c=a^2+b^2}, a sum of squares, so {m:1+9}. Subtracting would be {m:1-9=-8}.</li>
+        <li data-if="8">That is {m:9-1}. The constant is {m:(-1)^2+3^2=1+9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-1+3i)(-1-3i)=1-9i^2=1+9=10}. The quadratic is {m:z^2+2z+10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which quadratic has the roots {m:2+3i} and {m:2-3i}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:z^2-4z+13}</li>
+        <li data-why="The z term is -2a times z with a = 2, which is -4z. The sign has been lost. Roots 2 plus or minus 3i make z squared minus 4z plus 13.">It is {m:z^2+4z+13}</li>
+        <li data-why="The constant is a squared plus b squared, which is 4 plus 9 = 13. This has used 4 minus 9 = -5, so the last term is wrong.">It is {m:z^2-4z-5}</li>
+      </ul>
+      <ol class="ladder"><li>Use {m:z^2-2az+(a^2+b^2)} with {m:a=2} and {m:b=3}.</li><li>{m:-2a=-4} and {m:a^2+b^2=4+9}.</li></ol>
+      <div class="solution"><p>{m:z^2-2*2z+(4+9)=z^2-4z+13}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a root of {m:z^2-4z+5=0}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:2+i}</li>
+        <li data-why="Put z = 2+2i in. z squared is 8i, and 8i - 4(2+2i) + 5 = -3, not 0.">It is {m:2+2i}</li>
+        <li data-why="Put z = 4+i in. z squared is 15+8i, and 15+8i - 4(4+i) + 5 = 4+4i, not 0.">It is {m:4+i}</li>
+      </ul>
+      <ol class="ladder"><li>Substitute each number into {m:z^2-4z+5}. A root gives 0.</li><li>Try {m:z=2+i}: {m:z^2=4+4i+i^2=3+4i}.</li></ol>
+      <div class="solution"><p>{m:(2+i)^2-4(2+i)+5=(3+4i)-8-4i+5=0}. So {m:2+i} is a root. The other two do not give 0.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Cubics with one root given</h2>
+    <p>A cubic has three roots. If its coefficients are real and you are told one root that is not real, then you know a second one, its conjugate, and so you know a quadratic factor. The third root is real, and you find it by dividing out the quadratic factor. The easiest way to do this is by <b>comparing coefficients</b>.</p>
+    <p>Write the cubic as (the quadratic factor) times {m:(z+p)}, multiply out, and match one coefficient. The constant term is the simplest: the constant in the quadratic factor times {m:p} must equal the constant in the cubic. Then check with one more coefficient.</p>
+    <p>If you are given a <em>real</em> root instead, divide out {m:(z-r)} in the same way. The quotient is a quadratic. Solve it with the formula from lesson 1.</p>
+    <!-- No figure for this lesson: it is algebra. -->
+    <div class="key">
+      <p><b>Key idea:</b> given one non-real root, write down its conjugate, make the quadratic factor {m:z^2-2az+(a^2+b^2)}, and write the cubic as (quadratic){m:(z+p)}. Compare the constant terms to find {m:p}. The real root is {m:z=-p}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a complex root given</h3>
+      <p>{m:z^3-4z^2+9z-10=0} has the root {m:1+2i}. Find all the roots.</p>
+      <ol class="steps"><li>The coefficients are real, so {m:1-2i} is a root too. Here {m:a=1} and {m:b=2}, so the quadratic factor is {m:z^2-2z+5}.</li><li>Write {m:z^3-4z^2+9z-10=(z^2-2z+5)(z+p)}. The constant terms give {m:5p=-10}, so {m:p=-2}.</li><li>Check the {m:z^2} terms: {m:p-2=-4}. Check the {m:z} terms: {m:5-2p=9}. Both agree.</li><li>The third factor is {m:z-2}, so the third root is {m:z=2}.</li></ol>
+      <p>The roots are {m:2}, {m:1+2i} and {m:1-2i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a complex root, again</h3>
+      <p>{m:z^3-3z^2+4z-2=0} has the root {m:1+i}. Find all the roots.</p>
+      <ol class="steps"><li>The conjugate {m:1-i} is a root too. {m:a=1} and {m:b=1}, so the quadratic factor is {m:z^2-2z+2}.</li><li>{m:z^3-3z^2+4z-2=(z^2-2z+2)(z+p)}. The constant terms give {m:2p=-2}, so {m:p=-1}.</li><li>Check the {m:z^2} terms: {m:p-2=-3}. Check the {m:z} terms: {m:2-2p=4}. Both agree.</li></ol>
+      <p>The third root is {m:z=1}. The roots are {m:1}, {m:1+i} and {m:1-i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a real root given</h3>
+      <p>{m:z^3-2z^2+4z-8=0} has the root {m:2}. Find the other roots.</p>
+      <ol class="steps"><li>{m:(z-2)} is a factor. Write {m:z^3-2z^2+4z-8=(z-2)(z^2+qz+r)}.</li><li>Multiply out: {m:z^3+(q-2)z^2+(r-2q)z-2r}. The {m:z^2} terms give {m:q-2=-2}, so {m:q=0}. The constant terms give {m:-2r=-8}, so {m:r=4}.</li><li>Check the {m:z} terms: {m:r-2q=4}. It agrees.</li><li>{m:z^2+4=0} gives {m:z=plusminus 2i}.</li></ol>
+      <p>The roots are {m:2}, {m:2i} and {m:-2i}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:z^3-7z^2+17z-15=0} has the root {m:2+i}. Find all the roots.</p>
+      <ol class="steps"><li>The conjugate {m:2-i} is a root, so the quadratic factor is {m:z^2-4z+}<span class="blank" data-answers="5">___</span>.</li><li>{m:z^3-7z^2+17z-15=(z^2-4z+5)(z+p)}. The constant terms give {m:5p=-15}, so {m:p=}<span class="blank" data-answers="-3">___</span>.</li><li>The third factor is {m:z-3}, so the third root is {m:z=}<span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The roots are {m:3}, {m:2+i} and {m:2-i}. Check the {m:z^2} terms: {m:p-4=-7}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cubics with one root given</h2>
+    <div class="q" data-answers="1, 2+3i, 2-3i" data-mode="complex">
+      <p class="qtext">{m:z^3-5z^2+17z-13=0} has the root {m:2+3i}. Find all three roots. Type them like <span class="typed">2, 1+i, 1-i</span>.</p>
+      <ol class="ladder"><li>The conjugate {m:2-3i} is a root, so the quadratic factor is {m:z^2-4z+13}.</li><li>{m:z^3-5z^2+17z-13=(z^2-4z+13)(z+p)}. Compare the constant terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+3i, 2-3i">A cubic has three roots. Here {m:13p=-13} gives {m:p=-1}, so {m:z-1} is a factor and {m:z=1} is the third root.</li>
+        <li data-if="-1, 2+3i, 2-3i">{m:p=-1} is the number in the factor {m:(z+p)=(z-1)}. The root is {m:z=-p=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(z^2-4z+13)(z+p)} has constant term {m:13p=-13}, so {m:p=-1}. The factor is {m:z-1}. Check the {m:z^2} terms: {m:p-4=-5}. The roots are {m:1}, {m:2+3i} and {m:2-3i}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:z^3-5z^2+17z-13=0} has the root {m:2+3i}. The quadratic factor is {m:z^2-4z+c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The roots of the quadratic factor are {m:2+3i} and {m:2-3i}.</li><li>{m:c=a^2+b^2} with {m:a=2} and {m:b=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">That is {m:4-9}. The constant is {m:a^2+b^2=4+9}.</li>
+        <li data-if="5">That is {m:9-4}. The constant is {m:a^2+b^2=4+9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2+3i)(2-3i)=4-9i^2=4+9=13}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:(z^2-4z+13)(z+p)=z^3-5z^2+17z-13} for every {m:z}. Compare the constant terms to find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>The constant term on the left comes from {m:13*p}.</li><li>So {m:13p=-13}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">{m:13p=-13} gives {m:p=frac(-13, 13)=-1}. Keep the minus sign.</li>
+        <li data-if="-13">That is the constant term itself. {m:13p=-13}, so {m:p} is that number divided by 13.</li>
+      </ul>
+      <div class="solution"><p>{m:13p=-13} gives {m:p=-1}. Check the {m:z^2} terms: {m:p-4=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="-1, -1+i, -1-i" data-mode="complex">
+      <p class="qtext">{m:z^3+3z^2+4z+2=0} has the root {m:-1+i}. Find all three roots. Type them like <span class="typed">2, 1+i, 1-i</span>.</p>
+      <ol class="ladder"><li>The conjugate {m:-1-i} is a root. {m:a=-1} and {m:b=1}, so the quadratic factor is {m:z^2+2z+2}.</li><li>{m:z^3+3z^2+4z+2=(z^2+2z+2)(z+p)}. The constant terms give {m:2p=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+i, -1-i">A cubic has three roots. {m:2p=2} gives {m:p=1}, so {m:z+1} is a factor and {m:z=-1} is the third root.</li>
+        <li data-if="1, -1+i, -1-i">{m:p=1} is in the factor {m:(z+1)}. The root is {m:z=-p=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:2p=2} gives {m:p=1}. Check the {m:z^2} terms: {m:p+2=3}. The factor {m:z+1} gives {m:z=-1}. The roots are {m:-1}, {m:-1+i} and {m:-1-i}.</p></div>
+    </div>
+    <div class="q" data-answers="2, -1+sqrt(3)i, -1-sqrt(3)i" data-mode="complex">
+      <p class="qtext">{m:z^3-8=0} has the root {m:2}. Find all three roots. Type them like <span class="typed">1, 1+sqrt(2)i, 1-sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>{m:z^3-8=(z-2)(z^2+qz+r)}. Multiply out and compare coefficients.</li><li>The {m:z^2} terms give {m:q-2=0}, and the constant terms give {m:-2r=-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, 1+sqrt(3)i, 1-sqrt(3)i">The quadratic is {m:z^2+2z+4}, so the formula starts with {m:frac(-2, 2)=-1}. The real part is {m:-1}.</li>
+        <li data-if="2">There are two more roots, and they are not real: the quadratic factor {m:z^2+2z+4} has discriminant {m:4-16=-12}.</li>
+      </ul>
+      <div class="solution"><p>{m:q=2} and {m:r=4}, so {m:z^3-8=(z-2)(z^2+2z+4)}. Check the {m:z} terms: {m:r-2q=0}. {m:z^2+2z+4=0} gives {m:z=frac(-2 plusminus sqrt(-12), 2)=-1 plusminus sqrt(3)i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z^3-3z^2+4z-12=0} has the real root {m:3}. Which quadratic, multiplied by {m:(z-3)}, gives the cubic?</p>
+      <ul class="options">
+        <li data-correct>It is {m:z^2+4}</li>
+        <li data-why="Multiply back: (z - 3) times (z squared - 4) is z cubed - 3z squared - 4z + 12. The z term and the constant do not match.">It is {m:z^2-4}</li>
+        <li data-why="Multiply back: (z - 3) times (z squared + 3) is z cubed - 3z squared + 3z - 9. The z term and the constant do not match.">It is {m:z^2+3}</li>
+      </ul>
+      <ol class="ladder"><li>Multiply each choice by {m:(z-3)} and see which gives the cubic.</li><li>{m:(z-3)(z^2+4)=z^3+4z-3z^2-12}.</li></ol>
+      <div class="solution"><p>{m:(z-3)(z^2+4)=z^3-3z^2+4z-12}. The other roots come from {m:z^2+4=0}, so they are {m:2i} and {m:-2i}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A cubic with real coefficients is {m:(z-2)(z^2-6z+c)}, and it has the root {m:3+i}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The conjugate {m:3-i} is a root too. The quadratic factor has these two roots.</li><li>{m:c=a^2+b^2} with {m:a=3} and {m:b=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:9-1}. The constant is {m:a^2+b^2=9+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3+i)(3-i)=9-i^2=10}, so {m:c=10}. The quadratic {m:z^2-6z+10} has the roots {m:3 plusminus i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Quartics with a root or a factor given</h2>
+    <p>A quartic has four roots. If its coefficients are real and you are told one root that is not real, then its conjugate is a root too, and together they give a quadratic factor {m:z^2-2az+(a^2+b^2)}. What is left is another quadratic. You find it by comparing coefficients, and then solve it with the formula.</p>
+    <p>Write the quartic as (the quadratic factor) times {m:(z^2+pz+q)}. Multiply out, compare the {m:z^3} terms to find {m:p} and the constant terms to find {m:q}, and use the {m:z^2} and {m:z} terms as a check. Questions sometimes give you a quadratic factor straight away, such as {m:z^2+4}. The method is the same.</p>
+    <p>The four roots can be two conjugate pairs, or one pair and two real roots, or four real roots. Complex roots always come in pairs.</p>
+    <!-- No figure for this lesson: it is algebra. -->
+    <div class="key">
+      <p><b>Key idea:</b> find the quadratic factor from the root you are given and its conjugate, write the quartic as (quadratic){m:(z^2+pz+q)}, and compare the {m:z^3} and constant terms. Check with the {m:z^2} and {m:z} terms. Then solve {m:z^2+pz+q=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a complex root given</h3>
+      <p>{m:z^4-2z^3+6z^2-8z+8=0} has the root {m:1+i}. Find all four roots.</p>
+      <ol class="steps"><li>The conjugate {m:1-i} is a root, so the quadratic factor is {m:z^2-2z+2}.</li><li>Write {m:z^4-2z^3+6z^2-8z+8=(z^2-2z+2)(z^2+pz+q)}. Multiplied out, the {m:z^3} term is {m:(p-2)z^3} and the constant term is {m:2q}.</li><li>{m:p-2=-2} gives {m:p=0}. {m:2q=8} gives {m:q=4}.</li><li>Check the {m:z^2} terms: {m:q-2p+2=4-0+2=6}. Check the {m:z} terms: {m:2p-2q=0-8=-8}. Both agree.</li><li>{m:z^2+4=0} gives {m:z=plusminus 2i}.</li></ol>
+      <p>The roots are {m:1+i}, {m:1-i}, {m:2i} and {m:-2i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic factor given</h3>
+      <p>{m:z^4-4z^3+7z^2-16z+12=0} has the factor {m:z^2+4}. Find all four roots.</p>
+      <ol class="steps"><li>Write {m:z^4-4z^3+7z^2-16z+12=(z^2+4)(z^2+pz+q)}. The {m:z^3} term is {m:p z^3}, so {m:p=-4}. The constant term is {m:4q=12}, so {m:q=3}.</li><li>Check the {m:z^2} terms: {m:q+4=7}. Check the {m:z} terms: {m:4p=-16}. Both agree.</li><li>{m:z^2+4=0} gives {m:z=plusminus 2i}. {m:z^2-4z+3=(z-1)(z-3)=0} gives {m:z=1} or {m:z=3}.</li></ol>
+      <p>The roots are {m:2i}, {m:-2i}, {m:1} and {m:3}. Two are real and two are complex.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two roots given</h3>
+      <p>A quartic with real coefficients and leading term {m:z^4} has the roots {m:1+i} and {m:-1+2i}. Find it.</p>
+      <ol class="steps"><li>The other two roots are the conjugates {m:1-i} and {m:-1-2i}.</li><li>The pair {m:1 plusminus i} gives {m:z^2-2z+2}. The pair {m:-1 plusminus 2i} gives {m:z^2+2z+5}, because {m:-2a=2} and {m:a^2+b^2=1+4}.</li><li>Multiply: {m:(z^2-2z+2)(z^2+2z+5)=z^4+2z^3+5z^2-2z^3-4z^2-10z+2z^2+4z+10}.</li></ol>
+      <p>The quartic is {m:z^4+3z^2-6z+10}. The {m:z^3} terms cancel.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:z^4-2z^3+11z^2-18z+18=0} has the root {m:3i}. Find all four roots.</p>
+      <ol class="steps"><li>The conjugate {m:-3i} is a root, so the quadratic factor is {m:z^2+9}.</li><li>{m:z^4-2z^3+11z^2-18z+18=(z^2+9)(z^2+pz+q)}. The {m:z^3} terms give {m:p=}<span class="blank" data-answers="-2">___</span>. The constant terms give {m:9q=18}, so {m:q=}<span class="blank" data-answers="2">___</span>.</li><li>{m:z^2-2z+2=0} has discriminant {m:4-8=}<span class="blank" data-answers="-4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z=frac(2 plusminus 2i, 2)=1 plusminus i}. The roots are {m:3i}, {m:-3i}, {m:1+i} and {m:1-i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: quartics with a root or a factor given</h2>
+    <div class="q" data-answers="2+i, 2-i, 3i, -3i" data-mode="complex">
+      <p class="qtext">{m:z^4-4z^3+14z^2-36z+45=0} has the root {m:2+i}. Find all four roots. Type them like <span class="typed">1+i, 1-i, 2, 3</span>.</p>
+      <ol class="ladder"><li>The conjugate {m:2-i} is a root, so the quadratic factor is {m:z^2-4z+5}.</li><li>{m:(z^2-4z+5)(z^2+pz+q)}. The {m:z^3} terms give {m:p-4=-4}, and the constant terms give {m:5q=45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+i, 2-i">A quartic has four roots. The other quadratic factor is {m:z^2+9}, which gives two more.</li>
+        <li data-if="2+i, 2-i, 3, -3">{m:z^2+9=0} gives {m:z^2=-9}, and {m:3^2=9}, not {m:-9}. The roots are {m:plusminus 3i}.</li>
+      </ul>
+      <div class="solution"><p>{m:p-4=-4} gives {m:p=0}, and {m:5q=45} gives {m:q=9}. Check the {m:z^2} terms: {m:q-4p+5=9-0+5=14}. {m:z^2+9=0} gives {m:z=plusminus 3i}. The roots are {m:2+i}, {m:2-i}, {m:3i} and {m:-3i}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:(z^2-4z+5)(z^2+pz+q)=z^4-4z^3+14z^2-36z+45} for every {m:z}. Find {m:q} by comparing the constant terms. Type only the number.</p>
+      <ol class="ladder"><li>The constant term on the left is {m:5*q}.</li><li>{m:5q=45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">The constant term on the left is {m:5*q}, a product, so divide: {m:q=frac(45, 5)}. Subtracting 5 would not undo a multiplication.</li>
+      </ul>
+      <div class="solution"><p>{m:5q=45} gives {m:q=9}.</p></div>
+    </div>
+    <div class="q" data-answers="2, -2, i, -i" data-mode="complex">
+      <p class="qtext">{m:z^4-3z^2-4=0} has the factor {m:z^2+1}. Find all four roots. Type them like <span class="typed">1, -1, 2i, -2i</span>.</p>
+      <ol class="ladder"><li>Write {m:z^4-3z^2-4=(z^2+1)(z^2+pz+q)}. There is no {m:z^3} term, so {m:p=0}.</li><li>The constant terms give {m:q=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -2">A quartic has four roots. {m:z^2+1=0} gives two more, and they are not real.</li>
+        <li data-if="2, -2, 1, -1">{m:z^2+1=0} gives {m:z^2=-1}, and {m:1^2=1}, not {m:-1}. The roots are {m:plusminus i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z^4-3z^2-4=(z^2+1)(z^2-4)}. {m:z^2-4=0} gives {m:z=plusminus 2} and {m:z^2+1=0} gives {m:z=plusminus i}.</p></div>
+    </div>
+    <div class="q" data-answers="2, -2, 2i, -2i" data-mode="complex">
+      <p class="qtext">Solve {m:z^4=16}. Type all four roots like <span class="typed">1, -1, 2i, -2i</span>.</p>
+      <ol class="ladder"><li>{m:z^4-16=(z^2-4)(z^2+4)}, a difference of two squares.</li><li>Solve each quadratic factor.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -2">A quartic has four roots. {m:z^2+4=0} gives two more, and they are not real.</li>
+        <li data-if="2, -2, 4i, -4i">{m:z^2=-4} gives {m:z=plusminus sqrt(-4)=plusminus 2i}. The root of 4 is 2, not 4.</li>
+      </ul>
+      <div class="solution"><p>{m:z^4-16=(z^2-4)(z^2+4)=0}. {m:z^2=4} gives {m:z=plusminus 2}. {m:z^2=-4} gives {m:z=plusminus 2i}.</p></div>
+    </div>
+    <div class="q" data-answers="2-i, 3+2i" data-mode="complex">
+      <p class="qtext">A quartic with real coefficients has the roots {m:2+i} and {m:3-2i}. Find the other two roots. Type them like <span class="typed">1+i, 1-i</span>.</p>
+      <ol class="ladder"><li>Each root that is not real has its conjugate as a root.</li><li>The conjugate of {m:2+i} is {m:2-i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2-i, -3+2i">That is the negative of each root. The conjugate keeps the real part and changes only the sign of the {m:i} part.</li>
+        <li data-if="2-i">That is one of the two. The root {m:3-2i} has a conjugate as well, so there are two more roots.</li>
+      </ul>
+      <div class="solution"><p>The conjugates are {m:2-i} and {m:3+2i}. A quartic has four roots, and these are all four.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A quartic with leading term {m:z^4} has real coefficients and the roots {m:1+i}, {m:1-i}, {m:2i} and {m:-2i}. It is {m:(z^2-2z+2)(z^2+4)} multiplied out. What is its constant term? Type only the number.</p>
+      <ol class="ladder"><li>The constant term is the product of the two constant terms.</li><li>{m:2*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The constant terms are multiplied, not added. The constant term of a product is {m:2*4}.</li>
+      </ul>
+      <div class="solution"><p>{m:(z^2-2z+2)(z^2+4)=z^4-2z^3+6z^2-8z+8}. The constant term is {m:2*4=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is a factorisation of {m:z^4-3z^2-4}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:(z^2+1)(z^2-4)}</li>
+        <li data-why="Multiply it out: (z squared - 1)(z squared + 4) is z to the fourth + 3z squared - 4. The z squared term has the wrong sign.">It is {m:(z^2-1)(z^2+4)}</li>
+        <li data-why="Multiply it out: (z squared + 2)(z squared - 2) is z to the fourth - 4. There is no z squared term, so it cannot match.">It is {m:(z^2+2)(z^2-2)}</li>
+      </ul>
+      <ol class="ladder"><li>Multiply each choice out. The constant term must be {m:-4}.</li><li>{m:(z^2+1)(z^2-4)=z^4-4z^2+z^2-4}.</li></ol>
+      <div class="solution"><p>{m:(z^2+1)(z^2-4)=z^4-3z^2-4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Finding unknown coefficients</h2>
+    <p>Sometimes the polynomial has unknown real coefficients, and you are given a complex root. There are two ways in.</p>
+    <p><b>Method 1: use the conjugate.</b> For a quadratic, the two roots are {m:a plusminus bi}, and the quadratic is {m:z^2-2az+(a^2+b^2)}. Compare it with the one you were given.</p>
+    <p><b>Method 2: substitute.</b> Put the root into the polynomial. The result is a complex number that must be zero, so its real part is zero <em>and</em> its imaginary part is zero. That gives two equations in the unknown coefficients. This works for cubics and for any polynomial, and it does not need the conjugate at all.</p>
+    <p>The unknowns must be real. If they could be complex, the conjugate would not be a root and the two equations would not follow.</p>
+    <!-- No figure for this lesson: it is algebra. -->
+    <div class="key">
+      <p><b>Key idea:</b> put the root into the polynomial and expand, using {m:i^2=-1}. Write the result as a real part plus an imaginary part times {m:i}. A result of zero needs both parts to be 0. That gives two equations.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic</h3>
+      <p>{m:z^2+pz+q=0} has the root {m:2+i}, where {m:p} and {m:q} are real. Find {m:p} and {m:q}.</p>
+      <ol class="steps"><li>Substitute {m:z=2+i}. {m:(2+i)^2=4+4i-1=3+4i}, so {m:3+4i+p(2+i)+q=0}.</li><li>Collect: {m:(3+2p+q)+(4+p)i=0}.</li><li>The imaginary part gives {m:4+p=0}, so {m:p=-4}. The real part gives {m:3+2p+q=0}, so {m:3-8+q=0} and {m:q=5}.</li></ol>
+      <p>So {m:p=-4} and {m:q=5}. Check with method 1: the roots {m:2 plusminus i} give {m:z^2-4z+5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic</h3>
+      <p>{m:z^3+pz^2+qz-10=0} has the root {m:1+2i}, where {m:p} and {m:q} are real. Find {m:p} and {m:q}.</p>
+      <ol class="steps"><li>{m:z^2=(1+2i)^2=1+4i-4=-3+4i} and {m:z^3=(1+2i)(-3+4i)=-3+4i-6i+8i^2=-11-2i}.</li><li>Substitute: {m:(-11-2i)+p(-3+4i)+q(1+2i)-10=0}. Collect: real part {m:-21-3p+q}, imaginary part {m:-2+4p+2q}.</li><li>Both are zero. From the real part, {m:q=21+3p}. Put this into {m:-2+4p+2q=0}: {m:-2+4p+42+6p=0}, so {m:10p=-40} and {m:p=-4}.</li><li>Then {m:q=21+3(-4)=9}.</li></ol>
+      <p>So {m:p=-4} and {m:q=9}. This is the cubic {m:z^3-4z^2+9z-10} from lesson 3.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one unknown, and a check</h3>
+      <p>{m:z^3+az^2+4z+8=0} has the root {m:2i}, where {m:a} is real. Find {m:a}.</p>
+      <ol class="steps"><li>{m:(2i)^2=-4} and {m:(2i)^3=-8i}.</li><li>Substitute: {m:-8i+a(-4)+4(2i)+8=(-4a+8)+(-8+8)i}.</li><li>The imaginary part is {m:0} already, which is a good sign. The real part gives {m:-4a+8=0}.</li></ol>
+      <p>So {m:a=2}. Check: the cubic is {m:z^3+2z^2+4z+8=(z+2)(z^2+4)}, which has the root {m:2i}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:z^2+pz+q=0} has the root {m:1+3i}, where {m:p} and {m:q} are real. Find {m:p} and {m:q}.</p>
+      <ol class="steps"><li>{m:(1+3i)^2=1+6i-9=-8+6i}. Substitute: {m:(-8+p+q)+(6+3p)i=0}.</li><li>The imaginary part gives {m:6+3p=0}, so {m:p=}<span class="blank" data-answers="-2">___</span>.</li><li>The real part gives {m:-8+p+q=0}, so {m:q=8-p=8+2=}<span class="blank" data-answers="10">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>So {m:p=-2} and {m:q=10}. Check with method 1: {m:z^2-2z+10} has roots {m:1 plusminus 3i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding unknown coefficients</h2>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:z^2+pz+q=0} has the root {m:3+i}, where {m:p} and {m:q} are real. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(3+i)^2=9+6i-1=8+6i}.</li><li>Substitute: {m:(8+3p+q)+(6+p)i=0}. The imaginary part is 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The imaginary part gives {m:6+p=0}, so {m:p=-6}. Move the 6 across with its sign changed.</li>
+      </ul>
+      <div class="solution"><p>{m:(3+i)^2=8+6i}, so {m:8+6i+p(3+i)+q=(8+3p+q)+(6+p)i=0}. The imaginary part gives {m:p=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">{m:z^2+pz+q=0} has the root {m:3+i}, where {m:p} and {m:q} are real. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The imaginary part gives {m:p=-6}.</li><li>The real part is {m:8+3p+q=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the real part of {m:(3+i)^2} only. The real part of the whole equation is {m:8+3p+q=0}, with {m:3p=-18}.</li>
+        <li data-if="-10">{m:8-18+q=0} gives {m:q=10}. Move the {m:-10} across with its sign changed.</li>
+      </ul>
+      <div class="solution"><p>{m:8+3(-6)+q=0} gives {m:q=10}. Check with method 1: the roots {m:3 plusminus i} give {m:z^2-6z+10}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:z^2+pz+q=0} has the real coefficients {m:p} and {m:q}, and the root {m:-2+3i}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The other root is the conjugate, {m:-2-3i}.</li><li>{m:q=a^2+b^2} with {m:a=-2} and {m:b=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:3^2-(-2)^2=5}. The constant is a sum of squares: {m:(-2+3i)(-2-3i)=4-9i^2=4+9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-2+3i)(-2-3i)=4-9i^2=4+9=13}. The quadratic is {m:z^2+4z+13}.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">{m:z^3+pz^2+qz-6=0} has the root {m:1+i}, where {m:p} and {m:q} are real. Here {m:(1+i)^2=2i} and {m:(1+i)^3=-2+2i}. The real part of the equation gives {m:q}. Find {m:p} from the imaginary part. Type only the number.</p>
+      <ol class="ladder"><li>Substitute: {m:(-2+2i)+p(2i)+q(1+i)-6=0}.</li><li>Real part: {m:-2+q-6=0}, so {m:q=8}. Imaginary part: {m:2+2p+q=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">The imaginary part gives {m:2+2p+8=0}, so {m:2p=-10} and {m:p=-5}. Keep the minus sign.</li>
+        <li data-if="-1">That uses {m:q=0}. The real part {m:-2+q-6=0} gives {m:q=8}, so {m:2+2p+8=0}.</li>
+      </ul>
+      <div class="solution"><p>Real part: {m:-2+q-6=0} gives {m:q=8}. Imaginary part: {m:2+2p+q=0} gives {m:2+2p+8=0}, so {m:p=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:z^3+az^2+4z+8=0} has the root {m:2i}, where {m:a} is real. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(2i)^2=-4} and {m:(2i)^3=-8i}.</li><li>The real part of the equation is {m:-4a+8=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">{m:-4a+8=0} gives {m:4a=8}, so {m:a=2}. Move the 8 across with its sign changed, then divide by {m:-4}.</li>
+        <li data-if="8">That is the constant term. The real part is {m:-4a+8=0}, so {m:a=frac(8, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-8i-4a+8i+8=(-4a+8)=0} gives {m:a=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does putting a root {m:2+i} into a polynomial with real unknown coefficients give <em>two</em> equations?</p>
+      <ul class="options">
+        <li data-correct>The result must be zero, so its real part is zero and its imaginary part is zero</li>
+        <li data-why="Substituting gives one number. The two equations come from the two parts of that number, not from using two roots.">Because the polynomial has two roots</li>
+        <li data-why="The substitution does not change the unknowns. Real unknowns stay real, and the two equations come from the two parts of zero.">Because the unknowns become complex</li>
+      </ul>
+      <ol class="ladder"><li>The number {m:0} has a real part and an imaginary part.</li><li>What are they?</li></ol>
+      <div class="solution"><p>The result of the substitution is {m:A+Bi} with {m:A} and {m:B} real. It equals zero only if {m:A=0} and {m:B=0}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:z^2+az+5=0} has the root {m:1+2i}, where {m:a} is real. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(1+2i)^2=1+4i-4=-3+4i}.</li><li>Substitute: {m:(-3+a+5)+(4+2a)i=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The imaginary part gives {m:4+2a=0}, so {m:a=-2}. The real part {m:a+2=0} agrees. Keep the minus sign.</li>
+      </ul>
+      <div class="solution"><p>Imaginary part: {m:4+2a=0} gives {m:a=-2}. Real part: {m:-3+a+5=a+2=0} gives {m:a=-2} too, a good check.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Square roots of a complex number</h2>
+    <p>Every complex number except 0 has exactly two square roots, and one is the negative of the other. To find them, let the square root be {m:x+yi} with {m:x} and {m:y} real, and set {m:(x+yi)^2=a+bi}. Expanding, {m:(x+yi)^2=x^2-y^2+2xyi}. Equate the real parts and the imaginary parts:</p>
+    <p>{m:x^2-y^2=a} and {m:2xy=b}.</p>
+    <p>Now eliminate one unknown. From the second, {m:y=frac(b, 2x)}. Put this into the first and multiply by {m:x^2}: you get a quadratic in {m:x^2}. Solve it, and keep only the positive value of {m:x^2}, because {m:x} is real. Then find {m:y} from {m:2xy=b}. The two choices for {m:x}, positive and negative, give the two roots.</p>
+    <p>Finish by squaring your answer, to check that you get {m:a+bi}.</p>
+    <!-- No figure for this lesson: it is algebra on the two parts. -->
+    <div class="key">
+      <p><b>Key idea:</b> put {m:(x+yi)^2=a+bi} and equate parts: {m:x^2-y^2=a} and {m:2xy=b}. Eliminate {m:y} to get a quadratic in {m:x^2}. Keep the positive {m:x^2}. The roots are {m:plusminus(x+yi)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first square root</h3>
+      <p>Find the square roots of {m:3+4i}.</p>
+      <ol class="steps"><li>Let {m:(x+yi)^2=3+4i}. Then {m:x^2-y^2=3} and {m:2xy=4}.</li><li>{m:y=frac(2, x)}, so {m:x^2-frac(4, x^2)=3}. Multiply by {m:x^2}: {m:x^4-3x^2-4=0}.</li><li>{m:(x^2-4)(x^2+1)=0}. {m:x^2=-1} is impossible for real {m:x}, so {m:x^2=4} and {m:x=plusminus 2}.</li><li>{m:y=frac(2, x)}: {m:x=2} gives {m:y=1}, and {m:x=-2} gives {m:y=-1}.</li></ol>
+      <p>The square roots are {m:2+i} and {m:-2-i}. Check: {m:(2+i)^2=4+4i-1=3+4i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative imaginary part</h3>
+      <p>Find the square roots of {m:5-12i}.</p>
+      <ol class="steps"><li>{m:x^2-y^2=5} and {m:2xy=-12}, so {m:y=frac(-6, x)}.</li><li>{m:x^2-frac(36, x^2)=5} gives {m:x^4-5x^2-36=0}, so {m:(x^2-9)(x^2+4)=0} and {m:x^2=9}.</li><li>{m:x=3} gives {m:y=-2}, and {m:x=-3} gives {m:y=2}.</li></ol>
+      <p>The square roots are {m:3-2i} and {m:-3+2i}. Check: {m:(3-2i)^2=9-12i-4=5-12i}. The signs of {m:x} and {m:y} are opposite because {m:2xy} is negative.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a purely imaginary number</h3>
+      <p>Find the square roots of {m:-8i}.</p>
+      <ol class="steps"><li>{m:x^2-y^2=0} and {m:2xy=-8}.</li><li>The first equation gives {m:y=x} or {m:y=-x}. With {m:y=x}, {m:2x^2=-8} has no real solution. With {m:y=-x}, {m:-2x^2=-8} gives {m:x^2=4}.</li><li>{m:x=2} gives {m:y=-2}, and {m:x=-2} gives {m:y=2}.</li></ol>
+      <p>The square roots are {m:2-2i} and {m:-2+2i}. Check: {m:(2-2i)^2=4-8i-4=-8i}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the square roots of {m:8+6i}.</p>
+      <ol class="steps"><li>{m:x^2-y^2=8} and {m:2xy=6}, so {m:y=frac(3, x)}. This gives {m:x^4-8x^2-9=0}.</li><li>{m:x^4-8x^2-9=(x^2-9)(x^2+1)=0}. The positive value of {m:x^2} is <span class="blank" data-answers="9">___</span>, so the positive {m:x} is <span class="blank" data-answers="3">___</span>.</li><li>{m:y=frac(3, 3)=}<span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The square roots are {m:3+i} and {m:-3-i}. Check: {m:(3+i)^2=9+6i-1=8+6i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: square roots of a complex number</h2>
+    <div class="q" data-answers="2-i, -2+i" data-mode="complex">
+      <p class="qtext">Find the square roots of {m:3-4i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:x^2-y^2=3} and {m:2xy=-4}, so {m:y=frac(-2, x)}.</li><li>This gives {m:x^4-3x^2-4=0}, so {m:x^2=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+i, -2-i">Those square to {m:3+4i}. {m:2xy=-4} is negative, so {m:x} and {m:y} have opposite signs.</li>
+        <li data-if="2-i">That is one square root. Every non-zero number has two, and the other is the negative: {m:-2+i}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=2} gives {m:y=-1}, and {m:x=-2} gives {m:y=1}. Check: {m:(2-i)^2=4-4i-1=3-4i}.</p></div>
+    </div>
+    <div class="q" data-answers="3+2i, -3-2i" data-mode="complex">
+      <p class="qtext">Find the square roots of {m:5+12i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:x^2-y^2=5} and {m:2xy=12}, so {m:y=frac(6, x)}.</li><li>This gives {m:x^4-5x^2-36=0}, so {m:(x^2-9)(x^2+4)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-2i, -3+2i">Those square to {m:5-12i}. {m:2xy=12} is positive, so {m:x} and {m:y} have the same sign.</li>
+        <li data-if="2+3i, -2-3i">Square it: {m:(2+3i)^2=4+12i-9=-5+12i}. The real part is {m:x^2-y^2=5}, so the bigger number is {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=9}, so {m:x=3} and {m:y=2}, or {m:x=-3} and {m:y=-2}. Check: {m:(3+2i)^2=9+12i-4=5+12i}.</p></div>
+    </div>
+    <div class="q" data-answers="1-2i, -1+2i" data-mode="complex">
+      <p class="qtext">Find the square roots of {m:-3-4i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:x^2-y^2=-3} and {m:2xy=-4}, so {m:y=frac(-2, x)}.</li><li>{m:x^2-frac(4, x^2)=-3} gives {m:x^4+3x^2-4=0}, so {m:(x^2+4)(x^2-1)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2-i, -2+i">Those square to {m:3-4i}. Here {m:x^2-y^2=-3} is negative, so {m:y} is the bigger number.</li>
+        <li data-if="1+2i, -1-2i">Those square to {m:-3+4i}. {m:2xy=-4} is negative, so {m:x} and {m:y} have opposite signs.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=1}, so {m:x=1} and {m:y=-2}, or {m:x=-1} and {m:y=2}. Check: {m:(1-2i)^2=1-4i-4=-3-4i}.</p></div>
+    </div>
+    <div class="q" data-answers="1+3i, -1-3i" data-mode="complex">
+      <p class="qtext">Find the square roots of {m:-8+6i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:x^2-y^2=-8} and {m:2xy=6}, so {m:y=frac(3, x)}.</li><li>{m:x^4+8x^2-9=0} gives {m:(x^2+9)(x^2-1)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+i, -3-i">Those square to {m:8+6i}. Here {m:x^2-y^2=-8} is negative, so {m:y} is the bigger number.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=1}, so {m:x=1} and {m:y=3}, or {m:x=-1} and {m:y=-3}. Check: {m:(1+3i)^2=1+6i-9=-8+6i}.</p></div>
+    </div>
+    <div class="q" data-answers="4+i, -4-i" data-mode="complex">
+      <p class="qtext">Solve {m:z^2=15+8i}. Type your two answers like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:z=x+yi}, so {m:x^2-y^2=15} and {m:2xy=8}.</li><li>{m:y=frac(4, x)} gives {m:x^4-15x^2-16=0}, so {m:(x^2-16)(x^2+1)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4-i, -4+i">Those square to {m:15-8i}. {m:2xy=8} is positive, so {m:x} and {m:y} have the same sign.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=16}, so {m:x=4} and {m:y=1}, or {m:x=-4} and {m:y=-1}. Check: {m:(4+i)^2=16+8i-1=15+8i}.</p></div>
+    </div>
+    <div class="q" data-answers="1+i, -1-i" data-mode="complex">
+      <p class="qtext">Find the square roots of {m:2i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:2i=0+2i}, so {m:x^2-y^2=0} and {m:2xy=2}.</li><li>The first equation gives {m:y=x} or {m:y=-x}. Which one can satisfy {m:2xy=2}?</li></ol>
+      <ul class="wrong">
+        <li data-if="1-i, -1+i">Those square to {m:-2i}. {m:2xy=2} is positive, so {m:x} and {m:y} have the same sign.</li>
+        <li data-if="2i, -2i">Square it: {m:(2i)^2=-4}, which is not {m:2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=x} gives {m:2x^2=2}, so {m:x=plusminus 1}. Check: {m:(1+i)^2=1+2i-1=2i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a square root of {m:7+24i}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:4+3i}</li>
+        <li data-why="Square it: (3+4i) squared is 9 + 24i - 16 = -7 + 24i. The real part has the wrong sign, because the bigger number should be the real part.">It is {m:3+4i}</li>
+        <li data-why="Square it: (4-3i) squared is 16 - 24i - 9 = 7 - 24i. The imaginary part has the wrong sign.">It is {m:4-3i}</li>
+      </ul>
+      <ol class="ladder"><li>Square each choice. The real part of {m:(x+yi)^2} is {m:x^2-y^2}.</li><li>{m:(4+3i)^2=16+24i+9i^2}.</li></ol>
+      <div class="solution"><p>{m:(4+3i)^2=16+24i-9=7+24i}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:x^2-y^2=5} and {m:2xy=12}. Eliminating {m:y} gives {m:x^4-5x^2-36=0}. Find the positive value of {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>Factorise: {m:x^4-5x^2-36=(x^2-9)(x^2+4)}.</li><li>Only one of the two values of {m:x^2} can come from a real {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:x^2}. The question asks for {m:x}, the square root of 9.</li>
+        <li data-if="2">That comes from the other bracket, {m:x^2+4=0}, which would need {m:x^2=-4}. No real {m:x} does that. Use {m:x^2-9=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x^2-9)(x^2+4)=0}. {m:x^2=-4} has no real solution, so {m:x^2=9} and the positive {m:x} is {m:3}. Then {m:y=frac(6, 3)=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Putting it together: what you can and cannot say about roots</h2>
+    <p>You now have the tools. This lesson is about when you may use them.</p>
+    <ul class="tick">
+      <li><b>The conjugate pair rule needs real coefficients.</b> The quadratic {m:z^2-2iz+8=0} has coefficients that are not all real. It has the root {m:4i}, but {m:-4i} is not a root.</li>
+      <li><b>A polynomial of degree {m:n} has {m:n} roots</b>, counting a repeated root as many times as it is repeated.</li>
+      <li><b>The roots that are not real come in pairs</b> when the coefficients are real. So the number of non-real roots is even, and a real polynomial of odd degree has at least one real root.</li>
+      <li><b>Check by substituting.</b> A root makes the polynomial equal 0. If the result is not 0 you have made a slip, and the working shows where.</li>
+    </ul>
+    <!-- No figure for this lesson: it is reasoning about roots. -->
+    <div class="key">
+      <p><b>Key idea:</b> conjugate pairs need real coefficients. A real polynomial of degree {m:n} has {m:n} roots, and its non-real roots come in pairs, so a real cubic has 1 or 3 real roots.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: counting the roots</h3>
+      <p>A real polynomial of degree 5 has the roots {m:2}, {m:1+i} and {m:3i}. Find the other two roots.</p>
+      <ol class="steps"><li>{m:1+i} is not real, so {m:1-i} is a root. {m:3i} is not real, so {m:-3i} is a root.</li><li>That makes {m:2}, {m:1+i}, {m:1-i}, {m:3i} and {m:-3i}: five roots.</li></ol>
+      <p>The other two roots are {m:1-i} and {m:-3i}. There are no more, because the degree is 5.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the rule does not apply</h3>
+      <p>{m:z^2-2iz+8=0} has the root {m:4i}. Is {m:-4i} a root?</p>
+      <ol class="steps"><li>The coefficient {m:-2i} is not real, so the rule does not apply. Test it: {m:z=-4i}.</li><li>{m:(-4i)^2-2i(-4i)+8=-16+8i^2+8=-16-8+8=-16}.</li></ol>
+      <p>The value is {m:-16}, not 0, so {m:-4i} is not a root. The roots of {m:z^2-2iz+8=(z-4i)(z+2i)} are {m:4i} and {m:-2i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a root by inspection</h3>
+      <p>{m:z^3+z^2+z+1=0} has the real root {m:-1}. Find all three roots.</p>
+      <ol class="steps"><li>{m:z^3+z^2+z+1=(z+1)(z^2+1)}. Check: {m:(z+1)(z^2+1)=z^3+z+z^2+1}.</li><li>{m:z^2+1=0} gives {m:z=plusminus i}.</li></ol>
+      <p>The roots are {m:-1}, {m:i} and {m:-i}. The two complex roots are a conjugate pair.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A real polynomial of degree 6 has exactly 2 real roots and no repeated roots. How many roots are not real?</p>
+      <ol class="steps"><li>A degree 6 polynomial has <span class="blank" data-answers="6">___</span> roots in all.</li><li>So the number that are not real is {m:6-2=}<span class="blank" data-answers="4">___</span>.</li><li>These come in conjugate pairs, so there are <span class="blank" data-answers="2">___</span> pairs.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Four roots are not real, in two conjugate pairs. The number of non-real roots is always even for a real polynomial.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what you can and cannot say about roots</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A quadratic has the root {m:1+i}. Is {m:1-i} certainly a root too?</p>
+      <ul class="options">
+        <li data-correct>Only if all the coefficients are real</li>
+        <li data-why="The conjugate rule needs real coefficients. For example z - (1+i) = 0 has the root 1 + i and only that root.">Yes, whatever the coefficients are</li>
+        <li data-why="A conjugate can be a root. For z squared - 2z + 2 = 0, both 1 + i and 1 - i are roots.">No, never</li>
+      </ul>
+      <ol class="ladder"><li>When does the conjugate pair rule apply?</li><li>Try {m:z-(1+i)=0}. It has one root.</li></ol>
+      <div class="solution"><p>The rule needs real coefficients. {m:z^2-2z+2=0} has both {m:1+i} and {m:1-i}, but {m:z-(1+i)=0} has only {m:1+i}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A polynomial of degree 5 has real coefficients and the roots {m:1+2i} and {m:3-i}. What is the smallest possible number of real roots it has? Type only the number.</p>
+      <ol class="ladder"><li>Each root has a conjugate, which is also a root. How many roots is that so far?</li><li>Four roots are not real. A degree 5 polynomial has 5 roots in all.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The roots {m:1 plusminus 2i} and {m:3 plusminus i} use up four of the five roots. The fifth cannot be one half of a pair, so it is real.</li>
+        <li data-if="3">3 is not possible here. Four of the five roots are not real, so at most one root is real. The smallest possible number is 1.</li>
+      </ul>
+      <div class="solution"><p>The roots {m:1 plusminus 2i} and {m:3 plusminus i} are four non-real roots. The fifth root must be real, so the smallest number of real roots is 1.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="complex">
+      <p class="qtext">{m:f(z)=z^2-2z+3}. Work out {m:f(1+2i)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:(1+2i)^2=-3+4i}.</li><li>{m:f(1+2i)=(-3+4i)-2(1+2i)+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That would make {m:1+2i} a root, and it is not. {m:-3+4i-2-4i+3=-2}.</li>
+        <li data-if="-2+8i">{m:-2(1+2i)=-2-4i}, so the {m:i} terms {m:4i} and {m:-4i} cancel.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+2i)^2-2(1+2i)+3=(-3+4i)+(-2-4i)+3=-2}. The value is not zero, so {m:1+2i} is not a root of {m:z^2-2z+3=0}. (The roots are {m:1 plusminus sqrt(2)i}.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these could be the three roots of a cubic with real coefficients?</p>
+      <ul class="options">
+        <li data-correct>It is {m:2}, {m:1+i} and {m:1-i}</li>
+        <li data-why="The root 2 + i is not real, so 2 - i would have to be a root too. That would make four roots, which is too many for a cubic.">It is {m:1+i}, {m:1-i} and {m:2+i}</li>
+        <li data-why="The root 3i is not real, so -3i would have to be a root too, and it is not in this set.">It is {m:3i}, {m:5} and {m:4}</li>
+      </ul>
+      <ol class="ladder"><li>Each root that is not real needs its conjugate in the set.</li><li>Check the set that has a non-real root without its conjugate.</li></ol>
+      <div class="solution"><p>{m:2}, {m:1+i} and {m:1-i} is correct: the non-real roots form a conjugate pair and the other root is real.</p></div>
+    </div>
+    <div class="q" data-answers="-1, i, -i" data-mode="complex">
+      <p class="qtext">{m:z^3+z^2+z+1=0} has the root {m:-1}. Find all three roots. Type them like <span class="typed">2, 1+i, 1-i</span>.</p>
+      <ol class="ladder"><li>{m:z^3+z^2+z+1=(z+1)(z^2+q z+r)}. Compare coefficients.</li><li>The factor is {m:z^2+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1, 1, -1">{m:z^2+1=0} gives {m:z^2=-1}, and no real number squares to {m:-1}. The other roots are {m:plusminus i}.</li>
+        <li data-if="-1">The factor {m:z^2+1} gives two more roots, {m:i} and {m:-i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z^3+z^2+z+1=(z+1)(z^2+1)}. {m:z^2+1=0} gives {m:z=plusminus i}. The roots are {m:-1}, {m:i} and {m:-i}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A real polynomial of degree 6 has exactly 2 real roots, all different. How many of its roots are not real? Type only the number.</p>
+      <ol class="ladder"><li>A polynomial of degree 6 has 6 roots in all.</li><li>{m:6-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the number of real roots. The question asks about the roots that are <em>not</em> real: {m:6-2=4}.</li>
+        <li data-if="3">Non-real roots come in conjugate pairs, so the number must be even. {m:6-2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:6-2=4} roots are not real. They form two conjugate pairs.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A real cubic has exactly one real root. How many non-real roots does it have? Type only the number.</p>
+      <ol class="ladder"><li>A cubic has 3 roots in all.</li><li>{m:3-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">A single non-real root would have no conjugate. The non-real roots come in pairs, so {m:3-1=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:3-1=2}. The two non-real roots are a conjugate pair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the roots back to the polynomial</h2>
+    <p>So far you started with a polynomial and found its roots. You can also go the other way. You are told the roots, and you build the polynomial. Or you are told a square root, and you find the number it is the square root of.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the polynomial to its roots. Use the formula, or a given root, its conjugate and a quadratic factor.</p><p>{m:z^2-4z+13=0} gives {m:z=2 plusminus 3i}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the roots to the polynomial. Multiply the factors {m:(z-root)}. A conjugate pair gives a real quadratic: {m:z^2-2az+(a^2+b^2)}.</p><p>The roots {m:2 plusminus 3i} give {m:(z-2)^2+9=z^2-4z+13}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic from its roots</h3>
+      <p>Find the quadratic with leading term {m:z^2} and the roots {m:5+2i} and {m:5-2i}.</p>
+      <ol class="steps"><li>{m:a=5} and {m:b=2}.</li><li>{m:z^2-2az+(a^2+b^2)=z^2-10z+(25+4)}.</li></ol>
+      <p>The quadratic is {m:z^2-10z+29}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic from its roots</h3>
+      <p>Find the cubic with leading term {m:z^3} and the roots {m:-1}, {m:2+i} and {m:2-i}.</p>
+      <ol class="steps"><li>The pair {m:2 plusminus i} gives {m:z^2-4z+5}. The root {m:-1} gives the factor {m:(z+1)}.</li><li>{m:(z+1)(z^2-4z+5)=z^3-4z^2+5z+z^2-4z+5}.</li></ol>
+      <p>The cubic is {m:z^3-3z^2+z+5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number from its square root</h3>
+      <p>The square roots of a number {m:w} are {m:1+2i} and {m:-1-2i}. Find {m:w}.</p>
+      <ol class="steps"><li>Square either one: {m:(1+2i)^2=1+4i+4i^2}.</li><li>{m:(-1-2i)^2} gives the same result, because {m:(-u)^2=u^2}.</li></ol>
+      <p>{m:w=-3+4i}. This is the number whose square roots you found in lesson 6, run backwards.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">A quadratic {m:z^2+bz+c} has real coefficients and the roots {m:4+i} and {m:4-i}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>The pair {m:a plusminus bi} gives {m:z^2-2az+(a^2+b^2)}.</li><li>Here {m:a=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">The coefficient of {m:z} is {m:-2a}, and {m:a=4}, so it is {m:-8}. Keep the minus sign.</li>
+      </ul>
+      <div class="solution"><p>{m:(z-4-i)(z-4+i)=(z-4)^2-i^2=z^2-8z+16+1=z^2-8z+17}. So {m:b=-8}.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A quadratic {m:z^2+bz+c} has real coefficients and the roots {m:4+i} and {m:4-i}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>{m:c=a^2+b^2} with {m:a=4} and the imaginary part 1.</li><li>{m:4^2=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is {m:16-1}. The constant is a sum of squares: {m:(4+i)(4-i)=16-i^2=16+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(4+i)(4-i)=16-i^2=17}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">A quadratic {m:z^2+c} has the roots {m:5i} and {m:-5i}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(z-5i)(z+5i)} is a difference of two squares.</li><li>{m:(5i)^2=25i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-25">{m:z^2-25} has the real roots {m:plusminus 5}. Here {m:(z-5i)(z+5i)=z^2-25i^2=z^2+25}.</li>
+      </ul>
+      <div class="solution"><p>{m:(z-5i)(z+5i)=z^2-25i^2=z^2+25}, so {m:c=25}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A cubic with leading term {m:z^3} and real coefficients has the roots {m:2}, {m:1+i} and {m:1-i}. It is {m:(z-2)(z^2-2z+2)} multiplied out. What is the coefficient of {m:z}? Type only the number.</p>
+      <ol class="ladder"><li>Two products give a {m:z} term: {m:z*2} and {m:(-2)*(-2z)}.</li><li>{m:2z+4z}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:z*2} only. The product {m:(-2)*(-2z)=+4z} is also a {m:z} term.</li>
+      </ul>
+      <div class="solution"><p>{m:(z-2)(z^2-2z+2)=z^3-2z^2+2z-2z^2+4z-4=z^3-4z^2+6z-4}. The coefficient of {m:z} is 6.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">A cubic with leading term {m:z^3} and real coefficients has the roots {m:2}, {m:1+i} and {m:1-i}. It is {m:(z-2)(z^2-2z+2)} multiplied out. What is the constant term? Type only the number.</p>
+      <ol class="ladder"><li>The constant term is the product of the two constant terms.</li><li>{m:(-2)*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">{m:(-2)*2=-4}. One of the two constants is negative, so the product is negative.</li>
+      </ul>
+      <div class="solution"><p>The constant term is {m:(-2)*2=-4}. The cubic is {m:z^3-4z^2+6z-4}.</p></div>
+    </div>
+    <div class="q" data-answers="8-6i" data-mode="complex">
+      <p class="qtext">The square roots of a number {m:w} are {m:3-i} and {m:-3+i}. Find {m:w}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:w} is the square of either root.</li><li>{m:(3-i)^2=9-6i+i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8+6i">The cross term is {m:2*3*(-i)=-6i}, so the sign of the {m:i} part is negative.</li>
+        <li data-if="10">That is {m:(3-i)(3+i)}, a number times its conjugate. The question wants the number multiplied by itself: {m:(3-i)^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3-i)^2=9-6i+i^2=8-6i}. Check: the square roots of {m:8-6i} are {m:plusminus(3-i)}.</p></div>
+    </div>
+    <div class="q" data-answers="-5-12i" data-mode="complex">
+      <p class="qtext">The square roots of a number {m:w} are {m:2-3i} and {m:-2+3i}. Find {m:w}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:w=(2-3i)^2}.</li><li>{m:(2-3i)^2=4-12i+9i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5+12i">The cross term is {m:2*2*(-3i)=-12i}, so the sign of the {m:i} part is negative.</li>
+        <li data-if="13">That is {m:(2-3i)(2+3i)=4+9}, a number times its conjugate. The question wants the number multiplied by itself.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-3i)^2=4-12i+9i^2=4-12i-9=-5-12i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which cubic with leading term {m:z^3} and real coefficients has the roots {m:3}, {m:2i} and {m:-2i}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:z^3-3z^2+4z-12}</li>
+        <li data-why="This is (z - 3)(z squared - 4), which has the real roots 3, 2 and -2. The roots 2i and -2i need the factor z squared + 4.">It is {m:z^3-3z^2-4z+12}</li>
+        <li data-why="This is (z + 3)(z squared + 4), which has the root -3. The root 3 needs the factor z - 3.">It is {m:z^3+3z^2+4z+12}</li>
+      </ul>
+      <ol class="ladder"><li>Multiply the factors {m:(z-3)}, {m:(z-2i)} and {m:(z+2i)}.</li><li>{m:(z-2i)(z+2i)=z^2+4}.</li></ol>
+      <div class="solution"><p>{m:(z-3)(z^2+4)=z^3+4z-3z^2-12=z^3-3z^2+4z-12}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;{m:z^2+4z+13=0} has discriminant {m:16-52=-36}. {m:sqrt(-36)=6}, so {m:z=frac(-4 plusminus 6, 2)}, which is 1 or {m:-5}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She took {m:sqrt(-36)} to be 6. It is {m:6i}, so the roots are {m:-2 plusminus 3i}</li>
+        <li data-why="A negative discriminant means no real roots. Check her answer z = 1: 1 + 4 + 13 = 18, not 0.">Nothing: a negative discriminant still gives real roots</li>
+        <li data-why="The discriminant is b squared minus 4ac, which is 16 - 52 = -36. Adding would give 68, and the formula subtracts.">The discriminant should be {m:16+52}</li>
+      </ul>
+      <ol class="ladder"><li>Check her roots by putting {m:z=1} into {m:z^2+4z+13}.</li><li>The square root of a negative number needs {m:i}.</li></ol>
+      <div class="solution"><p>{m:sqrt(-36)=6i}, so {m:z=frac(-4 plusminus 6i, 2)=-2 plusminus 3i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:1+2i} is a root of {m:z^2-2z+5=0}, so the other root is {m:-1-2i}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The other root is the conjugate, {m:1-2i}. The root {m:-1-2i} gives {m:4+8i}, not 0</li>
+        <li data-why="Negating a root does not give the other root. Putting z = -1-2i into the quadratic gives 4 + 8i, not 0.">Nothing: the other root is minus the first root</li>
+        <li data-why="Swapping the real and imaginary parts is not the conjugate. Putting z = 2-i into the quadratic gives 4 - 2i, not 0.">The other root is {m:2-i}, with the parts swapped</li>
+      </ul>
+      <ol class="ladder"><li>The coefficients are real, so which number is the other root?</li><li>Substitute {m:z=-1-2i}: {m:(-1-2i)^2=-3+4i}.</li></ol>
+      <div class="solution"><p>The conjugate of {m:1+2i} is {m:1-2i}. Check {m:-1-2i}: {m:(-3+4i)-2(-1-2i)+5=(-3+4i)+(2+4i)+5=4+8i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;{m:4i} is a root of {m:z^2-2iz+8=0}, so {m:-4i} is a root too, because roots come in conjugate pairs.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The coefficient {m:-2i} is not real, so the rule does not apply. Putting {m:z=-4i} in gives {m:-16}</li>
+        <li data-why="Only polynomials with real coefficients have roots in conjugate pairs. Here the coefficient of z is not real, and z = -4i gives -16, not 0.">Nothing: every quadratic has its roots in conjugate pairs</li>
+        <li data-why="Putting z = 4 into the quadratic gives 24 - 8i, which is not 0, so 4 is not a root either.">The other root should be 4</li>
+      </ul>
+      <ol class="ladder"><li>Look at the coefficients. Are they all real?</li><li>Substitute {m:z=-4i}: {m:(-4i)^2=-16}.</li></ol>
+      <div class="solution"><p>{m:(-4i)^2-2i(-4i)+8=-16-8+8=-16}, not 0. The roots are {m:4i} and {m:-2i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;The roots are {m:2+i} and {m:2-i}, so the quadratic is {m:z^2-4z+3}, because {m:(2+i)(2-i)=4-i^2=4-1=3}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The constant is wrong. Since {m:i^2=-1}, {m:-i^2=+1} and the constant is {m:4+1=5}. The quadratic is {m:z^2-4z+5}</li>
+        <li data-why="Putting z = 2+i into z squared - 4z + 3 gives 3+4i - 8 - 4i + 3 = -2, not 0. So the constant is wrong.">Nothing: the constant is 3</li>
+        <li data-why="The z coefficient is -2a with a = 2, which is -4. It is the constant that is wrong.">The {m:z} coefficient should be {m:+4}</li>
+      </ul>
+      <ol class="ladder"><li>Check {m:z=2+i} in his quadratic.</li><li>What is {m:i^2}?</li></ol>
+      <div class="solution"><p>{m:(2+i)(2-i)=4-i^2=4+1=5}. Check: {m:(2+i)^2-4(2+i)+5=(3+4i)-8-4i+5=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> &ldquo;The square roots of {m:-3+4i} are {m:1-2i} and {m:-1+2i}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Her answer squares to {m:-3-4i}. Since {m:2xy=4} is positive, {m:x} and {m:y} have the same sign: the roots are {m:plusminus(1+2i)}</li>
+        <li data-why="Square it: (1-2i) squared is 1 - 4i - 4 = -3 - 4i. The imaginary part has the wrong sign, so the roots are wrong.">Nothing: they are correct</li>
+        <li data-why="Square it: (2-i) squared is 4 - 4i - 1 = 3 - 4i. The real part is 3, not -3, so it is not a root.">The roots should be {m:plusminus(2-i)}</li>
+      </ul>
+      <ol class="ladder"><li>Square her answer.</li><li>{m:(1-2i)^2=1-4i+4i^2}.</li></ol>
+      <div class="solution"><p>{m:(1-2i)^2=1-4i-4=-3-4i}, which is not {m:-3+4i}. {m:(1+2i)^2=1+4i-4=-3+4i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Finn says:</b> &ldquo;A cubic with real coefficients has the root {m:2+i}. So its roots are {m:2+i} and {m:2-i}, and that is all.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A cubic has three roots. The third is real, and he has still to find it</li>
+        <li data-why="The conjugate of 2+i is 2-i, so he has that right. The error is that a cubic has three roots, and only two have been found.">The conjugate should be {m:-2-i}</li>
+        <li data-why="A cubic has three roots in all, counting repeats. Two roots cannot be all of them.">Nothing: a conjugate pair is all the roots</li>
+      </ul>
+      <ol class="ladder"><li>How many roots does a cubic have?</li><li>Which ones has Finn found?</li></ol>
+      <div class="solution"><p>A cubic has three roots. The pair {m:2 plusminus i} gives the quadratic factor {m:z^2-4z+5}, and the cubic is that times {m:(z+p)}. The third root is real.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> &ldquo;{m:z^4-16=(z^2-4)(z^2+4)}, so the roots are {m:2}, {m:-2}, {m:4} and {m:-4}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The second factor gives {m:z^2=-4}, so {m:z=plusminus 2i}, not {m:plusminus 4}. The roots are {m:2}, {m:-2}, {m:2i} and {m:-2i}</li>
+        <li data-why="The square of 4 is 16, not -4. The roots of z squared = -4 are plus or minus 2i.">He should have solved {m:z^2=-4} as {m:z=plusminus 4}</li>
+        <li data-why="The factorisation is correct: (z squared - 4)(z squared + 4) = z to the fourth - 16. The error is in the roots of the second factor.">The factorisation is wrong</li>
+      </ul>
+      <ol class="ladder"><li>Square {m:4}. Is it {m:-4}?</li><li>Solve {m:z^2+4=0} on its own.</li></ol>
+      <div class="solution"><p>{m:z^2-4=0} gives {m:z=plusminus 2}. {m:z^2+4=0} gives {m:z^2=-4} and {m:z=plusminus 2i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hal says:</b> &ldquo;The roots are {m:1+i} and {m:1-i}. {m:(1+i)(1-i)=1-i^2=1-1=0}, so the quadratic is {m:z^2-2z}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The constant is wrong, because {m:-i^2=+1}. It is {m:1+1=2}, and the quadratic is {m:z^2-2z+2}</li>
+        <li data-why="z squared - 2z has the real roots 0 and 2, not 1+i and 1-i. So the constant 0 is wrong.">Nothing: the constant is 0</li>
+        <li data-why="The z coefficient is -2a with a = 1, which is -2. It is the constant that is wrong.">The {m:z} coefficient should be {m:+2}</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:i^2}, and so what is {m:-i^2}?</li><li>Check {m:z=0} in {m:z^2-2z}: it is a root, but {m:1+i} should be.</li></ol>
+      <div class="solution"><p>{m:(1+i)(1-i)=1-i^2=1+1=2}, so the quadratic is {m:z^2-2z+2}. Check: {m:(1+i)^2-2(1+i)+2=2i-2-2i+2=0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-3+2i, -3-2i" data-mode="complex">
+      <p class="qtext">Solve {m:z^2+6z+13=0}. Type your two answers like <span class="typed">1+2i, 1-2i</span>.</p>
+      <ol class="ladder"><li>The discriminant is {m:36-52}.</li><li>{m:z=frac(-6 plusminus 4i, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+2i, 3-2i">The formula starts with {m:-b=-6}, so the real part is {m:frac(-6, 2)=-3}.</li>
+        <li data-if="-6+4i, -6-4i">You did not divide by {m:2a=2}. {m:frac(-6 plusminus 4i, 2)=-3 plusminus 2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(-6 plusminus sqrt(-16), 2)=frac(-6 plusminus 4i, 2)=-3 plusminus 2i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2+sqrt(3)i/2, -1/2-sqrt(3)i/2" data-mode="complex">
+      <p class="qtext">Solve {m:z^2+z+1=0}. Type your two answers like <span class="typed">1/2+sqrt(3)i/2, 1/2-sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>The discriminant is {m:1-4=-3}.</li><li>{m:z=frac(-1 plusminus sqrt(3)i, 2)}. Divide both parts by 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+sqrt(3)i, -1-sqrt(3)i">You divided neither part by {m:2a=2}. The roots are {m:-frac(1, 2) plusminus frac(sqrt(3), 2)i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(-1 plusminus sqrt(-3), 2)=-frac(1, 2) plusminus frac(sqrt(3), 2)i}.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">A quadratic {m:z^2+bz+c} has real coefficients and the roots {m:-2+5i} and {m:-2-5i}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>{m:c=(-2+5i)(-2-5i)}.</li><li>{m:=4-25i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-21">That is {m:4-25}. {m:-25i^2=+25}, so the constant is {m:4+25}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-2+5i)(-2-5i)=4-25i^2=4+25=29}. The quadratic is {m:z^2+4z+29}.</p></div>
+    </div>
+    <div class="q" data-answers="-2, 3+i, 3-i" data-mode="complex">
+      <p class="qtext">{m:z^3-4z^2-2z+20=0} has the root {m:3+i}. Find all three roots. Type them like <span class="typed">2, 1+i, 1-i</span>.</p>
+      <ol class="ladder"><li>The conjugate {m:3-i} is a root, so the quadratic factor is {m:z^2-6z+10}.</li><li>{m:(z^2-6z+10)(z+p)}. The constant terms give {m:10p=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, 3+i, 3-i">{m:10p=20} gives {m:p=2}, and the factor is {m:z+2}. Its root is {m:z=-2}.</li>
+        <li data-if="3+i, 3-i">A cubic has three roots. The factor {m:z+2} gives the third, {m:z=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:10p=20} gives {m:p=2}. Check the {m:z^2} terms: {m:p-6=-4}. The roots are {m:-2}, {m:3+i} and {m:3-i}.</p></div>
+    </div>
+    <div class="q" data-answers="i, -i, 1+i, 1-i" data-mode="complex">
+      <p class="qtext">{m:z^4-2z^3+3z^2-2z+2=0} has the factor {m:z^2+1}. Find all four roots. Type them like <span class="typed">1, -1, 2i, -2i</span>.</p>
+      <ol class="ladder"><li>{m:z^4-2z^3+3z^2-2z+2=(z^2+1)(z^2+pz+q)}. The {m:z^3} terms give {m:p=-2}.</li><li>The constant terms give {m:q=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="i, -i">A quartic has four roots. The other factor {m:z^2-2z+2} gives two more.</li>
+        <li data-if="i, -i, -1+i, -1-i">{m:z^2-2z+2=0} gives {m:z=frac(2 plusminus 2i, 2)}. The real part is {m:frac(-b, 2a)=frac(2, 2)=1}, not {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:p=-2} and {m:q=2}. Check the {m:z^2} terms: {m:q+1=3}. {m:z^2+1=0} gives {m:plusminus i}. {m:z^2-2z+2=0} gives {m:1 plusminus i}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:z^2+pz+q=0} has the root {m:1-2i}, where {m:p} and {m:q} are real. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The other root is {m:1+2i}.</li><li>{m:q=(1-2i)(1+2i)=1-4i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That is {m:1-4}. {m:-4i^2=+4}, so the constant is {m:1+4}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1-2i)(1+2i)=1-4i^2=5}. The quadratic is {m:z^2-2z+5}, so {m:p=-2} and {m:q=5}.</p></div>
+    </div>
+    <div class="q" data-answers="3+4i, -3-4i" data-mode="complex">
+      <p class="qtext">Find the square roots of {m:-7+24i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:x^2-y^2=-7} and {m:2xy=24}, so {m:y=frac(12, x)}.</li><li>{m:x^4+7x^2-144=0} gives {m:(x^2+16)(x^2-9)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4+3i, -4-3i">Those square to {m:7+24i}. Here {m:x^2-y^2=-7} is negative, so {m:y} is the bigger number.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=9}, so {m:x=3} and {m:y=4}, or {m:x=-3} and {m:y=-4}. Check: {m:(3+4i)^2=9+24i-16=-7+24i}.</p></div>
+    </div>
+    <div class="q" data-answers="4-2i, -4+2i" data-mode="complex">
+      <p class="qtext">Find the square roots of {m:12-16i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>{m:x^2-y^2=12} and {m:2xy=-16}, so {m:y=frac(-8, x)}.</li><li>{m:x^4-12x^2-64=0} gives {m:(x^2-16)(x^2+4)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4+2i, -4-2i">Those square to {m:12+16i}. {m:2xy=-16} is negative, so {m:x} and {m:y} have opposite signs.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=16}, so {m:x=4} and {m:y=-2}, or {m:x=-4} and {m:y=2}. Check: {m:(4-2i)^2=16-16i-4=12-16i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which could be the four roots of a quartic with real coefficients?</p>
+      <ul class="options">
+        <li data-correct>It is {m:1+i}, {m:1-i}, {m:2i} and {m:-2i}</li>
+        <li data-why="The root 2i is not real, so -2i would have to be a root too, and it is not in this set.">It is {m:1+i}, {m:1-i}, {m:2i} and {m:3}</li>
+        <li data-why="The root 1 + i needs 1 - i, and the root 2 - i needs 2 + i. Neither partner is in this set.">It is {m:1+i}, {m:2-i}, {m:3} and {m:4}</li>
+      </ul>
+      <ol class="ladder"><li>Each root that is not real needs its conjugate in the set.</li><li>Check each set in turn.</li></ol>
+      <div class="solution"><p>{m:1 plusminus i} is a conjugate pair and {m:plusminus 2i} is a conjugate pair.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">{m:z^2+kz+25=0} has no real roots when {m:k} is a whole number. How many whole-number values of {m:k} are possible? Type only the number.</p>
+      <ol class="ladder"><li>No real roots needs {m:k^2-100<0}.</li><li>So {m:k^2<100}, which means {m:-10<k<10}. Which whole numbers are strictly between?</li></ol>
+      <ul class="wrong">
+        <li data-if="21">That counts {m:k=10} and {m:k=-10}. Then the discriminant is {m:100-100=0}, which gives a repeated real root. So {m:k} must be strictly between.</li>
+        <li data-if="9">That counts only {m:k=1} to {m:9}. Zero and the negative values work too: {m:-9} to {m:9}.</li>
+      </ul>
+      <div class="solution"><p>{m:k^2<100} gives {m:-10<k<10}, so {m:k=-9, -8, "...", 9}. That is {m:9+1+9=19} values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z^3-4z^2-2z+20=0} has the root {m:3+i}. Which is the quadratic factor?</p>
+      <ul class="options">
+        <li data-correct>It is {m:z^2-6z+10}</li>
+        <li data-why="The z coefficient is -2a with a = 3, which is -6. The sign has been lost.">It is {m:z^2+6z+10}</li>
+        <li data-why="The constant is a squared plus b squared, which is 9 + 1 = 10. This has used 9 - 1 = 8.">It is {m:z^2-6z+8}</li>
+      </ul>
+      <ol class="ladder"><li>The roots of the factor are {m:3+i} and {m:3-i}.</li><li>Use {m:z^2-2az+(a^2+b^2)}.</li></ol>
+      <div class="solution"><p>{m:a=3} and {m:b=1}: {m:z^2-6z+(9+1)=z^2-6z+10}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many of the roots of {m:z^3-8=0} are not real? Type only the number.</p>
+      <ol class="ladder"><li>{m:z^3-8=(z-2)(z^2+2z+4)}.</li><li>The discriminant of {m:z^2+2z+4} is {m:4-16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">{m:z=2} is a root, and it is real. So at most two of the three roots are not real.</li>
+        <li data-if="1">Roots that are not real come in conjugate pairs, so there cannot be exactly one.</li>
+      </ul>
+      <div class="solution"><p>The roots are {m:2} and {m:-1 plusminus sqrt(3)i}. Two are not real.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper. For a typed answer, type it, then read the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <div class="q" data-answers="3+4i, 3-4i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Solve {m:z^2-6z+25=0}. Type your two answers like <span class="typed">1+2i, 1-2i</span>.</p>
+      <ol class="ladder"><li>The discriminant is {m:36-100}.</li><li>{m:sqrt(-64)=8i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6+8i, 6-8i">You did not divide by {m:2a=2}. {m:frac(6 plusminus 8i, 2)=3 plusminus 4i}.</li>
+        <li data-if="3+8i, 3-8i">You divided the real part by 2 but not the {m:i} part. {m:frac(8i, 2)=4i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(6 plusminus sqrt(36-100), 2)=frac(6 plusminus 8i, 2)=3 plusminus 4i}.</p><ul class="markscheme"><li><b>M1</b> for the discriminant {m:36-100=-64}, or for completing the square, {m:(z-3)^2=-16}</li><li><b>A1</b> for {m:3+4i} and {m:3-4i}</li></ul></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The quadratic {m:z^2-6z+k=0} has no real roots. Find the smallest whole number value of {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>No real roots needs a negative discriminant: {m:36-4k<0}.</li><li>So {m:k>9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">With {m:k=9} the discriminant is {m:36-36=0}, which gives a repeated real root, {m:z=3}. It must be negative.</li>
+      </ul>
+      <div class="solution"><p>{m:36-4k<0} gives {m:k>9}, so the smallest whole number is 10.</p><ul class="markscheme"><li><b>M1</b> for the discriminant {m:36-4k} and the condition {m:36-4k<0}</li><li><b>A1</b> for 10</li></ul></div>
+    </div>
+    <div class="q" data-answers="2-2i" data-mode="complex" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:f(z)=z^3-3z^2+4z+8} has real coefficients, and {m:f(z)=0} has the root {m:2+2i}. Write down another root. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The coefficients are real.</li><li>Change the sign of the {m:i} part.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2-2i">That changes the sign of the real part as well. The conjugate keeps the real part, 2.</li>
+      </ul>
+      <div class="solution"><p>The conjugate of {m:2+2i} is {m:2-2i}.</p><ul class="markscheme"><li><b>B1</b> for {m:2-2i}</li></ul></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] {m:f(z)=z^3-3z^2+4z+8} has real coefficients, and {m:f(z)=0} has the root {m:2+2i}. Find the real root. Type only the number.</p>
+      <ol class="ladder"><li>The roots {m:2 plusminus 2i} give the quadratic factor {m:z^2-4z+8}.</li><li>{m:f(z)=(z^2-4z+8)(z+p)}. Compare the constant terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">{m:8p=8} gives {m:p=1}, so the factor is {m:z+1}. Its root is {m:z=-1}.</li>
+        <li data-if="8">That is the constant term of {m:f(z)}. {m:8p=8} gives {m:p=1}, and the root of {m:z+p} is {m:-p}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=2} and {m:b=2}, so the quadratic factor is {m:z^2-4z+8}. {m:f(z)=(z^2-4z+8)(z+p)} and the constant terms give {m:8p=8}, so {m:p=1}. Check the {m:z^2} terms: {m:p-4=-3}. The real root is {m:z=-1}.</p><ul class="markscheme"><li><b>M1</b> for the quadratic factor {m:z^2-4z+8}</li><li><b>M1</b> for writing {m:f(z)=(z^2-4z+8)(z+p)} and comparing coefficients, {m:8p=8}</li><li><b>A1</b> for {m:z=-1}</li></ul></div>
+    </div>
+    <div class="q" data-answers="5-2i, -5+2i" data-mode="complex" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the square roots of {m:21-20i}. Type them like <span class="typed">1+2i, -1-2i</span>.</p>
+      <ol class="ladder"><li>Let {m:(x+yi)^2=21-20i}. Then {m:x^2-y^2=21} and {m:2xy=-20}.</li><li>{m:y=frac(-10, x)} gives {m:x^4-21x^2-100=0}, so {m:(x^2-25)(x^2+4)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5+2i, -5-2i">Those square to {m:21+20i}. {m:2xy=-20} is negative, so {m:x} and {m:y} have opposite signs.</li>
+        <li data-if="2-5i, -2+5i">Square it: {m:(2-5i)^2=4-20i-25=-21-20i}. The real part is {m:x^2-y^2=21}, so {m:x} is the bigger number.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-y^2=21} and {m:2xy=-20}. Then {m:y=frac(-10, x)}, so {m:x^2-frac(100, x^2)=21} and {m:x^4-21x^2-100=0}. {m:(x^2-25)(x^2+4)=0}, and {m:x^2=-4} is impossible, so {m:x^2=25}. {m:x=5} gives {m:y=-2}, and {m:x=-5} gives {m:y=2}. Check: {m:(5-2i)^2=25-20i-4=21-20i}.</p><ul class="markscheme"><li><b>B1</b> for {m:x^2-y^2=21} and {m:2xy=-20}</li><li><b>M1</b> for eliminating one unknown to get a quadratic in {m:x^2}, {m:x^4-21x^2-100=0}</li><li><b>M1</b> for solving it and rejecting {m:x^2=-4}</li><li><b>A1</b> for {m:5-2i} and {m:-5+2i}</li></ul></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] {m:z^2+pz+q=0} has the root {m:3+2i}, where {m:p} and {m:q} are real. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(3+2i)^2=9+12i-4}.</li><li>Substitute and collect: {m:(5+3p+q)+(12+2p)i=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The imaginary part gives {m:12+2p=0}, so {m:2p=-12} and {m:p=-6}. Keep the minus sign.</li>
+        <li data-if="-12">{m:12+2p=0} gives {m:2p=-12}. You did not divide by 2: {m:p=frac(-12, 2)=-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3+2i)^2=5+12i}. Substituting, {m:(5+3p+q)+(12+2p)i=0}. The imaginary part gives {m:12+2p=0}, so {m:p=-6}.</p><ul class="markscheme"><li><b>M1</b> for {m:(3+2i)^2=5+12i}</li><li><b>M1</b> for equating the imaginary part to zero, {m:12+2p=0}</li><li><b>A1</b> for {m:p=-6}</li></ul></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:z^2+pz+q=0} has the root {m:3+2i}, where {m:p} and {m:q} are real, and {m:p=-6}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The real part of the equation is {m:5+3p+q=0}.</li><li>Put in {m:p=-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">The real part gives {m:q=-5-3p=-5+18=13}. The 5 moves across as {m:-5}. Keeping it as {m:+5} gives {m:5+18=23}.</li>
+        <li data-if="-13">{m:5-18+q=0} gives {m:q=13}. Move the {m:-13} across with its sign changed.</li>
+      </ul>
+      <div class="solution"><p>{m:5+3(-6)+q=0} gives {m:q=13}. Check: {m:z^2-6z+13} has the roots {m:3 plusminus 2i}.</p><ul class="markscheme"><li><b>M1</b> for the real part {m:5+3p+q=0}</li><li><b>A1</b> for {m:q=13}</li></ul></div>
+    </div>
+    <div class="q" data-answers="1-2i" data-mode="complex" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:g(z)=z^4-2z^3+9z^2-8z+20} has real coefficients, and {m:g(z)=0} has the root {m:1+2i}. Write down another root. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The coefficients are real.</li><li>Change the sign of the {m:i} part.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1-2i">That changes the sign of the real part as well. The conjugate keeps the real part, 1.</li>
+      </ul>
+      <div class="solution"><p>The conjugate of {m:1+2i} is {m:1-2i}.</p><ul class="markscheme"><li><b>B1</b> for {m:1-2i}</li></ul></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:g(z)=z^4-2z^3+9z^2-8z+20} has the factor {m:z^2-2z+5}, so {m:g(z)=(z^2-2z+5)(z^2+pz+q)}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The constant term of {m:g(z)} is 20, and it is {m:5*q}.</li><li>{m:5q=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">The constant terms are multiplied, not added. {m:5q=20}, so {m:q=frac(20, 5)}. Subtracting 5 would not undo a multiplication.</li>
+      </ul>
+      <div class="solution"><p>The constant terms give {m:5q=20}, so {m:q=4}. The {m:z^3} terms give {m:p-2=-2}, so {m:p=0}. Check the {m:z^2} terms: {m:q-2p+5=4-0+5=9}.</p><ul class="markscheme"><li><b>M1</b> for comparing the constant terms, {m:5q=20}</li><li><b>A1</b> for {m:q=4}</li></ul></div>
+    </div>
+    <div class="q" data-answers="2i, -2i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:g(z)=(z^2-2z+5)(z^2+4)}. Find the two roots of {m:g(z)=0} that are not {m:1+2i} or {m:1-2i}. Type them like <span class="typed">1+i, 1-i</span>.</p>
+      <ol class="ladder"><li>The roots not yet found come from the other factor.</li><li>{m:z^2+4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -2">{m:z^2+4=0} gives {m:z^2=-4}, and {m:2^2=4}, not {m:-4}. The roots are {m:plusminus 2i}.</li>
+        <li data-if="4i, -4i">{m:z^2=-4} gives {m:z=plusminus sqrt(-4)=plusminus 2i}. The root of 4 is 2, not 4.</li>
+      </ul>
+      <div class="solution"><p>{m:z^2+4=0} gives {m:z^2=-4}, so {m:z=plusminus 2i}.</p><ul class="markscheme"><li><b>M1</b> for {m:z^2+4=0} or {m:z^2=-4}</li><li><b>A1</b> for {m:2i} and {m:-2i}</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] <b>(a)</b> {m:f(z)=z^3-5z^2+8z-6}. Show that {m:1+i} is a root of {m:f(z)=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:(1+i)^2} first, then {m:(1+i)^3}.</li><li>Substitute them into {m:f(z)} and collect the real and the imaginary parts.</li></ol>
+      <div class="solution"><p>{m:(1+i)^2=1+2i+i^2=2i} and {m:(1+i)^3=(1+i)(2i)=2i+2i^2=-2+2i}. Then {m:f(1+i)=(-2+2i)-5(2i)+8(1+i)-6}. The real part is {m:-2+8-6=0} and the imaginary part is {m:2-10+8=0}. So {m:f(1+i)=0} and {m:1+i} is a root.</p><ul class="markscheme"><li><b>B1</b> for {m:(1+i)^2=2i} and {m:(1+i)^3=-2+2i}</li><li><b>M1</b> for substituting into {m:f(z)} and collecting the real and imaginary parts</li><li><b>A1</b> for showing both parts are 0, and stating the conclusion</li></ul></div>
+    </div>
+    <div class="q" data-answers="3, 1+i, 1-i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] {m:f(z)=z^3-5z^2+8z-6} has real coefficients, and {m:1+i} is a root. Find all three roots of {m:f(z)=0}. Type them like <span class="typed">2, 1+i, 1-i</span>.</p>
+      <ol class="ladder"><li>The conjugate {m:1-i} is a root, so the quadratic factor is {m:z^2-2z+2}.</li><li>{m:f(z)=(z^2-2z+2)(z+p)}. The constant terms give {m:2p=-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3, 1+i, 1-i">{m:2p=-6} gives {m:p=-3}, so the factor is {m:z-3}. Its root is {m:z=3}.</li>
+        <li data-if="1+i, 1-i">A cubic has three roots. The factor {m:z-3} gives the third, {m:z=3}.</li>
+      </ul>
+      <div class="solution"><p>The conjugate {m:1-i} is a root, so {m:(z-1-i)(z-1+i)=z^2-2z+2} is a factor. {m:f(z)=(z^2-2z+2)(z+p)}, and the constant terms give {m:2p=-6}, so {m:p=-3}. Check the {m:z^2} terms: {m:p-2=-5}. The roots are {m:3}, {m:1+i} and {m:1-i}.</p><ul class="markscheme"><li><b>M1</b> for the quadratic factor {m:z^2-2z+2}</li><li><b>M1</b> for writing {m:f(z)=(z^2-2z+2)(z+p)} and comparing coefficients, {m:2p=-6}</li><li><b>A1</b> for {m:3}, {m:1+i} and {m:1-i}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why complex roots come in conjugate pairs.</b> Take a polynomial with real coefficients, such as {m:az^2+bz+c}, and suppose {m:z=w} is a root, so {m:aw^2+bw+c=0}. Take the conjugate of both sides. The conjugate of a sum is the sum of the conjugates, the conjugate of a product is the product of the conjugates, and a real number is its own conjugate. So {m:a(w^("*"))^2+b w^("*")+c=0}, which says {m:w^("*")} is a root too. The same argument works for every degree.</li>
+      <li><b>Why the quadratic formula still works.</b> It comes from completing the square, which uses only algebra. The only new step is the square root of a negative number, and {m:sqrt(-k)=i*sqrt(k)} gives it.</li>
+      <li><b>Why the constant in the quadratic factor is a sum of squares.</b> {m:(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2}, because {m:i^2=-1}. A number times its conjugate is real and not negative.</li>
+      <li><b>Why comparing coefficients works.</b> If two polynomials are equal for every value of {m:z}, they have the same coefficient of each power of {m:z}. So you may compare any coefficient you like, and the others give you a check.</li>
+      <li><b>Why one complex equation gives two real ones.</b> {m:A+Bi=0} with {m:A} and {m:B} real means {m:A=-Bi}. The left side is real, so {m:Bi} would have to be real, which only happens if {m:B=0}, and then {m:A=0} too.</li>
+      <li><b>Why a square root comes as a pair.</b> {m:(-u)^2=u^2}, so if {m:u} is a square root then so is {m:-u}. A quadratic {m:z^2=w} has at most two roots, so these are all of them.</li>
+      <li><b>Why only the positive {m:x^2} counts.</b> {m:x} is the real part of the square root, so it is real, and a real number squared is not negative.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing {m:sqrt(-36)} as 6, with no {m:i}.</li>
+      <li>Dividing only one part of {m:frac(-b plusminus ki, 2a)} by {m:2a}, or dividing by 2 when {m:a} is not 1.</li>
+      <li>Taking the conjugate by changing the sign of the real part, or of both parts.</li>
+      <li>Using {m:a^2-b^2} in place of {m:a^2+b^2} for the constant of the quadratic factor.</li>
+      <li>Using the conjugate pair rule for a polynomial whose coefficients are not all real.</li>
+      <li>Stopping after the conjugate pair of a cubic or a quartic: a cubic has three roots, and a quartic four.</li>
+      <li>Reading {m:z+p} as having the root {m:p}, not {m:-p}.</li>
+      <li>Solving {m:z^2=-4} as {m:z=plusminus 4}, or forgetting the negative square root.</li>
+      <li>In a square root of a complex number, picking the signs of {m:x} and {m:y} the wrong way round, or keeping a negative {m:x^2}. Square your answer to check.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="complex-equations">
+      <li><label><input type="checkbox"> use the discriminant to say whether a quadratic has real roots, and solve one that has a negative discriminant</label></li>
+      <li><label><input type="checkbox"> write down the conjugate of a root, and say why a polynomial with real coefficients has conjugate pairs of roots</label></li>
+      <li><label><input type="checkbox"> build the real quadratic factor {m:z^2-2az+(a^2+b^2)} from a conjugate pair</label></li>
+      <li><label><input type="checkbox"> find all the roots of a cubic when one root is given, by comparing coefficients</label></li>
+      <li><label><input type="checkbox"> find all the roots of a quartic when one root or a quadratic factor is given</label></li>
+      <li><label><input type="checkbox"> find unknown real coefficients by putting a complex root in and equating real and imaginary parts</label></li>
+      <li><label><input type="checkbox"> find the square roots of a complex number, and check them by squaring</label></li>
+      <li><label><input type="checkbox"> say when the conjugate pair rule does not apply, and count the real and non-real roots of a real polynomial</label></li>
+      <li><label><input type="checkbox"> build a polynomial from its roots</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
