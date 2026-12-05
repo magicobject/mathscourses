@@ -116,6 +116,37 @@ test('place-value blocks: + adds, exchange keeps the number, and it is said in w
   await expect(tool.locator('.manip-say')).toContainText(`still ${(before + 10).toLocaleString('en-GB')}`);
 });
 
+test('counters: Flip it swaps groups and counters, keeps the total, and says so by keyboard and in the live region', async ({ page }) => {
+  const id = 'y3-tables-3-4-8';
+  test.skip(!LIVE.includes(id), 'mission not live');
+  await page.goto(`/courses/ks2/${id}.html`);
+  const tool = page.locator('.manip[data-manip="counters"]').first();
+  await tool.getByRole('button', { name: 'One more group' }).click();
+  await tool.getByRole('button', { name: 'One more counter in each group' }).click();
+  const groupCount = await tool.locator('.ct-group').count();
+  const dotsInFirstGroup = await tool.locator('.ct-group').first().locator('.ct-dot').count();
+  const total = groupCount * dotsInFirstGroup;
+  const flip = tool.getByRole('button', { name: `Flip it: ${dotsInFirstGroup} groups of ${groupCount}` });
+  await expect(tool.locator('.manip-total')).toContainText(`${groupCount} groups of ${dotsInFirstGroup} make ${total}. That is ${groupCount} × ${dotsInFirstGroup} = ${total}.`);
+  await flip.focus();
+  await page.keyboard.press('Enter');
+  await expect(tool.locator('.ct-group')).toHaveCount(dotsInFirstGroup);
+  await expect(tool.locator('.ct-group').first().locator('.ct-dot')).toHaveCount(groupCount);
+  await expect(tool.locator('.manip-total')).toContainText(`${dotsInFirstGroup} groups of ${groupCount} make ${total}. That is ${dotsInFirstGroup} × ${groupCount} = ${total}.`);
+  await expect(tool.locator('.manip-say')).toContainText(`The total is still ${total}.`);
+  await expect(tool.getByRole('button', { name: `Flip it: ${groupCount} groups of ${dotsInFirstGroup}` })).toBeFocused();
+  // Flipping back gives the start again.
+  await page.keyboard.press('Space');
+  await expect(tool.locator('.ct-group')).toHaveCount(groupCount);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    expect(await axe(page), scheme).toEqual([]);
+  }
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(await axe(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
 test('number line: arrow keys move the marker and it reports its value', async ({ page }) => {
   const id = firstWith('number-line');
   test.skip(!id, 'no live mission uses it yet');
