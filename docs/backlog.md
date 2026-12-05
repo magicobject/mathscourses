@@ -95,7 +95,7 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 - `docs/university-bridge-plan.md` and `docs/entrance-exam-bridge-plan.md` — bridge courses above A-level (Year 2 and Further Pure are the prerequisite).
 - `docs/print-edition.md` — GCSE print edition; A-level and Further Pure have no print edition by decision.
 - Proofread passes for the GCSE book (`gcse-proofread-2026-11-26.md`, `proofread-gcse-2026-11-25.md`).
-- A hub-level "where am I" tracker for students (progress is kept in `wm-a-level-v1`; nothing shows overall progress across Year 1, Year 2 and Further).
+- A hub-level "where am I" tracker for students (progress is kept in `mc-a-level-v1`; nothing shows overall progress across Year 1, Year 2 and Further).
 
 ## 7. Housekeeping
 

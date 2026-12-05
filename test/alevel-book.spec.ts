@@ -59,7 +59,7 @@ test.describe('the A-level book has no voice and sends nothing anywhere', () => 
   test('progress is kept under its own key, separate from the GCSE book', async ({ page }) => {
     await page.goto('/courses/a-level/');
     const keys = await page.evaluate(() => Object.keys(window.localStorage));
-    expect(keys.filter((k) => k.startsWith('wm-gcse'))).toEqual([]);
+    expect(keys.filter((k) => k.startsWith('mc-gcse'))).toEqual([]);
   });
 });
 

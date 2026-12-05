@@ -325,13 +325,13 @@ if (hub) {
 }
 
 // ---------- unit pages: "Your five areas" and "Unit complete" ----------
-// Both read only this device's saved answers (wm-ks3-v1, written by book.mjs) and re-read them after each right answer.
+// Both read only this device's saved answers (mc-ks3-v1, written by book.mjs) and re-read them after each right answer.
 // Nothing is stored here and nothing is sent anywhere.
 const unitMain = document.querySelector('main.ks3[data-book-page="topic"]');
 if (unitMain) {
   const savedDone = () => {
     try {
-      const data = JSON.parse(window.localStorage.getItem('wm-ks3-v1') ?? 'null');
+      const data = JSON.parse(window.localStorage.getItem('mc-ks3-v1') ?? 'null');
       return data && typeof data.done === 'object' && data.done ? data.done : {};
     } catch { return {}; }
   };
@@ -358,5 +358,5 @@ if (unitMain) {
     if (state) state.textContent = answered === all.length && all.length > 0 ? 'Unit complete. You have answered every question.' : `${answered} of ${all.length} questions answered so far.`;
   };
   update();
-  unitMain.addEventListener('wm-solved', () => setTimeout(update, 0));
+  unitMain.addEventListener('mc-solved', () => setTimeout(update, 0));
 }

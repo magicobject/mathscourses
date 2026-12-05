@@ -429,8 +429,8 @@ test.describe('the quick rating', () => {
     // Only the rating key changed in this browser's storage (AC23, AC65).
     const after = await page.evaluate(() => ({ ...window.localStorage }));
     const changed = Object.keys(after).filter((key) => JSON.stringify(after[key]) !== JSON.stringify((JSON.parse(before) as Record<string, string>)[key]));
-    expect(changed).toEqual(['wm-page-rating-v1']);
-    expect(JSON.parse(after['wm-page-rating-v1'] ?? '{}')).toEqual({ [GCSE_PAGE]: 'happy' });
+    expect(changed).toEqual(['mc-page-rating-v1']);
+    expect(JSON.parse(after['mc-page-rating-v1'] ?? '{}')).toEqual({ [GCSE_PAGE]: 'happy' });
   });
 
   test('a remembered rating is not shown as pressed until a click, then says already rated and sends nothing (AC65, AC84)', async ({ page }) => {
@@ -450,7 +450,7 @@ test.describe('the quick rating', () => {
 
   test('a remembered rating is never sent with a note; one chosen in this view is, and can be removed (AC84)', async ({ page }) => {
     const api = await installApi(page);
-    await page.addInitScript((path) => { try { if (!window.localStorage.getItem('wm-page-rating-v1')) window.localStorage.setItem('wm-page-rating-v1', JSON.stringify({ [path]: 'unhappy' })); } catch { /* none */ } }, GCSE_PAGE);
+    await page.addInitScript((path) => { try { if (!window.localStorage.getItem('mc-page-rating-v1')) window.localStorage.setItem('mc-page-rating-v1', JSON.stringify({ [path]: 'unhappy' })); } catch { /* none */ } }, GCSE_PAGE);
     await page.goto(GCSE_PAGE);
     await expect(faceButton(page, 'Unhappy')).toHaveAttribute('aria-pressed', 'false');
     await openForm(page);
@@ -493,7 +493,7 @@ test.describe('the quick rating', () => {
   test('a stored value that is not valid is discarded and the page still works (AC65, AC84)', async ({ page }) => {
     const api = await installApi(page);
     for (const garbage of ['not json', '[]', '{"/x":"meh"}', 'null', '{"__proto__":"happy"}', JSON.stringify({ [GCSE_PAGE]: 'amazing' })]) {
-      await page.addInitScript((value) => { try { window.localStorage.setItem('wm-page-rating-v1', value); } catch { /* none */ } }, garbage);
+      await page.addInitScript((value) => { try { window.localStorage.setItem('mc-page-rating-v1', value); } catch { /* none */ } }, garbage);
       await page.goto(GCSE_PAGE);
       await expect(sectionOf(page)).toBeVisible();
       for (const name of ['Happy', 'Not sure', 'Unhappy']) await expect(faceButton(page, name)).toHaveAttribute('aria-pressed', 'false');
@@ -518,7 +518,7 @@ test.describe('the quick rating', () => {
       await expect(sectionOf(page).locator('#pf-rating-message')).toHaveText("Your rating didn't count this time.");
       await expect(sectionOf(page).getByRole('button', { name: 'Tell us more' })).toBeVisible();
       await expect(faceButton(page, 'Happy')).toHaveAttribute('aria-pressed', 'false');
-      expect(await page.evaluate(() => window.localStorage.getItem('wm-page-rating-v1'))).toBeNull();
+      expect(await page.evaluate(() => window.localStorage.getItem('mc-page-rating-v1'))).toBeNull();
     });
   }
 

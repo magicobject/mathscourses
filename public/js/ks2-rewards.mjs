@@ -82,8 +82,8 @@ function missionSticker(page) {
   // Finished earlier (before stickers existed, or on another visit): give it quietly, with no fuss.
   if (isMissionFinished(requiredIds(), loadFinishedQuestions())) awardSticker(missionId);
   draw();
-  // book.mjs saves a question as done just after it announces wm-solved, so look one tick later.
-  page.addEventListener('wm-solved', (event) => {
+  // book.mjs saves a question as done just after it announces mc-solved, so look one tick later.
+  page.addEventListener('mc-solved', (event) => {
     const question = event.target instanceof Element ? event.target.closest('.q') : null;
     window.setTimeout(() => {
       if (isMissionFinished(requiredIds(), loadFinishedQuestions())) win(question);

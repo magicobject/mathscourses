@@ -48,7 +48,7 @@ Unchanged from Year 1 (30+ questions, 6+ Check-your-knowledge sets, one Flip-it,
 
 - **Maths accuracy gate**, as now: nobody releases their own topic; a different agent checks every answer, hint, wrong-answer message and solution.
 - **Accessibility**: axe on every page, light and dark, open states, 320px (already in `test/accessibility.spec.ts` once each page is in `test/support/alevel-pages.ts`).
-- **Privacy**: no third-party requests; progress stays in `wm-a-level-v1`.
+- **Privacy**: no third-party requests; progress stays in `mc-a-level-v1`.
 - **ux-designer** review of the first Mixed problems page and of the step-through figure before either pattern is repeated.
 
 ## 6. Open checks (still open at 2 Dec 2026)

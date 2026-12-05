@@ -19,6 +19,7 @@ export const FORBIDDEN_TERMS = [
   ['magicobject@', /magicobject@/i],
   ['info@', /info@/i],
   ['mediawright', /mediawright/i],
+  ['wm- prefix (the old storage keys and events)', /\bwm-(?!test-lock)/], // the test lock folder's name is internal to git
   ['leominster', /leominster/i],
   ['herefordshire', /herefordshire/i],
 ];

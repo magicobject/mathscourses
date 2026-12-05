@@ -207,7 +207,7 @@ test('the page script keeps one storage key and sends nothing on load (AC23, AC4
   assert.ok(!/https?:\/\//.test(script), 'no outside address');
   const fetches = [...script.matchAll(/fetch\('([^']+)'/g)].map((match) => match[1]).sort();
   assert.deepEqual(fetches, ['/api/feedback', '/api/feedback/ticket', '/api/rating']);
-  assert.ok(read('worker/limits.mjs').includes("RATING_STORAGE_KEY = 'wm-page-rating-v1'"));
+  assert.ok(read('worker/limits.mjs').includes("RATING_STORAGE_KEY = 'mc-page-rating-v1'"));
 });
 
 // ---------- colours (AC25, AC70) ----------
@@ -252,7 +252,7 @@ test('every colour pairing in the form clears WCAG AA, light and dark (AC70)', (
 test('every statement that said nothing is sent now describes the feedback box and faces (AC22)', () => {
   for (const file of ['src/pages/courses/ks2/parents.html', 'src/pages/courses/ks3/parents.html', 'src/pages/courses/gcse/parents.html', 'src/pages/courses/a-level/how-to-use.html']) {
     const text = read(file);
-    assert.ok(text.includes('Tell us about this page') && text.includes('wm-page-rating-v1'), file);
+    assert.ok(text.includes('Tell us about this page') && text.includes('mc-page-rating-v1'), file);
     assert.ok(text.includes('designed not to collect personal data'), `${file}: says what the form is designed to do`);
     assert.ok(text.includes('href="../../privacy.html"'), `${file}: links to the privacy page`);
     assert.ok(!/nowhere else/i.test(text), file);

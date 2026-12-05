@@ -9,7 +9,7 @@ A bright, playful, interactive online maths book for ages 7 to 11 (Years 3 to 6,
 **Recommendation: same repo, at `/courses/ks2/`**, built by its own `scripts/build-ks2.mjs` the way the A-level book has `build-alevel.mjs`. Reasons: the answer checker, ladder hints, glossary pop-ups, search, Listen, progress, axe suite and privacy tests already exist and are tested; a new repo would copy them and then drift. A separate repo only pays off if KS2 needs its own brand/domain. Cost: `npm test` grows; we keep KS2 specs tagged so they can run alone (`npx playwright test ks2`).
 
 ## 3. What we keep from the GCSE book (unchanged rules)
-Topic pyramid (`needs`, derived layers, build fails on cycles/unknowns) · single-source glossary with picture pop-ups · Check-your-knowledge after every chunk · Flip it · "Give me a clue" A/B/C ladder on every question · specific wrong-answer messages · worked → faded → blank examples · spot the mistake · "I can" list · no third-party requests ever · localStorage only (`wm-ks2-v1`), no accounts, no analytics · independent maths check before release · axe on every page, light/dark, open states, 320px.
+Topic pyramid (`needs`, derived layers, build fails on cycles/unknowns) · single-source glossary with picture pop-ups · Check-your-knowledge after every chunk · Flip it · "Give me a clue" A/B/C ladder on every question · specific wrong-answer messages · worked → faded → blank examples · spot the mistake · "I can" list · no third-party requests ever · localStorage only (`mc-ks2-v1`), no accounts, no analytics · independent maths check before release · axe on every page, light/dark, open states, 320px.
 
 ## 4. What changes for younger children
 | | GCSE | KS2 |

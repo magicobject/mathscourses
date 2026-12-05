@@ -11,7 +11,7 @@ const request = (port, path) => new Promise((ok, no) => {
 });
 
 test('the Word build server binds to 127.0.0.1, serves its folder and refuses to leave it', async () => {
-  const base = mkdtempSync(join(tmpdir(), 'wm-print-'));
+  const base = mkdtempSync(join(tmpdir(), 'mc-print-'));
   const root = join(base, 'public');
   mkdirSync(root);
   writeFileSync(join(root, 'ok.html'), '<p>ok</p>');
@@ -29,7 +29,7 @@ test('the Word build server binds to 127.0.0.1, serves its folder and refuses to
 });
 
 test('a mount only serves its own prefix, and the longest prefix wins', async () => {
-  const base = mkdtempSync(join(tmpdir(), 'wm-print-'));
+  const base = mkdtempSync(join(tmpdir(), 'mc-print-'));
   mkdirSync(join(base, 'a'));
   mkdirSync(join(base, 'b'));
   writeFileSync(join(base, 'a', 'x.txt'), 'a');
