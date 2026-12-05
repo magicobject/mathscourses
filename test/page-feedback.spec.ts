@@ -175,23 +175,24 @@ test.describe('the personal-details screen on the page (C2)', () => {
     expect(api.fakes.sent).toHaveLength(1);
   });
 
-  test('each kind gets its own friendly message and the screen reads every box', async ({ page }) => {
-    await installApi(page);
-    await page.goto(GCSE_PAGE);
-    await openForm(page);
-    const cases: ReadonlyArray<readonly [Locator, string, string]> = [
-      [likedBox(page), 'write to sam@example.com', 'an email address'],
-      [problemBox(page), 'I am at 12 Station Road', 'a street address'],
-      [box(page, /could we make it better/), 'my name is Sam', 'something about who you are or where you are'],
-    ];
-    for (const [target, words, what] of cases) {
-      for (const other of [likedBox(page), problemBox(page), box(page, /could we make it better/)]) await other.fill('');
+  // One test for each box, so each has a fresh page and its own timeout (one test that went round all three boxes failed on a busy machine).
+  const BOX_CASES: ReadonlyArray<{ boxName: string; find: (page: Page) => Locator; words: string; what: string }> = [
+    { boxName: 'what you like', find: likedBox, words: 'write to sam@example.com', what: 'an email address' },
+    { boxName: 'anything wrong', find: problemBox, words: 'I am at 12 Station Road', what: 'a street address' },
+    { boxName: 'how to make it better', find: (page) => box(page, /could we make it better/), words: 'my name is Sam', what: 'something about who you are or where you are' },
+  ];
+  for (const { boxName, find, words, what } of BOX_CASES) {
+    test(`a note in the "${boxName}" box gets its own friendly message and the screen reads that box`, async ({ page }) => {
+      await installApi(page);
+      await page.goto(GCSE_PAGE);
+      await openForm(page);
+      const target = find(page);
       await target.fill(words);
       await sendButton(page).click();
       await expect(sectionOf(page).locator('#pf-error')).toHaveText(`It looks like there's ${what} in your note. Please take it out and press Send again.`);
       await expect(target).toBeFocused();
-    }
-  });
+    });
+  }
 
   test('if the screen cannot be loaded the form stays hidden and nothing is posted (F6)', async ({ page }) => {
     const api = await installApi(page);

@@ -57,3 +57,16 @@ Secondary: the hand-kept `?m=` numbers in `book.mjs` and `book-blanks.mjs`, and 
 5. Until then: the merge helper I used (`res3.py`, `restopics.py`, `mres.sh`) resolves these conflicts mechanically; it is in the session scratch folder and could be kept in `scripts/` as `merge-topic-lists.mjs`.
 
 With 1 and 2, a topic PR touches: its page, its figures file, its spec, its glossary additions, and nothing shared. That is the end of the conflicts and of most of the need to rerun a topic's whole suite after another PR lands.
+
+## 5. Hardening the tests that fail under load (5 Dec 2026)
+
+Backlog section 5, item 6. The failures had one cause: a single test looped over hundreds of pages (or measured layout that settles a moment after a click), so on a busy machine it ran past its 90 s limit although nothing was wrong. Fixes, none of which weakens a check or raises a timeout:
+
+| Spec | Was | Now |
+|---|---|---|
+| `gcse-lessons.spec.ts` | Five tests each loading about 337 lesson pages. | Links and #anchors, heading order, the slips (question, stem, answer link) and noindex/title are read from the built HTML in Node (`test-unit/lessons-built-pages.test.mjs`, about 4 s). The checks that need a browser (no request to another site, title and heading, printing to no more than two sides of A4) run in 12 and 16 parts, one test each, so each has its own timeout and its own worker. |
+| `book.spec.ts` | Three tests (links, heading order, console errors) each walking every book page with a 180 s limit. | Eight parts each (`inChunks`). |
+| `page-feedback.spec.ts` | One test that tried all three boxes in turn on one page. | One test per box, each on a fresh page. |
+| `alevel-calculator.spec.ts` | The phone sheet test measured the sheet, the question and the page padding straight after the click. | It polls the same four conditions until the layout has settled. |
+
+`test/support/chunks.ts` (`inChunks(items, parts)`) makes the parts. Rule for new specs: do not write one test that loops over every page; split it with `inChunks`, or, when a browser adds nothing, check the built HTML in Node. Still open from this report: the axe timeouts (the glossary pages) and the `webServer` 90 s start-up.
