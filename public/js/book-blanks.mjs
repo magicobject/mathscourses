@@ -6,7 +6,7 @@
 // data-answers is a list split on ";" (same rule as .q). data-mode="exact" on the box makes written form matter.
 // Nothing typed here is stored or sent anywhere.
 
-import { matches, splitList, parseNumber } from './book-answer.mjs?m=48';
+import { matches, splitList, parseNumber, parseAnswerMode } from './book-answer.mjs?m=49';
 import { layoutFor, createCalculator, usesPageCalculator, LAYOUTS } from './book-calc.mjs?m=41';
 
 /**
@@ -86,7 +86,7 @@ export function enhanceFaded(box) {
   const steps = box.querySelector('ol.steps');
   if (spans.length === 0 || !steps) return;
   // data-mode="exact" on a gap (or its box) makes the written form matter, for "in its simplest form".
-  const modes = spans.map((s) => ((s.dataset.mode ?? box.dataset.mode) === 'exact' ? 'exact' : 'value'));
+  const modes = spans.map((s) => parseAnswerMode(s.dataset.mode ?? box.dataset.mode));
   const keys = spans.map((s) => splitList(s.dataset.answers));
   const steps0 = [...box.querySelectorAll('li')];
   const groups = distinctGroups(keys, spans.map((s) => steps0.indexOf(s.closest('li'))));
