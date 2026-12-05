@@ -1,0 +1,1468 @@
+<main class="book strand-fp-complex" data-calc="scientific" data-book-page="topic" data-topic="argand-modulus-argument">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Complex numbers &middot; Part 1</span>
+      <h1>Argand diagram and modulus-argument form</h1>
+      <p class="lead">A complex number {m:a+bi} is a point on a plane, so it has a distance from the origin and a direction. The distance is the <b>modulus</b>. The direction is the <b>argument</b>. This page shows you how to find both, how to write a number as {m:r(cos theta+i sin theta)}, how to get back to {m:a+bi}, and why multiplying and dividing are so easy in this form.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, Loci and regions, where a circle or a half-line is a condition on {m:abs(z)} or {m:"arg"~z}. Then in Euler&rsquo;s formula, de Moivre&rsquo;s theorem and the roots of unity. It comes back in polar coordinates, and in second-order differential equations.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Argand diagram and modulus-argument form</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="complex-arithmetic.html">Complex numbers</a>, and on A-level <a href="../a-level/radians.html">Radians</a>, <a href="../a-level/trig-compound.html">Compound angle formulae</a> and <a href="../a-level/vectors-2d.html">Vectors in 2-D</a>. You need to add, multiply and divide complex numbers, to know the exact values of sine and cosine at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)}, and to change between degrees and radians. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-modulus">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. All four write the modulus as {m:abs(z)} and the argument as {m:"arg"~z}, and so does this page. All four define the principal argument as the angle {m:theta} with {m:-pi<theta<=pi}, and this page uses that range unless a question says otherwise. OCR A also allows {m:0<=theta<2pi}, so some questions here ask for that range, and some ask for degrees. Each question tells you which it wants.</p>
+    <p><b>Calculator or by hand?</b> The exam asks for exact answers where the angle is a multiple of {m:frac(pi, 6)} or {m:frac(pi, 4)}, so most questions here are done by hand with exact values. Where an angle is not a special one, use your calculator in <i>radian</i> mode (or degree mode, when the question is in degrees) and give the answer to the places asked. Check in your calculator&rsquo;s manual how to change the angle mode, and whether it can convert a complex number to polar form for you. Use that afterwards to check an answer.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A right-angled triangle has two short sides of length 5 and 12. Work out the length of the longest side. Type only the number.</p>
+      <ol class="ladder"><li>Use Pythagoras: the square of the longest side is the sum of the squares of the other two.</li><li>{m:5^2+12^2=25+144}. Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That is {m:5+12}. Square each side first: {m:5^2+12^2=169}.</li>
+        <li data-if="169">That is the square of the longest side. Take the square root: {m:sqrt(169)=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(5^2+12^2)=sqrt(25+144)=sqrt(169)=13}.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">How many degrees is {m:frac(pi, 6)} radians? Type only the number.</p>
+      <ol class="ladder"><li>{m:pi} radians is 180 degrees.</li><li>So {m:frac(pi, 6)} radians is a sixth of 180 degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.52;0.5236">That is {m:frac(pi, 6)} as a decimal, which is still in radians. To change radians to degrees, multiply by {m:frac(180, pi)}: {m:frac(pi, 6)*frac(180, pi)=30}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(pi, 6)*frac(180, pi)=30}. So {m:frac(pi, 6)} radians is {m:30deg}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2;0.5" data-mode="value">
+      <p class="qtext">What is the exact value of {m:cos(frac(pi, 3))}? Type only the number, like 3/4.</p>
+      <ol class="ladder"><li>{m:frac(pi, 3)} is {m:60deg}. Think of half an equilateral triangle.</li><li>The side next to the {m:60deg} angle is half the longest side.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.866;0.87">That is {m:sin(frac(pi, 3))=frac(sqrt(3), 2)}, about 0.866. The cosine is the shorter side over the longest, {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(frac(pi, 3))=cos(60deg)=frac(1, 2)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">{m:z=3-4i}. Work out {m:z*z^("*")}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z^("*")=3+4i}. Multiply the two brackets.</li><li>Use {m:(a+bi)(a-bi)=a^2+b^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">That is {m:9-16}. The last term is {m:(-4i)(4i)=-16i^2=+16}, so {m:z*z^("*")=9+16}.</li>
+      </ul>
+      <div class="solution"><p>{m:z*z^("*")=(3-4i)(3+4i)=9+16=25}.</p></div>
+    </div>
+    <div class="q" data-answers="2-2i" data-mode="complex">
+      <p class="qtext">Work out {m:(3+4i)-(1+6i)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Subtract the real parts, then the imaginary parts.</li><li>{m:4-6=-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+2i">{m:4-6=-2}. The imaginary part is negative.</li>
+      </ul>
+      <div class="solution"><p>Real parts: {m:3-1=2}. Imaginary parts: {m:4-6=-2}. The answer is {m:2-2i}.</p></div>
+    </div>
+    <div class="q" data-answers="0.644" data-mode="value">
+      <p class="qtext">Use your calculator, in radian mode, to work out {m:arctan(frac(3, 4))} to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>Check the calculator says radians (often shown as RAD or R).</li><li>Work out {m:3/4=0.75} first, then use the arctan key.</li></ol>
+      <ul class="wrong">
+        <li data-if="36.9;36.87">That is in degrees, {m:arctan(frac(3, 4))=36.87deg}. Your calculator is in degree mode. Switch it to radians.</li>
+      </ul>
+      <div class="solution"><p>{m:arctan(frac(3, 4))=0.644} radians to 3 decimal places. In degrees the same angle is {m:36.87deg}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The modulus</h2>
+    <p>A complex number {m:z=a+bi} is the point {m:a} across and {m:b} up on the Argand diagram, and you can draw it as an arrow from the origin to that point. The length of the arrow is the <b>modulus</b> of {m:z}, written {m:abs(z)}.</p>
+    <p>The arrow is the longest side of a right-angled triangle whose other sides are {m:a} across and {m:b} up. So Pythagoras gives {m:abs(z)=sqrt(a^2+b^2)}. The sides {m:a} and {m:b} are real numbers, so squaring them always gives something positive: a minus sign never matters. And {m:abs(z)} is a length, so it is never negative.</p>
+    <p>The modulus of a real number is the number without its sign, so {m:abs(-5)=5}, as you know already. The modulus of a purely imaginary number {m:bi} is {m:abs(b)}. Only the number 0 has modulus 0.</p>
+    <p>You met {m:z*z^("*")=a^2+b^2} in the topic on complex numbers. That is {m:abs(z)^2}, so {m:abs(z)^2=z*z^("*")}. A number and its conjugate are mirror images in the real axis, so they are the same distance from the origin: {m:abs(z^("*"))=abs(z)}.</p>
+    <figure class="figure-lg">{fig:argand-modulus-argument-length}<figcaption>The number z as an arrow. Its length is the longest side of a right-angled triangle with sides 3 and 4.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:abs(a+bi)=sqrt(a^2+b^2)}. Square the real part, square the imaginary part (the number {m:b}, not {m:bi}), add, and take the square root. The result is never negative.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a modulus</h3>
+      <p>Find {m:abs(3+4i)}, {m:abs(2-3i)} and {m:abs(-4i)}.</p>
+      <ol class="steps">
+        <li>{m:abs(3+4i)=sqrt(3^2+4^2)=sqrt(25)=5}. This is the triangle in the diagram.</li>
+        <li>{m:abs(2-3i)=sqrt(2^2+(-3)^2)=sqrt(13)}. The root does not simplify, so leave it as it is.</li>
+        <li>{m:-4i=0+(-4)i}, so {m:abs(-4i)=sqrt(0^2+(-4)^2)=sqrt(16)=4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product first</h3>
+      <p>Find {m:abs(z)} for {m:z=(1+2i)(3-i)}, with the root simplified.</p>
+      <ol class="steps">
+        <li>Multiply out: {m:(1+2i)(3-i)=3-i+6i-2i^2=3+5i+2=5+5i}.</li>
+        <li>{m:abs(5+5i)=sqrt(5^2+5^2)=sqrt(50)}.</li>
+        <li>{m:sqrt(50)=sqrt(25*2)=5sqrt(2)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:abs(5-12i)}.</p>
+      <ol class="steps">
+        <li>{m:5^2+(-12)^2=25+144=}<span class="blank" data-answers="169">___</span>.</li>
+        <li>{m:sqrt(169)=}<span class="blank" data-answers="13">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(5-12i)=sqrt(25+144)=sqrt(169)=13}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the modulus</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type a modulus and an argument.</b></p>
+      <ul>
+        <li>For a modulus on its own, type the number, like <span class="typed">5</span> or <span class="typed">2sqrt(3)</span>. Give a root exactly. Do not round it.</li>
+        <li>For a modulus and an argument, type them in brackets with the modulus first: <span class="typed">(2, pi/3)</span>. Or write {m:r(cos theta+i sin theta)} as <span class="typed">2(cos(pi/3)+isin(pi/3))</span>.</li>
+        <li>For an argument on its own, type the angle, like <span class="typed">pi/3</span> or <span class="typed">-3pi/4</span>. The keys under the box give you pi, brackets, the comma, i, cos, sin and a root.</li>
+        <li>Give an angle as an exact multiple of pi, unless the question asks for a decimal. Then use the number of places it asks for.</li>
+        <li>Every question says which unit (radians, unless it says degrees) and which range it wants. If it says nothing, use {m:-pi<theta<=pi}, or {m:-180<theta<=180} in degrees.</li>
+        <li>To give every angle that works, write the angle plus whole turns: <span class="typed">pi/4+2kpi</span> in radians, or <span class="typed">45+360k</span> in degrees, where k is a whole number.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="10" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">{m:z=-6+8i}. Find {m:abs(z)}. Type it like <span class="typed">5</span>.</p>
+      <ol class="ladder"><li>Square the real part and the imaginary part: {m:(-6)^2} and {m:8^2}.</li><li>Add them, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:-6+8}. The modulus uses the squares: {m:(-6)^2+8^2=36+64=100}.</li>
+        <li data-if="14">That is {m:6+8}. Square each part before you add: {m:36+64=100}.</li>
+        <li data-if="100">That is {m:abs(z)^2}. Take the square root: {m:sqrt(100)=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(z)=sqrt((-6)^2+8^2)=sqrt(36+64)=sqrt(100)=10}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(5)" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">{m:z=1-2i}. Find {m:abs(z)}. Type it like <span class="typed">sqrt(7)</span>.</p>
+      <ol class="ladder"><li>The imaginary part is {m:-2}. Square it.</li><li>{m:1^2+(-2)^2=1+4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:abs(z)^2}. The modulus is the square root of {m:1+4}.</li>
+        <li data-if="3">That is {m:1+2}. Square each part first: {m:1^2+(-2)^2=5}, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(z)=sqrt(1^2+(-2)^2)=sqrt(1+4)=sqrt(5)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">{m:z=-4i}. Find {m:abs(z)}. Type it like <span class="typed">5</span>.</p>
+      <ol class="ladder"><li>{m:-4i=0+(-4)i}.</li><li>The real part is 0, but the imaginary part is {m:-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The real part is 0, but the number is not 0. It is 4 below the origin, so the modulus is 4.</li>
+        <li data-if="16">That is {m:abs(z)^2}. Take the square root: {m:sqrt(16)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(-4i)=sqrt(0^2+(-4)^2)=sqrt(16)=4}. The number is on the imaginary axis, 4 units from the origin.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">The Argand diagram shows the complex number {m:z}. Find {m:abs(z)}. Type it like <span class="typed">5</span>.</p>
+      <figure class="figure qfig">{fig:argand-modulus-argument-find-modulus}</figure>
+      <ol class="ladder"><li>Read the real part and the imaginary part from the diagram. Left of the imaginary axis is negative.</li><li>Then use Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:4+3}. The point is 4 to the left and 3 up, and the modulus is {m:sqrt(4^2+3^2)=5}.</li>
+        <li data-if="1">That is {m:abs(-4+3)=1}, the two parts added with their signs. Square each part first: {m:(-4)^2+3^2=25}, so the modulus is {m:sqrt(25)=5}.</li>
+        <li data-if="25">That is {m:abs(z)^2}. Take the square root: {m:sqrt(25)=5}.</li>
+      </ul>
+      <div class="solution"><p>The point is 4 to the left and 3 up, so {m:z=-4+3i}. Then {m:abs(z)=sqrt((-4)^2+3^2)=sqrt(25)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="5sqrt(2)" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">{m:z=(2+i)(1+3i)}. Find {m:abs(z)}, with the root simplified. Type it like <span class="typed">3sqrt(2)</span>.</p>
+      <ol class="ladder"><li>Multiply out first: {m:(2+i)(1+3i)=2+6i+i+3i^2}.</li><li>Then find the modulus of the result.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:-1+7}. Square each part: {m:(-1)^2+7^2=50}.</li>
+        <li data-if="50">That is {m:abs(z)^2}. Take the square root: {m:sqrt(50)=5sqrt(2)}.</li>
+        <li data-if="7">You used only the imaginary part. The real part {m:-1} counts too: {m:(-1)^2+7^2=50}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2+i)(1+3i)=2+6i+i+3i^2=-1+7i}. Then {m:abs(z)=sqrt((-1)^2+7^2)=sqrt(50)=5sqrt(2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is true for every complex number {m:z}?</p>
+      <ul class="options">
+        <li data-correct>The modulus squared is {m:z*z^("*")}</li>
+        <li data-why="Take 3 + 4i. The modulus is 5, but 3 plus 4 is 7. The modulus is the length of the arrow, which needs Pythagoras: square each part, add, and take the square root.">The modulus is the real part plus the imaginary part</li>
+        <li data-why="A modulus is a length, so it can never be negative. A negative number does not have a negative modulus: the modulus of minus 5 is 5.">The modulus can be negative</li>
+        <li data-why="Take 3 + 4i. The sum of the squares is 25, but the modulus is 5. The sum of the squares is the modulus squared, so you must take the square root.">The modulus is the real part squared plus the imaginary part squared</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:z=3+4i}, with modulus 5.</li><li>Work out {m:z*z^("*")} for it.</li></ol>
+      <div class="solution"><p>{m:z*z^("*")=(a+bi)(a-bi)=a^2+b^2=abs(z)^2}. For {m:z=3+4i}: {m:z*z^("*")=25} and {m:abs(z)^2=25}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Sum and difference as arrows</h2>
+    <p>Draw {m:z} and {m:w} as arrows from the origin. To add them, put the start of one arrow at the tip of the other. The arrow from the origin to the end is {m:z+w}. Whichever arrow you put first, you reach the same point, so the four arrows make a parallelogram, and {m:z+w} is its diagonal. This is vector addition, which you know from A-level, with {m:a+bi} in place of the column {m:col(a, b)}.</p>
+    <p>For a difference, {m:z-w=z+(-w)}. The arrow {m:z-w} is the arrow that goes <i>from</i> the point {m:w} <i>to</i> the point {m:z}. So the length {m:abs(z-w)} is the <b>distance between the two points</b>.</p>
+    <p>Notice that adding arrows does not add lengths. The arrow {m:z+w} is the straight way to the corner, which is shorter than going along {m:z} and then along {m:w}, unless the arrows point the same way. So {m:abs(z+w)} is usually less than {m:abs(z)+abs(w)}.</p>
+    <figure class="figure-lg">{fig:argand-modulus-argument-sum}<figcaption>Adding two numbers: the diagonal of the parallelogram. The sum is the arrow from the origin to the far corner.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:z+w} is the diagonal of the parallelogram. {m:z-w} is the arrow from {m:w} to {m:z}, and {m:abs(z-w)} is the distance between the points {m:z} and {m:w}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sum and difference</h3>
+      <p>{m:z=3+i} and {m:w=1+2i}. Find {m:z+w} and {m:z-w}.</p>
+      <ol class="steps">
+        <li>{m:z+w=(3+1)+(1+2)i=4+3i}. This is the diagonal in the diagram.</li>
+        <li>{m:z-w=(3-1)+(1-2)i=2-i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the distance between two points</h3>
+      <p>Find the distance between the points {m:1+5i} and {m:4+i}.</p>
+      <ol class="steps">
+        <li>The arrow between them is the difference: {m:(1+5i)-(4+i)=-3+4i}.</li>
+        <li>The distance is its modulus: {m:abs(-3+4i)=sqrt(9+16)=5}.</li>
+      </ol>
+      <p>The other way round gives {m:(4+i)-(1+5i)=3-4i}, which also has modulus 5. The distance is the same from either end.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum of moduli is not the modulus of a sum</h3>
+      <p>{m:z=3+i} and {m:w=1+2i}. Compare {m:abs(z+w)} with {m:abs(z)+abs(w)}.</p>
+      <ol class="steps">
+        <li>{m:z+w=4+3i}, so {m:abs(z+w)=sqrt(16+9)=5}.</li>
+        <li>{m:abs(z)=sqrt(9+1)=sqrt(10)} and {m:abs(w)=sqrt(1+4)=sqrt(5)}.</li>
+        <li>{m:sqrt(10)+sqrt(5)=3.162+2.236=5.398}, which is more than 5.</li>
+      </ol>
+      <p>Always add the numbers first, then find the modulus.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the distance between {m:2+3i} and {m:5+7i}.</p>
+      <ol class="steps">
+        <li>{m:(5+7i)-(2+3i)}: the real parts give {m:5-2=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The imaginary parts give {m:7-3=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The difference is {m:3+4i}, so the distance is {m:sqrt(9+16)=5}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sum and difference as arrows</h2>
+    <div class="q" data-answers="1+2i" data-mode="complex">
+      <p class="qtext">{m:z=2-3i} and {m:w=-1+5i}. Find {m:z+w}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Add the real parts, then the imaginary parts.</li><li>{m:2+(-1)} and {m:-3+5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-8i">That is {m:z-w}. The question asks for the sum.</li>
+      </ul>
+      <div class="solution"><p>{m:z+w=(2-1)+(-3+5)i=1+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="3-4i" data-mode="complex">
+      <p class="qtext">{m:z=4+i} and {m:w=1+5i}. Find {m:z-w}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Subtract the real parts, then the imaginary parts.</li><li>{m:1-5=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5+6i">That is {m:z+w}. The question asks for the difference.</li>
+        <li data-if="-3+4i">That is {m:w-z}, the arrow the other way. {m:z-w} starts at {m:w} and ends at {m:z}.</li>
+      </ul>
+      <div class="solution"><p>{m:z-w=(4-1)+(1-5)i=3-4i}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">Find the distance between the points {m:1+2i} and {m:7+10i}. Type it like <span class="typed">5</span>.</p>
+      <ol class="ladder"><li>The distance is the modulus of the difference.</li><li>{m:(7+10i)-(1+2i)=6+8i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is {m:6+8}. Square each part before you add: {m:6^2+8^2=100}.</li>
+        <li data-if="4sqrt(13)">You added the two numbers: {m:(1+2i)+(7+10i)=8+12i}. A distance needs the difference.</li>
+      </ul>
+      <div class="solution"><p>{m:(7+10i)-(1+2i)=6+8i}, so the distance is {m:abs(6+8i)=sqrt(36+64)=sqrt(100)=10}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">{m:z=4+i} and {m:w=-1+3i}. Find {m:abs(z+w)}. Type it like <span class="typed">5</span>.</p>
+      <ol class="ladder"><li>Add {m:z} and {m:w} first.</li><li>Then find the modulus of the sum.</li></ol>
+      <ul class="wrong">
+        <li data-if="sqrt(17)+sqrt(10)">That is {m:abs(z)+abs(w)}. The modulus of a sum is not the sum of the moduli. Add the numbers first.</li>
+        <li data-if="7">That is {m:3+4}. Square each part before you add: {m:3^2+4^2=25}.</li>
+        <li data-if="25">That is {m:abs(z+w)^2}. Take the square root: {m:sqrt(25)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+w=(4-1)+(1+3)i=3+4i}, so {m:abs(z+w)=sqrt(9+16)=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z=2+3i} and {m:w=-3+i}. Which labelled point shows {m:z+w}?</p>
+      <figure class="figure qfig">{fig:argand-modulus-argument-choose-sum}</figure>
+      <ul class="options">
+        <li data-correct>A</li>
+        <li data-why="Point B is 5 across and 2 up, which is 5 + 2i. That is z minus w, because 2 minus minus 3 is 5, and 3 minus 1 is 2.">B</li>
+        <li data-why="Point C is 5 to the left and 2 down, which is minus 5 minus 2i. That is w minus z.">C</li>
+        <li data-why="Point D is 1 across and 4 down, which is 1 minus 4i. That is minus (z + w), the point on the opposite side of the origin.">D</li>
+      </ul>
+      <ol class="ladder"><li>Add the real parts and the imaginary parts.</li><li>{m:z+w=-1+4i}: 1 to the left and 4 up.</li></ol>
+      <div class="solution"><p>{m:z+w=(2-3)+(3+1)i=-1+4i}: 1 to the left and 4 up. That is point A.</p></div>
+    </div>
+    <div class="q" data-answers="4+3i" data-mode="complex">
+      <p class="qtext">{m:z=3-i} and {m:z+w=7+2i}. Find {m:w}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:w=(z+w)-z}.</li><li>Subtract {m:3-i} from {m:7+2i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10+i">That is {m:(7+2i)+(3-i)}. To undo adding {m:z}, subtract it.</li>
+        <li data-if="-4-3i">That is {m:z-(z+w)}, which is {m:-w}. You need {m:w}, so subtract {m:z} from {m:z+w}.</li>
+      </ul>
+      <div class="solution"><p>{m:w=(7+2i)-(3-i)=4+3i}. Check: {m:(3-i)+(4+3i)=7+2i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The argument</h2>
+    <p>The <b>argument</b> of {m:z}, written {m:"arg"~z}, is the angle the arrow makes with the positive real axis. Measure it anticlockwise: an anticlockwise angle is positive, and a clockwise one is negative. Angles in this book are in radians, which is what every board expects for this topic.</p>
+    <p>You can add or subtract a whole number of full turns, {m:2pi}, and still be pointing the same way. So a number has many arguments. To have just one answer, we pick the one in the range {m:-pi<theta<=pi}. This is the <b>principal argument</b>. It excludes {m:-pi} so that the negative real axis has only one argument, {m:pi}. A number above the real axis has a positive argument, and a number below it has a negative one. The number 0 has no direction, so {m:"arg"~0} is not defined.</p>
+    <p>On the axes you can read the argument straight off: for a positive real number it is 0, for a positive multiple of {m:i} it is {m:frac(pi, 2)}, for a negative real number it is {m:pi}, and for a negative multiple of {m:i} it is {m:-frac(pi, 2)}.</p>
+    <p>Anywhere else, follow three steps. First sketch the number, to see which quarter of the plane it is in. Next find the <b>acute angle</b> {m:alpha} that the arrow makes with the nearer part of the real axis: {m:tan alpha=frac(abs(b), abs(a))}, so {m:alpha=arctan(frac(abs(b), abs(a)))}, using the sizes of {m:a} and {m:b} and ignoring their signs. Then use the quarter:</p>
+    <ul>
+      <li>first quarter ({m:a>0}, {m:b>0}): {m:theta=alpha};</li>
+      <li>second quarter ({m:a<0}, {m:b>0}): {m:theta=pi-alpha};</li>
+      <li>third quarter ({m:a<0}, {m:b<0}): {m:theta=-(pi-alpha)=alpha-pi};</li>
+      <li>fourth quarter ({m:a>0}, {m:b<0}): {m:theta=-alpha}.</li>
+    </ul>
+    <p>A calculator&rsquo;s arctan of {m:frac(b, a)} only gives an angle between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, so it is right in the first and fourth quarters only. In the other two it is wrong by {m:pi}. Always sketch, and use the acute angle.</p>
+    <figure class="figure-lg">{fig:argand-modulus-argument-quadrant}<figcaption>A number in the second quarter. The acute angle at the origin is measured from the negative real axis, so the argument is a half turn minus that angle.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> sketch the number, find the acute angle {m:alpha=arctan(frac(abs(b), abs(a)))}, then use the quarter: {m:alpha}, {m:pi-alpha}, {m:alpha-pi} or {m:-alpha}. The principal argument satisfies {m:-pi<theta<=pi}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the second quarter</h3>
+      <p>Find {m:"arg"~z} for {m:z=-sqrt(3)+i}.</p>
+      <ol class="steps">
+        <li>The real part is negative and the imaginary part is positive: the second quarter, as in the diagram.</li>
+        <li>The acute angle is {m:alpha=arctan(frac(1, sqrt(3)))=frac(pi, 6)}.</li>
+        <li>{m:theta=pi-frac(pi, 6)=frac(5pi, 6)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the third quarter</h3>
+      <p>Find {m:"arg"~z} for {m:z=-2-2i}.</p>
+      <ol class="steps">
+        <li>Both parts are negative: the third quarter, below the real axis, so the argument is negative.</li>
+        <li>The acute angle is {m:alpha=arctan(frac(2, 2))=arctan(1)=frac(pi, 4)}.</li>
+        <li>{m:theta=alpha-pi=frac(pi, 4)-pi=-frac(3pi, 4)}.</li>
+      </ol>
+      <p>A calculator would give {m:arctan(frac(-2, -2))=arctan(1)=frac(pi, 4)}, which points the wrong way: it is the opposite direction, {m:pi} out.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the fourth quarter, and the axes</h3>
+      <p>Find {m:"arg"~z} for {m:z=5-5i}, and for {m:7}, {m:3i}, {m:-5} and {m:-4i}.</p>
+      <ol class="steps">
+        <li>{m:5-5i} is in the fourth quarter. {m:alpha=arctan(frac(5, 5))=frac(pi, 4)}, so {m:theta=-frac(pi, 4)}.</li>
+        <li>{m:7} is on the positive real axis: argument 0.</li>
+        <li>{m:3i} is straight up: argument {m:frac(pi, 2)}.</li>
+        <li>{m:-5} is on the negative real axis: argument {m:pi}, not {m:-pi}.</li>
+        <li>{m:-4i} is straight down: argument {m:-frac(pi, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:"arg"~z} for {m:z=-5-5i}.</p>
+      <ol class="steps">
+        <li>The acute angle: {m:tan alpha=frac(5, 5)=}<span class="blank" data-answers="1">___</span>, so {m:alpha=frac(pi, 4)}.</li>
+        <li>Third quarter: {m:theta=alpha-pi=frac(pi, 4)-pi=-}<span class="blank" data-answers="3">___</span>{m:*frac(pi, 4)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:"arg"~z=-frac(3pi, 4)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the argument</h2>
+    <div class="q" data-answers="pi/3" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:z=1+sqrt(3)i}. Find {m:"arg"~z}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Both parts are positive: the first quarter, so {m:theta=alpha}.</li><li>{m:tan alpha=frac(sqrt(3), 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/6">You divided the real part by the imaginary part. {m:tan theta} is the imaginary part over the real part, {m:frac(sqrt(3), 1)}, not {m:frac(1, sqrt(3))}.</li>
+        <li data-if="-pi/3">The imaginary part {m:sqrt(3)} is positive, so the number is above the real axis and the argument is positive.</li>
+      </ul>
+      <div class="solution"><p>The first quarter. {m:alpha=arctan(frac(sqrt(3), 1))=frac(pi, 3)}. So {m:"arg"~z=frac(pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="3pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:z=-1+i}. Find {m:"arg"~z}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Real part negative, imaginary part positive: the second quarter.</li><li>{m:alpha=arctan(frac(1, 1))}, then {m:theta=pi-alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">That is the acute angle {m:alpha} only. In the second quarter, {m:theta=pi-alpha}: {m:pi-frac(pi, 4)=frac(3pi, 4)}.</li>
+        <li data-if="-pi/4">That is what a calculator gives for {m:arctan(frac(1, -1))=arctan(-1)}. It is in the wrong quarter, out by {m:pi}: {m:-frac(pi, 4)+pi=frac(3pi, 4)}.</li>
+        <li data-if="-3pi/4">The imaginary part {m:1} is positive, so the number is above the real axis and the argument is positive.</li>
+      </ul>
+      <div class="solution"><p>The second quarter. {m:alpha=arctan(1)=frac(pi, 4)}, so {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-5pi/6" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:z=-sqrt(3)-i}. Find {m:"arg"~z}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Both parts are negative: the third quarter, below the real axis.</li><li>{m:alpha=arctan(frac(1, sqrt(3)))}, then {m:theta=alpha-pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/6">That is the acute angle {m:alpha}, which is also what a calculator gives for {m:arctan(frac(-1, -sqrt(3)))}. The number is in the third quarter, so {m:theta=alpha-pi}.</li>
+        <li data-if="5pi/6">The number is below the real axis, so the argument is negative. {m:5pi/6} is for {m:-sqrt(3)+i}.</li>
+        <li data-if="7pi/6">That is the same direction, but {m:frac(7pi, 6)} is bigger than {m:pi}. Take away a whole turn to get into the range: {m:frac(7pi, 6)-2pi=-frac(5pi, 6)}.</li>
+      </ul>
+      <div class="solution"><p>The third quarter. {m:alpha=arctan(frac(1, sqrt(3)))=frac(pi, 6)}, so {m:theta=frac(pi, 6)-pi=-frac(5pi, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="-pi/2" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:z=-4i}. Find {m:"arg"~z}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Sketch it: {m:-4i} is 4 units straight down from the origin.</li><li>Down is a quarter turn clockwise.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/2">That is the argument of {m:4i}, straight up. {m:-4i} is below the real axis, so the angle is clockwise, and negative.</li>
+        <li data-if="3pi/2">That is the same direction, but {m:frac(3pi, 2)} is bigger than {m:pi}. Take away a whole turn: {m:frac(3pi, 2)-2pi=-frac(pi, 2)}.</li>
+        <li data-if="pi">That is the argument of a negative real number, along the negative real axis. {m:-4i} is on the imaginary axis.</li>
+      </ul>
+      <div class="solution"><p>{m:-4i} is straight down, a quarter turn clockwise, so {m:"arg"~z=-frac(pi, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="pi" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:z=-5}. Find {m:"arg"~z}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Sketch it: {m:-5} is on the negative real axis.</li><li>Half a turn from the positive real axis. Which of {m:pi} and {m:-pi} is in the range?</li></ol>
+      <ul class="wrong">
+        <li data-if="-pi">That is the same direction, but the range is {m:-pi<theta<=pi}. It does not include {m:-pi}, so use {m:pi}.</li>
+        <li data-if="0">An argument of 0 is along the positive real axis. {m:-5} is on the negative one.</li>
+      </ul>
+      <div class="solution"><p>{m:-5} is on the negative real axis, half a turn round, so {m:"arg"~z=pi}. The range {m:-pi<theta<=pi} includes {m:pi} but not {m:-pi}.</p></div>
+    </div>
+    <div class="q" data-answers="-3pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The Argand diagram shows the complex number {m:z}. Find {m:"arg"~z}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <figure class="figure qfig">{fig:argand-modulus-argument-find-argument}</figure>
+      <ol class="ladder"><li>Read {m:z} from the diagram. Which quarter is it in?</li><li>Find the acute angle, then use the quarter.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">That is the acute angle, which is also what a calculator gives for {m:arctan(frac(-3, -3))=arctan(1)}. The number is in the third quarter, so {m:theta=alpha-pi}.</li>
+        <li data-if="5pi/4">That is the same direction, but {m:frac(5pi, 4)} is bigger than {m:pi}. Take away a whole turn: {m:frac(5pi, 4)-2pi=-frac(3pi, 4)}.</li>
+        <li data-if="3pi/4">The point is below the real axis, so the argument is negative. {m:frac(3pi, 4)} is for the point above it.</li>
+      </ul>
+      <div class="solution"><p>The point is 3 to the left and 3 down: {m:z=-3-3i}, in the third quarter. {m:alpha=arctan(frac(3, 3))=frac(pi, 4)}, so {m:theta=frac(pi, 4)-pi=-frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which labelled point shows a complex number with argument {m:-frac(3pi, 4)}?</p>
+      <figure class="figure qfig">{fig:argand-modulus-argument-choose-argument}</figure>
+      <ul class="options">
+        <li data-correct>C</li>
+        <li data-why="Point A is up and to the right, in the first quarter, with argument pi over 4.">A</li>
+        <li data-why="Point B is up and to the left, in the second quarter, with argument 3 pi over 4. That is above the real axis, so it is positive. The argument we want is negative.">B</li>
+        <li data-why="Point D is down and to the right, in the fourth quarter, with argument minus pi over 4. It is below the real axis, but only an eighth of a turn from the positive real axis.">D</li>
+      </ul>
+      <ol class="ladder"><li>A negative argument is below the real axis.</li><li>{m:-frac(3pi, 4)} is three quarters of a half turn clockwise: past the downward direction, into the third quarter.</li></ol>
+      <div class="solution"><p>{m:-frac(3pi, 4)} is clockwise, so the point is below the real axis, and it is more than a quarter turn from the positive real axis, so it is to the left. That is the third quarter, point C, which is {m:-3-3i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Modulus-argument form</h2>
+    <p>Write {m:r=abs(z)} and {m:theta="arg"~z}. In the right-angled triangle, the real part is {m:a=r cos theta} and the imaginary part is {m:b=r sin theta}. So {m:z=a+bi=r cos theta+i r sin theta}, which is {m:z=r(cos theta+i sin theta)}. This is the <b>modulus-argument form</b> (also called polar form). It is often shortened to {m:(r, theta)}. The modulus {m:r} is positive, there is a plus between the {m:cos} and the {m:i sin}, and both have the same angle.</p>
+    <p>To change {m:a+bi} into modulus-argument form, find {m:r=sqrt(a^2+b^2)}, then find {m:theta} with the method of the last lesson, and write them down.</p>
+    <p>Each question says which range of angle it wants. The principal range is {m:-pi<theta<=pi}, or {m:-180<theta<=180} in degrees. Some questions ask for {m:0<=theta<2pi}, or {m:0<=theta<360} in degrees. To change from one to the other, add or subtract a whole turn, {m:2pi} or {m:360deg}. The number is the same, because the arrow points the same way.</p>
+    <p>When the angle is not a special one, use your calculator and give the answer to the places asked, which is normally 3 decimal places in radians and 1 in degrees. Do not round until the end. Use the same sketch and the same quarters as before.</p>
+    <p>Sometimes a question asks for <i>every</i> argument of {m:z}. Adding a whole number of turns gives the same direction, so the answer is {m:theta+2kpi}, where {m:k} is any whole number (positive, negative or zero), or {m:theta+360k} in degrees. This is called the general argument.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:z=r(cos theta+i sin theta)}, with {m:r=abs(z)>0} and {m:theta="arg"~z}. Read the range and the unit in the question. A different range is the same direction, a whole turn away.</p>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> every argument of {m:z} is {m:theta+2kpi}. The principal argument is the one with {m:-pi<theta<=pi}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact conversion</h3>
+      <p>Write {m:z=1+i} in modulus-argument form.</p>
+      <ol class="steps">
+        <li>{m:r=sqrt(1^2+1^2)=sqrt(2)}.</li>
+        <li>First quarter, {m:alpha=arctan(1)=frac(pi, 4)}, so {m:theta=frac(pi, 4)}.</li>
+      </ol>
+      <p>So {m:z=sqrt(2)(cos(frac(pi, 4))+i sin(frac(pi, 4)))}, or {m:(sqrt(2), frac(pi, 4))}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative argument, and a different range</h3>
+      <p>Write {m:z=-1-sqrt(3)i} in modulus-argument form, first with {m:-pi<theta<=pi}, then with {m:0<=theta<2pi}.</p>
+      <ol class="steps">
+        <li>{m:r=sqrt((-1)^2+(-sqrt(3))^2)=sqrt(4)=2}.</li>
+        <li>Third quarter. {m:alpha=arctan(frac(sqrt(3), 1))=frac(pi, 3)}, so {m:theta=alpha-pi=-frac(2pi, 3)}.</li>
+        <li>For {m:0<=theta<2pi}, add a whole turn: {m:-frac(2pi, 3)+2pi=frac(4pi, 3)}.</li>
+      </ol>
+      <p>So {m:z=(2, -frac(2pi, 3))} with the principal argument, and {m:z=(2, frac(4pi, 3))} with the positive one.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the angle is not a special one</h3>
+      <p>Write {m:z=3-4i} in modulus-argument form, with the argument to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:r=sqrt(9+16)=5}.</li>
+        <li>Fourth quarter. {m:alpha=arctan(frac(4, 3))=0.927}, from the calculator in radian mode.</li>
+        <li>{m:theta=-alpha=-0.927}.</li>
+      </ol>
+      <p>So {m:z=(5, -0.927)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: in degrees</h3>
+      <p>Write {m:z=-2+2sqrt(3)i} in modulus-argument form, with the argument in degrees.</p>
+      <ol class="steps">
+        <li>{m:r=sqrt(4+12)=4}.</li>
+        <li>Second quarter. {m:alpha=arctan(frac(2sqrt(3), 2))=arctan(sqrt(3))=60deg}.</li>
+        <li>{m:theta=180deg-60deg=120deg}.</li>
+      </ol>
+      <p>So {m:z=(4, 120deg)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: every argument</h3>
+      <p>Write down all the arguments of {m:z=1+i}.</p>
+      <ol class="steps">
+        <li>The principal argument is {m:frac(pi, 4)}.</li>
+        <li>Add any whole number of turns: {m:frac(pi, 4)+2kpi}, where {m:k} is a whole number.</li>
+      </ol>
+      <p>For {m:k=1} this gives {m:frac(9pi, 4)}, and for {m:k=-1} it gives {m:-frac(7pi, 4)}. All of them point the same way.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write {m:z=-3+3i} in modulus-argument form.</p>
+      <ol class="steps">
+        <li>{m:r^2=(-3)^2+3^2=}<span class="blank" data-answers="18">___</span>, so {m:r=3sqrt(2)}.</li>
+        <li>Second quarter, {m:alpha=frac(pi, 4)}: {m:theta=pi-frac(pi, 4)=}<span class="blank" data-answers="3">___</span>{m:*frac(pi, 4)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z=3sqrt(2)(cos(frac(3pi, 4))+i sin(frac(3pi, 4)))}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: modulus-argument form</h2>
+    <div class="q" data-answers="(2, pi/6)" data-mode="modarg">
+      <p class="qtext">Write {m:z=sqrt(3)+i} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>Find {m:r=sqrt(a^2+b^2)} first.</li><li>First quarter. {m:tan theta=frac(1, sqrt(3))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, pi/3)">You divided the real part by the imaginary part. {m:tan theta} is the imaginary part over the real part, {m:frac(1, sqrt(3))}, not {m:frac(sqrt(3), 1)}.</li>
+        <li data-if="(4, pi/6)">The angle is right. {m:4=r^2}, not {m:r}: take the square root, {m:sqrt(4)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(3+1)=2}. First quarter, {m:theta=arctan(frac(1, sqrt(3)))=frac(pi, 6)}. So {m:z=(2, frac(pi, 6))}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, 2pi/3)" data-mode="modarg">
+      <p class="qtext">Write {m:z=-1+sqrt(3)i} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(1+3)}.</li><li>Second quarter. The acute angle is {m:arctan(frac(sqrt(3), 1))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, pi/3)">That is the acute angle only. In the second quarter {m:theta=pi-alpha}: {m:pi-frac(pi, 3)=frac(2pi, 3)}.</li>
+        <li data-if="(2, -pi/3)">That is what a calculator gives for {m:arctan(frac(sqrt(3), -1))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 3)+pi=frac(2pi, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(1+3)=2}. Second quarter: {m:alpha=arctan(sqrt(3))=frac(pi, 3)}, so {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}. So {m:z=(2, frac(2pi, 3))}.</p></div>
+    </div>
+    <div class="q" data-answers="(2sqrt(2), -3pi/4)" data-mode="modarg">
+      <p class="qtext">Write {m:z=-2-2i} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2sqrt(3), pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(4+4)=sqrt(8)}. Simplify the root.</li><li>Third quarter, so the argument is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2sqrt(2), pi/4)">That is the acute angle, which is also what a calculator gives for {m:arctan(frac(-2, -2))}. The number is in the third quarter, so {m:theta=alpha-pi}.</li>
+        <li data-if="(8, -3pi/4)">The angle is right. {m:8=r^2}, not {m:r}: take the square root, {m:sqrt(8)=2sqrt(2)}.</li>
+        <li data-if="(2sqrt(2), 5pi/4)">That is the same direction, but {m:frac(5pi, 4)} is bigger than {m:pi}. Take away a whole turn: {m:frac(5pi, 4)-2pi=-frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(4+4)=sqrt(8)=2sqrt(2)}. Third quarter: {m:alpha=arctan(1)=frac(pi, 4)}, so {m:theta=frac(pi, 4)-pi=-frac(3pi, 4)}. So {m:z=(2sqrt(2), -frac(3pi, 4))}.</p></div>
+    </div>
+    <div class="q" data-answers="(6, -pi/3)" data-mode="modarg">
+      <p class="qtext">Write {m:z=3-3sqrt(3)i} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(9+27)}.</li><li>Fourth quarter, below the real axis: {m:theta=-alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(6, pi/3)">The imaginary part is negative, so the number is below the real axis and the argument is negative.</li>
+        <li data-if="(6, 5pi/3)">That is the same direction, but {m:frac(5pi, 3)} is bigger than {m:pi}. Take away a whole turn: {m:frac(5pi, 3)-2pi=-frac(pi, 3)}.</li>
+        <li data-if="(6, 2pi/3)">{m:pi-alpha} is for the second quarter. The real part {m:3} is positive, so this is the fourth quarter, and {m:theta=-alpha}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(9+27)=sqrt(36)=6}. Fourth quarter: {m:alpha=arctan(frac(3sqrt(3), 3))=arctan(sqrt(3))=frac(pi, 3)}, so {m:theta=-frac(pi, 3)}. So {m:z=(6, -frac(pi, 3))}.</p></div>
+    </div>
+    <div class="q" data-answers="(5, 0.927)" data-mode="modarg">
+      <p class="qtext">Write {m:z=3+4i} in modulus-argument form, with the argument in radians to 3 decimal places. Type it like <span class="typed">(2, 1.047)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(9+16)}. Then use your calculator in radian mode for the angle.</li><li>First quarter: {m:theta=arctan(frac(4, 3))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(5, 53.1);(5, 53.13)">That is the angle in degrees. Your calculator is in degree mode. The question wants radians, so switch it.</li>
+        <li data-if="(0.927, 5)">You have the modulus and the argument the wrong way round. Write the modulus first: the modulus is {m:5} and the argument is {m:0.927}.</li>
+        <li data-if="(5, 0.644)">You divided the real part by the imaginary part. {m:tan theta} is the imaginary part over the real part, {m:frac(4, 3)}, not {m:frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(9+16)=5}. First quarter: {m:theta=arctan(frac(4, 3))=0.927}. So {m:z=(5, 0.927)}.</p></div>
+    </div>
+    <div class="q" data-answers="(sqrt(13), 2.554)" data-mode="modarg">
+      <p class="qtext">Write {m:z=-3+2i} in modulus-argument form, with the argument in radians to 3 decimal places and {m:-pi<theta<=pi}. Type it like <span class="typed">(sqrt(7), 1.047)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(9+4)}. Leave the root as it is.</li><li>Second quarter. The acute angle is {m:arctan(frac(2, 3))}, and then {m:theta=pi-alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(sqrt(13), -0.588)">That is what a calculator gives for {m:arctan(frac(2, -3))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-0.588+3.142=2.554}.</li>
+        <li data-if="(sqrt(13), 0.588)">That is the acute angle only. In the second quarter {m:theta=pi-alpha}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(9+4)=sqrt(13)}. Second quarter: {m:alpha=arctan(frac(2, 3))=0.588}, so {m:theta=pi-0.588=2.554}. So {m:z=(sqrt(13), 2.554)}. Use the unrounded {m:alpha} on your calculator, and round only the final answer.</p></div>
+    </div>
+    <div class="q" data-answers="(13, -1.966)" data-mode="modarg">
+      <p class="qtext">Write {m:z=-5-12i} in modulus-argument form, with the argument in radians to 3 decimal places and {m:-pi<theta<=pi}. Type it like <span class="typed">(sqrt(7), 1.047)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(25+144)}.</li><li>Third quarter, so the argument is negative: {m:theta=alpha-pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(13, 1.176)">That is the acute angle, which is also what a calculator gives for {m:arctan(frac(-12, -5))}. The number is in the third quarter, so {m:theta=alpha-pi}.</li>
+        <li data-if="(13, 4.318);(13, 4.317)">That is the same direction, but {m:4.318} is bigger than {m:pi}. Take away a whole turn: {m:4.318-2pi=-1.966}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(25+144)=sqrt(169)=13}. Third quarter: {m:alpha=arctan(frac(12, 5))=1.176}, so {m:theta=1.176-pi=-1.966}. So {m:z=(13, -1.966)}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, 7pi/6)" data-mode="modarg" data-angle-range="positive">
+      <p class="qtext">Write {m:z=-sqrt(3)-i} in modulus-argument form, with the argument in radians and {m:0<=theta<2pi}. Type it like <span class="typed">(2, 5pi/3)</span>.</p>
+      <ol class="ladder"><li>Find {m:r}. Then find the angle in the third quarter, from the positive real axis anticlockwise.</li><li>Past the half turn {m:pi} by the acute angle {m:alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, -5pi/6)">That is the same direction, but the question wants {m:0<=theta<2pi}, and {m:-frac(5pi, 6)} is negative. Add a whole turn: {m:-frac(5pi, 6)+2pi=frac(7pi, 6)}.</li>
+        <li data-if="(2, pi/6)">That is the acute angle only, which points up and to the right. The number is in the third quarter: {m:theta=pi+alpha}.</li>
+        <li data-if="(2, 5pi/6)">{m:pi-alpha} is for the second quarter. This number has a negative imaginary part, so it is in the third quarter: {m:theta=pi+alpha}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(3+1)=2}. Third quarter: {m:alpha=arctan(frac(1, sqrt(3)))=frac(pi, 6)}, so {m:theta=pi+frac(pi, 6)=frac(7pi, 6)}, which is already in {m:0<=theta<2pi}. So {m:z=(2, frac(7pi, 6))}. (The principal argument would be {m:-frac(5pi, 6)}.)</p></div>
+    </div>
+    <div class="q" data-answers="(sqrt(2), 7pi/4)" data-mode="modarg" data-angle-range="positive">
+      <p class="qtext">Write {m:z=1-i} in modulus-argument form, with the argument in radians and {m:0<=theta<2pi}. Type it like <span class="typed">(sqrt(3), 5pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(1+1)}. The principal argument is {m:-frac(pi, 4)}.</li><li>Add a whole turn to bring it into {m:0<=theta<2pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(sqrt(2), -pi/4)">That is the same direction, but the question wants {m:0<=theta<2pi}, and {m:-frac(pi, 4)} is negative. Add a whole turn: {m:-frac(pi, 4)+2pi=frac(7pi, 4)}.</li>
+        <li data-if="(sqrt(2), pi/4)">That is the argument of {m:1+i}. This number is below the real axis, so go the other way round: a whole turn minus {m:frac(pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(1+1)=sqrt(2)}. Fourth quarter: {m:alpha=arctan(1)=frac(pi, 4)}, so {m:theta=2pi-frac(pi, 4)=frac(7pi, 4)}. So {m:z=(sqrt(2), frac(7pi, 4))}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, 150)" data-mode="modarg" data-angle-unit="degrees">
+      <p class="qtext">Write {m:z=-sqrt(3)+i} in modulus-argument form, with the argument in degrees and {m:-180<theta<=180}. Type it like <span class="typed">(2, 60)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(3+1)}.</li><li>Second quarter: {m:theta=180deg-alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, 30)">That is the acute angle only. In the second quarter {m:theta=180deg-alpha}: {m:180deg-30deg=150deg}.</li>
+        <li data-if="(2, -30)">That is what a calculator gives for {m:arctan(frac(1, -sqrt(3)))}. The number is in the second quarter, so the calculator is out by {m:180deg}: {m:-30deg+180deg=150deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(3+1)=2}. Second quarter: {m:alpha=arctan(frac(1, sqrt(3)))=30deg}, so {m:theta=180deg-30deg=150deg}. So {m:z=(2, 150deg)}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, 240)" data-mode="modarg" data-angle-unit="degrees" data-angle-range="positive">
+      <p class="qtext">Write {m:z=-1-sqrt(3)i} in modulus-argument form, with the argument in degrees and {m:0<=theta<360}. Type it like <span class="typed">(2, 60)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(1+3)}.</li><li>Third quarter: from the positive real axis anticlockwise, past {m:180deg} by the acute angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, -120)">That is the same direction, but the question wants {m:0<=theta<360}, and {m:-120deg} is negative. Add a whole turn: {m:-120+360=240}.</li>
+        <li data-if="(2, 60)">That is the acute angle only, which points up and to the right. The number is in the third quarter: {m:theta=180deg+alpha}.</li>
+        <li data-if="(2, 120)">{m:180deg-alpha} is for the second quarter. This number has a negative imaginary part, so it is in the third quarter: {m:theta=180deg+alpha}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(1+3)=2}. Third quarter: {m:alpha=arctan(sqrt(3))=60deg}, so {m:theta=180deg+60deg=240deg}. So {m:z=(2, 240deg)}. (The principal argument would be {m:-120deg}.)</p></div>
+    </div>
+    <div class="q" data-answers="-146.3" data-mode="modarg" data-asks="argument" data-angle-unit="degrees">
+      <p class="qtext">{m:z=-3-2i}. Find {m:"arg"~z} in degrees to 1 decimal place, with {m:-180<theta<=180}. Type it like <span class="typed">-25.4</span>.</p>
+      <ol class="ladder"><li>Third quarter, so the argument is negative.</li><li>{m:alpha=arctan(frac(2, 3))}, in degree mode. Then {m:theta=-(180-alpha)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="33.7">That is the acute angle, which is also what a calculator gives for {m:arctan(frac(-2, -3))}. The number is in the third quarter, so {m:theta=alpha-180}.</li>
+        <li data-if="213.7">That is the same direction, but the question wants {m:-180<theta<=180}. Take away a whole turn: {m:213.7-360=-146.3}.</li>
+      </ul>
+      <div class="solution"><p>Third quarter: {m:alpha=arctan(frac(2, 3))=33.7deg}, so {m:theta=33.7deg-180deg=-146.3deg}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/4" data-mode="modarg" data-asks="argument" data-angle-range="general">
+      <p class="qtext">{m:z=1+i}. Write down every argument of {m:z}, in radians, using the letter {m:k} for any whole number. Type it like <span class="typed">pi/3+2kpi</span>.</p>
+      <ol class="ladder"><li>Find the principal argument first.</li><li>Then add a whole number of turns, {m:2kpi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-pi/4">That is the argument of {m:1-i}, below the real axis. {m:1+i} is above it, so the angle is positive.</li>
+        <li data-if="3pi/4">That is the argument of {m:-1+i}. The real part of {m:1+i} is positive, so the number is in the first quarter.</li>
+      </ul>
+      <div class="solution"><p>{m:"arg"~z=frac(pi, 4)}, and adding whole turns gives {m:frac(pi, 4)+2kpi}, where {m:k} is a whole number.</p></div>
+    </div>
+    <div class="q" data-answers="-90" data-mode="modarg" data-asks="argument" data-angle-unit="degrees" data-angle-range="general">
+      <p class="qtext">{m:z=-2i}. Write down every argument of {m:z}, in degrees, using the letter {m:k} for any whole number. Type it like <span class="typed">30+360k</span>.</p>
+      <ol class="ladder"><li>{m:-2i} is straight down.</li><li>The principal argument is a quarter turn clockwise. Then add {m:360k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That is the argument of {m:2i}, straight up. {m:-2i} is straight down, so the angle is clockwise.</li>
+        <li data-if="180">That is the argument of a negative real number. {m:-2i} is on the imaginary axis.</li>
+      </ul>
+      <div class="solution"><p>{m:-2i} is straight down, so the principal argument is {m:-90deg}. Every argument is {m:-90+360k}, in degrees, where {m:k} is a whole number. For {m:k=1} this gives {m:270deg}, which is the same direction.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these numbers is written in modulus-argument form, as {m:r(cos theta+i sin theta)} with {m:r>0}?</p>
+      <ul class="options">
+        <li data-correct>The number written {m:5(cos(frac(pi, 7))+i sin(frac(pi, 7)))}</li>
+        <li data-why="The modulus here is minus 2, and a modulus must be positive. The minus sign turns the arrow round by half a turn, so the modulus is 2 and the angle must change by pi.">The number written {m:-2(cos(frac(pi, 3))+i sin(frac(pi, 3)))}</li>
+        <li data-why="There is a minus between the cos and the i sin. The form needs a plus. A cos minus i sin with angle pi over 3 is the same as a cos plus i sin with the angle minus pi over 3, so write that instead.">The number written {m:2(cos(frac(pi, 3))-i sin(frac(pi, 3)))}</li>
+        <li data-why="The angle after the cos and the angle after the sin must be the same. Here they are different, so this is not a modulus and argument.">The number written {m:2(cos(frac(pi, 3))+i sin(frac(pi, 6)))}</li>
+      </ul>
+      <ol class="ladder"><li>Check the modulus is positive.</li><li>Check there is a plus, and that both angles are the same.</li></ol>
+      <div class="solution"><p>Only {m:5(cos(frac(pi, 7))+i sin(frac(pi, 7)))} has a positive modulus, a plus between the two parts, and the same angle in both. The others each break one of these rules.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. From modulus-argument form back to a + bi</h2>
+    <p>To go the other way, work out {m:cos theta} and {m:sin theta}, multiply both by {m:r}, and collect: {m:a=r cos theta} is the real part and {m:b=r sin theta} is the imaginary part. Learn the exact values for {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)}: {m:cos(frac(pi, 6))=frac(sqrt(3), 2)} and {m:sin(frac(pi, 6))=frac(1, 2)}; both are {m:frac(sqrt(2), 2)} at {m:frac(pi, 4)}; and {m:cos(frac(pi, 3))=frac(1, 2)} and {m:sin(frac(pi, 3))=frac(sqrt(3), 2)}.</p>
+    <p>For another angle, use the acute angle and a sketch to find the size and the sign of each part. The cosine is positive on the right of the imaginary axis and negative on the left. The sine is positive above the real axis and negative below it.</p>
+    <p>If the number is written with a negative modulus, such as {m:-2(cos theta+i sin theta)}, it is not in modulus-argument form yet. The minus sign turns the arrow round by half a turn, so the number is {m:2(cos(theta+pi)+i sin(theta+pi))}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:a=r cos theta} and {m:b=r sin theta}. Find the exact values of {m:cos theta} and {m:sin theta}, with their signs, and multiply by {m:r}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the first quarter</h3>
+      <p>Write {m:z=4(cos(frac(pi, 3))+i sin(frac(pi, 3)))} in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:cos(frac(pi, 3))=frac(1, 2)}, so {m:a=4*frac(1, 2)=2}.</li>
+        <li>{m:sin(frac(pi, 3))=frac(sqrt(3), 2)}, so {m:b=4*frac(sqrt(3), 2)=2sqrt(3)}.</li>
+      </ol>
+      <p>So {m:z=2+2sqrt(3)i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the second quarter</h3>
+      <p>Write {m:z=6(cos(frac(5pi, 6))+i sin(frac(5pi, 6)))} in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:frac(5pi, 6)} is {m:pi-frac(pi, 6)}, in the second quarter. The cosine is negative: {m:cos(frac(5pi, 6))=-frac(sqrt(3), 2)}.</li>
+        <li>The sine is positive: {m:sin(frac(5pi, 6))=frac(1, 2)}.</li>
+        <li>{m:a=6*(-frac(sqrt(3), 2))=-3sqrt(3)} and {m:b=6*frac(1, 2)=3}.</li>
+      </ol>
+      <p>So {m:z=-3sqrt(3)+3i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative argument</h3>
+      <p>Write {m:z=(2, -frac(pi, 4))} in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:cos(-frac(pi, 4))=frac(sqrt(2), 2)}, since the cosine is the same either side of the real axis.</li>
+        <li>{m:sin(-frac(pi, 4))=-frac(sqrt(2), 2)}, since the sine changes sign.</li>
+        <li>{m:a=2*frac(sqrt(2), 2)=sqrt(2)} and {m:b=2*(-frac(sqrt(2), 2))=-sqrt(2)}.</li>
+      </ol>
+      <p>So {m:z=sqrt(2)-sqrt(2)i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: on an axis</h3>
+      <p>Write {m:z=3(cos(frac(pi, 2))+i sin(frac(pi, 2)))} in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:cos(frac(pi, 2))=0} and {m:sin(frac(pi, 2))=1}.</li>
+        <li>{m:z=3*0+3*1i=3i}.</li>
+      </ol>
+      <p>The number is 3 units straight up, which is what an argument of {m:frac(pi, 2)} means.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write {m:z=10(cos(pi)+i sin(pi))} in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:cos(pi)=-1}, so the real part is {m:10*(-1)=}<span class="blank" data-answers="-10">___</span>.</li>
+        <li>{m:sin(pi)=0}, so the imaginary part is {m:10*0=}<span class="blank" data-answers="0">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z=-10}, which is 10 units along the negative real axis.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: back to a + bi</h2>
+    <div class="q" data-answers="3sqrt(3)+3i" data-mode="complex">
+      <p class="qtext">Write {m:z=6(cos(frac(pi, 6))+i sin(frac(pi, 6)))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>{m:cos(frac(pi, 6))=frac(sqrt(3), 2)} goes with the real part.</li><li>{m:sin(frac(pi, 6))=frac(1, 2)} goes with the imaginary part.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+3sqrt(3)i">You swapped the cosine and the sine. The cosine gives the real part: {m:6cos(frac(pi, 6))=3sqrt(3)}.</li>
+        <li data-if="sqrt(3)/2+i/2">You did not multiply by the modulus 6. {m:a=6cos(frac(pi, 6))=3sqrt(3)} and {m:b=6sin(frac(pi, 6))=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=6cos(frac(pi, 6))=6*frac(sqrt(3), 2)=3sqrt(3)} and {m:b=6sin(frac(pi, 6))=6*frac(1, 2)=3}. So {m:z=3sqrt(3)+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-2+2sqrt(3)i" data-mode="complex">
+      <p class="qtext">Write {m:z=(4, frac(2pi, 3))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>{m:frac(2pi, 3)} is in the second quarter, so the cosine is negative.</li><li>{m:cos(frac(2pi, 3))=-frac(1, 2)} and {m:sin(frac(2pi, 3))=frac(sqrt(3), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+2sqrt(3)i">The real part is negative. {m:frac(2pi, 3)} is past a quarter turn, to the left of the imaginary axis, so the cosine is negative: {m:4*(-frac(1, 2))=-2}.</li>
+        <li data-if="2sqrt(3)-2i">You swapped the cosine and the sine. The cosine gives the real part: {m:4cos(frac(2pi, 3))=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=4cos(frac(2pi, 3))=4*(-frac(1, 2))=-2} and {m:b=4sin(frac(2pi, 3))=4*frac(sqrt(3), 2)=2sqrt(3)}. So {m:z=-2+2sqrt(3)i}.</p></div>
+    </div>
+    <div class="q" data-answers="2-2i" data-mode="complex">
+      <p class="qtext">Write {m:z=(2sqrt(2), -frac(pi, 4))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>The angle is negative, so the number is below the real axis.</li><li>{m:cos(-frac(pi, 4))=frac(sqrt(2), 2)} and {m:sin(-frac(pi, 4))=-frac(sqrt(2), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+2i">The sine of a negative angle is negative. The number is below the real axis, so the imaginary part is negative: {m:2sqrt(2)*(-frac(sqrt(2), 2))=-2}.</li>
+        <li data-if="-2-2i">The cosine of {m:-frac(pi, 4)} is positive. The number is to the right of the imaginary axis, so the real part is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:a=2sqrt(2)*frac(sqrt(2), 2)=2} and {m:b=2sqrt(2)*(-frac(sqrt(2), 2))=-2}. So {m:z=2-2i}.</p></div>
+    </div>
+    <div class="q" data-answers="-4sqrt(3)+4i" data-mode="complex">
+      <p class="qtext">Write {m:z=8(cos(150deg)+i sin(150deg))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>{m:150deg} is in the second quarter: {m:cos(150deg)} is negative and {m:sin(150deg)} is positive.</li><li>The acute angle is {m:30deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4sqrt(3)+4i">The real part is negative. {m:150deg} is to the left of the imaginary axis, so the cosine is negative: {m:8cos(150deg)=-4sqrt(3)}.</li>
+        <li data-if="4-4sqrt(3)i">You swapped the cosine and the sine. The cosine gives the real part: {m:8cos(150deg)=-4sqrt(3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=8cos(150deg)=8*(-frac(sqrt(3), 2))=-4sqrt(3)} and {m:b=8sin(150deg)=8*frac(1, 2)=4}. So {m:z=-4sqrt(3)+4i}.</p></div>
+    </div>
+    <div class="q" data-answers="-4i" data-mode="complex">
+      <p class="qtext">Write {m:z=(4, -frac(pi, 2))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i, or just 5i</span>.</p>
+      <ol class="ladder"><li>{m:cos(-frac(pi, 2))=0} and {m:sin(-frac(pi, 2))=-1}.</li><li>The sine goes with the {m:i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That is the imaginary part, {m:4sin(-frac(pi, 2))=-4}, written without its {m:i}. The sine is the imaginary part, so it goes with {m:i}.</li>
+        <li data-if="4i">The sine of {m:-frac(pi, 2)} is {m:-1}. The number points straight down, so the imaginary part is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:a=4cos(-frac(pi, 2))=4*0=0} and {m:b=4sin(-frac(pi, 2))=4*(-1)=-4}. So {m:z=-4i}, which is 4 units straight down.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="complex">
+      <p class="qtext">Write {m:z=(5, pi)} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i, or just 5</span>.</p>
+      <ol class="ladder"><li>{m:pi} is half a turn: pointing along the negative real axis.</li><li>{m:cos(pi)=-1} and {m:sin(pi)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">{m:cos(pi)=-1}, not 1. Half a turn points to the left, so the real part is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:a=5cos(pi)=-5} and {m:b=5sin(pi)=0}. So {m:z=-5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z=-2(cos(frac(pi, 5))+i sin(frac(pi, 5)))}. What are the modulus and the principal argument of {m:z}?</p>
+      <ul class="options">
+        <li data-correct>The modulus is 2 and the argument is minus 4 pi over 5</li>
+        <li data-why="The minus sign cannot be ignored. It turns the arrow round by half a turn, so the argument is not pi over 5.">The modulus is 2 and the argument is pi over 5</li>
+        <li data-why="A modulus is a length and cannot be negative. The minus sign belongs in the angle, as a half turn.">The modulus is minus 2 and the argument is pi over 5</li>
+        <li data-why="Adding a half turn to pi over 5 gives 6 pi over 5, which is the right direction. But 6 pi over 5 is bigger than pi, so it is outside the range for the principal argument. Take away a whole turn.">The modulus is 2 and the argument is 6 pi over 5</li>
+      </ul>
+      <ol class="ladder"><li>The minus sign turns the arrow round by {m:pi}.</li><li>Add or subtract {m:pi} so the angle is in {m:-pi<theta<=pi}.</li></ol>
+      <div class="solution"><p>{m:-2(cos theta+i sin theta)=2(cos(theta+pi)+i sin(theta+pi))}. Here {m:theta+pi=frac(pi, 5)+pi=frac(6pi, 5)}, which is bigger than {m:pi}. Subtract {m:2pi}: {m:frac(6pi, 5)-2pi=-frac(4pi, 5)}. Or subtract {m:pi} instead: {m:frac(pi, 5)-pi=-frac(4pi, 5)}. So the modulus is 2 and the argument is {m:-frac(4pi, 5)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Multiplying and dividing</h2>
+    <p>Modulus-argument form makes products and quotients easy. Take {m:z_1=r_1(cos theta_1+i sin theta_1)} and {m:z_2=r_2(cos theta_2+i sin theta_2)}. The compound angle formulae (the section &ldquo;Why it works&rdquo; shows the working) give</p>
+    <p>{m:z_1z_2=r_1r_2(cos phi+i sin phi)}, where {m:phi=theta_1+theta_2}.</p>
+    <p>So to multiply, <b>multiply the moduli and add the arguments</b>. To divide, <b>divide the moduli and subtract the arguments</b>: {m:frac(z_1, z_2)=frac(r_1, r_2)(cos(theta_1-theta_2)+i sin(theta_1-theta_2))}.</p>
+    <p>In symbols: {m:abs(z_1z_2)=abs(z_1)abs(z_2)}, {m:abs(frac(z_1, z_2))=frac(abs(z_1), abs(z_2))}, {m:"arg"~(z_1z_2)="arg"~z_1+"arg"~z_2} and {m:"arg"~(frac(z_1, z_2))="arg"~z_1-"arg"~z_2}.</p>
+    <p>The sum or the difference of the arguments may fall outside the range you were asked for. The arrow points the right way, but you must add or subtract a whole turn, {m:2pi} or {m:360deg}, to bring the answer back into the range. Check this every time.</p>
+    <p>Two special cases follow. {m:z^("*")} is the mirror image of {m:z} in the real axis, so {m:abs(z^("*"))=abs(z)} and {m:"arg"~z^("*")=-"arg"~z} (for a number that is not on the negative real axis). And {m:frac(1, z)} has modulus {m:frac(1, r)} and argument {m:-theta}. These two rules do not apply to sums: {m:abs(z_1+z_2)} is not {m:abs(z_1)+abs(z_2)}, so add the numbers first in the form {m:a+bi}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> multiplying multiplies the moduli and adds the arguments. Dividing divides the moduli and subtracts the arguments. Then bring the argument back into the range the question asks for.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product and a quotient</h3>
+      <p>{m:z_1=2(cos(frac(pi, 6))+i sin(frac(pi, 6)))} and {m:z_2=3(cos(frac(pi, 3))+i sin(frac(pi, 3)))}. Find {m:z_1z_2} and {m:frac(z_1, z_2)}.</p>
+      <ol class="steps">
+        <li>Moduli: {m:2*3=6}. Arguments: {m:frac(pi, 6)+frac(pi, 3)=frac(pi, 2)}.</li>
+        <li>So {m:z_1z_2=6(cos(frac(pi, 2))+i sin(frac(pi, 2)))=6i}.</li>
+        <li>For the quotient, the modulus is {m:frac(2, 3)} and the argument is {m:frac(pi, 6)-frac(pi, 3)=-frac(pi, 6)}.</li>
+      </ol>
+      <p>So {m:frac(z_1, z_2)=(frac(2, 3), -frac(pi, 6))}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the argument leaves the range</h3>
+      <p>{m:z_1=(4, frac(3pi, 4))} and {m:z_2=(2, frac(3pi, 4))}. Find {m:z_1z_2} and {m:frac(z_1, z_2)}, with the arguments in {m:-pi<theta<=pi}.</p>
+      <ol class="steps">
+        <li>Product: modulus {m:4*2=8}, argument {m:frac(3pi, 4)+frac(3pi, 4)=frac(3pi, 2)}.</li>
+        <li>{m:frac(3pi, 2)} is bigger than {m:pi}. Subtract a whole turn: {m:frac(3pi, 2)-2pi=-frac(pi, 2)}.</li>
+        <li>Quotient: modulus {m:frac(4, 2)=2}, argument {m:frac(3pi, 4)-frac(3pi, 4)=0}.</li>
+      </ol>
+      <p>So {m:z_1z_2=(8, -frac(pi, 2))=-8i}, and {m:frac(z_1, z_2)=(2, 0)=2}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the rule on {m:a+bi} numbers</h3>
+      <p>{m:z_1=1+i} and {m:z_2=sqrt(3)+i}. Find {m:z_1z_2} in modulus-argument form.</p>
+      <ol class="steps">
+        <li>{m:z_1=(sqrt(2), frac(pi, 4))} and {m:z_2=(2, frac(pi, 6))}.</li>
+        <li>Moduli: {m:sqrt(2)*2=2sqrt(2)}. Arguments: {m:frac(pi, 4)+frac(pi, 6)=frac(5pi, 12)}.</li>
+      </ol>
+      <p>So {m:z_1z_2=(2sqrt(2), frac(5pi, 12))}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the conjugate and the reciprocal</h3>
+      <p>{m:z=(4, frac(pi, 3))}. Write {m:z^("*")} and {m:frac(1, z)} in modulus-argument form.</p>
+      <ol class="steps">
+        <li>The conjugate is the mirror image in the real axis: the same modulus, and the argument changes sign. {m:z^("*")=(4, -frac(pi, 3))}.</li>
+        <li>For {m:frac(1, z)}, invert the modulus and change the sign of the argument: {m:frac(1, z)=(frac(1, 4), -frac(pi, 3))}.</li>
+      </ol>
+      <p>Check with {m:z*z^("*")=abs(z)^2}: multiply the moduli, {m:4*4=16}, and add the arguments, {m:frac(pi, 3)-frac(pi, 3)=0}. So {m:z*z^("*")=16}, which is {m:abs(z)^2}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:z_1=(5, frac(pi, 5))} and {m:z_2=(2, frac(2pi, 5))}. Find {m:z_1z_2}.</p>
+      <ol class="steps">
+        <li>The modulus: {m:5*2=}<span class="blank" data-answers="10">___</span>.</li>
+        <li>The argument: {m:frac(pi, 5)+frac(2pi, 5)=}<span class="blank" data-answers="3">___</span>{m:*frac(pi, 5)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z_1z_2=(10, frac(3pi, 5))}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: multiplying and dividing</h2>
+    <div class="q" data-answers="(6, 7pi/12)" data-mode="modarg">
+      <p class="qtext">{m:z_1=3(cos(frac(pi, 4))+i sin(frac(pi, 4)))} and {m:z_2=2(cos(frac(pi, 3))+i sin(frac(pi, 3)))}. Find {m:z_1z_2} in modulus-argument form. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>Multiply the moduli.</li><li>Add the arguments: {m:frac(pi, 4)+frac(pi, 3)}, with a common denominator of 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="(5, 7pi/12)">You added the moduli. When you multiply, the moduli multiply: {m:3*2=6}.</li>
+        <li data-if="(6, pi/12)">You subtracted the arguments, which is for division. When you multiply, add them.</li>
+      </ul>
+      <div class="solution"><p>Moduli: {m:3*2=6}. Arguments: {m:frac(pi, 4)+frac(pi, 3)=frac(3pi, 12)+frac(4pi, 12)=frac(7pi, 12)}, which is in the range. So {m:z_1z_2=(6, frac(7pi, 12))}.</p></div>
+    </div>
+    <div class="q" data-answers="(3/2, -pi/12)" data-mode="modarg">
+      <p class="qtext">{m:z_1=3(cos(frac(pi, 4))+i sin(frac(pi, 4)))} and {m:z_2=2(cos(frac(pi, 3))+i sin(frac(pi, 3)))}. Find {m:frac(z_1, z_2)} in modulus-argument form. Type it like <span class="typed">(3/4, pi/3)</span>.</p>
+      <ol class="ladder"><li>Divide the moduli.</li><li>Subtract the argument of {m:z_2} from the argument of {m:z_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(3/2, 7pi/12)">You added the arguments, which is for multiplication. When you divide, subtract them.</li>
+        <li data-if="(3/2, pi/12)">You subtracted the wrong way round. The top number comes first: {m:frac(pi, 4)-frac(pi, 3)=-frac(pi, 12)}.</li>
+        <li data-if="(2/3, -pi/12)">You divided the moduli the wrong way round. The top number comes first: {m:frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>Moduli: {m:frac(3, 2)}. Arguments: {m:frac(pi, 4)-frac(pi, 3)=frac(3pi, 12)-frac(4pi, 12)=-frac(pi, 12)}. So {m:frac(z_1, z_2)=(frac(3, 2), -frac(pi, 12))}.</p></div>
+    </div>
+    <div class="q" data-answers="(10, -7pi/12)" data-mode="modarg">
+      <p class="qtext">{m:z_1=(2, frac(3pi, 4))} and {m:z_2=(5, frac(2pi, 3))}. Find {m:z_1z_2} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>Moduli multiply: {m:2*5}. Arguments add: {m:frac(3pi, 4)+frac(2pi, 3)}.</li><li>Is the sum inside {m:-pi<theta<=pi}? If it is bigger than {m:pi}, subtract {m:2pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(10, 17pi/12)">That is the right direction, but {m:frac(17pi, 12)} is bigger than {m:pi}. Take away a whole turn: {m:frac(17pi, 12)-2pi=-frac(7pi, 12)}.</li>
+        <li data-if="(10, pi/12)">You subtracted the arguments, which is for division. When you multiply, add them.</li>
+      </ul>
+      <div class="solution"><p>Moduli: {m:2*5=10}. Arguments: {m:frac(3pi, 4)+frac(2pi, 3)=frac(9pi, 12)+frac(8pi, 12)=frac(17pi, 12)}. This is bigger than {m:pi}, so subtract {m:2pi}: {m:frac(17pi, 12)-frac(24pi, 12)=-frac(7pi, 12)}. So {m:z_1z_2=(10, -frac(7pi, 12))}.</p></div>
+    </div>
+    <div class="q" data-answers="(12, 7pi/6)" data-mode="modarg" data-angle-range="positive">
+      <p class="qtext">{m:z_1=(4, -frac(pi, 3))} and {m:z_2=(3, -frac(pi, 2))}. Find {m:z_1z_2} in modulus-argument form, with {m:0<=theta<2pi}. Type it like <span class="typed">(2, 5pi/3)</span>.</p>
+      <ol class="ladder"><li>Moduli multiply: {m:4*3}. Arguments add: {m:-frac(pi, 3)-frac(pi, 2)}.</li><li>The sum is negative, but the question wants {m:0<=theta<2pi}. Add {m:2pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(12, -5pi/6)">That is the right direction, but the question wants {m:0<=theta<2pi}, and {m:-frac(5pi, 6)} is negative. Add a whole turn: {m:-frac(5pi, 6)+2pi=frac(7pi, 6)}.</li>
+        <li data-if="(7, 7pi/6)">You added the moduli. When you multiply, the moduli multiply: {m:4*3=12}.</li>
+      </ul>
+      <div class="solution"><p>Moduli: {m:4*3=12}. Arguments: {m:-frac(pi, 3)-frac(pi, 2)=-frac(2pi, 6)-frac(3pi, 6)=-frac(5pi, 6)}. Add {m:2pi}: {m:-frac(5pi, 6)+frac(12pi, 6)=frac(7pi, 6)}. So {m:z_1z_2=(12, frac(7pi, 6))}.</p></div>
+    </div>
+    <div class="q" data-answers="(4, 5pi/6)" data-mode="modarg">
+      <p class="qtext">{m:z_1=(8, -frac(2pi, 3))} and {m:z_2=(2, frac(pi, 2))}. Find {m:frac(z_1, z_2)} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>Moduli divide: {m:frac(8, 2)}. Arguments subtract: {m:-frac(2pi, 3)-frac(pi, 2)}.</li><li>The difference is below {m:-pi}. Add {m:2pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(4, -7pi/6)">That is the right direction, but {m:-frac(7pi, 6)} is below {m:-pi}, outside the range. Add a whole turn: {m:-frac(7pi, 6)+2pi=frac(5pi, 6)}.</li>
+        <li data-if="(4, -pi/6)">You added the arguments, which is for multiplication. When you divide, subtract them.</li>
+      </ul>
+      <div class="solution"><p>Moduli: {m:frac(8, 2)=4}. Arguments: {m:-frac(2pi, 3)-frac(pi, 2)=-frac(4pi, 6)-frac(3pi, 6)=-frac(7pi, 6)}. This is below {m:-pi}, so add {m:2pi}: {m:-frac(7pi, 6)+frac(12pi, 6)=frac(5pi, 6)}. So {m:frac(z_1, z_2)=(4, frac(5pi, 6))}.</p></div>
+    </div>
+    <div class="q" data-answers="(12, -110)" data-mode="modarg" data-angle-unit="degrees">
+      <p class="qtext">{m:z_1=(3, 100deg)} and {m:z_2=(4, 150deg)}. Find {m:z_1z_2} in modulus-argument form, with the argument in degrees and {m:-180<theta<=180}. Type it like <span class="typed">(2, 60)</span>.</p>
+      <ol class="ladder"><li>Moduli multiply, arguments add.</li><li>{m:100+150=250} is bigger than 180. Subtract 360.</li></ol>
+      <ul class="wrong">
+        <li data-if="(12, 250)">That is the right direction, but {m:250deg} is bigger than {m:180deg}. Take away a whole turn: {m:250-360=-110}.</li>
+        <li data-if="(12, -50)">You subtracted the arguments, which is for division. When you multiply, add them.</li>
+      </ul>
+      <div class="solution"><p>Moduli: {m:3*4=12}. Arguments: {m:100+150=250}. Subtract 360: {m:250-360=-110}. So {m:z_1z_2=(12, -110deg)}.</p></div>
+    </div>
+    <div class="q" data-answers="(3/4, -50)" data-mode="modarg" data-angle-unit="degrees">
+      <p class="qtext">{m:z_1=(3, 100deg)} and {m:z_2=(4, 150deg)}. Find {m:frac(z_1, z_2)} in modulus-argument form, with the argument in degrees and {m:-180<theta<=180}. Type it like <span class="typed">(1/2, 60)</span>.</p>
+      <ol class="ladder"><li>Moduli divide, arguments subtract.</li><li>Take the argument of {m:z_2} away from the argument of {m:z_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(3/4, 250)">You added the arguments, which is for multiplication. When you divide, subtract them.</li>
+        <li data-if="(4/3, -50)">You divided the moduli the wrong way round. The top number comes first: {m:frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>Moduli: {m:frac(3, 4)}. Arguments: {m:100-150=-50}. So {m:frac(z_1, z_2)=(frac(3, 4), -50deg)}.</p></div>
+    </div>
+    <div class="q" data-answers="-5pi/12" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:"arg"~z_1=frac(5pi, 6)} and {m:"arg"~z_2=frac(3pi, 4)}. Find the principal argument of {m:z_1z_2}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Arguments add: {m:frac(5pi, 6)+frac(3pi, 4)}, with a common denominator of 12.</li><li>The sum is bigger than {m:pi}. Subtract {m:2pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19pi/12">That is the right direction, but {m:frac(19pi, 12)} is bigger than {m:pi}. Take away a whole turn: {m:frac(19pi, 12)-2pi=-frac(5pi, 12)}.</li>
+        <li data-if="pi/12">You subtracted the arguments, which is for division. When you multiply, add them.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5pi, 6)+frac(3pi, 4)=frac(10pi, 12)+frac(9pi, 12)=frac(19pi, 12)}. This is bigger than {m:pi}, so subtract {m:2pi}: {m:frac(19pi, 12)-frac(24pi, 12)=-frac(5pi, 12)}.</p></div>
+    </div>
+    <div class="q" data-answers="2sqrt(2)" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">Find {m:abs((1+i)(sqrt(3)+i))} without multiplying out the brackets. Type it like <span class="typed">3sqrt(2)</span>.</p>
+      <ol class="ladder"><li>The modulus of a product is the product of the moduli.</li><li>{m:abs(1+i)=sqrt(2)} and {m:abs(sqrt(3)+i)=sqrt(3+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+sqrt(2)">You added the moduli. When you multiply, the moduli multiply: {m:sqrt(2)*2=2sqrt(2)}.</li>
+        <li data-if="sqrt(2)">That is only {m:abs(1+i)}. Multiply by {m:abs(sqrt(3)+i)=2} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:abs((1+i)(sqrt(3)+i))=abs(1+i)*abs(sqrt(3)+i)=sqrt(2)*2=2sqrt(2)}.</p></div>
+    </div>
+    <div class="q" data-answers="(2sqrt(2), 5pi/12)" data-mode="modarg">
+      <p class="qtext">{m:z_1=1+i} and {m:z_2=sqrt(3)+i}. Write {m:z_1}, {m:z_2} and then their product in modulus-argument form, and type the product, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2sqrt(3), pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:z_1=(sqrt(2), frac(pi, 4))}. Find {m:z_2} in the same way.</li><li>Multiply the moduli and add the arguments.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2sqrt(2), pi/12)">You subtracted the arguments, which is for division. When you multiply, add them.</li>
+        <li data-if="(2+sqrt(2), 5pi/12)">You added the moduli. When you multiply, the moduli multiply: {m:sqrt(2)*2=2sqrt(2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:z_1=(sqrt(2), frac(pi, 4))} and {m:z_2=(2, frac(pi, 6))}. Moduli: {m:sqrt(2)*2=2sqrt(2)}. Arguments: {m:frac(pi, 4)+frac(pi, 6)=frac(3pi, 12)+frac(2pi, 12)=frac(5pi, 12)}. So {m:z_1z_2=(2sqrt(2), frac(5pi, 12))}.</p></div>
+    </div>
+    <div class="q" data-answers="(1/4, -pi/3)" data-mode="modarg">
+      <p class="qtext">{m:z=4(cos(frac(pi, 3))+i sin(frac(pi, 3)))}. Find {m:frac(1, z)} in modulus-argument form. Type it like <span class="typed">(1/2, pi/3)</span>.</p>
+      <ol class="ladder"><li>Write {m:1} as a number with modulus 1 and argument 0, then divide.</li><li>The modulus is {m:frac(1, 4)}. The argument is {m:0-frac(pi, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(1/4, pi/3)">The argument changes sign. {m:frac(1, z)} has argument {m:0-frac(pi, 3)=-frac(pi, 3)}.</li>
+        <li data-if="(4, -pi/3)">The modulus is inverted too. {m:frac(1, z)} has modulus {m:frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>Divide 1, which has modulus 1 and argument 0, by {m:z}. The modulus is {m:frac(1, 4)} and the argument is {m:0-frac(pi, 3)=-frac(pi, 3)}. So {m:frac(1, z)=(frac(1, 4), -frac(pi, 3))}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, -2pi/3)" data-mode="modarg">
+      <p class="qtext">{m:z=(2, frac(2pi, 3))}. Write {m:z^("*")} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>The conjugate is the mirror image in the real axis.</li><li>The modulus stays the same. What happens to the argument?</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, 4pi/3)">That is the right direction, but {m:frac(4pi, 3)} is bigger than {m:pi}. Take away a whole turn: {m:frac(4pi, 3)-2pi=-frac(2pi, 3)}.</li>
+        <li data-if="(2, pi/3)">That is {m:pi-frac(2pi, 3)}, the mirror image in the imaginary axis, which is {m:-z^("*")}. The conjugate is the mirror image in the real axis: the argument changes sign.</li>
+      </ul>
+      <div class="solution"><p>The modulus is unchanged, and the argument changes sign: {m:"arg"~z^("*")=-frac(2pi, 3)}. So {m:z^("*")=(2, -frac(2pi, 3))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:z} has modulus 3 and argument {m:frac(pi, 5)}. Which of these is {m:z^2} in modulus-argument form?</p>
+      <ul class="options">
+        <li data-correct>It is modulus 9 and argument 2 pi over 5</li>
+        <li data-why="Doubling the modulus is what happens for z plus z. For z times z, the moduli multiply, so 3 times 3 is 9.">It is modulus 6 and argument 2 pi over 5</li>
+        <li data-why="The moduli multiply, which gives 9, but the arguments add, which gives 2 pi over 5. The argument is not left unchanged.">It is modulus 9 and argument pi over 5</li>
+        <li data-why="The modulus is multiplied as well: 3 times 3 is 9. Only the argument is added to itself.">It is modulus 3 and argument 2 pi over 5</li>
+      </ul>
+      <ol class="ladder"><li>{m:z^2=z*z}. Multiply the moduli and add the arguments.</li><li>{m:3*3} and {m:frac(pi, 5)+frac(pi, 5)}.</li></ol>
+      <div class="solution"><p>{m:z^2=z*z} has modulus {m:3*3=9} and argument {m:frac(pi, 5)+frac(pi, 5)=frac(2pi, 5)}. The pattern continues for higher powers, which is de Moivre&rsquo;s theorem, a later topic.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the length and the angle back to the number</h2>
+    <p>So far you started with a number and found its modulus and argument. You can also go the other way. You know the modulus, the argument or one part of the number, and you find the number.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the number to its length and angle: {m:r=sqrt(a^2+b^2)}, and the angle from {m:alpha=arctan(frac(abs(b), abs(a)))} and the quarter.</p><p>{m:z=-1+sqrt(3)i}: {m:r=2}, {m:alpha=frac(pi, 3)}, second quarter, so {m:z=(2, frac(2pi, 3))}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the length and the angle to the number: {m:a=r cos theta} and {m:b=r sin theta}. Or use one fact (such as the real part) to find the other part.</p><p>{m:2cos(frac(2pi, 3))=-1} and {m:2sin(frac(2pi, 3))=sqrt(3)}, so {m:z=-1+sqrt(3)i}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the modulus and one part</h3>
+      <p>{m:abs(z)=13}, {m:"Re"~z=5} and {m:"Im"~z<0}. Find {m:z}.</p>
+      <ol class="steps">
+        <li>{m:z=5+bi}, so {m:5^2+b^2=13^2}, which is {m:25+b^2=169}.</li>
+        <li>{m:b^2=144}, so {m:b=12} or {m:b=-12}.</li>
+        <li>The imaginary part is negative, so {m:b=-12}.</li>
+      </ol>
+      <p>So {m:z=5-12i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the argument and one part</h3>
+      <p>{m:"arg"~z=frac(pi, 4)} and {m:"Re"~z=3}. Find {m:z}.</p>
+      <ol class="steps">
+        <li>{m:tan theta=frac(b, a)}, so {m:tan(frac(pi, 4))=frac(b, 3)}.</li>
+        <li>{m:tan(frac(pi, 4))=1}, so {m:b=3}.</li>
+      </ol>
+      <p>So {m:z=3+3i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown in the number</h3>
+      <p>{m:k} is real and {m:"arg"~(k+3i)=frac(2pi, 3)}. Find {m:k}.</p>
+      <ol class="steps">
+        <li>{m:tan(frac(2pi, 3))=-sqrt(3)}, and {m:tan theta=frac(3, k)}, so {m:frac(3, k)=-sqrt(3)}.</li>
+        <li>{m:k=frac(3, -sqrt(3))=-sqrt(3)}.</li>
+      </ol>
+      <p>Check: {m:-sqrt(3)+3i} is in the second quarter (negative real part, positive imaginary part), and {m:alpha=arctan(frac(3, sqrt(3)))=arctan(sqrt(3))=frac(pi, 3)}, so {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-6+8i" data-mode="complex">
+      <p class="qtext">{m:abs(z)=10}, {m:"Re"~z=-6} and {m:"Im"~z>0}. Find {m:z}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:(-6)^2+b^2=10^2}.</li><li>Then choose the sign of {m:b} from {m:"Im"~z>0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6-8i">The imaginary part is positive, so {m:b=+8}. {m:b^2=64} gives {m:b=8} or {m:b=-8}, and the condition picks {m:8}.</li>
+        <li data-if="6+8i">The real part is given as {m:-6}, with its sign.</li>
+      </ul>
+      <div class="solution"><p>{m:36+b^2=100}, so {m:b^2=64} and {m:b=8} or {m:b=-8}. The imaginary part is positive, so {m:b=8}. So {m:z=-6+8i}.</p></div>
+    </div>
+    <div class="q" data-answers="3+3sqrt(3)i" data-mode="complex">
+      <p class="qtext">{m:"arg"~z=frac(pi, 3)} and {m:"Im"~z=3sqrt(3)}. Find {m:z}. Type it like <span class="typed">2+3sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>{m:tan theta=frac(b, a)}, with {m:tan(frac(pi, 3))=sqrt(3)}.</li><li>{m:sqrt(3)=frac(3sqrt(3), a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9+3sqrt(3)i">You multiplied. {m:tan theta=frac(b, a)}, so {m:a=frac(b, tan theta)=frac(3sqrt(3), sqrt(3))=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(3)=frac(3sqrt(3), a)}, so {m:a=frac(3sqrt(3), sqrt(3))=3}. So {m:z=3+3sqrt(3)i}. Check: {m:abs(z)=sqrt(9+27)=6} and {m:alpha=arctan(sqrt(3))=frac(pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-sqrt(2)-sqrt(2)i" data-mode="complex">
+      <p class="qtext">{m:abs(z)=2} and {m:"arg"~z=-frac(3pi, 4)}. Write {m:z} in the form {m:a+bi}. Type it like <span class="typed">2+3sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>{m:a=2cos(-frac(3pi, 4))} and {m:b=2sin(-frac(3pi, 4))}.</li><li>The argument is in the third quarter: both parts are negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="sqrt(2)-sqrt(2)i">The real part is negative. {m:-frac(3pi, 4)} is to the left of the imaginary axis, so the cosine is negative.</li>
+        <li data-if="-sqrt(2)+sqrt(2)i">The imaginary part is negative. The argument is negative, so the number is below the real axis.</li>
+      </ul>
+      <div class="solution"><p>{m:a=2cos(-frac(3pi, 4))=2*(-frac(sqrt(2), 2))=-sqrt(2)} and {m:b=2sin(-frac(3pi, 4))=2*(-frac(sqrt(2), 2))=-sqrt(2)}. So {m:z=-sqrt(2)-sqrt(2)i}.</p></div>
+    </div>
+    <div class="q" data-answers="-4sqrt(3)+4i" data-mode="complex">
+      <p class="qtext">{m:k} is real and {m:"arg"~(k+4i)=frac(5pi, 6)}. Find {m:k+4i}. Type it like <span class="typed">2+3sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>{m:tan(frac(5pi, 6))=-frac(1, sqrt(3))}, and {m:tan theta=frac(4, k)}.</li><li>The argument is in the second quarter, so {m:k} is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="4sqrt(3)+4i">An argument of {m:frac(5pi, 6)} is in the second quarter, to the left of the imaginary axis. So {m:k} is negative. {m:4sqrt(3)+4i} has argument {m:frac(pi, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-frac(1, sqrt(3))=frac(4, k)}, so {m:k=-4sqrt(3)}. So {m:k+4i=-4sqrt(3)+4i}. Check: {m:alpha=arctan(frac(4, 4sqrt(3)))=frac(pi, 6)}, second quarter, {m:theta=pi-frac(pi, 6)=frac(5pi, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:a} is a positive real number and {m:abs(a+12i)=13}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>Square both sides: {m:a^2+12^2=13^2}.</li><li>{m:a^2=169-144}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:13-12}. The modulus is a square root of a sum of squares, so square first: {m:a^2+144=169}.</li>
+        <li data-if="25">That is {m:a^2}. Take the square root: {m:sqrt(25)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:a^2+12^2=13^2}, so {m:a^2=169-144=25}. {m:a} is positive, so {m:a=5}.</p></div>
+    </div>
+    <div class="q" data-answers="(4, 2pi/3)" data-mode="modarg">
+      <p class="qtext">{m:abs(z)=4}, {m:"Im"~z=2sqrt(3)} and {m:"Re"~z<0}. Write {m:z} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:b=r sin theta}, so {m:2sqrt(3)=4 sin theta}.</li><li>There are two angles in the range with this sine. Use {m:"Re"~z<0} to choose.</li></ol>
+      <ul class="wrong">
+        <li data-if="(4, pi/3)">{m:sin(frac(pi, 3))=frac(sqrt(3), 2)} does give {m:2sqrt(3)}, but then {m:"Re"~z=4cos(frac(pi, 3))=2} is positive. The condition is {m:"Re"~z<0}, so the angle is in the second quarter.</li>
+      </ul>
+      <div class="solution"><p>{m:sin theta=frac(2sqrt(3), 4)=frac(sqrt(3), 2)}, so {m:theta=frac(pi, 3)} or {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}. The real part is negative, so the number is in the second quarter: {m:theta=frac(2pi, 3)}. So {m:z=(4, frac(2pi, 3))}. Check: {m:4cos(frac(2pi, 3))=-2}, which is negative.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> for {m:z=-1-i}, {m:"arg"~z=arctan(frac(-1, -1))=arctan(1)=frac(pi, 4)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The calculator&rsquo;s arctan only gives the acute angle here. The number is in the third quarter, so the argument is minus 3 pi over 4</li>
+        <li data-why="Arctan of 1 is pi over 4, because the tangent of pi over 4 is 1. That step is right. The mistake is that the number is not in the first quarter.">Arctan of 1 is not pi over 4</li>
+        <li data-why="The modulus is not needed to find the argument. The argument comes from the angle alone, and the working has the right ratio. The mistake is the quarter.">He should have found the modulus first</li>
+      </ul>
+      <ol class="ladder"><li>Sketch {m:-1-i}. Which quarter is it in?</li><li>Compare that quarter with the one {m:frac(pi, 4)} points to.</li></ol>
+      <div class="solution"><p>{m:-1-i} is in the third quarter, below the real axis, so its argument is negative. {m:alpha=frac(pi, 4)} is the acute angle, and {m:theta=alpha-pi=-frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> {m:abs(3-4i)=sqrt(3^2+(-4i)^2)=sqrt(9-16)=sqrt(-7)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She squared {m:-4i}, with its i. The imaginary part is the number {m:-4}, so the sum is {m:9+16=25}</li>
+        <li data-why="The modulus of a number is always real and positive, so a negative square root is a sign of a mistake. But it is the working before that has the mistake, not the idea of taking a square root.">A modulus cannot be found by taking a square root</li>
+        <li data-why="Squaring the real part 3 gives 9, which is right. The mistake is the second term.">{m:3^2} is not 9</li>
+      </ul>
+      <ol class="ladder"><li>What is the imaginary part of {m:3-4i}? Is it {m:-4i} or {m:-4}?</li><li>A modulus is a length, so can it be the root of a negative number?</li></ol>
+      <div class="solution"><p>The imaginary part is {m:-4}, a real number. {m:abs(3-4i)=sqrt(3^2+(-4)^2)=sqrt(9+16)=sqrt(25)=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> {m:z_1=(2, frac(pi, 3))} and {m:z_2=(3, frac(pi, 4))}, so {m:z_1z_2=(5, frac(7pi, 12))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The moduli should be multiplied, not added. The modulus is {m:2*3=6}</li>
+        <li data-why="Adding the arguments is exactly right for a product: pi over 3 plus pi over 4 is 7 pi over 12. The mistake is the modulus.">The arguments should be multiplied, not added</li>
+        <li data-why="Seven pi over twelve is smaller than pi, so it is inside the range. Nothing needs adjusting. The mistake is the modulus.">7 pi over 12 is outside the range</li>
+      </ul>
+      <ol class="ladder"><li>Check each part of the answer separately: the modulus, then the argument.</li><li>Which of the two parts follows the rule &ldquo;multiply&rdquo;?</li></ol>
+      <div class="solution"><p>The moduli multiply: {m:2*3=6}. The arguments add: {m:frac(pi, 3)+frac(pi, 4)=frac(7pi, 12)}. So {m:z_1z_2=(6, frac(7pi, 12))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> the number {m:-2} has modulus 2 and {m:"arg"~(-2)=-pi}, in the range {m:-pi<theta<=pi}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The range does not include {m:-pi}. The argument of {m:-2} is {m:pi}</li>
+        <li data-why="The modulus of minus 2 is 2, because a modulus is a length. That part is right. The mistake is the argument.">The modulus of {m:-2} is {m:-2}</li>
+        <li data-why="Minus 2 is on the real axis, so its argument is not 0 or an odd multiple of pi over 2. It is half a turn. The mistake is only which half turn to quote: pi or minus pi.">The argument of {m:-2} is {m:frac(pi, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Read the range carefully: is one end included and the other not?</li><li>Half a turn anticlockwise and half a turn clockwise point the same way. Which one is in the range?</li></ol>
+      <div class="solution"><p>The principal range is {m:-pi<theta<=pi}: {m:-pi} is excluded and {m:pi} is included. So {m:"arg"~(-2)=pi}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> {m:z=-2(cos(frac(pi, 6))+i sin(frac(pi, 6)))}, so {m:z} has modulus {m:-2} and argument {m:frac(pi, 6)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A modulus cannot be negative. The minus sign turns the arrow round by {m:pi}, so the modulus is 2 and the argument is {m:-frac(5pi, 6)}</li>
+        <li data-why="The angle after the cos and the angle after the sin are the same, so that is fine. The mistake is the sign of the modulus.">The angles after the cos and the sin are different</li>
+        <li data-why="The argument pi over 6 is not the one to use, because of the minus sign, but dropping the minus sign would give the opposite number. The number points the other way, so its argument changes by half a turn.">The minus sign should be dropped, leaving modulus 2 and argument pi over 6</li>
+      </ul>
+      <ol class="ladder"><li>Multiplying by {m:-1} turns an arrow round to point the other way.</li><li>How far is that? Then bring the angle into {m:-pi<theta<=pi}.</li></ol>
+      <div class="solution"><p>{m:-2(cos theta+i sin theta)=2(cos(theta+pi)+i sin(theta+pi))}. Here {m:frac(pi, 6)+pi=frac(7pi, 6)}, and {m:frac(7pi, 6)-2pi=-frac(5pi, 6)}. So the modulus is 2 and the argument is {m:-frac(5pi, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> {m:z_1=(4, frac(pi, 3))} and {m:z_2=(2, frac(pi, 6))}, so {m:frac(z_1, z_2)=(2, frac(pi, 2))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>When you divide, the arguments are subtracted, not added. The argument is {m:frac(pi, 3)-frac(pi, 6)=frac(pi, 6)}</li>
+        <li data-why="Dividing the moduli is right: 4 over 2 is 2. The mistake is the argument.">The moduli should be subtracted, not divided</li>
+        <li data-why="The moduli 4 and 2 give 4 over 2, which is 2. That part is correct, and the answer has the modulus 2. The mistake is the argument.">The modulus should be {m:frac(1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Check the modulus and the argument separately.</li><li>For a division, which one is a difference?</li></ol>
+      <div class="solution"><p>Moduli: {m:frac(4, 2)=2}. Arguments: {m:frac(pi, 3)-frac(pi, 6)=frac(pi, 6)}. So {m:frac(z_1, z_2)=(2, frac(pi, 6))}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="(4, -pi/6)" data-mode="modarg">
+      <p class="qtext">Write {m:z=2sqrt(3)-2i} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(12+4)}.</li><li>Fourth quarter: {m:theta=-alpha}, with {m:alpha=arctan(frac(2, 2sqrt(3)))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(4, pi/6)">The imaginary part is negative, so the number is below the real axis and the argument is negative.</li>
+        <li data-if="(4, 11pi/6)">That is the right direction, but {m:frac(11pi, 6)} is bigger than {m:pi}. Take away a whole turn: {m:frac(11pi, 6)-2pi=-frac(pi, 6)}.</li>
+        <li data-if="(4, -pi/3)">You divided the real part by the imaginary part. {m:tan alpha} is the size of the imaginary part over the size of the real part: {m:frac(2, 2sqrt(3))}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(12+4)=4}. Fourth quarter: {m:alpha=arctan(frac(2, 2sqrt(3)))=arctan(frac(1, sqrt(3)))=frac(pi, 6)}, so {m:theta=-frac(pi, 6)}. So {m:z=(4, -frac(pi, 6))}.</p></div>
+    </div>
+    <div class="q" data-answers="3sqrt(3)-3i" data-mode="complex">
+      <p class="qtext">Write {m:z=(6, -frac(pi, 6))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>{m:cos(-frac(pi, 6))=frac(sqrt(3), 2)} and {m:sin(-frac(pi, 6))=-frac(1, 2)}.</li><li>Multiply both by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="3sqrt(3)+3i">The sine of a negative angle is negative. The number is below the real axis, so the imaginary part is negative.</li>
+        <li data-if="-3+3sqrt(3)i">You swapped the cosine and the sine. The cosine gives the real part: {m:6cos(-frac(pi, 6))=3sqrt(3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=6cos(-frac(pi, 6))=6*frac(sqrt(3), 2)=3sqrt(3)} and {m:b=6sin(-frac(pi, 6))=6*(-frac(1, 2))=-3}. So {m:z=3sqrt(3)-3i}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="modarg" data-asks="modulus">
+      <p class="qtext">{m:z=3-4i}. Find {m:abs(z^2)}. Type it like <span class="typed">5</span>.</p>
+      <ol class="ladder"><li>{m:z^2=(3-4i)(3-4i)}. Expand it, then find the modulus.</li><li>Or use {m:abs(z^2)=abs(z)*abs(z)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:abs(z)}. The square of the number has modulus {m:abs(z)^2=25}.</li>
+        <li data-if="625">That is {m:abs(z^2)^2}. Take the square root: {m:sqrt(625)=25}.</li>
+      </ul>
+      <div class="solution"><p>{m:z^2=9-24i+16i^2=-7-24i}, so {m:abs(z^2)=sqrt(49+576)=sqrt(625)=25}. Or {m:abs(z)=5}, so {m:abs(z^2)=5*5=25}.</p></div>
+    </div>
+    <div class="q" data-answers="2pi/3" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:z=-2+2sqrt(3)i}. Find {m:"arg"~z}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Second quarter. The acute angle is {m:arctan(frac(2sqrt(3), 2))}.</li><li>{m:theta=pi-alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/3">That is the acute angle only. In the second quarter {m:theta=pi-alpha}: {m:pi-frac(pi, 3)=frac(2pi, 3)}.</li>
+        <li data-if="-pi/3">That is what a calculator gives for {m:arctan(frac(2sqrt(3), -2))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 3)+pi=frac(2pi, 3)}.</li>
+      </ul>
+      <div class="solution"><p>Second quarter. {m:alpha=arctan(sqrt(3))=frac(pi, 3)}, so {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, -60)" data-mode="modarg" data-angle-unit="degrees">
+      <p class="qtext">Write {m:z=1-sqrt(3)i} in modulus-argument form, with the argument in degrees and {m:-180<theta<=180}. Type it like <span class="typed">(2, 60)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(1+3)}.</li><li>Fourth quarter, so the argument is negative: {m:theta=-alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, 60)">The imaginary part is negative, so the number is below the real axis and the argument is negative.</li>
+        <li data-if="(2, 300)">That is the right direction, but {m:300deg} is bigger than {m:180deg}. Take away a whole turn: {m:300-360=-60}.</li>
+        <li data-if="(2, -30)">You divided the real part by the imaginary part. {m:tan alpha} is the size of the imaginary part over the size of the real part: {m:frac(sqrt(3), 1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(1+3)=2}. Fourth quarter: {m:alpha=arctan(sqrt(3))=60deg}, so {m:theta=-60deg}. So {m:z=(2, -60deg)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1.951" data-mode="modarg" data-asks="argument">
+      <p class="qtext">{m:z=-2-5i}. Find {m:"arg"~z} in radians to 3 decimal places, with {m:-pi<theta<=pi}. Type it like <span class="typed">-0.785</span>.</p>
+      <ol class="ladder"><li>Third quarter, so the argument is negative.</li><li>{m:alpha=arctan(frac(5, 2))}, in radian mode. Then {m:theta=alpha-pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.190">That is the acute angle {m:alpha=arctan(frac(5, 2))}, which is also what a calculator gives for {m:arctan(frac(-5, -2))}. The number is in the third quarter, so {m:theta=alpha-pi}.</li>
+        <li data-if="4.332">That is the right direction, but {m:4.332} is bigger than {m:pi}. Take away a whole turn: {m:4.332-2pi=-1.951}.</li>
+      </ul>
+      <div class="solution"><p>Third quarter: {m:alpha=arctan(frac(5, 2))=1.190}, so {m:theta=1.190-pi=-1.951}.</p></div>
+    </div>
+    <div class="q" data-answers="-sqrt(3)+i" data-mode="complex">
+      <p class="qtext">Write {m:z=2(cos(frac(5pi, 6))+i sin(frac(5pi, 6)))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>{m:frac(5pi, 6)} is in the second quarter: the cosine is negative.</li><li>{m:cos(frac(5pi, 6))=-frac(sqrt(3), 2)} and {m:sin(frac(5pi, 6))=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="sqrt(3)+i">The real part is negative. {m:frac(5pi, 6)} is to the left of the imaginary axis, so the cosine is negative.</li>
+        <li data-if="1-sqrt(3)i">You swapped the cosine and the sine. The cosine gives the real part: {m:2cos(frac(5pi, 6))=-sqrt(3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=2cos(frac(5pi, 6))=2*(-frac(sqrt(3), 2))=-sqrt(3)} and {m:b=2sin(frac(5pi, 6))=2*frac(1, 2)=1}. So {m:z=-sqrt(3)+i}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, 0)" data-mode="modarg">
+      <p class="qtext">{m:z_1=-1+i} and {m:z_2=-1-i}. Write each in modulus-argument form, then find {m:z_1z_2} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(3, pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:z_1=(sqrt(2), frac(3pi, 4))}. Find {m:z_2}: it is below the real axis.</li><li>Multiply the moduli and add the arguments.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2sqrt(2), 0)">You added the moduli. When you multiply, the moduli multiply: {m:sqrt(2)*sqrt(2)=2}.</li>
+        <li data-if="(2, 3pi/2)">You used {m:frac(3pi, 4)} for both arguments. {m:z_2} is below the real axis, so its argument is negative: {m:-frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:z_1=(sqrt(2), frac(3pi, 4))} and {m:z_2=(sqrt(2), -frac(3pi, 4))}. Moduli: {m:sqrt(2)*sqrt(2)=2}. Arguments: {m:frac(3pi, 4)-frac(3pi, 4)=0}. So {m:z_1z_2=(2, 0)}. Check: {m:(-1+i)(-1-i)=1+i-i-i^2=2}.</p></div>
+    </div>
+    <div class="q" data-answers="-3pi/4" data-mode="modarg" data-asks="argument" data-angle-range="general">
+      <p class="qtext">{m:z=-1-i}. Write down every argument of {m:z}, in radians, using the letter {m:k} for any whole number. Type it like <span class="typed">pi/3+2kpi</span>.</p>
+      <ol class="ladder"><li>Find the principal argument first: third quarter.</li><li>Then add {m:2kpi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">That is the acute angle, which is also what a calculator gives for {m:arctan(frac(-1, -1))}. The number is in the third quarter, so {m:theta=alpha-pi}.</li>
+        <li data-if="3pi/4">That is the argument of {m:-1+i}, above the real axis. {m:-1-i} is below it, so the angle is negative.</li>
+      </ul>
+      <div class="solution"><p>Third quarter: {m:alpha=frac(pi, 4)}, so {m:"arg"~z=-frac(3pi, 4)}. Every argument is {m:-frac(3pi, 4)+2kpi}, where {m:k} is a whole number. For {m:k=1} this is {m:frac(5pi, 4)}, the same direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
+    <div class="q" data-answers="2" data-mode="modarg" data-asks="modulus" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:z_1=-1+sqrt(3)i} and {m:z_2=1+i}. Find {m:abs(z_1)}. Type it like <span class="typed">sqrt(7)</span>.</p>
+      <ol class="ladder"><li>{m:abs(a+bi)=sqrt(a^2+b^2)}.</li><li>{m:(-1)^2+(sqrt(3))^2=1+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:abs(z_1)^2}. Take the square root: {m:sqrt(4)=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:abs(z_1)=sqrt((-1)^2+(sqrt(3))^2)=sqrt(1+3)=2}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:sqrt((-1)^2+(sqrt(3))^2)}</li>
+          <li><b>A1</b> for 2</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(2, 2pi/3)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] {m:z_1=-1+sqrt(3)i}. Write {m:z_1} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>You found {m:abs(z_1)} in part (a).</li><li>Second quarter: {m:theta=pi-alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, pi/3)">That is the acute angle only. In the second quarter {m:theta=pi-alpha}: {m:pi-frac(pi, 3)=frac(2pi, 3)}.</li>
+        <li data-if="(2, -pi/3)">That is what a calculator gives for {m:arctan(frac(sqrt(3), -1))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 3)+pi=frac(2pi, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>From part (a), {m:abs(z_1)=2}. {m:alpha=arctan(sqrt(3))=frac(pi, 3)}. Second quarter: {m:theta=pi-frac(pi, 3)=frac(2pi, 3)}. So {m:z_1=(2, frac(2pi, 3))}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for the modulus 2</li>
+          <li><b>M1</b> for the acute angle {m:arctan(sqrt(3))=frac(pi, 3)}, with a method for the second quarter</li>
+          <li><b>A1</b> for {m:frac(2pi, 3)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(sqrt(2), pi/4)" data-mode="modarg" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:z_2=1+i}. Write {m:z_2} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(sqrt(3), pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(1+1)}.</li><li>First quarter: {m:theta=arctan(frac(1, 1))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, pi/4)">That is {m:r^2}. The modulus is {m:sqrt(1+1)=sqrt(2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:abs(z_2)=sqrt(1+1)=sqrt(2)} and {m:"arg"~z_2=arctan(1)=frac(pi, 4)}. So {m:z_2=(sqrt(2), frac(pi, 4))}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for the modulus {m:sqrt(2)}</li>
+          <li><b>B1</b> for the argument {m:frac(pi, 4)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(2sqrt(2), 11pi/12)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] {m:z_1=(2, frac(2pi, 3))} and {m:z_2=(sqrt(2), frac(pi, 4))}. Find {m:z_1z_2} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2sqrt(3), pi/3)</span>.</p>
+      <ol class="ladder"><li>Multiply the moduli.</li><li>Add the arguments, with a common denominator of 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2+sqrt(2), 11pi/12)">You added the moduli. When you multiply, the moduli multiply: {m:2*sqrt(2)=2sqrt(2)}.</li>
+        <li data-if="(2sqrt(2), 5pi/12)">You subtracted the arguments, which is for division. When you multiply, add them.</li>
+      </ul>
+      <div class="solution">
+        <p>Moduli: {m:2*sqrt(2)=2sqrt(2)}. Arguments: {m:frac(2pi, 3)+frac(pi, 4)=frac(8pi, 12)+frac(3pi, 12)=frac(11pi, 12)}, which is in the range. So {m:z_1z_2=(2sqrt(2), frac(11pi, 12))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for multiplying the moduli</li>
+          <li><b>M1</b> for adding the arguments</li>
+          <li><b>A1</b> for {m:(2sqrt(2), frac(11pi, 12))}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(sqrt(2), 5pi/12)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(e)</b> [3 marks] {m:z_1=(2, frac(2pi, 3))} and {m:z_2=(sqrt(2), frac(pi, 4))}. Find {m:frac(z_1, z_2)} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2sqrt(3), pi/3)</span>.</p>
+      <ol class="ladder"><li>Divide the moduli: {m:frac(2, sqrt(2))}. Simplify it.</li><li>Subtract the arguments.</li></ol>
+      <ul class="wrong">
+        <li data-if="(sqrt(2), 11pi/12)">You added the arguments, which is for multiplication. When you divide, subtract them.</li>
+        <li data-if="(2sqrt(2), 5pi/12)">You multiplied the moduli. When you divide, the moduli divide.</li>
+      </ul>
+      <div class="solution">
+        <p>Moduli: {m:frac(2, sqrt(2))=sqrt(2)}. Arguments: {m:frac(2pi, 3)-frac(pi, 4)=frac(8pi, 12)-frac(3pi, 12)=frac(5pi, 12)}. So {m:frac(z_1, z_2)=(sqrt(2), frac(5pi, 12))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for dividing the moduli</li>
+          <li><b>M1</b> for subtracting the arguments</li>
+          <li><b>A1</b> for {m:(sqrt(2), frac(5pi, 12))}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(f)</b> [4 marks] {m:z_1=-1+sqrt(3)i} and {m:z_2=1+i}. By writing {m:frac(z_1, z_2)} in the form {m:a+bi}, and using your answer to part (e), show that {m:tan(frac(5pi, 12))=2+sqrt(3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply the top and the bottom of {m:frac(-1+sqrt(3)i, 1+i)} by {m:1-i}.</li><li>The argument of {m:a+bi} has {m:tan theta=frac(b, a)}. Use {m:theta=frac(5pi, 12)}.</li><li>Finish by rationalising the denominator of {m:frac(sqrt(3)+1, sqrt(3)-1)}.</li></ol>
+      <div class="solution"><p>{m:frac(-1+sqrt(3)i, 1+i)=frac((-1+sqrt(3)i)(1-i), (1+i)(1-i))=frac(-1+i+sqrt(3)i+sqrt(3), 2)=frac(sqrt(3)-1, 2)+frac(sqrt(3)+1, 2)i}. From part (e), this number has argument {m:frac(5pi, 12)}, so {m:tan(frac(5pi, 12))=frac(b, a)=frac((sqrt(3)+1)/2, (sqrt(3)-1)/2)=frac(sqrt(3)+1, sqrt(3)-1)}. Multiply the top and the bottom by {m:sqrt(3)+1}: {m:frac((sqrt(3)+1)^2, 3-1)=frac(4+2sqrt(3), 2)=2+sqrt(3)}. So {m:tan(frac(5pi, 12))=2+sqrt(3)}, as required.</p><ul class="markscheme"><li><b>M1</b> for multiplying the top and the bottom by {m:1-i}</li><li><b>A1</b> for {m:frac(sqrt(3)-1, 2)+frac(sqrt(3)+1, 2)i}</li><li><b>M1</b> for using {m:tan theta=frac(b, a)} with {m:theta=frac(5pi, 12)} from part (e)</li><li><b>A1</b> for rationalising to {m:2+sqrt(3)}, with a correct conclusion</li></ul></div>
+    </div>
+    <div class="q" data-answers="(6, 7pi/6)" data-mode="modarg" data-angle-range="positive" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] {m:w=-3sqrt(3)-3i}. Write {m:w} in modulus-argument form, with {m:0<=theta<2pi}. Type it like <span class="typed">(2, 5pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(27+9)}.</li><li>Third quarter: the angle from the positive real axis anticlockwise is {m:pi+alpha}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(6, -5pi/6)">That is the right direction, but the question wants {m:0<=theta<2pi}, and {m:-frac(5pi, 6)} is negative. Add a whole turn: {m:-frac(5pi, 6)+2pi=frac(7pi, 6)}.</li>
+        <li data-if="(6, pi/6)">That is the acute angle only, which points up and to the right. The number is in the third quarter: {m:theta=pi+alpha}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r=sqrt(27+9)=6}. {m:alpha=arctan(frac(3, 3sqrt(3)))=frac(pi, 6)}. Third quarter: {m:theta=pi+frac(pi, 6)=frac(7pi, 6)}. So {m:w=(6, frac(7pi, 6))}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for the modulus 6</li>
+          <li><b>M1</b> for the acute angle {m:frac(pi, 6)} and the third quarter</li>
+          <li><b>A1</b> for {m:frac(7pi, 6)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2sqrt(3)+2i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Write {m:4(cos(frac(5pi, 6))+i sin(frac(5pi, 6)))} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>{m:cos(frac(5pi, 6))=-frac(sqrt(3), 2)}.</li><li>{m:sin(frac(5pi, 6))=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2sqrt(3)+2i">The real part is negative. {m:frac(5pi, 6)} is to the left of the imaginary axis, so the cosine is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4cos(frac(5pi, 6))=4*(-frac(sqrt(3), 2))=-2sqrt(3)} and {m:4sin(frac(5pi, 6))=4*frac(1, 2)=2}. So the number is {m:-2sqrt(3)+2i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the exact values {m:cos(frac(5pi, 6))=-frac(sqrt(3), 2)} and {m:sin(frac(5pi, 6))=frac(1, 2)}</li>
+          <li><b>A1</b> for {m:-2sqrt(3)+2i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(12, -7pi/12)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] {m:u=3(cos(frac(2pi, 3))+i sin(frac(2pi, 3)))} and {m:v=4(cos(frac(3pi, 4))+i sin(frac(3pi, 4)))}. Find {m:u*v} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(2, pi/3)</span>.</p>
+      <ol class="ladder"><li>Moduli multiply, arguments add.</li><li>The sum {m:frac(2pi, 3)+frac(3pi, 4)} is bigger than {m:pi}. Bring it back into the range.</li></ol>
+      <ul class="wrong">
+        <li data-if="(12, 17pi/12)">That is the right direction, but {m:frac(17pi, 12)} is bigger than {m:pi}. Take away a whole turn: {m:frac(17pi, 12)-2pi=-frac(7pi, 12)}.</li>
+        <li data-if="(7, -7pi/12)">You added the moduli. When you multiply, the moduli multiply: {m:3*4=12}.</li>
+      </ul>
+      <div class="solution">
+        <p>Moduli: {m:3*4=12}. Arguments: {m:frac(2pi, 3)+frac(3pi, 4)=frac(8pi, 12)+frac(9pi, 12)=frac(17pi, 12)}. Subtract {m:2pi}: {m:frac(17pi, 12)-frac(24pi, 12)=-frac(7pi, 12)}. So {m:u*v=(12, -frac(7pi, 12))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for multiplying the moduli</li>
+          <li><b>M1</b> for adding the arguments, {m:frac(17pi, 12)}</li>
+          <li><b>A1</b> for {m:(12, -frac(7pi, 12))}, with the argument in the range</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.966" data-mode="modarg" data-asks="argument" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] {m:z=-5+12i}. Find {m:"arg"~z} in radians to 3 decimal places, with {m:-pi<theta<=pi}. Type it like <span class="typed">0.785</span>.</p>
+      <ol class="ladder"><li>Second quarter: {m:theta=pi-alpha}.</li><li>{m:alpha=arctan(frac(12, 5))}, in radian mode.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.176">That is what a calculator gives for {m:arctan(frac(12, -5))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-1.176+pi=1.966}.</li>
+        <li data-if="1.176">That is the acute angle only. In the second quarter {m:theta=pi-alpha}.</li>
+      </ul>
+      <div class="solution">
+        <p>Second quarter: {m:alpha=arctan(frac(12, 5))=1.176}, so {m:theta=pi-1.176=1.966}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:pi-arctan(frac(12, 5))}</li>
+          <li><b>A1</b> for 1.966</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="modarg" data-asks="modulus" data-marks="2">
+      <p class="qtext"><b>(e)</b> [2 marks] Find the distance between the points {m:2+5i} and {m:6+2i}. Type it like <span class="typed">sqrt(7)</span>.</p>
+      <ol class="ladder"><li>The distance is the modulus of the difference.</li><li>{m:(6+2i)-(2+5i)=4-3i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:4+3}. Square each part before you add: {m:4^2+(-3)^2=25}.</li>
+        <li data-if="sqrt(113)">You added the two numbers: {m:(2+5i)+(6+2i)=8+7i}. A distance needs the difference.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(6+2i)-(2+5i)=4-3i}, so the distance is {m:abs(4-3i)=sqrt(16+9)=5}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the difference {m:4-3i}, or {m:-4+3i}</li>
+          <li><b>A1</b> for 5</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-3-3sqrt(3)i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(f)</b> [3 marks] {m:z} has modulus 6 and argument {m:-frac(2pi, 3)}. Write {m:z} in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>{m:a=6cos(-frac(2pi, 3))} and {m:b=6sin(-frac(2pi, 3))}.</li><li>The argument is in the third quarter, so both parts are negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3+3sqrt(3)i">The imaginary part is negative. The argument is negative, so the number is below the real axis.</li>
+        <li data-if="3-3sqrt(3)i">The real part is negative. {m:-frac(2pi, 3)} is to the left of the imaginary axis, so the cosine is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cos(-frac(2pi, 3))=-frac(1, 2)} and {m:sin(-frac(2pi, 3))=-frac(sqrt(3), 2)}. So {m:a=6*(-frac(1, 2))=-3} and {m:b=6*(-frac(sqrt(3), 2))=-3sqrt(3)}, and {m:z=-3-3sqrt(3)i}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:cos(-frac(2pi, 3))=-frac(1, 2)}</li>
+          <li><b>B1</b> for {m:sin(-frac(2pi, 3))=-frac(sqrt(3), 2)}</li>
+          <li><b>A1</b> for {m:-3-3sqrt(3)i}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The modulus.</b> The arrow from the origin to the point {m:a} across and {m:b} up is the longest side of a right-angled triangle with sides {m:abs(a)} and {m:abs(b)}. Pythagoras gives {m:abs(z)^2=a^2+b^2}. This is {m:(a+bi)(a-bi)}, which is why {m:abs(z)^2=z*z^("*")}.</li>
+      <li><b>Distances.</b> The arrow from the point {m:w} to the point {m:z} is {m:z-w}, because starting at {m:w} and adding {m:z-w} brings you to {m:z}. So the distance between them is its modulus.</li>
+      <li><b>Why a calculator&rsquo;s arctan is wrong in two quarters.</b> The tangent repeats every half turn: {m:tan(theta+pi)=tan theta}. So {m:frac(b, a)} is the same for {m:z} and for {m:-z}, which point in opposite directions. The arctan key must pick one angle, and it picks the one between {m:-frac(pi, 2)} and {m:frac(pi, 2)}, which is right when the real part is positive. When the real part is negative, you must add or subtract {m:pi}.</li>
+      <li><b>The form {m:r(cos theta+i sin theta)}.</b> In the right-angled triangle, the cosine of the angle is the adjacent side over the longest side, so {m:a=r cos theta}, and the sine gives {m:b=r sin theta}. Measuring the angle from the positive real axis, for any quarter, keeps these true, with the signs of the sine and the cosine matching the signs of {m:b} and {m:a}.</li>
+      <li><b>Products.</b> Multiply {m:(cos alpha+i sin alpha)(cos beta+i sin beta)}. The real part is {m:cos alpha cos beta-sin alpha sin beta}, which is {m:cos(alpha+beta)}. The imaginary part is {m:sin alpha cos beta+cos alpha sin beta}, which is {m:sin(alpha+beta)}. Both are the compound angle formulae. So the product of two such numbers has the argument {m:alpha+beta}, and the moduli multiply because the lengths multiply.</li>
+      <li><b>Quotients.</b> {m:frac(z_1, z_2)} is the number that gives {m:z_1} when multiplied by {m:z_2}. By the product rule its modulus times {m:r_2} is {m:r_1}, and its argument plus {m:theta_2} is {m:theta_1} (up to whole turns). So the moduli divide and the arguments subtract. In particular, {m:frac(1, z)} has modulus {m:frac(1, r)} and argument {m:-theta}.</li>
+      <li><b>Whole turns.</b> A whole turn, {m:2pi}, leaves the direction unchanged, because {m:cos(theta+2pi)=cos theta} and {m:sin(theta+2pi)=sin theta}. That is why every argument of {m:z} is {m:theta+2kpi}, and why a sum of arguments can be brought back by a whole turn.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:sqrt(a^2+(bi)^2)}. The imaginary part is the number {m:b}, so the modulus is {m:sqrt(a^2+b^2)}.</li>
+      <li>Adding the parts, {m:a+b}, or leaving the modulus squared. Take the square root of the sum of the squares.</li>
+      <li>Using {m:abs(z_1+z_2)=abs(z_1)+abs(z_2)}. Add the numbers first, then find the modulus.</li>
+      <li>Giving the acute angle {m:alpha} as the argument without checking the quarter.</li>
+      <li>Trusting a calculator&rsquo;s {m:arctan(frac(b, a))} when {m:a} is negative: it is out by {m:pi}.</li>
+      <li>Giving the argument of a negative real number as {m:-pi}. It is {m:pi}.</li>
+      <li>Writing a negative modulus, or a minus between the cos and the i sin. Put the sign into the angle.</li>
+      <li>Dividing {m:frac(a, b)} the wrong way round when finding the angle: {m:tan theta=frac(b, a)}.</li>
+      <li>Adding the moduli when multiplying, or subtracting the arguments when multiplying. Multiply the moduli, add the arguments.</li>
+      <li>Forgetting to bring the new argument back into the range the question asks for.</li>
+      <li>Leaving a decimal when the angle is a multiple of {m:frac(pi, 6)} or {m:frac(pi, 4)}, or using degree mode on a radian question.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="argand-modulus-argument">
+      <li><label><input type="checkbox"> find the modulus of a complex number, and say what it means on the Argand diagram</label></li>
+      <li><label><input type="checkbox"> add and subtract complex numbers as arrows, and find the distance between two points</label></li>
+      <li><label><input type="checkbox"> find the principal argument of a complex number in any quarter of the plane, and on the axes</label></li>
+      <li><label><input type="checkbox"> write a complex number in modulus-argument form, in radians or degrees, and in {m:-pi<theta<=pi} or {m:0<=theta<2pi}</label></li>
+      <li><label><input type="checkbox"> write down every argument of a complex number, using {m:2kpi} or {m:360k}</label></li>
+      <li><label><input type="checkbox"> change a number from modulus-argument form back to {m:a+bi}</label></li>
+      <li><label><input type="checkbox"> multiply and divide in modulus-argument form, and bring the argument back into its range</label></li>
+      <li><label><input type="checkbox"> use the modulus, the argument and one other fact to find an unknown complex number</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
