@@ -33,7 +33,7 @@ const message = (typed, keys, settings = radiansPrincipal) => assessModArg(typed
 test('readModArgSettings: the defaults, every allowed value, and a throw on anything else', () => {
   assert.deepEqual(readModArgSettings({}), DEFAULT_SETTINGS);
   assert.deepEqual(readModArgSettings({ angleUnit: 'degrees', angleRange: 'positive', asks: 'argument' }), { unit: 'degrees', range: 'positive', asks: 'argument' });
-  for (const bad of [{ angleUnit: 'degree' }, { angleUnit: 'Radians' }, { angleUnit: '' }, { angleRange: 'principle' }, { angleRange: '' }, { asks: 'modulus' }, { asks: '' }]) {
+  for (const bad of [{ angleUnit: 'degree' }, { angleUnit: 'Radians' }, { angleUnit: '' }, { angleRange: 'principle' }, { angleRange: '' }, { asks: 'angle' }, { asks: '' }]) {
     assert.throws(() => readModArgSettings(bad), /Unknown data-/, `${JSON.stringify(bad)} must be refused`);
   }
   assert.throws(() => readModArgSettings({ angleRange: 'general' }), /needs data-asks="argument"/);
@@ -442,4 +442,40 @@ test('the symbol keys and nearly/nudge helpers in book-answer.mjs forward the se
   assert.equal(modArgNudge('(2, pi/3)', ['(2, pi/3)'], radiansPrincipal), null);
   assert.equal(rangeText(degreesPositive), '0 <= theta < 360');
   assert.equal(rangeText(radiansPrincipal), '-pi < theta <= pi');
+});
+
+// ---------- the modulus alone ----------
+
+const modulusOnly = { unit: 'radians', range: 'principal', asks: 'modulus' };
+
+test('the modulus alone: a whole number, a surd in any form, a label, and the rounded decimal as nearly', () => {
+  assert.equal(verdict('5', ['5'], modulusOnly), 'right');
+  assert.equal(verdict('|z| = 5', ['5'], modulusOnly), 'right');
+  assert.equal(verdict('r = 5', ['5'], modulusOnly), 'right');
+  assert.equal(verdict('2sqrt(13)', ['sqrt(52)'], modulusOnly), 'right');
+  assert.equal(verdict('sqrt(52)', ['2sqrt(13)'], modulusOnly), 'right');
+  assert.equal(verdict('2sqrt13', ['2sqrt(13)'], modulusOnly), 'right');
+  assert.equal(verdict('3sqrt(2)', ['sqrt(18)'], modulusOnly), 'right');
+  assert.equal(verdict('3.61', ['sqrt(13)'], modulusOnly), 'nearly');
+  assert.equal(verdict('3.5', ['sqrt(13)'], modulusOnly), 'wrong');
+  assert.equal(verdict('sqrt(12)', ['sqrt(13)'], modulusOnly), 'wrong');
+  assert.equal(verdict('3.606', ['3.606'], modulusOnly), 'right');
+  assert.equal(verdict('sqrt(13)', ['3.606'], modulusOnly), 'right');
+  assert.equal(verdict('3.6', ['3.606'], modulusOnly), 'wrong');
+});
+
+test('the modulus alone: a pair, an angle or a form is refused, and the usual slips are named', () => {
+  assert.match(message('(5, pi/3)', ['5'], modulusOnly), /only for the modulus/);
+  assert.match(message('5(cos(pi/3) + i sin(pi/3))', ['5'], modulusOnly), /only for the modulus/);
+  assert.match(message('pi', ['5'], modulusOnly), /only for the modulus/);
+  assert.match(message('25', ['5'], modulusOnly), /modulus squared.*square root/);
+  assert.match(message('-5', ['5'], modulusOnly), /never negative/);
+  assert.match(message('7', ['5'], modulusOnly), /length from the origin/);
+  assert.equal(verdict('-5', ['5'], modulusOnly), 'wrong');
+  assert.equal(verdict('0', ['5'], modulusOnly), 'wrong');
+  assert.doesNotThrow(() => checkModArgKey('sqrt(13)', modulusOnly));
+  assert.throws(() => checkModArgKey('-5', modulusOnly), /not in the standard form/);
+  assert.throws(() => checkModArgKey('(5, 1)', modulusOnly), /cannot be read/);
+  assert.deepEqual(readModArgSettings({ asks: 'modulus' }), modulusOnly);
+  assert.throws(() => readModArgSettings({ asks: 'modulus', angleRange: 'general' }), /needs data-asks="argument"/);
 });

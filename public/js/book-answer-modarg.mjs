@@ -9,7 +9,7 @@
 //   data-angle-unit   radians (the default) or degrees: the unit the angle is wanted in
 //   data-angle-range  principal (the default: -pi < theta <= pi, or -180 < theta <= 180), positive (0 <= theta < 2pi, or 0 <= theta < 360),
 //                     or general (the answer is theta + 2k pi, or theta + 360k, with k a whole number; needs data-asks="argument")
-//   data-asks         both (the default: modulus and argument) or argument (only the angle)
+//   data-asks         both (the default: modulus and argument), argument (only the angle) or modulus (only the modulus: a number, or a surd in any form)
 //
 // Accepted for "both": (r, theta), r, theta, r(cos theta + i sin theta), r e^(i theta); r may be left out when it is 1 in the last two.
 // Accepted for "argument": theta, arg z = theta, and for a general solution theta + 2k pi in any order.
@@ -21,7 +21,7 @@ import { readComplexAnswer } from './book-answer-complex.mjs?m=3';
 
 export const ANGLE_UNITS = Object.freeze(['radians', 'degrees']);
 export const ANGLE_RANGES = Object.freeze(['principal', 'positive', 'general']);
-export const ASKS = Object.freeze(['both', 'argument']);
+export const ASKS = Object.freeze(['both', 'argument', 'modulus']);
 export const DEFAULT_SETTINGS = Object.freeze({ unit: 'radians', range: 'principal', asks: 'both' });
 
 const MAX_LENGTH = 200;
@@ -285,6 +285,11 @@ export function readModArg(raw, settings = DEFAULT_SETTINGS, isKey = false) {
   let text = plain(original);
   if (text === '') return { ok: false, reason: 'empty' };
   try {
+    if (settings.asks === 'modulus') {
+      if (/cos|sin|e\^|,|pi/.test(text)) return { ok: false, reason: 'wants-modulus-only' };
+      const radius = readRadius(text);
+      return { ok: true, shape: 'modulus', radius, angle: null, quirks: radius.value <= 0 ? ['negative-radius'] : [] };
+    }
     if (settings.asks === 'argument') {
       text = text.replace(/^\s*(?:arg\s*\(?\s*[a-z](?:_?\d)?\s*\)?|arg|theta)\s*=\s*/, '');
       if (/cos|sin|e\^|,/.test(text)) return { ok: false, reason: 'wants-angle-only' };
@@ -344,6 +349,7 @@ const UNREADABLE = {
   'wants-radians': 'This question wants the angle in radians. Write it as a multiple of pi or as a decimal, without a degrees sign.',
   'wants-degrees': 'This question wants the angle in degrees, not radians. Write a number of degrees, like 60 or 60\u00b0.',
   'wants-angle-only': 'This question asks only for the argument. Write just the angle.',
+  'wants-modulus-only': 'This question asks only for the modulus. Write just the number, like 5 or sqrt(13).',
   'ambiguous-fraction': 'Write the fraction in a way that cannot be misread: pi/2 or (1/2)pi, not 1/2pi.',
   'spaced-digits': 'There is a space between two numbers. Write each number without spaces inside it.',
   'unknown-letter': 'Use only numbers, pi, brackets and the signs + - * /, and (for a general solution) the letter k.',
@@ -360,14 +366,15 @@ const QUIRK_MESSAGES = {
 /** The keyed values matched against the typed ones. Returns { rank, verdict, message }: rank 3 right, 2 nearly, 1 wrong with advice, 0 wrong. */
 function compare(typed, key, settings) {
   const unitScale = settings.unit === 'degrees' ? Math.PI / 180 : 1;
-  const angleTolerance = key.angle.dp === null ? EXACT : 0.5 * 10 ** -key.angle.dp * unitScale + EXACT;
+  const angleTolerance = key.angle === null || key.angle.dp === null ? EXACT : 0.5 * 10 ** -key.angle.dp * unitScale + EXACT;
   const result = (rank, verdict, message) => ({ rank, verdict, message });
   const wrong = (message) => result(message ? 1 : 0, 'wrong', message);
-  const bothAsked = settings.asks === 'both';
+  const asksModulus = settings.asks !== 'argument';
+  const asksArgument = settings.asks !== 'modulus';
 
   // the modulus
   let radius = 'same';
-  if (bothAsked) {
+  if (asksModulus) {
     const gap = Math.abs(typed.radius.value - key.radius.value);
     const keyTolerance = key.radius.dp === null ? EXACT * Math.max(1, Math.abs(key.radius.value)) : 0.5 * 10 ** -key.radius.dp + EXACT;
     if (gap <= keyTolerance) radius = 'same';
@@ -377,10 +384,11 @@ function compare(typed, key, settings) {
 
   // the argument
   let angle = 'different';
-  if (sameAngle(typed.angle.base, key.angle.base, angleTolerance)) angle = 'same';
+  if (!asksArgument) angle = 'same';
+  else if (sameAngle(typed.angle.base, key.angle.base, angleTolerance)) angle = 'same';
   else if (key.angle.dp === null && typed.angle.dp !== null && typed.angle.dp >= MIN_ROUNDED_PLACES && sameAngle(typed.angle.base, key.angle.base, 0.5 * 10 ** -typed.angle.dp * unitScale + EXACT)) angle = 'approximate';
 
-  if (angle !== 'different' && settings.range === 'general') {
+  if (asksArgument && angle !== 'different' && settings.range === 'general') {
     if (!typed.angle.hasK) return result(2, 'nearly', `Right angle! But this question wants every angle that works: add whole turns, ${settings.unit === 'degrees' ? '+ 360k' : '+ 2k pi'}, where k is a whole number.`);
     if (Math.abs(Math.abs(typed.angle.period) - TURN) > EXACT) {
       return wrong(`Check how often the angle repeats: it comes back after one full turn, ${TURN_WORD(settings)}, so the term is ${settings.unit === 'degrees' ? '360k' : '2k pi'}.`);
@@ -388,8 +396,8 @@ function compare(typed, key, settings) {
   }
 
   if (radius !== 'different' && angle !== 'different') {
-    const typedSlack = typed.angle.dp === null ? angleTolerance : Math.max(angleTolerance, 0.5 * 10 ** -typed.angle.dp * unitScale); // a rounded 3.1416 is still pi
-    const keyBound = settings.range !== 'general' && inRange(key.angle.base, settings, angleTolerance);
+    const typedSlack = !asksArgument || typed.angle.dp === null ? angleTolerance : Math.max(angleTolerance, 0.5 * 10 ** -typed.angle.dp * unitScale); // a rounded 3.1416 is still pi
+    const keyBound = asksArgument && settings.range !== 'general' && inRange(key.angle.base, settings, angleTolerance);
     if (keyBound && !inRange(typed.angle.base, settings, typedSlack)) {
       return result(2, 'nearly', `Right angle, wrong range! This question wants ${rangeText(settings)}. Add or subtract ${TURN_WORD(settings)} to bring it into that range.`);
     }
@@ -402,7 +410,7 @@ function compare(typed, key, settings) {
   }
 
   // negative modulus: -r at theta is r at theta + pi
-  if (typed.quirks.includes('negative-radius') && bothAsked && Math.abs(Math.abs(typed.radius.value) - key.radius.value) <= EXACT * Math.max(1, key.radius.value) && sameAngle(typed.angle.base + Math.PI, key.angle.base, angleTolerance)) {
+  if (typed.quirks.includes('negative-radius') && settings.asks === 'both' && Math.abs(Math.abs(typed.radius.value) - key.radius.value) <= EXACT * Math.max(1, key.radius.value) && sameAngle(typed.angle.base + Math.PI, key.angle.base, angleTolerance)) {
     return result(2, 'nearly', QUIRK_MESSAGES['negative-radius']);
   }
 
@@ -413,7 +421,16 @@ function compare(typed, key, settings) {
 function nudge(typed, key, settings, radius, angle, angleTolerance) {
   const degrees = settings.unit === 'degrees';
   const unitScale = degrees ? Math.PI / 180 : 1;
-  if (settings.asks === 'both' && radius === 'different') {
+  if (settings.asks !== 'argument' && radius === 'different') {
+    if (typed.radius.value < 0 && Math.abs(Math.abs(typed.radius.value) - key.radius.value) <= EXACT * Math.max(1, key.radius.value)) {
+      return 'A modulus is a distance, so it is never negative.';
+    }
+    if (settings.asks === 'modulus') {
+      if (Math.abs(typed.radius.value - key.radius.value ** 2) <= 1e-6 * Math.max(1, key.radius.value ** 2)) {
+        return 'That is the modulus squared. The modulus is the square root of x squared plus y squared.';
+      }
+      return 'Check the modulus: it is the length from the origin to the point, the square root of x squared plus y squared.';
+    }
     if (angle !== 'different') {
       if (Math.abs(typed.radius.value - key.radius.value ** 2) <= 1e-6 * Math.max(1, key.radius.value ** 2)) {
         return 'The modulus is the square root of x squared plus y squared. Take the square root.';
@@ -490,5 +507,5 @@ export function checkModArgKey(key, settings) {
   const read = readModArg(key, settings, true);
   if (!read.ok) throw new Error(`modulus-argument answer key "${key}" cannot be read (${read.reason})`);
   if (read.quirks.length > 0) throw new Error(`modulus-argument answer key "${key}" is not in the standard form (${read.quirks.join(', ')})`);
-  if (!inRange(read.angle.base, settings, 1e-9)) throw new Error(`modulus-argument answer key "${key}" is outside the range ${rangeText(settings)} the question asks for`);
+  if (read.angle !== null && !inRange(read.angle.base, settings, 1e-9)) throw new Error(`modulus-argument answer key "${key}" is outside the range ${rangeText(settings)} the question asks for`);
 }

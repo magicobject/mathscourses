@@ -110,6 +110,12 @@ Book id, URL, progress key and position-based question ids; the answer-key text 
 - No Further page has the feedback form or rating, and none is in the Worker's page list (`feedbackCourseFor` only knows the four older courses): nothing is sent anywhere.
 - Not in E1 (later steps): the glossary page and `{term:al:<id>}`, the how-to-use page, figures, `parseAnswerMode`, complex and matrix modes.
 
+- **Mod-arg mode built (5 Dec 2026): `data-mode="modarg"`** (`public/js/book-answer-modarg.mjs`, reached from `matches()` only for that mode; `?m=` moved: `book-answer` 52 to 53, `book-blanks` 52 to 53, `book-review` 43 to 44, new `book-answer-modarg` at 1).
+  - Question attributes (closed sets, checked by the build and by `readModArgSettings`): `data-angle-unit` (`radians` default, `degrees`), `data-angle-range` (`principal` default: -pi < theta <= pi or -180 < theta <= 180; `positive`: 0 <= theta < 2pi or 360; `general`: theta + 2k pi or theta + 360k, needs `data-asks="argument"`), `data-asks` (`both` default, `argument`, `modulus`).
+  - Accepted: `(r, theta)`, `r(cos theta + i sin theta)`, `r e^(i theta)` (radians only), labelled parts, a name in front, r left out when 1; for the argument alone `theta`, `arg z = theta`. Arguments are equal mod 2pi. A right angle outside the range in force is "nearly: right angle, wrong range"; a negative modulus, `cos - i sin`, an unsimplified fraction of pi, and a rounded decimal for an exact key are "nearly". A decimal key accepts anything that rounds to it. The wrong unit, a cos/sin mismatch, a pair the wrong way round and the usual quadrant slips (add or subtract pi, sign, real-part sign, ratio upside down, degrees for radians) each get a message.
+  - Keys go in `data-answers` written like an answer, in the question's unit and inside its range (the build refuses others). A key outside the range, as in a wrong-answer `data-if` list, is compared as an angle with no range rule, so an author can give a "wrong range" message for it.
+  - No topic page uses it yet; `argand-modulus-argument` is next.
+
 ## Open questions
 1. **Indexing:** indexed like GCSE, or `noindex` like the A-level preview? Recommended: match A-level until decided. Note: a live `al:` prerequisite links into `/courses/a-level/`, which is still a hidden preview, so if Further went public before the A-level book, those links would expose it.
 2. **URL:** settled by the owner (4 Dec 2026): `/courses/further-pure/`. Fixed once released.
