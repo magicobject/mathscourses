@@ -6,6 +6,7 @@
 
 import './ks2-rewards.mjs?m=4'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
 import './ks2-scroll-hints.mjs?m=1'; // "Swipe sideways to see more" before a chart or number line that scrolls
+import { describeGroups, flipGroups, flipLabel, describeFlip } from './ks2-counters.mjs?m=1'; // the counters tool's words
 import { initOrder } from './ks2-order.mjs?m=2'; // the drag-or-buttons "put in order" answer (backlog 7a)
 
 const make = (tag, attrs = {}, ...kids) => {
@@ -151,28 +152,35 @@ function numberLine(box) {
 }
 
 // Counters in groups (for times and divide). data-groups, data-each: the start; buttons add or remove a group or a
-// counter in every group, and the sentence says "3 groups of 4 make 12".
+// counter in every group, and the sentence says "3 groups of 4 make 12". "Flip it" swaps the two numbers, so children
+// see that 7 groups of 8 and 8 groups of 7 make the same total (ks2-counters.mjs has the words).
 function counters(box) {
   let groups = num(box.dataset.groups, 2), each = num(box.dataset.each, 3);
   const max = num(box.dataset.max, 12);
   const out = live();
   const total = make('p', { class: 'manip-total' });
   const area = make('div', { class: 'ct-area', 'aria-hidden': 'true' });
+  const flip = button('Flip it', 'Flip it', () => {
+    ({ groups, each } = flipGroups({ groups, each }));
+    render(describeFlip({ groups, each }));
+  });
   const render = (msg) => {
     area.replaceChildren(...Array.from({ length: groups }, () => make('div', { class: 'ct-group' }, ...Array.from({ length: each }, () => make('span', { class: 'ct-dot' })))));
-    total.textContent = `${groups} ${groups === 1 ? 'group' : 'groups'} of ${each} make ${groups * each}.`;
+    total.textContent = describeGroups(groups, each);
+    flip.setAttribute('aria-label', flipLabel({ groups, each }));
     if (msg) out.textContent = msg;
   };
   const change = (dg, de) => {
     const g = groups + dg, e = each + de;
     if (g < 1 || e < 1 || g > max || e > max) { out.textContent = 'That is as far as this one goes.'; return; }
-    groups = g; each = e; render(`${groups} ${groups === 1 ? 'group' : 'groups'} of ${each} make ${groups * each}.`);
+    groups = g; each = e; render(describeGroups(groups, each));
   };
   const row = make('div', { class: 'manip-row' },
     button('− group', 'One group fewer', () => change(-1, 0)),
     button('+ group', 'One more group', () => change(1, 0)),
     button('− in each', 'One fewer counter in each group', () => change(0, -1)),
-    button('+ in each', 'One more counter in each group', () => change(0, 1)));
+    button('+ in each', 'One more counter in each group', () => change(0, 1)),
+    flip);
   box.replaceChildren(area, total, row, out);
   render();
 }
@@ -221,7 +229,7 @@ const TOOLS = { 'place-value': placeValue, 'number-line': numberLine, counters, 
 const HELP = {
   'place-value': 'Press + and − to add and take away blocks. Press Exchange to swap ten blocks for one bigger block.',
   'number-line': 'Press the arrow buttons, or use the left and right arrow keys, to hop the marker along the line.',
-  counters: 'Press the buttons to change how many groups there are and how many counters are in each group.',
+  counters: 'Press the buttons to change how many groups there are and how many counters are in each group. Press Flip it to swap the two numbers.',
   'fraction-bar': 'Press a part of the bar to shade it. Press it again to take the shading off.',
   'bar-model': 'This picture is drawn to scale: a longer box means a bigger number.',
 };
