@@ -479,3 +479,81 @@ test('the modulus alone: a pair, an angle or a form is refused, and the usual sl
   assert.deepEqual(readModArgSettings({ asks: 'modulus' }), modulusOnly);
   assert.throws(() => readModArgSettings({ asks: 'modulus', angleRange: 'general' }), /needs data-asks="argument"/);
 });
+
+// ---------- review fixes ----------
+
+test('the i of e^(i theta) may stand anywhere in the exponent: after pi, after a number, last', () => {
+  const key = ['(2, 2pi/3)'];
+  for (const typed of ['2e^(\u03c0i/3)'.replace('\u03c0i/3', '2\u03c0i/3'), '2e^(pi i/3)'.replace('pi i/3', '2pi i/3'), '2e^(2pi i/3)', '2e^(2pii/3)', '2e^(2pi*i/3)', '2e^(i*2pi/3)', '2e^(2pi/3 i)', '2e^(2pi/3*i)', '2e^(i 2pi/3)']) {
+    assert.equal(verdict(typed, key), 'right', typed);
+  }
+  assert.equal(verdict('e^(-\u03c0i/3)', ['(1, -pi/3)']), 'right');
+  assert.equal(verdict('e^(-pi i/3)', ['(1, -pi/3)']), 'right');
+  assert.equal(verdict('2e^(3\u03c0i/4)', ['(2, 3pi/4)']), 'right');
+  assert.equal(verdict('2e^(pi i/3)', ['(2, 2pi/3)']), 'wrong');
+  // exactly one i: none, or two, is the wrong shape; and "pi/3i" stays ambiguous
+  for (const typed of ['2e^(2pi/3)', '2e^(i 2pi i/3)', '2e^(pi/3i)']) assert.equal(verdict(typed, key), 'wrong', typed);
+  assert.match(message('2e^(i 2pi i/3)', key), /the i first|e\^\(i/);
+});
+
+test('the build refuses data-mode="modarg" on a faded blank, its box and a diagnostic item', () => {
+  const key = 'data-mode="modarg" data-answers="(2, pi/3)"';
+  assert.throws(() => checkClosedAttributes(`<span class="blank" ${key}>___</span>`, 'p'), /modarg.*blank|blank.*modarg/);
+  assert.throws(() => checkClosedAttributes(`<div class="worked faded" ${key}></div>`, 'p'), /modarg/);
+  assert.throws(() => checkClosedAttributes(`<div class="dq" ${key}></div>`, 'p'), /modarg/);
+  assert.doesNotThrow(() => checkClosedAttributes(`<div class="q" ${key}></div>`, 'p'));
+  assert.doesNotThrow(() => checkClosedAttributes('<span class="blank" data-mode="exact" data-answers="3">___</span>', 'p'));
+});
+
+test('a decimal that is only nearly the exact key is nearly, even with nine places', () => {
+  assert.equal(verdict('(3.605551275, pi/4)', ['(sqrt(13), pi/4)']), 'nearly');
+  assert.equal(verdict('(sqrt(13), pi/4)', ['(sqrt(13), pi/4)']), 'right');
+  assert.equal(verdict('(sqrt(13), 0.785398163)', ['(sqrt(13), pi/4)']), 'nearly');
+  assert.equal(verdict('(2, 7pi/3)', ['(2, pi/3)']), 'nearly');
+  assert.equal(verdict('(2sqrt(3), pi/6 + 2pi)', ['(2sqrt(3), pi/6)']), 'nearly', 'full turns are still exact');
+});
+
+test('1/2(pi) is as ambiguous as 1/2pi', () => {
+  assert.equal(verdict('1/2(pi)', ['pi/2'], argumentOnly), 'wrong');
+  assert.match(message('1/2(pi)', ['pi/2'], argumentOnly), /cannot be misread/);
+  assert.equal(verdict('1/2pi', ['pi/2'], argumentOnly), 'wrong');
+  assert.equal(verdict('(1/2)(pi)', ['pi/2'], argumentOnly), 'right');
+  assert.equal(verdict('(1/2)pi', ['pi/2'], argumentOnly), 'right');
+});
+
+test('a huge angle is refused, not told "wrong range"', () => {
+  for (const typed of ['(2, 1e7)'.replace('1e7', '10000000'), '(2, 10000000pi)', '(2, 7000000)']) {
+    assert.equal(verdict(typed, ['(2, pi/3)']), 'wrong', typed);
+    assert.doesNotMatch(message(typed, ['(2, pi/3)']) ?? '', /wrong range/, typed);
+    assert.match(message(typed, ['(2, pi/3)']), /too big/, typed);
+  }
+  assert.equal(verdict('(2, 12pi + pi/3)', ['(2, pi/3)']), 'nearly', 'a few turns are fine');
+  assert.equal(verdict('(2, 100000)', ['(2, pi/3)']), 'wrong');
+  assert.doesNotMatch(message('(2, 100000)', ['(2, pi/3)']) ?? '', /too big/);
+});
+
+test('a trailing rad or radians is accepted in a radians question and refused in a degrees one', () => {
+  for (const typed of ['(2, pi/3 rad)', '(2, pi/3 radians)', '(2, pi/3rad)', '(2, 1.047 rad)', '2(cos(pi/3 rad) + i sin(pi/3 rad))']) {
+    assert.notEqual(verdict(typed, ['(2, pi/3)']), 'wrong', typed);
+  }
+  assert.equal(verdict('(2, pi/3 rad)', ['(2, pi/3)']), 'right');
+  assert.equal(verdict('(2, pi/3 radians)', ['(2, pi/3)']), 'right');
+  assert.equal(verdict('pi/3 rad', ['pi/3'], argumentOnly), 'right');
+  assert.equal(verdict('(2, 60 rad)', ['(2, 60)'], degreesPrincipal), 'wrong');
+  assert.match(message('(2, 60 rad)', ['(2, 60)'], degreesPrincipal), /wants the angle in degrees/);
+  assert.equal(verdict('(2, 1.0472 rad)', ['(2, pi/3)']), 'nearly');
+});
+
+test('a decimal key rounds half up: key 0.927 takes 0.9265 up to but not including 0.9275', () => {
+  const keys = ['(5, 0.927)'];
+  assert.equal(verdict('(5, 0.9265)', keys), 'right');
+  assert.equal(verdict('(5, 0.9274)', keys), 'right');
+  assert.equal(verdict('(5, 0.9275)', keys), 'wrong');
+  assert.equal(verdict('(5, 0.9264)', keys), 'wrong');
+  assert.equal(verdict('(5.5, pi/4)', ['(5.5, pi/4)']), 'right');
+  assert.equal(verdict('3.65', ['3.6'], modulusOnly), 'wrong');
+  assert.equal(verdict('3.55', ['3.6'], modulusOnly), 'right');
+  assert.equal(verdict('3.649', ['3.6'], modulusOnly), 'right');
+  assert.equal(verdict('-2.1585', ['-2.159'], argumentOnly), 'wrong', 'the upper end is excluded for a negative key too');
+  assert.equal(verdict('-2.1595', ['-2.159'], argumentOnly), 'right');
+});

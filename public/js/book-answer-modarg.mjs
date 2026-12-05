@@ -26,7 +26,10 @@ export const DEFAULT_SETTINGS = Object.freeze({ unit: 'radians', range: 'princip
 
 const MAX_LENGTH = 200;
 const TURN = 2 * Math.PI;
-const EXACT = 1e-9;
+/** How near counts as the same exact number: a typed decimal such as 3.605551275 is not sqrt(13). */
+const EXACT = 1e-12;
+/** An angle bigger than this many radians is not an answer to anything here (and would be told "wrong range" for no good reason). */
+const MAX_RADIANS = 1e6;
 /** A decimal this short is a rough guess, not a rounded answer: 3.5 for 2sqrt(3) is wrong, 3.46 is "nearly". */
 const MIN_ROUNDED_PLACES = 2;
 
@@ -155,11 +158,16 @@ const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
  * Throws Unreadable, with the reasons wants-radians and wants-degrees when the unit is the wrong one.
  */
 function readAngle(rawText, settings, allowK) {
-  const text = rawText.trim();
+  let text = rawText.trim();
+  const radianWord = /\s*(?:radians|radian|rad)\.?$/.exec(text); // "pi/3 rad": a unit word, only in a radians question
+  if (radianWord) {
+    if (settings.unit === 'degrees') throw new Unreadable('wants-degrees');
+    text = text.slice(0, radianWord.index).trim();
+  }
   if (text === '') throw new Unreadable('empty-angle');
   if (/[\d.]\s+[\d.]/.test(text)) throw new Unreadable('spaced-digits');
   const squashed = text.replace(/\s+/g, '');
-  if (/\/\d+(?:\.\d+)?(?:pi|k)/.test(squashed)) throw new Unreadable('ambiguous-fraction');
+  if (/\/\d+(?:\.\d+)?(?:pi|k|\()/.test(squashed)) throw new Unreadable('ambiguous-fraction');
   if (/[^0-9a-z.+\-*/()]/.test(squashed)) throw new Unreadable('unknown-letter');
   const allowedWords = allowK ? /degrees|degree|deg|pi|k/g : /degrees|degree|deg|pi/g;
   if (/[a-z]/.test(squashed.replace(allowedWords, ''))) throw new Unreadable('unknown-letter');
@@ -169,8 +177,9 @@ function readAngle(rawText, settings, allowK) {
   let period = 0;
   if (first.usesK) {
     period = at(1).radians - first.radians;
-    if (Math.abs(at(2).radians - first.radians - 2 * period) > EXACT) throw new Unreadable('unreadable'); // not a plain multiple of k
+    if (Math.abs(at(2).radians - first.radians - 2 * period) > 1e-9) throw new Unreadable('unreadable'); // not a plain multiple of k
   }
+  if (Math.abs(first.radians) > MAX_RADIANS || Math.abs(period) > MAX_RADIANS) throw new Unreadable('angle-too-big');
   if (settings.unit === 'radians' && first.usesDegreeMark) throw new Unreadable('wants-radians');
   if (settings.unit === 'degrees' && first.usesPi) throw new Unreadable('wants-degrees');
   const fraction = /^-?(\d*)pi\/(\d+)$/.exec(squashed);
@@ -254,14 +263,13 @@ function readExponential(text, settings) {
   const power = text.slice(at + 2).trim();
   if (!wrapped(power) || power[0] !== '(') throw new Unreadable('exp-shape');
   const exponent = power.slice(1, -1).trim();
-  let angleText;
-  let sign = 1;
-  const iFirst = /^([+-]?)\s*i\s*\*?\s*(.+)$/.exec(exponent);
-  const iLast = /^(.+?)(?:\*|\s)\s*i$|^(.+\))\s*i$/.exec(exponent);
-  if (iFirst) { angleText = iFirst[2]; sign = iFirst[1] === '-' ? -1 : 1; } else if (iLast) angleText = iLast[1] ?? iLast[2];
-  else throw new Unreadable('exp-shape');
+  // Exactly one standalone i (not the i of pi) is taken out, with a * beside it; what is left is the angle: "i pi/3", "pi i/3", "2pi/3 i" all give the angle.
+  const withoutPi = exponent.replace(/pi/g, '@');
+  if ((withoutPi.match(/i/g) ?? []).length !== 1) throw new Unreadable('exp-shape');
+  if (/\/[\d.]+i/.test(withoutPi.replace(/\s+/g, ' '))) throw new Unreadable('exp-shape'); // "pi/3i" could mean pi/(3i)
+  const angleText = withoutPi.replace(/\*?\s*i\s*\*?/, ' ').replace(/@/g, 'pi').trim();
   const angle = readAngle(angleText, settings, false);
-  return { radius: coefficient === '' ? { value: 1, dp: null } : readRadius(coefficient), angle: { ...angle, base: sign * angle.base }, quirks: [] };
+  return { radius: coefficient === '' ? { value: 1, dp: null } : readRadius(coefficient), angle, quirks: [] };
 }
 
 /** (r, theta) or r, theta, each part possibly labelled (r = 2, theta = pi/3). */
@@ -316,6 +324,15 @@ const turnsApart = (a, b) => { const gap = a - b; return Math.abs(gap - Math.rou
 /** True when the two angles (radians) differ by a whole number of full turns, within `tolerance`. */
 const sameAngle = (a, b, tolerance) => turnsApart(a, b) <= tolerance;
 
+/** The signed difference of two angles, brought into half a turn either side of zero. */
+const wrappedGap = (a, b) => { const gap = a - b; return gap - Math.round(gap / TURN) * TURN; };
+
+/**
+ * True when a typed value `gap` away from a decimal key still rounds to it: from half a unit of the last place below the key, up to
+ * but not including half a unit above (round half up), so for the key 0.927 the answers 0.9265 to 0.9274 are right and 0.9275 is not.
+ */
+const roundsToKey = (gap, half) => gap >= -half - 1e-12 && gap < half - 1e-12;
+
 /** True when `radians` is inside the range the question names (always true for a general solution). */
 function inRange(radians, settings, slack) {
   if (settings.range === 'principal') return radians > -Math.PI + slack && radians <= Math.PI + slack;
@@ -349,6 +366,7 @@ const UNREADABLE = {
   'wants-radians': 'This question wants the angle in radians. Write it as a multiple of pi or as a decimal, without a degrees sign.',
   'wants-degrees': 'This question wants the angle in degrees, not radians. Write a number of degrees, like 60 or 60\u00b0.',
   'wants-angle-only': 'This question asks only for the argument. Write just the angle.',
+  'angle-too-big': 'That angle is far too big to be an answer. Give an angle within a turn or two of zero.',
   'wants-modulus-only': 'This question asks only for the modulus. Write just the number, like 5 or sqrt(13).',
   'ambiguous-fraction': 'Write the fraction in a way that cannot be misread: pi/2 or (1/2)pi, not 1/2pi.',
   'spaced-digits': 'There is a space between two numbers. Write each number without spaces inside it.',
@@ -376,8 +394,10 @@ function compare(typed, key, settings) {
   let radius = 'same';
   if (asksModulus) {
     const gap = Math.abs(typed.radius.value - key.radius.value);
-    const keyTolerance = key.radius.dp === null ? EXACT * Math.max(1, Math.abs(key.radius.value)) : 0.5 * 10 ** -key.radius.dp + EXACT;
-    if (gap <= keyTolerance) radius = 'same';
+    const sameAsKey = key.radius.dp === null
+      ? gap <= EXACT * Math.max(1, Math.abs(key.radius.value))
+      : roundsToKey(typed.radius.value - key.radius.value, 0.5 * 10 ** -key.radius.dp);
+    if (sameAsKey) radius = 'same';
     else if (key.radius.dp === null && typed.radius.dp !== null && typed.radius.dp >= MIN_ROUNDED_PLACES && gap <= 0.5 * 10 ** -typed.radius.dp + EXACT) radius = 'approximate';
     else radius = 'different';
   }
@@ -385,12 +405,12 @@ function compare(typed, key, settings) {
   // the argument
   let angle = 'different';
   if (!asksArgument) angle = 'same';
-  else if (sameAngle(typed.angle.base, key.angle.base, angleTolerance)) angle = 'same';
+  else if (key.angle.dp === null ? sameAngle(typed.angle.base, key.angle.base, EXACT) : roundsToKey(wrappedGap(typed.angle.base, key.angle.base), 0.5 * 10 ** -key.angle.dp * unitScale)) angle = 'same';
   else if (key.angle.dp === null && typed.angle.dp !== null && typed.angle.dp >= MIN_ROUNDED_PLACES && sameAngle(typed.angle.base, key.angle.base, 0.5 * 10 ** -typed.angle.dp * unitScale + EXACT)) angle = 'approximate';
 
   if (asksArgument && angle !== 'different' && settings.range === 'general') {
     if (!typed.angle.hasK) return result(2, 'nearly', `Right angle! But this question wants every angle that works: add whole turns, ${settings.unit === 'degrees' ? '+ 360k' : '+ 2k pi'}, where k is a whole number.`);
-    if (Math.abs(Math.abs(typed.angle.period) - TURN) > EXACT) {
+    if (Math.abs(Math.abs(typed.angle.period) - TURN) > 1e-9) {
       return wrong(`Check how often the angle repeats: it comes back after one full turn, ${TURN_WORD(settings)}, so the term is ${settings.unit === 'degrees' ? '360k' : '2k pi'}.`);
     }
   }

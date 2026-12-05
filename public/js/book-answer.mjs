@@ -12,7 +12,7 @@
 
 import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=3';
 import * as matrixAnswer from './book-answer-matrix.mjs?m=2';
-import { matchesModArg, modArgNearlyMessage, modArgFeedback, readModArgSettings } from './book-answer-modarg.mjs?m=1';
+import { matchesModArg, modArgNearlyMessage, modArgFeedback, readModArgSettings } from './book-answer-modarg.mjs?m=2';
 
 /** Every answer mode a question may name. A CLOSED list: add a mode here only together with the code that marks it. */
 export const ANSWER_MODES = Object.freeze(['value', 'exact', 'complex', 'matrix', 'modarg']);

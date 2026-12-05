@@ -185,6 +185,11 @@ export function checkClosedAttributes(html, where) {
     if (mode !== undefined) {
       const allowed = attributeValue(tag, 'data-manip') !== undefined ? MANIP_MODES : ANSWER_MODES;
       if (!allowed.includes(mode)) throw new Error(`${where}: data-mode="${mode}" is not one of ${allowed.join(', ')}`);
+      // A faded blank, its box and a diagnostic item are marked without the question's unit, range and ask, so modarg cannot work there.
+      const classes = (attributeValue(tag, 'class') ?? '').split(/\s+/);
+      if (mode === 'modarg' && ['blank', 'faded', 'dq'].some((name) => classes.includes(name))) {
+        throw new Error(`${where}: data-mode="modarg" is only for a question (.q): not on a blank, a faded example or a diagnostic item`);
+      }
       // A complex key is read here with the runtime parser, so a key a student could never match fails the build, not the page.
       if (mode === 'complex' && attributeValue(tag, 'data-manip') === undefined) {
         for (const key of (attributeValue(tag, 'data-answers') ?? '').split(';').map((k) => k.trim()).filter(Boolean)) {
