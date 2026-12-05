@@ -299,3 +299,8 @@ Lawful basis: Article 6(1)(c) for a request about the sender's own information (
 4. A message from or about a child that raises a safeguarding worry is dealt with under section 8, not by the steps above.
 5. Keep to the retention periods above, and delete a message that holds personal details we did not need as soon as it is read.
 
+
+## 13. Owner decisions, 5 Dec 2026
+- **ICO data protection fee:** the owner checked with the ICO: no fee is due yet, because the site is not trading and is not run for profit. Re-check if that ever changes (for example if anything is charged for).
+- **Role addresses:** `privacy@mathscourses.uk`, `security@mathscourses.uk` and `contact@mathscourses.uk` forward to the owner's mailbox (Cloudflare Email Routing). `privacy@` is on the privacy page as a second route besides the contact page (joined up by `public/js/main.js`, never whole in the page source); `security@` is in `/.well-known/security.txt` (renew its `Expires` line within a year; a test fails a month before).
+- **Replies:** forwarding is inbound only. Never reply from the personal mailbox the mail is forwarded to: replies go out as `contact@mathscourses.uk` through the domain mailbox (condition C1), after a header-leak test.

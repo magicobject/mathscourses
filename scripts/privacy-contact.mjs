@@ -11,7 +11,7 @@ export function contactRouteHtml(isApproved = CONTACT_SENDING_APPROVED) {
   if (isApproved) {
     return '<p>You can write to us on the <a href="contact.html">contact page</a>. You do not have to use it: a request about your own information can be made in any way you like.</p>';
   }
-  return '<p>The contact page is not open yet. Until it opens, there is nothing on this site to send a message with.</p>';
+  return '<p>The contact page is not open yet. Until it opens, please use the email address below.</p>';
 }
 
 export const CONTACT_STATUS_TOKEN = '{{CONTACT_STATUS}}';
