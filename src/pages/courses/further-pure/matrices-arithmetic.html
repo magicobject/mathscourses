@@ -250,7 +250,7 @@
     <div class="q" data-answers="0, 2, 4 | 3, -6, 5" data-mode="matrix" data-rows="2" data-cols="3">
       <p class="qtext">{m:C=mat(1, 0, 2; 3, -1, 4)} and {m:D=mat(-1, 2, 2; 0, -5, 1)}. Work out {m:C+D}.</p>
       <ol class="ladder"><li>Both matrices have the same order, so you can add them. Add entry by entry.</li><li>Row 1: {m:1+(-1)}, {m:0+2}, {m:2+2}.</li></ol>
-      <div class="solution"><p>Row 1: {m:1+(-1)=0}, {m:0+2=2}, {m:-2+2=0}. Row 2: {m:3+0=3}, {m:-1+(-5)=-6}, {m:4+1=5}.</p><p>{m:C+D=mat(0, 2, 4; 3, -6, 5)}.</p></div>
+      <div class="solution"><p>Row 1: {m:1+(-1)=0}, {m:0+2=2}, {m:2+2=4}. Row 2: {m:3+0=3}, {m:-1+(-5)=-6}, {m:4+1=5}.</p><p>{m:C+D=mat(0, 2, 4; 3, -6, 5)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The matrix P has order {m:2*2}. The matrices Q and R both have order {m:2*3}. Which of these can be worked out?</p>
@@ -478,7 +478,7 @@
       <p class="qtext">{m:w=mat(2, -1, 4)} and {m:c=mat(3; 5; 1)}. The product {m:wc} is a {m:1*1} matrix, so it has a single entry. Find it. Type only the number.</p>
       <ol class="ladder"><li>w is a row with 3 entries and c is a column with 3 entries. Multiply the matching entries and add.</li><li>{m:2*3+(-1)*5+4*1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">Check the middle product: {m:(-1)*5=-5}.</li>
+        <li data-if="1">You have left out the last product, {m:4*1}. There are three products to add.</li>
       </ul>
       <div class="solution"><p>{m:wc=2*3+(-1)*5+4*1=6-5+4=5}. The product is the matrix {m:mat(5)}, with the single entry 5.</p></div>
     </div>
@@ -1040,7 +1040,7 @@
       <p class="qtext">The same A and B. Work out {m:BA}.</p>
       <ol class="ladder"><li>Now B is the first matrix: rows of B with columns of A.</li><li>Row 1 of B is {m:3, 2}. Column 1 of A is {m:1, 2}.</li></ol>
       <ul class="wrong">
-        <li data-if="4, 1 | 6, 4">That is BA, not AB. In a product the first matrix gives the rows and the second gives the columns, so swapping them gives a different answer.</li>
+        <li data-if="4, 1 | 6, 4">That is AB, not BA. In a product the first matrix gives the rows and the second gives the columns, so swapping them gives a different answer.</li>
         <li data-if="3, -2 | -2, 0">You multiplied the matching entries. Each entry of a product is a row of the first matrix times a column of the second, added up.</li>
       </ul>
       <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:3*1+2*2=7}. Row 1 of the first matrix with column 2 of the second: {m:3*(-1)+2*0=-3}. Row 2 of the first matrix with column 1 of the second: {m:(-1)*1+1*2=1}. Row 2 of the first matrix with column 2 of the second: {m:(-1)*(-1)+1*0=1}.</p><p>So {m:BA=mat(7, -3; 1, 1)}.</p></div>
@@ -1094,7 +1094,7 @@
       <p class="qtext"><b>(b)</b> [2 marks] Work out {m:BA}.</p>
       <ol class="ladder"><li>Now B comes first: rows of B with columns of A.</li><li>Row 1 of B is {m:1, 0}. Column 1 of A is {m:2, 3}.</li></ol>
       <ul class="wrong">
-        <li data-if="4, -5 | -5, 20">That is BA, not AB. In a product the first matrix gives the rows and the second gives the columns, so swapping them gives a different answer.</li>
+        <li data-if="4, -5 | -5, 20">That is AB, not BA. In a product the first matrix gives the rows and the second gives the columns, so swapping them gives a different answer.</li>
         <li data-if="2, 0 | -6, 20">You multiplied the matching entries. Each entry of a product is a row of the first matrix times a column of the second, added up.</li>
       </ul>
       <div class="solution"><p>Row 1 of the first matrix with column 1 of the second: {m:1*2+0*3=2}. Row 1 of the first matrix with column 2 of the second: {m:1*(-1)+0*4=-1}. Row 2 of the first matrix with column 1 of the second: {m:(-2)*2+5*3=11}. Row 2 of the first matrix with column 2 of the second: {m:(-2)*(-1)+5*4=22}.</p><p>So {m:BA=mat(2, -1; 11, 22)}.</p><ul class="markscheme"><li><b>M1</b> for a row of B times a column of A, added, in at least two entries</li><li><b>A1</b> for {m:mat(2, -1; 11, 22)}</li></ul></div>
