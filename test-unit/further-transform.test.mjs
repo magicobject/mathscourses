@@ -85,7 +85,7 @@ test('transform: refuses what would draw badly or hide a mistake', () => {
   assert.throws(() => transform([[1, 0], [0, 1]]).shape([[1, 1], [2, 'x'], [3, 4]]), /number/);
 });
 
-test('argand draws exactly what it drew before transform() shared its scale and arrow code (a pinned digest of nine figures)', () => {
+test('argand draws what it did when transform() shared its scale and arrow code, apart from the wider right margin that stops the "Re" label being clipped (a pinned digest of nine figures)', () => {
   const outputs = [];
   for (const re of [[-3, 4], [-4, 4], [0, 6]]) {
     for (const im of [[-3, 3], [-1, 5], [-6, 0]]) {
@@ -94,7 +94,7 @@ test('argand draws exactly what it drew before transform() shared its scale and 
       outputs.push(a.svg({ id: 'g', title: 't', desc: 'd' }));
     }
   }
-  assert.equal(createHash('sha256').update(outputs.join('\n')).digest('hex'), '78d29998a13bcfc8295caa1344581895b61229d6149e8e110b802bf2a6166be9');
+  assert.equal(createHash('sha256').update(outputs.join('\n')).digest('hex'), 'edd8fbebb16245f8cf7996815d4bcf872cf2dbb38120a666609e350ccf669f5c');
 });
 
 test('svg() refuses an empty or blank title or description, for transform and argand', () => {
@@ -103,5 +103,14 @@ test('svg() refuses an empty or blank title or description, for transform and ar
     assert.throws(() => make().svg({ id: 'x', title: 't', desc: '   ' }), /title and a description/);
     assert.throws(() => make().svg({ id: 'x', title: 't' }), /title and a description/);
     assert.doesNotThrow(() => make().svg({ id: 'x', title: 't', desc: 'd' }));
+  }
+});
+
+test('the "Re" label of an Argand diagram ends inside the picture', () => {
+  for (const width of [400, 600, 720]) {
+    const svg = argand({ width }).svg({ id: 'g', title: 't', desc: 'd' });
+    const labelStart = Number(/<text class="svg-t alt" x="([\d.]+)"[^>]*>Re<\/text>/.exec(svg)[1]);
+    // The label is set in 32px type (two letters, about 44 units wide) at the largest.
+    assert.ok(labelStart + 44 <= width - 8, `width ${width}: the label starts at ${labelStart}`);
   }
 });

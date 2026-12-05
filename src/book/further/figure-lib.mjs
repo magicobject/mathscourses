@@ -22,6 +22,9 @@ const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
 const MARGIN = Object.freeze({ left: 64, right: 48, top: 44, bottom: 52 });
 const MAX_TICKS_PER_AXIS = 40;
+// An Argand diagram's "Re" label sits just past the end of the real axis, in large type, so it needs more room on the right than
+// transform()'s short "x" does; with the smaller margin it was clipped on a 375px screen.
+const ARGAND_RIGHT_MARGIN = 72;
 
 /** The imaginary-axis tick words: 1 is "i", -1 is "-i", 2 is "2i". */
 const imaginaryTick = (value) => {
@@ -35,20 +38,20 @@ const imaginaryTick = (value) => {
  * one unit along x and one unit along y would come out a different number of pixels. Shared by argand() and transform().
  * `name` starts every error message. Returns the plane and the pixels per unit.
  */
-function equalScalePlane(name, { x, y, step, width, xlabel, ylabel, xtickFormat = null, ytickFormat = null }) {
+function equalScalePlane(name, { x, y, step, width, xlabel, ylabel, xtickFormat = null, ytickFormat = null, rightMargin = MARGIN.right }) {
   const [xMin, xMax] = x;
   const [yMin, yMax] = y;
   for (const [what, value] of Object.entries({ xMin, xMax, yMin, yMax, step, width })) {
     if (!Number.isFinite(value)) throw new Error(`${name}: ${what} must be a number`);
   }
-  if (!(xMax > xMin) || !(yMax > yMin) || !(step > 0) || !(width > MARGIN.left + MARGIN.right)) throw new Error(`${name}: each range must run upwards, step must be above 0 and width must leave room for the axes`);
+  if (!(xMax > xMin) || !(yMax > yMin) || !(step > 0) || !(width > MARGIN.left + rightMargin)) throw new Error(`${name}: each range must run upwards, step must be above 0 and width must leave room for the axes`);
   if ((xMax - xMin) / step > MAX_TICKS_PER_AXIS || (yMax - yMin) / step > MAX_TICKS_PER_AXIS) throw new Error(`${name}: too many ticks: use a bigger step`);
 
-  const unit = (width - MARGIN.left - MARGIN.right) / (xMax - xMin); // pixels per unit, on BOTH axes
+  const unit = (width - MARGIN.left - rightMargin) / (xMax - xMin); // pixels per unit, on BOTH axes
   const height = Math.round((unit * (yMax - yMin) + MARGIN.top + MARGIN.bottom) * 100) / 100; // to 2 places, like every number in the figure
   const p = plane({
     xmin: xMin, xmax: xMax, ymin: yMin, ymax: yMax, xstep: step, ystep: step,
-    width, height, ...MARGIN, xlabel, ylabel, xtickFormat, ytickFormat,
+    width, height, ...MARGIN, right: rightMargin, xlabel, ylabel, xtickFormat, ytickFormat,
   });
   // The guard that makes "equal scale" a fact and not a hope: one unit along each axis must be the same number of pixels.
   const unitAlongX = p.X(1) - p.X(0);
@@ -93,7 +96,7 @@ function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, groupA
  *   `step` the distance between ticks on both axes, `width` the picture's width in SVG units.
  */
 export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {}) {
-  const { p, unit } = equalScalePlane('argand', { x: re, y: im, step, width, xlabel: 'Re', ylabel: 'Im', ytickFormat: imaginaryTick });
+  const { p, unit } = equalScalePlane('argand', { x: re, y: im, step, width, xlabel: 'Re', ylabel: 'Im', ytickFormat: imaginaryTick, rightMargin: ARGAND_RIGHT_MARGIN });
 
   const api = {
     unit,

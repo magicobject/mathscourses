@@ -284,3 +284,11 @@ test('an answer with a fraction or a root in it shows an example of the same sha
     if (key.includes('sqrt')) assert.ok(example.includes('sqrt'), `${key}: example ${example} shows a root`);
   }
 });
+
+test('the "How to type a complex number" box is a bulleted list of short rules', () => {
+  const box = /<div class="key" id="how-to-type">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
+  const items = box.match(/<li>/g) ?? [];
+  assert.ok(items.length >= 5 && items.length <= 8, `${items.length} bullets`);
+  assert.match(box, /<ul>[\s\S]*<\/ul>/);
+  assert.ok(box.replace(/<[^>]+>/g, '').length < 800, 'a short box');
+});
