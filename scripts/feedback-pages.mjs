@@ -71,6 +71,14 @@ export function writeFeedbackPageList(root) {
 }
 
 /**
+ * The contact page shares the Worker's strict reply-address check the same way: a copy at public/js/reply-address.mjs.
+ */
+export function copyReplyAddressCheck(root) {
+  copyFileSync(join(root, 'worker/reply-address.mjs'), join(root, 'public/js/reply-address.mjs'));
+  console.log('built public/js/reply-address.mjs (a copy of worker/reply-address.mjs)');
+}
+
+/**
  * The page uses the very same personal-details screen as the Worker: the build copies worker/personal-details.mjs to
  * public/js/personal-details.mjs (not in git), so the two can never drift apart.
  */

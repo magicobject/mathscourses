@@ -5,7 +5,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { QuotaLogic } from './quota-logic.ts';
 import { RatingCountsLogic } from './rating-logic.ts';
 import type { AdmitOutcome } from './quota-logic.ts';
-import type { Rating, RatingRow, RecordRatingOutcome } from './types.ts';
+import type { QuotaCaps, Rating, RatingRow, RecordRatingOutcome } from './types.ts';
 import type { WorkerEnvironment } from './environment.ts';
 
 function logStoreFailure(): void {
@@ -25,9 +25,12 @@ export class FeedbackQuota extends DurableObject<WorkerEnvironment> {
     }
   }
 
-  admit(nowMs: number): AdmitOutcome | 'unavailable' {
+  /** `caps` names the instance's limits; the notes' instance omits it and gets the notes' caps. */
+  admit(nowMs: number, caps?: QuotaCaps): AdmitOutcome | 'unavailable' {
     try {
-      return this.logic ? this.logic.admit(nowMs) : 'unavailable';
+      // Fail closed: caps that are not positive whole numbers mean nothing is admitted.
+      if (caps !== undefined && !(Number.isInteger(caps.perHour) && caps.perHour > 0 && Number.isInteger(caps.perDay) && caps.perDay > 0)) return 'unavailable';
+      return this.logic ? this.logic.admit(nowMs, caps) : 'unavailable';
     } catch {
       logStoreFailure();
       return 'unavailable';

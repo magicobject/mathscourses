@@ -1,9 +1,10 @@
 // Turns an untrusted JSON body into a typed value, once, at the edge. Anything unexpected is refused: unknown or
 // missing fields, wrong types, values outside their lists, over-long text. Nothing here ever returns the bad input.
-import { MAX_BOX_CODE_POINTS, RATINGS, ROLES } from './limits.mjs';
+import { CONTACT_MESSAGE_MAX_CODE_POINTS, CONTACT_TOPICS, MAX_BOX_CODE_POINTS, RATINGS, ROLES } from './limits.mjs';
+import { isValidReplyAddress } from './reply-address.mjs';
 import { cleanText, countCodePoints } from './text.ts';
 import type { JsonValue } from './strict-json.ts';
-import type { Rating, Role } from './types.ts';
+import type { ContactTopic, Rating, Role } from './types.ts';
 
 export type Parsed<T> = { readonly ok: true; readonly value: T } | { readonly ok: false };
 
@@ -81,6 +82,55 @@ export function parseFeedbackBody(json: JsonValue): Parsed<FeedbackBody> {
     ok: true,
     value: { ticket, pagePath, role, liked: cleanText(liked), problem: cleanText(problem), improve: cleanText(improve), trap, rating },
   };
+}
+
+export interface ContactBody {
+  readonly ticket: string;
+  readonly topic: ContactTopic;
+  /** Cleaned (normalised, control characters removed) and never blank. */
+  readonly message: string;
+  /** One plain address that passed the strict check, or undefined when the visitor gave none. */
+  readonly replyAddress: string | undefined;
+  /** The hidden spam-trap field: a person never fills it in. */
+  readonly trap: string;
+}
+
+/** Why a contact body was refused. Only the reply address has its own reason (it has its own log code and page wording). */
+export type ContactParse =
+  | { readonly ok: true; readonly value: ContactBody }
+  | { readonly ok: false; readonly reason: 'invalid' | 'bad-reply-address' };
+
+const CONTACT_REQUIRED_KEYS = ['ticket', 'topic', 'message', 'reference'] as const;
+const CONTACT_OPTIONAL_KEYS = ['replyAddress'] as const;
+
+/**
+ * The contact body: exactly ticket, topic, message and reference, plus replyAddress only when the visitor gave one.
+ * A replyAddress that is present must be a plain address: an empty string, spaces, a second address or a display name
+ * are all refused (an absent key is how "no address" is said).
+ */
+export function parseContactBody(json: JsonValue): ContactParse {
+  const invalid = { ok: false, reason: 'invalid' } as const;
+  const object = asPlainObject(json);
+  if (!object || !hasOnlyKeys(object, [...CONTACT_REQUIRED_KEYS, ...CONTACT_OPTIONAL_KEYS])) return invalid;
+  if (!CONTACT_REQUIRED_KEYS.every((key) => Object.hasOwn(object, key))) return invalid;
+
+  const ticket = object['ticket'];
+  const topic = pickFrom(CONTACT_TOPICS, object['topic']);
+  const message = object['message'];
+  const trap = object['reference'];
+  if (!isShortString(ticket, MAX_TICKET_LENGTH) || topic === undefined) return invalid;
+  if (typeof message !== 'string' || countCodePoints(message) > CONTACT_MESSAGE_MAX_CODE_POINTS) return invalid;
+  if (typeof trap !== 'string' || trap.length > MAX_PATH_LENGTH) return invalid;
+  const cleanedMessage = cleanText(message);
+  if (cleanedMessage.trim() === '') return invalid;
+
+  let replyAddress: string | undefined;
+  if (Object.hasOwn(object, 'replyAddress')) {
+    const candidate = object['replyAddress'];
+    if (!isValidReplyAddress(candidate) || typeof candidate !== 'string') return { ok: false, reason: 'bad-reply-address' };
+    replyAddress = candidate;
+  }
+  return { ok: true, value: { ticket, topic, message: cleanedMessage, replyAddress, trap } };
 }
 
 /** True when at least one box holds something other than blank space. */

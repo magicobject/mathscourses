@@ -1,8 +1,9 @@
 // Types shared by the Worker's modules. Types only: this file has no runtime code.
-import type { RATINGS, ROLES } from './limits.mjs';
+import type { CONTACT_TOPICS, RATINGS, ROLES } from './limits.mjs';
 
 export type Rating = (typeof RATINGS)[number];
 export type Role = (typeof ROLES)[number];
+export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
 /** One course page that the form may name: the build writes this list and bundles it into the Worker. */
 export interface PageEntry {
@@ -27,6 +28,10 @@ export interface FeedbackSettings {
   /** Starting numbers for ratings (spec A10): each must be a positive whole number or ratings fail closed. */
   readonly ratingBodyMaxBytes: string | number | undefined;
   readonly ratingDailyCap: string | number | undefined;
+  /** Kill switch for the contact page's two routes only: anything other than the exact text "true" means paused. Its own secret. */
+  readonly contactEnabled: string | undefined;
+  /** Where contact messages and their cap alert go. A secret, never in git, and the only source of a contact email's "to". */
+  readonly contactTo: string | undefined;
 }
 
 export interface OutgoingEmail {
@@ -44,6 +49,11 @@ export interface RateLimiter {
 export type QuotaOutcome = 'admitted' | 'capReached' | 'capReachedAlertDue' | 'unavailable';
 export interface NoteQuota {
   admit(nowMs: number): Promise<QuotaOutcome>;
+}
+/** One worldwide counter's two caps. The notes counter and the contact page's counter each have their own. */
+export interface QuotaCaps {
+  readonly perHour: number;
+  readonly perDay: number;
 }
 
 export type RecordRatingOutcome = 'counted' | 'capReached' | 'capReachedAlertDue' | 'unavailable';
@@ -69,7 +79,8 @@ export type LogOutcome = 'sent' | 'dropped' | 'counted' | 'ticket' | 'refused' |
 export type LogErrorCode =
   | 'none' | 'kill-switch' | 'origin' | 'method' | 'content-type' | 'too-large' | 'bad-json' | 'invalid'
   | 'bad-ticket' | 'honeypot' | 'bad-path' | 'rate-limited' | 'cap' | 'quota-unavailable' | 'limiter-unavailable'
-  | 'page-list-unavailable' | 'store-unavailable' | 'send-failed' | 'config' | 'not-found' | 'internal' | 'personal-details';
+  | 'page-list-unavailable' | 'store-unavailable' | 'send-failed' | 'config' | 'not-found' | 'internal' | 'personal-details'
+  | 'bad-reply-address';
 export interface LogLine {
   readonly outcome: LogOutcome;
   readonly status: number;
@@ -87,7 +98,11 @@ export interface Dependencies {
   sendEmail(message: OutgoingEmail): Promise<void>;
   feedbackLimiter: RateLimiter;
   ratingLimiter: RateLimiter;
+  /** The contact page's own burst limiter (its own namespace, so it never shares a count with notes or ratings). */
+  contactLimiter: RateLimiter;
   quota: NoteQuota;
+  /** The contact page's own worldwide counter (its own Durable Object instance and its own caps). */
+  contactQuota: NoteQuota;
   ratings: RatingStore;
   /** Throws if the list cannot be read. */
   pageList(): PageList;

@@ -1,6 +1,7 @@
 // Fake dependencies for the feedback Worker's tests: no real email, counter, limiter or clock is used (spec AC49).
 // Shared by the unit tests (loaded through tsx) and by the Playwright tests that run the real handler.
 import { QuotaLogic } from '../../worker/quota-logic.ts';
+import { CONTACT_PER_DAY_CAP, CONTACT_PER_HOUR_CAP } from '../../worker/limits.mjs';
 import { RatingCountsLogic } from '../../worker/rating-logic.ts';
 import type { SyncKv } from '../../worker/quota-logic.ts';
 import type {
@@ -13,6 +14,8 @@ export const TEST_PAGE_PATH = '/courses/gcse/fractions.html';
 export const TEST_PAGE_TITLE = 'Fractions';
 /** A made-up address that exists only in tests. */
 export const TEST_RECIPIENT = 'inbox@example.invalid';
+/** The contact page's own made-up recipient: deliberately not the notes' one, so a test can tell them apart. */
+export const TEST_CONTACT_RECIPIENT = 'contact-inbox@example.invalid';
 export const TEST_START_MS = Date.UTC(2026, 11, 3, 10, 0, 0);
 
 export const TEST_PAGE_LIST: PageList = new Map([
@@ -30,6 +33,8 @@ export const TEST_SETTINGS: FeedbackSettings = {
   feedbackTo: TEST_RECIPIENT,
   ratingBodyMaxBytes: '1024',
   ratingDailyCap: '2000',
+  contactEnabled: 'true',
+  contactTo: TEST_CONTACT_RECIPIENT,
 };
 
 /** An in-memory stand-in for a Durable Object's synchronous key-value store. */
@@ -51,17 +56,20 @@ export interface Fakes {
   readonly clock: { nowMs: number };
   readonly sent: OutgoingEmail[];
   readonly logs: LogLine[];
-  readonly limiterKeys: { feedback: string[]; rating: string[] };
+  readonly limiterKeys: { feedback: string[]; rating: string[]; contact: string[] };
   /** Make a fake dependency fail, or script its answers. */
   readonly behaviour: {
     sendFails: boolean;
     pageListFails: boolean;
     feedbackLimiter: 'allow' | 'deny' | 'throw';
     ratingLimiter: 'allow' | 'deny' | 'throw';
+    contactLimiter: 'allow' | 'deny' | 'throw';
     quotaThrows: boolean;
+    contactQuotaThrows: boolean;
     ratingsThrow: boolean;
   };
   readonly quotaKv: MemoryKv;
+  readonly contactQuotaKv: MemoryKv;
   readonly ratingKv: MemoryKv;
   readonly ratingStoreCalls: { count: number };
   readonly ratingCapFlag: CapFlag;
@@ -71,21 +79,23 @@ export function makeFakes(options: { pageList?: PageList; ratingDailyCap?: numbe
   const clock = { nowMs: TEST_START_MS };
   const sent: OutgoingEmail[] = [];
   const logs: LogLine[] = [];
-  const limiterKeys = { feedback: [] as string[], rating: [] as string[] };
+  const limiterKeys = { feedback: [] as string[], rating: [] as string[], contact: [] as string[] };
   const behaviour: Fakes['behaviour'] = {
-    sendFails: false, pageListFails: false, feedbackLimiter: 'allow', ratingLimiter: 'allow', quotaThrows: false, ratingsThrow: false,
+    sendFails: false, pageListFails: false, feedbackLimiter: 'allow', ratingLimiter: 'allow', contactLimiter: 'allow', quotaThrows: false, contactQuotaThrows: false, ratingsThrow: false,
   };
   const quotaKv = new MemoryKv();
   const ratingKv = new MemoryKv();
+  const contactQuotaKv = new MemoryKv();
   const quotaLogic = new QuotaLogic(quotaKv);
+  const contactQuotaLogic = new QuotaLogic(contactQuotaKv);
   const ratingLogic = new RatingCountsLogic(ratingKv, options.ratingDailyCap ?? 2000);
   const ratingStoreCalls = { count: 0 };
   const ratingCapFlag: CapFlag = { fullDay: null };
 
-  const limiterFor = (which: 'feedback' | 'rating') => ({
+  const limiterFor = (which: 'feedback' | 'rating' | 'contact') => ({
     limit: (call: { readonly key: string }) => {
       limiterKeys[which].push(call.key);
-      const mode = which === 'feedback' ? behaviour.feedbackLimiter : behaviour.ratingLimiter;
+      const mode = which === 'feedback' ? behaviour.feedbackLimiter : which === 'rating' ? behaviour.ratingLimiter : behaviour.contactLimiter;
       if (mode === 'throw') return Promise.reject(new Error('limiter down'));
       return Promise.resolve({ success: mode === 'allow' });
     },
@@ -118,10 +128,17 @@ export function makeFakes(options: { pageList?: PageList; ratingDailyCap?: numbe
     },
     feedbackLimiter: limiterFor('feedback'),
     ratingLimiter: limiterFor('rating'),
+    contactLimiter: limiterFor('contact'),
     quota: {
       admit: (nowMs): Promise<QuotaOutcome> => {
         if (behaviour.quotaThrows) return Promise.reject(new Error('quota down'));
         return Promise.resolve(quotaLogic.admit(nowMs));
+      },
+    },
+    contactQuota: {
+      admit: (nowMs): Promise<QuotaOutcome> => {
+        if (behaviour.contactQuotaThrows) return Promise.reject(new Error('contact quota down'));
+        return Promise.resolve(contactQuotaLogic.admit(nowMs, { perHour: CONTACT_PER_HOUR_CAP, perDay: CONTACT_PER_DAY_CAP }));
       },
     },
     ratings,
@@ -132,7 +149,7 @@ export function makeFakes(options: { pageList?: PageList; ratingDailyCap?: numbe
     serveAsset: () => Promise.resolve(new Response('<html>static page</html>', { status: 200, headers: { 'Content-Type': 'text/html' } })),
     ratingCapFlag,
   };
-  return { dependencies, clock, sent, logs, limiterKeys, behaviour, quotaKv, ratingKv, ratingStoreCalls, ratingCapFlag };
+  return { dependencies, clock, sent, logs, limiterKeys, behaviour, quotaKv, contactQuotaKv, ratingKv, ratingStoreCalls, ratingCapFlag };
 }
 
 /** A request the way the page's script makes it: same origin, JSON. */

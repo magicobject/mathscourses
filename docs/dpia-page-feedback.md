@@ -282,3 +282,29 @@ Review again when: the retention period changes, anyone else may read notes, a n
 10. Whether a "remembers I rated" entry on the device needs any treatment under cookie and similar-technology rules.
 11. The rating counts' retention.
 12. The privacy wording, controller name, contact route and ICO complaint line.
+
+---
+
+## 12. Addendum: the contact page (5 Dec 2026)
+
+The contact page (`/contact.html`, `POST /api/contact`) is a second way for a visitor to send us words, so this assessment covers it too. Design: security-architect PASS with conditions C1 to C9. It collects a topic, a message, an optional reply address typed by the visitor, and the hour it arrived. It asks for no name, age, phone number or school. It is emailed to the controller named on the privacy page and stored nowhere on the site. It has its own go-live gate, so it sends nothing until the security-engineer release check passes.
+
+Lawful basis: Article 6(1)(c) for a request about the sender's own information (a rights request); Article 6(1)(f) for any other message. Retention: general messages 90 days after the last message either way; rights requests and our replies 12 months after closing.
+
+### Handling rule (condition C7)
+
+1. A message is never attributed or quoted outside the inbox: not on the site, in a changelog, in a pull request or to a third party.
+2. Assume the reply address may belong to someone other than the sender (it is typed and never checked) and that a stranger may read any reply. So the first reply contains no personal data: no name, no detail of the message beyond the topic, nothing from our records.
+3. Disclose or change information about a person only after verifying that they are that person, using something that does not travel in the same email thread. If it cannot be verified, say so and disclose nothing.
+4. A message from or about a child that raises a safeguarding worry is dealt with under section 8, not by the steps above.
+5. Keep to the retention periods above, and delete a message that holds personal details we did not need as soon as it is read.
+
+
+## 13. Owner decisions, 5 Dec 2026
+- **ICO data protection fee:** the owner checked with the ICO: no fee is due yet, because the site is not trading and is not run for profit. Re-check if that ever changes (for example if anything is charged for).
+- **Role addresses:** `privacy@mathscourses.uk`, `security@mathscourses.uk` and `contact@mathscourses.uk` forward to the owner's mailbox (Cloudflare Email Routing). `privacy@` is on the privacy page as a second route besides the contact page (joined up by `public/js/main.js`, never whole in the page source); `security@` is in `/.well-known/security.txt` (renew its `Expires` line within a year; a test fails a month before).
+- **Replies (accepted risk, owner decision 5 Dec 2026):** there is no domain mailbox, so replies are sent from the owner's own Gmail address. Condition C1 (a reply never reveals the owner's personal address) is therefore **not met for replies**, and the owner accepts that: anyone who gets a reply learns that address, and Gmail may show the owner's name and photo. The code side of C1 still holds (the Worker never sets a reply-to and never emails a visitor). Rules that keep the risk small:
+  - Never reply from the address on the other tuition site; that would link the two sites directly.
+  - Reply only when a reply is needed (a rights request, a real question). Most notes need none.
+  - The first reply contains no personal data (section 12), and assumes a stranger may read it.
+  - Revisit if replies become frequent, or if a reply is ever misused: a Gmail "Send mail as" alias for `contact@mathscourses.uk` through a free SMTP relay would fix it without a mailbox.

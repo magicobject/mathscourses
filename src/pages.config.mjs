@@ -2,6 +2,8 @@
 // Edit this file (and src/pages/*.html for content) — public/*.html is generated
 // by scripts/build.mjs and should not be hand-edited.
 
+import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs';
+
 export const NAV = [
   { href: 'index.html', label: 'Home' },
   { href: 'courses/', label: 'Courses' },
@@ -26,6 +28,16 @@ export const PAGES = [
     title: 'Privacy: What We Keep | Maths Courses',
     description: 'What this site collects, who else handles it, and how long it is kept. The site is designed not to collect personal data.',
     active: null,
+  },
+  {
+    // The contact page: not in the menu or the footer. It is kept out of search results until its own go-live gate opens.
+    slug: 'contact',
+    title: 'Contact Us | Maths Courses',
+    description: 'Send a message to the person who runs Maths Courses: a question or request about privacy, a problem with the site, or anything else.',
+    active: null,
+    robots: CONTACT_SENDING_APPROVED ? undefined : 'noindex, nofollow',
+    extraCss: ['css/page-feedback.css'],
+    extraModuleScripts: ['js/contact-form.mjs'],
   },
   {
     slug: 'courses/index',

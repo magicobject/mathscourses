@@ -41,4 +41,12 @@ export const PRIVACY_PAGE: SitePage = {
   heading: /What we keep/i,
 };
 
-export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE];
+/** The contact page: reached from the privacy page once its own go-live gate is open, not from the main menu. */
+export const CONTACT_PAGE: SitePage = {
+  path: '/contact.html',
+  navLabel: 'Contact',
+  titleContains: 'Contact Us',
+  heading: /Contact us/i,
+};
+
+export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE];

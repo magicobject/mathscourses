@@ -107,3 +107,16 @@ Rotating `IP_HASH_KEY`: just set a new value. The only effect is that the burst 
 Sending from `feedback@mathscourses.uk` needs the domain onboarded for sending in Cloudflare Email, which adds mail DNS records. Nothing sends until the go-live gate is opened (see below).
 
 Previews run with both switches set to `false` (`previews.vars` in `wrangler.json`). Rating limits (`RATING_BODY_MAX_BYTES`, `RATING_DAILY_CAP`) are plain settings in `wrangler.json`; the Worker refuses to count if either is missing or not a positive whole number.
+
+## Contact page: operations notes
+
+The contact page (`/contact.html`, built from `src/pages/contact.html`, `public/js/contact-form.mjs` and the Worker route `POST /api/contact`) ships switched off, with its own two locks, separate from the feedback box. The code-level gate is `CONTACT_SENDING_APPROVED` in `worker/contact-sending-approved.mjs` (`false`); open it only in its own PR after the security review. It also makes the privacy page link to the contact page and lifts the page's `noindex`.
+
+| Secret | What it is |
+|---|---|
+| `CONTACT_ENABLED` | Its own kill switch. Only the exact text `true` turns it on; missing or anything else means paused. |
+| `CONTACT_TO` | Where contact messages go. The only source of the email's recipient. Verify it as a destination in Cloudflare Email. Never in git. |
+
+It also uses `TICKET_KEY` and `IP_HASH_KEY` (see above). Its limiter is `CONTACT_RATE_LIMITER` (about one a minute per sender) and its counter is the instance `contact` of the `FeedbackQuota` class (10 an hour, 30 a day), so neither can be used up by notes or ratings, or the other way round. Messages go from `contact@mathscourses.uk`, so that address must be allowed for sending in Cloudflare Email. Switch it off in a hurry by setting `CONTACT_ENABLED` to `false`.
+
+Handling a message (plain English): treat what was typed as unchecked, and the reply address as possibly not the sender's. Never quote or attribute a message. Your first reply must contain no personal data. Only tell someone something about themselves after you have checked it is really them. A request about someone's own information can arrive any way at all and must still be dealt with. The full rule is in `docs/dpia-page-feedback.md`, section 12.

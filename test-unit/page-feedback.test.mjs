@@ -66,7 +66,13 @@ test('no page source holds any of the form markup (AC3, AC61)', () => {
   assert.ok(sources.length > 100);
   for (const file of sources) {
     const text = readFileSync(file, 'utf8');
-    assert.ok(!/data-page-feedback|class="pf-|page-feedback\.mjs|api\/feedback|api\/rating/.test(text), publicPath(file) || file);
+    // The contact page is a different form (test-unit/contact-config.test.mjs): it reuses this form's look (pf- classes)
+    // but never its script, markers or routes.
+    const reusesLook = file.endsWith(join('src', 'pages', 'contact.html'));
+    const forbidden = reusesLook
+      ? /data-page-feedback|page-feedback\.mjs|api\/feedback|api\/rating/
+      : /data-page-feedback|class="pf-|page-feedback\.mjs|api\/feedback|api\/rating/;
+    assert.ok(!forbidden.test(text), publicPath(file) || file);
   }
 });
 
@@ -114,9 +120,9 @@ test('page titles are made single-line plain text (AC34)', () => {
 
 test('no email address of the recipient is in the form, the Worker code or the config (AC18)', () => {
   const files = [
-    'templates/feedback.html', 'public/js/page-feedback.mjs', 'public/css/page-feedback.css', 'wrangler.json', ...readdirSync(join(root, 'worker')).filter((name) => /\.(ts|mjs|json)$/.test(name)).map((name) => `worker/${name}`),
+    'templates/feedback.html', 'public/js/page-feedback.mjs', 'public/css/page-feedback.css', 'wrangler.json', 'src/pages/contact.html', 'public/js/contact-form.mjs', ...readdirSync(join(root, 'worker')).filter((name) => /\.(ts|mjs|json)$/.test(name)).map((name) => `worker/${name}`),
   ];
-  const allowed = new Set(['feedback@mathscourses.uk']);
+  const allowed = new Set(['feedback@mathscourses.uk', 'contact@mathscourses.uk']);
   for (const file of files) {
     const addresses = read(file).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
     for (const address of addresses) assert.ok(allowed.has(address), `${file} holds ${address}`);
@@ -139,8 +145,8 @@ test('wrangler.json: entry, assets and the exact set of bindings (AC50)', () => 
   assert.equal(wrangler.assets.not_found_handling, '404-page');
   assert.equal(wrangler.assets.binding, 'ASSETS');
   assert.ok('previews' in wrangler, 'previews is present');
-  assert.deepEqual(wrangler.send_email, [{ name: 'EMAIL', allowed_sender_addresses: ['feedback@mathscourses.uk'] }], 'the binding can only send from the feedback address');
-  assert.deepEqual(wrangler.ratelimits.map((limiter) => limiter.name).sort(), ['FEEDBACK_RATE_LIMITER', 'RATING_RATE_LIMITER']);
+  assert.deepEqual(wrangler.send_email, [{ name: 'EMAIL', allowed_sender_addresses: ['feedback@mathscourses.uk', 'contact@mathscourses.uk'] }], 'the binding can only send from the feedback and contact addresses');
+  assert.deepEqual(wrangler.ratelimits.map((limiter) => limiter.name).sort(), ['CONTACT_RATE_LIMITER', 'FEEDBACK_RATE_LIMITER', 'RATING_RATE_LIMITER']);
   const [feedbackLimiter, ratingLimiter] = ['FEEDBACK_RATE_LIMITER', 'RATING_RATE_LIMITER'].map((name) => wrangler.ratelimits.find((limiter) => limiter.name === name));
   assert.notEqual(feedbackLimiter.namespace_id, ratingLimiter.namespace_id, 'two different namespaces (AC79)');
   assert.deepEqual(feedbackLimiter.simple, { limit: 1, period: 10 }, 'notes: one every 10 seconds (decision, 3 Dec 2026)');
@@ -169,12 +175,12 @@ test('wrangler.json: logging has only the fixed line, traces off (AC40)', () => 
 
 test('wrangler.json: the switches and secrets are not settings, and previews stay paused (AC56, AC60, AC88, AC89)', () => {
   const text = read('wrangler.json');
-  for (const secretName of ['TICKET_KEY', 'IP_HASH_KEY', 'FEEDBACK_TO']) assert.ok(!text.includes(secretName), `${secretName} is a secret`);
-  assert.ok(!('FEEDBACK_ENABLED' in wrangler.vars) && !('RATING_ENABLED' in wrangler.vars), 'a vars value would be reset by a deploy');
+  for (const secretName of ['TICKET_KEY', 'IP_HASH_KEY', 'FEEDBACK_TO', 'CONTACT_TO']) assert.ok(!text.includes(secretName), `${secretName} is a secret`);
+  assert.ok(!('FEEDBACK_ENABLED' in wrangler.vars) && !('RATING_ENABLED' in wrangler.vars) && !('CONTACT_ENABLED' in wrangler.vars), 'a vars value would be reset by a deploy');
   assert.deepEqual(Object.keys(wrangler.vars).sort(), ['RATING_BODY_MAX_BYTES', 'RATING_DAILY_CAP']);
   assert.equal(wrangler.vars.RATING_BODY_MAX_BYTES, '1024');
   assert.equal(wrangler.vars.RATING_DAILY_CAP, '2000');
-  assert.deepEqual(wrangler.previews.vars, { FEEDBACK_ENABLED: 'false', RATING_ENABLED: 'false' }, 'previews switch the form and ratings off');
+  assert.deepEqual(wrangler.previews.vars, { FEEDBACK_ENABLED: 'false', RATING_ENABLED: 'false', CONTACT_ENABLED: 'false' }, 'previews switch the form, ratings and the contact page off');
   assert.ok(!('send_email' in wrangler.previews) && !('durable_objects' in wrangler.previews), 'previews carry no bindings of their own');
 });
 

@@ -44,3 +44,32 @@ export const RATING_LABELS = /** @type {const} */ ({ happy: 'Happy', 'not-sure':
  * as if paused, because preview builds of this Worker run with the production secrets and bindings.
  */
 export const ALLOWED_HOSTNAMES = /** @type {const} */ ([SITE_HOST, `www.${SITE_HOST}`]);
+
+// ---------- the contact page (/contact.html, POST /api/contact) ----------
+// It has its own go-live gate, switch, rate limiter and quota, so nothing here can switch the notes or ratings on or off.
+
+/** What a message is about, in the order the page lists them. The page, the Worker and the email subject all use this one list. */
+export const CONTACT_TOPICS = /** @type {const} */ (['privacy', 'site', 'other']);
+
+/** The plain wording for each topic (the page's choices and the line in the email). */
+export const CONTACT_TOPIC_LABELS = /** @type {const} */ ({
+  privacy: 'A question or request about privacy or my information',
+  site: 'A problem with the site or a mistake in a course',
+  other: 'Something else',
+});
+
+/** The message box, counted in code points (one emoji counts as one). */
+export const CONTACT_MESSAGE_MAX_CODE_POINTS = 2000;
+
+/** The biggest request body the contact route reads. A message of 2000 characters can take 12 bytes each once escaped. */
+export const CONTACT_BODY_MAX_BYTES = 32 * 1024;
+
+/** The contact page's own worldwide cap (its own counter, kept apart from the notes' counter). */
+export const CONTACT_PER_HOUR_CAP = 10;
+export const CONTACT_PER_DAY_CAP = 30;
+
+/** The name of the contact page's own instance of the FeedbackQuota Durable Object (the notes use "site"). */
+export const CONTACT_QUOTA_INSTANCE = 'contact';
+
+/** Who a contact email is from. The recipient is a secret (CONTACT_TO). */
+export const CONTACT_FROM_ADDRESS = `contact@${SITE_HOST}`;
