@@ -9,7 +9,7 @@
 // Non-numeric answers (such as 6x-1) are compared as normalised text.
 
 import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=2';
-import * as matrixAnswer from './book-answer-matrix.mjs?m=1';
+import * as matrixAnswer from './book-answer-matrix.mjs?m=2';
 
 /** Every answer mode a question may name. A CLOSED list: add a mode here only together with the code that marks it. */
 export const ANSWER_MODES = Object.freeze(['value', 'exact', 'complex', 'matrix']);
@@ -456,9 +456,9 @@ function intervalAsInequality(text, list) {
  * solution text: with it a typed unit must suit the question, and "10pi" is read as 10 where the question is about pi.
  */
 export function matches(input, answers, mode = 'value', context = '', options = {}) {
+  if (mode === 'matrix') return matrixAnswer.matchesMatrix(input, answers, MATRIX_TOOLS); // only a question that says so; never because an answer contains a comma or a bar. Its own length limit, in book-answer-matrix.mjs
   if (String(input).length > 200) return false;
   if (mode === 'complex') return matchesComplex(input, answers, close); // only a question that says so; never because an answer contains "i"
-  if (mode === 'matrix') return matrixAnswer.matchesMatrix(input, answers, MATRIX_TOOLS); // only a question that says so; never because an answer contains a comma or a bar
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
   let typed = String(input).replace(/^(\s*-?)\.(?=\d)/, (_, sign) => `${sign}0.`); // ".985" is 0.985
   if (typed.trim() === '') return false;

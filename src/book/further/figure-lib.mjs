@@ -124,6 +124,7 @@ export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {
     /** The finished <svg>; `id` makes its title and description ids unique on the page. The title and description must not give away an answer. */
     svg({ id, title, desc }) {
       if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error('argand: id must be lower-case letters, digits and hyphens');
+      requireTitleAndDescription('argand', title, desc);
       return p.svg({ id, title, desc, cls: 'graph-svg argand' })
         .replace('<svg ', `<svg data-unit="${fmt(unit)}" `);
     },
@@ -176,6 +177,7 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
     /** The finished <svg>; `id` makes its title and description ids unique on the page. The title and description must not give away an answer. */
     svg({ id, title, desc }) {
       if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error('transform: id must be lower-case letters, digits and hyphens');
+      requireTitleAndDescription('transform', title, desc);
       return p.svg({ id, title, desc, cls: 'graph-svg transform' })
         .replace('<svg ', `<svg data-unit="${fmt(unit)}" data-matrix="${matrix.flat().map(number).join(',')}" `);
     },
@@ -192,6 +194,11 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
     });
   }
   return api;
+}
+
+/** A figure without a title and a description is invisible to a screen reader: refuse to draw it. */
+function requireTitleAndDescription(name, title, desc) {
+  if (typeof title !== 'string' || title.trim() === '' || typeof desc !== 'string' || desc.trim() === '') throw new Error(`${name}: a figure needs a title and a description`);
 }
 
 function checkNumbers(what, ...values) {

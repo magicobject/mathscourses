@@ -96,3 +96,12 @@ test('argand draws exactly what it drew before transform() shared its scale and 
   }
   assert.equal(createHash('sha256').update(outputs.join('\n')).digest('hex'), '78d29998a13bcfc8295caa1344581895b61229d6149e8e110b802bf2a6166be9');
 });
+
+test('svg() refuses an empty or blank title or description, for transform and argand', () => {
+  for (const make of [() => transform([[1, 0], [0, 1]]), () => argand()]) {
+    assert.throws(() => make().svg({ id: 'x', title: '', desc: 'd' }), /title and a description/);
+    assert.throws(() => make().svg({ id: 'x', title: 't', desc: '   ' }), /title and a description/);
+    assert.throws(() => make().svg({ id: 'x', title: 't' }), /title and a description/);
+    assert.doesNotThrow(() => make().svg({ id: 'x', title: 't', desc: 'd' }));
+  }
+});

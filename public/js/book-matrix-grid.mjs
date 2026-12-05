@@ -12,9 +12,7 @@
 //   - a mark is a word as well as a colour and a symbol, and is read out with the box;
 //   - no box is a fixed pixel size, so the grid works at 320px wide and at 200% zoom.
 // A 4 by 4 grid is the largest. Nothing typed is stored or sent anywhere.
-import { serializeMatrix, MAX_SIDE } from './book-answer-matrix.mjs?m=1';
-
-const MAX_ENTRY_LENGTH = 10; // 16 boxes of 10 characters stay under the 200-character answer limit
+import { serializeMatrix, MAX_SIDE, MAX_ENTRY_LENGTH } from './book-answer-matrix.mjs?m=2';
 
 /** What each mark says to a screen reader, and the symbol shown beside the box (colour is never the only cue). */
 const MARKS = {

@@ -4,16 +4,16 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates } from './book-answer.mjs?m=50';
-import { createMatrixGrid } from './book-matrix-grid.mjs?m=1';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates } from './book-answer.mjs?m=51';
+import { createMatrixGrid } from './book-matrix-grid.mjs?m=2';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=54';
-import { enhanceFaded } from './book-blanks.mjs?m=50';
+import { enhanceFaded } from './book-blanks.mjs?m=51';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=41';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
-import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=41';
+import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=42';
 
 const REVIEW = isReviewMode(window.location.search);
 
@@ -357,7 +357,7 @@ export function enhanceQuestion(q, index) {
     // Number-only answers get the number pad on a phone; the symbol row below gives minus, fraction bar, point and percent.
     const numeric = answers.every((a) => /^[0-9.,]+$/.test(a));
     const input = el('input', {
-      id: inputId, type: 'text', class: 'q-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done', maxlength: mode === 'matrix' ? '200' : '60',
+      id: inputId, type: 'text', class: 'q-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done', maxlength: mode === 'matrix' ? '260' : '60',
       ...(numeric ? { inputmode: 'decimal' } : {}),
     });
     // A matrix answer is written in a grid of small boxes (data-rows by data-cols); the grid keeps the answer box above up to date, and hides it.

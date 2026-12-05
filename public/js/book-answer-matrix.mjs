@@ -13,7 +13,10 @@
 // No entry is ever run as code. A matrix is 1 to 4 rows by 1 to 4 columns. The answer is never a scalar written outside the brackets.
 
 export const MAX_SIDE = 4;
-const MAX_LENGTH = 200;
+/** The most characters one box takes (the grid's maxlength, and the longest entry the build lets a key have). */
+export const MAX_ENTRY_LENGTH = 12;
+/** The whole matrix as text: up to 4 by 4 boxes of MAX_ENTRY_LENGTH, with their separators. Each entry still goes through matches(), with its own 200-character limit. */
+const MAX_LENGTH = 260;
 /** What the grid puts in place of a comma, bar or semicolon typed into one box, so it cannot make a different matrix. */
 const STRAY = '�';
 const NEAR = 1e-9;
@@ -50,6 +53,7 @@ export function serializeMatrix(rows) {
 export function checkMatrixKey(key) {
   const read = readMatrix(key);
   if (!read.ok) throw new Error(`matrix answer key "${key}" cannot be read (${read.reason})`);
+  if (read.rows.some((row) => row.some((entry) => entry.length > MAX_ENTRY_LENGTH))) throw new Error(`matrix answer key "${key}" has an entry longer than ${MAX_ENTRY_LENGTH} characters, which a box in the grid cannot hold`);
   return read.rows;
 }
 
@@ -178,7 +182,8 @@ function slipFor(typed, key, tools) {
   if (typed.length === typed[0].length && !everyEntry(typed, (r, c) => key[r][c], tools) && everyEntry(typed, (r, c) => key[c][r], tools)) {
     return 'Your rows and columns are swapped. Rows run across the page and columns run down: check which way round the entries go.';
   }
-  const factor = commonFactor(typed, key, tools);
+  // The scalar-factor message talks about an inverse and its determinant, so it needs a matrix with at least 2 rows and 2 columns.
+  const factor = typed.length >= 2 && typed[0].length >= 2 ? commonFactor(typed, key, tools) : null;
   if (factor !== null) return 'Every entry is the right one multiplied by the same number. Check the scalar factor: for an inverse, have you divided by the determinant?';
   if (samePieces(typed, key, tools)) return 'You have the right rows, but in the wrong order. Check which row comes first.';
   if (samePieces(columnsOf(typed), columnsOf(key), tools)) return 'You have the right columns, but in the wrong order. Check which column comes first.';

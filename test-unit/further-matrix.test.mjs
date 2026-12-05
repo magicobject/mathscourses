@@ -68,7 +68,7 @@ test('readMatrix: says why not for ragged rows, blank entries, big sizes, long t
   assert.equal(reason('1, 2 | 3, 4 | '), 'empty-cell');
   assert.equal(reason('1,2,3,4,5'), 'too-big');
   assert.equal(reason('1|2|3|4|5'), 'too-big');
-  assert.equal(reason('1'.repeat(201)), 'too-long');
+  assert.equal(reason('1'.repeat(261)), 'too-long');
   assert.equal(reason('1, 2� | 3, 4'), 'bad-character');
 });
 
@@ -237,4 +237,38 @@ test('cell states: null when the typed matrix cannot be read or has another shap
   assert.equal(matrixCellStates('3, -1', [KEY]), null);
   assert.equal(matrixCellStates('3, -1 | 0', [KEY]), null);
   assert.equal(matrixCellStates('', [KEY]), null);
+});
+
+// ---------- E3 review fixes ----------
+
+import { MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
+
+test('the longest entry a box takes is one number, shared by the grid and the build, and a surd like -3sqrt(2)/4 fits', () => {
+  assert.ok(MAX_ENTRY_LENGTH >= '-3sqrt(2)/4'.length);
+  const grid = readFileSync(join(root, 'public/js/book-matrix-grid.mjs'), 'utf8');
+  assert.match(grid, /import \{[^}]*MAX_ENTRY_LENGTH[^}]*\} from '\.\/book-answer-matrix\.mjs/);
+  assert.doesNotMatch(grid, /const MAX_ENTRY_LENGTH\s*=/);
+  assert.doesNotThrow(() => checkMatrixKey('-3sqrt(2)/4, 1 | 0, 1'));
+});
+
+test('the build refuses a key entry longer than a box takes', () => {
+  const long = 'x'.repeat(MAX_ENTRY_LENGTH + 1);
+  assert.throws(() => checkMatrixKey(`${long}, 1 | 0, 1`), /longer than/);
+  assert.throws(() => checkClosedAttributes(`<div class="q" data-mode="matrix" data-rows="1" data-cols="2" data-answers="1, ${long}">`, 'p'), /longer than/);
+});
+
+test('a full 4 by 4 grid of the longest entries can still be answered', () => {
+  const entry = '-3sqrt(2)/4';
+  const text = serializeMatrix(Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => entry)));
+  assert.ok(text.length > 200, 'longer than the ordinary 200-character limit');
+  assert.equal(matrix(text, text), true);
+  assert.equal(readMatrix('1'.repeat(400)).reason, 'too-long');
+});
+
+test('no scalar or determinant message for a 1 by 1, 1 by n or n by 1 answer', () => {
+  assert.equal(matrixNudge('3', ['5']), null);
+  assert.equal(matrixNudge('10', ['5']), null);
+  assert.equal(matrixNudge('2, 4', ['1, 2']), null);
+  assert.equal(matrixNudge('2 | 4', ['1 | 2']), null);
+  assert.match(matrixNudge('6, -2 | 0, 4', [KEY]), /determinant/);
 });
