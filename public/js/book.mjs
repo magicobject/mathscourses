@@ -4,15 +4,15 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket } from './book-answer.mjs?m=48';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge } from './book-answer.mjs?m=49';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=54';
-import { enhanceFaded } from './book-blanks.mjs?m=48';
+import { enhanceFaded } from './book-blanks.mjs?m=49';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=41';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
-import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=39';
+import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=40';
 
 const REVIEW = isReviewMode(window.location.search);
 
@@ -346,7 +346,7 @@ export function enhanceQuestion(q, index) {
     reveal.after(feedback);
   } else {
     const answers = splitList(q.dataset.answers);
-    const mode = q.dataset.mode === 'exact' ? 'exact' : 'value';
+    const mode = parseAnswerMode(q.dataset.mode);
     const options = q.dataset.complete === 'linear' ? { complete: 'linear' } : {}; // "factorise completely": every bracket must be linear
     if (BOOK_ID === 'ks3') options.simplified = true; // KS3: 2x+7*2 and 14(x+1.5) are not simplified
     const wrongs = wrongBox
@@ -361,6 +361,8 @@ export function enhanceQuestion(q, index) {
     });
     const symbols = el('div', { class: 'sym-row', role: 'group', 'aria-label': 'Symbol keys' });
     const symbolList = [['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['%', 'percent']];
+    // A complex answer is typed with i, plus and minus, and a fraction bar: no percent key, and a key for i.
+    if (mode === 'complex') symbolList.splice(0, symbolList.length, ['i', 'the imaginary unit i'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point']);
     if (answers.some((a) => a.includes('^'))) symbolList.push(['^', 'power']);
     if (answers.some((a) => a.includes(':'))) symbolList.push([':', 'colon']);
     // data-keys="n x y + - / ^": a question names its own symbol keys (algebra answers need letters and signs). Single characters only.
@@ -396,7 +398,7 @@ export function enhanceQuestion(q, index) {
       if (matches(value, answers, mode, unitContext, options)) {
         input.readOnly = true;
         success();
-        const commaTip = decimalCommaTip(value, answers);
+        const commaTip = mode === 'complex' ? null : decimalCommaTip(value, answers);
         if (commaTip) feedback.append(` ${commaTip}`);
         return;
       }
@@ -406,7 +408,12 @@ export function enhanceQuestion(q, index) {
       }
       const specific = wrongs.find((w) => matches(value, w.list, mode));
       const rightValue = mode === 'exact' && rightValueWrongForm(value, answers);
-      if (rightValue) {
+      const complexNote = mode === 'complex' ? complexNearly(value, answers) : null; // right value, not written as a + bi
+      if (complexNote) {
+        nearly(specific ? specific.message : complexNote);
+      } else if (mode === 'complex' && !specific) {
+        failure(complexNudge(value, answers) ?? 'Not yet. Write the number as a real part and an i part, like 3 - 2i, then have another go.');
+      } else if (rightValue) {
         nearly(specific ? specific.message : 'Right value! The question wants it in a different form (for example, fully simplified). One more step.');
       } else if (specific) {
         failure(null, specific.message);
@@ -1093,7 +1100,7 @@ function startDiagnostic() {
     const rows = [];
     items.forEach((d, i) => {
       const input = d.querySelector('input');
-      const ok = matches(input.value, splitList(d.dataset.answers), d.dataset.mode === 'exact' ? 'exact' : 'value');
+      const ok = matches(input.value, splitList(d.dataset.answers), parseAnswerMode(d.dataset.mode));
       rows.push({ n: i + 1, ok, typed: input.value.trim(), answer: splitList(d.dataset.answers)[0] });
       if (!ok) wrong.push({ topic: d.dataset.topic, title: d.dataset.title, layer: Number(d.dataset.layer) });
     });

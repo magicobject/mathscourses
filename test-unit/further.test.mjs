@@ -152,7 +152,7 @@ test('renderPartList lists one part\'s topics, linking live ones and marking the
 // ---------- closed answer modes and question types ----------
 
 test('the closed sets are exactly what the readers in public/js understand today', () => {
-  assert.deepEqual([...ANSWER_MODES], ['value', 'exact']);
+  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex']);
   assert.deepEqual([...QUESTION_TYPES], ['mc', 'show']);
 });
 
@@ -162,7 +162,6 @@ test('checkClosedAttributes accepts known modes and types', () => {
 
 test('checkClosedAttributes fails the build on a misspelt or not-yet-supported mode or type', () => {
   assert.throws(() => checkClosedAttributes('<div class="q" data-mode="exat">', 'page-x'), /page-x: data-mode="exat"/);
-  assert.throws(() => checkClosedAttributes('<div class="q" data-mode="complex">', 'p'), /data-mode="complex"/);
   assert.throws(() => checkClosedAttributes('<div class="q" data-mode="matrix">', 'p'), /data-mode="matrix"/);
   assert.throws(() => checkClosedAttributes('<div class="q" data-type="multiple">', 'page-y'), /page-y: data-type="multiple"/);
   assert.throws(() => checkClosedAttributes('<span data-mode="">', 'p'), /data-mode=""/);

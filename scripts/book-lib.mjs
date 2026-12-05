@@ -2,6 +2,10 @@
 // here so test-unit/book-lib.test.mjs can exercise every function directly.
 
 import { expandMath, mathToLinear, toLinear } from './book-math.mjs';
+import { ANSWER_MODES } from '../public/js/book-answer.mjs';
+import { checkComplexKey } from '../public/js/book-answer-complex.mjs';
+
+export { ANSWER_MODES };
 
 export const STRAND_CLASS = { n: 'number', a: 'algebra', r: 'ratio', g: 'geometry', p: 'probability', s: 'statistics' };
 // A book with its own strands (the A-level book) uses the strand id as the class name directly.
@@ -115,10 +119,10 @@ export function expandInline(html, { glossaryById, usage, page }) {
     });
 }
 
-// The answer modes and question types the book's scripts understand. They are CLOSED sets: the readers in public/js
-// treat anything else as the ordinary mode or type, so a misspelt `data-mode="exat"` would mark answers the wrong way
-// with no error. checkClosedAttributes() fails the build instead. Add a value here only when the readers support it.
-export const ANSWER_MODES = Object.freeze(['value', 'exact']);
+// The answer modes (ANSWER_MODES, defined with the code that marks them in public/js/book-answer.mjs) and question types
+// the book's scripts understand. They are CLOSED sets: the readers in public/js throw on an unknown mode (parseAnswerMode)
+// and the type readers treat anything else as the ordinary type, so a misspelt `data-mode="exat"` or `data-type` must never
+// reach them. checkClosedAttributes() fails the build instead. Add a value only when the readers support it.
 export const QUESTION_TYPES = Object.freeze(['mc', 'show']);
 // A manipulative (an element with `data-manip`, such as the KS3 algebra tiles) owns its own `data-mode`: a closed set too.
 export const MANIP_MODES = Object.freeze(['count']);
@@ -142,6 +146,12 @@ export function checkClosedAttributes(html, where) {
     if (mode !== undefined) {
       const allowed = attributeValue(tag, 'data-manip') !== undefined ? MANIP_MODES : ANSWER_MODES;
       if (!allowed.includes(mode)) throw new Error(`${where}: data-mode="${mode}" is not one of ${allowed.join(', ')}`);
+      // A complex key is read here with the runtime parser, so a key a student could never match fails the build, not the page.
+      if (mode === 'complex' && attributeValue(tag, 'data-manip') === undefined) {
+        for (const key of (attributeValue(tag, 'data-answers') ?? '').split(';').map((k) => k.trim()).filter(Boolean)) {
+          try { checkComplexKey(key); } catch (error) { throw new Error(`${where}: ${error.message}`); }
+        }
+      }
     }
     const type = attributeValue(tag, 'data-type');
     if (type !== undefined && !QUESTION_TYPES.includes(type)) {

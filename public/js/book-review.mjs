@@ -3,6 +3,8 @@
 // open at once. For checking the book (and printing it for a colleague), not for
 // students. It reads the address only: nothing is stored, sent or changed.
 
+import { parseAnswerMode } from './book-answer.mjs?m=49';
+
 export function isReviewMode(search) {
   try {
     return new URLSearchParams(search).get('review') === '1';
@@ -20,7 +22,7 @@ export function answerSummary(q) {
   if (q.dataset.type === 'show') return 'Marked against the mark scheme below.';
   const answers = (q.dataset.answers ?? '').split('|').map((a) => a.trim()).filter(Boolean);
   if (!answers.length) return '';
-  const how = q.dataset.mode === 'exact' ? 'exact form required' : 'any equal value accepted';
+  const how = { value: 'any equal value accepted', exact: 'exact form required', complex: 'a complex number a + bi, in any order' }[parseAnswerMode(q.dataset.mode)];
   return `Keyed answer: ${answers.join('  or  ')} (${how})`;
 }
 

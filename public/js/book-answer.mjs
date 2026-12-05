@@ -1,10 +1,29 @@
 // Answer checking for the GCSE book. Pure functions with no DOM access, so
 // test-unit/book-answer.test.mjs can test every rule directly.
 //
-// Two modes (set per question with data-mode):
-//   value  accept anything numerically equal: 3/4, 6/8, 0.75 and 75% all match 3/4
-//   exact  accept only the same written form: 6/8 does NOT match 3/4 (used for "simplify")
+// Answer modes (set per question with data-mode; ANSWER_MODES is the closed list, parseAnswerMode reads one):
+//   value    accept anything numerically equal: 3/4, 6/8, 0.75 and 75% all match 3/4
+//   exact    accept only the same written form: 6/8 does NOT match 3/4 (used for "simplify")
+//   complex  a complex number as a + bi (Further Pure): the rules are in book-answer-complex.mjs, which matches() calls ONLY for this mode
 // Non-numeric answers (such as 6x-1) are compared as normalised text.
+
+import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=1';
+
+/** Every answer mode a question may name. A CLOSED list: add a mode here only together with the code that marks it. */
+export const ANSWER_MODES = Object.freeze(['value', 'exact', 'complex']);
+
+/**
+ * The answer mode a data-mode attribute names. No attribute (undefined or null, as dataset gives) is the ordinary 'value' mode;
+ * anything else must be in ANSWER_MODES, and an unknown name throws, so a misspelt mode can never quietly mark as 'value'.
+ * An empty data-mode="" is unknown too.
+ * @param {string | null | undefined} attributeValue the data-mode attribute
+ */
+export function parseAnswerMode(attributeValue) {
+  if (attributeValue === undefined || attributeValue === null) return 'value';
+  const mode = ANSWER_MODES.find((known) => known === attributeValue);
+  if (mode === undefined) throw new Error(`Unknown answer mode data-mode="${attributeValue}": it must be one of ${ANSWER_MODES.join(', ')}`);
+  return mode;
+}
 
 const MINUS = /[−–—]/g;
 const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²|km2|cm²|cm\^2|cm2|m²|m\^2|m2|litres?|ml|cm|mm|km|kg|m|g|l|degrees|deg|°c|°)$/;
@@ -436,6 +455,7 @@ function intervalAsInequality(text, list) {
  */
 export function matches(input, answers, mode = 'value', context = '', options = {}) {
   if (String(input).length > 200) return false;
+  if (mode === 'complex') return matchesComplex(input, answers, close); // only a question that says so; never because an answer contains "i"
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
   let typed = String(input).replace(/^(\s*-?)\.(?=\d)/, (_, sign) => `${sign}0.`); // ".985" is 0.985
   if (typed.trim() === '') return false;
@@ -919,6 +939,12 @@ function digitsSwapped(typed, list) {
     return an !== null && !close(n, an) && digits(a).length >= 2 && new Set(digits(a)).size > 1 && digits(typed) !== digits(a) && sorted(typed) === sorted(a);
   });
 }
+
+/** For a data-mode="complex" question: the "Right value! ... a + bi" message for a right answer in the wrong form, or null. */
+export const complexNearly = (input, answers) => complexNearlyMessage(input, answers, close);
+
+/** For a data-mode="complex" question: a nudge for a wrong answer (sign of the i part, parts swapped, a pair ...), or null. */
+export const complexNudge = (input, answers) => complexFeedback(input, answers, close);
 
 /** feedbackFor, but never empty: the wording to use where no step-by-step nudge is wanted (for example a timed set). */
 export function feedbackOrDefault(input, answers, context = '') {
