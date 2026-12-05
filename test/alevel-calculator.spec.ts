@@ -214,13 +214,24 @@ test.describe('the open keypad leaves the work in view', () => {
     await q.locator('.q-input').scrollIntoViewIfNeeded();
     await q.locator('.q-input').focus();
     await fab(page).click();
-    const box = (await panel(page).boundingBox())!;
-    expect(box.height).toBeLessThanOrEqual(520);
-    const text = (await q.locator('.qtext').boundingBox())!;
-    expect(text.y).toBeGreaterThanOrEqual(0);
-    expect(text.y + text.height, 'the question text is above the keypad').toBeLessThanOrEqual(box.y);
-    const pad = await page.evaluate(() => parseFloat(document.body.style.paddingBottom));
-    expect(pad).toBeGreaterThanOrEqual(box.height - 1);
+    // The page reacts to the sheet opening (padding, then scrolling the question clear) a moment later: on a busy machine that
+    // can be after the click returns. Poll until the layout has settled, then require exactly the same things as before.
+    await expect.poll(async () => {
+      const box = (await panel(page).boundingBox())!;
+      const text = (await q.locator('.qtext').boundingBox())!;
+      const pad = await page.evaluate(() => parseFloat(document.body.style.paddingBottom));
+      return {
+        sheetIsCompact: box.height <= 520,
+        questionStartsOnScreen: text.y >= 0,
+        questionIsAboveKeypad: text.y + text.height <= box.y,
+        pageScrollsClearOfSheet: pad >= box.height - 1,
+      };
+    }, 'the sheet is compact, the question sits above it and the page scrolls clear of it').toEqual({
+      sheetIsCompact: true,
+      questionStartsOnScreen: true,
+      questionIsAboveKeypad: true,
+      pageScrollsClearOfSheet: true,
+    });
     await key(page, 'Close calculator').click();
     expect(await page.evaluate(() => document.body.style.paddingBottom)).toBe('');
   });

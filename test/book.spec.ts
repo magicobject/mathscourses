@@ -4,8 +4,10 @@ import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { BOOK_PAGES, BOOK_TOPICS } from './support/book-pages';
 import { ALEVEL_PAGES } from './support/alevel-pages';
+import { inChunks } from './support/chunks';
 
 const PUBLIC = join(__dirname, '..', 'public');
+const BOOK_CRAWL_PARTS = 8;
 
 test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
   test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', async ({ page }) => {
@@ -81,51 +83,56 @@ test.describe('the book is well formed', () => {
     await expect(page.locator('h1')).toHaveText(/built from the ground up/i);
   });
 
-  test('every internal link and every #anchor on every book page resolves', async ({ page, request }) => {
-    test.setTimeout(180_000); // walks every book page, so the allowance grows with the book
-    const checked = new Set<string>();
-    // The A-level hub, guide and topic pages are checked too: a skip link whose #id was cut short once went nowhere.
-    for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES]) {
-      await page.goto(bookPage.path);
-      const hrefs = await page.$$eval('a[href]', (anchors) => anchors.map((a) => (a as HTMLAnchorElement).href));
-      for (const href of hrefs) {
-        const url = new URL(href);
-        if (url.hostname !== 'localhost') continue; // tel:, mailto: and https: are not served here
-        const key = url.pathname + url.hash;
-        if (checked.has(key)) continue;
-        checked.add(key);
-        const response = await request.get(url.pathname);
-        expect(response.status(), `${bookPage.path} -> ${key}`).toBe(200);
-        if (url.hash.length > 1) {
-          const body = await response.text();
-          expect(body, `${bookPage.path} -> ${key} (no such id)`).toContain(`id="${url.hash.slice(1)}"`);
+  // The three checks that visit every book page are split into equal parts, one test each, so every part has its own timeout
+  // and runs on its own worker: one test walking every page timed out on a busy machine.
+  // The A-level hub, guide and topic pages are crawled too: a skip link whose #id was cut short once went nowhere.
+  for (const chunk of inChunks([...BOOK_PAGES, ...ALEVEL_PAGES], BOOK_CRAWL_PARTS)) {
+    test(`every internal link and every #anchor on the book pages resolves (${chunk.label})`, async ({ page, request }) => {
+      const checked = new Set<string>();
+      for (const bookPage of chunk.items) {
+        await page.goto(bookPage.path);
+        const hrefs = await page.$$eval('a[href]', (anchors) => anchors.map((a) => (a as HTMLAnchorElement).href));
+        for (const href of hrefs) {
+          const url = new URL(href);
+          if (url.hostname !== 'localhost') continue; // tel:, mailto: and https: are not served here
+          const key = url.pathname + url.hash;
+          if (checked.has(key)) continue;
+          checked.add(key);
+          const response = await request.get(url.pathname);
+          expect(response.status(), `${bookPage.path} -> ${key}`).toBe(200);
+          if (url.hash.length > 1) {
+            const body = await response.text();
+            expect(body, `${bookPage.path} -> ${key} (no such id)`).toContain(`id="${url.hash.slice(1)}"`);
+          }
         }
       }
-    }
-  });
-
-  test('headings never skip a level', async ({ page }) => {
-    test.setTimeout(180_000); // walks every book page, so the allowance grows with the book
-    for (const bookPage of BOOK_PAGES) {
-      await page.goto(bookPage.path);
-      const levels = await page.$$eval('main h1,main h2,main h3,main h4,main h5,main h6', (hs) => hs.map((h) => Number(h.tagName[1])));
-      expect(levels[0], `${bookPage.path} starts at h1`).toBe(1);
-      levels.forEach((level, i) => {
-        if (i > 0) expect(level - levels[i - 1], `${bookPage.path}: heading ${i + 1}`).toBeLessThanOrEqual(1);
-      });
-    }
-  });
-
-  test('every page loads its script without console errors', async ({ page }) => {
-    test.setTimeout(180_000); // walks every book page, so the allowance grows with the book
-    const problems: string[] = [];
-    page.on('pageerror', (e) => problems.push(String(e)));
-    page.on('console', (m) => {
-      if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) problems.push(m.text());
     });
-    for (const bookPage of BOOK_PAGES) await page.goto(bookPage.path);
-    expect(problems).toEqual([]);
-  });
+  }
+
+  for (const chunk of inChunks(BOOK_PAGES, BOOK_CRAWL_PARTS)) {
+    test(`headings never skip a level (${chunk.label})`, async ({ page }) => {
+      for (const bookPage of chunk.items) {
+        await page.goto(bookPage.path);
+        const levels = await page.$$eval('main h1,main h2,main h3,main h4,main h5,main h6', (hs) => hs.map((h) => Number(h.tagName[1])));
+        expect(levels[0], `${bookPage.path} starts at h1`).toBe(1);
+        levels.forEach((level, i) => {
+          if (i > 0) expect(level - levels[i - 1], `${bookPage.path}: heading ${i + 1}`).toBeLessThanOrEqual(1);
+        });
+      }
+    });
+  }
+
+  for (const chunk of inChunks(BOOK_PAGES, BOOK_CRAWL_PARTS)) {
+    test(`every page loads its script without console errors (${chunk.label})`, async ({ page }) => {
+      const problems: string[] = [];
+      page.on('pageerror', (e) => problems.push(String(e)));
+      page.on('console', (m) => {
+        if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) problems.push(m.text());
+      });
+      for (const bookPage of chunk.items) await page.goto(bookPage.path);
+      expect(problems).toEqual([]);
+    });
+  }
 
   test('the pyramid shows the live topics as links, the planned ones as "coming soon", base layer last', async ({ page }) => {
     await page.goto('/courses/gcse/');
