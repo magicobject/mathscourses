@@ -54,8 +54,9 @@ test('the privacy page says what is collected, who else handles it, how long it 
     'stored only on your own device',
     'kept for 90 days',
     'ico.org.uk',
-    'is run by one person, its owner, who is responsible',
-    'switched off for now, so nothing you type is sent',
+    'The data controller for this site is',
+    'who is responsible for the information described on this page',
+    'switched off for now, so nothing you type there is sent',
   ];
   for (const line of lines) assert.ok(privacyText.includes(line), `missing: ${line}`);
 });

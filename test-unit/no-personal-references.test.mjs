@@ -23,9 +23,15 @@ export const FORBIDDEN_TERMS = [
   ['herefordshire', /herefordshire/i],
 ];
 
-// The only allowed hit: the GitHub owner name in package.json's repository URLs (the account that owns the repo).
-// It matches none of the terms above, so the allowlist is empty today; add an entry as [file, term] only for config.
-export const ALLOWLIST = [];
+// Decision (5 Dec 2026): the privacy page names the data controller, and nowhere else does. That is the one allowed
+// hit: the term "wright", in the privacy page's source and its built page, on the line that holds exactly the controller
+// sentence below. Each entry is [file, term, the text the line must contain]. Never add another.
+export const CONTROLLER_NAME = 'Gregory Wright';
+export const CONTROLLER_SENTENCE = `The data controller for this site is ${CONTROLLER_NAME}, who is responsible for the information described on this page.`;
+export const ALLOWLIST = [
+  ['src/pages/privacy.html', 'wright', CONTROLLER_SENTENCE],
+  ['public/privacy.html', 'wright', CONTROLLER_SENTENCE],
+];
 
 const SCANNED = ['src', 'templates', 'docs', 'scripts', 'worker', 'test', 'test-unit', 'public', '.github'];
 const ROOT_FILES = ['package.json', 'wrangler.json', 'site.config.mjs', 'README.md', 'CLAUDE.md', 'playwright.config.ts', 'tsconfig.json'];
@@ -53,7 +59,7 @@ test('no source, doc, script, Worker, test or built file mentions the author or 
     const lines = readFileSync(file, 'utf8').split(/\r?\n/);
     lines.forEach((line, index) => {
       for (const [term, pattern] of FORBIDDEN_TERMS) {
-        if (pattern.test(line) && !ALLOWLIST.some(([f, t]) => f === relative && t === term)) hits.push(`${relative}:${index + 1} [${term}] ${line.trim().slice(0, 100)}`);
+        if (pattern.test(line) && !ALLOWLIST.some(([f, t, mustContain]) => f === relative && t === term && line.includes(mustContain))) hits.push(`${relative}:${index + 1} [${term}] ${line.trim().slice(0, 100)}`);
       }
     });
   }
@@ -73,4 +79,25 @@ test('the recordings manifests carry no personal reference either', () => {
 test('the scan really covers the built pages (so a hit in public/*.html would be caught)', () => {
   const built = filesToScan().filter((f) => f.endsWith('index.html') && f.includes('public'));
   assert.ok(built.length > 0, 'run npm run build first');
+});
+
+// ---------- the one allowed exception (R1, decision 5 Dec 2026) ----------
+
+test('the allowlist is only the term "wright", on the controller sentence, in the privacy page and its built page', () => {
+  assert.deepEqual(ALLOWLIST, [
+    ['src/pages/privacy.html', 'wright', CONTROLLER_SENTENCE],
+    ['public/privacy.html', 'wright', CONTROLLER_SENTENCE],
+  ]);
+});
+
+test('the controller is named exactly once on the site, on the privacy page, and nowhere in the repo but its source', () => {
+  const counts = {};
+  for (const file of filesToScan()) {
+    if (file.endsWith('no-personal-references.test.mjs')) continue;
+    const found = readFileSync(file, 'utf8').split(CONTROLLER_NAME).length - 1;
+    if (found > 0) counts[relativePath(ROOT, file).split(sep).join('/')] = found;
+  }
+  assert.deepEqual(counts, { 'src/pages/privacy.html': 1, 'public/privacy.html': 1 });
+  const builtPrivacy = readFileSync(join(ROOT, 'public/privacy.html'), 'utf8');
+  assert.ok(builtPrivacy.includes(`<p>${CONTROLLER_SENTENCE}</p>`), 'the exact controller sentence is on the built privacy page');
 });

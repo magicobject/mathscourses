@@ -4,14 +4,16 @@
 // Fail closed: a missing switch, secret or number, or a dependency that errors, means "nothing is sent or counted".
 // Every response is JSON with the Worker's own headers (the site's _headers file does not apply to Worker replies),
 // echoes nothing from the request, and the Worker writes exactly one fixed log line per request.
-import { ALLOWED_HOSTNAMES, FEEDBACK_BODY_MAX_BYTES, MAX_BOX_CODE_POINTS } from './limits.mjs';
+import {
+  ALLOWED_HOSTNAMES, CONTACT_BODY_MAX_BYTES, CONTACT_MESSAGE_MAX_CODE_POINTS, FEEDBACK_BODY_MAX_BYTES, MAX_BOX_CODE_POINTS,
+} from './limits.mjs';
 import { checkTicket, issueTicket, makeAddressKey } from './crypto.ts';
-import { buildCapAlertEmail, buildFeedbackEmail, looksLikeSingleAddress } from './email.ts';
+import { buildCapAlertEmail, buildContactEmail, buildFeedbackEmail, looksLikeSingleAddress } from './email.ts';
 import { parseStrictJson } from './strict-json.ts';
 import { utcDayOf } from './quota-logic.ts';
 import { parsePositiveWholeNumber } from './rating-logic.ts';
-import { findPersonalDetailsInAny } from './personal-details.mjs';
-import { hasSomeText, parseFeedbackBody, parseRatingBody } from './validate.ts';
+import { findPersonalDetails, findPersonalDetailsInAny } from './personal-details.mjs';
+import { hasSomeText, parseContactBody, parseFeedbackBody, parseRatingBody } from './validate.ts';
 import type {
   Dependencies, FeedbackSettings, LogErrorCode, LogLine, LogOutcome, PageEntry, PageList, RateLimiter,
 } from './types.ts';
@@ -28,7 +30,7 @@ const RESPONSE_HEADERS: Readonly<Record<string, string>> = {
 
 /** The fixed answers the note route and ticket route give. Nothing from the request is ever put in a body. */
 type NoteStatus = 'sent' | 'invalid' | 'refused' | 'not-found' | 'method-not-allowed' | 'ticket-expired' | 'too-large'
-  | 'unsupported-type' | 'rate-limited' | 'paused' | 'error' | 'personal-details';
+  | 'unsupported-type' | 'rate-limited' | 'paused' | 'error' | 'personal-details' | 'bad-reply-address';
 /** The only four answers the rating route ever gives (spec A7). */
 type RatingStatus = 'counted' | 'paused' | 'refused' | 'error';
 
@@ -128,7 +130,9 @@ export async function handleFeedbackRequest(request: Request, settings: Feedback
 
   // On any host but the live site, behave exactly as if both switches were off (nothing is sent or counted).
   const hostIsAllowed = (ALLOWED_HOSTNAMES as readonly string[]).includes(url.hostname);
-  const effectiveSettings: FeedbackSettings = hostIsAllowed ? settings : { ...settings, feedbackEnabled: undefined, ratingEnabled: undefined };
+  const effectiveSettings: FeedbackSettings = hostIsAllowed
+    ? settings
+    : { ...settings, feedbackEnabled: undefined, ratingEnabled: undefined, contactEnabled: undefined };
 
   let verdict: Verdict;
   try {
@@ -155,6 +159,8 @@ async function route(request: Request, url: URL, settings: FeedbackSettings, dep
   const path = url.pathname;
   if (path === '/api/feedback') return postNote(request, url, settings, dependencies);
   if (path === '/api/feedback/ticket') return getTicket(request, url, settings, dependencies);
+  if (path === '/api/contact') return postContact(request, url, settings, dependencies);
+  if (path === '/api/contact/ticket') return getContactTicket(request, url, settings, dependencies);
   if (path === '/api/rating') return postRating(request, url, settings, dependencies);
   if (path.startsWith('/api/rating/')) return ratingVerdict(404, 'refused', 'refused', 'not-found');
   return noteVerdict(404, 'not-found', 'refused', 'not-found');
@@ -230,6 +236,77 @@ async function postNote(request: Request, url: URL, settings: FeedbackSettings, 
   if (quotaOutcome === 'capReached') return noteVerdict(503, 'paused', 'paused', 'cap');
 
   const sent = await trySend(dependencies, buildFeedbackEmail(body, page, feedbackTo, new Date(nowMs)));
+  return sent ? noteVerdict(202, 'sent', 'sent', 'none') : noteVerdict(503, 'error', 'error', 'send-failed');
+}
+
+/** The contact page's ticket: the same signed "made at this time" ticket as the notes, but behind the contact page's own switch. */
+async function getContactTicket(request: Request, url: URL, settings: FeedbackSettings, dependencies: Dependencies): Promise<Verdict> {
+  if (request.method !== 'GET') return noteVerdict(405, 'method-not-allowed', 'refused', 'method', 'GET');
+  if (!isEnabled(settings.contactEnabled)) return noteVerdict(503, 'paused', 'paused', 'kill-switch');
+  if (!isSameOrigin(request, url, false)) return noteVerdict(403, 'refused', 'refused', 'origin');
+  if (settings.ticketKey === undefined || settings.ticketKey === '') return noteVerdict(503, 'error', 'error', 'config');
+  const ticket = await issueTicket(settings.ticketKey, dependencies.now());
+  return { httpStatus: 200, body: { ticket }, outcome: 'ticket', errorCode: 'none' };
+}
+
+/**
+ * One contact message. It follows the notes route step for step, but uses only the contact page's own switch, recipient,
+ * limiter and counter. Nothing the visitor typed reaches the email's from, to or subject (see buildContactEmail).
+ */
+async function postContact(request: Request, url: URL, settings: FeedbackSettings, dependencies: Dependencies): Promise<Verdict> {
+  if (request.method !== 'POST') return noteVerdict(405, 'method-not-allowed', 'refused', 'method', 'POST');
+  if (!isEnabled(settings.contactEnabled)) return noteVerdict(503, 'paused', 'paused', 'kill-switch');
+  if (!isSameOrigin(request, url, true)) return noteVerdict(403, 'refused', 'refused', 'origin');
+  if (!isJsonContentType(request)) return noteVerdict(415, 'unsupported-type', 'refused', 'content-type');
+  const { ticketKey, ticketKeyPrevious, ipHashKey, contactTo } = settings;
+  if (!ticketKey || !ipHashKey || !looksLikeSingleAddress(contactTo)) return noteVerdict(503, 'error', 'error', 'config');
+
+  const bodyRead = await readBodyText(request, CONTACT_BODY_MAX_BYTES);
+  if (bodyRead.kind === 'tooLarge') return noteVerdict(413, 'too-large', 'refused', 'too-large');
+  if (bodyRead.kind === 'unreadable') return noteVerdict(400, 'invalid', 'refused', 'bad-json');
+  const json = parseStrictJson(bodyRead.text);
+  if (!json.ok) return noteVerdict(400, 'invalid', 'refused', 'bad-json');
+  const parsed = parseContactBody(json.value);
+  if (!parsed.ok) {
+    return parsed.reason === 'bad-reply-address'
+      ? noteVerdict(400, 'bad-reply-address', 'refused', 'bad-reply-address')
+      : noteVerdict(400, 'invalid', 'refused', 'invalid');
+  }
+  const body = parsed.value;
+
+  const nowMs = dependencies.now();
+  const ticketCheck = await checkTicket(body.ticket, ticketKey, ticketKeyPrevious || undefined, nowMs);
+  if (ticketCheck === 'tooOld') return noteVerdict(409, 'ticket-expired', 'refused', 'bad-ticket');
+  if (ticketCheck !== 'ok') return noteVerdict(202, 'sent', 'dropped', 'bad-ticket'); // a silent drop: bots learn nothing
+  if (body.trap !== '') return noteVerdict(202, 'sent', 'dropped', 'honeypot');
+
+  // As for notes: text far longer than the limit once normalised is refused before any matching, so the screen's work is bounded.
+  if (body.message.normalize('NFKC').length > 2 * CONTACT_MESSAGE_MAX_CODE_POINTS) return noteVerdict(400, 'invalid', 'refused', 'invalid');
+
+  // The message is screened like a note: refused whole, never redacted, and never said, logged or echoed. The reply
+  // address is not screened (it is meant to be an email address) but it has already passed the strict check above.
+  if (findPersonalDetails(body.message) !== null) return noteVerdict(422, 'personal-details', 'refused', 'personal-details');
+
+  const address = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const addressKey = await makeAddressKey(ipHashKey, utcDayOf(nowMs), address);
+  const burst = await checkWithLimiter(dependencies.contactLimiter, addressKey);
+  if (burst === 'unavailable') return noteVerdict(503, 'error', 'error', 'limiter-unavailable');
+  if (burst === 'limited') return noteVerdict(429, 'rate-limited', 'refused', 'rate-limited');
+
+  let quotaOutcome: Awaited<ReturnType<Dependencies['contactQuota']['admit']>>;
+  try {
+    quotaOutcome = await dependencies.contactQuota.admit(nowMs);
+  } catch {
+    quotaOutcome = 'unavailable';
+  }
+  if (quotaOutcome === 'unavailable') return noteVerdict(503, 'error', 'error', 'quota-unavailable');
+  if (quotaOutcome === 'capReachedAlertDue') {
+    await trySend(dependencies, buildCapAlertEmail('contact', contactTo, utcDayOf(nowMs)));
+    return noteVerdict(503, 'paused', 'paused', 'cap');
+  }
+  if (quotaOutcome === 'capReached') return noteVerdict(503, 'paused', 'paused', 'cap');
+
+  const sent = await trySend(dependencies, buildContactEmail(body, contactTo, new Date(nowMs)));
   return sent ? noteVerdict(202, 'sent', 'sent', 'none') : noteVerdict(503, 'error', 'error', 'send-failed');
 }
 

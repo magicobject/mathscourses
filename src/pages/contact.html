@@ -1,0 +1,48 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h1>Contact us</h1>
+      <p class="lead">Write to the person who runs this site. You can ask a question, report a problem, or ask about your own information.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><b>If you are under 13, please ask a parent, carer or teacher to send this for you.</b></p>
+    <p>Please don't put your name, school or address in the message.</p>
+    <p>If something is worrying you or you feel unsafe, please tell a grown-up you trust, like a teacher or someone at home. You can also contact Childline.</p>
+    <p>We use what you send only to answer you. <a href="privacy.html">What we keep</a></p>
+    <noscript>
+      <p><b>This page needs JavaScript to send a message, and it is switched off in your browser.</b> Please turn it on and try again, or try again later. You do not have to use this page: a request about your own information can be made in any way you like.</p>
+    </noscript>
+  </div>
+</section>
+
+<section class="page-feedback" data-contact-form aria-label="Contact form" data-max="{{CONTACT_MAX_CODE_POINTS}}" data-wait-ms="{{CONTACT_WAIT_MS}}" data-screen-src="{{BASE}}js/personal-details.mjs?v={{BUILD_ID}}" data-reply-src="{{BASE}}js/reply-address.mjs?v={{BUILD_ID}}" hidden>
+  <div class="pf-wrap">
+    <div class="pf-body" id="cf-body">
+      <div class="pf-field">
+        <label for="cf-topic">What is this about?</label>
+        <select id="cf-topic">
+          <option value="" selected>Choose one</option>
+{{CONTACT_TOPIC_OPTIONS}}
+        </select>
+      </div>
+      <div class="pf-field">
+        <label for="cf-message">Your message</label>
+        <textarea id="cf-message" rows="6" autocomplete="off" aria-describedby="cf-message-count"></textarea>
+        <span class="pf-count" id="cf-message-count">0 of {{CONTACT_MAX_CODE_POINTS}}</span>
+      </div>
+      <div class="pf-field">
+        <label for="cf-reply">Your email address, only if you want a reply. We use it only to reply to you.</label>
+        <input type="email" id="cf-reply" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254">
+      </div>
+      <div class="pf-trap" aria-hidden="true"><input type="text" id="cf-reference" name="cf-reference" tabindex="-1" autocomplete="off"></div>
+      <p class="pf-error" id="cf-error" role="alert"></p>
+      <button type="button" class="pf-send" id="cf-send">Send</button>
+      <p class="pf-status" id="cf-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>

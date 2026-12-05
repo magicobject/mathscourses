@@ -31,9 +31,11 @@ import {
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
-import { copyPersonalDetailsScreen, writeFeedbackPageList } from './feedback-pages.mjs';
+import { copyPersonalDetailsScreen, copyReplyAddressCheck, writeFeedbackPageList } from './feedback-pages.mjs';
 import { writeSiteSwitchFiles } from './site-switch.mjs';
 import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
+import { fillContactRoute } from './privacy-contact.mjs';
+import { fillContactPage } from './contact-page.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -246,6 +248,9 @@ for (const page of ordered) {
     : merged.keyTopic
     ? renderAnswerKey(graph.get(merged.keyTopic) ?? PAPERS.find((p) => p.id === merged.keyTopic), read(`src/pages/courses/gcse/${merged.keyTopic}.html`))
     : read(`src/pages/${merged.slug}.html`).trimEnd();
+  // The privacy page's route to the contact page depends on the contact page's own go-live gate.
+  if (merged.slug === 'privacy') content = fillContactRoute(content);
+  if (merged.slug === 'contact') content = fillContactPage(content);
   if (isBook && !merged.keyTopic && !merged.lessonHtml) {
     content = renderBookContent(merged, content);
     if (merged.book === 'glossary') {
@@ -282,5 +287,6 @@ await import('./build-ks3.mjs');
 // The list of pages that have the feedback form, for the Worker (bundled into it, never served).
 writeFeedbackPageList(root);
 copyPersonalDetailsScreen(root);
+copyReplyAddressCheck(root);
 writeSiteSwitchFiles(root); // public/robots.txt and public/_headers, from the go-live switch in site.config.mjs
 checkBuiltPrivacyPage(root); // fails the build if the site is live and the privacy page still has a placeholder

@@ -282,3 +282,20 @@ Review again when: the retention period changes, anyone else may read notes, a n
 10. Whether a "remembers I rated" entry on the device needs any treatment under cookie and similar-technology rules.
 11. The rating counts' retention.
 12. The privacy wording, controller name, contact route and ICO complaint line.
+
+---
+
+## 12. Addendum: the contact page (5 Dec 2026)
+
+The contact page (`/contact.html`, `POST /api/contact`) is a second way for a visitor to send us words, so this assessment covers it too. Design: security-architect PASS with conditions C1 to C9. It collects a topic, a message, an optional reply address typed by the visitor, and the hour it arrived. It asks for no name, age, phone number or school. It is emailed to the controller named on the privacy page and stored nowhere on the site. It has its own go-live gate, so it sends nothing until the security-engineer release check passes.
+
+Lawful basis: Article 6(1)(c) for a request about the sender's own information (a rights request); Article 6(1)(f) for any other message. Retention: general messages 90 days after the last message either way; rights requests and our replies 12 months after closing.
+
+### Handling rule (condition C7)
+
+1. A message is never attributed or quoted outside the inbox: not on the site, in a changelog, in a pull request or to a third party.
+2. Assume the reply address may belong to someone other than the sender (it is typed and never checked) and that a stranger may read any reply. So the first reply contains no personal data: no name, no detail of the message beyond the topic, nothing from our records.
+3. Disclose or change information about a person only after verifying that they are that person, using something that does not travel in the same email thread. If it cannot be verified, say so and disclose nothing.
+4. A message from or about a child that raises a safeguarding worry is dealt with under section 8, not by the steps above.
+5. Keep to the retention periods above, and delete a message that holds personal details we did not need as soon as it is read.
+
