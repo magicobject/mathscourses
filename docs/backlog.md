@@ -85,7 +85,7 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 5. **Cap Playwright workers** and add a "quick" and a "full" script.
 6. Flaky under load, to be hardened: `alevel-calculator.spec.ts:210` (phone sheet), `book.spec.ts` internal-link crawl (timeout 3 min), axe timeouts, the `config.webServer` 90 s start-up.
 7. The hand-kept `?m=` cache-bust numbers in `book.mjs` and `book-blanks.mjs` conflict whenever two PRs touch the engine; make the token automatic (a build hash).
-8. **Done here (5 Dec 2026):** merged worktrees and local branches removed (the old WrightMaths checkout still has its own). Clean up the merged agent worktrees under `.claude/worktrees` (about 40 folders) and the stale local branches; `.claude/worktrees` is large and every folder holds its own `node_modules`.
+8. **Done here (5 Dec 2026):** merged worktrees and local branches removed. Clean up the merged agent worktrees under `.claude/worktrees` (about 40 folders) and the stale local branches; `.claude/worktrees` is large and every folder holds its own `node_modules`.
 9. `secret-guard` blocks commands containing globs such as `test-unit/*.test.mjs` or some `sed`/`python` strings: it has cost several retries. Tighten its matching so only real secret-file names trip it (the owner's call: it is a safety hook).
 10. `tsc --noEmit` reports errors in older specs (TS7016, TS2307: `.mjs` imports without declarations). Add a `.d.mts` shim or `allowJs` so typecheck is useful.
 
