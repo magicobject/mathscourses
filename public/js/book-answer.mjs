@@ -6,13 +6,16 @@
 //   exact    accept only the same written form: 6/8 does NOT match 3/4 (used for "simplify")
 //   complex  a complex number as a + bi (Further Pure): the rules are in book-answer-complex.mjs, which matches() calls ONLY for this mode
 //   matrix   a matrix, one entry per box of the answer grid, written "3, -1 | 0, 2" (Further Pure): the rules are in book-answer-matrix.mjs, reached ONLY by this mode
+//   modarg   the modulus and argument of a complex number, as (r, theta), r(cos theta + i sin theta) or r e^(i theta) (Further Pure): the rules are in
+//            book-answer-modarg.mjs, reached ONLY by this mode. The question's unit, range and what it asks for come in through `options` (modArgOptions).
 // Non-numeric answers (such as 6x-1) are compared as normalised text.
 
 import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=3';
 import * as matrixAnswer from './book-answer-matrix.mjs?m=2';
+import { matchesModArg, modArgNearlyMessage, modArgFeedback, readModArgSettings } from './book-answer-modarg.mjs?m=1';
 
 /** Every answer mode a question may name. A CLOSED list: add a mode here only together with the code that marks it. */
-export const ANSWER_MODES = Object.freeze(['value', 'exact', 'complex', 'matrix']);
+export const ANSWER_MODES = Object.freeze(['value', 'exact', 'complex', 'matrix', 'modarg']);
 
 /**
  * The answer mode a data-mode attribute names. No attribute (undefined or null, as dataset gives) is the ordinary 'value' mode;
@@ -459,6 +462,7 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   if (mode === 'matrix') return matrixAnswer.matchesMatrix(input, answers, MATRIX_TOOLS); // only a question that says so; never because an answer contains a comma or a bar. Its own length limit, in book-answer-matrix.mjs
   if (String(input).length > 200) return false;
   if (mode === 'complex') return matchesComplex(input, answers, close); // only a question that says so; never because an answer contains "i"
+  if (mode === 'modarg') return matchesModArg(input, answers, options); // only a question that says so; never because an answer contains a comma or "cos"
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
   let typed = String(input).replace(/^(\s*-?)\.(?=\d)/, (_, sign) => `${sign}0.`); // ".985" is 0.985
   if (typed.trim() === '') return false;
@@ -966,6 +970,15 @@ export const complexNearly = (input, answers) => complexNearlyMessage(input, ans
 
 /** For a data-mode="complex" question: a nudge for a wrong answer (sign of the i part, parts swapped, a pair ...), or null. */
 export const complexNudge = (input, answers) => complexFeedback(input, answers, close);
+
+/** The unit, range and what-is-asked of a data-mode="modarg" question, read from its dataset. Throws on an unknown value. */
+export const modArgOptions = (dataset) => readModArgSettings(dataset);
+
+/** For a data-mode="modarg" question: the "Right angle, wrong range!" or other "Right value! ..." message, or null. */
+export const modArgNearly = (input, answers, options) => modArgNearlyMessage(input, answers, options);
+
+/** For a data-mode="modarg" question: a nudge for a wrong answer (the wrong unit, a quadrant slip, a form that cannot be read ...), or null. */
+export const modArgNudge = (input, answers, options) => modArgFeedback(input, answers, options);
 
 /** feedbackFor, but never empty: the wording to use where no step-by-step nudge is wanted (for example a timed set). */
 export function feedbackOrDefault(input, answers, context = '') {

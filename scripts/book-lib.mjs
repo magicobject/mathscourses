@@ -5,6 +5,7 @@ import { expandMath, mathToLinear, toLinear } from './book-math.mjs';
 import { ANSWER_MODES } from '../public/js/book-answer.mjs';
 import { checkComplexKey } from '../public/js/book-answer-complex.mjs';
 import { checkMatrixKey, MAX_SIDE as MAX_MATRIX_SIDE } from '../public/js/book-answer-matrix.mjs';
+import { checkModArgKey, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
 
 export { ANSWER_MODES };
 
@@ -157,6 +158,22 @@ function checkMatrixQuestion(tag, where) {
 }
 
 /**
+ * A data-mode="modarg" question may name its unit (data-angle-unit), its range (data-angle-range) and what it asks for (data-asks),
+ * each from a closed set, and every data-answers key (split on ";") must be readable, in that unit, in the standard form and inside that range.
+ */
+function checkModArgQuestion(tag, where) {
+  let settings;
+  try {
+    settings = readModArgSettings({ angleUnit: attributeValue(tag, 'data-angle-unit'), angleRange: attributeValue(tag, 'data-angle-range'), asks: attributeValue(tag, 'data-asks') });
+  } catch (error) { throw new Error(`${where}: ${error.message}`); }
+  const keys = (attributeValue(tag, 'data-answers') ?? '').split(';').map((key) => key.trim()).filter(Boolean);
+  if (keys.length === 0) throw new Error(`${where}: a modulus-argument question needs a modulus-argument answer key in data-answers`);
+  for (const key of keys) {
+    try { checkModArgKey(key, settings); } catch (error) { throw new Error(`${where}: ${error.message}`); }
+  }
+}
+
+/**
  * Throw if `html` has a `data-mode` or `data-type` outside the closed sets (written with double, single or no quotes).
  * A `data-mode` on a manipulative is checked against MANIP_MODES instead of the answer modes.
  * @param {string} html page source
@@ -175,6 +192,7 @@ export function checkClosedAttributes(html, where) {
         }
       }
       if (mode === 'matrix' && attributeValue(tag, 'data-manip') === undefined) checkMatrixQuestion(tag, where);
+      if (mode === 'modarg' && attributeValue(tag, 'data-manip') === undefined) checkModArgQuestion(tag, where);
     }
     const type = attributeValue(tag, 'data-type');
     if (type !== undefined && !QUESTION_TYPES.includes(type)) {

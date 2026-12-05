@@ -21,7 +21,7 @@ test('parseAnswerMode: no attribute is value; every known mode is itself', () =>
   assert.equal(parseAnswerMode(undefined), 'value');
   assert.equal(parseAnswerMode(null), 'value');
   for (const mode of ANSWER_MODES) assert.equal(parseAnswerMode(mode), mode);
-  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex', 'matrix']);
+  assert.deepEqual([...ANSWER_MODES], ['value', 'exact', 'complex', 'matrix', 'modarg']);
 });
 
 test('parseAnswerMode throws on anything else: misspellings, other case, spaces, empty, a mode that does not exist yet', () => {
