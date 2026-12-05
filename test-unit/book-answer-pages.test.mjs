@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { readModArgSettings } from '../public/js/book-answer-modarg.mjs';
 
 const ROOT = join(import.meta.dirname, '..', 'src', 'pages', 'courses');
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', le: '≤', ge: '≥', minus: '-', times: '×', deg: '°', pi: 'π', sup2: '²', sup3: '³', pound: '£', divide: '÷', radic: '√', ne: '≠', plusmn: '±' };
@@ -24,7 +25,10 @@ function typedQuestions() {
         const type = attr(attrs, 'data-type');
         if (type === 'mc' || type === 'show') continue;
         const answers = (attr(attrs, 'data-answers') ?? '').split(';').map((x) => x.trim()).filter(Boolean);
-        if (answers.length) out.push({ where: `${book}/${file}`, answers, mode: attr(attrs, 'data-mode') ?? 'value' });
+        const mode = attr(attrs, 'data-mode') ?? 'value';
+        // a modulus-argument question is marked against its own unit, range and what it asks for
+        const settings = mode === 'modarg' ? readModArgSettings({ angleUnit: attr(attrs, 'data-angle-unit'), angleRange: attr(attrs, 'data-angle-range'), asks: attr(attrs, 'data-asks') }) : undefined;
+        if (answers.length) out.push({ where: `${book}/${file}`, answers, mode, settings });
       }
     }
   }
@@ -36,7 +40,11 @@ const QUESTIONS = typedQuestions();
 test('every accepted answer of every typed question is accepted by the checker', () => {
   assert.ok(QUESTIONS.length > 500, 'the scan found the books');
   const rejected = [];
-  for (const q of QUESTIONS) for (const a of q.answers) if (!matches(a, q.answers, q.mode)) rejected.push(`${q.where} [${q.mode}] ${a}`);
+  for (const q of QUESTIONS) for (const a of q.answers) {
+    // every argument is typed with its whole turns: pi/4 + 2k pi, or -90 + 360k
+    const typed = q.settings?.range === 'general' ? `${a}${q.settings.unit === 'degrees' ? '+360k' : '+2kpi'}` : a;
+    if (!matches(typed, q.answers, q.mode, '', q.settings)) rejected.push(`${q.where} [${q.mode}] ${a}`);
+  }
   assert.deepEqual(rejected, []);
 });
 
@@ -56,7 +64,7 @@ test('a list of two roots is never accepted with a sign flipped, a root dropped 
         .filter((v) => asSet(v) !== keySet);
       for (const v of slips) {
         checked += 1;
-        if (matches(v, q.answers, q.mode)) accepted.push(`${q.where} [${q.mode}] key "${key}" accepted "${v}"`);
+        if (matches(v, q.answers, q.mode, '', q.settings)) accepted.push(`${q.where} [${q.mode}] key "${key}" accepted "${v}"`);
       }
     }
   }
