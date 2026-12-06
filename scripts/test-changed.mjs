@@ -15,14 +15,14 @@
 import { spawnSync, execSync } from 'node:child_process';
 import { join } from 'node:path';
 import { testScopeFor } from './test-scope.mjs';
-import { isLockAbandoned, releaseLock, tryTakeLock } from './test-lock.mjs';
+import { releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
 
 const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
 const lockDir = join(gitCommonDir, 'wm-test-lock');
 const waitStartMs = Date.now();
 for (;;) {
   if (tryTakeLock(lockDir)) break;
-  if (isLockAbandoned(lockDir)) { console.log('test:changed: the last run stopped without releasing its lock; taking it over.'); releaseLock(lockDir); continue; }
+  if (takeOverAbandonedLock(lockDir)) { console.log('test:changed: the last run stopped without releasing its lock; taking it over.'); continue; }
   if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: another test run held the lock for 30 minutes.'); process.exit(1); }
   if (Date.now() - waitStartMs < 1000) console.log('test:changed: another test run is going; waiting for it to finish.');
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
