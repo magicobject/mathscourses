@@ -8,11 +8,12 @@
 // Passed: bracketed forms (sin(x), sin^2(x), sin^(-1)(0.5)), the words sine, cosine, tangent, secant, cosecant and cotangent,
 // names used as names ("the tan graph", "sin or cos", "Cos, All, Sin, Tan", "1 + tan\u00b2 = sec\u00b2") and Math.sin(x).
 
-// "cosec" is listed first so that "cos" is never matched as the start of "cosec".
-const TRIG_FUNCTION = '(?:cosec|sin|cos|tan|sec|cot)';
+// "cosec" is listed first so that "cos" is never matched as the start of "cosec". arcsin, arccos and arctan take
+// brackets too (owner decision, 6 Dec 2026);  stops "sin" matching inside "arcsin".
+const TRIG_FUNCTION = '(?:cosec|arcsin|arccos|arctan|sin|cos|tan|sec|cot)';
 
-// A power: ^2, ^(2), ^(-1) (an inverse, which is already bracketed), &sup2;, or a superscript character.
-const POWER = String.raw`(?:\^\d+|\^\(-?\d+\)|&sup\d;|[\u00b2\u00b3])`;
+// A power: ^2, ^(2), ^(-1), ^-1, &sup2;, a superscript character, or a raised -1 (&minus;&sup1; or ⁻¹).
+const POWER = String.raw`(?:\^\d+|\^\(-?\d+\)|\^-1|&minus;&sup1;|\u207b\u00b9|&sup\d;|[\u00b2\u00b3])`;
 
 // The gap before a spaced angle: a space or a no-break space, as the character or as &nbsp;.
 const GAP = String.raw`(?:[ \u00a0]|&nbsp;)+`;

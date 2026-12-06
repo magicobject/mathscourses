@@ -94,6 +94,7 @@ It does not apply to the words "sine", "cosine" and "tangent" written out in pro
 - **Q1.** The phrase becomes: "true for every angle, except angles where one side has no value, such as 90° where tan has no value" (the maths check asked for "where one side has no value", so the wording also covers sin x / tan x at 0° and 180°). Use this in C1 and C2. Q56's stem uses the matching form.
 - **Q2.** Q56 uses the format "which statement fails, and at which angle?".
 - **Q3 (6 Dec 2026): sec, cosec and cot also take brackets.** Rule B1 covers them, and the glossary, the trig triangles page and the trig identities guard follow it.
+- **Q4 (6 Dec 2026): arcsin, arccos and arctan also take brackets** (`arcsin(x)`, `arctan(1)`). The shared guard (`test/support/trig-brackets.ts`) flags the unbracketed arc forms, and inverses written with a raised -1 and a space (`sin⁻¹ θ`).
 
 ## 7. Process and gates
 
