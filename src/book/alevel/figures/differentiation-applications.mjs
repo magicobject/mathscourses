@@ -12,12 +12,16 @@ const BOTTOM = 52;
 const P = 'differentiation-applications-';
 
 /** The size and range of each picture, so the test can turn a pixel back into graph coordinates. */
+/** @type {Record<string, import('../figure-records').FigureGeometry>} */
 export const GEOM = {};
 /** The curves of each figure, in the order they are drawn: { cls, fn, from, to }. */
+/** @type {Record<string, import('../figure-records').FigureCurve[]>} */
 export const CURVES = {};
 /** The straight lines of each figure: { cls, m, c, x1, x2 } for y = m x + c, or { cls, x, y1, y2 } for a vertical line. */
+/** @type {Record<string, import('../figure-records').FigureLine[]>} */
 export const LINES = {};
 /** The marked points of each figure: { x, y, on } where `on` is the index of the curve the point lies on, or null. */
+/** @type {Record<string, import('../figure-records').LabelledPointOnCurve[]>} */
 export const POINTS = {};
 
 /** A plane with no grid and no scale numbers. `equal` makes one unit the same length on both axes. */
@@ -77,6 +81,7 @@ const C1 = (x) => x * x - 4 * x + 5; // lessons 1 and 2: tangent and normal at x
 const F3 = (x) => x * x * x - 6 * x * x + 9 * x; // lessons 3 and 5: maximum (1, 4), minimum (3, 0)
 const G3 = (x) => x * x * x - 12 * x; // lessons 3 and 4: stationary points (-2, 16) and (2, -16)
 
+/** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
   // ---- 1. the tangent at A on y = x^2 - 4x + 5, with its gradient triangle ----
   [`${P}tangent-line`]: () => {

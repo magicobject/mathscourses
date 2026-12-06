@@ -134,6 +134,7 @@ test('the Year 2 glossary entries are Year 2 and the Year 1 point of inflection 
   expect(level('area-between-curves')).toBe('Y2');
   expect(level('limit-of-a-sum')).toBe('Y2');
   const change = GLOSSARY.find((g: { id: string }) => g.id === 'change-of-base');
+  if (!change) throw new Error('change-of-base is not in the glossary');
   expect(change.watch).toMatch(/do not need this formula/i);
 });
 

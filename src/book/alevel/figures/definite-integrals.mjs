@@ -13,12 +13,16 @@ const TOP = 56;
 const BOTTOM = 52;
 
 /** The picture's size and range, kept so the test can turn a pixel back into graph coordinates. */
+/** @type {Record<string, import('../figure-records').FigureGeometry>} */
 export const GEOM = {};
 /** The curves of each figure, in the order they are drawn: { cls, fn, from, to }. */
+/** @type {Record<string, import('../figure-records').FigureCurve[]>} */
 export const CURVES = {};
 /** The marked points of each figure: { x, y }. */
+/** @type {Record<string, import('../figure-records').FigurePoint[]>} */
 export const POINTS = {};
 /** The shaded regions of each figure: { upper, lower, from, to }. */
+/** @type {Record<string, import('../figure-records').FigureShade[]>} */
 export const SHADES = {};
 
 /** The key: a sample of each curve's style, then its equation. It sits just right of the y-axis, above the picture's top edge. */
@@ -66,6 +70,7 @@ const sq = (x) => x * x;
 // y = x^2 - 4 is used by three figures
 const quad4 = (x) => x * x - 4;
 
+/** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
   // ---- lesson 1: the area under a curve between two limits ----
   'definite-integrals-area-under': () => make('definite-integrals-area-under',

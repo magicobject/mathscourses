@@ -117,7 +117,7 @@ jobs:
           if [[ "$SCOPE" == "all" ]]; then filters=(); else read -ra filters <<<"$SCOPE"; fi
           npx playwright test "${filters[@]}" --shard=${{ matrix.shard }}/4
 
-  # The unit tests (they read the built pages) and the security audit.
+  # The unit tests (they read the built pages), the type check and the security audit.
   unit-and-audit:
     if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
     runs-on: ubuntu-latest
@@ -138,6 +138,10 @@ jobs:
 
       - name: Unit tests
         run: npm run test:unit
+
+      # The tests and the worker in one strict type check, so type errors cannot build up again.
+      - name: Type check
+        run: npm run typecheck
 
       - name: Security audit
         run: npm audit --omit=dev

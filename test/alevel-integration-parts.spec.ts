@@ -546,6 +546,7 @@ test('the first Key box links the two direct prerequisites, only those, and the 
   const { TOPICS } = await import('../src/book/alevel/topics.mjs');
   const { GLOSSARY: TERMS } = await import('../src/book/alevel/glossary.mjs');
   const topic = TOPICS.find((t: { id: string }) => t.id === 'integration-parts');
+  if (!topic) throw new Error('integration-parts is not in TOPICS');
   expect(topic.status).toBe('live');
   expect(topic.needs).toEqual(['integration-standard', 'differentiation-rules']);
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
@@ -559,12 +560,13 @@ test('the first Key box links the two direct prerequisites, only those, and the 
   for (const m of SOURCE.matchAll(/\{term:([a-z0-9-]+)/g)) expect(ids.has(m[1]), `glossary term ${m[1]}`).toBe(true);
   for (const id of ['choosing-u-and-dv', 'integral-of-natural-log', 'repeated-parts']) {
     const t = TERMS.find((x: { id: string }) => x.id === id);
+    if (!t) throw new Error(`${id} is not in the glossary`);
     expect(t.level).toBe('Y2');
     expect(t.strand).toBe('al-integration');
     for (const s of t.see) expect(ids.has(s), `${id} see ${s}`).toBe(true);
   }
   // the reverse chain rule and the product rule are the earlier ideas this page builds on; no other word is a Year 1 slip
-  for (const w of topic.words) expect(TERMS.find((x: { id: string }) => x.id === w).level === 'Y1' || TERMS.find((x: { id: string }) => x.id === w).level === 'Y2').toBe(true);
+  for (const w of topic.words) expect(['Y1', 'Y2'], `glossary level of ${w}`).toContain(TERMS.find((x: { id: string }) => x.id === w)?.level);
 });
 
 test('the page states its conventions, and the language is plain', () => {

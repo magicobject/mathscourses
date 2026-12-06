@@ -340,7 +340,8 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
       if (!s.says.test(plain(li.text))) problems.push(`${c.find}: the message for "${s.typed}" does not name the slip ${s.says}: ${plain(li.text).slice(0, 120)}`);
       if (matches(s.typed, q.answers, q.mode)) problems.push(`${c.find}: the slip "${s.typed}" is also a right answer`);
       if (c.kind === 'num') {
-        const calc = s.calc as number;
+        const calc = 'calc' in s ? s.calc : undefined;
+        if (calc === undefined) { problems.push(`${c.find}: the slip "${s.typed}" has no worked value`); continue; }
         if (close(val(s.typed), c.answer, 1e-3)) problems.push(`${c.find}: the slip "${s.typed}" has the same value as the key`);
         // the typed value must be what the working gives, to the places it is typed to
         const tolFor = (typed: string) => { const d = decimalsOf(typed); return d === null ? 1e-6 * Math.max(1, Math.abs(calc)) : 0.5 * 10 ** -d + 1e-9; };
