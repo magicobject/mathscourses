@@ -221,11 +221,11 @@ export const FIGURES = {
     });
   },
 
-  // ---- 3. the circle x = 2 + 3 cos t, y = 1 + 3 sin t, with the point for t = 0, 90, 180 and 270 degrees ----
+  // ---- 3. the circle x = 2 + 3 cos(t), y = 1 + 3 sin(t), with the point for t = 0, 90, 180 and 270 degrees ----
   'parametric-circle': () => {
     const id = 'parametric-circle';
     const p = sketch(id, { xmin: -3.5, xmax: 6.5, ymin: -3, ymax: 5, rows: 2, equal: true });
-    keyRow(p, id, 0, '', 'x = 2 + 3 cos t, y = 1 + 3 sin t');
+    keyRow(p, id, 0, '', 'x = 2 + 3 cos(t), y = 1 + 3 sin(t)');
     keyRow(p, id, 1, '', 'the labels give t');
     draw(p, id, [circleOf('circle', 2, 1, 3)]);
     for (const t of [0, 90, 180, 270]) mark(p, id, { name: `t${t}`, x: circleA.fx(t), y: circleA.fy(t), text: `${t}${DEG}` });
@@ -233,7 +233,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A circle with centre (2, 1) and radius 3, with the points for t = 0, 90, 180 and 270 degrees',
-      desc: `A circle drawn from x = 2 + 3 cos t, y = 1 + 3 sin t. Its centre is the marked point (2, 1) and its radius is 3. Four more points are marked and labelled with the value of t that gives them: 0${DEG} at (5, 1), the rightmost point; 90${DEG} at (2, 4), the top; 180${DEG} at (-1, 1), the leftmost point; and 270${DEG} at (2, -2), the bottom. As t grows, the point moves anticlockwise round the circle.`,
+      desc: `A circle drawn from x = 2 + 3 cos(t), y = 1 + 3 sin(t). Its centre is the marked point (2, 1) and its radius is 3. Four more points are marked and labelled with the value of t that gives them: 0${DEG} at (5, 1), the rightmost point; 90${DEG} at (2, 4), the top; 180${DEG} at (-1, 1), the leftmost point; and 270${DEG} at (2, -2), the bottom. As t grows, the point moves anticlockwise round the circle.`,
     });
   },
 
@@ -312,7 +312,7 @@ export const FIGURES = {
   'parametric-wheel': () => {
     const id = 'parametric-wheel';
     const p = sketch(id, { xmin: -26, xmax: 26, ymin: -3, ymax: 49, rows: 2, equal: true });
-    keyRow(p, id, 0, 'curve', 'x = 20 sin 12t, y = 25 - 20 cos 12t');
+    keyRow(p, id, 0, 'curve', 'x = 20 sin(12t), y = 25 - 20 cos(12t)');
     keyRow(p, id, 1, '', `for 0 ${LE} t ${LE} 30, labels give t`);
     draw(p, id, [{ name: 'c', ...wheel, t0: 0, t1: 30 }]);
     for (const t of [0, 7.5, 15, 22.5]) mark(p, id, { name: `t${t}`, x: wheel.fx(t), y: wheel.fy(t), text: `${t}` });
@@ -323,18 +323,18 @@ export const FIGURES = {
     });
   },
 
-  // ---- 9. Extra: the ellipse x = 4 cos t, y = 3 sin t ----
+  // ---- 9. Extra: the ellipse x = 4 cos(t), y = 3 sin(t) ----
   'parametric-ellipse': () => {
     const id = 'parametric-ellipse';
     const p = sketch(id, { xmin: -6, xmax: 6, ymin: -4.5, ymax: 4.5, rows: 2, equal: true });
-    keyRow(p, id, 0, '', 'x = 4 cos t, y = 3 sin t');
+    keyRow(p, id, 0, '', 'x = 4 cos(t), y = 3 sin(t)');
     keyRow(p, id, 1, '', 'the labels give t');
     draw(p, id, [{ name: 'c', ...ellipse, t0: 0, t1: 360 }]);
     for (const t of [0, 90, 180, 270]) mark(p, id, { name: `t${t}`, x: ellipse.fx(t), y: ellipse.fy(t), text: `${t}${DEG}` });
     return finish(p, {
       id,
-      title: 'An ellipse, x = 4 cos t, y = 3 sin t, 8 wide and 6 tall, with the points for t = 0, 90, 180 and 270 degrees',
-      desc: `An oval curve, an ellipse, drawn from x = 4 cos t, y = 3 sin t. It is 8 wide and 6 tall, with its centre at the origin. Four points are marked and labelled with the value of t that gives them: 0${DEG} at (4, 0), the rightmost point; 90${DEG} at (0, 3), the top; 180${DEG} at (-4, 0), the leftmost point; and 270${DEG} at (0, -3), the bottom. As t grows, the point moves anticlockwise.`,
+      title: 'An ellipse, x = 4 cos(t), y = 3 sin(t), 8 wide and 6 tall, with the points for t = 0, 90, 180 and 270 degrees',
+      desc: `An oval curve, an ellipse, drawn from x = 4 cos(t), y = 3 sin(t). It is 8 wide and 6 tall, with its centre at the origin. Four points are marked and labelled with the value of t that gives them: 0${DEG} at (4, 0), the rightmost point; 90${DEG} at (0, 3), the top; 180${DEG} at (-4, 0), the leftmost point; and 270${DEG} at (0, -3), the bottom. As t grows, the point moves anticlockwise.`,
     });
   },
 
