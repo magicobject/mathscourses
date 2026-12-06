@@ -1,0 +1,1734 @@
+<main class="book strand-fp-complex" data-calc="scientific" data-book-page="topic" data-topic="complex-loci">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Complex numbers &middot; Part 1</span>
+      <h1>Loci and regions</h1>
+      <p class="lead">A <b>locus</b> is the set of all the points that obey one rule. On the Argand diagram, a rule about {m:z} often draws a picture: all the points a fixed distance from a number make a circle, all the points in one direction from a number make a half-line, and all the points the same distance from two numbers make a straight line. This page shows you how to read a rule like {m:abs(z-a)=r} and see the picture, how to go from the picture back to the rule, and how to shade the region that an inequality describes.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topics, where the roots of a complex number sit on a circle, and in further loci and transformations, where a locus is mapped from the {m:z}-plane to the {m:w}-plane. It also helps in the geometry of vectors and of the circle, because a locus on the Argand diagram is a locus in the plane.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Loci and regions</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="argand-modulus-argument.html">Argand diagram and modulus-argument form</a>, and on A-level <a href="../a-level/circles.html">Circles</a> and <a href="../a-level/inequalities.html">Inequalities</a>. You need to know that {m:abs(z-w)} is the distance between two numbers, to find an argument, and to write the equation of a circle and of a straight line. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-circles">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. They all ask for circles and half-lines, and for straight lines and regions. OCR also writes a locus with set notation, such as &lbrace;z : {m:abs(z-2)=3}&rbrace;, which is read &ldquo;the set of all {m:z} such that {m:abs(z-2)=3}&rdquo;, and expects a dashed boundary where the boundary is not included. This page uses both, because both are good practice for every board.</p>
+    <p><b>Calculator or by hand?</b> By hand. Loci questions are about sketches and exact values, so a calculator is not much use, apart from checking an angle or a square root. Draw a quick sketch for every question, even when the question does not ask for one: it shows you what the answer should look like.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Work out the distance between the points {m:1+2i} and {m:4+6i} on an Argand diagram. Type only the number.</p>
+      <ol class="ladder"><li>The distance is the modulus of the difference.</li><li>{m:(4+6i)-(1+2i)=3+4i}. Then use Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:3+4}. Square each part first, then add and take the square root: {m:sqrt(3^2+4^2)=5}.</li>
+        <li data-if="25">That is the distance squared. Take the square root: {m:sqrt(25)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:(4+6i)-(1+2i)=3+4i}, so the distance is {m:abs(3+4i)=sqrt(9+16)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A circle has equation {m:(x-3)^2+(y+2)^2=16}. Write down its radius. Type only the number.</p>
+      <ol class="ladder"><li>The equation of a circle is {m:(x-p)^2+(y-q)^2=r^2}.</li><li>The right-hand side is {m:r^2}, not {m:r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:r^2}. The radius is its square root: {m:sqrt(16)=4}.</li>
+        <li data-if="8">That is {m:16/2}. The right-hand side is the square of the radius, so take the square root: {m:sqrt(16)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:r^2=16}, so {m:r=sqrt(16)=4}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">A circle has equation {m:(x-3)^2+(y+2)^2=16}. Write down the {m:y}-coordinate of its centre. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:(y+2)} as {m:(y-q)}.</li><li>{m:y+2=y-(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the number in the bracket, {m:+2}. The bracket is {m:(y-q)}, and {m:y+2=y-(-2)}, so {m:q=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(y+2)=(y-(-2))}, so the centre is {m:(3, -2)}: its {m:y}-coordinate is {m:-2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Solve {m:3x-2>7}. The answer is {m:x>k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Add 2 to both sides first.</li><li>{m:3x>9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/3;1.67">You took 2 away from 7. To undo {m:-2}, add 2 to both sides: {m:3x>9}, so {m:x>3}.</li>
+      </ul>
+      <div class="solution"><p>{m:3x-2>7}, so {m:3x>9}, so {m:x>3}. Then {m:k=3}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="4+3i" data-mode="complex">
+      <p class="qtext">Find the midpoint of the points {m:2+i} and {m:6+5i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The midpoint is the mean of the two numbers.</li><li>Add them, then halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="8+6i">That is the sum. The midpoint is half of the sum: {m:frac(8+6i, 2)=4+3i}.</li>
+        <li data-if="2+2i">That is half the difference. The midpoint is half of the sum.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((2+i)+(6+5i), 2)=frac(8+6i, 2)=4+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(3)" data-mode="value">
+      <p class="qtext">What is the exact value of {m:tan(frac(pi, 3))}? Type it like <span class="typed">sqrt(7)</span>.</p>
+      <ol class="ladder"><li>{m:tan=frac(sin, cos)}.</li><li>{m:sin(frac(pi, 3))=frac(sqrt(3), 2)} and {m:cos(frac(pi, 3))=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/sqrt(3)">That is {m:tan(frac(pi, 6))}. For {m:frac(pi, 3)} (60 degrees) the opposite side is the longer one.</li>
+        <li data-if="sqrt(3)/2">That is {m:sin(frac(pi, 3))}. The tangent is the sine divided by the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(frac(pi, 3))=frac(sqrt(3)/2, 1/2)=sqrt(3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2;-0.5" data-mode="value">
+      <p class="qtext">A line has gradient 2. What is the gradient of a line at right angles to it? Type it like <span class="typed">3/4</span>.</p>
+      <ol class="ladder"><li>Perpendicular gradients multiply to {m:-1}.</li><li>Turn the gradient upside down and change its sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That changes the sign only. Turn the gradient upside down as well: {m:2*(-frac(1, 2))=-1}.</li>
+        <li data-if="1/2;0.5">That turns the gradient upside down only. Change its sign as well: {m:2*(-frac(1, 2))=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:-frac(1, 2)}, because {m:2*(-frac(1, 2))=-1}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Circles</h2>
+    <p>In the last topic you saw that {m:abs(z-w)} is the <b>distance between the points</b> {m:z} and {m:w}. Now fix the number {m:a} and the distance {m:r}, and look at every {m:z} with {m:abs(z-a)=r}. These are all the points exactly {m:r} from {m:a}. They make a <b>circle</b> with centre {m:a} and radius {m:r}.</p>
+    <p>The centre is the number you <i>subtract</i>. So to read the centre off an equation, first write the inside as {m:z-(a+bi)}. The equation {m:abs(z+2-3i)=4} is {m:abs(z-(-2+3i))=4}, because {m:z+2-3i=z-(-2+3i)}. Its centre is {m:-2+3i}, not {m:2-3i}. When {m:a=0} the equation is {m:abs(z)=r}, a circle centred on the origin.</p>
+    <p>When {m:z} has a number in front of it, divide it out first: {m:abs(2z-6+4i)=abs(2(z-3+2i))=2abs(z-3+2i)}. So {m:abs(2z-6+4i)=10} is {m:abs(z-(3-2i))=5}.</p>
+    <p>To get the <b>Cartesian equation</b>, write {m:z=x+iy}, so that {m:z-(p+qi)=(x-p)+(y-q)i}. The modulus is {m:sqrt((x-p)^2+(y-q)^2)}, and squaring both sides of {m:abs(z-(p+qi))=r} gives {m:(x-p)^2+(y-q)^2=r^2}. This is the circle you know from A-level, with centre {m:(p, q)} and radius {m:r}.</p>
+    <figure class="figure-lg">{fig:complex-loci-circle}<figcaption>The circle {m:abs(z-3-2i)=2}. Every point on it is 2 from the centre, a.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:abs(z-a)=r} is the circle with centre {m:a} and radius {m:r}. The centre is the number being subtracted, so {m:abs(z+2-3i)=r} has centre {m:-2+3i}. The Cartesian equation is {m:(x-p)^2+(y-q)^2=r^2}, with {m:a=p+qi}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading a circle</h3>
+      <p>Describe the locus {m:abs(z-3-2i)=2}.</p>
+      <ol class="steps">
+        <li>{m:z-3-2i=z-(3+2i)}, so the centre is {m:3+2i}.</li>
+        <li>The right-hand side is the radius: {m:r=2}.</li>
+      </ol>
+      <p>It is the circle in the diagram, with centre {m:3+2i} and radius 2.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a plus sign</h3>
+      <p>Find the centre and radius of {m:abs(z+2-3i)=4}.</p>
+      <ol class="steps">
+        <li>Write the inside as {m:z-(a+bi)}: {m:z+2-3i=z-(-2+3i)}.</li>
+        <li>So the centre is {m:-2+3i}, and the radius is 4.</li>
+      </ol>
+      <p>Check: the distance from {m:-2+3i} to the point {m:2+3i} is {m:abs(4)=4}, and {m:(2+3i)-(-2+3i)=4}, so {m:2+3i} is on the circle.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the Cartesian equation</h3>
+      <p>Write {m:abs(z+1-2i)=3} as an equation in {m:x} and {m:y}.</p>
+      <ol class="steps">
+        <li>{m:z+1-2i=(x+1)+(y-2)i}.</li>
+        <li>Square the modulus: {m:(x+1)^2+(y-2)^2=9}.</li>
+        <li>Expand: {m:x^2+2x+1+y^2-4y+4=9}.</li>
+        <li>Collect it: {m:x^2+y^2+2x-4y-4=0}.</li>
+      </ol>
+      <p>The centre is {m:(-1, 2)}, which is {m:-1+2i}, and the radius is {m:sqrt(9)=3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number in front of {m:z}</h3>
+      <p>Find the centre and radius of {m:abs(2z-6+4i)=10}.</p>
+      <ol class="steps">
+        <li>Take out the 2: {m:abs(2z-6+4i)=abs(2(z-3+2i))=2abs(z-3+2i)}.</li>
+        <li>So {m:2abs(z-3+2i)=10}, which is {m:abs(z-3+2i)=5}.</li>
+        <li>{m:z-3+2i=z-(3-2i)}, so the centre is {m:3-2i} and the radius is 5.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the centre of {m:abs(z+1-5i)=6}.</p>
+      <ol class="steps">
+        <li>{m:z+1-5i=z-(-1+5i)}. The real part of the centre is <span class="blank" data-answers="-1">___</span>.</li>
+        <li>The imaginary part of the centre is <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The centre is {m:-1+5i} and the radius is 6.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: circles</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type your answers on this page.</b></p>
+      <ul>
+        <li>For a centre, a start point or a point where two loci meet, type a complex number, like <span class="typed">3-2i</span> or <span class="typed">4i</span>. Give a root exactly, like <span class="typed">2+3sqrt(2)i</span>.</li>
+        <li>For a radius or a number in an equation, type only the number, like <span class="typed">5</span>, <span class="typed">3/4</span> or <span class="typed">2sqrt(3)</span>. Give a root exactly. Do not round it.</li>
+        <li>For an angle, type it in radians as a multiple of pi, like <span class="typed">pi/4</span> or <span class="typed">-3pi/4</span>. The keys under the box give you pi, brackets, i and a root.</li>
+        <li>Every angle on this page is the principal argument, with {m:-pi<theta<=pi}, unless a question says otherwise.</li>
+        <li>For a Cartesian equation, a question asks for one number from it, such as the gradient or the constant term. It says which, and how to type it.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="4+3i" data-mode="complex">
+      <p class="qtext">Find the centre of the circle {m:abs(z-4-3i)=5}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z-4-3i=z-(4+3i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4-3i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z-4-3i=z-(4+3i)}, so the centre is {m:4+3i}.</li>
+        <li data-if="4-3i">That changes the sign of the imaginary part only. {m:z-4-3i=z-(4+3i)}, so the imaginary part stays {m:+3}.</li>
+      </ul>
+      <div class="solution"><p>{m:z-4-3i=z-(4+3i)}, so the centre is {m:4+3i} and the radius is 5.</p></div>
+    </div>
+    <div class="q" data-answers="-2+5i" data-mode="complex">
+      <p class="qtext">Find the centre of the circle {m:abs(z+2-5i)=3}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+2-5i=z-(-2+5i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2-5i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z+2-5i=z-(-2+5i)}.</li>
+        <li data-if="2+5i">That changes the sign of the imaginary part but not of the real part. The real part of the centre is {m:-2}, because {m:z+2=z-(-2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+2-5i=z-(-2+5i)}, so the centre is {m:-2+5i} and the radius is 3.</p></div>
+    </div>
+    <div class="q" data-answers="2sqrt(5);sqrt(20)" data-mode="value">
+      <p class="qtext">{m:(x-1)^2+(y+2)^2=20} is a circle. Find its radius. Type it like <span class="typed">3sqrt(2)</span>.</p>
+      <ol class="ladder"><li>The right-hand side is {m:r^2}.</li><li>{m:r=sqrt(20)}. Simplify the root.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is {m:r^2}. The radius is its square root: {m:sqrt(20)=2sqrt(5)}.</li>
+        <li data-if="10">That is {m:20/2}. The right-hand side is the square of the radius, so take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:r^2=20}, so {m:r=sqrt(20)=sqrt(4*5)=2sqrt(5)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the radius of the circle {m:abs(3z-6)=12}. Type only the number.</p>
+      <ol class="ladder"><li>Take the 3 out of {m:3z-6}.</li><li>{m:abs(3z-6)=3abs(z-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the right-hand side as it stands. The 3 in front of {m:z} multiplies the modulus, so divide both sides by 3: {m:abs(z-2)=4}.</li>
+        <li data-if="36">You multiplied by 3. The 3 in front of {m:z} multiplies the modulus, so divide both sides by it: {m:abs(z-2)=frac(12, 3)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(3z-6)=abs(3(z-2))=3abs(z-2)}. So {m:3abs(z-2)=12}, {m:abs(z-2)=4}, and the radius is 4. (The centre is 2.)</p></div>
+    </div>
+    <div class="q" data-answers="4-3i" data-mode="complex">
+      <p class="qtext">Find the centre of the circle {m:abs(2z-8+6i)=10}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Take the 2 out: {m:2z-8+6i=2(z-4+3i)}.</li><li>Then write {m:z-4+3i} as {m:z-(a+bi)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8-6i">That is the number left over when you do not take the 2 out. Divide it by 2: {m:2z-8+6i=2(z-4+3i)}, so the centre is {m:4-3i}.</li>
+        <li data-if="-4+3i">That is the numbers copied with their signs from {m:z-4+3i}. The centre is the number being subtracted: {m:z-4+3i=z-(4-3i)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(2z-8+6i)=2abs(z-4+3i)}, so {m:abs(z-4+3i)=5}. {m:z-4+3i=z-(4-3i)}, so the centre is {m:4-3i} and the radius is 5.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">The circle {m:abs(z-3)=4} has equation {m:x^2+y^2+p x+q=0}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>The Cartesian equation is {m:(x-3)^2+y^2=16}.</li><li>Expand {m:(x-3)^2}: the middle term is twice the product.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That has the wrong sign. {m:(x-3)^2=x^2-6x+9}, so the term in {m:x} is {m:-6x}.</li>
+        <li data-if="-3">That is the number in the bracket. The middle term is twice that: {m:(x-3)^2=x^2-6x+9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-3)^2+y^2=16}, so {m:x^2-6x+9+y^2=16}, which is {m:x^2+y^2-6x-7=0}. So {m:p=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">The circle {m:abs(z-3)=4} has equation {m:x^2+y^2-6x+q=0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(x-3)^2+y^2=16} gives {m:x^2-6x+9+y^2=16}.</li><li>Move the 16 to the left-hand side.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is {m:9+16}. Move the 16 across: it changes sign, so {m:q=9-16}.</li>
+        <li data-if="7">That has the wrong sign: {m:q=9-16=-7}.</li>
+        <li data-if="9">You forgot the right-hand side, {m:r^2=16}. Move it across too: {m:q=9-16}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-6x+9+y^2=16}, so {m:x^2+y^2-6x+9-16=0}, which is {m:x^2+y^2-6x-7=0}. So {m:q=-7}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">The circle {m:abs(z+1-2i)=3} has equation {m:x^2+y^2+a x+b y+c=0}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The Cartesian equation is {m:(x+1)^2+(y-2)^2=9}.</li><li>Expand both brackets, then move the 9 across.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is {m:1+4+9}. The 9 moves to the other side, so it is taken away: {m:c=1+4-9}.</li>
+        <li data-if="5">That is {m:1+4}. You forgot to take away {m:r^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+1)^2+(y-2)^2=9} gives {m:x^2+2x+1+y^2-4y+4=9}, so {m:x^2+y^2+2x-4y-4=0}. So {m:c=1+4-9=-4}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The circle {m:abs(z-3-4i)=r} passes through the origin. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>The origin is on the circle, so its distance from the centre is {m:r}.</li><li>The centre is {m:3+4i}. Find {m:abs(0-(3+4i))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:3+4}. Square each part first, then add and take the square root.</li>
+        <li data-if="25">That is {m:r^2}. The radius is its square root: {m:sqrt(25)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=abs(0-(3+4i))=abs(-3-4i)=sqrt(9+16)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="-2+i" data-mode="complex">
+      <p class="qtext">The Argand diagram shows a circle. Find its centre. Type it like <span class="typed">3-2i</span>.</p>
+      <figure class="figure qfig">{fig:complex-loci-find-centre}</figure>
+      <ol class="ladder"><li>Find the middle of the circle, halfway across and halfway up.</li><li>Is it left or right of the imaginary axis, and above or below the real axis?</li></ol>
+      <ul class="wrong">
+        <li data-if="2+i">The centre is to the left of the imaginary axis, so its real part is negative.</li>
+        <li data-if="-2-i">The centre is above the real axis, so its imaginary part is positive.</li>
+      </ul>
+      <div class="solution"><p>The leftmost point is at {m:-5} and the rightmost at {m:1}, so the centre is at {m:frac(-5+1, 2)=-2}. The lowest point is at {m:-2} and the highest at {m:4}, so the centre is at {m:frac(-2+4, 2)=1}. The centre is {m:-2+i}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The Argand diagram shows a circle. Find its radius. Type only the number.</p>
+      <figure class="figure qfig">{fig:complex-loci-find-radius}</figure>
+      <ol class="ladder"><li>The radius is the distance from the centre to the circle.</li><li>Find the centre first, then count the units to the edge.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the diameter, all the way across. The radius is half of it.</li>
+      </ul>
+      <div class="solution"><p>The circle runs from {m:-2} to {m:4} across, which is 6 wide. The radius is half of that: {m:frac(6, 2)=3}. (The centre is {m:1-i}.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The circle is {m:abs(z-1-i)=3}. Where is the point {m:1+4i}?</p>
+      <ul class="options">
+        <li data-correct>On the circle</li>
+        <li data-why="The distance from the centre, 1 + i, to the point 1 + 4i is the modulus of 3i, which is 3. That is equal to the radius, so the point is not inside: it is on the circle.">Inside the circle</li>
+        <li data-why="The distance from the centre, 1 + i, to the point 1 + 4i is the modulus of 3i, which is 3. That is equal to the radius, so the point is not outside: it is on the circle.">Outside the circle</li>
+      </ul>
+      <ol class="ladder"><li>Work out the distance from the centre to the point.</li><li>{m:(1+4i)-(1+i)=3i}.</li></ol>
+      <div class="solution"><p>{m:(1+4i)-(1+i)=3i} and {m:abs(3i)=3}, which is the radius. So the point is on the circle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Half-lines</h2>
+    <p>The number {m:z-a} is the arrow from the point {m:a} to the point {m:z}. Its argument is the angle of that arrow, measured anticlockwise from the positive real direction. So {m:"arg"~(z-a)=theta} says: the arrow from {m:a} to {m:z} points in the direction {m:theta}. The points that do this make a <b>half-line</b> that starts at {m:a} and goes off in the direction {m:theta}.</p>
+    <p>The point {m:a} itself is <i>not</i> on the half-line, because {m:z-a=0} has no argument. So a half-line is drawn with an <b>open dot</b> at its start. Remember that the principal argument satisfies {m:-pi<theta<=pi}.</p>
+    <p>The other half of the same straight line points the opposite way, which is a half turn away: {m:theta-pi} (or {m:theta+pi}, if that is the one in the range). So {m:"arg"~(z-a)=theta} and {m:"arg"~(z-a)=theta-pi} together make the whole line, with the point {m:a} missing.</p>
+    <p>The Cartesian equation is a line through {m:a} with gradient {m:tan theta}, but only the half that goes in direction {m:theta}. With {m:a=p+qi}, it is {m:y-q=tan theta*(x-p)}, and {m:x>p} when the arrow goes to the right ({m:-frac(pi, 2)<theta<frac(pi, 2)}), or {m:x<p} when it goes to the left. For {m:theta=frac(pi, 2)} it is the line {m:x=p} above {m:a}, for {m:theta=-frac(pi, 2)} below {m:a}, and for {m:theta=0} and {m:theta=pi} it is the line {m:y=q}, to the right and to the left of {m:a}.</p>
+    <figure class="figure-lg">{fig:complex-loci-ray}<figcaption>The half-line {m:"arg"~(z-2)=frac(pi, 4)}. It starts at 2, with an open dot, and rises at 45 degrees.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:"arg"~(z-a)=theta} is the half-line that starts at {m:a} (not included) and points in the direction {m:theta}. The start is the number being subtracted. The other half of the line is {m:"arg"~(z-a)=theta-pi}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading a half-line</h3>
+      <p>Describe the locus {m:"arg"~(z-2)=frac(pi, 4)}.</p>
+      <ol class="steps">
+        <li>It starts at {m:a=2}, which is not included.</li>
+        <li>The direction is {m:frac(pi, 4)}, which is 45 degrees up from the real axis.</li>
+        <li>The gradient is {m:tan(frac(pi, 4))=1}, so the line is {m:y=x-2}, with {m:x>2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a plus sign</h3>
+      <p>Describe the locus {m:"arg"~(z+1-i)=frac(pi, 3)}.</p>
+      <ol class="steps">
+        <li>{m:z+1-i=z-(-1+i)}, so the half-line starts at {m:-1+i}.</li>
+        <li>The gradient is {m:tan(frac(pi, 3))=sqrt(3)}.</li>
+        <li>The line is {m:y-1=sqrt(3)(x+1)}, with {m:x>-1}, because the arrow goes to the right.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the two halves of a line</h3>
+      <p>Show that {m:"arg"~(z-1-i)=frac(pi, 6)} and {m:"arg"~(z-1-i)=-frac(5pi, 6)} are the two halves of one straight line.</p>
+      <ol class="steps">
+        <li>Both start at {m:1+i}, and {m:frac(pi, 6)-pi=-frac(5pi, 6)}: the directions are opposite.</li>
+        <li>Opposite directions from the same point lie on one line, with gradient {m:tan(frac(pi, 6))=frac(1, sqrt(3))}.</li>
+        <li>The line is {m:y-1=frac(1, sqrt(3))(x-1)}. The first locus is the part with {m:x>1}, and the second is the part with {m:x<1}. The point {m:1+i} is in neither.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:complex-loci-ray-both}<figcaption>Two half-lines that make one straight line. The open dot shows the point that is missing.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: along the axes</h3>
+      <p>Describe {m:"arg"~(z-3)=frac(pi, 2)}, {m:"arg"~(z-3)=pi} and {m:"arg"~(z+2i)=-frac(pi, 2)}.</p>
+      <ol class="steps">
+        <li>{m:"arg"~(z-3)=frac(pi, 2)}: straight up from 3. This is the line {m:x=3} with {m:y>0}.</li>
+        <li>{m:"arg"~(z-3)=pi}: straight to the left from 3. This is the real axis with {m:x<3}.</li>
+        <li>{m:z+2i=z-(-2i)}, so {m:"arg"~(z+2i)=-frac(pi, 2)} is straight down from {m:-2i}. This is the line {m:x=0} with {m:y<-2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where a half-line meets a line</h3>
+      <p>Find where {m:"arg"~(z-1)=frac(pi, 3)} meets the line {m:"Re"~z=3}.</p>
+      <ol class="steps">
+        <li>The half-line is {m:y=sqrt(3)(x-1)}, with {m:x>1}.</li>
+        <li>When {m:x=3}, {m:y=sqrt(3)*2=2sqrt(3)}.</li>
+        <li>The point is {m:3+2sqrt(3)i}. It has {m:x>1}, so it is on the half-line.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the equation of the half-line {m:"arg"~(z-2i)=frac(pi, 4)}.</p>
+      <ol class="steps">
+        <li>The gradient is {m:tan(frac(pi, 4))=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>The half-line starts at {m:2i}, which is {m:(0, 2)}, so it is {m:y=x+}<span class="blank" data-answers="2">___</span> with {m:x>0}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y-2=1*(x-0)}, so {m:y=x+2} with {m:x>0}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: half-lines</h2>
+    <div class="q" data-answers="3-2i" data-mode="complex">
+      <p class="qtext">Where does the half-line {m:"arg"~(z-3+2i)=frac(pi, 6)} start? Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z-3+2i=z-(3-2i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3+2i">That is the numbers copied with their signs from the equation. The start is the number being subtracted: {m:z-3+2i=z-(3-2i)}.</li>
+        <li data-if="3+2i">That changes the sign of the imaginary part only. {m:z-3+2i=z-(3-2i)}, so the imaginary part of the start is {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:z-3+2i=z-(3-2i)}, so the half-line starts at {m:3-2i}.</p></div>
+    </div>
+    <div class="q" data-answers="-4+3i" data-mode="complex">
+      <p class="qtext">Where does the half-line {m:"arg"~(z+4-3i)=frac(2pi, 3)} start? Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+4-3i=z-(-4+3i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4-3i">That is the numbers copied with their signs from the equation. The start is the number being subtracted: {m:z+4-3i=z-(-4+3i)}.</li>
+        <li data-if="4+3i">That changes the sign of the imaginary part but not of the real part. {m:z+4=z-(-4)}, so the real part of the start is {m:-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+4-3i=z-(-4+3i)}, so the half-line starts at {m:-4+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-3pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">A half-line starts at the point 3 and passes through the point {m:2-i}. It is {m:"arg"~(z-3)=theta}. Find {m:theta}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Find the arrow from 3 to {m:2-i}: {m:(2-i)-3}.</li><li>{m:(2-i)-3=-1-i}. Which quarter is it in?</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">That is the acute angle. The arrow {m:-1-i} is in the third quarter, so {m:theta=alpha-pi}.</li>
+        <li data-if="3pi/4">The arrow {m:-1-i} points below the real axis, so the argument is negative.</li>
+        <li data-if="5pi/4">That is the same direction, but {m:frac(5pi, 4)} is bigger than {m:pi}. Take away a whole turn: {m:frac(5pi, 4)-2pi=-frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-i)-3=-1-i}, which is in the third quarter with acute angle {m:frac(pi, 4)}. So {m:theta=frac(pi, 4)-pi=-frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The Argand diagram shows a half-line. It is {m:"arg"~(z-a)=theta}. Find {m:theta}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <figure class="figure qfig">{fig:complex-loci-find-angle}</figure>
+      <ol class="ladder"><li>Pick a point on the half-line and find the arrow from the start to it.</li><li>The half-line goes up and to the left: which quarter of the plane is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">That is the acute angle. The half-line goes up and to the left, so {m:theta=pi-alpha}.</li>
+        <li data-if="-pi/4">That is what a calculator gives for {m:arctan(frac(1, -1))}. The arrow is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 4)+pi=frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>The half-line starts at 1 and passes through {m:i}. The arrow is {m:i-1=-1+i}: one to the left and one up. That is the second quarter, with acute angle {m:frac(pi, 4)}, so {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1+i" data-mode="complex">
+      <p class="qtext">The Argand diagram shows a half-line. It is {m:"arg"~(z-a)=frac(pi, 4)}. Find {m:a}. Type it like <span class="typed">3-2i</span>.</p>
+      <figure class="figure qfig">{fig:complex-loci-find-start}</figure>
+      <ol class="ladder"><li>{m:a} is where the half-line starts, at the open dot.</li><li>Is the dot left or right of the imaginary axis, and above or below the real axis?</li></ol>
+      <ul class="wrong">
+        <li data-if="1-i">That has both signs wrong. The dot is to the left of the imaginary axis, and above the real axis.</li>
+        <li data-if="1+i">The dot is to the left of the imaginary axis, so its real part is negative.</li>
+      </ul>
+      <div class="solution"><p>The open dot is 1 to the left of the imaginary axis and 1 up, so {m:a=-1+i}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(3)" data-mode="value">
+      <p class="qtext">The half-line {m:"arg"~(z-2)=frac(pi, 3)} is part of the line {m:y=m(x-2)}. Find {m:m}. Type it like <span class="typed">sqrt(7)</span>.</p>
+      <ol class="ladder"><li>The gradient is {m:tan theta}.</li><li>{m:tan(frac(pi, 3))}: opposite over adjacent in a 30-60-90 triangle.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/sqrt(3);sqrt(3)/3">That is {m:tan(frac(pi, 6))}, which is for 30 degrees. For {m:frac(pi, 3)} (60 degrees) the line is steeper: {m:tan(frac(pi, 3))=sqrt(3)}.</li>
+        <li data-if="sqrt(3)/2">That is {m:sin(frac(pi, 3))}. The gradient is the tangent, the sine over the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:m=tan(frac(pi, 3))=frac(sin(pi/3), cos(pi/3))=frac(sqrt(3)/2, 1/2)=sqrt(3)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The half-line {m:"arg"~(z-1)=frac(3pi, 4)} is part of the line {m:y=m x+c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The gradient is {m:m=tan(frac(3pi, 4))=-1}, and the line goes through {m:(1, 0)}.</li><li>{m:y-0=-1(x-1)}. Multiply out the bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That has the sign wrong. {m:-1(x-1)=-x+1}, because {m:-1*(-1)=+1}.</li>
+        <li data-if="0">You forgot the {m:+1}. {m:y=-(x-1)=-x+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(frac(3pi, 4))=-1}, so {m:y=-(x-1)=-x+1}. So {m:c=1}. The half-line is the part with {m:x<1}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/sqrt(3);-sqrt(3)/3" data-mode="value">
+      <p class="qtext">The half-line {m:"arg"~(z+2)=-frac(pi, 6)} is part of a straight line. Find the gradient of that line. Type it like <span class="typed">3/sqrt(7)</span>.</p>
+      <ol class="ladder"><li>The gradient is {m:tan theta}.</li><li>The angle is negative: the half-line goes downwards.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/sqrt(3);sqrt(3)/3">The angle is negative, so the half-line goes down and the gradient is negative. {m:tan(-frac(pi, 6))=-frac(1, sqrt(3))}.</li>
+        <li data-if="-sqrt(3)">That is {m:tan(-frac(pi, 3))}, for 60 degrees. For {m:frac(pi, 6)} (30 degrees) the line is shallower: {m:-frac(1, sqrt(3))}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(-frac(pi, 6))=-tan(frac(pi, 6))=-frac(1, sqrt(3))}.</p></div>
+    </div>
+    <div class="q" data-answers="3+5i" data-mode="complex">
+      <p class="qtext">Find where the half-line {m:"arg"~(z+2)=frac(pi, 4)} meets the line {m:"Im"~z=5}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The half-line starts at {m:-2} with gradient 1: {m:y=x+2}.</li><li>Put {m:y=5} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="7+5i">That uses {m:y=x-2}. The half-line starts at {m:-2}, because {m:z+2=z-(-2)}, so {m:y=x+2}.</li>
+        <li data-if="5+5i">That has {m:x=y}, which is the half-line from the origin. This half-line starts at {m:-2}, so {m:y=x+2}.</li>
+      </ul>
+      <div class="solution"><p>The half-line is {m:y=x+2}, with {m:x>-2}. When {m:y=5}, {m:x=3}, which is more than {m:-2}. The point is {m:3+5i}.</p></div>
+    </div>
+    <div class="q" data-answers="5+3sqrt(3)i" data-mode="complex">
+      <p class="qtext">Find where the half-line {m:"arg"~(z-2)=frac(pi, 3)} meets the line {m:"Re"~z=5}. Type it like <span class="typed">2+3sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>The half-line is {m:y=sqrt(3)(x-2)}.</li><li>Put {m:x=5} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="5+sqrt(3)i">That uses the gradient {m:frac(1, sqrt(3))}, which is for {m:frac(pi, 6)}. For {m:frac(pi, 3)} the gradient is {m:tan(frac(pi, 3))=sqrt(3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=sqrt(3)(5-2)=3sqrt(3)}. The point is {m:5+3sqrt(3)i}, and {m:x=5>2}, so it is on the half-line.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these points is on the half-line {m:"arg"~(z-1)=frac(pi, 4)}?</p>
+      <ul class="options">
+        <li data-correct>{m:3+2i}</li>
+        <li data-why="Take away 1: the arrow is minus 2 minus 2i. It is on the same straight line, but it points the opposite way, with argument minus 3 pi over 4. It is on the other half of the line.">{m:-1-2i}</li>
+        <li data-why="Take away 1: the arrow is 2 minus 2i, which points down and to the right, with argument minus pi over 4. That is a quarter turn away from the half-line.">{m:3-2i}</li>
+        <li data-why="Take away 1: the arrow is 1 + 3i. Its real part and imaginary part are not equal, so its argument is not pi over 4.">{m:2+3i}</li>
+      </ul>
+      <ol class="ladder"><li>Take away 1 from each point, to find the arrow from 1.</li><li>An arrow with argument {m:frac(pi, 4)} has equal real and imaginary parts, both positive.</li></ol>
+      <div class="solution"><p>{m:(3+2i)-1=2+2i}, which has equal positive parts, so its argument is {m:frac(pi, 4)}. The others give arrows {m:-2-2i}, {m:2-2i} and {m:1+3i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What do {m:"arg"~(z-2)=frac(pi, 4)} and {m:"arg"~(z-2)=-frac(3pi, 4)} describe together?</p>
+      <ul class="options">
+        <li data-correct>The whole line {m:y=x-2}, except the point 2</li>
+        <li data-why="The point 2 gives z minus 2 equal to 0, which has no argument. So 2 is on neither half-line, and the line is missing that one point.">The whole line {m:y=x-2}, including the point 2</li>
+        <li data-why="The two directions are a half turn apart, not a quarter turn. Two half-lines in opposite directions from the same point make one straight line, not two lines at right angles.">Two lines at right angles</li>
+      </ul>
+      <ol class="ladder"><li>Both start at the same point. How far apart are the two directions?</li><li>{m:frac(pi, 4)-(-frac(3pi, 4))=pi}: a half turn.</li></ol>
+      <div class="solution"><p>The directions differ by {m:pi}, so the half-lines point in opposite ways from 2, and together they make the line {m:y=x-2}. The point 2 is on neither, because {m:"arg"~0} is not defined.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Perpendicular bisectors</h2>
+    <p>{m:abs(z-a)} is the distance from {m:z} to {m:a}, and {m:abs(z-b)} is the distance from {m:z} to {m:b}. So {m:abs(z-a)=abs(z-b)} describes every point that is the <b>same distance from {m:a} and from {m:b}</b>. These points make a straight line: the <b>perpendicular bisector</b> of the segment from {m:a} to {m:b}. It cuts the segment in half, at the midpoint {m:frac(a+b, 2)}, and at right angles.</p>
+    <p>There are two ways to find its equation. <b>Method 1:</b> find the midpoint of the segment, find the gradient of the segment, take the negative reciprocal for the gradient of the bisector, and write the line through the midpoint. <b>Method 2:</b> write {m:z=x+iy}, square both sides, and the {m:x^2} and {m:y^2} terms cancel, leaving a straight line. Both give the same line, so use one to check the other.</p>
+    <p>If {m:a} and {m:b} are on the same horizontal line, the bisector is vertical, and if they are on the same vertical line, it is horizontal. For example {m:abs(z-2)=abs(z-6)} is the line {m:"Re"~z=4}, through the midpoint, 4.</p>
+    <figure class="figure-lg">{fig:complex-loci-bisector}<figcaption>The points 2 and 4i, and the perpendicular bisector of the segment between them. Every point on the line is the same distance from both.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:abs(z-a)=abs(z-b)} is the perpendicular bisector of {m:a} and {m:b}: the line through {m:frac(a+b, 2)} at right angles to the line from {m:a} to {m:b}. Squaring both sides with {m:z=x+iy} gives its equation.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: both methods</h3>
+      <p>Find the equation of the locus {m:abs(z-2)=abs(z-4i)}.</p>
+      <ol class="steps">
+        <li><b>Method 1.</b> The midpoint of {m:2} and {m:4i} is {m:frac(2+4i, 2)=1+2i}. The gradient from {m:(2, 0)} to {m:(0, 4)} is {m:frac(4-0, 0-2)=-2}, so the bisector has gradient {m:frac(1, 2)}.</li>
+        <li>The line is {m:y-2=frac(1, 2)(x-1)}, which is {m:2y-4=x-1}, so {m:2y=x+3}.</li>
+        <li><b>Method 2.</b> {m:(x-2)^2+y^2=x^2+(y-4)^2}, so {m:x^2-4x+4+y^2=x^2+y^2-8y+16}.</li>
+        <li>The squares cancel: {m:-4x+4=-8y+16}, so {m:8y=4x+12}, which is {m:2y=x+3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line through the origin</h3>
+      <p>Find the equation of {m:abs(z-1)=abs(z-i)}.</p>
+      <ol class="steps">
+        <li>The midpoint of {m:1} and {m:i} is {m:frac(1+i, 2)}, which is {m:(frac(1, 2), frac(1, 2))}. The gradient from {m:(1, 0)} to {m:(0, 1)} is {m:frac(1-0, 0-1)=-1}, so the bisector has gradient 1.</li>
+        <li>The line is {m:y-frac(1, 2)=1*(x-frac(1, 2))}, so {m:y=x}.</li>
+      </ol>
+      <p>Check with a point: {m:z=2+2i} is on the line {m:y=x}, and {m:abs(1+2i)=sqrt(5)} and {m:abs(2+i)=sqrt(5)}, which are equal.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a plus sign</h3>
+      <p>Find the equation of {m:abs(z+1)=abs(z-3i)}.</p>
+      <ol class="steps">
+        <li>{m:z+1=z-(-1)}, so the two numbers are {m:-1} and {m:3i}.</li>
+        <li>Square both sides: {m:(x+1)^2+y^2=x^2+(y-3)^2}.</li>
+        <li>Expand: {m:x^2+2x+1+y^2=x^2+y^2-6y+9}.</li>
+        <li>The squares cancel: {m:2x+1=-6y+9}, so {m:2x+6y=8}, which is {m:x+3y=4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: horizontal and vertical bisectors</h3>
+      <p>Describe {m:abs(z-2)=abs(z-6)} and {m:abs(z-i)=abs(z+3i)}.</p>
+      <ol class="steps">
+        <li>{m:2} and {m:6} are on the real axis, so the bisector is vertical, through the midpoint {m:frac(2+6, 2)=4}. It is {m:"Re"~z=4}.</li>
+        <li>{m:z+3i=z-(-3i)}, so the numbers are {m:i} and {m:-3i}, on the imaginary axis. The bisector is horizontal, through the midpoint {m:frac(i-3i, 2)=-i}. It is {m:"Im"~z=-1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the equation of {m:abs(z-4)=abs(z-2i)}.</p>
+      <ol class="steps">
+        <li>{m:(x-4)^2+y^2=x^2+(y-2)^2} gives {m:-8x+16=-4y+4}, so {m:4y=8x-}<span class="blank" data-answers="12">___</span>.</li>
+        <li>So {m:y=2x-}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4y=8x-12}, so {m:y=2x-3}. The midpoint {m:2+i} is on it: {m:2*2-3=1}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: perpendicular bisectors</h2>
+    <div class="q" data-answers="5+4i" data-mode="complex">
+      <p class="qtext">Find the midpoint of {m:2+6i} and {m:8+2i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The midpoint is the mean of the two numbers.</li><li>Add them, then halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="10+8i">That is the sum. The midpoint is half of the sum.</li>
+        <li data-if="3-2i">That is half the difference, the arrow from the midpoint to one end. The midpoint is half of the sum.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((2+6i)+(8+2i), 2)=frac(10+8i, 2)=5+4i}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-4)=abs(z-10)} is the line {m:"Re"~z=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:4} and {m:10} are on the real axis, so the bisector is vertical.</li><li>It goes through the midpoint.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is half the distance between 4 and 10. The line goes through the midpoint, {m:frac(4+10, 2)}.</li>
+        <li data-if="14">That is the sum. The midpoint is half of the sum.</li>
+      </ul>
+      <div class="solution"><p>The line is vertical through the midpoint {m:frac(4+10, 2)=7}, so {m:"Re"~z=7}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-i)=abs(z-5i)} is the line {m:"Im"~z=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:i} and {m:5i} are on the imaginary axis, so the bisector is horizontal.</li><li>It goes through the midpoint, {m:frac(i+5i, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is half the distance between {m:i} and {m:5i}. The line goes through the midpoint, {m:frac(1+5, 2)}.</li>
+        <li data-if="6">That is the sum. The midpoint is half of the sum.</li>
+      </ul>
+      <div class="solution"><p>The midpoint is {m:frac(i+5i, 2)=3i}, so the line is {m:"Im"~z=3}.</p></div>
+    </div>
+    <div class="q" data-answers="-3/4;-0.75" data-mode="value">
+      <p class="qtext">The locus {m:abs(z)=abs(z-6-8i)} is a straight line. Find its gradient. Type it like <span class="typed">3/4</span>.</p>
+      <ol class="ladder"><li>The line is perpendicular to the segment from 0 to {m:6+8i}.</li><li>The segment has gradient {m:frac(8, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">That is the gradient of the segment from 0 to {m:6+8i}. The bisector is at right angles to it, so turn it upside down and change its sign.</li>
+        <li data-if="3/4;0.75">That turns the gradient upside down but not its sign. Perpendicular gradients multiply to {m:-1}.</li>
+        <li data-if="-4/3">That changes the sign only. Turn the gradient upside down as well.</li>
+      </ul>
+      <div class="solution"><p>The segment from {m:(0, 0)} to {m:(6, 8)} has gradient {m:frac(8, 6)=frac(4, 3)}. The bisector is perpendicular, so its gradient is {m:-frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-6)=abs(z+2i)} is the line {m:y=m x+c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The numbers are {m:6} and {m:-2i}. The midpoint is {m:3-i}.</li><li>The segment has gradient {m:frac(0+2, 6-0)=frac(1, 3)}, so the bisector has gradient {m:-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is the imaginary part of the midpoint. The line goes through the midpoint {m:(3, -1)} with gradient {m:-3}, so {m:y+1=-3(x-3)}, which is {m:y=-3x+8}.</li>
+        <li data-if="10">You wrote {m:y-1} instead of {m:y+1}. The midpoint {m:3-i} has {m:y=-1}, so {m:y+1=-3(x-3)}.</li>
+      </ul>
+      <div class="solution"><p>The midpoint is {m:3-i} and the bisector has gradient {m:-3}. So {m:y-(-1)=-3(x-3)}, which is {m:y+1=-3x+9}, so {m:y=-3x+8}. So {m:c=8}. Check by squaring: {m:(x-6)^2+y^2=x^2+(y+2)^2}, so {m:-12x+36=4y+4}, which is {m:y=-3x+8}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Square both sides of {m:abs(z-3)=abs(z-i)} to write it as {m:y=m x+c}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(x-3)^2+y^2=x^2+(y-1)^2}.</li><li>Expand both sides, then cancel {m:x^2} and {m:y^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/3">That is the gradient of the segment from 3 to {m:i}. The bisector is at right angles to it, so its gradient is the negative reciprocal.</li>
+        <li data-if="1/3">That is the gradient of the segment with its sign changed. The bisector is at right angles to it, so turn it upside down and change its sign: {m:-frac(1, -1/3)=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-6x+9+y^2=x^2+y^2-2y+1}, so {m:-6x+9=-2y+1}, which is {m:2y=6x-8}, so {m:y=3x-4}. So {m:m=3}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="complex">
+      <p class="qtext">The locus {m:abs(z-1-i)=abs(z-5-3i)} is a straight line. Find the point where it crosses the real axis. Type it like <span class="typed">3</span>.</p>
+      <ol class="ladder"><li>The midpoint of {m:1+i} and {m:5+3i} is {m:3+2i}. The segment has gradient {m:frac(2, 4)=frac(1, 2)}.</li><li>The bisector has gradient {m:-2}. Find its equation, then put {m:y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You used the gradient of the segment, {m:frac(1, 2)}. The bisector is at right angles to it, with gradient {m:-2}.</li>
+        <li data-if="3">That is the real part of the midpoint. The line crosses the real axis where {m:y=0}, and the line slopes down from the midpoint {m:(3, 2)}, so it is further right.</li>
+      </ul>
+      <div class="solution"><p>The bisector is {m:y-2=-2(x-3)}, so {m:y=-2x+8}. When {m:y=0}, {m:x=4}. So it crosses the real axis at {m:4}. Check: {m:abs(4-1-i)=abs(3-i)=sqrt(10)} and {m:abs(4-5-3i)=abs(-1-3i)=sqrt(10)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=1+i} and {m:b=5+3i} are marked on the diagram. Which locus is the straight line?</p>
+      <figure class="figure qfig">{fig:complex-loci-choose-bisector}</figure>
+      <ul class="options">
+        <li data-correct>{m:abs(z-a)=abs(z-b)}</li>
+        <li data-why="The line through a and b would pass through both marked points. This line passes between them, at right angles to the segment, so it is not that line.">The line through {m:a} and {m:b}</li>
+        <li data-why="A circle is not a straight line. This locus, with a modulus on each side, is the points that are the same distance from two fixed points, which is a line.">{m:abs(z-a)=r}, a circle round {m:a}</li>
+      </ul>
+      <ol class="ladder"><li>Does the line pass through a and b, or between them?</li><li>Every point on the line is the same distance from a as from b.</li></ol>
+      <div class="solution"><p>The line crosses the segment between {m:a} and {m:b} at right angles, at the midpoint {m:3+2i}. That is the perpendicular bisector, {m:abs(z-a)=abs(z-b)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Is the point {m:3+3i} on the locus {m:abs(z-1)=abs(z-5i)}?</p>
+      <ul class="options">
+        <li data-correct>Yes: it is {m:sqrt(13)} from each</li>
+        <li data-why="The distance from 3 + 3i to 1 is the modulus of 2 + 3i, which is root 13. The distance to 5i is the modulus of 3 minus 2i, which is also root 13. They are equal, so the point is on the locus.">No: it is nearer to 1</li>
+        <li data-why="The distance from 3 + 3i to 5i is the modulus of 3 minus 2i, which is root 13. The distance to 1 is the modulus of 2 + 3i, which is also root 13. They are equal, so the point is on the locus.">No: it is nearer to 5i</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:abs(z-1)} and {m:abs(z-5i)} for {m:z=3+3i}.</li><li>{m:z-1=2+3i} and {m:z-5i=3-2i}.</li></ol>
+      <div class="solution"><p>{m:abs(2+3i)=sqrt(4+9)=sqrt(13)} and {m:abs(3-2i)=sqrt(9+4)=sqrt(13)}. They are equal, so the point is on the locus.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Lines of real and imaginary parts</h2>
+    <p>Write {m:z=x+iy}, so {m:"Re"~z=x} and {m:"Im"~z=y}. The locus {m:"Re"~z=c} is every point with {m:x=c}: a <b>vertical</b> line through {m:c} on the real axis. The locus {m:"Im"~z=c} is every point with {m:y=c}: a <b>horizontal</b> line through {m:ci} on the imaginary axis.</p>
+    <p>The real and imaginary parts can be of an expression such as {m:z+3} or {m:z-2i}. Write the expression as {m:a+bi}, with {m:a} and {m:b} real, and read off the part. For {m:a=p+qi}, {m:z-a=(x-p)+(y-q)i}. So {m:"Re"~(z-a)=x-p} and {m:"Im"~(z-a)=y-q}. Watch what each one needs: adding or subtracting a real number changes the real part only, and adding or subtracting a multiple of {m:i} changes the imaginary part only.</p>
+    <p>Other rules also draw lines. {m:"Re"~z="Im"~z} means {m:x=y}, a line through the origin with gradient 1, and {m:"Re"~z+"Im"~z=k} means {m:x+y=k}, a line with gradient {m:-1}. And {m:iz=i(x+iy)=-y+xi}, so {m:"Re"~(iz)=-y} and {m:"Im"~(iz)=x}.</p>
+    <figure class="figure-lg">{fig:complex-loci-lines}<figcaption>The lines {m:"Re"~z=3} and {m:"Im"~z=-1}. They meet at one point.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:"Re"~z=c} is the vertical line {m:x=c}, and {m:"Im"~z=c} is the horizontal line {m:y=c}. For {m:"Re"~(z-a)=c}, only the real part of {m:a} matters, and for {m:"Im"~(z-a)=c}, only the imaginary part.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where two lines meet</h3>
+      <p>Find where {m:"Re"~z=3} and {m:"Im"~z=-1} meet.</p>
+      <ol class="steps">
+        <li>{m:"Re"~z=3} means {m:x=3}, and {m:"Im"~z=-1} means {m:y=-1}.</li>
+        <li>They meet at {m:(3, -1)}, which is the number {m:3-i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number added to {m:z}</h3>
+      <p>Find the line {m:"Re"~(z+3)=2}.</p>
+      <ol class="steps">
+        <li>{m:z+3=(x+3)+yi}, so {m:"Re"~(z+3)=x+3}.</li>
+        <li>{m:x+3=2}, so {m:x=-1}.</li>
+      </ol>
+      <p>It is the vertical line through {m:-1}. The line has moved 3 to the left of where {m:"Re"~z=2} would be.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an imaginary number added to {m:z}</h3>
+      <p>Find the lines {m:"Im"~(z-2i)=3} and {m:"Im"~(z+4-i)=2}.</p>
+      <ol class="steps">
+        <li>{m:z-2i=x+(y-2)i}, so {m:"Im"~(z-2i)=y-2}. Then {m:y-2=3}, so {m:y=5}.</li>
+        <li>{m:z+4-i=(x+4)+(y-1)i}, so {m:"Im"~(z+4-i)=y-1}. Then {m:y-1=2}, so {m:y=3}. The 4 does not change the imaginary part.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: lines through the origin and the rule {m:"Re"~z+"Im"~z=k}</h3>
+      <p>Describe {m:"Re"~z="Im"~z} and {m:"Re"~z+"Im"~z=3}.</p>
+      <ol class="steps">
+        <li>{m:"Re"~z="Im"~z} means {m:x=y}: the line through the origin with gradient 1.</li>
+        <li>{m:"Re"~z+"Im"~z=3} means {m:x+y=3}, which is {m:y=-x+3}: gradient {m:-1}, crossing the imaginary axis at 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiplying by {m:i}</h3>
+      <p>Find the line {m:"Re"~(iz)=2}.</p>
+      <ol class="steps">
+        <li>{m:iz=i(x+iy)=ix+i^2y=-y+xi}.</li>
+        <li>So {m:"Re"~(iz)=-y}, and {m:-y=2} gives {m:y=-2}.</li>
+      </ol>
+      <p>It is a horizontal line, not a vertical one: multiplying by {m:i} turns the plane a quarter turn.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the lines {m:"Re"~(z+2i)=4} and {m:"Im"~(z-3)=1}.</p>
+      <ol class="steps">
+        <li>{m:z+2i=x+(y+2)i}, so {m:"Re"~(z+2i)=x}. The line is {m:x=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>{m:z-3=(x-3)+yi}, so {m:"Im"~(z-3)=y}. The line is {m:y=}<span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Adding {m:2i} does not change the real part, and subtracting 3 does not change the imaginary part. The lines are {m:x=4} and {m:y=1}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: lines of real and imaginary parts</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The locus {m:"Re"~(z-5)=3} is the line {m:x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:"Re"~(z-5)=x-5}.</li><li>Solve {m:x-5=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:3-5}. To undo {m:-5}, add 5 to both sides: {m:x=3+5}.</li>
+      </ul>
+      <div class="solution"><p>{m:"Re"~(z-5)=x-5=3}, so {m:x=8}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The locus {m:"Re"~(z+2i)=4} is the line {m:x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z+2i=x+(y+2)i}.</li><li>What is its real part?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took 2 from 4. The {m:2i} is imaginary, so it does not change the real part: {m:"Re"~(z+2i)=x}.</li>
+        <li data-if="6">You added 2 to 4. The {m:2i} is imaginary, so it does not change the real part: {m:"Re"~(z+2i)=x}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+2i=x+(y+2)i}, so {m:"Re"~(z+2i)=x}. So {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The locus {m:"Im"~(z+3)=5} is the line {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z+3=(x+3)+yi}.</li><li>What is its imaginary part?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took 3 from 5. The 3 is real, so it does not change the imaginary part: {m:"Im"~(z+3)=y}.</li>
+        <li data-if="8">You added 3 to 5. The 3 is real, so it does not change the imaginary part: {m:"Im"~(z+3)=y}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+3=(x+3)+yi}, so {m:"Im"~(z+3)=y}. So {m:y=5}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The locus {m:"Im"~(z-4+i)=-2} is the line {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z-4+i=(x-4)+(y+1)i}.</li><li>Solve {m:y+1=-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is {m:y-1=-2}. {m:z-4+i} has imaginary part {m:y+1}, not {m:y-1}.</li>
+        <li data-if="3">That has the wrong sign. {m:y+1=-2} gives {m:y=-2-1=-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:"Im"~(z-4+i)=y+1=-2}, so {m:y=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The locus {m:"Re"~(iz)=2} is the line {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:iz=i(x+iy)}. Multiply out and use {m:i^2=-1}.</li><li>{m:iz=-y+xi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took {m:"Re"~(iz)=y}. {m:iz=ix+i^2y=-y+xi}, so the real part is {m:-y}.</li>
+      </ul>
+      <div class="solution"><p>{m:iz=ix+i^2y=-y+xi}, so {m:"Re"~(iz)=-y}. {m:-y=2} gives {m:y=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="3+3i" data-mode="complex">
+      <p class="qtext">Find where {m:"Re"~(z-1)=2} and {m:"Im"~(z+i)=4} meet. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:"Re"~(z-1)=x-1} and {m:"Im"~(z+i)=y+1}.</li><li>Solve {m:x-1=2} and {m:y+1=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+5i">That has {m:y=5}, from {m:y-1=4}. {m:"Im"~(z+i)=y+1}, so {m:y=3}.</li>
+        <li data-if="1+3i">That has {m:x=1}, from {m:x+1=2}. {m:"Re"~(z-1)=x-1}, so {m:x=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-1=2} gives {m:x=3}, and {m:y+1=4} gives {m:y=3}. They meet at {m:3+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The locus {m:"Re"~z+"Im"~z=3} is a straight line. Find its gradient. Type only the number.</p>
+      <ol class="ladder"><li>{m:"Re"~z+"Im"~z=x+y}.</li><li>Write {m:x+y=3} as {m:y=m x+c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the gradient of {m:x=y}. Here {m:x+y=3}, so {m:y=-x+3}, with gradient {m:-1}.</li>
+        <li data-if="3">That is the number on the right, which is where the line crosses the axes. The gradient is the coefficient of {m:x} in {m:y=-x+3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x+y=3} gives {m:y=-x+3}, so the gradient is {m:-1}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The Argand diagram shows a straight line. It is {m:"Re"~z=c}. Find {m:c}. Type only the number.</p>
+      <figure class="figure qfig">{fig:complex-loci-find-line}</figure>
+      <ol class="ladder"><li>Where does the line cross the real axis?</li><li>Is that to the left or the right of the origin?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The line is to the left of the imaginary axis, so {m:c} is negative.</li>
+      </ul>
+      <div class="solution"><p>The line crosses the real axis at 3 to the left of the origin, so {m:"Re"~z=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="2-i" data-mode="complex">
+      <p class="qtext">The Argand diagram shows a vertical line and a horizontal line. Find the number where they cross. Type it like <span class="typed">3-2i</span>.</p>
+      <figure class="figure qfig">{fig:complex-loci-find-lines-meet}</figure>
+      <ol class="ladder"><li>Read the real part from the vertical line and the imaginary part from the horizontal line.</li><li>The horizontal line is below the real axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+i">The horizontal line is below the real axis, so the imaginary part is negative.</li>
+        <li data-if="-1+2i">That has the real and imaginary parts the wrong way round. The vertical line gives the real part, and the horizontal line gives the imaginary part.</li>
+      </ul>
+      <div class="solution"><p>The vertical line is {m:"Re"~z=2} and the horizontal line is {m:"Im"~z=-1}. They cross at {m:2-i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which locus is the horizontal line through the point {m:3i}?</p>
+      <ul class="options">
+        <li data-correct>Im z = 3</li>
+        <li data-why="Re z = 3 means x = 3, which is the vertical line through the point 3 on the real axis. A horizontal line has a fixed imaginary part.">Re z = 3</li>
+        <li data-why="Im z = minus 3 is a horizontal line, but it is 3 below the real axis. The line through 3i is 3 above it.">Im z = -3</li>
+        <li data-why="The modulus of z equal to 3 is a circle, not a line.">{m:abs(z)=3}</li>
+      </ul>
+      <ol class="ladder"><li>A horizontal line has a fixed {m:y}.</li><li>The point {m:3i} has {m:y=3}.</li></ol>
+      <div class="solution"><p>A horizontal line is {m:y=c}, which is {m:"Im"~z=c}. Through {m:3i}, {m:c=3}, so it is {m:"Im"~z=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Regions</h2>
+    <p>An inequality picks out a <b>region</b>: every point that makes it true. A circle splits the plane in two. {m:abs(z-a)<r} is the points nearer than {m:r} to {m:a}, which is the <b>inside</b> of the circle, and {m:abs(z-a)>r} is the <b>outside</b>. In the same way {m:"Re"~z>c} is the half of the plane to the right of the line {m:"Re"~z=c}, and {m:"Im"~z<c} is the half below the line {m:"Im"~z=c}.</p>
+    <p>{m:abs(z-a)<abs(z-b)} is the points nearer to {m:a} than to {m:b}: the side of the perpendicular bisector that contains {m:a}. And {m:alpha<"arg"~(z-a)<beta} is the points whose direction from {m:a} is between {m:alpha} and {m:beta}: a <b>wedge</b> between two half-lines, which is read anticlockwise from {m:alpha} to {m:beta}.</p>
+    <p>The <b>boundary</b> is drawn so that you can tell whether it is in the region. A strict inequality, {m:<} or {m:>}, does not include the boundary, so the boundary is drawn <b>dashed</b>. An inequality with {m:<=} or {m:>=} includes the boundary, so it is drawn <b>solid</b>. The set notation &lbrace;z : {m:abs(z-2)<3}&rbrace; says the same thing in words: the set of all {m:z} such that {m:abs(z-2)<3}.</p>
+    <p>To find the side to shade, <b>test a point</b> that is not on the boundary, such as the centre of a circle or the origin. If it makes the inequality true, shade its side. When two or more conditions must all be true, shade only the <b>overlap</b>. To check whether a point is in a region, put it into every condition.</p>
+    <figure class="figure-lg">{fig:complex-loci-region-circle}<figcaption>The region {m:abs(z-2)<3}. The boundary is dashed because the points on the circle are not in the region.</figcaption></figure>
+    <figure class="figure-lg">{fig:complex-loci-region-outside}<figcaption>The region {m:abs(z-2)>=3}. The boundary is solid, because the points on the circle are in the region.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:<} and {m:>} give a dashed boundary, and {m:<=} and {m:>=} give a solid one. Say in words which side is shaded, and test a point to be sure. For two conditions, shade the overlap.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: inside or outside a circle</h3>
+      <p>Describe the regions {m:abs(z-2)<3} and {m:abs(z-2)>=3}.</p>
+      <ol class="steps">
+        <li>Both are about the circle with centre 2 and radius 3.</li>
+        <li>{m:abs(z-2)<3}: the inside of the circle, with the circle dashed (not included).</li>
+        <li>{m:abs(z-2)>=3}: the outside of the circle, with the circle solid (included).</li>
+      </ol>
+      <p>Test the centre, {m:z=2}: {m:abs(0)=0<3}, so the centre is in the first region and not in the second.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a wedge</h3>
+      <p>Describe the region {m:frac(pi, 6)<"arg"~z<frac(pi, 3)}.</p>
+      <ol class="steps">
+        <li>Directions from the origin between {m:frac(pi, 6)} (30 degrees) and {m:frac(pi, 3)} (60 degrees).</li>
+        <li>It is a wedge between two half-lines from the origin. Both are dashed, because the inequality is strict.</li>
+        <li>The origin itself is not in the region, so it has an open dot.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:complex-loci-region-wedge}<figcaption>The wedge between two half-lines. The open dot at the origin and the dashed edges show that none of the boundary is in the region.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: nearer to one point than another</h3>
+      <p>Describe the region {m:abs(z)<abs(z-4)}.</p>
+      <ol class="steps">
+        <li>It is the points nearer to 0 than to 4. The boundary is the perpendicular bisector of 0 and 4, which is {m:"Re"~z=2}, dashed.</li>
+        <li>Test the origin: {m:abs(0)=0} and {m:abs(0-4)=4}, and {m:0<4}. So the origin's side is in the region: the side to the left of the line.</li>
+        <li>With algebra: {m:x^2+y^2<(x-4)^2+y^2} gives {m:0<-8x+16}, so {m:x<2}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:complex-loci-region-bisector}<figcaption>The region nearer to the origin than to 4. The dashed line is the perpendicular bisector.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two conditions together</h3>
+      <p>Describe the region {m:abs(z)<=3} and {m:"Re"~z>1}.</p>
+      <ol class="steps">
+        <li>{m:abs(z)<=3}: the inside of the circle with centre 0 and radius 3, and the circle itself (solid).</li>
+        <li>{m:"Re"~z>1}: the half-plane to the right of the vertical line through 1 (dashed).</li>
+        <li>Shade only the overlap: the part of the disc to the right of the dashed line. Its curved edge is solid and its straight edge is dashed.</li>
+      </ol>
+      <p>Test {m:2+i}: {m:abs(2+i)=sqrt(5)<=3} and {m:"Re"~(2+i)=2>1}, so it is in the region. Test {m:3+i}: {m:abs(3+i)=sqrt(10)>3}, so it is not.</p>
+    </div>
+    <figure class="figure-lg">{fig:complex-loci-region-both}<figcaption>The overlap of a disc and a half-plane. Where both are shaded, both conditions are true.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Is the point {m:3+3i} in the region {m:abs(z-2)<=3}?</p>
+      <ol class="steps">
+        <li>{m:(3+3i)-2=1+3i}.</li>
+        <li>{m:abs(1+3i)^2=1+9=}<span class="blank" data-answers="10">___</span>, and {m:3^2=9}.</li>
+        <li>{m:10>9}, so the point is outside the circle: it is not in the region.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(1+3i)=sqrt(10)=3.16}, which is more than 3. The point is not in the region.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: regions</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">The region is {m:abs(z-1)>=2}. How is the circle {m:abs(z-1)=2} drawn?</p>
+      <ul class="options">
+        <li data-correct>Solid, because the points on the circle are in the region</li>
+        <li data-why="Dashed means the boundary is not included. This inequality has a greater-than-or-equal sign, so the points on the circle are included, and the circle is solid.">Dashed, because the points on the circle are in the region</li>
+        <li data-why="The boundary is not left out: this inequality has a greater-than-or-equal sign, so the points on the circle are in the region. A boundary that is in the region is drawn solid.">Left out, because it is only the shaded side that matters</li>
+      </ul>
+      <ol class="ladder"><li>Is the sign strict, or does it include the equality?</li><li>{m:>=} includes the points where {m:abs(z-1)=2}.</li></ol>
+      <div class="solution"><p>{m:>=} includes the boundary, so the circle is drawn solid.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which describes the region {m:abs(z-3)>2}?</p>
+      <ul class="options">
+        <li data-correct>The outside of a circle, with the circle dashed</li>
+        <li data-why="The outside of the circle is right, but the sign is strict, so the circle itself is not included. A boundary that is not included is dashed.">The outside of a circle, with the circle solid</li>
+        <li data-why="The points inside the circle are less than 2 from 3. Greater than 2 means further away, which is outside.">The inside of a circle, with the circle dashed</li>
+        <li data-why="The points inside the circle are less than 2 from 3. Greater than 2 means further away, which is outside. The sign is also strict, so the circle is not included.">The inside of a circle, with the circle solid</li>
+      </ul>
+      <ol class="ladder"><li>Greater than 2 from 3 means further away than the radius.</li><li>The sign is strict. Is the circle in the region?</li></ol>
+      <div class="solution"><p>{m:abs(z-3)>2} is the points more than 2 from 3: the outside of the circle. The sign is strict, so the circle is not in the region and is dashed.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many of the points {m:3+4i}, {m:4+2i}, {m:-5} and {m:1-4i} are in the region {m:abs(z)<5}? Type only the number.</p>
+      <ol class="ladder"><li>Find the modulus of each point. Is it less than 5?</li><li>{m:abs(3+4i)=5}. A point with modulus exactly 5 is on the circle.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You counted the points on the circle. The sign is strict ({m:<}), so a point with modulus exactly 5 is not in the region.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(3+4i)=5}, {m:abs(4+2i)=sqrt(20)}, {m:abs(-5)=5} and {m:abs(1-4i)=sqrt(17)}. Only {m:sqrt(20)} and {m:sqrt(17)} are less than 5, so two points are in the region.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The region {m:abs(z-1)<abs(z-7)} is the region {m:"Re"~z<k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The boundary is the perpendicular bisector of 1 and 7.</li><li>It is vertical, through the midpoint.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is half the distance between 1 and 7. The boundary goes through the midpoint, {m:frac(1+7, 2)}.</li>
+        <li data-if="8">That is the sum. The midpoint is half of the sum.</li>
+      </ul>
+      <div class="solution"><p>The boundary is the vertical line through {m:frac(1+7, 2)=4}. The point 1 is nearer to 1 than to 7, and it is to the left of the line, so the region is {m:"Re"~z<4}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">The region {m:abs(z+1)>4} is the region {m:x^2+y^2+2x>k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Square both sides: {m:(x+1)^2+y^2>16}.</li><li>Expand the bracket, and move the number across.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:r^2}. The bracket {m:(x+1)^2} gives a {m:+1} as well, which moves across too: {m:k=16-1}.</li>
+        <li data-if="17">That is {m:16+1}. The 1 comes from the left-hand side, so moving it across takes it away: {m:k=16-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+1)^2+y^2>16} gives {m:x^2+2x+1+y^2>16}, so {m:x^2+y^2+2x>15}. So {m:k=15}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which inequality describes the shaded region?</p>
+      <figure class="figure qfig">{fig:complex-loci-choose-circle-region}</figure>
+      <ul class="options">
+        <li data-correct>{m:abs(z-2+i)<2}</li>
+        <li data-why="Here the circle has centre minus 2 + i, which is in the second quarter. The circle in the diagram has its centre in the fourth quarter, at 2 minus i.">{m:abs(z+2-i)<2}</li>
+        <li data-why="This is the outside of the circle. The shaded region is the inside, so the distance from the centre is less than the radius.">{m:abs(z-2+i)>2}</li>
+        <li data-why="This has a solid circle, because of the sign with the equality. The circle in the diagram is dashed, so the inequality is strict.">{m:abs(z-2+i)<=2}</li>
+      </ul>
+      <ol class="ladder"><li>Find the centre and radius of the circle. The centre is the number being subtracted.</li><li>Is the circle dashed or solid, and is the inside or the outside shaded?</li></ol>
+      <div class="solution"><p>The centre is {m:2-i} and the radius is 2. {m:z-(2-i)=z-2+i}. The circle is dashed and the inside is shaded, so the inequality is strict and uses {m:<}: {m:abs(z-2+i)<2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which inequality describes the shaded region?</p>
+      <figure class="figure qfig">{fig:complex-loci-choose-outside}</figure>
+      <ul class="options">
+        <li data-correct>{m:abs(z+1-2i)>=2}</li>
+        <li data-why="This circle has its centre at 1 minus 2i. The circle in the diagram has its centre to the left of the imaginary axis, above the real axis, at minus 1 + 2i.">{m:abs(z-1+2i)>=2}</li>
+        <li data-why="This has a dashed circle, because of the strict sign. The circle in the diagram is solid, so the inequality has an equality in it.">{m:abs(z+1-2i)>2}</li>
+        <li data-why="This is the inside of the circle. The shaded region is the outside, so the distance from the centre is at least the radius.">{m:abs(z+1-2i)<=2}</li>
+      </ul>
+      <ol class="ladder"><li>The centre is {m:-1+2i}, and the radius is 2. Write the inside as {m:z-(a+bi)}.</li><li>The circle is solid and the outside is shaded.</li></ol>
+      <div class="solution"><p>The centre is {m:-1+2i}, so the inside of the modulus is {m:z-(-1+2i)=z+1-2i}. The circle is solid and the outside is shaded, so the inequality is {m:>=}: {m:abs(z+1-2i)>=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which inequality describes the shaded region?</p>
+      <figure class="figure qfig">{fig:complex-loci-choose-wedge}</figure>
+      <ul class="options">
+        <li data-correct>&pi;/4 &le; arg(z &minus; 1) &le; 3&pi;/4</li>
+        <li data-why="This wedge starts at minus 1, not 1, because z + 1 is z minus minus 1. The wedge in the diagram starts at 1.">&pi;/4 &le; arg(z + 1) &le; 3&pi;/4</li>
+        <li data-why="These angles are negative, so this wedge is below the real axis. The wedge in the diagram is above it.">&minus;3&pi;/4 &le; arg(z &minus; 1) &le; &minus;&pi;/4</li>
+        <li data-why="This wedge starts at the origin. The wedge in the diagram starts at 1, on the real axis.">&pi;/4 &le; arg z &le; 3&pi;/4</li>
+      </ul>
+      <ol class="ladder"><li>Where do the two half-lines start?</li><li>Find the direction of each one, from the grid.</li></ol>
+      <div class="solution"><p>The half-lines start at 1 and go at 45 degrees and 135 degrees: {m:frac(pi, 4)} and {m:frac(3pi, 4)}. The lines are solid, so the signs include equality: {m:frac(pi, 4)<="arg"~(z-1)<=frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of inequalities describes the shaded region, where the two shadings overlap?</p>
+      <figure class="figure qfig">{fig:complex-loci-choose-two-lines}</figure>
+      <ul class="options">
+        <li data-correct>{m:"Re"(z)>=-1} and {m:"Im"(z)<2}</li>
+        <li data-why="Re z less than or equal to minus 1 is the half-plane to the left of the vertical line. The shaded region is to its right.">{m:"Re"(z)<=-1} and {m:"Im"(z)<2}</li>
+        <li data-why="Im z greater than 2 is the half-plane above the horizontal line. The shaded region is below it.">{m:"Re"(z)>=-1} and {m:"Im"(z)>2}</li>
+        <li data-why="The vertical line is solid, so its inequality includes the equality. The horizontal line is dashed, so its inequality is strict. This option has them the other way round.">{m:"Re"(z)>-1} and {m:"Im"(z)<=2}</li>
+      </ul>
+      <ol class="ladder"><li>Deal with each line separately: where does it cross, and which side is shaded?</li><li>A solid line includes the equality. A dashed line is strict.</li></ol>
+      <div class="solution"><p>The vertical line is at {m:"Re"~z=-1}, solid, with the right side shaded: {m:"Re"~z>=-1}. The horizontal line is at {m:"Im"~z=2}, dashed, with the lower side shaded: {m:"Im"~z<2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which inequality describes the shaded region? The point {m:P} is {m:-4i}.</p>
+      <figure class="figure qfig">{fig:complex-loci-choose-bisector-region}</figure>
+      <ul class="options">
+        <li data-correct>{m:abs(z)<abs(z+4i)}</li>
+        <li data-why="This is the other side of the line, nearer to P than to O. The shaded region contains the origin, which is nearer to O.">{m:abs(z)>abs(z+4i)}</li>
+        <li data-why="This compares the distance to O with the distance to 4i, which is above the origin. The line would be above the real axis, but the line in the diagram is below it.">{m:abs(z)<abs(z-4i)}</li>
+        <li data-why="This compares O with the point minus 2i, so its line is halfway between them, at minus 1. The line in the diagram is at minus 2, halfway between O and P.">{m:abs(z)<abs(z+2i)}</li>
+      </ul>
+      <ol class="ladder"><li>The line is halfway between O and P. Where is P?</li><li>The shaded side contains the origin, which is nearer to O than to P.</li></ol>
+      <div class="solution"><p>The line is the perpendicular bisector of {m:0} and {m:-4i}, which is {m:abs(z)=abs(z+4i)}, as {m:z+4i=z-(-4i)}. The shaded side is the side of O, so the points are nearer to O: {m:abs(z)<abs(z+4i)}. The line is dashed, so the sign is strict.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these points is in the region {m:frac(pi, 4)<"arg"~z<frac(pi, 2)} and {m:abs(z)<3}?</p>
+      <ul class="options">
+        <li data-correct>{m:1+2i}</li>
+        <li data-why="The argument of 2 + i is smaller than pi over 4: the point is only about 27 degrees above the real axis, because its real part is bigger than its imaginary part.">{m:2+i}</li>
+        <li data-why="The real part is negative, so the argument is more than a quarter turn, bigger than pi over 2. It is outside the wedge.">{m:-1+2i}</li>
+        <li data-why="The argument is about 56 degrees, so it is in the wedge, but the modulus of 2 + 3i is root 13, which is more than 3. It is outside the circle.">{m:2+3i}</li>
+      </ul>
+      <ol class="ladder"><li>The argument needs to be between 45 degrees and 90 degrees: the imaginary part is bigger than the real part, and both are positive.</li><li>The modulus needs to be less than 3.</li></ol>
+      <div class="solution"><p>{m:1+2i}: both parts are positive and the imaginary part is bigger, so the argument is between {m:frac(pi, 4)} and {m:frac(pi, 2)}. And {m:abs(1+2i)=sqrt(5)<3}. So it is in the region.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Using the picture</h2>
+    <p>A sketch helps you answer questions about loci. This lesson puts the earlier ones together, in three kinds of question.</p>
+    <p><b>Where two loci meet.</b> Write each locus as an equation in {m:x} and {m:y}, or in terms of a direction and a distance, and solve them together. Then check that the point is on both loci: on a half-line, for example, it must be on the correct side of the start.</p>
+    <p><b>The nearest and farthest points.</b> The point of a circle {m:abs(z-a)=r} nearest to the origin and the point farthest from it are on the straight line through the origin and the centre {m:a}. If the origin is outside the circle, the least value of {m:abs(z)} is {m:abs(a)-r} and the greatest is {m:abs(a)+r}. The same is true for the whole disc {m:abs(z-a)<=r}, because the nearest and farthest points are on its edge.</p>
+    <p><b>Least and greatest parts.</b> On the disc {m:abs(z-a)<=r}, the greatest value of {m:"Re"~z} is {m:"Re"~a+r}, and the least is {m:"Re"~a-r}. The same goes for {m:"Im"~z}, from the centre's imaginary part.</p>
+    <figure class="figure-lg">{fig:complex-loci-meet}<figcaption>A circle and a line meet at two points.</figcaption></figure>
+    <figure class="figure-lg">{fig:complex-loci-nearest}<figcaption>The point P is nearest the origin and Q is farthest. Both are on the straight line from the origin through the centre.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to find where loci meet, solve their equations together and check the point is on the right half. For {m:abs(z-a)=r} with the origin outside, the least {m:abs(z)} is {m:abs(a)-r} and the greatest is {m:abs(a)+r}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle and a line</h3>
+      <p>Find where {m:abs(z-1)=2} meets {m:"Im"~z=1}.</p>
+      <ol class="steps">
+        <li>{m:(x-1)^2+y^2=4}, with {m:y=1}.</li>
+        <li>{m:(x-1)^2+1=4}, so {m:(x-1)^2=3}, and {m:x-1=sqrt(3)} or {m:x-1=-sqrt(3)}.</li>
+        <li>The points are {m:1+sqrt(3)+i} and {m:1-sqrt(3)+i}: A and B in the diagram.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the nearest and farthest points</h3>
+      <p>For {m:abs(z-3-4i)=2}, find the least and greatest values of {m:abs(z)}, and the points where they happen.</p>
+      <ol class="steps">
+        <li>The centre is {m:a=3+4i}, and {m:abs(a)=sqrt(9+16)=5}. The origin is outside the circle, because {m:5>2}.</li>
+        <li>The least value is {m:5-2=3} and the greatest is {m:5+2=7}.</li>
+        <li>P is at distance 3 from the origin on the line to {m:a}: {m:frac(3, 5)*(3+4i)=1.8+2.4i}. Q is at distance 7: {m:frac(7, 5)*(3+4i)=4.2+5.6i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle and a half-line from the origin</h3>
+      <p>Find where {m:abs(z)=2} meets {m:"arg"~z=frac(pi, 3)}.</p>
+      <ol class="steps">
+        <li>On the circle {m:abs(z)=2}, so {m:z=2(cos theta+i sin theta)}. On the half-line {m:theta=frac(pi, 3)}.</li>
+        <li>{m:z=2(cos(frac(pi, 3))+i sin(frac(pi, 3)))=2(frac(1, 2)+frac(sqrt(3), 2)i)=1+sqrt(3)i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle through the origin</h3>
+      <p>Find where {m:abs(z-2)=2} meets {m:"arg"~z=frac(pi, 4)}, other than at the origin.</p>
+      <ol class="steps">
+        <li>On the half-line {m:y=x} with {m:x>0}. On the circle {m:(x-2)^2+y^2=4}.</li>
+        <li>{m:(x-2)^2+x^2=4} gives {m:x^2-4x+4+x^2=4}, so {m:2x^2-4x=0}, which is {m:2x(x-2)=0}.</li>
+        <li>{m:x=0} is the origin, which is not on the half-line, because {m:"arg"~0} is not defined. So {m:x=2}, and the point is {m:2+2i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bisector and a vertical line</h3>
+      <p>Find where {m:abs(z-2)=abs(z-4i)} meets {m:"Re"~z=3}.</p>
+      <ol class="steps">
+        <li>From the earlier lesson, {m:abs(z-2)=abs(z-4i)} is {m:2y=x+3}.</li>
+        <li>With {m:x=3}: {m:2y=6}, so {m:y=3}.</li>
+        <li>The point is {m:3+3i}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the least value of {m:abs(z)} for the circle {m:abs(z-6-8i)=4}.</p>
+      <ol class="steps">
+        <li>{m:abs(6+8i)=sqrt(36+64)=}<span class="blank" data-answers="10">___</span>.</li>
+        <li>The least value is {m:10-4=}<span class="blank" data-answers="6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The origin is outside the circle ({m:10>4}), so the least value is {m:10-4=6}, and the greatest is {m:10+4=14}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using the picture</h2>
+    <div class="q" data-answers="3+4i" data-mode="complex">
+      <p class="qtext">The circle {m:abs(z)=5} meets the line {m:"Re"~z=3} at two points. Find the one with a positive imaginary part. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:x^2+y^2=25} with {m:x=3}.</li><li>{m:y^2=25-9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-4i">That is the other point. The question asks for the one with a positive imaginary part.</li>
+        <li data-if="4+3i">That has the real and imaginary parts the wrong way round. The line {m:"Re"~z=3} fixes the real part at 3.</li>
+      </ul>
+      <div class="solution"><p>{m:9+y^2=25}, so {m:y^2=16}, {m:y=4} or {m:y=-4}. The point with a positive imaginary part is {m:3+4i}.</p></div>
+    </div>
+    <div class="q" data-answers="-6+3i" data-mode="complex">
+      <p class="qtext">The circle {m:abs(z+2)=5} meets the line {m:"Im"~z=3} at two points. Find the one with a negative real part. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:(x+2)^2+y^2=25} with {m:y=3}.</li><li>{m:(x+2)^2=25-9=16}, so {m:x+2=4} or {m:x+2=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+3i">That is the other point. The question asks for the one with a negative real part.</li>
+        <li data-if="6+3i">You added 2 where you should take it away. {m:x+2=4} gives {m:x=2}, and {m:x+2=-4} gives {m:x=-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+2)^2+9=25}, so {m:(x+2)^2=16}, and {m:x+2=4} or {m:x+2=-4}. So {m:x=2} or {m:x=-6}. The point with a negative real part is {m:-6+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the least value of {m:abs(z)} on the circle {m:abs(z-6-8i)=4}. Type only the number.</p>
+      <ol class="ladder"><li>The origin is outside the circle. The centre is {m:6+8i}.</li><li>The least value is {m:abs(a)-r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the greatest value, {m:abs(a)+r}. The least value is {m:abs(a)-r}.</li>
+        <li data-if="10">That is {m:abs(a)}, the distance to the centre. The least distance is {m:4} less, because the circle reaches 4 towards the origin.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(6+8i)=10}, so the least value of {m:abs(z)} is {m:10-4=6}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:abs(z)} in the region {m:abs(z+3-4i)<=2}. Type only the number.</p>
+      <ol class="ladder"><li>The centre is {m:-3+4i}.</li><li>The greatest value is {m:abs(a)+r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the least value, {m:abs(a)-r}. The greatest value is {m:abs(a)+r}.</li>
+        <li data-if="5">That is {m:abs(a)}, the distance to the centre. The farthest point is {m:2} further than that.</li>
+      </ul>
+      <div class="solution"><p>The centre is {m:-3+4i}, and {m:abs(-3+4i)=sqrt(9+16)=5}. The greatest value of {m:abs(z)} is {m:5+2=7}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the least value of {m:abs(z-1)} on the circle {m:abs(z-4-4i)=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:abs(z-1)} is the distance from the point 1.</li><li>The distance from 1 to the centre is {m:abs(4+4i-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the distance from 1 to the centre. The least distance to the circle is {m:2} less, because the circle reaches 2 towards the point 1.</li>
+        <li data-if="7">That is the greatest value, the distance to the centre plus the radius. The least is the distance minus the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(z-1)} is the distance from {m:z} to 1. The distance from 1 to the centre is {m:abs(3+4i)=5}. The point 1 is outside the circle, so the least distance is {m:5-2=3}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the least value of {m:abs(z)} on the locus {m:abs(z-2)=abs(z-8)}. Type only the number.</p>
+      <ol class="ladder"><li>The locus is a vertical line. Which one?</li><li>The nearest point of a line to the origin is at the foot of the perpendicular.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is half the distance between 2 and 8. The line goes through the midpoint, {m:frac(2+8, 2)}.</li>
+        <li data-if="10">That is the sum. The midpoint is half of the sum.</li>
+      </ul>
+      <div class="solution"><p>The locus is the vertical line {m:"Re"~z=5}, through the midpoint {m:frac(2+8, 2)=5}. The nearest point to the origin is {m:5}, so the least value of {m:abs(z)} is 5.</p></div>
+    </div>
+    <div class="q" data-answers="2sqrt(3)+2i" data-mode="complex">
+      <p class="qtext">Find where the circle {m:abs(z)=4} meets the half-line {m:"arg"~z=frac(pi, 6)}. Type it like <span class="typed">2+3sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>{m:z=4(cos theta+i sin theta)}, with {m:theta=frac(pi, 6)}.</li><li>{m:cos(frac(pi, 6))=frac(sqrt(3), 2)} and {m:sin(frac(pi, 6))=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+2sqrt(3)i">That has the cosine and the sine swapped. The real part is {m:4cos(frac(pi, 6))=2sqrt(3)}, and the imaginary part is {m:4sin(frac(pi, 6))=2}.</li>
+        <li data-if="sqrt(3)/2+i/2">That is the point on the circle {m:abs(z)=1}. You forgot to multiply by the radius 4: {m:4*(frac(sqrt(3), 2)+frac(1, 2)i)=2sqrt(3)+2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=4(cos(frac(pi, 6))+i sin(frac(pi, 6)))=4(frac(sqrt(3), 2)+frac(1, 2)i)=2sqrt(3)+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="4+3i" data-mode="complex">
+      <p class="qtext">Find where the half-line {m:"arg"~(z-1)=frac(pi, 4)} meets the line {m:"Re"~z=4}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The half-line starts at 1 and has gradient 1: {m:y=x-1}.</li><li>Put {m:x=4} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="4+4i">That is where {m:"arg"~z=frac(pi, 4)} meets the line. This half-line starts at 1, not at the origin, so {m:y=x-1}.</li>
+        <li data-if="3+4i">That has the real and imaginary parts the wrong way round. The line {m:"Re"~z=4} fixes the real part at 4.</li>
+      </ul>
+      <div class="solution"><p>The half-line is {m:y=x-1} with {m:x>1}. When {m:x=4}, {m:y=3}. The point is {m:4+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="2+2i" data-mode="complex">
+      <p class="qtext">The circle {m:abs(z-2)=2} meets the half-line {m:"arg"~z=frac(pi, 4)} at one point. Find it. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>On the half-line, {m:y=x} with {m:x>0}.</li><li>Put {m:y=x} into {m:(x-2)^2+y^2=4}, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the origin, which is on the circle. But {m:"arg"~0} is not defined, so the origin is not on the half-line.</li>
+        <li data-if="2sqrt(2)+2sqrt(2)i">That uses {m:2sqrt(2)}, the distance of the point from the origin, as both the real and the imaginary part. Each part is smaller: {m:2sqrt(2)*frac(sqrt(2), 2)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)^2+x^2=4} gives {m:2x^2-4x=0}, so {m:x=0} or {m:x=2}. The origin is not on the half-line. So {m:x=y=2}, and the point is {m:2+2i}. Check: {m:abs(2+2i-2)=abs(2i)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:"Re"~z} in the region {m:abs(z-3)<=2}. Type only the number.</p>
+      <ol class="ladder"><li>The region is a disc with centre 3 and radius 2.</li><li>Which point of the disc is furthest to the right?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the real part of the centre. The disc reaches 2 further to the right.</li>
+        <li data-if="1">That is the least value of {m:"Re"~z}, at the left of the disc. The greatest value is at the right.</li>
+      </ul>
+      <div class="solution"><p>The rightmost point of the disc is {m:3+2=5}, which is {m:"Re"~z=5}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the least value of {m:"Im"~z} in the region {m:abs(z-3-4i)<=2}. Type only the number.</p>
+      <ol class="ladder"><li>The centre is {m:3+4i}.</li><li>Which point of the disc is lowest?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the greatest value, at the top of the disc. The least value is at the bottom.</li>
+        <li data-if="4">That is the imaginary part of the centre. The disc reaches 2 lower.</li>
+      </ul>
+      <div class="solution"><p>The lowest point of the disc is {m:4-2=2}, which is {m:"Im"~z=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the picture back to the condition</h2>
+    <p>So far you started with a condition on {m:z} and found the picture. You can also go the other way. You are given a Cartesian equation, a diagram or a description, and you write the condition on {m:z}.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the condition to the picture: {m:abs(z-a)=r} is a circle, {m:"arg"~(z-a)=theta} is a half-line, {m:abs(z-a)=abs(z-b)} is a perpendicular bisector.</p><p>{m:abs(z-3+2i)=5}: the circle with centre {m:3-2i} and radius 5.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the picture to the condition: complete the square to find the centre and the radius of a circle. For a line, find a midpoint and a gradient, or two points.</p><p>The circle with centre {m:3-2i} and radius 5 is {m:abs(z-(3-2i))=5}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a Cartesian equation to a circle</h3>
+      <p>Write {m:x^2+y^2-6x+4y-12=0} as a locus {m:abs(z-a)=r}.</p>
+      <ol class="steps">
+        <li>Complete the square in {m:x}: {m:x^2-6x=(x-3)^2-9}. And in {m:y}: {m:y^2+4y=(y+2)^2-4}.</li>
+        <li>{m:(x-3)^2-9+(y+2)^2-4-12=0}, so {m:(x-3)^2+(y+2)^2=25}.</li>
+        <li>The centre is {m:3-2i} and the radius is 5, so the locus is {m:abs(z-3+2i)=5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle on a diameter</h3>
+      <p>A circle has a diameter from {m:1+i} to {m:5+7i}. Find its centre and radius.</p>
+      <ol class="steps">
+        <li>The centre is the midpoint: {m:frac(1+i+5+7i, 2)=3+4i}.</li>
+        <li>The diameter is {m:abs((5+7i)-(1+i))=abs(4+6i)=sqrt(16+36)=sqrt(52)=2sqrt(13)}.</li>
+        <li>The radius is half the diameter: {m:sqrt(13)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: working out a point from its bisector</h3>
+      <p>The line {m:"Re"~z=3} is the perpendicular bisector of 0 and {m:b}. Find {m:b}.</p>
+      <ol class="steps">
+        <li>The bisector of 0 and {m:b} goes through {m:frac(b, 2)}, and is at right angles to the line from 0 to {m:b}.</li>
+        <li>A vertical bisector means {m:b} is on the real axis, so {m:frac(b, 2)=3}.</li>
+        <li>So {m:b=6}. Check: {m:abs(z)=abs(z-6)} gives {m:x^2+y^2=(x-6)^2+y^2}, so {m:12x=36}, which is {m:x=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from two points to a half-line</h3>
+      <p>A half-line starts at {m:-1+2i} and passes through {m:2+5i}. Write it as {m:"arg"~(z-a)=theta}.</p>
+      <ol class="steps">
+        <li>The start is {m:a=-1+2i}.</li>
+        <li>The arrow from the start to the second point is {m:(2+5i)-(-1+2i)=3+3i}, which is in the first quarter.</li>
+        <li>{m:theta=arctan(frac(3, 3))=frac(pi, 4)}. So the locus is {m:"arg"~(z+1-2i)=frac(pi, 4)}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-2+i" data-mode="complex">
+      <p class="qtext">{m:x^2+y^2+4x-2y-4=0} is a circle. Find its centre. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Complete the square: {m:x^2+4x=(x+2)^2-4}.</li><li>The centre is {m:(p, q)} in {m:(x-p)^2+(y-q)^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2-i">That is the numbers in the brackets with their signs as they are. {m:(x+2)^2=(x-(-2))^2}, so {m:p=-2}.</li>
+        <li data-if="-4+2i">That is the coefficients of {m:x} and {m:y} without halving them. {m:(x+2)^2} comes from {m:x^2+4x}: halve the 4.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+4x=(x+2)^2-4} and {m:y^2-2y=(y-1)^2-1}. So {m:(x+2)^2+(y-1)^2=4+1+4=9}. The centre is {m:-2+i}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:x^2+y^2+4x-2y-4=0} is a circle. Find its radius. Type only the number.</p>
+      <ol class="ladder"><li>{m:(x+2)^2+(y-1)^2=r^2}. Each square you complete takes a number off, so add it back.</li><li>The right-hand side is {m:4+1+4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:r^2}. The radius is its square root: {m:sqrt(9)=3}.</li>
+        <li data-if="2sqrt(2)">That forgets the 1 from the {m:y} bracket. {m:r^2=4+1+4=9}, not {m:4+4}.</li>
+        <li data-if="sqrt(5)">That forgets the 4 from the {m:x} bracket. {m:r^2=4+1+4=9}, not {m:1+4}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+2)^2+(y-1)^2=4+1+4=9}, so {m:r=3}.</p></div>
+    </div>
+    <div class="q" data-answers="4i" data-mode="complex">
+      <p class="qtext">{m:x^2+y^2-8y+7=0} is a circle. Find its centre. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>There is no term in {m:x}, so the {m:x}-coordinate of the centre is 0.</li><li>{m:y^2-8y=(y-4)^2-16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4i">That has the sign wrong. {m:(y-4)^2=(y-q)^2} with {m:q=4}, so the centre is above the real axis.</li>
+        <li data-if="8i">That is the coefficient of {m:y} without halving it. {m:(y-4)^2} comes from {m:y^2-8y}: halve the 8.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2-8y=(y-4)^2-16}, so {m:x^2+(y-4)^2=16-7=9}. The centre is {m:(0, 4)}, which is {m:4i}, and the radius is 3.</p></div>
+    </div>
+    <div class="q" data-answers="4+2i" data-mode="complex">
+      <p class="qtext">A circle has a diameter from {m:2-i} to {m:6+5i}. Find its centre. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The centre of a circle is the midpoint of a diameter.</li><li>Add the two ends, then halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="8+4i">That is the sum. The midpoint is half of the sum.</li>
+        <li data-if="2+3i">That is half the difference, the arrow from the centre to one end. The midpoint is half of the sum.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((2-i)+(6+5i), 2)=frac(8+4i, 2)=4+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(13)" data-mode="value">
+      <p class="qtext">A circle has a diameter from {m:2-i} to {m:6+5i}. Find its radius. Type it like <span class="typed">sqrt(7)</span>.</p>
+      <ol class="ladder"><li>Find the length of the diameter first.</li><li>{m:(6+5i)-(2-i)=4+6i}. The radius is half of {m:abs(4+6i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2sqrt(13);sqrt(52)">That is the diameter, the whole way across. The radius is half of it.</li>
+        <li data-if="13">That is {m:r^2}. The radius is its square root: {m:sqrt(13)}.</li>
+      </ul>
+      <div class="solution"><p>The diameter is {m:abs(4+6i)=sqrt(16+36)=sqrt(52)=2sqrt(13)}, so the radius is {m:sqrt(13)}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The line {m:"Re"~z=5} is the perpendicular bisector of 0 and a real number {m:b}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>The bisector goes through the midpoint of 0 and {m:b}.</li><li>The midpoint is {m:frac(b, 2)}, and it is 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the midpoint. The point {m:b} is as far on the other side: it is twice as far from 0.</li>
+        <li data-if="2.5;5/2">That is half of 5. The midpoint {m:frac(b, 2)} is 5, so {m:b} is double that.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(b, 2)=5}, so {m:b=10}. Check: {m:abs(z)=abs(z-10)} gives {m:20x=100}, so {m:x=5}.</p></div>
+    </div>
+    <div class="q" data-answers="-6i" data-mode="complex">
+      <p class="qtext">The line {m:"Im"~z=-3} is the perpendicular bisector of 0 and a number {m:b} on the imaginary axis. Find {m:b}. Type it like <span class="typed">3i</span>.</p>
+      <ol class="ladder"><li>The bisector goes through the midpoint of 0 and {m:b}.</li><li>The midpoint is {m:frac(b, 2)=-3i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6i">That has the sign wrong. The line {m:"Im"~z=-3} is below the real axis, so {m:b} is below it too.</li>
+        <li data-if="-3i">That is the midpoint. The point {m:b} is as far on the other side: it is twice as far from 0.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(b, 2)=-3i}, so {m:b=-6i}.</p></div>
+    </div>
+    <div class="q" data-answers="7+2i" data-mode="complex">
+      <p class="qtext">The line {m:"Re"~z=4} is the perpendicular bisector of {m:1+2i} and {m:b}. Find {m:b}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:b} is the mirror image of {m:1+2i} in the line {m:x=4}.</li><li>The imaginary part does not change. How far is 1 from the line?</li></ol>
+      <ul class="wrong">
+        <li data-if="4+2i">That is the point on the line. The point {m:b} is as far from the line on the other side, 3 further.</li>
+        <li data-if="5+2i">That is the line plus 1. The point 1 is 3 from the line, not 1, so {m:b} is 3 on the other side.</li>
+      </ul>
+      <div class="solution"><p>The point 1 is {m:4-1=3} to the left of the line {m:x=4}, so {m:b} is 3 to the right: {m:x=4+3=7}. The imaginary part is the same. So {m:b=7+2i}. Check: the midpoint is {m:frac(1+7, 2)=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">A half-line starts at {m:1+2i} and passes through {m:-2+5i}. It is {m:"arg"~(z-a)=theta}. Find {m:theta}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Find the arrow from the start to the other point.</li><li>{m:(-2+5i)-(1+2i)=-3+3i}. Which quarter is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">That is the acute angle. The arrow {m:-3+3i} is in the second quarter, so {m:theta=pi-alpha}.</li>
+        <li data-if="-pi/4">That is what a calculator gives for {m:arctan(frac(3, -3))}. It is in the wrong quarter, out by {m:pi}: {m:-frac(pi, 4)+pi=frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-2+5i)-(1+2i)=-3+3i}, in the second quarter with acute angle {m:frac(pi, 4)}. So {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:abs(z+2)=3} is a circle with centre 2 and radius 3. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:z+2=z-(-2)}, so the centre is {m:-2}, not 2</li>
+        <li data-why="The right-hand side of the equation is the radius itself, 3, because the modulus is a distance. It is only the Cartesian form that has r squared. The mistake is the centre.">The radius should be 9</li>
+        <li data-why="A modulus equal to a number is always a circle: all the points that distance from the centre. The mistake is the centre.">The locus is not a circle</li>
+      </ul>
+      <ol class="ladder"><li>What do you subtract from {m:z} to get {m:z+2}?</li><li>The centre is the number being subtracted.</li></ol>
+      <div class="solution"><p>{m:z+2=z-(-2)}, so the centre is {m:-2}. The radius is 3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> {m:"arg"~(z-2)=frac(pi, 4)} is the line {m:y=x-2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It is only the half of that line with {m:x>2}, and the point 2 is not included</li>
+        <li data-why="The gradient is the tangent of pi over 4, which is 1, not minus 1. The line y = x minus 2 is the right line. The mistake is that only half of it is the locus.">The gradient should be {m:-1}</li>
+        <li data-why="The half-line starts at 2, which is z minus 2 equal to 0, so the line passes through the point 2 on the real axis. The line y = x minus 2 does that. The mistake is that only half of it is the locus.">The line should be {m:y=x+2}</li>
+      </ul>
+      <ol class="ladder"><li>Think about the direction of the arrow from 2 to {m:z}.</li><li>An argument of {m:frac(pi, 4)} points up and to the right. What points the other way?</li></ol>
+      <div class="solution"><p>The points on the line with {m:x<2} give an arrow from 2 pointing down and to the left, with argument {m:-frac(3pi, 4)}. So the locus is only the half with {m:x>2}, and the point 2 itself is left out.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> {m:abs(z-1)=abs(z-i)} is a circle through 1 and {m:i}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It is the points equally far from 1 and from {m:i}: the perpendicular bisector, the straight line {m:y=x}</li>
+        <li data-why="A circle through 1 and i would have a fixed number on one side, such as a radius. This locus has a modulus on each side. The mistake is the shape: it is a line.">The circle should have centre 1 and radius {m:abs(1-i)}</li>
+        <li data-why="The locus does not include the points 1 and i: 1 is a distance 0 from 1, but is root 2 from i. So neither point is on it. The mistake is the shape: it is a line.">The locus is only the two points 1 and {m:i}</li>
+      </ul>
+      <ol class="ladder"><li>Is 1 on the locus? Work out {m:abs(1-1)} and {m:abs(1-i)}.</li><li>What is the set of points the same distance from two fixed points?</li></ol>
+      <div class="solution"><p>For {m:z=1}: {m:abs(0)=0} and {m:abs(1-i)=sqrt(2)}, which are not equal, so 1 is not on the locus. Points equally far from two fixed points make their perpendicular bisector, here {m:y=x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:"Re"~(z+3)=2} is the line {m:x=5}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:"Re"~(z+3)=x+3}, so {m:x+3=2} and the line is {m:x=-1}</li>
+        <li data-why="The real part of z + 3 is x + 3, which does use the 3. The line x = 5 would come from x minus 3 equal to 2. The mistake is the sign.">The 3 should be ignored, giving {m:x=2}</li>
+        <li data-why="The equation is about the real part, so it is a vertical line, x equal to a number. It is not horizontal. The mistake is the sign when moving the 3 across.">The line should be horizontal</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:z+3} in terms of {m:x} and {m:y}.</li><li>Move the 3 to the other side: does it add or subtract?</li></ol>
+      <div class="solution"><p>{m:z+3=(x+3)+yi}, so {m:"Re"~(z+3)=x+3}. {m:x+3=2} gives {m:x=2-3=-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> the region {m:abs(z-2)<3} is the outside of a solid circle with centre 2 and radius 3. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The region is the inside of the circle, and the circle is dashed, because the inequality is strict</li>
+        <li data-why="The centre is right: z minus 2 means the centre is 2. The mistake is the shading and the dashing.">The centre should be {m:-2}</li>
+        <li data-why="A solid circle means the points on it are in the region, which needs an equality sign. This inequality is strict, so the circle is dashed. The shading is also wrong: less than means inside.">The region is the outside of a dashed circle</li>
+      </ul>
+      <ol class="ladder"><li>Less than 3 from 2: nearer, or further than the circle?</li><li>Is the sign strict, or does it include the equality?</li></ol>
+      <div class="solution"><p>{m:abs(z-2)<3} is the points less than 3 from 2: the inside. The sign is {m:<}, so the points on the circle are not included: dashed.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> {m:abs(z)<abs(z-4)} is the region {m:"Re"~z>2}, because it is the points nearer to 4. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:abs(z)<abs(z-4)} is the points nearer to 0 than to 4, so it is {m:"Re"~z<2}</li>
+        <li data-why="The bisector is Re z equal to 2, which is halfway between 0 and 4. The mistake is which side to shade: the side nearer to 0.">The line should be {m:"Re"~z=4}</li>
+        <li data-why="The inequality is strict, so the line is dashed, not solid. But the dashing is a separate matter from the mistake, which is which side of the line is the region: the side nearer to 0.">The line should be solid</li>
+      </ul>
+      <ol class="ladder"><li>{m:abs(z)} is the distance from 0 and {m:abs(z-4)} is the distance from 4.</li><li>Test the origin: is it in the region?</li></ol>
+      <div class="solution"><p>{m:abs(z)<abs(z-4)} means the distance from 0 is less than the distance from 4: the points nearer to 0. The origin is in the region, and it is to the left of {m:"Re"~z=2}. So the region is {m:"Re"~z<2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hal says:</b> {m:"arg"~(z-1)=frac(pi, 2)} and {m:abs(z-1)=2} meet at {m:1+2i} and {m:1-2i}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:"arg"~(z-1)=frac(pi, 2)} is only the upper half of the line {m:x=1}, so they meet only at {m:1+2i}</li>
+        <li data-why="The point 1 minus 2i is on the circle, and the circle does cross the line x = 1 at two points. The mistake is that the half-line only goes upwards.">The circle does not meet the line {m:x=1}</li>
+        <li data-why="The point 1 + 2i is on both: it is 2 above the centre, and straight up from 1. Hal has that point right. The mistake is the second point.">{m:1+2i} is not on the circle</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the arrow from 1 to {m:1-2i} point?</li><li>{m:(1-2i)-1=-2i}. What is its argument?</li></ol>
+      <div class="solution"><p>{m:(1-2i)-1=-2i}, with argument {m:-frac(pi, 2)}, not {m:frac(pi, 2)}. So {m:1-2i} is on the lower half of the line, which is not the locus. The only meeting point is {m:1+2i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-3-4i" data-mode="complex">
+      <p class="qtext">Find the centre of the circle {m:abs(z+3+4i)=2}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+3+4i=z-(-3-4i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+4i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z+3+4i=z-(-3-4i)}.</li>
+        <li data-if="-3+4i">That changes the sign of the imaginary part only. {m:z+3+4i=z-(-3-4i)}, so the imaginary part of the centre is {m:-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+3+4i=z-(-3-4i)}, so the centre is {m:-3-4i} and the radius is 2.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the radius of the circle {m:abs(2z-6)=14}. Type only the number.</p>
+      <ol class="ladder"><li>Take the 2 out of {m:2z-6}.</li><li>{m:abs(2z-6)=2abs(z-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the right-hand side as it stands. The 2 in front of {m:z} multiplies the modulus, so divide both sides by 2.</li>
+        <li data-if="28">You multiplied by 2. The 2 in front of {m:z} multiplies the modulus, so divide both sides by it.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(2z-6)=2abs(z-3)=14}, so {m:abs(z-3)=7}. The radius is 7, and the centre is 3.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The circle {m:abs(z-2+3i)=4} has equation {m:x^2+y^2+p x+q y+c=0}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The Cartesian equation is {m:(x-2)^2+(y+3)^2=16}.</li><li>Expand both brackets, then move the 16 across.</li></ol>
+      <ul class="wrong">
+        <li data-if="29">That is {m:4+9+16}. The 16 moves to the other side, so it is taken away: {m:c=4+9-16}.</li>
+        <li data-if="13">That is {m:4+9}. You forgot to take away {m:r^2=16}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)^2+(y+3)^2=16} gives {m:x^2-4x+4+y^2+6y+9=16}, so {m:x^2+y^2-4x+6y-3=0}. So {m:c=4+9-16=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="-3pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">A half-line starts at {m:1+i} and passes through the origin. It is {m:"arg"~(z-a)=theta}. Find {m:theta}, in radians, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>Find the arrow from the start to the origin: {m:0-(1+i)}.</li><li>{m:-1-i} is in the third quarter, below the real axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">That is the acute angle, and the direction from the origin to {m:1+i}. The arrow goes from {m:1+i} to the origin, the other way.</li>
+        <li data-if="3pi/4">The arrow {m:-1-i} points below the real axis, so the argument is negative.</li>
+        <li data-if="5pi/4">That is the same direction, but {m:frac(5pi, 4)} is bigger than {m:pi}. Take away a whole turn: {m:frac(5pi, 4)-2pi=-frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:0-(1+i)=-1-i}, in the third quarter with acute angle {m:frac(pi, 4)}. So {m:theta=frac(pi, 4)-pi=-frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-3i" data-mode="complex">
+      <p class="qtext">Where does the half-line {m:"arg"~(z+3i)=frac(pi, 6)} start? Type it like <span class="typed">3i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+3i=z-(-3i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3i">That is the number copied with its sign from the equation. The start is the number being subtracted: {m:z+3i=z-(-3i)}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+3i=z-(-3i)}, so the half-line starts at {m:-3i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/sqrt(3);-sqrt(3)/3" data-mode="value">
+      <p class="qtext">The half-line {m:"arg"~(z-4)=frac(5pi, 6)} is part of a straight line. Find the gradient of that line. Type it like <span class="typed">3/sqrt(7)</span>.</p>
+      <ol class="ladder"><li>The gradient is {m:tan theta}.</li><li>{m:frac(5pi, 6)} is 150 degrees: {m:tan(frac(5pi, 6))=-tan(frac(pi, 6))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/sqrt(3);sqrt(3)/3">The half-line goes up and to the left, so the line slopes down from left to right: the gradient is negative.</li>
+        <li data-if="-sqrt(3)">That is {m:tan(frac(2pi, 3))}, for 120 degrees. For {m:frac(5pi, 6)} (150 degrees) the line is shallower: {m:-frac(1, sqrt(3))}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(frac(5pi, 6))=frac(sin(5pi/6), cos(5pi/6))=frac(1/2, -sqrt(3)/2)=-frac(1, sqrt(3))}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2;-0.5" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-1-i)=abs(z-3-5i)} is a straight line. Find its gradient. Type it like <span class="typed">3/4</span>.</p>
+      <ol class="ladder"><li>The line is perpendicular to the segment from {m:1+i} to {m:3+5i}.</li><li>The segment has gradient {m:frac(5-1, 3-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the gradient of the segment. The bisector is at right angles to it, so turn it upside down and change its sign.</li>
+        <li data-if="1/2;0.5">That turns the gradient upside down but not its sign. Perpendicular gradients multiply to {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>The segment from {m:(1, 1)} to {m:(3, 5)} has gradient {m:frac(4, 2)=2}. The bisector is perpendicular, so its gradient is {m:-frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-1-i)=abs(z-3-5i)} is the line {m:y=m x+c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The midpoint of {m:1+i} and {m:3+5i} is {m:2+3i}.</li><li>The gradient is {m:-frac(1, 2)}. The line is {m:y-3=-frac(1, 2)(x-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the imaginary part of the midpoint. The line goes through {m:(2, 3)} with gradient {m:-frac(1, 2)}, so it reaches the {m:y}-axis higher up.</li>
+        <li data-if="-1">That uses the gradient of the segment, 2, which is not the gradient of the bisector. The bisector is at right angles to the segment, with gradient {m:-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y-3=-frac(1, 2)(x-2)} gives {m:y=-frac(1, 2)x+1+3=-frac(1, 2)x+4}. So {m:c=4}. Check by squaring: {m:(x-1)^2+(y-1)^2=(x-3)^2+(y-5)^2} gives {m:-2x-2y+2=-6x-10y+34}, so {m:4x+8y=32}, which is {m:y=-frac(1, 2)x+4}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The locus {m:"Im"~(z-3i)=5} is the line {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z-3i=x+(y-3)i}.</li><li>Solve {m:y-3=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:5-3}. To undo {m:-3}, add 3 to both sides: {m:y=5+3}.</li>
+        <li data-if="5">You ignored the {m:3i}. It changes the imaginary part, so {m:"Im"~(z-3i)=y-3}, not {m:y}.</li>
+      </ul>
+      <div class="solution"><p>{m:z-3i=x+(y-3)i}, so {m:y-3=5} and {m:y=8}.</p></div>
+    </div>
+    <div class="q" data-answers="3+3i" data-mode="complex">
+      <p class="qtext">The circle {m:abs(z-3)=3} meets the line {m:"Im"~z=3} at exactly one point. Find it. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:(x-3)^2+y^2=9} with {m:y=3}.</li><li>{m:(x-3)^2+9=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6+3i">That has {m:(x-3)^2=9}, but the 9 on the left-hand side is taken away too: {m:(x-3)^2=9-9=0}.</li>
+        <li data-if="3i">That has {m:(x-3)^2=9}, but the 9 on the left-hand side is taken away too: {m:(x-3)^2=9-9=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-3)^2+9=9} gives {m:(x-3)^2=0}, so {m:x=3}. There is exactly one point, {m:3+3i}: the line touches the circle at the top. (It is a tangent.)</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-1+i)=abs(z+3+i)} is the line {m:"Re"~z=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z-1+i=z-(1-i)} and {m:z+3+i=z-(-3-i)}.</li><li>The two numbers have the same imaginary part, so the bisector is vertical.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That has the sign wrong. The midpoint of 1 and {m:-3} is {m:frac(1-3, 2)=-1}.</li>
+        <li data-if="2">That is half the distance between the two numbers. The line goes through the midpoint, {m:frac(1-3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>The numbers are {m:1-i} and {m:-3-i}, with midpoint {m:frac(1-3, 2)-i=-1-i}. The bisector is vertical, so it is {m:"Re"~z=-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these points is in the region {m:abs(z-2)<3} and {m:"Im"~z>0}?</p>
+      <ul class="options">
+        <li data-correct>{m:2+2i}</li>
+        <li data-why="The imaginary part of 2 minus 2i is negative, so it is below the real axis. It is inside the circle, but not in the half-plane Im z greater than 0.">{m:2-2i}</li>
+        <li data-why="The distance from 2 to 5 + i is the modulus of 3 + i, which is root 10. That is more than 3, so the point is outside the circle.">{m:5+i}</li>
+        <li data-why="The distance from 2 to 2 + 3i is the modulus of 3i, which is exactly 3. The sign is strict, so a point on the circle is not in the region.">{m:2+3i}</li>
+      </ul>
+      <ol class="ladder"><li>Check both conditions for each point.</li><li>A point on the circle is not in a strict inequality.</li></ol>
+      <div class="solution"><p>{m:abs(2+2i-2)=abs(2i)=2<3} and {m:"Im"~(2+2i)=2>0}. The others fail one condition.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:"Im"~z} in the region {m:abs(z+2-5i)<=3}. Type only the number.</p>
+      <ol class="ladder"><li>The centre is {m:-2+5i}.</li><li>Which point of the disc is highest?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the imaginary part of the centre. The disc reaches 3 higher.</li>
+        <li data-if="2">That is the least value, at the bottom of the disc. The greatest is at the top.</li>
+      </ul>
+      <div class="solution"><p>The highest point of the disc is {m:5+3=8}, which is {m:"Im"~z=8}.</p></div>
+    </div>
+    <div class="q" data-answers="-2+4i" data-mode="complex">
+      <p class="qtext">The half-line {m:"arg"~(z+2)=frac(pi, 2)} meets the circle {m:abs(z+2)=4} at one point. Find it. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The half-line starts at {m:-2} and goes straight up.</li><li>The point is 4 from {m:-2}, straight up.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2-4i">That is straight down from {m:-2}, which is {m:"arg"~(z+2)=-frac(pi, 2)}. An argument of {m:frac(pi, 2)} is straight up.</li>
+        <li data-if="2+4i">That has the sign of the real part wrong. {m:z+2=z-(-2)}, so the half-line starts at {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+2=z-(-2)}, so the half-line goes straight up from {m:-2}. The circle has centre {m:-2} and radius 4, so the point is 4 above the centre: {m:-2+4i}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:x^2+y^2-10x+16=0} is a circle. Find its radius. Type only the number.</p>
+      <ol class="ladder"><li>{m:x^2-10x=(x-5)^2-25}.</li><li>{m:(x-5)^2+y^2=25-16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:r^2}. The radius is its square root: {m:sqrt(9)=3}.</li>
+        <li data-if="sqrt(41)">That is {m:25+16}. The 16 moves to the other side, so it is taken away: {m:r^2=25-16}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-5)^2-25+y^2+16=0} gives {m:(x-5)^2+y^2=9}. So {m:r=3}, and the centre is 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which describes the set &lbrace;z : {m:abs(z-2)=abs(z-4)}&rbrace;?</p>
+      <ul class="options">
+        <li data-correct>The vertical line {m:"Re"~z=3}</li>
+        <li data-why="A circle needs a fixed distance on one side. Here both sides are distances to a point, so the locus is the points equally far from 2 and from 4: a line.">The circle with centre 3 and radius 1</li>
+        <li data-why="The line Re z = 2 goes through the point 2 only. The points equally far from 2 and 4 are halfway between them, at 3.">The vertical line {m:"Re"~z=2}</li>
+        <li data-why="The two numbers 2 and 4 are on the real axis, so the bisector is vertical, not horizontal.">The horizontal line {m:"Im"~z=3}</li>
+      </ul>
+      <ol class="ladder"><li>The locus is the points equally far from 2 and from 4.</li><li>The midpoint of 2 and 4 is 3. Which way does the line go?</li></ol>
+      <div class="solution"><p>The points equally far from 2 and 4 are on the perpendicular bisector. The numbers are on the real axis, so the bisector is vertical, through {m:frac(2+4, 2)=3}: {m:"Re"~z=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Sketch every locus on paper first. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
+    <div class="q" data-answers="6+8i" data-mode="complex" data-marks="1">
+      <p class="qtext"><b>Question 1 (a)</b> [1 mark] The locus {m:C} is {m:abs(z-6-8i)=5}. Write down the centre of {m:C}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z-6-8i=z-(6+8i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6-8i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z-6-8i=z-(6+8i)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z-6-8i=z-(6+8i)}, so the centre is {m:6+8i}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:6+8i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Show that {m:C} has Cartesian equation {m:x^2+y^2-12x-16y+75=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:z=x+iy} and square both sides.</li><li>{m:z-6-8i=(x-6)+(y-8)i}. Expand the brackets.</li></ol>
+      <div class="solution"><p>{m:z-6-8i=(x-6)+(y-8)i}, so {m:(x-6)^2+(y-8)^2=25}. Expand: {m:x^2-12x+36+y^2-16y+64=25}, so {m:x^2+y^2-12x-16y+36+64-25=0}, which is {m:x^2+y^2-12x-16y+75=0}, as required.</p><ul class="markscheme"><li><b>M1</b> for {m:(x-6)^2+(y-8)^2=25}</li><li><b>A1</b> for expanding to {m:x^2+y^2-12x-16y+75=0}, with {m:36+64-25=75} seen</li></ul></div>
+    </div>
+    <div class="q" data-answers="3+4i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The line {m:"Re"~z=3} meets {m:C} at two points. Find the one with the smaller imaginary part. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Put {m:x=3} into {m:(x-6)^2+(y-8)^2=25}.</li><li>{m:9+(y-8)^2=25}, so {m:(y-8)^2=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+12i">That is the other point. The question asks for the one with the smaller imaginary part.</li>
+        <li data-if="3+8i">That is the imaginary part of the centre. The line meets the circle 4 below it and 4 above it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(3-6)^2+(y-8)^2=25} gives {m:(y-8)^2=16}, so {m:y-8=4} or {m:y-8=-4}. So {m:y=12} or {m:y=4}. The point with the smaller imaginary part is {m:3+4i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for putting {m:x=3} into the equation of {m:C}</li>
+          <li><b>M1</b> for {m:(y-8)^2=16} and {m:y=4} or {m:y=12}</li>
+          <li><b>A1</b> for {m:3+4i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the greatest value of {m:abs(z)} for points {m:z} on {m:C}. Type only the number.</p>
+      <ol class="ladder"><li>The origin is outside the circle. The greatest value is {m:abs(a)+r}.</li><li>The centre is {m:6+8i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the least value, {m:abs(a)-r}. The greatest value is {m:abs(a)+r}.</li>
+        <li data-if="10">That is {m:abs(a)}, the distance to the centre. The farthest point is 5 further than that.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:abs(6+8i)=sqrt(36+64)=10}, so the greatest value of {m:abs(z)} is {m:10+5=15}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:abs(6+8i)=10}</li>
+          <li><b>A1</b> for 15</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1+2i" data-mode="complex" data-marks="1">
+      <p class="qtext"><b>Question 2 (a)</b> [1 mark] The locus {m:H} is {m:"arg"~(z+1-2i)=frac(pi, 4)}. Write down the number where {m:H} starts. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+1-2i=z-(-1+2i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1-2i">That is the numbers copied with their signs from the equation. The start is the number being subtracted: {m:z+1-2i=z-(-1+2i)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z+1-2i=z-(-1+2i)}, so {m:H} starts at {m:-1+2i}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:-1+2i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2+5i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the point where {m:H} meets the line {m:"Re"~z=2}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The gradient is {m:tan(frac(pi, 4))=1}, and {m:H} goes through {m:(-1, 2)}.</li><li>{m:y-2=x+1}. Put {m:x=2} into it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+3i">That has {m:y-2=x-1}. {m:H} starts at {m:-1+2i}, so {m:y-2=1*(x-(-1))=x+1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H} is {m:y-2=1*(x+1)}, so {m:y=x+3}, with {m:x>-1}. When {m:x=2}, {m:y=5}, and {m:2>-1}, so the point is on {m:H}. The point is {m:2+5i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the gradient {m:tan(frac(pi, 4))=1}</li>
+          <li><b>M1</b> for the equation {m:y-2=x+1} and putting {m:x=2}</li>
+          <li><b>A1</b> for {m:2+5i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/5;0.2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The locus {m:B} is {m:abs(z-1)=abs(z-5i)}. It is the line {m:y=m x+c}. Find {m:m}. Type it like <span class="typed">3/4</span>.</p>
+      <ol class="ladder"><li>The line is perpendicular to the segment from 1 to {m:5i}, which is from {m:(1, 0)} to {m:(0, 5)}.</li><li>The segment has gradient {m:frac(5-0, 0-1)=-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">That is the gradient of the segment. The bisector is at right angles to it, so turn it upside down and change its sign.</li>
+        <li data-if="5">That changes the sign only. Turn the gradient upside down as well.</li>
+        <li data-if="-1/5;-0.2">That turns the gradient upside down but not its sign. Perpendicular gradients multiply to {m:-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>The segment has gradient {m:-5}, so the bisector has gradient {m:frac(1, 5)}. Check by squaring: {m:(x-1)^2+y^2=x^2+(y-5)^2} gives {m:-2x+1=-10y+25}, so {m:10y=2x+24}, which is {m:y=frac(1, 5)x+frac(12, 5)}. So {m:m=frac(1, 5)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the midpoint {m:frac(1, 2)+frac(5, 2)i}, or for squaring both sides</li>
+          <li><b>M1</b> for the gradient of the segment, {m:-5}, and its negative reciprocal</li>
+          <li><b>A1</b> for {m:frac(1, 5)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2sqrt(3)+2i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>Question 3 (a)</b> [2 marks] The half-line {m:"arg"~z=frac(pi, 6)} meets the circle {m:abs(z)=4}. Find the point where they meet. Type it like <span class="typed">2+3sqrt(2)i</span>.</p>
+      <ol class="ladder"><li>{m:z=4(cos theta+i sin theta)}, with {m:theta=frac(pi, 6)}.</li><li>{m:cos(frac(pi, 6))=frac(sqrt(3), 2)} and {m:sin(frac(pi, 6))=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+2sqrt(3)i">That has the cosine and the sine swapped. The real part is {m:4cos(frac(pi, 6))=2sqrt(3)}, and the imaginary part is {m:4sin(frac(pi, 6))=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z=4(cos(frac(pi, 6))+i sin(frac(pi, 6)))=4(frac(sqrt(3), 2)+frac(1, 2)i)=2sqrt(3)+2i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:4(cos(frac(pi, 6))+i sin(frac(pi, 6)))}</li>
+          <li><b>A1</b> for {m:2sqrt(3)+2i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.19" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The region {m:R} is {m:abs(z)<=4} and {m:frac(pi, 6)<="arg"~z<=frac(pi, 3)}. The area of a sector of a circle with radius {m:r} and angle {m:theta} radians is {m:frac(1, 2)r^2theta}. Find the area of {m:R} to 2 decimal places. Type it like <span class="typed">7.35</span>.</p>
+      <ol class="ladder"><li>{m:R} is a sector of a circle of radius 4, centred on the origin.</li><li>The angle of the sector is the difference of the two arguments.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.38">That uses the angle {m:frac(pi, 3)}. The angle of the sector is the difference of the two directions, {m:frac(pi, 3)-frac(pi, 6)=frac(pi, 6)}.</li>
+      </ul>
+      <div class="solution">
+        <p>The angle is {m:frac(pi, 3)-frac(pi, 6)=frac(pi, 6)}. The area is {m:frac(1, 2)*4^2*frac(pi, 6)=frac(4pi, 3)=4.19} to 2 decimal places.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:frac(1, 2)*4^2*frac(pi, 6)}, with the angle {m:frac(pi, 6)}</li>
+          <li><b>A1</b> for 4.19</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that the locus {m:abs(z-2)=abs(z+4i)} has Cartesian equation {m:x+2y+3=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:z=x+iy}. Then {m:z-2=(x-2)+yi} and {m:z+4i=x+(y+4)i}.</li><li>Square both sides. The {m:x^2} and {m:y^2} terms cancel.</li></ol>
+      <div class="solution"><p>{m:abs(z-2)^2=(x-2)^2+y^2} and {m:abs(z+4i)^2=x^2+(y+4)^2}. So {m:(x-2)^2+y^2=x^2+(y+4)^2}, which is {m:x^2-4x+4+y^2=x^2+y^2+8y+16}. The squares cancel: {m:-4x+4=8y+16}, so {m:-4x-12=8y}. Divide by {m:-4}: {m:x+3=-2y}, which is {m:x+2y+3=0}, as required.</p><ul class="markscheme"><li><b>M1</b> for squaring both sides, with {m:z=x+iy}</li><li><b>M1</b> for expanding, and cancelling {m:x^2} and {m:y^2}</li><li><b>A1</b> for {m:x+2y+3=0}, with a correct conclusion</li></ul></div>
+    </div>
+    <div class="q" data-answers="3-4i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>Question 4 (a)</b> [2 marks] The locus {m:D} is {m:x^2+y^2-6x+8y-11=0}. Write down the centre of {m:D}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Complete the square in {m:x} and in {m:y}.</li><li>{m:x^2-6x=(x-3)^2-9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3+4i">That is the numbers in the brackets with their signs as they are. {m:(x-3)^2} gives {m:p=3} and {m:(y+4)^2=(y-(-4))^2} gives {m:q=-4}.</li>
+        <li data-if="6-8i">That is the coefficients of {m:x} and {m:y} without halving them. {m:(x-3)^2} comes from {m:x^2-6x}: halve the 6.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^2-6x=(x-3)^2-9} and {m:y^2+8y=(y+4)^2-16}. So {m:(x-3)^2+(y+4)^2=11+9+16=36}. The centre is {m:(3, -4)}, which is {m:3-4i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for completing the square in both {m:x} and {m:y}</li>
+          <li><b>A1</b> for {m:3-4i}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Write down the radius of {m:D}. Type only the number.</p>
+      <ol class="ladder"><li>You found {m:(x-3)^2+(y+4)^2=r^2} in part (a).</li><li>The right-hand side is {m:r^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is {m:r^2}. The radius is its square root: {m:sqrt(36)=6}.</li>
+        <li data-if="sqrt(11)">That forgets what you took off when you completed the squares. {m:r^2=11+9+16=36}, not 11.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r^2=11+9+16=36}, so {m:r=6}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for 6</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the greatest value of {m:"Im"~z} in the region {m:abs(z-3+4i)<=6}. Type only the number.</p>
+      <ol class="ladder"><li>The region is a disc. What are its centre and radius?</li><li>Which point of the disc is highest?</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That is the imaginary part of the centre. The disc reaches 6 higher.</li>
+        <li data-if="-10">That is the least value, at the bottom of the disc. The greatest is at the top.</li>
+      </ul>
+      <div class="solution">
+        <p>The centre is {m:3-4i} and the radius is 6. The highest point is {m:-4+6=2}, so the greatest value of {m:"Im"~z} is 2.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the centre's imaginary part, {m:-4}, plus the radius</li>
+          <li><b>A1</b> for 2</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Circles.</b> {m:abs(z-a)} is the length of the arrow from {m:a} to {m:z}, which is the distance between the two points. A circle is the set of points a fixed distance from a fixed point, so {m:abs(z-a)=r} is a circle with centre {m:a} and radius {m:r}. Squaring with {m:z-a=(x-p)+(y-q)i} turns this into the equation you know, {m:(x-p)^2+(y-q)^2=r^2}.</li>
+      <li><b>Half-lines.</b> {m:"arg"~(z-a)} is the direction of the arrow from {m:a} to {m:z}. A fixed direction from a fixed start is a half-line. The start is left out because the arrow of length 0 has no direction, and the other half of the line is the direction {m:theta-pi}, a half turn round.</li>
+      <li><b>Perpendicular bisectors.</b> The points equally far from {m:a} and {m:b} make the perpendicular bisector of the segment. Squaring {m:abs(z-a)^2=abs(z-b)^2} gives {m:x^2+y^2} on both sides, which cancel, so what is left has no squares in it: a straight line.</li>
+      <li><b>Real and imaginary parts.</b> {m:"Re"~z} is {m:x}, and {m:"Im"~z} is {m:y}. A fixed {m:x} is a vertical line and a fixed {m:y} is a horizontal line. For {m:"Re"~(z-a)=x-p}, only the real part of {m:a} matters, because the real part of a complex number does not depend on its imaginary part.</li>
+      <li><b>Regions and the dashed convention.</b> Moving across a boundary changes which way an inequality goes, and nowhere else does it change, so each side of a boundary is wholly in or wholly out. One test point tells you which. A strict inequality leaves out the points where the two sides are equal, which are the boundary, so the boundary is dashed.</li>
+      <li><b>Nearest and farthest points.</b> The triangle inequality gives {m:abs(z)>=abs(a)-abs(z-a)=abs(a)-r} on the circle, with equality when {m:z} is on the line from the origin to {m:a}, between them. It also gives {m:abs(z)<=abs(a)+r}, with equality when {m:z} is on the far side. So these are the least and the greatest values.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Reading the centre of {m:abs(z+2-3i)=r} as {m:2-3i}. The centre is the number being subtracted: {m:-2+3i}.</li>
+      <li>Forgetting to divide by a number in front of {m:z}: {m:abs(2z-6)=10} has radius 5, not 10.</li>
+      <li>Using {m:r} where the Cartesian equation has {m:r^2}, or the other way round.</li>
+      <li>Drawing {m:"arg"~(z-a)=theta} as a whole line, or including the start. It is a half-line, and the start has an open dot.</li>
+      <li>Writing the start of a half-line with the signs copied from the equation, and not the number being subtracted.</li>
+      <li>Using the gradient of the segment for the bisector. The bisector is at right angles to it.</li>
+      <li>Ignoring whether {m:i} is on the number: adding {m:2i} to {m:z} changes the imaginary part, not the real part.</li>
+      <li>Drawing a strict boundary solid, or a boundary with an equality dashed.</li>
+      <li>Shading the wrong side: test a point, and say in words which side.</li>
+      <li>Including a point on the boundary in a strict inequality.</li>
+      <li>Giving two points where a locus has only one: a half-line that starts inside a circle (such as one from its centre) meets it once, and a half-line from the origin does not include the origin.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="complex-loci">
+      <li><label><input type="checkbox"> read the centre and radius of {m:abs(z-a)=r}, with the sign of {m:a} right, and write its Cartesian equation</label></li>
+      <li><label><input type="checkbox"> read and draw the half-line {m:"arg"~(z-a)=theta}, with its start, and find its equation</label></li>
+      <li><label><input type="checkbox"> find the perpendicular bisector {m:abs(z-a)=abs(z-b)} in two ways</label></li>
+      <li><label><input type="checkbox"> find the line {m:"Re"~(z-a)=c} or {m:"Im"~(z-a)=c}</label></li>
+      <li><label><input type="checkbox"> shade the region an inequality describes, with a dashed or a solid boundary</label></li>
+      <li><label><input type="checkbox"> go from a picture or a Cartesian equation back to a condition on {m:z}</label></li>
+      <li><label><input type="checkbox"> find where two loci meet, and the least and greatest values of {m:abs(z)} on a circle</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
