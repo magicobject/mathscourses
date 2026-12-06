@@ -41,7 +41,7 @@ const CASES: Case[] = [
   // warm-up
   R('hypotenuse of 10 cm and an angle of', 10 * sin(35), sf3, [10 * cos(35), 5.7]),
   R('angle A is {m:47deg}', 180 - 47 - 68, int, [47 + 68]),
-  R('{m:sin x=0.6}', asin(0.6), dp1, [acos(0.6)]),
+  R('{m:sin(x)=0.6}', asin(0.6), dp1, [acos(0.6)]),
   R('two short sides of 5 cm and 12 cm', Math.hypot(5, 12), int, [17, 169]),
   R('Round 7.0449', 7.0449, sf3, [7.05, 7]),
   R('base of 9 cm and a perpendicular height of 4 cm', 0.5 * 9 * 4, int, [36]),
@@ -78,7 +78,7 @@ const CASES: Case[] = [
   R('{m:a=9.5} cm, {m:A=38deg} and {m:B=71deg}', sineSide(9.5, 38, 71), sf3, [sineSide(9.5, 71, 38)]),
   R('sides {m:a=5}, {m:b=8} and {m:c=10}', cosAngle(10, 5, 8), dp1, [180 - cosAngle(10, 5, 8)]),
   R('sides of 8 cm and 10 cm and an area of 28', 180 - asin(28 / 40), dp1, [asin(28 / 40)]),
-  R('{m:sin B=0.62}', [asin(0.62), 180 - asin(0.62)], dp1),
+  R('{m:sin(B)=0.62}', [asin(0.62), 180 - asin(0.62)], dp1),
   // mixed review
   R('{m:a=9} cm, {m:A=48deg} and {m:B=67deg}', sineSide(9, 48, 67), sf3, [sineSide(9, 67, 48)]),
   R('sides 6, 8 and 12', cosAngle(12, 6, 8), dp1, [180 - cosAngle(12, 6, 8)]),
@@ -158,8 +158,8 @@ test('the worked examples state values that recompute', () => {
     ['{m:30+134.4=164.4}', 30 + (180 - dp1(B1)), dp1],
     ['{m:c=frac(7 sin(104.4deg), sin(30deg))=13.6}', (7 * sin(180 - 30 - B1)) / sin(30), sf3],
     ['{m:c=frac(7 sin(15.6deg), sin(30deg))=3.76}', (7 * sin(B1 - 30)) / sin(30), sf3],
-    ['{m:sin B=frac(9 sin(40deg), 5)=1.157}', (9 * sin(40)) / 5, (x) => Math.round(x * 1000) / 1000],
-    ['{m:sin B=frac(7 sin(55deg), 10)=0.5734}', (7 * sin(55)) / 10, (x) => Math.round(x * 10000) / 10000],
+    ['{m:sin(B)=frac(9 sin(40deg), 5)=1.157}', (9 * sin(40)) / 5, (x) => Math.round(x * 1000) / 1000],
+    ['{m:sin(B)=frac(7 sin(55deg), 10)=0.5734}', (7 * sin(55)) / 10, (x) => Math.round(x * 10000) / 10000],
     ['{m:PR=sqrt(298.88)=17.3}', cosSide(12, 9, 110), sf3],
     ['{m:QPR=29.3deg}', asin((9 * sin(110)) / cosSide(12, 9, 110)), dp1],
     ['{m:AC=sqrt(153.94)=12.4}', cosSide(6, 9, 110), sf3],
@@ -351,4 +351,20 @@ test('a defined word is linked with its plain name, with no bracketed extra in t
   const texts = await page.locator('main a.term:not(.words-strip a)').allTextContents();
   expect(texts.length).toBeGreaterThan(8);
   expect(texts.filter((t) => t.includes('('))).toEqual([]);
+});
+
+// Brackets on every trig function (spec 3.3, B5, for all six functions). The same rule as the trig identities page guard:
+// a sin, cos, tan, sec, cosec or cot followed by a space (or by a power such as ^2) and then an angle is unbracketed. An
+// angle is a number, a bracket, theta, a capital letter such as A, or x with an optional letter in front (kx). Prose words
+// such as sine, cosine, tangent, "cos or" and "cot in" never match. "cosec" is matched whole, so "cos" cannot match its start.
+const UNBRACKETED_TRIG = /\b(sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)? +(?=[0-9(\u03b8]|[a-z]?x\b|theta\b|[A-Z]\b)|\b(?:sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)(?=[0-9\u03b8]|[a-z]?x\b|theta\b)/g;
+const unbracketedTrigSnippets = (text: string) => [...text.matchAll(UNBRACKETED_TRIG)].map((m) => text.slice(Math.max(0, (m.index ?? 0) - 25), (m.index ?? 0) + 35));
+
+test('every sin, cos, tan, sec, cosec and cot on the page takes its angle in brackets', () => {
+  expect(unbracketedTrigSnippets(SOURCE)).toEqual([]);
+});
+
+test('the bracket guard catches each of the six functions, and passes their bracketed and prose forms', () => {
+  expect(unbracketedTrigSnippets('sin x, cos A, tan 2x, sec x, cosec theta, cot A').length).toBe(6);
+  expect(unbracketedTrigSnippets('sin(x), cos(A), tan^2(2x), sec(x), cosec^2(theta), cot(A), sine, cosine, cosec or cot')).toEqual([]);
 });
