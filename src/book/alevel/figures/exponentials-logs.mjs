@@ -14,10 +14,13 @@ const ROW = 38; // the height of one row of the key
 const LN2 = Math.LN2;
 
 /** The picture's size and range, kept so the test can turn a pixel back into graph coordinates. */
+/** @type {Record<string, import('../figure-records').FigureGeometry>} */
 export const GEOM = {};
 /** The curves of each figure, in the order they are drawn: { cls, fn }. */
+/** @type {Record<string, import('../figure-records').FigureCurve[]>} */
 export const CURVES = {};
 /** The marked points of each figure: { x, y, on } where `on` is the index of the curve the point lies on, or null. */
+/** @type {Record<string, import('../figure-records').PointOnCurve[]>} */
 export const POINTS = {};
 
 /**
@@ -66,6 +69,7 @@ const three = (x) => 3 ** x;
 const exp = (x) => Math.exp(x);
 const log2 = (x) => Math.log2(x);
 
+/** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
   // ---- 1. y = a^x: the shape for a > 1 and for 0 < a < 1 ----
   'exponentials-logs-powers': () => {

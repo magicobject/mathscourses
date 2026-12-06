@@ -105,6 +105,7 @@ function quadGraph({ id, r1, r2, a = 1, xmin, xmax, ymin, ymax, text, sign, betw
 /** The quadratic drawn by 'inequalities-no-roots': y = a x^2 + b x + c with k = -2 in x^2 + kx + 9. A test checks the page text against it. */
 export const NO_ROOTS = { a: 1, b: -2, c: 9 };
 
+/** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
   // ---- number lines ----
   'inequalities-nl-open': () => nl({

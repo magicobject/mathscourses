@@ -1112,6 +1112,7 @@ test('every numbered lesson has a Key idea and a faded example, there are seven 
 test('the warm-up links every direct prerequisite, and the first Key box names them', async () => {
   const { TOPICS } = await import('../src/book/alevel/topics.mjs');
   const row = TOPICS.find((t: { id: string }) => t.id === 'binomial-general');
+  if (!row) throw new Error('binomial-general is not in TOPICS');
   expect(row.status).toBe('live');
   expect(row.needs).toEqual(['binomial-positive', 'algebraic-fractions']);
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
@@ -1124,6 +1125,7 @@ test('the warm-up links every direct prerequisite, and the first Key box names t
   for (const w of row.words) expect(ids.has(w), `${w} is in the glossary`).toBe(true);
   for (const m of SOURCE.matchAll(/\{term:([a-z0-9-]+)/g)) expect(ids.has(m[1]), `${m[1]} is in the glossary`).toBe(true);
   const approx = GLOSSARY.find((g: { id: string }) => g.id === 'approximation');
+  if (!approx) throw new Error('approximation is not in the glossary');
   expect(approx.level).toBe('Y2');
   expect(approx.def).not.toMatch(/\{m:|\{term:/);
 });

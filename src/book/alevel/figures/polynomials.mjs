@@ -16,6 +16,7 @@ function band(p, left, right = '') {
 /** Labels get a halo in the page colour, so a label that crosses an axis or a guide line stays readable. */
 const finish = (p, meta) => p.svg(meta).replaceAll('<text class="svg-t', '<text style="paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round" class="svg-t');
 
+/** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
   // ---- 3. the factor theorem: f(x) = x^3 + 2x^2 - 5x - 6 = (x - 2)(x + 1)(x + 3) ----
   'polynomials-cubic-roots': () => {

@@ -13,10 +13,13 @@ const ROW = 46; // the height of one row of the key (the text with a superscript
 const TIMES = '\u00d7'; // the multiplication sign, kept out of the source so the file stays plain ASCII
 
 /** The picture's size and range, kept so the test can turn a pixel back into graph coordinates. */
+/** @type {Record<string, import('../figure-records').FigureGeometry>} */
 export const GEOM = {};
 /** The curves of each figure, in the order they are drawn: { cls, fn, from }. */
+/** @type {Record<string, import('../figure-records').FigureCurve[]>} */
 export const CURVES = {};
 /** The marked points of each figure: { x, y, on } where `on` is the index of the curve the point lies on, or null. */
+/** @type {Record<string, import('../figure-records').PointOnCurve[]>} */
 export const POINTS = {};
 
 /** A plane with no grid and no scale numbers and a free vertical scale. `keys` is the number of key rows above the graph. */
@@ -54,6 +57,7 @@ const K_FIT = ln(3) / 4; // the curve through (0, 30) and (4, 90)
 // The label of a point on the vertical axis: to the left of the axis, level with the point.
 const onAxis = (y, label, on = 0) => ({ x: 0, y, on, label, dx: -16, dy: 8, anchor: 'end' });
 
+/** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
   // ---- 1. growth and decay: the initial value is where both curves start ----
   'exp-modelling-growth-decay': () => {
