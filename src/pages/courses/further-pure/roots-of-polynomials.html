@@ -1,0 +1,1317 @@
+<main class="book strand-fp-algebra" data-calc="scientific" data-book-page="topic" data-topic="roots-of-polynomials">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra, series and graphs &middot; Part 1</span>
+      <h1>Roots and coefficients</h1>
+      <p class="lead">A quadratic {m:x^2-5x+6} factorises as {m:(x-2)(x-3)}, and the numbers 5 and 6 are the sum and the product of its roots 2 and 3. This is no accident: the coefficients of any polynomial are built from the sums and products of its roots. This page uses that to find sums and products without solving the equation, to work out expressions such as {m:alpha^2+beta^2} and {m:frac(1, alpha)+frac(1, beta)}, and to write down a new equation whose roots are changed in a simple way. It works for roots that are not real too.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Eigenvalues and eigenvectors, where the sum and product of the roots of the characteristic equation are the trace and the determinant of a matrix, and in nth roots and roots of unity, where the roots of {m:z^n=1} always add up to zero. It also gives you a check on any cubic or quartic that you solve: add up the roots and see whether they match. It comes back in Galois theory and numerical algebra at university.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Roots and coefficients</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/polynomials.html">Polynomials</a>, and on <a href="complex-equations.html">Polynomial equations with complex roots</a> in this course. You need to expand brackets, factorise a quadratic, and know that a polynomial with real coefficients has complex roots in conjugate pairs. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-sum-and-product-of-the-roots">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is in the AS course as well as the full A-level, so it is Part 1 of this book. You must learn the results for a quadratic and a cubic. The formula booklets do not give the quartic results, so you can work them out the same way (lesson 7). OCR A names forming a new equation by substitution (lesson 6); check your own specification to see how your board words it.</p>
+    <p><b>Calculator or by hand?</b> Your calculator may solve a cubic, and you could then add up the roots. Exam questions usually say &ldquo;without solving the equation&rdquo;, or the roots are not real, so the method earns the marks. Every question here is meant to be done by hand. Use your calculator afterwards, to check an answer.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Expand {m:(x-2)(x+5)}. What is the coefficient of {m:x} in your answer? Type only the number.</p>
+      <ol class="ladder"><li>The two {m:x} terms are {m:x*5} and {m:(-2)*x}.</li><li>{m:5x-2x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:5+2}. The second {m:x} term is {m:-2x}, so the total is {m:5-2=3}.</li>
+        <li data-if="-3">The terms are {m:5x} and {m:-2x}, which add to {m:+3x}, not {m:-3x}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)(x+5)=x^2+5x-2x-10=x^2+3x-10}. The coefficient of {m:x} is 3.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve {m:x^2-7x+10=0}. Type the larger of the two roots.</p>
+      <ol class="ladder"><li>Find two numbers that multiply to {m:10} and add to {m:-7}.</li><li>{m:x^2-7x+10=(x-2)(x-5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the smaller root. The roots are 2 and 5, and the question asks for the larger one.</li>
+        <li data-if="-5">{m:x-5=0} gives {m:x=5}, not {m:-5}. Each root has the opposite sign to the number in its bracket.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-7x+10=(x-2)(x-5)=0}, so {m:x=2} or {m:x=5}. The larger is 5.</p></div>
+    </div>
+    <div class="q" data-answers="7/2" data-mode="value">
+      <p class="qtext">Work out {m:frac(-b, a)} when {m:a=2} and {m:b=-7}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>{m:-b=-(-7)}.</li><li>Minus a negative number is plus.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7/2">{m:-b} with {m:b=-7} is {m:+7}. Minus a negative is positive, so the answer is {m:frac(7, 2)}.</li>
+        <li data-if="7">You still need to divide by {m:a=2}: {m:frac(7, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-b=-(-7)=7}, and {m:a=2}, so {m:frac(-b, a)=frac(7, 2)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Expand {m:(x+1)^3}. What is the coefficient of {m:x^2}? Type only the number.</p>
+      <ol class="ladder"><li>{m:(x+1)^3=(x+1)(x+1)(x+1)}.</li><li>{m:(x+1)^2=x^2+2x+1}, then multiply by {m:(x+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The terms in {m:x^2} are {m:x^2*1} and {m:2x*x}. Both count: {m:1+2=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+1)^3=(x^2+2x+1)(x+1)=x^3+3x^2+3x+1}. The coefficient of {m:x^2} is 3.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Expand {m:(x-2)(x-3)} to get {m:x^2+bx+c}. What is {m:c}? Type only the number.</p>
+      <ol class="ladder"><li>The constant term is the product of the two numbers in the brackets.</li><li>{m:(-2)*(-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">A negative times a negative is positive: {m:(-2)*(-3)=6}.</li>
+        <li data-if="-5">That is {m:b}, the coefficient of {m:x}. {m:c} is the constant: {m:(-2)*(-3)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)(x-3)=x^2-3x-2x+6=x^2-5x+6}. So {m:c=6}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Sum and product of the roots</h2>
+    <p>Suppose the quadratic {m:ax^2+bx+c=0} has roots {m:alpha} and {m:beta}. Then it can be written {m:a(x-alpha)(x-beta)=0}, and expanding the brackets gives {m:a(x^2-(alpha+beta)x+alpha*beta)}. Compare this with {m:ax^2+bx+c}. The coefficient of {m:x} gives {m:-a(alpha+beta)=b}, and the constant gives {m:a*alpha*beta=c}.</p>
+    <p>So the sum and the product of the roots can be read straight from the coefficients, without solving the equation. This works when the roots are not real too, because the algebra never needed them to be.</p>
+    <!-- No figure for this lesson. -->
+    <div class="key">
+      <p><b>Key idea:</b> for {m:ax^2+bx+c=0} with roots {m:alpha} and {m:beta}, {m:alpha+beta=frac(-b, a)} and {m:alpha*beta=frac(c, a)}. Only the sum has the minus sign. Always divide by {m:a}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic with a leading coefficient</h3>
+      <p>Find the sum and the product of the roots of {m:2x^2-7x+3=0}.</p>
+      <ol class="steps"><li>{m:a=2}, {m:b=-7} and {m:c=3}.</li><li>The sum is {m:frac(-b, a)=frac(7, 2)}, and the product is {m:frac(c, a)=frac(3, 2)}.</li></ol>
+      <p>The sum is {m:frac(7, 2)} and the product is {m:frac(3, 2)}. Check: the roots are 3 and {m:frac(1, 2)}, and {m:3+frac(1, 2)=frac(7, 2)}, {m:3*frac(1, 2)=frac(3, 2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative coefficient of x squared</h3>
+      <p>Find the sum and the product of the roots of {m:3x^2+5x-2=0}.</p>
+      <ol class="steps"><li>{m:a=3}, {m:b=5} and {m:c=-2}.</li><li>The sum is {m:frac(-5, 3)}, and the product is {m:frac(-2, 3)}.</li></ol>
+      <p>The sum is {m:-frac(5, 3)} and the product is {m:-frac(2, 3)}. Check: the roots are {m:frac(1, 3)} and {m:-2}, and {m:frac(1, 3)-2=-frac(5, 3)}, {m:frac(1, 3)*(-2)=-frac(2, 3)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: roots that are not real</h3>
+      <p>Find the sum and the product of the roots of {m:x^2+4x+9=0}.</p>
+      <ol class="steps"><li>{m:a=1}, {m:b=4} and {m:c=9}. The discriminant is {m:16-36=-20}, so the roots are not real.</li><li>The sum is {m:-4} and the product is {m:9}.</li></ol>
+      <p>The roots are {m:-2 plusminus sqrt(5)i}. Check: {m:(-2+sqrt(5)i)+(-2-sqrt(5)i)=-4}, and {m:(-2+sqrt(5)i)(-2-sqrt(5)i)=4+5=9}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an unknown</h3>
+      <p>The roots of {m:x^2-8x+k=0} are {m:alpha} and {m:3alpha}. Find {m:k}.</p>
+      <ol class="steps"><li>The sum is {m:alpha+3alpha=4alpha}, and it equals {m:8}. So {m:alpha=2}.</li><li>The roots are 2 and 6, and {m:k} is the product: {m:k=2*6}.</li></ol>
+      <p>{m:k=12}. Check: {m:x^2-8x+12=(x-2)(x-6)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The roots of {m:5x^2-3x+4=0} are {m:alpha} and {m:beta}. Find the sum and the product.</p>
+      <ol class="steps"><li>{m:a=5}, {m:b=-3} and {m:c=4}.</li><li>The sum {m:frac(-b, a)} has top {m:-(-3)=}<span class="blank" data-answers="3">___</span> and bottom {m:a=}<span class="blank" data-answers="5">___</span>.</li><li>The product {m:frac(c, a)} has top <span class="blank" data-answers="4">___</span> and bottom <span class="blank" data-answers="5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum is {m:frac(3, 5)} and the product is {m:frac(4, 5)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the sum and product of the roots of a quadratic</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type an answer.</b></p>
+      <ul>
+        <li>Type a whole number such as <span class="typed">7</span> or <span class="typed">-3</span>, with the minus sign in front of a negative number.</li>
+        <li>Type a fraction with a slash, <span class="typed">7/2</span> or <span class="typed">-3/4</span>, or as a decimal, <span class="typed">3.5</span>. Any form with the same value is accepted.</li>
+        <li>The symbols {m:alpha}, {m:beta} and {m:gamma} are the roots. You never need to type them: every answer is a number.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="7/2" data-mode="value">
+      <p class="qtext">Find the sum of the roots of {m:2x^2-7x+3=0}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>{m:a=2}, {m:b=-7}.</li><li>The sum is {m:frac(-b, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7/2">That is {m:frac(b, a)}. The sum is {m:frac(-b, a)}, and {m:b=-7}, so it is {m:frac(7, 2)}.</li>
+        <li data-if="7">You did not divide by {m:a=2}. The sum is {m:frac(-b, a)=frac(7, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta=frac(-(-7), 2)=frac(7, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">Find the product of the roots of {m:2x^2-7x+3=0}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>{m:a=2}, {m:c=3}.</li><li>The product is {m:frac(c, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You did not divide by {m:a=2}. The product is {m:frac(c, a)=frac(3, 2)}.</li>
+        <li data-if="-3/2">The minus sign belongs to the sum only. The product of the roots is {m:+frac(c, a)}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha*beta=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-3/2" data-mode="value">
+      <p class="qtext">Find the sum of the roots of {m:4x^2+6x-5=0}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>{m:a=4}, {m:b=6}.</li><li>{m:frac(-6, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">That has lost the minus sign. The sum is {m:frac(-b, a)=frac(-6, 4)}, which is negative.</li>
+        <li data-if="-6">You did not divide by {m:a=4}. {m:frac(-6, 4)=-frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta=frac(-6, 4)=-frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation has roots with sum {m:3} and product {m:-2}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:x^2-3x-2=0}</li>
+        <li data-why="The sum of the roots is minus the coefficient of x. Here that is minus 3, which is -3, not 3.">It is {m:x^2+3x-2=0}</li>
+        <li data-why="The product of the roots is the constant term, which is +2 here. The question needs a product of -2.">It is {m:x^2-3x+2=0}</li>
+      </ul>
+      <ol class="ladder"><li>For {m:x^2+px+q=0} the sum is {m:-p} and the product is {m:q}.</li><li>You need {m:-p=3} and {m:q=-2}.</li></ol>
+      <div class="solution"><p>{m:-p=3} gives {m:p=-3}, and {m:q=-2}, so the equation is {m:x^2-3x-2=0}.</p></div>
+    </div>
+    <div class="q" data-answers="13/3" data-mode="value">
+      <p class="qtext">The equation {m:3x^2+6x+13=0} has no real roots. Find the product of its two roots. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>The rule does not need the roots to be real.</li><li>The product is {m:frac(c, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You did not divide by {m:a=3}. The product is {m:frac(13, 3)}.</li>
+        <li data-if="-13/3">The product is {m:+frac(c, a)}. Only the sum has a minus sign.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha*beta=frac(13, 3)}. The discriminant {m:36-156=-120} is negative, so the roots are not real, but their product still is.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-9x+k=0} are {m:alpha} and {m:beta}, with {m:alpha=2beta}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:alpha+beta=3beta}, and it equals {m:9}.</li><li>Find {m:beta}, then {m:alpha}, then {m:k=alpha*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:beta}. The question asks for {m:k}, which is the product {m:alpha*beta=6*3}.</li>
+        <li data-if="6">That is {m:alpha}. {m:k} is the product {m:alpha*beta=6*3}.</li>
+      </ul>
+      <div class="solution"><p>{m:3beta=9} gives {m:beta=3} and {m:alpha=6}. {m:k=alpha*beta=18}. Check: {m:x^2-9x+18=(x-3)(x-6)}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">The roots of {m:x^2+px+12=0} have sum {m:7}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:frac(-b, a)}, and here {m:a=1} and {m:b=p}.</li><li>{m:-p=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">The sum is {m:-p}, not {m:p}. So {m:-p=7} gives {m:p=-7}.</li>
+        <li data-if="12">That is the product, which is the constant term. The question asks for {m:p}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta=-p=7}, so {m:p=-7}. Check: {m:x^2-7x+12=(x-3)(x-4)}, and {m:3+4=7}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Expressions in the roots of a quadratic</h2>
+    <p>Often you need a quantity such as {m:alpha^2+beta^2} or {m:frac(1, alpha)+frac(1, beta)}. These are <b>symmetric</b>: swapping {m:alpha} and {m:beta} does not change them. A symmetric expression can always be written using only {m:alpha+beta} and {m:alpha*beta}, so you can find it without knowing the roots.</p>
+    <p>Learn these four. Each comes from squaring or cubing {m:alpha+beta} and taking away what you do not want.</p>
+    <ul class="tick">
+      <li>{m:alpha^2+beta^2=(alpha+beta)^2-2alpha*beta}</li>
+      <li>{m:frac(1, alpha)+frac(1, beta)=frac(alpha+beta, alpha*beta)}</li>
+      <li>{m:(alpha-beta)^2=(alpha+beta)^2-4alpha*beta}</li>
+      <li>{m:alpha^3+beta^3=(alpha+beta)^3-3alpha*beta(alpha+beta)}</li>
+    </ul>
+    <!-- No figure for this lesson. -->
+    <div class="key">
+      <p><b>Key idea:</b> write the expression with {m:alpha+beta} and {m:alpha*beta}, then put in the sum {m:frac(-b, a)} and the product {m:frac(c, a)}. Do not solve the equation.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three expressions</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-5x+3=0}. Find {m:alpha^2+beta^2}, {m:frac(1, alpha)+frac(1, beta)} and {m:alpha^3+beta^3}.</p>
+      <ol class="steps"><li>The sum is {m:5} and the product is {m:3}.</li><li>{m:alpha^2+beta^2=5^2-2*3=25-6=19}.</li><li>{m:frac(1, alpha)+frac(1, beta)=frac(5, 3)}.</li><li>{m:alpha^3+beta^3=5^3-3*3*5=125-45=80}.</li></ol>
+      <p>The values are {m:19}, {m:frac(5, 3)} and {m:80}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the size of the gap between the roots</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2+4x-12=0}. Find {m:(alpha-beta)^2}.</p>
+      <ol class="steps"><li>The sum is {m:-4} and the product is {m:-12}.</li><li>{m:(alpha-beta)^2=(-4)^2-4*(-12)=16+48=64}.</li></ol>
+      <p>{m:(alpha-beta)^2=64}. Check: the roots are 2 and {m:-6}, and {m:(2-(-6))^2=64}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: roots that are not real</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-2x+5=0}. Find {m:alpha^2+beta^2}.</p>
+      <ol class="steps"><li>The sum is {m:2} and the product is {m:5}.</li><li>{m:alpha^2+beta^2=2^2-2*5=4-10=-6}.</li></ol>
+      <p>{m:alpha^2+beta^2=-6}. A sum of squares can be negative when the roots are not real. Check: the roots are {m:1 plusminus 2i}, and {m:(1+2i)^2+(1-2i)^2=(-3+4i)+(-3-4i)=-6}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-6x+4=0}. Find {m:alpha^2+beta^2}.</p>
+      <ol class="steps"><li>The sum is 6 and the product is 4.</li><li>{m:(alpha+beta)^2=6^2=}<span class="blank" data-answers="36">___</span>.</li><li>{m:2alpha*beta=2*4=}<span class="blank" data-answers="8">___</span>.</li><li>{m:alpha^2+beta^2=36-8=}<span class="blank" data-answers="28">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:alpha^2+beta^2=28}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: expressions in the roots of a quadratic</h2>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-8x+5=0}. Find {m:alpha^2+beta^2}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is 8 and the product is 5.</li><li>{m:alpha^2+beta^2=(alpha+beta)^2-2alpha*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="59">You took off {m:alpha*beta=5}. The formula takes off twice the product: {m:64-10=54}.</li>
+        <li data-if="74">The formula takes off {m:2alpha*beta}, it does not add it: {m:64-10=54}.</li>
+        <li data-if="64">That is {m:(alpha+beta)^2} only. Take off {m:2alpha*beta=10} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2=8^2-2*5=64-10=54}.</p></div>
+    </div>
+    <div class="q" data-answers="25/4" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:2x^2+3x-4=0}. Find {m:alpha^2+beta^2}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>The sum is {m:frac(-3, 2)} and the product is {m:frac(-4, 2)=-2}.</li><li>{m:alpha^2+beta^2=(alpha+beta)^2-2alpha*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7/4">The product is {m:-2}, so {m:-2alpha*beta=+4}. The result is {m:frac(9, 4)+4=frac(25, 4)}.</li>
+        <li data-if="41/4">You used {m:c=-4} as the product. The product is {m:frac(c, a)=-2}, so {m:-2alpha*beta=+4}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2=(-frac(3, 2))^2-2*(-2)=frac(9, 4)+4=frac(25, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="7/5" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-7x+5=0}. Find {m:frac(1, alpha)+frac(1, beta)}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>Add the fractions: {m:frac(1, alpha)+frac(1, beta)=frac(beta+alpha, alpha*beta)}.</li><li>The sum is 7 and the product is 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/7">You have turned it upside down. The top is the sum, 7, and the bottom is the product, 5.</li>
+        <li data-if="7">You forgot to divide by the product {m:alpha*beta=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, alpha)+frac(1, beta)=frac(alpha+beta, alpha*beta)=frac(7, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="64" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2+4x-12=0}. Find {m:(alpha-beta)^2}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:-4} and the product is {m:-12}.</li><li>{m:(alpha-beta)^2=(alpha+beta)^2-4alpha*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-32">Take care with the sign: {m:-4alpha*beta=-4*(-12)=+48}, so {m:16+48=64}.</li>
+        <li data-if="40">The formula has {m:4alpha*beta}, not {m:2alpha*beta}: {m:16+48=64}.</li>
+      </ul>
+      <div class="solution"><p>{m:(alpha-beta)^2=16-4*(-12)=16+48=64}. The roots are 2 and {m:-6}, which are 8 apart.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-3x+1=0}. Find {m:alpha^3+beta^3}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is 3 and the product is 1.</li><li>{m:alpha^3+beta^3=(alpha+beta)^3-3alpha*beta(alpha+beta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">You forgot the factor {m:(alpha+beta)=3}. The term is {m:3alpha*beta(alpha+beta)=3*1*3=9}, so {m:27-9=18}.</li>
+        <li data-if="36">The term {m:3alpha*beta(alpha+beta)} is taken off, not added: {m:27-9=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^3+beta^3=3^3-3*1*3=27-9=18}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:alpha^2+beta^2}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:(alpha+beta)^2-2alpha*beta}</li>
+        <li data-why="Squaring alpha plus beta gives alpha squared, plus beta squared, plus two times alpha beta. So you must take away two times alpha beta, not one.">It is {m:(alpha+beta)^2-alpha*beta}</li>
+        <li data-why="Squaring alpha plus beta already includes plus two alpha beta. To get alpha squared plus beta squared you take it away.">It is {m:(alpha+beta)^2+2alpha*beta}</li>
+      </ul>
+      <ol class="ladder"><li>Expand {m:(alpha+beta)^2}.</li><li>{m:(alpha+beta)^2=alpha^2+2alpha*beta+beta^2}.</li></ol>
+      <div class="solution"><p>{m:(alpha+beta)^2=alpha^2+2alpha*beta+beta^2}, so {m:alpha^2+beta^2=(alpha+beta)^2-2alpha*beta}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-6x+k=0}, and {m:alpha^2+beta^2=20}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is 6 and the product is {m:k}.</li><li>{m:alpha^2+beta^2=36-2k=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:2k}. {m:36-2k=20} gives {m:2k=16}, so {m:k=8}.</li>
+        <li data-if="28">{m:36-2k=20} gives {m:2k=36-20=16}. You added instead of taking away.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2=6^2-2k=36-2k}. {m:36-2k=20} gives {m:k=8}. Check: {m:x^2-6x+8=(x-2)(x-4)}, and {m:4+16=20}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. A new quadratic from the old roots</h2>
+    <p>You are often told the roots of one equation and asked for another equation whose roots are made from them: {m:2alpha} and {m:2beta}, or {m:alpha+1} and {m:beta+1}, or {m:frac(1, alpha)} and {m:frac(1, beta)}. The quickest way is to find the sum {m:S} and the product {m:P} of the new roots, using lesson 2. Then the new equation is {m:x^2-Sx+P=0}.</p>
+    <p>The reason is the same as in lesson 1: {m:(x-r)(x-s)=x^2-(r+s)x+rs}. If the new roots are {m:r} and {m:s}, the equation is {m:x^2-(r+s)x+r*s=0}, with the sum {m:r+s} in the middle term. Be careful with the minus sign in front of the sum.</p>
+    <!-- No figure for this lesson. -->
+    <div class="key">
+      <p><b>Key idea:</b> for new roots with sum {m:S} and product {m:P}, the equation is {m:x^2-Sx+P=0}. Find {m:S} and {m:P} from {m:alpha+beta} and {m:alpha*beta}. For products like {m:(alpha+1)(beta+1)}, multiply out first.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: doubling the roots</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-5x+3=0}. Find the equation with roots {m:2alpha} and {m:2beta}.</p>
+      <ol class="steps"><li>{m:alpha+beta=5} and {m:alpha*beta=3}.</li><li>{m:S=2alpha+2beta=2*5=10} and {m:P=2alpha*2beta=4*3=12}.</li></ol>
+      <p>The equation is {m:x^2-10x+12=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: adding one to the roots</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-5x+3=0}. Find the equation with roots {m:alpha+1} and {m:beta+1}.</p>
+      <ol class="steps"><li>{m:S=(alpha+1)+(beta+1)=5+2=7}.</li><li>{m:P=(alpha+1)(beta+1)=alpha*beta+alpha+beta+1=3+5+1=9}.</li></ol>
+      <p>The equation is {m:x^2-7x+9=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the reciprocals of the roots</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-5x+3=0}. Find the equation with roots {m:frac(1, alpha)} and {m:frac(1, beta)}.</p>
+      <ol class="steps"><li>{m:S=frac(1, alpha)+frac(1, beta)=frac(5, 3)}.</li><li>{m:P=frac(1, alpha)*frac(1, beta)=frac(1, 3)}.</li><li>{m:x^2-frac(5, 3)x+frac(1, 3)=0}. Multiply by 3 to clear the fractions.</li></ol>
+      <p>The equation is {m:3x^2-5x+1=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the squares of the roots</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-5x+3=0}. Find the equation with roots {m:alpha^2} and {m:beta^2}.</p>
+      <ol class="steps"><li>{m:S=alpha^2+beta^2=25-6=19}.</li><li>{m:P=alpha^2*beta^2=(alpha*beta)^2=9}.</li></ol>
+      <p>The equation is {m:x^2-19x+9=0}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-4x+2=0}. Find the equation with roots {m:3alpha} and {m:3beta}.</p>
+      <ol class="steps"><li>{m:alpha+beta=4} and {m:alpha*beta=2}.</li><li>{m:S=3*4=}<span class="blank" data-answers="12">___</span>.</li><li>{m:P=9*2=}<span class="blank" data-answers="18">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The equation is {m:x^2-12x+18=0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a new quadratic from the old roots</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-4x+2=0}. Find the sum of the roots {m:3alpha} and {m:3beta}. Type only the number.</p>
+      <ol class="ladder"><li>{m:alpha+beta=4}.</li><li>{m:3alpha+3beta=3(alpha+beta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the sum of the old roots. Each root is multiplied by 3, so the sum is {m:3*4=12}.</li>
+        <li data-if="7">You added 3 to the sum. Each root is multiplied by 3, so the sum is {m:3*4=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:3alpha+3beta=3*4=12}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-4x+2=0}. Find the product of the roots {m:3alpha} and {m:3beta}. Type only the number.</p>
+      <ol class="ladder"><li>{m:alpha*beta=2}.</li><li>{m:3alpha*3beta=9alpha*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That multiplies the product by 3 once. Both roots are multiplied by 3, so the product is multiplied by {m:3*3=9}.</li>
+        <li data-if="5">You added 3 to the product. Both roots are multiplied by 3, so the product is {m:9*2=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:3alpha*3beta=9alpha*beta=9*2=18}.</p></div>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-6x+7=0}. Find the product of the roots {m:alpha+2} and {m:beta+2}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out: {m:(alpha+2)(beta+2)=alpha*beta+2alpha+2beta+4}.</li><li>{m:alpha+beta=6} and {m:alpha*beta=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added 2 to the product only. The brackets also give {m:2(alpha+beta)=12}.</li>
+        <li data-if="11">You forgot the middle terms {m:2alpha+2beta=2*6=12}. {m:7+12+4=23}.</li>
+      </ul>
+      <div class="solution"><p>{m:(alpha+2)(beta+2)=alpha*beta+2(alpha+beta)+4=7+12+4=23}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-6x+7=0}. Which equation has the roots {m:alpha+2} and {m:beta+2}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:x^2-10x+23=0}</li>
+        <li data-why="The sum of the new roots is 10, and the equation has minus the sum as the coefficient of x. So the x term is minus 10x, not plus.">It is {m:x^2+10x+23=0}</li>
+        <li data-why="The sum 10 is right, but the product is not 7 plus 2. Multiplying out the brackets gives 23.">It is {m:x^2-10x+9=0}</li>
+      </ul>
+      <ol class="ladder"><li>The new sum is {m:6+2+2=10}.</li><li>The new product is {m:(alpha+2)(beta+2)=7+12+4}.</li></ol>
+      <div class="solution"><p>{m:S=10} and {m:P=23}, so the equation is {m:x^2-10x+23=0}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-6x+4=0}. Find the sum of the roots {m:frac(1, alpha)} and {m:frac(1, beta)}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>{m:frac(1, alpha)+frac(1, beta)=frac(alpha+beta, alpha*beta)}.</li><li>{m:alpha+beta=6} and {m:alpha*beta=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the old sum. The sum of the reciprocals is {m:frac(6, 4)}.</li>
+        <li data-if="2/3">You have turned it upside down. The top is the sum, 6, and the bottom is the product, 4.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, alpha)+frac(1, beta)=frac(6, 4)=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-3x+1=0}. The equation with roots {m:alpha^2} and {m:beta^2} is {m:x^2+px+q=0}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:S=alpha^2+beta^2=(alpha+beta)^2-2alpha*beta}.</li><li>{m:p=-S}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">The sum of the new roots is 7, but {m:p} is minus the sum, so {m:p=-7}.</li>
+        <li data-if="-9">{m:(alpha+beta)^2=9}, but you must also take off {m:2alpha*beta=2}. {m:S=7}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=alpha^2+beta^2=3^2-2*1=7}. The equation is {m:x^2-7x+1=0}, so {m:p=-7}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-5x+2=0}. Find the product of the roots {m:2alpha-1} and {m:2beta-1}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(2alpha-1)(2beta-1)=4alpha*beta-2alpha-2beta+1}.</li><li>{m:alpha+beta=5} and {m:alpha*beta=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">The middle terms are {m:-2alpha-2beta=-10}, with a minus sign. {m:8-10+1=-1}.</li>
+        <li data-if="-7">{m:alpha*beta} must be multiplied by 4, because {m:2alpha*2beta=4alpha*beta=8}. {m:8-10+1=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2alpha-1)(2beta-1)=4alpha*beta-2(alpha+beta)+1=8-10+1=-1}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. The sums and products of the roots of a cubic</h2>
+    <p>A cubic {m:ax^3+bx^2+cx+d=0} with roots {m:alpha}, {m:beta} and {m:gamma} can be written {m:a(x-alpha)(x-beta)(x-gamma)=0}. Expanding the brackets gives {m:a(x^3-e_1x^2+e_2x-e_3)}, where {m:e_1=alpha+beta+gamma}, {m:e_2=alpha*beta+beta*gamma+gamma*alpha} and {m:e_3=alpha*beta*gamma}. Comparing this with {m:ax^3+bx^2+cx+d} gives three results.</p>
+    <p>The signs alternate: minus, plus, minus. The middle one adds the products of the roots taken <em>two at a time</em>, which is three terms for a cubic.</p>
+    <!-- No figure for this lesson. -->
+    <div class="key">
+      <p><b>Key idea:</b> for {m:ax^3+bx^2+cx+d=0}, {m:alpha+beta+gamma=frac(-b, a)}, {m:alpha*beta+beta*gamma+gamma*alpha=frac(c, a)} and {m:alpha*beta*gamma=frac(-d, a)}. Always divide by {m:a}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading the three results</h3>
+      <p>Write down {m:alpha+beta+gamma}, {m:alpha*beta+beta*gamma+gamma*alpha} and {m:alpha*beta*gamma} for {m:2x^3-5x^2+4x-6=0}.</p>
+      <ol class="steps"><li>{m:a=2}, {m:b=-5}, {m:c=4} and {m:d=-6}.</li><li>{m:alpha+beta+gamma=frac(5, 2)}, and {m:alpha*beta+beta*gamma+gamma*alpha=frac(4, 2)=2}.</li><li>{m:alpha*beta*gamma=frac(-(-6), 2)=3}.</li></ol>
+      <p>The three results are {m:frac(5, 2)}, {m:2} and {m:3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using one known root</h3>
+      <p>{m:x^3-3x^2+4x-2=0} has the root {m:1}. Find the product of the other two roots.</p>
+      <ol class="steps"><li>The product of all three roots is {m:frac(-(-2), 1)=2}.</li><li>One of them is 1, so the other two multiply to {m:frac(2, 1)=2}.</li></ol>
+      <p>The product is 2. Check: the sum of the other two is {m:3-1=2}, so they are the roots of {m:x^2-2x+2=0}, which are {m:1 plusminus i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an unknown coefficient</h3>
+      <p>{m:x^3-9x^2+kx-24=0} has the roots {m:2}, {m:3} and {m:gamma}. Find {m:gamma} and {m:k}.</p>
+      <ol class="steps"><li>The sum of the roots is 9, so {m:2+3+gamma=9} and {m:gamma=4}.</li><li>Check with the product: {m:2*3*4=24}, and {m:frac(-d, a)=24}.</li><li>{m:k} is the sum of the products in pairs: {m:k=2*3+2*4+3*4=6+8+12=26}.</li></ol>
+      <p>{m:gamma=4} and {m:k=26}. Check: {m:(x-2)(x-3)(x-4)=x^3-9x^2+26x-24}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:x^3-8x^2+kx-12=0} has the roots {m:1}, {m:3} and {m:gamma}. Find {m:gamma} and {m:k}.</p>
+      <ol class="steps"><li>The sum of the roots is 8, so {m:gamma=8-1-3=}<span class="blank" data-answers="4">___</span>.</li><li>{m:k=1*3+1*4+3*4=3+4+12=}<span class="blank" data-answers="19">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:gamma=4} and {m:k=19}. The product check: {m:1*3*4=12}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the sums and products of the roots of a cubic</h2>
+    <div class="q" data-answers="5/2" data-mode="value">
+      <p class="qtext">Find the sum of the roots of {m:2x^3-5x^2+4x-6=0}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>{m:a=2}, {m:b=-5}.</li><li>The sum is {m:frac(-b, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5/2">That is {m:frac(b, a)}. The sum is {m:frac(-b, a)}, and {m:b=-5}, so it is {m:frac(5, 2)}.</li>
+        <li data-if="5">You did not divide by {m:a=2}. The sum is {m:frac(5, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta+gamma=frac(-(-5), 2)=frac(5, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:alpha*beta+beta*gamma+gamma*alpha} for {m:2x^3-5x^2+4x-6=0}. Type only the number.</p>
+      <ol class="ladder"><li>This is the sum of the products of the roots two at a time.</li><li>It is {m:frac(c, a)}, and {m:c=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You did not divide by {m:a=2}. The sum of the products in pairs is {m:frac(c, a)=frac(4, 2)=2}.</li>
+        <li data-if="-2">This one has no minus sign: it is {m:+frac(c, a)}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha*beta+beta*gamma+gamma*alpha=frac(4, 2)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find {m:alpha*beta*gamma} for {m:2x^3-5x^2+4x-6=0}. Type only the number.</p>
+      <ol class="ladder"><li>The product of the three roots is {m:frac(-d, a)}.</li><li>{m:d=-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That is {m:frac(d, a)}. For a cubic the product is {m:frac(-d, a)}, and {m:d=-6}, so it is {m:+3}.</li>
+        <li data-if="6">You did not divide by {m:a=2}. The product is {m:frac(6, 2)=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha*beta*gamma=frac(-(-6), 2)=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:3x^3-2x^2+5x+7=0}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The sum is {m:frac(2, 3)} and the product is {m:-frac(7, 3)}</li>
+        <li data-why="Both signs are the wrong way round. The sum is minus b over a, and b is minus 2, so the sum is positive. The product is minus d over a, and d is 7, so it is negative.">The sum is {m:-frac(2, 3)} and the product is {m:frac(7, 3)}</li>
+        <li data-why="The sum is right, but the product of the roots of a cubic is minus d over a, and d is 7, so the product is negative.">The sum is {m:frac(2, 3)} and the product is {m:frac(7, 3)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:a=3}, {m:b=-2}, {m:c=5}, {m:d=7}.</li><li>The sum is {m:frac(-b, a)} and the product is {m:frac(-d, a)}.</li></ol>
+      <div class="solution"><p>The sum is {m:frac(2, 3)} and the product is {m:frac(-7, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:x^3-9x^2+kx-24=0} has the roots {m:2}, {m:3} and {m:gamma}. Find {m:gamma}. Type only the number.</p>
+      <ol class="ladder"><li>The sum of the three roots is 9.</li><li>{m:2+3+gamma=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">{m:2+3+gamma=9} gives {m:gamma=9-5}, not {m:9+5}.</li>
+        <li data-if="12">You divided the product 24 by 2 only. The product gives {m:2*3*gamma=24}, so {m:gamma=frac(24, 6)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:2+3+gamma=9}, so {m:gamma=4}. Check: {m:2*3*4=24}.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">{m:x^3-9x^2+kx-24=0} has the roots {m:2}, {m:3} and {m:4}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:k} is the sum of the products of the roots two at a time.</li><li>{m:2*3+2*4+3*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the sum of the roots, which is the {m:x^2} term. {m:k} is the sum of the products in pairs.</li>
+        <li data-if="24">That is the product of all three roots. {m:k} is the sum of the products in pairs: {m:6+8+12}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=2*3+2*4+3*4=6+8+12=26}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:x^3-3x^2+4x-2=0} has the root {m:1}, and its other two roots are not real. Find the product of those two roots. Type only the number.</p>
+      <ol class="ladder"><li>The product of all three roots is {m:frac(-d, a)}.</li><li>Divide by the root {m:1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">The product of all three roots is {m:frac(-d, a)}, and {m:d=-2}, so it is {m:+2}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha*beta*gamma=frac(-(-2), 1)=2}, and one root is 1, so the other two multiply to {m:2}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Expressions in the roots of a cubic</h2>
+    <p>The same idea works for a cubic. Write {m:e_1=alpha+beta+gamma}, {m:e_2=alpha*beta+beta*gamma+gamma*alpha} and {m:e_3=alpha*beta*gamma} for the three results of lesson 4. Every symmetric expression can be built from them. Learn these three.</p>
+    <ul class="tick">
+      <li>{m:alpha^2+beta^2+gamma^2=e_1^2-2e_2}</li>
+      <li>{m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)=frac(e_2, e_3)}</li>
+      <li>{m:alpha^3+beta^3+gamma^3=e_1^3-3e_1e_2+3e_3}</li>
+    </ul>
+    <p>The first comes from squaring {m:alpha+beta+gamma}: it gives each square once, and each product {m:alpha*beta} twice. The second adds the three fractions over the common bottom {m:alpha*beta*gamma}. The third is a longer expansion, and is shown in &ldquo;Why it works&rdquo;.</p>
+    <!-- No figure for this lesson. -->
+    <div class="key">
+      <p><b>Key idea:</b> find {m:e_1}, {m:e_2} and {m:e_3} from the coefficients, with the signs {m:frac(-b, a)}, {m:frac(c, a)}, {m:frac(-d, a)}. Then put them into the formula. Take care with the sign of {m:e_3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three expressions</h3>
+      <p>Find {m:alpha^2+beta^2+gamma^2}, {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)} and {m:alpha^3+beta^3+gamma^3} for {m:x^3-6x^2+11x-6=0}.</p>
+      <ol class="steps"><li>{m:e_1=6}, {m:e_2=11} and {m:e_3=6}.</li><li>{m:alpha^2+beta^2+gamma^2=36-22=14}.</li><li>{m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)=frac(11, 6)}.</li><li>{m:alpha^3+beta^3+gamma^3=6^3-3*6*11+3*6=216-198+18=36}.</li></ol>
+      <p>The values are {m:14}, {m:frac(11, 6)} and {m:36}. Check: the roots are 1, 2 and 3, and {m:1+4+9=14}, {m:1+8+27=36}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic with a leading coefficient</h3>
+      <p>Find {m:alpha^2+beta^2+gamma^2} and {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)} for {m:2x^3-6x^2+3x+5=0}.</p>
+      <ol class="steps"><li>{m:e_1=frac(6, 2)=3}, {m:e_2=frac(3, 2)} and {m:e_3=frac(-5, 2)}.</li><li>{m:alpha^2+beta^2+gamma^2=3^2-2*frac(3, 2)=9-3=6}.</li><li>{m:frac(e_2, e_3)=frac(3, 2)/frac(-5, 2)=-frac(3, 5)}.</li></ol>
+      <p>The values are {m:6} and {m:-frac(3, 5)}. Note that {m:e_3} is negative here, so the sum of the reciprocals is negative.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: roots that are not real</h3>
+      <p>Find {m:alpha^2+beta^2+gamma^2} for {m:x^3-3x^2+4x-2=0}.</p>
+      <ol class="steps"><li>{m:e_1=3} and {m:e_2=4}.</li><li>{m:alpha^2+beta^2+gamma^2=9-8=1}.</li></ol>
+      <p>The answer is 1. Check: the roots are 1 and {m:1 plusminus i}, and {m:1+(1+i)^2+(1-i)^2=1+2i-2i=1}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:alpha^2+beta^2+gamma^2} for {m:x^3-4x^2+5x-3=0}.</p>
+      <ol class="steps"><li>{m:e_1=4} and {m:e_2=5}.</li><li>{m:e_1^2=4^2=}<span class="blank" data-answers="16">___</span>.</li><li>{m:2e_2=2*5=}<span class="blank" data-answers="10">___</span>.</li><li>{m:alpha^2+beta^2+gamma^2=16-10=}<span class="blank" data-answers="6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The answer is 6.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: expressions in the roots of a cubic</h2>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-5x^2+3x-7=0}. Find {m:alpha^2+beta^2+gamma^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=5} and {m:e_2=3}.</li><li>{m:alpha^2+beta^2+gamma^2=e_1^2-2e_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="31">The formula takes off {m:2e_2}, it does not add it: {m:25-6=19}.</li>
+        <li data-if="22">You took off {m:e_2=3} once. The formula takes off {m:2e_2=6}: {m:25-6=19}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2=5^2-2*3=25-6=19}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3+4x^2+x-3=0}. Find {m:alpha^2+beta^2+gamma^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=frac(-4, 1)=-4} and {m:e_2=1}.</li><li>{m:e_1^2=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">The formula takes off {m:2e_2=2}, it does not add it: {m:16-2=14}.</li>
+        <li data-if="15">You took off {m:e_2=1} once. The formula takes off {m:2e_2=2}: {m:16-2=14}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2=(-4)^2-2*1=16-2=14}.</p></div>
+    </div>
+    <div class="q" data-answers="3/7" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-5x^2+3x-7=0}. Find {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>{m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)=frac(e_2, e_3)}.</li><li>{m:e_2=3} and {m:e_3=frac(-(-7), 1)=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/3">You have turned it upside down. The top is {m:e_2=3} and the bottom is {m:e_3=7}.</li>
+        <li data-if="-3/7">You used {m:d=-7} as the product. The product is {m:e_3=frac(-d, a)=7}, which is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(e_2, e_3)=frac(3, 7)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:2x^3+x^2-6x-3=0}. Find {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_2=frac(-6, 2)=-3} and {m:e_3=frac(-(-3), 2)=frac(3, 2)}.</li><li>{m:frac(e_2, e_3)=-3/frac(3, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You used {m:d/a=-frac(3, 2)} as the product. It is {m:frac(-d, a)=+frac(3, 2)}, so the answer is {m:frac(-3, frac(3, 2))=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(e_2, e_3)=frac(-3, frac(3, 2))=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="101" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-5x^2+3x-7=0}. Find {m:alpha^3+beta^3+gamma^3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=5}, {m:e_2=3} and {m:e_3=7}.</li><li>{m:alpha^3+beta^3+gamma^3=e_1^3-3e_1e_2+3e_3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">You left out the last term {m:3e_3=21}. {m:125-45+21=101}.</li>
+        <li data-if="59">The last term is {m:+3e_3}, and {m:e_3=7}, so it is {m:+21}: {m:125-45+21=101}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^3+beta^3+gamma^3=5^3-3*5*3+3*7=125-45+21=101}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:alpha^2+beta^2+gamma^2}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:(alpha+beta+gamma)^2-2(alpha*beta+beta*gamma+gamma*alpha)}</li>
+        <li data-why="Squaring the sum gives every product of two different roots twice, so you must take away two times the sum of the products, not one.">It is {m:(alpha+beta+gamma)^2-(alpha*beta+beta*gamma+gamma*alpha)}</li>
+        <li data-why="Squaring the sum already includes twice every product. You take that away to leave only the squares.">It is {m:(alpha+beta+gamma)^2+2(alpha*beta+beta*gamma+gamma*alpha)}</li>
+      </ul>
+      <ol class="ladder"><li>Expand {m:(alpha+beta+gamma)^2}.</li><li>It gives {m:alpha^2+beta^2+gamma^2} plus every product {m:alpha*beta} twice.</li></ol>
+      <div class="solution"><p>{m:(alpha+beta+gamma)^2=alpha^2+beta^2+gamma^2+2(alpha*beta+beta*gamma+gamma*alpha)}, so the squares are {m:e_1^2-2e_2}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-6x^2+px-8=0}, and {m:alpha^2+beta^2+gamma^2=26}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=6} and {m:e_2=p}.</li><li>{m:36-2p=26}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:2p}. {m:36-2p=26} gives {m:2p=10}, so {m:p=5}.</li>
+        <li data-if="31">{m:36-2p=26} gives {m:2p=36-26=10}. You added instead of taking away.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2=6^2-2p=36-2p}. {m:36-2p=26} gives {m:p=5}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. A new equation by substitution</h2>
+    <p>For a cubic there are too many sums and products to work with, so there is a second way to write an equation with changed roots. If the new roots are {m:y=2alpha}, then {m:alpha=frac(y, 2)}. Every old root {m:x} satisfies the equation, so substituting {m:x=frac(y, 2)} gives an equation that the new roots {m:y} satisfy.</p>
+    <p>First write the new root {m:y} in terms of the old root {m:x} (for example {m:y=2x}, {m:y=x+1} or {m:y=frac(1, x)}). Then solve for {m:x} and put it into the equation. Tidy up, and clear any fractions. You may call the new unknown {m:x} again at the end.</p>
+    <!-- No figure for this lesson. -->
+    <div class="key">
+      <p><b>Key idea:</b> for new roots {m:y=f(x)}, solve {m:y=f(x)} for {m:x}, substitute it into the equation, and tidy up. The direction matters: new roots {m:x+1} need {m:x=y-1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: doubling the roots</h3>
+      <p>{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-2x^2+3x-5=0}. Find the equation with roots {m:2alpha}, {m:2beta} and {m:2gamma}.</p>
+      <ol class="steps"><li>{m:y=2x}, so {m:x=frac(y, 2)}.</li><li>{m:(frac(y, 2))^3-2(frac(y, 2))^2+3(frac(y, 2))-5=0}, which is {m:frac(y^3, 8)-frac(y^2, 2)+frac(3y, 2)-5=0}.</li><li>Multiply every term by 8: {m:y^3-4y^2+12y-40=0}.</li></ol>
+      <p>The equation is {m:y^3-4y^2+12y-40=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: adding one to the roots</h3>
+      <p>For the same cubic {m:x^3-2x^2+3x-5=0}, find the equation with roots {m:alpha+1}, {m:beta+1} and {m:gamma+1}.</p>
+      <ol class="steps"><li>{m:y=x+1}, so {m:x=y-1}.</li><li>{m:(y-1)^3-2(y-1)^2+3(y-1)-5=0}.</li><li>{m:(y-1)^3=y^3-3y^2+3y-1}, {m:-2(y-1)^2=-2y^2+4y-2}, {m:3(y-1)=3y-3}.</li><li>Add them up with the {m:-5}: {m:y^3-5y^2+10y-11=0}.</li></ol>
+      <p>The equation is {m:y^3-5y^2+10y-11=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the reciprocals of the roots</h3>
+      <p>For the same cubic, find the equation with roots {m:frac(1, alpha)}, {m:frac(1, beta)} and {m:frac(1, gamma)}.</p>
+      <ol class="steps"><li>{m:y=frac(1, x)}, so {m:x=frac(1, y)}.</li><li>{m:frac(1, y^3)-frac(2, y^2)+frac(3, y)-5=0}.</li><li>Multiply every term by {m:y^3}: {m:1-2y+3y^2-5y^3=0}.</li></ol>
+      <p>Written with the highest power first, the equation is {m:5y^3-3y^2+2y-1=0}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:alpha} and {m:beta} are the roots of {m:x^2-5x+2=0}. Find the equation with roots {m:2alpha} and {m:2beta}.</p>
+      <ol class="steps"><li>{m:x=frac(y, 2)}, so {m:frac(y^2, 4)-frac(5y, 2)+2=0}.</li><li>Multiply every term by <span class="blank" data-answers="4">___</span>.</li><li>The {m:y} term becomes {m:4*frac(5, 2)=}<span class="blank" data-answers="10">___</span> and the number becomes {m:4*2=}<span class="blank" data-answers="8">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The equation is {m:y^2-10y+8=0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a new equation by substitution</h2>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-2x^2+3x-5=0}. The equation with roots {m:3alpha}, {m:3beta} and {m:3gamma} is {m:y^3+py^2+qy+r=0}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y=3x}, so {m:x=frac(y, 3)}.</li><li>Put it in, then multiply every term by 27.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is the old coefficient. The substitution changes it: {m:-2*frac(y^2, 9)} times 27 is {m:-6y^2}.</li>
+        <li data-if="6">{m:-2(frac(y, 3))^2=-frac(2y^2, 9)}, and times 27 it is {m:-6y^2}. The sign stays negative.</li>
+      </ul>
+      <div class="solution"><p>{m:(frac(y, 3))^3-2(frac(y, 3))^2+3(frac(y, 3))-5=0}. Multiply by 27: {m:y^3-6y^2+27y-135=0}. So {m:p=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="-135" data-mode="value">
+      <p class="qtext">For the same equation, the equation with roots {m:3alpha}, {m:3beta} and {m:3gamma} is {m:y^3+py^2+qy+r=0}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y=3x}, so {m:x=frac(y, 3)}.</li><li>Multiply every term by 27, so the constant {m:-5} is multiplied by 27.</li></ol>
+      <ul class="wrong">
+        <li data-if="-15">You multiplied {m:-5} by 3. Every term is multiplied by 27, so {m:-5*27=-135}.</li>
+        <li data-if="-45">You multiplied {m:-5} by 9. Every term is multiplied by 27, so {m:-5*27=-135}.</li>
+      </ul>
+      <div class="solution"><p>Multiplying by 27 gives {m:y^3-6y^2+27y-135=0}, so {m:r=-135}. Check with the product: the new roots multiply to {m:27*5=135}, and {m:-r=135}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-2x^2+3x-5=0}. The equation with roots {m:alpha-2}, {m:beta-2} and {m:gamma-2} is {m:y^3+py^2+qy+r=0}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y=x-2}, so {m:x=y+2}.</li><li>Put {m:x=y+2} into {m:x^3-2x^2+3x-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">You used {m:x=y-2}. The new root is {m:y=x-2}, so {m:x=y+2}.</li>
+        <li data-if="-2">That is the old coefficient. Put {m:x=y+2} in: the {m:y^2} terms are {m:6y^2} and {m:-2y^2}, which make {m:4y^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(y+2)^3-2(y+2)^2+3(y+2)-5=y^3+6y^2+12y+8-2y^2-8y-8+3y+6-5=y^3+4y^2+7y+1}. So {m:p=4}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">For the same equation, the equation with roots {m:alpha-2}, {m:beta-2} and {m:gamma-2} is {m:y^3+py^2+qy+r=0}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x=y+2}. The constant term comes from putting {m:y=0}.</li><li>{m:r=2^3-2*2^2+3*2-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-27">You used {m:x=y-2}, so you put {m:y=0} to get {m:x=-2}. The roots are {m:alpha-2}, so {m:x=y+2}.</li>
+        <li data-if="-5">That is the old constant. The substitution changes it: put {m:y=0} so that {m:x=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=0} gives {m:x=2}, so {m:r=2^3-2*2^2+3*2-5=8-8+6-5=1}.</p></div>
+    </div>
+    <div class="q" data-answers="3/5" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-2x^2+3x-5=0}. Find the sum of the roots of the equation with roots {m:frac(1, alpha)}, {m:frac(1, beta)} and {m:frac(1, gamma)}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>Substitute {m:x=frac(1, y)} and multiply by {m:y^3}.</li><li>The new equation is {m:5y^3-3y^2+2y-1=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the old sum. The sum of the new roots is {m:frac(-b, a)} for the new equation {m:5y^3-3y^2+2y-1=0}.</li>
+        <li data-if="5/3">You have turned it upside down. The sum is {m:frac(-(-3), 5)=frac(3, 5)}.</li>
+      </ul>
+      <div class="solution"><p>The new equation is {m:5y^3-3y^2+2y-1=0}, whose roots sum to {m:frac(3, 5)}. This agrees with {m:frac(e_2, e_3)=frac(3, 5)} from lesson 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The new roots are {m:2alpha+1}, {m:2beta+1} and {m:2gamma+1}. Which substitution do you use in the old equation?</p>
+      <ul class="options">
+        <li data-correct>It is {m:x=frac(y-1, 2)}</li>
+        <li data-why="That applies the change to the new root instead of undoing it. The new root is y equals 2x plus 1, and solving for x gives x equals y minus 1, over 2.">It is {m:x=2y+1}</li>
+        <li data-why="The plus 1 has not been undone. From y equals 2x plus 1 you subtract 1 first, so x equals y minus 1, over 2.">It is {m:x=frac(y+1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Write the new root as {m:y=2x+1}.</li><li>Solve for {m:x}: subtract 1, then divide by 2.</li></ol>
+      <div class="solution"><p>{m:y=2x+1} gives {m:2x=y-1}, so {m:x=frac(y-1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-6x+4=0}. The equation with roots {m:alpha+3} and {m:beta+3} is {m:y^2+py+q=0}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y=x+3}, so {m:x=y-3}.</li><li>{m:(y-3)^2-6(y-3)+4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">{m:p} is minus the sum of the new roots. The new sum is {m:6+6=12}, so {m:p=-12}.</li>
+        <li data-if="-6">That is the old coefficient. The substitution changes it: {m:-6y} from the square and {m:-6y} from the middle term make {m:-12y}.</li>
+      </ul>
+      <div class="solution"><p>{m:(y-3)^2-6(y-3)+4=y^2-6y+9-6y+18+4=y^2-12y+31}. So {m:p=-12}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Quartics</h2>
+    <p>The pattern continues. For {m:ax^4+bx^3+cx^2+dx+e=0} with roots {m:alpha}, {m:beta}, {m:gamma} and {m:delta}, write the sum of the roots {m:e_1}, the sum of the products of two at a time {m:e_2} (six terms), the sum of the products of three at a time {m:e_3} (four terms), and the product of all four {m:e_4}. The signs alternate, starting with minus.</p>
+    <ul class="tick">
+      <li>{m:e_1=frac(-b, a)}</li>
+      <li>{m:e_2=frac(c, a)}</li>
+      <li>{m:e_3=frac(-d, a)}</li>
+      <li>{m:e_4=frac(e, a)}</li>
+    </ul>
+    <p>You will not find the quartic results in a formula booklet, so be ready to work them out from {m:a(x-alpha)(x-beta)(x-gamma)(x-delta)}. The sign of each result is {m:(-1)} to the power of how many roots are multiplied together. The sum of squares is again {m:alpha^2+beta^2+gamma^2+delta^2=e_1^2-2e_2}.</p>
+    <!-- No figure for this lesson. -->
+    <div class="key">
+      <p><b>Key idea:</b> the signs alternate: {m:-}, {m:+}, {m:-}, {m:+}. Count the roots in the product to get the sign: one root minus, two plus, three minus, four plus. Divide every result by {m:a}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quartic with known roots</h3>
+      <p>Find {m:e_1}, {m:e_2}, {m:e_3} and {m:e_4} for {m:x^4-10x^3+35x^2-50x+24=0}.</p>
+      <ol class="steps"><li>{m:e_1=frac(10, 1)=10} and {m:e_2=35}.</li><li>{m:e_3=frac(-(-50), 1)=50} and {m:e_4=24}.</li></ol>
+      <p>The results are {m:10}, {m:35}, {m:50} and {m:24}. Check: the roots are 1, 2, 3 and 4, with sum {m:1+2+3+4=10} and product {m:1*2*3*4=24}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum of squares that is negative</h3>
+      <p>Find {m:alpha^2+beta^2+gamma^2+delta^2} for {m:x^4+3x^2+6x+10=0}.</p>
+      <ol class="steps"><li>There is no {m:x^3} term, so {m:b=0} and {m:e_1=0}.</li><li>{m:e_2=3}.</li><li>{m:alpha^2+beta^2+gamma^2+delta^2=0^2-2*3=-6}.</li></ol>
+      <p>The answer is {m:-6}. It is negative, so the roots cannot all be real. They are {m:1 plusminus 2i} and {m:-1 plusminus i}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an unknown</h3>
+      <p>{m:x^4-12x^3+px^2-qx+60=0} has the roots {m:2}, {m:2}, {m:3} and {m:delta}. Find {m:delta} and {m:p}.</p>
+      <ol class="steps"><li>The sum of the roots is 12, so {m:2+2+3+delta=12} and {m:delta=5}.</li><li>Check with the product: {m:2*2*3*5=60}.</li><li>{m:p=e_2}: the pairs are {m:2*2+2*3+2*5+2*3+2*5+3*5=4+6+10+6+10+15=51}.</li></ol>
+      <p>{m:delta=5} and {m:p=51}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:x^4-10x^3+px^2-50x+24=0} has the roots {m:1}, {m:2}, {m:3} and {m:delta}. Find {m:delta} and {m:p}.</p>
+      <ol class="steps"><li>{m:delta=10-1-2-3=}<span class="blank" data-answers="4">___</span>.</li><li>{m:p=1*2+1*3+1*4+2*3+2*4+3*4=2+3+4+6+8+12=}<span class="blank" data-answers="35">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:delta=4} and {m:p=35}. Check with the product: {m:1*2*3*4=24}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: quartics</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta}, {m:gamma} and {m:delta} are the roots of {m:2x^4-6x^3+5x^2-4x+3=0}. Find {m:alpha+beta+gamma+delta}. Type only the number.</p>
+      <ol class="ladder"><li>{m:a=2} and {m:b=-6}.</li><li>The sum is {m:frac(-b, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That is {m:frac(b, a)}. The sum is {m:frac(-b, a)}, and {m:b=-6}, so it is {m:frac(6, 2)=3}.</li>
+        <li data-if="6">You did not divide by {m:a=2}. The sum is {m:frac(6, 2)=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta+gamma+delta=frac(-(-6), 2)=3}.</p></div>
+    </div>
+    <div class="q" data-answers="5/2" data-mode="value">
+      <p class="qtext">For the same equation {m:2x^4-6x^3+5x^2-4x+3=0}, find the sum of the products of the roots two at a time. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>This is {m:e_2=frac(c, a)}.</li><li>{m:c=5} and {m:a=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You did not divide by {m:a=2}. {m:e_2=frac(5, 2)}.</li>
+        <li data-if="-5/2">The sum of the products in pairs is {m:+frac(c, a)}. The minus signs belong to the sum and to the sum of triples.</li>
+      </ul>
+      <div class="solution"><p>{m:e_2=frac(5, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">For the same equation {m:2x^4-6x^3+5x^2-4x+3=0}, find the sum of the products of the roots three at a time. Type only the number.</p>
+      <ol class="ladder"><li>This is {m:e_3=frac(-d, a)}.</li><li>{m:d=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is {m:frac(d, a)}. The sum of the triple products is {m:frac(-d, a)}, and {m:d=-4}, so it is {m:+2}.</li>
+        <li data-if="4">You did not divide by {m:a=2}. {m:e_3=frac(4, 2)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:e_3=frac(-(-4), 2)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">For the same equation {m:2x^4-6x^3+5x^2-4x+3=0}, find the product of the four roots. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>This is {m:e_4=frac(e, a)}.</li><li>{m:e=3} and {m:a=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3/2">The product of four roots is {m:+frac(e, a)}. The sign is minus only for an odd number of roots, as in a cubic.</li>
+        <li data-if="3">You did not divide by {m:a=2}. {m:e_4=frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e_4=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta}, {m:gamma} and {m:delta} are the roots of {m:x^4-4x^3+7x^2-6x+2=0}. Find {m:alpha^2+beta^2+gamma^2+delta^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=4} and {m:e_2=7}.</li><li>{m:alpha^2+beta^2+gamma^2+delta^2=e_1^2-2e_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">The formula takes off {m:2e_2=14}, it does not add it: {m:16-14=2}.</li>
+        <li data-if="9">You took off {m:e_2=7} once. The formula takes off {m:2e_2=14}: {m:16-14=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2+delta^2=4^2-2*7=16-14=2}.</p></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">{m:x^4-10x^3+px^2-50x+24=0} has the roots {m:1}, {m:2}, {m:3} and {m:4}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:p} is the sum of the products of the roots two at a time.</li><li>There are six products: {m:1*2}, {m:1*3}, {m:1*4}, {m:2*3}, {m:2*4} and {m:3*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is the products of 1, 2 and 3 only: {m:2+3+6}. The products with 4 count too: {m:4+8+12=24} more.</li>
+        <li data-if="50">That is the sum of the products three at a time, which gives the {m:x} term. {m:p} uses pairs.</li>
+      </ul>
+      <div class="solution"><p>{m:p=1*2+1*3+1*4+2*3+2*4+3*4=2+3+4+6+8+12=35}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A quartic with real coefficients has the roots {m:1+2i} and {m:-1+i}. Which could be its other two roots?</p>
+      <ul class="options">
+        <li data-correct>It is {m:1-2i} and {m:-1-i}</li>
+        <li data-why="That changes the sign of the real part as well. A conjugate keeps the real part and changes only the sign of the i part.">It is {m:-1-2i} and {m:1-i}</li>
+        <li data-why="The conjugate of minus 1 plus i is minus 1 minus i. The real part, minus 1, stays the same.">It is {m:1-2i} and {m:1-i}</li>
+      </ul>
+      <ol class="ladder"><li>The coefficients are real, so the non-real roots come in conjugate pairs.</li><li>Each given root needs its own conjugate.</li></ol>
+      <div class="solution"><p>The conjugate of {m:1+2i} is {m:1-2i}, and the conjugate of {m:-1+i} is {m:-1-i}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the sums and products back to the equation</h2>
+    <p>So far you started with an equation and found sums and products of its roots. You can also go the other way. You are told the sums and products, or the roots themselves, and you build the equation. The signs alternate, so take care with every one.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation to the sums and products. Read {m:frac(-b, a)}, {m:frac(c, a)}, {m:frac(-d, a)}, and so on.</p><p>{m:x^2-5x+6=0} has sum {m:5} and product {m:6}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the sums and products to the equation. A monic cubic is {m:x^3-e_1x^2+e_2x-e_3=0}. A monic quadratic is {m:x^2-e_1x+e_2=0}.</p><p>Sum {m:5} and product {m:6} give {m:x^2-5x+6=0}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic from its roots</h3>
+      <p>Find the cubic with leading term {m:x^3} and roots {m:1}, {m:2} and {m:-3}.</p>
+      <ol class="steps"><li>{m:e_1=1+2-3=0}.</li><li>{m:e_2=1*2+1*(-3)+2*(-3)=2-3-6=-7}.</li><li>{m:e_3=1*2*(-3)=-6}.</li><li>{m:x^3-e_1x^2+e_2x-e_3=x^3-0x^2-7x+6}.</li></ol>
+      <p>The cubic is {m:x^3-7x+6=0}. Check: {m:x=1} gives {m:1-7+6=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic with a leading coefficient</h3>
+      <p>Find the quadratic with leading term {m:2x^2} and roots {m:3} and {m:frac(1, 2)}.</p>
+      <ol class="steps"><li>The sum is {m:frac(7, 2)} and the product is {m:frac(3, 2)}.</li><li>{m:x^2-frac(7, 2)x+frac(3, 2)=0}. Multiply by 2.</li></ol>
+      <p>The quadratic is {m:2x^2-7x+3=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quartic from its roots</h3>
+      <p>Find the quartic with leading term {m:x^4} and roots {m:1}, {m:-1}, {m:2} and {m:-2}.</p>
+      <ol class="steps"><li>{m:e_1=0}, and {m:e_2=-1+2-2-2+2-4=-5}, {m:e_3=0}.</li><li>{m:e_4=1*(-1)*2*(-2)=4}.</li><li>{m:x^4-e_1x^3+e_2x^2-e_3x+e_4=x^4-5x^2+4}.</li></ol>
+      <p>The quartic is {m:x^4-5x^2+4=0}. Check: it is {m:(x^2-1)(x^2-4)}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">The roots of {m:x^2+bx+c=0} have sum {m:7} and product {m:10}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>For {m:x^2+bx+c} the sum is {m:-b}.</li><li>{m:-b=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">The sum of the roots is {m:-b}, not {m:b}. So {m:-b=7} gives {m:b=-7}.</li>
+        <li data-if="10">That is the product, which is {m:c}. The question asks for {m:b}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-7x+10=0}, so {m:b=-7}. Check: {m:(x-2)(x-5)}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">{m:2x^2+bx+c=0} has the roots {m:3} and {m:frac(1, 2)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>The sum of the roots is {m:3+frac(1, 2)=frac(7, 2)}.</li><li>The sum is {m:frac(-b, a)} with {m:a=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">The sum of the roots is {m:frac(-b, 2)}, so {m:b=-2*frac(7, 2)=-7}. The sign has been lost.</li>
+        <li data-if="-7/2">That is {m:frac(b, a)}, minus the sum. But {m:b=-a(alpha+beta)}, and {m:a=2}, so {m:b=-2*frac(7, 2)=-7}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(-b, 2)=frac(7, 2)} gives {m:b=-7}. The equation is {m:2x^2-7x+3=0}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">The cubic {m:x^3+px^2+qx+r=0} has the roots {m:1}, {m:2} and {m:-3}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>For a monic cubic, {m:q=e_2}, the sum of the products in pairs.</li><li>{m:1*2+1*(-3)+2*(-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">{m:q=+e_2} for a monic cubic, and {m:e_2=2-3-6=-7}. Do not change the sign.</li>
+        <li data-if="-6">That is the product of the roots, which is {m:-r}. {m:q} comes from the pairs: {m:2-3-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:q=e_2=1*2+1*(-3)+2*(-3)=2-3-6=-7}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A cubic {m:x^3+px^2+qx+r=0} has roots with sum {m:4}, sum of products in pairs {m:-1} and product {m:-6}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>The product of the roots is {m:-r} for a monic cubic.</li><li>{m:-r=-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">The product of the roots is {m:-r}, not {m:r}. So {m:-r=-6} gives {m:r=6}.</li>
+        <li data-if="-4">That is {m:p}, which is minus the sum. The question asks for {m:r}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^3-4x^2-x+6=0}, so {m:r=6}. The product of the roots is {m:-r=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">The quartic with leading term {m:x^4} and roots {m:1}, {m:-1}, {m:2} and {m:-2} is {m:x^4+px^3+qx^2+rx+s=0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:q=e_2}, the sum of the six products of pairs.</li><li>The pairs are {m:-1}, {m:2}, {m:-2}, {m:-2}, {m:2} and {m:-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">{m:q=+e_2} for a monic quartic. The pairs add to {m:-5}, so {m:q=-5}.</li>
+        <li data-if="0">That is {m:p} and {m:r}, because the roots add to zero in ones and threes. The pairs do not cancel.</li>
+      </ul>
+      <div class="solution"><p>{m:q=-1+2-2-2+2-4=-5}. The quartic is {m:x^4-5x^2+4}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For the same quartic with roots {m:1}, {m:-1}, {m:2} and {m:-2}, find {m:s}, the constant term. Type only the number.</p>
+      <ol class="ladder"><li>The constant term of a monic quartic is {m:e_4}, the product of the four roots.</li><li>{m:1*(-1)*2*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">For four roots the product has a plus sign: {m:s=+e_4}. Two minus signs in {m:(-1)(-2)} make a plus.</li>
+      </ul>
+      <div class="solution"><p>{m:s=e_4=1*(-1)*2*(-2)=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cubic has {m:e_1=3}, {m:e_2=-2} and {m:e_3=5}. Which is the monic cubic with these roots?</p>
+      <ul class="options">
+        <li data-correct>It is {m:x^3-3x^2-2x-5=0}</li>
+        <li data-why="The signs alternate: the x squared coefficient is minus e1, and the constant is minus e3. Here the signs of e1 and e3 have not been changed.">It is {m:x^3+3x^2-2x+5=0}</li>
+        <li data-why="The x coefficient is plus e2, and e2 is minus 2, so it is minus 2x. It has been changed to plus 2x.">It is {m:x^3-3x^2+2x-5=0}</li>
+      </ul>
+      <ol class="ladder"><li>A monic cubic is {m:x^3-e_1x^2+e_2x-e_3}.</li><li>Substitute {m:e_1=3}, {m:e_2=-2}, {m:e_3=5}.</li></ol>
+      <div class="solution"><p>{m:x^3-3x^2+(-2)x-5=x^3-3x^2-2x-5}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A quadratic {m:x^2+bx+c=0} with real coefficients has the root {m:2-3i}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The other root is the conjugate {m:2+3i}.</li><li>{m:c} is the product of the roots.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">That is {m:2^2-3^2}. The product of a conjugate pair is {m:2^2+3^2}, because {m:i^2=-1}.</li>
+        <li data-if="4">That is the sum of the roots, which is {m:-b}. {m:c} is the product.</li>
+      </ul>
+      <div class="solution"><p>The roots are {m:2-3i} and {m:2+3i}. {m:c=(2-3i)(2+3i)=4+9=13}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;For {m:2x^2-5x+3=0}, the sum of the roots is {m:frac(b, a)=-frac(5, 2)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She used {m:frac(b, a)}. The sum is {m:frac(-b, a)=frac(5, 2)}</li>
+        <li data-why="The roots here are 1 and one and a half, and they add to two and a half, which is positive. So minus five over two cannot be right.">Nothing: the sum of the roots is {m:frac(b, a)}</li>
+        <li data-why="The sum is always divided by the coefficient of x squared, which is a. The constant c is used for the product.">She should have divided by {m:c}, not {m:a}</li>
+      </ul>
+      <ol class="ladder"><li>Check: the roots are {m:1} and {m:frac(3, 2)}.</li><li>Add them.</li></ol>
+      <div class="solution"><p>The sum is {m:frac(-b, a)=frac(5, 2)}. The roots {m:1} and {m:frac(3, 2)} add to {m:frac(5, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:alpha} and {m:beta} are the roots of {m:x^2-4x+1=0}. Then {m:alpha^2+beta^2=(alpha+beta)^2=16}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He forgot to take away {m:2alpha*beta=2}. The answer is {m:16-2=14}</li>
+        <li data-why="Squaring alpha plus beta also gives two alpha beta. Try roots 1 and 3: the squares add to 10, but the sum squared is 16.">Nothing: {m:alpha^2+beta^2} is the same as {m:(alpha+beta)^2}</li>
+        <li data-why="Squaring alpha plus beta already contains plus two alpha beta, so you take it away. Adding it again would count it twice. Try roots 1 and 3: the squares add to 10, but adding would give 16 + 6 = 22.">He should have added {m:2alpha*beta}, giving {m:18}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:alpha=1} and {m:beta=3}.</li><li>{m:(1+3)^2} and {m:1^2+3^2}.</li></ol>
+      <div class="solution"><p>{m:(alpha+beta)^2=alpha^2+2alpha*beta+beta^2}, so {m:alpha^2+beta^2=16-2*1=14}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;For {m:2x^2+3x-4=0}, the product of the roots is {m:c=-4}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not divide by {m:a=2}. The product is {m:frac(-4, 2)=-2}</li>
+        <li data-why="The product is c over a. With a equal to 2 the product is minus 2. Check with the sum and product of the roots of x squared plus one and a half x minus two.">Nothing: the product of the roots is {m:c}</li>
+        <li data-why="For a quadratic the product has no minus sign: it is c over a. The minus sign is only on the sum.">She should have used {m:-c=4}</li>
+      </ul>
+      <ol class="ladder"><li>Divide the equation by 2 first: {m:x^2+frac(3, 2)x-2=0}.</li><li>Then the product is the constant term.</li></ol>
+      <div class="solution"><p>The product is {m:frac(c, a)=frac(-4, 2)=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;{m:alpha} and {m:beta} are the roots of {m:x^2-5x+3=0}, so {m:2alpha} and {m:2beta} are the roots of {m:x^2-10x+3=0}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The product of the new roots is {m:4alpha*beta=12}, not {m:3}</li>
+        <li data-why="The sum doubles too: two alpha plus two beta is twice five, which is ten. His sum of ten is right.">The sum of the new roots should be {m:5}</li>
+        <li data-why="Both change. The product is two alpha times two beta, which is four times alpha beta, so it is multiplied by four, not left alone.">Nothing: only the sum changes when the roots are doubled</li>
+      </ul>
+      <ol class="ladder"><li>The new product is {m:2alpha*2beta}.</li><li>{m:2*2=4}.</li></ol>
+      <div class="solution"><p>{m:S=10} is right, but {m:P=4*3=12}. The equation is {m:x^2-10x+12=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> &ldquo;For {m:x^3-4x^2+x+6=0}, the product of the three roots {m:alpha*beta*gamma=frac(d, a)=6}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>For a cubic the product is {m:frac(-d, a)=-6}</li>
+        <li data-why="The roots are minus 1, 2 and 3, which multiply to minus 6. So a product of 6 cannot be right.">Nothing: the product of the roots is always {m:frac(d, a)}</li>
+        <li data-why="That is the sum of the products in pairs, not the product of all three roots.">She should have used {m:frac(c, a)}</li>
+      </ul>
+      <ol class="ladder"><li>The roots are {m:-1}, {m:2} and {m:3}.</li><li>Multiply them.</li></ol>
+      <div class="solution"><p>{m:alpha*beta*gamma=frac(-d, a)=-6}. The roots {m:-1}, {m:2} and {m:3} multiply to {m:-6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Finn says:</b> &ldquo;{m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)=frac(1, alpha+beta+gamma)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>You cannot add fractions by adding their bottoms. The sum is {m:frac(e_2, e_3)}</li>
+        <li data-why="Try roots 1, 2 and 3. The fractions add to eleven sixths, but one over the sum of the roots is one sixth.">Nothing: the bottom is the sum of the roots</li>
+        <li data-why="Try roots 1, 2 and 3. Three over the sum is one half, but the fractions add to eleven sixths.">The top should be {m:3}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:alpha=1}, {m:beta=2}, {m:gamma=3}.</li><li>Add the fractions over the common bottom {m:alpha*beta*gamma}.</li></ol>
+      <div class="solution"><p>The left side is {m:1+frac(1, 2)+frac(1, 3)=frac(11, 6)}, and the right side is {m:frac(1, 6)}. The correct result is {m:frac(e_2, e_3)=frac(11, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gia says:</b> &ldquo;{m:alpha} and {m:beta} are the roots of {m:x^2-6x+7=0}. For the roots {m:alpha+2} and {m:beta+2} I put {m:x=y+2} into the equation.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The new root is {m:y=x+2}, so {m:x=y-2}</li>
+        <li data-why="If a new root is y equals x plus 2, then x is y minus 2. For example, the old root 3 gives the new root 5. Then 5 minus 2 gets back to 3, but 5 plus 2 gives 7.">Nothing: she adds 2 to {m:x}</li>
+        <li data-why="The roots are shifted by 2, not multiplied by 2, so the substitution is a shift too.">She should have put {m:x=2y}</li>
+      </ul>
+      <ol class="ladder"><li>Write the new root as {m:y=x+2}.</li><li>Solve for {m:x}.</li></ol>
+      <div class="solution"><p>{m:y=x+2} gives {m:x=y-2}. Then {m:(y-2)^2-6(y-2)+7=y^2-10y+23}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hal says:</b> &ldquo;For {m:x^4+3x^2+6x+10=0}, I get {m:alpha^2+beta^2+gamma^2+delta^2=0^2-2*3=-6}. A sum of squares cannot be negative, so I must have made a mistake.&rdquo; Is he right?</p>
+      <ul class="options">
+        <li data-correct>No: the roots are not real, and squares of non-real numbers can be negative</li>
+        <li data-why="The formula for the sum of squares takes away twice e2. The working minus 6 is right: the roots are 1 plus or minus 2i and minus 1 plus or minus i, and their squares do add to minus 6.">Yes: the formula must be {m:e_1^2+2e_2=6}</li>
+        <li data-why="Only squares of real numbers are never negative. The square of 1 plus 2i is minus 3 plus 4i, which is not positive.">Yes: a sum of squares is always positive for roots of a quartic</li>
+      </ul>
+      <ol class="ladder"><li>The roots are {m:1 plusminus 2i} and {m:-1 plusminus i}.</li><li>Square them: {m:(1+2i)^2=-3+4i}.</li></ol>
+      <div class="solution"><p>{m:(1+2i)^2+(1-2i)^2=-6} and {m:(-1+i)^2+(-1-i)^2=0}, so the total is {m:-6}. His working is right.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="38" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-8x+13=0}. Find {m:alpha^2+beta^2}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is 8 and the product is 13.</li><li>{m:alpha^2+beta^2=(alpha+beta)^2-2alpha*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">The formula takes off {m:2alpha*beta=26}, it does not add it: {m:64-26=38}.</li>
+        <li data-if="51">You took off {m:alpha*beta=13} once. The formula takes off {m:2alpha*beta=26}: {m:64-26=38}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2=8^2-2*13=64-26=38}. The roots are {m:4 plusminus sqrt(3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Find the sum of the roots of {m:5x^3+10x^2-15x+20=0}. Type only the number.</p>
+      <ol class="ladder"><li>{m:a=5} and {m:b=10}.</li><li>The sum is {m:frac(-b, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:frac(b, a)}. The sum is {m:frac(-b, a)=frac(-10, 5)}, which is negative.</li>
+        <li data-if="-10">You did not divide by {m:a=5}. {m:frac(-10, 5)=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta+gamma=frac(-10, 5)=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-10x+4=0}. Find {m:frac(alpha, beta)+frac(beta, alpha)}. Type only the number.</p>
+      <ol class="ladder"><li>Add the fractions: {m:frac(alpha, beta)+frac(beta, alpha)=frac(alpha^2+beta^2, alpha*beta)}.</li><li>{m:alpha^2+beta^2=100-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">The top is {m:alpha^2+beta^2=(alpha+beta)^2-2alpha*beta=100-8}, not {m:(alpha+beta)^2=100}.</li>
+        <li data-if="92">You forgot to divide by {m:alpha*beta=4}. {m:frac(92, 4)=23}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(alpha^2+beta^2, alpha*beta)=frac(100-8, 4)=frac(92, 4)=23}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-6x+4=0}. Which equation has the roots {m:frac(1, alpha)} and {m:frac(1, beta)}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:4x^2-6x+1=0}</li>
+        <li data-why="This forgets the multiply by 4. The new roots add to 6 over 4 and multiply to 1 over 4, not 6 and 1.">It is {m:x^2-6x+1=0}</li>
+        <li data-why="The new sum is positive, three halves, so the x term is negative. The sign of the middle term has been changed.">It is {m:4x^2+6x+1=0}</li>
+      </ul>
+      <ol class="ladder"><li>The new sum is {m:frac(6, 4)} and the new product is {m:frac(1, 4)}.</li><li>{m:x^2-frac(3, 2)x+frac(1, 4)=0}. Multiply by 4.</li></ol>
+      <div class="solution"><p>{m:x^2-frac(3, 2)x+frac(1, 4)=0}, times 4, is {m:4x^2-6x+1=0}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:2x^3+4x^2-6x-1=0}. Find {m:alpha^2+beta^2+gamma^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=frac(-4, 2)=-2} and {m:e_2=frac(-6, 2)=-3}.</li><li>{m:e_1^2-2e_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">{m:e_2=-3}, so {m:-2e_2=+6}, not {m:-6}. {m:4+6=10}.</li>
+        <li data-if="7">You took off {m:e_2} once, and with its sign: {m:4-(-3)=7}. The formula uses {m:2e_2=-6}, so {m:4+6=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2=(-2)^2-2*(-3)=4+6=10}.</p></div>
+    </div>
+    <div class="q" data-answers="71" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-5x^2+2x+8=0}. Use {m:e_1^3-3e_1e_2+3e_3} to find {m:alpha^3+beta^3+gamma^3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=5}, {m:e_2=2} and {m:e_3=frac(-8, 1)=-8}.</li><li>{m:5^3-3*5*2+3*(-8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="119">{m:e_3=-8} is negative, so {m:3e_3=-24}. {m:125-30-24=71}.</li>
+        <li data-if="95">You left out the last term {m:3e_3=-24}. {m:125-30-24=71}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^3+beta^3+gamma^3=125-30-24=71}. Check: the roots are 4, 2 and {m:-1}, and {m:64+8-1=71}.</p></div>
+    </div>
+    <div class="q" data-answers="-14" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-6x+25=0}, which has no real roots. Find {m:alpha^2+beta^2}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is 6 and the product is 25.</li><li>{m:36-2*25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="86">The formula takes off {m:2alpha*beta=50}, it does not add it: {m:36-50=-14}.</li>
+        <li data-if="-64">The formula has {m:2alpha*beta}, not {m:4alpha*beta}: {m:36-50=-14}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2=6^2-2*25=36-50=-14}. Check: the roots are {m:3 plusminus 4i}, and {m:(3+4i)^2+(3-4i)^2=(-7+24i)+(-7-24i)=-14}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-4x^2+x-2=0}. The equation with roots {m:2alpha}, {m:2beta} and {m:2gamma} is {m:y^3+py^2+qy+r=0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y=2x}, so {m:x=frac(y, 2)}.</li><li>{m:frac(y^3, 8)-y^2+frac(y, 2)-2=0}. Multiply by 8.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the old coefficient. Every term is multiplied by 8 and the {m:y} term is {m:frac(y, 2)}, so it becomes {m:4y}.</li>
+        <li data-if="2">You multiplied by 4 instead of 8. Every term is multiplied by 8, so the {m:y} term {m:frac(y, 2)} becomes {m:4y}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(y^3, 8)-4*frac(y^2, 4)+frac(y, 2)-2=0}, times 8, is {m:y^3-8y^2+4y-16=0}. So {m:q=4}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">{m:alpha}, {m:beta}, {m:gamma} and {m:delta} are the roots of {m:x^4-2x^3-7x^2+8x+12=0}. Find {m:alpha^2+beta^2+gamma^2+delta^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=2} and {m:e_2=-7}.</li><li>{m:e_1^2-2e_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10">{m:e_2=-7}, so {m:-2e_2=+14}. {m:4+14=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2+delta^2=2^2-2*(-7)=4+14=18}. Check: the roots are {m:-2}, {m:-1}, 2 and 3, and {m:4+1+4+9=18}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cubic with real coefficients has the roots {m:2} and {m:1+i}. What is its third root?</p>
+      <ul class="options">
+        <li data-correct>It is {m:1-i}</li>
+        <li data-why="The conjugate keeps the real part. The conjugate of 1 plus i is 1 minus i, not minus 1 minus i.">It is {m:-1-i}</li>
+        <li data-why="The root 1 plus i is not real, and with real coefficients it needs its conjugate as a root. The other root 2 is real and stands alone.">It is {m:-2}</li>
+      </ul>
+      <ol class="ladder"><li>The coefficients are real, so non-real roots come in conjugate pairs.</li><li>A cubic has three roots.</li></ol>
+      <div class="solution"><p>The roots are {m:2}, {m:1+i} and {m:1-i}.</p></div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-11x+q=0} differ by 3. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(alpha-beta)^2=(alpha+beta)^2-4alpha*beta=121-4q}.</li><li>{m:(alpha-beta)^2=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the smaller root. {m:q} is the product of the roots, {m:4*7=28}.</li>
+        <li data-if="112">{m:121-4q=9} gives {m:4q=112}. You must divide by 4: {m:q=28}.</li>
+      </ul>
+      <div class="solution"><p>{m:121-4q=9} gives {m:q=28}. Check: {m:x^2-11x+28=(x-4)(x-7)}, and 7 and 4 differ by 3.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">{m:x^3+px^2+qx-12=0} has the roots {m:1}, {m:2} and {m:gamma}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>The product of the roots is {m:frac(-d, a)=12}, so {m:1*2*gamma=12}.</li><li>{m:p} is minus the sum of the roots.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">{m:p=-e_1}, minus the sum of the roots. The sum is 9, so {m:p=-9}.</li>
+        <li data-if="6">That is {m:gamma}. The question asks for {m:p}, which is minus the sum {m:1+2+6}.</li>
+      </ul>
+      <div class="solution"><p>{m:2gamma=12} gives {m:gamma=6}. The sum is {m:1+2+6=9}, and {m:p=-9}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper. For a typed answer, type it, then read the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or value. Do the working by hand, without solving the equation, as an exam question that says &ldquo;without solving&rdquo; would need.</p>
+    <div class="q" data-answers="7" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:alpha} and {m:beta} are the roots of {m:x^2-7x+2=0}. Write down {m:alpha+beta}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:frac(-b, a)}.</li><li>{m:b=-7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">The sum is {m:frac(-b, a)}, and {m:b=-7}, so it is {m:+7}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta=frac(-(-7), 1)=7}.</p><ul class="markscheme"><li><b>B1</b> for {m:alpha+beta=7}</li></ul></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:alpha*beta=2}.</li><li>{m:alpha^2+beta^2=(alpha+beta)^2-2alpha*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="47">The formula takes off {m:2alpha*beta=4}, not {m:alpha*beta=2}: {m:49-4=45}.</li>
+        <li data-if="53">The formula takes off {m:2alpha*beta}, it does not add it: {m:49-4=45}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2=7^2-2*2=49-4=45}.</p><ul class="markscheme"><li><b>M1</b> for {m:(alpha+beta)^2-2alpha*beta}</li><li><b>A1</b> for {m:45}</li></ul></div>
+    </div>
+    <div class="q" data-answers="45/2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] For the same equation, find {m:frac(alpha, beta)+frac(beta, alpha)}. Type a fraction like <span class="typed">3/4</span>, or a decimal.</p>
+      <ol class="ladder"><li>Write it over the common bottom {m:alpha*beta}.</li><li>The top is {m:alpha^2+beta^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">You forgot to divide by {m:alpha*beta=2}.</li>
+        <li data-if="2/45">You have turned it upside down. The top is {m:alpha^2+beta^2=45} and the bottom is {m:alpha*beta=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(alpha, beta)+frac(beta, alpha)=frac(alpha^2+beta^2, alpha*beta)=frac(45, 2)}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(alpha^2+beta^2, alpha*beta)}</li><li><b>A1</b> for {m:frac(45, 2)}</li></ul></div>
+    </div>
+    <div class="q" data-answers="-8" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:alpha}, {m:beta} and {m:gamma} are the roots of {m:x^3-5x^2+2x+8=0}. Write down {m:alpha*beta*gamma}. Type only the number.</p>
+      <ol class="ladder"><li>The product of three roots is {m:frac(-d, a)}.</li><li>{m:d=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">For a cubic the product is {m:frac(-d, a)}, and {m:d=8}, so it is {m:-8}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha*beta*gamma=frac(-8, 1)=-8}.</p><ul class="markscheme"><li><b>B1</b> for {m:-8}</li></ul></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2+gamma^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=5} and {m:e_2=2}.</li><li>{m:e_1^2-2e_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="29">The formula takes off {m:2e_2=4}, it does not add it: {m:25-4=21}.</li>
+        <li data-if="23">The formula takes off {m:2e_2=4}, not {m:e_2=2}: {m:25-4=21}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2=5^2-2*2=25-4=21}.</p><ul class="markscheme"><li><b>M1</b> for {m:e_1^2-2e_2}</li><li><b>A1</b> for {m:21}</li></ul></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] For the same equation, the equation with roots {m:alpha+1}, {m:beta+1} and {m:gamma+1} is {m:y^3+py^2+qy+r=0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y=x+1}, so {m:x=y-1}.</li><li>Put {m:x=y-1} into {m:x^3-5x^2+2x+8} and collect the {m:y} terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">You used {m:x=y+1}. The new root is {m:y=x+1}, so {m:x=y-1}.</li>
+        <li data-if="2">That is the old coefficient. The substitution changes it: the {m:y} terms are {m:3y}, {m:10y} and {m:2y}.</li>
+      </ul>
+      <div class="solution"><p>{m:(y-1)^3-5(y-1)^2+2(y-1)+8=y^3-3y^2+3y-1-5y^2+10y-5+2y-2+8=y^3-8y^2+15y}. So {m:q=15}.</p><ul class="markscheme"><li><b>M1</b> for the substitution {m:x=y-1}</li><li><b>M1</b> for expanding {m:(y-1)^3} and {m:(y-1)^2}</li><li><b>A1</b> for {m:q=15}</li></ul></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:x^3+px^2+qx+10=0} has real coefficients and the root {m:1+2i}. Find the real root. Type only the number.</p>
+      <ol class="ladder"><li>The conjugate {m:1-2i} is also a root. Their product is {m:(1+2i)(1-2i)=5}.</li><li>The product of all three roots is {m:frac(-d, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The product of all three roots is {m:frac(-10, 1)=-10}, not {m:+10}. So {m:5*gamma=-10}.</li>
+      </ul>
+      <div class="solution"><p>The roots are {m:1+2i}, {m:1-2i} and {m:gamma}. {m:(1+2i)(1-2i)=1+4=5} and the product of the three roots is {m:-10}, so {m:5gamma=-10} and {m:gamma=-2}.</p><ul class="markscheme"><li><b>M1</b> for using the conjugate root and the product of the three roots, {m:5gamma=-10}</li><li><b>A1</b> for {m:-2}</li></ul></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For the same equation, find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:q} is {m:e_2}, the sum of the products in pairs.</li><li>The roots are {m:1+2i}, {m:1-2i} and {m:-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">The real root is {m:-2}, so {m:-2(1+2i)-2(1-2i)=-4}, not {m:+4}: {m:5-4=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:e_2=(1+2i)(1-2i)+(-2)(1+2i)+(-2)(1-2i)=5-2-4i-2+4i=1}. So {m:q=1}.</p><ul class="markscheme"><li><b>M1</b> for the sum of the products in pairs of the three roots</li><li><b>A1</b> for {m:q=1}</li></ul></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2+gamma^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=1+2i+1-2i-2=0}, and {m:e_2=1}.</li><li>{m:e_1^2-2e_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">{m:e_1=0}, so the answer is {m:0-2*1=-2}. The sign of {m:2e_2} is minus.</li>
+      </ul>
+      <div class="solution"><p>{m:e_1=(1+2i)+(1-2i)+(-2)=0}, so {m:alpha^2+beta^2+gamma^2=0^2-2*1=-2}. Check: {m:(1+2i)^2+(1-2i)^2+4=-6+4=-2}.</p><ul class="markscheme"><li><b>M1</b> for {m:e_1^2-2e_2} with {m:e_1=0} and {m:e_2=1}</li><li><b>A1</b> for {m:-2}</li></ul></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:alpha}, {m:beta}, {m:gamma} and {m:delta} are the roots of {m:2x^4-8x^3+3x^2+7x-5=0}. Write down {m:alpha+beta+gamma+delta}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:frac(-b, a)}.</li><li>{m:b=-8} and {m:a=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">The sum is {m:frac(-b, a)}, and {m:b=-8}, so it is {m:+4}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha+beta+gamma+delta=frac(8, 2)=4}.</p><ul class="markscheme"><li><b>B1</b> for {m:4}</li></ul></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2+gamma^2+delta^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e_1=4} and {m:e_2=frac(3, 2)}.</li><li>{m:e_1^2-2e_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">The formula takes off {m:2e_2=3}, it does not add it: {m:16-3=13}.</li>
+        <li data-if="29/2">The formula takes off {m:2e_2=3}, not {m:e_2=frac(3, 2)}: {m:16-3=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2+gamma^2+delta^2=4^2-2*frac(3, 2)=16-3=13}.</p><ul class="markscheme"><li><b>M1</b> for {m:e_1^2-2e_2}</li><li><b>A1</b> for {m:13}</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The roots of {m:x^2-px+q=0} are {m:alpha} and {m:beta}. Show that {m:alpha^3+beta^3=p^3-3pq}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write down {m:alpha+beta} and {m:alpha*beta} in terms of {m:p} and {m:q}.</li><li>Expand {m:(alpha+beta)^3} and rearrange.</li></ol>
+      <div class="solution"><p>{m:alpha+beta=p} and {m:alpha*beta=q}. {m:(alpha+beta)^3=alpha^3+3alpha^2*beta+3alpha*beta^2+beta^3=alpha^3+beta^3+3alpha*beta(alpha+beta)}, so {m:alpha^3+beta^3=(alpha+beta)^3-3alpha*beta(alpha+beta)=p^3-3qp=p^3-3pq}, as required.</p><ul class="markscheme"><li><b>B1</b> for {m:alpha+beta=p} and {m:alpha*beta=q}</li><li><b>M1</b> for expanding {m:(alpha+beta)^3} and isolating {m:alpha^3+beta^3}</li><li><b>A1</b> for substituting to reach {m:p^3-3pq}, with the conclusion</li></ul></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:alpha} and {m:beta} are the roots of {m:x^2-8x+k=0}, and {m:alpha^2+beta^2=40}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is 8 and the product is {m:k}.</li><li>{m:64-2k=40}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is {m:2k}. {m:64-2k=40} gives {m:2k=24}, so {m:k=12}.</li>
+        <li data-if="52">{m:64-2k=40} gives {m:2k=64-40=24}. You added instead of taking away.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha^2+beta^2=8^2-2k=64-2k=40} gives {m:k=12}.</p><ul class="markscheme"><li><b>M1</b> for {m:(alpha+beta)^2-2alpha*beta=64-2k}</li><li><b>A1</b> for {m:k=12}</li></ul></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For {m:k=12}, find the positive difference between the roots. Type only the number.</p>
+      <ol class="ladder"><li>{m:(alpha-beta)^2=(alpha+beta)^2-4alpha*beta}.</li><li>{m:64-4*12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:(alpha-beta)^2}. The difference is the square root of it.</li>
+      </ul>
+      <div class="solution"><p>{m:(alpha-beta)^2=64-48=16}, so the difference is {m:4}. Check: {m:x^2-8x+12=(x-2)(x-6)}.</p><ul class="markscheme"><li><b>M1</b> for {m:(alpha-beta)^2=(alpha+beta)^2-4alpha*beta=16}</li><li><b>A1</b> for {m:4}</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the coefficients are sums and products.</b> A polynomial with roots {m:alpha}, {m:beta}, and so on is a times {m:(x-alpha)(x-beta)} and so on, and multiplying out the brackets builds the coefficients from the roots. For a cubic, the {m:x^2} terms come from choosing {m:-alpha}, {m:-beta} or {m:-gamma} from one bracket and {m:x} from the other two, which gives {m:-(alpha+beta+gamma)}. The {m:x} terms choose two roots and give the sum of the products in pairs, with a plus sign. The constant takes all three roots and gives {m:-alpha*beta*gamma}.</li>
+      <li><b>Why the signs alternate.</b> Each root taken from a bracket brings a minus sign with it. Choosing {m:k} roots gives {m:(-1)^k}, which is minus for one root, plus for two, minus for three and plus for four.</li>
+      <li><b>Why the sum of squares is {m:e_1^2-2e_2}.</b> {m:(alpha+beta+gamma)^2} multiplies out into each square once and each product of two different roots twice. Taking away twice the products leaves only the squares.</li>
+      <li><b>Why {m:alpha^3+beta^3+gamma^3=e_1^3-3e_1e_2+3e_3}.</b> A known identity says {m:alpha^3+beta^3+gamma^3-3e_3=e_1*Q}, where {m:Q} is {m:alpha^2+beta^2+gamma^2} minus {m:e_2}. The sum of squares is {m:e_1^2-2e_2}, so {m:Q=e_1^2-3e_2}, and the cube sum is {m:e_1(e_1^2-3e_2)+3e_3}, which is the formula.</li>
+      <li><b>Why the sum of squares can be negative.</b> The identity only needs the roots to be numbers, not real numbers. For non-real roots the squares are not positive, so the total can be anything. A negative sum of squares is a quick proof that a polynomial with real coefficients has non-real roots.</li>
+      <li><b>Why the substitution works.</b> If {m:x=alpha} satisfies the old equation and {m:y=f(alpha)}, then putting {m:x=f^(-1)(y)} into the old equation gives an equation that is true exactly when {m:y} is one of the new roots. That is why you must solve for {m:x} before substituting.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Common traps</h2>
+    <ul class="tick">
+      <li>Forgetting to divide by {m:a}, so that {m:2x^2-7x+3} gives a sum of 7.</li>
+      <li>Using {m:frac(b, a)} for the sum instead of {m:frac(-b, a)}, or putting a minus sign on the product of a quadratic.</li>
+      <li>Getting the signs of a cubic or quartic wrong. They alternate: sum minus, pairs plus, triples minus, all four plus.</li>
+      <li>Taking off {m:e_2} once instead of {m:2e_2} in {m:e_1^2-2e_2}.</li>
+      <li>Turning {m:frac(e_2, e_3)} upside down, or forgetting that {m:e_3} has the sign of {m:frac(-d, a)}.</li>
+      <li>Substituting in the wrong direction: new roots {m:alpha+2} need {m:x=y-2}, not {m:y+2}.</li>
+      <li>Forgetting that doubling the roots multiplies the product by 4, and tripling multiplies it by 9.</li>
+      <li>Missing the cross terms when finding {m:(alpha+2)(beta+2)}.</li>
+      <li>Thinking a negative sum of squares must be a mistake. It means that some roots are not real.</li>
+      <li>Leaving out the products that include the unknown root when finding {m:e_2} of a quartic.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="roots-of-polynomials">
+      <li><label><input type="checkbox"> write down the sum and the product of the roots of a quadratic from its coefficients, with the right signs</label></li>
+      <li><label><input type="checkbox"> find {m:alpha^2+beta^2}, {m:frac(1, alpha)+frac(1, beta)}, {m:(alpha-beta)^2} and {m:alpha^3+beta^3} without solving the equation</label></li>
+      <li><label><input type="checkbox"> form a quadratic whose roots are made from the roots of another</label></li>
+      <li><label><input type="checkbox"> write down the sum, the sum in pairs and the product of the roots of a cubic</label></li>
+      <li><label><input type="checkbox"> find {m:alpha^2+beta^2+gamma^2}, {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)} and {m:alpha^3+beta^3+gamma^3} for a cubic</label></li>
+      <li><label><input type="checkbox"> form a new equation by substitution, in the right direction</label></li>
+      <li><label><input type="checkbox"> write down the four results for a quartic, with the right signs</label></li>
+      <li><label><input type="checkbox"> use the results with roots that are not real, and with an unknown coefficient</label></li>
+      <li><label><input type="checkbox"> build an equation from its roots or from its sums and products</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
