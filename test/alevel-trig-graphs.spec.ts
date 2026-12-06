@@ -842,4 +842,7 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
 test('the bracket guard catches each of the six functions, and passes their bracketed and prose forms', () => {
   expect(unbracketedTrigSnippets('sin x, cos A, tan 2x, sec x, cosec theta, cot A').length).toBe(6);
   expect(unbracketedTrigSnippets('sin(x), cos(A), tan^2(2x), sec(x), cosec^2(theta), cot(A), sine, cosine, cosec or cot')).toEqual([]);
+  // Inverses written with a raised -1, and the arc forms (owner decision, 6 Dec 2026).
+  expect(unbracketedTrigSnippets('sin&minus;&sup1; &theta;, sin⁻¹ x, sin^-1 x, arcsin x, arccos 0.5, arctan 1').length).toBe(6);
+  expect(unbracketedTrigSnippets('sin&minus;&sup1;(&theta;), sin^-1(x), arcsin(x), arccos(0.5), the arcsin graph, arcsin and arccos')).toEqual([]);
 });

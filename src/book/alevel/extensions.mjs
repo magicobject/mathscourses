@@ -947,7 +947,7 @@ export const EXTENSIONS = {
   'trig-reciprocal-inverse': {
     deeper: `<p>The &ldquo;co&rdquo; in cosine, cosecant and cotangent is usually explained as short for &ldquo;complement&rdquo;: the cosine of an angle is the sine of its complement, {m:cos x = sin(90deg - x)}. The same pattern links tangent with cotangent and secant with cosecant.</p>
 <p>The inverse functions only exist because their domains are restricted. Sine is not one-to-one, so {m:arcsin} is defined to return an angle between {m:-90deg} and {m:90deg}. Other angles with the same sine exist, but the restriction picks one agreed answer. Calculators follow this agreement, which is why they return one value for an equation that has many solutions.</p>
-<p>For any {m:x} from {m:-1} to {m:1}, {m:arcsin x + arccos x = 90deg}. This holds because the angle whose sine is {m:x} and the angle whose cosine is {m:x} are complements of each other.</p>`,
+<p>For any {m:x} from {m:-1} to {m:1}, {m:arcsin(x) + arccos(x) = 90deg}. This holds because the angle whose sine is {m:x} and the angle whose cosine is {m:x} are complements of each other.</p>`,
     next: {
       'trig-compound': 'the addition formulae let you add, combine and compare angles, including inverse-function angles as in the puzzle below.',
     },

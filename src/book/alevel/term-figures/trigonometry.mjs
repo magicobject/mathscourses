@@ -299,8 +299,8 @@ function arcsinGraph() {
   p.curve(Math.asin, { from: -1, to: 1 });
   p.point(1, PI / 2, { label: '(1, \u03c0/2)', dx: 12, dy: -14, cls: 'small' });
   p.point(-1, -PI / 2, { label: '(\u22121, \u2212\u03c0/2)', dx: -12, dy: 30, anchor: 'end', cls: 'small' });
-  p.text(-1.4, 0.8, 'y = arcsin x', { cls: 'alt' });
-  return p.svg({ id: 'tf-arcsin', title: 'Graph of y = arcsin x', desc: 'An S-shaped curve that starts at the point (minus 1, minus pi over 2), passes through the origin and ends at (1, pi over 2). It exists only for x between minus 1 and 1, and its values lie between minus pi over 2 and pi over 2.', cls: TERM });
+  p.text(-1.4, 0.8, 'y = arcsin(x)', { cls: 'alt' });
+  return p.svg({ id: 'tf-arcsin', title: 'Graph of y = arcsin(x)', desc: 'An S-shaped curve that starts at the point (minus 1, minus pi over 2), passes through the origin and ends at (1, pi over 2). It exists only for x between minus 1 and 1, and its values lie between minus pi over 2 and pi over 2.', cls: TERM });
 }
 
 function arccosGraph() {
@@ -309,16 +309,16 @@ function arccosGraph() {
   p.curve(Math.acos, { from: -1, to: 1 });
   p.point(-1, PI, { label: '(\u22121, \u03c0)', dx: -12, dy: -12, anchor: 'end', cls: 'small' });
   p.point(1, 0, { label: '(1, 0)', dx: 12, dy: -14, cls: 'small' });
-  p.text(1.4, 2.4, 'y = arccos x', { cls: 'alt' });
-  return p.svg({ id: 'tf-arccos', title: 'Graph of y = arccos x', desc: 'A falling curve that starts at the point (minus 1, pi), passes through (0, pi over 2) and ends at (1, 0). It exists only for x between minus 1 and 1, and its values lie between 0 and pi.', cls: TERM });
+  p.text(1.4, 2.4, 'y = arccos(x)', { cls: 'alt' });
+  return p.svg({ id: 'tf-arccos', title: 'Graph of y = arccos(x)', desc: 'A falling curve that starts at the point (minus 1, pi), passes through (0, pi over 2) and ends at (1, 0). It exists only for x between minus 1 and 1, and its values lie between 0 and pi.', cls: TERM });
 }
 
 function arctanGraph() {
   const p = plane({ width: 440, height: 300, left: 60, right: 44, top: 40, bottom: 52, xmin: -7, xmax: 7, ymin: -2.2, ymax: 2.2, xstep: 3, ystep: PI / 2, ytickFormat: piY });
   p.hline(PI / 2).hline(-PI / 2);
   p.curve(Math.atan);
-  p.text(-3.6, 0.9, 'y = arctan x', { cls: 'alt' });
-  return p.svg({ id: 'tf-arctan', title: 'Graph of y = arctan x', desc: 'An S-shaped curve through the origin. It rises for all values of x and gets closer and closer to the horizontal lines y equals pi over 2 and y equals minus pi over 2 without reaching them.', cls: TERM });
+  p.text(-3.6, 0.9, 'y = arctan(x)', { cls: 'alt' });
+  return p.svg({ id: 'tf-arctan', title: 'Graph of y = arctan(x)', desc: 'An S-shaped curve through the origin. It rises for all values of x and gets closer and closer to the horizontal lines y equals pi over 2 and y equals minus pi over 2 without reaching them.', cls: TERM });
 }
 
 function inverseTrigGraph() {
@@ -328,7 +328,7 @@ function inverseTrigGraph() {
   p.curve(Math.asin, { from: -1, to: 1, cls: 'curve-b' });
   p.note(200, 394, 'solid: y = sin x (part of it)', { cls: 'small', anchor: 'middle' });
   p.note(200, 416, 'dashed: y = sin\u207b\u00b9 x  (arcsin)', { cls: 'small', anchor: 'middle' });
-  return p.svg({ id: 'tf-inverse-trigonometric-functions', title: 'sin x and its inverse', desc: 'The part of y equals sin x between x equals minus pi over 2 and pi over 2, drawn solid, and the curve y equals arcsin x, drawn dashed. They are mirror images of each other in the dotted line y equals x.', cls: TERM });
+  return p.svg({ id: 'tf-inverse-trigonometric-functions', title: 'sin(x) and its inverse', desc: 'The part of y equals sin(x) between x equals minus pi over 2 and pi over 2, drawn solid, and the curve y equals arcsin(x), drawn dashed. They are mirror images of each other in the dotted line y equals x.', cls: TERM });
 }
 
 // ---------- triangles ----------

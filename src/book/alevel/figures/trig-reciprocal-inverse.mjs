@@ -340,11 +340,11 @@ export const FIGURES = {
     });
   },
 
-  // ---- 6. y = arcsin x is the reflection of y = sin(x) (restricted) in y = x ----
+  // ---- 6. y = arcsin(x) is the reflection of y = sin(x) (restricted) in y = x ----
   'trig-reciprocal-inverse-arcsin': () => {
     const id = 'trig-reciprocal-inverse-arcsin';
     const p = sketch(id, { xmin: -2.2, xmax: 2.2, ymin: -2.2, ymax: 2.2, rows: 3, equal: true });
-    keyRow(p, id, 0, 'curve', 'y = arcsin x');
+    keyRow(p, id, 0, 'curve', 'y = arcsin(x)');
     keyRow(p, id, 1, 'curve-b', 'y = sin(x), restricted');
     keyRow(p, id, 2, 'line', 'y = x');
     draw(p, id, [{ name: 'inv', fn: arcsinF, from: -1, to: 1 }, { name: 'orig', cls: 'curve-b', fn: Math.sin, from: -Math.PI / 2, to: Math.PI / 2 }]);
@@ -355,16 +355,16 @@ export const FIGURES = {
     mark(p, id, { name: 'b2', x: -Math.PI / 2, y: -1, text: `(${MINUS}${PI}/2, -1)` });
     return finish(p, {
       id,
-      title: 'The graph of y = arcsin x, the reflection of the restricted sine curve in the line y = x',
-      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = sin(x) for x from -${PI}/2 to ${PI}/2. The solid curve is y = arcsin x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The dashed curve has the marked end points (${PI}/2, 1) and (-${PI}/2, -1). The solid curve has the marked end points (1, ${PI}/2) and (-1, -${PI}/2). The solid curve is steepest at its two ends and passes through the origin.`,
+      title: 'The graph of y = arcsin(x), the reflection of the restricted sine curve in the line y = x',
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = sin(x) for x from -${PI}/2 to ${PI}/2. The solid curve is y = arcsin(x) for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The dashed curve has the marked end points (${PI}/2, 1) and (-${PI}/2, -1). The solid curve has the marked end points (1, ${PI}/2) and (-1, -${PI}/2). The solid curve is steepest at its two ends and passes through the origin.`,
     });
   },
 
-  // ---- 7. y = arccos x is the reflection of y = cos(x) (restricted) in y = x ----
+  // ---- 7. y = arccos(x) is the reflection of y = cos(x) (restricted) in y = x ----
   'trig-reciprocal-inverse-arccos': () => {
     const id = 'trig-reciprocal-inverse-arccos';
     const p = sketch(id, { xmin: -1.6, xmax: 3.6, ymin: -1.6, ymax: 3.6, rows: 3, equal: true });
-    keyRow(p, id, 0, 'curve', 'y = arccos x');
+    keyRow(p, id, 0, 'curve', 'y = arccos(x)');
     keyRow(p, id, 1, 'curve-b', 'y = cos(x), restricted');
     keyRow(p, id, 2, 'line', 'y = x');
     draw(p, id, [{ name: 'inv', fn: arccosF, from: -1, to: 1 }, { name: 'orig', cls: 'curve-b', fn: Math.cos, from: 0, to: Math.PI }]);
@@ -374,16 +374,16 @@ export const FIGURES = {
     mark(p, id, { name: 'a3', x: 1, y: 0, text: '(1, 0)' });
     return finish(p, {
       id,
-      title: 'The graph of y = arccos x, the reflection of the restricted cosine curve in the line y = x',
-      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = cos(x) for x from 0 to ${PI}. The solid curve is y = arccos x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The solid curve falls from the marked point (-1, ${PI}) through the marked point (0, ${PI}/2) to the marked point (1, 0). It lies entirely above the x-axis, between heights 0 and ${PI}.`,
+      title: 'The graph of y = arccos(x), the reflection of the restricted cosine curve in the line y = x',
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = cos(x) for x from 0 to ${PI}. The solid curve is y = arccos(x) for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The solid curve falls from the marked point (-1, ${PI}) through the marked point (0, ${PI}/2) to the marked point (1, 0). It lies entirely above the x-axis, between heights 0 and ${PI}.`,
     });
   },
 
-  // ---- 8. y = arctan x has two horizontal asymptotes ----
+  // ---- 8. y = arctan(x) has two horizontal asymptotes ----
   'trig-reciprocal-inverse-arctan': () => {
     const id = 'trig-reciprocal-inverse-arctan';
     const p = sketch(id, { xmin: -7, xmax: 7, ymin: -2.2, ymax: 2.2, rows: 1, height: 520 });
-    keyRow(p, id, 0, 'curve', 'y = arctan x');
+    keyRow(p, id, 0, 'curve', 'y = arctan(x)');
     draw(p, id, [{ name: 'f', fn: Math.atan }]);
     level(p, id, { name: 'k1', y: Math.PI / 2, text: `y = ${PI}/2`, at: 5.5 });
     level(p, id, { name: 'k2', y: -Math.PI / 2, text: `y = ${MINUS}${PI}/2`, at: -5.5 });
@@ -391,8 +391,8 @@ export const FIGURES = {
     mark(p, id, { name: 't2', x: -1, y: -Math.PI / 4, text: `(-1, ${MINUS}${PI}/4)` });
     return finish(p, {
       id,
-      title: 'The graph of y = arctan x, which levels off at the lines y = pi over 2 and y = minus pi over 2',
-      desc: `The graph of y = arctan x in radians. It rises from left to right through the origin, and it is defined for every value of x. Two dashed horizontal lines, labelled y = ${PI}/2 and y = -${PI}/2, are asymptotes: the curve gets closer and closer to them but never reaches them. The curve passes through the marked points (1, ${PI}/4) and (-1, -${PI}/4), and it is steepest at the origin.`,
+      title: 'The graph of y = arctan(x), which levels off at the lines y = pi over 2 and y = minus pi over 2',
+      desc: `The graph of y = arctan(x) in radians. It rises from left to right through the origin, and it is defined for every value of x. Two dashed horizontal lines, labelled y = ${PI}/2 and y = -${PI}/2, are asymptotes: the curve gets closer and closer to them but never reaches them. The curve passes through the marked points (1, ${PI}/4) and (-1, -${PI}/4), and it is steepest at the origin.`,
     });
   },
 

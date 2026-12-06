@@ -404,7 +404,7 @@ export const TERMS = [
     def: 'The function that gives the angle between &minus;90&deg; and 90&deg; (that is, &minus;&pi;/2 and &pi;/2 radians) whose sine is a given number.',
     example: [
       'Domain: {m:-1<=x<=1}. Range: {m:-frac(pi, 2)<=y<=frac(pi, 2)}.',
-      '{m:arcsin(frac(1,2))=frac(pi, 6)} and {m:arcsin(-1)=-frac(pi, 2)}. {m:arcsin 2} does not exist, because no angle has sine 2.',
+      '{m:arcsin(frac(1,2))=frac(pi, 6)} and {m:arcsin(-1)=-frac(pi, 2)}. {m:arcsin(2)} does not exist, because no angle has sine 2.',
     ],
     watch: 'The range is restricted, so {m:arcsin(sin(x))=x} only when x is in that range. For example {m:arcsin(sin(150deg))=30deg}, not 150&deg;.',
     flip: 'Its graph is the part of {m:y=sin(x)} between {m:x=-frac(pi, 2)} and {m:frac(pi, 2)}, reflected in the line {m:y=x}.',
@@ -428,7 +428,7 @@ export const TERMS = [
     def: 'The function that gives the angle between &minus;90&deg; and 90&deg; (not including those two) whose tangent is a given number.',
     example: [
       'Domain: all real numbers. Range: {m:-frac(pi, 2)<y<frac(pi, 2)}.',
-      '{m:arctan 1=frac(pi, 4)} and {m:arctan(-1)=-frac(pi, 4)}. The graph has horizontal asymptotes at {m:y=frac(pi, 2)} and {m:y=-frac(pi, 2)}.',
+      '{m:arctan(1)=frac(pi, 4)} and {m:arctan(-1)=-frac(pi, 4)}. The graph has horizontal asymptotes at {m:y=frac(pi, 2)} and {m:y=-frac(pi, 2)}.',
     ],
     watch: 'Unlike arcsin and arccos, its domain is every real number, because every number is the tangent of some angle.',
     flip: 'Its graph is the part of {m:y=tan(x)} between the asymptotes {m:x=-frac(pi, 2)} and {m:frac(pi, 2)}, reflected in the line {m:y=x}.',
@@ -476,7 +476,7 @@ export const TERMS = [
     ],
     watch: '{m:sin^(-1)(sin(x))=x} only when x is in the range of {m:sin^(-1)}, which is {m:-90deg<=x<=90deg}. {m:sin(sin^(-1)(x))=x} for {m:-1<=x<=1}.',
     see: ['inverse-trigonometric-functions', 'arcsin', 'arccos', 'arctan', 'principal-value'],
-    aka: ['sin(arccos x)', 'arcsin(sin(x))'],
+    aka: ['sin(arccos(x))', 'arcsin(sin(x))'],
   },
   {
     id: 'addition-formulae', term: 'Addition formulae (compound angle formulae)', strand: 'al-trigonometry', level: 'Y2',
