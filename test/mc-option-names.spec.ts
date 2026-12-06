@@ -15,14 +15,20 @@ const mathModule = pathToFileURL(join(__dirname, '../scripts/book-math.mjs')).hr
 const math = (shorthand: string) => execFileSync(process.execPath, ['--input-type=module', '-e',
   `import { toMathML } from ${JSON.stringify(mathModule)}; process.stdout.write(toMathML(${JSON.stringify(shorthand)}));`], { encoding: 'utf8' });
 
-const OPTIONS = ['frac(1, 2)', '"Re"(z)>2', '"Im"(z)=3', '"arg"~z=frac(pi, 4)', 'frac(n(n+1), 2)', 'x^2+1'];
+// Maths-only options, the first correct: a fraction, Re, Im, arg, a fraction of brackets, a power, a root, a matrix,
+// subscripts and nested fractions. Then options that mix words and maths.
+const OPTIONS = ['frac(1, 2)', '"Re"(z)>2', '"Im"(z)=3', '"arg"~z=frac(pi, 4)', 'frac(n(n+1), 2)', 'x^2+1',
+  'sqrt(2)', 'root(3, x+1)', 'mat(1, 2; 3, 4)', 'u_(n+1)=u_n+2', 'frac(1+frac(1, 2), 3)', 'frac(frac(1, 2), frac(3, 4))'];
+const MIXED_OPTIONS = ['It is frac(3, 4)', 'It is sqrt(2) or frac(1, 2)'];
+const WRONG_OPTION_INDEX = 1;
+const mixed = (shorthand: string) => shorthand.replace(/^(It is )?(.*)$/, (_all, lead = '', rest) => `${lead}${rest.split(' or ').map(math).join(' or ')}`);
 const DEMO = `<section class="ckw"><div class="wrap narrow">
   <div class="q" data-type="mc" data-fixed-order>
     <p class="qtext">Which option?</p>
     <ul class="options">
       <li data-correct>${math(OPTIONS[0])}</li>
       ${OPTIONS.slice(1).map((option) => `<li data-why="No.">${math(option)}</li>`).join('\n')}
-      <li data-why="No.">It is ${math('frac(3, 4)')}</li>
+      ${MIXED_OPTIONS.map((option) => `<li data-why="No.">${mixed(option)}</li>`).join('\n')}
     </ul>
     <ol class="ladder"><li>Look.</li></ol>
     <div class="solution"><p>Just look.</p></div>
@@ -56,4 +62,32 @@ test('a maths-only option is named with its own text alternative', async ({ page
   const names = await page.locator('.mc-option').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label') ?? button.textContent ?? ''));
   expect(names[1]).toContain('Re');
   expect(names[3]).toContain('arg');
+});
+
+test('a maths-only option still says "incorrect" in its name after a wrong click', async ({ page }) => {
+  await openDemo(page);
+  const option = page.locator('.mc-option').nth(WRONG_OPTION_INDEX);
+  await expect(option).not.toHaveAccessibleName(/incorrect/);
+  await option.click();
+  await expect(option).toHaveAccessibleName(/incorrect/);
+  await expect(option).toHaveAccessibleName(/Re/);
+  const results = await new AxeBuilder({ page }).withTags(TAGS).include('.mc').analyze();
+  expect(results.violations.map((v) => v.id)).toEqual([]);
+});
+
+test('a mixed option is named with its maths read out, drawn text first', async ({ page }) => {
+  await openDemo(page);
+  const options = page.locator('.mc-option');
+  const first = options.nth(OPTIONS.length);
+  await expect(first).toHaveAccessibleName(/3\/4/);
+  await expect(first).toHaveAccessibleName(/^It is /);
+  await expect(options.nth(OPTIONS.length + 1)).toHaveAccessibleName(/1\/2/);
+});
+
+test('a mixed option still says "incorrect" after a wrong click', async ({ page }) => {
+  await openDemo(page);
+  const option = page.locator('.mc-option').nth(OPTIONS.length);
+  await option.click();
+  await expect(option).toHaveAccessibleName(/incorrect/);
+  await expect(option).toHaveAccessibleName(/3\/4/);
 });

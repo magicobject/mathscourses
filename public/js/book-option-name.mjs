@@ -32,3 +32,18 @@ export function mathOptionName(drawnText, alternativeText) {
   if (containsRun(words(alternativeText), words(drawn))) return alternativeText;
   return `${drawn} ${alternativeText}`;
 }
+
+/**
+ * The name for an option that mixes words and maths. Each formula is read in place as its drawn text then its text
+ * alternative, so the drawn text stays in the name ("It is 34 3/4"). With several formulas that breaks the drawn
+ * text's run ("It is 12 1/2 or 34 3/4" does not hold "It is 12 or 34"), so the name then starts with everything
+ * drawn and reads the option in full after it.
+ * @param {Array<{text: string} | {drawn: string, alt: string}>} parts the option's text and formulas, in order
+ */
+export function mixedOptionName(parts) {
+  const squeeze = (text) => text.replace(/\s+/g, ' ').trim();
+  const visible = squeeze(parts.map((part) => ('text' in part ? part.text : part.drawn)).join(''));
+  const inPlace = squeeze(parts.map((part) => ('text' in part ? part.text : mathOptionName(part.drawn, part.alt))).join(''));
+  if (containsRun(words(inPlace), words(visible))) return inPlace;
+  return `${visible} ${squeeze(parts.map((part) => ('text' in part ? part.text : part.alt)).join(''))}`;
+}

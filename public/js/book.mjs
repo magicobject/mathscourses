@@ -6,7 +6,7 @@
 // anywhere, and every storage call is wrapped because storage can be blocked.
 import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs?m=54';
 import { createMatrixGrid } from './book-matrix-grid.mjs?m=2';
-import { mathOptionName } from './book-option-name.mjs?m=1';
+import { mathOptionName, mixedOptionName } from './book-option-name.mjs?m=2';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
@@ -70,6 +70,15 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const kid of kids) node.append(kid);
   return node;
 };
+
+/** An option's words and formulas in order, for naming it: each is {text} or {drawn, alt} (a <math> with its alttext). */
+function optionParts(node) {
+  return [...node.childNodes].flatMap((child) => {
+    if (child.nodeType === Node.TEXT_NODE) return [{ text: child.textContent }];
+    if (child.localName === 'math') return [{ drawn: child.textContent, alt: child.getAttribute('alttext') ?? child.textContent }];
+    return optionParts(child);
+  });
+}
 
 function shuffle(list) {
   for (let i = list.length - 1; i > 0; i -= 1) {
@@ -310,6 +319,9 @@ export function enhanceQuestion(q, index) {
       if (!plain.textContent.trim()) {
         const alt = [...btn.querySelectorAll('math[alttext]')].map((m) => m.getAttribute('alttext')).join(' ');
         if (alt) btn.setAttribute('aria-label', mathOptionName(btn.textContent, alt));
+      } else if (btn.querySelector('math[alttext]')) {
+        // Words and maths together: name it from the words, with each formula read out in place after its drawn text.
+        btn.setAttribute('aria-label', mixedOptionName(optionParts(btn)));
       }
       // On screen the options are shuffled; a printed worksheet lists them in the written order, lettered A, B, C, D.
       const at = source.indexOf(li);
@@ -325,6 +337,8 @@ export function enhanceQuestion(q, index) {
           btn.classList.add('is-wrong');
           btn.setAttribute('aria-disabled', 'true');
           btn.append(el('span', { class: 'sr-only', text: ' (incorrect)' }));
+          // A button with an aria-label ignores its content, so the label has to say it too.
+          if (btn.hasAttribute('aria-label')) btn.setAttribute('aria-label', `${btn.getAttribute('aria-label')} (incorrect)`);
           failure(why ?? NUDGES[Math.min(wrongCount, NUDGES.length - 1)]);
         }
       });
