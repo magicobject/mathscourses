@@ -6,6 +6,7 @@
 // anywhere, and every storage call is wrapped because storage can be blocked.
 import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs?m=54';
 import { createMatrixGrid } from './book-matrix-grid.mjs?m=2';
+import { mathOptionName } from './book-option-name.mjs?m=1';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
@@ -302,12 +303,13 @@ export function enhanceQuestion(q, index) {
       const why = li.dataset.why;
       const btn = el('button', { type: 'button', class: 'mc-option' });
       btn.innerHTML = li.innerHTML;
-      // An option made only of maths has no name a screen reader can use: name it from the maths' own text alternative.
+      // An option made only of maths has no name a screen reader can use: name it from the maths' own text alternative,
+      // starting with the drawn text when the alternative does not contain it (label in name, WCAG 2.5.3).
       const plain = btn.cloneNode(true);
       plain.querySelectorAll('math').forEach((m) => m.remove());
       if (!plain.textContent.trim()) {
         const alt = [...btn.querySelectorAll('math[alttext]')].map((m) => m.getAttribute('alttext')).join(' ');
-        if (alt) btn.setAttribute('aria-label', alt);
+        if (alt) btn.setAttribute('aria-label', mathOptionName(btn.textContent, alt));
       }
       // On screen the options are shuffled; a printed worksheet lists them in the written order, lettered A, B, C, D.
       const at = source.indexOf(li);
