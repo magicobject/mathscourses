@@ -797,3 +797,15 @@ test('the page covers what the syllabus lists for this topic and leaves the late
   // lines in 3-D and planes are later topics, only named
   assert.doesNotMatch(text, /\b(skew|cross product|vector product|equation of a plane|normal vector)\b/);
 });
+
+test('the wording: a zero scalar product says why the angle is a right angle, the Find p hint reads 14-p, the cos 120 slip names the negative of sin, and the exam mark is softened', () => {
+  assert.equal(SOURCE.includes('The scalar product is 0, which is zero'), false);
+  const rightAngleReason = 'A scalar product of 0 means cos theta = 0, so the angle is exactly 90 degrees, neither acute nor obtuse.';
+  assert.equal(SOURCE.split(`data-why="${rightAngleReason}"`).length - 1, 8);
+  assert.equal(SOURCE.includes('-1p+14'), false);
+  assert.equal(SOURCE.includes('-1p=-14'), false);
+  assert.match(SOURCE, /\{m:14-p=0\} gives \{m:-p=-14\}/);
+  assert.match(SOURCE, /data-if="-0\.866">That is the negative of \{m:sin 120deg\}, not \{m:cos 120deg\}\./);
+  assert.equal(SOURCE.includes('earns only the last mark'), false);
+  assert.match(SOURCE, /may earn only the last mark/);
+});
