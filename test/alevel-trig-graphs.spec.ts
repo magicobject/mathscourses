@@ -124,47 +124,47 @@ const CASES: Case[] = [
   C('{m:sin(60deg) cos(30deg)}. Type it like', sin(60) * cos(30), dp2, [[1.5, 'denominators']]),
   C('hypotenuse of 12 cm and an angle of', 12 * sin(60), sf3, [[sf3(12 * cos(60)), 'next to the angle']]),
   // 3 sine and cosine
-  C('does {m:sin x=0} have', sol(sin, 0, 0, 360).length, id, [[2, 'both ends']]),
-  C('does {m:y=cos x} take its lowest value', argMin(cos, 0, 360), id, [[270, 'sine']]),
+  C('does {m:sin(x)=0} have', sol(sin, 0, 0, 360).length, id, [[2, 'both ends']]),
+  C('does {m:y=cos(x)} take its lowest value', argMin(cos, 0, 360), id, [[270, 'sine']]),
   C('Find {m:sin(-30deg)}', sin(-30), dp1, [[0.5, 'negative angle']]),
   C('find {m:sin(160deg)}', sin(160), sf3, [[-sf3(sin(160)), 'quadrant 2'], [sf3(cos(20)), 'question is about sine']]),
   C('find {m:cos(325deg)}', cos(325), sf3, [[-sf3(cos(325)), 'quadrant 4']]),
   C('Find {m:sin(450deg)}', sin(450), int, [[0, 'highest point']]),
   // 4 tangent
-  C('What is the period of {m:y=tan x}', period(tan), int, [[360, 'sine and cosine']]),
+  C('What is the period of {m:y=tan(x)}', period(tan), int, [[360, 'sine and cosine']]),
   C('has an asymptote', sol(cos, 0, 0, 360), int, [[90, 'next asymptote']]),
   C('Find {m:tan(135deg)}', tan(135), dp1, [[1, 'quadrant 2']]),
   C('Find {m:tan(225deg)}', tan(225), dp1, [[-1, 'quadrant 3']]),
   // 5 finding every angle
-  C('Solve {m:sin x=0.8} for', sol(sin, 0.8, 0, 360), dp1, [[53.1, 'second']]),
-  C('Solve {m:cos x=0.3} for', sol(cos, 0.3, 0, 360), dp1, [[[72.5, 180 - 72.5], 'sine']]),
-  C('Solve {m:tan x=2} for', sol(tan, 2, 0, 360), dp1, [[[63.4, 180 - 63.4], 'gives an angle with tangent']]),
-  C('Solve {m:sin x=-0.6} for', sol(sin, -0.6, 0, 360), dp1, [[-36.9, 'outside the range'], [[36.9, 180 - 36.9], 'quadrants 3 and 4']]),
-  C('Solve {m:cos x=-0.4} for {m:-180', sol(cos, -0.4, -180, 180), dp1, [[113.6, 'by symmetry'], [[113.6, 246.4], 'outside the range']]),
-  C('does {m:tan x=1} have', sol(tan, 1, 0, 720).length, id, [[2, 'two full turns']]),
-  C('Solve {m:cos x=frac(sqrt(3),2)}', sol(cos, Math.sqrt(3) / 2, 0, 360), int, [[[30, 150], 'sine']]),
+  C('Solve {m:sin(x)=0.8} for', sol(sin, 0.8, 0, 360), dp1, [[53.1, 'second']]),
+  C('Solve {m:cos(x)=0.3} for', sol(cos, 0.3, 0, 360), dp1, [[[72.5, 180 - 72.5], 'sine']]),
+  C('Solve {m:tan(x)=2} for', sol(tan, 2, 0, 360), dp1, [[[63.4, 180 - 63.4], 'gives an angle with tangent']]),
+  C('Solve {m:sin(x)=-0.6} for', sol(sin, -0.6, 0, 360), dp1, [[-36.9, 'outside the range'], [[36.9, 180 - 36.9], 'quadrants 3 and 4']]),
+  C('Solve {m:cos(x)=-0.4} for {m:-180', sol(cos, -0.4, -180, 180), dp1, [[113.6, 'by symmetry'], [[113.6, 246.4], 'outside the range']]),
+  C('does {m:tan(x)=1} have', sol(tan, 1, 0, 720).length, id, [[2, 'two full turns']]),
+  C('Solve {m:cos(x)=frac(sqrt(3),2)}', sol(cos, Math.sqrt(3) / 2, 0, 360), int, [[[30, 150], 'sine']]),
   // 6 period and amplitude
-  C('amplitude of {m:y=-3 cos x}', maxOf((x) => -3 * cos(x)), int, [[-3, 'distance']]),
+  C('amplitude of {m:y=-3 cos(x)}', maxOf((x) => -3 * cos(x)), int, [[-3, 'distance']]),
   C('period of {m:y=sin(4x)}', period((x) => sin(4 * x)), int, [[1440, 'multiplied']]),
   C('period of {m:y=tan(3x)}', period((x) => tan(3 * x)), int, [[540, 'multiplied'], [120, '360']]),
   C('period of {m:y=cos(frac(x,2))}', period((x) => cos(x / 2)), int, [[180, 'stretched']]),
   C('does {m:sin(3x)=0} have', sol((x) => sin(3 * x), 0, 0, 360).length, id, [[6, 'both ends'], [3, 'number of cycles']]),
   // flip it
-  C('One solution of {m:cos x=0.5} is', sol(cos, 0.5, 0, 360).find((v) => Math.abs(v - 60) > 1)!, int, [[120, 'sine']]),
+  C('One solution of {m:cos(x)=0.5} is', sol(cos, 0.5, 0, 360).find((v) => Math.abs(v - 60) > 1)!, int, [[120, 'sine']]),
   C('Write down the exact value of {m:sin(210deg)}', sin(210), dp1, [[0.5, 'sign']]),
-  C('Solve {m:sin x=-frac(sqrt(3),2)}', sol(sin, -Math.sqrt(3) / 2, 0, 360), int, [[[60, 120], 'quadrants 3 and 4']]),
-  C('Solve {m:tan x=-sqrt(3)} for', sol(tan, -Math.sqrt(3), 0, 180), int, [[60, 'quadrant 2']]),
+  C('Solve {m:sin(x)=-frac(sqrt(3),2)}', sol(sin, -Math.sqrt(3) / 2, 0, 360), int, [[[60, 120], 'quadrants 3 and 4']]),
+  C('Solve {m:tan(x)=-sqrt(3)} for', sol(tan, -Math.sqrt(3), 0, 180), int, [[60, 'quadrant 2']]),
   // mixed review
   C('Find {m:cos(240deg)}', cos(240), dp1, [[0.5, 'sign'], [dp3(sin(240)), 'question asks for the cosine']]),
-  C('Solve {m:sin x=0.35}', sol(sin, 0.35, 0, 360), dp1, [[20.5, 'second']]),
-  C('Solve {m:tan x=0.5}', sol(tan, 0.5, 0, 360), dp1, [[[26.6, 180 - 26.6], 'gives an angle with tangent']]),
+  C('Solve {m:sin(x)=0.35}', sol(sin, 0.35, 0, 360), dp1, [[20.5, 'second']]),
+  C('Solve {m:tan(x)=0.5}', sol(tan, 0.5, 0, 360), dp1, [[[26.6, 180 - 26.6], 'gives an angle with tangent']]),
   C('greatest value of {m:y=4 sin(3x)}', maxOf((x) => 4 * sin(3 * x)), int, [[12, 'multiplied'], [3, 'period']]),
   // exam style
-  C('Solve {m:sin x=-0.7} for', sol(sin, -0.7, 0, 360), dp1, [[-44.4, 'outside the range']]),
+  C('Solve {m:sin(x)=-0.7} for', sol(sin, -0.7, 0, 360), dp1, [[-44.4, 'outside the range']]),
   C('has period {m:90deg}. Find b', [1, 2, 3, 4, 5, 6, 8].find((b) => Math.abs(period((x) => 3 * sin(b * x)) - 90) < 1e-9)!, id, [[270, 'subtracted']]),
   C('How many solutions does {m:3 sin(4x)=1.5}', sol((x) => 3 * sin(4 * x), 1.5, 0, 360).length, id, [[2, 'several cycles'], [4, 'cycles']]),
-  C('Solve {m:tan x=-2} for', sol(tan, -2, -180, 180), dp1, [[-63.4, '180'], [[63.4, -116.6], 'value is negative']]),
-  C('Solve {m:cos x=-0.2} for {m:0deg<=x<=720deg}', sol(cos, -0.2, 0, 720), dp1, [[[101.5, 258.5], 'two more']]),
+  C('Solve {m:tan(x)=-2} for', sol(tan, -2, -180, 180), dp1, [[-63.4, '180'], [[63.4, -116.6], 'value is negative']]),
+  C('Solve {m:cos(x)=-0.2} for {m:0deg<=x<=720deg}', sol(cos, -0.2, 0, 720), dp1, [[[101.5, 258.5], 'two more']]),
 ];
 
 /** The exact-value questions: the key forms are evaluated as numbers and compared with the recomputed value. */
@@ -256,7 +256,7 @@ test('typical equivalent ways of typing a list of angles are accepted, and a par
   const key = ['53.1 or 126.9'];
   for (const ok of ['53.1 or 126.9', '126.9 or 53.1', '53.1, 126.9', '53.1 and 126.9', '53.1 126.9', 'x = 53.1 or x = 126.9', '53.1\u00b0 or 126.9\u00b0']) expect(matches(ok, key, 'value'), ok).toBe(true);
   for (const bad of ['53.1', '126.9', '53.1 or 126.8', '53.1 or 53.1 or 126.9']) expect(matches(bad, key, 'value'), bad).toBe(false);
-  const neg = questions(SOURCE).find((q) => q.raw.includes('Solve {m:cos x=-0.4} for {m:-180'))!.answers;
+  const neg = questions(SOURCE).find((q) => q.raw.includes('Solve {m:cos(x)=-0.4} for {m:-180'))!.answers;
   for (const ok of ['-113.6 or 113.6', '113.6 or -113.6', '-113.6, 113.6', '-113.6 and 113.6', '\u00b1113.6', '+-113.6', '+/-113.6']) expect(matches(ok, neg, 'value'), ok).toBe(true);
   for (const bad of ['113.6', '-113.6', '113.6 or 246.4']) expect(matches(bad, neg, 'value'), bad).toBe(false);
   const four = ['101.5 or 258.5 or 461.5 or 618.5'];
@@ -320,7 +320,7 @@ test('the exact-value table agrees with sine, cosine and tangent', () => {
   const table = /<table class="data">([\s\S]*?)<\/table>/.exec(SOURCE)?.[1] ?? '';
   const angles = [...(/<thead>([\s\S]*?)<\/thead>/.exec(table)?.[1] ?? '').matchAll(/\{m:(\d+)deg\}/g)].map((m) => Number(m[1]));
   expect(angles).toEqual([0, 30, 45, 60, 90]);
-  const rows = [...table.matchAll(/<tr><th scope="row">\{m:(sin|cos|tan) theta\}<\/th>([\s\S]*?)<\/tr>/g)];
+  const rows = [...table.matchAll(/<tr><th scope="row">\{m:(sin|cos|tan)\(theta\)\}<\/th>([\s\S]*?)<\/tr>/g)];
   expect(rows.length).toBe(3);
   let cells = 0;
   for (const [, name, rest] of rows) {
@@ -813,7 +813,7 @@ test('no two labels in a figure are closer than 4px, at phone width', async ({ p
     return out;
   });
   // text boxes are taller than their glyphs, so these pairs report 3px or less of gap (or a 1px overlap of two legend lines) while the ink is clear; every other pair must keep 4px
-  const allowed = [/\|P = \(−0\.866, 0\.5\) \+ y\|/, /\|1 \+ √3\/2\|/, /\|O \+ −1\|/, /\|2 \+ y\|/, /\|dashed: y = sin x \+ solid: y = sin 2x\|/, /\|3 \+ y\|/, /\|\(270°, −1\) \+ 270°\|/, /\|\(180°, −1\) \+ 180°\|/];
+  const allowed = [/\|P = \(−0\.866, 0\.5\) \+ y\|/, /\|1 \+ √3\/2\|/, /\|O \+ −1\|/, /\|2 \+ y\|/, /\|dashed: y = sin\(x\) \+ solid: y = sin\(2x\)\|/, /\|3 \+ y\|/, /\|\(270°, −1\) \+ 270°\|/, /\|\(180°, −1\) \+ 180°\|/];
   expect(close.filter((c) => !allowed.some((a) => a.test(c)))).toEqual([]);
 });
 
@@ -829,4 +829,23 @@ test('the exact-value multiple choice shows its options with the root sign and a
   const q = page.locator('.q[data-type="mc"]', { hasText: 'exact value of' }).first();
   const texts = (await q.locator('.mc-option').allInnerTexts()).map((x) => x.trim()).sort();
   expect(texts).toEqual(['1/2', '√2/2', '√3/2']);
+});
+
+// Brackets on every trig function (spec 3.3, B5, for all six functions). A sin, cos, tan, sec, cosec or cot followed by a
+// space (or by a power such as ^2 or &sup2;) and then an angle is unbracketed. An angle is a number, a bracket, theta, a
+// capital letter such as A, or x with an optional letter in front (kx). Prose words such as sine, cosine, tangent, "cos or"
+// and "cot in" never match. "cosec" is matched whole, so "cos" cannot match its start. The page and every figure's text are scanned.
+const UNBRACKETED_TRIG = /\b(sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)? +(?=[0-9(\u03b8]|[a-z]?x\b|theta\b|[A-Z]\b)|\b(?:sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)(?=[0-9\u03b8]|[a-z]?x\b|theta\b)/g;
+const unbracketedTrigSnippets = (text: string) => [...text.matchAll(UNBRACKETED_TRIG)].map((m) => text.slice(Math.max(0, (m.index ?? 0) - 25), (m.index ?? 0) + 35));
+
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/trig-graphs.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  expect([...unbracketedTrigSnippets(SOURCE), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+test('the bracket guard catches each of the six functions, and passes their bracketed and prose forms', () => {
+  expect(unbracketedTrigSnippets('sin x, cos A, tan 2x, sec x, cosec theta, cot A').length).toBe(6);
+  expect(unbracketedTrigSnippets('sin(x), cos(A), tan^2(2x), sec(x), cosec^2(theta), cot(A), sine, cosine, cosec or cot')).toEqual([]);
 });
