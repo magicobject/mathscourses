@@ -52,7 +52,7 @@ export const TERMS = [
     def: 'One of the numbers that make up a vector: how far it goes along each axis.',
     example: [
       'The vector ' + col(3, -2) + ' has x-component 3 and y-component {m:-2}.',
-      'A vector of magnitude 10 at {m:30deg} above the x-axis has components {m:10 cos 30deg = 8.66} across and {m:10 sin 30deg = 5} up.',
+      'A vector of magnitude 10 at {m:30deg} above the x-axis has components {m:10 cos(30deg) = 8.66} across and {m:10 sin(30deg) = 5} up.',
     ],
     watch: 'Components can be negative. A negative x-component means the vector points to the left.',
     flip: 'Use Pythagoras on the components to find the {term:magnitude}.',
@@ -93,11 +93,11 @@ export const TERMS = [
     id: 'direction-of-a-vector', term: 'Direction of a vector', strand: 'al-vectors', level: 'Y1', aka: ['angle of a vector'],
     def: 'The way a vector points, usually given as the angle it makes with the positive x-axis, measured anticlockwise.',
     example: [
-      col(3, 4) + ': {m:tan theta = frac(4, 3)}, so {m:theta = 53.1deg} to 1 decimal place.',
+      col(3, 4) + ': {m:tan(theta) = frac(4, 3)}, so {m:theta = 53.1deg} to 1 decimal place.',
       col(-3, -4) + ' points into the lower left. The calculator gives {m:53.1deg}. The direction is {m:180deg + 53.1deg = 233.1deg}.',
     ],
     watch: 'Sketch the vector before you use inverse tangent. The calculator cannot tell which quadrant the vector is in.',
-    flip: 'Given a magnitude and a direction, the components are {m:abs(a) cos theta} across and {m:abs(a) sin theta} up.',
+    flip: 'Given a magnitude and a direction, the components are {m:abs(a) cos(theta)} across and {m:abs(a) sin(theta)} up.',
     see: ['component', 'magnitude'],
   },
   {
@@ -271,7 +271,7 @@ export const TERMS = [
     id: 'direction-angle', term: 'Angle between a vector and an axis', strand: 'al-vectors', level: 'Y2', aka: ['direction of a 3D vector', 'direction angle', 'angle with the x-axis'],
     def: 'The angle a non-zero vector makes with the positive x-axis, y-axis or z-axis. It is between 0 and 180 degrees. Not needed for the OCR A specification.',
     example: [
-      'For {m:a = 2i + 2j + k}: {m:abs(a) = 3}, so the angle with the x-axis has {m:cos alpha = frac(2, 3)}, and {m:alpha = 48.2deg} to 1 decimal place.',
+      'For {m:a = 2i + 2j + k}: {m:abs(a) = 3}, so the angle with the x-axis has {m:cos(alpha) = frac(2, 3)}, and {m:alpha = 48.2deg} to 1 decimal place.',
     ],
     watch: 'A negative component gives an angle bigger than {m:90deg}, because its cosine is negative. A calculator gives the right angle straight away for cosine.',
     see: ['magnitude', 'ijk-notation', 'direction-of-a-vector'],

@@ -17,9 +17,9 @@ export const TERMS = [
   {
     id: 'angle-of-inclination', term: 'Angle of inclination', strand: 'al-coordinate', level: 'Y1', aka: ['angle with the x-axis'],
     def: 'The angle a line makes with the positive x-axis, measured anticlockwise.',
-    example: 'A line with gradient 0.75 has {m:tan theta = 0.75}, so {m:theta = tan^(-1) 0.75 = 36.9deg} to 1 decimal place.',
+    example: 'A line with gradient 0.75 has {m:tan(theta) = 0.75}, so {m:theta = tan^(-1)(0.75) = 36.9deg} to 1 decimal place.',
     watch: 'A line that goes down to the right has a negative gradient, and your calculator gives a negative angle. Add 180 degrees to get the angle of inclination. Gradient {m:-1}: the calculator gives {m:-45deg}, so the angle of inclination is {m:-45deg + 180deg = 135deg}.',
-    flip: 'The gradient is the tangent of the angle: {m:m = tan theta}. The angle is the inverse tangent of the gradient.',
+    flip: 'The gradient is the tangent of the angle: {m:m = tan(theta)}. The angle is the inverse tangent of the gradient.',
     see: ['gradient'],
   },
   {
@@ -332,7 +332,7 @@ export const TERMS = [
     id: 'parametric-equations', term: 'Parametric equations', strand: 'al-coordinate', level: 'Y2', aka: ['parametric curve'],
     def: 'A pair of equations that give x and y separately, each using a third variable, the parameter.',
     example: [
-      '{m:x = 3 cos t}, {m:y = 3 sin t} for {m:0deg <= t < 360deg} is the circle {m:x^2 + y^2 = 9}, with centre the origin and radius 3.',
+      '{m:x = 3 cos(t)}, {m:y = 3 sin(t)} for {m:0deg <= t < 360deg} is the circle {m:x^2 + y^2 = 9}, with centre the origin and radius 3.',
       '{m:x = 2t}, {m:y = t^2} is the parabola {m:y = frac(x^2, 4)}.',
     ],
     watch: 'The values allowed for t decide how much of the curve you get. {m:x = 2t, y = t^2} for {m:0 <= t <= 3} is only the part of the parabola from (0, 0) to (6, 9).',
@@ -343,7 +343,7 @@ export const TERMS = [
     id: 'cartesian-equation', term: 'Cartesian equation', strand: 'al-coordinate', level: 'Y2', aka: ['cartesian form'],
     def: 'An equation connecting x and y directly, with no parameter.',
     example: 'From {m:x = 2t} and {m:y = t^2}: {m:t = frac(x, 2)}, so {m:y = frac(x^2, 4)}.',
-    watch: 'The Cartesian equation can describe more than the parametric equations do. {m:x = cos t, y = cos t} gives {m:y = x}, but the curve is only the part with {m:-1 <= x <= 1}. State any restriction on x or y.',
+    watch: 'The Cartesian equation can describe more than the parametric equations do. {m:x = cos(t), y = cos(t)} gives {m:y = x}, but the curve is only the part with {m:-1 <= x <= 1}. State any restriction on x or y.',
     see: ['parametric-equations', 'eliminate-parameter'],
   },
   {
@@ -351,7 +351,7 @@ export const TERMS = [
     def: 'Remove the parameter from a pair of parametric equations to get one equation in x and y.',
     example: [
       'Make t the subject of one equation and substitute it into the other. Try {m:x = 2t + 1}, {m:y = t^2}: {m:t = frac(x - 1, 2)}, so {m:y = frac((x - 1)^2, 4)}.',
-      'For equations with sin t and cos t, use {m:sin^2 t + cos^2 t = 1}. From {m:x = 3 cos t}, {m:y = 3 sin t}: {m:x^2 + y^2 = 9(cos^2 t + sin^2 t) = 9}.',
+      'For equations with sin(t) and cos(t), use {m:sin^2(t) + cos^2(t) = 1}. From {m:x = 3 cos(t)}, {m:y = 3 sin(t)}: {m:x^2 + y^2 = 9(cos^2(t) + sin^2(t)) = 9}.',
     ],
     watch: 'Square and substitute with care. Squaring can add values that the original curve does not have, so check the range of x and y.',
     see: ['parametric-equations', 'cartesian-equation', 'parameter'],
@@ -378,9 +378,9 @@ export const TERMS = [
   {
     id: 'ellipse', term: 'Ellipse', strand: 'al-coordinate', level: 'Y2', aka: ['oval', 'stretched circle'],
     def: 'A stretched circle, with an oval shape. With its centre at the origin its equation is x^2/p^2 + y^2/q^2 = 1, where p and q are positive.',
-    example: 'The equations {m:x = 4 cos t}, {m:y = 3 sin t} give {m:frac(x^2, 16) + frac(y^2, 9) = 1}, an ellipse that is 8 wide and 6 tall.',
-    watch: 'This is an Extra in this book. Edexcel and MEI name the circle in parametric form, and no board names the ellipse. The method with {m:sin^2 t + cos^2 t = 1} is the same as for the circle. If p and q are equal, the ellipse is a circle.',
-    flip: 'Stretch a circle in one direction and you get an ellipse: {m:x = p cos t}, {m:y = q sin t} comes from {m:x = cos t}, {m:y = sin t} by stretching.',
+    example: 'The equations {m:x = 4 cos(t)}, {m:y = 3 sin(t)} give {m:frac(x^2, 16) + frac(y^2, 9) = 1}, an ellipse that is 8 wide and 6 tall.',
+    watch: 'This is an Extra in this book. Edexcel and MEI name the circle in parametric form, and no board names the ellipse. The method with {m:sin^2(t) + cos^2(t) = 1} is the same as for the circle. If p and q are equal, the ellipse is a circle.',
+    flip: 'Stretch a circle in one direction and you get an ellipse: {m:x = p cos(t)}, {m:y = q sin(t)} comes from {m:x = cos(t)}, {m:y = sin(t)} by stretching.',
     see: ['parametric-equations', 'circle', 'pythagorean-identity'],
   },
   {
