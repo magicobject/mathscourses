@@ -6,7 +6,7 @@ export const TERMS = [
     id: 'sine', term: 'Sine (sin)', strand: 'al-trigonometry', level: 'Y1',
     def: 'In a right-angled triangle, the opposite side divided by the hypotenuse. For any angle, the y-coordinate of the matching point on the unit circle.',
     example: [
-      'A right-angled triangle has a 30&deg; angle and hypotenuse 10. The side opposite the angle is 10 &times; sin(30 degrees) = 5, because {m:sin(30deg)=frac(1,2)}.',
+      'A right-angled triangle has a 30&deg; angle and hypotenuse 10. The side opposite the angle is 10 &times; sin(30&deg;) = 5, because {m:sin(30deg)=frac(1,2)}.',
       'On the {term:unit-circle}, the point at 150&deg; has y-coordinate {m:sin(150deg)=frac(1,2)}. The sine of an obtuse angle is still positive.',
     ],
     watch: 'Sine needs an angle after it: write {m:sin(x)}, never sin on its own. Check your calculator is in degrees or in radians to match the question. {m:sin^2(x)} means {m:(sin(x))^2}.',
@@ -18,7 +18,7 @@ export const TERMS = [
     id: 'cosine', term: 'Cosine (cos)', strand: 'al-trigonometry', level: 'Y1',
     def: 'In a right-angled triangle, the adjacent side divided by the hypotenuse. For any angle, the x-coordinate of the matching point on the unit circle.',
     example: [
-      'A right-angled triangle has a 60&deg; angle and hypotenuse 8. The side next to the angle is 8 &times; cos(60 degrees) = 4, because {m:cos(60deg)=frac(1,2)}.',
+      'A right-angled triangle has a 60&deg; angle and hypotenuse 8. The side next to the angle is 8 &times; cos(60&deg;) = 4, because {m:cos(60deg)=frac(1,2)}.',
       'On the {term:unit-circle}, the point at 120&deg; has x-coordinate {m:cos(120deg)=-frac(1,2)}. Cosine is negative for angles between 90&deg; and 270&deg;.',
     ],
     watch: 'The graph of cosine is the graph of {term:sine} moved 90&deg; to the left, so {m:cos(x)=sin(x+90deg)}. Sine starts at 0 and cosine starts at 1. Do not mix them up.',
