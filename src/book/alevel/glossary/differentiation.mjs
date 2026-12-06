@@ -371,7 +371,7 @@ export const TERMS = [
     term: 'derivatives of sec, cosec and cot',
     strand: 'al-differentiation',
     level: 'Y2',
-    def: 'In radians, the derivative of secant(x) is sec(x) tan(x), the derivative of cosecant(x) is minus cosec(x) cot(x), and the derivative of cotangent(x) is minus cosec&sup2;(x).',
+    def: 'In radians, the derivative of secant of x is sec(x) tan(x), the derivative of cosecant of x is minus cosec(x) cot(x), and the derivative of cotangent of x is minus cosec&sup2;(x).',
     example: ['{m:frac(d, dx)(sec(x))=sec(x) tan(x)}, {m:frac(d, dx)(cosec(x))=-cosec(x) cot(x)} and {m:frac(d, dx)(cot(x))=-cosec^2(x)}, wherever the function exists.', 'For {m:y=sec(2x)}, {m:frac(dy, dx)=2 sec(2x) tan(2x)}.'],
     watch: 'The three functions that start with "co" (cosine, cosecant, cotangent) all have a minus sign in their derivatives. For secant, cosecant and cotangent of kx, multiply by k.',
     see: ['secant-function', 'cosecant-function', 'cotangent-function', 'derivative-of-tan', 'quotient-rule'],

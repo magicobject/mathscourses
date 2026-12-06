@@ -33,13 +33,13 @@ A review of every question found no wrong answers. A spot-check confirmed Q15, Q
 - **Q59 (exam-style).** Rung 2 of the "Help, I'm stuck!" ladder gives the intermediate equation `6 sin²x − sin x − 1 = 0`, which is the step the method mark is for. Change rung 2 to "Rearrange into a quadratic in sin x, then factorise". The ladder stays, because every question must have one (docs/book-authoring.md).
 - **Q61.** No change. "Do not divide by sin x" is the lesson the question teaches, and the student only sees it if they ask for help.
 
-### 3.3 Brackets on every trig function (phase 2, owner decision 7 Dec 2026)
+### 3.3 Brackets on every trig function (phase 2, owner decision 6 Dec 2026)
 
 C1, C2, Q8, Q50, Q56 and Q59 shipped in PR #41. This section is the next change.
 
 The owner wants every trig function to take its angle in brackets, so `3 sin x cos x` is never misread. The worked solution to Q62 (Ravi, `sin x=3 sin x cos x`) is the example that prompted it. It applies to every trig function on this page. The other A-level pages follow later, one PR per page, using this section as the rule.
 
-**B1. The rule.** Wherever `sin`, `cos`, `tan`, `sec`, `cosec` or `cot` is applied to an angle, the angle goes in round brackets. That includes powers and inverses. (sec, cosec and cot were added on 7 Dec 2026; see section 6.)
+**B1. The rule.** Wherever `sin`, `cos`, `tan`, `sec`, `cosec` or `cot` is applied to an angle, the angle goes in round brackets. That includes powers and inverses. (sec, cosec and cot were added on 6 Dec 2026; see section 6.)
 
 | Before | After |
 |---|---|
@@ -89,11 +89,11 @@ It does not apply to the words "sine", "cosine" and "tangent" written out in pro
 - Option order. `book.mjs` already shuffles multiple-choice options on screen (line 308), so the source order does not matter.
 - Changing how the answer checker matches "1.000". It already accepts `1.000`, `1.0` and `1` for a key of `1`.
 
-## 6. Decisions (owner, 7 Dec 2026)
+## 6. Decisions (owner, 6 Dec 2026)
 
 - **Q1.** The phrase becomes: "true for every angle, except angles where one side has no value, such as 90° where tan has no value" (the maths check asked for "where one side has no value", so the wording also covers sin x / tan x at 0° and 180°). Use this in C1 and C2. Q56's stem uses the matching form.
 - **Q2.** Q56 uses the format "which statement fails, and at which angle?".
-- **Q3 (7 Dec 2026): sec, cosec and cot also take brackets.** Rule B1 covers them, and the glossary, the trig triangles page and the trig identities guard follow it.
+- **Q3 (6 Dec 2026): sec, cosec and cot also take brackets.** Rule B1 covers them, and the glossary, the trig triangles page and the trig identities guard follow it.
 
 ## 7. Process and gates
 
