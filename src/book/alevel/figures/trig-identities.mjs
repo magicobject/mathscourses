@@ -290,7 +290,7 @@ export const FIGURES = {
     mark(p, id, { name: 's2', x: 280, y: 0.5, text: `280${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = cos(x + 20 degrees) from 0 degrees to 360 degrees, cut by the line y = 0.5 at two points',
+      title: 'The graph of y = cos(x + 20) from 0 degrees to 360 degrees, cut by the line y = 0.5 at two points',
       desc: `The cosine wave moved 20${DEG} to the left, drawn from 0${DEG} to 360${DEG}. It starts a little below its highest point, because the highest point is at -20${DEG}. A dashed horizontal line, labelled y = 0.5, cuts the wave at two marked points: (40${DEG}, 0.5) on the way down and (280${DEG}, 0.5) on the way up.`,
     });
   },
@@ -367,7 +367,7 @@ export const FIGURES = {
     level(p, id, { name: 'k', y: 0.6, text: 'y = 0.6', at: 380 });
     return finish(p, {
       id,
-      title: 'The graph of y = cos(x - 50 degrees) from 0 degrees to 360 degrees, with a dashed horizontal line at height 0.6',
+      title: 'The graph of y = cos(x - 50) from 0 degrees to 360 degrees, with a dashed horizontal line at height 0.6',
       desc: `A cosine wave moved 50${DEG} to the right, drawn from 0${DEG} to 360${DEG}. It starts below its highest point, because the highest point is at 50${DEG}. A dashed horizontal line, labelled y = 0.6, meets the wave at two points.`,
     });
   },
