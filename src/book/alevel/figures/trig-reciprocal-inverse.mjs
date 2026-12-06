@@ -253,9 +253,9 @@ export const FIGURES = {
   'trig-reciprocal-inverse-triangle': () => {
     const id = 'trig-reciprocal-inverse-triangle';
     const p = sketch(id, { xmin: -1.5, xmax: 5.5, ymin: -1.2, ymax: 4, rows: 3, equal: true });
-    keyRow(p, id, 0, '', `cos ${THETA} = 4/5, sec ${THETA} = 5/4`);
-    keyRow(p, id, 1, '', `sin ${THETA} = 3/5, cosec ${THETA} = 5/3`);
-    keyRow(p, id, 2, '', `tan ${THETA} = 3/4, cot ${THETA} = 4/3`);
+    keyRow(p, id, 0, '', `cos(${THETA}) = 4/5, sec(${THETA}) = 5/4`);
+    keyRow(p, id, 1, '', `sin(${THETA}) = 3/5, cosec(${THETA}) = 5/3`);
+    keyRow(p, id, 2, '', `tan(${THETA}) = 3/4, cot(${THETA}) = 4/3`);
     seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: 4, y2: 0, text: '4' });
     seg(p, id, { name: 'opp', x1: 4, y1: 0, x2: 4, y2: 3, text: '3' });
     seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: 4, y2: 3, text: '5' });
@@ -264,16 +264,16 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A right-angled triangle with sides 4, 3 and 5, and the angle theta at the origin',
-      desc: `A right-angled triangle. Its base runs along the x-axis from the origin to the point (4, 0) and is labelled 4. Its upright side runs from (4, 0) up to the point (4, 3) and is labelled 3. Its longest side, the hypotenuse, runs from the origin to (4, 3) and is labelled 5. The angle ${THETA} is at the origin, between the base and the hypotenuse, marked with a small dashed arc. The key above the triangle gives the three ratios and their reciprocals: cos ${THETA} = 4/5 and sec ${THETA} = 5/4, sin ${THETA} = 3/5 and cosec ${THETA} = 5/3, tan ${THETA} = 3/4 and cot ${THETA} = 4/3.`,
+      desc: `A right-angled triangle. Its base runs along the x-axis from the origin to the point (4, 0) and is labelled 4. Its upright side runs from (4, 0) up to the point (4, 3) and is labelled 3. Its longest side, the hypotenuse, runs from the origin to (4, 3) and is labelled 5. The angle ${THETA} is at the origin, between the base and the hypotenuse, marked with a small dashed arc. The key above the triangle gives the three ratios and their reciprocals: cos(${THETA}) = 4/5 and sec(${THETA}) = 5/4, sin(${THETA}) = 3/5 and cosec(${THETA}) = 5/3, tan(${THETA}) = 3/4 and cot(${THETA}) = 4/3.`,
     });
   },
 
-  // ---- 2. y = sec x and y = cos x ----
+  // ---- 2. y = sec(x) and y = cos(x) ----
   'trig-reciprocal-inverse-sec': () => {
     const id = 'trig-reciprocal-inverse-sec';
     const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = sec x');
-    keyRow(p, id, 1, 'curve-b', 'y = cos x');
+    keyRow(p, id, 0, 'curve', 'y = sec(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = cos(x)');
     draw(p, id, [{ name: 'f', fn: secD, from: 0, to: 360 }, { name: 'g', cls: 'curve-b', fn: cosD, from: 0, to: 360 }]);
     vlevel(p, id, { name: 'v1', x: 90, text: `x = 90${DEG}`, at: 3.4 });
     vlevel(p, id, { name: 'v2', x: 270, text: `x = 270${DEG}`, at: 3.4 });
@@ -282,17 +282,17 @@ export const FIGURES = {
     mark(p, id, { name: 'm3', x: 360, y: 1, text: `(360${DEG}, 1)` });
     return finish(p, {
       id,
-      title: 'The graph of y = sec x from 0 degrees to 360 degrees, drawn with y = cos x, with vertical asymptotes at 90 degrees and 270 degrees',
-      desc: `Two graphs from 0${DEG} to 360${DEG}. The dashed wave is y = cos x. The solid curve is y = sec x, in three pieces. Dashed vertical lines, labelled x = 90${DEG} and x = 270${DEG}, are asymptotes, where cos x = 0 and sec x does not exist. The first piece starts at the marked point (0${DEG}, 1) and rises towards the asymptote at 90${DEG}. The middle piece is a bowl that opens downwards, with its highest point at the marked point (180${DEG}, -1). The last piece comes down from the asymptote at 270${DEG} to the marked point (360${DEG}, 1). Wherever cos x is 1 or -1, sec x touches the wave. There is no part of the sec curve between -1 and 1.`,
+      title: 'The graph of y = sec(x) from 0 degrees to 360 degrees, drawn with y = cos(x), with vertical asymptotes at 90 degrees and 270 degrees',
+      desc: `Two graphs from 0${DEG} to 360${DEG}. The dashed wave is y = cos(x). The solid curve is y = sec(x), in three pieces. Dashed vertical lines, labelled x = 90${DEG} and x = 270${DEG}, are asymptotes, where cos(x) = 0 and sec(x) does not exist. The first piece starts at the marked point (0${DEG}, 1) and rises towards the asymptote at 90${DEG}. The middle piece is a bowl that opens downwards, with its highest point at the marked point (180${DEG}, -1). The last piece comes down from the asymptote at 270${DEG} to the marked point (360${DEG}, 1). Wherever cos(x) is 1 or -1, sec(x) touches the wave. There is no part of the sec curve between -1 and 1.`,
     });
   },
 
-  // ---- 3. y = cosec x and y = sin x ----
+  // ---- 3. y = cosec(x) and y = sin(x) ----
   'trig-reciprocal-inverse-cosec': () => {
     const id = 'trig-reciprocal-inverse-cosec';
     const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = cosec x');
-    keyRow(p, id, 1, 'curve-b', 'y = sin x');
+    keyRow(p, id, 0, 'curve', 'y = cosec(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = sin(x)');
     draw(p, id, [{ name: 'f', fn: cosecD, from: 0, to: 360 }, { name: 'g', cls: 'curve-b', fn: sinD, from: 0, to: 360 }]);
     vlevel(p, id, { name: 'v1', x: 180, text: `x = 180${DEG}`, at: 3.4 });
     vlevel(p, id, { name: 'v2', x: 360, text: `x = 360${DEG}`, at: 3.4 });
@@ -300,16 +300,16 @@ export const FIGURES = {
     mark(p, id, { name: 'm2', x: 270, y: -1, text: `(270${DEG}, -1)` });
     return finish(p, {
       id,
-      title: 'The graph of y = cosec x from 0 degrees to 360 degrees, drawn with y = sin x, with vertical asymptotes at 0, 180 and 360 degrees',
-      desc: `Two graphs from 0${DEG} to 360${DEG}. The dashed wave is y = sin x. The solid curve is y = cosec x, in two pieces. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. These are where sin x = 0 and cosec x does not exist. The first piece is a bowl that opens upwards between 0${DEG} and 180${DEG}, with its lowest point at the marked point (90${DEG}, 1). The second piece is a bowl that opens downwards between 180${DEG} and 360${DEG}, with its highest point at the marked point (270${DEG}, -1). Where sin x is 1 or -1, cosec x touches the wave. There is no part of the cosec curve between -1 and 1.`,
+      title: 'The graph of y = cosec(x) from 0 degrees to 360 degrees, drawn with y = sin(x), with vertical asymptotes at 0, 180 and 360 degrees',
+      desc: `Two graphs from 0${DEG} to 360${DEG}. The dashed wave is y = sin(x). The solid curve is y = cosec(x), in two pieces. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. These are where sin(x) = 0 and cosec(x) does not exist. The first piece is a bowl that opens upwards between 0${DEG} and 180${DEG}, with its lowest point at the marked point (90${DEG}, 1). The second piece is a bowl that opens downwards between 180${DEG} and 360${DEG}, with its highest point at the marked point (270${DEG}, -1). Where sin(x) is 1 or -1, cosec(x) touches the wave. There is no part of the cosec curve between -1 and 1.`,
     });
   },
 
-  // ---- 4. y = cot x ----
+  // ---- 4. y = cot(x) ----
   'trig-reciprocal-inverse-cot': () => {
     const id = 'trig-reciprocal-inverse-cot';
     const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 1, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = cot x');
+    keyRow(p, id, 0, 'curve', 'y = cot(x)');
     draw(p, id, [{ name: 'f', fn: cotD, from: 0, to: 360 }]);
     vlevel(p, id, { name: 'v1', x: 180, text: `x = 180${DEG}`, at: 3.4 });
     vlevel(p, id, { name: 'v2', x: 360, text: `x = 360${DEG}`, at: 3.4 });
@@ -318,16 +318,16 @@ export const FIGURES = {
     mark(p, id, { name: 'm3', x: 135, y: -1, text: `(135${DEG}, -1)` });
     return finish(p, {
       id,
-      title: 'The graph of y = cot x from 0 degrees to 360 degrees, with vertical asymptotes at 0, 180 and 360 degrees',
-      desc: `The graph of y = cot x from 0${DEG} to 360${DEG}, in two pieces that each fall from left to right. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. In the first piece the curve comes down from far above, passes through the marked point (45${DEG}, 1), crosses the x-axis at the marked point (90${DEG}, 0), passes through the marked point (135${DEG}, -1) and goes down towards the asymptote at 180${DEG}. The second piece is the same shape, 180${DEG} further to the right.`,
+      title: 'The graph of y = cot(x) from 0 degrees to 360 degrees, with vertical asymptotes at 0, 180 and 360 degrees',
+      desc: `The graph of y = cot(x) from 0${DEG} to 360${DEG}, in two pieces that each fall from left to right. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. In the first piece the curve comes down from far above, passes through the marked point (45${DEG}, 1), crosses the x-axis at the marked point (90${DEG}, 0), passes through the marked point (135${DEG}, -1) and goes down towards the asymptote at 180${DEG}. The second piece is the same shape, 180${DEG} further to the right.`,
     });
   },
 
-  // ---- 5. sec x = 2: the line y = 2 cuts the graph at 60 and 300 ----
+  // ---- 5. sec(x) = 2: the line y = 2 cuts the graph at 60 and 300 ----
   'trig-reciprocal-inverse-sec-solve': () => {
     const id = 'trig-reciprocal-inverse-sec-solve';
     const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = sec x');
+    keyRow(p, id, 0, 'curve', 'y = sec(x)');
     keyRow(p, id, 1, 'guide', 'y = 2');
     draw(p, id, [{ name: 'f', fn: secD, from: 0, to: 360 }]);
     level(p, id, { name: 'k', y: 2, text: 'y = 2', at: 380 });
@@ -335,17 +335,17 @@ export const FIGURES = {
     mark(p, id, { name: 's2', x: 300, y: 2, text: `300${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = sec x from 0 degrees to 360 degrees, cut by the line y = 2 at two points',
-      desc: `The graph of y = sec x from 0${DEG} to 360${DEG}, in three pieces, with asymptotes at 90${DEG} and 270${DEG}. A dashed horizontal line, labelled y = 2, cuts the curve at two marked points: (60${DEG}, 2) on the first piece and (300${DEG}, 2) on the last piece. These two angles are the solutions of sec x = 2 between 0${DEG} and 360${DEG}. The middle piece lies below -1, so the line y = 2 does not meet it.`,
+      title: 'The graph of y = sec(x) from 0 degrees to 360 degrees, cut by the line y = 2 at two points',
+      desc: `The graph of y = sec(x) from 0${DEG} to 360${DEG}, in three pieces, with asymptotes at 90${DEG} and 270${DEG}. A dashed horizontal line, labelled y = 2, cuts the curve at two marked points: (60${DEG}, 2) on the first piece and (300${DEG}, 2) on the last piece. These two angles are the solutions of sec(x) = 2 between 0${DEG} and 360${DEG}. The middle piece lies below -1, so the line y = 2 does not meet it.`,
     });
   },
 
-  // ---- 6. y = arcsin x is the reflection of y = sin x (restricted) in y = x ----
+  // ---- 6. y = arcsin x is the reflection of y = sin(x) (restricted) in y = x ----
   'trig-reciprocal-inverse-arcsin': () => {
     const id = 'trig-reciprocal-inverse-arcsin';
     const p = sketch(id, { xmin: -2.2, xmax: 2.2, ymin: -2.2, ymax: 2.2, rows: 3, equal: true });
     keyRow(p, id, 0, 'curve', 'y = arcsin x');
-    keyRow(p, id, 1, 'curve-b', 'y = sin x, restricted');
+    keyRow(p, id, 1, 'curve-b', 'y = sin(x), restricted');
     keyRow(p, id, 2, 'line', 'y = x');
     draw(p, id, [{ name: 'inv', fn: arcsinF, from: -1, to: 1 }, { name: 'orig', cls: 'curve-b', fn: Math.sin, from: -Math.PI / 2, to: Math.PI / 2 }]);
     seg(p, id, { name: 'diag', x1: -2, y1: -2, x2: 2, y2: 2, text: '' });
@@ -356,16 +356,16 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = arcsin x, the reflection of the restricted sine curve in the line y = x',
-      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = sin x for x from -${PI}/2 to ${PI}/2. The solid curve is y = arcsin x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The dashed curve has the marked end points (${PI}/2, 1) and (-${PI}/2, -1). The solid curve has the marked end points (1, ${PI}/2) and (-1, -${PI}/2). The solid curve is steepest at its two ends and passes through the origin.`,
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = sin(x) for x from -${PI}/2 to ${PI}/2. The solid curve is y = arcsin x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The dashed curve has the marked end points (${PI}/2, 1) and (-${PI}/2, -1). The solid curve has the marked end points (1, ${PI}/2) and (-1, -${PI}/2). The solid curve is steepest at its two ends and passes through the origin.`,
     });
   },
 
-  // ---- 7. y = arccos x is the reflection of y = cos x (restricted) in y = x ----
+  // ---- 7. y = arccos x is the reflection of y = cos(x) (restricted) in y = x ----
   'trig-reciprocal-inverse-arccos': () => {
     const id = 'trig-reciprocal-inverse-arccos';
     const p = sketch(id, { xmin: -1.6, xmax: 3.6, ymin: -1.6, ymax: 3.6, rows: 3, equal: true });
     keyRow(p, id, 0, 'curve', 'y = arccos x');
-    keyRow(p, id, 1, 'curve-b', 'y = cos x, restricted');
+    keyRow(p, id, 1, 'curve-b', 'y = cos(x), restricted');
     keyRow(p, id, 2, 'line', 'y = x');
     draw(p, id, [{ name: 'inv', fn: arccosF, from: -1, to: 1 }, { name: 'orig', cls: 'curve-b', fn: Math.cos, from: 0, to: Math.PI }]);
     seg(p, id, { name: 'diag', x1: -1.5, y1: -1.5, x2: 3.5, y2: 3.5, text: '' });
@@ -375,7 +375,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = arccos x, the reflection of the restricted cosine curve in the line y = x',
-      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = cos x for x from 0 to ${PI}. The solid curve is y = arccos x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The solid curve falls from the marked point (-1, ${PI}) through the marked point (0, ${PI}/2) to the marked point (1, 0). It lies entirely above the x-axis, between heights 0 and ${PI}.`,
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = cos(x) for x from 0 to ${PI}. The solid curve is y = arccos x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The solid curve falls from the marked point (-1, ${PI}) through the marked point (0, ${PI}/2) to the marked point (1, 0). It lies entirely above the x-axis, between heights 0 and ${PI}.`,
     });
   },
 
@@ -400,13 +400,13 @@ export const FIGURES = {
   'trig-reciprocal-inverse-q-sec-line': () => {
     const id = 'trig-reciprocal-inverse-q-sec-line';
     const p = sketch(id, { xmin: -70, xmax: 400, ymin: -4.2, ymax: 4.2, rows: 1, height: 540 });
-    keyRow(p, id, 0, 'curve', 'y = sec x');
+    keyRow(p, id, 0, 'curve', 'y = sec(x)');
     draw(p, id, [{ name: 'f', fn: secD, from: 0, to: 360 }]);
     level(p, id, { name: 'k', y: -3, text: 'y = -3', at: 380 });
     return finish(p, {
       id,
-      title: 'The graph of y = sec x from 0 degrees to 360 degrees, with a dashed horizontal line at height -3',
-      desc: `The graph of y = sec x from 0${DEG} to 360${DEG}, in three pieces. A dashed horizontal line, labelled y = -3, is drawn below the x-axis. The middle piece of the curve is a bowl that opens downwards, and the line crosses the curve where the bowl reaches that height.`,
+      title: 'The graph of y = sec(x) from 0 degrees to 360 degrees, with a dashed horizontal line at height -3',
+      desc: `The graph of y = sec(x) from 0${DEG} to 360${DEG}, in three pieces. A dashed horizontal line, labelled y = -3, is drawn below the x-axis. The middle piece of the curve is a bowl that opens downwards, and the line crosses the curve where the bowl reaches that height.`,
     });
   },
 

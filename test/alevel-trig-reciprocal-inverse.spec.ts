@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Reciprocal and inverse trigonometric functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (equations are solved by scanning the interval for
@@ -119,7 +120,7 @@ function sameValue(x: string, y: string, tol = 1e-9, ordered = false): boolean {
   return a.length === b.length && a.every((v, i) => close(v, b[i], tol));
 }
 
-// an algebra key such as (x+6)/3 or cosec^2x, evaluated at a value of x (for f^(-1) the unit is plain; for trig it is degrees)
+// an algebra key such as (x+6)/3 or cosec^2(x), evaluated at a value of x (for f^(-1) the unit is plain; for trig it is degrees)
 function evalAlg(expr: string, x: number): number {
   const s = expr.replace(/\s+/g, '').replace(/\^/g, '**').replace(/(\d|\))(?=x|\()/g, '$1*');
   if (!/^[\dx.+\-*/()]*$/.test(s)) throw new Error(`cannot read "${expr}"`);
@@ -165,8 +166,8 @@ const finvWrong = (x: number) => (x - 6) / 3;
 // the unknown of each question of the page: the key is recomputed from the question's own numbers
 const CHECKS: Check[] = [
   // ----- warm-up and recap -----
-  { find: 'acute and sin theta=0.6', answer: cleanStr(Math.sqrt(1 - 0.6 ** 2)), slips: [{ value: cleanStr(1 - 0.6 ** 2), says: /That is cos\^2 theta/ }, { value: cleanStr(1 - 0.6), says: /worked out 1-0\.6.*squares/ }] },
-  { find: 'Solve tan x=1 for', answer: listX((x) => T(x) - 1, 0, 360), slips: [{ value: '45', says: /one solution/ }, { value: typedList([45, 180 - 45]), says: /180deg-45deg.*pair for sine/ }] },
+  { find: 'acute and sin(theta)=0.6', answer: cleanStr(Math.sqrt(1 - 0.6 ** 2)), slips: [{ value: cleanStr(1 - 0.6 ** 2), says: /That is cos\^2\(theta\)/ }, { value: cleanStr(1 - 0.6), says: /worked out 1-0\.6.*squares/ }] },
+  { find: 'Solve tan(x)=1 for', answer: listX((x) => T(x) - 1, 0, 360), slips: [{ value: '45', says: /one solution/ }, { value: typedList([45, 180 - 45]), says: /180deg-45deg.*pair for sine/ }] },
   { find: 'f(x)=3x-6. Find f^(-1)(x)', target: (x) => (x + 6) / 3, at: [-4, -1, 0, 2.5, 9], slips: [{ value: 'x/3-2', fn: finvWrong, says: /subtracted 6/ }, { value: '3x+6', fn: (x) => 3 * x + 6, says: /multiplied by 3/ }] },
   { find: 'Write down the exact value of cos(60deg)', answer: cleanStr(C(60)), slips: [{ value: '0.866', says: /That is sin\(60deg\)/ }] },
   { find: 'Find the reciprocal of frac(2, 5)', answer: String(1 / (2 / 5)), slips: [{ value: '2/5', says: /That is the number itself/ }] },
@@ -176,24 +177,24 @@ const CHECKS: Check[] = [
   { find: 'exact value of cot(135deg)', answer: cleanStr(COT(135)), slips: [{ value: '1', says: /size but not the sign/ }] },
   { find: 'find sec(40deg)', answer: String(Math.round(SEC(40) * 100) / 100), slips: [{ value: String(t3(C(40))), says: /That is cos\(40deg\)/ }, { value: String(t3(CSC(40))), says: /used sine/ }, { value: String(t3(1 / Math.cos(40))), says: /radian mode/ }] },
   // ----- 2. graphs of sec, cosec and cot -----
-  { find: 'smallest positive value of x, in degrees, where the graph of y=sec x', answer: String(Math.round(sols(C, 1, 360)[0])), slips: [{ value: '0', says: /cosine is 1.*point there/ }, { value: '180', says: /cosine is -1.*exists/ }] },
+  { find: 'smallest positive value of x, in degrees, where the graph of y=sec(x)', answer: String(Math.round(sols(C, 1, 360)[0])), slips: [{ value: '0', says: /cosine is 1.*point there/ }, { value: '180', says: /cosine is -1.*exists/ }] },
   { find: 'lowest point on the piece between', answer: String(clean(Math.min(...Array.from({ length: 1799 }, (_, i) => CSC(0.1 * (i + 1)))))), slips: [{ value: '0', says: /never gets as low as 0/ }, { value: String(clean(Math.max(...Array.from({ length: 1799 }, (_, i) => CSC(180 + 0.1 * (i + 1)))))), says: /highest point of the other piece/ }] },
-  { find: 'period of y=cot x', answer: String(Array.from({ length: 360 }, (_, i) => i + 1).find((p) => [10, 33, 71, 123, 250].every((x) => close(COT(x + p), COT(x), 1e-7)))), slips: [{ value: '360', says: /period of sec and cosec/ }] },
+  { find: 'period of y=cot(x)', answer: String(Array.from({ length: 360 }, (_, i) => i + 1).find((p) => [10, 33, 71, 123, 250].every((x) => close(COT(x + p), COT(x), 1e-7)))), slips: [{ value: '360', says: /period of sec and cosec/ }] },
   { find: 'turning point at x=270deg', answer: cleanStr(CSC(270)), slips: [{ value: '1', says: /size but not the sign/ }] },
-  { find: 'crosses the x-axis once between', answer: String(Math.round(sols(COT, 1, 179)[0])), slips: [{ value: '0', says: /asymptote at x=0deg/ }, { value: '180', says: /asymptote at x=180deg/ }, { value: '45', says: /where cot x=1/ }] },
+  { find: 'crosses the x-axis once between', answer: String(Math.round(sols(COT, 1, 179)[0])), slips: [{ value: '0', says: /asymptote at x=0deg/ }, { value: '180', says: /asymptote at x=180deg/ }, { value: '45', says: /where cot\(x\)=1/ }] },
   // ----- 3. two new identities -----
-  { find: 'tan theta=frac(5, 12)', answer: String(Math.sqrt(1 + (5 / 12) ** 2)), slips: [{ value: String(1 + (5 / 12) ** 2), says: /That is sec\^2 theta/ }, { value: String(1 + 5 / 12), says: /1\+tan theta/ }] },
-  { find: 'cot theta=2, find cosec^2 theta', answer: String(1 + 2 ** 2), slips: [{ value: String(1 + 2), says: /1\+cot theta/ }, { value: '2.24', says: /That is cosec theta/ }] },
-  { find: 'sec theta=-3. Find the exact value of tan theta', answer: String(-Math.sqrt(3 ** 2 - 1)), slips: [{ value: String(Math.sqrt(3 ** 2 - 1)), says: /size but not the sign/ }, { value: String(3 ** 2 - 1), says: /That is tan\^2 theta/ }] },
-  { find: 'Simplify sec^2 x-tan^2 x', answer: String(clean(SEC(33) ** 2 - T(33) ** 2)), slips: [{ value: '-1', says: /tan\^2 x-sec\^2 x/ }, { value: '0', says: /not equal.*bigger/ }] },
-  { find: 'Write cosec^2 x-1 as a single power', target: (x) => CSC(x) ** 2 - 1, trig: true, at: [10, 33, 71, 123, 250, 301], slips: [{ value: 'tan^2x', fn: (x) => T(x) ** 2, says: /result for sec\^2 x-1/ }, { value: 'sin^2x', fn: (x) => S(x) ** 2, says: /frac\(1, sin\^2 x\), not sin\^2 x/ }] },
+  { find: 'tan(theta)=frac(5, 12)', answer: String(Math.sqrt(1 + (5 / 12) ** 2)), slips: [{ value: String(1 + (5 / 12) ** 2), says: /That is sec\^2\(theta\)/ }, { value: String(1 + 5 / 12), says: /1\+tan\(theta\)/ }] },
+  { find: 'cot(theta)=2, find cosec^2(theta)', answer: String(1 + 2 ** 2), slips: [{ value: String(1 + 2), says: /1\+cot\(theta\)/ }, { value: '2.24', says: /That is cosec\(theta\)/ }] },
+  { find: 'sec(theta)=-3. Find the exact value of tan(theta)', answer: String(-Math.sqrt(3 ** 2 - 1)), slips: [{ value: String(Math.sqrt(3 ** 2 - 1)), says: /size but not the sign/ }, { value: String(3 ** 2 - 1), says: /That is tan\^2\(theta\)/ }] },
+  { find: 'Simplify sec^2(x)-tan^2(x)', answer: String(clean(SEC(33) ** 2 - T(33) ** 2)), slips: [{ value: '-1', says: /tan\^2\(x\)-sec\^2\(x\)/ }, { value: '0', says: /not equal.*bigger/ }] },
+  { find: 'Write cosec^2(x)-1 as a single power', target: (x) => CSC(x) ** 2 - 1, trig: true, at: [10, 33, 71, 123, 250, 301], slips: [{ value: 'tan^2x', fn: (x) => T(x) ** 2, says: /result for sec\^2\(x\)-1/ }, { value: 'sin^2x', fn: (x) => S(x) ** 2, says: /frac\(1, sin\^2\(x\)\), not sin\^2\(x\)/ }] },
   // ----- 4. solving equations -----
-  { find: 'Solve cosec x=2 for', answer: listX((x) => CSC(x) - 2, 0, 360), slips: [{ value: '30', says: /one solution/ }, { value: listX((x) => C(x) - 0.5, 0, 360), says: /solved cos x=frac\(1, 2\)/ }] },
-  { find: 'Solve sec x=-3 for', answer: list1((x) => SEC(x) + 3, 0, 360), slips: [{ value: '109.5', says: /one solution/ }, { value: pairs(acosD(1 / 3), 360 - acosD(1 / 3)), says: /cos x=frac\(1, 3\)/ }] },
-  { find: 'Solve cot x=4 for', answer: list1((x) => COT(x) - 4, 0, 360), slips: [{ value: pairs(atanD(4), atanD(4) + 180), says: /used tan x=4/ }, { value: '14.0', says: /one solution/ }] },
-  { find: 'solutions does sec x=-0.8 have', answer: String(sols((x) => SEC(x) + 0.8, 0, 360).length), slips: [{ value: String(sols((x) => C(x) + 0.8, 0, 360).length), says: /solved cos x=-0\.8, which has two solutions/ }] },
-  { find: 'Solve tan^2 x+sec x=1 for', answer: listX((x) => T(x) ** 2 + SEC(x) - 1, 0, 360), slips: [{ value: '120 or 240', says: /only sec x=-2/ }, { value: '0 or 360', says: /only sec x=1/ }] },
-  { find: 'Solve cosec^2 x=3 cot x+1', answer: list1((x) => CSC(x) ** 2 - 3 * COT(x) - 1, 0, 360), slips: [{ value: pairs(atanD(1 / 3), atanD(1 / 3) + 180), says: /only cot x=3.*cot x=0.*loses them/ }] },
+  { find: 'Solve cosec(x)=2 for', answer: listX((x) => CSC(x) - 2, 0, 360), slips: [{ value: '30', says: /one solution/ }, { value: listX((x) => C(x) - 0.5, 0, 360), says: /solved cos\(x\)=frac\(1, 2\)/ }] },
+  { find: 'Solve sec(x)=-3 for', answer: list1((x) => SEC(x) + 3, 0, 360), slips: [{ value: '109.5', says: /one solution/ }, { value: pairs(acosD(1 / 3), 360 - acosD(1 / 3)), says: /cos\(x\)=frac\(1, 3\)/ }] },
+  { find: 'Solve cot(x)=4 for', answer: list1((x) => COT(x) - 4, 0, 360), slips: [{ value: pairs(atanD(4), atanD(4) + 180), says: /used tan\(x\)=4/ }, { value: '14.0', says: /one solution/ }] },
+  { find: 'solutions does sec(x)=-0.8 have', answer: String(sols((x) => SEC(x) + 0.8, 0, 360).length), slips: [{ value: String(sols((x) => C(x) + 0.8, 0, 360).length), says: /solved cos\(x\)=-0\.8, which has two solutions/ }] },
+  { find: 'Solve tan^2(x)+sec(x)=1 for', answer: listX((x) => T(x) ** 2 + SEC(x) - 1, 0, 360), slips: [{ value: '120 or 240', says: /only sec\(x\)=-2/ }, { value: '0 or 360', says: /only sec\(x\)=1/ }] },
+  { find: 'Solve cosec^2(x)=3 cot(x)+1', answer: list1((x) => CSC(x) ** 2 - 3 * COT(x) - 1, 0, 360), slips: [{ value: pairs(atanD(1 / 3), atanD(1 / 3) + 180), says: /only cot\(x\)=3.*cot\(x\)=0.*loses them/ }] },
   // ----- 5. inverse trigonometric functions -----
   { find: 'Find sin^(-1)(-frac(1, 2))', answer: cleanStr(asinD(-0.5)), slips: [{ value: '-pi/6', says: /angle in radians/ }, { value: '330', says: /outside the range of sin\^\(-1\)/ }, { value: '30', says: /size but not the sign/ }] },
   { find: 'Find cos^(-1)(-frac(sqrt(2), 2))', answer: cleanStr(acosD(-SQ2 / 2)), slips: [{ value: '3pi/4', says: /angle in radians/ }, { value: '45', says: /size but not the sign/ }, { value: '-45', says: /never gives a negative angle/ }] },
@@ -202,38 +203,38 @@ const CHECKS: Check[] = [
   // ----- 6. graphs of the inverse functions -----
   { find: 'passes through the point (30deg, 0.5)', answer: `${S(30) > 0.4999 ? '0.5' : ''},${asinD(S(30)) > 29.9999 ? '30' : ''}`, ordered: true, slips: [{ value: '30,0.5', says: /did not swap/ }] },
   { find: 'horizontal asymptote above the x-axis', answer: String(Math.round(atanD(1e12))), slips: [{ value: String(t3(Math.PI / 2)), says: /same angle in radians/ }, { value: 'pi/2', says: /same angle in radians/ }] },
-  { find: '^The function f is defined by f(x)=2 sin^(-1) x, for -1<=x<=1. Write down the greatest value of f(x), in degrees', answer: String(Math.round(Math.max(...Array.from({ length: 2001 }, (_, i) => 2 * asinD(-1 + i / 1000))))), slips: [{ value: '90', says: /greatest value of sin\^\(-1\) x/ }] },
-  { find: 'How many values of x satisfy cos^(-1) x=200deg', answer: String(Array.from({ length: 2001 }, (_, i) => -1 + i / 1000).filter((x) => Math.abs(acosD(x) - 200) < 1e-6).length), slips: [{ value: '1', says: /cos\(200deg\) is about -0\.94.*160deg/ }] },
+  { find: '^The function f is defined by f(x)=2 sin^(-1)(x), for -1<=x<=1. Write down the greatest value of f(x), in degrees', answer: String(Math.round(Math.max(...Array.from({ length: 2001 }, (_, i) => 2 * asinD(-1 + i / 1000))))), slips: [{ value: '90', says: /greatest value of sin\^\(-1\)\(x\)/ }] },
+  { find: 'How many values of x satisfy cos^(-1)(x)=200deg', answer: String(Array.from({ length: 2001 }, (_, i) => -1 + i / 1000).filter((x) => Math.abs(acosD(x) - 200) < 1e-6).length), slips: [{ value: '1', says: /cos\(200deg\) is about -0\.94.*160deg/ }] },
   { find: 'passes through (1, 45deg)', answer: cleanStr(atanD(-1)), slips: [{ value: '45', says: /size but not the sign/ }] },
   // ----- 7. a function and its inverse together -----
   { find: 'Find tan^(-1)(tan(135deg))', answer: cleanStr(atanD(T(135))), slips: [{ value: '135', says: /cancelled/ }, { value: '45', says: /size but not the sign/ }] },
   { find: 'Find cos^(-1)(cos(250deg))', answer: String(Math.round(acosD(C(250)))), slips: [{ value: '250', says: /cancelled/ }, { value: '70', says: /acute angle/ }] },
-  { find: 'Find sin(cos^(-1)(frac(5, 13)))', answer: String(S(acosD(5 / 13))), slips: [{ value: '5/13', says: /That is cos alpha/ }, { value: String(1 - (5 / 13) ** 2), says: /That is sin\^2 alpha/ }] },
+  { find: 'Find sin(cos^(-1)(frac(5, 13)))', answer: String(S(acosD(5 / 13))), slips: [{ value: '5/13', says: /That is cos\(alpha\)/ }, { value: String(1 - (5 / 13) ** 2), says: /That is sin\^2\(alpha\)/ }] },
   { find: 'Find cos(sin^(-1)(-0.6))', answer: String(clean(C(asinD(-0.6)))), slips: [{ value: '-0.8', says: /where the cosine is not negative/ }] },
-  { find: 'tan(cos^(-1)(frac(1, 3)))', answer: String(T(acosD(1 / 3))), slips: [{ value: String(S(acosD(1 / 3))), says: /That is sin alpha/ }] },
+  { find: 'tan(cos^(-1)(frac(1, 3)))', answer: String(T(acosD(1 / 3))), slips: [{ value: String(S(acosD(1 / 3))), says: /That is sin\(alpha\)/ }] },
   // ----- flip it -----
-  { find: 'sin^(-1) x=-30deg', answer: cleanStr(S(-30)), slips: [{ value: '0.5', says: /size but not the sign/ }, { value: '-30', says: /That is the angle/ }] },
-  { find: 'cos^(-1) x=135deg', answer: String(C(135)), slips: [{ value: String(-C(135)), says: /size but not the sign/ }, { value: '-0.707', says: /decimal value/ }] },
-  { find: 'acute and sec theta=4', answer: String(r1(acosD(1 / 4))), slips: [{ value: String(r1(asinD(1 / 4))), says: /used sine/ }, { value: String(t3(Math.acos(1 / 4))), says: /radian mode/ }] },
+  { find: 'sin^(-1)(x)=-30deg', answer: cleanStr(S(-30)), slips: [{ value: '0.5', says: /size but not the sign/ }, { value: '-30', says: /That is the angle/ }] },
+  { find: 'cos^(-1)(x)=135deg', answer: String(C(135)), slips: [{ value: String(-C(135)), says: /size but not the sign/ }, { value: '-0.707', says: /decimal value/ }] },
+  { find: 'acute and sec(theta)=4', answer: String(r1(acosD(1 / 4))), slips: [{ value: String(r1(asinD(1 / 4))), says: /used sine/ }, { value: String(t3(Math.acos(1 / 4))), says: /radian mode/ }] },
   // ----- mixed review -----
   { find: 'exact value of cosec(60deg)', answer: String(CSC(60)), slips: [{ value: String(S(60)), says: /That is sin\(60deg\)/ }, { value: '1.155', says: /decimal value/ }] },
-  { find: 'Solve cot x=-1 for', answer: listX((x) => COT(x) + 1, 0, 360), slips: [{ value: '45 or 225', says: /used tan x=1/ }, { value: '135', says: /one solution/ }] },
+  { find: 'Solve cot(x)=-1 for', answer: listX((x) => COT(x) + 1, 0, 360), slips: [{ value: '45 or 225', says: /used tan\(x\)=1/ }, { value: '135', says: /one solution/ }] },
   { find: 'tan^(-1)(1)+sin^(-1)(0.5)', answer: String(Math.round(atanD(1) + asinD(0.5))), slips: [{ value: String(t3((atanD(1) + asinD(0.5)) * RAD)), says: /same angle in radians/ }, { value: '5pi/12', says: /same angle in radians/ }] },
-  { find: 'tan theta=-2. Find the exact value of sec theta', answer: String(-Math.sqrt(1 + 4)), slips: [{ value: String(Math.sqrt(5)), says: /size but not the sign/ }, { value: '5', says: /That is sec\^2 theta/ }] },
+  { find: 'tan(theta)=-2. Find the exact value of sec(theta)', answer: String(-Math.sqrt(1 + 4)), slips: [{ value: String(Math.sqrt(5)), says: /size but not the sign/ }, { value: '5', says: /That is sec\^2\(theta\)/ }] },
   // ----- exam style -----
-  { find: 'tan theta=frac(8, 15)', answer: String(Math.sqrt(1 + (8 / 15) ** 2)), slips: [{ value: String(1 + (8 / 15) ** 2), says: /That is sec\^2 theta/ }, { value: String(1 + 8 / 15), says: /1\+tan theta/ }] },
-  { find: 'Hence, or otherwise, find cosec theta', answer: String(Math.sqrt(1 + (15 / 8) ** 2)), slips: [{ value: String(Math.sqrt(1 + (8 / 15) ** 2)), says: /That is sec theta/ }, { value: String(1 + (15 / 8) ** 2), says: /cosec\^2 theta/ }] },
-  { find: 'Solve 3 sec^2 x-5 tan x-5=0', answer: list1((x) => 3 * SEC(x) ** 2 - 5 * T(x) - 5, 0, 360), slips: [{ value: pairs(atanD(2), atanD(2) + 180), says: /only tan x=2/ }, { value: pairs(atanD(-1 / 3) + 180, atanD(-1 / 3) + 360), says: /only tan x=-frac\(1, 3\)/ }] },
-  { find: 'Find cosec theta. Type it like 7/3', answer: String(Math.hypot(-3, 4) / 4), slips: [{ value: String(4 / 5), says: /That is sin theta/ }, { value: String(5 / 3), says: /used the x-coordinate/ }] },
-  { find: 'Find sec theta. Type it like -7/3', answer: String(Math.hypot(-3, 4) / -3), slips: [{ value: String(5 / 3), says: /size but not the sign/ }, { value: String(-3 / 5), says: /That is cos theta/ }] },
-  { find: 'Use your answer to part (b) and the identity', answer: String(4 / -3), slips: [{ value: String(4 / 3), says: /size but not the sign/ }, { value: String(-3 / 4), says: /That is cot theta/ }] },
-  { find: 'y=sec 2x is drawn for', answer: listX((x) => C(2 * x), 0, 180), slips: [{ value: '90 or 270', says: /values of 2x/ }] },
-  { find: 'Solve sec 2x=2 for', answer: listX((x) => SEC(2 * x) - 2, 0, 180), slips: [{ value: '60 or 300', says: /values of 2x/ }, { value: '30', says: /one solution/ }] },
-  { find: '^(a) [1 mark] The function f is defined by', answer: String(Math.round(Math.max(...Array.from({ length: 2001 }, (_, i) => 2 * asinD(-1 + i / 1000))))), slips: [{ value: '90', says: /greatest value of sin\^\(-1\) x/ }] },
+  { find: 'tan(theta)=frac(8, 15)', answer: String(Math.sqrt(1 + (8 / 15) ** 2)), slips: [{ value: String(1 + (8 / 15) ** 2), says: /That is sec\^2\(theta\)/ }, { value: String(1 + 8 / 15), says: /1\+tan\(theta\)/ }] },
+  { find: 'Hence, or otherwise, find cosec(theta)', answer: String(Math.sqrt(1 + (15 / 8) ** 2)), slips: [{ value: String(Math.sqrt(1 + (8 / 15) ** 2)), says: /That is sec\(theta\)/ }, { value: String(1 + (15 / 8) ** 2), says: /cosec\^2\(theta\)/ }] },
+  { find: 'Solve 3 sec^2(x)-5 tan(x)-5=0', answer: list1((x) => 3 * SEC(x) ** 2 - 5 * T(x) - 5, 0, 360), slips: [{ value: pairs(atanD(2), atanD(2) + 180), says: /only tan\(x\)=2/ }, { value: pairs(atanD(-1 / 3) + 180, atanD(-1 / 3) + 360), says: /only tan\(x\)=-frac\(1, 3\)/ }] },
+  { find: 'Find cosec(theta). Type it like 7/3', answer: String(Math.hypot(-3, 4) / 4), slips: [{ value: String(4 / 5), says: /That is sin\(theta\)/ }, { value: String(5 / 3), says: /used the x-coordinate/ }] },
+  { find: 'Find sec(theta). Type it like -7/3', answer: String(Math.hypot(-3, 4) / -3), slips: [{ value: String(5 / 3), says: /size but not the sign/ }, { value: String(-3 / 5), says: /That is cos\(theta\)/ }] },
+  { find: 'Use your answer to part (b) and the identity', answer: String(4 / -3), slips: [{ value: String(4 / 3), says: /size but not the sign/ }, { value: String(-3 / 4), says: /That is cot\(theta\)/ }] },
+  { find: 'y=sec(2x) is drawn for', answer: listX((x) => C(2 * x), 0, 180), slips: [{ value: '90 or 270', says: /values of 2x/ }] },
+  { find: 'Solve sec(2x)=2 for', answer: listX((x) => SEC(2 * x) - 2, 0, 180), slips: [{ value: '60 or 300', says: /values of 2x/ }, { value: '30', says: /one solution/ }] },
+  { find: '^(a) [1 mark] The function f is defined by', answer: String(Math.round(Math.max(...Array.from({ length: 2001 }, (_, i) => 2 * asinD(-1 + i / 1000))))), slips: [{ value: '90', says: /greatest value of sin\^\(-1\)\(x\)/ }] },
   { find: 'Solve f(x)=100deg', answer: String(t3(bisect((x) => 2 * asinD(x) - 100, -1, 1))), slips: [{ value: String(t3(S(100))), says: /without halving/ }] },
   { find: 'Find f^(-1)(60deg)', answer: String(clean(bisect((x) => 2 * asinD(x) - 60, -1, 1))), slips: [{ value: String(t3(S(60))), says: /sine of 60/ }] },
-  { find: 'Solve cot^2 x+3 cosec x=3', answer: list1((x) => COT(x) ** 2 + 3 * CSC(x) - 3, 0, 360), slips: [{ value: pairs(180 - asinD(-0.25), 360 + asinD(-0.25)), says: /only cosec x=-4.*x=90/ }, { value: '90', says: /only cosec x=1/ }] },
-  { find: 'sin(tan^(-1) 2)', answer: String(S(atanD(2))), slips: [{ value: String(C(atanD(2))), says: /That is cos alpha/ }, { value: '2', says: /That is tan alpha/ }] },
+  { find: 'Solve cot^2(x)+3 cosec(x)=3', answer: list1((x) => COT(x) ** 2 + 3 * CSC(x) - 3, 0, 360), slips: [{ value: pairs(180 - asinD(-0.25), 360 + asinD(-0.25)), says: /only cosec\(x\)=-4.*x=90/ }, { value: '90', says: /only cosec\(x\)=1/ }] },
+  { find: 'sin(tan^(-1)(2))', answer: String(S(atanD(2))), slips: [{ value: String(C(atanD(2))), says: /That is cos\(alpha\)/ }, { value: '2', says: /That is tan\(alpha\)/ }] },
   { find: 'Solve cos^(-1)(2x-1)=60deg', answer: String(t3(bisect((x) => acosD(2 * x - 1) - 60, 0, 1))), slips: [{ value: '30.5', says: /did not take the cosine of both sides/ }] },
 ];
 
@@ -320,15 +321,15 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // cosec is 1/sin, and sec is 1/cos; the raised -1 is the inverse function, which gives an angle
   expect(ANGLES.every((a) => close(CSC(a), 1 / S(a)))).toBe(true);
   expect(ANGLES.some((a) => close(CSC(a), 1 / C(a)))).toBe(false);
-  expect(correctText('Which of these is the same as cosec theta')).toBe(`1/sin ${THETA}`);
-  // sec x: no value between -1 and 1, wherever it exists; never 0; period 360 not 180
+  expect(correctText('Which of these is the same as cosec(theta)')).toBe(`1/sin(${THETA})`);
+  // sec(x): no value between -1 and 1, wherever it exists; never 0; period 360 not 180
   const secs = WIDE.filter((a) => Math.abs(C(a)) > 1e-9).map(SEC);
   expect(Math.min(...secs.map(Math.abs))).toBeGreaterThanOrEqual(1 - 1e-12);
   expect(secs.every((v) => Math.abs(v) >= 1 - 1e-12 && v !== 0)).toBe(true);
   expect(ANGLES.filter((a) => Math.abs(C(a)) > 1e-9 && Math.abs(C(a + 180)) > 1e-9).every((a) => !close(SEC(a + 180), SEC(a)))).toBe(true);
   expect(ANGLES.filter((a) => Math.abs(C(a)) > 1e-9).every((a) => close(SEC(a + 360), SEC(a), 1e-7))).toBe(true);
-  expect(correctText('Which statement about the graph of y=sec x is true')).toBe('It takes no value between -1 and 1');
-  expect(options('Which statement about the graph of y=sec x is true').filter((o) => !o.correct).map((o) => o.text)).toEqual([`It crosses the x-axis at 90${DEG} and 270${DEG}`, `Its period is 180${DEG}`]);
+  expect(correctText('Which statement about the graph of y=sec(x) is true')).toBe('It takes no value between -1 and 1');
+  expect(options('Which statement about the graph of y=sec(x) is true').filter((o) => !o.correct).map((o) => o.text)).toEqual([`It crosses the x-axis at 90${DEG} and 270${DEG}`, `Its period is 180${DEG}`]);
   // the identities: 1 + cot^2 = cosec^2 is true for every angle where both sides exist; the other two are not
   const sinNon0 = ANGLES.filter((a) => Math.abs(S(a)) > 1e-9);
   expect(sinNon0.every((a) => close(1 + COT(a) ** 2, CSC(a) ** 2, 1e-9))).toBe(true);
@@ -338,74 +339,74 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(SEC(30) ** 2).toBeCloseTo(4 / 3, 12);
   expect(1 + T(30) ** 2).toBeCloseTo(4 / 3, 12);
   expect(CSC(30) ** 2).toBeCloseTo(4, 12);
-  expect(correctText('Which of these is true for every angle')).toBe(`1 + cot^2${THETA} = cosec^2${THETA}`);
-  // cosec x = -4 means sin x = -1/4 (the angle that does it has cosec -4); sin x = -4 is impossible; cos x = -1/4 does not do it
+  expect(correctText('Which of these is true for every angle')).toBe(`1 + cot^2(${THETA}) = cosec^2(${THETA})`);
+  // cosec(x) = -4 means sin(x) = -1/4 (the angle that does it has cosec(-4)); sin(x) = -4 is impossible; cos(x) = -1/4 does not do it
   expect(CSC(asinD(-1 / 4))).toBeCloseTo(-4, 9);
   expect(CSC(180 - asinD(-1 / 4))).toBeCloseTo(-4, 9);
   expect(Math.max(...WIDE.map((a) => Math.abs(S(a))))).toBeLessThanOrEqual(1);
   expect(close(CSC(acosD(-1 / 4)), -4)).toBe(false);
-  expect(correctText('Which is the correct first step for solving cosec x=-4')).toBe('sin x = -1/4');
-  // sin^(-1) 2 does not exist (no angle has sine 2); the range of cos^(-1) is exactly 0 to 180
+  expect(correctText('Which is the correct first step for solving cosec(x)=-4')).toBe('sin(x) = -1/4');
+  // sin^(-1)(2) does not exist (no angle has sine 2); the range of cos^(-1) is exactly 0 to 180
   expect(Number.isNaN(Math.asin(2))).toBe(true);
   expect(Math.max(...WIDE.map((a) => S(a)))).toBeLessThan(2);
   expect(correctText('What is sin^(-1)(2)')).toBe('It does not exist, because no angle has a sine of 2');
   const xs = Array.from({ length: 2001 }, (_, i) => -1 + i / 1000);
   expect(Math.min(...xs.map(acosD))).toBeCloseTo(0, 9);
   expect(Math.max(...xs.map(acosD))).toBeCloseTo(180, 9);
-  expect(correctText('What is the range of cos^(-1) x')).toBe(`0${DEG} to 180${DEG}`);
-  expect(options('What is the range of cos^(-1) x').map((o) => o.text).sort()).toEqual([`-90${DEG} to 90${DEG}`, `0${DEG} to 180${DEG}`, `0${DEG} to 360${DEG}`].sort());
-  // the graph of sin^(-1) is the restricted sine with x and y swapped: the point (sin a, a) is on it for -90 <= a <= 90
+  expect(correctText('What is the range of cos^(-1)(x)')).toBe(`0${DEG} to 180${DEG}`);
+  expect(options('What is the range of cos^(-1)(x)').map((o) => o.text).sort()).toEqual([`-90${DEG} to 90${DEG}`, `0${DEG} to 180${DEG}`, `0${DEG} to 360${DEG}`].sort());
+  // the graph of sin^(-1) is the restricted sine with x and y swapped: the point (sin(a), a) is on it for -90 <= a <= 90
   for (const a of [-90, -60, -30, 0, 30, 60, 90]) expect(asinD(S(a))).toBeCloseTo(a, 9);
-  expect(asinD(S(150))).toBeCloseTo(30, 9); // so (sin 150, 150) is not on it
+  expect(asinD(S(150))).toBeCloseTo(30, 9); // so (sin(150), 150) is not on it
   expect([20, 40].every((a) => !close(S(-a), asinD(S(a))))).toBe(true); // a reflection in the y-axis does not give it
-  expect(correctText('How is the graph of y=sin^(-1) x related')).toBe(`It is the reflection, in the line y = x, of the part of y = sin x from -90${DEG} to 90${DEG}`);
-  // sin^(-1)(sin x) = x exactly on -90..90 (over -360..360)
+  expect(correctText('How is the graph of y=sin^(-1)(x) related')).toBe(`It is the reflection, in the line y = x, of the part of y = sin(x) from -90${DEG} to 90${DEG}`);
+  // sin^(-1)(sin(x)) = x exactly on -90..90 (over -360..360)
   const holds = WIDE.filter((x) => close(asinD(S(x)), x, 1e-9));
   expect([Math.min(...holds), Math.max(...holds), holds.length]).toEqual([-90, 90, 181]);
-  expect(correctText('For which values of x is sin^(-1)(sin x)=x true')).toBe(`-90${DEG} <= x <= 90${DEG}`);
-  // Ana: sec 60 is 2; 1/sin 60 is 2/root 3
+  expect(correctText('For which values of x is sin^(-1)(sin(x))=x true')).toBe(`-90${DEG} <= x <= 90${DEG}`);
+  // Ana: sec(60) is 2; 1/sin(60) is 2/root 3
   expect(SEC(60)).toBeCloseTo(2, 12);
   expect(CSC(60)).toBeCloseTo(2 / Math.sqrt(3), 12);
-  expect(correctText('Ana says')).toBe(`Secant goes with cosine, so sec 60${DEG} = 1/cos 60${DEG} = 2`);
+  expect(correctText('Ana says')).toBe(`Secant goes with cosine, so sec(60${DEG}) = 1/cos(60${DEG}) = 2`);
   // Ben: sin^(-1)(0.5) is the angle 30, not 1/sin(0.5)
   expect(asinD(0.5)).toBeCloseTo(30, 12);
   expect(1 / Math.sin(0.5 * RAD)).toBeGreaterThan(100);
   expect(correctText('Ben says')).toMatch(/^The raised -1 means the inverse function/);
-  // Cam: cot x = 2 means tan x = 1/2, so x = 26.6; tan x = 2 gives 63.4
+  // Cam: cot(x) = 2 means tan(x) = 1/2, so x = 26.6; tan(x) = 2 gives 63.4
   expect(r1(atanD(1 / 2))).toBe(26.6);
   expect(r1(atanD(2))).toBe(63.4);
   expect(COT(atanD(1 / 2))).toBeCloseTo(2, 12);
-  expect(correctText('Cam says')).toBe(`cot x = 2 means tan x = 1/2, so x = 26.6${DEG}`);
-  // Dee: sin^(-1)(sin 150) = 30
+  expect(correctText('Cam says')).toBe(`cot(x) = 2 means tan(x) = 1/2, so x = 26.6${DEG}`);
+  // Dee: sin^(-1)(sin(150)) = 30
   expect(correctText('Dee says')).toBe(`The answer must be in the range -90${DEG} to 90${DEG}, so it is 30${DEG}`);
-  // Eli: tan x is the square root of sec^2 x - 1, with a sign; at 45 the lines tan x = sec x - 1 fail
+  // Eli: tan(x) is the square root of sec^2(x) - 1, with a sign; at 45 the lines tan(x) = sec(x) - 1 fail
   expect(close(T(45), SEC(45) - 1)).toBe(false);
   expect(t3(SEC(45) - 1)).toBe(0.414);
   expect(ANGLES.filter((a) => Math.abs(C(a)) > 1e-9).every((a) => close(Math.abs(T(a)), Math.sqrt(SEC(a) ** 2 - 1), 1e-9))).toBe(true);
   expect(correctText('Eli says')).toMatch(/^The square root of a difference is not the difference of the square roots/);
-  // which equation has no solution: cosec x = 0.9 (sin x = 1.11), while sec x = -1 and cot x = 0 have solutions
+  // which equation has no solution: cosec(x) = 0.9 (sin(x) = 1.11), while sec(x) = -1 and cot(x) = 0 have solutions
   expect(sols((x) => CSC(x) - 0.9, 0, 360)).toEqual([]);
   expect(solsExact((x) => SEC(x) + 1, 0, 360)).toEqual([180]);
   expect(solsExact((x) => COT(x), 1, 359)).toEqual([90, 270]);
   expect(t3(1 / 0.9)).toBe(1.111);
-  expect(correctText('Which of these equations has no solutions')).toBe('cosec x = 0.9');
+  expect(correctText('Which of these equations has no solutions')).toBe('cosec(x) = 0.9');
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
   const expected = [
-    // 1. cosec 210: sin 210 = -1/2, then -2
+    // 1. cosec(210): sin(210) = -1/2, then -2
     '-1/2;-0.5', cleanStr(CSC(210)),
-    // 2. the asymptotes of cosec: sin x = 0 at 0, 180, 360; the lowest point of the first piece is cosec 90
+    // 2. the asymptotes of cosec: sin(x) = 0 at 0, 180, 360; the lowest point of the first piece is cosec(90)
     String(solsExact(S, 1, 359)[0]), cleanStr(CSC(90)),
-    // 3. 1 + cot^2 x = cosec^2 x, and cosec^2 x sin^2 x = 1
+    // 3. 1 + cot^2(x) = cosec^2(x), and cosec^2(x) sin^2(x) = 1
     'cosec^2x;cosec^2(x);(cosecx)^2;csc^2x', cleanStr(CSC(33) ** 2 * S(33) ** 2),
-    // 4. sec x = -2: cos x = -1/2, and x = 120 or 240
+    // 4. sec(x) = -2: cos(x) = -1/2, and x = 120 or 240
     '-1/2;-0.5', String(solsExact((x) => SEC(x) + 2, 0, 360)[1]),
     // 5. cos^(-1)(-root 3 / 2): the acute angle is 30, and the angle is 150
     String(acosD(Math.sqrt(3) / 2) + 0 > 29.999 ? 30 : 0), String(Math.round(acosD(-Math.sqrt(3) / 2))),
-    // 6. the point (cos 180, 180) is (-1, 180), and the greatest value of cos^(-1) x is 180
+    // 6. the point (cos(180), 180) is (-1, 180), and the greatest value of cos^(-1)(x) is 180
     String(C(180)), String(Math.round(acosD(-1))),
-    // 7. cos^2 alpha = 1 - 9/25 = 16/25, and cos alpha = 4/5
+    // 7. cos^2(alpha) = 1 - 9/25 = 16/25, and cos(alpha) = 4/5
     '16/25', '4/5',
   ];
   expect(solsExact((x) => SEC(x) + 2, 0, 360)).toEqual([120, 240]);
@@ -430,10 +431,10 @@ test('lesson 1: the definitions, where each reciprocal does not exist, and the v
     if (Math.abs(S(a)) > 1e-9) { expect(CSC(a)).toBeCloseTo(1 / Math.sin(a * RAD), 12); expect(COT(a)).toBeCloseTo(C(a) / S(a), 12); }
     if (Math.abs(C(a)) > 1e-9 && Math.abs(T(a)) > 1e-9) expect(COT(a)).toBeCloseTo(1 / T(a), 9);
   }
-  // cot 90 exists and is 0 (so "1/tan" is only for where tan exists), but tan 90 does not
+  // cot(90) exists and is 0 (so "1/tan" is only for where tan exists), but tan(90) does not
   expect(Math.abs(COT(90))).toBeLessThan(1e-12);
   expect(Math.abs(C(90))).toBeLessThan(1e-12);
-  // sec 90 does not exist; cosec and cot do not exist at 0 and 180
+  // sec(90) does not exist; cosec and cot do not exist at 0 and 180
   expect(Math.abs(C(90)) < 1e-12 && Math.abs(S(0)) < 1e-12 && Math.abs(S(180)) < 1e-12).toBe(true);
   // exact values
   expect(SEC(60)).toBeCloseTo(2, 12);
@@ -453,7 +454,7 @@ test('lesson 1: the definitions, where each reciprocal does not exist, and the v
   expect(CSC(th)).toBeCloseTo(5 / 3, 12);
   expect(COT(th)).toBeCloseTo(4 / 3, 12);
   expect(3 ** 2 + 4 ** 2).toBe(5 ** 2);
-  // sec 40 = 1.305 and cos 40 = 0.7660
+  // sec(40) = 1.305 and cos(40) = 0.7660
   expect(t3(C(40))).toBe(0.766);
   expect(t3(1 / 0.766)).toBe(1.305);
   expect(Math.round(SEC(40) * 100) / 100).toBe(1.31);
@@ -461,9 +462,9 @@ test('lesson 1: the definitions, where each reciprocal does not exist, and the v
   expect(t3(1 / Math.cos(40))).toBe(-1.499);
   // the sentences that state the definitions and their conditions
   const text = plain(SOURCE);
-  expect(text).toContain('sec theta=frac(1, cos theta), for every angle where cos theta != 0.');
-  expect(text).toContain('cosec theta=frac(1, sin theta), for every angle where sin theta != 0.');
-  expect(text).toContain('cot theta=frac(cos theta, sin theta), for every angle where sin theta != 0. Where tan theta exists and is not 0, this is also frac(1, tan theta).');
+  expect(text).toContain('sec(theta)=frac(1, cos(theta)), for every angle where cos(theta) != 0.');
+  expect(text).toContain('cosec(theta)=frac(1, sin(theta)), for every angle where sin(theta) != 0.');
+  expect(text).toContain('cot(theta)=frac(cos(theta), sin(theta)), for every angle where sin(theta) != 0. Where tan(theta) exists and is not 0, this is also frac(1, tan(theta)).');
 });
 
 test('lesson 2: the asymptotes, the ranges and the periods of sec, cosec and cot, found by scanning', () => {
@@ -478,8 +479,8 @@ test('lesson 2: the asymptotes, the ranges and the periods of sec, cosec and cot
   expect(Math.max(...secVals.filter((v) => v < 0))).toBeCloseTo(-1, 9);
   const cscVals = xs.filter((x) => Math.abs(S(x)) > 1e-6).map(CSC);
   expect(cscVals.every((v) => v >= 1 - 1e-9 || v <= -1 + 1e-9)).toBe(true);
-  // cot takes every value: for each of many targets there is an x in (0, 180) with cot x = target
-  for (const k of [-1000, -50, -3, -0.1, 0, 0.1, 3, 50, 1000]) expect(sols((x) => COT(x) - k, 0.0001, 179.9999).length, `cot x = ${k}`).toBe(1);
+  // cot takes every value: for each of many targets there is an x in (0, 180) with cot(x) = target
+  for (const k of [-1000, -50, -3, -0.1, 0, 0.1, 3, 50, 1000]) expect(sols((x) => COT(x) - k, 0.0001, 179.9999).length, `cot(x) = ${k}`).toBe(1);
   // sec and cosec repeat every 360 and not every 180; cot repeats every 180
   expect(solsExact((x) => SEC(x + 360) - SEC(x), 0, 80)).not.toEqual([]);
   expect([10, 33, 71].every((x) => close(SEC(x + 360), SEC(x), 1e-9) && close(CSC(x + 360), CSC(x), 1e-9))).toBe(true);
@@ -495,14 +496,14 @@ test('lesson 2: the asymptotes, the ranges and the periods of sec, cosec and cot
   for (const [x, y] of [[0, 1], [180, -1], [360, 1]]) { expect(SEC(x)).toBeCloseTo(y, 12); expect(C(x)).toBeCloseTo(y, 12); }
   for (const [x, y] of [[90, 1], [270, -1]]) { expect(CSC(x)).toBeCloseTo(y, 12); expect(S(x)).toBeCloseTo(y, 12); }
   expect([COT(45), COT(90), COT(135)].map((v) => Math.round(v * 1e9) / 1e9 + 0)).toEqual([1, 0, -1]);
-  // sec 2x for 0 <= x <= 180: asymptotes at 45 and 135
+  // sec(2x) for 0 <= x <= 180: asymptotes at 45 and 135
   expect(solsExact((x) => C(2 * x), 0, 180)).toEqual([45, 135]);
   // the sentences that state the graph facts
   const text = plain(SOURCE);
-  expect(text).toContain('y=sec x has asymptotes at x=90deg+180deg*n, where n is any whole number. It repeats every 360°. Wherever it exists, sec x>=1 or sec x<=-1.');
-  expect(text).toContain('y=cosec x has asymptotes at every multiple of 180°. It repeats every 360°. Wherever it exists, cosec x>=1 or cosec x<=-1.');
-  expect(text).toContain('y=cot x has asymptotes at every multiple of 180°. It repeats every 180°. It takes every value, and it crosses the x-axis at x=90deg+180deg*n.');
-  expect(text).toContain('abs(cos x)<=1, so where cos x != 0 the reciprocal satisfies abs(sec x)>=1.');
+  expect(text).toContain('y=sec(x) has asymptotes at x=90deg+180deg*n, where n is any whole number. It repeats every 360\u00b0. Wherever it exists, sec(x)>=1 or sec(x)<=-1.');
+  expect(text).toContain('y=cosec(x) has asymptotes at every multiple of 180\u00b0. It repeats every 360\u00b0. Wherever it exists, cosec(x)>=1 or cosec(x)<=-1.');
+  expect(text).toContain('y=cot(x) has asymptotes at every multiple of 180\u00b0. It repeats every 180\u00b0. It takes every value, and it crosses the x-axis at x=90deg+180deg*n.');
+  expect(text).toContain('abs(cos(x))<=1, so where cos(x) != 0 the reciprocal satisfies abs(sec(x))>=1.');
 });
 
 test('lesson 3: the two identities hold where the page says, fail to exist where it says, and the worked values are right', () => {
@@ -532,44 +533,44 @@ test('lesson 3: the two identities hold where the page says, fail to exist where
   expect(Math.sqrt(1 + (5 / 12) ** 2)).toBeCloseTo(13 / 12, 12);
   expect(Math.sqrt(1 + 2 ** 2)).toBeCloseTo(Math.sqrt(5), 12);
   const text = plain(SOURCE);
-  expect(text).toContain('It is true for every angle where cos theta != 0, which means every angle except 90deg+180deg*n.');
-  expect(text).toContain('It is true for every angle where sin theta != 0, which means every angle except 180deg*n.');
+  expect(text).toContain('It is true for every angle where cos(theta) != 0, which means every angle except 90deg+180deg*n.');
+  expect(text).toContain('It is true for every angle where sin(theta) != 0, which means every angle except 180deg*n.');
   expect(text).toContain('In both, n is any whole number: positive, negative or zero.');
-  expect(text).toContain('Divide both sides by cos^2 theta. This is allowed because cos theta != 0.');
-  expect(text).toContain('To find sec theta from tan theta, take a square root, and choose the sign from the quadrant. Secant has the sign of cosine.');
+  expect(text).toContain('Divide both sides by cos^2(theta). This is allowed because cos(theta) != 0.');
+  expect(text).toContain('To find sec(theta) from tan(theta), take a square root, and choose the sign from the quadrant. Secant has the sign of cosine.');
 });
 
 test('lesson 4: turning sec, cosec and cot into sin, cos and tan gives every solution, and no extra one', () => {
-  // sec x = k gives cos x = 1/k; cosec x = k gives sin x = 1/k; cot x = k (k not 0) gives tan x = 1/k. Brute-force over many k and intervals.
+  // sec(x) = k gives cos(x) = 1/k; cosec(x) = k gives sin(x) = 1/k; cot(x) = k (k not 0) gives tan(x) = 1/k. Brute-force over many k and intervals.
   const intervals: [number, number][] = [[0, 360], [-180, 180], [0, 720], [90.5, 450]];
   for (const [lo, hi] of intervals) {
     for (const k of [-5, -3, -1.5, -1, 1, 1.25, 2, 3, 7]) {
       const direct = sols((x) => SEC(x) - k, lo, hi).map((v) => Math.round(v * 1e3) / 1e3);
       const viaCos = sols((x) => C(x) - 1 / k, lo, hi).map((v) => Math.round(v * 1e3) / 1e3);
-      expect(direct, `sec x = ${k} on [${lo}, ${hi}]`).toEqual(viaCos);
+      expect(direct, `sec(x) = ${k} on [${lo}, ${hi}]`).toEqual(viaCos);
       const dsc = sols((x) => CSC(x) - k, lo, hi).map((v) => Math.round(v * 1e3) / 1e3);
       const viaSin = sols((x) => S(x) - 1 / k, lo, hi).map((v) => Math.round(v * 1e3) / 1e3);
-      expect(dsc, `cosec x = ${k} on [${lo}, ${hi}]`).toEqual(viaSin);
+      expect(dsc, `cosec(x) = ${k} on [${lo}, ${hi}]`).toEqual(viaSin);
     }
     for (const k of [-4, -1, -0.25, 0.25, 1, 3, 10]) {
       const direct = sols((x) => COT(x) - k, lo, hi).map((v) => Math.round(v * 1e3) / 1e3);
       const viaTan = sols((x) => T(x) - 1 / k, lo, hi).map((v) => Math.round(v * 1e3) / 1e3);
-      expect(direct, `cot x = ${k} on [${lo}, ${hi}]`).toEqual(viaTan);
+      expect(direct, `cot(x) = ${k} on [${lo}, ${hi}]`).toEqual(viaTan);
     }
-    // cot x = 0 gives cos x = 0 (and sin x not 0)
+    // cot(x) = 0 gives cos(x) = 0 (and sin(x) not 0)
     expect(sols(COT, lo, hi).map((v) => Math.round(v))).toEqual(sols(C, lo, hi).map((v) => Math.round(v)).filter((v) => Math.abs(S(v)) > 0.5));
   }
-  // no solutions for sec x = k or cosec x = k when -1 < k < 1 (checked at many k)
+  // no solutions for sec(x) = k or cosec(x) = k when -1 < k < 1 (checked at many k)
   for (const k of [-0.99, -0.8, -0.5, -0.1, 0.1, 0.5, 0.8, 0.99]) {
-    expect(sols((x) => SEC(x) - k, 0, 360), `sec x = ${k}`).toEqual([]);
-    expect(sols((x) => CSC(x) - k, 0, 360), `cosec x = ${k}`).toEqual([]);
+    expect(sols((x) => SEC(x) - k, 0, 360), `sec(x) = ${k}`).toEqual([]);
+    expect(sols((x) => CSC(x) - k, 0, 360), `cosec(x) = ${k}`).toEqual([]);
   }
   // but k = 1 and k = -1 do have solutions
   expect(solsExact((x) => SEC(x) - 1, 0, 360)).toEqual([0, 360]);
   expect(solsExact((x) => CSC(x) + 1, 0, 360)).toEqual([270]);
   // the sec and cosec never take the value 0, so k is never 0 for them
   expect(Math.min(...Array.from({ length: 3601 }, (_, i) => i / 10).filter((x) => Math.abs(C(x)) > 1e-6).map((x) => Math.abs(SEC(x))))).toBeGreaterThanOrEqual(1 - 1e-12);
-  // worked: sec x = 2 -> 60, 300; cosec x = -2 -> 210, 330; cot x = 3 -> 18.4, 198.4; sec x = 0.5 -> none; the quadratic in sec
+  // worked: sec(x) = 2 -> 60, 300; cosec(x) = -2 -> 210, 330; cot(x) = 3 -> 18.4, 198.4; sec(x) = 0.5 -> none; the quadratic in sec
   expect(solsExact((x) => SEC(x) - 2, 0, 360)).toEqual([60, 300]);
   expect(solsExact((x) => CSC(x) + 2, 0, 360)).toEqual([210, 330]);
   expect(sols1((x) => COT(x) - 3, 0, 360)).toEqual([18.4, 198.4]);
@@ -580,12 +581,12 @@ test('lesson 4: turning sec, cosec and cot into sin, cos and tan gives every sol
   expect(solsExact((x) => SEC(x) - 1, 0, 360)).toEqual([0, 360]);
   expect(acosD(-2 / 3)).toBeCloseTo(131.81, 2);
   expect(360 - r1(acosD(-2 / 3))).toBeCloseTo(228.2, 9);
-  // worked: sec x = -2 -> 120, 240
+  // worked: sec(x) = -2 -> 120, 240
   expect(solsExact((x) => SEC(x) + 2, 0, 360)).toEqual([120, 240]);
   // the two quadratics of the check set: tan^2 + sec = 1 is (sec + 2)(sec - 1) = 0; cosec^2 = 3 cot + 1 is cot(cot - 3) = 0
   for (const s of [-4, -2, 0, 1, 3]) expect(s * s + s - 2).toBeCloseTo((s + 2) * (s - 1), 12);
   for (const c of [-2, 0, 1, 3, 5]) expect((1 + c * c) - (3 * c + 1)).toBeCloseTo(c * (c - 3), 12);
-  // dividing by cot x loses the solutions where cot x = 0
+  // dividing by cot(x) loses the solutions where cot(x) = 0
   expect(solsExact((x) => COT(x), 1, 359)).toEqual([90, 270]);
   // 3 sec^2 - 5 tan - 5 = (3 tan + 1)(tan - 2) and cot^2 + 3 cosec - 3 = (cosec + 4)(cosec - 1)
   for (const t of [-3, -1 / 3, 0, 2, 5]) expect(3 * (1 + t * t) - 5 * t - 5).toBeCloseTo((3 * t + 1) * (t - 2), 9);
@@ -594,8 +595,8 @@ test('lesson 4: turning sec, cosec and cot into sin, cos and tan gives every sol
   const text = plain(SOURCE);
   expect(text).toContain('For sine and cosine, the value must be between -1 and 1 (including both). If it is not, there are no solutions.');
   expect(text).toContain('The number k is never 0 for sec or cosec, because they never take the value 0.');
-  expect(text).toContain('If cot x=k and k != 0, then tan x=frac(1, k).');
-  expect(text).toContain('If cot x=0, then cos x=0.');
+  expect(text).toContain('If cot(x)=k and k != 0, then tan(x)=frac(1, k).');
+  expect(text).toContain('If cot(x)=0, then cos(x)=0.');
   expect(text).toContain('Never divide both sides by a function that could be 0 at a solution. It loses those solutions.');
   expect(text.indexOf('reject any value that cannot happen')).toBeGreaterThan(0);
   expect(text.indexOf('reject any value that cannot happen')).toBeLessThan(text.indexOf('and solve for each value that remains'));
@@ -632,7 +633,7 @@ test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites
   expect(r1(atanD(3))).toBe(71.6);
   expect(r1(asinD(0.3))).toBe(17.5);
   expect(t3(S(17.5))).toBe(0.301);
-  // the graph facts: swapping coordinates (a, b) -> (b, a); asymptotes of tan^(-1); 2 sin^(-1) x has range -180 to 180
+  // the graph facts: swapping coordinates (a, b) -> (b, a); asymptotes of tan^(-1); 2 sin^(-1)(x) has range -180 to 180
   expect(Math.min(...xs.map((x) => 2 * asinD(x)))).toBeCloseTo(-180, 9);
   expect(Math.max(...xs.map((x) => 2 * asinD(x)))).toBeCloseTo(180, 9);
   expect(acosD(-1)).toBeCloseTo(180, 12);
@@ -642,7 +643,7 @@ test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites
   for (const x of [0.5, 2, 9]) expect(atanD(-x)).toBeCloseTo(-atanD(x), 12);
   expect(t3(C(200))).toBe(-0.94);
   expect(r1(acosD(C(200)))).toBe(160);
-  // composites: sin^(-1)(sin x) = x only on -90..90, cos^(-1)(cos x) only on 0..180, tan^(-1)(tan x) only on -90 < x < 90
+  // composites: sin^(-1)(sin(x)) = x only on -90..90, cos^(-1)(cos(x)) only on 0..180, tan^(-1)(tan(x)) only on -90 < x < 90
   const hold = (f: Fn, g: Fn) => WIDE.filter((x) => Number.isFinite(g(x)) && Math.abs(f(g(x)) - x) < 1e-9);
   expect([Math.min(...hold(asinD, S)), Math.max(...hold(asinD, S))]).toEqual([-90, 90]);
   expect([Math.min(...hold(acosD, C)), Math.max(...hold(acosD, C))]).toEqual([0, 180]);
@@ -654,7 +655,7 @@ test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites
   expect(T(100)).toBeCloseTo(T(-80), 9);
   expect(acosD(C(250))).toBeCloseTo(110, 9);
   expect(atanD(T(135))).toBeCloseTo(-45, 9);
-  // sin(cos^(-1) x) = cos(sin^(-1) x) = sqrt(1 - x^2) for -1 <= x <= 1; tan(sin^(-1) x) = x / sqrt(1 - x^2) for -1 < x < 1
+  // sin(cos^(-1)(x)) = cos(sin^(-1)(x)) = sqrt(1 - x^2) for -1 <= x <= 1; tan(sin^(-1)(x)) = x / sqrt(1 - x^2) for -1 < x < 1
   for (const x of xs.filter((_, i) => i % 53 === 0)) {
     expect(S(acosD(x))).toBeCloseTo(Math.sqrt(1 - x * x), 9);
     expect(C(asinD(x))).toBeCloseTo(Math.sqrt(1 - x * x), 9);
@@ -670,31 +671,31 @@ test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites
   expect(T(acosD(1 / 3))).toBeCloseTo(2 * Math.SQRT2, 12);
   expect(S(atanD(2))).toBeCloseTo(2 / Math.sqrt(5), 12);
   expect(2 / Math.sqrt(5)).toBeCloseTo(2 * Math.sqrt(5) / 5, 12);
-  // sin(cos^(-1) x) is not negative because cos^(-1) x is in [0, 180]; cos(sin^(-1) x) is not negative because sin^(-1) x is in [-90, 90]
+  // sin(cos^(-1)(x)) is not negative because cos^(-1)(x) is in [0, 180]; cos(sin^(-1)(x)) is not negative because sin^(-1)(x) is in [-90, 90]
   expect(xs.every((x) => S(acosD(x)) >= -1e-12 && C(asinD(x)) >= -1e-12)).toBe(true);
   // the sentences that state the domains, the ranges and the rules for composites
   const text = plain(SOURCE);
   expect(text).toContain('It exists only for -1<=x<=1.');
   expect(text).toContain('The angles -90deg and 90deg themselves are not included. It exists for every value of x.');
   expect(text).toContain('The domain of each inverse is the range of the restricted function, and its range is the restricted domain.');
-  expect(text).toContain('In radians, the ranges are: for sin^(-1) x: -frac(pi, 2)<=y<=frac(pi, 2) for cos^(-1) x: 0<=y<=pi for tan^(-1) x: -frac(pi, 2)<y<frac(pi, 2)');
+  expect(text).toContain('In radians, the ranges are: for sin^(-1)(x): -frac(pi, 2)<=y<=frac(pi, 2) for cos^(-1)(x): 0<=y<=pi for tan^(-1)(x): -frac(pi, 2)<y<frac(pi, 2)');
   // the same ranges in radians, by scanning
   expect([Math.min(...xs.map(Math.asin)), Math.max(...xs.map(Math.asin))]).toEqual([-Math.PI / 2, Math.PI / 2]);
   expect([Math.min(...xs.map(Math.acos)), Math.max(...xs.map(Math.acos))]).toEqual([0, Math.PI]);
   expect(big.every((x) => Math.abs(Math.atan(x)) < Math.PI / 2)).toBe(true);
   expect(180 * (Math.PI / 2) / Math.PI).toBe(90);
-  expect(text).toContain('sin(sin^(-1) x)=x and cos(cos^(-1) x)=x, for -1<=x<=1. tan(tan^(-1) x)=x for every x.');
-  expect(text).toContain('sin^(-1)(sin x)=x only for -90deg<=x<=90deg. cos^(-1)(cos x)=x only for 0deg<=x<=180deg. tan^(-1)(tan x)=x only for -90deg<x<90deg.');
+  expect(text).toContain('sin(sin^(-1)(x))=x and cos(cos^(-1)(x))=x, for -1<=x<=1. tan(tan^(-1)(x))=x for every x.');
+  expect(text).toContain('sin^(-1)(sin(x))=x only for -90deg<=x<=90deg. cos^(-1)(cos(x))=x only for 0deg<=x<=180deg. tan^(-1)(tan(x))=x only for -90deg<x<90deg.');
   expect(text).toContain('For -1<=x<=1, both of them equal sqrt(1-x^2)');
-  expect(text).toContain('The pictures of sin^(-1) x and cos^(-1) x use radians on both axes, with the same scale each way, so the reflection in y=x is exact. The picture of tan^(-1) x is stretched upwards so that you can see the two asymptotes.');
+  expect(text).toContain('The pictures of sin^(-1)(x) and cos^(-1)(x) use radians on both axes, with the same scale each way, so the reflection in y=x is exact. The picture of tan^(-1)(x) is stretched upwards so that you can see the two asymptotes.');
   expect(text).not.toContain('how an exam draws');
   expect(text).toContain('is frac(1, 1+x^2), with the angle measured in radians.');
   expect(text).toContain('Why sine, cosine and tangent need a restricted domain.');
   expect(text).toContain('infinitely many other angles have a sine of 0.5 too.');
   expect(text).toContain('Write the division frac(1, 2/5)');
-  expect(text).toContain('Between 0\u00b0 and 180\u00b0, 0<sin x<=1');
-  expect(text).toContain('Tangent takes every value, so its reciprocal takes every value except 0. The cotangent is also 0 wherever cos x=0. So the cotangent takes every value.');
-  // 0 < sin x <= 1 on (0, 180); tan takes every value (so 1/tan takes every value but 0), and cot is 0 where cos is 0
+  expect(text).toContain('Between 0\u00b0 and 180\u00b0, 0<sin(x)<=1');
+  expect(text).toContain('Tangent takes every value, so its reciprocal takes every value except 0. The cotangent is also 0 wherever cos(x)=0. So the cotangent takes every value.');
+  // 0 < sin(x) <= 1 on (0, 180); tan takes every value (so 1/tan takes every value but 0), and cot is 0 where cos is 0
   expect(Array.from({ length: 1799 }, (_, i) => S(0.1 * (i + 1))).every((v) => v > 0 && v <= 1)).toBe(true);
   expect(solsExact(COT, 1, 359)).toEqual([90, 270]);
   expect(sols((x) => 1 / T(x) - 0, 1, 89).length).toBe(0);
@@ -794,7 +795,7 @@ test('every calculator value, exact value and rounded value the page quotes is r
   expect(T(acosD(1 / 3))).toBeCloseTo(2 * Math.SQRT2, 12);
   expect(1 - 1 / 9).toBeCloseTo(8 / 9, 12);
   expect(Math.sqrt(8 / 9) / (1 / 3)).toBeCloseTo(2 * Math.SQRT2, 12);
-  // the exam quadratic in x: 2x - 1 = cos 60 gives x = 3/4, which is in the domain 0 <= x <= 1
+  // the exam quadratic in x: 2x - 1 = cos(60) gives x = 3/4, which is in the domain 0 <= x <= 1
   expect((C(60) + 1) / 2).toBeCloseTo(0.75, 12);
   expect(acosD(2 * 0.75 - 1)).toBeCloseTo(60, 9);
 });
@@ -1004,7 +1005,7 @@ test('the triangle is 3-4-5, and its three ratios are the ones the key says', as
   const svg = (FIGURES as Record<string, () => string>)[`${ID}-triangle`]();
   const desc = /<desc id="[^"]*">([^<]*)<\/desc>/.exec(svg)?.[1] ?? '';
   expect(Math.hypot(4, 3)).toBe(5);
-  for (const row of [`cos ${TH} = 4/5, sec ${TH} = 5/4`, `sin ${TH} = 3/5, cosec ${TH} = 5/3`, `tan ${TH} = 3/4, cot ${TH} = 4/3`]) expect(svg).toContain(row);
+  for (const row of [`cos(${TH}) = 4/5, sec(${TH}) = 5/4`, `sin(${TH}) = 3/5, cosec(${TH}) = 5/3`, `tan(${TH}) = 3/4, cot(${TH}) = 4/3`]) expect(svg).toContain(row);
   expect([C(TH0 / RAD), S(TH0 / RAD), T(TH0 / RAD)].map((v) => Math.round(v * 1e9) / 1e9)).toEqual([0.8, 0.6, 0.75]);
   expect([SEC(TH0 / RAD), CSC(TH0 / RAD), COT(TH0 / RAD)].map((v) => Math.round(v * 1e9) / 1e9)).toEqual([1.25, 1.666666667, 1.333333333]);
   expect(desc).toContain('(4, 0)');
@@ -1129,7 +1130,7 @@ test('every figure states every marked coordinate, guide line and asymptote in i
     if (desc.length < 80) problems.push(`${id}: the description is too short`);
     if (id.includes('-q-')) {
       expect(SOURCE, id).toContain(`{fig:${id}}`);
-      expect(`${title} ${desc}`, id).not.toMatch(/109|250|answer|solution|5\/4|5\/3|sec theta|cosec theta/i);
+      expect(`${title} ${desc}`, id).not.toMatch(/109|250|answer|solution|5\/4|5\/3|sec\(theta\)|cosec\(theta\)/i);
     }
   }
   // the question figures show the facts only: the line and the curve, or the point and its two lines
@@ -1227,9 +1228,9 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   }
   const exam = /<section class="exam-section">([\s\S]*?)<\/section>/.exec(SOURCE)![1];
   expect((exam.match(/<div class="q"/g) ?? []).length).toBeGreaterThanOrEqual(8);
-  // at least two mixed-area questions: coordinate geometry (the point P), graph transformations (sec 2x), functions (f and its inverse), algebra (a quadratic)
+  // at least two mixed-area questions: coordinate geometry (the point P), graph transformations (sec(2x)), functions (f and its inverse), algebra (a quadratic)
   expect(exam).toContain('The point P has coordinates');
-  expect(exam).toContain('y=sec 2x');
+  expect(exam).toContain('y=sec(2x)');
   expect(exam).toContain('f^(-1)(60deg)');
   expect(exam).toContain('cos^(-1)(2x-1)=60deg');
   expect(SOURCE).toMatch(/<h2>Where this goes next<\/h2>\s*<p>[\s\S]*Further Pure and at university[\s\S]*<\/p>/);
@@ -1302,14 +1303,14 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   const no = (typed: string[], key: string[], mode: string) => { for (const t of typed) expect(matches(t, key, mode), `"${t}" must not match ${key[0]}`).toBe(false); };
   const keyOf = (find: string) => { const q = questions().find((x) => x.plain.includes(find))!; return { key: q.answers, mode: q.mode }; };
   // a list of angles: every usual way of writing it, but never one angle alone or a wrong one
-  const a = keyOf('Solve sec x=-3 for');
+  const a = keyOf('Solve sec(x)=-3 for');
   yes(['109.5 or 250.5', '250.5 or 109.5', '109.5, 250.5', '109.5,250.5', '109.5 250.5', 'x=109.5 or x=250.5', '109.5\u00b0, 250.5\u00b0', '250.5 and 109.5'], a.key, a.mode);
   no(['109.5', '250.5', '109.5 or 250.6', '109.5 or 250.5 or 300', '70.5 or 289.5', ''], a.key, a.mode);
   // an angle with a degree sign, or a space before it
-  const b = keyOf('Solve cosec x=2 for');
+  const b = keyOf('Solve cosec(x)=2 for');
   yes(['30 or 150', '30\u00b0 or 150\u00b0', '30 or 150 degrees', '150, 30'], b.key, b.mode);
   // a number: a fraction, a decimal, a spare zero
-  const c = keyOf('tan theta=frac(5, 12)');
+  const c = keyOf('tan(theta)=frac(5, 12)');
   yes(['13/12', '26/24', '1.083333333333', '1 1/12'], c.key, c.mode);
   no(['1.08', '12/13', '169/144'], c.key, c.mode);
   const d = keyOf('exact value of sec(120deg)');
@@ -1319,10 +1320,10 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   const e = keyOf('exact value of cosec(45deg)');
   yes(['sqrt(2)', 'sqrt2', '\u221a2', '2/sqrt(2)', 'SQRT(2)', ' sqrt(2) '], e.key, e.mode);
   no(['1.41', '1/sqrt(2)', 'sqrt(2)/2', '2sqrt(2)'], e.key, e.mode);
-  const f = keyOf('sec theta=-3. Find the exact value of tan theta');
+  const f = keyOf('sec(theta)=-3. Find the exact value of tan(theta)');
   yes(['-2sqrt(2)', '-2sqrt2', '-2\u221a2', '-sqrt(8)', '-sqrt8'], f.key, f.mode);
   no(['2sqrt(2)', '-8', '-2.83'], f.key, f.mode);
-  const g = keyOf('sin(tan^(-1) 2)');
+  const g = keyOf('sin(tan^(-1)(2))');
   yes(['2sqrt(5)/5', '2/sqrt(5)', '2/sqrt5', '(2sqrt(5))/5', '2\u221a5/5'], g.key, g.mode);
   no(['0.894', '1/sqrt(5)', 'sqrt(5)/5', '2'], g.key, g.mode);
   // a pair, in order
@@ -1338,14 +1339,26 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   yes(['(x+6)/3', 'x/3+2', '(1/3)x+2', '(x + 6) / 3', '2+x/3', '1/3(x+6)', '(1/3)(x+6)'], j.key, j.mode);
   no(['(x-6)/3', '3x+6', 'x/3+6'], j.key, j.mode);
   // a power of a function: the written forms
-  const k = keyOf('Write cosec^2 x-1 as a single power');
+  const k = keyOf('Write cosec^2(x)-1 as a single power');
   yes(['cot^2x', 'cot^2(x)', '(cotx)^2', 'cot^2 x', 'COT^2x'], k.key, k.mode);
   no(['tan^2x', 'cot2x', 'cot x'], k.key, k.mode);
   // a count and a number of degrees
-  const l = keyOf('solutions does sec x=-0.8 have');
+  const l = keyOf('solutions does sec(x)=-0.8 have');
   yes(['0', 'zero'.replace('zero', '0.0')], l.key, l.mode);
   no(['2', '1', 'none'], l.key, l.mode);
-  const m = keyOf('The function f is defined by f(x)=2 sin^(-1) x, for -1<=x<=1. Write down the greatest');
+  const m = keyOf('The function f is defined by f(x)=2 sin^(-1)(x), for -1<=x<=1. Write down the greatest');
   yes(['180', '180\u00b0', '180 degrees', '180deg'], m.key, m.mode);
   no(['90', '3.14', '360'], m.key, m.mode);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 3 sin(x) cos(x) is never misread.
+// The data-answers and data-if values are the typed answers a student may enter, not shown maths, so they are left out here;
+// they are pinned by the tests above and must not change.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/trig-reciprocal-inverse.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const shownSource = SOURCE.replace(/data-(?:answers|if)="[^"]*"/g, '');
+  expect([...unbracketedTrigSnippets(shownSource), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
