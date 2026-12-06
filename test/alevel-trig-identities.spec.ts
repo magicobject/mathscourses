@@ -115,31 +115,31 @@ const pairs = (...v: number[]) => typedList(v.map(r1));
 const CHECKS: Check[] = [
   // ----- warm-up and recap -----
   { find: 'Solve 2y^2-y-1=0', answer: typedList(sols((y) => 2 * y * y - y - 1, -10, 10).map(clean)), slips: [{ value: '-1 or 1', says: /solved 2y\+1=0 as y=-1/ }] },
-  { find: 'Solve sin x=0.5 for 0deg<=x<=360deg', answer: listX((x) => S(x) - 0.5, 0, 360), slips: [{ value: '30', says: /one solution/ }] },
+  { find: 'Solve sin(x)=0.5 for 0deg<=x<=360deg', answer: listX((x) => S(x) - 0.5, 0, 360), slips: [{ value: '30', says: /one solution/ }] },
   { find: 'Work out 0.6^2+0.8^2', answer: String(clean(0.6 ** 2 + 0.8 ** 2)), slips: [{ value: String(clean((0.6 + 0.8) ** 2)), says: /added first and squared after/ }] },
   { find: 'The side opposite theta is 3', answer: String(3 / 4), slips: [{ value: String(4 / 3), says: /adjacent over opposite/ }] },
   { find: 'Solve t^2=3t', answer: typedList(sols((t) => t * t - 3 * t, -10, 10).map(clean)), slips: [{ value: '3', says: /divided both sides by t.*loses the solution t=0/ }] },
   // ----- 1. the two identities -----
-  { find: 'sin theta=0.6 and cos theta=0.8. Find tan theta', answer: String(clean(0.6 / 0.8)), slips: [{ value: String(0.8 / 0.6), says: /divided the cosine by the sine/ }, { value: String(clean(0.6 * 0.8)), says: /multiplied the sine and the cosine/ }] },
+  { find: 'sin(theta)=0.6 and cos(theta)=0.8. Find tan(theta)', answer: String(clean(0.6 / 0.8)), slips: [{ value: String(0.8 / 0.6), says: /divided the cosine by the sine/ }, { value: String(clean(0.6 * 0.8)), says: /multiplied the sine and the cosine/ }] },
   { find: 'work out sin^2(20deg)+cos^2(20deg)', answer: String(clean(S(20) ** 2 + C(20) ** 2)), slips: [{ value: String(t3(S(20) + C(20))), says: /added sin\(20deg\) and cos\(20deg\) without squaring/ }] },
   { find: 'Work out sin^2(150deg)+cos^2(150deg)', answer: String(clean(S(150) ** 2 + C(150) ** 2)), slips: [{ value: String(t3(S(150) + C(150))), says: /added sin\(150deg\) and cos\(150deg\) without squaring/ }] },
   { find: 'sin(135deg)=0.707 and cos(135deg)=-0.707', answer: String(clean(t3(S(135)) / t3(C(135)))), slips: [{ value: '1', says: /size but not the sign/ }] },
   // ----- 2. finding the other values -----
-  { find: 'acute and sin theta=0.8', answer: String(clean(Math.sqrt(1 - 0.8 ** 2))), slips: [{ value: String(clean(1 - 0.8 ** 2)), says: /That is cos\^2 theta/ }, { value: String(clean(1 - 0.8)), says: /1-0.8.*squares/ }] },
-  { find: 'obtuse and cos theta=-0.28', answer: String(clean(Math.sqrt(1 - 0.28 ** 2))), slips: [{ value: String(-clean(Math.sqrt(1 - 0.28 ** 2))), says: /sign is not.*sine is positive/ }, { value: String(clean(1 - 0.28 ** 2)), says: /That is sin\^2 theta/ }] },
-  { find: 'sin theta=-frac(5,13)', answer: String(-Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(12 / 13), says: /size is right but the sign is not.*cosine is negative/ }, { value: String(-144 / 169), says: /cos\^2 theta with a minus sign/ }] },
-  { find: 'obtuse and sin theta=frac(4,5)', answer: String(0.8 / -Math.sqrt(1 - 0.8 ** 2)), slips: [{ value: String(4 / 3), says: /sign is not.*tangent is negative/ }, { value: String(-3 / 4), says: /divided the cosine by the sine/ }] },
+  { find: 'acute and sin(theta)=0.8', answer: String(clean(Math.sqrt(1 - 0.8 ** 2))), slips: [{ value: String(clean(1 - 0.8 ** 2)), says: /That is cos\^2\(theta\)/ }, { value: String(clean(1 - 0.8)), says: /1-0.8.*squares/ }] },
+  { find: 'obtuse and cos(theta)=-0.28', answer: String(clean(Math.sqrt(1 - 0.28 ** 2))), slips: [{ value: String(-clean(Math.sqrt(1 - 0.28 ** 2))), says: /sign is not.*sine is positive/ }, { value: String(clean(1 - 0.28 ** 2)), says: /That is sin\^2\(theta\)/ }] },
+  { find: 'sin(theta)=-frac(5,13)', answer: String(-Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(12 / 13), says: /size is right but the sign is not.*cosine is negative/ }, { value: String(-144 / 169), says: /cos\^2\(theta\) with a minus sign/ }] },
+  { find: 'obtuse and sin(theta)=frac(4,5)', answer: String(0.8 / -Math.sqrt(1 - 0.8 ** 2)), slips: [{ value: String(4 / 3), says: /sign is not.*tangent is negative/ }, { value: String(-3 / 4), says: /divided the cosine by the sine/ }] },
   // ----- 3. every solution in an interval -----
-  { find: 'Solve sin x=0.9', answer: list1((x) => S(x) - 0.9, 0, 360), slips: [{ value: '64.2', says: /one solution.*second/ }, { value: pairs(asinD(0.9), 360 - asinD(0.9)), says: /360-64.2.*rule for cosine/ }] },
-  { find: 'Solve cos x=-0.7', answer: list1((x) => C(x) + 0.7, 0, 360), slips: [{ value: pairs(acosD(-0.7), 180 - acosD(-0.7)), says: /180-134.4.*rule for sine/ }] },
-  { find: 'Solve tan x=-3', answer: list1((x) => T(x) + 3, 0, 360), slips: [{ value: pairs(atanD(-3), atanD(-3) + 180), says: /-71.6 is outside the interval/ }] },
-  { find: 'Solve cos x=0.5 for 0deg<=x<=720deg', answer: listX((x) => C(x) - 0.5, 0, 720), slips: [{ value: '60 or 300', says: /first turn.*add 360/ }] },
-  { find: 'solutions does tan x=5 have', answer: String(sols((x) => T(x) - 5, 0, 540).length), slips: [{ value: '2', says: /two in the first 360.*540/ }] },
+  { find: 'Solve sin(x)=0.9', answer: list1((x) => S(x) - 0.9, 0, 360), slips: [{ value: '64.2', says: /one solution.*second/ }, { value: pairs(asinD(0.9), 360 - asinD(0.9)), says: /360-64.2.*rule for cosine/ }] },
+  { find: 'Solve cos(x)=-0.7', answer: list1((x) => C(x) + 0.7, 0, 360), slips: [{ value: pairs(acosD(-0.7), 180 - acosD(-0.7)), says: /180-134.4.*rule for sine/ }] },
+  { find: 'Solve tan(x)=-3', answer: list1((x) => T(x) + 3, 0, 360), slips: [{ value: pairs(atanD(-3), atanD(-3) + 180), says: /-71.6 is outside the interval/ }] },
+  { find: 'Solve cos(x)=0.5 for 0deg<=x<=720deg', answer: listX((x) => C(x) - 0.5, 0, 720), slips: [{ value: '60 or 300', says: /first turn.*add 360/ }] },
+  { find: 'solutions does tan(x)=5 have', answer: String(sols((x) => T(x) - 5, 0, 540).length), slips: [{ value: '2', says: /two in the first 360.*540/ }] },
   // ----- 4. a multiple of the angle -----
-  { find: 'Solve sin 3x=0.5', answer: listX((x) => S(3 * x) - 0.5, 0, 180), slips: [{ value: '10 or 50', says: /first 360.*540/ }] },
-  { find: 'Solve cos 2x=0.4', answer: list1((x) => C(2 * x) - 0.4, 0, 360), slips: [{ value: pairs(acosD(0.4), 360 - acosD(0.4)), says: /values of 2x.*divide each by 2/ }, { value: pairs(acosD(0.4) / 2, (360 - acosD(0.4)) / 2), says: /first 360.*of 2x.*720/ }] },
-  { find: 'Solve tan 2x=3', answer: list1((x) => T(2 * x) - 3, 0, 180), slips: [{ value: pairs(atanD(3), atanD(3) + 180), says: /values of 2x.*divide each by 2/ }] },
-  { find: 'solutions does sin 4x=0.3 have', answer: String(sols((x) => S(4 * x) - 0.3, 0, 360).length), slips: [{ value: '2', says: /number for sin x=0.3/ }, { value: '4', says: /number of cycles/ }] },
+  { find: 'Solve sin(3x)=0.5', answer: listX((x) => S(3 * x) - 0.5, 0, 180), slips: [{ value: '10 or 50', says: /first 360.*540/ }] },
+  { find: 'Solve cos(2x)=0.4', answer: list1((x) => C(2 * x) - 0.4, 0, 360), slips: [{ value: pairs(acosD(0.4), 360 - acosD(0.4)), says: /values of 2x.*divide each by 2/ }, { value: pairs(acosD(0.4) / 2, (360 - acosD(0.4)) / 2), says: /first 360.*of 2x.*720/ }] },
+  { find: 'Solve tan(2x)=3', answer: list1((x) => T(2 * x) - 3, 0, 180), slips: [{ value: pairs(atanD(3), atanD(3) + 180), says: /values of 2x.*divide each by 2/ }] },
+  { find: 'solutions does sin(4x)=0.3 have', answer: String(sols((x) => S(4 * x) - 0.3, 0, 360).length), slips: [{ value: '2', says: /number for sin\(x\)=0.3/ }, { value: '4', says: /number of cycles/ }] },
   { find: 'Solve sin(frac(x,2))=0.4', answer: list1((x) => S(x / 2) - 0.4, 0, 720), slips: [{ value: pairs(asinD(0.4), 180 - asinD(0.4)), says: /values of frac\(x,2\).*Multiply each by 2/ }] },
   // ----- 5. a shifted angle -----
   { find: 'Solve sin(x+30deg)=0.5', answer: listX((x) => S(x + 30) - 0.5, 0, 360), slips: [{ value: '120', says: /left out the two end points/ }] },
@@ -147,32 +147,32 @@ const CHECKS: Check[] = [
   { find: 'Solve tan(x+20deg)=2', answer: list1((x) => T(x + 20) - 2, 0, 360), slips: [{ value: pairs(atanD(2), atanD(2) + 180), says: /values of the bracket x\+20deg.*Subtract 20/ }] },
   { find: 'Solve cos(2x+30deg)=0.5', answer: listX((x) => C(2 * x + 30) - 0.5, 0, 180), slips: [{ value: '30 or 270', says: /values of 2x.*divide each by 2/ }] },
   // ----- 6. sine and cosine in one equation -----
-  { find: 'Solve 4 sin x=3 cos x', answer: list1((x) => 4 * S(x) - 3 * C(x), 0, 360), slips: [{ value: pairs(atanD(4 / 3), atanD(4 / 3) + 180), says: /turned the fraction upside down.*tan x=frac\(3,4\)/ }, { value: '36.9', says: /one solution.*180/ }] },
-  { find: 'Solve 2 sin x cos x=sin x', answer: listX((x) => 2 * S(x) * C(x) - S(x), 0, 360), slips: [{ value: '60 or 300', says: /divided both sides by sin x.*loses the solutions where sin x=0/ }] },
-  { find: 'Solve 5 sin x=-2 cos x', answer: list1((x) => 5 * S(x) + 2 * C(x), 0, 360), slips: [{ value: pairs(atanD(-0.4), atanD(-0.4) + 180), says: /-21.8 is outside the interval/ }] },
-  { find: 'solutions does tan x=2 sin x have', answer: String(sols((x) => T(x) - 2 * S(x), 0, 360).length), slips: [{ value: '2', says: /cancelled sin x.*loses the three solutions/ }] },
+  { find: 'Solve 4 sin(x)=3 cos(x)', answer: list1((x) => 4 * S(x) - 3 * C(x), 0, 360), slips: [{ value: pairs(atanD(4 / 3), atanD(4 / 3) + 180), says: /turned the fraction upside down.*tan\(x\)=frac\(3,4\)/ }, { value: '36.9', says: /one solution.*180/ }] },
+  { find: 'Solve 2 sin(x) cos(x)=sin(x)', answer: listX((x) => 2 * S(x) * C(x) - S(x), 0, 360), slips: [{ value: '60 or 300', says: /divided both sides by sin\(x\).*loses the solutions where sin\(x\)=0/ }] },
+  { find: 'Solve 5 sin(x)=-2 cos(x)', answer: list1((x) => 5 * S(x) + 2 * C(x), 0, 360), slips: [{ value: pairs(atanD(-0.4), atanD(-0.4) + 180), says: /-21.8 is outside the interval/ }] },
+  { find: 'solutions does tan(x)=2 sin(x) have', answer: String(sols((x) => T(x) - 2 * S(x), 0, 360).length), slips: [{ value: '2', says: /cancelled sin\(x\).*loses the three solutions/ }] },
   // ----- 7. quadratics in sin, cos and tan -----
-  { find: 'Solve 2 sin^2 x-3 sin x+1=0', answer: listX((x) => 2 * S(x) ** 2 - 3 * S(x) + 1, 0, 360), slips: [{ value: '30 or 150', says: /only.*sin x=1.*x=90/ }, { value: '0.5 or 1', says: /values of sin x.*asks for the angles/ }] },
-  { find: 'Solve tan^2 x-2 tan x-3=0', answer: list1((x) => T(x) ** 2 - 2 * T(x) - 3, 0, 360), slips: [{ value: pairs(atanD(3), atanD(3) + 180), says: /only tan x=3.*tan x=-1/ }] },
-  { find: 'Solve 4 cos^2 x=1', answer: listX((x) => 4 * C(x) ** 2 - 1, 0, 360), slips: [{ value: '60 or 300', says: /only the positive square root.*cos x=-frac\(1,2\)/ }] },
-  { find: 'Solve 2 sin^2 x+3 cos x=3', answer: listX((x) => 2 * S(x) ** 2 + 3 * C(x) - 3, 0, 360), slips: [{ value: '60 or 300', says: /cos x=frac\(1,2\) only.*cos x=1/ }] },
-  { find: 'Solve 2 sin^2 x+5 sin x-3=0', answer: listX((x) => 2 * S(x) ** 2 + 5 * S(x) - 3, 0, 360), slips: [{ value: '0.5 or -3', says: /values of sin x.*sin x=-3 is not possible/ }] },
+  { find: 'Solve 2 sin^2(x)-3 sin(x)+1=0', answer: listX((x) => 2 * S(x) ** 2 - 3 * S(x) + 1, 0, 360), slips: [{ value: '30 or 150', says: /only.*sin\(x\)=1.*x=90/ }, { value: '0.5 or 1', says: /values of sin\(x\).*asks for the angles/ }] },
+  { find: 'Solve tan^2(x)-2 tan(x)-3=0', answer: list1((x) => T(x) ** 2 - 2 * T(x) - 3, 0, 360), slips: [{ value: pairs(atanD(3), atanD(3) + 180), says: /only tan\(x\)=3.*tan\(x\)=-1/ }] },
+  { find: 'Solve 4 cos^2(x)=1', answer: listX((x) => 4 * C(x) ** 2 - 1, 0, 360), slips: [{ value: '60 or 300', says: /only the positive square root.*cos\(x\)=-frac\(1,2\)/ }] },
+  { find: 'Solve 2 sin^2(x)+3 cos(x)=3', answer: listX((x) => 2 * S(x) ** 2 + 3 * C(x) - 3, 0, 360), slips: [{ value: '60 or 300', says: /cos\(x\)=frac\(1,2\) only.*cos\(x\)=1/ }] },
+  { find: 'Solve 2 sin^2(x)+5 sin(x)-3=0', answer: listX((x) => 2 * S(x) ** 2 + 5 * S(x) - 3, 0, 360), slips: [{ value: '0.5 or -3', says: /values of sin\(x\).*sin\(x\)=-3 is not possible/ }] },
   // ----- flip it -----
-  { find: 'solutions of cos x=k for 0deg<=x<=360deg are x=60deg', answer: String(clean(C(60))), slips: [{ value: String(t3(S(60))), says: /That is sin\(60deg\)/ }] },
-  { find: 'solutions of tan x=k for 0deg<=x<=360deg are x=135deg', answer: String(clean(T(135))), slips: [{ value: '1', says: /size but not the sign.*quadrant 2/ }] },
-  { find: 'x=20deg is a solution of sin 3x=k', answer: String(t3(S(60))), slips: [{ value: String(t3(S(20))), says: /That is sin\(20deg\).*3\*20/ }] },
-  { find: 'obtuse and sin theta=0.6. Find theta', answer: String(r1(180 - asinD(0.6))), slips: [{ value: String(r1(asinD(0.6))), says: /calculator value, which is acute/ }] },
+  { find: 'solutions of cos(x)=k for 0deg<=x<=360deg are x=60deg', answer: String(clean(C(60))), slips: [{ value: String(t3(S(60))), says: /That is sin\(60deg\)/ }] },
+  { find: 'solutions of tan(x)=k for 0deg<=x<=360deg are x=135deg', answer: String(clean(T(135))), slips: [{ value: '1', says: /size but not the sign.*quadrant 2/ }] },
+  { find: 'x=20deg is a solution of sin(3x)=k', answer: String(t3(S(60))), slips: [{ value: String(t3(S(20))), says: /That is sin\(20deg\).*3\*20/ }] },
+  { find: 'obtuse and sin(theta)=0.6. Find theta', answer: String(r1(180 - asinD(0.6))), slips: [{ value: String(r1(asinD(0.6))), says: /calculator value, which is acute/ }] },
   // ----- mixed review -----
-  { find: 'sin theta=-0.6 and cos theta=0.8', answer: String(clean(-0.6 / 0.8)), slips: [{ value: '0.75', says: /size but not the sign/ }] },
-  { find: 'Solve 2 sin x=3 cos x', answer: list1((x) => 2 * S(x) - 3 * C(x), 0, 360), slips: [{ value: pairs(atanD(2 / 3), atanD(2 / 3) + 180), says: /turned the fraction upside down.*tan x=frac\(3,2\)/ }] },
-  { find: 'Solve 2 sin^2 x=sin x', answer: listX((x) => 2 * S(x) ** 2 - S(x), 0, 360), slips: [{ value: '30 or 150', says: /divided both sides by sin x.*loses the solutions where sin x=0/ }] },
-  { find: 'Solve cos 3x=-0.5', answer: listX((x) => C(3 * x) + 0.5, 0, 120), slips: [{ value: '120 or 240', says: /values of 3x.*divide each by 3/ }] },
+  { find: 'sin(theta)=-0.6 and cos(theta)=0.8', answer: String(clean(-0.6 / 0.8)), slips: [{ value: '0.75', says: /size but not the sign/ }] },
+  { find: 'Solve 2 sin(x)=3 cos(x)', answer: list1((x) => 2 * S(x) - 3 * C(x), 0, 360), slips: [{ value: pairs(atanD(2 / 3), atanD(2 / 3) + 180), says: /turned the fraction upside down.*tan\(x\)=frac\(3,2\)/ }] },
+  { find: 'Solve 2 sin^2(x)=sin(x)', answer: listX((x) => 2 * S(x) ** 2 - S(x), 0, 360), slips: [{ value: '30 or 150', says: /divided both sides by sin\(x\).*loses the solutions where sin\(x\)=0/ }] },
+  { find: 'Solve cos(3x)=-0.5', answer: listX((x) => C(3 * x) + 0.5, 0, 120), slips: [{ value: '120 or 240', says: /values of 3x.*divide each by 3/ }] },
   // ----- exam style -----
-  { find: 'Find the exact value of cos theta', answer: String(-Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(12 / 13), says: /size but not the sign.*cosine is negative/ }] },
+  { find: 'Find the exact value of cos(theta)', answer: String(-Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(12 / 13), says: /size but not the sign.*cosine is negative/ }] },
   { find: 'Using your answer to part (a)', answer: String(5 / 13 / -Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(-12 / 5), says: /upside down.*sine goes in the numerator/ }] },
-  { find: 'Solve 6 cos^2 x+sin x-5=0', answer: list1((x) => 6 * C(x) ** 2 + S(x) - 5, 0, 360), slips: [{ value: '30 or 150', says: /only.*sin x=-frac\(1,3\)/ }] },
+  { find: 'Solve 6 cos^2(x)+sin(x)-5=0', answer: list1((x) => 6 * C(x) ** 2 + S(x) - 5, 0, 360), slips: [{ value: '30 or 150', says: /only.*sin\(x\)=-frac\(1,3\)/ }] },
   { find: 'Solve cos(2x-40deg)=0.5', answer: listX((x) => C(2 * x - 40) - 0.5, 0, 180), slips: [{ value: '-10 or 50 or 170', says: /-10 is outside the interval/ }] },
-  { find: 'Solve tan x=3 sin x', answer: list1((x) => T(x) - 3 * S(x), 0, 360), slips: [{ value: pairs(acosD(1 / 3), 360 - acosD(1 / 3)), says: /cancelled sin x.*loses the solutions/ }] },
+  { find: 'Solve tan(x)=3 sin(x)', answer: list1((x) => T(x) - 3 * S(x), 0, 360), slips: [{ value: pairs(acosD(1 / 3), 360 - acosD(1 / 3)), says: /cancelled sin\(x\).*loses the solutions/ }] },
 ];
 
 test('every typed key is recomputed, and every wrong-answer value is tied to the slip its message names', async () => {
@@ -232,21 +232,21 @@ const ANGLES = [-200, -75, -10, 20, 33, 47, 60, 123, 200, 301, 410];
 test('multiple-choice keys: each correct option is the one the maths gives, and each reason quotes right numbers', () => {
   // which statement is an identity: true for every angle tried
   const statements: Record<string, Fn> = {
-    'sin x = 0.5': (x) => S(x) - 0.5,
-    'sin^2x + cos^2x = 1': (x) => S(x) ** 2 + C(x) ** 2 - 1,
-    'sin x = cos x': (x) => S(x) - C(x),
+    'sin(x) = 0.5': (x) => S(x) - 0.5,
+    'sin^2(x) + cos^2(x) = 1': (x) => S(x) ** 2 + C(x) ** 2 - 1,
+    'sin(x) = cos(x)': (x) => S(x) - C(x),
   };
   const identities = Object.entries(statements).filter(([, f]) => ANGLES.every((a) => Math.abs(f(a)) < 1e-9)).map(([k]) => k);
-  expect(identities).toEqual(['sin^2x + cos^2x = 1']);
+  expect(identities).toEqual(['sin^2(x) + cos^2(x) = 1']);
   expect(correctText('Which of these is an identity')).toBe(identities[0]);
   // tan 90: sin 90 = 1, cos 90 = 0
   expect(S(90)).toBeCloseTo(1, 12);
   expect(Math.abs(C(90))).toBeLessThan(1e-12);
-  expect(correctText('Why does tan(90deg) have no value')).toBe('cos 90\u00b0 = 0, so sin 90\u00b0 / cos 90\u00b0 would mean dividing by 0');
-  // sin theta = 0.6: cos^2 = 0.64, two values
+  expect(correctText('Why does tan(90deg) have no value')).toBe('cos(90\u00b0) = 0, so sin(90\u00b0) / cos(90\u00b0) would mean dividing by 0');
+  // sin(theta) = 0.6: cos^2 = 0.64, two values
   const cosValues = [...new Set([Math.sqrt(1 - 0.36), -Math.sqrt(1 - 0.36)].map((v) => String(clean(v))))];
   expect(cosValues).toEqual(['0.8', '-0.8']);
-  expect(correctText('How many values can cos theta have')).toBe('Two values, 0.8 and -0.8');
+  expect(correctText('How many values can cos(theta) have')).toBe('Two values, 0.8 and -0.8');
   // sin^-1(-0.5) = -30: the solutions in 0..360 are 210 and 330
   expect(asinD(-0.5)).toBeCloseTo(-30, 9);
   expect(solsExact((x) => S(x) + 0.5, 0, 360)).toEqual([210, 330]);
@@ -256,49 +256,49 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(correctText('which interval do you use for 2x')).toBe(`0${DEG} <= 2x <= 720${DEG}`);
   expect([0, 360].map((v) => v + 40)).toEqual([40, 400]);
   expect(correctText('which interval do you use for x+40deg')).toBe(`40${DEG} <= x + 40${DEG} <= 400${DEG}`);
-  // Ravi: the angles lost by dividing 3 sin x cos x = sin x by sin x are exactly those with sin x = 0 (and the cos x = 0 angles are not solutions)
+  // Ravi: the angles lost by dividing 3 sin(x) cos(x) = sin(x) by sin(x) are exactly those with sin(x) = 0 (and the cos(x) = 0 angles are not solutions)
   const eq = (x: number) => 3 * S(x) * C(x) - S(x);
   const all = solsExact(eq, 0, 360);
   const after = solsExact((x) => 3 * C(x) - 1, 0, 360);
   expect(all.filter((x) => !after.includes(x))).toEqual([0, 180, 360]);
   expect([90, 270].map((x) => Math.abs(eq(x)) > 0.5)).toEqual([true, true]);
-  expect(correctText('Ravi solves')).toBe('The solutions where sin x = 0');
-  expect(options('Ravi solves')[1].why).toContain('At 90 and 270 degrees the left side is 0 but sin x is 1 or -1');
-  // the substitution: sin^2 x = 1 - cos^2 x is true, the other two are false
+  expect(correctText('Ravi solves')).toBe('The solutions where sin(x) = 0');
+  expect(options('Ravi solves')[1].why).toContain('At 90 and 270 degrees the left side is 0 but sin(x) is 1 or -1');
+  // the substitution: sin^2(x) = 1 - cos^2(x) is true, the other two are false
   expect(ANGLES.every((a) => close(S(a) ** 2, 1 - C(a) ** 2, 1e-9))).toBe(true);
   expect(ANGLES.every((a) => close(S(a) ** 2, 1 - C(a), 1e-9))).toBe(false);
   expect(ANGLES.every((a) => close(S(a) ** 2, C(a) ** 2 - 1, 1e-9))).toBe(false);
   expect(Math.abs(S(90) ** 2 - (C(90) ** 2 - 1))).toBeGreaterThan(1.9);
-  expect(correctText('Which substitution turns')).toBe('sin^2x = 1 - cos^2x');
-  // Ana: sin x + cos x = 1 is false (at 30 degrees it is 1.366); the identity itself is true
+  expect(correctText('Which substitution turns')).toBe('sin^2(x) = 1 - cos^2(x)');
+  // Ana: sin(x) + cos(x) = 1 is false (at 30 degrees it is 1.366); the identity itself is true
   expect(S(30) + C(30)).toBeCloseTo(1.366, 3);
   expect(correctText('Ana says')).toBe('The square root of a sum is not the sum of the square roots');
-  // Ben: the solutions of sin x cos x = cos x are 90 and 270; dividing by cos x gives only 90
+  // Ben: the solutions of sin(x) cos(x) = cos(x) are 90 and 270; dividing by cos(x) gives only 90
   expect(solsExact((x) => S(x) * C(x) - C(x), 0, 360)).toEqual([90, 270]);
   expect(solsExact((x) => S(x) - 1, 0, 360)).toEqual([90]);
   expect(correctText('Ben says')).toContain('270');
   expect(Math.abs(S(180) * C(180) - C(180))).toBeGreaterThan(0.5); // 180 is not a solution
   expect(Math.abs(S(0) * C(0) - C(0))).toBeGreaterThan(0.5); // 0 is not a solution
-  // Cam: the solutions of sin 2x = 0.5 are 15, 75, 195, 255, so 195 and 255 are missing
+  // Cam: the solutions of sin(2x) = 0.5 are 15, 75, 195, 255, so 195 and 255 are missing
   expect(solsExact((x) => S(2 * x) - 0.5, 0, 360)).toEqual([15, 75, 195, 255]);
   expect(correctText('Cam says')).toContain('195');
   expect(correctText('Cam says')).toContain('255');
   expect(S(300)).toBeCloseTo(-0.866, 3); // x = 150 is not a solution
-  // Dee: cos^2 x = 0.25 has the four solutions 60, 120, 240, 300; the negative root gives 120 and 240
+  // Dee: cos^2(x) = 0.25 has the four solutions 60, 120, 240, 300; the negative root gives 120 and 240
   expect(solsExact((x) => C(x) ** 2 - 0.25, 0, 360)).toEqual([60, 120, 240, 300]);
   expect(solsExact((x) => C(x) + 0.5, 0, 360)).toEqual([120, 240]);
   expect(correctText('Dee says')).toContain('120');
   expect(correctText('Dee says')).toContain('240');
-  // tan x cos x = sin x is true wherever cos x is not 0; tan x sin x = cos x and sin x / tan x = 1 are not
+  // tan(x) cos(x) = sin(x) is true wherever cos(x) is not 0; tan(x) sin(x) = cos(x) and sin(x) / tan(x) = 1 are not
   const angles = ANGLES.filter((a) => Math.abs(C(a)) > 1e-9);
   expect(angles.every((a) => close(T(a) * C(a), S(a)))).toBe(true);
   expect(angles.every((a) => close(T(a) * S(a), C(a)))).toBe(false);
   expect(angles.every((a) => close(S(a) / T(a), 1))).toBe(false);
   expect(T(60) * S(60)).toBeCloseTo(1.5, 9);
   expect(S(60) / T(60)).toBeCloseTo(0.5, 9);
-  expect(close(T(60) * C(60), S(60))).toBe(true); // tan x cos x = sin x holds at 60 degrees
+  expect(close(T(60) * C(60), S(60))).toBe(true); // tan(x) cos(x) = sin(x) holds at 60 degrees
   expect(S(90) ** 2 + C(90) ** 2).toBeCloseTo(1, 12); // sin^2 + cos^2 = 1 holds at 90 degrees
-  expect(correctText('Two of these are identities and one is not')).toBe('sin x / tan x = 1 fails at x = 60 degrees, where the left side is 0.5');
+  expect(correctText('Two of these are identities and one is not')).toBe('sin(x) / tan(x) = 1 fails at x = 60 degrees, where the left side is 0.5');
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
@@ -309,15 +309,15 @@ test('the blanks in every "Now you finish it" are recomputed', () => {
     '0.75;3/4', '1',
     // 2. sin^2 = 1 - 0.36 and sin = -0.8 in quadrant 4
     String(clean(1 - 0.6 ** 2)), String(-clean(Math.sqrt(1 - 0.6 ** 2))),
-    // 3. sin x = 0.4 for -360 <= x <= 0
+    // 3. sin(x) = 0.4 for -360 <= x <= 0
     String(r1(180 - alpha)), String(r1(alpha - 360)), String(r1(180 - alpha - 360)),
-    // 4. cos 2x = 0.5 for 0 <= x <= 180: the interval for 2x ends at 360, and x = 30 or 150
+    // 4. cos(2x) = 0.5 for 0 <= x <= 180: the interval for 2x ends at 360, and x = 30 or 150
     String(2 * 180), ...solsExact((x) => C(2 * x) - 0.5, 0, 180).map(String),
     // 5. sin(x + 40) = 0.5 for 0 <= x <= 360: the bracket ends at 400, 30 + 360 = 390, and x = 110 or 350
     String(360 + 40), String(30 + 360), String(solsExact((x) => S(x + 40) - 0.5, 0, 360)[1]),
-    // 6. sin x = 3 cos x: tan x = 3, then 71.6 + 180
+    // 6. sin(x) = 3 cos(x): tan(x) = 3, then 71.6 + 180
     '3', String(r1(atanD(3) + 180)),
-    // 7. 2 cos^2 x + cos x - 1 = 0: 300 and 180
+    // 7. 2 cos^2(x) + cos(x) - 1 = 0: 300 and 180
     ...[solsExact((x) => 2 * C(x) ** 2 + C(x) - 1, 0, 360)[2], solsExact((x) => 2 * C(x) ** 2 + C(x) - 1, 0, 360)[1]].map(String),
   ];
   expect(lows).toEqual([-336.4, -203.6]);
@@ -384,29 +384,29 @@ test('lessons 4 and 5: solving for kx, or for x + c, in the stretched or shifted
       }
     }
   }
-  // the page's own figures: sin 2x = 0.5 has four solutions, cos(x + 20) = 0.5 has two
+  // the page's own figures: sin(2x) = 0.5 has four solutions, cos(x + 20) = 0.5 has two
   expect(solsExact((x) => S(2 * x) - 0.5, 0, 360)).toEqual([15, 75, 195, 255]);
   expect(solsExact((x) => C(x + 20) - 0.5, 0, 360)).toEqual([40, 280]);
 });
 
-test('lesson 6: sin x = cos x, and a sin x = b cos x, give tan x = b / a, and dividing by sin x or cos x elsewhere loses solutions', () => {
+test('lesson 6: sin(x) = cos(x), and a sin(x) = b cos(x), give tan(x) = b / a, and dividing by sin(x) or cos(x) elsewhere loses solutions', () => {
   expect(solsExact((x) => S(x) - C(x), 0, 360)).toEqual([45, 225]);
   expect(solsExact((x) => T(x) - 1, 0, 360)).toEqual([45, 225]);
   for (const [a, b] of [[3, 2], [1, 3], [4, 3], [2, -5], [-1, 4], [5, -2]]) {
     const direct = sols((x) => a * S(x) - b * C(x), 0, 360).map((v) => Math.round(v * 1e3) / 1e3);
     const viaTan = byRule('tan', b / a, 0, 360).map((v) => Math.round(v * 1e3) / 1e3);
-    expect(viaTan, `${a} sin x = ${b} cos x`).toEqual(direct);
-    // cos x is never 0 at a solution of a sin x = b cos x (a not 0)
+    expect(viaTan, `${a} sin(x) = ${b} cos(x)`).toEqual(direct);
+    // cos(x) is never 0 at a solution of a sin(x) = b cos(x) (a not 0)
     for (const v of direct) expect(Math.abs(C(v))).toBeGreaterThan(1e-3);
   }
-  // cos x and sin x are never both 0
+  // cos(x) and sin(x) are never both 0
   for (let x = 0; x <= 360; x += 0.5) expect(S(x) ** 2 + C(x) ** 2).toBeCloseTo(1, 12);
-  // 2 sin x cos x = cos x: dividing by cos x loses 90 and 270
+  // 2 sin(x) cos(x) = cos(x): dividing by cos(x) loses 90 and 270
   expect(solsExact((x) => 2 * S(x) * C(x) - C(x), 0, 360)).toEqual([30, 90, 150, 270]);
   expect(solsExact((x) => 2 * S(x) - 1, 0, 360)).toEqual([30, 150]);
-  // tan x = 2 sin x: the five solutions, and 90 and 270 are not among them
+  // tan(x) = 2 sin(x): the five solutions, and 90 and 270 are not among them
   expect(solsExact((x) => T(x) - 2 * S(x), 0, 360)).toEqual([0, 60, 180, 300, 360]);
-  // 2 sin x cos x = sin x: dividing by sin x loses 0, 180 and 360
+  // 2 sin(x) cos(x) = sin(x): dividing by sin(x) loses 0, 180 and 360
   expect(solsExact((x) => 2 * S(x) * C(x) - S(x), 0, 360)).toEqual([0, 60, 180, 300, 360]);
   expect(solsExact((x) => 2 * C(x) - 1, 0, 360)).toEqual([60, 300]);
 });
@@ -415,7 +415,7 @@ test('lesson 7: each worked quadratic has exactly the solutions the page states'
   expect(solsExact((x) => 2 * S(x) ** 2 + S(x) - 1, 0, 360)).toEqual([30, 150, 270]);
   expect(solsExact((x) => S(x) ** 2 - S(x) - 2, 0, 360)).toEqual([270]);
   expect(solsExact((x) => 2 * C(x) ** 2 + S(x) - 1, 0, 360)).toEqual([90, 210, 330]);
-  // 2cos^2 x + sin x - 1 = 0 becomes 2 sin^2 x - sin x - 1 = 0 with cos^2 = 1 - sin^2: the same function
+  // 2cos^2 x + sin(x) - 1 = 0 becomes 2 sin^2(x) - sin(x) - 1 = 0 with cos^2 = 1 - sin^2: the same function
   for (const a of ANGLES) expect(2 * C(a) ** 2 + S(a) - 1).toBeCloseTo(-(2 * S(a) ** 2 - S(a) - 1), 12);
   expect(sols1((x) => 6 * C(x) ** 2 - C(x) - 1, 0, 360)).toEqual([60, 109.5, 250.5, 300]);
   expect(solsExact((x) => 2 * C(x) ** 2 + C(x) - 1, 0, 360)).toEqual([60, 180, 300]);
@@ -430,9 +430,9 @@ test('lesson 7: each worked quadratic has exactly the solutions the page states'
     expect((s - 3) * (s + 1)).toBeCloseTo(s * s - 2 * s - 3, 12);
     expect((2 * s + 1) * (s - 1)).toBeCloseTo(2 * s * s - s - 1, 12);
   }
-  // 6 cos^2 x + sin x - 5 = 0 becomes 6 sin^2 x - sin x - 1 = 0 (times -1)
+  // 6 cos^2(x) + sin(x) - 5 = 0 becomes 6 sin^2(x) - sin(x) - 1 = 0 (times -1)
   for (const a of ANGLES) expect(6 * C(a) ** 2 + S(a) - 5).toBeCloseTo(-(6 * S(a) ** 2 - S(a) - 1), 12);
-  // 2 sin^2 x + 3 cos x - 3 = 0 becomes 2 cos^2 x - 3 cos x + 1 = 0 (times -1)
+  // 2 sin^2(x) + 3 cos(x) - 3 = 0 becomes 2 cos^2(x) - 3 cos(x) + 1 = 0 (times -1)
   for (const a of ANGLES) expect(2 * S(a) ** 2 + 3 * C(a) - 3).toBeCloseTo(-(2 * C(a) ** 2 - 3 * C(a) + 1), 12);
   // the glossary example and the exact fractions used in lesson 2
   expect(Math.sqrt(1 - 9 / 25)).toBeCloseTo(4 / 5, 12);
@@ -528,12 +528,12 @@ const STATED: Record<string, Stated> = {
   'trig-identities-unit-circle': {
     curves: [{ cls: 'curve', f: half(1), from: -1, to: 1 }, { cls: 'curve', f: half(-1), from: -1, to: 1 }],
     points: { p: P50, f: [P50[0], 0] }, on: { p: [0], f: [] }, circle: true,
-    segs: { op: { a: [0, 0], b: P50, text: '1' }, pf: { a: [P50[0], 0], b: P50, text: `sin ${TH}` }, of: { a: [0, 0], b: [P50[0], 0], text: `cos ${TH}` } },
+    segs: { op: { a: [0, 0], b: P50, text: '1' }, pf: { a: [P50[0], 0], b: P50, text: `sin(${TH})` }, of: { a: [0, 0], b: [P50[0], 0], text: `cos(${TH})` } },
   },
   'trig-identities-circle-obtuse': {
     curves: [{ cls: 'curve', f: half(1), from: -1, to: 1 }, { cls: 'curve', f: half(-1), from: -1, to: 1 }],
     points: { p: [-0.8, 0.6], f: [-0.8, 0] }, on: { p: [0], f: [] }, circle: true,
-    segs: { op: { a: [0, 0], b: [-0.8, 0.6], text: '1' }, pf: { a: [-0.8, 0], b: [-0.8, 0.6], text: `sin ${TH}` }, of: { a: [0, 0], b: [-0.8, 0], text: `cos ${TH}` } },
+    segs: { op: { a: [0, 0], b: [-0.8, 0.6], text: '1' }, pf: { a: [-0.8, 0], b: [-0.8, 0.6], text: `sin(${TH})` }, of: { a: [0, 0], b: [-0.8, 0], text: `cos(${TH})` } },
   },
   'trig-identities-sin-wide': { curves: [{ cls: 'curve', f: S, from: -360, to: 360 }], points: { s1: [-330, 0.5], s2: [-210, 0.5], s3: [30, 0.5], s4: [150, 0.5] }, on: { s1: [0], s2: [0], s3: [0], s4: [0] }, hlines: { k: 0.5 }, unit: DEG, short: true },
   'trig-identities-sin-2x': { curves: [{ cls: 'curve', f: (x) => S(2 * x), from: 0, to: 360 }], points: { s1: [15, 0.5], s2: [75, 0.5], s3: [195, 0.5], s4: [255, 0.5] }, on: { s1: [0], s2: [0], s3: [0], s4: [0] }, hlines: { k: 0.5 }, unit: DEG, short: true },
@@ -860,15 +860,15 @@ test('multiple-choice options are plain text: no maths markup and no spoken frac
 
 test('the page states the conditions on each general rule exactly', () => {
   const text = plain(SOURCE);
-  expect(text).toContain('It is true for every angle where cos theta is not 0.');
+  expect(text).toContain('It is true for every angle where cos(theta) is not 0.');
   expect(text).toContain('For sine and cosine, k must be between -1 and 1 (including both). If it is not, there are no solutions.');
   expect(text).toContain('In each, n is any whole number: positive, negative or zero.');
   expect(text).toContain('where k is a positive number, for a<=x<=b');
   expect(text).toContain('to solve an equation in x+c, where c is any number, for a<=x<=b');
-  expect(text).toContain('For an equation of the form a sin x=b cos x, where a is not 0, divide both sides by a cos x to get tan x=frac(b, a).');
-  expect(text).toContain('where s stands for sin x, cos x or tan x, and a is not 0');
+  expect(text).toContain('For an equation of the form a sin(x)=b cos(x), where a is not 0, divide both sides by a cos(x) to get tan(x)=frac(b, a).');
+  expect(text).toContain('where s stands for sin(x), cos(x) or tan(x), and a is not 0');
   expect(text).toContain('Tangent can be any number.');
-  expect(text).toContain('Never divide both sides by sin x or cos x'.replace('Never', 'Otherwise, never'));
+  expect(text).toContain('Never divide both sides by sin(x) or cos(x)'.replace('Never', 'Otherwise, never'));
   // the identities are never written as an equation to be solved
   expect(text).toContain('You solve an equation. You do not solve an identity');
 });
@@ -876,10 +876,10 @@ test('the page states the conditions on each general rule exactly', () => {
 test('the corrected rule sentences are pinned, and each is true', () => {
   const text = plain(SOURCE);
   // dividing: it could be 0 at a solution, and dividing by 0 loses that solution
-  expect(text).toContain('Otherwise, never divide both sides by sin x or cos x. It could be 0 at a solution, and dividing by 0 loses that solution.');
-  expect(text).toContain('Dividing both sides by sin x or cos x when it could be 0 at a solution.');
+  expect(text).toContain('Otherwise, never divide both sides by sin(x) or cos(x). It could be 0 at a solution, and dividing by 0 loses that solution.');
+  expect(text).toContain('Dividing both sides by sin(x) or cos(x) when it could be 0 at a solution.');
   // one function only: the square of one function with the other, or both squares
-  expect(text).toContain('If the equation has the square of one function and the other function (such as cos^2 x with sin x, or sin^2 x with cos x), or both sin^2 x and cos^2 x, use sin^2 x+cos^2 x=1 to write it with one function only.');
+  expect(text).toContain('If the equation has the square of one function and the other function (such as cos^2(x) with sin(x), or sin^2(x) with cos(x)), or both sin^2(x) and cos^2(x), use sin^2(x)+cos^2(x)=1 to write it with one function only.');
   // rejecting comes before solving each remaining value
   expect(text.indexOf('Reject a value of s that cannot happen.')).toBeGreaterThan(0);
   expect(text.indexOf('Reject a value of s that cannot happen.')).toBeLessThan(text.indexOf('For each remaining value of s, solve'));
@@ -892,7 +892,7 @@ test('the corrected rule sentences are pinned, and each is true', () => {
   }
   expect(S(180) - S(0)).toBeCloseTo(0, 12);
   expect(C(270) - C(90)).toBeCloseTo(0, 12);
-  // sin x + cos x = 1 is true at 0 and 90 but not everywhere
+  // sin(x) + cos(x) = 1 is true at 0 and 90 but not everywhere
   expect(S(0) + C(0)).toBe(1);
   expect(S(90) + C(90)).toBeCloseTo(1, 12);
   expect(S(30) + C(30)).not.toBeCloseTo(1, 2);
@@ -931,9 +931,22 @@ test('Q50: the correct option is the short form, 195 and 255 with no reason clau
   expect(SOURCE).not.toContain('because 2x runs up to 720');
 });
 
-test('Q59: the first ladder rung asks for a quadratic in sin x and does not give the equation it should reach', () => {
-  const q59 = questions().find((q) => q.plain.includes('cos^2 x+sin x-5=0'));
+// Brackets on every trig function (spec 3.3, B5). A sin, cos or tan followed by a space (or by a power such as ^2 or &sup2;)
+// and then an angle is unbracketed. An angle is a number, a bracket, theta, or x with an optional letter in front (kx).
+// Words such as sine, cosine, tangent, "cos or" and "tan in" never match, and sin^(-1)(x) is already bracketed.
+const UNBRACKETED_TRIG = /\b(sin|cos|tan)(?:\^\d+|&sup\d;)? +(?=[0-9(\u03b8]|[a-z]?x\b|theta\b)|\b(?:sin|cos|tan)(?:\^\d+|&sup\d;)(?=[0-9\u03b8]|[a-z]?x\b|theta\b)/g;
+const unbracketedTrigSnippets = (text: string) => [...text.matchAll(UNBRACKETED_TRIG)].map((m) => text.slice(Math.max(0, (m.index ?? 0) - 25), (m.index ?? 0) + 35));
+
+test('every sin, cos and tan on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/trig-identities.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).filter((id) => id.startsWith('trig-identities-')).map((id) => figures[id]());
+  expect([...unbracketedTrigSnippets(SOURCE), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+test('Q59: the first ladder rung asks for a quadratic in sin(x) and does not give the equation it should reach', () => {
+  const q59 = questions().find((q) => q.plain.includes('cos^2(x)+sin(x)-5=0'));
   expect(q59).toBeDefined();
-  expect(q59?.hints.join(' | ')).not.toContain('6 sin^2 x-sin x-1');
-  expect(q59?.hints).toContain('Rearrange into a quadratic in sin x, then factorise it.');
+  expect(q59?.hints.join(' | ')).not.toContain('6 sin^2(x)-sin(x)-1');
+  expect(q59?.hints).toContain('Rearrange into a quadratic in sin(x), then factorise it.');
 });

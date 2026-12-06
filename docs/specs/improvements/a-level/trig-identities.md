@@ -33,10 +33,41 @@ A review of every question found no wrong answers. A spot-check confirmed Q15, Q
 - **Q59 (exam-style).** Rung 2 of the "Help, I'm stuck!" ladder gives the intermediate equation `6 sin²x − sin x − 1 = 0`, which is the step the method mark is for. Change rung 2 to "Rearrange into a quadratic in sin x, then factorise". The ladder stays, because every question must have one (docs/book-authoring.md).
 - **Q61.** No change. "Do not divide by sin x" is the lesson the question teaches, and the student only sees it if they ask for help.
 
-### 3.3 Not changed
+### 3.3 Brackets on every trig function (phase 2, owner decision 7 Dec 2026)
+
+C1, C2, Q8, Q50, Q56 and Q59 shipped in PR #41. This section is the next change.
+
+The owner wants every trig function to take its angle in brackets, so `3 sin x cos x` is never misread. The worked solution to Q62 (Ravi, `sin x=3 sin x cos x`) is the example that prompted it. It applies to every trig function on this page. The other A-level pages follow later, one PR per page, using this section as the rule.
+
+**B1. The rule.** Wherever `sin`, `cos` or `tan` is applied to an angle, the angle goes in round brackets. That includes powers and inverses.
+
+| Before | After |
+|---|---|
+| `sin x`, `cos theta`, `tan x` | `sin(x)`, `cos(theta)`, `tan(x)` |
+| `3 sin x cos x` | `3 sin(x) cos(x)` |
+| `sin^2 x`, `cos^2 theta` | `sin^2(x)`, `cos^2(theta)` |
+| `sin 2x`, `cos 3x` | `sin(2x)`, `cos(3x)` |
+| `sin x(1-3 cos x)` | `sin(x)(1-3 cos(x))` |
+| `sin 30deg`, `sin 90°` | `sin(30deg)`, `sin(90°)` |
+
+Already bracketed forms stay as they are: `sin(20deg)`, `sin(x+40deg)`, `cos^(-1)(0.5)` and `frac(sin x, cos x)` once its inner `sin x` becomes `sin(x)`.
+
+**B2. Where it applies.** Every place a trig function is written on the page:
+- `{m:...}` maths;
+- the plain-text multiple-choice options and their `data-why` reasons (for example, `tan x cos x = sin x` becomes `tan(x)cos(x) = sin(x)`);
+- hints, worked solutions, mark schemes, Key idea boxes, faded examples and figure labels and descriptions.
+
+It does not apply to the words "sine", "cosine" and "tangent" written out in prose.
+
+**B3. Nothing else changes.** No keyed answer (`data-answers`), wrong-answer value (`data-if`) or maths content changes. Only how the functions are written.
+
+**B4. The tests follow.** The tests in `test/alevel-trig-identities.spec.ts` that find questions or pin text by their old wording (the `CHECKS` `find:` strings, the `statements` dictionary keys, `correctText(...)` expectations and pinned sentences) are updated to the bracketed form. No test is loosened, skipped or deleted. The recompute tests must still check every key and slip.
+
+**B5. A guard test.** Add a test to `test/alevel-trig-identities.spec.ts` that fails if any `sin`, `cos` or `tan` in the page source is followed by a space and then a letter, digit or `theta`. That covers the maths, the options and the reasons, so the page cannot slip back. Use a regex such as `/\b(sin|cos|tan)(\^\S+)? +(?=[a-z0-9(]|theta)/`. Tune it so prose words such as "tangent" do not match, and print each offending snippet on failure.
+
+### 3.4 Not changed
 
 - Every other question, keyed answer, wrong-answer message and mark scheme.
-- Notation for products of trig functions: `tan x cos x` and `2 sin x cos x` stay as written, matching textbooks and exam papers.
 
 ## 4. Acceptance criteria
 
@@ -67,7 +98,7 @@ A review of every question found no wrong answers. A spot-check confirmed Q15, Q
 
 ## 8. Removed from the first draft, and why
 
-- **Brackets for products (`tan(x)cos(x)`).** These are non-standard for A-level and would make this page the odd one out.
+- **Brackets for products (`tan(x)cos(x)`).** Removed from the first draft as non-standard for A-level. Later reinstated by the owner for every trig function; see section 3.3.
 - **Option-order test on the built HTML.** The shuffle happens in the browser, so the test would fail while students already see a random order.
 - **Accepting "1.000" for Q8.** This already works.
 - **Q15 stem and feedback.** These already say the quadrant is unknown and give 0.64.
