@@ -400,7 +400,7 @@ export const FIGURES = {
     mark(p, id, { name: 'max', x: 150, y: 1, text: `(150${DEG}, 1)` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin(x - 60 degrees) is the graph of y = sin x moved 60 degrees to the right',
+      title: 'The graph of y = sin(x - 60) is the graph of y = sin x moved 60 degrees to the right',
       desc: `Two wave curves from 0${DEG} to 360${DEG}. The solid curve is y equals sin x, which has its highest point at 90${DEG}. The dashed curve is y equals sin of (x minus 60${DEG}). It is the solid curve moved 60${DEG} to the right. It crosses the x-axis going upwards at the marked point (60${DEG}, 0) and has its highest point at the marked point (150${DEG}, 1).`,
     });
   },

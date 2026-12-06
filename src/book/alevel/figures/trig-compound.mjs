@@ -236,8 +236,8 @@ const finish = (p, meta) => {
 const rad = (d) => (d * Math.PI) / 180;
 const sinD = (x) => Math.sin(rad(x));
 const cosD = (x) => Math.cos(rad(x));
-const wave = (x) => 3 * sinD(x) + 4 * cosD(x); // = 5 sin(x + 53.13 degrees)
-const waveQ = (x) => 40 * sinD(x) + 9 * cosD(x); // = 41 sin(x + 12.68 degrees)
+const wave = (x) => 3 * sinD(x) + 4 * cosD(x); // = 5 sin(x + 53.13)
+const waveQ = (x) => 40 * sinD(x) + 9 * cosD(x); // = 41 sin(x + 12.68)
 const diff2 = (x) => sinD(2 * x) - sinD(x); // sin(2x) - sin(x), which is sin(x) (2 cos(x) - 1)
 const A1 = Math.atan2(3, 4); // the angle of the 3-4-5 triangle (sin(A) = 3/5)
 const B1 = Math.atan2(12, 5); // the angle of the 5-12-13 triangle (cos(B) = 5/13)
