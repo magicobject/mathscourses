@@ -1,0 +1,1447 @@
+<main class="book strand-fp-matrices" data-calc="scientific" data-book-page="topic" data-topic="matrix-inverses">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Matrices &middot; Part 1</span>
+      <h1>Inverse matrices</h1>
+      <p class="lead">A matrix moves the plane. Its inverse moves it back. If a matrix sends a point to a new place, the inverse matrix sends that new point home again, so doing one and then the other changes nothing. This page shows you how to find the inverse of a 2 by 2 matrix with one formula, how to tell when there is no inverse, how to find the inverse of a product, how to undo a transformation, and how to find the inverse of a 3 by 3 matrix.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, solving equations with matrices, where the inverse is the tool that solves them. Then in three planes, where a matrix with no inverse tells you something important about the solutions, and in eigenvalues, where you set a determinant to zero.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Inverse matrices</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="determinants.html">Determinants</a> (the determinant {m:a d-b c} of a 2 by 2 matrix, and the idea that a determinant of zero means the matrix squashes the plane flat). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-inverse-of-a-2-by-2-matrix">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. The 2 by 2 inverse and the rule for the inverse of a product are in the AS course. The 3 by 3 inverse is in the AS course for Edexcel, OCR A and OCR MEI, and in the second year for AQA. The 3 by 3 inverse is lesson 6. Learn the 2 by 2 formula and the rule for the inverse of a product.</p>
+    <p><b>Calculator or by hand?</b> Every board lets you use a calculator that finds the inverse of a 3 by 3 matrix. But an exam question that has an unknown such as {m:k} in the matrix, or that says &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, needs your working. Do every question here by hand. Use the calculator afterwards, to check.</p></div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Find the determinant of {m:mat(4, 3; 2, 5)}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is {m:a d-b c}.</li><li>{m:a d=4*5} and {m:b c=3*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-14">You took the main diagonal away from the other one. It is the other way round: {m:20-6}, not {m:6-20}.</li>
+        <li data-if="26">You added the two products. The determinant is {m:a d-b c}, so take {m:6} away from {m:20}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(4, 3; 2, 5)=4*5-3*2=20-6=14}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Work out the top left entry of {m:mat(2, 1; 1, 1)mat(1, -1; -1, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>Use row 1 of the left matrix and column 1 of the right matrix.</li><li>Row 1 is {m:2, 1} and column 1 is {m:1, -1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You treated {m:-1} as {m:1}. The top left entry is {m:2*1+1*(-1)=2-1}, not {m:2+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*1+1*(-1)=2-1=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The 2 by 2 identity matrix is {m:I=mat(1, 0; 0, 1)}. Find the y-coordinate of the image of {m:(3, -2)} under {m:I}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply {m:mat(1, 0; 0, 1)} by the column {m:mat(3; -2)}.</li><li>The identity matrix leaves every point where it is.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the x-coordinate. The y-coordinate is the bottom number of the image.</li>
+        <li data-if="2">You lost the minus sign. The identity matrix changes nothing, so the point stays at {m:(3, -2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:mat(1, 0; 0, 1)mat(3; -2)=mat(1*3+0*(-2); 0*3+1*(-2))=mat(3; -2)}. The y-coordinate is {m:-2}.</p></div>
+    </div>
+
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The matrix {m:mat(0, -1; 1, 0)} is the rotation through {m:90deg} anticlockwise about the origin. Find the y-coordinate of the image of {m:(1, 0)}. Type only the number.</p>
+      <ol class="ladder"><li>The image of {m:(1, 0)} is the first column of the matrix.</li><li>The first column is {m:(0, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the x-coordinate, the top number. The y-coordinate is the bottom number.</li>
+        <li data-if="-1">That is the top right entry of the matrix. The image of {m:(1, 0)} is the first column, which is {m:(0, 1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:mat(0, -1; 1, 0)mat(1; 0)=mat(0*1+(-1)*0; 1*1+0*0)=mat(0; 1)}. The y-coordinate is 1.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Write down the bottom right entry of the matrix of the reflection in the x-axis. Type only the number.</p>
+      <ol class="ladder"><li>A reflection in the x-axis sends {m:(x, y)} to {m:(x, -y)}.</li><li>The images of {m:(1, 0)} and {m:(0, 1)} are {m:(1, 0)} and {m:(0, -1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the top left entry. A reflection in the x-axis turns {m:(x, y)} into {m:(x, -y)}, so the bottom right entry is {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>The matrix is {m:mat(1, 0; 0, -1)}, so the bottom right entry is {m:-1}.</p></div>
+    </div>
+
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. The inverse of a 2 by 2 matrix</h2>
+    <p>The <b>inverse</b> of a matrix {m:M} is the matrix that undoes it. It is written {m:M^(-1)}, and said &ldquo;M inverse&rdquo;. If {m:M} sends a point to a new place, {m:M^(-1)} sends the new point back. Doing one and then the other changes nothing, so both products are the <b>identity matrix</b> {m:I=mat(1, 0; 0, 1)}:</p>
+    <p>{m:M M^(-1)=I} and {m:M^(-1) M=I}.</p>
+    <p>The small {m:-1} is a label, not a power. {m:M^(-1)} does not mean &ldquo;1 divided by M&rdquo;, because you cannot divide by a matrix.</p>
+    <p>For a 2 by 2 matrix there is a formula. To find the inverse of {m:M=mat(a, b; c, d)}, <b>swap</b> the two numbers on the main diagonal ({m:a} and {m:d}), <b>change the sign</b> of the other two ({m:b} and {m:c}), and <b>divide</b> every entry by the determinant {m:a d-b c}. In this lesson the determinant is always 1, so the dividing changes nothing. Lesson 2 does the rest.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:M^(-1)=frac(1, a d-b c)mat(d, -b; -c, a)}. Swap {m:a} and {m:d}. Change the signs of {m:b} and {m:c}. Divide by {m:det M}. It only works when {m:det M} is not 0.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first inverse</h3>
+      <p>Find the inverse of {m:M=mat(3, 1; 5, 2)}.</p>
+      <ol class="steps"><li>The determinant is {m:dmat(3, 1; 5, 2)=3*2-1*5=6-5=1}, so you divide by 1.</li><li>Swap {m:3} and {m:2}. Change the signs of {m:1} and {m:5}.</li></ol>
+      <p>{m:M^(-1)=mat(2, -1; -5, 3)=mat(2, -1; -5, 3)}. Check: {m:mat(3, 1; 5, 2)mat(2, -1; -5, 3)=mat(1, 0; 0, 1)}, the identity matrix.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: negative entries</h3>
+      <p>Find the inverse of {m:M=mat(2, -3; -1, 2)}.</p>
+      <ol class="steps"><li>The determinant is {m:dmat(2, -3; -1, 2)=2*2-(-3)*(-1)=4-3=1}.</li><li>Swap {m:2} and {m:2}, which does nothing here. The signs of {m:-3} and {m:-1} change, to {m:3} and {m:1}.</li></ol>
+      <p>{m:M^(-1)=mat(2, 3; 1, 2)=mat(2, 3; 1, 2)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: a matrix with a zero</h3>
+      <p>Find the inverse of {m:M=mat(1, 0; 5, 1)}. This is a shear, which slides each point up by 5 times its x-coordinate.</p>
+      <ol class="steps"><li>The determinant is {m:dmat(1, 0; 5, 1)=1*1-0*5=1-0=1}.</li><li>Swap {m:1} and {m:1}. The sign of {m:5} changes. The sign of {m:0} changes too, but zero stays zero.</li></ol>
+      <p>{m:M^(-1)=mat(1, 0; -5, 1)=mat(1, 0; -5, 1)}. The inverse slides each point back down by 5 times its x-coordinate.</p>
+    </div>
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the inverse of {m:mat(5, 3; 3, 2)}.</p>
+      <ol class="steps"><li>The determinant: {m:5*2-3*3=}<span class="blank" data-answers="1">___</span>.</li><li>The top left entry of the inverse is {m:d} divided by the determinant: {m:2/1=}<span class="blank" data-answers="2">___</span>.</li><li>The top right entry is {m:-b} divided by the determinant: {m:(-3)/1=}<span class="blank" data-answers="-3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:M^(-1)=mat(2, -3; -3, 5)=mat(2, -3; -3, 5)}. The inverse is {m:mat(2, -3; -3, 5)}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the 2 by 2 inverse</h2>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Find the top right entry of {m:M^(-1)} for {m:M=mat(2, 1; 3, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}.</li><li>The determinant is {m:1}. The top right entry of {m:mat(d, -b; -c, a)} is {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You swapped the main diagonal but did not change the signs of {m:1} and {m:3}. The other two entries change sign.</li>
+        <li data-if="3">You swapped {m:1} and {m:3} in place of changing their signs. They stay where they are, and each changes sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 1; 3, 2)=2*2-1*3=4-3=1}. {m:M^(-1)=mat(2, -1; -3, 2)=mat(2, -1; -3, 2)}.</p></div>
+    </div>
+
+    <div class="key" id="how-to-type-matrix">
+      <p><b>How to type a matrix answer.</b></p>
+      <ul>
+        <li>The grid of boxes is the matrix, with one box for each entry and row 1 along the top. Its size is the size of the answer.</li>
+        <li>Type one number in each box. Press Tab to move along a row, the Up and Down arrow keys to move between rows, and Enter to check.</li>
+        <li>Work out every entry. Do not leave a number or a fraction in front of the matrix, or a sum inside a box.</li>
+        <li>Type a negative number as <span class="typed">-3</span> and a fraction as <span class="typed">1/2</span> or <span class="typed">-3/2</span>, in its simplest form.</li>
+        <li>After you press Check, each box is marked right, nearly right or not right. A box marked nearly right has the right value in the wrong form, such as <span class="typed">2/4</span> for <span class="typed">1/2</span>.</li>
+        <li>Do not type commas, brackets or bars in a box.</li>
+      </ul>
+    </div>
+
+    <div class="q" data-answers="3, -2 | -7, 5" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(5, 2; 7, 3)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Start with the determinant: {m:a d-b c}.</li><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}. The determinant here is {m:1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5, -2 | -7, 3">You left {m:5} and {m:3} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+        <li data-if="3, 2 | 7, 5">You swapped the main diagonal but did not change the signs of {m:2} and {m:7}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1}. {m:M^(-1)=mat(3, -2; -7, 5)=mat(3, -2; -7, 5)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7, -3 | -2, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(1, 3; 2, 7)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Start with the determinant: {m:a d-b c}.</li><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}. The determinant here is {m:1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7, 3 | 2, 1">You swapped the main diagonal but did not change the signs of {m:3} and {m:2}. The other two entries change sign.</li>
+        <li data-if="1, -3 | -2, 7">You left {m:1} and {m:7} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 3; 2, 7)=1*7-3*2=7-6=1}. {m:M^(-1)=mat(7, -3; -2, 1)=mat(7, -3; -2, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the inverse of {m:mat(4, 3; 1, 1)}?</p>
+      <ul class="options">
+        <li data-why="The diagonal is swapped, but the signs of the other two entries have not changed. Multiplying by the matrix gives 4+3=7 in the top left, not 1.">{m:mat(1, 3; 1, 4)}</li>
+        <li data-correct>{m:mat(1, -3; -1, 4)}</li>
+        <li data-why="The signs have changed, but the diagonal has not been swapped. Multiplying by the matrix gives 16-3=13 in the top left, not 1.">{m:mat(4, -3; -1, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>First find the determinant of {m:mat(4, 3; 1, 1)}.</li><li>The determinant is {m:dmat(4, 3; 1, 1)=4*1-3*1=4-3=1}, so swap the diagonal and change the other two signs.</li></ol>
+      <div class="solution"><p>{m:dmat(4, 3; 1, 1)=4*1-3*1=4-3=1}. {m:M^(-1)=mat(1, -3; -1, 4)=mat(1, -3; -1, 4)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:M=mat(2, 3; 1, 2)} and {m:N=mat(2, -3; -1, 2)}. Find the top left entry of {m:M N}. Type only the number.</p>
+      <ol class="ladder"><li>Use row 1 of {m:M} with column 1 of {m:N}.</li><li>Row 1 is {m:2, 3} and column 1 is {m:2, -1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You treated {m:-1} as {m:1}. The entry is {m:2*2+3*(-1)=4-3}, not {m:4+3}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*2+3*(-1)=4-3=1}. In fact {m:M N=mat(1, 0; 0, 1)}, so {m:N=M^(-1)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:M} is a 2 by 2 matrix with an inverse. What is {m:M M^(-1)}?</p>
+      <ul class="options">
+        <li data-correct>It is the identity matrix, {m:I}</li>
+        <li data-why="The zero matrix sends every point to the origin. Doing M and then M inverse sends every point back to where it started, which is the identity matrix.">It is the zero matrix, {m:mat(0, 0; 0, 0)}</li>
+        <li data-why="M followed by its inverse leaves every point where it started. That is the identity matrix, not M.">It is {m:M} again</li>
+      </ul>
+      <ol class="ladder"><li>The inverse undoes the matrix.</li><li>Doing something and then undoing it changes nothing.</li></ol>
+      <div class="solution"><p>{m:M M^(-1)=I}, the matrix {m:mat(1, 0; 0, 1)}, which leaves every point where it is.</p></div>
+    </div>
+
+    <div class="q" data-answers="0, -1 | 1, 0" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(0, 1; -1, 0)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Start with the determinant: {m:a d-b c}.</li><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}. The determinant here is {m:1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0, 1 | -1, 0">You swapped the main diagonal but did not change the signs of {m:1} and {m:-1}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(0, 1; -1, 0)=0*0-1*(-1)=0-(-1)=1}. {m:M^(-1)=mat(0, -1; 1, 0)=mat(0, -1; 1, 0)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the bottom right entry of {m:M^(-1)} for {m:M=mat(3, 5; 1, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}.</li><li>The determinant is {m:1}. The bottom right entry of {m:mat(d, -b; -c, a)} is {m:3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left {m:3} and {m:2} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+        <li data-if="-3">You took the determinant the wrong way round, as {m:-1} in place of {m:1}, so every entry has the wrong sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, 5; 1, 2)=3*2-5*1=6-5=1}. {m:M^(-1)=mat(2, -5; -1, 3)=mat(2, -5; -1, 3)}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. The inverse when the determinant is not 1</h2>
+    <p>Usually the determinant is not 1, and then every entry of the swapped matrix is divided by it. The tidy way is to write the number {m:frac(1, det M)} in front of the matrix {m:mat(d, -b; -c, a)}, and then multiply each entry by it. The answer often has fractions in it. Leave each fraction in its simplest form.</p>
+    <p>If the determinant is negative, the number in front is negative, and every entry changes sign. Take care to divide by the determinant you found, and not by its opposite.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the inverse is {m:frac(1, det M)} times the swapped matrix {m:mat(d, -b; -c, a)}. Find {m:det M} first, as {m:a d-b c}. A negative determinant makes the number in front negative.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a determinant of 10</h3>
+      <p>Find the inverse of {m:M=mat(3, 1; 2, 4)}.</p>
+      <ol class="steps"><li>{m:dmat(3, 1; 2, 4)=3*4-1*2=12-2=10}.</li><li>The swapped matrix is {m:mat(4, -1; -2, 3)}.</li></ol>
+      <p>{m:M^(-1)=frac(1, 10)mat(4, -1; -2, 3)=mat(frac(2, 5), -frac(1, 10); -frac(1, 5), frac(3, 10))}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: a determinant of 2</h3>
+      <p>Find the inverse of {m:M=mat(2, 1; 4, 3)}.</p>
+      <ol class="steps"><li>{m:dmat(2, 1; 4, 3)=2*3-1*4=6-4=2}.</li><li>The swapped matrix is {m:mat(3, -1; -4, 2)}.</li></ol>
+      <p>{m:M^(-1)=frac(1, 2)mat(3, -1; -4, 2)=mat(frac(3, 2), -frac(1, 2); -2, 1)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: a negative determinant</h3>
+      <p>Find the inverse of {m:M=mat(1, 2; 3, 4)}.</p>
+      <ol class="steps"><li>{m:dmat(1, 2; 3, 4)=1*4-2*3=4-6=-2}. The determinant is negative.</li><li>The swapped matrix is {m:mat(4, -2; -3, 1)}, and it is multiplied by {m:-frac(1, 2)}.</li></ol>
+      <p>{m:M^(-1)=-frac(1, 2)mat(4, -2; -3, 1)=mat(-2, 1; frac(3, 2), -frac(1, 2))}.</p>
+    </div>
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the inverse of {m:mat(4, 2; 3, 2)}.</p>
+      <ol class="steps"><li>The determinant: {m:4*2-2*3=}<span class="blank" data-answers="2">___</span>.</li><li>The top left entry of the inverse is {m:d} divided by the determinant: {m:2/2=}<span class="blank" data-answers="1">___</span>.</li><li>The top right entry is {m:-b} divided by the determinant: {m:(-2)/2=}<span class="blank" data-answers="-1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:M^(-1)=frac(1, 2)mat(2, -2; -3, 4)=mat(1, -1; -frac(3, 2), 2)}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: any determinant</h2>
+    <div class="q" data-answers="1, -1/2 | -2, 3/2" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(3, 1; 4, 2)}. Type the matrix in the grid. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>Start with the determinant: {m:a d-b c}.</li><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}. The determinant here is {m:2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -1 | -4, 3">You left out the division by the determinant, {m:2}. Divide every entry by {m:2}.</li>
+        <li data-if="1, 1/2 | 2, 3/2">You swapped the main diagonal but did not change the signs of {m:1} and {m:4}. The other two entries change sign.</li>
+        <li data-if="4, -2 | -8, 6">You multiplied by the determinant, {m:2}, in place of dividing by it.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, 1; 4, 2)=3*2-1*4=6-4=2}. {m:M^(-1)=frac(1, 2)mat(2, -1; -4, 3)=mat(1, -frac(1, 2); -2, frac(3, 2))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3/2, -2 | -1/2, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(2, 4; 1, 3)}. Type the matrix in the grid. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>Start with the determinant: {m:a d-b c}.</li><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}. The determinant here is {m:2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, -4 | -1, 2">You left out the division by the determinant, {m:2}. Divide every entry by {m:2}.</li>
+        <li data-if="1, -2 | -1/2, 3/2">You left {m:2} and {m:3} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 4; 1, 3)=2*3-4*1=6-4=2}. {m:M^(-1)=frac(1, 2)mat(3, -4; -1, 2)=mat(frac(3, 2), -2; -frac(1, 2), 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-5, 2 | 3, -1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(1, 2; 3, 5)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Start with the determinant: {m:a d-b c}.</li><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}. The determinant here is {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5, -2 | -3, 1">You took the determinant the wrong way round, as {m:1} in place of {m:-1}, so every entry has the wrong sign.</li>
+        <li data-if="-5, -2 | -3, -1">You swapped the main diagonal but did not change the signs of {m:2} and {m:3}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2; 3, 5)=1*5-2*3=5-6=-1}. {m:M^(-1)=-mat(5, -2; -3, 1)=mat(-5, 2; 3, -1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1/5, -1/5 | 3/5, 2/5" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(2, 1; -3, 1)}. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>Start with the determinant: {m:a d-b c}.</li><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}. The determinant here is {m:5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, -1 | 3, 2">You left out the division by the determinant, {m:5}. Divide every entry by {m:5}.</li>
+        <li data-if="1/5, 1/5 | -3/5, 2/5">You swapped the main diagonal but did not change the signs of {m:1} and {m:-3}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 1; -3, 1)=2*1-1*(-3)=2-(-3)=5}. {m:M^(-1)=frac(1, 5)mat(1, -1; 3, 2)=mat(frac(1, 5), -frac(1, 5); frac(3, 5), frac(2, 5))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1/7" data-mode="value">
+      <p class="qtext">Find {m:frac(1, det M)} for {m:M=mat(3, 5; 1, 4)}. This is the number that goes in front of the swapped matrix. Type a fraction.</p>
+      <ol class="ladder"><li>First find the determinant, {m:a d-b c}.</li><li>{m:dmat(3, 5; 1, 4)=3*4-5*1=12-5=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is the determinant. The number in front is 1 divided by the determinant.</li>
+        <li data-if="-1/7">You took the determinant as {m:5*1-3*4=-7}, which is the wrong way round. The determinant is {m:3*4-5*1=12-5=7}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, 5; 1, 4)=3*4-5*1=12-5=7}, so the number is {m:frac(1, 7)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">Find the top left entry of {m:M^(-1)} for {m:M=mat(4, 1; 6, 3)}. Type the number (a fraction is fine).</p>
+      <ol class="ladder"><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}.</li><li>The determinant is {m:6}. The top left entry of {m:mat(d, -b; -c, a)} is {m:3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You left out the division by the determinant, {m:6}. Divide every entry by {m:6}.</li>
+        <li data-if="18">You multiplied by the determinant, {m:6}, in place of dividing by it.</li>
+        <li data-if="2/3">You left {m:4} and {m:3} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(4, 1; 6, 3)=4*3-1*6=12-6=6}. {m:M^(-1)=frac(1, 6)mat(3, -1; -6, 4)=mat(frac(1, 2), -frac(1, 6); -1, frac(2, 3))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-3/5" data-mode="value">
+      <p class="qtext">Find the top left entry of {m:M^(-1)} for {m:M=mat(1, 2; 4, 3)}. Type the number (a fraction is fine).</p>
+      <ol class="ladder"><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}.</li><li>The determinant is {m:-5}. The top left entry of {m:mat(d, -b; -c, a)} is {m:3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You left out the division by the determinant, {m:-5}. Divide every entry by {m:-5}.</li>
+        <li data-if="3/5">You took the determinant the wrong way round, as {m:5} in place of {m:-5}, so every entry has the wrong sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2; 4, 3)=1*3-2*4=3-8=-5}. {m:M^(-1)=-frac(1, 5)mat(3, -2; -4, 1)=mat(-frac(3, 5), frac(2, 5); frac(4, 5), -frac(1, 5))}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the inverse of {m:mat(2, 0; 0, 4)}?</p>
+      <ul class="options">
+        <li data-why="This is the swapped matrix, but it has not been divided by the determinant, which is 8. Multiplying it by the matrix gives 8 in the top left, not 1.">{m:mat(4, 0; 0, 2)}</li>
+        <li data-why="The two numbers on the diagonal have not been swapped. The top left entry should be 4 divided by 8, which is 1 over 2.">{m:mat(frac(1, 4), 0; 0, frac(1, 2))}</li>
+        <li data-correct>{m:mat(frac(1, 2), 0; 0, frac(1, 4))}</li>
+      </ul>
+      <ol class="ladder"><li>The determinant is {m:2*4-0*0=8}.</li><li>Swap the two diagonal entries, then divide by 8.</li></ol>
+      <div class="solution"><p>{m:M^(-1)=frac(1, 8)mat(4, 0; 0, 2)=mat(frac(1, 2), 0; 0, frac(1, 4))}. Check: the top left of {m:M M^(-1)} is {m:2*frac(1, 2)=1}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Matrices with no inverse</h2>
+    <p>The formula divides by the determinant. If {m:det M=0}, you would be dividing by zero, and that cannot be done. A matrix with a determinant of 0 has <b>no inverse</b>. It is called <b>singular</b>. A matrix with an inverse is called <b>non-singular</b>.</p>
+    <p>There is a picture behind this. A matrix with determinant 0 squashes the whole plane onto a line (or a point). Different points are sent to the same place. Then nothing can undo it, because the inverse would have to send that one place back to two different points at once.</p>
+    <p>Questions often put an unknown {m:k} in the matrix and ask for the values of {m:k} for which there is no inverse. Write the determinant in terms of {m:k}, set it equal to 0 and solve. If you are asked when the inverse <b>does</b> exist, the answer is every value of {m:k} except the ones you found.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:M^(-1)} exists exactly when {m:det M} is not 0. When {m:det M=0} the matrix is singular and has no inverse. To find the unknown, set the determinant equal to 0.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a singular matrix</h3>
+      <p>Show that {m:M=mat(2, 6; 1, 3)} has no inverse, and find two points with the same image.</p>
+      <ol class="steps"><li>{m:dmat(2, 6; 1, 3)=2*3-6*1=6-6=0}, so there is no inverse.</li><li>{m:mat(2, 6; 1, 3)mat(3; 0)=mat(6; 3)} and {m:mat(2, 6; 1, 3)mat(0; 1)=mat(6; 3)}.</li></ol>
+      <p>The points {m:(3, 0)} and {m:(0, 1)} both go to {m:(6, 3)}. The second column is 3 times the first, so the plane is squashed onto the line through the origin and {m:(6, 3)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: finding the unknown</h3>
+      <p>The matrix {m:mat(k, 6; 2, 3)} has no inverse. Find {m:k}.</p>
+      <ol class="steps"><li>The determinant is {m:k*3-6*2=3k-12}.</li><li>No inverse means the determinant is 0, so {m:3k-12=0}.</li></ol>
+      <p>{m:3k=12}, so {m:k=4}. Check: {m:dmat(4, 6; 2, 3)=4*3-6*2=12-12=0}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: two values</h3>
+      <p>Find the values of {m:k} for which {m:mat(k, 3; 2, k+1)} has no inverse.</p>
+      <ol class="steps"><li>The determinant is {m:k(k+1)-3*2=k^2+k-6}.</li><li>Set it to 0 and factorise: {m:(k+3)(k-2)=0}.</li></ol>
+      <p>{m:k=2} or {m:k=-3}. Check: {m:dmat(2, 3; 2, 3)=2*3-3*2=6-6=0} and {m:dmat(-3, 3; 2, -2)=-3*-2-3*2=6-6=0}. The inverse exists for every value of {m:k} except these two.</p>
+    </div>
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:k} so that {m:mat(2, k; 3, 6)} has no inverse.</p>
+      <ol class="steps"><li>The first product is {m:2*6=}<span class="blank" data-answers="12">___</span>.</li><li>The determinant is {m:12-3k}, so set {m:12-3k=0}. Then {m:k=12/3=}<span class="blank" data-answers="4">___</span>.</li><li>Check by putting it in: {m:2*6-4*3=}<span class="blank" data-answers="0">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=4}. The matrix {m:mat(2, 4; 3, 6)} has determinant 0, so it has no inverse.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: matrices with no inverse</h2>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Find {m:det M} for {m:M=mat(6, 9; 4, 6)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:a d=6*6} and {m:b c=9*4}.</li><li>Both products are 36.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">You added the products. The determinant takes {m:9*4=36} away from {m:6*6=36}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(6, 9; 4, 6)=6*6-9*4=36-36=0}. The determinant is 0, so there is no inverse.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these matrices has no inverse?</p>
+      <ul class="options">
+        <li data-why="The determinant is 2*2-5*1=-1. It is not 0, so this matrix has an inverse.">{m:mat(2, 5; 1, 2)}</li>
+        <li data-correct>{m:mat(4, 6; 2, 3)}</li>
+        <li data-why="The determinant is 3*3-6*2=-3. It is not 0, so this matrix has an inverse.">{m:mat(3, 6; 2, 3)}</li>
+      </ul>
+      <ol class="ladder"><li>A matrix has no inverse when its determinant is 0.</li><li>Find the determinant of each one.</li></ol>
+      <div class="solution"><p>{m:dmat(4, 6; 2, 3)=4*3-6*2=12-12=0}, so {m:mat(4, 6; 2, 3)} has no inverse. The other two have determinants {m:-1} and {m:-3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The matrix {m:mat(2, k; 5, 15)} has no inverse. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Write the determinant in terms of {m:k}.</li><li>{m:2*15-k*5=30-5k}. Set it equal to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">You wrote {m:30+5k=0}. The determinant is {m:2*15-k*5=30-5k}, so {m:5k=30}.</li>
+      </ul>
+      <div class="solution"><p>{m:30-5k=0} gives {m:k=6}. Check: {m:dmat(2, 6; 5, 15)=2*15-6*5=30-30=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3, -2;-2, 3;3 or -2;-2 or 3" data-mode="value">
+      <p class="qtext">The matrix {m:mat(k, 1; 6, k-1)} has no inverse. Find the two possible values of {m:k}. Type them with a comma between, in either order.</p>
+      <ol class="ladder"><li>The determinant is {m:k(k-1)-1*6=k^2-k-6}.</li><li>Set it equal to 0 and factorise.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3, 2;2, -3">You took the signs of the roots from the wrong way round. {m:(k-3)(k+2)=0} gives {m:k=3} or {m:k=-2}, because {m:k-3=0} means {m:k=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:k^2-k-6=0} gives {m:(k-3)(k+2)=0}, so {m:k=3} or {m:k=-2}. Check: {m:dmat(3, 1; 6, 2)=3*2-1*6=6-6=0} and {m:dmat(-2, 1; 6, -3)=-2*-3-1*6=6-6=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The matrix {m:mat(k, 2; 8, k)} has no inverse and {m:k} is positive. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is {m:k*k-2*8=k^2-16}.</li><li>Set it equal to 0, and remember {m:k} is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">{m:16} is {m:k^2}. The determinant is {m:k^2-16}, and {m:k^2=16} means {m:k} is the square root of 16.</li>
+        <li data-if="-4">{m:k=-4} also makes the determinant 0, but the question says {m:k} is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:k^2-16=0} gives {m:k=4} or {m:k=-4}. Since {m:k} is positive, {m:k=4}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The matrix {m:M=mat(2, k; 3, 6)} depends on {m:k}. For which values of {m:k} does {m:M} have an inverse?</p>
+      <ul class="options">
+        <li data-correct>Every value of {m:k} except {m:4}</li>
+        <li data-why="When k is 4 the determinant is 12-12=0, so there is no inverse. That is the one value that fails, not the one value that works.">Only {m:k=4}</li>
+        <li data-why="The determinant is 12-3k. Setting it to 0 gives k=4, not 12.">Every value of {m:k} except {m:12}</li>
+        <li data-why="When k is 4 the determinant is 2*6-4*3=0, so there is no inverse.">Every value of {m:k}</li>
+      </ul>
+      <ol class="ladder"><li>Find the determinant in terms of {m:k}.</li><li>The determinant is {m:12-3k}, and it must not be 0.</li></ol>
+      <div class="solution"><p>{m:2*6-k*3=12-3k}. This is 0 only when {m:k=4}, so {m:M^(-1)} exists for every {m:k} except {m:4}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does a matrix with determinant 0, such as {m:mat(2, 6; 1, 3)}, have no inverse?</p>
+      <ul class="options">
+        <li data-why="The entries of 2, 6, 1 and 3 add up to 12, and the determinant is 6-6=0. What matters is the determinant, not the sum of the entries.">Its entries add up to zero</li>
+        <li data-why="The zero matrix has every entry 0. This matrix has determinant 0 but its entries are not 0. Many matrices have determinant 0.">It is the zero matrix</li>
+        <li data-correct>It sends two different points to the same point, so nothing can send both of them back</li>
+      </ul>
+      <ol class="ladder"><li>Think about what the matrix does to the plane.</li><li>A determinant of 0 squashes the plane onto a line.</li></ol>
+      <div class="solution"><p>{m:mat(2, 6; 1, 3)mat(3; 0)=mat(6; 3)} and {m:mat(2, 6; 1, 3)mat(0; 1)=mat(6; 3)}: two points go to the same place, so no matrix can undo it.</p></div>
+    </div>
+
+    <div class="q" data-answers="2/7, -1/7 | -3/7, 5/7" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:M=mat(k, 1; 3, 2)} has no inverse for one value of {m:k}. For {m:k=5}, find {m:M^(-1)}. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>Put {m:k=5} in the matrix first, then find the determinant.</li><li>{m:dmat(5, 1; 3, 2)=5*2-1*3=10-3=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -1 | -3, 5">You left out the division by the determinant, {m:7}. Divide every entry by {m:7}.</li>
+        <li data-if="5/7, -1/7 | -3/7, 2/7">You left {m:5} and {m:2} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(5, 1; 3, 2)=5*2-1*3=10-3=7}. {m:M^(-1)=frac(1, 7)mat(2, -1; -3, 5)=mat(frac(2, 7), -frac(1, 7); -frac(3, 7), frac(5, 7))}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Inverses of products, and matrix equations</h2>
+    <p>Put on your socks, then your shoes. To undo it, take off your shoes first, then your socks. The same is true of matrices. {m:A B} means &ldquo;do {m:B}, then do {m:A}&rdquo;. To undo it you undo {m:A} first, then {m:B}. So the order <b>reverses</b>:</p>
+    <p>{m:(A B)^(-1)=B^(-1) A^(-1)}.</p>
+    <p>Two more facts help. The inverse of the inverse is the matrix you started with: {m:(A^(-1))^(-1)=A}. And the determinant of the inverse is 1 divided by the determinant: {m:det(M^(-1))=frac(1, det M)}, because {m:det(M M^(-1))=det I=1}.</p>
+    <p>An <b>equation for a matrix</b> {m:X} is solved with the inverse, but the side matters. In {m:A X=B}, multiply both sides by {m:A^(-1)} <b>on the left</b>: {m:A^(-1) A X=A^(-1) B}, and {m:A^(-1) A=I}, so {m:X=A^(-1) B}. In {m:X A=B}, multiply both sides by {m:A^(-1)} <b>on the right</b>: {m:X=B A^(-1)}. Matrices do not commute, so these two answers are different.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:(A B)^(-1)=B^(-1) A^(-1)}, in the reverse order. To solve {m:A X=B}, use {m:X=A^(-1) B}. To solve {m:X A=B}, use {m:X=B A^(-1)}. The inverse goes on the same side of both sides.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the inverse of a product</h3>
+      <p>{m:A=mat(1, 2; 0, 1)} and {m:B=mat(1, 0; 3, 1)}. Find {m:(A B)^(-1)}, and check that it equals {m:B^(-1) A^(-1)}.</p>
+      <ol class="steps"><li>{m:A B=mat(1, 2; 0, 1)mat(1, 0; 3, 1)=mat(7, 2; 3, 1)}, with determinant {m:1}.</li><li>{m:(A B)^(-1)=mat(1, -2; -3, 7)}.</li><li>{m:B^(-1)=mat(1, 0; -3, 1)} and {m:A^(-1)=mat(1, -2; 0, 1)}, so {m:B^(-1) A^(-1)=mat(1, 0; -3, 1)mat(1, -2; 0, 1)=mat(1, -2; -3, 7)}.</li></ol>
+      <p>The two answers agree.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: A X = B</h3>
+      <p>{m:A=mat(2, 1; 1, 1)} and {m:B=mat(4, 1; 3, 2)}. Find {m:X} when {m:A X=B}.</p>
+      <ol class="steps"><li>{m:dmat(2, 1; 1, 1)=2*1-1*1=2-1=1}, so {m:A^(-1)=mat(1, -1; -1, 2)}.</li><li>{m:X=A^(-1) B=mat(1, -1; -1, 2)mat(4, 1; 3, 2)}.</li></ol>
+      <p>{m:X=mat(1, -1; 2, 3)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: X A = B</h3>
+      <p>With the same {m:A} and {m:B}, find {m:X} when {m:X A=B}.</p>
+      <ol class="steps"><li>The inverse goes on the right: {m:X=B A^(-1)}.</li><li>{m:X=mat(4, 1; 3, 2)mat(1, -1; -1, 2)=mat(3, -2; 1, 1)}.</li></ol>
+      <p>This is a different matrix from the last example, because the order of multiplication matters.</p>
+    </div>
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:A=mat(3, 1; 2, 1)} has inverse {m:mat(1, -1; -2, 3)}. Find {m:X} when {m:A X=mat(1, 0; 0, 2)}.</p>
+      <ol class="steps"><li>{m:X=A^(-1) B}. The top left entry is {m:1*1+(-1)*0=}<span class="blank" data-answers="1">___</span>.</li><li>The top right entry is {m:1*0+(-1)*2=}<span class="blank" data-answers="-2">___</span>.</li><li>The bottom right entry is {m:(-2)*0+3*2=}<span class="blank" data-answers="6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:X=mat(1, -2; -2, 6)}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: products and matrix equations</h2>
+    <div class="q" data-answers="2, -3 | -1, 2" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A=mat(2, 1; 1, 1)} and {m:B=mat(1, 1; 0, 1)}. Find {m:(A B)^(-1)}.</p>
+      <ol class="ladder"><li>Find {m:A B} first, then invert it. Or use {m:B^(-1) A^(-1)}.</li><li>{m:A B=mat(2, 3; 1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, -2 | -1, 3">You multiplied the inverses in the order {m:A^(-1) B^(-1)}. The order reverses: {m:(A B)^(-1)=B^(-1) A^(-1)}. (Or find {m:A B} first and invert it.)</li>
+      </ul>
+      <div class="solution"><p>{m:A B=mat(2, 1; 1, 1)mat(1, 1; 0, 1)=mat(2, 3; 1, 2)}. {m:dmat(2, 3; 1, 2)=2*2-3*1=4-3=1}. {m:(A B)^(-1)=mat(2, -3; -1, 2)=mat(2, -3; -1, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1, 2 | -3, -5" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A^(-1)=mat(1, 2; 0, 1)} and {m:B^(-1)=mat(1, 0; -3, 1)}. Find {m:(A B)^(-1)}.</p>
+      <ol class="ladder"><li>{m:(A B)^(-1)=B^(-1) A^(-1)}.</li><li>Multiply {m:B^(-1)} on the left of {m:A^(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5, 2 | -3, 1">You multiplied in the order {m:A^(-1) B^(-1)}. The inverse of {m:A B} is {m:B^(-1) A^(-1)}, with the order reversed.</li>
+      </ul>
+      <div class="solution"><p>{m:(A B)^(-1)=B^(-1) A^(-1)=mat(1, 0; -3, 1)mat(1, 2; 0, 1)=mat(1, 2; -3, -5)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:A} and {m:B} are 2 by 2 matrices that both have inverses. Which of these is {m:(A B)^(-1)}?</p>
+      <ul class="options">
+        <li data-correct>{m:B^(-1) A^(-1)}</li>
+        <li data-why="This has the inverses in the same order as A B. The order must reverse, because the last thing done is the first thing undone.">{m:A^(-1) B^(-1)}</li>
+        <li data-why="Inverses do not add. The inverse of a product is a product of inverses, in reverse order.">{m:A^(-1)+B^(-1)}</li>
+      </ul>
+      <ol class="ladder"><li>Think of socks and shoes.</li><li>The last matrix applied is the first one undone.</li></ol>
+      <div class="solution"><p>{m:A B} does {m:B} first and then {m:A}. To undo it, undo {m:A} first and then {m:B}: {m:(A B)^(-1)=B^(-1) A^(-1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1/10" data-mode="value">
+      <p class="qtext">{m:M=mat(4, 1; 2, 3)}. Find {m:det(M^(-1))}. Type a fraction or a decimal.</p>
+      <ol class="ladder"><li>{m:det(M^(-1))=frac(1, det M)}.</li><li>Find {m:det M} first.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:det M}. The determinant of the inverse is 1 divided by it.</li>
+        <li data-if="-1/10">You took {m:det M} as {m:1*2-4*3=-10}, which is the wrong way round. {m:det M=4*3-1*2=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(4, 1; 2, 3)=4*3-1*2=12-2=10}, so {m:det(M^(-1))=frac(1, 10)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:A} has an inverse. What is {m:(A^(-1))^(-1)}?</p>
+      <ul class="options">
+        <li data-why="The inverse of A inverse is the matrix that undoes A inverse. That is A, not A inverse again.">{m:A^(-1)}</li>
+        <li data-correct>{m:A}</li>
+        <li data-why="I is what you get when you multiply A by A inverse. The inverse of A inverse is a matrix, A itself.">{m:I}</li>
+      </ul>
+      <ol class="ladder"><li>A inverse undoes A.</li><li>What undoes A inverse?</li></ol>
+      <div class="solution"><p>{m:A^(-1)} undoes {m:A}, so {m:A} undoes {m:A^(-1)}. That means {m:(A^(-1))^(-1)=A}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4, -2 | -1, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A=mat(1, 2; 1, 3)} and {m:B=mat(2, 0; 1, 1)}. Find {m:X} when {m:A X=B}.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:A^(-1)} on the left.</li><li>{m:X=A^(-1) B}, and {m:A^(-1)=mat(3, -2; -1, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6, -4 | 2, -1">You put {m:A^(-1)} on the right: {m:B A^(-1)}. In {m:A X=B} the inverse goes on the left of both sides, so {m:X=A^(-1) B}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2; 1, 3)=1*3-2*1=3-2=1}. {m:A^(-1)=mat(3, -2; -1, 1)}. {m:X=A^(-1) B=mat(3, -2; -1, 1)mat(2, 0; 1, 1)=mat(4, -2; -1, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-3, 5 | -2, 3" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A=mat(3, 1; 2, 1)} and {m:B=mat(1, 2; 0, 1)}. Find {m:X} when {m:X A=B}.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:A^(-1)} on the right.</li><li>{m:X=B A^(-1)}, and {m:A^(-1)=mat(1, -1; -2, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 1 | -2, -1">You put {m:A^(-1)} on the left: {m:A^(-1) B}. In {m:X A=B} the inverse goes on the right of both sides, so {m:X=B A^(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, 1; 2, 1)=3*1-1*2=3-2=1}. {m:A^(-1)=mat(1, -1; -2, 3)}. {m:X=B A^(-1)=mat(1, 2; 0, 1)mat(1, -1; -2, 3)=mat(-3, 5; -2, 3)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:det A=4} and {m:det B=20}. Find {m:det(A^(-1) B)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:det(A^(-1) B)=det(A^(-1))*det B}.</li><li>{m:det(A^(-1))=frac(1, det A)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">You multiplied by {m:det A} when you should divide. {m:det(A^(-1))=frac(1, 4)}.</li>
+        <li data-if="16">You took {m:20-4}. The determinant of a product is a product: {m:frac(1, 4)*20=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:det(A^(-1) B)=det(A^(-1))*det B=frac(1, 4)*20=5}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2, -3 | -3, 5" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:M=mat(2, 1; 1, 1)}. Find {m:(M^2)^(-1)}.</p>
+      <ol class="ladder"><li>{m:(M^2)^(-1)=(M^(-1))^2}, or find {m:M^2} and invert it.</li><li>{m:M^2=mat(2, 1; 1, 1)mat(2, 1; 1, 1)=mat(5, 3; 3, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 1 | 1, 4">You squared each entry of {m:M^(-1)}. Squaring a matrix means multiplying it by itself, which is not the same as squaring its entries.</li>
+        <li data-if="2, 3 | 3, 5">You swapped the diagonal of {m:M^2} but did not change the signs of {m:3} and {m:3}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:M^2=mat(2, 1; 1, 1)mat(2, 1; 1, 1)=mat(5, 3; 3, 2)}. {m:dmat(5, 3; 3, 2)=5*2-3*3=10-9=1}. {m:(M^2)^(-1)=mat(2, -3; -3, 5)=mat(2, -3; -3, 5)}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Inverse transformations</h2>
+    <p>If a matrix {m:M} moves the plane, then {m:M^(-1)} puts it back. If {m:M} sends the point {m:P} to {m:Q}, then {m:M^(-1)} sends {m:Q} back to {m:P}. So to find the point that {m:M} sent to {m:Q}, work out {m:P=M^(-1)Q}.</p>
+    <p>For the standard transformations you can write the inverse down by thinking about what undoes them:</p>
+    <ul class="tick">
+      <li>A <b>reflection</b> is its own inverse. Reflect twice and you are back where you started.</li>
+      <li>A <b>rotation</b> through {m:theta} about the origin is undone by a rotation through {m:-theta}. A quarter turn anticlockwise is undone by a quarter turn clockwise.</li>
+      <li>An <b>enlargement</b> with scale factor {m:k} and centre the origin is undone by an enlargement with scale factor {m:frac(1, k)}. A <b>stretch</b> by a factor {m:s} in one direction is undone by a stretch by a factor {m:frac(1, s)} in the same direction.</li>
+      <li>A <b>shear</b> that slides points one way is undone by the shear that slides them back.</li>
+    </ul>
+    <p>The area scale factor follows too. If {m:M} multiplies area by {m:abs(det M)}, then {m:M^(-1)} multiplies area by {m:frac(1, abs(det M))}.</p>
+    <p>For two transformations, &ldquo;{m:A} then {m:B}&rdquo; has the matrix {m:B A}. The inverse is {m:(B A)^(-1)=A^(-1) B^(-1)}: undo {m:B} first, then {m:A}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:M^(-1)} undoes {m:M}. Reflections are their own inverses, a rotation is undone by the opposite rotation, an enlargement or a stretch by the reciprocal scale factor. To find the point {m:M} sent to {m:Q}, work out {m:M^(-1)Q}. The area scale factor of the inverse is the reciprocal.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a reflection</h3>
+      <p>Find the inverse of the reflection in the line {m:y=x}, which has matrix {m:mat(0, 1; 1, 0)}.</p>
+      <ol class="steps"><li>{m:dmat(0, 1; 1, 0)=0*0-1*1=0-1=-1}.</li><li>{m:M^(-1)=-mat(0, -1; -1, 0)=mat(0, 1; 1, 0)}.</li></ol>
+      <p>The inverse is the same matrix. A reflection is its own inverse. Check: {m:mat(0, 1; 1, 0)mat(0, 1; 1, 0)=mat(1, 0; 0, 1)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: a rotation</h3>
+      <p>Find the inverse of the rotation through {m:90deg} anticlockwise about the origin, which has matrix {m:mat(0, -1; 1, 0)}.</p>
+      <ol class="steps"><li>{m:dmat(0, -1; 1, 0)=0*0-(-1)*1=0-(-1)=1}.</li><li>{m:M^(-1)=mat(0, 1; -1, 0)=mat(0, 1; -1, 0)}.</li></ol>
+      <p>{m:mat(0, 1; -1, 0)} is the rotation through {m:90deg} clockwise, which undoes the first one.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: the point that was sent</h3>
+      <p>{m:M=mat(2, 1; 1, 1)} sends the point {m:P} to {m:(7, 4)}. Find {m:P}.</p>
+      <ol class="steps"><li>{m:dmat(2, 1; 1, 1)=2*1-1*1=2-1=1}, so {m:M^(-1)=mat(1, -1; -1, 2)}.</li><li>{m:P=M^(-1)mat(7; 4)=mat(1, -1; -1, 2)mat(7; 4)=mat(3; 1)}.</li></ol>
+      <p>{m:P=(3, 1)}. Check: {m:mat(2, 1; 1, 1)mat(3; 1)=mat(2*3+1*1; 1*3+1*1)=mat(7; 4)}.</p>
+    </div>
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:M=mat(2, 0; 0, 1)} is a stretch by a factor of 2 parallel to the x-axis. A shape has area 12 and is the image under {m:M^(-1)} of a different shape. Find the area of the shape {m:M^(-1)} was applied to.</p>
+      <ol class="steps"><li>The determinant of {m:M} is {m:2*1-0*0=}<span class="blank" data-answers="2">___</span>.</li><li>The determinant of {m:M^(-1)} is {m:1/2=}<span class="blank" data-answers="0.5">___</span>.</li><li>The image has area {m:frac(1, 2)} times the original, so the original has area {m:12/frac(1, 2)=}<span class="blank" data-answers="24">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The original has area 24. {m:M^(-1)} halves area, so the image has area {m:frac(1, 2)*24=12}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: inverse transformations</h2>
+    <div class="q" data-answers="-1, 0 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write down the matrix of the inverse of the reflection in the y-axis. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>A reflection undoes itself.</li><li>The reflection in the y-axis sends {m:(x, y)} to {m:(-x, y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 0 | 0, -1">That is the matrix of the reflection in the x-axis. A reflection is its own inverse, so the answer is the matrix of the reflection in the y-axis itself.</li>
+      </ul>
+      <div class="solution"><p>The matrix of the reflection in the y-axis is {m:mat(-1, 0; 0, 1)}. Check: {m:dmat(-1, 0; 0, 1)=-1*1-0*0=-1-0=-1} and {m:M^(-1)=-mat(1, 0; 0, -1)=mat(-1, 0; 0, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="0, -1 | 1, 0" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write down the matrix of the inverse of the rotation through {m:90deg} clockwise about the origin. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>What rotation undoes a quarter turn clockwise?</li><li>A quarter turn anticlockwise sends {m:(1, 0)} to {m:(0, 1)} and {m:(0, 1)} to {m:(-1, 0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0, 1 | -1, 0">That is the matrix of the rotation through {m:90deg} clockwise itself. The inverse is the rotation the other way, through {m:90deg} anticlockwise.</li>
+      </ul>
+      <div class="solution"><p>The inverse is the rotation through {m:90deg} anticlockwise, with matrix {m:mat(0, -1; 1, 0)}. Check: {m:mat(0, 1; -1, 0)mat(0, -1; 1, 0)=mat(1, 0; 0, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1/4, 0 | 0, 1/4" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write down the matrix of the inverse of the enlargement with centre the origin and scale factor 4. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>What enlargement undoes an enlargement by a factor of 4?</li><li>The inverse has scale factor {m:frac(1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4, 0 | 0, 4">That is the matrix of the enlargement itself. The inverse shrinks by a factor of 4, so its scale factor is {m:frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>The inverse is the enlargement with scale factor {m:frac(1, 4)}, so its matrix is {m:mat(frac(1, 4), 0; 0, frac(1, 4))}. Check: {m:dmat(4, 0; 0, 4)=4*4-0*0=16-0=16} and {m:M^(-1)=frac(1, 16)mat(4, 0; 0, 4)=mat(frac(1, 4), 0; 0, frac(1, 4))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1, 0 | 0, 1/3" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:M=mat(1, 0; 0, 3)} is a stretch by a factor of 3 parallel to the y-axis. Find {m:M^(-1)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>A stretch by a factor of 3 is undone by a stretch by a factor of {m:frac(1, 3)} in the same direction.</li><li>The stretch is parallel to the y-axis, so only the bottom right entry changes.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, 0 | 0, 1">That is the stretch by a factor of 3 parallel to the x-axis. The direction has gone wrong, and the factor should be {m:frac(1, 3)}.</li>
+        <li data-if="1, 0 | 0, 3">That is {m:M} itself. The inverse of a stretch by a factor of 3 is a stretch by a factor of {m:frac(1, 3)} in the same direction.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 0; 0, 3)=1*3-0*0=3-0=3}. {m:M^(-1)=frac(1, 3)mat(3, 0; 0, 1)=mat(1, 0; 0, frac(1, 3))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:M=mat(3, 1; 2, 1)} sends the point {m:P} to {m:(5, 3)}. Find the x-coordinate of {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>{m:P=M^(-1)mat(5; 3)}.</li><li>{m:M^(-1)=mat(1, -1; -2, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">You applied {m:M} to {m:(5, 3)}. {m:M} sent {m:P} to {m:(5, 3)}, so you need {m:M^(-1)} applied to {m:(5, 3)}.</li>
+        <li data-if="-1">That is the y-coordinate of {m:P}, the bottom number. The x-coordinate is the top number.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, 1; 2, 1)=3*1-1*2=3-2=1}. {m:M^(-1)mat(5; 3)=mat(1, -1; -2, 3)mat(5; 3)=mat(1*5+(-1)*3; (-2)*5+3*3)=mat(2; -1)}. The x-coordinate of {m:P} is 2.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The shear {m:M=mat(1, 3; 0, 1)} sends the point {m:P} to {m:(8, 2)}. Find the x-coordinate of {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>The inverse of the shear is {m:mat(1, -3; 0, 1)}.</li><li>{m:mat(1, -3; 0, 1)mat(8; 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You added {m:3*2=6} to 8. The inverse shear slides the other way, so you take 6 away: {m:8-6=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:M^(-1)=mat(1, -3; 0, 1)}. {m:M^(-1)mat(8; 2)=mat(1*8+(-3)*2; 0*8+1*2)=mat(2; 2)}. The x-coordinate is 2.</p></div>
+    </div>
+
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:M=mat(3, 0; 0, 2)}. The matrix {m:M^(-1)} sends a shape of area 30 onto another shape. Find the area of that shape. Type only the number.</p>
+      <ol class="ladder"><li>The area scale factor of {m:M^(-1)} is {m:frac(1, abs(det M))}.</li><li>{m:det M=3*2-0*0=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="180">You multiplied by {m:det M=6}. {m:M^(-1)} multiplies area by {m:frac(1, 6)}, so you divide by 6.</li>
+      </ul>
+      <div class="solution"><p>{m:det M=3*2-0*0=6}, so {m:M^(-1)} multiplies area by {m:frac(1, 6)}. The new area is {m:frac(1, 6)*30=5}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Transformation {m:A} is followed by transformation {m:B}. The matrix of the combined transformation is {m:B A}. Which matrix undoes it?</p>
+      <ul class="options">
+        <li data-why="This undoes A first and then B. But B was done last, so B has to be undone first.">{m:B^(-1) A^(-1)}</li>
+        <li data-why="B A is the combined transformation itself. Doing it twice does not undo it.">{m:B A}</li>
+        <li data-correct>{m:A^(-1) B^(-1)}</li>
+      </ul>
+      <ol class="ladder"><li>The last transformation done must be the first one undone.</li><li>{m:(B A)^(-1)=A^(-1) B^(-1)}.</li></ol>
+      <div class="solution"><p>{m:(B A)^(-1)=A^(-1) B^(-1)}. {m:B} was done last, so {m:B^(-1)} acts first, then {m:A^(-1)}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. The inverse of a 3 by 3 matrix</h2>
+    <p>A 3 by 3 matrix has an inverse when its determinant is not 0, and the method is the one you know, built from 2 by 2 determinants. It has five steps. Many exam questions let you use a calculator for this. By hand it is longer, but it follows a pattern.</p>
+    <ol>
+      <li>Find the <b>determinant</b> {m:det M}, by expanding along the top row as you did in the last topic. If it is 0, stop: there is no inverse.</li>
+      <li>Write the <b>matrix of minors</b>. The <b>minor</b> of an entry is the determinant of the 2 by 2 matrix left when you cross out the row and the column that the entry is in. Do this for each of the nine entries.</li>
+      <li>Write the <b>matrix of cofactors</b>. Change the sign of every other minor, in a chequerboard pattern that starts with plus at the top left: plus, minus, plus on the top row, minus, plus, minus on the middle row, plus, minus, plus on the bottom row.</li>
+      <li><b>Transpose</b> it: swap rows and columns, so row 1 becomes column 1. The result is called the <b>adjugate</b>.</li>
+      <li><b>Divide</b> every entry by the determinant.</li>
+    </ol>
+    <p>Take care with the signs in step 3, and with the transpose in step 4. These are the two steps where marks are lost. The formula for a 2 by 2 matrix is the same pattern: the cofactors of {m:mat(a, b; c, d)} are {m:mat(d, -c; -b, a)}, and the transpose is {m:mat(d, -b; -c, a)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:M^(-1)=frac(1, det M)} times the transpose of the matrix of cofactors. The five steps are the determinant, the minors, the signs, the transpose, and the division. A determinant of 0 means there is no inverse.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a determinant of 1</h3>
+      <p>Find the inverse of {m:M=mat(1, 2, 1; 0, 2, 1; 0, 1, 1)}.</p>
+      <ol class="steps"><li>The minor of the top left entry is {m:dmat(2, 1; 1, 1)=2*1-1*1=2-1=1}. The other eight minors are found the same way.</li><li>Work through the five steps.</li></ol>
+      <p>{m:dmat(1, 2, 1; 0, 2, 1; 0, 1, 1)=1*1-2*0+1*0=1}. Matrix of minors: {m:mat(1, 0, 0; 1, 1, 1; 0, 1, 2)}. Matrix of cofactors (change the sign of every other entry, like a chequerboard that starts with plus at the top left): {m:mat(1, 0, 0; -1, 1, -1; 0, -1, 2)}. Transpose: {m:mat(1, -1, 0; 0, 1, -1; 0, -1, 2)}. Divide by the determinant {m:1}: {m:M^(-1)=mat(1, -1, 0; 0, 1, -1; 0, -1, 2)=mat(1, -1, 0; 0, 1, -1; 0, -1, 2)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: a determinant of 2</h3>
+      <p>Find the inverse of {m:M=mat(2, 1, 1; 0, 2, 1; 0, 3, 2)}.</p>
+      <ol class="steps"><li>The minor of the top left entry is {m:dmat(2, 1; 3, 2)=2*2-1*3=4-3=1}.</li><li>Work through the five steps.</li></ol>
+      <p>{m:dmat(2, 1, 1; 0, 2, 1; 0, 3, 2)=2*1-1*0+1*0=2}. Matrix of minors: {m:mat(1, 0, 0; -1, 4, 6; -1, 2, 4)}. Matrix of cofactors (change the sign of every other entry, like a chequerboard that starts with plus at the top left): {m:mat(1, 0, 0; 1, 4, -6; -1, -2, 4)}. Transpose: {m:mat(1, 1, -1; 0, 4, -2; 0, -6, 4)}. Divide by the determinant {m:2}: {m:M^(-1)=frac(1, 2)mat(1, 1, -1; 0, 4, -2; 0, -6, 4)=mat(frac(1, 2), frac(1, 2), -frac(1, 2); 0, 2, -1; 0, -3, 2)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: no inverse</h3>
+      <p>Show that {m:M=mat(1, 2, 3; 4, 5, 6; 7, 8, 9)} has no inverse.</p>
+      <p>{m:dmat(1, 2, 3; 4, 5, 6; 7, 8, 9)=1*(5*9-6*8)-2*(4*9-6*7)+3*(4*8-5*7)=1*(-3)-2*(-6)+3*(-3)=-3+12-9=0}.</p>
+      <p>The determinant is 0, so {m:M} is singular and has no inverse.</p>
+    </div>
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the minors along the top row of {m:mat(2, 1, 0; 3, 1, 0; 2, 2, -1)}, and then its determinant.</p>
+      <ol class="steps"><li>Cross out row 1 and column 1: {m:1*(-1)-0*2=}<span class="blank" data-answers="-1">___</span>.</li><li>Cross out row 1 and column 2: {m:3*(-1)-0*2=}<span class="blank" data-answers="-3">___</span>.</li><li>Cross out row 1 and column 3: {m:3*2-1*2=}<span class="blank" data-answers="4">___</span>.</li><li>The determinant is {m:2*(-1)-1*(-3)+0*4=}<span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The determinant is 1. {m:dmat(2, 1, 0; 3, 1, 0; 2, 2, -1)=2*(-1)-1*(-3)+0*4=-2+3+0=1}. The matrix has an inverse.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the 3 by 3 inverse</h2>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Find the minor of the entry in row 2, column 3 of {m:M=mat(1, 0, -1; 0, -1, -1; -1, -1, -1)}. Type only the number.</p>
+      <ol class="ladder"><li>Cross out row 2 and column 3.</li><li>What is left is {m:mat(1, 0; -1, -1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the cofactor, with the chequerboard sign already applied. The minor is just the determinant of the 2 by 2 matrix that is left.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 0; -1, -1)=1*-1-0*(-1)=-1-0=-1}. The minor is {m:-1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the cofactor of the entry in row 2, column 3 of {m:M=mat(1, 0, -1; 0, -1, -1; -1, -1, -1)}. Type only the number.</p>
+      <ol class="ladder"><li>The minor is {m:dmat(1, 0; -1, -1)=1*-1-0*(-1)=-1-0=-1}.</li><li>Row 2, column 3 has a minus sign in the chequerboard.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is the minor. The entry in row 2, column 3 has a minus sign in the chequerboard, so the cofactor is {m:-(-1)=1}.</li>
+      </ul>
+      <div class="solution"><p>The minor is {m:-1}. The sign for row 2, column 3 is minus, so the cofactor is {m:-(-1)=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Find {m:det M} for {m:M=mat(2, 3, 0; 1, 2, 0; 0, 2, -1)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row. The pieces go plus, minus, plus.</li><li>The minors along the top row are {m:-2}, {m:-1} and {m:2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">You added the middle piece in place of taking it away. The pieces go plus, minus, plus: {m:2*(-2)-3*(-1)+0*2=-4+3=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 3, 0; 1, 2, 0; 0, 2, -1)=2*(-2)-3*(-1)+0*2=-4+3+0=-1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1, -3, -10 | 0, 1, 3 | 0, 0, -1" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Find the inverse of {m:M=mat(1, 3, -1; 0, 1, 3; 0, 0, -1)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>First the determinant. It is {m:1*(1*(-1)-3*0)=-1}.</li><li>Then the minors, the signs, the transpose, and divide by {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 0, 0 | -3, 1, 0 | -10, 3, -1">You did not transpose the matrix of cofactors. After finding the cofactors, swap rows and columns.</li>
+        <li data-if="-1, 3, 10 | 0, -1, -3 | 0, 0, 1">You divided by {m:1} in place of the determinant, {m:-1}, so every entry has the wrong sign.</li>
+        <li data-if="1, 3, -10 | 0, 1, -3 | 0, 0, -1">You forgot the chequerboard of signs. Change the sign of every other minor before you transpose.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 3, -1; 0, 1, 3; 0, 0, -1)=1*(-1)-3*0+(-1)*0=-1}. Matrix of minors: {m:mat(-1, 0, 0; -3, -1, 0; 10, 3, 1)}. Matrix of cofactors (change the sign of every other entry, like a chequerboard that starts with plus at the top left): {m:mat(-1, 0, 0; 3, -1, 0; 10, -3, 1)}. Transpose: {m:mat(-1, 3, 10; 0, -1, -3; 0, 0, 1)}. Divide by the determinant {m:-1}: {m:M^(-1)=-mat(-1, 3, 10; 0, -1, -3; 0, 0, 1)=mat(1, -3, -10; 0, 1, 3; 0, 0, -1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="0, 1, 1 | 0, 1, 0 | 1, -1, -2" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Find the inverse of {m:M=mat(2, -1, 1; 0, 1, 0; 1, -1, 0)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>First the determinant. Expand along the top row.</li><li>Then the minors, the signs, the transpose, and divide by the determinant.</li></ol>
+      <ul class="wrong">
+        <li data-if="0, 0, 1 | 1, 1, -1 | 1, 0, -2">You did not transpose the matrix of cofactors. After finding the cofactors, swap rows and columns.</li>
+        <li data-if="0, -1, 1 | 0, 1, 0 | 1, 1, -2">You forgot the chequerboard of signs. Change the sign of every other minor before you transpose.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, -1, 1; 0, 1, 0; 1, -1, 0)=2*0-(-1)*0+1*(-1)=-1}. Matrix of minors: {m:mat(0, 0, -1; 1, -1, -1; -1, 0, 2)}. Matrix of cofactors (change the sign of every other entry, like a chequerboard that starts with plus at the top left): {m:mat(0, 0, -1; -1, -1, 1; -1, 0, 2)}. Transpose: {m:mat(0, -1, -1; 0, -1, 0; -1, 1, 2)}. Divide by the determinant {m:-1}: {m:M^(-1)=-mat(0, -1, -1; 0, -1, 0; -1, 1, 2)=mat(0, 1, 1; 0, 1, 0; 1, -1, -2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">Find the entry in row 1, column 2 of {m:M^(-1)} for {m:M=mat(1, 0, 3; 3, 1, 1; 2, 1, 0)}. Type only the number (a fraction is fine).</p>
+      <ol class="ladder"><li>The inverse is the transpose of the matrix of cofactors, divided by {m:det M}.</li><li>Row 1, column 2 of the inverse is the cofactor of row 2, column 1, divided by {m:det M}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You used the cofactor in row 1, column 2. The transpose moves it: the entry of the inverse in row 1, column 2 comes from the cofactor in row 2, column 1.</li>
+        <li data-if="3">You left out the division by the determinant, {m:2}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 0, 3; 3, 1, 1; 2, 1, 0)=1*(-1)-0*(-2)+3*1=2}. Matrix of minors: {m:mat(-1, -2, 1; -3, -6, 1; -3, -8, 1)}. Matrix of cofactors (change the sign of every other entry, like a chequerboard that starts with plus at the top left): {m:mat(-1, 2, 1; 3, -6, -1; -3, 8, 1)}. Transpose: {m:mat(-1, 3, -3; 2, -6, 8; 1, -1, 1)}. Divide by the determinant {m:2}: {m:M^(-1)=frac(1, 2)mat(-1, 3, -3; 2, -6, 8; 1, -1, 1)=mat(-frac(1, 2), frac(3, 2), -frac(3, 2); 1, -3, 4; frac(1, 2), -frac(1, 2), frac(1, 2))}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these 3 by 3 matrices has no inverse?</p>
+      <ul class="options">
+        <li data-correct>{m:mat(1, 2, 3; 2, 4, 6; 1, 0, 1)}</li>
+        <li data-why="The determinant is 1*2*3=6. It is not 0, so this matrix has an inverse.">{m:mat(1, 0, 0; 0, 2, 0; 0, 0, 3)}</li>
+        <li data-why="The determinant is 1*(1-0)-1*(0-1)+0=2. It is not 0, so this matrix has an inverse.">{m:mat(1, 1, 0; 0, 1, 1; 1, 0, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>A matrix has no inverse when its determinant is 0.</li><li>Look for a row that is a multiple of another row.</li></ol>
+      <div class="solution"><p>Row 2 of {m:mat(1, 2, 3; 2, 4, 6; 1, 0, 1)} is twice row 1, so the determinant is 0: {m:dmat(1, 2, 3; 2, 4, 6; 1, 0, 1)=1*(4*1-6*0)-2*(2*1-6*1)+3*(2*0-4*1)=4+8-12=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1/2, 0, 0 | 0, 1/3, 0 | 0, 0, 1/4" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Find the inverse of {m:M=mat(2, 0, 0; 0, 3, 0; 0, 0, 4)}. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>The determinant is {m:2*3*4=24}.</li><li>Every minor off the diagonal is 0. Each diagonal minor is a product of two numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="12, 0, 0 | 0, 8, 0 | 0, 0, 6">You left out the division by the determinant, {m:24}. Divide every entry by {m:24}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 0, 0; 0, 3, 0; 0, 0, 4)=2*12-0*0+0*0=24}. Matrix of minors: {m:mat(12, 0, 0; 0, 8, 0; 0, 0, 6)}. Matrix of cofactors (change the sign of every other entry, like a chequerboard that starts with plus at the top left): {m:mat(12, 0, 0; 0, 8, 0; 0, 0, 6)}. Transpose: {m:mat(12, 0, 0; 0, 8, 0; 0, 0, 6)}. Divide by the determinant {m:24}: {m:M^(-1)=frac(1, 24)mat(12, 0, 0; 0, 8, 0; 0, 0, 6)=mat(frac(1, 2), 0, 0; 0, frac(1, 3), 0; 0, 0, frac(1, 4))}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Putting it together</h2>
+    <p>Exam questions mix the ideas in this topic. These are the moves to look for:</p>
+    <ul class="tick">
+      <li>An unknown in a matrix: write the determinant in terms of the unknown. Set it to 0 for &ldquo;no inverse&rdquo;, or to a given number for an area, or substitute a value and then find the inverse.</li>
+      <li>A transformation question: write the matrix, then ask whether you need the matrix, its inverse, or the determinant. To undo a transformation, use the inverse. To find an area before the transformation, divide by {m:abs(det M)}.</li>
+      <li>A matrix equation: say which side of {m:X} the matrix is on, and put the inverse on the same side of both sides.</li>
+      <li>A matrix that is its own inverse: {m:M^(-1)=M} means {m:M^2=I}. Compare entries of {m:M^2} with {m:I}.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> start by writing down {m:det M}. It tells you at once whether there is an inverse, how areas change, and what number goes in front of the swapped matrix. Then decide whether the question wants the matrix, the inverse, or the determinant.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown and then an inverse</h3>
+      <p>{m:M=mat(k, 2; 3, 4)}. For which values of {m:k} does {m:M} have an inverse? Find {m:M^(-1)} when {m:k=2}.</p>
+      <ol class="steps"><li>The determinant is {m:4k-6}. It is 0 when {m:k=frac(3, 2)}, so the inverse exists for every {m:k} except {m:frac(3, 2)}.</li><li>When {m:k=2}, {m:M=mat(2, 2; 3, 4)}, and {m:dmat(2, 2; 3, 4)=2*4-2*3=8-6=2}.</li></ol>
+      <p>{m:M^(-1)=frac(1, 2)mat(4, -2; -3, 2)=mat(2, -1; -frac(3, 2), 1)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: two transformations</h3>
+      <p>The reflection in the line {m:y=x} is followed by an enlargement with scale factor 2 and centre the origin. The combined transformation sends {m:P} to {m:(6, 4)}. Find {m:P}.</p>
+      <ol class="steps"><li>The reflection has matrix {m:A=mat(0, 1; 1, 0)} and the enlargement has matrix {m:B=mat(2, 0; 0, 2)}. &ldquo;{m:A} then {m:B}&rdquo; is {m:B A=mat(0, 2; 2, 0)}.</li><li>{m:dmat(0, 2; 2, 0)=0*0-2*2=0-4=-4}, so {m:(B A)^(-1)=mat(0, frac(1, 2); frac(1, 2), 0)}.</li></ol>
+      <p>{m:P=(B A)^(-1)mat(6; 4)=mat(0, frac(1, 2); frac(1, 2), 0)mat(6; 4)=mat(2; 3)}. Check: {m:mat(0, 2; 2, 0)mat(2; 3)=mat(0*2+2*3; 2*2+0*3)=mat(6; 4)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: a matrix that is its own inverse</h3>
+      <p>{m:M=mat(3, k; 2, -3)} satisfies {m:M^(-1)=M}. Find {m:k}.</p>
+      <ol class="steps"><li>{m:M^(-1)=M} means {m:M^2=I}. The top left entry of {m:M^2} is {m:3*3+k*2=9+2k}.</li><li>The top left entry of {m:I} is 1, so {m:9+2k=1} and {m:k=-4}.</li></ol>
+      <p>Check: {m:mat(3, -4; 2, -3)mat(3, -4; 2, -3)=mat(1, 0; 0, 1)}, the identity matrix.</p>
+    </div>
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:M=mat(4, 1; 2, 3)} sends a triangle {m:T} onto a triangle of area 30. Find the area of {m:T}.</p>
+      <ol class="steps"><li>The determinant: {m:4*3-1*2=}<span class="blank" data-answers="10">___</span>.</li><li>{m:M} multiplies area by 10, so the area of {m:T} is {m:30/10=}<span class="blank" data-answers="3">___</span>.</li><li>Check: the image has area {m:3*10=}<span class="blank" data-answers="30">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The area of {m:T} is 3. The inverse {m:M^(-1)} multiplies area by {m:frac(1, 10)}, and {m:frac(1, 10)*30=3}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting it together</h2>
+    <div class="q" data-answers="2, -3/2 | -1, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:M=mat(k, 3; 2, 4)}. When {m:k=2}, find {m:M^(-1)}. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>Put {m:k=2} in first: {m:M=mat(2, 3; 2, 4)}.</li><li>{m:dmat(2, 3; 2, 4)=2*4-3*2=8-6=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4, -3 | -2, 2">You left out the division by the determinant, {m:2}. Divide every entry by {m:2}.</li>
+        <li data-if="2, 3/2 | 1, 1">You swapped the main diagonal but did not change the signs of {m:3} and {m:2}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 3; 2, 4)=2*4-3*2=8-6=2}. {m:M^(-1)=frac(1, 2)mat(4, -3; -2, 2)=mat(2, -frac(3, 2); -1, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:M=mat(1, k; 2, 3)} has an inverse for every value of {m:k} except one. Find that value. Type a fraction or a decimal.</p>
+      <ol class="ladder"><li>There is no inverse when {m:det M=0}.</li><li>{m:det M=1*3-k*2=3-2k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3/2">You lost the sign. The determinant is {m:1*3-k*2=3-2k}, and {m:3-2k=0} gives {m:2k=3}.</li>
+        <li data-if="3">You forgot to divide by 2. {m:3-2k=0} gives {m:2k=3}, so {m:k=frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:3-2k=0} gives {m:k=frac(3, 2)}. Check: {m:dmat(1, frac(3, 2); 2, 3)=1*3-frac(3, 2)*2=3-3=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1, 12 | -1, -20" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A=mat(2, 1; 5, 3)} and {m:B=mat(1, 4; 2, 0)}. Find {m:X} when {m:A X=B}.</p>
+      <ol class="ladder"><li>{m:X=A^(-1) B}.</li><li>{m:dmat(2, 1; 5, 3)=2*3-1*5=6-5=1}, so {m:A^(-1)=mat(3, -1; -5, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-17, 7 | 6, -2">You put {m:A^(-1)} on the right: {m:B A^(-1)}. In {m:A X=B} the inverse goes on the left, so {m:X=A^(-1) B}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 1; 5, 3)=2*3-1*5=6-5=1}. {m:A^(-1)=mat(3, -1; -5, 2)}. {m:X=A^(-1) B=mat(3, -1; -5, 2)mat(1, 4; 2, 0)=mat(1, 12; -1, -20)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The reflection in the line {m:y=x} is followed by the enlargement with scale factor 2 and centre the origin, and the combined transformation sends {m:P} to {m:(6, 4)}. Find the x-coordinate of {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>The combined matrix is {m:B A=mat(0, 2; 2, 0)}.</li><li>{m:P=(B A)^(-1)mat(6; 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You applied the combined transformation to {m:(6, 4)}. It sent {m:P} to {m:(6, 4)}, so you need its inverse applied to {m:(6, 4)}.</li>
+        <li data-if="3">That is the y-coordinate of {m:P}. The x-coordinate is the top number.</li>
+      </ul>
+      <div class="solution"><p>{m:(B A)^(-1)=mat(0, frac(1, 2); frac(1, 2), 0)}. {m:mat(0, frac(1, 2); frac(1, 2), 0)mat(6; 4)=mat(2; 3)}. The x-coordinate is 2.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:M} is a 2 by 2 matrix that has an inverse. Which statement must be true?</p>
+      <ul class="options">
+        <li data-correct>{m:det M != 0}</li>
+        <li data-why="The matrix with rows 2, 0 and 0, 1 has determinant 2 and it has an inverse. The determinant only has to be non-zero.">{m:det M=1}</li>
+        <li data-why="Many matrices have an inverse, not only the identity matrix. The matrix with rows 2, 0 and 0, 1 has the inverse with rows one half, 0 and 0, 1.">{m:M=I}</li>
+      </ul>
+      <ol class="ladder"><li>What does the formula divide by?</li><li>It divides by {m:det M}, which cannot be 0.</li></ol>
+      <div class="solution"><p>The formula divides by {m:det M}, so {m:det M} must not be 0. It does not have to be 1, and {m:M} does not have to be {m:I}.</p></div>
+    </div>
+
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:M=mat(5, 2; 1, 1)} maps a triangle {m:T} onto a triangle of area 24. Find the area of {m:T}. Type only the number.</p>
+      <ol class="ladder"><li>{m:M} multiplies area by {m:abs(det M)}.</li><li>{m:dmat(5, 2; 1, 1)=5*1-2*1=5-2=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">You multiplied by the determinant, 3. {m:M} multiplied the area of {m:T} by 3 to make 24, so you divide: {m:24/3=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(5, 2; 1, 1)=5*1-2*1=5-2=3}. The area of {m:T} times 3 is 24, so the area of {m:T} is {m:24/3=8}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">{m:M=mat(5, k; 6, -5)} satisfies {m:M^(-1)=M}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:M^(-1)=M} means {m:M^2=I}.</li><li>The top left entry of {m:M^2} is {m:5*5+k*6=25+6k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">With {m:k=4} the top left entry of {m:M^2} is {m:25+24=49}, not 1. You need {m:25+6k=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:25+6k=1} gives {m:6k=-24} and {m:k=-4}. Check: {m:mat(5, -4; 6, -5)mat(5, -4; 6, -5)=mat(1, 0; 0, 1)}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the inverse back to the matrix</h2>
+    <p>So far you started with a matrix and found its inverse. You can also go the other way. You are given the inverse, or what the matrix does, and you work out the matrix or an unknown in it. The key fact is that {m:(M^(-1))^(-1)=M}: the inverse of the inverse is the matrix you started with.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the matrix to its inverse. Swap the diagonal, change the other two signs and divide by the determinant.</p><p>{m:mat(3, 1; 5, 2)} has inverse {m:mat(2, -1; -5, 3)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the inverse back to the matrix. Invert the inverse, using the same formula. Or use a fact about the inverse, such as its determinant, to find an unknown.</p><p>{m:mat(2, -1; -5, 3)} has inverse {m:mat(3, 1; 5, 2)}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the inverse to the matrix</h3>
+      <p>The inverse of {m:M} is {m:N=mat(3, -2; -4, 3)}. Find {m:M}.</p>
+      <ol class="steps"><li>{m:M=N^(-1)}, so invert {m:N}.</li><li>{m:dmat(3, -2; -4, 3)=3*3-(-2)*(-4)=9-8=1}.</li></ol>
+      <p>{m:M=N^(-1)=mat(3, 2; 4, 3)}. Check: {m:mat(3, 2; 4, 3)mat(3, -2; -4, 3)=mat(1, 0; 0, 1)}.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: finding an unknown from the inverse</h3>
+      <p>The inverse of {m:mat(3, 1; k, 2)} is {m:mat(2, -1; -5, 3)}. Find {m:k}.</p>
+      <ol class="steps"><li>The determinant of {m:mat(3, 1; k, 2)} is {m:3*2-1*k=6-k}.</li><li>The top left entry of the inverse is {m:2} divided by the determinant, and it is {m:2}, so the determinant is 1: {m:6-k=1}.</li></ol>
+      <p>{m:k=5}. Check: {m:dmat(3, 1; 5, 2)=3*2-1*5=6-5=1}, and the inverse is {m:mat(2, -1; -5, 3)}, which is the matrix given.</p>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: from the images to the inverse</h3>
+      <p>A transformation {m:T} sends {m:(1, 0)} to {m:(3, 1)} and {m:(0, 1)} to {m:(2, 1)}. Find the matrix of the transformation that undoes {m:T}.</p>
+      <ol class="steps"><li>The images are the columns, so {m:T=mat(3, 2; 1, 1)}.</li><li>{m:dmat(3, 2; 1, 1)=3*1-2*1=3-2=1}.</li></ol>
+      <p>{m:T^(-1)=mat(1, -2; -1, 3)=mat(1, -2; -1, 3)}. Check: {m:mat(3, 2; 1, 1)mat(1, -2; -1, 3)=mat(1, 0; 0, 1)}.</p>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2, 1 | 7, 4" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">The inverse of {m:M} is {m:M^(-1)=mat(4, -1; -7, 2)}. Find {m:M}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>{m:M=(M^(-1))^(-1)}. Invert the matrix you are given.</li><li>{m:dmat(4, -1; -7, 2)=4*2-(-1)*(-7)=8-7=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4, -1 | -7, 2">That is the matrix you were given. {m:M} is the matrix whose inverse it is, so you need the inverse of it.</li>
+        <li data-if="2, -1 | -7, 4">You swapped the main diagonal but did not change the signs of {m:-1} and {m:-7}. The other two entries change sign.</li>
+        <li data-if="4, 1 | 7, 2">You left {m:4} and {m:2} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+      </ul>
+      <div class="solution"><p>{m:M=(M^(-1))^(-1)}. {m:dmat(4, -1; -7, 2)=4*2-(-1)*(-7)=8-7=1}. {m:M=mat(2, 1; 7, 4)=mat(2, 1; 7, 4)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3, 1 | 4, 2" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">The inverse of {m:M} is {m:M^(-1)=mat(1, -frac(1, 2); -2, frac(3, 2))}. Find {m:M}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Invert the matrix you are given.</li><li>{m:dmat(1, -frac(1, 2); -2, frac(3, 2))=1*frac(3, 2)-(-frac(1, 2))*(-2)=frac(3, 2)-1=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, -1/2 | -2, 3/2">That is the matrix you were given. {m:M} is the matrix whose inverse it is, so you need the inverse of it.</li>
+        <li data-if="3/2, 1/2 | 2, 1">You left out the division by the determinant, {m:frac(1, 2)}. Divide every entry by {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, -frac(1, 2); -2, frac(3, 2))=1*frac(3, 2)-(-frac(1, 2))*(-2)=frac(3, 2)-1=frac(1, 2)}. {m:M=2*mat(frac(3, 2), frac(1, 2); 2, 1)=mat(3, 1; 4, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The inverse of {m:mat(5, 2; k, 3)} is {m:mat(3, -2; -7, 5)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is {m:5*3-2*k=15-2k}.</li><li>The inverse is the swapped matrix with no fraction, so the determinant is 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">You lost a sign. {m:15-2k=1} gives {m:-2k=-14}, and dividing {m:-14} by {m:-2} gives {m:+7}.</li>
+        <li data-if="8">That gives a determinant of {m:15-16=-1}. The numbers in the inverse have no fraction in front, so the determinant is {m:1}.</li>
+      </ul>
+      <div class="solution"><p>{m:15-2k=1} gives {m:2k=14} and {m:k=7}. Check: {m:dmat(5, 2; 7, 3)=5*3-2*7=15-14=1} and {m:M^(-1)=mat(3, -2; -7, 5)=mat(3, -2; -7, 5)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:M^(-1)} has determinant {m:frac(1, 4)}. Find {m:det M}. Type only the number.</p>
+      <ol class="ladder"><li>{m:det M*det(M^(-1))=1}.</li><li>So {m:det M=frac(1, frac(1, 4))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">That is the determinant you were given. {m:det M} and {m:det(M^(-1))} multiply to give 1.</li>
+        <li data-if="-4">{m:det M} is the reciprocal of {m:frac(1, 4)}, which is {m:4}. The sign does not change.</li>
+      </ul>
+      <div class="solution"><p>{m:det M*frac(1, 4)=1}, so {m:det M=4}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:A=mat(1, 1; 0, 1)} and {m:A B=mat(3, 4; 1, 2)}. Find the top left entry of {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply both sides of {m:A B=C} by {m:A^(-1)} on the left.</li><li>{m:A^(-1)=mat(1, -1; 0, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You put {m:A^(-1)} on the right: {m:C A^(-1)}. In {m:A B=C} the inverse goes on the left, so {m:B=A^(-1) C}.</li>
+      </ul>
+      <div class="solution"><p>{m:B=A^(-1) C=mat(1, -1; 0, 1)mat(3, 4; 1, 2)=mat(2, 2; 1, 2)}. The top left entry is 2.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these matrices has {m:N=mat(2, -1; -3, 2)} as its inverse?</p>
+      <ul class="options">
+        <li data-why="If this were right, N times N would be the identity matrix. The top left entry of N times N is 2*2+(-1)*(-3)=7, not 1.">{m:mat(2, -1; -3, 2)}</li>
+        <li data-correct>{m:mat(2, 1; 3, 2)}</li>
+        <li data-why="Multiplying this by N gives -7 in the top left, not 1, so N is not its inverse. The diagonal entries have the wrong sign.">{m:mat(-2, 1; 3, -2)}</li>
+      </ul>
+      <ol class="ladder"><li>The matrix you want is the inverse of {m:N}.</li><li>{m:dmat(2, -1; -3, 2)=2*2-(-1)*(-3)=4-3=1}.</li></ol>
+      <div class="solution"><p>{m:M=N^(-1)=mat(2, 1; 3, 2)}. Check: {m:mat(2, 1; 3, 2)mat(2, -1; -3, 2)=mat(1, 0; 0, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1, -2 | -1, 3" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">A transformation {m:T} sends {m:(1, 0)} to {m:(3, 1)} and {m:(0, 1)} to {m:(2, 1)}. Find the matrix of the transformation that undoes {m:T}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>The images of {m:(1, 0)} and {m:(0, 1)} are the columns of the matrix of {m:T}.</li><li>{m:T=mat(3, 2; 1, 1)}. Now find its inverse.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, -1 | -2, 3">You wrote the images as rows. They are the columns of the matrix of {m:T}, which is {m:mat(3, 2; 1, 1)}.</li>
+        <li data-if="3, 2 | 1, 1">That is the matrix of {m:T} itself. The question asks for the transformation that undoes {m:T}.</li>
+      </ul>
+      <div class="solution"><p>{m:T=mat(3, 2; 1, 1)}. {m:dmat(3, 2; 1, 1)=3*1-2*1=3-2=1}. {m:T^(-1)=mat(1, -2; -1, 3)=mat(1, -2; -1, 3)}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> the inverse of {m:mat(2, 1; 7, 4)} is {m:mat(4, 1; 7, 2)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not change the signs of {m:1} and {m:7}. The inverse is {m:mat(4, -1; -7, 2)}</li>
+        <li data-why="The inverse does swap the numbers on the main diagonal. That part of her answer is right. The problem is with the other two entries.">She should not have swapped the numbers on the diagonal</li>
+        <li data-why="The determinant is 2*4-1*7=1, not 15. Dividing by 1 changes nothing.">She should have divided every entry by the determinant, 15</li>
+      </ul>
+      <ol class="ladder"><li>Is the determinant 1? Check it.</li><li>Which of her four entries should have changed sign?</li></ol>
+      <div class="solution"><p>{m:dmat(2, 1; 7, 4)=2*4-1*7=8-7=1}. Swap the diagonal, and change the signs of the other two: {m:mat(4, -1; -7, 2)}. Ana swapped the diagonal but left {m:1} and {m:7} positive. Check: her matrix times {m:mat(2, 1; 7, 4)} has top left entry {m:4*2+1*7=15}, not 1.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:M=mat(2, 6; 1, 3)} has determinant {m:2*3-6*1=0}, so its inverse is the zero matrix. What went wrong?</p>
+      <ul class="options">
+        <li data-why="That is the swapped matrix. The formula then divides it by the determinant, which is 0, and you cannot divide by 0. So there is no inverse.">The inverse is {m:mat(3, -6; -1, 2)}</li>
+        <li data-why="The identity matrix is the inverse of itself only. M times the identity is M, not the identity, so it is not the inverse of M.">The inverse is the identity matrix</li>
+        <li data-correct>A matrix with determinant 0 has no inverse at all</li>
+      </ul>
+      <ol class="ladder"><li>Is Ben&rsquo;s determinant right?</li><li>What does the formula do with the determinant?</li></ol>
+      <div class="solution"><p>{m:dmat(2, 6; 1, 3)=2*3-6*1=6-6=0} is right. But the inverse formula divides by the determinant, so a determinant of 0 means there is no inverse. The zero matrix is not an inverse either: any matrix times the zero matrix is the zero matrix, not {m:I}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> {m:A=mat(1, 1; 0, 1)} and {m:B=mat(1, 0; 1, 1)}, so {m:(A B)^(-1)=A^(-1) B^(-1)=mat(2, -1; -1, 1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Her multiplication is right: A inverse times B inverse is the matrix she wrote. The mistake is that it is the wrong product, because the order must reverse.">She made an arithmetic slip in {m:A^(-1) B^(-1)}</li>
+        <li data-correct>The order must reverse. {m:(A B)^(-1)=B^(-1) A^(-1)=mat(1, -1; -1, 2)}</li>
+        <li data-why="Inverses do not add. The inverse of a product is a product, in the reverse order.">The inverse of a product is the sum of the inverses</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:A B}, then its inverse, and compare.</li><li>{m:A B=mat(2, 1; 1, 1)}.</li></ol>
+      <div class="solution"><p>{m:A B=mat(2, 1; 1, 1)}, and its inverse is {m:mat(1, -1; -1, 2)}. Chloe&rsquo;s matrix times {m:A B} has top left entry {m:2*2+(-1)*1=3}, not 1. The correct order is {m:B^(-1) A^(-1)=mat(1, -1; -1, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> {m:A X=B}, so I multiply both sides by {m:A^(-1)} and get {m:X=B A^(-1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Matrix multiplication does depend on order. A B and B A are usually different matrices, so the side matters.">He is right, because matrix multiplication does not depend on order</li>
+        <li data-correct>{m:A^(-1)} goes on the left of both sides, so {m:X=A^(-1) B}</li>
+        <li data-why="You cannot divide by a matrix. You multiply by its inverse, and the side matters.">He should have divided {m:B} by {m:A}</li>
+      </ul>
+      <ol class="ladder"><li>Where is {m:A} in {m:A X}?</li><li>{m:A^(-1) A=I} only if {m:A^(-1)} is next to {m:A}.</li></ol>
+      <div class="solution"><p>In {m:A X}, {m:A} is on the left of {m:X}. Multiplying on the left by {m:A^(-1)} gives {m:A^(-1) A X=X}, so {m:X=A^(-1) B}. His {m:B A^(-1)} is generally a different matrix.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:det M=4}, so {m:det(M^(-1))=-4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:det(M^(-1))=frac(1, 4)}</li>
+        <li data-why="The two determinants multiply to give 1, because the determinant of M times M inverse is the determinant of I, which is 1. 4 times 4 is 16, not 1.">{m:det(M^(-1))=4}, because M and its inverse have the same determinant</li>
+        <li data-why="There is no change of sign. The determinants multiply to 1, so 4 times the answer must be 1, which gives one quarter.">{m:det(M^(-1))=-frac(1, 4)}</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:det(M M^(-1))}?</li><li>{m:det M*det(M^(-1))=det I=1}.</li></ol>
+      <div class="solution"><p>{m:M M^(-1)=I}, and {m:det I=1}, so {m:det M*det(M^(-1))=1}. With {m:det M=4} that gives {m:det(M^(-1))=frac(1, 4)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Finn says:</b> the inverse of the enlargement with scale factor 3 and centre the origin is the enlargement with scale factor {m:-3}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="An enlargement with scale factor 3 followed by one with scale factor -3 has scale factor -9, which is not the identity. The inverse has scale factor 1 over 3.">Nothing: the inverse always has the opposite sign</li>
+        <li data-why="Enlarging twice by 3 gives scale factor 9, which is not the identity. The inverse shrinks by a factor of 3.">The inverse is the same enlargement, with scale factor 3</li>
+        <li data-correct>The inverse has scale factor {m:frac(1, 3)}, because {m:3*frac(1, 3)=1}</li>
+      </ul>
+      <ol class="ladder"><li>What undoes an enlargement by a factor of 3?</li><li>The two scale factors multiply to give 1.</li></ol>
+      <div class="solution"><p>The inverse of {m:mat(3, 0; 0, 3)} is {m:mat(frac(1, 3), 0; 0, frac(1, 3))}, the enlargement with scale factor {m:frac(1, 3)}. Finn&rsquo;s {m:-3} would turn the plane the other way up and make it bigger.</p></div>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="1/5, 1/5 | -3/5, 2/5" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(2, -1; 3, 1)}. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>Start with the determinant.</li><li>{m:dmat(2, -1; 3, 1)=2*1-(-1)*3=2-(-3)=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 1 | -3, 2">You left out the division by the determinant, {m:5}. Divide every entry by {m:5}.</li>
+        <li data-if="1/5, -1/5 | 3/5, 2/5">You swapped the main diagonal but did not change the signs of {m:-1} and {m:3}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, -1; 3, 1)=2*1-(-1)*3=2-(-3)=5}. {m:M^(-1)=frac(1, 5)mat(1, 1; -3, 2)=mat(frac(1, 5), frac(1, 5); -frac(3, 5), frac(2, 5))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The matrix {m:mat(k, 5; 4, 10)} has no inverse. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is {m:10k-20}.</li><li>Set it equal to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You wrote {m:10k+20=0}. The determinant is {m:k*10-5*4=10k-20}, so {m:10k=20}.</li>
+      </ul>
+      <div class="solution"><p>{m:10k-20=0} gives {m:k=2}. Check: {m:dmat(2, 5; 4, 10)=2*10-5*4=20-20=0}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these transformations is its own inverse?</p>
+      <ul class="options">
+        <li data-correct>The reflection in the line {m:y=-x}</li>
+        <li data-why="Two quarter turns make a half turn, not no turn at all. The inverse is the quarter turn the other way.">The rotation through {m:90deg} anticlockwise about the origin</li>
+        <li data-why="Two enlargements by 2 make an enlargement by 4. The inverse has scale factor one half.">The enlargement with scale factor 2 and centre the origin</li>
+      </ul>
+      <ol class="ladder"><li>Do the transformation twice. Do you get back to the start?</li><li>Think about a reflection.</li></ol>
+      <div class="solution"><p>Reflecting twice puts every point back where it started. The matrix is {m:mat(0, -1; -1, 0)}, and {m:mat(0, -1; -1, 0)mat(0, -1; -1, 0)=mat(1, 0; 0, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Find {m:det M} for {m:M=mat(1, 2, 1; 3, 1, 0; 0, 1, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row. The pieces go plus, minus, plus.</li><li>The minors along the top row are {m:1}, {m:3} and {m:3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You added the middle piece in place of taking it away. The pieces go plus, minus, plus: {m:1*1-2*3+1*3=1-6+3=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2, 1; 3, 1, 0; 0, 1, 1)=1*1-2*3+1*3=1-6+3=-2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:M=mat(1, 2; 2, 5)} sends the point {m:P} to {m:(4, 9)}. Find the x-coordinate of {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>{m:P=M^(-1)mat(4; 9)}.</li><li>{m:M^(-1)=mat(5, -2; -2, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">You applied {m:M} to {m:(4, 9)}. {m:M} sent {m:P} to {m:(4, 9)}, so you need {m:M^(-1)} applied to {m:(4, 9)}.</li>
+        <li data-if="1">That is the y-coordinate of {m:P}. The x-coordinate is the top number.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2; 2, 5)=1*5-2*2=5-4=1}. {m:mat(5, -2; -2, 1)mat(4; 9)=mat(5*4+(-2)*9; (-2)*4+1*9)=mat(2; 1)}. The x-coordinate is 2.</p></div>
+    </div>
+
+    <div class="q" data-answers="0, -1 | -1, 0" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Write down the matrix of the inverse of the reflection in the line {m:y=-x}, which has matrix {m:mat(0, -1; -1, 0)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>A reflection undoes itself.</li><li>The inverse is the same matrix.</li></ol>
+      <ul class="wrong">
+        <li data-if="0, 1 | 1, 0">That is the matrix of the reflection in the line {m:y=x}. A reflection is its own inverse, so the answer is the matrix you were given.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(0, -1; -1, 0)=0*0-(-1)*(-1)=0-1=-1}. {m:M^(-1)=-mat(0, 1; 1, 0)=mat(0, -1; -1, 0)}. The inverse is the matrix itself.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1/5" data-mode="value">
+      <p class="qtext">{m:det M=-5}. Find {m:det(M^(-1))}. Type a fraction or a decimal.</p>
+      <ol class="ladder"><li>{m:det(M^(-1))=frac(1, det M)}.</li><li>Divide 1 by {m:-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/5">You lost the sign. The determinants multiply to 1, and {m:-5*frac(1, 5)=-1}, so the answer is negative.</li>
+        <li data-if="-5">That is {m:det M}. The determinant of the inverse is 1 divided by it.</li>
+      </ul>
+      <div class="solution"><p>{m:det(M^(-1))=frac(1, -5)=-frac(1, 5)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="9, -3 | -1, 1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:A=mat(1, 1; 2, 3)} and {m:B=mat(3, 0; 1, 2)}. Find {m:X} when {m:X A=B}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:A^(-1)} on the right.</li><li>{m:A^(-1)=mat(3, -1; -2, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8, -2 | -5, 2">You put {m:A^(-1)} on the left: {m:A^(-1) B}. In {m:X A=B} the inverse goes on the right of both sides, so {m:X=B A^(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 1; 2, 3)=1*3-1*2=3-2=1}. {m:A^(-1)=mat(3, -1; -2, 1)}. {m:X=B A^(-1)=mat(3, 0; 1, 2)mat(3, -1; -2, 1)=mat(9, -3; -1, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:M=mat(k, 4; 3, 6)} has no inverse. What is {m:k}?</p>
+      <ul class="options">
+        <li data-why="With k=-2 the determinant is -2*6-4*3=-24, which is not 0.">{m:k=-2}</li>
+        <li data-correct>{m:k=2}</li>
+        <li data-why="With k=4 the determinant is 4*6-4*3=12, which is not 0.">{m:k=4}</li>
+      </ul>
+      <ol class="ladder"><li>The determinant is {m:6k-12}.</li><li>Set it equal to 0.</li></ol>
+      <div class="solution"><p>{m:6k-12=0} gives {m:k=2}. Check: {m:dmat(2, 4; 3, 6)=2*6-4*3=12-12=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-4/3" data-mode="value">
+      <p class="qtext">Find the bottom left entry of {m:M^(-1)} for {m:M=mat(5, 3; 4, 3)}. Type the number (a fraction is fine).</p>
+      <ol class="ladder"><li>The inverse is {m:frac(1, det M)mat(d, -b; -c, a)}.</li><li>The determinant is {m:3}. The bottom left entry of {m:mat(d, -b; -c, a)} is {m:-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">You swapped the main diagonal but did not change the signs of {m:3} and {m:4}. The other two entries change sign.</li>
+        <li data-if="-4">You left out the division by the determinant, {m:3}. Divide every entry by {m:3}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(5, 3; 4, 3)=5*3-3*4=15-12=3}. {m:M^(-1)=frac(1, 3)mat(3, -3; -4, 5)=mat(1, -1; -frac(4, 3), frac(5, 3))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:M=mat(2, k; 3, -2)} satisfies {m:M^(-1)=M}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:M^(-1)=M} means {m:M^2=I}.</li><li>The top left entry of {m:M^2} is {m:2*2+k*3=4+3k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">With {m:k=1} the top left entry of {m:M^2} is {m:4+3=7}, not 1. You need {m:4+3k=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:4+3k=1} gives {m:3k=-3} and {m:k=-1}. Check: {m:mat(2, -1; 3, -2)mat(2, -1; 3, -2)=mat(1, 0; 0, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1, 3 | 2, -5" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">Find the inverse of {m:M=mat(5, 3; 2, 1)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Start with the determinant.</li><li>{m:dmat(5, 3; 2, 1)=5*1-3*2=5-6=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, -3 | -2, 5">You took the determinant the wrong way round, as {m:1} in place of {m:-1}, so every entry has the wrong sign.</li>
+        <li data-if="-1, -3 | -2, -5">You swapped the main diagonal but did not change the signs of {m:3} and {m:2}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(5, 3; 2, 1)=5*1-3*2=5-6=-1}. {m:M^(-1)=-mat(1, -3; -2, 5)=mat(-1, 3; 2, -5)}.</p></div>
+    </div>
+
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <p><b>Question 1.</b> {m:M=mat(3, 1; 5, 2)} and {m:N=mat(1, 2; 0, 1)}.</p>
+    <div class="q" data-answers="1" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find {m:det M}. Type only the number.</p>
+      <ol class="ladder"><li>{m:a d=3*2} and {m:b c=1*5}.</li><li>Take {m:b c} away from {m:a d}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the products. The determinant takes {m:1*5=5} away from {m:3*2=6}.</li>
+        <li data-if="-1">You took the main diagonal away from the other one. It is the other way round: {m:6-5}, not {m:5-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, 1; 5, 2)=3*2-1*5=6-5=1}.</p><ul class="markscheme"><li><b>B1</b> for {m:1}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="2, -1 | -5, 3" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:M^(-1)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>The determinant is 1, from part (a).</li><li>Swap {m:3} and {m:2}, and change the signs of {m:1} and {m:5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, -1 | -5, 2">You left {m:3} and {m:2} where they were. The inverse swaps the two numbers on the main diagonal.</li>
+        <li data-if="2, 1 | 5, 3">You swapped the main diagonal but did not change the signs of {m:1} and {m:5}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:M^(-1)=mat(2, -1; -5, 3)=mat(2, -1; -5, 3)}.</p><ul class="markscheme"><li><b>M1</b> for swapping the diagonal and changing the signs of the other two entries</li><li><b>A1</b> for {m:mat(2, -1; -5, 3)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="12, -7 | -5, 3" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:(M N)^(-1)}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>Either find {m:M N} and invert it, or use {m:N^(-1) M^(-1)}.</li><li>{m:N^(-1)=mat(1, -2; 0, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -5 | -5, 13">You multiplied the inverses in the order {m:M^(-1) N^(-1)}. The order reverses: {m:(M N)^(-1)=N^(-1) M^(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:M N=mat(3, 1; 5, 2)mat(1, 2; 0, 1)=mat(3, 7; 5, 12)}. {m:dmat(3, 7; 5, 12)=3*12-7*5=36-35=1}. {m:(M N)^(-1)=mat(12, -7; -5, 3)=mat(12, -7; -5, 3)}. Using the other method: {m:N^(-1) M^(-1)=mat(1, -2; 0, 1)mat(2, -1; -5, 3)=mat(12, -7; -5, 3)}.</p><ul class="markscheme"><li><b>M1</b> for {m:M N} found and inverted, or for {m:N^(-1) M^(-1)} in this order</li><li><b>A1</b> for {m:mat(12, -7; -5, 3)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Show that {m:det(M N)=1} without finding {m:M N}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use your answer to part (a).</li><li>{m:det(M N)=det M*det N}.</li></ol>
+      <div class="solution"><p>{m:det M=1} from part (a). {m:det N=1*1-2*0=1-0=1}. So {m:det(M N)=det M*det N=1*1=1}.</p><ul class="markscheme"><li><b>M1</b> for using {m:det(M N)=det M*det N}</li><li><b>A1</b> for {m:det M=1} and {m:det N=1}, so {m:det(M N)=1*1=1}</li></ul></div>
+    </div>
+
+    <p><b>Question 2.</b> {m:A=mat(k, 4; 1, k)}, where {m:k} is a constant.</p>
+    <div class="q" data-answers="2, -2;-2, 2;2 or -2;-2 or 2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(e)</b> [2 marks] {m:A} has no inverse. Find the two possible values of {m:k}. Type them with a comma between, in either order.</p>
+      <ol class="ladder"><li>{m:det A=k*k-4*1=k^2-4}.</li><li>Set it equal to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="4, -4;-4, 4">You gave {m:k^2=4} in place of {m:k}. {m:k^2-4=0} means {m:k} is a square root of 4, so {m:k=2} or {m:k=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:k^2-4=0} gives {m:(k-2)(k+2)=0}, so {m:k=2} or {m:k=-2}.</p><ul class="markscheme"><li><b>M1</b> for {m:k^2-4=0}</li><li><b>A1</b> for {m:k=2} and {m:k=-2}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="3/5, -4/5 | -1/5, 3/5" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(f)</b> [2 marks] Find {m:A^(-1)} when {m:k=3}. Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>When {m:k=3}, {m:A=mat(3, 4; 1, 3)}.</li><li>{m:dmat(3, 4; 1, 3)=3*3-4*1=9-4=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, -4 | -1, 3">You left out the division by the determinant, {m:5}. Divide every entry by {m:5}.</li>
+        <li data-if="3/5, 1/5 | 4/5, 3/5">You swapped {m:4} and {m:1} in place of changing their signs. They stay where they are, and each changes sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, 4; 1, 3)=3*3-4*1=9-4=5}. {m:A^(-1)=frac(1, 5)mat(3, -4; -1, 3)=mat(frac(3, 5), -frac(4, 5); -frac(1, 5), frac(3, 5))}.</p><ul class="markscheme"><li><b>M1</b> for the determinant {m:5}, and the swapped matrix {m:mat(3, -4; -1, 3)}</li><li><b>A1</b> for each entry divided by 5</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(g)</b> [2 marks] When {m:k=3}, the transformation with matrix {m:A} maps a region {m:R} onto a region of area 35. Show that the area of {m:R} is 7. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The area scale factor is {m:abs(det A)}.</li><li>Use the determinant from part (f).</li></ol>
+      <div class="solution"><p>{m:det A=3*3-4*1=5}, so the area is multiplied by 5. The area of {m:R} times 5 is 35, so the area of {m:R} is {m:35/5=7}.</p><ul class="markscheme"><li><b>M1</b> for using {m:det A=5} as the area scale factor</li><li><b>A1</b> for {m:35/5=7}</li></ul></div>
+    </div>
+
+    <p><b>Question 3.</b> {m:P} is the rotation through {m:90deg} anticlockwise about the origin. {m:Q} is the enlargement with scale factor 2 and centre the origin.</p>
+    <div class="q" data-answers="0, -2 | 2, 0" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(h)</b> [2 marks] Find the matrix of the transformation {m:P} followed by {m:Q}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>{m:P=mat(0, -1; 1, 0)} and {m:Q=mat(2, 0; 0, 2)}.</li><li>&ldquo;{m:P} then {m:Q}&rdquo; is {m:Q P}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0, 2 | -2, 0">That is {m:P} the other way, a rotation through {m:90deg} clockwise, followed by {m:Q}. {m:P} sends {m:(1, 0)} to {m:(0, 1)}.</li>
+        <li data-if="0, -1 | 1, 0">You left out the enlargement. Every entry of the rotation matrix is multiplied by 2.</li>
+      </ul>
+      <div class="solution"><p>{m:Q P=mat(2, 0; 0, 2)mat(0, -1; 1, 0)=mat(0, -2; 2, 0)}.</p><ul class="markscheme"><li><b>M1</b> for {m:Q P} in this order, with {m:P=mat(0, -1; 1, 0)} and {m:Q=mat(2, 0; 0, 2)}</li><li><b>A1</b> for {m:mat(0, -2; 2, 0)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="0, 1/2 | -1/2, 0" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(i)</b> [2 marks] Find the matrix of the transformation that undoes the one in part (h). Give each entry in its simplest form.</p>
+      <ol class="ladder"><li>Find the inverse of {m:mat(0, -2; 2, 0)}.</li><li>{m:dmat(0, -2; 2, 0)=0*0-(-2)*2=0-(-4)=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0, 2 | -2, 0">You left out the division by the determinant, {m:4}. Divide every entry by {m:4}.</li>
+        <li data-if="0, -1/2 | 1/2, 0">You swapped the main diagonal but did not change the signs of {m:-2} and {m:2}. The other two entries change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(0, -2; 2, 0)=0*0-(-2)*2=0-(-4)=4}. {m:(Q P)^(-1)=frac(1, 4)mat(0, 2; -2, 0)=mat(0, frac(1, 2); -frac(1, 2), 0)}.</p><ul class="markscheme"><li><b>M1</b> for the determinant {m:4}, and the swapped matrix</li><li><b>A1</b> for {m:mat(0, frac(1, 2); -frac(1, 2), 0)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(j)</b> [2 marks] Describe the transformation with the matrix you found in part (i), as a rotation followed by an enlargement. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take the factor {m:frac(1, 2)} out of the matrix.</li><li>{m:mat(0, frac(1, 2); -frac(1, 2), 0)=frac(1, 2)mat(0, 1; -1, 0)}.</li></ol>
+      <div class="solution"><p>{m:mat(0, frac(1, 2); -frac(1, 2), 0)=frac(1, 2)mat(0, 1; -1, 0)}. The matrix {m:mat(0, 1; -1, 0)} is the rotation through {m:90deg} clockwise about the origin, and the factor {m:frac(1, 2)} is an enlargement with scale factor {m:frac(1, 2)} and centre the origin. This is the inverse of {m:Q P}: it undoes the enlargement and the rotation.</p><ul class="markscheme"><li><b>B1</b> for a rotation through {m:90deg} clockwise about the origin</li><li><b>B1</b> for an enlargement with scale factor {m:frac(1, 2)} and centre the origin</li></ul></div>
+    </div>
+
+    <p><b>Question 4.</b> {m:A=mat(2, 1; 3, 2)} and {m:B=mat(1, 4; 2, 5)}.</p>
+    <div class="q" data-answers="0, 3 | 1, -2" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(k)</b> [2 marks] Find the matrix {m:X} such that {m:A X=B}. Type the matrix in the grid.</p>
+      <ol class="ladder"><li>{m:X=A^(-1) B}.</li><li>{m:A^(-1)=mat(2, -1; -3, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10, 7 | -11, 8">You put {m:A^(-1)} on the right: {m:B A^(-1)}. In {m:A X=B} the inverse goes on the left of both sides, so {m:X=A^(-1) B}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 1; 3, 2)=2*2-1*3=4-3=1}. {m:X=A^(-1) B=mat(2, -1; -3, 2)mat(1, 4; 2, 5)=mat(0, 3; 1, -2)}.</p><ul class="markscheme"><li><b>M1</b> for {m:X=A^(-1) B} with {m:A^(-1)} on the left</li><li><b>A1</b> for {m:mat(0, 3; 1, -2)}</li></ul></div>
+    </div>
+
+    <p><b>Question 5.</b> {m:C=mat(1, 1, 0; 2, 1, 3; 0, 1, 2)} and {m:D=mat(1, 2, 3; 0, 1, 4; 1, 3, 7)}.</p>
+    <div class="q" data-answers="-5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(l)</b> [2 marks] Find {m:det C}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row. The pieces go plus, minus, plus.</li><li>The minors along the top row are {m:-1}, {m:4} and {m:2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You added the middle piece in place of taking it away. The pieces go plus, minus, plus: {m:1*(-1)-1*4+0*2=-1-4+0=-5}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 1, 0; 2, 1, 3; 0, 1, 2)=1*(-1)-1*4+0*2=-1-4+0=-5}.</p><ul class="markscheme"><li><b>M1</b> for a correct expansion with the signs plus, minus, plus</li><li><b>A1</b> for {m:-5}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-3/5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(m)</b> [2 marks] Find the entry in row 1, column 3 of {m:C^(-1)}. Type the number (a fraction is fine).</p>
+      <ol class="ladder"><li>Row 1, column 3 of the inverse is the cofactor of row 3, column 1, divided by {m:det C}.</li><li>The minor of row 3, column 1 is {m:dmat(1, 0; 1, 3)=1*3-0*1=3-0=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2/5">You used the cofactor in row 1, column 3. The transpose moves it: the entry of the inverse in row 1, column 3 comes from the cofactor in row 3, column 1.</li>
+        <li data-if="3">You left out the division by the determinant, {m:-5}.</li>
+      </ul>
+      <div class="solution"><p>The minor of row 3, column 1 is {m:dmat(1, 0; 1, 3)=1*3-0*1=3-0=3}. The sign for row 3, column 1 is plus, so the cofactor is {m:3}. The entry is {m:3/(-5)=-frac(3, 5)}.</p><ul class="markscheme"><li><b>M1</b> for the cofactor {m:3} from row 3, column 1, and division by {m:det C}</li><li><b>A1</b> for {m:-frac(3, 5)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(n)</b> [2 marks] Show that {m:D} has no inverse. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>A matrix has no inverse when its determinant is 0.</li><li>Either expand along the top row, or look at the rows.</li></ol>
+      <div class="solution"><p>{m:dmat(1, 2, 3; 0, 1, 4; 1, 3, 7)=1*(1*7-4*3)-2*(0*7-4*1)+3*(0*3-1*1)=1*(-5)-2*(-4)+3*(-1)=-5+8-3=0}, so {m:D} has no inverse. (Row 3 is row 1 plus row 2, so the determinant is 0 without any expansion.)</p><ul class="markscheme"><li><b>M1</b> for a correct expansion, or for noticing that row 3 is row 1 plus row 2</li><li><b>A1</b> for {m:det D=0}, with the conclusion that {m:D} has no inverse</li></ul></div>
+    </div>
+
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the 2 by 2 formula works.</b> Multiply {m:mat(a, b; c, d)} by the swapped matrix {m:mat(d, -b; -c, a)}. The top left entry is {m:a d+b(-c)=a d-b c}. The top right entry is {m:a(-b)+b a=0}. The bottom left is {m:c d+d(-c)=0}. The bottom right is {m:c(-b)+d a=a d-b c}. So the product is {m:(a d-b c)} times the identity matrix, and dividing by {m:a d-b c} gives exactly {m:I}.</li>
+      <li><b>Why a determinant of 0 means no inverse.</b> The formula would divide by 0. In pictures, a matrix with determinant 0 squashes the plane onto a line, so different points land on the same place, and an inverse would have to send that one place back to two different points.</li>
+      <li><b>Why the order reverses.</b> {m:A B} means &ldquo;{m:B}, then {m:A}&rdquo;. The last thing done must be the first thing undone, so you undo {m:A} first and then {m:B}: {m:B^(-1) A^(-1)}. Check it: {m:(A B)(B^(-1) A^(-1))=A(B B^(-1))A^(-1)=A I A^(-1)=A A^(-1)=I}.</li>
+      <li><b>Why {m:A^(-1)} goes on the same side.</b> In {m:A X=B}, {m:A} is next to {m:X} on its left. {m:A^(-1) A=I} only works when the two are side by side, so you multiply on the left. Matrices do not commute, so putting {m:A^(-1)} on the right instead gives a different matrix.</li>
+      <li><b>Why the 3 by 3 method works.</b> Multiply {m:M} by the transpose of its matrix of cofactors. Each entry on the diagonal is a row of {m:M} times its own cofactors, which is the determinant expanded along that row, so it equals {m:det M}. Each other entry is a row of {m:M} times the cofactors of a different row, which is the determinant of a matrix with two equal rows, so it is 0. The product is {m:det M} times {m:I}, and dividing by {m:det M} gives {m:I}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Not swapping the two numbers on the main diagonal, or swapping them and also changing their signs. Only the other two entries change sign.</li>
+      <li>Forgetting to divide by the determinant, or dividing by its opposite. Find {m:a d-b c} first and keep its sign.</li>
+      <li>Writing {m:M^(-1)} as {m:frac(1, M)}. You cannot divide by a matrix. The {m:-1} means the matrix that undoes {m:M}.</li>
+      <li>Trying to find an inverse when the determinant is 0.</li>
+      <li>Writing {m:(A B)^(-1)=A^(-1) B^(-1)}. The order reverses: {m:(A B)^(-1)=B^(-1) A^(-1)}.</li>
+      <li>Putting {m:A^(-1)} on the wrong side when solving {m:A X=B} or {m:X A=B}.</li>
+      <li>Leaving out the transpose in the 3 by 3 method, or forgetting the chequerboard of signs.</li>
+      <li>Giving one value of {m:k} when the determinant gives a quadratic with two roots.</li>
+      <li>Typing a matrix answer with a fraction in front of the grid, or a sum inside a box. Work out every entry.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="matrix-inverses">
+      <li><label><input type="checkbox"> find the inverse of a 2 by 2 matrix using the formula, and check it by multiplying</label></li>
+      <li><label><input type="checkbox"> give the inverse when the determinant is not 1, and when it is negative</label></li>
+      <li><label><input type="checkbox"> say that a matrix with determinant 0 has no inverse, and find an unknown that makes this happen</label></li>
+      <li><label><input type="checkbox"> use {m:(A B)^(-1)=B^(-1) A^(-1)}, and solve {m:A X=B} and {m:X A=B}</label></li>
+      <li><label><input type="checkbox"> write down the inverse of a reflection, rotation, enlargement or stretch, and find the point that was sent to a given image</label></li>
+      <li><label><input type="checkbox"> find the inverse of a 3 by 3 matrix by minors, cofactors, transpose and division</label></li>
+      <li><label><input type="checkbox"> solve problems with unknowns, areas, products and transformations</label></li>
+      <li><label><input type="checkbox"> work from an inverse back to the matrix, or to an unknown in it</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
