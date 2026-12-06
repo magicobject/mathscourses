@@ -20,6 +20,8 @@ const math = (shorthand: string) => execFileSync(process.execPath, ['--input-typ
 const OPTIONS = ['frac(1, 2)', '"Re"(z)>2', '"Im"(z)=3', '"arg"~z=frac(pi, 4)', 'frac(n(n+1), 2)', 'x^2+1',
   'sqrt(2)', 'root(3, x+1)', 'mat(1, 2; 3, 4)', 'u_(n+1)=u_n+2', 'frac(1+frac(1, 2), 3)', 'frac(frac(1, 2), frac(3, 4))'];
 const MIXED_OPTIONS = ['It is frac(3, 4)', 'It is sqrt(2) or frac(1, 2)'];
+// An author's own spoken form (hidden text for a screen reader, the maths hidden from it) is already named: leave it be.
+const SPOKEN_OPTION = `<span class="sr-only">y equals x</span><span aria-hidden="true">${'MATH'}</span>`;
 const WRONG_OPTION_INDEX = 1;
 const mixed = (shorthand: string) => shorthand.replace(/^(It is )?(.*)$/, (_all, lead = '', rest) => `${lead}${rest.split(' or ').map(math).join(' or ')}`);
 const DEMO = `<section class="ckw"><div class="wrap narrow">
@@ -28,6 +30,7 @@ const DEMO = `<section class="ckw"><div class="wrap narrow">
     <ul class="options">
       <li data-correct>${math(OPTIONS[0])}</li>
       ${OPTIONS.slice(1).map((option) => `<li data-why="No.">${math(option)}</li>`).join('\n')}
+      <li data-why="No.">${SPOKEN_OPTION.replace('MATH', math('y=x'))}</li>
       ${MIXED_OPTIONS.map((option) => `<li data-why="No.">${mixed(option)}</li>`).join('\n')}
     </ul>
     <ol class="ladder"><li>Look.</li></ol>
@@ -75,18 +78,26 @@ test('a maths-only option still says "incorrect" in its name after a wrong click
   expect(results.violations.map((v) => v.id)).toEqual([]);
 });
 
+test('an option with its own spoken form keeps that name', async ({ page }) => {
+  await openDemo(page);
+  const option = page.locator('.mc-option').nth(OPTIONS.length);
+  await expect(option).toHaveAccessibleName('y equals x');
+  await option.click();
+  await expect(option).toHaveAccessibleName(/^y equals x.*incorrect/);
+});
+
 test('a mixed option is named with its maths read out, drawn text first', async ({ page }) => {
   await openDemo(page);
   const options = page.locator('.mc-option');
-  const first = options.nth(OPTIONS.length);
+  const first = options.nth(OPTIONS.length + 1);
   await expect(first).toHaveAccessibleName(/3\/4/);
   await expect(first).toHaveAccessibleName(/^It is /);
-  await expect(options.nth(OPTIONS.length + 1)).toHaveAccessibleName(/1\/2/);
+  await expect(options.nth(OPTIONS.length + 2)).toHaveAccessibleName(/1\/2/);
 });
 
 test('a mixed option still says "incorrect" after a wrong click', async ({ page }) => {
   await openDemo(page);
-  const option = page.locator('.mc-option').nth(OPTIONS.length);
+  const option = page.locator('.mc-option').nth(OPTIONS.length + 1);
   await option.click();
   await expect(option).toHaveAccessibleName(/incorrect/);
   await expect(option).toHaveAccessibleName(/3\/4/);

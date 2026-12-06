@@ -319,7 +319,8 @@ export function enhanceQuestion(q, index) {
       if (!plain.textContent.trim()) {
         const alt = [...btn.querySelectorAll('math[alttext]')].map((m) => m.getAttribute('alttext')).join(' ');
         if (alt) btn.setAttribute('aria-label', mathOptionName(btn.textContent, alt));
-      } else if (btn.querySelector('math[alttext]')) {
+      } else if (btn.querySelector('math[alttext]') && !btn.querySelector('.sr-only, [aria-hidden="true"]')) {
+        // (An option with its own hidden spoken form, as some A-level ones have, is named by that: left as it is.)
         // Words and maths together: name it from the words, with each formula read out in place after its drawn text.
         btn.setAttribute('aria-label', mixedOptionName(optionParts(btn)));
       }
