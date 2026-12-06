@@ -122,6 +122,7 @@ const CHECKS: Check[] = [
   // ----- 1. the two identities -----
   { find: 'sin theta=0.6 and cos theta=0.8. Find tan theta', answer: String(clean(0.6 / 0.8)), slips: [{ value: String(0.8 / 0.6), says: /divided the cosine by the sine/ }, { value: String(clean(0.6 * 0.8)), says: /multiplied the sine and the cosine/ }] },
   { find: 'work out sin^2(20deg)+cos^2(20deg)', answer: String(clean(S(20) ** 2 + C(20) ** 2)), slips: [{ value: String(t3(S(20) + C(20))), says: /added sin\(20deg\) and cos\(20deg\) without squaring/ }] },
+  { find: 'Work out sin^2(150deg)+cos^2(150deg)', answer: String(clean(S(150) ** 2 + C(150) ** 2)), slips: [{ value: String(t3(S(150) + C(150))), says: /added sin\(150deg\) and cos\(150deg\) without squaring/ }] },
   { find: 'sin(135deg)=0.707 and cos(135deg)=-0.707', answer: String(clean(t3(S(135)) / t3(C(135)))), slips: [{ value: '1', says: /size but not the sign/ }] },
   // ----- 2. finding the other values -----
   { find: 'acute and sin theta=0.8', answer: String(clean(Math.sqrt(1 - 0.8 ** 2))), slips: [{ value: String(clean(1 - 0.8 ** 2)), says: /That is cos\^2 theta/ }, { value: String(clean(1 - 0.8)), says: /1-0.8.*squares/ }] },
@@ -295,7 +296,9 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(angles.every((a) => close(S(a) / T(a), 1))).toBe(false);
   expect(T(60) * S(60)).toBeCloseTo(1.5, 9);
   expect(S(60) / T(60)).toBeCloseTo(0.5, 9);
-  expect(correctText('Which statement is true for every angle')).toBe('tan x cos x = sin x');
+  expect(close(T(60) * C(60), S(60))).toBe(true); // tan x cos x = sin x holds at 60 degrees
+  expect(S(90) ** 2 + C(90) ** 2).toBeCloseTo(1, 12); // sin^2 + cos^2 = 1 holds at 90 degrees
+  expect(correctText('Two of these are identities and one is not')).toBe('sin x / tan x = 1 fails at x = 60 degrees, where the left side is 0.5');
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
@@ -913,4 +916,24 @@ test('the ways a student types a list of angles are accepted, and one angle alon
   const key = ['30 or 150'];
   for (const typed of ['30 or 150', '150 or 30', '30, 150', '30,150', '30 150', 'x=30 or x=150', '30°, 150°', '150 and 30', '30 and 150']) expect(matches(typed, key, 'value'), typed).toBe(true);
   for (const typed of ['30', '150', '30 or 151', '30 or 150 or 210', '']) expect(matches(typed, key, 'value'), typed).toBe(false);
+});
+
+test('the identity wording names the exception at 90 degrees, and the old phrase is left only in the Q56 stem', () => {
+  const lead = /<p class="lead">([\s\S]*?)<\/p>/.exec(SOURCE)?.[1] ?? '';
+  const exactWording = 'true for every angle, except angles where one side has no value, such as 90' + DEG + ' where tan has no value';
+  expect(plain(lead)).toContain(exactWording);
+  expect(SOURCE).toContain('An {term:trigonometric-identity|identity} is true for every angle, except angles where one side has no value, such as 90&deg; where tan has no value.');
+  expect(SOURCE).not.toContain('both sides have a value');
+});
+
+test('Q50: the correct option is the short form, 195 and 255 with no reason clause', () => {
+  expect(SOURCE).toContain('<li data-correct>Two more solutions, 195&deg; and 255&deg;</li>');
+  expect(SOURCE).not.toContain('because 2x runs up to 720');
+});
+
+test('Q59: the first ladder rung asks for a quadratic in sin x and does not give the equation it should reach', () => {
+  const q59 = questions().find((q) => q.plain.includes('cos^2 x+sin x-5=0'));
+  expect(q59).toBeDefined();
+  expect(q59?.hints.join(' | ')).not.toContain('6 sin^2 x-sin x-1');
+  expect(q59?.hints).toContain('Rearrange into a quadratic in sin x, then factorise it.');
 });
