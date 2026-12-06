@@ -16,7 +16,7 @@ export const TERMS = [
     id: 'continuous-function', term: 'Continuous function', strand: 'al-numerical', level: 'Y2',
     def: 'A function whose graph on an interval has no gaps or jumps, so you can draw it without lifting your pen.',
     example: [
-      '{m:f(x)=x^2-3} is continuous for every x. {m:f(x)=sin x} and {m:f(x)=e^x} are continuous too.',
+      '{m:f(x)=x^2-3} is continuous for every x. {m:f(x)=sin(x)} and {m:f(x)=e^x} are continuous too.',
       '{m:f(x)=frac(1, x)} is not continuous on an interval that includes {m:x=0}. It has a break there.',
     ],
     watch: 'A function can be continuous on one interval and not on another. For example {m:frac(1, x)} is continuous on {m:1<=x<=2}. Always say on which interval.',
@@ -127,7 +127,7 @@ export const TERMS = [
     id: 'fixed-point', term: 'Fixed point', strand: 'al-numerical', level: 'Y2',
     def: 'A value x for which g(x) = x, so that putting it into an iterative formula gives the same value back.',
     example: [
-      'For {m:g(x)=cos x}, the fixed point is where {m:cos x=x}. That is {m:x=0.739} to 3 decimal places.',
+      'For {m:g(x)=cos(x)}, the fixed point is where {m:cos(x)=x}. That is {m:x=0.739} to 3 decimal places.',
       'On a graph, it is where {m:y=g(x)} crosses the line {m:y=x}. The root you want is the x-coordinate of that crossing.',
     ],
     watch: 'A fixed point exists whether or not the iteration finds it. An iteration finds the fixed point only if the iteration converges (see {term:convergent-iteration}).',
@@ -139,7 +139,7 @@ export const TERMS = [
     id: 'convergent-iteration', term: 'Convergence', strand: 'al-numerical', level: 'Y2',
     def: 'When the values given by an iteration get closer and closer to one number, called the limit.',
     example: [
-      '{m:x_(n+1)=cos x_n} from {m:x_0=0.2}: the values go 0.98, 0.56, 0.85, 0.66, 0.79 &hellip; and settle on 0.739. This is convergence.',
+      '{m:x_(n+1)=cos(x_n)} from {m:x_0=0.2}: the values go 0.98, 0.56, 0.85, 0.66, 0.79 &hellip; and settle on 0.739. This is convergence.',
       'The limit {m:L} satisfies {m:L=g(L)}. That is how you can find the exact limit or check it.',
     ],
     watch: 'Convergence is a property of the iteration and the starting value. Start close enough to the limit. Then the iteration is sure to converge when the gradient of {m:g} at the limit is between &minus;1 and 1 (see {term:gradient-test}, which only OCR A asks for). If that gradient is exactly 1 or &minus;1, this test cannot tell you. If the gradient is positive, the values approach from one side, as in a {term:staircase-diagram}. If it is negative, the values go either side of the limit, as in a {term:cobweb-diagram}.',
@@ -175,7 +175,7 @@ export const TERMS = [
     def: 'A graph of y = g(x) and y = x that shows an iteration spiralling in towards (or out from) a fixed point, with the values alternating either side of the fixed point.',
     example: [
       'It is drawn in the same way as a {term:staircase-diagram}: up or down to the curve, across to the line {m:y=x}, and repeat.',
-      'For {m:g(x)=cos x}, the lines spiral inwards to the fixed point {m:x=0.739}. The values are 0.98, 0.56, 0.85, 0.66, 0.79 &hellip; (above, below, above, below).',
+      'For {m:g(x)=cos(x)}, the lines spiral inwards to the fixed point {m:x=0.739}. The values are 0.98, 0.56, 0.85, 0.66, 0.79 &hellip; (above, below, above, below).',
     ],
     watch: 'A cobweb appears when the curve slopes downwards at the fixed point (negative gradient). A spiral that closes in means convergence; a spiral that opens out means divergence.',
     see: ['staircase-diagram', 'convergent-iteration', 'divergent-iteration', 'fixed-point'],
