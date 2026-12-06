@@ -30,14 +30,16 @@ const LETTER_ANGLE = String.raw`\d*(?:[a-z]x|[a-zA-Z])(?![a-zA-Z])`;
 const ANGLE_AFTER_GAP = String.raw`[0-9(\u03b8\u2212-]|${GREEK_ANGLE}|${LETTER_ANGLE}`;
 
 // What may come directly after a power, with no gap.
-const ANGLE_AFTER_POWER = String.raw`[0-9\u03b8]|&theta;|${GREEK_ANGLE}|[a-z]?x\b`;
+const ANGLE_AFTER_POWER = String.raw`[0-9\u03b8]|&theta;|${GREEK_ANGLE}|${LETTER_ANGLE}`;
 
 // The unbracketed forms, one alternative each: with a gap, with a power and no gap, and theta with no gap.
+// A letter just before the function stops "sin" matching inside "arcsin", while a digit before it (7cos t, 2sin x) is
+// still checked: a leading \b missed those.
 const UNBRACKETED_TRIG = new RegExp(
   [
-    String.raw`\b${TRIG_FUNCTION}${POWER}?${GAP}(?=${ANGLE_AFTER_GAP})`,
-    String.raw`\b${TRIG_FUNCTION}${POWER}(?=${ANGLE_AFTER_POWER})`,
-    String.raw`\b${TRIG_FUNCTION}(?=&theta;|\u03b8)`,
+    String.raw`(?<![A-Za-z])${TRIG_FUNCTION}${POWER}?${GAP}(?=${ANGLE_AFTER_GAP})`,
+    String.raw`(?<![A-Za-z])${TRIG_FUNCTION}${POWER}(?=${ANGLE_AFTER_POWER})`,
+    String.raw`(?<![A-Za-z])${TRIG_FUNCTION}(?=&theta;|\u03b8)`,
   ].join('|'),
   'g',
 );

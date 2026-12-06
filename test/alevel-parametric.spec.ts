@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Parametric equations page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers, by brute force (a curve is sampled and every key is
@@ -316,8 +317,8 @@ const num =(find: string, answer: string, slips: Slip[] = [], ordered = false): 
 const CHECKS: Check[] = [
   // ----- warm-up and recap -----
   num('f(t)=t^2-5 has domain', cleanStr(trough((t) => t * t - 5, -1, 4).value), [{ value: cleanStr((-1) ** 2 - 5), says: /That is f\(-1\).*left end/ }]),
-  num('cos t=0.6. Find sin t', cleanStr(Math.sqrt(1 - 0.6 ** 2)), [{ value: cleanStr(1 - 0.6 ** 2), says: /That is sin\^2 t/ }, { value: cleanStr(1 - 0.6), says: /worked out 1-cos t.*squares/ }]),
-  num('Solve cos t=0.5 for', typedList(rootsExact((t) => C(t) - 0.5, 0, 360)), [{ value: '60', says: /one solution/ }, { value: typedList([60, 180 - 60]), says: /180deg-60deg.*pair for sine/ }]),
+  num('cos(t)=0.6. Find sin(t)', cleanStr(Math.sqrt(1 - 0.6 ** 2)), [{ value: cleanStr(1 - 0.6 ** 2), says: /That is sin\^2\(t\)/ }, { value: cleanStr(1 - 0.6), says: /worked out 1-cos\(t\).*squares/ }]),
+  num('Solve cos(t)=0.5 for', typedList(rootsExact((t) => C(t) - 0.5, 0, 360)), [{ value: '60', says: /one solution/ }, { value: typedList([60, 180 - 60]), says: /180deg-60deg.*pair for sine/ }]),
   num('Solve t^2-2t-8=0', typedList(rootsExact((t) => t * t - 2 * t - 8, -50, 50)), [{ value: typedList(rootsExact((t) => t * t + 2 * t - 8, -50, 50)), says: /swapped the signs.*t=2.*not 0/ }]),
   { kind: 'alg', find: 'Make t the subject of x=3t-5', vars: ['x'], pts: [-9, -2, 0, 4, 10].map((x) => [x]), want: [-9, -2, 0, 4, 10].map((x) => roots((t) => 3 * t - 5 - x, -50, 50)[0]), slips: [{ value: '(x-5)/3', fn: (v) => (v.x - 5) / 3, says: /subtracted 5 from both sides.*add 5/ }, { value: 'x/3+5', fn: (v) => v.x / 3 + 5, says: /divided only x by 3/ }] },
   // ----- 1. points from a parameter -----
@@ -333,13 +334,13 @@ const CHECKS: Check[] = [
   { kind: 'lim', find: 'x=5t-2 and y=t^2 for 0<=t<=2. Write the limits on x', lo: rangeOf(L2e, 'x').lo, hi: rangeOf(L2e, 'x').hi, slips: [{ value: '0<=x<=2', lim: [0, 2], says: /limits on t.*Put t=0 and t=2 into x=5t-2/ }] },
   xOfY(L2f, 'x=t^2 and y=3t, for every real t', [{ value: 'y^2/3', fn: (v) => v.y ** 2 / 3, says: /squared y but not the 3/ }]),
   // ----- 3. trigonometric parameters and the circle -----
-  onCircle(L3a, 'x=7 cos t and y=7 sin t', [{ value: 'x^2+y^2=7', fn: (v) => v.x ** 2 + v.y ** 2 - 7, says: /wrote r instead of r\^2.*radius squared/ }]),
-  num('x=3+2 cos t and y=-4+2 sin t', `${clean((rangeOf(L3b, 'x').lo + rangeOf(L3b, 'x').hi) / 2)},${clean((rangeOf(L3b, 'y').lo + rangeOf(L3b, 'y').hi) / 2)}`, [{ value: '-3,4', says: /changed the signs.*x-a\)\^2/ }], true),
-  num('x=2+5 sin t and y=-3+5 cos t', `${clean(L3c.x(0))},${clean(L3c.y(0))}`, [{ value: `${clean(2 + 5 * C(0))},${clean(-3 + 5 * S(0))}`, says: /cos in the equation for x and sin in the equation for y/ }], true),
-  yOfX(L3d, 'x=3 sin t and y=9 cos^2 t', [{ value: '9-9x^2', fn: (v) => 9 - 9 * v.x ** 2, says: /sin t=x.*sin t=frac\(x, 3\).*sin\^2 t=frac\(x\^2, 9\)/ }, { value: '9+x^2', fn: (v) => 9 + v.x ** 2, says: /cos\^2 t=1-sin\^2 t.*minus/ }]),
-  yOfX(L3e, 'x=cos^2 t and y=sin^2 t. Find y in terms of x', [{ value: 'x-1', fn: (v) => v.x - 1, says: /wrong way round.*sin\^2 t=1-cos\^2 t.*1 minus x/ }]),
-  { kind: 'lim', find: 'Write the limits on x for the curve, for every angle t', lo: rangeOf(L3h, 'x').lo, hi: rangeOf(L3h, 'x').hi, slips: [{ value: '-1<=x<=1', lim: [-1, 1], says: /range of sin t.*a square.*never negative/ }] },
-  onCircle(L3g, 'x=5 cos t and y=2 sin t', [{ value: 'x^2/5+y^2/2=1', fn: (v) => v.x ** 2 / 5 + v.y ** 2 / 2 - 1, says: /did not square the 5 and the 2/ }]),
+  onCircle(L3a, 'x=7 cos(t) and y=7 sin(t)', [{ value: 'x^2+y^2=7', fn: (v) => v.x ** 2 + v.y ** 2 - 7, says: /wrote r instead of r\^2.*radius squared/ }]),
+  num('x=3+2 cos(t) and y=-4+2 sin(t)', `${clean((rangeOf(L3b, 'x').lo + rangeOf(L3b, 'x').hi) / 2)},${clean((rangeOf(L3b, 'y').lo + rangeOf(L3b, 'y').hi) / 2)}`, [{ value: '-3,4', says: /changed the signs.*x-a\)\^2/ }], true),
+  num('x=2+5 sin(t) and y=-3+5 cos(t)', `${clean(L3c.x(0))},${clean(L3c.y(0))}`, [{ value: `${clean(2 + 5 * C(0))},${clean(-3 + 5 * S(0))}`, says: /cos in the equation for x and sin in the equation for y/ }], true),
+  yOfX(L3d, 'x=3 sin(t) and y=9 cos^2(t)', [{ value: '9-9x^2', fn: (v) => 9 - 9 * v.x ** 2, says: /sin\(t\)=x.*sin\(t\)=frac\(x, 3\).*sin\^2\(t\)=frac\(x\^2, 9\)/ }, { value: '9+x^2', fn: (v) => 9 + v.x ** 2, says: /cos\^2\(t\)=1-sin\^2\(t\).*minus/ }]),
+  yOfX(L3e, 'x=cos^2(t) and y=sin^2(t). Find y in terms of x', [{ value: 'x-1', fn: (v) => v.x - 1, says: /wrong way round.*sin\^2\(t\)=1-cos\^2\(t\).*1 minus x/ }]),
+  { kind: 'lim', find: 'Write the limits on x for the curve, for every angle t', lo: rangeOf(L3h, 'x').lo, hi: rangeOf(L3h, 'x').hi, slips: [{ value: '-1<=x<=1', lim: [-1, 1], says: /range of sin\(t\).*a square.*never negative/ }] },
+  onCircle(L3g, 'x=5 cos(t) and y=2 sin(t)', [{ value: 'x^2/5+y^2/2=1', fn: (v) => v.x ** 2 / 5 + v.y ** 2 / 2 - 1, says: /did not square the 5 and the 2/ }]),
   // ----- 4. sketching -----
   num('x=t-4 and y=t^2-9 for -5<=t<=5. Find the x-coordinates', typedList(roots(L4a.y, -5, 5).map((t) => clean(L4a.x(t)))), [{ value: typedList(roots(L4a.y, -5, 5)), says: /values of t.*put each t into x=t-4/ }, { value: String(clean(L4a.x(3))), says: /only t=3.*t=-3.*also in the range/ }]),
   num('x=t+5 and y=t^2+2t for -6<=t<=2. Find the y-coordinate', cleanStr(L4b.y(roots(L4b.x, -6, 2)[0])), [{ value: cleanStr(roots(L4b.x, -6, 2)[0]), says: /value of t.*Put it into y/ }, { value: cleanStr(L4b.y(0)), says: /put t=0.*x=5/ }]),
@@ -359,13 +360,13 @@ const CHECKS: Check[] = [
   onCircle(WHEEL, 'Find the Cartesian equation of the path of the pod', [{ value: 'x^2+(y+18)^2=225', fn: (v) => v.x ** 2 + (v.y + 18) ** 2 - 225, says: /centre is at height 18.*\(y-18\).*opposite/ }, { value: 'x^2+(y-18)^2=15', fn: (v) => v.x ** 2 + (v.y - 18) ** 2 - 15, says: /wrote r instead of r\^2/ }]),
   // ----- flip it -----
   { kind: 'alg', find: 'A curve has the equation y=x^2-6x', vars: ['t'], pts: [-3, -1, 0, 2, 5].map((t) => [t]), want: [-3, -1, 0, 2, 5].map((t) => (t + 1) ** 2 - 6 * (t + 1)), slips: [{ value: 't^2-4t+1', fn: (v) => (v.t + 1) ** 2 - 6 * v.t, says: /put t in place of x in -6x.*-6\(t\+1\)/ }] },
-  { kind: 'alg', find: 'The circle x^2+y^2=36 has x=6 cos t', vars: ['t'], pts: [20, 45, 60, 100, 150].map((t) => [t]), want: [20, 45, 60, 100, 150].map((t) => Math.sqrt(36 - (6 * C(t)) ** 2)), slips: [{ value: '36sint', fn: (v) => 36 * S(v.t), says: /used r\^2 where the radius belongs/ }, { value: '6cost', fn: (v) => 6 * C(v.t), says: /equation for x.*also 6 cos t.*part of the line y=x/ }] },
+  { kind: 'alg', find: 'The circle x^2+y^2=36 has x=6 cos(t)', vars: ['t'], pts: [20, 45, 60, 100, 150].map((t) => [t]), want: [20, 45, 60, 100, 150].map((t) => Math.sqrt(36 - (6 * C(t)) ** 2)), slips: [{ value: '36sint', fn: (v) => 36 * S(v.t), says: /used r\^2 where the radius belongs/ }, { value: '6cost', fn: (v) => 6 * C(v.t), says: /equation for x.*also 6 cos\(t\).*part of the line y=x/ }] },
   { kind: 'alg', find: 'The line through (1, 2) with gradient 3', vars: ['t'], pts: [-3, -1, 0, 2, 5].map((t) => [t]), want: [-3, -1, 0, 2, 5].map((t) => 3 * (t + 1) - 1), slips: [{ value: '3t-1', fn: (v) => 3 * v.t - 1, says: /put x=t.*x=t\+1/ }] },
-  { kind: 'alg', find: 'The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos t', vars: ['t'], pts: [0, 30, 100, 200, 300].map((t) => [t]), want: [0, 30, 100, 200, 300].map((t) => 5 + 6 * S(t)), slips: [{ value: '-5+6sint', fn: (v) => -5 + 6 * S(v.t), says: /y-coordinate 5.*\(y-5\).*added is 5, not -5/ }, { value: '5+6cost', fn: (v) => 5 + 6 * C(v.t), says: /(4, 11).*not level.*Use sine/ }] },
+  { kind: 'alg', find: 'The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos(t)', vars: ['t'], pts: [0, 30, 100, 200, 300].map((t) => [t]), want: [0, 30, 100, 200, 300].map((t) => 5 + 6 * S(t)), slips: [{ value: '-5+6sint', fn: (v) => -5 + 6 * S(v.t), says: /y-coordinate 5.*\(y-5\).*added is 5, not -5/ }, { value: '5+6cost', fn: (v) => 5 + 6 * C(v.t), says: /(4, 11).*not level.*Use sine/ }] },
   // ----- mixed review -----
   num('x=f(t) and y=t^2', cleanStr(MIX1.y(roots((t) => MIX1.x(t) - 7, -50, 50)[0])), [{ value: '49', says: /squared x.*first find t/ }]),
   num('x=t^2-2t-3 and y=2t+1', typedList(roots(MIX2.x, -20, 20).map((t) => MIX2.y(t))), [{ value: typedList(roots(MIX2.x, -20, 20)), says: /values of t.*put each t into y=2t\+1/ }]),
-  num('meets the line y=-x', typedList(rootsExact((t) => MIX3.y(t) + MIX3.x(t), 0, 360)), [{ value: '135', says: /one solution.*tangent is negative in two quadrants/ }, { value: typedList(rootsExact((t) => MIX3.y(t) - MIX3.x(t), 0, 360)), says: /line y=x.*tan t=-1/ }]),
+  num('meets the line y=-x', typedList(rootsExact((t) => MIX3.y(t) + MIX3.x(t), 0, 360)), [{ value: '135', says: /one solution.*tangent is negative in two quadrants/ }, { value: typedList(rootsExact((t) => MIX3.y(t) - MIX3.x(t), 0, 360)), says: /line y=x.*tan\(t\)=-1/ }]),
   yOfX(MIX4, 'x=e^t and y=e^(2t)+1', [{ value: '2x+1', fn: (v) => 2 * v.x + 1, says: /e\^\(2t\)=2 e\^t.*\(e\^t\)\^2/ }]),
   num('x=t^2-4t and y=t for -1<=t<=5', cleanStr(Math.round(trough(MIX5.x, -1, 5).value * 1e6) / 1e6), [{ value: cleanStr(peak(MIX5.x, -1, 5).value), says: /greatest value of x.*both ends/ }]),
   // ----- exam style -----
@@ -375,7 +376,7 @@ const CHECKS: Check[] = [
   num('The line y=x-9 meets C', typedList(roots((t) => EC.y(t) - (EC.x(t) - 9), -2, 5).map((t) => EC.x(t))), [{ value: typedList(roots((t) => EC.y(t) - (EC.x(t) - 9), -2, 5)), says: /values of t.*x-coordinates/ }, { value: String(EC.x(2)), says: /found one point.*two solutions in the range/ }]),
   onCircle(ED, 'A circle D has parametric equations', [{ value: '(x+4)^2+(y-1)^2=25', fn: (v) => (v.x + 4) ** 2 + (v.y - 1) ** 2 - 25, says: /signs of the numbers added.*opposite signs.*\(x-4\)/ }]),
   num('The line y=2 meets D. Find the values of t', typedList(roots1((t) => ED.y(t) - 2, 0, 360)), [{ value: '36.9', says: /one solution.*quadrant 2/ }, { value: typedList([r1(360 - Math.asin(0.6) / RAD), r1(Math.asin(0.6) / RAD)]), says: /360deg-36\.9deg.*pair for cosine.*180deg-36\.9deg/ }]),
-  num('Find the x-coordinates of the two points where y=2 meets D', typedList(roots((t) => ED.y(t) - 2, 0, 360).map((t) => clean(ED.x(t)))), [{ value: typedList([4 + 5 * 0.6, 4 - 5 * 0.6]), says: /sin t=0\.6 in the equation for x.*cos t.*\+-0\.8/ }]),
+  num('Find the x-coordinates of the two points where y=2 meets D', typedList(roots((t) => ED.y(t) - 2, 0, 360).map((t) => clean(ED.x(t)))), [{ value: typedList([4 + 5 * 0.6, 4 - 5 * 0.6]), says: /sin\(t\)=0\.6 in the equation for x.*cos\(t\).*\+-0\.8/ }]),
   num('x=8t and y=25t-5t^2', cleanStr(roots(EB.y, 0.001, 10)[0]), [{ value: cleanStr(peak(EB.y, 0, 5).at), says: /time to the highest point.*twice that time/ }]),
   yOfX(EB, 'Find the path of the ball', [{ value: '25x/8-5x^2/8', fn: (v) => (25 * v.x) / 8 - (5 * v.x ** 2) / 8, says: /squared x but not the 8.*frac\(x\^2, 64\)/ }]),
   num('Find the height of the ball when x=32', cleanStr(EB.y(roots((t) => EB.x(t) - 32, 0, 10)[0])), [{ value: cleanStr(25 * roots((t) => EB.x(t) - 32, 0, 10)[0]), says: /left out the -5t\^2 term/ }]),
@@ -527,7 +528,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(roots((t) => t + 1, -5, 5)[0]).toBeCloseTo(-1, 9);
   expect(correctText('Which values of y does the curve have')).toBe('y >= 1');
   expect(whyOf('Which values of y does the curve have', 'y >= 0')).toContain('y = 0 would need t = -1');
-  // the curve x = 4 cos t, y = 4 sin t for 90..270: x <= 0 throughout, and y = 4 at the first point, so it is the left half
+  // the curve x = 4 cos(t), y = 4 sin(t) for 90..270: x <= 0 throughout, and y = 4 at the first point, so it is the left half
   expect(grid(L3f, 4000).every((t) => L3f.x(t) <= 1e-9)).toBe(true);
   expect(L3f.y(90)).toBeCloseTo(4, 9);
   expect(grid(L3f, 4000).some((t) => L3f.y(t) > 1)).toBe(true);
@@ -566,17 +567,17 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(roots((t) => t - 1 - 2, -10, 10)[0]).toBe(3);
   expect(2 - 1).toBe(1);
   expect(correctText('Fay says')).toBe('From x = t - 1, add 1 to both sides: t = x + 1, so y = (x + 1)^2');
-  // Gus: x = 3 cos t, y = 3 sin t gives x^2 + y^2 = 9, and at t = 0 the point is (3, 0)
+  // Gus: x = 3 cos(t), y = 3 sin(t) gives x^2 + y^2 = 9, and at t = 0 the point is (3, 0)
   for (const t of [0, 25, 90, 200, 333]) expect((3 * C(t)) ** 2 + (3 * S(t)) ** 2).toBeCloseTo(9, 12);
   expect([3 * C(0), 3 * S(0)]).toEqual([3, 0]);
-  expect(correctText('Gus says')).toBe('9cos^2t + 9sin^2t = 9, so the right-hand side is 9, the radius squared');
-  // Hana: x = cos t, y = 2 cos t is the line y = 2x, but only for -1 <= x <= 1: (5, 10) is on the line and not on the curve
+  expect(correctText('Gus says')).toBe('9cos^2(t) + 9sin^2(t) = 9, so the right-hand side is 9, the radius squared');
+  // Hana: x = cos(t), y = 2 cos(t) is the line y = 2x, but only for -1 <= x <= 1: (5, 10) is on the line and not on the curve
   const hana = cv((t) => C(t), (t) => 2 * C(t), 0, 360);
   expect(rangeOf(hana, 'x').lo).toBeCloseTo(-1, 6);
   expect(rangeOf(hana, 'x').hi).toBeCloseTo(1, 6);
   expect(onCurve(hana, 5, 10)).toBe(false);
   expect(10).toBe(2 * 5);
-  expect(correctText('Hana says')).toBe('cos t is between -1 and 1, so x is too: only the part of the line with -1 <= x <= 1');
+  expect(correctText('Hana says')).toBe('cos(t) is between -1 and 1, so x is too: only the part of the line with -1 <= x <= 1');
   // Ivo: x = t + 1, y = t^2 - 4 for 0..3: y = 0 at t = 2 and -2, and only t = 2 is in range, so only x = 3
   const ivo = cv((t) => t + 1, (t) => t * t - 4, 0, 3);
   expect(roots(ivo.y, -10, 10).map(Math.round)).toEqual([-2, 2]);
@@ -606,7 +607,7 @@ test('the blanks in every "Now you finish it" are recomputed', () => {
     { value: roots((t) => 3 * t + 2 - 14, 0, 5)[0] }, { value: ((roots((t) => 3 * t + 2 - 14, 0, 5)[0]) ** 2) + 1 },
     // 2. x = 4t + 3: t in terms of x, y in terms of x, and x at t = 2
     { vars: 'x', pts: tGrid.map(F2.x), want: tGrid }, { vars: 'x', pts: tGrid.map(F2.x), want: tGrid.map(F2.y) }, { value: F2.x(2) },
-    // 3. the circle: sin t in terms of y, (x - 3)^2 + (y + 1)^2, the radius
+    // 3. the circle: sin(t) in terms of y, (x - 3)^2 + (y + 1)^2, the radius
     { vars: 'y', pts: grid(F3, 12).map(F3.y), want: grid(F3, 12).map(S) }, { value: (F3.x(70) + 2) ** 2 + (F3.y(70) - 3) ** 2 }, { value: Math.sqrt((F3.x(250) + 2) ** 2 + (F3.y(250) - 3) ** 2) },
     // 4. x = 2t - 4 = 0, then y, then x at t = -1
     { value: roots(F4.x, -2, 3)[0] }, { value: F4.y(roots(F4.x, -2, 3)[0]) }, { value: F4.x(-1) },
@@ -720,7 +721,7 @@ test('lesson 2: eliminating the parameter, and the limits it gives, with the con
 test('lesson 3: the identity, the circle, the direction, the arc, the limits and the ellipse', () => {
   // sin^2 + cos^2 = 1 for every angle (a wide grid, positive and negative)
   for (let d = -720; d <= 720; d += 13) expect(S(d) ** 2 + C(d) ** 2).toBeCloseTo(1, 12);
-  // x = a + r cos t, y = b + r sin t (r > 0) is the circle (x - a)^2 + (y - b)^2 = r^2; t = 0 gives (a + r, b)
+  // x = a + r cos(t), y = b + r sin(t) (r > 0) is the circle (x - a)^2 + (y - b)^2 = r^2; t = 0 gives (a + r, b)
   for (const [a, b, r] of [[0, 0, 7], [3, -4, 2], [-1, 5, 0.5], [2, 1, 3], [4, -1, 5]]) {
     const circ = cv((t) => a + r * C(t), (t) => b + r * S(t), 0, 360);
     for (const t of grid(circ, 72)) expect((circ.x(t) - a) ** 2 + (circ.y(t) - b) ** 2).toBeCloseTo(r * r, 9);
@@ -732,7 +733,7 @@ test('lesson 3: the identity, the circle, the direction, the arc, the limits and
     expect(circ.y(360)).toBeCloseTo(circ.y(0), 9);
     const seen = new Set(grid(cv(circ.x, circ.y, 0, 359), 359).map((t) => `${circ.x(t).toFixed(6)},${circ.y(t).toFixed(6)}`));
     expect(seen.size).toBe(360);
-    // x = a + r sin t, y = b + r cos t starts at the top, moves clockwise, and is the same circle
+    // x = a + r sin(t), y = b + r cos(t) starts at the top, moves clockwise, and is the same circle
     const swapped = cv((t) => a + r * S(t), (t) => b + r * C(t), 0, 360);
     expect([swapped.x(0), swapped.y(0)]).toEqual([a, b + r]);
     for (const t of [10, 100, 200, 300]) expect((swapped.x(t) - a) * (swapped.y(t + 1) - swapped.y(t)) - (swapped.y(t) - b) * (swapped.x(t + 1) - swapped.x(t))).toBeLessThan(0);
@@ -745,35 +746,35 @@ test('lesson 3: the identity, the circle, the direction, the arc, the limits and
   expect(grid(L3b, 360).map((t) => (3 + 2 * C(t) - 3) ** 2 + (-4 + 2 * S(t) + 4) ** 2).every((v) => Math.abs(v - 4) < 1e-9)).toBe(true);
   expect([2 + 3 * C(0), 1 + 3 * S(0)]).toEqual([5, 1]);
   expect([2 + 3 * C(90), 1 + 3 * S(90)].map(clean)).toEqual([2, 4]);
-  // worked 2: x = 1 + 4 sin t, y = -2 + 4 cos t starts at (1, 2)
+  // worked 2: x = 1 + 4 sin(t), y = -2 + 4 cos(t) starts at (1, 2)
   expect([1 + 4 * S(0), -2 + 4 * C(0)]).toEqual([1, 2]);
-  // worked 3: x = 2 sin t, y = 4cos^2 t is y = 4 - x^2 for -2 <= x <= 2, and every x in that interval is reached
+  // worked 3: x = 2 sin(t), y = 4cos^2 t is y = 4 - x^2 for -2 <= x <= 2, and every x in that interval is reached
   const par = cv((t) => 2 * S(t), (t) => 4 * C(t) ** 2, 0, 360);
   for (const t of grid(par, 72)) expect(par.y(t)).toBeCloseTo(4 - par.x(t) ** 2, 12);
   expect([clean(rangeOf(par, 'x').lo), clean(rangeOf(par, 'x').hi)]).toEqual([-2, 2]);
   for (const x of [-2, -1.3, 0, 0.9, 2]) expect(2 * S((Math.asin(x / 2) / RAD))).toBeCloseTo(x, 9);
-  // worked 4: x = 5 cos t, y = 5 sin t for 0..180 is the upper half, from (5, 0) to (-5, 0)
+  // worked 4: x = 5 cos(t), y = 5 sin(t) for 0..180 is the upper half, from (5, 0) to (-5, 0)
   const half = cv((t) => 5 * C(t), (t) => 5 * S(t), 0, 180);
   expect(grid(half, 360).every((t) => half.y(t) >= -1e-9)).toBe(true);
   expect([clean(half.x(0)), clean(half.y(0)), clean(half.x(180)), clean(half.y(180))]).toEqual([5, 0, -5, 0]);
-  // the cosine and sine stay between -1 and 1; x = cos^2 t, y = sin^2 t is y = 1 - x for 0 <= x <= 1 and every such x is reached
+  // the cosine and sine stay between -1 and 1; x = cos^2(t), y = sin^2(t) is y = 1 - x for 0 <= x <= 1 and every such x is reached
   expect([clean(rangeOf(cv(C, S, 0, 360), 'x').lo), clean(rangeOf(cv(C, S, 0, 360), 'x').hi)]).toEqual([-1, 1]);
   for (const t of grid(L3e, 72)) expect(L3e.y(t)).toBeCloseTo(1 - L3e.x(t), 12);
   expect([clean(rangeOf(L3e, 'x').lo), clean(rangeOf(L3e, 'x').hi)]).toEqual([0, 1]);
   for (const x of [0, 0.2, 0.77, 1]) expect(C(Math.acos(Math.sqrt(x)) / RAD) ** 2).toBeCloseTo(x, 9);
-  // tan t = sin t / cos t where cos t is not 0
+  // tan(t) = sin(t) / cos(t) where cos(t) is not 0
   for (const d of [20, 100, 215, 300]) expect(T(d)).toBeCloseTo(S(d) / C(d), 9);
   expect(Math.abs(C(90))).toBeLessThan(1e-12);
-  // the ellipse (Extra): x = p cos t, y = q sin t gives x^2/p^2 + y^2/q^2 = 1, and p = q is a circle of radius p
+  // the ellipse (Extra): x = p cos(t), y = q sin(t) gives x^2/p^2 + y^2/q^2 = 1, and p = q is a circle of radius p
   for (const [p, q] of [[4, 3], [5, 2], [2, 7], [3, 3]]) for (const d of [0, 33, 90, 150, 270]) expect((p * C(d)) ** 2 / p ** 2 + (q * S(d)) ** 2 / q ** 2).toBeCloseTo(1, 12);
   for (const d of [0, 40, 120, 250]) expect((3 * C(d)) ** 2 + (3 * S(d)) ** 2).toBeCloseTo(9, 12);
   expect([4 * C(0), 3 * S(0)].map(clean)).toEqual([4, 0]);
   expect([4 * C(90), 3 * S(90)].map(clean)).toEqual([0, 3]);
   const text = pageText();
-  expect(text).toContain('For r>0, the equations x=a+r cos t and y=b+r sin t give the circle with centre (a, b) and radius r.');
-  expect(text).toContain('For r>0, sin t>=0 when 0deg<=t<=180deg, so those points have y>=b: the upper half of the circle.');
-  expect(text).toContain('Where you need tan t, use tan t=frac(sin t, cos t), which holds when cos t != 0.');
-  expect(text).toContain('For p>0 and q>0, x=p cos t and y=q sin t give');
+  expect(text).toContain('For r>0, the equations x=a+r cos(t) and y=b+r sin(t) give the circle with centre (a, b) and radius r.');
+  expect(text).toContain('For r>0, sin(t)>=0 when 0deg<=t<=180deg, so those points have y>=b: the upper half of the circle.');
+  expect(text).toContain('Where you need tan(t), use tan(t)=frac(sin(t), cos(t)), which holds when cos(t) != 0.');
+  expect(text).toContain('For p>0 and q>0, x=p cos(t) and y=q sin(t) give');
 });
 
 test('lesson 4: the table, the axes, the loop, the open end and the symmetry rule with its conditions', () => {
@@ -821,7 +822,7 @@ test('lesson 5: points of intersection, the range, the repeated solution, and co
   for (const t of [-3, -1, 0, 0.7, 2]) expect(par.x(t) ** 2 + par.y(t) ** 2 - 12).toBeCloseTo((t * t + 6) * (t * t - 2), 9);
   expect(roots((t) => par.x(t) ** 2 + par.y(t) ** 2 - 12, -4, 4).map((t) => `${par.x(t).toFixed(4)},${par.y(t).toFixed(4)}`)).toEqual([`${(-2 * Math.SQRT2).toFixed(4)},2.0000`, `${(2 * Math.SQRT2).toFixed(4)},2.0000`]);
   for (const t of [-5, 0, 3]) expect(t * t + 6).toBeGreaterThan(0);
-  // worked 3: the circle x = 2 + 3 cos t, y = 1 + 3 sin t meets y = x - 1 at 45 and 225 degrees; cos t = 0 is never a solution
+  // worked 3: the circle x = 2 + 3 cos(t), y = 1 + 3 sin(t) meets y = x - 1 at 45 and 225 degrees; cos(t) = 0 is never a solution
   const circ = cv((t) => 2 + 3 * C(t), (t) => 1 + 3 * S(t), 0, 360);
   const meet = roots((t) => circ.y(t) - (circ.x(t) - 1), 0, 360);
   expect(meet.map(Math.round)).toEqual([45, 225]);
@@ -1157,7 +1158,7 @@ test('the pictures say what the lessons say: where the points are, the circle, t
   expect([W_(0)[0], W_(0)[1], W_(7.5)[0], W_(7.5)[1], W_(15)[0], W_(15)[1], W_(22.5)[0], W_(22.5)[1]].map(clean)).toEqual([0, 5, 20, 25, 0, 45, -20, 25]);
   // the key rows of the pictures with a key
   expect(F[`${ID}-part`]()).toContain('the rest, for');
-  expect(F[`${ID}-circle`]()).toContain('cos t, y = 1 + 3 sin t');
+  expect(F[`${ID}-circle`]()).toContain('cos(t), y = 1 + 3 sin(t)');
 });
 /** The point of the wheel at time t (minutes), written here from the page. */
 function W_(t: number): Pt { return [20 * S(12 * t), 25 - 20 * C(12 * t)]; }
@@ -1398,7 +1399,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, m
   }
   const exam = /<section class="exam-section">([\s\S]*?)<\/section>/.exec(SOURCE)![1];
   expect((exam.match(/<div class="q"/g) ?? []).length).toBeGreaterThanOrEqual(8);
-  // at least two mixed-area questions: quadratics and straight lines (a line meeting the curve), trigonometry (a circle and sin t = 0.6), exponentials (e^t), modelling (the ball and the wheel)
+  // at least two mixed-area questions: quadratics and straight lines (a line meeting the curve), trigonometry (a circle and sin(t) = 0.6), exponentials (e^t), modelling (the ball and the wheel)
   expect(exam).toContain('The line {m:y=x-9} meets C');
   expect(exam).toContain('A circle D has parametric equations');
   expect(exam).toContain('{m:x=e^t+1}');
@@ -1464,9 +1465,9 @@ test('multiple-choice options are plain text: no maths markup and no spoken frac
 test('the formulae are marked Learn, the Extra is marked, and the page says what the markers mean', () => {
   const text = plain(SOURCE);
   expect(text).toContain('A formula marked [Learn] is not on the exam formula sheet, so you must remember it.');
-  expect(text).toContain('The only formula to learn on this page is the identity sin^2 t+cos^2 t=1, which is [Learn].');
-  expect(text).toContain('Key idea: the circle in parametric form. [Learn] sin^2 t+cos^2 t=1, for every angle t.');
-  expect(text).toContain('Extra: the ellipse. Edexcel and MEI name the circle in parametric form, and no board names the ellipse, so this part is an Extra. The method with sin^2 t+cos^2 t=1 is the same as for the circle. Skip it if you are short of time.');
+  expect(text).toContain('The only formula to learn on this page is the identity sin^2(t)+cos^2(t)=1, which is [Learn].');
+  expect(text).toContain('Key idea: the circle in parametric form. [Learn] sin^2(t)+cos^2(t)=1, for every angle t.');
+  expect(text).toContain('Extra: the ellipse. Edexcel and MEI name the circle in parametric form, and no board names the ellipse, so this part is an Extra. The method with sin^2(t)+cos^2(t)=1 is the same as for the circle. Skip it if you are short of time.');
   expect(text).toContain('Extra worked example: an ellipse');
   expect(SOURCE).not.toMatch(/\[Given\]/);
 });
@@ -1506,14 +1507,14 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   const f = keyOf('x=5t and y=frac(2, t)');
   yes(['10/x', 'y=10/x', '10 / x'], f.key, f.mode);
   no(['2/(5x)', '2x/5', '10x', '5/x'], f.key, f.mode);
-  const g = keyOf('x=3 sin t and y=9 cos^2 t');
+  const g = keyOf('x=3 sin(t) and y=9 cos^2(t)');
   yes(['9-x^2', '-x^2+9', 'y=9-x^2', '9-x\u00b2'], g.key, g.mode);
   no(['9+x^2', '9-9x^2', 'x^2-9', '9'], g.key, g.mode);
-  const h = keyOf('x=cos^2 t and y=sin^2 t. Find y in terms of x');
+  const h = keyOf('x=cos^2(t) and y=sin^2(t). Find y in terms of x');
   yes(['1-x', '-x+1', 'y=1-x'], h.key, h.mode);
   no(['x-1', '1+x', 'x', '1'], h.key, h.mode);
   // an equation of a circle: either side first, with spaces, with a power sign
-  const i = keyOf('x=7 cos t and y=7 sin t');
+  const i = keyOf('x=7 cos(t) and y=7 sin(t)');
   yes(['x^2+y^2=49', 'y^2+x^2=49', '49=x^2+y^2', 'x^2 + y^2 = 49', 'x\u00b2+y\u00b2=49'], i.key, i.mode);
   no(['x^2+y^2=7', 'x^2-y^2=49', 'x^2+y^2=14', 'x+y=49'], i.key, i.mode);
   const j = keyOf('A circle D has parametric equations');
@@ -1530,10 +1531,10 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   yes(['x>1', 'x > 1', '1<x'], m.key, m.mode);
   no(['x>=1', 'x>0', 'x<1', 'x>2'], m.key, m.mode);
   // a trigonometric answer in t: the usual ways of writing it
-  const n = keyOf('The circle x^2+y^2=36 has x=6 cos t');
+  const n = keyOf('The circle x^2+y^2=36 has x=6 cos(t)');
   yes(['6sint', '6sin(t)', '6 sin t', '6sin t', 'y=6sin t', '6SIN(T)'], n.key, n.mode);
   no(['6cost', '36sint', 'sint', '6sin2t'], n.key, n.mode);
-  const o = keyOf('The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos t');
+  const o = keyOf('The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos(t)');
   yes(['5+6sint', '6sint+5', '5+6sin(t)', '6 sin t + 5', 'y=5+6sin t'], o.key, o.mode);
   no(['-5+6sint', '5+6cost', '6sint', '5-6sint'], o.key, o.mode);
   // counts and numbers with units
@@ -1624,4 +1625,14 @@ test('every fraction in an exam mark scheme is in the question or its solution, 
     }
   }
   expect(problems).toEqual([]);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 3 sin(t) cos(t) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/parametric.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
