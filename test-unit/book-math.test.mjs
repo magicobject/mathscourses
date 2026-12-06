@@ -68,6 +68,15 @@ test('a fraction next to other terms is bracketed in the plain-text form', () =>
   assert.equal(toLinear('frac(x + 1, x - 2)'), '(x + 1)/(x - 2)');
 });
 
+test('a fraction inside a fraction is bracketed, so the two nestings read differently', () => {
+  assert.equal(toLinear('frac(1, frac(2, 3))'), '1/(2/3)');
+  assert.equal(toLinear('frac(frac(1, 2), 3)'), '(1/2)/3');
+  assert.equal(toLinear('frac(frac(1, 2), frac(3, 4))'), '(1/2)/(3/4)');
+  assert.equal(toLinear('frac(a + b, c)'), '(a + b)/c');
+  assert.equal(toLinear('frac(1, 2)'), '1/2');
+  assert.match(toMathML('frac(1, frac(2, 3))'), /alttext="1\/\(2\/3\)"/);
+});
+
 test('only the continuation piece of a split formula gets infix spacing; a leading sign is left alone', () => {
   assert.ok(!toMathML('-3').includes('form="infix"'));
   const out = expandMath('<p>{m:(x+3)^2-4=x^2+6x+9-4=x^2+6x+5}</p>');

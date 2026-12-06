@@ -279,7 +279,9 @@ function mlFunc({ name, args }) {
 
 // dy and d^2y are one derivative symbol: dy/dx, d^2y/dx^2 need no brackets. Anything with a sign or several terms does.
 const isDerivativeSymbol = (items) => items.length >= 2 && ((items[0].k === 'var' && items[0].v === 'd') || (items[0].k === 'sup' && items[0].base.k === 'var' && items[0].base.v === 'd')) && items.slice(1).every((x) => x.k === 'var');
-const needsBrackets = (items) => !isDerivativeSymbol(items) && (items.length > 1 || (items.length === 1 && items[0].k === 'op'));
+const isFraction = (n) => n.k === 'func' && n.name === 'frac';
+// A lone fraction also needs brackets inside a fraction, or 1/(2/3) and (1/2)/3 would both read "1/2/3".
+const needsBrackets = (items) => !isDerivativeSymbol(items) && (items.length > 1 || (items.length === 1 && (items[0].k === 'op' || isFraction(items[0]))));
 
 function linSeq(items) {
   let out = '';
