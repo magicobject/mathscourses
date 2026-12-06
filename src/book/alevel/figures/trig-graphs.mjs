@@ -237,7 +237,7 @@ function buildExactSin(id) {
   xrow(p, [15, 30, 45, 60, 75, 90]);
   meta.yvalues = pts.map(([x, y, t]) => ({ x, y, text: t }));
   meta.facts = ['30', '45', '60', '90'];
-  return finish(p, meta, { id, title: 'The sine graph from 0 to 90 degrees, with exact values', desc: 'The graph of y = sin x for x from 0 to 90 degrees, rising from 0 to 1. Four points are marked, each with a dashed line across to the y-axis, where its exact value is written. At 30 degrees the value is 1/2. At 45 degrees it is root 2 over 2. At 60 degrees it is root 3 over 2. At 90 degrees it is 1.' });
+  return finish(p, meta, { id, title: 'The sine graph from 0 to 90 degrees, with exact values', desc: 'The graph of y = sin(x) for x from 0 to 90 degrees, rising from 0 to 1. Four points are marked, each with a dashed line across to the y-axis, where its exact value is written. At 30 degrees the value is 1/2. At 45 degrees it is root 2 over 2. At 60 degrees it is root 3 over 2. At 90 degrees it is 1.' });
 }
 
 function buildSine(id) {
@@ -248,7 +248,7 @@ function buildSine(id) {
   mark(p, meta, 'bottom', 270, -1, { on: 'sin', text: `(270${DEG}, ${MINUS}1)`, dx: 0, dy: 36, anchor: 'middle' });
   xrow(p, [90, 180, 270, 360]);
   meta.facts = ['90', '270', '1'];
-  return finish(p, meta, { id, title: 'The graph of y = sin x', desc: 'The graph of y = sin x for x from 0 to 360 degrees. It starts at the origin, rises to a highest point at (90, 1), crosses the x-axis at 180, falls to a lowest point at (270, -1) and returns to the x-axis at 360. It is a smooth wave that stays between -1 and 1.' });
+  return finish(p, meta, { id, title: 'The graph of y = sin(x)', desc: 'The graph of y = sin(x) for x from 0 to 360 degrees. It starts at the origin, rises to a highest point at (90, 1), crosses the x-axis at 180, falls to a lowest point at (270, -1) and returns to the x-axis at 360. It is a smooth wave that stays between -1 and 1.' });
 }
 
 function buildCosine(id) {
@@ -260,7 +260,7 @@ function buildCosine(id) {
   mark(p, meta, 'end', 360, 1, { on: 'cos', text: `(360${DEG}, 1)`, dx: -16, dy: -12, anchor: 'end' });
   xrow(p, [90, 180, 270, 360]);
   meta.facts = ['0', '1', '180', '360'];
-  return finish(p, meta, { id, title: 'The graph of y = cos x', desc: 'The graph of y = cos x for x from 0 to 360 degrees. It starts at its highest point (0, 1), crosses the x-axis at 90, falls to its lowest point (180, -1), crosses the x-axis again at 270 and returns to its highest point (360, 1). It is a smooth wave that stays between -1 and 1.' });
+  return finish(p, meta, { id, title: 'The graph of y = cos(x)', desc: 'The graph of y = cos(x) for x from 0 to 360 degrees. It starts at its highest point (0, 1), crosses the x-axis at 90, falls to its lowest point (180, -1), crosses the x-axis again at 270 and returns to its highest point (360, 1). It is a smooth wave that stays between -1 and 1.' });
 }
 
 function buildSineMirror(id) {
@@ -277,7 +277,7 @@ function buildSineMirror(id) {
   guideV(p, 150, 0, 0.5);
   xrow(p, [90, 180, 270, 360]);
   meta.facts = ['30', '150', '90', '0.5'];
-  return finish(p, meta, { id, title: 'The sine graph is symmetrical about x = 90', desc: 'The graph of y = sin x for x from 0 to 360 degrees, with a dashed vertical mirror line at x = 90. Two points at height 0.5 are marked, one at 30 degrees and one at 150 degrees, joined by a dashed horizontal line. Dashed lines drop from each point to the x-axis, where its angle is written under the axis. They are the same distance from the mirror line, one on each side, so sin 30 = sin 150.' });
+  return finish(p, meta, { id, title: 'The sine graph is symmetrical about x = 90', desc: 'The graph of y = sin(x) for x from 0 to 360 degrees, with a dashed vertical mirror line at x = 90. Two points at height 0.5 are marked, one at 30 degrees and one at 150 degrees, joined by a dashed horizontal line. Dashed lines drop from each point to the x-axis, where its angle is written under the axis. They are the same distance from the mirror line, one on each side, so sin(30) = sin(150).' });
 }
 
 function buildSineOdd(id) {
@@ -297,7 +297,7 @@ function buildSineOdd(id) {
   meta.yvalues = [{ x: 30, y: 0.5, text: '0.5' }, { x: -30, y: -0.5, text: `${MINUS}0.5` }];
   xrow(p, [-180, -90, 90, 180]);
   meta.facts = ['30', '0.5'];
-  return finish(p, meta, { id, title: 'The sine graph turned half a turn about the origin', desc: 'The graph of y = sin x for x from -180 to 180 degrees. Two points are marked: (30, 0.5) above the x-axis on the right, and (-30, -0.5) below the x-axis on the left. Dashed lines join each point to the y-axis, where its height 0.5 or -0.5 is written, and to the x-axis, where its angle 30 or -30 is written. Each point is the other turned half a turn about the origin, so sin(-30) = -sin 30.' });
+  return finish(p, meta, { id, title: 'The sine graph turned half a turn about the origin', desc: 'The graph of y = sin(x) for x from -180 to 180 degrees. Two points are marked: (30, 0.5) above the x-axis on the right, and (-30, -0.5) below the x-axis on the left. Dashed lines join each point to the y-axis, where its height 0.5 or -0.5 is written, and to the x-axis, where its angle 30 or -30 is written. Each point is the other turned half a turn about the origin, so sin(-30) = -sin(30).' });
 }
 
 function buildCosEven(id) {
@@ -310,7 +310,7 @@ function buildCosEven(id) {
   guideH(p, 0.5, -60, 60);
   xrow(p, [-180, -90, 90, 180]);
   meta.facts = ['60', '0.5'];
-  return finish(p, meta, { id, title: 'The cosine graph is symmetrical about the y-axis', desc: 'The graph of y = cos x for x from -180 to 180 degrees. Two points at height 0.5 are marked, at (60, 0.5) and (-60, 0.5), joined by a dashed horizontal line. They are mirror images in the y-axis, so cos(-60) = cos 60.' });
+  return finish(p, meta, { id, title: 'The cosine graph is symmetrical about the y-axis', desc: 'The graph of y = cos(x) for x from -180 to 180 degrees. Two points at height 0.5 are marked, at (60, 0.5) and (-60, 0.5), joined by a dashed horizontal line. They are mirror images in the y-axis, so cos(-60) = cos(60).' });
 }
 
 function buildTan(id) {
@@ -331,7 +331,7 @@ function buildTan(id) {
   xrow(p, [90, 180, 270, 360]);
   meta.asymptotes = [90, 270];
   meta.facts = ['45', '135', '90', '270', '1'];
-  return finish(p, meta, { id, title: 'The graph of y = tan x', desc: 'The graph of y = tan x for x from 0 to 360 degrees. It has vertical dashed asymptote lines at x = 90 and x = 270, which the curve never touches. The curve starts at the origin and rises towards the first line, then comes up again from the bottom of the picture, crossing the x-axis at 180, and rises towards the second line. A third piece comes up from the bottom after 270 and crosses the x-axis at 360. Two points are marked: (45, 1) and (135, -1). Dashed lines join each to the y-axis and to the x-axis, where the angles 45 and 135 are written. The pattern repeats every 180 degrees.' });
+  return finish(p, meta, { id, title: 'The graph of y = tan(x)', desc: 'The graph of y = tan(x) for x from 0 to 360 degrees. It has vertical dashed asymptote lines at x = 90 and x = 270, which the curve never touches. The curve starts at the origin and rises towards the first line, then comes up again from the bottom of the picture, crossing the x-axis at 180, and rises towards the second line. A third piece comes up from the bottom after 270 and crosses the x-axis at 360. Two points are marked: (45, 1) and (135, -1). Dashed lines join each to the y-axis and to the x-axis, where the angles 45 and 135 are written. The pattern repeats every 180 degrees.' });
 }
 
 /** A graph with a horizontal line y = k and the points where it cuts the curve. `xs`: [{ x, side }], the label goes on that side. */
@@ -362,7 +362,7 @@ function buildQSolve(id) {
   xrow(p, [90, 180, 270, 360]);
   meta.line = { y: 0.8 };
   meta.facts = ['0.8'];
-  return finish(p, meta, { id, title: 'The sine graph cut by the line y = 0.8', desc: 'The graph of y = sin x for x from 0 to 360 degrees, with a dashed horizontal line across it at y = 0.8. The line cuts the wave twice, once on the way up and once on the way down.' });
+  return finish(p, meta, { id, title: 'The sine graph cut by the line y = 0.8', desc: 'The graph of y = sin(x) for x from 0 to 360 degrees, with a dashed horizontal line across it at y = 0.8. The line cuts the wave twice, once on the way up and once on the way down.' });
 }
 
 function buildAmplitude(id) {
@@ -373,11 +373,11 @@ function buildAmplitude(id) {
   for (const y of [1, 2]) guideH(p, y, 0, 90);
   mark(p, meta, 'peak2', 90, 2, { on: 'two-sin' });
   mark(p, meta, 'peak1', 90, 1, { on: 'sin' });
-  note(p, p.X(260), p.Y(2.1), 'solid: y = 2 sin x', 'solid', 'middle');
-  p.raw(`<text class="svg-t" data-note="dashed" x="${f(p.X(260))}" y="${f(p.Y(1.45))}" text-anchor="middle">${label('dashed: y = sin x')}</text>`);
+  note(p, p.X(260), p.Y(2.1), 'solid: y = 2 sin(x)', 'solid', 'middle');
+  p.raw(`<text class="svg-t" data-note="dashed" x="${f(p.X(260))}" y="${f(p.Y(1.45))}" text-anchor="middle">${label('dashed: y = sin(x)')}</text>`);
   xrow(p, [90, 180, 270, 360]);
   meta.facts = ['90', '2', '1'];
-  return finish(p, meta, { id, title: 'The graphs of y = sin x and y = 2 sin x', desc: 'Two waves for x from 0 to 360 degrees. The dashed wave is y = sin x, with highest point (90, 1). The solid wave is y = 2 sin x, with highest point (90, 2). Dashed lines run from both highest points across to the y-axis. They cross the x-axis at the same places, 0, 180 and 360. The solid wave is twice as tall, between -2 and 2.' });
+  return finish(p, meta, { id, title: 'The graphs of y = sin(x) and y = 2 sin(x)', desc: 'Two waves for x from 0 to 360 degrees. The dashed wave is y = sin(x), with highest point (90, 1). The solid wave is y = 2 sin(x), with highest point (90, 2). Dashed lines run from both highest points across to the y-axis. They cross the x-axis at the same places, 0, 180 and 360. The solid wave is twice as tall, between -2 and 2.' });
 }
 
 function buildPeriod(id) {
@@ -387,11 +387,11 @@ function buildPeriod(id) {
   curve(p, meta, 'sin-2x');
   mark(p, meta, 'peak', 45, 1, { on: 'sin-2x', text: `(45${DEG}, 1)`, dx: 12, dy: -14 });
   mark(p, meta, 'end', 180, 0, { on: 'sin-2x' });
-  note(p, p.X(260), p.Y(-1.45), 'dashed: y = sin x', 'dashed', 'middle');
-  note(p, p.X(260), p.Y(-1.95), 'solid: y = sin 2x', 'solid', 'middle');
+  note(p, p.X(260), p.Y(-1.45), 'dashed: y = sin(x)', 'dashed', 'middle');
+  note(p, p.X(260), p.Y(-1.95), 'solid: y = sin(2x)', 'solid', 'middle');
   xrow(p, [90, 180, 270, 360]);
   meta.facts = ['45', '1', '180'];
-  return finish(p, meta, { id, title: 'The graphs of y = sin x and y = sin 2x', desc: 'Two waves for x from 0 to 360 degrees. The dashed wave is y = sin x, one cycle long. The solid wave is y = sin 2x. It is squashed from the sides, so it completes one cycle by 180 degrees and a second cycle by 360. Its first highest point is at (45, 1), and a marked point shows where its first cycle ends, on the x-axis at 180.' });
+  return finish(p, meta, { id, title: 'The graphs of y = sin(x) and y = sin(2x)', desc: 'Two waves for x from 0 to 360 degrees. The dashed wave is y = sin(x), one cycle long. The solid wave is y = sin(2x). It is squashed from the sides, so it completes one cycle by 180 degrees and a second cycle by 360. Its first highest point is at (45, 1), and a marked point shows where its first cycle ends, on the x-axis at 180.' });
 }
 
 function buildCount(id) {
@@ -404,7 +404,7 @@ function buildCount(id) {
   xrow(p, [90, 180, 270, 360]);
   meta.line = { y: 0.5 };
   meta.facts = ['0.5'];
-  return finish(p, meta, { id, title: 'The graph of y = sin 2x cut by the line y = 0.5', desc: 'The graph of y = sin 2x for x from 0 to 360 degrees, a wave with two cycles. A dashed horizontal line at y = 0.5 cuts it at four marked points: two in the first cycle and two in the second.' });
+  return finish(p, meta, { id, title: 'The graph of y = sin(2x) cut by the line y = 0.5', desc: 'The graph of y = sin(2x) for x from 0 to 360 degrees, a wave with two cycles. A dashed horizontal line at y = 0.5 cuts it at four marked points: two in the first cycle and two in the second.' });
 }
 
 const BUILDERS = {
@@ -435,18 +435,18 @@ const BUILDERS = {
   'trig-graphs-tan': () => buildTan('trig-graphs-tan'),
   'trig-graphs-solve-sin': () => buildSolve('trig-graphs-solve-sin', {
     key: 'sin', k: 0.5, klabel: 'y = 0.5', label: { x: 354, anchor: 'end', below: false }, xs: [{ x: 30 }, { x: 150 }],
-    title: 'Solving sin x = 0.5 from the graph',
-    desc: 'The graph of y = sin x for x from 0 to 360 degrees, with a dashed horizontal line at y = 0.5. The line cuts the wave at two marked points, at x = 30 degrees on the way up and x = 150 degrees on the way down. Dashed lines drop from each point to the x-axis.',
+    title: 'Solving sin(x) = 0.5 from the graph',
+    desc: 'The graph of y = sin(x) for x from 0 to 360 degrees, with a dashed horizontal line at y = 0.5. The line cuts the wave at two marked points, at x = 30 degrees on the way up and x = 150 degrees on the way down. Dashed lines drop from each point to the x-axis.',
   }),
   'trig-graphs-solve-cos': () => buildSolve('trig-graphs-solve-cos', {
     key: 'cos', k: -0.5, klabel: `y = ${MINUS}0.5`, label: { x: 354, anchor: 'end', below: true }, xs: [{ x: 120 }, { x: 240 }],
-    title: 'Solving cos x = -0.5 from the graph',
-    desc: 'The graph of y = cos x for x from 0 to 360 degrees, with a dashed horizontal line at y = -0.5. The line cuts the wave at two marked points, at x = 120 degrees and x = 240 degrees. Dashed lines rise from each point to the x-axis.',
+    title: 'Solving cos(x) = -0.5 from the graph',
+    desc: 'The graph of y = cos(x) for x from 0 to 360 degrees, with a dashed horizontal line at y = -0.5. The line cuts the wave at two marked points, at x = 120 degrees and x = 240 degrees. Dashed lines rise from each point to the x-axis.',
   }),
   'trig-graphs-solve-tan': () => buildSolve('trig-graphs-solve-tan', {
     key: 'tan', k: -1, klabel: `y = ${MINUS}1`, label: { x: 14, anchor: 'start', below: false }, xs: [{ x: 135 }, { x: 315 }], yrange: [-3, 3], height: 480,
-    title: 'Solving tan x = -1 from the graph',
-    desc: 'The graph of y = tan x for x from 0 to 360 degrees, with a dashed horizontal line at y = -1. The line cuts the curve at two marked points, at x = 135 degrees and x = 315 degrees. Dashed lines rise from each point to the x-axis.',
+    title: 'Solving tan(x) = -1 from the graph',
+    desc: 'The graph of y = tan(x) for x from 0 to 360 degrees, with a dashed horizontal line at y = -1. The line cuts the curve at two marked points, at x = 135 degrees and x = 315 degrees. Dashed lines rise from each point to the x-axis.',
   }),
   'trig-graphs-q-solve': () => buildQSolve('trig-graphs-q-solve'),
   'trig-graphs-amplitude': () => buildAmplitude('trig-graphs-amplitude'),
@@ -455,7 +455,7 @@ const BUILDERS = {
   'trig-graphs-flip': () => buildSolve('trig-graphs-flip', {
     key: 'sin', k: -0.5, klabel: `y = ${MINUS}0.5`, label: { x: 10, anchor: 'start', below: true }, xs: [{ x: 210 }, { x: 330 }],
     title: 'Which angles have a sine of -0.5',
-    desc: 'The graph of y = sin x for x from 0 to 360 degrees, with a dashed horizontal line at y = -0.5. The line cuts the wave at two marked points, at x = 210 degrees and x = 330 degrees. Dashed lines rise from each point to the x-axis.',
+    desc: 'The graph of y = sin(x) for x from 0 to 360 degrees, with a dashed horizontal line at y = -0.5. The line cuts the wave at two marked points, at x = 210 degrees and x = 330 degrees. Dashed lines rise from each point to the x-axis.',
   }),
 };
 
