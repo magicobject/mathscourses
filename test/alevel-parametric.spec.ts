@@ -570,7 +570,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // Gus: x = 3 cos(t), y = 3 sin(t) gives x^2 + y^2 = 9, and at t = 0 the point is (3, 0)
   for (const t of [0, 25, 90, 200, 333]) expect((3 * C(t)) ** 2 + (3 * S(t)) ** 2).toBeCloseTo(9, 12);
   expect([3 * C(0), 3 * S(0)]).toEqual([3, 0]);
-  expect(correctText('Gus says')).toBe('9cos^2t + 9sin^2t = 9, so the right-hand side is 9, the radius squared');
+  expect(correctText('Gus says')).toBe('9cos^2(t) + 9sin^2(t) = 9, so the right-hand side is 9, the radius squared');
   // Hana: x = cos(t), y = 2 cos(t) is the line y = 2x, but only for -1 <= x <= 1: (5, 10) is on the line and not on the curve
   const hana = cv((t) => C(t), (t) => 2 * C(t), 0, 360);
   expect(rangeOf(hana, 'x').lo).toBeCloseTo(-1, 6);

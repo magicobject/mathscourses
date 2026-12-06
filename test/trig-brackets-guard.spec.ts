@@ -68,3 +68,8 @@ test('cosec is never half-matched as cos', () => {
   expect(unbracketedTrigSnippets('cosec x')).toHaveLength(1);
   expect(unbracketedTrigSnippets('cosec(x)')).toEqual([]);
 });
+
+test('the guard checks a function written straight after a number, and a letter angle after a power', () => {
+  expect(unbracketedTrigSnippets('y=7cos t, 2sin x, 9cos&sup2;t, sin²t').length).toBe(4);
+  expect(unbracketedTrigSnippets('y=7cos(t), 2sin(x), 9cos&sup2;(t), arcsin(x), Math.sin(x)')).toEqual([]);
+});
