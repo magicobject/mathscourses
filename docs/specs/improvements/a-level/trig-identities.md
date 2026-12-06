@@ -39,7 +39,7 @@ C1, C2, Q8, Q50, Q56 and Q59 shipped in PR #41. This section is the next change.
 
 The owner wants every trig function to take its angle in brackets, so `3 sin x cos x` is never misread. The worked solution to Q62 (Ravi, `sin x=3 sin x cos x`) is the example that prompted it. It applies to every trig function on this page. The other A-level pages follow later, one PR per page, using this section as the rule.
 
-**B1. The rule.** Wherever `sin`, `cos` or `tan` is applied to an angle, the angle goes in round brackets. That includes powers and inverses.
+**B1. The rule.** Wherever `sin`, `cos`, `tan`, `sec`, `cosec` or `cot` is applied to an angle, the angle goes in round brackets. That includes powers and inverses. (sec, cosec and cot were added on 7 Dec 2026; see section 6.)
 
 | Before | After |
 |---|---|
@@ -49,6 +49,9 @@ The owner wants every trig function to take its angle in brackets, so `3 sin x c
 | `sin 2x`, `cos 3x` | `sin(2x)`, `cos(3x)` |
 | `sin x(1-3 cos x)` | `sin(x)(1-3 cos(x))` |
 | `sin 30deg`, `sin 90°` | `sin(30deg)`, `sin(90°)` |
+| `sec x` | `sec(x)` |
+| `cosec^2 theta` | `cosec^2(theta)` |
+| `cot 2x` | `cot(2x)` |
 
 Already bracketed forms stay as they are: `sin(20deg)`, `sin(x+40deg)`, `cos^(-1)(0.5)` and `frac(sin x, cos x)` once its inner `sin x` becomes `sin(x)`.
 
@@ -90,6 +93,7 @@ It does not apply to the words "sine", "cosine" and "tangent" written out in pro
 
 - **Q1.** The phrase becomes: "true for every angle, except angles where one side has no value, such as 90° where tan has no value" (the maths check asked for "where one side has no value", so the wording also covers sin x / tan x at 0° and 180°). Use this in C1 and C2. Q56's stem uses the matching form.
 - **Q2.** Q56 uses the format "which statement fails, and at which angle?".
+- **Q3 (7 Dec 2026): sec, cosec and cot also take brackets.** Rule B1 covers them, and the glossary, the trig triangles page and the trig identities guard follow it.
 
 ## 7. Process and gates
 
