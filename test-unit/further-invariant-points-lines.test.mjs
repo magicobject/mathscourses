@@ -594,7 +594,7 @@ test('every "the point (p, q) goes to (r, s)" in a hint, message or solution is 
     let M;
     try { M = evaluate(`mat(${named[1]})`); } catch { continue; }
     if (!Array.isArray(M) || M.length !== 2 || M[0].length !== 2) continue;
-    const ownText = question.block.split(/\n    <\/div>\n/)[0];
+    const ownText = question.block.split(/\r?\n    <\/div>\r?\n/)[0]; // CRLF on a Windows checkout
     const text = decode(ownText.replace(/\{m:/g, '').replace(/\}/g, ''));
     for (const found of text.matchAll(/(?:point )?\((-?\d+), (-?\d+)\) goes to \((-?\d+), (-?\d+)\)/g)) {
       checked += 1;
