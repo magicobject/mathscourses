@@ -1,0 +1,1531 @@
+<main class="book strand-fp-vectors" data-calc="scientific" data-book-page="topic" data-topic="scalar-product">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Vectors &middot; Part 1</span>
+      <h1>The scalar product</h1>
+      <p class="lead">Two vectors can be combined to give a single number, the scalar product {m:a"."b}. It is the sum of the products of the matching components, and it is also {m:abs(a)abs(b)cos theta}, where {m:theta} is the angle between the vectors. Putting the two together gives you the angle between any two vectors, in two or three dimensions. A scalar product of 0 tells you the vectors are perpendicular. This page covers vectors in column and i, j, k form, both ways to find the scalar product, the angle between two vectors, the perpendicular test, and the acute angle between two lines.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, lines in three dimensions, where the angle between two lines and the test for a right angle come straight from this page. Later, planes use a perpendicular vector (a normal), and mechanics uses the scalar product for work done by a force.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>The scalar product</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level work on vectors (adding vectors, multiplying a vector by a number, and the length of a vector) and on trigonometry in triangles (the cosine of an angle, and finding an angle from its cosine). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-column-vectors-and-i-j-k-form">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> The scalar product is part of every Further Pure vectors course. Which year it is taught in, and whether a board gives the formula in its booklet, depends on your board and your school, so check your own specification. The angle between two lines and the perpendicular test are used in all of them.</p>
+    <p><b>Calculator or by hand?</b> A calculator is needed to turn {m:cos theta} into an angle, and it must be in <b>degrees</b> mode (the question says if it wants radians). Do the scalar product and the lengths by hand first, as an exam question that says &ldquo;show that&rdquo; needs your working. Use the calculator afterwards, to check.</p></div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:a=col(3, 4)}. Find {m:abs(a)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:3^2=9}, {m:4^2=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">You forgot the square root. {m:abs(a)^2} is the sum of the squares, so take the square root of it.</li>
+        <li data-if="7">You did not square the components. Add the squares of the components, not the components themselves.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(a)^2=3^2+4^2=25}, so {m:abs(a)=5}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1/2" data-mode="value">
+      <p class="qtext">Find {m:cos 120deg}. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Sketch the cosine graph, or use {m:cos(180deg-x)=-cos x}.</li><li>{m:cos 60deg=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">The cosine of an angle between {m:90deg} and {m:180deg} is negative. {m:cos 120deg=-cos 60deg}.</li>
+        <li data-if="-0.866">That is {m:sin 120deg} with a minus sign. The cosine of {m:120deg} is {m:-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos 120deg=cos(180deg-60deg)=-cos 60deg=-frac(1, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="53.1" data-mode="value">
+      <p class="qtext">{m:cos theta=0.6}, and {m:theta} is an acute angle. Find {m:theta} in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use the inverse cosine, {m:arccos}, on your calculator, in degrees mode.</li><li>Type {m:arccos(0.6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36.9">That is {m:90deg-theta}, the angle whose sine is {m:0.6}. Use {m:arccos} (the inverse cosine) of {m:0.6}.</li>
+        <li data-if="0.9">Your calculator was in radians. Change it to degrees mode.</li>
+      </ul>
+      <div class="solution"><p>{m:theta=arccos(0.6)}, which is about {m:53.1deg}.</p></div>
+    </div>
+
+
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Solve {m:3q+6=0}. Type only the number.</p>
+      <ol class="ladder"><li>Take {m:6} from both sides first.</li><li>{m:3q=-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You moved {m:6} across without changing its sign. {m:3q=-6}, so {m:q=-2}.</li>
+        <li data-if="-6">You did not divide by 3. {m:3q=-6} gives {m:q=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:3q+6=0} gives {m:3q=-6}, so {m:q=-2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A right-angled triangle has two shorter sides of length 5 and 12. Find the length of the longest side. Type only the number.</p>
+      <ol class="ladder"><li>Use Pythagoras: the longest side squared is the sum of the other two squared.</li><li>{m:5^2+12^2=25+144}.</li></ol>
+      <ul class="wrong">
+        <li data-if="169">You forgot the square root. {m:5^2+12^2=169} is the square of the longest side.</li>
+        <li data-if="17">You added the lengths. Square them first, add, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:5^2+12^2=25+144=169}, and {m:sqrt(169)=13}.</p></div>
+    </div>
+
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Column vectors and i, j, k form</h2>
+    <p>A vector in two dimensions can be written as a <b>column</b>, {m:col(3, -2)}, or in <b>i, j form</b>, {m:3i-2j}. The top number goes with {m:i}, a step of 1 in the x direction, and the next goes with {m:j}, a step of 1 in the y direction. In three dimensions there is a third number, which goes with {m:k}, a step of 1 in the z direction. So {m:col(2, 5, -1)} and {m:2i+5j-k} are the same vector.</p>
+    <p>Three things to get right every time:</p>
+    <ul class="tick">
+      <li><b>A part that is missing has the number 0.</b> {m:5i-2k} is {m:col(5, 0, -2)}: there is no j part.</li>
+      <li><b>A coefficient of 1 is not written.</b> {m:-j} means {m:-1j}, so its number is {m:-1}.</li>
+      <li><b>The vector from A to B is B minus A.</b> {m:vec(AB)=b-a}, where {m:a} and {m:b} are the position vectors of the points.</li>
+    </ul>
+    <p>The <b>length</b> (or <b>modulus</b>) of a vector is found from Pythagoras: square each component, add, and take the square root. Written {m:abs(a)}, it is {m:sqrt(x^2+y^2+z^2)}. A vector of length 1 is a unit vector.</p>
+    <div class="key">
+      <p><b>Key idea:</b> Write a vector as a column or with {m:i}, {m:j}, {m:k}, using 0 for a missing part. {m:vec(AB)=b-a}. The length is {m:abs(a)=sqrt(x^2+y^2+z^2)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: from one form to the other</h3>
+      <p>Write {m:4i-3j+2k} as a column, and {m:col(1, 0, -6)} in i, j, k form. Then write {m:5i-2k} as a column.</p>
+      <ol class="steps"><li>The numbers in front of {m:i}, {m:j} and {m:k} are {m:4}, {m:-3} and {m:2}, so the column is {m:col(4, -3, 2)}.</li><li>The column {m:col(1, 0, -6)} has a j part of 0, so it is {m:i-6k}.</li><li>{m:5i-2k} has no j part, so its j number is 0.</li></ol>
+      <p>So {m:4i-3j+2k=col(4, -3, 2)}, {m:col(1, 0, -6)=i-6k} and {m:5i-2k=col(5, 0, -2)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the vector between two points</h3>
+      <p>{m:A(1, 2, 3)} and {m:B(4, 0, -1)}. Find {m:vec(AB)}.</p>
+      <ol class="steps"><li>{m:vec(AB)=b-a}, the end point minus the start point.</li><li>Subtract the matching entries: {m:4-1=3}, {m:0-2=-2} and {m:-1-3=-4}.</li></ol>
+      <p>{m:vec(AB)=col(3, -2, -4)}. Check: add {m:vec(AB)} to {m:A} to get {m:B}: {m:1+3=4}, {m:2+(-2)=0}, {m:3+(-4)=-1}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the length of a vector</h3>
+      <p>Find {m:abs(a)} for {m:a=col(2, 3, 6)}, and for {m:b=12i-5j}.</p>
+      <ol class="steps"><li>{m:abs(a)^2=2^2+3^2+6^2=4+9+36=49}, so {m:abs(a)=7}.</li><li>{m:abs(b)^2=12^2+(-5)^2=144+25=169}, so {m:abs(b)=13}.</li></ol>
+      <p>The lengths are {m:7} and {m:13}. A negative component is squared, so it gives a positive number.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the length of {m:col(1, 2, 2)}.</p>
+      <ol class="steps"><li>The squares of the components are {m:1}, {m:4} and <span class="blank" data-answers="4">___</span>.</li><li>Their sum is <span class="blank" data-answers="9">___</span>.</li><li>The length is the square root of the sum, which is <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(a)^2=1^2+2^2+2^2=1+4+4=9}, so {m:abs(a)=3}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: vectors in two forms</h2>
+    <div class="key" id="how-to-type-matrix">
+      <p><b>How to type a matrix answer.</b></p>
+      <ul>
+        <li>The grid of boxes is the matrix, with one box for each entry and row 1 along the top. Its size is the size of the answer. A column vector is a grid with one column.</li>
+        <li>Type one number in each box. Press Tab to move along a row, the Up and Down arrow keys to move between rows, and Enter to check.</li>
+        <li>Work out every entry. Do not leave a sum inside a box.</li>
+        <li>Type a negative number as <span class="typed">-3</span> and a fraction as <span class="typed">1/2</span> or <span class="typed">-3/2</span>, in its simplest form.</li>
+        <li>After you press Check, each box is marked right, nearly right or not right. A box marked nearly right has the right value in the wrong form, such as <span class="typed">2/4</span> for <span class="typed">1/2</span>.</li>
+        <li>Do not type commas, brackets or bars in a box.</li>
+      </ul>
+    </div>
+
+    <div class="q" data-answers="3 | -2" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">Write {m:3i-2j} as a column vector. Type it in the grid.</p>
+      <ol class="ladder"><li>The i part is the top entry, the j part is next, and the k part (if there is one) is the bottom entry.</li><li>A term such as {m:-j} has the number {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | 2">You lost a minus sign. A term such as {m:-5k} gives {m:-5} in the column.</li>
+        <li data-if="-2 | 3">You wrote the column upside down. The i part is the top entry and the last part is the bottom entry.</li>
+      </ul>
+      <div class="solution"><p>{m:3i-2j=col(3, -2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2 | 5 | -1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Write {m:2i+5j-k} as a column vector. Type it in the grid.</p>
+      <ol class="ladder"><li>The i part is the top entry, the j part is next, and the k part (if there is one) is the bottom entry.</li><li>A term such as {m:-j} has the number {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | 5 | 1">You lost a minus sign. A term such as {m:-5k} gives {m:-5} in the column.</li>
+        <li data-if="-1 | 5 | 2">You wrote the column upside down. The i part is the top entry and the last part is the bottom entry.</li>
+      </ul>
+      <div class="solution"><p>{m:2i+5j-k=col(2, 5, -1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4 | 0 | -3" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Write {m:4i-3k} as a column vector. Type it in the grid.</p>
+      <ol class="ladder"><li>The i part is the top entry, the j part is next, and the k part (if there is one) is the bottom entry.</li><li>A part that is missing has the number 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="4 | 0 | 3">You lost a minus sign. A term such as {m:-5k} gives {m:-5} in the column.</li>
+        <li data-if="4 | -3 | 0">You left out the missing part and moved the others up. A missing part has the number 0, and each number stays in its own place: i, then j, then k.</li>
+      </ul>
+      <div class="solution"><p>{m:4i-3k=col(4, 0, -3)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the vector {m:col(2, -1, 3)} in i, j, k form?</p>
+      <ul class="options">
+        <li data-correct>{m:2i-j+3k}</li>
+        <li data-why="The middle entry is -1, so the j part is -j and not +j.">{m:2i+j+3k}</li>
+        <li data-why="Every sign has been changed. The column has +2 and +3, so those parts are +2i and +3k.">{m:-2i+j-3k}</li>
+      </ul>
+      <ol class="ladder"><li>The first entry goes with {m:i}, the second with {m:j} and the third with {m:k}.</li><li>The middle entry is {m:-1}, so the j part is {m:-1j}, written {m:-j}.</li></ol>
+      <div class="solution"><p>{m:col(2, -1, 3)=2i+(-1)j+3k=2i-j+3k}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | -3" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">{m:A(1, 2)} and {m:B(4, -1)}. Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:4-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 | 3">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=col(4, -1)-col(1, 2)=col(3, -3)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-2 | 5 | -2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A(2, -1, 3)} and {m:B(0, 4, 1)}. Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:0-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | -5 | 2">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=col(0, 4, 1)-col(2, -1, 3)=col(-2, 5, -2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:a=col(2, 3, 6)}. Find {m:abs(a)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:2^2=4}, {m:3^2=9}, {m:6^2=36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">You forgot the square root. {m:abs(a)^2} is the sum of the squares, so take the square root of it.</li>
+        <li data-if="11">You did not square the components. Add the squares of the components, not the components themselves.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(a)^2=2^2+3^2+6^2=49}, so {m:abs(a)=7}.</p></div>
+    </div>
+
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:a=12i-5j}. Find {m:abs(a)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:12^2=144}, {m:(-5)^2=25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="169">You forgot the square root. {m:abs(a)^2} is the sum of the squares, so take the square root of it.</li>
+        <li data-if="7">You did not square the components. Add the squares of the components, not the components themselves.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(a)^2=12^2+(-5)^2=169}, so {m:abs(a)=13}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. The scalar product from components</h2>
+    <p>The <b>scalar product</b> of two vectors is found by multiplying the matching components and adding the results. For two-dimensional vectors, {m:a"."b=a_1 b_1+a_2 b_2}. For three-dimensional vectors it has a third product: {m:a"."b=a_1 b_1+a_2 b_2+a_3 b_3}. It is also called the <b>dot product</b>, because of the dot in {m:a"."b}.</p>
+    <p>The answer is a <b>number</b>, not a vector. That is why it is called a scalar: a scalar is a plain number. It works the same way in column form and in i, j, k form, because {m:i"."i=1}, {m:j"."j=1} and {m:k"."k=1}, while {m:i"."j}, {m:j"."k} and {m:i"."k} are all {m:0}.</p>
+    <p>Three rules you will use again and again:</p>
+    <ul class="tick">
+      <li>{m:a"."b=b"."a}: the order does not matter.</li>
+      <li>{m:a"."(b+c)=a"."b+a"."c}: it spreads over a bracket.</li>
+      <li>{m:a"."a=abs(a)^2}: a vector dotted with itself is its length squared.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> {m:a"."b} is the sum of the products of the matching components, and it is a number. Keep every minus sign when you multiply, then add.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two dimensions</h3>
+      <p>{m:a=col(2, 5)} and {m:b=col(3, -1)}. Find {m:a"."b}.</p>
+      <ol class="steps"><li>Multiply the matching components: {m:2*3=6} and {m:5*(-1)=-5}.</li><li>Add the products.</li></ol>
+      <p>{m:a"."b=2*3+5*(-1)=6-5=1}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: three dimensions with negative numbers</h3>
+      <p>{m:a=col(1, -2, 4)} and {m:b=col(3, 5, -2)}. Find {m:a"."b}.</p>
+      <ol class="steps"><li>The three products are {m:1*3=3}, {m:(-2)*5=-10} and {m:4*(-2)=-8}.</li><li>Add them: {m:3-10-8}.</li></ol>
+      <p>{m:a"."b=1*3+(-2)*5+4*(-2)=3-10-8=-15}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: i, j, k form</h3>
+      <p>Find {m:a"."b} for {m:a=2i+j-3k} and {m:b=i-4j+2k}.</p>
+      <ol class="steps"><li>Read the numbers: {m:a} has {m:2}, {m:1}, {m:-3} and {m:b} has {m:1}, {m:-4}, {m:2}.</li><li>Multiply and add.</li></ol>
+      <p>{m:a"."b=2*1+1*(-4)+(-3)*2=2-4-6=-8}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: spreading over a bracket</h3>
+      <p>{m:a=col(1, 2)}, {m:b=col(3, 1)} and {m:c=col(-1, 4)}. Find {m:a"."(b+c)}.</p>
+      <ol class="steps"><li>{m:b+c=col(2, 5)}.</li><li>{m:a"."(b+c)=1*2+2*5=2+10}.</li></ol>
+      <p>{m:a"."(b+c)=12}. Check: {m:a"."b=1*3+2*1=5} and {m:a"."c=1*(-1)+2*4=7}, and {m:5+7=12}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:a"."b} for {m:a=col(4, 0, -2)} and {m:b=col(1, 7, 3)}.</p>
+      <ol class="steps"><li>The first product {m:4*1} is <span class="blank" data-answers="4">___</span>.</li><li>The second product {m:0*7} is <span class="blank" data-answers="0">___</span>.</li><li>The third product {m:(-2)*3} is <span class="blank" data-answers="-6">___</span>.</li><li>So the scalar product {m:a"."b} is <span class="blank" data-answers="-2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a"."b=4*1+0*7+(-2)*3=4+0-6=-2}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the scalar product from components</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:a=col(2, 5)} and {m:b=col(3, -1)}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:2*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="11">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*3+5*(-1)}. That is {m:6-5=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:a=3i-2j} and {m:b=4i+5j}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:3*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="22">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=3*4+(-2)*5}. That is {m:12-10=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-15" data-mode="value">
+      <p class="qtext">{m:a=col(1, -2, 4)} and {m:b=col(3, 5, -2)}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:1*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="21">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+        <li data-if="-7">You left out the last pair. In three dimensions there are three products to add: the i parts, the j parts and the k parts.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=1*3+(-2)*5+4*(-2)}. That is {m:3-10-8=-15}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">{m:a=2i+j-3k} and {m:b=i-4j+2k}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:2*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="12">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+        <li data-if="-2">You left out the last pair. In three dimensions there are three products to add: the i parts, the j parts and the k parts.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*1+1*(-4)+(-3)*2}. That is {m:2-4-6=-8}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:a=col(4, 0, -2)} and {m:b=col(1, 7, 3)}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:4*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="10">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+        <li data-if="4">You left out the last pair. In three dimensions there are three products to add: the i parts, the j parts and the k parts.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=4*1+0*7+(-2)*3}. That is {m:4+0-6=-2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">{m:a=col(6, 3)} and {m:b=col(1, -2)}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:6*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="12">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=6*1+3*(-2)}. That is {m:6-6=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:a=col(1, 2)}, {m:b=col(3, 1)} and {m:c=col(-1, 4)}. Find {m:a"."(b+c)}. Type only the number.</p>
+      <ol class="ladder"><li>Add {m:b} and {m:c} first, to make one vector.</li><li>{m:b+c=col(2, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You found {m:a"."b} only and forgot {m:a"."c}. The bracket holds both vectors.</li>
+      </ul>
+      <div class="solution"><p>{m:b+c=col(2, 5)}. {m:a"."(b+c)=1*2+2*5}. That is {m:2+10=12}. (The same as {m:a"."b+a"."c=5+7}.)</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is true for every pair of vectors {m:a} and {m:b}?</p>
+      <ul class="options">
+        <li data-correct>{m:a"."b=b"."a}</li>
+        <li data-why="The scalar product is a number, a scalar. That is what the name says.">{m:a"."b} is a vector</li>
+        <li data-why="a.a is the length of a squared, which is zero only for the zero vector.">{m:a"."a=0}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:a=col(1, 2)} and {m:b=col(3, 4)} in each statement.</li><li>Multiplying numbers can be done in either order.</li></ol>
+      <div class="solution"><p>{m:a"."b=a_1 b_1+a_2 b_2} and {m:b"."a=b_1 a_1+b_2 a_2}, which are the same because {m:a_1 b_1=b_1 a_1}. The scalar product is a number, and {m:a"."a=abs(a)^2} is positive unless {m:a} is the zero vector.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. The scalar product and the angle</h2>
+    <p>There is a second way to find the scalar product. If {m:theta} is the angle between {m:a} and {m:b}, with both vectors drawn starting at the same point, then {m:a"."b=abs(a)abs(b)cos theta}. The angle is always between {m:0deg} and {m:180deg}. This is the formula that turns a scalar product into an angle.</p>
+    <p>Rearranged, it gives the angle: {m:cos theta=frac(a"."b, abs(a)abs(b))}. The sign of the scalar product says what kind of angle it is, because the sign of {m:cos theta} is the sign of {m:a"."b}:</p>
+    <ul class="tick">
+      <li>{m:a"."b>0} means {m:cos theta>0}: the angle is <b>acute</b> (less than {m:90deg}).</li>
+      <li>{m:a"."b<0} means {m:cos theta<0}: the angle is <b>obtuse</b> (between {m:90deg} and {m:180deg}).</li>
+      <li>{m:a"."b=0} means {m:cos theta=0}: the angle is a <b>right angle</b>.</li>
+    </ul>
+    <p>Useful values: {m:cos 0deg=1}, {m:cos 60deg=frac(1, 2)}, {m:cos 90deg=0}, {m:cos 120deg=-frac(1, 2)} and {m:cos 180deg=-1}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:a"."b=abs(a)abs(b)cos theta}, so {m:cos theta=frac(a"."b, abs(a)abs(b))}. The sign of {m:a"."b} tells you whether the angle is acute, obtuse or a right angle.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the scalar product from the angle</h3>
+      <p>{m:abs(a)=4}, {m:abs(b)=6} and the angle between {m:a} and {m:b} is {m:60deg}. Find {m:a"."b}.</p>
+      <ol class="steps"><li>Use {m:a"."b=abs(a)abs(b)cos theta}.</li><li>{m:cos 60deg=frac(1, 2)}.</li></ol>
+      <p>{m:a"."b=4*6*frac(1, 2)=12}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an obtuse angle</h3>
+      <p>{m:abs(a)=5}, {m:abs(b)=8} and the angle between them is {m:120deg}. Find {m:a"."b}.</p>
+      <ol class="steps"><li>{m:cos 120deg=-frac(1, 2)}.</li><li>{m:a"."b=5*8*(-frac(1, 2))}.</li></ol>
+      <p>{m:a"."b=-20}. The answer is negative, as it must be for an obtuse angle.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: finding cos theta</h3>
+      <p>{m:a"."b=-15}, {m:abs(a)=5} and {m:abs(b)=6}. Find {m:cos theta}.</p>
+      <ol class="steps"><li>{m:cos theta=frac(a"."b, abs(a)abs(b))=frac(-15, 5*6)}.</li><li>Simplify the fraction.</li></ol>
+      <p>{m:cos theta=-frac(1, 2)}. So {m:theta=120deg}, an obtuse angle.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:abs(a)=3}, {m:abs(b)=7} and the angle between {m:a} and {m:b} is {m:180deg}. Find {m:a"."b}.</p>
+      <ol class="steps"><li>{m:cos 180deg} is <span class="blank" data-answers="-1">___</span>.</li><li>The product {m:abs(a)abs(b)} is <span class="blank" data-answers="21">___</span>.</li><li>So {m:a"."b} is <span class="blank" data-answers="-21">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The vectors point in opposite directions. {m:a"."b=3*7*(-1)=-21}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the scalar product and the angle</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:abs(a)=4} and {m:abs(b)=6}, and the angle between {m:a} and {m:b} is {m:60deg}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:a"."b=abs(a)abs(b)cos theta}.</li><li>{m:cos 60deg=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">You left out {m:cos theta}. {m:a"."b=abs(a)abs(b)cos theta}, and {m:cos theta} is not 1 here.</li>
+        <li data-if="5">You added the moduli. They are multiplied: {m:abs(a)abs(b)cos theta}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=4*6*cos 60deg}, and {m:cos 60deg=frac(1, 2)}. So {m:a"."b=24*0.5=12}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-20" data-mode="value">
+      <p class="qtext">{m:abs(a)=5} and {m:abs(b)=8}, and the angle between {m:a} and {m:b} is {m:120deg}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:a"."b=abs(a)abs(b)cos theta}.</li><li>{m:cos 120deg=-frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">You left out {m:cos theta}. {m:a"."b=abs(a)abs(b)cos theta}, and {m:cos theta} is not 1 here.</li>
+        <li data-if="-6.5">You added the moduli. They are multiplied: {m:abs(a)abs(b)cos theta}.</li>
+        <li data-if="20">You dropped the minus sign. {m:cos theta} is negative for an angle over 90 degrees, so {m:a"."b} is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=5*8*cos 120deg}, and {m:cos 120deg=-frac(1, 2)}. So {m:a"."b=40*(-0.5)=-20}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-21" data-mode="value">
+      <p class="qtext">{m:abs(a)=3} and {m:abs(b)=7}, and the angle between {m:a} and {m:b} is {m:180deg}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:a"."b=abs(a)abs(b)cos theta}.</li><li>{m:cos 180deg=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">You left out {m:cos theta}. {m:a"."b=abs(a)abs(b)cos theta}, and {m:cos theta} is not 1 here.</li>
+        <li data-if="-10">You added the moduli. They are multiplied: {m:abs(a)abs(b)cos theta}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=3*7*cos 180deg}, and {m:cos 180deg=-1}. So {m:a"."b=21*(-1)=-21}.</p></div>
+    </div>
+
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">{m:abs(a)=10} and {m:abs(b)=2}, and the angle between {m:a} and {m:b} is {m:90deg}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:a"."b=abs(a)abs(b)cos theta}.</li><li>{m:cos 90deg=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You left out {m:cos theta}. {m:a"."b=abs(a)abs(b)cos theta}, and {m:cos theta} is not 1 here.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=10*2*cos 90deg}, and {m:cos 90deg=0}. So {m:a"."b=20*0=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">{m:a"."b=24}, {m:abs(a)=6} and {m:abs(b)=8}. Find {m:cos theta}, where {m:theta} is the angle between {m:a} and {m:b}. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Rearrange {m:a"."b=abs(a)abs(b)cos theta} to make {m:cos theta} the subject.</li><li>Divide {m:24} by the product {m:6*8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12/7">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="4">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos theta=frac(a"."b, abs(a)abs(b))=frac(24, 6*8)=frac(1, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1/2" data-mode="value">
+      <p class="qtext">{m:a"."b=-15}, {m:abs(a)=5} and {m:abs(b)=6}. Find {m:cos theta}, where {m:theta} is the angle between {m:a} and {m:b}. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Rearrange {m:a"."b=abs(a)abs(b)cos theta} to make {m:cos theta} the subject.</li><li>Divide {m:-15} by the product {m:5*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-15/11">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="1/2">You dropped the minus sign. {m:a"."b} is negative, so {m:cos theta} is negative and the angle is obtuse.</li>
+        <li data-if="-3">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos theta=frac(a"."b, abs(a)abs(b))=frac(-15, 5*6)=frac(-1, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(2, 3)} and {m:b=col(-4, 1)}. Without finding the angle, decide whether the angle between {m:a} and {m:b} is acute, obtuse or a right angle.</p>
+      <ul class="options">
+        <li data-why="The scalar product is -5, which is negative, so cos theta is negative.">Acute</li>
+        <li data-correct>Obtuse</li>
+        <li data-why="The scalar product is -5, not 0, so the angle is not a right angle.">A right angle</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:a"."b}. Only its sign matters.</li><li>Positive means acute, negative means obtuse, and 0 means a right angle.</li></ol>
+      <div class="solution"><p>{m:a"."b=2*(-4)+3*1=-5}. The scalar product is negative, so cos theta is negative and the angle is more than 90 degrees.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(3, -2, 1)} and {m:b=col(2, 5, 4)}. Without finding the angle, decide whether the angle between {m:a} and {m:b} is acute, obtuse or a right angle.</p>
+      <ul class="options">
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Acute</li>
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Obtuse</li>
+        <li data-correct>A right angle</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:a"."b}. Only its sign matters.</li><li>Positive means acute, negative means obtuse, and 0 means a right angle.</li></ol>
+      <div class="solution"><p>{m:a"."b=3*2+(-2)*5+1*4=0}. The scalar product is 0, so cos theta is 0 and the angle is exactly 90 degrees.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which formula gives {m:cos theta}, where {m:theta} is the angle between {m:a} and {m:b}?</p>
+      <ul class="options">
+        <li data-correct>{m:cos theta=frac(a"."b, abs(a)abs(b))}</li>
+        <li data-why="That is upside down. The scalar product is on the top.">{m:cos theta=frac(abs(a)abs(b), a"."b)}</li>
+        <li data-why="That multiplies by the lengths. From a.b = |a||b|cos(theta) you divide by the lengths.">{m:cos theta=a"."b abs(a)abs(b)}</li>
+      </ul>
+      <ol class="ladder"><li>Start from {m:a"."b=abs(a)abs(b)cos theta}.</li><li>Divide both sides by {m:abs(a)abs(b)}.</li></ol>
+      <div class="solution"><p>{m:a"."b=abs(a)abs(b)cos theta} gives {m:cos theta=frac(a"."b, abs(a)abs(b))} after dividing both sides by {m:abs(a)abs(b)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Finding the angle between two vectors</h2>
+    <p>To find the angle between two vectors, use three steps:</p>
+    <ol class="steps"><li>Work out the scalar product {m:a"."b} from the components.</li><li>Work out the two lengths {m:abs(a)} and {m:abs(b)}.</li><li>Put them into {m:cos theta=frac(a"."b, abs(a)abs(b))}, then use the inverse cosine, {m:arccos}, with your calculator in degrees mode.</li></ol>
+    <p>If {m:a"."b} is negative, the angle comes out obtuse. Keep the minus sign in {m:cos theta}: the calculator then gives the obtuse angle. Do not take the minus sign away to make the angle acute. If the lengths happen to be whole numbers, {m:cos theta} is a fraction, and you can give it exactly: for {m:col(3, 4)} and {m:col(5, 12)} the scalar product is {m:63}, the lengths are {m:5} and {m:13}, and {m:cos theta=frac(63, 65)}. When the lengths are square roots, leave them as square roots in {m:cos theta} until the last step.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:theta=arccos(frac(a"."b, abs(a)abs(b)))}, with the calculator in degrees. A negative scalar product gives an obtuse angle.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an obtuse angle</h3>
+      <p>Find the angle between {m:a=col(4, 3)} and {m:b=col(1, -2)}, to 1 decimal place.</p>
+      <ol class="steps"><li>{m:a"."b=4*1+3*(-2)=4-6=-2}.</li><li>{m:abs(a)=sqrt(4^2+3^2)=5} and {m:abs(b)=sqrt(1^2+(-2)^2)=sqrt(5)}.</li><li>{m:cos theta=frac(-2, 5*sqrt(5))}, which is about {m:-0.1789}.</li></ol>
+      <p>{m:theta=arccos(-0.1789)}, which is about {m:100.3deg}. The angle is obtuse, as the negative scalar product predicted.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: three dimensions</h3>
+      <p>Find the angle between {m:a=col(1, 2, 3)} and {m:b=col(4, -1, 2)}, to 1 decimal place.</p>
+      <ol class="steps"><li>{m:a"."b=1*4+2*(-1)+3*2=4-2+6=8}.</li><li>{m:abs(a)^2=1+4+9=14} and {m:abs(b)^2=16+1+4=21}.</li><li>{m:cos theta=frac(8, sqrt(14)sqrt(21))}, which is about {m:0.4666}.</li></ol>
+      <p>{m:theta=arccos(0.4666)}, which is about {m:62.2deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an exact value of cos theta</h3>
+      <p>Find {m:cos theta} exactly for {m:a=col(6, 2, 3)} and {m:b=col(4, -4, 2)}.</p>
+      <ol class="steps"><li>{m:a"."b=6*4+2*(-4)+3*2=24-8+6=22}.</li><li>{m:abs(a)^2=36+4+9=49} so {m:abs(a)=7}, and {m:abs(b)^2=16+16+4=36} so {m:abs(b)=6}.</li></ol>
+      <p>{m:cos theta=frac(22, 7*6)=frac(11, 21)}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:cos theta} for {m:a=col(1, 2, 2)} and {m:b=col(2, 3, 6)}.</p>
+      <ol class="steps"><li>The scalar product {m:a"."b} is <span class="blank" data-answers="20">___</span>.</li><li>The length {m:abs(a)} is <span class="blank" data-answers="3">___</span>.</li><li>The length {m:abs(b)} is <span class="blank" data-answers="7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cos theta=frac(20, 3*7)=frac(20, 21)}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding the angle</h2>
+    <div class="q" data-answers="108.4" data-mode="value">
+      <p class="qtext">{m:a=col(4, 3)} and {m:b=col(1, -3)}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="71.6">You gave the acute angle. {m:a"."b} is negative, so {m:cos theta} is negative and the angle is obtuse (more than 90 degrees). Do not take the minus sign away.</li>
+        <li data-if="1.9">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="127.8">You added the moduli in place of multiplying them. The bottom of the fraction is {m:abs(a)abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=4*1+3*(-3)=-5}. {m:abs(a)^2=4^2+3^2=25} and {m:abs(b)^2=1^2+(-3)^2=10}. {m:cos theta=frac(-5, sqrt(25)sqrt(10))}, which is about {m:-0.3162}. {m:theta=arccos(-0.3162)}, which is about {m:108.4deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="86.6" data-mode="value">
+      <p class="qtext">{m:a=col(3, -1)} and {m:b=col(2, 5)}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="83.3">You added the moduli in place of multiplying them. The bottom of the fraction is {m:abs(a)abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=3*2+(-1)*5=1}. {m:abs(a)^2=3^2+(-1)^2=10} and {m:abs(b)^2=2^2+5^2=29}. {m:cos theta=frac(1, sqrt(10)sqrt(29))}, which is about {m:0.0587}. {m:theta=arccos(0.0587)}, which is about {m:86.6deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="62.2" data-mode="value">
+      <p class="qtext">{m:a=col(1, 2, 3)} and {m:b=col(4, -1, 2)}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="16">You added the moduli in place of multiplying them. The bottom of the fraction is {m:abs(a)abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=1*4+2*(-1)+3*2=8}. {m:abs(a)^2=1^2+2^2+3^2=14} and {m:abs(b)^2=4^2+(-1)^2+2^2=21}. {m:cos theta=frac(8, sqrt(14)sqrt(21))}, which is about {m:0.4666}. {m:theta=arccos(0.4666)}, which is about {m:62.2deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="117.8" data-mode="value">
+      <p class="qtext">{m:a=col(2, -1, 3)} and {m:b=col(1, 4, -2)}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="62.2">You gave the acute angle. {m:a"."b} is negative, so {m:cos theta} is negative and the angle is obtuse (more than 90 degrees). Do not take the minus sign away.</li>
+        <li data-if="2.1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="164">You added the moduli in place of multiplying them. The bottom of the fraction is {m:abs(a)abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*1+(-1)*4+3*(-2)=-8}. {m:abs(a)^2=2^2+(-1)^2+3^2=14} and {m:abs(b)^2=1^2+4^2+(-2)^2=21}. {m:cos theta=frac(-8, sqrt(14)sqrt(21))}, which is about {m:-0.4666}. {m:theta=arccos(-0.4666)}, which is about {m:117.8deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">{m:a=2i+j-2k} and {m:b=3i-4k}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=14}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*3+1*0+(-2)*(-4)=14}. {m:abs(a)^2=2^2+1^2+(-2)^2=9} and {m:abs(b)^2=3^2+0^2+(-4)^2=25}. {m:cos theta=frac(14, sqrt(9)sqrt(25))}, which is about {m:0.9333}. {m:theta=arccos(0.9333)}, which is about {m:21deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="11/21" data-mode="value">
+      <p class="qtext">{m:a=col(6, 2, 3)} and {m:b=col(4, -4, 2)}, and {m:theta} is the angle between them. Find {m:cos theta} as a fraction in its simplest form. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=22}, {m:abs(a)=7} and {m:abs(b)=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22/13">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="22/7">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=6*4+2*(-4)+3*2=22}. {m:abs(a)=7} and {m:abs(b)=6}. {m:cos theta=frac(22, 7*6)=frac(11, 21)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="63/65" data-mode="value">
+      <p class="qtext">{m:a=col(3, 4)} and {m:b=col(5, 12)}, and {m:theta} is the angle between them. Find {m:cos theta} as a fraction in its simplest form. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=63}, {m:abs(a)=5} and {m:abs(b)=13}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/2">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="63/5">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=3*5+4*12=63}. {m:abs(a)=5} and {m:abs(b)=13}. {m:cos theta=frac(63, 5*13)=frac(63, 65)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(2, 3)} and {m:b=col(-3, 2)}. Without finding the angle, decide whether the angle between {m:a} and {m:b} is acute, obtuse or a right angle.</p>
+      <ul class="options">
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Acute</li>
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Obtuse</li>
+        <li data-correct>A right angle</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:a"."b}. Only its sign matters.</li><li>Positive means acute, negative means obtuse, and 0 means a right angle.</li></ol>
+      <div class="solution"><p>{m:a"."b=2*(-3)+3*2=0}. The scalar product is 0, so cos theta is 0 and the angle is exactly 90 degrees.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(4, -1, 2)} and {m:b=col(1, 2, 3)}. Without finding the angle, decide whether the angle between {m:a} and {m:b} is acute, obtuse or a right angle.</p>
+      <ul class="options">
+        <li data-correct>Acute</li>
+        <li data-why="The scalar product is 8, which is positive, so cos theta is positive.">Obtuse</li>
+        <li data-why="The scalar product is 8, not 0, so the angle is not a right angle.">A right angle</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:a"."b}. Only its sign matters.</li><li>Positive means acute, negative means obtuse, and 0 means a right angle.</li></ol>
+      <div class="solution"><p>{m:a"."b=4*1+(-1)*2+2*3=8}. The scalar product is positive, so cos theta is positive and the angle is less than 90 degrees.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Perpendicular vectors</h2>
+    <p>Two non-zero vectors are <b>perpendicular</b> (at a right angle) exactly when their scalar product is {m:0}. The reason is in the formula: {m:a"."b=abs(a)abs(b)cos theta}, and if {m:theta=90deg} then {m:cos theta=0}. In the other direction, if {m:a"."b=0} and neither vector is zero, then {m:cos theta=0}, so {m:theta=90deg}.</p>
+    <p>This turns a question about angles into an equation. To find an unknown that makes two vectors perpendicular, write {m:a"."b} with the unknown in it, put it equal to {m:0}, and solve. Sometimes the unknown appears in both vectors. Then the equation can be a quadratic, and you must look for two solutions.</p>
+    <p>You can also be asked for an unknown that gives a particular scalar product, such as {m:a"."b=14}. It is the same method with {m:14} on the right in place of {m:0}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> Perpendicular vectors have {m:a"."b=0}. To find an unknown, write {m:a"."b} in terms of it, put the result equal to 0 (or to the value you are given), and solve.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: finding an unknown</h3>
+      <p>{m:a=col(p, 3)} and {m:b=col(4, -2)} are perpendicular. Find {m:p}.</p>
+      <ol class="steps"><li>{m:a"."b=p*4+3*(-2)=4p-6}.</li><li>Put {m:a"."b} equal to 0: {m:4p-6=0}.</li></ol>
+      <p>{m:4p=6}, so {m:p=frac(3, 2)}. Check: {m:frac(3, 2)*4+3*(-2)=6-6=0}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: three dimensions</h3>
+      <p>{m:a=col(p, 2, -1)} and {m:b=col(3, 4, 5)} are perpendicular. Find {m:p}.</p>
+      <ol class="steps"><li>{m:a"."b=p*3+2*4+(-1)*5=3p+8-5=3p+3}.</li><li>Put {m:3p+3=0}.</li></ol>
+      <p>{m:3p=-3}, so {m:p=-1}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an unknown in both vectors</h3>
+      <p>{m:a=col(p, 3)} and {m:b=col(p, -12)} are perpendicular. Find the two possible values of {m:p}.</p>
+      <ol class="steps"><li>{m:a"."b=p*p+3*(-12)=p^2-36}.</li><li>Put {m:p^2-36=0}, so {m:p^2=36}.</li></ol>
+      <p>{m:p=6} or {m:p=-6}. Both work: {m:6*6+3*(-12)=0} and {m:(-6)*(-6)+3*(-12)=0}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:a=col(2, q)} and {m:b=col(9, 6)} are perpendicular. Find {m:q}.</p>
+      <ol class="steps"><li>The number in front of {m:q} in {m:a"."b} is <span class="blank" data-answers="6">___</span>.</li><li>The number term of {m:a"."b} is <span class="blank" data-answers="18">___</span>.</li><li>So {m:6q+18=0} gives {m:q} equal to <span class="blank" data-answers="-3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:18+6q=0} gives {m:6q=-18}, so {m:q=-3}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: perpendicular vectors</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of vectors is perpendicular?</p>
+      <ul class="options">
+        <li data-why="Their scalar product is 6-5=1, not 0, so they are not perpendicular.">{m:col(3, 1)} and {m:col(2, -5)}</li>
+        <li data-correct>{m:col(2, 4)} and {m:col(-4, 2)}</li>
+        <li data-why="Their scalar product is 3+8=11, not 0, so they are not perpendicular.">{m:col(1, 2)} and {m:col(3, 4)}</li>
+      </ul>
+      <ol class="ladder"><li>Perpendicular vectors have a scalar product of 0.</li><li>Work out {m:a"."b} for each pair.</li></ol>
+      <div class="solution"><p>Only the pair {m:col(2, 4)} and {m:col(-4, 2)} has {m:a"."b=2*(-4)+4*2=0}. The others do not give 0.</p></div>
+    </div>
+
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:a=col(p, 3)} and {m:b=col(4, -2)} are perpendicular. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Perpendicular vectors have {m:a"."b=0}. Write {m:a"."b} with {m:p} in it.</li><li>{m:a"."b=4p+(-6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3/2">You moved the number to the other side without changing its sign. {m:4p+(-6)=0} gives {m:4p=6}.</li>
+        <li data-if="6">You did not divide by the number in front of {m:p}. {m:4p=6} means {m:p=frac(6, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*4+3*(-2)=4p+(-6)}. Put this equal to {m:0}: {m:4p=6}, so {m:p=frac(3, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:a=col(p, 2, -1)} and {m:b=col(3, 4, 5)} are perpendicular. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Perpendicular vectors have {m:a"."b=0}. Write {m:a"."b} with {m:p} in it.</li><li>{m:a"."b=3p+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You moved the number to the other side without changing its sign. {m:3p+3=0} gives {m:3p=-3}.</li>
+        <li data-if="-3">You did not divide by the number in front of {m:p}. {m:3p=-3} means {m:p=frac(-3, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*3+2*4+(-1)*5=3p+3}. Put this equal to {m:0}: {m:3p=-3}, so {m:p=-1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:a=qi+2j} and {m:b=3i-6j} are perpendicular. Find {m:q}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Perpendicular vectors have {m:a"."b=0}. Write {m:a"."b} with {m:q} in it.</li><li>{m:a"."b=3q+(-12)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You moved the number to the other side without changing its sign. {m:3q+(-12)=0} gives {m:3q=12}.</li>
+        <li data-if="12">You did not divide by the number in front of {m:q}. {m:3q=12} means {m:q=frac(12, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=q*3+2*(-6)=3q+(-12)}. Put this equal to {m:0}: {m:3q=12}, so {m:q=4}.</p></div>
+    </div>
+
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:a=col(2, p, 3)} and {m:b=col(4, -1, 2)} are perpendicular. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Perpendicular vectors have {m:a"."b=0}. Write {m:a"."b} with {m:p} in it.</li><li>{m:a"."b=-1p+14}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-14">You moved the number to the other side without changing its sign. {m:-1p+14=0} gives {m:-1p=-14}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*4+p*(-1)+3*2=-1p+14}. Put this equal to {m:0}: {m:-1p=-14}, so {m:p=14}.</p></div>
+    </div>
+
+    <div class="q" data-answers="6, -6;-6, 6;6 or -6;-6 or 6" data-mode="value">
+      <p class="qtext">{m:a=col(p, 3)} and {m:b=col(p, -12)} are perpendicular. Find the two possible values of {m:p}. Type them with a comma between, in either order.</p>
+      <ol class="ladder"><li>Perpendicular vectors have {m:a"."b=0}. Write {m:a"."b} with {m:p} in it.</li><li>{m:a"."b=p*p+3*(-12)=p^2-36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You stopped at {m:p^2=36}. Take the square root of both sides, remembering both signs.</li>
+        <li data-if="6">{m:p^2=36} has two solutions, not one. A negative number squared is also {m:36}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*p+3*(-12)=p^2-36}. Put it equal to 0: {m:p^2=36}, so {m:p=6} or {m:p=-6}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(2, -6)} and {m:b=col(3, 1)}. Without finding the angle, decide whether the angle between {m:a} and {m:b} is acute, obtuse or a right angle.</p>
+      <ul class="options">
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Acute</li>
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Obtuse</li>
+        <li data-correct>A right angle</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:a"."b}. Only its sign matters.</li><li>Positive means acute, negative means obtuse, and 0 means a right angle.</li></ol>
+      <div class="solution"><p>{m:a"."b=2*3+(-6)*1=0}. The scalar product is 0, so cos theta is 0 and the angle is exactly 90 degrees.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(1, -2, 2)} and {m:b=col(4, 3, 1)}. Without finding the angle, decide whether the angle between {m:a} and {m:b} is acute, obtuse or a right angle.</p>
+      <ul class="options">
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Acute</li>
+        <li data-why="The scalar product is 0, which is zero, so cos theta is zero.">Obtuse</li>
+        <li data-correct>A right angle</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:a"."b}. Only its sign matters.</li><li>Positive means acute, negative means obtuse, and 0 means a right angle.</li></ol>
+      <div class="solution"><p>{m:a"."b=1*4+(-2)*3+2*1=0}. The scalar product is 0, so cos theta is 0 and the angle is exactly 90 degrees.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of vectors is perpendicular?</p>
+      <ul class="options">
+        <li data-correct>{m:col(1, 1, 1)} and {m:col(1, 2, -3)}</li>
+        <li data-why="Their scalar product is 2+0+2=4, not 0, so they are not perpendicular.">{m:col(2, 0, 1)} and {m:col(1, 5, 2)}</li>
+        <li data-why="Their scalar product is 3+1+0=4, not 0, so they are not perpendicular.">{m:col(3, 1, 0)} and {m:col(1, 1, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>Perpendicular vectors have a scalar product of 0.</li><li>Work out {m:a"."b} for each pair.</li></ol>
+      <div class="solution"><p>Only the pair {m:col(1, 1, 1)} and {m:col(1, 2, -3)} has {m:a"."b=1*1+1*2+1*(-3)=0}. The others do not give 0.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. The angle between two lines</h2>
+    <p>A line in vector form is {m:r=col(1, 2)+t col(3, 4)}. The first column is a point on the line (a position vector), and the second is the <b>direction vector</b>, the direction the line runs. Only the direction vector says how a line is tilted. The angle between two lines is the angle between their direction vectors, so the scalar product finds it.</p>
+    <p>Two lines cross at a pair of angles, one acute and one obtuse, adding to {m:180deg}. The question usually asks for the <b>acute angle</b>. Work out {m:cos theta} from the direction vectors. If {m:cos theta} is negative the calculator gives the obtuse angle, so take {m:180deg} minus it, or use the positive value of {m:cos theta}.</p>
+    <p>A line {m:y=m x+c} has direction vector {m:col(1, m)}, because moving 1 across moves up {m:m}. Two lines are <b>parallel</b> if one direction vector is a multiple of the other, and <b>perpendicular</b> if the scalar product of the direction vectors is {m:0}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> The angle between two lines is the angle between their direction vectors. Find {m:cos theta} from the scalar product, and give the acute angle: if the angle is obtuse, subtract it from {m:180deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a negative scalar product</h3>
+      <p>Line 1 is {m:r_1=col(1, 2)+t col(2, 1)} and line 2 is {m:r_2=col(4, -1)+s col(1, -3)}. Find the acute angle between the lines, to 1 decimal place.</p>
+      <ol class="steps"><li>The direction vectors are {m:d_1=col(2, 1)} and {m:d_2=col(1, -3)}.</li><li>{m:d_1"."d_2=2*1+1*(-3)=2-3=-1}. The lengths are {m:abs(d_1)=sqrt(5)} and {m:abs(d_2)=sqrt(10)}.</li><li>{m:cos theta=frac(-1, sqrt(5)sqrt(10))}, which is about {m:-0.1414}, so {m:theta=arccos(-0.1414)}, which is about {m:98.1deg}.</li></ol>
+      <p>This is obtuse, so the acute angle is {m:180deg-98.1deg=81.9deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two lines given as y = mx + c</h3>
+      <p>Find the acute angle between {m:y=2x+1} and {m:y=-3x+4}.</p>
+      <ol class="steps"><li>The direction vectors are {m:col(1, 2)} and {m:col(1, -3)}.</li><li>{m:col(1, 2)"."col(1, -3)=1*1+2*(-3)=1-6=-5}. The lengths are {m:sqrt(5)} and {m:sqrt(10)}.</li><li>{m:cos theta=frac(-5, sqrt(5)sqrt(10))}, which is about {m:-0.7071}, so {m:theta=arccos(-0.7071)}, which is about {m:135deg}.</li></ol>
+      <p>The acute angle is {m:180deg-135deg=45deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: parallel or perpendicular</h3>
+      <p>Two lines have direction vectors {m:col(2, 4, -2)} and {m:col(-1, -2, 1)}. Are they parallel, perpendicular or neither?</p>
+      <ol class="steps"><li>The second vector is {m:-frac(1, 2)} times the first: {m:-frac(1, 2)*2=-1}, {m:-frac(1, 2)*4=-2} and {m:-frac(1, 2)*(-2)=1}.</li><li>So they are multiples of each other.</li></ol>
+      <p>The lines are parallel. (Check the scalar product: {m:2*(-1)+4*(-2)+(-2)*1=-12}, which is not 0.)</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the acute angle between lines with direction vectors {m:col(3, 4)} and {m:col(4, -3)}.</p>
+      <ol class="steps"><li>The product of the top entries, {m:3*4}, is <span class="blank" data-answers="12">___</span>.</li><li>The product of the bottom entries, {m:4*(-3)}, is <span class="blank" data-answers="-12">___</span>.</li><li>So the scalar product is <span class="blank" data-answers="0">___</span>.</li><li>The angle between the lines, in degrees, is <span class="blank" data-answers="90">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The scalar product is {m:12-12=0}, so the lines are perpendicular: the angle is {m:90deg}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the angle between two lines</h2>
+    <div class="q" data-answers="81.9" data-mode="value">
+      <p class="qtext">Line 1 is {m:r_1=col(1, 2)+t col(2, 1)} and line 2 is {m:r_2=col(4, -1)+s col(1, -3)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle between the lines is the angle between their direction vectors, the columns multiplied by {m:t} and {m:s}.</li><li>{m:d_1"."d_2=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="98.1">You gave the obtuse angle. The acute angle between two lines is the smaller one: if {m:cos theta} is negative, take {m:180deg} minus the angle.</li>
+        <li data-if="77.5">You used the position vectors, the first column of each line. The angle between lines uses the direction vectors, the columns that multiply {m:t} and {m:s}.</li>
+      </ul>
+      <div class="solution"><p>The direction vectors are {m:d_1=col(2, 1)} and {m:d_2=col(1, -3)}. {m:d_1"."d_2=2*1+1*(-3)=-1}. {m:abs(d_1)^2=5} and {m:abs(d_2)^2=10}. {m:cos theta=frac(-1, sqrt(5)sqrt(10))}, which is about {m:-0.1414}. This is negative, so the angle between the vectors is obtuse. The acute angle is {m:180deg} minus it, which is the angle for {m:0.1414}. The acute angle is {m:81.9deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="63.6" data-mode="value">
+      <p class="qtext">Line 1 is {m:r_1=col(0, 1, 3)+t col(1, 2, 2)} and line 2 is {m:r_2=col(2, 0, 1)+s col(2, -1, 2)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle between the lines is the angle between their direction vectors, the columns multiplied by {m:t} and {m:s}.</li><li>{m:d_1"."d_2=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="64.9">You used the position vectors, the first column of each line. The angle between lines uses the direction vectors, the columns that multiply {m:t} and {m:s}.</li>
+      </ul>
+      <div class="solution"><p>The direction vectors are {m:d_1=col(1, 2, 2)} and {m:d_2=col(2, -1, 2)}. {m:d_1"."d_2=1*2+2*(-1)+2*2=4}. {m:abs(d_1)^2=9} and {m:abs(d_2)^2=9}. {m:cos theta=frac(4, sqrt(9)sqrt(9))}, which is about {m:0.4444}. The acute angle is {m:63.6deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="63.6" data-mode="value">
+      <p class="qtext">Line 1 is {m:r_1=col(3, 0, -1)+t col(2, -1, 2)} and line 2 is {m:r_2=col(1, 4, 2)+s col(1, 2, -2)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle between the lines is the angle between their direction vectors, the columns multiplied by {m:t} and {m:s}.</li><li>{m:d_1"."d_2=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="116.4">You gave the obtuse angle. The acute angle between two lines is the smaller one: if {m:cos theta} is negative, take {m:180deg} minus the angle.</li>
+        <li data-if="86">You used the position vectors, the first column of each line. The angle between lines uses the direction vectors, the columns that multiply {m:t} and {m:s}.</li>
+      </ul>
+      <div class="solution"><p>The direction vectors are {m:d_1=col(2, -1, 2)} and {m:d_2=col(1, 2, -2)}. {m:d_1"."d_2=2*1+(-1)*2+2*(-2)=-4}. {m:abs(d_1)^2=9} and {m:abs(d_2)^2=9}. {m:cos theta=frac(-4, sqrt(9)sqrt(9))}, which is about {m:-0.4444}. This is negative, so the angle between the vectors is obtuse. The acute angle is {m:180deg} minus it, which is the angle for {m:0.4444}. The acute angle is {m:63.6deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">Find the acute angle between the lines {m:y=2x+1} and {m:y=-3x+4}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The direction vector of {m:y=m x+c} is {m:col(1, m)}.</li><li>The direction vectors are {m:col(1, 2)} and {m:col(1, -3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="135">You gave the obtuse angle. The acute angle between two lines is the smaller one: {m:180deg-135deg=45deg}.</li>
+      </ul>
+      <div class="solution"><p>The direction vectors are {m:col(1, 2)} and {m:col(1, -3)}. {m:col(1, 2)"."col(1, -3)=1*1+2*(-3)=1-6=-5}. {m:cos theta=frac(-5, sqrt(5)sqrt(10))}, which is about {m:-0.7071} and {m:theta=arccos(-0.7071)}, which is about {m:135deg}, so the acute angle is {m:180deg-135deg=45deg}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two lines have direction vectors {m:d_1=col(2, 4, -2)} and {m:d_2=col(-1, -2, 1)}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>Parallel</li>
+        <li data-why="The scalar product of the direction vectors is -12, not 0.">Perpendicular</li>
+        <li data-why="This pair is one or the other: check the scalar product and whether one vector is a multiple of the other.">Neither parallel nor perpendicular</li>
+      </ul>
+      <ol class="ladder"><li>Parallel lines have direction vectors that are multiples of each other. Perpendicular lines have {m:d_1"."d_2=0}.</li><li>Work out {m:d_1"."d_2} first.</li></ol>
+      <div class="solution"><p>One direction vector is a multiple of the other, so the lines are parallel.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two lines have direction vectors {m:d_1=col(3, 1)} and {m:d_2=col(-2, 6)}. Which statement is true?</p>
+      <ul class="options">
+        <li data-why="Parallel lines have direction vectors that are multiples of each other, and these are not.">Parallel</li>
+        <li data-correct>Perpendicular</li>
+        <li data-why="This pair is one or the other: check the scalar product and whether one vector is a multiple of the other.">Neither parallel nor perpendicular</li>
+      </ul>
+      <ol class="ladder"><li>Parallel lines have direction vectors that are multiples of each other. Perpendicular lines have {m:d_1"."d_2=0}.</li><li>Work out {m:d_1"."d_2} first.</li></ol>
+      <div class="solution"><p>{m:d_1"."d_2=3*(-2)+1*6=0}, so the lines are perpendicular.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two lines have direction vectors {m:d_1=col(1, 2, 3)} and {m:d_2=col(2, 1, -1)}. Which statement is true?</p>
+      <ul class="options">
+        <li data-why="Parallel lines have direction vectors that are multiples of each other, and these are not.">Parallel</li>
+        <li data-why="The scalar product of the direction vectors is 1, not 0.">Perpendicular</li>
+        <li data-correct>Neither parallel nor perpendicular</li>
+      </ul>
+      <ol class="ladder"><li>Parallel lines have direction vectors that are multiples of each other. Perpendicular lines have {m:d_1"."d_2=0}.</li><li>Work out {m:d_1"."d_2} first.</li></ol>
+      <div class="solution"><p>{m:d_1"."d_2=1*2+2*1+3*(-1)=1}, which is not 0, and neither vector is a multiple of the other.</p></div>
+    </div>
+
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">Line 1 is {m:r_1=col(2, 2)+t col(3, 4)} and line 2 is {m:r_2=col(0, 5)+s col(4, -3)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle between the lines is the angle between their direction vectors, the columns multiplied by {m:t} and {m:s}.</li><li>{m:d_1"."d_2=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">You used the position vectors, the first column of each line. The angle between lines uses the direction vectors, the columns that multiply {m:t} and {m:s}.</li>
+      </ul>
+      <div class="solution"><p>The direction vectors are {m:d_1=col(3, 4)} and {m:d_2=col(4, -3)}. {m:d_1"."d_2=3*4+4*(-3)=0}. {m:abs(d_1)^2=25} and {m:abs(d_2)^2=25}. {m:cos theta=frac(0, sqrt(25)sqrt(25))}, which is about {m:0}. The acute angle is {m:90deg}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Putting it together</h2>
+    <p>The scalar product often appears inside a geometry question. For the angle at a corner of a triangle, take the two vectors that <b>start at that corner</b>. For angle {m:A B C}, the corner is {m:B}, so use {m:vec(BA)} and {m:vec(BC)}. Using {m:vec(AB)} and {m:vec(BC)}, which go round the corner one after the other, gives the angle outside the triangle, {m:180deg} minus the one you want.</p>
+    <p>To show that a triangle has a right angle, show that the scalar product of the two sides at that corner is {m:0}. To find an unknown coordinate that makes the angle a right angle, put the scalar product equal to 0 and solve.</p>
+    <p>An exam answer needs the scalar product and the lengths shown. Writing the angle without the working earns only the last mark, so show each line.</p>
+    <div class="key">
+      <p><b>Key idea:</b> For the angle at a corner, use the two vectors that start at that corner. Show {m:a"."b=0} to prove a right angle. Show your working: the scalar product, both lengths, {m:cos theta}, then the angle.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an angle in a triangle</h3>
+      <p>{m:A(1, 2)}, {m:B(4, 6)} and {m:C(7, 2)}. Find angle {m:A B C}, to 1 decimal place.</p>
+      <ol class="steps"><li>{m:vec(BA)=col(1-4, 2-6)=col(-3, -4)} and {m:vec(BC)=col(7-4, 2-6)=col(3, -4)}.</li><li>{m:vec(BA)"."vec(BC)=(-3)*3+(-4)*(-4)=-9+16=7}. Both lengths are {m:5}.</li><li>{m:cos theta=frac(7, 5*5)=0.28}.</li></ol>
+      <p>{m:theta=arccos(0.28)}, which is about {m:73.7deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: showing a right angle</h3>
+      <p>{m:P(0, 1, 2)}, {m:Q(2, 3, 1)} and {m:R(1, -1, 0)}. Show that angle {m:Q P R} is a right angle.</p>
+      <ol class="steps"><li>{m:vec(PQ)=col(2, 2, -1)} and {m:vec(PR)=col(1, -2, -2)}.</li><li>{m:vec(PQ)"."vec(PR)=2*1+2*(-2)+(-1)*(-2)=2-4+2=0}.</li></ol>
+      <p>The scalar product is 0 and neither vector is zero, so angle {m:Q P R=90deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an unknown scalar product</h3>
+      <p>{m:a=col(p, 3, 1)} and {m:b=col(2, -1, 4)} have {m:a"."b=5}. Find {m:p}.</p>
+      <ol class="steps"><li>{m:a"."b=p*2+3*(-1)+1*4=2p-3+4=2p+1}.</li><li>Put {m:2p+1=5}.</li></ol>
+      <p>{m:2p=4}, so {m:p=2}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find angle {m:A B C} when {m:vec(BA)=col(3, 4)} and {m:vec(BC)=col(4, 3)}.</p>
+      <ol class="steps"><li>The scalar product {m:vec(BA)"."vec(BC)} is <span class="blank" data-answers="24">___</span>.</li><li>Both lengths are <span class="blank" data-answers="5">___</span>.</li><li>The angle, to the nearest whole number of degrees, is <span class="blank" data-answers="16">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cos theta=frac(24, 25)=0.96} and {m:theta=arccos(0.96)}, which is about {m:16.3deg}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting it together</h2>
+    <div class="q" data-answers="73.7" data-mode="value">
+      <p class="qtext">{m:A(1, 2)}, {m:B(4, 6)} and {m:C(7, 2)} are the corners of a triangle. Find angle {m:A B C}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Angle {m:A B C} is the angle at B, between {m:vec(BA)} and {m:vec(BC)}.</li><li>{m:vec(BA)=col(-3, -4)} and {m:vec(BC)=col(3, -4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="106.3">You used {m:vec(AB)} and {m:vec(BC)}, which go round the corner one after the other. The angle at B is between {m:vec(BA)} and {m:vec(BC)}, both starting at B.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(BA)=col(-3, -4)} and {m:vec(BC)=col(3, -4)}. {m:vec(BA)"."vec(BC)=(-3)*3+(-4)*(-4)=7}. {m:abs(vec(BA))^2=25} and {m:abs(vec(BC))^2=25}. {m:cos theta=frac(7, sqrt(25)sqrt(25))}, which is about {m:0.28}. Angle {m:A B C=73.7deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="79.7" data-mode="value">
+      <p class="qtext">{m:A(1, 0, 2)}, {m:B(3, 1, 0)} and {m:C(4, 3, 3)} are the corners of a triangle. Find angle {m:A B C}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Angle {m:A B C} is the angle at B, between {m:vec(BA)} and {m:vec(BC)}.</li><li>{m:vec(BA)=col(-2, -1, 2)} and {m:vec(BC)=col(1, 2, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="100.3">You used {m:vec(AB)} and {m:vec(BC)}, which go round the corner one after the other. The angle at B is between {m:vec(BA)} and {m:vec(BC)}, both starting at B.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(BA)=col(-2, -1, 2)} and {m:vec(BC)=col(1, 2, 3)}. {m:vec(BA)"."vec(BC)=(-2)*1+(-1)*2+2*3=2}. {m:abs(vec(BA))^2=9} and {m:abs(vec(BC))^2=14}. {m:cos theta=frac(2, sqrt(9)sqrt(14))}, which is about {m:0.1782}. Angle {m:A B C=79.7deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-5 | 6" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">{m:A(3, -1)} and {m:B(-2, 5)}. Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:-2-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5 | -6">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=col(-2, 5)-col(3, -1)=col(-5, 6)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | 1 | 7" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A(1, 2, 3)} and {m:vec(AB)=col(2, -1, 4)}. Find the position vector of {m:B}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)=b-a}, so {m:b=a+vec(AB)}.</li><li>The top entry is {m:1+2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1 | 3 | -1">You took {m:vec(AB)} away from {m:a}. From {m:vec(AB)=b-a} you get {m:b=a+vec(AB)}: add.</li>
+      </ul>
+      <div class="solution"><p>{m:b=a+vec(AB)=col(1, 2, 3)+col(2, -1, 4)=col(3, 1, 7)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:a=col(p, 3, 1)} and {m:b=col(2, -1, 4)} have {m:a"."b=5}. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Write {m:a"."b} with {m:p} in it, and put it equal to {m:5}.</li><li>{m:a"."b=2p+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You moved the number to the other side without changing its sign. {m:2p+1=5} gives {m:2p=4}.</li>
+        <li data-if="4">You did not divide by the number in front of {m:p}. {m:2p=4} means {m:p=frac(4, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*2+3*(-1)+1*4=2p+1}. Put this equal to {m:5}: {m:2p=4}, so {m:p=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:a=col(2, -1)}, {m:b=col(4, 3)} and {m:c=col(-1, 2)}. Find {m:a"."(b+c)}. Type only the number.</p>
+      <ol class="ladder"><li>Add {m:b} and {m:c} first, to make one vector.</li><li>{m:b+c=col(3, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You found {m:a"."b} only and forgot {m:a"."c}. The bracket holds both vectors.</li>
+      </ul>
+      <div class="solution"><p>{m:b+c=col(3, 5)}. {m:a"."(b+c)=2*3+(-1)*5}. That is {m:6-5=1}. (The same as {m:a"."b+a"."c=5+(-4)}.)</p></div>
+    </div>
+
+    <div class="q" data-answers="20/21" data-mode="value">
+      <p class="qtext">{m:a=col(1, 2, 2)} and {m:b=col(2, 3, 6)}, and {m:theta} is the angle between them. Find {m:cos theta} as a fraction in its simplest form. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=20}, {m:abs(a)=3} and {m:abs(b)=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="20/3">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=1*2+2*3+2*6=20}. {m:abs(a)=3} and {m:abs(b)=7}. {m:cos theta=frac(20, 3*7)=frac(20, 21)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of vectors is perpendicular?</p>
+      <ul class="options">
+        <li data-correct>{m:col(2, -1, 4)} and {m:col(3, 2, -1)}</li>
+        <li data-why="Their scalar product is 4+5-4=5, not 0, so they are not perpendicular.">{m:col(1, 5, 2)} and {m:col(4, 1, -2)}</li>
+        <li data-why="Their scalar product is 2-4-2=-4, not 0, so they are not perpendicular.">{m:col(2, 2, -1)} and {m:col(1, -2, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Perpendicular vectors have a scalar product of 0.</li><li>Work out {m:a"."b} for each pair.</li></ol>
+      <div class="solution"><p>Only the pair {m:col(2, -1, 4)} and {m:col(3, 2, -1)} has {m:a"."b=2*3+(-1)*2+4*(-1)=0}. The others do not give 0.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the answer back to the vector</h2>
+    <p>So far you started with the vectors and found the scalar product or the angle. You can also go the other way. You are given the scalar product, a length or an angle, and you find an unknown number in a vector, or an end point. The tool is the same equation, read in reverse.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the vectors to a number: multiply the matching components and add. {m:col(p, 2)"."col(3, 4)=3p+8}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the number back to the unknown: put {m:3p+8} equal to the given value and solve. If {m:3p+8=14} then {m:p=2}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a given scalar product to an unknown</h3>
+      <p>{m:a=col(p, 2)} and {m:b=col(3, 4)} have {m:a"."b=14}. Find {m:p}.</p>
+      <ol class="steps"><li>{m:a"."b=3p+8}.</li><li>Put {m:3p+8=14}.</li></ol>
+      <p>{m:3p=6}, so {m:p=2}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: from a length to an unknown</h3>
+      <p>{m:a=col(q, 12)}, {m:abs(a)=13} and {m:q>0}. Find {m:q}.</p>
+      <ol class="steps"><li>{m:abs(a)^2=q^2+144} and {m:13^2=169}.</li><li>{m:q^2+144=169}.</li></ol>
+      <p>{m:q^2=25}, so {m:q=5}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: from a vector and AB to the end point</h3>
+      <p>{m:A(1, 2, 3)} and {m:vec(AB)=col(2, -1, 4)}. Find the position vector of {m:B}.</p>
+      <ol class="steps"><li>{m:vec(AB)=b-a}, so {m:b=a+vec(AB)}.</li><li>Add the matching entries.</li></ol>
+      <p>{m:b=col(1, 2, 3)+col(2, -1, 4)=col(3, 1, 7)}.</p>
+    </div>
+
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:a=col(p, 2)} and {m:b=col(3, 4)} have {m:a"."b=14}. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Write {m:a"."b} with {m:p} in it, and put it equal to {m:14}.</li><li>{m:a"."b=3p+8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22/3">You moved the number to the other side without changing its sign. {m:3p+8=14} gives {m:3p=6}.</li>
+        <li data-if="6">You did not divide by the number in front of {m:p}. {m:3p=6} means {m:p=frac(6, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*3+2*4=3p+8}. Put this equal to {m:14}: {m:3p=6}, so {m:p=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1/3" data-mode="value">
+      <p class="qtext">{m:a=col(2, p, -1)} and {m:b=col(5, 3, 2)} have {m:a"."b=7}. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Write {m:a"."b} with {m:p} in it, and put it equal to {m:7}.</li><li>{m:a"."b=3p+8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You moved the number to the other side without changing its sign. {m:3p+8=7} gives {m:3p=-1}.</li>
+        <li data-if="-1">You did not divide by the number in front of {m:p}. {m:3p=-1} means {m:p=frac(-1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*5+p*3+(-1)*2=3p+8}. Put this equal to {m:7}: {m:3p=-1}, so {m:p=frac(-1, 3)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:a=qi-2j} and {m:b=5i+3j} have {m:a"."b=4}. Find {m:q}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Write {m:a"."b} with {m:q} in it, and put it equal to {m:4}.</li><li>{m:a"."b=5q+(-6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2/5">You moved the number to the other side without changing its sign. {m:5q+(-6)=4} gives {m:5q=10}.</li>
+        <li data-if="10">You did not divide by the number in front of {m:q}. {m:5q=10} means {m:q=frac(10, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=q*5+(-2)*3=5q+(-6)}. Put this equal to {m:4}: {m:5q=10}, so {m:q=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:abs(a)=5}, {m:abs(b)=4} and {m:cos theta=frac(3, 5)}, where {m:theta} is the angle between {m:a} and {m:b}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:a"."b=abs(a)abs(b)cos theta}.</li><li>Multiply the three numbers: {m:5*4*frac(3, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You left out {m:cos theta}. {m:a"."b=abs(a)abs(b)cos theta}.</li>
+        <li data-if="5.4">You added the moduli. They are multiplied: {m:abs(a)abs(b)cos theta}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=5*4*frac(3, 5)=20*frac(3, 5)=12}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1 | 4" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">{m:A(4, -2)} and {m:vec(AB)=col(-3, 6)}. Find the position vector of {m:B}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)=b-a}, so {m:b=a+vec(AB)}.</li><li>The top entry is {m:4+(-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7 | -8">You took {m:vec(AB)} away from {m:a}. From {m:vec(AB)=b-a} you get {m:b=a+vec(AB)}: add.</li>
+      </ul>
+      <div class="solution"><p>{m:b=a+vec(AB)=col(4, -2)+col(-3, 6)=col(1, 4)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:a=col(q, 12)}, {m:abs(a)=13} and {m:q>0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:abs(a)^2} using the components, and put it equal to the square of the length.</li><li>{m:abs(a)^2=q^2+144} and {m:13^2=169}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">You stopped at {m:q^2=25}. Take the square root.</li>
+        <li data-if="1">You took 12 away from 13. The components are squared first: {m:q^2+144=169}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(a)^2=q^2+12^2=q^2+144}. This equals {m:13^2=169}, so {m:q^2=25} and {m:q=5} (as {m:q>0}).</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:a=col(2, -3)} and {m:b=col(4, 1)}, so {m:a"."b=col(8, -3)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not add the products. The scalar product is a number: {m:2*4+(-3)*1=5}</li>
+        <li data-why="You do multiply the matching components, but then you must add the products to get one number.">She is right: you multiply the matching components</li>
+        <li data-why="Adding components gives the vector a+b. The scalar product multiplies matching components and then adds.">She should have added the components, not multiplied</li>
+      </ul>
+      <ol class="ladder"><li>What kind of thing is the scalar product, a number or a vector?</li><li>She stopped before the last step.</li></ol>
+      <div class="solution"><p>{m:a"."b=2*4+(-3)*1=8-3=5}. Ana multiplied the matching components but left them as a column. The scalar product adds them to make one number.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:a"."b=-8}, so the angle between {m:a} and {m:b} is acute. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A negative scalar product means {m:cos theta} is negative, so the angle is obtuse</li>
+        <li data-why="A negative cos theta means an angle bigger than 90 degrees, so the angle is obtuse.">He is right: a negative number means a smaller angle</li>
+        <li data-why="A right angle needs a scalar product of exactly 0. This one is -8.">The angle is a right angle, because the scalar product is not positive</li>
+      </ul>
+      <ol class="ladder"><li>The lengths {m:abs(a)} and {m:abs(b)} are positive.</li><li>So {m:cos theta} has the same sign as {m:a"."b}.</li></ol>
+      <div class="solution"><p>{m:cos theta=frac(a"."b, abs(a)abs(b))} is negative when {m:a"."b} is negative, and an angle with a negative cosine is obtuse.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> for {m:a=col(2, 3, 6)}, {m:abs(a)=2+3+6=11}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not square the components. {m:abs(a)=sqrt(4+9+36)=7}</li>
+        <li data-why="Multiplying does not give a length. Square each component, add, then take the square root.">She should have multiplied the components: {m:2*3*6=36}</li>
+        <li data-why="The length comes from Pythagoras: square, add, then take the square root.">She is right: the length is the sum of the components</li>
+      </ul>
+      <ol class="ladder"><li>Where does the length come from?</li><li>Pythagoras: {m:sqrt(x^2+y^2+z^2)}.</li></ol>
+      <div class="solution"><p>{m:abs(a)^2=2^2+3^2+6^2=4+9+36=49}, so {m:abs(a)=7}. Chloe added the components themselves.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> {m:a"."b=0}, so {m:a=0} or {m:b=0}, as with ordinary numbers. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The vectors can be perpendicular. {m:col(1, 2)"."col(2, -1)=0}, and neither vector is zero</li>
+        <li data-why="Take the vectors (1, 2) and (2, -1). Neither is zero, but 1*2+2*(-1)=0.">He is right: a scalar product of 0 means one vector is the zero vector</li>
+        <li data-why="Parallel vectors have cos theta of 1 or -1, so their scalar product is not 0.">It means the vectors are parallel</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:a=col(1, 2)} and {m:b=col(2, -1)}.</li><li>Is either of them the zero vector?</li></ol>
+      <div class="solution"><p>{m:col(1, 2)"."col(2, -1)=1*2+2*(-1)=0} but neither vector is zero. A scalar product of 0 means the vectors are perpendicular (or one is the zero vector).</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eva says:</b> the direction vectors of two lines have {m:cos theta=-frac(4, 9)}, which gives {m:116.4deg}, so the acute angle between the lines is {m:116.4deg}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:116.4deg} is obtuse. The acute angle is {m:180deg-116.4deg=63.6deg}</li>
+        <li data-why="The angle is asked for in degrees. The only slip is that an obtuse angle was given where the acute one was asked for.">She should have used {m:cos theta=frac(4, 9)} and taken the answer in radians</li>
+        <li data-why="The question asks for the acute angle. An angle over 90 degrees is not acute.">She is right: the angle is the one the calculator gives</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:116.4deg} acute?</li><li>Two crossing lines make angles that add up to {m:180deg}.</li></ol>
+      <div class="solution"><p>The calculator gave the obtuse angle {m:116.4deg}. The two angles between the lines add to {m:180deg}, so the acute one is {m:180deg-116.4deg=63.6deg}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Finn says:</b> line 1 is {m:r=col(1, 2)+t col(3, 4)} and line 2 is {m:r=col(5, 0)+s col(1, 1)}. The angle between them is found from {m:col(1, 2)} and {m:col(5, 0)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the position vectors. The angle uses the direction vectors {m:col(3, 4)} and {m:col(1, 1)}</li>
+        <li data-why="The direction of a line is the vector multiplied by t or s, in each line. Using the first of one and the second of the other mixes a position with a direction.">He should have used {m:col(1, 2)} and {m:col(1, 1)}</li>
+        <li data-why="A point does not tell you how the line tilts. Only the direction vector does.">He is right: the angle between the lines is the angle between the points</li>
+      </ul>
+      <ol class="ladder"><li>Which column tells you how a line is tilted?</li><li>It is the column that multiplies {m:t} or {m:s}.</li></ol>
+      <div class="solution"><p>The direction vectors are {m:col(3, 4)} and {m:col(1, 1)}. The columns {m:col(1, 2)} and {m:col(5, 0)} only say where each line passes through.</p></div>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2 | 0 | -5" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Write {m:2i-5k} as a column vector. Type it in the grid.</p>
+      <ol class="ladder"><li>The i part is the top entry, the j part is next, and the k part (if there is one) is the bottom entry.</li><li>A part that is missing has the number 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | 0 | 5">You lost a minus sign. A term such as {m:-5k} gives {m:-5} in the column.</li>
+        <li data-if="2 | -5 | 0">You left out the missing part and moved the others up. A missing part has the number 0, and each number stays in its own place: i, then j, then k.</li>
+      </ul>
+      <div class="solution"><p>{m:2i-5k=col(2, 0, -5)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | 4 | -3" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A(1, -2, 0)} and {m:B(4, 2, -3)}. Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:4-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 | -4 | 3">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=col(4, 2, -3)-col(1, -2, 0)=col(3, 4, -3)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-11" data-mode="value">
+      <p class="qtext">{m:a=col(5, -3)} and {m:b=col(2, 7)}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:5*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="31">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=5*2+(-3)*7}. That is {m:10-21=-11}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-11" data-mode="value">
+      <p class="qtext">{m:a=i+4j-2k} and {m:b=3i-j+5k}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:1*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="17">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+        <li data-if="-1">You left out the last pair. In three dimensions there are three products to add: the i parts, the j parts and the k parts.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=1*3+4*(-1)+(-2)*5}. That is {m:3-4-10=-11}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:a=6i-2j+3k}. Find {m:abs(a)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:6^2=36}, {m:(-2)^2=4}, {m:3^2=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">You forgot the square root. {m:abs(a)^2} is the sum of the squares, so take the square root of it.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(a)^2=6^2+(-2)^2+3^2=49}, so {m:abs(a)=7}.</p></div>
+    </div>
+
+    <div class="q" data-answers="12/49" data-mode="value">
+      <p class="qtext">{m:a=col(2, 3, 6)} and {m:b=col(3, 6, -2)}, and {m:theta} is the angle between them. Find {m:cos theta} as a fraction in its simplest form. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=12}, {m:abs(a)=7} and {m:abs(b)=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6/7">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="12/7">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*3+3*6+6*(-2)=12}. {m:abs(a)=7} and {m:abs(b)=7}. {m:cos theta=frac(12, 7*7)=frac(12, 49)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">{m:a=col(5, 1)} and {m:b=col(2, 3)}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=13}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=5*2+1*3=13}. {m:abs(a)^2=5^2+1^2=26} and {m:abs(b)^2=2^2+3^2=13}. {m:cos theta=frac(13, sqrt(26)sqrt(13))}, which is about {m:0.7071}. {m:theta=arccos(0.7071)}, which is about {m:45deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="99.8" data-mode="value">
+      <p class="qtext">{m:a=col(3, -2, 4)} and {m:b=col(-1, 5, 2)}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="80.2">You gave the acute angle. {m:a"."b} is negative, so {m:cos theta} is negative and the angle is obtuse (more than 90 degrees). Do not take the minus sign away.</li>
+        <li data-if="1.7">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="117.4">You added the moduli in place of multiplying them. The bottom of the fraction is {m:abs(a)abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=3*(-1)+(-2)*5+4*2=-5}. {m:abs(a)^2=3^2+(-2)^2+4^2=29} and {m:abs(b)^2=(-1)^2+5^2+2^2=30}. {m:cos theta=frac(-5, sqrt(29)sqrt(30))}, which is about {m:-0.1695}. {m:theta=arccos(-0.1695)}, which is about {m:99.8deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:a=col(p, 5)} and {m:b=col(10, -4)} are perpendicular. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Perpendicular vectors have {m:a"."b=0}. Write {m:a"."b} with {m:p} in it.</li><li>{m:a"."b=10p+(-20)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You moved the number to the other side without changing its sign. {m:10p+(-20)=0} gives {m:10p=20}.</li>
+        <li data-if="20">You did not divide by the number in front of {m:p}. {m:10p=20} means {m:p=frac(20, 10)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*10+5*(-4)=10p+(-20)}. Put this equal to {m:0}: {m:10p=20}, so {m:p=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">Line 1 is {m:r_1=col(1, 0, 2)+t col(2, 3, 1)} and line 2 is {m:r_2=col(0, 1, 1)+s col(1, -2, 4)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle between the lines is the angle between their direction vectors, the columns multiplied by {m:t} and {m:s}.</li><li>{m:d_1"."d_2=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="50.8">You used the position vectors, the first column of each line. The angle between lines uses the direction vectors, the columns that multiply {m:t} and {m:s}.</li>
+      </ul>
+      <div class="solution"><p>The direction vectors are {m:d_1=col(2, 3, 1)} and {m:d_2=col(1, -2, 4)}. {m:d_1"."d_2=2*1+3*(-2)+1*4=0}. {m:abs(d_1)^2=14} and {m:abs(d_2)^2=21}. {m:cos theta=frac(0, sqrt(14)sqrt(21))}, which is about {m:0}. The acute angle is {m:90deg}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of vectors is perpendicular?</p>
+      <ul class="options">
+        <li data-correct>{m:col(4, 1, 2)} and {m:col(1, 2, -3)}</li>
+        <li data-why="Their scalar product is 6-4+0=2, not 0, so they are not perpendicular.">{m:col(3, 2, 0)} and {m:col(2, -2, 5)}</li>
+        <li data-why="Their scalar product is 2+0+2=4, not 0, so they are not perpendicular.">{m:col(1, 0, 1)} and {m:col(2, 1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Perpendicular vectors have a scalar product of 0.</li><li>Work out {m:a"."b} for each pair.</li></ol>
+      <div class="solution"><p>Only the pair {m:col(4, 1, 2)} and {m:col(1, 2, -3)} has {m:a"."b=4*1+1*2+2*(-3)=0}. The others do not give 0.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(3, -5, 2)} and {m:b=col(1, 1, 4)}. Without finding the angle, decide whether the angle between {m:a} and {m:b} is acute, obtuse or a right angle.</p>
+      <ul class="options">
+        <li data-correct>Acute</li>
+        <li data-why="The scalar product is 6, which is positive, so cos theta is positive.">Obtuse</li>
+        <li data-why="The scalar product is 6, not 0, so the angle is not a right angle.">A right angle</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:a"."b}. Only its sign matters.</li><li>Positive means acute, negative means obtuse, and 0 means a right angle.</li></ol>
+      <div class="solution"><p>{m:a"."b=3*1+(-5)*1+2*4=6}. The scalar product is positive, so cos theta is positive and the angle is less than 90 degrees.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <p><b>Question 1.</b> {m:a=2i+3j+6k} and {m:b=i-2j+2k}.</p>
+
+    <div class="q" data-answers="7" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:a=2i+3j+6k}. Find {m:abs(a)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:2^2=4}, {m:3^2=9}, {m:6^2=36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">You forgot the square root. {m:abs(a)^2} is the sum of the squares, so take the square root of it.</li>
+        <li data-if="11">You did not square the components. Add the squares of the components, not the components themselves.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(a)^2=2^2+3^2+6^2=49}, so {m:abs(a)=7}.</p><ul class="markscheme"><li><b>B1</b> for {m:7}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:a=2i+3j+6k} and {m:b=i-2j+2k}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The first product is {m:2*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="20">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+        <li data-if="-4">You left out the last pair. In three dimensions there are three products to add: the i parts, the j parts and the k parts.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*1+3*(-2)+6*2}. That is {m:2-6+12=8}.</p><ul class="markscheme"><li><b>M1</b> for multiplying the matching components, {m:2*1+3*(-2)+6*2}</li><li><b>A1</b> for {m:8}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="8/21" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:a=2i+3j+6k} and {m:b=i-2j+2k}, and {m:theta} is the angle between them. Find {m:cos theta} as a fraction in its simplest form. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=8}, {m:abs(a)=7} and {m:abs(b)=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/5">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="8/7">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*1+3*(-2)+6*2=8}. {m:abs(a)=7} and {m:abs(b)=3}. {m:cos theta=frac(8, 7*3)=frac(8, 21)}.</p><ul class="markscheme"><li><b>M1</b> for {m:a"."b=8} and both moduli</li><li><b>A1</b> for {m:cos theta=8/21}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="67.6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] {m:a=2i+3j+6k} and {m:b=i-2j+2k}. Find the angle between {m:a} and {m:b}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b}, {m:abs(a)} and {m:abs(b)}, then use {m:cos theta=frac(a"."b, abs(a)abs(b))}.</li><li>{m:a"."b=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="36.9">You added the moduli in place of multiplying them. The bottom of the fraction is {m:abs(a)abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*1+3*(-2)+6*2=8}. {m:abs(a)^2=2^2+3^2+6^2=49} and {m:abs(b)^2=1^2+(-2)^2+2^2=9}. {m:cos theta=frac(8, sqrt(49)sqrt(9))}, which is about {m:0.381}. {m:theta=arccos(0.381)}, which is about {m:67.6deg}.</p><ul class="markscheme"><li><b>M1</b> for {m:cos theta=frac(8, sqrt(49)sqrt(9))}</li><li><b>A1</b> for {m:67.6deg}</li></ul></div>
+    </div>
+
+    <p><b>Question 2.</b> The points {m:A(1, 2, 0)}, {m:B(3, -1, 4)} and {m:C(2, 5, 2)} are the corners of a triangle.</p>
+
+    <div class="q" data-answers="2 | -3 | 4" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(e)</b> [1 mark] {m:A(1, 2, 0)} and {m:B(3, -1, 4)}. Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:3-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2 | 3 | -4">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=col(3, -1, 4)-col(1, 2, 0)=col(2, -3, 4)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(2, -3, 4)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="35.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(f)</b> [3 marks] {m:A(1, 2, 0)}, {m:B(3, -1, 4)} and {m:C(2, 5, 2)} are the corners of a triangle. Find angle {m:A B C}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Angle {m:A B C} is the angle at B, between {m:vec(BA)} and {m:vec(BC)}.</li><li>{m:vec(BA)=col(-2, 3, -4)} and {m:vec(BC)=col(-1, 6, -2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="144.3">You used {m:vec(AB)} and {m:vec(BC)}, which go round the corner one after the other. The angle at B is between {m:vec(BA)} and {m:vec(BC)}, both starting at B.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(BA)=col(-2, 3, -4)} and {m:vec(BC)=col(-1, 6, -2)}. {m:vec(BA)"."vec(BC)=(-2)*(-1)+3*6+(-4)*(-2)=28}. {m:abs(vec(BA))^2=29} and {m:abs(vec(BC))^2=41}. {m:cos theta=frac(28, sqrt(29)sqrt(41))}, which is about {m:0.812}. Angle {m:A B C=35.7deg}.</p><ul class="markscheme"><li><b>M1</b> for {m:vec(BA)} and {m:vec(BC)}</li><li><b>M1</b> for {m:vec(BA)"."vec(BC)=28} and the moduli</li><li><b>A1</b> for {m:35.7deg}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(g)</b> [2 marks] {m:P(0, 1, 2)}, {m:Q(2, 3, 1)} and {m:R(1, -1, 0)}. Show that {m:vec(PQ)} is perpendicular to {m:vec(PR)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the two vectors, then their scalar product.</li><li>Perpendicular means the scalar product is 0.</li></ol>
+      <div class="solution"><p>{m:vec(PQ)=col(2, 2, -1)} and {m:vec(PR)=col(1, -2, -2)}. {m:vec(PQ)"."vec(PR)=2*1+2*(-2)+(-1)*(-2)=2-4+2=0}. The scalar product is 0 and both vectors are non-zero, so they are perpendicular.</p><ul class="markscheme"><li><b>M1</b> for {m:vec(PQ)=col(2, 2, -1)} and {m:vec(PR)=col(1, -2, -2)}</li><li><b>A1</b> for {m:2*1+2*(-2)+(-1)*(-2)=0} and the conclusion</li></ul></div>
+    </div>
+
+    <p><b>Question 3.</b> Line 1 is {m:r_1=col(2, 2)+t col(3, 4)} and line 2 is {m:r_2=col(0, 5)+s col(4, -3)}.</p>
+
+    <div class="q" data-answers="90" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(h)</b> [3 marks] Line 1 is {m:r_1=col(2, 2)+t col(3, 4)} and line 2 is {m:r_2=col(0, 5)+s col(4, -3)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle between the lines is the angle between their direction vectors, the columns multiplied by {m:t} and {m:s}.</li><li>{m:d_1"."d_2=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">You used the position vectors, the first column of each line. The angle between lines uses the direction vectors, the columns that multiply {m:t} and {m:s}.</li>
+      </ul>
+      <div class="solution"><p>The direction vectors are {m:d_1=col(3, 4)} and {m:d_2=col(4, -3)}. {m:d_1"."d_2=3*4+4*(-3)=0}. {m:abs(d_1)^2=25} and {m:abs(d_2)^2=25}. {m:cos theta=frac(0, sqrt(25)sqrt(25))}, which is about {m:0}. The acute angle is {m:90deg}.</p><ul class="markscheme"><li><b>M1</b> for the direction vectors {m:col(3, 4)} and {m:col(4, -3)}</li><li><b>M1</b> for {m:cos theta=frac(0, sqrt(25)sqrt(25))}</li><li><b>A1</b> for the acute angle {m:90deg}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(i)</b> [2 marks] {m:a=col(p, 3, 1)} and {m:b=col(2, -1, 4)} have {m:a"."b=5}. Find {m:p}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Write {m:a"."b} with {m:p} in it, and put it equal to {m:5}.</li><li>{m:a"."b=2p+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You moved the number to the other side without changing its sign. {m:2p+1=5} gives {m:2p=4}.</li>
+        <li data-if="4">You did not divide by the number in front of {m:p}. {m:2p=4} means {m:p=frac(4, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*2+3*(-1)+1*4=2p+1}. Put this equal to {m:5}: {m:2p=4}, so {m:p=2}.</p><ul class="markscheme"><li><b>M1</b> for {m:a"."b=2p+1} put equal to {m:5}</li><li><b>A1</b> for {m:p=2}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(j)</b> [2 marks] {m:a=col(1, 2, 2)} and {m:b=col(2, 2, 1)}. Show that the angle {m:theta} between {m:a} and {m:b} has {m:cos theta=frac(8, 9)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:a"."b} and both lengths.</li><li>{m:abs(a)} and {m:abs(b)} are whole numbers.</li></ol>
+      <div class="solution"><p>{m:a"."b=1*2+2*2+2*1=2+4+2=8}. {m:abs(a)^2=1+4+4=9} so {m:abs(a)=3}, and {m:abs(b)^2=4+4+1=9} so {m:abs(b)=3}. {m:cos theta=frac(8, 3*3)=frac(8, 9)}.</p><ul class="markscheme"><li><b>M1</b> for {m:a"."b=8} and both lengths equal to {m:3}</li><li><b>A1</b> for {m:cos theta=frac(8, 3*3)=frac(8, 9)}</li></ul></div>
+    </div>
+
+    <p><b>Question 4.</b> Vectors {m:a} and {m:b} have {m:abs(a)=6} and {m:abs(b)=4}.</p>
+
+    <div class="q" data-answers="-12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(k)</b> [2 marks] {m:abs(a)=6} and {m:abs(b)=4}, and the angle between {m:a} and {m:b} is {m:120deg}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:a"."b=abs(a)abs(b)cos theta}.</li><li>{m:cos 120deg=-frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">You left out {m:cos theta}. {m:a"."b=abs(a)abs(b)cos theta}, and {m:cos theta} is not 1 here.</li>
+        <li data-if="-5">You added the moduli. They are multiplied: {m:abs(a)abs(b)cos theta}.</li>
+        <li data-if="12">You dropped the minus sign. {m:cos theta} is negative for an angle over 90 degrees, so {m:a"."b} is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=6*4*cos 120deg}, and {m:cos 120deg=-frac(1, 2)}. So {m:a"."b=24*(-0.5)=-12}.</p><ul class="markscheme"><li><b>M1</b> for {m:abs(a)abs(b)cos theta} with the values</li><li><b>A1</b> for {m:-12}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="4, -4;-4, 4;4 or -4;-4 or 4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(l)</b> [2 marks] {m:a=col(p, 2)} and {m:b=col(p, -8)} are perpendicular. Find the two possible values of {m:p}. Type them with a comma between, in either order.</p>
+      <ol class="ladder"><li>Perpendicular vectors have {m:a"."b=0}. Write {m:a"."b} with {m:p} in it.</li><li>{m:a"."b=p*p+2*(-8)=p^2-16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You stopped at {m:p^2=16}. Take the square root of both sides, remembering both signs.</li>
+        <li data-if="4">{m:p^2=16} has two solutions, not one. A negative number squared is also {m:16}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=p*p+2*(-8)=p^2-16}. Put it equal to 0: {m:p^2=16}, so {m:p=4} or {m:p=-4}.</p><ul class="markscheme"><li><b>M1</b> for {m:p^2-16=0}</li><li><b>A1</b> for {m:p=4} and {m:p=-4}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-1/2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(m)</b> [2 marks] {m:a"."b=-18}, {m:abs(a)=6} and {m:abs(b)=6}. Find {m:cos theta}, where {m:theta} is the angle between {m:a} and {m:b}. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Rearrange {m:a"."b=abs(a)abs(b)cos theta} to make {m:cos theta} the subject.</li><li>Divide {m:-18} by the product {m:6*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3/2">You added the two moduli. The bottom of the fraction is {m:abs(a)abs(b)}: multiply them.</li>
+        <li data-if="1/2">You dropped the minus sign. {m:a"."b} is negative, so {m:cos theta} is negative and the angle is obtuse.</li>
+        <li data-if="-3">You divided by only one modulus. Divide by {m:abs(a)} and by {m:abs(b)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos theta=frac(a"."b, abs(a)abs(b))=frac(-18, 6*6)=frac(-1, 2)}.</p><ul class="markscheme"><li><b>M1</b> for dividing {m:a"."b} by {m:abs(a)abs(b)}</li><li><b>A1</b> for {m:cos theta=-1/2}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(n)</b> [2 marks] {m:a=col(3, -2, 1)} and {m:b=col(1, 4, 2)}. Show that the angle between {m:a} and {m:b} is obtuse. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Work out the scalar product.</li><li>What does its sign tell you?</li></ol>
+      <div class="solution"><p>{m:a"."b=3*1+(-2)*4+1*2=3-8+2=-3}. The scalar product is negative, so {m:cos theta} is negative and the angle is obtuse.</p><ul class="markscheme"><li><b>M1</b> for {m:3*1+(-2)*4+1*2}</li><li><b>A1</b> for {m:a"."b=-3}, which is negative, so the angle is obtuse</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the two forms of the scalar product agree.</b> Draw {m:a} and {m:b} from the same point, so that {m:b-a} is the third side of a triangle with sides {m:abs(a)}, {m:abs(b)} and {m:abs(b-a)}. The cosine rule gives {m:abs(b-a)^2=abs(a)^2+abs(b)^2-2abs(a)abs(b)cos theta}. Writing the left side in components, {m:abs(b-a)^2=abs(a)^2+abs(b)^2-2(a_1 b_1+a_2 b_2+a_3 b_3)}. The two squares cancel on both sides, which leaves {m:a_1 b_1+a_2 b_2+a_3 b_3=abs(a)abs(b)cos theta}.</li>
+      <li><b>Why a scalar product of 0 means perpendicular.</b> If {m:a"."b=abs(a)abs(b)cos theta=0} and both lengths are positive, then {m:cos theta=0}, so the angle is {m:90deg}. The zero vector has no direction, so it is left out.</li>
+      <li><b>Why the sign gives acute or obtuse.</b> The lengths are positive, so {m:a"."b} and {m:cos theta} have the same sign. The cosine is positive for angles under {m:90deg} and negative for angles from {m:90deg} to {m:180deg}.</li>
+      <li><b>Why the answer is a number.</b> Each product is a number and they are added, so the result is one number. This is unlike {m:a+b}, which is a vector, and it is why {m:a"."b} is called a scalar product.</li>
+      <li><b>Why only two angles between lines.</b> Two crossing lines make four angles, in two equal pairs, an acute pair and an obtuse pair that add to {m:180deg}. The direction vectors can point either way along their lines, so the angle between them may be either, and the question asks for the acute one.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Adding the components instead of multiplying them, or multiplying and leaving the answer as a vector. The scalar product is one number.</li>
+      <li>Dropping a minus sign when multiplying. Multiply with the sign, then add.</li>
+      <li>Leaving out the square root in a length, or adding the components without squaring them.</li>
+      <li>Forgetting the third product in three dimensions.</li>
+      <li>Adding the lengths in place of multiplying them in {m:abs(a)abs(b)}.</li>
+      <li>Giving the acute angle when the scalar product is negative and the question asks for the angle between the vectors. Keep the minus sign.</li>
+      <li>Giving the obtuse angle when the question asks for the acute angle between two lines.</li>
+      <li>Working with the calculator in radians. Check the mode.</li>
+      <li>Using the position vectors, not the direction vectors, for the angle between lines.</li>
+      <li>Using {m:vec(AB)} and {m:vec(BC)} for the angle at {m:B}. Both vectors must start at {m:B}.</li>
+      <li>Thinking {m:a"."b=0} means one vector is zero. It usually means they are perpendicular.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="scalar-product">
+      <li><label><input type="checkbox"> write a vector in column form and in i, j, k form, in two and three dimensions, and find the vector between two points</label></li>
+      <li><label><input type="checkbox"> find the length of a vector in two and three dimensions</label></li>
+      <li><label><input type="checkbox"> find the scalar product {m:a"."b} from components, in column form and in i, j, k form</label></li>
+      <li><label><input type="checkbox"> use {m:a"."b=abs(a)abs(b)cos theta} to find a scalar product, or {m:cos theta}</label></li>
+      <li><label><input type="checkbox"> find the angle between two vectors in degrees to 1 decimal place, and say whether it is acute, obtuse or a right angle from the sign of {m:a"."b}</label></li>
+      <li><label><input type="checkbox"> use {m:a"."b=0} to show two vectors are perpendicular, and to find an unknown that makes them perpendicular</label></li>
+      <li><label><input type="checkbox"> find the acute angle between two lines from their direction vectors</label></li>
+      <li><label><input type="checkbox"> work from a scalar product, a length or a vector back to an unknown</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
