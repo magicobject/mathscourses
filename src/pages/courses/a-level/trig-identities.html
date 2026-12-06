@@ -146,6 +146,12 @@
       <ul class="wrong"><li data-if="1.28;1.282">You added {m:sin(20deg)} and {m:cos(20deg)} without squaring them. Each must be squared first.</li></ul>
       <div class="solution"><p>{m:sin(20deg)=0.342}, so {m:sin^2(20deg)=0.117}. {m:cos(20deg)=0.940}, so {m:cos^2(20deg)=0.883}. The sum is {m:0.117+0.883=1}, as the identity says.</p></div>
     </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Now try a second angle. Work out {m:sin^2(150deg)+cos^2(150deg)} on your calculator. Type only the number.</p>
+      <ol class="ladder"><li>{m:cos(150deg)} is negative. Squaring makes it positive.</li><li>Add the two squares. Is the answer the same as at 20&deg;?</li></ol>
+      <ul class="wrong"><li data-if="-0.366;-0.37">You added {m:sin(150deg)} and {m:cos(150deg)} without squaring them. Each must be squared first.</li></ul>
+      <div class="solution"><p>{m:sin(150deg)=0.5}, so {m:sin^2(150deg)=0.25}. {m:cos(150deg)=-0.866}, so {m:cos^2(150deg)=0.75}. The sum is {m:0.25+0.75=1} again. The identity holds at every angle.</p></div>
+    </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why does {m:tan(90deg)} have no value?</p>
       <ul class="options">
@@ -958,14 +964,14 @@
       <div class="solution"><p>{m:cos^(-1)(-0.5)=120deg}, and the pair is {m:360-120=240}. So {m:3x=120deg} or {m:240deg}. Divide by 3: {m:x=40deg} or {m:x=80deg}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which statement is true for every angle where both sides have a value?</p>
+      <p class="qtext">Two of these are identities and one is not: {m:tan x cos x=sin x}, {m:sin^2 x+cos^2 x=1} and {m:frac(sin x, tan x)=1}. Which one fails, and at which angle?</p>
       <ul class="options">
-        <li data-correct>tan x cos x = sin x</li>
-        <li data-why="Try x = 60 degrees. The tangent is 1.732 and the sine is 0.866, so tan x sin x is 1.5. But cos 60 degrees is 0.5.">tan x sin x = cos x</li>
-        <li data-why="Try x = 60 degrees. The sine is 0.866 and the tangent is 1.732, so sin x divided by tan x is 0.5, not 1.">sin x / tan x = 1</li>
+        <li data-correct>sin x / tan x = 1 fails at x = 60 degrees, where the left side is 0.5</li>
+        <li data-why="At 60 degrees, tan x cos x is 1.732 times 0.5, which is 0.866, and sin 60 degrees is also 0.866. It holds at every angle where tan has a value.">tan x cos x = sin x fails at x = 60 degrees</li>
+        <li data-why="At 90 degrees, the sine is 1 and the cosine is 0, so the left side is 1 squared plus 0 squared, which is 1. This identity has no tan in it, so it holds at every angle.">sin^2x + cos^2x = 1 fails at x = 90 degrees</li>
       </ul>
-      <ol class="ladder"><li>Replace {m:tan x} by {m:frac(sin x, cos x)}.</li><li>Test each statement at {m:x=60deg}.</li></ol>
-      <div class="solution"><p>{m:tan x cos x=frac(sin x, cos x)*cos x=sin x}, as long as {m:cos x} is not 0. The other two fail at {m:x=60deg}.</p></div>
+      <ol class="ladder"><li>Replace {m:tan x} by {m:frac(sin x, cos x)} in each statement that has it.</li><li>{m:frac(sin x, tan x)} simplifies to {m:cos x}. Is {m:cos x} always 1?</li></ol>
+      <div class="solution"><p>{m:tan x cos x=frac(sin x, cos x)*cos x=sin x}, and {m:sin^2 x+cos^2 x=1} is the unit-circle identity. But {m:frac(sin x, tan x)=sin x*frac(cos x, sin x)=cos x}, which is 1 only at 0&deg; and 360&deg;. At {m:x=60deg} it is {m:0.5}.</p></div>
     </div>
   </div>
 </section>
