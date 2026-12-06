@@ -227,7 +227,7 @@ const CHECKS: Check[] = [
   { find: 'Write 40 sin(theta)+9 cos(theta) in the form R sin(theta+alpha)', answer: `${Math.hypot(40, 9)},${r1(atanD(9 / 40))}`, ordered: true, slips: [{ value: `${Math.hypot(40, 9)},${r1(atanD(40 / 9))}`, says: /tan\(alpha\) upside down.*9.*numerator/ }, { value: `${40 + 9},${r1(atanD(9 / 40))}`, says: /added the two numbers for R/ }] },
   { find: 'Hence solve 40 sin(theta)+9 cos(theta)=9', answer: list1((x) => 40 * S(x) + 9 * C(x) - 9, 0, 360), slips: [{ value: '154.6', says: /one solution.*two more/ }, { value: '0 or 154.6', says: /missed a solution.*360deg/ }] },
   { find: 'Find the exact greatest value of frac(1, 60+40 sin(theta)+9 cos(theta))', answer: String(1 / (60 + trough((x) => 40 * S(x) + 9 * C(x), 0, 360).value)), slips: [{ value: String(1 / (60 + 41)), says: /greatest value of the denominator.*least/ }, { value: String(t3(1 / 19)), says: /decimal value.*fraction/ }] },
-  { find: 'Write 1+cos(2x) in terms of cos(x) only', target: (x) => 1 + C(2 * x), at: AT, slips: [{ value: 'cos^2(x)', fn: (x) => C(x) ** 2, says: /half of the answer.*2 in front/ }, { value: '2cos^2(x)-1', fn: (x) => 2 * C(x) ** 2 - 1, says: /That is cos\(2x\)/ }] },
+  { find: 'Write 1+cos(2x) in terms of cos(x) only', target: (x) => 1 + C(2 * x), at: AT, slips: [{ value: 'cos^2x', fn: (x) => C(x) ** 2, says: /half of the answer.*2 in front/ }, { value: '2cos^2x-1', fn: (x) => 2 * C(x) ** 2 - 1, says: /That is cos\(2x\)/ }] },
   { find: 'Hence find the exact value of frac(sin(30deg), 1+cos(30deg))', answer: String(S(30) / (1 + C(30))), slips: [{ value: '0.268', says: /decimal value/ }, { value: String((1 + C(30)) / S(30)), says: /turned upside down.*less than 1/ }] },
   { find: 'Find the greatest depth of the water', answer: cleanStr(Math.round(peak((t) => 9 + 5 * S(30 * t) + 12 * C(30 * t), 0, 12).value * 1e6) / 1e6), slips: [{ value: '26', says: /added all three numbers.*sqrt\(5\^2\+12\^2\)/ }, { value: '13', says: /amplitude R.*the 9/ }] },
   { find: 'Find the first time after midnight', answer: String(Math.round(peak((t) => 9 + 5 * S(30 * t) + 12 * C(30 * t), 0, 12).at * 100) / 100), slips: [{ value: String(Math.round(((90 - atanD(5 / 12)) / 30) * 100) / 100), says: /You used tan\(alpha\)=frac\(5, 12\).*12/ }] },
@@ -1472,6 +1472,7 @@ test('the lessons never use the words "just", "simply", "obviously" or "easy", a
   for (const m of SOURCE.matchAll(/data-why="([^"]*)"/g)) expect(m[1]).not.toMatch(/\b(just|simply|obviously|clearly|easy|easily)\b/i);
 });
 
+// The typed strings below are what a student types, so they keep their unbracketed spellings on purpose.
 test('the ways a student types an answer are accepted, and a wrong one is not', async () => {
   const { matches } = await import('../public/js/book-answer.mjs');
   const yes = (typed: string[], key: string[], mode: string) => { for (const t of typed) expect(matches(t, key, mode), `"${t}" for ${key[0]}`).toBe(true); };
@@ -1517,17 +1518,17 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   no(['12.7, 41', '41, 12.6', '41', '49, 12.7', '41, 77.3'], j.key, j.mode);
   // an algebra answer written in the equivalent ways
   const k = keyOf('Simplify frac(sin(2x), sin(x))');
-  yes(['2cosx', '2cos(x)', '2cos(x)', '2 cos(x)', 'cosx*2', 'cos(x)*2', '2*cos(x)', 'COS(X)*2'], k.key, k.mode);
+  yes(['2cosx', '2cos(x)', '2cos x', '2 cos x', 'cosx*2', 'cos(x)*2', '2*cos(x)', 'COS(X)*2'], k.key, k.mode);
   no(['2sinx', 'cosx', '2', '2cos2x'], k.key, k.mode);
   const l = keyOf('Simplify frac(cos(2x), cos(x)-sin(x))');
-  yes(['cosx+sinx', 'sinx+cosx', 'cos(x)+sin(x)', 'cos(x) + sin(x)', 'sin(x)+cos(x)'], l.key, l.mode);
+  yes(['cosx+sinx', 'sinx+cosx', 'cos(x)+sin(x)', 'cos x + sin x', 'sin(x)+cos(x)'], l.key, l.mode);
   no(['cosx-sinx', 'cosx', 'sinx+cosx+1', '1'], l.key, l.mode);
   const m = keyOf('Write 1+cos(2x) in terms of cos(x) only');
-  yes(['2cos^2(x)', '2cos^2(x)', '2(cosx)^2', '2 cos^2(x)', '2cos\u00b2x', '2COS^2X'], m.key, m.mode);
-  no(['cos^2(x)', '2cos^2(x)-1', '2cosx', '2cos2x'], m.key, m.mode);
+  yes(['2cos^2x', '2cos^2(x)', '2(cosx)^2', '2 cos^2 x', '2cos\u00b2x', '2COS^2X'], m.key, m.mode);
+  no(['cos^2x', '2cos^2x-1', '2cosx', '2cos2x'], m.key, m.mode);
   const n = keyOf('Put A=90deg in cos(A-B)');
-  yes(['sinB', 'sin(B)', 'sin(B)', 'SINB', 'sin(b)'], n.key, n.mode);
-  no(['cosB', '-sinB', 'sin(2B)', 'sinA'], n.key, n.mode);
+  yes(['sinB', 'sin B', 'sin(B)', 'SINB', 'sin b'], n.key, n.mode);
+  no(['cosB', '-sinB', 'sin 2B', 'sinA'], n.key, n.mode);
   // a count, a number of degrees and a rounded value
   const o = keyOf('How many solutions does 5 cos(x)+12 sin(x)=14 have');
   yes(["0", "0.0"], o.key, o.mode);
