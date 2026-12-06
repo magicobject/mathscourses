@@ -238,23 +238,23 @@ const sinD = (x) => Math.sin(rad(x));
 const cosD = (x) => Math.cos(rad(x));
 const wave = (x) => 3 * sinD(x) + 4 * cosD(x); // = 5 sin(x + 53.13 degrees)
 const waveQ = (x) => 40 * sinD(x) + 9 * cosD(x); // = 41 sin(x + 12.68 degrees)
-const diff2 = (x) => sinD(2 * x) - sinD(x); // sin 2x - sin x, which is sin x (2 cos x - 1)
-const A1 = Math.atan2(3, 4); // the angle of the 3-4-5 triangle (sin A = 3/5)
-const B1 = Math.atan2(12, 5); // the angle of the 5-12-13 triangle (cos B = 5/13)
+const diff2 = (x) => sinD(2 * x) - sinD(x); // sin(2x) - sin(x), which is sin(x) (2 cos(x) - 1)
+const A1 = Math.atan2(3, 4); // the angle of the 3-4-5 triangle (sin(A) = 3/5)
+const B1 = Math.atan2(12, 5); // the angle of the 5-12-13 triangle (cos(B) = 5/13)
 
-const T1 = (Math.atan2(3, 4) * 180) / Math.PI; // 36.87 degrees: where 3 sin x + 4 cos x is greatest
+const T1 = (Math.atan2(3, 4) * 180) / Math.PI; // 36.87 degrees: where 3 sin(x) + 4 cos(x) is greatest
 const T2 = 180 + T1; // 216.87 degrees: where it is least
 const SOLVE1 = 180 - (Math.asin(0.4) * 180) / Math.PI - (Math.atan2(4, 3) * 180) / Math.PI; // 103.29
 const SOLVE2 = 360 + (Math.asin(0.4) * 180) / Math.PI - (Math.atan2(4, 3) * 180) / Math.PI; // 330.45
 const UNIT = { a: rad(70), b: rad(20) }; // the two angles of the unit-circle picture
 
 export const FIGURES = {
-  // ---- 1. two right-angled triangles: sin A = 3/5 and cos B = 5/13 ----
+  // ---- 1. two right-angled triangles: sin(A) = 3/5 and cos(B) = 5/13 ----
   'trig-compound-triangles': () => {
     const id = 'trig-compound-triangles';
     const p = sketch(id, { xmin: -1.2, xmax: 12.4, ymin: -1.5, ymax: 13, rows: 2, equal: true });
-    keyRow(p, id, 0, '', 'sin A = 3/5, cos A = 4/5');
-    keyRow(p, id, 1, '', 'cos B = 5/13, sin B = 12/13');
+    keyRow(p, id, 0, '', 'sin(A) = 3/5, cos(A) = 4/5');
+    keyRow(p, id, 1, '', 'cos(B) = 5/13, sin(B) = 12/13');
     seg(p, id, { name: 'adjA', x1: 0, y1: 0, x2: 4, y2: 0, text: '4' });
     seg(p, id, { name: 'oppA', x1: 4, y1: 0, x2: 4, y2: 3, text: '3' });
     seg(p, id, { name: 'hypA', x1: 0, y1: 0, x2: 4, y2: 3, text: '5' });
@@ -267,7 +267,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'Two right-angled triangles: one with sides 3, 4 and 5 and the angle A, one with sides 5, 12 and 13 and the angle B',
-      desc: `Two right-angled triangles side by side. The first has its base along the x-axis from the origin to (4, 0), labelled 4, an upright side from (4, 0) up to (4, 3), labelled 3, and a longest side from the origin to (4, 3), labelled 5. The angle A is at the origin. The second triangle has its base along the x-axis from (6, 0) to (11, 0), labelled 5, an upright side from (11, 0) up to (11, 12), labelled 12, and a longest side from (6, 0) to (11, 12), labelled 13. The angle B is at (6, 0). Above the pictures a key says sin A = 3/5, cos A = 4/5, cos B = 5/13 and sin B = 12/13.`,
+      desc: `Two right-angled triangles side by side. The first has its base along the x-axis from the origin to (4, 0), labelled 4, an upright side from (4, 0) up to (4, 3), labelled 3, and a longest side from the origin to (4, 3), labelled 5. The angle A is at the origin. The second triangle has its base along the x-axis from (6, 0) to (11, 0), labelled 5, an upright side from (11, 0) up to (11, 12), labelled 12, and a longest side from (6, 0) to (11, 12), labelled 13. The angle B is at (6, 0). Above the pictures a key says sin(A) = 3/5, cos(A) = 4/5, cos(B) = 5/13 and sin(B) = 12/13.`,
     });
   },
 
@@ -275,8 +275,8 @@ export const FIGURES = {
   'trig-compound-circle': () => {
     const id = 'trig-compound-circle';
     const p = sketch(id, { xmin: -1.5, xmax: 1.5, ymin: -0.35, ymax: 1.4, rows: 3, equal: true });
-    keyRow(p, id, 0, '', 'P is the point (cos A, sin A)');
-    keyRow(p, id, 1, '', 'Q is the point (cos B, sin B)');
+    keyRow(p, id, 0, '', 'P is the point (cos(A), sin(A))');
+    keyRow(p, id, 1, '', 'Q is the point (cos(B), sin(B))');
     keyRow(p, id, 2, '', 'The angle POQ is A - B');
     draw(p, id, [arcOf('circle', 1, 0, Math.PI), arcOf('angle', 0.3, UNIT.b, UNIT.a, 'curve-b')]);
     const P = [Math.cos(UNIT.a), Math.sin(UNIT.a)];
@@ -290,7 +290,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The top half of the unit circle, with the points P and Q joined to the centre O and to each other',
-      desc: `The top half of a circle of radius 1 with its centre at the origin O. The point P is on the circle at the angle A from the positive x-axis, and the point Q is on the circle at a smaller angle B. In the picture A is 70${DEG} and B is 20${DEG}. Solid lines join O to P, O to Q, and P to Q. A small dashed arc at O between the lines OP and OQ is the angle POQ, labelled A - B. The line PQ is labelled PQ. A key says P is the point (cos A, sin A) and Q is the point (cos B, sin B).`,
+      desc: `The top half of a circle of radius 1 with its centre at the origin O. The point P is on the circle at the angle A from the positive x-axis, and the point Q is on the circle at a smaller angle B. In the picture A is 70${DEG} and B is 20${DEG}. Solid lines join O to P, O to Q, and P to Q. A small dashed arc at O between the lines OP and OQ is the angle POQ, labelled A - B. The line PQ is labelled PQ. A key says P is the point (cos(A), sin(A)) and Q is the point (cos(B), sin(B)).`,
     });
   },
 
@@ -298,8 +298,8 @@ export const FIGURES = {
   'trig-compound-double': () => {
     const id = 'trig-compound-double';
     const p = sketch(id, { xmin: -1, xmax: 6, ymin: -1, ymax: 6, rows: 2, equal: true });
-    keyRow(p, id, 0, '', 'cos A = 4/5, sin A = 3/5');
-    keyRow(p, id, 1, '', 'cos 2A = 7/25, sin 2A = 24/25');
+    keyRow(p, id, 0, '', 'cos(A) = 4/5, sin(A) = 3/5');
+    keyRow(p, id, 1, '', 'cos(2A) = 7/25, sin(2A) = 24/25');
     draw(p, id, [arcOf('circle', 5, 0, 2 * A1), arcOf('angleA', 1, 0, A1, 'curve-b'), arcOf('angle2A', 1.9, 0, 2 * A1, 'curve-c')]);
     seg(p, id, { name: 'op', x1: 0, y1: 0, x2: 4, y2: 3, text: '' });
     seg(p, id, { name: 'or', x1: 0, y1: 0, x2: 5 * Math.cos(2 * A1), y2: 5 * Math.sin(2 * A1), text: '' });
@@ -310,21 +310,21 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A circle of radius 5, with the point at the angle A and the point at the angle 2A',
-      desc: `Part of a circle of radius 5 centred at the origin, in the top right quarter. The marked point (4, 3) is on the circle at the angle A from the positive x-axis, joined to the origin by a straight line. The marked point (1.4, 4.8) is on the circle at the angle 2A, joined to the origin by another straight line. A short dashed arc labelled A is the angle to the first line, and a longer dotted arc labelled 2A is the angle to the second line. A key says cos A = 4/5, sin A = 3/5, cos 2A = 7/25 and sin 2A = 24/25.`,
+      desc: `Part of a circle of radius 5 centred at the origin, in the top right quarter. The marked point (4, 3) is on the circle at the angle A from the positive x-axis, joined to the origin by a straight line. The marked point (1.4, 4.8) is on the circle at the angle 2A, joined to the origin by another straight line. A short dashed arc labelled A is the angle to the first line, and a longer dotted arc labelled 2A is the angle to the second line. A key says cos(A) = 4/5, sin(A) = 3/5, cos(2A) = 7/25 and sin(2A) = 24/25.`,
     });
   },
 
-  // ---- 4. sin 2x = sin x: the curve y = sin 2x - sin x crosses the axis at five points ----
+  // ---- 4. sin(2x) = sin(x): the curve y = sin(2x) - sin(x) crosses the axis at five points ----
   'trig-compound-solve': () => {
     const id = 'trig-compound-solve';
     const p = sketch(id, { xmin: -60, xmax: 420, ymin: -2.2, ymax: 2.2, rows: 1, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = sin 2x - sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(2x) - sin(x)');
     draw(p, id, [{ name: 'f', fn: diff2, from: 0, to: 360 }]);
     for (const x of [360, 300, 180, 60, 0]) mark(p, id, { name: `m${x}`, x, y: 0, text: `${x}${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin 2x minus sin x from 0 degrees to 360 degrees, crossing the x-axis at five points',
-      desc: `The graph of y = sin 2x - sin x from 0${DEG} to 360${DEG}, a smooth wave. It meets the x-axis at five marked points: (0${DEG}, 0), (60${DEG}, 0), (180${DEG}, 0), (300${DEG}, 0) and (360${DEG}, 0). The curve is above the axis between 0${DEG} and 60${DEG} and between 180${DEG} and 300${DEG}, and below it between 60${DEG} and 180${DEG}. The labels give the x-coordinates, which are the solutions of sin 2x = sin x in this interval.`,
+      title: 'The graph of y = sin(2x) minus sin(x) from 0 degrees to 360 degrees, crossing the x-axis at five points',
+      desc: `The graph of y = sin(2x) - sin(x) from 0${DEG} to 360${DEG}, a smooth wave. It meets the x-axis at five marked points: (0${DEG}, 0), (60${DEG}, 0), (180${DEG}, 0), (300${DEG}, 0) and (360${DEG}, 0). The curve is above the axis between 0${DEG} and 60${DEG} and between 180${DEG} and 300${DEG}, and below it between 60${DEG} and 180${DEG}. The labels give the x-coordinates, which are the solutions of sin(2x) = sin(x) in this interval.`,
     });
   },
 
@@ -332,8 +332,8 @@ export const FIGURES = {
   'trig-compound-r-triangle': () => {
     const id = 'trig-compound-r-triangle';
     const p = sketch(id, { xmin: -1, xmax: 4.5, ymin: -1, ymax: 5, rows: 2, equal: true });
-    keyRow(p, id, 0, '', `R cos ${ALPHA} = 3`);
-    keyRow(p, id, 1, '', `R sin ${ALPHA} = 4`);
+    keyRow(p, id, 0, '', `R cos(${ALPHA}) = 3`);
+    keyRow(p, id, 1, '', `R sin(${ALPHA}) = 4`);
     const a = Math.atan2(4, 3);
     seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: 3, y2: 0, text: '3' });
     seg(p, id, { name: 'opp', x1: 3, y1: 0, x2: 3, y2: 4, text: '4' });
@@ -343,15 +343,15 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A right-angled triangle with sides 3 and 4, a longest side R equal to 5, and the angle alpha at the origin',
-      desc: `A right-angled triangle. Its base runs along the x-axis from the origin to (3, 0) and is labelled 3. Its upright side runs from (3, 0) up to (3, 4) and is labelled 4. Its longest side runs from the origin to (3, 4) and is labelled R = 5. The angle ${ALPHA} is at the origin, between the base and the longest side, marked by a short dashed arc. A key says R cos ${ALPHA} = 3 and R sin ${ALPHA} = 4.`,
+      desc: `A right-angled triangle. Its base runs along the x-axis from the origin to (3, 0) and is labelled 3. Its upright side runs from (3, 0) up to (3, 4) and is labelled 4. Its longest side runs from the origin to (3, 4) and is labelled R = 5. The angle ${ALPHA} is at the origin, between the base and the longest side, marked by a short dashed arc. A key says R cos(${ALPHA}) = 3 and R sin(${ALPHA}) = 4.`,
     });
   },
 
-  // ---- 6. y = 3 sin x + 4 cos x: its greatest and least values ----
+  // ---- 6. y = 3 sin(x) + 4 cos(x): its greatest and least values ----
   'trig-compound-wave': () => {
     const id = 'trig-compound-wave';
     const p = sketch(id, { xmin: -60, xmax: 420, ymin: -6.4, ymax: 6.4, rows: 1, height: 580 });
-    keyRow(p, id, 0, 'curve', 'y = 3 sin x + 4 cos x');
+    keyRow(p, id, 0, 'curve', 'y = 3 sin(x) + 4 cos(x)');
     draw(p, id, [{ name: 'f', fn: wave, from: 0, to: 360 }]);
     level(p, id, { name: 'top', y: 5, text: 'y = 5', at: 400 });
     level(p, id, { name: 'bottom', y: -5, text: 'y = -5', at: 400 });
@@ -360,16 +360,16 @@ export const FIGURES = {
     mark(p, id, { name: 'cut', x: 0, y: 4, text: `(0${DEG}, 4)` });
     return finish(p, {
       id,
-      title: 'The graph of y = 3 sin x + 4 cos x from 0 degrees to 360 degrees, with its greatest value 5 and its least value minus 5',
-      desc: `The graph of y = 3 sin x + 4 cos x from 0${DEG} to 360${DEG}, a smooth wave. It starts at the marked point (0${DEG}, 4) on the y-axis, rises to its greatest value at the marked point (36.9${DEG}, 5), falls through the x-axis, and reaches its least value at the marked point (216.9${DEG}, -5), then rises again. Two dashed horizontal lines, labelled y = 5 and y = -5, touch the wave at its greatest and least points.`,
+      title: 'The graph of y = 3 sin(x) + 4 cos(x) from 0 degrees to 360 degrees, with its greatest value 5 and its least value minus 5',
+      desc: `The graph of y = 3 sin(x) + 4 cos(x) from 0${DEG} to 360${DEG}, a smooth wave. It starts at the marked point (0${DEG}, 4) on the y-axis, rises to its greatest value at the marked point (36.9${DEG}, 5), falls through the x-axis, and reaches its least value at the marked point (216.9${DEG}, -5), then rises again. Two dashed horizontal lines, labelled y = 5 and y = -5, touch the wave at its greatest and least points.`,
     });
   },
 
-  // ---- 7. 3 sin x + 4 cos x = 2: the line y = 2 cuts the wave twice ----
+  // ---- 7. 3 sin(x) + 4 cos(x) = 2: the line y = 2 cuts the wave twice ----
   'trig-compound-wave-solve': () => {
     const id = 'trig-compound-wave-solve';
     const p = sketch(id, { xmin: -60, xmax: 420, ymin: -6.4, ymax: 6.4, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = 3 sin x + 4 cos x');
+    keyRow(p, id, 0, 'curve', 'y = 3 sin(x) + 4 cos(x)');
     keyRow(p, id, 1, 'guide', 'y = 2');
     draw(p, id, [{ name: 'f', fn: wave, from: 0, to: 360 }]);
     level(p, id, { name: 'k', y: 2, text: 'y = 2', at: 400 });
@@ -377,8 +377,8 @@ export const FIGURES = {
     mark(p, id, { name: 's2', x: SOLVE2, y: 2, text: `330.4${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = 3 sin x + 4 cos x from 0 degrees to 360 degrees, cut by the line y = 2 at two points',
-      desc: `The graph of y = 3 sin x + 4 cos x from 0${DEG} to 360${DEG}, a smooth wave that starts at height 4. A dashed horizontal line, labelled y = 2, cuts the wave at two marked points: (103.3${DEG}, 2) on the falling part and (330.4${DEG}, 2) on the rising part. These two angles are the solutions of 3 sin x + 4 cos x = 2 in this interval.`,
+      title: 'The graph of y = 3 sin(x) + 4 cos(x) from 0 degrees to 360 degrees, cut by the line y = 2 at two points',
+      desc: `The graph of y = 3 sin(x) + 4 cos(x) from 0${DEG} to 360${DEG}, a smooth wave that starts at height 4. A dashed horizontal line, labelled y = 2, cuts the wave at two marked points: (103.3${DEG}, 2) on the falling part and (330.4${DEG}, 2) on the rising part. These two angles are the solutions of 3 sin(x) + 4 cos(x) = 2 in this interval.`,
     });
   },
 
@@ -386,14 +386,14 @@ export const FIGURES = {
   'trig-compound-q-wave': () => {
     const id = 'trig-compound-q-wave';
     const p = sketch(id, { xmin: -60, xmax: 420, ymin: -48, ymax: 48, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = 40 sin x + 9 cos x');
+    keyRow(p, id, 0, 'curve', 'y = 40 sin(x) + 9 cos(x)');
     keyRow(p, id, 1, 'guide', 'y = 9');
     draw(p, id, [{ name: 'f', fn: waveQ, from: 0, to: 360 }]);
     level(p, id, { name: 'k', y: 9, text: 'y = 9', at: 400 });
     return finish(p, {
       id,
-      title: 'The graph of y = 40 sin x + 9 cos x from 0 degrees to 360 degrees, with a dashed horizontal line at height 9',
-      desc: `The graph of y = 40 sin x + 9 cos x from 0${DEG} to 360${DEG}, a smooth wave. A dashed horizontal line, labelled y = 9, is drawn across the picture.`,
+      title: 'The graph of y = 40 sin(x) + 9 cos(x) from 0 degrees to 360 degrees, with a dashed horizontal line at height 9',
+      desc: `The graph of y = 40 sin(x) + 9 cos(x) from 0${DEG} to 360${DEG}, a smooth wave. A dashed horizontal line, labelled y = 9, is drawn across the picture.`,
     });
   },
 };
