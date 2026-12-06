@@ -914,3 +914,25 @@ test('the ways a student types a list of angles are accepted, and one angle alon
   for (const typed of ['30 or 150', '150 or 30', '30, 150', '30,150', '30 150', 'x=30 or x=150', '30°, 150°', '150 and 30', '30 and 150']) expect(matches(typed, key, 'value'), typed).toBe(true);
   for (const typed of ['30', '150', '30 or 151', '30 or 150 or 210', '']) expect(matches(typed, key, 'value'), typed).toBe(false);
 });
+
+test('the identity wording names the exception at 90 degrees, and the old phrase is left only in the Q56 stem', () => {
+  const lead = /<p class="lead">([\s\S]*?)<\/p>/.exec(SOURCE)?.[1] ?? '';
+  const exactWording = 'true for every angle, except angles such as 90' + DEG + ' where tan has no value';
+  expect(plain(lead)).toContain(exactWording);
+  expect(SOURCE).toContain('An {term:trigonometric-identity|identity} is true for every angle, except angles such as 90&deg; where tan has no value.');
+  // the one remaining occurrence is the Q56 stem, which another person is rewriting
+  expect(SOURCE.split('both sides have a value').length - 1).toBe(1);
+  expect(SOURCE).toContain('Which statement is true for every angle where both sides have a value?');
+});
+
+test('Q50: the correct option is the short form, 195 and 255 with no reason clause', () => {
+  expect(SOURCE).toContain('<li data-correct>Two more solutions, 195&deg; and 255&deg;</li>');
+  expect(SOURCE).not.toContain('because 2x runs up to 720');
+});
+
+test('Q59: the first ladder rung asks for a quadratic in sin x and does not give the equation it should reach', () => {
+  const q59 = questions().find((q) => q.plain.includes('cos^2 x+sin x-5=0'));
+  expect(q59).toBeDefined();
+  expect(q59?.hints.join(' | ')).not.toContain('6 sin^2 x-sin x-1');
+  expect(q59?.hints).toContain('Rearrange into a quadratic in sin x, then factorise it.');
+});
