@@ -46,7 +46,7 @@ test.describe('the Inverse matrices page marks answers as it promises', () => {
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('did not change the signs');
-    await q.getByLabel('Your answer').fill('-3');
+    await q.getByLabel('Your answer').fill('3');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q.locator('.q-feedback')).toContainText('in place of changing their signs');
     await q.getByLabel('Your answer').fill('-1');

@@ -115,7 +115,7 @@ const slip = {
   keepSigns: (A) => scaleBy(1 / det(A), [[A[1][1], A[0][1]], [A[1][0], A[0][0]]]),
   noDivide: (A) => [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]],
   timesDet: (A) => scaleBy(det(A), [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]]),
-  swapBC: (A) => scaleBy(1 / det(A), [[A[1][1], -A[1][0]], [-A[0][1], A[0][0]]]),
+  swapBC: (A) => scaleBy(1 / det(A), [[A[1][1], A[1][0]], [A[0][1], A[0][0]]]),
   wrongDetSign: (A) => scaleBy(-1 / det(A), [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]]),
 };
 const SLIP_WORDS = {
@@ -665,6 +665,24 @@ test('the exam question: every part worked out again', () => {
   assert.equal(det(D), 0);
   assert.deepEqual(D[2], D[0].map((x, i) => x + D[1][i]), 'row 3 is row 1 plus row 2');
   assert.equal(inverse(D), null);
+});
+
+test('a message that says two entries were swapped in place of changing their signs belongs to the value that swaps them and leaves their signs alone', () => {
+  const swappedWithoutSigns = (A) => scaleBy(1 / det(A), [[A[1][1], A[1][0]], [A[0][1], A[0][0]]]);
+  const twoByTwoMatricesIn = (block) => [...decode(block).matchAll(/\bmat\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)/g)].flatMap((one) => {
+    try { const value = evaluate(`mat(${one[1]})`); return value.length === 2 && value[0].length === 2 && Math.abs(det(value)) > 1e-9 ? [value] : []; } catch { return []; }
+  });
+  const withMessage = QUESTIONS.flatMap((question) => question.wrongs.filter((wrong) => /in place of changing their signs/.test(wrong.message)).map((wrong) => ({ question, wrong })));
+  assert.ok(withMessage.length >= 2, 'the page has two swap-without-signs messages');
+  for (const { question, wrong } of withMessage) {
+    const [firstNumber, secondNumber] = [...wrong.message.matchAll(/\{m:(-?\d+)\}/g)].slice(0, 2).map((found) => Number(found[1]));
+    const sources = twoByTwoMatricesIn(question.block).filter((A) => (A[0][1] === firstNumber && A[1][0] === secondNumber) || (A[0][1] === secondNumber && A[1][0] === firstNumber));
+    assert.ok(sources.length > 0, `no matrix in the question has ${firstNumber} and ${secondNumber} as its top right and bottom left entries: ${nameOf(question)}`);
+    const isGridSlip = wrong.value.includes('|');
+    const expected = sources.map((A) => (isGridSlip ? swappedWithoutSigns(A) : swappedWithoutSigns(A)[0][1]));
+    const given = isGridSlip ? keyMatrix(wrong.value) : keyEntry(wrong.value);
+    assert.ok(expected.some((one) => (isGridSlip ? sameMatrix(one, given) : near(one, given))), `the value ${wrong.value} is not what swapping ${firstNumber} and ${secondNumber} without changing signs gives: ${nameOf(question)}`);
+  }
 });
 
 test('every question that has a key was visited by the checks above', () => {
