@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Trigonometric identities and equations page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers, by scanning the interval for every root
@@ -930,13 +931,6 @@ test('Q50: the correct option is the short form, 195 and 255 with no reason clau
   expect(SOURCE).toContain('<li data-correct>Two more solutions, 195&deg; and 255&deg;</li>');
   expect(SOURCE).not.toContain('because 2x runs up to 720');
 });
-
-// Brackets on every trig function (spec 3.3, B5, extended to sec, cosec and cot on 7 Dec 2026). A sin, cos, tan, sec, cosec
-// or cot followed by a space (or by a power such as ^2 or &sup2;) and then an angle is unbracketed. An angle is a number,
-// a bracket, theta, or x with an optional letter in front (kx). Words such as sine, cosine, tangent, "cos or", "cot in" and
-// "sec the" never match, and sin^(-1)(x) is already bracketed. "cosec" is matched whole: \b and the required space stop "cos" from matching it.
-const UNBRACKETED_TRIG = /\b(sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)? +(?=[0-9(\u03b8]|[a-z]?x\b|theta\b|[A-Z]\b)|\b(?:sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)(?=[0-9\u03b8]|[a-z]?x\b|theta\b)/g;
-const unbracketedTrigSnippets = (text: string) => [...text.matchAll(UNBRACKETED_TRIG)].map((m) => text.slice(Math.max(0, (m.index ?? 0) - 25), (m.index ?? 0) + 35));
 
 test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
   const { FIGURES } = await import('../src/book/alevel/figures/trig-identities.mjs');

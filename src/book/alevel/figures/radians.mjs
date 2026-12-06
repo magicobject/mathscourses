@@ -340,11 +340,11 @@ export const FIGURES = {
     });
   },
 
-  // ---- 6. sin x = 1/2 in radians ----
+  // ---- 6. sin(x) = 1/2 in radians ----
   'radians-sin-graph': () => {
     const id = 'radians-sin-graph';
     const p = sketch(id, { xmin: -1.2, xmax: 7.6, ymin: -1.5, ymax: 2.7, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
     keyRow(p, id, 1, 'guide', 'y = 1/2');
     draw(p, id, [{ name: 'f', fn: sinF, from: 0, to: 2 * Math.PI }]);
     level(p, id, { name: 'k', y: 0.5, text: 'y = 1/2', at: 7 });
@@ -354,16 +354,16 @@ export const FIGURES = {
     mark(p, id, { name: 'z2', x: 2 * Math.PI, y: 0, text: `2${PI}` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin x from 0 to 2 pi, cut by the line y = 1/2 at two points',
+      title: 'The graph of y = sin(x) from 0 to 2 pi, cut by the line y = 1/2 at two points',
       desc: `The sine wave from 0 to 2${PI}. It rises to 1 at ${PI}/2, falls through 0 at ${PI} to -1 at 3${PI}/2, and returns to 0 at 2${PI}. The marked points (${t3(Math.PI)}, 0) and (${t3(2 * Math.PI)}, 0) are labelled ${PI} and 2${PI}. A dashed horizontal line, labelled y = 1/2, cuts the wave at two marked points: (${t3(Math.PI / 6)}, 0.5), labelled ${PI}/6, on the way up, and (${t3((5 * Math.PI) / 6)}, 0.5), labelled 5${PI}/6, on the way down.`,
     });
   },
 
-  // ---- 7. tan x = 1 in radians: two solutions a period (pi) apart ----
+  // ---- 7. tan(x) = 1 in radians: two solutions a period (pi) apart ----
   'radians-tan-graph': () => {
     const id = 'radians-tan-graph';
     const p = sketch(id, { xmin: -1.2, xmax: 7.6, ymin: -6, ymax: 7, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = tan x');
+    keyRow(p, id, 0, 'curve', 'y = tan(x)');
     keyRow(p, id, 1, 'guide', 'y = 1');
     draw(p, id, [{ name: 'f', fn: tanF, from: 0, to: 2 * Math.PI }]);
     level(p, id, { name: 'k', y: 1, text: 'y = 1', at: 7 });
@@ -371,24 +371,24 @@ export const FIGURES = {
     mark(p, id, { name: 's2', x: (5 * Math.PI) / 4, y: 1, text: `5${PI}/4` });
     return finish(p, {
       id,
-      title: 'The graph of y = tan x from 0 to 2 pi, cut by the line y = 1 at two points a period apart',
+      title: 'The graph of y = tan(x) from 0 to 2 pi, cut by the line y = 1 at two points a period apart',
       desc: `The tangent graph from 0 to 2${PI}, in three pieces separated by vertical asymptotes at ${PI}/2 and 3${PI}/2. It climbs from 0 at 0 towards the asymptote at ${PI}/2, climbs from far below through 0 at ${PI} to the asymptote at 3${PI}/2, then climbs from far below to 0 at 2${PI}. A dashed horizontal line, labelled y = 1, cuts the graph at two marked points: (${t3(Math.PI / 4)}, 1), labelled ${PI}/4, and (${t3((5 * Math.PI) / 4)}, 1), labelled 5${PI}/4. They are ${PI} apart, which is the period of tangent.`,
     });
   },
 
-  // ---- 8. the small-angle approximation: sin x and x agree near 0 and part company later ----
+  // ---- 8. the small-angle approximation: sin(x) and x agree near 0 and part company later ----
   'radians-small-angle': () => {
     const id = 'radians-small-angle';
     const p = sketch(id, { xmin: -0.3, xmax: 2, ymin: -0.3, ymax: 1.9, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
     keyRow(p, id, 1, 'curve-b', 'y = x');
     draw(p, id, [{ name: 'f', fn: sinF, from: 0, to: 1.8 }, { name: 'g', cls: 'curve-b', fn: (x) => x, from: 0, to: 1.8 }]);
     mark(p, id, { name: 'u', x: 1, y: 1, text: '(1, 1)' });
     mark(p, id, { name: 'v', x: 1, y: sinF(1), text: `(1, ${t3(sinF(1))})` });
     return finish(p, {
       id,
-      title: 'The graphs of y = sin x and y = x from 0 to 1.8, which agree near 0 and separate as x grows',
-      desc: `Two curves from x = 0 to x = 1.8. The solid curve is y = sin x. The dashed straight line is y = x. Close to 0 they lie on top of each other. At x = 1 they are well apart: the marked point (1, 1) is on the line, and the marked point (1, ${t3(sinF(1))}) is on the sine curve, below it.`,
+      title: 'The graphs of y = sin(x) and y = x from 0 to 1.8, which agree near 0 and separate as x grows',
+      desc: `Two curves from x = 0 to x = 1.8. The solid curve is y = sin(x). The dashed straight line is y = x. Close to 0 they lie on top of each other. At x = 1 they are well apart: the marked point (1, 1) is on the line, and the marked point (1, ${t3(sinF(1))}) is on the sine curve, below it.`,
     });
   },
 
@@ -417,7 +417,7 @@ export const FIGURES = {
     level(p, id, { name: 'k', y: 0.8, text: 'y = 0.8', at: 7 });
     return finish(p, {
       id,
-      title: 'The graph of y = sin x from 0 to 2 pi, with a dashed horizontal line at height 0.8',
+      title: 'The graph of y = sin(x) from 0 to 2 pi, with a dashed horizontal line at height 0.8',
       desc: `The sine wave from 0 to 2${PI}. A dashed horizontal line, labelled y = 0.8, is close to the top of the wave. It meets the wave at two points, one each side of the highest point.`,
     });
   },

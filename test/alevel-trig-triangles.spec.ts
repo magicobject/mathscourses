@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Trigonometry in triangles page that a general test cannot make:
 //  - every typed answer that needs rounding is RECOMPUTED here, to the rounding the question states,
@@ -352,13 +353,6 @@ test('a defined word is linked with its plain name, with no bracketed extra in t
   expect(texts.length).toBeGreaterThan(8);
   expect(texts.filter((t) => t.includes('('))).toEqual([]);
 });
-
-// Brackets on every trig function (spec 3.3, B5, for all six functions). The same rule as the trig identities page guard:
-// a sin, cos, tan, sec, cosec or cot followed by a space (or by a power such as ^2) and then an angle is unbracketed. An
-// angle is a number, a bracket, theta, a capital letter such as A, or x with an optional letter in front (kx). Prose words
-// such as sine, cosine, tangent, "cos or" and "cot in" never match. "cosec" is matched whole, so "cos" cannot match its start.
-const UNBRACKETED_TRIG = /\b(sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)? +(?=[0-9(\u03b8]|[a-z]?x\b|theta\b|[A-Z]\b)|\b(?:sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)(?=[0-9\u03b8]|[a-z]?x\b|theta\b)/g;
-const unbracketedTrigSnippets = (text: string) => [...text.matchAll(UNBRACKETED_TRIG)].map((m) => text.slice(Math.max(0, (m.index ?? 0) - 25), (m.index ?? 0) + 35));
 
 test('every sin, cos, tan, sec, cosec and cot on the page takes its angle in brackets', () => {
   expect(unbracketedTrigSnippets(SOURCE)).toEqual([]);

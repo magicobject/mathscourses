@@ -33,7 +33,7 @@
       <div class="solution"><p>{m:sin(60deg)=frac(sqrt(3), 2)}. The half-triangle has hypotenuse 2 and the side opposite 60&deg; is {m:sqrt(3)}.</p></div>
     </div>
     <div class="q" data-answers="30 or 150" data-mode="value">
-      <p class="qtext">Solve {m:sin x=0.5} for {m:0deg<=x<=360deg}. Type your answers like 11 or 22.</p>
+      <p class="qtext">Solve {m:sin(x)=0.5} for {m:0deg<=x<=360deg}. Type your answers like 11 or 22.</p>
       <ol class="ladder"><li>The calculator gives the first angle, {m:sin^(-1)(0.5)}. The sine graph has a mirror line at 90&deg;.</li><li>If the calculator gives {m:alpha}, the other angle is {m:180deg-alpha}. This is the idea behind finding every angle on <a href="trig-graphs.html">that page</a>.</li></ol>
       <ul class="wrong"><li data-if="30">That is one solution. The line {m:y=0.5} cuts the sine wave twice in this range, so there is a second solution.</li></ul>
       <div class="solution"><p>{m:sin^(-1)(0.5)=30deg}. The other solution is {m:180-30=150}. So {m:x=30deg} or {m:x=150deg}.</p></div>
@@ -172,15 +172,15 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Exact values in radians</h2>
-    <p>The {term:unit-circle|unit circle} works the same way as before. The point P at angle {m:theta} is {m:(cos theta, sin theta)}. Only the unit of the angle changes. Here are six angles marked in radians. Turn each one back into degrees to check: {m:frac(pi, 6)} is 30&deg;, {m:frac(pi, 4)} is 45&deg;, and so on.</p>
+    <p>The {term:unit-circle|unit circle} works the same way as before. The point P at angle {m:theta} is {m:(cos(theta), sin(theta))}. Only the unit of the angle changes. Here are six angles marked in radians. Turn each one back into degrees to check: {m:frac(pi, 6)} is 30&deg;, {m:frac(pi, 4)} is 45&deg;, and so on.</p>
     <figure class="figure-lg">{fig:radians-unit-circle}<figcaption>Look at the six marked points. They are at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)} in the top right quarter, then {m:frac(pi, 2)} at the numerator, {m:pi} on the left and {m:frac(3*pi, 2)} at the denominator. The angle is measured anticlockwise from the positive x-axis.</figcaption></figure>
     <p>The {term:exact-value|exact values} are the ones you know, with the angles written in radians.</p>
     <table class="data">
       <thead><tr><th scope="col">Angle</th><th scope="col">{m:0}</th><th scope="col">{m:frac(pi, 6)}</th><th scope="col">{m:frac(pi, 4)}</th><th scope="col">{m:frac(pi, 3)}</th><th scope="col">{m:frac(pi, 2)}</th></tr></thead>
       <tbody>
-        <tr><th scope="row">{m:sin theta}</th><td>0</td><td>{m:frac(1,2)}</td><td>{m:frac(sqrt(2),2)}</td><td>{m:frac(sqrt(3),2)}</td><td>1</td></tr>
-        <tr><th scope="row">{m:cos theta}</th><td>1</td><td>{m:frac(sqrt(3),2)}</td><td>{m:frac(sqrt(2),2)}</td><td>{m:frac(1,2)}</td><td>0</td></tr>
-        <tr><th scope="row">{m:tan theta}</th><td>0</td><td>{m:frac(sqrt(3),3)}</td><td>1</td><td>{m:sqrt(3)}</td><td>does not exist</td></tr>
+        <tr><th scope="row">{m:sin(theta)}</th><td>0</td><td>{m:frac(1,2)}</td><td>{m:frac(sqrt(2),2)}</td><td>{m:frac(sqrt(3),2)}</td><td>1</td></tr>
+        <tr><th scope="row">{m:cos(theta)}</th><td>1</td><td>{m:frac(sqrt(3),2)}</td><td>{m:frac(sqrt(2),2)}</td><td>{m:frac(1,2)}</td><td>0</td></tr>
+        <tr><th scope="row">{m:tan(theta)}</th><td>0</td><td>{m:frac(sqrt(3),3)}</td><td>1</td><td>{m:sqrt(3)}</td><td>does not exist</td></tr>
       </tbody>
     </table>
     <div class="key">
@@ -190,7 +190,7 @@
         <li>Find the acute angle {m:alpha} between the radius and the x-axis. In quadrant 2 it is {m:pi-theta}. In quadrant 3 it is {m:theta-pi}. In quadrant 4 it is {m:2*pi-theta}.</li>
         <li>The sine, cosine or tangent of {m:theta} is the one of {m:alpha}, with a sign. Use the {term:cast-diagram|CAST diagram}: sine is positive in quadrant 2, tangent in quadrant 3, cosine in quadrant 4.</li>
       </ol>
-      <p>The angle {m:theta=frac(pi, 2)} sits on the y-axis, {m:pi} on the x-axis and {m:frac(3*pi, 2)} on the y-axis. Their values come straight from the unit circle: {m:sin pi=0}, {m:cos pi=-1} and {m:sin(frac(3*pi, 2))=-1}.</p>
+      <p>The angle {m:theta=frac(pi, 2)} sits on the y-axis, {m:pi} on the x-axis and {m:frac(3*pi, 2)} on the y-axis. Their values come straight from the unit circle: {m:sin(pi)=0}, {m:cos(pi)=-1} and {m:sin(frac(3*pi, 2))=-1}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: quadrant 2</h3>
@@ -223,15 +223,15 @@
       <!-- No figure: the point is below the x-axis, where the x-coordinate is positive and the y-coordinate is negative. -->
     </div>
     <h3>Using a calculator in radians</h3>
-    <p>Set your own calculator to {term:radian-mode|radian mode}. The screen shows RAD or R. In degree mode, {m:sin 30} is 0.5. In radian mode, {m:sin 30} means the sine of 30 radians, which is {m:-0.988}. A wrong mode gives a wrong answer without any warning.</p>
-    <p>The calculator on this page starts in degrees. Press RAD in the DEG | RAD switch at the top of its keypad, and it works in radians. You can also leave it in degrees and change x to degrees inside the bracket: type sin(x &times; 180 &divide; &pi;) for {m:sin x}. Keep the whole sum inside the brackets of sin.</p>
+    <p>Set your own calculator to {term:radian-mode|radian mode}. The screen shows RAD or R. In degree mode, {m:sin(30)} is 0.5. In radian mode, {m:sin(30)} means the sine of 30 radians, which is {m:-0.988}. A wrong mode gives a wrong answer without any warning.</p>
+    <p>The calculator on this page starts in degrees. Press RAD in the DEG | RAD switch at the top of its keypad, and it works in radians. You can also leave it in degrees and change x to degrees inside the bracket: type sin(x &times; 180 &divide; &pi;) for {m:sin(x)}. Keep the whole sum inside the brackets of sin.</p>
     <div class="worked">
       <h3>Worked example: sine and tangent of an angle in radians</h3>
-      <p>Find {m:sin 0.8} and {m:tan 1.2} to 3 significant figures.</p>
+      <p>Find {m:sin(0.8)} and {m:tan(1.2)} to 3 significant figures.</p>
       <ol class="steps">
-        <li>On your own calculator in radian mode, type sin 0.8. It gives {m:sin 0.8=0.717}.</li>
+        <li>On your own calculator in radian mode, type sin(0.8). It gives {m:sin(0.8)=0.717}.</li>
         <li>On the calculator on this page, press RAD in the switch, then type sin(0.8). It gives the same number. (In degree mode, sin(0.8 &times; 180 &divide; &pi;) gives it too, because {m:0.8*frac(180, pi)} is 0.8 radians in degrees.)</li>
-        <li>Likewise {m:tan 1.2=2.57}. Check: 1.2 radians is about 69&deg;, and {m:tan(69deg)} is about 2.6.</li>
+        <li>Likewise {m:tan(1.2)=2.57}. Check: 1.2 radians is about 69&deg;, and {m:tan(69deg)} is about 2.6.</li>
       </ol>
       <!-- No figure: this is a calculator step. -->
     </div>
@@ -269,10 +269,10 @@
       <div class="solution"><p>{m:frac(5*pi, 3)} is in quadrant 4, and its acute angle is {m:2*pi-frac(5*pi, 3)=frac(pi, 3)}. Sine is negative in quadrant 4, so {m:sin(frac(5*pi, 3))=-sin(frac(pi, 3))=-frac(sqrt(3), 2)}.</p></div>
     </div>
     <div class="q" data-answers="-0.416" data-mode="value">
-      <p class="qtext">Find {m:cos 2}, where the angle is in radians. Give your answer to 3 significant figures. Type only the number.</p>
+      <p class="qtext">Find {m:cos(2)}, where the angle is in radians. Give your answer to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Check that your own calculator shows RAD. On the calculator on this page, press RAD in the DEG | RAD switch.</li><li>Then type cos(2).</li></ol>
       <ul class="wrong"><li data-if="0.999;0.9994">You used degrees. That is {m:cos(2deg)}. The question says the angle is in radians, so use radian mode.</li></ul>
-      <div class="solution"><p>{m:cos 2=-0.416} to 3 significant figures. The answer is negative because 2 radians is about 115&deg;, which is in quadrant 2.</p></div>
+      <div class="solution"><p>{m:cos(2)=-0.416} to 3 significant figures. The answer is negative because 2 radians is about 115&deg;, which is in quadrant 2.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which one of these is not equal to {m:frac(1, 2)}?</p>
@@ -519,14 +519,14 @@
     <h2>5. The area of a segment</h2>
     <p>A {term:chord|chord} is a straight line joining two points of a circle. It cuts the circle into two {term:circle-segment|segments}. Here we find the area of the smaller one. To find it, take the sector OAB and cut off the triangle OAB. What is left is the segment.</p>
     <figure class="figure-lg">{fig:radians-segment}<figcaption>Look at the shaded part. It lies between the straight chord AB and the curved arc AB. It is the sector OAB with the triangle OAB taken away. Here the radius is 10 and the angle at O is {m:frac(pi, 2)}.</figcaption></figure>
-    <p>The triangle OAB has two sides of length r with the angle {m:theta} between them. You met the area of a triangle in <a href="trig-triangles.html">Trigonometry in triangles</a>: it is {m:frac(1, 2) a b sin C}, which here is {m:frac(1, 2) r^2 sin theta}. The segment is the sector minus this triangle.</p>
+    <p>The triangle OAB has two sides of length r with the angle {m:theta} between them. You met the area of a triangle in <a href="trig-triangles.html">Trigonometry in triangles</a>: it is {m:frac(1, 2) a b sin(C)}, which here is {m:frac(1, 2) r^2 sin(theta)}. The segment is the sector minus this triangle.</p>
     <div class="key">
       <p><b>Key idea:</b> segments and chords. The segment formula is not on the formula sheet, so build it from the sector and the triangle each time.</p>
       <ul class="tick">
-        <li>Area of the segment = area of the sector minus area of the triangle: {m:frac(1, 2) r^2 theta-frac(1, 2) r^2 sin theta=frac(1, 2) r^2 (theta-sin theta)}. Here {m:theta} is in radians and between 0 and {m:pi}, so that the segment is the smaller part of the circle.</li>
+        <li>Area of the segment = area of the sector minus area of the triangle: {m:frac(1, 2) r^2 theta-frac(1, 2) r^2 sin(theta)=frac(1, 2) r^2 (theta-sin(theta))}. Here {m:theta} is in radians and between 0 and {m:pi}, so that the segment is the smaller part of the circle.</li>
         <li>The chord AB has length {m:2 r sin(frac(theta, 2))}, for {m:theta} between 0 and {m:2*pi}. This comes from the right-angled triangle made by cutting the triangle OAB in half: the half-chord is {m:r sin(frac(theta, 2))}.</li>
         <li>The perimeter of the segment is the arc plus the chord: {m:r theta+2 r sin(frac(theta, 2))}. It has no radii on its boundary.</li>
-        <li>Your calculator must be in radian mode to find {m:sin theta} for an angle that has no exact value.</li>
+        <li>Your calculator must be in radian mode to find {m:sin(theta)} for an angle that has no exact value.</li>
       </ul>
     </div>
     <div class="worked">
@@ -543,7 +543,7 @@
       <p>A sector has radius 6 cm and angle {m:frac(2*pi, 3)}. Find the length of the chord AB and the area of the segment, to 3 significant figures.</p>
       <ol class="steps">
         <li>Chord: {m:2*6*sin(frac(pi, 3))=12*frac(sqrt(3), 2)=6*sqrt(3)=10.4}. The chord is 10.4 cm.</li>
-        <li>Segment: {m:frac(1, 2)*6^2=18}, so the area is {m:18*(theta-sin theta)} with {m:theta=frac(2*pi, 3)}.</li>
+        <li>Segment: {m:frac(1, 2)*6^2=18}, so the area is {m:18*(theta-sin(theta))} with {m:theta=frac(2*pi, 3)}.</li>
         <li>{m:18*(2.0944-0.8660)=22.1}. The segment has area 22.1 cm&sup2;.</li>
       </ol>
       <!-- No figure: the figure above shows the same idea for a quarter turn. -->
@@ -583,7 +583,7 @@
     <div class="q" data-answers="11.3" data-mode="value">
       <p class="qtext">A sector has radius 8 cm and angle {m:frac(pi, 2)}. Find the length of the chord AB, in cm, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>The chord is {m:2 r sin(frac(theta, 2))}.</li><li>Halve the angle before you take the sine.</li></ol>
-      <ul class="wrong"><li data-if="16">You used {m:sin theta} instead of {m:sin(frac(theta, 2))}. The chord uses half the angle.</li></ul>
+      <ul class="wrong"><li data-if="16">You used {m:sin(theta)} instead of {m:sin(frac(theta, 2))}. The chord uses half the angle.</li></ul>
       <div class="solution"><p>{m:2*8*sin(frac(pi, 4))=16*frac(sqrt(2), 2)=8*sqrt(2)=11.3}. The chord is 11.3 cm long.</p></div>
     </div>
     <div class="q" data-answers="23.9" data-mode="value">
@@ -604,9 +604,9 @@
     </div>
     <div class="q" data-answers="1.98" data-mode="value">
       <p class="qtext">A sector has radius 5 cm and angle 1 radian. Find the area of the segment, in cm&sup2;, to 3 significant figures. Use radian mode. Type only the number.</p>
-      <ol class="ladder"><li>The area is {m:frac(1, 2) r^2 (theta-sin theta)}. Find {m:sin 1} with the calculator in radian mode.</li><li>On the calculator on this page, type sin(1 &times; 180 &divide; &pi;).</li></ol>
-      <ul class="wrong"><li data-if="12.3;12.28">You used degree mode for {m:sin 1}. That gives {m:sin(1deg)=0.0175}. The angle is 1 radian, so find {m:sin 1} in radian mode, which is 0.841.</li></ul>
-      <div class="solution"><p>{m:sin 1=0.8415}. The area is {m:frac(1, 2)*25*(1-0.8415)=12.5*0.1585=1.98} cm&sup2;.</p></div>
+      <ol class="ladder"><li>The area is {m:frac(1, 2) r^2 (theta-sin(theta))}. Find {m:sin(1)} with the calculator in radian mode.</li><li>On the calculator on this page, type sin(1 &times; 180 &divide; &pi;).</li></ol>
+      <ul class="wrong"><li data-if="12.3;12.28">You used degree mode for {m:sin(1)}. That gives {m:sin(1deg)=0.0175}. The angle is 1 radian, so find {m:sin(1)} in radian mode, which is 0.841.</li></ul>
+      <div class="solution"><p>{m:sin(1)=0.8415}. The area is {m:frac(1, 2)*25*(1-0.8415)=12.5*0.1585=1.98} cm&sup2;.</p></div>
     </div>
   </div>
 </section>
@@ -619,21 +619,21 @@
     <div class="key">
       <p><b>Key idea:</b> graphs and equations in radians.</p>
       <ul class="tick">
-        <li>The {term:period|period} of {m:sin x} and {m:cos x} is {m:2*pi}. The period of {m:tan x} is {m:pi}. The {term:amplitude|amplitude} of {m:sin x} and {m:cos x} is 1.</li>
-        <li>The graph of {m:tan x} has {term:asymptote|asymptotes} at {m:x=frac(pi, 2)+n*pi}, where n is any whole number: positive, negative or zero.</li>
-        <li>To find every solution of {m:sin x=k}, {m:cos x=k} or {m:tan x=k} in an interval, work as you did in degrees. Replace 180&deg; by {m:pi} and 360&deg; by {m:2*pi}.</li>
+        <li>The {term:period|period} of {m:sin(x)} and {m:cos(x)} is {m:2*pi}. The period of {m:tan(x)} is {m:pi}. The {term:amplitude|amplitude} of {m:sin(x)} and {m:cos(x)} is 1.</li>
+        <li>The graph of {m:tan(x)} has {term:asymptote|asymptotes} at {m:x=frac(pi, 2)+n*pi}, where n is any whole number: positive, negative or zero.</li>
+        <li>To find every solution of {m:sin(x)=k}, {m:cos(x)=k} or {m:tan(x)=k} in an interval, work as you did in degrees. Replace 180&deg; by {m:pi} and 360&deg; by {m:2*pi}.</li>
       </ul>
       <ol class="steps">
         <li>Find the calculator value {m:alpha}, in radian mode. This is the {term:principal-value|principal value}. For sine and cosine, k must be between {m:-1} and 1 (including both). If it is not, there are no solutions.</li>
-        <li>Find the second solution. For {m:sin x=k} it is {m:pi-alpha}. For {m:cos x=k} it is {m:-alpha}, which is {m:2*pi-alpha} in an interval from 0 to {m:2*pi}. For {m:tan x=k} it is {m:alpha+pi}.</li>
+        <li>Find the second solution. For {m:sin(x)=k} it is {m:pi-alpha}. For {m:cos(x)=k} it is {m:-alpha}, which is {m:2*pi-alpha} in an interval from 0 to {m:2*pi}. For {m:tan(x)=k} it is {m:alpha+pi}.</li>
         <li>Add or subtract {m:2*pi} (or {m:pi} for tangent) until you have every angle in the interval. Keep an end point if the interval includes it.</li>
       </ol>
-      <p>When {m:sin x=1} or {m:sin x=-1}, and when {m:cos x=1} or {m:cos x=-1}, the two solutions in each turn are the same angle. There is one solution in each turn, not two.</p>
+      <p>When {m:sin(x)=1} or {m:sin(x)=-1}, and when {m:cos(x)=1} or {m:cos(x)=-1}, the two solutions in each turn are the same angle. There is one solution in each turn, not two.</p>
       <p>For an equation in {m:sin(2x)} or {m:cos(x+c)}, first work out the interval for the angle inside the bracket, as you did in degrees.</p>
     </div>
     <div class="worked">
       <h3>Worked example: sine, with an exact value</h3>
-      <p>Solve {m:sin x=frac(1, 2)} for {m:0<=x<=2*pi}.</p>
+      <p>Solve {m:sin(x)=frac(1, 2)} for {m:0<=x<=2*pi}.</p>
       <ol class="steps">
         <li>From the table, {m:alpha=frac(pi, 6)}.</li>
         <li>The second solution is {m:pi-frac(pi, 6)=frac(5*pi, 6)}.</li>
@@ -643,7 +643,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: cosine, with an exact value</h3>
-      <p>Solve {m:cos x=-frac(sqrt(3), 2)} for {m:0<=x<=2*pi}.</p>
+      <p>Solve {m:cos(x)=-frac(sqrt(3), 2)} for {m:0<=x<=2*pi}.</p>
       <ol class="steps">
         <li>The calculator gives {m:alpha=cos^(-1)(-frac(sqrt(3), 2))=frac(5*pi, 6)}. It is in the interval.</li>
         <li>The second solution is {m:2*pi-frac(5*pi, 6)=frac(7*pi, 6)}.</li>
@@ -653,7 +653,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: tangent, with an exact value</h3>
-      <p>Solve {m:tan x=1} for {m:0<=x<=2*pi}.</p>
+      <p>Solve {m:tan(x)=1} for {m:0<=x<=2*pi}.</p>
       <ol class="steps">
         <li>{m:alpha=frac(pi, 4)}.</li>
         <li>Add the period: {m:frac(pi, 4)+pi=frac(5*pi, 4)}. Adding {m:pi} again gives {m:frac(9*pi, 4)}, which is above {m:2*pi}.</li>
@@ -663,7 +663,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: a decimal answer in radians</h3>
-      <p>Solve {m:sin x=0.3} for {m:0<=x<=2*pi}. Give your answers to 3 significant figures.</p>
+      <p>Solve {m:sin(x)=0.3} for {m:0<=x<=2*pi}. Give your answers to 3 significant figures.</p>
       <ol class="steps">
         <li>In radian mode, {m:alpha=sin^(-1)(0.3)=0.3047}.</li>
         <li>The second solution is {m:pi-0.3047=2.8369}.</li>
@@ -673,7 +673,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: an interval with negative angles</h3>
-      <p>Solve {m:cos x=frac(1, 2)} for {m:-pi<=x<=pi}.</p>
+      <p>Solve {m:cos(x)=frac(1, 2)} for {m:-pi<=x<=pi}.</p>
       <ol class="steps">
         <li>{m:alpha=frac(pi, 3)}.</li>
         <li>The second solution is {m:-alpha=-frac(pi, 3)}. Both are inside the interval.</li>
@@ -693,7 +693,7 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Solve {m:sin x=frac(sqrt(3), 2)} for {m:0<=x<=2*pi}.</p>
+      <p>Solve {m:sin(x)=frac(sqrt(3), 2)} for {m:0<=x<=2*pi}.</p>
       <ol class="steps">
         <li>From the table, {m:alpha=}<span class="blank" data-answers="pi/3;&pi;/3;(pi)/3;(&pi;)/3;(1/3)pi;(1/3)&pi;;pi/3rad;pi/3radians;&pi;/3rad;&pi;/3radians;(pi)/3rad;(pi)/3radians;(&pi;)/3rad;(&pi;)/3radians;(1/3)pirad;(1/3)piradians;(1/3)&pi;rad;(1/3)&pi;radians">___</span>.</li>
         <li>The second solution is {m:pi-frac(pi, 3)=}<span class="blank" data-answers="2pi/3;2&pi;/3;(2pi)/3;(2&pi;)/3;(2/3)pi;(2/3)&pi;;2pi/3rad;2pi/3radians;2&pi;/3rad;2&pi;/3radians;(2pi)/3rad;(2pi)/3radians;(2&pi;)/3rad;(2&pi;)/3radians;(2/3)pirad;(2/3)piradians;(2/3)&pi;rad;(2/3)&pi;radians">___</span>.</li>
@@ -707,32 +707,32 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: graphs and equations in radians</h2>
     <div class="q" data-answers="2pi;2&pi;;2pirad;2piradians;2&pi;rad;2&pi;radians" data-mode="exact">
-      <p class="qtext">Write down the period of {m:y=sin x}, in radians, in terms of {m:pi}. Type it like 5pi.</p>
+      <p class="qtext">Write down the period of {m:y=sin(x)}, in radians, in terms of {m:pi}. Type it like 5pi.</p>
       <ol class="ladder"><li>The period is the length of one full cycle of the wave.</li><li>In degrees it is 360&deg;. Change it to radians.</li></ol>
-      <ul class="wrong"><li data-if="pi;&pi;">That is the period of {m:tan x}. Sine repeats after a full turn, which is {m:2*pi}.</li><li data-if="360">That is the period in degrees. The question asks for radians.</li><li data-if="6.28;6.283;6.2832">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
+      <ul class="wrong"><li data-if="pi;&pi;">That is the period of {m:tan(x)}. Sine repeats after a full turn, which is {m:2*pi}.</li><li data-if="360">That is the period in degrees. The question asks for radians.</li><li data-if="6.28;6.283;6.2832">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>One full cycle of sine is one full turn, {m:360deg=2*pi} radians. The period is {m:2*pi}.</p></div>
     </div>
     <div class="q" data-answers="3pi/2;3&pi;/2;(3pi)/2;(3&pi;)/2;(3/2)pi;(3/2)&pi;;3pi/2rad;3pi/2radians;3&pi;/2rad;3&pi;/2radians;(3pi)/2rad;(3pi)/2radians;(3&pi;)/2rad;(3&pi;)/2radians;(3/2)pirad;(3/2)piradians;(3/2)&pi;rad;(3/2)&pi;radians" data-mode="exact">
-      <p class="qtext">The graph of {m:y=tan x} has an asymptote at {m:x=frac(pi, 2)}. Find the next asymptote to the right, in terms of {m:pi}. Type it like 5pi/4.</p>
+      <p class="qtext">The graph of {m:y=tan(x)} has an asymptote at {m:x=frac(pi, 2)}. Find the next asymptote to the right, in terms of {m:pi}. Type it like 5pi/4.</p>
       <ol class="ladder"><li>The period of tangent is {m:pi}.</li><li>Add one period to the asymptote you know.</li></ol>
-      <ul class="wrong"><li data-if="pi;&pi;">At {m:pi} the tangent is 0, because {m:sin pi=0}. It is not an asymptote. Add a period of {m:pi} to {m:frac(pi, 2)}.</li><li data-if="2pi;2&pi;">That is the period of sine. Tangent repeats every {m:pi}, so the next asymptote is one {m:pi} to the right of {m:frac(pi, 2)}.</li><li data-if="4.71;4.712;4.7124">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
+      <ul class="wrong"><li data-if="pi;&pi;">At {m:pi} the tangent is 0, because {m:sin(pi)=0}. It is not an asymptote. Add a period of {m:pi} to {m:frac(pi, 2)}.</li><li data-if="2pi;2&pi;">That is the period of sine. Tangent repeats every {m:pi}, so the next asymptote is one {m:pi} to the right of {m:frac(pi, 2)}.</li><li data-if="4.71;4.712;4.7124">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>{m:frac(pi, 2)+pi=frac(3*pi, 2)}. At {m:frac(3*pi, 2)} the cosine is 0, so the tangent has no value.</p></div>
     </div>
     <div class="q" data-answers="pi/3 or 5pi/3;&pi;/3 or 5&pi;/3;pi/3 and 5pi/3;&pi;/3 and 5&pi;/3;pi/3, 5pi/3;&pi;/3, 5&pi;/3;pi/3,5pi/3;&pi;/3,5&pi;/3;5pi/3 or pi/3;5&pi;/3 or &pi;/3;5pi/3 and pi/3;5&pi;/3 and &pi;/3;5pi/3, pi/3;5&pi;/3, &pi;/3;5pi/3,pi/3;5&pi;/3,&pi;/3" data-mode="exact">
-      <p class="qtext">Solve {m:cos x=frac(1, 2)} for {m:0<=x<=2*pi}. Give your answers in terms of {m:pi}. Type your answers like pi/4 or 3pi/4.</p>
+      <p class="qtext">Solve {m:cos(x)=frac(1, 2)} for {m:0<=x<=2*pi}. Give your answers in terms of {m:pi}. Type your answers like pi/4 or 3pi/4.</p>
       <ol class="ladder"><li>The value {m:alpha} is in the table. The second solution for cosine is {m:2*pi-alpha}.</li><li>Check that both are between 0 and {m:2*pi}.</li></ol>
       <ul class="wrong"><li data-if="pi/3;&pi;/3;(pi)/3;(&pi;)/3;(1/3)pi;(1/3)&pi;">That is one solution. The line {m:y=frac(1, 2)} cuts the cosine wave twice between 0 and {m:2*pi}.</li><li data-if="pi/3 or 2pi/3;&pi;/3 or 2&pi;/3;pi/3 and 2pi/3;&pi;/3 and 2&pi;/3;pi/3, 2pi/3;&pi;/3, 2&pi;/3;pi/3,2pi/3;&pi;/3,2&pi;/3;2pi/3 or pi/3;2&pi;/3 or &pi;/3;2pi/3 and pi/3;2&pi;/3 and &pi;/3;2pi/3, pi/3;2&pi;/3, &pi;/3;2pi/3,pi/3;2&pi;/3,&pi;/3">You used {m:pi-alpha}, the pair for sine. For cosine the pair is {m:2*pi-alpha}.</li><li data-if="1.05 or 5.24;1.047 or 5.236;1.05, 5.24;1.047, 5.236">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>{m:alpha=cos^(-1)(frac(1, 2))=frac(pi, 3)}. The second solution is {m:2*pi-frac(pi, 3)=frac(5*pi, 3)}. So {m:x=frac(pi, 3)} or {m:x=frac(5*pi, 3)}.</p></div>
     </div>
     <div class="q" data-answers="0.927 or 2.21" data-mode="value">
-      <p class="qtext">Solve {m:sin x=0.8} for {m:0<=x<=2*pi}. Give your answers to 3 significant figures. Type your answers like 1.11 or 2.22.</p>
+      <p class="qtext">Solve {m:sin(x)=0.8} for {m:0<=x<=2*pi}. Give your answers to 3 significant figures. Type your answers like 1.11 or 2.22.</p>
       <figure class="qfig-lg">{fig:radians-q-sin-line}</figure>
       <ol class="ladder"><li>Use radian mode for the calculator value. The second solution for sine is {m:pi-alpha}.</li><li>On the calculator on this page, {m:sin^(-1)} gives degrees: multiply by {m:frac(pi, 180)} to get radians.</li></ol>
       <ul class="wrong"><li data-if="0.927">That is one solution. The line cuts the wave twice, so there is a second solution.</li><li data-if="0.927 or 5.36">You used {m:2*pi-alpha}, the pair for cosine. For sine the pair is {m:pi-alpha}.</li><li data-if="53.1 or 126.9">Your calculator was in degree mode. The interval is in radians, so the answers must be in radians.</li></ul>
       <div class="solution"><p>In radian mode, {m:sin^(-1)(0.8)=0.927}. The second solution is {m:pi-0.9273=2.21}. So {m:x=0.927} or {m:x=2.21}.</p></div>
     </div>
     <div class="q" data-answers="3pi/4 or 7pi/4;3&pi;/4 or 7&pi;/4;3pi/4 and 7pi/4;3&pi;/4 and 7&pi;/4;3pi/4, 7pi/4;3&pi;/4, 7&pi;/4;3pi/4,7pi/4;3&pi;/4,7&pi;/4;7pi/4 or 3pi/4;7&pi;/4 or 3&pi;/4;7pi/4 and 3pi/4;7&pi;/4 and 3&pi;/4;7pi/4, 3pi/4;7&pi;/4, 3&pi;/4;7pi/4,3pi/4;7&pi;/4,3&pi;/4" data-mode="exact">
-      <p class="qtext">Solve {m:tan x=-1} for {m:0<=x<=2*pi}. Give your answers in terms of {m:pi}. Type your answers like pi/4 or 3pi/4.</p>
+      <p class="qtext">Solve {m:tan(x)=-1} for {m:0<=x<=2*pi}. Give your answers in terms of {m:pi}. Type your answers like pi/4 or 3pi/4.</p>
       <ol class="ladder"><li>The calculator value is {m:alpha=-frac(pi, 4)}. Is it inside the interval?</li><li>Add {m:pi} to it, and add {m:2*pi} to it, to find the angles that are inside.</li></ol>
       <ul class="wrong"><li data-if="-pi/4 or 3pi/4;-&pi;/4 or 3&pi;/4;-pi/4 and 3pi/4;-&pi;/4 and 3&pi;/4;-pi/4, 3pi/4;-&pi;/4, 3&pi;/4;-pi/4,3pi/4;-&pi;/4,3&pi;/4;3pi/4 or -pi/4;3&pi;/4 or -&pi;/4;3pi/4 and -pi/4;3&pi;/4 and -&pi;/4;3pi/4, -pi/4;3&pi;/4, -&pi;/4;3pi/4,-pi/4;3&pi;/4,-&pi;/4">{m:-frac(pi, 4)} is not in the interval, which starts at 0. Add {m:2*pi} to it to bring it inside.</li><li data-if="2.36 or 5.5;2.36 or 5.50;2.356 or 5.498;2.36, 5.5">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>{m:alpha=-frac(pi, 4)} is below 0. Add {m:pi}: {m:-frac(pi, 4)+pi=frac(3*pi, 4)}. Add {m:2*pi}: {m:-frac(pi, 4)+2*pi=frac(7*pi, 4)}. So {m:x=frac(3*pi, 4)} or {m:x=frac(7*pi, 4)}.</p></div>
@@ -749,19 +749,19 @@
 <section>
   <div class="wrap narrow">
     <h2>7. Small angles</h2>
-    <p>When {m:theta} is small, the sine of {m:theta} is close to {m:theta} itself, if {m:theta} is in radians. The same is true for the tangent. The cosine is close to 1, with a small correction. The graph below shows the first fact: the curve {m:y=sin x} and the line {m:y=x} lie almost on top of each other near 0.</p>
-    <figure class="figure-lg">{fig:radians-small-angle}<figcaption>Look at the two curves near 0: they are hard to tell apart. At {m:x=1} they have come apart. The line is at height 1 and the sine curve is at {m:sin 1=0.841}.</figcaption></figure>
+    <p>When {m:theta} is small, the sine of {m:theta} is close to {m:theta} itself, if {m:theta} is in radians. The same is true for the tangent. The cosine is close to 1, with a small correction. The graph below shows the first fact: the curve {m:y=sin(x)} and the line {m:y=x} lie almost on top of each other near 0.</p>
+    <figure class="figure-lg">{fig:radians-small-angle}<figcaption>Look at the two curves near 0: they are hard to tell apart. At {m:x=1} they have come apart. The line is at height 1 and the sine curve is at {m:sin(1)=0.841}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the small-angle approximations. <b>[Given]</b> They are on the formula sheet.</p>
       <ul class="tick">
-        <li>For a small angle {m:theta}, in radians: {m:sin theta~=theta}, {m:tan theta~=theta} and {m:cos theta~=1-frac(theta^2, 2)}.</li>
+        <li>For a small angle {m:theta}, in radians: {m:sin(theta)~=theta}, {m:tan(theta)~=theta} and {m:cos(theta)~=1-frac(theta^2, 2)}.</li>
         <li>The smaller {m:theta} is, the better the approximation. They only work in radians.</li>
         <li>If the angle is in degrees, change it to radians first.</li>
       </ul>
     </div>
     <p>This table shows how the approximations behave. Each value is to 4 decimal places.</p>
     <table class="data">
-      <thead><tr><th scope="col">{m:theta}</th><th scope="col">{m:sin theta}</th><th scope="col">{m:tan theta}</th><th scope="col">{m:cos theta}</th><th scope="col">{m:1-frac(theta^2, 2)}</th></tr></thead>
+      <thead><tr><th scope="col">{m:theta}</th><th scope="col">{m:sin(theta)}</th><th scope="col">{m:tan(theta)}</th><th scope="col">{m:cos(theta)}</th><th scope="col">{m:1-frac(theta^2, 2)}</th></tr></thead>
       <tbody>
         <tr><th scope="row">0.1</th><td>0.0998</td><td>0.1003</td><td>0.9950</td><td>0.9950</td></tr>
         <tr><th scope="row">0.5</th><td>0.4794</td><td>0.5463</td><td>0.8776</td><td>0.8750</td></tr>
@@ -771,10 +771,10 @@
     <p>At {m:theta=0.1} the approximations are very good. At {m:theta=1} they are poor, especially for tangent. A small angle means one close to 0, such as 0.1 or 0.2. At 1 radian the approximations are poor.</p>
     <div class="worked">
       <h3>Worked example: an approximate value</h3>
-      <p>Use a small-angle approximation to estimate {m:sin 0.2}. How far is it from the true value?</p>
+      <p>Use a small-angle approximation to estimate {m:sin(0.2)}. How far is it from the true value?</p>
       <ol class="steps">
-        <li>{m:sin 0.2~=0.2}.</li>
-        <li>The true value is {m:sin 0.2=0.1987}. The estimate is too big by about {m:0.2-0.1987=0.0013}.</li>
+        <li>{m:sin(0.2)~=0.2}.</li>
+        <li>The true value is {m:sin(0.2)=0.1987}. The estimate is too big by about {m:0.2-0.1987=0.0013}.</li>
         <li>That error is under 1% of the true value.</li>
       </ol>
     </div>
@@ -790,10 +790,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: the cosine approximation</h3>
-      <p>Use {m:cos theta~=1-frac(theta^2, 2)} to estimate {m:cos 0.3}.</p>
+      <p>Use {m:cos(theta)~=1-frac(theta^2, 2)} to estimate {m:cos(0.3)}.</p>
       <ol class="steps">
         <li>{m:1-frac(0.3^2, 2)=1-frac(0.09, 2)=1-0.045=0.955}.</li>
-        <li>The true value is {m:cos 0.3=0.9553}. The estimate is close.</li>
+        <li>The true value is {m:cos(0.3)=0.9553}. The estimate is close.</li>
       </ol>
       <!-- No figure: this is a calculation. -->
     </div>
@@ -814,7 +814,7 @@
         <li>{m:sin(4*theta)~=}<span class="blank" data-answers="4theta;4*theta;theta*4;4&theta;;4*&theta;;&theta;*4">___</span>.</li>
         <li>So the ratio is close to {m:frac(4*theta, 2*theta)=}<span class="blank" data-answers="2">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:sin(4*theta)~=4*theta}, so the ratio is close to {m:frac(4*theta, 2*theta)=2}. Check with {m:theta=0.01}: {m:frac(sin 0.04, 0.02)=1.9995}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sin(4*theta)~=4*theta}, so the ratio is close to {m:frac(4*theta, 2*theta)=2}. Check with {m:theta=0.01}: {m:frac(sin(0.04), 0.02)=1.9995}.</p></details>
     </div>
   </div>
 </section>
@@ -823,21 +823,21 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: small angles</h2>
     <div class="q" data-answers="0.99875" data-mode="value">
-      <p class="qtext">Use {m:cos theta~=1-frac(theta^2, 2)} to estimate {m:cos 0.05}. Type only the number.</p>
+      <p class="qtext">Use {m:cos(theta)~=1-frac(theta^2, 2)} to estimate {m:cos(0.05)}. Type only the number.</p>
       <ol class="ladder"><li>Square 0.05, then halve it.</li><li>Take the answer away from 1.</li></ol>
       <ul class="wrong"><li data-if="0.9975">You did not halve {m:theta^2}. The approximation has {m:frac(theta^2, 2)}.</li><li data-if="0.975">You halved {m:theta}. The approximation has {m:theta^2}, divided by 2.</li></ul>
-      <div class="solution"><p>{m:0.05^2=0.0025}, and half of that is 0.00125. So {m:cos 0.05~=1-0.00125=0.99875}.</p></div>
+      <div class="solution"><p>{m:0.05^2=0.0025}, and half of that is 0.00125. So {m:cos(0.05)~=1-0.00125=0.99875}.</p></div>
     </div>
     <div class="q" data-answers="0.105" data-mode="value">
-      <p class="qtext">Use {m:sin theta~=theta} to estimate {m:sin(6deg)}. Give your answer to 3 significant figures. Type only the number.</p>
+      <p class="qtext">Use {m:sin(theta)~=theta} to estimate {m:sin(6deg)}. Give your answer to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>The approximation needs radians. Change 6&deg; to radians first.</li><li>Multiply 6 by {m:frac(pi, 180)}.</li></ol>
       <ul class="wrong"><li data-if="6">You used 6 as the angle. The approximation needs radians, so change 6&deg; first.</li></ul>
       <div class="solution"><p>{m:6deg=6*frac(pi, 180)=frac(pi, 30)=0.1047}. So {m:sin(6deg)~=0.105} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">For small {m:theta}, find the number that {m:frac(sin(5*theta), theta)} is close to. Type only the number.</p>
-      <ol class="ladder"><li>Use {m:sin x~=x} with x equal to {m:5*theta}.</li><li>Then cancel {m:theta}.</li></ol>
-      <ul class="wrong"><li data-if="1">You used {m:frac(sin theta, theta)}. Here the angle is {m:5*theta}, so the sine is close to {m:5*theta}.</li></ul>
+      <ol class="ladder"><li>Use {m:sin(x)~=x} with x equal to {m:5*theta}.</li><li>Then cancel {m:theta}.</li></ol>
+      <ul class="wrong"><li data-if="1">You used {m:frac(sin(theta), theta)}. Here the angle is {m:5*theta}, so the sine is close to {m:5*theta}.</li></ul>
       <div class="solution"><p>{m:sin(5*theta)~=5*theta}, so {m:frac(sin(5*theta), theta)~=frac(5*theta, theta)=5}. The {m:theta} cancels because {m:theta} is not 0.</p></div>
     </div>
     <div class="q" data-answers="2/3" data-mode="value">
@@ -847,7 +847,7 @@
       <div class="solution"><p>{m:tan(2*theta)~=2*theta} and {m:sin(3*theta)~=3*theta}. So the ratio is close to {m:frac(2*theta, 3*theta)=frac(2, 3)}. The {m:theta} cancels because {m:theta} is not 0.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why can you not estimate {m:sin(30deg)} by writing {m:sin theta~=theta} with {m:theta=30}?</p>
+      <p class="qtext">Why can you not estimate {m:sin(30deg)} by writing {m:sin(theta)~=theta} with {m:theta=30}?</p>
       <ul class="options">
         <li data-correct>The angle must be in radians. 30&deg; is about 0.52 radians, so the estimate would be about 0.52</li>
         <li data-why="The sine of 30 degrees is 0.5. A sine can never be bigger than 1.">The sine of 30&deg; is exactly 30</li>
@@ -935,7 +935,7 @@
       <div class="solution"><p>{m:A=frac(1, 2) r^2 theta=frac(1, 2)*16*0.5=4}. Ben used {m:r} where the formula has {m:r^2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cam says:</b> &ldquo;{m:sin x=frac(1, 2)} for {m:0<=x<=2*pi}. {m:alpha=frac(pi, 6)}, and the second solution is {m:2*pi-frac(pi, 6)=frac(11*pi, 6)}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Cam says:</b> &ldquo;{m:sin(x)=frac(1, 2)} for {m:0<=x<=2*pi}. {m:alpha=frac(pi, 6)}, and the second solution is {m:2*pi-frac(pi, 6)=frac(11*pi, 6)}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>For sine the second solution is &pi; &minus; &pi;/6 = 5&pi;/6, not 2&pi; &minus; &pi;/6</li>
         <li data-why="The first solution pi/6 is correct, because sin(pi/6) = 1/2.">The first solution should not be &pi;/6</li>
@@ -945,24 +945,24 @@
       <div class="solution"><p>{m:sin(frac(11*pi, 6))=-frac(1, 2)}, so {m:frac(11*pi, 6)} is not a solution. The sine pair is {m:alpha} and {m:pi-alpha}, so the solutions are {m:frac(pi, 6)} and {m:frac(5*pi, 6)}. Cam used the pair for cosine.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dee says:</b> &ldquo;For small {m:theta}, {m:cos theta~=1-theta^2}. So {m:cos 0.2~=1-0.04=0.96}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Dee says:</b> &ldquo;For small {m:theta}, {m:cos(theta)~=1-theta^2}. So {m:cos(0.2)~=1-0.04=0.96}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The approximation has &theta;&sup2; divided by 2, so the estimate is 0.98</li>
         <li data-why="The angle 0.2 is in radians and is small, so the approximation can be used.">0.2 is too big to use the approximation</li>
         <li data-why="The approximation has a minus sign. cos of a small angle is a little less than 1.">The sign should be plus</li>
       </ul>
       <ol class="ladder"><li>Write down the small-angle approximation for cosine.</li><li>Compare it with Dee&rsquo;s.</li></ol>
-      <div class="solution"><p>{m:cos theta~=1-frac(theta^2, 2)}, so {m:cos 0.2~=1-frac(0.04, 2)=1-0.02=0.98}. The true value is {m:cos 0.2=0.9801}. Dee&rsquo;s 0.96 is not close.</p></div>
+      <div class="solution"><p>{m:cos(theta)~=1-frac(theta^2, 2)}, so {m:cos(0.2)~=1-frac(0.04, 2)=1-0.02=0.98}. The true value is {m:cos(0.2)=0.9801}. Dee&rsquo;s 0.96 is not close.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eli says:</b> &ldquo;The area of the segment is the sector minus the triangle, so {m:frac(1, 2) r^2 theta-frac(1, 2) r^2 cos theta}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Eli says:</b> &ldquo;The area of the segment is the sector minus the triangle, so {m:frac(1, 2) r^2 theta-frac(1, 2) r^2 cos(theta)}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-why="The segment is the sector minus the triangle. Eli has that right.">The segment is not the sector minus the triangle</li>
-        <li data-correct>The area of the triangle is &frac12;r&sup2; sin &theta;, not &frac12;r&sup2; cos &theta;</li>
+        <li data-correct>The area of the triangle is &frac12;r&sup2; sin(&theta;), not &frac12;r&sup2; cos(&theta;)</li>
         <li data-why="The angle theta in the sector formula must be in radians. It is not the problem here.">The sector area should use degrees</li>
       </ul>
       <ol class="ladder"><li>The triangle has two sides of length r with the angle {m:theta} between them.</li><li>Which area formula uses two sides and the angle between them?</li></ol>
-      <div class="solution"><p>The area of the triangle is {m:frac(1, 2) a b sin C=frac(1, 2) r^2 sin theta}. So the segment is {m:frac(1, 2) r^2 (theta-sin theta)}. Check with {m:theta=frac(pi, 2)}: the triangle has area {m:frac(1, 2) r^2}, but {m:cos(frac(pi, 2))=0} would give 0.</p></div>
+      <div class="solution"><p>The area of the triangle is {m:frac(1, 2) a b sin(C)=frac(1, 2) r^2 sin(theta)}. So the segment is {m:frac(1, 2) r^2 (theta-sin(theta))}. Check with {m:theta=frac(pi, 2)}: the triangle has area {m:frac(1, 2) r^2}, but {m:cos(frac(pi, 2))=0} would give 0.</p></div>
     </div>
   </div>
 </section>
@@ -977,7 +977,7 @@
       <div class="solution"><p>{m:frac(3*pi, 10)*frac(180, pi)=frac(3*180, 10)=54}. So the angle is {m:54deg}.</p></div>
     </div>
     <div class="q" data-answers="pi/3 or 4pi/3;&pi;/3 or 4&pi;/3;pi/3 and 4pi/3;&pi;/3 and 4&pi;/3;pi/3, 4pi/3;&pi;/3, 4&pi;/3;pi/3,4pi/3;&pi;/3,4&pi;/3;4pi/3 or pi/3;4&pi;/3 or &pi;/3;4pi/3 and pi/3;4&pi;/3 and &pi;/3;4pi/3, pi/3;4&pi;/3, &pi;/3;4pi/3,pi/3;4&pi;/3,&pi;/3" data-mode="exact">
-      <p class="qtext">Solve {m:tan x=sqrt(3)} for {m:0<=x<=2*pi}. Give your answers in terms of {m:pi}. Type your answers like pi/4 or 3pi/4.</p>
+      <p class="qtext">Solve {m:tan(x)=sqrt(3)} for {m:0<=x<=2*pi}. Give your answers in terms of {m:pi}. Type your answers like pi/4 or 3pi/4.</p>
       <ol class="ladder"><li>Use the table to find {m:alpha}. The second solution for tangent is {m:alpha+pi}.</li><li>Check that both are inside the interval.</li></ol>
       <ul class="wrong"><li data-if="pi/3;&pi;/3;(pi)/3;(&pi;)/3;(1/3)pi;(1/3)&pi;">That is one solution. The tangent repeats every {m:pi}, so there is a second solution in the interval.</li><li data-if="pi/3 or 2pi/3;&pi;/3 or 2&pi;/3;pi/3 and 2pi/3;&pi;/3 and 2&pi;/3;pi/3, 2pi/3;&pi;/3, 2&pi;/3;pi/3,2pi/3;&pi;/3,2&pi;/3;2pi/3 or pi/3;2&pi;/3 or &pi;/3;2pi/3 and pi/3;2&pi;/3 and &pi;/3;2pi/3, pi/3;2&pi;/3, &pi;/3;2pi/3,pi/3;2&pi;/3,&pi;/3">You used {m:pi-alpha}, the pair for sine. For tangent the next solution is {m:alpha+pi}.</li><li data-if="1.05 or 4.19;1.047 or 4.189;1.05, 4.19;1.047, 4.189">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>{m:alpha=tan^(-1)(sqrt(3))=frac(pi, 3)}. Add {m:pi}: {m:frac(pi, 3)+pi=frac(4*pi, 3)}. So {m:x=frac(pi, 3)} or {m:x=frac(4*pi, 3)}.</p></div>
@@ -1058,21 +1058,21 @@
       </div>
     </div>
     <div class="q" data-answers="2" data-mode="value" data-marks="4">
-      <p class="qtext">[4 marks] For small {m:theta}, use the small-angle approximations to find the number that {m:frac(1-cos(2*theta), theta*tan theta)} is close to. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:cos(2*theta)~=1-frac((2*theta)^2, 2)}. The angle in the cosine is {m:2*theta}.</li><li>Use {m:tan theta~=theta} in the denominator, then cancel.</li></ol>
+      <p class="qtext">[4 marks] For small {m:theta}, use the small-angle approximations to find the number that {m:frac(1-cos(2*theta), theta*tan(theta))} is close to. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:cos(2*theta)~=1-frac((2*theta)^2, 2)}. The angle in the cosine is {m:2*theta}.</li><li>Use {m:tan(theta)~=theta} in the denominator, then cancel.</li></ol>
       <ul class="wrong"><li data-if="0.5;1/2">You used {m:theta} instead of {m:2*theta} in the cosine. The angle in the cosine is {m:2*theta}, so square {m:2*theta}.</li><li data-if="4">You left out the half. The approximation is {m:1-frac(theta^2, 2)}, so {m:1-cos(2*theta)} is close to {m:frac((2*theta)^2, 2)}.</li></ul>
       <div class="solution">
-        <p>{m:cos(2*theta)~=1-frac((2*theta)^2, 2)=1-2*theta^2}, so {m:1-cos(2*theta)~=2*theta^2}. Also {m:tan theta~=theta}, so the denominator is close to {m:theta*theta=theta^2}. The ratio is close to {m:frac(2*theta^2, theta^2)=2}. The {m:theta^2} cancels because {m:theta} is not 0.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:cos(2*theta)~=1-frac((2*theta)^2, 2)}</li><li><b>A1</b> for {m:1-cos(2*theta)~=2*theta^2}</li><li><b>M1</b> for {m:tan theta~=theta}</li><li><b>A1</b> for 2</li></ul>
+        <p>{m:cos(2*theta)~=1-frac((2*theta)^2, 2)=1-2*theta^2}, so {m:1-cos(2*theta)~=2*theta^2}. Also {m:tan(theta)~=theta}, so the denominator is close to {m:theta*theta=theta^2}. The ratio is close to {m:frac(2*theta^2, theta^2)=2}. The {m:theta^2} cancels because {m:theta} is not 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cos(2*theta)~=1-frac((2*theta)^2, 2)}</li><li><b>A1</b> for {m:1-cos(2*theta)~=2*theta^2}</li><li><b>M1</b> for {m:tan(theta)~=theta}</li><li><b>A1</b> for 2</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.524 or 1.57 or 2.62" data-mode="value" data-marks="5">
-      <p class="qtext">[5 marks] Solve {m:2 sin^2 x-3 sin x+1=0} for {m:0<=x<=2*pi}. Give your answers in radians to 3 significant figures. Type your answers like 1.11 or 2.22 or 3.33.</p>
-      <ol class="ladder"><li>This is a quadratic in {m:sin x}. Factorise it, then solve each bracket.</li><li>Each value of {m:sin x} gives its own solutions in the interval. Use radian mode.</li></ol>
-      <ul class="wrong"><li data-if="0.524 or 2.62">You found the solutions of {m:sin x=frac(1, 2)} only. The other factor gives {m:sin x=1}, which has one more solution.</li><li data-if="30 or 90 or 150">Your calculator was in degree mode. The interval is in radians, so the answers must be in radians.</li></ul>
+      <p class="qtext">[5 marks] Solve {m:2 sin^2(x)-3 sin(x)+1=0} for {m:0<=x<=2*pi}. Give your answers in radians to 3 significant figures. Type your answers like 1.11 or 2.22 or 3.33.</p>
+      <ol class="ladder"><li>This is a quadratic in {m:sin(x)}. Factorise it, then solve each bracket.</li><li>Each value of {m:sin(x)} gives its own solutions in the interval. Use radian mode.</li></ol>
+      <ul class="wrong"><li data-if="0.524 or 2.62">You found the solutions of {m:sin(x)=frac(1, 2)} only. The other factor gives {m:sin(x)=1}, which has one more solution.</li><li data-if="30 or 90 or 150">Your calculator was in degree mode. The interval is in radians, so the answers must be in radians.</li></ul>
       <div class="solution">
-        <p>{m:2 sin^2 x-3 sin x+1=(2 sin x-1)(sin x-1)=0}. So {m:sin x=frac(1, 2)} or {m:sin x=1}. {m:sin x=frac(1, 2)} gives {m:x=frac(pi, 6)=0.524} and {m:x=frac(5*pi, 6)=2.62}. {m:sin x=1} gives {m:x=frac(pi, 2)=1.57}.</p>
-        <ul class="markscheme"><li><b>M1</b> for factorising to {m:(2 sin x-1)(sin x-1)}</li><li><b>A1</b> for {m:sin x=frac(1, 2)} and {m:sin x=1}</li><li><b>M1</b> for finding a second solution of {m:sin x=frac(1, 2)}</li><li><b>A1</b> for {m:0.524} and {m:2.62}</li><li><b>A1</b> for {m:1.57}</li></ul>
+        <p>{m:2 sin^2(x)-3 sin(x)+1=(2 sin(x)-1)(sin(x)-1)=0}. So {m:sin(x)=frac(1, 2)} or {m:sin(x)=1}. {m:sin(x)=frac(1, 2)} gives {m:x=frac(pi, 6)=0.524} and {m:x=frac(5*pi, 6)=2.62}. {m:sin(x)=1} gives {m:x=frac(pi, 2)=1.57}.</p>
+        <ul class="markscheme"><li><b>M1</b> for factorising to {m:(2 sin(x)-1)(sin(x)-1)}</li><li><b>A1</b> for {m:sin(x)=frac(1, 2)} and {m:sin(x)=1}</li><li><b>M1</b> for finding a second solution of {m:sin(x)=frac(1, 2)}</li><li><b>A1</b> for {m:0.524} and {m:2.62}</li><li><b>A1</b> for {m:1.57}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.927" data-mode="value" data-marks="2">
@@ -1080,8 +1080,8 @@
       <ol class="ladder"><li>OA lies along the x-axis. Find the angle that OB makes with the x-axis, using a right-angled triangle.</li><li>Use radian mode, or convert from degrees.</li></ol>
       <ul class="wrong"><li data-if="53.1;53.13">That is the angle in degrees. The question asks for radians.</li><li data-if="0.644;0.6435">You used {m:frac(3, 4)}. The side opposite the angle is the y-coordinate 4, and the side next to it is the x-coordinate 3.</li></ul>
       <div class="solution">
-        <p>{m:tan theta=frac(4, 3)}, so {m:theta=tan^(-1)(frac(4, 3))=0.927} radians, to 3 significant figures.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:tan theta=frac(4, 3)}</li><li><b>A1</b> for 0.927</li></ul>
+        <p>{m:tan(theta)=frac(4, 3)}, so {m:theta=tan^(-1)(frac(4, 3))=0.927} radians, to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tan(theta)=frac(4, 3)}</li><li><b>A1</b> for 0.927</li></ul>
       </div>
     </div>
     <div class="q" data-answers="11.6" data-mode="value" data-marks="3">
@@ -1103,10 +1103,10 @@
       <li><b>Why a full turn is {m:2*pi} radians.</b> One radian cuts off an arc of length r. The whole circumference is {m:2*pi*r}, which is {m:2*pi} radius-lengths. So there are {m:2*pi} radians in a full turn, and {m:pi} in a half turn.</li>
       <li><b>Why the formulae need radians.</b> The angle {m:theta} is the fraction {m:frac(theta, 2*pi)} of a full turn only when {m:theta} is in radians. With that fraction, the arc is {m:frac(theta, 2*pi)*2*pi*r=r theta} and the sector is {m:frac(theta, 2*pi)*pi r^2=frac(1, 2) r^2 theta}. In degrees the fraction is {m:frac(theta, 360)}, and the same working leaves a {m:frac(pi, 180)} in each formula.</li>
       <li><b>Why the chord is {m:2 r sin(frac(theta, 2))}.</b> The triangle OAB has two sides of length r. Draw the line from O to the middle of AB. It cuts the triangle into two right-angled triangles, each with hypotenuse r and angle {m:frac(theta, 2)} at O. The half-chord is opposite that angle, so it is {m:r sin(frac(theta, 2))}.</li>
-      <li><b>Why {m:sin theta~=theta} for a small angle.</b> Take a sector of the unit circle with angle {m:theta}, where {m:0<theta<frac(pi, 2)}. It lies inside the triangle OAT, whose upright side is {m:tan theta}, and it contains the triangle OAB, whose height is {m:sin theta}. Comparing areas, {m:frac(1, 2) sin theta<frac(1, 2) theta<frac(1, 2) tan theta}. Divide by {m:frac(1, 2) sin theta} to get {m:1<frac(theta, sin theta)<frac(1, cos theta)}. As {m:theta} gets close to 0, {m:cos theta} gets close to 1, so {m:frac(theta, sin theta)} is squeezed close to 1.</li>
-      <li><b>Why {m:cos theta~=1-frac(theta^2, 2)}.</b> Later, in Addition formulae, double angles and the R-form, you will meet {m:cos theta=1-2 sin^2(frac(theta, 2))}. Put {m:sin(frac(theta, 2))~=frac(theta, 2)} into it and you get {m:1-2*frac(theta^2, 4)=1-frac(theta^2, 2)}.</li>
-      <li><b>Why the second solution of a tangent equation is {m:alpha+pi}.</b> The tangent repeats every {m:pi}, because {m:tan(x+pi)=frac(sin(x+pi), cos(x+pi))=frac(-sin x, -cos x)=tan x}. Sine and cosine both change sign, and the signs cancel.</li>
-      <li><b>Why the calculator mode matters.</b> {m:sin 30} means the sine of 30 radians in radian mode, and the sine of 30 degrees in degree mode. They are different numbers: {m:-0.988} and 0.5. A calculator gives no warning, so check for RAD every time.</li>
+      <li><b>Why {m:sin(theta)~=theta} for a small angle.</b> Take a sector of the unit circle with angle {m:theta}, where {m:0<theta<frac(pi, 2)}. It lies inside the triangle OAT, whose upright side is {m:tan(theta)}, and it contains the triangle OAB, whose height is {m:sin(theta)}. Comparing areas, {m:frac(1, 2) sin(theta)<frac(1, 2) theta<frac(1, 2) tan(theta)}. Divide by {m:frac(1, 2) sin(theta)} to get {m:1<frac(theta, sin(theta))<frac(1, cos(theta))}. As {m:theta} gets close to 0, {m:cos(theta)} gets close to 1, so {m:frac(theta, sin(theta))} is squeezed close to 1.</li>
+      <li><b>Why {m:cos(theta)~=1-frac(theta^2, 2)}.</b> Later, in Addition formulae, double angles and the R-form, you will meet {m:cos(theta)=1-2 sin^2(frac(theta, 2))}. Put {m:sin(frac(theta, 2))~=frac(theta, 2)} into it and you get {m:1-2*frac(theta^2, 4)=1-frac(theta^2, 2)}.</li>
+      <li><b>Why the second solution of a tangent equation is {m:alpha+pi}.</b> The tangent repeats every {m:pi}, because {m:tan(x+pi)=frac(sin(x+pi), cos(x+pi))=frac(-sin(x), -cos(x))=tan(x)}. Sine and cosine both change sign, and the signs cancel.</li>
+      <li><b>Why the calculator mode matters.</b> {m:sin(30)} means the sine of 30 radians in radian mode, and the sine of 30 degrees in degree mode. They are different numbers: {m:-0.988} and 0.5. A calculator gives no warning, so check for RAD every time.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
@@ -1138,7 +1138,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Differentiating standard functions you will show that the derivative of {m:sin x} is {m:cos x}. That is only true when x is in radians, and the proof rests on the idea behind {m:sin theta~=theta}. In Further Pure and at university, the small-angle approximations turn out to be the first terms of two infinite series: {m:sin x=x-frac(x^3, 6)+"..."} and {m:cos x=1-frac(x^2, 2)+"..."}, called Maclaurin series. Radians are also the unit used for waves, for rotation and for complex numbers.</p>
+    <p>In Differentiating standard functions you will show that the derivative of {m:sin(x)} is {m:cos(x)}. That is only true when x is in radians, and the proof rests on the idea behind {m:sin(theta)~=theta}. In Further Pure and at university, the small-angle approximations turn out to be the first terms of two infinite series: {m:sin(x)=x-frac(x^3, 6)+"..."} and {m:cos(x)=1-frac(x^2, 2)+"..."}, called Maclaurin series. Radians are also the unit used for waves, for rotation and for complex numbers.</p>
     <p class="practise-it">Practise it with <a href="mixed-vectors-geometry.html">Mixed problems: vectors and geometry</a>.</p>
     {know-more}
     {unlocks}

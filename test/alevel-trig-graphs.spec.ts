@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Trigonometric graphs and exact values page that a general test cannot make:
 //  - every typed key is RECOMPUTED here, with its own trigonometry, a numeric root finder and a period scanner
@@ -830,13 +831,6 @@ test('the exact-value multiple choice shows its options with the root sign and a
   const texts = (await q.locator('.mc-option').allInnerTexts()).map((x) => x.trim()).sort();
   expect(texts).toEqual(['1/2', '√2/2', '√3/2']);
 });
-
-// Brackets on every trig function (spec 3.3, B5, for all six functions). A sin, cos, tan, sec, cosec or cot followed by a
-// space (or by a power such as ^2 or &sup2;) and then an angle is unbracketed. An angle is a number, a bracket, theta, a
-// capital letter such as A, or x with an optional letter in front (kx). Prose words such as sine, cosine, tangent, "cos or"
-// and "cot in" never match. "cosec" is matched whole, so "cos" cannot match its start. The page and every figure's text are scanned.
-const UNBRACKETED_TRIG = /\b(sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)? +(?=[0-9(\u03b8]|[a-z]?x\b|theta\b|[A-Z]\b)|\b(?:sin|cos|tan|sec|cosec|cot)(?:\^\d+|&sup\d;)(?=[0-9\u03b8]|[a-z]?x\b|theta\b)/g;
-const unbracketedTrigSnippets = (text: string) => [...text.matchAll(UNBRACKETED_TRIG)].map((m) => text.slice(Math.max(0, (m.index ?? 0) - 25), (m.index ?? 0) + 35));
 
 test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
   const { FIGURES } = await import('../src/book/alevel/figures/trig-graphs.mjs');
