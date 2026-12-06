@@ -9,7 +9,7 @@
 // names used as names ("the tan graph", "sin or cos", "Cos, All, Sin, Tan", "1 + tan\u00b2 = sec\u00b2") and Math.sin(x).
 
 // "cosec" is listed first so that "cos" is never matched as the start of "cosec". arcsin, arccos and arctan take
-// brackets too (owner decision, 6 Dec 2026); b stops "sin" matching inside "arcsin".
+// brackets too (owner decision, 6 Dec 2026); \b stops "sin" matching inside "arcsin".
 const TRIG_FUNCTION = '(?:cosec|arcsin|arccos|arctan|sin|cos|tan|sec|cot)';
 
 // A power: ^2, ^(2), ^(-1), ^-1, &sup2;, a superscript character, or a raised -1 (&minus;&sup1; or ⁻¹).
