@@ -102,3 +102,21 @@ test('a formula is never split after an integral sign or a function name', () =>
 test('punctuation is only attached to a formula when it is not the start of a word or number', () => {
   assert.match(expandMath('<p>{m:x}.5 m</p>'), /<\/math>\.5 m/);
 });
+
+test('~= is "approximately equal": drawn as \u2248 and read as "\u2248" in the text alternative', () => {
+  assert.equal(toLinear('x ~= 1.5'), 'x \u2248 1.5');
+  assert.equal(toLinear('x~=1.5'), 'x \u2248 1.5');
+  const drawn = toMathML('x ~= 1.5');
+  assert.match(drawn, /<mo>\u2248<\/mo>/);
+  assert.doesNotMatch(drawn, /<mspace/);
+  assert.doesNotMatch(drawn, /<mo>=<\/mo>/);
+  assert.match(expandMath('<p>{m:x~=1.5}</p>'), /<math alttext="x \u2248 1\.5">/);
+});
+
+test('a plain = and a ~ used as a gap are unchanged by the ~= fix', () => {
+  assert.equal(toLinear('a = b'), 'a = b');
+  assert.equal(toMathML('a = b'), '<math alttext="a = b"><mi>a</mi><mo>=</mo><mi>b</mi></math>');
+  assert.equal(toLinear('a ~ b'), 'a b');
+  assert.equal(toMathML('a ~ b'), '<math alttext="a b"><mi>a</mi><mspace width="0.5em"></mspace><mi>b</mi></math>');
+  assert.equal(toLinear('x <= 2'), 'x <= 2');
+});
