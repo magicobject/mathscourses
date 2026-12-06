@@ -153,7 +153,7 @@ function place(p, id) {
   const around = (ax, ay) => {
     const cands = [];
     const dys = [-16, -22, -30, -40, -52, -66, -82, -98, -114, -130, -148, -168, 4, 10, 16, 22, 28, 34, 40, 46, 54, 64, 76, 90, 106, 124];
-    for (const [anchor, dxs] of [['start', [16, 22, 30, 40, 52, 66, 84, 104, 126, 150, 176, 204]], ['end', [-16, -22, -30, -40, -52, -66, -84, -104, -126, -150, -176, -204]], ['middle', [0]]]) {
+    for (const [anchor, dxs] of [['start', [16, 22, 30, 40, 52, 66, 84, 104, 126, 150, 176, 204]], ['end', [-16, -22, -30, -40, -52, -66, -84, -104, -126, -150, -176, -204]], ['middle', [0, 8]]]) {
       for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: ax + dx, y: ay + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
     }
     return cands.sort((a, b) => a.cost - b.cost);
@@ -221,22 +221,22 @@ export const FIGURES = {
   // ---- 1. the unit circle at 50 degrees: the point P is (cos, sin), and the triangle gives sin^2 + cos^2 = 1 ----
   'trig-identities-unit-circle': () => {
     const id = 'trig-identities-unit-circle';
-    const p = circle(id, P50, { keyText: `OP makes an angle ${THETA} = ${A50}${DEG}`, tags: { radius: '1', height: `sin ${THETA}`, base: `cos ${THETA}` } });
+    const p = circle(id, P50, { keyText: `OP makes an angle ${THETA} = ${A50}${DEG}`, tags: { radius: '1', height: `sin(${THETA})`, base: `cos(${THETA})` } });
     return finish(p, {
       id,
-      title: `The point P on the unit circle at ${THETA} = 50 degrees, with the right-angled triangle whose sides are cos ${THETA}, sin ${THETA} and 1`,
-      desc: `The unit circle, a circle of radius 1 with its centre at the origin. The line from the origin to the point P makes an angle of 50${DEG} with the positive x-axis. P is the marked point (${t3(P50[0])}, ${t3(P50[1])}). A solid line drops from P straight down to the marked point (${t3(P50[0])}, 0) on the x-axis. This makes a right-angled triangle. Its hypotenuse is the radius, of length 1. Its side along the x-axis has length cos ${THETA}, and its upright side has length sin ${THETA}.`,
+      title: `The point P on the unit circle at ${THETA} = 50 degrees, with the right-angled triangle whose sides are cos(${THETA}), sin(${THETA}) and 1`,
+      desc: `The unit circle, a circle of radius 1 with its centre at the origin. The line from the origin to the point P makes an angle of 50${DEG} with the positive x-axis. P is the marked point (${t3(P50[0])}, ${t3(P50[1])}). A solid line drops from P straight down to the marked point (${t3(P50[0])}, 0) on the x-axis. This makes a right-angled triangle. Its hypotenuse is the radius, of length 1. Its side along the x-axis has length cos(${THETA}), and its upright side has length sin(${THETA}).`,
     });
   },
 
   // ---- 2. the unit circle at an obtuse angle: P is (-0.8, 0.6) ----
   'trig-identities-circle-obtuse': () => {
     const id = 'trig-identities-circle-obtuse';
-    const p = circle(id, P_OBTUSE, { keyText: `${THETA} is between 90${DEG} and 180${DEG}`, tags: { radius: '1', height: 'sin ' + THETA, base: 'cos ' + THETA } });
+    const p = circle(id, P_OBTUSE, { keyText: `${THETA} is between 90${DEG} and 180${DEG}`, tags: { radius: '1', height: 'sin(' + THETA + ')', base: 'cos(' + THETA + ')' } });
     return finish(p, {
       id,
-      title: `The point P on the unit circle for an obtuse angle ${THETA}, with sin ${THETA} = 0.6 and cos ${THETA} = -0.8`,
-      desc: `The unit circle. The point P is in the top left quarter, because the angle ${THETA} is between 90${DEG} and 180${DEG}. P is the marked point (-0.8, 0.6). A solid line drops from P to the marked point (-0.8, 0) on the x-axis, which is to the left of the origin. The upright side has length sin ${THETA} = 0.6. The side along the x-axis points to the left, so its signed length cos ${THETA} is negative, and the radius from the origin to P has length 1.`,
+      title: `The point P on the unit circle for an obtuse angle ${THETA}, with sin(${THETA}) = 0.6 and cos(${THETA}) = -0.8`,
+      desc: `The unit circle. The point P is in the top left quarter, because the angle ${THETA} is between 90${DEG} and 180${DEG}. P is the marked point (-0.8, 0.6). A solid line drops from P to the marked point (-0.8, 0) on the x-axis, which is to the left of the origin. The upright side has length sin(${THETA}) = 0.6. The side along the x-axis points to the left, so its signed length cos(${THETA}) is negative, and the radius from the origin to P has length 1.`,
     });
   },
 
@@ -244,7 +244,7 @@ export const FIGURES = {
   'trig-identities-sin-wide': () => {
     const id = 'trig-identities-sin-wide';
     const p = sketch(id, { xmin: -430, xmax: 430, ymin: -1.5, ymax: 2.7, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
     keyRow(p, id, 1, 'guide', 'y = 0.5');
     draw(p, id, [{ name: 'f', fn: sinD, from: -360, to: 360 }]);
     level(p, id, { name: 'k', y: 0.5, text: 'y = 0.5', at: 380 });
@@ -254,7 +254,7 @@ export const FIGURES = {
     mark(p, id, { name: 's4', x: 150, y: 0.5, text: `150${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin x from -360 degrees to 360 degrees, cut by the line y = 0.5 at four points',
+      title: 'The graph of y = sin(x) from -360 degrees to 360 degrees, cut by the line y = 0.5 at four points',
       desc: `The sine wave from -360${DEG} to 360${DEG}, with its highest points at -270${DEG} and 90${DEG} and its lowest points at -90${DEG} and 270${DEG}. A dashed horizontal line, labelled y = 0.5, cuts the wave at four marked points: (-330${DEG}, 0.5), (-210${DEG}, 0.5), (30${DEG}, 0.5) and (150${DEG}, 0.5). The two on the right are the solutions between 0${DEG} and 360${DEG}. The two on the left are 360${DEG} below them.`,
     });
   },
@@ -263,7 +263,7 @@ export const FIGURES = {
   'trig-identities-sin-2x': () => {
     const id = 'trig-identities-sin-2x';
     const p = sketch(id, { xmin: -130, xmax: 400, ymin: -1.5, ymax: 2.7, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = sin 2x');
+    keyRow(p, id, 0, 'curve', 'y = sin(2x)');
     keyRow(p, id, 1, 'guide', 'y = 0.5');
     draw(p, id, [{ name: 'f', fn: sin2, from: 0, to: 360 }]);
     level(p, id, { name: 'k', y: 0.5, text: 'y = 0.5', at: 380 });
@@ -273,8 +273,8 @@ export const FIGURES = {
     mark(p, id, { name: 's4', x: 255, y: 0.5, text: `255${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin 2x from 0 degrees to 360 degrees, cut by the line y = 0.5 at four points',
-      desc: `The wave y = sin 2x from 0${DEG} to 360${DEG}. It makes two full cycles, each 180${DEG} long. A dashed horizontal line, labelled y = 0.5, cuts the wave twice in each cycle, at four marked points: (15${DEG}, 0.5), (75${DEG}, 0.5), (195${DEG}, 0.5) and (255${DEG}, 0.5).`,
+      title: 'The graph of y = sin(2x) from 0 degrees to 360 degrees, cut by the line y = 0.5 at four points',
+      desc: `The wave y = sin(2x) from 0${DEG} to 360${DEG}. It makes two full cycles, each 180${DEG} long. A dashed horizontal line, labelled y = 0.5, cuts the wave twice in each cycle, at four marked points: (15${DEG}, 0.5), (75${DEG}, 0.5), (195${DEG}, 0.5) and (255${DEG}, 0.5).`,
     });
   },
 
@@ -299,15 +299,15 @@ export const FIGURES = {
   'trig-identities-sin-cos': () => {
     const id = 'trig-identities-sin-cos';
     const p = sketch(id, { xmin: -40, xmax: 400, ymin: -1.5, ymax: 1.6, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
-    keyRow(p, id, 1, 'curve-b', 'y = cos x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = cos(x)');
     draw(p, id, [{ name: 'f', fn: sinD, from: 0, to: 360 }, { name: 'g', cls: 'curve-b', fn: cosD, from: 0, to: 360 }]);
     mark(p, id, { name: 'c1', x: 45, y: Math.SQRT1_2, text: `(45${DEG}, 0.707)` });
     mark(p, id, { name: 'c2', x: 225, y: -Math.SQRT1_2, text: `(225${DEG}, -0.707)` });
     return finish(p, {
       id,
-      title: 'The graphs of y = sin x and y = cos x from 0 degrees to 360 degrees, which cross at two points',
-      desc: `Two waves from 0${DEG} to 360${DEG}. The solid wave is y = sin x. The dashed wave is y = cos x. They cross twice, at the marked points (45${DEG}, 0.707) and (225${DEG}, -0.707). At each crossing the sine and the cosine have the same value, so sin x = cos x.`,
+      title: 'The graphs of y = sin(x) and y = cos(x) from 0 degrees to 360 degrees, which cross at two points',
+      desc: `Two waves from 0${DEG} to 360${DEG}. The solid wave is y = sin(x). The dashed wave is y = cos(x). They cross twice, at the marked points (45${DEG}, 0.707) and (225${DEG}, -0.707). At each crossing the sine and the cosine have the same value, so sin(x) = cos(x).`,
     });
   },
 
@@ -315,7 +315,7 @@ export const FIGURES = {
   'trig-identities-quad-sin': () => {
     const id = 'trig-identities-quad-sin';
     const p = sketch(id, { xmin: -130, xmax: 400, ymin: -2.2, ymax: 2.6, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
     keyRow(p, id, 1, 'guide', 'y = 0.5 and y = -1');
     draw(p, id, [{ name: 'f', fn: sinD, from: 0, to: 360 }]);
     level(p, id, { name: 'k1', y: 0.5, text: 'y = 0.5', at: 380 });
@@ -325,7 +325,7 @@ export const FIGURES = {
     mark(p, id, { name: 's3', x: 270, y: -1, text: `270${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin x from 0 degrees to 360 degrees, with the lines y = 0.5 and y = -1 meeting it at three points in all',
+      title: 'The graph of y = sin(x) from 0 degrees to 360 degrees, with the lines y = 0.5 and y = -1 meeting it at three points in all',
       desc: `The sine wave from 0${DEG} to 360${DEG}. A dashed horizontal line labelled y = 0.5 cuts the wave at the marked points (30${DEG}, 0.5) and (150${DEG}, 0.5). A second dashed line labelled y = -1 touches the wave at its lowest point, the marked point (270${DEG}, -1), and does not cross it.`,
     });
   },
@@ -334,7 +334,7 @@ export const FIGURES = {
   'trig-identities-flip-tan': () => {
     const id = 'trig-identities-flip-tan';
     const p = sketch(id, { xmin: -40, xmax: 400, ymin: -6, ymax: 7, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = tan x');
+    keyRow(p, id, 0, 'curve', 'y = tan(x)');
     keyRow(p, id, 1, 'guide', 'y = 2.747');
     draw(p, id, [{ name: 'f', fn: tanD, from: 0, to: 360 }]);
     level(p, id, { name: 'k', y: 2.747, text: 'y = 2.747', at: 380 });
@@ -342,7 +342,7 @@ export const FIGURES = {
     mark(p, id, { name: 's2', x: 250, y: tanD(250), text: `250${DEG}` });
     return finish(p, {
       id,
-      title: 'The graph of y = tan x from 0 degrees to 360 degrees, cut by the line y = 2.747 at two points 180 degrees apart',
+      title: 'The graph of y = tan(x) from 0 degrees to 360 degrees, cut by the line y = 2.747 at two points 180 degrees apart',
       desc: `The tangent graph from 0${DEG} to 360${DEG}, in three pieces separated by vertical asymptotes at 90${DEG} and 270${DEG}. It climbs from 0 at 0${DEG} towards the asymptote at 90${DEG}, climbs from far below through 0 at 180${DEG} to the asymptote at 270${DEG}, then climbs from far below to 0 at 360${DEG}. A dashed horizontal line, labelled y = 2.747, cuts the graph at two marked points: (70${DEG}, 2.747) and (250${DEG}, 2.747). They are 180${DEG} apart, which is the period of tangent.`,
     });
   },
@@ -355,7 +355,7 @@ export const FIGURES = {
     level(p, id, { name: 'k', y: 0.9, text: 'y = 0.9', at: 380 });
     return finish(p, {
       id,
-      title: 'The graph of y = sin x from 0 degrees to 360 degrees, with a dashed horizontal line at height 0.9',
+      title: 'The graph of y = sin(x) from 0 degrees to 360 degrees, with a dashed horizontal line at height 0.9',
       desc: `The sine wave from 0${DEG} to 360${DEG}. A dashed horizontal line, labelled y = 0.9, is close to the top of the wave. It meets the wave at two points, one each side of the highest point.`,
     });
   },
