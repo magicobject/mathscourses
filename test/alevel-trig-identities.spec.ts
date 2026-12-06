@@ -920,9 +920,9 @@ test('the ways a student types a list of angles are accepted, and one angle alon
 
 test('the identity wording names the exception at 90 degrees, and the old phrase is left only in the Q56 stem', () => {
   const lead = /<p class="lead">([\s\S]*?)<\/p>/.exec(SOURCE)?.[1] ?? '';
-  const exactWording = 'true for every angle, except angles such as 90' + DEG + ' where tan has no value';
+  const exactWording = 'true for every angle, except angles where one side has no value, such as 90' + DEG + ' where tan has no value';
   expect(plain(lead)).toContain(exactWording);
-  expect(SOURCE).toContain('An {term:trigonometric-identity|identity} is true for every angle, except angles such as 90&deg; where tan has no value.');
+  expect(SOURCE).toContain('An {term:trigonometric-identity|identity} is true for every angle, except angles where one side has no value, such as 90&deg; where tan has no value.');
   expect(SOURCE).not.toContain('both sides have a value');
 });
 

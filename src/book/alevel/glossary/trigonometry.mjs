@@ -180,7 +180,7 @@ export const TERMS = [
   },
   {
     id: 'trigonometric-identity', term: 'Trigonometric identity', strand: 'al-trigonometry', level: 'Y1',
-    def: 'A statement about sine, cosine or tangent that is true for every angle, except angles such as 90 degrees where tan has no value.',
+    def: 'A statement about sine, cosine or tangent that is true for every angle, except angles where one side has no value, such as 90 degrees where tan has no value.',
     example: [
       '{m:sin^2 theta+cos^2 theta=1} is true for every angle {m:theta}. It is an identity. It is sometimes written with the sign &equiv;.',
       '{m:sin theta=cos theta} is true only for some angles, such as 45&deg; and 225&deg;. It is an equation, not an identity.',

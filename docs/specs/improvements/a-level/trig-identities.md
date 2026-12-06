@@ -57,7 +57,7 @@ A review of every question found no wrong answers. A spot-check confirmed Q15, Q
 
 ## 6. Decisions (owner, 7 Dec 2026)
 
-- **Q1.** The phrase becomes: "true for every angle, except angles such as 90° where tan has no value". Use this in C1 and C2. Q56's stem uses the matching form.
+- **Q1.** The phrase becomes: "true for every angle, except angles where one side has no value, such as 90° where tan has no value" (the maths check asked for "where one side has no value", so the wording also covers sin x / tan x at 0° and 180°). Use this in C1 and C2. Q56's stem uses the matching form.
 - **Q2.** Q56 uses the format "which statement fails, and at which angle?".
 
 ## 7. Process and gates
