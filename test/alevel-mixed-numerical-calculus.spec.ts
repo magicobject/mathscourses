@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 import { loadMixedPage, registerMixedStructureTests, derivative, integral, roots, round } from './support/mixed-page';
 
 // Mixed problems: numerical methods and calculus. Every key and slip is recomputed here with the methods the page teaches,
@@ -99,4 +100,11 @@ test('8 (challenge): e^x = 3x has the larger root 1.512 and the smaller root 0.6
   expect(printed('x_3')).toBeCloseTo(round(values[3], 4), 4);
   expect(printed('x_\\(11\\)')).toBeCloseTo(round(values[11], 4), 4);
   for (const n of [11, 12, 13]) expect(round(values[n], 3), `x_${n} to 3 decimal places`).toBe(1.512);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source writes each sin, cos, tan, sec, cosec and cot with its
+// angle in brackets, so -sin(x) and 1+sin(x) are never misread. Answers and wrong-answer values are not checked here.
+test('every sin, cos, tan, sec, cosec and cot on the page takes its angle in brackets', () => {
+  const pageSourceWithoutAnswers = source.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect(unbracketedTrigSnippets(pageSourceWithoutAnswers)).toEqual([]);
 });
