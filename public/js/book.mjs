@@ -931,7 +931,7 @@ function addFastRoute(main, after) {
   const nameLine = el('p', { class: 'print-name', text: `Name: ____________________   Date: ____________   ${document.querySelector('h1')?.textContent ?? ''}` });
   main.prepend(nameLine);
   for (const [label, withAnswers] of [['Print worksheet (questions only)', false], ['Print with answers', true]]) {
-    const btn = el('button', { type: 'button', class: 'fast-toggle', text: label });
+    const btn = el('button', { type: 'button', class: 'fast-toggle fast-print', text: label });
     btn.addEventListener('click', () => {
       main.classList.toggle('print-answers', withAnswers);
       main.classList.toggle('print-sheet', !withAnswers);
