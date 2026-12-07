@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the first Mixed problems page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own function (numerical differentiation, Simpson's rule, a grid search),
@@ -117,7 +118,7 @@ test('1: the maximum of 12 sin x + 5 cos x on [0, 2 pi] is at 1.176', () => {
   expectSlip(1, '0.395', Math.atan(5 / 12), /upside down/, 3);
   // tan x = -12/5 (the signs lost when setting the derivative to 0) has solutions pi - 1.176 and 2 pi - 1.176
   const wrongRatio = Math.atan(-12 / 5);
-  expectSlip(1, '1.966', [wrongRatio + PI, wrongRatio + 2 * PI], /tan x=-12\/5|solved tan x/, 3);
+  expectSlip(1, '1.966', [wrongRatio + PI, wrongRatio + 2 * PI], /tan\(x\)=-frac\(12, 5\)|solved tan\(x\)/, 3);
   expectSlip(1, '67.4', (maximum * 180) / PI, /degrees[\s\S]*radians/, 3);
 });
 
@@ -196,7 +197,7 @@ test('7: cos^2 x - 3 sin^2 x = A + B cos 2x has A = -1 and B = 2', () => {
   // Using sin^2 x = (1 + cos 2x)/2 by mistake gives (1+c)/2 - 3(1+c)/2 = -1 - c.
   const wrongSign = q.wrongs.find((w) => w.values.includes('A=-1,B=-1'))!;
   for (const [a, b] of pairs(wrongSign.values)) { expect(a).toBe(-1); expect(b).toBe(-1); }
-  expect(wrongSign.text).toMatch(/formula for \S* ?\S*sin\^2 x/);
+  expect(wrongSign.text).toMatch(/formula for \S* ?\S*sin\^2\(x\)/);
 });
 
 test('8: the integral of x cos 2x from 0 to pi/2 is -1/2', () => {
@@ -326,4 +327,11 @@ test('the challenge has two nudges that do not name the method, and the page say
 test('the page says numerator and denominator, never the top or the bottom of a fraction', () => {
   const text = SOURCE.replace(/\{m:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
   expect(text.match(/\b(top|bottom)\b/gi) ?? []).toEqual([]);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source writes each sin, cos, tan, sec, cosec and cot with its angle in
+// brackets, so 3 sin(t) cos(t) is never misread. This page has no figures, so only its own source is checked.
+test('every sin, cos, tan, sec, cosec and cot on the page takes its angle in brackets', () => {
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect(unbracketedTrigSnippets(pageSourceWithoutAnswers)).toEqual([]);
 });
