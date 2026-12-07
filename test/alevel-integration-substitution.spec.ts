@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Integration by substitution page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own integrand or equation: an indefinite integral is right when ITS
@@ -622,4 +623,14 @@ test('every figure on the page exists and is used once, and no question figure g
   expect(cap('integration-substitution-given-area')).toContain('(4, 1/3)');
   expect(cap('integration-substitution-limits-area')).toContain('x = 0 to x = 2');
   expect(cap('integration-substitution-xe-area')).toContain('(1, e)');
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so the page cannot slip back to sin x.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/integration-substitution.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
