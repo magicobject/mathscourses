@@ -13,7 +13,7 @@ export default function takeWorktreeRunLock(): () => void {
   ensureCacheFolder(worktreeRoot);
   const lockDir = playwrightRunLockDirFor(worktreeRoot);
   if (!tryTakeLock(lockDir) && !(takeOverAbandonedLock(lockDir) && tryTakeLock(lockDir))) {
-    throw new Error('Another Playwright run is going in this worktree (lock: node_modules/.cache/wm-playwright-run). Wait for it to finish, then run again.');
+    throw new Error('Another Playwright run is going in this worktree (lock: node_modules/.cache/playwright-run). Wait for it to finish, then run again.');
   }
   return () => releaseLock(lockDir);
 }

@@ -14,8 +14,8 @@ const CACHE_FOLDER_PARTS = ['node_modules', '.cache'];
 
 /** The folder in this worktree where run state is kept. */
 export const cacheFolderFor = (worktreeRoot) => join(worktreeRoot, ...CACHE_FOLDER_PARTS);
-export const passedMarkerPathFor = (worktreeRoot) => join(cacheFolderFor(worktreeRoot), 'wm-test-changed-passed.json');
-export const playwrightRunLockDirFor = (worktreeRoot) => join(cacheFolderFor(worktreeRoot), 'wm-playwright-run');
+export const passedMarkerPathFor = (worktreeRoot) => join(cacheFolderFor(worktreeRoot), 'test-changed-passed.json');
+export const playwrightRunLockDirFor = (worktreeRoot) => join(cacheFolderFor(worktreeRoot), 'playwright-run');
 
 /** Makes the cache folder (and so a place to create a lock folder in). */
 export function ensureCacheFolder(worktreeRoot) {
