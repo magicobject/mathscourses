@@ -115,9 +115,10 @@ test('GCSE preview: every unit with a preview part says so on its page, and the 
   for (const u of units.filter((x) => x.status === 'live' && !x.preview && x.covers.includes('[GCSE preview]'))) {
     assert.match(readFileSync(u.pageFile, 'utf8'), /GCSE preview/, `${u.id}: the wording has a [GCSE preview] part but the page does not say so`);
   }
+  const readPage = (id) => readFileSync(units.find((u) => u.id === id).pageFile, 'utf8').replace(/\r\n/g, '\n');
   const section = (html, number) => html.match(new RegExp('<h2>' + number + '\. [^<]*</h2>\n[^\n]*'))?.[0] ?? '';
   for (const [id, numbers] of Object.entries(PREVIEW_SECTIONS)) {
-    const html = readFileSync(units.find((u) => u.id === id).pageFile, 'utf8');
+    const html = readPage(id);
     for (const number of numbers) {
       const labelled = section(html, number);
       assert.ok(labelled.includes(' (optional preview)</h2>\n<p class="muted"><b>GCSE preview.</b> This section is not part of the KS3 programme.'), `${id} section ${number} is not labelled`);
@@ -125,7 +126,7 @@ test('GCSE preview: every unit with a preview part says so on its page, and the 
     assert.equal(html.split('(optional preview)</h2>').length - 1, numbers.length, `${id}: only the listed sections are labelled`);
   }
   for (const [id, start] of Object.entries(PREVIEW_NOTES)) {
-    const html = readFileSync(units.find((u) => u.id === id).pageFile, 'utf8');
+    const html = readPage(id);
     assert.ok(html.includes('<p class="muted"><b>GCSE preview.</b> ' + start), `${id} has no GCSE preview note`);
   }
 });
