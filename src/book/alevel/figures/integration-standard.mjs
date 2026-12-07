@@ -307,7 +307,7 @@ export const FIGURES = {
   'integration-standard-sin-area': () => {
     const id = 'integration-standard-sin-area';
     const p = sketch(id, { xmin: -0.5, xmax: 3.9, ymin: -0.4, ymax: 1.5, rows: 2, height: 540 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
     keyRow(p, id, 1, 'shade', `the area from x = 0 to x = ${PIC}`);
     fill(p, id, { name: 'area', upper: Math.sin, from: 0, to: PI });
     draw(p, id, [{ name: 'sin', fn: Math.sin, from: 0, to: 3.6 }]);
@@ -315,8 +315,8 @@ export const FIGURES = {
     mark(p, id, { name: 'b', x: PI, y: 0, text: `(${PIC}, 0)` });
     return finish(p, {
       id,
-      title: 'The area under one arch of the curve y = sin x, from x = 0 to x = pi',
-      desc: 'One arch of the curve y = sin x. It starts at the marked point (0, 0), rises to a top of height 1 and comes back down to the marked point (pi, 0). The region between the arch and the x-axis, from x = 0 to x = pi, is shaded. All of it is above the x-axis.',
+      title: 'The area under one arch of the curve y = sin(x), from x = 0 to x = pi',
+      desc: 'One arch of the curve y = sin(x). It starts at the marked point (0, 0), rises to a top of height 1 and comes back down to the marked point (pi, 0). The region between the arch and the x-axis, from x = 0 to x = pi, is shaded. All of it is above the x-axis.',
     });
   },
 
@@ -324,7 +324,7 @@ export const FIGURES = {
   'integration-standard-cos-cancel': () => {
     const id = 'integration-standard-cos-cancel';
     const p = sketch(id, { xmin: -0.5, xmax: 3.9, ymin: -1.4, ymax: 1.4, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = cos x');
+    keyRow(p, id, 0, 'curve', 'y = cos(x)');
     keyRow(p, id, 1, 'hatch', 'B is below the x-axis');
     fill(p, id, { name: 'A', upper: Math.cos, from: 0, to: PI / 2, label: 'A' });
     fill(p, id, { name: 'B', upper: zero, lower: Math.cos, from: PI / 2, to: PI, hatch: true, label: 'B' });
@@ -332,8 +332,8 @@ export const FIGURES = {
     mark(p, id, { name: 'a', x: PI / 2, y: 0, text: `(${PIC}/2, 0)` });
     return finish(p, {
       id,
-      title: 'The curve y = cos x from x = 0 to x = pi, with the region above the x-axis and the region below it',
-      desc: 'The curve y = cos x starts at height 1 when x = 0, falls through the marked point (pi/2, 0), and reaches height -1 when x = pi. From x = 0 to x = pi/2 the curve is above the x-axis, and the region under it is shaded and labelled A. From x = pi/2 to x = pi the curve is below the x-axis, and the region between the axis and the curve is hatched and labelled B. The two regions have the same size and shape, one above the axis and one below.',
+      title: 'The curve y = cos(x) from x = 0 to x = pi, with the region above the x-axis and the region below it',
+      desc: 'The curve y = cos(x) starts at height 1 when x = 0, falls through the marked point (pi/2, 0), and reaches height -1 when x = pi. From x = 0 to x = pi/2 the curve is above the x-axis, and the region under it is shaded and labelled A. From x = pi/2 to x = pi the curve is below the x-axis, and the region between the axis and the curve is hatched and labelled B. The two regions have the same size and shape, one above the axis and one below.',
     });
   },
 
@@ -341,7 +341,7 @@ export const FIGURES = {
   'integration-standard-sec-area': () => {
     const id = 'integration-standard-sec-area';
     const p = sketch(id, { xmin: -0.3, xmax: 1.2, ymin: -0.3, ymax: 3.3, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = sec^2 x');
+    keyRow(p, id, 0, 'curve', 'y = sec^2(x)');
     keyRow(p, id, 1, 'shade', `the area from x = 0 to x = ${PIC}/4`);
     fill(p, id, { name: 'area', upper: sec2, from: 0, to: PI / 4 });
     draw(p, id, [{ name: 'sec', fn: sec2, from: 0, to: 1 }]);
@@ -350,7 +350,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The area under the curve y = sec squared x from x = 0 to x = pi over 4',
-      desc: 'The curve y = sec^2 x, which is 1 over cos^2 x. It starts at the marked point (0, 1) and rises more and more steeply to the marked point (pi/4, 2). The region under the curve, above the x-axis and between x = 0 and x = pi/4, is shaded.',
+      desc: 'The curve y = sec^2(x), which is 1 over cos^2(x). It starts at the marked point (0, 1) and rises more and more steeply to the marked point (pi/4, 2). The region under the curve, above the x-axis and between x = 0 and x = pi/4, is shaded.',
     });
   },
 
@@ -377,7 +377,7 @@ export const FIGURES = {
     const id = 'integration-standard-cos-squared';
     const fn = (x) => Math.cos(x) ** 2;
     const p = sketch(id, { xmin: -1.2, xmax: 3.9, ymin: -0.3, ymax: 1.3, rows: 2, height: 540 });
-    keyRow(p, id, 0, 'curve', 'y = cos^2 x');
+    keyRow(p, id, 0, 'curve', 'y = cos^2(x)');
     keyRow(p, id, 1, 'shade', `the area from x = 0 to x = ${PIC}`);
     fill(p, id, { name: 'area', upper: fn, from: 0, to: PI });
     draw(p, id, [{ name: 'sq', fn, from: 0, to: 3.6 }]);
@@ -387,7 +387,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The area under the curve y = cos squared x from x = 0 to x = pi, and the line y = 1/2',
-      desc: 'The curve y = cos^2 x starts at the marked point (0, 1), falls to 0 when x = pi/2, and rises again to the marked point (pi, 1). It never goes below the x-axis. A dashed line marks y = 1/2, halfway up. The curve swings equally above and below this line. The region under the curve, between x = 0 and x = pi, is shaded.',
+      desc: 'The curve y = cos^2(x) starts at the marked point (0, 1), falls to 0 when x = pi/2, and rises again to the marked point (pi, 1). It never goes below the x-axis. A dashed line marks y = 1/2, halfway up. The curve swings equally above and below this line. The region under the curve, between x = 0 and x = pi, is shaded.',
     });
   },
 
@@ -412,7 +412,7 @@ export const FIGURES = {
     const id = 'integration-standard-q-trig';
     const fn = (x) => 4 * Math.sin(x) ** 2;
     const p = sketch(id, { xmin: -0.3, xmax: 1.5, ymin: -0.4, ymax: 4.4, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'C: y = 4 sin^2 x');
+    keyRow(p, id, 0, 'curve', 'C: y = 4 sin^2(x)');
     keyRow(p, id, 1, 'shade', 'the region R');
     fill(p, id, { name: 'R', upper: fn, from: 0, to: PI / 3, label: 'R' });
     draw(p, id, [{ name: 'C', fn, from: 0, to: 1.4 }]);
