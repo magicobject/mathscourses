@@ -20,6 +20,13 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         expect(teacherLinks).toEqual(['courses/gcse/lessons/index.html', 'courses/gcse/teachers.html', 'courses/ks3/teachers.html', 'courses/ks2/teachers.html']);
         continue;
       }
+      if (sitePage.path === '/index.html') {
+        // the owner's decision (6 Dec 2026): the home page's first section lists every live course, so outside the menu and
+        // footer it links to exactly the Courses page and the four course home pages, never deeper into a course.
+        const homeLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/']);
+        continue;
+      }
       // the owner's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
       // Every link into the courses goes to the Courses page itself (the menu, the footer and any button): never straight into a course.
       const courseLinks = await page.locator('a[href*="courses"]:not([href^="http"])').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
