@@ -301,8 +301,10 @@ if (hub) {
       count.dataset.all ??= count.textContent;
       const inScope = [...section.querySelectorAll('.ks3-card')].filter((card) => chosen === null || card.dataset.strand === chosen);
       const ready = inScope.filter((card) => card.classList.contains('live')).length;
-      count.textContent = chosen === null ? count.dataset.all : `${ready} of ${inScope.length} ${names.get(chosen)} units ready`;
+      const everyUnitReady = ready === inScope.length;
+      count.textContent = chosen === null ? count.dataset.all : everyUnitReady ? `${inScope.length} ${names.get(chosen)} units` : `${ready} of ${inScope.length} ${names.get(chosen)} units ready`;
     }
+    status.dataset.state = chosen === null ? 'all' : 'filtered';
     status.textContent = chosen === null ? `Showing all ${cards.length} units.` : `Showing ${shown} ${names.get(chosen)} units.`;
   };
   const filterButton = (strand, text) => {
@@ -311,16 +313,22 @@ if (hub) {
     buttons.push(b);
     return b;
   };
+  // On a phone the strand buttons fold into one "Filter by strand" disclosure, so the first cards are on the first screen;
+  // on a bigger screen it stays open and the summary is hidden by CSS (the same pattern as the unit page's folds).
+  const filterFold = make('details', { class: 'ks3-filter-fold' }, make('summary', { text: 'Filter by strand' }),
+    make('div', { class: 'ks3-filter-row' }, filterButton(null, 'All strands'), ...strands.map((s) => filterButton(s, names.get(s)))));
+  const phone = window.matchMedia('(max-width: 600px)');
+  filterFold.open = !phone.matches;
+  phone.addEventListener('change', () => { filterFold.open = !phone.matches; });
   const filters = make('section', { class: 'ks3-filters', 'aria-label': 'Filter the units' },
-    make('p', { class: 'ks3-filter-label', text: 'Show:' }),
-    make('div', { class: 'ks3-filter-row' }, filterButton(null, 'All strands'), ...strands.map((s) => filterButton(s, names.get(s)))), status);
+    make('p', { class: 'ks3-filter-label', text: 'Show:' }), filterFold, status);
   const toggle = make('button', { type: 'button', class: 'ks3-covers-toggle', 'aria-pressed': 'false', text: 'Show curriculum wording' });
   toggle.addEventListener('click', () => {
     const on = hub.classList.toggle('show-covers');
     toggle.setAttribute('aria-pressed', String(on));
     toggle.textContent = on ? 'Hide curriculum wording' : 'Show curriculum wording';
   });
-  (hub.querySelector('.ks3-legend') ?? hub.querySelector('.ks3-years'))?.after(make('section', { class: 'ks3-tools-bar' }, filters, toggle));
+  hub.querySelector('.ks3-years')?.after(make('section', { class: 'ks3-tools-bar' }, filters, toggle));
   apply();
 }
 
@@ -359,4 +367,45 @@ if (unitMain) {
   };
   update();
   unitMain.addEventListener('mc-solved', () => setTimeout(update, 0));
+
+  // ---------- a visible label on every answer box, and tidier controls under the hero ----------
+  // book.mjs adds these after the page loads (the answer forms, Reading options, "On this page" and the fast-route bar), so a
+  // MutationObserver tidies them as they appear. Nothing is stored or sent anywhere.
+  const phone = window.matchMedia('(max-width: 600px)');
+
+  // Each typed-answer box has a label only a screen reader could see ("Your answer to question 3"). Show the first two words
+  // and keep the rest for screen readers, so the accessible name is unchanged and contains what a sighted student reads.
+  const labelAnswerBoxes = () => {
+    for (const label of unitMain.querySelectorAll('.q-form > label.sr-only:not([data-answer-label])')) {
+      const rest = label.textContent.replace(/^Your answer/, '');
+      label.dataset.answerLabel = '';
+      label.classList.replace('sr-only', 'q-answer-label');
+      label.replaceChildren('Your answer', make('span', { class: 'sr-only', text: rest }));
+    }
+  };
+
+  // Reading options and "On this page" share one row. Each stays a <details> (an open one takes the whole row). The two
+  // print buttons go into one "Print" disclosure beside "Skip the basics"; on a phone it is open inside "Skip ahead or print".
+  const tidyControls = () => {
+    const readingOptions = unitMain.querySelector(':scope > .read-tools');
+    const onThisPage = unitMain.querySelector(':scope > .toc');
+    if (readingOptions && onThisPage && onThisPage.previousElementSibling === readingOptions) {
+      const row = make('div', { class: 'ks3-controls' });
+      readingOptions.before(row);
+      row.append(readingOptions, onThisPage);
+    }
+    for (const bar of unitMain.querySelectorAll('.fast-route:not([data-print-folded])')) {
+      const printButtons = [...bar.querySelectorAll('.fast-print')];
+      if (printButtons.length === 0) continue;
+      bar.dataset.printFolded = '';
+      const fold = make('details', { class: 'ks3-print' }, make('summary', { text: 'Print' }), make('div', { class: 'ks3-print-body' }, ...printButtons));
+      fold.open = phone.matches;
+      phone.addEventListener('change', () => { fold.open = phone.matches; });
+      (bar.querySelector('.ks3-fold-body') ?? bar).append(fold);
+    }
+  };
+
+  const tidyUnitPage = () => { labelAnswerBoxes(); tidyControls(); };
+  tidyUnitPage();
+  new MutationObserver(tidyUnitPage).observe(unitMain, { childList: true, subtree: true });
 }

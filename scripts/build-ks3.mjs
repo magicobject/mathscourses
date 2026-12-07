@@ -14,6 +14,7 @@ import { renderLivePrereqs, addStartButton, keepTogether, writeBookPages, writeS
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { loadShell } from './page-shell.mjs';
+import { orderForHub, yearCountText, renderLegend } from './ks3-hub-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks3';
@@ -56,21 +57,20 @@ const covers = (text) => esc(text.replace(/\bincl\./g, 'including'))
 
 function renderYear(year) {
   const inYear = units.filter((u) => u.year === year);
-  const cards = [...inYear].sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1) || graph.get(a.id).layer - graph.get(b.id).layer || a.id.localeCompare(b.id)).map((u) => {
+  const cards = orderForHub(inYear).map((u) => {
     const head = u.status === 'live' ? `<h3><a href="${u.id}.html">${esc(u.title)}</a></h3>` : `<h3>${esc(u.title)}</h3>`;
     const state = u.status === 'live' ? '' : '<span class="ks3-soon">Coming soon</span>';
     const tag = u.preview ? '<span class="ks3-tag">GCSE preview</span>' : '';
     return `<li class="ks3-card ${u.status}" data-unit="${u.id}" data-strand="${u.strand}">
           ${head}
-          <p class="ks3-meta"><span class="ks3-strand">${esc(STRANDS[u.strand].short)}</span> ${tag} ${state}</p>
+          <p class="ks3-meta"><span class="ks3-unit-number">Unit ${u.number}</span> <span class="ks3-strand">${esc(STRANDS[u.strand].short)}</span> ${tag} ${state}</p>
           <p class="ks3-blurb">${esc(u.blurb)}</p>
           <p class="ks3-covers"><span class="ks3-covers-label">Covers:</span> ${covers(u.covers)}</p>
         </li>`;
   }).join('\n        ');
-  const done = inYear.filter((u) => u.status === 'live').length;
   return `<section class="ks3-year ks3-y${year}" aria-labelledby="year-${year}">
       <h2 id="year-${year}">Year ${year}</h2>
-      <p class="ks3-count">${done} of ${inYear.length} units ready</p>
+      <p class="ks3-count">${yearCountText(inYear)}</p>
       <ul class="ks3-cards">
         ${cards}
       </ul>
@@ -87,11 +87,9 @@ function renderHub() {
   <nav class="ks3-years" aria-label="Jump to a year">
     <ul>${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>
   </nav>
-  <p class="ks3-adults" id="grown-ups">Parent, carer or teacher? <a href="parents.html">Guide for parents and carers</a> &middot; <a href="teachers.html">Guide for teachers</a> &middot; <a href="scheme.html">Scheme of work</a></p>
-  <section class="ks3-legend" aria-label="What the labels mean">
-    <p><span class="ks3-key">Coming soon</span> units are being written. <span class="ks3-key ks3-key-tag">GCSE preview</span> units go beyond the Key Stage 3 programme and are optional.</p>
-  </section>
+  ${renderLegend(units)}
   ${YEARS.map(renderYear).join('\n  ')}
+  <p class="ks3-adults" id="grown-ups">Parent, carer or teacher? <a href="parents.html">Guide for parents and carers</a> &middot; <a href="teachers.html">Guide for teachers</a> &middot; <a href="scheme.html">Scheme of work</a></p>
   <section class="ks3-onward" aria-labelledby="onward-title">
     <h2 id="onward-title">After Year 9</h2>
     <p>The next step is the <a href="../gcse/index.html">GCSE Maths Course</a>. <a href="y9-ready-gcse.html">Ready for GCSE?</a> is a short check. It shows which topics are secure and which to revise, and links each area to the GCSE topics that follow.</p>
