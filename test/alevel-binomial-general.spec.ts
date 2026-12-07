@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Binomial expansion (fractional and negative powers) page that a general test cannot make.
 // Every typed key, every wrong-answer value, every blank in a "Now you finish it", every multiple-choice key, every series
@@ -1236,4 +1237,14 @@ test('every question has a hint ladder and a solution, and every question is typ
 test('no math identifier <mi> holds digits or an operator (they must be <mn> and <mo>)', () => {
   const bad = [...SOURCE.matchAll(/<mi>([^<]*)<\/mi>/g)].map((m) => m[1]).filter((t) => /[\d+\-*/=]/.test(t));
   expect(bad).toEqual([]);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so the page cannot slip back to sin x.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/binomial-general.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
