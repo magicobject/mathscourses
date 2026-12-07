@@ -60,8 +60,8 @@ function sineGraph() {
   p.curve(sinDeg, { from: 0, to: 360 });
   p.point(90, 1, { label: '(90\u00b0, 1)', dx: 10, dy: -12 });
   p.point(270, -1, { label: '(270\u00b0, \u22121)', dx: -10, dy: 28, anchor: 'end' });
-  p.text(330, 0.75, 'y = sin x', { cls: 'alt' });
-  return p.svg({ id: 'tf-sine', title: 'Graph of y = sin x', desc: 'A wave from 0 to 360 degrees. It starts at 0, rises to 1 at 90 degrees, falls through 0 at 180, reaches minus 1 at 270 and returns to 0 at 360.', cls: TERM });
+  p.text(330, 0.75, 'y = sin(x)', { cls: 'alt' });
+  return p.svg({ id: 'tf-sine', title: 'Graph of y = sin(x)', desc: 'A wave from 0 to 360 degrees. It starts at 0, rises to 1 at 90 degrees, falls through 0 at 180, reaches minus 1 at 270 and returns to 0 at 360.', cls: TERM });
 }
 
 function cosineGraph() {
@@ -69,8 +69,8 @@ function cosineGraph() {
   p.curve(cosDeg, { from: 0, to: 360 });
   p.point(0, 1, { label: '(0\u00b0, 1)', dx: 14, dy: -14 });
   p.point(180, -1, { label: '(180\u00b0, \u22121)', dx: 0, dy: 34 });
-  p.text(180, 0.75, 'y = cos x', { cls: 'alt' });
-  return p.svg({ id: 'tf-cosine', title: 'Graph of y = cos x', desc: 'A wave from 0 to 360 degrees. It starts at 1, falls through 0 at 90 degrees, reaches minus 1 at 180, rises through 0 at 270 and returns to 1 at 360.', cls: TERM });
+  p.text(180, 0.75, 'y = cos(x)', { cls: 'alt' });
+  return p.svg({ id: 'tf-cosine', title: 'Graph of y = cos(x)', desc: 'A wave from 0 to 360 degrees. It starts at 1, falls through 0 at 90 degrees, reaches minus 1 at 180, rises through 0 at 270 and returns to 1 at 360.', cls: TERM });
 }
 
 function tangentGraph() {
@@ -79,8 +79,8 @@ function tangentGraph() {
   p.curve(tanDeg, { from: 0, to: 400 });
   p.text(90, 3.3, 'x = 90\u00b0', { anchor: 'start', dx: 8, cls: 'small' });
   p.text(270, 3.3, 'x = 270\u00b0', { anchor: 'start', dx: 8, cls: 'small' });
-  p.text(290, 1.6, 'y = tan x', { cls: 'alt', anchor: 'start' });
-  return p.svg({ id: 'tf-tangent-function', title: 'Graph of y = tan x', desc: 'A curve that rises from 0 at 0 degrees towards a vertical asymptote at 90 degrees. It then comes up from minus infinity, crosses 0 at 180 degrees and climbs towards the asymptote at 270 degrees. The pattern repeats every 180 degrees.', cls: TERM });
+  p.text(290, 1.6, 'y = tan(x)', { cls: 'alt', anchor: 'start' });
+  return p.svg({ id: 'tf-tangent-function', title: 'Graph of y = tan(x)', desc: 'A curve that rises from 0 at 0 degrees towards a vertical asymptote at 90 degrees. It then comes up from minus infinity, crosses 0 at 180 degrees and climbs towards the asymptote at 270 degrees. The pattern repeats every 180 degrees.', cls: TERM });
 }
 
 function periodGraph() {
@@ -89,7 +89,7 @@ function periodGraph() {
   p.line(0, 1.5, 360, 1.5).line(0, 1.35, 0, 1.65).line(360, 1.35, 360, 1.65);
   p.text(180, 1.7, 'one period = 360\u00b0', { cls: 'alt' });
   p.vline(0).vline(360);
-  return p.svg({ id: 'tf-period', title: 'One period of y = sin x', desc: 'The graph of y equals sin x from 0 to 360 degrees, with a bar above it from 0 to 360 degrees labelled one period equals 360 degrees. The graph repeats after that.', cls: TERM });
+  return p.svg({ id: 'tf-period', title: 'One period of y = sin(x)', desc: 'The graph of y equals sin(x) from 0 to 360 degrees, with a bar above it from 0 to 360 degrees labelled one period equals 360 degrees. The graph repeats after that.', cls: TERM });
 }
 
 function amplitudeGraph() {
@@ -101,7 +101,7 @@ function amplitudeGraph() {
   p.point(90, 3, {});
   p.text(90, 3.45, 'amplitude 2', { cls: 'alt', anchor: 'start', dx: 16 });
   p.text(300, 1.35, 'middle line y = 1', { cls: 'small' });
-  return p.svg({ id: 'tf-amplitude', title: 'Amplitude of y = 2 sin x + 1', desc: 'The graph of y equals 2 sin x + 1 goes up and down about the middle line y equals 1, between minus 1 and 3. A vertical bar from the middle line up to the highest point at 90 degrees is labelled amplitude 2.', cls: TERM });
+  return p.svg({ id: 'tf-amplitude', title: 'Amplitude of y = 2 sin(x) + 1', desc: 'The graph of y equals 2 sin(x) + 1 goes up and down about the middle line y equals 1, between minus 1 and 3. A vertical bar from the middle line up to the highest point at 90 degrees is labelled amplitude 2.', cls: TERM });
 }
 
 function principalValueGraph() {
@@ -112,7 +112,7 @@ function principalValueGraph() {
   p.point(30, 0.5, {}).point(150, 0.5, {});
   p.text(330, 0.5, 'y = 0.5', { cls: 'small', dy: -10 });
   p.text(250, 1.2, 'x = 30\u00b0 or 150\u00b0', { cls: 'alt' });
-  return p.svg({ id: 'tf-principal-value', title: 'Two solutions of sin x = 0.5', desc: 'The graph of y equals sin x from 0 to 360 degrees crossed by the dashed line y equals 0.5. They meet at x equals 30 degrees, which is the value a calculator gives, and at x equals 150 degrees, the second solution.', cls: TERM });
+  return p.svg({ id: 'tf-principal-value', title: 'Two solutions of sin(x) = 0.5', desc: 'The graph of y equals sin(x) from 0 to 360 degrees crossed by the dashed line y equals 0.5. They meet at x equals 30 degrees, which is the value a calculator gives, and at x equals 150 degrees, the second solution.', cls: TERM });
 }
 
 function rFormGraph() {
@@ -123,8 +123,8 @@ function rFormGraph() {
   p.curve(f, { from: 0, to: 360 });
   p.point(90 - alpha, 5, { label: '(36.9\u00b0, 5)', dx: 14, dy: -12 });
   p.text(398, 5, 'R = 5', { cls: 'small alt', anchor: 'end', dy: -10 });
-  p.text(270, -6.3, '3 sin x + 4 cos x', { cls: 'alt small' });
-  return p.svg({ id: 'tf-r-form', title: 'The graph of 3 sin x + 4 cos x', desc: 'A single sine wave from 0 to 360 degrees that goes up and down between minus 5 and 5. Its highest point is at x equals 36.9 degrees, so the wave is a sine curve of amplitude R equals 5 moved to the left by 53.1 degrees.', cls: TERM });
+  p.text(270, -6.3, '3 sin(x) + 4 cos(x)', { cls: 'alt small' });
+  return p.svg({ id: 'tf-r-form', title: 'The graph of 3 sin(x) + 4 cos(x)', desc: 'A single sine wave from 0 to 360 degrees that goes up and down between minus 5 and 5. Its highest point is at x equals 36.9 degrees, so the wave is a sine curve of amplitude R equals 5 moved to the left by 53.1 degrees.', cls: TERM });
 }
 
 // ---------- circles ----------
@@ -141,9 +141,9 @@ function unitCircleFigure({ id, title, desc, legs = false }) {
   p.point(c, s, { label: 'P', dx: 12, dy: -8 });
   halo(p, 0.4 * Math.cos(t / 2), 0.4 * Math.sin(t / 2), TH, { dy: 8 });
   halo(p, c / 2 - 0.07, s / 2 + 0.07, '1', { anchor: 'end', cls: 'small' });
-  halo(p, c / 2, 0, 'cos ' + TH, { cls: 'small alt', dy: 30 });
-  halo(p, c, s / 2, 'sin ' + TH, { cls: 'small alt', anchor: 'start', dx: 8, dy: 7 });
-  p.note(8, 358, legs ? 'sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1' : 'P = (cos \u03b8, sin \u03b8)', { cls: 'alt' });
+  halo(p, c / 2, 0, 'cos(' + TH + ')', { cls: 'small alt', dy: 30 });
+  halo(p, c, s / 2, 'sin(' + TH + ')', { cls: 'small alt', anchor: 'start', dx: 8, dy: 7 });
+  p.note(8, 358, legs ? 'sin\u00b2(\u03b8) + cos\u00b2(\u03b8) = 1' : 'P = (cos(\u03b8), sin(\u03b8))', { cls: 'alt' });
   return p.svg({ id, title, desc, cls: TERM });
 }
 
@@ -251,8 +251,8 @@ function smallAngleGraph() {
   const p = plane({ width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin: -1.6, xmax: 1.6, ymin: -1.4, ymax: 1.4, xstep: 1, ystep: 1 });
   p.curve(Math.sin);
   p.curve((x) => x, { cls: 'curve-b' });
-  p.note(220, 292, 'solid: y = sin x    dashed: y = x', { cls: 'small', anchor: 'middle' });
-  return p.svg({ id: 'tf-small-angle-approximation', title: 'sin x and x for small x', desc: 'The curve y equals sin x and the dashed line y equals x, drawn for x between minus 1.6 and 1.6 radians. They almost overlap near 0 and move apart further out.', cls: TERM });
+  p.note(220, 292, 'solid: y = sin(x)    dashed: y = x', { cls: 'small', anchor: 'middle' });
+  return p.svg({ id: 'tf-small-angle-approximation', title: 'sin(x) and x for small x', desc: 'The curve y equals sin(x) and the dashed line y equals x, drawn for x between minus 1.6 and 1.6 radians. They almost overlap near 0 and move apart further out.', cls: TERM });
 }
 
 // ---------- reciprocal functions (radians) ----------
@@ -262,9 +262,9 @@ function secantGraph() {
   p.vline(PI / 2).vline((3 * PI) / 2);
   p.curve(Math.cos, { cls: 'curve-b' });
   p.curve((x) => 1 / Math.cos(x));
-  p.text(PI, 2.6, 'y = sec x', { cls: 'alt' });
-  p.note(220, 292, 'dashed: y = cos x', { cls: 'small', anchor: 'middle' });
-  return p.svg({ id: 'tf-secant-function', title: 'Graph of y = sec x', desc: 'The curve y equals sec x, drawn from a little below 0 to a little above 2 pi, with the dashed curve y equals cos x for comparison. Sec x is at least 1 or at most minus 1, with vertical asymptotes at pi over 2 and 3 pi over 2. It touches 1 at 0 and 2 pi and touches minus 1 at pi.', cls: TERM });
+  p.text(PI, 2.6, 'y = sec(x)', { cls: 'alt' });
+  p.note(220, 292, 'dashed: y = cos(x)', { cls: 'small', anchor: 'middle' });
+  return p.svg({ id: 'tf-secant-function', title: 'Graph of y = sec(x)', desc: 'The curve y equals sec(x), drawn from a little below 0 to a little above 2 pi, with the dashed curve y equals cos(x) for comparison. Sec(x) is at least 1 or at most minus 1, with vertical asymptotes at pi over 2 and 3 pi over 2. It touches 1 at 0 and 2 pi and touches minus 1 at pi.', cls: TERM });
 }
 
 function cosecantGraph() {
@@ -272,17 +272,17 @@ function cosecantGraph() {
   p.vline(PI).vline(2 * PI);
   p.curve(Math.sin, { cls: 'curve-b' });
   p.curve((x) => 1 / Math.sin(x));
-  p.text(4.7, 2.6, 'y = cosec x', { cls: 'alt' });
-  p.note(220, 292, 'dashed: y = sin x', { cls: 'small', anchor: 'middle' });
-  return p.svg({ id: 'tf-cosecant-function', title: 'Graph of y = cosec x', desc: 'The curve y equals cosec x, drawn from a little below 0 to a little above 2 pi, with the dashed curve y equals sin x for comparison. Cosec x is at least 1 or at most minus 1. It has vertical asymptotes at 0, pi and 2 pi. It touches 1 at pi over 2 and minus 1 at 3 pi over 2.', cls: TERM });
+  p.text(4.7, 2.6, 'y = cosec(x)', { cls: 'alt' });
+  p.note(220, 292, 'dashed: y = sin(x)', { cls: 'small', anchor: 'middle' });
+  return p.svg({ id: 'tf-cosecant-function', title: 'Graph of y = cosec(x)', desc: 'The curve y equals cosec(x), drawn from a little below 0 to a little above 2 pi, with the dashed curve y equals sin(x) for comparison. Cosec(x) is at least 1 or at most minus 1. It has vertical asymptotes at 0, pi and 2 pi. It touches 1 at pi over 2 and minus 1 at 3 pi over 2.', cls: TERM });
 }
 
 function cotangentGraph() {
   const p = radPlane({ ymin: -4, ymax: 4, ystep: 2 });
   p.vline(PI).vline(2 * PI);
   p.curve((x) => 1 / Math.tan(x));
-  p.text(4.9, 2.6, 'y = cot x', { cls: 'alt' });
-  return p.svg({ id: 'tf-cotangent-function', title: 'Graph of y = cot x', desc: 'The curve y equals cot x, drawn from a little below 0 to a little above 2 pi. In each interval between the vertical asymptotes at 0, pi and 2 pi it falls from high on the left to low on the right, crossing 0 at pi over 2 and 3 pi over 2.', cls: TERM });
+  p.text(4.9, 2.6, 'y = cot(x)', { cls: 'alt' });
+  return p.svg({ id: 'tf-cotangent-function', title: 'Graph of y = cot(x)', desc: 'The curve y equals cot(x), drawn from a little below 0 to a little above 2 pi. In each interval between the vertical asymptotes at 0, pi and 2 pi it falls from high on the left to low on the right, crossing 0 at pi over 2 and 3 pi over 2.', cls: TERM });
 }
 
 // ---------- inverse trigonometric functions ----------
@@ -326,8 +326,8 @@ function inverseTrigGraph() {
   p.straight(1, 0, { cls: 'guide' });
   p.curve(Math.sin, { from: -PI / 2, to: PI / 2 });
   p.curve(Math.asin, { from: -1, to: 1, cls: 'curve-b' });
-  p.note(200, 394, 'solid: y = sin x (part of it)', { cls: 'small', anchor: 'middle' });
-  p.note(200, 416, 'dashed: y = sin\u207b\u00b9 x  (arcsin)', { cls: 'small', anchor: 'middle' });
+  p.note(200, 394, 'solid: y = sin(x) (part of it)', { cls: 'small', anchor: 'middle' });
+  p.note(200, 416, 'dashed: y = sin\u207b\u00b9(x)  (arcsin)', { cls: 'small', anchor: 'middle' });
   return p.svg({ id: 'tf-inverse-trigonometric-functions', title: 'sin(x) and its inverse', desc: 'The part of y equals sin(x) between x equals minus pi over 2 and pi over 2, drawn solid, and the curve y equals arcsin(x), drawn dashed. They are mirror images of each other in the dotted line y equals x.', cls: TERM });
 }
 
@@ -354,9 +354,9 @@ function labelledTriangle(id, title, desc, { mark = 'none', note = '' } = {}) {
   return p.svg({ id, title, desc, cls: TERM });
 }
 
-const sineRuleFigure = () => labelledTriangle('tf-sine-rule', 'Sine rule', 'A triangle with corners A, B and C. The side opposite A is labelled a, the side opposite B is b and the side opposite C is c. The note shows a over sin A equals b over sin B equals c over sin C.', { note: 'a / sin A = b / sin B = c / sin C' });
-const cosineRuleFigure = () => labelledTriangle('tf-cosine-rule', 'Cosine rule', 'A triangle with corners A, B and C and opposite sides a, b and c. The angle at A is marked. The note shows a squared equals b squared plus c squared minus 2bc cos A.', { mark: 'angleA', note: 'a^2 = b^2 + c^2 \u2212 2bc cos A' });
-const areaTriangleFigure = () => labelledTriangle('tf-area-of-triangle-sine', 'Area of a triangle', 'A shaded triangle with corners A, B and C. The angle at C, between sides a and b, is marked. The note shows area equals a half times a times b times sin C.', { mark: 'angleC', note: 'Area = \u00bd ab sin C' });
+const sineRuleFigure = () => labelledTriangle('tf-sine-rule', 'Sine rule', 'A triangle with corners A, B and C. The side opposite A is labelled a, the side opposite B is b and the side opposite C is c. The note shows a over sin(A) equals b over sin(B) equals c over sin(C).', { note: 'a / sin(A) = b / sin(B) = c / sin(C)' });
+const cosineRuleFigure = () => labelledTriangle('tf-cosine-rule', 'Cosine rule', 'A triangle with corners A, B and C and opposite sides a, b and c. The angle at A is marked. The note shows a squared equals b squared plus c squared minus 2bc cos(A).', { mark: 'angleA', note: 'a^2 = b^2 + c^2 \u2212 2bc cos(A)' });
+const areaTriangleFigure = () => labelledTriangle('tf-area-of-triangle-sine', 'Area of a triangle', 'A shaded triangle with corners A, B and C. The angle at C, between sides a and b, is marked. The note shows area equals a half times a times b times sin(C).', { mark: 'angleC', note: 'Area = \u00bd ab sin(C)' });
 
 function ambiguousFigure() {
   // A at the left, AC = 10 at 30 degrees to the base line, BC = 7: the circle of radius 7 about C meets the base line twice.
@@ -432,8 +432,8 @@ export const FIGS = {
   'cosine-rule': cosineRuleFigure(),
   'ambiguous-case': ambiguousFigure(),
   'area-of-triangle-sine': areaTriangleFigure(),
-  'unit-circle': unitCircleFigure({ id: 'tf-unit-circle', title: 'The unit circle', desc: 'A circle of radius 1 centred at the origin. A radius makes an angle theta with the positive x-axis and meets the circle at the point P. The horizontal distance to P is cos theta and the vertical distance is sin theta, so P equals (cos theta, sin theta).' }),
-  'pythagorean-identity': unitCircleFigure({ id: 'tf-pythagorean-identity', legs: true, title: 'Why sin squared plus cos squared is 1', desc: 'A right-angled triangle inside the unit circle. Its horizontal side is cos theta, its vertical side is sin theta and its longest side is the radius, which is 1. Pythagoras gives sin squared theta plus cos squared theta equals 1.' }),
+  'unit-circle': unitCircleFigure({ id: 'tf-unit-circle', title: 'The unit circle', desc: 'A circle of radius 1 centred at the origin. A radius makes an angle theta with the positive x-axis and meets the circle at the point P. The horizontal distance to P is cos(theta) and the vertical distance is sin(theta), so P equals (cos(theta), sin(theta)).' }),
+  'pythagorean-identity': unitCircleFigure({ id: 'tf-pythagorean-identity', legs: true, title: 'Why sin squared plus cos squared is 1', desc: 'A right-angled triangle inside the unit circle. Its horizontal side is cos(theta), its vertical side is sin(theta) and its longest side is the radius, which is 1. Pythagoras gives sin squared theta plus cos squared theta equals 1.' }),
   'cast-diagram': castDiagram(),
   period: periodGraph(),
   amplitude: amplitudeGraph(),

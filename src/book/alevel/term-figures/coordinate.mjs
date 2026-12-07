@@ -108,8 +108,8 @@ export const FIGS = {
     const a = Math.atan(0.75);
     p.raw(`<path class="line" style="stroke-width:3" d="M${f(p.X(0) + r)} ${f(p.Y(0))} A${r} ${r} 0 0 0 ${f(p.X(0) + r * Math.cos(a))} ${f(p.Y(0) - r * Math.sin(a))}"/>`);
     p.text(0, 0, '\u03b8', { anchor: 'start', dx: 82, dy: -10 });
-    cap(p, 'gradient = tan \u03b8', 'here tan \u03b8 = 0.75');
-    return p.svg(o('angle-of-inclination', 'Angle of inclination', 'A straight line rising to the right from the x-axis. The angle between the line and the x-axis is marked with an arc and labelled theta. The caption says the gradient equals tan theta, which is 0.75 for this line.'));
+    cap(p, 'gradient = tan(\u03b8)', 'here tan(\u03b8) = 0.75');
+    return p.svg(o('angle-of-inclination', 'Angle of inclination', 'A straight line rising to the right from the x-axis. The angle between the line and the x-axis is marked with an arc and labelled theta. The caption says the gradient equals tan(theta), which is 0.75 for this line.'));
   })(),
 
   'y-intercept': (() => {
@@ -352,8 +352,8 @@ export const FIGS = {
     p.parametric((t) => 3 * Math.cos(t), (t) => 3 * Math.sin(t), 0, 2 * Math.PI);
     const mark = [[0, 't = 0', 14, 30, 'start'], [Math.PI / 2, 't = \u03c0/2', 14, -6, 'start'], [Math.PI, 't = \u03c0', -14, 30, 'end'], [(3 * Math.PI) / 2, 't = 3\u03c0/2', 14, 22, 'start']];
     for (const [t, text, dx, dy, anchor] of mark) p.point(3 * Math.cos(t), 3 * Math.sin(t), { label: text, dx, dy, anchor, cls: 'small' });
-    cap(p, 'x = 3 cos t, y = 3 sin t');
-    return p.svg(o('parametric-equations', 'Parametric equations of a circle', 'A circle of radius 3 centred on the origin, drawn from x equals 3 cos t and y equals 3 sin t. Four points are labelled with the parameter value that gives them: t = 0 on the right, pi over 2 at the top, pi on the left, and 3 pi over 2 at the bottom.'));
+    cap(p, 'x = 3 cos(t), y = 3 sin(t)');
+    return p.svg(o('parametric-equations', 'Parametric equations of a circle', 'A circle of radius 3 centred on the origin, drawn from x equals 3 cos(t) and y equals 3 sin(t). Four points are labelled with the parameter value that gives them: t = 0 on the right, pi over 2 at the top, pi on the left, and 3 pi over 2 at the bottom.'));
   })(),
 
   'cartesian-equation': parabolaFig(
