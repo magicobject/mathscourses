@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Differentiating standard functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own function: a derivative key is compared, at several values of x, with a
@@ -225,7 +226,7 @@ const ECHECKS: ECheck[] = [
   { find: 'Differentiate y=x e^(-x^2)', f: (x) => D((t) => t * ex(-t * t), x), slips: [{ typed: '(1-2x)e^(-x^2)', g: (x) => (1 - 2 * x) * ex(-x * x), says: /left out the first factor x/ }, { typed: '-2x^2e^(-x^2)', g: (x) => -2 * x * x * ex(-x * x), says: /only one term/ }] },
   { find: '8x(x^2-3)^3. Write', f: (x) => x, slips: [{ typed: '(x^2-3)^3', g: (x) => 6 * x * (x * x - 3) ** 2, says: /power is too low/ }, { typed: '2(x^2-3)^4', g: (x) => 16 * x * (x * x - 3) ** 3, says: /doubles the derivative/ }] },
   { find: '3x^2 e^(x^3). Write', f: (x) => x, slips: [{ typed: 'x^3e^(x^3)', g: (x) => 3 * x * x * ex(x ** 3) + 3 * x ** 5 * ex(x ** 3), says: /product rule/ }] },
-  { find: 'y=e^(2x) sin x, for', f: (x) => D(wave, x), slips: [{ typed: 'e^(2x)(sin(x)+cos(x))', g: (x) => ex(2 * x) * (Math.sin(x) + Math.cos(x)), says: /left out the factor k = 2/ }, { typed: '2e^(2x)cos(x)', g: (x) => 2 * ex(2 * x) * Math.cos(x), says: /multiplied the two derivatives/ }] },
+  { find: 'y=e^(2x) sin(x), for', f: (x) => D(wave, x), slips: [{ typed: 'e^(2x)(sin(x)+cos(x))', g: (x) => ex(2 * x) * (Math.sin(x) + Math.cos(x)), says: /left out the factor k = 2/ }, { typed: '2e^(2x)cos(x)', g: (x) => 2 * ex(2 * x) * Math.cos(x), says: /multiplied the two derivatives/ }] },
   { find: 'y=frac(x+1, x^2+2). The curve', f: (x) => D(frac2, x), slips: [{ typed: '(x^2+2x-2)/(x^2+2)^2', g: (x) => (x * x + 2 * x - 2) / (x * x + 2) ** 2, says: /swapped the two products/ }, { typed: '(2-2x-x^2)/(x^2+2)', g: (x) => (2 - 2 * x - x * x) / (x * x + 2), says: /did not square the denominator/ }] },
   { find: 'tangent to the curve C at the point P', f: tanLine(frac2, 0), slips: [{ typed: '-x/2+1/2', g: (x) => -x / 2 + 0.5, says: /swapping the two products/ }, { typed: 'x+1/2', g: (x) => x + 0.5, says: /not squaring the denominator/ }] },
   { find: 'x=3e^(2y)-y. Find', f: (x) => 1 / D((t) => 3 * ex(2 * t) - t, x), slips: [{ typed: '6e^(2y)-1', g: (x) => 6 * ex(2 * x) - 1, says: /That is frac\(dx, dy\)/ }, { typed: '1/(3e^(2y)-1)', g: (x) => 1 / (3 * ex(2 * x) - 1), says: /left out the factor 2/ }] },
@@ -249,19 +250,19 @@ const NCHECKS: NCheck[] = [
   { find: 'y=x e^(-2x) has one point', answer: sols((x) => D((t) => t * ex(-2 * t), x), -3, 3), slips: [{ typed: '1', calc: 1, says: /left out the factor 2/ }, { typed: '-1/2', calc: -0.5, says: /lost the minus sign/ }] },
   { find: 'y=frac(e^x, x+2) at x=1', answer: sf(D((t) => ex(t) / (t + 2), 1)), slips: [{ typed: '1.81', calc: (2 * E) / 3, says: /did not square the denominator/ }, { typed: '-0.604', calc: -D((t) => ex(t) / (t + 2), 1), says: /swapped the two products/ }] },
   { find: 'y=frac(x, x^2+4) has two points', answer: sols((x) => D((t) => t / (t * t + 4), x), -5, 5), slips: [{ typed: '2', calc: 2, says: /one of the two solutions/ }, { typed: '-2', calc: -2, says: /one of the two solutions/ }, { typed: '4', calc: 4, says: /found x\^2/ }] },
-  { find: 'y=cosec x at x=frac(pi, 6)', answer: D(cosec, PI / 6), slips: [{ typed: '2sqrt(3)', calc: 2 * Math.sqrt(3), says: /lost the minus sign/ }, { typed: '-2', calc: -2, says: /used cot\(frac\(pi, 6\)\)=1/ }] },
+  { find: 'y=cosec(x) at x=frac(pi, 6)', answer: D(cosec, PI / 6), slips: [{ typed: '2sqrt(3)', calc: 2 * Math.sqrt(3), says: /lost the minus sign/ }, { typed: '-2', calc: -2, says: /used cot\(frac\(pi, 6\)\)=1/ }] },
   { find: 'y=2 cot(frac(x, 2)) at x=frac(pi, 2)', answer: D((t) => 2 * cot(t / 2), PI / 2), slips: [{ typed: '-4', calc: -4, says: /left out the factor k = 1\/2/ }, { typed: '2', calc: 2, says: /lost the minus sign/ }, { typed: '-1', calc: -1, says: /cosec\^2\(frac\(pi, 4\)\)=1/ }] },
   { find: 'x=e^(2y)+y', tol: 6e-4, answer: 1 / D((t) => ex(2 * t) + t, 0), slips: [{ typed: '3', calc: 3, says: /frac\(dx, dy\) at the point/ }, { typed: '1/2', calc: 0.5, says: /left out the derivative of the term y/ }] },
-  { find: 'x=2y+sin y', answer: 1 / D((t) => 2 * t + Math.sin(t), PI / 3), slips: [{ typed: '5/2', calc: 2.5, says: /frac\(dx, dy\) at the point/ }, { typed: '1/2', calc: 0.5, says: /left out the derivative of sin y/ }, { typed: '0.333', calc: 1 / (2 + Math.cos((PI / 3) * RAD)), says: /degree mode/ }] },
+  { find: 'x=2y+sin(y)', answer: 1 / D((t) => 2 * t + Math.sin(t), PI / 3), slips: [{ typed: '5/2', calc: 2.5, says: /frac\(dx, dy\) at the point/ }, { typed: '1/2', calc: 0.5, says: /left out the derivative of sin\(y\)/ }, { typed: '0.333', calc: 1 / (2 + Math.cos((PI / 3) * RAD)), says: /degree mode/ }] },
   { find: 'S=4 pi r^2', answer: sf(D((t) => 4 * PI * t * t, 10) * 0.5), slips: [{ typed: '251', calc: 80 * PI, says: /did not multiply by/ }, { typed: '31.4', calc: 2 * PI * 10 * 0.5, says: /derivative of the area of a circle/ }] },
   { find: 'y=5 ln x. Its', answer: D((t) => 5 * ln(t), 2) * 3, slips: [{ typed: '2.5', calc: 2.5, says: /did not multiply by/ }, { typed: '0.833', calc: 5 / 6, says: /divided by/ }] },
   { find: 'A=pi r^2. The area increases', answer: sf(6 / D((t) => PI * t * t, 3)), slips: [{ typed: '1', calc: 1, says: /used 2r/ }, { typed: '113', calc: 36 * PI, says: /multiplied by/ }] },
   { find: 'y=frac(sin(2x), x) at x=1', answer: sf(D((t) => Math.sin(2 * t) / t, 1)), slips: [{ typed: '1.74', calc: -D((t) => Math.sin(2 * t) / t, 1), says: /swapped the two products/ }, { typed: '1.96', calc: 2 * Math.cos(2 * RAD) - Math.sin(2 * RAD), says: /degree mode/ }, { typed: '-1.33', calc: Math.cos(2) - Math.sin(2), says: /left out the derivative of the inside/ }] },
   { find: 'y=sqrt(x) e^x at x=1', answer: sf(D((t) => Math.sqrt(t) * ex(t), 1)), slips: [{ typed: '2.72', calc: E, says: /only the term sqrt\(x\)\*e\^x/ }, { typed: '1.36', calc: E / 2, says: /only the term from differentiating/ }] },
-  { find: 'y=ln(sin x) at x=1', answer: sf(D((t) => ln(Math.sin(t)), 1)), slips: [{ typed: '57.3', calc: cot(RAD), says: /degree mode/ }, { typed: '0.54', calc: Math.cos(1), says: /left out the division by sin x/ }] },
+  { find: 'y=ln(sin(x)) at x=1', answer: sf(D((t) => ln(Math.sin(t)), 1)), slips: [{ typed: '57.3', calc: cot(RAD), says: /degree mode/ }, { typed: '0.54', calc: Math.cos(1), says: /left out the division by sin\(x\)/ }] },
   { find: 'y=frac(x, sqrt(x+1)) at x=3', tol: 6e-4, answer: D((t) => t / Math.sqrt(t + 1), 3), slips: [{ typed: '1/8', calc: 0.125, says: /used frac\(1, sqrt\(x\+1\)\)/ }, { typed: '-1/4', calc: -0.25, says: /used 1 for the derivative/ }] },
   { find: 'y=frac(e^x, x^3), for x>0', answer: sols((x) => D((t) => ex(t) / t ** 3, x), 0.3, 8), slips: [{ typed: '1', calc: 1, says: /used x\^2 for the derivative of x\^3/ }, { typed: '0', calc: 0, says: /does not exist at x=0/ }] },
-  { find: 'has one highest point', answer: sf(wave1), slips: [{ typed: '-0.464', calc: Math.atan(-0.5), says: /calculator/ }, { typed: '0.464', calc: Math.atan(0.5), says: /tan x=frac\(1, 2\)/ }, { typed: '153', calc: wave1 / RAD, says: /degree mode/ }] },
+  { find: 'has one highest point', answer: sf(wave1), slips: [{ typed: '-0.464', calc: Math.atan(-0.5), says: /calculator/ }, { typed: '0.464', calc: Math.atan(0.5), says: /tan\(x\)=frac\(1, 2\)/ }, { typed: '153', calc: wave1 / RAD, says: /degree mode/ }] },
   { find: 'the point where x>0', answer: sf(sols((x) => D(frac2, x), 0.1, 5)[0]), slips: [{ typed: '1.46', calc: -2 + Math.sqrt(12), says: /did not divide by 2/ }, { typed: '2.73', calc: 1 + Math.sqrt(3), says: /x\^2-2x-2=0/ }] },
   { find: 'The point P(3, 0) lies on the curve D', tol: 1e-6, answer: 1 / D((t) => 3 * ex(2 * t) - t, 0), slips: [{ typed: '5', calc: 5, says: /frac\(dx, dy\) at P/ }, { typed: '1/2', calc: 0.5, says: /left out the factor 2/ }] },
   { find: 'Find frac(dV, dh) when h=10', answer: sf(D((t) => (PI / 12) * t ** 3, 10)), slips: [{ typed: '785', calc: (PI / 12) * 3 * 1000, says: /did not lower the power/ }, { typed: '26.2', calc: (PI / 12) * 100, says: /left out the 3/ }] },
@@ -312,7 +313,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // tan(3x) -> 3 sec^2(3x)
   for (const x of [0.1, 0.3]) expect(D((t) => Math.tan(3 * t), x)).toBeCloseTo(3 * sec(3 * x) ** 2, 5);
   expect(correctText('derivative of y=tan(3x)')).toBe('3 sec^2(3x)');
-  expect(correctText('equal to sec x')).toBe('1 / cos x');
+  expect(correctText('equal to sec(x)')).toBe('1 / cos(x)');
   // sqrt(4x+1)
   for (const x of xs) {
     expect(D((t) => Math.sqrt(4 * t + 1), x)).toBeCloseTo(2 / Math.sqrt(4 * x + 1), 6);
@@ -326,17 +327,17 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     expect(D((t) => Math.sin(t) ** 2, x)).not.toBeCloseTo(2 * Math.sin(x), 2);
     expect(D((t) => Math.sin(t) ** 2, x)).not.toBeCloseTo(Math.cos(x) ** 2, 2);
   }
-  expect(correctText('derivative of y=sin^2 x')).toBe('2 sin x cos x');
+  expect(correctText('derivative of y=sin^2(x)')).toBe('2 sin(x) cos(x)');
   // x sin x: gradient at pi is -pi; the options give -1 and +pi there
   for (const x of xs) expect(D((t) => t * Math.sin(t), x)).toBeCloseTo(Math.sin(x) + x * Math.cos(x), 6);
   expect(D((t) => t * Math.sin(t), PI)).toBeCloseTo(-PI, 6);
   expect(Math.cos(PI)).toBe(-1);
   expect(Math.sin(PI) - PI * Math.cos(PI)).toBeCloseTo(PI, 12);
-  expect(correctText('derivative of y=x sin x')).toBe('sin x + x cos x');
+  expect(correctText('derivative of y=x sin(x)')).toBe('sin(x) + x cos(x)');
   // cos x / x
   for (const x of xs) expect(D((t) => Math.cos(t) / t, x)).toBeCloseTo(-(x * Math.sin(x) + Math.cos(x)) / (x * x), 6);
   expect(D((t) => Math.cos(t) / t, PI / 2)).toBeCloseTo(-2 / PI, 6);
-  expect(correctText('derivative of y=frac(cos x, x)')).toBe('-(x sin x + cos x) / x^2');
+  expect(correctText('derivative of y=frac(cos(x), x)')).toBe('-(x sin(x) + cos(x)) / x^2');
   // cot x
   for (const x of xs) {
     expect(D(cot, x)).toBeCloseTo(-(cosec(x) ** 2), 5);
@@ -348,7 +349,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // vertical tangent, chain rule for rates
   expect(correctText('vertical tangent at one point')).toBe('dx/dy = 0');
   expect(correctText('rate at which V changes with time')).toBe('dV/dh * dh/dt');
-  expect(correctText('differentiation of y=sin(x^2) cos x')).toBe('The product rule, with the chain rule to differentiate sin(x^2)');
+  expect(correctText('differentiation of y=sin(x^2) cos(x)')).toBe('The product rule, with the chain rule to differentiate sin(x^2)');
   // 2x/(x^2+1) is the derivative of ln(x^2+1)
   for (const x of xs) {
     expect(D((t) => ln(t * t + 1), x)).toBeCloseTo((2 * x) / (x * x + 1), 6);
@@ -368,7 +369,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(D((t) => t ** 3 * Math.cos(t), PI)).toBeCloseTo(-3 * PI * PI, 4);
   expect((-3 * PI * PI).toFixed(1)).toBe('-29.6');
   expect(-3 * PI * PI * 0 + -3 * PI ** 2 * Math.sin(PI)).toBeCloseTo(0, 9);
-  expect(correctText('Ben says')).toBe('He multiplied the two derivatives. The product rule gives 3x^2 cos x - x^3 sin x');
+  expect(correctText('Ben says')).toBe('He multiplied the two derivatives. The product rule gives 3x^2 cos(x) - x^3 sin(x)');
   // Cam: x/(x+1) is rising: y(0) = 0, y(1) = 0.5, gradient 1/(x+1)^2
   for (const x of xs) expect(D((t) => t / (t + 1), x)).toBeCloseTo(1 / (x + 1) ** 2, 6);
   expect(1 / 2).toBe(0.5);
@@ -390,8 +391,8 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(whys('Ben says')).toContain('-29.6');
   expect(whys('Fay says')).toContain('1/6');
   expect(whys('Dee says')).toContain('1/3');
-  expect(whys('derivative of y=x sin x')).toContain('-pi');
-  expect(whys('derivative of y=frac(cos x, x)')).toContain('-2/pi');
+  expect(whys('derivative of y=x sin(x)')).toContain('-pi');
+  expect(whys('derivative of y=frac(cos(x), x)')).toContain('-2/pi');
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
@@ -566,7 +567,7 @@ const mutants = (k: string): string[] => {
 const WRONG: Record<string, string[]> = {
   'y=(ln x)^3': ['3ln(x^2)/x', '3(ln(x))^2x', '3(lnx)^2x', '3/x(ln(x))^3', '3ln(x)^2/x', '3xln(x)^2', '3(nl(x))^2/x', '(ln(x))^2/3x', 'ln(x)^3/x', '3(ln(x)^2)/x', '3/(x(ln(x))^2)', '3(ln(3x))^2/x', '3(ln(x))^2/x^2', '3(ln(x))^2+x'],
   'y=2 cosec(3x)': ['-6cosec(3x)cot(x)', '-6cosec(3x)cot(3x)x', '-6cos(3x)cot(3x)', '-6sec(3x)tan(3x)', '-6cosec(3x)tan(3x)', '-6ecosec(3x)cot(3x)', '-6cosec(3x)cot3', '-6cosec(x)cot(3x)', '-6cosec(3x)cot(3x)cot(3x)', '-6cosec(3x)/cot(3x)', '-6cosec(3x)+cot(3x)', '-cosec(6x)cot(6x)'],
-  'y=e^(2x) sin x, for': ['e^(2x)(2sin(x)-cos(x))', 'e^(2x)(2cos(x)+sin(x))', 'e^(2x)(2sin(2x)+cos(x))', 'e^(2x)sin(x)(2+cos(x))', 'e^(2x)(2sin(x)+cos(x))x', 'e^(2x)(2nis(x)+cos(x))', 'e^(2x)(2sin(x)cos(x))', '2e^(2x)sin(x)cos(x)', 'e^(2x)(2sin(x)+cos(x))+1', 'e^(x)(2sin(x)+cos(x))', 'e^(2x)(sin(x)+2cos(x))'],
+  'y=e^(2x) sin(x), for': ['e^(2x)(2sin(x)-cos(x))', 'e^(2x)(2cos(x)+sin(x))', 'e^(2x)(2sin(2x)+cos(x))', 'e^(2x)sin(x)(2+cos(x))', 'e^(2x)(2sin(x)+cos(x))x', 'e^(2x)(2nis(x)+cos(x))', 'e^(2x)(2sin(x)cos(x))', '2e^(2x)sin(x)cos(x)', 'e^(2x)(2sin(x)+cos(x))+1', 'e^(x)(2sin(x)+cos(x))', 'e^(2x)(sin(x)+2cos(x))'],
 };
 const NOTEQUAL_OK = new Set<string>();
 
@@ -605,7 +606,7 @@ test('the typed derivative keys accept the usual written forms, and every plausi
   ok('tangent to the curve D at P', ['y=(x-3)/5', 'x/5-3/5', '0.2x-0.6', '1/5(x-3)'], ['y=5x-15', '(x+3)/5', 'x/5']);
   ok('gradient of E is 0', ['pi/6', 'π/6', '1/6pi', '(1/6)pi'], ['5pi/6', '0.524', 'pi/3', 'pi/4']);
   ok('exact y-coordinate of the point on E', ['sqrt(3)', 'sqrt3', '√3'], ['1.732', '3/sqrt(3)', '2sqrt(3)']);
-  ok('y=cosec x at x=frac(pi, 6)', ['-2sqrt(3)', '-2sqrt3', '-2√3', '-sqrt(12)'], ['2sqrt(3)', '-3.46', '-2', '-3sqrt(2)']);
+  ok('y=cosec(x) at x=frac(pi, 6)', ['-2sqrt(3)', '-2sqrt3', '-2√3', '-sqrt(12)'], ['2sqrt(3)', '-3.46', '-2', '-3sqrt(2)']);
   ok('x=y^3+2y', ['1/(3y^2+2)', '1/(2+3y^2)', '1 / (3y^2+2)', '(3y^2+2)^-1', '(3y^2+2)^(-1)'], ['3y^2+2', '1/(3y^2)', '1/3y^2+2']);
   ok('y=frac(x, x^2+4) has two points', ['-2 or 2', '2 or -2', '-2, 2', '2, -2', '-2 and 2'], ['2', '-2', '4', '-2 or 3']);
   ok('Find fg(2)', ['49'], ['13']);
@@ -787,11 +788,11 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).toContain('<h2>Where this goes next</h2>');
   expect((SOURCE.match(/<h2>\d+\. /g) ?? []).length).toBe(8);
   // the Exam style section has at least two mixed-area questions (trigonometric equations, a quadratic, a tangent line, a cone)
-  expect(SOURCE).toMatch(/tan x=-frac\(1, 2\)/);
+  expect(SOURCE).toMatch(/tan\(x\)=-frac\(1, 2\)/);
   expect(SOURCE).toMatch(/quadratic formula/);
   expect(SOURCE).toMatch(/equation of the tangent/);
   // each rule states its condition
-  for (const re of [/v != 0/, /x>0/, /cos x != 0/, /sin x != 0/, /dx, dy\) != 0/, /u in radians/, /both derivatives exist/i, /if n is not a whole number/i]) expect(SOURCE, String(re)).toMatch(re);
+  for (const re of [/v != 0/, /x>0/, /cos\(x\) != 0/, /sin\(x\) != 0/, /dx, dy\) != 0/, /u in radians/, /both derivatives exist/i, /if n is not a whole number/i]) expect(SOURCE, String(re)).toMatch(re);
   // the markers match the syllabus: product and chain [Learn], quotient and sec/cosec/cot [Given], inverse and rates [Rebuild]
   expect(SOURCE).toContain('the {term:chain-rule|chain rule}. <b>[Learn]</b>');
   expect(SOURCE).toContain('the {term:product-rule|product rule}. <b>[Learn]</b>');
@@ -805,9 +806,9 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).toContain('Write down one such function as a single power of e, with no constant added.');
   expect(SOURCE).toContain('The booklet gives these for x.');
   expect(SOURCE).toContain('because {m:frac(du, dx)=3}');
-  expect(SOURCE).toContain('{m:tan x} repeats every {m:pi}');
+  expect(SOURCE).toContain('{m:tan(x)} repeats every {m:pi}');
   expect(SOURCE).toContain('Every derivative of a trigonometric function on this page needs radians.');
-  expect(SOURCE).toContain('which is {m:frac(1, tan x)} wherever {m:tan x} is defined and not 0');
+  expect(SOURCE).toContain('which is {m:frac(1, tan(x))} wherever {m:tan(x)} is defined and not 0');
   expect(SOURCE).toContain('Type it like 4(ln(x))^2/x^2.');
   expect(SOURCE).toContain('{m:20=25 pi*frac(dh, dt)}');
   expect(SOURCE).toContain('or an equivalent form');
@@ -883,4 +884,15 @@ test('the syllabus notes say which boards expect the inverse rule, and the marke
   expect(doc).not.toContain('the product and chain rules; dy/dx');
   expect(doc).toContain('OCR H240 1.07r, Edexcel 7.4 and MEI c15 expect the relation');
   expect(SOURCE).toContain('{m:frac(1, frac(dx, dy))} <b>[Rebuild]</b>');
+});
+
+// Brackets on every trig function (spec 3.3, B5; section 6, Q3 and Q4). The page source and every figure's text
+// (labels, titles and descriptions) write each sin, cos, tan, sec, cosec, cot and their inverses with the angle in
+// brackets, so 3 sin(t) cos(t) is never misread.
+test('every sin, cos, tan, sec, cosec, cot and inverse on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/differentiation-rules.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });

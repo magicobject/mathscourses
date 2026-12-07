@@ -274,11 +274,11 @@ export const FIGURES = {
     seg(p, id, 'asymL', -Math.PI / 2, 2.7, -Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${MINUS}${PIC}/2`, prefer: [-Math.PI / 2, 3.6] });
     tangentAt(p, id, 't1', fn, dfn, Math.PI / 4, 0.5, { cls: 'line', text: `gradient ${ROOT}2`, prefer: [1.2, 1.4] });
     dot(p, id, 'q', Math.PI / 4, Math.SQRT2, `(${PIC}/4, ${ROOT}2)`);
-    tag(p, id, 'eq', 'sec', -1.25, fn(-1.25), 'y = sec x');
+    tag(p, id, 'eq', 'sec', -1.25, fn(-1.25), 'y = sec(x)');
     return finish(p, {
       id,
-      title: 'The curve y = sec x between x = minus pi over 2 and x = pi over 2, with a tangent at (pi over 4, root 2)',
-      desc: 'The branch of y = sec x between two vertical dashed asymptotes at x = -pi/2 and x = pi/2. The curve is U-shaped, with its lowest point (0, 1) on the y-axis, and climbs steeply towards each asymptote. A tangent is drawn at the marked point (pi/4, root 2), where root 2 is about 1.41. It rises with gradient root 2, also about 1.41.',
+      title: 'The curve y = sec(x) between x = minus pi over 2 and x = pi over 2, with a tangent at (pi over 4, root 2)',
+      desc: 'The branch of y = sec(x) between two vertical dashed asymptotes at x = -pi/2 and x = pi/2. The curve is U-shaped, with its lowest point (0, 1) on the y-axis, and climbs steeply towards each asymptote. A tangent is drawn at the marked point (pi/4, root 2), where root 2 is about 1.41. It rises with gradient root 2, also about 1.41.',
     });
   },
 
