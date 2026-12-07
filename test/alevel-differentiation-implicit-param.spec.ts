@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 const ROOT = join(__dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'differentiation-implicit-param.html'), 'utf8');
@@ -269,7 +270,7 @@ test('every typed answer is recomputed, and each wrong answer is the slip its me
     { typed: 3 * 1 - 2, says: /That is frac\(dy, dt\) at t=1/ },
   ]);
   const slopeTrig = gradParametric((t) => 4 * Math.cos(t), (t) => 3 * Math.sin(t), PI / 4);
-  number('x=4 cos t', slopeTrig, [
+  number('x=4 cos(t)', slopeTrig, [
     { typed: -slopeTrig, says: /lost the minus sign/ },
     { typed: (-4 * Math.sin(PI / 4)) / (3 * Math.cos(PI / 4)), says: /divided frac\(dx, dt\) by frac\(dy, dt\)/ },
   ]);
@@ -764,4 +765,15 @@ test('the page at its own address: the built page has its figures, its answer bo
   await first.locator('.q-input').fill('6(2x-5)^2');
   await first.locator('.btn-check').click();
   await expect(first).toHaveClass(/q-correct/);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot, and each arcsin, arccos and arctan, with its angle in brackets, so
+// 3 sin(t) cos(t) is never misread.
+test('every sin, cos, tan, sec, cosec, cot and arc function on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/differentiation-implicit-param.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });

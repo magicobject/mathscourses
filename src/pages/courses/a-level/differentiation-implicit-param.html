@@ -84,7 +84,7 @@
         <li>To differentiate a term in y with respect to x, differentiate it as if y were the variable, then multiply by {m:frac(dy, dx)}.</li>
         <li>{m:frac(d, dx)(y^n)=n y^(n-1) frac(dy, dx)}</li>
         <li>{m:frac(d, dx)(ln y)=frac(1, y) frac(dy, dx)} and {m:frac(d, dx)(e^y)=e^y frac(dy, dx)}</li>
-        <li>{m:frac(d, dx)(sin y)=cos y frac(dy, dx)}, with y in radians.</li>
+        <li>{m:frac(d, dx)(sin(y))=cos(y) frac(dy, dx)}, with y in radians.</li>
         <li>A term in x alone is differentiated as usual, with no {m:frac(dy, dx)}. A number on its own differentiates to 0.</li>
         <li>Differentiate both sides of the equation with respect to x. Then solve for {m:frac(dy, dx)}.</li>
       </ul>
@@ -373,11 +373,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: sine and cosine</h3>
-      <p>Find {m:frac(dy, dx)} for {m:x=3 cos t}, {m:y=2 sin t}, and its value at {m:t=frac(pi, 4)}.</p>
+      <p>Find {m:frac(dy, dx)} for {m:x=3 cos(t)}, {m:y=2 sin(t)}, and its value at {m:t=frac(pi, 4)}.</p>
       <ol class="steps">
-        <li>{m:frac(dx, dt)=-3 sin t} and {m:frac(dy, dt)=2 cos t}. The derivative of cosine has a minus sign.</li>
-        <li>{m:frac(dy, dx)=frac(2 cos t, -3 sin t)=-frac(2, 3) cot t}.</li>
-        <li>At {m:t=frac(pi, 4)}, {m:cot t=1}, so {m:frac(dy, dx)=-frac(2, 3)}.</li>
+        <li>{m:frac(dx, dt)=-3 sin(t)} and {m:frac(dy, dt)=2 cos(t)}. The derivative of cosine has a minus sign.</li>
+        <li>{m:frac(dy, dx)=frac(2 cos(t), -3 sin(t))=-frac(2, 3) cot(t)}.</li>
+        <li>At {m:t=frac(pi, 4)}, {m:cot(t)=1}, so {m:frac(dy, dx)=-frac(2, 3)}.</li>
       </ol>
       <!-- No figure: the next lesson draws a curve with its tangent. The angle is in radians. -->
     </div>
@@ -424,10 +424,10 @@
       <div class="solution"><p>{m:frac(dy, dx)=frac(dy, dt)*frac(dt, dx)} and {m:frac(dt, dx)=frac(1, dx/dt)}. So {m:frac(dy, dx)=frac(dy/dt, dx/dt)}.</p></div>
     </div>
     <div class="q" data-answers="-3/4;-0.75" data-mode="value">
-      <p class="qtext">A curve has {m:x=4 cos t} and {m:y=3 sin t}. Find {m:frac(dy, dx)} at the point where {m:t=frac(pi, 4)}. Angles are in radians. Type it like 2/5.</p>
-      <ol class="ladder"><li>The derivative of {m:cos t} is {m:-sin t}. The derivative of {m:sin t} is {m:cos t}.</li><li>At {m:t=frac(pi, 4)}, sine and cosine have the same value.</li></ol>
-      <ul class="wrong"><li data-if="3/4;0.75">You lost the minus sign in the derivative of {m:cos t}, which is {m:-sin t}.</li><li data-if="-4/3">You divided {m:frac(dx, dt)} by {m:frac(dy, dt)}. The derivative of y goes in the numerator.</li></ul>
-      <div class="solution"><p>{m:frac(dx, dt)=-4 sin t} and {m:frac(dy, dt)=3 cos t}. So {m:frac(dy, dx)=-frac(3 cos t, 4 sin t)}. At {m:t=frac(pi, 4)}, {m:cos t=sin t}, so {m:frac(dy, dx)=-frac(3, 4)}.</p></div>
+      <p class="qtext">A curve has {m:x=4 cos(t)} and {m:y=3 sin(t)}. Find {m:frac(dy, dx)} at the point where {m:t=frac(pi, 4)}. Angles are in radians. Type it like 2/5.</p>
+      <ol class="ladder"><li>The derivative of {m:cos(t)} is {m:-sin(t)}. The derivative of {m:sin(t)} is {m:cos(t)}.</li><li>At {m:t=frac(pi, 4)}, sine and cosine have the same value.</li></ol>
+      <ul class="wrong"><li data-if="3/4;0.75">You lost the minus sign in the derivative of {m:cos(t)}, which is {m:-sin(t)}.</li><li data-if="-4/3">You divided {m:frac(dx, dt)} by {m:frac(dy, dt)}. The derivative of y goes in the numerator.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=-4 sin(t)} and {m:frac(dy, dt)=3 cos(t)}. So {m:frac(dy, dx)=-frac(3 cos(t), 4 sin(t))}. At {m:t=frac(pi, 4)}, {m:cos(t)=sin(t)}, so {m:frac(dy, dx)=-frac(3, 4)}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">A curve has {m:x=ln t} and {m:y=t^2}, for {m:t>0}. Find {m:frac(dy, dx)} at the point where {m:t=2}. Type only the number.</p>
