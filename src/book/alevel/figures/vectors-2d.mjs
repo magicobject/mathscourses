@@ -204,9 +204,9 @@ export const FIGURES = {
     guide(p, dx, 0, dx, dy);
     arc(p, 0, 0, 1.4, 0, 40);
     p.text(1.7, 0.35, `40${DEG}`, { anchor: 'start', dx: 8 });
-    p.text(4.6, 0, `8 cos 40${DEG}`, { dy: -14 });
-    p.text(dx, dy / 2, `8 sin 40${DEG}`, { anchor: 'start', dx: 14, dy: 8 });
-    return finish(p, { id: 'vectors-2d-flip', title: 'From magnitude and direction to components', desc: 'An arrow of length 8 leaves the origin at 40 degrees above the x-axis. Dashed lines make a right-angled triangle. The side along the x-axis is labelled 8 cos 40 degrees, and the upright side is labelled 8 sin 40 degrees.' });
+    p.text(4.6, 0, `8 cos(40${DEG})`, { dy: -14 });
+    p.text(dx, dy / 2, `8 sin(40${DEG})`, { anchor: 'start', dx: 14, dy: 8 });
+    return finish(p, { id: 'vectors-2d-flip', title: 'From magnitude and direction to components', desc: 'An arrow of length 8 leaves the origin at 40 degrees above the x-axis. Dashed lines make a right-angled triangle. The side along the x-axis is labelled 8 cos(40°), and the upright side is labelled 8 sin(40°).' });
   },
 
   // ---- question figures (they must not give the answer away) ----
