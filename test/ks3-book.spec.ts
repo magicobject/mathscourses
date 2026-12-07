@@ -821,6 +821,9 @@ test('hub cards show "Unit N" beside the strand word, and the entry check leads 
 test('hub on a 320px phone: the Year chips come first, the filter is one "Filter by strand" disclosure, and the cards start on or near the first screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/courses/ks3/');
+  // A deliberately wide font, as the other 320px tests use: Linux CI falls back to a wider font than Windows, and the first
+  // card sat 750px down there while it passed locally.
+  await page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
   const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!.y;
   expect(await top('.ks3-years')).toBeLessThan(await top('.ks3-tools-bar'));
   expect(await top('.ks3-tools-bar')).toBeLessThan(await top('.ks3-year'));
