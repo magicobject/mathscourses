@@ -21,7 +21,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { testScopeFor } from './test-scope.mjs';
 import { isLockAbandoned, releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
-import { fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
+import { filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
 
 const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
 const lockDir = join(gitCommonDir, 'wm-test-lock');
@@ -63,8 +63,14 @@ if (course === 'docs') {
 }
 
 const markerPath = passedMarkerPathFor(worktreeRoot);
-const fingerprint = fingerprintWorkTree(worktreeRoot);
-if (hasAlreadyPassed(markerPath, fingerprint, course)) {
+const filtersOfThisRun = filtersKey(filters);
+let fingerprint = null; // null: the state could not be fingerprinted, so it counts as not passed and nothing is recorded
+try {
+  fingerprint = fingerprintWorkTree(worktreeRoot);
+} catch (error) {
+  console.log(`test:changed: could not fingerprint the working tree (${error instanceof Error ? error.message : error}); running the tests.`);
+}
+if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, course, filtersOfThisRun)) {
   console.log(`test:changed: this exact commit and working tree already passed (${course} scope); not running again.`);
   process.exit(0);
 }
@@ -78,4 +84,4 @@ if (course === 'all') {
   sh(`node --test ${scope.unitTests}`);
   sh(`npx playwright test ${filters.join(' ')}`);
 }
-recordPassed(markerPath, fingerprint, course);
+if (fingerprint !== null) recordPassed(markerPath, fingerprint, course, filtersOfThisRun);

@@ -26,40 +26,53 @@ const gitOutput = (worktreeRoot, args) => execFileSync('git', args, { cwd: workt
 
 /**
  * A hash of this worktree's exact state: the current commit, the uncommitted changes to tracked files, and the name
- * and content of every untracked file that git does not ignore.
+ * and content of every untracked file that git does not ignore. Throws when an untracked file cannot be read (other
+ * than because it has just been deleted). `readFile` is a seam for tests.
  */
-export function fingerprintWorkTree(worktreeRoot) {
+export function fingerprintWorkTree(worktreeRoot, { readFile = readFileSync } = {}) {
   const hash = createHash('sha256');
   hash.update(gitOutput(worktreeRoot, ['rev-parse', 'HEAD']));
   hash.update(gitOutput(worktreeRoot, ['diff', 'HEAD', '--binary']));
   const untrackedPaths = gitOutput(worktreeRoot, ['ls-files', '--others', '--exclude-standard', '-z']).toString('utf8').split('\0').filter(Boolean).sort();
   for (const untrackedPath of untrackedPaths) {
     hash.update(`\0${untrackedPath}\0`);
-    try { hash.update(readFileSync(join(worktreeRoot, untrackedPath))); } catch { /* deleted while hashing: the next run sees it */ }
+    try {
+      hash.update(readFile(join(worktreeRoot, untrackedPath)));
+    } catch (error) {
+      // A file deleted while hashing is fine (the next run sees it). Any other error (a folder, no permission) means the
+      // state cannot be fingerprinted, so throw: the caller then treats the state as not passed and runs the tests.
+      if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+    }
   }
   return hash.digest('hex');
 }
 
-/** The last recorded pass as `{ fingerprint, course }`, or null when there is none or the file is unreadable. */
+/** The last recorded pass as `{ fingerprint, course, filters }`, or null when there is none or the file is unreadable. */
 export function readPassedMarker(markerPath) {
   try {
     const marker = JSON.parse(readFileSync(markerPath, 'utf8'));
-    return typeof marker?.fingerprint === 'string' && typeof marker?.course === 'string' ? marker : null;
+    return typeof marker?.fingerprint === 'string' && typeof marker?.course === 'string' && typeof marker?.filters === 'string' ? marker : null;
   } catch {
     return null;
   }
 }
 
-export function recordPassed(markerPath, fingerprint, course) {
+/** `filters` is the run's Playwright filters (see filtersKey), so a pass for some specs is not taken for others. */
+export function recordPassed(markerPath, fingerprint, course, filters = '') {
   mkdirSync(join(markerPath, '..'), { recursive: true });
-  writeFileSync(markerPath, JSON.stringify({ fingerprint, course }));
+  writeFileSync(markerPath, JSON.stringify({ fingerprint, course, filters }));
 }
 
+/** The Playwright filters of a run as one comparable string (their order does not matter). */
+export const filtersKey = (filters) => [...filters].sort().join(' ');
+
 /**
- * True when this exact state has already passed a run that covered at least this scope: the same course, or the
- * full suite ('all'), which covers every narrower scope.
+ * True when this exact state has already passed a run that covered at least this scope: the full suite ('all'), which
+ * covers every narrower scope, or the same course with exactly the same Playwright filters (an A-level run's filters
+ * depend on which topics changed).
  */
-export function hasAlreadyPassed(markerPath, fingerprint, course) {
+export function hasAlreadyPassed(markerPath, fingerprint, course, filters = '') {
   const marker = readPassedMarker(markerPath);
-  return marker !== null && marker.fingerprint === fingerprint && (marker.course === course || marker.course === 'all');
+  if (marker === null || marker.fingerprint !== fingerprint) return false;
+  return marker.course === 'all' || (marker.course === course && marker.filters === filters);
 }

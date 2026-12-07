@@ -3,10 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, readPassedMarker, recordPassed } from '../scripts/test-run-state.mjs';
+import { filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, readPassedMarker, recordPassed } from '../scripts/test-run-state.mjs';
 
 const git = (cwd, ...args) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', ...args], { cwd, stdio: 'pipe' });
 
@@ -74,4 +74,33 @@ test('a damaged marker file counts as no pass', () => withScratchRepo((root) => 
   writeFileSync(markerPath, '{not json');
   assert.equal(readPassedMarker(markerPath), null);
   assert.equal(hasAlreadyPassed(markerPath, 'state-a', 'all'), false);
+}));
+
+test('the same state and course with different Playwright filters has not passed; the same filters have', () => withScratchRepo((root) => {
+  const markerPath = passedMarkerPathFor(root);
+  const modulusFilters = filtersKey(['test/alevel-modulus.spec.ts', 'test/alevel-book.spec.ts']);
+  const sequencesFilters = filtersKey(['test/alevel-sequences.spec.ts', 'test/alevel-book.spec.ts']);
+  recordPassed(markerPath, 'state-a', 'alevel', modulusFilters);
+  assert.equal(hasAlreadyPassed(markerPath, 'state-a', 'alevel', modulusFilters), true);
+  assert.equal(hasAlreadyPassed(markerPath, 'state-a', 'alevel', filtersKey(['test/alevel-book.spec.ts', 'test/alevel-modulus.spec.ts'])), true, 'order does not matter');
+  assert.equal(hasAlreadyPassed(markerPath, 'state-a', 'alevel', sequencesFilters), false);
+  recordPassed(markerPath, 'state-a', 'all');
+  assert.equal(hasAlreadyPassed(markerPath, 'state-a', 'alevel', sequencesFilters), true, 'a full pass covers any filters');
+}));
+
+test('a marker written without filters (an older marker) counts as no pass', () => withScratchRepo((root) => {
+  const markerPath = passedMarkerPathFor(root);
+  recordPassed(markerPath, 'state-a', 'ks2');
+  writeFileSync(markerPath, JSON.stringify({ fingerprint: 'state-a', course: 'ks2' }));
+  assert.equal(hasAlreadyPassed(markerPath, 'state-a', 'ks2'), false);
+}));
+
+test('an untracked file that cannot be read makes the fingerprint throw; one deleted while hashing does not', () => withScratchRepo((root) => {
+  const untrackedPath = join(root, 'untracked.txt');
+  writeFileSync(untrackedPath, 'x');
+  const failWith = (code) => () => { throw Object.assign(new Error(`${code}: cannot read`), { code }); };
+  assert.throws(() => fingerprintWorkTree(root, { readFile: failWith('EISDIR') }), /EISDIR/);
+  assert.throws(() => fingerprintWorkTree(root, { readFile: failWith('EACCES') }), /EACCES/);
+  assert.doesNotThrow(() => fingerprintWorkTree(root, { readFile: failWith('ENOENT') }));
+  assert.doesNotThrow(() => fingerprintWorkTree(root, { readFile: readFileSync }));
 }));
