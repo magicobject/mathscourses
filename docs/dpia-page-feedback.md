@@ -1,6 +1,6 @@
 # Data protection impact assessment (DPIA): "Tell us about this page" feedback form and quick rating
 
-Status: DRAFT, pre-filled on 7 Dec 2026 from what the repo already settles. Seven questions remain for the owner (next section). Once he answers them and signs section 10, the form can go live (spec AC41). Prepared 3 Dec 2026 by the business analyst.
+Status: DRAFT, ready to sign. Pre-filled on 7 Dec 2026 from what the repo settles; the owner answered the seven questions on 7 Dec 2026 (next section). Once he signs section 10, and the security-engineer's release conditions are met, the form can go live (spec AC41). Prepared 3 Dec 2026 by the business analyst.
 
 The form and the quick rating are now built and tested. They are switched off by a code gate (`FEEDBACK_SENDING_APPROVED` is `false` in `worker/go-live-gate.ts`) and the Worker secrets are not set, until the security review passes (`CLAUDE.md`). Signing this DPIA is one of the release conditions. Others are the security-engineer's release check, and onboarding `mathscourses.uk` for sending in Cloudflare Email (a DNS change that stays the owner's).
 
@@ -12,9 +12,20 @@ Release rule (spec AC41): the feedback form is not released until this is signed
 
 ---
 
-## What the owner still needs to decide
+## The owner's answers (7 Dec 2026)
 
-Seven questions. Each can be answered in a few words.
+1. **Cloudflare:** yes. The data processing terms are accepted and the owner is content with where Cloudflare processes the data.
+2. **Mailbox:** yes, agreed. Notes arrive in the same Gmail mailbox he replies from, two-step sign-in is on, and the deletion log is a private note kept outside this repo with no note text in it.
+3. **Safeguarding:** information may be passed on to the police. The inbox is checked weekly. (See section 8 for how this is applied, and the open point on keeping the note.)
+4. **Outside advice:** no. Nobody else reads this before release, and no data protection officer is appointed.
+5. **Personal-details screen:** yes. It is enough for release, and the owner accepts what is left.
+6. **Volume:** at most 200 notes a day (the cap). UK-mainly remains an assumption.
+7. **Review:** in 12 months, by 7 Dec 2027.
+
+The questions as they were asked are kept below for the record.
+
+### The questions as asked
+
 
 1. **Cloudflare.** Have you accepted Cloudflare's data processing terms in your account, and are you content with where it processes the site's data? (Cloudflare is the processor. I have not checked the account, the date, the processing locations or the transfer mechanism, and the repo does not say.) Suggested: none; this is a look in your Cloudflare account. *Sections 2.1, 2.4, 4.4, 6 (risk 5), 11.*
 2. **Your mailbox.** Is the address that receives notes (the `FEEDBACK_TO` secret) the same Gmail mailbox you reply from? Is two-step sign-in on? Where will the deletion log live (section 6a, step 5)? Suggested for the log: a private note kept outside this repo, with no note text in it. *Sections 2.1, 6 (risk 4), 6a, 11.*
@@ -235,7 +246,12 @@ A child might type something in the box that shows they or someone else is at ri
 5. **How quickly would you see such a note?** An inbox checked weekly is a long delay for something urgent. Options: a daily check, or a subject-line flag (not possible without automatic detection, which the spec leaves out). **[Owner to decide: question 3]**
 6. **Do you want a safeguarding or legal adviser to look at this before release?** **[Owner to decide: question 4]**
 
-Until the owner decides, this risk (risk 2) stays High and the DPIA should not be signed as complete.
+**Owner's answer (7 Dec 2026):** information that shows a child may be at risk may be passed on to the police. The inbox is checked weekly. So:
+- A note that discloses a concern is the one exception to the delete-at-once rule: it may be kept only as long as it takes to pass it to the police, then deleted, with a line in the deletion log (no note text).
+- No adviser review before release (question 4).
+- A weekly check means a concern could wait up to a week before anyone sees it. The form already tells a pupil to tell a trusted grown-up and names Childline, so the form is not presented as a way to get urgent help.
+
+With this answer, risk 2 is reduced to **Medium** (proposed, confirmed by the owner's signature).
 
 ---
 
@@ -265,9 +281,9 @@ The ICO's Age appropriate design code (the Children's code) has 15 standards. It
 
 ## 10. Overall residual risk and sign-off
 
-Residual risk once every measure is built and tested: **Low to Medium**, except risk 2 (safeguarding), which stays **High** until the owner answers question 3.
+Residual risk once every measure is built and tested: **Low to Medium**, including risk 2 (safeguarding), now Medium on the owner's answer to question 3 (section 8). No residual risk is High.
 
-If any residual risk stays High, the ICO's guidance is that you must consult the ICO before starting. Whether that applies is part of **question 4**; I have not checked the ICO's guidance.
+If any residual risk stays High, the ICO's guidance is that you must consult the ICO before starting. None does, so no consultation is planned (owner's answer to question 4, 7 Dec 2026).
 
 By signing, the owner confirms the items marked "(proposed)", the privacy wording in section 7, and the "Accepted?" column in section 6.
 
@@ -275,11 +291,11 @@ By signing, the owner confirms the items marked "(proposed)", the privacy wordin
 |---|---|---|---|
 | Measures approved by | to complete | | |
 | Residual risks approved by | to complete | | |
-| Data protection officer advice (if any) | to complete (question 4) | | |
-| Consultation outcome | to complete (question 4) | | |
+| Data protection officer advice (if any) | None: no DPO appointed (question 4) | 7 Dec 2026 | |
+| Consultation outcome | None sought (question 4) | 7 Dec 2026 | |
 | Security-architect review (design) | Round 2 PASS, 3 Dec 2026 (form). Round 3 PASS, 3 Dec 2026 (quick rating), subject to A5 to A10, now written into the spec. Design PASS for the personal-details screen, 4 Dec 2026. | 3 and 4 Dec 2026 | |
-| Security-engineer release check | Pending | | |
-| This DPIA will be reviewed | The owner to set a date (question 7) | | |
+| Security-engineer release check | BLOCK, 7 Dec 2026: code passes; release waits on this DPIA being signed and the privacy-page sentence following the switch. | 7 Dec 2026 | |
+| This DPIA will be reviewed | By 7 Dec 2027 (question 7) | 7 Dec 2026 | |
 
 Review again when: the retention period changes, anyone else may read notes, a new processor is added, the quick rating or the form changes what it collects, or a note is ever mishandled.
 
