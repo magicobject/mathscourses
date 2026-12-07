@@ -31,7 +31,7 @@ export const FIGURES = {
     return diagram.svg({
       id: 'de-moivre-find-power',
       title: 'An Argand diagram with one point labelled z',
-      desc: `${axesDescription([-4, 4], [-4, 4])} One point is marked and labelled z.`,
+      desc: `${axesDescription([-4, 4], [-4, 4])} One point is marked and labelled z, at the point (-2, 2).`,
     });
   },
 };
