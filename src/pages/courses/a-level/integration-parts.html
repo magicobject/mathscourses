@@ -92,12 +92,12 @@
     </div>
     <div class="worked">
       <h3>Worked example: a power of x times a cosine</h3>
-      <p>Find {m:int() x cos x dx}.</p>
+      <p>Find {m:int() x cos(x) dx}.</p>
       <ol class="steps">
-        <li>Take {m:u=x} and {m:frac(dv, dx)=cos x}. Then {m:frac(du, dx)=1} and {m:v=sin x}.</li>
-        <li>The formula gives {m:int() x cos x dx=x sin x-int() sin x dx}.</li>
-        <li>The integral of {m:sin x} is {m:-cos x}, so the new integral is {m:-(-cos x)=+cos x}. The integral is {m:x sin x+cos x+c}.</li>
-        <li>Check: the derivative of {m:x sin x+cos x} is {m:sin x+x cos x-sin x=x cos x}.</li>
+        <li>Take {m:u=x} and {m:frac(dv, dx)=cos(x)}. Then {m:frac(du, dx)=1} and {m:v=sin(x)}.</li>
+        <li>The formula gives {m:int() x cos(x) dx=x sin(x)-int() sin(x) dx}.</li>
+        <li>The integral of {m:sin(x)} is {m:-cos(x)}, so the new integral is {m:-(-cos(x))=+cos(x)}. The integral is {m:x sin(x)+cos(x)+c}.</li>
+        <li>Check: the derivative of {m:x sin(x)+cos(x)} is {m:sin(x)+x cos(x)-sin(x)=x cos(x)}.</li>
       </ol>
       <!-- No figure: this is a method with no natural picture. -->
     </div>
@@ -124,13 +124,13 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find {m:int() x sin x dx}.</p>
+      <p>Find {m:int() x sin(x) dx}.</p>
       <ol class="steps">
-        <li>Take {m:u=x} and {m:frac(dv, dx)=sin x}. Then {m:frac(du, dx)=}<span class="blank" data-answers="1">___</span>.</li>
-        <li>Integrating {m:sin x} gives {m:v=}<span class="blank" data-answers="-cos(x);-cosx;-cos x" data-mode="exact">___</span>.</li>
-        <li>The formula gives {m:int() x sin x dx=x(-cos x)-int() (-cos x) dx}. The new integral {m:int() cos x dx} is <span class="blank" data-answers="sin(x);sinx;sin x" data-mode="exact">___</span>.</li>
+        <li>Take {m:u=x} and {m:frac(dv, dx)=sin(x)}. Then {m:frac(du, dx)=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>Integrating {m:sin(x)} gives {m:v=}<span class="blank" data-answers="-cos(x);-cosx;-cos x" data-mode="exact">___</span>.</li>
+        <li>The formula gives {m:int() x sin(x) dx=x(-cos(x))-int() (-cos(x)) dx}. The new integral {m:int() cos(x) dx} is <span class="blank" data-answers="sin(x);sinx;sin x" data-mode="exact">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:int() x sin x dx=-x cos x+sin x+c}. Differentiate it: {m:-cos x+x sin x+cos x=x sin x}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() x sin(x) dx=-x cos(x)+sin(x)+c}. Differentiate it: {m:-cos(x)+x sin(x)+cos(x)=x sin(x)}.</p></details>
     </div>
   </div>
 </section>
@@ -401,11 +401,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: x squared times a sine</h3>
-      <p>Find {m:int() x^2 sin x dx}.</p>
+      <p>Find {m:int() x^2 sin(x) dx}.</p>
       <ol class="steps">
-        <li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=sin x}. Then {m:frac(du, dx)=2x} and {m:v=-cos x}. So {m:int() x^2 sin x dx=-x^2 cos x-int() 2x(-cos x) dx=-x^2 cos x+int() 2x cos x dx}.</li>
-        <li>Round 2, on {m:int() 2x cos x dx}: take {m:u=2x}. Then {m:frac(du, dx)=2} and {m:v=sin x}. So {m:int() 2x cos x dx=2x sin x-int() 2 sin x dx=2x sin x+2 cos x}.</li>
-        <li>So the integral is {m:-x^2 cos x+2x sin x+2 cos x+c}.</li>
+        <li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=sin(x)}. Then {m:frac(du, dx)=2x} and {m:v=-cos(x)}. So {m:int() x^2 sin(x) dx=-x^2 cos(x)-int() 2x(-cos(x)) dx=-x^2 cos(x)+int() 2x cos(x) dx}.</li>
+        <li>Round 2, on {m:int() 2x cos(x) dx}: take {m:u=2x}. Then {m:frac(du, dx)=2} and {m:v=sin(x)}. So {m:int() 2x cos(x) dx=2x sin(x)-int() 2 sin(x) dx=2x sin(x)+2 cos(x)}.</li>
+        <li>So the integral is {m:-x^2 cos(x)+2x sin(x)+2 cos(x)+c}.</li>
       </ol>
       <!-- No figure: this is a method with no natural picture. -->
     </div>
@@ -451,10 +451,10 @@
       <div class="solution"><p>Round 1: {m:int() x^2 e^(3x) dx=frac(1, 3) x^2 e^(3x)-int() frac(2, 3) x e^(3x) dx}. Round 2: {m:int() x e^(3x) dx=frac(1, 3) x e^(3x)-frac(1, 9) e^(3x)}. So the integral is {m:frac(1, 3) x^2 e^(3x)-frac(2, 3)(frac(1, 3) x e^(3x)-frac(1, 9) e^(3x))+c=frac(1, 3) x^2 e^(3x)-frac(2, 9) x e^(3x)+frac(2, 27) e^(3x)+c}.</p></div>
     </div>
     <div class="q" data-answers="x^2sin(x)+2xcos(x)-2sin(x)+c;c+x^2sin(x)+2xcos(x)-2sin(x);x^2sinx+2xcosx-2sinx+c;c+x^2sinx+2xcosx-2sinx;2xcos(x)+x^2sin(x)-2sin(x)+c;c+2xcos(x)+x^2sin(x)-2sin(x);x^2sin(x)-2sin(x)+2xcos(x)+c;c+x^2sin(x)-2sin(x)+2xcos(x)" data-mode="value">
-      <p class="qtext">Find {m:int() x^2 cos x dx}. Include + c. Type it like x^2sin(x)-3x cos(x)+c.</p>
-      <ol class="ladder"><li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=cos x}. The new integral is a multiple of {m:int() x sin x dx}.</li><li>Round 2 integrates {m:sin x}, which brings a minus sign. Then subtract the whole result.</li></ol>
+      <p class="qtext">Find {m:int() x^2 cos(x) dx}. Include + c. Type it like x^2sin(x)-3x cos(x)+c.</p>
+      <ol class="ladder"><li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=cos(x)}. The new integral is a multiple of {m:int() x sin(x) dx}.</li><li>Round 2 integrates {m:sin(x)}, which brings a minus sign. Then subtract the whole result.</li></ol>
       <ul class="wrong"><li data-if="x^2sin(x)+2xcos(x)-2sin(x);x^2sinx+2xcosx-2sinx">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="x^2sin(x)+2xcos(x)+2sin(x)+c;x^2sinx+2xcosx+2sinx+c;c+x^2sin(x)+2xcos(x)+2sin(x)">You did not put the whole result of round 2 in brackets after the minus sign. The minus applies to both of its terms.</li></ul>
-      <div class="solution"><p>Round 1: {m:int() x^2 cos x dx=x^2 sin x-int() 2x sin x dx}. Round 2: {m:int() 2x sin x dx=-2x cos x+2 sin x}. So the integral is {m:x^2 sin x-(-2x cos x+2 sin x)+c=x^2 sin x+2x cos x-2 sin x+c}.</p></div>
+      <div class="solution"><p>Round 1: {m:int() x^2 cos(x) dx=x^2 sin(x)-int() 2x sin(x) dx}. Round 2: {m:int() 2x sin(x) dx=-2x cos(x)+2 sin(x)}. So the integral is {m:x^2 sin(x)-(-2x cos(x)+2 sin(x))+c=x^2 sin(x)+2x cos(x)-2 sin(x)+c}.</p></div>
     </div>
     <div class="q" data-answers="e^x(x^3-3x^2+6x-6)+c;c+e^x(x^3-3x^2+6x-6);(x^3-3x^2+6x-6)e^x+c;c+(x^3-3x^2+6x-6)e^x;x^3e^x-3x^2e^x+6xe^x-6e^x+c;c+x^3e^x-3x^2e^x+6xe^x-6e^x;e^x(6x-6-3x^2+x^3)+c;c+e^x(6x-6-3x^2+x^3)" data-mode="value">
       <p class="qtext">Find {m:int() x^3 e^x dx}. Include + c. Type it like e^x(x^3+x-2)+c.</p>
@@ -478,26 +478,26 @@
   <div class="wrap narrow">
     <h2>5. Definite integrals by parts</h2>
     <p>Most questions give limits. The formula then has a bracket with limits for the {m:u v} part, and limits on the new integral. The limits go into every part, and the final subtraction is always upper minus lower.</p>
-    <p>Where a curve crosses the x-axis, take care with signs. The picture shows the area between {m:y=x sin x} and the axis from 0 to {m:pi}.</p>
-    <figure class="figure-lg">{fig:integration-parts-xsin-area}<figcaption>The curve y = x sin x starts at the origin, rises, and meets the x-axis again at (&pi;, 0). The shaded area is under the curve from x = 0 to x = &pi;. A worked example below finds its value.</figcaption></figure>
+    <p>Where a curve crosses the x-axis, take care with signs. The picture shows the area between {m:y=x sin(x)} and the axis from 0 to {m:pi}.</p>
+    <figure class="figure-lg">{fig:integration-parts-xsin-area}<figcaption>The curve y = x sin(x) starts at the origin, rises, and meets the x-axis again at (&pi;, 0). The shaded area is under the curve from x = 0 to x = &pi;. A worked example below finds its value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> definite integrals by parts.</p>
       <p>{md:int(a, b) u frac(dv, dx) dx=[u v]_a^b-int(a, b) v frac(du, dx) dx}</p>
       <ul class="tick">
         <li>Put the limits into both parts: into {m:u v}, as the value at the upper limit minus the value at the lower limit, and into the new integral. The limits stay the x-limits: you are not changing the variable.</li>
         <li>You may instead find the integral without limits first, with no + c, then put in the limits at the end. Both ways give the same answer.</li>
-        <li>For an exact answer, leave {m:e}, {m:ln} and {m:pi} in the answer, and use {m:e^0=1}, {m:ln 1=0}, {m:e^(ln 2)=2}, {m:sin pi=0}, {m:cos pi=-1}.</li>
+        <li>For an exact answer, leave {m:e}, {m:ln} and {m:pi} in the answer, and use {m:e^0=1}, {m:ln 1=0}, {m:e^(ln 2)=2}, {m:sin(pi)=0}, {m:cos(pi)=-1}.</li>
         <li>A definite integral is a number, which can be negative. Where the curve is below the x-axis, the integral counts that area as negative, and the area itself is positive.</li>
         <li>Check the sign: a curve that is above the axis over the whole range has a positive integral.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: the area in the picture</h3>
-      <p>Find the exact value of {m:int(0, pi) x sin x dx}.</p>
+      <p>Find the exact value of {m:int(0, pi) x sin(x) dx}.</p>
       <ol class="steps">
-        <li>Take {m:u=x} and {m:frac(dv, dx)=sin x}. Then {m:frac(du, dx)=1} and {m:v=-cos x}.</li>
-        <li>The formula gives {m:[-x cos x]_0^pi-int(0, pi) (-cos x) dx=[-x cos x]_0^pi+int(0, pi) cos x dx}.</li>
-        <li>{m:[-x cos x]_0^pi=(-pi cos pi)-0=pi}, because {m:cos pi=-1}. And {m:int(0, pi) cos x dx=[sin x]_0^pi=0-0=0}.</li>
+        <li>Take {m:u=x} and {m:frac(dv, dx)=sin(x)}. Then {m:frac(du, dx)=1} and {m:v=-cos(x)}.</li>
+        <li>The formula gives {m:[-x cos(x)]_0^pi-int(0, pi) (-cos(x)) dx=[-x cos(x)]_0^pi+int(0, pi) cos(x) dx}.</li>
+        <li>{m:[-x cos(x)]_0^pi=(-pi cos(pi))-0=pi}, because {m:cos(pi)=-1}. And {m:int(0, pi) cos(x) dx=[sin(x)]_0^pi=0-0=0}.</li>
         <li>So the integral is {m:pi+0=pi}. The area in the picture is exactly {m:pi}.</li>
       </ol>
       <!-- The figure above shows this area. -->
@@ -526,10 +526,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: a curve below the axis</h3>
-      <p>Find the exact value of {m:int(pi, 2 pi) x sin x dx}, and say what it means for the curve {m:y=x sin x}.</p>
+      <p>Find the exact value of {m:int(pi, 2 pi) x sin(x) dx}, and say what it means for the curve {m:y=x sin(x)}.</p>
       <ol class="steps">
-        <li>From the first example, an integral of {m:x sin x} is {m:F(x)=-x cos x+sin x}.</li>
-        <li>{m:F(2 pi)=-2 pi cos(2 pi)+sin(2 pi)=-2 pi}, because {m:cos(2 pi)=1}. And {m:F(pi)=-pi cos pi+sin pi=pi}.</li>
+        <li>From the first example, an integral of {m:x sin(x)} is {m:F(x)=-x cos(x)+sin(x)}.</li>
+        <li>{m:F(2 pi)=-2 pi cos(2 pi)+sin(2 pi)=-2 pi}, because {m:cos(2 pi)=1}. And {m:F(pi)=-pi cos(pi)+sin(pi)=pi}.</li>
         <li>So the integral is {m:-2 pi-pi=-3 pi}. It is negative because the curve is below the x-axis between {m:pi} and {m:2 pi}.</li>
         <li>The area between the curve and the axis there is {m:3 pi}, a positive number.</li>
       </ol>
@@ -537,13 +537,13 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find the exact value of {m:int(0, frac(pi, 2)) x cos x dx}.</p>
+      <p>Find the exact value of {m:int(0, frac(pi, 2)) x cos(x) dx}.</p>
       <ol class="steps">
-        <li>Take {m:u=x} and {m:frac(dv, dx)=cos x}. Then {m:v=sin x}, and the integral is {m:[x sin x]_0^(pi/2)-int(0, frac(pi, 2)) sin x dx}.</li>
-        <li>{m:[x sin x]_0^(pi/2)=frac(pi, 2)*1-0=}<span class="blank" data-answers="pi/2;(1/2)pi;0.5pi" data-mode="exact">___</span>.</li>
-        <li>{m:int(0, frac(pi, 2)) sin x dx=[-cos x]_0^(pi/2)=0-(-1)=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>Take {m:u=x} and {m:frac(dv, dx)=cos(x)}. Then {m:v=sin(x)}, and the integral is {m:[x sin(x)]_0^(pi/2)-int(0, frac(pi, 2)) sin(x) dx}.</li>
+        <li>{m:[x sin(x)]_0^(pi/2)=frac(pi, 2)*1-0=}<span class="blank" data-answers="pi/2;(1/2)pi;0.5pi" data-mode="exact">___</span>.</li>
+        <li>{m:int(0, frac(pi, 2)) sin(x) dx=[-cos(x)]_0^(pi/2)=0-(-1)=}<span class="blank" data-answers="1">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:int(0, frac(pi, 2)) x cos x dx=frac(pi, 2)-1}, which is about 0.57.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int(0, frac(pi, 2)) x cos(x) dx=frac(pi, 2)-1}, which is about 0.57.</p></details>
     </div>
   </div>
 </section>
@@ -551,10 +551,10 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: definite integrals by parts</h2>
     <div class="q" data-answers="-2" data-mode="value">
-      <p class="qtext">Find the value of {m:int(0, pi) x cos x dx}. Type it as a whole number.</p>
-      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=cos x}. Work out {m:[u v]} between the limits first.</li><li>Then put the limits into the new integral, and subtract it.</li></ol>
+      <p class="qtext">Find the value of {m:int(0, pi) x cos(x) dx}. Type it as a whole number.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=cos(x)}. Work out {m:[u v]} between the limits first.</li><li>Then put the limits into the new integral, and subtract it.</li></ol>
       <ul class="wrong"><li data-if="2">You added the new integral. The formula subtracts it.</li><li data-if="0">You left out the new integral. After {m:[u v]} the formula still subtracts the integral of {m:v frac(du, dx)}.</li></ul>
-      <div class="solution"><p>{m:[x sin x]_0^pi=0-0=0} and {m:int(0, pi) sin x dx=[-cos x]_0^pi=1-(-1)=2}. So the integral is {m:0-2=-2}.</p></div>
+      <div class="solution"><p>{m:[x sin(x)]_0^pi=0-0=0} and {m:int(0, pi) sin(x) dx=[-cos(x)]_0^pi=1-(-1)=2}. So the integral is {m:0-2=-2}.</p></div>
     </div>
     <div class="q" data-answers="(1-ln(2))/2;(1-ln2)/2;1/2-ln(2)/2;1/2-(1/2)ln(2);1/2-ln2/2;0.5-0.5ln(2);0.5-0.5ln2;(1/2)(1-ln(2));(1/2)-(1/2)ln(2)" data-mode="value">
       <p class="qtext">Find the exact value of {m:int(1, 2) frac(ln x, x^2) dx}. Type it like (3-ln(5))/4.</p>
@@ -718,14 +718,14 @@
       <div class="solution"><p>{m:frac(d, dx)((x-1) e^(2x))=1*e^(2x)+(x-1)*2 e^(2x)=e^(2x)+(2x-2) e^(2x)=(2x-1) e^(2x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which function has the derivative {m:x cos x}?</p>
+      <p class="qtext">Which function has the derivative {m:x cos(x)}?</p>
       <ul class="options">
-        <li data-correct>x sin x + cos x</li>
-        <li data-why="Differentiate it: the product rule gives sin x + x cos x, and the derivative of -cos x is sin x. The total has an extra 2 sin x in it.">x sin x - cos x</li>
-        <li data-why="Differentiate it: the product rule gives x sin x + (x^2 / 2) cos x, which is not x cos x.">(x^2 / 2) sin x</li>
+        <li data-correct>x sin(x) + cos(x)</li>
+        <li data-why="Differentiate it: the product rule gives sin(x) + x cos(x), and the derivative of -cos(x) is sin(x). The total has an extra 2 sin(x) in it.">x sin(x) - cos(x)</li>
+        <li data-why="Differentiate it: the product rule gives x sin(x) + (x^2 / 2) cos(x), which is not x cos(x).">(x^2 / 2) sin(x)</li>
       </ul>
-      <ol class="ladder"><li>Differentiate each option with the product rule.</li><li>Compare each result with {m:x cos x}.</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)(x sin x+cos x)=sin x+x cos x-sin x=x cos x}.</p></div>
+      <ol class="ladder"><li>Differentiate each option with the product rule.</li><li>Compare each result with {m:x cos(x)}.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(x sin(x)+cos(x))=sin(x)+x cos(x)-sin(x)=x cos(x)}.</p></div>
     </div>
   </div>
 </section>
@@ -745,14 +745,14 @@
       <div class="solution"><p>{m:int() x e^x dx=x e^x-e^x+c}. Ben integrated x and {m:e^x} one at a time, and there is no rule that does this for a product.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cara says:</b> &ldquo;{m:int() x sin x dx=-x cos x-sin x+c}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Cara says:</b> &ldquo;{m:int() x sin(x) dx=-x cos(x)-sin(x)+c}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>She lost a sign: the new integral is minus (minus cos x), which is plus sin x</li>
-        <li data-why="Then du/dx is cos x and v is x^2/2, and the new integral is harder. Her choice of u was fine.">She should have taken u = sin x</li>
-        <li data-why="Differentiate it: you get -cos x + x sin x - cos x, which is not x sin x.">Nothing: it is correct</li>
+        <li data-correct>She lost a sign: the new integral is minus (minus cos(x)), which is plus sin(x)</li>
+        <li data-why="Then du/dx is cos(x) and v is x^2/2, and the new integral is harder. Her choice of u was fine.">She should have taken u = sin(x)</li>
+        <li data-why="Differentiate it: you get -cos(x) + x sin(x) - cos(x), which is not x sin(x).">Nothing: it is correct</li>
       </ul>
       <ol class="ladder"><li>Write down u, du/dx, dv/dx and v for her working.</li><li>The formula subtracts the new integral, and v is negative.</li></ol>
-      <div class="solution"><p>{m:u=x}, {m:v=-cos x}. The formula gives {m:-x cos x-int() (-cos x) dx=-x cos x+int() cos x dx=-x cos x+sin x+c}.</p></div>
+      <div class="solution"><p>{m:u=x}, {m:v=-cos(x)}. The formula gives {m:-x cos(x)-int() (-cos(x)) dx=-x cos(x)+int() cos(x) dx=-x cos(x)+sin(x)+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> &ldquo;{m:int(1, e) ln x dx=[x ln x-x]_1^e=e ln e-e=0}.&rdquo; What went wrong?</p>
@@ -771,10 +771,10 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="-(x+1)cos(x)+sin(x)+c;c-(x+1)cos(x)+sin(x);sin(x)-(x+1)cos(x)+c;c+sin(x)-(x+1)cos(x);-xcos(x)-cos(x)+sin(x)+c;c-xcos(x)-cos(x)+sin(x);-(x+1)cosx+sinx+c;c-(x+1)cosx+sinx;sinx-(x+1)cosx+c;c+sinx-(x+1)cosx;-xcosx-cosx+sinx+c;c-xcosx-cosx+sinx;sin(x)-xcos(x)-cos(x)+c;c+sin(x)-xcos(x)-cos(x)" data-mode="value">
-      <p class="qtext">Find {m:int() (x+1) sin x dx}. Include + c. Type it like (x+2)sin(x)+cos(x)+c.</p>
-      <ol class="ladder"><li>Take the bracket {m:x+1} as u. Then {m:v=-cos x}.</li><li>The new integral is {m:int() cos x dx}, and the formula subtracts the new integral that comes from a negative v.</li></ol>
+      <p class="qtext">Find {m:int() (x+1) sin(x) dx}. Include + c. Type it like (x+2)sin(x)+cos(x)+c.</p>
+      <ol class="ladder"><li>Take the bracket {m:x+1} as u. Then {m:v=-cos(x)}.</li><li>The new integral is {m:int() cos(x) dx}, and the formula subtracts the new integral that comes from a negative v.</li></ol>
       <ul class="wrong"><li data-if="-(x+1)cos(x)+sin(x);sin(x)-(x+1)cos(x);-xcos(x)-cos(x)+sin(x)">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li><li data-if="-(x+1)cos(x)-sin(x)+c;-xcos(x)-cos(x)-sin(x)+c;c-(x+1)cos(x)-sin(x)">You lost a sign. The formula subtracts the new integral, and v is negative, so the two minus signs make a plus.</li></ul>
-      <div class="solution"><p>{m:u=x+1}, {m:frac(du, dx)=1}, {m:v=-cos x}. The integral is {m:-(x+1) cos x-int() (-cos x) dx=-(x+1) cos x+sin x+c}.</p></div>
+      <div class="solution"><p>{m:u=x+1}, {m:frac(du, dx)=1}, {m:v=-cos(x)}. The integral is {m:-(x+1) cos(x)-int() (-cos(x)) dx=-(x+1) cos(x)+sin(x)+c}.</p></div>
     </div>
     <div class="q" data-answers="-(1/4)e^(-2x)(2x^2+2x+1)+c;c-(1/4)e^(-2x)(2x^2+2x+1);-e^(-2x)(2x^2+2x+1)/4+c;c-e^(-2x)(2x^2+2x+1)/4;-(2x^2+2x+1)e^(-2x)/4+c;c-(2x^2+2x+1)e^(-2x)/4;-(1/2)x^2e^(-2x)-(1/2)xe^(-2x)-(1/4)e^(-2x)+c;c-(1/2)x^2e^(-2x)-(1/2)xe^(-2x)-(1/4)e^(-2x);-x^2e^(-2x)/2-xe^(-2x)/2-e^(-2x)/4+c;c-x^2e^(-2x)/2-xe^(-2x)/2-e^(-2x)/4;-(1/4)(2x^2+2x+1)e^(-2x)+c;c-(1/4)(2x^2+2x+1)e^(-2x)" data-mode="value">
       <p class="qtext">Find {m:int() x^2 e^(-2x) dx}. Include + c. Type it like (1/5)e^(-x)(x^2-3x)+c.</p>
@@ -817,13 +817,13 @@
       </div>
     </div>
     <div class="q" data-answers="pi^2/4-2;(pi^2)/4-2;(pi^2-8)/4;-2+pi^2/4;(1/4)pi^2-2;0.25pi^2-2" data-mode="value" data-marks="6">
-      <p class="qtext"><b>2.</b> [6 marks] The diagram shows the curve D with equation {m:y=x^2 cos x}, for {m:0<=x<=frac(pi, 2)}. The curve meets the x-axis at the point {m:(frac(pi, 2), 0)}. The shaded region R is bounded by D and the x-axis. Find the exact area of R. Type it like pi^2/3-5.</p>
+      <p class="qtext"><b>2.</b> [6 marks] The diagram shows the curve D with equation {m:y=x^2 cos(x)}, for {m:0<=x<=frac(pi, 2)}. The curve meets the x-axis at the point {m:(frac(pi, 2), 0)}. The shaded region R is bounded by D and the x-axis. Find the exact area of R. Type it like pi^2/3-5.</p>
       <figure class="qfig-lg">{fig:integration-parts-q-region-b}</figure>
       <ol class="ladder"><li>The power of x is 2, so the formula is used twice. Take {m:u=x^2} each time.</li><li>Put the whole result of round 2 in brackets after the minus sign. Then put in {m:frac(pi, 2)} and 0.</li></ol>
       <ul class="wrong"><li data-if="pi^2/4+2;(pi^2+8)/4;2+pi^2/4">You did not put the whole result of round 2 in brackets after the minus sign. The minus applies to both of its terms.</li><li data-if="0.467;0.4674;0.47">That is the decimal value. The question asks for an exact answer.</li></ul>
       <div class="solution">
-        <p>Round 1: {m:int() x^2 cos x dx=x^2 sin x-int() 2x sin x dx}. Round 2: {m:int() 2x sin x dx=-2x cos x+2 sin x}. So {m:F(x)=x^2 sin x+2x cos x-2 sin x}. {m:F(frac(pi, 2))=frac(pi^2, 4)+0-2} and {m:F(0)=0}. The area is {m:frac(pi^2, 4)-2}.</p>
-        <ul class="markscheme"><li><b>M1</b> for round 1 with {m:u=x^2} and {m:frac(dv, dx)=cos x}</li><li><b>A1</b> for {m:x^2 sin x-int() 2x sin x dx}</li><li><b>M1</b> for round 2 on {m:int() 2x sin x dx}</li><li><b>A1</b> for {m:F(x)=x^2 sin x+2x cos x-2 sin x}</li><li><b>M1</b> for {m:F(frac(pi, 2))-F(0)}</li><li><b>A1</b> for {m:frac(pi^2, 4)-2}</li></ul>
+        <p>Round 1: {m:int() x^2 cos(x) dx=x^2 sin(x)-int() 2x sin(x) dx}. Round 2: {m:int() 2x sin(x) dx=-2x cos(x)+2 sin(x)}. So {m:F(x)=x^2 sin(x)+2x cos(x)-2 sin(x)}. {m:F(frac(pi, 2))=frac(pi^2, 4)+0-2} and {m:F(0)=0}. The area is {m:frac(pi^2, 4)-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for round 1 with {m:u=x^2} and {m:frac(dv, dx)=cos(x)}</li><li><b>A1</b> for {m:x^2 sin(x)-int() 2x sin(x) dx}</li><li><b>M1</b> for round 2 on {m:int() 2x sin(x) dx}</li><li><b>A1</b> for {m:F(x)=x^2 sin(x)+2x cos(x)-2 sin(x)}</li><li><b>M1</b> for {m:F(frac(pi, 2))-F(0)}</li><li><b>A1</b> for {m:frac(pi^2, 4)-2}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="(2e^3+1)/9;(1+2e^3)/9;2e^3/9+1/9;(1/9)(2e^3+1);(2/9)e^3+1/9" data-mode="value" data-marks="5">
@@ -889,7 +889,7 @@
     <ul class="tick">
       <li><b>Why the formula is true.</b> The product rule says {m:frac(d, dx)(u v)=u frac(dv, dx)+v frac(du, dx)}. Integrating both sides turns the left side into {m:u v}. Moving one integral to the other side gives the formula.</li>
       <li><b>Why v needs no + c.</b> Any antiderivative of {m:frac(dv, dx)} will do. If you add a constant k to v, the extra term {m:k u} from {m:u v} and the extra term {m:k int() frac(du, dx) dx=k u} in the integral cancel.</li>
-      <li><b>Why we choose u to get simpler.</b> The new integral swaps the roles: it differentiates u and integrates {m:frac(dv, dx)}. Differentiating a power of x or {m:ln x} makes it simpler. Integrating {m:e^x}, {m:sin x} or {m:cos x} does not make it harder.</li>
+      <li><b>Why we choose u to get simpler.</b> The new integral swaps the roles: it differentiates u and integrates {m:frac(dv, dx)}. Differentiating a power of x or {m:ln x} makes it simpler. Integrating {m:e^x}, {m:sin(x)} or {m:cos(x)} does not make it harder.</li>
       <li><b>Why the trick for ln x works.</b> {m:ln x} has no integral that earlier rules give, but it has a derivative, {m:frac(1, x)}. Writing {m:ln x=1*ln x} lets parts use that derivative, and the factor {m:x} from v cancels the {m:frac(1, x)}.</li>
       <li><b>Why the rounds stop.</b> Each round differentiates a power of x, which lowers the power by 1. After n rounds the power is gone. A power of {m:ln x} stops the same way, because its derivative has the power lowered by 1.</li>
       <li><b>Why a link means no parts.</b> If one factor is the derivative of the inside of the other, the integrand is the result of a chain rule, so the reverse chain rule undoes it in one step.</li>
@@ -924,7 +924,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Differential equations, separating the variables often leaves an integral such as {m:int() x e^x dx} on one side. In Further Pure, repeated use of parts gives reduction formulae, which find {m:int() x^n e^x dx} for every n at once. Some integrals, such as {m:e^x sin x}, return to themselves after two rounds of parts, and the equation that results is solved for the integral; none of the four specifications this book follows states them. At university, parts is the starting point for Fourier series and for the Gamma function.</p>
+    <p>In Differential equations, separating the variables often leaves an integral such as {m:int() x e^x dx} on one side. In Further Pure, repeated use of parts gives reduction formulae, which find {m:int() x^n e^x dx} for every n at once. Some integrals, such as {m:e^x sin(x)}, return to themselves after two rounds of parts, and the equation that results is solved for the integral; none of the four specifications this book follows states them. At university, parts is the starting point for Fourier series and for the Gamma function.</p>
     <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
     {know-more}
     {unlocks}
