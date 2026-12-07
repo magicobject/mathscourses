@@ -1,6 +1,6 @@
 # Data protection impact assessment (DPIA): "Tell us about this page" feedback form and quick rating
 
-Status: DRAFT, ready to sign. Pre-filled on 7 Dec 2026 from what the repo settles; the owner answered the seven questions on 7 Dec 2026 (next section). Once he signs section 10, and the security-engineer's release conditions are met, the form can go live (spec AC41). Prepared 3 Dec 2026 by the business analyst.
+Status: SIGNED by the owner, 7 Dec 2026. Pre-filled on 7 Dec 2026 from what the repo settles; the owner answered the seven questions on 7 Dec 2026 (next section). Once he signs section 10, and the security-engineer's release conditions are met, the form can go live (spec AC41). Prepared 3 Dec 2026 by the business analyst.
 
 The form and the quick rating are now built and tested. They are switched off by a code gate (`FEEDBACK_SENDING_APPROVED` is `false` in `worker/go-live-gate.ts`) and the Worker secrets are not set, until the security review passes (`CLAUDE.md`). Signing this DPIA is one of the release conditions. Others are the security-engineer's release check, and onboarding `mathscourses.uk` for sending in Cloudflare Email (a DNS change that stays the owner's).
 
@@ -289,8 +289,8 @@ By signing, the owner confirms the items marked "(proposed)", the privacy wordin
 
 | Item | Name and role | Date | Notes |
 |---|---|---|---|
-| Measures approved by | to complete | | |
-| Residual risks approved by | to complete | | |
+| Measures approved by | The owner (controller), approved in chat | 7 Dec 2026 | |
+| Residual risks approved by | The owner (controller), approved in chat | 7 Dec 2026 | |
 | Data protection officer advice (if any) | None: no DPO appointed (question 4) | 7 Dec 2026 | |
 | Consultation outcome | None sought (question 4) | 7 Dec 2026 | |
 | Security-architect review (design) | Round 2 PASS, 3 Dec 2026 (form). Round 3 PASS, 3 Dec 2026 (quick rating), subject to A5 to A10, now written into the spec. Design PASS for the personal-details screen, 4 Dec 2026. | 3 and 4 Dec 2026 | |
