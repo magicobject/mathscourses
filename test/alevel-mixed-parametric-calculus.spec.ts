@@ -1,5 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { loadMixedPage, registerMixedStructureTests, derivative, integral, roots, PI } from './support/mixed-page';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
+
+const ROOT = join(__dirname, '..');
+const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'mixed-parametric-calculus.html'), 'utf8');
 
 // Mixed problems: parametric equations and calculus. Every key and slip is recomputed from the parametric equations
 // (numerical derivatives in t, Simpson's rule, a scan for stationary points, the area of a polygon round the curve).
@@ -84,5 +90,13 @@ test('8 (challenge): x = 3 cos t, y = 2 sin t encloses 6 pi', () => {
   const whole = polygonArea(0, 2 * PI);
   expectKeysToBe(8, whole);
   expectSlip(8, '3pi', polygonArea(0, PI), /above the x-axis only/);
-  expectSlip(8, '12pi', 2 * whole, /integral of sin\^2 t/);
+  expectSlip(8, '12pi', 2 * whole, /integral of sin\^2\(t\)/);
+});
+
+// Brackets on every trig function (spec 3.3, B5, docs/specs/improvements/a-level/trig-identities.md). The page source writes
+// each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 2 sin(t) cos(t) is never misread. This page has no
+// figures, so the page source is the whole check.
+test('every sin, cos, tan, sec, cosec and cot on the page takes its angle in brackets', () => {
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect(unbracketedTrigSnippets(pageSourceWithoutAnswers)).toEqual([]);
 });
