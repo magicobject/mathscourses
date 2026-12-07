@@ -1,14 +1,24 @@
-# Backlog (written 30 Nov 2026)
+# Backlog (written 30 Nov 2026, reprioritised 7 Dec 2026)
 
 Everything still to do, in the order I would do it. "PR" numbers are `magicobject/mathscourses`. Items marked **The owner** need a decision or a merge from the owner. Where something has a plan document, the plan is the detail and this is only the list.
 
-## Next: page feedback form
+## Priority order (owner, 7 Dec 2026)
 
-A collapsed "Tell us about this page" form on every course page (GCSE, A-level, KS3, KS2): the page name is filled in, three prompts (what you like, any problems, how to improve), and the note is emailed to the owner by a Cloudflare Worker on the same site. No name or email is asked for, nothing is stored, no third-party script. Requested by the owner, 3 Dec 2026.
+Work in this order. The numbered sections below hold the detail.
 
-- Spec: [specs/page-feedback-form.md](specs/page-feedback-form.md) (draft, revised 3 Dec 2026 for the security-architect's BLOCK: worldwide cap, page list from the build, no no-JS fallback, same-origin only, fixed logging, DPIA before release).
-- **Gates:** `security-architect` confirms PASS on the revised design **before any build** (this sends children's typed text off the device); `security-engineer` reviews **before release**. The tester checks the acceptance criteria.
-- Needs from the owner: the recipient address (R1), the sending-domain DNS change (R2), the numbers (Q18), the DPIA, the privacy wording, and the open questions in the spec.
+1. **Test suite and repo hygiene** (section 5): stop the Stop hook running the full suite, cap Playwright workers with a quick and a full script, fix the two heaviest tests, make the `?m=` cache-bust token automatic. Local full runs failed or timed out several times on 7 Dec from laptop load; only CI's sharded runs were reliable.
+2. **`gate` as a required status check on `main`** (section 2, item 7): pre-authorised, one setting, do now.
+3. **KS3 backlog** ([ks3-backlog.md](ks3-backlog.md)): the six open items (syllabus check, ux-designer review, fast test tier, build-time lints, shared UI code, first live tool units).
+4. **Further Pure maths check** (section 4): someone other than the author checks the 14 live topics before any new Further topic is built. Then batches 2 to 14.
+5. **A-level Year 2 follow-ups** (section 1, "Known gaps"): small, fill gaps between larger work.
+6. **Answer checker** (section 3).
+7. **New courses and reviews** (bottom of this file): logic, Key Stage 1, and the syllabuses outside England.
+
+Waiting on the owner: the AQA and Edexcel formula booklets checked by hand (section 1); loosening `secret-guard` so only real secret-file names trip it (section 5, item 9); decisions 2 to 6 in section 2 (parked until the full course review).
+
+## Done: page feedback form (live 7 Dec 2026)
+
+The "Tell us about this page" box and the quick rating faces are live on every course page. Security-architect PASS (3 Dec), security-engineer PASS (7 Dec, after the three follow-up notes were fixed in #79), DPIA signed by the owner (7 Dec, #64), code gate opened in #69, Cloudflare secrets set and a real test note received. Still to see: the first daily rating digest after 07:00 UTC on 8 Dec. Spec: [specs/page-feedback-form.md](specs/page-feedback-form.md).
 
 ## 0. In flight
 
@@ -128,3 +138,14 @@ Design an amazing, really engaging KS1 course (Years 1 and 2, ages 5 to 7) for t
 - **Questions for the design:** almost no reading needed (Listen on by default, pictures and spoken instructions); big touch targets; play-based "missions" with characters and stories; concrete, then pictures, then symbols; lots of hands-on tools (counters, ten frames, number tracks, part-whole models, shapes); gentle rewards that celebrate effort and never punish mistakes; short sessions; a grown-up's page for each mission.
 - **Children's data:** the same rules as every course, nothing leaves the device, no accounts, no third-party requests.
 - **Suggested first step:** a one-mission pilot (for example counting to 10 with a ten frame) tested with real children before committing to the whole course.
+
+## Idea: review the maths syllabuses outside England (owner, 7 Dec 2026)
+
+Every course here follows England's National Curriculum (KS1 to KS3) and the English exam boards (GCSE, A level). Review what that leaves out for learners elsewhere in the UK, and recommend what, if anything, to add.
+
+- **Scotland:** Curriculum for Excellence (Early to Fourth levels) and SQA National 5, Higher and Advanced Higher. Different stages, names and content order; National 5 and Higher do not map one-to-one onto GCSE and A level. Recommend: a mapping page, tagged topics, or a separate route.
+- **Wales:** Curriculum for Wales (the Mathematics and Numeracy Area of Learning, progression steps) and the WJEC GCSE Mathematics and Mathematics–Numeracy pair, plus WJEC AS and A level. Check where WJEC differs from the English boards the book already covers.
+- **Northern Ireland:** the NI Curriculum (Key Stages 1 to 3) and CCEA GCSE and A level. Check content and notation differences from the English boards.
+- **A Welsh-language version:** is it worthwhile? Weigh demand (Welsh-medium schools and learners), the cost of translating and keeping two versions in step, recordings (Listen would need Welsh voices, on-device only, under the book's privacy rules), the answer checker's words (units, "and", "or"), glossary and search, and whether a partial version (for example the GCSE book or the KS2 missions first) would be more useful than none. Any translation needs a fluent checker; machine translation alone is not enough for children's maths.
+- **Output:** a short report in `docs/` with a recommendation per nation and a yes, no or "pilot first" on Welsh, for the owner to decide. Facts about each syllabus must come from the official specification documents, with no invented content (the usual rule).
+- **Constraint:** the site stays anonymous. Nothing in the report or any new page may name the owner or link to WrightMaths.
