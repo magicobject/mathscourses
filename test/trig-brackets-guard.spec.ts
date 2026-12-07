@@ -73,3 +73,13 @@ test('the guard checks a function written straight after a number, and a letter 
   expect(unbracketedTrigSnippets('y=7cos t, 2sin x, 9cos&sup2;t, sin²t').length).toBe(4);
   expect(unbracketedTrigSnippets('y=7cos(t), 2sin(x), 9cos&sup2;(t), arcsin(x), Math.sin(x)')).toEqual([]);
 });
+
+// The A-level glossary term figures (src/book/alevel/term-figures/). Each picture is an SVG string whose labels, title
+// and desc are rendered text, so the guard runs on the whole markup. A failure names the figure and the snippet.
+test('every sin, cos, tan, sec, cosec and cot in the A-level term figures takes its angle in brackets', async () => {
+  const { TERM_FIGURES } = await import('../src/book/alevel/term-figures.mjs');
+  const figures = Object.entries(TERM_FIGURES as Record<string, string>);
+  expect(figures.length, 'the A-level term figures are found').toBeGreaterThan(0);
+  const offending = figures.flatMap(([id, svg]) => unbracketedTrigSnippets(svg).map((snippet) => `${id}: "${snippet}"`));
+  expect(offending, 'unbracketed trig functions in A-level term figures').toEqual([]);
+});
