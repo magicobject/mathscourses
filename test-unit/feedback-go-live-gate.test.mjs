@@ -13,8 +13,10 @@ const { handleFeedbackRequest } = await loadWorker('handler');
 const { issueTicket } = await loadWorker('crypto');
 const { makeFakes, makeRequest, TEST_SETTINGS, TEST_PAGE_PATH } = await loadFakes();
 
-test('the shipped gate is closed until the security review is done', () => {
-  assert.equal(FEEDBACK_SENDING_APPROVED, false);
+// Opened 7 Dec 2026: security-engineer release check done (code passed; its conditions were the DPIA, signed 7 Dec,
+// and the privacy line following this flag). The Cloudflare switches still keep it paused until the owner sets them.
+test('the shipped gate is open now the security review and DPIA are done', () => {
+  assert.equal(FEEDBACK_SENDING_APPROVED, true);
 });
 
 test('a closed gate forces both switches off even when the secrets say "true"', () => {
