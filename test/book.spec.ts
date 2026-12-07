@@ -846,14 +846,15 @@ test.describe('the Courses page', () => {
     await expect(page.locator('h1')).toHaveText('Choose a maths course.');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveText('Courses');
-    // A-level Years 1 and 2 are an early preview with one link to its home page. Further Pure is "Coming soon" and has no link.
+    // A-level Years 1 and 2 have one link to their home page. Further Pure is "In progress" with one link to its home page.
     const alevel = page.locator('.card', { hasText: 'A-level Pure Maths, Years 1 and 2' });
     await expect(alevel).toContainText('Complete');
     await expect(alevel).toContainText('Both years are complete');
     await expect(alevel.getByRole('link', { name: /Open the A-level topics/ })).toHaveAttribute('href', 'a-level/');
     const further = page.locator('.card', { hasText: 'Further Pure Maths' });
-    await expect(further).toContainText('Coming soon');
-    await expect(further.getByRole('link')).toHaveCount(0);
+    await expect(further).toContainText('In progress');
+    await expect(further.getByRole('link')).toHaveCount(1);
+    await expect(further.getByRole('link', { name: /Open the Further Pure topics/ })).toHaveAttribute('href', 'further-pure/');
     await expect(alevel).not.toContainText(/Year 2.*coming soon|Open the work in progress/i);
     await expect(page.locator('a[href*="a-level"]')).toHaveCount(1);
     await page.getByRole('link', { name: /Open the GCSE Maths Course/ }).click();
