@@ -95,7 +95,10 @@ test.describe('the Further Pure hub', () => {
     await expect(page.locator('.year-list li a')).toHaveCount(FURTHER_TOPICS.length);
     await expect(page.locator('.year-list li .soon')).toHaveCount(FURTHER_TOPIC_DATA.length - FURTHER_TOPICS.length);
     if (FURTHER_TOPICS.length === 0) await expect(page.locator('.hero')).toContainText('no topic has been written yet');
-    else await expect(page.locator('.hero')).not.toContainText(/no topic has been written|nothing to read/);
+    else {
+      await expect(page.locator('.hero')).not.toContainText(/no topic has been written|nothing to read/);
+      await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /no topics are ready/);
+    }
   });
 
   test('the pyramid names the A-level topics a topic builds on, and the legend names every strand', async ({ page }) => {
