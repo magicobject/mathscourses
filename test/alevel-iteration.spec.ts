@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Iterative methods and Newton-Raphson page that a general test cannot make:
 //   - every typed key is RECOMPUTED here by running the iteration, the Newton-Raphson step or the function it names;
@@ -107,7 +108,7 @@ const CHECKS: Check[] = [
   num('positive fixed point of g(x)=sqrt(2x+3)', posFixed((x) => Math.sqrt(2 * x + 3)), [{ value: -1, says: /g\(-1\)=sqrt\(1\)=1/ }]),
   // 3. staircase and cobweb
   num('frac(2, x_n+1) with x_0=3', rd(iter((x) => 2 / (x + 1), 3, 2)[2], 3), [{ value: iter((x) => 2 / (x + 1), 3, 2)[1], says: /height of the first point/ }]),
-  num('x_(n+1)=cos x_n and x_0=0.5', rd(iter(Math.cos, 0.5, 3)[3], 4), [{ value: rd(iter((x) => Math.cos(x * D), 0.5, 3)[3], 4), says: /degree mode/ }]),
+  num('x_(n+1)=cos(x_n) and x_0=0.5', rd(iter(Math.cos, 0.5, 3)[3], 4), [{ value: rd(iter((x) => Math.cos(x * D), 0.5, 3)[3], 4), says: /degree mode/ }]),
   num('meet at (1, 1) and (4, 4)', rd(iter(gq, 2.5, 80)[80], 6), [{ value: 4, says: /goes left/ }]),
   // 4. converging or diverging
   num('iteration x_(n+1)=frac(x_n^2+4, 5) starts at x_0=3', rd(iter(gq, 3, 3)[3], 3), [{ value: rd(iter(gq, 3, 3)[2], 3), says: /That is x_2/ }]),
@@ -117,7 +118,7 @@ const CHECKS: Check[] = [
   num('x^2-10 with x_0=3', rd(nr((x) => x * x - 10, (x) => 2 * x, 3, 1)[1], 4), [{ value: rd(3 + (3 * 3 - 10) / 6, 4), says: /took away/ }]),
   num('x^3-x^2-3 with x_0=1.5. Work out x_2', nr((x) => x ** 3 - x * x - 3, (x) => 3 * x * x - 2 * x, 1.5, 2)[2], [{ value: nr((x) => x ** 3 - x * x - 3, (x) => 3 * x * x - 2 * x, 1.5, 2)[1], says: /That is x_1/ }]),
   num('e^(2x)-7 with x_0=1', rd(nr((x) => E(2 * x) - 7, (x) => 2 * E(2 * x), 1, 1)[1], 4), [{ value: rd(1 + (E(2) - 7) / (2 * E(2)), 4), says: /added the fraction/ }]),
-  num('3 sin x-x with x_0=2.5', rd(nr((x) => 3 * Math.sin(x) - x, (x) => 3 * Math.cos(x) - 1, 2.5, 1)[1], 4), [{ value: rd(degStep((x) => 3 * Math.sin(x * D) - x, (x) => 3 * Math.cos(x * D) - 1)(2.5), 4), says: /degree mode/ }]),
+  num('3 sin(x)-x with x_0=2.5', rd(nr((x) => 3 * Math.sin(x) - x, (x) => 3 * Math.cos(x) - 1, 2.5, 1)[1], 4), [{ value: rd(degStep((x) => 3 * Math.sin(x * D) - x, (x) => 3 * Math.cos(x * D) - 1)(2.5), 4), says: /degree mode/ }]),
   num('ln x-x+2 with x_0=3', rd(nr((x) => Math.log(x) - x + 2, (x) => 1 / x - 1, 3, 1)[1], 4), [{ value: rd(3 + (Math.log(3) - 1) / (1 / 3 - 1), 4), says: /added the fraction/ }]),
   // 6. failing
   num('x^3-75x+8', Math.max(...solve((x) => 3 * x * x - 75)), [{ value: 25, says: /value of x\^2/ }]),
@@ -138,10 +139,10 @@ const CHECKS: Check[] = [
   num('x^3+5x-3 with x_0=1', rd(nr((x) => x ** 3 + 5 * x - 3, (x) => 3 * x * x + 5, 1, 2)[2], 4), [{ value: nr((x) => x ** 3 + 5 * x - 3, (x) => 3 * x * x + 5, 1, 2)[1], says: /That is x_1/ }]),
   num('frac(1, 2)(x_n+frac(12, x_n))', rd(posFixed((x) => 0.5 * (x + 12 / x)), 3), [{ value: 12, says: /value of L\^2/ }]),
   num('f(x)=x^3-x^2-3 is 1.864', rd(1.8635 ** 3 - 1.8635 ** 2 - 3, 4), [{ value: rd(1.8645 ** 3 - 1.8645 ** 2 - 3, 4), says: /That is f\(1\.8645\)/ }]),
-  num('cos x-2x with x_0=0.5', rd(nr((x) => Math.cos(x) - 2 * x, (x) => -Math.sin(x) - 2, 0.5, 1)[1], 4), [{ value: rd(degStep((x) => Math.cos(x * D) - 2 * x, (x) => -Math.sin(x * D) - 2)(0.5), 4), says: /degree mode/ }]),
+  num('cos(x)-2x with x_0=0.5', rd(nr((x) => Math.cos(x) - 2 * x, (x) => -Math.sin(x) - 2, 0.5, 1)[1], 4), [{ value: rd(degStep((x) => Math.cos(x * D) - 2 * x, (x) => -Math.sin(x * D) - 2)(0.5), 4), says: /degree mode/ }]),
   // exam style
   num('f(x)=x^3-4x-7', rd(iter((x) => cbrt(4 * x + 7), 2, 3)[3], 4), [{ value: rd(iter((x) => cbrt(4 * x + 7), 2, 3)[2], 4), says: /That is x_2/ }]),
-  num('f(x)=2 sin x-x', rd(nr((x) => 2 * Math.sin(x) - x, (x) => 2 * Math.cos(x) - 1, 2, 1)[1], 4), [{ value: rd(2 + (2 * Math.sin(2) - 2) / (2 * Math.cos(2) - 1), 4), says: /added the fraction/ }, { value: rd(2 - (2 * Math.sin(2) - 2) / (2 * Math.cos(2 * D) - 1), 4), says: /f'\(2\) came out as 0\.9988/ }, { value: rd(degStep((x) => 2 * Math.sin(x * D) - x, (x) => 2 * Math.cos(x * D) - 1)(2), 4), says: /in degrees/ }]),
+  num('f(x)=2 sin(x)-x', rd(nr((x) => 2 * Math.sin(x) - x, (x) => 2 * Math.cos(x) - 1, 2, 1)[1], 4), [{ value: rd(2 + (2 * Math.sin(2) - 2) / (2 * Math.cos(2) - 1), 4), says: /added the fraction/ }, { value: rd(2 - (2 * Math.sin(2) - 2) / (2 * Math.cos(2 * D) - 1), 4), says: /f'\(2\) came out as 0\.9988/ }, { value: rd(degStep((x) => 2 * Math.sin(x * D) - x, (x) => 2 * Math.cos(x * D) - 1)(2), 4), says: /in degrees/ }]),
   num('x_(n+1)=1+frac(3, x_n) converges', rd(posFixed((x) => 1 + 3 / x), 3), [{ value: rd(negFixed((x) => 1 + 3 / x), 3), says: /other solution/ }]),
   num('f(x)=ln x+2x-4', rd(Math.log(1.725) + 3.45 - 4, 4), [{ value: rd(Math.log(1.735) + 3.47 - 4, 3), says: /That is f\(1\.735\)/ }]),
   num('f(x)=x^3-12x+5', Math.max(...solve((x) => 3 * x * x - 12)), [{ value: 4, says: /value of x\^2/ }]),
@@ -203,8 +204,8 @@ test('students\' usual typings go through the real answer checker', async () => 
   reject('x_(n+1)=1+frac(2, x_n). The values settle', ['-1', '2 or -1']);
   accept('frac(2, x_n+1) with x_0=3', ['1.333', '1.3330']);
   reject('frac(2, x_n+1) with x_0=3', ['1.33', '4/3 ', '1.334']);
-  accept('x_(n+1)=cos x_n and x_0=0.5', ['0.8027', '0.80270', '.8027']);
-  reject('x_(n+1)=cos x_n and x_0=0.5', ['0.803', '0.9998']);
+  accept('x_(n+1)=cos(x_n) and x_0=0.5', ['0.8027', '0.80270', '.8027']);
+  reject('x_(n+1)=cos(x_n) and x_0=0.5', ['0.803', '0.9998']);
   accept('x^3-6x+1 with x_0=1.5', ['7.667', '7.6670']);
   reject('x^3-6x+1 with x_0=1.5', ['-7.667', '7.67', '-4.667']);
   accept('f(x)=x^3+x-5 is 1.52', ['-0.0077', '\u22120.0077', '-.0077']);
@@ -839,7 +840,7 @@ test('the page has at least 55 questions, a ladder and solution on each, and an 
   expect(examQs.length).toBe(5);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   const text = plain(exam);
-  for (const area of [/x\^3-4x-7/, /2 sin x-x/, /1\+frac\(3, x_n\)/, /ln x\+2x-4/, /x\^3-12x\+5/]) expect(text).toMatch(area);
+  for (const area of [/x\^3-4x-7/, /2 sin\(x\)-x/, /1\+frac\(3, x_n\)/, /ln x\+2x-4/, /x\^3-12x\+5/]) expect(text).toMatch(area);
   // every mark in a scheme is a value that the solution or question contains
   for (const block of examQs) {
     const marks = Number(/data-marks="(\d+)"/.exec(block)![1]);
@@ -874,7 +875,7 @@ test('the new glossary entries state facts that are true', () => {
 test('the "How to type your answers" box gives no number or expression that is the key of a question or one of its slips', () => {
   const box = plain(/<p><b>How to type your answers\.<\/b>([\s\S]*?)<\/p>/.exec(SOURCE)![1]);
   const examples = [...box.matchAll(/(?:as in|such as) (\S+?)[.,]?(?= |$)/g)].map((m) => m[1].replace(/[.,]$/, ''));
-  expect(examples).toEqual(['-2.5', 'x^3', '(x^2+3)/4', '1.3224', 'sin']); // the last is a function name, not a typed example
+  expect(examples).toEqual(['-2.5', 'x^3', '(x^2+3)/4', '1.3224', 'sin(x)']); // the last is a function name, not a typed example
   const used = new Set(questions().flatMap((q) => [...q.answers, ...q.wrongs.flatMap((w) => w.values)]).map((v) => v.replace(/\s+/g, '')));
   for (const e of examples) expect(used.has(e), e).toBe(false);
 });
@@ -923,4 +924,14 @@ test('the zero key is accepted in words, and the MC list of lesson 4 is the iter
   expect(correctText('Which list of values')).toBe(v.join(', '));
   expect(gapsOf(v).map((x) => rd(x, 4))).toEqual([0.8, 0.2483, 0.0694, 0.02]);
   expect(SOURCE).toContain('AQA and OCR A print the Newton');
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 3 sin(t) cos(t) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/iteration.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
