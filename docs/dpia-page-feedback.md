@@ -2,7 +2,7 @@
 
 Status: SIGNED by the owner, 7 Dec 2026. Pre-filled on 7 Dec 2026 from what the repo settles; the owner answered the seven questions on 7 Dec 2026 (next section). Once he signs section 10, and the security-engineer's release conditions are met, the form can go live (spec AC41). Prepared 3 Dec 2026 by the business analyst.
 
-The form and the quick rating are now built and tested. They are switched off by a code gate (`FEEDBACK_SENDING_APPROVED` is `false` in `worker/go-live-gate.ts`) and the Worker secrets are not set, until the security review passes (`CLAUDE.md`). Signing this DPIA is one of the release conditions. Others are the security-engineer's release check, and onboarding `mathscourses.uk` for sending in Cloudflare Email (a DNS change that stays the owner's).
+The form and the quick rating are now built and tested. The code gate (`FEEDBACK_SENDING_APPROVED` in `worker/sending-approved.mjs`) was opened on 7 Dec 2026 after the security-engineer's release check passed and this DPIA was signed. The form stays paused until the owner sets the Worker secrets (`CLAUDE.md`). The last owner steps are those secrets and onboarding `mathscourses.uk` for sending in Cloudflare Email (a DNS change that stays the owner's).
 
 Spec this assesses: `docs/specs/page-feedback-form.md` (security-architect PASS, round 2, 3 Dec 2026). The quick rating (spec section 3.6, AC61 onwards) was PASSED in round 3 (3 Dec 2026), subject to amendments A5 to A10, which are written into the spec. It is included here so this one assessment covers both. If the owner drops the quick rating, delete the lines marked "(rating)".
 
@@ -104,7 +104,7 @@ To learn which pages are wrong, confusing or liked, so the owner can fix and imp
 ## 3. Consultation
 
 - Security-architect review of the design: done (PASS, round 2, 3 Dec 2026 for the form; PASS, round 3, 3 Dec 2026 for the quick rating, subject to A5 to A10, now in the spec; PASS for the personal-details screen design, 4 Dec 2026).
-- Security-engineer check before release: pending.
+- Security-engineer check before release: PASS, 7 Dec 2026 (after a first BLOCK the same day on two conditions, both cleared).
 - Children, parents or teachers asked for their views, and a legal or data-protection adviser: **[Owner to decide: question 4]**. The ICO's code expects the views of children and parents to be considered where practical.
 
 ---
@@ -230,7 +230,7 @@ The built form opens with three plain lines on the same lines: what not to write
 The controller line and the contact route were placeholders on 4 Dec 2026. Both are now filled (`CLAUDE.md`, 5 Dec 2026): the page names the controller, and people can reach the owner through the contact page or the privacy address (section 13). The build fails if either placeholder comes back while the site is live.
 
 Notes:
-- A claim that nothing is kept "on this website" needs the security-engineer's confirmation of what Cloudflare's own logs hold (AC54). The privacy page currently says the note box "is switched off for now"; that line goes when the gate opens.
+- A claim that nothing is kept "on this website" needs the security-engineer's confirmation of what Cloudflare's own logs hold (AC54). The privacy page's note-box line now follows the code gate (`{{FEEDBACK_STATUS}}`, filled at build time).
 - Whether the "remembers that you rated this page" entry on the device needs any wording or legal treatment under cookie and similar-technology rules: I cannot cite this (spec Q21). The privacy page already mentions it in plain words. **[Owner to decide: question 4]**.
 
 ---
@@ -294,7 +294,7 @@ By signing, the owner confirms the items marked "(proposed)", the privacy wordin
 | Data protection officer advice (if any) | None: no DPO appointed (question 4) | 7 Dec 2026 | |
 | Consultation outcome | None sought (question 4) | 7 Dec 2026 | |
 | Security-architect review (design) | Round 2 PASS, 3 Dec 2026 (form). Round 3 PASS, 3 Dec 2026 (quick rating), subject to A5 to A10, now written into the spec. Design PASS for the personal-details screen, 4 Dec 2026. | 3 and 4 Dec 2026 | |
-| Security-engineer release check | BLOCK, 7 Dec 2026: code passes; release waits on this DPIA being signed and the privacy-page sentence following the switch. | 7 Dec 2026 | |
+| Security-engineer release check | BLOCK, 7 Dec 2026 (code passed; waited on this DPIA and the privacy line). PASS, 7 Dec 2026, on the go-live change. | 7 Dec 2026 | |
 | This DPIA will be reviewed | By 7 Dec 2027 (question 7) | 7 Dec 2026 | |
 
 Review again when: the retention period changes, anyone else may read notes, a new processor is added, the quick rating or the form changes what it collects, or a note is ever mishandled.

@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs';
-import { contactRouteHtml, contactStatusHtml, fillContactRoute } from '../scripts/privacy-contact.mjs';
+import { contactRouteHtml, contactStatusHtml, feedbackStatusHtml, fillContactRoute } from '../scripts/privacy-contact.mjs';
 import {
   REQUIRED_PRIVACY_PARTS, assertRequiredPrivacyPartsWhenLive, checkBuiltPrivacyPage, findMissingPrivacyParts, readContactSendingApproved,
 } from '../scripts/privacy-placeholders.mjs';
@@ -117,9 +117,9 @@ test('the route paragraph for each state of the gate', () => {
 });
 
 test('the build fills the route token and fails if the source has none', () => {
-  assert.equal(fillContactRoute('{{CONTACT_STATUS}}<p>x</p>{{CONTACT_ROUTE}}', false), `${contactStatusHtml(false)}<p>x</p>${contactRouteHtml(false)}`);
-  assert.throws(() => fillContactRoute('<p>no token</p>{{CONTACT_STATUS}}'), /no \{\{CONTACT_ROUTE\}\}/);
-  assert.throws(() => fillContactRoute('<p>no token</p>{{CONTACT_ROUTE}}'), /no \{\{CONTACT_STATUS\}\}/);
+  assert.equal(fillContactRoute('{{CONTACT_STATUS}}<p>x</p>{{CONTACT_ROUTE}}{{FEEDBACK_STATUS}}', false, false), `${contactStatusHtml(false)}<p>x</p>${contactRouteHtml(false)}${feedbackStatusHtml(false)}`);
+  assert.throws(() => fillContactRoute('<p>no token</p>{{CONTACT_STATUS}}{{FEEDBACK_STATUS}}'), /no \{\{CONTACT_ROUTE\}\}/);
+  assert.throws(() => fillContactRoute('<p>no token</p>{{CONTACT_ROUTE}}{{FEEDBACK_STATUS}}'), /no \{\{CONTACT_STATUS\}\}/);
   assert.ok(!privacyHtml.includes('{{'), 'no token is left in the built page');
 });
 
@@ -156,4 +156,20 @@ test('the check is applied to the built page when the contact page alone is appr
   assert.equal(readContactSendingApproved(), CONTACT_SENDING_APPROVED);
   assert.doesNotThrow(() => checkBuiltPrivacyPage(root, true));
   assert.doesNotThrow(() => checkBuiltPrivacyPage(root, false));
+});
+
+// ---------- the note box line follows its own gate (security-engineer release check B2, 7 Dec 2026) ----------
+
+test('the privacy page says the note box is off only while its gate is closed', async () => {
+  const { FEEDBACK_SENDING_APPROVED } = await import('../worker/sending-approved.mjs');
+  const offLine = 'switched off for now, so nothing you type there is sent';
+  assert.match(feedbackStatusHtml(false), new RegExp(offLine));
+  assert.doesNotMatch(feedbackStatusHtml(true), new RegExp(offLine));
+  assert.match(feedbackStatusHtml(true), /cannot reply/);
+  const source = '{{CONTACT_ROUTE}}{{CONTACT_STATUS}}{{FEEDBACK_STATUS}}';
+  assert.doesNotMatch(fillContactRoute(source, true, true), new RegExp(offLine));
+  assert.match(fillContactRoute(source, true, false), new RegExp(offLine));
+  assert.throws(() => fillContactRoute('{{CONTACT_ROUTE}}{{CONTACT_STATUS}}', true, true), /FEEDBACK_STATUS/);
+  if (FEEDBACK_SENDING_APPROVED) assert.doesNotMatch(privacyText, new RegExp(offLine));
+  else assert.match(privacyText, new RegExp(offLine));
 });
