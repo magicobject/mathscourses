@@ -15,12 +15,17 @@ async function violations(page: import('@playwright/test').Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-test.describe('the Further Pure book is a hidden preview: linked from nowhere, never indexed', () => {
-  test('no other page links to it, and the sitemap and robots.txt never mention it', async ({ page }) => {
+// The owner's decision (6 Dec 2026): Further Pure is linked, once each, from the Courses page and the A-level home page,
+// as far as it is written. It is still an early preview, so it is never indexed and stays out of the sitemap.
+test.describe('the Further Pure book is an early preview: linked from the Courses and A-level pages only, never indexed', () => {
+  test('only the Courses page and the A-level home page link to it, once each, to its home page; the sitemap and robots.txt never mention it', async ({ page }) => {
     const toBook = 'a[href*="further-pure"], a[href*="further"][href*="courses"]';
+    const linkedFrom: Record<string, string> = { '/courses/': 'further-pure/', '/courses/a-level/': '../further-pure/' };
     for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/404.html' }]) {
       await page.goto(sitePage.path);
-      await expect(page.locator(toBook), `${sitePage.path} links to the Further Pure book`).toHaveCount(0);
+      const expected = linkedFrom[sitePage.path];
+      await expect(page.locator(toBook), `${sitePage.path} links to the Further Pure book`).toHaveCount(expected ? 1 : 0);
+      if (expected) await expect(page.locator(toBook)).toHaveAttribute('href', expected);
     }
     for (const file of ['sitemap.xml', 'robots.txt']) {
       expect(readFileSync(join(PUBLIC, file), 'utf8'), file).not.toMatch(/further/i);
@@ -90,6 +95,10 @@ test.describe('the Further Pure hub', () => {
     await expect(page.locator('.year-list li a')).toHaveCount(FURTHER_TOPICS.length);
     await expect(page.locator('.year-list li .soon')).toHaveCount(FURTHER_TOPIC_DATA.length - FURTHER_TOPICS.length);
     if (FURTHER_TOPICS.length === 0) await expect(page.locator('.hero')).toContainText('no topic has been written yet');
+    else {
+      await expect(page.locator('.hero')).not.toContainText(/no topic has been written|nothing to read/);
+      await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /no topics are ready/);
+    }
   });
 
   test('the pyramid names the A-level topics a topic builds on, and the legend names every strand', async ({ page }) => {
