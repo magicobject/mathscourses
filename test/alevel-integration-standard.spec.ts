@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Integrating standard functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own integrand or equation: an indefinite integral is right when ITS
@@ -194,7 +195,7 @@ const CASES: Case[] = [
   fnc('Differentiate y=e^(3x)-4 cos(2x)', (x) => D((t) => Math.exp(3 * t) - 4 * Math.cos(2 * t), x), XS, [S('3e^(3x)-8sin(2x)', (x) => 3 * Math.exp(3 * x) - 8 * Math.sin(2 * x), /lost a minus sign/), S('e^(3x)+8sin(2x)', (x) => Math.exp(3 * x) + 8 * Math.sin(2 * x), /left out the factor k = 3/), S('3e^(3x)+4sin(2x)', (x) => 3 * Math.exp(3 * x) + 4 * Math.sin(2 * x), /left out the factor k = 2 for the cosine/)]),
   num('Work out int(1, 3) (2x+1) dx', I((x) => 2 * x + 1, 1, 3), [N('14', 3 * 3 + 3 + (1 + 1), /added the two values/), N('-10', -I((x) => 2 * x + 1, 1, 3), /subtracted the wrong way round/)]),
   num('Write ln 14-ln 2 as a single logarithm', ln(14) - ln(2), [N('ln12', ln(14 - 2), /subtracts the numbers inside/)]),
-  fnc('Use cos(2x)=1-2 sin^2 x to write', sin2, XS, [S('(1+cos(2x))/2', cos2, /That is cos\^2 x/), S('1-cos(2x)', (x) => 1 - Math.cos(2 * x), /left out the division by 2/)]),
+  fnc('Use cos(2x)=1-2 sin^2(x) to write', sin2, XS, [S('(1+cos(2x))/2', cos2, /That is cos\^2\(x\)/), S('1-cos(2x)', (x) => 1 - Math.cos(2 * x), /left out the division by 2/)]),
   // ----- lesson 1: e^(kx) -----
   anti('Find int() 12e^(4x) dx', (x) => 12 * Math.exp(4 * x), XS, [S('48e^(4x)+c', (x) => 48 * Math.exp(4 * x), /multiplied by k/), S('12e^(4x)+c', (x) => 12 * Math.exp(4 * x), /did not divide the multiplier 12 by k/), S('3e^(4x)', (x) => 3 * Math.exp(4 * x), /left out \+ c/, { noC: true })]),
   anti('Find int() e^(x/2) dx', (x) => Math.exp(x / 2), XS, [S('(1/2)e^(x/2)+c', (x) => 0.5 * Math.exp(x / 2), /divided by 2, the number in the denominator/), S('e^(x/2)+c', (x) => Math.exp(x / 2), /did not divide by k/)]),
@@ -208,26 +209,26 @@ const CASES: Case[] = [
   // ----- lesson 3: sine and cosine -----
   anti('Find int() 20 cos(4x) dx', (x) => 20 * Math.cos(4 * x), XS, [S('-5sin(4x)+c', (x) => -5 * Math.sin(4 * x), /put in a minus sign/), S('80sin(4x)+c', (x) => 80 * Math.sin(4 * x), /multiplied by k/), S('5sin(4x)', (x) => 5 * Math.sin(4 * x), /left out \+ c/, { noC: true })]),
   anti('Find int() sin(frac(x, 3)) dx', (x) => Math.sin(x / 3), XS, [S('3cos(x/3)+c', (x) => 3 * Math.cos(x / 3), /left out the minus sign/), S('-(1/3)cos(x/3)+c', (x) => -Math.cos(x / 3) / 3, /multiplied by frac\(1, 3\)/)]),
-  num('Find the exact value of int(0, frac(pi, 6)) cos(3x) dx', I((x) => Math.cos(3 * x), 0, PI / 6), [N('3', 3 * Math.sin(3 * (PI / 6)), /multiplied by k = 3/), N('1/6', Math.sin(PI / 6) / 3, /put x=frac\(pi, 6\) into sin x/)]),
+  num('Find the exact value of int(0, frac(pi, 6)) cos(3x) dx', I((x) => Math.cos(3 * x), 0, PI / 6), [N('3', 3 * Math.sin(3 * (PI / 6)), /multiplied by k = 3/), N('1/6', Math.sin(PI / 6) / 3, /put x=frac\(pi, 6\) into sin\(x\)/)]),
   // ----- lesson 4: sec squared -----
   anti('Find int() 10 sec^2(5x) dx', (x) => 10 * sec(5 * x) ** 2, [0.05, 0.12, 0.25], [S('50tan(5x)+c', (x) => 50 * Math.tan(5 * x), /multiplied by k/), S('10tan(5x)+c', (x) => 10 * Math.tan(5 * x), /did not divide by k/), S('2tan(5x)', (x) => 2 * Math.tan(5 * x), /left out \+ c/, { noC: true })]),
-  num('Find the exact value of int(0, frac(pi, 3)) sec^2 x dx', I((x) => sec(x) ** 2, 0, PI / 3), [N('4', sec(PI / 3) ** 2, /put x=frac\(pi, 3\) into sec\^2 x/), N('3', sec(PI / 3) ** 2 - sec(0) ** 2, /put both limits into sec/)]),
+  num('Find the exact value of int(0, frac(pi, 3)) sec^2(x) dx', I((x) => sec(x) ** 2, 0, PI / 3), [N('4', sec(PI / 3) ** 2, /put x=frac\(pi, 3\) into sec\^2\(x\)/), N('3', sec(PI / 3) ** 2 - sec(0) ** 2, /put both limits into sec/)]),
   anti('Find int() (1+tan^2(2x)) dx', (x) => 1 + Math.tan(2 * x) ** 2, [0.1, 0.3, 0.55], [S('tan(2x)+c', (x) => Math.tan(2 * x), /did not divide by k/), S('2tan(2x)+c', (x) => 2 * Math.tan(2 * x), /multiplied by k/)]),
   // ----- lesson 5: together -----
   anti('int() (frac(6, x)+10 cos(5x)) dx', (x) => 6 / x + 10 * Math.cos(5 * x), [0.4, 1.2, 2.5], [S('6ln(x)-2sin(5x)+c', (x) => 6 * ln(x) - 2 * Math.sin(5 * x), /put a minus sign in front of the sine term/), S('6ln(x)+50sin(5x)+c', (x) => 6 * ln(x) + 50 * Math.sin(5 * x), /multiplied by k = 5/), S('6ln(x)+2sin(5x)', (x) => 6 * ln(x) + 2 * Math.sin(5 * x), /left out \+ c/, { noC: true })]),
   anti('Write frac(e^(3x)+2, e^x) as a sum of two powers of e', (x) => (Math.exp(3 * x) + 2) / Math.exp(x), XS, [S('(1/2)e^(2x)+2e^(-x)+c', (x) => 0.5 * Math.exp(2 * x) + 2 * Math.exp(-x), /lost a minus sign/), S('e^(2x)-2e^(-x)+c', (x) => Math.exp(2 * x) - 2 * Math.exp(-x), /did not divide the first term by k = 2/)]),
   fnc('A curve has gradient frac(dy, dx)=3+frac(4, x)', through((x) => 3 + 4 / x, 1, 5), [0.5, 1.5, 2.7], [S('3x+4ln(x)+5', (x) => 3 * x + 4 * ln(x) + 5, /used c = 5/), S('3x+4ln(x)-2', (x) => 3 * x + 4 * ln(x) - 2, /used ln 1=1/)]),
-  num('int(frac(pi, 6), frac(pi, 3)) 2 sin x dx', I((x) => 2 * Math.sin(x), PI / 6, PI / 3), [N('0.73', 2 * (Math.cos(PI / 6) - Math.cos(PI / 3)), /That is the decimal value/), N('sqrt(3)+1', 2 * (Math.cos(PI / 6) + Math.cos(PI / 3)), /added the two cosines/), N('1-sqrt(3)', -2 * (Math.cos(PI / 6) - Math.cos(PI / 3)), /subtracted the wrong way round/)]),
+  num('int(frac(pi, 6), frac(pi, 3)) 2 sin(x) dx', I((x) => 2 * Math.sin(x), PI / 6, PI / 3), [N('0.73', 2 * (Math.cos(PI / 6) - Math.cos(PI / 3)), /That is the decimal value/), N('sqrt(3)+1', 2 * (Math.cos(PI / 6) + Math.cos(PI / 3)), /added the two cosines/), N('1-sqrt(3)', -2 * (Math.cos(PI / 6) - Math.cos(PI / 3)), /subtracted the wrong way round/)]),
   // ----- lesson 6: f'/f -----
   anti('Find int() frac(4x^3, x^4+1) dx', (x) => (4 * x ** 3) / (x ** 4 + 1), [-1.2, 0.5, 1.7], [S('ln(4x^3)+c', (x) => ln(4 * x ** 3), /took the logarithm of the numerator/, { undefinedAt: [-1.2] }), S('4ln(x^4+1)+c', (x) => 4 * ln(x ** 4 + 1), /exactly the derivative of the denominator/), S('ln(x^4+1)', (x) => ln(x ** 4 + 1), /left out \+ c/, { noC: true })]),
   anti('Find int() frac(x^2, x^3+5) dx', (x) => x * x / (x ** 3 + 5), [0.5, 1.4, 2.2], [S('ln(x^3+5)+c', (x) => ln(x ** 3 + 5), /left out the factor/), S('3ln(x^3+5)+c', (x) => 3 * ln(x ** 3 + 5), /multiplied by 3 instead of dividing/)]),
   num('int(0, 1) frac(2x, x^2+3) dx', I((x) => (2 * x) / (x * x + 3), 0, 1), [N('ln4', ln(4), /left out the value at the lower limit/), N('ln(3/4)', ln(3 / 4), /subtracted the wrong way round/), N('0.29', ln(4 / 3), /That is the decimal value/)]),
   anti('Find int() tan(2x) dx', (x) => Math.tan(2 * x), [0.2, 0.45, 0.7], [S('(1/2)ln(cos(2x))+c', (x) => 0.5 * ln(Math.cos(2 * x)), /lost the minus sign/), S('-ln(cos(2x))+c', (x) => -ln(Math.cos(2 * x)), /left out the factor frac\(1, 2\)/)]),
   // ----- lesson 7: squares -----
-  anti('Find int() 8 cos^2 x dx', (x) => 8 * cos2(x), XS, [S('4x-2sin(2x)+c', (x) => 4 * x - 2 * Math.sin(2 * x), /formula for sine squared/), S('4x+4sin(2x)+c', (x) => 4 * x + 4 * Math.sin(2 * x), /did not divide by k = 2/), S('4x+2sin(2x)', (x) => 4 * x + 2 * Math.sin(2 * x), /left out \+ c/, { noC: true })]),
-  anti('Find int() sin^2(2x) dx', (x) => sin2(2 * x), XS, [S('x/2-(1/4)sin(4x)+c', (x) => x / 2 - Math.sin(4 * x) / 4, /left out the half from the double-angle formula/), S('x/2-(1/4)sin(2x)+c', (x) => x / 2 - Math.sin(2 * x) / 4, /That is int\(\) sin\^2 x dx/)]),
-  num('int(0, frac(pi, 4)) 2 cos^2 x dx', I((x) => 2 * cos2(x), 0, PI / 4), [N('pi/4', PI / 4, /left out the second term/), N('pi/4-1/2', PI / 4 - 0.5, /subtracted the sine term/), N('1.29', PI / 4 + 0.5, /That is the decimal value/)]),
-  num('int(0, frac(pi, 2)) (1+sin x)^2 dx', I((x) => (1 + Math.sin(x)) ** 2, 0, PI / 2), [N('3pi/4-2', (3 * PI) / 4 - 2, /took the sign of the lower-limit value wrongly/), N('4.36', (3 * PI) / 4 + 2, /That is the decimal value/)]),
+  anti('Find int() 8 cos^2(x) dx', (x) => 8 * cos2(x), XS, [S('4x-2sin(2x)+c', (x) => 4 * x - 2 * Math.sin(2 * x), /formula for sine squared/), S('4x+4sin(2x)+c', (x) => 4 * x + 4 * Math.sin(2 * x), /did not divide by k = 2/), S('4x+2sin(2x)', (x) => 4 * x + 2 * Math.sin(2 * x), /left out \+ c/, { noC: true })]),
+  anti('Find int() sin^2(2x) dx', (x) => sin2(2 * x), XS, [S('x/2-(1/4)sin(4x)+c', (x) => x / 2 - Math.sin(4 * x) / 4, /left out the half from the double-angle formula/), S('x/2-(1/4)sin(2x)+c', (x) => x / 2 - Math.sin(2 * x) / 4, /That is int\(\) sin\^2\(x\) dx/)]),
+  num('int(0, frac(pi, 4)) 2 cos^2(x) dx', I((x) => 2 * cos2(x), 0, PI / 4), [N('pi/4', PI / 4, /left out the second term/), N('pi/4-1/2', PI / 4 - 0.5, /subtracted the sine term/), N('1.29', PI / 4 + 0.5, /That is the decimal value/)]),
+  num('int(0, frac(pi, 2)) (1+sin(x))^2 dx', I((x) => (1 + Math.sin(x)) ** 2, 0, PI / 2), [N('3pi/4-2', (3 * PI) / 4 - 2, /took the sign of the lower-limit value wrongly/), N('4.36', (3 * PI) / 4 + 2, /That is the decimal value/)]),
   // ----- flip it -----
   fnc('Given that int() f(x) dx=3 sin(2x)-x^2+c', (x) => D((t) => 3 * Math.sin(2 * t) - t * t, x), XS, [S('6cos(2x)-x^2', (x) => 6 * Math.cos(2 * x) - x * x, /did not differentiate the second term/), S('3cos(2x)-2x', (x) => 3 * Math.cos(2 * x) - 2 * x, /left out the factor k = 2/)]),
   fnc('Given that int() f(x) dx=ln(x^2+6)+c', (x) => D((t) => ln(t * t + 6), x), [-1.3, 0.4, 2.2], [S('1/(x^2+6)', (x) => 1 / (x * x + 6), /left out the derivative of the inside/)]),
@@ -242,7 +243,7 @@ const CASES: Case[] = [
   anti('Find int() (e^(2x)+2) dx', (x) => Math.exp(2 * x) + 2, XS, [S('e^(2x)+2x+c', (x) => Math.exp(2 * x) + 2 * x, /did not divide the exponential term by k = 2/), S('(1/2)e^(2x)+2x', (x) => 0.5 * Math.exp(2 * x) + 2 * x, /left out \+ c/, { noC: true })]),
   num('Find the exact area of the region R. Type it like 5+3ln2', areaR((x) => Math.exp(2 * x) + 2, 0, ln(3)), [N('6.2', 4 + 2 * ln(3), /That is the decimal value/), N('9/2+2ln3', 4.5 + 2 * ln(3), /left out the value at the lower limit/)]),
   num('The line y=5 meets the curve C at the point P', sols((x) => Math.exp(2 * x) + 2 - 5, -1, 3)[0], [N('ln3', ln(3), /left out the division by 2/), N('0.55', ln(3) / 2, /That is the decimal value/)]),
-  { find: 'Write 4 sin^2 x in the form', kind: 'pair', answer: ((): number[] => { const a0 = 4 * sin2(0); const a1 = 4 * sin2(PI / 2); return [(a0 + a1) / 2, (a0 - a1) / 2]; })(), slips: [N('-2,2', [-2, 2], /swapped a and b/), N('2,2', [2, 2], /formula for cosine squared/)] },
+  { find: 'Write 4 sin^2(x) in the form', kind: 'pair', answer: ((): number[] => { const a0 = 4 * sin2(0); const a1 = 4 * sin2(PI / 2); return [(a0 + a1) / 2, (a0 - a1) / 2]; })(), slips: [N('-2,2', [-2, 2], /swapped a and b/), N('2,2', [2, 2], /formula for cosine squared/)] },
   num('Find the exact area of the region R. Type it like 3pi/4', I((x) => 4 * sin2(x), 0, PI / 3), [N('2pi/3+sqrt(3)/2', (2 * PI) / 3 + Math.sqrt(3) / 2, /added the sine term/), N('2pi/3', (2 * PI) / 3, /left out the second term/), N('1.23', (2 * PI) / 3 - Math.sqrt(3) / 2, /That is the decimal value/)]),
   num('Find the gradient of the curve C at x=frac(pi, 4)', D((x) => 4 * sin2(x), PI / 4), [N('-4', -4 * Math.sin(2 * (PI / 4)), /lost a minus sign/), N('2', 2 * Math.sin(2 * (PI / 4)), /left out the factor k = 2/)]),
   anti('Find int() frac(6x, x^2+4) dx', (x) => (6 * x) / (x * x + 4), [0.3, 1, 2.2], [S('ln(x^2+4)+c', (x) => ln(x * x + 4), /left out the factor/), S('6ln(x^2+4)+c', (x) => 6 * ln(x * x + 4), /used the multiplier 6/), S('3ln(x^2+4)', (x) => 3 * ln(x * x + 4), /left out \+ c/, { noC: true })]),
@@ -373,7 +374,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     expect(D((t) => 1 / Math.tan(t), x)).toBeCloseTo(-1 / Math.sin(x) ** 2, 5);
     expect(D(Math.tan, x)).toBeGreaterThan(0);
   }
-  expect(correctText('derivative of tan x, for x in radians')).toBe('sec^2 x, which is 1/cos^2 x');
+  expect(correctText('derivative of tan(x), for x in radians')).toBe('sec^2(x), which is 1/cos^2(x)');
   // lesson 1: the integral of e^(-2x) is -(1/2)e^(-2x); (1/2)e^(-2x) differentiates to -e^(-2x); -2e^(-2x) to 4e^(-2x)
   for (const x of [0.2, 1.3]) {
     expect(D((t) => -0.5 * Math.exp(-2 * t), x)).toBeCloseTo(Math.exp(-2 * x), 6);
@@ -392,13 +393,13 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(Math.abs(Math.sin(PI))).toBeLessThan(1e-12);
   for (const x of [0.4, 2]) expect(D(Math.cos, x)).toBeCloseTo(-Math.sin(x), 7);
   expect(I((x) => Math.max(Math.sin(x), 0), 0, 2 * PI)).toBeCloseTo(2, 8);
-  expect(correctText('Why does int(0, 2*pi) sin x dx equal 0')).toBe('The part above the x-axis and the part below it are equal, so they cancel');
+  expect(correctText('Why does int(0, 2*pi) sin(x) dx equal 0')).toBe('The part above the x-axis and the part below it are equal, so they cancel');
   // lesson 4: tan is usable on an interval with no zero of cos
   const hasZeroOfCos = (a: number, b: number) => { let s = Math.sign(Math.cos(a)); for (let i = 1; i <= 2000; i += 1) { const t = Math.sign(Math.cos(a + ((b - a) * i) / 2000)); if (t !== s) return true; s = t; } return false; };
   expect(hasZeroOfCos(PI / 4, (3 * PI) / 4)).toBe(true);
   expect(hasZeroOfCos(0, PI / 3)).toBe(false);
   expect(hasZeroOfCos(PI, (5 * PI) / 4)).toBe(false);
-  expect(correctText('cannot be worked out as the value of tan x')).toBe('From \u03c0/4 to 3\u03c0/4');
+  expect(correctText('cannot be worked out as the value of tan(x)')).toBe('From \u03c0/4 to 3\u03c0/4');
   // lesson 5: (e^x)^2 = e^(2x), whose integral is (1/2)e^(2x); the other two options differentiate to e^(3x) and 2e^(2x)
   for (const x of [0.3, 1.2]) {
     expect(D((t) => 0.5 * Math.exp(2 * t), x)).toBeCloseTo(Math.exp(x) ** 2, 5);
@@ -445,13 +446,13 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(Math.tan((3 * PI) / 4)).toBeCloseTo(-1, 12);
   expect(Math.abs(Math.cos(PI / 2))).toBeLessThan(1e-12);
   for (const x of [0.2, 1.4, 2.5]) expect(sec(x) ** 2).toBeGreaterThan(0);
-  expect(correctText('Dee says')).toBe('The curve has an asymptote at x = \u03c0/2, between the limits, so tan x cannot be used between 0 and 3\u03c0/4');
+  expect(correctText('Dee says')).toBe('The curve has an asymptote at x = \u03c0/2, between the limits, so tan(x) cannot be used between 0 and 3\u03c0/4');
   // Eli: ln|4x-3| differentiates to 4/(4x-3); 4 ln|4x-3| to 16/(4x-3), 16 times too big
   for (const x of [0.3, 2]) { expect(D((t) => ln(Math.abs(4 * t - 3)), x)).toBeCloseTo(4 / (4 * x - 3), 5); expect(D((t) => 4 * ln(Math.abs(4 * t - 3)), x)).toBeCloseTo(16 / (4 * x - 3), 4); expect(D((t) => 0.25 * ln(Math.abs(4 * t - 3)), x)).toBeCloseTo(1 / (4 * x - 3), 6); expect((16 / (4 * x - 3)) / (1 / (4 * x - 3))).toBeCloseTo(16, 9); }
   expect(correctText('Eli says')).toBe('He did not divide by a = 4. The answer is (1/4) ln|4x - 3| + c');
   // Fay: cos^3(2x) / 6 differentiates to -cos^2(2x) sin(2x); sin^2(2x)/4 to sin(2x) cos(2x); the right answer is x/2 + sin(4x)/8
   for (const x of [0.4, 1.6]) { expect(D((t) => Math.cos(2 * t) ** 3 / 6, x)).toBeCloseTo(-cos2(2 * x) * Math.sin(2 * x), 6); expect(D((t) => sin2(2 * t) / 4, x)).toBeCloseTo(Math.sin(2 * x) * Math.cos(2 * x), 6); expect(D((t) => t / 2 + Math.sin(4 * t) / 8, x)).toBeCloseTo(cos2(2 * x), 6); }
-  expect(correctText('Fay says')).toBe('The power rule is for powers of x, not of cos 2x. Use cos^2(2x) = (1 + cos 4x)/2 first');
+  expect(correctText('Fay says')).toBe('The power rule is for powers of x, not of cos(2x). Use cos^2(2x) = (1 + cos(4x))/2 first');
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
@@ -852,12 +853,12 @@ test('the answer checker accepts the usual typings', async () => {
   ok('Find int() 20 cos(4x) dx', ['5sin(4x)+c', '5 sin(4x) + c', '5sin4x+c', '5sin(4x)+C'], ['-5sin(4x)+c', '5sin(4x)', '5cos(4x)+c']);
   ok('Find int() sin(frac(x, 3)) dx', ['-3cos(x/3)+c', '-3 cos(x/3) + c', '-3cos((1/3)x)+c'], ['3cos(x/3)+c', '-3cos(3x)+c']);
   ok('Find int() 10 sec^2(5x) dx', ['2tan(5x)+c', '2 tan(5x) + c', '2tan5x+c'], ['2tan(5x)', '2sec(5x)+c', '50tan(5x)+c']);
-  ok('Find the exact value of int(0, frac(pi, 3)) sec^2 x dx', ['sqrt(3)', 'sqrt3', '\u221a3', 'root 3'], ['1.732', 'sqrt(2)', '3', '1.73']);
+  ok('Find the exact value of int(0, frac(pi, 3)) sec^2(x) dx', ['sqrt(3)', 'sqrt3', '\u221a3', 'root 3'], ['1.732', 'sqrt(2)', '3', '1.73']);
   ok('Find the exact value of int(2, 8) frac(1, x) dx', ['ln4', 'ln 4', 'ln(4)', 'x=ln4'], ['2ln2', 'ln6', '1.386', 'ln 16']);
   ok('Find int() tan(2x) dx', ['1/2ln(sec2x)+c', '0.5ln(sec(2x))+c', '(1/2)ln|sec(2x)|+c', '-(1/2)ln(cos(2x))+c', '-1/2ln|cos(2x)|+c', '-ln(cos(2x))/2+c', '-0.5ln(cos2x)+c'], ['(1/2)ln(cos(2x))+c', '-ln(cos(2x))+c', '-(1/2)ln(sin(2x))+c']);
   ok('Find int() sin^2(2x) dx', ['x/2-0.125sin(4x)+c', 'x/2-(1/8)sin(4x)+c'], ['x/2-0.25sin(4x)+c', 'x/2+0.125sin(4x)+c']);
-  ok('Find int() 8 cos^2 x dx', ['4x+2sin(2x)+c', '2sin(2x)+4x+c', '4x + 2 sin 2x + c'.replace(/ sin 2x/, 'sin2x').replace(/\s/g, '')], ['4x-2sin(2x)+c', '4x+4sin(2x)+c']);
-  ok('Write 4 sin^2 x in the form', ['2,-2', '2, -2', '2 and -2', '(2,-2)', 'a=2, b=-2', 'a=2 and b=-2'], ['-2,2', '-2 and 2', '2,2', '2']);
+  ok('Find int() 8 cos^2(x) dx', ['4x+2sin(2x)+c', '2sin(2x)+4x+c', '4x + 2 sin 2x + c'.replace(/ sin 2x/, 'sin2x').replace(/\s/g, '')], ['4x-2sin(2x)+c', '4x+4sin(2x)+c']);
+  ok('Write 4 sin^2(x) in the form', ['2,-2', '2, -2', '2 and -2', '(2,-2)', 'a=2, b=-2', 'a=2 and b=-2'], ['-2,2', '-2 and 2', '2,2', '2']);
   ok('Find the exact area of the region R. Type it like 3pi/4', ['2pi/3-sqrt(3)/2', '2pi/3 - sqrt(3)/2', '(2pi)/3-sqrt3/2', '2pi/3-sqrt3/2'], ['2pi/3+sqrt(3)/2', '1.23', '2pi/3']);
   ok('Find the exact y-coordinate of the stationary point where x>0', ['2-pi', '-pi+2', 'y=2-pi'], ['pi-2', '2+pi', '-1.14']);
   ok('Find the integral below. Include + c.', ['6tan(x/2)+2cos(2x)+c', '2cos(2x)+6tan(x/2)+c'], ['6tan(x/2)-2cos(2x)+c', '6tan(x/2)+2cos(2x)']);
@@ -1264,9 +1265,9 @@ test('every figure on the page exists and is used once, and every figure file en
   // the captions say what is drawn
   expect(SOURCE).toContain('The curve y = e^x passes through (0, 1) and (1, e). The shaded area is under the curve from x = 0 to x = 1.');
   expect(SOURCE).toContain('The curve y = 1/x passes through (1, 1) and (3, 1/3). The shaded area is under the curve from x = 1 to x = 3.');
-  expect(SOURCE).toContain('One arch of y = sin x, from (0, 0) to (&pi;, 0). The shaded area is under the arch.');
+  expect(SOURCE).toContain('One arch of y = sin(x), from (0, 0) to (&pi;, 0). The shaded area is under the arch.');
   expect(SOURCE).toContain('Region A is above the x-axis, from x = 0 to (&pi;/2, 0). Region B is below the x-axis, from x = &pi;/2 to x = &pi;. A and B have the same size.');
-  expect(SOURCE).toContain('The curve y = sec^2 x passes through (0, 1) and (&pi;/4, 2).');
+  expect(SOURCE).toContain('The curve y = sec^2(x) passes through (0, 1) and (&pi;/4, 2).');
   expect(SOURCE).toContain('The curve y = 2x/(x^2 + 1) has a top at (1, 1) and passes through (2, 4/5).');
   expect(SOURCE).toContain('It swings equally above and below the dashed line y = 1/2.');
   // the numbers behind the captions
@@ -1325,7 +1326,7 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('A reflection in the y-axis changes the sign of a gradient.');
   expect(SOURCE).toContain('The integral is a signed area.');
   expect(SOURCE).toContain('The case {m:k=0} is left out, because dividing by 0 is not possible.');
-  expect(SOURCE).toContain('The power rule does not work on a power of cos x.');
+  expect(SOURCE).toContain('The power rule does not work on a power of cos(x).');
   expect(SOURCE).toContain('That rule works for a power of x. For a power of a linear bracket it needs one more step: {m:int() (a x+b)^n dx=frac((a x+b)^(n+1), a(n+1))+c}, for {m:n != -1}. The bracket {m:e^x+3} is not linear, so expand it.');
   expect(SOURCE).not.toMatch(/rule works for a power of x, or of a linear bracket/);
   // the linear-bracket rule needs the division by a: (2x+1)^2 from 0 to 1 is 13/3, and (2x+1)^3/3 would give 26/3
@@ -1385,4 +1386,14 @@ test('no integrand or pair of limits of a worked example comes back in a questio
     });
   }
   expect(bad).toEqual([]);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 3 sin(x) cos(x) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/integration-standard.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });

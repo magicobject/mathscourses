@@ -45,14 +45,14 @@
       <div class="solution"><p>{m:F(x)=x^2+x}. {m:F(3)=12} and {m:F(1)=2}. So the integral is {m:12-2=10}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the derivative of {m:tan x}, for x in radians, where {m:cos x != 0}?</p>
+      <p class="qtext">Which is the derivative of {m:tan(x)}, for x in radians, where {m:cos(x) != 0}?</p>
       <ul class="options">
-        <li data-correct>sec^2 x, which is 1/cos^2 x</li>
-        <li data-why="This is the derivative of sec x, not of tan x. The derivative of tan x has the secant squared.">sec x tan x</li>
-        <li data-why="The derivative of tan x is positive wherever it exists, but this is negative. It is the derivative of cot x.">&minus;1/sin^2 x</li>
+        <li data-correct>sec^2(x), which is 1/cos^2(x)</li>
+        <li data-why="This is the derivative of sec(x), not of tan(x). The derivative of tan(x) has the secant squared.">sec(x) tan(x)</li>
+        <li data-why="The derivative of tan(x) is positive wherever it exists, but this is negative. It is the derivative of cot(x).">&minus;1/sin^2(x)</li>
       </ul>
       <ol class="ladder"><li>The rule is on <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>The gradient of tangent is never negative.</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)(tan x)=sec^2 x=frac(1, cos^2 x)}. You use this backwards in lesson 4.</p></div>
+      <div class="solution"><p>{m:frac(d, dx)(tan(x))=sec^2(x)=frac(1, cos^2(x))}. You use this backwards in lesson 4.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="ln7;ln(7)" data-mode="value">
@@ -62,10 +62,10 @@
       <div class="solution"><p>{m:ln 14-ln 2=ln(frac(14, 2))=ln 7}.</p></div>
     </div>
     <div class="q" data-answers="(1-cos(2x))/2;(1-cos2x)/2;1/2-cos(2x)/2;1/2-cos2x/2;(1/2)(1-cos(2x));(1/2)(1-cos2x);1/2(1-cos(2x));1/2(1-cos2x);1/2-(1/2)cos(2x);1/2-(1/2)cos2x;0.5-0.5cos(2x);0.5-0.5cos2x;1/2-1/2cos2x;1/2-1/2cos(2x)" data-mode="value">
-      <p class="qtext">Use {m:cos(2x)=1-2 sin^2 x} to write {m:sin^2 x} in terms of {m:cos(2x)}. Type it like (1+cos(2x))/3.</p>
-      <ol class="ladder"><li>Rearrange the formula to make {m:sin^2 x} the subject. See <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</li><li>Move {m:2 sin^2 x} to one side and the rest to the other.</li></ol>
-      <ul class="wrong"><li data-if="(1+cos(2x))/2;(1+cos2x)/2;1/2+cos(2x)/2;1/2+cos2x/2">That is {m:cos^2 x}. For {m:sin^2 x} the sign in front of {m:cos(2x)} is minus.</li><li data-if="1-cos(2x);1-cos2x">You left out the division by 2. From {m:2 sin^2 x=1-cos(2x)}, divide both sides by 2.</li></ul>
-      <div class="solution"><p>{m:2 sin^2 x=1-cos(2x)}, so {m:sin^2 x=frac(1-cos(2x), 2)}.</p></div>
+      <p class="qtext">Use {m:cos(2x)=1-2 sin^2(x)} to write {m:sin^2(x)} in terms of {m:cos(2x)}. Type it like (1+cos(2x))/3.</p>
+      <ol class="ladder"><li>Rearrange the formula to make {m:sin^2(x)} the subject. See <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</li><li>Move {m:2 sin^2(x)} to one side and the rest to the other.</li></ol>
+      <ul class="wrong"><li data-if="(1+cos(2x))/2;(1+cos2x)/2;1/2+cos(2x)/2;1/2+cos2x/2">That is {m:cos^2(x)}. For {m:sin^2(x)} the sign in front of {m:cos(2x)} is minus.</li><li data-if="1-cos(2x);1-cos2x">You left out the division by 2. From {m:2 sin^2(x)=1-cos(2x)}, divide both sides by 2.</li></ul>
+      <div class="solution"><p>{m:2 sin^2(x)=1-cos(2x)}, so {m:sin^2(x)=frac(1-cos(2x), 2)}.</p></div>
     </div>
     </details>
   </div>
@@ -312,7 +312,7 @@
   <div class="wrap narrow">
     <h2>3. Integrating sine and cosine</h2>
     <p>In radians, {m:frac(d, dx)(sin(kx))=k cos(kx)} and {m:frac(d, dx)(cos(kx))=-k sin(kx)}. Read these backwards, and divide by k. Cosine integrates to sine. Sine integrates to minus cosine. The minus sign has moved to the integral of sine.</p>
-    <figure class="figure-lg">{fig:integration-standard-sin-area}<figcaption>One arch of y = sin x, from (0, 0) to (&pi;, 0). The shaded area is under the arch. A worked example below finds its exact value.</figcaption></figure>
+    <figure class="figure-lg">{fig:integration-standard-sin-area}<figcaption>One arch of y = sin(x), from (0, 0) to (&pi;, 0). The shaded area is under the arch. A worked example below finds its exact value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> integrating sine and cosine. <b>[Learn]</b> In radians only.</p>
       <ul class="tick">
@@ -320,7 +320,7 @@
         <li>A multiple stays: {m:int() A cos(kx) dx=frac(A, k) sin(kx)+c}.</li>
         <li>Check by differentiating. The derivative of {m:-frac(1, k) cos(kx)} is {m:-frac(1, k)*(-k sin(kx))=sin(kx)}.</li>
         <li>The minus sign belongs to the integral of sine. The integral of cosine has no minus sign.</li>
-        <li>These rules need radians. If x were in degrees, the integral of {m:cos x} would be {m:frac(180, pi) sin x}, about {m:57.3 sin x}. Set the calculator to RAD before you work out a value.</li>
+        <li>These rules need radians. If x were in degrees, the integral of {m:cos(x)} would be {m:frac(180, pi) sin(x)}, about {m:57.3 sin(x)}. Set the calculator to RAD before you work out a value.</li>
       </ul>
     </div>
     <div class="worked">
@@ -345,22 +345,22 @@
     </div>
     <div class="worked">
       <h3>Worked example: the area under one arch</h3>
-      <p>Find the exact value of {m:int(0, pi) sin x dx}. This is the shaded area in the picture.</p>
+      <p>Find the exact value of {m:int(0, pi) sin(x) dx}. This is the shaded area in the picture.</p>
       <ol class="steps">
-        <li>An integral of {m:sin x} is {m:F(x)=-cos x}.</li>
-        <li>{m:F(pi)-F(0)=-cos pi-(-cos 0)=-(-1)+1=2}.</li>
+        <li>An integral of {m:sin(x)} is {m:F(x)=-cos(x)}.</li>
+        <li>{m:F(pi)-F(0)=-cos(pi)-(-cos(0))=-(-1)+1=2}.</li>
         <li>The area is 2. The calculator must be in RAD for a decimal check.</li>
       </ol>
       <!-- The figure above shows this area. -->
     </div>
-    <figure class="figure-lg">{fig:integration-standard-cos-cancel}<figcaption>The curve y = cos x from x = 0 to x = &pi;. Region A is above the x-axis, from x = 0 to (&pi;/2, 0). Region B is below the x-axis, from x = &pi;/2 to x = &pi;. A and B have the same size.</figcaption></figure>
+    <figure class="figure-lg">{fig:integration-standard-cos-cancel}<figcaption>The curve y = cos(x) from x = 0 to x = &pi;. Region A is above the x-axis, from x = 0 to (&pi;/2, 0). Region B is below the x-axis, from x = &pi;/2 to x = &pi;. A and B have the same size.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a region below the axis</h3>
-      <p>Find {m:int(0, pi) cos x dx}. Then find the total area of A and B in the picture.</p>
+      <p>Find {m:int(0, pi) cos(x) dx}. Then find the total area of A and B in the picture.</p>
       <ol class="steps">
-        <li>{m:F(x)=sin x}, so {m:F(pi)-F(0)=0-0=0}.</li>
+        <li>{m:F(x)=sin(x)}, so {m:F(pi)-F(0)=0-0=0}.</li>
         <li>The integral is 0 because region A counts as positive and region B counts as negative, and they are equal. The integral is a signed area.</li>
-        <li>The area of A is {m:int(0, frac(pi, 2)) cos x dx=sin(frac(pi, 2))-sin 0=1}. The area of B is also 1. The total area is {m:1+1=2}.</li>
+        <li>The area of A is {m:int(0, frac(pi, 2)) cos(x) dx=sin(frac(pi, 2))-sin(0)=1}. The area of B is also 1. The total area is {m:1+1=2}.</li>
       </ol>
       <!-- The figure above shows both regions. -->
     </div>
@@ -404,18 +404,18 @@
     <div class="q" data-answers="1/3" data-mode="value">
       <p class="qtext">Find the exact value of {m:int(0, frac(pi, 6)) cos(3x) dx}. Type it like 1/5.</p>
       <ol class="ladder"><li>Integrate first. Then work out the angle {m:3x} at each limit.</li><li>Use radians. The angle at the upper limit is a standard angle.</li></ol>
-      <ul class="wrong"><li data-if="3">You multiplied by k = 3. Integrating divides by k.</li><li data-if="1/6">You put {m:x=frac(pi, 6)} into {m:sin x}. The integral is {m:frac(1, 3) sin(3x)}, so the angle is {m:3x}.</li><li class="rounded" data-if="0.33;0.333;0.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <ul class="wrong"><li data-if="3">You multiplied by k = 3. Integrating divides by k.</li><li data-if="1/6">You put {m:x=frac(pi, 6)} into {m:sin(x)}. The integral is {m:frac(1, 3) sin(3x)}, so the angle is {m:3x}.</li><li class="rounded" data-if="0.33;0.333;0.3333">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
       <div class="solution"><p>{m:F(x)=frac(1, 3) sin(3x)}. {m:F(frac(pi, 6))=frac(1, 3) sin(frac(pi, 2))=frac(1, 3)} and {m:F(0)=0}. So the integral is {m:frac(1, 3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why does {m:int(0, 2*pi) sin x dx} equal 0?</p>
+      <p class="qtext">Why does {m:int(0, 2*pi) sin(x) dx} equal 0?</p>
       <ul class="options">
         <li data-correct>The part above the x-axis and the part below it are equal, so they cancel</li>
-        <li data-why="The integral of sin x from 0 to pi is 2, although sin 0 and sin pi are both 0. The values of the function at the limits do not decide it.">Because sin 0 and sin 2&pi; are both 0</li>
-        <li data-why="The integral of sin x is &minus;cos x, not cos x. Differentiate cos x to check: you get &minus;sin x.">Because the integral of sin x is cos x, and cos 0 = cos 2&pi;</li>
+        <li data-why="The integral of sin(x) from 0 to pi is 2, although sin(0) and sin(pi) are both 0. The values of the function at the limits do not decide it.">Because sin(0) and sin(2&pi;) are both 0</li>
+        <li data-why="The integral of sin(x) is &minus;cos(x), not cos(x). Differentiate cos(x) to check: you get &minus;sin(x).">Because the integral of sin(x) is cos(x), and cos(0) = cos(2&pi;)</li>
       </ul>
       <ol class="ladder"><li>Sketch one wave of sine from 0 to {m:2*pi}.</li><li>An integral counts area below the axis as negative.</li></ol>
-      <div class="solution"><p>The arch from 0 to {m:pi} has signed area 2 and the arch from {m:pi} to {m:2*pi} has signed area {m:-2}. They add to 0. The working agrees: {m:-cos(2*pi)+cos 0=-1+1=0}.</p></div>
+      <div class="solution"><p>The arch from 0 to {m:pi} has signed area 2 and the arch from {m:pi} to {m:2*pi} has signed area {m:-2}. They add to 0. The working agrees: {m:-cos(2*pi)+cos(0)=-1+1=0}.</p></div>
     </div>
   </div>
 </section>
@@ -424,7 +424,7 @@
   <div class="wrap narrow">
     <h2>4. Integrating secant squared</h2>
     <p>In radians, {m:frac(d, dx)(tan(kx))=k sec^2(kx)}, wherever {m:cos(kx) != 0}. Read this backwards. The integral of {m:sec^2(kx)} is {m:tan(kx)}, divided by k.</p>
-    <figure class="figure-lg">{fig:integration-standard-sec-area}<figcaption>The curve y = sec^2 x passes through (0, 1) and (&pi;/4, 2). The shaded area is under the curve from x = 0 to x = &pi;/4. A worked example below finds its exact value.</figcaption></figure>
+    <figure class="figure-lg">{fig:integration-standard-sec-area}<figcaption>The curve y = sec^2(x) passes through (0, 1) and (&pi;/4, 2). The shaded area is under the curve from x = 0 to x = &pi;/4. A worked example below finds its exact value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> integrating {m:sec^2(kx)}. <b>[Rebuild]</b> In radians only.</p>
       <ul class="tick">
@@ -447,11 +447,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: the area under the curve</h3>
-      <p>Find the exact value of {m:int(0, frac(pi, 4)) sec^2 x dx}. This is the shaded area in the picture.</p>
+      <p>Find the exact value of {m:int(0, frac(pi, 4)) sec^2(x) dx}. This is the shaded area in the picture.</p>
       <ol class="steps">
-        <li>An integral of {m:sec^2 x} is {m:F(x)=tan x}.</li>
-        <li>{m:F(frac(pi, 4))-F(0)=tan(frac(pi, 4))-tan 0=1-0=1}.</li>
-        <li>So the area is 1. The curve has no asymptote between 0 and {m:frac(pi, 4)}, because {m:cos x} is not 0 there.</li>
+        <li>An integral of {m:sec^2(x)} is {m:F(x)=tan(x)}.</li>
+        <li>{m:F(frac(pi, 4))-F(0)=tan(frac(pi, 4))-tan(0)=1-0=1}.</li>
+        <li>So the area is 1. The curve has no asymptote between 0 and {m:frac(pi, 4)}, because {m:cos(x)} is not 0 there.</li>
       </ol>
       <!-- The figure above shows this area. -->
     </div>
@@ -468,28 +468,28 @@
       <h3>Worked example: using an identity first</h3>
       <p>Find {m:int() (1+tan^2(3x)) dx}.</p>
       <ol class="steps">
-        <li>{m:1+tan^2(3x)=sec^2(3x)}, by the identity {m:1+tan^2 theta=sec^2 theta}.</li>
+        <li>{m:1+tan^2(3x)=sec^2(3x)}, by the identity {m:1+tan^2(theta)=sec^2(theta)}.</li>
         <li>With {m:k=3}: {m:int() (1+tan^2(3x)) dx=frac(1, 3) tan(3x)+c}.</li>
       </ol>
       <!-- No figure: the working is a change of form, then one integration. -->
     </div>
     <div class="worked">
       <h3>Worked example: tan squared</h3>
-      <p>Find {m:int() tan^2 x dx}, on an interval where {m:cos x != 0}.</p>
+      <p>Find {m:int() tan^2(x) dx}, on an interval where {m:cos(x) != 0}.</p>
       <ol class="steps">
-        <li>Use {m:1+tan^2 x=sec^2 x} to write {m:tan^2 x=sec^2 x-1}.</li>
-        <li>Integrate each term: {m:int() sec^2 x dx=tan x} and {m:int() 1 dx=x}.</li>
-        <li>So {m:int() tan^2 x dx=tan x-x+c}. Check: the derivative of {m:tan x-x} is {m:sec^2 x-1=tan^2 x}.</li>
+        <li>Use {m:1+tan^2(x)=sec^2(x)} to write {m:tan^2(x)=sec^2(x)-1}.</li>
+        <li>Integrate each term: {m:int() sec^2(x) dx=tan(x)} and {m:int() 1 dx=x}.</li>
+        <li>So {m:int() tan^2(x) dx=tan(x)-x+c}. Check: the derivative of {m:tan(x)-x} is {m:sec^2(x)-1=tan^2(x)}.</li>
       </ol>
       <!-- No figure: this is an identity followed by an integration. -->
     </div>
     <div class="worked">
       <h3>Worked example: limits that cannot be used</h3>
-      <p>A student works out {m:int(0, pi) sec^2 x dx} as {m:tan pi-tan 0=0}. Is that right?</p>
+      <p>A student works out {m:int(0, pi) sec^2(x) dx} as {m:tan(pi)-tan(0)=0}. Is that right?</p>
       <ol class="steps">
-        <li>No. The curve {m:y=sec^2 x} has a vertical asymptote at {m:x=frac(pi, 2)}, because {m:cos(frac(pi, 2))=0}. That is between 0 and {m:pi}.</li>
-        <li>The function {m:tan x} also jumps at {m:x=frac(pi, 2)}, so {m:F(pi)-F(0)} does not measure the area. The integral cannot be found as it stands.</li>
-        <li>Also, {m:sec^2 x} is never negative, so a correct area could not be 0.</li>
+        <li>No. The curve {m:y=sec^2(x)} has a vertical asymptote at {m:x=frac(pi, 2)}, because {m:cos(frac(pi, 2))=0}. That is between 0 and {m:pi}.</li>
+        <li>The function {m:tan(x)} also jumps at {m:x=frac(pi, 2)}, so {m:F(pi)-F(0)} does not measure the area. The integral cannot be found as it stands.</li>
+        <li>Also, {m:sec^2(x)} is never negative, so a correct area could not be 0.</li>
       </ol>
       <!-- No figure: the asymptote is at x = pi/2, which the tangent graph on the page Differentiating standard functions shows. -->
     </div>
@@ -515,20 +515,20 @@
       <div class="solution"><p>{m:int() 10 sec^2(5x) dx=frac(10, 5) tan(5x)+c=2 tan(5x)+c}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(3);sqrt3;&radic;3" data-mode="value">
-      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 3)) sec^2 x dx}. Type it like sqrt(5).</p>
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 3)) sec^2(x) dx}. Type it like sqrt(5).</p>
       <ol class="ladder"><li>Integrate first. Then put in the limits.</li><li>The tangent of this standard angle is a surd.</li></ol>
-      <ul class="wrong"><li data-if="1.73;1.732;1.7321">That is the decimal value. The question asks for an exact answer, so leave it as a surd.</li><li data-if="4">You put {m:x=frac(pi, 3)} into {m:sec^2 x}. Put the limits into the integral, {m:tan x}, not into the function you were given.</li><li data-if="3">You put both limits into {m:sec^2 x}. Put them into {m:tan x}.</li></ul>
-      <div class="solution"><p>{m:F(x)=tan x}. {m:tan(frac(pi, 3))=sqrt(3)} and {m:tan 0=0}. So the integral is {m:sqrt(3)}, about 1.732.</p></div>
+      <ul class="wrong"><li data-if="1.73;1.732;1.7321">That is the decimal value. The question asks for an exact answer, so leave it as a surd.</li><li data-if="4">You put {m:x=frac(pi, 3)} into {m:sec^2(x)}. Put the limits into the integral, {m:tan(x)}, not into the function you were given.</li><li data-if="3">You put both limits into {m:sec^2(x)}. Put them into {m:tan(x)}.</li></ul>
+      <div class="solution"><p>{m:F(x)=tan(x)}. {m:tan(frac(pi, 3))=sqrt(3)} and {m:tan(0)=0}. So the integral is {m:sqrt(3)}, about 1.732.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these integrals of {m:sec^2 x} cannot be worked out as the value of tan x at the top limit minus its value at the bottom limit?</p>
+      <p class="qtext">Which of these integrals of {m:sec^2(x)} cannot be worked out as the value of tan(x) at the top limit minus its value at the bottom limit?</p>
       <ul class="options">
         <li data-correct>From &pi;/4 to 3&pi;/4</li>
-        <li data-why="Between 0 and &pi;/3 the cosine is never 0, so sec^2 x has no asymptote there and tan x can be used.">From 0 to &pi;/3</li>
-        <li data-why="Between &pi; and 5&pi;/4 the cosine is never 0, so sec^2 x has no asymptote there and tan x can be used.">From &pi; to 5&pi;/4</li>
+        <li data-why="Between 0 and &pi;/3 the cosine is never 0, so sec^2(x) has no asymptote there and tan(x) can be used.">From 0 to &pi;/3</li>
+        <li data-why="Between &pi; and 5&pi;/4 the cosine is never 0, so sec^2(x) has no asymptote there and tan(x) can be used.">From &pi; to 5&pi;/4</li>
       </ul>
-      <ol class="ladder"><li>Look for a value of x between the limits where {m:cos x=0}.</li><li>{m:cos x=0} when x is {m:frac(pi, 2)} plus a multiple of {m:pi}.</li></ol>
-      <div class="solution"><p>The interval from {m:frac(pi, 4)} to {m:frac(3*pi, 4)} contains {m:frac(pi, 2)}, where the curve has an asymptote. The other two intervals contain no value where {m:cos x=0}.</p></div>
+      <ol class="ladder"><li>Look for a value of x between the limits where {m:cos(x)=0}.</li><li>{m:cos(x)=0} when x is {m:frac(pi, 2)} plus a multiple of {m:pi}.</li></ol>
+      <div class="solution"><p>The interval from {m:frac(pi, 4)} to {m:frac(3*pi, 4)} contains {m:frac(pi, 2)}, where the curve has an asymptote. The other two intervals contain no value where {m:cos(x)=0}.</p></div>
     </div>
     <div class="q" data-answers="(1/2)tan(2x)+c;tan(2x)/2+c;1/2tan(2x)+c;0.5tan(2x)+c;(1/2)tan2x+c;tan2x/2+c;1/2tan2x+c;0.5tan2x+c;c+(1/2)tan(2x);c+tan(2x)/2;c+1/2tan(2x);c+0.5tan(2x);c+(1/2)tan2x;c+tan2x/2;c+1/2tan2x;c+0.5tan2x" data-mode="value">
       <p class="qtext">Find {m:int() (1+tan^2(2x)) dx}. Include + c. Type it like 3tan(x)+c.</p>
@@ -647,10 +647,10 @@
       <div class="solution"><p>{m:y=3x+4 ln x+c}. At {m:(1, 5)}: {m:5=3+4 ln 1+c=3+c}, so {m:c=2}. The curve is {m:y=3x+4 ln x+2}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(3)-1;sqrt3-1;-1+sqrt(3);-1+sqrt3;&radic;3-1;-1+&radic;3" data-mode="value">
-      <p class="qtext">Find the exact value of {m:int(frac(pi, 6), frac(pi, 3)) 2 sin x dx}. Type it like 2sqrt(3)+5.</p>
+      <p class="qtext">Find the exact value of {m:int(frac(pi, 6), frac(pi, 3)) 2 sin(x) dx}. Type it like 2sqrt(3)+5.</p>
       <ol class="ladder"><li>Integrate first. The integral of sine has a minus sign.</li><li>Work out the cosine at each limit from the exact values of standard angles. Subtract, with the upper limit first.</li></ol>
-      <ul class="wrong"><li data-if="0.73;0.732;0.7321">That is the decimal value. The question asks for an exact answer, so leave it as a surd.</li><li data-if="sqrt(3)+1;sqrt3+1;1+sqrt(3);1+sqrt3">You added the two cosines. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="1-sqrt(3);1-sqrt3;-sqrt(3)+1;-sqrt3+1">Either you subtracted the wrong way round, or you integrated {m:sin x} as {m:+cos x}. The integral of {m:2 sin x} is {m:-2 cos x}, and the upper limit comes first.</li></ul>
-      <div class="solution"><p>{m:F(x)=-2 cos x}. {m:F(frac(pi, 3))=-2*frac(1, 2)=-1} and {m:F(frac(pi, 6))=-2*frac(sqrt(3), 2)=-sqrt(3)}. So the value is {m:-1-(-sqrt(3))=sqrt(3)-1}, about 0.732.</p></div>
+      <ul class="wrong"><li data-if="0.73;0.732;0.7321">That is the decimal value. The question asks for an exact answer, so leave it as a surd.</li><li data-if="sqrt(3)+1;sqrt3+1;1+sqrt(3);1+sqrt3">You added the two cosines. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="1-sqrt(3);1-sqrt3;-sqrt(3)+1;-sqrt3+1">Either you subtracted the wrong way round, or you integrated {m:sin(x)} as {m:+cos(x)}. The integral of {m:2 sin(x)} is {m:-2 cos(x)}, and the upper limit comes first.</li></ul>
+      <div class="solution"><p>{m:F(x)=-2 cos(x)}. {m:F(frac(pi, 3))=-2*frac(1, 2)=-1} and {m:F(frac(pi, 6))=-2*frac(sqrt(3), 2)=-sqrt(3)}. So the value is {m:-1-(-sqrt(3))=sqrt(3)-1}, about 0.732.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is {m:int() (e^x)^2 dx}?</p>
@@ -710,12 +710,12 @@
       <!-- No figure: this is a one-line integration. -->
     </div>
     <div class="worked">
-      <h3>Worked example: tan x</h3>
-      <p>Find {m:int() tan x dx}, on an interval where {m:cos x != 0}.</p>
+      <h3>Worked example: tan(x)</h3>
+      <p>Find {m:int() tan(x) dx}, on an interval where {m:cos(x) != 0}.</p>
       <ol class="steps">
-        <li>Write {m:tan x=frac(sin x, cos x)}. The derivative of the denominator {m:cos x} is {m:-sin x}.</li>
-        <li>The numerator is minus that: {m:frac(sin x, cos x)=-frac(-sin x, cos x)}.</li>
-        <li>So {m:int() tan x dx=-ln(abs(cos x))+c}.</li>
+        <li>Write {m:tan(x)=frac(sin(x), cos(x))}. The derivative of the denominator {m:cos(x)} is {m:-sin(x)}.</li>
+        <li>The numerator is minus that: {m:frac(sin(x), cos(x))=-frac(-sin(x), cos(x))}.</li>
+        <li>So {m:int() tan(x) dx=-ln(abs(cos(x)))+c}.</li>
       </ol>
       <!-- No figure: this is algebra followed by an integration. -->
     </div>
@@ -785,35 +785,35 @@
 <section>
   <div class="wrap narrow">
     <h2>7. Squares of sine and cosine</h2>
-    <p>You cannot integrate {m:cos^2 x} with the rules so far: it is not a multiple of a power of x, and not {m:cos(kx)}. The double-angle formulae from <a href="trig-compound.html">Addition formulae, double angles and the R-form</a> turn a square into a plain cosine of {m:2x}, which you can integrate. The specifications of Edexcel and OCR list this. Check your own specification if you sit another board.</p>
-    <figure class="figure-lg">{fig:integration-standard-cos-squared}<figcaption>The curve y = cos^2 x from (0, 1) to (&pi;, 1). It swings equally above and below the dashed line y = 1/2. The shaded area is under the curve from x = 0 to x = &pi;.</figcaption></figure>
+    <p>You cannot integrate {m:cos^2(x)} with the rules so far: it is not a multiple of a power of x, and not {m:cos(kx)}. The double-angle formulae from <a href="trig-compound.html">Addition formulae, double angles and the R-form</a> turn a square into a plain cosine of {m:2x}, which you can integrate. The specifications of Edexcel and OCR list this. Check your own specification if you sit another board.</p>
+    <figure class="figure-lg">{fig:integration-standard-cos-squared}<figcaption>The curve y = cos^2(x) from (0, 1) to (&pi;, 1). It swings equally above and below the dashed line y = 1/2. The shaded area is under the curve from x = 0 to x = &pi;.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> integrating {m:cos^2(kx)} and {m:sin^2(kx)}. <b>[Rebuild]</b> In radians.</p>
       <ul class="tick">
-        <li>From {m:cos(2A)=2cos^2 A-1} and {m:cos(2A)=1-2sin^2 A}, for any angle A: {m:cos^2 A=frac(1+cos(2A), 2)} and {m:sin^2 A=frac(1-cos(2A), 2)}.</li>
-        <li>So {m:int() cos^2 x dx=frac(x, 2)+frac(1, 4) sin(2x)+c} and {m:int() sin^2 x dx=frac(x, 2)-frac(1, 4) sin(2x)+c}.</li>
+        <li>From {m:cos(2A)=2cos^2(A)-1} and {m:cos(2A)=1-2sin^2(A)}, for any angle A: {m:cos^2(A)=frac(1+cos(2A), 2)} and {m:sin^2(A)=frac(1-cos(2A), 2)}.</li>
+        <li>So {m:int() cos^2(x) dx=frac(x, 2)+frac(1, 4) sin(2x)+c} and {m:int() sin^2(x) dx=frac(x, 2)-frac(1, 4) sin(2x)+c}.</li>
         <li>For a constant {m:k != 0}: {m:int() cos^2(kx) dx=frac(x, 2)+frac(1, 4k) sin(2kx)+c}.</li>
         <li>Cosine squared has a plus sign, and sine squared has a minus sign.</li>
-        <li>The power rule does not work on a power of cos x. {m:int() cos^2 x dx} is not {m:frac(cos^3 x, 3)}. Differentiate that to see: you get {m:-cos^2 x sin x}.</li>
-        <li>The picture shows why {m:frac(x, 2)} appears. The curve {m:y=cos^2 x} swings about the height {m:frac(1, 2)}, so over any interval whose length is a multiple of {m:pi} its average height is {m:frac(1, 2)}.</li>
+        <li>The power rule does not work on a power of cos(x). {m:int() cos^2(x) dx} is not {m:frac(cos^3(x), 3)}. Differentiate that to see: you get {m:-cos^2(x) sin(x)}.</li>
+        <li>The picture shows why {m:frac(x, 2)} appears. The curve {m:y=cos^2(x)} swings about the height {m:frac(1, 2)}, so over any interval whose length is a multiple of {m:pi} its average height is {m:frac(1, 2)}.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: cosine squared</h3>
-      <p>Find {m:int() cos^2 x dx}.</p>
+      <p>Find {m:int() cos^2(x) dx}.</p>
       <ol class="steps">
-        <li>Replace the square: {m:cos^2 x=frac(1+cos(2x), 2)}.</li>
+        <li>Replace the square: {m:cos^2(x)=frac(1+cos(2x), 2)}.</li>
         <li>Integrate each part: {m:int() frac(1, 2) dx=frac(x, 2)} and {m:int() frac(1, 2) cos(2x) dx=frac(1, 4) sin(2x)}.</li>
-        <li>So {m:int() cos^2 x dx=frac(x, 2)+frac(1, 4) sin(2x)+c}.</li>
+        <li>So {m:int() cos^2(x) dx=frac(x, 2)+frac(1, 4) sin(2x)+c}.</li>
       </ol>
       <!-- No figure: this is an identity followed by an integration. -->
     </div>
     <div class="worked">
       <h3>Worked example: sine squared, with limits</h3>
-      <p>Find the exact value of {m:int(0, frac(pi, 2)) sin^2 x dx}.</p>
+      <p>Find the exact value of {m:int(0, frac(pi, 2)) sin^2(x) dx}.</p>
       <ol class="steps">
         <li>An integral is {m:F(x)=frac(x, 2)-frac(1, 4) sin(2x)}.</li>
-        <li>{m:F(frac(pi, 2))=frac(pi, 4)-frac(1, 4) sin pi=frac(pi, 4)} and {m:F(0)=0}.</li>
+        <li>{m:F(frac(pi, 2))=frac(pi, 4)-frac(1, 4) sin(pi)=frac(pi, 4)} and {m:F(0)=0}.</li>
         <li>So the value is {m:frac(pi, 4)}, about 0.785.</li>
       </ol>
       <!-- No figure: this is a substitution of limits. -->
@@ -822,7 +822,7 @@
       <h3>Worked example: a different angle</h3>
       <p>Find {m:int() sin^2(3x) dx}.</p>
       <ol class="steps">
-        <li>Use {m:sin^2 A=frac(1-cos(2A), 2)} with {m:A=3x}: {m:sin^2(3x)=frac(1-cos(6x), 2)}.</li>
+        <li>Use {m:sin^2(A)=frac(1-cos(2A), 2)} with {m:A=3x}: {m:sin^2(3x)=frac(1-cos(6x), 2)}.</li>
         <li>{m:int() frac(1, 2) cos(6x) dx=frac(1, 12) sin(6x)}, by dividing by {m:k=6}.</li>
         <li>So {m:int() sin^2(3x) dx=frac(x, 2)-frac(1, 12) sin(6x)+c}.</li>
       </ol>
@@ -830,7 +830,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: the area under cosine squared</h3>
-      <p>Find the exact value of {m:int(0, pi) cos^2 x dx}. This is the shaded area in the picture.</p>
+      <p>Find the exact value of {m:int(0, pi) cos^2(x) dx}. This is the shaded area in the picture.</p>
       <ol class="steps">
         <li>An integral is {m:F(x)=frac(x, 2)+frac(1, 4) sin(2x)}.</li>
         <li>{m:F(pi)=frac(pi, 2)+frac(1, 4) sin(2*pi)=frac(pi, 2)} and {m:F(0)=0}.</li>
@@ -840,22 +840,22 @@
     </div>
     <div class="worked">
       <h3>Worked example: expand, then integrate</h3>
-      <p>Find {m:int() (1+cos x)^2 dx}.</p>
+      <p>Find {m:int() (1+cos(x))^2 dx}.</p>
       <ol class="steps">
-        <li>Expand: {m:(1+cos x)^2=1+2 cos x+cos^2 x}.</li>
-        <li>Replace {m:cos^2 x} by {m:frac(1, 2)+frac(1, 2) cos(2x)}. The total is {m:frac(3, 2)+2 cos x+frac(1, 2) cos(2x)}.</li>
-        <li>So the integral is {m:frac(3, 2) x+2 sin x+frac(1, 4) sin(2x)+c}.</li>
+        <li>Expand: {m:(1+cos(x))^2=1+2 cos(x)+cos^2(x)}.</li>
+        <li>Replace {m:cos^2(x)} by {m:frac(1, 2)+frac(1, 2) cos(2x)}. The total is {m:frac(3, 2)+2 cos(x)+frac(1, 2) cos(2x)}.</li>
+        <li>So the integral is {m:frac(3, 2) x+2 sin(x)+frac(1, 4) sin(2x)+c}.</li>
       </ol>
       <!-- No figure: this is an expansion, an identity and an integration. -->
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find {m:int() 6 sin^2 x dx}.</p>
+      <p>Find {m:int() 6 sin^2(x) dx}.</p>
       <ol class="steps">
-        <li>{m:6 sin^2 x=6*frac(1-cos(2x), 2)}. This is a number minus a multiple of {m:cos(2x)}. The multiple is <span class="blank" data-answers="3">___</span>.</li>
+        <li>{m:6 sin^2(x)=6*frac(1-cos(2x), 2)}. This is a number minus a multiple of {m:cos(2x)}. The multiple is <span class="blank" data-answers="3">___</span>.</li>
         <li>Integrate the multiple of {m:cos(2x)}, leaving its minus sign aside, by dividing by k = 2. It is <span class="blank" data-answers="3/2;1.5;(3/2)">___</span> times {m:sin(2x)}.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 6 sin^2 x dx=3x-frac(3, 2) sin(2x)+c}. Differentiate it: {m:3-3 cos(2x)=6 sin^2 x}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 6 sin^2(x) dx=3x-frac(3, 2) sin(2x)+c}. Differentiate it: {m:3-3 cos(2x)=6 sin^2(x)}.</p></details>
     </div>
   </div>
 </section>
@@ -864,22 +864,22 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: squares of sine and cosine</h2>
     <div class="q" data-answers="4x+2sin(2x)+c;4x+2sin2x+c;2sin(2x)+4x+c;2sin2x+4x+c;c+4x+2sin(2x);c+4x+2sin2x;c+2sin(2x)+4x;c+2sin2x+4x" data-mode="value">
-      <p class="qtext">Find {m:int() 8 cos^2 x dx}. Include + c. Type it like 3x+sin(4x)+c.</p>
-      <ol class="ladder"><li>Replace {m:cos^2 x} using the double-angle formula. Then multiply out the 8.</li><li>Integrate {m:cos(2x)} by dividing by k.</li></ol>
+      <p class="qtext">Find {m:int() 8 cos^2(x) dx}. Include + c. Type it like 3x+sin(4x)+c.</p>
+      <ol class="ladder"><li>Replace {m:cos^2(x)} using the double-angle formula. Then multiply out the 8.</li><li>Integrate {m:cos(2x)} by dividing by k.</li></ol>
       <ul class="wrong"><li data-if="4x-2sin(2x)+c;4x-2sin2x+c;-2sin(2x)+4x+c;-2sin2x+4x+c">Either you used the formula for sine squared, or you lost a sign. For cosine squared the sign in front of {m:cos(2x)} is plus.</li><li data-if="4x+4sin(2x)+c;4x+4sin2x+c;4sin(2x)+4x+c;4sin2x+4x+c">You did not divide by k = 2 when you integrated {m:4 cos(2x)}.</li><li data-if="4x+2sin(2x);4x+2sin2x;2sin(2x)+4x;2sin2x+4x">You left out + c. An integral without limits always ends in + c.</li></ul>
-      <div class="solution"><p>{m:8 cos^2 x=4+4 cos(2x)}. The integral is {m:4x+frac(4, 2) sin(2x)+c=4x+2 sin(2x)+c}.</p></div>
+      <div class="solution"><p>{m:8 cos^2(x)=4+4 cos(2x)}. The integral is {m:4x+frac(4, 2) sin(2x)+c=4x+2 sin(2x)+c}.</p></div>
     </div>
     <div class="q" data-answers="x/2-(1/8)sin(4x)+c;x/2-sin(4x)/8+c;x/2-1/8sin(4x)+c;(1/2)x-(1/8)sin(4x)+c;-(1/8)sin(4x)+x/2+c;-sin(4x)/8+x/2+c;x/2-(1/8)sin4x+c;x/2-sin4x/8+c;1/2x-1/8sin(4x)+c;(1/2)x-(1/8)sin4x+c;0.5x-0.125sin(4x)+c;x/2-0.125sin(4x)+c" data-mode="value">
       <p class="qtext">Find {m:int() sin^2(2x) dx}. Include + c. Type it like x/3-(1/5)sin(6x)+c.</p>
-      <ol class="ladder"><li>Use {m:sin^2 A=frac(1-cos(2A), 2)} with A as the angle in the question.</li><li>The new angle is double the angle {m:2x}. Divide by it when you integrate the cosine.</li></ol>
-      <ul class="wrong"><li data-if="x/2-(1/4)sin(4x)+c;x/2-sin(4x)/4+c;x/2-1/4sin(4x)+c;(1/2)x-(1/4)sin(4x)+c;x/2-(1/4)sin4x+c;x/2-sin4x/4+c">You left out the half from the double-angle formula. The cosine term is {m:frac(1, 2) cos(4x)}, so its integral is {m:frac(1, 2)*frac(1, 4) sin(4x)}.</li><li data-if="x/2-(1/4)sin(2x)+c;x/2-sin(2x)/4+c;x/2-1/4sin(2x)+c;(1/2)x-(1/4)sin(2x)+c;x/2-(1/4)sin2x+c;x/2-sin2x/4+c">That is {m:int() sin^2 x dx}. For {m:sin^2(2x)} the angle in the cosine is {m:4x}, not {m:2x}.</li></ul>
+      <ol class="ladder"><li>Use {m:sin^2(A)=frac(1-cos(2A), 2)} with A as the angle in the question.</li><li>The new angle is double the angle {m:2x}. Divide by it when you integrate the cosine.</li></ol>
+      <ul class="wrong"><li data-if="x/2-(1/4)sin(4x)+c;x/2-sin(4x)/4+c;x/2-1/4sin(4x)+c;(1/2)x-(1/4)sin(4x)+c;x/2-(1/4)sin4x+c;x/2-sin4x/4+c">You left out the half from the double-angle formula. The cosine term is {m:frac(1, 2) cos(4x)}, so its integral is {m:frac(1, 2)*frac(1, 4) sin(4x)}.</li><li data-if="x/2-(1/4)sin(2x)+c;x/2-sin(2x)/4+c;x/2-1/4sin(2x)+c;(1/2)x-(1/4)sin(2x)+c;x/2-(1/4)sin2x+c;x/2-sin2x/4+c">That is {m:int() sin^2(x) dx}. For {m:sin^2(2x)} the angle in the cosine is {m:4x}, not {m:2x}.</li></ul>
       <div class="solution"><p>{m:sin^2(2x)=frac(1-cos(4x), 2)}. The integral is {m:frac(x, 2)-frac(1, 2)*frac(1, 4) sin(4x)+c=frac(x, 2)-frac(1, 8) sin(4x)+c}.</p></div>
     </div>
     <div class="q" data-answers="pi/4+1/2;1/2+pi/4;(pi+2)/4;pi/4+0.5;0.5+pi/4;1/4pi+1/2;(2+pi)/4;0.25pi+0.5" data-mode="value">
-      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 4)) 2 cos^2 x dx}. Type it like pi/5+1/3.</p>
-      <ol class="ladder"><li>Replace {m:2 cos^2 x} using the double-angle formula, so that no square is left.</li><li>Integrate, then put in the limits and use radians.</li></ol>
-      <ul class="wrong"><li data-if="pi/4">You left out the second term. The integral of {m:cos(2x)} is {m:frac(1, 2) sin(2x)}, and at {m:x=frac(pi, 4)} it is {m:frac(1, 2)}.</li><li data-if="pi/4-1/2;-1/2+pi/4;pi/4-0.5">Either you subtracted the sine term, or you integrated {m:cos(2x)} with a minus sign. For {m:2 cos^2 x} the sign in front of {m:cos(2x)} is plus, and the integral of cosine has no minus sign.</li><li data-if="1.29;1.285;1.2854">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li></ul>
-      <div class="solution"><p>{m:2 cos^2 x=1+cos(2x)}, so {m:F(x)=x+frac(1, 2) sin(2x)}. {m:F(frac(pi, 4))=frac(pi, 4)+frac(1, 2)} and {m:F(0)=0}. The value is {m:frac(pi, 4)+frac(1, 2)}, about 1.285.</p></div>
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 4)) 2 cos^2(x) dx}. Type it like pi/5+1/3.</p>
+      <ol class="ladder"><li>Replace {m:2 cos^2(x)} using the double-angle formula, so that no square is left.</li><li>Integrate, then put in the limits and use radians.</li></ol>
+      <ul class="wrong"><li data-if="pi/4">You left out the second term. The integral of {m:cos(2x)} is {m:frac(1, 2) sin(2x)}, and at {m:x=frac(pi, 4)} it is {m:frac(1, 2)}.</li><li data-if="pi/4-1/2;-1/2+pi/4;pi/4-0.5">Either you subtracted the sine term, or you integrated {m:cos(2x)} with a minus sign. For {m:2 cos^2(x)} the sign in front of {m:cos(2x)} is plus, and the integral of cosine has no minus sign.</li><li data-if="1.29;1.285;1.2854">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li></ul>
+      <div class="solution"><p>{m:2 cos^2(x)=1+cos(2x)}, so {m:F(x)=x+frac(1, 2) sin(2x)}. {m:F(frac(pi, 4))=frac(pi, 4)+frac(1, 2)} and {m:F(0)=0}. The value is {m:frac(pi, 4)+frac(1, 2)}, about 1.285.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is an antiderivative of {m:cos^2(4x)}?</p>
@@ -892,10 +892,10 @@
       <div class="solution"><p>{m:cos^2(4x)=frac(1+cos(8x), 2)}, so an antiderivative is {m:frac(x, 2)+frac(sin(8x), 16)}. Its derivative is {m:frac(1, 2)+frac(cos(8x), 2)=cos^2(4x)}.</p></div>
     </div>
     <div class="q" data-answers="3pi/4+2;2+3pi/4;(3pi+8)/4;3/4pi+2;(3/4)pi+2;2+(3/4)pi;2+3/4pi;0.75pi+2;2+0.75pi" data-mode="value">
-      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 2)) (1+sin x)^2 dx}. Type it like pi/3+4.</p>
+      <p class="qtext">Find the exact value of {m:int(0, frac(pi, 2)) (1+sin(x))^2 dx}. Type it like pi/3+4.</p>
       <ol class="ladder"><li>Expand the bracket. One term has a square that needs the double-angle formula.</li><li>Integrate term by term, then put in the limits. The cosine at 0 matters.</li></ol>
-      <ul class="wrong"><li data-if="3pi/4-2;-2+3pi/4;(3pi-8)/4">Either you took the sign of the lower-limit value wrongly, or you integrated {m:sin x} as {m:+cos x}. The term {m:-2 cos x} is {m:-2} at {m:x=0}, and subtracting that adds 2.</li><li data-if="4.36;4.356;4.3562">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li></ul>
-      <div class="solution"><p>{m:(1+sin x)^2=1+2 sin x+frac(1-cos(2x), 2)=frac(3, 2)+2 sin x-frac(1, 2) cos(2x)}. So {m:F(x)=frac(3, 2) x-2 cos x-frac(1, 4) sin(2x)}. {m:F(frac(pi, 2))=frac(3*pi, 4)} and {m:F(0)=-2}. The value is {m:frac(3*pi, 4)+2}, about 4.356.</p></div>
+      <ul class="wrong"><li data-if="3pi/4-2;-2+3pi/4;(3pi-8)/4">Either you took the sign of the lower-limit value wrongly, or you integrated {m:sin(x)} as {m:+cos(x)}. The term {m:-2 cos(x)} is {m:-2} at {m:x=0}, and subtracting that adds 2.</li><li data-if="4.36;4.356;4.3562">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li></ul>
+      <div class="solution"><p>{m:(1+sin(x))^2=1+2 sin(x)+frac(1-cos(2x), 2)=frac(3, 2)+2 sin(x)-frac(1, 2) cos(2x)}. So {m:F(x)=frac(3, 2) x-2 cos(x)-frac(1, 4) sin(2x)}. {m:F(frac(pi, 2))=frac(3*pi, 4)} and {m:F(0)=-2}. The value is {m:frac(3*pi, 4)+2}, about 4.356.</p></div>
     </div>
   </div>
 </section>
@@ -990,14 +990,14 @@
       <div class="solution"><p>Her answer differentiates to {m:-frac(1, 2)*2 cos(2x)=-cos(2x)}. The integral of {m:cos(2x)} is {m:frac(1, 2) sin(2x)+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dee says:</b> &ldquo;{m:int(0, frac(3*pi, 4)) sec^2 x dx=tan(frac(3*pi, 4))-tan 0=-1}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Dee says:</b> &ldquo;{m:int(0, frac(3*pi, 4)) sec^2(x) dx=tan(frac(3*pi, 4))-tan(0)=-1}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The curve has an asymptote at x = &pi;/2, between the limits, so tan x cannot be used between 0 and 3&pi;/4</li>
+        <li data-correct>The curve has an asymptote at x = &pi;/2, between the limits, so tan(x) cannot be used between 0 and 3&pi;/4</li>
         <li data-why="The tangent of 3&pi;/4 is &minus;1. The working fails for another reason: there is an asymptote at &pi;/2, between the limits.">tan(3&pi;/4) is not &minus;1</li>
-        <li data-why="The integral of sec^2 x is tan x. It is not sec x. The problem is the asymptote at &pi;/2.">The integral of sec^2 x is sec x</li>
+        <li data-why="The integral of sec^2(x) is tan(x). It is not sec(x). The problem is the asymptote at &pi;/2.">The integral of sec^2(x) is sec(x)</li>
       </ul>
-      <ol class="ladder"><li>Where does the curve {m:y=sec^2 x} have an asymptote? Is that value between 0 and {m:frac(3*pi, 4)}?</li><li>A square is never negative, so can the area be {m:-1}?</li></ol>
-      <div class="solution"><p>{m:cos(frac(pi, 2))=0}, so {m:sec^2 x} has an asymptote at {m:x=frac(pi, 2)}, which is between 0 and {m:frac(3*pi, 4)}. The integral cannot be found by putting in the limits. A function that is never negative cannot give {m:-1}.</p></div>
+      <ol class="ladder"><li>Where does the curve {m:y=sec^2(x)} have an asymptote? Is that value between 0 and {m:frac(3*pi, 4)}?</li><li>A square is never negative, so can the area be {m:-1}?</li></ol>
+      <div class="solution"><p>{m:cos(frac(pi, 2))=0}, so {m:sec^2(x)} has an asymptote at {m:x=frac(pi, 2)}, which is between 0 and {m:frac(3*pi, 4)}. The integral cannot be found by putting in the limits. A function that is never negative cannot give {m:-1}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eli says:</b> &ldquo;{m:int() frac(1, 4x-3) dx=ln(abs(4x-3))+c}.&rdquo; What went wrong?</p>
@@ -1012,9 +1012,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Fay says:</b> &ldquo;{m:int() cos^2(2x) dx=frac(cos^3(2x), 6)+c}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The power rule is for powers of x, not of cos 2x. Use cos&sup2;(2x) = (1 + cos 4x)/2 first</li>
+        <li data-correct>The power rule is for powers of x, not of cos(2x). Use cos&sup2;(2x) = (1 + cos(4x))/2 first</li>
         <li data-why="The integral of cos^2(2x) is not a sine squared. Differentiate sin^2(2x) / 4 and you get sin(2x) cos(2x), which is not cos^2(2x).">The answer should be sin^2(2x) / 4 + c</li>
-        <li data-why="The calculation of the integral does not need a calculator. The mistake is in the method: the power rule does not work on cos 2x.">She should have used the calculator in degree mode</li>
+        <li data-why="The calculation of the integral does not need a calculator. The mistake is in the method: the power rule does not work on cos(2x).">She should have used the calculator in degree mode</li>
       </ul>
       <ol class="ladder"><li>Differentiate her answer. Do you get {m:cos^2(2x)}?</li><li>Which identity turns a square into a plain cosine?</li></ol>
       <div class="solution"><p>Her answer differentiates to {m:-cos^2(2x) sin(2x)}. The correct method is {m:cos^2(2x)=frac(1+cos(4x), 2)}, which gives {m:frac(x, 2)+frac(1, 8) sin(4x)+c}.</p></div>
@@ -1051,9 +1051,9 @@
     </div>
     <div class="q" data-answers="9-4cos(3x);-4cos(3x)+9;9-4cos3x;-4cos3x+9" data-mode="value">
       <p class="qtext">A curve has gradient {m:frac(dy, dx)=12 sin(3x)} and passes through the point {m:(0, 5)}. Find the equation of the curve. Type only the right-hand side, like 2sin(x)+6.</p>
-      <ol class="ladder"><li>Integrate to get a general equation with + c.</li><li>Put {m:x=0} and {m:y=5} into it. Remember the value of {m:cos 0}.</li></ol>
-      <ul class="wrong"><li data-if="-4cos(3x)+5;5-4cos(3x);-4cos3x+5;5-4cos3x">You used c = 5, the y-value of the point. At {m:x=0}, {m:-4 cos 0=-4}, so {m:5=-4+c}.</li><li data-if="4cos(3x)+1;1+4cos(3x);4cos3x+1;1+4cos3x">You lost the minus sign. The integral of sine is minus cosine, so {m:int() 12 sin(3x) dx=-4 cos(3x)+c}.</li></ul>
-      <div class="solution"><p>{m:y=-frac(12, 3) cos(3x)+c=-4 cos(3x)+c}. At {m:(0, 5)}: {m:5=-4 cos 0+c=-4+c}, so {m:c=9}. The curve is {m:y=9-4 cos(3x)}.</p></div>
+      <ol class="ladder"><li>Integrate to get a general equation with + c.</li><li>Put {m:x=0} and {m:y=5} into it. Remember the value of {m:cos(0)}.</li></ol>
+      <ul class="wrong"><li data-if="-4cos(3x)+5;5-4cos(3x);-4cos3x+5;5-4cos3x">You used c = 5, the y-value of the point. At {m:x=0}, {m:-4 cos(0)=-4}, so {m:5=-4+c}.</li><li data-if="4cos(3x)+1;1+4cos(3x);4cos3x+1;1+4cos3x">You lost the minus sign. The integral of sine is minus cosine, so {m:int() 12 sin(3x) dx=-4 cos(3x)+c}.</li></ul>
+      <div class="solution"><p>{m:y=-frac(12, 3) cos(3x)+c=-4 cos(3x)+c}. At {m:(0, 5)}: {m:5=-4 cos(0)+c=-4+c}, so {m:c=9}. The curve is {m:y=9-4 cos(3x)}.</p></div>
     </div>
   </div>
 </section>
@@ -1091,13 +1091,13 @@
       </div>
     </div>
     <div class="q" data-answers="2,-2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=4 sin^2 x}. The shaded region R is bounded by C, the x-axis and the line {m:x=frac(pi, 3)}. Write {m:4 sin^2 x} in the form {m:a+b cos(2x)}. Type the numbers a and b, in that order, like 1 and 3.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=4 sin^2(x)}. The shaded region R is bounded by C, the x-axis and the line {m:x=frac(pi, 3)}. Write {m:4 sin^2(x)} in the form {m:a+b cos(2x)}. Type the numbers a and b, in that order, like 1 and 3.</p>
       <figure class="qfig-lg">{fig:integration-standard-q-trig}</figure>
-      <ol class="ladder"><li>Use the double-angle formula for {m:cos(2x)} that contains {m:sin^2 x}.</li><li>Multiply the whole formula by 4.</li></ol>
+      <ol class="ladder"><li>Use the double-angle formula for {m:cos(2x)} that contains {m:sin^2(x)}.</li><li>Multiply the whole formula by 4.</li></ol>
       <ul class="wrong"><li data-if="-2,2">You swapped a and b. The form is {m:a+b cos(2x)}, so a is the number on its own and b is the number multiplying {m:cos(2x)}.</li><li data-if="2,2">You used the formula for cosine squared. For sine squared the sign in front of {m:cos(2x)} is minus.</li></ul>
       <div class="solution">
-        <p>{m:sin^2 x=frac(1-cos(2x), 2)}, so {m:4 sin^2 x=2-2 cos(2x)}. So {m:a=2} and {m:b=-2}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:sin^2 x=frac(1-cos(2x), 2)}</li><li><b>A1</b> for {m:a=2} and {m:b=-2}</li></ul>
+        <p>{m:sin^2(x)=frac(1-cos(2x), 2)}, so {m:4 sin^2(x)=2-2 cos(2x)}. So {m:a=2} and {m:b=-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sin^2(x)=frac(1-cos(2x), 2)}</li><li><b>A1</b> for {m:a=2} and {m:b=-2}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="2pi/3-sqrt(3)/2;2pi/3-sqrt3/2;(2pi)/3-sqrt(3)/2;2/3pi-sqrt(3)/2;(2/3)pi-sqrt(3)/2;-sqrt(3)/2+2pi/3;2pi/3-(1/2)sqrt(3);2pi/3-&radic;3/2" data-mode="value" data-marks="4">
@@ -1183,9 +1183,9 @@
       <li><b>Why integrating is differentiating backwards.</b> If {m:F'(x)=f(x)}, then F is an antiderivative of f. So each derivative from <a href="differentiation-standard.html">Differentiating standard functions</a> gives an integral. A rule such as {m:int() e^(kx) dx=frac(1, k) e^(kx)+c} is checked in one line, by differentiating the right-hand side.</li>
       <li><b>Why k goes underneath.</b> Differentiating {m:e^(kx)} multiplies by k. Integrating must undo that, so it divides by k. The same is true for {m:sin(kx)}, {m:cos(kx)}, {m:sec^2(kx)} and {m:frac(1, a x+b)}. This is the simplest case of the reverse chain rule. It works only when the inside of the function is a straight line {m:kx} or {m:a x+b}.</li>
       <li><b>Why the logarithm has a modulus.</b> The function {m:frac(1, x)} exists for both positive and negative x, but {m:ln x} exists only for {m:x>0}. For {m:x<0}, the graph of {m:ln(abs(x))} is the mirror image of {m:ln x} in the y-axis, so its gradient at x is {m:frac(1, x)}. This is why {m:int() frac(1, x) dx=ln(abs(x))+c} on each side of 0.</li>
-      <li><b>Why a definite integral cannot cross an asymptote.</b> Near {m:x=0}, the area under {m:frac(1, x)} grows without limit. Putting the limits into {m:ln(abs(x))} across 0 would give a number, but that number does not measure any area. The same happens for {m:sec^2 x} across {m:x=frac(pi, 2)}.</li>
+      <li><b>Why a definite integral cannot cross an asymptote.</b> Near {m:x=0}, the area under {m:frac(1, x)} grows without limit. Putting the limits into {m:ln(abs(x))} across 0 would give a number, but that number does not measure any area. The same happens for {m:sec^2(x)} across {m:x=frac(pi, 2)}.</li>
       <li><b>Why {m:frac(f'(x), f(x))} gives a logarithm.</b> For a small h, {m:f(x+h)~=f(x)+f'(x) h}, so {m:ln f(x+h)-ln f(x)=ln(frac(f(x+h), f(x)))}, which is about {m:ln(1+frac(f'(x) h, f(x)))~=frac(f'(x) h, f(x))}. The change in {m:ln f} per unit of h is {m:frac(f'(x), f(x))}. This uses {m:ln(1+t)~=t} for small t, because the gradient of {m:y=ln x} at {m:x=1} is 1 and {m:ln 1=0}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. The proof is complete with the chain rule, on a later page.</li>
-      <li><b>Why {m:cos^2 x} integrates to {m:frac(x, 2)} plus a wave.</b> {m:cos^2 x=frac(1+cos(2x), 2)}. The constant {m:frac(1, 2)} integrates to {m:frac(x, 2)}, which grows steadily. The wave {m:frac(1, 2) cos(2x)} goes up and down, and its integral stays small. So the area under {m:cos^2 x} over many waves is close to {m:frac(x, 2)}.</li>
+      <li><b>Why {m:cos^2(x)} integrates to {m:frac(x, 2)} plus a wave.</b> {m:cos^2(x)=frac(1+cos(2x), 2)}. The constant {m:frac(1, 2)} integrates to {m:frac(x, 2)}, which grows steadily. The wave {m:frac(1, 2) cos(2x)} goes up and down, and its integral stays small. So the area under {m:cos^2(x)} over many waves is close to {m:frac(x, 2)}.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
@@ -1195,9 +1195,9 @@
       <li>Taking the logarithm of a negative number. Use the modulus: {m:ln(abs(x))}.</li>
       <li>Putting a minus sign in the integral of cosine. The minus sign belongs to the integral of sine.</li>
       <li>Using sine and cosine rules with the calculator in degree mode, or with x in degrees. The rules need radians.</li>
-      <li>Putting the limits into {m:sec^2 x} instead of into its integral {m:tan x}. And crossing an asymptote such as {m:x=frac(pi, 2)}.</li>
+      <li>Putting the limits into {m:sec^2(x)} instead of into its integral {m:tan(x)}. And crossing an asymptote such as {m:x=frac(pi, 2)}.</li>
       <li>Using the rule for {m:frac(f'(x), f(x))} when the numerator is not a constant multiple of the derivative of the denominator. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}.</li>
-      <li>Integrating {m:cos^2 x} as {m:frac(cos^3 x, 3)}. Use the double-angle formula instead.</li>
+      <li>Integrating {m:cos^2(x)} as {m:frac(cos^3(x), 3)}. Use the double-angle formula instead.</li>
       <li>Subtracting inside a logarithm: {m:ln 8-ln 2} is {m:ln 4}, not {m:ln 6}.</li>
     </ul>
   </div>
@@ -1217,7 +1217,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Integration by substitution you meet the full reverse chain rule, for integrals such as {m:int() 2x e^(x^2) dx}, where the inside of the function is not a straight line. In Integration by parts you integrate a product such as {m:x e^x}, and you find {m:int() ln x dx}. In Integrating with partial fractions you split a fraction into pieces, most of which use the rule for {m:frac(1, a x+b)}. In Further Pure and at university, {m:int() e^(kx) dx=frac(1, k) e^(kx)} works for complex k, and it turns the sine and cosine rules into one rule. The integral of {m:frac(1, x)} also gives the first example of an improper integral: the area under {m:frac(1, x)} from 1 to infinity is not finite, because {m:ln x} has no upper limit. And integrals such as {m:int(0, 2*pi) cos^2 x dx=pi} are the start of Fourier series.</p>
+    <p>In Integration by substitution you meet the full reverse chain rule, for integrals such as {m:int() 2x e^(x^2) dx}, where the inside of the function is not a straight line. In Integration by parts you integrate a product such as {m:x e^x}, and you find {m:int() ln x dx}. In Integrating with partial fractions you split a fraction into pieces, most of which use the rule for {m:frac(1, a x+b)}. In Further Pure and at university, {m:int() e^(kx) dx=frac(1, k) e^(kx)} works for complex k, and it turns the sine and cosine rules into one rule. The integral of {m:frac(1, x)} also gives the first example of an improper integral: the area under {m:frac(1, x)} from 1 to infinity is not finite, because {m:ln x} has no upper limit. And integrals such as {m:int(0, 2*pi) cos^2(x) dx=pi} are the start of Fourier series.</p>
     <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
     {know-more}
     {unlocks}
