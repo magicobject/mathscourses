@@ -11,6 +11,7 @@
     "book:docx:both": "npm run build && node scripts/build-docx.mjs --tier foundation && node scripts/build-docx.mjs --tier higher",
     "book:pdf-check": "node scripts/pdf-check.mjs",
     "test": "npm run build && npm run test:unit && playwright test",
+    "test:quick": "npm run build && npm run test:unit && playwright test test/nav.spec.ts test/footer.spec.ts test/not-found.spec.ts test/page-content.spec.ts test/no-third-party.spec.ts test/contact.spec.ts",
     "test:unit": "node --test test-unit/*.test.mjs",
     "test:changed": "node scripts/test-changed.mjs",
     "test:timings": "node scripts/test-timings.mjs",
