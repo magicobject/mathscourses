@@ -62,14 +62,14 @@
       <div class="solution"><p>{m:g(2)=3*2+1=7}, and {m:f(7)=7^2=49}. So {m:fg(2)=49}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is equal to {m:sec x}?</p>
+      <p class="qtext">Which of these is equal to {m:sec(x)}?</p>
       <ul class="options">
-        <li data-correct>1 / cos x</li>
-        <li data-why="1 / sin x is cosec x. Secant pairs with cosine and cosecant pairs with sine, so the 'co' names do not line up.">1 / sin x</li>
-        <li data-why="cos^(-1) x means the inverse cosine, the angle whose cosine is x. The reciprocal of cos x is 1 / cos x.">cos^(-1) x</li>
+        <li data-correct>1 / cos(x)</li>
+        <li data-why="1 / sin(x) is cosec(x). Secant pairs with cosine and cosecant pairs with sine, so the 'co' names do not line up.">1 / sin(x)</li>
+        <li data-why="cos^(-1)(x) means the inverse cosine, the angle whose cosine is x. The reciprocal of cos(x) is 1 / cos(x).">cos^(-1)(x)</li>
       </ul>
       <ol class="ladder"><li>The reciprocal of a number is 1 divided by that number.</li><li>See <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>.</li></ol>
-      <div class="solution"><p>{m:sec x=frac(1, cos x)}, for {m:cos x != 0}.</p></div>
+      <div class="solution"><p>{m:sec(x)=frac(1, cos(x))}, for {m:cos(x) != 0}.</p></div>
     </div>
     </details>
   </div>
@@ -193,9 +193,9 @@
           <tr><th scope="row">{m:u^n}</th><td>{m:n u^(n-1)*frac(du, dx)}</td><td>n a constant and {m:u^n} defined. If n is not a whole number, {m:u>0}. If n is negative, {m:u != 0}</td></tr>
           <tr><th scope="row">{m:e^u}</th><td>{m:e^u*frac(du, dx)}</td><td>none</td></tr>
           <tr><th scope="row">{m:ln u}</th><td>{m:frac(1, u)*frac(du, dx)}</td><td>{m:u>0}</td></tr>
-          <tr><th scope="row">{m:sin u}</th><td>{m:cos u*frac(du, dx)}</td><td>u in radians</td></tr>
-          <tr><th scope="row">{m:cos u}</th><td>{m:-sin u*frac(du, dx)}</td><td>u in radians</td></tr>
-          <tr><th scope="row">{m:tan u}</th><td>{m:sec^2 u*frac(du, dx)}</td><td>u in radians, {m:cos u != 0}</td></tr>
+          <tr><th scope="row">{m:sin(u)}</th><td>{m:cos(u)*frac(du, dx)}</td><td>u in radians</td></tr>
+          <tr><th scope="row">{m:cos(u)}</th><td>{m:-sin(u)*frac(du, dx)}</td><td>u in radians</td></tr>
+          <tr><th scope="row">{m:tan(u)}</th><td>{m:sec^2(u)*frac(du, dx)}</td><td>u in radians, {m:cos(u) != 0}</td></tr>
         </tbody>
       </table>
       <ul class="tick">
@@ -216,11 +216,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: e to the power of a function</h3>
-      <p>Differentiate {m:y=e^(sin x)}.</p>
+      <p>Differentiate {m:y=e^(sin(x))}.</p>
       <ol class="steps">
-        <li>The inner function is {m:u=sin x}, and {m:frac(du, dx)=cos x}.</li>
+        <li>The inner function is {m:u=sin(x)}, and {m:frac(du, dx)=cos(x)}.</li>
         <li>The outer function {m:e^u} has derivative {m:e^u}.</li>
-        <li>So {m:frac(dy, dx)=e^(sin x)*cos x}.</li>
+        <li>So {m:frac(dy, dx)=e^(sin(x))*cos(x)}.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
     </div>
@@ -229,7 +229,7 @@
       <p>Differentiate {m:y=cos(x^3)}.</p>
       <ol class="steps">
         <li>The inner function is {m:u=x^3}, and {m:frac(du, dx)=3x^2}.</li>
-        <li>The outer function is {m:cos u}, with derivative {m:-sin u}.</li>
+        <li>The outer function is {m:cos(u)}, with derivative {m:-sin(u)}.</li>
         <li>So {m:frac(dy, dx)=-sin(x^3)*3x^2=-3x^2 sin(x^3)}.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
@@ -238,8 +238,8 @@
       <h3>Worked example: three layers</h3>
       <p>Differentiate {m:y=sin^2(3x)}, which means {m:(sin(3x))^2}.</p>
       <ol class="steps">
-        <li>There are three layers. Let {m:v=3x} and {m:u=sin v}, so {m:y=u^2}.</li>
-        <li>Then {m:frac(dy, du)=2u}, {m:frac(du, dv)=cos v} and {m:frac(dv, dx)=3}.</li>
+        <li>There are three layers. Let {m:v=3x} and {m:u=sin(v)}, so {m:y=u^2}.</li>
+        <li>Then {m:frac(dy, du)=2u}, {m:frac(du, dv)=cos(v)} and {m:frac(dv, dx)=3}.</li>
         <li>Multiply: {m:frac(dy, dx)=2 sin(3x)*cos(3x)*3=6 sin(3x) cos(3x)}.</li>
         <li>Check with a double-angle formula: {m:sin^2(3x)=frac(1-cos(6x), 2)}, which has derivative {m:3 sin(6x)}. This equals {m:6 sin(3x) cos(3x)}, because {m:sin(6x)=2 sin(3x) cos(3x)}.</li>
       </ol>
@@ -274,14 +274,14 @@
       <div class="solution"><p>{m:frac(dy, dx)=-sin(x^2)*2x=-2x sin(x^2)}. At {m:x=1.5}: {m:-3 sin(2.25)=-3*0.7781=-2.33} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the derivative of {m:y=sin^2 x}?</p>
+      <p class="qtext">Which is the derivative of {m:y=sin^2(x)}?</p>
       <ul class="options">
-        <li data-correct>2 sin x cos x</li>
-        <li data-why="This is the derivative of the outside only. It leaves out the derivative of the inside function sin x, which is cos x.">2 sin x</li>
-        <li data-why="The derivative of the outside, u^2, is 2u. It is not a cosine, and cos^2 x is not the derivative of sin^2 x.">cos^2 x</li>
+        <li data-correct>2 sin(x) cos(x)</li>
+        <li data-why="This is the derivative of the outside only. It leaves out the derivative of the inside function sin(x), which is cos(x).">2 sin(x)</li>
+        <li data-why="The derivative of the outside, u^2, is 2u. It is not a cosine, and cos^2(x) is not the derivative of sin^2(x).">cos^2(x)</li>
       </ul>
-      <ol class="ladder"><li>Write {m:sin^2 x} as {m:(sin x)^2}. The inside is {m:sin x}.</li><li>Differentiate the outside, then multiply by the derivative of the inside.</li></ol>
-      <div class="solution"><p>Let {m:u=sin x}. Then {m:y=u^2}, so {m:frac(dy, dx)=2u*cos x=2 sin x cos x}.</p></div>
+      <ol class="ladder"><li>Write {m:sin^2(x)} as {m:(sin(x))^2}. The inside is {m:sin(x)}.</li><li>Differentiate the outside, then multiply by the derivative of the inside.</li></ol>
+      <div class="solution"><p>Let {m:u=sin(x)}. Then {m:y=u^2}, so {m:frac(dy, dx)=2u*cos(x)=2 sin(x) cos(x)}.</p></div>
     </div>
     <div class="q" data-answers="3(ln(x))^2/x;3(lnx)^2/x;(3(ln(x))^2)/x;3(ln(x))^2x^-1;3(ln(x))^2x^(-1);3x^-1(ln(x))^2;(ln(x))^2(3/x);(3(lnx)^2)/x;(3/x)(ln(x))^2;(3/x)(lnx)^2;3ln^2(x)/x;(lnx)^2(3/x)" data-mode="value">
       <p class="qtext">Differentiate {m:y=(ln x)^3}, for {m:x>0}. Put brackets round {m:ln x}. Type it like 4(ln(x))^2/x^2.</p>
@@ -303,7 +303,7 @@
         <li>If {m:y=u*v}, where u and v are both functions of x, then {m:frac(dy, dx)=u*frac(dv, dx)+v*frac(du, dx)}. Both u and v must be differentiable.</li>
         <li>In words: the first times the derivative of the second, plus the second times the derivative of the first.</li>
         <li>Name u and v. Write down {m:frac(du, dx)} and {m:frac(dv, dx)}. Then put the four pieces in the rule.</li>
-        <li>If one factor is only a constant, you do not need the rule: {m:frac(d, dx)(5 sin x)=5 cos x}.</li>
+        <li>If one factor is only a constant, you do not need the rule: {m:frac(d, dx)(5 sin(x))=5 cos(x)}.</li>
         <li>If a factor is itself a function of a function, use the chain rule to find its derivative.</li>
       </ul>
     </div>
@@ -321,11 +321,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: a power times a sine</h3>
-      <p>Differentiate {m:y=x^2 sin x}.</p>
+      <p>Differentiate {m:y=x^2 sin(x)}.</p>
       <ol class="steps">
-        <li>Let {m:u=x^2} and {m:v=sin x}. Then {m:frac(du, dx)=2x} and {m:frac(dv, dx)=cos x}.</li>
-        <li>Put these in the rule: {m:frac(dy, dx)=x^2 cos x+sin x*2x}.</li>
-        <li>So {m:frac(dy, dx)=x^2 cos x+2x sin x}.</li>
+        <li>Let {m:u=x^2} and {m:v=sin(x)}. Then {m:frac(du, dx)=2x} and {m:frac(dv, dx)=cos(x)}.</li>
+        <li>Put these in the rule: {m:frac(dy, dx)=x^2 cos(x)+sin(x)*2x}.</li>
+        <li>So {m:frac(dy, dx)=x^2 cos(x)+2x sin(x)}.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
     </div>
@@ -379,14 +379,14 @@
       <div class="solution"><p>{m:frac(dy, dx)=x^3*frac(1, x)+ln x*3x^2=x^2+3x^2 ln x}. At {m:x=2}: {m:4+12 ln 2=4+8.318=12.3} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the derivative of {m:y=x sin x}?</p>
+      <p class="qtext">Which is the derivative of {m:y=x sin(x)}?</p>
       <ul class="options">
-        <li data-correct>sin x + x cos x</li>
-        <li data-why="This multiplies the two derivatives, 1 and cos x. The product rule adds two products instead. At x = pi the gradient is -pi, but this option gives -1.">cos x</li>
-        <li data-why="The two terms are added. At x = pi the gradient is -pi, since sin pi = 0 and cos pi = -1. This option gives +pi.">sin x &minus; x cos x</li>
+        <li data-correct>sin(x) + x cos(x)</li>
+        <li data-why="This multiplies the two derivatives, 1 and cos(x). The product rule adds two products instead. At x = pi the gradient is -pi, but this option gives -1.">cos(x)</li>
+        <li data-why="The two terms are added. At x = pi the gradient is -pi, since sin(pi) = 0 and cos(pi) = -1. This option gives +pi.">sin(x) &minus; x cos(x)</li>
       </ul>
-      <ol class="ladder"><li>Let {m:u=x} and {m:v=sin x}.</li><li>The first term is {m:u*frac(dv, dx)} and the second is {m:v*frac(du, dx)}.</li></ol>
-      <div class="solution"><p>{m:frac(dy, dx)=x*cos x+sin x*1=sin x+x cos x}.</p></div>
+      <ol class="ladder"><li>Let {m:u=x} and {m:v=sin(x)}.</li><li>The first term is {m:u*frac(dv, dx)} and the second is {m:v*frac(du, dx)}.</li></ol>
+      <div class="solution"><p>{m:frac(dy, dx)=x*cos(x)+sin(x)*1=sin(x)+x cos(x)}.</p></div>
     </div>
     <div class="q" data-answers="1/2;0.5" data-mode="value">
       <p class="qtext">The curve {m:y=x e^(-2x)} has one point where the gradient is 0. Find its x-coordinate. Type it like 3/4.</p>
@@ -484,14 +484,14 @@
       <div class="solution"><p>{m:frac(dy, dx)=frac((x+2)e^x-e^x*1, (x+2)^2)=frac((x+1)e^x, (x+2)^2)}. At {m:x=1} this is {m:frac(2e, 9)=0.604} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the derivative of {m:y=frac(cos x, x)}, for {m:x != 0}?</p>
+      <p class="qtext">Which is the derivative of {m:y=frac(cos(x), x)}, for {m:x != 0}?</p>
       <ul class="options">
-        <li data-correct>&minus;(x sin x + cos x) / x^2</li>
-        <li data-why="This divides the derivative of the numerator by the derivative of the denominator, which is not the quotient rule. The denominator must be squared and the rule has two products.">&minus;sin x</li>
-        <li data-why="This swaps the two products in the numerator. At x = pi/2 the gradient is -2/pi, which is negative, but this option gives a positive value.">(x sin x + cos x) / x^2</li>
+        <li data-correct>&minus;(x sin(x) + cos(x)) / x^2</li>
+        <li data-why="This divides the derivative of the numerator by the derivative of the denominator, which is not the quotient rule. The denominator must be squared and the rule has two products.">&minus;sin(x)</li>
+        <li data-why="This swaps the two products in the numerator. At x = pi/2 the gradient is -2/pi, which is negative, but this option gives a positive value.">(x sin(x) + cos(x)) / x^2</li>
       </ul>
-      <ol class="ladder"><li>Let {m:u=cos x} and {m:v=x}.</li><li>The derivative of {m:cos x} is {m:-sin x}.</li></ol>
-      <div class="solution"><p>{m:frac(dy, dx)=frac(x*(-sin x)-cos x*1, x^2)=-frac(x sin x+cos x, x^2)}.</p></div>
+      <ol class="ladder"><li>Let {m:u=cos(x)} and {m:v=x}.</li><li>The derivative of {m:cos(x)} is {m:-sin(x)}.</li></ol>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(x*(-sin(x))-cos(x)*1, x^2)=-frac(x sin(x)+cos(x), x^2)}.</p></div>
     </div>
     <div class="q" data-answers="-2 or 2" data-mode="value">
       <p class="qtext">The curve {m:y=frac(x, x^2+4)} has two points where the gradient is 0. Find their x-coordinates. Type them like 1 or 5.</p>
@@ -505,26 +505,26 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Secant, cosecant and cotangent</h2>
-    <p>The three {term:reciprocal-trig-functions|reciprocal trigonometric functions} are {m:sec x=frac(1, cos x)}, {m:cosec x=frac(1, sin x)} and {m:cot x=frac(cos x, sin x)}, which is {m:frac(1, tan x)} wherever {m:tan x} is defined and not 0. You met them in <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>. Their derivatives follow from the chain rule and the quotient rule, and the worked examples below show how. The three results are {term:derivative-of-sec-cosec-cot|given in the formula booklet} for AQA and OCR. You must know how to use them.</p>
+    <p>The three {term:reciprocal-trig-functions|reciprocal trigonometric functions} are {m:sec(x)=frac(1, cos(x))}, {m:cosec(x)=frac(1, sin(x))} and {m:cot(x)=frac(cos(x), sin(x))}, which is {m:frac(1, tan(x))} wherever {m:tan(x)} is defined and not 0. You met them in <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>. Their derivatives follow from the chain rule and the quotient rule, and the worked examples below show how. The three results are {term:derivative-of-sec-cosec-cot|given in the formula booklet} for AQA and OCR. You must know how to use them.</p>
     <div class="key">
-      <p><b>Key idea:</b> the derivatives of {m:sec x}, {m:cosec x} and {m:cot x}. <b>[Given]</b></p>
+      <p><b>Key idea:</b> the derivatives of {m:sec(x)}, {m:cosec(x)} and {m:cot(x)}. <b>[Given]</b></p>
       <ul class="tick">
-        <li>{m:frac(d, dx)(sec x)=sec x tan x}, for {m:cos x != 0}.</li>
-        <li>{m:frac(d, dx)(cosec x)=-cosec x cot x}, for {m:sin x != 0}.</li>
-        <li>{m:frac(d, dx)(cot x)=-cosec^2 x}, for {m:sin x != 0}.</li>
+        <li>{m:frac(d, dx)(sec(x))=sec(x) tan(x)}, for {m:cos(x) != 0}.</li>
+        <li>{m:frac(d, dx)(cosec(x))=-cosec(x) cot(x)}, for {m:sin(x) != 0}.</li>
+        <li>{m:frac(d, dx)(cot(x))=-cosec^2(x)}, for {m:sin(x) != 0}.</li>
         <li>The booklet gives these for x. With an angle kx inside, the chain rule multiplies by k: {m:frac(d, dx)(sec(kx))=k sec(kx) tan(kx)}, and the same for the other two.</li>
         <li>Memory aid: cosine, cosecant and cotangent all start with &ldquo;co&rdquo;, and all three derivatives have a minus sign. Secant has none.</li>
       </ul>
     </div>
-    <figure class="figure-lg">{fig:differentiation-rules-sec-gradient}<figcaption>The branch of {m:y=sec x} between the two dashed asymptotes. At (&pi;/4, &radic;2) the height is {m:sec(frac(pi, 4))=sqrt(2)} and {m:tan(frac(pi, 4))=1}. So the gradient is {m:sec x tan x=sqrt(2)}, about 1.41.</figcaption></figure>
+    <figure class="figure-lg">{fig:differentiation-rules-sec-gradient}<figcaption>The branch of {m:y=sec(x)} between the two dashed asymptotes. At (&pi;/4, &radic;2) the height is {m:sec(frac(pi, 4))=sqrt(2)} and {m:tan(frac(pi, 4))=1}. So the gradient is {m:sec(x) tan(x)=sqrt(2)}, about 1.41.</figcaption></figure>
     <div class="worked">
-      <h3>Worked example: where the derivative of sec x comes from</h3>
-      <p>Use the chain rule to show that {m:frac(d, dx)(sec x)=sec x tan x}.</p>
+      <h3>Worked example: where the derivative of sec(x) comes from</h3>
+      <p>Use the chain rule to show that {m:frac(d, dx)(sec(x))=sec(x) tan(x)}.</p>
       <ol class="steps">
-        <li>Write {m:sec x=(cos x)^(-1)}. Let {m:u=cos x}, so {m:y=u^(-1)}.</li>
-        <li>Then {m:frac(dy, du)=-u^(-2)} and {m:frac(du, dx)=-sin x}.</li>
-        <li>Multiply: {m:frac(dy, dx)=-u^(-2)*(-sin x)=frac(sin x, cos^2 x)}.</li>
-        <li>Split the fraction: {m:frac(sin x, cos^2 x)=frac(1, cos x)*frac(sin x, cos x)=sec x tan x}.</li>
+        <li>Write {m:sec(x)=(cos(x))^(-1)}. Let {m:u=cos(x)}, so {m:y=u^(-1)}.</li>
+        <li>Then {m:frac(dy, du)=-u^(-2)} and {m:frac(du, dx)=-sin(x)}.</li>
+        <li>Multiply: {m:frac(dy, dx)=-u^(-2)*(-sin(x))=frac(sin(x), cos^2(x))}.</li>
+        <li>Split the fraction: {m:frac(sin(x), cos^2(x))=frac(1, cos(x))*frac(sin(x), cos(x))=sec(x) tan(x)}.</li>
       </ol>
       <!-- The figure above shows the result at x = pi/4. -->
     </div>
@@ -533,18 +533,18 @@
       <p>Differentiate {m:y=cosec(x^2)}.</p>
       <ol class="steps">
         <li>The inner function is {m:u=x^2}, and {m:frac(du, dx)=2x}.</li>
-        <li>The outer function {m:cosec u} has derivative {m:-cosec u cot u}.</li>
+        <li>The outer function {m:cosec(u)} has derivative {m:-cosec(u) cot(u)}.</li>
         <li>Multiply {m:-cosec(x^2) cot(x^2)} by {m:2x}. The derivative is {m:-2x cosec(x^2) cot(x^2)}.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
     </div>
     <div class="worked">
-      <h3>Worked example: where the derivative of cot x comes from</h3>
-      <p>Use the quotient rule to show that {m:frac(d, dx)(cot x)=-cosec^2 x}.</p>
+      <h3>Worked example: where the derivative of cot(x) comes from</h3>
+      <p>Use the quotient rule to show that {m:frac(d, dx)(cot(x))=-cosec^2(x)}.</p>
       <ol class="steps">
-        <li>Write {m:cot x=frac(cos x, sin x)}. Let {m:u=cos x} and {m:v=sin x}. Then {m:frac(du, dx)=-sin x} and {m:frac(dv, dx)=cos x}.</li>
-        <li>The rule gives {m:frac(dy, dx)=frac(sin x*(-sin x)-cos x*cos x, sin^2 x)=frac(-(sin^2 x+cos^2 x), sin^2 x)}.</li>
-        <li>Use {m:sin^2 x+cos^2 x=1}: {m:frac(dy, dx)=-frac(1, sin^2 x)=-cosec^2 x}.</li>
+        <li>Write {m:cot(x)=frac(cos(x), sin(x))}. Let {m:u=cos(x)} and {m:v=sin(x)}. Then {m:frac(du, dx)=-sin(x)} and {m:frac(dv, dx)=cos(x)}.</li>
+        <li>The rule gives {m:frac(dy, dx)=frac(sin(x)*(-sin(x))-cos(x)*cos(x), sin^2(x))=frac(-(sin^2(x)+cos^2(x)), sin^2(x))}.</li>
+        <li>Use {m:sin^2(x)+cos^2(x)=1}: {m:frac(dy, dx)=-frac(1, sin^2(x))=-cosec^2(x)}.</li>
       </ol>
       <!-- No figure: this is an algebra derivation. -->
     </div>
@@ -552,7 +552,7 @@
       <h3>Worked example: an exact gradient</h3>
       <p>Find the exact gradient of {m:y=3 sec(2x)} at {m:x=frac(pi, 8)}.</p>
       <ol class="steps">
-        <li>Let {m:u=2x}, so {m:frac(du, dx)=2}. The derivative of {m:3 sec u} is {m:3 sec u tan u}.</li>
+        <li>Let {m:u=2x}, so {m:frac(du, dx)=2}. The derivative of {m:3 sec(u)} is {m:3 sec(u) tan(u)}.</li>
         <li>So {m:frac(dy, dx)=3 sec(2x) tan(2x)*2=6 sec(2x) tan(2x)}.</li>
         <li>At {m:x=frac(pi, 8)} the angle {m:2x} is {m:frac(pi, 4)}. Then {m:sec(frac(pi, 4))=sqrt(2)} and {m:tan(frac(pi, 4))=1}.</li>
         <li>The gradient is {m:6*sqrt(2)*1=6 sqrt(2)}, which is about 8.49.</li>
@@ -563,7 +563,7 @@
       <h3>Now you finish it</h3>
       <p>Differentiate {m:y=cot(4x)}.</p>
       <ol class="steps">
-        <li>The derivative of {m:cot u} is {m:-cosec^2 u*frac(du, dx)}. Here {m:u=4x}.</li>
+        <li>The derivative of {m:cot(u)} is {m:-cosec^2(u)*frac(du, dx)}. Here {m:u=4x}.</li>
         <li>So {m:frac(du, dx)=}<span class="blank" data-answers="4">___</span>.</li>
         <li>Multiply and put {m:4x} back in place of u: {m:frac(dy, dx)=}<span class="blank" data-answers="-4cosec^2(4x);-4cosec(4x)^2;-4/sin^2(4x);-4(cosec(4x))^2;-4/(sin(4x))^2">___</span>.</li>
       </ol>
@@ -577,15 +577,15 @@
     <h2>Check your knowledge: secant, cosecant and cotangent</h2>
     <div class="q" data-answers="-6cosec(3x)cot(3x);-6cot(3x)cosec(3x);-6cosec3xcot3x;-6cot3xcosec3x;-6cosec(3x)cot3x;-6cosec3xcot(3x);-6cot(3x)cosec3x;-6cot3xcosec(3x)" data-mode="value">
       <p class="qtext">Differentiate {m:y=2 cosec(3x)}. Type it like 5sec(2x)tan(2x).</p>
-      <ol class="ladder"><li>Write down the derivative of {m:cosec u}, with {m:u=3x}.</li><li>Multiply by the derivative of the inside, and keep the multiplier 2.</li></ol>
-      <ul class="wrong"><li data-if="6cosec(3x)cot(3x);6cot(3x)cosec(3x);6cosec3xcot3x">You lost the minus sign. The derivative of cosecant has a minus sign, like the derivatives of cosine and cotangent.</li><li data-if="-2cosec(3x)cot(3x);-2cot(3x)cosec(3x);-2cosec3xcot3x">You left out the factor k = 3. With an angle {m:3x} inside, multiply by 3.</li><li data-if="-6cosec^2(3x)">That is the derivative of {m:cot(3x)}, with the multiplier 2 and the factor 3. The derivative of {m:cosec u} is {m:-cosec u cot u}.</li></ul>
-      <div class="solution"><p>The derivative of {m:cosec u} is {m:-cosec u cot u}. With {m:u=3x} and the multiplier 2: {m:frac(dy, dx)=2*(-cosec(3x) cot(3x))*3=-6 cosec(3x) cot(3x)}.</p></div>
+      <ol class="ladder"><li>Write down the derivative of {m:cosec(u)}, with {m:u=3x}.</li><li>Multiply by the derivative of the inside, and keep the multiplier 2.</li></ol>
+      <ul class="wrong"><li data-if="6cosec(3x)cot(3x);6cot(3x)cosec(3x);6cosec3xcot3x">You lost the minus sign. The derivative of cosecant has a minus sign, like the derivatives of cosine and cotangent.</li><li data-if="-2cosec(3x)cot(3x);-2cot(3x)cosec(3x);-2cosec3xcot3x">You left out the factor k = 3. With an angle {m:3x} inside, multiply by 3.</li><li data-if="-6cosec^2(3x)">That is the derivative of {m:cot(3x)}, with the multiplier 2 and the factor 3. The derivative of {m:cosec(u)} is {m:-cosec(u) cot(u)}.</li></ul>
+      <div class="solution"><p>The derivative of {m:cosec(u)} is {m:-cosec(u) cot(u)}. With {m:u=3x} and the multiplier 2: {m:frac(dy, dx)=2*(-cosec(3x) cot(3x))*3=-6 cosec(3x) cot(3x)}.</p></div>
     </div>
     <div class="q" data-answers="-2sqrt(3);-2sqrt3;-2*sqrt(3);-2root3;-2&radic;3;-sqrt(12)" data-mode="value">
-      <p class="qtext">Find the exact gradient of {m:y=cosec x} at {m:x=frac(pi, 6)}. Type it like 5sqrt(2).</p>
-      <ol class="ladder"><li>Write down the derivative of {m:cosec x}. Then put in {m:x=frac(pi, 6)}.</li><li>Use {m:sin(frac(pi, 6))=frac(1, 2)} and {m:tan(frac(pi, 6))=frac(1, sqrt(3))}.</li></ol>
-      <ul class="wrong"><li data-if="-3.46;-3.464;-3.4641">That is the decimal value. The question asks for an exact answer, so leave the root in it.</li><li data-if="2sqrt(3);2sqrt3;2&radic;3">You lost the minus sign. The derivative of {m:cosec x} is {m:-cosec x cot x}, and the gradient here is negative.</li><li data-if="-2">You used {m:cot(frac(pi, 6))=1}. But {m:cot(frac(pi, 6))=frac(1, tan(frac(pi, 6)))=sqrt(3)}.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=-cosec x cot x}. At {m:x=frac(pi, 6)}, {m:cosec x=2} and {m:cot x=sqrt(3)}. So the gradient is {m:-2 sqrt(3)}, about {m:-3.46}.</p></div>
+      <p class="qtext">Find the exact gradient of {m:y=cosec(x)} at {m:x=frac(pi, 6)}. Type it like 5sqrt(2).</p>
+      <ol class="ladder"><li>Write down the derivative of {m:cosec(x)}. Then put in {m:x=frac(pi, 6)}.</li><li>Use {m:sin(frac(pi, 6))=frac(1, 2)} and {m:tan(frac(pi, 6))=frac(1, sqrt(3))}.</li></ol>
+      <ul class="wrong"><li data-if="-3.46;-3.464;-3.4641">That is the decimal value. The question asks for an exact answer, so leave the root in it.</li><li data-if="2sqrt(3);2sqrt3;2&radic;3">You lost the minus sign. The derivative of {m:cosec(x)} is {m:-cosec(x) cot(x)}, and the gradient here is negative.</li><li data-if="-2">You used {m:cot(frac(pi, 6))=1}. But {m:cot(frac(pi, 6))=frac(1, tan(frac(pi, 6)))=sqrt(3)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-cosec(x) cot(x)}. At {m:x=frac(pi, 6)}, {m:cosec(x)=2} and {m:cot(x)=sqrt(3)}. So the gradient is {m:-2 sqrt(3)}, about {m:-3.46}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the derivative of {m:y=cot(3x)}?</p>
@@ -594,13 +594,13 @@
         <li data-why="The derivative of cotangent has a minus sign, like the other 'co' functions.">3 cosec^2(3x)</li>
         <li data-why="This leaves out the factor k = 3 from the angle inside.">&minus;cosec^2(3x)</li>
       </ul>
-      <ol class="ladder"><li>The derivative of {m:cot u} is {m:-cosec^2 u} times {m:frac(du, dx)}.</li><li>Say what u is, and what {m:frac(du, dx)} is, before you combine them.</li></ol>
+      <ol class="ladder"><li>The derivative of {m:cot(u)} is {m:-cosec^2(u)} times {m:frac(du, dx)}.</li><li>Say what u is, and what {m:frac(du, dx)} is, before you combine them.</li></ol>
       <div class="solution"><p>{m:frac(d, dx)(cot(3x))=-cosec^2(3x)*3=-3 cosec^2(3x)}.</p></div>
     </div>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">Find the gradient of {m:y=2 cot(frac(x, 2))} at {m:x=frac(pi, 2)}. Type only the number.</p>
-      <ol class="ladder"><li>Use {m:-cosec^2 u*frac(du, dx)}, with u the angle inside.</li><li>The angle at {m:x=frac(pi, 2)} is a standard one. Use {m:sin(frac(pi, 4))=frac(1, sqrt(2))}.</li></ol>
-      <ul class="wrong"><li data-if="-4">You left out the factor k = 1/2 from the angle inside. The multiplier 2 and the factor 1/2 together make 1.</li><li data-if="2">You lost the minus sign. The derivative of {m:cot u} is {m:-cosec^2 u*frac(du, dx)}.</li><li data-if="-1">You used {m:cosec^2(frac(pi, 4))=1}. But {m:sin(frac(pi, 4))=frac(1, sqrt(2))}, so {m:cosec^2(frac(pi, 4))=2}.</li></ul>
+      <ol class="ladder"><li>Use {m:-cosec^2(u)*frac(du, dx)}, with u the angle inside.</li><li>The angle at {m:x=frac(pi, 2)} is a standard one. Use {m:sin(frac(pi, 4))=frac(1, sqrt(2))}.</li></ol>
+      <ul class="wrong"><li data-if="-4">You left out the factor k = 1/2 from the angle inside. The multiplier 2 and the factor 1/2 together make 1.</li><li data-if="2">You lost the minus sign. The derivative of {m:cot(u)} is {m:-cosec^2(u)*frac(du, dx)}.</li><li data-if="-1">You used {m:cosec^2(frac(pi, 4))=1}. But {m:sin(frac(pi, 4))=frac(1, sqrt(2))}, so {m:cosec^2(frac(pi, 4))=2}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=2*(-cosec^2(frac(x, 2)))*frac(1, 2)=-cosec^2(frac(x, 2))}. At {m:x=frac(pi, 2)} the angle is {m:frac(pi, 4)}, and {m:cosec^2(frac(pi, 4))=2}. So the gradient is {m:-2}.</p></div>
     </div>
   </div>
@@ -702,10 +702,10 @@
       <div class="solution"><p>{m:frac(dy, dx)=frac(1, frac(dx, dy))} fails exactly when {m:frac(dx, dy)=0}. There y changes while x stays the same for a moment, so the tangent is vertical.</p></div>
     </div>
     <div class="q" data-answers="2/5;0.4" data-mode="value">
-      <p class="qtext">The curve {m:x=2y+sin y} passes through the point where {m:y=frac(pi, 3)}. Find {m:frac(dy, dx)} at that point. Type it like 3/8.</p>
+      <p class="qtext">The curve {m:x=2y+sin(y)} passes through the point where {m:y=frac(pi, 3)}. Find {m:frac(dy, dx)} at that point. Type it like 3/8.</p>
       <ol class="ladder"><li>Differentiate x with respect to y, then turn it upside down.</li><li>Use {m:cos(frac(pi, 3))=frac(1, 2)}, or put your calculator in radians.</li></ol>
-      <ul class="wrong"><li data-if="5/2;2.5">That is {m:frac(dx, dy)} at the point. The gradient {m:frac(dy, dx)} is 1 divided by it.</li><li data-if="1/2;0.5">You left out the derivative of {m:sin y}. It is {m:cos y}, so {m:frac(dx, dy)=2+cos y}.</li><li data-if="0.333;0.3333;1/3">Your calculator was in degree mode. The angle is in radians: switch so that RAD shows.</li></ul>
-      <div class="solution"><p>{m:frac(dx, dy)=2+cos y}, which is {m:2+frac(1, 2)=frac(5, 2)} at {m:y=frac(pi, 3)}. So {m:frac(dy, dx)=frac(2, 5)}.</p></div>
+      <ul class="wrong"><li data-if="5/2;2.5">That is {m:frac(dx, dy)} at the point. The gradient {m:frac(dy, dx)} is 1 divided by it.</li><li data-if="1/2;0.5">You left out the derivative of {m:sin(y)}. It is {m:cos(y)}, so {m:frac(dx, dy)=2+cos(y)}.</li><li data-if="0.333;0.3333;1/3">Your calculator was in degree mode. The angle is in radians: switch so that RAD shows.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dy)=2+cos(y)}, which is {m:2+frac(1, 2)=frac(5, 2)} at {m:y=frac(pi, 3)}. So {m:frac(dy, dx)=frac(2, 5)}.</p></div>
     </div>
   </div>
 </section>
@@ -913,7 +913,7 @@
       <p class="qtext">Find the gradient of {m:y=frac(sin(2x), x)} at {m:x=1}, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>The outermost operation is a quotient. Use the chain rule to differentiate {m:sin(2x)}.</li><li>Put your calculator in radians before you put in {m:x=1}.</li></ol>
       <ul class="wrong"><li data-if="1.74">You swapped the two products in the numerator. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the denominator first.</li><li data-if="1.96">Your calculator was in degree mode. The rules need radians: switch so that RAD shows.</li><li data-if="-1.33">You left out the derivative of the inside of {m:sin(2x)}. The derivative of {m:sin(2x)} is {m:2 cos(2x)}, not {m:cos(2x)}.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=frac(x*2 cos(2x)-sin(2x)*1, x^2)}. At {m:x=1}: {m:2 cos 2-sin 2=-0.832-0.909=-1.74} to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(x*2 cos(2x)-sin(2x)*1, x^2)}. At {m:x=1}: {m:2 cos(2)-sin(2)=-0.832-0.909=-1.74} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="(-2,-2);-2,-2" data-mode="value">
       <p class="qtext">The curve {m:y=x sqrt(x+3)}, for {m:x>-3}, has one stationary point. Find its coordinates. Type them like (1, 5).</p>
@@ -922,14 +922,14 @@
       <div class="solution"><p>{m:frac(dy, dx)=sqrt(x+3)+frac(x, 2 sqrt(x+3))=frac(3x+6, 2 sqrt(x+3))}. This is 0 when {m:x=-2}. Then {m:y=-2 sqrt(1)=-2}. The point is {m:(-2, -2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which description fits the differentiation of {m:y=sin(x^2) cos x}?</p>
+      <p class="qtext">Which description fits the differentiation of {m:y=sin(x^2) cos(x)}?</p>
       <ul class="options">
         <li data-correct>The product rule, with the chain rule to differentiate sin(x^2)</li>
         <li data-why="The outermost operation is a product of two functions, not a function of a function. The chain rule is needed only inside the first factor.">The chain rule only</li>
         <li data-why="There is no division in this function, so the quotient rule is not needed.">The quotient rule</li>
       </ul>
       <ol class="ladder"><li>What is the last thing you would do on a calculator?</li><li>Then ask which piece needs a rule of its own.</li></ol>
-      <div class="solution"><p>The last step is to multiply {m:sin(x^2)} by {m:cos x}, so use the product rule. The derivative of {m:sin(x^2)} needs the chain rule: it is {m:2x cos(x^2)}.</p></div>
+      <div class="solution"><p>The last step is to multiply {m:sin(x^2)} by {m:cos(x)}, so use the product rule. The derivative of {m:sin(x^2)} needs the chain rule: it is {m:2x cos(x^2)}.</p></div>
     </div>
   </div>
 </section>
@@ -998,14 +998,14 @@
       <div class="solution"><p>The inner function is {m:2x+3}, with derivative 2. So {m:frac(dy, dx)=4(2x+3)^3*2=8(2x+3)^3}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> &ldquo;{m:y=x^3 cos x}, so {m:frac(dy, dx)=-3x^2 sin x}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:y=x^3 cos(x)}, so {m:frac(dy, dx)=-3x^2 sin(x)}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>He multiplied the two derivatives. The product rule gives 3x^2 cos x &minus; x^3 sin x</li>
+        <li data-correct>He multiplied the two derivatives. The product rule gives 3x^2 cos(x) &minus; x^3 sin(x)</li>
         <li data-why="There is no division in this function. It is a product, so the quotient rule does not apply.">He should have used the quotient rule</li>
         <li data-why="At x = pi the gradient is -3 pi squared, about -29.6. Ben's answer gives 0.">Nothing: it is correct</li>
       </ul>
       <ol class="ladder"><li>Write down the product rule with u and v.</li><li>It has two terms, and they are added.</li></ol>
-      <div class="solution"><p>{m:frac(dy, dx)=x^3*(-sin x)+cos x*3x^2=3x^2 cos x-x^3 sin x}.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=x^3*(-sin(x))+cos(x)*3x^2=3x^2 cos(x)-x^3 sin(x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cam says:</b> &ldquo;{m:y=frac(x, x+1)}, so {m:frac(dy, dx)=frac(x*1-(x+1)*1, (x+1)^2)=-frac(1, (x+1)^2)}.&rdquo; What went wrong?</p>
@@ -1050,10 +1050,10 @@
       <div class="solution"><p>{m:frac(dy, dx)=sqrt(x)*e^x+e^x*frac(1, 2sqrt(x))}. At {m:x=1}: {m:e+frac(e, 2)=frac(3e, 2)=4.08} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="0.642" data-mode="value">
-      <p class="qtext">Find the gradient of {m:y=ln(sin x)} at {m:x=1}, to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>The inside is {m:sin x}. The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}.</li><li>Put your calculator in radians.</li></ol>
-      <ul class="wrong"><li data-if="57.3">Your calculator was in degree mode. The rules need radians: switch so that RAD shows.</li><li data-if="0.54;0.540">You left out the division by {m:sin x}. The derivative of {m:ln u} is {m:frac(1, u)} times {m:frac(du, dx)}, so the numerator {m:cos x} is divided by {m:sin x}.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=frac(cos x, sin x)=cot x}. At {m:x=1} this is {m:frac(0.5403, 0.8415)=0.642} to 3 significant figures.</p></div>
+      <p class="qtext">Find the gradient of {m:y=ln(sin(x))} at {m:x=1}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>The inside is {m:sin(x)}. The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}.</li><li>Put your calculator in radians.</li></ol>
+      <ul class="wrong"><li data-if="57.3">Your calculator was in degree mode. The rules need radians: switch so that RAD shows.</li><li data-if="0.54;0.540">You left out the division by {m:sin(x)}. The derivative of {m:ln u} is {m:frac(1, u)} times {m:frac(du, dx)}, so the numerator {m:cos(x)} is divided by {m:sin(x)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(cos(x), sin(x))=cot(x)}. At {m:x=1} this is {m:frac(0.5403, 0.8415)=0.642} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="5/16;0.3125" data-mode="value">
       <p class="qtext">Find the gradient of {m:y=frac(x, sqrt(x+1))} at {m:x=3}. Type it like 3/8.</p>
@@ -1075,22 +1075,22 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
     <div class="q" data-answers="2e^(2x)sin(x)+e^(2x)cos(x);e^(2x)cos(x)+2e^(2x)sin(x);2e^(2x)sin(x)+cos(x)e^(2x);cos(x)e^(2x)+2e^(2x)sin(x);2sin(x)e^(2x)+e^(2x)cos(x);e^(2x)cos(x)+2sin(x)e^(2x);2sin(x)e^(2x)+cos(x)e^(2x);cos(x)e^(2x)+2sin(x)e^(2x);e^(2x)(2sin(x)+cos(x));(2sin(x)+cos(x))e^(2x);e^(2x)(cos(x)+2sin(x));(cos(x)+2sin(x))e^(2x);2e^(2x)sin(x)+e^(2x)cosx;e^(2x)cosx+2e^(2x)sin(x);2e^(2x)sin(x)+cosxe^(2x);cosxe^(2x)+2e^(2x)sin(x);2sin(x)e^(2x)+e^(2x)cosx;e^(2x)cosx+2sin(x)e^(2x);2sin(x)e^(2x)+cosxe^(2x);cosxe^(2x)+2sin(x)e^(2x);e^(2x)(2sin(x)+cosx);(2sin(x)+cosx)e^(2x);e^(2x)(cosx+2sin(x));(cosx+2sin(x))e^(2x);2e^(2x)sinx+e^(2x)cos(x);e^(2x)cos(x)+2e^(2x)sinx;2e^(2x)sinx+cos(x)e^(2x);cos(x)e^(2x)+2e^(2x)sinx;2sinxe^(2x)+e^(2x)cos(x);e^(2x)cos(x)+2sinxe^(2x);2sinxe^(2x)+cos(x)e^(2x);cos(x)e^(2x)+2sinxe^(2x);e^(2x)(2sinx+cos(x));(2sinx+cos(x))e^(2x);e^(2x)(cos(x)+2sinx);(cos(x)+2sinx)e^(2x);2e^(2x)sinx+e^(2x)cosx;e^(2x)cosx+2e^(2x)sinx;2e^(2x)sinx+cosxe^(2x);cosxe^(2x)+2e^(2x)sinx;2sinxe^(2x)+e^(2x)cosx;e^(2x)cosx+2sinxe^(2x);2sinxe^(2x)+cosxe^(2x);cosxe^(2x)+2sinxe^(2x);e^(2x)(2sinx+cosx);(2sinx+cosx)e^(2x);e^(2x)(cosx+2sinx);(cosx+2sinx)e^(2x)" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=e^(2x) sin x}, for {m:0<=x<=pi}. Find {m:frac(dy, dx)}. Type it like 3e^(2x)cos(x).</p>
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=e^(2x) sin(x)}, for {m:0<=x<=pi}. Find {m:frac(dy, dx)}. Type it like 3e^(2x)cos(x).</p>
       <figure class="qfig-lg">{fig:differentiation-rules-q-wave}</figure>
-      <ol class="ladder"><li>Use the product rule with {m:u=e^(2x)} and {m:v=sin x}.</li><li>The derivative of {m:e^(2x)} has the factor k = 2.</li></ol>
+      <ol class="ladder"><li>Use the product rule with {m:u=e^(2x)} and {m:v=sin(x)}.</li><li>The derivative of {m:e^(2x)} has the factor k = 2.</li></ol>
       <ul class="wrong"><li data-if="e^(2x)(sin(x)+cos(x));(sin(x)+cos(x))e^(2x);e^(2x)(cos(x)+sin(x));(cos(x)+sin(x))e^(2x);e^(2x)sin(x)+e^(2x)cos(x);e^(2x)cos(x)+e^(2x)sin(x);e^(2x)sin(x)+cos(x)e^(2x);cos(x)e^(2x)+e^(2x)sin(x);sin(x)e^(2x)+e^(2x)cos(x);e^(2x)cos(x)+sin(x)e^(2x);sin(x)e^(2x)+cos(x)e^(2x);cos(x)e^(2x)+sin(x)e^(2x);e^(2x)(sin(x)+cosx);(sin(x)+cosx)e^(2x);e^(2x)(cosx+sin(x));(cosx+sin(x))e^(2x);e^(2x)sin(x)+e^(2x)cosx;e^(2x)cosx+e^(2x)sin(x);e^(2x)sin(x)+cosxe^(2x);cosxe^(2x)+e^(2x)sin(x);sin(x)e^(2x)+e^(2x)cosx;e^(2x)cosx+sin(x)e^(2x);sin(x)e^(2x)+cosxe^(2x);cosxe^(2x)+sin(x)e^(2x);e^(2x)(sinx+cos(x));(sinx+cos(x))e^(2x);e^(2x)(cos(x)+sinx);(cos(x)+sinx)e^(2x);e^(2x)sinx+e^(2x)cos(x);e^(2x)cos(x)+e^(2x)sinx;e^(2x)sinx+cos(x)e^(2x);cos(x)e^(2x)+e^(2x)sinx;sinxe^(2x)+e^(2x)cos(x);e^(2x)cos(x)+sinxe^(2x);sinxe^(2x)+cos(x)e^(2x);cos(x)e^(2x)+sinxe^(2x);e^(2x)(sinx+cosx);(sinx+cosx)e^(2x);e^(2x)(cosx+sinx);(cosx+sinx)e^(2x);e^(2x)sinx+e^(2x)cosx;e^(2x)cosx+e^(2x)sinx;e^(2x)sinx+cosxe^(2x);cosxe^(2x)+e^(2x)sinx;sinxe^(2x)+e^(2x)cosx;e^(2x)cosx+sinxe^(2x);sinxe^(2x)+cosxe^(2x);cosxe^(2x)+sinxe^(2x)">You left out the factor k = 2 when you differentiated {m:e^(2x)}. Its derivative is {m:2e^(2x)}.</li><li data-if="2e^(2x)cos(x);2cos(x)e^(2x);2e^(2x)cosx;2cosxe^(2x)">You multiplied the two derivatives. The product rule adds two products: it does not multiply the derivatives.</li></ul>
       <div class="solution">
-        <p>Let {m:u=e^(2x)} and {m:v=sin x}. Then {m:frac(du, dx)=2e^(2x)} and {m:frac(dv, dx)=cos x}. So {m:frac(dy, dx)=e^(2x) cos x+sin x*2e^(2x)=e^(2x)(2 sin x+cos x)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for one correct term, {m:2e^(2x) sin x} or {m:e^(2x) cos x}</li><li><b>A1</b> for {m:e^(2x)(2 sin x+cos x)} or an equivalent form</li></ul>
+        <p>Let {m:u=e^(2x)} and {m:v=sin(x)}. Then {m:frac(du, dx)=2e^(2x)} and {m:frac(dv, dx)=cos(x)}. So {m:frac(dy, dx)=e^(2x) cos(x)+sin(x)*2e^(2x)=e^(2x)(2 sin(x)+cos(x))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for one correct term, {m:2e^(2x) sin(x)} or {m:e^(2x) cos(x)}</li><li><b>A1</b> for {m:e^(2x)(2 sin(x)+cos(x))} or an equivalent form</li></ul>
       </div>
     </div>
     <div class="q" data-answers="2.68" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] The curve C in part (a) has one highest point. Find its x-coordinate, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Set your answer to part (a) equal to 0. The factor {m:e^(2x)} is never 0.</li><li>Work in radians. Check your answer is in the interval {m:0<=x<=pi}.</li></ol>
-      <ul class="wrong"><li data-if="-0.464">That is the calculator&rsquo;s value of {m:tan^(-1)(-frac(1, 2))}. It is outside the interval {m:0<=x<=pi}. {m:tan x} repeats every {m:pi}, so add {m:pi}.</li><li data-if="0.464">You solved {m:tan x=frac(1, 2)}. The equation {m:2 sin x+cos x=0} gives {m:tan x=-frac(1, 2)}.</li><li data-if="153">Your calculator was in degree mode. The question asks for radians: switch so that RAD shows.</li></ul>
+      <ul class="wrong"><li data-if="-0.464">That is the calculator&rsquo;s value of {m:tan^(-1)(-frac(1, 2))}. It is outside the interval {m:0<=x<=pi}. {m:tan(x)} repeats every {m:pi}, so add {m:pi}.</li><li data-if="0.464">You solved {m:tan(x)=frac(1, 2)}. The equation {m:2 sin(x)+cos(x)=0} gives {m:tan(x)=-frac(1, 2)}.</li><li data-if="153">Your calculator was in degree mode. The question asks for radians: switch so that RAD shows.</li></ul>
       <div class="solution">
-        <p>{m:frac(dy, dx)=e^(2x)(2 sin x+cos x)=0}. Since {m:e^(2x)} is never 0, {m:2 sin x+cos x=0}, so {m:tan x=-frac(1, 2)}. The calculator gives {m:tan^(-1)(-frac(1, 2))=-0.4636}, which is outside the interval. {m:tan x} repeats every {m:pi}, so {m:x=pi-0.4636=2.68} to 3 significant figures.</p>
-        <ul class="markscheme"><li><b>M1</b> for setting {m:2 sin x+cos x=0}, after removing the factor {m:e^(2x)}</li><li><b>M1</b> for {m:tan x=-frac(1, 2)} and adding {m:pi} to the calculator&rsquo;s value</li><li><b>A1</b> for 2.68</li></ul>
+        <p>{m:frac(dy, dx)=e^(2x)(2 sin(x)+cos(x))=0}. Since {m:e^(2x)} is never 0, {m:2 sin(x)+cos(x)=0}, so {m:tan(x)=-frac(1, 2)}. The calculator gives {m:tan^(-1)(-frac(1, 2))=-0.4636}, which is outside the interval. {m:tan(x)} repeats every {m:pi}, so {m:x=pi-0.4636=2.68} to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:2 sin(x)+cos(x)=0}, after removing the factor {m:e^(2x)}</li><li><b>M1</b> for {m:tan(x)=-frac(1, 2)} and adding {m:pi} to the calculator&rsquo;s value</li><li><b>A1</b> for 2.68</li></ul>
       </div>
     </div>
     <div class="q" data-answers="(2-2x-x^2)/(x^2+2)^2;(2-2x-x^2)/(2+x^2)^2;(-x^2-2x+2)/(x^2+2)^2;(-x^2-2x+2)/(2+x^2)^2;(2-x^2-2x)/(x^2+2)^2;(2-x^2-2x)/(2+x^2)^2;(-2x-x^2+2)/(x^2+2)^2;(-2x-x^2+2)/(2+x^2)^2;(-2x+2-x^2)/(x^2+2)^2;(-2x+2-x^2)/(2+x^2)^2;(-x^2+2-2x)/(x^2+2)^2;(-x^2+2-2x)/(2+x^2)^2;(-(x^2+2x-2))/(x^2+2)^2;(-(x^2+2x-2))/(2+x^2)^2" data-mode="exact" data-marks="2">
@@ -1167,20 +1167,20 @@
       </div>
     </div>
     <div class="q" data-answers="pi/6;&pi;/6;1/6pi;1/6&pi;;(1/6)pi;(1/6)&pi;" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] The curve E has equation {m:y=2 sec x-tan x}, for {m:0<x<frac(pi, 2)}. Find the exact value of x at which the gradient of E is 0. Type it like pi/5.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] The curve E has equation {m:y=2 sec(x)-tan(x)}, for {m:0<x<frac(pi, 2)}. Find the exact value of x at which the gradient of E is 0. Type it like pi/5.</p>
       <ol class="ladder"><li>Differentiate with the results for secant and tangent. Take out a common factor.</li><li>Write the equation in terms of sine and cosine.</li></ol>
       <ul class="wrong"><li data-if="0.524;0.5236">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li><li data-if="30">That is in degrees. The question works in radians, and 30&deg; is {m:frac(pi, 6)}. Give the answer as a multiple of {m:pi}.</li><li data-if="5pi/6;5&pi;/6">That is outside the interval. The question says {m:0<x<frac(pi, 2)}, and {m:frac(5 pi, 6)} is bigger than {m:frac(pi, 2)}.</li></ul>
       <div class="solution">
-        <p>{m:frac(dy, dx)=2 sec x tan x-sec^2 x=sec x(2 tan x-sec x)}. Since {m:sec x != 0}, set {m:2 tan x=sec x}. Then {m:frac(2 sin x, cos x)=frac(1, cos x)}, so {m:sin x=frac(1, 2)}. In the interval, {m:x=frac(pi, 6)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:2 sec x tan x-sec^2 x}</li><li><b>M1</b> for reaching {m:sin x=frac(1, 2)}</li><li><b>A1</b> for {m:frac(pi, 6)}</li></ul>
+        <p>{m:frac(dy, dx)=2 sec(x) tan(x)-sec^2(x)=sec(x)(2 tan(x)-sec(x))}. Since {m:sec(x) != 0}, set {m:2 tan(x)=sec(x)}. Then {m:frac(2 sin(x), cos(x))=frac(1, cos(x))}, so {m:sin(x)=frac(1, 2)}. In the interval, {m:x=frac(pi, 6)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2 sec(x) tan(x)-sec^2(x)}</li><li><b>M1</b> for reaching {m:sin(x)=frac(1, 2)}</li><li><b>A1</b> for {m:frac(pi, 6)}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="sqrt(3);sqrt3;&radic;3" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find the exact y-coordinate of the point on E in part (a). Type it like 3sqrt(2).</p>
-      <ol class="ladder"><li>Put your value of x into {m:y=2 sec x-tan x}.</li><li>Write {m:sec x} as {m:frac(1, cos x)}. Use the exact values of {m:cos(frac(pi, 6))} and {m:sin(frac(pi, 6))}.</li></ol>
+      <ol class="ladder"><li>Put your value of x into {m:y=2 sec(x)-tan(x)}.</li><li>Write {m:sec(x)} as {m:frac(1, cos(x))}. Use the exact values of {m:cos(frac(pi, 6))} and {m:sin(frac(pi, 6))}.</li></ol>
       <ul class="wrong"><li data-if="1.73;1.732">That is the decimal value. The question asks for an exact answer, so leave the root in it.</li><li data-if="3/sqrt(3);3/sqrt3">This equals {m:sqrt(3)} but is not simplified. Simplify it: {m:frac(3, sqrt(3))=sqrt(3)}.</li></ul>
       <div class="solution">
-        <p>At {m:x=frac(pi, 6)}, {m:sec x=frac(2, sqrt(3))} and {m:tan x=frac(1, sqrt(3))}. So {m:y=frac(4, sqrt(3))-frac(1, sqrt(3))=frac(3, sqrt(3))=sqrt(3)}.</p>
+        <p>At {m:x=frac(pi, 6)}, {m:sec(x)=frac(2, sqrt(3))} and {m:tan(x)=frac(1, sqrt(3))}. So {m:y=frac(4, sqrt(3))-frac(1, sqrt(3))=frac(3, sqrt(3))=sqrt(3)}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(4, sqrt(3))-frac(1, sqrt(3))}</li><li><b>A1</b> for {m:sqrt(3)}</li></ul>
       </div>
     </div>
@@ -1195,7 +1195,7 @@
       <li><b>Why the product rule has two terms.</b> When x increases by h, u becomes {m:u+Delta u} and v becomes {m:v+Delta v}. The change in the product is {m:(u+Delta u)(v+Delta v)-u*v=u*Delta v+v*Delta u+Delta u*Delta v}. Divide by h. The first two terms give {m:u*frac(dv, dx)+v*frac(du, dx)}. The last term is {m:Delta u*frac(Delta v, h)}, and {m:Delta u} tends to 0 as h does, so this term tends to 0.</li>
       <li><b>Why the quotient rule has that shape.</b> Write {m:frac(u, v)=u*v^(-1)} for {m:v != 0}. The product rule gives {m:u*frac(d, dx)(v^(-1))+v^(-1)*frac(du, dx)}. By the chain rule, {m:frac(d, dx)(v^(-1))=-v^(-2)*frac(dv, dx)}. So the derivative is {m:frac(-u*frac(dv, dx), v^2)+frac(frac(du, dx), v)}. Put this over {m:v^2} to get {m:frac(v*frac(du, dx)-u*frac(dv, dx), v^2)}.</li>
       <li><b>Why the inverse rule turns the derivative upside down.</b> A reflection in the line {m:y=x} swaps the run and the rise of a tangent. A gradient {m:frac(rise, run)} becomes {m:frac(run, rise)}, which is its reciprocal, when neither is 0. The chain rule gives the same result: {m:frac(dy, dx)*frac(dx, dy)=frac(dy, dy)=1}.</li>
-      <li><b>Why the derivatives of sec, cosec and cot have those forms.</b> Each is a power or a quotient of sine and cosine. The worked examples in lesson 5 derive two of them. The derivative of {m:cosec x=(sin x)^(-1)} follows in the same way as the derivative of {m:sec x}, with sine in place of cosine.</li>
+      <li><b>Why the derivatives of sec, cosec and cot have those forms.</b> Each is a power or a quotient of sine and cosine. The worked examples in lesson 5 derive two of them. The derivative of {m:cosec(x)=(sin(x))^(-1)} follows in the same way as the derivative of {m:sec(x)}, with sine in place of cosine.</li>
       <li><b>Why connected rates need the chain rule.</b> A formula such as {m:A=pi r^2} links the quantities, and time links the rates. A is a function of r, and r is a function of t, so A is a function of t. The chain rule gives its derivative.</li>
     </ul>
     <h2>Common traps</h2>
@@ -1222,7 +1222,7 @@
       <li><label><input type="checkbox"> use the chain rule to differentiate a function of a function, with a power, an exponential, a logarithm or a trigonometric function</label></li>
       <li><label><input type="checkbox"> use the product rule when two functions of x are multiplied, and say when it is not needed</label></li>
       <li><label><input type="checkbox"> use the quotient rule, with the denominator first and the denominator squared, and say when the fraction can be simplified instead</label></li>
-      <li><label><input type="checkbox"> differentiate sec x, cosec x and cot x, and the same functions of kx, in radians</label></li>
+      <li><label><input type="checkbox"> differentiate sec(x), cosec(x) and cot(x), and the same functions of kx, in radians</label></li>
       <li><label><input type="checkbox"> use dy/dx = 1/(dx/dy) when x is given in terms of y, and say where the tangent is vertical</label></li>
       <li><label><input type="checkbox"> use the chain rule to link rates of change, and give the units</label></li>
       <li><label><input type="checkbox"> combine the rules, simplify first where it helps, and find tangents and stationary points</label></li>
@@ -1230,7 +1230,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Implicit and parametric differentiation you use the chain rule to differentiate {m:y^2} with respect to x, and the product rule for terms such as {m:x y}. In Convexity and points of inflection you differentiate a second time, so these rules are needed twice over. In Integration by substitution the chain rule is run backwards, and in Integration by parts the product rule is run backwards. In Further Pure and at university, the inverse rule gives the derivatives of the inverse trigonometric functions, such as {m:arcsin x}. The chain rule also becomes the multivariable chain rule, which links rates of change of quantities that depend on several variables at once.</p>
+    <p>In Implicit and parametric differentiation you use the chain rule to differentiate {m:y^2} with respect to x, and the product rule for terms such as {m:x y}. In Convexity and points of inflection you differentiate a second time, so these rules are needed twice over. In Integration by substitution the chain rule is run backwards, and in Integration by parts the product rule is run backwards. In Further Pure and at university, the inverse rule gives the derivatives of the inverse trigonometric functions, such as {m:arcsin(x)}. The chain rule also becomes the multivariable chain rule, which links rates of change of quantities that depend on several variables at once.</p>
     <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
     {know-more}
     {unlocks}
