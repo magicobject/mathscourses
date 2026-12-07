@@ -1,5 +1,6 @@
 // The privacy page (/privacy.html), the go-live check on its placeholders, and the privacy wording on the other pages
 // (docs/specs/page-feedback-form.md, AC22 and AC75). These read the built pages in public/, so run `npm run build` first.
+import { FEEDBACK_SENDING_APPROVED } from '../worker/sending-approved.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -56,7 +57,7 @@ test('the privacy page says what is collected, who else handles it, how long it 
     'ico.org.uk',
     'The data controller for this site is',
     'who is responsible for the information described on this page',
-    'switched off for now, so nothing you type there is sent',
+    FEEDBACK_SENDING_APPROVED ? 'we cannot reply to a note' : 'switched off for now, so nothing you type there is sent',
   ];
   for (const line of lines) assert.ok(privacyText.includes(line), `missing: ${line}`);
 });
