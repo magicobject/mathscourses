@@ -1,0 +1,1359 @@
+<main class="book strand-fp-vectors" data-calc="scientific" data-book-page="topic" data-topic="vector-lines-3d">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Vectors &middot; Part 1</span>
+      <h1>Lines in 3-D</h1>
+      <p class="lead">A straight line in three dimensions is fixed by one point on it and one direction along it. Written as a vector equation, {m:r=a+lambda b}, the point is the position vector {m:a}, the direction is the vector {m:b}, and the number {m:lambda} slides you along the line. This page covers the vector form and the Cartesian form of a line, how to tell whether two lines are parallel, are the same line, cross at a point, or are <b>skew</b> (they never meet and are not parallel, which can only happen in three dimensions), how to find the point where two lines cross, and the angle between two lines.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, planes, where a line meeting a plane and the angle between a line and a plane come from the same equations. Later topics find the shortest distance from a point to a line and between two skew lines, and mechanics uses the same equation for the path of a body that moves in a straight line.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Lines in 3-D</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the scalar product (the angle between two vectors, and a scalar product of 0 for perpendicular vectors) and on A-level work on vectors in three dimensions (position vectors, the vector between two points, and the length of a vector). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-line-from-a-point-and-a-direction">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Lines in three dimensions are part of every Further Pure vectors course. Most boards teach them in the first year of Further Maths, and MEI teaches them in the second year, so check when your own course reaches them. Edexcel&rsquo;s list of results to learn includes {m:r=a+t b}. AQA, OCR and MEI print the Cartesian form of a line in their formula booklets, so check your own booklet to see which forms you are given. The shortest distance from a point to a line, and between two skew lines, is a later topic and is not needed here.</p>
+    <p><b>Calculator or by hand?</b> Solve the equations for {m:lambda} and {m:mu} by hand, and check them in the third equation: an exam question that says &ldquo;show that&rdquo; needs your working. A calculator is needed only to turn {m:cos theta} into an angle, and it must be in <b>degrees</b> mode (the question says if it wants radians).</p></div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:a=col(2, -1, 3)} and {m:b=col(1, 4, 2)}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The products are {m:2*1=2}, {m:(-1)*4=-4} and {m:3*2=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the components instead of multiplying them. Multiply each pair, then add the products.</li>
+        <li data-if="12">You dropped the minus sign. A negative component times a positive one is negative, so {m:(-1)*4=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=2*1+(-1)*4+3*2=2-4+6=4}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:lambda+mu=5} and {m:lambda-mu=1}. Find {m:lambda}. Type only the number.</p>
+      <ol class="ladder"><li>Add the two equations, so that {m:mu} cancels.</li><li>{m:2lambda=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the value of {m:mu}. Adding the equations gives {m:2lambda=6}, so {m:lambda=3}.</li>
+        <li data-if="6">You did not divide by 2. Adding gives {m:2lambda=6}, so {m:lambda=3}.</li>
+      </ul>
+      <div class="solution"><p>Adding gives {m:2lambda=6}, so {m:lambda=3}. Then {m:mu=5-3=2}, and {m:3-2=1} checks the second equation.</p></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:A(1, 4, -2)} and {m:B(3, 1, 4)}. Find the z-component of {m:vec(AB)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the end point {m:B} minus the start point {m:A}.</li><li>The z-component is {m:4-(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point.</li>
+        <li data-if="2">You added the two z-coordinates. Subtract them, and subtracting {m:-2} adds 2: {m:4-(-2)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=col(3, 1, 4)-col(1, 4, -2)=col(2, -3, 6)}, so the z-component is {m:6}.</p></div>
+    </div>
+
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:a=col(2, 6, 3)}. Find {m:abs(a)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:2^2=4}, {m:6^2=36}, {m:3^2=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">You forgot the square root. {m:abs(a)^2} is the sum of the squares, so take the square root of it.</li>
+        <li data-if="11">You did not square the components. Add the squares of the components, not the components themselves.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(a)^2=2^2+6^2+3^2=49}, so {m:abs(a)=7}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">Solve {m:5-2k=11}. Type only the number.</p>
+      <ol class="ladder"><li>Take 5 from both sides first.</li><li>{m:-2k=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You lost a minus sign. {m:-2k=6} means {m:k=frac(6, -2)}, which is negative.</li>
+        <li data-if="-8">You added 5 to the right side. That gives {m:-2k=16}, but you must take 5 away from both sides: {m:-2k=11-5=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:5-2k=11} gives {m:-2k=6}, so {m:k=-3}. Check: {m:5-2*(-3)=11}.</p></div>
+    </div>
+
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. A line from a point and a direction</h2>
+    <p>To describe a straight line you need two things: one point that is on it, and the direction it runs in. If {m:A} is a point on the line, its position vector {m:a} is the first thing. If {m:b} is a vector that runs along the line, called a <b>direction vector</b>, that is the second. Every point {m:R} of the line is reached from the origin by going to {m:A} and then some number of steps of size {m:b}:</p>
+    <p>{m:r=a+lambda b}</p>
+    <p>The letter {m:lambda} is the <b>parameter</b>. It is a real number, and each value of it gives one point of the line. {m:lambda=0} gives {m:A} itself, {m:lambda=1} is one step of {m:b} on, {m:lambda=-1} is one step back, and {m:lambda=frac(1, 2)} is half way to the first step.</p>
+    <figure class="figure-lg">{fig:vector-lines-3d-line}<figcaption>The line {m:r=col(1, 1, 1)+lambda col(1, 2, 1)}. The dashed arrow {m:a} goes from the origin to {m:A}, and the point {m:R} is the one with {m:lambda=1}, a step of {m:col(1, 2, 1)} on from {m:A}. A drawing of space is not to scale along the x-axis.</figcaption></figure>
+    <p>Three things to get right every time:</p>
+    <ul class="tick">
+      <li><b>The direction vector is not the position vector.</b> {m:a} tells you where one point is. {m:b} tells you which way the line runs. Swapping them gives a different line.</li>
+      <li><b>Any point and any non-zero multiple of the direction will do.</b> {m:r=col(1, 1, 1)+lambda col(1, 2, 1)} and {m:r=col(3, 5, 3)+mu col(-2, -4, -2)} are the same line. A line has many correct vector equations.</li>
+      <li><b>A line through two points {m:A} and {m:B}</b> runs in the direction {m:vec(AB)=b-a}, so {m:r=a+lambda(b-a)}. Take the end point away from the start point.</li>
+    </ul>
+    <p>To test whether a point is on a line, write the point as {m:a+lambda b}, find the value of {m:lambda} from one component, and check that the same {m:lambda} fits the other two. All three must agree.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:r=a+lambda b} is a point {m:a} on the line plus a number {m:lambda} of steps of the direction {m:b}. The line through {m:A} and {m:B} has direction {m:b-a}. A point is on the line only if one value of {m:lambda} fits all three components.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: points on a line</h3>
+      <p>Find the points of {m:r=col(1, 2, 3)+lambda col(2, -1, 4)} for {m:lambda=0}, {m:lambda=1} and {m:lambda=-2}.</p>
+      <ol class="steps"><li>{m:lambda=0}: the point is {m:col(1, 2, 3)}.</li><li>{m:lambda=1}: add one whole step, {m:col(1, 2, 3)+col(2, -1, 4)=col(3, 1, 7)}.</li><li>{m:lambda=-2}: {m:-2col(2, -1, 4)=col(-4, 2, -8)}, so the point is {m:col(1, 2, 3)+col(-4, 2, -8)=col(-3, 4, -5)}.</li></ol>
+      <p>The points are {m:(1, 2, 3)}, {m:(3, 1, 7)} and {m:(-3, 4, -5)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the line through two points</h3>
+      <p>Find a vector equation of the line through {m:A(2, -1, 3)} and {m:B(5, 1, -1)}.</p>
+      <ol class="steps"><li>The direction is {m:vec(AB)=b-a=col(5, 1, -1)-col(2, -1, 3)=col(3, 2, -4)}.</li><li>Use {m:A} as the point.</li></ol>
+      <p>{m:r=col(2, -1, 3)+lambda col(3, 2, -4)}. Check: {m:lambda=1} gives {m:col(2, -1, 3)+col(3, 2, -4)=col(5, 1, -1)}, which is {m:B}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: is a point on the line?</h3>
+      <p>The line is {m:r=col(1, 0, 2)+lambda col(3, 1, -2)}. Is {m:P(7, 2, -2)} on it? Is {m:Q(4, 1, 1)}?</p>
+      <ol class="steps"><li>For {m:P}, the x-component gives {m:1+3lambda=7}, so {m:lambda=2}.</li><li>Check this {m:lambda} in the other two: {m:0+2*1=2} and {m:2+2*(-2)=-2}. Both agree with {m:P}.</li><li>For {m:Q}, the x-component gives {m:1+3lambda=4}, so {m:lambda=1}. The z-component then gives {m:2+1*(-2)=0}, but {m:Q} has z-coordinate 1.</li></ol>
+      <p>{m:P} is on the line. {m:Q} is not: {m:lambda=1} fits the first two components but not the third.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find a vector equation of the line through {m:A(2, 0, 1)} and {m:B(5, 4, -1)}.</p>
+      <ol class="steps"><li>The x-component of {m:vec(AB)} is {m:5-2}, which is <span class="blank" data-answers="3">___</span>.</li><li>The y-component is {m:4-0}, which is <span class="blank" data-answers="4">___</span>.</li><li>The z-component is {m:-1-1}, which is <span class="blank" data-answers="-2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:vec(AB)=col(3, 4, -2)}, so {m:r=col(2, 0, 1)+lambda col(3, 4, -2)}. With {m:lambda=1} the point is {m:col(2, 0, 1)+col(3, 4, -2)=col(5, 4, -1)}, which is {m:B}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a line from a point and a direction</h2>
+    <div class="key" id="how-to-type-matrix">
+      <p><b>How to type a matrix answer.</b></p>
+      <ul>
+        <li>The grid of boxes is the matrix, with one box for each entry and row 1 along the top. Its size is the size of the answer. A column vector is a grid with one column.</li>
+        <li>Type one number in each box. Press Tab to move along a row, the Up and Down arrow keys to move between rows, and Enter to check.</li>
+        <li>Work out every entry. Do not leave a sum inside a box.</li>
+        <li>Type a negative number as <span class="typed">-3</span> and a fraction as <span class="typed">1/2</span> or <span class="typed">-3/2</span>, in its simplest form.</li>
+        <li>After you press Check, each box is marked right, nearly right or not right. A box marked nearly right has the right value in the wrong form, such as <span class="typed">2/4</span> for <span class="typed">1/2</span>.</li>
+        <li>Do not type commas, brackets or bars in a box.</li>
+      </ul>
+    </div>
+
+    <div class="q" data-answers="5 | 13 | 3" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The line {m:l} is {m:r=col(2, 1, -3)+lambda col(1, 4, 2)}. Find the position vector of the point of {m:l} with {m:lambda=3}. Type it in the grid.</p>
+      <ol class="ladder"><li>Put {m:lambda=3} in, multiply the direction by 3, then add the position vector.</li><li>{m:3col(1, 4, 2)=col(3, 12, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | 12 | 6">You gave only {m:3b}, the steps along the line. Add the starting point {m:a} as well.</li>
+        <li data-if="-1 | -11 | -9">You used {m:lambda=-3}. Put in {m:lambda=3}, so the steps go forward, not back.</li>
+      </ul>
+      <div class="solution"><p>{m:r=col(2, 1, -3)+3col(1, 4, 2)=col(2, 1, -3)+col(3, 12, 6)=col(5, 13, 3)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The line {m:r=col(1, -2, 4)+lambda col(3, 0, -1)} has a point with {m:lambda=2}. Find the z-coordinate of that point. Type only the number.</p>
+      <ol class="ladder"><li>The z-coordinate is the third entry of {m:a+lambda b}.</li><li>The third entry is {m:4+2*(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You added the direction once, without multiplying it by {m:lambda}. The third entry is {m:4+lambda*(-1)} with {m:lambda=2}.</li>
+        <li data-if="7">You multiplied the position vector by {m:lambda}. Only the direction is multiplied: {m:4+2*(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=col(1, -2, 4)+2col(3, 0, -1)=col(7, -2, 2)}, so the z-coordinate is {m:2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | -1 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A(1, 3, -2)} and {m:B(4, 2, 0)}. Find a direction vector for the line through {m:A} and {m:B}, using {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:4-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 | 1 | -2">You worked out A minus B, which is the vector {m:vec(BA)}, and it runs the opposite way. The question asks for {m:vec(AB)}: take the start point away from the end point.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=b-a=col(4, 2, 0)-col(1, 3, -2)=col(3, -1, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The line {m:r=col(3, 1, -2)+lambda col(-1, 2, 4)} passes through a point whose x-coordinate is 0. Find the value of {m:lambda} there. Type only the number.</p>
+      <ol class="ladder"><li>The x-coordinate is {m:3-lambda}. Put it equal to 0.</li><li>{m:3-lambda=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You moved the 3 across without changing its sign. {m:3-lambda=0} gives {m:lambda=3}.</li>
+      </ul>
+      <div class="solution"><p>The x-coordinate is {m:3+lambda*(-1)=3-lambda}. {m:3-lambda=0} gives {m:lambda=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The line {m:r=col(3, 1, -2)+lambda col(-1, 2, 4)} passes through a point whose x-coordinate is 0, where {m:lambda=3}. Find the y-coordinate of that point. Type only the number.</p>
+      <ol class="ladder"><li>The y-coordinate is the second entry of {m:a+lambda b}.</li><li>The second entry is {m:1+3*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You left out the 1 from the position vector. The y-coordinate is {m:1+lambda*2}, not just {m:lambda*2}.</li>
+        <li data-if="-5">You used {m:lambda=-3}. Here {m:lambda=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=col(3, 1, -2)+3col(-1, 2, 4)=col(0, 7, 10)}, so the y-coordinate is {m:7}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is a vector equation of the line through {m:A(1, 2, 3)} with direction {m:2i-j+k}?</p>
+      <ul class="options">
+        <li data-correct>{m:r=col(1, 2, 3)+lambda col(2, -1, 1)}</li>
+        <li data-why="The point and the direction have been swapped. This line goes through (2, -1, 1) in the direction (1, 2, 3).">{m:r=col(2, -1, 1)+lambda col(1, 2, 3)}</li>
+        <li data-why="There is no lambda, so this is one single point (3, 1, 4), not a line.">{m:r=col(1, 2, 3)+col(2, -1, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>The point goes first, as a position vector. The direction is multiplied by {m:lambda}.</li><li>{m:2i-j+k=col(2, -1, 1)}.</li></ol>
+      <div class="solution"><p>The point is {m:A}, so {m:a=col(1, 2, 3)}, and the direction is {m:b=col(2, -1, 1)}. So {m:r=col(1, 2, 3)+lambda col(2, -1, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:A(1, 0, 2)} and {m:B(3, 2, 6)}. Which is a vector equation of the line {m:AB}?</p>
+      <ul class="options">
+        <li data-correct>{m:r=col(3, 2, 6)+lambda col(1, 1, 2)}</li>
+        <li data-why="The direction here is the position vector of B. The direction must be the vector from A to B, b - a.">{m:r=col(1, 0, 2)+lambda col(3, 2, 6)}</li>
+        <li data-why="The direction here is a + b, found by adding. The direction is b - a, found by subtracting.">{m:r=col(1, 0, 2)+lambda col(4, 2, 8)}</li>
+      </ul>
+      <ol class="ladder"><li>The direction is {m:vec(AB)=b-a}. Work it out first.</li><li>{m:vec(AB)=col(2, 2, 4)}, and {m:col(1, 1, 2)} is half of it.</li></ol>
+      <div class="solution"><p>{m:vec(AB)=col(3, 2, 6)-col(1, 0, 2)=col(2, 2, 4)}. Half of it, {m:col(1, 1, 2)}, runs the same way, and {m:B} is on the line, so {m:r=col(3, 2, 6)+lambda col(1, 1, 2)} is a vector equation of the line.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The line {m:l} is {m:r=col(1, 2, -2)+lambda col(2, -1, 2)}. Is the point {m:P(5, 0, 3)} on {m:l}?</p>
+      <ul class="options">
+        <li data-correct>No: {m:lambda=2} fits the x and y components, but the z-component is then 2, not 3</li>
+        <li data-why="Checking two components is not enough. The same lambda must fit all three, and here lambda = 2 gives z = 2, not 3.">Yes: {m:lambda=2} fits the x and y components</li>
+        <li data-why="A negative number in the direction does not stop a point being on the line. Check the value of lambda in all three components instead.">No: the direction has a negative component</li>
+      </ul>
+      <ol class="ladder"><li>The x-component gives {m:1+2lambda=5}. Find {m:lambda}.</li><li>Put that {m:lambda} into the y and z components.</li></ol>
+      <div class="solution"><p>{m:1+2lambda=5} gives {m:lambda=2}. The y-component is {m:2-2=0}, which fits. The z-component is {m:-2+2*2=2}, but {m:P} has z-coordinate 3. So {m:P} is not on {m:l}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The point {m:(k, 5, 1)} is on the line {m:r=col(2, 1, -3)+lambda col(1, 2, 2)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Use the y-component to find {m:lambda}: {m:1+2lambda=5}.</li><li>{m:lambda=2}. Then {m:k=2+lambda*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the x-component of the position vector, where {m:lambda=0}. Add {m:lambda} times the x-component of the direction as well.</li>
+        <li data-if="1">That is the x-component of the direction. {m:k} is the x-component of {m:a+lambda b}, which is {m:2+lambda*1}.</li>
+      </ul>
+      <div class="solution"><p>The y-component gives {m:1+2lambda=5}, so {m:lambda=2}. The z-component checks: {m:-3+2*2=1}. So {m:k=2+2*1=4}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. The Cartesian form of a line</h2>
+    <p>The vector equation {m:r=col(x, y, z)=a+lambda b} is really three equations, one for each coordinate. Write the point as {m:(a_1, a_2, a_3)} and the direction as {m:(b_1, b_2, b_3)}:</p>
+    <p>{m:x=a_1+lambda b_1}, {m:y=a_2+lambda b_2} and {m:z=a_3+lambda b_3}.</p>
+    <p>Make {m:lambda} the subject of each, and they must all be equal. That gives the <b>Cartesian form</b> of the line, which has no parameter in it:</p>
+    <p>{m:frac(x-a_1, b_1)=frac(y-a_2, b_2)=frac(z-a_3, b_3)}</p>
+    <p>Going the other way, read the numbers off the form. The numbers <b>subtracted</b> in the tops give a point, with the signs turned round, and the numbers on the <b>bottoms</b> give the direction. For {m:frac(x-1, 2)=frac(y+3, 4)=frac(z-2, 5)}, the point is {m:(1, -3, 2)} and the direction is {m:(2, 4, 5)}, because {m:y+3} is {m:y-(-3)}.</p>
+    <p>Three things to watch:</p>
+    <ul class="tick">
+      <li><b>Each top must have the form x, y or z minus a number</b>, with a plain {m:x}, {m:y} or {m:z}. A top such as {m:3-y} is {m:-(y-3)}, so {m:frac(3-y, 4)} is {m:frac(y-3, -4)}, and the y-part of the direction is {m:-4}.</li>
+      <li><b>A direction component of 0</b> cannot go on the bottom, because you cannot divide by 0. If the x-part is 0, the line has the same x-coordinate all along it, and you write {m:x=a_1} instead. For example, {m:x=4} with {m:frac(y-1, 3)=frac(z+2, 2)} is the line through {m:(4, 1, -2)} with direction {m:(0, 3, 2)}.</li>
+      <li><b>The line through two points</b> still uses {m:b-a} for the direction. The Cartesian form is then the same as before, with either point in the tops.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> {m:frac(x-a_1, b_1)=frac(y-a_2, b_2)=frac(z-a_3, b_3)} is the line through {m:(a_1, a_2, a_3)} with direction {m:(b_1, b_2, b_3)}. Read the point from the tops with the signs turned round, and the direction from the bottoms.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: vector form to Cartesian form</h3>
+      <p>Write {m:r=col(2, -1, 5)+lambda col(3, 4, -2)} in Cartesian form.</p>
+      <ol class="steps"><li>The three coordinates are {m:x=2+3lambda}, {m:y=-1+4lambda} and {m:z=5-2lambda}.</li><li>Make {m:lambda} the subject of each: {m:lambda=frac(x-2, 3)}, {m:lambda=frac(y+1, 4)} and {m:lambda=frac(z-5, -2)}.</li></ol>
+      <p>{m:frac(x-2, 3)=frac(y+1, 4)=frac(z-5, -2)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: Cartesian form to vector form</h3>
+      <p>Write {m:frac(x-1, 2)=frac(3-y, 4)=frac(z+2, 3)} as a vector equation.</p>
+      <ol class="steps"><li>The middle part is not of the form {m:y} minus a number. Write {m:frac(3-y, 4)=frac(y-3, -4)}.</li><li>The point is read from the tops: {m:(1, 3, -2)}. The direction is read from the bottoms: {m:(2, -4, 3)}.</li></ol>
+      <p>{m:r=col(1, 3, -2)+lambda col(2, -4, 3)}. Check: with {m:lambda=1} the point is {m:(3, -1, 1)}, and {m:frac(3-1, 2)=1}, {m:frac(3-(-1), 4)=1}, {m:frac(1+2, 3)=1}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the line through two points</h3>
+      <p>Write the line through {m:A(1, 2, 3)} and {m:B(3, 5, 2)} in Cartesian form.</p>
+      <ol class="steps"><li>The direction is {m:vec(AB)=col(3, 5, 2)-col(1, 2, 3)=col(2, 3, -1)}.</li><li>Use {m:A} for the tops and the direction for the bottoms.</li></ol>
+      <p>{m:frac(x-1, 2)=frac(y-2, 3)=frac(z-3, -1)}. Check with {m:B}: {m:frac(3-1, 2)=1}, {m:frac(5-2, 3)=1} and {m:frac(2-3, -1)=1}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a direction component of 0</h3>
+      <p>Find the direction of the line {m:x=4}, {m:frac(y-1, 3)=frac(z+2, 2)}, and write it as a vector equation.</p>
+      <ol class="steps"><li>The x-coordinate is 4 all along the line, so the x-part of the direction is 0.</li><li>The other two parts give the point {m:(4, 1, -2)} and the direction {m:(0, 3, 2)}.</li></ol>
+      <p>{m:r=col(4, 1, -2)+lambda col(0, 3, 2)}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write {m:r=col(1, -3, 2)+lambda col(4, 2, -1)} in Cartesian form.</p>
+      <ol class="steps"><li>The bottoms are the direction: <span class="blank" data-answers="4">___</span>, <span class="blank" data-answers="2">___</span> and <span class="blank" data-answers="-1">___</span>.</li><li>The y-top is {m:y-(-3)}, which is y plus <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(x-1, 4)=frac(y+3, 2)=frac(z-2, -1)}. Check with {m:lambda=1}: the point is {m:(5, -1, 1)}, and {m:frac(5-1, 4)=1}, {m:frac(-1+3, 2)=1}, {m:frac(1-2, -1)=1}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the Cartesian form of a line</h2>
+    <div class="q" data-answers="2 | 4 | 5" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">A line is {m:frac(x-1, 2)=frac(y+3, 4)=frac(z-2, 5)}. Find its direction vector. Type it in the grid.</p>
+      <ol class="ladder"><li>The direction is read from the bottoms of the three fractions.</li><li>The first bottom is 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | -3 | 2">That is a point on the line, read from the tops. The direction is the numbers on the bottoms.</li>
+      </ul>
+      <div class="solution"><p>The bottoms are {m:2}, {m:4} and {m:5}, so the direction is {m:col(2, 4, 5)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1 | -3 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">A line is {m:frac(x-1, 2)=frac(y+3, 4)=frac(z-2, 5)}. Find the position vector of one point on it. Type it in the grid, using the numbers in the tops.</p>
+      <ol class="ladder"><li>{m:x-1} is {m:x} minus 1, so the x-coordinate of the point is 1.</li><li>{m:y+3} is {m:y-(-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1 | 3 | -2">You took each number with the sign written in front of it. Each bracket is a minus: {m:x-1} gives 1, {m:y+3=y-(-3)} gives {m:-3}, and {m:z-2} gives 2.</li>
+        <li data-if="1 | 3 | -2">You took the y and z numbers with the signs written in front of them. {m:y+3} is {m:y-(-3)}, so the y-coordinate is {m:-3}, and {m:z-2} gives {m:2}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-1} gives 1, {m:y+3=y-(-3)} gives {m:-3}, and {m:z-2} gives 2. So {m:col(1, -3, 2)} is on the line.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the Cartesian form of {m:r=col(3, -2, 1)+lambda col(4, 1, -5)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(x-3, 4)=frac(y+2, 1)=frac(z-1, -5)}</li>
+        <li data-why="The signs of the point have been turned the wrong way. The x-top is x minus 3, because the point has x = 3.">{m:frac(x+3, 4)=frac(y-2, 1)=frac(z+1, -5)}</li>
+        <li data-why="The point and the direction have been swapped. The bottoms must be the direction (4, 1, -5).">{m:frac(x-4, 3)=frac(y-1, -2)=frac(z+5, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>The tops are {m:x}, {m:y} and {m:z} minus the point&rsquo;s coordinates.</li><li>The bottoms are the direction.</li></ol>
+      <div class="solution"><p>The point is {m:(3, -2, 1)}, so the tops are {m:x-3}, {m:y-(-2)=y+2} and {m:z-1}. The bottoms are {m:4}, {m:1} and {m:-5}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A line is {m:frac(x-2, 3)=frac(y+1, 2)=frac(z-4, 6)}. Find the y-coordinate of the point of the line whose x-coordinate is 5. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=5} into the first part to find the common value.</li><li>{m:frac(5-2, 3)=1}, so {m:frac(y+1, 2)=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You stopped at {m:y+1=2}. That is {m:y+1}, so take 1 away to get {m:y}.</li>
+        <li data-if="3">You added 1 instead of taking it away. {m:y+1=2} gives {m:y=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5-2, 3)=1}, so {m:frac(y+1, 2)=1}, which gives {m:y+1=2} and {m:y=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The line through {m:A(1, 2, 3)} and {m:B(3, 5, 2)} has Cartesian form {m:frac(x-1, 2)=frac(y-2, p)=frac(z-3, -1)}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>The bottoms are the components of {m:vec(AB)=b-a}.</li><li>The y-component is {m:5-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the y-coordinate of {m:B}. The bottom is the y-component of the direction {m:b-a}, which is {m:5-2}.</li>
+        <li data-if="7">You added the two y-coordinates. The direction is {m:b-a}, so subtract: {m:5-2=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(3, 5, 2)-col(1, 2, 3)=col(2, 3, -1)}, so {m:p=3}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is a direction vector of the line {m:frac(x-1, 3)=frac(3-y, 2)=frac(z+2, 4)}?</p>
+      <ul class="options">
+        <li data-correct>{m:col(3, -2, 4)}</li>
+        <li data-why="3 - y is the negative of y - 3, so the y-part of the direction is -2, not 2.">{m:col(3, 2, 4)}</li>
+        <li data-why="These are the numbers in the tops, which give a point. The direction comes from the bottoms.">{m:col(1, 3, -2)}</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:frac(3-y, 2)} as {m:frac(y-3, -2)}.</li><li>The bottoms are then {m:3}, {m:-2} and {m:4}.</li></ol>
+      <div class="solution"><p>{m:frac(3-y, 2)=frac(y-3, -2)}, so the bottoms are {m:3}, {m:-2} and {m:4}, and the direction is {m:col(3, -2, 4)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is a direction vector of the line {m:x=4}, {m:frac(y-1, 3)=frac(z+2, 2)}?</p>
+      <ul class="options">
+        <li data-correct>{m:col(0, 3, 2)}</li>
+        <li data-why="The x-coordinate stays at 4 all along the line, so the x-part of the direction is 0, not 1.">{m:col(1, 3, 2)}</li>
+        <li data-why="4 is the x-coordinate of a point on the line. The x-part of the direction is 0.">{m:col(4, 3, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>If {m:x=4} all along the line, how much does x change from one point to the next?</li><li>It does not change, so the x-part is 0.</li></ol>
+      <div class="solution"><p>The x-coordinate never changes, so the x-part of the direction is 0. The y and z parts are the bottoms, {m:3} and {m:2}. The direction is {m:col(0, 3, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which vector equation is the line {m:frac(x+1, 3)=frac(y-2, -4)=frac(z-5, 2)}?</p>
+      <ul class="options">
+        <li data-correct>{m:r=col(-1, 2, 5)+lambda col(3, -4, 2)}</li>
+        <li data-why="The signs of the point have been turned the wrong way. x + 1 is x - (-1), so the x-coordinate of the point is -1.">{m:r=col(1, -2, -5)+lambda col(3, -4, 2)}</li>
+        <li data-why="The direction has lost its minus sign. The middle bottom is -4, so the direction is (3, -4, 2).">{m:r=col(-1, 2, 5)+lambda col(3, 4, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>The point is read from the tops with the signs turned round.</li><li>The direction is read from the bottoms, with their signs.</li></ol>
+      <div class="solution"><p>{m:x+1=x-(-1)}, {m:y-2} and {m:z-5} give the point {m:(-1, 2, 5)}. The bottoms give the direction {m:(3, -4, 2)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Parallel lines and the same line</h2>
+    <p>Two lines {m:r=a_1+lambda b_1} and {m:r=a_2+mu b_2} run in the same direction when their direction vectors are multiples of each other: {m:b_2=k b_1} for some number {m:k}. Then the lines are <b>parallel</b>. Every component must be multiplied by the same {m:k}. Two vectors are not parallel just because some of their components are in proportion.</p>
+    <p>Parallel lines are one of two things:</p>
+    <ul class="tick">
+      <li><b>The same line.</b> They have a point in common, so every point is shared. Take the point {m:a_2} of the second line and test whether it is on the first line, as in the last section.</li>
+      <li><b>Two different parallel lines.</b> The point {m:a_2} is not on the first line. They never meet.</li>
+    </ul>
+    <p>The direction vectors do not have to be equal, or even point the same way. {m:col(2, -4, 6)} and {m:col(-1, 2, -3)} are parallel, because the first is {m:-2} times the second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> lines are parallel when one direction vector is a multiple of the other, with the same multiple for every component. Then test one point of the second line on the first: if it is on it, the lines are the same line, and if not they are different parallel lines.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: parallel, but different lines</h3>
+      <p>{m:l_1} is {m:r=col(1, 2, 3)+lambda col(2, -4, 6)} and {m:l_2} is {m:r=col(0, 1, 5)+mu col(-1, 2, -3)}. Are they parallel? Are they the same line?</p>
+      <ol class="steps"><li>{m:col(2, -4, 6)=-2col(-1, 2, -3)}: the same multiple, {m:-2}, works for all three components. The lines are parallel.</li><li>Test the point {m:(0, 1, 5)} of {m:l_2} on {m:l_1}. The x-component gives {m:1+2lambda=0}, so {m:lambda=-frac(1, 2)}.</li><li>The y-component then gives {m:2-4*(-frac(1, 2))=4}, but the point has y-coordinate 1.</li></ol>
+      <p>The lines are parallel, and {m:(0, 1, 5)} is not on {m:l_1}, so they are different parallel lines.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the same line</h3>
+      <p>{m:l_1} is {m:r=col(1, 2, 3)+lambda col(2, -4, 6)} and {m:l_3} is {m:r=col(3, -2, 9)+mu col(1, -2, 3)}. Are they the same line?</p>
+      <ol class="steps"><li>{m:col(2, -4, 6)=2col(1, -2, 3)}, so the lines are parallel.</li><li>Test {m:(3, -2, 9)} on {m:l_1}. The x-component gives {m:1+2lambda=3}, so {m:lambda=1}.</li><li>Check {m:lambda=1} in the other two: {m:2-4*1=-2} and {m:3+6*1=9}. Both agree.</li></ol>
+      <p>The lines are parallel and share the point {m:(3, -2, 9)}, so {m:l_1} and {m:l_3} are the same line.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: not parallel</h3>
+      <p>Are the direction vectors {m:col(2, -4, 6)} and {m:col(1, 2, 3)} parallel?</p>
+      <ol class="steps"><li>The first components give the multiple {m:2}: {m:2*1=2}.</li><li>Test the second components: {m:2*2=4}, not {m:-4}.</li></ol>
+      <p>One multiple does not fit every component, so the vectors are not parallel. The lines are not parallel.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:l_1} is {m:r=col(1, 0, 0)+lambda col(1, 2, -3)} and {m:l_2} is {m:r=col(0, 1, 1)+mu col(3, 6, -9)}. Are they the same line?</p>
+      <ol class="steps"><li>{m:col(3, 6, -9)} is <span class="blank" data-answers="3">___</span> times {m:col(1, 2, -3)}, so the lines are parallel.</li><li>Test {m:(0, 1, 1)} on {m:l_1}. The x-component gives {m:1+lambda=0}, so {m:lambda} is <span class="blank" data-answers="-1">___</span>.</li><li>The y-component of {m:l_1} is then {m:0+2*lambda} is <span class="blank" data-answers="-2">___</span>, but the point has y-coordinate 1.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:lambda=-1} gives the y-component {m:2*(-1)=-2}, not 1, so {m:(0, 1, 1)} is not on {m:l_1}. The lines are parallel and different.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: parallel lines and the same line</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The lines {m:r=col(0, 1, 2)+lambda col(1, -2, 4)} and {m:r=col(3, 3, 1)+mu col(k, -6, 12)} are parallel. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find the number that turns {m:col(1, -2, 4)} into {m:col(k, -6, 12)}.</li><li>{m:-2*3=-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">The multiple is positive 3, not -3: {m:3*(-2)=-6} and {m:3*4=12}, so the first entry is {m:3*1=3}.</li>
+        <li data-if="1">You did not multiply the first entry. The same multiple, 3, applies to every component, so {m:k=1*3}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(k, -6, 12)=3col(1, -2, 4)}, because {m:3*(-2)=-6} and {m:3*4=12}. So {m:k=3*1=3}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which line is parallel to {m:r=col(1, 0, 2)+lambda col(2, -3, 1)}?</p>
+      <ul class="options">
+        <li data-correct>{m:r=col(1, 0, 2)+lambda col(-4, 6, -2)}</li>
+        <li data-why="The point and the direction have been swapped. A parallel line needs a direction that is a multiple of (2, -3, 1).">{m:r=col(2, -3, 1)+lambda col(1, 0, 2)}</li>
+        <li data-why="The last entry has not been scaled. (4, -6, 3) is not a multiple of (2, -3, 1): the first two entries are doubled, but 1 doubled is 2, not 3.">{m:r=col(0, 1, 2)+lambda col(4, -6, 3)}</li>
+      </ul>
+      <ol class="ladder"><li>Look for a direction that is a multiple of {m:col(2, -3, 1)}.</li><li>{m:-2col(2, -3, 1)=col(-4, 6, -2)}.</li></ol>
+      <div class="solution"><p>{m:col(-4, 6, -2)=-2col(2, -3, 1)}, the same multiple for every component, so the first line is parallel to the given line.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:l_1} is {m:r=col(1, 2, 3)+lambda col(1, 2, -1)} and {m:l_2} is {m:r=col(3, 6, 1)+mu col(2, 4, -2)}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>They are the same line</li>
+        <li data-why="They do share a point: (3, 6, 1) is on l1 when lambda = 2, so they cannot be different parallel lines.">They are parallel, but different lines</li>
+        <li data-why="(2, 4, -2) is 2 times (1, 2, -1), so the directions are parallel.">They are not parallel</li>
+      </ul>
+      <ol class="ladder"><li>First compare the directions. Then test {m:(3, 6, 1)} on {m:l_1}.</li><li>{m:1+lambda=3} gives {m:lambda=2}.</li></ol>
+      <div class="solution"><p>{m:col(2, 4, -2)=2col(1, 2, -1)}, so the lines are parallel. For {m:(3, 6, 1)} on {m:l_1}: {m:1+lambda=3} gives {m:lambda=2}, and then {m:2+2*2=6} and {m:3+2*(-1)=1} agree. The lines share a point, so they are the same line.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:l_1} is {m:r=col(0, 0, 1)+lambda col(1, 1, 1)} and {m:l_2} is {m:r=col(1, 2, 4)+mu col(2, 2, 2)}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>They are parallel, but different lines</li>
+        <li data-why="They are not the same line. Testing (1, 2, 4) on l1: x gives lambda = 1, but then y = 1, not 2.">They are the same line</li>
+        <li data-why="(2, 2, 2) is 2 times (1, 1, 1), so the directions are parallel.">They are not parallel</li>
+      </ul>
+      <ol class="ladder"><li>Compare the directions, then test {m:(1, 2, 4)} on {m:l_1}.</li><li>{m:0+lambda=1} gives {m:lambda=1}.</li></ol>
+      <div class="solution"><p>{m:col(2, 2, 2)=2col(1, 1, 1)}, so the lines are parallel. For {m:(1, 2, 4)} on {m:l_1}: {m:lambda=1} from the x-component, but then the y-component is {m:1}, not {m:2}. The point is not on {m:l_1}, so the lines are different.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:r=col(1, -1, 2)+lambda col(2, 1, -1)} and {m:r=col(a, 0, 1)+mu col(4, 2, -2)} are the same line. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>The point {m:(a, 0, 1)} is on the first line. Use its y-component to find {m:lambda}.</li><li>{m:-1+lambda=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the x-component of the first line&rsquo;s position vector. The point is on the line when {m:lambda=1}, so {m:a=1+1*2}.</li>
+        <li data-if="5">You used {m:lambda=2}. The y-component gives {m:-1+lambda=0}, so {m:lambda=1}.</li>
+      </ul>
+      <div class="solution"><p>The y-component gives {m:-1+lambda=0}, so {m:lambda=1}. The z-component checks: {m:2+1*(-1)=1}. Then {m:a=1+1*2=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The lines {m:r=col(1, 2, 0)+lambda col(p, 2, -1)} and {m:r=col(0, 1, 1)+mu col(6, 4, -2)} are parallel. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:col(6, 4, -2)} is a multiple of {m:col(p, 2, -1)}. Find the multiple from the other two entries.</li><li>{m:2*2=4} and {m:2*(-1)=-2}, so the multiple is 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You multiplied by 2 instead of dividing. {m:col(6, 4, -2)} is 2 times {m:col(p, 2, -1)}, so {m:p=frac(6, 2)}.</li>
+        <li data-if="-3">You lost the sign. The multiple is {m:2}, which is positive, so {m:p} has the same sign as {m:6}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(6, 4, -2)=2col(p, 2, -1)}, since {m:2*2=4} and {m:2*(-1)=-2}. So {m:2p=6} and {m:p=3}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two lines have direction vectors {m:col(1, 2, 3)} and {m:col(3, 6, 10)}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>The lines are not parallel, because {m:col(3, 6, 10)} is not a multiple of {m:col(1, 2, 3)}</li>
+        <li data-why="3 times (1, 2, 3) is (3, 6, 9), not (3, 6, 10). The same multiple must work for all three components.">The lines are parallel, because {m:col(3, 6, 10)=3col(1, 2, 3)}</li>
+        <li data-why="Direction vectors that are not multiples of each other give lines that are not parallel. Whether the lines meet depends on the points.">The lines are parallel, because the first two components are in proportion</li>
+      </ul>
+      <ol class="ladder"><li>The first component gives the multiple {m:3}. Does it work for the third?</li><li>{m:3*3=9}.</li></ol>
+      <div class="solution"><p>{m:3*col(1, 2, 3)=col(3, 6, 9)}, not {m:col(3, 6, 10)}. No single multiple works for every component, so the lines are not parallel.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Intersecting and skew lines</h2>
+    <p>In two dimensions, two lines that are not parallel always cross. In three dimensions they may not. Two lines that are <b>not parallel</b> either meet at exactly one point or are <b>skew</b>: they never meet, even though they are not parallel. A drawing of space cannot tell you which it is, because lines that look as if they cross may pass over one another. The algebra can.</p>
+    <p>To decide, use the equations of the two lines with <b>different letters</b>, {m:lambda} for one and {m:mu} for the other. A point on both lines has {m:a_1+lambda b_1=a_2+mu b_2}. Write that out as three equations, one for each component, in the two unknowns {m:lambda} and {m:mu}. Then:</p>
+    <ol class="steps"><li>Solve any two of the equations for {m:lambda} and {m:mu}.</li><li>Put those values into the <b>third</b> equation.</li><li>If it is true, the lines meet. Put {m:lambda} into the first line to find the point, and check it with {m:mu} in the second. If it is false, there is no common point, and since the lines are not parallel, they are skew.</li></ol>
+    <p>Always do step 2. Two unknowns can be matched by two equations without any help from the third, so two equations alone prove nothing.</p>
+    <figure class="figure-lg">{fig:vector-lines-3d-meet}<figcaption>The lines {m:l_1} and {m:l_2} of the first worked example below, which cross at {m:P(5, 4, 1)}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for two lines that are not parallel, write the three component equations, solve two for {m:lambda} and {m:mu}, and test the third. If it holds, the lines meet at the point you get from {m:lambda} (and {m:mu}). If it fails, the lines are skew.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: lines that meet</h3>
+      <p>{m:l_1} is {m:r=col(1, 2, 3)+lambda col(2, 1, -1)} and {m:l_2} is {m:r=col(4, 5, 2)+mu col(1, -1, -1)}. Show that they meet, and find the point.</p>
+      <ol class="steps"><li>The directions {m:col(2, 1, -1)} and {m:col(1, -1, -1)} are not multiples, so the lines are not parallel.</li><li>The three equations: {m:1+2lambda=4+mu}, {m:2+lambda=5-mu} and {m:3-lambda=2-mu}. Tidy them: {m:2lambda-mu=3}, {m:lambda+mu=3}, {m:-lambda+mu=-1}.</li><li>Add the first two: {m:3lambda=6}, so {m:lambda=2}. Then {m:mu=3-2=1}.</li><li>Test the third: {m:-2+1=-1}. It holds.</li></ol>
+      <p>The lines meet. At {m:lambda=2} the point on {m:l_1} is {m:col(1, 2, 3)+2col(2, 1, -1)=col(5, 4, 1)}. Check with {m:mu=1} on {m:l_2}: {m:col(4, 5, 2)+col(1, -1, -1)=col(5, 4, 1)}. The point is {m:(5, 4, 1)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: skew lines</h3>
+      <p>{m:l_1} is {m:r=col(1, 2, 3)+lambda col(2, 1, -1)} and {m:l_2} is {m:r=col(4, 5, 0)+mu col(1, -1, -1)}. Do they meet?</p>
+      <ol class="steps"><li>The directions are not multiples, so the lines are not parallel.</li><li>The x and y equations are {m:1+2lambda=4+mu} and {m:2+lambda=5-mu}. Adding {m:2lambda-mu=3} and {m:lambda+mu=3} gives {m:lambda=2}, and then {m:mu=1}.</li><li>The z equation is {m:3-lambda=0-mu}. With {m:lambda=2} and {m:mu=1}, the left side is {m:3-2=1} and the right side is {m:-1}.</li></ol>
+      <p>{m:1} is not {m:-1}, so there is no common point. The lines are not parallel and do not meet, so they are skew.</p>
+      <figure class="figure-lg">{fig:vector-lines-3d-skew}<figcaption>The skew lines of this example. Above the point {m:(5, 4)} in the floor, {m:l_1} is at height {m:1} and {m:l_2} is at height {m:-1}, so {m:l_1} passes over {m:l_2} with a gap of 2.</figcaption></figure>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: solving by substitution</h3>
+      <p>{m:l_1} is {m:r=col(2, 0, 1)+lambda col(1, 2, 3)} and {m:l_2} is {m:r=col(4, 1, 6)+mu col(1, -1, 2)}. Find where they meet.</p>
+      <ol class="steps"><li>The equations are {m:2+lambda=4+mu}, {m:2lambda=1-mu} and {m:1+3lambda=6+2mu}.</li><li>The first gives {m:lambda=2+mu}. Put it into the second: {m:2(2+mu)=1-mu}, so {m:4+2mu=1-mu} and {m:3mu=-3}, which gives {m:mu=-1}. Then {m:lambda=1}.</li><li>Test the third: {m:1+3*1=4} and {m:6+2*(-1)=4}. It holds.</li></ol>
+      <p>The lines meet. At {m:lambda=1} the point is {m:col(2, 0, 1)+col(1, 2, 3)=col(3, 2, 4)}. Check with {m:mu=-1} on {m:l_2}: {m:col(4, 1, 6)-col(1, -1, 2)=col(3, 2, 4)}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:l_1} is {m:r=col(1, 0, 2)+lambda col(1, 2, -1)} and {m:l_2} is {m:r=col(0, 3, 1)+mu col(2, -1, 0)}. Find where they meet.</p>
+      <ol class="steps"><li>The z equation is {m:2-lambda=1}, so {m:lambda} is <span class="blank" data-answers="1">___</span>.</li><li>The x equation is {m:1+lambda=2mu}. With {m:lambda=1} this gives {m:mu=} <span class="blank" data-answers="1">___</span>.</li><li>Test the y equation, {m:2lambda=3-mu}: the left side is <span class="blank" data-answers="2">___</span> and the right side is <span class="blank" data-answers="2">___</span>. It holds.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>At {m:lambda=1} the point on {m:l_1} is {m:col(1, 0, 2)+col(1, 2, -1)=col(2, 2, 1)}. With {m:mu=1} on {m:l_2}: {m:col(0, 3, 1)+col(2, -1, 0)=col(2, 2, 1)}. The lines meet at {m:(2, 2, 1)}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: intersecting and skew lines</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The lines {m:r_1=col(1, 0, 2)+lambda col(2, 1, 0)} and {m:r_2=col(9, 1, -2)+mu col(-1, 1, 2)} meet at a single point. Find the value of {m:mu} at that point. Type only the number.</p>
+      <ol class="ladder"><li>The z-component of {m:l_1} does not change with {m:lambda}, so it gives an equation in {m:mu} alone.</li><li>{m:2=-2+2mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You did not divide by 2. {m:2=-2+2mu} gives {m:2mu=4}, so {m:mu=2}.</li>
+        <li data-if="0">You took 2 from the wrong side. {m:2=-2+2mu} gives {m:2mu=2+2=4}.</li>
+      </ul>
+      <div class="solution"><p>The z-components give {m:2+0lambda=-2+2mu}, so {m:2mu=4} and {m:mu=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The lines {m:r_1=col(1, 0, 2)+lambda col(2, 1, 0)} and {m:r_2=col(9, 1, -2)+mu col(-1, 1, 2)} meet at a single point, where {m:mu=2}. Find the value of {m:lambda} at that point. Type only the number.</p>
+      <ol class="ladder"><li>The y-components give {m:0+lambda=1+mu}.</li><li>Put in {m:mu=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took {m:lambda} equal to {m:mu}. They are different numbers: the y-components give {m:lambda=1+mu}.</li>
+        <li data-if="1">You took 1 away from {m:mu} instead of adding it. The y-components give {m:lambda=1+mu}.</li>
+      </ul>
+      <div class="solution"><p>The y-components give {m:lambda=1+mu=3}. Check the x-components: {m:1+2*3=7} and {m:9-2=7}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7 | 3 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The lines {m:r_1=col(1, 0, 2)+lambda col(2, 1, 0)} and {m:r_2=col(9, 1, -2)+mu col(-1, 1, 2)} meet where {m:lambda=3} and {m:mu=2}. Find the position vector of the point where they meet. Type it in the grid.</p>
+      <ol class="ladder"><li>Put {m:lambda=3} into the equation of {m:l_1}.</li><li>{m:3col(2, 1, 0)=col(6, 3, 0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5 | 2 | 2">You put {m:mu=2} into {m:l_1}. The value of {m:mu} belongs to {m:l_2}, and {m:lambda} belongs to {m:l_1}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(1, 0, 2)+3col(2, 1, 0)=col(7, 3, 2)}. Check with {m:mu=2} in {m:l_2}: {m:col(9, 1, -2)+2col(-1, 1, 2)=col(7, 3, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:l_1} is {m:r=col(1, 2, 0)+lambda col(1, 0, 1)} and {m:l_2} is {m:r=col(0, 1, 2)+mu col(1, 1, 0)}. Which is true?</p>
+      <figure class="figure qfig">{fig:vector-lines-3d-which}</figure>
+      <ul class="options">
+        <li data-correct>The lines are skew</li>
+        <li data-why="The x and y equations give lambda = 0 and mu = 1, but then the z-components are 0 and 2, which are different. The lines do not meet.">The lines meet at {m:(1, 2, 0)}</li>
+        <li data-why="(1, 0, 1) is not a multiple of (1, 1, 0), so the lines are not parallel.">The lines are parallel</li>
+      </ul>
+      <ol class="ladder"><li>The x equation is {m:1+lambda=mu} and the y equation is {m:2=1+mu}.</li><li>They give {m:mu=1} and {m:lambda=0}. Test the z equation.</li></ol>
+      <div class="solution"><p>The directions are not multiples, so the lines are not parallel. The y equation gives {m:mu=1}, the x equation then gives {m:lambda=0}, and the z equation {m:0+lambda=2+0mu} says {m:0=2}. That is false, so the lines do not meet: they are skew.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | 0 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The lines {m:r=col(2, 1, 0)+lambda col(1, -1, 2)} and {m:r=col(3, 0, 2)+mu col(1, 1, -1)} meet. Find the position vector of the point where they meet. Type it in the grid.</p>
+      <ol class="ladder"><li>Adding the x and y equations, {m:2+lambda=3+mu} and {m:1-lambda=mu}, removes {m:lambda}.</li><li>{m:3=3+2mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | 1 | 0">That is the point of the first line with {m:lambda=0}, which is its position vector. The lines meet where {m:lambda=1}, which you find by solving the equations.</li>
+      </ul>
+      <div class="solution"><p>Adding the x and y equations gives {m:3=3+2mu}, so {m:mu=0} and {m:lambda=1}. The z equation checks: {m:2lambda=2} and {m:2-mu=2}. The point is {m:col(2, 1, 0)+col(1, -1, 2)=col(3, 0, 2)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two different lines in three dimensions are parallel. Which is true?</p>
+      <ul class="options">
+        <li data-correct>They never meet, and they are not skew</li>
+        <li data-why="Skew lines are lines that are not parallel and do not meet. Parallel lines are never skew.">They never meet, and they are skew</li>
+        <li data-why="Two different parallel lines have no common point. If they met, they would be the same line.">They meet at exactly one point</li>
+      </ul>
+      <ol class="ladder"><li>What is the definition of skew lines?</li><li>Skew lines are not parallel.</li></ol>
+      <div class="solution"><p>Different parallel lines have no point in common. Skew lines are defined as lines that are not parallel and do not meet, so parallel lines are never skew.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two lines in three dimensions are not parallel. Which is true?</p>
+      <ul class="options">
+        <li data-correct>They meet at exactly one point, or they are skew</li>
+        <li data-why="That is true in two dimensions, but in three dimensions two lines that are not parallel can pass each other without meeting.">They always meet at exactly one point</li>
+        <li data-why="Two different straight lines have at most one point in common.">They can meet at two points</li>
+      </ul>
+      <ol class="ladder"><li>Think of a road and a bridge crossing over it.</li><li>The bridge does not meet the road, and it is not parallel to it.</li></ol>
+      <div class="solution"><p>Two different lines share at most one point. Lines that are not parallel either share one point, or share none and are skew.</p></div>
+    </div>
+
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Two lines meet where {m:3+lambda=1+2mu} and {m:2-lambda=4-mu}. Find {m:lambda}. Type only the number.</p>
+      <ol class="ladder"><li>Write both with the unknowns on the left: {m:lambda-2mu=-2} and {m:-lambda+mu=2}.</li><li>Add the two equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the value of {m:mu}. Adding the equations gives {m:-mu=0}, so {m:mu=0}, and then {m:lambda=-2}.</li>
+        <li data-if="2">You lost a minus sign. With {m:mu=0}, the first equation gives {m:3+lambda=1}, so {m:lambda=-2}.</li>
+      </ul>
+      <div class="solution"><p>Adding {m:lambda-2mu=-2} and {m:-lambda+mu=2} gives {m:-mu=0}, so {m:mu=0}. Then {m:3+lambda=1} gives {m:lambda=-2}. Check: {m:2-(-2)=4=4-0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:r_1=col(0, 1, 2)+lambda col(1, 1, -1)} and {m:r_2=col(4, 2, -2)+mu col(-1, 2, 1)} meet at a single point. Find the z-coordinate of that point. Type only the number.</p>
+      <ol class="ladder"><li>The x equation is {m:lambda=4-mu}. Put it into the y equation, {m:1+lambda=2+2mu}.</li><li>{m:1+4-mu=2+2mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You added {m:lambda} to 2. The z-coordinate on {m:l_1} is {m:2+lambda*(-1)}, which is {m:2-lambda}.</li>
+        <li data-if="-2">That is the z-component of the position vector of {m:l_2}. Add {m:mu} times the z-component of the direction as well.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=4-mu} and {m:1+lambda=2+2mu} give {m:5-mu=2+2mu}, so {m:mu=1} and {m:lambda=3}. The z equation checks: {m:2-3=-1} and {m:-2+1=-1}. The z-coordinate is {m:-1}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. The angle between two lines</h2>
+    <p>The angle between two lines is the angle between their <b>direction vectors</b>, found with the scalar product exactly as on the last page. Use the vectors that are multiplied by {m:lambda} and {m:mu}. The position vectors have nothing to do with it, and the lines do not have to meet: two skew lines have an angle too, found the same way.</p>
+    <p>With direction vectors {m:d_1} and {m:d_2}, and {m:theta} the angle between those vectors,</p>
+    <p>{m:cos theta=frac(d_1"."d_2, abs(d_1)abs(d_2))}</p>
+    <p>Two crossing lines make four angles, two equal acute angles and two equal obtuse angles that add up to {m:180deg}. A question that asks for <b>the angle between two lines</b>, or the acute angle, wants the acute one. If {m:d_1"."d_2} is negative, the angle between the two direction vectors is obtuse: subtract it from {m:180deg}, or put the vectors in with the scalar product made positive.</p>
+    <p>Two lines are <b>perpendicular</b> when {m:d_1"."d_2=0}. This works for skew lines as well, and a perpendicular pair need not meet.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the angle between two lines is the angle between their direction vectors, from {m:cos theta=frac(d_1"."d_2, abs(d_1)abs(d_2))}. Give the acute angle: if the scalar product is negative, take the angle from {m:180deg}. Lines are perpendicular when {m:d_1"."d_2=0}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the angle between skew lines</h3>
+      <p>Find the acute angle between {m:r=col(1, 2, 3)+lambda col(2, 1, -1)} and {m:r=col(4, 5, 0)+mu col(1, -1, -1)}, the skew lines of the last section.</p>
+      <ol class="steps"><li>The direction vectors are {m:d_1=col(2, 1, -1)} and {m:d_2=col(1, -1, -1)}.</li><li>{m:d_1"."d_2=2*1+1*(-1)+(-1)*(-1)=2-1+1=2}. The lengths are {m:abs(d_1)=sqrt(6)} and {m:abs(d_2)=sqrt(3)}.</li><li>{m:cos theta=frac(2, sqrt(6)sqrt(3))}, which is about {m:0.471}.</li></ol>
+      <p>{m:theta=arccos(0.471)}, which is about {m:61.9deg}. The scalar product is positive, so this is already the acute angle.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a negative scalar product</h3>
+      <p>Find the acute angle between the lines {m:r=col(0, 1, 3)+lambda col(2, -1, 2)} and {m:r=col(5, 2, 0)+mu col(1, 2, -2)}.</p>
+      <ol class="steps"><li>{m:d_1"."d_2=2*1+(-1)*2+2*(-2)=2-2-4=-4}.</li><li>The lengths are {m:abs(d_1)=sqrt(4+1+4)=3} and {m:abs(d_2)=sqrt(1+4+4)=3}.</li><li>{m:cos theta=frac(-4, 9)}, so the angle between the vectors is {m:116.4deg}, which is obtuse.</li></ol>
+      <p>The acute angle between the lines is {m:180deg-116.4deg=63.6deg}. Check: with the scalar product made positive, {m:arccos(frac(4, 9))=63.6deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: lines in Cartesian form</h3>
+      <p>Find the acute angle between {m:frac(x-1, 3)=frac(y+2, 4)=frac(z, 12)} and {m:x=frac(y-1, -2)=frac(z-3, 2)}.</p>
+      <ol class="steps"><li>The directions are the bottoms: {m:d_1=col(3, 4, 12)} and {m:d_2=col(1, -2, 2)}, since the second line has {m:x}, which is {m:frac(x, 1)}.</li><li>{m:d_1"."d_2=3*1+4*(-2)+12*2=3-8+24=19}. The lengths are {m:abs(d_1)=sqrt(169)=13} and {m:abs(d_2)=sqrt(9)=3}.</li><li>{m:cos theta=frac(19, 13*3)=frac(19, 39)}.</li></ol>
+      <p>{m:theta=arccos(frac(19, 39))}, which is about {m:60.8deg}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an unknown that makes lines perpendicular</h3>
+      <p>The lines {m:r=col(1, 0, 2)+lambda col(2, k, -1)} and {m:r=col(0, 3, 1)+mu col(3, 4, -2)} are perpendicular. Find {m:k}.</p>
+      <ol class="steps"><li>Perpendicular means {m:d_1"."d_2=0}.</li><li>{m:d_1"."d_2=2*3+k*4+(-1)*(-2)=6+4k+2=4k+8}.</li></ol>
+      <p>{m:4k+8=0} gives {m:k=-2}. Check: {m:2*3+(-2)*4+(-1)*(-2)=6-8+2=0}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the acute angle between lines with directions {m:col(3, 0, 4)} and {m:col(1, 2, 2)}.</p>
+      <ol class="steps"><li>The scalar product is {m:3*1+0*2+4*2}, which is <span class="blank" data-answers="11">___</span>.</li><li>The lengths are {m:abs(col(3, 0, 4))} is <span class="blank" data-answers="5">___</span> and {m:abs(col(1, 2, 2))} is <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cos theta=frac(11, 5*3)=frac(11, 15)}, so {m:theta=arccos(frac(11, 15))}, which is about {m:42.8deg}. The scalar product is positive, so this is the acute angle.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the angle between two lines</h2>
+    <div class="q" data-answers="79" data-mode="value">
+      <p class="qtext">The lines {m:r_1=col(1, 0, 2)+lambda col(1, 2, 2)} and {m:r_2=col(3, 1, 0)+mu col(2, 3, -6)} are given. Find the acute angle between them, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use the direction vectors, the columns that are multiplied by {m:lambda} and {m:mu}.</li><li>{m:d_1"."d_2=-4}, {m:abs(d_1)=3} and {m:abs(d_2)=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="101">You gave the obtuse angle. The scalar product is negative, so {m:arccos(frac(-4, 21))=101.0deg}, but the acute angle between the lines is {m:180deg-101.0deg}.</li>
+        <li data-if="1.4">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=1*2+2*3+2*(-6)=2+6-12=-4}. {m:abs(d_1)=sqrt(9)=3} and {m:abs(d_2)=sqrt(49)=7}. {m:cos theta=frac(-4, 21)}, so the angle between the vectors is {m:101.0deg}. The acute angle between the lines is {m:180deg-101.0deg=79.0deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4/21" data-mode="value">
+      <p class="qtext">The lines {m:r_1=col(1, 0, 2)+lambda col(1, 2, 2)} and {m:r_2=col(3, 1, 0)+mu col(2, 3, -6)} are given. Find {m:cos theta}, where {m:theta} is the acute angle between them. Type it as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The acute angle has a positive cosine: use the size of the scalar product.</li><li>{m:abs(d_1"."d_2)=4}, and the lengths are 3 and 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4/21">That is the cosine of the obtuse angle between the vectors. The acute angle between the lines has a positive cosine, {m:frac(4, 21)}.</li>
+        <li data-if="2/5">You added the lengths. The bottom is the product of the lengths, {m:3*7=21}, not the sum.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=-4}, {m:abs(d_1)=3} and {m:abs(d_2)=7}. The acute angle has {m:cos theta=frac(4, 3*7)=frac(4, 21)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="56.9" data-mode="value">
+      <p class="qtext">Find the acute angle between {m:r_1=col(2, -1, 0)+lambda col(1, -1, 2)} and {m:r_2=col(0, 3, 1)+mu col(2, 1, -3)}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use the direction vectors. Work out {m:d_1"."d_2} first.</li><li>{m:d_1"."d_2=2-1-6=-5}, {m:abs(d_1)=sqrt(6)} and {m:abs(d_2)=sqrt(14)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="123.1">You gave the obtuse angle. The scalar product is negative, so the angle between the vectors is {m:123.1deg}, but the acute angle between the lines is {m:180deg-123.1deg}.</li>
+        <li data-if="1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=1*2+(-1)*1+2*(-3)=2-1-6=-5}. {m:cos theta=frac(-5, sqrt(6)sqrt(14))=frac(-5, sqrt(84))}, which is about {m:-0.546}, so the vectors make {m:123.1deg}. The acute angle is {m:180deg-123.1deg=56.9deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The lines {m:r=col(2, 1, 0)+lambda col(1, -2, k)} and {m:r=col(0, 0, 5)+mu col(4, 3, -2)} are perpendicular. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Perpendicular lines have {m:d_1"."d_2=0}.</li><li>{m:d_1"."d_2=1*4+(-2)*3+k*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You turned the last entry of the second direction into {m:+2}. It is {m:-2}, so the product is {m:-2k}: {m:4-6-2k=0} gives {m:k=-1}.</li>
+        <li data-if="5">You turned the middle entry of the first direction into {m:+2}. It is {m:-2}, so the product is {m:(-2)*3=-6}: {m:4-6-2k=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=4-6-2k=-2-2k}. Put it equal to 0: {m:-2k=2}, so {m:k=-1}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The lines {m:r_1=col(4, 0, 2)+lambda col(-2, 1, 0)} and {m:r_2=col(3, 0, 1)+mu col(-1, 1, 1)} cross at the point P. Which two vectors give the angle between the lines?</p>
+      <figure class="figure qfig">{fig:vector-lines-3d-angle}</figure>
+      <ul class="options">
+        <li data-correct>{m:col(-2, 1, 0)} and {m:col(-1, 1, 1)}</li>
+        <li data-why="These are the position vectors of points on the lines, the first columns. The angle between lines uses the directions.">{m:col(4, 0, 2)} and {m:col(3, 0, 1)}</li>
+        <li data-why="One of these is a direction and the other is a position vector. Both vectors must be directions.">{m:col(-2, 1, 0)} and {m:col(3, 0, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>Which columns are multiplied by {m:lambda} and {m:mu}?</li><li>Those are the direction vectors.</li></ol>
+      <div class="solution"><p>The direction vectors are the columns multiplied by the parameters: {m:col(-2, 1, 0)} for {m:l_1} and {m:col(-1, 1, 1)} for {m:l_2}. The angle between the lines comes from these two.</p></div>
+    </div>
+
+    <div class="q" data-answers="25.2" data-mode="value">
+      <p class="qtext">Find the acute angle between the lines {m:frac(x-1, 2)=frac(y+2, 1)=frac(z, 2)} and {m:frac(x, 2)=frac(y+1, 3)=frac(z-5, 6)}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Read the direction vectors from the bottoms of the fractions.</li><li>{m:d_1=col(2, 1, 2)} and {m:d_2=col(2, 3, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="79.9">You used the numbers in the tops, which give points on the lines, {m:(1, -2, 0)} and {m:(0, -1, 5)}. The direction vectors are the bottoms.</li>
+        <li data-if="0.4">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=4+3+12=19}. {m:abs(d_1)=sqrt(9)=3} and {m:abs(d_2)=sqrt(49)=7}. {m:cos theta=frac(19, 21)}, so {m:theta=25.2deg}. The scalar product is positive, so this is the acute angle.</p></div>
+    </div>
+
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">The skew lines {m:r=col(1, 2, 0)+lambda col(1, 0, 1)} and {m:r=col(0, 1, 2)+mu col(1, 1, 0)} do not meet. Find the acute angle between them, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Skew lines have an angle too: use the direction vectors.</li><li>{m:d_1"."d_2=1} and both lengths are {m:sqrt(2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the angle whose sine is {m:frac(1, 2)}. The angle comes from the cosine: {m:cos theta=frac(1, 2)}.</li>
+        <li data-if="1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=1*1+0*1+1*0=1}. {m:abs(d_1)=sqrt(2)} and {m:abs(d_2)=sqrt(2)}, so {m:cos theta=frac(1, sqrt(2)sqrt(2))=frac(1, 2)} and {m:theta=60deg}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The angle between the direction vectors of two lines is {m:120deg}. What is the acute angle between the lines?</p>
+      <ul class="options">
+        <li data-correct>{m:60deg}</li>
+        <li data-why="The angle between two lines is the acute one. The direction vectors can point either way along their lines, so the angle between the lines is 180 - 120.">{m:120deg}</li>
+        <li data-why="Half of 120 is not involved. The two angles at a crossing add up to 180 degrees, so the acute one is 180 - 120 = 60.">{m:30deg}</li>
+      </ul>
+      <ol class="ladder"><li>The acute and obtuse angles between two lines add up to {m:180deg}.</li><li>{m:180deg-120deg}.</li></ol>
+      <div class="solution"><p>Two crossing lines make an acute angle and an obtuse angle that add up to {m:180deg}. The direction vectors make the obtuse one, {m:120deg}, so the acute angle is {m:180deg-120deg=60deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">{m:r=col(1, 2, 0)+lambda col(2, 1, 2)} and {m:r=col(5, 1, 5)+mu col(1, 2, -2)}. Find the scalar product of the two direction vectors. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components of {m:col(2, 1, 2)} and {m:col(1, 2, -2)}, then add.</li><li>The products are {m:2}, {m:2} and {m:-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You dropped the minus sign. {m:2*(-2)=-4}, so the last product is negative.</li>
+        <li data-if="4">You left out the last pair. In three dimensions there are three products to add.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=2*1+1*2+2*(-2)=2+2-4=0}. A scalar product of 0 means the lines are perpendicular.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Putting it together</h2>
+    <p>A longer question asks for several of these skills in a row. A good order is the one the question usually follows:</p>
+    <ol class="steps"><li><b>Get each line into the form {m:r=a+lambda b}.</b> For a line through two points, work out {m:b-a}. For a Cartesian line, read the point from the tops and the direction from the bottoms.</li><li><b>Compare the directions.</b> If they are multiples, the lines are parallel: test a point to decide between the same line and different parallel lines. If not, go on.</li><li><b>Equate the three components</b> with {m:lambda} and {m:mu}, solve two, and test the third. If it holds, find the point. If not, the lines are skew.</li><li><b>Use the directions again</b> for the angle, or for a perpendicular test.</li></ol>
+    <div class="key">
+      <p><b>Key idea:</b> the same two pieces of information, a point and a direction for each line, answer every question on this page. Directions give parallel, angle and perpendicular. The three component equations give meeting or skew.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: meet, and at what angle</h3>
+      <p>{m:A(2, 1, -1)} and {m:B(4, 2, 1)}. The line {m:AB} meets the line {m:m} with equation {m:r=col(5, 1, 5)+mu col(1, 2, -2)}. Find the point where they meet, and show that the lines are perpendicular.</p>
+      <ol class="steps"><li>{m:vec(AB)=col(4, 2, 1)-col(2, 1, -1)=col(2, 1, 2)}, so {m:AB} is {m:r=col(2, 1, -1)+lambda col(2, 1, 2)}.</li><li>The x and y equations: {m:2+2lambda=5+mu} and {m:1+lambda=1+2mu}. The second gives {m:lambda=2mu}. Put it into the first: {m:2+4mu=5+mu}, so {m:mu=1} and {m:lambda=2}.</li><li>Test the z equation: {m:-1+2*2=3} and {m:5-2*1=3}. It holds, so the lines meet.</li><li>The point is {m:col(2, 1, -1)+2col(2, 1, 2)=col(6, 3, 3)}.</li><li>For the angle, {m:col(2, 1, 2)"."col(1, 2, -2)=2+2-4=0}.</li></ol>
+      <p>The lines meet at {m:(6, 3, 3)}, and the scalar product of the directions is 0, so they are perpendicular.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: lines through four points</h3>
+      <p>{m:A(0, 1, 2)}, {m:B(2, 2, 5)}, {m:C(3, -1, 0)} and {m:D(4, 1, 2)}. Do the lines {m:AB} and {m:CD} meet?</p>
+      <ol class="steps"><li>{m:vec(AB)=col(2, 1, 3)} and {m:vec(CD)=col(1, 2, 2)}. These are not multiples, so the lines are not parallel.</li><li>{m:AB} is {m:r=col(0, 1, 2)+lambda col(2, 1, 3)} and {m:CD} is {m:r=col(3, -1, 0)+mu col(1, 2, 2)}. The x and y equations: {m:2lambda=3+mu} and {m:1+lambda=-1+2mu}.</li><li>From the first, {m:mu=2lambda-3}. Put it into the second: {m:1+lambda=-1+4lambda-6}, so {m:3lambda=8} and {m:lambda=frac(8, 3)}, {m:mu=frac(7, 3)}.</li><li>The z equation: {m:2+3lambda=2+8=10} on {m:AB}, and {m:2mu=frac(14, 3)} on {m:CD}.</li></ol>
+      <p>{m:10} is not {m:frac(14, 3)}, so there is no common point. The lines {m:AB} and {m:CD} are skew.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:r=col(0, 1, 1)+lambda col(1, 2, 2)} and {m:r=col(-1, 2, 1)+mu col(2, 1, 2)}. Show that the lines meet, and find the acute angle between them.</p>
+      <ol class="steps"><li>The z equation is {m:1+2lambda=1+2mu}, so {m:lambda=mu}. The x equation is {m:lambda=-1+2mu}, so with {m:lambda=mu} we get {m:mu=} <span class="blank" data-answers="1">___</span>.</li><li>The scalar product of the directions is {m:1*2+2*1+2*2}, which is <span class="blank" data-answers="8">___</span>.</li><li>The lengths are both 3, so {m:cos theta=frac(8, 9)} and {m:theta} is about <span class="blank" data-answers="27.3">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:lambda=mu=1}. Test the y equation: {m:1+2*1=3} and {m:2+1=3}. It holds, so the lines meet, at {m:col(0, 1, 1)+col(1, 2, 2)=col(1, 3, 3)}. The angle is {m:arccos(frac(8, 9))=27.3deg}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting it together</h2>
+    <div class="q" data-answers="40.4" data-mode="value">
+      <p class="qtext">{m:A(1, 2, 0)} and {m:B(3, 3, 2)}. Find the acute angle between the line {m:AB} and the line {m:r=col(0, 1, 1)+mu col(3, -2, 6)}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The direction of the line {m:AB} is {m:vec(AB)=b-a}.</li><li>{m:vec(AB)=col(2, 1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="62.8">You used the position vector of {m:B} as the direction. The direction of the line {m:AB} is {m:vec(AB)=b-a}.</li>
+        <li data-if="0.7">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(3, 3, 2)-col(1, 2, 0)=col(2, 1, 2)}. {m:d_1"."d_2=6-2+12=16}. {m:abs(d_1)=3} and {m:abs(d_2)=sqrt(49)=7}. {m:cos theta=frac(16, 21)}, so {m:theta=40.4deg}, which is acute because the scalar product is positive.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:l_1} is {m:r=col(1, 1, 1)+lambda col(1, 2, 3)} and {m:l_2} is {m:r=col(2, 3, 4)+mu col(1, 2, 3)}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>They are the same line</li>
+        <li data-why="The point (2, 3, 4) is on l1: it is (1, 1, 1) + 1 times (1, 2, 3). So the lines share a point, and parallel lines that share a point are the same line.">They are parallel, but different lines</li>
+        <li data-why="Skew lines are not parallel, and these have the same direction.">They are skew</li>
+      </ul>
+      <ol class="ladder"><li>The directions are equal, so the lines are parallel. Test {m:(2, 3, 4)} on {m:l_1}.</li><li>{m:1+lambda=2} gives {m:lambda=1}.</li></ol>
+      <div class="solution"><p>The directions are equal. For {m:(2, 3, 4)} on {m:l_1}: {m:1+lambda=2} gives {m:lambda=1}, and then {m:1+2*1=3} and {m:1+3*1=4} agree. So {m:(2, 3, 4)} is on {m:l_1}, and the lines are the same line.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | 2 | 0" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The lines {m:r=col(2, 0, 1)+lambda col(1, 2, -1)} and {m:r=col(-1, -4, 2)+mu col(2, 3, -1)} meet. Find the position vector of the point where they meet. Type it in the grid.</p>
+      <ol class="ladder"><li>The z equation is {m:1-lambda=2-mu}, so {m:lambda=mu-1}.</li><li>Put {m:lambda=mu-1} into the x equation, {m:2+lambda=-1+2mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4 | 4 | -1">You put the value of {m:mu} into the first line. {m:mu} is the parameter of the second line, and {m:lambda} is the parameter of the first.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=mu-1} and {m:2+lambda=-1+2mu} give {m:2+mu-1=-1+2mu}, so {m:mu=2} and {m:lambda=1}. The y equation checks: {m:2*1=2} and {m:-4+3*2=2}. The point is {m:col(2, 0, 1)+col(1, 2, -1)=col(3, 2, 0)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="10.9" data-mode="value">
+      <p class="qtext">The lines {m:r=col(2, 0, 1)+lambda col(1, 2, -1)} and {m:r=col(-1, -4, 2)+mu col(2, 3, -1)} meet at {m:(3, 2, 0)}. Find the acute angle between them, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use the direction vectors, not the point where the lines meet.</li><li>{m:d_1"."d_2=2+6+1=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="79.1">That is {m:90deg-10.9deg}, the angle whose sine is the ratio. The angle comes from the cosine: {m:cos theta=frac(d_1"."d_2, abs(d_1)abs(d_2))}.</li>
+        <li data-if="0.2">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=1*2+2*3+(-1)*(-1)=9}. {m:abs(d_1)=sqrt(6)} and {m:abs(d_2)=sqrt(14)}. {m:cos theta=frac(9, sqrt(84))}, which is about {m:0.982}, so {m:theta=10.9deg}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two different straight lines in three dimensions have how many points in common?</p>
+      <ul class="options">
+        <li data-correct>None or exactly one</li>
+        <li data-why="Two different straight lines cannot share two points: two points fix the line, so they would be the same line.">None, one or two</li>
+        <li data-why="Lines can miss each other altogether, as parallel lines and skew lines do.">Always exactly one</li>
+      </ul>
+      <ol class="ladder"><li>Two points fix a straight line.</li><li>If two different lines shared two points, what would you conclude?</li></ol>
+      <div class="solution"><p>Two points fix a line, so two different lines share at most one point. They share none if they are parallel or skew, and one if they cross.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:A(0, 1, 2)}, {m:B(2, 2, 5)}, {m:C(3, -1, 0)} and {m:D(4, 1, 2)}. Which is true of the lines {m:AB} and {m:CD}?</p>
+      <ul class="options">
+        <li data-correct>They are skew</li>
+        <li data-why="Solving the x and y equations gives lambda = 8/3 and mu = 7/3, but the z-components are then 10 and 14/3, which differ. A common point must fit all three equations.">They meet at a point</li>
+        <li data-why="The directions (2, 1, 3) and (1, 2, 2) are not multiples of each other.">They are parallel</li>
+      </ul>
+      <ol class="ladder"><li>Find the two directions {m:vec(AB)} and {m:vec(CD)} first.</li><li>Solve the x and y equations, then test z.</li></ol>
+      <div class="solution"><p>{m:vec(AB)=col(2, 1, 3)} and {m:vec(CD)=col(1, 2, 2)}, which are not multiples. The x and y equations give {m:lambda=frac(8, 3)} and {m:mu=frac(7, 3)}. The z equation then gives {m:10} on one line and {m:frac(14, 3)} on the other, so no common point: skew.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The lines {m:r=col(1, 0, 0)+lambda col(3, -1, 2)} and {m:r=col(0, 2, 1)+mu col(1, k, -1)} are perpendicular. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:d_1"."d_2=0}.</li><li>{m:d_1"."d_2=3*1+(-1)*k+2*(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You lost the minus sign on the middle product. {m:(-1)*k=-k}, so {m:3-k-2=0} gives {m:k=1}.</li>
+        <li data-if="3">You left out the last pair. In three dimensions there are three products to add, and the last one is {m:2*(-1)=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=3-k-2=1-k}. Put it equal to 0: {m:k=1}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the point back to the line</h2>
+    <p>So far you started with a line and found a point on it, the point where it meets another line, or an angle. You can also go the other way. You are given a point that is on the line, or told that two lines meet, and you find an unknown number in the equation. The tool is the same, read in reverse: a point is on a line when one value of {m:lambda} fits all three components.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the parameter to a point: put {m:lambda=2} into {m:col(1, 0, 3)+lambda col(2, 1, 1)} to get {m:col(5, 2, 5)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a point back to the parameter: if the point is {m:col(5, 2, 5)}, put the x-component {m:1+2lambda=5} and solve, which gives {m:lambda=2}. Then check the other two components.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a point to the parameter</h3>
+      <p>The line {m:r=col(1, 2, 3)+lambda col(2, -1, 4)} passes through {m:P(5, 0, 11)}. Find the value of {m:lambda} at {m:P}.</p>
+      <ol class="steps"><li>The x-component gives {m:1+2lambda=5}, so {m:lambda=2}.</li><li>Check the other two: {m:2-2=0} and {m:3+4*2=11}. Both agree.</li></ol>
+      <p>{m:lambda=2}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: from a point on the line to an unknown coordinate</h3>
+      <p>The point {m:(4, k, 3)} is on the line {m:r=col(2, 0, -1)+lambda col(1, 3, 2)}. Find {m:k}.</p>
+      <ol class="steps"><li>The x-component gives {m:2+lambda=4}, so {m:lambda=2}.</li><li>The z-component checks: {m:-1+2*2=3}.</li><li>The y-component gives {m:k=0+2*3}.</li></ol>
+      <p>{m:k=6}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: from meeting lines to an unknown</h3>
+      <p>The lines {m:r=col(1, 0, 2)+lambda col(1, 2, 1)} and {m:r=col(3, 1, k)+mu col(-1, 1, 1)} meet. Find {m:k}.</p>
+      <ol class="steps"><li>The x and y equations are {m:1+lambda=3-mu} and {m:2lambda=1+mu}. Write them {m:lambda+mu=2} and {m:2lambda-mu=1}, and add: {m:3lambda=3}, so {m:lambda=1} and {m:mu=1}.</li><li>The z equation is {m:2+lambda=k+mu}. Put in {m:lambda=1} and {m:mu=1}: {m:3=k+1}.</li></ol>
+      <p>{m:k=2}. Since the lines meet, the z equation is how {m:k} is found, and nothing is left over to check.</p>
+    </div>
+
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The point {m:P(7, 1, 0)} is on the line {m:r=col(1, -2, 3)+lambda col(2, 1, -1)}. Find the value of {m:lambda} at {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>The x-component gives {m:1+2lambda=7}.</li><li>{m:2lambda=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You did not divide by 2. {m:2lambda=6} gives {m:lambda=3}.</li>
+        <li data-if="4">You added 1 to 7 instead of taking it away. {m:1+2lambda=7} gives {m:2lambda=7-1=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:1+2lambda=7} gives {m:lambda=3}. Check: {m:-2+3*1=1} and {m:3+3*(-1)=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The point {m:(7, k, -2)} is on the line {m:r=col(3, -1, 2)+lambda col(2, 3, -2)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Use the x-component to find {m:lambda}: {m:3+2lambda=7}.</li><li>{m:lambda=2}. Then {m:k=-1+lambda*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the y-component of the direction. {m:k} is the y-component of {m:a+lambda b}, which is {m:-1+lambda*3}.</li>
+        <li data-if="2">That is the value of {m:lambda}. The question asks for the y-coordinate, {m:-1+2*3}.</li>
+      </ul>
+      <div class="solution"><p>{m:3+2lambda=7} gives {m:lambda=2}. The z-component checks: {m:2+2*(-2)=-2}. Then {m:k=-1+2*3=5}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The lines {m:r=col(2, 1, 0)+lambda col(1, 1, 2)} and {m:r=col(5, 0, k)+mu col(-1, 1, -1)} meet. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Solve the x and y equations first: {m:2+lambda=5-mu} and {m:1+lambda=mu}.</li><li>They give {m:lambda=1} and {m:mu=2}. Then the z equation is {m:2lambda=k-mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left out {m:mu}. The z equation is {m:2lambda=k+mu*(-1)}, not {m:2lambda=k}.</li>
+        <li data-if="0">You lost a sign. The z equation is {m:2lambda=k-mu}, so {m:k=2lambda+mu}, which is not {m:2lambda-mu}.</li>
+      </ul>
+      <div class="solution"><p>The y equation gives {m:mu=1+lambda}, and the x equation then gives {m:2+lambda=5-1-lambda}, so {m:lambda=1} and {m:mu=2}. The z equation {m:0+2*1=k+2*(-1)} gives {m:2=k-2}, so {m:k=4}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4 | -4 | 7" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The line {m:m} is parallel to {m:r=col(1, 1, 1)+lambda col(1, -2, 3)} and passes through {m:A(2, 0, 1)}. Write {m:m} as {m:r=a+lambda b}. Find the position vector of the point of {m:m} where {m:lambda=2}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:m} has the same direction and starts at {m:A}. Use {m:A} as the point.</li><li>{m:2col(1, -2, 3)=col(2, -4, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | -3 | 7">You used the position vector of the other line. {m:m} passes through {m:A}, so its point is {m:col(2, 0, 1)}.</li>
+        <li data-if="2 | -4 | 6">You gave only {m:2b}, the steps along the line. Add the starting point {m:a=col(2, 0, 1)} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:col(2, 0, 1)+2col(1, -2, 3)=col(2, 0, 1)+col(2, -4, 6)=col(4, -4, 7)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The line {m:r=col(1, 2, k)+lambda col(3, -1, 2)} passes through {m:(7, 0, 5)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The x-component gives {m:1+3lambda=7}, so {m:lambda=2}.</li><li>The z-component is {m:k+2lambda=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added {m:2lambda} to 5. {m:k+4=5} gives {m:k=5-4}.</li>
+        <li data-if="2">That is the value of {m:lambda}. The question asks for {m:k}, the z-coordinate of the point where {m:lambda=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:1+3lambda=7} gives {m:lambda=2}. The y-component checks: {m:2-2=0}. The z-component gives {m:k+2*2=5}, so {m:k=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The line {m:r=col(1, 1, 1)+lambda col(2, 1, 4)} passes through the point with z-coordinate 9. Find the value of {m:lambda} there. Type only the number.</p>
+      <ol class="ladder"><li>The z-component is {m:1+4lambda}. Put it equal to 9.</li><li>{m:4lambda=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/4">You forgot to take the 1 away. {m:1+4lambda=9} gives {m:4lambda=8}.</li>
+        <li data-if="5/2">You added 1 instead of taking it away. {m:1+4lambda=9} gives {m:4lambda=9-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:1+4lambda=9} gives {m:4lambda=8}, so {m:lambda=2}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:r=col(1, 2, 3)+lambda col(2, -1, 4)} and {m:r=col(0, 0, 1)+mu col(6, -3, 10)} are parallel, because {m:6=3*2} and {m:-3=3*(-1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not check the third component: {m:3*4=12}, not {m:10}</li>
+        <li data-why="Two matching ratios are not enough. All three components must be multiplied by the same number.">She is right: two matching ratios are enough</li>
+        <li data-why="Whether lines are parallel depends only on the direction vectors, not on the points they pass through.">She should have compared the position vectors</li>
+      </ul>
+      <ol class="ladder"><li>Parallel needs one multiple that works for every component.</li><li>Test {m:3*4}.</li></ol>
+      <div class="solution"><p>The multiple 3 fits the first two components, but {m:3*4=12}, not {m:10}, so {m:col(6, -3, 10)} is not a multiple of {m:col(2, -1, 4)}. The lines are not parallel.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:r=col(0, 1, 2)+lambda col(1, 1, 1)} and {m:r=col(3, 0, 1)+mu col(1, -1, 1)} have {m:lambda=1} and {m:mu=-2} from the x and y equations, so they meet at {m:(1, 2, 3)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not test the z equation: it gives {m:3} on the first line and {m:-1} on the second, so the lines are skew</li>
+        <li data-why="Two equations in two unknowns can always be solved. Only the third equation tests whether the lines really meet.">He is right: two equations are enough</li>
+        <li data-why="The values lambda = 1 and mu = -2 are correct: they satisfy both the x and the y equation.">He should have got different values of lambda and mu</li>
+      </ul>
+      <ol class="ladder"><li>He has used two of the three equations. What about the third?</li><li>Put {m:lambda=1} and {m:mu=-2} into the z equation.</li></ol>
+      <div class="solution"><p>The z equation is {m:2+lambda=1+mu}. With {m:lambda=1} the left side is {m:3}, and with {m:mu=-2} the right side is {m:-1}. They are not equal, so there is no common point, and the lines are skew.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> the direction vectors {m:col(1, -1, 2)} and {m:col(2, 1, -3)} have {m:d_1"."d_2=-5}, so the angle between the lines is {m:123.1deg}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:123.1deg} is the obtuse angle between the vectors. The acute angle between the lines is {m:180deg-123.1deg=56.9deg}</li>
+        <li data-why="The scalar product is right: 1*2 + (-1)*1 + 2*(-3) = 2 - 1 - 6 = -5.">The scalar product should be {m:+5}</li>
+        <li data-why="The angle between lines uses the direction vectors, which she did use. Position vectors do not come into it.">She should have used the position vectors</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:123.1deg} acute or obtuse?</li><li>A question about the angle between lines wants the acute angle.</li></ol>
+      <div class="solution"><p>A negative scalar product makes the angle between the vectors obtuse. The two lines make an acute angle and an obtuse angle that add to {m:180deg}, and the angle between the lines is the acute one: {m:180deg-123.1deg=56.9deg}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> the line {m:frac(x-2, 3)=frac(y+1, 4)=frac(z-5, -2)} goes through {m:(-2, 1, -5)} with direction {m:col(3, 4, -2)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The point has the wrong signs. {m:x-2} gives 2, {m:y+1} gives {m:-1} and {m:z-5} gives 5, so the point is {m:(2, -1, 5)}</li>
+        <li data-why="The bottoms are the direction, with their signs: (3, 4, -2) is right.">The direction should be {m:col(-3, -4, 2)}</li>
+        <li data-why="Only the sign of the number in a top is turned round once: x - 2 gives 2, and y + 1 gives -1. The signs are not all turned round.">He is right: every sign in the tops is turned round</li>
+      </ul>
+      <ol class="ladder"><li>{m:x-2} is {m:x} minus a number. What is the number?</li><li>{m:y+1} is {m:y-(-1)}.</li></ol>
+      <div class="solution"><p>The tops are {m:x-2}, {m:y-(-1)} and {m:z-5}, so the point is {m:(2, -1, 5)}. Dev turned the sign of all three numbers. {m:x-2} already gives {m:+2} and {m:z-5} gives {m:+5}: only {m:y+1} gives a negative number. The direction {m:col(3, 4, -2)} is right.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> the line through {m:A(1, 2, 3)} and {m:B(4, 0, -1)} is {m:r=col(1, 2, 3)+lambda col(4, 0, -1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She used the position vector of {m:B} as the direction. The direction is {m:b-a=col(3, -2, -4)}</li>
+        <li data-why="The point A is on the line, so it is a fine point to start from. The slip is in the direction.">She should have used a point other than {m:A}</li>
+        <li data-why="Her equation is wrong, so she is not right: with lambda = 1 it gives (5, 2, 2), which is not B.">She is right: any vector from the origin will do as a direction</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:lambda=1} into her equation. Do you reach {m:B}?</li><li>The direction is the vector from {m:A} to {m:B}.</li></ol>
+      <div class="solution"><p>{m:lambda=1} gives {m:col(1, 2, 3)+col(4, 0, -1)=col(5, 2, 2)}, not {m:B}. The direction must be {m:vec(AB)=b-a=col(4, 0, -1)-col(1, 2, 3)=col(3, -2, -4)}, so the line is {m:r=col(1, 2, 3)+lambda col(3, -2, -4)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Frank says:</b> {m:r=lambda col(1, 2, 3)} and {m:r=col(1, 0, 0)+mu col(2, 4, 6)} never meet, so they are skew. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The lines are parallel, since {m:col(2, 4, 6)=2col(1, 2, 3)}, and skew lines are not parallel</li>
+        <li data-why="The lines do not meet, as he says, so that part is right. The mistake is the word skew.">The lines do meet</li>
+        <li data-why="Skew lines are lines that are not parallel and do not meet. Not meeting is only half of the definition.">He is right: lines that never meet are skew</li>
+      </ul>
+      <ol class="ladder"><li>Skew lines are not parallel.</li><li>Compare the two direction vectors.</li></ol>
+      <div class="solution"><p>{m:col(2, 4, 6)=2col(1, 2, 3)}, so the lines are parallel. They do not share a point, because {m:(1, 0, 0)} is not on the first line, so they are different parallel lines, and parallel lines are never skew.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">{m:a=col(3, -1, 2)} and {m:b=col(2, 5, -4)}. Find {m:a"."b}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The products are {m:6}, {m:-5} and {m:-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">You dropped the minus signs. A negative component times a positive one is negative, so each product keeps its sign.</li>
+        <li data-if="1">You left out the last pair. In three dimensions there are three products to add.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=3*2+(-1)*5+2*(-4)=6-5-8=-7}.</p></div>
+    </div>
+
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">Find the angle between the lines with directions {m:a=col(1, 2, 2)} and {m:b=col(2, -2, 1)}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:a"."b} first.</li><li>{m:a"."b=2-4+2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the scalar product, not the angle. A scalar product of 0 means {m:cos theta=0}, and the angle whose cosine is 0 is the answer.</li>
+        <li data-if="1.6">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."b=1*2+2*(-2)+2*1=2-4+2=0}, so {m:cos theta=0} and the lines are perpendicular: {m:theta=90deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | -4 | 6" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A(0, 5, -2)} and {m:B(3, 1, 4)}. Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:3-0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 | 4 | -6">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(3, 1, 4)-col(0, 5, -2)=col(3, -4, 6)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | -2 | 4" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The line {m:r=col(4, 0, 3)+lambda col(1, 2, -1)} has a point with {m:lambda=-1}. Find the position vector of that point. Type it in the grid.</p>
+      <ol class="ladder"><li>Put {m:lambda=-1}: the steps go backwards from {m:col(4, 0, 3)}.</li><li>{m:-1col(1, 2, -1)=col(-1, -2, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5 | 2 | 2">You used {m:lambda=1}. Put in {m:lambda=-1}, so the steps go backwards.</li>
+      </ul>
+      <div class="solution"><p>{m:col(4, 0, 3)-col(1, 2, -1)=col(3, -2, 4)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7/3" data-mode="value">
+      <p class="qtext">The line {m:r=col(2, -1, 4)+lambda col(-1, 3, 2)} passes through a point with y-coordinate 6. Find {m:lambda}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The y-coordinate is {m:-1+3lambda}. Put it equal to 6.</li><li>{m:3lambda=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/3">You moved the {m:-1} across without changing its sign. {m:-1+3lambda=6} gives {m:3lambda=7}.</li>
+        <li data-if="2">You left out the {m:-1}. The y-coordinate is {m:-1+3lambda}, so {m:3lambda=7}, not {m:3lambda=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:-1+3lambda=6} gives {m:3lambda=7}, so {m:lambda=frac(7, 3)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">A line has Cartesian form {m:frac(x-2, 5)=frac(y, -3)=frac(z+1, 1)}. What is its direction vector?</p>
+      <ul class="options">
+        <li data-correct>{m:col(5, -3, 1)}</li>
+        <li data-why="These are the numbers subtracted in the tops, which give a point on the line (with signs turned round), not the direction.">{m:col(2, 0, -1)}</li>
+        <li data-why="The middle bottom is -3, with its minus sign. The direction is the bottoms as they are written.">{m:col(5, 3, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>The direction is the bottoms of the fractions.</li><li>The middle bottom is {m:-3}.</li></ol>
+      <div class="solution"><p>The bottoms are {m:5}, {m:-3} and {m:1}, so the direction is {m:col(5, -3, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:r=col(1, 0, 0)+lambda col(1, 1, 0)} and {m:r=col(0, 1, 1)+mu col(1, 1, 0)}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>They are parallel, but different lines</li>
+        <li data-why="The point (0, 1, 1) is not on the first line. The first line has z = 0 everywhere.">They are the same line</li>
+        <li data-why="Skew lines are not parallel, and these have the same direction.">They are skew</li>
+      </ul>
+      <ol class="ladder"><li>The directions are equal. Test {m:(0, 1, 1)} on the first line.</li><li>What is the z-coordinate of every point of the first line?</li></ol>
+      <div class="solution"><p>The directions are equal, so the lines are parallel. Every point of the first line has z-coordinate 0, but {m:(0, 1, 1)} has z-coordinate 1, so it is not on the first line. The lines are parallel and different.</p></div>
+    </div>
+
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">Two lines have direction vectors {m:col(1, 1, 0)} and {m:col(0, 1, 1)}. Find the acute angle between the lines, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>{m:d_1"."d_2=0+1+0}.</li><li>Both lengths are {m:sqrt(2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the angle whose sine is {m:frac(1, 2)}. The angle comes from the cosine: {m:cos theta=frac(1, 2)}.</li>
+        <li data-if="1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=1*0+1*1+0*1=1}, and {m:abs(d_1)=abs(d_2)=sqrt(2)}. {m:cos theta=frac(1, 2)}, so {m:theta=60deg}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:col(2, k, 1)} and {m:col(1, 3, -5)} are perpendicular. Find {m:k}. Type a number, or a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Perpendicular means the scalar product is 0.</li><li>{m:2*1+k*3+1*(-5)=3k-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7/3">You lost the minus sign on {m:1*(-5)}. The product is {m:-5}, so {m:2+3k-5=0}.</li>
+        <li data-if="7/3">You added 2 and 5 on the same side. {m:2+3k-5=0} gives {m:3k=5-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*1+k*3+1*(-5)=2+3k-5=3k-3}. Put it equal to 0: {m:k=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:2lambda-mu=1} and {m:lambda+mu=5}. Find {m:lambda}. Type only the number.</p>
+      <ol class="ladder"><li>Add the two equations, so that {m:mu} cancels.</li><li>{m:3lambda=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the value of {m:mu}. Adding gives {m:3lambda=6}, so {m:lambda=2}.</li>
+        <li data-if="6">You did not divide by 3. Adding gives {m:3lambda=6}, so {m:lambda=2}.</li>
+      </ul>
+      <div class="solution"><p>Adding gives {m:3lambda=6}, so {m:lambda=2} and {m:mu=3}. Check: {m:2*2-3=1}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <p><b>Question 1.</b> The line {m:l} passes through {m:A(2, -1, 3)} and {m:B(4, 1, 2)}.</p>
+
+    <div class="q" data-answers="2 | 2 | -1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:A(2, -1, 3)} and {m:B(4, 1, 2)}. Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:4-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2 | -2 | 1">You worked out A minus B, which is the vector {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(4, 1, 2)-col(2, -1, 3)=col(2, 2, -1)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(2, 2, -1)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Write down a vector equation of the line {m:l}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>You need a point on the line and a direction.</li><li>Use {m:A} as the point and {m:vec(AB)} as the direction.</li></ol>
+      <div class="solution"><p>{m:r=col(2, -1, 3)+lambda col(2, 2, -1)}. Any point of the line and any non-zero multiple of the direction is also correct.</p><ul class="markscheme"><li><b>M1</b> for a point of the line and the direction {m:col(2, 2, -1)}, or a multiple of it</li><li><b>A1</b> for a correct equation, such as {m:r=col(2, -1, 3)+lambda col(2, 2, -1)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The point {m:C(8, k, 0)} is on the line {m:l}, {m:r=col(2, -1, 3)+lambda col(2, 2, -1)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The x-component gives {m:2+2lambda=8}.</li><li>{m:lambda=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the value of {m:lambda}. The question asks for {m:k}, the y-coordinate: {m:-1+2*3}.</li>
+        <li data-if="7">You added 1 to {m:2lambda} where the position vector has {m:-1}. The y-component is {m:-1+2lambda}, so {m:k=-1+6}.</li>
+      </ul>
+      <div class="solution"><p>{m:2+2lambda=8} gives {m:lambda=3}. The z-component checks: {m:3-3=0}. Then {m:k=-1+2*3=5}.</p><ul class="markscheme"><li><b>M1</b> for {m:2+2lambda=8} and {m:lambda=3}</li><li><b>A1</b> for {m:k=5}</li></ul></div>
+    </div>
+
+    <p><b>Question 2.</b> Line {m:l_1} is {m:r=col(1, -1, 2)+lambda col(2, 1, -1)} and line {m:l_2} is {m:r=col(5, -2, -5)+mu col(-1, 1, 3)}.</p>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:l_1} and {m:l_2} meet. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Equate the three components, using {m:lambda} for {m:l_1} and {m:mu} for {m:l_2}.</li><li>Solve two of them, then test the third.</li></ol>
+      <div class="solution"><p>The equations are {m:1+2lambda=5-mu}, {m:-1+lambda=-2+mu} and {m:2-lambda=-5+3mu}. The first two give {m:2lambda+mu=4} and {m:lambda-mu=-1}. Adding gives {m:3lambda=3}, so {m:lambda=1} and {m:mu=2}. For the third, the left side is {m:2-1=1} and the right side is {m:-5+3*2=1}. They agree, so the lines meet.</p><ul class="markscheme"><li><b>M1</b> for equating components and solving two of the equations</li><li><b>A1</b> for {m:lambda=1} and {m:mu=2}</li><li><b>B1</b> for testing the third equation, {m:1=1}, and the conclusion that the lines meet</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="3 | 0 | 1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(e)</b> [1 mark] The lines {m:l_1} and {m:l_2} meet where {m:lambda=1} and {m:mu=2}. Find the position vector of the point where they meet. Type it in the grid.</p>
+      <ol class="ladder"><li>Put {m:lambda=1} into {m:l_1}.</li><li>{m:col(1, -1, 2)+col(2, 1, -1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5 | 1 | 0">You put {m:mu=2} into {m:l_1}. The value of {m:mu} belongs to {m:l_2}, and {m:lambda} belongs to {m:l_1}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(1, -1, 2)+1col(2, 1, -1)=col(3, 0, 1)}. Check with {m:mu=2} in {m:l_2}: {m:col(5, -2, -5)+2col(-1, 1, 3)=col(3, 0, 1)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(3, 0, 1)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="60.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(f)</b> [3 marks] Find the acute angle between {m:l_1} and {m:l_2}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use the direction vectors {m:col(2, 1, -1)} and {m:col(-1, 1, 3)}.</li><li>{m:d_1"."d_2=-2+1-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="119.5">You gave the obtuse angle. The scalar product is negative, so the angle between the vectors is {m:119.5deg}, but the acute angle between the lines is {m:180deg-119.5deg}.</li>
+        <li data-if="1.1">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=2*(-1)+1*1+(-1)*3=-2+1-3=-4}. {m:abs(d_1)=sqrt(6)} and {m:abs(d_2)=sqrt(11)}. {m:cos theta=frac(-4, sqrt(66))}, so the angle between the vectors is {m:119.5deg}. The acute angle between the lines is {m:180deg-119.5deg=60.5deg}.</p><ul class="markscheme"><li><b>M1</b> for {m:d_1"."d_2=-4}</li><li><b>M1</b> for {m:cos theta=frac(4, sqrt(6)sqrt(11))} with both lengths</li><li><b>A1</b> for {m:60.5deg}</li></ul></div>
+    </div>
+
+    <p><b>Question 3.</b> Line {m:l_3} is {m:frac(x-1, 2)=frac(y+1, 3)=frac(z-2, -1)} and line {m:l_4} is {m:r=col(0, 2, 3)+mu col(1, -1, 2)}.</p>
+
+    <div class="q" data-answers="2 | 3 | -1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(g)</b> [1 mark] A line has Cartesian form {m:frac(x-1, 2)=frac(y+1, 3)=frac(z-2, -1)}. Write down a direction vector of the line. Type it in the grid.</p>
+      <ol class="ladder"><li>The direction is read from the bottoms.</li><li>The bottoms are {m:2}, {m:3} and {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | -1 | 2">That is a point on the line, read from the tops with the signs turned round. The direction is the numbers on the bottoms.</li>
+      </ul>
+      <div class="solution"><p>The bottoms give the direction {m:col(2, 3, -1)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(2, 3, -1)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(h)</b> [4 marks] Show that {m:l_3} and {m:l_4} are skew. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>First write {m:l_3} as {m:r=col(1, -1, 2)+lambda col(2, 3, -1)}. Show the directions are not parallel.</li><li>Equate the components, solve two and test the third.</li></ol>
+      <div class="solution"><p>{m:l_3} is {m:r=col(1, -1, 2)+lambda col(2, 3, -1)}. The directions {m:col(2, 3, -1)} and {m:col(1, -1, 2)} are not multiples, so the lines are not parallel. The equations are {m:1+2lambda=mu}, {m:-1+3lambda=2-mu} and {m:2-lambda=3+2mu}. Put {m:mu=1+2lambda} into the second: {m:-1+3lambda=1-2lambda}, so {m:lambda=frac(2, 5)} and {m:mu=frac(9, 5)}. In the third, the left side is {m:2-frac(2, 5)=frac(8, 5)} and the right side is {m:3+frac(18, 5)=frac(33, 5)}. They differ, so the lines do not meet. They are not parallel and do not meet, so they are skew.</p><ul class="markscheme"><li><b>B1</b> for the vector form of {m:l_3} and the directions not being multiples</li><li><b>M1</b> for equating components and solving two of the equations</li><li><b>A1</b> for {m:lambda=frac(2, 5)} and {m:mu=frac(9, 5)}</li><li><b>A1</b> for the third equation failing ({m:frac(8, 5)} and {m:frac(33, 5)}) and the conclusion that the lines are skew</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="70.9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(i)</b> [3 marks] Find the acute angle between {m:l_3} and {m:l_4}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Use the directions {m:col(2, 3, -1)} and {m:col(1, -1, 2)}.</li><li>{m:d_1"."d_2=2-3-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="109.1">You gave the obtuse angle. The scalar product is negative, so the angle between the vectors is {m:109.1deg}, but the acute angle between the lines is {m:180deg-109.1deg}.</li>
+        <li data-if="1.2">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1"."d_2=2*1+3*(-1)+(-1)*2=2-3-2=-3}. {m:abs(d_1)=sqrt(14)} and {m:abs(d_2)=sqrt(6)}. {m:cos theta=frac(-3, sqrt(84))}, so the angle between the vectors is {m:109.1deg}. The acute angle is {m:180deg-109.1deg=70.9deg}.</p><ul class="markscheme"><li><b>M1</b> for {m:d_1"."d_2=-3}</li><li><b>M1</b> for {m:cos theta=frac(3, sqrt(14)sqrt(6))} with both lengths</li><li><b>A1</b> for {m:70.9deg}</li></ul></div>
+    </div>
+
+    <p><b>Question 4.</b> The points {m:A(1, 2, 3)}, {m:B(3, 0, 4)} and {m:C(2, 4, 5)} are the corners of a triangle.</p>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(j)</b> [2 marks] Show that {m:AB} is perpendicular to {m:AC}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:vec(AB)} and {m:vec(AC)}, then their scalar product.</li><li>Perpendicular means the scalar product is 0.</li></ol>
+      <div class="solution"><p>{m:vec(AB)=col(2, -2, 1)} and {m:vec(AC)=col(1, 2, 2)}. {m:vec(AB)"."vec(AC)=2*1+(-2)*2+1*2=2-4+2=0}. The scalar product is 0 and both vectors are non-zero, so {m:AB} is perpendicular to {m:AC}.</p><ul class="markscheme"><li><b>M1</b> for {m:vec(AB)=col(2, -2, 1)} and {m:vec(AC)=col(1, 2, 2)}</li><li><b>A1</b> for {m:2-4+2=0} and the conclusion</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="45" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(k)</b> [3 marks] Find angle {m:A B C}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle is at {m:B}, so use {m:vec(BA)} and {m:vec(BC)}, both starting at {m:B}.</li><li>{m:vec(BA)=col(-2, 2, -1)} and {m:vec(BC)=col(-1, 4, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That is the angle at {m:A}. The angle {m:A B C} is at {m:B}, so both vectors must start at {m:B}.</li>
+        <li data-if="0.8">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(BA)=col(1, 2, 3)-col(3, 0, 4)=col(-2, 2, -1)} and {m:vec(BC)=col(2, 4, 5)-col(3, 0, 4)=col(-1, 4, 1)}. {m:vec(BA)"."vec(BC)=2+8-1=9}. {m:abs(vec(BA))=3} and {m:abs(vec(BC))=sqrt(18)}. {m:cos theta=frac(9, 3sqrt(18))=frac(1, sqrt(2))}, so {m:theta=45deg}.</p><ul class="markscheme"><li><b>M1</b> for {m:vec(BA)} and {m:vec(BC)}</li><li><b>M1</b> for {m:cos theta=frac(9, 3sqrt(18))}</li><li><b>A1</b> for {m:45deg}</li></ul></div>
+    </div>
+
+    <p><b>Question 5.</b> Line {m:l_5} is {m:r=col(1, 2, -1)+lambda col(2, 1, p)} and line {m:l_6} is {m:r=col(0, 1, 1)+mu col(1, -1, 1)}. The lines are perpendicular.</p>
+
+    <div class="q" data-answers="-1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(l)</b> [2 marks] The lines {m:l_5} and {m:l_6} are perpendicular. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>Perpendicular lines have direction vectors with scalar product 0.</li><li>{m:col(2, 1, p)"."col(1, -1, 1)=2-1+p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You lost a sign. {m:2-1+p=0} gives {m:p=-1}, not {m:p=1}.</li>
+        <li data-if="-3">You made the middle product {m:+1}. It is {m:1*(-1)=-1}, so {m:2-1+p=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(2, 1, p)"."col(1, -1, 1)=2*1+1*(-1)+p*1=1+p}. Put it equal to 0: {m:p=-1}.</p><ul class="markscheme"><li><b>M1</b> for {m:2*1+1*(-1)+p*1=0}</li><li><b>A1</b> for {m:p=-1}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(m)</b> [4 marks] With {m:p=-1}, show that {m:l_5} and {m:l_6} are skew. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>With {m:p=-1} the direction of {m:l_5} is {m:col(2, 1, -1)}. Show it is not a multiple of {m:col(1, -1, 1)}.</li><li>Equate the components and test the third equation.</li></ol>
+      <div class="solution"><p>The directions {m:col(2, 1, -1)} and {m:col(1, -1, 1)} are not multiples, so the lines are not parallel. The equations are {m:1+2lambda=mu}, {m:2+lambda=1-mu} and {m:-1-lambda=1+mu}. Put {m:mu=1+2lambda} into the second: {m:2+lambda=1-1-2lambda}, so {m:3lambda=-2} and {m:lambda=-frac(2, 3)}, {m:mu=-frac(1, 3)}. In the third, the left side is {m:-1+frac(2, 3)=-frac(1, 3)} and the right side is {m:1-frac(1, 3)=frac(2, 3)}. They differ, so the lines do not meet and, not being parallel, they are skew.</p><ul class="markscheme"><li><b>B1</b> for the directions not being multiples</li><li><b>M1</b> for equating components and solving two of the equations</li><li><b>A1</b> for {m:lambda=-frac(2, 3)} and {m:mu=-frac(1, 3)}</li><li><b>A1</b> for the third equation failing ({m:-frac(1, 3)} and {m:frac(2, 3)}) and the conclusion that the lines are skew</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:r=a+lambda b} is a line.</b> The vector {m:b} has a direction, and {m:lambda b} is every multiple of it, positive and negative: every point on one straight line through the origin. Adding {m:a} slides that whole line, without turning it, so that it passes through the point {m:a}.</li>
+      <li><b>Why the Cartesian form has equal fractions.</b> The three equations {m:x=a_1+lambda b_1}, {m:y=a_2+lambda b_2} and {m:z=a_3+lambda b_3} all use the same {m:lambda}. Solving each for {m:lambda} gives three expressions for the one number, so they are equal to each other. That is why a Cartesian line has two equals signs.</li>
+      <li><b>Why two equations are never enough to show two lines meet.</b> A point of the first line is fixed by one number, {m:lambda}, and a point of the second by one number, {m:mu}. Three equations ask for the two to agree in three coordinates, but there are only two unknowns. Two equations can usually be solved for {m:lambda} and {m:mu}, and then the third is a true test: it holds only when the lines really meet.</li>
+      <li><b>Why lines in space can be skew.</b> In a flat plane, two lines that are not parallel must cross. In space there is room to pass over or under. The z-equation in the skew example fails by 2: one line passes over the other with a gap of 2.</li>
+      <li><b>Why the angle uses direction vectors.</b> A line looks the same however far you slide it, but its direction does not change. The angle between two lines is the angle between the ways they run, so it comes from the direction vectors alone, found with the scalar product of the last page. That is why skew lines have an angle even though they never meet.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the position vector as the direction, or the other way round.</li>
+      <li>Using {m:b} instead of {m:b-a} for the direction of the line through two points.</li>
+      <li>Getting the signs of the point wrong when moving between vector and Cartesian forms. {m:y+3} gives {m:-3}.</li>
+      <li>Calling lines parallel when only two of the three components are in proportion.</li>
+      <li>Using the same letter, {m:lambda}, for both lines. The two parameters are different numbers.</li>
+      <li>Saying lines meet after checking only two equations. Test the third.</li>
+      <li>Calling lines skew without checking they are not parallel. Parallel lines are never skew.</li>
+      <li>Putting {m:mu} into the equation of the first line, or {m:lambda} into the second. Each letter belongs to its own line.</li>
+      <li>Using the position vectors in the angle formula. Only the direction vectors are used.</li>
+      <li>Giving the obtuse angle when the question asks for the angle between two lines. Give the acute angle.</li>
+      <li>Working with the calculator in radians. Check the mode.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="vector-lines-3d">
+      <li><label><input type="checkbox"> write a vector equation {m:r=a+lambda b} of a line from a point and a direction, or from two points</label></li>
+      <li><label><input type="checkbox"> find a point on a line from a value of {m:lambda}, and decide whether a given point is on a line</label></li>
+      <li><label><input type="checkbox"> change a line between vector form and Cartesian form, including a direction component of 0</label></li>
+      <li><label><input type="checkbox"> decide whether two lines are parallel, and whether parallel lines are the same line</label></li>
+      <li><label><input type="checkbox"> decide whether two lines that are not parallel meet or are skew, and find the point where they meet</label></li>
+      <li><label><input type="checkbox"> find the acute angle between two lines from their direction vectors, and test for perpendicular lines</label></li>
+      <li><label><input type="checkbox"> work from a point on a line, or from two lines that meet, back to an unknown number</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
