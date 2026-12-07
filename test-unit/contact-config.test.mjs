@@ -63,7 +63,7 @@ test('C4: the two gates are independent: opening one never opens the other', () 
 test('C4: with the gate closed, a well-formed message is answered "paused" and nothing is emailed or counted', async () => {
   const fakes = makeFakes();
   const gated = applyContactGate({ ...TEST_SETTINGS, contactEnabled: 'true' }, false);
-  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'contact');
   const body = JSON.stringify({ ticket, topic: 'site', message: 'A problem', reference: '' });
   const response = await handleFeedbackRequest(makeRequest('/api/contact', { body }), gated, fakes.dependencies);
   assert.equal(response.status, 503);

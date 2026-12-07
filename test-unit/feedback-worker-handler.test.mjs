@@ -14,7 +14,7 @@ const json = async (response) => JSON.parse(await response.text());
 
 async function sendNote(fakes, overrides = {}, options = {}) {
   const settings = options.settings ?? TEST_SETTINGS;
-  const ticket = options.ticket ?? await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - (options.ageMs ?? 5000));
+  const ticket = options.ticket ?? await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - (options.ageMs ?? 5000), 'feedback');
   const note = { ticket, pagePath: TEST_PAGE_PATH, role: 'student', liked: 'Nice page', problem: '', improve: '', reference: '', ...overrides };
   const body = options.rawBody ?? JSON.stringify(note);
   return handle(fakes, makeRequest('/api/feedback', { body, headers: options.headers }), settings);
@@ -115,13 +115,14 @@ test('the title and link in the email come from the build list, never from the r
 
 test('a filled spam trap, a bad ticket and a too-fresh ticket all get 202 and send nothing (AC14)', async () => {
   const fakes = makeFakes();
-  const goodTicket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+  const goodTicket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'feedback');
   const cases = [
     await sendNote(fakes, { reference: 'I am a bot' }),
     await sendNote(fakes, {}, { ticket: 'garbage' }),
     await sendNote(fakes, {}, { ticket: goodTicket.slice(0, -1) + (goodTicket.endsWith('0') ? '1' : '0') }),
     await sendNote(fakes, {}, { ageMs: 2999 }),
-    await sendNote(fakes, {}, { ticket: await issueTicket('wrong-key', fakes.clock.nowMs - 5000) }),
+    await sendNote(fakes, {}, { ticket: await issueTicket('wrong-key', fakes.clock.nowMs - 5000, 'feedback') }),
+    await sendNote(fakes, {}, { ticket: await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'contact') }),
   ];
   for (const response of cases) {
     assert.equal(response.status, 202);
@@ -155,13 +156,23 @@ test('the ticket route hands out a ticket the note route accepts after three sec
 
 test('after a key rotation the previous key still works for the overlap, then not (AC43)', async () => {
   const fakes = makeFakes();
-  const oldTicket = await issueTicket('the-old-key', fakes.clock.nowMs - 5000);
+  const oldTicket = await issueTicket('the-old-key', fakes.clock.nowMs - 5000, 'feedback');
   const rotated = { ...TEST_SETTINGS, ticketKey: 'the-new-key', ticketKeyPrevious: 'the-old-key' };
   assert.equal((await sendNote(fakes, {}, { ticket: oldTicket, settings: rotated })).status, 202);
   assert.equal(fakes.sent.length, 1);
   const afterOverlap = { ...rotated, ticketKeyPrevious: undefined };
   await sendNote(fakes, {}, { ticket: oldTicket, settings: afterOverlap });
   assert.equal(fakes.sent.length, 1, 'refused once the previous key is removed');
+});
+
+test('a ticket handed out before tickets named their form gets 409, so the page fetches a new one; nothing is sent', async () => {
+  const fakes = makeFakes();
+  const body = `v1.${fakes.clock.nowMs - 5000}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(TEST_SETTINGS.ticketKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signature = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body)))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  const response = await sendNote(fakes, {}, { ticket: `${body}.${signature}` });
+  assert.equal(response.status, 409);
+  assert.equal(fakes.sent.length, 0);
 });
 
 test('the per-address burst limit refuses with 429 and a different address is not affected (AC15)', async () => {
@@ -332,7 +343,7 @@ test('invalid UTF-8 and deeply nested JSON are refused without a crash (AC46)', 
 test('text is cleaned before it is emailed: control and bidi characters go, line breaks stay (AC17, AC46)', async () => {
   const fakes = makeFakes();
   await sendNote(fakes, { liked: 'a\u0000b‮c\r\nd', problem: '⁦x⁩' });
-  assert.ok(fakes.sent[0].text.includes('ab' + 'c\nd'));
+  assert.ok(fakes.sent[0].text.includes('> ab' + 'c\n> d'), 'line breaks stay, and each typed line is quoted');
   assert.ok(!/[\u0000‮⁦⁩]/.test(fakes.sent[0].text));
 });
 
@@ -563,7 +574,7 @@ const PREVIEW_HOSTS = ['abc123-mathscourses.magicobject.workers.dev', 'branch-ma
 test('on any host but the live site every route answers exactly as if paused, and nothing is sent or counted (F1)', async () => {
   for (const host of PREVIEW_HOSTS) {
     const fakes = makeFakes();
-    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'feedback');
     const note = await handle(fakes, makeRequest('/api/feedback', { host, body: JSON.stringify({ ticket, pagePath: TEST_PAGE_PATH, role: 'student', liked: 'x', problem: '', improve: '', reference: '' }) }));
     const ticketRoute = await handle(fakes, makeRequest('/api/feedback/ticket', { method: 'GET', host }));
     const rating = await handle(fakes, makeRequest('/api/rating', { host, body: JSON.stringify({ pagePath: TEST_PAGE_PATH, rating: 'happy' }) }));
@@ -581,7 +592,7 @@ test('on any host but the live site every route answers exactly as if paused, an
 test('the live site and its www name work (F1)', async () => {
   for (const host of ['mathscourses.uk', 'www.mathscourses.uk']) {
     const fakes = makeFakes();
-    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'feedback');
     const note = await handle(fakes, makeRequest('/api/feedback', { host, body: JSON.stringify({ ticket, pagePath: TEST_PAGE_PATH, role: 'student', liked: 'x', problem: '', improve: '', reference: '' }) }));
     assert.equal(note.status, 202, host);
     assert.equal(fakes.sent.length, 1, host);

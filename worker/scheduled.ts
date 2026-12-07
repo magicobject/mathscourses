@@ -19,6 +19,16 @@ function logFixedLine(dependencies: Dependencies, outcome: LogOutcome, errorCode
 
 export async function runDailyRatingJob(settings: FeedbackSettings, dependencies: Dependencies): Promise<void> {
   try {
+    const nowMs = dependencies.now();
+
+    // The clean-up first, on its own, and whatever the switches say: the privacy page promises counts go after 31 days
+    // (security review note, 7 Dec 2026). If it fails the digest still goes.
+    try {
+      await dependencies.ratings.purgeBefore(utcDayOf(nowMs - RATING_RETENTION_DAYS * DAY_MS));
+    } catch {
+      logFixedLine(dependencies, 'error', 'store-unavailable');
+    }
+
     if (settings.feedbackEnabled !== 'true' || settings.ratingEnabled !== 'true') {
       logFixedLine(dependencies, 'paused', 'kill-switch');
       return;
@@ -26,14 +36,6 @@ export async function runDailyRatingJob(settings: FeedbackSettings, dependencies
     if (!looksLikeSingleAddress(settings.feedbackTo)) {
       logFixedLine(dependencies, 'error', 'config');
       return;
-    }
-    const nowMs = dependencies.now();
-
-    // The clean-up first, on its own: if it fails the digest still goes.
-    try {
-      await dependencies.ratings.purgeBefore(utcDayOf(nowMs - RATING_RETENTION_DAYS * DAY_MS));
-    } catch {
-      logFixedLine(dependencies, 'error', 'store-unavailable');
     }
 
     const yesterday = utcDayOf(nowMs - DAY_MS);

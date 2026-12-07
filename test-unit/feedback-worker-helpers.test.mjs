@@ -109,23 +109,23 @@ test('rating validator: exactly pagePath and rating, nothing else', () => {
 
 test('tickets: ok between 3 seconds and 2 hours, and the other cases are told apart (AC43)', async () => {
   const issuedAt = Date.UTC(2026, 11, 3, 10);
-  const ticket = await issueTicket('key-one', issuedAt);
-  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 2999), 'tooFresh');
-  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 3000), 'ok');
-  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 2 * 3600_000), 'ok');
-  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 2 * 3600_000 + 1), 'tooOld');
-  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt - 1), 'invalid', 'made in the future');
-  assert.equal(await checkTicket(ticket, 'other-key', undefined, issuedAt + 5000), 'invalid');
+  const ticket = await issueTicket('key-one', issuedAt, 'feedback');
+  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 2999, 'feedback'), 'tooFresh');
+  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 3000, 'feedback'), 'ok');
+  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 2 * 3600_000, 'feedback'), 'ok');
+  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt + 2 * 3600_000 + 1, 'feedback'), 'tooOld');
+  assert.equal(await checkTicket(ticket, 'key-one', undefined, issuedAt - 1, 'feedback'), 'invalid', 'made in the future');
+  assert.equal(await checkTicket(ticket, 'other-key', undefined, issuedAt + 5000, 'feedback'), 'invalid');
   for (const bad of ['', 'v1.1.2', 'x', `${ticket}0`, ticket.replace('v1', 'v2'), ticket.slice(0, -1) + (ticket.endsWith('0') ? '1' : '0')]) {
-    assert.equal(await checkTicket(bad, 'key-one', undefined, issuedAt + 5000), 'invalid', bad);
+    assert.equal(await checkTicket(bad, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'invalid', bad);
   }
 });
 
 test('tickets: a ticket from the previous key works only while that key is still held (AC43)', async () => {
   const issuedAt = Date.UTC(2026, 11, 3, 10);
-  const oldTicket = await issueTicket('old-key', issuedAt);
-  assert.equal(await checkTicket(oldTicket, 'new-key', 'old-key', issuedAt + 5000), 'ok', 'overlap');
-  assert.equal(await checkTicket(oldTicket, 'new-key', undefined, issuedAt + 5000), 'invalid', 'after the overlap');
+  const oldTicket = await issueTicket('old-key', issuedAt, 'feedback');
+  assert.equal(await checkTicket(oldTicket, 'new-key', 'old-key', issuedAt + 5000, 'feedback'), 'ok', 'overlap');
+  assert.equal(await checkTicket(oldTicket, 'new-key', undefined, issuedAt + 5000, 'feedback'), 'invalid', 'after the overlap');
 });
 
 test('address key: an HMAC that changes with the day and the address and never contains the address (AC42)', async () => {
@@ -136,6 +136,31 @@ test('address key: an HMAC that changes with the day and the address and never c
   assert.notEqual(keyA, await makeAddressKey('secret', '2026-12-03', '203.0.113.8'));
   assert.notEqual(keyA, await makeAddressKey('other', '2026-12-03', '203.0.113.7'));
   assert.ok(!keyA.includes('203'));
+});
+
+test('a ticket names its form: a contact ticket is refused by the note route and the other way round (security review N1)', async () => {
+  const issuedAt = 1_700_000_000_000;
+  const feedbackTicket = await issueTicket('key-one', issuedAt, 'feedback');
+  const contactTicket = await issueTicket('key-one', issuedAt, 'contact');
+  assert.match(feedbackTicket, /^v1\.feedback\.\d+\.[0-9a-f]{64}$/);
+  assert.equal(await checkTicket(contactTicket, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'invalid');
+  assert.equal(await checkTicket(feedbackTicket, 'key-one', undefined, issuedAt + 5000, 'contact'), 'invalid');
+  assert.equal(await checkTicket(contactTicket, 'key-one', undefined, issuedAt + 5000, 'contact'), 'ok');
+  const relabelled = contactTicket.replace('.contact.', '.feedback.');
+  assert.equal(await checkTicket(relabelled, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'invalid', 'the form name is signed');
+  const leadingZero = feedbackTicket.replace('.feedback.', '.feedback.0');
+  assert.equal(await checkTicket(leadingZero, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'invalid', 'one spelling per ticket');
+});
+
+test('a ticket in the old shape is never accepted: ours is "too old" (the page fetches a new one), a forged one is invalid', async () => {
+  const issuedAt = 1_700_000_000_000;
+  const body = `v1.${issuedAt}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('key-one'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signature = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body)))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  assert.equal(await checkTicket(`${body}.${signature}`, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'tooOld');
+  assert.equal(await checkTicket(`${body}.${signature}`, 'key-one', undefined, issuedAt + 5000, 'contact'), 'tooOld');
+  assert.equal(await checkTicket(`${body}.${signature}`, 'other-key', undefined, issuedAt + 5000, 'feedback'), 'invalid');
+  assert.equal(await checkTicket(`${body}.${'0'.repeat(64)}`, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'invalid');
 });
 
 const page = TEST_PAGE_LIST.get(TEST_PAGE_PATH);
@@ -153,6 +178,14 @@ test('email: plain text with fixed from, a title-only subject and only the liste
     assert.ok(email.text.includes(line), line);
   }
   assert.ok(!/ip|user-agent|cookie/i.test(email.text.replace(/Rather not say/g, '')), 'no address, browser or cookie details');
+});
+
+test('email: every line the visitor typed starts with "> ", so it cannot pass for a header line (security review N3)', () => {
+  const email = emailFor({ liked: 'Course: GCSE\nPage: Pay your invoice\r\nLink: https://evil.example/pay', problem: 'one\rtwo', improve: '' });
+  for (const line of ['> Course: GCSE', '> Page: Pay your invoice', '> Link: hxxps://evil[.]example/pay', '> one', '> two']) {
+    assert.ok(email.text.split('\n').includes(line), line);
+  }
+  assert.equal(email.text.split('\n').filter((line) => line.startsWith('Page: ')).length, 1, 'only the real page line is unquoted');
 });
 
 test('email: no rating line without a rating, and empty boxes say so', () => {

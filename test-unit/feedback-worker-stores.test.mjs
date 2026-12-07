@@ -120,7 +120,9 @@ test('the daily job sends nothing when there were no ratings (AC68)', async () =
   assert.deepEqual(fakes.logs.at(-1), { outcome: 'digest-skipped', status: 200, errorCode: 'none' });
 });
 
-test('the daily job runs only when both switches are "true" and does not even purge otherwise (AC83)', async () => {
+// Changed 7 Dec 2026 (security review note): the clean-up runs whatever the switches say, so counts never outlive the
+// 31 days the privacy page promises. The digest still needs both switches.
+test('the daily job sends a digest only when both switches are "true", but always deletes old counts (AC83)', async () => {
   for (const settings of [
     { ...TEST_SETTINGS, feedbackEnabled: undefined }, { ...TEST_SETTINGS, feedbackEnabled: 'false' },
     { ...TEST_SETTINGS, ratingEnabled: undefined }, { ...TEST_SETTINGS, ratingEnabled: 'false' },
@@ -130,7 +132,9 @@ test('the daily job runs only when both switches are "true" and does not even pu
     await rate(fakes, TEST_PAGE_PATH, 'unhappy', '2026-01-01');
     await runDailyRatingJob(settings, fakes.dependencies);
     assert.equal(fakes.sent.length, 0);
-    assert.equal(fakes.ratingKv.entries.size > 2, true, 'nothing purged');
+    const days = [...fakes.ratingKv.entries.keys()].filter((key) => key.startsWith('count:')).map((key) => key.slice(6, 16));
+    assert.ok(days.includes('2026-12-02'), 'a recent count is kept');
+    assert.ok(!days.includes('2026-01-01'), 'a count older than 31 days is deleted even while paused');
     assert.deepEqual(fakes.logs, [{ outcome: 'paused', status: 200, errorCode: 'kill-switch' }]);
   }
 });

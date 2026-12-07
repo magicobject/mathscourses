@@ -171,7 +171,7 @@ async function getTicket(request: Request, url: URL, settings: FeedbackSettings,
   if (!isEnabled(settings.feedbackEnabled)) return noteVerdict(503, 'paused', 'paused', 'kill-switch');
   if (!isSameOrigin(request, url, false)) return noteVerdict(403, 'refused', 'refused', 'origin');
   if (settings.ticketKey === undefined || settings.ticketKey === '') return noteVerdict(503, 'error', 'error', 'config');
-  const ticket = await issueTicket(settings.ticketKey, dependencies.now());
+  const ticket = await issueTicket(settings.ticketKey, dependencies.now(), 'feedback');
   return { httpStatus: 200, body: { ticket }, outcome: 'ticket', errorCode: 'none' };
 }
 
@@ -193,7 +193,7 @@ async function postNote(request: Request, url: URL, settings: FeedbackSettings, 
   const body = parsed.value;
 
   const nowMs = dependencies.now();
-  const ticketCheck = await checkTicket(body.ticket, ticketKey, ticketKeyPrevious || undefined, nowMs);
+  const ticketCheck = await checkTicket(body.ticket, ticketKey, ticketKeyPrevious || undefined, nowMs, 'feedback');
   if (ticketCheck === 'tooOld') return noteVerdict(409, 'ticket-expired', 'refused', 'bad-ticket');
   if (ticketCheck !== 'ok') return noteVerdict(202, 'sent', 'dropped', 'bad-ticket'); // a silent drop: bots learn nothing
   if (body.trap !== '') return noteVerdict(202, 'sent', 'dropped', 'honeypot');
@@ -245,7 +245,7 @@ async function getContactTicket(request: Request, url: URL, settings: FeedbackSe
   if (!isEnabled(settings.contactEnabled)) return noteVerdict(503, 'paused', 'paused', 'kill-switch');
   if (!isSameOrigin(request, url, false)) return noteVerdict(403, 'refused', 'refused', 'origin');
   if (settings.ticketKey === undefined || settings.ticketKey === '') return noteVerdict(503, 'error', 'error', 'config');
-  const ticket = await issueTicket(settings.ticketKey, dependencies.now());
+  const ticket = await issueTicket(settings.ticketKey, dependencies.now(), 'contact');
   return { httpStatus: 200, body: { ticket }, outcome: 'ticket', errorCode: 'none' };
 }
 
@@ -275,7 +275,7 @@ async function postContact(request: Request, url: URL, settings: FeedbackSetting
   const body = parsed.value;
 
   const nowMs = dependencies.now();
-  const ticketCheck = await checkTicket(body.ticket, ticketKey, ticketKeyPrevious || undefined, nowMs);
+  const ticketCheck = await checkTicket(body.ticket, ticketKey, ticketKeyPrevious || undefined, nowMs, 'contact');
   if (ticketCheck === 'tooOld') return noteVerdict(409, 'ticket-expired', 'refused', 'bad-ticket');
   if (ticketCheck !== 'ok') return noteVerdict(202, 'sent', 'dropped', 'bad-ticket'); // a silent drop: bots learn nothing
   if (body.trap !== '') return noteVerdict(202, 'sent', 'dropped', 'honeypot');
