@@ -407,5 +407,11 @@ if (unitMain) {
 
   const tidyUnitPage = () => { labelAnswerBoxes(); tidyControls(); };
   tidyUnitPage();
-  new MutationObserver(tidyUnitPage).observe(unitMain, { childList: true, subtree: true });
+  // At most one tidy per frame, however many nodes book.mjs adds at once.
+  let tidyQueued = false;
+  new MutationObserver(() => {
+    if (tidyQueued) return;
+    tidyQueued = true;
+    window.requestAnimationFrame(() => { tidyQueued = false; tidyUnitPage(); });
+  }).observe(unitMain, { childList: true, subtree: true });
 }

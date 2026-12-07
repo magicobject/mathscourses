@@ -17,7 +17,7 @@ export function chromeOffsetsFromContent(page: Page): Promise<ChromeOffset[]> {
   return page.evaluate(() => {
     const tools = document.querySelector('main > .read-tools, main > .ks3-controls > .read-tools');
     if (!tools) throw new Error('no Reading options on this page');
-    let content = tools.nextElementSibling;
+    let content = (tools.closest('.ks3-controls') ?? tools).nextElementSibling;
     while (content && (!content.matches('section, nav') || content.getBoundingClientRect().height === 0)) content = content.nextElementSibling;
     if (!content) throw new Error('no section after Reading options');
     const column = content.querySelector(':scope > .wrap') ?? content;
@@ -32,8 +32,14 @@ export function chromeOffsetsFromContent(page: Page): Promise<ChromeOffset[]> {
     return controls.flatMap(([control, selector]) => {
       const box = document.querySelector(selector);
       if (!box || box.getBoundingClientRect().width === 0) return [];
-      const sharesRowWithReadingOptions = control === 'On this page' && readingOptionsBox !== undefined && Math.abs(box.getBoundingClientRect().top - readingOptionsBox.top) < 4;
-      if (sharesRowWithReadingOptions) return [];
+      // Only inside .ks3-controls, and only when it really is on Reading options' row: then it must start at or after the
+      // right edge of Reading options instead of at the content edge. Everywhere else the full left-edge check applies.
+      const boxRect = box.getBoundingClientRect();
+      const sharesRowWithReadingOptions = control === 'On this page' && box.closest('.ks3-controls') !== null && readingOptionsBox !== undefined && Math.abs(boxRect.top - readingOptionsBox.top) < 4;
+      if (sharesRowWithReadingOptions) {
+        if (boxRect.left < readingOptionsBox.right) throw new Error(`On this page starts at ${boxRect.left}px, inside Reading options (which ends at ${readingOptionsBox.right}px)`);
+        return [];
+      }
       const style = getComputedStyle(box);
       const left = box.getBoundingClientRect().left + (box.matches('summary') ? 0 : parseFloat(style.paddingLeft));
       return [{ control, pixelsRightOfContent: Math.round(left - contentLeft) }];
