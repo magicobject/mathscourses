@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Differentiation &middot; Year 2</span>
       <h1>Differentiating standard functions</h1>
-      <p class="lead">So far you can differentiate powers of x. This page adds six more families of function: {m:e^x}, {m:a^x}, {m:ln x}, {m:sin x}, {m:cos x} and {m:tan x}. Each has a short rule for its derivative, and you will use all of them again and again in the rest of Year 2. You will also see where the rules come from. Two of them, for sine and for cosine, you must be able to prove from first principles. They work only when angles are in radians.</p>
+      <p class="lead">So far you can differentiate powers of x. This page adds six more families of function: {m:e^x}, {m:a^x}, {m:ln x}, {m:sin(x)}, {m:cos(x)} and {m:tan(x)}. Each has a short rule for its derivative, and you will use all of them again and again in the rest of Year 2. You will also see where the rules come from. Two of them, for sine and for cosine, you must be able to prove from first principles. They work only when angles are in radians.</p>
       <p class="where-use"><b>Where you will use this:</b> in Chain, product, quotient and inverse rules (Year 2), where these results are the pieces you combine. They also give the reverse results in Integrating standard functions, and the derivative in Newton-Raphson iteration.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -41,17 +41,17 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is equal to {m:sin(x+h)}, for any angles x and h?</p>
       <ul class="options">
-        <li data-correct>sin x cos(h) + cos x sin(h)</li>
-        <li data-why="That is the formula for sin(x &minus; h). In sin(x + h) the sign between the two products is plus.">sin x cos(h) &minus; cos x sin(h)</li>
-        <li data-why="The sine of a sum is not the sum of the sines. Try x = h = 90&deg;: sin 180&deg; is 0, but sin 90&deg; + sin 90&deg; is 2.">sin x + sin(h)</li>
+        <li data-correct>sin(x) cos(h) + cos(x) sin(h)</li>
+        <li data-why="That is the formula for sin(x &minus; h). In sin(x + h) the sign between the two products is plus.">sin(x) cos(h) &minus; cos(x) sin(h)</li>
+        <li data-why="The sine of a sum is not the sum of the sines. Try x = h = 90&deg;: sin(180&deg;) is 0, but sin(90&deg;) + sin(90&deg;) is 2.">sin(x) + sin(h)</li>
       </ul>
       <ol class="ladder"><li>The addition formulae are on the page <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</li><li>Write down {m:sin(A+B)}, then put {m:A=x} and {m:B=h}.</li></ol>
-      <div class="solution"><p>{m:sin(A+B)=sin A cos B+cos A sin B}. With {m:A=x} and {m:B=h} this is {m:sin x cos(h)+cos x sin(h)}.</p></div>
+      <div class="solution"><p>{m:sin(A+B)=sin(A) cos(B)+cos(A) sin(B)}. With {m:A=x} and {m:B=h} this is {m:sin(x) cos(h)+cos(x) sin(h)}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">For a small angle {m:theta}, in radians, use a small-angle approximation to find the number that {m:frac(sin(8*theta), 2*theta)} is close to. Type only the number.</p>
       <ol class="ladder"><li>Replace {m:sin(8*theta)} using the approximation for sine. See <a href="radians.html">Radians, arcs and sectors</a>.</li><li>The angle {m:8*theta} is also small. Then cancel {m:theta}.</li></ol>
-      <ul class="wrong"><li data-if="1">That is the value of {m:frac(sin theta, theta)}. Here the angle inside the sine is {m:8*theta}, so the numerator is about {m:8*theta}.</li><li data-if="0.25;1/4">You turned the fraction upside down. The numerator is {m:sin(8*theta)}, which is about {m:8*theta}, and the denominator is {m:2*theta}.</li></ul>
+      <ul class="wrong"><li data-if="1">That is the value of {m:frac(sin(theta), theta)}. Here the angle inside the sine is {m:8*theta}, so the numerator is about {m:8*theta}.</li><li data-if="0.25;1/4">You turned the fraction upside down. The numerator is {m:sin(8*theta)}, which is about {m:8*theta}, and the denominator is {m:2*theta}.</li></ul>
       <div class="solution"><p>{m:sin(8*theta)~=8*theta}, so {m:frac(sin(8*theta), 2*theta)~=frac(8*theta, 2*theta)=4}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
@@ -401,22 +401,22 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Sine and cosine</h2>
-    <p>Look at the curve {m:y=sin x}. At the start it climbs steeply. At the top of the wave it is flat. Then it falls. Its gradient goes from positive to zero to negative, and that is how the cosine curve behaves. The picture marks three tangents.</p>
-    <figure class="figure-lg">{fig:differentiation-standard-sin-gradient}<figcaption>Look at the three tangents. At (0, 0) the gradient is 1, and cos 0 = 1. At (&pi;/2, 1) the tangent is flat, so the gradient is 0, and cos(&pi;/2) = 0. At (&pi;, 0) the gradient is &minus;1, and cos &pi; = &minus;1.</figcaption></figure>
+    <p>Look at the curve {m:y=sin(x)}. At the start it climbs steeply. At the top of the wave it is flat. Then it falls. Its gradient goes from positive to zero to negative, and that is how the cosine curve behaves. The picture marks three tangents.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-sin-gradient}<figcaption>Look at the three tangents. At (0, 0) the gradient is 1, and cos(0) = 1. At (&pi;/2, 1) the tangent is flat, so the gradient is 0, and cos(&pi;/2) = 0. At (&pi;, 0) the gradient is &minus;1, and cos(&pi;) = &minus;1.</figcaption></figure>
     <p>At each marked point the gradient of the sine curve is the value of cosine. This is true at every point, as lesson 5 shows. It holds only when x is measured in {term:radian|radians}.</p>
     <div class="key">
       <p><b>Key idea:</b> differentiating sine and cosine. <b>[Learn]</b> In radians only.</p>
       <ul class="tick">
-        <li>{m:frac(d, dx)(sin x)=cos x} and {m:frac(d, dx)(cos x)=-sin x}, for x in radians.</li>
+        <li>{m:frac(d, dx)(sin(x))=cos(x)} and {m:frac(d, dx)(cos(x))=-sin(x)}, for x in radians.</li>
         <li>For any constant k: {m:frac(d, dx)(sin(k x))=k cos(k x)} and {m:frac(d, dx)(cos(k x))=-k sin(k x)}.</li>
         <li>A multiple stays: {m:frac(d, dx)(A sin(k x))=A k cos(k x)}.</li>
-        <li>Why the k: the graph of {m:y=sin(k x)} is the graph of {m:y=sin x} stretched parallel to the x-axis by the scale factor {m:frac(1, k)} (for {m:k>0}), so every gradient is multiplied by k.</li>
+        <li>Why the k: the graph of {m:y=sin(k x)} is the graph of {m:y=sin(x)} stretched parallel to the x-axis by the scale factor {m:frac(1, k)} (for {m:k>0}), so every gradient is multiplied by k.</li>
         <li>The minus sign belongs to cosine. Differentiating cosine gives a minus sine.</li>
-        <li>Put your calculator in radian mode, with RAD showing, before you find a gradient as a decimal. If x were in degrees, the derivative of {m:sin x} would be about 0.01745 times {m:cos x}. The extra factor is {m:frac(pi, 180)}, and it is why the rules need radians.</li>
+        <li>Put your calculator in radian mode, with RAD showing, before you find a gradient as a decimal. If x were in degrees, the derivative of {m:sin(x)} would be about 0.01745 times {m:cos(x)}. The extra factor is {m:frac(pi, 180)}, and it is why the rules need radians.</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: a multiple of sin kx</h3>
+      <h3>Worked example: a multiple of sin(kx)</h3>
       <p>Differentiate {m:y=4 sin(3x)}.</p>
       <ol class="steps">
         <li>Here {m:A=4} and {m:k=3}.</li>
@@ -449,9 +449,9 @@
       <h3>Worked example: a gradient as a decimal</h3>
       <p>Find the gradient of {m:y=3 sin(2x)} at {m:x=1}, to 3 significant figures.</p>
       <ol class="steps">
-        <li>{m:frac(dy, dx)=6 cos(2x)}. At {m:x=1} this is {m:6 cos 2}.</li>
-        <li>Put the calculator in radians. {m:cos 2=-0.4161}, so the gradient is {m:6*(-0.4161)=-2.497}.</li>
-        <li>To 3 significant figures the gradient is {m:-2.50}. The curve is falling there. In degree mode the calculator would show {m:cos 2=0.9994}, which gives the wrong answer 5.996.</li>
+        <li>{m:frac(dy, dx)=6 cos(2x)}. At {m:x=1} this is {m:6 cos(2)}.</li>
+        <li>Put the calculator in radians. {m:cos(2)=-0.4161}, so the gradient is {m:6*(-0.4161)=-2.497}.</li>
+        <li>To 3 significant figures the gradient is {m:-2.50}. The curve is falling there. In degree mode the calculator would show {m:cos(2)=0.9994}, which gives the wrong answer 5.996.</li>
       </ol>
       <!-- No figure: this is a calculator step. Check that RAD is showing. -->
     </div>
@@ -499,10 +499,10 @@
       <div class="solution"><p>{m:frac(dy, dx)=-3 sin(3x)}. At {m:x=frac(pi, 9)}, {m:3x=frac(pi, 3)}, so the gradient is {m:-3 sin(frac(pi, 3))=-3*frac(sqrt(3), 2)=-frac(3*sqrt(3), 2)}.</p></div>
     </div>
     <div class="q" data-answers="-4.01" data-mode="value">
-      <p class="qtext">Use your calculator in radians. Find the gradient of {m:y=5 sin x} at {m:x=2.5}, to 3 significant figures. Type only the number.</p>
+      <p class="qtext">Use your calculator in radians. Find the gradient of {m:y=5 sin(x)} at {m:x=2.5}, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Differentiate first. Then put in {m:x=2.5} as a number of radians.</li><li>Check that RAD is showing on the calculator.</li></ol>
-      <ul class="wrong"><li data-if="5;5.00;4.995">Your calculator was in degree mode: {m:cos(2.5deg)} is almost 1. Switch to radians so that RAD shows.</li><li data-if="4.01">You lost the sign. In radians, 2.5 is between {m:frac(pi, 2)} and {m:frac(3*pi, 2)}, so {m:cos 2.5} is negative.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=5 cos x}. At {m:x=2.5}: {m:5 cos 2.5=5*(-0.8011)=-4.01} to 3 significant figures. The curve is falling there.</p></div>
+      <ul class="wrong"><li data-if="5;5.00;4.995">Your calculator was in degree mode: {m:cos(2.5deg)} is almost 1. Switch to radians so that RAD shows.</li><li data-if="4.01">You lost the sign. In radians, 2.5 is between {m:frac(pi, 2)} and {m:frac(3*pi, 2)}, so {m:cos(2.5)} is negative.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=5 cos(x)}. At {m:x=2.5}: {m:5 cos(2.5)=5*(-0.8011)=-4.01} to 3 significant figures. The curve is falling there.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the derivative of {m:y=sin(frac(x, 2))}?</p>
@@ -534,33 +534,33 @@
     <p>The first column of numbers heads towards 1 and the second heads towards 0. These come from the small-angle approximations in <a href="radians.html">Radians, arcs and sectors</a>: for a small angle h in radians, {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)}. Then {m:frac(sin(h), h)~=frac(h, h)=1}, and {m:frac(cos(h)-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}, which heads towards 0. The second limit follows exactly from the first: {m:frac(cos(h)-1, h)=frac(-2 sin^2(frac(h, 2)), h)=-sin(frac(h, 2))*frac(sin(frac(h, 2)), frac(h, 2))}, which heads towards {m:0*1=0}. A complete proof of the first limit squeezes {m:sin(h)} between two areas. It is in the "Why it works" part of that page.</p>
     <span id="proof-derivative-of-sin"></span>
     <div class="key">
-      <p><b>Proof you should be able to write:</b> the derivative of {m:sin x}, from first principles. <b>[Learn]</b> the result. The specifications ask you to be able to prove it from first principles.</p>
+      <p><b>Proof you should be able to write:</b> the derivative of {m:sin(x)}, from first principles. <b>[Learn]</b> the result. The specifications ask you to be able to prove it from first principles.</p>
       <ol class="steps">
-        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=sin x}.</li>
-        <li>Use the addition formula: {m:sin(x+h)=sin x cos(h)+cos x sin(h)}. Then {m:sin(x+h)-sin x=sin x(cos(h)-1)+cos x sin(h)}.</li>
-        <li>Divide by h: {m:frac(sin(x+h)-sin x, h)=sin x*frac(cos(h)-1, h)+cos x*frac(sin(h), h)}.</li>
+        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=sin(x)}.</li>
+        <li>Use the addition formula: {m:sin(x+h)=sin(x) cos(h)+cos(x) sin(h)}. Then {m:sin(x+h)-sin(x)=sin(x)(cos(h)-1)+cos(x) sin(h)}.</li>
+        <li>Divide by h: {m:frac(sin(x+h)-sin(x), h)=sin(x)*frac(cos(h)-1, h)+cos(x)*frac(sin(h), h)}.</li>
         <li>For h in radians, as {m:h -> 0}: {m:frac(sin(h), h) -> 1} and {m:frac(cos(h)-1, h) -> 0}. State that you are using {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)} for small h.</li>
-        <li>So the gradient of the chord heads towards {m:sin x*0+cos x*1=cos x}. Therefore {m:frac(d, dx)(sin x)=cos x}.</li>
+        <li>So the gradient of the chord heads towards {m:sin(x)*0+cos(x)*1=cos(x)}. Therefore {m:frac(d, dx)(sin(x))=cos(x)}.</li>
       </ol>
     </div>
     <span id="proof-derivative-of-cos"></span>
     <div class="key">
-      <p><b>Proof you should be able to write:</b> the derivative of {m:cos x}, from first principles.</p>
+      <p><b>Proof you should be able to write:</b> the derivative of {m:cos(x)}, from first principles.</p>
       <ol class="steps">
-        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos(h)-sin x sin(h)}. Then {m:cos(x+h)-cos x=cos x(cos(h)-1)-sin x sin(h)}.</li>
-        <li>Divide by h: {m:frac(cos(x+h)-cos x, h)=cos x*frac(cos(h)-1, h)-sin x*frac(sin(h), h)}.</li>
-        <li>As {m:h -> 0}, with h in radians, this heads towards {m:cos x*0-sin x*1=-sin x}.</li>
-        <li>Therefore {m:frac(d, dx)(cos x)=-sin x}.</li>
+        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=cos(x)}. Use {m:cos(x+h)=cos(x) cos(h)-sin(x) sin(h)}. Then {m:cos(x+h)-cos(x)=cos(x)(cos(h)-1)-sin(x) sin(h)}.</li>
+        <li>Divide by h: {m:frac(cos(x+h)-cos(x), h)=cos(x)*frac(cos(h)-1, h)-sin(x)*frac(sin(h), h)}.</li>
+        <li>As {m:h -> 0}, with h in radians, this heads towards {m:cos(x)*0-sin(x)*1=-sin(x)}.</li>
+        <li>Therefore {m:frac(d, dx)(cos(x))=-sin(x)}.</li>
       </ol>
       <p>The proofs need radians because the limit {m:frac(sin(h), h) -> 1} holds only for h in radians. In degrees the limit is {m:frac(pi, 180)}, about 0.01745, and every result gets that extra factor.</p>
     </div>
     <div class="worked">
       <h3>Worked example: checking with a chord</h3>
-      <p>Check the result {m:frac(d, dx)(sin x)=cos x} at {m:x=1}, by finding a chord gradient with {m:h=0.001}. Use radians.</p>
+      <p>Check the result {m:frac(d, dx)(sin(x))=cos(x)} at {m:x=1}, by finding a chord gradient with {m:h=0.001}. Use radians.</p>
       <ol class="steps">
-        <li>To 7 decimal places, {m:sin(1.001)=0.8420109} and {m:sin 1=0.8414710}.</li>
+        <li>To 7 decimal places, {m:sin(1.001)=0.8420109} and {m:sin(1)=0.8414710}.</li>
         <li>The chord gradient is {m:frac(0.8420109-0.8414710, 0.001)=frac(0.0005399, 0.001)=0.5399}.</li>
-        <li>The exact gradient is {m:cos 1=0.5403}. The two agree to 3 significant figures, which is 0.540, and the chord gradient gets closer as h gets smaller.</li>
+        <li>The exact gradient is {m:cos(1)=0.5403}. The two agree to 3 significant figures, which is 0.540, and the chord gradient gets closer as h gets smaller.</li>
       </ol>
       <!-- No figure: this is a numerical check. The figure above shows the two limits. -->
     </div>
@@ -601,22 +601,22 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: first principles for sine and cosine</h2>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. What number does B head towards as {m:h -> 0}, for h in radians? Type only the number.</p>
+      <p class="qtext">In the first-principles proof for {m:sin(x)}, the gradient of the chord is {m:sin(x)*A+cos(x)*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. What number does B head towards as {m:h -> 0}, for h in radians? Type only the number.</p>
       <ol class="ladder"><li>Use the small-angle approximation for {m:sin(h)}.</li><li>Then cancel h.</li></ol>
       <ul class="wrong"><li data-if="0">That is the number that A heads towards. For B, the numerator {m:sin(h)} is close to h, so {m:frac(sin(h), h)} is close to {m:frac(h, h)}.</li></ul>
       <div class="solution"><p>{m:sin(h)~=h}, so {m:frac(sin(h), h)~=1}. B heads towards 1.</p></div>
     </div>
     <div class="q" data-answers="cos(x);cosx;cos x" data-mode="exact">
-      <p class="qtext">This carries on from the last question. In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. As {m:h -> 0}, A heads towards 0. What does the whole chord gradient head towards? Your answer is the derivative of {m:sin x}, written in terms of x. Type it like 3sin(x).</p>
+      <p class="qtext">This carries on from the last question. In the first-principles proof for {m:sin(x)}, the gradient of the chord is {m:sin(x)*A+cos(x)*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. As {m:h -> 0}, A heads towards 0. What does the whole chord gradient head towards? Your answer is the derivative of {m:sin(x)}, written in terms of x. Type it like 3sin(x).</p>
       <ol class="ladder"><li>A heads towards 0. B heads towards the number you found in the last question.</li><li>Then put those two numbers into the chord gradient.</li></ol>
-      <ul class="wrong"><li data-if="-sin(x);-sinx;-sin x">That is the derivative of cosine. The chord for sine heads towards {m:sin x*0+cos x*1}.</li><li data-if="sin(x);sinx;sin x">That is the original function. A goes to 0, so the {m:sin x} term disappears, and B goes to 1, so the {m:cos x} term stays.</li></ul>
-      <div class="solution"><p>A heads towards 0 and B heads towards 1, so the chord gradient heads towards {m:sin x*0+cos x*1=cos x}.</p></div>
+      <ul class="wrong"><li data-if="-sin(x);-sinx;-sin x">That is the derivative of cosine. The chord for sine heads towards {m:sin(x)*0+cos(x)*1}.</li><li data-if="sin(x);sinx;sin x">That is the original function. A goes to 0, so the {m:sin(x)} term disappears, and B goes to 1, so the {m:cos(x)} term stays.</li></ul>
+      <div class="solution"><p>A heads towards 0 and B heads towards 1, so the chord gradient heads towards {m:sin(x)*0+cos(x)*1=cos(x)}.</p></div>
     </div>
     <div class="q" data-answers="-0.907" data-mode="value">
-      <p class="qtext">Use radians. Find the gradient of the chord of {m:y=cos x} from {m:x=2} to {m:x=2.01}, that is {m:frac(cos(2.01)-cos 2, 0.01)}, to 3 significant figures. Type only the number.</p>
+      <p class="qtext">Use radians. Find the gradient of the chord of {m:y=cos(x)} from {m:x=2} to {m:x=2.01}, that is {m:frac(cos(2.01)-cos(2), 0.01)}, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Put the calculator in radians and keep every digit until the end.</li><li>The numerator is a small number, so use all of the digits that the calculator shows.</li></ol>
-      <ul class="wrong"><li data-if="-0.909">That is the exact gradient of the curve, {m:-sin 2}. The chord gradient with {m:h=0.01} is a little different.</li><li data-if="0.907">You lost the sign. The curve {m:y=cos x} is falling at {m:x=2}, so the chord gradient is negative.</li></ul>
-      <div class="solution"><p>{m:cos(2.01)=-0.4252189} and {m:cos 2=-0.4161468}, to 7 decimal places. The numerator is {m:-0.0090721}, so the chord gradient is {m:frac(-0.0090721, 0.01)=-0.907} to 3 significant figures.</p></div>
+      <ul class="wrong"><li data-if="-0.909">That is the exact gradient of the curve, {m:-sin(2)}. The chord gradient with {m:h=0.01} is a little different.</li><li data-if="0.907">You lost the sign. The curve {m:y=cos(x)} is falling at {m:x=2}, so the chord gradient is negative.</li></ul>
+      <div class="solution"><p>{m:cos(2.01)=-0.4252189} and {m:cos(2)=-0.4161468}, to 7 decimal places. The numerator is {m:-0.0090721}, so the chord gradient is {m:frac(-0.0090721, 0.01)=-0.907} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="7/2;3.5" data-mode="value">
       <p class="qtext">For h in radians, find the number that {m:frac(sin(7h), 2h)} heads towards as {m:h -> 0}. Type it like 5/6.</p>
@@ -625,7 +625,7 @@
       <div class="solution"><p>{m:frac(sin(7h), 2h)=frac(7, 2)*frac(sin(7h), 7h)}, and {m:frac(sin(7h), 7h) -> 1}. So the limit is {m:frac(7, 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why must h be in radians in the first-principles proof for {m:sin x}?</p>
+      <p class="qtext">Why must h be in radians in the first-principles proof for {m:sin(x)}?</p>
       <ul class="options">
         <li data-correct>The limit of sin(h) / h is 1 only when h is in radians. In degrees it is about 0.01745</li>
         <li data-why="The addition formula is true in any unit, as long as both sides use the same one. The problem is the limit of sin(h) / h.">The addition formula for sin(x + h) is different in degrees</li>
@@ -640,12 +640,12 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Tangent</h2>
-    <p>The last standard function is {m:tan x}. Its derivative is written with the {term:secant-function|secant}, {m:sec x}, which means {m:frac(1, cos x)}. So {m:sec^2 x} means {m:(sec x)^2=frac(1, cos^2 x)}. You only need that notation here. <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a> covers secant in full.</p>
-    <figure class="figure-lg">{fig:differentiation-standard-tan-gradient}<figcaption>Look at the two tangents on the branch of tan x between the asymptotes. At (0, 0) the gradient is 1. At (&pi;/4, 1) the curve is steeper and the gradient is 2. The gradient is bigger as the curve nears an asymptote.</figcaption></figure>
+    <p>The last standard function is {m:tan(x)}. Its derivative is written with the {term:secant-function|secant}, {m:sec(x)}, which means {m:frac(1, cos(x))}. So {m:sec^2(x)} means {m:(sec(x))^2=frac(1, cos^2(x))}. You only need that notation here. <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a> covers secant in full.</p>
+    <figure class="figure-lg">{fig:differentiation-standard-tan-gradient}<figcaption>Look at the two tangents on the branch of tan(x) between the asymptotes. At (0, 0) the gradient is 1. At (&pi;/4, 1) the curve is steeper and the gradient is 2. The gradient is bigger as the curve nears an asymptote.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> differentiating tangent. <b>[Given]</b> In radians only.</p>
       <ul class="tick">
-        <li>{m:frac(d, dx)(tan x)=sec^2 x=frac(1, cos^2 x)}, wherever {m:cos x != 0}.</li>
+        <li>{m:frac(d, dx)(tan(x))=sec^2(x)=frac(1, cos^2(x))}, wherever {m:cos(x) != 0}.</li>
         <li>For any constant k: {m:frac(d, dx)(tan(k x))=k sec^2(k x)}, wherever {m:cos(k x) != 0}.</li>
         <li>A multiple stays: {m:frac(d, dx)(A tan(k x))=A k sec^2(k x)}.</li>
         <li>Since {m:sec^2(k x)=frac(1, cos^2(k x))} is positive wherever it exists, the gradient of {m:tan(k x)} has the same sign as k. For {m:k>0}, each branch of {m:tan(k x)} rises all the way.</li>
@@ -653,7 +653,7 @@
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: tan 3x</h3>
+      <h3>Worked example: tan(3x)</h3>
       <p>Differentiate {m:y=tan(3x)}.</p>
       <ol class="steps">
         <li>Here {m:k=3}.</li>
@@ -664,9 +664,9 @@
     </div>
     <div class="worked">
       <h3>Worked example: an exact gradient</h3>
-      <p>Find the exact gradient of {m:y=tan x} at {m:x=frac(pi, 4)}.</p>
+      <p>Find the exact gradient of {m:y=tan(x)} at {m:x=frac(pi, 4)}.</p>
       <ol class="steps">
-        <li>{m:frac(dy, dx)=sec^2 x=frac(1, cos^2 x)}.</li>
+        <li>{m:frac(dy, dx)=sec^2(x)=frac(1, cos^2(x))}.</li>
         <li>{m:cos(frac(pi, 4))=frac(1, sqrt(2))}, so {m:cos^2(frac(pi, 4))=frac(1, 2)}.</li>
         <li>So the gradient is {m:frac(1, 1/2)=2}. This is the steeper tangent on the figure.</li>
       </ol>
@@ -694,13 +694,13 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find the exact gradient of {m:y=3 tan x} at {m:x=frac(pi, 3)}.</p>
+      <p>Find the exact gradient of {m:y=3 tan(x)} at {m:x=frac(pi, 3)}.</p>
       <ol class="steps">
-        <li>The derivative of {m:3 tan x} is <span class="blank" data-answers="3">___</span> &times; {m:sec^2 x}.</li>
+        <li>The derivative of {m:3 tan(x)} is <span class="blank" data-answers="3">___</span> &times; {m:sec^2(x)}.</li>
         <li>{m:cos(frac(pi, 3))=frac(1, 2)}, so {m:sec^2(frac(pi, 3))=frac(1, (1/2)^2)=}<span class="blank" data-answers="4">___</span>.</li>
         <li>The gradient is your first answer times your second, which is <span class="blank" data-answers="12">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=3 sec^2 x}. At {m:x=frac(pi, 3)} the cosine is {m:frac(1, 2)}, so {m:sec^2=4} and the gradient is {m:3*4=12}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=3 sec^2(x)}. At {m:x=frac(pi, 3)} the cosine is {m:frac(1, 2)}, so {m:sec^2=4} and the gradient is {m:3*4=12}.</p></details>
     </div>
   </div>
 </section>
@@ -721,26 +721,26 @@
       <div class="solution"><p>{m:frac(dy, dx)=7 sec^2(7x)}. At {m:x=frac(pi, 28)}, {m:7x=frac(pi, 4)} and {m:sec^2(frac(pi, 4))=2}. So the gradient is {m:7*2=14}.</p></div>
     </div>
     <div class="q" data-answers="3.43" data-mode="value">
-      <p class="qtext">Use your calculator in radians. Find the gradient of {m:y=tan x} at {m:x=1}, to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>The gradient function is {m:sec^2 x=frac(1, cos^2 x)}.</li><li>Find {m:cos 1}, square it, then divide 1 by the result. Check that RAD is showing.</li></ol>
-      <ul class="wrong"><li data-if="1.56;1.557">That is {m:tan 1}, the height of the curve. The gradient is {m:sec^2 1=frac(1, cos^2 1)}.</li><li data-if="1;1.00">Your calculator was in degree mode: {m:cos(1deg)} is almost 1. Switch to radians so that RAD shows.</li></ul>
-      <div class="solution"><p>{m:sec^2 1=frac(1, cos^2 1)=frac(1, 0.5403^2)=3.43} to 3 significant figures.</p></div>
+      <p class="qtext">Use your calculator in radians. Find the gradient of {m:y=tan(x)} at {m:x=1}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>The gradient function is {m:sec^2(x)=frac(1, cos^2(x))}.</li><li>Find {m:cos(1)}, square it, then divide 1 by the result. Check that RAD is showing.</li></ol>
+      <ul class="wrong"><li data-if="1.56;1.557">That is {m:tan(1)}, the height of the curve. The gradient is {m:sec^2(1)=frac(1, cos^2(1))}.</li><li data-if="1;1.00">Your calculator was in degree mode: {m:cos(1deg)} is almost 1. Switch to radians so that RAD shows.</li></ul>
+      <div class="solution"><p>{m:sec^2(1)=frac(1, cos^2(1))=frac(1, 0.5403^2)=3.43} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why is the gradient of {m:y=tan x} never negative, at the values of x where the curve exists?</p>
+      <p class="qtext">Why is the gradient of {m:y=tan(x)} never negative, at the values of x where the curve exists?</p>
       <ul class="options">
-        <li data-correct>The gradient is 1/cos&sup2;x, which is positive wherever it exists</li>
-        <li data-why="The value of tan x is negative for x between &minus;&pi;/2 and 0. The gradient there is still positive.">Because tan x itself is always positive</li>
-        <li data-why="The gradient of tan x is sec&sup2;x. At x = &minus;&pi;/4, tan x is &minus;1 but the gradient is 2.">Because the gradient of tan x is tan x</li>
+        <li data-correct>The gradient is 1/cos&sup2;(x), which is positive wherever it exists</li>
+        <li data-why="The value of tan(x) is negative for x between &minus;&pi;/2 and 0. The gradient there is still positive.">Because tan(x) itself is always positive</li>
+        <li data-why="The gradient of tan(x) is sec&sup2;(x). At x = &minus;&pi;/4, tan(x) is &minus;1 but the gradient is 2.">Because the gradient of tan(x) is tan(x)</li>
       </ul>
       <ol class="ladder"><li>Write the gradient function.</li><li>What do you know about the square of any number that is not 0?</li></ol>
-      <div class="solution"><p>The gradient is {m:sec^2 x=frac(1, cos^2 x)}. A square is not negative, and {m:cos x != 0} where the curve exists, so the gradient is positive.</p></div>
+      <div class="solution"><p>The gradient is {m:sec^2(x)=frac(1, cos^2(x))}. A square is not negative, and {m:cos(x) != 0} where the curve exists, so the gradient is positive.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Find the exact gradient of {m:y=3 tan x} at {m:x=frac(pi, 6)}. Type only the number.</p>
-      <ol class="ladder"><li>The derivative of {m:tan x} is {m:sec^2 x}. Find the cosine of the angle first.</li><li>Square the cosine, then divide 1 by the result.</li></ol>
-      <ul class="wrong"><li data-if="9/4;2.25">You used {m:cos^2} instead of {m:sec^2}. The derivative needs {m:frac(1, cos^2 x)}, not {m:cos^2 x}.</li><li data-if="2sqrt(3);2sqrt3;3.46;3.464">You did not square the secant. {m:sec(frac(pi, 6))=frac(2, sqrt(3))}, but the derivative needs {m:sec^2}.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=3 sec^2 x}. At {m:x=frac(pi, 6)}, {m:cos(frac(pi, 6))=frac(sqrt(3), 2)}, so {m:cos^2=frac(3, 4)} and {m:sec^2=frac(4, 3)}. So the gradient is {m:3*frac(4, 3)=4}.</p></div>
+      <p class="qtext">Find the exact gradient of {m:y=3 tan(x)} at {m:x=frac(pi, 6)}. Type only the number.</p>
+      <ol class="ladder"><li>The derivative of {m:tan(x)} is {m:sec^2(x)}. Find the cosine of the angle first.</li><li>Square the cosine, then divide 1 by the result.</li></ol>
+      <ul class="wrong"><li data-if="9/4;2.25">You used {m:cos^2} instead of {m:sec^2}. The derivative needs {m:frac(1, cos^2(x))}, not {m:cos^2(x)}.</li><li data-if="2sqrt(3);2sqrt3;3.46;3.464">You did not square the secant. {m:sec(frac(pi, 6))=frac(2, sqrt(3))}, but the derivative needs {m:sec^2}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3 sec^2(x)}. At {m:x=frac(pi, 6)}, {m:cos(frac(pi, 6))=frac(sqrt(3), 2)}, so {m:cos^2=frac(3, 4)} and {m:sec^2=frac(4, 3)}. So the gradient is {m:3*frac(4, 3)=4}.</p></div>
     </div>
   </div>
 </section>
@@ -963,14 +963,14 @@
       <div class="solution"><p>{m:frac(d, dx)(cos(k x))=-k sin(k x)}. With {m:k=2} this is {m:-2 sin(2x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eli says:</b> &ldquo;The gradient of {m:y=sin x} at {m:x=2} is {m:cos 2=0.9994}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Eli says:</b> &ldquo;The gradient of {m:y=sin(x)} at {m:x=2} is {m:cos(2)=0.9994}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>His calculator was in degree mode. In radians cos 2 = &minus;0.416</li>
-        <li data-why="The derivative of sine is plus cosine, so cos 2 is the right function. The problem is the unit.">He should have used &minus;sin 2</li>
-        <li data-why="It matters a lot. cos 2 in degrees is 0.9994, but x = 2 is in radians, where cos 2 = &minus;0.416.">Nothing: the calculator mode does not matter here</li>
+        <li data-correct>His calculator was in degree mode. In radians cos(2) = &minus;0.416</li>
+        <li data-why="The derivative of sine is plus cosine, so cos(2) is the right function. The problem is the unit.">He should have used &minus;sin(2)</li>
+        <li data-why="It matters a lot. cos(2) in degrees is 0.9994, but x = 2 is in radians, where cos(2) = &minus;0.416.">Nothing: the calculator mode does not matter here</li>
       </ul>
-      <ol class="ladder"><li>The rule {m:frac(d, dx)(sin x)=cos x} needs x in radians.</li><li>Check what the calculator shows on the screen.</li></ol>
-      <div class="solution"><p>The derivative is {m:cos x}, with x in radians. {m:cos 2=-0.416} in radian mode. The value 0.9994 is {m:cos(2deg)}, from degree mode.</p></div>
+      <ol class="ladder"><li>The rule {m:frac(d, dx)(sin(x))=cos(x)} needs x in radians.</li><li>Check what the calculator shows on the screen.</li></ol>
+      <div class="solution"><p>The derivative is {m:cos(x)}, with x in radians. {m:cos(2)=-0.416} in radian mode. The value 0.9994 is {m:cos(2deg)}, from degree mode.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Fay says:</b> &ldquo;{m:frac(d, dx)(tan(2x))=sec^2(2x)}.&rdquo; What went wrong?</p>
@@ -990,7 +990,7 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">Let {m:f(x)=3 sin(2x)+4e^(x/2)}. Find f&prime;(0). Type only the number.</p>
-      <ol class="ladder"><li>Differentiate each term with its own rule, then put in {m:x=0}.</li><li>At {m:x=0}, {m:cos 0=1} and {m:e^0=1}.</li></ol>
+      <ol class="ladder"><li>Differentiate each term with its own rule, then put in {m:x=0}.</li><li>At {m:x=0}, {m:cos(0)=1} and {m:e^0=1}.</li></ol>
       <ul class="wrong"><li data-if="6">You found the gradient of the sine term only. The exponential term also has a gradient at {m:x=0}.</li><li data-if="10">You left out the factor k = 1/2 in the second term. The derivative of {m:4e^(x/2)} is {m:2e^(x/2)}, not {m:4e^(x/2)}.</li></ul>
       <div class="solution"><p>f&prime;(x) = {m:6 cos(2x)+2e^(x/2)}. At {m:x=0}: {m:6*1+2*1=8}.</p></div>
     </div>
@@ -1013,10 +1013,10 @@
       <div class="solution"><p>{m:frac(dy, dx)=2e^(2x)-2e^(-2x)}. At {m:x=ln 2}: {m:e^(2 ln 2)=4} and {m:e^(-2 ln 2)=frac(1, 4)}. So the gradient is {m:2*4-2*frac(1, 4)=7.5}.</p></div>
     </div>
     <div class="q" data-answers="pi/4 or 5pi/4;pi/4 and 5pi/4;pi/4, 5pi/4;pi/4,5pi/4;&pi;/4 or 5&pi;/4;&pi;/4 and 5&pi;/4;&pi;/4, 5&pi;/4;&pi;/4,5&pi;/4;5pi/4 or pi/4;5pi/4 and pi/4;5pi/4, pi/4;5pi/4,pi/4;5&pi;/4 or &pi;/4;5&pi;/4 and &pi;/4;5&pi;/4, &pi;/4;5&pi;/4,&pi;/4;1/4pi or 5/4pi;1/4pi and 5/4pi;1/4pi, 5/4pi;1/4pi,5/4pi;1/4&pi; or 5/4&pi;;1/4&pi; and 5/4&pi;;1/4&pi;, 5/4&pi;;1/4&pi;,5/4&pi;;5/4pi or 1/4pi;5/4pi and 1/4pi;5/4pi, 1/4pi;5/4pi,1/4pi;5/4&pi; or 1/4&pi;;5/4&pi; and 1/4&pi;;5/4&pi;, 1/4&pi;;5/4&pi;,1/4&pi;" data-mode="exact">
-      <p class="qtext">Let {m:f(x)=sin x+cos x}, for {m:0<=x<=2*pi}. Solve f&prime;(x) = 0. Type your answers like pi/3 or 5pi/6.</p>
-      <ol class="ladder"><li>Differentiate, then write the equation as a tangent equation by dividing by {m:cos x}.</li><li>Tangent repeats every {m:pi}. Check that {m:cos x != 0} at your solutions.</li></ol>
-      <ul class="wrong"><li data-if="pi/4;0.785;0.7854;&pi;/4">That is one solution. The tangent repeats every {m:pi}, so there is another solution in the interval.</li><li data-if="3pi/4 or 7pi/4;3pi/4 and 7pi/4;3pi/4, 7pi/4;3pi/4,7pi/4;3&pi;/4 or 7&pi;/4;3&pi;/4 and 7&pi;/4;3&pi;/4, 7&pi;/4;3&pi;/4,7&pi;/4;7pi/4 or 3pi/4;7pi/4 and 3pi/4;7pi/4, 3pi/4;7pi/4,3pi/4;7&pi;/4 or 3&pi;/4;7&pi;/4 and 3&pi;/4;7&pi;/4, 3&pi;/4;7&pi;/4,3&pi;/4">That solves {m:tan x=-1}. Here {m:cos x-sin x=0}, which gives {m:tan x=1}.</li></ul>
-      <div class="solution"><p>f&prime;(x) = {m:cos x-sin x}. Setting it to 0 gives {m:cos x=sin x}, so {m:tan x=1}. The solutions between 0 and {m:2*pi} are {m:x=frac(pi, 4)} and {m:x=frac(5*pi, 4)}.</p></div>
+      <p class="qtext">Let {m:f(x)=sin(x)+cos(x)}, for {m:0<=x<=2*pi}. Solve f&prime;(x) = 0. Type your answers like pi/3 or 5pi/6.</p>
+      <ol class="ladder"><li>Differentiate, then write the equation as a tangent equation by dividing by {m:cos(x)}.</li><li>Tangent repeats every {m:pi}. Check that {m:cos(x) != 0} at your solutions.</li></ol>
+      <ul class="wrong"><li data-if="pi/4;0.785;0.7854;&pi;/4">That is one solution. The tangent repeats every {m:pi}, so there is another solution in the interval.</li><li data-if="3pi/4 or 7pi/4;3pi/4 and 7pi/4;3pi/4, 7pi/4;3pi/4,7pi/4;3&pi;/4 or 7&pi;/4;3&pi;/4 and 7&pi;/4;3&pi;/4, 7&pi;/4;3&pi;/4,7&pi;/4;7pi/4 or 3pi/4;7pi/4 and 3pi/4;7pi/4, 3pi/4;7pi/4,3pi/4;7&pi;/4 or 3&pi;/4;7&pi;/4 and 3&pi;/4;7&pi;/4, 3&pi;/4;7&pi;/4,3&pi;/4">That solves {m:tan(x)=-1}. Here {m:cos(x)-sin(x)=0}, which gives {m:tan(x)=1}.</li></ul>
+      <div class="solution"><p>f&prime;(x) = {m:cos(x)-sin(x)}. Setting it to 0 gives {m:cos(x)=sin(x)}, so {m:tan(x)=1}. The solutions between 0 and {m:2*pi} are {m:x=frac(pi, 4)} and {m:x=frac(5*pi, 4)}.</p></div>
     </div>
   </div>
 </section>
@@ -1054,31 +1054,31 @@
       </div>
     </div>
     <div class="q" data-answers="3cos(x)-4sin(x);3cosx-4sinx;3cos(x)-4sinx;3cosx-4sin(x);-4sinx+3cos(x);-4sin(x)+3cos(x);3cos x-4sin x;-4sinx+3cosx" data-mode="exact" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve with equation {m:y=3 sin x+4 cos x}, for {m:0<=x<=2*pi}. Find {m:frac(dy, dx)}. Type it like 5cos(x)+2sin(x).</p>
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve with equation {m:y=3 sin(x)+4 cos(x)}, for {m:0<=x<=2*pi}. Find {m:frac(dy, dx)}. Type it like 5cos(x)+2sin(x).</p>
       <figure class="qfig-lg">{fig:differentiation-standard-q-wave}</figure>
       <ol class="ladder"><li>Differentiate each term. Sine and cosine are in radians.</li><li>Differentiating cosine gives a minus sine.</li></ol>
-      <ul class="wrong"><li data-if="3cos(x)+4sin(x);3cosx+4sinx">You lost a minus sign. The derivative of cosine is minus sine, so {m:4 cos x} gives {m:-4 sin x}.</li><li data-if="3sin(x)-4cos(x);3sinx-4cosx">You swapped sine and cosine. The derivative of sine is cosine, and the derivative of cosine is minus sine.</li></ul>
+      <ul class="wrong"><li data-if="3cos(x)+4sin(x);3cosx+4sinx">You lost a minus sign. The derivative of cosine is minus sine, so {m:4 cos(x)} gives {m:-4 sin(x)}.</li><li data-if="3sin(x)-4cos(x);3sinx-4cosx">You swapped sine and cosine. The derivative of sine is cosine, and the derivative of cosine is minus sine.</li></ul>
       <div class="solution">
-        <p>{m:frac(d, dx)(3 sin x)=3 cos x} and {m:frac(d, dx)(4 cos x)=-4 sin x}. So {m:frac(dy, dx)=3 cos x-4 sin x}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:3 cos x}</li><li><b>A1</b> for {m:3 cos x-4 sin x}</li></ul>
+        <p>{m:frac(d, dx)(3 sin(x))=3 cos(x)} and {m:frac(d, dx)(4 cos(x))=-4 sin(x)}. So {m:frac(dy, dx)=3 cos(x)-4 sin(x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3 cos(x)}</li><li><b>A1</b> for {m:3 cos(x)-4 sin(x)}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.6435" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] For the curve {m:y=3 sin x+4 cos x}, find the smallest positive value of x for which {m:frac(dy, dx)=0}. Give your answer in radians to 4 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Set the gradient function from part (a) to 0 and rearrange it into an equation for {m:tan x}.</li><li>Put your calculator in radians.</li></ol>
-      <ul class="wrong"><li data-if="36.9;36.87;36.8">Your calculator was in degree mode. The question asks for radians: switch so that RAD shows.</li><li data-if="0.9273;0.927">You solved {m:tan x=frac(4, 3)}. The equation {m:3 cos x=4 sin x} gives {m:tan x=frac(sin x, cos x)=frac(3, 4)}.</li></ul>
+      <p class="qtext"><b>(b)</b> [3 marks] For the curve {m:y=3 sin(x)+4 cos(x)}, find the smallest positive value of x for which {m:frac(dy, dx)=0}. Give your answer in radians to 4 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Set the gradient function from part (a) to 0 and rearrange it into an equation for {m:tan(x)}.</li><li>Put your calculator in radians.</li></ol>
+      <ul class="wrong"><li data-if="36.9;36.87;36.8">Your calculator was in degree mode. The question asks for radians: switch so that RAD shows.</li><li data-if="0.9273;0.927">You solved {m:tan(x)=frac(4, 3)}. The equation {m:3 cos(x)=4 sin(x)} gives {m:tan(x)=frac(sin(x), cos(x))=frac(3, 4)}.</li></ul>
       <div class="solution">
-        <p>{m:3 cos x-4 sin x=0}, so {m:3 cos x=4 sin x} and {m:tan x=frac(3, 4)}. Then {m:x=tan^(-1)(0.75)=0.6435} to 4 significant figures.</p>
-        <ul class="markscheme"><li><b>M1</b> for setting {m:3 cos x-4 sin x=0}</li><li><b>M1</b> for {m:tan x=frac(3, 4)}</li><li><b>A1</b> for 0.6435</li></ul>
+        <p>{m:3 cos(x)-4 sin(x)=0}, so {m:3 cos(x)=4 sin(x)} and {m:tan(x)=frac(3, 4)}. Then {m:x=tan^(-1)(0.75)=0.6435} to 4 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:3 cos(x)-4 sin(x)=0}</li><li><b>M1</b> for {m:tan(x)=frac(3, 4)}</li><li><b>A1</b> for 0.6435</li></ul>
       </div>
     </div>
     <div class="q" data-answers="5 or 0.927;5 and 0.927;5, 0.927;5,0.927;0.927 or 5;0.927 and 5;0.927, 5;0.927,5;5 or 0.9273;5 and 0.9273;5, 0.9273;0.9273 or 5;0.9273 and 5;0.9273, 5;R=5, alpha=0.927;R=5 and alpha=0.927;R=5, alpha=0.9273;R=5 and alpha=0.9273" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Write {m:3 sin x+4 cos x} in the form {m:R sin(x+alpha)}, where {m:R>0} and {m:0<alpha<frac(pi, 2)}. Give R, and give {m:alpha} in radians to 3 significant figures. Type the two numbers like 2 and 0.5.</p>
-      <ol class="ladder"><li>Expand {m:R sin(x+alpha)} with an addition formula. Compare the numbers in front of {m:sin x} and {m:cos x}.</li><li>You get two equations, for {m:R cos alpha} and {m:R sin alpha}.</li></ol>
-      <ul class="wrong"><li data-if="5 or 53.1;5, 53.1;53.1 or 5;53.1, 5">Your calculator was in degree mode. The question asks for {m:alpha} in radians.</li><li data-if="5 or 0.644;5, 0.644;0.644 or 5;0.644, 5">You used {m:tan alpha=frac(3, 4)}. Here {m:R cos alpha=3} and {m:R sin alpha=4}, so {m:tan alpha=frac(4, 3)}.</li></ul>
+      <p class="qtext"><b>(c)</b> [3 marks] Write {m:3 sin(x)+4 cos(x)} in the form {m:R sin(x+alpha)}, where {m:R>0} and {m:0<alpha<frac(pi, 2)}. Give R, and give {m:alpha} in radians to 3 significant figures. Type the two numbers like 2 and 0.5.</p>
+      <ol class="ladder"><li>Expand {m:R sin(x+alpha)} with an addition formula. Compare the numbers in front of {m:sin(x)} and {m:cos(x)}.</li><li>You get two equations, for {m:R cos(alpha)} and {m:R sin(alpha)}.</li></ol>
+      <ul class="wrong"><li data-if="5 or 53.1;5, 53.1;53.1 or 5;53.1, 5">Your calculator was in degree mode. The question asks for {m:alpha} in radians.</li><li data-if="5 or 0.644;5, 0.644;0.644 or 5;0.644, 5">You used {m:tan(alpha)=frac(3, 4)}. Here {m:R cos(alpha)=3} and {m:R sin(alpha)=4}, so {m:tan(alpha)=frac(4, 3)}.</li></ul>
       <div class="solution">
-        <p>{m:R sin(x+alpha)=R cos alpha sin x+R sin alpha cos x}. So {m:R cos alpha=3} and {m:R sin alpha=4}. Then {m:R=sqrt(3^2+4^2)=5} and {m:tan alpha=frac(4, 3)}, so {m:alpha=0.927}. Check with part (b): {m:0.6435+0.9273=1.5708=frac(pi, 2)}, where {m:sin(x+alpha)=1}, so the curve is at its greatest height 5.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:R cos alpha=3} and {m:R sin alpha=4}</li><li><b>B1</b> for {m:R=5}</li><li><b>A1</b> for {m:alpha=0.927}</li></ul>
+        <p>{m:R sin(x+alpha)=R cos(alpha) sin(x)+R sin(alpha) cos(x)}. So {m:R cos(alpha)=3} and {m:R sin(alpha)=4}. Then {m:R=sqrt(3^2+4^2)=5} and {m:tan(alpha)=frac(4, 3)}, so {m:alpha=0.927}. Check with part (b): {m:0.6435+0.9273=1.5708=frac(pi, 2)}, where {m:sin(x+alpha)=1}, so the curve is at its greatest height 5.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:R cos(alpha)=3} and {m:R sin(alpha)=4}</li><li><b>B1</b> for {m:R=5}</li><li><b>A1</b> for {m:alpha=0.927}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="ln(4/3)" data-mode="value" data-marks="3">
@@ -1128,8 +1128,8 @@
       <li><b>Why k comes down for {m:e^(kx)}, {m:sin(kx)}, {m:cos(kx)} and {m:tan(kx)}.</b> The graph of {m:y=f(kx)} is the graph of {m:y=f(x)} stretched parallel to the x-axis by the scale factor {m:frac(1, k)}, for {m:k>0}. Each point&rsquo;s distance from the y-axis is divided by k, so the run needed for the same rise is divided by k. So every gradient is multiplied by k. For {m:k<0} the graph is also reflected in the y-axis, and the rule still holds.</li>
       <li><b>Why {m:a^x} gives {m:ln a}.</b> Write {m:a=e^(ln a)}, which is true for {m:a>0}. Then {m:a^x=(e^(ln a))^x=e^(x ln a)}, and the rule for {m:e^(kx)} with {m:k=ln a} gives {m:ln a*e^(x ln a)=ln a*a^x}.</li>
       <li><b>Why {m:ln x} gives {m:frac(1, x)}.</b> The curve {m:y=ln x} is the curve {m:y=e^x} reflected in the line {m:y=x}. A reflection in that line swaps the run and the rise of a tangent, so a gradient m becomes {m:frac(1, m)}. A point {m:(a, e^a)} on {m:y=e^x} has gradient {m:e^a}. Its mirror image {m:(e^a, a)} on {m:y=ln x} has gradient {m:frac(1, e^a)}, which is {m:frac(1, x)} at {m:x=e^a}. This works for every {m:x>0}, because every positive number is {m:e^a} for some a.</li>
-      <li><b>Why the derivative of cosine is minus sine.</b> The graph of {m:y=cos x} is the graph of {m:y=sin x} moved left by {m:frac(pi, 2)}. So the gradient of cosine at x equals the gradient of sine at {m:x+frac(pi, 2)}, which is {m:cos(x+frac(pi, 2))=-sin x}.</li>
-      <li><b>Why {m:frac(d, dx)(tan x)=sec^2 x}.</b> By the addition formula for tangent, {m:tan(x+h)=frac(tan x+tan(h), 1-tan x tan(h))}. Subtract {m:tan x} and simplify: {m:tan(x+h)-tan x=frac(tan(h)(1+tan^2 x), 1-tan x tan(h))}. Divide by h. As {m:h -> 0}, {m:frac(tan(h), h) -> 1} and {m:tan x tan(h) -> 0}, so the chord gradient heads towards {m:1+tan^2 x}. Dividing {m:sin^2 x+cos^2 x=1} by {m:cos^2 x} gives {m:tan^2 x+1=sec^2 x}, which is where {m:sec^2 x} comes from.</li>
+      <li><b>Why the derivative of cosine is minus sine.</b> The graph of {m:y=cos(x)} is the graph of {m:y=sin(x)} moved left by {m:frac(pi, 2)}. So the gradient of cosine at x equals the gradient of sine at {m:x+frac(pi, 2)}, which is {m:cos(x+frac(pi, 2))=-sin(x)}.</li>
+      <li><b>Why {m:frac(d, dx)(tan(x))=sec^2(x)}.</b> By the addition formula for tangent, {m:tan(x+h)=frac(tan(x)+tan(h), 1-tan(x) tan(h))}. Subtract {m:tan(x)} and simplify: {m:tan(x+h)-tan(x)=frac(tan(h)(1+tan^2(x)), 1-tan(x) tan(h))}. Divide by h. As {m:h -> 0}, {m:frac(tan(h), h) -> 1} and {m:tan(x) tan(h) -> 0}, so the chord gradient heads towards {m:1+tan^2(x)}. Dividing {m:sin^2(x)+cos^2(x)=1} by {m:cos^2(x)} gives {m:tan^2(x)+1=sec^2(x)}, which is where {m:sec^2(x)} comes from.</li>
       <li><b>Why the rules need radians.</b> The rules for sine, cosine and tangent all rest on {m:frac(sin(h), h) -> 1}. In degrees, {m:frac(sin(h), h) -> frac(pi, 180)}, and the extra factor {m:frac(pi, 180)} would appear in each of those rules. Radians are the unit in which the formulae are cleanest.</li>
     </ul>
     <h2>Common traps</h2>
@@ -1140,9 +1140,9 @@
       <li>Using the {m:log} key instead of the {m:ln} key when finding {m:ln a} on a calculator.</li>
       <li>Writing {m:frac(d, dx)(ln(kx))=frac(k, x)}. Split {m:ln(kx)=ln k+ln x} first, and the answer is {m:frac(1, x)}.</li>
       <li>Putting the power in the denominator: the derivative of {m:ln(x^n)} is {m:frac(n, x)}, not {m:frac(1, x^n)}.</li>
-      <li>Losing the minus sign: the derivative of {m:cos x} is {m:-sin x}.</li>
+      <li>Losing the minus sign: the derivative of {m:cos(x)} is {m:-sin(x)}.</li>
       <li>Differentiating sine and cosine with the calculator in degree mode, or with x in degrees. The rules need radians.</li>
-      <li>Forgetting to square the secant: the derivative of {m:tan x} is {m:sec^2 x}.</li>
+      <li>Forgetting to square the secant: the derivative of {m:tan(x)} is {m:sec^2(x)}.</li>
       <li>Giving a solution outside the domain, such as {m:x=-2} for an equation that came from {m:ln x}.</li>
       <li>Treating a constant like {m:e^2} or {m:ln 3} as a variable. A number on its own differentiates to 0.</li>
     </ul>
@@ -1156,14 +1156,14 @@
       <li><label><input type="checkbox"> differentiate {m:e^(kx)} and {m:a^(kx)}, and say what the conditions on {m:a} are</label></li>
       <li><label><input type="checkbox"> differentiate {m:ln x}, and use the laws of logarithms to differentiate {m:ln(kx)} and {m:ln(x^n)}</label></li>
       <li><label><input type="checkbox"> differentiate {m:sin(kx)}, {m:cos(kx)} and {m:tan(kx)}, and say why x must be in radians</label></li>
-      <li><label><input type="checkbox"> prove from first principles that the derivative of {m:sin x} is {m:cos x}, and the derivative of {m:cos x} is {m:-sin x}</label></li>
+      <li><label><input type="checkbox"> prove from first principles that the derivative of {m:sin(x)} is {m:cos(x)}, and the derivative of {m:cos(x)} is {m:-sin(x)}</label></li>
       <li><label><input type="checkbox"> differentiate a sum or multiple of standard functions, after rewriting with a law of indices or logarithms where that helps</label></li>
       <li><label><input type="checkbox"> use the gradient function to find the gradient at a point, or the x-coordinate where the gradient has a given value</label></li>
       <li><label><input type="checkbox"> work backwards from a derivative to a function that has it</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Chain, product, quotient and inverse rules you will differentiate functions built from these pieces, such as {m:e^(x^2)} or {m:x*sin x}. In Newton-Raphson iteration, the derivative of a function tells you how to home in on a root. In Further Pure and at university, the pattern {m:frac(d, dx)(e^x)=e^x} leads to power series: {m:e^x=1+x+frac(x^2, 2)+"..."}, and the cycle of sine, cosine, minus sine, minus cosine as you differentiate leads to the Maclaurin series of sine and cosine. Put together with complex numbers, it explains why {m:e^(i x)=cos x+i sin x}.</p>
+    <p>In Chain, product, quotient and inverse rules you will differentiate functions built from these pieces, such as {m:e^(x^2)} or {m:x*sin(x)}. In Newton-Raphson iteration, the derivative of a function tells you how to home in on a root. In Further Pure and at university, the pattern {m:frac(d, dx)(e^x)=e^x} leads to power series: {m:e^x=1+x+frac(x^2, 2)+"..."}, and the cycle of sine, cosine, minus sine, minus cosine as you differentiate leads to the Maclaurin series of sine and cosine. Put together with complex numbers, it explains why {m:e^(i x)=cos(x)+i sin(x)}.</p>
     <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
     {know-more}
     {unlocks}

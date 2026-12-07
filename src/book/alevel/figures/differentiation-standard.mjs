@@ -256,7 +256,7 @@ export const FIGURES = {
     });
   },
 
-  // ---- 4. the gradient of sin x is cos x: tangents at 0, pi/2 and pi ----
+  // ---- 4. the gradient of sin(x) is cos(x): tangents at 0, pi/2 and pi ----
   [`${P}sin-gradient`]: () => {
     const id = `${P}sin-gradient`;
     const p = start(id, { xmin: -0.6, xmax: 6.9, ymin: -1.7, ymax: 1.9, height: 420 });
@@ -267,11 +267,11 @@ export const FIGURES = {
     dot(p, id, 'o', 0, 0, '(0, 0)');
     dot(p, id, 'q', PI / 2, 1, `(${PIC}/2, 1)`);
     dot(p, id, 'r', PI, 0, `(${PIC}, 0)`);
-    tag(p, id, 'eq', 'sin', 5.2, Math.sin(5.2), 'y = sin x');
+    tag(p, id, 'eq', 'sin', 5.2, Math.sin(5.2), 'y = sin(x)');
     return finish(p, {
       id,
-      title: 'The curve y = sin x with tangents at x = 0, x = pi over 2 and x = pi',
-      desc: 'One wave of the curve y = sin x from 0 to 2 pi. Tangents are drawn at three marked points. At (0, 0) the tangent rises with gradient 1, which is cos 0. At (pi/2, 1), the top of the wave, the tangent is flat with gradient 0, which is cos of pi/2. At (pi, 0) the tangent falls with gradient minus 1, which is cos pi.',
+      title: 'The curve y = sin(x) with tangents at x = 0, x = pi over 2 and x = pi',
+      desc: 'One wave of the curve y = sin(x) from 0 to 2 pi. Tangents are drawn at three marked points. At (0, 0) the tangent rises with gradient 1, which is cos(0). At (pi/2, 1), the top of the wave, the tangent is flat with gradient 0, which is cos of pi/2. At (pi, 0) the tangent falls with gradient minus 1, which is cos(pi).',
     });
   },
 
@@ -294,7 +294,7 @@ export const FIGURES = {
     });
   },
 
-  // ---- 6. the gradient of tan x is sec^2 x ----
+  // ---- 6. the gradient of tan(x) is sec^2(x) ----
   [`${P}tan-gradient`]: () => {
     const id = `${P}tan-gradient`;
     const p = start(id, { xmin: -1.7, xmax: 1.9, ymin: -3.2, ymax: 3.2, height: 480 });
@@ -306,11 +306,11 @@ export const FIGURES = {
     tangentAt(p, id, 't1', Math.tan, d, PI / 4, 0.4, { cls: 'line', text: 'gradient 2', prefer: [PI / 4 + 0.05, 1.9] });
     dot(p, id, 'o', 0, 0, '(0, 0)');
     dot(p, id, 'q', PI / 4, 1, `(${PIC}/4, 1)`);
-    tag(p, id, 'eq', 'tan', -1.1, Math.tan(-1.1), 'y = tan x');
+    tag(p, id, 'eq', 'tan', -1.1, Math.tan(-1.1), 'y = tan(x)');
     return finish(p, {
       id,
-      title: 'The curve y = tan x between x = minus pi over 2 and x = pi over 2, with tangents at (0, 0) and (pi over 4, 1)',
-      desc: 'The branch of y = tan x between two vertical dashed asymptotes at x = -pi/2 and x = pi/2. The curve rises from the bottom left to the top right and is steeper at both ends. The tangent at (0, 0) has gradient 1. The tangent at (pi/4, 1) is steeper, with gradient 2.',
+      title: 'The curve y = tan(x) between x = minus pi over 2 and x = pi over 2, with tangents at (0, 0) and (pi over 4, 1)',
+      desc: 'The branch of y = tan(x) between two vertical dashed asymptotes at x = -pi/2 and x = pi/2. The curve rises from the bottom left to the top right and is steeper at both ends. The tangent at (0, 0) has gradient 1. The tangent at (pi/4, 1) is steeper, with gradient 2.',
     });
   },
 
@@ -353,11 +353,11 @@ export const FIGURES = {
     const p = start(id, { xmin: -0.6, xmax: 6.9, ymin: -6.4, ymax: 6.6, height: 440 });
     curve(p, id, 'wave', fn, { from: 0, to: 2 * PI });
     dot(p, id, 'start', 0, 4, '(0, 4)');
-    tag(p, id, 'eq', 'wave', 4.6, fn(4.6), 'y = 3 sin x + 4 cos x');
+    tag(p, id, 'eq', 'wave', 4.6, fn(4.6), 'y = 3 sin(x) + 4 cos(x)');
     return finish(p, {
       id,
-      title: 'The curve y = 3 sin x + 4 cos x for x from 0 to 2 pi',
-      desc: 'One full wave of the curve y = 3 sin x + 4 cos x from x = 0 to x = 2 pi. It starts at the marked point (0, 4), rises to a top, falls through the x-axis to a bottom, then rises again to finish at the height 4.',
+      title: 'The curve y = 3 sin(x) + 4 cos(x) for x from 0 to 2 pi',
+      desc: 'One full wave of the curve y = 3 sin(x) + 4 cos(x) from x = 0 to x = 2 pi. It starts at the marked point (0, 4), rises to a top, falls through the x-axis to a bottom, then rises again to finish at the height 4.',
     });
   },
 };

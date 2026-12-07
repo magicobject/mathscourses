@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Differentiating standard functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own function: a derivative key is compared, at several values of x, with a
@@ -167,7 +168,7 @@ const ECHECKS: ECheck[] = [
   { find: 'derivative frac(5, x)', f: (x) => 5 * ln(x), slips: [{ typed: 'ln(5x)', g: (x) => 1 / x, says: /5 is not carried over/ }] },
   { find: 'Find frac(dy, dx). Type it like 3e^(4x)', f: (x) => D((t) => Math.exp(2 * t) - 7 * Math.exp(t) + 12, x), slips: [{ typed: 'e^(2x)-7e^x', g: (x) => Math.exp(2 * x) - 7 * Math.exp(x), says: /left out the factor k = 2/ }, { typed: '2e^(2x)-7', g: (x) => 2 * Math.exp(2 * x) - 7, says: /does not change/ }] },
   { find: 'Find the equation of the tangent to the curve y=e^(2x)-7e^x+12', f: tanLine((t) => Math.exp(2 * t) - 7 * Math.exp(t) + 12, 0), slips: [{ typed: '5x+6', g: (x) => 5 * x + 6, says: /lost the minus sign/ }, { typed: '-5x+12', g: (x) => -5 * x + 12, says: /not 12/ }] },
-  { find: 'y=3 sin x+4 cos x, for 0<=x<=2*pi. Find', f: (x) => D((t) => 3 * Math.sin(t) + 4 * Math.cos(t), x), slips: [{ typed: '3cos(x)+4sin(x)', g: (x) => 3 * Math.cos(x) + 4 * Math.sin(x), says: /lost a minus sign/ }, { typed: '3sin(x)-4cos(x)', g: (x) => 3 * Math.sin(x) - 4 * Math.cos(x), says: /swapped sine and cosine/ }] },
+  { find: 'y=3 sin(x)+4 cos(x), for 0<=x<=2*pi. Find', f: (x) => D((t) => 3 * Math.sin(t) + 4 * Math.cos(t), x), slips: [{ typed: '3cos(x)+4sin(x)', g: (x) => 3 * Math.cos(x) + 4 * Math.sin(x), says: /lost a minus sign/ }, { typed: '3sin(x)-4cos(x)', g: (x) => 3 * Math.sin(x) - 4 * Math.cos(x), says: /swapped sine and cosine/ }] },
   { find: 'Find the equation of the tangent to the curve y=tan(frac(x, 4))', f: tanLine((t) => Math.tan(t / 4), PI), xs: [0.3, 1, 2, 2.5], slips: [{ typed: 'x/2+1', g: (x) => x / 2 + 1, says: /left out the frac\(pi, 2\)/ }, { typed: 'x/2-pi/2', g: (x) => x / 2 - PI / 2, says: /left out the \+1/ }], decimals: ['x/2-0.571', 'x/2-0.5708', 'x/2-0.57'] },
 ];
 // the three "going backwards" keys are checked by differentiating the key itself (see below), not by comparing it with f
@@ -181,7 +182,7 @@ const alpha = Math.atan2(4, 3);
 const R = Math.hypot(3, 4);
 const NCHECKS: NCheck[] = [
   { find: 'Solve e^x=5', answer: sols((x) => Math.exp(x) - 5, -5, 5), slips: [{ typed: 'e^5', calc: Math.exp(5), says: /raised e to the power 5/ }] },
-  { find: 'close to. Type only the number.'.slice(0, 0) + 'sin(8*theta), 2*theta', answer: 4, slips: [{ typed: '1', calc: 1, says: /value of frac\(sin theta, theta\)/ }, { typed: '0.25', calc: 0.25, says: /upside down/ }] },
+  { find: 'close to. Type only the number.'.slice(0, 0) + 'sin(8*theta), 2*theta', answer: 4, slips: [{ typed: '1', calc: 1, says: /value of frac\(sin\(theta\), theta\)/ }, { typed: '0.25', calc: 0.25, says: /upside down/ }] },
   { find: 'Write ln 6+ln 2 as a single logarithm', answer: ln(12), slips: [{ typed: 'ln8', calc: ln(8), says: /adds the numbers/ }] },
   { find: 'passes through the point where x=ln 3', answer: D((t) => 7 * Math.exp(2 * t), ln(3)), slips: [{ typed: '14', calc: 14, says: /multiplier 7\*2/ }, { typed: '63', calc: 63, says: /left out the factor k = 2/ }, { typed: '42', calc: 42, says: /used e\^\(2 ln 3\)=3/ }] },
   { find: 'y=Ae^(4x) has gradient 20', answer: 20 / D((t) => Math.exp(4 * t), 0), slips: [{ typed: '80', calc: 80, says: /multiplied 20 by 4/ }, { typed: '20', calc: 20, says: /not A/ }] },
@@ -191,23 +192,23 @@ const NCHECKS: NCheck[] = [
   { find: 'Find the gradient of y=ln(x^5) at x=4', answer: D((t) => ln(t ** 5), 4), slips: [{ typed: '0.25', calc: 0.25, says: /gradient of ln x/ }] },
   { find: 'the gradient is 8 at one point', answer: sols((x) => D(ln, x) - 8, 0.01, 3), slips: [{ typed: '8', calc: 8, says: /set x equal to the gradient/ }] },
   { find: 'Find the exact gradient of y=cos(3x) at x=frac(pi, 9)', answer: D((t) => Math.cos(3 * t), PI / 9), slips: [{ typed: '3sqrt(3)/2', calc: (3 * Math.sqrt(3)) / 2, says: /left out the minus sign/ }, { typed: '-sqrt(3)/2', calc: -Math.sqrt(3) / 2, says: /did not multiply by k = 3/ }] },
-  { find: 'Find the gradient of y=5 sin x at x=2.5', answer: sf(D((t) => 5 * Math.sin(t), 2.5)), slips: [{ typed: '5', calc: 5 * Math.cos(2.5 * RAD), says: /degree mode/ }, { typed: '4.01', calc: 5 * -Math.cos(2.5), says: /lost the sign/ }] },
+  { find: 'Find the gradient of y=5 sin(x) at x=2.5', answer: sf(D((t) => 5 * Math.sin(t), 2.5)), slips: [{ typed: '5', calc: 5 * Math.cos(2.5 * RAD), says: /degree mode/ }, { typed: '4.01', calc: 5 * -Math.cos(2.5), says: /lost the sign/ }] },
   { find: 'What number does B head towards', answer: 1, slips: [{ typed: '0', calc: 0, says: /number that A heads towards/ }] },
-  { find: 'Find the gradient of the chord of y=cos x', answer: sf((Math.cos(2.01) - Math.cos(2)) / 0.01), slips: [{ typed: '-0.909', calc: -Math.sin(2), says: /exact gradient of the curve/ }, { typed: '0.907', calc: -(Math.cos(2.01) - Math.cos(2)) / 0.01, says: /lost the sign/ }] },
+  { find: 'Find the gradient of the chord of y=cos(x)', answer: sf((Math.cos(2.01) - Math.cos(2)) / 0.01), slips: [{ typed: '-0.909', calc: -Math.sin(2), says: /exact gradient of the curve/ }, { typed: '0.907', calc: -(Math.cos(2.01) - Math.cos(2)) / 0.01, says: /lost the sign/ }] },
   { find: 'frac(sin(7h), 2h)', answer: 3.5, slips: [{ typed: '7', calc: 7, says: /forgot the 2/ }, { typed: '2/7', calc: 2 / 7, says: /upside down/ }] },
   { find: 'Find the exact gradient of y=tan(7x) at x=frac(pi, 28)', answer: D((t) => Math.tan(7 * t), PI / 28), slips: [{ typed: '7sqrt(2)', calc: 7 * Math.SQRT2, says: /did not square the secant/ }] },
-  { find: 'Find the gradient of y=tan x at x=1', answer: sf(D(Math.tan, 1)), slips: [{ typed: '1.56', calc: Math.tan(1), says: /That is tan 1/ }, { typed: '1', calc: sec(1 * RAD) ** 2, says: /degree mode/ }] },
-  { find: 'Find the exact gradient of y=3 tan x at x=frac(pi, 6)', answer: D((t) => 3 * Math.tan(t), PI / 6), slips: [{ typed: '9/4', calc: 2.25, says: /used cos\^2 instead of sec\^2/ }, { typed: '2sqrt(3)', calc: 2 * Math.sqrt(3), says: /did not square the secant/ }] },
+  { find: 'Find the gradient of y=tan(x) at x=1', answer: sf(D(Math.tan, 1)), slips: [{ typed: '1.56', calc: Math.tan(1), says: /That is tan\(1\)/ }, { typed: '1', calc: sec(1 * RAD) ** 2, says: /degree mode/ }] },
+  { find: 'Find the exact gradient of y=3 tan(x) at x=frac(pi, 6)', answer: D((t) => 3 * Math.tan(t), PI / 6), slips: [{ typed: '9/4', calc: 2.25, says: /used cos\^2 instead of sec\^2/ }, { typed: '2sqrt(3)', calc: 2 * Math.sqrt(3), says: /did not square the secant/ }] },
   { find: 'Find the exact value of x where the curve y=e^(2x)-8e^x', answer: sols((x) => D((t) => Math.exp(2 * t) - 8 * Math.exp(t), x), 0.1, 3), slips: [{ typed: '2ln2', calc: 2 * ln(2), says: /single logarithm/, form: true }, { typed: 'ln8', calc: ln(8), says: /left out the factor k = 2/ }] },
   { find: 'y=x^2-8 ln x, for x>0, has a point', answer: sols((x) => D(quadF, x), 0.2, 6), slips: [{ typed: '-2 or 2', calc: [-2, 2], says: /reject it/ }] },
   { find: 'Let f(x)=3 sin(2x)+4e^(x/2). Find', answer: D((t) => 3 * Math.sin(2 * t) + 4 * Math.exp(t / 2), 0), slips: [{ typed: '6', calc: 6, says: /sine term only/ }, { typed: '10', calc: 6 + 4, says: /left out the factor k = 1\/2/ }] },
   { find: 'Find the exact gradient of y=5^x at x=2', answer: D((t) => 5 ** t, 2), slips: [{ typed: '10', calc: 10, says: /power rule/ }, { typed: '25', calc: 25, says: /left out the factor ln 5/ }] },
   { find: 'The curve y=5 ln x-3x, for x>0', tol: 6e-4, answer: sols((x) => D((t) => 5 * ln(t) - 3 * t, x), 0.2, 8), slips: [{ typed: '3/5', calc: 0.6, says: /turned the equation over/ }] },
   { find: 'Find the gradient of y=e^(2x)+e^(-2x) at x=ln 2', answer: D((t) => Math.exp(2 * t) + Math.exp(-2 * t), ln(2)), slips: [{ typed: '8.5', calc: 2 * 4 + 2 / 4, says: /lost a minus sign/ }, { typed: '8', calc: 8, says: /first term only/ }] },
-  { find: 'Solve f\'(x) = 0', answer: sols((x) => D((t) => Math.sin(t) + Math.cos(t), x), 0.01, 2 * PI - 0.01), slips: [{ typed: 'pi/4', calc: PI / 4, says: /one solution/ }, { typed: '3pi/4 or 7pi/4', calc: [(3 * PI) / 4, (7 * PI) / 4], says: /solves tan x=-1/ }] },
+  { find: 'Solve f\'(x) = 0', answer: sols((x) => D((t) => Math.sin(t) + Math.cos(t), x), 0.01, 2 * PI - 0.01), slips: [{ typed: 'pi/4', calc: PI / 4, says: /one solution/ }, { typed: '3pi/4 or 7pi/4', calc: [(3 * PI) / 4, (7 * PI) / 4], says: /solves tan\(x\)=-1/ }] },
   { find: 'Find the exact x-coordinate of this point', answer: sols((x) => gradE2(x), 0.2, 3), slips: [{ typed: 'ln(2/7)', calc: ln(2 / 7), says: /upside down/ }, { typed: 'ln7', calc: ln(7), says: /left out the 2/ }] },
-  { find: 'find the smallest positive value of x for which', answer: sf(wave1, 4), slips: [{ typed: '36.9', calc: wave1 / RAD, says: /degree mode/ }, { typed: '0.927', calc: Math.atan(4 / 3), says: /solved tan x=frac\(4, 3\)/ }] },
-  { find: 'in the form R sin(x+alpha)', tol: 6e-4, answer: [R, sf(alpha)], slips: [{ typed: '5 or 53.1', calc: [R, alpha / RAD], says: /degree mode/ }, { typed: '5 or 0.644', calc: [R, Math.atan(3 / 4)], says: /tan alpha=frac\(3, 4\)/ }] },
+  { find: 'find the smallest positive value of x for which', answer: sf(wave1, 4), slips: [{ typed: '36.9', calc: wave1 / RAD, says: /degree mode/ }, { typed: '0.927', calc: Math.atan(4 / 3), says: /solved tan\(x\)=frac\(4, 3\)/ }] },
+  { find: 'in the form R sin(x+alpha)', tol: 6e-4, answer: [R, sf(alpha)], slips: [{ typed: '5 or 53.1', calc: [R, alpha / RAD], says: /degree mode/ }, { typed: '5 or 0.644', calc: [R, Math.atan(3 / 4)], says: /tan\(alpha\)=frac\(3, 4\)/ }] },
   { find: 'Find the exact x-coordinate of the point on C where the gradient is 0', answer: sols((x) => D((t) => 3 * Math.exp(t) - 4 * t, x), -2, 3), slips: [{ typed: 'ln(3/4)', calc: ln(3 / 4), says: /upside down/ }, { typed: 'ln4', calc: ln(4), says: /left out the 3/ }] },
   { find: 'Find the y-coordinate of that point', answer: sf((() => { const x0 = sols((x) => D((t) => 3 * Math.exp(t) - 4 * t, x), -2, 3)[0]; return 3 * Math.exp(x0) - 4 * x0; })()), slips: [{ typed: '4', calc: 4, says: /left out the -4x term/ }, { typed: '1.15', calc: 4 * ln(4 / 3), says: /size of the second term/ }] },
   { find: 'Find the exact gradient of D at x=pi', answer: D((t) => Math.tan(t / 4), PI), slips: [{ typed: '2', calc: 2, says: /left out the factor k = 1\/4/ }, { typed: '1/4', calc: 0.25, says: /sec\^2\(frac\(pi, 4\)\)=1/ }] },
@@ -313,7 +314,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   }
   expect(Math.sin(PI)).toBeCloseTo(0, 12);
   expect(Math.sin(PI / 2) + Math.sin(PI / 2)).toBe(2);
-  expect(correctText('equal to sin(x+h)')).toBe('sin x cos(h) + cos x sin(h)');
+  expect(correctText('equal to sin(x+h)')).toBe('sin(x) cos(h) + cos(x) sin(h)');
   // d/dx e^(-x) = -e^(-x)
   for (const x of [0.3, 1.1]) expect(D((t) => Math.exp(-t), x)).toBeCloseTo(-Math.exp(-x), 7);
   expect(correctText('derivative of y=e^(-x)')).toBe('-e^(-x)');
@@ -339,7 +340,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   for (const x of [-1.2, -0.785, -0.3, 0.2, 0.9, 1.4]) expect(D(Math.tan, x)).toBeGreaterThan(0);
   expect(Math.tan(-PI / 4)).toBeCloseTo(-1, 12);
   expect(D(Math.tan, -PI / 4)).toBeCloseTo(2, 6);
-  expect(correctText('never negative')).toBe('The gradient is 1/cos^2x, which is positive wherever it exists');
+  expect(correctText('never negative')).toBe('The gradient is 1/cos^2(x), which is positive wherever it exists');
   // e^2 is a constant of about 7.39
   expect(D(() => E ** 2, 1.3)).toBe(0);
   expect(E ** 2).toBeCloseTo(7.39, 2);
@@ -372,7 +373,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // Eli: cos(2 degrees) = 0.9994 and cos(2 radians) = -0.416
   expect(Math.cos(2 * RAD).toFixed(4)).toBe('0.9994');
   expect(Math.cos(2).toFixed(3)).toBe('-0.416');
-  expect(correctText('Eli says')).toBe('His calculator was in degree mode. In radians cos 2 = -0.416');
+  expect(correctText('Eli says')).toBe('His calculator was in degree mode. In radians cos(2) = -0.416');
   // Fay: tan 2x differentiates to 2 sec^2(2x)
   for (const x of [0.2, 0.5]) expect(D((t) => Math.tan(2 * t), x)).toBeCloseTo(2 * sec(2 * x) ** 2, 5);
   expect(correctText('Fay says')).toBe('She left out the factor k = 2. The answer is 2 sec^2(2x)');
@@ -564,12 +565,12 @@ test('the answer checker accepts the usual typings and refuses the slips', async
   ok('Find the equation of the tangent to the curve y=tan(frac(x, 4))', ['y=0.5x+1-pi/2', 'x/2+1-pi/2', '(1/2)x-pi/2+1', '1/2x+1-pi/2', 'x/2+1-&pi;/2'.replace('&pi;', '\u03c0')], ['x/2+1', 'x/2-pi/2', 'x/2-0.571']);
   ok('Find the equation of the tangent to the curve y=e^(2x)-7e^x+12', ['y=-5x+6', '-5x+6', '6-5x', 'y = -5x + 6'], ['y=5x+6', '-5x']);
   ok('in the form R sin(x+alpha)', ['5 or 0.927', '5, 0.927', '0.927 and 5', '5 0.927', 'R=5 and alpha=0.9273'], ['5 or 0.644']);
-  ok('y=3 sin x+4 cos x, for 0<=x<=2*pi. Find', ['3cosx-4sin(x)', '-4sinx+3cos(x)', '3cos(x)-4sinx'], ['3cosx+4sinx']);
-  ok('Let f(x)=sin x+cos x', ['pi/4 or 5pi/4', '\u03c0/4, 5\u03c0/4', 'pi/4 and 5pi/4', '5pi/4,pi/4'], ['pi/4', '3pi/4 or 7pi/4']);
+  ok('y=3 sin(x)+4 cos(x), for 0<=x<=2*pi. Find', ['3cosx-4sin(x)', '-4sinx+3cos(x)', '3cos(x)-4sinx'], ['3cosx+4sinx']);
+  ok('Let f(x)=sin(x)+cos(x)', ['pi/4 or 5pi/4', '\u03c0/4, 5\u03c0/4', 'pi/4 and 5pi/4', '5pi/4,pi/4'], ['pi/4', '3pi/4 or 7pi/4']);
   ok('Differentiate y=tan(5x)', ['5sec^2(5x)', '5/cos^2(5x)', '5sec\u00b2(5x)'], ['sec^2(5x)', '5sec(5x)']);
   ok('y=x^2-8 ln x, for x>0, has a point', ['2', 'x=2'], ['-2 or 2', '4']);
   ok('Find the gradient of y=2^x at x=0, to 3', ['0.693'], ['1', '0.301']);
-  ok('Find the gradient of y=5 sin x at x=2.5', ['-4.01'], ['4.01', '5']);
+  ok('Find the gradient of y=5 sin(x) at x=2.5', ['-4.01'], ['4.01', '5']);
   // the checker does not know ^ in an exponent without brackets: the page tells students to bracket it, and the keys never use e^2x
   expect(SOURCE).not.toMatch(/data-answers="[^"]*e\^\d+x/);
 });
@@ -752,7 +753,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).toMatch(/R sin\(x\+alpha\)/);
   expect(SOURCE).toMatch(/Find the equation of the tangent/);
   // each lesson names the conditions of its rule
-  for (const re of [/any constant k/i, /a>0/, /x>0/, /k>0/, /cos x != 0/, /x in radians|for x in radians/]) expect(SOURCE, String(re)).toMatch(re);
+  for (const re of [/any constant k/i, /a>0/, /x>0/, /k>0/, /cos\(x\) != 0/, /x in radians|for x in radians/]) expect(SOURCE, String(re)).toMatch(re);
   expect(SOURCE).not.toMatch(/\b(always|every|all) (exam )?boards?\b/i);
   // no worked example keys: no keyed number of an exam question is a worked example's result
   expect(SOURCE).toContain('Differentiating standard functions');
@@ -851,7 +852,7 @@ test('the review wording is on the page', async () => {
   expect(SOURCE.match(/Among the curves/g)?.length).toBeGreaterThanOrEqual(3);
   expect(SOURCE).toContain('Edexcel&rsquo;s specification says you are expected to know this result.');
   expect(SOURCE).toContain('The second limit follows exactly from the first');
-  expect(SOURCE).toContain('with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos(h)-sin x sin(h)}');
+  expect(SOURCE).toContain('with {m:f(x)=cos(x)}. Use {m:cos(x+h)=cos(x) cos(h)-sin(x) sin(h)}');
   expect(SOURCE).toContain('Type only the answer, without dy/dx = in front.');
   expect(SOURCE).toContain('In every rule for sine, cosine and tangent on this page, x is in radians.');
   expect(SOURCE).toContain('The rules for sine, cosine and tangent all rest on');
@@ -869,4 +870,14 @@ test('the review wording is on the page', async () => {
   expect(f(top)).toBeGreaterThan(0.7);
   // the second limit follows from the first
   for (const h of [0.3, 1.1]) expect((Math.cos(h) - 1) / h).toBeCloseTo(-Math.sin(h / 2) * (Math.sin(h / 2) / (h / 2)), 12);
+});
+
+// Brackets on every trig function (spec 3.3, B5): the page source and every figure's text write each sin, cos, tan, sec, cosec, cot,
+// arcsin, arccos and arctan with its angle in brackets, so 3 sin(x) cos(x) is never misread.
+test('every trig function on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/differentiation-standard.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
