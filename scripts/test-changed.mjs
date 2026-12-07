@@ -12,10 +12,16 @@
 // Only one run at a time per checkout family: a lock in the shared .git folder makes a second run wait (two runs
 // on one port killed each other, and two runs at once overload the laptop). The lock records its owner's process id,
 // so a lock left by a killed run is taken over at once (scripts/test-lock.mjs).
+// It also waits while a Playwright run started by hand is going in this same worktree (test/support/global-setup.ts
+// holds a lock for the length of a run), and it runs once per branch tip: when this exact commit and uncommitted state
+// has already passed (a marker under node_modules/.cache, scripts/test-run-state.mjs), it says so and stops, so the
+// Stop hook does not repeat a 10 minute run after every reply.
 import { spawnSync, execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { testScopeFor } from './test-scope.mjs';
-import { releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
+import { isLockAbandoned, releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
+import { fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
 
 const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
 const lockDir = join(gitCommonDir, 'wm-test-lock');
@@ -30,6 +36,15 @@ for (;;) {
 process.on('exit', () => releaseLock(lockDir));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
 
+// A Playwright run started by hand in this worktree has its own lock: wait for it too.
+const worktreeRoot = join(import.meta.dirname, '..');
+const playwrightRunLockDir = playwrightRunLockDirFor(worktreeRoot);
+while (existsSync(playwrightRunLockDir) && !isLockAbandoned(playwrightRunLockDir)) {
+  if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: a Playwright run in this worktree went on for 30 minutes.'); process.exit(1); }
+  console.log('test:changed: a Playwright run is going in this worktree; waiting for it to finish.');
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+}
+
 const files = (process.env.MW_CHANGED_FILES ?? '').split('\n').map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
 const sh = (cmd) => {
   console.log(`> ${cmd}`);
@@ -40,17 +55,27 @@ const sh = (cmd) => {
 
 const scope = testScopeFor(files);
 const filters = Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [];
-if (!files.length) {
-  console.log('test:changed: no list of changed files, running the full suite.');
-  sh('npm test');
-} else if (scope.course === 'docs') {
+// No list of changed files means the full suite, so that is the scope the marker records.
+const course = files.length ? scope.course : 'all';
+if (course === 'docs') {
   console.log('test:changed: only docs changed, no tests to run.');
-} else if (scope.course !== 'all') {
-  console.log(`test:changed: only ${scope.course} files changed, running ${filters.join(' ')}.`);
+  process.exit(0);
+}
+
+const markerPath = passedMarkerPathFor(worktreeRoot);
+const fingerprint = fingerprintWorkTree(worktreeRoot);
+if (hasAlreadyPassed(markerPath, fingerprint, course)) {
+  console.log(`test:changed: this exact commit and working tree already passed (${course} scope); not running again.`);
+  process.exit(0);
+}
+
+if (course === 'all') {
+  console.log(files.length ? 'test:changed: running the full suite.' : 'test:changed: no list of changed files, running the full suite.');
+  sh('npm test');
+} else {
+  console.log(`test:changed: only ${course} files changed, running ${filters.join(' ')}.`);
   sh('node scripts/build.mjs');
   sh(`node --test ${scope.unitTests}`);
   sh(`npx playwright test ${filters.join(' ')}`);
-} else {
-  console.log('test:changed: running the full suite.');
-  sh('npm test');
 }
+recordPassed(markerPath, fingerprint, course);

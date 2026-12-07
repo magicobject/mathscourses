@@ -24,6 +24,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   // list for people; timing-reporter keeps a history of run times in test-timings/ (not committed) to find slow specs.
+  globalSetup: './test/support/global-setup.ts', // one run at a time in this worktree
   reporter: [['list'], ['./test/support/timing-reporter.ts']],
   use: {
     baseURL: `http://localhost:${PORT}`,
