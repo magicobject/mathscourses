@@ -54,7 +54,7 @@ export const FIGURES = {
     mark(st, { name: 'A', at: point, text: 'A' });
     mark(st, { name: 'R', at: along(point, direction, steps), text: 'R' });
     return finish(st, {
-      title: 'A line through the point A in the direction d, and the point R one step along it',
+      title: 'A line through the point A in the direction b, and the point R one step along it',
       desc: 'Three axes meet at the origin O, (0, 0, 0). A dashed arrow a goes from O to the point A at (1, 1, 1). A solid line l passes through A and points up and to the right, with a step of 1 along the x-axis, 2 along the y-axis and 1 up. The point R, at (2, 3, 2), is one such step from A along the line.',
     });
   },
