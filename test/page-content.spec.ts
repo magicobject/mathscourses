@@ -19,7 +19,7 @@ for (const page of PAGES) {
 }
 
 // The home page's hero lists every course, so a visitor can reach each course hub from the first screen.
-test('the home page hero links to each of the four course hubs, and says Further Pure is coming soon', async ({ page }) => {
+test('the home page hero links to each of the four course hubs, and says Further Pure is in progress', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('section.hero');
   await expect(hero.locator('a[href="courses/ks2/"]')).toHaveText('KS2 Maths Missions, Years 3 to 6');
@@ -27,7 +27,7 @@ test('the home page hero links to each of the four course hubs, and says Further
   await expect(hero.locator('a[href="courses/gcse/"]')).toHaveText('GCSE Maths Course');
   await expect(hero.locator('a[href="courses/a-level/"]')).toHaveText('A-level Pure Maths, Years 1 and 2');
   await expect(hero.locator('a', { hasText: 'Further Pure' })).toHaveCount(0);
-  await expect(hero.locator('li', { hasText: 'Further Pure Maths (coming soon)' })).toHaveCount(1);
+  await expect(hero.locator('li', { hasText: 'Further Pure Maths (in progress)' })).toHaveCount(1);
 });
 
 // There is no /updates page and no build number any more (they caused constant merge conflicts).
