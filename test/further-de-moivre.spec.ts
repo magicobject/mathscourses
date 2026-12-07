@@ -72,9 +72,9 @@ test.describe('the de Moivre page marks answers as it promises', () => {
 
   test('a multiple-choice option explains itself, then the right one is marked', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Which of these is equal to' }).first();
-    await q.locator('.mc button').nth(1).click();
+    await q.locator('.mc button[data-letter="B"]').click();
     await expect(q.locator('.q-feedback.oops')).toContainText('Take theta equal to pi over 4');
-    await q.locator('.mc button').nth(0).click();
+    await q.locator('.mc button[data-letter="A"]').click();
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -167,7 +167,7 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Which of these is equal to' }).first();
-      await q.locator('.mc button').nth(1).click();
+      await q.locator('.mc button[data-letter="B"]').click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();
       await proof.getByRole('button', { name: /show me the mark scheme/ }).click();
       expect(await violations(page), `${scheme}: wrong option and a mark scheme`).toEqual([]);
