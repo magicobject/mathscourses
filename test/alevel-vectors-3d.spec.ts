@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Vectors in three dimensions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (vectors added, scaled and measured; a missing part
@@ -553,8 +554,8 @@ test('the general rules on the page are true, and each rule sentence is on the p
     'Take both roots: a missing part can be positive or negative.',
     'Take a non-zero vector a and call its angle with the positive x-axis alpha, where alpha is between 0deg and 180deg.',
     'For a non-zero vector a=x i+y j+z k:',
-    'If x is negative, cos alpha is negative, so alpha is more than 90deg.',
-    'For any non-zero vector, the three squares cos^2 alpha, cos^2 beta and cos^2 gamma for the angles with the three axes add to 1.',
+    'If x is negative, cos(alpha) is negative, so alpha is more than 90deg.',
+    'For any non-zero vector, the three squares cos^2(alpha), cos^2(beta) and cos^2(gamma) for the angles with the three axes add to 1.',
     'OCR A does not ask for the direction of a three-dimensional vector',
   ]) expect(text, s).toContain(s);
   expect(SOURCE).not.toMatch(/\b(?:every|always)\b[^.]*\bparallelogram\b/);
@@ -1142,4 +1143,14 @@ test('every edge and arrow that is hidden behind its solid is dashed, and every 
   }
   expect(checked).toBeGreaterThan(25);
   expect(dashed).toBe(3 + 3 + 3); // the cuboids: CB, CG and the arrow c. the pyramid: VO and the arrows a and c
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and the figures' text write each sin, cos, tan, sec,
+// cosec, cot and their arc forms with its angle in brackets, so cos(alpha) and tan(theta) are never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/vectors-3d.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
