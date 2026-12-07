@@ -81,7 +81,7 @@ const staircaseDiagram = () => iterationDiagram({
 const cobwebDiagram = () => iterationDiagram({
   id: 'tf-cobweb-diagram', g: Math.cos, max: 1.2, x0: 0.2, steps: 5, fixed: 0.7391, fixedLabel: 'fixed point',
   gLabel: 'solid: y = g(x)    dashed: y = x',
-  title: 'A cobweb diagram', desc: 'The falling curve y equals cos x, solid, and the dashed line y equals x. A path starts at x0 on the x-axis, goes up to the curve, across to the line, down to the curve, across to the line and so on. The path spirals in towards the point where the curve meets the line, the fixed point, going alternately either side of it.',
+  title: 'A cobweb diagram', desc: 'The falling curve y equals cos(x), solid, and the dashed line y equals x. A path starts at x0 on the x-axis, goes up to the curve, across to the line, down to the curve, across to the line and so on. The path spirals in towards the point where the curve meets the line, the fixed point, going alternately either side of it.',
 });
 
 const divergentDiagram = () => iterationDiagram({
@@ -99,7 +99,7 @@ function fixedPointGraph() {
   p.point(L, L, { label: 'fixed point', dx: 12, dy: -14, cls: 'small' });
   p.text(L, 0, 'x = 0.739', { cls: 'small alt', dy: 34 });
   p.note(200, p.Y(0) + 62, 'solid: y = g(x)    dashed: y = x', { cls: 'small', anchor: 'middle' });
-  return p.svg({ id: 'tf-fixed-point', title: 'A fixed point', desc: 'The curve y equals cos x, solid, and the dashed line y equals x. They cross at one point, about (0.739, 0.739), marked with a dot and a dashed drop line to the x-axis. At that point g(x) equals x.', cls: TERM });
+  return p.svg({ id: 'tf-fixed-point', title: 'A fixed point', desc: 'The curve y equals cos(x), solid, and the dashed line y equals x. They cross at one point, about (0.739, 0.739), marked with a dot and a dashed drop line to the x-axis. At that point g(x) equals x.', cls: TERM });
 }
 
 function convergentSequenceGraph() {
