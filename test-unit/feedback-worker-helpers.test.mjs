@@ -148,6 +148,8 @@ test('a ticket names its form: a contact ticket is refused by the note route and
   assert.equal(await checkTicket(contactTicket, 'key-one', undefined, issuedAt + 5000, 'contact'), 'ok');
   const relabelled = contactTicket.replace('.contact.', '.feedback.');
   assert.equal(await checkTicket(relabelled, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'invalid', 'the form name is signed');
+  const leadingZero = feedbackTicket.replace('.feedback.', '.feedback.0');
+  assert.equal(await checkTicket(leadingZero, 'key-one', undefined, issuedAt + 5000, 'feedback'), 'invalid', 'one spelling per ticket');
 });
 
 test('a ticket in the old shape is never accepted: ours is "too old" (the page fetches a new one), a forged one is invalid', async () => {

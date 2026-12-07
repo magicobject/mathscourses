@@ -65,14 +65,15 @@ export async function checkTicket(
 
   // A ticket in the old shape (no form named), signed by our key, was handed out before this change: answer "too old"
   // so the page fetches a new one and the visitor's note is not lost. Nothing in the old shape is ever accepted.
-  const oldShape = /^v1\.(\d{1,15})\.([0-9a-f]{64})$/.exec(ticket);
+  const oldShape = /^v1\.(0|[1-9]\d{0,14})\.([0-9a-f]{64})$/.exec(ticket);
   if (oldShape) {
     const oldSignature = fromHex(oldShape[2] ?? '');
     if (oldSignature === undefined) return 'invalid';
     return (await signedByAnyKey(oldSignature, `${TICKET_PREFIX}.${Number(oldShape[1])}`, keys)) ? 'tooOld' : 'invalid';
   }
 
-  const match = /^v1\.(feedback|contact)\.(\d{1,15})\.([0-9a-f]{64})$/.exec(ticket);
+  // The time is written exactly as issueTicket writes it (no leading zeros), so one ticket has only one spelling.
+  const match = /^v1\.(feedback|contact)\.(0|[1-9]\d{0,14})\.([0-9a-f]{64})$/.exec(ticket);
   if (!match) return 'invalid';
   if (match[1] !== purpose) return 'invalid';
   const issuedMs = Number(match[2]);

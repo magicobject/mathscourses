@@ -165,6 +165,16 @@ test('after a key rotation the previous key still works for the overlap, then no
   assert.equal(fakes.sent.length, 1, 'refused once the previous key is removed');
 });
 
+test('a ticket handed out before tickets named their form gets 409, so the page fetches a new one; nothing is sent', async () => {
+  const fakes = makeFakes();
+  const body = `v1.${fakes.clock.nowMs - 5000}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(TEST_SETTINGS.ticketKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signature = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body)))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  const response = await sendNote(fakes, {}, { ticket: `${body}.${signature}` });
+  assert.equal(response.status, 409);
+  assert.equal(fakes.sent.length, 0);
+});
+
 test('the per-address burst limit refuses with 429 and a different address is not affected (AC15)', async () => {
   const fakes = makeFakes();
   fakes.behaviour.feedbackLimiter = 'deny';
