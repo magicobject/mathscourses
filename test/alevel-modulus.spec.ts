@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { plainExpect } from './support/plain-expect';
 
 // Checks for the Modulus page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (an equation by scanning for the places where the two sides
@@ -556,6 +557,7 @@ test('every calculation {m:a=b=c} on the page is right', () => {
 });
 
 test('the lesson examples on distance, graphs, equations and functions are right', () => {
+  const expect = plainExpect; // thousands of checks in loops: see plain-expect.ts
   // lesson 1
   expect([A(-7), A(2 - 9), 5 - A(3 - 8)]).toEqual([7, 7, 0]);
   expect([A(4 - -3), A(-3 - 4)]).toEqual([7, 7]);
@@ -655,6 +657,7 @@ test('the lesson examples on distance, graphs, equations and functions are right
 });
 
 test('the general rules on the page are pinned with the maths behind them', () => {
+  const expect = plainExpect; // thousands of checks in loops: see plain-expect.ts
   const text = plain(SOURCE);
   // |x| = x for x >= 0 and -x for x < 0, and is never negative
   for (const x of GRID) { expect(A(x)).toBeCloseTo(x >= 0 ? x : -x, 12); expect(A(x)).toBeGreaterThanOrEqual(0); }

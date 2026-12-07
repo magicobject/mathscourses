@@ -55,7 +55,7 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 4. **Phone calculator sheet** covers the answer box while open. Accept, or move the icon into the Check row on phones (bigger change)?
 5. **Ellipse in `parametric`** is labelled Extra (no board names it). Keep?
 6. **Lesson 8 in `modulus`** (two moduli, squaring) is OCR-only. It is labelled "Extra for AQA and Edexcel". Keep?
-7. **`gate` as a required status check on `main`.** Pre-authorised (it only tightens security), not yet done. One setting; do at the end of Year 2.
+7. ~~**`gate` as a required status check on `main`.**~~ **Done (7 Dec 2026):** a ruleset "main: gate must pass" was added; repo admins may bypass it (the owner's decision).
 
 ## 3. Answer checker (`public/js/book-answer.mjs`)
 
@@ -89,10 +89,10 @@ Work, from `docs/further-pure-plan.md` (14 batches, 62 topics):
 Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md). Proposed order:
 
 1. **Stop the shared-list conflicts** (done 3 Dec 2026): `ALEVEL_TOPICS` and a topic's live status are now derived (`status` comes from the page file existing; `test/support/alevel-pages.ts` reads `src/book/alevel/topics.mjs`), and `FIGURES_CHECKED` became `FIGURES_NOT_YET_CHECKED` in `test/alevel-layout.spec.ts` (a list that only shrinks). A new A-level topic PR no longer edits any shared list.
-2. **Stop running the full suite in the Stop hook for every dirty worktree** and in every agent, or make it run once per branch tip.
+2. ~~**Stop running the full suite in the Stop hook for every dirty worktree** and in every agent, or make it run once per branch tip.~~ **Done (7 Dec 2026, `claude/test-suite-health`):** `scripts/test-changed.mjs` skips when this exact commit and working tree already passed (a marker under `node_modules/.cache`, `scripts/test-run-state.mjs`), and waits while a Playwright run is going in the same worktree (`test/support/global-setup.ts` holds a per-worktree lock; a second hand-started run stops with a message).
 3. **Make `npm test` build once, not twice** (already done in #190: `playwright.config.ts` skips its own build when run from `npm test` or `test:changed`; a bare `npx playwright test` still builds first).
-4. **Fix the two heaviest tests** (`alevel-modulus` brute-force tests) and the glossary axe checks.
-5. **Cap Playwright workers** and add a "quick" and a "full" script.
+4. ~~**Fix the two heaviest tests** (`alevel-modulus` brute-force tests) and the glossary axe checks.~~ **Done (7 Dec 2026):** the two tests took 54.7 s and 1.7 min alone because tens of thousands of Playwright `expect` calls in loops each send a message to the runner (only about 6 s of the 95 s was computing). They now use `plainExpect` (`test/support/plain-expect.ts`, Node assertions), every case still checked: 1.0 s and 1.1 s. The glossary axe checks already had their own 150 s timeout (`accessibility.spec.ts`).
+5. ~~**Cap Playwright workers** and add a "quick" and a "full" script.~~ **Done (7 Dec 2026):** 4 workers locally (CI unchanged); `npm run test:quick` (unit tests plus six sitewide specs) beside the full `npm test`.
 6. Flaky under load: **partly done (5 Dec 2026, `claude/harden-flaky-tests`).** Done: `gcse-lessons.spec.ts` (the checks that only read the built HTML, namely every link and #anchor, heading order, the slips and noindex/title, moved into `test-unit/lessons-built-pages.test.mjs`; the ones that need a browser, namely third-party requests and printing to A4, are split into 12 and 16 parts, one test each); `book.spec.ts` (link crawl, heading order and console-error loops split into 8 parts each); `page-feedback.spec.ts` (the three-box personal-details test is now one test per box); `alevel-calculator.spec.ts` (the phone sheet test polls for the settled layout). Helper: `test/support/chunks.ts` (`inChunks`). Rule for new specs: no test loops over every page; use `inChunks`, or read the built HTML in Node. Still to do: axe timeouts (glossary pages need their own timeout) and the `config.webServer` 90 s start-up.
 7. The hand-kept `?m=` cache-bust numbers in `book.mjs` and `book-blanks.mjs` conflict whenever two PRs touch the engine; make the token automatic (a build hash).
 8. **Done here (5 Dec 2026):** merged worktrees and local branches removed. Clean up the merged agent worktrees under `.claude/worktrees` (about 40 folders) and the stale local branches; `.claude/worktrees` is large and every folder holds its own `node_modules`.

@@ -6,10 +6,10 @@ import { defineConfig, devices } from '@playwright/test';
 const folderPort = 4200 + ([...__dirname].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 700);
 const PORT = Number(process.env.WM_TEST_PORT ?? folderPort);
 
-// Build once per run: `npm test` (npm_lifecycle_event "test") and `test:changed` (WM_ALREADY_BUILT) build before the
+// Build once per run: `npm test` and `npm run test:quick` (npm_lifecycle_event) and `test:changed` (WM_ALREADY_BUILT) build before the
 // unit tests, which read the built pages, so the server must not build a second time. Run on its own
 // (`npx playwright test`), the server still builds first.
-const hasJustBuilt = process.env.npm_lifecycle_event === 'test' || process.env.WM_ALREADY_BUILT === '1';
+const hasJustBuilt = ['test', 'test:quick'].includes(process.env.npm_lifecycle_event ?? '') || process.env.WM_ALREADY_BUILT === '1';
 const serverCommand = 'node node_modules/tsx/dist/cli.mjs test/support/static-server.ts';
 
 export default defineConfig({
@@ -17,9 +17,14 @@ export default defineConfig({
   // The book has grown to over a hundred pages, and a few checks visit all of them: allow for a busy machine.
   timeout: 90_000,
   fullyParallel: true,
+  // Four workers on a developer laptop: the default (half the cores, 8 here) puts 8 Chromium processes, about 3 to 4 GB, in
+  // one run, and several runs at once (agents, the Stop hook) then time out. CI keeps Playwright's default and shards instead.
+  // `--workers=N` on the command line still overrides this.
+  workers: process.env.CI ? undefined : 4,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   // list for people; timing-reporter keeps a history of run times in test-timings/ (not committed) to find slow specs.
+  globalSetup: './test/support/global-setup.ts', // one run at a time in this worktree
   reporter: [['list'], ['./test/support/timing-reporter.ts']],
   use: {
     baseURL: `http://localhost:${PORT}`,

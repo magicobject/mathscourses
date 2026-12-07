@@ -8,7 +8,8 @@ Free online maths courses (KS2, KS3, GCSE and a hidden A-level preview), with a 
 npm ci            # install exactly what package-lock.json says
 npm run build     # generate public/*.html, robots.txt and _headers from templates/, src/ and site.config.mjs
 npm run serve     # serve public/ locally at http://localhost:4173
-npm test          # build, run the unit tests, then the Playwright suite
+npm test          # build, run the unit tests, then the whole Playwright suite (the full gate, before any push)
+npm run test:quick  # build, the unit tests and a sitewide browser smoke test (nav, footer, 404, page content, no third-party requests, contact): a few minutes, not a replacement for npm test
 ```
 
 ## How the build works
