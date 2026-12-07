@@ -832,12 +832,13 @@ function functionKeyIsStated(workedText: string, key: string): boolean {
   const text = workedText.toLowerCase().replace(/\*/g, '');
   const pattern = [...key.toLowerCase().replace(/\*/g, '')].map((ch) => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*');
   const before = String.raw`(?<![a-z0-9(])(?<![0-9^)(]\s*)`;
-  const after = String.raw`(?!\s*(?:[*(^0-9]|sin|cos|tan|sec|cot|ln|sqrt|e\^|pi))`;
+  // A function name excuses the key only when it is not the start of a prose word (single, tangent, second, piece).
+  const after = String.raw`(?!\s*(?:[*(^0-9]|e\^|(?:sin|cos|tan|sec|cosec|cot|ln|sqrt|pi)(?![a-z]{2})))`;
   return new RegExp(`${before}${pattern}${after}`).test(text);
 }
 
 test('the worked-example key check catches a stated function answer, and not a factor of a longer expression', () => {
-  for (const stated of ['so f(x) = 14cos(7x).', 'the derivative is 14cos(7x).', 'so f(x)=14cos(7x) when x is zero.', 'the answer is 3cos(x)-4sin(x).', 'so y = 3cos(x)-4sin(x) here.']) {
+  for (const stated of ['so f(x) = 14cos(7x).', 'the derivative is 14cos(7x).', 'so f(x)=14cos(7x) when x is zero.', 'the answer is 3cos(x)-4sin(x).', 'so y = 3cos(x)-4sin(x) here.', 'so f(x)=14cos(7x) second step.']) {
     expect(functionKeyIsStated(stated, stated.includes('14') ? '14cos(7x)' : '3cos(x)-4sin(x)'), stated).toBe(true);
   }
   for (const factor of ['2sin(x)cos(x)', '2sin(x) cos(x)', 'cos(x) sin(x)', 'cos(x)*2', '3cos(x)^2', 'frac(d, dx)(cos(x))=-sin(x)']) expect(functionKeyIsStated(factor, 'cos(x)'), factor).toBe(false);
