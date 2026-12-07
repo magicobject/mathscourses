@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Integration by parts page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own integrand: an indefinite integral is right when ITS derivative
@@ -160,10 +161,10 @@ const CASES: Case[] = [
   num('int(1, 4) ln x dx', I(ln, 1, 4), [N('8ln2-4', 8 * ln(2) - 4, /only the upper limit/), N('4ln4-3', 4 * ln(4) - 3, /ln 4 in it/), N('2.55', 2.55, /decimal value/)]),
   // lesson 4
   anti('int() x^2 e^(3x) dx', (x) => x * x * exp(3 * x), X2, [S('(1/27)e^(3x)(9x^2-6x+2)', (x) => exp(3 * x) * (9 * x * x - 6 * x + 2) / 27, NOCS, { noC: true }), S('(1/3)x^2e^(3x)-(2/9)xe^(3x)-(2/27)e^(3x)+c', (x) => x * x * exp(3 * x) / 3 - 2 * x * exp(3 * x) / 9 - 2 * exp(3 * x) / 27, /brackets/)]),
-  anti('int() x^2 cos x dx', (x) => x * x * Math.cos(x), X3, [S('x^2sin(x)+2xcos(x)-2sin(x)', (x) => x * x * Math.sin(x) + 2 * x * Math.cos(x) - 2 * Math.sin(x), NOCS, { noC: true }), S('x^2sin(x)+2xcos(x)+2sin(x)+c', (x) => x * x * Math.sin(x) + 2 * x * Math.cos(x) + 2 * Math.sin(x), /brackets/)]),
+  anti('int() x^2 cos(x) dx', (x) => x * x * Math.cos(x), X3, [S('x^2sin(x)+2xcos(x)-2sin(x)', (x) => x * x * Math.sin(x) + 2 * x * Math.cos(x) - 2 * Math.sin(x), NOCS, { noC: true }), S('x^2sin(x)+2xcos(x)+2sin(x)+c', (x) => x * x * Math.sin(x) + 2 * x * Math.cos(x) + 2 * Math.sin(x), /brackets/)]),
   anti('int() x^3 e^x dx', (x) => x ** 3 * exp(x), X3, [S('e^x(x^3-3x^2+6x-6)', (x) => exp(x) * (x ** 3 - 3 * x * x + 6 * x - 6), NOCS, { noC: true }), S('e^x(x^3+3x^2+6x+6)+c', (x) => exp(x) * (x ** 3 + 3 * x * x + 6 * x + 6), /signs should alternate/)]),
   // lesson 5
-  num('int(0, pi) x cos x dx', I((x) => x * Math.cos(x), 0, PI), [N('2', 2, /added the new integral/), N('0', 0, /left out the new integral/)]),
+  num('int(0, pi) x cos(x) dx', I((x) => x * Math.cos(x), 0, PI), [N('2', 2, /added the new integral/), N('0', 0, /left out the new integral/)]),
   num('int(1, 2) frac(ln x, x^2) dx', I((x) => ln(x) / (x * x), 1, 2), [N('-ln(2)/2', -ln(2) / 2, /left out the new integral/), N('-(1+ln(2))/2', -(1 + ln(2)) / 2, /sign of the new integral/)]),
   num('int(0, ln 2) x e^x dx', I((x) => x * exp(x), 0, ln(2)), [N('2ln2-2', 2 * ln(2) - 2, /only the upper limit/), N('ln2', ln(2), /e\^\(ln 2\)/)]),
   // lesson 6
@@ -174,7 +175,7 @@ const CASES: Case[] = [
   fnc('x^2 ln x-frac(x^2, 2)', (x) => 2 * x * ln(x), X3, [S('2xln(x)+x', (x) => 2 * x * ln(x) + x, /did not differentiate the second term/)]),
   fnc('(x-1) e^(2x)+c', (x) => (2 * x - 1) * exp(2 * x), X3, [S('e^(2x)', (x) => exp(2 * x), /only the bracket/), S('2(x-1)e^(2x)', (x) => 2 * (x - 1) * exp(2 * x), /only e\^\(2x\)/)]),
   // mixed review
-  anti('int() (x+1) sin x dx', (x) => (x + 1) * Math.sin(x), X3, [S('-(x+1)cos(x)+sin(x)', (x) => -(x + 1) * Math.cos(x) + Math.sin(x), NOCS, { noC: true }), S('-(x+1)cos(x)-sin(x)+c', (x) => -(x + 1) * Math.cos(x) - Math.sin(x), /lost a sign/)]),
+  anti('int() (x+1) sin(x) dx', (x) => (x + 1) * Math.sin(x), X3, [S('-(x+1)cos(x)+sin(x)', (x) => -(x + 1) * Math.cos(x) + Math.sin(x), NOCS, { noC: true }), S('-(x+1)cos(x)-sin(x)+c', (x) => -(x + 1) * Math.cos(x) - Math.sin(x), /lost a sign/)]),
   anti('int() x^2 e^(-2x) dx', (x) => x * x * exp(-2 * x), X3, [S('-(1/4)e^(-2x)(2x^2+2x+1)', (x) => -exp(-2 * x) * (2 * x * x + 2 * x + 1) / 4, NOCS, { noC: true }), S('-(1/2)x^2e^(-2x)+(1/2)xe^(-2x)+(1/4)e^(-2x)+c', (x) => -x * x * exp(-2 * x) / 2 + x * exp(-2 * x) / 2 + exp(-2 * x) / 4, /lost a sign in round 1/)]),
   num('int(1, e) (ln x)^2 dx', I((x) => ln(x) ** 2, 1, E), [N('e', E, /only the upper limit/), N('2-e', 2 - E, /wrong way round/)]),
   anti('int() x e^(frac(x, 2)) dx', (x) => x * exp(x / 2), X3, [S('2xe^(x/2)-4e^(x/2)', (x) => 2 * x * exp(x / 2) - 4 * exp(x / 2), NOCS, { noC: true }), S('2xe^(x/2)-2e^(x/2)+c', (x) => 2 * x * exp(x / 2) - 2 * exp(x / 2), /dropped the factor 2/), S('(1/2)xe^(x/2)-(1/4)e^(x/2)+c', (x) => x * exp(x / 2) / 2 - exp(x / 2) / 4, /divided by 2 instead of multiplying/)]),
@@ -329,7 +330,7 @@ const MC: { find: string; correct: string; check: () => void }[] = [
     for (const x of [0.3, 0.9, 1.4]) expect(D((t) => exp(t * t) / 2, x)).toBeCloseTo(x * exp(x * x), 5);
     expect(D((x) => x * x, 1.1)).toBeCloseTo(2.2, 6);
   } },
-  { find: 'Which function has the derivative', correct: 'x sin x + cos x', check: () => {
+  { find: 'Which function has the derivative', correct: 'x sin(x) + cos(x)', check: () => {
     for (const x of [0.4, 1.3, 2.6]) {
       expect(D((t) => t * Math.sin(t) + Math.cos(t), x)).toBeCloseTo(x * Math.cos(x), 5);
       expect(D((t) => t * Math.sin(t) - Math.cos(t), x)).toBeCloseTo(x * Math.cos(x) + 2 * Math.sin(x), 5); // "another 2 sin x"
@@ -342,7 +343,7 @@ const MC: { find: string; correct: string; check: () => void }[] = [
       expect(D((t) => t * exp(t) - exp(t), x)).toBeCloseTo(x * exp(x), 5);
     }
   } },
-  { find: 'Cara says', correct: 'She lost a sign: the new integral is minus (minus cos x), which is plus sin x', check: () => {
+  { find: 'Cara says', correct: 'She lost a sign: the new integral is minus (minus cos(x)), which is plus sin(x)', check: () => {
     for (const x of [0.4, 1.3, 2.2]) {
       expect(D((t) => -t * Math.cos(t) + Math.sin(t), x)).toBeCloseTo(x * Math.sin(x), 5);
       expect(D((t) => -t * Math.cos(t) - Math.sin(t), x)).toBeCloseTo(x * Math.sin(x) - 2 * Math.cos(x), 5);
@@ -385,7 +386,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
 // Each answer a worked example states: the text as it is on the page, the typed form of it, and the integrand it must differentiate to.
 const WORKED: { src: string; typed: string; f: Fn }[] = [
   { src: '{m:x e^x-e^x+c}', typed: 'xe^x-e^x', f: (x) => x * exp(x) },
-  { src: '{m:x sin x+cos x+c}', typed: 'xsin(x)+cos(x)', f: (x) => x * Math.cos(x) },
+  { src: '{m:x sin(x)+cos(x)+c}', typed: 'xsin(x)+cos(x)', f: (x) => x * Math.cos(x) },
   { src: '{m:frac(1, 2) x e^(2x)-frac(1, 4) e^(2x)+c}', typed: '(1/2)xe^(2x)-(1/4)e^(2x)', f: (x) => x * exp(2 * x) },
   { src: '{m:frac(1, 2) x^2 ln x-frac(1, 4) x^2+c}', typed: '(1/2)x^2ln(x)-(1/4)x^2', f: (x) => x * ln(x) },
   { src: '{m:frac(1, 3) x^3 ln x-frac(1, 9) x^3+c}', typed: '(1/3)x^3ln(x)-(1/9)x^3', f: (x) => x * x * ln(x) },
@@ -395,7 +396,7 @@ const WORKED: { src: string; typed: string; f: Fn }[] = [
   { src: '{m:x ln(2x)-x+c}', typed: 'xln(2x)-x', f: (x) => ln(2 * x) },
   { src: '{m:2x ln x-2x+c}', typed: '2xln(x)-2x', f: (x) => ln(x * x) },
   { src: '{m:x^2 e^x-2x e^x+2 e^x+c}', typed: 'x^2e^x-2xe^x+2e^x', f: (x) => x * x * exp(x) },
-  { src: '{m:-x^2 cos x+2x sin x+2 cos x+c}', typed: '-x^2cos(x)+2xsin(x)+2cos(x)', f: (x) => x * x * Math.sin(x) },
+  { src: '{m:-x^2 cos(x)+2x sin(x)+2 cos(x)+c}', typed: '-x^2cos(x)+2xsin(x)+2cos(x)', f: (x) => x * x * Math.sin(x) },
   { src: '{m:x(ln x)^2-2x ln x+2x+c}', typed: 'x(ln(x))^2-2xln(x)+2x', f: (x) => ln(x) ** 2 },
   { src: '{m:frac(1, 2) e^(x^2)+c}', typed: '(1/2)e^(x^2)', f: (x) => x * exp(x * x) },
   { src: '{m:frac(1, 2)(ln x)^2+c}', typed: '(1/2)(ln(x))^2', f: (x) => ln(x) / x },
@@ -825,7 +826,7 @@ test('every figure on the page exists and is used once, and every figure file en
   expect(SOURCE).toContain('The curve y = x e^x starts at the origin and passes through (1, e). The shaded area is under the curve from x = 0 to x = 1.');
   expect(SOURCE).toContain('The curve y = ln x crosses the x-axis at (1, 0) and passes through (e, 1). The shaded area is under the curve from x = 1 to x = e.');
   expect(SOURCE).toContain('The curve y = x^2 e^x starts at the origin and passes through (1, e). The shaded area is under the curve from x = 0 to x = 1.');
-  expect(SOURCE).toContain('The curve y = x sin x starts at the origin, rises, and meets the x-axis again at (&pi;, 0). The shaded area is under the curve from x = 0 to x = &pi;.');
+  expect(SOURCE).toContain('The curve y = x sin(x) starts at the origin, rises, and meets the x-axis again at (&pi;, 0). The shaded area is under the curve from x = 0 to x = &pi;.');
   // the numbers behind the captions
   expect(xExpF(1)).toBeCloseTo(E, 12);
   expect(lnF(E)).toBeCloseTo(1, 12);
@@ -879,3 +880,12 @@ test('at 320px every figure label is at least 12px tall and 2px clear of every o
   }
 });
 
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so x sin(x) cos(x) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/integration-parts.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});

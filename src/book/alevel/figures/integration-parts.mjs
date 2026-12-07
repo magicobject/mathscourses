@@ -320,19 +320,19 @@ export const FIGURES = {
     });
   },
 
-  // ---- 4. the area under y = x sin x from 0 to pi (lesson 5: a definite integral by parts) ----
+  // ---- 4. the area under y = x sin(x) from 0 to pi (lesson 5: a definite integral by parts) ----
   'integration-parts-xsin-area': () => {
     const id = 'integration-parts-xsin-area';
     const p = sketch(id, { xmin: -0.5, xmax: 4.2, ymin: -1.1, ymax: 2.4, rows: 2, height: 560 });
-    keyRow(p, id, 0, 'curve', 'y = x sin x');
+    keyRow(p, id, 0, 'curve', 'y = x sin(x)');
     keyRow(p, id, 1, 'shade', 'the area from x = 0 to x = \u03c0');
     fill(p, id, { name: 'area', upper: xSin, from: 0, to: PI });
     draw(p, id, [{ name: 'xsin', fn: xSin, from: 0, to: 3.4 }]);
     mark(p, id, { name: 'a', x: PI, y: 0, text: '(\u03c0, 0)' });
     return finish(p, {
       id,
-      title: 'The area under the curve y = x sin x, from x = 0 to x = pi',
-      desc: 'The curve y = x sin x starts at the origin, rises to a highest point a little before x = 2, then comes back down to the x-axis at the marked point (\u03c0, 0). It goes below the x-axis soon after that point. The region under the curve, above the x-axis and between x = 0 and x = \u03c0, is shaded. Its area is the integral of x sin x from 0 to \u03c0.',
+      title: 'The area under the curve y = x sin(x), from x = 0 to x = pi',
+      desc: 'The curve y = x sin(x) starts at the origin, rises to a highest point a little before x = 2, then comes back down to the x-axis at the marked point (\u03c0, 0). It goes below the x-axis soon after that point. The region under the curve, above the x-axis and between x = 0 and x = \u03c0, is shaded. Its area is the integral of x sin(x) from 0 to \u03c0.',
     });
   },
 
@@ -356,7 +356,7 @@ export const FIGURES = {
   'integration-parts-q-region-b': () => {
     const id = 'integration-parts-q-region-b';
     const p = sketch(id, { xmin: -0.3, xmax: 2.1, ymin: -0.5, ymax: 0.8, rows: 2, height: 540 });
-    keyRow(p, id, 0, 'curve', 'D: y = x^2 cos x');
+    keyRow(p, id, 0, 'curve', 'D: y = x^2 cos(x)');
     keyRow(p, id, 1, 'shade', 'the region R');
     fill(p, id, { name: 'R', upper: xSquaredCos, from: 0, to: PI / 2, label: 'R' });
     draw(p, id, [{ name: 'D', fn: xSquaredCos, from: 0, to: 1.7 }]);
