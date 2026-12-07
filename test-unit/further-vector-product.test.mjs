@@ -410,7 +410,7 @@ test('6. putting it together: every answer and slip', () => {
   const [A, B, C] = [[2, 0, 0], [0, 4, 0], [0, 0, 6]];
   assert.deepEqual(crossProduct(minus(B, A), minus(C, A)), [24, 12, 8]);
   assert.equal(lengthOf([24, 12, 8]), 28);
-  check('A plane meets the axes at {m:A(2, 0, 0)}, {m:B(0, 4, 0)}', triangleArea(A, B, C), [[/forgot the half/, 28], [/forgot the square root/, 784 / 2]]);
+  check('A plane meets the axes at {m:A(2, 0, 0)}, {m:B(0, 4, 0)}', triangleArea(A, B, C), [[/forgot the half/, 28], [/halved the squared length/, 784 / 2]]);
   const [d1, d2] = [[2, 1, 0], [1, -1, 2]];
   assert.deepEqual(crossProduct(d1, d2), [2, -4, -3]);
   assert.ok(isNormalTo(crossProduct(d1, d2), d1, d2));
@@ -434,7 +434,7 @@ test('flip it: every answer and slip', () => {
   const kArea = 2;
   assert.equal(lengthOf(crossProduct([1, 0, 2], [kArea, 2, 0])), 6);
   assert.ok(lengthOf(crossProduct([1, 0, 2], [4, 2, 0])) !== 6);
-  check('has area 6. Find {m:k}', kArea, [[/square root of 16 but not of 4/, 4]]);
+  check('has area 6. Find {m:k}', kArea, [[/stopped at/, 4]]);
   const sine = 12 / (3 * 8);
   check('The angle {m:theta} between {m:a} and {m:b} is acute', toArcsin(sine), [[/used the cosine/, toArccos(sine)], radiansSlip(toArcsin(sine))]);
   assert.ok(near(toArcsin(sine), 30));
@@ -658,7 +658,7 @@ test('every sum, product, length, scalar product, vector product, determinant an
   assert.ok(checked >= 200, `only ${checked} equations were checked`);
   assert.ok(vectorChains >= 45, `only ${vectorChains} of them were columns`);
   assert.ok(dotChains >= 25, `only ${dotChains} of them were scalar products`);
-  assert.ok(crossChains >= 3, `only ${crossChains} of them were vector products of two columns`);
+  assert.ok(crossChains >= 6, `only ${crossChains} of them were vector products of two columns`);
   assert.ok(determinantChains >= 5, `only ${determinantChains} of them were determinants`);
 });
 
