@@ -9,7 +9,8 @@ Work in this order. The numbered sections below hold the detail.
 1. **Test suite and repo hygiene** (section 5): stop the Stop hook running the full suite, cap Playwright workers with a quick and a full script, fix the two heaviest tests, make the `?m=` cache-bust token automatic. Local full runs failed or timed out several times on 7 Dec from laptop load; only CI's sharded runs were reliable.
 2. **`gate` as a required status check on `main`** (section 2, item 7): pre-authorised, one setting, do now.
 3. **KS3 backlog** ([ks3-backlog.md](ks3-backlog.md)): the six open items (syllabus check, ux-designer review, fast test tier, build-time lints, shared UI code, first live tool units).
-4. **Further Pure maths check** (section 4): someone other than the author checks the 14 live topics before any new Further topic is built. Then batches 2 to 14.
+4. **Further Pure: batches 2 to 14** (section 4). The maths check of the 14 live topics is done (7 Dec 2026): an independent checker found 0 wrong answers, 1 misleading wrong-answer message and 1 missing-context nit, both fixed in #87. Not covered: figure-based questions and the exam-board and formula-booklet claims.
+   KS3 status (7 Dec): syllabus check done (#83) and its follow-ups merged (#85); the six MUST design fixes merged (#84). Still open: the ux-designer's SHOULD and COULD items, a human check of focus rings in dark mode and of how "(optional preview)" headings sound in a screen reader.
 5. **A-level Year 2 follow-ups** (section 1, "Known gaps"): small, fill gaps between larger work.
 6. **Answer checker** (section 3).
 7. **New courses and reviews** (bottom of this file): logic, Key Stage 1, and the syllabuses outside England.
