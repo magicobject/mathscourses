@@ -212,6 +212,9 @@ const finish = (st, meta) => {
 const r = (...v) => v; // a 3D point or vector, written r(x, y, z)
 const sub3 = (a, b) => a.map((c, i) => c - b[i]);
 
+// The same drawing rule, for any other course that needs a picture of space (the Further Pure book's lines in 3-D).
+export { scene, arrow, guide, edge, mark, finish, r };
+
 export const FIGURES = {
   // ---- lesson 1: points in space, i j k ----
   'vectors-3d-axes': () => {
