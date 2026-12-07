@@ -509,6 +509,9 @@ test('lesson 5: the two limits, the table, the chord check and the proof steps',
     expect(chordC).toBeCloseTo(Math.cos(x) * ((Math.cos(h) - 1) / h) - Math.sin(x) * (Math.sin(h) / h), 9);
   }
   expect((Math.sin(1.001) - Math.sin(1)) / 0.001).toBeCloseTo(0.5399, 4);
+  expect((Number(Math.cos(1.001).toFixed(7)) - Number(Math.cos(1).toFixed(7))) / 0.001).toBeCloseTo(-0.8417, 4);
+  expect((-Math.sin(1)).toFixed(4)).toBe('-0.8415');
+  expect(SOURCE).toContain('{m:frac(0.5394606-0.5403023, 0.001)=frac(-0.0008417, 0.001)=-0.8417}');
   expect(Math.sin(1.001).toFixed(7)).toBe('0.8420109');
   expect(Math.sin(1).toFixed(7)).toBe('0.8414710');
   expect(Math.cos(1.001).toFixed(7)).toBe('0.5394606');
@@ -840,7 +843,14 @@ test('no keyed number or function in a practice, review or exam question is a wo
         const t = k.replace('-', '');
         if (t.length < 2) continue;
         if (new RegExp(`(^|[^\\d.])${t.replace('.', '\\.')}($|[^\\d.])`).test(workedText)) problems.push(`${q.plain.slice(0, 50)}: the key ${k} appears in a worked example`);
-      } else if (k.length >= 6 && compact.includes(k.toLowerCase().replace(/\*/g, ''))) problems.push(`${q.plain.slice(0, 50)}: the key ${k} appears in a worked example`);
+      } else if (k.length >= 6) {
+        // A function key counts when a worked example gives it as a result: after "=" and not followed by more of an
+        // expression. (Since trig takes brackets, a short key such as cos(x) is also a piece of longer expressions, such as
+        // sin(x)cos(x), which do not give the answer away.)
+        const key = k.toLowerCase().replace(/\*/g, '');
+        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`=${escaped}(?![a-z0-9(^])`).test(compact)) problems.push(`${q.plain.slice(0, 50)}: the key ${k} appears in a worked example`);
+      }
     }
   }
   expect(problems).toEqual([]);
