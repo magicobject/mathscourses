@@ -10,13 +10,17 @@ test.describe('the A-level book is an early preview: linked only from the Course
   test('only the Courses page links to it, once, to its home page; the sitemap and robots.txt never mention it', async ({ page }) => {
     const toBook = 'a:not([href^="http"])[href*="a-level"], a:not([href^="http"])[href*="alevel"]';
     for (const sitePage of [...ALL_PAGES, { path: '/404.html' }]) {
-      if (sitePage.path === '/courses/' || sitePage.path === '/courses') continue;
+      // the Courses page and (the owner's decision, 6 Dec 2026) the home page's course list each link to it once
+      if (['/courses/', '/courses', '/index.html'].includes(sitePage.path)) continue;
       await page.goto(sitePage.path);
       await expect(page.locator(toBook), `${sitePage.path} links to the A-level book`).toHaveCount(0);
     }
     await page.goto('/courses/');
     await expect(page.locator(toBook), 'the Books page links to the A-level preview once').toHaveCount(1);
     await expect(page.locator(toBook)).toHaveAttribute('href', 'a-level/');
+    await page.goto('/index.html');
+    await expect(page.locator(toBook), 'the home page links to the A-level book once').toHaveCount(1);
+    await expect(page.locator(toBook)).toHaveAttribute('href', 'courses/a-level/');
     for (const file of ['sitemap.xml', 'robots.txt']) {
       expect(readFileSync(join(PUBLIC, file), 'utf8'), file).not.toMatch(/a-level\/|alevel/i);
     }
