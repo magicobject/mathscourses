@@ -377,15 +377,15 @@ export const FIGURES = {
   'graph-transformations-sin-amp': () => {
     const id = 'graph-transformations-sin-amp';
     const p = sketch(id, { xmin: -40, xmax: 400, ymin: -3.2, ymax: 3.2, rows: 2 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
-    keyRow(p, id, 1, 'curve-b', 'y = 2 sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = 2 sin(x)');
     draw(p, id, [{ name: 'f', fn: sinD, ...SINE }, { name: 'moved', cls: 'curve-b', fn: sinTwice, ...SINE }]);
     mark(p, id, { name: 'max', x: 90, y: 2, text: `(90${DEG}, 2)` });
     mark(p, id, { name: 'min', x: 270, y: -2, text: `(270${DEG}, -2)` });
     return finish(p, {
       id,
-      title: 'The graph of y = 2 sin x is the graph of y = sin x stretched away from the x-axis, with highest value 2 and lowest value -2',
-      desc: `Two wave curves from 0${DEG} to 360${DEG}. The solid curve, y equals sin x, rises to 1 and falls to -1. The dashed curve, y equals 2 sin x, has the same shape and crosses the x-axis at the same points, but it is twice as tall. Its highest point is the marked point (90${DEG}, 2) and its lowest point is the marked point (270${DEG}, -2).`,
+      title: 'The graph of y = 2 sin(x) is the graph of y = sin(x) stretched away from the x-axis, with highest value 2 and lowest value -2',
+      desc: `Two wave curves from 0${DEG} to 360${DEG}. The solid curve, y equals sin(x), rises to 1 and falls to -1. The dashed curve, y equals 2 sin(x), has the same shape and crosses the x-axis at the same points, but it is twice as tall. Its highest point is the marked point (90${DEG}, 2) and its lowest point is the marked point (270${DEG}, -2).`,
     });
   },
 
@@ -393,15 +393,15 @@ export const FIGURES = {
   'graph-transformations-sin-shift': () => {
     const id = 'graph-transformations-sin-shift';
     const p = sketch(id, { xmin: -40, xmax: 400, ymin: -1.8, ymax: 1.8, rows: 2 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
     keyRow(p, id, 1, 'curve-b', `y = sin(x - 60${DEG})`);
     draw(p, id, [{ name: 'f', fn: sinD, ...SINE }, { name: 'moved', cls: 'curve-b', fn: sinRight, ...SINE }]);
     mark(p, id, { name: 'zero', x: 60, y: 0, text: `(60${DEG}, 0)` });
     mark(p, id, { name: 'max', x: 150, y: 1, text: `(150${DEG}, 1)` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin(x - 60) is the graph of y = sin x moved 60 degrees to the right',
-      desc: `Two wave curves from 0${DEG} to 360${DEG}. The solid curve is y equals sin x, which has its highest point at 90${DEG}. The dashed curve is y equals sin of (x minus 60${DEG}). It is the solid curve moved 60${DEG} to the right. It crosses the x-axis going upwards at the marked point (60${DEG}, 0) and has its highest point at the marked point (150${DEG}, 1).`,
+      title: 'The graph of y = sin(x - 60) is the graph of y = sin(x) moved 60 degrees to the right',
+      desc: `Two wave curves from 0${DEG} to 360${DEG}. The solid curve is y equals sin(x), which has its highest point at 90${DEG}. The dashed curve is y equals sin of (x minus 60${DEG}). It is the solid curve moved 60${DEG} to the right. It crosses the x-axis going upwards at the marked point (60${DEG}, 0) and has its highest point at the marked point (150${DEG}, 1).`,
     });
   },
 
@@ -409,15 +409,15 @@ export const FIGURES = {
   'graph-transformations-sin-period': () => {
     const id = 'graph-transformations-sin-period';
     const p = sketch(id, { xmin: -40, xmax: 400, ymin: -1.8, ymax: 1.8, rows: 2 });
-    keyRow(p, id, 0, 'curve', 'y = sin x');
-    keyRow(p, id, 1, 'curve-b', 'y = sin 2x');
+    keyRow(p, id, 0, 'curve', 'y = sin(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = sin(2x)');
     draw(p, id, [{ name: 'f', fn: sinD, ...SINE }, { name: 'moved', cls: 'curve-b', fn: sinDouble, ...SINE }]);
     mark(p, id, { name: 'max', x: 45, y: 1, text: `(45${DEG}, 1)` });
     mark(p, id, { name: 'min', x: 135, y: -1, text: `(135${DEG}, -1)` });
     return finish(p, {
       id,
-      title: 'The graph of y = sin 2x is the graph of y = sin x squashed towards the y-axis, so it repeats every 180 degrees',
-      desc: `Two wave curves from 0${DEG} to 360${DEG}. The solid curve, y equals sin x, has one wave. The dashed curve, y equals sin 2x, has the same height but is squashed towards the y-axis, so it has two waves in the same space. Its first highest point is the marked point (45${DEG}, 1) and its first lowest point is the marked point (135${DEG}, -1).`,
+      title: 'The graph of y = sin(2x) is the graph of y = sin(x) squashed towards the y-axis, so it repeats every 180 degrees',
+      desc: `Two wave curves from 0${DEG} to 360${DEG}. The solid curve, y equals sin(x), has one wave. The dashed curve, y equals sin(2x), has the same height but is squashed towards the y-axis, so it has two waves in the same space. Its first highest point is the marked point (45${DEG}, 1) and its first lowest point is the marked point (135${DEG}, -1).`,
     });
   },
 

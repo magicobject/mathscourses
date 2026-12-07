@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Transformations of graphs page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's numbers (a point is moved by solving "the inside of the bracket
@@ -119,7 +120,7 @@ const CHECKS: Check[] = [
   { find: 'Work out f(-2)', answer: String(((x: number) => x * x - 3 * x)(-2)), slips: [{ value: String(-(2 ** 2) - 3 * -2), says: /\(-2\)\^2 as -4/ }, { value: String(2 ** 2 - 6), says: /-3\*\(-2\) as -6/ }] },
   { find: 'Solve frac(2, x-1)=-1', answer: String(solve((x) => 2 / (x - 1) + 1)[0]), slips: [{ value: String(-1 - 1), says: /left out the last step/ }, { value: String(2 + 1), says: /dropped the minus sign/ }] },
   { find: 'closer and closer to which number', answer: String(Math.round(1 / 1e9 + 3)), slips: [{ value: '0', says: /close to 0, but the 3 is added on/ }] },
-  { find: 'What is the largest value of sin x', answer: String(Math.max(...Array.from({ length: 3600 }, (_, i) => sinD(i / 10)))), slips: [{ value: '90', says: /angle where the largest value happens/ }] },
+  { find: 'What is the largest value of sin(x)', answer: String(Math.max(...Array.from({ length: 3600 }, (_, i) => sinD(i / 10)))), slips: [{ value: '90', says: /angle where the largest value happens/ }] },
   { find: 'y=(x+1)(x-3) meets the x-axis', answer: typedList(solve((x) => (x + 1) * (x - 3))), slips: [{ value: typedList([1, -3]), says: /copied the numbers/ }] },
   // 1. translating
   { find: 'lowest point of y=(x-4)^2+1', answer: pt(img([0, 0], { c: -4, d: 1 })), slips: [{ value: pt(img([0, 0], { c: 4, d: 1 })), says: /copied the sign/ }, { value: pt([1, 4]), says: /y-value first/ }] },
@@ -149,21 +150,21 @@ const CHECKS: Check[] = [
   { find: 'moved 3 units up and then reflected', answer: '-x^2-3', fn: (x) => -(x * x + 3), slips: [{ value: '-x^2+3', fn: (x) => -(x * x) + 3, says: /reflection first and then a move up/ }] },
   { find: 'lowest point of the new graph', answer: pt(img([0, 0], { a: 3, c: 2, d: -1 })), slips: [{ value: pt(img([0, 0], { c: -2, d: -1 })), says: /copied the sign/ }, { value: pt([-2, 3 * -1]), says: /multiplied the -1 by 3/ }] },
   // 6. trigonometric and exponential graphs
-  { find: 'largest value of y=4*sin x+2', answer: String(topOf((x) => 4 * sinD(x) + 2)), slips: [{ value: String(4 * 1), says: /largest value of 4\*sin x/ }, { value: String(4 * (1 + 2)), says: /added 2 before you multiplied/ }] },
-  { find: 'period of y=sin 3x', answer: String(periodOf((x) => sinD(3 * x))), slips: [{ value: String(360 * 3), says: /multiplied by 3/ }, { value: '360', says: /period of sin x/ }] },
-  { find: 'its first highest point for x greater than 0', answer: String(img([90, 1], { c: -40 })[0]), slips: [{ value: String(90 - 40), says: /moved the point to the left/ }, { value: '90', says: /where the highest point of sin x is/ }] },
+  { find: 'largest value of y=4*sin(x)+2', answer: String(topOf((x) => 4 * sinD(x) + 2)), slips: [{ value: String(4 * 1), says: /largest value of 4\*sin\(x\)/ }, { value: String(4 * (1 + 2)), says: /added 2 before you multiplied/ }] },
+  { find: 'period of y=sin(3x)', answer: String(periodOf((x) => sinD(3 * x))), slips: [{ value: String(360 * 3), says: /multiplied by 3/ }, { value: '360', says: /period of sin\(x\)/ }] },
+  { find: 'its first highest point for x greater than 0', answer: String(img([90, 1], { c: -40 })[0]), slips: [{ value: String(90 - 40), says: /moved the point to the left/ }, { value: '90', says: /where the highest point of sin\(x\) is/ }] },
   { find: 'horizontal asymptote y=k', answer: String(0 - 5), slips: [{ value: '5', says: /Down means a smaller y-value/ }, { value: '0', says: /before the move/ }] },
   { find: 'y=2^x+3 meets the y-axis', answer: String(((x: number) => 2 ** x + 3)(0)), slips: [{ value: String(0 + 3), says: /treated 2\^0 as 0/ }, { value: String(2 + 3), says: /2\^0 as 2/ }] },
   // flip it
   { find: 'form y=(x-a)^2+b', answer: '(x-2)^2-3', fn: parabF, slips: [{ value: '(x+2)^2-3', fn: (x) => (x + 2) ** 2 - 3, says: /copied the sign/ }, { value: '(x-2)^2+3', fn: (x) => (x - 2) ** 2 + 3, says: /below the x-axis/ }] },
   { find: 'in the form y=frac(a, x+b)+c', answer: '8/(x-2)-1', fn: recipF, slips: [{ value: '-8/(x-2)-1', fn: (x) => -8 / (x - 2) - 1, says: /does not fit/ }, { value: '8/(x+2)-1', fn: (x) => 8 / (x + 2) - 1, says: /bracket must be 0 when x=2/ }] },
-  { find: 'y=a*sin x+c. Find a and c', answer: `${trigA},${trigC}`, slips: [{ value: `${trigC},${trigA}`, says: /gave c first/ }, { value: '5,1', says: /highest and lowest values/ }] },
+  { find: 'y=a*sin(x)+c. Find a and c', answer: `${trigA},${trigC}`, slips: [{ value: `${trigC},${trigA}`, says: /gave c first/ }, { value: '5,1', says: /highest and lowest values/ }] },
   { find: 'f(x+k)', answer: String(solve((k) => 4 - k - 1)[0]), slips: [{ value: String(-(4 - 1)), says: /3 to the right/ }, { value: String(4 + 1), says: /added the two numbers/ }] },
   // mixed review
   { find: 'y=f(-x)-4', answer: pt(img([-3, 2], { b: -1, d: -4 })), slips: [{ value: pt([-3, 2 - 4]), says: /reflects the graph in the y-axis/ }, { value: pt([3, 2 + 4]), says: /added 4/ }] },
   { find: 'y=frac(2, x+3)-4 meets the x-axis', answer: String(solve((x) => 2 / (x + 3) - 4)[0]), slips: [{ value: String(0.5 + 3), says: /added 3/ }, { value: '0.5', says: /last step/ }] },
   { find: 'y=f(3x) crosses the x-axis. Type them like 1 or 2.', answer: typedList([-3, 3].map((r) => img([r, 0], { b: 3 })[0])), slips: [{ value: typedList([-3, 3].map((r) => r * 3)), says: /multiplied by 3/ }, { value: typedList([-3, 3]), says: /original crossing points/ }] },
-  { find: 'smallest value of y=3*sin x-2', answer: String(-topOf((x) => -(3 * sinD(x) - 2))), slips: [{ value: String(3 * -1), says: /smallest value of 3\*sin x/ }, { value: String(3 * (-1 - 2)), says: /subtracted 2 before you multiplied/ }] },
+  { find: 'smallest value of y=3*sin(x)-2', answer: String(-topOf((x) => -(3 * sinD(x) - 2))), slips: [{ value: String(3 * -1), says: /smallest value of 3\*sin\(x\)/ }, { value: String(3 * (-1 - 2)), says: /subtracted 2 before you multiplied/ }] },
   { find: 'lowest point of the graph of y=2f(x)+5', answer: pt(img([3, -1], { a: 2, d: 5 })), slips: [{ value: pt([3, -1 + 5]), says: /did not multiply by 2/ }, { value: pt([6, 2 * -1 + 5]), says: /doubled the x-coordinate/ }] },
   // exam style
   { find: 'y=3f(frac(x, 2))', answer: pt(img([4, -1], { a: 3, b: 0.5 })), slips: [{ value: pt(img([4, -1], { a: 3, b: 2 })), says: /halved the x-coordinate/ }, { value: pt([8, -1]), says: /left out the 3/ }] },
@@ -264,7 +265,7 @@ test('multiple-choice keys: each correct option is the one the function gives, a
   const top = (fn: (x: number) => number) => Math.max(...Array.from({ length: 3600 }, (_, i) => fn(i / 10)));
   expect(top((x) => 3 * sinD(x))).toBeCloseTo(3, 6);
   expect(top((x) => sinD(3 * x))).toBeCloseTo(1, 6);
-  expect(correctText('stretched in the y-direction with scale factor 3')).toBe('y = 3 sin x');
+  expect(correctText('stretched in the y-direction with scale factor 3')).toBe('y = 3 sin(x)');
   // Dan: f(x + 3) has its lowest point at x = -3, so the graph moves left
   expect(lowestX((x) => g(x + 3))).toBe(-3);
   expect(correctText('Dan says')).toContain('moves 3 to the left');
@@ -672,9 +673,19 @@ test('the page states the conditions on a and b, and the reflection facts are wo
   const text = plain(SOURCE);
   expect(text).toContain('a negative a also reflects the graph in the x-axis');
   expect(text).toContain('a negative a also reflects the graph in the y-axis');
-  expect(text).toContain('For a positive a, y=a*sin x has amplitude a.');
+  expect(text).toContain('For a positive a, y=a*sin(x) has amplitude a.');
   expect(text).toContain('For a positive b, y=sin(b*x) has period');
   expect(text).toContain('if b=0 the y-axis is the asymptote');
   expect(text).toContain('If c=0 there is no x-intercept.');
   expect(text).toContain('Roots stay under a stretch in the y-direction or a reflection in the x-axis.');
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 3 sin(x) cos(x) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/graph-transformations.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
