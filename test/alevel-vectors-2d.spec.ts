@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // Checks for the Vectors in two dimensions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's numbers (magnitudes and directions to their stated rounding);
@@ -100,7 +101,7 @@ const CHECKS: Check[] = [
   // warm-up and recap
   { find: 'Work out 5-(-3)', answer: String(5 - -3), slips: [{ value: String(5 - 3), says: /take away is/ }] },
   { find: 'two short sides of length 6 and 8', answer: String(Math.hypot(6, 8)), slips: [{ value: String(6 + 8), says: /added the two lengths/ }, { value: String(6 * 6 + 8 * 8), says: /square of the longest side/ }] },
-  { find: 'tan theta=frac(3, 4)', answer: dp(deg(Math.atan(3 / 4)), 1), slips: [{ value: dp(deg(Math.atan(4 / 3)), 1), says: /You used/ }] },
+  { find: 'tan(theta)=frac(3, 4)', answer: dp(deg(Math.atan(3 / 4)), 1), slips: [{ value: dp(deg(Math.atan(4 / 3)), 1), says: /You used/ }] },
   { find: 'Simplify 3(2x-1)+2(x+4)', answer: `${3 * 2 + 2}x+${3 * -1 + 2 * 4}`, slips: [{ value: `${3 * 2 + 2}x+${3 * 1 + 2 * 4}`, says: /\+3/ }] },
   { find: 'Share 30 in the ratio 2 : 3', answer: String((30 * 3) / 5), slips: [{ value: String((30 * 2) / 5), says: /smaller share/ }, { value: String((30 * 2) / 3), says: /5 parts/ }] },
   // 1. vectors and column vectors
@@ -262,7 +263,7 @@ function evalPiece(raw: string): number | null {
   if (!s) return null;
   s = frac(s);
   s = s.replace(/tan\^\(-1\)\(/g, 'ATAN(').replace(/sqrt\(/g, 'SQRT(');
-  s = s.replace(/(\d*\.?\d*)\s*(cos|sin)\s*(\d+(?:\.\d+)?)deg/g, (_m, k, f, d) => `(${k || 1})*${f.toUpperCase()}(${d})`);
+  s = s.replace(/(\d*\.?\d*)\s*(cos|sin)\(?(\d+(?:\.\d+)?)deg\)?/g, (_m, k, f, d) => `(${k || 1})*${f.toUpperCase()}(${d})`);
   s = s.replace(/(\d+(?:\.\d+)?)deg/g, '$1').replace(/\^/g, '**').replace(/(\d)\s*(?=SQRT|\()/g, '$1*').replace(/\)\s*(?=\d)/g, ')*');
   if (!/^[\d\s.+\-*/()]*$/.test(s.replace(/ATAN|SQRT|COS|SIN/g, ''))) return null;
   try {
@@ -458,4 +459,14 @@ test('the topic stays inside its scope: no scalar product, no third dimension in
   expect(text).not.toMatch(/scalar product|dot product|cross product|\bk-component|3D\b|three-dimensional|Further/i);
   // the hero names the next topic once, and that is all
   expect((text.match(/three dimensions/gi) ?? []).length).toBe(1);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and every figure's text (labels, titles and descriptions)
+// write each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 8 cos(40°) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/vectors-2d.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
