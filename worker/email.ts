@@ -40,8 +40,13 @@ export function pageLink(page: PageEntry): string {
   return `${SITE_ORIGIN}${page.path}`;
 }
 
+/** Each line a visitor typed starts with "> ", so it can never pass for the email's own lines (security review N3, 7 Dec 2026). */
+function quoteTypedLines(text: string): string {
+  return defangLinks(text.trim()).split(/\r\n|\r|\n/).map((line) => `> ${line}`).join('\n');
+}
+
 export function buildFeedbackEmail(body: FeedbackBody, page: PageEntry, recipient: string, receivedAt: Date): OutgoingEmail {
-  const box = (heading: string, text: string): string => `${heading}\n${text.trim() === '' ? '(nothing written)' : defangLinks(text.trim())}`;
+  const box = (heading: string, text: string): string => `${heading}\n${text.trim() === '' ? '(nothing written)' : quoteTypedLines(text)}`;
   const lines = [
     TYPED_BY_VISITOR_WARNING,
     '',

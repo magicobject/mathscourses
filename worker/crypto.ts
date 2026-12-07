@@ -29,11 +29,23 @@ export async function makeAddressKey(ipHashKey: string, utcDate: string, address
 
 const TICKET_PREFIX = 'v1';
 
-/** A ticket records only when it was made. It is signed, and tied to no person. */
-export async function issueTicket(ticketKey: string, nowMs: number): Promise<string> {
+/** Which form a ticket was made for. A ticket made for one form is refused by the other (security review N1, 7 Dec 2026). */
+export type TicketPurpose = 'feedback' | 'contact';
+
+/** A ticket records only which form it is for and when it was made. It is signed, and tied to no person. */
+export async function issueTicket(ticketKey: string, nowMs: number, purpose: TicketPurpose): Promise<string> {
   const key = await importHmacKey(ticketKey, ['sign']);
-  const body = `${TICKET_PREFIX}.${nowMs}`;
+  const body = `${TICKET_PREFIX}.${purpose}.${nowMs}`;
   return `${body}.${toHex(await crypto.subtle.sign('HMAC', key, encoder.encode(body)))}`;
+}
+
+async function signedByAnyKey(signature: Uint8Array<ArrayBuffer>, body: string, keys: readonly string[]): Promise<boolean> {
+  let signatureIsGood = false;
+  for (const secret of keys) {
+    // crypto.subtle.verify compares in constant time.
+    if (await crypto.subtle.verify('HMAC', await importHmacKey(secret, ['verify']), signature, encoder.encode(body))) signatureIsGood = true;
+  }
+  return signatureIsGood;
 }
 
 /**
@@ -47,21 +59,26 @@ export async function checkTicket(
   currentKey: string,
   previousKey: string | undefined,
   nowMs: number,
+  purpose: TicketPurpose,
 ): Promise<TicketCheck> {
-  const match = /^v1\.(\d{1,15})\.([0-9a-f]{64})$/.exec(ticket);
-  if (!match) return 'invalid';
-  const issuedMs = Number(match[1]);
-  const signature = fromHex(match[2] ?? '');
-  if (signature === undefined) return 'invalid';
-  const signedBody = encoder.encode(`${TICKET_PREFIX}.${issuedMs}`);
-
   const keys = previousKey === undefined ? [currentKey] : [currentKey, previousKey];
-  let signatureIsGood = false;
-  for (const secret of keys) {
-    // crypto.subtle.verify compares in constant time.
-    if (await crypto.subtle.verify('HMAC', await importHmacKey(secret, ['verify']), signature, signedBody)) signatureIsGood = true;
+
+  // A ticket in the old shape (no form named), signed by our key, was handed out before this change: answer "too old"
+  // so the page fetches a new one and the visitor's note is not lost. Nothing in the old shape is ever accepted.
+  const oldShape = /^v1\.(\d{1,15})\.([0-9a-f]{64})$/.exec(ticket);
+  if (oldShape) {
+    const oldSignature = fromHex(oldShape[2] ?? '');
+    if (oldSignature === undefined) return 'invalid';
+    return (await signedByAnyKey(oldSignature, `${TICKET_PREFIX}.${Number(oldShape[1])}`, keys)) ? 'tooOld' : 'invalid';
   }
-  if (!signatureIsGood) return 'invalid';
+
+  const match = /^v1\.(feedback|contact)\.(\d{1,15})\.([0-9a-f]{64})$/.exec(ticket);
+  if (!match) return 'invalid';
+  if (match[1] !== purpose) return 'invalid';
+  const issuedMs = Number(match[2]);
+  const signature = fromHex(match[3] ?? '');
+  if (signature === undefined) return 'invalid';
+  if (!(await signedByAnyKey(signature, `${TICKET_PREFIX}.${purpose}.${issuedMs}`, keys))) return 'invalid';
 
   const ageMs = nowMs - issuedMs;
   if (ageMs < 0) return 'invalid';

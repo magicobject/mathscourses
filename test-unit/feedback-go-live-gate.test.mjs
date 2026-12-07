@@ -34,7 +34,7 @@ test('an open gate leaves the secrets in charge', () => {
 test('with the gate closed, a well-formed note is answered "paused" and nothing is emailed', async () => {
   const fakes = makeFakes();
   const gated = applyGoLiveGate({ ...TEST_SETTINGS, feedbackEnabled: 'true', ratingEnabled: 'true' }, false);
-  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'feedback');
   const body = JSON.stringify({ ticket, pagePath: TEST_PAGE_PATH, role: 'student', liked: 'Nice page', problem: '', improve: '', reference: '' });
   const response = await handleFeedbackRequest(makeRequest('/api/feedback', { body }), gated, fakes.dependencies);
   assert.equal(response.status, 503);

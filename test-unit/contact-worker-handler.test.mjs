@@ -18,13 +18,13 @@ const HOUR_MS = 60 * 60 * 1000;
 
 async function sendMessage(fakes, overrides = {}, options = {}) {
   const settings = options.settings ?? TEST_SETTINGS;
-  const ticket = options.ticket ?? await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - (options.ageMs ?? 5000));
+  const ticket = options.ticket ?? await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - (options.ageMs ?? 5000), 'contact');
   const message = { ticket, topic: 'site', message: 'The figure on the fractions page looks wrong', reference: '', ...overrides };
   const body = options.rawBody ?? JSON.stringify(message);
   return handle(fakes, makeRequest('/api/contact', { body, headers: options.headers }), settings);
 }
 const sendNote = async (fakes, overrides = {}) => {
-  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'feedback');
   const note = { ticket, pagePath: TEST_PAGE_PATH, role: 'student', liked: 'Nice page', problem: '', improve: '', reference: '', ...overrides };
   return handle(fakes, makeRequest('/api/feedback', { body: JSON.stringify(note) }));
 };
@@ -191,7 +191,7 @@ test('C3: a good address is passed through exactly as typed, only in the body', 
 
 test('only the five known keys are accepted: unknown, duplicate and missing keys are refused with 400', async () => {
   const fakes = makeFakes();
-  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+  const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'contact');
   const good = { ticket, topic: 'site', message: 'hi', reference: '' };
   for (const extra of [{ pagePath: TEST_PAGE_PATH }, { name: 'Pat' }, { phone: '1' }, { school: 'x' }, { age: 9 }, { cc: 'x@example.invalid' }, { to: 'x@example.invalid' }, { subject: 'x' }, { replyTo: 'x@example.invalid' }]) {
     assert.equal((await sendMessage(fakes, extra)).status, 400, JSON.stringify(extra));
@@ -346,7 +346,7 @@ test('the ticket route hands out a signed ticket, and the page can use it on the
   assert.equal(response.status, 200);
   assertWorkerHeaders(response, 'ticket');
   const { ticket } = await json(response);
-  assert.match(ticket, /^v1\.\d+\.[0-9a-f]{64}$/);
+  assert.match(ticket, /^v1\.contact\.\d+\.[0-9a-f]{64}$/);
   fakes.clock.nowMs += 4000;
   assert.equal((await sendMessage(fakes, {}, { ticket })).status, 202);
   assert.equal(fakes.sent.length, 1);
@@ -360,7 +360,7 @@ test('a too-fresh, forged, future or wrongly keyed ticket and a filled spam trap
     await sendMessage(fakes, {}, { ticket: 'v1.1.deadbeef' }),
     await sendMessage(fakes, {}, { ticket: 'nonsense' }),
     await sendMessage(fakes, {}, { ageMs: -60_000 }),
-    await sendMessage(fakes, {}, { ticket: await issueTicket('some-other-key', fakes.clock.nowMs - 5000) }),
+    await sendMessage(fakes, {}, { ticket: await issueTicket('some-other-key', fakes.clock.nowMs - 5000, 'contact') }),
     await sendMessage(fakes, { reference: 'I am a bot' }),
   ];
   for (const response of cases) {
@@ -386,7 +386,7 @@ test('a ticket exactly 3 seconds old is accepted and one over two hours old gets
 
 test('the previous ticket key still works while it is kept after a rotation', async () => {
   const fakes = makeFakes();
-  const oldTicket = await issueTicket('the-old-key', fakes.clock.nowMs - 5000);
+  const oldTicket = await issueTicket('the-old-key', fakes.clock.nowMs - 5000, 'contact');
   assert.equal((await sendMessage(fakes, {}, { ticket: oldTicket })).status, 202, 'unknown key: silent drop');
   assert.equal(fakes.sent.length, 0);
   assert.equal((await sendMessage(fakes, {}, { ticket: oldTicket, settings: { ...TEST_SETTINGS, ticketKeyPrevious: 'the-old-key' } })).status, 202);
@@ -434,7 +434,7 @@ test('C4: the contact page answers "paused" unless CONTACT_ENABLED is exactly "t
 test('C4: on any host but the live site (a workers.dev preview, localhost) the contact page is paused whatever the switch says', async () => {
   for (const host of ['mathscourses.workers.dev', 'localhost', 'mathscourses.uk.evil.example']) {
     const fakes = makeFakes();
-    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000, 'contact');
     const body = JSON.stringify({ ticket, topic: 'site', message: 'hi', reference: '' });
     const response = await handle(fakes, makeRequest('/api/contact', { host, body }));
     assert.equal(response.status, 503, host);
@@ -442,7 +442,7 @@ test('C4: on any host but the live site (a workers.dev preview, localhost) the c
     assert.equal(fakes.sent.length, 0);
   }
   const www = makeFakes();
-  const wwwTicket = await issueTicket(TEST_SETTINGS.ticketKey, www.clock.nowMs - 5000);
+  const wwwTicket = await issueTicket(TEST_SETTINGS.ticketKey, www.clock.nowMs - 5000, 'contact');
   assert.equal((await handle(www, makeRequest('/api/contact', { host: 'www.mathscourses.uk', body: JSON.stringify({ ticket: wwwTicket, topic: 'site', message: 'hi', reference: '' }) }))).status, 202);
 });
 
@@ -457,7 +457,7 @@ test('C4: the contact page does not depend on the notes or ratings switches, and
   }
   const notesWithContactOff = makeFakes();
   const response = await handle(notesWithContactOff, makeRequest('/api/feedback', {
-    body: JSON.stringify({ ticket: await issueTicket(TEST_SETTINGS.ticketKey, notesWithContactOff.clock.nowMs - 5000), pagePath: TEST_PAGE_PATH, role: 'student', liked: 'Nice page', problem: '', improve: '', reference: '' }),
+    body: JSON.stringify({ ticket: await issueTicket(TEST_SETTINGS.ticketKey, notesWithContactOff.clock.nowMs - 5000, 'feedback'), pagePath: TEST_PAGE_PATH, role: 'student', liked: 'Nice page', problem: '', improve: '', reference: '' }),
   }), { ...TEST_SETTINGS, contactEnabled: undefined, contactTo: undefined });
   assert.equal(response.status, 202, 'notes work with the contact page switched off');
   assert.equal(notesWithContactOff.sent.length, 1);
