@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 // The Proofs index links to proofs that live on the topic pages (one copy of each). These checks keep it honest:
 //   - every proof the topic pages label as one to write or follow has an entry;
@@ -35,7 +36,7 @@ test('every labelled proof on a topic page has an id, and the index links to it'
 
 test('the index names every proof a student is asked to write', () => {
   const titles = entries.map((e) => e.title.toLowerCase()).join(' | ');
-  for (const wanted of ['arithmetic series', 'geometric series', 'cos(a', 'other addition formulae', 'tan', 'sin x', 'cos x', 'square root of 2', 'infinitely many primes', 'arc length']) {
+  for (const wanted of ['arithmetic series', 'geometric series', 'cos(a', 'other addition formulae', 'tan', 'sin(x)', 'cos(x)', 'square root of 2', 'infinitely many primes', 'arc length']) {
     expect(titles, wanted).toContain(wanted);
   }
   expect(entries.length).toBeGreaterThanOrEqual(12);
@@ -116,4 +117,11 @@ test('the labels are defined once at the top, the contents list works, and the p
   expect(INDEX).toMatch(/chip chip-year2">Follow it<\/span> The page says/);
   for (const m of INDEX.matchAll(/href="#([a-z0-9-]+)"/g)) expect(INDEX, m[1]).toContain(`id="${m[1]}"`);
   expect(INDEX.replace(/\{m:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ').match(/\b(top|bottom)\b/gi) ?? []).toEqual([]);
+});
+
+// Brackets on every trig function (spec 3.3, B5). The proofs index writes each sin, cos, tan, sec, cosec and cot with its
+// angle in brackets, in the result, the idea and the headings, so cos(A)cos(B) is never misread. The index has no figures.
+test('every sin, cos, tan, sec, cosec and cot on the proofs index takes its angle in brackets', () => {
+  const indexWithoutAnswers = INDEX.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect(unbracketedTrigSnippets(indexWithoutAnswers)).toEqual([]);
 });
