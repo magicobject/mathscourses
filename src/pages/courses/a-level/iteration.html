@@ -16,10 +16,10 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Iterative methods and Newton&ndash;Raphson</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="roots-change-of-sign.html">Locating roots</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="sequences.html">Sequences and recurrence relations</a>. From Locating roots you need the change-of-sign test and how to show that a root is correct to a stated number of decimal places. From Differentiating standard functions you need the derivatives of powers of x, of {m:e^(kx)}, of {m:ln x}, and of {m:sin x} and {m:cos x} for angles in radians. From Sequences you need a recurrence relation such as {m:u_(n+1)=2u_n+1}, and the idea of a limit. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on <a href="roots-change-of-sign.html">Locating roots</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="sequences.html">Sequences and recurrence relations</a>. From Locating roots you need the change-of-sign test and how to show that a root is correct to a stated number of decimal places. From Differentiating standard functions you need the derivatives of powers of x, of {m:e^(kx)}, of {m:ln x}, and of {m:sin(x)} and {m:cos(x)} for angles in radians. From Sequences you need a recurrence relation such as {m:u_(n+1)=2u_n+1}, and the idea of a limit. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. AQA and OCR A print the Newton&ndash;Raphson iteration in their formula booklets, and other boards may too; check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
     <div class="key"><p><b>Boards.</b> This topic follows the content that the English A-level specifications share. One part is board-specific, and it is marked <b>[OCR]</b>: that part is needed for OCR A only. A part marked <b>[Extra]</b> is not asked by any board in this book&rsquo;s check of the specifications. Check your own specification for its exact wording.</p></div>
-    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a {term:numerator|numerator}, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. Where a question needs {m:e^x}, use the e<sup>x</sup> key on the calculator on this page (the e key gives the number e itself). Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a {term:numerator|numerator}, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. Where a question needs {m:e^x}, use the e<sup>x</sup> key on the calculator on this page (the e key gives the number e itself). Where an angle appears in a function such as {m:sin(x)} or {m:cos(x)}, set the calculator on this page to RAD.</p></div>
   </div>
 </section>
 
@@ -326,7 +326,7 @@
         <li>Staircase: if g is increasing on an interval that holds all the values, the values only go up, or only go down. The reason: if {m:x_0 < x_1}, then {m:g(x_0) < g(x_1)}, which says {m:x_1 < x_2}.</li>
         <li>Cobweb: if g is decreasing on an interval that holds all the values, the values go above and below a fixed point in turn. The reason: if {m:x_0} is above the fixed point a, then {m:x_1=g(x_0)} is below {m:g(a)=a}.</li>
         <li>If the path closes in on the point where the curve meets the line, the iteration converges to that root. If it moves away, it diverges (lesson 4). Both a staircase and a cobweb can do either.</li>
-        <li>For a trigonometric rule, such as {m:x_(n+1)=cos x_n}, work in radians. Set the calculator on this page to RAD.</li>
+        <li>For a trigonometric rule, such as {m:x_(n+1)=cos(x_n)}, work in radians. Set the calculator on this page to RAD.</li>
       </ul>
     </div>
     <div class="worked">
@@ -362,11 +362,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: a cobweb with cosine</h3>
-      <p>Set the calculator to RAD. Use {m:x_(n+1)=cos x_n} with {m:x_0=1}. Find {m:x_1} to {m:x_6}, and say what the path looks like.</p>
+      <p>Set the calculator to RAD. Use {m:x_(n+1)=cos(x_n)} with {m:x_0=1}. Find {m:x_1} to {m:x_6}, and say what the path looks like.</p>
       <ol class="steps">
         <li>The values are 0.5403, 0.8576, 0.6543, 0.7935, 0.7014 and 0.7640, to 4 decimal places.</li>
-        <li>They go below and above 0.739 in turn, and the gaps shrink. That is a cobweb: {m:cos x} is decreasing for {m:0 <= x <= pi}, and all of these values are in that range.</li>
-        <li>The values appear to close in on 0.739. The number with {m:cos x=x} is the fixed point.</li>
+        <li>They go below and above 0.739 in turn, and the gaps shrink. That is a cobweb: {m:cos(x)} is decreasing for {m:0 <= x <= pi}, and all of these values are in that range.</li>
+        <li>The values appear to close in on 0.739. The number with {m:cos(x)=x} is the fixed point.</li>
       </ol>
       <!-- No figure: the working is six values from the calculator. -->
     </div>
@@ -421,10 +421,10 @@
       <div class="solution"><p>{m:x_1=frac(2.5^2+4, 5)=2.05}, which is less than 2.5, so the path goes left. The steps carry on to the left and get smaller, towards the point {m:(1, 1)}. The x-coordinate is 1.</p></div>
     </div>
     <div class="q" data-answers="0.8027" data-mode="value">
-      <p class="qtext">Set the calculator to RAD. {m:x_(n+1)=cos x_n} and {m:x_0=0.5}. Work out {m:x_3}. Give your answer to 4 decimal places.</p>
-      <ol class="ladder"><li>Work out {m:x_1=cos 0.5}, then {m:x_2}, then {m:x_3}, using the Ans key.</li><li>Check that your calculator shows RAD, not DEG.</li></ol>
+      <p class="qtext">Set the calculator to RAD. {m:x_(n+1)=cos(x_n)} and {m:x_0=0.5}. Work out {m:x_3}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Work out {m:x_1=cos(0.5)}, then {m:x_2}, then {m:x_3}, using the Ans key.</li><li>Check that your calculator shows RAD, not DEG.</li></ol>
       <ul class="wrong"><li data-if="0.9998">Your calculator is in degree mode. The angle must be in radians, so switch the calculator to RAD and work out all three steps again.</li></ul>
-      <div class="solution"><p>{m:x_1=cos 0.5=0.8776}, {m:x_2=cos 0.8776=0.6390} and {m:x_3=cos 0.6390=0.8027}, in radians.</p></div>
+      <div class="solution"><p>{m:x_1=cos(0.5)=0.8776}, {m:x_2=cos(0.8776)=0.6390} and {m:x_3=cos(0.6390)=0.8027}, in radians.</p></div>
     </div>
   </div>
 </section>
@@ -592,7 +592,7 @@
         <li>The formula needs {m:f'(x_n)} to exist and not be 0. Lesson 6 shows what goes wrong otherwise.</li>
         <li>On the calculator, type the formula with Ans in every place where {m:x_n} appears, with brackets round the numerator and the denominator. For {m:f(x)=x^3-2x-5} the keys make Ans &minus; (Ans&sup3; &minus; 2 &times; Ans &minus; 5) &divide; (3 &times; Ans&sup2; &minus; 2). Press equals for each new value.</li>
         <li>Newton&ndash;Raphson is an iteration {m:x_(n+1)=g(x_n)}, with {m:g(x)=x-frac(f(x), f'(x))}.</li>
-        <li>If f contains {m:sin x} or {m:cos x}, work in radians: set the calculator on this page to RAD.</li>
+        <li>If f contains {m:sin(x)} or {m:cos(x)}, work in radians: set the calculator on this page to RAD.</li>
       </ul>
     </div>
     <div class="worked">
@@ -629,10 +629,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: with cosine</h3>
-      <p>Set the calculator to RAD. Use Newton&ndash;Raphson on {m:cos x=x} with {m:x_0=1}. Give {m:x_1} and {m:x_2} to 4 decimal places.</p>
+      <p>Set the calculator to RAD. Use Newton&ndash;Raphson on {m:cos(x)=x} with {m:x_0=1}. Give {m:x_1} and {m:x_2} to 4 decimal places.</p>
       <ol class="steps">
-        <li>{m:f(x)=cos x-x}, so {m:f'(x)=-sin x-1}.</li>
-        <li>{m:f(1)=cos 1-1=-0.4597} and {m:f'(1)=-sin 1-1=-1.8415}.</li>
+        <li>{m:f(x)=cos(x)-x}, so {m:f'(x)=-sin(x)-1}.</li>
+        <li>{m:f(1)=cos(1)-1=-0.4597} and {m:f'(1)=-sin(1)-1=-1.8415}.</li>
         <li>{m:x_1=1-frac(-0.4597, -1.8415)=1-0.2496=0.7504}. Then {m:x_2=0.7391}.</li>
       </ol>
       <!-- No figure: the working is values of f and its derivative in radians. Lesson 3 showed the cobweb for the same equation. -->
@@ -672,10 +672,10 @@
       <div class="solution"><p>{m:f'(x)=2e^(2x)}. {m:f(1)=e^2-7=0.3891} and {m:f'(1)=2e^2=14.7781}. So {m:x_1=1-frac(0.3891, 14.7781)=0.9737}.</p></div>
     </div>
     <div class="q" data-answers="2.2930" data-mode="value">
-      <p class="qtext">Set the calculator to RAD. Use Newton&ndash;Raphson on {m:f(x)=3 sin x-x} with {m:x_0=2.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
-      <ol class="ladder"><li>The derivative of {m:3 sin x} is {m:3 cos x}. Write {m:f'(x)}.</li><li>Work out {m:f(2.5)} and {m:f'(2.5)} in radians. Both are negative.</li></ol>
+      <p class="qtext">Set the calculator to RAD. Use Newton&ndash;Raphson on {m:f(x)=3 sin(x)-x} with {m:x_0=2.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:3 sin(x)} is {m:3 cos(x)}. Write {m:f'(x)}.</li><li>Work out {m:f(2.5)} and {m:f'(2.5)} in radians. Both are negative.</li></ol>
       <ul class="wrong"><li data-if="3.6863">Your calculator is in degree mode. The angle must be in radians, so switch the calculator to RAD and work out {m:f(2.5)} and {m:f'(2.5)} again.</li></ul>
-      <div class="solution"><p>{m:f'(x)=3 cos x-1}. {m:f(2.5)=3 sin 2.5-2.5=-0.7046} and {m:f'(2.5)=3 cos 2.5-1=-3.4034}. So {m:x_1=2.5-frac(-0.7046, -3.4034)=2.2930}.</p></div>
+      <div class="solution"><p>{m:f'(x)=3 cos(x)-1}. {m:f(2.5)=3 sin(2.5)-2.5=-0.7046} and {m:f'(2.5)=3 cos(2.5)-1=-3.4034}. So {m:x_1=2.5-frac(-0.7046, -3.4034)=2.2930}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the Newton&ndash;Raphson iteration for {m:f(x)=x^2-5}?</p>
@@ -1091,10 +1091,10 @@
       <div class="solution"><p>{m:f(1.8635)=1.8635^3-1.8635^2-3=6.47125-3.47263-3=-0.00138}, which is {m:-0.0014} to 4 decimal places. Also {m:f(1.8645)=0.0053}. The signs differ, so the root is between 1.8635 and 1.8645.</p></div>
     </div>
     <div class="q" data-answers="0.4506" data-mode="value">
-      <p class="qtext">Set the calculator to RAD. Use Newton&ndash;Raphson on {m:f(x)=cos x-2x} with {m:x_0=0.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
-      <ol class="ladder"><li>The derivative of {m:cos x} is {m:-sin x}. Write {m:f'(x)}.</li><li>Work out {m:f(0.5)} and {m:f'(0.5)} in radians. Both are negative.</li></ol>
-      <ul class="wrong"><li data-if="0.5">Your calculator is in degree mode, where {m:cos 0.5} is almost 1 and the step is tiny. The angle must be in radians, so switch the calculator to RAD.</li></ul>
-      <div class="solution"><p>{m:f'(x)=-sin x-2}. {m:f(0.5)=cos 0.5-1=-0.1224} and {m:f'(0.5)=-sin 0.5-2=-2.4794}. So {m:x_1=0.5-frac(-0.1224, -2.4794)=0.4506}.</p></div>
+      <p class="qtext">Set the calculator to RAD. Use Newton&ndash;Raphson on {m:f(x)=cos(x)-2x} with {m:x_0=0.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:cos(x)} is {m:-sin(x)}. Write {m:f'(x)}.</li><li>Work out {m:f(0.5)} and {m:f'(0.5)} in radians. Both are negative.</li></ol>
+      <ul class="wrong"><li data-if="0.5">Your calculator is in degree mode, where {m:cos(0.5)} is almost 1 and the step is tiny. The angle must be in radians, so switch the calculator to RAD.</li></ul>
+      <div class="solution"><p>{m:f'(x)=-sin(x)-2}. {m:f(0.5)=cos(0.5)-1=-0.1224} and {m:f'(0.5)=-sin(0.5)-2=-2.4794}. So {m:x_1=0.5-frac(-0.1224, -2.4794)=0.4506}.</p></div>
     </div>
   </div>
 </section>
@@ -1119,18 +1119,18 @@
       </div>
     </div>
     <div class="q" data-answers="1.9010" data-mode="value" data-marks="5">
-      <p class="qtext">[5 marks] Set the calculator to RAD. The function f is given by {m:f(x)=2 sin x-x}. {m:f(1.8)=0.1477} and {m:f(2)=-0.1814}, to 4 decimal places, so f has a root between 1.8 and 2. Use Newton&ndash;Raphson with {m:x_0=2} to find {m:x_1}. Give your answer to 4 decimal places.</p>
-      <ol class="ladder"><li>Differentiate: the derivative of {m:2 sin x} is {m:2 cos x}. Write {m:f'(x)}.</li><li>Work out {m:f'(2)} in radians, then put it, and the value of {m:f(2)} given above, into the formula.</li></ol>
+      <p class="qtext">[5 marks] Set the calculator to RAD. The function f is given by {m:f(x)=2 sin(x)-x}. {m:f(1.8)=0.1477} and {m:f(2)=-0.1814}, to 4 decimal places, so f has a root between 1.8 and 2. Use Newton&ndash;Raphson with {m:x_0=2} to find {m:x_1}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>Differentiate: the derivative of {m:2 sin(x)} is {m:2 cos(x)}. Write {m:f'(x)}.</li><li>Work out {m:f'(2)} in radians, then put it, and the value of {m:f(2)} given above, into the formula.</li></ol>
       <ul class="wrong">
         <li data-if="2.0990">You added the fraction. The formula takes it away, and the fraction {m:frac(f(2), f'(2))} is positive here, so {m:x_1} is less than 2.</li>
-        <li data-if="2.1816">Your calculator is in degree mode, so {m:f'(2)} came out as 0.9988. Switch the calculator to RAD and work out {m:2 cos 2-1} again.</li>
+        <li data-if="2.1816">Your calculator is in degree mode, so {m:f'(2)} came out as 0.9988. Switch the calculator to RAD and work out {m:2 cos(2)-1} again.</li>
         <li data-if="3.9326">Your calculator is in degree mode, so you worked out {m:f(2)} and {m:f'(2)} in degrees. Switch the calculator to RAD and work them out again.</li>
       </ul>
       <div class="solution">
-        <p>{m:f'(x)=2 cos x-1}, so {m:f'(2)=2 cos 2-1=2*(-0.4161)-1=-1.8323}. Then {m:x_1=2-frac(-0.1814, -1.8323)=2-0.0990=1.9010}.</p>
+        <p>{m:f'(x)=2 cos(x)-1}, so {m:f'(2)=2 cos(2)-1=2*(-0.4161)-1=-1.8323}. Then {m:x_1=2-frac(-0.1814, -1.8323)=2-0.0990=1.9010}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:f'(x)=2 cos x-1}</li>
-          <li><b>B1</b> for {m:cos 2=-0.4161}, in radians</li>
+          <li><b>M1</b> for {m:f'(x)=2 cos(x)-1}</li>
+          <li><b>B1</b> for {m:cos(2)=-0.4161}, in radians</li>
           <li><b>A1</b> for {m:f'(2)=-1.8323}</li>
           <li><b>M1</b> for substituting into {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}</li>
           <li><b>A1</b> for {m:x_1=1.9010}</li>
@@ -1196,7 +1196,7 @@
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Retyping a rounded value into the calculator instead of using the Ans key. The rounding builds up, and the last value drifts.</li>
-      <li>Using degrees when the function has {m:sin x} or {m:cos x}. Set the calculator to RAD.</li>
+      <li>Using degrees when the function has {m:sin(x)} or {m:cos(x)}. Set the calculator to RAD.</li>
       <li>Dividing by an expression that could be 0, or squaring both sides, when rearranging an equation, without checking the roots.</li>
       <li>Thinking that a start close to a root guarantees convergence.</li>
       <li>Thinking that a staircase always converges, or that a cobweb always diverges. Either shape can do either.</li>
