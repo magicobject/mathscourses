@@ -824,6 +824,25 @@ test('no blank of a "Now you finish it" box is printed in its own step or the ne
   expect(problems).toEqual([]);
 });
 
+// Does a worked example state this function key as an answer? Spaces in the key may be spaced out on the page, and a
+// key does not count when it is only a factor of a longer product or sum: directly after a letter, digit, power or
+// closing bracket (sin(x)cos(x), sin(x) cos(x)), inside an opening bracket (d/dx(cos(x))), or directly before a multiplication, bracket, power, digit or another
+// function (cos(x) sin(x)). A word before or after it (in prose: "The derivative is 14cos(7x) when ...") does not hide it.
+function functionKeyIsStated(workedText: string, key: string): boolean {
+  const text = workedText.toLowerCase().replace(/\*/g, '');
+  const pattern = [...key.toLowerCase().replace(/\*/g, '')].map((ch) => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*');
+  const before = String.raw`(?<![a-z0-9(])(?<![0-9^)(]\s*)`;
+  const after = String.raw`(?!\s*(?:[*(^0-9]|sin|cos|tan|sec|cot|ln|sqrt|e\^|pi))`;
+  return new RegExp(`${before}${pattern}${after}`).test(text);
+}
+
+test('the worked-example key check catches a stated function answer, and not a factor of a longer expression', () => {
+  for (const stated of ['so f(x) = 14cos(7x).', 'the derivative is 14cos(7x).', 'so f(x)=14cos(7x) when x is zero.', 'the answer is 3cos(x)-4sin(x).', 'so y = 3cos(x)-4sin(x) here.']) {
+    expect(functionKeyIsStated(stated, stated.includes('14') ? '14cos(7x)' : '3cos(x)-4sin(x)'), stated).toBe(true);
+  }
+  for (const factor of ['2sin(x)cos(x)', '2sin(x) cos(x)', 'cos(x) sin(x)', 'cos(x)*2', '3cos(x)^2', 'frac(d, dx)(cos(x))=-sin(x)']) expect(functionKeyIsStated(factor, 'cos(x)'), factor).toBe(false);
+});
+
 test('no keyed number or function in a practice, review or exam question is a worked example\'s result', () => {
   const workedText = [...SOURCE.matchAll(/<div class="worked[^"]*">([\s\S]*?)<\/div>/g)].map((m) => plain(m[1])).join(' | ');
   const compact = workedText.toLowerCase().replace(/[\s*]/g, '');
@@ -843,14 +862,7 @@ test('no keyed number or function in a practice, review or exam question is a wo
         const t = k.replace('-', '');
         if (t.length < 2) continue;
         if (new RegExp(`(^|[^\\d.])${t.replace('.', '\\.')}($|[^\\d.])`).test(workedText)) problems.push(`${q.plain.slice(0, 50)}: the key ${k} appears in a worked example`);
-      } else if (k.length >= 6) {
-        // A function key counts when a worked example gives it as a result: after "=" and not followed by more of an
-        // expression. (Since trig takes brackets, a short key such as cos(x) is also a piece of longer expressions, such as
-        // sin(x)cos(x), which do not give the answer away.)
-        const key = k.toLowerCase().replace(/\*/g, '');
-        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        if (new RegExp(`=${escaped}(?![a-z0-9(^])`).test(compact)) problems.push(`${q.plain.slice(0, 50)}: the key ${k} appears in a worked example`);
-      }
+      } else if (k.length >= 6 && functionKeyIsStated(workedText, k)) problems.push(`${q.plain.slice(0, 50)}: the key ${k} appears in a worked example`);
     }
   }
   expect(problems).toEqual([]);
