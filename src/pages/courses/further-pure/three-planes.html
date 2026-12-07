@@ -1,0 +1,1056 @@
+<main class="book strand-fp-matrices" data-calc="scientific" data-book-page="topic" data-topic="three-planes">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Matrices &middot; Part 2</span>
+      <h1>Three equations, three planes</h1>
+      <p class="lead">Each equation {m:ax+by+cz=d} is a plane, so three equations in {m:x}, {m:y} and {m:z} are three planes, and a solution is a point on all three. Usually they meet at exactly one point, and the determinant is not 0. When the determinant is 0 there are seven other ways three planes can sit, and this page names them all: the <b>sheaf</b> (three planes through one line), the <b>prism</b> (the planes meet in pairs but never all together), planes that are parallel, and planes that are the same. You will tell them apart from the equations, with the determinant and with elimination, and find the line of a sheaf (not needed for OCR A).</p>
+      <p class="where-use"><b>Where you will use this:</b> in the topic on eigenvalues and eigenvectors, where you ask when a matrix equation has a solution other than zero, which is a determinant of 0 again. Any system of three linear equations, in physics, economics or a circuit, is three planes, and this topic tells you whether it has one answer, a line of answers or none.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Three equations, three planes</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on solving equations with matrices (writing equations as {m:A x=b}, the determinant, and what a singular matrix means) and on planes in three dimensions (the normal vector, and the equation {m:r"."n=k}). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-three-equations-make-three-planes">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> The way three planes meet is part of every Further Pure course. Edexcel and MEI examine it in the first year of Further Maths (the AS), and AQA and OCR A in the second year, so check when your own course reaches it. Every board asks you to explain what a solution, or the failure of a solution, of three linear equations means geometrically. OCR A says plainly that you do not need to <b>find</b> the infinite set of solutions of a singular system. Lesson 4 does exactly that, so it is marked <b>not OCR A</b>. The other three specifications do not say the line is left out, so it is taught here: if your own course never asks for it, skip lesson 4 and the questions that use it.</p>
+    <p><b>Calculator or by hand?</b> A calculator can find a 3 by 3 determinant, and can solve three equations that have one solution. It cannot say which of the seven other cases you are in: for a singular matrix it only reports an error. So the classifying is done by hand, by comparing normals and by elimination, and an exam question that says &ldquo;show that&rdquo; needs your working. A calculator is needed only to turn {m:cos theta} into an angle, and it must be in <b>degrees</b> mode (the question says if it wants radians).</p></div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the determinant {m:dmat(2, 1; 3, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>For a 2 by 2 matrix, multiply the main diagonal, then take away the product of the other diagonal.</li><li>The main diagonal gives {m:2*4=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the two products. The determinant takes the second product away: {m:8-3}.</li>
+        <li data-if="-5">You took the other diagonal first, {m:1*3-2*4=-5}. Start with the main diagonal: {m:2*4-1*3}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 1; 3, 4)=2*4-1*3=8-3=5}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:x+y=5} and {m:x-y=1}. Find {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>Add the two equations, so that {m:y} cancels.</li><li>{m:2x=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You stopped at {m:2x=6}. Divide by 2 to find {m:x}.</li>
+        <li data-if="2">That is {m:y}. Taking the second equation from the first gives {m:2y=4}, so {m:y=2}. The question asks for {m:x}.</li>
+      </ul>
+      <div class="solution"><p>Adding gives {m:2x=6}, so {m:x=3}. Then {m:y=5-3=2}. Check: {m:3-2=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A plane has normal {m:n=col(2, -1, 1)} and passes through {m:A(1, 2, 3)}. Its equation is {m:2x-y+z=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:k=a"."n}: multiply the matching entries, then add.</li><li>The products are {m:1*2=2}, {m:2*(-1)=-2} and {m:3*1=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You dropped the minus sign on the middle product. {m:2*(-1)=-2}, so {m:k=2-2+3}.</li>
+        <li data-if="6">You added the coordinates of {m:A}, {m:1+2+3}. {m:k} is the scalar product {m:a"."n}, found by multiplying matching entries first.</li>
+      </ul>
+      <div class="solution"><p>{m:k=a"."n=1*2+2*(-1)+3*1=2-2+3=3}.</p></div>
+    </div>
+
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Find the determinant {m:dmat(1, 2, 0; 0, 1, 3; 2, 0, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row: each entry times its 2 by 2 determinant, with signs {m:+}, {m:-}, {m:+}.</li><li>The middle 2 by 2 determinant is {m:0*1-3*2=-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-11">You did not change the sign of the middle term. It is {m:-2*(-6)=+12}, so the total is {m:1+12=13}, not {m:1-12}.</li>
+        <li data-if="1">You stopped after the first term. The second term, {m:-2*(0*1-3*2)}, is also needed.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2, 0; 0, 1, 3; 2, 0, 1)=1*(1*1-3*0)-2*(0*1-3*2)+0*(0*0-1*2)=1+12+0=13}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The line {m:r=col(1, 0, 2)+t col(2, 1, -1)} meets the plane {m:x+y+z=7}. Find {m:t}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=1+2t}, {m:y=t} and {m:z=2-t} into the plane.</li><li>{m:(1+2t)+t+(2-t)=3+2t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You stopped at {m:2t=4}. Divide by 2 to find {m:t}.</li>
+        <li data-if="5">You added 3 to 7. {m:3+2t=7} gives {m:2t=7-3=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:3+2t=7} gives {m:2t=4}, so {m:t=2}. The point is {m:col(1, 0, 2)+2col(2, 1, -1)=col(5, 2, 0)}.</p></div>
+    </div>
+
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Three equations make three planes</h2>
+    <p>You know that {m:x+2y-z=4} is a plane: the numbers in front of {m:x}, {m:y} and {m:z} are a normal vector, {m:col(1, 2, -1)}. Three equations in {m:x}, {m:y} and {m:z} are three planes. A solution of all three equations is a point whose coordinates make every equation true, which means it is <b>on all three planes at once</b>. So solving three equations is the same job as asking where three planes meet.</p>
+    <p>Write the equations as {m:A x=b}. Each <b>row</b> of {m:A} is the normal of one plane, and {m:b} holds the right-hand sides. When {m:det A} is not 0, {m:A} has an inverse and {m:x=A^(-1) b} gives exactly one solution. Geometrically, a non-zero determinant means the three normals do not all lie in one flat sheet, so the three planes are tilted against each other like the floor and two walls of a corner of a room, and they meet at a single point.</p>
+    <figure class="figure-lg">{fig:three-planes-point}<figcaption>The planes {m:x+y+z=6}, {m:x-y+z=2} and {m:x+y-z=4}, each drawn as a patch round the point {m:P(3, 2, 1)}. They meet at {m:P} and nowhere else. The determinant of their matrix of coefficients is 4, not 0. A drawing of space is not to scale along the x-axis.</figcaption></figure>
+    <p>Four things to get right every time:</p>
+    <ul class="tick">
+      <li><b>One solution means one point.</b> The three planes share exactly one point, and {m:det A} is not 0.</li>
+      <li><b>The rows of {m:A} are the normals.</b> A missing letter is a coefficient of 0, so {m:x-3y=5} has the row {m:1, -3, 0}.</li>
+      <li><b>A point is on all three planes when it makes all three equations true.</b> Checking two of the three is not enough.</li>
+      <li><b>You can still solve by elimination.</b> Take one equation from another to remove a letter, as in the examples below. The determinant tells you in advance whether it will work.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> three equations are three planes, and a solution is a point on all three. The rows of {m:A} are the normals. {m:det A!=0} means exactly one solution: the planes meet at a single point. What happens when {m:det A=0} is the rest of this page.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: finding the point by elimination</h3>
+      <p>Find the point where the planes {m:x+y+z=6}, {m:x-y+z=2} and {m:x+y-z=4} meet.</p>
+      <ol class="steps"><li>Equation 1 minus equation 2: {m:2y=4}, so {m:y=2}.</li><li>Equation 1 minus equation 3: {m:2z=2}, so {m:z=1}.</li><li>Then {m:x=6-2-1=3}.</li></ol>
+      <p>The planes meet at {m:(3, 2, 1)}. Check equation 2: {m:3-2+1=2}. Check equation 3: {m:3+2-1=4}. The determinant is {m:dmat(1, 1, 1; 1, -1, 1; 1, 1, -1)=1*(1-1)-1*(-1-1)+1*(1+1)=0+2+2=4}, not 0, so this is the only point.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: is this point on all three planes?</h3>
+      <p>Is the point {m:(1, -1, 2)} on all three of the planes {m:2x+y+z=3}, {m:x-y+2z=6} and {m:3x+y-z=0}?</p>
+      <ol class="steps"><li>Plane 1: {m:2*1+(-1)+2=3}. True.</li><li>Plane 2: {m:1-(-1)+2*2=6}. True.</li><li>Plane 3: {m:3*1+(-1)-2=0}. True.</li></ol>
+      <p>Yes, it is on all three planes. The determinant is {m:dmat(2, 1, 1; 1, -1, 2; 3, 1, -1)=2*(1-2)-1*(-1-6)+1*(1+3)=-2+7+4=9}, not 0, so it is the only point they share.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: when is there exactly one point?</h3>
+      <p>The planes are {m:x+2y+z=3}, {m:2x+ky+3z=1} and {m:x+3y+2z=2}. For which values of {m:k} do they meet at exactly one point?</p>
+      <ol class="steps"><li>The determinant is {m:1*(2k-9)-2*(4-3)+1*(6-k)=2k-9-2+6-k=k-5}.</li><li>There is exactly one point when {m:det A!=0}, which is when {m:k!=5}.</li></ol>
+      <p>For every {m:k} except 5 the three planes meet at one point. When {m:k=5} the determinant is 0 and they do not.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Is the point {m:(2, 1, -1)} on all three of the planes {m:x+y+z=2}, {m:2x-y+z=2} and {m:x+3y-z=6}?</p>
+      <ol class="steps"><li>Plane 1: {m:2+1+(-1)=}<span class="blank" data-answers="2">___</span>.</li><li>Plane 2: {m:2*2-1+(-1)=}<span class="blank" data-answers="2">___</span>.</li><li>Plane 3: {m:2+3*1-(-1)=}<span class="blank" data-answers="6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The three values are 2, 2 and 6, which are the right-hand sides, so the point is on all three planes.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three equations make three planes</h2>
+    <div class="key" id="how-to-type-matrix">
+      <p><b>How to type a matrix answer.</b></p>
+      <ul>
+        <li>The grid of boxes is the matrix, with one box for each entry and row 1 along the top. Its size is the size of the answer. A column of three numbers is a grid with one column.</li>
+        <li>Type one number in each box. Press Tab to move along a row, the Up and Down arrow keys to move between rows, and Enter to check.</li>
+        <li>Work out every entry. Do not leave a sum inside a box.</li>
+        <li>Type a negative number as <span class="typed">-3</span> and a fraction as <span class="typed">1/2</span> or <span class="typed">-3/2</span>, in its simplest form.</li>
+        <li>After you press Check, each box is marked right, nearly right or not right. A box marked nearly right has the right value in the wrong form, such as <span class="typed">2/4</span> for <span class="typed">1/2</span>.</li>
+        <li>Do not type commas, brackets or bars in a box.</li>
+      </ul>
+    </div>
+
+    <div class="q" data-answers="1, 2, -1 | 2, -1, 3 | 1, -3, 0" data-mode="matrix" data-rows="3" data-cols="3">
+      <p class="qtext">Write {m:x+2y-z=4}, {m:2x-y+3z=1} and {m:x-3y=5} as {m:A mat(x; y; z)=b}. Type {m:A} in the grid, one row for each equation.</p>
+      <ol class="ladder"><li>Each row has the coefficients of {m:x}, {m:y} and {m:z}, in that order.</li><li>The third equation has no {m:z}, so its {m:z} coefficient is 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 2, 1 | 2, -1, 3 | 1, -3, 0">You lost the minus sign in front of {m:z} in the first equation. The coefficient is {m:-1}.</li>
+        <li data-if="1, 2, -1 | 2, -1, 3 | 1, -3, 5">You put the 5 where the missing {m:z} coefficient goes. The 5 is on the right-hand side, so it belongs in {m:b}. The coefficient of {m:z} is 0.</li>
+      </ul>
+      <div class="solution"><p>{m:A=mat(1, 2, -1; 2, -1, 3; 1, -3, 0)}. The right-hand side is {m:b=mat(4; 1; 5)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-10" data-mode="value">
+      <p class="qtext">Find the determinant {m:dmat(1, 2, 1; 2, 1, 0; 1, 0, 3)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row, with signs {m:+}, {m:-}, {m:+}.</li><li>The three 2 by 2 determinants are {m:1*3-0*0=3}, {m:2*3-0*1=6} and {m:2*0-1*1=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You added the middle term. It is taken away: {m:-2*6=-12}, not {m:+12}.</li>
+        <li data-if="-9">You left out the last term. {m:1*(2*0-1*1)=-1} is also needed, so the total is {m:3-12-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2, 1; 2, 1, 0; 1, 0, 3)=1*(1*3-0*0)-2*(2*3-0*1)+1*(2*0-1*1)=3-12-1=-10}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Three planes have equations whose matrix of coefficients has determinant 7. How do the planes meet?</p>
+      <ul class="options">
+        <li data-correct>At exactly one point</li>
+        <li data-why="Planes that meet in a line need a determinant of 0. A determinant that is not 0 means one solution.">In a line</li>
+        <li data-why="Planes with no common point also need a determinant of 0. A determinant that is not 0 means the system has a solution, and exactly one.">They have no point in common</li>
+      </ul>
+      <ol class="ladder"><li>A non-zero determinant means {m:A} has an inverse.</li><li>{m:x=A^(-1) b} gives exactly one solution.</li></ol>
+      <div class="solution"><p>{m:det A!=0} means the matrix has an inverse, so there is exactly one solution: the three planes meet at one point.</p></div>
+    </div>
+
+    <div class="q" data-answers="2 | 3 | -1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Solve {m:2x+y=7}, {m:y+2z=1} and {m:x+z=1}. Type the point {m:(x, y, z)} in the grid, with {m:x} at the top.</p>
+      <ol class="ladder"><li>The third equation gives {m:z=1-x}. Put that into the second equation.</li><li>The second becomes {m:y+2(1-x)=1}, so {m:y=2x-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1 | 3 | 2">You listed the coordinates in the order {m:z}, {m:y}, {m:x}. The grid wants {m:x} first.</li>
+        <li data-if="2 | 3 | 1">You wrote {m:z=x-1} from {m:x+z=1}. Move {m:x} across: {m:z=1-x}, which is {m:-1} when {m:x=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=1-x} and {m:y=2x-1}. The first equation is {m:2x+(2x-1)=7}, so {m:4x=8} and {m:x=2}. Then {m:y=3} and {m:z=-1}. Check: {m:2*2+3=7}, {m:3+2*(-1)=1}, {m:2+(-1)=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The planes {m:x+3y+z=1}, {m:2x+ky+2z=3} and {m:x+2y+3z=5} do not meet at a single point. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>They do not meet at one point when {m:det A=0}. Expand along the top row.</li><li>{m:det A=1*(3k-4)-3*(6-2)+1*(4-k)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You left out the middle term, {m:-3*(6-2)=-12}. Without it {m:det A=2k}, which is the wrong equation.</li>
+        <li data-if="-6">You added the middle term, {m:+12}, instead of taking it away. It is {m:-3*(2*3-2*1)=-12}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=1*(3k-4)-3*(2*3-2*1)+1*(2*2-k*1)=3k-4-12+4-k=2k-12}. This is 0 when {m:k=6}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which point is on all three of the planes {m:x+y+z=4}, {m:2x-y+z=3} and {m:x+2y-z=1}?</p>
+      <ul class="options">
+        <li data-correct>{m:(1, 1, 2)}</li>
+        <li data-why="This point is on the first plane, 2 + 1 + 1 = 4, but not on the second: 4 - 1 + 1 = 4, not 3.">{m:(2, 1, 1)}</li>
+        <li data-why="This point is on the first plane, 1 + 2 + 1 = 4, but not on the second: 2 - 2 + 1 = 1, not 3.">{m:(1, 2, 1)}</li>
+      </ul>
+      <ol class="ladder"><li>Put each point into all three equations. One failure rules a point out.</li><li>Try {m:(1, 1, 2)} first in the second equation.</li></ol>
+      <div class="solution"><p>For {m:(1, 1, 2)}: {m:1+1+2=4}, {m:2*1-1+2=3} and {m:1+2*1-2=1}. All three are true.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. When there is not one point: the other seven cases</h2>
+    <p>If {m:det A=0} the three planes do not meet at exactly one point. The determinant says only that. To find out what does happen, look at the three normals, the rows of {m:A}. When the determinant is 0 the normals all lie in one flat sheet, so there is a direction at right angles to all three of them, and sliding along that direction keeps you on or off each plane in the same way. That is why the planes cannot form a corner.</p>
+    <p>Three planes can sit in <b>eight</b> ways in all. Sort them by how many of the normals are parallel (multiples of each other):</p>
+    <ul class="tick">
+      <li><b>No two normals parallel, {m:det A=0}.</b> Either the planes share a line, a <b>sheaf</b>, or they meet in pairs in three parallel lines with no point common to all three, a <b>prism</b>. Lesson 3 tells these apart.</li>
+      <li><b>Exactly two normals parallel.</b> Either the two planes are different and parallel, and the third cuts them in two separate lines (no point on all three), or the two planes are the same plane, and the third cuts it in a line (every point of that line is a solution).</li>
+      <li><b>All three normals parallel.</b> Either the three planes are all different (no point), or two are the same and the third is different (no point), or all three are the same plane (every point of it is a solution).</li>
+    </ul>
+    <p>Together with the one-point case, that makes {m:1+2+2+3=8}. Whether two planes with parallel normals are <b>different</b> or <b>the same</b> depends on the right-hand sides. Write both equations with the same left-hand side. If the right-hand sides then match, the planes are the same. If they do not, the planes are parallel and different.</p>
+    <figure class="figure-lg">{fig:three-planes-two-parallel}<figcaption>The planes {m:x+y+z=3} and {m:2x+2y+2z=10} (which is {m:x+y+z=5}) are parallel and different, and {m:x-y=0} cuts both. There are two lines where pairs of planes meet, and no point on all three.</figcaption></figure>
+    <figure class="figure-lg">{fig:three-planes-three-parallel}<figcaption>Three parallel planes, {m:x+2y-z=-1}, {m:x+2y-z=3} and {m:x+2y-z=5}. They never meet.</figcaption></figure>
+    <figure class="figure-lg">{fig:three-planes-coincident}<figcaption>The plane {m:x+y+z=3} twice, once as {m:2x+2y+2z=6} (the smaller patch), and the plane {m:x-y=0}. The same plane, cut by a third, gives a line of solutions.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:det A=0} says there is no unique point, and nothing more. Then look at the normals. Parallel normals mean parallel or equal planes, and equal means the right-hand sides match once the left-hand sides do. With no two normals parallel, the planes form a sheaf or a prism. Counting all eight: one point; a line of solutions (a sheaf, or two equal planes cut by a third); a plane of solutions (three equal planes); and no solution in the other four.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two parallel planes and a third</h3>
+      <p>Describe how the planes {m:x+y+z=3}, {m:2x+2y+2z=10} and {m:x-y=0} meet.</p>
+      <ol class="steps"><li>The first two normals, {m:col(1, 1, 1)} and {m:col(2, 2, 2)}, are multiples, so those planes are parallel.</li><li>Divide the second equation by 2: {m:x+y+z=5}. That is not {m:x+y+z=3}, so the planes are different.</li><li>The third normal {m:col(1, -1, 0)} is not a multiple of {m:col(1, 1, 1)}, so the third plane cuts them.</li></ol>
+      <p>Two parallel, different planes and a third that cuts both: there is no point on all three.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two equal planes and a third</h3>
+      <p>Describe how the planes {m:x+y+z=3}, {m:2x+2y+2z=6} and {m:x-y=0} meet.</p>
+      <ol class="steps"><li>The first two normals are multiples. Divide the second equation by 2: {m:x+y+z=3}, which is the first equation. So they are the same plane.</li><li>The third normal {m:col(1, -1, 0)} is not parallel to the others, so the third plane cuts the first in a line.</li></ol>
+      <p>Two equal planes and a third that cuts them: the planes meet in a line, so there are infinitely many solutions.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: three parallel planes</h3>
+      <p>Describe how the planes {m:x+2y-z=3}, {m:2x+4y-2z=-2} and {m:-x-2y+z=-5} meet.</p>
+      <ol class="steps"><li>The normals {m:col(1, 2, -1)}, {m:col(2, 4, -2)} and {m:col(-1, -2, 1)} are all multiples of {m:col(1, 2, -1)}.</li><li>Write each as {m:x+2y-z=k}. The second is {m:x+2y-z=-1}. The third is {m:x+2y-z=5}. Together with the first, which is {m:x+2y-z=3}, the three values {m:3}, {m:-1} and {m:5} are all different.</li></ol>
+      <p>Three different parallel planes: there is no point on all three.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Describe how the planes {m:x-y+2z=3}, {m:2x-2y+4z=6} and {m:3x-3y+6z=10} meet.</p>
+      <ol class="steps"><li>The normals are all multiples of {m:col(1, -1, 2)}. Twice the first right-hand side is {m:2*3=}<span class="blank" data-answers="6">___</span>, which matches the second equation, so these two are the same plane.</li><li>Three times the first right-hand side is {m:3*3=}<span class="blank" data-answers="9">___</span>, but the third equation says 10.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The first two equations are the same plane, and the third is parallel to it but different, so there is no point on all three.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the other seven cases</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two of three planes are parallel and different. The third plane is not parallel to them. How many points are on all three planes?</p>
+      <ul class="options">
+        <li data-correct>None: the third plane cuts the parallel pair in two separate lines</li>
+        <li data-why="One point needs a non-zero determinant. Two parallel planes make the determinant 0, and different parallel planes share no point at all, so there is nothing for the third plane to meet.">Exactly one</li>
+        <li data-why="A line of solutions needs the two parallel planes to be the same plane. Different parallel planes share no point.">A whole line of them</li>
+      </ul>
+      <ol class="ladder"><li>Different parallel planes never meet each other.</li><li>A point on all three planes would be on both parallel planes.</li></ol>
+      <div class="solution"><p>A point on all three would be on both of the parallel, different planes, and they have no point in common. So there is no point on all three.</p></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The planes {m:x+y+z=3} and {m:2x+2y+2z=k} are the same plane. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The second left-hand side is twice the first. The right-hand sides must match in the same way.</li><li>{m:k=2*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You copied the 3. The left-hand side doubled, so the right-hand side must double too.</li>
+        <li data-if="5">You added 2 to 3. The planes are the same when the right-hand side is multiplied by 2, so {m:k=2*3}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x+2y+2z=6} is twice {m:x+y+z=3}, so it is the same plane. {m:k=6}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">The planes {m:3x-y+2z=1} and {m:-6x+2y+kz=5} are parallel. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The second normal must be a multiple of {m:col(3, -1, 2)}. Compare the {m:x} entries.</li><li>{m:-6=-2*3}, so the multiplier is {m:-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You used the multiplier {m:+2}. The multiplier is {m:-2}, because {m:-6=-2*3}, so the last entry is {m:-2*2=-4}.</li>
+        <li data-if="2">You copied the 2 from the first normal. The multiplier is {m:-2}, so the last entry is {m:-2*2=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(-6, 2, k)=-2col(3, -1, 2)=col(-6, 2, -4)}, so {m:k=-4}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The planes are {m:x+y-z=2}, {m:2x+2y-2z=4} and {m:3x+3y-3z=7}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>The first two are the same plane and the third is parallel to them but different, so there is no point on all three</li>
+        <li data-why="A line of solutions needs the third plane to cut the others. Here its normal is a multiple of theirs, so it is parallel to them, and it is a different plane because 3 times 2 is 6, not 7.">The planes meet in a line</li>
+        <li data-why="Three planes are all the same only when every right-hand side matches. Here 3 times 2 is 6, but the third equation says 7.">All three are the same plane, so every point of it is a solution</li>
+      </ul>
+      <ol class="ladder"><li>Write each as {m:x+y-z=k}.</li><li>The three values of {m:k} are {m:2}, {m:2} and {m:frac(7, 3)}.</li></ol>
+      <div class="solution"><p>The second is {m:x+y-z=2}, the same as the first. The third is {m:x+y-z=frac(7, 3)}, which is parallel but different. A point on all three would have {m:x+y-z=2} and {m:x+y-z=frac(7, 3)}, which is impossible.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The planes are {m:x-y+z=1}, {m:2x-2y+2z=2} and {m:-x+y-z=-1}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>All three are the same plane, so every point of that plane is a solution</li>
+        <li data-why="Parallel normals do not stop planes from being the same. Here every equation is a multiple of the first, right-hand side included, so they are all one plane and the points of it are solutions.">There is no solution, because all three normals are parallel</li>
+        <li data-why="A single line needs a plane that cuts the others. Here all three equations describe the same plane, so the solutions fill a whole plane, not just a line.">The solutions form a line</li>
+      </ul>
+      <ol class="ladder"><li>Check each equation is a multiple of the first, with the right-hand side too.</li><li>The second equation is the first multiplied by 2, and the third is the first multiplied by {m:-1}.</li></ol>
+      <div class="solution"><p>The second equation is twice the first and the third is {m:-1} times the first, right-hand sides included. All three are the plane {m:x-y+z=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Of the eight ways three planes can meet, how many have no point common to all three? Type only the number.</p>
+      <ol class="ladder"><li>Not meeting needs the planes to share no point. List the cases with no solution.</li><li>The sheaf and the cases with a line or a plane of solutions are not counted. Neither is the single point.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You missed one case. Two equal planes with a third plane parallel to them but different also have no common point.</li>
+        <li data-if="7">You counted every case where the determinant is 0. Two of those cases have a line of solutions and one has a plane, so those do have points in common.</li>
+      </ul>
+      <div class="solution"><p>No common point: a prism; two parallel different planes cut by a third; three different parallel planes; and two equal planes with a third parallel to them. That is 4. The other four are one point, a sheaf, two equal planes cut by a third, and three equal planes.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Sheaf or prism: elimination</h2>
+    <p>Suppose {m:det A=0} and no two normals are parallel. The planes are a sheaf or a prism, and the determinant cannot say which. Elimination can. Use two of the planes to get rid of {m:x} in the other two, and then get rid of {m:y}. One of two things happens at the end:</p>
+    <ul class="tick">
+      <li>The last equation becomes {m:0=0}. It is always true, so it adds nothing, and the equations are <b>consistent</b>. The planes share a line: a <b>sheaf</b>. There are infinitely many solutions.</li>
+      <li>The last equation becomes {m:0=c} with {m:c!=0}. It is never true, so the equations are <b>inconsistent</b>. There is no common point: a <b>prism</b>. The three planes meet in pairs, in three parallel lines.</li>
+    </ul>
+    <figure class="figure-lg">{fig:three-planes-sheaf}<figcaption>A sheaf: the planes {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=6} all contain the line {m:l}, which is {m:r=col(1, 1, 1)+t col(1, -2, 1)}.</figcaption></figure>
+    <figure class="figure-lg">{fig:three-planes-prism}<figcaption>A prism: the same first two planes, with {m:x+2y+3z=9} as the third. Each pair of planes meets in a line, the three lines are parallel, and no point is on all three planes.</figcaption></figure>
+    <p>There is a quick way to see it. With no two normals parallel and {m:det A=0}, one normal is always a combination of the other two, such as {m:n_3=n_1+n_2}. Then the planes form a sheaf exactly when the right-hand sides combine the same way, {m:d_3=d_1+d_2}. If they do not, the planes form a prism.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with {m:det A=0} and no two normals parallel, eliminate. {m:0=0} means consistent, so a sheaf with a line of solutions. {m:0=c} with {m:c!=0} means inconsistent, so a prism with none. Equivalently, if one left-hand side is a combination of the others, the right-hand sides must combine in the same way for a sheaf.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a sheaf</h3>
+      <p>Show that the planes {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=6} form a sheaf.</p>
+      <ol class="steps"><li>No two normals {m:col(1, 1, 1)}, {m:col(2, 1, 0)}, {m:col(1, 2, 3)} are multiples of each other.</li><li>Equation 3 minus equation 1: {m:y+2z=3}.</li><li>Twice equation 1 minus equation 2: {m:2x+2y+2z-2x-y=6-3}, which is {m:y+2z=3}.</li><li>These are the same equation, so taking one from the other gives {m:0=0}.</li></ol>
+      <p>The equations are consistent, and no two planes are parallel, so the planes form a sheaf: they share a line.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a prism</h3>
+      <p>Show that the planes {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=9} have no point in common.</p>
+      <ol class="steps"><li>No two normals {m:col(1, 1, 1)}, {m:col(2, 1, 0)}, {m:col(1, 2, 3)} are multiples of each other, so no two planes are parallel.</li><li>Equation 3 minus equation 1: {m:y+2z=6}.</li><li>Twice equation 1 minus equation 2: {m:y+2z=3}.</li><li>A point on all three would have {m:y+2z=6} and {m:y+2z=3}, so {m:0=3}, which is impossible.</li></ol>
+      <p>The equations are inconsistent and no two planes are parallel, so the planes form a prism.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a sheaf for one value of k</h3>
+      <p>The planes are {m:x+2y+z=1}, {m:2x+y-z=3} and {m:3x+3y=k}. Find {m:k} for a sheaf, and say what happens for any other {m:k}.</p>
+      <ol class="steps"><li>Add the first two equations: {m:3x+3y+0z=4}. The third plane has the same left-hand side, {m:3x+3y}, so the third normal is the sum of the first two.</li><li>For a sheaf the right-hand sides must add the same way: {m:k=1+3=4}.</li><li>No two of the normals {m:col(1, 2, 1)}, {m:col(2, 1, -1)}, {m:col(3, 3, 0)} are parallel.</li></ol>
+      <p>When {m:k=4} the planes form a sheaf. For every other {m:k} the equations contradict ({m:3x+3y=4} and {m:3x+3y=k}) and the planes form a prism.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Do the planes {m:x-y+2z=2}, {m:2x+y-z=1} and {m:3x+z=4} form a sheaf or a prism?</p>
+      <ol class="steps"><li>Add the first two equations: {m:3x+0y+z=2+1=}<span class="blank" data-answers="3">___</span>, so the left-hand side is {m:3x+z}, which is the third plane&rsquo;s.</li><li>The third equation has right-hand side 4, so the contradiction is {m:0=4-3=}<span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The equations say {m:3x+z=3} and {m:3x+z=4}, which contradict, so there is no common point. No two normals are parallel, so the planes form a prism.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sheaf or prism</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:det A=0} and no two normals are parallel. Elimination gives the last equation {m:0=0}. What do the planes form?</p>
+      <ul class="options">
+        <li data-correct>A sheaf: three planes through one line</li>
+        <li data-why="A prism ends with a false equation, 0 equal to a number that is not 0. Here the last equation is always true, so the equations are consistent.">A prism: the planes meet in pairs but never all together</li>
+        <li data-why="Three planes with one common point have a non-zero determinant. Here the determinant is 0, so there is no unique solution.">Three planes through a single point</li>
+      </ul>
+      <ol class="ladder"><li>{m:0=0} is always true, so it gives no contradiction.</li><li>Consistent, with no parallel planes and a zero determinant.</li></ol>
+      <div class="solution"><p>The equations are consistent but have no unique solution, and no two planes are parallel. So the planes share a whole line: a sheaf.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:det A=0} and no two normals are parallel. Elimination gives the last equation {m:0=5}. What do the planes form?</p>
+      <ul class="options">
+        <li data-correct>A prism: no point is on all three planes</li>
+        <li data-why="A sheaf is consistent. An equation 0 = 5 is never true, so there is no solution at all.">A sheaf: a line of solutions</li>
+        <li data-why="0 = 5 is false, so there is no solution. Equal planes would not give a false equation.">Three equal planes</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:0=5} ever true?</li><li>A system that gives a false statement has no solution.</li></ol>
+      <div class="solution"><p>{m:0=5} is never true, so the equations are inconsistent. With no two planes parallel, the planes meet in pairs in three parallel lines: a prism.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The planes {m:x+y+2z=3}, {m:2x-y+z=1} and {m:3x+3z=k} form a sheaf. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The third left-hand side is the sum of the first two: {m:col(1, 1, 2)+col(2, -1, 1)=col(3, 0, 3)}.</li><li>The right-hand sides must add in the same way.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You subtracted the right-hand sides, {m:3-1}. The left-hand sides were added, so add the right-hand sides too.</li>
+        <li data-if="3">You copied the first right-hand side. The third equation is the first plus the second, so {m:k=3+1}.</li>
+      </ul>
+      <div class="solution"><p>The first plus the second is {m:3x+0y+3z=3+1=4}. For a sheaf, {m:3x+3z=k} must be this equation, so {m:k=4}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | 3 | 0" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Add the equations {m:x+2y+z=4} and {m:2x+y-z=1}. Type the coefficients of {m:x}, {m:y} and {m:z} in the sum in the grid.</p>
+      <ol class="ladder"><li>Add the matching coefficients: {m:1+2} for {m:x}.</li><li>For {m:z}: {m:1+(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1 | 1 | 2">You took the second equation away from the first. The question asks for the sum, so add each pair of coefficients.</li>
+        <li data-if="3 | 3 | 5">The 5 is the right-hand side, {m:4+1}. The coefficient of {m:z} is {m:1+(-1)=0}.</li>
+      </ul>
+      <div class="solution"><p>The sum is {m:3x+3y+0z=5}, so the coefficients are {m:col(3, 3, 0)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The picture shows three planes with the equations {m:x-y=0}, {m:x+y+z=6} and {m:2x+z=10}. Which is true? A drawing of space cannot decide it: use the equations.</p>
+      <figure class="figure qfig">{fig:three-planes-which}</figure>
+      <ul class="options">
+        <li data-correct>The planes form a prism: no point is on all three</li>
+        <li data-why="A sheaf needs the right-hand sides to combine like the left-hand sides. Adding the first two equations gives 2x + z = 6, but the third equation says 2x + z = 10.">The planes form a sheaf: they share a line</li>
+        <li data-why="The determinant is 0 here, because the third normal is the sum of the first two. So the planes do not meet at exactly one point.">The planes meet at exactly one point</li>
+      </ul>
+      <ol class="ladder"><li>Is the third left-hand side the sum of the first two?</li><li>Add the first two equations: {m:2x+0y+z=0+6}.</li></ol>
+      <div class="solution"><p>The first two equations add to {m:2x+z=6}, but the third plane says {m:2x+z=10}. The equations contradict, and no two normals are parallel, so the planes form a prism.</p></div>
+    </div>
+
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The planes {m:x+2y+z=4}, {m:2x+y-z=1} and {m:3y+3z=k} form a sheaf. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Twice the first minus the second gives the left-hand side {m:0x+3y+3z}.</li><li>The right-hand sides must combine the same way: {m:2*4-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added the second right-hand side, {m:2*4+1}. The second equation is taken away, so {m:2*4-1}.</li>
+        <li data-if="2">You doubled the second right-hand side and took it from the first, {m:4-2*1}. It is twice the <b>first</b> that is used: {m:2*4-1}.</li>
+      </ul>
+      <div class="solution"><p>Twice equation 1 is {m:2x+4y+2z=8}. Take away equation 2, {m:2x+y-z=1}: {m:0x+3y+3z=8-1=7}. For a sheaf the third equation must be this one, so {m:k=7}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. The line of a sheaf (not OCR A)</h2>
+    <p>When the planes form a sheaf, the solutions are all the points of one line. To find it, remember that the three equations are really only <b>two</b> independent ones: the third adds nothing. Two equations in three unknowns leave one letter free, so:</p>
+    <ol class="steps">
+      <li>Choose one letter to be the parameter. Call it {m:lambda}, so for example {m:z=lambda}.</li>
+      <li>Use two of the equations to find the other two letters in terms of {m:lambda}.</li>
+      <li>Write the point as a column {m:col(x, y, z)} and split it into a constant column and {m:lambda} times a column. That is {m:r=a+lambda d}, the vector equation of a line.</li>
+      <li>Check that the third equation holds too, and that {m:d} is at right angles to every normal, {m:n"."d=0}.</li>
+    </ol>
+    <p>The direction {m:d} is at right angles to all three normals. That is the same direction that made the determinant 0, so it is the direction the planes share. Any non-zero multiple of {m:d} gives the same line, and a different point of the line can serve as {m:a}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a sheaf (or two equal planes cut by a third), set one letter equal to {m:lambda}, solve for the other two, and write {m:r=a+lambda d}. The direction {m:d} satisfies {m:n"."d=0} for every normal {m:n}, which is a check on your working. OCR A does not ask you to find this line.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the line of the sheaf</h3>
+      <p>Find the line shared by the planes {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=6}.</p>
+      <ol class="steps"><li>Let {m:z=lambda}. The second equation gives {m:y=3-2x}.</li><li>The first becomes {m:x+(3-2x)+lambda=3}, so {m:x=lambda}. Then {m:y=3-2lambda}.</li><li>So {m:col(x, y, z)=col(lambda, 3-2lambda, lambda)=col(0, 3, 0)+lambda col(1, -2, 1)}.</li></ol>
+      <p>The line is {m:r=col(0, 3, 0)+lambda col(1, -2, 1)}. Check the third plane: {m:lambda+2(3-2lambda)+3lambda=6}. The direction is at right angles to all three normals: {m:col(1, 1, 1)"."col(1, -2, 1)=0}, {m:col(2, 1, 0)"."col(1, -2, 1)=0} and {m:col(1, 2, 3)"."col(1, -2, 1)=0}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: choosing a different letter</h3>
+      <p>Find the line shared by the planes {m:x+y=1}, {m:x-z=-1} and {m:y+z=2}.</p>
+      <ol class="steps"><li>Let {m:x=lambda}. The first equation gives {m:y=1-lambda}.</li><li>The second gives {m:z=x+1=1+lambda}.</li><li>The third: {m:(1-lambda)+(1+lambda)=2}, which is true for every {m:lambda}.</li></ol>
+      <p>The line is {m:r=col(0, 1, 1)+lambda col(1, -1, 1)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two equal planes and a third</h3>
+      <p>Find the solutions of {m:x+y+z=3}, {m:2x+2y+2z=6} and {m:x-y=0}.</p>
+      <ol class="steps"><li>The second equation repeats the first, so use only the first and third.</li><li>Let {m:x=lambda}. The third gives {m:y=lambda}, and the first gives {m:z=3-2lambda}.</li></ol>
+      <p>The solutions are the points {m:r=col(0, 0, 3)+lambda col(1, 1, -2)}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the line shared by {m:x+y=3}, {m:y-z=1} and {m:x+z=2}.</p>
+      <ol class="steps"><li>Let {m:z=lambda}. The second equation gives {m:y=}<span class="blank" data-answers="1">___</span>{m:+lambda}.</li><li>The first gives {m:x=3-y=}<span class="blank" data-answers="2">___</span>{m:-lambda}.</li><li>So the direction is {m:col(-1, 1, k)}, with {m:k=}<span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:col(x, y, z)=col(2-lambda, 1+lambda, lambda)=col(2, 1, 0)+lambda col(-1, 1, 1)}. The third equation: {m:(2-lambda)+lambda=2}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the line of a sheaf</h2>
+    <div class="q" data-answers="1 | 1 | -2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The planes {m:x-y=0}, {m:x+y+z=6} and {m:2x+z=6} meet in a line. Find a direction vector of the line, with first entry 1. Type it in the grid.</p>
+      <ol class="ladder"><li>Let {m:x=lambda}. Then find {m:y} and {m:z} in terms of {m:lambda}.</li><li>{m:y=lambda}, and the third equation gives {m:z=6-2lambda}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 1 | 2">You lost the minus sign. {m:z=6-2lambda}, so the {m:z} entry of the direction is {m:-2}.</li>
+        <li data-if="1 | 1 | 6">The 6 is the constant part of {m:z=6-2lambda}. The direction uses the number multiplying {m:lambda}, which is {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(x, y, z)=col(lambda, lambda, 6-2lambda)=col(0, 0, 6)+lambda col(1, 1, -2)}. The direction is {m:col(1, 1, -2)}. Check: {m:col(1, 1, 1)"."col(1, 1, -2)=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The line of the planes {m:x-y=0}, {m:x+y+z=6} and {m:2x+z=6} passes through a point with {m:z=0}. Find its {m:x}-coordinate. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:z=0} into {m:2x+z=6}.</li><li>{m:2x=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You stopped at {m:2x=6}. Divide by 2 to find {m:x}.</li>
+        <li data-if="-3">You moved the 6 across with the wrong sign. {m:2x=6} gives {m:x=3}, not {m:-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x+0=6} gives {m:x=3}. Then {m:y=3}. Check: {m:3+3+0=6}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The planes {m:x-y=0}, {m:x+y+z=6} and {m:2x+z=6} form a sheaf. Which is the line they share?</p>
+      <ul class="options">
+        <li data-correct>{m:r=col(2, 2, 2)+lambda col(1, 1, -2)}</li>
+        <li data-why="The direction should be at right angles to the normal (1, 1, 1) of the second plane. The scalar product of (1, 1, 1) and (1, 1, 2) is 4, not 0, so this line leaves the plane.">{m:r=col(2, 2, 2)+lambda col(1, 1, 2)}</li>
+        <li data-why="The point (1, 1, 1) is not on the plane x + y + z = 6, because 1 + 1 + 1 = 3. A line through it cannot lie in that plane.">{m:r=col(1, 1, 1)+lambda col(1, 1, -2)}</li>
+      </ul>
+      <ol class="ladder"><li>Test the point in all three equations, and the direction against each normal.</li><li>The direction must satisfy {m:n"."d=0} for the normal {m:col(1, 1, 1)}.</li></ol>
+      <div class="solution"><p>The point {m:(2, 2, 2)} satisfies {m:2-2=0}, {m:2+2+2=6} and {m:2*2+2=6}. The direction {m:col(1, 1, -2)} gives {m:1-1=0}, {m:1+1-2=0} and {m:2*1-2=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The line {m:r=col(2, 2, 2)+lambda col(1, 1, -2)} meets the plane {m:x=5}. Find {m:lambda} there. Type only the number.</p>
+      <ol class="ladder"><li>The {m:x}-coordinate of the point is the first entry of {m:a+lambda d}.</li><li>{m:2+lambda=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You took {m:lambda} to be the {m:x}-coordinate. The {m:x}-coordinate is {m:2+lambda}.</li>
+        <li data-if="7">You added 2 to 5. Take 2 away: {m:lambda=5-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:2+lambda=5} gives {m:lambda=3}. The point is {m:col(2, 2, 2)+3col(1, 1, -2)=col(5, 5, -4)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The solutions of three planes that form a sheaf are written using a parameter. How many parameters are needed?</p>
+      <ul class="options">
+        <li data-correct>One: the solutions are the points of a line</li>
+        <li data-why="Two parameters would describe a whole plane. A sheaf has only a line in common, which needs one.">Two: the solutions are the points of a plane</li>
+        <li data-why="No parameter means a single point. A sheaf has infinitely many solutions.">None: there is a single solution</li>
+      </ul>
+      <ol class="ladder"><li>A line has one degree of freedom.</li><li>One letter is free, and the other two are found from it.</li></ol>
+      <div class="solution"><p>Two independent equations in three unknowns leave one letter free, so one parameter is needed, and the solutions form a line.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1 | 5 | 3" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The planes {m:x+y=4}, {m:y-z=2} and {m:x+z=2} form a sheaf. Put {m:z=lambda}. Find the point of the line when {m:lambda=3}. Type {m:(x, y, z)} in the grid.</p>
+      <ol class="ladder"><li>Find {m:y} from the second equation, then {m:x} from the first.</li><li>{m:y=2+lambda} and {m:x=4-y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5 | -1 | 3">You used {m:x=2+lambda} and {m:y=2-lambda}. The second equation {m:y-z=2} gives {m:y=2+lambda}, and then {m:x=4-y=2-lambda}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=2+lambda} and {m:x=4-(2+lambda)=2-lambda}, so the line is {m:col(2, 2, 0)+lambda col(-1, 1, 1)}. When {m:lambda=3}: {m:col(-1, 5, 3)}. Check: {m:-1+5=4}, {m:5-3=2}, {m:-1+3=2}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Putting it together: unknowns and mixed problems</h2>
+    <p>Exam questions mix the ideas. They put a letter {m:k} into the matrix, or into a right-hand side, and ask when the planes meet in a point, a line or nowhere. The routine is always the same:</p>
+    <ol class="steps">
+      <li>Find {m:det A}, which will contain {m:k}. Set it to 0 and solve: those are the values where there is no unique point.</li>
+      <li>For each such value, check the normals. Are two parallel? Is one a combination of the others?</li>
+      <li>Then use the right-hand sides, as in lesson 3, to decide between a sheaf (consistent) and a prism (inconsistent).</li>
+      <li>If you are asked for the line, solve as in lesson 4.</li>
+    </ol>
+    <p>The planes may also be given in the scalar product form {m:r"."n=d}. Read the normal and the number off each one, and the equations are ordinary ones.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:det A=0} picks out the special values of the unknown. Then decide each special case by comparing normals and right-hand sides: consistent means a sheaf (or two equal planes), inconsistent means a prism (or parallel planes). Every other value gives a single point.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a letter in the matrix and a letter on the right</h3>
+      <p>The planes are {m:x+2y-z=3}, {m:2x+ky+z=3} and {m:x-y+2z=c}. Find {m:k} so that they do not meet at one point. Then find {m:c} so that they form a sheaf, and find the line.</p>
+      <ol class="steps"><li>{m:det A=1*(2k+1)-2*(4-1)+(-1)*(-2-k)=2k+1-6+2+k=3k-3}. This is 0 when {m:k=1}.</li><li>For {m:k=1} the normals are {m:col(1, 2, -1)}, {m:col(2, 1, 1)} and {m:col(1, -1, 2)}. The third is the second minus the first, and none are parallel.</li><li>So a sheaf needs {m:c=3-3=0}. For any other {m:c} the planes form a prism.</li><li>With {m:c=0} let {m:z=lambda}. The third equation gives {m:x=y-2lambda}. The first gives {m:y=1+lambda}, so {m:x=1-lambda}.</li></ol>
+      <p>For {m:k=1} and {m:c=0} the line is {m:r=col(1, 1, 0)+lambda col(-1, 1, 1)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: planes in scalar product form</h3>
+      <p>Find where the planes {m:r"."col(1, 1, 0)=3}, {m:r"."col(0, 1, 1)=5} and {m:r"."col(1, 0, 1)=4} meet.</p>
+      <ol class="steps"><li>Write {m:r=col(x, y, z)}. The planes are {m:x+y=3}, {m:y+z=5} and {m:x+z=4}.</li><li>Adding all three: {m:2(x+y+z)=12}, so {m:x+y+z=6}.</li><li>Then {m:z=6-3=3}, {m:x=6-5=1} and {m:y=6-4=2}.</li></ol>
+      <p>The planes meet at {m:(1, 2, 3)}. The determinant of {m:mat(1, 1, 0; 0, 1, 1; 1, 0, 1)} is 2, not 0, so this is the only point.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a letter on the right-hand side only</h3>
+      <p>The planes are {m:x+y+z=1}, {m:x+2y+3z=k} and {m:2x+3y+4z=2k}. Show the determinant is 0, find {m:k} for a sheaf, and find the line.</p>
+      <ol class="steps"><li>The third normal is the sum of the first two, so {m:det A=0} for every {m:k}.</li><li>The right-hand sides must add the same way: {m:2k=1+k}, so {m:k=1}. For any other {m:k} the planes form a prism.</li><li>With {m:k=1} let {m:z=lambda}. Then {m:x+y=1-lambda} and {m:x+2y=1-3lambda}. Subtracting gives {m:y=-2lambda}, and then {m:x=1+lambda}.</li></ol>
+      <p>For {m:k=1} the line is {m:r=col(1, 0, 0)+lambda col(1, -2, 1)}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:k} so that {m:x+y=2}, {m:y+z=3} and {m:kx+z=4} do not meet at one point.</p>
+      <ol class="steps"><li>The first term of the determinant is {m:1*(1*1-1*0)=}<span class="blank" data-answers="1">___</span>.</li><li>The second term is {m:-1*(0*1-1*k)=}<span class="blank" data-answers="1">___</span>{m:k}.</li><li>So {m:det A=1+k}, which is 0 when {m:k=}<span class="blank" data-answers="-1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:dmat(1, 1, 0; 0, 1, 1; k, 0, 1)=1*(1-0)-1*(0-k)+0=1+k}, so {m:k=-1}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting it together</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The planes {m:x+2y-z=3}, {m:2x+ky+z=3} and {m:x-y+2z=c} do not meet at a single point. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>They do not meet at one point when {m:det A=0}.</li><li>{m:det A=1*(2k+1)-2*(4-1)+(-1)*(-2-k)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You added the middle term, {m:+2*(4-1)=+6}. It is taken away. So {m:det A=3k-3}, not {m:3k+9}.</li>
+        <li data-if="7">You left out the sign of the entry {m:-1} in the last term. The last term is {m:(-1)*(-2-k)=2+k}, not {m:-2-k}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=1*(2k-(-1))-2*(2*2-1*1)+(-1)*(2*(-1)-k*1)=2k+1-6+2+k=3k-3}. This is 0 when {m:k=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">With {m:k=1}, the planes {m:x+2y-z=3}, {m:2x+y+z=3} and {m:x-y+2z=c} form a sheaf. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The third left-hand side is the second minus the first: {m:col(2, 1, 1)-col(1, 2, -1)=col(1, -1, 2)}.</li><li>The right-hand sides must combine in the same way.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You added the right-hand sides, {m:3+3}. The left-hand sides were subtracted, so subtract: {m:3-3}.</li>
+        <li data-if="3">You copied one of the right-hand sides. The third equation is the second minus the first, so {m:c=3-3}.</li>
+      </ul>
+      <div class="solution"><p>Equation 2 minus equation 1 is {m:x-y+2z=3-3=0}. For a sheaf this is the third equation, so {m:c=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1 | -1 | -1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">With {m:k=1} and {m:c=0} the planes {m:x+2y-z=3}, {m:2x+y+z=3} and {m:x-y+2z=0} share a line. Find its direction vector, with first entry 1. Type it in the grid.</p>
+      <ol class="ladder"><li>Let {m:z=lambda}. The third equation gives {m:x=y-2lambda}.</li><li>Put that into the first: {m:(y-2lambda)+2y-lambda=3}, so {m:y=1+lambda}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | -1 | 1">The {m:z} entry has the wrong sign. When {m:x} goes up by 1, {m:lambda} goes down by 1, so {m:z} goes down by 1 as well.</li>
+        <li data-if="-1 | 1 | 1">This is a correct direction, the opposite way. The question asks for first entry 1, so multiply by {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=1+lambda} and {m:x=y-2lambda=1-lambda}, so the line is {m:col(1, 1, 0)+lambda col(-1, 1, 1)}. With first entry 1 the direction is {m:col(1, -1, -1)}. Check: {m:col(1, 2, -1)"."col(1, -1, -1)=1-2+1=0}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The planes are {m:x+y+z=1}, {m:x+2y+3z=k} and {m:2x+3y+4z=2k}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>They form a sheaf when {m:k=1}, and a prism for every other {m:k}</li>
+        <li data-why="The determinant is 0 for every k, because the third normal is the sum of the first two. But the planes share a line only when the right-hand sides also add: 2k = 1 + k, so k = 1.">They form a sheaf for every {m:k}</li>
+        <li data-why="They have a common line when k = 1, because then 2k = 1 + k. So there is a solution for that k.">They have no solution for any {m:k}</li>
+      </ul>
+      <ol class="ladder"><li>The third normal is the sum of the first two, for every {m:k}.</li><li>When does the right-hand side {m:2k} equal {m:1+k}?</li></ol>
+      <div class="solution"><p>{m:det A=0} always. Adding the first two equations gives {m:2x+3y+4z=1+k}, so the third equation agrees only when {m:2k=1+k}, that is {m:k=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">For {m:k=1}, the planes {m:x+y+z=1}, {m:x+2y+3z=1} and {m:2x+3y+4z=2} share the line {m:r=col(1, 0, 0)+lambda col(1, -2, 1)}. Find the {m:y}-coordinate of the point of the line with {m:z=2}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:z}-coordinate is {m:lambda}, so {m:lambda=2}.</li><li>The {m:y}-coordinate is {m:0+lambda*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You lost the minus sign. The {m:y} entry of the direction is {m:-2}, so {m:y=-2*2=-4}.</li>
+        <li data-if="-2">You used {m:lambda=1}. The {m:z}-coordinate is {m:0+lambda*1=lambda}, so {m:z=2} means {m:lambda=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=0+lambda*1=lambda}, so {m:lambda=2}. Then {m:y=0+2*(-2)=-4}. The point is {m:(3, -4, 2)}. Check in the planes: {m:3-4+2=1}, {m:3-8+6=1} and {m:6-12+8=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2 | 1 | 3" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Find where the planes {m:r"."col(1, 0, 1)=5}, {m:r"."col(0, 1, 1)=4} and {m:r"."col(1, 1, 0)=3} meet. Type the point {m:(x, y, z)} in the grid.</p>
+      <ol class="ladder"><li>They are {m:x+z=5}, {m:y+z=4} and {m:x+y=3}. Add them.</li><li>{m:2(x+y+z)=12}, so {m:x+y+z=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 2 | 3">You subtracted the wrong sums. {m:x} is the one missing from {m:y+z=4}, so {m:x=6-4=2}, not {m:6-5}.</li>
+      </ul>
+      <div class="solution"><p>{m:x+y+z=6}. So {m:x=6-4=2}, {m:y=6-5=1} and {m:z=6-3=3}. Check: {m:2+3=5}, {m:1+3=4}, {m:2+1=3}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the picture back to the equations</h2>
+    <p>So far you started with three equations and decided how the planes meet. You can go the other way. You are told how the planes sit, a sheaf through a line, or a prism, or planes through one point, and you write the equations. The tool is the same, read in reverse.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equations to the picture: {m:x+y+z=3}, {m:x-y=0} and {m:2x+z=3}. The first two add to {m:2x+z=3}, which is the third, so the planes form a sheaf.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the picture to the equations: take any two planes, and use the sum of their equations as the third plane. They form a sheaf. Change the third right-hand side and the same planes form a prism.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: building a sheaf</h3>
+      <p>Write down a third plane which, with {m:x+y+z=4} and {m:x-y+3z=2}, forms a sheaf.</p>
+      <ol class="steps"><li>Add the equations: {m:2x+0y+4z=6}.</li></ol>
+      <p>The plane {m:2x+4z=6} works: it passes through every point the first two planes share. Any other multiple of it, such as {m:x+2z=3}, also works.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: turning the sheaf into a prism</h3>
+      <p>Change one number of {m:x+y+z=4}, {m:x-y+3z=2} and {m:2x+4z=6} so that the planes form a prism.</p>
+      <ol class="steps"><li>The third left-hand side is still the sum of the first two, so no two planes are parallel and {m:det A=0}.</li><li>Change the right-hand side of the third equation to any number other than 6, say 9.</li></ol>
+      <p>The planes {m:x+y+z=4}, {m:x-y+3z=2} and {m:2x+4z=9} form a prism: the first two say {m:2x+4z=6}, the third says {m:2x+4z=9}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: planes through a chosen point</h3>
+      <p>Write three planes that all pass through {m:(2, -1, 3)}, with normals {m:col(1, 2, 1)}, {m:col(2, -1, 0)} and {m:col(0, 1, 1)}.</p>
+      <ol class="steps"><li>Each right-hand side is {m:n"."a} with {m:a=col(2, -1, 3)}.</li><li>{m:1*2+2*(-1)+1*3=3}, {m:2*2+(-1)*(-1)+0=5} and {m:0+(-1)+3=2}.</li></ol>
+      <p>The planes are {m:x+2y+z=3}, {m:2x-y=5} and {m:y+z=2}. Their normals are not coplanar, so {m:(2, -1, 3)} is the only point on all three.</p>
+    </div>
+
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A plane has normal {m:col(2, -1, 1)} and passes through {m:P(3, 1, 2)}. Its equation is {m:2x-y+z=d}. Find {m:d}. Type only the number.</p>
+      <ol class="ladder"><li>{m:d=n"."a}: multiply matching entries, then add.</li><li>{m:2*3+(-1)*1+1*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You dropped the minus sign on the middle product. {m:(-1)*1=-1}, so {m:d=6-1+2}.</li>
+        <li data-if="6">You added the coordinates of {m:P}, {m:3+1+2}. {m:d} is the scalar product {m:n"."a}.</li>
+      </ul>
+      <div class="solution"><p>{m:d=n"."a=2*3+(-1)*1+1*2=6-1+2=7}. The plane is {m:2x-y+z=7}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The planes {m:x+y+z=2} and {m:x-y+2z=1} meet in a line. A third plane {m:2x+3z=k} contains the same line. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Add the first two equations.</li><li>The left-hand sides add to {m:2x+0y+3z}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You took the second equation from the first, {m:2-1}. The left-hand sides were added, {m:col(1, 1, 1)+col(1, -1, 2)=col(2, 0, 3)}, so add the right-hand sides too.</li>
+      </ul>
+      <div class="solution"><p>The sum is {m:2x+0y+3z=2+1=3}. A plane with this left-hand side contains the line only if its right-hand side is 3, so {m:k=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3 | 5 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Three planes meet at {m:(2, -1, 3)}: {m:x+2y+z=d_1}, {m:2x-y=d_2} and {m:y+z=d_3}. Find {m:d_1}, {m:d_2} and {m:d_3}. Type them in the grid, in that order.</p>
+      <ol class="ladder"><li>Put {m:x=2}, {m:y=-1}, {m:z=3} into each left-hand side.</li><li>The second is {m:2*2-(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | 3 | 2">You used {m:y=1} in the second plane: {m:2*2-1=3}. With {m:y=-1} it is {m:2*2-(-1)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1=2+2*(-1)+3=3}, {m:d_2=2*2-(-1)=5}, {m:d_3=-1+3=2}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The planes {m:x+y+z=3} and {m:x-y=0} are given. Which third plane forms a prism with them?</p>
+      <ul class="options">
+        <li data-correct>{m:2x+z=5}</li>
+        <li data-why="The first two add to 2x + z = 3. This third plane is that equation, so it forms a sheaf with them, not a prism.">{m:2x+z=3}</li>
+        <li data-why="This third normal (1, 0, 1) is not a combination of (1, 1, 1) and (1, -1, 0), so the determinant is not 0 and the planes meet at one point.">{m:x+z=1}</li>
+      </ul>
+      <ol class="ladder"><li>A prism needs the third left-hand side to be a combination of the first two, but the right-hand side to disagree.</li><li>Add the first two equations.</li></ol>
+      <div class="solution"><p>The first two add to {m:2x+0y+z=3}. A prism needs the same left-hand side with a different right-hand side, so {m:2x+z=5} works.</p></div>
+    </div>
+
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Three planes form a sheaf through the line {m:r=col(1, 0, 2)+lambda col(0, 1, 1)}. One of them is {m:x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Every point of the line must satisfy {m:x=k}.</li><li>The {m:x}-coordinate of the line is {m:1+lambda*0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You used the {m:z}-coordinate of the point. The plane {m:x=k} needs the {m:x}-coordinate, which is 1.</li>
+        <li data-if="0">You used the {m:y}-coordinate of the point. The plane {m:x=k} needs the {m:x}-coordinate, which is 1.</li>
+      </ul>
+      <div class="solution"><p>Every point of the line has {m:x=1+lambda*0=1}, so the plane is {m:x=1}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> the planes {m:x+y+z=3}, {m:x-y+z=1} and {m:3x+y+3z=9} have {m:det A=0}, so they form a sheaf and share a line. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:det A=0} only says there is no unique point. The first two equations give {m:3x+y+3z=7}, but the third says 9, so there is no solution and the planes form a prism</li>
+        <li data-why="Having a zero determinant does not mean a sheaf. A sheaf needs the equations to agree, and here they contradict.">She is right: {m:det A=0} means a sheaf</li>
+        <li data-why="The determinant of this system really is 0. The mistake is in what she concludes from it.">The determinant is not 0</li>
+      </ul>
+      <ol class="ladder"><li>With {m:det A=0} you still have to check the right-hand sides.</li><li>Twice the first plus the second gives the third left-hand side.</li></ol>
+      <div class="solution"><p>{m:2(x+y+z)+(x-y+z)=3x+y+3z}, and the right-hand sides give {m:2*3+1=7}, not 9. The equations are inconsistent, so no point is on all three planes: a prism.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> elimination ended with {m:0=3}, and 0 is the same as any number multiplied by 0, so the equations are always true and there are infinitely many solutions. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:0=3} is a false statement, so no point satisfies the equations: there is no solution and the planes form a prism</li>
+        <li data-why="Infinitely many solutions happen when the last equation is 0 = 0, which is always true. 0 = 3 is never true.">He is right: {m:0=3} means a line of solutions</li>
+        <li data-why="Nothing was divided by 0 here. The equation 0 = 3 simply cannot be true, so there is no solution.">He divided by 0, so the working is not valid</li>
+      </ul>
+      <ol class="ladder"><li>Is the statement {m:0=3} true or false?</li><li>A false equation means there is no solution.</li></ol>
+      <div class="solution"><p>{m:0=3} is false, so the system has no solution. With no two planes parallel, the planes form a prism. A line of solutions would show {m:0=0}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> two of the three planes have parallel normals, so the planes cannot have a point in common. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Parallel normals do not rule out a common point: if the two planes are the same plane, the third plane cuts it in a line and every point of that line is a solution</li>
+        <li data-why="Two planes with parallel normals may be different, and then there is no common point, but they may also be equal. She has to check the right-hand sides.">She is right: parallel normals always mean no solution</li>
+        <li data-why="The determinant is 0 when two normals are parallel, but that does not settle whether there are solutions.">The planes always meet at one point</li>
+      </ul>
+      <ol class="ladder"><li>What if the two planes with parallel normals are the same plane?</li><li>Compare their right-hand sides.</li></ol>
+      <div class="solution"><p>For example {m:x+y+z=3} and {m:2x+2y+2z=6} are the same plane. With a third plane such as {m:x-y=0} cutting it, the solutions are a whole line.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> no two of the planes {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=9} are parallel, so they must meet at a single point. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Planes can meet in pairs without all meeting at one point. Here the determinant is 0 and the equations contradict, so the planes form a prism with no common point</li>
+        <li data-why="The planes really are not parallel. The mistake is in thinking that this gives one point.">Two of the planes are parallel after all</li>
+        <li data-why="Three planes that are not parallel may form a prism or a sheaf. Only a non-zero determinant guarantees one point.">He is right: planes that are not parallel always meet at a point</li>
+      </ul>
+      <ol class="ladder"><li>Find the determinant, or eliminate.</li><li>Twice the first minus the second, and the third minus the first, both give left-hand side {m:y+2z}.</li></ol>
+      <div class="solution"><p>The determinant is {m:dmat(1, 1, 1; 2, 1, 0; 1, 2, 3)=1*(3-0)-1*(6-0)+1*(4-1)=3-6+3=0}. And {m:y+2z=9-3=6} but also {m:y+2z=2*3-3=3}, a contradiction. A prism.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the determinant {m:dmat(2, 1, 0; 1, 3, 1; 0, 1, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row. The last entry is 0, so only two terms are needed.</li><li>{m:2*(3*2-1*1)=2*5=10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You added the second term. It is taken away: {m:-1*(1*2-1*0)=-2}.</li>
+        <li data-if="3">You used 5 for the first term. It is multiplied by its entry 2: {m:2*5=10}, so the total is {m:10-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 1, 0; 1, 3, 1; 0, 1, 2)=2*(3*2-1*1)-1*(1*2-1*0)+0*(1*1-3*0)=10-2+0=8}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The planes are {m:x+2y-z=3}, {m:3x+6y-3z=9} and {m:2x+y=1}. Which is true?</p>
+      <ul class="options">
+        <li data-correct>The first two are the same plane, and the third cuts it in a line, so there is a line of solutions</li>
+        <li data-why="Two planes with parallel normals are only parallel and different if the right-hand sides disagree. Here 3 times 3 is 9, so the second is the first again.">The first two are parallel and different, so there is no solution</li>
+        <li data-why="The first two equations are multiples of each other, so the normals are not independent and the determinant is 0.">The planes meet at one point</li>
+      </ul>
+      <ol class="ladder"><li>Divide the second equation by 3.</li><li>Is the result the first equation?</li></ol>
+      <div class="solution"><p>The second equation divided by 3 is {m:x+2y-z=3}, the first. The third normal {m:col(2, 1, 0)} is not parallel to {m:col(1, 2, -1)}, so the third plane cuts the first in a line.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The planes have the matrix of coefficients {m:mat(1, k, 0; 0, 1, k; k, 0, 1)}. Find the value of {m:k} for which there is no unique point. Type only the number.</p>
+      <ol class="ladder"><li>Set {m:det A=0}. Expand along the top row.</li><li>{m:det A=1*(1-0)-k*(0-k^2)+0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You took the middle term as {m:-k^3}. It is {m:-k*(0-k*k)=+k^3}, so {m:det A=1+k^3}, which is 0 when {m:k=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=1*(1*1-k*0)-k*(0*1-k*k)+0=1+k^3}. This is 0 when {m:k^3=-1}, so {m:k=-1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2 | -1 | 1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Solve {m:x+y+z=2}, {m:2x-y+z=6} and {m:x+2y-z=-1}. Type the point {m:(x, y, z)} in the grid.</p>
+      <ol class="ladder"><li>Add the first and third: {m:2x+3y=1}. Add the second and third: {m:3x+y=5}.</li><li>From {m:3x+y=5}, {m:y=5-3x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | -1 | 2">You listed {m:z} where {m:x} should be and the other way round. The grid wants {m:x} first and {m:z} last.</li>
+      </ul>
+      <div class="solution"><p>{m:2x+3(5-3x)=1} gives {m:-7x=-14}, so {m:x=2}. Then {m:y=5-6=-1} and {m:z=2-2+1=1}. Check: {m:4+1+1=6}, {m:2-2-1=-1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">The planes {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=6} share the line {m:r=col(0, 3, 0)+lambda col(1, -2, 1)}. Find the {m:y}-coordinate of the point of the line with {m:x=4}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:x}-coordinate is {m:0+lambda*1=lambda}, so {m:lambda=4}.</li><li>{m:y=3+lambda*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added {m:2lambda} to 3. The {m:y} entry of the direction is {m:-2}, so {m:y=3-2*4}.</li>
+        <li data-if="5">You lost the minus sign on the 5. {m:3-8=-5}, not {m:5}.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda=4}, so {m:y=3+4*(-2)=3-8=-5}. The point is {m:(4, -5, 4)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these three systems has a line of solutions?</p>
+      <ul class="options">
+        <li data-correct>{m:x+y+z=1}, {m:2x+2y+2z=2}, {m:x-y=0}</li>
+        <li data-why="The first two are parallel and different: the second is x + y + z = 4, not x + y + z = 3. So there is no solution.">{m:x+y+z=3}, {m:2x+2y+2z=8}, {m:x-y=0}</li>
+        <li data-why="The determinant of this system is 2, not 0, so there is exactly one solution.">{m:x+y=1}, {m:y+z=1}, {m:x+z=1}</li>
+      </ul>
+      <ol class="ladder"><li>A line of solutions needs {m:det A=0} and consistent equations.</li><li>Look for equations that are multiples of each other, right-hand sides included.</li></ol>
+      <div class="solution"><p>In the first system the second equation is twice the first, so they are the same plane, and {m:x-y=0} cuts it in a line.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <p><b>Question 1.</b> Three planes have equations {m:x+y+z=6}, {m:2x-y+z=3} and {m:x+2y-z=2}. Their matrix of coefficients is {m:A=mat(1, 1, 1; 2, -1, 1; 1, 2, -1)}.</p>
+
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:det A}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row, with signs {m:+}, {m:-}, {m:+}.</li><li>The three 2 by 2 determinants are {m:(-1)*(-1)-1*2}, {m:2*(-1)-1*1} and {m:2*2-(-1)*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You took the middle term as {m:-3}. It is {m:-1*(2*(-1)-1*1)=-1*(-3)=+3}, so the total is {m:-1+3+5}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=1*((-1)*(-1)-1*2)-1*(2*(-1)-1*1)+1*(2*2-(-1)*1)=-1+3+5=7}.</p><ul class="markscheme"><li><b>M1</b> for a correct expansion of the determinant</li><li><b>A1</b> for {m:7}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="1 | 2 | 3" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The inverse is {m:A^(-1)=frac(1, 7)mat(-1, 3, 2; 3, -2, 1; 5, -1, -3)}. Use it to solve the equations. Type the point {m:(x, y, z)} in the grid.</p>
+      <ol class="ladder"><li>The solution is {m:x=A^(-1) b}, with {m:b=col(6, 3, 2)}.</li><li>The top entry is {m:frac(1, 7)*(-6+9+4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7 | 14 | 21">You forgot the factor {m:frac(1, 7)}. Multiply the column {m:col(7, 14, 21)} by {m:frac(1, 7)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=frac(1, 7)mat(-1, 3, 2; 3, -2, 1; 5, -1, -3)mat(6; 3; 2)=frac(1, 7)col(-6+9+4, 18-6+2, 30-3-6)=frac(1, 7)col(7, 14, 21)=col(1, 2, 3)}.</p><ul class="markscheme"><li><b>M1</b> for multiplying {m:A^(-1)} by the column of right-hand sides</li><li><b>A1</b> for {m:col(1, 2, 3)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why {m:det A!=0} means the three planes meet at exactly one point. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What does a non-zero determinant tell you about the matrix?</li><li>What is a solution of the three equations, in terms of the planes?</li></ol>
+      <div class="solution"><p>A non-zero determinant means {m:A} has an inverse, so {m:x=A^(-1) b} gives exactly one solution. A solution is a point on all three planes, so the planes have exactly one point in common.</p><ul class="markscheme"><li><b>B1</b> for {m:A} having an inverse, so there is exactly one solution</li><li><b>B1</b> for a solution being a point on all three planes, so they meet at a single point</li></ul></div>
+    </div>
+
+    <p><b>Question 2.</b> The planes {m:alpha_1}: {m:x+2y-z=3}, {m:alpha_2}: {m:2x+ky+z=3} and {m:alpha_3}: {m:x-y+2z=c} have a matrix of coefficients with determinant {m:3k-3}.</p>
+
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The planes do not meet at a single point. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Set the determinant to 0.</li><li>{m:3k-3=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You stopped at {m:3k=3}, or took {m:k=3}. Divide by 3: {m:k=1}.</li>
+      </ul>
+      <div class="solution"><p>No single point means {m:det A=0}, so {m:3k-3=0} and {m:k=1}.</p><ul class="markscheme"><li><b>M1</b> for setting the determinant equal to 0</li><li><b>A1</b> for {m:k=1}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(e)</b> [3 marks] Take {m:k=1}. Show that when {m:c=0} the three planes meet in a line. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take the first equation from the second.</li><li>No two normals are parallel. Check.</li></ol>
+      <div class="solution"><p>With {m:k=1}, equation 2 minus equation 1 is {m:(2-1)x+(1-2)y+(1+1)z=3-3}, which is {m:x-y+2z=0}. That is equation 3 when {m:c=0}, so the equations are consistent. The normals {m:col(1, 2, -1)}, {m:col(2, 1, 1)} and {m:col(1, -1, 2)} are not multiples of each other, so no two planes are parallel. So the planes share a line.</p><ul class="markscheme"><li><b>M1</b> for taking equation 1 from equation 2</li><li><b>A1</b> for {m:x-y+2z=0}, which is the third equation</li><li><b>B1</b> for no two planes being parallel, so the planes meet in a line</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="1 | -1 | -1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(f)</b> [2 marks] Find the direction vector of the line in (e), with first entry 1. Type it in the grid.</p>
+      <ol class="ladder"><li>Let {m:z=lambda} and solve for {m:x} and {m:y}.</li><li>Use {m:x-y+2z=0} and {m:x+2y-z=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | -1 | 1">The {m:z} entry has the wrong sign. When {m:x} goes up by 1, {m:z} goes down by 1.</li>
+      </ul>
+      <div class="solution"><p>Let {m:z=lambda}. Then {m:x=y-2lambda}, and the first equation gives {m:3y=3+3lambda}, so {m:y=1+lambda} and {m:x=1-lambda}. The line is {m:col(1, 1, 0)+lambda col(-1, 1, 1)}, with direction {m:col(1, -1, -1)} when the first entry is 1.</p><ul class="markscheme"><li><b>M1</b> for a parameter and solving for the other two letters</li><li><b>A1</b> for {m:col(1, -1, -1)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(g)</b> [1 mark] Now take {m:k=1} and {m:c=2}. Subtracting equation 1 from equation 2, and then that from equation 3, leaves {m:0=p}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>Equation 2 minus equation 1 is {m:x-y+2z=0}.</li><li>Equation 3 is {m:x-y+2z=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You subtracted the wrong way round, which gives {m:0-2=-2}. Subtract that from equation 3, as the question says: {m:2-0=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-y+2z)-(x-y+2z)=2-0}, so {m:0=2}. The equations are inconsistent: the planes form a prism.</p><ul class="markscheme"><li><b>B1</b> for {m:p=2}</li></ul></div>
+    </div>
+
+    <p><b>Question 3.</b> The planes {m:alpha_1} and {m:alpha_2} have equations {m:x+y+z=3} and {m:2x+y=3}. The line {m:l} has equation {m:r=col(1, 1, 1)+lambda col(1, -2, 1)}.</p>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(h)</b> [3 marks] Show that {m:l} lies in both planes. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Show that a point of {m:l} is on both planes.</li><li>Show that the direction of {m:l} is perpendicular to both normals.</li></ol>
+      <div class="solution"><p>The point {m:(1, 1, 1)} is on {m:l}: {m:1+1+1=3} and {m:2*1+1=3}, so it is on both planes. The direction {m:col(1, -2, 1)} gives {m:col(1, 1, 1)"."col(1, -2, 1)=1-2+1=0} and {m:col(2, 1, 0)"."col(1, -2, 1)=2-2+0=0}. So {m:l} is parallel to both planes and passes through a point of each, so it lies in both.</p><ul class="markscheme"><li><b>B1</b> for {m:(1, 1, 1)} satisfying both equations</li><li><b>M1</b> for the scalar product of the direction with each normal</li><li><b>A1</b> for both scalar products equal to 0 and the conclusion</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(i)</b> [2 marks] The plane {m:alpha_3} has equation {m:x+2y+3z=k}. The three planes form a sheaf with {m:l} as the common line. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:l} lies in {m:alpha_3}, so a point of {m:l} satisfies its equation.</li><li>Use the point {m:(1, 1, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You used the direction {m:col(1, -2, 1)} in place of the point. The direction gives 0 because it is perpendicular to the normal. Use a point of the line: {m:(1, 1, 1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1, 1, 1)} is on {m:alpha_3}, so {m:k=1+2*1+3*1=6}. The direction check: {m:col(1, 2, 3)"."col(1, -2, 1)=1-4+3=0}.</p><ul class="markscheme"><li><b>M1</b> for substituting a point of {m:l} into the equation of {m:alpha_3}</li><li><b>A1</b> for {m:k=6}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="39.2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(j)</b> [3 marks] Find the acute angle between {m:alpha_1} and {m:alpha_2}, in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The angle between two planes is the angle between their normals: {m:col(1, 1, 1)} and {m:col(2, 1, 0)}.</li><li>{m:cos theta=frac(n_1"."n_2, abs(n_1)abs(n_2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">Your calculator was in radians. The answer must be in degrees: change the angle mode to degrees.</li>
+        <li data-if="50.8">You used the sine. The angle between planes comes from the cosine of the angle between the normals, {m:theta=arccos(frac(3, sqrt(15)))}.</li>
+      </ul>
+      <div class="solution"><p>{m:n_1"."n_2=2+1+0=3}, {m:abs(n_1)=sqrt(3)} and {m:abs(n_2)=sqrt(5)}. {m:cos theta=frac(3, sqrt(15))}, which is about {m:0.7746}, so {m:theta=39.2deg}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of the two normals</li><li><b>M1</b> for {m:cos theta=frac(3, sqrt(3)*sqrt(5))}</li><li><b>A1</b> for {m:39.2deg}</li></ul></div>
+    </div>
+
+    <p><b>Question 4.</b> Three planes have equations {m:x+y+z=3}, {m:2x+2y+2z=10} and {m:x-y=0}.</p>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(k)</b> [3 marks] Show that the three planes have no point in common. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Divide the second equation by 2.</li><li>Can a point have {m:x+y+z=3} and {m:x+y+z=5}?</li></ol>
+      <div class="solution"><p>The second equation is {m:x+y+z=5}. A point on the first plane has {m:x+y+z=3}, which is not 5. So no point is on both of the first two planes, and so none is on all three. The first two planes are parallel and different.</p><ul class="markscheme"><li><b>B1</b> for {m:x+y+z=5}, the second plane in simplest form</li><li><b>M1</b> for comparing it with {m:x+y+z=3}</li><li><b>A1</b> for the planes being parallel and different, so no common point</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(l)</b> [2 marks] The second equation is changed to {m:2x+2y+2z=c}. Find {m:c} so that it is the same plane as the first. Type only the number.</p>
+      <ol class="ladder"><li>The left-hand side is twice that of {m:x+y+z=3}.</li><li>The right-hand side must be doubled too.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You copied the 3. The left-hand side doubled, so the right-hand side must double as well.</li>
+        <li data-if="5">You added 2 to 3. For the same plane the right-hand side is multiplied by 2: {m:2*3}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x+2y+2z=2*3=6}, so {m:c=6}.</p><ul class="markscheme"><li><b>M1</b> for multiplying the right-hand side of the first equation by 2</li><li><b>A1</b> for {m:c=6}</li></ul></div>
+    </div>
+
+    <p><b>Question 5.</b> The planes are {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=k}.</p>
+
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(m)</b> [2 marks] The three planes form a sheaf. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The third left-hand side is 3 times the first minus the second: {m:3*col(1, 1, 1)-col(2, 1, 0)=col(1, 2, 3)}.</li><li>Combine the right-hand sides in the same way.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You stopped at {m:3*3=9}. The second equation is then taken away, {m:-3}, so {m:k=9-3}.</li>
+        <li data-if="12">You added the second right-hand side. It is taken away: {m:3*3-3}.</li>
+      </ul>
+      <div class="solution"><p>3 times equation 1 minus equation 2: {m:(3x-2x)+(3y-y)+3z=9-3}, which is {m:x+2y+3z=6}. For a sheaf this is the third equation, so {m:k=6}.</p><ul class="markscheme"><li><b>M1</b> for taking equation 2 from 3 times equation 1, or an equivalent elimination</li><li><b>A1</b> for {m:k=6}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(n)</b> [3 marks] Take {m:k=9}. Show that the three planes form a prism. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Eliminate {m:x} from pairs of planes to get two equations in {m:y} and {m:z}.</li><li>Check that no two normals are parallel.</li></ol>
+      <div class="solution"><p>Equation 3 minus equation 1 is {m:y+2z=6}. Twice equation 1 minus equation 2 is {m:y+2z=3}. These contradict, so no point is on all three planes. The normals {m:col(1, 1, 1)}, {m:col(2, 1, 0)} and {m:col(1, 2, 3)} are not multiples of each other, so no two planes are parallel. So the planes form a prism.</p><ul class="markscheme"><li><b>M1</b> for eliminating {m:x} from two pairs of equations</li><li><b>A1</b> for {m:y+2z=6} and {m:y+2z=3}, a contradiction</li><li><b>B1</b> for no two normals being parallel, so a prism</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(o)</b> [2 marks] Still with {m:k=9}, the planes {m:x+y+z=3} and {m:x+2y+3z=9} meet in a line. Find the {m:x}-coordinate of the point of that line with {m:z=0}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:z=0} into both equations.</li><li>{m:x+y=3} and {m:x+2y=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You wrote {m:x=y-3} instead of {m:x=3-y}. Subtracting the equations gives {m:y=6}, and then {m:x=3-6=-3}.</li>
+        <li data-if="6">That is the {m:y}-coordinate, found by subtracting the equations. The question asks for {m:x=3-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:x+y=3} and {m:x+2y=9}. Subtracting gives {m:y=6}, so {m:x=3-6=-3}. Check: {m:-3+12=9}.</p><ul class="markscheme"><li><b>M1</b> for putting {m:z=0} into both equations and solving</li><li><b>A1</b> for {m:x=-3}</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a zero determinant spoils the single point.</b> The rows of {m:A} are the normals. When {m:det A=0}, the three normals lie in one flat sheet, so some direction {m:d} is at right angles to all three. Moving along {m:d} changes none of the three values {m:n"."r}, so if a point is on all three planes, every point of the line through it in the direction {m:d} is too. A common point therefore always comes with a whole line of company. That is why there is never exactly one point.</li>
+      <li><b>Why elimination ends in {m:0=0} or {m:0=c}.</b> When the normals are dependent, one equation is a combination of the others. Using that combination on the right-hand sides gives either the same number as the equation itself ({m:0=0}) or a different one ({m:0=c}). The first says the third plane adds no new information, so the planes share a line. The second says the planes disagree.</li>
+      <li><b>Why the line of a sheaf is perpendicular to every normal.</b> A line in a plane is perpendicular to the plane&rsquo;s normal. The shared line lies in all three planes, so its direction is perpendicular to all three normals. That is the direction {m:d} found above, and {m:n"."d=0} is a check on your working.</li>
+      <li><b>Why there are exactly eight cases.</b> The rank of {m:A} (how many independent normals there are) is 3, 2 or 1. Rank 3 gives one point. Rank 2 gives a line of solutions or none, and rank 2 splits further by whether two normals are parallel. Rank 1 gives a plane or none. Counting them, with the right-hand sides deciding each time, gives eight.</li>
+      <li><b>Why a prism has parallel lines.</b> Each pair of planes meets in a line, and each of those lines is perpendicular to all three normals, so the three lines point in the same direction. They are the long edges of a triangular prism.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Saying that a zero determinant means a sheaf. It means there is no unique point: it could be a sheaf, a prism, parallel planes or equal planes.</li>
+      <li>Forgetting to check the right-hand sides. Equal left-hand sides, or a combination of them, need the same on the right.</li>
+      <li>Taking parallel normals to mean no solution. Equal planes have parallel normals and many solutions.</li>
+      <li>Reading {m:0=0} as no information so no solution. It means consistent: infinitely many solutions.</li>
+      <li>Reading {m:0=3} as infinitely many solutions. It is false, so there is no solution.</li>
+      <li>Putting a missing letter&rsquo;s coefficient as a blank rather than 0 when you set up {m:A}.</li>
+      <li>Losing a minus sign when expanding a 3 by 3 determinant: the signs go {m:+}, {m:-}, {m:+}.</li>
+      <li>Checking a point against two of the three equations. It must satisfy all three.</li>
+      <li>Giving a direction vector that is not perpendicular to every normal. Check {m:n"."d=0}.</li>
+      <li>Calling a pair of planes the same when only the left-hand sides match. The right-hand sides must match as well.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="three-planes">
+      <li><label><input type="checkbox"> write three equations as three planes and as {m:A x=b}, and say that {m:det A!=0} means exactly one point</label></li>
+      <li><label><input type="checkbox"> name all eight ways three planes can meet, and say which have a point, a line, a plane or nothing in common</label></li>
+      <li><label><input type="checkbox"> compare normals and right-hand sides to tell parallel planes from equal planes</label></li>
+      <li><label><input type="checkbox"> use elimination to tell a sheaf ({m:0=0}) from a prism ({m:0=c})</label></li>
+      <li><label><input type="checkbox"> find the line of a sheaf as {m:r=a+lambda d}, and check {m:n"."d=0} (not needed for OCR A)</label></li>
+      <li><label><input type="checkbox"> find the values of an unknown {m:k} that make the planes a sheaf, a prism or a single point</label></li>
+      <li><label><input type="checkbox"> build equations for a given configuration, from the picture back to the equations</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
