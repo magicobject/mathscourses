@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unbracketedTrigSnippets } from './support/trig-brackets';
 
 const ROOT = join(__dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'curve-sketching.html'), 'utf8');
@@ -209,7 +210,7 @@ const exam4c = sols(first(fF(pExam, qExam)), 0.1, 5)[0];
 const ECHECKS: ECheck[] = [
   { find: 'y=x^4-3x^2+2x', f: second(fQ12), slips: [{ typed: '4x^3-6x+2', g: first(fQ12), says: /first derivative only/ }, { typed: '12x^2-6x', g: (x) => 12 * x * x - 6 * x, says: /left the term -6x/ }] },
   { find: 'with equation y=(x^2-3)e^(-x)', f: second(cExp), slips: [{ typed: '(-x^2+2x+3)e^(-x)', g: first(cExp), says: /first derivative/ }, { typed: '(2-2x)e^(-x)', g: (x) => (2 - 2 * x) * ex(-x), says: /second term/ }] },
-  { find: 'with equation y=x-2 sin x', f: second(cWavy), slips: [{ typed: '1-2cos(x)', g: first(cWavy), says: /first derivative/ }, { typed: '-2sin(x)', g: (x) => -2 * sinx(x), says: /lost a minus sign/ }] },
+  { find: 'with equation y=x-2 sin(x)', f: second(cWavy), slips: [{ typed: '1-2cos(x)', g: first(cWavy), says: /first derivative/ }, { typed: '-2sin(x)', g: (x) => -2 * sinx(x), says: /lost a minus sign/ }] },
 ];
 
 const NCHECKS: NCheck[] = [
@@ -699,7 +700,7 @@ test('the typed keys accept the usual written forms, and the plausible wrong for
   const ok = (f: string, typed: string[], no: string[] = []) => { const q = find(f); for (const t of typed) expect(matches(t, q.answers, q.mode), `${f}: "${t}" right`).toBe(true); for (const t of no) expect(matches(t, q.answers, q.mode), `${f}: "${t}" wrong`).toBe(false); };
   ok('y=x^4-3x^2+2x', ['12x^2-6', '-6+12x^2', '12x^2 - 6'], ['4x^3-6x+2', '12x^2-6x', '12x^2', '6', '12x^2+6', '12x-6']);
   ok('with equation y=(x^2-3)e^(-x)', ['(x^2-4x-1)e^(-x)', 'e^(-x)(x^2-4x-1)', '(x^2-4x-1)*e^(-x)', 'e^(-x)(-1-4x+x^2)'], ['(-x^2+2x+3)e^(-x)', '(x^2-4x+1)e^(-x)', '(x^2-4x-1)e^x', 'x^2-4x-1', '(x^2+4x-1)e^(-x)', '(2-2x)e^(-x)']);
-  ok('with equation y=x-2 sin x', ['2sin(x)', '2sinx', '2 sin x'], ['2cos(x)', '-2sin(x)', 'sin(x)', '2sin(2x)', '1-2cos(x)']);
+  ok('with equation y=x-2 sin(x)', ['2sin(x)', '2sinx', '2 sin x'], ['2cos(x)', '-2sin(x)', 'sin(x)', '2sin(2x)', '1-2cos(x)']);
   ok('two points of inflection. Find the exact', ['2+sqrt(5)', 'sqrt(5)+2', '2+sqrt5'], ['2-sqrt(5)', '4.24', '4.236', '2+sqrt(3)', 'sqrt(5)', '2+sqrt(6)']);
   ok('minimum point to the left of the y-axis', ['-2e', '-2*e'], ['2e', '-2/e', '-5.44', '-2', '-e']);
   ok('stationary point of D', ['sqrt(e)', 'e^(1/2)', 'e^(0.5)'], ['e', '1/2', 'sqrt(3)', 'e^2', '2e']);
@@ -906,7 +907,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   for (const re of [/changes sign/, /not enough/, /exist/, /immediately before and immediately after/, /x>0/, /never 0/, /Convex and concave are about the bend/]) expect(SOURCE, String(re)).toMatch(re);
   // the Exam style section has at least two mixed-area questions (quadratic formula, trigonometry, logarithms, exponentials)
   const exam = SOURCE.slice(SOURCE.indexOf('<section class="exam-section">'), SOURCE.indexOf('<section class="section-alt">'));
-  for (const re of [/quadratic formula/, /sin x/, /ln x/, /e\^\(-x\)/]) expect(exam, String(re)).toMatch(re);
+  for (const re of [/quadratic formula/, /sin\(x\)/, /ln x/, /e\^\(-x\)/]) expect(exam, String(re)).toMatch(re);
   // each exam part states its marks, and the mark scheme adds up to them
   const parts = exam.split(/(?=<div class="q")/).filter((b) => b.startsWith('<div class="q"'));
   expect(parts.length).toBe(12);
@@ -996,4 +997,14 @@ test('the syllabus row for this topic is untagged, so the page carries no board 
   expect(row).not.toMatch(/\[(AQA|Edx|OCR|MEI)\]/);
   expect(row).toContain('points of inflection, stationary and not');
   expect(doc).toContain('Convexity, concavity and the second-derivative test for inflection stay in Year 2, in `curve-sketching`.');
+});
+
+// Brackets on every trig function (spec 3.3, B5). The page source and the figure text write each sin, cos, tan, sec,
+// cosec and cot with its angle in brackets, so 2 sin(x) cos(x) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/curve-sketching.mjs');
+  const figures = FIGURES as Record<string, () => string>;
+  const figureText = Object.keys(figures).map((id) => figures[id]());
+  const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
 });
