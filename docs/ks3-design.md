@@ -76,3 +76,17 @@ Sizes: tap targets at least 44px; body text 17px (16px at 320px, 20px from 1200p
 - **Phones:** the floating Top button is hidden at 600px and below (it covered Check); Start sits straight under the title and the lead follows; side padding is smaller at 400px and below.
 - **Reading:** questions are 1.2rem or bigger, Listen and clue buttons 15px or bigger, key paragraphs and steps at most 68ch wide, short expressions never wrap (`.m`).
 - **Quiet extras:** a "Challenge" or "Problem" badge (paper on ink, 15.79 light and 16.13 dark), tickable "I can" and "Did you say" lists (accent ticks), "Your five areas" and "Finished?" cards on a year tint (ink on tint, at least 13.32).
+
+## UX review, must-fix items (7 Dec 2026)
+- **Hub legend and counts come from the data** (`scripts/ks3-hub-lib.mjs`). The legend explains "Coming soon" only while a card carries that chip, and "GCSE preview" only while a card has it; with neither there is no legend. A year's count is "32 units" once every unit is live and "11 of 32 units ready" while some are not (a filtered count follows the same rule: "9 Algebra units").
+- **Hub first screen on a phone** (600px or less): title, one-line lead and privacy note, the Year chips, then the filter, then the first cards. The strand buttons fold into one "Filter by strand" disclosure (open, summary hidden, on a bigger screen). "Showing all 94 units." is for screen readers until a strand is chosen. The legend and the "Parent, carer or teacher?" line sit below the cards. Headings stay h1, h2 (Year), h3 (card).
+- **Cards** run in unit-number order, the entry check "Ready for Year N?" first (Year 7 has one; "Ready for GCSE?" closes Year 9 and keeps its number), and each shows "Unit N" before the strand word.
+- **Answer boxes** show "Your answer" above the box. The label's full text is still "Your answer to question N" (the rest is screen-reader-only), so the accessible name is unchanged and contains the visible words. A unit hint ("Answer in degrees") is not added: there is no reliable data for it.
+- **Unit page, wide screens:** from 801px the page body is left-aligned with the header and the hero's words (it was centred in an 800px or 62rem column), so one left edge runs down the page. The hero stays a band.
+- **Top controls:** Reading options and On this page share one row (an open one takes the whole row). The two print buttons are one "Print" disclosure beside "Skip the basics"; on a phone they stay open inside "Skip ahead or print". "Jump to the checklist" uses the same colour as its neighbours.
+
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| ink on the question card | "Your answer" label | 15.79 | 14.55 |
+| navy (`--navy`) on white (`--white`) | Print summary, "Jump to the checklist", beside "Skip the basics" (same pairing as before) | 15.59 | 13.70 |
+| ink on paper | "Filter by strand" summary (border and text) | 15.79 | 16.13 |

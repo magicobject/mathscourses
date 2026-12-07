@@ -664,22 +664,30 @@ test('the question card: Check is ink on paper (no cream pill), and a disabled C
   expect(colours.width).toBe('2px');
 });
 
-test('hub top: one-sentence lead, a legend for the chips, filter chips in strand order, and filtered counts per year', async ({ page }) => {
+test('hub top: one-sentence lead, a legend only for chips that are on a card, filter chips in strand order, and counts per year', async ({ page }) => {
   await page.goto('/courses/ks3/');
   const lead = (await page.locator('.ks3-lead').innerText()).trim();
   expect(lead.match(/\./g)?.length, 'one sentence').toBe(1);
   await expect(page.locator('.ks3-note')).toHaveText('Your progress stays on this device. Nothing is sent anywhere.');
+  const plannedCards = await page.locator('.ks3-card .ks3-soon').count();
+  const previewCards = await page.locator('.ks3-card .ks3-tag').count();
   const legend = page.locator('.ks3-legend');
-  await expect(legend).toContainText('Coming soon');
-  await expect(legend).toContainText('GCSE preview');
-  expect((await legend.boundingBox())!.y).toBeLessThan((await page.locator('.ks3-tools-bar').boundingBox())!.y);
+  if (plannedCards + previewCards === 0) {
+    await expect(legend).toHaveCount(0);
+  } else {
+    // The filter comes first, then the legend that explains the chips on the cards below it.
+    expect((await legend.boundingBox())!.y).toBeGreaterThan((await page.locator('.ks3-tools-bar').boundingBox())!.y);
+    if (plannedCards > 0) await expect(legend).toContainText('Coming soon'); else await expect(legend).not.toContainText('Coming soon');
+    if (previewCards > 0) await expect(legend).toContainText('GCSE preview'); else await expect(legend).not.toContainText('GCSE preview');
+  }
   expect(await page.locator('.ks3-filter').allTextContents()).toEqual(['All strands', 'Number', 'Algebra', 'Ratio', 'Geometry', 'Probability', 'Statistics']);
   const total = await page.locator('.ks3-y7 .ks3-card[data-strand="a"]').count();
   const ready = await page.locator('.ks3-y7 .ks3-card.live[data-strand="a"]').count();
   await page.getByRole('button', { name: 'Algebra', exact: true }).click();
-  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(`${ready} of ${total} Algebra units ready`);
+  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(ready === total ? `${total} Algebra units` : `${ready} of ${total} Algebra units ready`);
   await page.getByRole('button', { name: 'All strands' }).click();
-  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(/^\d+ of \d+ units ready$/);
+  const allLive = (await page.locator('.ks3-y7 .ks3-card').count()) === (await page.locator('.ks3-y7 .ks3-card.live').count());
+  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(allLive ? /^\d+ units$/ : /^\d+ of \d+ units ready$/);
 });
 
 test('hub cards: a bold 20px title, a lighter blurb, and curriculum wording with raised powers and no abbreviations', async ({ page }) => {
@@ -792,4 +800,176 @@ test('the glossary page works without JavaScript: every term link in a unit land
   await page.goto(`/courses/ks3/${target}`);
   await expect(page.locator(`#${target!.split('#')[1]}`)).toBeVisible();
   expect(await axe(page)).toEqual([]);
+});
+
+// ---- UX review, must-fix items (7 Dec 2026) ----
+const headingLevels = (page: import('@playwright/test').Page) => page.locator('main h1, main h2, main h3').evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
+
+test('hub cards show "Unit N" beside the strand word, and the entry check leads Year 7', async ({ page }) => {
+  await page.goto('/courses/ks3/');
+  const meta = page.locator('[data-unit="y7-ready"] .ks3-meta');
+  await expect(meta).toContainText('Unit 1');
+  await expect(meta).toContainText('Number');
+  expect(await page.locator('.ks3-y7 .ks3-card').first().getAttribute('data-unit')).toBe('y7-ready');
+  for (const year of YEARS) {
+    const numbers = (await page.locator(`.ks3-y${year} .ks3-unit-number`).allTextContents()).map((text) => Number(text.replace('Unit ', '')));
+    expect(numbers.length).toBeGreaterThan(0);
+    expect(numbers.slice(1), `Year ${year} cards after the first run in unit order`).toEqual([...numbers.slice(1)].sort((a, b) => a - b));
+  }
+});
+
+test('hub on a 320px phone: the Year chips come first, the filter is one "Filter by strand" disclosure, and the cards start on or near the first screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/courses/ks3/');
+  // A deliberately wide font, as the other 320px tests use: Linux CI falls back to a wider font than Windows, and the first
+  // card sat 750px down there while it passed locally.
+  await page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+  const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!.y;
+  expect(await top('.ks3-years')).toBeLessThan(await top('.ks3-tools-bar'));
+  expect(await top('.ks3-tools-bar')).toBeLessThan(await top('.ks3-year'));
+  expect(await top('.ks3-y9')).toBeLessThan(await top('#grown-ups'));
+  if (await page.locator('.ks3-legend').count()) expect(await top('.ks3-y9')).toBeLessThan(await top('.ks3-legend'));
+  // The site header above the page takes 220px of the 640; the first Year 7 card must start within about a screen.
+  expect(await top('.ks3-y7 .ks3-card'), 'first Year 7 card, px from the top of the page').toBeLessThan(720);
+  // One disclosure, closed, with the strand buttons inside it; the one switch stays outside it.
+  const summary = page.locator('.ks3-filter-fold > summary');
+  await expect(summary).toHaveText('Filter by strand');
+  await expect(page.getByRole('button', { name: 'Algebra', exact: true })).toBeHidden();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Algebra', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Algebra', exact: true }).click();
+  await expect(page.locator('.ks3-filter-status')).toContainText('Algebra units');
+  await expect(page.locator('.ks3-filter-status')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('hub on a 360x800 phone: the first Year 7 card title is on the first screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/courses/ks3/');
+  const box = (await page.locator('.ks3-y7 .ks3-card h3').first().boundingBox())!;
+  expect(box.y + box.height).toBeLessThan(800);
+});
+
+test('hub on a desktop: the strand buttons are all showing, with no disclosure summary', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/courses/ks3/');
+  await expect(page.locator('.ks3-filter-fold > summary')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Statistics', exact: true })).toBeVisible();
+  await expect(page.locator('.ks3-filter-label')).toBeVisible();
+});
+
+for (const width of [320, 1280]) {
+  test(`hub at ${width}px: headings never skip a level, and axe is clean with the filter open, light and dark`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/courses/ks3/');
+    const levels = await headingLevels(page);
+    expect(levels[0]).toBe(1);
+    levels.forEach((level, i) => { if (i > 0) expect(level - levels[i - 1], `heading ${i}`).toBeLessThanOrEqual(1); });
+    if (width < 600) await page.locator('.ks3-filter-fold > summary').click();
+    expect(await axe(page)).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await axe(page)).toEqual([]);
+  });
+}
+
+const ANGLES = '/courses/ks3/y7-angles-basic.html';
+
+for (const width of [320, 1280]) {
+  test(`unit page at ${width}px: every typed answer box has a short visible label, and its accessible name still says which question`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(ANGLES);
+    await page.waitForLoadState('networkidle');
+    const boxes = await page.locator('.q-form .q-input').evaluateAll((inputs) => inputs.map((input) => {
+      const label = document.querySelector<HTMLElement>(`label[for="${input.id}"]`);
+      const rect = label?.getBoundingClientRect();
+      // What a sighted student reads: everything except the screen-reader-only span (innerText would count that clipped text too).
+      const visibleText = [...(label?.childNodes ?? [])].filter((node) => !(node instanceof Element && node.classList.contains('sr-only'))).map((node) => node.textContent).join('');
+      return { visibleText, hasSize: Boolean(rect && rect.width > 1 && rect.height > 1), fullText: label?.textContent ?? '' };
+    }));
+    expect(boxes.length).toBeGreaterThan(5);
+    for (const box of boxes) {
+      expect(box.visibleText.trim()).toBe('Your answer');
+      expect(box.hasSize).toBe(true);
+      expect(box.fullText).toMatch(/^Your answer to question \d+$/);
+    }
+    await expect(page.locator('.q-form .q-input').first()).toHaveAccessibleName(/^Your answer to question 1$/);
+  });
+}
+
+test('unit page: the answer label is readable on the card in light and dark, and axe stays clean', async ({ page }) => {
+  await page.goto(ANGLES);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const colours = await page.locator('.q-answer-label').first().evaluate((el) => ({ text: getComputedStyle(el).color, card: getComputedStyle(el.closest('.q')!).backgroundColor }));
+    expect(contrast(channels(colours.text), channels(colours.card)), scheme).toBeGreaterThanOrEqual(4.5);
+    expect(await axe(page)).toEqual([]);
+  }
+});
+
+test('unit page at 1280px: the header, the hero words, the controls and the page body share one left edge, and the hero is still a band', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(ANGLES);
+  const left = async (selector: string) => Math.round((await page.locator(selector).first().boundingBox())!.x);
+  const edge = await left('.site-header .brand');
+  for (const selector of ['.ks3-unit-hero .eyebrow', '.ks3-unit-hero h1', '.ks3-unit-hero .lead', '.read-tools > summary', '.fast-route .fast-label', '.crumbs', '.bys', '.q']) {
+    expect(Math.abs((await left(selector)) - edge), `${selector} against the header's left edge`).toBeLessThanOrEqual(6);
+  }
+  expect((await page.locator('.ks3-unit-hero').boundingBox())!.width).toBeGreaterThanOrEqual(1100);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+});
+
+test('unit page top controls: Reading options and On this page share a row, Print is one disclosure, Skip the basics stays visible', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(ANGLES);
+  const reading = (await page.locator('.read-tools > summary').boundingBox())!;
+  const contents = (await page.locator('.toc > summary').boundingBox())!;
+  expect(Math.abs(reading.y - contents.y), 'same row').toBeLessThan(4);
+  expect(contents.x).toBeGreaterThan(reading.x + reading.width);
+  await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
+  const print = page.locator('.ks3-print');
+  await expect(print.locator('> summary')).toHaveText('Print');
+  await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeHidden();
+  await print.locator('> summary').click();
+  await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Print with answers' })).toBeVisible();
+  await expect(page.locator('.fast-route .ks3-print')).toHaveCount(1);
+  // An open Reading options panel takes its own line, so "On this page" stays reachable.
+  await page.locator('.read-tools > summary').click();
+  await expect(page.getByRole('button', { name: 'Tinted page' })).toBeVisible();
+  await page.locator('.toc > summary').click();
+  await expect(page.locator('.toc a').first()).toBeVisible();
+});
+
+test('unit page on a phone: the print buttons are inside "Skip ahead or print", with no extra Print disclosure to open', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(ANGLES);
+  await expect(page.locator('.fast-route .ks3-fold > summary')).toHaveText('Skip ahead or print');
+  await page.locator('.fast-route .ks3-fold > summary').click();
+  await expect(page.locator('.ks3-print > summary')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('"Jump to the checklist" is the same colour as its neighbours, in light and dark', async ({ page }) => {
+  await page.goto(ANGLES);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const colourOf = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).color);
+    const jump = await colourOf('.fast-route a.fast-link');
+    expect(jump, scheme).toBe(await colourOf('.fast-route button.fast-toggle[aria-pressed]'));
+    const fill = await page.locator('.fast-route a.fast-link').first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(contrast(channels(jump), channels(fill)), scheme).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
+test('the Print disclosure opens by keyboard and the print buttons still work', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(ANGLES);
+  await page.evaluate(() => { (window as unknown as { printCount: number }).printCount = 0; window.print = () => { (window as unknown as { printCount: number }).printCount += 1; }; });
+  await page.locator('.ks3-print > summary').focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Print with answers' }).click();
+  expect(await page.evaluate(() => (window as unknown as { printCount: number }).printCount)).toBe(1);
 });

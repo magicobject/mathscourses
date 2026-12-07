@@ -3,7 +3,7 @@ export const UNIT = {
   year: 8,
   strand: "s",
   title: "Scatter graphs",
-  covers: "plot bivariate data; correlation (positive, negative, none); line of best fit by eye; read off and say when it is unreliable; correlation is not cause",
+  covers: "core: plot bivariate data; correlation is not cause; [GCSE preview] correlation (positive, negative, none); line of best fit by eye; read off and say when it is unreliable",
   blurb: "Spot links between two sets of data, and when not to trust them",
   needs: ["y7-data-charts","y7-coordinates"],
   leadsTo: ["averages"],

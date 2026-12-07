@@ -387,3 +387,79 @@ body:has(main.ks3) .to-top { bottom: 14px; }
   .ks3 .ks3-key-unit:first-of-type { break-before: auto; }
   .ks3 .ks3-key-jump, .ks3 .ks3-key-links { display: none; }
 }
+
+/* ---- UX review, must-fix items (7 Dec 2026). Contrast pairings are recorded in docs/ks3-design.md. ---- */
+
+/* Hub: "Unit N" sits beside the strand word on every card (ink on paper or tint, the same pairings as the strand word). */
+.ks3-unit-number { font-weight: 400; }
+.ks3-unit-number::after { content: "\00b7"; content: "\00b7" / ""; margin-left: .4rem; }
+
+/* Unit pages: every typed-answer box has a short visible label above it (ks3.mjs). Ink on the question card (15.79 light, 14.55 dark). */
+.ks3 .q-answer-label { flex: 1 1 100%; font-weight: 700; font-size: .95rem; color: var(--ks3-ink); }
+.ks3 .q-form:has(> .q-answer-label) { flex-wrap: wrap; }
+
+/* Unit pages, top controls. Reading options and "On this page" sit on one row (an open one takes the whole row). */
+.ks3 .ks3-controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+.ks3 .ks3-controls > :is(.read-tools, .toc) { max-width: none; margin: 0; padding: 0; }
+.ks3 .ks3-controls > details[open] { flex: 1 1 100%; }
+.ks3 > .ks3-controls { max-width: calc(800px + 2rem); margin-left: auto; margin-right: auto; padding-left: calc(1rem + 24px); padding-right: calc(1rem + 24px); }
+@media (min-width: 1200px) { .ks3 > .ks3-controls { max-width: calc(62rem + 2rem); } }
+@media (max-width: 400px) { .ks3 > .ks3-controls { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media print { .ks3 .ks3-controls { display: none; } }
+/* "Jump to the checklist" is the same ink as the pills beside it, not the year accent. */
+.ks3 .fast-route a.fast-link:not(.btn):not(.term) { color: var(--navy); }
+/* The two print buttons share one "Print" disclosure, styled like its neighbours (navy on white, the same pairing as "Skip the basics").
+   On a phone it is open inside "Skip ahead or print", so its summary is hidden there. */
+.ks3 .ks3-print > summary {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 14px; border: 2px solid var(--navy-mid); border-radius: 999px;
+  background: var(--white); color: var(--navy); font-weight: 700; cursor: pointer; list-style: none; box-sizing: border-box;
+}
+.ks3 .ks3-print > summary::-webkit-details-marker { display: none; }
+.ks3 .ks3-print > summary::after { content: "\25BE"; content: "\25BE" / ""; }
+.ks3 .ks3-print[open] > summary::after { content: "\25B4"; content: "\25B4" / ""; }
+.ks3 .ks3-print-body { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+@media (max-width: 600px) { .ks3 .ks3-print > summary { display: none; } .ks3 .ks3-print-body { margin-top: 0; } }
+
+/* Unit pages on a wide screen: the header, the hero's words and the page body share one left edge. The body column used to be
+   centred (800px, or 62rem from 1200px) while the hero and header sat at the left of the wide column. */
+@media (min-width: 801px) {
+  .ks3[data-book-page="topic"] .wrap.narrow { margin-left: 0; }
+  .ks3[data-book-page="topic"] > :is(.toc, .fast-route, .read-tools, .ks3-controls) { max-width: 72rem; }
+}
+
+/* Hub: the strand filter is a "Filter by strand" disclosure on a phone (ks3.mjs); open, with its summary hidden, on a bigger screen. */
+.ks3-filter-fold > summary { display: none; }
+@media (max-width: 600px) {
+  .ks3-filter-label { display: none; }
+  .ks3-filter-fold > summary {
+    display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .35rem 1rem; font-weight: 700; color: var(--ks3-ink);
+    background: var(--ks3-paper); border: 2px solid var(--ks3-ink); border-radius: 999px; cursor: pointer; list-style: none; box-sizing: border-box;
+  }
+  .ks3-filter-fold > summary::-webkit-details-marker { display: none; }
+  .ks3-filter-fold > summary::before { content: "\25B8"; content: "\25B8" / ""; }
+  .ks3-filter-fold[open] > summary::before { content: "\25BE"; content: "\25BE" / ""; }
+  .ks3-filter-fold .ks3-filter-row { margin-top: .6rem; }
+
+  /* Hub, first screen on a phone: a tighter top (title, one line of lead, the privacy note), then the Year chips, then the
+     filter, then the cards. The legend and the grown-ups line move below the cards. */
+  .ks3[data-book-page="hub"] { display: flex; flex-direction: column; }
+  .ks3[data-book-page="hub"] > * { width: 100%; box-sizing: border-box; }
+  .ks3[data-book-page="hub"] > .ks3-legend { order: 1; }
+  .ks3[data-book-page="hub"] > .ks3-adults, .ks3[data-book-page="hub"] > .ks3-onward { order: 2; }
+  .ks3 > .ks3-hero { padding-top: .75rem; padding-bottom: 0; }
+  .ks3-hero h1 { font-size: 1.6rem; }
+  .ks3-lead { font-size: 1.05rem; line-height: 1.4; margin-bottom: .25rem; }
+  .ks3-note { font-size: .9rem; line-height: 1.35; margin: .25rem 0 0; }
+  .ks3[data-book-page="hub"] > .read-tools { padding-top: 2px; padding-bottom: 2px; }
+  .ks3 > .ks3-years { padding-top: .25rem; padding-bottom: .25rem; }
+  .ks3-years ul { gap: .4rem; }
+  .ks3-years a { padding: .55rem .9rem; }
+  .ks3 > .ks3-tools-bar { gap: .4rem; padding-top: 0; padding-bottom: 0; }
+  .ks3 .ks3-filters { padding: 0; }
+  .ks3-filter-status { margin-top: .35rem; }
+  /* "Showing all 94 units." says nothing a phone's first screen needs: it stays for screen readers, and shows once a strand is chosen. */
+  .ks3-filter-status[data-state="all"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .ks3-year h2 { font-size: 1.5rem; }
+  .ks3-count { margin-bottom: .5rem; }
+  .ks3 > .ks3-year { padding-top: .5rem; padding-bottom: .5rem; }
+}

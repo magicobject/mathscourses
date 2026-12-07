@@ -83,13 +83,52 @@ test('every unit says what it covers, has a short plain blurb that differs from 
   assert.equal(new Set(units.map((u) => u.title)).size, units.length, 'two units share a title');
 });
 
-test('GCSE preview: two whole units are flagged, and seven more units carry a preview part in their wording', () => {
+test('GCSE preview: two whole units are flagged, and seventeen more units carry a preview part in their wording', () => {
   const whole = units.filter((u) => u.preview).map((u) => u.id).sort();
   assert.deepEqual(whole, ['y9-bearings', 'y9-fractional-indices']);
   for (const id of whole) assert.match(units.find((u) => u.id === id).covers, /^\[GCSE preview\]/);
   const parts = units.filter((u) => !u.preview && u.covers.includes('[GCSE preview]')).map((u) => u.id).sort();
-  assert.deepEqual(parts, ['y8-inequalities', 'y9-3d-problems', 'y9-factorise', 'y9-percentage-multipliers', 'y9-simultaneous', 'y9-surds', 'y9-transformations-combined']);
+  assert.deepEqual(parts, [
+    // the seven parts labelled first
+    'y8-inequalities', 'y9-3d-problems', 'y9-factorise', 'y9-percentage-multipliers', 'y9-simultaneous', 'y9-surds', 'y9-transformations-combined',
+    // the eleven found by the syllabus check (docs/ks3-syllabus-check.md section 2), labelled on 7 Dec 2026; the lists are sorted below
+    'y8-3d-shapes', 'y8-algebra-indices', 'y8-scatter', 'y8-standard-form', 'y8-transformations', 'y9-algebra-proof', 'y9-circle-properties', 'y9-combined-events', 'y9-line-equations', 'y9-quadratic-graphs',
+  ].sort());
   for (const u of units) assert.equal(typeof u.preview, 'boolean', `${u.id} preview must be a boolean`);
+});
+
+// A unit whose wording says [GCSE preview] must also say so to the student on its page.
+// The sections labelled on 7 Dec 2026 are pinned here so a label cannot be dropped by accident.
+const PREVIEW_SECTIONS = {
+  'y8-standard-form': [4, 5],
+  'y8-algebra-indices': [2, 3, 4, 5],
+  'y8-3d-shapes': [3],
+  'y8-scatter': [2, 3, 4],
+  'y9-line-equations': [3, 4],
+  'y9-quadratic-graphs': [5],
+  'y9-transformations-combined': [3],
+  'y9-algebra-proof': [1, 2, 3],
+  'y9-combined-events': [2, 4],
+};
+const PREVIEW_NOTES = { 'y8-transformations': 'Invariant points', 'y9-quadratic-graphs': 'The turning point', 'y9-circle-properties': 'The names chord, tangent' };
+test('GCSE preview: every unit with a preview part says so on its page, and the labelled sections and notes are all there', () => {
+  for (const u of units.filter((x) => x.status === 'live' && !x.preview && x.covers.includes('[GCSE preview]'))) {
+    assert.match(readFileSync(u.pageFile, 'utf8'), /GCSE preview/, `${u.id}: the wording has a [GCSE preview] part but the page does not say so`);
+  }
+  const readPage = (id) => readFileSync(units.find((u) => u.id === id).pageFile, 'utf8').replace(/\r\n/g, '\n');
+  const section = (html, number) => html.match(new RegExp('<h2>' + number + '\. [^<]*</h2>\n[^\n]*'))?.[0] ?? '';
+  for (const [id, numbers] of Object.entries(PREVIEW_SECTIONS)) {
+    const html = readPage(id);
+    for (const number of numbers) {
+      const labelled = section(html, number);
+      assert.ok(labelled.includes(' (optional preview)</h2>\n<p class="muted"><b>GCSE preview.</b> This section is not part of the KS3 programme.'), `${id} section ${number} is not labelled`);
+    }
+    assert.equal(html.split('(optional preview)</h2>').length - 1, numbers.length, `${id}: only the listed sections are labelled`);
+  }
+  for (const [id, start] of Object.entries(PREVIEW_NOTES)) {
+    const html = readPage(id);
+    assert.ok(html.includes('<p class="muted"><b>GCSE preview.</b> ' + start), `${id} has no GCSE preview note`);
+  }
 });
 
 test('a unit is live only when it has a page; with none written, every unit is planned', () => {
