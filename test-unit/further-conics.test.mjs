@@ -296,9 +296,9 @@ const hyperbolaH = hyperbolaF(16, 9);
 number('One asymptote of {m:H} has a positive gradient', () => asymptoteGradient(hyperbolaH), { '4/3': () => 4 / 3 }, HEADINGS.exam);
 number('has {m:x=5} and a positive', () => Math.max(...yRootsAt(hyperbolaH, 5)), { '81/16': () => Math.max(...yRootsAt(hyperbolaH, 5)) ** 2, '3.75': () => asymptoteGradient(hyperbolaH) * 5 }, HEADINGS.exam);
 number('Find the {m:x}-coordinate of the point with {m:t=frac(pi, 3)}', () => hyperbolaAt(4, 3)(PI / 3)[0], { 2: () => 4 * cos(PI / 3) }, HEADINGS.exam);
-number('The Cartesian equation of {m:C} is', () => { const [first, second] = [0.8, 1.9].map((t) => { const [x, y] = parabolaAt(3)(t); return (y * y) / x / 4; }); assert.ok(close(first, second), 'y^2 = 4ax'); return first; }, { 6: () => 6 }, HEADINGS.exam);
-number('have {m:t=1} and {m:t=5}', () => { const [x1, y1] = parabolaAt(3)(1); const [x2, y2] = parabolaAt(3)(5); return (y2 - y1) / (x2 - x1); }, { '1/2': () => 2 / (5 - 1) }, HEADINGS.exam);
-number('The point {m:(48, 24)} is on {m:C}', () => { const t = bisect((u) => 6 * u - 24, 0, 100); assert.ok(close(3 * t * t, 48), 'x agrees'); return t; }, { 8: () => 24 / 3 }, HEADINGS.exam);
+number('The Cartesian equation of {m:C} is', () => { const [first, second] = [0.8, 1.9].map((t) => { const [x, y] = parabolaAt(2)(t); return (y * y) / x / 4; }); assert.ok(close(first, second), 'y^2 = 4ax'); return first; }, { 4: () => 4 }, HEADINGS.exam);
+number('have {m:t=1} and {m:t=5}', () => { const [x1, y1] = parabolaAt(2)(1); const [x2, y2] = parabolaAt(2)(5); assert.deepEqual([x1, y1, x2, y2], [2, 4, 50, 20]); return (y2 - y1) / (x2 - x1); }, { '1/2': () => 2 / (5 - 1) }, HEADINGS.exam);
+number('The point {m:(32, 16)} is on {m:C}', () => { const t = bisect((u) => 4 * u - 16, 0, 100); assert.ok(close(2 * t * t, 32), 'x agrees'); return t; }, { 8: () => 16 / 2 }, HEADINGS.exam);
 const examEllipse = (x, y) => 9 * x * x + 4 * y * y - 36 * x + 8 * y + 4;
 number('Completing the squares gives {m:9(x-2)^2+4(y+1)^2=k}', () => { const [centreX, centreY] = centreOf(examEllipse); return -examEllipse(centreX, centreY); }, { '-4': () => -examEllipse(0, 0), 32: () => -examEllipse(0, 0) + 9 * 2 * 2 }, HEADINGS.exam);
 number('Find the {m:y}-coordinate of the centre of {m:E}', () => centreOf(examEllipse)[1], { 1: () => 1 }, HEADINGS.exam);
@@ -306,7 +306,7 @@ number('Find the greatest value of {m:y} on {m:E}', () => Math.max(...yRootsAt(e
 const examMatrix = [[0, 3], [1, 0]];
 const examEllipsePoint = ellipseAt(6, 3);
 number('The point {m:(6, 0)} is on {m:E}', () => applyMatrix(examMatrix, [6, 0])[1], { 18: () => applyMatrix([[0, 1], [3, 0]], [6, 0])[1] }, HEADINGS.exam);
-number('is {m:frac(x^2, p)+frac(y^2, 36)=1}', () => { const [alpha, beta] = fitCurve(imagePoints(examEllipsePoint, examMatrix), [(x) => x * x, (x, y) => y * y]); assert.ok(close(beta, 1 / 36), 'the other denominator is 36'); return 1 / alpha; }, { 27: () => 3 * 9, 9: () => 9 }, HEADINGS.exam);
+number('is {m:frac(x^2, d)+frac(y^2, 36)=1}', () => { const [alpha, beta] = fitCurve(imagePoints(examEllipsePoint, examMatrix), [(x) => x * x, (x, y) => y * y]); assert.ok(close(beta, 1 / 36), 'the other denominator is 36'); return 1 / alpha; }, { 27: () => 3 * 9, 9: () => 9 }, HEADINGS.exam);
 number('The area of {m:E\'} is {m:k pi}', () => enclosedArea((t) => applyMatrix(examMatrix, examEllipsePoint(t))) / PI, { 18: () => enclosedArea(examEllipsePoint) / PI, '-54': () => (examMatrix[0][0] * examMatrix[1][1] - examMatrix[0][1] * examMatrix[1][0]) * (enclosedArea(examEllipsePoint) / PI) }, HEADINGS.exam);
 
 // ---- reading the keys ----
@@ -605,7 +605,7 @@ test('the show-that parts are true: tested with numbers', () => {
   for (const k of [-3, -0.5, 0.2, 1, 8]) { const quadratic = quadraticOf((x) => hyperbolaH(x, (3 * x) / 4 + k)); assert.ok(Math.abs(quadratic.A) < 1e-9 && Math.abs(quadratic.B) > 1e-6, `k = ${k}: the x^2 terms cancel`); assert.equal(realRoots(quadratic).length, 1); }
   assert.equal(realRoots(quadraticOf((x) => hyperbolaH(x, (3 * x) / 4))).length, 0, 'k = 0 is the asymptote itself, and misses');
   // exam 2(d): the image of y^2 = 12x under the stretch is y^2 = 48x
-  assert.ok(imagePoints(parabolaAt(3), diagonal(1, 2)).every((point) => onCurve(parabolaF(48), point)));
+  assert.ok(imagePoints(parabolaAt(2), diagonal(1, 2)).every((point) => onCurve(parabolaF(32), point)));
   // exam 3(d): y = 2 touches E at one point, (2, 2)
   assert.deepEqual(realRoots(quadraticOf((x) => examEllipse(x, 2))), [2]);
   // exam 4(d): the image of (6 cos t, 3 sin t) is (9 sin t, 6 cos t), and it is on x^2/81 + y^2/36 = 1
