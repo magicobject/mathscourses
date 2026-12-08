@@ -74,8 +74,10 @@ jobs:
           cat "$RUNNER_TEMP/changed.txt"
           node scripts/test-scope.mjs "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
 
-  # The browser tests, split four ways so they run at the same time (the whole suite outgrew one 20-minute job
-  # in Dec 2026). Each shard builds the site, then runs its quarter; Playwright splits by test file. The time limit is 45 minutes: shard 4 needed just over 30 once the Further Pure tests arrived.
+  # The browser tests, split eight ways so they run at the same time (the whole suite outgrew one 20-minute job
+  # in Dec 2026, then four shards: on 8 Dec 2026 one quarter ran past 45 minutes while every test was passing).
+  # Each shard builds the site, then runs its eighth (fullyParallel, so Playwright splits by test, not by file).
+  # The time limit stays 45 minutes; each shard should now need well under half of it.
   tests:
     needs: scope
     if: needs.scope.outputs.playwright != 'none'
@@ -84,7 +86,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -109,13 +111,13 @@ jobs:
 
       - run: node scripts/build.mjs
 
-      - name: Browser tests, shard ${{ matrix.shard }} of 4
+      - name: Browser tests, shard ${{ matrix.shard }} of 8
         env:
           WM_ALREADY_BUILT: '1'
           SCOPE: ${{ needs.scope.outputs.playwright }}
         run: |
           if [[ "$SCOPE" == "all" ]]; then filters=(); else read -ra filters <<<"$SCOPE"; fi
-          npx playwright test "${filters[@]}" --shard=${{ matrix.shard }}/4
+          npx playwright test "${filters[@]}" --shard=${{ matrix.shard }}/8
 
   # The unit tests (they read the built pages), the type check and the security audit.
   unit-and-audit:
