@@ -1538,6 +1538,65 @@
         </ul>
       </div>
     </div>
+    <h3>Question 4 (10 marks)</h3>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve {m:r^2=8cos(2theta)}, with {m:r>=0}, reaches the pole at {m:theta=frac(pi, k)}, for {m:0<theta<frac(pi, 2)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The curve is at the pole when {m:r^2=0}.</li><li>Solve {m:cos(2theta)=0}, and remember the angle is {m:2theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:theta=frac(pi, 2)}, where {m:cos(theta)=0}. The equation has {m:cos(2theta)}, so the pole is where {m:2theta=frac(pi, 2)}, which is {m:theta=frac(pi, 4)}.</li>
+        <li data-if="8">That halves the angle twice and gives {m:theta=frac(pi, 8)}. {m:cos(2theta)=0} needs {m:2theta=frac(pi, 2)}, so {m:theta=frac(pi, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r=0} when {m:cos(2theta)=0}, so {m:2theta=frac(pi, 2)} and {m:theta=frac(pi, 4)}. So {m:k=4}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:cos(2theta)=0}, so {m:2theta=frac(pi, 2)}</li>
+          <li><b>A1</b> for {m:k=4}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The curve {m:r^2=8cos(2theta)}, with {m:r>=0}, is a single loop for {m:-frac(pi, 4)<=theta<=frac(pi, 4)}. Show that the area enclosed by the loop is 4. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:r^2} is given as {m:8cos(2theta)}, so there is nothing to expand.</li><li>{m:int cos(2theta) d theta=frac(1, 2)sin(2theta)}.</li></ol>
+      <div class="solution">
+        <p>{m:A=frac(1, 2)int(-pi/4, pi/4) 8cos(2theta) d theta} {m:=4[frac(sin(2theta), 2)]_(-frac(pi, 4))^(frac(pi, 4))} {m:=2(1-(-1))=4}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for using {m:r^2=8cos(2theta)} directly in {m:frac(1, 2)int r^2 d theta}, with the limits {m:+-frac(pi, 4)}</li>
+          <li><b>M1</b> for integrating {m:cos(2theta)} to {m:frac(1, 2)sin(2theta)}</li>
+          <li><b>A1</b> for 4, using {m:sin(+-frac(pi, 2))=+-1}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.732" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The curve {m:r^2=8cos(2theta)}, with {m:r>=0}, is a single loop for {m:-frac(pi, 4)<=theta<=frac(pi, 4)}. Find the area of the part of the loop between {m:theta=0} and {m:theta=frac(pi, 6)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Use the same integral as in part (b), with new limits.</li><li>The sine is {m:sin(2theta)} at the upper limit, with {m:theta=frac(pi, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.464">That is twice the area. It leaves out the {m:frac(1, 2)} that comes from integrating {m:cos(2theta)}: the area is {m:4*frac(sin(frac(pi, 3)), 2)}, not {m:4sin(frac(pi, 3))}.</li>
+        <li data-if="1">That puts {m:theta=frac(pi, 6)} into the sine, {m:sin(frac(pi, 6))}. The integral has {m:sin(2theta)}, which is {m:sin(frac(pi, 3))} at the upper limit.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A=frac(1, 2)int(0, pi/6) 8cos(2theta) d theta} {m:=4[frac(sin(2theta), 2)]_0^(frac(pi, 6))} {m:=2sin(frac(pi, 3))=sqrt(3)=1.732} to 3 decimal places.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:frac(1, 2)int(0, pi/6) 8cos(2theta) d theta} integrated to {m:2sin(2theta)}</li>
+          <li><b>A1</b> for 1.732</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The curve {m:r^2=8cos(2theta)}, with {m:r>=0}, is a single loop for {m:-frac(pi, 4)<=theta<=frac(pi, 4)}. The half-line {m:theta=frac(pi, k)} divides the part of the loop above the initial line into two regions of equal area. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Half of the loop is above the initial line. Use part (b) to find the area of that half.</li><li>The area from {m:theta=0} to {m:theta=alpha} is {m:2sin(2alpha)}. Set it equal to half of the area of the upper half.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:2alpha=frac(pi, 6)}, the angle where {m:sin(2alpha)=frac(1, 2)}. The half-line is at {m:alpha}, which is half of that, {m:frac(pi, 12)}.</li>
+        <li data-if="8">That is {m:alpha=frac(pi, 8)}, which splits the angle from 0 to {m:frac(pi, 4)} in half, not the area. The area from 0 to {m:frac(pi, 8)} is {m:2sin(frac(pi, 4))=sqrt(2)}, which is more than the 1 needed.</li>
+      </ul>
+      <div class="solution">
+        <p>By part (b) the whole loop has area 4, so the part above the initial line has area 2, and each region has area 1. {m:frac(1, 2)int(0, alpha) 8cos(2theta) d theta=2sin(2alpha)}. Set {m:2sin(2alpha)=1}, so {m:sin(2alpha)=frac(1, 2)}. For {m:0<alpha<frac(pi, 4)}, {m:2alpha=frac(pi, 6)}, so {m:alpha=frac(pi, 12)} and {m:k=12}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for each region having area 1, from the whole loop having area 4</li>
+          <li><b>M1</b> for {m:2sin(2alpha)=1}</li>
+          <li><b>A1</b> for {m:k=12}</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 

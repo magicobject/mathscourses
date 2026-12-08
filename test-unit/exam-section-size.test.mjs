@@ -22,7 +22,6 @@ const topicFiles = readdirSync(pagesDir).filter((file) => file.endsWith('.html')
 // written. The list may only shrink: a page that has reached the minimum must be removed
 // (the test below fails if it is left in).
 const STILL_TO_RAISE = new Set([
-  'argand-modulus-argument.html',
   'hyperbolic-calculus.html',
   'hyperbolic-functions.html',
   'improper-integrals-mean-value.html',
@@ -30,8 +29,6 @@ const STILL_TO_RAISE = new Set([
   'inverse-hyperbolic.html',
   'inverse-trig-calculus.html',
   'method-of-differences.html',
-  'polar-area.html',
-  'polar-coordinates.html',
 ]);
 
 function examSectionOf(html) {

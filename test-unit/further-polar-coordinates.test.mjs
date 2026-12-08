@@ -653,7 +653,45 @@ test('the typed questions that follow no pattern are checked one by one', () => 
   const turned = slipsOf(['is the curve {m:r=7cos(3theta)} turned anticlockwise'], [2, 3]);
   const turnAngle = Math.PI / onlyKey(turned);
   for (const theta of [0.1, 0.5, 1.3, 2.9]) assert.ok(close(7 * cosine(3 * (theta - turnAngle)), 7 * sine(3 * theta), 1e-9), `at ${theta}`);
-  assert.equal(unmatched.length, 9, unmatched.map((question) => readableText(question)).join(' | '));
+  assert.equal(unmatched.length, 12, unmatched.map((question) => readableText(question)).join(' | '));
+});
+
+test('exam question 4: the line r cos(theta - pi/6) = 3 is checked point by point, and each answer is found again numerically', () => {
+  const expectKey = (fragments, expected, slips) => {
+    const question = slipsOf(fragments, slips);
+    assert.ok(unmatched.includes(question), `${fragments.join(' ')} is checked here`);
+    assert.ok(Math.abs(onlyKey(question) - expected) < 6e-4, `${fragments.join(' ')}: key ${question.keys[0]}, value ${expected}`);
+    return question;
+  };
+  const alpha = Math.PI / 6;
+  const distanceFromPole = 3;
+  /** r on the line at the angle theta (the cosine must be positive for r to be positive). */
+  const lineAt = (theta) => distanceFromPole / cosine(theta - alpha);
+  const hasLinePoint = (theta) => cosine(theta - alpha) > 1e-6;
+  // (a) the Cartesian equation sqrt(3) x + y = 6 holds at every sampled point of the line
+  const lineAngles = Array.from({ length: 400 }, (_, step) => -Math.PI / 3 + 0.05 + (step * (Math.PI - 0.1)) / 400).filter(hasLinePoint);
+  assert.ok(lineAngles.length > 300);
+  for (const theta of lineAngles) assert.ok(close(Math.sqrt(3) * lineAt(theta) * cosine(theta) + lineAt(theta) * sine(theta), 6, 1e-9), `at ${theta}`);
+  // (b) B is where the line meets theta = pi/2, a distance OB from the pole
+  const lineMeetsB = expectKey(['meets the line {m:theta=frac(pi, 2)} at the point {m:B}'], lineAt(Math.PI / 2), [distanceFromPole, distanceFromPole / cosine(alpha)]);
+  assert.ok(close(onlyKey(lineMeetsB) * cosine(Math.PI / 2 - alpha), distanceFromPole, 1e-9), 'the key satisfies the equation of the line');
+  // (c) the nearest point to the pole, found by looking along the line for the shortest distance
+  let nearestAngle = lineAngles[0];
+  for (const theta of lineAngles) if (lineAt(theta) < lineAt(nearestAngle)) nearestAngle = theta;
+  const nearestFine = (() => { let best = nearestAngle; for (let step = -2000; step <= 2000; step += 1) { const theta = nearestAngle + step * 1e-6; if (lineAt(theta) < lineAt(best)) best = theta; } return best; })();
+  const nearestY = lineAt(nearestFine) * sine(nearestFine);
+  const nearestX = lineAt(nearestFine) * cosine(nearestFine);
+  assert.ok(close(lineAt(nearestFine), distanceFromPole, 1e-6), 'the nearest distance is the number on the right');
+  expectKey(['is the nearest point of the line to the pole'], nearestY, [nearestX, lineAt(nearestFine)]);
+  // (d) the circle r = 6 sin(theta) meets the line where 6 sin(theta) cos(theta - pi/6) = 3, for 0 < theta < pi
+  const meetings = rootsOf((theta) => 6 * sine(theta) * cosine(theta - alpha) - distanceFromPole, 1e-6, Math.PI - 1e-6);
+  assert.equal(meetings.length, 2, 'the circle meets the line at two points');
+  const [otherMeeting, bMeeting] = meetings;
+  assert.ok(close(bMeeting, Math.PI / 2, 1e-9), 'one of them is theta = pi/2, the point B from part (b)');
+  assert.ok(close(6 * sine(bMeeting), onlyKey(lineMeetsB), 1e-9), 'the circle reaches B at the distance found in part (b)');
+  const circleMeetsLine = expectKey(['The circle {m:r=6sin(theta)} meets the line {m:L} at {m:B}'], Math.PI / otherMeeting, [Math.PI / bMeeting, Math.PI / Math.acos(distanceFromPole / 6)]);
+  assert.ok(close(6 * sine(otherMeeting), lineAt(nearestFine), 1e-6), 'the other meeting point is the nearest point of the line (part (c))');
+  assert.ok(close(onlyKey(circleMeetsLine), 6, 1e-12));
 });
 
 test('the slips of the questions whose kind records none are the values the named mistakes give', () => {
@@ -804,17 +842,17 @@ test('the page has the parts every Further Pure topic has, at the sizes the cour
   assert.match(SOURCE, /Calculator or by hand\?/);
 });
 
-test('the exam-style section is three 10-mark questions of marked parts, each with a mark scheme', () => {
+test('the exam-style section is four 10-mark questions of marked parts, each with a mark scheme', () => {
   const section = /<section[^>]*exam-section[^>]*>([\s\S]*?)<\/section>/.exec(SOURCE)?.[1] ?? '';
   const questions = section.split(/(?=<h3>Question \d+ \(10 marks\)<\/h3>)/).filter((part) => part.startsWith('<h3>Question'));
-  assert.equal(questions.length, 3);
+  assert.equal(questions.length, 4);
   let parts = 0;
   for (const examQuestion of questions) {
     const marks = [...examQuestion.matchAll(/<div class="q"[^>]*data-marks="(\d+)"/g)].map((found) => Number(found[1]));
     assert.equal(marks.reduce((total, mark) => total + mark, 0), 10, 'the parts add up to 10 marks');
     parts += marks.length;
   }
-  assert.ok(parts >= 12, `${parts} parts`);
+  assert.ok(parts >= 16, `${parts} parts`);
   for (const question of written) {
     const items = (/<ul class="markscheme">([\s\S]*?)<\/ul>/.exec(question.block)?.[1].match(/<li>/g) ?? []).length;
     assert.equal(items, question.marks, `${readableText(question).slice(0, 60)}: one mark-scheme line per mark`);

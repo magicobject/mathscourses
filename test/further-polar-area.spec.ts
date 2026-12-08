@@ -100,7 +100,7 @@ test.describe('the Area in polar coordinates page marks answers as it promises',
     await proof.getByRole('button', { name: /show me the mark scheme/ }).click();
     await expect(proof.locator('.markscheme')).toBeVisible();
     const schemes = await page.locator('.exam-section .markscheme').evaluateAll((nodes) => nodes.map((node) => node.textContent ?? ''));
-    expect(schemes.length).toBe(12);
+    expect(schemes.length).toBe(16);
     for (const scheme of schemes) expect(scheme).toMatch(/\b[MAB]1\b/);
   });
 });
