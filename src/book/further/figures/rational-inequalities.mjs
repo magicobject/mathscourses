@@ -33,13 +33,18 @@ export const FIGURES = {
   },
   // ---- lesson 4: a hyperbola above a line ----
   'rational-inequalities-above-line': () => {
-    const graph = plane({ xmin: -5, xmax: 6, ymin: -6, ymax: 8, xstep: 1, ystep: 2, xlabel: 'x', ylabel: 'y' });
+    // The curve runs through the usual tick-number positions, so the numbers are placed here, where nothing crosses them:
+    // x numbers just above the axis (the left piece is below it), y numbers beside the axis on the side the curve never visits.
+    const graph = plane({ xmin: -5, xmax: 6, ymin: -6, ymax: 8, xstep: 1, ystep: 2, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    for (const x of [-5, -4, -3, -2, -1, 2, 3, 4, 5]) graph.text(x, 0.55, String(x), { cls: 'small' });
+    for (const y of [2, 4, 6]) graph.text(-0.2, y - 0.25, String(y), { cls: 'small', anchor: 'end' });
+    for (const y of [-2, -4]) graph.text(0.2, y - 0.25, String(y), { cls: 'small', anchor: 'start' });
     graph.vline(1);
     graph.curve(hyperbolaSix, { from: -5, to: 6 });
     graph.curve(lineThroughOrigin, { cls: 'curve-b', from: -5, to: 6 });
-    graph.point(-2, -2, { label: '(-2, -2)', dx: -8, dy: -27, anchor: 'end' });
-    graph.point(3, 3, { label: '(3, 3)', dx: 0, dy: -30 });
-    graph.text(1.2, 7.2, 'x = 1', { anchor: 'start' });
+    graph.point(-2, -2);
+    graph.point(3, 3);
+    graph.text(0.85, 6.9, 'x=1', { anchor: 'end' });
     graph.text(4.6, 3.2, 'y = x', { anchor: 'start' });
     return graph.svg({
       id: 'rational-inequalities-above-line',

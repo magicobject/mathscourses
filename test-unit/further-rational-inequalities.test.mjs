@@ -679,6 +679,14 @@ test('no factorised product is used by two different questions', () => {
   assert.deepEqual(shared, []);
 });
 
+test('the above-line figure carries its meeting points in the caption, not as labels, and the caption is in a lesson, not a question', () => {
+  const caption = /<figure class="figure-lg">\{fig:rational-inequalities-above-line\}<figcaption>([\s\S]*?)<\/figcaption>/.exec(SOURCE)?.[1] ?? '';
+  assert.match(caption, /meet at \{m:\(-2, -2\)\} and \{m:\(3, 3\)\}/);
+  assert.ok(!QUESTIONS.some((question) => question.block.includes('rational-inequalities-above-line')), 'no question shows the figure that gives the answer');
+  const figures = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 'rational-inequalities.mjs'), 'utf8');
+  assert.doesNotMatch(figures, /label: '\((-2, -2|3, 3)\)'/);
+});
+
 test('no question points back to "the last question", which the page cannot promise stays last', () => {
   assert.doesNotMatch(SOURCE.replace(/<[^>]+>/g, ' '), /\b(the|in the) last question\b/);
 });
