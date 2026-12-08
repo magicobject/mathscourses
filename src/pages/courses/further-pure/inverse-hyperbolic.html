@@ -1283,6 +1283,51 @@
         <ul class="markscheme"><li><b>M1</b> for the logarithm form of one side</li><li><b>A1</b> for {m:ln 2} from {m:sinh^(-1)(frac(3, 4))}</li><li><b>A1</b> for {m:ln 2} from {m:cosh^(-1)(frac(5, 4))}, and the conclusion</li></ul>
       </div>
     </div>
+    <h3>Question 4 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The function {m:f} is defined for all real {m:x} by {m:f(x)=3sinh(2x)+1}. Show that {m:f^(-1)(x)=frac(1, 2)sinh^(-1)(frac(x-1, 3))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:y=3sinh(2x)+1} and make {m:sinh(2x)} the subject.</li><li>Apply {m:sinh^(-1)} to both sides, then swap the names of {m:x} and {m:y}.</li></ol>
+      <div class="solution">
+        <p>{m:y=3sinh(2x)+1} gives {m:sinh(2x)=frac(y-1, 3)}. Applying {m:sinh^(-1)}, {m:2x=sinh^(-1)(frac(y-1, 3))}, so {m:x=frac(1, 2)sinh^(-1)(frac(y-1, 3))}. Swapping the names of {m:x} and {m:y}, {m:f^(-1)(x)=frac(1, 2)sinh^(-1)(frac(x-1, 3))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sinh(2x)=frac(y-1, 3)}</li><li><b>M1</b> for applying {m:sinh^(-1)} and dividing by 2</li><li><b>A1</b> for {m:f^(-1)(x)=frac(1, 2)sinh^(-1)(frac(x-1, 3))}, with {m:x} and {m:y} swapped</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.909" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:f(x)=3sinh(2x)+1}. Use part (a) to find {m:f^(-1)(10)}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Put {m:x=10} into {m:frac(1, 2)sinh^(-1)(frac(x-1, 3))}.</li><li>{m:frac(10-1, 3)=3}, so you need {m:frac(1, 2)sinh^(-1)(3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.818">That is {m:sinh^(-1)(3)=1.818}, without the half. {m:f^(-1)(10)=frac(1, 2)*1.818=0.909}.</li>
+        <li data-if="0.959">You divided 10 by 3 without taking 1 away first, which gives {m:frac(1, 2)sinh^(-1)(frac(10, 3))=0.959}. The input is {m:frac(10-1, 3)=3}, so the answer is {m:0.909}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f^(-1)(10)=frac(1, 2)sinh^(-1)(frac(10-1, 3))=frac(1, 2)sinh^(-1)(3)}. Then {m:sinh^(-1)(3)=ln(3+sqrt(10))=1.818}, so {m:f^(-1)(10)=frac(1, 2)*1.818=0.909}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2)sinh^(-1)(frac(10-1, 3))}</li><li><b>A1</b> for 0.909</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:f(x)=3sinh(2x)+1}. Find the value of {m:x} for which {m:f^(-1)(x)=frac(1, 2)ln 3}. Type only the number.</p>
+      <ol class="ladder"><li>If {m:f^(-1)(x)=a}, then {m:x=f(a)}.</li><li>Work out {m:f(frac(1, 2)ln 3)=3sinh(ln 3)+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You left out the {m:+1}. {m:3sinh(ln 3)=3*frac(4, 3)=4}, and then {m:f(frac(1, 2)ln 3)=4+1=5}.</li>
+        <li data-if="7/3">You left out the 3 in front of {m:sinh}. {m:sinh(ln 3)=frac(4, 3)}, and {m:f(frac(1, 2)ln 3)=3*frac(4, 3)+1=5}, not {m:frac(4, 3)+1=frac(7, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=f(frac(1, 2)ln 3)=3sinh(ln 3)+1=3*frac(3-frac(1, 3), 2)+1=3*frac(4, 3)+1=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=f(frac(1, 2)ln 3)}, with {m:2*frac(1, 2)ln 3=ln 3}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.164" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] {m:f(x)=3sinh(2x)+1}. The graph of {m:y=f(x)} crosses the {m:x}-axis at {m:x=p}. Find {m:p}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Solve {m:3sinh(2x)+1=0}, so {m:sinh(2x)=-frac(1, 3)}.</li><li>{m:sinh^(-1)} is an odd function, so {m:sinh^(-1)(-frac(1, 3))=-sinh^(-1)(frac(1, 3))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.164">That has lost the minus sign. {m:sinh(2x)=-frac(1, 3)} is negative, so {m:x} is negative: {m:p=-0.164}.</li>
+        <li data-if="-0.327">You did not halve. {m:2x=sinh^(-1)(-frac(1, 3))=-0.327}, so {m:x=frac(1, 2)*(-0.327)=-0.164}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3sinh(2x)+1=0} gives {m:sinh(2x)=-frac(1, 3)}, so {m:2x=sinh^(-1)(-frac(1, 3))=-ln(frac(1, 3)+sqrt(frac(10, 9)))=-0.327}. So {m:p=-0.164}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sinh(2x)=-frac(1, 3)}</li><li><b>M1</b> for {m:2x=sinh^(-1)(-frac(1, 3))}, with the minus sign kept</li><li><b>A1</b> for -0.164</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 

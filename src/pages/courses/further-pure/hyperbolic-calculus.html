@@ -1312,6 +1312,51 @@
         <ul class="markscheme"><li><b>M1</b> for {m:dx=2sinh(u)du} and {m:sqrt(x^2-4)=2sinh(u)}, giving {m:4sinh^2(u)}</li><li><b>M1</b> for {m:sinh(2u)-2u} between 0 and {m:ln 2}</li><li><b>A1</b> for {m:0.489}</li></ul>
       </div>
     </div>
+    <h3>Question 4 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Use integration by parts to show that {m:int(0, ln 2)x cosh(x)dx=frac(3, 4)ln 2-frac(1, 4)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=cosh(x)}.</li><li>{m:sinh(ln 2)=frac(3, 4)} and {m:cosh(ln 2)=frac(5, 4)}.</li></ol>
+      <div class="solution">
+        <p>With {m:u=x} and {m:v=sinh(x)}: {m:int()x cosh(x)dx=x sinh(x)-int()sinh(x)dx=x sinh(x)-cosh(x)}. At {m:x=ln 2} this is {m:frac(3, 4)ln 2-frac(5, 4)}, and at {m:x=0} it is {m:-1}. The difference is {m:frac(3, 4)ln 2-frac(5, 4)+1=frac(3, 4)ln 2-frac(1, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for parts with {m:u=x} and {m:v=sinh(x)}</li><li><b>A1</b> for {m:x sinh(x)-cosh(x)}</li><li><b>A1</b> for the limits, with {m:sinh(ln 2)=frac(3, 4)}, {m:cosh(ln 2)=frac(5, 4)} and {m:cosh(0)=1}, and the result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.116" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Work out {m:int(0, ln 2)x sinh(x)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=sinh(x)}, so {m:v=cosh(x)}.</li><li>{m:int()x sinh(x)dx=x cosh(x)-int()cosh(x)dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.616">You added {m:sinh(x)} instead of taking it away. By parts, {m:int()x sinh(x)dx=x cosh(x)-int()cosh(x)dx}, and the last integral is subtracted. So the value is {m:frac(5, 4)ln 2-frac(3, 4)=0.116}, not {m:frac(5, 4)ln 2+frac(3, 4)=1.616}.</li>
+        <li data-if="0.616">You integrated {m:cosh(x)} as {m:cosh(x)}, which gives {m:x cosh(x)-cosh(x)}. In fact {m:int()cosh(x)dx=sinh(x)}, so the value is {m:frac(5, 4)ln 2-frac(3, 4)=0.116}, not {m:frac(5, 4)ln 2-frac(1, 4)=0.616}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int()x sinh(x)dx=x cosh(x)-sinh(x)}. At {m:x=ln 2} this is {m:frac(5, 4)ln 2-frac(3, 4)=0.116}, and at {m:x=0} it is 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for parts with {m:u=x} and {m:v=cosh(x)}</li><li><b>A1</b> for {m:0.116}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.439" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Work out {m:int(0, 1)x^2cosh(x)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Take {m:u=x^2} and {m:frac(dv, dx)=cosh(x)}. You need parts twice.</li><li>{m:int()x^2cosh(x)dx=x^2sinh(x)-2int()x sinh(x)dx}, and part (b) gives {m:int()x sinh(x)dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.175">That is {m:sinh(1)=1.175}, the first term {m:x^2sinh(x)} alone. The by-parts step leaves {m:-2int()x sinh(x)dx}, and finishing it gives {m:-2x cosh(x)+2sinh(x)}, so the value is {m:3sinh(1)-2cosh(1)=0.439}.</li>
+        <li data-if="-4.261">You took {m:int()x sinh(x)dx=x cosh(x)+sinh(x)}. It is {m:x cosh(x)-sinh(x)}, which makes the end of the answer {m:-2x cosh(x)+2sinh(x)}. With your sign the value is {m:sinh(1)-2cosh(1)-2sinh(1)=-4.261}, instead of {m:0.439}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int()x^2cosh(x)dx=x^2sinh(x)-2(x cosh(x)-sinh(x))}. At {m:x=1} this is {m:sinh(1)-2cosh(1)+2sinh(1)=3sinh(1)-2cosh(1)=0.439}, and at {m:x=0} it is 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for parts with {m:u=x^2}, giving {m:x^2sinh(x)-2int()x sinh(x)dx}</li><li><b>M1</b> for parts again, giving {m:x cosh(x)-sinh(x)}</li><li><b>A1</b> for {m:0.439}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.520" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Hence work out {m:int(0, ln 2)(x cosh(x)+sinh(x))dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Split it into {m:int(0, ln 2)x cosh(x)dx} and {m:int(0, ln 2)sinh(x)dx}.</li><li>The first is part (a). The second is {m:cosh(ln 2)-cosh(0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.270">That is part (a) alone. The integral also has {m:int(0, ln 2)sinh(x)dx=cosh(ln 2)-1=frac(1, 4)}, so the total is {m:0.270+0.25=0.520}.</li>
+        <li data-if="0.020">You took {m:int()sinh(x)dx=-cosh(x)}. The sign is positive: {m:int(0, ln 2)sinh(x)dx=+frac(1, 4)}, so the total is {m:0.270+0.25=0.520}, not {m:0.270-0.25=0.020}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, ln 2)x cosh(x)dx=frac(3, 4)ln 2-frac(1, 4)}, and {m:int(0, ln 2)sinh(x)dx=cosh(ln 2)-cosh(0)=frac(5, 4)-1=frac(1, 4)}. The sum is {m:frac(3, 4)ln 2=0.520}.</p>
+        <ul class="markscheme"><li><b>M1</b> for splitting the integral and using part (a)</li><li><b>A1</b> for {m:frac(3, 4)ln 2=0.520}</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
