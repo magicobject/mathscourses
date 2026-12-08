@@ -226,7 +226,7 @@
       <ul class="options">
         <li data-correct>{m:-5}</li>
         <li data-why="The swap has been forgotten. Swapping two rows changes the sign, and the second change leaves the value alone, so the answer is negative.">{m:5}</li>
-        <li data-why="You multiplied by 3 as well, so 5 times minus 3 is minus 15. Taking a multiple of row 2 from row 1 does not multiply the determinant by anything. Only the swap changes it, to minus 5.">{m:-15}</li>
+        <li data-why="You treated R1 minus 2 R2 as multiplying row 1 by 1 plus 2, which is 3, then used the sign from the swap, giving 5 times minus 3, which is minus 15. Replacing a row by itself minus a multiple of another row changes nothing; only the swap changes the value: minus 5.">{m:-15}</li>
       </ul>
       <ol class="ladder"><li>Deal with the two changes one at a time.</li><li>The first changes the sign. The second changes nothing.</li></ol>
       <div class="solution"><p>{m:5} becomes {m:-5} after the swap and stays {m:-5} after {m:R_1 -> R_1-2R_2}.</p></div>
@@ -1006,8 +1006,8 @@
       <p class="qtext"><b>Eve says:</b> For {m:dmat(x+2, 1, 1; 1, x+2, 1; 1, 1, x+2)} the row total is {m:x+4}. After {m:R_2 -> R_2-R_1} and {m:R_3 -> R_3-R_1} I get {m:(0, x+1, 0)} and {m:(0, 0, x+1)}, so the determinant is {m:(x+1)(x+4)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The 2 by 2 determinant left is {m:(x+1)^2}, so the answer is {m:(x+1)^2(x+4)}</li>
-        <li data-why="The total x+4 is right, and so is the x+1 from each row. The mistake is that two rows each leave a factor x+1, and they multiply to x+1 squared. When x is 1 the true value is 20, but (x+1)(x+4) gives 10.">The total should be {m:x+3}, because there are two 1s in each row, so the answer is {m:(x+1)(x+3)}</li>
-        <li data-why="The row total x+4 is correct and the two zeros are correct. The error is the power: the 2 by 2 determinant is x+1 times x+1, and the total is not squared. When x is 1 the true value is 20, but (x+1)(x+4) squared gives 100.">The total should be squared, so the answer is {m:(x+1)(x+4)^2}</li>
+        <li data-why="The total is x+4, the sum of x+2 and the two 1s. x+3 leaves out the x+2 itself. When x is 1 the true value is 20, but (x+1)(x+3) gives 8.">The total should be {m:x+3}, because there are two 1s in each row, so the answer is {m:(x+1)(x+3)}</li>
+        <li data-why="The row total x+4 is correct and the two zeros are correct. The error is the power: the 2 by 2 determinant is x+1 times x+1, and the total is not squared. When x is 1 the true value is 20, but (x+1)(x+4)(x+4) gives 50.">The total should be squared, so the answer is {m:(x+1)(x+4)^2}</li>
       </ul>
       <ol class="ladder"><li>After taking out {m:x+4} and expanding along column 1, what is left?</li><li>It is the 2 by 2 determinant {m:dmat(x+1, 0; 0, x+1)}.</li></ol>
       <div class="solution"><p>{m:dmat(x+1, 0; 0, x+1)=(x+1)^2}. Check with {m:x=1}: {m:dmat(3, 1, 1; 1, 3, 1; 1, 1, 3)=3(8)-1(2)+1(-2)=20}, and {m:4*5=20}.</p></div>
@@ -1238,20 +1238,20 @@
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
-    <p>Let {m:D=dmat(1, 1, 1; a^2, b^2, c^2; 2a, 2b, 2c)}.</p>
+    <p>Let {m:D=dmat(2a, 2b, 2c; 1, 1, 1; a^2, b^2, c^2)}.</p>
     <div class="q" data-answers="2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] A common factor is taken out of row 3, so that {m:D=p*dmat(1, 1, 1; a^2, b^2, c^2; a, b, c)}. Find {m:p}. Type only the number.</p>
-      <ol class="ladder"><li>Every entry of {m:R_3} has the factor 2.</li><li>The factor comes out of one row only.</li></ol>
+      <p class="qtext"><b>(a)</b> [2 marks] A common factor is taken out of row 1, so that {m:D=p*dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>Every entry of {m:R_1} has the factor 2.</li><li>The factor comes out of one row only.</li></ol>
       <ul class="wrong">
-        <li data-if="8">You took the factor out of three rows, {m:2^3=8}. Only row 3 has the factor 2, so it comes out once and {m:p=2}.</li>
+        <li data-if="8">You took the factor out of three rows, {m:2^3=8}. Only row 1 has the factor 2, so it comes out once and {m:p=2}.</li>
       </ul>
       <div class="solution">
-        <p>{m:R_3} is 2 times {m:(a, b, c)}, so {m:p=2}.</p>
-        <ul class="markscheme"><li><b>M1</b> for taking a factor out of row 3 only</li><li><b>A1</b> for {m:p=2}</li></ul>
+        <p>{m:R_1} is 2 times {m:(a, b, c)}, so {m:p=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking a factor out of row 1 only</li><li><b>A1</b> for {m:p=2}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="-1" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Rows 2 and 3 of {m:dmat(1, 1, 1; a^2, b^2, c^2; a, b, c)} are swapped to give {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}. The old determinant is {m:q} times the new one. Find {m:q}. Type only the number.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] Rows 1 and 2 of {m:dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)} are swapped to give {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}. The old determinant is {m:q} times the new one. Find {m:q}. Type only the number.</p>
       <ol class="ladder"><li>What does a swap of two rows do to the sign of a determinant?</li><li>The swap can be undone by swapping the same two rows again.</li></ol>
       <ul class="wrong">
         <li data-if="1">You gave {m:q=1}, as if the swap changed nothing. A swap of two rows changes the sign of the determinant, so {m:q=-1}.</li>
@@ -1266,10 +1266,10 @@
       <ol class="ladder"><li>{m:D=p*q*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}, using your answers to parts (a) and (b).</li><li>The last determinant is {m:(b-a)(c-a)(c-b)}.</li></ol>
       <ul class="wrong">
         <li data-if="2(b-a)(c-a)(c-b)">You left out the sign change from the swap, giving {m:2(b-a)(c-a)(c-b)}, which is the negative of {m:D}. The factors are {m:2} and {m:-1}, so the answer is {m:-2(b-a)(c-a)(c-b)}.</li>
-        <li data-if="-(b-a)(c-a)(c-b)">You left out the factor 2 from row 3, giving {m:-(b-a)(c-a)(c-b)}. The factors are {m:2} and {m:-1}, so the answer is {m:-2(b-a)(c-a)(c-b)}.</li>
+        <li data-if="-(b-a)(c-a)(c-b)">You left out the factor 2 from row 1, giving {m:-(b-a)(c-a)(c-b)}. The factors are {m:2} and {m:-1}, so the answer is {m:-2(b-a)(c-a)(c-b)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:D=2*dmat(1, 1, 1; a^2, b^2, c^2; a, b, c)=2*(-1)*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=-2(b-a)(c-a)(c-b)}.</p>
+        <p>{m:D=2*dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)=2*(-1)*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=-2(b-a)(c-a)(c-b)}.</p>
         <ul class="markscheme"><li><b>M1</b> for using {m:p=2} and {m:q=-1}</li><li><b>M1</b> for {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=(b-a)(c-a)(c-b)}</li><li><b>A1</b> for {m:-2(b-a)(c-a)(c-b)}</li></ul>
       </div>
     </div>

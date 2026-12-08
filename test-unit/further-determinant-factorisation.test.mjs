@@ -215,11 +215,11 @@ formula('Find {m:p}. Type it like TYPED', (v) => SYMMETRIC_SIX(v).reduce((total,
 formula('Hence fully factorise {m:D}. Type it like TYPED', withLetters(SYMMETRIC_SIX), { '(x+12)(x+6)^2': (v) => (v.x + 12) * (v.x + 6) ** 2 });
 list('Solve {m:D=0}', integerRootsOf((x) => det3(SYMMETRIC_SIX({ x }))), { '12, -6': [12, -6] });
 // exam question 4: D has rows (1, 1, 1), (a^2, b^2, c^2), (2a, 2b, 2c)
-const TWICE = (v) => [[1, 1, 1], [v.a ** 2, v.b ** 2, v.c ** 2], [2 * v.a, 2 * v.b, 2 * v.c]];
-const ROW_THREE_OUT = (v) => [[1, 1, 1], [v.a ** 2, v.b ** 2, v.c ** 2], [v.a, v.b, v.c]];
+const TWICE = (v) => [[2 * v.a, 2 * v.b, 2 * v.c], [1, 1, 1], [v.a ** 2, v.b ** 2, v.c ** 2]];
+const ROW_ONE_OUT = (v) => [[v.a, v.b, v.c], [1, 1, 1], [v.a ** 2, v.b ** 2, v.c ** 2]];
 const constantRatio = (top, bottom) => { const ratios = LETTER_SETS.map((v) => det3(top(v)) / det3(bottom(v))); assert.ok(ratios.every((ratio) => close(ratio, ratios[0])), 'the ratio is the same for every choice of the letters'); return ratios[0]; };
-number('Find {m:p}. Type only the number', constantRatio(TWICE, ROW_THREE_OUT), { 8: 2 ** 3 });
-number('Find {m:q}. Type only the number', constantRatio(ROW_THREE_OUT, BASIC), { 1: 1 });
+number('Find {m:p}. Type only the number', constantRatio(TWICE, ROW_ONE_OUT), { 8: 2 ** 3 });
+number('Find {m:q}. Type only the number', constantRatio(ROW_ONE_OUT, BASIC), { 1: 1 });
 formula('Hence fully factorise {m:D}. Type it like TYPED', withLetters(TWICE), { '2(b-a)(c-a)(c-b)': (v) => 2 * (v.b - v.a) * (v.c - v.a) * (v.c - v.b), '-(b-a)(c-a)(c-b)': (v) => -(v.b - v.a) * (v.c - v.a) * (v.c - v.b) });
 
 // ---- every multiple-choice claim, in the order the page lists the options (the correct option first). null = a claim in words only ----
@@ -641,12 +641,17 @@ const DELIBERATE_REUSE = {
   // the cyclic determinant is worked in section 5, and a later question gives the result and asks for a number
   'dmat(a,b,c;b,c,a;c,a,b)': 'section 5 worked example, then quoted as a given in a mixed-review question',
   'dmat(1,1,1;a,b,c;a^3,b^3,c^3)': 'section 4 worked example, then quoted as a given in a mixed-review question',
+  // the letter-as-factor example says it uses the numbers from the first example and reuses its remaining determinant on purpose
+  'dmat(1,2,3;1,4,2;2,5,7)': 'section 2: the letter-as-factor example reuses the first example, as it says',
+  // the example that takes a letter from every row ends on this determinant, and section 4 factorises it, as that example says
+  'dmat(1,a,a^2;1,b,b^2;1,c,c^2)': 'section 2 ends on it and section 4 factorises it',
   // exam question 4, parts (a) and (b), work on the same determinant in two steps
-  'dmat(1,1,1;a^2,b^2,c^2;a,b,c)': 'exam question 4, parts (a) and (b)',
+  'dmat(a,b,c;1,1,1;a^2,b^2,c^2)': 'exam question 4, parts (a) and (b)',
 };
 test('no two worked examples or questions are about the same determinant, except where listed', () => {
   const items = [
-    ...[...SOURCE.matchAll(/<div class="worked[^"]*">\s*<h3>([^<]*)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map((found) => ({ label: `worked example: ${found[1]}`, text: found[2] })),
+    // a worked example is its whole block: the problem and every step
+    ...SOURCE.split(/(?=<div class="worked)/).filter((block) => block.startsWith('<div class="worked')).map((block) => ({ label: `worked example: ${/<h3>([^<]*)<\/h3>/.exec(block)?.[1]}`, text: block.split(/<div class="q"|<\/section>/)[0] })),
     ...QUESTIONS.map((question) => ({ label: `question: ${readableText(question).slice(0, 60)}`, text: question.text })),
   ];
   const seenIn = new Map();
@@ -658,4 +663,16 @@ test('no two worked examples or questions are about the same determinant, except
   const unlisted = repeats.filter(({ form }) => !(form in DELIBERATE_REUSE));
   assert.deepEqual(unlisted, [], 'a determinant is used twice without being listed as deliberate');
   for (const form of Object.keys(DELIBERATE_REUSE)) assert.ok(repeats.some((repeat) => repeat.form === form), `${form} is listed as deliberate reuse but is not reused`);
+});
+test('each wrong Eve option message gives that option\'s value at x = 1 and the true value', () => {
+  const eve = choices.find((question) => /Eve says/.test(readableText(question)));
+  const trueValue = det3([[3, 1, 1], [1, 3, 1], [1, 1, 3]]);
+  assert.equal(trueValue, 20);
+  const valuesAtOne = [(x) => (x + 1) ** 2 * (x + 4), (x) => (x + 1) * (x + 3), (x) => (x + 1) * (x + 4) * (x + 4)].map((fn) => fn(1));
+  assert.deepEqual(valuesAtOne, [20, 8, 50]);
+  eve.options.forEach((option, index) => {
+    if (option.isCorrect) { assert.equal(valuesAtOne[index], trueValue, 'the correct option gives the true value'); return; }
+    assert.match(option.why, new RegExp(`gives ${valuesAtOne[index]}\.`), `option ${index + 1} message states its value ${valuesAtOne[index]}`);
+    assert.match(option.why, new RegExp(`true value is ${trueValue},`), `option ${index + 1} message states the true value`);
+  });
 });
