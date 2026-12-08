@@ -355,7 +355,7 @@
       <ol class="ladder"><li>How many constants can a pair of first-order equations have?</li><li>What does the first equation say about {m:y}?</li></ol>
       <div class="solution"><p>Two first-order equations allow two constants in total. They are in {m:x}, and {m:y} is found from {m:x}.</p></div>
     </div>
-    <div class="q" data-answers="-e^(2t)+2e^(3t);2e^(3t)-e^(2t)" data-mode="exact">
+    <div class="q" data-answers="-e^(2t)+2e^(3t);2e^(3t)-e^(2t);2e^(3t)-1e^(2t);-1e^(2t)+2e^(3t)" data-mode="exact">
       <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-6x+5y}, with {m:x=1} and {m:y=4} when {m:t=0}. The solution for {m:x} has the form {m:x=A e^(2t)+B e^(3t)}. Type {m:x} as a function of {m:t}, like <span class="typed">3e^(2t)-e^t</span>.</p>
       <ol class="ladder"><li>The first equation gives {m:x'(0)=y(0)=4}.</li><li>{m:A+B=1} and {m:2A+3B=4}.</li></ol>
       <ul class="wrong">
@@ -407,7 +407,7 @@
       <ol class="steps">
         <li>{m:a+d=0} and {m:a d-b c=0+9=9}, so {m:x''+9x=0}. The roots are {m:plusminus 3i}.</li>
         <li>{m:x=A cos 3t+B sin 3t}. Since {m:y=frac(x', -9)}, {m:y=frac(A sin 3t-B cos 3t, 3)}.</li>
-        <li>There is no factor {m:e^(p t)}, so both functions oscillate for ever with the same size, and the period is {m:frac(2 pi, 3)}.</li>
+        <li>There is no factor {m:e^(p t)}, so both functions oscillate for ever with swings that never grow or shrink, and the period is {m:frac(2 pi, 3)}. The swings of {m:y} are a third the size of those of {m:x}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -471,7 +471,7 @@
       <p class="qtext">{m:frac(dx, dt)=3x+y} and {m:frac(dy, dt)=-x+5y}. The auxiliary equation for {m:x} has a repeated root. Find it. Type only the number.</p>
       <ol class="ladder"><li>{m:a+d=8} and {m:a d-b c=15+1=16}.</li><li>{m:m^2-8m+16} is a perfect square.</li></ol>
       <ul class="wrong">
-        <li data-if="-4">The sign is wrong. {m:m^2-8m+16=(m-4)^2=0} means {m:m-4=0}, so {m:m=4}. Check: {m:16-32+16=0}.</li>
+        <li data-if="-4">You gave the root the sign it has inside the bracket, which gives {m:m=-4}. But {m:m^2-8m+16=(m-4)^2=0} means {m:m-4=0}, so {m:m=4}. Check: {m:16-32+16=0}.</li>
       </ul>
       <div class="solution"><p>{m:m^2-8m+16=(m-4)^2=0}, so {m:m=4}.</p></div>
     </div>
@@ -730,7 +730,7 @@
       <div class="solution"><p>For large {m:t}, {m:x} is close to {m:A e^(5t)} and {m:y=frac(x'-x, 2)} is close to {m:frac(5A-A, 2)e^(5t)=2A e^(5t)}. So {m:frac(y, x)} tends to 2.</p></div>
     </div>
     <div class="q" data-answers="0.196" data-mode="value">
-      <p class="qtext">Two tanks start with {m:x=5} kg of salt in the first and {m:y=0} in the second, and the amount in the second is {m:y=3e^(-3t)-3e^(-8t)}. At what time is {m:y} greatest? Give your answer to 3 decimal places.</p>
+      <p class="qtext">Two tanks are linked, and the second starts with {m:y=0} kg of salt. As it fills up, the amount in the second is {m:y=3e^(-3t)-3e^(-8t)}. At what time is {m:y} greatest? Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>The greatest value is where {m:frac(dy, dt)=0}.</li><li>{m:frac(dy, dt)=-9e^(-3t)+24e^(-8t)}.</li></ol>
       <ul class="wrong">
         <li data-if="0.981">You solved {m:e^(-5t)=frac(3, 8)} as {m:t=ln(8/3)} and forgot to divide by 5. That gives {m:0.981}, and dividing by 5 gives {m:0.196}.</li>
@@ -908,7 +908,7 @@
       <ul class="options">
         <li data-correct>The first equation gives {m:x'(0)=3x(0)+y(0)=9}, not 0. Then {m:A+4B=9}, so {m:B=2} and {m:A=1}</li>
         <li data-why="The value of x at the start is 3, which is given, so A plus B equals 3 is right. The error is the second equation, not the first.">The equation A plus B equals 3 should be A plus B equals 0</li>
-        <li data-why="The roots of the auxiliary equation are 1 and 4, which is correct for this system, because the trace is 5 and ad minus bc is 4.">The exponents should be 1 and 3, not 1 and 4</li>
+        <li data-why="The roots of the auxiliary equation are 1 and 4, which is correct for this system, because a plus d is 5 and ad minus bc is 4.">The exponents should be 1 and 3, not 1 and 4</li>
       </ul>
       <ol class="ladder"><li>Does {m:x} stand still at {m:t=0}?</li><li>Use the first equation at {m:t=0}.</li></ol>
       <div class="solution"><p>{m:x'(0)=3*3+0=9}. {m:A+B=3} and {m:A+4B=9} give {m:3B=6}, so {m:B=2} and {m:A=1}.</p></div>
@@ -973,7 +973,7 @@
     </div>
     <div class="q" data-answers="0.947" data-mode="value">
       <p class="qtext">{m:frac(dx, dt)=-x+y} and {m:frac(dy, dt)=-x-3y}. The solution is {m:x=(A+B t)e^(-2t)} and {m:y=(B-A-B t)e^(-2t)}. Given {m:x=2} and {m:y=3} when {m:t=0}, find {m:x} when {m:t=1}, to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:x(0)=A} and {m:y(0)=B-A}.</li><li>{m:A=2} and {m:B-2=3}.</li></ol>
+      <ol class="ladder"><li>{m:x(0)=A} and {m:y(0)=B-A}.</li><li>{m:A=2} and {m:B-2=3}, so {m:x(1)=7e^(-2)}, with {m:e^(-2)=0.13534}.</li></ol>
       <ul class="wrong">
         <li data-if="0.677">You took {m:y(0)=B}, so {m:B=3}. In this solution {m:y(0)=B-A}, so {m:B=5}, and {m:x(1)=7e^(-2)=0.947} rather than {m:5e^(-2)=0.677}.</li>
       </ul>
@@ -1126,7 +1126,7 @@
     </div>
     <div class="q" data-answers="0.22;0.220" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] The solution gives {m:y=2e^(3t)-6e^(-2t)}. Find the time at which {m:y=0}, to 3 decimal places.</p>
-      <ol class="ladder"><li>Rearrange to {m:e^(5t)=}a number.</li><li>Take natural logarithms.</li></ol>
+      <ol class="ladder"><li>Rearrange to {m:e^(5t)=}a number.</li><li>Take natural logarithms, using {m:ln 3=1.0986}.</li></ol>
       <ul class="wrong">
         <li data-if="1.099">You solved {m:e^(5t)=3} as {m:5t=ln 3} but then wrote {m:t=ln 3=1.099}. Divide by 5: {m:t=frac(1.0986, 5)=0.220}.</li>
       </ul>
