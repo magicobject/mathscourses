@@ -3,7 +3,7 @@
 // One small, strict syntax, so a typo fails the build instead of shipping a broken equation:
 //   numbers            12   3.5
 //   letters            x  y  n        (one letter = one variable, drawn in italics)
-//   words              sin cos tan sec cosec cot arcsin arccos arctan ln log exp lim   (upright)
+//   words              sin cos tan sec cosec cot arcsin arccos arctan sinh cosh tanh sech cosech coth ln log exp lim   (upright)
 //   greek              pi theta alpha beta gamma delta Delta lambda mu sigma phi omega
 //   operators          + - * = < > <= >= != ~= -> , ; : /     ("-" is drawn as a true minus, "*" as a times sign)
 //   powers, subscripts x^2   x^(n+1)   e^(2x)   u_n   u_(n+1)   (a power binds to the thing just before it)
@@ -21,7 +21,7 @@
 // toMathML(src) gives the <math> element; toLinear(src) gives the plain-text form used in answer keys,
 // search results and as the MathML alttext (for example "(x^2 + 5x + 4)/(x - 1)").
 
-const WORDS = new Set(['sin', 'cos', 'tan', 'sec', 'cosec', 'cot', 'arcsin', 'arccos', 'arctan', 'ln', 'log', 'exp', 'lim', 'max', 'min', 'det', 'mod', 'rad']);
+const WORDS = new Set(['sin', 'cos', 'tan', 'sec', 'cosec', 'cot', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'sech', 'cosech', 'coth', 'ln', 'log', 'exp', 'lim', 'max', 'min', 'det', 'mod', 'rad']);
 const GREEK = {
   pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ',
   lambda: 'λ', mu: 'μ', sigma: 'σ', phi: 'φ', omega: 'ω', epsilon: 'ε', rho: 'ρ', tau: 'τ',

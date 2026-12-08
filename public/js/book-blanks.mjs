@@ -6,7 +6,7 @@
 // data-answers is a list split on ";" (same rule as .q). data-mode="exact" on the box makes written form matter.
 // Nothing typed here is stored or sent anywhere.
 
-import { matches, splitList, parseNumber, parseAnswerMode } from './book-answer.mjs?m=54';
+import { matches, splitList, parseNumber, parseAnswerMode } from './book-answer.mjs?m=55';
 import { layoutFor, createCalculator, usesPageCalculator, LAYOUTS } from './book-calc.mjs?m=41';
 
 /**

@@ -130,3 +130,11 @@ test('a times or cross sign is "×" in the alttext, so screen readers do not say
 test('a quoted star (the conjugate z^("*")) stays a star in the alttext', () => {
   assert.match(toMathML('z*z^("*")'), /alttext="z × z\^\*"/);
 });
+
+test('hyperbolic function names are upright words, not a run of single letters', () => {
+  for (const name of ['sinh', 'cosh', 'tanh', 'sech', 'cosech', 'coth']) {
+    assert.match(toMathML(`${name}(x)`), new RegExp(`<mi mathvariant="normal">${name}</mi>`), name);
+    assert.equal(toLinear(`${name}(2x)`), `${name}(2x)`);
+  }
+  assert.match(toMathML('cosh^2(x)-sinh^2(x)=1'), /<msup><mi mathvariant="normal">cosh<\/mi><mn>2<\/mn><\/msup>/);
+});
