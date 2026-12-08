@@ -453,7 +453,7 @@ test('in each formula multiple-choice question exactly the right option is true,
   checkOptions(choiceBy('Which of these is equal to {m:frac(1, sqrt(r+1)+sqrt(r))}'), [
     ['{m:sqrt(r+1)-sqrt(r)}', closeEverywhere((r) => Math.sqrt(r + 1) - Math.sqrt(r))],
     ['{m:sqrt(r+1)+sqrt(r)}', closeEverywhere((r) => Math.sqrt(r + 1) + Math.sqrt(r))],
-    ['{m:frac(1, sqrt(r+1)-sqrt(r))}', closeEverywhere((r) => 1 / (Math.sqrt(r + 1) - Math.sqrt(r)))],
+    ['{m:sqrt(r)-sqrt(r+1)}', closeEverywhere((r) => Math.sqrt(r) - Math.sqrt(r + 1))],
   ]);
   // 5.7: which series settles on a number: S_n for each, at 1000 and at 1,000,000 terms
   const settles = (partialSumFor) => Math.abs(partialSumFor(1e6) - partialSumFor(1e3)) < 0.01;
@@ -750,7 +750,7 @@ test('the exam and prove-it results are true, written out for many n', () => {
 });
 
 test('the page says which exam boards need it and what to do about calculators, links nowhere outside the site, and is plain ASCII', () => {
-  assert.match(SOURCE, /Which exam boards need this\?<\/b> Every board: AQA, Edexcel, OCR A and OCR MEI/);
+  assert.match(SOURCE, /Which exam boards need this\?<\/b> All the main Further Maths specifications include/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
