@@ -18,13 +18,14 @@ const HEIGHT = Math.round(UNIT * (RANGE.ymax - RANGE.ymin) + 44 + 52);
 export const FIGURES = {
   'eigenvalues-eigenvectors-lines': () => {
     const graph = plane({ ...RANGE, xstep: 1, ystep: 1, width: WIDTH, height: HEIGHT });
-    graph.straight(1, 0, { cls: 'guide' });
+    // the line y = x stops just short of the origin on the lower left, so it does not cross the label O under the origin
+    graph.line(-0.1, -0.1, RANGE.xmax, RANGE.xmax, { cls: 'guide' });
     graph.straight(-2, 0, { cls: 'guide' });
     const [vX, vY] = [1, 1];
     const [wX, wY] = [1, 0];
     const [avX, avY] = apply(FIGURE_MATRIX, [vX, vY]);
     const [awX, awY] = apply(FIGURE_MATRIX, [wX, wY]);
-    graph.point(vX, vY, { label: 'v', dx: 14, dy: 34 });
+    graph.point(vX, vY, { label: 'v', dx: -14, dy: -14, anchor: 'end' });
     graph.point(avX, avY, { label: 'Av', dx: 14, dy: 34 });
     graph.point(wX, wY, { label: 'w', dx: 14, dy: -14 });
     graph.point(awX, awY, { label: 'Aw', dx: 14, dy: -14 });
