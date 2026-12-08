@@ -1,0 +1,1318 @@
+<main class="book strand-fp-matrices" data-calc="scientific" data-book-page="topic" data-topic="eigenvalues-eigenvectors">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Matrices &middot; Part 3</span>
+      <h1>Eigenvalues and eigenvectors</h1>
+      <p class="lead">A matrix moves every point of the plane, and most vectors are turned as well as stretched. But for many matrices there are a few special directions where a vector is <em>only</em> stretched, squashed or flipped, and so stays on the same line through the origin. A vector like that is an <b>eigenvector</b>, and the number it is multiplied by is its <b>eigenvalue</b>. They are the invariant lines through the origin that you met earlier, together with the factor by which each one is stretched. This page shows what an eigenvector is and how to test one, how to find the eigenvalues from a determinant, how to find the eigenvectors that go with them, how the same method works for 3 by 3 matrices, and what the eigenvalues tell you about the matrix.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, diagonalisation, where the eigenvectors become the columns of a new matrix that makes powers of the original quick to find, and in exam questions that ask you to find eigenvalues and eigenvectors, or to use them to describe a transformation.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Eigenvalues and eigenvectors</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on three topics: <a href="matrix-inverses.html">Inverse matrices</a> (a matrix with a determinant of zero has no inverse), <a href="invariant-points-lines.html">Invariant points and lines</a> (a line through the origin that a matrix sends onto itself) and <a href="three-planes.html">Three equations, three planes</a> (equations with zeros on the right, and when they have more than one solution). You also need to multiply a matrix by a column vector and to find a 2 by 2 and a 3 by 3 determinant. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-an-eigenvector-is">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> This is an extension topic. Some Further Maths specifications make it compulsory, and others offer it as an option or an extra, so check your own specification before you spend time on it. The method for finding eigenvalues and eigenvectors is the same in every case.</p>
+    <p><b>Names.</b> This page writes {m:A} for a square matrix, {m:v} for a column vector and {m:lambda} for an eigenvalue. {m:I} is the identity matrix, with 1s down the diagonal and 0s elsewhere. The <b>trace</b> of a matrix is the sum of the numbers on its main diagonal, and {m:det A} is its determinant. A determinant is written between vertical bars, like {m:dmat(1, 2; 3, 4)}.</p>
+    <p><b>Calculator or by hand?</b> Every question here is by hand: the point of the topic is the method, and an exam question needs your working. Use a calculator afterwards, to check that {m:A v=lambda v} for the vector you found.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a negative number like <span class="typed">-3</span>, with the minus sign first, and a fraction like <span class="typed">3/4</span>.</li>
+        <li>When a question asks for two or three values, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>When a question asks for a vector, it gives you a grid with one box for each entry. Fill in the boxes from the top down. For an eigenvector <em>any non-zero multiple of a right answer is accepted</em>, so a vector, double that vector and minus that vector are all right. Whole-number multiples up to 12 times (and minus those) are read, and so are simple fraction multiples such as a half or a third, typed like <span class="typed">1/2</span>. Give whole numbers where you can.</li>
+        <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="5 | 10" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">Find {m:mat(2, 1; 3, 4) col(2, 1)}. Type it in the grid.</p>
+      <ol class="ladder"><li>Each entry of the answer is a row of the matrix, multiplied entry by entry with the column, then added.</li><li>The first entry is {m:2*2+1*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7 | 6">You used the columns of the matrix as if they were rows, which gives {m:2*2+3*1=7} and {m:1*2+4*1=6}. Use the first <em>row</em> {m:(2, 1)} with the column {m:(2, 1)}: {m:2*2+1*1=5}, and then the second row {m:(3, 4)}: {m:3*2+4*1=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:mat(2, 1; 3, 4) col(2, 1)=col(2*2+1*1, 3*2+4*1)=col(5, 10)}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Find {m:dmat(6, 2; 3, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>For a 2 by 2 determinant, multiply the main diagonal and take away the product of the other diagonal.</li><li>{m:6*4=24} and {m:2*3=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">You added the two products, {m:24+6=30}. The second product is taken away: {m:24-6=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(6, 2; 3, 4)=6*4-2*3=24-6=18}.</p></div>
+    </div>
+    <div class="q" data-answers="2, 4;4, 2;2 or 4;4 or 2" data-mode="value">
+      <p class="qtext">Solve {m:lambda^2-6 lambda+8=0}. Type the two roots like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Find two numbers with product {m:8} and sum {m:-6}.</li><li>The numbers are {m:-2} and {m:-4}. Write the brackets, then the roots.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2, -4;-4, -2;-2 or -4;-4 or -2">You gave each root the sign it has inside its bracket. {m:(lambda-2)(lambda-4)=0} means {m:lambda=2} or {m:lambda=4}, not {m:-2} and {m:-4}. Check {m:lambda=4}: {m:16-24+8=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda^2-6 lambda+8=(lambda-2)(lambda-4)=0}, so {m:lambda=2} or {m:lambda=4}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The matrix {m:mat(2, k; 3, 6)} has no inverse. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>A matrix has no inverse when its determinant is zero.</li><li>The determinant is {m:2*6-k*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You added the products. The determinant is {m:ad-bc=12-3k}, not {m:12+3k}. Setting {m:12+3k=0} gives {m:k=-4}, but {m:12-3k=0} gives {m:k=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, k; 3, 6)=12-3k=0}, so {m:k=4}.</p></div>
+    </div>
+    <div class="q" data-answers="0 | 10" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The matrix {m:mat(3, 0; 0, 5)} is applied to the point {m:(0, 2)}. Find its image. Type it in the grid.</p>
+      <ol class="ladder"><li>Write the point as a column and multiply by the matrix.</li><li>The second entry is {m:0*0+5*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0 | 6">You multiplied by the first diagonal entry, 3, which gives {m:3*2=6}. The point {m:(0, 2)} has its y-coordinate multiplied by the <em>second</em> diagonal entry, 5: {m:5*2=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:mat(3, 0; 0, 5) col(0, 2)=col(0, 10)}. The matrix stretches the y-direction by a factor of 5.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. What an eigenvector is</h2>
+    <p>Take the matrix {m:A=mat(4, 1; 2, 3)}. It sends the vector {m:col(1, 1)} to {m:A col(1, 1)=col(5, 5)}. The new vector is {m:5} times the old one, so it points along the same line through the origin, only five times as far out. Now try {m:col(1, 0)}. The matrix sends it to {m:col(4, 2)}, which points a different way. Most vectors are turned like this one. The special ones, like {m:col(1, 1)}, are not turned at all.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a non-zero vector {m:v} is an <b>eigenvector</b> of the square matrix {m:A} if {m:A v=lambda v} for some number {m:lambda}. The number {m:lambda} is the <b>eigenvalue</b> that goes with {m:v}. The matrix sends {m:v} to a multiple of itself, so {m:v} stays on the same line through the origin.</p>
+      <ul>
+        <li>If {m:lambda>1} the vector is stretched. If {m:0<lambda<1} it is shrunk. If {m:lambda<0} it is turned round to point the opposite way. If {m:lambda=0} it is squashed to the origin.</li>
+        <li>Any <em>non-zero multiple</em> of an eigenvector is an eigenvector with the same eigenvalue. So an eigenvector gives a whole line of them, and a direction is what really matters.</li>
+        <li>The zero vector is never called an eigenvector: {m:A*0=lambda*0} is true for every matrix and every {m:lambda}, so it tells you nothing.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:eigenvalues-eigenvectors-lines}<figcaption>The matrix {m:mat(4, 1; 2, 3)} on four vectors. The vector {m:v=(1, 1)} goes to {m:(5, 5)}, on the same line. The vector {m:w=(1, 0)} goes to {m:(4, 2)}, which is off its line. The dashed lines are the two lines that this matrix keeps in place.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: testing a vector</h3>
+      <p>Is {m:v=col(1, 1)} an eigenvector of {m:A=mat(4, 1; 2, 3)}? If it is, find the eigenvalue.</p>
+      <ol class="steps">
+        <li>{m:A v=col(4*1+1*1, 2*1+3*1)=col(5, 5)}.</li>
+        <li>{m:col(5, 5)=5 col(1, 1)}, so {m:A v=5v}.</li>
+        <li>So {m:v} is an eigenvector, and the eigenvalue is {m:lambda=5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a vector that is not an eigenvector</h3>
+      <p>Is {m:w=col(1, 0)} an eigenvector of {m:A=mat(4, 1; 2, 3)}?</p>
+      <ol class="steps">
+        <li>{m:A w=col(4*1+1*0, 2*1+3*0)=col(4, 2)}.</li>
+        <li>If {m:A w=lambda w}, then {m:col(4, 2)=col(lambda, 0)}. The second entries would need {m:2} to equal {m:0}, which is false.</li>
+        <li>So {m:A w} is not a multiple of {m:w}, and {m:w} is not an eigenvector.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a second eigenvector of the same matrix</h3>
+      <p>Is {m:u=col(1, -2)} an eigenvector of {m:A=mat(4, 1; 2, 3)}?</p>
+      <ol class="steps">
+        <li>{m:A u=col(4*1+1*(-2), 2*1+3*(-2))=col(2, -4)}.</li>
+        <li>{m:col(2, -4)=2 col(1, -2)}, so {m:A u=2u}.</li>
+        <li>So {m:u} is an eigenvector, with eigenvalue {m:lambda=2}. This matrix has two eigenvalues, 5 and 2, each with its own direction.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiples of an eigenvector</h3>
+      <p>Show that {m:col(3, 3)} is also an eigenvector of {m:A=mat(4, 1; 2, 3)}, and find its eigenvalue.</p>
+      <ol class="steps">
+        <li>{m:A col(3, 3)=col(12+3, 6+9)=col(15, 15)}.</li>
+        <li>{m:col(15, 15)=5 col(3, 3)}.</li>
+        <li>The eigenvalue is {m:5}, the same as for {m:col(1, 1)}. A multiple of an eigenvector goes to the same multiple of the same image, so the eigenvalue does not change.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative eigenvalue</h3>
+      <p>{m:B=mat(0, 1; 1, 0)} is the reflection in the line {m:y=x}. Find the eigenvalue for {m:col(1, 1)} and for {m:col(1, -1)}.</p>
+      <ol class="steps">
+        <li>{m:B col(1, 1)=col(1, 1)}, so {m:lambda=1}. A point on the mirror line stays where it is.</li>
+        <li>{m:B col(1, -1)=col(-1, 1)=-1 col(1, -1)}, so {m:lambda=-1}.</li>
+        <li>A negative eigenvalue means the vector is turned round to point the opposite way, but it is still on the same line through the origin.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an eigenvalue of zero</h3>
+      <p>Show that {m:col(2, -1)} is an eigenvector of {m:C=mat(1, 2; 2, 4)}, and find its eigenvalue.</p>
+      <ol class="steps">
+        <li>{m:C col(2, -1)=col(2-2, 4-4)=col(0, 0)}.</li>
+        <li>{m:col(0, 0)=0 col(2, -1)}, so {m:lambda=0}.</li>
+        <li>The eigenvector is not the zero vector (the eigenvalue may be zero, but the eigenvector may not). This matrix squashes the vector to the origin.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: every vector at once</h3>
+      <p>{m:E=mat(3, 0; 0, 3)} is an enlargement with scale factor 3. Which vectors are eigenvectors?</p>
+      <ol class="steps">
+        <li>{m:E col(x, y)=col(3x, 3y)=3 col(x, y)} for every {m:x} and {m:y}.</li>
+        <li>So every non-zero vector is an eigenvector, and the eigenvalue is {m:3}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:M=mat(5, 2; -2, 1)}. Show that {m:col(1, -1)} is an eigenvector and find its eigenvalue.</p>
+      <ol class="steps">
+        <li>The first entry of {m:M col(1, -1)} is {m:5*1+2*(-1)=}${blank(3)}, and the second entry is {m:-2*1+1*(-1)=}${blank(-3)}.</li>
+        <li>So {m:M col(1, -1)=col(3, -3)=lambda col(1, -1)}, and the eigenvalue is {m:lambda=}${blank(3)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:M col(1, -1)=col(5*1+2*(-1), -2*1+1*(-1))=col(3, -3)=3 col(1, -1)}, so {m:lambda=3}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what an eigenvector is</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:A=mat(6, -2; 3, 1)} and {m:v=col(2, 3)}. {m:v} is an eigenvector of {m:A}. Find its eigenvalue. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:A v} first.</li><li>{m:A v=col(6*2-2*3, 3*2+1*3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You gave the first entry of {m:A v}, which is 6. The eigenvalue is the number that {m:A v} is a multiple of. {m:A v=col(6, 9)=3 col(2, 3)}, so {m:lambda=3}, not {m:6}.</li>
+        <li data-if="9">You gave the second entry of {m:A v}, which is 9. {m:A v=col(6, 9)} is {m:3} times {m:col(2, 3)}, so {m:lambda=3}, not {m:9}.</li>
+      </ul>
+      <div class="solution"><p>{m:A v=col(12-6, 6+3)=col(6, 9)=3 col(2, 3)}, so {m:lambda=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is an eigenvector of {m:mat(2, 4; 3, 1)}?</p>
+      <ul class="options">
+        <li data-correct>{m:col(4, 3)}</li>
+        <li data-why="The matrix sends the column 1, 1 to the column 6, 4. That is not a multiple of 1, 1, because 6 and 4 are different, so it is not an eigenvector.">{m:col(1, 1)}</li>
+        <li data-why="The matrix sends the column 10, 4 to the column 36, 34. That is not a multiple of 10, 4, because 36 over 10 is not 34 over 4, so it is not an eigenvector.">{m:col(10, 4)}</li>
+      </ul>
+      <ol class="ladder"><li>Multiply each vector by the matrix.</li><li>An eigenvector is sent to a multiple of itself.</li></ol>
+      <div class="solution"><p>{m:mat(2, 4; 3, 1) col(4, 3)=col(20, 15)=5 col(4, 3)}. The other two are sent to {m:col(6, 4)} and {m:col(36, 34)}, which are not multiples of them.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The vector {m:col(1, k)} is an eigenvector of {m:mat(3, 1; 2, 2)} with eigenvalue {m:1}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:mat(3, 1; 2, 2) col(1, k)=col(3+k, 2+2k)}.</li><li>The eigenvalue is 1, so this equals {m:1*col(1, k)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You lost the sign. The first entries give {m:3+k=1}, so {m:k=1-3=-2}, not {m:2}. Check with the second entries: {m:2+2(-2)=-2=k}.</li>
+      </ul>
+      <div class="solution"><p>The first entries: {m:3+k=1}, so {m:k=-2}. The second entries: {m:2+2k=k} gives {m:k=-2} as well.</p></div>
+    </div>
+    <div class="q" data-answers="6 | 12" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">{m:A col(1, 2)=3 col(1, 2)}. Find {m:A col(2, 4)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:col(2, 4)} is a multiple of {m:col(1, 2)}.</li><li>Matrices keep multiples: {m:A(2v)=2(A v)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | 6">That is {m:A col(1, 2)=col(3, 6)}, the image of the original vector. The vector in the question is {m:col(2, 4)=2 col(1, 2)}, so its image is twice as big: {m:2 col(3, 6)=col(6, 12)}.</li>
+      </ul>
+      <div class="solution"><p>{m:A col(2, 4)=A(2 col(1, 2))=2 A col(1, 2)=2*3 col(1, 2)=col(6, 12)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is the zero vector never called an eigenvector?</p>
+      <ul class="options">
+        <li data-correct>Because {m:A*0=lambda*0} holds for every matrix, so it says nothing</li>
+        <li data-why="The zero vector is a vector: it has length zero. The reason it is left out is that every matrix sends it to itself, so it carries no information about the matrix.">Because the zero vector is not a vector at all, so it cannot be an eigenvector</li>
+        <li data-why="The two sides are equal, because both are the zero vector. That is exactly the problem: the equation is true for every matrix and every eigenvalue, so it tells you nothing.">Because {m:A*0} is never equal to {m:lambda*0}, whatever the matrix is</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:A*0}?</li><li>What is {m:lambda*0}?</li></ol>
+      <div class="solution"><p>Both sides are the zero vector, whatever {m:A} and {m:lambda} are. So the equation holds for every matrix, and the zero vector is left out of the definition.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:A v=-2 v} and {m:v=col(3, -1)}. Find the first entry of {m:A v}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A v=-2 v}, so every entry of {m:v} is multiplied by {m:-2}.</li><li>The first entry of {m:v} is 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You lost the minus sign. The eigenvalue is {m:-2}, so the first entry is {m:-2*3=-6}, not {m:6}.</li>
+      </ul>
+      <div class="solution"><p>{m:A v=-2 col(3, -1)=col(-6, 2)}, so the first entry is {m:-6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Finding the eigenvalues of a 2 by 2 matrix</h2>
+    <p>You can test a vector, but you need a way to <em>find</em> the eigenvalues. Start from {m:A v=lambda v}. Bring everything to one side: {m:A v-lambda v=0}. Write {m:lambda v} as {m:lambda I v}, where {m:I} is the identity matrix, so that both terms have a matrix in front of {m:v}. Then {m:(A-lambda I)v=0}.</p>
+    <p>Now {m:v} is not the zero vector, so the matrix {m:A-lambda I} sends a non-zero vector to zero. A matrix with an inverse could not do that, because the inverse would send the zero back to {m:v}, giving {m:v=0}. So {m:A-lambda I} has no inverse, and its determinant is zero.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the eigenvalues of {m:A} are the solutions of the <b>characteristic equation</b> {m:det(A-lambda I)=0}. To form {m:A-lambda I}, take {m:lambda} from each entry on the main diagonal and leave the other entries alone.</p>
+      <p>For a 2 by 2 matrix {m:A=mat(a, b; c, d)} this gives {m:lambda^2-(a+d) lambda+(a d-b c)=0}, which is {m:lambda^2-(trace) lambda+det A=0}. So the two eigenvalues <b>add up to the trace</b> and <b>multiply to the determinant</b>. That is a quick check on every answer.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the characteristic equation</h3>
+      <p>Find the eigenvalues of {m:A=mat(4, 1; 2, 3)}.</p>
+      <ol class="steps">
+        <li>{m:A-lambda I=mat(4-lambda, 1; 2, 3-lambda)}.</li>
+        <li>{m:dmat(4-lambda, 1; 2, 3-lambda)=(4-lambda)(3-lambda)-1*2=lambda^2-7 lambda+10}.</li>
+        <li>{m:lambda^2-7 lambda+10=(lambda-2)(lambda-5)=0}, so {m:lambda=2} or {m:lambda=5}.</li>
+        <li>These are the two eigenvalues that you found in the last section from the vectors {m:col(1, -2)} and {m:col(1, 1)}. Check: {m:2+5=7} is the trace and {m:2*5=10} is the determinant.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the trace and the determinant</h3>
+      <p>Find the eigenvalues of {m:B=mat(7, 3; 2, 6)}.</p>
+      <ol class="steps">
+        <li>The trace is {m:7+6=13}. The determinant is {m:7*6-3*2=36}.</li>
+        <li>{m:lambda^2-13 lambda+36=(lambda-4)(lambda-9)=0}.</li>
+        <li>So {m:lambda=4} or {m:lambda=9}. Check: {m:4+9=13} and {m:4*9=36}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a triangular matrix</h3>
+      <p>Find the eigenvalues of {m:C=mat(3, 5; 0, -2)}.</p>
+      <ol class="steps">
+        <li>{m:dmat(3-lambda, 5; 0, -2-lambda)=(3-lambda)(-2-lambda)-5*0=(3-lambda)(-2-lambda)}.</li>
+        <li>This is zero when {m:lambda=3} or {m:lambda=-2}.</li>
+        <li>The numbers on the main diagonal are the eigenvalues. This happens for every triangular matrix, because the zero below the diagonal removes the cross term.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated eigenvalue</h3>
+      <p>Find the eigenvalues of {m:D=mat(5, 1; -1, 3)}.</p>
+      <ol class="steps">
+        <li>The trace is {m:5+3=8}. The determinant is {m:5*3-1*(-1)=16}.</li>
+        <li>{m:lambda^2-8 lambda+16=(lambda-4)^2=0}.</li>
+        <li>So {m:lambda=4}, a repeated eigenvalue. The matrix has just one eigenvalue.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no real eigenvalues</h3>
+      <p>Find the eigenvalues of {m:F=mat(1, -2; 2, 1)}.</p>
+      <ol class="steps">
+        <li>The trace is {m:1+1=2}. The determinant is {m:1*1-(-2)*2=5}.</li>
+        <li>{m:lambda^2-2 lambda+5=0} has discriminant {m:4-20=-16}, which is negative.</li>
+        <li>{m:lambda=frac(2 plusminus sqrt(-16), 2)=1 plusminus 2i}.</li>
+        <li>The eigenvalues are complex numbers. A real vector cannot satisfy {m:F v=lambda v} with a non-real {m:lambda}, so no real vector stays on its line. This matrix turns every vector.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a zero eigenvalue</h3>
+      <p>Find the eigenvalues of {m:G=mat(2, 6; 1, 3)}.</p>
+      <ol class="steps">
+        <li>The trace is {m:2+3=5}. The determinant is {m:2*3-6*1=0}.</li>
+        <li>{m:lambda^2-5 lambda=lambda(lambda-5)=0}.</li>
+        <li>So {m:lambda=0} or {m:lambda=5}. A determinant of zero always means that {m:0} is an eigenvalue, because the constant term of the characteristic equation is the determinant.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: eigenvalues that are surds</h3>
+      <p>Find the eigenvalues of {m:H=mat(3, 1; 1, 1)}.</p>
+      <ol class="steps">
+        <li>The trace is {m:3+1=4}. The determinant is {m:3*1-1*1=2}.</li>
+        <li>{m:lambda^2-4 lambda+2=0} does not factorise, so use the formula.</li>
+        <li>{m:lambda=frac(4 plusminus sqrt(16-8), 2)=frac(4 plusminus 2 sqrt(2), 2)=2 plusminus sqrt(2)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the eigenvalues of {m:A=mat(2, 1; -2, 5)}.</p>
+      <ol class="steps">
+        <li>The trace is {m:2+5=}<span class="blank" data-answers="7">___</span> and the determinant is {m:2*5-1*(-2)=}<span class="blank" data-answers="12">___</span>.</li>
+        <li>So {m:lambda^2-7 lambda+12=(lambda-3)(lambda-n)}, where {m:n=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:lambda^2-7 lambda+12=(lambda-3)(lambda-4)=0}, so the eigenvalues are {m:3} and {m:4}. Check: {m:3+4=7} and {m:3*4=12}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding the eigenvalues</h2>
+    <div class="q" data-answers="4, -1;-1, 4;4 or -1;-1 or 4" data-mode="value">
+      <p class="qtext">Find the eigenvalues of {m:mat(2, 3; 2, 1)}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The trace is {m:2+1} and the determinant is {m:2*1-3*2}.</li><li>The equation is {m:lambda^2-3 lambda-4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4, 1;1, -4;-4 or 1;1 or -4">You gave each root the sign it has inside its bracket. {m:(lambda-4)(lambda+1)=0} means {m:lambda=4} or {m:lambda=-1}, not {m:-4} and {m:1}.</li>
+        <li data-if="3, -4;-4, 3;3 or -4;-4 or 3">You gave the trace, 3, and the determinant, {m:-4}. They are the numbers in the characteristic equation {m:lambda^2-3 lambda-4=0}, not its roots. The roots are {m:4} and {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda^2-3 lambda-4=(lambda-4)(lambda+1)=0}, so {m:lambda=4} or {m:lambda=-1}. Check: {m:4+(-1)=3} is the trace, and {m:4*(-1)=-4} is the determinant.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the larger eigenvalue of {m:mat(5, 6; 1, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>The trace is {m:9} and the determinant is {m:5*4-6*1}.</li><li>{m:lambda^2-9 lambda+14=0}. Find two numbers with product 14 and sum 9.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You gave 5, the larger number on the diagonal. The diagonal entries are the eigenvalues only for a triangular matrix. Here the characteristic equation is {m:lambda^2-9 lambda+14=0}, with roots {m:2} and {m:7}.</li>
+        <li data-if="9">You gave the trace, 9, which is the <em>sum</em> of the two eigenvalues. They are the roots of {m:lambda^2-9 lambda+14=0}, which are {m:2} and {m:7}, so the larger is 7.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda^2-9 lambda+14=(lambda-2)(lambda-7)=0}, so the eigenvalues are {m:2} and {m:7}. The larger is {m:7}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The matrix {m:mat(4, 7; 0, -3)} has the eigenvalue {m:4}. Find its other eigenvalue. Type only the number.</p>
+      <ol class="ladder"><li>The matrix is triangular: there is a zero below the main diagonal.</li><li>The eigenvalues of a triangular matrix are the numbers on its main diagonal.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You took the number above the diagonal. It is the entries on the main diagonal, {m:4} and {m:-3}, that are the eigenvalues of a triangular matrix. Check: the trace {m:4+(-3)=1} is the sum of the eigenvalues, and {m:4+7=11} is not.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(4-lambda, 7; 0, -3-lambda)=(4-lambda)(-3-lambda)}, which is zero when {m:lambda=4} or {m:lambda=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The matrix {m:mat(3, k; 6, 4)} has the eigenvalue {m:0}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The eigenvalue 0 means that the determinant is zero.</li><li>The determinant is {m:3*4-k*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You added the products. The determinant is {m:ad-bc=12-6k}, so {m:12-6k=0} gives {m:k=2}. Using {m:12+6k=0} gives {m:k=-2}.</li>
+      </ul>
+      <div class="solution"><p>An eigenvalue of {m:0} means {m:det A=0}: {m:12-6k=0}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">When does a real 2 by 2 matrix have no real eigenvalues?</p>
+      <ul class="options">
+        <li data-correct>When the square of the trace is less than 4 times the determinant</li>
+        <li data-why="A negative determinant means the two roots multiply to a negative number, so one is positive and one is negative, and both are real. The matrix with rows 1, 2 and 3, 2 has determinant minus 4 and eigenvalues 4 and minus 1.">When the determinant is negative, because the two roots then have opposite signs</li>
+        <li data-why="A negative trace says nothing about whether the roots are real. The matrix with rows minus 3, 0 and 0, minus 1 has trace minus 4, and its eigenvalues are minus 3 and minus 1, both real.">When the trace is negative, because then the sum of the roots is below zero</li>
+      </ul>
+      <ol class="ladder"><li>The roots of {m:lambda^2-(trace) lambda+det A=0} are real when the discriminant is not negative.</li><li>The discriminant is {m:(trace)^2-4 det A}.</li></ol>
+      <div class="solution"><p>The roots are real when {m:(trace)^2-4 det A>=0}, so they are not real when {m:(trace)^2<4 det A}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A 2 by 2 matrix has trace {m:11} and determinant {m:24}. Find its larger eigenvalue. Type only the number.</p>
+      <ol class="ladder"><li>The eigenvalues add to the trace and multiply to the determinant.</li><li>Find two numbers with sum 11 and product 24.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You gave the trace, which is the sum of the two eigenvalues. The eigenvalues are the two numbers with sum 11 and product 24, which are {m:3} and {m:8}.</li>
+        <li data-if="24">You gave the determinant, which is the <em>product</em> of the two eigenvalues. They are the two numbers with sum 11 and product 24, which are {m:3} and {m:8}.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda^2-11 lambda+24=(lambda-3)(lambda-8)=0}, so the larger eigenvalue is {m:8}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Finding the eigenvectors of a 2 by 2 matrix</h2>
+    <p>Once you know an eigenvalue {m:lambda}, put it back into {m:(A-lambda I)v=0} and solve for {m:v=col(x, y)}. The determinant of {m:A-lambda I} is zero, so the two equations are not independent: one is a multiple of the other. That leaves <em>one</em> equation in {m:x} and {m:y}. It fixes only the ratio of {m:x} to {m:y}, which is the direction, and that is just what an eigenvector should be.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find an eigenvector for the eigenvalue {m:lambda}:</p>
+      <ol>
+        <li>Form {m:A-lambda I} by taking {m:lambda} from each entry on the main diagonal.</li>
+        <li>Write {m:(A-lambda I) col(x, y)=col(0, 0)}. The two equations are multiples of each other, so use either one.</li>
+        <li>Choose a convenient non-zero value for {m:x} (or for {m:y}), and work out the other.</li>
+        <li>Check that {m:A v=lambda v}.</li>
+      </ol>
+      <p>Any non-zero multiple of the vector you find is also an eigenvector, so your answer and a classmate&rsquo;s may look different and both be right.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the first eigenvector</h3>
+      <p>Find an eigenvector of {m:A=mat(4, 1; 2, 3)} for the eigenvalue {m:5}.</p>
+      <ol class="steps">
+        <li>{m:A-5I=mat(-1, 1; 2, -2)}.</li>
+        <li>The equations are {m:-x+y=0} and {m:2x-2y=0}. The second is {m:-2} times the first, so they say the same thing.</li>
+        <li>{m:y=x}. Put {m:x=1}: the eigenvector is {m:col(1, 1)}.</li>
+        <li>Check: {m:A col(1, 1)=col(5, 5)=5 col(1, 1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the second eigenvector</h3>
+      <p>Find an eigenvector of {m:A=mat(4, 1; 2, 3)} for the eigenvalue {m:2}.</p>
+      <ol class="steps">
+        <li>{m:A-2I=mat(2, 1; 2, 1)}. The two rows are the same.</li>
+        <li>The equation is {m:2x+y=0}, so {m:y=-2x}.</li>
+        <li>Put {m:x=1}: the eigenvector is {m:col(1, -2)}.</li>
+        <li>Check: {m:A col(1, -2)=col(4-2, 2-6)=col(2, -4)=2 col(1, -2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing the values to avoid fractions</h3>
+      <p>The matrix {m:P=mat(1, 2; 3, 2)} has eigenvalues {m:4} and {m:-1}. Find an eigenvector for {m:4}.</p>
+      <ol class="steps">
+        <li>{m:P-4I=mat(-3, 2; 3, -2)}.</li>
+        <li>The equation is {m:-3x+2y=0}, so {m:y=frac(3, 2) x}.</li>
+        <li>Choosing {m:x=1} gives a fraction. Choose {m:x=2} instead: {m:y=3}.</li>
+        <li>The eigenvector is {m:col(2, 3)}. Check: {m:P col(2, 3)=col(2+6, 6+6)=col(8, 12)=4 col(2, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the other eigenvalue of the same matrix</h3>
+      <p>Find an eigenvector of {m:P=mat(1, 2; 3, 2)} for the eigenvalue {m:-1}.</p>
+      <ol class="steps">
+        <li>{m:P-(-1)I=P+I=mat(2, 2; 3, 3)}.</li>
+        <li>The equation is {m:x+y=0} (the first row is 2 times it, and the second row is 3 times it).</li>
+        <li>So {m:y=-x}. Put {m:x=1}: the eigenvector is {m:col(1, -1)}.</li>
+        <li>Check: {m:P col(1, -1)=col(1-2, 3-2)=col(-1, 1)=-1 col(1, -1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from an eigenvector to an invariant line</h3>
+      <p>What invariant lines through the origin does {m:P=mat(1, 2; 3, 2)} have?</p>
+      <ol class="steps">
+        <li>An eigenvector stays on its line through the origin, so each eigenvector direction is an invariant line.</li>
+        <li>The eigenvector {m:col(2, 3)} gives the line through the origin and the point {m:(2, 3)}, which is {m:y=frac(3, 2) x}.</li>
+        <li>The eigenvector {m:col(1, -1)} gives the line {m:y=-x}.</li>
+        <li>This agrees with the earlier topic, where {m:y=m x} was invariant when {m:m} was a root of a quadratic: the two methods find the same lines. The eigenvalue adds the factor by which a point on the line is stretched: 4 along {m:y=frac(3, 2) x} and {m:-1} along {m:y=-x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated eigenvalue with one direction</h3>
+      <p>Find the eigenvectors of {m:S=mat(3, 1; 0, 3)}.</p>
+      <ol class="steps">
+        <li>The matrix is triangular, so the eigenvalues are the diagonal entries: {m:lambda=3}, repeated.</li>
+        <li>{m:S-3I=mat(0, 1; 0, 0)}. The equations are {m:y=0} and {m:0 x+0 y=0}.</li>
+        <li>So {m:y=0} and {m:x} is free: the eigenvector is {m:col(1, 0)}.</li>
+        <li>There is only one direction, the x-axis, even though the eigenvalue was repeated. This matrix is a shear.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated eigenvalue with every direction</h3>
+      <p>Find the eigenvectors of {m:T=mat(5, 0; 0, 5)}.</p>
+      <ol class="steps">
+        <li>{m:lambda=5} is repeated, because the matrix is triangular with {m:5} twice on the diagonal.</li>
+        <li>{m:T-5I=mat(0, 0; 0, 0)}, so both equations are {m:0 x+0 y=0}.</li>
+        <li>Every non-zero vector satisfies them, so every non-zero vector is an eigenvector. This matrix is an enlargement.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an eigenvector for the eigenvalue zero</h3>
+      <p>Find an eigenvector of {m:G=mat(2, 6; 1, 3)} for the eigenvalue {m:0}.</p>
+      <ol class="steps">
+        <li>{m:G-0I=G=mat(2, 6; 1, 3)}.</li>
+        <li>The equation is {m:x+3y=0} (the first row is 2 times it).</li>
+        <li>So {m:x=-3y}. Put {m:y=-1}: the eigenvector is {m:col(3, -1)}.</li>
+        <li>Check: {m:G col(3, -1)=col(6-6, 3-3)=col(0, 0)=0 col(3, -1)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find an eigenvector of {m:A=mat(5, 2; 3, 4)} for the eigenvalue {m:2}.</p>
+      <ol class="steps">
+        <li>The first row of {m:A-2I} is {m:5-2=}<span class="blank" data-answers="3">___</span> then {m:2}, and the second row is {m:3} then {m:4-2=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>Both rows give {m:3x+2y=0}. Put {m:x=2}: {m:6+2y=0}, so {m:y=}<span class="blank" data-answers="-3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:A-2I=mat(3, 2; 3, 2)}. {m:3x+2y=0} with {m:x=2} gives {m:y=-3}, so {m:v=col(2, -3)}. Check: {m:A v=col(10-6, 6-12)=col(4, -6)=2 col(2, -3)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding the eigenvectors</h2>
+    <div class="q" data-answers="1 | 2;2 | 4;3 | 6;4 | 8;5 | 10;6 | 12;7 | 14;8 | 16;9 | 18;10 | 20;11 | 22;12 | 24;-1 | -2;-2 | -4;-3 | -6;-4 | -8;-5 | -10;-6 | -12;-7 | -14;-8 | -16;-9 | -18;-10 | -20;-11 | -22;-12 | -24;1/2 | 1;-1/2 | -1;3/2 | 3;-3/2 | -3;5/2 | 5;-5/2 | -5;1/3 | 2/3;-1/3 | -2/3;2/3 | 4/3;-2/3 | -4/3;4/3 | 8/3;-4/3 | -8/3;1/4 | 1/2;-1/4 | -1/2;3/4 | 3/2;-3/4 | -3/2" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The matrix {m:mat(3, -1; 2, 0)} has the eigenvalue {m:1}. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-I=mat(2, -1; 2, -1)}.</li><li>The equation is {m:2x-y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | 1">You turned {m:2x-y=0} round the wrong way, taking {m:x=2y}. The equation says {m:y=2x}, so {m:x=1} gives {m:y=2}, not {m:(2, 1)}. Check: {m:A col(2, 1)=col(5, 4)}, which is not a multiple of {m:col(2, 1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x-y=0} gives {m:y=2x}, so {m:v=col(1, 2)}. Check: {m:A col(1, 2)=col(3-2, 2+0)=col(1, 2)}, so {m:lambda=1}.</p></div>
+    </div>
+    <div class="q" data-answers="1 | 4;2 | 8;3 | 12;4 | 16;5 | 20;6 | 24;7 | 28;8 | 32;9 | 36;10 | 40;11 | 44;12 | 48;-1 | -4;-2 | -8;-3 | -12;-4 | -16;-5 | -20;-6 | -24;-7 | -28;-8 | -32;-9 | -36;-10 | -40;-11 | -44;-12 | -48;1/2 | 2;-1/2 | -2;3/2 | 6;-3/2 | -6;5/2 | 10;-5/2 | -10;1/3 | 4/3;-1/3 | -4/3;2/3 | 8/3;-2/3 | -8/3;4/3 | 16/3;-4/3 | -16/3;1/4 | 1;-1/4 | -1;3/4 | 3;-3/4 | -3" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The matrix {m:mat(2, 1; 4, 5)} has the eigenvalue {m:6}. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-6I=mat(-4, 1; 4, -1)}.</li><li>The equation is {m:-4x+y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4 | 1">You turned {m:-4x+y=0} round the wrong way, taking {m:x=4y}. The equation says {m:y=4x}, so {m:x=1} gives {m:y=4}, not {m:(4, 1)}. Check: {m:A col(4, 1)=col(9, 21)}, which is not a multiple of {m:col(4, 1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-4x+y=0} gives {m:y=4x}, so {m:v=col(1, 4)}. Check: {m:A col(1, 4)=col(2+4, 4+20)=col(6, 24)=6 col(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">The vector {m:col(3, k)} is an eigenvector of {m:mat(2, 3; 4, 1)} with eigenvalue {m:-2}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+2I=mat(4, 3; 4, 3)}.</li><li>The equation is {m:4x+3y=0}. Put {m:x=3} and {m:y=k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You lost the sign. {m:4*3+3k=0} gives {m:3k=-12}, so {m:k=-4}, not {m:4}.</li>
+        <li data-if="-9/4">You turned the equation round the wrong way, solving {m:4k+3*3=0}. The equation is {m:4x+3y=0} with {m:x=3} and {m:y=k}, so {m:12+3k=0} and {m:k=-4}, not -9/4.</li>
+      </ul>
+      <div class="solution"><p>{m:4*3+3k=0}, so {m:k=-4}. Check: {m:A col(3, -4)=col(6-12, 12-4)=col(-6, 8)=-2 col(3, -4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1 | 0;2 | 0;3 | 0;4 | 0;5 | 0;6 | 0;7 | 0;8 | 0;9 | 0;10 | 0;11 | 0;12 | 0;-1 | 0;-2 | 0;-3 | 0;-4 | 0;-5 | 0;-6 | 0;-7 | 0;-8 | 0;-9 | 0;-10 | 0;-11 | 0;-12 | 0;1/2 | 0;-1/2 | 0;3/2 | 0;-3/2 | 0;5/2 | 0;-5/2 | 0;1/3 | 0;-1/3 | 0;2/3 | 0;-2/3 | 0;4/3 | 0;-4/3 | 0;1/4 | 0;-1/4 | 0;3/4 | 0;-3/4 | 0" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The matrix {m:mat(1, 3; 0, 1)} has the eigenvalue {m:1}, repeated. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-I=mat(0, 3; 0, 0)}.</li><li>The equations are {m:3y=0} and {m:0 x+0 y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0 | 1">You took {m:x=0}, but the equation is {m:3y=0}, which forces {m:y=0}. Check: {m:A col(0, 1)=col(3, 1)}, which is not a multiple of {m:col(0, 1)}. The eigenvector is {m:col(1, 0)}.</li>
+      </ul>
+      <div class="solution"><p>{m:3y=0} gives {m:y=0}, and {m:x} is free. So {m:v=col(1, 0)}. This matrix has only one direction of eigenvectors.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:mat(2, 5; 0, 2)} has the eigenvalue {m:2}, repeated. How many lines through the origin consist of eigenvectors?</p>
+      <ul class="options">
+        <li data-correct>One: the x-axis</li>
+        <li data-why="The matrix minus 2 times the identity has the rows 0, 5 and 0, 0. Its only equation is 5y equals 0, which forces y to be 0. So just the x-axis qualifies, not two lines.">Two, because the eigenvalue is repeated, so there is one line for each copy of it</li>
+        <li data-why="Every line works only when the matrix minus lambda times the identity is the zero matrix. Here it has a 5 in it, so the equation 5y equals 0 forces y to be 0, and only the x-axis qualifies.">Every line through the origin, because the eigenvalue is repeated, as for an enlargement</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:A-2I}.</li><li>How many different directions solve {m:(A-2I)v=0}?</li></ol>
+      <div class="solution"><p>{m:A-2I=mat(0, 5; 0, 0)} gives {m:5y=0}, so {m:y=0}: only the x-axis.</p></div>
+    </div>
+    <div class="q" data-answers="2 | -1;4 | -2;6 | -3;8 | -4;10 | -5;12 | -6;14 | -7;16 | -8;18 | -9;20 | -10;22 | -11;24 | -12;-2 | 1;-4 | 2;-6 | 3;-8 | 4;-10 | 5;-12 | 6;-14 | 7;-16 | 8;-18 | 9;-20 | 10;-22 | 11;-24 | 12;1 | -1/2;-1 | 1/2;3 | -3/2;-3 | 3/2;5 | -5/2;-5 | 5/2;2/3 | -1/3;-2/3 | 1/3;4/3 | -2/3;-4/3 | 2/3;8/3 | -4/3;-8/3 | 4/3;1/2 | -1/4;-1/2 | 1/4;3/2 | -3/4;-3/2 | 3/4" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The matrix {m:mat(2, 4; 1, 2)} has the eigenvalue {m:0}. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>For the eigenvalue 0, {m:A-0I} is just {m:A}.</li><li>The equation is {m:x+2y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 2">You used the numbers in the equation as the vector. The equation {m:x+2y=0} has the coefficients {m:(1, 2)}, but the solution must make the left side zero, and {m:1+2*2=5}. Take {m:y=-1}: {m:x=2}, which gives {m:(2, -1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x+2y=0} gives {m:x=-2y}. Put {m:y=-1}: {m:v=col(2, -1)}. Check: {m:A col(2, -1)=col(4-4, 2-2)=col(0, 0)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. 3 by 3 matrices</h2>
+    <p>The method does not change for a 3 by 3 matrix. Subtract {m:lambda} from each entry on the main diagonal, and solve {m:det(A-lambda I)=0}. The determinant is now a <em>cubic</em> in {m:lambda}, so there are up to three eigenvalues. To find each eigenvector, solve {m:(A-lambda I)v=0}.</p>
+    <p>In the topic on three planes you saw that three equations are three planes. Here all three planes pass through the origin, because the right-hand sides are zero. When {m:det(A-lambda I)=0} they do not meet only at the origin: they meet along a line, which is the direction of the eigenvector, or sometimes they all coincide in a plane, which is a whole plane of eigenvectors.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a 3 by 3 matrix, {m:det(A-lambda I)=0} is a cubic. To solve it, take out any common factor, try small whole numbers using the factor theorem, and check against two facts that are true for a matrix of any size:</p>
+      <ul>
+        <li>the eigenvalues add up to the <b>trace</b> (the sum of the diagonal entries);</li>
+        <li>the eigenvalues multiply to the <b>determinant</b> {m:det A}.</li>
+      </ul>
+      <p>The eigenvalues of a triangular matrix (all zeros below the diagonal, or all zeros above it) are the entries on its diagonal. To find an eigenvector, solve {m:(A-lambda I)v=0}: use two of the equations, give one unknown a convenient value, and check in the third.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a triangular matrix</h3>
+      <p>Find the eigenvalues of {m:A=mat(2, 5, 1; 0, 3, 4; 0, 0, -1)}.</p>
+      <ol class="steps">
+        <li>Expand {m:dmat(2-lambda, 5, 1; 0, 3-lambda, 4; 0, 0, -1-lambda)} down column 1. Two of the entries are zero, and what is left is {m:(2-lambda)*dmat(3-lambda, 4; 0, -1-lambda)}.</li>
+        <li>That is {m:(2-lambda)(3-lambda)(-1-lambda)}, so {m:lambda=2}, {m:lambda=3} or {m:lambda=-1}.</li>
+        <li>These are the diagonal entries. Check: {m:2+3+(-1)=4} is the trace, and {m:2*3*(-1)=-6} is the determinant.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic with a repeated root</h3>
+      <p>Find the eigenvalues of {m:B=mat(2, 1, 0; 1, 2, 0; 0, 0, 3)}.</p>
+      <ol class="steps">
+        <li>Expand {m:det(B-lambda I)} along row 3: {m:(3-lambda)*dmat(2-lambda, 1; 1, 2-lambda)}.</li>
+        <li>{m:dmat(2-lambda, 1; 1, 2-lambda)=(2-lambda)^2-1=(1-lambda)(3-lambda)}.</li>
+        <li>So {m:det(B-lambda I)=(3-lambda)^2(1-lambda)}, and the eigenvalues are {m:lambda=1} and {m:lambda=3} (repeated).</li>
+        <li>Check: {m:1+3+3=7} is the trace {m:2+2+3}, and {m:1*3*3=9} is the determinant {m:3*(4-1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the eigenvectors when a value is repeated</h3>
+      <p>Find the eigenvectors of {m:B=mat(2, 1, 0; 1, 2, 0; 0, 0, 3)}.</p>
+      <ol class="steps">
+        <li>For {m:lambda=1}: {m:B-I=mat(1, 1, 0; 1, 1, 0; 0, 0, 2)}. The equations are {m:x+y=0} and {m:2z=0}, so {m:z=0} and {m:y=-x}. The eigenvector is {m:col(1, -1, 0)}.</li>
+        <li>For {m:lambda=3}: {m:B-3I=mat(-1, 1, 0; 1, -1, 0; 0, 0, 0)}. The only equation is {m:x=y} (the second is its negative, and the third is {m:0 x+0 y+0 z=0}), and {m:z} is free.</li>
+        <li>Two unknowns are free, so there are two different directions: {m:col(1, 1, 0)} (take {m:z=0}) and {m:col(0, 0, 1)}. Every combination of the two is an eigenvector: the three planes have become one plane.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the eigenvectors of a triangular matrix</h3>
+      <p>Find an eigenvector of {m:A=mat(1, 1, 0; 0, 2, 1; 0, 0, 3)} for the eigenvalue {m:3}.</p>
+      <ol class="steps">
+        <li>{m:A-3I=mat(-2, 1, 0; 0, -1, 1; 0, 0, 0)}.</li>
+        <li>The equations are {m:-2x+y=0} and {m:-y+z=0}, and the third is {m:0 x+0 y+0 z=0}.</li>
+        <li>So {m:y=2x} and {m:z=y=2x}. Put {m:x=1}: the eigenvector is {m:col(1, 2, 2)}.</li>
+        <li>Check: {m:A col(1, 2, 2)=col(1+2, 4+2, 6)=col(3, 6, 6)=3 col(1, 2, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: every row adds to the same number</h3>
+      <p>Find the eigenvalues of {m:C=mat(3, 1, 1; 1, 3, 1; 1, 1, 3)}, and an eigenvector for the largest.</p>
+      <ol class="steps">
+        <li>Every row adds to {m:5}, so {m:C col(1, 1, 1)=col(5, 5, 5)=5 col(1, 1, 1)}. So {m:lambda=5} is an eigenvalue, with eigenvector {m:col(1, 1, 1)}.</li>
+        <li>The trace is {m:3+3+3=9}, so the other two eigenvalues add to {m:9-5=4}. The determinant is {m:3(9-1)-1(3-1)+1(1-3)=20}, so they multiply to {m:frac(20, 5)=4}.</li>
+        <li>Two numbers with sum 4 and product 4: both are {m:2}. The eigenvalues are {m:5}, {m:2} and {m:2}.</li>
+        <li>For {m:lambda=2}: {m:C-2I=mat(1, 1, 1; 1, 1, 1; 1, 1, 1)}. All three equations are {m:x+y+z=0}, one plane, so there is a whole plane of eigenvectors, such as {m:col(1, -1, 0)} and {m:col(1, 0, -1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding eigenvalues by trial</h3>
+      <p>Find the eigenvalues of {m:M=mat(2, 1, 1; 1, 2, -1; 1, 1, 2)}.</p>
+      <ol class="steps">
+        <li>The trace is {m:2+2+2=6} and the determinant is {m:2(4+1)-1(2+1)+1(1-2)=6}.</li>
+        <li>Try {m:lambda=1}: {m:det(M-I)=dmat(1, 1, 1; 1, 1, -1; 1, 1, 1)=0}, because rows 1 and 3 are the same. So {m:1} is an eigenvalue.</li>
+        <li>Try {m:lambda=2}: {m:dmat(0, 1, 1; 1, 0, -1; 1, 1, 0)=0-1(0+1)+1(1-0)=0}. So {m:2} is an eigenvalue.</li>
+        <li>The trace gives the third: {m:6-1-2=3}. Check with the determinant: {m:1*2*3=6}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an eigenvector of the same matrix</h3>
+      <p>Find an eigenvector of {m:M=mat(2, 1, 1; 1, 2, -1; 1, 1, 2)} for the eigenvalue {m:3}.</p>
+      <ol class="steps">
+        <li>{m:M-3I=mat(-1, 1, 1; 1, -1, -1; 1, 1, -1)}.</li>
+        <li>The equations are {m:-x+y+z=0}, {m:x-y-z=0} and {m:x+y-z=0}. The second is minus the first, so use the first and the third.</li>
+        <li>Adding them gives {m:2y=0}, so {m:y=0}, and then {m:z=x}. Put {m:x=1}: the eigenvector is {m:col(1, 0, 1)}.</li>
+        <li>Check: {m:M col(1, 0, 1)=col(2+0+1, 1+0-1, 1+0+2)=col(3, 0, 3)=3 col(1, 0, 1)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find an eigenvector of {m:A=mat(1, 2, 0; 0, 2, 3; 0, 0, 4)} for the eigenvalue {m:4}.</p>
+      <ol class="steps">
+        <li>{m:A-4I=mat(-3, 2, 0; 0, -2, 3; 0, 0, 0)}, so the equations are {m:-3x+2y=0} and {m:-2y+3z=0}.</li>
+        <li>Put {m:x=2}: {m:-6+2y=0}, so {m:y=}<span class="blank" data-answers="3">___</span>. Then {m:-6+3z=0}, so {m:z=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The eigenvector is {m:col(2, 3, 2)}. Check: {m:A col(2, 3, 2)=col(2+6, 6+6, 8)=col(8, 12, 8)=4 col(2, 3, 2)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: 3 by 3 matrices</h2>
+    <div class="q" data-answers="4, -3, 2;4 or -3 or 2" data-mode="value">
+      <p class="qtext">Find the eigenvalues of {m:mat(4, 1, 2; 0, -3, 5; 0, 0, 2)}. Type them like <span class="typed">1, 4, -6</span>.</p>
+      <ol class="ladder"><li>Look at the zeros below the main diagonal.</li><li>The eigenvalues of a triangular matrix are the entries on its diagonal.</li></ol>
+      <ul class="wrong">
+        <li data-if="4, 1, 2">You read the first row, {m:(4, 1, 2)}, instead of the diagonal. The eigenvalues of a triangular matrix are the entries on the main diagonal: {m:4}, {m:-3} and {m:2}. Check: their sum {m:4+(-3)+2=3} is the trace.</li>
+      </ul>
+      <div class="solution"><p>The matrix is triangular, so the eigenvalues are the diagonal entries {m:4}, {m:-3} and {m:2}. Check: the sum is {m:3}, the trace.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:mat(2, 1, 1; 1, 2, 1; 1, 1, 2)} has the eigenvalue {m:4}. Its other two eigenvalues are equal to each other. Find them. Type only the number.</p>
+      <ol class="ladder"><li>The three eigenvalues add up to the trace.</li><li>The trace is {m:2+2+2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You gave a diagonal entry. The diagonal entries are the eigenvalues only for a triangular matrix. The other two eigenvalues add to {m:6-4=2} and are equal, so each is {m:1}, not {m:2}.</li>
+      </ul>
+      <div class="solution"><p>The trace is {m:6}, so the other two add to {m:6-4=2}. They are equal, so each is {m:1}. Check: {m:4*1*1=4} is the determinant {m:2(4-1)-1(2-1)+1(1-2)=4}.</p></div>
+    </div>
+    <div class="q" data-answers="0 | 2 | 1;0 | 4 | 2;0 | 6 | 3;0 | 8 | 4;0 | 10 | 5;0 | 12 | 6;0 | 14 | 7;0 | 16 | 8;0 | 18 | 9;0 | 20 | 10;0 | 22 | 11;0 | 24 | 12;0 | -2 | -1;0 | -4 | -2;0 | -6 | -3;0 | -8 | -4;0 | -10 | -5;0 | -12 | -6;0 | -14 | -7;0 | -16 | -8;0 | -18 | -9;0 | -20 | -10;0 | -22 | -11;0 | -24 | -12;0 | 1 | 1/2;0 | -1 | -1/2;0 | 3 | 3/2;0 | -3 | -3/2;0 | 5 | 5/2;0 | -5 | -5/2;0 | 2/3 | 1/3;0 | -2/3 | -1/3;0 | 4/3 | 2/3;0 | -4/3 | -2/3;0 | 8/3 | 4/3;0 | -8/3 | -4/3;0 | 1/2 | 1/4;0 | -1/2 | -1/4;0 | 3/2 | 3/4;0 | -3/2 | -3/4" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A=mat(2, 0, 0; 0, 3, 4; 0, 0, 5)} has the eigenvalue {m:5}. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-5I=mat(-3, 0, 0; 0, -2, 4; 0, 0, 0)}.</li><li>The equations are {m:-3x=0} and {m:-2y+4z=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0 | 1 | 2">You swapped {m:y} and {m:z}. The equation {m:-2y+4z=0} gives {m:y=2z}, so {m:z=1} gives {m:y=2}, not {m:y=1}. Check: {m:A col(0, 1, 2)=col(0, 11, 10)}, which is not a multiple of {m:col(0, 1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-3x=0} gives {m:x=0}, and {m:-2y+4z=0} gives {m:y=2z}. Put {m:z=1}: {m:v=col(0, 2, 1)}. Check: {m:A col(0, 2, 1)=col(0, 6+4, 5)=col(0, 10, 5)=5 col(0, 2, 1)}.</p></div>
+    </div>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix has the eigenvalues {m:-1}, {m:2} and {m:6}. Find its determinant. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is the product of the eigenvalues.</li><li>{m:(-1)*2*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added the eigenvalues, {m:-1+2+6=7}, which gives the trace. The determinant is their <em>product</em>: {m:(-1)*2*6=-12}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=(-1)*2*6=-12}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix has trace {m:10}. Two of its eigenvalues are {m:1} and {m:4}. Find the third. Type only the number.</p>
+      <ol class="ladder"><li>The three eigenvalues add up to the trace.</li><li>{m:1+4+x=10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You took away only the 4: {m:10-4=6}. Both known eigenvalues must be taken away: {m:10-1-4=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:1+4+x=10}, so {m:x=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 3 by 3 matrix {m:A} has {m:det A=0}. What does this tell you?</p>
+      <ul class="options">
+        <li data-correct>{m:0} is one of its eigenvalues</li>
+        <li data-why="The matrix has eigenvectors: for the eigenvalue 0 they are exactly the vectors that it squashes to zero. Having no inverse is not the same as having no eigenvectors, because the eigenvector equation never needs an inverse.">The matrix has no eigenvectors, because it has no inverse</li>
+        <li data-why="A product is zero when just one of the factors is zero. A matrix such as the one with rows 1, 0, 0 and 0, 2, 0 and 0, 0, 0 has determinant 0, and its eigenvalues are 1, 2 and 0, so not all are 0.">Every eigenvalue of the matrix is 0, because the product of them is 0</li>
+      </ul>
+      <ol class="ladder"><li>The determinant is the product of the three eigenvalues.</li><li>When is a product of three numbers zero?</li></ol>
+      <div class="solution"><p>{m:det A} is the product of the eigenvalues, so it is zero exactly when at least one eigenvalue is {m:0}. The other eigenvalues need not be 0.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What the eigenvalues tell you</h2>
+    <p>Once you have the eigenvalues and eigenvectors, you can say a lot about the matrix without working anything else out. The idea behind everything on this page is that if {m:A v=lambda v}, then applying {m:A} again, or its inverse, or adding a multiple of {m:I}, acts on {m:v} just by changing the number in front of it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> suppose {m:A v=lambda v}, with {m:v} not zero. Then {m:v} is an eigenvector of each of these matrices too, with the eigenvalue shown:</p>
+      <ul>
+        <li>{m:A^2}, and in general {m:A^n}: eigenvalue {m:lambda^2}, and {m:lambda^n}.</li>
+        <li>{m:A^-1} (when {m:A} has an inverse, so that {m:lambda} is not zero): eigenvalue {m:frac(1, lambda)}.</li>
+        <li>{m:A+k I}: eigenvalue {m:lambda+k}. And {m:k A}: eigenvalue {m:k lambda}.</li>
+        <li>Any polynomial in {m:A}, such as {m:A^2-3A+I}: eigenvalue {m:lambda^2-3 lambda+1}.</li>
+      </ul>
+      <p>Also: the eigenvalues add up to the trace and multiply to the determinant, and {m:A} has no inverse exactly when {m:0} is an eigenvalue.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the square of a matrix</h3>
+      <p>{m:A=mat(4, 1; 2, 3)} has eigenvalues {m:5} (vector {m:col(1, 1)}) and {m:2} (vector {m:col(1, -2)}). Check the eigenvalues of {m:A^2}.</p>
+      <ol class="steps">
+        <li>{m:A^2=mat(4, 1; 2, 3) mat(4, 1; 2, 3)=mat(18, 7; 14, 11)}.</li>
+        <li>{m:A^2 col(1, 1)=col(25, 25)=25 col(1, 1)}, and {m:25=5^2}.</li>
+        <li>{m:A^2 col(1, -2)=col(18-14, 14-22)=col(4, -8)=4 col(1, -2)}, and {m:4=2^2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the inverse of a matrix</h3>
+      <p>Find the eigenvalues of {m:A^-1} for the same {m:A=mat(4, 1; 2, 3)}.</p>
+      <ol class="steps">
+        <li>{m:det A=10}, so {m:A^-1=frac(1, 10) mat(3, -1; -2, 4)}.</li>
+        <li>{m:A^-1 col(1, 1)=frac(1, 10) col(2, 2)=frac(1, 5) col(1, 1)}, so the eigenvalue is {m:frac(1, 5)}.</li>
+        <li>{m:A^-1 col(1, -2)=frac(1, 10) col(5, -10)=frac(1, 2) col(1, -2)}, so the eigenvalue is {m:frac(1, 2)}.</li>
+        <li>The eigenvectors are the same, and the eigenvalues are the reciprocals {m:frac(1, 5)} and {m:frac(1, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: adding a multiple of the identity</h3>
+      <p>Find the eigenvalues of {m:A+3I} for the same {m:A=mat(4, 1; 2, 3)}.</p>
+      <ol class="steps">
+        <li>{m:A+3I=mat(7, 1; 2, 6)}, with trace {m:13} and determinant {m:42-2=40}.</li>
+        <li>{m:lambda^2-13 lambda+40=(lambda-5)(lambda-8)=0}, so the eigenvalues are {m:5} and {m:8}.</li>
+        <li>These are {m:2+3} and {m:5+3}, as the rule says: each old eigenvalue goes up by 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a polynomial in a matrix</h3>
+      <p>Find the eigenvalues of {m:B=A^2-3A+I} for the same {m:A=mat(4, 1; 2, 3)}.</p>
+      <ol class="steps">
+        <li>For the eigenvalue {m:lambda=5} of {m:A}: {m:25-15+1=11}.</li>
+        <li>For the eigenvalue {m:lambda=2} of {m:A}: {m:4-6+1=-1}.</li>
+        <li>Check by building {m:B=mat(18, 7; 14, 11)-mat(12, 3; 6, 9)+mat(1, 0; 0, 1)=mat(7, 4; 8, 3)}: its trace is {m:10=11+(-1)} and its determinant is {m:21-32=-11=11*(-1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown entry</h3>
+      <p>The matrix {m:A=mat(5, 2; k, 1)} has the eigenvalue {m:7}. Find {m:k} and the other eigenvalue.</p>
+      <ol class="steps">
+        <li>An eigenvalue of 7 means {m:det(A-7I)=0}: {m:dmat(-2, 2; k, -6)=12-2k=0}, so {m:k=6}.</li>
+        <li>The trace is {m:5+1=6}, so the other eigenvalue is {m:6-7=-1}.</li>
+        <li>Check with the determinant: {m:5*1-2*6=-7}, and {m:7*(-1)=-7}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three missing numbers</h3>
+      <p>A 3 by 3 matrix has eigenvalues {m:2} and {m:5}, and trace {m:12}. Find its third eigenvalue and its determinant.</p>
+      <ol class="steps">
+        <li>The three eigenvalues add to 12: {m:2+5+x=12}, so {m:x=5}.</li>
+        <li>The eigenvalues are {m:2}, {m:5} and {m:5} (the {m:5} is repeated).</li>
+        <li>The determinant is their product: {m:2*5*5=50}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading a transformation</h3>
+      <p>The matrix {m:mat(3, 0; 0, 1)} is a stretch of scale factor 3 parallel to the x-axis. What are its eigenvalues and eigenvectors?</p>
+      <ol class="steps">
+        <li>It is triangular, so the eigenvalues are {m:3} and {m:1}.</li>
+        <li>For {m:3}, the eigenvector is along the x-axis: a point on the x-axis is moved to three times as far out.</li>
+        <li>For {m:1}, the eigenvector is along the y-axis: a point on the y-axis does not move at all.</li>
+        <li>In the same way, a reflection has eigenvalues {m:1} (along the mirror) and {m:-1} (at right angles to it), an enlargement has one eigenvalue, and a rotation through 90 degrees has none that are real.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:A} has eigenvalues {m:4} and {m:-1}. Find the eigenvalues of {m:B=A^2-2A}.</p>
+      <ol class="steps">
+        <li>For {m:lambda=4}: {m:lambda^2-2 lambda=16-8=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>For {m:lambda=-1}: {m:lambda^2-2 lambda=1+2=}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The eigenvalues of {m:B} are {m:8} and {m:3}: each eigenvalue {m:lambda} of {m:A} gives the eigenvalue {m:lambda^2-2 lambda} of {m:B}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what the eigenvalues tell you</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The matrix {m:A} has the eigenvalue {m:3}. What is the corresponding eigenvalue of {m:A^2}? Type only the number.</p>
+      <ol class="ladder"><li>If {m:A v=3v}, apply {m:A} again.</li><li>{m:A^2 v=A(3v)=3(A v)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You doubled 3 instead of squaring it. {m:A^2 v=A(A v)=A(3v)=3*3 v=9v}, so the eigenvalue is {m:3^2=9}, not {m:2*3=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:A^2 v=A(3v)=3(A v)=3*3 v=9v}, so the eigenvalue is {m:9}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">The invertible matrix {m:A} has the eigenvalue {m:4}. What is the corresponding eigenvalue of {m:A^-1}? Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>If {m:A v=4v}, multiply both sides by {m:A^-1}.</li><li>{m:v=4 A^-1 v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the eigenvalue of {m:A} itself. Multiplying {m:A v=4v} by {m:A^-1} gives {m:v=4 A^-1 v}, so {m:A^-1 v=frac(1, 4) v}, not {m:4v}.</li>
+        <li data-if="-4">The inverse of a matrix undoes it, and the eigenvalue goes to its reciprocal, not its negative. {m:A^-1 v=frac(1, 4) v}, so the answer is {m:frac(1, 4)}, not {m:-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:v=A^-1(A v)=4 A^-1 v}, so {m:A^-1 v=frac(1, 4) v}.</p></div>
+    </div>
+    <div class="q" data-answers="7, 11;11, 7;7 or 11;11 or 7" data-mode="value">
+      <p class="qtext">{m:A} has the eigenvalues {m:2} and {m:6}. Find the eigenvalues of {m:A+5I}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>{m:(A+5I)v=A v+5v}.</li><li>If {m:A v=lambda v}, this is {m:(lambda+5)v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10, 30;30, 10;10 or 30;30 or 10">You multiplied by 5 instead of adding it, giving {m:5*2=10} and {m:5*6=30}. That is the rule for {m:5A}. For {m:A+5I} each eigenvalue goes up by 5: {m:2+5=7} and {m:6+5=11}.</li>
+      </ul>
+      <div class="solution"><p>{m:(A+5I)v=A v+5v=(lambda+5)v}, so the eigenvalues are {m:2+5=7} and {m:6+5=11}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">A 2 by 2 matrix has the eigenvalues {m:-1} and {m:6}. Find its determinant. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is the product of the eigenvalues.</li><li>{m:(-1)*6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You added the eigenvalues, {m:-1+6=5}, which is the trace. The determinant is their <em>product</em>: {m:(-1)*6=-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=(-1)*6=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The matrix {m:mat(3, k; 2, 1)} has the eigenvalue {m:5}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:det(A-5I)=0}.</li><li>{m:A-5I=mat(-2, k; 2, -4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You did not divide by 2 at the end. {m:8-2k=0} gives {m:2k=8}, so {m:k=4}, not {m:8}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(-2, k; 2, -4)=8-2k=0}, so {m:k=4}. Check: the trace is {m:4}, so the other eigenvalue is {m:-1}, and {m:5*(-1)=-5=3-8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these matrices has {m:0} as an eigenvalue?</p>
+      <ul class="options">
+        <li data-correct>{m:mat(3, 6; 1, 2)}</li>
+        <li data-why="This matrix has zeros in it, but that is not what matters. Its determinant is minus 1, so it has an inverse, and 0 is not an eigenvalue. Its eigenvalues are 1 and minus 1.">{m:mat(0, 1; 1, 0)}</li>
+        <li data-why="The determinant of this matrix is 3, which is not zero, so it has an inverse and 0 is not an eigenvalue. The eigenvalues are 1 and 3.">{m:mat(2, 1; 1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>0 is an eigenvalue exactly when the determinant is zero.</li><li>Work out each determinant.</li></ol>
+      <div class="solution"><p>{m:dmat(3, 6; 1, 2)=6-6=0}, while the other two determinants are {m:-1} and {m:3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The non-zero vector {m:v} is an eigenvector of {m:A} with eigenvalue {m:lambda}, and {m:t} is a non-zero number. Show that {m:t v} is also an eigenvector of {m:A} with the eigenvalue {m:lambda}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What is {m:A(t v)}? A matrix keeps multiples.</li><li>Use {m:A v=lambda v}.</li></ol>
+      <div class="solution">
+        <p>{m:A(t v)=t(A v)=t(lambda v)=lambda(t v)}, so {m:t v} is sent to {m:lambda} times itself. It is not the zero vector, because {m:t} and {m:v} are both non-zero. So {m:t v} is an eigenvector with eigenvalue {m:lambda}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A(t v)=t(A v)}</li><li><b>A1</b> for {m:t(lambda v)=lambda(t v)}</li><li><b>B1</b> for saying that {m:t v} is not the zero vector</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The vector {m:v} satisfies {m:A v=lambda v}. Show that {m:A^2 v=lambda^2 v}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:A^2 v} means {m:A} applied to {m:A v}.</li><li>Replace {m:A v} by {m:lambda v}.</li></ol>
+      <div class="solution">
+        <p>{m:A^2 v=A(A v)=A(lambda v)=lambda(A v)=lambda(lambda v)=lambda^2 v}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A^2 v=A(A v)}</li><li><b>M1</b> for replacing {m:A v} by {m:lambda v} and taking {m:lambda} out of {m:A(lambda v)}</li><li><b>A1</b> for {m:lambda(A v)=lambda^2 v}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The 2 by 2 matrix {m:A=mat(a, b; c, d)} has eigenvalues {m:p} and {m:q}. Show that {m:p+q=a+d} and {m:p q=a d-b c}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the characteristic equation {m:det(A-lambda I)=0} and expand it.</li><li>{m:(lambda-p)(lambda-q)=0} has the same roots, and {m:lambda^2} has a coefficient of 1 in both.</li></ol>
+      <div class="solution">
+        <p>{m:det(A-lambda I)=(a-lambda)(d-lambda)-b c=lambda^2-(a+d) lambda+(a d-b c)}. Its roots are {m:p} and {m:q}, so it is also {m:(lambda-p)(lambda-q)=lambda^2-(p+q) lambda+p q}. Two quadratics with the same roots and the same {m:lambda^2} coefficient are the same, so {m:p+q=a+d} and {m:p q=a d-b c}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:det(A-lambda I)=(a-lambda)(d-lambda)-b c}</li><li><b>A1</b> for {m:lambda^2-(a+d) lambda+(a d-b c)}</li><li><b>M1</b> for {m:(lambda-p)(lambda-q)=lambda^2-(p+q) lambda+p q}</li><li><b>A1</b> for comparing the coefficients to give both results</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The matrix {m:A} has an inverse, and {m:A v=lambda v} with {m:v} not zero. Show that {m:lambda} is not zero, and that {m:A^-1 v=frac(1, lambda) v}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply both sides of {m:A v=lambda v} by {m:A^-1}.</li><li>What would {m:lambda=0} give for {m:v}?</li></ol>
+      <div class="solution">
+        <p>Multiply {m:A v=lambda v} by {m:A^-1}: {m:v=lambda A^-1 v}. If {m:lambda=0}, this says {m:v=0}, which is not allowed, so {m:lambda} is not zero. Now divide by {m:lambda}: {m:A^-1 v=frac(1, lambda) v}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying both sides by {m:A^-1} to get {m:v=lambda A^-1 v}</li><li><b>B1</b> for saying that {m:lambda=0} would make {m:v=0}</li><li><b>A1</b> for concluding that {m:lambda} is not zero</li><li><b>A1</b> for dividing by {m:lambda} to give {m:A^-1 v=frac(1, lambda) v}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the eigenvalues back to the matrix</h2>
+    <p>So far you started with a matrix and found its eigenvalues and eigenvectors. You can also start from some of the answers and work backwards, to build a matrix or to find an unknown entry. The facts you know each give an equation: {m:A v=lambda v} for every eigenvector, and the trace and determinant for the eigenvalues.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the matrix to its eigenpairs: {m:mat(4, 1; 2, 3)} has the eigenvalue {m:5} with the eigenvector {m:col(1, 1)}, and the eigenvalue {m:2} with the eigenvector {m:col(1, -2)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the eigenpairs to the matrix: write {m:A=mat(a, b; c, d)}, then {m:A col(1, 1)=5 col(1, 1)} gives {m:a+b=5} and {m:c+d=5}, and {m:A col(1, -2)=2 col(1, -2)} gives {m:a-2b=2} and {m:c-2d=-4}. Four equations, four unknowns, and they return {m:A}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: building a matrix from two eigenpairs</h3>
+      <p>A matrix {m:A=mat(a, b; c, d)} has the eigenvalue {m:3} with the eigenvector {m:col(1, 0)}, and the eigenvalue {m:1} with the eigenvector {m:col(1, 1)}. Find {m:A}.</p>
+      <ol class="steps">
+        <li>{m:A col(1, 0)=col(a, c)=3 col(1, 0)}, so {m:a=3} and {m:c=0}.</li>
+        <li>{m:A col(1, 1)=col(a+b, c+d)=col(1, 1)}, so {m:a+b=1} and {m:c+d=1}.</li>
+        <li>With {m:a=3}: {m:b=1-3=-2}. With {m:c=0}: {m:d=1}.</li>
+        <li>{m:A=mat(3, -2; 0, 1)}. Check: it is triangular, so its eigenvalues {m:3} and {m:1} should be on the diagonal, and they are.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown entry from an eigenvector</h3>
+      <p>The vector {m:col(3, 1)} is an eigenvector of {m:A=mat(5, k; 1, 3)}. Find {m:k} and the eigenvalue.</p>
+      <ol class="steps">
+        <li>{m:A col(3, 1)=col(15+k, 3+3)=col(15+k, 6)}.</li>
+        <li>This must equal {m:lambda col(3, 1)=col(3 lambda, lambda)}. The second entries give {m:lambda=6}.</li>
+        <li>The first entries give {m:15+k=18}, so {m:k=3}.</li>
+        <li>Check: the trace is {m:5+3=8}, so the other eigenvalue is {m:8-6=2}, and the determinant {m:5*3-3*1=12=6*2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the characteristic equation</h3>
+      <p>The characteristic equation of a 2 by 2 matrix is {m:lambda^2-6 lambda+5=0}. Find its trace, its determinant and its eigenvalues.</p>
+      <ol class="steps">
+        <li>The equation is {m:lambda^2-(trace) lambda+det A=0}, so the trace is {m:6} and the determinant is {m:5}.</li>
+        <li>{m:lambda^2-6 lambda+5=(lambda-1)(lambda-5)=0}, so the eigenvalues are {m:1} and {m:5}.</li>
+        <li>Check: {m:1+5=6} and {m:1*5=5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: many matrices, the same eigenvalues</h3>
+      <p>Write down a matrix with the eigenvalues {m:2} and {m:7}.</p>
+      <ol class="steps">
+        <li>A triangular matrix has its diagonal entries as eigenvalues, so {m:mat(2, 0; 0, 7)} works, and so does {m:mat(2, 9; 0, 7)}, and {m:mat(2, -4; 0, 7)}.</li>
+        <li>Eigenvalues do not decide the matrix. The eigenvectors are needed as well, and the first two have different eigenvectors.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3, -1 | -2, 4" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">The matrix {m:A} has the eigenvalue {m:2} with the eigenvector {m:col(1, 1)}, and the eigenvalue {m:5} with the eigenvector {m:col(1, -2)}. Find {m:A}. Type it in the grid.</p>
+      <ol class="ladder"><li>Write {m:A=mat(a, b; c, d)}. Then {m:a+b=2} and {m:c+d=2}.</li><li>The second eigenvector gives {m:a-2b=5} and {m:c-2d=-10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, 0 | 0, 5">You wrote the eigenvalues down the diagonal. That matrix has the right eigenvalues, but its eigenvectors are {m:col(1, 0)} and {m:col(0, 1)}, not {m:col(1, 1)} and {m:col(1, -2)}. Check: {m:mat(2, 0; 0, 5) col(1, 1)=col(2, 5)}, which is not a multiple of {m:col(1, 1)}.</li>
+        <li data-if="3, -2 | -1, 4">You have the matrix turned over (its rows and columns swapped). It has the same eigenvalues, but a different eigenvector. Check: {m:mat(3, -2; -1, 4) col(1, 1)=col(1, 3)}, which is not {m:2 col(1, 1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a+b=2} and {m:a-2b=5} give {m:3b=-3}, so {m:b=-1} and {m:a=3}. {m:c+d=2} and {m:c-2d=-10} give {m:3d=12}, so {m:d=4} and {m:c=-2}. {m:A=mat(3, -1; -2, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The matrix {m:mat(k, 2; 4, 1)} has the eigenvalue {m:3}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant of {m:A-3I} is zero.</li><li>{m:A-3I=mat(k-3, 2; 4, -2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You lost the sign at the end. {m:dmat(k-3, 2; 4, -2)=-2(k-3)-8=-2k-2}, and {m:-2k-2=0} gives {m:k=-1}, not {m:1}.</li>
+      </ul>
+      <div class="solution"><p>{m:det(A-3I)=(k-3)(-2)-2*4=-2k-2=0}, so {m:k=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The vector {m:col(1, 2)} is an eigenvector of {m:mat(2, 1; k, 3)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:mat(2, 1; k, 3) col(1, 2)=col(2+2, k+6)}.</li><li>This equals {m:lambda col(1, 2)=col(lambda, 2 lambda)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You gave the eigenvalue, not {m:k}. The first entry {m:2+2=4} is {m:lambda}, and the second entry {m:k+6} must equal {m:2 lambda=8}, so {m:k=2}.</li>
+      </ul>
+      <div class="solution"><p>The first entries: {m:4=lambda}. The second entries: {m:k+6=2 lambda=8}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A 2 by 2 matrix has the characteristic equation {m:lambda^2-9 lambda+20=0}. Find its determinant. Type only the number.</p>
+      <ol class="ladder"><li>The characteristic equation is {m:lambda^2-(trace) lambda+det A=0}.</li><li>Compare the constant terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You gave 9, the trace, which is the number that goes with {m:lambda}. The determinant is the constant term, {m:20}.</li>
+        <li data-if="-20">You changed the sign of the constant term. The equation is {m:lambda^2-(trace) lambda+det A=0}, so the determinant is the constant term, {m:+20}, not {m:-20}.</li>
+      </ul>
+      <div class="solution"><p>Comparing with {m:lambda^2-(trace) lambda+det A=0}: the trace is {m:9} and the determinant is {m:20}. (The eigenvalues are 4 and 5.)</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The matrix {m:mat(1, k; 2, 4)} has the eigenvalues {m:2} and {m:3}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The eigenvalues multiply to the determinant.</li><li>The determinant is {m:1*4-k*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You lost the sign. {m:4-2k=6} gives {m:-2k=2}, so {m:k=-1}, not {m:1}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=2*3=6}, so {m:4-2k=6} and {m:k=-1}. Check the trace: {m:1+4=5=2+3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> For {m:A=mat(3, 2; 1, 4)} and {m:v=col(2, 1)} I worked out {m:A v=col(8, 6)}. The first entry is 8, so {m:v} is an eigenvector with eigenvalue 8. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:col(8, 6)} is not a multiple of {m:col(2, 1)}, so {m:v} is not an eigenvector at all</li>
+        <li data-why="Neither entry of the answer is the eigenvalue. If the eigenvalue were 6, the answer would be 6 times the vector, which is 12 and 6, but the matrix gave 8 and 6. The vector is not an eigenvector at all.">The eigenvalue should be 6, the second entry of the answer, so that {m:v} is an eigenvector with eigenvalue 6</li>
+        <li data-why="If the eigenvalue were 4, the answer would be 4 times the vector, which is 8 and 4, but the matrix gave 8 and 6. The second entries disagree, so the vector is not an eigenvector at all.">The eigenvalue should be 4, because 8 divided by 2 is 4, so that {m:v} is an eigenvector with eigenvalue 4</li>
+      </ul>
+      <ol class="ladder"><li>If {m:A v=lambda v}, then every entry of {m:A v} is {m:lambda} times the matching entry of {m:v}.</li><li>Compare {m:8} with {m:2} and {m:6} with {m:1}.</li></ol>
+      <div class="solution"><p>The first entries give {m:frac(8, 2)=4} but the second entries give {m:frac(6, 1)=6}. The two ratios differ, so {m:col(8, 6)} is not a multiple of {m:col(2, 1)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> For {m:A=mat(5, 2; 1, 4)} I took {m:lambda} from every entry, not only the diagonal: {m:dmat(5-lambda, 2-lambda; 1-lambda, 4-lambda)=18-6 lambda}. So {m:lambda=3}, and {m:A} has just one eigenvalue. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Only the diagonal entries lose {m:lambda}. The equation is {m:(5-lambda)(4-lambda)-2=0}, which gives {m:lambda=3} and {m:lambda=6}</li>
+        <li data-why="Adding lambda finds the determinant of A plus lambda times the identity, which is zero when lambda is minus 3 or minus 6. Those are the negatives of the eigenvalues. For example A plus 3 times the identity has determinant 54, so minus 3 is not an eigenvalue of A.">He should have added {m:lambda} to the diagonal entries instead of taking it away, so that the eigenvalues are {m:-3} and {m:-6} for the matrix {m:A}</li>
+        <li data-why="The eigenvalue equation is that the determinant is zero, because an eigenvector needs the matrix with lambda taken off the diagonal to have no inverse. The determinant of A minus 3 times the identity is zero, not the trace, which is 9.">He should have set the determinant equal to the trace, not to zero, when finding the eigenvalues of the matrix</li>
+      </ul>
+      <ol class="ladder"><li>{m:A-lambda I} has {m:lambda} only down the main diagonal.</li><li>Expand {m:dmat(5-lambda, 2; 1, 4-lambda)}.</li></ol>
+      <div class="solution"><p>{m:(5-lambda)(4-lambda)-2=lambda^2-9 lambda+18=(lambda-3)(lambda-6)}, so the eigenvalues are {m:3} and {m:6}. Ben&rsquo;s version has {m:lambda} in the wrong places and loses the eigenvalue 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:A=mat(4, 2; 1, 3)} has the eigenvalue {m:5}. I formed {m:A-5I=mat(-1, 2; 1, -2)}, so {m:-x+2y=0} gives {m:x=-2y}, and the eigenvector is {m:col(-2, 1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:-x+2y=0} gives {m:x=2y}, so the eigenvector is {m:col(2, 1)}</li>
+        <li data-why="The numbers in an equation are not the entries of the vector. The column 1, 2 is sent by A to 8, 7, which is not a multiple of it. The equation minus x plus 2y equals 0 gives x equal to 2y, so the vector is 2, 1.">The vector should be {m:col(1, 2)}, because the numbers in the equation {m:-x+2y=0} are taken in order, so that {m:col(1, 2)} is the eigenvector</li>
+        <li data-why="The entries must satisfy the equation. Only multiples of 2, 1 do. The column minus 2, 1 is sent by A to minus 6, 1, which is not a multiple of it, so it is not an eigenvector.">Nothing: an eigenvector may have any signs for its entries, so that {m:col(-2, 1)} is also an eigenvector of {m:A}</li>
+      </ul>
+      <ol class="ladder"><li>Move {m:-x} to the other side of {m:-x+2y=0}.</li><li>Test your vector: is {m:A v=5v}?</li></ol>
+      <div class="solution"><p>{m:-x+2y=0} means {m:x=2y}. Put {m:y=1}: {m:v=col(2, 1)}. Check: {m:A col(2, 1)=col(10, 5)=5 col(2, 1)}. Cleo&rsquo;s vector gives {m:A col(-2, 1)=col(-6, 1)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:A=mat(1, 3; 3, 9)} has a determinant of zero, so it has no inverse, so it has no eigenvectors. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:0} is an eigenvalue, with eigenvector {m:col(3, -1)}, and {m:10} is another, with eigenvector {m:col(1, 3)}</li>
+        <li data-why="The eigenvector equation never needs an inverse. The matrix sends the column 3, minus 1 to the zero vector, which is 0 times the column, so that column is an eigenvector with eigenvalue 0.">Nothing: a matrix with no inverse has no eigenvectors, because the eigenvector equation needs an inverse to be solved</li>
+        <li data-why="The column 3, minus 1 is also an eigenvector: the matrix sends it to the zero vector, which is 0 times the column. So there are two directions of eigenvectors, not one.">Only that it has exactly one eigenvector, the vector {m:col(1, 3)} with eigenvalue 10, and no others at all</li>
+      </ul>
+      <ol class="ladder"><li>A zero determinant means that {m:0} is an eigenvalue.</li><li>Find an eigenvector for {m:0}, then use the trace to find the other eigenvalue.</li></ol>
+      <div class="solution"><p>{m:x+3y=0} gives {m:col(3, -1)} for the eigenvalue {m:0}: {m:A col(3, -1)=col(0, 0)}. The trace is {m:10}, so the other eigenvalue is {m:10}, and {m:A col(1, 3)=col(10, 30)=10 col(1, 3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3, 4;4, 3;3 or 4;4 or 3" data-mode="value">
+      <p class="qtext">Find the eigenvalues of {m:mat(5, -2; 1, 2)}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The trace is {m:5+2} and the determinant is {m:5*2-(-2)*1}.</li><li>{m:lambda^2-7 lambda+12=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3, -4;-4, -3;-3 or -4;-4 or -3">You gave each root the sign it has inside its bracket. {m:(lambda-3)(lambda-4)=0} means {m:lambda=3} or {m:lambda=4}, not {m:-3} and {m:-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda^2-7 lambda+12=(lambda-3)(lambda-4)=0}, so {m:lambda=3} or {m:lambda=4}.</p></div>
+    </div>
+    <div class="q" data-answers="2 | 1;4 | 2;6 | 3;8 | 4;10 | 5;12 | 6;14 | 7;16 | 8;18 | 9;20 | 10;22 | 11;24 | 12;-2 | -1;-4 | -2;-6 | -3;-8 | -4;-10 | -5;-12 | -6;-14 | -7;-16 | -8;-18 | -9;-20 | -10;-22 | -11;-24 | -12;1 | 1/2;-1 | -1/2;3 | 3/2;-3 | -3/2;5 | 5/2;-5 | -5/2;2/3 | 1/3;-2/3 | -1/3;4/3 | 2/3;-4/3 | -2/3;8/3 | 4/3;-8/3 | -4/3;1/2 | 1/4;-1/2 | -1/4;3/2 | 3/4;-3/2 | -3/4" data-mode="matrix" data-rows="2" data-cols="1">
+      <p class="qtext">The matrix {m:mat(5, -2; 1, 2)} has the eigenvalue {m:4}. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-4I=mat(1, -2; 1, -2)}.</li><li>The equation is {m:x-2y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 2">You took the numbers of the equation {m:x-2y=0}, {m:(1, 2)}, as the vector. They do not satisfy it: {m:1-2*2=-3}. The equation gives {m:x=2y}, so the vector is {m:(2, 1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-2y=0} gives {m:x=2y}. Put {m:y=1}: {m:v=col(2, 1)}. Check: {m:A col(2, 1)=col(10-2, 2+2)=col(8, 4)=4 col(2, 1)}.</p></div>
+    </div>
+    <div class="q" data-answers="-30" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix has the eigenvalues {m:-2}, {m:3} and {m:5}. Find its determinant. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is the product of the eigenvalues.</li><li>{m:(-2)*3*5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You added the eigenvalues, {m:-2+3+5=6}, which is the trace. The determinant is their <em>product</em>: {m:(-2)*3*5=-30}.</li>
+      </ul>
+      <div class="solution"><p>{m:det A=(-2)*3*5=-30}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">{m:A} has the eigenvalues {m:3} and {m:6}. Find the larger eigenvalue of {m:2A-I}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(2A-I)v=2A v-v}.</li><li>If {m:A v=lambda v}, this is {m:(2 lambda-1)v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You forgot to take away the {m:I}. The eigenvalue of {m:2A-I} for {m:lambda=6} is {m:2*6-1=11}, not {m:2*6=12}.</li>
+        <li data-if="10">You took the 1 away before doubling, {m:2(6-1)=10}. The matrix is {m:2A-I}, so double first and then take away 1: {m:2*6-1=11}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2A-I)v=(2 lambda-1)v}, so the eigenvalues are {m:2*3-1=5} and {m:2*6-1=11}. The larger is {m:11}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:mat(2, 4; 3, 1)} has the eigenvector {m:col(1, -1)} with the eigenvalue {m:-2}. Which of these is also an eigenvector with the eigenvalue {m:-2}?</p>
+      <ul class="options">
+        <li data-correct>{m:col(5, -5)}</li>
+        <li data-why="The matrix sends the column minus 5, 10 to 30, minus 5, which is not a multiple of minus 5, 10. The entries of an eigenvector for this eigenvalue must be equal in size and opposite in sign.">{m:col(-5, 10)}</li>
+        <li data-why="The matrix sends the column 10, minus 9 to minus 16, 21, which is not a multiple of 10, minus 9. Changing one entry of an eigenvector does not give another one: it must be a multiple of 1, minus 1.">{m:col(10, -9)}</li>
+      </ul>
+      <ol class="ladder"><li>An eigenvector for the same eigenvalue is a non-zero multiple of the first.</li><li>Is each option a multiple of {m:col(1, -1)}?</li></ol>
+      <div class="solution"><p>{m:col(5, -5)=5 col(1, -1)}, a non-zero multiple of the eigenvector. Check: {m:mat(2, 4; 3, 1) col(5, -5)=col(10-20, 15-5)=col(-10, 10)=-2 col(5, -5)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the largest eigenvalue of {m:mat(1, 9, 3; 0, 4, 5; 0, 0, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>Look at the zeros below the main diagonal.</li><li>The eigenvalues are the diagonal entries.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You gave 9, the largest entry in the matrix. The eigenvalues are the entries on the main diagonal, {m:1}, {m:4} and {m:2}, so the largest is {m:4}.</li>
+      </ul>
+      <div class="solution"><p>The matrix is triangular, so the eigenvalues are {m:1}, {m:4} and {m:2}. The largest is {m:4}.</p></div>
+    </div>
+    <div class="q" data-answers="1 | -1 | 0;2 | -2 | 0;3 | -3 | 0;4 | -4 | 0;5 | -5 | 0;6 | -6 | 0;7 | -7 | 0;8 | -8 | 0;9 | -9 | 0;10 | -10 | 0;11 | -11 | 0;12 | -12 | 0;-1 | 1 | 0;-2 | 2 | 0;-3 | 3 | 0;-4 | 4 | 0;-5 | 5 | 0;-6 | 6 | 0;-7 | 7 | 0;-8 | 8 | 0;-9 | 9 | 0;-10 | 10 | 0;-11 | 11 | 0;-12 | 12 | 0;1/2 | -1/2 | 0;-1/2 | 1/2 | 0;3/2 | -3/2 | 0;-3/2 | 3/2 | 0;5/2 | -5/2 | 0;-5/2 | 5/2 | 0;1/3 | -1/3 | 0;-1/3 | 1/3 | 0;2/3 | -2/3 | 0;-2/3 | 2/3 | 0;4/3 | -4/3 | 0;-4/3 | 4/3 | 0;1/4 | -1/4 | 0;-1/4 | 1/4 | 0;3/4 | -3/4 | 0;-3/4 | 3/4 | 0" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A=mat(3, 2, 0; 2, 3, 0; 0, 0, 5)} has the eigenvalue {m:1}. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-I=mat(2, 2, 0; 2, 2, 0; 0, 0, 4)}.</li><li>The equations are {m:2x+2y=0} and {m:4z=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 1 | 0">That is an eigenvector, but for the eigenvalue 5, not 1: {m:A col(1, 1, 0)=col(5, 5, 0)}. For the eigenvalue 1 the equation {m:2x+2y=0} needs {m:y=-x}, so the vector is {m:(1, -1, 0)}.</li>
+      </ul>
+      <div class="solution"><p>{m:4z=0} gives {m:z=0}, and {m:2x+2y=0} gives {m:y=-x}. Put {m:x=1}: {m:v=col(1, -1, 0)}. Check: {m:A col(1, -1, 0)=col(3-2, 2-3, 0)=col(1, -1, 0)}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many real eigenvalues does {m:mat(2, -5; 1, -2)} have? Type only the number.</p>
+      <ol class="ladder"><li>The trace is {m:2+(-2)} and the determinant is {m:2*(-2)-(-5)*1}.</li><li>The characteristic equation is {m:lambda^2+1=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You solved {m:lambda^2+1=0} as {m:lambda=plusminus 1}. But {m:lambda^2=-1} has no real solution, because a real number squared is never negative. The eigenvalues are {m:plusminus i}, so there are 0 real ones.</li>
+      </ul>
+      <div class="solution"><p>{m:lambda^2-0*lambda+1=0}, so {m:lambda^2=-1}, which has no real solution. The eigenvalues are {m:i} and {m:-i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Where a question says &ldquo;show that&rdquo;, every step must be written down.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>Let {m:A=mat(2, 3; 1, 4)}.</p>
+    <div class="q" data-answers="1, 5;5, 1;1 or 5;5 or 1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the eigenvalues of {m:A}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The trace is {m:2+4} and the determinant is {m:2*4-3*1}.</li><li>The characteristic equation is {m:lambda^2-6 lambda+5=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1, -5;-5, -1;-1 or -5;-5 or -1">You gave each root the sign it has inside its bracket. {m:(lambda-1)(lambda-5)=0} means {m:lambda=1} or {m:lambda=5}, not {m:-1} and {m:-5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:dmat(2-lambda, 3; 1, 4-lambda)=(2-lambda)(4-lambda)-3=lambda^2-6 lambda+5=(lambda-1)(lambda-5)}, so {m:lambda=1} or {m:lambda=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for forming {m:det(A-lambda I)=0}, or finding the trace {m:6} and the determinant {m:5}</li><li><b>A1</b> for {m:lambda^2-6 lambda+5=0}</li><li><b>A1</b> for {m:lambda=1} and {m:lambda=5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3 | -1;6 | -2;9 | -3;12 | -4;15 | -5;18 | -6;21 | -7;24 | -8;27 | -9;30 | -10;33 | -11;36 | -12;-3 | 1;-6 | 2;-9 | 3;-12 | 4;-15 | 5;-18 | 6;-21 | 7;-24 | 8;-27 | 9;-30 | 10;-33 | 11;-36 | 12;3/2 | -1/2;-3/2 | 1/2;9/2 | -3/2;-9/2 | 3/2;15/2 | -5/2;-15/2 | 5/2;1 | -1/3;-1 | 1/3;2 | -2/3;-2 | 2/3;4 | -4/3;-4 | 4/3;3/4 | -1/4;-3/4 | 1/4;9/4 | -3/4;-9/4 | 3/4" data-mode="matrix" data-rows="2" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find an eigenvector of {m:A} for the smaller eigenvalue. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-I=mat(1, 3; 1, 3)}.</li><li>The equation is {m:x+3y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 3">You took the numbers of the equation {m:x+3y=0}, {m:(1, 3)}, as the vector. They do not satisfy it: {m:1+3*3=10}. The equation gives {m:x=-3y}, so the vector is {m:(3, -1)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x+3y=0} gives {m:x=-3y}. Put {m:y=-1}: {m:v=col(3, -1)}. Check: {m:A col(3, -1)=col(6-3, 3-4)=col(3, -1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A-I} and the equation {m:x+3y=0}</li><li><b>A1</b> for {m:col(3, -1)}, or a multiple of it</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1 | 1;2 | 2;3 | 3;4 | 4;5 | 5;6 | 6;7 | 7;8 | 8;9 | 9;10 | 10;11 | 11;12 | 12;-1 | -1;-2 | -2;-3 | -3;-4 | -4;-5 | -5;-6 | -6;-7 | -7;-8 | -8;-9 | -9;-10 | -10;-11 | -11;-12 | -12;1/2 | 1/2;-1/2 | -1/2;3/2 | 3/2;-3/2 | -3/2;5/2 | 5/2;-5/2 | -5/2;1/3 | 1/3;-1/3 | -1/3;2/3 | 2/3;-2/3 | -2/3;4/3 | 4/3;-4/3 | -4/3;1/4 | 1/4;-1/4 | -1/4;3/4 | 3/4;-3/4 | -3/4" data-mode="matrix" data-rows="2" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find an eigenvector of {m:A} for the larger eigenvalue. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:A-5I=mat(-3, 3; 1, -1)}.</li><li>The equation is {m:-x+y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | -1">You turned {m:-x+y=0} into {m:y=-x}. It says {m:y=x}. Check: {m:A col(1, -1)=col(-1, -3)}, which is not a multiple of {m:col(1, -1)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:-x+y=0} gives {m:y=x}, so {m:v=col(1, 1)}. Check: {m:A col(1, 1)=col(5, 5)=5 col(1, 1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A-5I} and the equation {m:y=x}</li><li><b>A1</b> for {m:col(1, 1)}, or a multiple of it</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="125" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The point {m:(1, 1)} is sent by {m:A^3} to the point {m:(k, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(1, 1)} is an eigenvector of {m:A}. What happens each time {m:A} is applied?</li><li>It is multiplied by the eigenvalue, {m:5}, each time.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You multiplied {m:5} by 3, but {m:A} is applied three times, so the vector is multiplied by {m:5} three times: {m:5^3=125}, not {m:3*5=15}.</li>
+        <li data-if="5">That is the effect of applying {m:A} once. {m:A^3} applies it three times, so the eigenvalue is cubed: {m:5^3=125}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A col(1, 1)=5 col(1, 1)}, so {m:A^3 col(1, 1)=5^3 col(1, 1)=125 col(1, 1)}. So {m:k=125}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:A col(1, 1)=5 col(1, 1)}</li><li><b>M1</b> for {m:A^3 v=5^3 v}</li><li><b>A1</b> for {m:k=125}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>Let {m:M=mat(1, 2, 2; 2, 1, 2; 2, -2, 1)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:1} is an eigenvalue of {m:M}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>An eigenvalue means {m:det(M-lambda I)=0}.</li><li>Find {m:M-I} and expand its determinant.</li></ol>
+      <div class="solution">
+        <p>{m:M-I=mat(0, 2, 2; 2, 0, 2; 2, -2, 0)}. Expanding along row 1: {m:dmat(0, 2, 2; 2, 0, 2; 2, -2, 0)=0-2(0-4)+2(-4-0)=8-8=0}. The determinant is zero, so {m:1} is an eigenvalue.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:M-I} with {m:1} taken from each diagonal entry</li><li><b>M1</b> for expanding the determinant: {m:0-2(-4)+2(-4)}</li><li><b>A1</b> for the value {m:0}, and the conclusion</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Given that {m:3} is also an eigenvalue of {m:M}, use the trace to find the third eigenvalue. Type only the number.</p>
+      <ol class="ladder"><li>The three eigenvalues add up to the trace.</li><li>The trace is {m:1+1+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You took away only the {m:3}: {m:3-3=0}. The two known eigenvalues, {m:1} and {m:3}, must both be taken away from the trace: {m:3-1-3=-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>The trace is {m:1+1+1=3}, so {m:1+3+x=3} and {m:x=-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the trace {m:3} equal to the sum of the eigenvalues</li><li><b>A1</b> for {m:-1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1 | 1 | 0;2 | 2 | 0;3 | 3 | 0;4 | 4 | 0;5 | 5 | 0;6 | 6 | 0;7 | 7 | 0;8 | 8 | 0;9 | 9 | 0;10 | 10 | 0;11 | 11 | 0;12 | 12 | 0;-1 | -1 | 0;-2 | -2 | 0;-3 | -3 | 0;-4 | -4 | 0;-5 | -5 | 0;-6 | -6 | 0;-7 | -7 | 0;-8 | -8 | 0;-9 | -9 | 0;-10 | -10 | 0;-11 | -11 | 0;-12 | -12 | 0;1/2 | 1/2 | 0;-1/2 | -1/2 | 0;3/2 | 3/2 | 0;-3/2 | -3/2 | 0;5/2 | 5/2 | 0;-5/2 | -5/2 | 0;1/3 | 1/3 | 0;-1/3 | -1/3 | 0;2/3 | 2/3 | 0;-2/3 | -2/3 | 0;4/3 | 4/3 | 0;-4/3 | -4/3 | 0;1/4 | 1/4 | 0;-1/4 | -1/4 | 0;3/4 | 3/4 | 0;-3/4 | -3/4 | 0" data-mode="matrix" data-rows="3" data-cols="1" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find an eigenvector of {m:M} for the eigenvalue {m:3}. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:M-3I=mat(-2, 2, 2; 2, -2, 2; 2, -2, -2)}.</li><li>Divide each row by 2 and add the first two equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 1 | 1">You assumed the vector with all entries equal, as for a matrix whose rows all add to the same number. Here {m:M col(1, 1, 1)=col(5, 5, 1)}, which is not a multiple of {m:col(1, 1, 1)}. Adding {m:-x+y+z=0} and {m:x-y+z=0} gives {m:z=0}, and then {m:y=x}.</li>
+      </ul>
+      <div class="solution">
+        <p>The equations are {m:-x+y+z=0}, {m:x-y+z=0} and {m:x-y-z=0}. Adding the first two gives {m:2z=0}, so {m:z=0}, and then {m:y=x}. Put {m:x=1}: {m:v=col(1, 1, 0)}. Check: {m:M col(1, 1, 0)=col(3, 3, 0)=3 col(1, 1, 0)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the equations from {m:(M-3I)v=0}</li><li><b>M1</b> for eliminating to find {m:z=0} and {m:y=x}</li><li><b>A1</b> for {m:col(1, 1, 0)}, or a multiple of it</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find {m:det M}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant is the product of the eigenvalues.</li><li>The eigenvalues are {m:1}, {m:3} and {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the trace, 3, which is the sum of the eigenvalues. The determinant is their <em>product</em>: {m:1*3*(-1)=-3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:det M=1*3*(-1)=-3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product of the three eigenvalues</li><li><b>A1</b> for {m:-3}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>The matrix {m:B=mat(a, b; c, d)} has the eigenvalue {m:4} with the eigenvector {m:col(1, 2)}, and the eigenvalue {m:1} with the eigenvector {m:col(1, 1)}.</p>
+    <div class="q" data-answers="-2, 3" data-mode="matrix" data-rows="1" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the top row {m:(a, b)} of {m:B}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:B col(1, 2)=col(a+2b, c+2d)=4 col(1, 2)}.</li><li>The first entries give {m:a+2b=4}. The eigenvector {m:col(1, 1)} gives {m:a+b=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4, 1">You wrote the two eigenvalues. The top row comes from {m:a+2b=4} and {m:a+b=1}: subtracting gives {m:b=3}, and then {m:a=1-3=-2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a+2b=4} and {m:a+b=1}. Subtract: {m:b=3}. Then {m:a=1-3=-2}. The top row is {m:(-2, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a+2b=4} and {m:a+b=1}</li><li><b>A1</b> for {m:a=-2} and {m:b=3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-6, 7" data-mode="matrix" data-rows="1" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the bottom row {m:(c, d)} of {m:B}. Type it in the grid.</p>
+      <ol class="ladder"><li>The second entries give {m:c+2d=8}.</li><li>The eigenvector {m:col(1, 1)} gives {m:c+d=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6, 7">You lost the sign of {m:c}. {m:c+d=1} with {m:d=7} gives {m:c=1-7=-6}, not {m:6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:c+2d=8} and {m:c+d=1}. Subtract: {m:d=7}. Then {m:c=1-7=-6}. The bottom row is {m:(-6, 7)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:c+2d=8} and {m:c+d=1}</li><li><b>A1</b> for {m:c=-6} and {m:d=7}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4, -2;-2, 4;4 or -2;-2 or 4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the eigenvalues of {m:B^2-3B}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>If {m:B v=lambda v}, then {m:(B^2-3B)v=(lambda^2-3 lambda)v}.</li><li>Put {m:lambda=4} and then {m:lambda=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16, 1;1, 16;16 or 1;1 or 16">You squared the eigenvalues but left out the {m:-3B}. For {m:B^2-3B} the eigenvalues are {m:lambda^2-3 lambda}: {m:16-12=4} and {m:1-3=-2}, not {m:16} and {m:1}.</li>
+      </ul>
+      <div class="solution">
+        <p>For {m:lambda=4}: {m:16-12=4}. For {m:lambda=1}: {m:1-3=-2}. The eigenvalues are {m:4} and {m:-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:lambda^2-3 lambda}</li><li><b>A1</b> for {m:4}</li><li><b>A1</b> for {m:-2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:B} has an inverse, and that {m:col(1, 2)} is an eigenvector of {m:B^-1} with the eigenvalue {m:frac(1, 4)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:det B}, using {m:B=mat(-2, 3; -6, 7)}.</li><li>Multiply {m:B col(1, 2)=4 col(1, 2)} by {m:B^-1}.</li></ol>
+      <div class="solution">
+        <p>{m:det B=-14+18=4}, which is not zero, so {m:B} has an inverse. Multiply {m:B v=4v} by {m:B^-1}: {m:v=4 B^-1 v}, so {m:B^-1 v=frac(1, 4) v}, with {m:v=col(1, 2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:det B=4}, not zero, so {m:B} has an inverse</li><li><b>M1</b> for multiplying {m:B v=4v} by {m:B^-1}</li><li><b>A1</b> for {m:B^-1 v=frac(1, 4) v}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>The matrix {m:T=mat(3, -1; -1, 3)} represents a transformation of the plane.</p>
+    <div class="q" data-answers="2, 4;4, 2;2 or 4;4 or 2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the eigenvalues of {m:T}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The trace is {m:3+3} and the determinant is {m:9-1}.</li><li>The characteristic equation is {m:lambda^2-6 lambda+8=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6, 8;8, 6;6 or 8;8 or 6">You gave the trace, 6, and the determinant, 8. They are the numbers in the characteristic equation {m:lambda^2-6 lambda+8=0}, not its roots. The roots are {m:2} and {m:4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:dmat(3-lambda, -1; -1, 3-lambda)=(3-lambda)^2-1=lambda^2-6 lambda+8=(lambda-2)(lambda-4)}, so {m:lambda=2} or {m:lambda=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for forming {m:det(T-lambda I)=0}</li><li><b>A1</b> for {m:lambda^2-6 lambda+8=0}</li><li><b>A1</b> for {m:lambda=2} and {m:lambda=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1 | -1;2 | -2;3 | -3;4 | -4;5 | -5;6 | -6;7 | -7;8 | -8;9 | -9;10 | -10;11 | -11;12 | -12;-1 | 1;-2 | 2;-3 | 3;-4 | 4;-5 | 5;-6 | 6;-7 | 7;-8 | 8;-9 | 9;-10 | 10;-11 | 11;-12 | 12;1/2 | -1/2;-1/2 | 1/2;3/2 | -3/2;-3/2 | 3/2;5/2 | -5/2;-5/2 | 5/2;1/3 | -1/3;-1/3 | 1/3;2/3 | -2/3;-2/3 | 2/3;4/3 | -4/3;-4/3 | 4/3;1/4 | -1/4;-1/4 | 1/4;3/4 | -3/4;-3/4 | 3/4" data-mode="matrix" data-rows="2" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find an eigenvector of {m:T} for the eigenvalue {m:4}. Type it in the grid (any non-zero multiple is accepted).</p>
+      <ol class="ladder"><li>{m:T-4I=mat(-1, -1; -1, -1)}.</li><li>The equation is {m:-x-y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 1">That is an eigenvector, but for the eigenvalue 2, not 4: {m:T col(1, 1)=col(2, 2)}. For the eigenvalue 4 the equation {m:-x-y=0} needs {m:y=-x}, so the vector is {m:(1, -1)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:-x-y=0} gives {m:y=-x}, so {m:v=col(1, -1)}. Check: {m:T col(1, -1)=col(4, -4)=4 col(1, -1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T-4I} and the equation {m:y=-x}</li><li><b>A1</b> for {m:col(1, -1)}, or a multiple of it</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The line {m:y=x} is invariant under {m:T}. A point on it is sent to a point {m:k} times as far from the origin. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Take the point {m:(1, 1)} on the line.</li><li>Work out {m:T col(1, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the factor along the other invariant line, {m:y=-x}. For {m:y=x}: {m:T col(1, 1)=col(3-1, -1+3)=col(2, 2)}, which is {m:2} times the point.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T col(1, 1)=col(3-1, -1+3)=col(2, 2)=2 col(1, 1)}, so {m:k=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T col(1, 1)=col(2, 2)}</li><li><b>A1</b> for {m:k=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] A triangle of area {m:5} is transformed by {m:T}. Find the area of its image. Type only the number.</p>
+      <ol class="ladder"><li>The area scale factor is the size of the determinant.</li><li>The determinant is also the product of the eigenvalues.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You multiplied the area by one eigenvalue, {m:2}, which only stretches along one invariant line. The area scale factor is the determinant {m:2*4=8}, so the area is {m:5*8=40}.</li>
+        <li data-if="20">You multiplied the area by one eigenvalue, {m:4}, which only stretches along one invariant line. The area scale factor is the determinant {m:2*4=8}, so the area is {m:5*8=40}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:det T=9-1=8=2*4}. The area scale factor is {m:8}, so the image has area {m:5*8=40}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the area scale factor being the size of the determinant</li><li><b>A1</b> for {m:det T=8}</li><li><b>A1</b> for {m:40}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the determinant is set to zero.</b> An eigenvector is a non-zero vector that {m:A-lambda I} sends to zero. A matrix with an inverse sends only the zero vector to zero, so {m:A-lambda I} must have no inverse. That is exactly the statement that its determinant is zero.</li>
+      <li><b>Why the equations for an eigenvector say the same thing.</b> The determinant of {m:A-lambda I} is zero, so for a 2 by 2 matrix its two rows are multiples of each other. Two equations that are multiples of each other are one equation, and one equation in two unknowns fixes only the ratio, which is the direction. That is why the eigenvector can be scaled.</li>
+      <li><b>Why the trace is the sum and the determinant is the product.</b> {m:det(A-lambda I)=lambda^2-(trace) lambda+det A} for a 2 by 2 matrix, and a quadratic with roots {m:p} and {m:q} is {m:lambda^2-(p+q) lambda+p q}. Comparing the two gives both facts.</li>
+      <li><b>Why {m:A^2}, {m:A^-1} and {m:A+kI} keep the eigenvectors.</b> Applying a matrix to {m:v} only multiplies it by a number, so applying it again multiplies by that number again, and the inverse undoes the multiplication. Adding {m:k I} adds {m:k v}, which is another copy of {m:v}.</li>
+      <li><b>Why a triangular matrix shows its eigenvalues.</b> Expanding {m:det(A-lambda I)} down the column with the zeros leaves a product of the diagonal entries each with {m:lambda} taken away.</li>
+      <li><b>Why a real matrix can have no real eigenvalues.</b> A rotation turns every vector. No non-zero vector stays on its line, so there is no real number {m:lambda} with {m:A v=lambda v}. The characteristic equation has complex roots instead.</li>
+      <li><b>Why this leads to diagonalisation.</b> If a 2 by 2 matrix has two eigenvector directions, you can draw new axes along them. On those axes the matrix does nothing but stretch each axis by its eigenvalue. The next topic turns that picture into a way to find high powers of a matrix.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Taking {m:lambda} away from every entry of the matrix. Only the entries on the main diagonal lose {m:lambda}.</li>
+      <li>Giving the roots of the characteristic equation the sign they have in the brackets. {m:(lambda-3)(lambda+1)=0} gives {m:lambda=3} and {m:lambda=-1}.</li>
+      <li>Calling the zero vector an eigenvector, or saying a matrix has no eigenvectors because its determinant is zero. An eigenvalue of zero is allowed. A zero eigenvector is not.</li>
+      <li>Turning the equation round the wrong way when finding a vector, such as reading {m:2x-y=0} as {m:x=2y}. Always check your vector: {m:A v} should be {m:lambda} times {m:v}.</li>
+      <li>Reading the coefficients of the equation as the entries of the eigenvector. The vector is a <em>solution</em> of the equation, not a copy of its numbers.</li>
+      <li>Believing that a repeated eigenvalue always has a whole plane (or every direction) of eigenvectors. A shear has a repeated eigenvalue and only one direction.</li>
+      <li>Believing that a triangular matrix has its eigenvalues on the diagonal, and then using that for a matrix that is not triangular.</li>
+      <li>Giving the trace when the question asks for the product of the eigenvalues, or the other way round.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="eigenvalues-eigenvectors">
+      <li><label><input type="checkbox"> test whether a vector is an eigenvector of a matrix, and find its eigenvalue</label></li>
+      <li><label><input type="checkbox"> form the characteristic equation {m:det(A-lambda I)=0}, and solve it for the eigenvalues of a 2 by 2 matrix, using the trace and determinant as a check</label></li>
+      <li><label><input type="checkbox"> find an eigenvector for each eigenvalue of a 2 by 2 matrix, and say why any non-zero multiple of it will do</label></li>
+      <li><label><input type="checkbox"> say what a repeated eigenvalue, a zero eigenvalue and complex eigenvalues mean for the eigenvectors and for the transformation</label></li>
+      <li><label><input type="checkbox"> find the eigenvalues and eigenvectors of a 3 by 3 matrix, using the factor theorem, the trace and the determinant</label></li>
+      <li><label><input type="checkbox"> use eigenvalues to find the eigenvalues of {m:A^2}, {m:A^-1}, {m:A+kI} and a polynomial in {m:A}, and to say whether {m:A} has an inverse</label></li>
+      <li><label><input type="checkbox"> build a matrix, or find an unknown entry, from given eigenvalues and eigenvectors</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
