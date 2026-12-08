@@ -92,11 +92,11 @@ const T = (n) => integrate((x) => Math.tan(x) ** n, 0, PI / 4); // tan^n, 0 to p
 const U = (n) => integrate((x) => Math.tan(x) ** n, 0, PI / 3); // tan^n, 0 to pi/3
 const K = (n) => integrate((x) => Math.tan(x) ** n, 0, PI / 6); // tan^n, 0 to pi/6
 const V = (n) => integrate((x) => x ** n * exp(-2 * x), 0, 1); // x^n e^(-2x), 0 to 1
-const B = (n) => integrate((x) => ln(x) ** n / (x * x * x), 1, e); // (ln x)^n / x^3, 1 to e
+const B = (n) => integrate((x) => ln(x) ** n / x ** 4, 1, e); // (ln x)^n / x^4, 1 to e
 const W = (n, k) => integrate((x) => x ** n * exp(k * x), 0, 1); // x^n e^(kx), 0 to 1
 const factorial = (n) => (n <= 1 ? 1 : n * factorial(n - 1));
 const invE = exp(-1);
-const invESquared = exp(-2);
+const invECubed = exp(-3);
 
 // ---- a small calculator for typed answers: numbers, e, pi, ln, sqrt, n, x, + - * / ^ and implied multiplication ----
 const FUNCTIONS = { ln: Math.log, sqrt: Math.sqrt };
@@ -264,8 +264,8 @@ number(EXAM, 'to find {m:C_9}', C(9), 'value', { '256/567': (PI / 18) / C(10) })
 number(EXAM, 'find {m:K_2} to 3 decimal places', K(2), 'value', { '0.577': Math.tan(PI / 6) });
 number(EXAM, 'Find {m:K_4} to 4 decimal places', K(4), 'value', { '0.1387': Math.tan(PI / 6) ** 3 - K(2) });
 number(EXAM, 'find {m:K_3} to 3 decimal places', K(3), 'value', { '0.356': 1 / 2 - K(1) });
-number(EXAM, 'Find {m:B_0} to 3 decimal places', B(0), 'value', { '0.865': 1 - invESquared });
-number(EXAM, 'find {m:B_2} to 3 decimal places', B(2), 'value', { '0.229': 2 * B(1) - invESquared / 2 });
+number(EXAM, 'Find {m:B_0} to 3 decimal places', B(0), 'value', { '0.950': 1 - invECubed });
+number(EXAM, 'find {m:B_2} to 3 decimal places', B(2), 'value', { '0.161': 2 * B(1) - invECubed / 3 });
 
 // ---- multiple choice: the claims each option makes, in the order the page lists them (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -324,7 +324,7 @@ test('the exact values in the worked examples agree with numerical integration',
     ['U_1 = ln 2', U(1), ln(2)], ['U_3 = 3/2 - ln 2', U(3), 3 / 2 - ln(2)],
     ['K_0 = pi/6', K(0), PI / 6], ['K_1 = ln(2/sqrt3)', K(1), ln(2 / sqrt3)], ['K_2 = 1/sqrt3 - pi/6', K(2), 1 / sqrt3 - PI / 6],
     ['V_0 = (1 - e^-2)/2', V(0), (1 - exp(-2)) / 2], ['V_1 = (1 - 3e^-2)/4', V(1), (1 - 3 * exp(-2)) / 4], ['V_2 = (1 - 5e^-2)/4', V(2), (1 - 5 * exp(-2)) / 4], ['V_3 = (3 - 19e^-2)/8', V(3), (3 - 19 * exp(-2)) / 8],
-    ['B_0 = 1/2 - e^-2/2', B(0), 0.5 - invESquared / 2], ['B_1 = 1/4 - 3e^-2/4', B(1), 0.25 - 0.75 * invESquared], ['B_2 = 1/4 - 5e^-2/4', B(2), 0.25 - 1.25 * invESquared],
+    ['B_0 = 1/3 - e^-3/3', B(0), 1 / 3 - invECubed / 3], ['B_1 = 1/9 - 4e^-3/9', B(1), 1 / 9 - (4 / 9) * invECubed], ['B_2 = 2/27 - 17e^-3/27', B(2), 2 / 27 - (17 / 27) * invECubed],
     ['C_8 = 35pi/256', C(8), 35 * PI / 256], ['C_10 = 63pi/512', C(10), 63 * PI / 512], ['C_9 = 128/315', C(9), 128 / 315],
   ];
   for (const [name, found, stated] of printed) assert.ok(close(found, stated, 1e-9), `${name}: numerical ${found}, stated ${stated}`);
@@ -356,7 +356,7 @@ test('every reduction formula the page states is true for several values of n', 
   eachN(2, 10, (n) => assert.ok(close(U(n), (sqrt3 ** (n - 1)) / (n - 1) - U(n - 2)), `U_n at ${n}`));
   eachN(2, 10, (n) => assert.ok(close(K(n), (1 / sqrt3) ** (n - 1) / (n - 1) - K(n - 2)), `K_n at ${n}`));
   eachN(1, 6, (n) => assert.ok(close(V(n), (n / 2) * V(n - 1) - exp(-2) / 2), `V_n at ${n}`));
-  eachN(1, 6, (n) => assert.ok(close(B(n), (n / 2) * B(n - 1) - invESquared / 2), `B_n at ${n}`));
+  eachN(1, 6, (n) => assert.ok(close(B(n), (n / 3) * B(n - 1) - invECubed / 3), `B_n at ${n}`));
   // the indefinite cos formula, tested between 0 and 0.8
   const upTo = 0.8;
   const cosUpTo = (n) => integrate((x) => Math.cos(x) ** n, 0, upTo);
@@ -387,7 +387,7 @@ test('the proof questions and exam show-that parts are true: tested with numbers
   // prove it 4: the bounds on T_n
   for (let n = 2; n <= 14; n += 1) assert.ok(1 / (2 * (n + 1)) < T(n) && T(n) < 1 / (2 * (n - 1)), `bounds at ${n}`);
   // exam Q4(d): B_n < n!
-  for (let n = 0; n <= 12; n += 1) assert.ok(B(n) < factorial(n) / 2 ** (n + 1), `B_${n} < ${n}! / 2^${n + 1}`);
+  for (let n = 0; n <= 12; n += 1) assert.ok(B(n) < factorial(n) / 3 ** (n + 1), `B_${n} < ${n}! / 3^${n + 1}`);
   // exam Q2(d): C_n C_(n+1) = pi / (2(n+1)) with n = 9
   assert.ok(close(C(9) * C(10), PI / 20));
   // exam Q2(c): the volume is pi times C_10
@@ -563,6 +563,22 @@ test('the exam-style questions have four ten-mark questions, each part with a ma
   }
   for (const part of examParts) assert.ok(part.block.includes('class="markscheme"'), `${readableText(part).slice(0, 60)}: an exam part has a mark scheme`);
   for (const part of QUESTIONS.filter((question) => question.heading === 'Check your knowledge: prove it')) assert.ok(part.block.includes('class="markscheme"'), 'a proof has a mark scheme');
+});
+
+test('no two families of integrals on the page are the same, and the exam questions use four different ones', () => {
+  const families = [...SOURCE.matchAll(/\{m:([A-Z])_n=(int\([^)]*\) [^}]*?) dx\}/g)].map((found) => ({
+    letter: found[1],
+    integrand: found[2].replace(/\s+/g, ''),
+    at: found.index,
+  }));
+  assert.ok(families.length >= 14, `found the integral families (${families.length})`);
+  const examStart = SOURCE.indexOf('<section class="exam-section">');
+  const exam = families.filter((family) => family.at > examStart);
+  assert.equal(exam.length, 4, 'four exam families');
+  assert.equal(new Set(exam.map((family) => family.letter)).size, 4, 'four different letters in the exam');
+  const everythingElse = new Set(families.filter((family) => family.at < examStart).map((family) => family.integrand));
+  for (const family of exam) assert.ok(!everythingElse.has(family.integrand), `exam family ${family.letter}_n is not a family used earlier: ${family.integrand}`);
+  assert.equal(new Set(exam.map((family) => family.integrand)).size, 4, 'four different integrands in the exam');
 });
 
 test('each letter keeps one meaning where two meanings would clash', () => {

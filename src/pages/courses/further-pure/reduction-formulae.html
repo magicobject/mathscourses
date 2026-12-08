@@ -608,7 +608,7 @@
       <ol class="ladder"><li>{m:T_5=frac(1, 4)-T_3}.</li><li>Take away {m:frac(1, 2)} and add {m:frac(1, 2)ln 2}.</li></ol>
       <ul class="wrong">
         <li data-if="3/4-(1/2)ln2;3/4-ln2/2;0.75-0.5ln2">You added {m:T_3} instead of subtracting it: {m:frac(1, 4)+frac(1, 2)-frac(1, 2)ln 2=frac(3, 4)-frac(1, 2)ln 2}, which is 0.403, bigger than {m:T_3}. The formula has a minus sign, so {m:T_5=frac(1, 2)ln 2-frac(1, 4)}.</li>
-        <li data-if="1/2ln2-1/4">The checker will not take <span class="typed">1/2ln2</span>, because it could mean half of {m:ln 2} or {m:frac(1, 2 ln 2)}. Read as {m:frac(1, 2 ln 2)}, your answer would be {m:frac(1, 2 ln 2)-frac(1, 4)=0.4713}, not {m:T_5}. Type <span class="typed">(ln2)/2-1/4</span> to mean half of {m:ln 2}.</li>
+        <li data-if="1/2ln2-1/4">Typed as <span class="typed">1/2ln2</span> this can be read as <span class="typed">1/(2 ln 2)</span>, which would give {m:frac(1, 2 ln 2)-frac(1, 4)=0.4713}, not {m:T_5}. Type <span class="typed">(ln2)/2-1/4</span> to mean half of {m:ln 2}.</li>
         <li data-if="(1/2)ln2-3/10;ln2/2-3/10;0.5ln2-0.3">You used {m:frac(1, 5)} for the boundary term. It is {m:frac(1, n-1)=frac(1, 4)}, not {m:frac(1, n)}. With {m:frac(1, 5)} you get {m:frac(1, 5)-frac(1, 2)+frac(1, 2)ln 2=frac(1, 2)ln 2-frac(3, 10)}.</li>
       </ul>
       <div class="solution"><p>{m:T_5=frac(1, 4)-(frac(1, 2)-frac(1, 2)ln 2)=frac(1, 2)ln 2-frac(1, 4)}, about {m:0.097}.</p></div>
@@ -1071,43 +1071,43 @@
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
-    <p>For integers {m:n>=0}, let {m:B_n=int(1, e) frac((ln x)^n, x^3) dx}.</p>
+    <p>For integers {m:n>=0}, let {m:B_n=int(1, e) frac((ln x)^n, x^4) dx}.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:B_n=frac(n, 2)B_(n-1)-frac(1, 2)e^(-2)} for {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Take {m:u=(ln x)^n} and {m:frac(dv, dx)=x^(-3)}.</li><li>{m:v=-frac(1, 2 x^2)}. Evaluate the bracket at {m:x=e} and {m:x=1}.</li></ol>
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:B_n=frac(n, 3)B_(n-1)-frac(1, 3)e^(-3)} for {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take {m:u=(ln x)^n} and {m:frac(dv, dx)=x^(-4)}.</li><li>{m:v=-frac(1, 3 x^3)}. Evaluate the bracket at {m:x=e} and {m:x=1}.</li></ol>
       <div class="solution">
-        <p>{m:frac(du, dx)=frac(n(ln x)^(n-1), x)} and {m:v=-frac(1, 2 x^2)}. So {m:B_n=[-frac((ln x)^n, 2 x^2)]_1^e+frac(n, 2) int(1, e) frac((ln x)^(n-1), x^3) dx}. The bracket is {m:-frac(1, 2e^2)-0=-frac(1, 2)e^(-2)}, and the integral is {m:frac(n, 2)B_(n-1)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:u=(ln x)^n}, {m:v=-frac(1, 2 x^2)}</li><li><b>M1</b> for the bracket {m:-frac(1, 2)e^(-2)}, with the lower limit giving 0</li><li><b>A1</b> for the integral term {m:frac(n, 2)B_(n-1)} and the result</li></ul>
+        <p>{m:frac(du, dx)=frac(n(ln x)^(n-1), x)} and {m:v=-frac(1, 3 x^3)}. So {m:B_n=[-frac((ln x)^n, 3 x^3)]_1^e+frac(n, 3) int(1, e) frac((ln x)^(n-1), x^4) dx}. The bracket is {m:-frac(1, 3e^3)-0=-frac(1, 3)e^(-3)}, and the integral is {m:frac(n, 3)B_(n-1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:u=(ln x)^n}, {m:v=-frac(1, 3 x^3)}</li><li><b>M1</b> for the bracket {m:-frac(1, 3)e^(-3)}, with the lower limit giving 0</li><li><b>A1</b> for the integral term {m:frac(n, 3)B_(n-1)} and the result</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.432" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.317" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find {m:B_0} to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:B_0=int(1, e) x^(-3) dx}.</li><li>The integral of {m:x^(-3)} is {m:-frac(1, 2 x^2)}.</li></ol>
+      <ol class="ladder"><li>{m:B_0=int(1, e) x^(-4) dx}.</li><li>The integral of {m:x^(-4)} is {m:-frac(1, 3 x^3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.865">You left out the {m:frac(1, 2)} when integrating, which gives {m:1-e^(-2)=0.865}. The integral of {m:x^(-3)} is {m:-frac(1, 2 x^2)}, so {m:B_0=frac(1, 2)-frac(1, 2)e^(-2)=0.432}.</li>
+        <li data-if="0.950">You left out the {m:frac(1, 3)} when integrating, which gives {m:1-e^(-3)=0.950}. The integral of {m:x^(-4)} is {m:-frac(1, 3 x^3)}, so {m:B_0=frac(1, 3)-frac(1, 3)e^(-3)=0.317}.</li>
       </ul>
       <div class="solution">
-        <p>{m:B_0=[-frac(1, 2 x^2)]_1^e=-frac(1, 2)e^(-2)+frac(1, 2)=0.432}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:[-frac(1, 2 x^2)]_1^e}</li><li><b>A1</b> for {m:0.432}</li></ul>
+        <p>{m:B_0=[-frac(1, 3 x^3)]_1^e=-frac(1, 3)e^(-3)+frac(1, 3)=0.317}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:[-frac(1, 3 x^3)]_1^e}</li><li><b>A1</b> for {m:0.317}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.081" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.043" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Use the result of part (a) to find {m:B_2} to 3 decimal places. Keep your values exact until the last line.</p>
-      <ol class="ladder"><li>{m:B_1=frac(1, 2)B_0-frac(1, 2)e^(-2)=frac(1, 4)-frac(3, 4)e^(-2)}.</li><li>{m:B_2=frac(2, 2)B_1-frac(1, 2)e^(-2)}.</li></ol>
+      <ol class="ladder"><li>{m:B_1=frac(1, 3)B_0-frac(1, 3)e^(-3)=frac(1, 9)-frac(4, 9)e^(-3)}.</li><li>{m:B_2=frac(2, 3)B_1-frac(1, 3)e^(-3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.229">You used the factor {m:n=2} instead of {m:frac(n, 2)=1}: {m:2 B_1-frac(1, 2)e^(-2)=0.229}. That is bigger than {m:B_1=0.1485}, but the integrals get smaller as n grows. With the factor 1, {m:B_2=B_1-frac(1, 2)e^(-2)=0.081}.</li>
+        <li data-if="0.161">You used the factor {m:n=2} instead of {m:frac(n, 3)=frac(2, 3)}: {m:2 B_1-frac(1, 3)e^(-3)=0.161}. That is bigger than {m:B_1=0.0890}, but the integrals get smaller as n grows. With the factor {m:frac(2, 3)}, {m:B_2=frac(2, 3)B_1-frac(1, 3)e^(-3)=0.043}.</li>
       </ul>
       <div class="solution">
-        <p>{m:B_2=B_1-frac(1, 2)e^(-2)=frac(1, 4)-frac(5, 4)e^(-2)=0.25-0.1692=0.081}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:B_2=B_1-frac(1, 2)e^(-2)} with {m:B_1=frac(1, 4)-frac(3, 4)e^(-2)}</li><li><b>A1</b> for {m:0.081}</li></ul>
+        <p>{m:B_2=frac(2, 3)(frac(1, 9)-frac(4, 9)e^(-3))-frac(1, 3)e^(-3)}, which is {m:frac(2, 27)-frac(17, 27)e^(-3)=0.0741-0.0313=0.043}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:B_2=frac(2, 3)B_1-frac(1, 3)e^(-3)} with {m:B_1=frac(1, 9)-frac(4, 9)e^(-3)}</li><li><b>A1</b> for {m:0.043}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Prove by induction that {m:B_n<frac(n!, 2^(n+1))} for every integer {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Check {m:n=0}, where {m:frac(0!, 2^1)=frac(1, 2)}.</li><li>Use {m:B_(j+1)=frac(j+1, 2)B_j-frac(1, 2)e^(-2)}, and note that {m:e^(-2)>0}.</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] Prove by induction that {m:B_n<frac(n!, 3^(n+1))} for every integer {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=0}, where {m:frac(0!, 3^1)=frac(1, 3)}.</li><li>Use {m:B_(j+1)=frac(j+1, 3)B_j-frac(1, 3)e^(-3)}, and note that {m:e^(-3)>0}.</li></ol>
       <div class="solution">
-        <p>Base case: {m:B_0=frac(1, 2)-frac(1, 2)e^(-2)<frac(1, 2)=frac(0!, 2^1)}. Assume {m:B_j<frac(j!, 2^(j+1))}. Then {m:B_(j+1)=frac(j+1, 2)B_j-frac(1, 2)e^(-2)<frac(j+1, 2)B_j<frac(j+1, 2)*frac(j!, 2^(j+1))=frac((j+1)!, 2^(j+2))}. So the statement is true for {m:j+1}. It is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for all {m:n>=0}.</p>
-        <ul class="markscheme"><li><b>B1</b> for the base case {m:B_0<frac(1, 2)=frac(0!, 2^1)}</li><li><b>M1</b> for {m:B_(j+1)<frac(j+1, 2)B_j<frac(j+1, 2)*frac(j!, 2^(j+1))}, using the assumption</li><li><b>A1</b> for {m:frac((j+1)!, 2^(j+2))} and the conclusion</li></ul>
+        <p>Base case: {m:B_0=frac(1, 3)-frac(1, 3)e^(-3)<frac(1, 3)=frac(0!, 3^1)}. Assume {m:B_j<frac(j!, 3^(j+1))}. Then {m:B_(j+1)=frac(j+1, 3)B_j-frac(1, 3)e^(-3)<frac(j+1, 3)B_j<frac(j+1, 3)*frac(j!, 3^(j+1))=frac((j+1)!, 3^(j+2))}. So the statement is true for {m:j+1}. It is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for all {m:n>=0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the base case {m:B_0<frac(1, 3)=frac(0!, 3^1)}</li><li><b>M1</b> for {m:B_(j+1)<frac(j+1, 3)B_j<frac(j+1, 3)*frac(j!, 3^(j+1))}, using the assumption</li><li><b>A1</b> for {m:frac((j+1)!, 3^(j+2))} and the conclusion</li></ul>
       </div>
     </div>
   </div>
