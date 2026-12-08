@@ -1,0 +1,1194 @@
+<main class="book strand-fp-vectors" data-calc="scientific" data-book-page="topic" data-topic="vector-distances">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Vectors &middot; Part 2</span>
+      <h1>Distances</h1>
+      <p class="lead">How far is a point from a line, or from a plane? How far apart are two lines? In three dimensions the answer is always the length of the <b>shortest</b> straight path, and that path always meets what it measures at a right angle. This page finds the foot of that perpendicular, and its length, for a point and a line, a point and a plane, two parallel lines or planes, and two skew lines. It then uses the foot to reflect a point in a line or in a plane.</p>
+      <p class="where-use"><b>Where you will use this:</b> in mechanics, where the closest approach of two things moving in straight lines is the distance between two skew lines, and in any question that asks how far a point is from a wall, a floor or a flight path.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Distances</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on planes (a normal vector, and the equation {m:r"."n=k}) and on the vector product (a vector at right angles to two others, and its length). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-distance-from-a-point-to-a-line">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Distances in three dimensions are listed by all four boards, AQA, Edexcel, OCR and MEI. AQA puts the distance from a point to a line, and the distance between lines, in its AS course, and Edexcel&rsquo;s AS course includes this topic too, so check when your own course reaches it. OCR and MEI print the distance from a point to a plane and the distance between skew lines in their formula booklets, and Edexcel&rsquo;s specification guidance mentions the distance from a point to a plane (this book has not checked Edexcel&rsquo;s booklet), so check your own booklet to see which formulas you are given. The notes this book was built from list four cases: a point and a line, a point and a plane, parallel lines, and skew lines. They do not list the distance between parallel planes, the foot of a perpendicular or the reflection of a point in a line or a plane as separate requests. They are taught here as uses of the same idea, so ask your teacher whether your own course asks for them.</p>
+    <p><b>Calculator or by hand?</b> Work out each distance by hand: a question that says &ldquo;show that&rdquo; needs your working written down, and most answers come out as a whole number or a square root that you can leave exact. Many calculators have a vector product, and it is a good way to check your answer, but check what your own course allows. A calculator is needed only to turn a square root into a decimal when the question asks for one.</p></div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="key" id="how-to-type-matrix">
+      <p><b>How to type a matrix answer.</b></p>
+      <ul>
+        <li>The grid of boxes is the matrix, with one box for each entry and row 1 along the top. Its size is the size of the answer. A column vector is a grid with one column.</li>
+        <li>Type one number in each box. Press Tab to move along a row, the Up and Down arrow keys to move between rows, and Enter to check.</li>
+        <li>Work out every entry. Do not leave a sum inside a box.</li>
+        <li>Type a negative number as <span class="typed">-3</span> and a fraction as <span class="typed">1/2</span> or <span class="typed">-3/2</span>, in its simplest form.</li>
+        <li>After you press Check, each box is marked right, nearly right or not right. A box marked nearly right has the right value in the wrong form, such as <span class="typed">2/4</span> for <span class="typed">1/2</span>.</li>
+        <li>Do not type commas, brackets or bars in a box.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="2 | 3 | -4" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:u=col(1, 2, 2)} and {m:v=col(2, 0, 1)}. Find {m:u*v}. Type it in the grid.</p>
+      <ol class="ladder"><li>The top entry is {m:u_2 v_3-u_3 v_2}.</li><li>The middle entry is {m:u_3 v_1-u_1 v_3=2*2-1*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2 | -3 | 4">You worked out {m:v*u}, which is the other way round. {m:u*v} starts with {m:u_2 v_3}.</li>
+        <li data-if="2 | -3 | -4">You lost the sign of the middle entry. It is {m:u_3 v_1-u_1 v_3=4-1=3}.</li>
+      </ul>
+      <div class="solution"><p>The top entry is {m:2*1-2*0=2}. The middle entry is {m:2*2-1*1=3}. The bottom entry is {m:1*0-2*2=-4}. So {m:u*v=col(2, 3, -4)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:w=col(2, -3, 6)}. Find {m:abs(w)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:2^2=4}, {m:(-3)^2=9} and {m:6^2=36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">You forgot the square root. {m:abs(w)^2} is the sum of the squares, so take the square root of it.</li>
+        <li data-if="5">You added the components without squaring them. Add the squares of the components, not the components themselves.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(w)^2=2^2+(-3)^2+6^2=4+9+36=49}, so {m:abs(w)=7}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A plane has normal {m:n=col(2, -1, 2)} and passes through {m:A(1, 3, 2)}. Its equation is {m:r"."n=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:k=a"."n}, where {m:a} is the position vector of {m:A}.</li><li>The products are {m:1*2}, {m:3*(-1)} and {m:2*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You dropped the minus sign of the middle entry of the normal. The middle product is {m:3*(-1)=-3}, not {m:+3}.</li>
+        <li data-if="-1">You left out the last pair. All three products are added: {m:2-3+4}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=a"."n=1*2+3*(-1)+2*2=2-3+4=3}.</p></div>
+    </div>
+
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The line {m:r=col(1, 0, 2)+t col(1, 2, 2)} passes through the point {m:(3, 4, 6)}. Find {m:t} there. Type only the number.</p>
+      <ol class="ladder"><li>The x-coordinate of a point of the line is {m:1+t}.</li><li>{m:1+t=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You used the x-coordinate 3 as {m:t}. Solve {m:1+t=3} by taking 1 from both sides.</li>
+        <li data-if="-2">You lost a sign. {m:1+t=3} gives {m:t=3-1=2}, not {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:1+t=3} gives {m:t=2}. Check the other two coordinates: {m:2*2=4} and {m:2+2*2=6}.</p></div>
+    </div>
+
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the distance between the points {m:(1, 2, 3)} and {m:(4, 6, 3)}. Type only the number.</p>
+      <ol class="ladder"><li>Take the two points away from each other, then find the length.</li><li>The difference is {m:col(3, 4, 0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">You forgot the square root. {m:3^2+4^2+0^2=25}, so the distance is {m:sqrt(25)=5}.</li>
+        <li data-if="7">You added the differences, {m:3+4}. Square them first, add, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:col(4, 6, 3)-col(1, 2, 3)=col(3, 4, 0)} and {m:abs(col(3, 4, 0))=sqrt(9+16+0)=5}.</p></div>
+    </div>
+
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. The distance from a point to a line</h2>
+    <p>A point {m:P} is off a line {m:l}, which has equation {m:r=a+t d}. The points of the line are at many different distances from {m:P}. The nearest one is the <b>foot of the perpendicular</b>, written {m:F}: the point where the segment {m:PF} meets the line at a right angle. The shortest distance from {m:P} to {m:l} is the length {m:abs(vec(PF))}. There are two ways to find it.</p>
+    <p><b>Method 1: find the foot.</b> A general point of the line is {m:a+t d}. At the foot, the vector from {m:P} to that point is perpendicular to the direction {m:d}, so {m:(a+t d-p)"."d=0}. Solving for {m:t} gives</p>
+    <p>{m:t=frac((p-a)"."d, d"."d)}</p>
+    <p>Put that {m:t} back into {m:a+t d} to get {m:F}, then find the length of {m:vec(PF)}. You get the foot as well as the distance.</p>
+    <figure class="figure-lg">{fig:vector-distances-point-line}<figcaption>The line {m:r=col(1, 0, 2)+t col(1, 2, 2)}, the point {m:P(4, 0, 5)} and the dashed segment {m:PF} that is the shortest way from {m:P} to the line. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.</figcaption></figure>
+    <p><b>Method 2: the vector product.</b> Take any point {m:A} of the line, with position vector {m:a}. The vector product {m:(p-a)*d} has length {m:abs(p-a)abs(d)sin theta}, which is the area of the parallelogram on {m:vec(AP)} and {m:d}. Its base is {m:abs(d)}, and its height is the distance from {m:P} to the line. So</p>
+    <p>distance = {m:frac(abs((p-a)*d), abs(d))}</p>
+    <p>This finds only the distance, and it needs no foot, so it is the quicker method when the distance is all you want. Four things to get right every time:</p>
+    <ul class="tick">
+      <li><b>The shortest distance is to the foot, not to {m:A}.</b> {m:abs(p-a)} is the distance from {m:P} to one particular point of the line, and it is larger than the shortest distance unless {m:A} is the foot.</li>
+      <li><b>Divide by {m:d"."d} for {m:t}, and by {m:abs(d)} for the distance.</b> {m:d"."d} is the square of {m:abs(d)}, so the two are different.</li>
+      <li><b>Method 2 uses the vector product.</b> A scalar product {m:(p-a)"."d} gives how far along the line the foot is, not how far {m:P} is from the line.</li>
+      <li><b>Check the foot.</b> {m:vec(PF)"."d} must be 0. One slip in {m:t} nearly always breaks this.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> the shortest distance from {m:P} to the line {m:r=a+t d} is {m:frac(abs((p-a)*d), abs(d))}. The foot of the perpendicular is {m:F=a+t d} with {m:t=frac((p-a)"."d, d"."d)}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: finding the foot</h3>
+      <p>Find the shortest distance from {m:P(4, 0, 5)} to the line {m:r=col(1, 0, 2)+t col(1, 2, 2)}, and the foot of the perpendicular.</p>
+      <ol class="steps"><li>{m:p-a=col(4, 0, 5)-col(1, 0, 2)=col(3, 0, 3)}, and the direction is {m:d=col(1, 2, 2)}.</li><li>{m:(p-a)"."d=3*1+0*2+3*2=9} and {m:d"."d=1+4+4=9}, so {m:t=frac(9, 9)=1}.</li><li>{m:F=col(1, 0, 2)+1*col(1, 2, 2)=col(2, 2, 4)}.</li><li>{m:vec(PF)=col(2, 2, 4)-col(4, 0, 5)=col(-2, 2, -1)}, so {m:abs(vec(PF))=sqrt(4+4+1)=3}.</li></ol>
+      <p>The distance is 3, and the foot is {m:F(2, 2, 4)}. Check: {m:col(-2, 2, -1)"."col(1, 2, 2)=-2+4-2=0}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the vector product</h3>
+      <p>Find the shortest distance from {m:P(3, 2, 2)} to the line {m:r=col(0, 1, 1)+t col(2, 1, 2)}.</p>
+      <ol class="steps"><li>{m:p-a=col(3, 2, 2)-col(0, 1, 1)=col(3, 1, 1)}.</li><li>{m:(p-a)*d=col(3, 1, 1)*col(2, 1, 2)=col(1*2-1*1, 1*2-3*2, 3*1-1*2)=col(1, -4, 1)}.</li><li>{m:abs(col(1, -4, 1))=sqrt(1+16+1)=sqrt(18)=3 sqrt(2)} and {m:abs(d)=sqrt(4+1+4)=3}.</li></ol>
+      <p>The distance is {m:frac(3 sqrt(2), 3)=sqrt(2)}, which is about {m:1.41}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a line through two points</h3>
+      <p>The line {m:l} passes through {m:A(1, 2, 3)} and {m:B(2, 4, 5)}. Find the distance from {m:P(3, 1, 1)} to {m:l}.</p>
+      <ol class="steps"><li>The direction is {m:d=col(2, 4, 5)-col(1, 2, 3)=col(1, 2, 2)}, and {m:p-a=col(3, 1, 1)-col(1, 2, 3)=col(2, -1, -2)}.</li><li>The top entry of {m:(p-a)*d} is {m:(-1)*2-(-2)*2=2}, the middle entry is {m:(-2)*1-2*2=-6} and the bottom entry is {m:2*2-(-1)*1=5}, so {m:(p-a)*d=col(2, -6, 5)}.</li><li>{m:abs(col(2, -6, 5))=sqrt(4+36+25)=sqrt(65)} and {m:abs(d)=sqrt(1+4+4)=3}.</li></ol>
+      <p>The distance is {m:frac(sqrt(65), 3)}, which is about {m:2.69}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the shortest distance from {m:P(5, 5, 5)} to the line {m:r=col(0, 3, 1)+t col(2, 2, 1)}.</p>
+      <ol class="steps"><li>{m:p-a=col(5, 2, 4)}, so {m:(p-a)"."d=5*2+2*2+4*1}, which is <span class="blank" data-answers="18">___</span>.</li><li>{m:d"."d=4+4+1}, which is <span class="blank" data-answers="9">___</span>, so {m:t=frac(18, 9)}, which is <span class="blank" data-answers="2">___</span>.</li><li>{m:F=col(0, 3, 1)+2 col(2, 2, 1)=col(4, 7, 3)} and {m:vec(PF)=col(-1, 2, -2)}, so the distance {m:sqrt(1+4+4)} is <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The distance is 3, and the foot is {m:F(4, 7, 3)}. Check: {m:col(-1, 2, -2)"."col(2, 2, 1)=-2+4-2=0}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a point and a line</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The line {m:l} has equation {m:r=col(1, 2, 0)+t col(2, 1, 2)}, and {m:P} is the point {m:(5, 1, 1)}. The foot of the perpendicular from {m:P} to {m:l} is the point where {m:t} has one value. Find {m:t}. Type only the number.</p>
+      <ol class="ladder"><li>{m:t=frac((p-a)"."d, d"."d)}.</li><li>{m:p-a=col(5, 1, 1)-col(1, 2, 0)=col(4, -1, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You stopped at {m:(p-a)"."d=9}. Now divide by {m:d"."d=9}.</li>
+        <li data-if="3">You divided by {m:abs(d)=3}. The formula divides by {m:d"."d=4+1+4=9}, which is {m:abs(d)^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)"."d=4*2+(-1)*1+1*2=8-1+2=9} and {m:d"."d=4+1+4=9}, so {m:t=frac(9, 9)=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2 | 5 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The line {m:l} has equation {m:r=col(0, 3, 1)+t col(2, 2, 1)}, and {m:P} is the point {m:(3, 3, 4)}. Find the foot of the perpendicular from {m:P} to {m:l}. Type it in the grid.</p>
+      <ol class="ladder"><li>First find {m:t} from {m:frac((p-a)"."d, d"."d)}.</li><li>{m:p-a=col(3, 3, 4)-col(0, 3, 1)=col(3, 0, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | 2 | 1">You forgot to add {m:a}. The foot is {m:a+t d}, not just {m:t d}.</li>
+        <li data-if="-1 | 2 | -2">You gave the vector {m:vec(PF)=f-p}, which goes from {m:P} to the foot. The question asks for the foot {m:F} itself.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)"."d=3*2+0*2+3*1=9} and {m:d"."d=4+4+1=9}, so {m:t=1}. {m:F=col(0, 3, 1)+col(2, 2, 1)=col(2, 5, 2)}. Check: {m:vec(PF)=col(-1, 2, -2)} and {m:col(-1, 2, -2)"."col(2, 2, 1)=-2+4-2=0}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Use {m:frac(abs((p-a)*d), abs(d))} to find the distance from {m:P(4, 2, 5)} to the line {m:r=col(1, 0, 1)+t col(3, 0, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:p-a=col(3, 2, 4)}.</li><li>The top entry of {m:(p-a)*d} is {m:2*4-4*0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You forgot to divide by {m:abs(d)=5}. {m:abs((p-a)*d)=10} is the area of the parallelogram, not the distance.</li>
+        <li data-if="5">You used the scalar product {m:(p-a)"."d=25} instead of the vector product. The distance needs the vector product.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)*d=col(3, 2, 4)*col(3, 0, 4)=col(2*4-4*0, 4*3-3*4, 3*0-2*3)=col(8, 0, -6)}. {m:abs(col(8, 0, -6))=sqrt(64+0+36)=10} and {m:abs(d)=sqrt(9+0+16)=5}, so the distance is {m:frac(10, 5)=2}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression gives the shortest distance from {m:P} to the line {m:r=a+t d}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(abs((p-a)*d), abs(d))}</li>
+        <li data-why="This is how far along the line the foot is from A, not how far P is from the line. The distance needs the vector product, which uses the sine of the angle, not the scalar product, which uses the cosine.">{m:frac(abs((p-a)"."d), abs(d))}</li>
+        <li data-why="This is the distance from P to the point A on the line. The shortest distance is to the foot of the perpendicular, which is nearer unless A happens to be the foot.">{m:abs(p-a)}</li>
+      </ul>
+      <ol class="ladder"><li>The height of a parallelogram is its area divided by its base.</li><li>The area is {m:abs((p-a)*d)} and the base is {m:abs(d)}.</li></ol>
+      <div class="solution"><p>The parallelogram on {m:vec(AP)} and {m:d} has area {m:abs((p-a)*d)} and base {m:abs(d)}, so its height, which is the distance from {m:P} to the line, is {m:frac(abs((p-a)*d), abs(d))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3.54" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(0, 3, 2)} to the line {m:r=col(2, 0, 1)+t col(1, 1, 2)}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>{m:p-a=col(0, 3, 2)-col(2, 0, 1)=col(-2, 3, 1)}.</li><li>The top entry of {m:(p-a)*d} is {m:3*2-1*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.66">You forgot to divide by {m:abs(d)=sqrt(6)}. {m:abs((p-a)*d)=sqrt(75)} is about 8.66, and the distance is smaller.</li>
+        <li data-if="3.74">You found {m:abs(p-a)=sqrt(14)}, the distance from {m:P} to the point {m:A} of the line. The shortest distance is to the foot, so use the vector product.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)*d=col(-2, 3, 1)*col(1, 1, 2)=col(3*2-1*1, 1*1-(-2)*2, (-2)*1-3*1)=col(5, 5, -5)}. {m:abs(col(5, 5, -5))=sqrt(25+25+25)=sqrt(75)} and {m:abs(d)=sqrt(1+1+4)=sqrt(6)}. The distance is {m:sqrt(frac(75, 6))}, which is about {m:3.54}.</p></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The line {m:l} passes through {m:A(1, 1, 0)} and {m:B(3, 2, 2)}. Find the distance from {m:P(7, -2, 0)} to {m:l}. Type only the number.</p>
+      <ol class="ladder"><li>The direction is {m:d=col(3, 2, 2)-col(1, 1, 0)}.</li><li>{m:t=frac((p-a)"."d, d"."d)} with {m:p-a=col(6, -3, 0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You forgot the square root. {m:abs(vec(PF))^2=36}, so the distance is {m:sqrt(36)=6}.</li>
+        <li data-if="1">You gave the value of {m:t}, which says where the foot is. The question asks for the distance from {m:P} to the foot.</li>
+      </ul>
+      <div class="solution"><p>{m:d=col(2, 1, 2)}, {m:(p-a)"."d=6*2+(-3)*1+0*2=9} and {m:d"."d=4+1+4=9}, so {m:t=1} and {m:F=col(3, 2, 2)}. {m:vec(PF)=col(3, 2, 2)-col(7, -2, 0)=col(-4, 4, 2)} and {m:abs(col(-4, 4, 2))=sqrt(16+16+4)=6}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. The distance from a point to a plane</h2>
+    <p>A plane {m:r"."n=k} has a normal {m:n}, a vector at right angles to it. The shortest path from {m:P} to the plane runs <b>along the normal</b>, so the foot {m:F} is {m:P} moved by some multiple of {m:n}. Write {m:F=p-s n}. Then {m:F} is on the plane, so {m:(p-s n)"."n=k}, which gives {m:p"."n-s n"."n=k} and</p>
+    <p>{m:s=frac(n"."p-k, n"."n)}</p>
+    <p>The distance {m:abs(vec(PF))} is {m:abs(s n)=abs(s)abs(n)}, and {m:n"."n=abs(n)^2}, so</p>
+    <p>distance = {m:frac(abs(n"."p-k), abs(n))}</p>
+    <figure class="figure-lg">{fig:vector-distances-point-plane}<figcaption>The plane {m:2x+y+2z=5}, the point {m:P(3, 2, 3)} and the dashed segment {m:PF} that is the shortest way from {m:P} to the plane. It runs along the normal {m:col(2, 1, 2)}. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.</figcaption></figure>
+    <p>In Cartesian form the plane is {m:ax+by+cz=d}, with normal {m:col(a, b, c)}, and for a point {m:P(x_1, y_1, z_1)} this is {m:frac(abs(a x_1+b y_1+c z_1-d), sqrt(a^2+b^2+c^2))}. The foot is {m:F=p-frac(n"."p-k, n"."n)n}. If the plane is given in the form {m:r=a+lambda b+mu c}, first find a normal with the vector product {m:b*c}, then {m:k=a"."n}. Four things to get right every time:</p>
+    <ul class="tick">
+      <li><b>The top has a modulus.</b> {m:n"."p-k} is negative when {m:P} is on the other side of the plane from where the normal points. A distance is never negative, so take the modulus. The sign tells you which side {m:P} is on.</li>
+      <li><b>Divide by {m:abs(n)}, not {m:n"."n} and not {m:a+b+c}.</b> The length of the normal is {m:sqrt(a^2+b^2+c^2)}.</li>
+      <li><b>Take {m:k} away.</b> {m:n"."p} alone is the distance only for a plane through the origin, and then only after dividing by {m:abs(n)}.</li>
+      <li><b>A vector-form plane needs its normal first.</b> The two direction vectors are not normals.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> the shortest distance from {m:P} to the plane {m:r"."n=k} is {m:frac(abs(n"."p-k), abs(n))}, along the normal. The foot is {m:F=p-frac(n"."p-k, n"."n)n}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a Cartesian plane</h3>
+      <p>Find the shortest distance from {m:P(3, 2, 3)} to the plane {m:2x+y+2z=5}, and the foot of the perpendicular.</p>
+      <ol class="steps"><li>The normal is {m:n=col(2, 1, 2)}, so {m:abs(n)=sqrt(4+1+4)=3}.</li><li>{m:n"."p-k=2*3+1*2+2*3-5=14-5=9}.</li><li>The distance is {m:frac(9, 3)=3}.</li><li>{m:s=frac(9, 9)=1}, so {m:F=col(3, 2, 3)-col(2, 1, 2)=col(1, 1, 1)}.</li></ol>
+      <p>The distance is 3, and the foot is {m:F(1, 1, 1)}. Check {m:F}: {m:2*1+1+2*1=5}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the other side of the plane</h3>
+      <p>Find the shortest distance from {m:P(1, 2, -1)} to the plane {m:x-2y+2z=7}.</p>
+      <ol class="steps"><li>The normal is {m:n=col(1, -2, 2)}, so {m:abs(n)=sqrt(1+4+4)=3}.</li><li>{m:n"."p-k=1*1+(-2)*2+2*(-1)-7=1-4-2-7=-12}.</li><li>The modulus is {m:abs(-12)=12}.</li></ol>
+      <p>The distance is {m:frac(12, 3)=4}. The negative sign shows that {m:P} is on the opposite side of the plane from the way {m:n} points.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a plane in vector form</h3>
+      <p>Find the shortest distance from {m:P(2, 1, 2)} to the plane {m:r=col(1, 1, 0)+lambda col(1, 0, -1)+mu col(1, 2, 0)}.</p>
+      <ol class="steps"><li>A normal is {m:n=col(1, 0, -1)*col(1, 2, 0)=col(0*0-(-1)*2, (-1)*1-1*0, 1*2-0*1)=col(2, -1, 2)}, with {m:abs(n)=3}.</li><li>{m:k=n"."a=col(2, -1, 2)"."col(1, 1, 0)=2-1+0=1}.</li><li>{m:n"."p-k=col(2, -1, 2)"."col(2, 1, 2)-1=4-1+4-1=6}.</li></ol>
+      <p>The distance is {m:frac(6, 3)=2}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the shortest distance from {m:P(4, -1, 5)} to the plane {m:2x-2y+z=6}.</p>
+      <ol class="steps"><li>{m:n=col(2, -2, 1)}, so {m:n"."p=2*4+(-2)*(-1)+1*5}, which is <span class="blank" data-answers="15">___</span>.</li><li>{m:n"."p-k=15-6}, which is <span class="blank" data-answers="9">___</span>.</li><li>{m:abs(n)=sqrt(4+4+1)}, which is <span class="blank" data-answers="3">___</span>, so the distance {m:frac(9, 3)} is <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The distance is 3. The foot is {m:F=col(4, -1, 5)-col(2, -2, 1)=col(2, 1, 4)}. Check {m:F}: {m:2*2-2*1+4=6}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a point and a plane</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(2, 1, 3)} to the plane {m:3y+4z=10}. Type only the number.</p>
+      <ol class="ladder"><li>The normal is {m:n=col(0, 3, 4)}, so {m:abs(n)=5}.</li><li>{m:n"."p-k=0*2+3*1+4*3-10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You forgot to divide by {m:abs(n)=5}. {m:n"."p-k=5} is the top of the fraction.</li>
+        <li data-if="3">You forgot to take away {m:k=10}. The top is {m:n"."p-k=15-10=5}, not {m:n"."p=15}.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=0*2+3*1+4*3-10=15-10=5} and {m:abs(n)=sqrt(0+9+16)=5}, so the distance is {m:frac(5, 5)=1}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(1, -2, 4)} to the plane {m:2x+y-2z=4}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n=col(2, 1, -2)} and {m:abs(n)=3}.</li><li>{m:n"."p-k=2*1+1*(-2)+(-2)*4-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">A distance cannot be negative. {m:n"."p-k=-12} is negative because {m:P} is on the other side of the plane, so take the modulus before you divide.</li>
+        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The distance is {m:frac(abs(-12), 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=2-2-8-4=-12} and {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(abs(-12), 3)=4}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(3, 1, 0)} to the plane {m:r"."col(1, -2, 2)=7}. Type only the number.</p>
+      <ol class="ladder"><li>The normal is {m:n=col(1, -2, 2)}.</li><li>{m:n"."p-k=3-2+0-7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6/5">You took the length of the normal as {m:1+2+2=5}. The entries are squared first: {m:abs(n)=sqrt(1+4+4)=3}.</li>
+        <li data-if="6">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(-6)=6}, and the distance is {m:frac(6, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=3-2+0-7=-6} and {m:abs(n)=sqrt(1+4+4)=3}, so the distance is {m:frac(abs(-6), 3)=2}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Which gives the distance from the origin to the plane {m:ax+by+cz=d}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(abs(d), sqrt(a^2+b^2+c^2))}</li>
+        <li data-why="This is the distance only when the normal has length 1. In general you must divide by the length of the normal.">{m:abs(d)}</li>
+        <li data-why="The length of the normal is the square root of the sum of the squares of its entries. Adding the entries a + b + c does not give a length.">{m:frac(abs(d), a+b+c)}</li>
+      </ul>
+      <ol class="ladder"><li>At the origin, {m:n"."p-k=0-d}.</li><li>The length of the normal {m:col(a, b, c)} is {m:sqrt(a^2+b^2+c^2)}.</li></ol>
+      <div class="solution"><p>{m:n"."p=0} at the origin, so {m:abs(n"."p-k)=abs(d)}, and the distance is {m:frac(abs(d), sqrt(a^2+b^2+c^2))}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the distance from the origin to the plane {m:2x-2y+z=12}. Type only the number.</p>
+      <ol class="ladder"><li>At the origin {m:n"."p=0}, so the top is {m:abs(0-12)}.</li><li>{m:abs(n)=sqrt(4+4+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The top is 12, and the distance is {m:frac(12, 3)}.</li>
+        <li data-if="36">You multiplied by {m:abs(n)=3} instead of dividing by it. The distance is {m:frac(12, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(n)=sqrt(4+4+1)=3} and {m:abs(0-12)=12}, so the distance is {m:frac(12, 3)=4}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1 | 1 | 0" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Find the foot of the perpendicular from {m:P(2, 3, 2)} to the plane {m:x+2y+2z=3}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:F=p-s n} with {m:s=frac(n"."p-k, n"."n)}.</li><li>{m:n"."p-k=2+6+4-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | 5 | 4">You moved the wrong way: you added {m:n} to {m:p}. The foot is {m:p-s n}, which is towards the plane.</li>
+        <li data-if="-1 | -2 | -2">You gave the vector {m:vec(PF)=f-p}, which goes from {m:P} to the foot. The question asks for the foot {m:F} itself.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=2+6+4-3=9} and {m:n"."n=1+4+4=9}, so {m:s=1}. {m:F=col(2, 3, 2)-col(1, 2, 2)=col(1, 1, 0)}. Check: {m:1+2*1+2*0=3}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Parallel lines and parallel planes</h2>
+    <p><b>Parallel lines.</b> Two parallel lines are the same distance apart all the way along. So take <b>any point</b> of one line and find its distance to the other line, with the method of lesson 1. The directions must be multiples of each other, and it does not matter whether they point the same way or opposite ways.</p>
+    <p><b>Parallel planes.</b> Two parallel planes have normals that are multiples of each other. First write both planes with the <b>same</b> normal, by dividing one equation through. Then {m:n"."r=k_1} and {m:n"."r=k_2} are a distance</p>
+    <p>{m:frac(abs(k_1-k_2), abs(n))}</p>
+    <p>apart. This is lesson 2 applied to any point of one plane: a point of the second plane has {m:n"."p=k_2}.</p>
+    <p><b>A line parallel to a plane.</b> A line {m:r=a+t d} is parallel to the plane {m:r"."n=k} when {m:d"."n=0}, because then the direction of the line is at right angles to the normal, so it lies along the plane. Then every point of the line is the same distance from the plane, and you can use any point of the line in lesson 2. If {m:d"."n} is not 0 the line meets the plane, and the distance is 0. Four things to get right every time:</p>
+    <ul class="tick">
+      <li><b>Check the lines or planes really are parallel first.</b> The formulas only measure a constant distance when the direction (or the normal) is shared.</li>
+      <li><b>Give both planes the same normal before you subtract.</b> {m:x+2y+2z=6} and {m:2x+4y+4z=-6} have right-hand sides 6 and {m:-6}, but the second plane is {m:x+2y+2z=-3}.</li>
+      <li><b>The top is {m:abs(k_1-k_2)}.</b> Two planes with the same equation are the same plane, a distance of 0 apart.</li>
+      <li><b>A line parallel to a plane is not the same as a line in it.</b> If the distance from a point of the line to the plane is 0, the line lies in the plane.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> parallel lines: take a point of one and use {m:frac(abs((p-a)*d), abs(d))}. Parallel planes with the same normal: {m:frac(abs(k_1-k_2), abs(n))}. A line parallel to a plane ({m:d"."n=0}): the distance from any point of the line to the plane.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two parallel lines</h3>
+      <p>Find the distance between {m:l_1}: {m:r=col(1, 0, 2)+s col(1, 2, 2)} and {m:l_2}: {m:r=col(7, 0, 8)+t col(-1, -2, -2)}.</p>
+      <ol class="steps"><li>The directions are multiples of each other, so the lines are parallel. Use {m:P(7, 0, 8)} on {m:l_2} and {m:A(1, 0, 2)} on {m:l_1}, with {m:d=col(1, 2, 2)}.</li><li>{m:p-a=col(6, 0, 6)}, and {m:(p-a)*d=col(6, 0, 6)*col(1, 2, 2)=col(0*2-6*2, 6*1-6*2, 6*2-0*1)=col(-12, -6, 12)}.</li><li>{m:abs(col(-12, -6, 12))=sqrt(144+36+144)=sqrt(324)=18} and {m:abs(d)=3}.</li></ol>
+      <p>The distance is {m:frac(18, 3)=6}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two parallel planes</h3>
+      <p>Find the distance between the planes {m:2x-y+2z=3} and {m:4x-2y+4z=18}.</p>
+      <ol class="steps"><li>The normals are multiples of each other. Divide the second equation by 2: {m:2x-y+2z=9}.</li><li>Both planes now have {m:n=col(2, -1, 2)}, with {m:abs(n)=sqrt(4+1+4)=3}.</li><li>{m:abs(k_1-k_2)=abs(3-9)=6}.</li></ol>
+      <p>The distance is {m:frac(6, 3)=2}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a line parallel to a plane</h3>
+      <p>Show that the line {m:r=col(3, 1, 1)+t col(2, 0, -1)} is parallel to the plane {m:x+2y+2z=1}, and find the distance between them.</p>
+      <ol class="steps"><li>{m:d"."n=col(2, 0, -1)"."col(1, 2, 2)=2+0-2=0}, so the line is parallel to the plane.</li><li>Use the point {m:(3, 1, 1)} of the line: {m:n"."p-k=3+2+2-1=6}.</li><li>{m:abs(n)=sqrt(1+4+4)=3}.</li></ol>
+      <p>The distance is {m:frac(6, 3)=2}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the distance between the planes {m:3x+4z=1} and {m:6x+8z=22}.</p>
+      <ol class="steps"><li>Divide the second equation by 2. Its right-hand side becomes <span class="blank" data-answers="11">___</span>, so it is {m:3x+4z} equal to that number.</li><li>The difference of the right-hand sides is {m:11-1}, which is <span class="blank" data-answers="10">___</span>.</li><li>{m:abs(n)=sqrt(9+0+16)}, which is <span class="blank" data-answers="5">___</span>, so the distance {m:frac(10, 5)} is <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The distance is 2. Check with the point {m:(frac(1, 3), 0, 0)} of the first plane: {m:6*frac(1, 3)=2}, and {m:abs(2-22)=20}, so the distance is {m:frac(20, abs(col(6, 0, 8)))=frac(20, 10)=2}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: parallel lines and planes</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The lines {m:l_1}: {m:r=col(1, 0, 1)+s col(3, 0, 4)} and {m:l_2}: {m:r=col(4, 12, 5)+t col(-6, 0, -8)} are parallel. Find the distance between them. Type only the number.</p>
+      <ol class="ladder"><li>Use the point {m:P(4, 12, 5)} of {m:l_2} and the line {m:l_1}, with {m:d=col(3, 0, 4)}.</li><li>{m:p-a=col(3, 12, 4)}, and the top entry of {m:(p-a)*d} is {m:12*4-4*0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You found {m:abs(p-a)=13}, the distance between the two points. The shortest distance between the lines is smaller: use the vector product.</li>
+        <li data-if="60">You forgot to divide by {m:abs(d)=5}. {m:abs((p-a)*d)=60} is the area of the parallelogram, not the distance.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)*d=col(3, 12, 4)*col(3, 0, 4)=col(12*4-4*0, 4*3-3*4, 3*0-12*3)=col(48, 0, -36)}. {m:abs(col(48, 0, -36))=sqrt(2304+0+1296)=sqrt(3600)=60} and {m:abs(d)=sqrt(9+0+16)=5}, so the distance is {m:frac(60, 5)=12}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the distance between the planes {m:x+2y+2z=6} and {m:2x+4y+4z=-6}. Type only the number.</p>
+      <ol class="ladder"><li>Give both planes the same normal first: divide the second equation by 2.</li><li>The second plane is {m:x+2y+2z=-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You did not divide the second plane by 2. Its right-hand side is {m:-3} once the normal is {m:col(1, 2, 2)}, not {m:-6}.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(6-(-3))=9}.</li>
+      </ul>
+      <div class="solution"><p>The second plane is {m:x+2y+2z=-3}. {m:abs(k_1-k_2)=abs(6-(-3))=9} and {m:abs(n)=sqrt(1+4+4)=3}, so the distance is {m:frac(9, 3)=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The line {m:r=col(1, 1, 2)+t col(1, 0, -1)} is parallel to the plane {m:2x+y+2z=19}. Find the distance between them. Type only the number.</p>
+      <figure class="figure qfig">{fig:vector-distances-alongside}</figure>
+      <ol class="ladder"><li>The line is parallel to the plane, so use any one point of it, such as {m:(1, 1, 2)}.</li><li>{m:n"."p-k=2*1+1*1+2*2-19}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(7-19)=12}.</li>
+        <li data-if="7/3">You forgot to take away {m:k=19}. {m:n"."p=7} on its own is not the top: it is {m:n"."p-k=-12}.</li>
+      </ul>
+      <div class="solution"><p>{m:d"."n=1*2+0*1+(-1)*2=0}, so the line is parallel to the plane. {m:n"."p-k=2+1+4-19=-12} and {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(abs(-12), 3)=4}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">A line {m:r=a+t d} is always the same distance from a plane {m:r"."n=k}. What must be true?</p>
+      <ul class="options">
+        <li data-correct>{m:d"."n=0}</li>
+        <li data-why="This says d is parallel to n, so the line runs along the normal. Such a line is perpendicular to the plane, so it crosses the plane and the distance changes along it.">{m:d*n=0}</li>
+        <li data-why="This only says that the point A lies on the plane. The line could still cross the plane there, and then it is not a fixed distance from it.">{m:a"."n=k}</li>
+      </ul>
+      <ol class="ladder"><li>The line must run along the plane, not towards it.</li><li>The direction must be at right angles to the normal.</li></ol>
+      <div class="solution"><p>A direction at right angles to the normal has {m:d"."n=0}. Then the line neither approaches nor leaves the plane.</p></div>
+    </div>
+
+    <div class="q" data-answers="1.22" data-mode="value">
+      <p class="qtext">The lines {m:l_1}: {m:r=col(2, 1, 0)+s col(0, 1, 1)} and {m:l_2}: {m:r=col(1, 5, 3)+t col(0, 2, 2)} are parallel. Find the distance between them, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Use the point {m:P(1, 5, 3)} of {m:l_2}, the line {m:l_1} and {m:d=col(0, 1, 1)}.</li><li>{m:p-a=col(-1, 4, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.73">You forgot to divide by {m:abs(d)=sqrt(2)}. {m:abs((p-a)*d)=sqrt(3)} is about 1.73, and the distance is smaller.</li>
+        <li data-if="5.10">You found {m:abs(p-a)=sqrt(26)}, the distance between the two points. The shortest distance is smaller: use the vector product.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)*d=col(-1, 4, 3)*col(0, 1, 1)=col(4*1-3*1, 3*0-(-1)*1, (-1)*1-4*0)=col(1, 1, -1)}. {m:abs(col(1, 1, -1))=sqrt(3)} and {m:abs(d)=sqrt(2)}, so the distance is {m:sqrt(frac(3, 2))}, which is about {m:1.22}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">How far apart are the planes {m:x+2y+2z=3} and {m:3x+6y+6z=9}?</p>
+      <ul class="options">
+        <li data-correct>0, because they are the same plane</li>
+        <li data-why="This comes from taking 9 and 3 straight from the equations: 9 take away 3 is 6, and 6 divided by 3 is 2. But the second equation is 3 times the first, so you must divide it by 3 first. Then both right-hand sides are 3.">2</li>
+        <li data-why="This is 9 take away 3, with no division by the length of the normal. In any case the second equation is 3 times the first, so the two planes are the same plane and are not apart at all.">6</li>
+      </ul>
+      <ol class="ladder"><li>Divide the second equation by 3.</li><li>Compare the two planes.</li></ol>
+      <div class="solution"><p>Divide {m:3x+6y+6z=9} by 3 to get {m:x+2y+2z=3}, which is the first plane. {m:abs(k_1-k_2)=abs(3-3)=0}, so the distance is 0.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. The distance between skew lines</h2>
+    <p>Two lines in space are <b>skew</b> if they are not parallel and never meet. The shortest path between them is the <b>common perpendicular</b>: the segment that meets both lines at right angles. A direction at right angles to both {m:d_1} and {m:d_2} is the vector product {m:n=d_1*d_2}, so the common perpendicular runs along {m:n}.</p>
+    <p>Take any point {m:A} of {m:l_1}, with position vector {m:a}, and any point {m:B} of {m:l_2}, with position vector {m:b}. The vector {m:vec(AB)=b-a} runs from one line to the other. Its component along {m:n} is the shortest distance, because moving along either line only adds something at right angles to {m:n}. So</p>
+    <p>distance = {m:frac(abs((b-a)"."n), abs(n))}</p>
+    <figure class="figure-lg">{fig:vector-distances-skew}<figcaption>The skew lines {m:l_1}: {m:r=col(1, 0, 2)+s col(0, -1, 1)} and {m:l_2}: {m:r=col(0, 2, 5)+t col(2, -1, 0)}, and the dashed segment {m:AB} between them, which is the shortest way from one line to the other. The picture is not to scale along the x-axis, so the right angles do not look like right angles.</figcaption></figure>
+    <p><b>What the numbers tell you.</b> If {m:n} is the zero vector, the lines are parallel, and you use lesson 3 instead. If {m:n} is not zero and {m:(b-a)"."n=0}, the distance is 0, so the lines <b>meet</b>. Otherwise they are skew.</p>
+    <p><b>The ends of the common perpendicular.</b> A point of {m:l_1} is {m:A=a+s d_1} and a point of {m:l_2} is {m:B=b+t d_2}. At the ends of the shortest segment, {m:vec(AB)} is perpendicular to both directions: {m:vec(AB)"."d_1=0} and {m:vec(AB)"."d_2=0}. These are two equations in {m:s} and {m:t}. Four things to get right every time:</p>
+    <ul class="tick">
+      <li><b>The vector product is the direction of the shortest path, not the answer.</b> The distance is the component of {m:vec(AB)} along it, divided by {m:abs(n)}.</li>
+      <li><b>Divide by {m:abs(n)}, not by the length of a direction vector.</b> {m:abs(d_1)} and {m:abs(d_2)} are different from {m:abs(d_1*d_2)}.</li>
+      <li><b>Take the modulus.</b> {m:(b-a)"."n} is negative when {m:n} points from {m:l_2} towards {m:l_1}. A distance is never negative.</li>
+      <li><b>A distance of 0 means the lines meet.</b> It does not mean the lines are the same line, unless {m:n} is also 0.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> for skew lines {m:r=a+s d_1} and {m:r=b+t d_2}, with {m:n=d_1*d_2}, the shortest distance is {m:frac(abs((b-a)"."n), abs(n))}. The common perpendicular meets the lines where {m:vec(AB)"."d_1=0} and {m:vec(AB)"."d_2=0}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the distance</h3>
+      <p>Find the shortest distance between {m:l_1}: {m:r=col(1, 0, 2)+s col(0, -1, 1)} and {m:l_2}: {m:r=col(0, 2, 5)+t col(2, -1, 0)}.</p>
+      <ol class="steps"><li>The top entry of {m:n=d_1*d_2} is {m:(-1)*0-1*(-1)=1}, the middle entry is {m:1*2-0*0=2} and the bottom entry is {m:0*(-1)-(-1)*2=2}, so {m:n=col(1, 2, 2)} and {m:abs(n)=sqrt(1+4+4)=3}.</li><li>{m:b-a=col(0, 2, 5)-col(1, 0, 2)=col(-1, 2, 3)}.</li><li>{m:(b-a)"."n=col(-1, 2, 3)"."col(1, 2, 2)=-1+4+6=9}.</li></ol>
+      <p>The distance is {m:frac(9, 3)=3}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the common perpendicular</h3>
+      <p>For the same two lines, find the points {m:A} on {m:l_1} and {m:B} on {m:l_2} that are the ends of the shortest segment.</p>
+      <ol class="steps"><li>{m:A=col(1, -s, 2+s)} and {m:B=col(2t, 2-t, 5)}, so {m:vec(AB)=col(2t-1, 2-t+s, 3-s)}.</li><li>{m:vec(AB)"."d_1=0} gives {m:-(2-t+s)+(3-s)=1+t-2s=0}.</li><li>{m:vec(AB)"."d_2=0} gives {m:2(2t-1)-(2-t+s)=-4+5t-s=0}.</li><li>From the first, {m:t=2s-1}. Put that into the second: {m:-4+5(2s-1)-s=9s-9=0}, so {m:s=1} and {m:t=1}.</li></ol>
+      <p>So {m:A(1, -1, 3)} and {m:B(2, 1, 5)}, with {m:vec(AB)=col(1, 2, 2)}. That is {m:n}, and its length is {m:abs(col(1, 2, 2))=3}, as before.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: lines that meet</h3>
+      <p>Find the shortest distance between {m:l_1}: {m:r=col(1, 0, 1)+s col(1, 1, 0)} and {m:l_2}: {m:r=col(2, 1, 1)+t col(0, 1, 1)}.</p>
+      <ol class="steps"><li>{m:n=col(1, 1, 0)*col(0, 1, 1)=col(1*1-0*1, 0*0-1*1, 1*1-1*0)=col(1, -1, 1)}, which is not the zero vector, so the lines are not parallel.</li><li>{m:b-a=col(2, 1, 1)-col(1, 0, 1)=col(1, 1, 0)} and {m:(b-a)"."n=col(1, 1, 0)"."col(1, -1, 1)=1-1+0=0}.</li></ol>
+      <p>The distance is 0, so the lines meet. At {m:s=1} the first line is at {m:col(1, 0, 1)+col(1, 1, 0)=col(2, 1, 1)}, which is the point {m:b} of the second line, at {m:t=0}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the shortest distance between {m:l_1}: {m:r=s col(1, -1, 0)} and {m:l_2}: {m:r=col(2, 3, 1)+t col(1, 0, 2)}.</p>
+      <ol class="steps"><li>The top entry of {m:n=d_1*d_2} is {m:(-1)*2-0*0}, which is <span class="blank" data-answers="-2">___</span>. The middle entry is {m:0*1-1*2}, which is <span class="blank" data-answers="-2">___</span>. The bottom entry is {m:1*0-(-1)*1}, which is <span class="blank" data-answers="1">___</span>.</li><li>{m:b-a=col(2, 3, 1)}, so {m:(b-a)"."n=2*(-2)+3*(-2)+1*1}, which is <span class="blank" data-answers="-9">___</span>.</li><li>{m:abs(n)=sqrt(4+4+1)=3}, so the distance {m:frac(abs(-9), 3)} is <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:n=col(-2, -2, 1)} and the distance is 3. Check that {m:n} is perpendicular to both directions: {m:col(-2, -2, 1)"."col(1, -1, 0)=-2+2+0=0} and {m:col(-2, -2, 1)"."col(1, 0, 2)=-2+0+2=0}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: skew lines</h2>
+    <div class="q" data-answers="3 | -6 | -1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:d_1=col(2, 1, 0)} and {m:d_2=col(1, 0, 3)}. Find {m:n=d_1*d_2}. Type it in the grid.</p>
+      <ol class="ladder"><li>The top entry is {m:1*3-0*0}.</li><li>The middle entry is {m:0*1-2*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 | 6 | 1">You worked out {m:d_2*d_1}, which is the other way round. {m:d_1*d_2} starts with {m:1*3-0*0}.</li>
+        <li data-if="3 | 6 | -1">You lost the sign of the middle entry. It is {m:0*1-2*3=-6}.</li>
+      </ul>
+      <div class="solution"><p>The top entry is {m:1*3-0*0=3}. The middle entry is {m:0*1-2*3=-6}. The bottom entry is {m:2*0-1*1=-1}. So {m:n=col(3, -6, -1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the shortest distance between {m:l_1}: {m:r=col(2, 1, 0)+s col(0, 1, -2)} and {m:l_2}: {m:r=col(5, 2, 1)+t col(1, 0, -2)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n=d_1*d_2} and {m:b-a=col(3, 1, 1)}.</li><li>The top entry of {m:n} is {m:1*(-2)-(-2)*0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">A distance cannot be negative. {m:(b-a)"."n=-9} is negative because of the direction {m:n} points, so take the modulus.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:abs((b-a)"."n)=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=col(0, 1, -2)*col(1, 0, -2)=col(1*(-2)-(-2)*0, (-2)*1-0*(-2), 0*0-1*1)=col(-2, -2, -1)} and {m:abs(n)=3}. {m:(b-a)"."n=col(3, 1, 1)"."col(-2, -2, -1)=-6-2-1=-9}. The distance is {m:frac(abs(-9), 3)=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">{m:l_1}: {m:r=s col(1, 2, 2)} and {m:l_2}: {m:r=col(1, 3, 0)+t col(2, 1, -2)}. Find the shortest distance between them as a fraction. Type only the fraction.</p>
+      <ol class="ladder"><li>{m:n=col(1, 2, 2)*col(2, 1, -2)} and {m:b-a=col(1, 3, 0)}.</li><li>The top entry of {m:n} is {m:2*(-2)-2*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You forgot to divide by {m:abs(n)}. {m:abs((b-a)"."n)=12} is the top of the fraction.</li>
+        <li data-if="4">You divided by the length of a direction vector, {m:abs(d_1)=3}. Divide by {m:abs(n)=abs(d_1*d_2)=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=col(2*(-2)-2*1, 2*2-1*(-2), 1*1-2*2)=col(-6, 6, -3)} and {m:abs(n)=sqrt(36+36+9)=9}. {m:(b-a)"."n=col(1, 3, 0)"."col(-6, 6, -3)=-6+18+0=12}. The distance is {m:frac(12, 9)=frac(4, 3)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="1.73" data-mode="value">
+      <p class="qtext">{m:l_1}: {m:r=col(0, 1, 0)+s col(1, 0, 1)} and {m:l_2}: {m:r=col(4, 1, 1)+t col(0, 1, 1)}. Find the shortest distance between them, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>{m:n=col(1, 0, 1)*col(0, 1, 1)} and {m:b-a=col(4, 0, 1)}.</li><li>The top entry of {m:n} is {m:0*1-1*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You forgot to divide by {m:abs(n)}. {m:abs((b-a)"."n)=3} is the top of the fraction.</li>
+        <li data-if="1">You took the length of {m:n} as {m:1+1+1=3}. The entries are squared first: {m:abs(n)=sqrt(1+1+1)=sqrt(3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=col(0*1-1*1, 1*0-1*1, 1*1-0*0)=col(-1, -1, 1)} and {m:abs(n)=sqrt(3)}. {m:(b-a)"."n=col(4, 0, 1)"."col(-1, -1, 1)=-4+0+1=-3}. The distance is {m:frac(abs(-3), sqrt(3))=sqrt(3)}, which is about {m:1.73}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two lines have {m:n=d_1*d_2} not equal to the zero vector, and {m:(b-a)"."n=0}. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>The lines meet at one point</li>
+        <li data-why="Parallel lines have d_1 * d_2 equal to the zero vector, but here n is not the zero vector, so the lines are not parallel.">The lines are parallel</li>
+        <li data-why="Skew lines are a distance apart, so the top of the fraction would not be 0. A distance of 0 means the lines touch.">The lines are skew</li>
+      </ul>
+      <ol class="ladder"><li>The distance is {m:frac(abs((b-a)"."n), abs(n))}.</li><li>What does a distance of 0 mean?</li></ol>
+      <div class="solution"><p>The top of the fraction is 0, so the shortest distance is 0 and the lines touch. They are not parallel, since {m:n} is not the zero vector, so they meet at one point.</p></div>
+    </div>
+
+    <div class="q" data-answers="0 | -2 | 4" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:l_1}: {m:r=s col(0, -1, 2)} and {m:l_2}: {m:r=col(0, 2, 5)+t col(2, -2, 0)}. The shortest segment between them runs from {m:A} on {m:l_1} to {m:B} on {m:l_2}. Find the point {m:A}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:A=col(0, -s, 2s)} and {m:B=col(2t, 2-2t, 5)}. Use {m:vec(AB)"."d_1=0} and {m:vec(AB)"."d_2=0}.</li><li>{m:vec(AB)=col(2t, 2-2t+s, 5-2s)}, which gives {m:8+2t-5s=0} and {m:8t-4-2s=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | 0 | 5">You gave the point {m:B} on {m:l_2}. The question asks for the point {m:A} on {m:l_1}.</li>
+        <li data-if="2 | 2 | 1">You gave the vector {m:vec(AB)}, which runs between the two points. The question asks for the point {m:A} itself.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)"."d_1=-(2-2t+s)+2(5-2s)=8+2t-5s=0} and {m:vec(AB)"."d_2=2(2t)-2(2-2t+s)=8t-4-2s=0}. The second gives {m:s=4t-2}, so {m:8+2t-5(4t-2)=18-18t=0}, so {m:t=1} and {m:s=2}. {m:A=2*col(0, -1, 2)=col(0, -2, 4)}. Check: {m:B=col(2, 0, 5)} and {m:vec(AB)=col(2, 2, 1)}, with {m:col(2, 2, 1)"."col(0, -1, 2)=-2+2=0} and {m:col(2, 2, 1)"."col(2, -2, 0)=4-4=0}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Feet of perpendiculars and reflections</h2>
+    <p>The foot {m:F} of the perpendicular from {m:P} to a line or a plane is the point that the shortest path reaches. The <b>reflection</b> (or mirror image) of {m:P} in the line or plane is the point {m:P'} on the other side, the same distance from it, so that the line or plane acts as a mirror. The segment {m:PP'} is perpendicular to the mirror and is cut in half by it, so {m:F} is the <b>midpoint</b> of {m:PP'}:</p>
+    <p>{m:f=frac(p+p', 2)}, so {m:p'=2f-p}</p>
+    <p>So a reflection is two steps: find the foot {m:F} with lesson 1 (for a line) or lesson 2 (for a plane), then double the move from {m:P} to {m:F}. For a plane there is a shortcut, because {m:F=p-s n}: the reflection is {m:p'=p-2 s n}, with {m:s=frac(n"."p-k, n"."n)}. Four things to get right every time:</p>
+    <ul class="tick">
+      <li><b>The foot is the midpoint, not the reflection.</b> {m:F} is half way from {m:P} to {m:P'}.</li>
+      <li><b>{m:p'=2f-p}, not {m:2p-f} and not {m:f+p}.</b> Take {m:P} away from twice the foot.</li>
+      <li><b>The distance from {m:P} to its reflection is twice the distance from {m:P} to the mirror.</b></li>
+      <li><b>A reflection in a plane moves {m:P} along the normal only.</b> Entries of {m:P} that the normal does not change stay the same: reflecting in {m:y=1} changes only the y-coordinate.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> the foot {m:F} is the midpoint of {m:P} and its reflection {m:P'}, so {m:p'=2f-p}. For a plane, {m:p'=p-2frac(n"."p-k, n"."n)n}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a reflection in a plane</h3>
+      <p>Find the reflection of {m:P(3, 2, 3)} in the plane {m:2x+y+2z=5}.</p>
+      <ol class="steps"><li>From lesson 2, the foot is {m:F(1, 1, 1)}, since {m:n"."p-k=9}, {m:n"."n=9} and {m:s=1}.</li><li>{m:p'=2f-p=2*col(1, 1, 1)-col(3, 2, 3)=col(2-3, 2-2, 2-3)=col(-1, 0, -1)}.</li></ol>
+      <p>The reflection is {m:P'(-1, 0, -1)}. Check: the midpoint of {m:P} and {m:P'} is {m:frac(col(3, 2, 3)+col(-1, 0, -1), 2)=col(1, 1, 1)}, which is {m:F}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a reflection in a line</h3>
+      <p>Find the reflection of {m:P(4, 0, 5)} in the line {m:r=col(1, 0, 2)+t col(1, 2, 2)}.</p>
+      <ol class="steps"><li>From lesson 1, the foot is {m:F(2, 2, 4)}.</li><li>{m:p'=2f-p=2*col(2, 2, 4)-col(4, 0, 5)=col(4-4, 4-0, 8-5)=col(0, 4, 3)}.</li></ol>
+      <p>The reflection is {m:P'(0, 4, 3)}. Check: {m:vec(PP')=col(-4, 4, -2)}, and {m:col(-4, 4, -2)"."col(1, 2, 2)=-4+8-4=0}, so {m:PP'} is perpendicular to the line.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: the shortcut for a plane</h3>
+      <p>Find the reflection of {m:P(1, 1, 5)} in the plane {m:x-2y+2z=0}.</p>
+      <ol class="steps"><li>{m:n=col(1, -2, 2)}, {m:n"."p-k=1-2+10-0=9} and {m:n"."n=1+4+4=9}, so {m:s=frac(9, 9)=1}.</li><li>{m:p'=p-2 s n=col(1, 1, 5)-2*col(1, -2, 2)=col(1-2, 1+4, 5-4)=col(-1, 5, 1)}.</li></ol>
+      <p>The reflection is {m:P'(-1, 5, 1)}. Check: its distance from the plane is {m:frac(abs(-1-10+2-0), 3)=3}, the same as the distance of {m:P}, which is {m:frac(9, 3)=3}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The foot of the perpendicular from {m:P(5, 5, 5)} to the line {m:r=col(0, 3, 1)+t col(2, 2, 1)} is {m:F(4, 7, 3)}. Find the reflection of {m:P} in the line.</p>
+      <ol class="steps"><li>{m:p'=2f-p=col(2*4-5, 2*7-5, 2*3-5)}.</li><li>The x-coordinate is <span class="blank" data-answers="3">___</span>, the y-coordinate is <span class="blank" data-answers="9">___</span> and the z-coordinate is <span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P'(3, 9, 1)}. Check: the midpoint is {m:frac(col(5, 5, 5)+col(3, 9, 1), 2)=col(4, 7, 3)}, which is {m:F}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: feet and reflections</h2>
+    <div class="q" data-answers="1 | 4 | 0" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Find the reflection of {m:P(5, 0, 2)} in the plane {m:2x-2y+z=3}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:n"."p-k=10+0+2-3} and {m:n"."n=4+4+1}.</li><li>The foot is {m:F=p-n}, and the reflection is {m:p'=p-2n}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | 2 | 1">You found the foot {m:F}, which is half way to the reflection. Go twice as far: {m:p'=2f-p}.</li>
+        <li data-if="9 | -4 | 4">You moved the wrong way: you added {m:2n} to {m:p}. The reflection is {m:p-2n}, which is on the other side of the plane.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=10+0+2-3=9} and {m:n"."n=4+4+1=9}, so {m:s=1}. {m:p'=col(5, 0, 2)-2*col(2, -2, 1)=col(1, 4, 0)}. Check: the foot is {m:col(3, 2, 1)}, and the midpoint of {m:P} and {m:P'} is {m:frac(col(5, 0, 2)+col(1, 4, 0), 2)=col(3, 2, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The distance from {m:P(2, 3, 2)} to the plane {m:x+2y+2z=3} is 3. Find the distance from {m:P} to its reflection {m:P'} in the plane. Type only the number.</p>
+      <ol class="ladder"><li>The foot {m:F} is the midpoint of {m:PP'}.</li><li>{m:abs(vec(PP'))} is twice {m:abs(vec(PF))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the distance from {m:P} to the plane, which is {m:PF}. The reflection {m:P'} is the same distance again on the other side, so {m:PP'} is twice as long.</li>
+      </ul>
+      <div class="solution"><p>{m:F} is the midpoint of {m:PP'}, so {m:abs(vec(PP'))=2*abs(vec(PF))=2*3=6}.</p></div>
+    </div>
+
+    <div class="q" data-answers="5 | 1 | 1" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The foot of the perpendicular from {m:P(1, 5, 3)} to a line is {m:F(3, 3, 2)}. Find the reflection of {m:P} in the line. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:p'=2f-p}.</li><li>The top entry is {m:2*3-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2 | -2 | -1">You gave the vector {m:vec(PF)=f-p}, which goes from {m:P} to the foot. The reflection is {m:2f-p}.</li>
+        <li data-if="4 | 8 | 5">You added {m:p} to {m:f}. The reflection is {m:2f-p}: take {m:p} away from twice {m:f}.</li>
+      </ul>
+      <div class="solution"><p>{m:p'=2f-p=2*col(3, 3, 2)-col(1, 5, 3)=col(6-1, 6-5, 4-3)=col(5, 1, 1)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:F} is the foot of the perpendicular from {m:P} to a plane, and {m:P'} is the reflection of {m:P} in the plane. Which is correct?</p>
+      <ul class="options">
+        <li data-correct>{m:p'=2f-p}</li>
+        <li data-why="This is on the far side of P, away from the plane: it is P moved further from F, not P moved over to the other side of the plane.">{m:p'=2p-f}</li>
+        <li data-why="Adding two position vectors gives a point that depends on where the origin is, so it cannot be a reflection, which does not depend on the origin.">{m:p'=p+f}</li>
+      </ul>
+      <ol class="ladder"><li>{m:F} is the midpoint of {m:P} and {m:P'}.</li><li>{m:f=frac(p+p', 2)}.</li></ol>
+      <div class="solution"><p>{m:f=frac(p+p', 2)} gives {m:2f=p+p'}, so {m:p'=2f-p}.</p></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The reflection of {m:P(1, 2, 3)} in a plane {m:x-y-z=k} is {m:P'(3, 0, 1)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The plane contains the midpoint of {m:P} and {m:P'}.</li><li>The midpoint is {m:frac(col(1, 2, 3)+col(3, 0, 1), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You put {m:P(1, 2, 3)} into {m:x-y-z}. {m:P} is not on the plane. Use the midpoint of {m:P} and {m:P'}, which is on it.</li>
+        <li data-if="2">You put {m:P'(3, 0, 1)} into {m:x-y-z}. {m:P'} is not on the plane. Use the midpoint of {m:P} and {m:P'}, which is on it.</li>
+      </ul>
+      <div class="solution"><p>The midpoint is {m:frac(col(1, 2, 3)+col(3, 0, 1), 2)=col(2, 1, 2)}, and it is on the plane, so {m:k=2-1-2=-1}. Check: {m:vec(PP')=col(2, -2, -2)=2col(1, -1, -1)}, which is along the normal {m:col(1, -1, -1)}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the reflection of {m:P(3, 4, 5)} in the plane {m:y=1}?</p>
+      <ul class="options">
+        <li data-correct>{m:(3, -2, 5)}</li>
+        <li data-why="This is the reflection in the plane y = 0, which is the mirror through the origin. The plane here is y = 1, so the mirror is one unit further up.">{m:(3, -4, 5)}</li>
+        <li data-why="This is the foot of the perpendicular from P to the plane, which is half way to the reflection, not the reflection itself.">{m:(3, 1, 5)}</li>
+      </ul>
+      <ol class="ladder"><li>The normal is along the y-axis, so only the y-coordinate changes.</li><li>{m:P} is 3 above the plane {m:y=1}.</li></ol>
+      <div class="solution"><p>{m:P} is {m:4-1=3} units above the plane, so {m:P'} is 3 units below it, at {m:y=1-3=-2}. The other coordinates stay the same, so {m:P'=(3, -2, 5)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Putting it together</h2>
+    <p>Choose the method from the objects, then build what the method needs.</p>
+    <ul class="tick">
+      <li><b>A point and a line:</b> {m:frac(abs((p-a)*d), abs(d))}, or the foot from {m:t=frac((p-a)"."d, d"."d)}. A line written as {m:frac(x-1, 2)=frac(y+1, 1)=frac(z-2, 2)} has a point {m:(1, -1, 2)} and a direction {m:col(2, 1, 2)}: the numbers on the bottom are the direction, and the numbers taken away in the tops are the point.</li>
+      <li><b>A point and a plane:</b> {m:frac(abs(n"."p-k), abs(n))}. A plane through three points has the normal {m:vec(AB)*vec(AC)}.</li>
+      <li><b>Parallel lines or planes:</b> any point of one, then the point-to-line or point-to-plane distance.</li>
+      <li><b>Skew lines:</b> {m:frac(abs((b-a)"."n), abs(n))}, with {m:n=d_1*d_2}.</li>
+      <li><b>A distance given, a number unknown:</b> a distance equation has a modulus in it, so it has <b>two</b> solutions, one on each side. Say which one the question wants.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> every distance is the length of a perpendicular. Find what is perpendicular to what, and the normal or the vector product gives the direction.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a plane through three points</h3>
+      <p>The plane {m:alpha} passes through {m:A(1, 0, 0)}, {m:B(0, 2, 0)} and {m:C(0, 0, 3)}. Find the distance from {m:D(1, 1, 2)} to {m:alpha}.</p>
+      <ol class="steps"><li>{m:vec(AB)=col(-1, 2, 0)} and {m:vec(AC)=col(-1, 0, 3)}, so the top entry of {m:n=vec(AB)*vec(AC)} is {m:2*3-0*0=6}, the middle entry is {m:0*(-1)-(-1)*3=3} and the bottom entry is {m:(-1)*0-2*(-1)=2}, which gives {m:n=col(6, 3, 2)}.</li><li>{m:k=n"."a=col(6, 3, 2)"."col(1, 0, 0)=6}, so the plane is {m:6x+3y+2z=6}.</li><li>{m:n"."d-k=6*1+3*1+2*2-6=7} and {m:abs(n)=sqrt(36+9+4)=7}.</li></ol>
+      <p>The distance is {m:frac(7, 7)=1}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a line in Cartesian form</h3>
+      <p>Find the distance from {m:P(3, 4, 0)} to the line {m:frac(x-1, 2)=frac(y+1, 1)=frac(z-2, 2)}.</p>
+      <ol class="steps"><li>The line has the point {m:A(1, -1, 2)} and the direction {m:d=col(2, 1, 2)}, with {m:abs(d)=3}.</li><li>{m:p-a=col(3, 4, 0)-col(1, -1, 2)=col(2, 5, -2)}.</li><li>{m:(p-a)*d=col(2, 5, -2)*col(2, 1, 2)=col(5*2-(-2)*1, (-2)*2-2*2, 2*1-5*2)=col(12, -8, -8)}.</li><li>{m:abs(col(12, -8, -8))=sqrt(144+64+64)=sqrt(272)}.</li></ol>
+      <p>The distance is {m:frac(sqrt(272), 3)}, which is about {m:5.50}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: two values of an unknown</h3>
+      <p>The plane {m:2x+y+2z=k} is 4 units from {m:P(1, 1, 1)}. Find the possible values of {m:k}.</p>
+      <ol class="steps"><li>{m:n"."p=2+1+2=5} and {m:abs(n)=3}, so {m:frac(abs(5-k), 3)=4}.</li><li>{m:abs(5-k)=12}, so {m:5-k=12} or {m:5-k=-12}.</li></ol>
+      <p>So {m:k=-7} or {m:k=17}. There are two planes, one on each side of {m:P}.</p>
+    </div>
+
+
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The plane {m:alpha} passes through {m:A(1, 0, 0)}, {m:B(0, 2, 0)} and {m:C(0, 0, 1)}. Find the distance from {m:P(2, 2, 1)} to {m:alpha}.</p>
+      <ol class="steps"><li>{m:n=vec(AB)*vec(AC)=col(-1, 2, 0)*col(-1, 0, 1)=col(2, 1, 2)}, and {m:k=n"."a=2*1+1*0+2*0}, which is <span class="blank" data-answers="2">___</span>.</li><li>{m:n"."p=2*2+1*2+2*1}, which is <span class="blank" data-answers="8">___</span>, so {m:n"."p-k} is <span class="blank" data-answers="6">___</span>.</li><li>{m:abs(n)=3}, so the distance {m:frac(6, 3)} is <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The distance is 2. Check {m:B}: {m:2*0+1*2+2*0=2}. Check {m:C}: {m:2*0+1*0+2*1=2}.</p></details>
+    </div>
+
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting it together</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The plane {m:alpha} passes through {m:A(3, 0, 0)}, {m:B(0, 3, 0)} and {m:C(0, 0, 6)}. Find the distance from {m:P(3, 3, 3)} to {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(-3, 3, 0)} and {m:vec(AC)=col(-3, 0, 6)}. Their vector product is a normal.</li><li>The normal is a multiple of {m:col(2, 2, 1)}, and {m:k=n"."a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:n"."p-k=15-6=9}.</li>
+        <li data-if="5">You forgot to take away {m:k=6}. The top is {m:n"."p-k=15-6=9}, not {m:n"."p=15}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)*vec(AC)=col(3*6-0*0, 0*(-3)-(-3)*6, (-3)*0-3*(-3))=col(18, 18, 9)=9 col(2, 2, 1)}, so take {m:n=col(2, 2, 1)}, with {m:k=2*3=6} and {m:abs(n)=3}. {m:n"."p-k=2*3+2*3+1*3-6=9}, so the distance is {m:frac(9, 3)=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The plane {m:x+2y+2z=k}, with {m:k>0}, is 4 units from the origin. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The distance from the origin is {m:frac(abs(k), abs(n))}.</li><li>{m:abs(n)=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You gave the distance itself. {m:frac(abs(k), 3)=4}, so multiply by 3.</li>
+        <li data-if="36">You multiplied by {m:n"."n=9} instead of {m:abs(n)=3}. {m:frac(abs(k), 3)=4} gives {m:k=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(n)=sqrt(1+4+4)=3} and {m:frac(abs(k), 3)=4}, so {m:abs(k)=12}. Since {m:k>0}, {m:k=12}.</p></div>
+    </div>
+
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(2, -1, 5)} to the line {m:frac(x, 2)=frac(y-3, 2)=z-1}. Type only the number.</p>
+      <ol class="ladder"><li>The line has the point {m:A(0, 3, 1)} and the direction {m:d=col(2, 2, 1)}.</li><li>{m:p-a=col(2, -4, 4)}. Work out {m:(p-a)"."d}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You found {m:t=0} and gave it as the distance. {m:t=0} says that the foot is {m:A} itself, and the distance is {m:abs(vec(AP))}.</li>
+        <li data-if="36">You forgot the square root. {m:abs(vec(AP))^2=36}, so the distance is {m:sqrt(36)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)"."d=2*2+(-4)*2+4*1=4-8+4=0}, so {m:t=0} and the foot is {m:A(0, 3, 1)} itself. The distance is {m:abs(vec(AP))=abs(col(2, -4, 4))=sqrt(4+16+16)=6}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">The distance between two lines is {m:frac(abs((b-a)"."n), abs(n))} with {m:n=d_1*d_2}. For which pair of lines does this formula fail to give an answer?</p>
+      <ul class="options">
+        <li data-correct>Two parallel lines, because {m:n} is the zero vector and cannot be divided by</li>
+        <li data-why="Skew lines are exactly what the formula is for: n is not the zero vector, so you can divide by its length.">Two skew lines</li>
+        <li data-why="Two lines that meet are not parallel, so n is not the zero vector. The formula works and gives 0.">Two lines that meet at a point</li>
+      </ul>
+      <ol class="ladder"><li>The formula divides by {m:abs(n)}.</li><li>When is {m:n=d_1*d_2} the zero vector?</li></ol>
+      <div class="solution"><p>{m:d_1*d_2} is the zero vector when {m:d_1} and {m:d_2} are parallel, so {m:abs(n)=0} and the fraction is undefined. For parallel lines, use a point of one and the distance to the other (lesson 3).</p></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The planes {m:r=col(1, 1, 0)+lambda col(1, 0, -1)+mu col(1, 2, 0)} and {m:2x-y+2z=10} are parallel. Find the distance between them. Type only the number.</p>
+      <ol class="ladder"><li>Find a normal to the first plane with the vector product, then {m:k=n"."a}.</li><li>The normal is {m:col(2, -1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(1-10)=9}.</li>
+        <li data-if="11/3">You added the right-hand sides, {m:1+10}. The top is {m:abs(k_1-k_2)=abs(1-10)=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=col(1, 0, -1)*col(1, 2, 0)=col(2, -1, 2)} and {m:k=n"."a=2-1+0=1}, so the first plane is {m:2x-y+2z=1}. The distance is {m:frac(abs(1-10), abs(n))=frac(9, 3)=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2.45" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(3, 2, 3)} to the line {m:r=col(1, 1, 0)+t col(0, 1, 1)}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>{m:p-a=col(2, 1, 3)}.</li><li>The top entry of {m:(p-a)*d} is {m:1*1-3*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.46">You forgot to divide by {m:abs(d)=sqrt(2)}. {m:abs((p-a)*d)=sqrt(12)} is about 3.46, and the distance is smaller.</li>
+        <li data-if="3.74">You found {m:abs(p-a)=sqrt(14)}, the distance from {m:P} to the point {m:A} of the line. The shortest distance is to the foot, so use the vector product.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)*d=col(2, 1, 3)*col(0, 1, 1)=col(1*1-3*1, 3*0-2*1, 2*1-1*0)=col(-2, -2, 2)}. {m:abs(col(-2, -2, 2))=sqrt(12)} and {m:abs(d)=sqrt(2)}. The distance is {m:sqrt(frac(12, 2))=sqrt(6)}, which is about {m:2.45}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a distance back to a position</h2>
+    <p>So far you were given positions and found the distance. You can go the other way. You are given the distance, or the foot, and you recover an unknown number in a plane or a line, or a point at a given distance. The tool is the same, read in reverse, and a modulus in the distance means there are usually <b>two</b> answers.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From positions to a distance: the planes {m:x+2y+2z=1} and {m:x+2y+2z=10} are {m:frac(abs(1-10), 3)=3} apart.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the distance to a position: if the planes {m:x+2y+2z=1} and {m:x+2y+2z=k} are 3 apart, then {m:abs(k-1)=9}, so {m:k=10} or {m:k=-8}. A distance of 3 on either side of the first plane gives two planes.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown in a plane</h3>
+      <p>The planes {m:x+2y+2z=1} and {m:x+2y+2z=k}, with {m:k>1}, are 3 units apart. Find {m:k}.</p>
+      <ol class="steps"><li>{m:abs(n)=sqrt(1+4+4)=3}, so {m:frac(abs(k-1), 3)=3}.</li><li>{m:abs(k-1)=9}, so {m:k-1=9} or {m:k-1=-9}.</li></ol>
+      <p>That gives {m:k=10} or {m:k=-8}. Since {m:k>1}, {m:k=10}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: a point at a given distance</h3>
+      <p>The foot of the perpendicular from {m:P} to the plane {m:2x+y+2z=5} is {m:F(1, 1, 1)}, and {m:P} is 2 units from the plane, on the side that {m:n=col(2, 1, 2)} points to. Find {m:P}.</p>
+      <ol class="steps"><li>{m:abs(n)=3}, so the vector of length 2 along {m:n} is {m:frac(2, 3)n=col(frac(4, 3), frac(2, 3), frac(4, 3))}.</li><li>{m:p=f+frac(2, 3)n=col(1, 1, 1)+col(frac(4, 3), frac(2, 3), frac(4, 3))}.</li></ol>
+      <p>So {m:P=(frac(7, 3), frac(5, 3), frac(7, 3))}. Check: {m:abs(frac(2, 3)col(2, 1, 2))=frac(2, 3)*3=2}.</p>
+    </div>
+
+
+    <div class="worked">
+      <h3>Worked example: an unknown in a skew line</h3>
+      <p>{m:l_1}: {m:r=s col(1, -1, 0)} and {m:l_2}: {m:r=col(2, 3, k)+t col(1, 0, 2)}, with {m:k>0}, are 6 apart. Find {m:k}.</p>
+      <ol class="steps"><li>{m:n=col(1, -1, 0)*col(1, 0, 2)=col(-2, -2, 1)}, with {m:abs(n)=3}, and {m:b-a=col(2, 3, k)}.</li><li>{m:(b-a)"."n=-4-6+k=k-10}, so {m:frac(abs(k-10), 3)=6}.</li><li>{m:abs(k-10)=18}, so {m:k=28} or {m:k=-8}.</li></ol>
+      <p>Since {m:k>0}, {m:k=28}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">The planes {m:x-2y+2z=1} and {m:x-2y+2z=k}, with {m:k>1}, are 4 units apart. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:abs(n)=3}, so {m:frac(abs(k-1), 3)=4}.</li><li>{m:abs(k-1)=12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You forgot to multiply 4 by {m:abs(n)=3}. {m:frac(abs(k-1), 3)=4} gives {m:abs(k-1)=12}.</li>
+        <li data-if="-11">That is the plane on the other side, {m:k-1=-12}. The question says {m:k>1}, so use {m:k-1=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(n)=sqrt(1+4+4)=3} and {m:frac(abs(k-1), 3)=4}, so {m:abs(k-1)=12}. That gives {m:k=13} or {m:k=-11}. Since {m:k>1}, {m:k=13}.</p></div>
+    </div>
+
+    <div class="q" data-answers="7.5" data-mode="value">
+      <p class="qtext">The point {m:P(h, 1, 0)}, with {m:h>0}, is 4 units from the plane {m:2x-2y+z=1}. Find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:abs(n)=3}, so the top of the fraction is {m:abs(2h-2*1+0-1)=12}.</li><li>The top is {m:abs(2h-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You left out the {m:-3}. The top is {m:abs(2h-2*1+0-1)=abs(2h-3)}, not {m:abs(2h)}.</li>
+        <li data-if="-4.5">That is the point on the other side of the plane, from {m:2h-3=-12}. The question says {m:h>0}, so use {m:2h-3=12}.</li>
+      </ul>
+      <div class="solution"><p>The top is {m:abs(2h-2*1+0-1)=abs(2h-3)} and {m:abs(n)=3}, so {m:abs(2h-3)=12}. That gives {m:2h=15} or {m:2h=-9}, so {m:h=7.5} or {m:h=-4.5}. Since {m:h>0}, {m:h=7.5}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2 | 3 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:P} is 3 units from the plane {m:x+2y+2z=3}, on the side that {m:n=col(1, 2, 2)} points to. The foot of the perpendicular from {m:P} to the plane is {m:F(1, 1, 0)}. Find {m:P}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:abs(n)=3}, so {m:P} is one whole {m:n} away from {m:F}.</li><li>{m:p=f+n}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0 | -1 | -2">That is the point on the other side of the plane. {m:P} is on the side that {m:n} points to, so add {m:n} to {m:f}, do not take it away.</li>
+        <li data-if="4 | 7 | 6">You added {m:3n} to {m:f}. {m:abs(n)=3}, so a distance of 3 along {m:n} is one {m:n}, not three.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(n)=3}, so the vector of length 3 along {m:n} is {m:n} itself. {m:p=f+n=col(1, 1, 0)+col(1, 2, 2)=col(2, 3, 2)}. Check: {m:2+6+4-3=9} and {m:frac(9, 3)=3}.</p></div>
+    </div>
+
+    <div class="q" data-answers="22" data-mode="value">
+      <p class="qtext">{m:l_1}: {m:r=s col(1, -1, 0)} and {m:l_2}: {m:r=col(2, 3, k)+t col(1, 0, 2)}, with {m:k>0}, are 4 apart. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n=col(-2, -2, 1)} with {m:abs(n)=3}, and {m:(b-a)"."n=k-10}.</li><li>{m:frac(abs(k-10), 3)=4}, so {m:abs(k-10)=12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took 10 away from 12. {m:k-10=12} means {m:k=12+10}, so add 10 to both sides.</li>
+        <li data-if="12">You gave {m:abs(k-10)}. {m:abs(k-10)=12} means {m:k-10=12}, so add 10 to both sides.</li>
+      </ul>
+      <div class="solution"><p>{m:(b-a)"."n=col(2, 3, k)"."col(-2, -2, 1)=-4-6+k=k-10}, so {m:abs(k-10)=12}. That gives {m:k=22} or {m:k=-2}. Since {m:k>0}, {m:k=22}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">How many planes parallel to {m:2x+y+2z=1} are exactly 6 units from it?</p>
+      <ul class="options">
+        <li data-correct>Two, one on each side</li>
+        <li data-why="A distance has a modulus in it: abs(k - 1) = 18 has two solutions, k - 1 = 18 and k - 1 = -18, one for each side of the plane.">One</li>
+        <li data-why="Each plane parallel to the first has its own fixed distance from it. Only the two planes at distance 6 on either side count, so the number is not unlimited.">As many as you like</li>
+      </ul>
+      <ol class="ladder"><li>{m:frac(abs(k-1), 3)=6}.</li><li>{m:abs(k-1)=18}.</li></ol>
+      <div class="solution"><p>{m:abs(k-1)=18} gives {m:k=19} or {m:k=-17}. The planes {m:2x+y+2z=19} and {m:2x+y+2z=-17} are both 6 units from the first, one on each side.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each of these students has made a mistake. Find it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> the line {m:l} is {m:r=col(1, 0, 2)+t col(1, 2, 2)} and {m:P} is {m:(4, 0, 5)}. The point {m:A(1, 0, 2)} is on {m:l}, so the distance from {m:P} to {m:l} is {m:abs(vec(AP))=abs(col(3, 0, 3))=3 sqrt(2)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:abs(vec(AP))} is the distance to the point {m:A}, not the shortest distance. The foot {m:F(2, 2, 4)} is nearer, and the distance is 3</li>
+        <li data-why="The length of (3, 0, 3) is sqrt(9 + 0 + 9) = 3 sqrt(2), which she worked out correctly. The mistake is in what the length stands for.">The length of {m:col(3, 0, 3)} is not {m:3 sqrt(2)}</li>
+        <li data-why="Only the foot of the perpendicular gives the shortest distance. No other point of the line does, so changing the point cannot make her method right.">She should have used a different point of the line, and then {m:abs(vec(AP))} would be right</li>
+      </ul>
+      <ol class="ladder"><li>The shortest distance is to the foot of the perpendicular.</li><li>Is {m:vec(AP)} perpendicular to the line?</li></ol>
+      <div class="solution"><p>{m:vec(AP)"."d=col(3, 0, 3)"."col(1, 2, 2)=3+0+6=9}, which is not 0, so {m:vec(AP)} is not perpendicular to the line and {m:A} is not the foot. The foot is {m:F(2, 2, 4)} and the distance is {m:abs(vec(PF))=3}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> the distance from {m:P(3, 2, 3)} to the plane {m:2x+y+2z=5} is {m:abs(2*3+2+2*3-5)=9}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not divide by {m:abs(n)=3}. The distance is {m:frac(9, 3)=3}</li>
+        <li data-why="The top of the fraction is correct: 6 + 2 + 6 - 5 = 9. The mistake is in what he does next.">The top should be 14, not 9</li>
+        <li data-why="A distance is never negative, and 9 is already positive. The modulus is not the problem here.">He should have taken the modulus of 9</li>
+      </ul>
+      <ol class="ladder"><li>The formula is {m:frac(abs(n"."p-k), abs(n))}.</li><li>What is {m:abs(n)}?</li></ol>
+      <div class="solution"><p>{m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(9, 3)=3}. The number 9 is the distance only when the normal has length 1.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> the planes {m:x+2y+2z=3} and {m:2x+4y+4z=18} are {m:frac(abs(18-3), 3)=5} apart. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The second plane must be divided by 2 first, to give {m:x+2y+2z=9}. The distance is {m:frac(abs(9-3), 3)=2}</li>
+        <li data-why="The length of the normal (1, 2, 2) is 3, which she used correctly. The mistake is in the right-hand sides.">The length of the normal is not 3</li>
+        <li data-why="Two planes with different right-hand sides are not the same plane, and these are parallel, so the distance is not 0.">The planes are the same, so the distance is 0</li>
+      </ul>
+      <ol class="ladder"><li>Do the two planes have the same normal?</li><li>Divide the second equation by 2.</li></ol>
+      <div class="solution"><p>The normals {m:col(1, 2, 2)} and {m:col(2, 4, 4)} are not the same, so the right-hand sides cannot be compared yet. {m:2x+4y+4z=18} is {m:x+2y+2z=9}, and {m:abs(9-3)=6}, so the distance is {m:frac(6, 3)=2}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> for two skew lines, {m:(b-a)"."n=-6} and {m:abs(n)=3}, so the distance between them is {m:frac(-6, 3)=-2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A distance cannot be negative. He should take the modulus: {m:frac(abs(-6), 3)=2}</li>
+        <li data-why="The sign of the top only says which way n points compared with the direction from one line to the other. It does not make a distance negative.">The lines are on the other side of each other, so the distance really is {m:-2}</li>
+        <li data-why="Dividing by the length of n is what turns the top of the fraction into a length. The top on its own is 3 times too big for a distance here.">The distance is 6, because he should not divide by {m:abs(n)}</li>
+      </ul>
+      <ol class="ladder"><li>Can a distance be negative?</li><li>The formula has a modulus on the top.</li></ol>
+      <div class="solution"><p>The formula is {m:frac(abs((b-a)"."n), abs(n))}. {m:abs(-6)=6} and {m:frac(6, 3)=2}, so the lines are 2 apart. The sign of {m:(b-a)"."n} only depends on which of the two lines is called {m:l_1}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(8, 1, 6)} to the line {m:r=col(2, 1, 0)+t col(1, 2, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:p-a=col(6, 0, 6)}. Find {m:t} from {m:frac((p-a)"."d, d"."d)}.</li><li>{m:(p-a)"."d=6+0+12=18}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You forgot the square root. {m:abs(vec(PF))^2=36}, so the distance is {m:sqrt(36)=6}.</li>
+        <li data-if="2">You gave the value of {m:t}, which says where the foot is. The question asks for the distance from {m:P} to the foot.</li>
+      </ul>
+      <div class="solution"><p>{m:(p-a)"."d=6*1+0*2+6*2=18} and {m:d"."d=1+4+4=9}, so {m:t=2} and {m:F=col(2, 1, 0)+2*col(1, 2, 2)=col(4, 5, 4)}. {m:vec(PF)=col(4, 5, 4)-col(8, 1, 6)=col(-4, 4, -2)} and {m:abs(col(-4, 4, -2))=sqrt(16+16+4)=6}.</p></div>
+    </div>
+
+    <div class="q" data-answers="13/5" data-mode="value">
+      <p class="qtext">Find the distance from {m:P(5, -2, 7)} to the plane {m:3x-4y=10}. Type only the number.</p>
+      <ol class="ladder"><li>The normal is {m:n=col(3, -4, 0)}, so {m:abs(n)=5}.</li><li>{m:n"."p-k=3*5+(-4)*(-2)+0*7-10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You forgot to divide by {m:abs(n)=5}. The top is {m:n"."p-k=13}.</li>
+        <li data-if="3/5">You lost the sign of {m:(-4)*(-2)}. A negative times a negative is positive: {m:+8}, so {m:n"."p-k=15+8-10=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=3*5+(-4)*(-2)+0*7-10=15+8+0-10=13} and {m:abs(n)=sqrt(9+16+0)=5}, so the distance is {m:frac(13, 5)}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2 | 0 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">Find the foot of the perpendicular from {m:P(4, 1, 0)} to the plane {m:2x+y-2z=0}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:F=p-s n} with {m:s=frac(n"."p-k, n"."n)}.</li><li>{m:n"."p-k=8+1+0-0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6 | 2 | -2">You moved the wrong way: you added {m:n} to {m:p}. The foot is {m:p-s n}, which is towards the plane.</li>
+        <li data-if="0 | -1 | 4">You gave the reflection {m:p-2s n}, which goes twice as far. The foot is {m:p-s n}.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=8+1+0-0=9} and {m:n"."n=4+1+4=9}, so {m:s=1}. {m:F=col(4, 1, 0)-col(2, 1, -2)=col(2, 0, 2)}. Check: {m:2*2+0-2*2=0}.</p></div>
+    </div>
+
+    <div class="q" data-type="mc">
+      <p class="qtext">Two lines {m:l_1} and {m:l_2} are parallel. What is the quickest way to find the distance between them?</p>
+      <ul class="options">
+        <li data-correct>Take any point of {m:l_1} and find its distance to {m:l_2}</li>
+        <li data-why="For parallel lines, d_1 * d_2 is the zero vector, so the denominator is 0 and the formula cannot be used. It is only for lines that are not parallel.">Use {m:frac(abs((b-a)"."n), abs(n))} with {m:n=d_1*d_2}</li>
+        <li data-why="This is the distance between one point of each line, which is only the shortest distance if those two points happen to be the ends of the common perpendicular.">Find {m:abs(b-a)} for one point on each line</li>
+      </ul>
+      <ol class="ladder"><li>Parallel lines stay the same distance apart.</li><li>What is {m:d_1*d_2} for parallel lines?</li></ol>
+      <div class="solution"><p>Parallel lines are the same distance apart everywhere, so the distance from any point of one to the other is the answer. Use the vector product method of lesson 1.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the shortest distance between {m:l_1}: {m:r=s col(0, 1, -1)} and {m:l_2}: {m:r=col(2, 2, 0)+t col(2, 0, -1)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n=col(0, 1, -1)*col(2, 0, -1)} and {m:b-a=col(2, 2, 0)}.</li><li>The top entry of {m:n} is {m:1*(-1)-(-1)*0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">A distance cannot be negative. {m:(b-a)"."n=-6} is negative because of the direction {m:n} points, so take the modulus.</li>
+        <li data-if="6">You forgot to divide by {m:abs(n)=3}. The top is {m:abs((b-a)"."n)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=col(0, 1, -1)*col(2, 0, -1)=col(1*(-1)-(-1)*0, (-1)*2-0*(-1), 0*0-1*2)=col(-1, -2, -2)} and {m:abs(n)=3}. {m:(b-a)"."n=col(2, 2, 0)"."col(-1, -2, -2)=-2-4+0=-6}. The distance is {m:frac(abs(-6), 3)=2}.</p></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the distance from the origin to the plane {m:r"."col(2, 3, 6)=14}. Type only the number.</p>
+      <ol class="ladder"><li>At the origin {m:n"."p=0}, so the top is {m:abs(0-14)}.</li><li>{m:abs(n)=sqrt(4+9+36)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You forgot to divide by {m:abs(n)=7}. The top is 14, and the distance is {m:frac(14, 7)}.</li>
+        <li data-if="2/7">You divided by {m:n"."n=49} instead of {m:abs(n)=7}. The distance is {m:frac(14, 7)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(n)=sqrt(4+9+36)=sqrt(49)=7} and {m:abs(0-14)=14}, so the distance is {m:frac(14, 7)=2}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+    <p><b>Question 1.</b> The line {m:l} has equation {m:r=col(1, 0, 1)+t col(3, 0, 4)}. The point {m:A(1, 0, 1)} is on {m:l}, and {m:P} is the point {m:(4, 2, 5)}.</p>
+
+    <div class="q" data-answers="3 | 2 | 4" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find {m:vec(AP)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AP)} is the position vector of {m:P} minus the position vector of {m:A}.</li><li>The top entry is {m:4-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 | -2 | -4">You worked out A minus P, which is the vector {m:vec(PA)}. Take the start point away from the end point: {m:vec(AP)=p-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AP)=col(4, 2, 5)-col(1, 0, 1)=col(3, 2, 4)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(3, 2, 4)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Show that {m:vec(AP)*d=col(8, 0, -6)}, where {m:d=col(3, 0, 4)} is the direction of {m:l}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:col(3, 2, 4)} and {m:col(3, 0, 4)} in the three entries.</li><li>The top entry is {m:2*4-4*0}.</li></ol>
+      <div class="solution"><p>{m:vec(AP)*d=col(3, 2, 4)*col(3, 0, 4)=col(2*4-4*0, 4*3-3*4, 3*0-2*3)=col(8, 0, -6)}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1} with {m:vec(AP)} and {m:d}</li><li><b>A1</b> for the three entries {m:8}, {m:0} and {m:-6}, with the working shown</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the shortest distance from {m:P} to {m:l}. Type only the number.</p>
+      <ol class="ladder"><li>The distance is {m:frac(abs(vec(AP)*d), abs(d))}.</li><li>{m:abs(col(8, 0, -6))=sqrt(64+0+36)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You forgot to divide by {m:abs(d)=5}. {m:abs(vec(AP)*d)=10} is the area of the parallelogram, not the distance.</li>
+        <li data-if="50">You multiplied by {m:abs(d)=5} instead of dividing by it. The distance is {m:frac(10, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(col(8, 0, -6))=sqrt(64+0+36)=10} and {m:abs(d)=sqrt(9+0+16)=5}, so the distance is {m:frac(10, 5)=2}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs(vec(AP)*d), abs(d))} with the lengths worked out</li><li><b>A1</b> for {m:2}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="4 | 0 | 5" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the foot {m:F} of the perpendicular from {m:P} to {m:l}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:t=frac(vec(AP)"."d, d"."d)}.</li><li>{m:vec(AP)"."d=3*3+2*0+4*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | 0 | 4">You forgot to add {m:a}. The foot is {m:a+t d}, not just {m:t d}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AP)"."d=col(3, 2, 4)"."col(3, 0, 4)=9+0+16=25} and {m:d"."d=9+0+16=25}, so {m:t=1}. {m:F=col(1, 0, 1)+col(3, 0, 4)=col(4, 0, 5)}.</p><ul class="markscheme"><li><b>M1</b> for {m:t=frac(vec(AP)"."d, d"."d)} with both scalar products worked out</li><li><b>A1</b> for {m:F(4, 0, 5)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="4 | -2 | 5" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(e)</b> [1 mark] Find the reflection of {m:P} in {m:l}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:p'=2f-p}.</li><li>The top entry is {m:2*4-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4 | 0 | 5">You gave the foot {m:F}, which is half way to the reflection. Go twice as far: {m:p'=2f-p}.</li>
+      </ul>
+      <div class="solution"><p>{m:p'=2f-p=2*col(4, 0, 5)-col(4, 2, 5)=col(4, -2, 5)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(4, -2, 5)}</li></ul></div>
+    </div>
+
+    <p><b>Question 2.</b> The points {m:A(1, -1, 1)}, {m:B(2, -1, 0)} and {m:C(3, 1, 0)} lie on the plane {m:alpha}, and {m:D} is the point {m:(3, 0, 4)}.</p>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:alpha} has equation {m:2x-y+2z=5}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(1, 0, -1)} and {m:vec(AC)=col(2, 2, -1)}. Their vector product is a normal.</li><li>The top entry of {m:vec(AB)*vec(AC)} is {m:0*(-1)-(-1)*2}.</li></ol>
+      <div class="solution"><p>{m:vec(AB)*vec(AC)=col(1, 0, -1)*col(2, 2, -1)=col(0*(-1)-(-1)*2, (-1)*2-1*(-1), 1*2-0*2)=col(2, -1, 2)}, so the plane is {m:2x-y+2z=k}. It contains {m:A}, so {m:k=2*1-(-1)+2*1=5}. Check {m:B}: {m:2*2+1+0=5}. Check {m:C}: {m:2*3-1+0=5}.</p><ul class="markscheme"><li><b>M1</b> for the vector product of two sides of the triangle {m:ABC}</li><li><b>A1</b> for the normal {m:col(2, -1, 2)}, or a multiple of it</li><li><b>B1</b> for {m:k=5}, found from {m:A} and checked with {m:B} and {m:C}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the shortest distance from {m:D} to {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n=col(2, -1, 2)} and {m:abs(n)=3}.</li><li>{m:n"."d-k=2*3+(-1)*0+2*4-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:n"."d-k=9}.</li>
+        <li data-if="14/3">You forgot to take away {m:k=5}. The top is {m:n"."d-k=14-5=9}, not {m:n"."d=14}.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."d-k=2*3+(-1)*0+2*4-5=14-5=9} and {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(9, 3)=3}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs(n"."d-k), abs(n))} with the top worked out</li><li><b>A1</b> for {m:3}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="1 | 1 | 2" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the foot {m:F} of the perpendicular from {m:D} to {m:alpha}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:F=d-s n} with {m:s=frac(n"."d-k, n"."n)}.</li><li>{m:n"."n=4+1+4=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5 | -1 | 6">You moved the wrong way: you added {m:n} to {m:d}. The foot is {m:d-s n}, which is towards the plane.</li>
+      </ul>
+      <div class="solution"><p>{m:s=frac(9, 9)=1}, so {m:F=col(3, 0, 4)-col(2, -1, 2)=col(1, 1, 2)}.</p><ul class="markscheme"><li><b>M1</b> for {m:d-s n} with {m:s=1}</li><li><b>A1</b> for {m:F(1, 1, 2)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-1 | 2 | 0" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Find the reflection of {m:D} in {m:alpha}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:d'=2f-d}.</li><li>The top entry is {m:2*1-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 1 | 2">You gave the foot {m:F}, which is half way to the reflection. Go twice as far: {m:d'=2f-d}.</li>
+      </ul>
+      <div class="solution"><p>{m:d'=2f-d=2*col(1, 1, 2)-col(3, 0, 4)=col(-1, 2, 0)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(-1, 2, 0)}</li></ul></div>
+    </div>
+
+    <p><b>Question 3.</b> The lines {m:l_1} and {m:l_2} have equations {m:l_1}: {m:r=col(0, 2, 1)+s col(0, -2, 1)} and {m:l_2}: {m:r=col(1, 3, 4)+t col(1, -2, 0)}.</p>
+
+    <div class="q" data-answers="2 | 1 | 2" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:n=d_1*d_2}, where {m:d_1} and {m:d_2} are the directions of the lines. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:d_1=col(0, -2, 1)} and {m:d_2=col(1, -2, 0)}.</li><li>The top entry is {m:(-2)*0-1*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2 | -1 | -2">You worked out {m:d_2*d_1}, which is the other way round. {m:d_1*d_2} starts with {m:(-2)*0-1*(-2)}.</li>
+        <li data-if="2 | -1 | 2">You lost the sign of the middle entry. It is {m:1*1-0*0=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:d_1*d_2=col(0, -2, 1)*col(1, -2, 0)=col((-2)*0-1*(-2), 1*1-0*0, 0*(-2)-(-2)*1)=col(2, 1, 2)}.</p><ul class="markscheme"><li><b>M1</b> for using the three entries of the vector product with {m:d_1} and {m:d_2}</li><li><b>A1</b> for {m:col(2, 1, 2)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the shortest distance between {m:l_1} and {m:l_2}. Type only the number.</p>
+      <ol class="ladder"><li>The distance is {m:frac(abs((b-a)"."n), abs(n))}.</li><li>{m:b-a=col(1, 3, 4)-col(0, 2, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. {m:abs((b-a)"."n)=9} is the top of the fraction.</li>
+        <li data-if="1">You divided by {m:n"."n=9} instead of {m:abs(n)=3}. The distance is {m:frac(9, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:b-a=col(1, 1, 3)} and {m:(b-a)"."n=col(1, 1, 3)"."col(2, 1, 2)=2+1+6=9}. {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(9, 3)=3}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs((b-a)"."n), abs(n))} with {m:(b-a)"."n} worked out</li><li><b>A1</b> for {m:3}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The point {m:A} is on {m:l_1} where {m:s=1}, and {m:B} is on {m:l_2} where {m:t=1}. Show that {m:AB} is the shortest segment between the two lines, and that its length agrees with part (b). Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The shortest segment is perpendicular to both lines.</li><li>Find {m:A}, {m:B} and {m:vec(AB)}, then two scalar products.</li></ol>
+      <div class="solution"><p>{m:A=col(0, 2, 1)+col(0, -2, 1)=col(0, 0, 2)} and {m:B=col(1, 3, 4)+col(1, -2, 0)=col(2, 1, 4)}, so {m:vec(AB)=col(2, 1, 2)}. {m:col(2, 1, 2)"."col(0, -2, 1)=-2+2=0} and {m:col(2, 1, 2)"."col(1, -2, 0)=2-2+0=0}, so {m:AB} is perpendicular to both lines. {m:abs(vec(AB))=sqrt(4+1+4)=3}, which agrees with part (b).</p><ul class="markscheme"><li><b>M1</b> for finding {m:A}, {m:B} and {m:vec(AB)=col(2, 1, 2)}</li><li><b>A1</b> for both scalar products equal to 0, so {m:AB} is perpendicular to both lines</li><li><b>B1</b> for {m:abs(vec(AB))=3}, which is the answer to part (b)</li></ul></div>
+    </div>
+
+    <p><b>Question 4.</b> The line {m:l} has equation {m:r=col(0, 1, 3)+t col(1, 2, 0)} and the plane {m:alpha} has equation {m:2x-y+2z=k}.</p>
+
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Show that {m:l} is parallel to {m:alpha}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>A line is parallel to a plane when its direction is perpendicular to the normal.</li><li>The normal is {m:col(2, -1, 2)}.</li></ol>
+      <div class="solution"><p>{m:col(1, 2, 0)"."col(2, -1, 2)=2-2+0=0}, so the direction of {m:l} is perpendicular to the normal, and {m:l} is parallel to {m:alpha}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(1, 2, 0)"."col(2, -1, 2)=0}, with the conclusion</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Given that {m:k=17}, find the distance between {m:l} and {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>Use the point {m:(0, 1, 3)} of the line, and {m:abs(n)=3}.</li><li>{m:n"."p-k=2*0+(-1)*1+2*3-17}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(5-17)=12}.</li>
+        <li data-if="5/3">You forgot to take away {m:k=17}. {m:n"."p=5} on its own is not the top: it is {m:n"."p-k=-12}.</li>
+      </ul>
+      <div class="solution"><p>{m:n"."p-k=0-1+6-17=-12} and {m:abs(n)=3}, so the distance is {m:frac(abs(-12), 3)=4}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs(n"."p-k), abs(n))} with a point of the line</li><li><b>A1</b> for {m:4}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="11" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The line {m:l} is 2 units from {m:alpha}. Given that {m:k>5}, find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(abs(5-k), 3)=2}, so {m:abs(5-k)=6}.</li><li>Since {m:k>5}, {m:5-k} is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is the plane on the other side of the line, from {m:5-k=6}. The question says {m:k>5}, so use {m:5-k=-6}.</li>
+        <li data-if="7">You forgot to multiply 2 by {m:abs(n)=3}. {m:frac(abs(5-k), 3)=2} gives {m:abs(5-k)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(abs(5-k), 3)=2} gives {m:abs(5-k)=6}. Since {m:k>5}, {m:5-k=-6} and {m:k=11}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs(5-k), 3)=2}</li><li><b>A1</b> for {m:k=11}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-1" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Write down the other value of {m:k} for which {m:l} is 2 units from {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>The line is 2 units from the plane on the other side too.</li><li>{m:5-k=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You made a sign slip. {m:5-k=6} gives {m:-k=1}, so {m:k=-1}, not {m:1}.</li>
+        <li data-if="3">You forgot to multiply 2 by {m:abs(n)=3}. {m:abs(5-k)=6}, not 2.</li>
+      </ul>
+      <div class="solution"><p>{m:5-k=6} gives {m:k=-1}. The planes {m:2x-y+2z=11} and {m:2x-y+2z=-1} are on either side of the line, each 2 units from it.</p><ul class="markscheme"><li><b>B1</b> for {m:k=-1}</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the foot has {m:t=frac((p-a)"."d, d"."d)}.</b> The point {m:a+t d} is the nearest point of the line to {m:P} when {m:vec(PF)=a+t d-p} is perpendicular to {m:d}. That is {m:(a+t d-p)"."d=0}, so {m:t d"."d=(p-a)"."d}. Any other point of the line is further away, because the distance to {m:a+u d} squared is {m:abs(vec(PF))^2+(u-t)^2 abs(d)^2}, by Pythagoras, and that is smallest when {m:u=t}.</li>
+      <li><b>Why {m:frac(abs((p-a)*d), abs(d))} is the distance.</b> {m:abs((p-a)*d)=abs(p-a)abs(d)sin theta}, so dividing by {m:abs(d)} leaves {m:abs(p-a)sin theta}, which is the side opposite {m:theta} in the right-angled triangle {m:APF}: the distance from {m:P} to the line.</li>
+      <li><b>Why {m:frac(abs(n"."p-k), abs(n))} is the distance to a plane.</b> The foot is {m:p-s n} for some {m:s}, because the shortest path runs along the normal. Putting that point in the plane gives {m:s=frac(n"."p-k, n"."n)}, and the length of {m:s n} is {m:abs(s)abs(n)=frac(abs(n"."p-k), abs(n))}.</li>
+      <li><b>Why {m:frac(abs((b-a)"."n), abs(n))} is the distance between skew lines.</b> Any vector from {m:l_1} to {m:l_2} is {m:b-a+t d_2-s d_1}. The two direction vectors are perpendicular to {m:n}, so they add nothing to the scalar product with {m:n}, and every such vector has the same component along {m:n}. The shortest vector is the one that is entirely along {m:n}, so its length is that component: {m:frac(abs((b-a)"."n), abs(n))}.</li>
+      <li><b>Why the foot is the midpoint of {m:P} and its reflection.</b> A reflection in a mirror keeps the segment {m:PP'} perpendicular to the mirror and puts the mirror half way along it. The foot of the perpendicular from {m:P} is exactly where that segment crosses the mirror.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:abs(p-a)}, the distance to a point of the line, as the shortest distance.</li>
+      <li>Forgetting to divide by {m:abs(d)}, {m:abs(n)} or {m:abs(d_1*d_2)}, and giving the top of the fraction as the distance.</li>
+      <li>Dividing by {m:d"."d}, {m:n"."n} or {m:a+b+c} when the length is {m:sqrt(d"."d)} or {m:sqrt(a^2+b^2+c^2)}.</li>
+      <li>Using the scalar product where the vector product is needed for a point and a line, or the other way round.</li>
+      <li>Leaving a negative distance, instead of taking the modulus.</li>
+      <li>Comparing the right-hand sides of two planes before giving them the same normal.</li>
+      <li>Using the distance formula for two parallel lines, where {m:d_1*d_2} is the zero vector.</li>
+      <li>Giving the foot {m:F} when the reflection {m:P'} is asked for, or the reflection when the foot is asked for.</li>
+      <li>Moving along the normal the wrong way, adding {m:s n} instead of taking it away.</li>
+      <li>Giving one answer when a distance equation has two, one on each side.</li>
+      <li>Giving the vector {m:vec(PF)} when the point {m:F} is asked for.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="vector-distances">
+      <li><label><input type="checkbox"> find the foot of the perpendicular from a point to a line, and the shortest distance, by the foot and by the vector product</label></li>
+      <li><label><input type="checkbox"> find the shortest distance from a point to a plane, from a Cartesian, a normal or a vector-form equation, and the foot</label></li>
+      <li><label><input type="checkbox"> find the distance between two parallel lines, two parallel planes, or a line and a plane parallel to it</label></li>
+      <li><label><input type="checkbox"> find the shortest distance between two skew lines, and decide from the numbers whether they are parallel, skew or meet</label></li>
+      <li><label><input type="checkbox"> find the ends of the common perpendicular of two skew lines</label></li>
+      <li><label><input type="checkbox"> reflect a point in a line or a plane, using the foot as the midpoint</label></li>
+      <li><label><input type="checkbox"> use a given distance to find an unknown, and give both values when there are two</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
