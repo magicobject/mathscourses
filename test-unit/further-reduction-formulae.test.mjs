@@ -230,6 +230,7 @@ number(LESSON_THREE, 'to find {m:R_2} to 2 decimal places', R(2), 'value', { '-6
 // lesson 4: tan^n
 number(LESSON_FOUR, 'find {m:T_7} to 3 decimal places', T(7), 'value', { '0.263': 1 / 6 + T(5), '0.046': 1 / 7 - T(5) });
 number(LESSON_FOUR, 'find {m:T_5} exactly', T(5), 'exact', { '3/4-(1/2)ln2': 1 / 4 + T(3), '(1/2)ln2-3/10': 1 / 5 - T(3) });
+CHECKS.at(-1).notation = { '1/2ln2-1/4': '0.4713' }; // a typing note: the checker will not take this unbracketed form, so there is no slip value to compare
 number(LESSON_FOUR, 'Find {m:k} when {m:n=9}', T(9) + T(7), 'value', { '1/9': 1 / 9, '1/10': 1 / 10 });
 number(LESSON_FOUR, 'find the area to 3 decimal places', T(6), 'value', { '0.319': 1 / 5 + T(4), '0.048': 1 / 6 - T(4) });
 number(LESSON_FOUR, 'find {m:U_3} to 3 decimal places', U(3), 'value', { '-0.193': 1 / 2 - U(1), '2.193': 3 / 2 + U(1) });
@@ -415,7 +416,14 @@ test('every typed question has a truth in the table, and the keys are that truth
 test('every wrong answer is a named slip with its own value, never also a right answer', () => {
   for (const check of CHECKS) {
     const question = findIn(check.within, ...check.fragments);
-    assert.equal(question.wrongs.length, Object.keys(check.slips).length, `${check.fragments[0]}: every wrong-answer message is in the table, and every slip has a message`);
+    const notation = check.notation ?? {};
+    assert.equal(question.wrongs.length, Object.keys(check.slips).length + Object.keys(notation).length, `${check.fragments[0]}: every wrong-answer message is in the table, and every slip has a message`);
+    for (const [typedForm, statedValue] of Object.entries(notation)) {
+      const wrong = wrongFor(question, typedForm);
+      assert.ok(wrong, `${check.fragments[0]}: a typing note for ${typedForm}`);
+      assert.ok(!matches(typedForm, question.keys, question.mode), `${check.fragments[0]}: ${typedForm} is not accepted`);
+      assert.ok(wrong.message.includes(statedValue), `${check.fragments[0]}: the typing note for ${typedForm} states ${statedValue}`);
+    }
     for (const [wrongKey, slip] of Object.entries(check.slips)) {
       const wrong = wrongFor(question, wrongKey);
       assert.ok(wrong, `${check.fragments[0]}: a message for ${wrongKey}`);
@@ -453,6 +461,11 @@ test('typed answers are accepted in their other written forms, and wrong ones ar
   for (const typed of ['(ln2)/2-1/4', '(ln 2)/2-1/4', '(2ln2-1)/4', '1/2 ln 2 - 1/4', '(1/2)ln2-0.25', 'ln2/2-0.25']) assert.ok(matches(typed, find('find {m:T_5} exactly').keys, 'exact'), `${typed} is accepted for T_5`);
   // the checker reads 1/2ln2 as 1/(2 ln 2), as it does everywhere, so that unbracketed form is not a key: it must not be accepted as the value 0.097
   assert.ok(!matches('1/(2ln2)-1/4', find('find {m:T_5} exactly').keys, 'exact'), '1/(2 ln 2) - 1/4 is a different number');
+  // the unbracketed way of typing it is caught by its own message, which states 0.4713
+  const bareHalfLn = find('find {m:T_5} exactly').wrongs.find((wrong) => wrong.values.some((value) => matches('1/2ln2-1/4', [value], 'exact')));
+  assert.ok(bareHalfLn, '1/2ln2-1/4 gets its own message');
+  assert.ok(bareHalfLn.message.includes('0.4713'), 'the message states the value 0.4713');
+  assert.ok(close(1 / (2 * ln(2)) - 1 / 4, 0.4713, 5e-5), '1/(2 ln 2) - 1/4 is 0.4713 to 4 places');
   assert.ok(matches('n/2', find('Integrating by parts gives {m:H_n=frac(e^2, 2)-q H_(n-1)}').keys, 'exact'));
   assert.ok(matches('n/4', find('Parts gives {m:R_n=frac(e^4, 4)-q R_(n-1)}').keys, 'exact'));
   assert.ok(matches('0.3', ['0.3'], 'value'));
