@@ -479,7 +479,7 @@ test.describe('display on a phone', () => {
     await page.goto('/courses/gcse/fractions.html');
     expect(await page.locator('.site-header').evaluate((e) => getComputedStyle(e).position)).toBe('static');
     await page.locator('.read-tools summary').click();
-    const heights = await page.locator('.read-tools summary, .read-btn, .header-cta, a.brand').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    const heights = await page.locator('.read-tools summary, .read-btn, .header-cta:visible, a.brand, nav.mainnav a').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
     for (const h of heights) expect(h).toBeGreaterThanOrEqual(43);
   });
 
