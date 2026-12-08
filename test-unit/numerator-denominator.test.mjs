@@ -7,26 +7,32 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 const pageFolders = ['a-level', 'further-pure'].map((course) => new URL(`../src/pages/courses/${course}/`, import.meta.url));
 
-const fractionSensePhrases = [
-  /\b(top|bottom) of the fraction/i,
-  /\btop and (the )?bottom\b/i,
-  /\bthe (top|bottom) (is|becomes|gives|has)\b/i,
-  /\btop-heavy\b/i,
-  /\bcommon bottom\b/i,
-];
-
-// Pages with no fractions to name, where "the top is" and "top and bottom" mean a position in a figure (the upper
-// curve, the limits on an integral sign, the top of a wheel) or a column vector's top and bottom numbers. The
-// phrases are only checked on the other pages.
+// Pages where "the top is", "top and bottom", "tops" and "bottoms" mean a position and not a fraction's part: the
+// upper curve and the limits on an integral sign (area between curves, definite integrals), the top of a wheel
+// (parametric), a graph's top and bottom (functions, trig graphs), a column vector's top and bottom entries
+// (vectors 2D and 3D), and the straight tops of the trapezium rule's strips.
 const pagesWhereTopAndBottomMeanPosition = new Set([
   'area-between-curves.html',
   'definite-integrals.html',
   'functions.html',
   'parametric.html',
   'trig-graphs.html',
+  'trapezium-rule.html',
   'vectors-2d.html',
   'vectors-3d.html',
 ]);
+
+/** Each phrase is checked on every page, except those named in `exemptPages`. */
+const fractionSensePhrases = [
+  { phrase: /\b(top|bottom) of the fraction/i, exemptPages: new Set() },
+  { phrase: /\btop-heavy\b/i, exemptPages: new Set() },
+  { phrase: /\bcommon bottom\b/i, exemptPages: new Set() },
+  { phrase: /\btop and (the )?bottom\b/i, exemptPages: pagesWhereTopAndBottomMeanPosition },
+  { phrase: /\bthe (top|bottom) (is|becomes|gives|has)\b/i, exemptPages: pagesWhereTopAndBottomMeanPosition },
+  { phrase: /\b(tops|bottoms)\b/i, exemptPages: pagesWhereTopAndBottomMeanPosition },
+  // "on top" of a fraction; not "on top of" something, "on top and underneath" (a column), "on top," or "on top." (a position)
+  { phrase: /\bon top\b(?! of\b| and\b|[,.])/i, exemptPages: pagesWhereTopAndBottomMeanPosition },
+];
 
 const pageFiles = pageFolders.flatMap((folder) =>
   readdirSync(folder)
@@ -41,9 +47,10 @@ test('there are enough A-level and Further pages for the scan to mean something'
 test('A-level and Further pages say numerator and denominator, not top and bottom, for a fraction', () => {
   const offences = [];
   for (const file of pageFiles) {
-    if (pagesWhereTopAndBottomMeanPosition.has(file.pathname.split('/').pop() ?? '')) continue;
+    const pageName = file.pathname.split('/').pop() ?? '';
     const text = readFileSync(file, 'utf8');
-    for (const phrase of fractionSensePhrases) {
+    for (const { phrase, exemptPages } of fractionSensePhrases) {
+      if (exemptPages.has(pageName)) continue;
       const found = new RegExp(phrase.source, `${phrase.flags}g`);
       for (const match of text.matchAll(found)) {
         const context = text.slice(Math.max(0, match.index - 40), match.index + 60).replace(/\s+/g, ' ');

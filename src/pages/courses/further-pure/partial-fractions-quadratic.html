@@ -814,7 +814,7 @@
         <li data-why="The numerator is a quadratic and the denominator is a cubic, so the numerator has the lower degree. This fraction is already proper, and splits straight into the usual three pieces.">It is {m:frac(3x^2+1, (x-1)(x^2+4))}</li>
         <li data-why="The numerator is a number, of degree zero, and the denominator is a cubic, so the numerator has the lower degree. This fraction is already proper, and needs no constant out first.">It is {m:frac(5, (x+2)(x^2+1))}</li>
       </ul>
-      <ol class="ladder"><li>Compare the degree of the top with the degree of the denominator.</li><li>The denominator {m:(x+1)(x^2+4)} is a cubic.</li></ol>
+      <ol class="ladder"><li>Compare the degree of the numerator with the degree of the denominator.</li><li>The denominator {m:(x+1)(x^2+4)} is a cubic.</li></ol>
       <div class="solution"><p>The denominator is a cubic in every case. Only {m:x^3+2} has the same degree, so only that fraction is improper.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
@@ -884,7 +884,7 @@
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] Show that {m:frac(1, (x+1)(x^2+1))=frac(1, 2)(frac(1, x+1)+frac(1-x, x^2+1))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put the two fractions in the bracket over the common denominator {m:(x+1)(x^2+1)}.</li><li>The tops are {m:x^2+1} and {m:(1-x)(x+1)}.</li></ol>
+      <ol class="ladder"><li>Put the two fractions in the bracket over the common denominator {m:(x+1)(x^2+1)}.</li><li>The numerators are {m:x^2+1} and {m:(1-x)(x+1)}.</li></ol>
       <div class="solution">
         <p>{m:frac(1, x+1)+frac(1-x, x^2+1)=frac((x^2+1)+(1-x)(x+1), (x+1)(x^2+1))=frac(x^2+1+1-x^2, (x+1)(x^2+1))=frac(2, (x+1)(x^2+1))}. Multiplying by {m:frac(1, 2)} gives the left side.</p>
         <ul class="markscheme">
@@ -903,14 +903,14 @@
     <p>So far you started with one fraction and split it. You can also go the other way: you have the pieces, or the answer to the integral, and you work back to the fraction. This is how examiners check your constants, and how a question builds an integral from the answer.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the fraction to the integral: split it into partial fractions, find {m:A}, {m:B} and {m:C}, then integrate each piece.</p><p>{m:frac(3x^2+4x+11, (x+1)(x^2+4))=frac(2, x+1)+frac(x+3, x^2+4)}, so the integral is {m:2 ln(abs(x+1))+frac(1, 2) ln(x^2+4)+frac(3, 2) arctan(frac(x, 2))}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the pieces to the fraction: put them over the common denominator and add the tops. From the integral to the fraction: differentiate it, then put the pieces over a common denominator.</p><p>The derivative of {m:2 ln(abs(x+1))+frac(1, 2) ln(x^2+4)+frac(3, 2) arctan(frac(x, 2))} is {m:frac(2, x+1)+frac(x, x^2+4)+frac(3, x^2+4)}, which is {m:frac(2, x+1)+frac(x+3, x^2+4)}, and over a common denominator that is {m:frac(3x^2+4x+11, (x+1)(x^2+4))}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the pieces to the fraction: put them over the common denominator and add the numerators. From the integral to the fraction: differentiate it, then put the pieces over a common denominator.</p><p>The derivative of {m:2 ln(abs(x+1))+frac(1, 2) ln(x^2+4)+frac(3, 2) arctan(frac(x, 2))} is {m:frac(2, x+1)+frac(x, x^2+4)+frac(3, x^2+4)}, which is {m:frac(2, x+1)+frac(x+3, x^2+4)}, and over a common denominator that is {m:frac(3x^2+4x+11, (x+1)(x^2+4))}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: combining the pieces</h3>
       <p>Write {m:frac(2, x+1)+frac(x+3, x^2+4)} as a single fraction.</p>
       <ol class="steps">
         <li>The common denominator is {m:(x+1)(x^2+4)}.</li>
-        <li>The tops: {m:2(x^2+4)} for the first, and {m:(x+3)(x+1)} for the second.</li>
+        <li>The numerators: {m:2(x^2+4)} for the first, and {m:(x+3)(x+1)} for the second.</li>
         <li>{m:2x^2+8+x^2+4x+3=3x^2+4x+11}.</li>
       </ol>
       <p>So the fraction is {m:frac(3x^2+4x+11, (x+1)(x^2+4))}, which is the fraction you started with in lesson 2.</p>
@@ -920,7 +920,7 @@
       <p>The integral of {m:f(x)} is {m:3 ln(abs(x-1))+2 arctan x+c}. Find {m:f(x)} as a single fraction.</p>
       <ol class="steps">
         <li>{m:f(x)} is the derivative of the integral: {m:f(x)=frac(3, x-1)+frac(2, x^2+1)}.</li>
-        <li>Over the common denominator {m:(x-1)(x^2+1)}: the tops are {m:3(x^2+1)} and {m:2(x-1)}.</li>
+        <li>Over the common denominator {m:(x-1)(x^2+1)}: the numerators are {m:3(x^2+1)} and {m:2(x-1)}.</li>
         <li>{m:3x^2+3+2x-2=3x^2+2x+1}.</li>
       </ol>
       <p>So {m:f(x)=frac(3x^2+2x+1, (x-1)(x^2+1))}.</p>

@@ -924,7 +924,7 @@ export const TERMS = [
     example: ['For {m:frac(1, 4)} and {m:frac(1, 6)} it is 12.', 'For {m:frac(1, x(x+1))} and {m:frac(1, (x+1)^2)} it is {m:x(x+1)^2}.'],
     watch: 'A common denominator that is not the lowest still works, but the working is longer and the answer may need cancelling.',
     see: ['algebraic-fraction', 'repeated-factor'],
-    aka: ['LCD', 'common denominator'],
+    aka: ['LCD', 'common bottom'],
   },
   {
     id: 'repeated-factor',

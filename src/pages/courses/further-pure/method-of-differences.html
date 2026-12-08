@@ -39,8 +39,8 @@
       <p class="qtext">Work out {m:frac(1, 2)-frac(1, 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Write both fractions over a common denominator: the smallest number that 2 and 3 both go into.</li><li>{m:frac(1, 2)=frac(3, 6)} and {m:frac(1, 3)=frac(2, 6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0">You subtracted the tops and the bottoms separately: {m:frac(1-1, 2-3)}. To subtract fractions, put them over a common denominator first.</li>
-        <li data-if="-1">You subtracted the bottoms, {m:2-3=-1}, and kept the numerator. The bottoms stay as they are, once they match.</li>
+        <li data-if="0">You subtracted the numerators and the denominators separately: {m:frac(1-1, 2-3)}. To subtract fractions, put them over a common denominator first.</li>
+        <li data-if="-1">You subtracted the denominators, {m:2-3=-1}, and kept the numerator. The denominators stay as they are, once they match.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 2)-frac(1, 3)=frac(3, 6)-frac(2, 6)=frac(1, 6)}.</p></div>
     </div>
@@ -387,7 +387,7 @@
     <p>A product of two factors {m:r} and {m:r+k} always splits in the same way. The pieces have a gap of {m:k}, and the sum is divided by {m:k}:</p>
     <p>{m:frac(1, r(r+k))=frac(1, k)(frac(1, r)-frac(1, r+k))}</p>
     <div class="key">
-      <p><b>Key idea:</b> split the term into partial fractions, then check that the pieces are the same function evaluated at two different places, such as {m:r} and {m:r+k}. If they are, the series telescopes: write out the first few terms and the last few, and find the pieces that survive. A number in front of a term is taken outside the sum. If the factors are {m:2r-1} and {m:2r+1}, the pieces are {m:f(r)=frac(1, 2r-1)} and {m:f(r+1)=frac(1, 2r+1)}. They are neighbours as values of {m:r}, even though the numbers in the bottoms are 2 apart, so the gap is 1.</p>
+      <p><b>Key idea:</b> split the term into partial fractions, then check that the pieces are the same function evaluated at two different places, such as {m:r} and {m:r+k}. If they are, the series telescopes: write out the first few terms and the last few, and find the pieces that survive. A number in front of a term is taken outside the sum. If the factors are {m:2r-1} and {m:2r+1}, the pieces are {m:f(r)=frac(1, 2r-1)} and {m:f(r+1)=frac(1, 2r+1)}. They are neighbours as values of {m:r}, even though the numbers in the denominators are 2 apart, so the gap is 1.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a product of neighbours</h3>
@@ -858,7 +858,7 @@
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] Show that {m:frac(1, r(r+1)(r+2))=frac(1, 2)(frac(1, r(r+1))-frac(1, (r+1)(r+2)))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put the two fractions in the bracket over their common denominator, which is {m:r(r+1)(r+2)}.</li><li>The tops are {m:(r+2)} and {m:r}.</li></ol>
+      <ol class="ladder"><li>Put the two fractions in the bracket over their common denominator, which is {m:r(r+1)(r+2)}.</li><li>The numerators are {m:(r+2)} and {m:r}.</li></ol>
       <div class="solution"><p>{m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac((r+2)-r, r(r+1)(r+2))=frac(2, r(r+1)(r+2))}. Multiplying by {m:frac(1, 2)} gives {m:frac(1, r(r+1)(r+2))}.</p><ul class="markscheme"><li><b>M1</b> for a common denominator, {m:r(r+1)(r+2)}</li><li><b>A1</b> for the numerator {m:(r+2)-r=2}</li><li><b>A1</b> for multiplying by {m:frac(1, 2)} and the conclusion</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
@@ -1073,7 +1073,7 @@
     </div>
     <div class="q" data-answers="29" data-mode="value">
       <p class="qtext">The sum of the first {m:n} terms of {m:sum(r=1, n)frac(1, r(r+1))} is {m:frac(29, 30)}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:S_n=frac(n, n+1)}.</li><li>Set {m:frac(n, n+1)=frac(29, 30)}, and compare the tops and the bottoms.</li></ol>
+      <ol class="ladder"><li>{m:S_n=frac(n, n+1)}.</li><li>Set {m:frac(n, n+1)=frac(29, 30)}, and compare the numerators and the denominators.</li></ol>
       <ul class="wrong">
         <li data-if="30">That is {m:n+1}, the denominator of the fraction. {m:S_n=frac(n, n+1)}, so {m:n=29}, and {m:n+1=30}.</li>
       </ul>
