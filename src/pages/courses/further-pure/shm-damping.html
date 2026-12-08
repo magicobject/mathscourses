@@ -18,7 +18,7 @@
     <div class="key"><p>This page builds on the topic <a href="second-order-particular.html">Particular integrals</a>. You need to solve a second-order equation with constant coefficients by its auxiliary equation (two real roots, a repeated root or complex roots), find {m:A} and {m:B} from starting values, and find a particular integral for a cosine or sine on the right-hand side. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-simple-harmonic-motion">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include simple harmonic motion, damped oscillations and the three kinds of damping read from the auxiliary equation, and many include forced oscillations as a second-order equation with a trigonometric right-hand side. Some give the standard solution forms in the formula booklet, and boards differ over how much modelling language they expect, so check your own specification for what is given and what you must learn.</p>
-    <p><b>Names.</b> {m:x} is the displacement from the rest position, at time {m:t}. Its derivatives are the velocity {m:frac(dx, dt)} and the acceleration {m:frac(d^2x, dt^2)}. Some books write them with dots over the {m:x}; this page writes them out. A mass {m:m} on a spring of stiffness {m:k} with a damping force {m:c} times the speed has the equation {m:m frac(d^2x, dt^2)+c frac(dx, dt)+k x=0}.</p>
+    <p><b>Names.</b> {m:x} is the displacement from the rest position, at time {m:t}. Its derivatives are the velocity {m:frac(dx, dt)} and the acceleration {m:frac(d^2x, dt^2)}. Some books write them with dots over the {m:x}; this page writes them out. A mass {m:M} on a spring of stiffness {m:k} with a damping force {m:c} times the speed has the equation {m:M frac(d^2x, dt^2)+c frac(dx, dt)+k x=0}.</p>
     <p><b>Calculator or by hand?</b> The equations are solved by hand and most answers are exact. Use a calculator for decimal answers, in radians, and keep exact values until the last line.</p></div>
   </div>
 </section>
@@ -33,7 +33,7 @@
         <li>When a question asks for two roots, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
         <li>A decimal answer says how many decimal places. Work in radians.</li>
         <li>Put brackets round a power that has more than one symbol in it: <span class="typed">e^(-2t)</span>, not <span class="typed">e^-2t</span>. Put the argument of sin and cos in brackets too, like <span class="typed">cos(5t)</span>.</li>
-        <li>When a question asks for a function, type it like <span class="typed">3cos(2t)+sin(2t)</span> or <span class="typed">e^(-t)(2cos(3t)+sin(3t))</span>. Any equal way of writing it is accepted.</li>
+        <li>When a question asks for a function, type it like <span class="typed">3cos(2t)+sin(2t)</span> or <span class="typed">e^(-t)(2cos(3t)+sin(3t))</span>. The usual ways of writing it are accepted.</li>
         <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
       </ul>
     </div>
@@ -70,13 +70,13 @@
       </ul>
       <div class="solution"><p>{m:m^2=-9}, so {m:m=plusminus 3i} and {m:k=3}.</p></div>
     </div>
-    <div class="q" data-answers="-3" data-mode="value">
-      <p class="qtext">{m:frac(d^2y, dx^2)+6 frac(dy, dx)+9y=0} has a repeated root. Find it. Type only the number.</p>
-      <ol class="ladder"><li>The auxiliary equation is {m:m^2+6m+9=0}.</li><li>It is a perfect square.</li></ol>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+10 frac(dy, dx)+25y=0} has a repeated root. Find it. Type only the number.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+10m+25=0}.</li><li>It is a perfect square.</li></ol>
       <ul class="wrong">
-        <li data-if="3">The sign is wrong. {m:(m+3)^2=0} means {m:m+3=0}, so {m:m=-3}. Check: {m:9-18+9=0}.</li>
+        <li data-if="5">The sign is wrong. {m:(m+5)^2=0} means {m:m+5=0}, so {m:m=-5}, not 5. Check: {m:25-50+25=0}.</li>
       </ul>
-      <div class="solution"><p>{m:m^2+6m+9=(m+3)^2=0}, so {m:m=-3}.</p></div>
+      <div class="solution"><p>{m:m^2+10m+25=(m+5)^2=0}, so {m:m=-5}.</p></div>
     </div>
     </details>
   </div>
@@ -85,7 +85,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Simple harmonic motion</h2>
-    <p>A body moves in a straight line, and its acceleration always points towards a fixed point {m:O} and is proportional to its distance from {m:O}. Measure the displacement {m:x} from {m:O}, with the minus sign saying that the acceleration points back towards {m:O}. Then {m:frac(d^2x, dt^2)=-omega^2 x}, where {m:omega>0}. This is <b>simple harmonic motion</b> (SHM). A mass on a spring, with no damping, is an example: Hooke&rsquo;s law says the spring pulls back with a force {m:k x}, so {m:m frac(d^2x, dt^2)=-k x} and {m:omega^2=frac(k, m)}. A pendulum swinging through small angles is another.</p>
+    <p>A body moves in a straight line, and its acceleration always points towards a fixed point {m:O} and is proportional to its distance from {m:O}. Measure the displacement {m:x} from {m:O}, with the minus sign saying that the acceleration points back towards {m:O}. Then {m:frac(d^2x, dt^2)=-omega^2 x}, where {m:omega>0}. This is <b>simple harmonic motion</b> (SHM). A mass on a spring, with no damping, is an example: Hooke&rsquo;s law says the spring pulls back with a force {m:k x}, so {m:M frac(d^2x, dt^2)=-k x} and {m:omega^2=frac(k, M)}. A pendulum swinging through small angles is another.</p>
     <p>The equation has no first-derivative term. Its auxiliary equation is {m:m^2+omega^2=0}, so {m:m=plusminus omega i}, and the general solution is {m:x=A cos omega t+B sin omega t}.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:frac(d^2x, dt^2)=-omega^2 x}, the motion is {m:x=A cos omega t+B sin omega t=R cos(omega t-alpha)}, where {m:R=sqrt(A^2+B^2)}, {m:R cos alpha=A} and {m:R sin alpha=B}. The <b>amplitude</b> is {m:R}. The <b>period</b> (time for one full oscillation) is {m:T=frac(2 pi, omega)}, and the frequency is {m:frac(1, T)}. The starting values give {m:x(0)=A} and {m:frac(dx, dt)=omega B} at {m:t=0}. The greatest speed is {m:R omega} (at {m:x=0}), the greatest acceleration is {m:R omega^2} (at the ends), and at any displacement {m:x} the speed {m:v} satisfies {m:v^2=omega^2(R^2-x^2)}. Neither the period nor {m:omega} depends on the amplitude.</p>
@@ -145,7 +145,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: a mass on a spring</h3>
-      <p>A mass of 0.5 kg hangs on a spring of stiffness 18 N per metre, with no damping. Find the period.</p>
+      <p>A mass of 0.5 kg hangs on a spring of stiffness 18 N per metre, with no damping, and {m:x} is the displacement from the equilibrium position. Find the period.</p>
       <ol class="steps">
         <li>{m:0.5 frac(d^2x, dt^2)=-18x}, so {m:frac(d^2x, dt^2)=-36x} and {m:omega=6}.</li>
         <li>{m:T=frac(2 pi, 6)=frac(pi, 3)=1.047} seconds to 3 decimal places.</li>
@@ -250,8 +250,8 @@
       <p class="qtext">Why is {m:frac(d^2x, dt^2)=4x} not simple harmonic motion?</p>
       <ul class="options">
         <li data-correct>The acceleration has the same sign as the displacement, so it pushes away from the centre. The auxiliary equation {m:m^2=4} has real roots {m:plusminus 2}, and the solutions grow instead of oscillating</li>
-        <li data-why="The size of the constant is not the problem. A positive constant in this place gives real roots whatever its size, and the motion runs away from the centre. The fault is the sign.">The constant 4 is too large for SHM</li>
-        <li data-why="Equations of SHM do not need a first-derivative term. The missing term is correct. What is wrong is that the acceleration points away from the centre, which gives exponential growth.">There is no first-derivative term</li>
+        <li data-why="The size of the constant is not the problem. A positive constant in this place gives real roots whatever its size, and the motion runs away from the centre. The fault is the sign.">The constant 4 is too large, because SHM needs a constant that is small</li>
+        <li data-why="Equations of SHM do not need a first-derivative term. The missing term is correct. What is wrong is that the acceleration points away from the centre, which gives exponential growth.">The equation has no first-derivative term, and SHM needs one to oscillate</li>
       </ul>
       <ol class="ladder"><li>Write the auxiliary equation.</li><li>Are its roots real or complex?</li></ol>
       <div class="solution"><p>{m:m^2-4=0} gives {m:m=plusminus 2}, so {m:x=A e^(2t)+B e^(-2t)}. This grows without limit, and SHM stays within its amplitude.</p></div>
@@ -262,7 +262,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Damping: reading the three cases from the roots</h2>
-    <p>A real spring loses energy to friction or air resistance. A common model is a damping force that opposes the motion and is proportional to the speed: {m:c frac(dx, dt)}, with {m:c>0}. With Hooke&rsquo;s law for the spring, Newton&rsquo;s second law gives {m:m frac(d^2x, dt^2)=-k x-c frac(dx, dt)}, that is {m:m frac(d^2x, dt^2)+c frac(dx, dt)+k x=0}. In general, write {m:a frac(d^2x, dt^2)+b frac(dx, dt)+c x=0}, with {m:a}, {m:b} and {m:c} all positive. You solve it by the auxiliary equation {m:a m^2+b m+c=0}, and the <em>discriminant</em> {m:b^2-4a c} decides what kind of motion you get.</p>
+    <p>A real spring loses energy to friction or air resistance. A common model is a damping force that opposes the motion and is proportional to the speed: {m:c frac(dx, dt)}, with {m:c>0}. With Hooke&rsquo;s law for the spring, Newton&rsquo;s second law gives {m:M frac(d^2x, dt^2)=-k x-c frac(dx, dt)}, that is {m:M frac(d^2x, dt^2)+c frac(dx, dt)+k x=0}. In general, write {m:a frac(d^2x, dt^2)+b frac(dx, dt)+c x=0}, with {m:a}, {m:b} and {m:c} all positive. Take care with the letter {m:c}: in the spring model it is the damping constant, which is the middle coefficient {m:b} of the general form, and in the general form {m:c} is the constant term, which is the stiffness {m:k}. Each question says which equation it means. The letter {m:m} is kept for the auxiliary equation, and the mass is written {m:M}. You solve it by the auxiliary equation {m:a m^2+b m+c=0}, and the <em>discriminant</em> {m:b^2-4a c} decides what kind of motion you get.</p>
     <div class="key">
       <p><b>Key idea:</b> the three cases are the three kinds of root. <b>Light damping</b>: {m:b^2-4a c<0}, complex roots {m:-p plusminus q i}, and {m:x=e^(-p t)(A cos q t+B sin q t)}, an oscillation that dies away. <b>Critical damping</b>: {m:b^2-4a c=0}, a repeated root {m:-p}, and {m:x=(A+B t)e^(-p t)}, no oscillation, the fastest return to rest. <b>Heavy damping</b>: {m:b^2-4a c>0}, two different real roots, both negative, and {m:x=A e^(m_1 t)+B e^(m_2 t)}, no oscillation and a slower return. In every case {m:p=frac(b, 2a)} for the first two, and the motion dies away because every root has a negative real part.</p>
     </div>
@@ -548,7 +548,7 @@
       </ul>
       <div class="solution"><p>{m:4m^2+4m+17=0} gives {m:m=frac(-4 plusminus sqrt(16-272), 8)=-frac(1, 2) plusminus 2i}. So {m:e^(-t/2)=frac(1, 2)} and {m:t=2 ln 2=1.386}.</p></div>
     </div>
-    <div class="q" data-answers="e^(-4t)(cos(3t)+2sin(3t));e^(-4t)(2sin(3t)+cos(3t))" data-mode="exact">
+    <div class="q" data-answers="e^(-4t)(cos(3t)+2sin(3t));e^(-4t)(2sin(3t)+cos(3t));e^(-4t)cos(3t)+2e^(-4t)sin(3t)" data-mode="exact">
       <p class="qtext">{m:frac(d^2x, dt^2)+8 frac(dx, dt)+25x=0}, with {m:x=1} and {m:frac(dx, dt)=2} when {m:t=0}. Find {m:x}. Type it like <span class="typed">e^(-t)(3cos(2t)+sin(2t))</span>.</p>
       <ol class="ladder"><li>The roots are {m:-4 plusminus 3i}.</li><li>{m:A=1}, and {m:-4A+3B=2}.</li></ol>
       <ul class="wrong">
@@ -570,8 +570,8 @@
       <p class="qtext">An oscillator {m:frac(d^2x, dt^2)+2 frac(dx, dt)+10x=0} is lightly damped. Compared with {m:frac(d^2x, dt^2)+10x=0}, how does the time between successive maxima change?</p>
       <ul class="options">
         <li data-correct>It is longer, because the damped frequency {m:q=3} is less than {m:sqrt(10)}</li>
-        <li data-why="Damping does change the time between maxima. The damped motion has q equal to 3, which is less than the square root of 10, so the time between maxima is longer, not equal.">It is the same</li>
-        <li data-why="Damping slows the oscillation slightly. The damped motion has q equal to 3, which is less than the undamped frequency, the square root of 10, so the period is longer.">It is shorter</li>
+        <li data-why="Damping does change the time between maxima. The damped motion has q equal to 3, which is less than the square root of 10, so the time between maxima is longer, not equal.">It is the same, because damping does not change how long a swing takes</li>
+        <li data-why="Damping slows the oscillation slightly. The damped motion has q equal to 3, which is less than the undamped frequency, the square root of 10, so the period is longer.">It is shorter, because the damping pulls the mass back faster each time</li>
       </ul>
       <ol class="ladder"><li>Find {m:q} for the damped equation, and {m:omega} for the undamped one.</li><li>The period is {m:frac(2 pi, q)}.</li></ol>
       <div class="solution"><p>The damped period is {m:frac(2 pi, 3)=2.094} and the undamped period is {m:frac(2 pi, sqrt(10))=1.987}. So the damped one is longer.</p></div>
@@ -594,7 +594,7 @@
     <h2>4. Critical and heavy damping: no oscillation</h2>
     <p>When the damping is critical or heavy the motion does not oscillate. It can pass through the equilibrium position {m:x=0} at most <em>once</em>, and then it creeps back. Engineers choose critical damping when they want a system to settle as fast as possible without swinging: a door closer, a car&rsquo;s shock absorber and the needle of a meter are all designed to be close to critical.</p>
     <div class="key">
-      <p><b>Key idea:</b> critical damping gives {m:x=(A+B t)e^(-p t)}. It crosses {m:x=0} only if {m:A+B t=0} for some {m:t>0}, that is when {m:A} and {m:B} have opposite signs, at {m:t=-frac(A, B)}. Heavy damping gives {m:x=A e^(m_1 t)+B e^(m_2 t)}, with {m:m_1>m_2} and both negative. It crosses {m:x=0} when {m:e^((m_1-m_2)t)=-frac(B, A)}, which has at most one solution. For large {m:t} the term with the root nearer to zero, {m:A e^(m_1 t)}, dominates, so the motion dies away like {m:e^(m_1 t)}. For the same {m:a} and {m:c}, critical damping returns to rest the fastest without oscillating, and heavier damping is slower.</p>
+      <p><b>Key idea:</b> critical damping gives {m:x=(A+B t)e^(-p t)}. It crosses {m:x=0} only if {m:A+B t=0} for some {m:t>0}, that is when {m:A} and {m:B} have opposite signs, at {m:t=-frac(A, B)}. Heavy damping gives {m:x=A e^(m_1 t)+B e^(m_2 t)}, with {m:m_1>m_2} and both negative. It crosses {m:x=0} when {m:e^((m_1-m_2)t)=-frac(B, A)}, which has at most one solution. For large {m:t} the term with the root nearer to zero, {m:A e^(m_1 t)}, dominates (if {m:A} is not 0), so the motion dies away like {m:e^(m_1 t)}. For the same {m:a} and {m:c}, critical damping returns to rest the fastest without oscillating, and heavier damping is slower.</p>
     </div>
     <figure class="figure-lg">{fig:shm-damping-three-cases}<figcaption>Three motions of {m:frac(d^2x, dt^2)+c frac(dx, dt)+4x=0} released from rest at {m:x=1}. Light damping ({m:c=2}) oscillates. Critical damping ({m:c=4}) returns fastest without crossing. Heavy damping ({m:c=5}) also does not cross, and is slower.</figcaption></figure>
     <div class="worked">
@@ -630,7 +630,7 @@
       <ol class="steps">
         <li>{m:frac(dx, dt)=-e^(-t)+4e^(-4t)=0} gives {m:e^(3t)=4}, so {m:t=frac(ln 4, 3)=0.462}.</li>
         <li>At that time {m:e^(-t)=4^(-1/3)=0.630} and {m:e^(-4t)=4^(-4/3)=0.157}.</li>
-        <li>The greatest displacement is {m:0.630-0.157=0.472}.</li>
+        <li>The greatest displacement is {m:4^(-1/3)(1-frac(1, 4))=0.75*4^(-1/3)=0.472}, using the unrounded value of {m:4^(-1/3)}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -714,7 +714,7 @@
       <p class="qtext">{m:frac(d^2x, dt^2)+6 frac(dx, dt)+9x=0}, with {m:x=0} and {m:frac(dx, dt)=15} when {m:t=0}. Find the greatest value of {m:x}, to 3 decimal places.</p>
       <ol class="ladder"><li>{m:x=15t e^(-3t)}.</li><li>Differentiate and set it to 0: {m:15(1-3t)e^(-3t)=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You left out the factor {m:e^(-3t)}, which is {m:e^(-1)} at the greatest point. At {m:t=frac(1, 3)} the value is {m:15*frac(1, 3)*e^(-1)=1.839}, not 5.</li>
+        <li data-if="5">You gave {m:15*frac(1, 3)=5}, which leaves out the factor {m:e^(-3t)}, and that is {m:e^(-1)} at the greatest point. At {m:t=frac(1, 3)} the value is {m:15*frac(1, 3)*e^(-1)=1.839}, not 5.</li>
         <li data-if="0.747">You used {m:t=1}, giving {m:15e^(-3)=0.747}. The greatest value is where {m:1-3t=0}, at {m:t=frac(1, 3)}, giving {m:5e^(-1)=1.839}.</li>
       </ul>
       <div class="solution"><p>{m:1-3t=0} gives {m:t=frac(1, 3)}, so the greatest value is {m:15*frac(1, 3)*e^(-1)=frac(5, e)=1.839}.</p></div>
@@ -765,7 +765,7 @@
     <p>Now push the system. A motor shakes the support of a spring, or wind pushes on a bridge, or an alternating voltage drives a circuit. A driving force {m:F cos Omega t} adds a term on the right-hand side: {m:frac(d^2x, dt^2)+b frac(dx, dt)+c x=F cos Omega t}. This is exactly the equation of the last topic, so the general solution is the complementary function plus a particular integral. What is new is how to read the two parts.</p>
     <p>The complementary function is the damped motion you have just studied. If {m:b>0} it dies away, so it is called the <b>transient</b>. The particular integral does not die away. It oscillates at the <em>driving</em> frequency, with a constant amplitude, and it is what you see after a while: the <b>steady state</b>. Different starting values change only the transient.</p>
     <div class="key">
-      <p><b>Key idea:</b> for {m:frac(d^2x, dt^2)+b frac(dx, dt)+c x=F cos Omega t} with {m:b>0}, try the particular integral {m:x=P cos Omega t+Q sin Omega t} (both terms, even for a cosine on the right). Compare the cosine and sine terms, as in the last topic. The motion is {m:x=x_c+x_p}, where {m:x_c} (the transient) tends to 0, and {m:x_p} is the steady state, with amplitude {m:sqrt(P^2+Q^2)=frac(F, sqrt((c-Omega^2)^2+b^2 Omega^2))}. A sine on the right is solved the same way. With <b>no damping</b>, if {m:Omega} is the natural frequency ({m:Omega^2=c}), the trial is already in the complementary function. Multiply the trial by {m:t}, so {m:x=t x_p} with {m:x_p} the trial above: the amplitude grows without limit. This is <b>resonance</b>, and a real system fails or the model stops being valid.</p>
+      <p><b>Key idea:</b> for {m:frac(d^2x, dt^2)+b frac(dx, dt)+c x=F cos Omega t} with {m:b>0}, try the particular integral {m:x=P cos Omega t+Q sin Omega t} (both terms, even for a cosine on the right). Compare the cosine and sine terms, as in the last topic. The motion is {m:x=x_c+x_p}, where {m:x_c} (the transient) tends to 0, and {m:x_p} is the steady state, with amplitude {m:sqrt(P^2+Q^2)=frac(F, sqrt((c-Omega^2)^2+b^2 Omega^2))}. The amplitude is largest when {m:Omega^2} is near {m:c}, and slightly below it when there is damping. A sine on the right is solved the same way. With <b>no damping</b>, if {m:Omega} is the natural frequency ({m:Omega^2=c}), the trial is already in the complementary function. Multiply the trial by {m:t}, so {m:x=t x_p} with {m:x_p} the trial above: the amplitude grows without limit. This is <b>resonance</b>, and a real system fails or the model stops being valid.</p>
     </div>
     <p>The amplitude is a fraction: the force {m:F} is the numerator, and the denominator is the square root of {m:(c-Omega^2)^2+b^2 Omega^2}. A smaller denominator gives a larger response, and for light damping the denominator is smallest when {m:Omega^2} is close to {m:c}. That is why driving a system near its natural frequency shakes it so much.</p>
     <div class="worked">
@@ -894,21 +894,21 @@
       </ul>
       <div class="solution"><p>{m:P=-3Q}, so {m:Q+9Q=10}. So {m:Q=1} and {m:P=-3}: {m:x_p=-3cos t+sin t}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">The general solution of {m:frac(d^2x, dt^2)+2 frac(dx, dt)+5x=10cos t} is {m:x=e^(-t)(A cos 2t+B sin 2t)+2cos t+sin t}. Given that {m:x=4} and {m:frac(dx, dt)=1} when {m:t=0}, find {m:B}. Type only the number.</p>
-      <ol class="ladder"><li>{m:A+2=4}, so {m:A=2}.</li><li>The derivative at 0 is {m:-A+2B+1}, with {m:+1} from {m:2cos t+sin t}.</li></ol>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The general solution of {m:frac(d^2x, dt^2)+2 frac(dx, dt)+17x=50cos 3t} is {m:x=e^(-t)(A cos 4t+B sin 4t)+4cos 3t+3sin 3t}. Given that {m:x=5} and {m:frac(dx, dt)=16} when {m:t=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+4=5}, so {m:A=1}.</li><li>The derivative at 0 is {m:-A+4B+9}, with {m:+9} from {m:4cos 3t+3sin 3t}.</li></ol>
       <ul class="wrong">
-        <li data-if="3/2">You left out the derivative of the particular integral, which is 1 at {m:t=0}. Then {m:-2+2B=1} gives {m:B=frac(3, 2)}. With it, {m:-2+2B+1=1} gives {m:B=1}.</li>
-        <li data-if="2">You used {m:A=4}, so you left the particular integral out of the first equation. {m:A+2=4} gives {m:A=2}, so {m:-2+2B+1=1} and {m:B=1}, not 2.</li>
+        <li data-if="4.25">You left out the derivative of the particular integral, which is 9 at {m:t=0}. Then {m:-1+4B=16} gives {m:B=4.25}. With it, {m:-1+4B+9=16} gives {m:B=2}.</li>
+        <li data-if="3">You used {m:A=5}, so you left the particular integral out of the first equation. {m:A+4=5} gives {m:A=1}, so {m:-1+4B+9=16} and {m:B=2}, not 3.</li>
       </ul>
-      <div class="solution"><p>{m:A=2}. {m:-2+2B+1=1} gives {m:2B=2} and {m:B=1}.</p></div>
+      <div class="solution"><p>{m:A=1}. {m:-1+4B+9=16} gives {m:4B=8} and {m:B=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">An oscillator has the equation {m:frac(d^2x, dt^2)+2 frac(dx, dt)+7x=25cos 2t}, and starts at rest at some position. After a long time, which part of the solution is the motion close to?</p>
       <ul class="options">
         <li data-correct>The particular integral, because the complementary function contains {m:e^(-t)} and tends to zero</li>
-        <li data-why="The complementary function has a factor e to the minus t, which shrinks to nearly zero after a few seconds. It is the transient, so it is not what is left in the long run.">The complementary function</li>
-        <li data-why="The two do not share the long run equally. One part decays and the other does not, so after a while the whole motion is, to a good approximation, just the part that does not decay.">Both parts equally</li>
+        <li data-why="The complementary function has a factor e to the minus t, which shrinks to nearly zero after a few seconds. It is the transient, so it is not what is left in the long run.">The complementary function, because it contains the arbitrary constants</li>
+        <li data-why="The two do not share the long run equally. One part decays and the other does not, so after a while the whole motion is, to a good approximation, just the part that does not decay.">Both parts equally, because both are solutions of the equation</li>
       </ul>
       <ol class="ladder"><li>Which part has a decaying factor?</li><li>What is it for large {m:t}?</li></ol>
       <div class="solution"><p>The roots of the auxiliary equation have real part {m:-1}, so the complementary function decays. The steady state {m:3cos 2t+4sin 2t} remains.</p></div>
@@ -991,10 +991,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: from the roots</h3>
-      <p>A lightly damped oscillator has roots {m:-1 plusminus 4i}. Find its equation.</p>
+      <p>A lightly damped oscillator has roots {m:-4 plusminus 5i}. Find its equation.</p>
       <ol class="steps">
-        <li>{m:(m+1)^2+16=m^2+2m+17}.</li>
-        <li>{m:frac(d^2x, dt^2)+2 frac(dx, dt)+17x=0}.</li>
+        <li>{m:(m+4)^2+25=m^2+8m+41}.</li>
+        <li>{m:frac(d^2x, dt^2)+8 frac(dx, dt)+41x=0}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -1021,9 +1021,9 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="1.579" data-mode="value">
       <p class="qtext">A particle has SHM with period 5 seconds, so {m:frac(d^2x, dt^2)=-k x}. Find {m:k}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:omega=frac(2 pi, T)}.</li><li>{m:k=omega^2}.</li></ol>
+      <ol class="ladder"><li>{m:omega=frac(2 pi, T)}.</li><li>{m:k=omega^2}.</li><li>Keep {m:omega} as {m:frac(2 pi, 5)}, and do not round it until the last step.</li></ol>
       <ul class="wrong">
-        <li data-if="1.257">You found {m:omega=frac(2 pi, 5)=1.257} and stopped. The equation has {m:omega^2}, so {m:k=1.257^2=1.579}.</li>
+        <li data-if="1.257">You found {m:omega=frac(2 pi, 5)=1.257} and stopped. The equation has {m:omega^2}, so {m:k=(frac(2 pi, 5))^2=1.579}.</li>
         <li data-if="0.633">You inverted the fraction, {m:(frac(5, 2 pi))^2=0.633}. Since {m:T=frac(2 pi, omega)}, {m:omega=frac(2 pi, T)}, so {m:k=(frac(2 pi, 5))^2=1.579}.</li>
       </ul>
       <div class="solution"><p>{m:omega=frac(2 pi, 5)}, so {m:k=frac(4 pi^2, 25)=1.579}.</p></div>
@@ -1045,14 +1045,14 @@
       </ul>
       <div class="solution"><p>{m:(m+3)^2+25=m^2+6m+34}, so {m:c=34}.</p></div>
     </div>
-    <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">A critically damped oscillator has the repeated root {m:-4}, so {m:frac(d^2x, dt^2)+b frac(dx, dt)+16x=0}. Find {m:b}. Type only the number.</p>
-      <ol class="ladder"><li>{m:(m+4)^2=m^2+8m+16}.</li><li>Compare with {m:m^2+b m+16}.</li></ol>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A critically damped oscillator has the repeated root {m:-7}, so {m:frac(d^2x, dt^2)+b frac(dx, dt)+49x=0}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(m+7)^2=m^2+14m+49}.</li><li>Compare with {m:m^2+b m+49}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You took {m:b} to be the root. {m:(m+4)^2=m^2+8m+16}, so {m:b=2*4=8}, not 4.</li>
-        <li data-if="16">You took {m:b} to be {m:(-4)^2=16}, which is the constant term {m:c}. The middle coefficient is {m:2*4=8}.</li>
+        <li data-if="7">You took {m:b} to be the root. {m:(m+7)^2=m^2+14m+49}, so {m:b=2*7=14}, not 7.</li>
+        <li data-if="49">You took {m:b} to be {m:(-7)^2=49}, which is the constant term {m:c}. The middle coefficient is {m:2*7=14}.</li>
       </ul>
-      <div class="solution"><p>{m:m^2+b m+16=(m+4)^2=m^2+8m+16}, so {m:b=8}.</p></div>
+      <div class="solution"><p>{m:m^2+b m+49=(m+7)^2=m^2+14m+49}, so {m:b=14}.</p></div>
     </div>
     <div class="q" data-answers="81" data-mode="value">
       <p class="qtext">{m:x=2cos 9t} satisfies {m:frac(d^2x, dt^2)=-k x}. Find {m:k}. Type only the number.</p>
@@ -1083,8 +1083,8 @@
       <p class="qtext"><b>Ana says:</b> For {m:frac(d^2x, dt^2)=-25x} the period is {m:2 pi*5=10 pi}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The period is {m:frac(2 pi, omega)}, not {m:2 pi omega}. With {m:omega=5}, {m:T=frac(2 pi, 5)}</li>
-        <li data-why="The value of omega is right, because omega squared is 25 and so omega is 5. The error is in the step from omega to the period, which divides 2 pi by omega.">The value of {m:omega} should be 25</li>
-        <li data-why="The factor 2 pi is correct, because one full cycle covers 2 pi radians of the angle omega t. The mistake is multiplying by omega when the period needs dividing by it.">The period should not have {m:2 pi} in it</li>
+        <li data-why="The value of omega is right, because omega squared is 25 and so omega is 5. The error is in the step from omega to the period, which divides 2 pi by omega.">The value of {m:omega} should be 25, because the equation has 25 in it</li>
+        <li data-why="The factor 2 pi is correct, because one full cycle covers 2 pi radians of the angle omega t. The mistake is multiplying by omega when the period needs dividing by it.">The period should not have {m:2 pi} in it, because {m:omega} already includes the {m:pi}</li>
       </ul>
       <ol class="ladder"><li>A larger {m:omega} means faster oscillation.</li><li>Should the period then be larger or smaller?</li></ol>
       <div class="solution"><p>A faster oscillation has a shorter period, so the period is {m:frac(2 pi, omega)=frac(2 pi, 5)}.</p></div>
@@ -1093,8 +1093,8 @@
       <p class="qtext"><b>Ben says:</b> For {m:frac(d^2x, dt^2)+4 frac(dx, dt)+5x=0} the discriminant is {m:16-20=-4}, which is negative, so the damping is heavy. What went wrong?</p>
       <ul class="options">
         <li data-correct>A negative discriminant gives complex roots, {m:-2 plusminus i}, which means light damping. Heavy damping needs a positive discriminant</li>
-        <li data-why="The discriminant is worked out correctly, 16 minus 20 is minus 4. The error is in what it means. Negative gives complex roots and so light damping, and the oscillation is real.">The discriminant should be {m:20-16=4}</li>
-        <li data-why="There is a way to read heavy damping from the discriminant, but it is a positive value. A negative value cannot be heavy, because heavy damping has two real roots.">Heavy damping needs the discriminant to be negative</li>
+        <li data-why="The discriminant is worked out correctly, 16 minus 20 is minus 4. The error is in what it means. Negative gives complex roots and so light damping, and the oscillation is real.">The discriminant should be {m:20-16=4}, because it is the larger number minus the smaller</li>
+        <li data-why="There is a way to read heavy damping from the discriminant, but it is a positive value. A negative value cannot be heavy, because heavy damping has two real roots.">Heavy damping needs the discriminant to be negative, and {m:-4} is negative, so Ben is right</li>
       </ul>
       <ol class="ladder"><li>Heavy damping has two real roots.</li><li>Complex roots give what kind of motion?</li></ol>
       <div class="solution"><p>The roots are {m:frac(-4 plusminus 2i, 2)=-2 plusminus i}. They are complex, so the motion oscillates: light damping.</p></div>
@@ -1103,8 +1103,8 @@
       <p class="qtext"><b>Cleo says:</b> {m:frac(d^2x, dt^2)+4 frac(dx, dt)+13x=0} has the pseudo-period {m:frac(2 pi, sqrt(13))}, because 13 is the coefficient of {m:x}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The roots are {m:-2 plusminus 3i}, so the oscillation has {m:q=3}, and the pseudo-period is {m:frac(2 pi, 3)}. The value {m:sqrt(13)} is the frequency without damping</li>
-        <li data-why="The coefficient 13 is read correctly. The error is using it for the frequency. With damping, the frequency of oscillation is the imaginary part of the roots, which is smaller than the square root of 13.">The coefficient of {m:x} should be 9</li>
-        <li data-why="The factor 2 pi over the frequency is the right way to find a period. The error is in which frequency was used, because damping changes it from the square root of 13 to 3.">The pseudo-period should be {m:2 pi*3}</li>
+        <li data-why="The coefficient 13 is read correctly. The error is using it for the frequency. With damping, the frequency of oscillation is the imaginary part of the roots, which is smaller than the square root of 13.">The coefficient of {m:x} should be 9, because the frequency {m:3} is the square root of 9</li>
+        <li data-why="The factor 2 pi over the frequency is the right way to find a period. The error is in which frequency was used, because damping changes it from the square root of 13 to 3.">The pseudo-period should be {m:2 pi*3}, because the period multiplies by the frequency</li>
       </ul>
       <ol class="ladder"><li>Find the roots of the auxiliary equation.</li><li>Which part of the roots sets the oscillation?</li></ol>
       <div class="solution"><p>{m:m=frac(-4 plusminus sqrt(16-52), 2)=-2 plusminus 3i}. So {m:T=frac(2 pi, 3)=2.094}.</p></div>
@@ -1113,8 +1113,8 @@
       <p class="qtext"><b>Dan says:</b> For {m:frac(d^2x, dt^2)+9x=6cos 3t} I try {m:x=P cos 3t+Q sin 3t}. The left side is {m:0}, so there is no particular integral. What went wrong?</p>
       <ul class="options">
         <li data-correct>This is resonance: the trial is in the complementary function, so it gives 0. The trial should be {m:x=k t sin 3t}, which gives {m:k=1}</li>
-        <li data-why="A trial with both cosine and sine is the right type for a trigonometric right-hand side. What fails is that these particular functions already belong to the complementary function, so they give zero.">The trial should have only a cosine</li>
-        <li data-why="The equation does have a particular integral. A trial with a factor of t gives one. Zero on the left only shows that the first trial was in the complementary function, so it needs the extra factor.">There really is no particular integral</li>
+        <li data-why="A trial with both cosine and sine is the right type for a trigonometric right-hand side. What fails is that these particular functions already belong to the complementary function, so they give zero.">The trial should have only a cosine, because the right side has only a cosine</li>
+        <li data-why="The equation does have a particular integral. A trial with a factor of t gives one. Zero on the left only shows that the first trial was in the complementary function, so it needs the extra factor.">There really is no particular integral, because the left side comes out as zero</li>
       </ul>
       <ol class="ladder"><li>The roots of {m:m^2+9=0} are {m:plusminus 3i}.</li><li>Compare the driving frequency with the natural frequency.</li></ol>
       <div class="solution"><p>For {m:x=k t sin 3t}, {m:frac(d^2x, dt^2)+9x=6k cos 3t}. So {m:6k=6} and {m:k=1}.</p></div>
@@ -1123,8 +1123,8 @@
       <p class="qtext"><b>Eve says:</b> A critical damping constant for {m:2 frac(d^2x, dt^2)+c frac(dx, dt)+8x=0} is {m:c=8}. My door closer has {m:c=20}, which is more damping, so it settles faster than the critically damped one. What went wrong?</p>
       <ul class="options">
         <li data-correct>More damping than critical is heavy damping, and it is slower. With {m:c=20} one root is close to zero, {m:-0.42}, so the motion dies away much more slowly than for critical damping, where the root is {m:-2}</li>
-        <li data-why="The value of c for critical damping is right: c squared is 4 times 2 times 8, which is 64, so c is 8. The error is in thinking that more damping always means a faster return.">The critical value should be {m:c=20}</li>
-        <li data-why="Heavy damping does not make the door oscillate, so there is no crossing to count. The error is the idea of speed. The slowest term dies away more slowly than in the critical case.">A heavily damped door oscillates</li>
+        <li data-why="The value of c for critical damping is right: c squared is 4 times 2 times 8, which is 64, so c is 8. The error is in thinking that more damping always means a faster return.">The critical value should be {m:c=20}, because Eve&rsquo;s door closer has that value</li>
+        <li data-why="Heavy damping does not make the door oscillate, so there is no crossing to count. The error is the idea of speed. The slowest term dies away more slowly than in the critical case.">A heavily damped door oscillates, but with the swings dying away quickly</li>
       </ul>
       <ol class="ladder"><li>Find the roots of {m:2m^2+20m+8=0}.</li><li>Which root controls the long-term decay?</li></ol>
       <div class="solution"><p>{m:m^2+10m+4=0} gives {m:m=-5 plusminus sqrt(21)}, which is {m:-0.42} or {m:-9.58}. The term {m:e^(-0.42t)} lasts a long time. For {m:c=8}, the root {m:-2} is repeated.</p></div>
@@ -1152,23 +1152,23 @@
       </ul>
       <div class="solution"><p>{m:m=frac(-2 plusminus 12i, 2)=-1 plusminus 6i}, so {m:q=6}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:frac(d^2x, dt^2)+frac(dx, dt)+5x=5cos 2t} has the particular integral {m:x=P cos 2t+Q sin 2t}. Find {m:Q}. Type only the number.</p>
-      <ol class="ladder"><li>The cosine terms are {m:P+2Q=5}.</li><li>The sine terms are {m:Q-2P=0}.</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(d^2x, dt^2)+3 frac(dx, dt)+5x=25cos t} has the particular integral {m:x=P cos t+Q sin t}. Find {m:Q}. Type only the number.</p>
+      <ol class="ladder"><li>The cosine terms are {m:4P+3Q=25}.</li><li>The sine terms are {m:4Q-3P=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You swapped the two numbers. {m:Q=2P} from the sine terms, so {m:P+4P=5}, giving {m:P=1} and {m:Q=2}, not {m:Q=1}.</li>
-        <li data-if="0">You left out the {m:frac(dx, dt)} term, so the cosine terms are {m:-4P+5P=P=5}, with no sine, so {m:Q=0}. With it, a sine term appears: {m:P=1} and {m:Q=2}.</li>
+        <li data-if="4">You gave {m:P=4}, not {m:Q}. The sine terms give {m:Q=frac(3P, 4)}, so {m:4P+frac(9P, 4)=25}, {m:P=4} and {m:Q=3}.</li>
+        <li data-if="0">You left out the {m:frac(dx, dt)} term, so the cosine terms are {m:-P+5P=4P=25}, with no sine, so {m:Q=0}. With it, a sine term appears: {m:P=4} and {m:Q=3}.</li>
       </ul>
-      <div class="solution"><p>{m:Q=2P}, so {m:P+4P=5}. So {m:P=1} and {m:Q=2}.</p></div>
+      <div class="solution"><p>{m:Q=frac(3P, 4)}, so {m:4P+frac(9P, 4)=25}. So {m:P=4} and {m:Q=3}.</p></div>
     </div>
-    <div class="q" data-answers="0.464" data-mode="value">
-      <p class="qtext">A particle has {m:x=3cos 2t+4sin 2t}. Find the first time {m:t>0} when it is at its greatest displacement. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Write it as {m:5cos(2t-alpha)}, with {m:tan alpha=frac(4, 3)}.</li><li>The greatest displacement is when {m:2t-alpha=0}.</li></ol>
+    <div class="q" data-answers="0.360" data-mode="value">
+      <p class="qtext">A particle has {m:x=8cos 3t+15sin 3t}. Find the first time {m:t>0} when it is at its greatest displacement. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Write it as {m:17cos(3t-alpha)}, with {m:tan alpha=frac(15, 8)}.</li><li>The greatest displacement is when {m:3t-alpha=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.927">You found {m:alpha=0.927} and stopped. The greatest value is when {m:2t=alpha}, so {m:t=frac(0.927, 2)=0.464}.</li>
-        <li data-if="0.322">You used {m:tan alpha=frac(3, 4)}, so {m:alpha=0.644} and {m:t=0.322}. The cosine has {m:A=3}, the sine has {m:B=4}, so {m:tan alpha=frac(B, A)=frac(4, 3)}.</li>
+        <li data-if="1.081">You found {m:alpha=1.081} and stopped. The greatest value is when {m:3t=alpha}, so {m:t=frac(1.081, 3)=0.360}.</li>
+        <li data-if="0.163">You used {m:tan alpha=frac(8, 15)}, so {m:alpha=0.490} and {m:t=0.163}. The cosine has {m:A=8}, the sine has {m:B=15}, so {m:tan alpha=frac(B, A)=frac(15, 8)}.</li>
       </ul>
-      <div class="solution"><p>{m:alpha=tan^-1(frac(4, 3))=0.927}, so {m:t=frac(alpha, 2)=0.464}.</p></div>
+      <div class="solution"><p>{m:alpha=tan^-1(frac(15, 8))=1.081}, so {m:t=frac(alpha, 3)=0.360}.</p></div>
     </div>
     <div class="q" data-answers="0.25" data-mode="value">
       <p class="qtext">{m:frac(d^2x, dt^2)+4 frac(dx, dt)+4x=0}, with {m:x=1} and {m:frac(dx, dt)=-6} when {m:t=0}. Find the time when {m:x=0}. Type only the number.</p>

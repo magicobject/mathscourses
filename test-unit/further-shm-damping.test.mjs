@@ -344,7 +344,7 @@ number('Find {m:q}. Type only the number', () => imaginaryPartMeasured(ode(1, 6,
 number('{m:x=sin 4t}, and', () => -secondDerivative((t) => Math.sin(4 * t), 0.37) / Math.sin(4 * 0.37), { 4: () => 4 }, WARM);
 number('has a particular integral {m:y=k}', () => fitTrial(ode(1, 0, 4), [() => 1], () => 8).numbers[0], { 8: () => 8 }, WARM);
 number('{m:y=A cos k x+B sin k x}', () => 2 * PI / periodOf(ode(1, 0, 9)), { 9: () => 9 }, WARM);
-number('has a repeated root', () => { const eq = ode(1, 6, 9); assert.equal(rootsOf(eq).kind, 'repeated'); basisOf(eq); return rootsOf(eq).roots[0]; }, { 3: () => 3 }, WARM);
+number('has a repeated root', () => { const eq = ode(1, 10, 25); assert.equal(rootsOf(eq).kind, 'repeated'); basisOf(eq); return rootsOf(eq).roots[0]; }, { 5: () => 5 }, WARM);
 // lesson 1
 const SHM = 'Check your knowledge: simple';
 number('=-49x}', () => 2 * PI / periodOf(ode(1, 0, 49)), { 49: () => 49 }, SHM);
@@ -399,11 +399,11 @@ formula('+2x=10cos t}', (fn) => solves(ode(1, 2, 2), fn, cosForce(10, 1)), { '4c
 number('x=k t sin 4t', () => fitTrial(ode(1, 0, 16), [(t) => t * Math.sin(4 * t)], cosForce(20, 4)).numbers[0], { 5: () => 20 / 4, '5/4': () => 20 / 16 }, FORCED);
 number('amplitude of the steady state', () => { const { P, Q } = steadyThree(); return Math.hypot(P, Q); }, { 9: () => 3 + 6 }, FORCED);
 formula('+2x=10 sin t}', (fn) => solves(ode(1, 3, 2), fn, (t) => 10 * Math.sin(t)), { '3cos(t)+sin(t)': (t) => 3 * Math.cos(t) + Math.sin(t), '10sin(t)': (t) => 10 * Math.sin(t) }, FORCED);
-number('Given that {m:x=4}', () => {
-  const eq = ode(1, 2, 5);
-  const { P, Q } = steadyState(eq, cosForce(10, 1), 1);
-  return constantBFromRun(startRun(eq, 4, 1, 8, cosForce(10, 1)), 1, 2, 4 - P, 0.4, (t) => P * Math.cos(t) + Q * Math.sin(t));
-}, { '3/2': () => 3 / 2, 2: () => 4 / 2 }, FORCED);
+number('Given that {m:x=5}', () => {
+  const eq = ode(1, 2, 17);
+  const { P, Q } = steadyState(eq, cosForce(50, 3), 3);
+  return constantBFromRun(startRun(eq, 5, 16, 8, cosForce(50, 3)), 1, 4, 5 - P, 0.4, (t) => P * Math.cos(3 * t) + Q * Math.sin(3 * t));
+}, { 4.25: () => 17 / 4, 3: () => 3 }, FORCED);
 // flip it
 const FLIP = 'Check your knowledge: flip';
 number('period 5 seconds', () => {
@@ -422,14 +422,14 @@ number('x=e^(-3t)sin 5t}', () => {
   assert.deepEqual(candidates.length, 1);
   return candidates[0];
 }, { 25: () => 25 }, FLIP);
-number('repeated root {m:-4}', () => criticalConstant(1, 16), { 4: () => 4, 16: () => 16 }, FLIP);
+number('repeated root {m:-7}', () => criticalConstant(1, 49), { 7: () => 7, 49: () => 49 }, FLIP);
 number('x=2cos 9t}', () => -secondDerivative((t) => 2 * Math.cos(9 * t), 0.21) / (2 * Math.cos(9 * 0.21)), { 9: () => 9 }, FLIP);
 // mixed review
 const MIXED = 'Check your knowledge: mixed';
 number('has a repeated root', () => { const eq = ode(3, 12, 12); assert.equal(rootsOf(eq).kind, 'repeated'); basisOf(eq); return rootsOf(eq).roots[0]; }, { '-4': () => -12 / 3, 2: () => 2 }, MIXED);
 number('+37x=0}', () => imaginaryPartMeasured(ode(1, 2, 37)), { 12: () => 2 * imaginaryPartMeasured(ode(1, 2, 37)) }, MIXED);
-number('Find {m:Q}', () => steadyState(ode(1, 1, 5), cosForce(5, 2), 2).Q, { 1: () => 1, 0: () => 0 }, MIXED);
-number('greatest displacement', () => maxima(startRun(ode(1, 0, 4), 3, 8, 6))[0].time, { 0.927: () => Math.atan2(4, 3), 0.322: () => Math.atan2(3, 4) / 2 }, MIXED);
+number('Find {m:Q}', () => steadyState(ode(1, 3, 5), cosForce(25, 1), 1).Q, { 4: () => 4, 0: () => 0 }, MIXED);
+number('greatest displacement', () => maxima(startRun(ode(1, 0, 9), 8, 45, 6))[0].time, { 1.081: () => Math.atan2(15, 8), 0.163: () => Math.atan2(8, 15) / 3 }, MIXED);
 number('Find the time when {m:x=0}', () => zeroTimes(startRun(ode(1, 4, 4), 1, -6, 3))[0], { 4: () => 4, '-0.25': () => -0.25 }, MIXED);
 number('Find {m:x} when {m:t=1}', () => displacementAt(startRun(ode(1, 6, 5), 0, 4, 3), 1), { '-0.361': () => exp(-5) - exp(-1), 0.368: () => exp(-1) }, MIXED);
 number('x=k t sin 5t}', () => fitTrial(ode(1, 0, 25), [(t) => t * Math.sin(5 * t)], cosForce(10, 5)).numbers[0], { 0.4: () => 10 / 25 }, MIXED);
@@ -595,7 +595,7 @@ test('typed answers are accepted in their other written forms, by the real answe
   assert.ok(matches('-6 and -1.5', findIn('Exam style', 'Find the roots of the auxiliary equation').keys, 'value'));
   assert.ok(!matches('1.5 or 6', findIn('Exam style', 'Find the roots of the auxiliary equation').keys, 'value'));
   const lightKeys = findIn('Check your knowledge: light', '{m:frac(d^2x, dt^2)+8 frac(dx, dt)+25x=0}').keys;
-  for (const written of ['e^(-4t)(cos(3t)+2sin(3t))', 'e^(-4t)(2sin(3t)+cos(3t))', 'e^(-4t) (cos(3t) + 2sin(3t))']) assert.ok(matches(written, lightKeys, 'exact'), `${written} is accepted`);
+  for (const written of ['e^(-4t)(cos(3t)+2sin(3t))', 'e^(-4t)(2sin(3t)+cos(3t))', 'e^(-4t) (cos(3t) + 2sin(3t))', 'e^(-4t)cos(3t)+2e^(-4t)sin(3t)']) assert.ok(matches(written, lightKeys, 'exact'), `${written} is accepted`);
   assert.ok(!matches('e^(-4t)(cos(3t)+3sin(3t))', lightKeys, 'exact'));
   const criticalKeys = findIn('Check your knowledge: critical', 'Find {m:x}. Type it like').keys;
   for (const written of ['2te^(-3t)', 'te^(-3t)*2', '2t*e^(-3t)']) assert.ok(matches(written, criticalKeys, 'exact'), `${written} is accepted`);
@@ -722,6 +722,7 @@ test('the worked examples about critical and heavy damping are true', () => {
   assert.ok(close(maxima(heavy)[0].time, Math.log(4) / 3, 1e-4));
   assert.equal(roundTo3(Math.log(4) / 3), 0.462);
   assert.equal(roundTo3(maxDisplacement(heavy)), 0.472);
+  assert.equal(roundTo3(0.75 * 4 ** (-1 / 3)), 0.472);
   assert.equal(roundTo3(4 ** (-1 / 3)), 0.63);
   assert.equal(roundTo3(4 ** (-4 / 3)), 0.157);
   const overshoot = startRun(ode(1, 7, 10), 1, -10, 6);
@@ -810,7 +811,7 @@ test('the proofs are true: tested with numbers', () => {
 test('the worked examples in "flip it" and the exam parts that say "show that" are true', () => {
   assert.equal(roundTo3(PI * PI / 4), 2.467);
   assert.ok(close(periodOf(ode(1, 0, PI * PI / 4)), 4, 1e-4));
-  assert.ok(close(imaginaryPartMeasured(ode(1, 2, 17)), 4, 1e-4));
+  assert.ok(close(imaginaryPartMeasured(ode(1, 8, 41)), 5, 1e-4) && close(decayMeasured(ode(1, 8, 41)), 4, 1e-4));
   assert.ok(close(criticalConstant(1, 16), 8, 1e-3));
   assert.ok(agreesWith(startRun(ode(1, 2, 26), 0, 5, 3), (t) => exp(-t) * Math.sin(5 * t), 1e-4));
   // the forwards and backwards boxes
