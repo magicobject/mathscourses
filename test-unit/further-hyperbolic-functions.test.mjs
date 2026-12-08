@@ -295,6 +295,13 @@ number('Solve {m:2cosh(x)+sinh(x)=3}', () => positiveRoot('Solve {m:2cosh(x)+sin
 number('has a minimum point. Find its', () => Math.min(...Array.from({ length: 2001 }, (_, index) => 3 + 2 * cosh((index - 1000) / 100))), { 3: () => 3 + 2 * 0 });
 number('find {m:cosh(3x)}', () => cosh(3 * Math.acosh(2)), { 38: () => 4 * 8 + 3 * 2 });
 number('{m:e^(2x)=7}. Find {m:tanh(x)}', () => tanh(Math.log(7) / 2), { '4/3': () => 1 / tanh(Math.log(7) / 2) });
+// exam question 4: the tanh addition formula, then 2cosh(2x) = 7cosh(x), solved as a quadratic in cosh(x)
+const tanhHalf = Math.atanh(1 / 2);
+const tanhThird = Math.atanh(1 / 3);
+number('Use part (a) to find {m:tanh(A+B)}', () => tanh(tanhHalf + tanhThird), { '5/6': () => 1 / 2 + 1 / 3, 1: () => (1 / 2 + 1 / 3) / (1 - (1 / 2) * (1 / 3)) });
+/** The positive x with 2cosh(2x) = 7cosh(x) when cosh(2x) is wrongly taken as 2cosh^2(x) + 1: a root c of 4c^2 - 7c + 2 = 0 that is at least 1. */
+const wrongPlusOneSolution = () => Math.acosh(Math.max(...[1, -1].map((sign) => (7 + sign * Math.sqrt(49 - 32)) / 8)));
+number('Solve {m:2cosh(2x)=7cosh(x)}', () => positiveRoot('Solve {m:2cosh(2x)=7cosh(x)}'), { 0.693: () => Math.log(2), 0.857: wrongPlusOneSolution });
 
 // The question for a table entry: a fragment that is matched against the readable text. "TYPED" stands for the hidden typed example.
 const questionFor = (check) => find(...check.fragments);
@@ -510,6 +517,13 @@ test('the results of the lessons hold for many values of x', () => {
     // the first-lesson even/odd results and the limits of tanh
     assert.ok(close(sinh(-x), -sinh(x)) && close(cosh(-x), cosh(x)));
   }
+  // the exam question 4(a): tanh(A + B) from the exponentials, and 4(c): cosh(x) = 2 is x = ln(2 + sqrt 3), and 2cosh(2x) = 7cosh(x) there
+  for (const [first, second] of [[0.9, 0.3], [-0.4, 1.1], [1.3, -0.8]]) assert.ok(close(tanh(first + second), (tanh(first) + tanh(second)) / (1 + tanh(first) * tanh(second))));
+  assert.ok(close(Math.log(2 + Math.sqrt(3)), Math.acosh(2), 1e-12) && close(2 * cosh(2 * Math.log(2 + Math.sqrt(3))), 7 * cosh(Math.log(2 + Math.sqrt(3)))));
+  // 4(d): the other solution is the negative of the first (the printed equation has exactly these two roots), and 0 is not one
+  const printedRoots = rootsOfPrinted('Solve {m:2cosh(2x)=7cosh(x)}');
+  assert.equal(printedRoots.length, 2);
+  assert.ok(close(printedRoots[0], -printedRoots[1], 1e-6) && roundTo3(printedRoots[0]) === -1.317 && 2 * cosh(0) !== 7 * cosh(0));
   // the exam question 3(b): the long way through cosh(2x + x)
   for (const x of POINTS) assert.ok(close(cosh(3 * x), cosh(2 * x) * cosh(x) + sinh(2 * x) * sinh(x)) && close(cosh(2 * x) * cosh(x) + 2 * sinh(x) ** 2 * cosh(x), 4 * cosh(x) ** 3 - 3 * cosh(x)));
   // Osborn's rule on the trig identities named on the page: the hyperbolic identity is the trig one with each sin^2 sign changed
@@ -624,7 +638,8 @@ test('the page has the sections and the minimum counts a Further Pure topic need
   }
   const examSection = SOURCE.split('<section class="exam-section">')[1].split('</section>')[0];
   const examQuestions = examSection.match(/<div class="q"/g) ?? [];
-  assert.ok(examQuestions.length >= 11, `${examQuestions.length} exam-style parts`);
+  assert.ok(examQuestions.length >= 15, `${examQuestions.length} exam-style parts`);
+  assert.ok((examSection.match(/<h3>Question \d+ \(\d+ marks\)<\/h3>/g) ?? []).length >= 4, 'at least four exam questions');
   assert.equal((examSection.match(/<ul class="markscheme">/g) ?? []).length, examQuestions.length, 'every exam part has a mark scheme');
   assert.ok(typed.length >= 60 && choices.length >= 17 && written.length >= 8, `${typed.length} typed, ${choices.length} multiple-choice, ${written.length} written`);
   const mixedSection = SOURCE.split('<h2>Check your knowledge: mixed review</h2>')[1].split('</section>')[0];

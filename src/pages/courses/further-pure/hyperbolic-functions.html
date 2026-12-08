@@ -1296,6 +1296,47 @@
         <ul class="markscheme"><li><b>M1</b> for {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)} with {m:e^(2x)=7}</li><li><b>A1</b> for {m:frac(3, 4)}</li></ul>
       </div>
     </div>
+    <h3>Question 4 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:tanh(A+B)=frac(tanh(A)+tanh(B), 1+tanh(A)tanh(B))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:tanh(A+B)} as {m:frac(sinh(A+B), cosh(A+B))} and use the two addition formulae.</li><li>Divide the numerator and the denominator by {m:cosh(A)cosh(B)}.</li></ol>
+      <div class="solution">
+        <p>{m:tanh(A+B)=frac(sinh(A)cosh(B)+cosh(A)sinh(B), cosh(A)cosh(B)+sinh(A)sinh(B))}. Dividing the numerator and the denominator by {m:cosh(A)cosh(B)} gives {m:frac(tanh(A)+tanh(B), 1+tanh(A)tanh(B))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tanh(A+B)=frac(sinh(A+B), cosh(A+B))}</li><li><b>M1</b> for both addition formulae, with a plus sign in the denominator</li><li><b>A1</b> for dividing through by {m:cosh(A)cosh(B)} to reach the result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5/7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:tanh(A)=frac(1, 2)} and {m:tanh(B)=frac(1, 3)}. Use part (a) to find {m:tanh(A+B)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Put the two values into the formula from part (a).</li><li>The numerator is {m:frac(1, 2)+frac(1, 3)=frac(5, 6)}. The denominator is {m:1+frac(1, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/6">That is the numerator on its own. You still divide by {m:1+tanh(A)tanh(B)=frac(7, 6)}, which gives {m:frac(5, 6)/frac(7, 6)=frac(5, 7)}.</li>
+        <li data-if="1">You used {m:1-tanh(A)tanh(B)}, as in the formula for {m:tan(A+B)}. That gives {m:frac(5, 6)/frac(5, 6)=1}. The hyperbolic formula has a plus: {m:frac(5, 6)/frac(7, 6)=frac(5, 7)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:tanh(A+B)=frac(frac(1, 2)+frac(1, 3), 1+frac(1, 2)*frac(1, 3))=frac(5, 6)/frac(7, 6)=frac(5, 7)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting both values into {m:frac(tanh(A)+tanh(B), 1+tanh(A)tanh(B))}</li><li><b>A1</b> for {m:frac(5, 7)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.317" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Solve {m:2cosh(2x)=7cosh(x)}. Give the positive solution to 3 decimal places.</p>
+      <ol class="ladder"><li>Write {m:cosh(2x)} using {m:cosh(x)} only, and put {m:c=cosh(x)}.</li><li>{m:4c^2-7c-2=0}. Remember {m:cosh(x)>=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.693">You stopped at {m:cosh(x)=2} and took {m:x=ln(2)}. That is for {m:e^x=2}. For {m:cosh(x)=2}, {m:x=ln(2+sqrt(3))=1.317}.</li>
+        <li data-if="0.857">You used {m:cosh(2x)=2cosh^2(x)+1}. The identity has {m:-1}: {m:cosh(2x)=2cosh^2(x)-1}. With the plus you get {m:x=0.857}, not {m:1.317}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cosh(2x)=2cosh^2(x)-1}, so {m:4cosh^2(x)-2=7cosh(x)}, which is {m:(4c+1)(c-2)=0} with {m:c=cosh(x)}. {m:cosh(x)>=1}, so {m:c=-frac(1, 4)} is rejected and {m:cosh(x)=2}. Then {m:x=ln(2+sqrt(3))=1.317}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cosh(2x)=2cosh^2(x)-1}, leading to {m:4cosh^2(x)-7cosh(x)-2=0}</li><li><b>M1</b> for solving it and rejecting {m:cosh(x)=-frac(1, 4)}, since {m:cosh(x)>=1}</li><li><b>A1</b> for 1.317</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Write down the other solution of {m:2cosh(2x)=7cosh(x)}, and explain why it must be a solution. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:cosh(x)} is an even function.</li><li>If {m:x} is a solution, what happens when you replace {m:x} by {m:-x}?</li></ol>
+      <div class="solution">
+        <p>The other solution is {m:x=-1.317}. Both {m:cosh(2x)} and {m:cosh(x)} are even, so replacing {m:x} by {m:-x} changes neither side, and {m:-1.317} is a solution whenever {m:1.317} is.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:x=-1.317}</li><li><b>B1</b> for the reason: both sides are even functions of {m:x}</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
