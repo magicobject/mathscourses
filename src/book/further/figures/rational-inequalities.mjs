@@ -20,11 +20,17 @@ export const lineFiveMinus = (x) => 5 - x;
 export const FIGURES = {
   // ---- lesson 1: the sign of a cubic is read from where the curve is above and below the axis ----
   'rational-inequalities-cubic': () => {
-    const graph = plane({ xmin: -2, xmax: 5, ymin: -8, ymax: 12, xstep: 1, ystep: 4, xlabel: 'x', ylabel: 'y' });
+    // The three roots are named by their point labels, so their tick numbers (and the 8 the curve passes through) are left out;
+    // each point label sits on the side of the axis the curve does not visit.
+    const graph = plane({
+      xmin: -2, xmax: 5, ymin: -8, ymax: 12, xstep: 1, ystep: 4, xlabel: 'x', ylabel: 'y',
+      xtickFormat: (x) => ([-1, 2, 4].includes(x) ? '' : String(x)),
+      ytickFormat: (y) => (y === 8 ? '' : String(y)),
+    });
     graph.curve(cubicCurve, { from: -2, to: 5 });
-    graph.point(-1, 0, { label: '(-1, 0)', dx: -10, dy: 28, anchor: 'end' });
-    graph.point(2, 0, { label: '(2, 0)', dx: 10, dy: 28 });
-    graph.point(4, 0, { label: '(4, 0)', dx: 10, dy: -14 });
+    graph.point(-1, 0, { label: '(-1, 0)', dx: -10, dy: -14, anchor: 'end' });
+    graph.point(2, 0, { label: '(2, 0)', dx: 10, dy: -14 });
+    graph.point(4, 0, { label: '(4, 0)', dx: -10, dy: -14, anchor: 'end' });
     return graph.svg({
       id: 'rational-inequalities-cubic',
       title: 'The curve y equals (x plus 1)(x minus 2)(x minus 4), crossing the x-axis at x equal to minus 1, 2 and 4',
@@ -54,11 +60,16 @@ export const FIGURES = {
   },
   // ---- lesson 4, question: which parts of the curve are above the line? (nothing in the picture says) ----
   'rational-inequalities-which-region': () => {
-    const graph = plane({ xmin: -3, xmax: 7, ymin: -6, ymax: 8, xstep: 1, ystep: 2, xlabel: 'x', ylabel: 'y' });
+    // The curve and the line run through a few of the tick numbers, so those (-3, -2 and 6 on the x-axis, -2 on the y-axis) are left out.
+    const graph = plane({
+      xmin: -3, xmax: 7, ymin: -6, ymax: 8, xstep: 1, ystep: 2, xlabel: 'x', ylabel: 'y',
+      xtickFormat: (x) => ([-3, -2, 6].includes(x) ? '' : String(x)),
+      ytickFormat: (y) => (y === -2 ? '' : String(y)),
+    });
     graph.curve(hyperbolaFour, { from: -3, to: 7 });
     graph.curve(lineFiveMinus, { cls: 'curve-b', from: -3, to: 7 });
     graph.text(4.8, 1.4, 'y = 4/x', { anchor: 'start' });
-    graph.text(-2.2, 4.8, 'y = 5 - x', { anchor: 'start' });
+    graph.text(-2.8, 3, 'y = 5 - x', { anchor: 'start' });
     return graph.svg({
       id: 'rational-inequalities-which-region',
       title: 'The curve y equals 4 over x and the straight line y equals 5 minus x',
