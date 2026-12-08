@@ -3,7 +3,7 @@
 // Both pictures are drawn FROM the functions they show, built from e^x as the page defines them. They carry no question, so
 // their descriptions may give the numbers.
 //   1. y = cosh(x) and y = sinh(x) with the curve y = e^x / 2 that both approach, and the two dots at x = ln 2 (sinh 3/4, cosh 5/4).
-//   2. y = tanh(x) between its asymptotes y = 1 and y = -1, and the dot at x = ln 2 (tanh 3/5).
+//   2. y = tanh(x) between its asymptotes y = 1 and y = -1, and an unlabelled dot at x = ln 2 (its value is a question on the page).
 import { plane } from '../../alevel/figure-lib.mjs';
 
 /** The three functions, built from e^x (not from Math.sinh), so the picture shows what the page defines. */
@@ -42,13 +42,13 @@ export const FIGURES = {
     graph.hline(1);
     graph.hline(-1);
     graph.curve(tanh);
-    graph.point(MARKED_X, tanh(MARKED_X), { label: '(ln 2, 3/5)', dx: 14, dy: 22 });
+    graph.point(MARKED_X, tanh(MARKED_X), {});
     graph.text(-3.9, 1.12, 'y = 1', { anchor: 'start' });
     graph.text(3.9, -1.2, 'y = -1', { anchor: 'end' });
     return graph.svg({
       id: 'hyperbolic-functions-tanh-graph',
       title: 'The graph of y equals tanh x between the lines y equals 1 and y equals minus 1',
-      desc: 'A graph with x along the bottom, from minus 4 to 4, and y up the side, from minus 1.5 to 1.5. Two dashed horizontal lines mark y equals 1 and y equals minus 1. The tanh curve is an S shape through the origin. It rises steadily in the middle, then flattens, getting closer to y equals 1 on the right and to y equals minus 1 on the left without reaching either. A dot at x equals ln 2 marks the value 3 over 5.',
+      desc: 'A graph with x along the bottom, from minus 4 to 4, and y up the side, from minus 1.5 to 1.5. Two dashed horizontal lines mark y equals 1 and y equals minus 1. The tanh curve is an S shape through the origin. It rises steadily in the middle, then flattens, getting closer to y equals 1 on the right and to y equals minus 1 on the left without reaching either. A dot marks one point on the curve, in the first quarter.',
     });
   },
 };

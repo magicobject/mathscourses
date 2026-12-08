@@ -163,7 +163,7 @@
       <p class="qtext">Work out {m:sinh(ln 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:e^(ln 3)=3} and {m:e^(-ln 3)=frac(1, 3)}.</li><li>{m:sinh(ln 3)=frac(3-frac(1, 3), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="8/3">You did not halve. {m:3-frac(1, 3)=frac(8, 3)} is the top of the fraction, and the definition divides it by 2, giving {m:frac(4, 3)}.</li>
+        <li data-if="8/3">You did not halve. {m:3-frac(1, 3)=frac(8, 3)} is the numerator, and the definition divides it by 2, giving {m:frac(4, 3)}.</li>
         <li data-if="10/3">You added, which gives {m:cosh(ln 3)}. {m:sinh} subtracts: {m:3-frac(1, 3)=frac(8, 3)}, and half of that is {m:frac(4, 3)}.</li>
       </ul>
       <div class="solution"><p>{m:sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(frac(8, 3), 2)=frac(4, 3)}.</p></div>
@@ -172,7 +172,7 @@
       <p class="qtext">Work out {m:cosh(ln 4)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:e^(ln 4)=4} and {m:e^(-ln 4)=frac(1, 4)}.</li><li>{m:cosh(ln 4)=frac(4+frac(1, 4), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="17/4">You did not halve. {m:4+frac(1, 4)=frac(17, 4)} is the top of the fraction, and the definition divides it by 2, giving {m:frac(17, 8)}.</li>
+        <li data-if="17/4">You did not halve. {m:4+frac(1, 4)=frac(17, 4)} is the numerator, and the definition divides it by 2, giving {m:frac(17, 8)}.</li>
         <li data-if="15/8">You subtracted, which gives {m:sinh(ln 4)}. {m:cosh} adds: {m:4+frac(1, 4)=frac(17, 4)}, and half of that is {m:frac(17, 8)}.</li>
       </ul>
       <div class="solution"><p>{m:cosh(ln 4)=frac(4+frac(1, 4), 2)=frac(frac(17, 4), 2)=frac(17, 8)}.</p></div>
@@ -191,7 +191,7 @@
       <ol class="ladder"><li>{m:e^(ln 5)=5} and {m:e^(-ln 5)=frac(1, 5)}.</li><li>{m:sinh(ln 5)=frac(5-frac(1, 5), 2)}.</li></ol>
       <ul class="wrong">
         <li data-if="13/5">You added, which gives {m:cosh(ln 5)}. {m:sinh} subtracts: {m:5-frac(1, 5)=frac(24, 5)}, and half of that is {m:frac(12, 5)}.</li>
-        <li data-if="24/5">You did not halve. {m:5-frac(1, 5)=frac(24, 5)} is the top of the fraction, and the definition divides it by 2, giving {m:frac(12, 5)}.</li>
+        <li data-if="24/5">You did not halve. {m:5-frac(1, 5)=frac(24, 5)} is the numerator, and the definition divides it by 2, giving {m:frac(12, 5)}.</li>
       </ul>
       <div class="solution"><p>{m:sinh(ln 5)=frac(5-frac(1, 5), 2)=frac(frac(24, 5), 2)=frac(12, 5)}.</p></div>
     </div>
@@ -199,7 +199,7 @@
       <p class="qtext">Work out {m:sinh(2)}. Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>{m:sinh(2)=frac(e^2-e^(-2), 2)}.</li><li>{m:e^2=7.389} and {m:e^(-2)=0.135}.</li></ol>
       <ul class="wrong">
-        <li data-if="7.254">You did not halve. {m:e^2-e^(-2)=7.254} is the top of the fraction, and half of it is 3.627.</li>
+        <li data-if="7.254">You did not halve. {m:e^2-e^(-2)=7.254} is the numerator, and half of it is 3.627.</li>
         <li data-if="3.762">You added, which gives {m:cosh(2)=3.762}. {m:sinh} subtracts: {m:frac(7.389-0.135, 2)=3.627}.</li>
       </ul>
       <div class="solution"><p>{m:sinh(2)=frac(7.389-0.135, 2)=3.627} to 3 decimal places.</p></div>
@@ -235,7 +235,7 @@
       <p class="qtext">What is {m:sinh(-x)} equal to?</p>
       <ul class="options">
         <li data-correct>{m:-sinh(x)}</li>
-        <li data-why="That would make sinh an even function. Swapping x for minus x swaps the two exponentials in the top, which reverses the subtraction and changes the sign.">{m:sinh(x)}</li>
+        <li data-why="That would make sinh an even function. Swapping x for minus x swaps the two exponentials in the numerator, which reverses the subtraction and changes the sign.">{m:sinh(x)}</li>
         <li data-why="That is the reciprocal function, cosech. Replacing x by minus x does not take a reciprocal.">{m:frac(1, sinh(x))}</li>
       </ul>
       <ol class="ladder"><li>Replace {m:x} by {m:-x} in {m:frac(e^x-e^(-x), 2)}.</li><li>{m:e^(-(-x))=e^x}.</li></ol>
@@ -252,14 +252,14 @@
     <div class="key">
       <p><b>Key idea:</b> {m:cosh(x)} is even: its graph is symmetric about the {m:y}-axis, with its lowest point at {m:(0, 1)}, so its range is {m:y>=1}. {m:sinh(x)} is odd: its graph has rotational symmetry about the origin, passes through {m:(0, 0)}, always rises, and takes every value, so its range is all real numbers. {m:tanh(x)} is odd, passes through the origin, and always lies between the lines {m:y=-1} and {m:y=1}, which it gets closer to but never reaches.</p>
     </div>
-    <figure class="figure-lg">{fig:hyperbolic-functions-tanh-graph}<figcaption>The graph of {m:y=tanh(x)} between its two asymptotes, {m:y=1} and {m:y=-1}. The dot shows {m:x=ln 2}, where {m:tanh} is {m:frac(3, 5)}.</figcaption></figure>
+    <figure class="figure-lg">{fig:hyperbolic-functions-tanh-graph}<figcaption>The graph of {m:y=tanh(x)} between its two asymptotes, {m:y=1} and {m:y=-1}. The dot marks one point on the curve.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: why tanh stays between minus 1 and 1</h3>
       <p>Show that {m:tanh(x)} gets close to 1 for large positive {m:x}, and never reaches it.</p>
       <ol class="steps">
-        <li>Divide the top and bottom of {m:frac(e^x-e^(-x), e^x+e^(-x))} by {m:e^x}: {m:tanh(x)=frac(1-e^(-2x), 1+e^(-2x))}.</li>
+        <li>Divide the numerator and denominator of {m:frac(e^x-e^(-x), e^x+e^(-x))} by {m:e^x}: {m:tanh(x)=frac(1-e^(-2x), 1+e^(-2x))}.</li>
         <li>For large {m:x}, {m:e^(-2x)} is very small, so {m:tanh(x)} is close to {m:frac(1, 1)=1}.</li>
-        <li>The top is always smaller than the bottom, because {m:e^(-2x)>0}, so {m:tanh(x)<1} for every {m:x}.</li>
+        <li>The numerator is always smaller than the denominator, because {m:e^(-2x)>0}, so {m:tanh(x)<1} for every {m:x}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -356,8 +356,8 @@
       <p class="qtext">The range of {m:y=4+tanh(x)} is {m:m<y<n}. Find {m:n}. Type only the number.</p>
       <ol class="ladder"><li>{m:-1<tanh(x)<1}.</li><li>Add 4 to every part.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That is the top of the range of {m:tanh(x)} on its own. Adding 4 moves every part up by 4: {m:3<y<5}.</li>
-        <li data-if="4">That is the value of {m:y} at {m:x=0}, where {m:tanh(0)=0}. The top of the range is {m:4+1=5}.</li>
+        <li data-if="1">That is the upper end of the range of {m:tanh(x)} on its own. Adding 4 moves every part up by 4: {m:3<y<5}.</li>
+        <li data-if="4">That is the value of {m:y} at {m:x=0}, where {m:tanh(0)=0}. The upper end of the range is {m:4+1=5}.</li>
       </ul>
       <div class="solution"><p>{m:-1<tanh(x)<1}, so {m:3<y<5}, and {m:n=5}.</p></div>
     </div>
@@ -376,7 +376,7 @@
       <ul class="options">
         <li data-correct>None, because {m:tanh(x)<1} for every {m:x}</li>
         <li data-why="At x equal to zero the value of tanh is zero, not one. The value one is only approached for large x.">One, at {m:x=0}</li>
-        <li data-why="The value of tanh gets closer and closer to one as x grows, but the top of the fraction is always a little smaller than the bottom, so it never equals one.">One, for a very large {m:x}</li>
+        <li data-why="The value of tanh gets closer and closer to one as x grows, but the numerator is always a little smaller than the denominator, so it never equals one.">One, for a very large {m:x}</li>
       </ul>
       <ol class="ladder"><li>Look at the graph of {m:tanh(x)} and the line {m:y=1}.</li><li>Write {m:tanh(x)} as {m:frac(1-e^(-2x), 1+e^(-2x))}.</li></ol>
       <div class="solution"><p>{m:frac(1-e^(-2x), 1+e^(-2x))<1} because {m:e^(-2x)>0}, so {m:tanh(x)} never equals 1.</p></div>
@@ -494,8 +494,8 @@
       <p class="qtext">{m:tanh(x)=frac(1, 2)}. Find {m:tanh(2x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:tanh(2x)=frac(2tanh(x), 1+tanh^2(x))}.</li><li>{m:1+frac(1, 4)=frac(5, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4/3">You used the trig version, with a minus on the bottom: {m:1-frac(1, 4)=frac(3, 4)}. For {m:tanh} the sign changes, as Osborn&rsquo;s rule says, so the bottom is {m:1+frac(1, 4)=frac(5, 4)}, and the answer is {m:frac(4, 5)}.</li>
-        <li data-if="1">That is {m:2tanh(x)} on its own, with the bottom missing. Divide by {m:1+tanh^2(x)=frac(5, 4)}, giving {m:frac(4, 5)}.</li>
+        <li data-if="4/3">You used the trig version, with a minus in the denominator: {m:1-frac(1, 4)=frac(3, 4)}. For {m:tanh} the sign changes, as Osborn&rsquo;s rule says, so the denominator is {m:1+frac(1, 4)=frac(5, 4)}, and the answer is {m:frac(4, 5)}.</li>
+        <li data-if="1">That is {m:2tanh(x)} on its own, with the denominator missing. Divide by {m:1+tanh^2(x)=frac(5, 4)}, giving {m:frac(4, 5)}.</li>
       </ul>
       <div class="solution"><p>{m:tanh(2x)=frac(2*frac(1, 2), 1+frac(1, 4))=frac(1, frac(5, 4))=frac(4, 5)}.</p></div>
     </div>
@@ -576,7 +576,7 @@
       <p>Show that {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</p>
       <ol class="steps">
         <li>{m:tanh(x)=frac(e^x-e^(-x), e^x+e^(-x))}.</li>
-        <li>Multiply the top and bottom by {m:e^x}: {m:frac(e^(2x)-1, e^(2x)+1)}, because {m:e^x*e^(-x)=1}.</li>
+        <li>Multiply the numerator and denominator by {m:e^x}: {m:frac(e^(2x)-1, e^(2x)+1)}, because {m:e^x*e^(-x)=1}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -633,7 +633,7 @@
       <ol class="ladder"><li>Use {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</li><li>{m:e^(2ln 4)=16}.</li></ol>
       <ul class="wrong">
         <li data-if="3/5">You used {m:e^x=4} where {m:e^(2x)=16} belongs. In the formula it is {m:e^(2x)}: {m:frac(16-1, 16+1)=frac(15, 17)}.</li>
-        <li data-if="17/15">That is upside down: {m:cosh} over {m:sinh}. {m:tanh} has the {m:-1} on top: {m:frac(15, 17)}.</li>
+        <li data-if="17/15">That is upside down: {m:cosh} over {m:sinh}. {m:tanh} has the {m:-1} in the numerator: {m:frac(15, 17)}.</li>
       </ul>
       <div class="solution"><p>{m:e^(2ln 4)=16}, so {m:tanh(ln 4)=frac(16-1, 16+1)=frac(15, 17)}.</p></div>
     </div>
@@ -641,7 +641,7 @@
       <p class="qtext">{m:e^x=5}. Find {m:sinh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:e^(-x)=frac(1, e^x)=frac(1, 5)}.</li><li>{m:sinh(x)=frac(5-frac(1, 5), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="24/5">You did not halve. {m:5-frac(1, 5)=frac(24, 5)} is the top of the fraction; the definition divides it by 2, giving {m:frac(12, 5)}.</li>
+        <li data-if="24/5">You did not halve. {m:5-frac(1, 5)=frac(24, 5)} is the numerator; the definition divides it by 2, giving {m:frac(12, 5)}.</li>
         <li data-if="13/5">You added, which gives {m:cosh(x)}. {m:sinh(x)} subtracts: {m:frac(5-frac(1, 5), 2)=frac(12, 5)}.</li>
       </ul>
       <div class="solution"><p>{m:sinh(x)=frac(5-frac(1, 5), 2)=frac(12, 5)}.</p></div>
@@ -733,7 +733,7 @@
       <h3>Worked example: a cosh plus a sinh</h3>
       <p>Solve {m:5cosh(x)-3sinh(x)=5}.</p>
       <ol class="steps">
-        <li>{m:frac(5(u+frac(1, u)), 2)-frac(3(u-frac(1, u)), 2)=5}. The top is {m:2u+frac(8, u)}, so the left side is {m:u+frac(4, u)}.</li>
+        <li>{m:frac(5(u+frac(1, u)), 2)-frac(3(u-frac(1, u)), 2)=5}. The numerator is {m:2u+frac(8, u)}, so the left side is {m:u+frac(4, u)}.</li>
         <li>{m:u+frac(4, u)=5}, so {m:u^2-5u+4=0}, and {m:(u-1)(u-4)=0}.</li>
         <li>{m:u=1} or {m:u=4}, so {m:x=0} or {m:x=ln(4)}.</li>
       </ol>
@@ -883,10 +883,10 @@
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] Show that {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write {m:tanh(x)} using {m:e^x} and {m:e^(-x)}.</li><li>Multiply the top and the bottom by {m:e^x}.</li></ol>
+      <ol class="ladder"><li>Write {m:tanh(x)} using {m:e^x} and {m:e^(-x)}.</li><li>Multiply the numerator and the denominator by {m:e^x}.</li></ol>
       <div class="solution">
         <p>{m:tanh(x)=frac(e^x-e^(-x), e^x+e^(-x))=frac(e^x(e^x-e^(-x)), e^x(e^x+e^(-x)))=frac(e^(2x)-1, e^(2x)+1)}, since {m:e^x*e^(-x)=1}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:tanh(x)=frac(e^x-e^(-x), e^x+e^(-x))}, with the halves cancelled</li><li><b>M1</b> for multiplying the top and the bottom by {m:e^x}</li><li><b>A1</b> for {m:frac(e^(2x)-1, e^(2x)+1)}</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for {m:tanh(x)=frac(e^x-e^(-x), e^x+e^(-x))}, with the halves cancelled</li><li><b>M1</b> for multiplying the numerator and the denominator by {m:e^x}</li><li><b>A1</b> for {m:frac(e^(2x)-1, e^(2x)+1)}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
@@ -928,7 +928,7 @@
       <h3>Worked example: recognising a function</h3>
       <p>Write {m:frac(e^(3x)-e^(-3x), e^(3x)+e^(-3x))} as one function.</p>
       <ol class="steps">
-        <li>The top divided by 2 is {m:sinh(3x)}, and the bottom divided by 2 is {m:cosh(3x)}. The 2s cancel in the fraction.</li>
+        <li>The numerator divided by 2 is {m:sinh(3x)}, and the denominator divided by 2 is {m:cosh(3x)}. The 2s cancel in the fraction.</li>
         <li>The fraction is {m:frac(sinh(3x), cosh(3x))=tanh(3x)}.</li>
       </ol>
     </div>
@@ -974,9 +974,9 @@
     </div>
     <div class="q" data-answers="tanh(x);tanhx" data-mode="exact">
       <p class="qtext">Write {m:frac(e^x-e^(-x), e^x+e^(-x))} as one function. Type your answer on one line, like <span class="typed">sinh(5x)</span>.</p>
-      <ol class="ladder"><li>The top is {m:2sinh(x)} and the bottom is {m:2cosh(x)}.</li><li>Their ratio is the definition of one of the three functions.</li></ol>
+      <ol class="ladder"><li>The numerator is {m:2sinh(x)} and the denominator is {m:2cosh(x)}.</li><li>Their ratio is the definition of one of the three functions.</li></ol>
       <ul class="wrong">
-        <li data-if="coth(x)">That is upside down. {m:coth(x)=frac(cosh(x), sinh(x))}. Here the {m:sinh} is on top, which is {m:tanh(x)}.</li>
+        <li data-if="coth(x)">That is upside down. {m:coth(x)=frac(cosh(x), sinh(x))}. Here the {m:sinh} is in the numerator, which is {m:tanh(x)}.</li>
       </ul>
       <div class="solution"><p>{m:frac(e^x-e^(-x), e^x+e^(-x))=frac(2sinh(x), 2cosh(x))=tanh(x)}.</p></div>
     </div>
@@ -1015,7 +1015,7 @@
         <li data-why="At x equal to one, twice the square of sinh is about 2.76, and sinh of two is about 3.63. The correct identity is the product of sinh and cosh, not a square.">It should be the square of sinh x, times 2</li>
       </ul>
       <ol class="ladder"><li>Try {m:x=1}: {m:sinh(2)=3.627}, but {m:2sinh(1)=2.350}.</li><li>Compare with the double angle formula for {m:sin(2x)}.</li></ol>
-      <div class="solution"><p>{m:sinh(2)=3.627} but {m:2sinh(1)=2.350}, so the claim fails. The correct formula is {m:2sinh(1)cosh(1)=2*1.175*1.543=3.627}.</p></div>
+      <div class="solution"><p>{m:sinh(2)=3.627} but {m:2sinh(1)=2.350}, so the claim fails. The correct formula is {m:2sinh(1)cosh(1)=2*1.1752*1.5431=3.627}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> {m:cosh(-x)=-cosh(x)}, because replacing {m:x} by {m:-x} swaps the two exponentials. What went wrong?</p>
@@ -1044,7 +1044,7 @@
         <li data-why="Plus gives the equation for cosh. For sinh the two exponentials are subtracted, so the minus is right. The slip is in the right side, because of the half in the definition.">She should have written u plus one over u</li>
         <li data-why="The choice makes no real difference to the work. The slip is that the half in the definition was left out, so the right side should be double.">She should have set u equal to e to the minus x</li>
       </ul>
-      <ol class="ladder"><li>The definition of {m:sinh(x)} starts with a fraction with 2 on the bottom.</li><li>Multiply both sides of {m:frac(u-frac(1, u), 2)=frac(3, 4)} by 2.</li></ol>
+      <ol class="ladder"><li>The definition of {m:sinh(x)} starts with a fraction with denominator 2.</li><li>Multiply both sides of {m:frac(u-frac(1, u), 2)=frac(3, 4)} by 2.</li></ol>
       <div class="solution"><p>{m:frac(u-frac(1, u), 2)=frac(3, 4)}, so {m:u-frac(1, u)=frac(3, 2)}, not {m:frac(3, 4)}. That leads to {m:2u^2-3u-2=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1067,7 +1067,7 @@
       <p class="qtext">Work out {m:cosh(ln 6)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:e^(ln 6)=6} and {m:e^(-ln 6)=frac(1, 6)}.</li><li>{m:frac(6+frac(1, 6), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="37/6">You did not halve. {m:6+frac(1, 6)=frac(37, 6)} is the top of the fraction, and half of it is {m:frac(37, 12)}.</li>
+        <li data-if="37/6">You did not halve. {m:6+frac(1, 6)=frac(37, 6)} is the numerator, and half of it is {m:frac(37, 12)}.</li>
       </ul>
       <div class="solution"><p>{m:cosh(ln 6)=frac(6+frac(1, 6), 2)=frac(frac(37, 6), 2)=frac(37, 12)}.</p></div>
     </div>
@@ -1289,7 +1289,7 @@
       <p class="qtext"><b>(d)</b> [2 marks] {m:e^(2x)=7}. Find {m:tanh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Use {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</li><li>{m:frac(7-1, 7+1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4/3">That is upside down. {m:tanh(x)} has {m:e^(2x)-1} on top: {m:frac(6, 8)=frac(3, 4)}.</li>
+        <li data-if="4/3">That is upside down. {m:tanh(x)} has {m:e^(2x)-1} in the numerator: {m:frac(6, 8)=frac(3, 4)}.</li>
       </ul>
       <div class="solution">
         <p>{m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)=frac(7-1, 7+1)=frac(6, 8)=frac(3, 4)}.</p>
@@ -1305,7 +1305,7 @@
     <ul class="tick">
       <li><b>Why they are called hyperbolic.</b> The point {m:(cosh(t), sinh(t))} lies on the curve {m:x^2-y^2=1}, which is a hyperbola, just as {m:(cos(t), sin(t))} lies on the circle {m:x^2+y^2=1}. The identity {m:cosh^2(t)-sinh^2(t)=1} is the equation of that hyperbola.</li>
       <li><b>Why cosh is even and sinh is odd.</b> Every function is an even part plus an odd part. For {m:e^x}, the even part is {m:frac(e^x+e^(-x), 2)} and the odd part is {m:frac(e^x-e^(-x), 2)}, and they are exactly {m:cosh(x)} and {m:sinh(x)}. That is why {m:cosh(x)+sinh(x)=e^x}.</li>
-      <li><b>Why tanh never reaches 1.</b> {m:tanh(x)=frac(1-e^(-2x), 1+e^(-2x))}. The {m:e^(-2x)} is always positive, so the top is always smaller than the bottom. For large {m:x} it is nearly zero, so {m:tanh(x)} is nearly 1.</li>
+      <li><b>Why tanh never reaches 1.</b> {m:tanh(x)=frac(1-e^(-2x), 1+e^(-2x))}. The {m:e^(-2x)} is always positive, so the numerator is always smaller than the denominator. For large {m:x} it is nearly zero, so {m:tanh(x)} is nearly 1.</li>
       <li><b>Why the signs differ from trig.</b> Swapping {m:x} for {m:ix} turns {m:cos} into {m:cosh}, and {m:sin(ix)} into {m:i sinh(x)}. A product of two sines picks up a factor {m:i^2=-1}, and that is the sign change of Osborn&rsquo;s rule. You meet this properly when you study complex numbers in exponential form.</li>
       <li><b>Why a quadratic in {m:e^x} appears.</b> {m:sinh}, {m:cosh} and {m:tanh} are all built from {m:e^x} and {m:e^(-x)}, and {m:e^(-x)} is {m:frac(1, e^x)}. Multiplying through by {m:e^x} clears the fraction and leaves a quadratic in {m:u=e^x}.</li>
       <li><b>Why only the positive root counts.</b> {m:e^x} is positive for every {m:x}, so a quadratic root {m:u<=0} is not a value {m:e^x} can take, and {m:ln(u)} does not exist for it.</li>

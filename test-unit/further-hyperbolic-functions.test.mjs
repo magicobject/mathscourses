@@ -599,7 +599,8 @@ test('the figures are drawn from sinh, cosh and tanh built from e^x: the curves,
   const secondDots = dots(second);
   assert.equal(secondDots.length, 1);
   assert.ok(Math.abs(secondDots[0][0] - b.x(Math.log(2))) < 0.01 && Math.abs(secondDots[0][1] - b.y(3 / 5)) < 0.01, 'the dot at (ln 2, 3/5)');
-  for (const stated of ['y equals 1 and y equals minus 1', 'S shape', 'without reaching either', '3 over 5']) assert.ok(/<desc[^>]*>([^<]*)<\/desc>/.exec(second)[1].includes(stated), stated);
+  for (const stated of ['y equals 1 and y equals minus 1', 'S shape', 'without reaching either', 'one point on the curve']) assert.ok(/<desc[^>]*>([^<]*)<\/desc>/.exec(second)[1].includes(stated), stated);
+  assert.ok(!/<desc[^>]*>[^<]*3 over 5/.test(second), 'the tanh desc must not give the value asked for on the page');
 
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `the page places ${id} once`);
 });
