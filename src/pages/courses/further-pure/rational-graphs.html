@@ -1,0 +1,1430 @@
+<main class="book strand-fp-algebra" data-calc="scientific" data-book-page="topic" data-topic="rational-graphs">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra, series and graphs &middot; Part 3</span>
+      <h1>Graphs of rational functions</h1>
+      <p class="lead">A <b>rational function</b> is a fraction whose numerator and denominator are both polynomials, such as {m:y=frac(2x+2, x-1)} or {m:y=frac(x^2-x-2, x-3)}. Its graph is not one smooth curve. It breaks into pieces, because there are values of {m:x} where the denominator is zero and the fraction does not exist. Near each of those values the curve runs off to infinity along a line it never touches: an <b>asymptote</b>. This page shows you how to find every asymptote (vertical, horizontal and sloping), the intercepts, and the range, and how to put them together into a sketch. The last lesson uses the sketch to solve inequalities, which is where the critical values of the last topic come back as asymptotes and intercepts.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, Graphs of modulus and reciprocal functions, where you draw {m:abs(y)} and {m:frac(1, y)} from a graph you already have, and in exam questions that give a fraction and ask for its asymptotes, its sketch, its range, or the values of {m:x} where it is above a line.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Graphs of rational functions</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="rational-inequalities.html">Further inequalities</a> and on the A-level topics <a href="../a-level/graph-transformations.html">Graph transformations</a> and <a href="../a-level/algebraic-fractions.html">Algebraic fractions</a>. You need to find the critical values of a fraction and the sign of the fraction between them, to move and stretch the graph of {m:y=frac(1, x)}, and to divide a polynomial by a linear expression. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-linear-over-linear">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include sketching the graph of a rational function with a linear or quadratic numerator and denominator, finding its asymptotes (a sloping one too), its intercepts and its range, and using the sketch to solve an inequality. Boards differ over how much they expect you to show, and over whether the range is found by this method, so check your own specification for what is set and what you must learn.</p>
+    <p><b>Names.</b> An <b>asymptote</b> is a line that a curve gets closer and closer to without reaching it. A <b>vertical asymptote</b> is a line {m:x=} a number. A <b>horizontal asymptote</b> is a line {m:y=} a number. A <b>sloping asymptote</b>, also called an <b>oblique asymptote</b>, is a line {m:y=mx+n}. A <b>branch</b> or a <b>piece</b> is one of the separate parts the curve is cut into by the vertical asymptotes. A <b>hole</b> is a single missing point.</p>
+    <p><b>The letters on this page.</b> Each letter keeps one meaning from start to finish. {m:x} and {m:y} are the coordinates. {m:p(x)} is the numerator of a fraction and {m:q(x)} is its denominator. In {m:y=frac(ax+b, cx+d)}, the constants are {m:a}, {m:b}, {m:c} and {m:d}, in that order. A sloping asymptote is {m:y=mx+n}. The letter {m:k} stands for a value that {m:y} takes, so {m:y=k} is a horizontal line. The curve in an exam question is called {m:C}. In a few questions a letter such as {m:r} or {m:s} stands for one unknown number, and it is explained in that question.</p>
+    <p><b>Calculator or by hand?</b> The algebra is done by hand and most answers are exact. Use a calculator only for decimal answers, and keep the exact form until the last line.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a number like <span class="typed">-3</span> or a decimal like <span class="typed">0.5</span>, with the minus sign first. Where a question says how many decimal places, give exactly that many.</li>
+        <li>Type an equation like <span class="typed">x=2</span> or <span class="typed">y=x+3</span>. For a sloping line, the right-hand side alone is also accepted.</li>
+        <li>Type an inequality with the letter x (or y, where the question asks for the range) and the signs on the keys: <span class="typed">x&lt;2</span>, <span class="typed">x&gt;=4</span>, <span class="typed">-3&lt;x&lt;=2</span>. Do not use fractions inside an inequality: write <span class="typed">0.5</span> in place of a half.</li>
+        <li>When the answer has two separate parts, join them with the word or, like <span class="typed">x&lt;-1 or 2&lt;x&lt;5</span>. Either order is fine.</li>
+        <li>When a question asks for two values, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Simplify {m:frac(3x-12, x-4)} for {m:x!=4}. Type only the number.</p>
+      <ol class="ladder"><li>Take a common factor out of the numerator.</li><li>{m:3x-12=3(x-4)}. What is left when {m:(x-4)} cancels?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You gave the one value that {m:x} may not take. After {m:(x-4)} cancels, what is left is {m:3}.</li>
+        <li data-if="12">You used the constant in the numerator. {m:3x-12=3(x-4)}, so the fraction is {m:frac(3(x-4), x-4)=3}, not {m:12}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3x-12, x-4)=frac(3(x-4), x-4)=3} for every {m:x} except {m:4}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The numerator of {m:frac(x+7, x+2)} is the denominator plus a number. Find that number. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x+7} as {m:x+2} plus a number.</li><li>What must you add to {m:x+2} to get {m:x+7}?</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You used the constant 7 from the numerator. But {m:x+2} already contains a 2, so {m:x+7=(x+2)+5}, not {m:(x+2)+7}.</li>
+      </ul>
+      <div class="solution"><p>{m:x+7=(x+2)+5}, so {m:frac(x+7, x+2)=1+frac(5, x+2)}. The number is 5.</p></div>
+    </div>
+    <div class="q" data-answers="y=0;0" data-mode="exact">
+      <p class="qtext">The graph of {m:y=frac(1, x)} has two asymptotes. Write down the equation of the horizontal one. Type it like <span class="typed">y=2</span>.</p>
+      <ol class="ladder"><li>As {m:x} gets very large, what does {m:frac(1, x)} get close to?</li><li>The horizontal asymptote is the line {m:y=} that value.</li></ol>
+      <ul class="wrong">
+        <li data-if="x=0">{m:x=0} is the vertical asymptote, the {m:y}-axis. The horizontal asymptote is where {m:y} settles for large {m:x}, which is {m:y=0}.</li>
+      </ul>
+      <div class="solution"><p>For large {m:x}, {m:frac(1, x)} is close to 0, so the horizontal asymptote is {m:y=0}, the {m:x}-axis.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;-2 or x&gt;1;x&gt;1 or x&lt;-2" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x-1, x+2)>0}. Type it like <span class="typed">x&lt;-1 or x&gt;3</span>.</p>
+      <ol class="ladder"><li>The critical values are the root of the numerator and the root of the denominator.</li><li>For large {m:x} the fraction is positive. The sign changes at each critical value.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;1">You kept only the right-hand part, {m:x>1}. The sign changes at {m:-2}, so the fraction is also positive for {m:x<-2}.</li>
+        <li data-if="-2&lt;x&lt;1;1&gt;x&gt;-2">That is where the fraction is negative, between {m:-2} and 1. The fraction is positive outside the critical values.</li>
+      </ul>
+      <div class="solution"><p>The critical values are {m:-2} and 1. The fraction is positive for {m:x>1}, negative for {m:-2<x<1} and positive for {m:x<-2}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the value of {m:x} that makes the denominator of {m:y=frac(x+4, x-6)} zero. Type only the number.</p>
+      <ol class="ladder"><li>Put the denominator equal to zero: {m:x-6=0}.</li><li>Solve for {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">The bracket {m:(x-6)} is zero when {m:x=6}, not {m:-6}. Check: {m:6-6=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-6=0} gives {m:x=6}. The fraction does not exist at {m:x=6}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The graph of {m:y=frac(1, x)} is moved 3 units to the right. Type the value of {m:x} where its vertical asymptote now stands.</p>
+      <ol class="ladder"><li>Moving right by 3 replaces {m:x} by {m:x-3}.</li><li>The new equation is {m:y=frac(1, x-3)}. Where is its denominator zero?</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">Moving right by 3 gives {m:y=frac(1, x-3)}, which has its denominator zero at {m:x=3}, not {m:-3}. The asymptote moves with the graph.</li>
+      </ul>
+      <div class="solution"><p>The new equation is {m:y=frac(1, x-3)}, with the vertical asymptote at {m:x=3}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Linear over linear</h2>
+    <p>The simplest rational function has a linear numerator and a linear denominator: {m:y=frac(ax+b, cx+d)}, with {m:c!=0}. Its graph has two branches, one on each side of a vertical asymptote, and it flattens out along a horizontal asymptote. You can read both asymptotes, and where the curve meets the axes, straight from the four numbers {m:a}, {m:b}, {m:c} and {m:d}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:y=frac(ax+b, cx+d)}: (1) the <b>vertical asymptote</b> is where the denominator is zero, {m:x=-frac(d, c)}, as long as the numerator is not also zero there; (2) the <b>horizontal asymptote</b> is {m:y=frac(a, c)}, because for very large {m:x} the constants {m:b} and {m:d} do not matter, and {m:frac(ax, cx)=frac(a, c)}; (3) the curve meets the {m:y}-axis where {m:x=0}, at {m:y=frac(b, d)}, and meets the {m:x}-axis where the numerator is zero, at {m:x=-frac(b, a)}; (4) the branches lie in two opposite corners made by the asymptotes, and a test value tells you which two.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: asymptotes, intercepts and branches</h3>
+      <p>Sketch {m:y=frac(2x+2, x-1)}.</p>
+      <ol class="steps">
+        <li>The denominator {m:x-1} is zero at {m:x=1}, and the numerator there is {m:4}, not zero. So the vertical asymptote is {m:x=1}.</li>
+        <li>Divide the numerator and the denominator by {m:x}: {m:y=frac(2+frac(2, x), 1-frac(1, x))}. For very large {m:x} (positive or negative) the pieces {m:frac(2, x)} and {m:frac(1, x)} are close to zero, so {m:y} is close to {m:frac(2, 1)=2}. The horizontal asymptote is {m:y=2}.</li>
+        <li>At {m:x=0}: {m:y=frac(2, -1)=-2}. The numerator is zero when {m:2x+2=0}, so at {m:x=-1}. The curve meets the axes at {m:(0, -2)} and {m:(-1, 0)}.</li>
+        <li>Test one value to the right of the asymptote: at {m:x=3}, {m:y=frac(8, 2)=4}, which is above {m:y=2}. So the right-hand branch is above the horizontal asymptote, and the other branch is below it and to the left.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-graphs-linear}<figcaption>The curve {m:y=frac(2x+2, x-1)}, with its asymptotes {m:x=1} and {m:y=2} dashed. The branches are in the upper right and the lower left, and the curve meets the axes at {m:(-1, 0)} and {m:(0, -2)}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the other two corners</h3>
+      <p>Sketch {m:y=frac(2x-4, x+1)}.</p>
+      <ol class="steps">
+        <li>The denominator {m:x+1} is zero at {m:x=-1}, so the vertical asymptote is {m:x=-1}. The horizontal asymptote is {m:y=frac(2, 1)=2}.</li>
+        <li>At {m:x=0}: {m:y=frac(-4, 1)=-4}. The numerator is zero at {m:x=2}. The curve meets the axes at {m:(0, -4)} and {m:(2, 0)}.</li>
+        <li>Test a value to the left of the asymptote: at {m:x=-3}, {m:y=frac(-10, -2)=5}, which is above {m:y=2}. So the left-hand branch is above the horizontal asymptote.</li>
+        <li>This time the branches are in the upper left and the lower right. The same four numbers give different corners, so always test a value.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-graphs-linear-other}<figcaption>The curve {m:y=frac(2x-4, x+1)}, with its asymptotes {m:x=-1} and {m:y=2} dashed. The branches are in the upper left and the lower right.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a translation of a reciprocal graph</h3>
+      <p>Write {m:y=frac(3x+1, x-2)} in the form {m:y=3+frac(7, x-2)}, and use it to describe the graph.</p>
+      <ol class="steps">
+        <li>Write the numerator using the denominator: {m:3x+1=3(x-2)+7}. Check: {m:3(x-2)+7=3x-6+7=3x+1}.</li>
+        <li>So {m:y=frac(3(x-2)+7, x-2)=3+frac(7, x-2)}.</li>
+        <li>This is the graph of {m:y=frac(7, x)} moved 2 units to the right (replace {m:x} by {m:x-2}) and 3 units up (add 3).</li>
+        <li>The asymptotes of {m:y=frac(7, x)} are the axes, so after the move they are {m:x=2} and {m:y=3}. The number 7 is positive, so the branches are in the same corners as {m:y=frac(1, x)}: the upper right and the lower left.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using a sign diagram</h3>
+      <p>Find where {m:y=frac(x+3, x-2)} is above the {m:x}-axis, and say what that tells you about the sketch.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-3} (the numerator is zero) and {m:2} (the denominator is zero). For {m:x>2} both brackets are positive, so {m:y>0}.</li>
+        <li>The sign changes at each critical value: {m:y} is negative for {m:-3<x<2} and positive for {m:x<-3}. So {m:y>0} for {m:x<-3} and for {m:x>2}.</li>
+        <li>The left branch is above the axis for {m:x<-3}, crosses the axis at {m:(-3, 0)}, and then falls below it, off to minus infinity beside {m:x=2}. The right branch is above the axis all the way.</li>
+        <li>The horizontal asymptote is {m:y=1}. Since {m:frac(x+3, x-2)=1+frac(5, x-2)}, the right branch is above {m:y=1} and the left branch is below it.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction that is not a curve at all</h3>
+      <p>Sketch {m:y=frac(2x-6, x-3)}.</p>
+      <ol class="steps">
+        <li>The numerator is {m:2(x-3)}, so for every {m:x} except {m:3}, the fraction is {m:frac(2(x-3), x-3)=2}.</li>
+        <li>The graph is the horizontal line {m:y=2}, with the single point at {m:x=3} missing. The point {m:(3, 2)} is a <b>hole</b>, drawn as an open circle.</li>
+        <li>There is no vertical asymptote at {m:x=3}, because the curve does not run off to infinity there. The curve is not defined at {m:x=3} only because the fraction would be {m:frac(0, 0)}.</li>
+        <li>This happens when {m:ad=bc}. Here {m:a=2}, {m:b=-6}, {m:c=1} and {m:d=-3}, so {m:ad=-6} and {m:bc=-6}. Then the numerator is a multiple of the denominator.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the asymptotes and an intercept of {m:y=frac(3x+6, x-1)}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=}<span class="blank" data-answers="1">___</span>, so that is the vertical asymptote.</li>
+        <li>The horizontal asymptote is {m:y=frac(3, 1)}, which is {m:y=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The curve meets the {m:x}-axis where {m:3x+6=0}, at {m:x=}<span class="blank" data-answers="-2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The vertical asymptote is {m:x=1}, the horizontal asymptote is {m:y=3}, and the curve meets the {m:x}-axis at {m:(-2, 0)}. It meets the {m:y}-axis at {m:y=frac(6, -1)=-6}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: linear over linear</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the value of {m:x} at the vertical asymptote of {m:y=frac(5x+1, x-4)}. Type only the number.</p>
+      <ol class="ladder"><li>The vertical asymptote is where the denominator is zero.</li><li>Solve {m:x-4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">The bracket {m:(x-4)} is zero when {m:x=4}, not {m:-4}. Check: {m:4-4=0}.</li>
+        <li data-if="-0.2;-1/5">That is where the numerator is zero: {m:5x+1=0} gives {m:x=-0.2}. That is where the curve meets the {m:x}-axis, not where it has an asymptote.</li>
+      </ul>
+      <div class="solution"><p>{m:x-4=0} gives {m:x=4}. At {m:x=4} the numerator is {m:21}, so the line {m:x=4} is a vertical asymptote.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the value of {m:y} at the horizontal asymptote of {m:y=frac(6x-1, 2x+3)}. Type only the number.</p>
+      <ol class="ladder"><li>For very large {m:x}, only the terms in {m:x} matter.</li><li>The fraction becomes {m:frac(6x, 2x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You used the number in front of {m:x} in the numerator only. The denominator has {m:2x}, so {m:frac(6x, 2x)=3}, not {m:6}.</li>
+        <li data-if="-1.5;-3/2">That is where the denominator is zero, {m:x=-1.5}, which is the vertical asymptote. The horizontal asymptote is a value of {m:y}: {m:frac(6, 2)=3}.</li>
+      </ul>
+      <div class="solution"><p>For large {m:x}, {m:y} is close to {m:frac(6x, 2x)=3}. The horizontal asymptote is {m:y=3}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">Find the {m:y}-coordinate where {m:y=frac(2x-9, x+3)} meets the {m:y}-axis. Type only the number.</p>
+      <ol class="ladder"><li>On the {m:y}-axis, {m:x=0}.</li><li>Put {m:x=0} into the numerator and the denominator separately.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You dropped the minus sign. At {m:x=0} the numerator is {m:-9}, and {m:frac(-9, 3)=-3}, not {m:3}.</li>
+        <li data-if="2">You gave the horizontal asymptote, {m:y=2}, which is the value for very large {m:x}. At {m:x=0} the fraction is {m:frac(-9, 3)=-3}.</li>
+      </ul>
+      <div class="solution"><p>At {m:x=0}: {m:y=frac(2(0)-9, 0+3)=frac(-9, 3)=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="2.5;5/2" data-mode="value">
+      <p class="qtext">Find the {m:x}-coordinate where {m:y=frac(4x-10, x+2)} meets the {m:x}-axis. Type only the number.</p>
+      <ol class="ladder"><li>On the {m:x}-axis, {m:y=0}. A fraction is zero when its numerator is zero.</li><li>Solve {m:4x-10=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is where the denominator is zero, {m:x=-2}, which is the vertical asymptote. The curve meets the {m:x}-axis where the numerator is zero.</li>
+        <li data-if="-2.5;-5/2">The sign is wrong. {m:4x-10=0} gives {m:4x=10}, so {m:x=2.5}, not {m:-2.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:4x-10=0} gives {m:x=2.5}. At {m:x=2.5} the denominator is {m:4.5}, not zero, so the point is on the curve.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">For {m:x!=4}, the fraction {m:y=frac(3x-12, x-4)} gives a single value of {m:y}. Type only that value.</p>
+      <ol class="ladder"><li>Is the numerator a multiple of the denominator?</li><li>{m:3x-12=3(x-4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You gave the missing value of {m:x}, which is {m:4}. The question asks for the value of {m:y}: {m:frac(3(x-4), x-4)=3}.</li>
+        <li data-if="12">You gave the constant in the numerator. {m:3x-12=3(x-4)}, so every {m:x} except 4 gives {m:y=3}, not {m:12}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3x-12, x-4)=frac(3(x-4), x-4)=3}. The graph is the line {m:y=3} with a hole at {m:(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of asymptotes does {m:y=frac(5-2x, x+1)} have?</p>
+      <ul class="options">
+        <li data-correct>Vertical asymptote x = -1; horizontal asymptote y = -2</li>
+        <li data-why="The denominator x plus 1 is zero when x is minus 1, not plus 1. A bracket with a plus sign gives a negative value of x.">Vertical asymptote x = 1; horizontal asymptote y = -2</li>
+        <li data-why="For very large x the constants 5 and 1 do not matter. Only the terms in x count, and minus 2x over x is minus 2, not 2.5.">Vertical asymptote x = -1; horizontal asymptote y = 2.5</li>
+      </ul>
+      <ol class="ladder"><li>Where is {m:x+1} zero?</li><li>For very large {m:x}, the fraction is close to {m:frac(-2x, x)}.</li></ol>
+      <div class="solution"><p>{m:x+1=0} gives {m:x=-1}, and the numerator there is {m:7}. For large {m:x}, {m:frac(-2x, x)=-2}. So the asymptotes are {m:x=-1} and {m:y=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x}, with {m:-5<=x<=5}, make {m:y=frac(x+2, x-1)} positive? Type only the number.</p>
+      <ol class="ladder"><li>The critical values are {m:-2} and 1. The fraction is positive for large {m:x}.</li><li>The sign changes at each critical value. List the whole numbers in each positive part.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You counted {m:x=-2}, where the numerator is zero and so {m:y=0}. Zero is not positive. The count is 3 (for {m:-5, -4, -3}) plus 4 (for 2, 3, 4, 5), which is 7.</li>
+        <li data-if="2">That counts the 2 whole numbers where {m:y} is negative, {m:-1} and 0, between the critical values. The question asks where {m:y} is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:y>0} for {m:x<-2} and for {m:x>1}. The whole numbers are {m:-5}, {m:-4}, {m:-3} and 2, 3, 4, 5. That is 7 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The numerator of {m:y=frac(3x+4, x-2)} equals {m:3(x-2)} plus a number. Find that number. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out the bracket: {m:3(x-2)=3x-6}.</li><li>How much must you add to {m:3x-6} to get {m:3x+4}?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You copied the constant from the numerator. But {m:3(x-2)=3x-6} already uses up {m:-6}, so you need {m:4+6=10}.</li>
+        <li data-if="-2">You gave the constant from the denominator, {m:-2}. The number you need is {m:3x+4-(3x-6)=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:3x+4=3(x-2)+10}, so {m:y=3+frac(10, x-2)}. The number is 10.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(ax+b, x+d)} is shown, with its asymptotes dashed. Use the picture to find the value of {m:a}. Type only the number.</p>
+      <figure class="figure qfig">{fig:rational-graphs-which-numbers}</figure>
+      <ol class="ladder"><li>Which of the two dashed lines is the horizontal asymptote?</li><li>The horizontal asymptote is {m:y=frac(a, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is where the vertical asymptote stands, {m:x=-2}. It gives {m:d} (the asymptote is {m:x=-d}), not {m:a}. The value of {m:a} is the height of the horizontal dashed line.</li>
+        <li data-if="2">That is the value of {m:d}. The vertical dashed line is at {m:x=-2}, and it stands at {m:x=-d}, so {m:d=2}. The value of {m:a} is the height of the horizontal dashed line, {m:4}.</li>
+      </ul>
+      <div class="solution"><p>The horizontal asymptote is {m:y=frac(a, 1)=a}. In the picture the horizontal dashed line is at height 4, so {m:a=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Quadratic over quadratic</h2>
+    <p>Now let the numerator and the denominator be quadratics, or any polynomials. The same questions are asked, but there can be two vertical asymptotes, so three pieces, and the curve can cross its own horizontal asymptote. The sign diagram from the last topic tells you which side of the axis each piece is on. Write the fraction as {m:y=frac(p(x), q(x))}, where {m:p(x)} is the numerator and {m:q(x)} is the denominator, and where {m:p} and {m:q} have no common factor.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:y=frac(p(x), q(x))}: (1) there is a <b>vertical asymptote</b> {m:x=} each real root of {m:q(x)}; (2) the <b>horizontal asymptote</b> is {m:y=0} if the numerator has the lower degree, and the ratio of the leading coefficients if the degrees are equal; (3) the curve meets the {m:x}-axis at the roots of {m:p(x)} and the {m:y}-axis at {m:frac(p(0), q(0))}; (4) a curve <em>can</em> cross its horizontal asymptote: put {m:y} equal to the asymptote's value and solve; (5) a sign diagram with all the critical values shows where each piece is above or below the axis; (6) a factor that appears in both {m:p} and {m:q} cancels, and leaves a hole, not an asymptote.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two vertical asymptotes and three pieces</h3>
+      <p>Sketch {m:y=frac((x-1)(x-5), (x+1)(x-3))}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=-1} and {m:x=3}. The numerator there is {m:12} and {m:-4}, so both are vertical asymptotes.</li>
+        <li>The numerator is {m:x^2-6x+5} and the denominator is {m:x^2-2x-3}. The leading coefficients are both 1, so for large {m:x}, {m:y} is close to {m:frac(x^2, x^2)=1}. The horizontal asymptote is {m:y=1}.</li>
+        <li>The numerator is zero at {m:x=1} and {m:x=5}, so the curve meets the {m:x}-axis at {m:(1, 0)} and {m:(5, 0)}. At {m:x=0}: {m:y=frac(5, -3)=-frac(5, 3)}.</li>
+        <li>Does the curve cross {m:y=1}? Put {m:(x-1)(x-5)=(x+1)(x-3)}. Then {m:x^2-6x+5=x^2-2x-3}, so {m:-4x=-8} and {m:x=2}. At {m:x=2}, {m:y=frac((1)(-3), (3)(-1))=1}. The curve crosses its horizontal asymptote at {m:(2, 1)}.</li>
+        <li>The critical values are {m:-1}, 1, 3 and 5. The signs, from the right, are: positive for {m:x>5}, negative for {m:3<x<5}, positive for {m:1<x<3}, negative for {m:-1<x<1} and positive for {m:x<-1}.</li>
+        <li>So the left piece is above the axis and goes up beside {m:x=-1}. The middle piece comes up from far below beside {m:x=-1}, passes {m:(1, 0)} and {m:(2, 1)}, and goes up beside {m:x=3}. The right piece comes up from far below beside {m:x=3}, passes {m:(5, 0)}, and settles just below {m:y=1}: at {m:x=10}, {m:y=frac(45, 77)}, which is less than 1.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-graphs-three-pieces}<figcaption>The curve {m:y=frac((x-1)(x-5), (x+1)(x-3))}, in three pieces. It meets the {m:x}-axis at {m:(1, 0)} and {m:(5, 0)}, the {m:y}-axis at {m:(0, -frac(5, 3))}, and crosses its horizontal asymptote at {m:(2, 1)}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a numerator of lower degree</h3>
+      <p>Sketch {m:y=frac(x+3, (x-1)(x+2))}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=1} and {m:x=-2}, and the numerator there is {m:4} and {m:1}. These are the vertical asymptotes.</li>
+        <li>The numerator has degree 1 and the denominator has degree 2. For large {m:x}, {m:y} is close to {m:frac(x, x^2)=frac(1, x)}, which is close to zero. The horizontal asymptote is {m:y=0}, the {m:x}-axis.</li>
+        <li>The numerator is zero at {m:x=-3}, so the curve meets the {m:x}-axis at {m:(-3, 0)}. At {m:x=0}: {m:y=frac(3, -2)=-1.5}.</li>
+        <li>The critical values are {m:-3}, {m:-2} and 1. The signs, from the right, are: positive for {m:x>1}, negative for {m:-2<x<1}, positive for {m:-3<x<-2} and negative for {m:x<-3}.</li>
+        <li>The curve crosses the {m:x}-axis at {m:(-3, 0)}, and the {m:x}-axis is its horizontal asymptote. That is allowed: an asymptote tells you what happens far away, not near the middle. Far to the left the curve is below the axis, then it crosses and climbs beside {m:x=-2}. The middle piece is below the axis, and the right piece falls from a great height beside {m:x=1} towards the axis.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a squared factor in the denominator</h3>
+      <p>Sketch {m:y=frac(x+1, (x-2)^2)}.</p>
+      <ol class="steps">
+        <li>The denominator is zero only at {m:x=2}, where the numerator is {m:3}. The vertical asymptote is {m:x=2}. The horizontal asymptote is {m:y=0}, because the numerator has the lower degree.</li>
+        <li>The curve meets the axes at {m:(-1, 0)} and at {m:(0, frac(1, 4))}.</li>
+        <li>{m:(x-2)^2} is positive for every {m:x} except 2, so {m:y} has the sign of {m:x+1}: negative for {m:x<-1} and positive for {m:x>-1}.</li>
+        <li>Close to {m:x=2}, the numerator is close to 3 and the denominator is a very small positive number, on both sides. So {m:y} goes up to plus infinity on both sides of the asymptote. A squared factor does not change the sign, so the curve does not change direction through the asymptote.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a squared factor in the numerator</h3>
+      <p>Sketch {m:y=frac(x^2, x^2-4)}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=2} and {m:x=-2}, so these are the vertical asymptotes. The leading coefficients are both 1, so the horizontal asymptote is {m:y=1}.</li>
+        <li>The numerator {m:x^2} is zero only at {m:x=0}, and it is a squared factor. The curve touches the {m:x}-axis at the origin, and does not cross it. The origin is also the {m:y}-intercept.</li>
+        <li>{m:x^2} is never negative, so {m:y} has the sign of {m:x^2-4}. The curve is below the axis for {m:-2<x<2}, touching it at the origin, and above the axis for {m:x<-2} and {m:x>2}. So the origin is a highest point of the middle piece.</li>
+        <li>Does the curve cross {m:y=1}? Put {m:x^2=x^2-4}. That gives {m:0=-4}, which is impossible, so it never does. In fact {m:y=1+frac(4, x^2-4)}, which is above 1 for {m:x<-2} and {m:x>2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a common factor and a hole</h3>
+      <p>Sketch {m:y=frac(x^2-x-2, x^2-4)}.</p>
+      <ol class="steps">
+        <li>Factorise: {m:x^2-x-2=(x-2)(x+1)} and {m:x^2-4=(x-2)(x+2)}.</li>
+        <li>Cancel the common factor {m:(x-2)}: {m:y=frac(x+1, x+2)} for every {m:x} except {m:2}.</li>
+        <li>The factor {m:(x+2)} stays in the denominator, so {m:x=-2} is a vertical asymptote. The factor {m:(x-2)} is gone, so there is no asymptote at {m:x=2}. There is a hole: the curve has no point at {m:x=2}.</li>
+        <li>Put {m:x=2} into the cancelled form to find the height of the hole: {m:frac(2+1, 2+2)=frac(3, 4)}. The hole is at {m:(2, frac(3, 4))}, drawn as an open circle.</li>
+        <li>The horizontal asymptote is {m:y=1}, the intercepts are {m:(-1, 0)} and {m:(0, frac(1, 2))}. Check the {m:y}-intercept in the original: {m:frac(-2, -4)=frac(1, 2)}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-graphs-hole}<figcaption>The curve {m:y=frac(x^2-x-2, x^2-4)}, which is {m:y=frac(x+1, x+2)} with one point missing. The open circle marks the hole at {m:(2, frac(3, 4))}. The curve meets the axes at {m:(-1, 0)} and {m:(0, frac(1, 2))}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a denominator that is never zero</h3>
+      <p>Sketch {m:y=frac(2x^2-8, x^2+4)}.</p>
+      <ol class="steps">
+        <li>{m:x^2+4} is at least 4 for every {m:x}, so it is never zero. There is no vertical asymptote, and the curve is one unbroken piece.</li>
+        <li>The leading coefficients are 2 and 1, so the horizontal asymptote is {m:y=2}.</li>
+        <li>The numerator is {m:2(x-2)(x+2)}, so the curve meets the {m:x}-axis at {m:(-2, 0)} and {m:(2, 0)}. At {m:x=0}: {m:y=frac(-8, 4)=-2}.</li>
+        <li>Does it cross {m:y=2}? Put {m:2x^2-8=2(x^2+4)}. That gives {m:-8=8}, which is impossible. In fact {m:y=2-frac(16, x^2+4)}, which is always below 2.</li>
+        <li>So the curve is a shallow bowl with its lowest point at {m:(0, -2)}, rising on both sides and getting close to {m:y=2} from below.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which side of the asymptote?</h3>
+      <p>For {m:y=frac(2x^2+3x, x^2-4)}, find which side of the horizontal asymptote the curve is on at each end, and where it crosses.</p>
+      <ol class="steps">
+        <li>The horizontal asymptote is {m:y=2}. Subtract it: {m:y-2=frac(2x^2+3x-2(x^2-4), x^2-4)=frac(3x+8, x^2-4)}.</li>
+        <li>For large positive {m:x}, the numerator and the denominator are both positive, so {m:y-2>0}: the curve is above {m:y=2}.</li>
+        <li>For large negative {m:x}, the numerator {m:3x+8} is negative and the denominator is positive, so {m:y-2<0}: the curve is below {m:y=2}.</li>
+        <li>The curve crosses {m:y=2} where the numerator {m:3x+8} is zero, at {m:x=-frac(8, 3)}. Check: at that value {m:y=frac(56, 28)=2}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the asymptotes and the {m:x}-intercepts of {m:y=frac((x-2)(x+4), x(x-6))}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=0} and at {m:x=}<span class="blank" data-answers="6">___</span>. These are the vertical asymptotes.</li>
+        <li>The leading coefficients are both 1, so the horizontal asymptote is {m:y=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>The numerator is zero at {m:x=-4} and at {m:x=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The vertical asymptotes are {m:x=0} and {m:x=6}, the horizontal asymptote is {m:y=1}, and the curve meets the {m:x}-axis at {m:(-4, 0)} and {m:(2, 0)}. There is no {m:y}-intercept, because the curve does not exist at {m:x=0}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: quadratic over quadratic</h2>
+    <div class="q" data-answers="3, -5;-5, 3;3 or -5;-5 or 3;3 and -5;-5 and 3" data-mode="value">
+      <p class="qtext">Find the {m:x}-values of the vertical asymptotes of {m:y=frac(x+1, (x-3)(x+5))}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The vertical asymptotes are where the denominator is zero.</li><li>Each bracket is zero at a different value of {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3, 5;5, -3;-3 or 5;5 or -3;-3 and 5;5 and -3">You read each root with the sign inside its bracket, so you got {m:-3} and 5. {m:(x-3)} is zero at {m:x=3}, and {m:(x+5)} at {m:x=-5}.</li>
+        <li data-if="-1">That is where the numerator is zero, {m:x=-1}, where the curve meets the {m:x}-axis. The asymptotes are where the denominator is zero.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-3)(x+5)=0} gives {m:x=3} and {m:x=-5}. The numerator there is {m:4} and {m:-4}, so both are asymptotes.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the value of {m:y} at the horizontal asymptote of {m:y=frac(6x^2+1, 2x^2-5x+3)}. Type only the number.</p>
+      <ol class="ladder"><li>The degrees are equal, so only the terms in {m:x^2} matter for large {m:x}.</li><li>The fraction becomes {m:frac(6x^2, 2x^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You used only the numerator's coefficient. The denominator has {m:2x^2}, so {m:frac(6x^2, 2x^2)=3}, not {m:6}.</li>
+        <li data-if="1/3;0.333">You turned the ratio upside down: {m:frac(2, 6)=frac(1, 3)}. The numerator's coefficient is the numerator of the ratio: {m:frac(6, 2)=3}.</li>
+      </ul>
+      <div class="solution"><p>For large {m:x}, {m:y} is close to {m:frac(6x^2, 2x^2)=3}. The horizontal asymptote is {m:y=3}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many vertical asymptotes does {m:y=frac((x-2)(x+3), (x-2)(x+7))} have? Type only the number.</p>
+      <ol class="ladder"><li>Look for a factor that is in both the numerator and the denominator.</li><li>Cancel it. What is left in the denominator?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You counted both roots of the denominator, {m:x=2} and {m:x=-7}. The factor {m:(x-2)} cancels, so {m:x=2} is a hole, not an asymptote. Only {m:x=-7} is left, so the answer is 1.</li>
+      </ul>
+      <div class="solution"><p>{m:y=frac(x+3, x+7)} for {m:x!=2}. The only vertical asymptote is {m:x=-7}. At {m:x=2} there is a hole.</p></div>
+    </div>
+    <div class="q" data-answers="-4, 4;4, -4;-4 or 4;4 or -4;-4 and 4;4 and -4" data-mode="value">
+      <p class="qtext">Find the {m:x}-coordinates of the points where {m:y=frac(x^2-16, x^2+4)} meets the {m:x}-axis. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The curve meets the {m:x}-axis where {m:y=0}, which is where the numerator is zero.</li><li>Solve {m:x^2-16=0}. There are two answers.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You found only the positive root. {m:x^2=16} has two solutions, {m:x=4} and {m:x=-4}, so the curve meets the axis twice.</li>
+        <li data-if="16">You stopped at {m:x^2=16}. Take the square root: {m:x=4} or {m:x=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-16=(x-4)(x+4)=0} gives {m:x=4} and {m:x=-4}. The denominator {m:x^2+4} is never zero.</p></div>
+    </div>
+    <div class="q" data-answers="1.5;3/2" data-mode="value">
+      <p class="qtext">Find the {m:y}-coordinate where {m:y=frac((x-2)(x-3), (x+1)(x+4))} meets the {m:y}-axis. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} into each bracket.</li><li>The numerator is {m:(-2)(-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.5;-3/2">The numerator is {m:(-2)(-3)=6}, which is positive, so {m:y=frac(6, 4)=1.5}, not {m:-1.5}.</li>
+        <li data-if="2/3;0.667">You put the denominator over the numerator: {m:frac(4, 6)=frac(2, 3)}. The numerator comes first: {m:frac(6, 4)=1.5}.</li>
+      </ul>
+      <div class="solution"><p>At {m:x=0}: {m:y=frac((-2)(-3), (1)(4))=frac(6, 4)=1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The curve {m:y=frac((x+3)(x-2), (x-3)(x+1))} crosses its horizontal asymptote once. Find the {m:x}-coordinate of the crossing. Type only the number.</p>
+      <ol class="ladder"><li>The horizontal asymptote is {m:y=1}. Put the fraction equal to 1.</li><li>Multiply out both products. The {m:x^2} terms cancel.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is where the denominator is zero, {m:x=3}, a vertical asymptote. The curve is not defined there. The crossing is where the numerator equals the denominator.</li>
+        <li data-if="-3">That is where the numerator is zero, {m:x=-3}, which is where the curve meets the {m:x}-axis. The crossing of {m:y=1} is where {m:x^2+x-6=x^2-2x-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+3)(x-2)=(x-3)(x+1)} gives {m:x^2+x-6=x^2-2x-3}, so {m:3x=3} and {m:x=1}. Check: {m:y=frac((4)(-1), (-2)(2))=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the curve {m:y=frac(x^2, x^2+4)} is true?</p>
+      <ul class="options">
+        <li data-correct>It has no vertical asymptote, and its horizontal asymptote is y = 1</li>
+        <li data-why="The denominator is x squared plus 4, which is at least 4, so it is never zero. Asymptotes at 2 and minus 2 would belong to x squared minus 4, which is a different fraction.">It has vertical asymptotes x = 2 and x = -2, and its horizontal asymptote is y = 1</li>
+        <li data-why="The degrees of the numerator and the denominator are equal, so the horizontal asymptote is the ratio of the leading coefficients, which is 1. A bigger denominator does not make the asymptote zero.">It has no vertical asymptote, and its horizontal asymptote is y = 0, since the denominator is larger</li>
+      </ul>
+      <ol class="ladder"><li>Can {m:x^2+4} ever be zero?</li><li>Both the numerator and the denominator have leading coefficient 1.</li></ol>
+      <div class="solution"><p>{m:x^2+4>=4}, so the denominator is never zero and there is no vertical asymptote. For large {m:x}, {m:frac(x^2, x^2+4)} is close to 1.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x}, with {m:-6<=x<=6}, make {m:y=frac(x-1, (x+2)(x-4))} positive? Type only the number.</p>
+      <ol class="ladder"><li>The critical values are {m:-2}, 1 and 4. For large {m:x} the fraction is positive.</li><li>The sign changes at each critical value. List the whole numbers in each positive part.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You counted {m:x=1}, where the numerator is zero and {m:y=0}. Zero is not positive. The positive parts are {m:-2<x<1}, with {m:-1} and 0, and {m:x>4}, with 5 and 6, which is 4 numbers.</li>
+        <li data-if="6">That counts the whole numbers where {m:y} is negative: {m:-6}, {m:-5}, {m:-4}, {m:-3}, 2 and 3. The question asks for positive.</li>
+      </ul>
+      <div class="solution"><p>The signs, from the right, are positive for {m:x>4}, negative for {m:1<x<4}, positive for {m:-2<x<1} and negative for {m:x<-2}. The positive whole numbers are {m:-1}, 0, 5 and 6, which is 4 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(3x^2+4x, x^2-4)} crosses its horizontal asymptote once. Find the {m:x}-coordinate of the crossing. Type only the number.</p>
+      <ol class="ladder"><li>The horizontal asymptote is {m:y=3}. Put the fraction equal to 3.</li><li>Multiply by {m:x^2-4} (this is an equation, so it is safe) and collect terms. The {m:x^2} terms cancel.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the height of the asymptote, {m:y=3}. The question asks for the {m:x}-coordinate of the crossing, which is where {m:3x^2+4x=3(x^2-4)}.</li>
+        <li data-if="0">{m:x=0} is where the curve meets the {m:x}-axis, because {m:3x^2+4x} is zero there. The crossing of {m:y=3} is where {m:4x+12=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:3x^2+4x=3(x^2-4)} gives {m:4x=-12}, so {m:x=-3}. Check: {m:y=frac(27-12, 9-4)=frac(15, 5)=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Sloping asymptotes</h2>
+    <p>When the numerator has a higher degree than the denominator, the fraction does not settle to a number for large {m:x}. If the numerator is exactly one degree higher, it follows a sloping straight line instead. You find the line by dividing, using the skill from Algebraic fractions: write the numerator as a multiple of the denominator, plus a remainder.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if the degree of {m:p(x)} is one more than the degree of {m:q(x)}, divide to get {m:y=frac(p(x), q(x))=mx+n+frac("remainder", q(x))}. As {m:x} gets very large, the remainder fraction gets close to zero, so the curve gets close to the straight line {m:y=mx+n}. That line is the <b>sloping asymptote</b>. The curve is above it where {m:frac("remainder", q(x))} is positive and below it where that is negative. The curve meets the sloping asymptote only where the remainder fraction is zero.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: dividing by inspection</h3>
+      <p>Sketch {m:y=frac(x^2-x-2, x-3)}.</p>
+      <ol class="steps">
+        <li>Write the numerator using the denominator: {m:x^2-x-2=(x-3)(x+2)+4}. Check: {m:(x-3)(x+2)=x^2-x-6}, and adding 4 gives {m:x^2-x-2}.</li>
+        <li>So {m:y=x+2+frac(4, x-3)}. For large {m:x}, {m:frac(4, x-3)} is close to zero, so the sloping asymptote is {m:y=x+2}. The vertical asymptote is {m:x=3}, where the numerator is {m:4}.</li>
+        <li>The numerator is {m:(x-2)(x+1)}, so the curve meets the {m:x}-axis at {m:(2, 0)} and {m:(-1, 0)}. At {m:x=0}: {m:y=frac(-2, -3)=frac(2, 3)}.</li>
+        <li>The remainder fraction {m:frac(4, x-3)} is positive for {m:x>3}, so the right piece is above the sloping line. It is negative for {m:x<3}, so the left piece is below it.</li>
+        <li>The left piece comes in just below the sloping line, crosses the {m:x}-axis twice, and plunges beside {m:x=3}. The right piece comes down from a great height beside {m:x=3} and then climbs along just above the sloping line.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-graphs-oblique}<figcaption>The curve {m:y=frac(x^2-x-2, x-3)}, with the vertical asymptote {m:x=3} and the sloping asymptote {m:y=x+2} dashed. It meets the {m:x}-axis at {m:(-1, 0)} and {m:(2, 0)}, and the {m:y}-axis at {m:(0, frac(2, 3))}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: long division</h3>
+      <p>Find the asymptotes of {m:y=frac(2x^2+3x-5, x+1)}.</p>
+      <ol class="steps">
+        <li>Divide the first terms: {m:frac(2x^2, x)=2x}. Multiply back: {m:2x(x+1)=2x^2+2x}. Subtract: {m:(2x^2+3x-5)-(2x^2+2x)=x-5}.</li>
+        <li>Divide again: {m:frac(x, x)=1}. Multiply back: {m:1(x+1)=x+1}. Subtract: {m:(x-5)-(x+1)=-6}.</li>
+        <li>The quotient is {m:2x+1} and the remainder is {m:-6}, so {m:y=2x+1-frac(6, x+1)}.</li>
+        <li>The asymptotes are {m:x=-1} (the denominator is zero, and the numerator there is {m:-6}) and {m:y=2x+1}.</li>
+        <li>The remainder fraction {m:-frac(6, x+1)} is negative for {m:x>-1}, so the right piece is below the sloping line. It is positive for {m:x<-1}, so the left piece is above it.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a touching point</h3>
+      <p>Describe the asymptotes of {m:y=frac(x^2, x-3)}, and say how it meets the {m:x}-axis.</p>
+      <ol class="steps">
+        <li>{m:x^2=(x-3)(x+3)+9}. Check: {m:(x-3)(x+3)=x^2-9}, and adding 9 gives {m:x^2}.</li>
+        <li>So {m:y=x+3+frac(9, x-3)}. The sloping asymptote is {m:y=x+3}, and the vertical asymptote is {m:x=3}.</li>
+        <li>The numerator {m:x^2} is a squared factor, so the curve touches the {m:x}-axis at the origin and does not cross it.</li>
+        <li>{m:x^2>=0}, so {m:y} has the sign of {m:x-3}. The left piece is below the axis except at the origin, where it touches the axis from below.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve that crosses its sloping asymptote</h3>
+      <p>Describe the asymptotes of {m:y=frac(x^3, x^2-4)}, and say where the curve meets its sloping asymptote.</p>
+      <ol class="steps">
+        <li>The numerator has degree 3 and the denominator has degree 2, so there is a sloping asymptote. {m:x^3=x(x^2-4)+4x}. Check: {m:x(x^2-4)=x^3-4x}, and adding {m:4x} gives {m:x^3}.</li>
+        <li>So {m:y=x+frac(4x, x^2-4)}. The sloping asymptote is {m:y=x}. The vertical asymptotes are {m:x=2} and {m:x=-2}, where the numerator is {m:8} and {m:-8}.</li>
+        <li>The curve meets the sloping asymptote where the remainder fraction is zero: {m:frac(4x, x^2-4)=0} gives {m:x=0}. So the curve crosses {m:y=x} at the origin.</li>
+        <li>The remainder fraction is positive for {m:x>2} and for {m:-2<x<0}, and negative for {m:0<x<2} and for {m:x<-2}. So the curve is above the sloping line in the first two places and below it in the other two.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-graphs-oblique-crossing}<figcaption>The curve {m:y=frac(x^3, x^2-4)}, with the vertical asymptotes {m:x=-2} and {m:x=2} and the sloping asymptote {m:y=x} dashed. It crosses the sloping asymptote at the origin.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a sloping asymptote that goes down</h3>
+      <p>Find the asymptotes and the intercepts of {m:y=frac(4-x^2, x-1)}.</p>
+      <ol class="steps">
+        <li>{m:4-x^2=(x-1)(-x-1)+3}. Check: {m:(x-1)(-x-1)=-(x-1)(x+1)=-x^2+1}, and adding 3 gives {m:4-x^2}.</li>
+        <li>So {m:y=-x-1+frac(3, x-1)}. The sloping asymptote is {m:y=-x-1}, which has a negative gradient. The vertical asymptote is {m:x=1}.</li>
+        <li>The numerator is {m:(2-x)(2+x)}, so the curve meets the {m:x}-axis at {m:(2, 0)} and {m:(-2, 0)}. At {m:x=0}: {m:y=frac(4, -1)=-4}.</li>
+        <li>The remainder fraction {m:frac(3, x-1)} is positive for {m:x>1}, so the right piece is above the sloping line and the left piece is below it.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the curve meets its sloping asymptote</h3>
+      <p>Find where {m:y=frac(x^3-2x, x^2-1)} meets its sloping asymptote.</p>
+      <ol class="steps">
+        <li>{m:x^3-2x=x(x^2-1)-x}. Check: {m:x(x^2-1)=x^3-x}, and subtracting {m:x} gives {m:x^3-2x}.</li>
+        <li>So {m:y=x-frac(x, x^2-1)}. The sloping asymptote is {m:y=x}.</li>
+        <li>The curve meets it where {m:frac(x, x^2-1)=0}, which is at {m:x=0} only. At {m:x=0} the denominator {m:x^2-1} is {m:-1}, not zero, so the point is on the curve.</li>
+        <li>In the first worked example the remainder was the constant 4, and a fraction with a non-zero numerator is never zero. So that curve never meets its sloping asymptote.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the asymptotes of {m:y=frac(x^2+x+1, x-2)}.</p>
+      <ol class="steps">
+        <li>{m:x^2+x+1=(x-2)(x+3)+}<span class="blank" data-answers="7">___</span>.</li>
+        <li>So the sloping asymptote is {m:y=x+}<span class="blank" data-answers="3">___</span>, and the vertical asymptote is {m:x=2}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(x-2)(x+3)=x^2+x-6}, so the remainder is 7. Then {m:y=x+3+frac(7, x-2)}, with sloping asymptote {m:y=x+3} and vertical asymptote {m:x=2}. The right piece is above the sloping line, because {m:frac(7, x-2)} is positive for {m:x>2}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sloping asymptotes</h2>
+    <div class="q" data-answers="y=x+2;x+2;2+x;y=2+x" data-mode="exact">
+      <p class="qtext">Find the sloping asymptote of {m:y=frac(x^2+3x+5, x+1)}. Type it like <span class="typed">y=2x-1</span>.</p>
+      <ol class="ladder"><li>Write the numerator as {m:(x+1)} times a linear expression, plus a remainder.</li><li>{m:x^2+3x=(x+1)(x+2)-2}. Use it to find the quotient.</li></ol>
+      <ul class="wrong">
+        <li data-if="y=x+3;x+3;3+x;y=3+x">You used the number in front of {m:x} in the numerator. Divide properly: {m:(x+1)(x+2)=x^2+3x+2}, so the quotient is {m:x+2}, not {m:x+3}.</li>
+        <li data-if="y=x+5;x+5;5+x;y=5+x">You used the constant in the numerator. But {m:(x+1)(x+2)=x^2+3x+2} already uses 2 of it, so the quotient is {m:x+2}, and the remainder is {m:3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+3x+5=(x+1)(x+2)+3}, so {m:y=x+2+frac(3, x+1)}. The sloping asymptote is {m:y=x+2}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The numerator of {m:y=frac(3x^2-x+4, x-1)} equals {m:(x-1)(3x+2)} plus a number. Find that number. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out: {m:(x-1)(3x+2)=3x^2-x-2}.</li><li>How much must you add to {m:3x^2-x-2} to get {m:3x^2-x+4}?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You copied the constant from the numerator. But {m:(x-1)(3x+2)=3x^2-x-2} already has {m:-2}, so the number to add is {m:4-(-2)=6}.</li>
+        <li data-if="2">That is the number inside the bracket {m:(3x+2)}. The remainder is what is left after multiplying out: {m:4-(-2)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:3x^2-x+4=(x-1)(3x+2)+6}, so {m:y=3x+2+frac(6, x-1)}. The number is 6.</p></div>
+    </div>
+    <div class="q" data-answers="y=2x+1;2x+1;1+2x;y=1+2x" data-mode="exact">
+      <p class="qtext">Find the sloping asymptote of {m:y=frac(2x^2-5x+1, x-3)}. Type it like <span class="typed">y=2x-1</span>.</p>
+      <ol class="ladder"><li>The quotient starts with {m:frac(2x^2, x)=2x}. Multiply back: {m:2x(x-3)=2x^2-6x}.</li><li>Subtract: {m:(2x^2-5x+1)-(2x^2-6x)=x+1}. Now divide {m:x+1} by {m:x-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="y=2x-5;2x-5;-5+2x;y=-5+2x">You used the {m:-5} from the numerator. After {m:2x(x-3)=2x^2-6x}, what is left is {m:x+1}, which gives another {m:+1} in the quotient, not {m:-5}.</li>
+        <li data-if="y=2x+4;2x+4;4+2x;y=4+2x">The 4 is the remainder, which is not part of the line. {m:2x^2-5x+1=(x-3)(2x+1)+4}, so the line is {m:y=2x+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x^2-5x+1=(x-3)(2x+1)+4}, so {m:y=2x+1+frac(4, x-3)}. The sloping asymptote is {m:y=2x+1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:y=frac(x^2+2, x-1)} can be written {m:y=x+1+frac(3, x-1)}. Which statement about its position relative to its sloping asymptote is true?</p>
+      <ul class="options">
+        <li data-correct>Above it for large positive x, below it for large negative x</li>
+        <li data-why="For large positive x the remainder fraction 3 over x minus 1 is positive, which adds to x plus 1, so the curve is above the line there, not below it.">Below it for large positive x, above it for large negative x</li>
+        <li data-why="The remainder fraction has the sign of x minus 1, so it is positive on one side and negative on the other. The curve cannot be above the line at both ends.">Above it at both ends, because the remainder is always positive</li>
+      </ul>
+      <ol class="ladder"><li>The curve is above the line where {m:frac(3, x-1)} is positive.</li><li>What is the sign of {m:x-1} for large positive {m:x}, and for large negative {m:x}?</li></ol>
+      <div class="solution"><p>{m:frac(3, x-1)>0} for {m:x>1} and {m:frac(3, x-1)<0} for {m:x<1}. So the curve is above {m:y=x+1} on the right and below it on the left.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many points does {m:y=frac(x^2+x+3, x-2)} have on the {m:x}-axis? Type only the number.</p>
+      <ol class="ladder"><li>A point on the {m:x}-axis has {m:y=0}, which is where the numerator is zero.</li><li>Find the discriminant of {m:x^2+x+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You assumed the quadratic has two roots. The discriminant is {m:1^2-4(1)(3)=-11}, which is negative, so {m:x^2+x+3=0} has no real roots and the curve never meets the axis.</li>
+        <li data-if="1">You counted the vertical asymptote {m:x=2}. An asymptote is not a point on the curve. The numerator {m:x^2+x+3} has discriminant {m:-11}, so there are none.</li>
+      </ul>
+      <div class="solution"><p>The discriminant of {m:x^2+x+3} is {m:1-12=-11}, which is negative. The numerator is never zero, so the curve never meets the {m:x}-axis: 0 points.</p></div>
+    </div>
+    <div class="q" data-answers="y=2x-3;2x-3;-3+2x;y=-3+2x" data-mode="exact">
+      <p class="qtext">Find the sloping asymptote of {m:y=frac(4x^2-1, 2x+3)}. Type it like <span class="typed">y=2x-1</span>.</p>
+      <ol class="ladder"><li>{m:frac(4x^2, 2x)=2x}. Multiply back: {m:2x(2x+3)=4x^2+6x}.</li><li>Subtract: {m:(4x^2-1)-(4x^2+6x)=-6x-1}. Divide {m:-6x-1} by {m:2x+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="y=2x+3;2x+3;3+2x;y=3+2x">You copied the {m:+3} from the denominator. Divide: {m:4x^2-1=(2x+3)(2x-3)+8}, so the line is {m:y=2x-3}.</li>
+        <li data-if="y=2x;2x">You divided only the leading terms and stopped. {m:frac(4x^2, 2x)=2x} is the first term, and a constant term remains: {m:4x^2-1=(2x+3)(2x-3)+8}, so the line is {m:y=2x-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2x+3)(2x-3)=4x^2-9}, so {m:4x^2-1=(2x+3)(2x-3)+8}. Then {m:y=2x-3+frac(8, 2x+3)}, and the sloping asymptote is {m:y=2x-3}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(x^3, x^2-9)} crosses its sloping asymptote {m:y=x} once. Find the {m:x}-coordinate of the crossing. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x^3=x(x^2-9)+9x}, so {m:y=x+frac(9x, x^2-9)}.</li><li>The curve is on the line where the remainder fraction is zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">{m:x=3} makes the denominator zero, so it is a vertical asymptote. The curve is not defined there. The remainder fraction {m:frac(9x, x^2-9)} is zero where {m:9x=0}.</li>
+        <li data-if="9">That is the number in front of {m:x} in the remainder {m:9x}. The fraction {m:frac(9x, x^2-9)} is zero where {m:9x=0}, which is at {m:x=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^3=x(x^2-9)+9x}, so {m:y-x=frac(9x, x^2-9)}. This is zero at {m:x=0}, and the denominator there is {m:-9}. The curve crosses {m:y=x} at the origin.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(x^2-2x+3, x-2)} has the sloping asymptote {m:y=x}. How far above the sloping asymptote is the curve at {m:x=5}? Type only the number.</p>
+      <ol class="ladder"><li>The vertical gap between the curve and the line at {m:x=5} is {m:y-x}.</li><li>Work out {m:y} at {m:x=5}, then subtract 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the remainder, 3, without dividing by the denominator. The gap is {m:frac(3, x-2)} and at {m:x=5} that is {m:frac(3, 3)=1}.</li>
+        <li data-if="6">You gave the value of {m:y}, which is {m:frac(18, 3)=6}. The question asks how far above the line {m:y=5} the curve is: {m:6-5=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-2x+3=x(x-2)+3}, so {m:y=x+frac(3, x-2)}. At {m:x=5} the gap is {m:frac(3, 3)=1}. Check: {m:y=frac(25-10+3, 3)=6}, and {m:6-5=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-20" data-mode="value">
+      <p class="qtext">The sloping asymptote of {m:y=frac(5x^2+1, x+4)} crosses the {m:y}-axis. Find the {m:y}-coordinate of that point. Type only the number.</p>
+      <ol class="ladder"><li>Divide to find the sloping asymptote. {m:frac(5x^2, x)=5x}.</li><li>{m:5x(x+4)=5x^2+20x}. Subtract, and divide what is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You dropped the minus sign. {m:5x^2+1=(x+4)(5x-20)+81}, so the line is {m:y=5x-20}, which crosses the {m:y}-axis at {m:-20}.</li>
+        <li data-if="81">That is the remainder, 81. It is not part of the line. The line is {m:y=5x-20}, which meets the {m:y}-axis at {m:-20}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+4)(5x-20)=5x^2-80}, so {m:5x^2+1=(x+4)(5x-20)+81}. The sloping asymptote is {m:y=5x-20}. At {m:x=0}, {m:y=-20}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The range of a rational function</h2>
+    <p>The <b>range</b> of a curve is the set of values that {m:y} takes. For a rational function you can find it without any calculus, using the quadratic theory you already know. The idea is to turn the question round: a value {m:k} is in the range exactly when the equation {m:y=k} has a real solution {m:x}. When that equation is rearranged it is a quadratic in {m:x}, and the discriminant tells you when it has real solutions. The ends of the range turn out to be the {m:y}-coordinates of the turning points.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the range of {m:y=frac(p(x), q(x))}: (1) put {m:y=k} and multiply by {m:q(x)}, which is safe in an equation: {m:p(x)=k q(x)}; (2) collect everything on one side to make a quadratic in {m:x}, with {m:k} inside the coefficients; (3) real solutions need the discriminant to be at least zero (the square of the coefficient of {m:x}, minus 4 times the coefficient of {m:x^2} times the constant term); (4) solve that inequality for {m:k}: it is the range; (5) check separately any {m:k} that makes the coefficient of {m:x^2} zero, because then the equation is not a quadratic. At each end of the range the quadratic has a repeated root, and that root is the {m:x}-coordinate of a turning point.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve with no vertical asymptote</h3>
+      <p>Find the range of {m:y=frac(x, x^2+4)}, and its turning points.</p>
+      <ol class="steps">
+        <li>Put {m:y=k}: {m:x=k(x^2+4)}. The denominator {m:x^2+4} is never zero, so this loses nothing.</li>
+        <li>Collect the terms: {m:kx^2-x+4k=0}.</li>
+        <li>If {m:k!=0} this is a quadratic. Its discriminant is {m:(-1)^2-4(k)(4k)=1-16k^2}. For real solutions, {m:1-16k^2>=0}, so {m:k^2<=frac(1, 16)} and {m:-0.25<=k<=0.25}.</li>
+        <li>If {m:k=0} the equation is {m:-x=0}, which has the solution {m:x=0}. So {m:k=0} is in the range too, and it is inside {m:-0.25<=k<=0.25} anyway.</li>
+        <li>The range is {m:-0.25<=y<=0.25}. At {m:k=0.25} the repeated root is {m:x=frac(1, 2k)=2}, and at {m:k=-0.25} it is {m:x=-2}. The turning points are {m:(2, 0.25)} and {m:(-2, -0.25)}. Check: {m:y=frac(2, 8)=0.25}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a range with a gap</h3>
+      <p>Find the range of {m:y=frac(x^2-2x+5, x-1)}.</p>
+      <ol class="steps">
+        <li>Put {m:y=k}: {m:x^2-2x+5=k(x-1)}. (At {m:x=1} the left side is {m:4} and the right side is {m:0}, so {m:x=1} is never a solution.)</li>
+        <li>Collect the terms: {m:x^2-(2+k)x+(5+k)=0}. The coefficient of {m:x^2} is 1, so this is always a quadratic.</li>
+        <li>The discriminant is {m:(2+k)^2-4(5+k)=k^2+4k+4-20-4k=k^2-16}. For real solutions, {m:k^2-16>=0}, so {m:k<=-4} or {m:k>=4}.</li>
+        <li>The range is {m:y<=-4} or {m:y>=4}. The curve never enters the strip between the lines {m:y=-4} and {m:y=4}.</li>
+        <li>At each end the root is repeated, {m:x=frac(2+k, 2)}. For {m:k=4} that is {m:x=3}, and for {m:k=-4} it is {m:x=-1}. The turning points are {m:(3, 4)} and {m:(-1, -4)}. Check: {m:y=frac(9-6+5, 2)=4}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-graphs-range}<figcaption>The curve {m:y=frac(x^2-2x+5, x-1)}. The lines {m:y=4} and {m:y=-4} touch it at its turning points {m:(3, 4)} and {m:(-1, -4)}, and no part of the curve lies between them.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a quadratic over a quadratic</h3>
+      <p>Find the range of {m:y=frac(x^2+4x+1, x^2+1)}.</p>
+      <ol class="steps">
+        <li>Put {m:y=k}: {m:x^2+4x+1=k(x^2+1)}. The denominator is never zero.</li>
+        <li>Collect the terms: {m:(k-1)x^2-4x+(k-1)=0}.</li>
+        <li>If {m:k!=1}, the discriminant is {m:16-4(k-1)^2}. For real solutions, {m:(k-1)^2<=4}, so {m:-2<=k-1<=2} and {m:-1<=k<=3}.</li>
+        <li>If {m:k=1}, the equation is {m:-4x=0}, which has the solution {m:x=0}. So {m:k=1} is in the range. It is the horizontal asymptote, and the curve reaches it, because it crosses its asymptote at the {m:y}-intercept.</li>
+        <li>The range is {m:-1<=y<=3}. The repeated root is {m:x=frac(2, k-1)}, which is {m:1} for {m:k=3} and {m:-1} for {m:k=-1}. The turning points are {m:(1, 3)} and {m:(-1, -1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one value that is never reached</h3>
+      <p>Find the range of {m:y=frac(3x+2, x-1)}.</p>
+      <ol class="steps">
+        <li>Put {m:y=k}: {m:3x+2=k(x-1)}. Collect the terms in {m:x}: {m:(3-k)x=-k-2}.</li>
+        <li>This is not a quadratic, it is a linear equation. It has a solution {m:x=frac(-k-2, 3-k)} whenever {m:k!=3}.</li>
+        <li>If {m:k=3}, the equation is {m:0=-5}, which is impossible. So {m:y=3} is never reached.</li>
+        <li>The range is every real number except 3. That is the horizontal asymptote, which a linear-over-linear curve never reaches.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: counting the solutions of {m:y=k}</h3>
+      <p>For the curve {m:y=frac(x^2-2x+5, x-1)}, say how many solutions {m:y=k} has for {m:k=0}, {m:k=4} and {m:k=5}.</p>
+      <ol class="steps">
+        <li>The equation {m:y=k} is {m:x^2-(2+k)x+(5+k)=0}, with discriminant {m:k^2-16}.</li>
+        <li>For {m:k=0} the discriminant is {m:-16}, which is negative: no solutions. The line {m:y=0} misses the curve.</li>
+        <li>For {m:k=4} the discriminant is 0: one solution, {m:x=3}. The line {m:y=4} touches the curve at its turning point.</li>
+        <li>For {m:k=5} the discriminant is {m:25-16=9}, which is positive: two solutions. The line {m:y=5} cuts the right-hand piece twice, at {m:x=2} and {m:x=5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decimal answer</h3>
+      <p>Find the greatest value of {m:y=frac(3x, x^2+2)}, to 2 decimal places.</p>
+      <ol class="steps">
+        <li>Put {m:y=k}: {m:3x=k(x^2+2)}, so {m:kx^2-3x+2k=0}.</li>
+        <li>The discriminant is {m:9-4(k)(2k)=9-8k^2}. For real solutions, {m:9-8k^2>=0}, so {m:k^2<=frac(9, 8)=1.125}.</li>
+        <li>So {m:-sqrt(1.125)<=k<=sqrt(1.125)}, and {m:sqrt(1.125)=1.0607} (to 4 decimal places). Do not round until this last line.</li>
+        <li>The greatest value is {m:1.06}, to 2 decimal places.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the range of {m:y=frac(x, x^2+16)}.</p>
+      <ol class="steps">
+        <li>Put {m:y=k}: {m:kx^2-x+16k=0}. The discriminant is {m:1-4(k)(16k)}, which is {m:1-}<span class="blank" data-answers="64">___</span>{m:k^2}.</li>
+        <li>For real solutions, {m:k^2<=frac(1, 64)}. So the greatest value of {m:y} is <span class="blank" data-answers="0.125">___</span> (type it as a decimal).</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The discriminant is {m:(-1)^2-4(k)(16k)=1-64k^2}. It is at least zero when {m:k^2<=frac(1, 64)}, so the range is {m:-0.125<=y<=0.125}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the range of a rational function</h2>
+    <div class="q" data-answers="0.5;1/2" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:y=frac(4x, x^2+16)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k} and collect: {m:kx^2-4x+16k=0}.</li><li>The discriminant is {m:16-64k^2}. It must be at least zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the {m:x}-coordinate of the turning point: the repeated root is {m:x=frac(4, 2k)=4} when {m:k=0.5}. The question asks for the greatest value of {m:y}, which is {m:0.5}.</li>
+        <li data-if="0.25;1/4">You stopped at {m:k^2<=0.25}. Take the square root: {m:k<=0.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:16-64k^2>=0} gives {m:k^2<=0.25}, so {m:-0.5<=k<=0.5}. The greatest value is 0.5. Check: at {m:x=4}, {m:y=frac(16, 32)=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the smallest positive value of {m:y} on the curve {m:y=frac(x^2-6x+10, x-3)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k}: {m:x^2-(6+k)x+(10+3k)=0}. Find the discriminant.</li><li>The discriminant is {m:k^2-4}. When is it at least zero?</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is the greatest value on the other piece, the one below the {m:x}-axis. The smallest positive value of {m:y} is {m:2}, at {m:x=4}.</li>
+        <li data-if="0">The curve cannot reach {m:y=0}, because {m:k^2-4=-4} is negative when {m:k=0}. There is a gap in the range, and the positive part starts at 2.</li>
+      </ul>
+      <div class="solution"><p>The discriminant is {m:(6+k)^2-4(10+3k)=k^2-4}. It is at least zero for {m:k<=-2} or {m:k>=2}. The smallest positive value is {m:y=2}, at {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(x, x^2+25)} takes its greatest value at 0.1. How many real values of {m:x} give {m:y=0.08}? Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=0.08}: {m:0.08x^2-x+2=0}.</li><li>Is the discriminant positive, zero or negative?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You decided that {m:0.08} is outside the range. But the greatest value is 0.1, and {m:0.08<0.1}, so {m:y=0.08} is reached. The discriminant is {m:1-0.64=0.36}, which is positive.</li>
+        <li data-if="1">One solution happens only at the greatest value, {m:y=0.1}. At {m:y=0.08} the discriminant is {m:0.36}, which is positive, so there are 2 solutions.</li>
+      </ul>
+      <div class="solution"><p>{m:x=0.08(x^2+25)} gives {m:0.08x^2-x+2=0}. The discriminant is {m:1-4(0.08)(2)=1-0.64=0.36}, positive, so there are 2 solutions: {m:x=2.5} and {m:x=10}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The range of {m:y=frac(3x+1, x-2)} is every real number except one value. Find that value. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k}: {m:3x+1=k(x-2)}. Collect the terms in {m:x}.</li><li>Which value of {m:k} makes the equation impossible?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the value of {m:x} that the curve cannot have, {m:x=2}, where the denominator is zero. The question asks for the value of {m:y} that is never reached.</li>
+        <li data-if="-1/3;-0.333">That is where the curve meets the {m:x}-axis, which is a value it does reach. The missing value of {m:y} is the one that makes {m:(3-k)x=-2k-1} impossible.</li>
+      </ul>
+      <div class="solution"><p>{m:3x+1=k(x-2)} gives {m:(3-k)x=-2k-1}. If {m:k=3}, this says {m:0=-7}, which is impossible. So {m:y=3} is never reached.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(x^2-4x+13, x-2)} has two turning points. Find the {m:y}-coordinate of the one on the right-hand piece, where {m:x>2}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k}: {m:x^2-(4+k)x+(13+2k)=0}. The discriminant is {m:k^2-36}.</li><li>The turning points are at {m:k=6} and {m:k=-6}. Which one has {m:x>2}?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the {m:x}-coordinate, {m:x=frac(4+6, 2)=5}. The question asks for the {m:y}-coordinate, {m:y=frac(25-20+13, 3)=6}.</li>
+        <li data-if="-6">That is the turning point on the left-hand piece, at {m:x=-1}. The right-hand piece has {m:x>2}, which is the turning point at {m:x=5}, with {m:y=6}.</li>
+      </ul>
+      <div class="solution"><p>The discriminant is {m:(4+k)^2-4(13+2k)=k^2-36}, so the ends are {m:k=6} and {m:k=-6}. The repeated root is {m:x=frac(4+k, 2)}: for {m:k=6} it is {m:5}, which is greater than 2. So the turning point is {m:(5, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Find the least value of {m:y=frac(x^2+6x+1, x^2+1)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k} and collect: {m:(k-1)x^2-6x+(k-1)=0}.</li><li>The discriminant is {m:36-4(k-1)^2}. It must be at least zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the greatest value, not the least. {m:(k-1)^2<=9} gives {m:-3<=k-1<=3}, so {m:-2<=k<=4}.</li>
+        <li data-if="1">That is the horizontal asymptote, {m:y=1}. The curve crosses it, so it is not the least value. {m:(k-1)^2<=9} gives {m:k>=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:36-4(k-1)^2>=0} gives {m:(k-1)^2<=9}, so {m:-3<=k-1<=3} and {m:-2<=k<=4}. The least value is {m:-2}. Check: at {m:x=-1}, {m:y=frac(1-6+1, 2)=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does the method for the range put {m:y=k} and use the discriminant?</p>
+      <ul class="options">
+        <li data-correct>A value is in the range when some real x gives it, and the discriminant tests that</li>
+        <li data-why="The discriminant does not give the asymptotes. Asymptotes come from the denominator being zero, or from large x. The discriminant of the rearranged equation is about whether a real x exists.">The discriminant is zero at the asymptotes, so it tells you which values of y to leave out of the range</li>
+        <li data-why="The curve is not a parabola. The quadratic is the equation in x that you get after setting y equal to k, and its coefficients depend on k, so it is a different quadratic for each value of k.">The curve is a parabola, so its range is found from its discriminant, as for any quadratic</li>
+      </ul>
+      <ol class="ladder"><li>What does it mean for a value {m:k} to be in the range?</li><li>When does a quadratic equation have a real solution?</li></ol>
+      <div class="solution"><p>{m:k} is in the range when some real {m:x} gives {m:y=k}. The equation {m:y=k} becomes a quadratic in {m:x}, and a quadratic has a real solution when its discriminant is at least zero.</p></div>
+    </div>
+    <div class="q" data-answers="-8, 8;8, -8;-8 or 8;8 or -8;-8 and 8;8 and -8" data-mode="value">
+      <p class="qtext">The horizontal line {m:y=k} touches the curve {m:y=frac(x^2+2x+17, x+1)} for two values of {m:k}. Find them. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Put {m:y=k}: {m:x^2+(2-k)x+(17-k)=0}.</li><li>A line touches the curve when this has a repeated root, so the discriminant is zero. The discriminant is {m:k^2-64}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-64, 64;64, -64;-64 or 64;64 or -64;-64 and 64;64 and -64">You stopped at {m:k^2=64}. Take the square root: {m:k=8} or {m:k=-8}.</li>
+        <li data-if="8">You found only the positive root. {m:k^2=64} has two solutions, {m:k=8} and {m:k=-8}, and there is a touching line for each.</li>
+      </ul>
+      <div class="solution"><p>The discriminant is {m:(2-k)^2-4(17-k)=k^2-64}. It is zero for {m:k=8} and {m:k=-8}. The repeated roots are {m:x=3} and {m:x=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="1.44" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:y=frac(5x, x^2+3)}, to 2 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k} and collect: {m:kx^2-5x+3k=0}. The discriminant is {m:25-12k^2}.</li><li>It must be at least zero, so {m:k^2<=frac(25, 12)}. Keep at least 4 decimal places until the last line.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.08">You stopped at {m:k^2<=frac(25, 12)=2.0833}. Take the square root: {m:k<=1.4434}, which is {m:1.44}.</li>
+        <li data-if="1.67">That is {m:frac(5, 3)}, which comes from dividing by the 3 in the denominator and forgetting the root. {m:k^2<=frac(25, 12)=2.0833} gives {m:k<=1.4434}, so {m:1.44}.</li>
+      </ul>
+      <div class="solution"><p>{m:25-12k^2>=0} gives {m:k^2<=frac(25, 12)=2.0833}, so {m:k<=sqrt(2.0833)=1.4434}. To 2 decimal places the greatest value is {m:1.44}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Sketching and solving inequalities from the graph</h2>
+    <p>In the last topic you solved rational inequalities with a sign diagram. A sketch gives the same answer, and it shows <em>why</em>. The critical values you found there are now the points of the graph: a root of the numerator is an intercept, a root of the denominator is a vertical asymptote. To solve {m:y>0} you read off where the curve is above the {m:x}-axis. To solve {m:y>k} you draw the line {m:y=k} and read off where the curve is above it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to solve an inequality from a sketch: (1) mark the asymptotes and the intercepts, and the points where the curve meets the line you are comparing with; (2) these are the critical values: the answer changes only at one of them; (3) read off where the curve is above (for {m:>}) or below (for {m:<}) the axis or the line; (4) a value where the curve is not defined, an asymptote or a hole, is never part of the answer; (5) a point where the curve meets the line is part of the answer only if the inequality has <em>or equal to</em>; (6) check one test value in each part. To compare a curve with its sloping asymptote, use the remainder fraction: the curve is above the line where it is positive.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: above or on the axis</h3>
+      <p>Use the curve {m:y=frac((x-1)(x-5), (x+1)(x-3))} from lesson 2 to solve {m:y>=0}.</p>
+      <ol class="steps">
+        <li>Look at the sketch in lesson 2. The curve meets the {m:x}-axis at {m:x=1} and {m:x=5}, and it has vertical asymptotes at {m:x=-1} and {m:x=3}. These four values cut the {m:x}-axis into five parts.</li>
+        <li>The left piece is above the axis, for {m:x<-1}. The middle piece is above the axis from its crossing at {m:x=1} to the asymptote at {m:x=3}. The right piece is above the axis from its crossing at {m:x=5} onwards.</li>
+        <li>The inequality has <em>or equal to</em>, so the points where the curve is on the axis, {m:x=1} and {m:x=5}, are included. The asymptotes {m:x=-1} and {m:x=3} are never included.</li>
+        <li>So {m:y>=0} for {m:x<-1}, for {m:1<=x<3} and for {m:x>=5}. Check {m:x=0}: {m:y=-frac(5, 3)<0}, and 0 is in none of the three parts.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: above a horizontal line</h3>
+      <p>Use the same curve to solve {m:y>1}.</p>
+      <ol class="steps">
+        <li>Draw the line {m:y=1}, the horizontal asymptote. The curve meets it only once, at {m:(2, 1)}, which was found in lesson 2.</li>
+        <li>The left piece is above the line all the way, for {m:x<-1}. The middle piece rises from far below, crosses the line at {m:x=2}, and goes up beside {m:x=3}, so it is above the line for {m:2<x<3}. The right piece is below the line.</li>
+        <li>The inequality is strict, so {m:x=2} is left out, and so are the asymptotes. So {m:y>1} for {m:x<-1} and for {m:2<x<3}.</li>
+        <li>Check by algebra: {m:y-1=frac(-4(x-2), (x+1)(x-3))}. At {m:x=2.5}, {m:y-1=frac(-2, (3.5)(-0.5))=frac(-2, -1.75)>0}. At {m:x=0}, {m:y-1=frac(8, -3)<0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: below the axis</h3>
+      <p>Use the curve {m:y=frac(x^2-x-2, x-3)} from lesson 3 to solve {m:y<0}.</p>
+      <ol class="steps">
+        <li>The curve meets the {m:x}-axis at {m:x=-1} and {m:x=2}, and has the vertical asymptote {m:x=3}.</li>
+        <li>The left piece is below the sloping asymptote. Coming in from the far left it is below the {m:x}-axis, crosses it upwards at {m:x=-1}, crosses it downwards at {m:x=2}, and plunges beside {m:x=3}. So it is below the axis for {m:x<-1} and for {m:2<x<3}.</li>
+        <li>The right piece is above the axis all the way. So {m:y<0} for {m:x<-1} and for {m:2<x<3}.</li>
+        <li>Check {m:x=2.5}: {m:y=frac(6.25-2.5-2, -0.5)=-3.5<0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: above a sloping line</h3>
+      <p>Solve {m:frac(x^2-x-2, x-3)>x+2}.</p>
+      <ol class="steps">
+        <li>The line {m:y=x+2} is the sloping asymptote of the curve in the last example, because {m:frac(x^2-x-2, x-3)=x+2+frac(4, x-3)}.</li>
+        <li>The curve is above the line where {m:frac(4, x-3)>0}. That needs {m:x-3>0}, so {m:x>3}.</li>
+        <li>On the sketch, the right piece is above the sloping line and the left piece is below it, which agrees. The curve never meets the line, so there is no equality to worry about.</li>
+        <li>So the solution is {m:x>3}. Check {m:x=4}: {m:frac(16-4-2, 1)=10>6}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the range</h3>
+      <p>Solve {m:frac(x^2+4x+1, x^2+1)>=3}.</p>
+      <ol class="steps">
+        <li>From lesson 4, the greatest value of this curve is 3, reached at {m:x=1}. So the curve is never above the line {m:y=3}, and it touches it once.</li>
+        <li>So the only solution is the touching point, {m:x=1}, because the inequality has <em>or equal to</em>.</li>
+        <li>Check by algebra: {m:x^2+4x+1-3(x^2+1)=-2x^2+4x-2=-2(x-1)^2}. This is zero at {m:x=1} and negative everywhere else. The denominator is positive, so the fraction is at least 3 only at {m:x=1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:frac(x+1, (x-2)(x-5))>0}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:x=}<span class="blank" data-answers="-1">___</span>, 2 and 5.</li>
+        <li>For {m:x>5} all the factors are positive, so {m:y>0}. The sign changes at each critical value, so {m:y>0} for {m:x>}<span class="blank" data-answers="5">___</span> and for {m:-1<x<2}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The signs, from the right, are positive for {m:x>5}, negative for {m:2<x<5}, positive for {m:-1<x<2} and negative for {m:x<-1}. So {m:y>0} for {m:-1<x<2} and for {m:x>5}. The asymptotes {m:x=2} and {m:x=5} are left out.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sketching and solving inequalities from the graph</h2>
+    <div class="q" data-answers="1&lt;x&lt;4;4&gt;x&gt;1" data-mode="exact">
+      <p class="qtext">The graph of {m:y=frac(5x, x^2+4)} is shown, with the line {m:y=1} dashed. Use it to solve {m:frac(5x, x^2+4)>1}. Type it like <span class="typed">-2&lt;x&lt;3</span>.</p>
+      <figure class="figure qfig">{fig:rational-graphs-which-region}</figure>
+      <ol class="ladder"><li>Where is the curve above the dashed line?</li><li>To find the ends exactly, solve {m:5x=x^2+4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;1 or x&gt;4;x&gt;4 or x&lt;1">That is where the curve is below the line, {m:x<1} or {m:x>4}. The curve rises above {m:y=1} only between the two places where it meets the line, {m:x=1} and {m:x=4}.</li>
+        <li data-if="x&gt;1">You found the start of the part above the line but not its end. The curve comes back down and meets the line again at {m:x=4}, and is below it after that.</li>
+      </ul>
+      <div class="solution"><p>{m:5x=x^2+4} gives {m:x^2-5x+4=(x-1)(x-4)=0}, so the curve meets the line at {m:x=1} and {m:x=4}. In between, the curve is above the line, so {m:1<x<4}. Check {m:x=2}: {m:frac(10, 8)=1.25>1}.</p></div>
+    </div>
+    <div class="q" data-answers="-4&lt;x&lt;-2 or 1&lt;x&lt;3;1&lt;x&lt;3 or -4&lt;x&lt;-2" data-mode="exact">
+      <p class="qtext">Solve {m:frac((x+2)(x-3), (x-1)(x+4))<0}. Type it like <span class="typed">x&lt;-1 or 2&lt;x&lt;5</span>.</p>
+      <ol class="ladder"><li>The curve meets the {m:x}-axis at {m:x=-2} and {m:x=3}, and has asymptotes at {m:x=1} and {m:x=-4}.</li><li>For large {m:x} the fraction is positive. The sign changes at each critical value.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-4 or -2&lt;x&lt;1 or x&gt;3;x&gt;3 or -2&lt;x&lt;1 or x&lt;-4">That is where the fraction is positive. For {m:x>3} it is positive, so it is negative for {m:1<x<3}, positive for {m:-2<x<1}, negative for {m:-4<x<-2}, and positive for {m:x<-4}.</li>
+        <li data-if="-4&lt;x&lt;-2">You found only one of the two negative parts. The fraction is also negative for {m:1<x<3}.</li>
+      </ul>
+      <div class="solution"><p>The critical values are {m:-4}, {m:-2}, 1 and 3. The signs, from the right, are positive for {m:x>3}, negative for {m:1<x<3}, positive for {m:-2<x<1}, negative for {m:-4<x<-2} and positive for {m:x<-4}. So {m:-4<x<-2} or {m:1<x<3}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;-1" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x^2+x+2, x+1)<x}. Type it like <span class="typed">x&lt;3</span>.</p>
+      <ol class="ladder"><li>Write {m:x^2+x+2=x(x+1)+2}. Then {m:frac(x^2+x+2, x+1)=x+frac(2, x+1)}.</li><li>The curve is below the line {m:y=x} where {m:frac(2, x+1)} is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;-1">That is where {m:frac(2, x+1)} is positive, which puts the curve above the line {m:y=x}. Below the line needs {m:frac(2, x+1)<0}, which is {m:x<-1}.</li>
+        <li data-if="x&lt;=-1">The value {m:x=-1} makes the denominator zero, so it is an asymptote and can never be in the answer. The answer is {m:x<-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(x^2+x+2, x+1)-x=frac(2, x+1)}, which is negative when {m:x+1<0}. So {m:x<-1}. Check {m:x=-3}: {m:frac(9-3+2, -2)=-4<-3}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">For how many whole values of {m:k} from {m:-10} to 10 inclusive does {m:frac(x^2-4x+13, x-2)=k} have no real solution {m:x}? Type only the number.</p>
+      <ol class="ladder"><li>Put the equation in the form {m:x^2-(4+k)x+(13+2k)=0}. Its discriminant is {m:k^2-36}.</li><li>There is no solution when the discriminant is negative. Count the whole values of {m:k} that make {m:k^2<36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You included {m:k=6} and {m:k=-6}. At those values the discriminant is 0, which gives one repeated solution, so they have solutions. The values with no solution are {m:-5} to 5, which is 11 values.</li>
+      </ul>
+      <div class="solution"><p>The discriminant {m:k^2-36} is negative for {m:-6<k<6}. The whole values are {m:-5}, {m:-4} up to 5, which is 11 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the curve {m:y=frac((x-2)^2, x+1)} is true?</p>
+      <ul class="options">
+        <li data-correct>It touches the x-axis at (2, 0) without crossing it</li>
+        <li data-why="The factor x minus 2 is squared, so the numerator is never negative. The curve stays on the same side of the axis on both sides of x equal to 2, so it cannot cross there.">It crosses the x-axis at (2, 0), going from below the axis to above it</li>
+        <li data-why="The vertical asymptote is where the denominator is zero, which is x equal to minus 1. A zero of the numerator is an intercept, not an asymptote.">It has a vertical asymptote at x = 2, where the numerator is zero</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:(x-2)^2} ever negative?</li><li>Is the denominator zero at {m:x=2}?</li></ol>
+      <div class="solution"><p>{m:(x-2)^2>=0}, and it is zero only at {m:x=2}. Near {m:x=2} the denominator is close to 3, so {m:y} is close to zero and stays positive on both sides. The curve touches the axis at {m:(2, 0)}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.5;-1/2" data-mode="value">
+      <p class="qtext">The curve {m:y=frac((x+2)(x-3), (x-1)(x+4))} crosses its horizontal asymptote once. Find the {m:x}-coordinate of the crossing. Type only the number.</p>
+      <ol class="ladder"><li>The horizontal asymptote is {m:y=1}. Put the fraction equal to 1.</li><li>Multiply out both products. The {m:x^2} terms cancel.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5;1/2">The sign is wrong. {m:-x-6=3x-4} gives {m:-4x=2}, so {m:x=-0.5}, not {m:0.5}.</li>
+        <li data-if="1">That is the height of the asymptote, {m:y=1}, and also a vertical asymptote at {m:x=1}. The question asks for the {m:x}-coordinate of the crossing, where {m:x^2-x-6=x^2+3x-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+2)(x-3)=(x-1)(x+4)} gives {m:x^2-x-6=x^2+3x-4}, so {m:-4x=2} and {m:x=-0.5}. Check: {m:y=frac((1.5)(-3.5), (-1.5)(3.5))=1}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x}, with {m:-6<=x<=6}, satisfy {m:frac((x+2)(x-3), (x-1)(x+4))>=1}? Type only the number.</p>
+      <ol class="ladder"><li>Subtract 1 and combine: {m:y-1=frac(-4x-2, (x-1)(x+4))}.</li><li>The critical values are {m:-4}, {m:-0.5} and 1. Which parts have {m:y-1>=0}?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You counted {m:x=-4}, where the denominator is zero. The curve does not exist there. The whole numbers are {m:-6}, {m:-5} and 0, which is 3.</li>
+        <li data-if="8">That counts the whole numbers where {m:y<1}: {m:-3}, {m:-2}, {m:-1}, 2, 3, 4, 5 and 6. The question asks for {m:y>=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:y-1>=0} for {m:x<-4} and for {m:-0.5<=x<1}. The whole numbers in {m:-6<=x<=6} are {m:-6}, {m:-5} and 0. That is 3 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="x&gt;-2" data-mode="exact">
+      <p class="qtext">Solve {m:frac((x-1)^2, x+2)>=0}. Type it like <span class="typed">x&gt;=4</span>.</p>
+      <ol class="ladder"><li>The numerator {m:(x-1)^2} is never negative. When is it zero?</li><li>So the sign of the fraction is the sign of the denominator, except at one value.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;=-2">The value {m:x=-2} makes the denominator zero, so the fraction does not exist there. It can never be part of the answer, even with <em>or equal to</em>.</li>
+        <li data-if="x&gt;1">You lost the part {m:-2<x<1}. There the numerator is positive and the denominator is positive, so the fraction is positive and belongs to the answer.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-1)^2>=0} for every {m:x}, and it is zero at {m:x=1}, where the fraction is {m:0} and the inequality allows it. The fraction is positive when {m:x+2>0}. So the solution is {m:x>-2}, which includes {m:x=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that the curve {m:y=frac(a x+b, c x+d)}, with {m:c!=0}, meets its horizontal asymptote {m:y=frac(a, c)} only when {m:a d=b c}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:frac(a x+b, c x+d)=frac(a, c)} and multiply both sides by {m:c(c x+d)}.</li><li>Look at what is left when the terms in {m:x} cancel.</li></ol>
+      <div class="solution">
+        <p>{m:c(a x+b)=a(c x+d)} gives {m:a c x+b c=a c x+a d}. The terms in {m:x} cancel, leaving {m:b c=a d}. This does not contain {m:x}, so it is either true for every {m:x} or true for none. So the curve meets the asymptote only when {m:a d=b c}, and then the fraction is the constant {m:frac(a, c)} (with a hole).</p>
+        <ul class="markscheme"><li><b>M1</b> for putting the fraction equal to {m:frac(a, c)} and multiplying out</li><li><b>M1</b> for cancelling {m:a c x} from both sides</li><li><b>A1</b> for {m:b c=a d} and the conclusion</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:frac(x^2+5x+7, x+2)=x+3+frac(1, x+2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put the right side over the common denominator {m:x+2}.</li><li>Multiply out {m:(x+3)(x+2)}.</li></ol>
+      <div class="solution">
+        <p>{m:x+3+frac(1, x+2)=frac((x+3)(x+2)+1, x+2)=frac(x^2+5x+6+1, x+2)=frac(x^2+5x+7, x+2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a common denominator {m:x+2}</li><li><b>M1</b> for {m:(x+3)(x+2)=x^2+5x+6}</li><li><b>A1</b> for adding 1 to reach {m:x^2+5x+7}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:frac(x^2-3, x^2+1)<1} for every real {m:x}, and hence that the curve lies below its horizontal asymptote. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Subtract 1 and combine into a single fraction.</li><li>What is the sign of {m:x^2+1}?</li></ol>
+      <div class="solution">
+        <p>{m:frac(x^2-3, x^2+1)-1=frac(x^2-3-(x^2+1), x^2+1)=frac(-4, x^2+1)}. Since {m:x^2+1>0}, this is negative, so the fraction is less than 1. The horizontal asymptote is {m:y=1}, so the curve is below it everywhere.</p>
+        <ul class="markscheme"><li><b>M1</b> for subtracting 1</li><li><b>M1</b> for a single fraction {m:frac(x^2-3-(x^2+1), x^2+1)}</li><li><b>A1</b> for {m:frac(-4, x^2+1)}</li><li><b>B1</b> for {m:x^2+1>0}, so the difference is negative</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:-frac(1, 2)<=frac(x, x^2+1)<=frac(1, 2)} for every real {m:x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:frac(x, x^2+1)=k} and collect into {m:k x^2-x+k=0}.</li><li>A real {m:x} needs a discriminant of at least zero. The case {m:k=0} is separate.</li></ol>
+      <div class="solution">
+        <p>For {m:k!=0}, {m:k x^2-x+k=0} has a real solution only if {m:1-4k^2>=0}, so {m:k^2<=frac(1, 4)} and {m:-frac(1, 2)<=k<=frac(1, 2)}. For {m:k=0} the equation is {m:-x=0}, which has the solution {m:x=0}, and {m:0} is inside the range anyway. So every value of the fraction lies between {m:-frac(1, 2)} and {m:frac(1, 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:k x^2-x+k=0}</li><li><b>M1</b> for the discriminant {m:1-4k^2}</li><li><b>A1</b> for {m:-frac(1, 2)<=k<=frac(1, 2)}</li><li><b>B1</b> for dealing with {m:k=0}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the graph back to the equation</h2>
+    <p>So far you started with an equation and read off the graph. You can also start with facts about a graph, such as its asymptotes and intercepts, and build an equation that has them. Each fact fixes a piece of the formula: a vertical asymptote fixes a factor of the denominator, a horizontal asymptote fixes the ratio of the leading coefficients, an intercept fixes a factor of the numerator, and a point on the curve fixes what is left.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation to the facts: {m:y=frac(2x-4, x+1)} has the vertical asymptote {m:x=-1}, the horizontal asymptote {m:y=2}, and meets the {m:x}-axis at {m:(2, 0)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the facts to the equation: the asymptote {m:x=-1} puts {m:(x+1)} in the denominator, the asymptote {m:y=2} makes the numerator start {m:2x}, and the intercept at {m:x=2} makes the numerator {m:2(x-2)}. So {m:y=frac(2x-4, x+1)}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: asymptotes and a point</h3>
+      <p>A curve of the form {m:y=frac(a x+b, x-3)} has the horizontal asymptote {m:y=-2} and passes through {m:(0, 1)}. Find its equation.</p>
+      <ol class="steps">
+        <li>The horizontal asymptote is {m:y=frac(a, 1)}, so {m:a=-2}.</li>
+        <li>At {m:x=0}: {m:frac(b, -3)=1}, so {m:b=-3}.</li>
+        <li>The equation is {m:y=frac(-2x-3, x-3)}. Check the asymptote {m:x=3}: the numerator there is {m:-9}, not zero.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three pieces</h3>
+      <p>A curve has vertical asymptotes {m:x=-1} and {m:x=2}, meets the {m:x}-axis at {m:x=1} and {m:x=-3}, and has the horizontal asymptote {m:y=3}. Find an equation.</p>
+      <ol class="steps">
+        <li>The denominator is {m:(x+1)(x-2)}, and the numerator has the factors {m:(x-1)} and {m:(x+3)}.</li>
+        <li>The leading coefficients must have ratio 3, so put a factor 3 in the numerator.</li>
+        <li>The equation is {m:y=frac(3(x-1)(x+3), (x+1)(x-2))}. Check the horizontal asymptote: {m:frac(3x^2, x^2)=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the remainder form</h3>
+      <p>Write {m:y=2x+1+frac(5, x-3)} as a single fraction.</p>
+      <ol class="steps">
+        <li>Put {m:2x+1} over the denominator {m:x-3}: {m:(2x+1)(x-3)=2x^2-5x-3}.</li>
+        <li>Add the 5: {m:2x^2-5x-3+5=2x^2-5x+2}.</li>
+        <li>So {m:y=frac(2x^2-5x+2, x-3)}. The sloping asymptote {m:y=2x+1} and the vertical asymptote {m:x=3} can be read off from either form.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a given greatest value</h3>
+      <p>The greatest value of {m:y=frac(c x, x^2+1)}, for {m:c>0}, is 2. Find {m:c}.</p>
+      <ol class="steps">
+        <li>Put {m:y=k}: {m:k x^2-c x+k=0}. The discriminant is {m:c^2-4k^2}.</li>
+        <li>For real solutions, {m:k^2<=frac(c^2, 4)}, so the greatest value is {m:frac(c, 2)}.</li>
+        <li>Then {m:frac(c, 2)=2}, so {m:c=4}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from the graph back to the equation</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(3x+5, x+d)} has the vertical asymptote {m:x=-4}. Find {m:d}. Type only the number.</p>
+      <ol class="ladder"><li>The denominator {m:x+d} is zero at the asymptote.</li><li>Put {m:x=-4} into {m:x+d=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That is the asymptote's {m:x}-value. The denominator is {m:x+d}, and it is zero when {m:x=-4}, so {m:-4+d=0} and {m:d=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:-4+d=0} gives {m:d=4}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(2x+b, x-1)} passes through {m:(0, -8)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} and {m:y=-8} into the equation.</li><li>The denominator at {m:x=0} is {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">You forgot to divide by the denominator. At {m:x=0}, {m:frac(b, -1)=-8}, so {m:b=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(b, -1)=-8} gives {m:b=8}. Check: {m:frac(8, -1)=-8}.</p></div>
+    </div>
+    <div class="q" data-answers="-10" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(2x+b, x+3)} meets the {m:x}-axis at {m:x=5}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>The numerator is zero at {m:x=5}.</li><li>{m:2(5)+b=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">The sign is wrong. {m:10+b=0} gives {m:b=-10}.</li>
+        <li data-if="-5">You put {m:-5} for {m:b}, the value of {m:x} with its sign changed, without using the 2 in front of {m:x}. {m:2(5)+b=0} gives {m:b=-10}.</li>
+      </ul>
+      <div class="solution"><p>{m:2(5)+b=0} gives {m:b=-10}. Check: the denominator at {m:x=5} is {m:8}, not zero.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(x^2+r x+7, x-1)} has the sloping asymptote {m:y=x+4}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>Divide: {m:x^2+r x+7=(x-1)(x+r+1)+(r+8)}.</li><li>The sloping asymptote is {m:y=x+(r+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took {m:r} to be the constant of the line. The line is {m:y=x+(r+1)}, because dividing by {m:x-1} adds 1 to the number in front of {m:x}. So {m:r+1=4} and {m:r=3}.</li>
+        <li data-if="5">The sign is wrong. The quotient is {m:x+(r+1)}, because {m:(x-1)(x+r+1)=x^2+r x-r-1}. So {m:r+1=4} and {m:r=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-1)(x+r+1)=x^2+r x-(r+1)}, so the quotient is {m:x+r+1}. Then {m:r+1=4} and {m:r=3}. Check: {m:(x-1)(x+4)+11=x^2+3x+7}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The greatest value of {m:y=frac(3x, x^2+s)}, for {m:s>0}, is 0.75. Find {m:s}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k}: {m:k x^2-3x+k s=0}. The discriminant is {m:9-4k^2 s}.</li><li>The greatest value has {m:9-4k^2 s=0}, with {m:k=0.75}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You forgot to square {m:k}. The discriminant has {m:k^2=0.5625}, so {m:9=4(0.5625)s=2.25s} and {m:s=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:9-4(0.75)^2 s=0} gives {m:9=2.25s}, so {m:s=4}. Check: the turning point is at {m:x=2}, where {m:y=frac(6, 8)=0.75}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve has vertical asymptotes {m:x=2} and {m:x=-3} and the horizontal asymptote {m:y=0}. Which could be its equation?</p>
+      <ul class="options">
+        <li data-correct>{m:y=frac(1, (x-2)(x+3))}</li>
+        <li data-why="That one has asymptotes at x equal to minus 2 and 3, the opposite signs. Each bracket gives the asymptote with its sign changed.">{m:y=frac(1, (x+2)(x-3))}</li>
+        <li data-why="That one has a numerator of higher degree than the denominator, so there is no horizontal asymptote at y equal to 0. It has a sloping asymptote instead.">{m:y=frac((x-2)(x+3), x+1)}</li>
+      </ul>
+      <ol class="ladder"><li>The denominator is zero at {m:x=2} and {m:x=-3}.</li><li>For {m:y=0} to be the horizontal asymptote, the numerator needs a lower degree than the denominator.</li></ol>
+      <div class="solution"><p>The denominator {m:(x-2)(x+3)} is zero at {m:x=2} and {m:x=-3}, and the numerator is the constant 1, which has degree 0, lower than 2, so the horizontal asymptote is {m:y=0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> For {m:y=frac(x+1, x-4)} I put {m:x=0} to find the vertical asymptote, and got {m:y=-frac(1, 4)}. So the vertical asymptote is {m:y=-frac(1, 4)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Putting {m:x=0} finds where the curve meets the {m:y}-axis. The vertical asymptote is where the denominator is zero, {m:x=4}</li>
+        <li data-why="A vertical asymptote is a vertical line, so its equation has x equal to a number, not y. The working put x equal to zero, which finds an intercept, and that is the actual fault.">The asymptote should be written {m:x=-frac(1, 4)}, because a vertical asymptote is a line {m:x=} a number, and the working found a number but wrote it as {m:y}</li>
+        <li data-why="The fraction is not a quotient needing division. The fault is the method: the asymptote comes from the denominator being zero, not from the value at x equal to zero.">The fraction should be divided before putting in {m:x=0}</li>
+      </ul>
+      <ol class="ladder"><li>What does putting {m:x=0} find?</li><li>Where is the denominator zero?</li></ol>
+      <div class="solution"><p>{m:x=0} gives the {m:y}-intercept {m:(0, -frac(1, 4))}. The denominator {m:x-4} is zero at {m:x=4}, and the numerator there is {m:5}, so {m:x=4} is the vertical asymptote.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:y=frac(x^2-9, x-3)} has a vertical asymptote at {m:x=3}, because the denominator is zero there. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The numerator is also zero at {m:x=3}. The fraction simplifies to {m:y=x+3}, a straight line with a hole at {m:(3, 6)}</li>
+        <li data-why="The denominator is zero at x equal to 3, but that alone is not enough. When the numerator is zero as well, the factor cancels, and the curve has a hole there, not an asymptote.">There is an asymptote, but it should be written {m:x=-3}, because the factor in the denominator is {m:x-3} and its sign is reversed</li>
+        <li data-why="The numerator does not change what the denominator does at x equal to 3. What matters is that the factor x minus 3 appears in both, so it cancels and leaves a hole.">The asymptote is right, and there is also one at {m:x=-3}</li>
+      </ul>
+      <ol class="ladder"><li>Factorise the numerator.</li><li>Cancel the common factor, and find the height of the missing point.</li></ol>
+      <div class="solution"><p>{m:x^2-9=(x-3)(x+3)}, so {m:y=x+3} for {m:x!=3}. At {m:x=3} the line is at {m:6}. The curve has a hole at {m:(3, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:y=frac((x-1)^2, x+2)} crosses the {m:x}-axis at {m:(1, 0)}, going from below the axis to above it. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The factor {m:(x-1)} is squared, so the numerator never changes sign. The curve touches the axis at {m:(1, 0)} and stays on the same side</li>
+        <li data-why="The curve does meet the axis at x equal to 1, so the intercept is right. What is wrong is that it crosses. A squared factor gives a touching point, not a crossing.">The curve does not meet the axis at all, because a squared factor in the numerator means that the numerator is never zero for any real value of {m:x}</li>
+        <li data-why="A vertical asymptote comes from the denominator being zero, which is at x equal to minus 2. The point at x equal to 1 is an intercept, where the curve touches the axis.">There is a vertical asymptote at {m:x=1}</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:(x-1)^2} ever negative?</li><li>Near {m:x=1}, what is the sign of {m:x+2}?</li></ol>
+      <div class="solution"><p>{m:(x-1)^2>=0}, and near {m:x=1} the denominator is positive, so {m:y>=0} near {m:x=1}. The curve touches the axis at {m:(1, 0)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:y=frac(x^2-3, x+1)=x-1-frac(2, x+1)}. For {m:x>-1} the denominator {m:x+1} is positive, so the right piece is above the sloping asymptote {m:y=x-1}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The remainder fraction is {m:-frac(2, x+1)}, which is negative for {m:x>-1}. So the right piece is below the sloping asymptote</li>
+        <li data-why="The sloping asymptote is right: it is the quotient x minus 1. The fault is in the sign of the remainder fraction, which has a minus in front of it, so it is negative where the denominator is positive.">The sloping asymptote should be {m:y=x+1}, because the quotient of the division is {m:x+1} and the remainder is a separate fraction beside it</li>
+        <li data-why="The curve is below the line on the right and above it on the left, because the remainder fraction changes sign at the asymptote. It does not stay on one side.">The curve is below the sloping asymptote on both sides</li>
+      </ul>
+      <ol class="ladder"><li>What is the sign of the remainder fraction {m:-frac(2, x+1)} for {m:x>-1}?</li><li>The curve is above the line where the remainder fraction is positive.</li></ol>
+      <div class="solution"><p>For {m:x>-1}, {m:x+1>0}, so {m:-frac(2, x+1)<0} and the curve is below {m:y=x-1}. For {m:x<-1} it is above.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> For {m:y=frac(x^2+1, x)} the equation {m:y=k} becomes {m:x^2-k x+1=0}, with discriminant {m:k^2-4}. This must be at least zero, so {m:-2<=k<=2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:k^2-4>=0} means {m:k^2>=4}, which gives {m:k<=-2} or {m:k>=2}. The range is those two parts, not the gap between them</li>
+        <li data-why="The discriminant is right, and so is the idea of making it at least zero. The fault is only in solving the inequality, where a square being at least 4 gives the outer parts.">The discriminant should be {m:k^2+4}, because the last term of the equation is added to the square of {m:k} instead of being subtracted from it</li>
+        <li data-why="Values inside the gap make the discriminant negative, so the equation has no real solution and those values are never reached. The range is not the gap.">The range is right, but it should be written with strict inequalities</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:k=0}. Is {m:k^2-4} at least zero?</li><li>Solve {m:k^2>=4} with a sketch of {m:k^2-4}.</li></ol>
+      <div class="solution"><p>At {m:k=0}, {m:k^2-4=-4<0}, so {m:k=0} is not in the range. {m:k^2>=4} gives {m:k<=-2} or {m:k>=2}. Check: at {m:x=1}, {m:y=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Find the {m:x}-value of the vertical asymptote of {m:y=frac(2x-7, 3x+6)}. Type only the number.</p>
+      <ol class="ladder"><li>The denominator is zero at the asymptote.</li><li>Solve {m:3x+6=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The sign is wrong. {m:3x=-6} gives {m:x=-2}.</li>
+        <li data-if="3.5;7/2">That is where the numerator is zero, {m:x=3.5}, where the curve meets the {m:x}-axis. The asymptote is where the denominator is zero.</li>
+      </ul>
+      <div class="solution"><p>{m:3x+6=0} gives {m:x=-2}. The numerator there is {m:-11}, not zero, so it is an asymptote.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the value of {m:y} at the horizontal asymptote of {m:y=frac(4x^2-1, x^2+9)}. Type only the number.</p>
+      <ol class="ladder"><li>The degrees are equal, so use the leading coefficients.</li><li>The ratio is {m:frac(4, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25;1/4">You turned the ratio upside down. The numerator's coefficient is the numerator of the ratio: {m:frac(4, 1)=4}.</li>
+        <li data-if="-1/9;-0.111">You divided the constant terms, {m:frac(-1, 9)}. For large {m:x} the terms in {m:x^2} are the ones that matter, so the answer is {m:frac(4, 1)=4}.</li>
+      </ul>
+      <div class="solution"><p>For large {m:x}, {m:y} is close to {m:frac(4x^2, x^2)=4}. The horizontal asymptote is {m:y=4}.</p></div>
+    </div>
+    <div class="q" data-answers="y=3x-5;3x-5;-5+3x;y=-5+3x" data-mode="exact">
+      <p class="qtext">Find the sloping asymptote of {m:y=frac(3x^2-2x+5, x+1)}. Type it like <span class="typed">y=2x-1</span>.</p>
+      <ol class="ladder"><li>{m:frac(3x^2, x)=3x}. Multiply back: {m:3x(x+1)=3x^2+3x}.</li><li>Subtract: {m:(3x^2-2x+5)-(3x^2+3x)=-5x+5}. Divide again.</li></ol>
+      <ul class="wrong">
+        <li data-if="y=3x-2;3x-2;-2+3x;y=-2+3x">You used the {m:-2} from the numerator. After {m:3x(x+1)}, what is left is {m:-5x+5}, which gives another {m:-5} in the quotient, so the line is {m:y=3x-5}.</li>
+        <li data-if="y=3x+5;3x+5;5+3x;y=5+3x">You used the {m:+5} from the numerator. The quotient is {m:3x-5}, and the remainder is {m:10}.</li>
+      </ul>
+      <div class="solution"><p>{m:3x^2-2x+5=(x+1)(3x-5)+10}, so {m:y=3x-5+frac(10, x+1)}. The sloping asymptote is {m:y=3x-5}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:y=frac(6x, x^2+9)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=k}: {m:k x^2-6x+9k=0}.</li><li>The discriminant is {m:36-36k^2}. It must be at least zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the {m:x}-coordinate of the turning point, {m:x=frac(6, 2k)=3}. The question asks for the greatest value of {m:y}.</li>
+        <li data-if="6">That is the number in the numerator. {m:36-36k^2>=0} gives {m:k^2<=1}, so the greatest value is 1.</li>
+      </ul>
+      <div class="solution"><p>{m:36-36k^2>=0} gives {m:k<=1}. Check: at {m:x=3}, {m:y=frac(18, 18)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-1&lt;x&lt;2 or x&gt;4;x&gt;4 or -1&lt;x&lt;2" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x-4, (x+1)(x-2))>0}. Type it like <span class="typed">x&lt;-1 or 2&lt;x&lt;5</span>.</p>
+      <ol class="ladder"><li>The critical values are {m:-1}, 2 and 4.</li><li>For large {m:x} the fraction is positive. The sign changes at each critical value.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-1 or 2&lt;x&lt;4;2&lt;x&lt;4 or x&lt;-1">That is where the fraction is negative. For {m:x>4} it is positive, so it is negative for {m:2<x<4}, positive for {m:-1<x<2}, and negative for {m:x<-1}.</li>
+      </ul>
+      <div class="solution"><p>The signs, from the right, are positive for {m:x>4}, negative for {m:2<x<4}, positive for {m:-1<x<2} and negative for {m:x<-1}. So {m:-1<x<2} or {m:x>4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.67" data-mode="value">
+      <p class="qtext">Find the {m:x}-coordinate of the point where {m:y=frac(3x-2, x+4)} meets the {m:x}-axis, to 2 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>The numerator is zero: {m:3x-2=0}.</li><li>{m:x=frac(2, 3)}. Round only at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.66">You cut the decimal off instead of rounding it. {m:frac(2, 3)=0.6667}, and the digit after the second decimal place is 6, so it rounds up to {m:0.67}.</li>
+        <li data-if="1.5;3/2">You turned the fraction upside down. {m:3x=2} gives {m:x=frac(2, 3)}, not {m:frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:3x-2=0} gives {m:x=frac(2, 3)=0.6667}, which is {m:0.67} to 2 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x}, with {m:-6<=x<=6}, satisfy {m:frac(x+1, x-3)<=0}? Type only the number.</p>
+      <ol class="ladder"><li>The critical values are {m:-1} and 3. For large {m:x} the fraction is positive.</li><li>It is negative between them. Decide which end points are allowed.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You counted {m:x=3}, where the denominator is zero. The fraction does not exist there. The whole numbers are {m:-1}, 0, 1 and 2, which is 4.</li>
+        <li data-if="3">You left out {m:x=-1}, where the fraction is {m:0}. The inequality has <em>or equal to</em>, so {m:x=-1} counts, and the whole numbers are {m:-1}, 0, 1 and 2.</li>
+      </ul>
+      <div class="solution"><p>The fraction is negative for {m:-1<x<3} and zero at {m:x=-1}, so {m:-1<=x<3}. The whole numbers are {m:-1}, 0, 1 and 2: 4 numbers.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which describes the curve {m:y=frac(x^2+x-6, x+3)}?</p>
+      <ul class="options">
+        <li data-correct>The straight line y = x - 2, with a hole at (-3, -5)</li>
+        <li data-why="The numerator is also zero at x equal to minus 3, because x squared plus x minus 6 factorises as x plus 3 times x minus 2. So that factor cancels, and there is a hole there, not an asymptote.">The straight line y = x - 2 with a vertical asymptote at x = -3</li>
+        <li data-why="The factor x plus 3 cancels, so the point at x equal to minus 3 is missing from the line. The curve is the line y equal to x minus 2 with one point removed, not the whole line.">The whole straight line y = x - 2, with no missing point</li>
+      </ul>
+      <ol class="ladder"><li>Factorise the numerator.</li><li>What happens to the factor {m:(x+3)}?</li></ol>
+      <div class="solution"><p>{m:x^2+x-6=(x+3)(x-2)}, so {m:y=x-2} for {m:x!=-3}. At {m:x=-3} the line is at {m:-5}, so there is a hole at {m:(-3, -5)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The curve {m:C} has equation {m:y=frac(4x-3, x+2)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:y=4-frac(11, x+2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the right side as one fraction over {m:x+2}.</li><li>{m:4(x+2)=4x+8}.</li></ol>
+      <div class="solution">
+        <p>{m:4-frac(11, x+2)=frac(4(x+2)-11, x+2)=frac(4x+8-11, x+2)=frac(4x-3, x+2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a common denominator {m:x+2}</li><li><b>M1</b> for {m:4(x+2)-11}</li><li><b>A1</b> for {m:4x-3} and the conclusion</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Write down the value of {m:y} at the horizontal asymptote of {m:C}. Type only the number.</p>
+      <ol class="ladder"><li>Use the form in part (a).</li><li>The fraction {m:frac(11, x+2)} gets close to zero for large {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is the {m:x}-value of the vertical asymptote. The horizontal asymptote is the value that {m:y} settles to, which is 4.</li>
+        <li data-if="-1.5;-3/2">That is the value of {m:y} where the curve meets the {m:y}-axis, {m:frac(-3, 2)}. The horizontal asymptote is the ratio of the leading coefficients, {m:frac(4, 1)=4}.</li>
+      </ul>
+      <div class="solution">
+        <p>As {m:x} grows, {m:frac(11, x+2)} tends to 0, so {m:y} tends to 4. The horizontal asymptote is {m:y=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for saying that {m:frac(11, x+2)} tends to 0</li><li><b>A1</b> for {m:y=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="x&lt;-2 or x&gt;0.75;x&gt;0.75 or x&lt;-2" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Solve {m:frac(4x-3, x+2)>0}. Type it like <span class="typed">x&lt;-1 or x&gt;5</span>, using a decimal.</p>
+      <ol class="ladder"><li>The critical values are {m:x=-2} (denominator) and {m:x=0.75} (numerator).</li><li>For large {m:x} the fraction is positive. It changes sign at each critical value.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2&lt;x&lt;0.75">That is where the fraction is negative. For large positive {m:x} it is positive, so it is positive for {m:x>0.75}, negative between the critical values, and positive for {m:x<-2}.</li>
+      </ul>
+      <div class="solution">
+        <p>The signs are positive for {m:x>0.75}, negative for {m:-2<x<0.75} and positive for {m:x<-2}. So {m:x<-2} or {m:x>0.75}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the critical values {m:-2} and {m:0.75}</li><li><b>M1</b> for a sign diagram or sketch</li><li><b>A1</b> for {m:x<-2} or {m:x>0.75}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.5;7/2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The line {m:y=2} meets {m:C} once. Find the {m:x}-coordinate of the point. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:frac(4x-3, x+2)=2}.</li><li>Multiply by {m:x+2}: {m:4x-3=2x+4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5;5/2">You multiplied only the {m:x} by 2, so {m:2(x+2)} became {m:2x+2}, giving {m:2x=5} and {m:x=2.5}. All of the bracket is multiplied: {m:2(x+2)=2x+4}, so {m:2x=7} and {m:x=3.5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4x-3=2(x+2)=2x+4}, so {m:2x=7} and {m:x=3.5}. Check: {m:frac(14-3, 5.5)=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:4x-3=2(x+2)}</li><li><b>A1</b> for {m:x=3.5}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>The curve {m:C} has equation {m:y=frac((x-2)(x+3), (x+1)(x-4))}.</p>
+    <div class="q" data-answers="-1, 4;4, -1;-1 or 4;4 or -1;-1 and 4;4 and -1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the {m:x}-values of the vertical asymptotes of {m:C}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The denominator is zero at the asymptotes.</li><li>Check that the numerator is not zero there.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, -4;-4, 1;1 or -4;-4 or 1;-4 and 1;1 and -4">Each root has the opposite sign to the number in its bracket. {m:(x+1)(x-4)=0} gives {m:x=-1} and {m:x=4}.</li>
+        <li data-if="2, -3;-3, 2;2 or -3;-3 or 2;-3 and 2;2 and -3">Those are where the numerator is zero, where the curve meets the {m:x}-axis. The asymptotes are where the denominator is zero.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(x+1)(x-4)=0} gives {m:x=-1} and {m:x=4}. The numerator there is {m:(-3)(2)=-6} and {m:(2)(7)=14}, not zero.</p>
+        <ul class="markscheme"><li><b>M1</b> for the denominator equal to zero</li><li><b>A1</b> for {m:x=-1} and {m:x=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that {m:C} crosses its horizontal asymptote at {m:x=0.5}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The horizontal asymptote is {m:y=1}.</li><li>Put the numerator equal to the denominator and multiply out.</li></ol>
+      <div class="solution">
+        <p>The leading coefficients are both 1, so the asymptote is {m:y=1}. Then {m:(x-2)(x+3)=(x+1)(x-4)}, so {m:x^2+x-6=x^2-3x-4}, so {m:4x=2} and {m:x=0.5}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the horizontal asymptote {m:y=1}</li><li><b>M1</b> for {m:x^2+x-6=x^2-3x-4}</li><li><b>A1</b> for {m:4x=2}, so {m:x=0.5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1&lt;x&lt;0.5 or x&gt;4;x&gt;4 or -1&lt;x&lt;0.5" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Solve {m:y>1}. Type it like <span class="typed">x&lt;-1 or 2&lt;x&lt;5</span>, using a decimal.</p>
+      <ol class="ladder"><li>{m:y-1=frac(4x-2, (x+1)(x-4))}.</li><li>The critical values are {m:-1}, {m:0.5} and 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-1 or 0.5&lt;x&lt;4;0.5&lt;x&lt;4 or x&lt;-1">That is where the curve is below the line {m:y=1}. For large {m:x} the curve is below 1, so it is above 1 for {m:x>4}, below for {m:0.5<x<4}, above for {m:-1<x<0.5} and below for {m:x<-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y-1=frac(x^2+x-6-(x^2-3x-4), (x+1)(x-4))=frac(4x-2, (x+1)(x-4))}. The signs, from the right, are positive for {m:x>4}, negative for {m:0.5<x<4}, positive for {m:-1<x<0.5} and negative for {m:x<-1}. So {m:-1<x<0.5} or {m:x>4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y-1} as a single fraction</li><li><b>M1</b> for the critical values {m:-1}, {m:0.5} and 4</li><li><b>A1</b> for {m:-1<x<0.5} or {m:x>4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] How many whole numbers {m:x}, with {m:-5<=x<=5}, give {m:y<0}? Type only the number.</p>
+      <ol class="ladder"><li>The critical values are {m:-3}, {m:-1}, 2 and 4. For large {m:x} the curve is positive.</li><li>List the whole numbers in each negative part.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You counted the end values {m:x=-3} and {m:x=2}, where {m:y=0}. Zero is not less than zero. The negative parts are {m:-3<x<-1}, with {m:-2}, and {m:2<x<4}, with 3, which is 2 numbers.</li>
+      </ul>
+      <div class="solution">
+        <p>The signs, from the right, are positive for {m:x>4}, negative for {m:2<x<4}, positive for {m:-1<x<2}, negative for {m:-3<x<-1} and positive for {m:x<-3}. The whole numbers with {m:y<0} are {m:-2} and 3.</p>
+        <ul class="markscheme"><li><b>M1</b> for the negative parts {m:-3<x<-1} and {m:2<x<4}</li><li><b>A1</b> for 2 whole numbers</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>The curve {m:C} has equation {m:y=frac(2x^2+x-6, x-1)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:y=2x+3-frac(3, x-1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply out {m:(2x+3)(x-1)}.</li><li>Compare it with {m:2x^2+x-6}.</li></ol>
+      <div class="solution">
+        <p>{m:(2x+3)(x-1)=2x^2+x-3}, so {m:2x^2+x-6=(2x+3)(x-1)-3}. Dividing by {m:x-1}: {m:y=2x+3-frac(3, x-1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(2x+3)(x-1)=2x^2+x-3}</li><li><b>M1</b> for {m:2x^2+x-6=(2x+3)(x-1)-3}</li><li><b>A1</b> for dividing by {m:x-1} to give the result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="y=2x+3;2x+3;3+2x;y=3+2x" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Write down the equation of the sloping asymptote of {m:C}. Type it like <span class="typed">y=2x-1</span>.</p>
+      <ol class="ladder"><li>Use the form in part (a).</li><li>The fraction {m:frac(3, x-1)} gets close to zero for large {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="y=2x-3;2x-3;-3+2x;y=-3+2x">The {m:-3} belongs to the remainder fraction, {m:-frac(3, x-1)}, which tends to zero. It is not part of the line. The line is {m:y=2x+3}.</li>
+      </ul>
+      <div class="solution">
+        <p>As {m:x} grows, {m:frac(3, x-1)} tends to 0, so {m:y} gets close to {m:2x+3}. The sloping asymptote is {m:y=2x+3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for saying that {m:frac(3, x-1)} tends to 0</li><li><b>A1</b> for {m:y=2x+3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2, 1.5;1.5, -2;-2 or 1.5;1.5 or -2;-2 and 1.5;1.5 and -2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the {m:x}-coordinates of the points where {m:C} meets the {m:x}-axis. Type them like <span class="typed">-4 or 7</span>, using a decimal.</p>
+      <ol class="ladder"><li>The numerator is zero: {m:2x^2+x-6=0}.</li><li>Factorise: {m:(2x-3)(x+2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, -2;-2, 3;3 or -2;-2 or 3;-2 and 3;3 and -2">You took the 3 from the bracket {m:(2x-3)} as the root. {m:2x-3=0} gives {m:x=1.5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2x^2+x-6=(2x-3)(x+2)=0} gives {m:x=1.5} and {m:x=-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for factorising or solving {m:2x^2+x-6=0}</li><li><b>A1</b> for {m:x=-2} and {m:x=1.5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:C} never meets its sloping asymptote. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The curve is on the line where {m:y-(2x+3)=0}.</li><li>What is {m:y-(2x+3)} from part (a)?</li></ol>
+      <div class="solution">
+        <p>{m:y-(2x+3)=-frac(3, x-1)}. A fraction with numerator {m:-3} is never zero, so {m:y} is never equal to {m:2x+3}. The curve never meets its sloping asymptote.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y-(2x+3)=-frac(3, x-1)}</li><li><b>M1</b> for saying that a fraction with a non-zero numerator is never zero</li><li><b>A1</b> for the conclusion</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>The curve {m:C} has equation {m:y=frac(x^2-2x+26, x-1)}, and {m:k} is a number.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the {m:x}-coordinates of the points where the line {m:y=k} meets {m:C} satisfy {m:x^2-(k+2)x+(k+26)=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:frac(x^2-2x+26, x-1)=k}.</li><li>Multiply by {m:x-1} and collect the terms.</li></ol>
+      <div class="solution">
+        <p>{m:x^2-2x+26=k(x-1)=k x-k}. Moving everything to the left: {m:x^2-2x-k x+26+k=0}, which is {m:x^2-(k+2)x+(k+26)=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^2-2x+26=k(x-1)}</li><li><b>M1</b> for collecting all the terms on one side</li><li><b>A1</b> for {m:x^2-(k+2)x+(k+26)=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="y&lt;=-10 or y&gt;=10;y&gt;=10 or y&lt;=-10" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the range of {m:C}. Type it like <span class="typed">y&lt;=-1 or y&gt;=3</span>.</p>
+      <ol class="ladder"><li>The equation in part (a) needs a real solution, so its discriminant is at least zero.</li><li>The discriminant is {m:(k+2)^2-4(k+26)=k^2-100}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10&lt;=y&lt;=10;y&gt;=-10 and y&lt;=10">That is the gap, where the discriminant {m:k^2-100} is negative and there are no solutions. The range is where it is at least zero, {m:k^2>=100}, which gives {m:k<=-10} or {m:k>=10}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(k+2)^2-4(k+26)=k^2+4k+4-4k-104=k^2-100>=0}, so {m:k<=-10} or {m:k>=10}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the discriminant {m:(k+2)^2-4(k+26)}</li><li><b>A1</b> for {m:k^2-100}</li><li><b>A1</b> for {m:y<=-10} or {m:y>=10}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-4, 6;6, -4;-4 or 6;6 or -4;-4 and 6;6 and -4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the {m:x}-coordinates of the turning points of {m:C}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>At each end of the range the equation in part (a) has a repeated root, {m:x=frac(k+2, 2)}.</li><li>Use {m:k=10} and {m:k=-10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10, -10;-10, 10;10 or -10;-10 or 10;-10 and 10;10 and -10">Those are the {m:y}-coordinates of the turning points. The repeated root is {m:x=frac(k+2, 2)}, which gives {m:x=6} for {m:k=10} and {m:x=-4} for {m:k=-10}.</li>
+      </ul>
+      <div class="solution">
+        <p>For {m:k=10}: {m:x=frac(12, 2)=6}. For {m:k=-10}: {m:x=frac(-8, 2)=-4}. Check: at {m:x=6}, {m:y=frac(36-12+26, 5)=10}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the repeated root {m:x=frac(k+2, 2)}</li><li><b>A1</b> for {m:x=-4} and {m:x=6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] How many points does the line {m:y=12} have in common with {m:C}? Type only the number.</p>
+      <ol class="ladder"><li>Put {m:k=12} into the discriminant {m:k^2-100}.</li><li>Is it positive, zero or negative?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You decided that {m:12} is in the gap. The gap is {m:-10<y<10}, and {m:12>10}, so it is in the range. The discriminant is {m:144-100=44}, which is positive.</li>
+        <li data-if="1">One point happens only at the turning values {m:y=10} and {m:y=-10}. At {m:y=12} the discriminant is {m:44}, which is positive, so there are 2 points.</li>
+      </ul>
+      <div class="solution">
+        <p>The discriminant is {m:12^2-100=44>0}, so the equation has 2 real solutions and the line meets {m:C} at 2 points.</p>
+        <ul class="markscheme"><li><b>M1</b> for the discriminant {m:12^2-100=44}</li><li><b>A1</b> for 2, because it is positive</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a zero of the denominator gives an asymptote.</b> Close to such a value the denominator is a very small number and the numerator is not, so the fraction is very large, and positive or negative depending on the side. Dividing by a number close to zero makes a number far from zero.</li>
+      <li><b>Why a common factor gives a hole.</b> A factor in both the numerator and the denominator cancels, so the fraction is the simpler one at every value except where that factor is zero. At that one value the original fraction is {m:frac(0, 0)}, which is undefined, so one point is missing.</li>
+      <li><b>Why the horizontal asymptote depends on the degrees.</b> For large {m:x} the term of highest degree is so much bigger than the others that it decides the size. The fraction then behaves like a ratio of the highest terms: a constant if the degrees are equal, and close to zero if the denominator has the higher degree.</li>
+      <li><b>Why dividing gives the sloping asymptote.</b> Writing the fraction as a quotient plus a remainder fraction splits it into a straight line and a part that tends to zero. For large {m:x} only the line is left.</li>
+      <li><b>Why a curve can cross a horizontal asymptote.</b> An asymptote describes what happens as {m:x} gets very large, not what happens nearby. Nothing stops the curve from meeting the line in the middle, and the equation for that is found by setting {m:y} equal to its value.</li>
+      <li><b>Why the discriminant gives the range.</b> A value {m:k} is in the range when some real {m:x} gives {m:y=k}. That equation is a quadratic in {m:x} for each {m:k}, and a quadratic has a real solution exactly when its discriminant is at least zero. The ends of the range have a repeated root, which is where the line {m:y=k} just touches the curve, at a turning point.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Finding the asymptote from the numerator, or the intercept from the denominator. The denominator gives vertical asymptotes, and the numerator gives {m:x}-intercepts.</li>
+      <li>Treating a root of both the numerator and the denominator as an asymptote. It is a hole: cancel first and then find the height of the missing point.</li>
+      <li>Saying that a curve cannot cross its horizontal asymptote. It can, and the crossing is found by setting {m:y} equal to the asymptote.</li>
+      <li>Losing a sign when reading a root from a bracket, such as {m:(x+5)} giving {m:x=5}.</li>
+      <li>Taking the constant of the numerator as part of the sloping asymptote instead of dividing properly.</li>
+      <li>Forgetting that a squared factor makes the curve touch the axis, and does not change the sign.</li>
+      <li>Giving the gap in the range instead of the outer parts when the discriminant inequality is {m:k^2>=} a number, and forgetting the case where the coefficient of {m:x^2} is zero.</li>
+      <li>Including an asymptote or a hole in the solution of an inequality, or leaving out a point on the axis when the inequality has <em>or equal to</em>.</li>
+      <li>Rounding in the middle of a decimal answer. Keep the full calculator value until the last line.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="rational-graphs">
+      <li><label><input type="checkbox"> find the vertical asymptotes, horizontal asymptote and intercepts of a linear-over-linear curve and sketch it</label></li>
+      <li><label><input type="checkbox"> sketch a quadratic-over-quadratic curve with three pieces, a squared factor, a hole or no vertical asymptote, and find where it crosses its horizontal asymptote</label></li>
+      <li><label><input type="checkbox"> divide to find a sloping asymptote, and say which side of it the curve lies on</label></li>
+      <li><label><input type="checkbox"> find the range of a rational function using the discriminant of {m:y=k}, and the turning points from the repeated root</label></li>
+      <li><label><input type="checkbox"> read the solution of an inequality from a sketch, leaving out asymptotes and holes</label></li>
+      <li><label><input type="checkbox"> build an equation from its asymptotes and intercepts, and prove a result about a rational curve</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
