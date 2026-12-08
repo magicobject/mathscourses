@@ -215,9 +215,9 @@ number('{m:x^2-8x=(x-4)^2-k}', () => bisect((k) => (0 - 4) ** 2 - k, 0, 100), { 
 // lesson 1
 number('The parabola {m:y^2=20x} has the form', () => 1 * 20 / 4, { 20: () => 20, 10: () => 20 / 2 }, HEADINGS.standard);
 number('Find the distance between the two {m:x}-intercepts', () => { const [low, high] = xRootsAt(ellipseF(36, 16), 0); return high - low; }, { 6: () => 6, 36: () => 36 }, HEADINGS.standard);
-number('meets the positive {m:x}-axis at {m:(p, 0)}', () => Math.max(...xRootsAt((x, y) => 4 * x * x + 49 * y * y - 196, 0)), { 49: () => 49, 2: () => Math.max(...yRootsAt((x, y) => 4 * x * x + 49 * y * y - 196, 0)) }, HEADINGS.standard);
+number('meets the positive {m:x}-axis at {m:(h, 0)}', () => Math.max(...xRootsAt((x, y) => 4 * x * x + 49 * y * y - 196, 0)), { 49: () => 49, 2: () => Math.max(...yRootsAt((x, y) => 4 * x * x + 49 * y * y - 196, 0)) }, HEADINGS.standard);
 number('has an asymptote with a positive gradient', () => asymptoteGradient(hyperbolaF(36, 25)), { '6/5': () => 6 / 5, '25/36': () => 25 / 36 }, HEADINGS.standard);
-number('has a vertex at {m:(p, 0)}', () => Math.max(...xRootsAt(hyperbolaF(9, 49), 0)), { 9: () => 9, 7: () => 7 }, HEADINGS.standard);
+number('has a vertex at {m:(h, 0)}', () => Math.max(...xRootsAt(hyperbolaF(9, 49), 0)), { 9: () => 9, 7: () => 7 }, HEADINGS.standard);
 number('The curve {m:x y=12}', () => bisect((k) => rectangularF(12)(3, k), 0, 1000), { 36: () => 3 * 12, 9: () => 12 - 3 }, HEADINGS.standard);
 number('The parabola {m:y^2=18x}', () => Math.max(...yRootsAt(parabolaF(18), 2)), { 36: () => 18 * 2 }, HEADINGS.standard);
 number('How many times does the hyperbola', () => yRootsAt(hyperbolaF(16, 9), 0).length, { 2: () => yRootsAt(ellipseF(16, 9), 0).length }, HEADINGS.standard);
