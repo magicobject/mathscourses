@@ -1,0 +1,1372 @@
+<main class="book strand-fp-calculus" data-calc="scientific" data-book-page="topic" data-topic="arc-length-surface-area">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Calculus &middot; Part 3 &middot; Extension</span>
+      <h1>Arc length and surface area of revolution</h1>
+      <p class="lead">How long is a curve? Cut it into tiny pieces so short that each is almost straight. A piece that goes {m:dx} across and {m:dy} up has length {m:ds=sqrt(dx^2+dy^2)} by Pythagoras, and adding up all the pieces is an integral. That one idea gives the <b>arc length</b> of a curve written as {m:y=f(x)}, as parametric equations, or in polar coordinates. Spin the curve about an axis and each tiny piece sweeps out a thin band, a ring of circumference {m:2 pi y} and width {m:ds}, so the <b>surface area of revolution</b> is {m:2 pi int() y ds}. The hard part is rarely the idea. It is that the expression under the square root has to be simplified, often because it is a perfect square, before it can be integrated. This page builds both formulas, shows when the square root disappears, and uses a hyperbolic substitution when it does not.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that give a curve and ask for its length or for the area of the surface it sweeps out, usually after a &ldquo;show that&rdquo; step that turns the square root into a perfect square.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Arc length and surface area of revolution</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topics <a href="volumes-of-revolution.html">Volumes of revolution</a>, <a href="hyperbolic-calculus.html">Calculus of hyperbolic functions</a> and <a href="polar-area.html">Area in polar coordinates</a>. You need to spin a region about an axis and add up thin slices, to integrate with hyperbolic functions (including {m:int() cosh^2(x) dx}), and to work with {m:r} and {m:theta} in polar coordinates. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-arc-length-of-a-cartesian-curve">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Arc length and the surface area of a solid of revolution appear in some Further Maths specifications as compulsory content and in others as an option or an extension, so check your own specification before you decide whether you need them. Boards also differ over which forms of the curve they set: Cartesian, parametric or polar. Where they are set, a question usually asks you to show that the expression under the root is a perfect square, and then to integrate it.</p>
+    <p><b>Names.</b> A small piece of the curve has length {m:ds}. The whole arc length is written {m:s}, and the surface area is written {m:S}. The curve is spun through a full turn, {m:2 pi}, unless a question says otherwise. When a curve is spun about the {m:x}-axis, the distance of a point from the axis is {m:y}. When it is spun about the {m:y}-axis, the distance is {m:x}. Lengths of arcs are in the same unit as the axes, and areas in its square.</p>
+    <p><b>Calculator or by hand?</b> The integrals are done by hand. Most answers on this page are exact fractions, or a multiple of {m:pi} where you type the multiplier. Use a calculator only for a decimal answer, and keep the exact form until the last line.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>A decimal answer says how many decimal places. Use the full calculator value until the last step, then round once.</li>
+        <li>Where a surface area comes out as a multiple of {m:pi}, the question says so, like &ldquo;{m:S=k pi}&rdquo;, and you type only the number {m:k}.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:y=x^(3/2)}. Find the value of {m:frac(dy, dx)} when {m:x=4}. Type only the number.</p>
+      <ol class="ladder"><li>Bring the power down in front, then lower the power by one.</li><li>{m:frac(dy, dx)=frac(3, 2)x^(1/2)}. Then put in {m:x=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left out the {m:frac(3, 2)} that comes down in front, so you found {m:x^(1/2)=2}. With it, the gradient is {m:frac(3, 2)*2=3}.</li>
+        <li data-if="8">That is the value of {m:y} itself, {m:4^(3/2)=8}. A gradient needs the derivative, {m:frac(3, 2)x^(1/2)}, which is 3 at {m:x=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(3, 2)x^(1/2)}, which is {m:frac(3, 2)*2=3} when {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">Work out {m:int(0, ln 2) cosh(x) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The integral of {m:cosh(x)} is {m:sinh(x)}.</li><li>{m:sinh(ln 2)=frac(e^(ln 2)-e^(-ln 2), 2)}, and {m:e^(ln 2)=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/4">That is {m:cosh(ln 2)=frac(5, 4)}, the value of the function. You have to integrate first: the integral is {m:sinh(ln 2)=frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:[sinh(x)]_0^(ln 2)=frac(2-frac(1, 2), 2)-0=frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4} is spun about the {m:x}-axis. Its volume is {m:V=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:V=pi int(a, b) y^2 dx}. What is {m:y^2}?</li><li>{m:y^2=x}, so {m:V=pi int(0, 4) x dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You integrated {m:x} as {m:x^2}, with no {m:frac(1, 2)}. The integral is {m:[frac(x^2, 2)]_0^4=8}, not {m:16}.</li>
+        <li data-if="16/3">You forgot to square {m:y}, so you integrated {m:sqrt(x)} and got {m:frac(2, 3)*8=frac(16, 3)}. The volume formula uses {m:y^2=x}, which gives {m:8}.</li>
+      </ul>
+      <div class="solution"><p>{m:V=pi int(0, 4) x dx=pi[frac(x^2, 2)]_0^4=8 pi}, so {m:k=8}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Work out {m:(x+frac(1, 4x))^2-(x-frac(1, 4x))^2}. Type only the number.</p>
+      <ol class="ladder"><li>Expand each bracket. The squares are the same in both.</li><li>The middle term of the first is {m:+2*x*frac(1, 4x)}, and of the second {m:-2*x*frac(1, 4x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You used only one middle term, {m:2*x*frac(1, 4x)=frac(1, 2)}. The first bracket has {m:+frac(1, 2)} and the second has {m:-frac(1, 2)}, so subtracting gives {m:frac(1, 2)+frac(1, 2)=1}.</li>
+        <li data-if="0">You cancelled everything, but only the squares cancel. The middle terms {m:+frac(1, 2)} and {m:-frac(1, 2)} do not: subtracting gives {m:frac(1, 2)+frac(1, 2)=1}, not 0.</li>
+      </ul>
+      <div class="solution"><p>The squares cancel. The middle terms give {m:frac(1, 2)-(-frac(1, 2))=1}. So the answer is 1, and this is why {m:1+(x-frac(1, 4x))^2=(x+frac(1, 4x))^2}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The curve {m:r=2} is drawn for {m:0<=theta<=frac(pi, 2)}. The area it encloses with the pole is {m:A=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:A=frac(1, 2)int(alpha, beta) r^2 d theta}.</li><li>{m:r^2=4}, and the angle runs through {m:frac(pi, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left out the {m:frac(1, 2)} in the area formula. {m:int(0, pi/2) 4 d theta=2 pi}, and half of that is {m:pi}, so {m:k=1}, not 2.</li>
+      </ul>
+      <div class="solution"><p>{m:A=frac(1, 2)int(0, pi/2) 4 d theta=frac(1, 2)*4*frac(pi, 2)=pi}, so {m:k=1}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Arc length of a Cartesian curve</h2>
+    <p>Mark points on a curve and join them with straight chords. The total length of the chords is a little less than the length of the curve, and the more points you use, the closer it gets. In the limit each chord is a tiny piece {m:ds} of the curve. It goes {m:dx} across and {m:dy} up, so by Pythagoras {m:ds^2=dx^2+dy^2}. Factor out {m:dx^2} and the piece becomes {m:ds=sqrt(1+(frac(dy, dx))^2) dx}. Adding up the pieces from {m:x=a} to {m:x=b} gives an integral.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the length of the curve {m:y=f(x)} from {m:x=a} to {m:x=b} is {m:s=int(a, b) sqrt(1+(frac(dy, dx))^2) dx}. If the curve is given as {m:x=g(y)}, swap the roles: {m:s=int(c, d) sqrt(1+(frac(dx, dy))^2) dy}, with limits that are values of {m:y}. The integral can be done by hand only when {m:1+(frac(dy, dx))^2} simplifies, most often because it is a <b>perfect square</b>. Work out {m:frac(dy, dx)}, square it, add 1, and look for a square. If the curve has a form such as {m:y=frac(x^3, 6)+frac(1, 2x)}, put the sum over a common denominator: the numerator is then a perfect square too.</p>
+    </div>
+    <figure class="figure-lg">{fig:arc-length-surface-area-chords}<figcaption>The curve {m:y=frac(x^3, 6)+frac(1, 2x)} from {m:x=1} to {m:x=2}, with four straight chords joining the marked points. The chords add up to about 1.412. The exact length of the curve is {m:frac(17, 12)}, about 1.417.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a straight line, as a check</h3>
+      <p>Find the length of {m:y=2x+1} from {m:x=0} to {m:x=3}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=2}, so {m:1+(frac(dy, dx))^2=5}.</li>
+        <li>{m:s=int(0, 3) sqrt(5) dx=3 sqrt(5)}.</li>
+        <li>Check by Pythagoras: the line goes 3 across and 6 up, and {m:sqrt(3^2+6^2)=sqrt(45)=3 sqrt(5)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the formula comes from</h3>
+      <p>Show that a small piece of a curve has length {m:ds=sqrt(1+(frac(dy, dx))^2) dx}.</p>
+      <ol class="steps">
+        <li>The piece is almost straight. It goes {m:dx} across and {m:dy} up, so {m:ds^2=dx^2+dy^2}.</li>
+        <li>Take out {m:dx^2}: {m:ds^2=(1+(frac(dy, dx))^2) dx^2}.</li>
+        <li>Take the square root: {m:ds=sqrt(1+(frac(dy, dx))^2) dx}. Then add up the pieces.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power with a neat root</h3>
+      <p>Find the length of {m:y=frac(2, 3)x^(3/2)} from {m:x=0} to {m:x=8}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=x^(1/2)}, so {m:1+(frac(dy, dx))^2=1+x}.</li>
+        <li>{m:s=int(0, 8) (1+x)^(1/2) dx=[frac(2, 3)(1+x)^(3/2)]_0^8}.</li>
+        <li>{m:s=frac(2, 3)(27-1)=frac(52, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a perfect square</h3>
+      <p>Find the length of {m:y=frac(x^3, 6)+frac(1, 2x)} from {m:x=1} to {m:x=2}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=frac(x^2, 2)-frac(1, 2x^2)}.</li>
+        <li>Square it: {m:(frac(dy, dx))^2=frac(x^4, 4)-frac(1, 2)+frac(1, 4x^4)}.</li>
+        <li>Add 1: {m:1+(frac(dy, dx))^2=frac(x^4, 4)+frac(1, 2)+frac(1, 4x^4)=(frac(x^2, 2)+frac(1, 2x^2))^2}.</li>
+        <li>So {m:s=int(1, 2)(frac(x^2, 2)+frac(1, 2x^2)) dx=[frac(x^3, 6)-frac(1, 2x)]_1^2}.</li>
+        <li>{m:s=(frac(4, 3)-frac(1, 4))-(frac(1, 6)-frac(1, 2))=frac(13, 12)+frac(1, 3)=frac(17, 12)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a perfect square with a bracket</h3>
+      <p>Find the length of {m:y=frac(1, 3)(x^2+2)^(3/2)} from {m:x=0} to {m:x=3}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=x(x^2+2)^(1/2)}, so {m:(frac(dy, dx))^2=x^2(x^2+2)=x^4+2x^2}.</li>
+        <li>{m:1+(frac(dy, dx))^2=x^4+2x^2+1=(x^2+1)^2}.</li>
+        <li>{m:s=int(0, 3)(x^2+1) dx=[frac(x^3, 3)+x]_0^3=9+3=12}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the hanging chain</h3>
+      <p>Find the length of {m:y=cosh(x)} from {m:x=0} to {m:x=ln 3}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=sinh(x)}, so {m:1+(frac(dy, dx))^2=1+sinh^2(x)=cosh^2(x)}.</li>
+        <li>{m:s=int(0, ln 3) cosh(x) dx=[sinh(x)]_0^(ln 3)}.</li>
+        <li>{m:sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(4, 3)}, so {m:s=frac(4, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve given as x in terms of y</h3>
+      <p>Find the length of {m:x=frac(y^3, 3)+frac(1, 4y)} from {m:y=1} to {m:y=2}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dy)=y^2-frac(1, 4y^2)}, so {m:1+(frac(dx, dy))^2=(y^2+frac(1, 4y^2))^2}.</li>
+        <li>{m:s=int(1, 2)(y^2+frac(1, 4y^2)) dy=[frac(y^3, 3)-frac(1, 4y)]_1^2}.</li>
+        <li>{m:s=(frac(8, 3)-frac(1, 8))-(frac(1, 3)-frac(1, 4))=frac(61, 24)-frac(2, 24)=frac(59, 24)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the root is not a perfect square</h3>
+      <p>Find the length of {m:y=frac(x^2, 2)} from {m:x=0} to {m:x=2}. Give your answer to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=x}, so {m:s=int(0, 2) sqrt(1+x^2) dx}. The root does not simplify.</li>
+        <li>Put {m:x=sinh(u)}. Then {m:dx=cosh(u) du} and {m:sqrt(1+x^2)=sqrt(1+sinh^2(u))=cosh(u)}.</li>
+        <li>The integral becomes {m:int() cosh^2(u) du=frac(1, 2)(u+sinh(u)cosh(u))}.</li>
+        <li>The limits: {m:x=0} gives {m:u=0}. {m:x=2} gives {m:sinh(u)=2}, so {m:u=sinh^(-1)(2)=ln(2+sqrt(5))} and {m:cosh(u)=sqrt(5)}.</li>
+        <li>{m:s=frac(1, 2)(ln(2+sqrt(5))+2 sqrt(5))=frac(1, 2)(1.4436+4.4721)=2.958}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the length of {m:y=frac(2, 3)(x-1)^(3/2)} from {m:x=1} to {m:x=4}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=(x-1)^(1/2)}, so {m:1+(frac(dy, dx))^2=x}. Then {m:s=int(1, 4) x^(1/2) dx=[frac(2, 3)x^(3/2)]_1^4}.</li>
+        <li>{m:4^(3/2)=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>{m:s=frac(2, 3)(8-1)=frac(2, 3)*}<span class="blank" data-answers="7">___</span>. So {m:s=frac(14, 3)}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4^(3/2)=8} and {m:8-1=7}, so {m:s=frac(2, 3)*7=frac(14, 3)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: arc length of a Cartesian curve</h2>
+    <div class="q" data-answers="12.649" data-mode="value">
+      <p class="qtext">The line {m:y=3x-2} runs from {m:x=1} to {m:x=5}. Find its length to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=3}, so {m:1+(frac(dy, dx))^2=10}.</li><li>{m:s=int(1, 5) sqrt(10) dx=4 sqrt(10)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You left the 1 out of {m:1+(frac(dy, dx))^2}, so the root was {m:sqrt(9)=3} and {m:s=3*4=12}. With the 1 it is {m:sqrt(10)}, and {m:s=4 sqrt(10)=12.649}.</li>
+        <li data-if="40">You left out the square root: {m:(1+9)*4=40}. The integrand is {m:sqrt(1+9)=sqrt(10)}, so the length is {m:4 sqrt(10)=12.649}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(1, 5) sqrt(10) dx=4 sqrt(10)=12.649}. Check: 4 across and 12 up, and {m:sqrt(16+144)=sqrt(160)=12.649}.</p></div>
+    </div>
+    <div class="q" data-answers="38/3" data-mode="value">
+      <p class="qtext">Find the length of {m:y=frac(2, 3)(1+x)^(3/2)} from {m:x=2} to {m:x=7}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=(1+x)^(1/2)}, so {m:1+(frac(dy, dx))^2=2+x}.</li><li>{m:int() (2+x)^(1/2) dx=frac(2, 3)(2+x)^(3/2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">You forgot the {m:frac(2, 3)} when integrating. {m:[frac(2, 3)(2+x)^(3/2)]_2^7=frac(2, 3)(27-8)}, which is {m:frac(2, 3)*19=frac(38, 3)}, not 19.</li>
+        <li data-if="57/2">You used {m:frac(3, 2)} in place of {m:frac(2, 3)}. Raising the power gives {m:frac(3, 2)}, so you divide by it, which is the same as multiplying by {m:frac(2, 3)}: {m:frac(2, 3)*19=frac(38, 3)}, not {m:frac(3, 2)*19=frac(57, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=[frac(2, 3)(2+x)^(3/2)]_2^7=frac(2, 3)(27-8)=frac(38, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4.443" data-mode="value">
+      <p class="qtext">Find the length of {m:y=frac(x^2, 4)-frac(1, 2)ln x} from {m:x=1} to {m:x=4}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=frac(x, 2)-frac(1, 2x)}, and {m:1+(frac(dy, dx))^2=(frac(x, 2)+frac(1, 2x))^2}.</li><li>{m:s=int(1, 4)(frac(x, 2)+frac(1, 2x)) dx=[frac(x^2, 4)+frac(1, 2)ln x]_1^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.75">You left out the logarithm. The integral of {m:frac(1, 2x)} is {m:frac(1, 2)ln x}, which is {m:frac(1, 2)ln 4=0.693} between the limits. The square part gives {m:3.75}, so the length is {m:3.75+0.693=4.443}.</li>
+        <li data-if="5.136">You integrated {m:frac(1, 2x)} as {m:ln x}, with no {m:frac(1, 2)}. Between the limits the term is {m:frac(1, 2)ln 4=0.693}, not {m:ln 4=1.386}, so the length is {m:3.75+0.693=4.443}, not 5.136.</li>
+      </ul>
+      <div class="solution"><p>{m:s=(4+frac(1, 2)ln 4)-(frac(1, 4)+0)=frac(15, 4)+ln 2=4.443}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which integral gives the length of {m:y=x^3} from {m:x=0} to {m:x=2}?</p>
+      <ul class="options">
+        <li data-correct>{m:int(0, 2) sqrt(1+9x^4) dx}</li>
+        <li data-why="This puts y inside the root where the gradient belongs. The formula uses the derivative of y, which is 3 times x squared, and then squares it.">{m:int(0, 2) sqrt(1+x^6) dx}</li>
+        <li data-why="This takes the gradient 3 times x squared but forgets to square it, so the root has 3 times x squared in place of 9 times x to the fourth.">{m:int(0, 2) sqrt(1+3x^2) dx}</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:frac(dy, dx)} first.</li><li>The formula is {m:sqrt(1+(frac(dy, dx))^2)}. What is {m:(3x^2)^2}?</li></ol>
+      <div class="solution"><p>{m:frac(dy, dx)=3x^2}, so {m:(frac(dy, dx))^2=9x^4} and the integrand is {m:sqrt(1+9x^4)}.</p></div>
+    </div>
+    <div class="q" data-answers="8/3" data-mode="value">
+      <p class="qtext">Find the length of {m:y=2cosh(frac(x, 2))} from {m:x=0} to {m:x=2 ln 3}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=sinh(frac(x, 2))}, and {m:1+sinh^2=cosh^2}.</li><li>{m:int() cosh(frac(x, 2)) dx=2 sinh(frac(x, 2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">You integrated {m:cosh(frac(x, 2))} as {m:sinh(frac(x, 2))}, missing the factor 2 that the chain rule puts back. That gives {m:sinh(ln 3)=frac(4, 3)}. With the 2 it is {m:2*frac(4, 3)=frac(8, 3)}.</li>
+        <li data-if="10/3">You integrated {m:cosh} as {m:cosh}. The integral of {m:cosh(frac(x, 2))} is {m:2 sinh(frac(x, 2))}, so the value is {m:2 sinh(ln 3)=frac(8, 3)}, not {m:2 cosh(ln 3)=frac(10, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=[2 sinh(frac(x, 2))]_0^(2 ln 3)=2 sinh(ln 3)=2*frac(4, 3)=frac(8, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="112/3" data-mode="value">
+      <p class="qtext">Find the length of {m:x=frac(2, 3)y^(3/2)} from {m:y=3} to {m:y=15}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The curve is given as {m:x} in terms of {m:y}, so use {m:frac(dx, dy)}.</li><li>{m:frac(dx, dy)=y^(1/2)}, so the integrand is {m:sqrt(1+y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="56">You forgot the {m:frac(2, 3)}, so you found {m:64-8=56}. The integral {m:int() (1+y)^(1/2) dy} is {m:frac(2, 3)(1+y)^(3/2)}, which gives {m:frac(2, 3)*56=frac(112, 3)}.</li>
+        <li data-if="104/3">You multiplied only the first term by {m:frac(2, 3)}, so {m:frac(2, 3)*64-8=frac(104, 3)}. The {m:frac(2, 3)} multiplies the whole bracket, {m:frac(2, 3)(64-8)=frac(112, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=[frac(2, 3)(1+y)^(3/2)]_3^15=frac(2, 3)(64-8)=frac(112, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2.134" data-mode="value">
+      <p class="qtext">Find the length of {m:y=frac(x^2, 2)} from {m:x=0} to {m:x=1.6}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:s=int(0, 1.6) sqrt(1+x^2) dx}. Use {m:x=sinh(u)}.</li><li>{m:s=frac(1, 2)[x sqrt(1+x^2)+sinh^(-1)(x)]_0^(1.6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.965">You dropped the square root and integrated {m:1+x^2}, which gives {m:1.6+1.365=2.965}. The root matters: the integrand is {m:sqrt(1+x^2)}, and the length is {m:2.134}.</li>
+        <li data-if="1.887">That is the height of the integrand at {m:x=1.6}, {m:sqrt(1+2.56)=1.887}. An integral adds up the whole curve, so integrate first: {m:s=frac(1, 2)(3.0189+1.2490)=2.134}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=frac(1, 2)(1.6 sqrt(3.56)+sinh^(-1)(1.6))=frac(1, 2)(3.0189+1.2490)=2.134}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">For a curve, {m:1+(frac(dy, dx))^2=(2x+1)^2}, with {m:x>=0}. Find its length from {m:x=0} to {m:x=2}. Type only the number.</p>
+      <ol class="ladder"><li>The square root of a square is the thing squared, {m:2x+1}, because it is positive.</li><li>{m:s=int(0, 2)(2x+1) dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="62/3">You left out the square root, so you integrated {m:(2x+1)^2} and got {m:frac(1, 6)(125-1)=frac(62, 3)}. The integrand is the root, {m:2x+1}, which gives {m:[x^2+x]_0^2=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, 2)(2x+1) dx=[x^2+x]_0^2=4+2=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is there a {m:1} inside the square root in {m:sqrt(1+(frac(dy, dx))^2)}?</p>
+      <ul class="options">
+        <li data-correct>Pythagoras gives {m:ds^2=dx^2+dy^2}, then {m:dx^2} is taken out as a factor</li>
+        <li data-why="The curve can start anywhere, and a starting height does not add anything to its length. The 1 comes from the piece going across by dx, which is one unit of dx per dx.">It is the height of the curve at the start, which is added on to the length</li>
+        <li data-why="The integrand would be positive without it, because a square root is never negative. The 1 comes from the horizontal side of the small right-angled triangle.">It keeps the integrand positive, so a length is never negative</li>
+      </ul>
+      <ol class="ladder"><li>Draw the tiny triangle with sides {m:dx} and {m:dy}.</li><li>What do you get when you divide {m:dx^2+dy^2} by {m:dx^2}?</li></ol>
+      <div class="solution"><p>{m:ds^2=dx^2+dy^2=dx^2(1+(frac(dy, dx))^2)}. The 1 is the horizontal side of the triangle, written per {m:dx}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Arc length of a parametric curve</h2>
+    <p>If a curve is given by {m:x=x(t)} and {m:y=y(t)}, a small step in {m:t} moves the point {m:dx=frac(dx, dt) dt} across and {m:dy=frac(dy, dt) dt} up. Pythagoras on that tiny triangle gives {m:ds^2=dx^2+dy^2}, and taking out {m:dt^2} leaves a formula with no gradient in it at all. Think of {m:t} as time: the root is the <em>speed</em> of the point, and speed times time is distance.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a curve with parametric equations {m:x=x(t)}, {m:y=y(t)}, the length from {m:t=t_1} to {m:t=t_2} is {m:s=int(t_1, t_2) sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}. The limits are values of {m:t}. If a question gives limits as values of {m:x} or {m:y}, find the matching values of {m:t} first, and watch for a range of {m:t} (such as {m:t>=0}) that decides which one you want. Once again the sum of the two squares usually simplifies to a perfect square. The Cartesian formula is the special case {m:x=t}, {m:y=f(t)}.</p>
+    </div>
+    <figure class="figure-lg">{fig:arc-length-surface-area-cycloid}<figcaption>One arch of the cycloid {m:x=t-sin(t)}, {m:y=1-cos(t)}, for {m:0<=t<=2 pi}, the path of a point on the rim of a wheel of radius 1 as it rolls along the {m:x}-axis. The length of the arch is 8.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a straight line, as a check</h3>
+      <p>Find the length of the line {m:x=5t}, {m:y=12t} for {m:0<=t<=2}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=5} and {m:frac(dy, dt)=12}, so {m:(frac(dx, dt))^2+(frac(dy, dt))^2=25+144=169}.</li>
+        <li>The speed is {m:sqrt(169)=13}, so {m:s=int(0, 2) 13 dt=26}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a semicircle</h3>
+      <p>Find the length of {m:x=2cos(t)}, {m:y=2sin(t)} for {m:0<=t<=pi}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=-2sin(t)} and {m:frac(dy, dt)=2cos(t)}.</li>
+        <li>{m:(frac(dx, dt))^2+(frac(dy, dt))^2=4sin^2(t)+4cos^2(t)=4}, so the speed is 2.</li>
+        <li>{m:s=int(0, pi) 2 dt=2 pi}, half the circumference of a circle of radius 2.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a perfect square in t</h3>
+      <p>Find the length of {m:x=t^2}, {m:y=frac(t^3, 3)-t} for {m:0<=t<=3}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=2t} and {m:frac(dy, dt)=t^2-1}.</li>
+        <li>{m:(frac(dx, dt))^2+(frac(dy, dt))^2=4t^2+(t^2-1)^2=t^4+2t^2+1=(t^2+1)^2}.</li>
+        <li>{m:s=int(0, 3)(t^2+1) dt=[frac(t^3, 3)+t]_0^3=9+3=12}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: limits given as values of x</h3>
+      <p>The curve {m:x=t^2}, {m:y=frac(t^3, 3)-t} is taken for {m:t>=0}. Find the length of the arc from {m:x=4} to {m:x=16}.</p>
+      <ol class="steps">
+        <li>Since {m:t>=0}, {m:x=t^2} gives {m:t=sqrt(x)}. So {m:x=4} is {m:t=2} and {m:x=16} is {m:t=4}.</li>
+        <li>The speed is {m:t^2+1}, as in the last example.</li>
+        <li>{m:s=int(2, 4)(t^2+1) dt=[frac(t^3, 3)+t]_2^4=(frac(64, 3)+4)-(frac(8, 3)+2)=frac(62, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the cycloid</h3>
+      <p>Find the length of one arch of {m:x=t-sin(t)}, {m:y=1-cos(t)}, for {m:0<=t<=2 pi}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=1-cos(t)} and {m:frac(dy, dt)=sin(t)}.</li>
+        <li>{m:(1-cos(t))^2+sin^2(t)=2-2cos(t)}. Use {m:1-cos(t)=2sin^2(frac(t, 2))}, so this is {m:4sin^2(frac(t, 2))}.</li>
+        <li>On this range {m:sin(frac(t, 2))>=0}, so the speed is {m:2sin(frac(t, 2))}.</li>
+        <li>{m:s=int(0, 2 pi) 2sin(frac(t, 2)) dt=[-4cos(frac(t, 2))]_0^(2 pi)=4-(-4)=8}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a spiral</h3>
+      <p>Find the length of {m:x=e^t cos(t)}, {m:y=e^t sin(t)} for {m:0<=t<=ln 3}. Give the exact value, then 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=e^t(cos(t)-sin(t))} and {m:frac(dy, dt)=e^t(sin(t)+cos(t))}.</li>
+        <li>Square and add. The factor {m:e^(2t)} comes out, leaving {m:(cos(t)-sin(t))^2+(sin(t)+cos(t))^2}.</li>
+        <li>The two brackets expand to {m:2cos^2(t)+2sin^2(t)=2}, so the sum is {m:2e^(2t)}.</li>
+        <li>The speed is {m:sqrt(2)e^t}, so {m:s=int(0, ln 3) sqrt(2)e^t dt=sqrt(2)(3-1)=2 sqrt(2)=2.828}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: part of an astroid</h3>
+      <p>Find the length of {m:x=cos^3(t)}, {m:y=sin^3(t)} for {m:0<=t<=frac(pi, 2)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=-3cos^2(t)sin(t)} and {m:frac(dy, dt)=3sin^2(t)cos(t)}.</li>
+        <li>The sum of the squares is {m:9cos^2(t)sin^2(t)(cos^2(t)+sin^2(t))=9sin^2(t)cos^2(t)}.</li>
+        <li>On this range both sine and cosine are positive, so the speed is {m:3sin(t)cos(t)}.</li>
+        <li>{m:s=int(0, pi/2) 3sin(t)cos(t) dt=[frac(3, 2)sin^2(t)]_0^(pi/2)=frac(3, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the length of {m:x=3t}, {m:y=2t^(3/2)} for {m:0<=t<=3}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=3} and {m:frac(dy, dt)=3t^(1/2)}, so the sum of the squares is {m:9+9t=9(1+t)}, and the speed is {m:3(1+t)^(1/2)}.</li>
+        <li>{m:s=int(0, 3) 3(1+t)^(1/2) dt=[2(1+t)^(3/2)]_0^3}, and {m:4^(3/2)=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>{m:s=2(8-1)=}<span class="blank" data-answers="14">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4^(3/2)=8}, so {m:s=2(8-1)=14}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: arc length of a parametric curve</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Find the length of the line {m:x=4t}, {m:y=3t} for {m:0<=t<=2}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:frac(dx, dt)} and {m:frac(dy, dt)}.</li><li>The speed is {m:sqrt(16+9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You added the two rates, {m:4+3=7}, without squaring first, so {m:7*2=14}. The speed is {m:sqrt(4^2+3^2)=5}, so the length is {m:5*2=10}.</li>
+        <li data-if="50">You left out the square root: {m:(16+9)*2=50}. The speed is {m:sqrt(25)=5}, so the length is {m:5*2=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, 2) sqrt(16+9) dt=int(0, 2) 5 dt=10}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Find the length of {m:x=t^3-3t}, {m:y=3t^2} for {m:0<=t<=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(dx, dt)=3t^2-3} and {m:frac(dy, dt)=6t}. Square and add.</li><li>The sum is {m:9t^4+18t^2+9=9(t^2+1)^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14/3">You dropped the 3. The speed is {m:3(t^2+1)}, not {m:t^2+1}, so the length is {m:3*frac(14, 3)=14}, not {m:frac(14, 3)}.</li>
+        <li data-if="30">You integrated {m:t^2+1} as {m:t^3+t}, with no division by 3. The integral of {m:t^2} is {m:frac(t^3, 3)}, so {m:3(frac(8, 3)+2)=14}, not {m:3(8+2)=30}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, 2) 3(t^2+1) dt=3[frac(t^3, 3)+t]_0^2=3(frac(8, 3)+2)=14}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the length of {m:x=2(t-sin(t))}, {m:y=2(1-cos(t))} for {m:0<=t<=pi}. Type only the number.</p>
+      <ol class="ladder"><li>Square and add, then use {m:1-cos(t)=2sin^2(frac(t, 2))}.</li><li>The speed is {m:4sin(frac(t, 2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You integrated {m:sin(frac(t, 2))} as {m:-cos(frac(t, 2))}, missing the factor 2 from the chain rule. The integral is {m:-2cos(frac(t, 2))}, so {m:4*2=8}, not {m:4*1=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, pi) 4sin(frac(t, 2)) dt=[-8cos(frac(t, 2))]_0^pi=0-(-8)=8}.</p></div>
+    </div>
+    <div class="q" data-answers="16/3" data-mode="value">
+      <p class="qtext">Find the length of {m:x=frac(t^2, 2)}, {m:y=frac(t^3, 6)-frac(t, 2)} for {m:1<=t<=3}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dx, dt)=t} and {m:frac(dy, dt)=frac(t^2-1, 2)}.</li><li>The sum of the squares is {m:frac((t^2+1)^2, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32/3">You lost the {m:frac(1, 2)} in the speed, which is {m:frac(t^2+1, 2)}. Without it the integral is {m:[frac(t^3, 3)+t]_1^3=frac(32, 3)}, and half of that is {m:frac(16, 3)}.</li>
+        <li data-if="6">You left out the lower limit. The bracket {m:[frac(t^3, 3)+t]} is {m:12} at {m:t=3} and {m:frac(4, 3)} at {m:t=1}, so the length is {m:frac(1, 2)(12-frac(4, 3))=frac(16, 3)}, not {m:frac(1, 2)*12=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(1, 3) frac(t^2+1, 2) dt=frac(1, 2)[frac(t^3, 3)+t]_1^3=frac(1, 2)(12-frac(4, 3))=frac(16, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the length of {m:x=t^3}, {m:y=frac(3, 2)t^2} for {m:0<=t<=sqrt(3)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(dx, dt)=3t^2} and {m:frac(dy, dt)=3t}.</li><li>The speed is {m:3t sqrt(t^2+1)}. Use the substitution {m:u=t^2+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You forgot to take away the value at {m:t=0}. {m:[(1+t^2)^(3/2)]_0^(sqrt(3))=8-1=7}, not 8.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, sqrt(3)) 3t sqrt(1+t^2) dt=[(1+t^2)^(3/2)]_0^(sqrt(3))=8-1=7}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the length of {m:x=4cos^3(t)}, {m:y=4sin^3(t)} for {m:0<=t<=frac(pi, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>The speed is 4 times the speed of the curve with {m:cos^3} and {m:sin^3}, which is {m:3sin(t)cos(t)}.</li><li>{m:s=int(0, pi/2) 12sin(t)cos(t) dt}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You took {m:int() sin(t)cos(t) dt} as {m:sin^2(t)} instead of {m:frac(1, 2)sin^2(t)}. Between {m:0} and {m:frac(pi, 2)} the integral is {m:frac(1, 2)}, so {m:12*frac(1, 2)=6}, not {m:12*1=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=12[frac(1, 2)sin^2(t)]_0^(pi/2)=12*frac(1, 2)=6}.</p></div>
+    </div>
+    <div class="q" data-answers="3.899" data-mode="value">
+      <p class="qtext">Find the length of {m:x=t^2}, {m:y=2t} for {m:0<=t<=frac(3, 2)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The speed is {m:sqrt(4t^2+4)=2 sqrt(t^2+1)}.</li><li>Use {m:int() sqrt(1+t^2) dt=frac(1, 2)(t sqrt(1+t^2)+sinh^(-1)(t))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.25">You replaced {m:sqrt(t^2+1)} by {m:t+1}, which gives {m:2[frac(t^2, 2)+t]_0^(3/2)=5.25}. A root of a sum is not the sum of the roots: at {m:t=1.5} the root is {m:sqrt(3.25)=1.803}, not 2.5. The length is {m:3.899}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=2int(0, 1.5) sqrt(t^2+1) dt=[t sqrt(1+t^2)+sinh^(-1)(t)]_0^(1.5)}. This is {m:2.7042+1.1948=3.899}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression is the small length {m:ds} for a curve with parametric equations {m:x=x(t)}, {m:y=y(t)}?</p>
+      <ul class="options">
+        <li data-correct>{m:sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}</li>
+        <li data-why="This adds the two rates without squaring them first. Pythagoras adds the squares of the two sides, so each rate must be squared inside the root.">{m:sqrt(frac(dx, dt)+frac(dy, dt)) dt}</li>
+        <li data-why="The 1 belongs to the Cartesian formula, where the step across is dx itself. With both rates written in terms of t there is no extra 1 to add.">{m:sqrt(1+(frac(dx, dt))^2+(frac(dy, dt))^2) dt}</li>
+      </ul>
+      <ol class="ladder"><li>The step across is {m:frac(dx, dt) dt} and the step up is {m:frac(dy, dt) dt}.</li><li>Pythagoras: square both, add, take the root.</li></ol>
+      <div class="solution"><p>{m:ds^2=dx^2+dy^2=((frac(dx, dt))^2+(frac(dy, dt))^2)dt^2}, so {m:ds} is the root of the bracket times {m:dt}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:x=t^2}, {m:y=frac(t^3, 3)-t} is taken for {m:t>=0}. Which limits of {m:t} give the arc from {m:x=1} to {m:x=9}?</p>
+      <ul class="options">
+        <li data-correct>{m:t=1} to {m:t=3}</li>
+        <li data-why="This uses the x-values as if they were t-values. The limits of the integral must be values of t, and t is the square root of x, so x equal to 9 is t equal to 3.">{m:t=1} to {m:t=9}</li>
+        <li data-why="Taking t as minus 3 gives the same x but a point on a different part of the curve, and the question says t is not negative. The arc starts at t equal to 1.">{m:t=-3} to {m:t=3}</li>
+      </ul>
+      <ol class="ladder"><li>The limits are values of {m:t}, not {m:x}.</li><li>{m:x=t^2} with {m:t>=0}.</li></ol>
+      <div class="solution"><p>{m:t=sqrt(x)}, so {m:x=1} is {m:t=1} and {m:x=9} is {m:t=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Arc length in polar coordinates</h2>
+    <p>A point at {m:(r, theta)} that moves a tiny step {m:d theta} round the pole travels an arc of a small circle, of length {m:r d theta}, at right angles to the radius. If {m:r} changes by {m:dr} at the same time, that is a second step, along the radius. The two steps are at right angles, so Pythagoras gives {m:ds^2=dr^2+r^2 d theta^2}. Taking out {m:d theta^2} gives the polar formula.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for the curve {m:r=f(theta)}, the length from {m:theta=alpha} to {m:theta=beta} is {m:s=int(alpha, beta) sqrt(r^2+(frac(dr, d theta))^2) d theta}. Compare the area formula {m:A=frac(1, 2)int(alpha, beta) r^2 d theta}: the area has no root and a half, and the length has a root and no half. Watch the range of {m:theta}: when the simplified root is something like {m:4cos(frac(theta, 2))}, it is only the length element while it is positive, so a full turn may need splitting into pieces. A curve such as {m:r=3sec(theta)} is a straight line, which gives a good check.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle, as a check</h3>
+      <p>Find the length of {m:r=3} for {m:0<=theta<=2 pi}.</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=0}, so {m:r^2+(frac(dr, d theta))^2=9} and the root is 3.</li>
+        <li>{m:s=int(0, 2 pi) 3 d theta=6 pi}, the circumference of a circle of radius 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle through the pole</h3>
+      <p>Find the length of {m:r=4cos(theta)} for {m:-frac(pi, 2)<=theta<=frac(pi, 2)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=-4sin(theta)}, so {m:r^2+(frac(dr, d theta))^2=16cos^2(theta)+16sin^2(theta)=16}.</li>
+        <li>The root is 4, so {m:s=int(-pi/2, pi/2) 4 d theta=4 pi}. This is the circumference of a circle of diameter 4.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential spiral</h3>
+      <p>Find the length of {m:r=e^theta} for {m:0<=theta<=ln 4}. Give the exact value, then 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=e^theta}, so {m:r^2+(frac(dr, d theta))^2=2e^(2 theta)} and the root is {m:sqrt(2)e^theta}.</li>
+        <li>{m:s=int(0, ln 4) sqrt(2)e^theta d theta=sqrt(2)(4-1)=3 sqrt(2)=4.243}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the whole cardioid</h3>
+      <p>Find the length of the cardioid {m:r=2(1+cos(theta))} for {m:-pi<=theta<=pi}.</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=-2sin(theta)}, so the sum is {m:4(1+cos(theta))^2+4sin^2(theta)=8(1+cos(theta))}.</li>
+        <li>Use {m:1+cos(theta)=2cos^2(frac(theta, 2))}. The sum is {m:16cos^2(frac(theta, 2))}, and the root is {m:4cos(frac(theta, 2))}, which is positive on this range.</li>
+        <li>{m:s=int(-pi, pi) 4cos(frac(theta, 2)) d theta=[8sin(frac(theta, 2))]_(-pi)^pi=8-(-8)=16}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a straight line in disguise</h3>
+      <p>Find the length of {m:r=3sec(theta)} for {m:0<=theta<=frac(pi, 4)}.</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=3sec(theta)tan(theta)}, so the sum is {m:9sec^2(theta)(1+tan^2(theta))=9sec^4(theta)}.</li>
+        <li>The root is {m:3sec^2(theta)}, so {m:s=int(0, pi/4) 3sec^2(theta) d theta=[3tan(theta)]_0^(pi/4)=3}.</li>
+        <li>Check: {m:r cos(theta)=3} is the vertical line {m:x=3}, and it runs from {m:y=0} to {m:y=3}, which has length 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an Archimedean spiral</h3>
+      <p>Find the length of {m:r=theta} for {m:0<=theta<=pi}. Give your answer to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=1}, so the root is {m:sqrt(theta^2+1)}. It is not a perfect square, so use the result of lesson 1.</li>
+        <li>{m:int() sqrt(1+theta^2) d theta=frac(1, 2)(theta sqrt(1+theta^2)+sinh^(-1)(theta))}.</li>
+        <li>{m:s=frac(1, 2)(pi sqrt(1+pi^2)+sinh^(-1)(pi))=frac(1, 2)(10.3575+1.8623)=6.110}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the length of the cardioid {m:r=5(1-cos(theta))} for {m:0<=theta<=2 pi}.</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=5sin(theta)}, so the sum is {m:25(1-cos(theta))^2+25sin^2(theta)=50(1-cos(theta))}. Use {m:1-cos(theta)=2sin^2(frac(theta, 2))}: the sum is {m:k sin^2(frac(theta, 2))}, where {m:k=}<span class="blank" data-answers="100">___</span>.</li>
+        <li>On this range {m:sin(frac(theta, 2))>=0}, so the root is {m:10sin(frac(theta, 2))} and {m:s=10[-2cos(frac(theta, 2))]_0^(2 pi)}.</li>
+        <li>{m:[-2cos(frac(theta, 2))]_0^(2 pi)=2-(-2)=}<span class="blank" data-answers="4">___</span>. So {m:s=40}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:50*2=100}, so the sum is {m:100sin^2(frac(theta, 2))}. The bracket is {m:2+2=4}, and {m:s=10*4=40}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: arc length in polar coordinates</h2>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">The curve {m:r=5} is drawn for {m:0<=theta<=frac(pi, 3)}. Its length is {m:s=k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The root is {m:sqrt(r^2+0)=5}.</li><li>{m:s=int(0, pi/3) 5 d theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25/6">That is the area formula, {m:frac(1, 2)int() r^2 d theta=frac(25, 6)pi}. A length uses the root, {m:sqrt(r^2)=5}, with no half, so {m:s=5*frac(pi, 3)=frac(5, 3)pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, pi/3) 5 d theta=frac(5 pi, 3)}, so {m:k=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4.472" data-mode="value">
+      <p class="qtext">Find the length of {m:r=e^(theta/2)} for {m:0<=theta<=2 ln 3}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:frac(dr, d theta)=frac(1, 2)e^(theta/2)}. Square, add, take the root.</li><li>The root is {m:frac(sqrt(5), 2)e^(theta/2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You left out the derivative term, so the root was {m:sqrt(r^2)=e^(theta/2)} and the length {m:2(3-1)=4}. The root has both terms, {m:sqrt(1+frac(1, 4))e^(theta/2)}, and the length is {m:sqrt(5)(3-1)=4.472}.</li>
+        <li data-if="2.236">You integrated {m:e^(theta/2)} as {m:e^(theta/2)}, with no factor 2 for the {m:frac(1, 2)} in the power. That gives {m:frac(sqrt(5), 2)*2=2.236}. With the 2 it is {m:sqrt(5)*2=4.472}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, 2 ln 3) frac(sqrt(5), 2)e^(theta/2) d theta=[sqrt(5)e^(theta/2)]_0^(2 ln 3)=sqrt(5)(3-1)=4.472}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Find the length of the whole cardioid {m:r=3(1+cos(theta))}, for {m:-pi<=theta<=pi}. Type only the number.</p>
+      <ol class="ladder"><li>The sum {m:r^2+(frac(dr, d theta))^2} is {m:18(1+cos(theta))=36cos^2(frac(theta, 2))}.</li><li>The root is {m:6cos(frac(theta, 2))}, which is positive on this range.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You used only half of the range, {m:0} to {m:pi}. The whole curve runs from {m:-pi} to {m:pi}, which doubles it: {m:2*12=24}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(-pi, pi) 6cos(frac(theta, 2)) d theta=[12sin(frac(theta, 2))]_(-pi)^pi=12-(-12)=24}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which integral gives the length of the curve {m:r=sin(theta)} from {m:theta=0} to {m:theta=pi}?</p>
+      <ul class="options">
+        <li data-correct>{m:int(0, pi) sqrt(sin^2(theta)+cos^2(theta)) d theta}</li>
+        <li data-why="The extra 1 belongs to the Cartesian formula. In polar form the two terms are r squared and the derivative of r squared, so no 1 is added.">{m:int(0, pi) sqrt(1+sin^2(theta)+cos^2(theta)) d theta}</li>
+        <li data-why="This is the formula for an area, one half of r squared. A length needs a square root and a term with the derivative of r, and it has no half.">{m:frac(1, 2)int(0, pi) sin^2(theta) d theta}</li>
+      </ul>
+      <ol class="ladder"><li>{m:r=sin(theta)}, so {m:frac(dr, d theta)=cos(theta)}.</li><li>The formula is {m:sqrt(r^2+(frac(dr, d theta))^2)}.</li></ol>
+      <div class="solution"><p>{m:r^2=sin^2(theta)} and {m:(frac(dr, d theta))^2=cos^2(theta)}, so the root is {m:sqrt(sin^2(theta)+cos^2(theta))=1}. The curve is a circle of diameter 1, with length {m:pi}.</p></div>
+    </div>
+    <div class="q" data-answers="19/3" data-mode="value">
+      <p class="qtext">Find the length of {m:r=theta^2} for {m:0<=theta<=sqrt(5)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dr, d theta)=2 theta}, so the sum is {m:theta^4+4 theta^2=theta^2(theta^2+4)}.</li><li>The root is {m:theta sqrt(theta^2+4)}. Use {m:u=theta^2+4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">You left out the {m:frac(1, 3)}. {m:int() theta (theta^2+4)^(1/2) d theta=frac(1, 3)(theta^2+4)^(3/2)}, so the length is {m:frac(1, 3)(27-8)=frac(19, 3)}, not 19.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, sqrt(5)) theta sqrt(theta^2+4) d theta=[frac(1, 3)(theta^2+4)^(3/2)]_0^(sqrt(5))}. Then {m:s=frac(1, 3)(27-8)=frac(19, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="7.353" data-mode="value">
+      <p class="qtext">Find the length of {m:r=theta} for {m:0<=theta<=frac(7, 2)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The root is {m:sqrt(theta^2+1)}.</li><li>Use {m:int() sqrt(1+theta^2) d theta=frac(1, 2)(theta sqrt(1+theta^2)+sinh^(-1)(theta))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.625">You replaced {m:sqrt(theta^2+1)} by {m:theta+1}, which gives {m:6.125+3.5=9.625}. A root of a sum is not the sum of the roots: at {m:theta=3.5} the root is {m:sqrt(13.25)=3.640}, not 4.5. The length is {m:7.353}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=frac(1, 2)(3.5 sqrt(13.25)+sinh^(-1)(3.5))=frac(1, 2)(12.7402+1.9657)=7.353}.</p></div>
+    </div>
+    <div class="q" data-answers="3.464" data-mode="value">
+      <p class="qtext">Find the length of {m:r=2sec(theta)} for {m:0<=theta<=frac(pi, 3)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:frac(dr, d theta)=2sec(theta)tan(theta)}, so the sum is {m:4sec^4(theta)}.</li><li>The root is {m:2sec^2(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.634">You integrated {m:2sec(theta)}, which is {m:r} itself, and got {m:2ln(2+sqrt(3))=2.634}. The root is {m:2sec^2(theta)}, whose integral is {m:2tan(theta)}, so the length is {m:2 sqrt(3)=3.464}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, pi/3) 2sec^2(theta) d theta=[2tan(theta)]_0^(pi/3)=2 sqrt(3)=3.464}. Check: {m:r cos(theta)=2} is the line {m:x=2}, from {m:y=0} to {m:y=2 sqrt(3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A small step along a polar curve has two parts at right angles to each other. What are they?</p>
+      <ul class="options">
+        <li data-correct>{m:dr} along the radius and {m:r d theta} round the circle</li>
+        <li data-why="The change in angle is not a length, so it cannot be the side of a right-angled triangle. The sideways step is an arc of a small circle, and that arc is r times the change in angle.">{m:dr} along the radius and {m:d theta} round the circle</li>
+        <li data-why="The step round the circle is an arc, and an arc is the radius times the angle. Radius squared times angle would be an area, not a length, so it cannot be a side of this triangle.">{m:dr} along the radius and {m:r^2 d theta} round the circle</li>
+      </ul>
+      <ol class="ladder"><li>An arc of a circle of radius {m:r} through an angle {m:d theta} has length {m:r d theta}.</li><li>The other step is the change in {m:r}.</li></ol>
+      <div class="solution"><p>The steps are {m:dr} and {m:r d theta}, so {m:ds^2=dr^2+r^2 d theta^2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Surface area of revolution: Cartesian curves</h2>
+    <p>Spin a curve through a full turn about an axis and it sweeps out a surface. Cut the curve into tiny pieces of length {m:ds}. A piece that is a distance {m:y} from the {m:x}-axis travels once round a circle of circumference {m:2 pi y}, so it sweeps out a thin band, nearly a rectangle, of area {m:2 pi y ds}. Add up the bands. The volume formula {m:pi int() y^2 dx} adds up thin <em>discs</em> of width {m:dx}. The surface formula adds up thin <em>bands</em> of width {m:ds}, which is why the arc length root turns up again.</p>
+    <div class="key">
+      <p><b>Key idea:</b> spinning {m:y=f(x)} for {m:a<=x<=b} about the {m:x}-axis gives the surface area {m:S=2 pi int(a, b) y sqrt(1+(frac(dy, dx))^2) dx}. About the {m:y}-axis the distance from the axis is {m:x}, so {m:S=2 pi int(a, b) x sqrt(1+(frac(dy, dx))^2) dx}. Always ask which axis, then use the distance from <em>that</em> axis. If the curve is given as {m:x=g(y)}, use {m:ds=sqrt(1+(frac(dx, dy))^2) dy} and limits in {m:y}. The product {m:y ds} often simplifies nicely, even when {m:ds} alone does not.</p>
+    </div>
+    <figure class="figure-lg">{fig:arc-length-surface-area-spin}<figcaption>The curve {m:y=sqrt(x)} from {m:x=0} to {m:x=4}, with its mirror image (dashed). Spun about the {m:x}-axis it sweeps out a bowl. A piece of the curve at {m:x=2} is a distance {m:y} from the axis, so it sweeps out a band of circumference {m:2 pi y}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a cone, as a check</h3>
+      <p>The line {m:y=frac(4, 3)x} for {m:0<=x<=3} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=frac(4, 3)}, so {m:sqrt(1+(frac(dy, dx))^2)=sqrt(frac(25, 9))=frac(5, 3)}.</li>
+        <li>{m:S=2 pi int(0, 3) frac(4, 3)x*frac(5, 3) dx=2 pi*frac(20, 9)*[frac(x^2, 2)]_0^3}, which is {m:2 pi*frac(20, 9)*frac(9, 2)=20 pi}.</li>
+        <li>Check: the cone has radius 4 and slant length 5, and the curved area of a cone is {m:pi r l=pi*4*5=20 pi}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when y times ds simplifies</h3>
+      <p>The curve {m:y=sqrt(x)} for {m:0<=x<=2} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=frac(1, 2 sqrt(x))}, so {m:1+(frac(dy, dx))^2=1+frac(1, 4x)}.</li>
+        <li>{m:y sqrt(1+(frac(dy, dx))^2)=sqrt(x)sqrt(1+frac(1, 4x))=sqrt(x+frac(1, 4))}.</li>
+        <li>{m:S=2 pi int(0, 2)(x+frac(1, 4))^(1/2) dx=2 pi[frac(2, 3)(x+frac(1, 4))^(3/2)]_0^2}.</li>
+        <li>{m:S=frac(4 pi, 3)(frac(27, 8)-frac(1, 8))=frac(4 pi, 3)*frac(13, 4)=frac(13 pi, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sphere</h3>
+      <p>The curve {m:y=sqrt(9-x^2)} for {m:-3<=x<=3} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=-frac(x, y)}, so {m:1+(frac(dy, dx))^2=frac(y^2+x^2, y^2)=frac(9, y^2)}, because {m:x^2+y^2=9}.</li>
+        <li>So {m:y sqrt(1+(frac(dy, dx))^2)=y*frac(3, y)=3}. The {m:y} cancels.</li>
+        <li>{m:S=2 pi int(-3, 3) 3 dx=2 pi*3*6=36 pi}. This is {m:4 pi r^2} with {m:r=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a perfect square again</h3>
+      <p>The curve {m:y=frac(x^3, 6)+frac(1, 2x)} for {m:1<=x<=2} is spun about the {m:x}-axis. Find {m:S}.</p>
+      <ol class="steps">
+        <li>From lesson 1, {m:sqrt(1+(frac(dy, dx))^2)=frac(x^2, 2)+frac(1, 2x^2)}.</li>
+        <li>Multiply out: {m:y ds=(frac(x^3, 6)+frac(1, 2x))(frac(x^2, 2)+frac(1, 2x^2)) dx}.</li>
+        <li>The four products are {m:frac(x^5, 12)}, {m:frac(x, 12)}, {m:frac(x, 4)} and {m:frac(1, 4x^3)}. The middle two add to {m:frac(x, 3)}.</li>
+        <li>{m:int(1, 2)(frac(x^5, 12)+frac(x, 3)+frac(1, 4x^3)) dx=[frac(x^6, 72)+frac(x^2, 6)-frac(1, 8x^2)]_1^2}.</li>
+        <li>The bracket is {m:frac(439, 288)} at {m:x=2} and {m:frac(16, 288)} at {m:x=1}, so the integral is {m:frac(47, 32)}.</li>
+        <li>{m:S=2 pi*frac(47, 32)=frac(47 pi, 16)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: about the y-axis</h3>
+      <p>The curve {m:y=frac(x^2, 2)} for {m:0<=x<=sqrt(3)} is spun about the {m:y}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>About the {m:y}-axis the distance from the axis is {m:x}. {m:frac(dy, dx)=x}, so {m:ds=sqrt(1+x^2) dx}.</li>
+        <li>{m:S=2 pi int(0, sqrt(3)) x sqrt(1+x^2) dx=2 pi[frac(1, 3)(1+x^2)^(3/2)]_0^(sqrt(3))}.</li>
+        <li>{m:S=frac(2 pi, 3)(8-1)=frac(14 pi, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bowl</h3>
+      <p>The curve {m:y=x^2} for {m:0<=x<=1} is spun about the {m:y}-axis. Find the surface area to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=2x}, so {m:S=2 pi int(0, 1) x sqrt(1+4x^2) dx}.</li>
+        <li>{m:int() x(1+4x^2)^(1/2) dx=frac(1, 12)(1+4x^2)^(3/2)}, because the derivative of {m:1+4x^2} is {m:8x}.</li>
+        <li>{m:S=frac(2 pi, 12)(5^(3/2)-1)=frac(pi, 6)(5 sqrt(5)-1)=5.330}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using a hyperbolic identity</h3>
+      <p>The curve {m:y=cosh(x)} for {m:0<=x<=ln 2} is spun about the {m:x}-axis. Find {m:S} in the form {m:k pi}, with {m:k} to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:sqrt(1+sinh^2(x))=cosh(x)}, so {m:y ds=cosh^2(x) dx}.</li>
+        <li>{m:S=2 pi int(0, ln 2) cosh^2(x) dx=pi int(0, ln 2)(1+cosh(2x)) dx=pi[x+frac(1, 2)sinh(2x)]_0^(ln 2)}.</li>
+        <li>{m:sinh(2 ln 2)=frac(4-frac(1, 4), 2)=frac(15, 8)}, so {m:S=pi(ln 2+frac(15, 16))=1.631 pi}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The line {m:y=frac(3, 4)x} for {m:0<=x<=4} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=frac(3, 4)}, so {m:sqrt(1+frac(9, 16))=frac(5, 4)} and {m:y ds=frac(3 x, 4)*frac(5, 4) dx=frac(15 x, 16) dx}.</li>
+        <li>{m:int(0, 4) x dx=[frac(x^2, 2)]_0^4=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>{m:S=2 pi*frac(15, 16)*8=k pi}, where {m:k=}<span class="blank" data-answers="15">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int(0, 4) x dx=8}, and {m:2*frac(15, 16)*8=15}. So {m:S=15 pi}. A cone of radius 3 and slant length 5 has curved area {m:pi*3*5=15 pi}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: surface area of revolution (Cartesian)</h2>
+    <div class="q" data-answers="65" data-mode="value">
+      <p class="qtext">The line {m:y=frac(5, 12)x} for {m:0<=x<=12} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sqrt(1+frac(25, 144))=frac(13, 12)}.</li><li>{m:S=2 pi int(0, 12) frac(5, 12)x*frac(13, 12) dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="65/2">You used {m:pi} in place of {m:2 pi}. One turn gives a circumference of {m:2 pi y}, so {m:S=2 pi*frac(65, 144)*72=65 pi}, not {m:frac(65, 2)pi}.</li>
+        <li data-if="60">You left out the factor {m:frac(13, 12)} from {m:ds}, so you worked out {m:2 pi int() y dx=60 pi}. The band has width {m:ds}, not {m:dx}, which brings in {m:frac(13, 12)}: {m:60*frac(13, 12)=65}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi*frac(65, 144)int(0, 12) x dx=2 pi*frac(65, 144)*72=65 pi}. Check: radius 5, slant length 13, and {m:pi*5*13=65 pi}.</p></div>
+    </div>
+    <div class="q" data-answers="62/3" data-mode="value">
+      <p class="qtext">The curve {m:y=sqrt(x)} for {m:0<=x<=6} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y ds=sqrt(x+frac(1, 4)) dx}, as in the worked example.</li><li>{m:int() (x+frac(1, 4))^(1/2) dx=frac(2, 3)(x+frac(1, 4))^(3/2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="31/3">You used {m:pi} in place of {m:2 pi}. The integral is {m:frac(31, 3)}, and the surface area is {m:2 pi} times it, which is {m:frac(62, 3)pi}, not {m:frac(31, 3)pi}.</li>
+        <li data-if="31">You forgot the {m:frac(2, 3)} when integrating. Without it the integral is {m:frac(125, 8)-frac(1, 8)=frac(31, 2)}, so you got {m:S=2 pi*frac(31, 2)=31 pi}. With it the integral is {m:frac(31, 3)}, so {m:S=2 pi*frac(31, 3)=frac(62, 3)pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi*frac(2, 3)[(x+frac(1, 4))^(3/2)]_0^6=frac(4 pi, 3)(frac(125, 8)-frac(1, 8))}, which is {m:frac(4 pi, 3)*frac(31, 2)=frac(62 pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">The curve {m:y=sqrt(25-x^2)} for {m:2<=x<=4} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The curve is part of a circle of radius 5. As in the sphere example, {m:y ds=5 dx}.</li><li>{m:S=2 pi int(2, 4) 5 dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You left out the 2 from {m:2 pi}, so you found {m:pi*5*2=10 pi}. A full turn gives {m:2 pi*5*2=20 pi}.</li>
+        <li data-if="60">You added the limits, {m:4+2=6}, instead of subtracting them. The width of the zone is {m:4-2=2}, so {m:S=2 pi*5*2=20 pi}, not {m:2 pi*5*6=60 pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi int(2, 4) 5 dx=2 pi*5*2=20 pi}. A zone of a sphere of radius 5 has area {m:2 pi*5*h}, where {m:h} is its width.</p></div>
+    </div>
+    <div class="q" data-answers="52/3" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(x^2, 2)} for {m:0<=x<=2 sqrt(2)} is spun about the {m:y}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>About the {m:y}-axis, use {m:S=2 pi int() x ds}, and {m:ds=sqrt(1+x^2) dx}.</li><li>{m:int() x(1+x^2)^(1/2) dx=frac(1, 3)(1+x^2)^(3/2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="26/3">You used {m:pi} in place of {m:2 pi}. The integral is {m:frac(1, 3)(27-1)=frac(26, 3)}, and {m:S=2 pi} times it, which is {m:frac(52, 3)pi}.</li>
+        <li data-if="52">You left out the {m:frac(1, 3)}, so you got {m:2 pi(27-1)=52 pi}. The integral of {m:x(1+x^2)^(1/2)} is {m:frac(1, 3)(1+x^2)^(3/2)}, which gives {m:2 pi*frac(26, 3)=frac(52, 3)pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi[frac(1, 3)(1+x^2)^(3/2)]_0^(2 sqrt(2))=frac(2 pi, 3)(27-1)=frac(52 pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="3.321" data-mode="value">
+      <p class="qtext">The curve {m:y=cosh(x)} for {m:0<=x<=ln 3} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:y ds=cosh^2(x) dx}, and {m:cosh^2(x)=frac(1+cosh(2x), 2)}.</li><li>{m:k=[x+frac(1, 2)sinh(2x)]_0^(ln 3)}, and {m:sinh(2 ln 3)=frac(40, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.222">You kept only the {m:sinh(2x)} part and lost the {m:x} part. The integral of {m:1+cosh(2x)} is {m:x+frac(1, 2)sinh(2x)}, and the {m:x} gives {m:ln 3=1.099}. So {m:k=1.099+2.222=3.321}.</li>
+        <li data-if="5.543">You integrated {m:cosh(2x)} as {m:sinh(2x)}, with no {m:frac(1, 2)}. That gives {m:1.099+frac(40, 9)=5.543}. The integral is {m:frac(1, 2)sinh(2x)}, which gives {m:1.099+frac(20, 9)=3.321}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=ln 3+frac(1, 2)*frac(40, 9)=ln 3+frac(20, 9)=1.0986+2.2222=3.321}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:y=x^2} for {m:0<=x<=1} is spun about the {m:x}-axis. Which integral gives the surface area?</p>
+      <ul class="options">
+        <li data-correct>{m:2 pi int(0, 1) x^2 sqrt(1+4x^2) dx}</li>
+        <li data-why="This uses x as the distance from the axis, which is right for a spin about the y-axis. About the x-axis the distance from the axis is y, which here is x squared.">{m:2 pi int(0, 1) x sqrt(1+4x^2) dx}</li>
+        <li data-why="This puts y inside the root where the gradient belongs. The derivative of x squared is 2 times x, so the root must contain 4 times x squared.">{m:2 pi int(0, 1) x^2 sqrt(1+(x^2)^2) dx}</li>
+      </ul>
+      <ol class="ladder"><li>Which axis is it? What is the distance of the curve from that axis?</li><li>{m:frac(dy, dx)=2x}.</li></ol>
+      <div class="solution"><p>The distance from the {m:x}-axis is {m:y=x^2}, and {m:ds=sqrt(1+(2x)^2) dx}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does the surface area formula contain {m:2 pi y ds}?</p>
+      <ul class="options">
+        <li data-correct>Each piece of arc sweeps a thin band: circumference {m:2 pi y}, width {m:ds}</li>
+        <li data-why="A disc is a flat slice of the solid and belongs to the volume formula. A surface is built from thin bands, each with its edges on the curve, not from flat discs.">Each piece of arc sweeps a thin disc, as in the volume formula, with area {m:pi y^2}</li>
+        <li data-why="The y is not just a scale factor. It is the distance of the piece from the axis, which sets how far the piece travels in one turn, and so how large its band is.">The {m:2 pi} turns length into area, and {m:y} just scales the answer</li>
+      </ul>
+      <ol class="ladder"><li>Picture one small piece of curve, going once round the axis.</li><li>What shape does it sweep, and what are its two measurements?</li></ol>
+      <div class="solution"><p>The piece travels a circle of circumference {m:2 pi y} and has length {m:ds}, so it sweeps a band of area {m:2 pi y ds}.</p></div>
+    </div>
+    <div class="q" data-answers="208/3" data-mode="value">
+      <p class="qtext">The curve {m:x=2 sqrt(y)} for {m:0<=y<=8} is spun about the {m:y}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The curve is given as {m:x} in terms of {m:y}. {m:frac(dx, dy)=y^(-1/2)}.</li><li>{m:x ds=2 sqrt(y)sqrt(1+frac(1, y)) dy=2 sqrt(y+1) dy}.</li></ol>
+      <ul class="wrong">
+        <li data-if="104/3">You used {m:pi} in place of {m:2 pi}. The integral {m:int(0, 8) 2(y+1)^(1/2) dy} is {m:frac(104, 3)}, and the surface area is {m:2 pi} times it, which is {m:frac(208, 3)pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi int(0, 8) 2(y+1)^(1/2) dy=4 pi[frac(2, 3)(y+1)^(3/2)]_0^8=frac(8 pi, 3)(27-1)=frac(208 pi, 3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Surface area from parametric equations</h2>
+    <p>Many curves are easier to describe with a parameter, such as the wheel rim, the circle and the astroid. The band that a small piece sweeps out is the same: circumference {m:2 pi} times the distance from the axis, and width {m:ds}. All that changes is how {m:ds} and the distance are written: both are now functions of {m:t}, and the limits are values of {m:t}. This lesson also pulls the lengths and the areas together, so that you can choose the right formula.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a curve {m:x=x(t)}, {m:y=y(t)} with {m:t_1<=t<=t_2}, spinning about the {m:x}-axis gives {m:S=2 pi int(t_1, t_2) y sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}. Spinning about the {m:y}-axis gives the same integral with {m:x} in place of {m:y}. The root is the speed {m:frac(ds, dt)}, so every surface integral is {m:2 pi} times the distance from the axis times {m:ds}. <b>Which formula?</b> Length of {m:y=f(x)}: root of {m:1+(frac(dy, dx))^2}, in {m:dx}. Length of a parametric curve: root of the two squares, in {m:dt}. Length in polar coordinates: root of {m:r^2+(frac(dr, d theta))^2}, in {m:d theta}. Surface area: {m:2 pi} times the distance from the axis, times whichever of these {m:ds} you have.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sphere from parametric equations</h3>
+      <p>The curve {m:x=2cos(t)}, {m:y=2sin(t)} for {m:0<=t<=pi} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>{m:(frac(dx, dt))^2+(frac(dy, dt))^2=4sin^2(t)+4cos^2(t)=4}, so the speed is 2.</li>
+        <li>{m:S=2 pi int(0, pi) 2sin(t)*2 dt=8 pi[-cos(t)]_0^pi=8 pi*2=16 pi}.</li>
+        <li>Check: {m:4 pi r^2=4 pi*4=16 pi}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: about the y-axis</h3>
+      <p>The curve {m:x=t^2}, {m:y=frac(t^3, 3)-t} for {m:0<=t<=3} is spun about the {m:y}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>From lesson 2, the speed is {m:t^2+1}. About the {m:y}-axis, the distance from the axis is {m:x=t^2}.</li>
+        <li>{m:S=2 pi int(0, 3) t^2(t^2+1) dt=2 pi[frac(t^5, 5)+frac(t^3, 3)]_0^3}.</li>
+        <li>{m:S=2 pi(frac(243, 5)+9)=2 pi*frac(288, 5)=frac(576 pi, 5)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the cycloid</h3>
+      <p>One arch of {m:x=t-sin(t)}, {m:y=1-cos(t)} for {m:0<=t<=2 pi} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>From lesson 2, the speed is {m:2sin(frac(t, 2))}. The distance from the axis is {m:y=1-cos(t)=2sin^2(frac(t, 2))}.</li>
+        <li>So {m:y*speed=4sin^3(frac(t, 2))}, and {m:S=2 pi int(0, 2 pi) 4sin^3(frac(t, 2)) dt}.</li>
+        <li>Put {m:u=frac(t, 2)}, so {m:dt=2 du}. Then {m:S=16 pi int(0, pi) sin^3(u) du}.</li>
+        <li>{m:int() sin^3(u) du=int() sin(u)(1-cos^2(u)) du=-cos(u)+frac(cos^3(u), 3)}, which is {m:frac(4, 3)} between {m:0} and {m:pi}.</li>
+        <li>{m:S=16 pi*frac(4, 3)=frac(64 pi, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an astroid</h3>
+      <p>The curve {m:x=cos^3(t)}, {m:y=sin^3(t)} for {m:0<=t<=frac(pi, 2)} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>From lesson 2, the speed is {m:3sin(t)cos(t)}, and {m:y=sin^3(t)}.</li>
+        <li>{m:y*speed=3sin^4(t)cos(t)}, and {m:int() 3sin^4(t)cos(t) dt=frac(3, 5)sin^5(t)}.</li>
+        <li>{m:S=2 pi[frac(3, 5)sin^5(t)]_0^(pi/2)=2 pi*frac(3, 5)=frac(6 pi, 5)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The line {m:x=3t}, {m:y=4t} for {m:0<=t<=2} is spun about the {m:x}-axis. Find the surface area.</p>
+      <ol class="steps">
+        <li>{m:(frac(dx, dt))^2+(frac(dy, dt))^2=9+16=}<span class="blank" data-answers="25">___</span>, so the speed is 5.</li>
+        <li>{m:S=2 pi int(0, 2) 4t*5 dt=40 pi int(0, 2) t dt=40 pi*}<span class="blank" data-answers="2">___</span>. So {m:S=80 pi}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:9+16=25}, and {m:int(0, 2) t dt=[frac(t^2, 2)]_0^2=2}, so {m:S=40 pi*2=80 pi}. The cone has radius 8 and slant length 10, and {m:pi*8*10=80 pi}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: surface area from parametric equations</h2>
+    <div class="q" data-answers="72" data-mode="value">
+      <p class="qtext">The curve {m:x=6cos(t)}, {m:y=6sin(t)} for {m:0<=t<=frac(pi, 2)} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The speed is 6, and {m:y=6sin(t)}.</li><li>{m:S=2 pi int(0, pi/2) 36sin(t) dt}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You used {m:pi} in place of {m:2 pi}. The integral is {m:36[-cos(t)]_0^(pi/2)=36}, and {m:S=2 pi*36=72 pi}, not {m:36 pi}.</li>
+        <li data-if="144">You used {m:0<=t<=pi}, which spins a whole sphere. The question stops at {m:frac(pi, 2)}, which is a hemisphere, half of {m:144 pi}: {m:S=72 pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi*36[-cos(t)]_0^(pi/2)=72 pi*(0+1)=72 pi}. A hemisphere has curved area {m:2 pi r^2=72 pi}.</p></div>
+    </div>
+    <div class="q" data-answers="48/5" data-mode="value">
+      <p class="qtext">The curve {m:x=t^3-3t}, {m:y=3t^2} for {m:0<=t<=1} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The speed is {m:3(t^2+1)}, from the earlier check question.</li><li>{m:y*speed=9t^2(t^2+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24/5">You used {m:pi} in place of {m:2 pi}. The integral is {m:9(frac(1, 5)+frac(1, 3))=frac(24, 5)}, and {m:S=2 pi} times it, which is {m:frac(48, 5)pi}.</li>
+        <li data-if="16/5">You forgot the 3 in the speed {m:3(t^2+1)}, so the integrand was {m:3t^2(t^2+1)}, giving {m:2 pi*frac(8, 5)=frac(16, 5)pi}. With the 3 it is {m:9t^2(t^2+1)}, which gives {m:frac(48, 5)pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi int(0, 1) 9t^2(t^2+1) dt=18 pi[frac(t^5, 5)+frac(t^3, 3)]_0^1=18 pi*frac(8, 15)=frac(48 pi, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="144/5" data-mode="value">
+      <p class="qtext">The curve {m:x=frac(t^2, 2)}, {m:y=frac(t^3, 6)-frac(t, 2)} for {m:0<=t<=3} is spun about the {m:y}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The speed is {m:frac(t^2+1, 2)}, from the earlier check question. The distance from the axis is {m:x=frac(t^2, 2)}.</li><li>{m:x*speed=frac(t^2(t^2+1), 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="288/5">You used the speed {m:t^2+1} in place of {m:frac(t^2+1, 2)}, so one of the two factors {m:frac(1, 2)} is missing. That gives {m:S=frac(288, 5)pi}, twice the right value. With both halves the integral {m:int(0, 3) frac(t^2(t^2+1), 4) dt} is {m:frac(72, 5)}, and {m:S=2 pi*frac(72, 5)=frac(144, 5)pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi int(0, 3) frac(t^4+t^2, 4) dt=frac(pi, 2)[frac(t^5, 5)+frac(t^3, 3)]_0^3}, which is {m:frac(pi, 2)*frac(288, 5)=frac(144 pi, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="120" data-mode="value">
+      <p class="qtext">The line {m:x=4t}, {m:y=3t} for {m:1<=t<=3} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The speed is {m:sqrt(16+9)=5}.</li><li>{m:S=2 pi int(1, 3) 3t*5 dt}.</li></ol>
+      <ul class="wrong">
+        <li data-if="240">You integrated {m:t} as {m:t^2}, with no {m:frac(1, 2)}. {m:[frac(t^2, 2)]_1^3=4}, so {m:S=2 pi*15*4=120 pi}, not {m:2 pi*15*8=240 pi}.</li>
+        <li data-if="135">You started the integral at {m:t=0} instead of {m:t=1}, which gives a whole cone, {m:2 pi*15*frac(9, 2)=135 pi}. The surface starts at {m:t=1}, so subtract the small cone: {m:135 pi-15 pi=120 pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=30 pi[frac(t^2, 2)]_1^3=30 pi(frac(9, 2)-frac(1, 2))=120 pi}. This is a frustum with radii 3 and 9 and slant length 10: {m:pi(3+9)*10=120 pi}.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">The curve {m:x=5cos^3(t)}, {m:y=5sin^3(t)} for {m:0<=t<=frac(pi, 2)} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The speed is 5 times {m:3sin(t)cos(t)}, and {m:y=5sin^3(t)}.</li><li>{m:y*speed=75sin^4(t)cos(t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You used {m:pi} in place of {m:2 pi}. The integral is {m:[15sin^5(t)]_0^(pi/2)=15}, and {m:S=2 pi*15=30 pi}, not {m:15 pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi int(0, pi/2) 75sin^4(t)cos(t) dt=2 pi[15sin^5(t)]_0^(pi/2)=30 pi}.</p></div>
+    </div>
+    <div class="q" data-answers="4.876" data-mode="value">
+      <p class="qtext">The curve {m:x=t^2}, {m:y=2t} for {m:0<=t<=1} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k} to 3 decimal places.</p>
+      <ol class="ladder"><li>The speed is {m:2 sqrt(t^2+1)}, and {m:y=2t}.</li><li>{m:y*speed=4t sqrt(t^2+1)}. Use {m:u=t^2+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.438">You lost the 2 in the speed, using {m:sqrt(t^2+1)} where it is {m:2 sqrt(t^2+1)}. That halves the answer to {m:2.438}. The integrand is {m:4t sqrt(t^2+1)}, which gives {m:k=4.876}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=2 int(0, 1) 4t sqrt(t^2+1) dt=[frac(8, 3)(t^2+1)^(3/2)]_0^1=frac(8, 3)(2 sqrt(2)-1)=4.876}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve with parametric equations {m:x=x(t)}, {m:y=y(t)} is spun about the {m:y}-axis. Which integral gives the surface area?</p>
+      <ul class="options">
+        <li data-correct>{m:2 pi int(t_1, t_2) x sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}</li>
+        <li data-why="This uses y as the distance from the axis, which is right for a spin about the x-axis. About the y-axis the distance is x, so x must go in front of the root.">{m:2 pi int(t_1, t_2) y sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}</li>
+        <li data-why="This is the volume formula, which adds up discs with area pi times x squared. A surface adds up bands, using the length element ds and a factor of 2 pi x.">{m:pi int(t_1, t_2) x^2 frac(dy, dt) dt}</li>
+      </ul>
+      <ol class="ladder"><li>Which axis is the curve spun about? How far is a point from it?</li><li>The surface integral is always {m:2 pi} times that distance times {m:ds}.</li></ol>
+      <div class="solution"><p>The distance from the {m:y}-axis is {m:x}, and {m:ds=sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:y=sqrt(x)} for {m:0<=x<=3} is written as {m:x=t^2}, {m:y=t} with {m:t>=0}. Which integral gives its surface area when spun about the {m:x}-axis?</p>
+      <ul class="options">
+        <li data-correct>{m:2 pi int(0, sqrt(3)) t sqrt(4t^2+1) dt}</li>
+        <li data-why="This keeps the limits of x, 0 to 3, but the integral is in t. The limits must be values of t, and t is the square root of x, so the upper limit is root 3.">{m:2 pi int(0, 3) t sqrt(4t^2+1) dt}</li>
+        <li data-why="This uses x as the distance from the axis, which is t squared. For a spin about the x-axis the distance from the axis is y, which is t.">{m:2 pi int(0, sqrt(3)) t^2 sqrt(4t^2+1) dt}</li>
+      </ul>
+      <ol class="ladder"><li>{m:frac(dx, dt)=2t} and {m:frac(dy, dt)=1}, so the speed is {m:sqrt(4t^2+1)}.</li><li>Find the {m:t}-limits from {m:t=sqrt(x)}, and use {m:y} as the distance.</li></ol>
+      <div class="solution"><p>The distance from the {m:x}-axis is {m:y=t}, the speed is {m:sqrt(4t^2+1)}, and {m:x=3} is {m:t=sqrt(3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that a small piece of the curve {m:y=f(x)} has length {m:ds=sqrt(1+(frac(dy, dx))^2) dx}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Draw a tiny right-angled triangle with sides {m:dx} and {m:dy}.</li><li>Use Pythagoras, then take out the factor {m:dx^2}.</li></ol>
+      <div class="solution">
+        <p>The piece is almost straight, so it is the hypotenuse of a right-angled triangle with sides {m:dx} and {m:dy}. Then {m:ds^2=dx^2+dy^2=dx^2(1+(frac(dy, dx))^2)}. Taking the positive square root gives {m:ds=sqrt(1+(frac(dy, dx))^2) dx}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:ds^2=dx^2+dy^2}, by Pythagoras on a small piece</li><li><b>M1</b> for taking out the factor {m:dx^2}</li><li><b>A1</b> for taking the square root to reach {m:ds=sqrt(1+(frac(dy, dx))^2) dx}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that the length of {m:y=cosh(x)} from {m:x=0} to {m:x=b}, where {m:b>0}, is {m:sinh(b)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate, then use {m:cosh^2(x)-sinh^2(x)=1}.</li><li>The root of {m:cosh^2(x)} is {m:cosh(x)}, which is positive.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=sinh(x)}, so {m:1+(frac(dy, dx))^2=1+sinh^2(x)=cosh^2(x)}. Since {m:cosh(x)>0}, the root is {m:cosh(x)}. Then {m:s=int(0, b) cosh(x) dx=[sinh(x)]_0^b=sinh(b)-sinh(0)=sinh(b)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=sinh(x)}</li><li><b>M1</b> for {m:1+sinh^2(x)=cosh^2(x)}, so the root is {m:cosh(x)}</li><li><b>M1</b> for the integral {m:int(0, b) cosh(x) dx}</li><li><b>A1</b> for {m:[sinh(x)]_0^b=sinh(b)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The curve {m:y=sqrt(R^2-x^2)} for {m:-R<=x<=R} is spun about the {m:x}-axis. Show that the surface area is {m:4 pi R^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:frac(dy, dx)} in terms of {m:x} and {m:y}.</li><li>Use {m:x^2+y^2=R^2} to simplify {m:1+(frac(dy, dx))^2}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=-frac(x, y)}, so {m:1+(frac(dy, dx))^2=frac(y^2+x^2, y^2)=frac(R^2, y^2)}. Then {m:y ds=y*frac(R, y) dx=R dx}. So {m:S=2 pi int(-R, R) R dx=2 pi R*2R=4 pi R^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=-frac(x, y)}</li><li><b>M1</b> for {m:1+(frac(dy, dx))^2=frac(R^2, y^2)}</li><li><b>M1</b> for {m:y ds=R dx}, so the {m:y} cancels</li><li><b>A1</b> for {m:S=2 pi int(-R, R) R dx=4 pi R^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] A polar curve {m:r=f(theta)} has {m:x=r cos(theta)} and {m:y=r sin(theta)}. Show that {m:(frac(dx, d theta))^2+(frac(dy, d theta))^2=r^2+(frac(dr, d theta))^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the product rule on {m:r cos(theta)} and {m:r sin(theta)}.</li><li>Square both results and add. Some terms cancel.</li></ol>
+      <div class="solution">
+        <p>Write {m:r'} for {m:frac(dr, d theta)}. Then {m:frac(dx, d theta)=r' cos(theta)-r sin(theta)} and {m:frac(dy, d theta)=r' sin(theta)+r cos(theta)}. Squaring and adding, the cross terms {m:-2 r r' sin(theta)cos(theta)} and {m:+2 r r' sin(theta)cos(theta)} cancel. What is left is {m:r'^2(cos^2(theta)+sin^2(theta))+r^2(sin^2(theta)+cos^2(theta))=r'^2+r^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for both derivatives by the product rule</li><li><b>M1</b> for squaring and adding them</li><li><b>A1</b> for the cross terms cancelling and {m:cos^2(theta)+sin^2(theta)=1} giving {m:r^2+r'^2}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the length back to the curve</h2>
+    <p>So far you started with a curve and found its length or its surface area. You can also be given the length, or the surface area, and be asked for something about the curve: a limit, an unknown, or the curve itself. The answer is a definite integral with an unknown in it. Write the integral as a function of the unknown, set it equal to the value you were given, and solve.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the curve and its limits to the length. For {m:y=frac(2, 3)x^(3/2)} from {m:x=0} to {m:x=8}, the length is {m:int(0, 8) sqrt(1+x) dx=frac(52, 3)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the length to a limit. If the length from {m:x=0} to {m:x=k} is {m:frac(14, 3)}, solve {m:frac(2, 3)((1+k)^(3/2)-1)=frac(14, 3)} for {m:k}. Or, from the length element {m:frac(ds, dx)}, find the gradient: {m:frac(dy, dx)=sqrt((frac(ds, dx))^2-1)}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown limit</h3>
+      <p>The curve {m:y=frac(2, 3)x^(3/2)} has length {m:frac(14, 3)} from {m:x=0} to {m:x=k}. Find {m:k}.</p>
+      <ol class="steps">
+        <li>The length is {m:int(0, k)(1+x)^(1/2) dx=frac(2, 3)((1+k)^(3/2)-1)}.</li>
+        <li>Set it equal to {m:frac(14, 3)}: {m:(1+k)^(3/2)-1=7}, so {m:(1+k)^(3/2)=8}.</li>
+        <li>Then {m:1+k=4}, so {m:k=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the length element to the curve</h3>
+      <p>A curve through the origin rises as {m:x} increases, and {m:frac(ds, dx)=sqrt(1+4x)}. Find {m:y} as a function of {m:x}.</p>
+      <ol class="steps">
+        <li>{m:frac(ds, dx)=sqrt(1+(frac(dy, dx))^2)}, so {m:1+(frac(dy, dx))^2=1+4x} and {m:(frac(dy, dx))^2=4x}.</li>
+        <li>The curve rises, so {m:frac(dy, dx)=2 sqrt(x)}, and {m:y=int() 2 x^(1/2) dx=frac(4, 3)x^(3/2)+K}.</li>
+        <li>It passes through the origin, so {m:K=0} and {m:y=frac(4, 3)x^(3/2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a surface area to a limit</h3>
+      <p>The line {m:y=frac(4, 3)x} for {m:0<=x<=k} is spun about the {m:x}-axis, and the surface area is {m:80 pi}. Find {m:k}.</p>
+      <ol class="steps">
+        <li>{m:sqrt(1+frac(16, 9))=frac(5, 3)}, so {m:S=2 pi int(0, k) frac(4, 3)x*frac(5, 3) dx=2 pi*frac(20, 9)*frac(k^2, 2)=frac(20 pi, 9)k^2}.</li>
+        <li>Set {m:frac(20 pi, 9)k^2=80 pi}, so {m:k^2=36}.</li>
+        <li>{m:k>0}, so {m:k=6}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1.946" data-mode="value">
+      <p class="qtext">The curve {m:y=cosh(x)} has length {m:frac(24, 7)} from {m:x=0} to {m:x=k}. Find {m:k} to 3 decimal places.</p>
+      <ol class="ladder"><li>The length from {m:0} to {m:k} is {m:sinh(k)}. Set {m:sinh(k)=frac(24, 7)}.</li><li>Then {m:cosh(k)=sqrt(1+frac(576, 49))=frac(25, 7)}, and {m:e^k=sinh(k)+cosh(k)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.903">You set {m:cosh(k)=frac(24, 7)}, which is the height of the curve, and not the length. The length is {m:sinh(k)}, so {m:sinh(k)=frac(24, 7)} gives {m:k=ln 7=1.946}, not {m:cosh^(-1)(frac(24, 7))=1.903}.</li>
+        <li data-if="24/7">You took {m:k} to be the length. The length is {m:sinh(k)=frac(24, 7)}, which gives {m:k=ln 7=1.946}, not {m:frac(24, 7)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^k=frac(24, 7)+frac(25, 7)=7}, so {m:k=ln 7=1.946}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(2, 3)x^(3/2)} has length {m:42} from {m:x=0} to {m:x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The length is {m:frac(2, 3)((1+k)^(3/2)-1)}.</li><li>Set it equal to 42 and solve for {m:1+k} first.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You found {m:1+k=16} and stopped there. The unknown is {m:k}, so subtract the 1: {m:k=15}. Check: {m:frac(2, 3)(16^(3/2)-1)=frac(2, 3)(64-1)=42}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+k)^(3/2)-1=63}, so {m:(1+k)^(3/2)=64} and {m:1+k=16}. So {m:k=15}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">The line {m:y=frac(5, 12)x} for {m:0<=x<=k} is spun about the {m:x}-axis, and the surface area is {m:585 pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The surface area is {m:frac(65 pi, 144)k^2}, from the same working as in the cone question.</li><li>Set it equal to {m:585 pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1296">You found {m:k^2=1296} and stopped there. The unknown is {m:k}, so take the square root: {m:k=36}. Check: {m:frac(65, 144)*1296=585}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(65 pi, 144)k^2=585 pi}, so {m:k^2=585*frac(144, 65)=1296} and {m:k=36}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A curve through the origin rises as {m:x} increases, and {m:frac(ds, dx)=sqrt(1+9x)}. Find the value of {m:y} when {m:x=4}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(frac(dy, dx))^2=9x}, so {m:frac(dy, dx)=3 sqrt(x)}.</li><li>Integrate, and use the origin to fix the constant.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">You took {m:frac(dy, dx)=9x}, forgetting the square root of {m:9x}. The gradient is {m:3 sqrt(x)}, so {m:y=2x^(3/2)}, which is {m:2*8=16} at {m:x=4}, not {m:frac(9, 2)*16=72}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=int() 3x^(1/2) dx=2x^(3/2)}, with no constant because the curve passes through the origin. At {m:x=4}, {m:y=2*8=16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which curve has {m:frac(ds, dx)=cosh(x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=cosh(x)}</li>
+        <li data-why="The derivative of sinh is cosh, and 1 plus cosh squared is not cosh squared. The root is then bigger than cosh, so this curve has a different length element.">{m:y=sinh(x)}</li>
+        <li data-why="The derivative of this function is tanh, and 1 plus tanh squared is not equal to cosh squared. At x equal to 1, the first is about 1.58 and the second is about 2.38.">{m:y=ln(cosh(x))}</li>
+      </ul>
+      <ol class="ladder"><li>{m:frac(ds, dx)=sqrt(1+(frac(dy, dx))^2)}. Which {m:y} makes this {m:cosh(x)}?</li><li>You need {m:(frac(dy, dx))^2=cosh^2(x)-1}.</li></ol>
+      <div class="solution"><p>{m:cosh^2(x)-1=sinh^2(x)}, so {m:frac(dy, dx)=sinh(x)} and {m:y=cosh(x)+K}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> The length of {m:y=x^2} from {m:x=0} to {m:x=1} is {m:int(0, 1)(1+(2x)^2) dx}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She left out the square root, which should be over the whole of {m:1+(2x)^2}</li>
+        <li data-why="The gradient of x squared is 2x, and squaring it gives four times x squared. That part is right. The formula still needs a square root over the whole bracket.">The gradient should be {m:x} and not {m:2x}, because the power comes down as a factor</li>
+        <li data-why="The question gives the limits as 0 and 1, and Ana used them. The mistake is in the integrand, where the square root has been left out.">The upper limit should be 2</li>
+      </ul>
+      <ol class="ladder"><li>Compare her integrand with {m:sqrt(1+(frac(dy, dx))^2)}.</li><li>Is anything missing?</li></ol>
+      <div class="solution"><p>The integrand is {m:sqrt(1+4x^2)}, not {m:1+4x^2}. With the root, the integral is {m:s=frac(1, 4)(2 sqrt(5)+sinh^(-1)(2))=frac(1, 4)(4.4721+1.4436)=1.479}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> The length of {m:y=x^(3/2)} from {m:x=0} to {m:x=4} is {m:int(0, 4) sqrt(1+x^3) dx}, because {m:y^2=x^3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used {m:y^2} in the root, and it should be the square of the gradient</li>
+        <li data-why="The powers are fine, because y squared is x cubed. The fault is that y squared is not what the formula needs. The root contains the square of the gradient.">The power of {m:x} should be 2 and not 3, which would make the curve a parabola again</li>
+        <li data-why="The limits come straight from the question. The fault is in what is squared inside the root: it has to be the gradient, and not the height of the curve.">The lower limit should be 1</li>
+      </ul>
+      <ol class="ladder"><li>What goes inside the root: {m:y}, or {m:frac(dy, dx)}?</li><li>Differentiate {m:x^(3/2)}.</li></ol>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(3, 2)x^(1/2)}, so {m:(frac(dy, dx))^2=frac(9, 4)x}. The length is {m:int(0, 4) sqrt(1+frac(9, 4)x) dx=frac(8, 27)(10^(3/2)-1)=9.073}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> The curve {m:y=sqrt(2x)} for {m:0<=x<=12} is spun about the {m:x}-axis, so the surface area is {m:2 pi int(0, 12) x sqrt(1+(frac(dy, dx))^2) dx}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The distance from the {m:x}-axis is {m:y}, so {m:y} should replace {m:x}</li>
+        <li data-why="The factor of 2 pi is right for one full turn. The mistake is the distance from the axis, which for a spin about the x-axis is y, not x.">The {m:2 pi} should be {m:pi}, because the curve only turns through half a circle</li>
+        <li data-why="Surface area always uses the length element, with its square root. The volume formula is the one without a root. The fault is the distance from the axis.">The root should be left out</li>
+      </ul>
+      <ol class="ladder"><li>Which axis is the curve spun about?</li><li>How far is a point of the curve from that axis?</li></ol>
+      <div class="solution"><p>The band at {m:(x, y)} has radius {m:y}, so {m:S=2 pi int(0, 12) y sqrt(1+(frac(dy, dx))^2) dx}. Here {m:frac(dy, dx)=frac(1, sqrt(2x))}, so {m:y sqrt(1+(frac(dy, dx))^2)=sqrt(2x)*sqrt(frac(2x+1, 2x))=sqrt(2x+1)}. Then {m:S=2 pi[frac(1, 3)(2x+1)^(3/2)]_0^12=frac(2 pi, 3)(125-1)=frac(248 pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> For {m:x=t^2}, {m:y=t^3}, the length element is {m:ds=sqrt(2t+3t^2) dt}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He added the two rates without squaring them, so it is {m:sqrt(4t^2+9t^4)}</li>
+        <li data-why="Both derivatives are correct, since the derivative of t squared is 2t and the derivative of t cubed is 3 times t squared. The mistake is that they were not squared before adding.">The derivative of {m:t^3} should be {m:t^2}</li>
+        <li data-why="The 1 belongs to the Cartesian formula. For parametric equations, the two squared rates are added with nothing extra, so adding a 1 would be a second mistake.">There should be a {m:1} inside the root, as in the Cartesian formula for a length</li>
+      </ul>
+      <ol class="ladder"><li>Pythagoras adds squares.</li><li>What are {m:(2t)^2} and {m:(3t^2)^2}?</li></ol>
+      <div class="solution"><p>{m:(frac(dx, dt))^2+(frac(dy, dt))^2=4t^2+9t^4}, so {m:ds=t sqrt(4+9t^2) dt} for {m:t>=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> For the cardioid {m:r=1+cos(theta)}, {m:0<=theta<=2 pi}, the root is {m:2cos(frac(theta, 2))}, so the length is {m:[4sin(frac(theta, 2))]_0^(2 pi)=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The root is {m:2abs(cos(frac(theta, 2)))}, which is never negative</li>
+        <li data-why="The cardioid has a definite length, which is not zero. The root is a length element, and a length element is never negative, so the integrand cannot be allowed to go below zero.">A closed curve has length 0, because the end of the path is where it began</li>
+        <li data-why="The limits of zero and two pi are the whole cardioid, and the question asks for that. The fault is that the root of a square is positive, which the working has not respected.">The limits should be 0 and {m:pi}</li>
+      </ul>
+      <ol class="ladder"><li>The root of {m:4cos^2(frac(theta, 2))} is always positive.</li><li>Is {m:cos(frac(theta, 2))} positive on all of {m:0<=theta<=2 pi}?</li></ol>
+      <div class="solution"><p>The length is twice the first half: {m:2int(0, pi) 2cos(frac(theta, 2)) d theta=2[4sin(frac(theta, 2))]_0^pi=8}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="33/16" data-mode="value">
+      <p class="qtext">Find the length of {m:y=frac(x^4, 8)+frac(1, 4x^2)} from {m:x=1} to {m:x=2}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=frac(x^3, 2)-frac(1, 2x^3)}, and {m:1+(frac(dy, dx))^2=(frac(x^3, 2)+frac(1, 2x^3))^2}.</li><li>{m:s=int(1, 2)(frac(x^3, 2)+frac(1, 2x^3)) dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="31/16">You left out the lower limit. {m:[frac(x^4, 8)-frac(1, 4x^2)]} is {m:frac(31, 16)} at {m:x=2}, and {m:-frac(1, 8)} at {m:x=1}. Subtracting gives {m:frac(31, 16)+frac(1, 8)=frac(33, 16)}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=[frac(x^4, 8)-frac(1, 4x^2)]_1^2=(2-frac(1, 16))-(frac(1, 8)-frac(1, 4))}, which is {m:frac(31, 16)+frac(1, 8)=frac(33, 16)}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Find the length of {m:x=3t^2}, {m:y=2t^3} for {m:0<=t<=sqrt(3)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(dx, dt)=6t} and {m:frac(dy, dt)=6t^2}.</li><li>The speed is {m:6t sqrt(1+t^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You left out the 2. The integral of {m:6t(1+t^2)^(1/2)} is {m:2(1+t^2)^(3/2)}, so {m:2(8-1)=14}, not {m:8-1=7}.</li>
+        <li data-if="16">You forgot to subtract the value at {m:t=0}. {m:[2(1+t^2)^(3/2)]_0^(sqrt(3))=2*8-2*1=14}, not {m:2*8=16}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, sqrt(3)) 6t sqrt(1+t^2) dt=[2(1+t^2)^(3/2)]_0^(sqrt(3))=2(8-1)=14}.</p></div>
+    </div>
+    <div class="q" data-answers="3.354" data-mode="value">
+      <p class="qtext">Find the length of {m:r=e^(2 theta)} for {m:0<=theta<=ln 2}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:frac(dr, d theta)=2e^(2 theta)}, so the sum is {m:5e^(4 theta)}.</li><li>The root is {m:sqrt(5)e^(2 theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.708">You integrated {m:e^(2 theta)} as {m:e^(2 theta)}, with no {m:frac(1, 2)}. That gives {m:3 sqrt(5)=6.708}. The integral is {m:frac(1, 2)e^(2 theta)}, so the length is {m:frac(3 sqrt(5), 2)=3.354}.</li>
+        <li data-if="1.5">You left out the derivative term, so the root was {m:sqrt(r^2)=e^(2 theta)} and the length {m:frac(4-1, 2)=1.5}. The root is {m:sqrt(5)e^(2 theta)}, which gives {m:3.354}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=int(0, ln 2) sqrt(5)e^(2 theta) d theta=[frac(sqrt(5), 2)e^(2 theta)]_0^(ln 2)=frac(sqrt(5), 2)(4-1)=3.354}.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">The curve {m:y=sqrt(16-x^2)} for {m:0<=x<=4} is spun about the {m:x}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The curve is a quarter of a circle of radius 4, and {m:y ds=4 dx}.</li><li>{m:S=2 pi int(0, 4) 4 dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You used {m:pi} in place of {m:2 pi}. The integral is {m:int(0, 4) 4 dx=16}, and {m:S=2 pi*16=32 pi}, not {m:16 pi}.</li>
+        <li data-if="64">You used {m:-4<=x<=4}, which is a whole sphere. The question stops at {m:x=0}, a hemisphere, half of {m:64 pi}: {m:S=32 pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=2 pi*4*4=32 pi}. A hemisphere of radius 4 has curved area {m:2 pi r^2=32 pi}.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">The line {m:x=3t}, {m:y=4t} for {m:1<=t<=2} is spun about the {m:y}-axis. Its surface area is {m:S=k pi}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The speed is 5, and the distance from the {m:y}-axis is {m:x=3t}.</li><li>{m:S=2 pi int(1, 2) 3t*5 dt}.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">You integrated {m:t} as {m:t^2}, with no {m:frac(1, 2)}. {m:[frac(t^2, 2)]_1^2=frac(3, 2)}, so {m:S=2 pi*15*frac(3, 2)=45 pi}, not {m:2 pi*15*3=90 pi}.</li>
+        <li data-if="45/2">You used {m:pi} in place of {m:2 pi}. The integral is {m:15*frac(3, 2)=frac(45, 2)}, and {m:S=2 pi} times it, which is {m:45 pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:S=30 pi[frac(t^2, 2)]_1^2=30 pi*frac(3, 2)=45 pi}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve is spun about the {m:x}-axis. Which pair gives the quantity added up for its volume and for its surface area?</p>
+      <ul class="options">
+        <li data-correct>Volume: {m:pi y^2 dx}. Surface area: {m:2 pi y ds}</li>
+        <li data-why="These are the wrong way round. The disc has area pi y squared and width dx, which is the volume. The band has circumference two pi y and width ds, which is the surface.">Volume: {m:2 pi y ds}. Surface area: {m:pi y^2 dx}</li>
+        <li data-why="The surface is made of bands, not discs, and its width is the length element ds, not dx. Using the same quantity for both would give a number that is not an area.">Volume: {m:pi y^2 dx}. Surface area: {m:pi y^2 ds}</li>
+      </ul>
+      <ol class="ladder"><li>A thin disc is flat. A thin band is a ring round the outside.</li><li>Which one has {m:ds} in it?</li></ol>
+      <div class="solution"><p>Discs of area {m:pi y^2} and width {m:dx} fill the solid. Bands of circumference {m:2 pi y} and width {m:ds} cover its surface.</p></div>
+    </div>
+    <div class="q" data-answers="15/16" data-mode="value">
+      <p class="qtext">Find the length of {m:y=frac(1, 2)cosh(2x)} from {m:x=0} to {m:x=ln 2}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=sinh(2x)}, so the root is {m:cosh(2x)}.</li><li>{m:int() cosh(2x) dx=frac(1, 2)sinh(2x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15/8">You integrated {m:cosh(2x)} as {m:sinh(2x)}, with no {m:frac(1, 2)}. That gives {m:sinh(2 ln 2)=frac(15, 8)}. The integral is {m:frac(1, 2)sinh(2x)}, which gives {m:frac(15, 16)}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=[frac(1, 2)sinh(2x)]_0^(ln 2)=frac(1, 2)*frac(15, 8)=frac(15, 16)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/8" data-mode="value">
+      <p class="qtext">The line {m:y=frac(3, 4)x} for {m:0<=x<=8} is spun about the {m:x}-axis. The solid has volume {m:V} and the curved surface has area {m:S}. Find {m:frac(S, V)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:V=pi int(0, 8) frac(9, 16)x^2 dx} and {m:S=2 pi int(0, 8) frac(3, 4)x*frac(5, 4) dx}.</li><li>{m:V=96 pi} and {m:S=60 pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/5">You divided the wrong way round, {m:frac(V, S)=frac(96, 60)=frac(8, 5)}. The question asks for the surface over the volume, {m:frac(60 pi, 96 pi)=frac(5, 8)}.</li>
+      </ul>
+      <div class="solution"><p>{m:V=pi*frac(9, 16)*frac(512, 3)=96 pi}. {m:S=2 pi*frac(15, 16)*32=60 pi}. So {m:frac(S, V)=frac(60, 96)=frac(5, 8)}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The curve {m:C} has equation {m:y=frac(x^4, 16)+frac(1, 2x^2)} for {m:1<=x<=2}.</p>
+    <div class="q" data-answers="-3/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the gradient of {m:C} at {m:x=1}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Write {m:frac(1, 2x^2)} as {m:frac(1, 2)x^(-2)}.</li><li>{m:frac(dy, dx)=frac(x^3, 4)-x^(-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/4">You lost the minus sign on the second term. The derivative of {m:frac(1, 2)x^(-2)} is {m:-x^(-3)}, so at {m:x=1} the gradient is {m:frac(1, 4)-1=-frac(3, 4)}, and not {m:frac(1, 4)+1=frac(5, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=frac(x^3, 4)-frac(1, x^3)}. At {m:x=1} this is {m:frac(1, 4)-1=-frac(3, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=frac(x^3, 4)-x^(-3)}</li><li><b>A1</b> for {m:-frac(3, 4)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that {m:1+(frac(dy, dx))^2=(frac(x^3, 4)+frac(1, x^3))^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Square {m:frac(x^3, 4)-frac(1, x^3)}. The middle term is {m:-2*frac(x^3, 4)*frac(1, x^3)}.</li><li>The middle term is a number, {m:-frac(1, 2)}.</li></ol>
+      <div class="solution">
+        <p>{m:(frac(dy, dx))^2=frac(x^6, 16)-frac(1, 2)+frac(1, x^6)}. Adding 1 gives {m:frac(x^6, 16)+frac(1, 2)+frac(1, x^6)}. This is {m:(frac(x^3, 4)+frac(1, x^3))^2}, because the middle term of that square is {m:2*frac(x^3, 4)*frac(1, x^3)=frac(1, 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for squaring {m:frac(dy, dx)}, with the middle term {m:-frac(1, 2)}</li><li><b>A1</b> for {m:1+(frac(dy, dx))^2=frac(x^6, 16)+frac(1, 2)+frac(1, x^6)}</li><li><b>A1</b> for recognising the perfect square {m:(frac(x^3, 4)+frac(1, x^3))^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="21/16" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the exact length of {m:C}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>By part (b), the root is {m:frac(x^3, 4)+frac(1, x^3)}.</li><li>{m:int() (frac(x^3, 4)+x^(-3)) dx=frac(x^4, 16)-frac(1, 2x^2)}.</li><li>Put in both limits, and subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/8">You put in the upper limit only. {m:[frac(x^4, 16)-frac(1, 2x^2)]} at {m:x=2} is {m:1-frac(1, 8)=frac(7, 8)}. At {m:x=1} it is {m:frac(1, 16)-frac(1, 2)=-frac(7, 16)}, so the length is {m:frac(7, 8)+frac(7, 16)=frac(21, 16)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s=int(1, 2) (frac(x^3, 4)+x^(-3)) dx=[frac(x^4, 16)-frac(1, 2x^2)]_1^2}, which is {m:(1-frac(1, 8))-(frac(1, 16)-frac(1, 2))=frac(21, 16)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:s=int(1, 2) (frac(x^3, 4)+x^(-3)) dx}</li><li><b>A1</b> for the integral {m:frac(x^4, 16)-frac(1, 2x^2)}</li><li><b>A1</b> for {m:frac(21, 16)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.165" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The straight chord joins the ends of {m:C}, at {m:x=1} and {m:x=2}. Find the length of the curve minus the length of the chord. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The ends are {m:(1, frac(9, 16))} and {m:(2, frac(9, 8))}.</li><li>The chord has run {m:1} and rise {m:frac(9, 16)}, so its length is {m:sqrt(1+frac(81, 256))=frac(sqrt(337), 16)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.147">That is the length of the chord alone. The curve minus the chord is {m:frac(21, 16)-frac(sqrt(337), 16)=1.3125-1.147=0.165}.</li>
+      </ul>
+      <div class="solution">
+        <p>The chord is {m:frac(sqrt(337), 16)=1.147}. The difference is {m:1.3125-1.1473=0.165}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the chord length {m:sqrt(1^2+(frac(9, 16))^2)}</li><li><b>A1</b> for {m:0.165}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>A curve is given by {m:x=frac(2, 3)t^3-2t}, {m:y=2t^2}, for {m:1<=t<=3}.</p>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:frac(dx, dt)} when {m:t=2}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate each term of {m:x} with respect to {m:t}.</li><li>{m:frac(dx, dt)=2t^2-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You left out the {m:-2} from the second term. At {m:t=2} the first term alone is {m:2t^2=8}. The full derivative is {m:2t^2-2=8-2=6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(dx, dt)=2t^2-2}, which is {m:8-2=6} at {m:t=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dx, dt)=2t^2-2}</li><li><b>A1</b> for {m:6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that {m:(frac(dx, dt))^2+(frac(dy, dt))^2=4(t^2+1)^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:frac(dy, dt)=4t}.</li><li>Expand {m:(2t^2-2)^2} and add {m:16t^2}.</li></ol>
+      <div class="solution">
+        <p>{m:(2t^2-2)^2=4t^4-8t^2+4}, and {m:(4t)^2=16t^2}. The sum is {m:4t^4+8t^2+4=4(t^4+2t^2+1)=4(t^2+1)^2}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:frac(dy, dt)=4t}</li><li><b>M1</b> for expanding {m:(2t^2-2)^2} and adding {m:16t^2}</li><li><b>A1</b> for {m:4t^4+8t^2+4=4(t^2+1)^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="64/3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the exact length of the curve. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>By part (b), the speed is {m:sqrt(4(t^2+1)^2)=2(t^2+1)}.</li><li>Integrate {m:2t^2+2} from {m:t=1} to {m:t=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32/3">You took the speed to be {m:t^2+1}, with the {m:sqrt(4)=2} left out. That gives {m:frac(32, 3)}. The speed is {m:2(t^2+1)}, which gives {m:frac(64, 3)}.</li>
+        <li data-if="128/3">You took the root of {m:4(t^2+1)^2} to be {m:4(t^2+1)}. The root of 4 is 2, so the speed is {m:2(t^2+1)} and the length is {m:frac(64, 3)}, not {m:frac(128, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s=int(1, 3) 2(t^2+1) dt=[frac(2t^3, 3)+2t]_1^3=(18+6)-(frac(2, 3)+2)=frac(64, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the speed {m:2(t^2+1)}</li><li><b>M1</b> for {m:s=int(1, 3) 2(t^2+1) dt}</li><li><b>A1</b> for {m:frac(64, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="32/3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] A point moves along the curve as {m:t} goes from 1 to 3, where {m:t} is the time in seconds. Find its average speed. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Average speed is distance divided by time.</li><li>The time taken is {m:3-1} seconds.</li></ol>
+      <ul class="wrong">
+        <li data-if="64/3">That is the distance travelled, and not the speed. The time taken is {m:3-1=2}, so the average speed is {m:frac(64, 3)} divided by 2, which is {m:frac(32, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(64, 3)} divided by {m:2} is {m:frac(32, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing the length by the time, {m:3-1=2}</li><li><b>A1</b> for {m:frac(32, 3)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>A spiral has polar equation {m:r=e^(3 theta/4)} for {m:0<=theta<=frac(4, 3) ln 3}.</p>
+    <div class="q" data-answers="3/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:frac(dr, d theta)} when {m:theta=0}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The derivative of {m:e^(k theta)} is {m:k e^(k theta)}.</li><li>Here {m:k=frac(3, 4)}, and {m:e^0=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">You divided by the coefficient of {m:theta}, as you would when integrating. Differentiating multiplies by it, so {m:frac(dr, d theta)=frac(3, 4)e^(3 theta/4)}, which is {m:frac(3, 4)} at {m:theta=0}, and not {m:frac(4, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(dr, d theta)=frac(3, 4)e^(3 theta/4)}, which is {m:frac(3, 4)} at {m:theta=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dr, d theta)=frac(3, 4)e^(3 theta/4)}</li><li><b>A1</b> for {m:frac(3, 4)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that {m:r^2+(frac(dr, d theta))^2=frac(25, 16)e^(3 theta/2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:r^2=e^(3 theta/2)}.</li><li>{m:(frac(dr, d theta))^2=frac(9, 16)e^(3 theta/2)}.</li></ol>
+      <div class="solution">
+        <p>{m:r^2=(e^(3 theta/4))^2=e^(3 theta/2)} and {m:(frac(dr, d theta))^2=frac(9, 16)e^(3 theta/2)}. The sum is {m:(1+frac(9, 16))e^(3 theta/2)=frac(25, 16)e^(3 theta/2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:r^2=e^(3 theta/2)}</li><li><b>M1</b> for {m:(frac(dr, d theta))^2=frac(9, 16)e^(3 theta/2)}</li><li><b>A1</b> for {m:1+frac(9, 16)=frac(25, 16)}, and the result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10/3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the exact length of the spiral. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>By part (b), the root is {m:frac(5, 4)e^(3 theta/4)}.</li><li>An integral of {m:e^(3 theta/4)} is {m:frac(4, 3)e^(3 theta/4)}.</li><li>At the upper limit, {m:e^(3 theta/4)=e^(ln 3)=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15/8">You multiplied by {m:frac(3, 4)} when you integrated {m:e^(3 theta/4)}. Integrating divides by it, so the integral is {m:frac(4, 3)e^(3 theta/4)} and the length is {m:frac(5, 4)*frac(4, 3)*(3-1)=frac(10, 3)}, and not {m:frac(5, 4)*frac(3, 4)*2=frac(15, 8)}.</li>
+        <li data-if="5/2">You left out the factor from the integration, so you used {m:frac(5, 4)*(3-1)=frac(5, 2)}. Integrating {m:e^(3 theta/4)} gives a factor {m:frac(4, 3)}, so the length is {m:frac(5, 4)*frac(4, 3)*2=frac(10, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s=int(0, frac(4, 3) ln 3) frac(5, 4)e^(3 theta/4) d theta=[frac(5, 3)e^(3 theta/4)]_0^(frac(4, 3) ln 3)}, which is {m:frac(5, 3)(3-1)=frac(10, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the root {m:frac(5, 4)e^(3 theta/4)}</li><li><b>M1</b> for the integral {m:frac(5, 3)e^(3 theta/4)}</li><li><b>A1</b> for {m:frac(10, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="20/3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The same spiral is continued to larger {m:theta}. Find the length of the part from {m:r=2} to {m:r=6}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dr, d theta)=frac(3, 4)r}, so {m:r d theta=frac(4, 3) dr}.</li><li>The length is {m:int() frac(5, 4) r d theta=frac(5, 3) int() dr}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the change in {m:r}, which is {m:6-2=4}. The length is {m:frac(5, 3)} times the change in {m:r}, so it is {m:frac(5, 3)*4=frac(20, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>The length is {m:frac(5, 3)(6-2)=frac(20, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for length {m:=frac(5, 3)} times the change in {m:r}</li><li><b>A1</b> for {m:frac(20, 3)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>The curve {m:y=2 sqrt(x)} for {m:0<=x<=3} is spun through {m:2 pi} about the {m:x}-axis to make a bowl.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:frac(dy, dx)} when {m:x=frac(1, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:2 sqrt(x)} as {m:2x^(1/2)}.</li><li>{m:frac(dy, dx)=x^(-1/2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took {m:x^(-1/2)} to be {m:frac(1, x)}, which is 4 at {m:x=frac(1, 4)}. It is {m:frac(1, sqrt(x))}, which is {m:frac(1, frac(1, 2))=2} there, and not 4.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=x^(-1/2)=frac(1, sqrt(x))}, which is {m:frac(1, frac(1, 2))=2} at {m:x=frac(1, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=x^(-1/2)}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that {m:y sqrt(1+(frac(dy, dx))^2)=2 sqrt(x+1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:(frac(dy, dx))^2=frac(1, x)}.</li><li>Write {m:1+frac(1, x)} as a single fraction, then take the root.</li></ol>
+      <div class="solution">
+        <p>{m:1+(frac(dy, dx))^2=1+frac(1, x)=frac(x+1, x)}. So {m:y sqrt(1+(frac(dy, dx))^2)=2 sqrt(x)*sqrt(frac(x+1, x))=2 sqrt(x+1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(frac(dy, dx))^2=frac(1, x)}</li><li><b>A1</b> for {m:1+frac(1, x)=frac(x+1, x)}</li><li><b>A1</b> for {m:2 sqrt(x)*sqrt(frac(x+1, x))=2 sqrt(x+1)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="56/3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The curved surface area of the bowl is {m:S=k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:S=2 pi int(0, 3) y sqrt(1+(frac(dy, dx))^2) dx}, and part (b) gives the integrand.</li><li>An integral of {m:sqrt(x+1)} is {m:frac(2, 3)(x+1)^(3/2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="28/3">You left out the factor 2 from {m:2 pi}, so you found {m:pi int(0, 3) 2 sqrt(x+1) dx=frac(28, 3)pi}. The full formula has {m:2 pi}, so {m:S=frac(56, 3)pi}.</li>
+        <li data-if="28">You integrated {m:sqrt(x+1)} as {m:(x+1)^(3/2)}, with no {m:frac(2, 3)}. That gives {m:4*7=28}. The integral has the factor {m:frac(2, 3)}, so {m:k=4*frac(2, 3)*7=frac(56, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:S=2 pi int(0, 3) 2 sqrt(x+1) dx=4 pi [frac(2, 3)(x+1)^(3/2)]_0^3=4 pi*frac(2, 3)(8-1)=frac(56, 3)pi}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:S=2 pi int(0, 3) 2 sqrt(x+1) dx}</li><li><b>A1</b> for the integral {m:frac(2, 3)(x+1)^(3/2)}</li><li><b>A1</b> for {m:k=frac(56, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="92/3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The bowl is closed by a flat circular lid at {m:x=3}. The total surface area, with the lid, is {m:T=m pi}. Find {m:m}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The lid is a disc. Its radius is the height of the curve at {m:x=3}.</li><li>The radius is {m:y=2 sqrt(3)}, so the area is {m:pi y^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="56/3">That is the curved part only. The lid has radius {m:2 sqrt(3)}, so its area is {m:12 pi}. The total is {m:frac(56, 3)+12=frac(92, 3)}.</li>
+        <li data-if="65/3">You took the radius of the lid to be {m:sqrt(3)}, with the 2 left out. The radius is {m:y=2 sqrt(3)}, so the area is {m:12 pi} and the total is {m:frac(56, 3)+12=frac(92, 3)}, and not {m:frac(56, 3)+3=frac(65, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>The lid has radius {m:2 sqrt(3)} and area {m:pi(2 sqrt(3))^2=12 pi}. So {m:T=frac(56, 3)pi+12 pi=frac(92, 3)pi}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the lid area {m:pi(2 sqrt(3))^2=12 pi}</li><li><b>A1</b> for {m:frac(92, 3)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a tiny piece is a hypotenuse.</b> Over a very small step, a smooth curve is almost a straight line. A straight line across a run {m:dx} and a rise {m:dy} has length {m:sqrt(dx^2+dy^2)}. Adding up all the tiny pieces gives the integral.</li>
+      <li><b>Why the length of the curve is more than the chord.</b> The straight chord is the shortest path between two points. Every extra bend adds length, which is why the chords in the figure get closer to the arc from below as there are more of them.</li>
+      <li><b>Why the square root often disappears.</b> The curves in exam questions are chosen so that {m:1+(frac(dy, dx))^2} is a perfect square. Check for it before you try any other method.</li>
+      <li><b>Why surface area has the factor {m:2 pi y}.</b> A tiny piece of arc of length {m:ds} spins into a thin band. The band is a strip of length {m:2 pi y}, the circumference at height {m:y}, and width {m:ds}. So its area is {m:2 pi y ds}.</li>
+      <li><b>Why surface area uses {m:ds} and not {m:dx}.</b> The band is as wide as the slanted arc, and not as wide as its shadow on the axis. Using {m:dx} would treat the curve as a cylinder, and give a smaller number.</li>
+      <li><b>Why polar length has {m:r^2+(frac(dr, d theta))^2}.</b> A small step in {m:theta} moves the point across by {m:r d theta}, at right angles to the radius, and along the radius by {m:dr}. These two moves are at right angles, so Pythagoras gives {m:ds^2=dr^2+r^2 d theta^2}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Leaving out the &ldquo;1 +&rdquo; under the root, and so finding {m:int() frac(dy, dx) dx}, which is only the rise.</li>
+      <li>Squaring {m:1+frac(dy, dx)} in place of {m:1+(frac(dy, dx))^2}. The square is on the derivative only.</li>
+      <li>Writing the derivative upside down. In {m:frac(dy, dx)} the numerator is the change in {m:y} and the denominator is the change in {m:x}, so a steep curve has a large value.</li>
+      <li>Forgetting the middle term when the derivative has two terms. {m:(a-b)^2} has {m:-2 a b}, and adding the 1 turns it into the middle term of {m:(a+b)^2}.</li>
+      <li>Mixing the variable of the integral with the variable of the limits. Parametric limits are values of {m:t}, and polar limits are values of {m:theta}.</li>
+      <li>Using {m:y} as the radius when spinning about the {m:y}-axis. The radius is the distance from the axis you spin about, so it is {m:x} there.</li>
+      <li>Dropping the {m:2 pi} in a surface area, or treating it as a volume and squaring the radius.</li>
+      <li>Forgetting that a closed shape has a lid, or a base, as well as the curved surface.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="arc-length-surface-area">
+      <li><label><input type="checkbox"> explain where {m:sqrt(1+(frac(dy, dx))^2)} comes from, and use it to find the length of a Cartesian curve</label></li>
+      <li><label><input type="checkbox"> spot when {m:1+(frac(dy, dx))^2} is a perfect square, and when it needs a hyperbolic substitution</label></li>
+      <li><label><input type="checkbox"> find the length of a parametric curve, with limits in the parameter</label></li>
+      <li><label><input type="checkbox"> find the length of a polar curve from {m:r^2+(frac(dr, d theta))^2}</label></li>
+      <li><label><input type="checkbox"> find the area of the surface made by spinning a curve about the {m:x}-axis or the {m:y}-axis, in Cartesian and parametric form</label></li>
+      <li><label><input type="checkbox"> choose the right formula, and tell a surface area from a volume</label></li>
+      <li><label><input type="checkbox"> work backwards from a length to an unknown limit, and prove a length or surface area result</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

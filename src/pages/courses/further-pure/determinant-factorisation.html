@@ -1,0 +1,1330 @@
+<main class="book strand-fp-matrices" data-calc="scientific" data-book-page="topic" data-topic="determinant-factorisation">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Matrices &middot; Part 3</span>
+      <h1>Factorising determinants</h1>
+      <p class="lead">A 3 by 3 determinant with letters in it can be a long expression, and expanding it often gives a tangle that is hard to factorise. There is a better way. You can change the rows and columns of a determinant in ways whose effect you know exactly. Some changes leave the determinant alone, one flips its sign, one multiplies it. Use them to take out common factors, to make zeros, and to spot factors such as {m:(a-b)} before you ever expand. This page shows the three kinds of change, how to take out a factor, how to make zeros and expand, how to spot a factor, and how to finish with a determinant that is <em>fully</em> factorised.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, eigenvalues and eigenvectors, where you set a determinant with an unknown in it equal to zero and need its factors, and in exam questions that say &ldquo;show that the determinant is equal to&rdquo; a product of brackets.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Factorising determinants</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="determinants.html">Determinants</a>. You need to find a 3 by 3 determinant by expanding along the top row, to know that a determinant of zero means the matrix is singular, and to know that {m:det(k A)=k^3 det A} for a 3 by 3 matrix. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-row-and-column-operations">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> This is an extension topic. Some Further Maths specifications include using row and column operations to simplify and factorise a determinant, and others leave it out, so check your own specification before you spend time on it. The skills here (taking out a factor, making zeros, spotting a factor) also make the next topic, eigenvalues, much quicker for every course.</p>
+    <p><b>Names.</b> This page writes {m:R_1}, {m:R_2} and {m:R_3} for the three rows of a determinant, counting from the top, and {m:C_1}, {m:C_2} and {m:C_3} for the three columns, counting from the left. {m:R_2 -> R_2-3R_1} means &ldquo;replace row 2 by row 2 minus 3 times row 1&rdquo;. A determinant is written between vertical bars, like {m:dmat(1, 2; 3, 4)}.</p>
+    <p><b>Calculator or by hand?</b> Every question here is by hand: the point of the topic is the method, and an exam question that says &ldquo;show that&rdquo; needs your working. Use a calculator afterwards, to check a numerical determinant, and to test a factorised answer by putting in numbers for the letters.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>When a question asks for two values, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>When a question asks for a factorised answer, put each factor in brackets and write the factors one after another, like <span class="typed">(x-1)(x+3)</span>. A power is typed like <span class="typed">x^2</span>, and a product of letters like <span class="typed">abc</span> or <span class="typed">4x</span>. The factors may be in any order, but an expanded answer is not accepted when the question asks for a factorised one.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">Find {m:dmat(3, -2; 4, 5)}. Type only the number.</p>
+      <ol class="ladder"><li>For a 2 by 2 determinant, multiply the main diagonal and take away the product of the other diagonal.</li><li>{m:3*5=15} and {m:(-2)*4=-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added the two products, {m:15+(-8)=7}. The second product is taken away: {m:15-(-8)=23}.</li>
+        <li data-if="-23">You took the diagonals away the wrong way round, {m:(-8)-15=-23}. The determinant is the main diagonal minus the other: {m:15-(-8)=23}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(3, -2; 4, 5)=3*5-(-2)*4=15+8=23}.</p></div>
+    </div>
+    <div class="q" data-answers="-13" data-mode="value">
+      <p class="qtext">Find {m:dmat(1, 0, 2; 0, 3, 1; 2, 1, 0)} by expanding along the top row. Type only the number.</p>
+      <ol class="ladder"><li>The signs along the top row are plus, minus, plus. The middle piece is zero, because its number is zero.</li><li>The first piece is {m:1*(3*0-1*1)=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You stopped after the first piece, {m:-1}. The third number in the top row is 2, and its piece {m:2*(0*1-3*2)=-12} must be added too: {m:-1-12=-13}.</li>
+        <li data-if="11">You took the third piece as {m:+12}. The 2 by 2 determinant is {m:0*1-3*2=-6}, so the piece is {m:2*(-6)=-12}, and the total is {m:-1-12=-13}, not {m:-1+12=11}.</li>
+      </ul>
+      <div class="solution"><p>{m:1*(3*0-1*1)-0+2*(0*1-3*2)=-1-0-12=-13}.</p></div>
+    </div>
+    <div class="q" data-answers="(b-a)(b+a);(b+a)(b-a);(a+b)(b-a);(b-a)(a+b)" data-mode="exact">
+      <p class="qtext">Factorise {m:b^2-a^2}. Type it like <span class="typed">(x-1)(x+3)</span>.</p>
+      <ol class="ladder"><li>It is a difference of two squares.</li><li>{m:p^2-q^2=(p-q)(p+q)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(b-a)^2;(b-a)(b-a)">You squared the difference, and {m:(b-a)(b-a)=b^2-2a b+a^2}, which has a middle term. A difference of two squares has none: {m:b^2-a^2=(b-a)(b+a)}.</li>
+      </ul>
+      <div class="solution"><p>{m:b^2-a^2=(b-a)(b+a)}. Check by expanding: {m:b^2+a b-a b-a^2=b^2-a^2}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-10" data-mode="value">
+      <p class="qtext">The 3 by 3 matrices {m:A} and {m:B} have {m:det A=5} and {m:det B=-2}. Find {m:det(A B)}. Type only the number.</p>
+      <ol class="ladder"><li>The determinant of a product is the product of the determinants.</li><li>{m:det(A B)=det A*det B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You added the determinants, {m:5+(-2)=3}. Products behave like products: {m:5*(-2)=-10}.</li>
+      </ul>
+      <div class="solution"><p>{m:det(A B)=5*(-2)=-10}.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">The 3 by 3 matrix {m:A} has {m:det A=5}. Find {m:det(2A)}. Type only the number.</p>
+      <ol class="ladder"><li>Multiplying every entry by 2 doubles each of the three rows.</li><li>Each doubled row doubles the determinant.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You doubled the determinant once, {m:2*5=10}. There are three rows, each doubled, so the factor is {m:2^3=8} and the answer is {m:8*5=40}.</li>
+        <li data-if="20">You used {m:2^2=4}, which is the factor for a 2 by 2 matrix, giving {m:4*5=20}. A 3 by 3 matrix has three rows, so the factor is {m:2^3=8} and the answer is {m:8*5=40}.</li>
+      </ul>
+      <div class="solution"><p>{m:det(2A)=2^3 det A=8*5=40}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Row and column operations</h2>
+    <p>You know how to find a 3 by 3 determinant by expanding along the top row. That works, but with letters in the entries it makes a long expression. A better plan is to change the determinant first, using a few steps whose effect you know. There are three kinds of step, and they work on columns in exactly the same way as on rows.</p>
+    <div class="key">
+      <p><b>Key idea:</b> three changes to the rows (or to the columns) of a determinant, and what each does to its value.</p>
+      <ol>
+        <li><b>Swap</b> two rows. The determinant changes sign.</li>
+        <li><b>Multiply</b> every entry of one row by {m:k}. The determinant is multiplied by {m:k}.</li>
+        <li><b>Add a multiple</b> of one row to a <em>different</em> row, such as {m:R_1 -> R_1-2R_2}. The determinant does not change.</li>
+      </ol>
+      <p>Two equal rows, a row of zeros, or one row that is a multiple of another all give a determinant of {m:0}.</p>
+    </div>
+    <p>Here is why the third change is safe, drawn with a 2 by 2 determinant. The columns {m:(3, 1)} and {m:(1, 2)} make a slanted box (a parallelogram) of area {m:dmat(3, 1; 1, 2)=5}. Replace the second column by {m:C_2 -> C_2-C_1}, which is {m:(-2, 1)}. The new box has the same base, along {m:(3, 1)}, and slides its far side along a line parallel to that base, so it has the same height and the same area. In three dimensions the same happens to the volume.</p>
+    <figure class="figure-lg">{fig:determinant-factorisation-before}<figcaption>The unit square sent by the matrix with columns {m:(3, 1)} and {m:(1, 2)}. The image has area 5.</figcaption></figure>
+    <figure class="figure-lg">{fig:determinant-factorisation-after}<figcaption>The same matrix after {m:C_2 -> C_2-C_1}, which has columns {m:(3, 1)} and {m:(-2, 1)}. The image is a different shape with the same area, 5.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: swapping two rows</h3>
+      <p>Find {m:dmat(1, 2, 3; 0, 1, 4; 5, 6, 0)}, then swap {m:R_1} and {m:R_2} and find the new determinant.</p>
+      <ol class="steps">
+        <li>{m:1*(1*0-4*6)-2*(0*0-4*5)+3*(0*6-1*5)=-24+40-15=1}.</li>
+        <li>After the swap the top row is {m:(0, 1, 4)}: {m:0*(2*0-3*6)-1*(1*0-3*5)+4*(1*6-2*5)=0+15-16=-1}.</li>
+        <li>The determinant changed from {m:1} to {m:-1}: the sign changed, as the rule says.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: adding a multiple of a row</h3>
+      <p>The determinant of {m:M=mat(2, 1, 3; 1, 3, 2; 4, 0, 1)} is {m:-23}. Find the determinant after {m:R_1 -> R_1-2R_2}.</p>
+      <ol class="steps">
+        <li>The check for {m:M}: {m:2*(3*1-2*0)-1*(1*1-2*4)+3*(1*0-3*4)=6+7-36=-23}.</li>
+        <li>The new top row is {m:(2-2, 1-6, 3-4)=(0, -5, -1)}.</li>
+        <li>{m:0-(-5)*(1*1-2*4)+(-1)*(1*0-3*4)=-35+12=-23}.</li>
+        <li>The determinant is {m:-23} again. Adding a multiple of another row changes nothing.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiplying a row</h3>
+      <p>Double every entry of {m:R_2} in {m:M}, and find the new determinant.</p>
+      <ol class="steps">
+        <li>The new matrix has rows {m:(2, 1, 3)}, {m:(2, 6, 4)} and {m:(4, 0, 1)}.</li>
+        <li>{m:2*(6*1-4*0)-1*(2*1-4*4)+3*(2*0-6*4)=12+14-72=-46}.</li>
+        <li>{m:-46=2*(-23)}, so doubling one row doubled the determinant.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a change that is not allowed</h3>
+      <p>In {m:M}, replace {m:R_1} by {m:2R_1+R_2}. Is the determinant still {m:-23}?</p>
+      <ol class="steps">
+        <li>The new top row has the entries {m:2*2+1=5}, {m:2*1+3=5} and {m:2*3+2=8}.</li>
+        <li>{m:5*(3*1-2*0)-5*(1*1-2*4)+8*(1*0-3*4)=15+35-96=-46}.</li>
+        <li>The determinant is {m:-46}, double the old one. The row being replaced was itself multiplied by 2, so it counts as a multiplication as well as an addition.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two equal rows</h3>
+      <p>Show that {m:dmat(2, 5, 1; 2, 5, 1; 3, 0, 4)=0} without expanding.</p>
+      <ol class="steps">
+        <li>Swap the two equal rows. The matrix is unchanged, so the determinant is unchanged.</li>
+        <li>But a swap changes the sign, so the determinant is both {m:D} and {m:-D}, which means {m:D=-D}.</li>
+        <li>So {m:2D=0} and {m:D=0}. (Check by expanding: {m:2*(5*4-1*0)-5*(2*4-1*3)+1*(2*0-5*3)=40-25-15=0}.)</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: every row at once</h3>
+      <p>Find {m:det(2M)}, using {m:det M=-23}.</p>
+      <ol class="steps">
+        <li>{m:2M} has every entry doubled, so each of the three rows is doubled.</li>
+        <li>Each doubled row doubles the determinant: {m:det(2M)=2*2*2*det M=2^3*(-23)=-184}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A matrix has determinant {m:6}. Replace {m:R_1} by {m:R_1+3R_2}, then swap {m:R_2} and {m:R_3}, then multiply every entry of {m:R_3} by 4. Find the determinant at the end.</p>
+      <ol class="steps">
+        <li>Adding a multiple of another row: the determinant is still <span class="blank" data-answers="6">___</span>.</li>
+        <li>The swap changes the sign: the determinant is now <span class="blank" data-answers="-6">___</span>.</li>
+        <li>Multiplying a row by 4 multiplies the determinant by 4: the final determinant is <span class="blank" data-answers="-24">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:6} then {m:-6} then {m:4*(-6)=-24}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: row and column operations</h2>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix has determinant {m:7}. Two of its rows are swapped. Find the determinant of the new matrix. Type only the number.</p>
+      <ol class="ladder"><li>Which of the three changes is this?</li><li>A swap changes the sign of the determinant.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You left the determinant as it was. A swap of two rows changes the sign, so the new determinant is {m:-7}, not {m:7}.</li>
+      </ul>
+      <div class="solution"><p>The sign changes, so the determinant is {m:-7}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix has determinant {m:4}. Replace {m:R_2} by {m:R_2-5R_1}. Find the determinant of the new matrix. Type only the number.</p>
+      <ol class="ladder"><li>Row 2 has a multiple of a different row taken away from it.</li><li>That kind of change leaves the determinant alone.</li></ol>
+      <ul class="wrong">
+        <li data-if="-16">You multiplied the determinant by {m:1-5=-4}, which gives {m:4*(-4)=-16}. Taking 5 lots of row 1 away from row 2 does not multiply row 2 by anything, so the determinant stays {m:4}.</li>
+        <li data-if="20">You multiplied the determinant by 5, {m:5*4=20}. The 5 multiplies the row that is taken away, and row 1 itself is unchanged, so the determinant stays {m:4}.</li>
+      </ul>
+      <div class="solution"><p>Adding a multiple of another row does not change the determinant, so it is still {m:4}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix has determinant {m:4}. Every entry of {m:R_2} is multiplied by 3. Find the determinant of the new matrix. Type only the number.</p>
+      <ol class="ladder"><li>Only one row is changed.</li><li>Multiplying one row by 3 multiplies the determinant by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added 3, {m:4+3=7}. Multiplying a row multiplies the determinant, so the answer is {m:3*4=12}.</li>
+        <li data-if="108">You multiplied by {m:3^3=27}, which is the factor when all three rows are multiplied by 3, {m:27*4=108}. Only one row changes, so the factor is 3 and the answer is {m:3*4=12}.</li>
+      </ul>
+      <div class="solution"><p>One row is multiplied by 3, so {m:3*4=12}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Find {m:dmat(2, 5, 1; 4, 10, 2; 7, 3, 9)}. Type only the number.</p>
+      <ol class="ladder"><li>Compare row 2 with row 1.</li><li>{m:R_2=2R_1}, so a change {m:R_2 -> R_2-2R_1} makes a row of zeros.</li></ol>
+      <ul class="wrong">
+        <li data-if="220">You added the middle piece of the expansion instead of taking it away: {m:168+110-58=220}. With the minus sign it is {m:168-110-58=0}. Noticing that row 2 is twice row 1 gives 0 at once.</li>
+      </ul>
+      <div class="solution"><p>{m:R_2=2R_1}. The change {m:R_2 -> R_2-2R_1} does not change the determinant and gives a row of zeros, so the determinant is {m:0}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix {m:M} has determinant {m:3}. Find {m:det(-M)}, where every entry is multiplied by {m:-1}. Type only the number.</p>
+      <ol class="ladder"><li>All three rows are multiplied by {m:-1}.</li><li>Each one multiplies the determinant by {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You used {m:(-1)^2=1}, as if there were two rows. There are three, so the factor is {m:(-1)^3=-1} and the answer is {m:-1*3=-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:det(-M)=(-1)^3*3=-3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these changes to a determinant changes its value?</p>
+      <ul class="options">
+        <li data-correct>{m:R_3 -> 2R_3+R_1}</li>
+        <li data-why="Adding multiples of other rows to a row leaves the determinant alone. The row being changed is not itself multiplied here, so nothing changes.">{m:R_1 -> R_1-3R_3+R_2}</li>
+        <li data-why="Adding multiples of the other two rows to row 2 does not change the determinant. Row 2 keeps its own coefficient of 1, so the value is the same.">{m:R_2 -> R_2+4R_1-2R_3}</li>
+      </ul>
+      <ol class="ladder"><li>Look at the coefficient of the row that is being replaced.</li><li>A coefficient of 1 means it is not multiplied.</li></ol>
+      <div class="solution"><p>In {m:R_3 -> 2R_3+R_1} the row being replaced is multiplied by 2, so the determinant is doubled. In the others the replaced row has coefficient 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A matrix has determinant {m:5}. Two rows are swapped, and then {m:R_1} is replaced by {m:R_1-2R_2}. What is the determinant now?</p>
+      <ul class="options">
+        <li data-correct>{m:-5}</li>
+        <li data-why="The swap has been forgotten. Swapping two rows changes the sign, and the second change leaves the value alone, so the answer is negative.">{m:5}</li>
+        <li data-why="You treated R1 minus 2 R2 as multiplying row 1 by 3, and then applied the swap's sign change, so 5 times 3 times minus 1 is minus 15. Replacing a row by itself minus a multiple of another row changes nothing; only the swap changes the value: minus 5.">{m:-15}</li>
+      </ul>
+      <ol class="ladder"><li>Deal with the two changes one at a time.</li><li>The first changes the sign. The second changes nothing.</li></ol>
+      <div class="solution"><p>{m:5} becomes {m:-5} after the swap and stays {m:-5} after {m:R_1 -> R_1-2R_2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Taking out common factors</h2>
+    <p>Suppose every entry in one row of a determinant has the same factor. Multiplying a row by {m:k} multiplies the determinant by {m:k}, so the reverse must also hold: if every entry of a row is {m:k} times something, you can take the {m:k} outside the determinant. The same is true of a column. This is the quickest way to bring a factor such as {m:x} or {m:a b c} to the front of an answer.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if every entry of one row (or one column) is a multiple of {m:k}, take {m:k} out of that row and write it in front of the determinant. You may do this once for each row and once for each column. Taking a factor from <em>each</em> of the three rows gives the product of the three factors. For example, taking 2 from every row of a 3 by 3 determinant leaves {m:2*2*2=8} in front.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a factor from a row</h3>
+      <p>Find {m:dmat(3, 6, 9; 1, 4, 2; 2, 5, 7)}.</p>
+      <ol class="steps">
+        <li>Every entry of {m:R_1} is a multiple of 3, so take out 3: {m:3*dmat(1, 2, 3; 1, 4, 2; 2, 5, 7)}.</li>
+        <li>{m:1*(4*7-2*5)-2*(1*7-2*2)+3*(1*5-4*2)=18-6-9=3}.</li>
+        <li>The determinant is {m:3*3=9}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a factor from a column</h3>
+      <p>Find {m:dmat(2, 5, 1; 4, 0, 3; 6, 5, 2)}.</p>
+      <ol class="steps">
+        <li>The first column is {m:(2, 4, 6)}, which is 2 times {m:(1, 2, 3)}. Take out 2: {m:2*dmat(1, 5, 1; 2, 0, 3; 3, 5, 2)}.</li>
+        <li>{m:1*(0*2-3*5)-5*(2*2-3*3)+1*(2*5-0*3)=-15+25+10=20}.</li>
+        <li>The determinant is {m:2*20=40}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a factor from two rows</h3>
+      <p>Find {m:dmat(2, 4, 6; 3, 9, 3; 1, 5, 7)}.</p>
+      <ol class="steps">
+        <li>{m:R_1} has the factor 2 and {m:R_2} has the factor 3. Take out both: {m:2*3*dmat(1, 2, 3; 1, 3, 1; 1, 5, 7)}.</li>
+        <li>{m:1*(3*7-1*5)-2*(1*7-1*1)+3*(1*5-3*1)=16-12+6=10}.</li>
+        <li>The determinant is {m:6*10=60}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a letter as the factor</h3>
+      <p>Find {m:dmat(x, 2x, 3x; 1, 4, 2; 2, 5, 7)}, with the numbers from the first example.</p>
+      <ol class="steps">
+        <li>Every entry of {m:R_1} has the factor {m:x}. Take it out: {m:x*dmat(1, 2, 3; 1, 4, 2; 2, 5, 7)}.</li>
+        <li>The determinant that is left is the one worked out above, {m:3}.</li>
+        <li>So the determinant is {m:3x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a factor from every row</h3>
+      <p>Find {m:dmat(2, 4, 6; 4, 2, 8; 6, 10, 2)}.</p>
+      <ol class="steps">
+        <li>Every entry is even, so take 2 out of each of the three rows. That puts {m:2*2*2=8} in front: {m:8*dmat(1, 2, 3; 2, 1, 4; 3, 5, 1)}.</li>
+        <li>{m:1*(1*1-4*5)-2*(2*1-4*3)+3*(2*5-1*3)=-19+20+21=22}.</li>
+        <li>The determinant is {m:8*22=176}. Taking out 2 only once would give the wrong power of 2.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a letter from every row</h3>
+      <p>Take out the common factor of each row of {m:dmat(a, a^2, a^3; b, b^2, b^3; c, c^2, c^3)}.</p>
+      <ol class="steps">
+        <li>{m:R_1} is {m:a} times {m:(1, a, a^2)}, {m:R_2} is {m:b} times {m:(1, b, b^2)}, and {m:R_3} is {m:c} times {m:(1, c, c^2)}.</li>
+        <li>Taking out all three: {m:dmat(a, a^2, a^3; b, b^2, b^3; c, c^2, c^3)=a b c*dmat(1, a, a^2; 1, b, b^2; 1, c, c^2)}.</li>
+        <li>The determinant on the right is the one the next sections factorise.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:dmat(4, 8, 12; 2, 1, 5; 3, 0, 2)}.</p>
+      <ol class="steps">
+        <li>Every entry of {m:R_1} is a multiple of <span class="blank" data-answers="4">___</span>, so write {m:4*dmat(1, 2, 3; 2, 1, 5; 3, 0, 2)}.</li>
+        <li>{m:1*(1*2-5*0)-2*(2*2-5*3)+3*(2*0-1*3)=2+22-9=}<span class="blank" data-answers="15">___</span>.</li>
+        <li>The determinant is {m:4*15=}<span class="blank" data-answers="60">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*dmat(1, 2, 3; 2, 1, 5; 3, 0, 2)=4*15=60}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: taking out common factors</h2>
+    <div class="q" data-answers="65" data-mode="value">
+      <p class="qtext">Take the common factor out of row 1, then find {m:dmat(5, 10, 15; 2, 3, 1; 1, 4, 0)}. Type only the number.</p>
+      <ol class="ladder"><li>Row 1 is 5 times {m:(1, 2, 3)}.</li><li>The determinant that is left is {m:dmat(1, 2, 3; 2, 3, 1; 1, 4, 0)}, and the 5 goes in front.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You found the determinant that is left, {m:13}, and forgot to put the 5 back in front. The answer is {m:5*13=65}.</li>
+        <li data-if="325">You multiplied by 5 twice. The 5 comes out of the row once, so the answer is {m:5*13=65}, not {m:5*65=325}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 2, 3; 2, 3, 1; 1, 4, 0)=1*(0-4)-2*(0-1)+3*(8-3)=-4+2+15=13}, so the determinant is {m:5*13=65}.</p></div>
+    </div>
+    <div class="q" data-answers="-140" data-mode="value">
+      <p class="qtext">Take a common factor out of each of two rows, then find {m:dmat(2, 6, 4; 5, 10, 0; 3, 1, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>Row 1 is 2 times {m:(1, 3, 2)} and row 2 is 5 times {m:(1, 2, 0)}.</li><li>The determinant is {m:2*5*dmat(1, 3, 2; 1, 2, 0; 3, 1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-14">You found the determinant that is left, {m:-14}, and forgot both factors. The answer is {m:10*(-14)=-140}.</li>
+        <li data-if="-28">You put back the 2 and forgot the 5. Both factors multiply the determinant, so the answer is {m:2*5*(-14)=-140}, not {m:2*(-14)=-28}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 3, 2; 1, 2, 0; 3, 1, 4)=1*(8-0)-3*(4-0)+2*(1-6)=8-12-10=-14}, so the determinant is {m:10*(-14)=-140}.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">Take a common factor out of every row, then find {m:dmat(3, 0, 0; 0, 3, 0; 0, 0, 3)}. Type only the number.</p>
+      <ol class="ladder"><li>Each row has the factor 3.</li><li>What is left is the identity matrix, with determinant 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You took the factor out twice. There are three rows, so it comes out three times, {m:3^3=27}, not {m:3^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:3*3*3*dmat(1, 0, 0; 0, 1, 0; 0, 0, 1)=27*1=27}.</p></div>
+    </div>
+    <div class="q" data-answers="6x" data-mode="exact">
+      <p class="qtext">Take the common factor out of column 1, then find {m:dmat(x, 1, 2; x, 3, 4; x, 1, 5)}. Type it like <span class="typed">4x</span>.</p>
+      <ol class="ladder"><li>Every entry of {m:C_1} is {m:x}.</li><li>The determinant is {m:x*dmat(1, 1, 2; 1, 3, 4; 1, 1, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You found the determinant that is left, {m:6}, and left out the factor {m:x}. The answer is {m:x*6=6x}.</li>
+        <li data-if="6+x">You added the factor {m:x} to the determinant that is left, {m:6+x}. A factor taken from a column multiplies the determinant, so the answer is {m:6x}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 1, 2; 1, 3, 4; 1, 1, 5)=1*(15-4)-1*(5-4)+2*(1-3)=11-1-4=6}, so the determinant is {m:6x}.</p></div>
+    </div>
+    <div class="q" data-answers="-34" data-mode="value">
+      <p class="qtext">Take the common factor out of column 1, then find {m:dmat(2, 3, 1; 4, 1, 0; 8, 6, 5)}. Type only the number.</p>
+      <ol class="ladder"><li>The first column is 2 times {m:(1, 2, 4)}.</li><li>The determinant is {m:2*dmat(1, 3, 1; 2, 1, 0; 4, 6, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-17">You found the determinant that is left, {m:-17}, and forgot the factor 2 that comes out of the column. The answer is {m:2*(-17)=-34}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 3, 1; 2, 1, 0; 4, 6, 5)=1*(5-0)-3*(10-0)+1*(12-4)=5-30+8=-17}, so the determinant is {m:2*(-17)=-34}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression is equal to {m:dmat(2, 4, 6; 1, 5, 9; 3, 2, 7)}?</p>
+      <ul class="options">
+        <li data-correct>{m:2*dmat(1, 2, 3; 1, 5, 9; 3, 2, 7)}</li>
+        <li data-why="The factor 2 has been taken out of the first row and then thrown away. It multiplies the determinant that is left, so it has to stay in front.">{m:dmat(1, 2, 3; 1, 5, 9; 3, 2, 7)}</li>
+        <li data-why="The factor has been divided in instead of multiplied. Taking a factor of 2 out of a row puts a 2 in front, not a half.">{m:frac(1, 2)*dmat(1, 2, 3; 1, 5, 9; 3, 2, 7)}</li>
+      </ul>
+      <ol class="ladder"><li>Only row 1 has a common factor.</li><li>A factor taken out goes in front as a multiplier.</li></ol>
+      <div class="solution"><p>Row 1 is 2 times {m:(1, 2, 3)}, so the 2 goes in front: {m:2*dmat(1, 2, 3; 1, 5, 9; 3, 2, 7)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the value of {m:dmat(x, 2x, 3x; 4, 5, 6; 7, 8, 9)}?</p>
+      <ul class="options">
+        <li data-correct>{m:0}</li>
+        <li data-why="Taking x out of row 1 leaves the matrix with rows 1 2 3, 4 5 6 and 7 8 9, which is singular, with determinant zero. So x times zero is zero, not x.">{m:x}</li>
+        <li data-why="The 6 comes from adding 1, 2 and 3. A determinant is not found by adding the entries of a row. After taking out x, what is left has determinant zero.">{m:6x}</li>
+      </ul>
+      <ol class="ladder"><li>Take {m:x} out of {m:R_1}.</li><li>What is {m:dmat(1, 2, 3; 4, 5, 6; 7, 8, 9)}?</li></ol>
+      <div class="solution"><p>{m:dmat(x, 2x, 3x; 4, 5, 6; 7, 8, 9)=x*dmat(1, 2, 3; 4, 5, 6; 7, 8, 9)=x*0=0}. The matrix with rows 1 2 3, 4 5 6, 7 8 9 is singular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Making zeros and expanding</h2>
+    <p>Taking out a factor works only when a factor is there. To make the determinant quick to find in every case, use the third change, adding a multiple of one row to another, to create <em>zeros</em>. A row or column with two zeros leaves only one piece to work out. First you need to be able to expand along a row or column that is not the top row.</p>
+    <p>To expand along any row or column, take each entry in turn. Cross out its row and its column, find the 2 by 2 determinant of what is left, and multiply it by the entry and by a sign. The signs form a chequerboard. The entry in row {m:i} and column {m:j} gets plus when {m:i+j} is even and minus when {m:i+j} is odd. So row 1 has the signs plus, minus, plus (as you know), row 2 has minus, plus, minus, and row 3 has plus, minus, plus.</p>
+    <div class="key">
+      <p><b>Key idea:</b> use {m:R_2 -> R_2-m R_1} and similar changes to make two zeros in one column (or row), then expand along that column. Only one piece is left, and the determinant is that entry, times its chequerboard sign, times a 2 by 2 determinant. The changes do not alter the value, because each only adds a multiple of another row.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: expanding along a column</h3>
+      <p>Find {m:dmat(2, 0, 1; 3, 5, 0; 1, 4, 6)} by expanding along column 2.</p>
+      <ol class="steps">
+        <li>The entries of column 2 are {m:0}, {m:5} and {m:4}, with signs minus, plus, minus.</li>
+        <li>The piece for 5: cross out row 2 and column 2, leaving {m:dmat(2, 1; 1, 6)=12-1=11}. So {m:+5*11=55}.</li>
+        <li>The piece for 4: cross out row 3 and column 2, leaving {m:dmat(2, 1; 3, 0)=0-3=-3}. So {m:-4*(-3)=12}.</li>
+        <li>The piece for 0 is 0. The determinant is {m:0+55+12=67}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: make two zeros, then expand</h3>
+      <p>Find {m:dmat(1, 2, 3; 4, 5, 6; 7, 8, 10)}.</p>
+      <ol class="steps">
+        <li>Use the 1 in the top left. {m:R_2 -> R_2-4R_1} gives {m:(0, 5-8, 6-12)=(0, -3, -6)}.</li>
+        <li>{m:R_3 -> R_3-7R_1} gives {m:(0, 8-14, 10-21)=(0, -6, -11)}.</li>
+        <li>Now the determinant is {m:dmat(1, 2, 3; 0, -3, -6; 0, -6, -11)}. Expand along column 1. Only the 1 is left, with sign plus.</li>
+        <li>{m:1*dmat(-3, -6; -6, -11)=(-3)*(-11)-(-6)*(-6)=33-36=-3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an unknown</h3>
+      <p>Find the value of {m:k} that makes {m:dmat(1, 2, 3; 2, 5, 4; 3, 7, k)} zero.</p>
+      <ol class="steps">
+        <li>{m:R_2 -> R_2-2R_1} gives {m:(0, 1, -2)}, and {m:R_3 -> R_3-3R_1} gives {m:(0, 1, k-9)}.</li>
+        <li>Expand along column 1: {m:1*dmat(1, -2; 1, k-9)=(k-9)-(-2)(1)=k-7}.</li>
+        <li>The determinant is {m:k-7}, which is zero when {m:k=7}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using columns</h3>
+      <p>Find {m:dmat(4, 1, 7; 5, 1, 9; 6, 1, 8)}.</p>
+      <ol class="steps">
+        <li>Column 2 is all 1s, which makes a handy pivot. {m:C_1 -> C_1-4C_2} gives {m:(0, 1, 2)}, and {m:C_3 -> C_3-7C_2} gives {m:(0, 2, 1)}.</li>
+        <li>The matrix is now {m:dmat(0, 1, 0; 1, 1, 2; 2, 1, 1)}. Expand along row 1. Only the middle entry is left, 1, with sign minus.</li>
+        <li>{m:-1*dmat(1, 2; 2, 1)=-(1*1-2*2)=-(-3)=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a pivot that is not 1</h3>
+      <p>Find {m:dmat(2, 1, 3; 4, 5, 2; 6, 4, 9)}.</p>
+      <ol class="steps">
+        <li>{m:R_2 -> R_2-2R_1} gives {m:(0, 3, -4)}, and {m:R_3 -> R_3-3R_1} gives {m:(0, 1, 0)}.</li>
+        <li>Expand along column 1. Only the 2 is left: {m:2*dmat(3, -4; 1, 0)=2*(3*0-(-4)*1)=2*4=8}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a row that is the sum of two others</h3>
+      <p>Show that {m:dmat(2, 1, 4; 3, 2, 5; 5, 3, 9)=0}.</p>
+      <ol class="steps">
+        <li>Look at the rows: {m:2+3=5}, {m:1+2=3} and {m:4+5=9}, so {m:R_3=R_1+R_2}.</li>
+        <li>{m:R_3 -> R_3-R_1-R_2} does not change the determinant, and it makes {m:R_3} all zeros.</li>
+        <li>A row of zeros makes every piece of the expansion zero, so the determinant is {m:0}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:dmat(1, 3, 2; 3, 10, 1; 2, 5, 7)}.</p>
+      <ol class="steps">
+        <li>{m:R_2 -> R_2-3R_1} gives the new row {m:(0, 1, p)}, where {m:p=1-3*2=}<span class="blank" data-answers="-5">___</span>.</li>
+        <li>{m:R_3 -> R_3-2R_1} gives the new row {m:(0, -1, q)}, where {m:q=7-2*2=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>Expand along column 1: {m:1*(1*3-(-5)*(-1))=3-5=}<span class="blank" data-answers="-2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R_2 -> R_2-3R_1} gives {m:(0, 1, -5)} and {m:R_3 -> R_3-2R_1} gives {m:(0, -1, 3)}. Then {m:1*dmat(1, -5; -1, 3)=3-5=-2}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: making zeros and expanding</h2>
+    <div class="q" data-answers="-14" data-mode="value">
+      <p class="qtext">Find {m:dmat(3, 0, 2; 1, 4, 0; 5, 1, 2)} by expanding along column 2. Type only the number.</p>
+      <ol class="ladder"><li>The signs down column 2 are minus, plus, minus. The first entry is 0.</li><li>Cross out row 2 and column 2 to get the piece for the 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="-18">You used plus for the entry in row 3, so you got {m:-16+(-2)=-18}. The entry in row 3, column 2 has sign minus, so its piece is {m:-1*(-2)=+2}, and the total is {m:-16+2=-14}.</li>
+      </ul>
+      <div class="solution"><p>The 4 (sign plus): {m:4*dmat(3, 2; 5, 2)=4*(6-10)=-16}. The 1 (sign minus): {m:-1*dmat(3, 2; 1, 0)=-(0-2)=2}. The determinant is {m:0-16+2=-14}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">Use {m:R_2 -> R_2-2R_1} and {m:R_3 -> R_3-R_1} to make zeros, then find {m:dmat(1, 3, 2; 2, 5, 7; 1, 4, 6)}. Type only the number.</p>
+      <ol class="ladder"><li>The new row 2 is {m:(0, -1, 3)} and the new row 3 is {m:(0, 1, 4)}.</li><li>Expand along column 1: the determinant is {m:1*dmat(-1, 3; 1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You took the 2 by 2 determinant as {m:(-1)*4+3*1=-1}. It is the main diagonal minus the other diagonal: {m:(-1)*4-3*1=-7}.</li>
+        <li data-if="7">You took the diagonals the wrong way round, {m:3*1-(-1)*4=7}. The main diagonal comes first: {m:(-1)*4-3*1=-7}.</li>
+      </ul>
+      <div class="solution"><p>{m:1*dmat(-1, 3; 1, 4)=(-1)*4-3*1=-4-3=-7}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the value of {m:k} that makes {m:dmat(1, 2, 4; 3, 7, 5; 2, 5, k)} equal to zero. Type only the number.</p>
+      <ol class="ladder"><li>Make zeros below the 1: {m:R_2 -> R_2-3R_1} and {m:R_3 -> R_3-2R_1}.</li><li>The new rows are {m:(0, 1, -7)} and {m:(0, 1, k-8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You took the 2 by 2 determinant as {m:(k-8)+(-7)=k-15}, which is zero when {m:k=15}. It is {m:1*(k-8)-(-7)*1=k-1}, which is zero when {m:k=1}.</li>
+      </ul>
+      <div class="solution"><p>The determinant is {m:1*dmat(1, -7; 1, k-8)=(k-8)-(-7)=k-1}, which is zero when {m:k=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-32" data-mode="value">
+      <p class="qtext">Use {m:C_2 -> C_2-4C_1} and {m:C_3 -> C_3-2C_1}, then find {m:dmat(1, 4, 2; 3, 7, 5; 2, 1, 9)}. Type only the number.</p>
+      <ol class="ladder"><li>The new row 1 is {m:(1, 0, 0)}. The new row 2 is {m:(3, -5, -1)} and the new row 3 is {m:(2, -7, 5)}.</li><li>Expand along row 1: {m:1*dmat(-5, -1; -7, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-18">You took {m:(-1)*(-7)} as {m:-7}. Two negatives make a positive: {m:(-1)*(-7)=7}, so the determinant is {m:-25-7=-32}, not {m:-25-(-7)=-18}.</li>
+      </ul>
+      <div class="solution"><p>{m:1*dmat(-5, -1; -7, 5)=(-5)*5-(-1)*(-7)=-25-7=-32}.</p></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">Make zeros in column 1, then find {m:dmat(3, 2, 1; 6, 5, 3; 9, 4, 8)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:R_2 -> R_2-2R_1} and {m:R_3 -> R_3-3R_1}.</li><li>The new rows are {m:(0, 1, 1)} and {m:(0, -2, 5)}. The pivot is 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You forgot the pivot 3 in front. The determinant is {m:3*dmat(1, 1; -2, 5)=3*7=21}, not {m:7}.</li>
+        <li data-if="9">You took the 2 by 2 determinant as {m:1*5+1*(-2)=3}, then multiplied by 3 to get 9. It is {m:1*5-1*(-2)=7}, and {m:3*7=21}.</li>
+      </ul>
+      <div class="solution"><p>{m:3*dmat(1, 1; -2, 5)=3*(1*5-1*(-2))=3*7=21}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In an expansion along a row or column, which sign goes with the entry in row 2, column 3?</p>
+      <ul class="options">
+        <li data-correct>Minus, because {m:2+3=5} is odd</li>
+        <li data-why="Plus would belong to an entry where the row number and the column number add to an even number. Here 2 plus 3 is 5, which is odd, so the sign is minus.">Plus, because it is in the second row</li>
+        <li data-why="The sign comes from the position of the entry, never from the entry itself. A negative entry still gets the position's sign, and then the entry is multiplied in.">The same sign as the entry itself</li>
+      </ul>
+      <ol class="ladder"><li>The signs form a chequerboard starting with plus at the top left.</li><li>Row 2 has the signs minus, plus, minus.</li></ol>
+      <div class="solution"><p>Row 2 has the signs minus, plus, minus, so column 3 is minus. This agrees with {m:i+j=2+3=5} being odd.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The matrix {m:mat(1, 5, 2; 4, 3, 7; 6, 1, 8)} is to have zeros made below the 1 in column 1. Which pair of changes does that?</p>
+      <ul class="options">
+        <li data-correct>{m:R_2 -> R_2-4R_1} and {m:R_3 -> R_3-6R_1}</li>
+        <li data-why="Adding makes the numbers bigger, not zero: 4 plus 4 is 8 and 6 plus 6 is 12. To make a zero, take away 4 lots of the 1 from the 4.">{m:R_2 -> R_2+4R_1} and {m:R_3 -> R_3+6R_1}</li>
+        <li data-why="Taking away only one lot of the first row leaves 3 and 5 in the first column. The multiple has to match the entry being cleared, 4 and 6.">{m:R_2 -> R_2-R_1} and {m:R_3 -> R_3-R_1}</li>
+      </ul>
+      <ol class="ladder"><li>The entry below the 1 is 4.</li><li>You need {m:4-m*1=0}.</li></ol>
+      <div class="solution"><p>{m:4-4*1=0} and {m:6-6*1=0}, so take away 4 lots and 6 lots of {m:R_1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Spotting factors</h2>
+    <p>Expanding a determinant with letters in it can give a long, messy answer. A much shorter route is to ask <em>when would it be zero?</em> If putting {m:b=a} makes two columns identical, the determinant is zero whenever {m:b=a}. By the factor theorem, {m:(b-a)} must then divide the determinant exactly.</p>
+    <div class="key">
+      <p><b>Key idea:</b> look for a choice of letters that makes two rows or two columns equal (or one of them all zeros). Each such choice gives a factor. Then count the degree: add up the highest total power in each term of the determinant, and compare it with the factors you have found. If they match, what is left is just a number {m:k}, which you find by comparing one term, or by putting in simple numbers.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three factors and a number</h3>
+      <p>Factorise {m:dmat(1, a, a^2; 1, b, b^2; 1, c, c^2)}.</p>
+      <ol class="steps">
+        <li>Put {m:a=b}: rows 1 and 2 are equal, so {m:(a-b)} is a factor. In the same way {m:b=c} makes rows 2 and 3 equal, and {m:c=a} makes rows 1 and 3 equal.</li>
+        <li>So {m:(a-b)}, {m:(b-c)} and {m:(c-a)} are all factors.</li>
+        <li>Each term of the determinant has total degree {m:0+1+2=3}, and the three factors use up degree 3, so the rest is a number {m:k}.</li>
+        <li>The leading diagonal gives the term {m:1*b*c^2=b c^2}. In {m:k(a-b)(b-c)(c-a)} the term {m:b c^2} comes from {m:(-b)(-c)(c)=b c^2}, so {m:k=1}.</li>
+        <li>{m:dmat(1, a, a^2; 1, b, b^2; 1, c, c^2)=(a-b)(b-c)(c-a)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one factor left over</h3>
+      <p>Factorise {m:dmat(1, 1, 1; a, b, c; a^3, b^3, c^3)}.</p>
+      <ol class="steps">
+        <li>{m:b=a} makes columns 1 and 2 equal, {m:c=a} makes columns 1 and 3 equal, and {m:c=b} makes columns 2 and 3 equal. So {m:(b-a)}, {m:(c-a)} and {m:(c-b)} are factors.</li>
+        <li>The total degree is {m:0+1+3=4}, but the three factors only use up degree 3. One factor of degree 1 is left.</li>
+        <li>Swapping any two of the letters swaps two columns, which changes the sign of the determinant and also the sign of the product of the three factors. So what is left does not change at all when two letters are swapped. The only such factor of degree 1 is {m:k(a+b+c)}.</li>
+        <li>The leading diagonal gives {m:1*b*c^3=b c^3}. In {m:k(b-a)(c-a)(c-b)(a+b+c)} the term {m:b c^3} comes only from {m:b*c*c*c}, so {m:k=1}.</li>
+        <li>{m:dmat(1, 1, 1; a, b, c; a^3, b^3, c^3)=(b-a)(c-a)(c-b)(a+b+c)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one letter only</h3>
+      <p>Factorise {m:dmat(x, 2, 1; x^2, 4, 1; x^3, 8, 1)}.</p>
+      <ol class="steps">
+        <li>{m:x=2} makes column 1 {m:(2, 4, 8)}, the same as column 2, so {m:(x-2)} is a factor.</li>
+        <li>{m:x=1} makes column 1 {m:(1, 1, 1)}, the same as column 3, so {m:(x-1)} is a factor.</li>
+        <li>{m:x=0} makes column 1 all zeros, so {m:x} is a factor.</li>
+        <li>The degree is 3 and there are three factors, so the determinant is {m:k x(x-1)(x-2)}.</li>
+        <li>Expand along column 3, whose entries are all 1, with the signs plus, minus, plus. The pieces are {m:8x^2-4x^3}, {m:-(8x-2x^3)} and {m:4x-2x^2}.</li>
+        <li>The terms in {m:x^3} are {m:-4x^3+2x^3=-2x^3}. So {m:k=-2}.</li>
+        <li>{m:dmat(x, 2, 1; x^2, 4, 1; x^3, 8, 1)=-2x(x-1)(x-2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a determinant that is zero</h3>
+      <p>Show that {m:dmat(1, a, b+c; 1, b, c+a; 1, c, a+b)=0}.</p>
+      <ol class="steps">
+        <li>{m:C_3 -> C_3+C_2} does not change the value. The new column 3 has {m:b+c+a} in row 1, {m:c+a+b} in row 2 and {m:a+b+c} in row 3.</li>
+        <li>Every entry of column 3 is now {m:a+b+c}. Take it out as a common factor.</li>
+        <li>Columns 1 and 3 are now equal, so the determinant is {m:0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a different matrix, the same factors</h3>
+      <p>Factorise {m:dmat(1, 1, 1; a, b, c; b c, c a, a b)}.</p>
+      <ol class="steps">
+        <li>{m:a=b} makes columns 1 and 2 both {m:(1, a, c a)}. So {m:(a-b)} is a factor, and similarly {m:(b-c)} and {m:(c-a)}.</li>
+        <li>Each term has total degree 3 ({m:0+1+2}), so the determinant is {m:k(a-b)(b-c)(c-a)}.</li>
+        <li>Put in {m:a=1}, {m:b=2}, {m:c=4}. The determinant is {m:dmat(1, 1, 1; 1, 2, 4; 8, 4, 2)=1*(4-16)-1*(2-32)+1*(4-16)=-12+30-12=6}.</li>
+        <li>The factors give {m:(1-2)(2-4)(4-1)=(-1)(-2)(3)=6}, so {m:k=1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Factorise {m:dmat(x, 3, 1; x^2, 9, 1; x^3, 27, 1)}.</p>
+      <ol class="steps">
+        <li>When {m:x=3}, column 1 is {m:(3, 9, 27)}, the same as column <span class="blank" data-answers="2">___</span>. So {m:(x-3)} is a factor.</li>
+        <li>When {m:x=1}, column 1 is {m:(1, 1, 1)}, the same as column <span class="blank" data-answers="3">___</span>. So {m:(x-1)} is a factor. When {m:x=0}, column 1 is all zeros, so {m:x} is a factor.</li>
+        <li>The determinant is {m:k x(x-1)(x-3)}. When you expand along column 3, the terms in {m:x^3} are {m:-9x^3+3x^3}, so {m:k=3-9=}<span class="blank" data-answers="-6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:dmat(x, 3, 1; x^2, 9, 1; x^3, 27, 1)=-6x(x-1)(x-3)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: spotting factors</h2>
+    <div class="q" data-answers="2, 3;2 or 3" data-mode="value">
+      <p class="qtext">The determinant {m:dmat(1, x, x^2; 1, 2, 4; 1, 3, 9)} is zero for two values of {m:x}. Find them. Type them like <span class="typed">1, 5</span>.</p>
+      <ol class="ladder"><li>When is row 1 the same as row 2? When is it the same as row 3?</li><li>{m:x=2} makes row 1 equal to {m:(1, 2, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2, -3;-2 or -3">You gave the opposite signs. {m:x=2} makes rows 1 and 2 equal and {m:x=3} makes rows 1 and 3 equal, so the values are {m:2} and {m:3}, not {m:-2} and {m:-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=2} makes row 1 equal to row 2, and {m:x=3} makes row 1 equal to row 3. The determinant is zero when {m:x=2} or {m:x=3}.</p></div>
+    </div>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">Use {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=(b-a)(c-a)(c-b)} to find {m:dmat(1, 1, 1; 1, 3, 7; 1, 9, 49)}. Type only the number.</p>
+      <ol class="ladder"><li>Match the rows: {m:a=1}, {m:b=3}, {m:c=7}.</li><li>{m:(b-a)=2} and {m:(c-a)=6}. What is {m:(c-b)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="-48">You turned all three factors round, {m:(a-b)(a-c)(b-c)=(-2)(-6)(-4)=-48}. The factors are {m:(b-a)(c-a)(c-b)=2*6*4=48}.</li>
+        <li data-if="12">You used only two of the three factors, {m:2*6=12}. The third factor is {m:(c-b)=4}, so the answer is {m:2*6*4=48}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3-1)(7-1)(7-3)=2*6*4=48}.</p></div>
+    </div>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">Given {m:dmat(x, 4, 1; x^2, 16, 1; x^3, 64, 1)=k x(x-1)(x-4)}, find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Look at the terms in {m:x^3} when you expand along column 3.</li><li>Column 3 is all 1s. The {m:x^3} terms come from {m:4*x^3} and {m:-16*x^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You took the {m:x^3} terms as {m:16-4=12}, with the signs the wrong way round. They are {m:4-16=-12}, so {m:k=-12}.</li>
+        <li data-if="4">You used only the {m:4x^3} term and lost {m:-16x^3}. Together they make {m:4-16=-12}, so {m:k=-12}.</li>
+      </ul>
+      <div class="solution"><p>Expanding, the {m:x^3} terms are {m:4x^3-16x^3=-12x^3}. In {m:k x(x-1)(x-4)} the {m:x^3} term is {m:k x^3}, so {m:k=-12}. Check with {m:x=2}: the determinant is {m:2(16-64)-4(4-8)+(256-128)=-96+16+128=48}, and {m:-12*2*1*(-2)=48}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="exact">
+      <p class="qtext">Find {m:dmat(1, 1, 1; a, b, c; b+c, c+a, a+b)}. Type it like <span class="typed">2a</span>.</p>
+      <ol class="ladder"><li>Add row 2 to row 3.</li><li>What do you get in every entry of the new row 3? How does it compare with row 1?</li></ol>
+      <ul class="wrong">
+        <li data-if="a+b+c">You stopped after finding the common value {m:a+b+c} in the new row 3. That row is {m:(a+b+c)} times row 1, so the two rows are in proportion and the determinant is {m:0}.</li>
+      </ul>
+      <div class="solution"><p>{m:R_3 -> R_3+R_2} gives {m:(a+b+c, a+b+c, a+b+c)}, which is {m:(a+b+c)} times row 1. After taking the factor out, two rows are equal, so the determinant is {m:0}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find {m:dmat(1, 1, 1; 2, 3, 5; 4, 9, 25)} using the result {m:(b-a)(c-a)(c-b)}. Type only the number.</p>
+      <ol class="ladder"><li>Match the rows: {m:a=2}, {m:b=3}, {m:c=5}.</li><li>{m:(b-a)=1}, {m:(c-a)=3} and {m:(c-b)=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">You turned the factors round, {m:(a-b)(a-c)(b-c)=(-1)(-3)(-2)=-6}. The factors are {m:(b-a)(c-a)(c-b)=1*3*2=6}.</li>
+        <li data-if="3">You used only two factors, {m:1*3=3}. The third factor {m:(c-b)=2} makes the answer {m:1*3*2=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3-2)(5-2)(5-3)=1*3*2=6}. Direct expansion agrees: {m:1*(75-45)-1*(50-20)+1*(18-12)=30-30+6=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is {m:(a-b)} a factor of a determinant in which two columns hold the letters {m:a} and {m:b} in the same pattern?</p>
+      <ul class="options">
+        <li data-correct>It is then zero, so by the factor theorem {m:(a-b)} divides it</li>
+        <li data-why="The size of the entries has nothing to do with it. What matters is that putting a equal to b makes two columns identical, which makes the determinant zero.">Because a is always larger than b, so the difference is never zero</li>
+        <li data-why="Taking a factor out of a row is a different idea. Here the reason is that the determinant becomes zero when a equals b, since two columns are then the same.">Because a is the common factor of every entry in the first row</li>
+      </ul>
+      <ol class="ladder"><li>What happens to two columns when {m:a=b}?</li><li>What is the value of a determinant with two equal columns?</li></ol>
+      <div class="solution"><p>When {m:a=b} two columns are equal, so the determinant is {m:0}. By the factor theorem, {m:(a-b)} is then a factor.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The determinant {m:dmat(1, p, p^2; 1, q, q^2; 1, r, r^2)} has the factors {m:(p-q)}, {m:(q-r)} and {m:(r-p)}, and its terms have total degree 3. What else is there?</p>
+      <ul class="options">
+        <li data-correct>Only a number, because the three factors already use up degree 3</li>
+        <li data-why="A further factor of degree 1 would make the total degree 4. The terms only reach degree 3, and the three factors already account for it.">One more factor of degree 1, p+q+r, because there are three letters in it</li>
+        <li data-why="A further factor of degree 3 would make the total degree 6. The terms only reach degree 3, which the three factors already account for.">One more factor of degree 3, pqr, so that every letter appears in the answer</li>
+      </ul>
+      <ol class="ladder"><li>Each of the three factors has degree 1.</li><li>Compare their total degree with the degree of the determinant.</li></ol>
+      <div class="solution"><p>The three factors have total degree {m:1+1+1=3}, which is the degree of the determinant. So only a number is left.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Fully factorising</h2>
+    <p>When a determinant has a repeated pattern, such as the same diagonal entry throughout, there is a very quick method. If the three entries in every row have the same sum, add the columns together. That puts the total into one column, and you can take it out as a common factor. Then subtract rows to make zeros and finish.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to factorise fully, use three tools in turn. (1) Add the columns (or the rows) to get a common total, and take it out. (2) Subtract rows or columns to make zeros, so the rest expands in one step. (3) Check the answer by putting in a simple number. Finish by factorising any quadratic that is left, so that the answer is in factors.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same total in every row</h3>
+      <p>Factorise {m:dmat(x, 3, 3; 3, x, 3; 3, 3, x)}.</p>
+      <ol class="steps">
+        <li>Every row adds up to {m:x+6}. {m:C_1 -> C_1+C_2+C_3} puts {m:x+6} in every row of column 1.</li>
+        <li>Take it out: {m:(x+6)*dmat(1, 3, 3; 1, x, 3; 1, 3, x)}.</li>
+        <li>{m:R_2 -> R_2-R_1} gives {m:(0, x-3, 0)} and {m:R_3 -> R_3-R_1} gives {m:(0, 0, x-3)}.</li>
+        <li>Expand along column 1: {m:1*dmat(x-3, 0; 0, x-3)=(x-3)^2}.</li>
+        <li>The determinant is {m:(x+6)(x-3)^2}. Check with {m:x=0}: the determinant is {m:0-3(0-9)+3(9-0)=54}, and {m:6*9=54}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated factor from a square</h3>
+      <p>Factorise {m:dmat(1+x, 1, 1; 1, 1+x, 1; 1, 1, 1+x)}.</p>
+      <ol class="steps">
+        <li>Every row adds up to {m:x+3}. {m:C_1 -> C_1+C_2+C_3} and take {m:x+3} out in front of the determinant {m:dmat(1, 1, 1; 1, 1+x, 1; 1, 1, 1+x)}.</li>
+        <li>{m:R_2 -> R_2-R_1} gives {m:(0, x, 0)} and {m:R_3 -> R_3-R_1} gives {m:(0, 0, x)}.</li>
+        <li>Expanding along column 1 leaves {m:x*x=x^2}.</li>
+        <li>The determinant is {m:x^2(x+3)}. Check with {m:x=1}: {m:dmat(2, 1, 1; 1, 2, 1; 1, 1, 2)=2(3)-1(1)+1(-1)=4}, and {m:1*4=4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding when a determinant is zero</h3>
+      <p>Solve {m:dmat(4-x, 1, 1; 1, 4-x, 1; 1, 1, 4-x)=0}.</p>
+      <ol class="steps">
+        <li>Write {m:y=4-x}. The determinant is {m:dmat(y, 1, 1; 1, y, 1; 1, 1, y)}.</li>
+        <li>Every row adds up to {m:y+2}. The same steps as before give {m:(y+2)(y-1)^2}.</li>
+        <li>It is zero when {m:y=-2} or {m:y=1}.</li>
+        <li>{m:y=-2} means {m:4-x=-2}, so {m:x=6}. {m:y=1} means {m:4-x=1}, so {m:x=3}.</li>
+        <li>The solutions are {m:x=3} and {m:x=6}. These are the eigenvalues of the matrix {m:mat(4, 1, 1; 1, 4, 1; 1, 1, 4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cyclic determinant</h3>
+      <p>Call the determinant {m:D}. Factorise {m:D=dmat(a, b, c; b, c, a; c, a, b)}.</p>
+      <ol class="steps">
+        <li>Every row adds up to {m:a+b+c}. {m:C_1 -> C_1+C_2+C_3} and take it out: {m:(a+b+c)*dmat(1, b, c; 1, c, a; 1, a, b)}.</li>
+        <li>{m:R_2 -> R_2-R_1} gives {m:(0, c-b, a-c)} and {m:R_3 -> R_3-R_1} gives {m:(0, a-b, b-c)}.</li>
+        <li>Expand along column 1: {m:(c-b)(b-c)-(a-c)(a-b)}.</li>
+        <li>Multiplying out, {m:(c-b)(b-c)=-b^2+2b c-c^2} and {m:(a-c)(a-b)=a^2-a b-a c+b c}. So the result is {m:-b^2+2b c-c^2-a^2+a b+a c-b c=a b+b c+c a-a^2-b^2-c^2}.</li>
+        <li>So {m:D} is {m:(a+b+c)} times the bracket {m:a b+b c+c a} minus {m:a^2+b^2+c^2}. Check with {m:a=1}, {m:b=2}, {m:c=3}: {m:6*(2+6+3-1-4-9)=6*(-3)=-18}, and {m:D=1(6-1)-2(4-3)+3(2-9)=5-2-21=-18}.</li>
+      </ol>
+      <p>The result in full is {m:D=(a+b+c)(a b+b c+c a-a^2-b^2-c^2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: rows in a different order</h3>
+      <p>Factorise {m:dmat(a, b, c; a^2, b^2, c^2; 1, 1, 1)}.</p>
+      <ol class="steps">
+        <li>Swap rows 1 and 3. The determinant changes sign: {m:-dmat(1, 1, 1; a^2, b^2, c^2; a, b, c)}.</li>
+        <li>Swap rows 2 and 3. It changes sign again: {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}. Two swaps leave the value as it was.</li>
+        <li>This is the determinant from section 4 with the powers {m:1, 2}, so it equals {m:(b-a)(c-a)(c-b)}.</li>
+        <li>Check with {m:a=1}, {m:b=2}, {m:c=3}: {m:dmat(1, 2, 3; 1, 4, 9; 1, 1, 1)=1(4-9)-2(1-9)+3(1-4)=-5+16-9=2}, and {m:(1)(2)(1)=2}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Factorise {m:dmat(a+2, a, a; a, a+2, a; a, a, a+2)}.</p>
+      <ol class="steps">
+        <li>Every row adds up to {m:3a+2}. {m:C_1 -> C_1+C_2+C_3} and take {m:3a+2} out in front of the determinant {m:dmat(1, a, a; 1, a+2, a; 1, a, a+2)}.</li>
+        <li>{m:R_2 -> R_2-R_1} gives {m:(0, 2, 0)}, so its middle entry is {m:(a+2)-a=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>{m:R_3 -> R_3-R_1} gives {m:(0, 0, 2)}. Expanding along column 1 leaves {m:2*2=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The determinant is {m:4(3a+2)}. Check with {m:a=1}: {m:dmat(3, 1, 1; 1, 3, 1; 1, 1, 3)=3(8)-1(2)+1(-2)=20}, and {m:4*5=20}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: fully factorising</h2>
+    <div class="q" data-answers="(x+10)(x-5)^2;(x+10)(x-5)(x-5)" data-mode="exact">
+      <p class="qtext">Factorise {m:dmat(x, 5, 5; 5, x, 5; 5, 5, x)} fully. Type it like <span class="typed">(x+1)(x-2)^2</span>.</p>
+      <ol class="ladder"><li>Every row adds up to {m:x+10}.</li><li>After taking it out and subtracting rows, two of the entries are {m:x-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(x+5)(x-5)^2">You added only one of the 5s to {m:x}, giving {m:x+5}. The row total is {m:x+5+5=x+10}, so the answer is {m:(x+10)(x-5)^2}.</li>
+        <li data-if="(x+10)(x-5)">You dropped the square. Two zeros are made, and each leaves a factor of {m:(x-5)}, so the answer is {m:(x+10)(x-5)^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:C_1 -> C_1+C_2+C_3} gives {m:(x+10)*dmat(1, 5, 5; 1, x, 5; 1, 5, x)}. Then {m:R_2-R_1} and {m:R_3-R_1} leave {m:dmat(x-5, 0; 0, x-5)=(x-5)^2}. The determinant is {m:(x+10)(x-5)^2}.</p></div>
+    </div>
+    <div class="q" data-answers="3, 9;3 or 9" data-mode="value">
+      <p class="qtext">Solve {m:dmat(5-x, 2, 2; 2, 5-x, 2; 2, 2, 5-x)=0}. Type the values of {m:x} like <span class="typed">1, 5</span>.</p>
+      <ol class="ladder"><li>Write {m:y=5-x}. The determinant is {m:(y+4)(y-2)^2}.</li><li>Find the values of {m:y}, then turn them into values of {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -4;2 or -4">These are the values of {m:y=5-x}, not of {m:x}. {m:5-x=2} gives {m:x=3} and {m:5-x=-4} gives {m:x=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(y+4)(y-2)^2=0} gives {m:y=-4} or {m:y=2}. {m:5-x=-4} gives {m:x=9}, and {m:5-x=2} gives {m:x=3}.</p></div>
+    </div>
+    <div class="q" data-answers="7, -14;-14, 7;7 or -14;-14 or 7" data-mode="value">
+      <p class="qtext">Find the values of {m:x} that make {m:dmat(x, 7, 7; 7, x, 7; 7, 7, x)} zero. Type them like <span class="typed">1, 5</span>.</p>
+      <ol class="ladder"><li>Every row adds up to {m:x+14}.</li><li>The determinant is {m:(x+14)(x-7)^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7, 14;14, 7;7 or 14;14 or 7">You wrote the root of {m:x+14} as {m:14}. {m:x+14=0} gives {m:x=-14}, so the values are {m:7} and {m:-14}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+14)(x-7)^2=0} gives {m:x=-14} or {m:x=7}.</p></div>
+    </div>
+    <div class="q" data-answers="27(a+1)" data-mode="exact">
+      <p class="qtext">Factorise {m:dmat(a+3, a, a; a, a+3, a; a, a, a+3)} fully. Type it like <span class="typed">5(a+2)</span>.</p>
+      <ol class="ladder"><li>Every row adds up to {m:3a+3}.</li><li>The two zeros made leave {m:3*3=9}. Do not forget that {m:3a+3} has a factor of 3 itself.</li></ol>
+      <ul class="wrong">
+        <li data-if="9(a+1)">You wrote {m:3a+3} as {m:a+1}, losing its factor 3. The row total is {m:3a+3=3(a+1)}, so the answer is {m:9*3(a+1)=27(a+1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:C_1 -> C_1+C_2+C_3} gives {m:(3a+3)*dmat(1, a, a; 1, a+3, a; 1, a, a+3)}. Subtracting rows leaves {m:3*3=9}. So the determinant is {m:9(3a+3)=27(a+1)}.</p></div>
+    </div>
+    <div class="q" data-answers="84" data-mode="value">
+      <p class="qtext">Find {m:dmat(2, 5, 9; 4, 25, 81; 1, 1, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Move the last row to the top by two swaps.</li><li>The result is the Vandermonde determinant with {m:a=2}, {m:b=5}, {m:c=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-84">You counted only one swap, which gives {m:-84}. Moving the last row to the top takes two swaps, so the sign is unchanged and the answer is {m:3*7*4=84}.</li>
+      </ul>
+      <div class="solution"><p>Two swaps leave the sign alone, so the determinant is {m:(5-2)(9-2)(9-5)=3*7*4=84}. Direct expansion agrees: {m:2(25-81)-5(4-81)+9(4-25)=-112+385-189=84}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Every row of a 3 by 3 determinant adds up to the same total. What is the best first step?</p>
+      <ul class="options">
+        <li data-correct>Add columns 2 and 3 to column 1, then take the total out of column 1</li>
+        <li data-why="Subtracting column 1 from the other columns does not bring the total together. The total only appears when the columns are added, so this loses the quickest route.">Subtract column 1 from columns 2 and 3 and take 2 out of them</li>
+        <li data-why="This does keep the value, because multiplying every row by the total multiplies the determinant by the total cubed and dividing by the cube undoes it. But it puts no total into any row, so it shows no factor and is pointless here.">Multiply every row by the total, and divide the result by the cube of the total at the end</li>
+      </ul>
+      <ol class="ladder"><li>Which operation puts the same expression in every row of one column?</li><li>Adding columns does not change the value of the determinant.</li></ol>
+      <div class="solution"><p>{m:C_1 -> C_1+C_2+C_3} puts the total in every row of column 1, and it does not change the value, so the total can be taken out.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is {m:dmat(x+2, 2, 2; 2, x+2, 2; 2, 2, x+2)}?</p>
+      <ul class="options">
+        <li data-correct>{m:x^2(x+6)}</li>
+        <li data-why="The repeated factor is the one that comes from subtracting rows, which is x, not the row total x+6. Try x as 1: the determinant is 7, but x times (x+6) squared gives 49.">{m:x(x+6)^2}</li>
+        <li data-why="The row total is x+2 plus 2 plus 2, which is x+6. The total x+4 comes from leaving out one of the 2s. Try x as 1: the determinant is 7, but x squared times (x+4) gives 5.">{m:x^2(x+4)}</li>
+      </ul>
+      <ol class="ladder"><li>Add the columns: the entries in one row are {m:x+2}, {m:2} and {m:2}.</li><li>Take the row total out, then subtract rows to make zeros.</li></ol>
+      <div class="solution"><p>Every row adds up to {m:(x+2)+2+2=x+6}. After taking it out and subtracting rows, the square {m:x^2} is left. The determinant is {m:x^2(x+6)}. Check with {m:x=1}: {m:dmat(3, 2, 2; 2, 3, 2; 2, 2, 3)=3(5)-2(2)+2(-2)=7}, and {m:1*7=7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that a 3 by 3 determinant with two equal rows is zero. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to a determinant when you swap two rows?</li><li>What happens to the matrix itself when you swap two rows that are equal?</li></ol>
+      <div class="solution">
+        <p>Swapping two rows changes the sign of the determinant, so the new value is {m:-D}. But the two rows are equal, so swapping them leaves the matrix, and so its determinant {m:D}, exactly as it was. So {m:D=-D}, which gives {m:2D=0} and {m:D=0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for swapping two rows changing the sign, giving {m:-D}</li><li><b>M1</b> for the swap of equal rows leaving the matrix, and so {m:D}, unchanged</li><li><b>A1</b> for {m:D=-D} and so {m:D=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] You may use that a determinant splits along a row: if row 2 is the sum of two rows {m:U} and {m:V}, the determinant is the sum of the two determinants with {m:U} and with {m:V} in row 2. Show that replacing row 2 by {m:R_2+k R_1} does not change the value of a 3 by 3 determinant. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Split the new row 2 into {m:R_2} and {m:k R_1}.</li><li>Look at the second determinant. What do its rows 1 and 2 have in common?</li></ol>
+      <div class="solution">
+        <p>The new row 2 is the sum of {m:R_2} and {m:k R_1}, so the new determinant is the sum of two determinants. The first has row 2 equal to {m:R_2}, so it is the original determinant {m:D}. In the second, row 2 is {m:k R_1}. Take the factor {m:k} out of row 2, and rows 1 and 2 are both {m:R_1}. A determinant with two equal rows is zero, so the second determinant is {m:k*0=0}. The new value is {m:D+0=D}.</p>
+        <ul class="markscheme"><li><b>M1</b> for splitting row 2 into {m:R_2} and {m:k R_1}</li><li><b>A1</b> for the first determinant being {m:D}</li><li><b>M1</b> for taking {m:k} out of row 2 of the second, leaving two equal rows</li><li><b>A1</b> for the second being zero, so the value is {m:D}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] A 3 by 3 matrix {m:A} has determinant {m:D}. Show that the matrix {m:k A}, with every entry multiplied by {m:k}, has determinant {m:k^3 D}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Every entry of every row of {m:k A} has a factor {m:k}.</li><li>How many rows are there?</li></ol>
+      <div class="solution">
+        <p>Row 1 of {m:k A} has the common factor {m:k}, so take it out. Then take {m:k} out of row 2, and then out of row 3. Each time the factor goes in front of the determinant, so {m:k} is taken out three times. What is left is the determinant of {m:A}. So the determinant of {m:k A} is {m:k*k*k*D=k^3 D}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking the factor {m:k} out of a row</li><li><b>M1</b> for doing this for all three rows</li><li><b>A1</b> for {m:k*k*k*D=k^3 D}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:dmat(x, x+1, x+2; x+3, x+4, x+5; x+6, x+7, x+8)=0} for every value of {m:x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Subtract column 1 from columns 2 and 3.</li><li>Compare the new column 3 with the new column 2.</li></ol>
+      <div class="solution">
+        <p>{m:C_2 -> C_2-C_1} gives the column {m:(1, 1, 1)}, and {m:C_3 -> C_3-C_1} gives the column {m:(2, 2, 2)}. Neither change alters the value. Now column 3 is {m:2*(1, 1, 1)}, so take the factor 2 out of column 3. Columns 2 and 3 are then equal, so the determinant is {m:2*0=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:C_2 -> C_2-C_1} giving {m:(1, 1, 1)}</li><li><b>M1</b> for {m:C_3 -> C_3-C_1} giving {m:(2, 2, 2)}</li><li><b>M1</b> for taking the factor 2 out of column 3, so columns 2 and 3 are equal</li><li><b>A1</b> for the determinant being zero for every {m:x}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the factors back to the unknown</h2>
+    <p>So far you started with a determinant and found its factors. You can also start with the factors, or with a fact about when the determinant is zero, and work out an unknown number. This is quicker than expanding, because you only need to ask when two columns would be equal.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the determinant to its factors: {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)} is zero when two of the letters match, so it is {m:(b-a)(c-a)(c-b)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a zero back to the unknown: in {m:dmat(1, 1, 1; 1, 2, k; 1, 4, k^2)} the second column is {m:(1, 2, 4)}, which is {m:(1, t, t^2)} with {m:t=2}, and the third column is {m:(1, k, k^2)}. The determinant is zero when {m:k=2}, or when {m:k=1}, because then the third column is {m:(1, 1, 1)}, the same as the first.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated column pattern</h3>
+      <p>Find the values of {m:k} that make {m:dmat(1, 1, 1; 1, 3, k; 1, 9, k^2)} zero.</p>
+      <ol class="steps">
+        <li>The columns are {m:(1, 1, 1)}, {m:(1, 3, 9)} and {m:(1, k, k^2)}. Each has the form {m:(1, t, t^2)}, with {m:t=1}, {m:t=3} and {m:t=k}.</li>
+        <li>The third column matches the first when {m:k=1}, and it matches the second when {m:k=3}.</li>
+        <li>So the determinant is zero when {m:k=1} or {m:k=3}. Check: the determinant is {m:(3-1)(k-1)(k-3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one unknown entry</h3>
+      <p>Find {m:k} so that {m:dmat(1, 2, 3; 4, 5, 6; 7, 8, k)=0}.</p>
+      <ol class="steps">
+        <li>{m:R_2 -> R_2-4R_1} gives {m:(0, -3, -6)} and {m:R_3 -> R_3-7R_1} gives {m:(0, -6, k-21)}.</li>
+        <li>Expand along column 1: {m:1*dmat(-3, -6; -6, k-21)=(-3)(k-21)-(-6)(-6)=-3k+63-36=27-3k}.</li>
+        <li>{m:27-3k=3(9-k)}, which is zero when {m:k=9}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the factors to the values</h3>
+      <p>The determinant {m:dmat(x, 2, 2; 2, x, 2; 2, 2, x)} equals {m:(x+4)(x-2)^2}. Find the values of {m:x} that make it zero.</p>
+      <ol class="steps">
+        <li>A product is zero when one of its factors is zero.</li>
+        <li>{m:x+4=0} gives {m:x=-4}, and {m:(x-2)^2=0} gives {m:x=2}.</li>
+        <li>So the values are {m:x=-4} and {m:x=2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the constant</h3>
+      <p>A determinant is known to equal {m:k(x-1)(x-2)(x-3)} for some number {m:k}. It equals 30 when {m:x=4}. Find {m:k}.</p>
+      <ol class="steps">
+        <li>At {m:x=4} the factors are {m:(4-1)(4-2)(4-3)=3*2*1=6}.</li>
+        <li>So {m:6k=30}.</li>
+        <li>{m:k=5}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1, 5;1 or 5" data-mode="value">
+      <p class="qtext">Find the values of {m:k} that make {m:dmat(1, 1, 1; 1, 5, k; 1, 25, k^2)} zero. Type them like <span class="typed">2, 7</span>.</p>
+      <ol class="ladder"><li>The columns are {m:(1, t, t^2)} with {m:t=1}, {m:t=5} and {m:t=k}.</li><li>When does the third column match one of the others?</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 25;1 or 25">You used the entry {m:25} instead of the value {m:5}. The second column {m:(1, 5, 25)} has {m:t=5}, so the third column matches it when {m:k=5}, and the values are {m:1} and {m:5}.</li>
+      </ul>
+      <div class="solution"><p>The third column {m:(1, k, k^2)} matches {m:(1, 1, 1)} when {m:k=1}, and matches {m:(1, 5, 25)} when {m:k=5}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Find {m:k} so that {m:dmat(2, 4, 6; 1, 3, 5; 7, 9, k)=0}. Type only the number.</p>
+      <ol class="ladder"><li>Expand, or notice that each row goes up in equal steps.</li><li>The determinant is {m:2k-22}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You repeated the middle entry of the last row. That does not make the determinant zero: the determinant is {m:2k-22}, which is {m:2*9-22=-4} when {m:k=9}.</li>
+      </ul>
+      <div class="solution"><p>The determinant is {m:2(3k-45)-4(k-35)+6(9-21)=6k-90-4k+140-72=2k-22}, which is zero when {m:k=11}.</p></div>
+    </div>
+    <div class="q" data-answers="4, -8;4 or -8" data-mode="value">
+      <p class="qtext">{m:dmat(x, 4, 4; 4, x, 4; 4, 4, x)=(x+8)(x-4)^2}. Find the values of {m:x} that make it zero. Type them like <span class="typed">2, 7</span>.</p>
+      <ol class="ladder"><li>A product is zero when a factor is zero.</li><li>Solve {m:x+8=0} and {m:x-4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4, 8;4 or 8">You wrote the root of {m:x+8} as {m:8}. {m:x+8=0} gives {m:x=-8}, so the values are {m:4} and {m:-8}.</li>
+      </ul>
+      <div class="solution"><p>{m:x+8=0} gives {m:x=-8}, and {m:(x-4)^2=0} gives {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A determinant equals {m:k(x-1)(x-2)(x-3)}, and its value is {m:-18} when {m:x=0}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} into the three factors.</li><li>The factors give {m:(-1)(-2)(-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You took the product of the factors to be {m:6}. It is {m:(-1)(-2)(-3)=-6}, so {m:-6k=-18} and {m:k=3}.</li>
+        <li data-if="108">You multiplied {m:18} by {m:6}, which gives {m:108}, instead of dividing. The equation is {m:-6k=-18}, so {m:k=frac(-18, -6)=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:k(-1)(-2)(-3)=-6k=-18}, so {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="4, -1;4 or -1" data-mode="value">
+      <p class="qtext">{m:dmat(1, 1, 1; 1, 2, c; 1, 4, c^2)=(2-1)(c-1)(c-2)}. Find the values of {m:c} that make the determinant equal to 6. Type them like <span class="typed">2, 7</span>.</p>
+      <ol class="ladder"><li>Write {m:(c-1)(c-2)=6} and expand.</li><li>You get {m:c^2-3c-4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7, 8;7 or 8">You set each bracket equal to 6, giving {m:c=7} and {m:c=8}. That only works when the product is zero. The correct way is {m:c^2-3c+2=6}, so {m:c^2-3c-4=(c-4)(c+1)=0} and {m:c=4} or {m:c=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(c-1)(c-2)=c^2-3c+2=6}, so {m:c^2-3c-4=(c-4)(c+1)=0}. The values are {m:c=4} and {m:c=-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A determinant equals {m:k(x+1)(x-3)(x-5)} with {m:k} not zero. For which values of {m:x} is it zero?</p>
+      <ul class="options">
+        <li data-correct>{m:x=-1}, {m:x=3} and {m:x=5}</li>
+        <li data-why="Each root has the opposite sign to the number in its bracket. The bracket x plus 1 is zero when x is minus 1, not 1, and x minus 3 is zero when x is 3, not minus 3. So these values are all wrong.">{m:x=1}, {m:x=-3} and {m:x=-5}</li>
+        <li data-why="Only the brackets that are zero make the product zero. Each of the three brackets gives its own value of x, and the values are not all negative, because the brackets x-3 and x-5 need positive values.">{m:x=-1}, {m:x=-3} and {m:x=-5}</li>
+      </ul>
+      <ol class="ladder"><li>Set each bracket to zero in turn.</li><li>Solve each one for {m:x}.</li></ol>
+      <div class="solution"><p>{m:x+1=0} gives {m:x=-1}, {m:x-3=0} gives {m:x=3} and {m:x-5=0} gives {m:x=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which values of {m:x} is {m:dmat(1, x, x^2; 1, 4, 16; 1, 5, 25)} zero?</p>
+      <ul class="options">
+        <li data-correct>{m:x=4} or {m:x=5}</li>
+        <li data-why="The numbers 16 and 25 are the squares in the last column. The rows are of the form (1, t, t squared) with t equal to 4 and 5, so the zero values of x are 4 and 5, not 16 and 25.">{m:x=16} or {m:x=25}</li>
+        <li data-why="The determinant is zero when row 1 matches row 2 or row 3, which happens at positive values of x here. The values minus 4 and minus 5 would give rows (1, -4, 16) and (1, -5, 25), which are different.">{m:x=-4} or {m:x=-5}</li>
+      </ul>
+      <ol class="ladder"><li>The rows are {m:(1, t, t^2)} with {m:t=x}, {m:t=4} and {m:t=5}.</li><li>When does row 1 match another row?</li></ol>
+      <div class="solution"><p>Row 1 is {m:(1, x, x^2)}. It matches row 2 when {m:x=4} and row 3 when {m:x=5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> Every entry of {m:dmat(2, 4, 2; 4, 2, 6; 2, 6, 4)} is even, so I take out 2 and get {m:2*dmat(1, 2, 1; 2, 1, 3; 1, 3, 2)=2*(-4)=-8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A 2 comes out of each of the three rows, so {m:8} goes in front, giving {m:8*(-4)=-32}</li>
+        <li data-why="Dividing minus 4 by 2 gives minus 2, but that is not the determinant. The 2 is taken out of each of the three rows, which puts 8 in front, not 2. The determinant that is left, minus 4, is correct, and the answer is minus 32.">She should have divided by 2, because taking a factor out divides the determinant, giving -4 divided by 2</li>
+        <li data-why="Changing minus 4 to 4 and multiplying by 8 would give 32, not 8, and the minus 4 is right anyway. The slip is in the factor in front: each row has its own 2, so the factor is 2 times 2 times 2, and the answer is minus 32.">The determinant that is left should be 4, not minus 4, so the answer is 8</li>
+      </ul>
+      <ol class="ladder"><li>How many rows does the factor 2 come out of?</li><li>Each row gives a factor of 2 in front.</li></ol>
+      <div class="solution"><p>Taking 2 from each row puts {m:2*2*2=8} in front. {m:dmat(1, 2, 1; 2, 1, 3; 1, 3, 2)=1(2-9)-2(4-3)+1(6-1)=-7-2+5=-4}, so the determinant is {m:8*(-4)=-32}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> I swapped rows 1 and 2 of {m:dmat(0, 1, 2; 1, 3, 4; 2, 0, 1)} to get {m:dmat(1, 3, 4; 0, 1, 2; 2, 0, 1)}, which is {m:1(1-0)-3(0-4)+4(0-2)=5}. So the original is 5. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A swap of two rows changes the sign, so the original is {m:-5}</li>
+        <li data-why="The expansion is right: the swapped determinant really is 5, and plus signs throughout would still give 5. The slip is that swapping two rows changes the sign, so the value of the original is minus 5.">The expansion should have used plus signs throughout, giving 5 as a check on the value</li>
+        <li data-why="Taking the original to be 5, the same as the swapped one, forgets that a swap changes the sign. The expansion of the swapped determinant, 5, is correct, so the original is minus 5.">Swapping rows leaves the value alone, so the original is 5, as Ben found</li>
+      </ul>
+      <ol class="ladder"><li>What does a swap of two rows do to a determinant?</li><li>Expand the original along row 1 to check.</li></ol>
+      <div class="solution"><p>{m:0(3-0)-1(1-8)+2(0-6)=0+7-12=-5}. This agrees with the swap rule: the original is {m:-5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> For {m:dmat(1, 2, 3; 2, 7, 4; 1, 0, 5)} I used {m:R_2 -> 2R_2-4R_1} to get {m:dmat(1, 2, 3; 0, 6, -4; 1, 0, 5)}. Row operations keep the value, so I expand this and get {m:4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Doubling row 2 doubles the value, so the original is {m:4} divided by 2, which is {m:2}</li>
+        <li data-why="The operation replaced row 2 by two times itself, and that is not a plain addition of a multiple of another row. The value was doubled, so the original is 4 divided by 2, which is 2, not minus 4.">The sign changes, so the original is minus 4, because a row was subtracted</li>
+        <li data-why="Subtracting a multiple of row 1 is a safe operation, but the factor 2 on row 2 is not. It doubled the value, so 4 is not the value of the original and 2 is.">The original is 4, because subtracting a multiple of another row never changes the value</li>
+      </ul>
+      <ol class="ladder"><li>Which operation keeps the value: replacing {m:R_2} by {m:R_2-4R_1}, or by {m:2R_2-4R_1}?</li><li>The {m:2R_2} part multiplies the row.</li></ol>
+      <div class="solution"><p>The original is {m:1(35-0)-2(10-4)+3(0-7)=35-12-21=2}. The new matrix has value {m:2*2=4}, because row 2 was doubled.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> Putting {m:b=a} and {m:c=a} makes columns equal in {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}, so it equals {m:(b-a)(c-a)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:b=c} also gives equal columns, so {m:(c-b)} is a third factor, matching the degree 3</li>
+        <li data-why="The two factors found are both genuine. What is missing is a third, because b equal to c also makes two columns equal, and the degree of the determinant is 3, which needs three factors of degree 1.">The factors should be {m:(a-b)} and {m:(a-c)}, with the signs the other way, and no more</li>
+        <li data-why="The determinant has terms of degree 3, and two brackets only give degree 2. A constant cannot supply the missing degree. Another factor, from b equal to c, is needed.">There should be a constant in front, found by comparing one term, and no third factor</li>
+      </ul>
+      <ol class="ladder"><li>Each term of the determinant has degree {m:0+1+2}.</li><li>Which other pair of letters makes two columns equal?</li></ol>
+      <div class="solution"><p>The degree is 3 but {m:(b-a)(c-a)} has degree 2. {m:c=b} also gives equal columns, so the determinant is {m:(b-a)(c-a)(c-b)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> For {m:dmat(x+2, 1, 1; 1, x+2, 1; 1, 1, x+2)} the row total is {m:x+4}. After {m:R_2 -> R_2-R_1} and {m:R_3 -> R_3-R_1} I get {m:(0, x+1, 0)} and {m:(0, 0, x+1)}, so the determinant is {m:(x+1)(x+4)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The 2 by 2 determinant left is {m:(x+1)^2}, so the answer is {m:(x+1)^2(x+4)}</li>
+        <li data-why="The total is x+4, which is x+2 plus the two 1s. x+3 counts only one of the 1s. When x is 1 the true value is 20, but (x+1)(x+3) gives 8.">The total should be {m:x+3}, because there are two 1s in each row, so the answer is {m:(x+1)(x+3)}</li>
+        <li data-why="The row total x+4 is correct and the two zeros are correct. The error is the power: the 2 by 2 determinant is x+1 times x+1, and the total is not squared. When x is 1 the true value is 20, but (x+1)(x+4)(x+4) gives 50.">The total should be squared, so the answer is {m:(x+1)(x+4)^2}</li>
+      </ul>
+      <ol class="ladder"><li>After taking out {m:x+4} and expanding along column 1, what is left?</li><li>It is the 2 by 2 determinant {m:dmat(x+1, 0; 0, x+1)}.</li></ol>
+      <div class="solution"><p>{m:dmat(x+1, 0; 0, x+1)=(x+1)^2}. Check with {m:x=1}: {m:dmat(3, 1, 1; 1, 3, 1; 1, 1, 3)=3(8)-1(2)+1(-2)=20}, and {m:4*5=20}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">Find {m:dmat(2, 1, 3; 0, 4, 1; 0, 0, 5)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand down column 1. Two of the entries are zero.</li><li>The remaining piece is {m:2*dmat(4, 1; 0, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the diagonal, {m:2+4+5=11}. For a matrix with zeros below the diagonal the determinant is the product, {m:2*4*5=40}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*dmat(4, 1; 0, 5)=2*(20-0)=40}.</p></div>
+    </div>
+    <div class="q" data-answers="43" data-mode="value">
+      <p class="qtext">{m:dmat(3, 1, 2; 1, 0, 4; 2, 5, 1)=-43}. What is the determinant after rows 1 and 2 are swapped? Type only the number.</p>
+      <ol class="ladder"><li>A swap of two rows changes the sign.</li><li>What is {m:-(-43)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="-43">You left the sign alone. Swapping two rows changes the sign, so the determinant is {m:-(-43)=43}, not {m:-43}.</li>
+      </ul>
+      <div class="solution"><p>{m:-(-43)=43}.</p></div>
+    </div>
+    <div class="q" data-answers="81" data-mode="value">
+      <p class="qtext">A 3 by 3 matrix {m:A} has determinant 3. What is the determinant of {m:3A}, in which every entry is multiplied by 3? Type only the number.</p>
+      <ol class="ladder"><li>A factor of 3 comes out of each row.</li><li>How many rows are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You multiplied the determinant by 3 once, {m:3*3=9}. The factor 3 comes out of each of the three rows, so it is {m:3^3=27}, and the answer is {m:27*3=81}.</li>
+      </ul>
+      <div class="solution"><p>{m:3^3*3=27*3=81}.</p></div>
+    </div>
+    <div class="q" data-answers="(x+5)(x-1)^2;(x+5)(x-1)(x-1)" data-mode="exact">
+      <p class="qtext">Factorise {m:dmat(x+1, 2, 2; 2, x+1, 2; 2, 2, x+1)} fully. Type it like <span class="typed">(x+1)(x-2)^2</span>.</p>
+      <ol class="ladder"><li>Write {m:y=x+1}. Then the determinant is {m:(y+4)(y-2)^2}.</li><li>Put {m:y=x+1} back.</li></ol>
+      <ul class="wrong">
+        <li data-if="(x+4)(x-2)^2">{m:(x+4)(x-2)^2} is the answer when the diagonal is {m:x}. Here the diagonal is {m:x+1}, so each factor changes: {m:(y+4)(y-2)^2=(x+5)(x-1)^2}.</li>
+      </ul>
+      <div class="solution"><p>The row total is {m:(x+1)+2+2=x+5}. Subtracting rows leaves {m:(x+1-2)^2=(x-1)^2}. The determinant is {m:(x+5)(x-1)^2}.</p></div>
+    </div>
+    <div class="q" data-answers="6, 7;6 or 7" data-mode="value">
+      <p class="qtext">Find the values of {m:x} that make {m:dmat(1, x, x^2; 1, 6, 36; 1, 7, 49)} zero. Type them like <span class="typed">2, 9</span>.</p>
+      <ol class="ladder"><li>The rows are {m:(1, t, t^2)}.</li><li>When does row 1 match row 2 or row 3?</li></ol>
+      <ul class="wrong">
+        <li data-if="-6, -7;-6 or -7">You gave the opposite signs. Row 1 matches row 2 when {m:x=6} and row 3 when {m:x=7}, so the values are {m:6} and {m:7}, not {m:-6} and {m:-7}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=6} gives the row {m:(1, 6, 36)} and {m:x=7} gives {m:(1, 7, 49)}, so the determinant is zero for those values.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Find {m:dmat(1, 1, 1; 2, 3, 6; 4, 9, 36)}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:(b-a)(c-a)(c-b)} with {m:a=2}, {m:b=3}, {m:c=6}.</li><li>The factors are 1, 4 and 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="-12">You turned all three factors round, {m:(a-b)(a-c)(b-c)=(-1)(-4)(-3)=-12}. The factors are {m:(b-a)(c-a)(c-b)=1*4*3=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3-2)(6-2)(6-3)=1*4*3=12}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:dmat(1, 1, 1; a, b, c; a^3, b^3, c^3)=(b-a)(c-a)(c-b)(a+b+c)}. Find {m:dmat(1, 1, 1; 1, 2, 3; 1, 8, 27)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:a=1}, {m:b=2}, {m:c=3} into all four brackets.</li><li>The brackets are 1, 2, 1 and 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left out the factor {m:a+b+c}. The first three brackets give {m:1*2*1=2}, and the fourth is {m:1+2+3=6}, so the answer is {m:2*6=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-1)(3-1)(3-2)(1+2+3)=1*2*1*6=12}.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">Use {m:dmat(a, b, c; b, c, a; c, a, b)=(a+b+c)(a b+b c+c a-a^2-b^2-c^2)} to find {m:dmat(2, 1, 0; 1, 0, 2; 0, 2, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Match the entries: {m:a=2}, {m:b=1}, {m:c=0}.</li><li>The first bracket is {m:3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You turned the second bracket round, {m:a^2+b^2+c^2-a b-b c-c a=5-2=3}, giving {m:3*3=9}. The bracket is {m:a b+b c+c a-a^2-b^2-c^2=2-5=-3}, so the answer is {m:3*(-3)=-9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2+1+0)(2+0+0-4-1-0)=3*(-3)=-9}. Direct expansion agrees: {m:2(0-4)-1(1-0)+0=-8-1=-9}.</p></div>
+    </div>
+    <div class="q" data-answers="a" data-mode="exact">
+      <p class="qtext">Take the common factor out of row 1, then find {m:dmat(a, a, a; 1, 2, 3; 4, 5, 7)}. Type it like <span class="typed">3b</span>.</p>
+      <ol class="ladder"><li>The determinant is {m:a*dmat(1, 1, 1; 1, 2, 3; 4, 5, 7)}.</li><li>Expand the determinant that is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You found the determinant that is left, {m:1}, and forgot the factor {m:a}. The answer is {m:a*1=a}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(1, 1, 1; 1, 2, 3; 4, 5, 7)=1(14-15)-1(7-12)+1(5-8)=-1+5-3=1}, so the determinant is {m:a*1=a}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which row operation leaves the value of a determinant unchanged?</p>
+      <ul class="options">
+        <li data-correct>{m:R_2 -> R_2-3R_1}</li>
+        <li data-why="Replacing a row by three times itself, minus another row, multiplies the determinant by 3, because the row has been multiplied by 3. The value is not unchanged.">{m:R_2 -> 3R_2-R_1}, which multiplies the row by 3 as well as subtracting</li>
+        <li data-why="Swapping two rows changes the sign of the determinant, so the value is not unchanged. It becomes minus the original value.">Swap row 1 and row 2, which puts the two rows the other way round</li>
+      </ul>
+      <ol class="ladder"><li>Which operation only adds a multiple of another row?</li><li>The others multiply the row or swap it.</li></ol>
+      <div class="solution"><p>Only {m:R_2 -> R_2-3R_1} adds a multiple of a different row without multiplying {m:R_2} itself, so the value is unchanged.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Where a question says &ldquo;show that&rdquo;, every step must be written down.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The matrix {m:M=mat(1, 3, 2; 2, 7, k; 3, 8, 5)} has a determinant that depends on {m:k}.</p>
+    <div class="q" data-answers="k-4" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The changes {m:R_2 -> R_2-2R_1} and {m:R_3 -> R_3-3R_1} are made. Find the new entry in row 2, column 3. Type it like <span class="typed">2k+1</span>.</p>
+      <ol class="ladder"><li>The new entry is the old entry minus 2 lots of the entry above it.</li><li>The entry above it is the third entry of {m:R_1}, which is 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="k-2">You took away the entry 2 once. The change {m:R_2 -> R_2-2R_1} takes away 2 lots of it, which is 4, so the new entry is {m:k-2*2=k-4}, not {m:k-2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:k-2*2=k-4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking away 2 times the third entry of {m:R_1}</li><li><b>A1</b> for {m:k-4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="k-5" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence find {m:det M} in terms of {m:k}. Type it like <span class="typed">2k+1</span>.</p>
+      <ol class="ladder"><li>The new rows are {m:(0, 1, k-4)} and {m:(0, -1, -1)}.</li><li>Expand along column 1: {m:1*dmat(1, k-4; -1, -1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-k">You took {m:(k-4)*(-1)} away with the wrong sign, giving {m:-1-(k-4)=3-k}. The 2 by 2 determinant is {m:1*(-1)-(k-4)*(-1)=-1+k-4=k-5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:det M=1*dmat(1, k-4; -1, -1)=1*(-1)-(k-4)*(-1)=-1+k-4=k-5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the new row 3, {m:(0, -1, -1)}</li><li><b>M1</b> for expanding along column 1 to a 2 by 2 determinant</li><li><b>A1</b> for {m:k-5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the value of {m:k} for which {m:M} is singular. Type only the number.</p>
+      <ol class="ladder"><li>A matrix is singular when its determinant is zero.</li><li>Use your answer to part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You set the new entry {m:k-4} equal to zero. It is the determinant {m:k-5} that must be zero, so {m:k=5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:k-5=0} gives {m:k=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:det M=0}</li><li><b>A1</b> for {m:k=5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The matrix {m:N} is {m:M} with every entry of {m:R_2} doubled. Show that {m:det N=2k-10}, and find the value of {m:k} for which {m:N} is singular. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Doubling one row multiplies the determinant by 2.</li><li>Use {m:det M=k-5}.</li></ol>
+      <div class="solution">
+        <p>Doubling every entry of one row multiplies the determinant by 2, so {m:det N=2*det M=2(k-5)=2k-10}. This is zero when {m:k=5}, the same value as for {m:M}.</p>
+        <ul class="markscheme"><li><b>M1</b> for saying doubling one row doubles the determinant</li><li><b>A1</b> for {m:2(k-5)=2k-10}</li><li><b>B1</b> for {m:k=5}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>Let {m:D=dmat(a, b, c; a^2, b^2, c^2; a^3, b^3, c^3)}.</p>
+    <div class="q" data-answers="abc" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A common factor is taken out of each column, so that {m:D=p*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}. Find {m:p}. Type it like <span class="typed">xy</span>.</p>
+      <ol class="ladder"><li>Every entry of {m:C_1} has the factor {m:a}.</li><li>Each factor taken out multiplies the determinant, so the factors are multiplied.</li></ol>
+      <ul class="wrong">
+        <li data-if="a+b+c">You added the three factors. Taking a factor out of a column puts it in front as a multiplier, so the three factors are multiplied: {m:p=a b c}, not {m:a+b+c}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:C_1} has factor {m:a}, {m:C_2} has factor {m:b} and {m:C_3} has factor {m:c}, so {m:p=a b c}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking a factor out of each of the three columns</li><li><b>A1</b> for {m:p=a b c}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="abc(b-a)(c-a)(c-b)" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Fully factorise {m:D}. Type it like <span class="typed">3x(x-1)(x+2)</span>.</p>
+      <ol class="ladder"><li>The determinant that is left is {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}.</li><li>That equals {m:(b-a)(c-a)(c-b)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(b-a)(c-a)(c-b)">You left out the factor {m:a b c} from part (a). The determinant is {m:a b c} times the product of the three differences.</li>
+        <li data-if="abc(a-b)(a-c)(b-c)">You took the three differences the wrong way round, which makes the answer {m:-a b c(b-a)(c-a)(c-b)}, the negative of the right one. Each difference is the later letter minus the earlier one.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:D=a b c*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=a b c(b-a)(c-a)(c-b)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:p=a b c} from part (a)</li><li><b>M1</b> for {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=(b-a)(c-a)(c-b)}</li><li><b>A1</b> for {m:a b c(b-a)(c-a)(c-b)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="48" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:D} when {m:a=1}, {m:b=2} and {m:c=4}. Type only the number.</p>
+      <ol class="ladder"><li>Put the numbers into your answer to part (b).</li><li>{m:a b c=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You left out the factor {m:a b c=8}. The differences give {m:1*3*2=6}, and {m:8*6=48}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1*2*4*(2-1)(4-1)(4-2)=8*1*3*2=48}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting into the answer to part (b)</li><li><b>A1</b> for {m:48}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The numbers {m:a}, {m:b} and {m:c} are the consecutive integers {m:n-1}, {m:n} and {m:n+1}. Show that {m:D=2n(n-1)(n+1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:a=n-1}, {m:b=n} and {m:c=n+1} into the factors.</li><li>Work out each difference.</li></ol>
+      <div class="solution">
+        <p>{m:a b c=(n-1)*n*(n+1)}. The differences are {m:b-a=1}, {m:c-a=2} and {m:c-b=1}, with product 2. So {m:D=(n-1)n(n+1)*2=2n(n-1)(n+1)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:a b c=(n-1)n(n+1)}</li><li><b>M1</b> for the three differences 1, 2 and 1</li><li><b>A1</b> for {m:D=2n(n-1)(n+1)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>Let {m:D=dmat(x, 6, 6; 6, x, 6; 6, 6, x)}.</p>
+    <div class="q" data-answers="x+12" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The change {m:R_1 -> R_1+R_2+R_3} makes the top row {m:(p, p, p)}. Find {m:p}. Type it like <span class="typed">2x+1</span>.</p>
+      <ol class="ladder"><li>Add the first entries of the three rows.</li><li>{m:x+6+6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x+6">You added only one of the 6s. Each column has {m:x} and two 6s, so the sum is {m:x+6+6=x+12}, not {m:x+6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:p=x+6+6=x+12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the three entries of a column</li><li><b>A1</b> for {m:x+12}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(x+12)(x-6)^2;(x+12)(x-6)(x-6)" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence fully factorise {m:D}. Type it like <span class="typed">(x+5)(x-1)^2</span>.</p>
+      <ol class="ladder"><li>Take {m:p} out of the top row, then use {m:C_2 -> C_2-C_1} and {m:C_3 -> C_3-C_1}.</li><li>The result is a triangular determinant with diagonal entries {m:1}, {m:x-6} and {m:x-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(x+12)(x+6)^2">The diagonal entries are {m:x-6}, not {m:x+6}. The change {m:C_2 -> C_2-C_1} takes the 6 away from {m:x}. The {m:x+6} comes from adding the 6 instead, so the factorisation is {m:(x+12)(x-6)^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:D=(x+12)*dmat(1, 1, 1; 6, x, 6; 6, 6, x)=(x+12)*dmat(1, 0, 0; 6, x-6, 0; 6, 0, x-6)=(x+12)(x-6)^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking the factor {m:x+12} out of the top row</li><li><b>M1</b> for the column changes giving a triangular determinant</li><li><b>A1</b> for {m:(x+12)(x-6)^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-12, 6;6, -12;-12 or 6;6 or -12;-12 and 6;6 and -12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Solve {m:D=0}. Type the values like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>A product is zero when one of its factors is zero.</li><li>Solve {m:x+12=0} and {m:x-6=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12, -6;-6, 12;12 or -6;-6 or 12;12 and -6;-6 and 12">You took the signs the wrong way round. {m:x+12=0} gives {m:x=-12}, and {m:x-6=0} gives {m:x=6}, not {m:12} and {m:-6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(x+12)(x-6)^2=0} gives {m:x=-12} or {m:x=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting each factor equal to zero</li><li><b>A1</b> for {m:x=-12} and {m:x=6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:D>0} for every {m:x>6}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Look at the sign of each factor when {m:x>6}.</li><li>A product of positive numbers is positive.</li></ol>
+      <div class="solution">
+        <p>If {m:x>6} then {m:x+12>18>0}. Also {m:x-6>0}, so {m:(x-6)^2>0}. A product of two positive numbers is positive, so {m:D=(x+12)(x-6)^2>0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:x+12>0} when {m:x>6}</li><li><b>B1</b> for {m:(x-6)^2>0} when {m:x>6}</li><li><b>A1</b> for the product of positive numbers being positive, so {m:D>0}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>Let {m:D=dmat(2a, 2b, 2c; 1, 1, 1; a^2, b^2, c^2)}.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A common factor is taken out of row 1, so that {m:D=p*dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>Every entry of {m:R_1} has the factor 2.</li><li>The factor comes out of one row only.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You took the factor out of three rows, {m:2^3=8}. Only row 1 has the factor 2, so it comes out once and {m:p=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R_1} is 2 times {m:(a, b, c)}, so {m:p=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking a factor out of row 1 only</li><li><b>A1</b> for {m:p=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Rows 1 and 2 of {m:dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)} are swapped to give {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}. The old determinant is {m:q} times the new one. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>What does a swap of two rows do to the sign of a determinant?</li><li>The swap can be undone by swapping the same two rows again.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You gave {m:q=1}, as if the swap changed nothing. A swap of two rows changes the sign of the determinant, so {m:q=-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>One swap changes the sign, so {m:q=-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for saying a swap of two rows changes the sign</li><li><b>A1</b> for {m:q=-1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2(b-a)(c-a)(c-b);2(b-a)(c-a)(b-c)" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Hence fully factorise {m:D}. Type it like <span class="typed">(x-1)(x+3)</span>.</p>
+      <ol class="ladder"><li>{m:D=p*q*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}, using your answers to parts (a) and (b).</li><li>The last determinant is {m:(b-a)(c-a)(c-b)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2(b-a)(c-a)(c-b)">You left out the sign change from the swap, giving {m:2(b-a)(c-a)(c-b)}, which is the negative of {m:D}. The factors are {m:2} and {m:-1}, so the answer is {m:-2(b-a)(c-a)(c-b)}.</li>
+        <li data-if="-(b-a)(c-a)(c-b)">You left out the factor 2 from row 1, giving {m:-(b-a)(c-a)(c-b)}. The factors are {m:2} and {m:-1}, so the answer is {m:-2(b-a)(c-a)(c-b)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:D=2*dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)=2*(-1)*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=-2(b-a)(c-a)(c-b)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:p=2} and {m:q=-1}</li><li><b>M1</b> for {m:dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)=(b-a)(c-a)(c-b)}</li><li><b>A1</b> for {m:-2(b-a)(c-a)(c-b)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:D=0} if and only if two of the numbers {m:a}, {m:b} and {m:c} are equal. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use your answer to part (c).</li><li>A product is zero exactly when one of its factors is zero.</li></ol>
+      <div class="solution">
+        <p>{m:D=-2(b-a)(c-a)(c-b)}. A product is zero exactly when one factor is zero, and {m:-2} is never zero. {m:b-a=0} means {m:a=b}, {m:c-a=0} means {m:a=c}, and {m:c-b=0} means {m:b=c}. So {m:D=0} exactly when two of the numbers are equal.</p>
+        <ul class="markscheme"><li><b>B1</b> for using {m:D=-2(b-a)(c-a)(c-b)}</li><li><b>M1</b> for a product being zero exactly when a factor is zero</li><li><b>A1</b> for each factor being zero exactly when a pair of the numbers is equal</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a swap changes the sign.</b> A determinant measures signed volume. Swapping two edges of the box turns it into its mirror image, which has the same size but the opposite orientation.</li>
+      <li><b>Why adding a multiple of a row changes nothing.</b> It slides one edge of the box along the direction of another edge, so the box has the same base and the same height, and the same volume. This is the picture of the 2 by 2 case in section 1. The proof in the &ldquo;prove it&rdquo; set does the same thing with algebra.</li>
+      <li><b>Why a common factor comes out.</b> If every entry of one row is {m:k} times something, that edge of the box is {m:k} times as long, and the volume is {m:k} times as large.</li>
+      <li><b>Why two equal rows give zero.</b> The box has two edges that lie along the same line, so it is flat and has no volume. The algebra reaches the same answer: swapping them changes nothing and also changes the sign.</li>
+      <li><b>Why a factor shows up when two letters are equal.</b> The determinant is a polynomial in {m:b}, say. If putting {m:b=a} makes it zero, the factor theorem says {m:(b-a)} divides it.</li>
+      <li><b>Why adding the rows works so well.</b> When every column has the same total, adding the rows puts that total in every entry of one row, and a row with one common factor lets you take it out. It also gives {m:x+2} or {m:a+b+c} directly, which you would have to find by trial after expanding.</li>
+      <li><b>Why this leads to eigenvalues.</b> In the next topic you set a determinant with an unknown in it equal to zero. If you factorise first, the values that make it zero can be read off, instead of solving a cubic.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Replacing a row by a multiple of itself plus another row, such as {m:R_1 -> 2R_1+R_2}. The row being replaced must have coefficient 1, or the determinant is multiplied.</li>
+      <li>Forgetting that a swap of two rows or columns changes the sign.</li>
+      <li>Taking a factor out of one row, but writing it in front as if it came from the whole determinant, or taking the same factor out of every row but writing it only once. For a factor {m:k} from all three rows the factor in front is {m:k^3}.</li>
+      <li>Using the signs plus, minus, plus on a column or row that is not the top one. The chequerboard of signs starts with plus at the top left and alternates.</li>
+      <li>Using {m:R_1} after you have already changed it in the same step. Do one change at a time, or make sure every change uses rows that stay as they were.</li>
+      <li>Stopping at a few brackets. Count the degree and check whether a factor such as {m:a+b+c} is still missing.</li>
+      <li>Writing {m:(a+b)} for a factor when putting {m:a=b} makes columns equal. The factor is the bracket that is zero then, {m:(a-b)}.</li>
+      <li>Giving an expanded answer when the question says &ldquo;factorise&rdquo;, or leaving a factor such as {m:3a+3} when {m:3(a+1)} shows more.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="determinant-factorisation">
+      <li><label><input type="checkbox"> say what swapping two rows, multiplying a row and adding a multiple of one row to another do to a determinant, and use the same rules for columns</label></li>
+      <li><label><input type="checkbox"> take a common factor out of a row or a column, and take the right power out of a determinant when every row has a factor</label></li>
+      <li><label><input type="checkbox"> expand along any row or column with the chequerboard of signs, and make zeros first so that only one piece is left</label></li>
+      <li><label><input type="checkbox"> use equal rows or columns, or a row that is a sum of others, to show that a determinant is zero</label></li>
+      <li><label><input type="checkbox"> spot a factor such as {m:(b-a)} by putting two letters equal, and find what is left by counting the degree</label></li>
+      <li><label><input type="checkbox"> add rows or columns to take out a total such as {m:x+2} or {m:a+b+c}</label></li>
+      <li><label><input type="checkbox"> fully factorise a determinant, solve the equation &ldquo;determinant equals zero&rdquo; from its factors, and test an answer with numbers</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
