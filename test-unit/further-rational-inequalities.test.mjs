@@ -162,7 +162,7 @@ set('Solve (2x-3)/(x+1)>0', gt((x) => (2 * x - 3) / (x + 1)), [-1, 1.5], { 'x>1.
 set('Solve (x+6)/(x-2)<=0', le((x) => (x + 6) / (x - 2)), [-6, 2], { '-6<=x<=2': le((x) => (x + 6) * (x - 2)), 'x<=-6 or x>2': ge((x) => (x + 6) / (x - 2)) });
 set('Solve 4/(x-1)<2', lt((x) => 4 / (x - 1), () => 2), [1, 3], { 'x>3': gt((x) => 2 * (x - 1), () => 4), '1<x<3': gt((x) => 4 / (x - 1), () => 2) });
 set('Solve 1/(x-3)>=2', ge((x) => 1 / (x - 3), () => 2), [3, 3.5], { '3<=x<=3.5': le((x) => (x - 3) * (2 * x - 7)), 'x<3 or x>3.5': lt((x) => 1 / (x - 3), () => 2) });
-number('How many whole numbers x satisfy (x-1)/(x+4)<=0', () => wholeNumbersWhere(le((x) => (x - 1) / (x + 4)), -60, 60), { 6: () => wholeNumbersWhere((x) => x >= -4 && x <= 1, -60, 60) });
+number('How many whole numbers x satisfy (x-3)/(x+6)<=0', () => wholeNumbersWhere(le((x) => (x - 3) / (x + 6)), -60, 60), { 10: () => wholeNumbersWhere((x) => x >= -6 && x <= 3, -60, 60) });
 set('Solve (x^2-9)/(x-1)<0', lt((x) => (x * x - 9) / (x - 1)), [-3, 1, 3], { '-3<x<1 or x>3': gt((x) => (x * x - 9) / (x - 1)) });
 set('Solve 6/x>1', gt((x) => 6 / x, () => 1), [0, 6], { 'x<6': (x) => x < 6, 'x<0 or x>6': gt((x) => x * (x - 6)) });
 // lesson 3
@@ -215,11 +215,11 @@ const mc = (fragments, claims, within = '') => MC_CHECKS.push({ within, fragment
 const REASONED = null;
 const quotientTruth = (a, b) => sameSet(a, b, []);
 // lesson 1
-const cubicWithSquare = (x) => (x - 2) ** 2 * (x + 1);
-mc('Which is the solution of (x-2)^2(x+1)>=0', [
-  sameSet(ge(cubicWithSquare), (x) => x >= -1, [-1, 2]),
-  sameSet(ge(cubicWithSquare), both((x) => x >= -1, (x) => x !== 2), [-1, 2]),
-  sameSet(ge(cubicWithSquare), either((x) => x <= -1, (x) => x >= 2), [-1, 2]),
+const cubicWithSquare = (x) => (x - 5) ** 2 * (x + 2);
+mc('Which is the solution of (x-5)^2(x+2)>=0', [
+  sameSet(ge(cubicWithSquare), (x) => x >= -2, [-2, 5]),
+  sameSet(ge(cubicWithSquare), both((x) => x >= -2, (x) => x !== 5), [-2, 5]),
+  sameSet(ge(cubicWithSquare), either((x) => x <= -2, (x) => x >= 5), [-2, 5]),
 ]);
 mc('Why can you not divide both sides of x^3>4x by x?', [
   // dividing by x gives x^2>9, which is a different set (x=-4 is in it and is not a solution), and x is negative there
@@ -279,9 +279,9 @@ mc('Cleo says', [
   sameSet(le((x) => (x + 1) / (x - 2)), setFromAnswer('x<=-1 or x>2'), [-1, 2]),
 ]);
 mc('Dan says', [
-  !sameSet(ge((x) => (x - 2) ** 2 * (x + 4)), setFromAnswer('x<=-4 or x>=2'), [-4, 2]) && sameSet(ge((x) => (x - 2) ** 2 * (x + 4)), setFromAnswer('x>=-4'), [-4, 2]),
-  !(((x) => (x - 2) ** 2 * (x + 4))(3) > 0),
-  sameSet(ge((x) => (x - 2) ** 2 * (x + 4)), setFromAnswer('x<=-4 or x>=2'), [-4, 2]),
+  !sameSet(ge((x) => (x - 3) ** 2 * (x + 2)), setFromAnswer('x<=-2 or x>=3'), [-2, 3]) && sameSet(ge((x) => (x - 3) ** 2 * (x + 2)), setFromAnswer('x>=-2'), [-2, 3]),
+  !(((x) => (x - 3) ** 2 * (x + 2))(4) > 0),
+  sameSet(ge((x) => (x - 3) ** 2 * (x + 2)), setFromAnswer('x<=-2 or x>=3'), [-2, 3]),
 ]);
 mc('Eve says', [
   !sameSet(gt((x) => (x * x - 4) / (x - 2)), (x) => x > -2, [-2, 2]) && sameSet(gt((x) => (x * x - 4) / (x - 2)), both((x) => x > -2, (x) => x !== 2), [-2, 2]),
@@ -566,8 +566,8 @@ test('the exam-style questions have four ten-mark questions, each part with a ma
 });
 
 test('the show-that statements are true: tested with numbers', () => {
-  // lesson text: (x-1)/(x+2) > 0 has the same solutions as (x-1)(x+2) > 0 when x is not -2
-  assert.ok(sameSet(both(gt((x) => (x - 1) / (x + 2)), (x) => x !== -2), both(gt((x) => (x - 1) * (x + 2)), (x) => x !== -2), [-2, 1]));
+  // prove-it text: (x-6)/(x+3) > 0 has the same solutions as (x-6)(x+3) > 0 when x is not -3
+  assert.ok(sameSet(both(gt((x) => (x - 6) / (x + 3)), (x) => x !== -3), both(gt((x) => (x - 6) * (x + 3)), (x) => x !== -3), [-3, 6]));
   // 1/(x-a) - 1/(x-b) = (a-b)/((x-a)(x-b))
   for (const [a, b] of [[1, 2], [-3, 4], [0.5, -2]]) for (const x of [-7.25, 0.125, 9]) assert.ok(close(1 / (x - a) - 1 / (x - b), (a - b) / ((x - a) * (x - b))));
   // x^3 - 3x^2 + 4 = (x+1)(x-2)^2 and it is at least 0 for x >= -1
@@ -642,7 +642,7 @@ test('where the page says a curve touches without crossing, the sign is the same
   const touchingPoints = [
     [(x) => x ** 3 - (3 * x + 2), -1, 'below'], // the worked example: the cubic touches the line y = 3x + 2
     [(x) => (x - 1) ** 2 * (x + 3), 1, 'above'], // the squared-factor worked example
-    [(x) => (x - 2) ** 2 * (x + 4), 2, 'above'], // Dan's product
+    [(x) => (x - 3) ** 2 * (x + 2), 3, 'above'], // Dan's product
     [(x) => x ** 3 - 12 * x + 16, 2, 'above'], // the cubic with a squared factor
   ];
   for (const [difference, point, side] of touchingPoints) {
@@ -657,6 +657,26 @@ test('where the page says a curve touches without crossing, the sign is the same
   const touchingExample = /a curve that touches without crossing([\s\S]*?)Worked example/.exec(SOURCE)?.[1] ?? '';
   assert.match(touchingExample, /stays below it on both sides/);
   assert.doesNotMatch(SOURCE, /carries on above it/);
+});
+
+test('no factorised product is used by two different questions', () => {
+  // the parts of one exam question share their function on purpose, so the exam section is checked as one question per "Question n" heading
+  const productsIn = (block) => new Set([...block.replace(/<[^>]+>/g, ' ').matchAll(/(?:\([^()]*x[^()]*\)(?:\^\d)?\s*){2,}/g)]
+    .map((found) => [...found[0].matchAll(/\([^()]*\)(?:\^\d)?/g)].map((factor) => factor[0].replace(/\s/g, '')).sort().join('')));
+  const owners = new Map();
+  let examGroup = 0;
+  for (const question of QUESTIONS) {
+    const examQuestionBlocks = question.heading === 'Exam style';
+    if (examQuestionBlocks && /\(a\)/.test(question.text)) examGroup += 1;
+    const owner = examQuestionBlocks ? `exam question ${examGroup}` : question.text.slice(0, 60);
+    const stemAndLadder = `${question.text} ${/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(question.block)?.[1] ?? ''}`;
+    for (const product of productsIn(stemAndLadder)) {
+      if (!owners.has(product)) owners.set(product, new Set());
+      owners.get(product).add(owner);
+    }
+  }
+  const shared = [...owners].filter(([, questions]) => questions.size > 1).map(([product, questions]) => `${product}: ${[...questions].join(' | ')}`);
+  assert.deepEqual(shared, []);
 });
 
 test('no question points back to "the last question", which the page cannot promise stays last', () => {

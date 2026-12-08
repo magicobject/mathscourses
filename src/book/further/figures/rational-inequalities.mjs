@@ -37,8 +37,8 @@ export const FIGURES = {
     graph.vline(1);
     graph.curve(hyperbolaSix, { from: -5, to: 6 });
     graph.curve(lineThroughOrigin, { cls: 'curve-b', from: -5, to: 6 });
-    graph.point(-2, -2, { label: '(-2, -2)', dx: 12, dy: 28 });
-    graph.point(3, 3, { label: '(3, 3)', dx: 12, dy: -14 });
+    graph.point(-2, -2, { label: '(-2, -2)', dx: -8, dy: -27, anchor: 'end' });
+    graph.point(3, 3, { label: '(3, 3)', dx: 0, dy: -30 });
     graph.text(1.2, 7.2, 'x = 1', { anchor: 'start' });
     graph.text(4.6, 3.2, 'y = x', { anchor: 'start' });
     return graph.svg({
