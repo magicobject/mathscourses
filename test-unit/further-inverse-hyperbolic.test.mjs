@@ -293,6 +293,16 @@ number('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}', () => positi
 number('Find the sum of all the real solutions', () => rootsOfPrinted('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}').reduce((total, root) => total + root, 0), { 2.063: () => positiveRoot('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}') });
 number('{m:tanh^(-1)(x)=frac(1, 2)ln 7}', () => tanh(Math.log(7) / 2), { '6/7': () => 6 / 7, '4/3': () => (7 + 1) / (7 - 1) });
 number('{m:sinh^(-1)(x)=ln 5}. Find', () => constant('sinh(ln 5)'), { '13/5': () => cosh(Math.log(5)), '24/5': () => 5 - 1 / 5 });
+// exam question 4: f(x) = 3sinh(2x) + 1, read from the printed question, and its inverse found by searching (never from the formula in part (a))
+/** The function printed as {m:f(x)=...} in a question, as a function of x. */
+const printedF = (fragment) => asFunction(mathIn(find(fragment).text).find((found) => found.startsWith('f(x)=')).slice('f(x)='.length));
+const inverseOfPrintedF = (fragment) => searchInverse(printedF(fragment), -20, 20);
+const FIND_F_INVERSE_10 = 'Use part (a) to find {m:f^(-1)(10)}';
+const FIND_X_FOR_HALF_LN_3 = 'Find the value of {m:x} for which {m:f^(-1)(x)=frac(1, 2)ln 3}';
+const FIND_X_AXIS_CROSSING = 'The graph of {m:y=f(x)} crosses the {m:x}-axis';
+number(FIND_F_INVERSE_10, () => inverseOfPrintedF(FIND_F_INVERSE_10)(10), { 1.818: () => arsinh(3), 0.959: () => arsinh(10 / 3) / 2 });
+number(FIND_X_FOR_HALF_LN_3, () => printedF(FIND_X_FOR_HALF_LN_3)(Math.log(3) / 2), { 4: () => 3 * sinh(Math.log(3)), '7/3': () => sinh(Math.log(3)) + 1 });
+number(FIND_X_AXIS_CROSSING, () => inverseOfPrintedF(FIND_X_AXIS_CROSSING)(0), { 0.164: () => -inverseOfPrintedF(FIND_X_AXIS_CROSSING)(0), '-0.327': () => 2 * inverseOfPrintedF(FIND_X_AXIS_CROSSING)(0) });
 
 // The question for a table entry: a fragment that is matched against the readable text. "TYPED" stands for the hidden typed example.
 const questionFor = (check) => find(...check.fragments);
@@ -547,6 +557,13 @@ test('the values and the solutions the lessons work out are right', () => {
   assert.ok(close(arsinh(3 / 4), arcosh(5 / 4)) && close(Math.sqrt(9 / 16 + 1), 5 / 4) && close(Math.sqrt(25 / 16 - 1), 3 / 4));
   // arcosh(41/40) = ln(5/4), arsinh(5/12) = ln(3/2)
   assert.ok(close(arcosh(41 / 40), Math.log(5 / 4)) && close(arsinh(5 / 12), Math.log(3 / 2)) && close(arcosh(13 / 5), Math.log(5)) && close(arcosh(37 / 12), Math.log(6)));
+  // exam question 4: the inverse of f(x) = 3sinh(2x) + 1 is (1/2)arsinh((x - 1)/3), checked at several points against the search for the inverse,
+  // f(1/2 ln 3) = 5 by hand (sinh(ln 3) = 4/3), and 4(b) is (1/2)ln(3 + sqrt(10))
+  const printedFunction = (x) => 3 * sinh(2 * x) + 1;
+  for (const y of [-6, -1, 0, 2.5, 10, 40]) assert.ok(close(searchInverse(printedFunction, -20, 20)(y), arsinh((y - 1) / 3) / 2, 1e-9) && close(printedFunction(arsinh((y - 1) / 3) / 2), y, 1e-9));
+  assert.ok(close(printedFunction(Math.log(3) / 2), 5) && close(sinh(Math.log(3)), 4 / 3));
+  assert.ok(close(arsinh(3) / 2, Math.log(3 + Math.sqrt(10)) / 2) && roundTo3(arsinh(3) / 2) === 0.909);
+  assert.ok(close(arsinh(-1 / 3), -Math.log(1 / 3 + Math.sqrt(10 / 9))) && roundTo3(arsinh(-1 / 3) / 2) === -0.164 && roundTo3(arsinh(-1 / 3)) === -0.327);
 });
 
 // ---- the figures ----
@@ -624,7 +641,7 @@ test('the page has the sections and the minimum counts a Further Pure topic need
   }
   const examSection = SOURCE.split('<section class="exam-section">')[1].split('</section>')[0];
   const examQuestions = examSection.match(/<div class="q"/g) ?? [];
-  assert.ok(examQuestions.length >= 12, `${examQuestions.length} exam-style parts`);
+  assert.ok(examQuestions.length >= 16, `${examQuestions.length} exam-style parts`);
   assert.equal((examSection.match(/<ul class="markscheme">/g) ?? []).length, examQuestions.length, 'every exam part has a mark scheme');
   assert.ok(typed.length >= 55 && choices.length >= 19 && written.length >= 9, `${typed.length} typed, ${choices.length} multiple-choice, ${written.length} written`);
   assert.equal(CHECKS.length, typed.length, 'every typed question is in the table of recomputed answers');
@@ -645,7 +662,7 @@ test('the exam parts and the written proofs carry the right marks, and every mar
   }
   const examSection = SOURCE.split('<section class="exam-section">')[1].split('</section>')[0];
   const headings = [...examSection.matchAll(/<h3>Question (\d+) \((\d+) marks\)<\/h3>/g)];
-  assert.equal(headings.length, 3, 'three exam questions');
+  assert.equal(headings.length, 4, 'four exam questions');
   for (const part of examSection.split(/(?=<h3>Question)/).slice(1)) {
     const heading = /<h3>Question (\d+) \((\d+) marks\)<\/h3>/.exec(part);
     assert.ok(heading, 'a question heading with its marks');

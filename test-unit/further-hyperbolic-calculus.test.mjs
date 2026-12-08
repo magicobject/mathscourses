@@ -636,6 +636,13 @@ const NUMERIC_SLIPS = [
   ['the limit {m:x=frac(5, 2)}', '1/2', () => asLnArgument(-arcosh(5 / 4))],
   ['{m:int(2, frac(5, 2))sqrt(x^2-4)dx}', '0.244', () => 0.5 * (15 / 8 - 2 * Math.log(2))],
   ['{m:int(2, frac(5, 2))sqrt(x^2-4)dx}', '3.261', () => 15 / 8 + 2 * Math.log(2)],
+  // exam question 4: integration by parts. x sinh(x) with the wrong sign, or with cosh(x) integrated as cosh(x); x^2 cosh(x) stopped early, or with x sinh(x) integrated with the wrong sign; and part (a) alone, or with the second integral subtracted
+  ['{m:int(0, ln 2)x sinh(x)dx}', '1.616', () => cosh(Math.log(2)) * Math.log(2) + sinh(Math.log(2))],
+  ['{m:int(0, ln 2)x sinh(x)dx}', '0.616', () => Math.log(2) * cosh(Math.log(2)) - (cosh(Math.log(2)) - cosh(0))],
+  ['{m:int(0, 1)x^2cosh(x)dx}', '1.175', () => sinh(1)],
+  ['{m:int(0, 1)x^2cosh(x)dx}', '-4.261', () => sinh(1) - 2 * (1 * cosh(1) + sinh(1))],
+  ['{m:int(0, ln 2)(x cosh(x)+sinh(x))dx}', '0.270', () => Math.log(2) * sinh(Math.log(2)) - cosh(Math.log(2)) + 1],
+  ['{m:int(0, ln 2)(x cosh(x)+sinh(x))dx}', '0.020', () => Math.log(2) * sinh(Math.log(2)) - cosh(Math.log(2)) + 1 - (cosh(Math.log(2)) - 1)],
 ];
 test('every wrong number in a numerical question is the value its named slip gives, and differs from the key', () => {
   let checked = 0;
@@ -835,6 +842,16 @@ test('the integral results of lessons 3 to 5 hold, and the definite integrals th
   near(simpson(asFunction('frac(1, sqrt(x^2+4x+8))'), -2, 4), arsinh(3));
   near(simpson(asFunction('sqrt(x^2-4)'), 2, 5 / 2), 15 / 8 - 2 * Math.log(2));
   near(simpson(asFunction('frac(1, sqrt(x^2+25))'), 0, 12), Math.log(5));
+  // exam question 4: the by-parts antiderivatives, each checked by differentiating, and the exact value of part (a) and its follow-ups
+  for (const x of at) {
+    assert.ok(close(derivativeAt((value) => value * sinh(value) - cosh(value), x), x * cosh(x)) && close(derivativeAt((value) => value * cosh(value) - sinh(value), x), x * sinh(x)));
+    assert.ok(close(derivativeAt((value) => value * value * sinh(value) - 2 * value * cosh(value) + 2 * sinh(value), x), x * x * cosh(x)));
+  }
+  near(simpson(asFunction('x cosh(x)'), 0, Math.log(2)), (3 / 4) * Math.log(2) - 1 / 4);
+  near(simpson(asFunction('x sinh(x)'), 0, Math.log(2)), (5 / 4) * Math.log(2) - 3 / 4);
+  near(simpson(asFunction('x^2cosh(x)'), 0, 1), 3 * sinh(1) - 2 * cosh(1));
+  near(simpson(asFunction('x cosh(x)+sinh(x)'), 0, Math.log(2)), (3 / 4) * Math.log(2));
+  assert.ok(close(sinh(Math.log(2)), 3 / 4) && close(cosh(Math.log(2)), 5 / 4) && close(cosh(Math.log(2)) - cosh(0), 1 / 4));
 });
 
 // ---- structure ----
@@ -856,7 +873,7 @@ test('the page has the sections and the minimum counts a Further Pure topic need
   }
   const examSection = SOURCE.split('<section class="exam-section">')[1].split('</section>')[0];
   const examQuestions = examSection.match(/<div class="q"/g) ?? [];
-  assert.ok(examQuestions.length >= 12, `${examQuestions.length} exam-style parts`);
+  assert.ok(examQuestions.length >= 16, `${examQuestions.length} exam-style parts`);
   assert.equal((examSection.match(/<ul class="markscheme">/g) ?? []).length, examQuestions.length, 'every exam part has a mark scheme');
   assert.ok(typed.length >= 60 && choices.length >= 15 && written.length >= 8, `${typed.length} typed, ${choices.length} multiple-choice, ${written.length} written`);
   const mixedSection = SOURCE.split('<h2>Check your knowledge: mixed review</h2>')[1].split('</section>')[0];
@@ -876,7 +893,7 @@ test('the exam parts and the written proofs carry the right marks, and every mar
   }
   const examSection = SOURCE.split('<section class="exam-section">')[1].split('</section>')[0];
   const headings = [...examSection.matchAll(/<h3>Question (\d+) \((\d+) marks\)<\/h3>/g)];
-  assert.equal(headings.length, 3, 'three exam questions');
+  assert.equal(headings.length, 4, 'four exam questions');
   for (const part of examSection.split(/(?=<h3>Question)/).slice(1)) {
     const heading = /<h3>Question (\d+) \((\d+) marks\)<\/h3>/.exec(part);
     assert.ok(heading, 'a question heading with its marks');

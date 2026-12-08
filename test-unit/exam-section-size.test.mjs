@@ -23,9 +23,6 @@ const topicFiles = readdirSync(pagesDir).filter((file) => file.endsWith('.html')
 // (the test below fails if it is left in).
 const STILL_TO_RAISE = new Set([
   'argand-modulus-argument.html',
-  'hyperbolic-calculus.html',
-  'hyperbolic-functions.html',
-  'inverse-hyperbolic.html',
   'polar-area.html',
   'polar-coordinates.html',
 ]);
