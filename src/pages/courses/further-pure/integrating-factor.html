@@ -1,0 +1,1226 @@
+<main class="book strand-fp-diffeq" data-calc="scientific" data-book-page="topic" data-topic="integrating-factor">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Differential equations &middot; Part 2</span>
+      <h1>First-order linear equations</h1>
+      <p class="lead">Some equations, such as {m:frac(dy, dx)+2y=4}, mix {m:y} and its derivative so that neither integrating {m:y} on its own nor separating the variables works well. There is a neat way in: multiply the whole equation by a carefully chosen function, the <b>integrating factor</b>, so that the left-hand side becomes the derivative of a single product. Then one integration finishes the job. This page shows how to put an equation into the right shape first, how to find the integrating factor, how to place the constant of integration correctly, how to use a starting value, and how the method models cooling, drug doses and mixing.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the later topics on differential equations, where the same ideas return; in exam questions that give an equation and ask for a general or particular solution; and in any model where something changes at a rate that depends on how much of it there is, such as cooling, a drug in the blood or salt in a tank.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>First-order linear equations</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/differential-equations.html">Differential equations</a> and <a href="../a-level/differentiation-rules.html">Differentiation rules</a>. You need to know what a general solution and an initial condition are, how to differentiate a product, and how to integrate simple exponentials and powers (integration by parts appears twice). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-standard-form-and-integrating-factor">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include first-order linear equations solved with an integrating factor, with general and particular solutions and a modelling context. Boards differ over how much of the proof you must show and over how the integrating factor is written, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Names.</b> The standard form is written {m:frac(dy, dx)+P y=Q}, where {m:P} and {m:Q} are functions of {m:x} (or plain numbers). This page calls the integrating factor {m:I}. Some books use the Greek letter mu, or write it as IF. Where an equation has {m:frac(1, x)} in it, {m:x} is taken to be positive, so {m:ln x} needs no modulus bars.</p>
+    <p><b>Calculator or by hand?</b> The algebra and the integrals are done by hand. Use a calculator only for decimal answers, such as a concentration after a given time, and keep the exact form until the last line.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>A decimal answer says how many decimal places.</li>
+        <li>Put brackets round a power that has more than one symbol in it: <span class="typed">e^(2x)</span>, not <span class="typed">e^2x</span>. Type a general solution with the constant as the letter <span class="typed">c</span>, like <span class="typed">5+ce^(-x)</span>.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:y=(x+3) e^(2x)}. Find {m:frac(dy, dx)} when {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule: differentiate one factor and leave the other, then swap.</li><li>The derivative of {m:e^(2x)} is {m:2e^(2x)}, and {m:e^0=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You differentiated only the bracket: {m:1*e^0=1}. The product rule also has the other part, {m:(x+3)*2e^(2x)=6} at {m:x=0}, so the total is {m:1+6=7}.</li>
+        <li data-if="6">You differentiated only the exponential: {m:(0+3)*2e^0=6}. The product rule also has {m:1*e^0=1}, so the total is {m:6+1=7}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)=e^(2x)+2(x+3)e^(2x)}. At {m:x=0}: {m:1+2*3=7}.</p></div>
+    </div>
+    <div class="q" data-answers="x^2" data-mode="exact">
+      <p class="qtext">Simplify {m:e^(2 ln x)} for {m:x>0}. Type your answer like <span class="typed">x^5</span>.</p>
+      <ol class="ladder"><li>A number in front of a logarithm becomes a power: {m:2 ln x=ln(x^2)}.</li><li>{m:e^(ln f)=f} for any positive {m:f}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2x">You treated the 2 as a multiplier. A number in front of a logarithm becomes a power inside it: {m:2 ln x=ln(x^2)}, so the result is {m:x^2}, not {m:2x}.</li>
+        <li data-if="x">That is {m:e^(ln x)=x}, where the 2 has been lost. {m:2 ln x=ln(x^2)}, so {m:e^(2 ln x)=x^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2 ln x)=e^(ln(x^2))=x^2}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Work out {m:int(1, e) frac(2, x) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The 2 is a constant, so take it outside the integral.</li><li>{m:int() frac(1, x) dx=ln x}, and {m:ln e=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You lost the 2: {m:int(1, e) frac(1, x) dx=ln e-ln 1=1}. The 2 multiplies the whole integral, so the answer is {m:2*1=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, e) frac(2, x) dx=[2 ln x]_1^e=2*1-2*0=2}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=2y} and {m:y=3} when {m:x=0}, so {m:y=3 e^(2x)}. Find {m:y} when {m:x=ln 2}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=ln 2} into {m:3 e^(2x)}.</li><li>{m:e^(2 ln 2)=e^(ln 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That uses {m:e^(ln 2)=2}, which leaves out the 2 in the power. {m:e^(2 ln 2)=e^(ln 4)=4}, so {m:y=3*4=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=3 e^(2 ln 2)=3 e^(ln 4)=3*4=12}.</p></div>
+    </div>
+    <div class="q" data-answers="0.264" data-mode="value">
+      <p class="qtext">Use integration by parts to work out {m:int(0, 1) x e^(-x) dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=e^(-x)}, so {m:v=-e^(-x)}.</li><li>{m:int() x e^(-x) dx=-x e^(-x)+int() e^(-x) dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.264">The sign of {m:v} was lost. {m:int() e^(-x) dx=-e^(-x)}, so {m:v=-e^(-x)}, and the value is {m:1-frac(2, e)=0.264}, which is positive because the integrand is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:int() x e^(-x) dx=-x e^(-x)-e^(-x)}. Between 0 and 1: {m:(-e^(-1)-e^(-1))-(0-1)=1-frac(2, e)=0.264}.</p></div>
+    </div>
+    <div class="q" data-answers="5.437" data-mode="value">
+      <p class="qtext">Find {m:frac(d, dx)(e^(x^2))} when {m:x=1}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The derivative of {m:e^(f)} is {m:f' e^(f)}.</li><li>Here {m:f=x^2}, so {m:f'=2x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.718">That is {m:e^(1)}, with the chain rule left out. The derivative is {m:2x e^(x^2)}, which is {m:2e=5.437} at {m:x=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d, dx)(e^(x^2))=2x e^(x^2)}. At {m:x=1} this is {m:2e=5.437}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Standard form and integrating factor</h2>
+    <p>A <b>first-order linear</b> equation has {m:frac(dy, dx)} and {m:y} in it, each to the first power and never multiplied together. {m:frac(dy, dx)+3y=x} is one. {m:frac(dy, dx)+y^2=x} is not, because of the {m:y^2}. The method needs one fixed shape, the <b>standard form</b>:</p>
+    <div class="key">
+      <p><b>Key idea:</b> the standard form is {m:frac(dy, dx)+P y=Q}, where {m:P} and {m:Q} are functions of {m:x} or plain numbers. The coefficient of {m:frac(dy, dx)} must be exactly 1. If it is not, divide every term, including the right-hand side, by that coefficient. {m:P} is the coefficient of {m:y} once {m:y} is on the left, with its sign. The <b>integrating factor</b> is {m:I=e^(int() P dx)}. No constant of integration is needed. Simplify with {m:e^(ln f)=f}.</p>
+    </div>
+    <p>Why no constant? Any one antiderivative of {m:P} will do. A different antiderivative multiplies {m:I} by a positive number, and that number is on both sides of the equation later, so it cancels.</p>
+    <p>Logarithms do most of the simplifying. {m:int() frac(k, x) dx=k ln x} for {m:x>0}, and {m:k ln x=ln(x^k)}, so {m:e^(k ln x)=x^k}. In {m:frac(3, x)} the numerator is 3 and the denominator is {m:x}, so the integral is {m:3 ln x}, and the integrating factor is {m:x^3}. A minus sign in {m:P} gives a negative power: {m:e^(-ln x)=e^(ln(x^(-1)))=frac(1, x)}.</p>
+    <div class="worked">
+      <h3>Worked example: a constant P</h3>
+      <p>Find the integrating factor of {m:frac(dy, dx)+2y=e^(-x)}.</p>
+      <ol class="steps">
+        <li>The coefficient of {m:frac(dy, dx)} is 1, so the equation is already in standard form, with {m:P=2}.</li>
+        <li>{m:int() 2 dx=2x}. No constant is needed.</li>
+        <li>{m:I=e^(2x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: P with x in the denominator</h3>
+      <p>Find the integrating factor of {m:frac(dy, dx)+frac(3, x) y=x^2} for {m:x>0}.</p>
+      <ol class="steps">
+        <li>{m:P=frac(3, x)}, so {m:int() P dx=3 ln x}.</li>
+        <li>{m:I=e^(3 ln x)=e^(ln(x^3))=x^3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative P</h3>
+      <p>Find the integrating factor of {m:frac(dy, dx)-frac(1, x) y=x} for {m:x>0}.</p>
+      <ol class="steps">
+        <li>The equation reads {m:frac(dy, dx)+(-frac(1, x))y=x}, so {m:P=-frac(1, x)}.</li>
+        <li>{m:int() P dx=-ln x}.</li>
+        <li>{m:I=e^(-ln x)=e^(ln(x^(-1)))=frac(1, x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: y on the wrong side</h3>
+      <p>Write {m:frac(dy, dx)=3-2y} in standard form, and find its integrating factor.</p>
+      <ol class="steps">
+        <li>Add {m:2y} to both sides: {m:frac(dy, dx)+2y=3}. So {m:P=2} and {m:Q=3}.</li>
+        <li>{m:I=e^(int() 2 dx)=e^(2x)}.</li>
+      </ol>
+      <p>Moving {m:-2y} to the left changes its sign: the {m:P} of the original is not {m:-2}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: P that is not constant</h3>
+      <p>Find the integrating factor of {m:frac(dy, dx)+2x y=x}.</p>
+      <ol class="steps">
+        <li>{m:P=2x}, so {m:int() P dx=x^2}.</li>
+        <li>{m:I=e^(x^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the integrating factor of {m:frac(dy, dx)+frac(5, x) y=x^3} for {m:x>0}, and its value at {m:x=2}.</p>
+      <ol class="steps">
+        <li>{m:int() frac(5, x) dx=5 ln x}, so {m:I=e^(5 ln x)=e^(ln(x^m))} where {m:m=}<span class="blank" data-answers="5">___</span>.</li>
+        <li>So {m:I=x^m}, and at {m:x=2} its value is {m:I(2)=}<span class="blank" data-answers="32">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:I=x^5}, and {m:2^5=32}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: standard form and integrating factor</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=7-3y}. Written as {m:frac(dy, dx)+P y=Q}, find {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>{m:P} is the coefficient of {m:y} once {m:y} is on the left of the equals sign.</li><li>Move {m:-3y} to the left. What happens to its sign?</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You kept the sign it had on the right. Moving {m:-3y} to the left makes it {m:+3y}, so {m:frac(dy, dx)+3y=7} and {m:P=3}.</li>
+      </ul>
+      <div class="solution"><p>Add {m:3y} to both sides: {m:frac(dy, dx)+3y=7}. So {m:P=3} and {m:Q=7}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)-4y=e^x}. The integrating factor is {m:e^(k x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Write the equation as {m:frac(dy, dx)+P y=Q} to read off {m:P}.</li><li>{m:int() P dx=k x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You dropped the minus sign. The equation is {m:frac(dy, dx)+(-4)y=e^x}, so {m:P=-4}, {m:int() P dx=-4x} and {m:k=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:P=-4}, so {m:int() P dx=-4x} and {m:I=e^(-4x)}. So {m:k=-4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+frac(3, x) y=x} for {m:x>0}. The integrating factor is {m:x^n}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:P=frac(3, x)}.</li><li>{m:int() frac(3, x) dx=3 ln x}, and {m:e^(3 ln x)=x^n}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">You divided by 3 where the 3 should be a multiplier. {m:int() frac(3, x) dx=3 ln x=ln(x^3)}, not {m:frac(ln x, 3)}, so the integrating factor is {m:x^3} and not {m:x^(1/3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int() frac(3, x) dx=3 ln x=ln(x^3)}, so {m:I=x^3} and {m:n=3}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)-frac(1, x) y=x^2} for {m:x>0}. The integrating factor has no constant in it. Find its value when {m:x=4}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:P=-frac(1, x)}, so {m:int() P dx=-ln x}.</li><li>{m:e^(-ln x)=e^(ln(x^(-1)))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You read {m:e^(-ln x)} as {m:x}, losing the minus sign. {m:-ln x=ln(x^(-1))}, so {m:I=frac(1, x)}, which is {m:frac(1, 4)} at {m:x=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:I=e^(-ln x)=frac(1, x)}. At {m:x=4}: {m:I=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:2 frac(dy, dx)+6y=e^(-2x)}. Written as {m:frac(dy, dx)+P y=Q}, find {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>The coefficient of {m:frac(dy, dx)} must be 1, so divide every term by the number in front of it.</li><li>{m:frac(6y, 2)=P y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You read {m:P} before dividing. The coefficient of {m:frac(dy, dx)} is 2, so divide every term by 2: {m:frac(dy, dx)+3y=frac(1, 2)e^(-2x)} and {m:P=3}.</li>
+      </ul>
+      <div class="solution"><p>Divide by 2: {m:frac(dy, dx)+3y=frac(1, 2)e^(-2x)}. So {m:P=3}.</p></div>
+    </div>
+    <div class="q" data-answers="e^(6x)" data-mode="exact">
+      <p class="qtext">Find the integrating factor of {m:frac(dy, dx)+6y=x}. Type it like <span class="typed">e^(5x)</span>.</p>
+      <ol class="ladder"><li>{m:P=6}. Integrate it.</li><li>{m:int() 6 dx=6x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="e^6">You did not integrate. {m:P=6} is the thing to integrate: {m:int() 6 dx=6x}, so {m:I=e^(6x)}. {m:e^6} is just a number.</li>
+        <li data-if="e^(6x+c)">The constant is not needed. {m:e^(6x+c)=e^c e^(6x)}, a number times {m:e^(6x)}, and the number cancels later. Write {m:I=e^(6x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int() 6 dx=6x}, so {m:I=e^(6x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is written in standard form?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(dy, dx)+3y=x}</li>
+        <li data-why="The coefficient of dy/dx is 2, not 1. Every term has to be divided by 2 first, including the right-hand side.">{m:2 frac(dy, dx)+3y=x}</li>
+        <li data-why="The y term is on the right-hand side. Move it across, changing its sign, so that the left reads dy/dx plus something times y.">{m:frac(dy, dx)=x-3y}</li>
+      </ul>
+      <ol class="ladder"><li>The coefficient of {m:frac(dy, dx)} must be 1.</li><li>{m:y} must be on the left with {m:frac(dy, dx)}.</li></ol>
+      <div class="solution"><p>Standard form is {m:frac(dy, dx)+P y=Q}. Only {m:frac(dy, dx)+3y=x} has a 1 in front of {m:frac(dy, dx)} and {m:y} on the left.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is no constant of integration needed when you integrate {m:P} to find the integrating factor?</p>
+      <ul class="options">
+        <li data-correct>Any one antiderivative works, because a constant would only multiply the integrating factor by a number, and that number cancels from both sides later</li>
+        <li data-why="P is a function of x and can contain numbers, such as the 4 in dy/dx plus 4y. The reason has nothing to do with what P contains.">Because P never contains a constant</li>
+        <li data-why="The integral of P is not zero. For P equal to 2 it is 2x. A constant is simply not needed, because it would only multiply the integrating factor by a number that cancels.">Because the integral of P is always zero</li>
+      </ul>
+      <ol class="ladder"><li>Suppose you did add {m:+k}. What is {m:e^(2x+k)}?</li><li>{m:e^(2x+k)=e^k e^(2x)}.</li></ol>
+      <div class="solution"><p>{m:e^(2x+k)=e^k e^(2x)}. The constant {m:e^k} is a number that multiplies both sides of the equation, so it cancels. Leave it out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Multiplying through and recognising the product rule</h2>
+    <p>Multiply {m:frac(dy, dx)+P y=Q} by the integrating factor {m:I}. The equation becomes {m:I frac(dy, dx)+I P y=I Q}. The left side looks like the product rule. Differentiating {m:I y} gives {m:frac(d, dx)(I y)=I frac(dy, dx)+frac(dI, dx) y}. Now {m:I=e^(int() P dx)}, and by the chain rule {m:frac(dI, dx)=P e^(int() P dx)=P I}. So the second term is {m:P I y}, exactly the middle part of the equation.</p>
+    <div class="key">
+      <p><b>Key idea:</b> after multiplying by {m:I}, the left side is {m:frac(d, dx)(I y)}. The steps are: (1) standard form; (2) find {m:I}; (3) multiply the whole equation by {m:I}; (4) write the left side as {m:frac(d, dx)(I y)}, and check it with the product rule; (5) integrate both sides, adding {m:+c} on the right; (6) divide <b>everything</b> by {m:I}, including the {m:c}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant on the right</h3>
+      <p>Find the general solution of {m:frac(dy, dx)+2y=4}.</p>
+      <ol class="steps">
+        <li>It is in standard form, with {m:P=2}, so {m:I=e^(2x)}.</li>
+        <li>Multiply by {m:I}: {m:e^(2x) frac(dy, dx)+2e^(2x) y=4e^(2x)}.</li>
+        <li>The left side is {m:frac(d, dx)(e^(2x) y)}. Check: the product rule gives {m:e^(2x) frac(dy, dx)+2e^(2x) y}.</li>
+        <li>Integrate both sides: {m:e^(2x) y=2e^(2x)+c}.</li>
+        <li>Divide everything by {m:e^(2x)}: {m:y=2+c e^(-2x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: integration by parts</h3>
+      <p>Find the general solution of {m:frac(dy, dx)+y=x}.</p>
+      <ol class="steps">
+        <li>{m:P=1}, so {m:I=e^x}. Multiply through: {m:frac(d, dx)(e^x y)=x e^x}.</li>
+        <li>Integrate by parts with {m:u=x} and {m:frac(dv, dx)=e^x}: {m:int() x e^x dx=x e^x-e^x}.</li>
+        <li>So {m:e^x y=x e^x-e^x+c}.</li>
+        <li>Divide by {m:e^x}: {m:y=x-1+c e^(-x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of x</h3>
+      <p>Find the general solution of {m:frac(dy, dx)+frac(2, x) y=3x} for {m:x>0}.</p>
+      <ol class="steps">
+        <li>{m:P=frac(2, x)}, so {m:I=e^(2 ln x)=x^2}.</li>
+        <li>Multiply through: {m:frac(d, dx)(x^2 y)=3x^3}.</li>
+        <li>Integrate: {m:x^2 y=frac(3, 4)x^4+c}.</li>
+        <li>Divide by {m:x^2}: {m:y=frac(3, 4)x^2+frac(c, x^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative P</h3>
+      <p>Find the general solution of {m:frac(dy, dx)-y=e^(2x)}.</p>
+      <ol class="steps">
+        <li>{m:P=-1}, so {m:I=e^(-x)}.</li>
+        <li>Multiply through: {m:frac(d, dx)(e^(-x) y)=e^(-x) e^(2x)=e^x}.</li>
+        <li>Integrate: {m:e^(-x) y=e^x+c}.</li>
+        <li>Divide by {m:e^(-x)}, which means multiply by {m:e^x}: {m:y=e^(2x)+c e^x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why the constant is divided too</h3>
+      <p>In the first example the working reached {m:e^(2x) y=2e^(2x)+c}. A student divides only the first term and writes {m:y=2+c}. Test it.</p>
+      <ol class="steps">
+        <li>If {m:y=2+c}, then {m:frac(dy, dx)=0}, and {m:frac(dy, dx)+2y=2(2+c)=4+2c}.</li>
+        <li>That is 4 only when {m:c=0}, so {m:y=2+c} is not a solution for every {m:c}.</li>
+        <li>The correct {m:y=2+c e^(-2x)} gives {m:frac(dy, dx)=-2c e^(-2x)}, so {m:frac(dy, dx)+2y=-2c e^(-2x)+4+2c e^(-2x)=4}, for every {m:c}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the general solution of {m:frac(dy, dx)+3y=12}.</p>
+      <ol class="steps">
+        <li>{m:I=e^(3x)}, so {m:frac(d, dx)(e^(3x) y)=12e^(3x)}. Integrating gives {m:e^(3x) y=k e^(3x)+c}, where {m:k=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>Dividing by {m:e^(3x)} gives {m:y=4+c e^(-m x)}, where {m:m=}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() 12e^(3x) dx=4e^(3x)}, so {m:e^(3x) y=4e^(3x)+c} and {m:y=4+c e^(-3x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: multiplying through and recognising the product rule</h2>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+2y=e^x}. Multiplying by {m:e^(2x)} gives {m:frac(d, dx)(e^(2x) y)=e^(3x)}. The general solution is {m:y=a e^x+c e^(-2x)}. Find {m:a}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Integrate {m:e^(3x)} with respect to {m:x}.</li><li>{m:int() e^(3x) dx=frac(1, 3)e^(3x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You multiplied by 3 instead of dividing. {m:int() e^(3x) dx=frac(e^(3x), 3)}, so {m:e^(2x) y=frac(1, 3)e^(3x)+c} and {m:a=frac(1, 3)}.</li>
+        <li data-if="1">You left {m:e^(3x)} as it is. It still has to be integrated: {m:int() e^(3x) dx=frac(1, 3)e^(3x)}, which gives {m:a=frac(1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2x) y=frac(1, 3)e^(3x)+c}, so {m:y=frac(1, 3)e^x+c e^(-2x)} and {m:a=frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/4" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+2y=x}. The general solution is {m:y=frac(1, 2)x+b+c e^(-2x)}. Find {m:b}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:I=e^(2x)}, so {m:frac(d, dx)(e^(2x) y)=x e^(2x)}. Use integration by parts.</li><li>{m:int() x e^(2x) dx=frac(1, 2)x e^(2x)-int() frac(1, 2)e^(2x) dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">The sign of the second part is wrong. {m:int() x e^(2x) dx=frac(1, 2)x e^(2x)-frac(1, 4)e^(2x)}, so after dividing by {m:e^(2x)} the constant term is {m:-frac(1, 4)}.</li>
+        <li data-if="0">That leaves out the second part of the integration by parts. {m:int() x e^(2x) dx=frac(1, 2)x e^(2x)-frac(1, 4)e^(2x)}, so {m:b=-frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2x) y=frac(1, 2)x e^(2x)-frac(1, 4)e^(2x)+c}, so {m:y=frac(1, 2)x-frac(1, 4)+c e^(-2x)} and {m:b=-frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3+ce^(-5x);3+Ce^(-5x);3+Ae^(-5x)" data-mode="exact">
+      <p class="qtext">Find the general solution of {m:frac(dy, dx)+5y=15}. Type it like <span class="typed">4+ce^(-x)</span>.</p>
+      <ol class="ladder"><li>{m:I=e^(5x)}, so {m:frac(d, dx)(e^(5x) y)=15e^(5x)}.</li><li>Integrate, add {m:c}, then divide everything by {m:e^(5x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+c">The {m:c} was added after dividing. It belongs before: {m:e^(5x) y=3e^(5x)+c}, and dividing the {m:c} as well gives {m:y=3+c e^(-5x)}. With {m:y=3+c} the left side of the equation is {m:5(3+c)=15+5c}, not 15.</li>
+        <li data-if="3+ce^(5x)">The exponent has the wrong sign. Dividing by {m:e^(5x)} multiplies the {m:c} by {m:e^(-5x)}. {m:y=3+c e^(5x)} grows, and puts {m:frac(dy, dx)=5c e^(5x)} in the equation, which is not zero.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(5x) y=3e^(5x)+c}, so {m:y=3+c e^(-5x)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+frac(2, x) y=x} for {m:x>0}. After multiplying by the integrating factor {m:x^2}, the right-hand side is {m:x^k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the right-hand side {m:x} by {m:x^2}.</li><li>Add the powers.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You left the right-hand side as it was. Every term is multiplied by {m:I=x^2}, so {m:x*x^2=x^3}.</li>
+        <li data-if="4">That is the power after integrating. Before integrating the right side is {m:x*x^2=x^3}, and {m:int() x^3 dx=frac(x^4, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2*x=x^3}, so {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">{m:frac(d, dx)(e^(-2x) y)=4e^x}, and the constant of integration is 0. Find {m:y} when {m:x=ln 2}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate the right-hand side, then divide by {m:e^(-2x)}.</li><li>Dividing by {m:e^(-2x)} multiplies by {m:e^(2x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You did not divide by {m:e^(-2x)}: that gives {m:y=4e^x}, which is {m:4*2=8} at {m:x=ln 2}. Divide by {m:e^(-2x)} means multiply by {m:e^(2x)}, so {m:y=4e^(3x)=4*8=32}.</li>
+        <li data-if="2">You divided by {m:e^(2x)} instead of {m:e^(-2x)}. That gives {m:y=4e^x e^(-2x)=4e^(-x)}, which is {m:2} at {m:x=ln 2}. Dividing by {m:e^(-2x)} is multiplying by {m:e^(2x)}, so {m:y=4e^(3x)=32}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-2x) y=4e^x}, so {m:y=4e^(3x)}. At {m:x=ln 2}: {m:e^(3 ln 2)=8} and {m:y=32}.</p></div>
+    </div>
+    <div class="q" data-answers="-e^(-2x)+ce^(-x)" data-mode="exact">
+      <p class="qtext">Find the general solution of {m:frac(dy, dx)+y=e^(-2x)}. Type it like <span class="typed">2e^(-x)+ce^(-3x)</span>.</p>
+      <ol class="ladder"><li>{m:I=e^x}, so {m:frac(d, dx)(e^x y)=e^x e^(-2x)=e^(-x)}.</li><li>{m:int() e^(-x) dx=-e^(-x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="e^(-2x)+ce^(-x)">The sign was lost in the integration. {m:int() e^(-x) dx=-e^(-x)}, so {m:e^x y=-e^(-x)+c} and {m:y=-e^(-2x)+c e^(-x)}.</li>
+        <li data-if="-e^(-2x)+c">The {m:c} was added after dividing. It belongs before: {m:e^x y=-e^(-x)+c}, and the {m:c} is divided by {m:e^x} too, giving {m:c e^(-x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^x y=-e^(-x)+c}, so {m:y=-e^(-2x)+c e^(-x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:frac(d, dx)(e^(3x) y)}?</p>
+      <ul class="options">
+        <li data-correct>{m:e^(3x) frac(dy, dx)+3e^(3x) y}</li>
+        <li data-why="The second term must also carry e to the power 3x: the product rule differentiates one factor and keeps the other, so the term is 3e to the power 3x times y, not 3y.">{m:e^(3x) frac(dy, dx)+3y}</li>
+        <li data-why="That differentiates the exponential in the first term but keeps no dy/dx term of its own. The product rule has two terms: one with dy/dx, and one where the exponential is differentiated.">{m:3e^(3x) frac(dy, dx)}</li>
+      </ul>
+      <ol class="ladder"><li>Use the product rule on {m:e^(3x)} and {m:y}.</li><li>The derivative of {m:e^(3x)} is {m:3e^(3x)}.</li></ol>
+      <div class="solution"><p>Product rule: {m:frac(d, dx)(e^(3x) y)=e^(3x) frac(dy, dx)+3e^(3x) y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the solution {m:y=2+c e^(-2x)} of {m:frac(dy, dx)+2y=4}, why does the {m:c} come multiplied by {m:e^(-2x)}?</p>
+      <ul class="options">
+        <li data-correct>The {m:c} is added before the equation is divided by {m:e^(2x)}, so it is divided by {m:e^(2x)} along with every other term</li>
+        <li data-why="There is no such rule. The constant is simply divided by the integrating factor, like every other term in the line.">The {m:c} is always multiplied by the number in the exponent</li>
+        <li data-why="The constant can be any number: positive, negative or zero. Each value gives a different solution curve. The factor in front of it has nothing to do with its sign.">The {m:c} has to be positive</li>
+      </ul>
+      <ol class="ladder"><li>Where does {m:c} first appear?</li><li>What is done to the whole line afterwards?</li></ol>
+      <div class="solution"><p>{m:e^(2x) y=2e^(2x)+c}. Every term is divided by {m:e^(2x)}, so {m:frac(c, e^(2x))=c e^(-2x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. General and particular solutions</h2>
+    <p>The solution with {m:+c} in it is the <b>general solution</b>: one constant, and so a whole family of curves. A starting value, such as {m:y=5} when {m:x=0}, picks out one curve, called the <b>particular solution</b>. Put the starting values into the general solution <b>after</b> you have divided by {m:I}, when {m:y} stands on its own, and solve for {m:c}. Then write the full solution with the number in place of {m:c}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the general solution has one arbitrary constant. A starting value of {m:y} for one value of {m:x} fixes it: put them into the general solution and solve for {m:c}. For a solution {m:y=a+c e^(-kx)} with {m:k>0}, the term {m:c e^(-kx)} fades away as {m:x} grows, so every curve settles at the steady value {m:y=a}.</p>
+    </div>
+    <figure class="figure-lg">{fig:integrating-factor-solution-family}<figcaption>Solutions of {m:frac(dy, dx)+2y=4}: the curves {m:y=2+A e^(-2x)}, all closing in on the dotted line {m:y=2}. The solid curve is the one through {m:(0, 5)}, which has {m:A=3}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: one starting value</h3>
+      <p>Solve {m:frac(dy, dx)+2y=4} given that {m:y=5} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>The general solution is {m:y=2+c e^(-2x)}.</li>
+        <li>Put in {m:x=0} and {m:y=5}: {m:5=2+c e^0=2+c}, so {m:c=3}.</li>
+        <li>The particular solution is {m:y=2+3e^(-2x)}. As {m:x} grows, {m:y} falls towards 2.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a solution to evaluate</h3>
+      <p>Solve {m:frac(dy, dx)+y=x} given that {m:y=0} when {m:x=0}, and find {m:y} when {m:x=2}, to 3 decimal places.</p>
+      <ol class="steps">
+        <li>The general solution is {m:y=x-1+c e^(-x)}.</li>
+        <li>Put in {m:x=0} and {m:y=0}: {m:0=-1+c}, so {m:c=1}.</li>
+        <li>{m:y=x-1+e^(-x)}. At {m:x=2}: {m:y=2-1+e^(-2)=1+0.1353=1.135}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of x</h3>
+      <p>Solve {m:frac(dy, dx)+frac(2, x) y=3x} for {m:x>0}, given that {m:y=2} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>The general solution is {m:y=frac(3, 4)x^2+frac(c, x^2)}.</li>
+        <li>Put in {m:x=1} and {m:y=2}: {m:2=frac(3, 4)+c}, so {m:c=frac(5, 4)}.</li>
+        <li>{m:y=frac(3, 4)x^2+frac(5, 4x^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative P</h3>
+      <p>Solve {m:frac(dy, dx)-y=e^(2x)} given that {m:y=3} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>The general solution is {m:y=e^(2x)+c e^x}.</li>
+        <li>Put in {m:x=0} and {m:y=3}: {m:3=1+c}, so {m:c=2}.</li>
+        <li>{m:y=e^(2x)+2e^x}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The general solution of {m:frac(dy, dx)+3y=12} is {m:y=4+c e^(-3x)}. Find the solution with {m:y=10} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:10=4+c}, so {m:c=}<span class="blank" data-answers="6">___</span>.</li>
+        <li>So {m:y=4+6e^(-3x)}, and as {m:x} grows {m:y} settles at the steady value {m:y=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:e^0=1}, so {m:10=4+c} and {m:c=6}. The term {m:6e^(-3x)} fades away, leaving 4.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: general and particular solutions</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+4y=8}, and {m:y=7} when {m:x=0}. The general solution is {m:y=2+c e^(-4x)}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} and {m:y=7} into the general solution.</li><li>{m:e^0=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added the 2 where it should be taken away. {m:7=2+c}, so {m:c=7-2=5}.</li>
+        <li data-if="7">You used the starting value of {m:y} as {m:c} and forgot the 2. {m:7=2+c e^0=2+c}, so {m:c=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:7=2+c e^0=2+c}, so {m:c=5}.</p></div>
+    </div>
+    <div class="q" data-answers="1.104" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+y=2x}, and {m:y=1} when {m:x=0}. The general solution is {m:y=2x-2+c e^(-x)}. Find {m:y} when {m:x=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Find {m:c} from {m:x=0}, {m:y=1}.</li><li>{m:1=0-2+c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.368">You took {m:c=-1}, as if the {m:-2} were added on the other side. {m:1=-2+c} gives {m:c=3}, so {m:y(1)=0+3e^(-1)=1.104}.</li>
+      </ul>
+      <div class="solution"><p>{m:1=-2+c}, so {m:c=3}. At {m:x=1}: {m:y=2-2+3e^(-1)=1.104}.</p></div>
+    </div>
+    <div class="q" data-answers="263/128" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+frac(4, x) y=x^3} for {m:x>0}, with {m:y=1} when {m:x=1}. The general solution is {m:y=frac(x^4, 8)+frac(c, x^4)}. Find {m:y} when {m:x=2}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=1}, {m:y=1} gives {m:1=frac(1, 8)+c}. Find {m:c}.</li><li>Then put {m:x=2} into the solution. Remember the {m:c} is divided by {m:x^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="23/8">You added {m:c=frac(7, 8)} as it stands. It sits over {m:x^4}: at {m:x=2} the term is {m:frac(7, 8*16)=frac(7, 128)}, so {m:y=2+frac(7, 128)=frac(263, 128)}, not {m:2+frac(7, 8)}.</li>
+        <li data-if="265/128">That uses {m:c=frac(9, 8)}, from adding {m:frac(1, 8)} when it should be taken away. {m:1=frac(1, 8)+c} gives {m:c=frac(7, 8)}, and {m:y=2+frac(7, 128)=frac(263, 128)}.</li>
+      </ul>
+      <div class="solution"><p>{m:c=1-frac(1, 8)=frac(7, 8)}. At {m:x=2}: {m:y=frac(16, 8)+frac(7, 8*16)=2+frac(7, 128)=frac(263, 128)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+5y=10}. As {m:x} grows very large, {m:y} approaches a steady value, whatever the starting value. Find it. Type only the number.</p>
+      <ol class="ladder"><li>The general solution has the form {m:y=a+c e^(-5x)}.</li><li>What happens to {m:e^(-5x)} as {m:x} grows?</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You took the right-hand side. The steady value is {m:frac(10, 5)}: put {m:frac(dy, dx)=0} in the equation and {m:5y=10}, so {m:y=2}.</li>
+        <li data-if="0">The exponential term fades away, but the {m:+a} does not. The solution is {m:y=2+c e^(-5x)}, and it settles at 2, not 0.</li>
+      </ul>
+      <div class="solution"><p>{m:I=e^(5x)} gives {m:y=2+c e^(-5x)}. As {m:x} grows, {m:e^(-5x)} tends to 0, so {m:y} tends to 2.</p></div>
+    </div>
+    <div class="q" data-answers="7/4" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+3y=e^x}, and {m:y=2} when {m:x=0}. The general solution is {m:y=frac(1, 4)e^x+c e^(-3x)}. Find {m:c}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Put {m:x=0} and {m:y=2} into the general solution.</li><li>{m:2=frac(1, 4)+c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/4">You added the {m:frac(1, 4)}. It is taken away from the 2: {m:c=2-frac(1, 4)=frac(7, 4)}.</li>
+        <li data-if="2">You used the starting value of {m:y} as {m:c}. The {m:frac(1, 4)e^0} term has to be taken away first, so {m:c=2-frac(1, 4)=frac(7, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2=frac(1, 4)e^0+c e^0=frac(1, 4)+c}, so {m:c=frac(7, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many solution curves of {m:frac(dy, dx)+2y=4} pass through the point {m:(0, 5)}?</p>
+      <ul class="options">
+        <li data-correct>Exactly one</li>
+        <li data-why="The general solution is 2 plus c times e to the minus 2x. Putting x equal to 0 and y equal to 5 gives 5 equal to 2 plus c, which has one answer, so there is a curve.">None</li>
+        <li data-why="Each value of c gives a different curve, and only one value of c, here c equal to 3, makes the curve go through the point. The others miss it.">Infinitely many</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=0} and {m:y=5} into {m:y=2+c e^(-2x)}.</li><li>How many values of {m:c} fit?</li></ol>
+      <div class="solution"><p>{m:5=2+c} has exactly one solution, {m:c=3}, so exactly one curve passes through {m:(0, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At which point in the working do you use the starting values to find {m:c}?</p>
+      <ul class="options">
+        <li data-correct>In the general solution for {m:y}, once the {m:c} has appeared</li>
+        <li data-why="Before the integration step there is no c to find. The equation only has x, y and dy/dx in it, so the starting values cannot give a constant yet.">Before integrating, in the standard form</li>
+        <li data-why="The integrating factor has no constant in it, so there is nothing for the starting values to fix at that stage.">When choosing the integrating factor</li>
+      </ul>
+      <ol class="ladder"><li>Where does {m:c} first appear?</li><li>You solve for {m:c}, so {m:c} has to be in the line.</li></ol>
+      <div class="solution"><p>{m:c} appears when you integrate. Once you have {m:y} written with a term {m:c e^(-kx)} in it, put in the starting values and solve for {m:c}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Equations that are not yet in standard form</h2>
+    <p>Often the equation arrives with a number or a function in front of {m:frac(dy, dx)}, or with {m:y} on the wrong side. Rearrange first. If the coefficient of {m:frac(dy, dx)} is not 1, divide every term by it: the term in {m:y}, the term in {m:frac(dy, dx)} and the right-hand side {m:Q}. Dividing {m:P} but not {m:Q} is the commonest mistake in this topic, and it makes the whole answer wrong.</p>
+    <div class="key">
+      <p><b>Key idea:</b> rearrange into {m:frac(dy, dx)+P y=Q} <b>before</b> you read off {m:P}. Divide every term, including the right-hand side. Then {m:I} and {m:I Q} come from the new {m:P} and the new {m:Q}. An equation with {m:y^2}, {m:y frac(dy, dx)} or {m:sin y} in it is not linear, and this method does not apply.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: dividing by x</h3>
+      <p>Find the general solution of {m:x frac(dy, dx)+3y=x^2} for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Divide every term by {m:x}: {m:frac(dy, dx)+frac(3, x) y=x}. So {m:Q=x}, not {m:x^2}.</li>
+        <li>{m:I=e^(3 ln x)=x^3}, so {m:frac(d, dx)(x^3 y)=x^3*x=x^4}.</li>
+        <li>Integrate: {m:x^3 y=frac(x^5, 5)+c}.</li>
+        <li>Divide by {m:x^3}: {m:y=frac(x^2, 5)+frac(c, x^3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: dividing by a number</h3>
+      <p>Find the general solution of {m:2 frac(dy, dx)+8y=6e^(-2x)}.</p>
+      <ol class="steps">
+        <li>Divide every term by 2: {m:frac(dy, dx)+4y=3e^(-2x)}.</li>
+        <li>{m:I=e^(4x)}, so {m:frac(d, dx)(e^(4x) y)=3e^(4x) e^(-2x)=3e^(2x)}.</li>
+        <li>Integrate: {m:e^(4x) y=frac(3, 2)e^(2x)+c}.</li>
+        <li>Divide by {m:e^(4x)}: {m:y=frac(3, 2)e^(-2x)+c e^(-4x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: terms on both sides</h3>
+      <p>Find the general solution of {m:x frac(dy, dx)=y+x^2} for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Subtract {m:y} from both sides: {m:x frac(dy, dx)-y=x^2}. Divide by {m:x}: {m:frac(dy, dx)-frac(1, x) y=x}.</li>
+        <li>{m:P=-frac(1, x)}, so {m:I=e^(-ln x)=frac(1, x)}.</li>
+        <li>Multiply through: {m:frac(d, dx)(frac(y, x))=frac(1, x)*x=1}.</li>
+        <li>Integrate: {m:frac(y, x)=x+c}. Multiply by {m:x}: {m:y=x^2+c x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a P that is not a number or a power of x</h3>
+      <p>Find the general solution of {m:frac(dy, dx)=2x y+x}.</p>
+      <ol class="steps">
+        <li>Move {m:2x y} to the left: {m:frac(dy, dx)-2x y=x}. So {m:P=-2x}.</li>
+        <li>{m:int() P dx=-x^2}, so {m:I=e^(-x^2)}, and {m:frac(d, dx)(e^(-x^2) y)=x e^(-x^2)}.</li>
+        <li>The derivative of {m:e^(-x^2)} is {m:-2x e^(-x^2)}, so {m:int() x e^(-x^2) dx=-frac(1, 2)e^(-x^2)}.</li>
+        <li>{m:e^(-x^2) y=-frac(1, 2)e^(-x^2)+c}, so {m:y=-frac(1, 2)+c e^(x^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: not linear</h3>
+      <p>Can the method be used on {m:frac(dy, dx)+y^2=x}?</p>
+      <ol class="steps">
+        <li>The equation has {m:y^2}. A linear equation has {m:y} only to the first power, multiplied by a function of {m:x}.</li>
+        <li>So it is not linear, and an integrating factor will not work.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the integrating factor of {m:x frac(dy, dx)+5y=4x^2} for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Divide by {m:x}: {m:frac(dy, dx)+frac(5, x) y=q x}, where {m:q=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>The integrating factor is {m:x^k}, where {m:k=}<span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(4x^2, x)=4x}, and {m:e^(5 ln x)=x^5}. Then {m:frac(d, dx)(x^5 y)=4x^6}, so {m:x^5 y=frac(4, 7)x^7+c} and {m:y=frac(4, 7)x^2+frac(c, x^5)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equations that are not yet in standard form</h2>
+    <div class="q" data-answers="8x" data-mode="exact">
+      <p class="qtext">{m:x frac(dy, dx)+2y=8x^2} for {m:x>0}. Dividing by {m:x} gives {m:frac(dy, dx)+frac(2, x) y=Q}. Write {m:Q} in terms of {m:x}. Type it like <span class="typed">5x^3</span>.</p>
+      <ol class="ladder"><li>Every term is divided by {m:x}, including the right-hand side.</li><li>{m:frac(8x^2, x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8x^2">You divided the left side but left the right side alone. {m:frac(8x^2, x)=8x}, and that is {m:Q}.</li>
+        <li data-if="8x^3">You multiplied by {m:x} instead of dividing. {m:frac(8x^2, x)=8x}, not {m:8x^3}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(8x^2, x)=8x}, so {m:Q=8x}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:4 frac(dy, dx)+8y=20e^x}. Written as {m:frac(dy, dx)+2y=b e^x}, find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Divide every term by 4.</li><li>{m:frac(20, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You divided the left side but not the right. Dividing the right side by 4 as well gives {m:frac(20, 4)=5}.</li>
+      </ul>
+      <div class="solution"><p>Dividing by 4: {m:frac(dy, dx)+2y=5e^x}, so {m:b=5}.</p></div>
+    </div>
+    <div class="q" data-answers="x^3/2+cx;(1/2)x^3+cx;0.5x^3+cx" data-mode="exact">
+      <p class="qtext">Find the general solution of {m:x frac(dy, dx)-y=x^3} for {m:x>0}. Type it like <span class="typed">2x^2+c/x</span>.</p>
+      <ol class="ladder"><li>Divide by {m:x} first: {m:frac(dy, dx)-frac(1, x) y=x^2}. The integrating factor is {m:frac(1, x)}.</li><li>{m:frac(d, dx)(frac(y, x))=frac(1, x)*x^2=x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^3/2+c">The {m:c} was added after multiplying back. {m:frac(y, x)=frac(x^2, 2)+c}, and multiplying by {m:x} multiplies the {m:c} by {m:x} as well, so {m:y=frac(x^3, 2)+c x}.</li>
+        <li data-if="x^4/3+cx">The right-hand side was not divided by {m:x}. With {m:Q=x^2} the integrating factor times {m:Q} is {m:x}, giving {m:frac(x^3, 2)}. Using {m:Q=x^3} gives {m:frac(x^4, 3)}, which is the answer to a different equation.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)-frac(1, x) y=x^2}, {m:I=frac(1, x)}. {m:frac(d, dx)(frac(y, x))=x}, so {m:frac(y, x)=frac(x^2, 2)+c} and {m:y=frac(x^3, 2)+c x}.</p></div>
+    </div>
+    <div class="q" data-answers="17.028" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)-2x y=4x}, and {m:y=5} when {m:x=0}. The general solution is {m:y=-2+c e^(x^2)}. Find {m:y} when {m:x=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Find {m:c} from {m:x=0}, {m:y=5}.</li><li>{m:e^0=1}, so {m:5=-2+c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.155">You took {m:c=3}, from {m:5-2}. {m:5=-2+c} means {m:c=5+2=7}, and then {m:y=-2+7e=17.028}.</li>
+        <li data-if="11.591">You took {m:c=5} and forgot the {m:-2}. {m:5=-2+c} gives {m:c=7}, so {m:y=-2+7e=17.028}.</li>
+      </ul>
+      <div class="solution"><p>{m:5=-2+c}, so {m:c=7}. At {m:x=1}: {m:y=-2+7e=17.028}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=6-frac(3y, x)} for {m:x>0}. The general solution is {m:y=a x+frac(c, x^3)}. Find {m:a}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Write it as {m:frac(dy, dx)+frac(3, x) y=6}. The integrating factor is {m:x^3}.</li><li>{m:int() 6x^3 dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You did not divide by the new power. {m:int() 6x^3 dx=frac(6x^4, 4)=frac(3x^4, 2)}, so {m:x^3 y=frac(3, 2)x^4+c} and {m:a=frac(3, 2)}.</li>
+        <li data-if="-3">The sign of the y term was not changed on moving it. {m:frac(dy, dx)=6-frac(3y, x)} gives {m:frac(dy, dx)+frac(3, x) y=6}, with {m:P=frac(3, x)}. Using {m:P=-frac(3, x)} gives a different solution with {m:a=-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)+frac(3, x) y=6}, {m:I=x^3}. {m:frac(d, dx)(x^3 y)=6x^3}, so {m:x^3 y=frac(3, 2)x^4+c} and {m:y=frac(3, 2)x+frac(c, x^3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these equations is NOT first-order linear?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(dy, dx)+y^2=x}</li>
+        <li data-why="This is linear. The y appears only to the first power, multiplied by a function of x. Divide by x to get dy/dx plus y over x equals x.">{m:x frac(dy, dx)+y=x^2}</li>
+        <li data-why="This is linear. Move the term in y to the left to get dy/dx plus 2y over x equals 3. The y appears only to the first power.">{m:frac(dy, dx)=3-frac(2y, x)}</li>
+      </ul>
+      <ol class="ladder"><li>In a linear equation, {m:y} and {m:frac(dy, dx)} are only ever to the first power.</li><li>Which equation has a power of {m:y}?</li></ol>
+      <div class="solution"><p>{m:y^2} makes the first equation non-linear. The other two rearrange into {m:frac(dy, dx)+P y=Q}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student solves {m:x frac(dy, dx)+3y=x^2} for {m:x>0} and writes {m:I=x^3} and {m:frac(d, dx)(x^3 y)=x^5}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The equation was not divided by {m:x} first, so {m:Q} is {m:x}, not {m:x^2}, and the right-hand side should be {m:x^4}</li>
+        <li data-why="After dividing by x the coefficient of y is 3 over x, and its integral is 3 ln x, so the integrating factor is x cubed. That part is right.">The integrating factor should be {m:x^(-3)}</li>
+        <li data-why="The multiplication of x cubed by x squared is right, but it is done on the wrong right-hand side. The equation has to be divided by x first, which changes Q.">Nothing is wrong, because {m:x^3*x^2=x^5}</li>
+      </ul>
+      <ol class="ladder"><li>Is the equation in standard form?</li><li>What is the coefficient of {m:frac(dy, dx)}?</li></ol>
+      <div class="solution"><p>Divide by {m:x}: {m:frac(dy, dx)+frac(3, x) y=x}. Then {m:I=x^3} and {m:frac(d, dx)(x^3 y)=x^3*x=x^4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Modelling with first-order equations</h2>
+    <p>Many things change at a rate set by how much there is. Newton&rsquo;s law of cooling says an object cools at a rate proportional to the difference between its temperature and the room&rsquo;s. A drug is infused at a steady rate and cleared by the body at a rate proportional to the amount present. Each model is an equation {m:frac(dy, dt)+k y=a}, where {m:k} is a positive constant: the loss is proportional to {m:y}, and {m:a} is the steady input.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:frac(dy, dt)+k y=a} has the general solution {m:y=frac(a, k)+c e^(-k t)}. The term {m:c e^(-k t)} fades away, so {m:y} settles at the <b>steady value</b> {m:frac(a, k)}, where input and loss balance and {m:frac(dy, dt)=0}. The starting value fixes {m:c}. With the letter {m:t} for time the integrating factor is {m:e^(k t)}.</p>
+    </div>
+    <figure class="figure-lg">{fig:integrating-factor-infusion-graph}<figcaption>The concentration {m:C=15(1-e^(-0.2t))} for a steady infusion. It rises quickly at first, then levels off at the steady value 15, which it approaches but never reaches.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: Newton&rsquo;s law of cooling</h3>
+      <p>A mug of tea at 90&deg;C stands in a room at 20&deg;C. Its temperature {m:T} degrees after {m:t} minutes satisfies {m:frac(dT, dt)=-0.1(T-20)}. Find {m:T} in terms of {m:t}, and the time to cool to 50&deg;C, to 3 decimal places.</p>
+      <ol class="steps">
+        <li>Rearrange: {m:frac(dT, dt)+0.1T=2}. So {m:I=e^(0.1t)}, and {m:frac(d, dt)(e^(0.1t) T)=2e^(0.1t)}.</li>
+        <li>Integrate: {m:e^(0.1t) T=20e^(0.1t)+c}, so {m:T=20+c e^(-0.1t)}.</li>
+        <li>{m:T=90} when {m:t=0}: {m:90=20+c}, so {m:c=70} and {m:T=20+70e^(-0.1t)}.</li>
+        <li>{m:T=50}: {m:70e^(-0.1t)=30}, so {m:e^(-0.1t)=frac(3, 7)} and {m:t=10 ln(frac(7, 3))=8.473}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a steady drug infusion</h3>
+      <p>A drug is infused so that its concentration {m:C} in the blood satisfies {m:frac(dC, dt)+0.2C=3}, with {m:C=0} when {m:t=0}. Find {m:C}, the value at {m:t=5} to 2 decimal places, and the long-term value.</p>
+      <ol class="steps">
+        <li>{m:I=e^(0.2t)}, so {m:C e^(0.2t)=15e^(0.2t)+c} and {m:C=15+c e^(-0.2t)}.</li>
+        <li>{m:C=0} when {m:t=0}: {m:0=15+c}, so {m:c=-15} and {m:C=15(1-e^(-0.2t))}.</li>
+        <li>At {m:t=5}: {m:C=15(1-e^(-1))=9.48}.</li>
+        <li>As {m:t} grows, {m:e^(-0.2t)} tends to 0, so {m:C} tends to 15. This is the steady value {m:frac(3, 0.2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tank whose volume changes</h3>
+      <p>A tank holds 100 litres of pure water. A solution with 3 grams of salt in every litre flows in at 2 litres a minute, and the mixture flows out at 1 litre a minute. After {m:t} minutes the tank holds {m:100+t} litres and {m:S} grams of salt, and {m:frac(dS, dt)=6-frac(S, 100+t)}. Find {m:S} after 100 minutes.</p>
+      <ol class="steps">
+        <li>Rearrange: {m:frac(dS, dt)+frac(1, 100+t) S=6}. So {m:P=frac(1, 100+t)}.</li>
+        <li>{m:int() P dt=ln(100+t)}, so {m:I=100+t}. Then {m:frac(d, dt)((100+t) S)=6(100+t)}.</li>
+        <li>Integrate: {m:(100+t) S=3(100+t)^2+c}, so {m:S=3(100+t)+frac(c, 100+t)}.</li>
+        <li>{m:S=0} when {m:t=0}: {m:0=300+frac(c, 100)}, so {m:c=-30000}.</li>
+        <li>At {m:t=100}: {m:S=600-frac(30000, 200)=450} grams.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cold drink at 5&deg;C is left in a room at 25&deg;C, and {m:frac(dT, dt)=-0.2(T-25)}. Find {m:T}.</p>
+      <ol class="steps">
+        <li>Rearrange: {m:frac(dT, dt)+0.2T=a}, where {m:a=}<span class="blank" data-answers="5">___</span>. The steady value is {m:frac(a, 0.2)=25}, so {m:T=25+c e^(-0.2t)}.</li>
+        <li>{m:T=5} when {m:t=0}: {m:5=25+c}, so {m:c=}<span class="blank" data-answers="-20">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dT, dt)=-0.2T+5}, so {m:a=5}. And {m:c=5-25=-20}, giving {m:T=25-20e^(-0.2t)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: modelling with first-order equations</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:frac(dC, dt)+0.5C=4}, with {m:C=0} when {m:t=0}. The concentration approaches a steady value as {m:t} grows. Find it. Type only the number.</p>
+      <ol class="ladder"><li>At the steady value {m:frac(dC, dt)=0}.</li><li>Then {m:0.5C=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took the right-hand side. At the steady value {m:frac(dC, dt)=0}, so {m:0.5C=4} and {m:C=frac(4, 0.5)=8}.</li>
+        <li data-if="2">You multiplied {m:4*0.5}. The steady value is {m:C=frac(4, 0.5)}: divide by the coefficient of {m:C}, which gives 8.</li>
+      </ul>
+      <div class="solution"><p>{m:0.5C=4} gives {m:C=8}. The general solution {m:C=8+c e^(-0.5t)} settles at 8.</p></div>
+    </div>
+    <div class="q" data-answers="5.057" data-mode="value">
+      <p class="qtext">The solution of {m:frac(dC, dt)+0.5C=4} with {m:C=0} when {m:t=0} is {m:C=8-8e^(-0.5t)}. Find {m:C} when {m:t=2}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Put {m:t=2} into {m:e^(-0.5t)}.</li><li>{m:e^(-1)=0.3679}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.943">That is {m:8e^(-1)}, the amount still to go. {m:C=8-8e^(-1)=8-2.943=5.057}.</li>
+        <li data-if="7.632">The 8 was applied only to the first term. {m:C=8-8e^(-1)}, with the 8 on the exponential too: {m:8-2.943=5.057}, not {m:8-0.368}.</li>
+      </ul>
+      <div class="solution"><p>{m:C=8(1-e^(-1))=8*0.6321=5.057}.</p></div>
+    </div>
+    <div class="q" data-answers="2.773" data-mode="value">
+      <p class="qtext">Using {m:C=8-8e^(-0.5t)}, find the time {m:t} at which {m:C=6}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:8-8e^(-0.5t)=6}, so {m:e^(-0.5t)=frac(1, 4)}.</li><li>Take natural logarithms: {m:-0.5t=ln(frac(1, 4))=-ln 4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.386">That is {m:ln 4}. The equation is {m:-0.5t=-ln 4}, so {m:t=frac(ln 4, 0.5)=2 ln 4=2.773}.</li>
+      </ul>
+      <div class="solution"><p>{m:8e^(-0.5t)=2}, so {m:e^(-0.5t)=frac(1, 4)}. Then {m:0.5t=ln 4}, and {m:t=2 ln 4=2.773}.</p></div>
+    </div>
+    <div class="q" data-answers="56.392" data-mode="value">
+      <p class="qtext">A bowl of soup at 80&deg;C stands in a room at 20&deg;C, and {m:frac(dT, dt)=-0.05(T-20)}. The general solution is {m:T=20+c e^(-0.05t)}. Find {m:T} after 10 minutes, to 3 decimal places.</p>
+      <ol class="ladder"><li>Use {m:T=80} when {m:t=0} to find {m:c}.</li><li>{m:80=20+c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="68.522">You took {m:c=80}. The constant is the starting excess over the room temperature: {m:80=20+c} gives {m:c=60}, so {m:T=20+60e^(-0.5)=56.392}.</li>
+      </ul>
+      <div class="solution"><p>{m:c=80-20=60}. At {m:t=10}: {m:T=20+60e^(-0.5)=20+36.392=56.392}.</p></div>
+    </div>
+    <div class="q" data-answers="750" data-mode="value">
+      <p class="qtext">In a tank, {m:frac(dS, dt)+frac(1, 200+t) S=5} with {m:S=0} when {m:t=0}. The solution is {m:S=frac(5, 2)(200+t)+frac(c, 200+t)}. Find {m:S} when {m:t=200}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:c} from {m:t=0}, {m:S=0}.</li><li>{m:0=frac(5, 2)*200+frac(c, 200)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="500">You used {m:c=-500}, as if the {m:c} were added after dividing. It is divided by {m:200+t} too: {m:0=500+frac(c, 200)} gives {m:c=-100000}, and at {m:t=200} that term is {m:frac(-100000, 400)=-250}, so {m:S=1000-250=750}.</li>
+      </ul>
+      <div class="solution"><p>{m:0=500+frac(c, 200)}, so {m:c=-100000}. At {m:t=200}: {m:S=frac(5, 2)*400-frac(100000, 400)=1000-250=750}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:frac(dC, dt)+0.1C=2}, with {m:C=0} when {m:t=0}. What does the model predict for the long term?</p>
+      <ul class="options">
+        <li data-correct>{m:C} levels off at 20</li>
+        <li data-why="The solution is 20 times one minus e to the minus 0.1t. The exponential term fades away, so the concentration stops rising and settles instead of growing without limit.">{m:C} keeps growing without limit</li>
+        <li data-why="The concentration starts at 0 and the drug keeps being added, so it rises. It falls to 0 only if there is no input, which would be the case if the right-hand side were 0.">{m:C} falls back to 0</li>
+      </ul>
+      <ol class="ladder"><li>The steady value is the right-hand side divided by the coefficient of {m:C}.</li><li>{m:frac(2, 0.1)}.</li></ol>
+      <div class="solution"><p>{m:C=20+c e^(-0.1t)}, and {m:c=-20}, so {m:C=20(1-e^(-0.1t))}, which tends to 20.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does {m:C=20(1-e^(-0.1t))} never quite reach 20?</p>
+      <ul class="options">
+        <li data-correct>{m:e^(-0.1t)} is positive for every {m:t}, so {m:1-e^(-0.1t)} is always less than 1</li>
+        <li data-why="The formula holds for every time t from zero onwards. The reason is that the exponential is never exactly zero.">Because the model stops working after a while</li>
+        <li data-why="At the steady value the loss exactly balances the input and the rate of change is zero. The value is only approached because the exponential term never becomes exactly zero.">Because the drug is always removed faster than it is added</li>
+      </ul>
+      <ol class="ladder"><li>Can {m:e^(-0.1t)} ever equal 0?</li><li>So how does {m:1-e^(-0.1t)} compare with 1?</li></ol>
+      <div class="solution"><p>An exponential is never 0, so {m:e^(-0.1t)>0} and {m:C<20} for every {m:t}. It gets as close to 20 as you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that if {m:I=e^(int() P dx)} then {m:frac(d, dx)(I y)=I(frac(dy, dx)+P y)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate the product {m:I y}.</li><li>What is {m:frac(dI, dx)}? Use the chain rule on {m:e^(int() P dx)}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(d, dx)(I y)=I frac(dy, dx)+y frac(dI, dx)}. By the chain rule {m:frac(dI, dx)=P e^(int() P dx)=P I}. So {m:frac(d, dx)(I y)=I frac(dy, dx)+P I y=I(frac(dy, dx)+P y)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule on {m:I y}</li><li><b>M1</b> for the chain rule on {m:e^(int() P dx)}</li><li><b>A1</b> for {m:frac(dI, dx)=P I}</li><li><b>A1</b> for combining and factorising {m:I}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that the general solution of {m:frac(dy, dx)+k y=a}, where {m:k} and {m:a} are constants and {m:k!=0}, is {m:y=frac(a, k)+c e^(-k x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The integrating factor is {m:e^(k x)}.</li><li>Integrate {m:a e^(k x)}, then divide by {m:e^(k x)}.</li></ol>
+      <div class="solution">
+        <p>{m:I=e^(k x)}, so {m:frac(d, dx)(e^(k x) y)=a e^(k x)}. Integrating, {m:e^(k x) y=frac(a, k)e^(k x)+c}. Dividing by {m:e^(k x)}: {m:y=frac(a, k)+c e^(-k x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=e^(k x)} and {m:frac(d, dx)(e^(k x) y)=a e^(k x)}</li><li><b>M1</b> for {m:e^(k x) y=frac(a, k)e^(k x)+c}</li><li><b>A1</b> for dividing every term by {m:e^(k x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:y=x^2+c x} satisfies {m:x frac(dy, dx)-y=x^2} for every value of {m:c}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate {m:y}.</li><li>Put {m:y} and {m:frac(dy, dx)} into the left-hand side.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=2x+c}. So {m:x frac(dy, dx)-y=x(2x+c)-(x^2+c x)=2x^2+c x-x^2-c x=x^2}, whatever {m:c} is.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=2x+c}</li><li><b>M1</b> for substituting into {m:x frac(dy, dx)-y}</li><li><b>A1</b> for the {m:c} terms cancelling to leave {m:x^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] A student finds the integrating factor of {m:frac(dy, dx)+P y=Q} with a constant: {m:I=e^(k)e^(int() P dx)}, where {m:k} is a constant. Show that this gives the same general solution. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:J=e^(int() P dx)}, so {m:I=e^k J}.</li><li>{m:e^k} is a number. Where does it appear in the working?</li></ol>
+      <div class="solution">
+        <p>With {m:I=e^k J}, multiplying through gives {m:frac(d, dx)(e^k J y)=e^k J Q}. The number {m:e^k} is a constant factor, so it comes out of the derivative and out of the integral: {m:e^k frac(d, dx)(J y)=e^k J Q}. Dividing by {m:e^k} gives {m:frac(d, dx)(J y)=J Q}, which is the equation found without the constant.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=e^k J} used to multiply through</li><li><b>M1</b> for taking the constant {m:e^k} out of the derivative and the integral</li><li><b>A1</b> for dividing by {m:e^k} to give the same equation as with no constant</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the solution back to the equation</h2>
+    <p>So far you started with an equation and found its solutions. You can also start with a general solution and ask which equation it solves. Differentiate, then use the solution itself to remove the constant {m:c}. This is also a good check on an answer: put the solution back in.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation to the solution: {m:frac(dy, dx)+3y=6} has the integrating factor {m:e^(3x)} and the general solution {m:y=2+c e^(-3x)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the solution to the equation: {m:y=2+c e^(-3x)} gives {m:frac(dy, dx)=-3c e^(-3x)=-3(y-2)}, so {m:frac(dy, dx)+3y=6}. The exponent {m:-3} gives {m:P=3}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the equation</h3>
+      <p>Find a first-order equation that has the general solution {m:y=x^2+c x} for {m:x>0}.</p>
+      <ol class="steps">
+        <li>Differentiate: {m:frac(dy, dx)=2x+c}.</li>
+        <li>From the solution, {m:c=frac(y, x)-x}. Substitute: {m:frac(dy, dx)=2x+frac(y, x)-x=x+frac(y, x)}.</li>
+        <li>So {m:frac(dy, dx)-frac(1, x) y=x}, which has {m:I=frac(1, x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a derivative of a product</h3>
+      <p>Write {m:e^(2x) frac(dy, dx)+2e^(2x) y} as a single derivative.</p>
+      <ol class="steps">
+        <li>The product rule on {m:e^(2x) y} gives {m:e^(2x) frac(dy, dx)+2e^(2x) y}.</li>
+        <li>So the expression is {m:frac(d, dx)(e^(2x) y)}. The factor {m:e^(2x)} is the integrating factor of {m:frac(dy, dx)+2y}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">For every {m:c}, {m:y=c e^(-4x)+3} satisfies {m:frac(dy, dx)+4y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate: {m:frac(dy, dx)=-4c e^(-4x)}.</li><li>{m:c e^(-4x)=y-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You copied the constant term of the solution. {m:frac(dy, dx)=-4(y-3)}, so {m:frac(dy, dx)+4y=12}.</li>
+        <li data-if="-12">The sign was lost moving the terms. {m:frac(dy, dx)=-4y+12}, so adding {m:4y} gives {m:+12}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-4c e^(-4x)=-4(y-3)=-4y+12}, so {m:frac(dy, dx)+4y=12} and {m:k=12}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The general solution of a first-order linear equation is {m:y=a+c e^(-3x)}. The integrating factor of the equation is {m:e^(k x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The solution is made by dividing by {m:I}, so it contains {m:frac(c, I)}.</li><li>{m:frac(c, I)=c e^(-3x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That is the exponent in the solution, which comes from dividing by {m:I}. The solution has {m:frac(c, I)=c e^(-3x)}, so {m:I=e^(3x)} and {m:k=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(c, I)=c e^(-3x)}, so {m:I=e^(3x)} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:e^(5x) frac(dy, dx)+a e^(5x) y=frac(d, dx)(e^(5x) y)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:e^(5x) y} with the product rule.</li><li>The derivative of {m:e^(5x)} is {m:5e^(5x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You forgot the chain rule when differentiating {m:e^(5x)}. Its derivative is {m:5e^(5x)}, not {m:e^(5x)}, so the second term is {m:5e^(5x) y} and {m:a=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d, dx)(e^(5x) y)=e^(5x) frac(dy, dx)+5e^(5x) y}, so {m:a=5}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:x^4 frac(dy, dx)+4x^3 y=frac(d, dx)(x^k y)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The first term has {m:x^4} multiplying {m:frac(dy, dx)}.</li><li>The derivative of {m:x^k} must be {m:4x^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the power in the second term. The power that multiplies {m:frac(dy, dx)} is the one inside the bracket, {m:x^4}, and its derivative is {m:4x^3}, so {m:k=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d, dx)(x^4 y)=x^4 frac(dy, dx)+4x^3 y}, so {m:k=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3/x;3x^(-1)" data-mode="exact">
+      <p class="qtext">The integrating factor of {m:frac(dy, dx)+P y=Q} is {m:x^3}, for {m:x>0}. Find {m:P}. Type it like <span class="typed">5/x</span>.</p>
+      <ol class="ladder"><li>{m:I=e^(int() P dx)}, so {m:ln I=int() P dx}.</li><li>Differentiate {m:ln(x^3)=3 ln x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3x^2">That is the derivative of {m:I} itself. {m:frac(dI, dx)=P I}, so {m:P=frac(3x^2, x^3)=frac(3, x)}.</li>
+        <li data-if="3ln(x)">That is {m:int() P dx}, not {m:P}. Differentiating {m:3 ln x} gives {m:P=frac(3, x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int() P dx=ln(x^3)=3 ln x}, so {m:P=frac(d, dx)(3 ln x)=frac(3, x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation has the integrating factor {m:e^(-2x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(dy, dx)-2y=x}</li>
+        <li data-why="The coefficient of y is plus 2, so the integral of P is 2x and the integrating factor is e to the power 2x. The sign in the exponent is the sign of the coefficient of y.">{m:frac(dy, dx)+2y=x}</li>
+        <li data-why="The coefficient of y is minus one half, so the integral of P is minus x over 2 and the integrating factor is e to the power minus x over 2, not minus 2x.">{m:frac(dy, dx)-frac(y, 2)=x}</li>
+      </ul>
+      <ol class="ladder"><li>{m:I=e^(int() P dx)}, so the exponent is the integral of {m:P}.</li><li>For {m:e^(-2x)} the integral of {m:P} is {m:-2x}.</li></ol>
+      <div class="solution"><p>{m:int() P dx=-2x} means {m:P=-2}, so the equation is {m:frac(dy, dx)-2y=x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:frac(dy, dx)+2y=4}, so {m:I=e^(2x)} and {m:e^(2x) y=2e^(2x)+c}, so {m:y=2+c}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The {m:c} must be divided by {m:e^(2x)} too, so {m:y=2+c e^(-2x)}. With {m:y=2+c} and {m:c=1}, {m:frac(dy, dx)+2y=6}, not 4</li>
+        <li data-why="The integrating factor of dy/dx plus 2y is e to the power 2x. The error comes later: the constant has to be divided by the integrating factor with the other terms.">The integrating factor should be {m:e^(-2x)}</li>
+        <li data-why="Dividing 2e to the power 2x by e to the power 2x does give 2, but the constant on the same line is divided too. Leaving it undivided gives a function that does not satisfy the equation.">Nothing: the constant stays as it is</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:y=2+c} into the left-hand side of the equation.</li><li>Is the result 4 for every {m:c}?</li></ol>
+      <div class="solution"><p>{m:y=2+c} has {m:frac(dy, dx)=0}, so {m:frac(dy, dx)+2y=4+2c}, which is 4 only for {m:c=0}. The correct solution is {m:y=2+c e^(-2x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:x frac(dy, dx)+2y=6x^2} for {m:x>0}, so {m:I=x^2} and {m:frac(d, dx)(x^2 y)=x^2*6x^2=6x^4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The equation was not divided by {m:x} first. {m:Q} is {m:6x}, so the right-hand side should be {m:x^2*6x=6x^3}</li>
+        <li data-why="After dividing by x the coefficient of y is 2 over x, and its integral is 2 ln x, so the integrating factor is x squared. That part is right.">The integrating factor should be {m:x^(-2)}</li>
+        <li data-why="The integrating factor multiplies the whole equation, so the right-hand side is multiplied by it. It is not added. The problem lies in what the right-hand side is before multiplying.">The right-hand side should have {m:x^2} added, not multiplied</li>
+      </ul>
+      <ol class="ladder"><li>What is the coefficient of {m:frac(dy, dx)}?</li><li>Divide every term by it, including {m:6x^2}.</li></ol>
+      <div class="solution"><p>Divide by {m:x}: {m:frac(dy, dx)+frac(2, x) y=6x}. Then {m:frac(d, dx)(x^2 y)=x^2*6x=6x^3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:frac(dy, dx)-3y=e^x}, so {m:P=3} and {m:I=e^(3x)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The equation is {m:frac(dy, dx)+(-3)y=e^x}, so {m:P=-3} and {m:I=e^(-3x)}</li>
+        <li data-why="The integral of P is not needed twice. With P equal to 3 you would get an integrating factor of e to the power 3x, which is the mistake. It is P equal to minus 3 that is correct.">The integrating factor should be {m:e^(3x)} but with {m:Q} changed</li>
+        <li data-why="The equation is already in standard form, since the coefficient of dy/dx is 1. The problem is only the sign of P.">The equation has to be divided by 3 first</li>
+      </ul>
+      <ol class="ladder"><li>The standard form is {m:frac(dy, dx)+P y=Q}.</li><li>What is {m:P} when the equation has {m:-3y}?</li></ol>
+      <div class="solution"><p>{m:P=-3}, so {m:int() P dx=-3x} and {m:I=e^(-3x)}. With {m:I=e^(3x)}, {m:frac(d, dx)(e^(3x) y)=e^(3x)(frac(dy, dx)+3y)}, which does not match the equation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:P=-frac(1, x)} for {m:x>0}, so {m:I=e^(-ln x)=-x}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:e^(-ln x)=e^(ln(x^(-1)))=frac(1, x)}. At {m:x=2} it is {m:0.5}, not {m:-2}</li>
+        <li data-why="The exponential function is always positive, so an integrating factor is never negative. A minus sign in the exponent makes a reciprocal and does not make the value negative.">It should be {m:-x}, but with the {m:-} on the {m:x} only</li>
+        <li data-why="There is no rule that makes minus ln x equal to minus x. A number in front of a logarithm becomes a power inside it, so minus ln x is the logarithm of the reciprocal.">Nothing: the minus sign comes out</li>
+      </ul>
+      <ol class="ladder"><li>{m:-ln x=ln(x^(-1))}.</li><li>Try {m:x=2}: is {m:e^(-ln 2)} positive or negative?</li></ol>
+      <div class="solution"><p>{m:-ln x=ln(frac(1, x))}, so {m:e^(-ln x)=frac(1, x)}. An exponential is never negative.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:int() 2 dx=2x+k}, so the integrating factor is {m:I=e^(2x)+k}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:e^(2x+k)} is {m:e^k e^(2x)}, not {m:e^(2x)+k}, and the constant is not needed anyway</li>
+        <li data-why="The exponential of a sum is a product, not a sum. Writing the constant outside the exponential changes the function, and the working that follows would be wrong.">Nothing: the constant can be written outside</li>
+        <li data-why="The constant is not a problem in itself: the integral of 2 is 2x plus a constant. The mistake is putting it outside the exponential, and leaving it out entirely is allowed.">The integral of 2 is {m:2}, not {m:2x}</li>
+      </ul>
+      <ol class="ladder"><li>{m:e^(a+b)=e^a e^b}.</li><li>Try {m:x=0} and {m:k=1}: compare {m:e^(0+1)} with {m:e^0+1}.</li></ol>
+      <div class="solution"><p>{m:e^(2x+k)=e^k e^(2x)}. Here at {m:x=0}, {m:k=1} gives {m:e^1=2.718}, but {m:e^0+1=2}. The constant {m:k} can be left out.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Faye says:</b> {m:y=2+c e^(-2x)} and {m:y=5} when {m:x=0}, so {m:5=2+c e^0=2+0}, so there is no value of {m:c}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:e^0=1}, not 0, so {m:5=2+c} and {m:c=3}</li>
+        <li data-why="The general solution is right, and the condition is put in at the right stage. The error is the value of e to the power 0, which is 1.">The general solution should have {m:+c} on its own</li>
+        <li data-why="Every first-order linear equation has a solution through any starting point, here by choosing c equal to 3, so there is never an impossible starting value of this kind.">The starting value cannot be used</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:e^0}?</li><li>Anything to the power 0 is 1.</li></ol>
+      <div class="solution"><p>{m:e^0=1}, so {m:5=2+c} and {m:c=3}. The solution is {m:y=2+3e^(-2x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="17/4" data-mode="value">
+      <p class="qtext">{m:x frac(dy, dx)+2y=6x} for {m:x>0}, with {m:y=3} when {m:x=1}. The general solution is {m:y=2x+frac(c, x^2)}. Find {m:y} when {m:x=2}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Find {m:c} from {m:x=1}, {m:y=3}.</li><li>{m:3=2+c}. The {m:c} is divided by {m:x^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You added {m:c=1} without dividing it by {m:x^2}. At {m:x=2} the term is {m:frac(1, 4)}, so {m:y=4+frac(1, 4)=frac(17, 4)}.</li>
+        <li data-if="19/4">You used {m:c=3}, the value of {m:y}, as {m:c}. The term {m:2x} gives 2 at {m:x=1}, so {m:3=2+c} and {m:c=1}. Then {m:y(2)=4+frac(1, 4)=frac(17, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:3=2+c} gives {m:c=1}. At {m:x=2}: {m:y=4+frac(1, 4)=frac(17, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.839" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+y=2e^(-x)}, and {m:y=3} when {m:x=0}. The general solution is {m:y=(2x+c)e^(-x)}. Find {m:y} when {m:x=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Find {m:c} from {m:x=0}, {m:y=3}.</li><li>{m:3=(0+c)e^0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.104">You did not multiply the 2x by {m:e^(-x)}. In the solution {m:(2x+c)e^(-x)} both terms carry it: {m:(2+3)e^(-1)=1.839}, not {m:2+3e^(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:c=3}. At {m:x=1}: {m:y=(2+3)e^(-1)=5e^(-1)=1.839}.</p></div>
+    </div>
+    <div class="q" data-answers="x^(-3);1/x^3" data-mode="exact">
+      <p class="qtext">Find the integrating factor of {m:x frac(dy, dx)-3y=x^2} for {m:x>0}. Type it like <span class="typed">x^5</span>.</p>
+      <ol class="ladder"><li>Divide by {m:x} first: {m:frac(dy, dx)-frac(3, x) y=x}.</li><li>{m:P=-frac(3, x)}, so {m:int() P dx=-3 ln x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^3">The sign is wrong. {m:P=-frac(3, x)}, so {m:int() P dx=-3 ln x} and {m:I=e^(-3 ln x)=x^(-3)}.</li>
+        <li data-if="e^(-3x)">That treats {m:P} as the number {m:-3}, but dividing by {m:x} gives {m:P=-frac(3, x)}. {m:int() P dx=-3 ln x}, so {m:I=x^(-3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)-frac(3, x) y=x}, {m:int() P dx=-3 ln x}, so {m:I=e^(-3 ln x)=x^(-3)=frac(1, x^3)}.</p></div>
+    </div>
+    <div class="q" data-answers="-3/2" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+2y=6x}. The general solution is {m:y=3x+b+c e^(-2x)}. Find {m:b}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:I=e^(2x)}. Integrate {m:6x e^(2x)} by parts.</li><li>{m:int() 6x e^(2x) dx=3x e^(2x)-int() 3e^(2x) dx}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">The sign of the second part is lost. {m:int() 3e^(2x) dx=frac(3, 2)e^(2x)} is subtracted, so the constant term is {m:-frac(3, 2)}.</li>
+        <li data-if="-3">You did not halve when integrating {m:3e^(2x)}. {m:int() 3e^(2x) dx=frac(3, 2)e^(2x)}, so {m:b=-frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2x) y=3x e^(2x)-frac(3, 2)e^(2x)+c}, so {m:y=3x-frac(3, 2)+c e^(-2x)} and {m:b=-frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="9.555" data-mode="value">
+      <p class="qtext">A drink at 80&deg;C stands in a room at 15&deg;C, with {m:T=15+65e^(-0.1t)} after {m:t} minutes. Find the time at which {m:T=40}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:15+65e^(-0.1t)=40}, so {m:65e^(-0.1t)=25}.</li><li>{m:e^(-0.1t)=frac(25, 65)}. Take natural logarithms.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.855">You forgot to take away the room temperature of 15 first. That sets {m:65e^(-0.1t)=40}, which gives {m:t=4.855}. The excess is {m:40-15=25}, so {m:t=10 ln(frac(65, 25))=9.555}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-0.1t)=frac(25, 65)=frac(5, 13)}, so {m:0.1t=ln(frac(13, 5))} and {m:t=10 ln 2.6=9.555}.</p></div>
+    </div>
+    <div class="q" data-answers="2.736" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+2x y=4x}, and {m:y=4} when {m:x=0}. The general solution is {m:y=2+c e^(-x^2)}. Find {m:y} when {m:x=1}, as a number to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:4=2+c}, so {m:c=2}.</li><li>{m:y(1)=2+2e^(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That puts {m:c=2} in place of {m:2e^(-1)}: the {m:c} was added after dividing. The term is {m:c e^(-x^2)}, so at {m:x=1} it is {m:2e^(-1)=0.736}, and {m:y=2.736}.</li>
+      </ul>
+      <div class="solution"><p>{m:c=2}, so {m:y=2+2e^(-x^2)}. At {m:x=1}: {m:y=2+2e^(-1)=2.736}.</p></div>
+    </div>
+    <div class="q" data-answers="8/5" data-mode="value">
+      <p class="qtext">{m:x frac(dy, dx)+4y=8x} for {m:x>0}. The general solution is {m:y=a x+frac(c, x^4)}. Find {m:a}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Divide by {m:x}: {m:frac(dy, dx)+frac(4, x) y=8}. The integrating factor is {m:x^4}.</li><li>{m:frac(d, dx)(x^4 y)=8x^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You did not divide by the new power. {m:int() 8x^4 dx=frac(8x^5, 5)}, so {m:x^4 y=frac(8, 5)x^5+c} and {m:a=frac(8, 5)}.</li>
+        <li data-if="2">You divided by 4, the power of {m:x} in {m:I}, instead of the new power 5. {m:int() 8x^4 dx=frac(8x^5, 5)}, giving {m:a=frac(8, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^4 y=int() 8x^4 dx=frac(8, 5)x^5+c}, so {m:y=frac(8, 5)x+frac(c, x^4)} and {m:a=frac(8, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)-frac(1, x) y=2x^2} for {m:x>0}, with {m:y=4} when {m:x=1}. The general solution is {m:y=x^3+c x}. Find {m:y} when {m:x=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:4=1+c}.</li><li>Then put {m:x=2} into {m:x^3+c x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You left {m:c} without its factor {m:x}. {m:c=3} sits in the term {m:c x}, which is {m:3*2=6} at {m:x=2}, so {m:y=8+6=14}.</li>
+        <li data-if="23/4">That uses {m:I=x} instead of {m:frac(1, x)}, which gives a different solution, {m:y=frac(x^3, 2)+frac(c, x)}. With {m:P=-frac(1, x)} the integrating factor is {m:frac(1, x)}, and the solution is {m:y=x^3+c x}.</li>
+      </ul>
+      <div class="solution"><p>{m:4=1+c}, so {m:c=3}. At {m:x=2}: {m:y=8+6=14}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the integrating factor of {m:frac(dy, dx)+frac(1, x) y=x^2} for {m:x>0}?</p>
+      <ul class="options">
+        <li data-correct>{m:x}</li>
+        <li data-why="The integral of one over x is ln x, and the integrating factor is e to the power of that, which is x. The exponential function e to the power x would be the factor if P were the number 1.">{m:e^x}</li>
+        <li data-why="The integrating factor is the exponential of the integral of P, which is e to the power ln x. That simplifies to x, not ln x.">{m:ln x}</li>
+      </ul>
+      <ol class="ladder"><li>{m:P=frac(1, x)}, so {m:int() P dx=ln x}.</li><li>{m:e^(ln x)=x}.</li></ol>
+      <div class="solution"><p>{m:I=e^(ln x)=x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many arbitrary constants does the general solution of a first-order linear equation contain?</p>
+      <ul class="options">
+        <li data-correct>One</li>
+        <li data-why="Two constants belong to a second-order equation, which has two integrations. Here there is only one integration step, so one constant.">Two</li>
+        <li data-why="A general solution is a whole family of curves, and a constant is what distinguishes one curve from another. Without one there would be only a single solution, and a starting value could not be fitted.">None</li>
+      </ul>
+      <ol class="ladder"><li>How many times do you integrate?</li><li>Where does {m:c} first appear?</li></ol>
+      <div class="solution"><p>The method has one integration, {m:frac(d, dx)(I y)=I Q}, so the general solution has one constant, {m:c}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <div class="q" data-answers="4x" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:x frac(dy, dx)+2y=4x^2} for {m:x>0}. Write it as {m:frac(dy, dx)+frac(2, x) y=Q}. Find {m:Q}. Type it like <span class="typed">7x^3</span>.</p>
+      <ol class="ladder"><li>Divide every term by {m:x}.</li><li>{m:frac(4x^2, x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4x^2">The right-hand side was not divided by {m:x}. {m:frac(4x^2, x)=4x}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(4x^2, x)=4x}, so {m:Q=4x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing every term by {m:x}</li><li><b>A1</b> for {m:Q=4x}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that the integrating factor is {m:x^2}, and that {m:frac(d, dx)(x^2 y)=4x^3}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:int() frac(2, x) dx=2 ln x}.</li><li>Multiply the equation from part (a) by the integrating factor.</li></ol>
+      <div class="solution">
+        <p>{m:int() frac(2, x) dx=2 ln x}, so {m:I=e^(2 ln x)=e^(ln(x^2))=x^2}. Multiplying through, the left side is {m:frac(d, dx)(x^2 y)} and the right side is {m:x^2*4x=4x^3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int() frac(2, x) dx=2 ln x}</li><li><b>A1</b> for {m:I=x^2}, using {m:e^(ln f)=f}</li><li><b>A1</b> for {m:frac(d, dx)(x^2 y)=4x^3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="x^2+c/x^2;x^2+cx^(-2)" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the general solution. Type it like <span class="typed">3x+c/x</span>.</p>
+      <ol class="ladder"><li>Integrate both sides of {m:frac(d, dx)(x^2 y)=4x^3}.</li><li>Divide every term by {m:x^2}, including the {m:c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^2+c">The {m:c} was added after dividing. {m:x^2 y=x^4+c}, so {m:y=x^2+frac(c, x^2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^2 y=x^4+c}, so {m:y=x^2+frac(c, x^2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for integrating the right-hand side</li><li><b>A1</b> for {m:x^2 y=x^4+c}</li><li><b>A1</b> for dividing every term by {m:x^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="21/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] {m:y=6} when {m:x=1}. Find {m:y} when {m:x=2}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:6=1+c}.</li><li>Put {m:x=2} into {m:x^2+frac(c, x^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You added {m:c=5} without dividing by {m:x^2}. At {m:x=2} the term is {m:frac(5, 4)}, so {m:y=4+frac(5, 4)=frac(21, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:6=1+c}, so {m:c=5}. At {m:x=2}: {m:y=4+frac(5, 4)=frac(21, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding {m:c=5}</li><li><b>A1</b> for {m:y=frac(21, 4)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] A drug is infused so that its concentration {m:C} in the blood satisfies {m:frac(dC, dt)+0.4C=6}, with {m:C=0} when {m:t=0}. Show that {m:C=15(1-e^(-0.4t))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:I=e^(0.4t)}.</li><li>Integrate {m:6e^(0.4t)}, then use {m:C=0} when {m:t=0}.</li></ol>
+      <div class="solution">
+        <p>{m:I=e^(0.4t)}, so {m:frac(d, dt)(e^(0.4t) C)=6e^(0.4t)} and {m:e^(0.4t) C=15e^(0.4t)+c}. So {m:C=15+c e^(-0.4t)}. {m:C=0} at {m:t=0} gives {m:c=-15}, so {m:C=15(1-e^(-0.4t))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=e^(0.4t)} and {m:frac(d, dt)(e^(0.4t) C)=6e^(0.4t)}</li><li><b>M1</b> for integrating and dividing every term by {m:e^(0.4t)}</li><li><b>A1</b> for using {m:C=0} when {m:t=0} to get {m:c=-15}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12.970" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:C} when {m:t=5}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:0.4*5=2}.</li><li>{m:e^(-2)=0.1353}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.030">That is {m:15e^(-2)}, the amount still to go. {m:C=15-15e^(-2)=15-2.030=12.970}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:C=15(1-e^(-2))=15*0.8647=12.970}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:C=15(1-e^(-2))}</li><li><b>A1</b> for 12.970</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.291" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the time at which the concentration reaches 9, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:15(1-e^(-0.4t))=9}, so {m:e^(-0.4t)=1-frac(9, 15)}.</li><li>Take natural logarithms and divide by {m:-0.4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.916">That is {m:ln 2.5}. The equation is {m:-0.4t=ln 0.4=-ln 2.5}, so {m:t=frac(ln 2.5, 0.4)=2.291}: divide by 0.4.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:e^(-0.4t)=0.4}, so {m:-0.4t=ln 0.4} and {m:t=frac(ln 2.5, 0.4)=2.291}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-0.4t)=0.4}</li><li><b>M1</b> for taking natural logarithms</li><li><b>A1</b> for 2.291</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the value that {m:C} approaches as {m:t} grows. Type only the number.</p>
+      <ol class="ladder"><li>What happens to {m:e^(-0.4t)}?</li><li>Or put {m:frac(dC, dt)=0} in the equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the right-hand side. At the steady value {m:frac(dC, dt)=0}, so {m:0.4C=6} and {m:C=15}.</li>
+      </ul>
+      <div class="solution">
+        <p>As {m:t} grows, {m:e^(-0.4t)} tends to 0, so {m:C} tends to 15.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(-0.4t)} tending to 0</li><li><b>A1</b> for 15</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <div class="q" data-answers="e^(2x)" data-mode="exact" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:frac(dy, dx)+2y=3e^(-2x)}. Find the integrating factor. Type it like <span class="typed">e^(5x)</span>.</p>
+      <ol class="ladder"><li>{m:P=2}.</li><li>{m:int() 2 dx=2x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="e^(-2x)">That is the sign of the right-hand side. The integrating factor depends on {m:P=2}: {m:I=e^(int() 2 dx)=e^(2x)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:I=e^(int() 2 dx)=e^(2x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int() 2 dx=2x}</li><li><b>A1</b> for {m:I=e^(2x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that the general solution is {m:y=(3x+c)e^(-2x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:e^(2x)*3e^(-2x)=3}.</li><li>Integrate, add {m:c}, then divide everything by {m:e^(2x)}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(d, dx)(e^(2x) y)=3e^(2x) e^(-2x)=3}. Integrating, {m:e^(2x) y=3x+c}. Dividing by {m:e^(2x)}: {m:y=(3x+c)e^(-2x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying through and getting {m:frac(d, dx)(e^(2x) y)=3}</li><li><b>A1</b> for {m:e^(2x) y=3x+c}</li><li><b>A1</b> for dividing the whole of the right-hand side by {m:e^(2x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.541" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:y=1} when {m:x=0}. Find {m:y} when {m:x=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:1=(0+c)e^0}.</li><li>{m:y(1)=(3+c)e^(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.406">The {m:c} was kept apart from the exponential, as {m:3x e^(-2x)+c}. In {m:y=(3x+c)e^(-2x)} the {m:c} is multiplied by {m:e^(-2x)} too, so {m:y(1)=4e^(-2)=0.541}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:c=1}, so {m:y=(3x+1)e^(-2x)}. At {m:x=1}: {m:y=4e^(-2)=0.541}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:c=1}</li><li><b>A1</b> for 0.541</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The curve {m:y=(3x+1)e^(-2x)} has a stationary point. Find its {m:x}-coordinate. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>At a stationary point {m:frac(dy, dx)=0}.</li><li>Put {m:frac(dy, dx)=0} in the equation: {m:2y=3e^(-2x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3">You lost the 2 from the equation. With {m:frac(dy, dx)=0} the equation is {m:2y=3e^(-2x)}, and keeping the 2 gives {m:2(3x+1)=3}, so {m:x=frac(1, 6)}. Without the 2, {m:3x+1=3} gives {m:x=frac(2, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=0} gives {m:2y=3e^(-2x)}, so {m:2(3x+1)=3}, which is {m:6x+2=3}, and {m:x=frac(1, 6)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=0} in the equation, or differentiating {m:y}</li><li><b>M1</b> for {m:2(3x+1)=3}</li><li><b>A1</b> for {m:x=frac(1, 6)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the left side becomes a derivative.</b> {m:I} is chosen so that {m:frac(dI, dx)=P I}. Then {m:frac(d, dx)(I y)=I frac(dy, dx)+P I y}, which is {m:I} times the left side of the equation. Multiplying by {m:I} turns the left side into the derivative of one product, and one integration undoes it.</li>
+      <li><b>Why the integrating factor is an exponential.</b> The condition {m:frac(dI, dx)=P I} is itself a separable equation, and its solution is {m:I=e^(int() P dx)}. Any constant multiple of it also works, which is why no constant is needed.</li>
+      <li><b>Why the equation has to be in standard form.</b> The product rule gives {m:I frac(dy, dx)} with {m:frac(dy, dx)} on its own. If the coefficient of {m:frac(dy, dx)} is not 1, {m:P} is not the coefficient of {m:y} that the method needs, and {m:Q} would be on the wrong scale.</li>
+      <li><b>Why the constant is divided too.</b> {m:c} is added before the last step, which is to divide everything by {m:I}. The constant is part of the right-hand side of the line for {m:I y}, so it is divided with the rest. That is why a solution such as {m:y=2+c e^(-2x)} has the exponential beside {m:c}.</li>
+      <li><b>Why the solutions settle down.</b> For {m:frac(dy, dx)+k y=a} with {m:k>0} the term {m:c e^(-kx)} tends to 0, so every solution approaches {m:frac(a, k)}. It is where the input and the loss balance.</li>
+      <li><b>Why only linear equations.</b> In {m:frac(dy, dx)+y^2=x} there is no function {m:I} of {m:x} alone that turns the left side into a derivative of a product, because {m:y^2} does not match the product rule.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Reading {m:P} before the coefficient of {m:frac(dy, dx)} is 1: {m:2 frac(dy, dx)+6y} has {m:P=3}, not 6.</li>
+      <li>Dividing {m:P} but not {m:Q}, or the other way round: every term is divided, including the right-hand side.</li>
+      <li>Losing the sign of {m:P} when moving a term across the equals sign.</li>
+      <li>Adding a constant when integrating {m:P}: it is not needed, and {m:e^(2x+k)} is not {m:e^(2x)+k}.</li>
+      <li>Leaving {m:e^(ln x)} unsimplified, or reading {m:e^(-ln x)} as {m:x} or {m:-x}: it is {m:frac(1, x)}.</li>
+      <li>Adding {m:+c} after dividing by {m:I}: the {m:c} belongs on the right-hand side before dividing, and is divided too.</li>
+      <li>Forgetting that {m:e^0=1} when putting a starting value in at {m:x=0}.</li>
+      <li>Forgetting the integration by parts when {m:I Q} is a product such as {m:x e^(2x)}.</li>
+      <li>Using the method on an equation that is not linear, such as one with {m:y^2}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="integrating-factor">
+      <li><label><input type="checkbox"> rearrange a first-order linear equation into {m:frac(dy, dx)+P y=Q}, dividing every term by the coefficient of {m:frac(dy, dx)} and keeping the sign of {m:P}</label></li>
+      <li><label><input type="checkbox"> find the integrating factor {m:e^(int() P dx)}, with no constant, and simplify {m:e^(ln f)} to {m:f}</label></li>
+      <li><label><input type="checkbox"> multiply through, recognise the left side as {m:frac(d, dx)(I y)}, and check it with the product rule</label></li>
+      <li><label><input type="checkbox"> integrate both sides, put the {m:+c} on the right, and divide everything, including {m:c}, by {m:I}</label></li>
+      <li><label><input type="checkbox"> find a particular solution from a starting value, and say what the solution settles down to</label></li>
+      <li><label><input type="checkbox"> set up and solve a first-order model, such as cooling, an infusion or a mixing tank, and interpret the steady value</label></li>
+      <li><label><input type="checkbox"> prove that the left side becomes {m:frac(d, dx)(I y)}, and test a claimed solution by differentiating it</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
