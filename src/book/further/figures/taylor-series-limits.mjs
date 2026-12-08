@@ -26,7 +26,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'taylor-series-limits-ln',
       title: 'The graph of y equals ln x with its Taylor polynomials of degree 1 and degree 3 about x equals 1',
-      desc: 'A graph with x from minus a half to 3 and y from minus 2.5 to 1.5. The solid curve y equals ln x rises through the dot at 1, 0 and flattens out to the right. The dotted straight line, the degree 1 polynomial, touches it at that dot and then falls below it on the left and rises above it on the right. The dashed curve, the degree 3 polynomial, hugs the solid curve closely on both sides of the dot, and only parts from it further away, where it drops below it on the left and rises above it on the right.',
+      desc: 'A graph with x from minus a half to 3 and y from minus 2.5 to 1.5. The solid curve y equals ln x rises through the dot at 1, 0 and flattens out to the right, bending downwards all the way. The dotted straight line, the degree 1 polynomial, touches the curve at that dot and lies above it everywhere else. The dashed curve, the degree 3 polynomial, also touches the curve at the dot and stays very close to it on both sides, but it too lies above the solid curve on both sides, and the gap grows the further away from the dot you look, most of all on the left where the solid curve falls steeply.',
     });
   },
 };

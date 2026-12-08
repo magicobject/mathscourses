@@ -248,6 +248,7 @@
     <p>A Taylor series is a polynomial copy of a function near {m:a}, and a polynomial is quick to calculate. To estimate {m:f(x)}, choose a point {m:a} near {m:x} where {m:f} and its derivatives have values that are quick to find, build the series about {m:a}, and put in {m:x}. The closer {m:x} is to {m:a}, the better the estimate, and each extra term improves it. The number {m:h=x-a} is small, so {m:h^2}, {m:h^3} and the later powers shrink quickly.</p>
     <div class="key">
       <p><b>Key idea:</b> to estimate {m:f(x)}, pick {m:a} near {m:x} with values that are quick to find, find {m:h=x-a}, and use {m:f(a)+f'(a)h+frac(f''(a), 2!)h^2+"..."}. The first term you leave out gives a rough idea of the size of the error. The error is smaller when {m:h} is smaller and when more terms are used.</p>
+      <p>A series gives estimates only inside its range of validity. The series of {m:ln x} about {m:x=1} works for {m:x} above 0 and up to 2 (including 2), the series of {m:sqrt(x)} about {m:x=4} works for {m:x} between 0 and 8, and the series of {m:frac(1, x)} about {m:x=1} works for {m:x} between 0 and 2, that is, when {m:h} is less than 1 in size. Outside the range the terms grow and the estimate fails.</p>
     </div>
     <p>A known series can save the differentiating. For {m:ln x} about {m:x=2}, write {m:x=2+h}, so {m:ln x=ln(2+h)=ln 2+ln(1+frac(h, 2))}, and use the series of {m:ln(1+u)} with {m:u=frac(h, 2)}. The series is true while {m:abs(u)<1}, so {m:abs(h)<2}.</p>
     <div class="worked">
@@ -277,7 +278,7 @@
         <li>{m:h=0.2}. The terms are {m:0.2} and {m:-frac(0.04, 2)=-0.02}, so the estimate is {m:0.18}.</li>
         <li>The first term left out is {m:frac(h^3, 3)=frac(0.008, 3)=0.002667}.</li>
       </ol>
-      <p>So the estimate is about {m:0.0027} too low. A calculator gives {m:ln 1.2=0.18232"..."}. The true error is {m:0.0023}, which is the same size as the first omitted term, as expected.</p>
+      <p>So the estimate is about {m:0.0027} too low. A calculator gives {m:ln 1.2=0.18232"..."}. The true error is {m:0.0023}, which is close to the first omitted term, as expected.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a power just off a whole number</h3>
@@ -373,7 +374,7 @@
       <ul class="options">
         <li data-correct>Roughly how big the error is</li>
         <li data-why="The omitted term is only a rough guide to the size of the error. It cannot give the exact error, because all of the later terms, such as the one in h to the fourth, are left out as well.">The exact size of the error, to as many places as you like</li>
-        <li data-why="The omitted term says nothing about the first term. It tells you about the error in the estimate, which is the part of the true value that the used terms leave out.">How large the first term of the series is, and so the second</li>
+        <li data-why="The omitted term says nothing about the first term. It tells you about the error in the estimate, which is the part of the true value that the used terms leave out.">How large the first term of the series is</li>
       </ul>
       <ol class="ladder"><li>The series continues for ever, and you have stopped.</li><li>What is left out is the error.</li></ol>
       <div class="solution"><p>The error is the sum of all the terms left out. When {m:h} is small the first of them is much bigger than the rest, so it is a good rough measure of the error.</p></div>
@@ -526,7 +527,7 @@
       <div class="solution"><p>{m:e^x-cos x-x=(1+x+frac(x^2, 2))-(1-frac(x^2, 2))-x+"..."=x^2+"..."}, so the fraction tends to 1.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">What happens to {m:frac(e^x-1-x, x^3)} as {m:x} tends to 0?</p>
+      <p class="qtext">What happens to {m:frac(e^x-1-x, x^3)} as {m:x} tends to 0 from above?</p>
       <ul class="options">
         <li data-correct>It grows without bound</li>
         <li data-why="The value one over six is what you would get from the x cubed term of the series. But the numerator starts at x squared, so after dividing by x cubed there is still a term in one over x.">It tends to one over six</li>
@@ -663,14 +664,14 @@
       </ul>
       <div class="solution"><p>{m:frac(8x, 2x-5)} is still {m:frac(infinity, infinity)}. Differentiate again: {m:frac(8, 2)=4}.</p></div>
     </div>
-    <div class="q" data-answers="1/6" data-mode="value">
-      <p class="qtext">Find {m:lim(x -> 0) frac(x-sin x, x^3)} by l&rsquo;H&ocirc;pital&rsquo;s rule. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>First use: {m:frac(1-cos x, 3x^2)}, which is still {m:frac(0, 0)}.</li><li>Second use: {m:frac(sin x, 6x)}. A third use is needed.</li></ol>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">Find {m:lim(x -> 0) frac(e^x-e^(-x)-2x, x^3)} by l&rsquo;H&ocirc;pital&rsquo;s rule. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>First use: {m:frac(e^x+e^(-x)-2, 3x^2)}, which is still {m:frac(0, 0)}.</li><li>Second use: {m:frac(e^x-e^(-x), 6x)}. A third use is needed.</li></ol>
       <ul class="wrong">
-        <li data-if="0">You stopped when the numerator became {m:1-cos 0=0}. The denominator is also 0, so the rule must be used again. After three uses the fraction is {m:frac(cos x, 6)}, which tends to {m:frac(1, 6)}.</li>
-        <li data-if="1/3">You took the second derivative of {m:x^3} to be {m:3x}, not {m:6x}. The second step is {m:frac(sin x, 6x)}, and the third is {m:frac(cos x, 6)}, so the limit is {m:frac(1, 6)}, not {m:frac(1, 3)}.</li>
+        <li data-if="0">You stopped when the numerator became {m:e^0+e^0-2=0}. The denominator is also 0, so the rule must be used again. After three uses the fraction is {m:frac(e^x+e^(-x), 6)}, which tends to {m:frac(2, 6)=frac(1, 3)}.</li>
+        <li data-if="2/3">You took the derivative of {m:3x^2} to be {m:3x}, not {m:6x}. The second step is {m:frac(e^x-e^(-x), 6x)}, and the third is {m:frac(e^x+e^(-x), 6)}, so the limit is {m:frac(1, 3)}, not {m:frac(2, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(x-sin x, x^3)} becomes {m:frac(1-cos x, 3x^2)}, then {m:frac(sin x, 6x)}, then {m:frac(cos x, 6)}, which tends to {m:frac(1, 6)}.</p></div>
+      <div class="solution"><p>{m:frac(e^x-e^(-x)-2x, x^3)} becomes {m:frac(e^x+e^(-x)-2, 3x^2)}, then {m:frac(e^x-e^(-x), 6x)}, then {m:frac(e^x+e^(-x), 6)}, which tends to {m:frac(2, 6)=frac(1, 3)}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Find {m:lim(x -> 1) frac(x^4-1, ln x)}. Type only the number.</p>
@@ -818,13 +819,13 @@
       </ul>
       <div class="solution"><p>{m:0.01*ln 0.01=0.01*(-4.60517)=-0.0460517}, which is {m:-0.046} to 3 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">Find {m:lim(x -> "0+") x^(3x)}. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:x^(3x)=e^(3x ln x)}.</li><li>What does {m:3x ln x} tend to?</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find {m:lim(x -> "0+") (x^(2x)+2)}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x^(2x)=e^(2x ln x)}.</li><li>What does {m:2x ln x} tend to?</li></ol>
       <ul class="wrong">
-        <li data-if="0">You said {m:0^0=0}. The form {m:0^0} is indeterminate. Here the exponent {m:3x ln x} tends to 0, so the power tends to {m:e^0=1}, not 0.</li>
+        <li data-if="2">You said {m:0^0=0}, so the power looked like 0 and the limit like {m:0+2=2}. The form {m:0^0} is indeterminate. Here the exponent {m:2x ln x} tends to 0, so {m:x^(2x)} tends to {m:e^0=1}, and the limit is {m:1+2=3}, not 2.</li>
       </ul>
-      <div class="solution"><p>{m:x^(3x)=e^(3x ln x)}, and {m:3x ln x} tends to 0, so the limit is {m:e^0=1}.</p></div>
+      <div class="solution"><p>{m:x^(2x)=e^(2x ln x)}, and {m:2x ln x} tends to 0, so {m:x^(2x)} tends to {m:e^0=1}. The limit is {m:1+2=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these does <em>not</em> tend to 0 as {m:x} tends to infinity?</p>
@@ -841,7 +842,7 @@
       <ul class="options">
         <li data-correct>{m:frac(ln x, x^(-2))}</li>
         <li data-why="This divides the logarithm by x squared, which is a different function. Dividing by a power is not the same as multiplying by it. To multiply by x squared, divide by x to the minus 2.">{m:frac(ln x, x^2)}</li>
-        <li data-why="This divides x to the minus 2 by the logarithm, which is a different function. The logarithm is a factor of the product, so it can only be moved into the numerator.">{m:frac(x^(-2), ln x)}</li>
+        <li data-why="This is one over x squared times the logarithm, the reciprocal of the product, so it is a different function.">{m:frac(x^(-2), ln x)}</li>
       </ul>
       <ol class="ladder"><li>Dividing by {m:x^(-2)} is the same as multiplying by what?</li><li>Check by putting in {m:x=0.5}.</li></ol>
       <div class="solution"><p>{m:frac(1, x^(-2))=x^2}, so {m:frac(ln x, x^(-2))=x^2 ln x}. Both parts tend to infinity in size.</p></div>
@@ -881,7 +882,7 @@
       <p class="qtext">[4 marks] Show that, for every positive whole number {m:n}, {m:lim(x -> infinity) x^n e^(-x)=0}, by using l&rsquo;H&ocirc;pital&rsquo;s rule. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write {m:x^n e^(-x)=frac(x^n, e^x)}.</li><li>Differentiate once, then look for the pattern.</li></ol>
       <div class="solution">
-        <p>{m:frac(x^n, e^x)} is {m:frac(infinity, infinity)}. Differentiating once gives {m:frac(n x^(n-1), e^x)}, which is still {m:frac(infinity, infinity)} if {m:n>=2}. After {m:r} uses the fraction is {m:frac(n(n-1)"..."(n-r+1)x^(n-r), e^x)}. After {m:n} uses it is {m:frac(n! , e^x)}, which tends to 0 because {m:e^x} tends to infinity.</p>
+        <p>{m:frac(x^n, e^x)} is {m:frac(infinity, infinity)}. Differentiating once gives {m:frac(n x^(n-1), e^x)}, which is still {m:frac(infinity, infinity)} if {m:n>=2}. After {m:j} uses the fraction is {m:frac(n(n-1)"..."(n-j+1)x^(n-j), e^x)}. After {m:n} uses it is {m:frac(n! , e^x)}, which tends to 0 because {m:e^x} tends to infinity.</p>
         <ul class="markscheme"><li><b>B1</b> for writing {m:x^n e^(-x)=frac(x^n, e^x)} and the form {m:frac(infinity, infinity)}</li><li><b>M1</b> for differentiating once to get {m:frac(n x^(n-1), e^x)}</li><li><b>M1</b> for the pattern, so that after {m:n} uses the numerator is the constant {m:n! }</li><li><b>A1</b> for {m:frac(n! , e^x)} tending to 0</li></ul>
       </div>
     </div>
@@ -907,7 +908,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: a constant that makes a limit exist</h3>
-      <p>Find the number {m:m} so that {m:lim(x -> 0) frac(cos x-1+m x^2, x^4)} is a finite number, and find that number.</p>
+      <p>Find the number {m:m} so that {m:lim(x -> 0) frac(cos x-1+m x^2, x^4)} is a finite number, and find the value of the limit.</p>
       <ol class="steps">
         <li>{m:cos x-1=-frac(x^2, 2)+frac(x^4, 24)-"..."}, so the numerator is {m:(m-frac(1, 2))x^2+frac(x^4, 24)-"..."}.</li>
         <li>Dividing by {m:x^4} leaves {m:frac(m-1/2, x^2)+frac(1, 24)-"..."}. The first term grows without bound unless {m:m-frac(1, 2)=0}, so {m:m=frac(1, 2)}.</li>
@@ -951,7 +952,7 @@
       <p class="qtext">Find the number {m:p} for which {m:lim(x -> 0) frac(sin 3x-p x, x^3)} is a finite number. Type only the number.</p>
       <ol class="ladder"><li>{m:sin 3x=3x-frac((3x)^3, 6)+"..."}.</li><li>The term in {m:x} must cancel, or the fraction has a term in {m:frac(1, x^2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You used the series of {m:sin x}, which starts {m:x}. The series of {m:sin 3x} starts {m:3x}, so the term in {m:x} cancels only if {m:p=3}.</li>
+        <li data-if="1">You used the series of {m:sin x}, which starts {m:x}, so you got {m:p=1}. The series of {m:sin 3x} starts {m:3x}, so the term in {m:x} cancels only if {m:p=3}.</li>
       </ul>
       <div class="solution"><p>{m:sin 3x-p x=(3-p)x-frac(9x^3, 2)+"..."}. For a finite limit the {m:x} term must go, so {m:p=3}.</p></div>
     </div>
@@ -969,7 +970,7 @@
       <ul class="options">
         <li data-correct>{m:r! c_r}</li>
         <li data-why="This divides by the factorial when it should multiply. The coefficient is the derivative divided by the factorial, so the derivative is the coefficient times the factorial.">{m:frac(c_r, r! )}</li>
-        <li data-why="This leaves out the factorial. The coefficient is the derivative divided by r factorial, so the derivative is r factorial times the coefficient, which is bigger than the coefficient.">{m:c_r}</li>
+        <li data-why="This leaves out the factorial. The coefficient is the derivative divided by r factorial, so the derivative is r factorial times the coefficient.">{m:c_r}</li>
       </ul>
       <ol class="ladder"><li>The coefficient is {m:c_r=frac(f^((r))(a), r! )}.</li><li>Rearrange for {m:f^((r))(a)}.</li></ol>
       <div class="solution"><p>{m:c_r=frac(f^((r))(a), r! )}, so {m:f^((r))(a)=r! c_r}.</p></div>
@@ -1024,8 +1025,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> {m:x^2} grows without bound and {m:e^(-x)} is always positive, so {m:lim(x -> infinity) x^2 e^(-x)=infinity}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The exponential shrinks faster than x squared grows, so it tends to 0</li>
-        <li data-why="Infinity times zero is not a number that can be fixed in advance. It can be anything, which is why it is called indeterminate. Here the product tends to zero, not one.">Infinity times zero is always 1, so the product tends to 1 in the end</li>
+        <li data-correct>The exponential shrinks faster than x squared grows, so the product tends to 0</li>
+        <li data-why="The two factors do not cancel each other. What matters is which one wins. The exponential shrinks faster than any power of x grows, so the product tends to zero, not one.">The growth of x squared and the shrinking of the exponential cancel, so the product tends to 1 in the end</li>
         <li data-why="The exponential does tend to zero as x grows, because it is one over e to the x. The fault is in thinking that a positive factor that is getting tiny cannot win against a power.">The exponential e to the minus x does not tend to 0 as x grows large</li>
       </ul>
       <ol class="ladder"><li>Write the product as {m:frac(x^2, e^x)}.</li><li>Which grows faster, {m:x^2} or {m:e^x}?</li></ol>
@@ -1101,19 +1102,19 @@
       <p class="qtext">Find {m:lim(x -> 1) frac(x^2-1-2 ln x, (x-1)^2)}. Use {m:h=x-1}. Type only the number.</p>
       <ol class="ladder"><li>{m:x^2-1=2h+h^2} and {m:ln x=h-frac(h^2, 2)+"..."}.</li><li>The terms in {m:h} cancel.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You used {m:ln x=h} only. The next term, {m:-frac(h^2, 2)}, gives {m:+h^2} in the numerator after the minus sign and the 2. The numerator is {m:2h^2+"..."}, so the limit is 2, not 1.</li>
+        <li data-if="1">With {m:ln x=h} only, the numerator is {m:(2h+h^2)-2h=h^2}, which gives 1. The {m:h^2} term of {m:ln x}, {m:-frac(h^2, 2)}, adds another {m:h^2}, so the numerator is {m:2h^2} and the limit is 2.</li>
       </ul>
       <div class="solution"><p>{m:2h+h^2-2h+h^2-"..."=2h^2-"..."}, so the fraction tends to {m:frac(2h^2, h^2)=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these limits is <em>not</em> 0?</p>
       <ul class="options">
-        <li data-correct>{m:lim(x -> 0) frac(1-cos x, x^2)}</li>
+        <li data-correct>{m:lim(x -> 0) frac(tan x, 2x)}</li>
         <li data-why="This one is zero. It is infinity over infinity, and using the rule twice leaves two over e to the x, which tends to zero.">{m:lim(x -> infinity) frac(x^2, e^x)}</li>
-        <li data-why="This one is zero. It is minus infinity over infinity, and the rule gives minus x squared over 2, which tends to zero.">{m:lim(x -> "0+") frac(ln x, x^(-2))}</li>
+        <li data-why="This one is zero. It is infinity over infinity, and the rule gives five over x, which tends to zero.">{m:lim(x -> infinity) frac(5 ln x, x)}</li>
       </ul>
-      <ol class="ladder"><li>Which of the three is in the form {m:frac(0, 0)}?</li><li>Use the series of {m:cos x}.</li></ol>
-      <div class="solution"><p>{m:frac(1-cos x, x^2)=frac(1, 2)-frac(x^2, 24)+"..."}, which tends to {m:frac(1, 2)}. The other two are 0.</p></div>
+      <ol class="ladder"><li>Which of the three is in the form {m:frac(0, 0)}?</li><li>Use the series of {m:tan x}.</li></ol>
+      <div class="solution"><p>{m:frac(tan x, 2x)=frac(x+"...", 2x)=frac(1, 2)+"..."}, which tends to {m:frac(1, 2)}. The other two are 0.</p></div>
     </div>
   </div>
 </section>
@@ -1148,16 +1149,16 @@
         <ul class="markscheme"><li><b>M1</b> for {m:f''(x)=-frac(2, 9)x^(-5/3)}</li><li><b>A1</b> for {m:f''(8)=-frac(1, 144)}</li><li><b>A1</b> for dividing by {m:2!} to get {m:-frac(1, 288)}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2.0328" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Use the series up to the term in {m:(x-8)^2} to estimate {m:8.4^(1/3)}. Give your answer to 4 decimal places.</p>
-      <ol class="ladder"><li>{m:h=0.4}, and the series starts {m:2+frac(h, 12)-frac(h^2, 288)}.</li><li>{m:frac(0.4, 12)=0.033333} and {m:frac(0.16, 288)=0.000556}.</li></ol>
+    <div class="q" data-answers="2.095" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Use the series up to the term in {m:(x-8)^2} to estimate {m:9.2^(1/3)}. Give your answer to 4 decimal places.</p>
+      <ol class="ladder"><li>{m:h=1.2}, and the series starts {m:2+frac(h, 12)-frac(h^2, 288)}.</li><li>{m:frac(1.2, 12)=0.1} and {m:frac(1.44, 288)=0.005}.</li></ol>
       <ul class="wrong">
-        <li data-if="2.0333">You stopped after the linear term, {m:2+0.033333=2.0333}. The next term, {m:-0.000556}, brings the estimate to {m:2.0328}.</li>
-        <li data-if="2.0339">You added the {m:(x-8)^2} term, {m:+0.000556}, instead of subtracting it. Its coefficient is negative, so the estimate is {m:2+0.033333-0.000556=2.0328}, not 2.0339.</li>
+        <li data-if="2.1">You stopped after the linear term, {m:2+0.1=2.1}. The next term, {m:-0.005}, brings the estimate to {m:2.095}.</li>
+        <li data-if="2.105">You added the {m:(x-8)^2} term, {m:+0.005}, instead of subtracting it. Its coefficient is negative, so the estimate is {m:2+0.1-0.005=2.095}, not 2.105.</li>
       </ul>
       <div class="solution">
-        <p>{m:2+0.033333-0.000556=2.032778}, which is 2.0328 to 4 decimal places.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:2+frac(0.4, 12)-frac(0.4^2, 288)}</li><li><b>A1</b> for 2.0328</li></ul>
+        <p>{m:2+0.1-0.005=2.095}, which is 2.0950 to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2+frac(1.2, 12)-frac(1.2^2, 288)}</li><li><b>A1</b> for 2.095</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -1207,11 +1208,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:lim(x -> 0) frac(sin x-x cos x, x^3)=frac(1, 3)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Multiply the series of {m:cos x} by {m:x}.</li><li>Subtract from the series of {m:sin x}.</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:lim(x -> 0) frac(tan x-sin x, x^3)=frac(1, 2)}. Use {m:tan x=x+frac(x^3, 3)+"..."}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the series of {m:sin x} up to {m:x^3}.</li><li>Subtract the series, then divide by {m:x^3}.</li></ol>
       <div class="solution">
-        <p>{m:x cos x=x-frac(x^3, 2)+"..."} and {m:sin x=x-frac(x^3, 6)+"..."}. So {m:sin x-x cos x=(frac(1, 2)-frac(1, 6))x^3+"..."=frac(x^3, 3)+"..."}. Dividing by {m:x^3} gives {m:frac(1, 3)+"..."}, which tends to {m:frac(1, 3)}.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:x cos x=x-frac(x^3, 2)+"..."}</li><li><b>M1</b> for subtracting the series to get {m:frac(x^3, 3)+"..."}</li><li><b>A1</b> for dividing by {m:x^3} and concluding that the limit is {m:frac(1, 3)}</li></ul>
+        <p>{m:tan x=x+frac(x^3, 3)+"..."} and {m:sin x=x-frac(x^3, 6)+"..."}. So {m:tan x-sin x=(frac(1, 3)+frac(1, 6))x^3+"..."=frac(x^3, 2)+"..."}. Dividing by {m:x^3} gives {m:frac(1, 2)+"..."}, which tends to {m:frac(1, 2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:sin x=x-frac(x^3, 6)+"..."}</li><li><b>M1</b> for subtracting the series to get {m:frac(x^3, 2)+"..."}</li><li><b>A1</b> for dividing by {m:x^3} and concluding that the limit is {m:frac(1, 2)}</li></ul>
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
@@ -1240,15 +1241,16 @@
         <ul class="markscheme"><li><b>M1</b> for {m:frac(2 sin 2x, sin x+x cos x)} and noting the form is still {m:frac(0, 0)}</li><li><b>M1</b> for {m:frac(4cos 2x, 2cos x-x sin x)}</li><li><b>A1</b> for 2</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="4" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Find {m:lim(x -> infinity) frac(4x^2+ln x, x^2+e^(-x))}. Type only the number.</p>
-      <ol class="ladder"><li>Divide the numerator and the denominator by {m:x^2}.</li><li>{m:frac(ln x, x^2)} and {m:frac(e^(-x), x^2)} tend to 0.</li></ol>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:lim(x -> infinity) frac(6x+e^(-x), 2x+ln x)}. Type only the number.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator by {m:x}.</li><li>{m:frac(e^(-x), x)} and {m:frac(ln x, x)} tend to 0.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You counted {m:ln x} as another term in {m:x^2}, so you added 1 to the 4 to get 5. A logarithm grows far more slowly than {m:x^2}, so it drops out, and the limit is {m:frac(4, 1)=4}.</li>
+        <li data-if="2">You counted {m:ln x} as another term in {m:x}, so the denominator looked like {m:3x} and you got {m:frac(6, 3)=2}. A logarithm grows far more slowly than {m:x}, so it drops out, and the limit is {m:frac(6, 2)=3}.</li>
+        <li data-if="6">You left out the 2 in the denominator, giving {m:frac(6, 1)=6}. The denominator is about {m:2x}, so the limit is {m:frac(6, 2)=3}, not 6.</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(4+frac(ln x, x^2), 1+frac(e^(-x), x^2))} tends to {m:frac(4+0, 1+0)=4}.</p>
-        <ul class="markscheme"><li><b>M1</b> for dividing by {m:x^2}, or an equivalent method</li><li><b>A1</b> for 4</li></ul>
+        <p>{m:frac(6+frac(e^(-x), x), 2+frac(ln x, x))} tends to {m:frac(6+0, 2+0)=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing by {m:x}, or an equivalent method</li><li><b>A1</b> for 3</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -1278,7 +1280,7 @@
       <ol class="ladder"><li>{m:f'''(x)=-6(1+x)^(-4)}.</li><li>Put {m:x=1}, then divide by {m:3!}.</li></ol>
       <ul class="wrong">
         <li data-if="-3/8">You did not divide by {m:3!}. {m:f'''(1)=-frac(6, 16)=-frac(3, 8)}, so the coefficient is {m:frac(-3/8, 6)=-frac(1, 16)}, not {m:-frac(3, 8)}.</li>
-        <li data-if="1/16">The sign is lost. The odd derivatives alternate in sign, and {m:f'''(x)=-6(1+x)^(-4)} is negative, so the coefficient is {m:-frac(1, 16)}, not {m:frac(1, 16)}.</li>
+        <li data-if="1/16">The sign is lost. {m:f'''(x)=-6(1+x)^(-4)} is negative at {m:x=1}, so the coefficient is {m:-frac(1, 16)}, not {m:frac(1, 16)}.</li>
       </ul>
       <div class="solution">
         <p>{m:f''(x)=2(1+x)^(-3)} and {m:f'''(x)=-6(1+x)^(-4)}. So {m:f'''(1)=-frac(6, 16)=-frac(3, 8)}, and the coefficient is {m:frac(-3/8, 3!)=-frac(1, 16)}.</p>

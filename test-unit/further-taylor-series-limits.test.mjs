@@ -198,14 +198,14 @@ const CHECKS = [
   { where: [HEADINGS.lHopital, 'frac(x^2-4, x^2-x-2)}'], truth: () => limitAt((x) => (x * x - 4) / (x * x - x - 2), 2), slips: { 1: () => (2 * 2) / (2 * 2) } },
   { where: [HEADINGS.lHopital, 'frac(1-cos 4x, x^2)}'], truth: () => limitAt((x) => (1 - cos(4 * x)) / (x * x), 0), slips: { 16: () => (16 * cos(0)) / 1, 2: () => (4 * cos(0)) / 2 } },
   { where: [HEADINGS.lHopital, 'frac(4x^2+3, x^2-5x)}'], truth: () => limitAtInfinity((x) => (4 * x * x + 3) / (x * x - 5 * x), [1e6, 1e9]), slips: { 8: () => limitAtInfinity((x) => (8 * x) / (x - 5), [1e6, 1e9]) } },
-  { where: [HEADINGS.lHopital, 'frac(x-sin x, x^3)} by'], truth: () => limitAt((x) => (x - sin(x)) / x ** 3, 0), slips: { 0: () => 1 - cos(0), '1/3': () => limitAt((x) => sin(x) / (3 * x), 0) } },
+  { where: [HEADINGS.lHopital, 'frac(e^x-e^(-x)-2x, x^3)} by'], truth: () => limitAt((x) => (exp(x) - exp(-x) - 2 * x) / x ** 3, 0), slips: { 0: () => exp(0) + exp(-0) - 2, '2/3': () => limitAt((x) => (exp(x) + exp(-x)) / 3, 0) } },
   { where: [HEADINGS.lHopital, 'frac(x^4-1, ln x)}'], truth: () => limitAt((x) => (x ** 4 - 1) / ln(x), 1), slips: { '1/4': () => limitAt((x) => ln(x) / (x ** 4 - 1), 1), 0: () => 1 ** 4 - 1 } },
   // ---- lesson 5: powers, logarithms and exponentials ----
   { where: [HEADINGS.powers, 'frac(5x^2+3 ln x, x^2+e^(-x))}'], truth: () => limitAtInfinity((x) => (5 * x * x + 3 * ln(x)) / (x * x + exp(-x)), [1e4, 1e8]), slips: { 8: () => 5 + 3 } },
   { where: [HEADINGS.powers, 'frac(2x ln x+3, x ln x+1)}'], truth: () => limitFromAbove((x) => (2 * x * ln(x) + 3) / (x * ln(x) + 1)), slips: { '5/2': () => (2 + 3) / (1 + 1), 2: () => 2 } },
   { where: [HEADINGS.powers, 'frac(3e^x+x^5, e^x-2x)}'], truth: () => limitAtInfinity((x) => (3 * exp(x) + x ** 5) / (exp(x) - 2 * x), [40, 60]), slips: { '-3': () => 3 / (1 - 2) } },
   { where: [HEADINGS.powers, 'Work out {m:x ln x} when'], truth: () => 0.01 * ln(0.01), slips: { 0.046: () => -0.01 * ln(0.01), '-4.605': () => ln(0.01) } },
-  { where: [HEADINGS.powers, 'x^(3x)}'], truth: () => limitFromAbove((x) => x ** (3 * x)), slips: { 0: () => 0 } },
+  { where: [HEADINGS.powers, 'x^(2x)+2)}'], truth: () => limitFromAbove((x) => x ** (2 * x) + 2), slips: { 2: () => 0 + 2 } },
   // ---- flip it ----
   { where: [HEADINGS.flipIt, 'begins {m:4-2(x-1)+5(x-1)^2'], truth: () => derivativeOf((x) => 4 - 2 * (x - 1) + 5 * (x - 1) ** 2, 1, 2), slips: { 5: () => coefficientOf((x) => 4 - 2 * (x - 1) + 5 * (x - 1) ** 2, 1, 2) } },
   {
@@ -236,13 +236,13 @@ const CHECKS = [
   // ---- exam style ----
   { where: [HEADINGS.exam, "Find {m:f'(8)}"], truth: () => coefficientOf(cbrt, 8, 1), slips: { '1/6': () => (1 / 3) * (1 / 2), '1/3': () => 1 / 3 } },
   { where: [HEADINGS.exam, 'coefficient of {m:(x-8)^2} in the series'], truth: () => coefficientOf(cbrt, 8, 2), slips: { '-1/144': () => derivativeOf(cbrt, 8, 2), '1/288': () => -coefficientOf(cbrt, 8, 2) } },
-  { where: [HEADINGS.exam, 'to estimate {m:8.4^(1/3)}'], truth: () => cubeRootSeriesAbout8(2, 0.4), slips: { 2.0333: () => cubeRootSeriesAbout8(1, 0.4), 2.0339: () => coefficientOf(cbrt, 8, 0) + coefficientOf(cbrt, 8, 1) * 0.4 - coefficientOf(cbrt, 8, 2) * 0.4 ** 2 } },
+  { where: [HEADINGS.exam, 'to estimate {m:9.2^(1/3)}'], truth: () => cubeRootSeriesAbout8(2, 1.2), slips: { 2.1: () => cubeRootSeriesAbout8(1, 1.2), 2.105: () => cubeRootSeriesAbout8(1, 1.2) - coefficientOf(cbrt, 8, 2) * 1.2 ** 2 } },
   { where: [HEADINGS.exam, 'coefficient of {m:x^3} in the series of {m:e^(2x)}'], truth: () => coefficientOf(exponentialOfTwoX, 0, 3), slips: { 8: () => 2 ** 3, '1/3': () => 2 / factorial(3) } },
   { where: [HEADINGS.exam, 'frac(e^(2x)-1-2x, x^2)}'], truth: () => limitAt((x) => (exp(2 * x) - 1 - 2 * x) / (x * x), 0), slips: { 4: () => 2 ** 2, '1/2': () => coefficientOf(exp, 0, 2) } },
   { where: [HEADINGS.exam, 'frac(e^(2x)-1, sin 4x)}'], truth: () => limitAt((x) => (exp(2 * x) - 1) / sin(4 * x), 0), slips: { 2: () => 4 / 2, '1/4': () => 1 / 4 } },
   { where: [HEADINGS.exam, 'frac(e^x-e^(-x), sin x)}'], truth: () => limitAt((x) => (exp(x) - exp(-x)) / sin(x), 0), slips: { 0: () => exp(0) - exp(-0), 1: () => exp(0) / cos(0) } },
   { where: [HEADINGS.exam, 'frac(1-cos 2x, x sin x)}'], truth: () => limitAt((x) => (1 - cos(2 * x)) / (x * sin(x)), 0), slips: { 1: () => limitAt((x) => sin(2 * x) / (sin(x) + x * cos(x)), 0), 4: () => limitAt((x) => (4 * cos(2 * x)) / cos(x), 0) } },
-  { where: [HEADINGS.exam, 'frac(4x^2+ln x, x^2+e^(-x))}'], truth: () => limitAtInfinity((x) => (4 * x * x + ln(x)) / (x * x + exp(-x)), [1e6, 1e9]), slips: { 5: () => 4 + 1 } },
+  { where: [HEADINGS.exam, 'frac(6x+e^(-x), 2x+ln x)}'], truth: () => limitAtInfinity((x) => (6 * x + exp(-x)) / (2 * x + ln(x)), [1e9, 1e12]), slips: { 2: () => 6 / (2 + 1), 6: () => 6 / 1 } },
   { where: [HEADINGS.exam, "Find {m:f'(1)}"], truth: () => coefficientOf(reciprocalOnePlus, 1, 1), slips: { '1/4': () => -coefficientOf(reciprocalOnePlus, 1, 1), '-1/2': () => -1 / (1 + 1) } },
   { where: [HEADINGS.exam, 'coefficient of {m:(x-1)^3} in the series'], truth: () => coefficientOf(reciprocalOnePlus, 1, 3), slips: { '-3/8': () => derivativeOf(reciprocalOnePlus, 1, 3), '1/16': () => -coefficientOf(reciprocalOnePlus, 1, 3) } },
   {
@@ -262,12 +262,13 @@ test('every typed answer is the true value, and every wrong answer is the slip i
     assert.equal(question.mode, 'value', `${check.where[1]}: a numerical answer`);
     assert.equal(question.keys.length >= 1, true, `${check.where[1]}: has an answer`);
     const truth = check.truth();
-    const places = Math.max(...question.keys.map(placesOf));
+    const stated = /(\d+) decimal places/.exec(readableText(question));
+    const places = stated ? Number(stated[1]) : Math.max(...question.keys.map(placesOf));
     for (const key of question.keys) {
       if (key.includes('.')) {
         const scaled = truth * 10 ** places;
         assert.ok(close(typedValue(key), roundTo(truth, places), 1e-9), `${check.where[1]}: ${key} is ${truth} rounded to ${places} places`);
-        assert.ok(Math.abs(Math.abs(scaled - Math.floor(scaled)) - 0.5) > 0.03, `${check.where[1]}: ${truth} is not close to a rounding boundary`);
+        assert.ok(Math.abs(Math.abs(scaled - Math.floor(scaled)) - 0.5) >= 0.1, `${check.where[1]}: ${truth} is at least 0.1 of the last place from a rounding boundary`);
       } else assert.ok(close(typedValue(key), truth, 1e-5), `${check.where[1]}: the key ${key} is the value ${truth}`);
       assert.ok(matches(key, question.keys, question.mode), `${check.where[1]}: the key is accepted`);
     }
@@ -392,7 +393,7 @@ const MC_CHECKS = [
   {
     heading: HEADINGS.mixed,
     fragments: ['Which of these limits is not 0'],
-    claims: [Math.abs(limitAt((x) => (1 - cos(x)) / (x * x), 0)) > 0.1, Math.abs(80 * 80 * exp(-80)) > 1e-9, Math.abs(limitFromAbove((x) => x * x * ln(x))) > 1e-9],
+    claims: [Math.abs(limitAt((x) => tan(x) / (2 * x), 0)) > 0.1, Math.abs(limitAtInfinity((x) => (x * x) / exp(x), [60, 80])) > 1e-9, Math.abs(limitAtInfinity((x) => (5 * ln(x)) / x, [1e12, 1e15])) > 1e-9],
   },
 ];
 
@@ -524,10 +525,17 @@ test('the figure shows the true Taylor polynomials of ln x about 1', () => {
     assert.ok(Math.abs(lnCurve(x) - lnDegreeThree(x)) < Math.abs(lnCurve(x) - lnDegreeOne(x)));
   }
   for (const x of [0.3, 2.5]) assert.ok(Math.abs(lnCurve(x) - lnDegreeThree(x)) > 0.1, `the polynomial drifts away at ${x}`);
+  // ln x is concave and its next term is -(x-1)^4/4, so both polynomials lie on or above the curve at these points
+  for (const x of [0.12, 0.3, 0.6, 1.5, 2.5, 3]) {
+    assert.ok(lnDegreeOne(x) >= lnCurve(x), `the tangent is above ln x at ${x}`);
+    assert.ok(lnDegreeThree(x) >= lnCurve(x), `the degree 3 polynomial is above ln x at ${x}`);
+  }
   const figure = FIGURES['taylor-series-limits-ln']();
   assert.equal(typeof figure, 'string');
   assert.ok(figure.includes('taylor-series-limits-ln') && figure.includes('<title') && figure.includes('<desc'), 'the figure has an id, a title and a description');
   assert.deepEqual(Object.keys(FIGURES), ['taylor-series-limits-ln']);
+  const description = /<desc[^>]*>([^<]*)<\/desc>/.exec(figure)[1];
+  assert.ok(description.includes('lies above') && !/below/.test(description), 'the description says both polynomials lie above the curve, and never below');
   assert.equal([...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]).join(','), 'taylor-series-limits-ln');
 });
 
@@ -549,8 +557,9 @@ test('every show-that and proof statement is true: tested with numbers', () => {
   for (const n of [1, 2, 3, 4, 5]) assert.ok(tendsToZero((x) => x ** n * exp(-x), [10, 100, 200]), `x^${n} e^(-x) tends to 0`);
   // exam 1 (d): the coefficient of (x-8)^3 is 5/20736
   assert.ok(close(coefficientOf(cbrt, 8, 3), 5 / 20736, 1e-4));
-  // exam 2 (d): (sin x - x cos x) / x^3 tends to 1/3
-  assert.ok(close(limitAt((x) => (sin(x) - x * cos(x)) / x ** 3, 0), 1 / 3, 1e-4));
+  // exam 2 (d): (tan x - sin x) / x^3 tends to 1/2, with tan x = x + x^3/3 + ...
+  assert.ok(close(limitAt((x) => (tan(x) - sin(x)) / x ** 3, 0), 1 / 2, 1e-4));
+  assert.ok(close(coefficientOf(tan, 0, 3), 1 / 3, 1e-5) && close(coefficientOf(sin, 0, 3), -1 / 6, 1e-5));
   // exam 3 (d): x^2 ln x tends to 0 from above
   assert.ok(Math.abs(limitFromAbove((x) => x * x * ln(x))) < 1e-6);
   // exam 4 (d): f(x) - P = h^4 / (16 (1 + x)) with h = x - 1
@@ -659,4 +668,19 @@ test('the blanks in the "Now you finish it" examples are the true values', () =>
   });
   // the estimate of 1/1.05 written out in the second example
   assert.ok(close(1 - 0.05 + 0.0025 - 0.000125, 1 / 1.05, 1e-5));
+});
+
+test('the ranges of validity stated for the estimating series are right, and the corrected wording is in place', () => {
+  // each series about a point converges inside the distance to the nearest point where the function breaks down (here 0 for all three)
+  for (const [fn, about, radius] of [[ln, 1, 1], [sqrt, 4, 4], [(x) => 1 / x, 1, 1]]) {
+    assert.ok(!Number.isFinite(fn(about - radius)) || fn(about - radius) === 0 || Number.isNaN(fn(about - radius)) || Math.abs(fn(about - radius)) > 1e9, `the function breaks down ${radius} from ${about}`);
+  }
+  assert.ok(/works for \{m:x\} above 0 and up to 2 \(including 2\)/.test(SOURCE), 'the range for ln x about 1');
+  assert.ok(/works for \{m:x\} between 0 and 8/.test(SOURCE), 'the range for sqrt x about 4');
+  assert.ok(/works for \{m:x\} between 0 and 2, that is, when \{m:h\} is less than 1 in size/.test(SOURCE), 'the range for 1/x about 1');
+  assert.ok(!/odd derivatives alternate/.test(SOURCE), 'no false claim about odd derivatives');
+  assert.ok(/is negative at \{m:x=1\}/.test(SOURCE), 'the sign message names the value');
+  assert.ok(/as \{m:x\} tends to 0 from above\?/.test(SOURCE), 'the e^x-1-x question says from above');
+  assert.ok(!/find that number/.test(SOURCE) && /close to the first omitted term/.test(SOURCE));
+  assert.ok(/After \{m:j\} uses/.test(SOURCE) && !/After \{m:r\} uses/.test(SOURCE), 'j counts the uses of the rule');
 });
