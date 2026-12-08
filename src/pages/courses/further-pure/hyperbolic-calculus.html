@@ -210,7 +210,7 @@
     </div>
     <div class="q" data-answers="1.195" data-mode="value">
       <p class="qtext">{m:y=2cosh(x)-3x}. Find the value of {m:x} at which {m:frac(dy, dx)=0}, to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:frac(dy, dx)=2sinh(x)-3}.</li><li>Set it to 0, then use {m:x=sinh^(-1)(sinh(x))}.</li></ol>
+      <ol class="ladder"><li>{m:frac(dy, dx)=2sinh(x)-3}.</li><li>Set it to 0, so {m:sinh(x)=frac(3, 2)}, then take {m:sinh^(-1)} of both sides.</li></ol>
       <ul class="wrong">
         <li data-if="1.5">That is the value of {m:sinh(x)}, not of {m:x}. {m:frac(dy, dx)=2sinh(x)-3=0} gives {m:sinh(x)=1.5}, and then {m:x=sinh^(-1)(1.5)=1.195}.</li>
         <li data-if="0.405">You took the natural log, {m:ln(1.5)=0.405}, instead of the inverse hyperbolic sine. {m:sinh(x)=1.5} gives {m:x=sinh^(-1)(1.5)=1.195}.</li>
@@ -1322,7 +1322,7 @@
       <li><b>Why sinh and cosh differentiate to each other.</b> They are built from {m:e^x} and {m:e^(-x)}. The derivative of {m:e^(-x)} is {m:-e^(-x)}, and the minus sign lands where {m:sinh} already has one, so {m:sinh} turns into {m:cosh} with no sign change. In trig the sign appears because {m:cos} and {m:sin} come from rotating, not from growing.</li>
       <li><b>Why tanh has sech squared.</b> {m:tanh} is {m:sinh} over {m:cosh}, and the quotient rule leaves {m:cosh^2(x)-sinh^2(x)} on the numerator. That is the identity {m:cosh^2(x)-sinh^2(x)=1}, so only {m:frac(1, cosh^2(x))} is left.</li>
       <li><b>Why the inverse derivatives have a square root.</b> Differentiating {m:sinh(y)=x} brings out {m:cosh(y)}, and the identity {m:cosh^2(y)=1+sinh^2(y)} turns it into {m:sqrt(1+x^2)}. The sign inside the root is the sign in the identity.</li>
-      <li><b>Why the sign inside the root chooses the function.</b> {m:x=a sinh(u)} makes {m:x^2+a^2=a^2cosh^2(u)}, which is a perfect square. {m:x=a cosh(u)} makes {m:x^2-a^2=a^2sinh^2(u)}. Each substitution is chosen so the root disappears, and both turn the integral of {m:frac(1, sqrt(x^2+-a^2))} into the integral of 1.</li>
+      <li><b>Why the sign inside the root chooses the function.</b> {m:x=a sinh(u)} makes {m:x^2+a^2=a^2cosh^2(u)}, which is a perfect square. {m:x=a cosh(u)} makes {m:x^2-a^2=a^2sinh^2(u)}. Each substitution is chosen so the root disappears, and each turns the integral of {m:frac(1, sqrt(x^2+a^2))} or {m:frac(1, sqrt(x^2-a^2))} into the integral of 1.</li>
       <li><b>Why the answer can be written as a logarithm.</b> Each inverse hyperbolic function is a logarithm, from the last topic. The two forms differ by a constant, which {m:+c} absorbs.</li>
       <li><b>Why complete the square.</b> A quadratic in the root has a middle term that none of the standard results has. Completing the square moves it into the bracket, where it becomes a shift of {m:x}, and a shift does not change which function you need.</li>
     </ul>
