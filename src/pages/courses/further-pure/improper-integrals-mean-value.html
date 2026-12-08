@@ -1255,6 +1255,62 @@
         </ul>
       </div>
     </div>
+    <h3>Question 4 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:int(0, t) frac(1, x^2+4) dx=frac(1, 2) tan^(-1)(frac(t, 2))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the denominator as {m:x^2+2^2}, and use the standard form {m:int() frac(1, x^2+a^2) dx=frac(1, a) tan^(-1)(frac(x, a))}.</li><li>Put in the limits 0 and {m:t}. What is {m:tan^(-1)(0)}?</li></ol>
+      <div class="solution">
+        <p>{m:int(0, t) frac(1, x^2+2^2) dx=[frac(1, 2) tan^(-1)(frac(x, 2))]_0^t=frac(1, 2) tan^(-1)(frac(t, 2))-frac(1, 2) tan^(-1)(0)}, and {m:tan^(-1)(0)=0}, so the integral is {m:frac(1, 2) tan^(-1)(frac(t, 2))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:a=2}, using the standard form</li>
+          <li><b>A1</b> for the antiderivative {m:frac(1, 2) tan^(-1)(frac(x, 2))}</li>
+          <li><b>A1</b> for the limits, using {m:tan^(-1)(0)=0}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Hence the integral {m:int(0, infinity) frac(1, x^2+4) dx} converges, and equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Let {m:t} grow in the result of part (a). What does {m:tan^(-1)(frac(t, 2))} tend to?</li><li>{m:tan^(-1)} tends to {m:frac(pi, 2)}, and there is a {m:frac(1, 2)} in front.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You forgot the {m:frac(1, 2)} in front. Without it you get {m:frac(pi, 2)}, so {m:k=2}. {m:tan^(-1)(frac(t, 2))} tends to {m:frac(pi, 2)}, and half of that is {m:frac(pi, 4)}, so {m:k=4}.</li>
+      </ul>
+      <div class="solution">
+        <p>As {m:t} grows, {m:frac(t, 2)} grows, and {m:tan^(-1)(frac(t, 2))} tends to {m:frac(pi, 2)}. So the integral is {m:frac(1, 2)*frac(pi, 2)=frac(pi, 4)}, and {m:k=4}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:tan^(-1)(frac(t, 2))} tending to {m:frac(pi, 2)}</li>
+          <li><b>A1</b> for {m:frac(pi, 4)}, so {m:k=4}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The integral {m:int(-infinity, infinity) frac(1, x^2+4) dx} is improper at both ends. It equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Split the integral at 0, so each piece has one infinite end.</li><li>The curve {m:frac(1, x^2+4)} is the same on both sides of the {m:y}-axis, so the two pieces are equal.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is only the half from 0 to infinity, {m:frac(pi, 4)}. The curve is the same on the left of the {m:y}-axis, so the whole integral is {m:2*frac(pi, 4)=frac(pi, 2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>Split at 0. By part (b) the piece from 0 to infinity is {m:frac(pi, 4)}. Since {m:frac(1, x^2+4)} takes the same value at {m:x} and {m:-x}, the piece from {m:-infinity} to 0 is also {m:frac(pi, 4)}. Both converge, so the total is {m:2*frac(pi, 4)=frac(pi, 2)}, and {m:k=2}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for splitting at a point between the two infinite ends</li>
+          <li><b>M1</b> for the second piece equal to the first, by symmetry, or by working it out</li>
+          <li><b>A1</b> for {m:frac(pi, 2)}, so {m:k=2}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.196" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the mean value of {m:frac(1, x^2+4)} over {m:0<=x<=2}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(0, 2) frac(1, x^2+4) dx=frac(1, 2) tan^(-1)(1)}, using part (a) with {m:t=2}.</li><li>The width is 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.393">That is the integral, {m:frac(1, 2)*frac(pi, 4)=frac(pi, 8)}. Divide it by the width, 2.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, 2) frac(1, x^2+4) dx=frac(1, 2) tan^(-1)(1)=frac(pi, 8)}, so the mean value is {m:frac(pi, 8)*frac(1, 2)=frac(pi, 16)=0.196"..."}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:int(0, 2) frac(1, x^2+4) dx=frac(pi, 8)}, using part (a)</li>
+          <li><b>A1</b> for dividing by the width 2, to give 0.196</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 

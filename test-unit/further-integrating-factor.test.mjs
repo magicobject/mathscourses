@@ -248,6 +248,7 @@ const EQUATIONS = {
   examOne: standardForm((x, y, yp) => x * yp + 2 * y - 4 * x * x),
   infusionFour: standardForm((t, y, yp) => yp + 0.4 * y - 6),
   examThree: standardForm((x, y, yp) => yp + 2 * y - 3 * Math.exp(-2 * x)),
+  examFour: standardForm((x, y, yp) => x * yp + y - Math.log(x)),
 };
 
 // ---- the table: every typed question, its true answer, and every named slip ----
@@ -322,6 +323,15 @@ number('Find the value that {m:C} approaches', () => solveFrom(EQUATIONS.infusio
 formula('{m:frac(dy, dx)+2y=3e^(-2x)}. Find the integrating factor', 'factor', () => EQUATIONS.examThree, { 'e^(-2x)': () => (x) => Math.exp(-2 * x) });
 number('{m:y=1} when {m:x=0}. Find {m:y} when {m:x=1}', () => solveFrom(EQUATIONS.examThree, 0, 1, 1), { 1.406: () => 3 * Math.exp(-2) + 1 });
 number('has a stationary point', () => crossing((x) => EQUATIONS.examThree.Q(x) - EQUATIONS.examThree.P(x) * solveFrom(EQUATIONS.examThree, 0, 1, x), 0, 0.01, 1), { '2/3': () => 2 / 3 });
+// exam question 4: x y' + y = ln x, y(1) = 2
+formula('{m:x frac(dy, dx)+y=ln x} for {m:x>0}. Write it as', 'factor', () => EQUATIONS.examFour, { 'e^x': () => (x) => Math.exp(x), 'ln(x)': () => (x) => Math.log(x) });
+number('{m:y=2} when {m:x=1}. Find {m:c}', () => {
+  const claimed = (x, c) => Math.log(x) - 1 + c / x;
+  const c = constantThatFits(claimed, 1, 2);
+  assert.ok(solves(EQUATIONS.examFour, (x) => claimed(x, c), POINTS), 'the solution with this c satisfies the equation');
+  return c;
+}, { 1: () => 2 - 1, 2: () => 2 });
+number('Find the {m:x}-coordinate of the stationary point of this curve', () => crossing((x) => EQUATIONS.examFour.Q(x) - EQUATIONS.examFour.P(x) * solveFrom(EQUATIONS.examFour, 1, 2, x), 0, 1.01, 8), { '1/3': () => 1 / 3, 2: () => 3 - 1 });
 
 const questionFor = (check) => find(...check.fragments);
 const isDecimal = (question) => /decimal places/.test(readableText(question));
@@ -615,6 +625,11 @@ test('the values and the solutions the lessons work out are right', () => {
   const exam2 = standardForm((t, y, yp) => yp + 0.4 * y - 6);
   accept(exam2, (t) => 15 * (1 - Math.exp(-0.4 * t)));
   assert.ok(roundTo3(15 * (1 - Math.exp(-2))) === 12.97 && roundTo3(Math.log(2.5) / 0.4) === 2.291);
+  // exam question 4: y = ln x - 1 + c/x for every c, the factor is x, int ln x = x ln x - x, and with c = 3 the minimum is at x = 3
+  const examFour = standardForm((x, y, yp) => x * yp + y - Math.log(x));
+  assert.ok(close(factorOf(examFour, 1)(3), 3) && CONSTANTS.every((c) => solves(examFour, (x) => Math.log(x) - 1 + c / x, POINTS)));
+  assert.ok(close(integrate((x) => Math.log(x), 1, 2.6), 2.6 * Math.log(2.6) - 2.6 + 1, 1e-6));
+  assert.ok(close(derivative((x) => Math.log(x) - 1 + 3 / x, 3), 0, 1e-6) && close(Math.log(3) - 1 + 3 / 3, Math.log(3)));
   // the worked integrations by parts and the recap values
   assert.ok(close(integrate((x) => x * Math.exp(x), 0, 1.3), 1.3 * Math.exp(1.3) - Math.exp(1.3) + 1, 1e-6));
   assert.ok(close(integrate((x) => x * Math.exp(2 * x), 0, 1.1), 0.5 * 1.1 * Math.exp(2.2) - 0.25 * Math.exp(2.2) + 0.25, 1e-6));
@@ -727,7 +742,7 @@ test('the exam parts and the written proofs carry the right marks, and every mar
   }
   const examSection = SOURCE.split('<section class="exam-section">')[1].split('</section>')[0];
   const headings = [...examSection.matchAll(/<h3>Question (\d+) \((\d+) marks\)<\/h3>/g)];
-  assert.equal(headings.length, 3, 'three exam questions');
+  assert.equal(headings.length, 4, 'four exam questions');
   for (const part of examSection.split(/(?=<h3>Question)/).slice(1)) {
     const heading = /<h3>Question (\d+) \((\d+) marks\)<\/h3>/.exec(part);
     assert.ok(heading, 'a question heading with its marks');
