@@ -146,7 +146,7 @@ check(19, 'How many strips', (8 - 2) / 0.5, { 13: (8 - 2) / 0.5 + 1 });
 check(22, 'h=0.2', euler((x, y) => x * x + y, 0, 1, 0.2, 1)[1], { 1.208: 1 + 0.2 * (0.2 ** 2 + 1), 2: 1 + 1 });
 check(23, 'y_2', euler((x, y) => 3 - 2 * y, 0, 1, 0.25, 2)[2], { '1.500': 1.25 + 0.25 * (3 - 2 * 1), 1.25: euler((x, y) => 3 - 2 * y, 0, 1, 0.25, 1)[1] });
 check(24, 'estimate {m:y(2)}', euler((x, y) => x * y, 1, 2, 0.5, 2)[2], { 4.5: 3 + 0.5 * (1 * 3) });
-check(25, 'y(0.3)', euler((x, y) => Math.sqrt(x + y), 0, 1, 0.1, 3)[3], { 1.3424: (() => { let y = 1; for (let r = 0; r < 3; r += 1) y += 0.1 * Math.sqrt(0.1 * (r + 1) + y); return y; })() }, roundedEuler((x, y) => Math.sqrt(x + y), 0, 1, 0.1, 3, 5)[3]);
+check(25, 'y(0.3)', euler((x, y) => Math.sqrt(x + y), 0, 2, 0.1, 3)[3], { 2.459: (() => { let y = 2; for (let r = 0; r < 3; r += 1) y += 0.1 * Math.sqrt(0.1 * (r + 1) + y); return y; })() }, roundedEuler((x, y) => Math.sqrt(x + y), 0, 2, 0.1, 3, 3)[3]);
 check(26, 'How many steps', (1.4 - 1) / 0.05, { 9: (1.4 - 1) / 0.05 + 1 });
 check(27, 'exact value minus', 3 * Math.exp(2) - euler((x, y) => 2 * y, 0, 3, 0.5, 2)[2], { 22.17: 3 * Math.exp(2) });
 // lesson 4: the improved Euler method
@@ -503,21 +503,27 @@ test('every intermediate value listed in a solution is recomputed, and the old w
   const twoSteps = roundedImprovedEuler((x, y) => x + y, 0, 1, 0.1, 2, 5);
   assert.equal(twoSteps[2].toFixed(5), '1.24205');
   assert.equal(round4(twoSteps[2] - (2 * Math.exp(0.2) - 0.2 - 1)).toFixed(4), '-0.0008');
+  // Q25: the same key whether each step is rounded to 3, 4 or 5 places, and the gradients and values the solution lists
+  for (const places of [3, 4, 5]) assert.equal(roundedEuler((x, y) => Math.sqrt(x + y), 0, 2, 0.1, 3, places)[3].toFixed(3), '2.449', `rounding every step to ${places} places`);
+  const sqrtSteps = euler((x, y) => Math.sqrt(x + y), 0, 2, 0.1, 3);
+  assert.deepEqual([Math.sqrt(2), Math.sqrt(0.1 + sqrtSteps[1]), Math.sqrt(0.2 + sqrtSteps[2])].map((value) => value.toFixed(5)), ['1.41421', '1.49714', '1.57833']);
+  assert.deepEqual(sqrtSteps.slice(1).map((value) => value.toFixed(5)), ['2.14142', '2.29114', '2.44897']);
   // exam 4: ordinates, mid-ordinates and the bracket, as displayed
   assert.deepEqual(ordinates(sixOverRoot, 0, 1, 4).map((value) => round4(value).toFixed(4)), ['3.0000', '3.0237', '3.0984', '3.2362', '3.4641']);
   assert.deepEqual(midOrdinates(sixOverRoot, 0, 1, 4).map((value) => round4(value).toFixed(4)), ['3.0059', '3.0542', '3.1582', '3.3362']);
   assert.equal(round4(3.0059 + 3.0542 + 3.1582 + 3.3362).toFixed(4), '12.5545');
-  for (const printed of ['1.0078', '1.1924', '1.7185', '2.5218', '6.4405', '19.4380', '10.9282', '15.7566', '1.24205', '3.0237', '12.5545']) assert.ok(SOURCE.includes(printed), `the page prints ${printed}`);
+  for (const printed of ['1.0078', '1.1924', '1.7185', '2.5218', '6.4405', '19.4380', '10.9282', '15.7566', '1.24205', '3.0237', '12.5545', '1.41421', '1.49714', '1.57833', '2.44897']) assert.ok(SOURCE.includes(printed), `the page prints ${printed}`);
   for (const gone of ['1.1927', '1.7133', '2.4939', '19.4377', '10.9284', '15.7568', '1.2421}', '4.718', '12.5872']) assert.ok(!SOURCE.includes(gone), `the page no longer prints ${gone}`);
 });
 
-test('one letter has one meaning: the integration constant is C, the growth constant a, the unknown in x + q y is q', () => {
+test('one letter has one meaning: the integration constant is C, the growth constant g, the unknown in x + q y is q', () => {
   const shorthand = [...SOURCE.matchAll(/\{m:((?:[^{}]|\{[^{}]*\})*)\}/g)].map((found) => found[1]);
   const uses = (pattern) => shorthand.filter((text) => pattern.test(text));
   assert.equal(uses(/(^|[^a-zA-Z_])[ABD]([^a-zA-Z_(]|$)/).length, 0, 'no A, B or D as a constant');
   assert.equal(uses(/(^|[^a-zA-Z_])c([^a-zA-Z_(]|$)/).length, 0, 'no lowercase c');
   assert.equal(uses(/(^|[^a-zA-Z_])k([^a-zA-Z_0-9(]|$)/).length, 0, 'k is only ever written with a subscript');
   assert.ok(uses(/ln y=2x\+C/).length >= 1 && uses(/ln y=x\^2\+C/).length >= 1, 'the integration constant is C');
-  assert.ok(uses(/frac\(dy, dx\)=a y/).length >= 1, 'the growth constant is a');
+  assert.ok(uses(/frac\(dy, dx\)=g y/).length >= 1, 'the growth constant is g');
+  assert.equal(uses(/(^|[^a-zA-Z_])a([^a-zA-Z_(]|$)/).filter((text) => !/^a$|^a\+|int\(a|b-a/.test(text)).length, 0, 'the letter a is only the lower limit of an integral');
   assert.ok(uses(/x\+q y/).length >= 3, 'the unknown in x + q y is q');
 });

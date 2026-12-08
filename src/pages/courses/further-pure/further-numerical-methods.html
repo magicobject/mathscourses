@@ -439,11 +439,11 @@
       <ul class="wrong"><li data-if="4.5">You used {m:x=1} again in the second step. After the first step {m:x=1.5}, so {m:f(1.5, 3)=4.5} and {m:y_2=3+0.5*4.5=5.25}, not {m:3+0.5*(1*3)=4.5}.</li></ul>
       <div class="solution"><p>{m:y_1=2+0.5*(1*2)=3}. {m:y_2=3+0.5*(1.5*3)=3+2.25=5.25}.</p></div>
     </div>
-    <div class="q" data-answers="1.3283" data-mode="value">
-      <p class="qtext">{m:frac(dy, dx)=sqrt(x+y)} with {m:y=1} when {m:x=0}. Use Euler&rsquo;s method with {m:h=0.1} to estimate {m:y(0.3)}, to 4 decimal places.</p>
-      <ol class="ladder"><li>Three steps take {m:x} from 0 to 0.3.</li><li>{m:y_1=1+0.1*sqrt(1)=1.1}. Keep every digit your calculator gives for the later steps.</li></ol>
-      <ul class="wrong"><li data-if="1.3424">You used the {m:x}-value from the end of each step in the gradient. Euler&rsquo;s method uses the start of the step, so the first gradient is {m:sqrt(0+1)}. That gives 1.3283, not 1.3424.</li></ul>
-      <div class="solution"><p>{m:y_1=1.10000}, {m:y_2=1.20954} and {m:y_3=1.32827}, so {m:y(0.3)=1.3283} to 4 decimal places.</p></div>
+    <div class="q" data-answers="2.449" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=sqrt(x+y)} with {m:y=2} when {m:x=0}. Use Euler&rsquo;s method with {m:h=0.1} to estimate {m:y(0.3)}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Three steps take {m:x} from 0 to 0.3.</li><li>{m:y_1=2+0.1*sqrt(2)=2.141"..."}. Keep every digit your calculator gives for the later steps.</li></ol>
+      <ul class="wrong"><li data-if="2.459">You used the {m:x}-value from the end of each step in the gradient. Euler&rsquo;s method uses the start of the step, so the first gradient is {m:sqrt(0+2)}. That gives 2.449, not 2.459.</li></ul>
+      <div class="solution"><p>The gradients are {m:1.41421}, {m:1.49714} and {m:1.57833}, so {m:y_1=2.14142}, {m:y_2=2.29114} and {m:y_3=2.44897}. That is {m:2.449} to 3 decimal places.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">Euler&rsquo;s method takes steps of {m:0.05} from {m:x=1} to {m:x=1.4}. How many steps is that? Type only the number.</p>
@@ -756,11 +756,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that Euler&rsquo;s method with step {m:h} applied to {m:frac(dy, dx)=a y} gives {m:y_n=(1+a h)^n y_0}. Hence show that, with {m:y_0=1} and {m:h=frac(1, n)}, the estimate of {m:y(1)} is {m:(1+frac(1, n))^n} when {m:a=1}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put {m:f(x, y)=a y} into {m:y_(r+1)=y_r+h f(x_r, y_r)}.</li><li>Each step multiplies by the same number.</li></ol>
+      <p class="qtext">[4 marks] Show that Euler&rsquo;s method with step {m:h} applied to {m:frac(dy, dx)=g y} gives {m:y_n=(1+g h)^n y_0}. Hence show that, with {m:y_0=1} and {m:h=frac(1, n)}, the estimate of {m:y(1)} is {m:(1+frac(1, n))^n} when {m:g=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:f(x, y)=g y} into {m:y_(r+1)=y_r+h f(x_r, y_r)}.</li><li>Each step multiplies by the same number.</li></ol>
       <div class="solution">
-        <p>{m:y_(r+1)=y_r+h a y_r=(1+a h)y_r}. Each step multiplies by {m:1+a h}, so after {m:n} steps {m:y_n=(1+a h)^n y_0}. With {m:a=1}, {m:y_0=1} and {m:h=frac(1, n)}, the {m:n} steps reach {m:x=1} and {m:y_n=(1+frac(1, n))^n}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:y_(r+1)=y_r+h a y_r}</li><li><b>A1</b> for {m:y_(r+1)=(1+a h)y_r}</li><li><b>M1</b> for the same multiplier at each of {m:n} steps</li><li><b>A1</b> for {m:y_n=(1+a h)^n y_0} and then {m:(1+frac(1, n))^n}</li></ul>
+        <p>{m:y_(r+1)=y_r+h g y_r=(1+g h)y_r}. Each step multiplies by {m:1+g h}, so after {m:n} steps {m:y_n=(1+g h)^n y_0}. With {m:g=1}, {m:y_0=1} and {m:h=frac(1, n)}, the {m:n} steps reach {m:x=1} and {m:y_n=(1+frac(1, n))^n}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y_(r+1)=y_r+h g y_r}</li><li><b>A1</b> for {m:y_(r+1)=(1+g h)y_r}</li><li><b>M1</b> for the same multiplier at each of {m:n} steps</li><li><b>A1</b> for {m:y_n=(1+g h)^n y_0} and then {m:(1+frac(1, n))^n}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
