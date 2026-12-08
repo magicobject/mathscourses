@@ -5,7 +5,7 @@
       <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
       <h1>Calculus of inverse trig functions</h1>
       <p class="lead">The slope of {m:y=arctan(x)} is the plain fraction {m:frac(1, 1+x^2)}, with no trig in it at all. Run that backwards and it says something useful: when you meet a fraction such as {m:frac(1, 4+x^2)} to integrate, the answer is an arctan. This page shows you where the derivatives of {m:arcsin(x)}, {m:arccos(x)} and {m:arctan(x)} come from, how to use them with the chain rule, and how to spot the integrals that give an arcsin or an arctan, including the ones that need completing the square or a trig substitution first.</p>
-      <p class="where-use"><b>Where you will use this:</b> in any exam question that asks for an exact area such as {m:frac(pi, 8)}, in the next topic on partial fractions with a quadratic factor, where the answer has an arctan in it, in the calculus of hyperbolic functions, which has matching results, and in volumes of revolution and arc length, where these integrals turn up when the curve is a circle or a parabola.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any exam question that asks for an exact area such as {m:frac(pi, 8)}, in the next topic on partial fractions with a quadratic factor, where the answer has an arctan in it, in the calculus of hyperbolic functions, which has matching results, and in volumes of revolution and arc length, where these integrals can turn up, for example when the curve is a circle.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/trig-reciprocal-inverse.html">Reciprocal and inverse trig functions</a>, <a href="../a-level/differentiation-rules.html">The chain, product, quotient and inverse rules</a> and <a href="../a-level/integration-substitution.html">Integration by substitution</a>. You need to know what arcsin, arccos and arctan mean, how to use the chain rule, and how a substitution changes the limits of an integral. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-differentiating-inverse-trig-functions">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> All the main Further Maths specifications include differentiating arcsin, arccos and arctan, and integrating the two standard forms {m:frac(1, sqrt(a^2-x^2))} and {m:frac(1, a^2+x^2)}. Some boards print the results in the formula booklet and some expect you to know them, and how far trig substitution goes differs too, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include differentiating arcsin, arccos and arctan, and integrating the two standard forms {m:frac(1, sqrt(a^2-x^2))} and {m:frac(1, a^2+x^2)}. Some boards print the results in the formula booklet and some expect you to know them, and how far trig substitution goes differs too, so check your own specification for what is given and what you must learn.</p>
     <p><b>Calculator or by hand?</b> Do these by hand: exam questions ask for exact answers such as {m:frac(pi, 8)}. A calculator, set to radians, is useful afterwards to check a decimal: work out a definite integral by hand, then compare it with the calculator&rsquo;s numerical integration if it has one.</p></div>
   </div>
 </section>
@@ -228,7 +228,7 @@
       <p class="qtext">Find the gradient of the curve {m:y=arctan(3x)} at the point where {m:x=frac(1, 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:frac(dy, dx)=frac(3, 1+(3x)^2)}.</li><li>When {m:x=frac(1, 3)}, {m:3x=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/2">You forgot the factor 3 on top. {m:frac(dy, dx)=frac(3, 1+1)}.</li>
+        <li data-if="1/2">You forgot the factor 3 on top: {m:frac(1, 1+1)} should be {m:frac(3, 1+1)}.</li>
         <li data-if="3">That is the top on its own. Put {m:3x=1} into the bottom as well: {m:1+1=2}.</li>
       </ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(3, 1+(3x)^2)}. When {m:x=frac(1, 3)}: {m:frac(3, 1+1)=frac(3, 2)}.</p></div>
@@ -725,7 +725,7 @@
       <p class="qtext">{m:6x+7=A(2x+2)+B}, for all {m:x}. Find {m:B}. Type only the number.</p>
       <ol class="ladder"><li>Compare the {m:x} terms: {m:6=2A}.</li><li>{m:A=3}. Now compare the numbers: {m:7=2A+B}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">The number 2 in the bracket is multiplied by {m:A} too: {m:A*2=6}, so {m:B=7-6}.</li>
+        <li data-if="4">You took away {m:A=3} rather than {m:2A=6}. The 2 in the bracket is multiplied by {m:A} too, so {m:B=7-6=1}.</li>
         <li data-if="7">The bracket {m:A(2x+2)} has a number part as well, {m:2A=6}. Take that away from 7.</li>
       </ul>
       <div class="solution"><p>{m:6=2A} gives {m:A=3}. Then {m:7=2A+B=6+B}, so {m:B=1}.</p></div>
@@ -864,7 +864,7 @@
       <ul class="options">
         <li data-correct>{m:x=3tan(theta)}</li>
         <li data-why="Sine goes with a minus: a squared minus x squared. Here there is a plus, x squared plus 9, so the right choice is tan.">{m:x=3sin(theta)}</li>
-        <li data-why="The number multiplying tan is the square root of the 9, which is 3, so that x squared plus 9 becomes 9 sec squared of theta. Nine would give 81 sec squared.">{m:x=9tan(theta)}</li>
+        <li data-why="The number multiplying tan is the square root of the 9, which is 3, so that x squared plus 9 becomes 9 sec squared of theta. Nine would give 81 tan squared plus 9, which does not simplify to a sec squared.">{m:x=9tan(theta)}</li>
       </ul>
       <ol class="ladder"><li>Is it {m:a^2+x^2} or {m:a^2-x^2}?</li><li>For a plus, use tan, with {m:a} the square root of the lone number.</li></ol>
       <div class="solution"><p>{m:x=3tan(theta)} gives {m:x^2+9=9tan^2(theta)+9=9sec^2(theta)}, which collapses the bottom.</p></div>
@@ -874,7 +874,7 @@
       <ul class="options">
         <li data-correct>{m:x=4sin(theta)}</li>
         <li data-why="Tan goes with a plus: a squared plus x squared. Here there is a minus under the root. With tan the root would not simplify.">{m:x=4tan(theta)}</li>
-        <li data-why="The number multiplying sine is the square root of the 16, which is 4. Sixteen would give 256 minus 256 sine squared under the root.">{m:x=16sin(theta)}</li>
+        <li data-why="The number multiplying sine is the square root of the 16, which is 4. Sixteen would give 16 minus 256 sine squared under the root, which does not become a perfect square.">{m:x=16sin(theta)}</li>
       </ul>
       <ol class="ladder"><li>Is it {m:a^2+x^2} or {m:a^2-x^2}?</li><li>For a minus under a root, use sin, with {m:a} the square root of the lone number.</li></ol>
       <div class="solution"><p>{m:x=4sin(theta)} gives {m:16-x^2=16-16sin^2(theta)=16cos^2(theta)}, so the root is {m:4cos(theta)}.</p></div>
