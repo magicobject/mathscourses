@@ -383,7 +383,7 @@
       <ol class="ladder"><li>{m:r^2=16sin^2(theta)=8-8cos(2theta)}.</li><li>{m:A=frac(1, 2)int(0, pi)} {m:(8-8cos(2theta)) d theta}.</li></ol>
       <ul class="wrong">
         <li data-if="8">Leaving out the {m:frac(1, 2)} gives {m:16*frac(pi, 2)=8pi}, so {m:k=8}. The area is {m:frac(1, 2)*16*frac(pi, 2)=4pi}.</li>
-        <li data-if="16">That treats {m:sin^2(theta)} as 1, or leaves out two factors of {m:frac(1, 2)}: {m:16pi}, so {m:k=16}. Over 0 to {m:pi}, {m:sin^2(theta)} averages {m:frac(1, 2)}.</li>
+        <li data-if="16">That leaves out the {m:frac(1, 2)} and also treats {m:sin^2(theta)} as 1. Dropping both gives {m:16pi}, so {m:k=16}; either slip alone gives only k=8. Over 0 to {m:pi}, {m:sin^2(theta)} averages {m:frac(1, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:A=4[theta-frac(sin(2theta), 2)]_0^pi} {m:=4pi}, so {m:k=4}.</p></div>
     </div>
@@ -612,7 +612,7 @@
       <ol class="ladder"><li>From 0 to {m:pi} is the half of the cardioid above the initial line.</li><li>{m:r^2=6+8cos(theta)+2cos(2theta)}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That is the whole cardioid, {m:6pi}, so {m:k=6}. From 0 to {m:pi} you have only the half above the initial line.</li>
-        <li data-if="3/2;1.5">That halves again. The {m:frac(1, 2)} in the formula is already counted, and from 0 to {m:pi} is half the curve, so there is nothing more to halve: {m:frac(3pi, 2)} is half of the right answer.</li>
+        <li data-if="3/2;1.5">That wrongly halves the area {m:3pi} a second time, giving {m:frac(3pi, 2)}. The {m:frac(1, 2)} in the formula is already counted in {m:3pi}, and from 0 to {m:pi} is the half of the curve above the initial line, so the area is {m:3pi}.</li>
       </ul>
       <div class="solution"><p>{m:A=frac(1, 2)} {m:[6theta+8sin(theta)+sin(2theta)]_0^pi} {m:=frac(1, 2)*6pi=3pi}, so {m:k=3}.</p></div>
     </div>
@@ -961,7 +961,7 @@
       <ol class="ladder"><li>The inner loop runs from {m:theta=frac(2pi, 3)} to {m:theta=frac(4pi, 3)}.</li><li>{m:A=frac(1, 2)} {m:[3theta+4sin(theta)+sin(2theta)]} between those limits.</li></ol>
       <ul class="wrong">
         <li data-if="4">That drops the {m:2cos(2theta)} term from {m:r^2}, so it misses the {m:sin(2theta)} part, {m:sqrt(3)}, of the integral. The area is {m:pi-2sqrt(3)=pi-frac(4sqrt(3), 2)} that way, so {m:k=4}. Keep the term: it brings {m:k} back to 3.</li>
-        <li data-if="6">That leaves out the {m:frac(1, 2)}: the area would be {m:2pi-3sqrt(3)}, which is not of the form {m:pi-frac(k sqrt(3), 2)}. With the {m:frac(1, 2)} it is {m:pi-frac(3sqrt(3), 2)}.</li>
+        <li data-if="6">That doubles k. Leaving out the {m:frac(1, 2)} doubles the area to {m:2pi-3sqrt(3)}, and reading the {m:sqrt(3)} term as {m:frac(k sqrt(3), 2)} gives {m:k=6}. With the {m:frac(1, 2)} the area is {m:pi-frac(3sqrt(3), 2)}, so {m:k=3}.</li>
       </ul>
       <div class="solution"><p>{m:A=frac(1, 2)(2pi-4sqrt(3)+sqrt(3))} {m:=pi-frac(3sqrt(3), 2)}, so {m:k=3}.</p></div>
     </div>
@@ -1175,7 +1175,7 @@
       <ol class="ladder"><li>One petal has area {m:frac(pi a^2, 4n)}, and {m:a=4}.</li><li>{m:frac(16pi, 4n)=frac(4pi, n)}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That leaves out the {m:frac(1, 2)}: {m:frac(8pi, n)=frac(4pi, 3)} gives {m:n=6}. One petal has area {m:frac(pi a^2, 4n)=frac(4pi, n)}, which gives {m:n=3}.</li>
-        <li data-if="1">That is the number of petals divided by 3. {m:frac(4pi, n)=frac(4pi, 3)} gives {m:n=3}: the curve has three petals, each of area {m:frac(4pi, 3)}.</li>
+        <li data-if="12">That leaves out the 4 in {m:4n}: {m:frac(pi a^2, n)=frac(16pi, n)} and {m:frac(16pi, n)=frac(4pi, 3)} gives {m:n=12}. One petal has area {m:frac(pi a^2, 4n)=frac(4pi, n)}, which gives {m:n=3}.</li>
       </ul>
       <div class="solution"><p>{m:frac(pi a^2, 4n)=frac(16pi, 4n)} {m:=frac(4pi, n)}, and {m:frac(4pi, n)=frac(4pi, 3)} gives {m:n=3}.</p></div>
     </div>
@@ -1186,7 +1186,7 @@
       <ul class="wrong">
         <li data-if="16">That is the area {m:pi a^2} of a circle of radius 4, the greatest value of {m:r}. The petals fill only a quarter of that circle's area, whatever the number of petals.</li>
         <li data-if="8">That counts every petal twice. For {m:r>=0} each petal is counted once and the area is {m:frac(pi a^2, 4)}.</li>
-        <li data-if="4/3;1.333">That is the area of one petal, {m:frac(pi a^2, 12)}, if the curve has three petals. The region it encloses includes all the petals.</li>
+        <li data-if="4/3;1.333">That is the area of one petal, {m:frac(pi a^2, 12)}, for a curve with 3 petals. The region the curve encloses includes every one of its petals.</li>
       </ul>
       <div class="solution"><p>The petals reach out to the ring at distance 4, so {m:a=4}. The area is {m:frac(pi a^2, 4)=frac(16pi, 4)=4pi}, so {m:k=4}. The number of petals does not change the total area.</p></div>
     </div>

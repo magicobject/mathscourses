@@ -544,7 +544,7 @@ test('every unknown in a "find the number" question is the one that gives the st
   const petalTarget = constant(kindOf.get(petalN).found[2]);
   const fits = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => close(onePetal(curveOf(`${kindOf.get(petalN).found[1]}cos(${n}theta)`)), petalTarget, 1e-6));
   assert.deepEqual(fits, [onlyKey(petalN)], 'only one n gives that petal');
-  note(petalN, [2 * onlyKey(petalN), onlyKey(petalN) / 3]);
+  note(petalN, [2 * onlyKey(petalN), 4 * onlyKey(petalN)]);
   const [picture] = ofKind('readRose');
   assert.match(picture.block, /polar-area-read-rose/);
   const pictureArea = wholeArea(CURVES.readRose);
