@@ -138,3 +138,11 @@ test('hyperbolic function names are upright words, not a run of single letters',
   }
   assert.match(toMathML('cosh^2(x)-sinh^2(x)=1'), /<msup><mi mathvariant="normal">cosh<\/mi><mn>2<\/mn><\/msup>/);
 });
+
+test('inverse hyperbolic function names are upright words, in both spellings', () => {
+  for (const name of ['arsinh', 'arcosh', 'artanh', 'arcsinh', 'arccosh', 'arctanh']) {
+    assert.match(toMathML(`${name}(x)`), new RegExp(`<mi mathvariant="normal">${name}</mi>`), name);
+    assert.equal(toLinear(`${name}(2x)`), `${name}(2x)`);
+  }
+  assert.match(toMathML('arsinh(x)=ln(x+sqrt(x^2+1))'), /<mi mathvariant="normal">arsinh<\/mi>/);
+});
