@@ -1,0 +1,1347 @@
+<main class="book strand-fp-algebra" data-calc="scientific" data-book-page="topic" data-topic="method-of-differences">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra, series and graphs &middot; Part 2</span>
+      <h1>Method of differences</h1>
+      <p class="lead">Try adding {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)+"..."+frac(1, 99*100)} one fraction at a time and it takes an age. Split every term into a difference, {m:frac(1, r)-frac(1, r+1)}, and nearly everything cancels: the second half of each term is wiped out by the first half of the next, and only the very first and the very last pieces are left. This page shows you how to spot that, how to use partial fractions to make it happen, how to find the sum of the first {m:n} terms as a formula, and how to find a sum to infinity.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any exam question that says &ldquo;show that&rdquo; and then &ldquo;hence find the sum&rdquo;, in later topics such as Maclaurin series, where you ask what a sum approaches as more and more terms are added, and in proofs where the same cancelling shows that a formula for a total is right. At university it is the idea behind many sums in analysis and probability.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Method of differences</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on <a href="sums-of-series.html">Standard sums</a> and on A-level <a href="../a-level/algebraic-fractions.html">Algebraic fractions</a>. You need sigma notation, the standard sums, and how to split a fraction with a product of linear factors on the bottom into partial fractions. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-cancelling-in-pairs">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> All the main Further Maths specifications include summing a series by the method of differences, usually with partial fractions. How much of it is in the first year and how much in the second differs between boards, and some boards only ask for the simple cases without partial fractions early on, so check your own specification for how far it goes. Questions often end with a sum to infinity, so lesson 5 covers it for everyone.</p>
+    <p><b>Calculator or by hand?</b> Do these by hand. Questions say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and they ask for a formula in {m:n}, which a calculator cannot give. A calculator is useful afterwards, to check a formula for one or two values of {m:n}: add the first few terms and compare.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span>. Many answers here are fractions. A fraction that does not stop as a decimal should be typed as a fraction.</li>
+        <li>Type a negative number like <span class="typed">-30</span>, with the minus sign first.</li>
+        <li>A question that asks for how many, or for a value of {m:n}, wants only the number.</li>
+        <li>Questions that ask for a formula in {m:n} are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="1/6" data-mode="value">
+      <p class="qtext">Work out {m:frac(1, 2)-frac(1, 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Write both fractions over a common bottom: the smallest number that 2 and 3 both go into.</li><li>{m:frac(1, 2)=frac(3, 6)} and {m:frac(1, 3)=frac(2, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You subtracted the tops and the bottoms separately: {m:frac(1-1, 2-3)}. To subtract fractions, put them over a common bottom first.</li>
+        <li data-if="-1">You subtracted the bottoms, {m:2-3=-1}, and kept the top. The bottoms stay as they are, once they match.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)-frac(1, 3)=frac(3, 6)-frac(2, 6)=frac(1, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:frac(1, r(r+1))=frac(A, r)+frac(B, r+1)}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:r(r+1)}: {m:1=A(r+1)+B r}.</li><li>Put {m:r=-1} into that, so that the {m:A} term disappears.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:A}, which comes from {m:r=0}. For {m:B}, put {m:r=-1} into {m:1=A(r+1)+B r}: {m:1=-B}, so {m:B=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:1=A(r+1)+B r}. Put {m:r=0}: {m:1=A}. Put {m:r=-1}: {m:1=-B}, so {m:B=-1}. So {m:frac(1, r(r+1))=frac(1, r)-frac(1, r+1)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/6" data-mode="value">
+      <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=frac(n, n+1)}. Find {m:S_5}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Put {m:n=5} into the formula.</li><li>The top is 5. The bottom is {m:n+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You put 5 in both places. The bottom is {m:n+1=6}, not {m:n}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_5=frac(5, 5+1)=frac(5, 6)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=2, 5)r}. Type only the number.</p>
+      <ol class="ladder"><li>The counter {m:r} starts at 2 and goes up to 5, in steps of 1.</li><li>Add 2, 3, 4 and 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That starts at {m:r=1}. This sum starts at {m:r=2}, so the 1 is not included.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(r=2, 5)r=2+3+4+5=14}.</p></div>
+    </div>
+    <div class="q" data-answers="55" data-mode="value">
+      <p class="qtext">Use {m:sum(r=1, n)r=frac(n(n+1), 2)} to work out {m:sum(r=1, 10)r}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=10} into the formula.</li><li>{m:frac(10*11, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="110">You did not divide by 2. The formula is {m:frac(n(n+1), 2)}, so {m:frac(110, 2)=55}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(10*11, 2)=frac(110, 2)=55}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">{m:frac(1, r(r+2))=frac(A, r)+frac(B, r+2)}. Find {m:A}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:r(r+2)}: {m:1=A(r+2)+B r}.</li><li>Put {m:r=0} into that, so that the {m:B} term disappears.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You have {m:1=2A}, and {m:A} is the number you multiply 2 by to get 1, which is a half. Divide by 2, do not multiply.</li>
+        <li data-if="1">Put {m:r=0} into {m:1=A(r+2)+B r}: {m:1=2A}, so {m:A=frac(1, 2)}, not 1.</li>
+      </ul>
+      <div class="solution"><p>{m:1=A(r+2)+B r}. Put {m:r=0}: {m:1=2A}, so {m:A=frac(1, 2)}. (Putting {m:r=-2} gives {m:B=-frac(1, 2)}.)</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Cancelling in pairs</h2>
+    <p>Write out the sum {m:sum(r=1, 5)(frac(1, r)-frac(1, r+1))} term by term:</p>
+    <p>{m:(1-frac(1, 2))+(frac(1, 2)-frac(1, 3))+(frac(1, 3)-frac(1, 4))+(frac(1, 4)-frac(1, 5))+(frac(1, 5)-frac(1, 6))}</p>
+    <p>The {m:-frac(1, 2)} in the first bracket is cancelled by the {m:+frac(1, 2)} in the second, the {m:-frac(1, 3)} by the {m:+frac(1, 3)} after it, and so on. Everything cancels except the first piece, 1, and the last piece, {m:-frac(1, 6)}. The sum is {m:1-frac(1, 6)=frac(5, 6)}. The pieces fold away into each other like a telescope, so this is also called a <b>telescoping</b> series.</p>
+    <p>The pattern is that each term is a <b>difference</b>: a function of {m:r}, minus the same function of {m:r+1}. Call the function {m:f}. Then the term is {m:f(r)-f(r+1)}, and</p>
+    <p>{m:sum(r=1, n)(f(r)-f(r+1))=(f(1)-f(2))+(f(2)-f(3))+"..."+(f(n)-f(n+1))=f(1)-f(n+1)}</p>
+    <div class="key">
+      <p><b>Key idea:</b> if each term of a series is {m:f(r)-f(r+1)}, then {m:sum(r=1, n)(f(r)-f(r+1))=f(1)-f(n+1)}: the first piece, minus the piece after the last. If the terms are the other way round, {m:f(r+1)-f(r)}, the answer is the other way round too: {m:f(n+1)-f(1)}. If the sum starts at {m:r=a}, the first piece is {m:f(a)}. When you are not sure, write out the first two or three terms and the last two or three, and see what is left.</p>
+    </div>
+    <p>The same idea works for any function, not only fractions.</p>
+    <div class="worked">
+      <h3>Worked example: a formula in {m:n}</h3>
+      <p>Find {m:sum(r=1, n)(frac(1, r)-frac(1, r+1))}, as a single fraction.</p>
+      <ol class="steps">
+        <li>Here {m:f(r)=frac(1, r)}, and the term is {m:f(r)-f(r+1)}. Write out the first terms and the last: {m:(1-frac(1, 2))+(frac(1, 2)-frac(1, 3))+"..."+(frac(1, n)-frac(1, n+1))}.</li>
+        <li>Everything cancels in pairs except the first piece, {m:f(1)=1}, and the last, {m:-f(n+1)=-frac(1, n+1)}.</li>
+        <li>The sum is {m:1-frac(1, n+1)=frac(n+1, n+1)-frac(1, n+1)=frac(n, n+1)}.</li>
+      </ol>
+      <p>Check with {m:n=3}: {m:frac(1, 2)+frac(1, 6)+frac(1, 12)=frac(6+2+1, 12)=frac(3, 4)}, and {m:frac(n, n+1)=frac(3, 4)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number of terms</h3>
+      <p>Work out {m:sum(r=1, 99)(frac(1, r)-frac(1, r+1))}.</p>
+      <ol class="steps">
+        <li>This is the result above with {m:n=99}: {m:1-frac(1, 99+1)}.</li>
+        <li>{m:1-frac(1, 100)=frac(99, 100)}. There was no need to add 99 terms.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the difference the other way round</h3>
+      <p>Find {m:sum(r=1, n)((r+1)^2-r^2)}.</p>
+      <ol class="steps">
+        <li>The term is {m:f(r+1)-f(r)}, with {m:f(r)=r^2}. Write out the first terms: {m:(2^2-1^2)+(3^2-2^2)+(4^2-3^2)+"..."+((n+1)^2-n^2)}.</li>
+        <li>The {m:2^2} cancels with the {m:-2^2}, the {m:3^2} with the {m:-3^2}, and so on. What is left is the last piece, {m:(n+1)^2}, and the first, {m:-1^2}.</li>
+        <li>The sum is {m:(n+1)^2-1=n^2+2n}.</li>
+      </ol>
+      <p>Check with {m:n=3}: the terms are {m:3, 5, 7}, which add up to 15, and {m:3^2+2*3=15}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum that does not start at 1</h3>
+      <p>Find {m:sum(r=4, n)(frac(1, r)-frac(1, r+1))}, for {m:n>=4}.</p>
+      <ol class="steps">
+        <li>The first term is {m:frac(1, 4)-frac(1, 5)}, so the first piece left is {m:f(4)=frac(1, 4)}, not {m:f(1)}.</li>
+        <li>The last piece left is still {m:-f(n+1)=-frac(1, n+1)}.</li>
+        <li>The sum is {m:frac(1, 4)-frac(1, n+1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the difference with {m:r-1}</h3>
+      <p>Find {m:sum(r=1, n)(r^2-(r-1)^2)}.</p>
+      <ol class="steps">
+        <li>The term is {m:f(r)-f(r-1)}, with {m:f(r)=r^2}. For {m:r=1} it is {m:1^2-0^2}, for {m:r=2} it is {m:2^2-1^2}, and the last is {m:n^2-(n-1)^2}.</li>
+        <li>Each {m:r^2} cancels with the {m:-r^2} in the next term. What is left is the last piece, {m:n^2}, and the first, {m:-0^2=0}.</li>
+        <li>The sum is {m:n^2}. Check: {m:1+3+5=9=3^2}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:sum(r=1, n)(frac(1, r+1)-frac(1, r+2))}.</p>
+      <ol class="steps">
+        <li>The first term is {m:frac(1, 2)-frac(1, 3)}, so the first piece left is {m:frac(1, k)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The last term is {m:frac(1, n+1)-frac(1, n+2)}, so the last piece left is {m:-frac(1, n+m)}, where {m:m=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum is {m:frac(1, 2)-frac(1, n+2)=frac(n, 2(n+2))}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cancelling in pairs</h2>
+    <div class="q" data-answers="9/10" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 9)(frac(1, r)-frac(1, r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The first piece left is {m:f(1)}. The last piece left is minus {m:f(10)}.</li><li>{m:f(r)=frac(1, r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You kept the first piece, {m:f(1)=1}, and lost the last. The last piece is {m:-f(10)=-frac(1, 10)}, so the sum is {m:1-frac(1, 10)}.</li>
+        <li data-if="1/10">That is the last piece on its own, and with the wrong sign. The sum is the first piece, 1, take away {m:frac(1, 10)}.</li>
+      </ul>
+      <div class="solution"><p>{m:f(1)-f(10)=1-frac(1, 10)=frac(9, 10)}.</p></div>
+    </div>
+    <div class="q" data-answers="440" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 20)((r+1)^2-r^2)}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r+1)-f(r)} with {m:f(r)=r^2}. The sum is {m:f(21)-f(1)}.</li><li>{m:21^2=441}.</li></ol>
+      <ul class="wrong">
+        <li data-if="441">You forgot the first piece. The sum is {m:f(21)-f(1)=441-1}, because the {m:-1^2} in the first term is not cancelled by anything.</li>
+        <li data-if="400">You used {m:20^2}. The last term is {m:21^2-20^2}, so the piece left over is {m:21^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(r=1, 20)((r+1)^2-r^2)=21^2-1^2=441-1=440}.</p></div>
+    </div>
+    <div class="q" data-answers="10/39" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=3, 12)(frac(1, r)-frac(1, r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The sum starts at {m:r=3}, so the first piece left is {m:f(3)}.</li><li>The last piece is {m:-f(13)}, because the last term is {m:frac(1, 12)-frac(1, 13)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12/13">You started at {m:r=1}: {m:1-frac(1, 13)}. The first term here is {m:frac(1, 3)-frac(1, 4)}, so the first piece is {m:frac(1, 3)}.</li>
+        <li data-if="1/4">You used {m:frac(1, 12)} as the last piece. The last term is {m:frac(1, 12)-frac(1, 13)}, so the piece left is {m:-frac(1, 13)}.</li>
+      </ul>
+      <div class="solution"><p>{m:f(3)-f(13)=frac(1, 3)-frac(1, 13)=frac(13-3, 39)=frac(10, 39)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is {m:sum(r=1, n)(frac(1, r+2)-frac(1, r+3))}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:frac(1, 3)-frac(1, n+3)}</li>
+        <li data-why="The first term is one third minus one quarter, so the piece left at the start is one third, not one half. A half would be the first piece if the term started with one over r plus one.">It is {m:frac(1, 2)-frac(1, n+3)}</li>
+        <li data-why="The last term is one over n plus two, minus one over n plus three, so the piece left at the end is one over n plus three. One over n plus two is cancelled by the next-to-last term.">It is {m:frac(1, 3)-frac(1, n+2)}</li>
+      </ul>
+      <ol class="ladder"><li>Write out the first term and the last term.</li><li>The first term is {m:frac(1, 3)-frac(1, 4)}. The last is {m:frac(1, n+2)-frac(1, n+3)}.</li></ol>
+      <div class="solution"><p>{m:f(1)-f(n+1)} with {m:f(r)=frac(1, r+2)}: {m:f(1)=frac(1, 3)} and {m:f(n+1)=frac(1, n+3)}. So the sum is {m:frac(1, 3)-frac(1, n+3)}.</p></div>
+    </div>
+    <div class="q" data-answers="15/16" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 3)(frac(1, r^2)-frac(1, (r+1)^2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The term is {m:f(r)-f(r+1)} with {m:f(r)=frac(1, r^2)}.</li><li>The sum is {m:f(1)-f(4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/4">That is {m:1-frac(1, 2^2)}, which is the sum of one term. There are three terms, so the last piece is {m:f(4)=frac(1, 16)}.</li>
+        <li data-if="1/16">That is the last piece on its own. The sum is {m:f(1)-f(4)=1-frac(1, 16)}.</li>
+      </ul>
+      <div class="solution"><p>{m:f(1)-f(4)=1-frac(1, 16)=frac(15, 16)}. Check by adding: {m:frac(3, 4)+frac(5, 36)+frac(7, 144)=frac(108+20+7, 144)=frac(135, 144)=frac(15, 16)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The terms of a long series are all of the form {m:f(r)-f(r+1)}, and the series is added from {m:r=1} to {m:r=n}, for a large {m:n}. How many pieces are left after everything that can cancel has cancelled? Type only the number.</p>
+      <ol class="ladder"><li>Think about the first term and the last term.</li><li>What is left from the first term, and what is left from the last?</li></ol>
+      <div class="solution"><p>Two pieces are left: {m:f(1)} from the first term, and {m:-f(n+1)} from the last. Every piece in between cancels with its neighbour.</p></div>
+    </div>
+    <div class="q" data-answers="124" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 4)((r+1)^3-r^3)}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:f(5)-f(1)} with {m:f(r)=r^3}.</li><li>{m:5^3=125}.</li></ol>
+      <ul class="wrong">
+        <li data-if="125">You forgot to take away {m:f(1)=1^3}. The sum is {m:5^3-1^3}.</li>
+        <li data-if="64">You used {m:4^3}. The last term is {m:5^3-4^3}, so the piece left at the end is {m:5^3}.</li>
+      </ul>
+      <div class="solution"><p>{m:5^3-1^3=125-1=124}. Check: {m:7+19+37+61=124}.</p></div>
+    </div>
+    <div class="q" data-answers="225" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 15)(r^2-(r-1)^2)}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r)-f(r-1)}. The sum is the last piece, {m:f(15)}, minus the piece before the first, {m:f(0)}.</li><li>{m:f(0)=0^2=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="224">You took away {m:f(1)=1}. The first term is {m:1^2-0^2}, so the piece that is not cancelled is {m:-0^2=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:15^2-0^2=225}. The terms are the odd numbers {m:1+3+5+"..."+29}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 4)5(frac(1, r)-frac(1, r+1))}. Type only the number.</p>
+      <ol class="ladder"><li>Take the 5 outside the sum, and use {m:f(1)-f(5)}.</li><li>{m:1-frac(1, 5)=frac(4, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/5">That is the sum without the 5. The 5 multiplies the whole sum: {m:5*frac(4, 5)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:5(1-frac(1, 5))=5*frac(4, 5)=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Differences that skip terms</h2>
+    <p>Not every difference is between neighbours. Look at {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))}. The second half of a term is {m:frac(1, r+2)}, two steps on. Write out the terms, and put the cancelling pieces under each other:</p>
+    <p>{m:(1-frac(1, 3))+(frac(1, 2)-frac(1, 4))+(frac(1, 3)-frac(1, 5))+(frac(1, 4)-frac(1, 6))+"..."+(frac(1, n-1)-frac(1, n+1))+(frac(1, n)-frac(1, n+2))}</p>
+    <p>The {m:-frac(1, 3)} in the first term is cancelled by the {m:+frac(1, 3)} in the third term, the {m:-frac(1, 4)} in the second term by the {m:+frac(1, 4)} in the fourth term, and so on. The pieces that cannot be cancelled are the first two at the start, {m:1} and {m:frac(1, 2)}, and the last two at the end, {m:-frac(1, n+1)} and {m:-frac(1, n+2)}. So</p>
+    <p>{m:sum(r=1, n)(frac(1, r)-frac(1, r+2))=1+frac(1, 2)-frac(1, n+1)-frac(1, n+2)}</p>
+    <div class="key">
+      <p><b>Key idea:</b> if each term is {m:f(r)-f(r+k)}, then {m:k} pieces are left at each end: {m:f(1)+f(2)+"..."+f(k)} at the start and {m:-f(n+1)-f(n+2)-"..."-f(n+k)} at the end. That is {m:2k} pieces in all (for {m:n>=k}). To be sure, write out the first {m:k+1} and the last {m:k+1} terms, and cross out the pairs.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a gap of 2, as a single fraction</h3>
+      <p>Show that {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))=frac(n(3n+5), 2(n+1)(n+2))}.</p>
+      <ol class="steps">
+        <li>From above, the sum is {m:frac(3, 2)-frac(1, n+1)-frac(1, n+2)}.</li>
+        <li>The last two pieces over a common bottom: {m:frac(1, n+1)+frac(1, n+2)=frac(2n+3, (n+1)(n+2))}.</li>
+        <li>So the sum is {m:frac(3(n+1)(n+2)-2(2n+3), 2(n+1)(n+2))=frac(3n^2+9n+6-4n-6, 2(n+1)(n+2))=frac(3n^2+5n, 2(n+1)(n+2))=frac(n(3n+5), 2(n+1)(n+2))}.</li>
+      </ol>
+      <p>Check with {m:n=1}: the sum is {m:1-frac(1, 3)=frac(2, 3)}, and {m:frac(1*8, 2*2*3)=frac(2, 3)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number of terms</h3>
+      <p>Work out {m:sum(r=1, 10)(frac(1, r)-frac(1, r+2))}.</p>
+      <ol class="steps">
+        <li>Two pieces at each end, with {m:n=10}: {m:1+frac(1, 2)-frac(1, 11)-frac(1, 12)}.</li>
+        <li>Over a common bottom of 132: {m:frac(198, 132)-frac(12, 132)-frac(11, 132)=frac(175, 132)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum that starts at 2</h3>
+      <p>Find {m:sum(r=2, n)(frac(1, r-1)-frac(1, r+1))}.</p>
+      <ol class="steps">
+        <li>With {m:f(r)=frac(1, r)}, the term is {m:f(r-1)-f(r+1)}. The first term, {m:r=2}, is {m:1-frac(1, 3)}, and the second, {m:r=3}, is {m:frac(1, 2)-frac(1, 4)}.</li>
+        <li>The pieces left at the start are {m:1} and {m:frac(1, 2)}. The last terms are {m:frac(1, n-2)-frac(1, n)} and {m:frac(1, n-1)-frac(1, n+1)}, so the pieces left at the end are {m:-frac(1, n)} and {m:-frac(1, n+1)}.</li>
+        <li>The sum is {m:frac(3, 2)-frac(1, n)-frac(1, n+1)}.</li>
+      </ol>
+      <p>Check with {m:n=3}: {m:(1-frac(1, 3))+(frac(1, 2)-frac(1, 4))=frac(11, 12)}, and {m:frac(3, 2)-frac(1, 3)-frac(1, 4)=frac(18-4-3, 12)=frac(11, 12)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a gap of 2 with squares</h3>
+      <p>Find {m:sum(r=1, n)((r+2)^2-r^2)}.</p>
+      <ol class="steps">
+        <li>The term is {m:f(r+2)-f(r)} with {m:f(r)=r^2}, so the pieces at the end are positive, and those at the start are negative.</li>
+        <li>The pieces left are {m:(n+1)^2+(n+2)^2} at the end, and {m:-1^2-2^2} at the start.</li>
+        <li>The sum is {m:(n^2+2n+1)+(n^2+4n+4)-5=2n^2+6n}.</li>
+      </ol>
+      <p>Check with {m:n=2}: the terms are {m:3^2-1^2=8} and {m:4^2-2^2=12}, which add up to 20, and {m:2*4+12=20}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the pieces left at the start of {m:sum(r=1, n)(frac(1, r)-frac(1, r+3))}.</p>
+      <ol class="steps">
+        <li>The gap is 3, so three pieces are left at the start: {m:1}, {m:frac(1, 2)} and {m:frac(1, k)}, where {m:k=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>They add up to {m:1+frac(1, 2)+frac(1, 3)=frac(a, 6)}, where {m:a=}<span class="blank" data-answers="11">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum is {m:frac(11, 6)-frac(1, n+1)-frac(1, n+2)-frac(1, n+3)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: differences that skip terms</h2>
+    <div class="q" data-answers="58/45" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 8)(frac(1, r)-frac(1, r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The gap is 2, so two pieces are left at each end.</li><li>{m:1+frac(1, 2)-frac(1, 9)-frac(1, 10)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/10">You treated the gap as 1: {m:1-frac(1, 10)}. The second half of each term is {m:frac(1, r+2)}, two steps on, so two pieces are left at each end.</li>
+        <li data-if="7/5">You kept two pieces at the start but only one at the end: {m:frac(3, 2)-frac(1, 10)}. Two pieces are left at the end as well: {m:-frac(1, 9)} and {m:-frac(1, 10)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3, 2)-frac(1, 9)-frac(1, 10)=frac(135, 90)-frac(10, 90)-frac(9, 90)=frac(116, 90)=frac(58, 45)}.</p></div>
+    </div>
+    <div class="q" data-answers="-920" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 20)(r^2-(r+2)^2)}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r)-f(r+2)} with {m:f(r)=r^2}. The pieces left are {m:f(1)+f(2)-f(21)-f(22)}.</li><li>{m:21^2=441} and {m:22^2=484}.</li></ol>
+      <ul class="wrong">
+        <li data-if="920">The sign is the wrong way round. Each term is a small square minus a bigger one, so it is negative, and so is the sum.</li>
+        <li data-if="-436">You kept two pieces at the start but only one at the end: {m:1+4-441}. Two pieces are left at the end as well, so the sum is {m:1+4-441-484}.</li>
+      </ul>
+      <div class="solution"><p>{m:1^2+2^2-21^2-22^2=1+4-441-484=-920}. Check: each term is {m:-(4r+4)}, and {m:-(4*210+80)=-920}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The terms of a series are all of the form {m:f(r)-f(r+4)}, and it is added from {m:r=1} to {m:r=n}, for a large {m:n}. How many pieces are left in total after the cancelling? Type only the number.</p>
+      <ol class="ladder"><li>The gap is 4. How many pieces are left at each end?</li><li>Add the two ends.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the pieces at one end. There are four at the start and four at the end.</li>
+        <li data-if="2">That is for a gap of 1, with one piece at each end. A gap of 4 leaves four pieces at each end.</li>
+      </ul>
+      <div class="solution"><p>{m:f(1)+f(2)+f(3)+f(4)} at the start, and {m:-f(n+1)-f(n+2)} {m:-f(n+3)-f(n+4)} at the end: 8 pieces.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:frac(3, 2)-frac(1, n+1)-frac(1, n+2)}</li>
+        <li data-why="This leaves one piece at each end, as if the gap were 1. The gap is 2, so two pieces are left at each end.">It is {m:1-frac(1, n+2)}</li>
+        <li data-why="The two pieces at the start are right, but the end should be the last pieces of the last two terms, which are one over n plus one and one over n plus two. One over n and one over n plus one are cancelled.">It is {m:frac(3, 2)-frac(1, n)-frac(1, n+1)}</li>
+      </ul>
+      <ol class="ladder"><li>Write out the last two terms.</li><li>They are {m:frac(1, n-1)-frac(1, n+1)} and {m:frac(1, n)-frac(1, n+2)}.</li></ol>
+      <div class="solution"><p>The pieces left are {m:1+frac(1, 2)} at the start and {m:-frac(1, n+1)-frac(1, n+2)} at the end. Check with {m:n=1}: {m:1-frac(1, 3)=frac(2, 3)}, and {m:frac(3, 2)-frac(1, 2)-frac(1, 3)=frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="72/55" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=2, 10)(frac(1, r-1)-frac(1, r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The first term is {m:1-frac(1, 3)}, the second is {m:frac(1, 2)-frac(1, 4)}.</li><li>The last two terms are {m:frac(1, 8)-frac(1, 10)} and {m:frac(1, 9)-frac(1, 11)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">That is the pieces at the start only. The last two pieces, {m:-frac(1, 10)} and {m:-frac(1, 11)}, are left as well.</li>
+      </ul>
+      <div class="solution"><p>{m:1+frac(1, 2)-frac(1, 10)-frac(1, 11)=frac(165, 110)-frac(11, 110)-frac(10, 110)=frac(144, 110)=frac(72, 55)}.</p></div>
+    </div>
+    <div class="q" data-answers="-30" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 10)(r-(r+3))}. Type only the number.</p>
+      <ol class="ladder"><li>Do it by simplifying each term first, or with {m:f(r)=r} and a gap of 3.</li><li>Each term is the same number.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That is one term. There are ten terms, and each is {m:-3}.</li>
+      </ul>
+      <div class="solution"><p>Each term is {m:r-(r+3)=-3}, so the sum is {m:10*(-3)=-30}. With the pieces: {m:1+2+3-11-12-13=6-36=-30}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)(frac(1, r)-frac(1, r+2))=frac(n(3n+b), 2(n+1)(n+2))}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=1} into both sides. The left side is {m:1-frac(1, 3)}.</li><li>The right side is {m:frac(3+b, 12)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the number in front of the {m:n} inside the bracket. The unknown is the number added, {m:b}. Put {m:n=1}: {m:frac(2, 3)=frac(3+b, 12)}.</li>
+      </ul>
+      <div class="solution"><p>With {m:n=1}: {m:frac(2, 3)=frac(1*(3+b), 2*2*3)=frac(3+b, 12)}, so {m:3+b=8} and {m:b=5}.</p></div>
+    </div>
+    <div class="q" data-answers="95/168" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 5)(frac(1, r+1)-frac(1, r+3))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>With {m:f(r)=frac(1, r+1)}, the term is {m:f(r)-f(r+2)}.</li><li>The pieces left are {m:f(1)+f(2)-f(6)-f(7)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/6">That is the two pieces at the start only. The pieces at the end, {m:-frac(1, 7)} and {m:-frac(1, 8)}, are left as well.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)+frac(1, 3)-frac(1, 7)-frac(1, 8)=frac(140, 168)-frac(24, 168)-frac(21, 168)=frac(95, 168)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Splitting a term with partial fractions</h2>
+    <p>Most terms do not arrive as a difference. A term such as {m:frac(1, r(r+1))} is a single fraction, but partial fractions split it into a difference:</p>
+    <p>{m:frac(1, r(r+1))=frac(1, r)-frac(1, r+1)}</p>
+    <p>(Put {m:1=A(r+1)+B r}. Then {m:r=0} gives {m:A=1} and {m:r=-1} gives {m:B=-1}.) Now each term has the form {m:f(r)-f(r+1)} with {m:f(r)=frac(1, r)}, so</p>
+    <p>{m:sum(r=1, n)frac(1, r(r+1))=1-frac(1, n+1)=frac(n, n+1)}</p>
+    <p>A product of two factors {m:r} and {m:r+k} always splits in the same way. The pieces have a gap of {m:k}, and the sum is divided by {m:k}:</p>
+    <p>{m:frac(1, r(r+k))=frac(1, k)(frac(1, r)-frac(1, r+k))}</p>
+    <div class="key">
+      <p><b>Key idea:</b> split the term into partial fractions, then check that the pieces are the same function evaluated at two different places, such as {m:r} and {m:r+k}. If they are, the series telescopes: write out the first few terms and the last few, and find the pieces that survive. A number in front of a term is taken outside the sum. If the factors are {m:2r-1} and {m:2r+1}, the pieces are {m:f(r)=frac(1, 2r-1)} and {m:f(r+1)=frac(1, 2r+1)}. They are neighbours as values of {m:r}, even though the numbers in the bottoms are 2 apart, so the gap is 1.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product of neighbours</h3>
+      <p>Find {m:sum(r=1, n)frac(1, r(r+1))}.</p>
+      <ol class="steps">
+        <li>{m:frac(1, r(r+1))=frac(1, r)-frac(1, r+1)}, from the working above.</li>
+        <li>The sum telescopes: {m:(1-frac(1, 2))+(frac(1, 2)-frac(1, 3))+"..."+(frac(1, n)-frac(1, n+1))=1-frac(1, n+1)=frac(n, n+1)}.</li>
+      </ol>
+      <p>Check with {m:n=4}: {m:frac(1, 2)+frac(1, 6)+frac(1, 12)+frac(1, 20)=frac(30+10+5+3, 60)=frac(4, 5)}, and {m:frac(4, 4+1)=frac(4, 5)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: factors a gap of 2 apart</h3>
+      <p>Find {m:sum(r=1, n)frac(1, r(r+2))}.</p>
+      <ol class="steps">
+        <li>{m:1=A(r+2)+B r}. Put {m:r=0}: {m:A=frac(1, 2)}. Put {m:r=-2}: {m:B=-frac(1, 2)}. So {m:frac(1, r(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+2))}.</li>
+        <li>Take the {m:frac(1, 2)} outside. The inner sum has a gap of 2, so it is {m:1+frac(1, 2)-frac(1, n+1)-frac(1, n+2)}.</li>
+        <li>The sum is {m:frac(1, 2)(frac(3, 2)-frac(1, n+1)-frac(1, n+2))=frac(3, 4)-frac(1, 2(n+1))-frac(1, 2(n+2))}.</li>
+      </ol>
+      <p>Check with {m:n=1}: the left side is {m:frac(1, 3)}, and {m:frac(3, 4)-frac(1, 4)-frac(1, 6)=frac(9-3-2, 12)=frac(1, 3)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: odd numbers</h3>
+      <p>Find {m:sum(r=1, n)frac(1, (2r-1)(2r+1))}.</p>
+      <ol class="steps">
+        <li>{m:1=A(2r+1)+B(2r-1)}. Put {m:r=frac(1, 2)}: {m:1=2A}, so {m:A=frac(1, 2)}. Put {m:r=-frac(1, 2)}: {m:1=-2B}, so {m:B=-frac(1, 2)}.</li>
+        <li>So the term is {m:frac(1, 2)(frac(1, 2r-1)-frac(1, 2r+1))}. With {m:f(r)=frac(1, 2r-1)}, the second piece is {m:f(r+1)=frac(1, 2r+1)}, so this is {m:frac(1, 2)(f(r)-f(r+1))}.</li>
+        <li>The sum is {m:frac(1, 2)(f(1)-f(n+1))=frac(1, 2)(1-frac(1, 2n+1))=frac(1, 2)*frac(2n, 2n+1)=frac(n, 2n+1)}.</li>
+      </ol>
+      <p>Check with {m:n=3}: {m:frac(1, 3)+frac(1, 15)+frac(1, 35)=frac(35+7+3, 105)=frac(3, 7)}, and {m:frac(3, 7)} is {m:frac(n, 2n+1)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three factors</h3>
+      <p>Find {m:sum(r=1, n)frac(1, r(r+1)(r+2))}.</p>
+      <ol class="steps">
+        <li>{m:1=A(r+1)(r+2)+B r(r+2)+C r(r+1)}. Put {m:r=0}: {m:A=frac(1, 2)}. Put {m:r=-1}: {m:B=-1}. Put {m:r=-2}: {m:C=frac(1, 2)}.</li>
+        <li>Group the pieces so that each group is a difference: {m:frac(1, r(r+1)(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+1))-frac(1, 2)(frac(1, r+1)-frac(1, r+2))}. With {m:g(r)=frac(1, r(r+1))}, the first bracket is {m:g(r)}, and the second is {m:g(r+1)}. So the term is {m:frac(1, 2)(g(r)-g(r+1))}.</li>
+        <li>The sum is {m:frac(1, 2)(g(1)-g(n+1))=frac(1, 2)(frac(1, 2)-frac(1, (n+1)(n+2)))=frac(1, 4)-frac(1, 2(n+1)(n+2))}.</li>
+      </ol>
+      <p>Check with {m:n=2}: {m:frac(1, 6)+frac(1, 24)=frac(5, 24)}, and {m:frac(1, 4)-frac(1, 2*3*4)=frac(6, 24)-frac(1, 24)=frac(5, 24)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the pieces left in {m:sum(r=1, n)frac(1, r(r+4))}.</p>
+      <ol class="steps">
+        <li>{m:1=A(r+4)+B r}. Put {m:r=0}: {m:1=4A}, so {m:A=frac(1, k)}, where {m:k=}<span class="blank" data-answers="4">___</span>. The term is {m:frac(1, 4)(frac(1, r)-frac(1, r+4))}.</li>
+        <li>The gap is 4, so four pieces are left at the start: {m:1+frac(1, 2)+frac(1, 3)+frac(1, 4)=frac(a, 12)}, where {m:a=}<span class="blank" data-answers="25">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum is one quarter of {m:frac(25, 12)-frac(1, n+1)-frac(1, n+2)} {m:-frac(1, n+3)-frac(1, n+4)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: partial fractions</h2>
+    <div class="q" data-answers="1/5" data-mode="value">
+      <p class="qtext">{m:frac(1, r(r+5))=frac(A, r)+frac(B, r+5)}. Find {m:A}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:r(r+5)}: {m:1=A(r+5)+B r}.</li><li>Put {m:r=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the number in the bracket. With {m:r=0}, {m:1=5A}, so {m:A=frac(1, 5)}.</li>
+      </ul>
+      <div class="solution"><p>Put {m:r=0} into {m:1=A(r+5)+B r}: {m:1=5A}, so {m:A=frac(1, 5)}. Then {m:B=-frac(1, 5)}, from {m:r=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="9/10" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 9)frac(1, r(r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(1, r(r+1))=frac(1, r)-frac(1, r+1)}.</li><li>The sum is {m:f(1)-f(10)} with {m:f(r)=frac(1, r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/10">That is the last piece on its own. The sum is {m:1-frac(1, 10)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(r=1, 9)frac(1, r(r+1))=1-frac(1, 10)=frac(9, 10)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/7" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 12)frac(1, (r+1)(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(1, (r+1)(r+2))=frac(1, r+1)-frac(1, r+2)}.</li><li>The first piece is {m:frac(1, 2)}. The last is {m:-frac(1, 14)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12/13">That is for {m:frac(1, r(r+1))}, which starts at 1. The first term here is {m:frac(1, 2*3)}, whose first piece is {m:frac(1, 2)}.</li>
+        <li data-if="11/26">You used {m:frac(1, 13)} as the last piece. The last term is {m:frac(1, 13)-frac(1, 14)}, so the piece left is {m:-frac(1, 14)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)-frac(1, 14)=frac(7, 14)-frac(1, 14)=frac(6, 14)=frac(3, 7)}.</p></div>
+    </div>
+    <div class="q" data-answers="175/264" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 10)frac(1, r(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(1, r(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+2))}.</li><li>The inner sum is {m:1+frac(1, 2)-frac(1, 11)-frac(1, 12)=frac(175, 132)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="175/132">You forgot the {m:frac(1, 2)} in front. {m:frac(1, r(r+2))} is half of {m:frac(1, r)-frac(1, r+2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*frac(175, 132)=frac(175, 264)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is equal to {m:frac(1, r(r+3))}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:frac(1, 3)(frac(1, r)-frac(1, r+3))}</li>
+        <li data-why="This leaves out the factor of one third. Putting the pieces over a common bottom gives three over r times r plus three, which is three times too big.">It is {m:frac(1, r)-frac(1, r+3)}</li>
+        <li data-why="This is the negative of the right answer. For positive r, one over r is bigger than one over r plus three, so this version is negative, but the original fraction is positive.">It is {m:frac(1, 3)(frac(1, r+3)-frac(1, r))}</li>
+      </ul>
+      <ol class="ladder"><li>Combine {m:frac(1, r)-frac(1, r+3)} into one fraction.</li><li>{m:frac(1, r)-frac(1, r+3)=frac(3, r(r+3))}.</li></ol>
+      <div class="solution"><p>{m:frac(1, r)-frac(1, r+3)=frac(r+3-r, r(r+3))=frac(3, r(r+3))}, so {m:frac(1, r(r+3))} is one third of it.</p></div>
+    </div>
+    <div class="q" data-answers="10/21" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 10)frac(1, (2r-1)(2r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The sum is {m:frac(n, 2n+1)}, but check it by writing out the pieces if you are not sure.</li><li>The pieces left are {m:frac(1, 2)(1-frac(1, 21))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That is the sum of infinitely many terms. For ten terms the last piece is {m:-frac(1, 21)}, and it does not vanish.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)(1-frac(1, 21))=frac(1, 2)*frac(20, 21)=frac(10, 21)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/21" data-mode="value">
+      <p class="qtext">Use {m:sum(r=1, n)frac(1, r(r+1)(r+2))=frac(1, 4)-frac(1, 2(n+1)(n+2))} to work out {m:sum(r=1, 5)frac(1, r(r+1)(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Put {m:n=5}: {m:2(n+1)(n+2)=2*6*7}.</li><li>{m:frac(1, 4)-frac(1, 84)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19/84">You forgot the 2 in {m:2(n+1)(n+2)}: you used {m:frac(1, 42)}. The bottom is {m:2*6*7=84}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 4)-frac(1, 84)=frac(21, 84)-frac(1, 84)=frac(20, 84)=frac(5, 21)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:frac(1, r(r+1)(r+2))=frac(A, r)+frac(B, r+1)+frac(C, r+2)}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply by {m:r(r+1)(r+2)}: {m:1=A(r+1)(r+2)+B r(r+2)+C r(r+1)}.</li><li>Put {m:r=-1}: the {m:A} and {m:C} terms vanish.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The sign is wrong. With {m:r=-1}, {m:B r(r+2)=B*(-1)*(1)=-B}, so {m:1=-B}.</li>
+        <li data-if="1/2">That is {m:A} (or {m:C}), found by putting {m:r=0}. For {m:B} put {m:r=-1}.</li>
+      </ul>
+      <div class="solution"><p>Put {m:r=-1}: {m:1=B*(-1)*(1)=-B}, so {m:B=-1}. Also {m:A=frac(1, 2)} and {m:C=frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="49/25" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 49)frac(2, r(r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take the 2 outside: {m:2sum(r=1, 49)frac(1, r(r+1))}.</li><li>The inner sum is {m:1-frac(1, 50)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49/50">That is the sum without the 2. The 2 multiplies the whole sum.</li>
+      </ul>
+      <div class="solution"><p>{m:2(1-frac(1, 50))=2*frac(49, 50)=frac(49, 25)}.</p></div>
+    </div>
+    <div class="q" data-answers="17/5" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 4)frac(6, r(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(6, r(r+2))=3(frac(1, r)-frac(1, r+2))}.</li><li>The inner sum is {m:1+frac(1, 2)-frac(1, 5)-frac(1, 6)=frac(17, 15)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17/15">That is the sum without the 3. {m:frac(6, r(r+2))} is 3 times {m:frac(1, r)-frac(1, r+2)}, because {m:frac(1, r)-frac(1, r+2)=frac(2, r(r+2))}.</li>
+      </ul>
+      <div class="solution"><p>{m:3*frac(17, 15)=frac(17, 5)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Other kinds of difference</h2>
+    <p>Nothing in the method needs the function {m:f} to be a fraction. Wherever a term can be written as {m:f(r+1)-f(r)}, or any other difference of the same function at two places, the series telescopes. Four kinds are common. A question usually gives you a hint: &ldquo;show that&rdquo; the term equals a difference, and then &ldquo;hence&rdquo; find the sum.</p>
+    <ul class="tick">
+      <li><b>A product of consecutive numbers.</b> {m:r(r+1)(r+2)-(r-1)r(r+1)=3r(r+1)}, because both products have the factors {m:r(r+1)}, and what is left is {m:(r+2)-(r-1)=3}.</li>
+      <li><b>Logarithms.</b> {m:ln(frac(r+1, r))=ln(r+1)-ln r}, because the log of a quotient is a difference.</li>
+      <li><b>Surds.</b> {m:frac(1, sqrt(r)+sqrt(r+1))=sqrt(r+1)-sqrt(r)}, by multiplying the top and bottom by {m:sqrt(r+1)-sqrt(r)}.</li>
+      <li><b>Factorials.</b> {m:(r+1)!-r! =r*r!}, because {m:(r+1)! =(r+1)*r!}.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> look for a function {m:f} so that each term is {m:f(r+k)-f(r)} or {m:f(r)-f(r+k)}. Use whatever the question gives you: a &ldquo;show that&rdquo; result is the difference to use. If there is no hint, try factorising, partial fractions, rationalising a surd, or the rules of logs, until the term is a difference. The surviving pieces are {m:k} at each end, as before. For logs and surds, always ask whether the pieces left at the end grow without limit: that matters in lesson 5.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product of consecutive numbers</h3>
+      <p>Show that {m:r(r+1)(r+2)-(r-1)r(r+1)=3r(r+1)}. Hence show that {m:sum(r=1, n)r(r+1)=frac(n(n+1)(n+2), 3)}.</p>
+      <ol class="steps">
+        <li>Take out the common factor: {m:r(r+1)[(r+2)-(r-1)]=r(r+1)*3=3r(r+1)}.</li>
+        <li>Let {m:g(r)=r(r+1)(r+2)}. Then {m:(r-1)r(r+1)=g(r-1)}, so {m:3r(r+1)=g(r)-g(r-1)}.</li>
+        <li>Sum from 1 to {m:n}: {m:3sum(r=1, n)r(r+1)=g(n)-g(0)=n(n+1)(n+2)-0}.</li>
+        <li>Divide by 3: {m:sum(r=1, n)r(r+1)=frac(n(n+1)(n+2), 3)}. This is the result in the Standard sums topic. Check with {m:n=3}: {m:2+6+12=20}, and {m:frac(3*4*5, 3)=20}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: logarithms</h3>
+      <p>Find {m:sum(r=1, n)ln(frac(r+1, r))}.</p>
+      <ol class="steps">
+        <li>{m:ln(frac(r+1, r))=ln(r+1)-ln r}, a difference of {m:f(r)=ln r}, with the larger one first.</li>
+        <li>The sum is {m:f(n+1)-f(1)=ln(n+1)-ln 1=ln(n+1)}, because {m:ln 1=0}.</li>
+      </ol>
+      <p>Check with {m:n=3}: {m:ln 2+ln(frac(3, 2))+ln(frac(4, 3))=ln(2*frac(3, 2)*frac(4, 3))=ln 4}. The product of the fractions also telescopes: the 3s and 2s cancel.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: surds</h3>
+      <p>Show that {m:frac(1, sqrt(r)+sqrt(r+1))=sqrt(r+1)-sqrt(r)}, and find {m:sum(r=1, n)frac(1, sqrt(r)+sqrt(r+1))}.</p>
+      <ol class="steps">
+        <li>Multiply the top and bottom by {m:sqrt(r+1)-sqrt(r)}. The bottom is {m:(sqrt(r+1)+sqrt(r))(sqrt(r+1)-sqrt(r))=(r+1)-r=1}.</li>
+        <li>So the term is {m:sqrt(r+1)-sqrt(r)}, a difference of {m:f(r)=sqrt(r)}.</li>
+        <li>The sum is {m:f(n+1)-f(1)=sqrt(n+1)-1}.</li>
+      </ol>
+      <p>Check with {m:n=3}: {m:(sqrt(2)-1)+(sqrt(3)-sqrt(2))+(2-sqrt(3))=1}, and {m:sqrt(4)-1=1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: factorials</h3>
+      <p>Show that {m:(r+1)!-r! =r*r!}. Hence find {m:sum(r=1, n)r*r!}.</p>
+      <ol class="steps">
+        <li>{m:(r+1)! =(r+1)*r!}, so {m:(r+1)!-r! =(r+1)*r!-r! =r*r!}.</li>
+        <li>The term {m:r*r!} is {m:f(r+1)-f(r)} with {m:f(r)=r!}.</li>
+        <li>The sum is {m:f(n+1)-f(1)=(n+1)!-1! =(n+1)!-1}.</li>
+      </ol>
+      <p>Check with {m:n=3}: {m:1*1+2*2+3*6=23}, and {m:4!-1=23}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: deriving a standard result</h3>
+      <p>Show that {m:(r+1)^3-r^3=3r^2+3r+1}. Hence show that {m:sum(r=1, n)r^2=frac(n(n+1)(2n+1), 6)}.</p>
+      <ol class="steps">
+        <li>Expand: {m:(r+1)^3=r^3+3r^2+3r+1}, so the difference is {m:3r^2+3r+1}.</li>
+        <li>Sum from 1 to {m:n}. The left side telescopes: {m:(n+1)^3-1^3=n^3+3n^2+3n}. The right side is {m:3sum(r=1, n)r^2+3sum(r=1, n)r+n}.</li>
+        <li>Use {m:sum(r=1, n)r=frac(n(n+1), 2)}: {m:3sum(r=1, n)r^2=n^3+3n^2+3n-n-frac(3n(n+1), 2)=frac(2n^3+3n^2+n, 2)=frac(n(n+1)(2n+1), 2)}.</li>
+        <li>Divide by 3: {m:sum(r=1, n)r^2=frac(n(n+1)(2n+1), 6)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:sum(r=1, n)ln(frac(r+2, r+1))}.</p>
+      <ol class="steps">
+        <li>{m:ln(frac(r+2, r+1))=ln(r+2)-ln(r+1)}. The first term is {m:ln 3-ln k}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The last term is {m:ln(n+2)-ln(n+1)}, so the piece left at the end is {m:ln(n+m)}, where {m:m=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum is {m:ln(n+2)-ln 2=ln(frac(n+2, 2))}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: other differences</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:r(r+1)(r+2)(r+3)-(r-1)r(r+1)(r+2)=a r(r+1)(r+2)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>Take out the common factor {m:r(r+1)(r+2)}.</li><li>What is left is {m:(r+3)-(r-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You took {m:(r+3)-r}, but the second product has {m:(r-1)} where the first has {m:(r+3)}. What is left is {m:(r+3)-(r-1)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:r(r+1)(r+2)[(r+3)-(r-1)]=4r(r+1)(r+2)}, so {m:a=4}.</p></div>
+    </div>
+    <div class="q" data-answers="100" data-mode="value">
+      <p class="qtext">{m:sum(r=1, 99)ln(frac(r+1, r))=ln k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:ln(frac(r+1, r))=ln(r+1)-ln r}.</li><li>The sum is {m:ln(n+1)-ln 1}, with {m:n=99}.</li></ol>
+      <ul class="wrong">
+        <li data-if="99">You used {m:n}. The last term is {m:ln 100-ln 99}, so the piece left is {m:ln 100}.</li>
+      </ul>
+      <div class="solution"><p>{m:ln 100-ln 1=ln 100}, so {m:k=100}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 15)(sqrt(r+1)-sqrt(r))}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:f(16)-f(1)} with {m:f(r)=sqrt(r)}.</li><li>{m:sqrt(16)=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You forgot to take away {m:f(1)=sqrt(1)=1}. The sum is {m:sqrt(16)-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(16)-sqrt(1)=4-1=3}.</p></div>
+    </div>
+    <div class="q" data-answers="719" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 5)r*r!}. Type only the number.</p>
+      <ol class="ladder"><li>{m:r*r! =(r+1)!-r!}.</li><li>The sum is {m:(n+1)!-1} with {m:n=5}, and {m:6! =720}.</li></ol>
+      <ul class="wrong">
+        <li data-if="720">You forgot to take away {m:1! =1}. The sum is {m:6!-1}.</li>
+        <li data-if="119">That is {m:5!-1}. The last term, {m:5*5! =(6!-5!)}, leaves {m:6!} at the end, so the sum is {m:6!-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:6!-1=720-1=719}. Check: {m:1+4+18+96+600=719}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is equal to {m:frac(1, sqrt(r+1)+sqrt(r))}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:sqrt(r+1)-sqrt(r)}</li>
+        <li data-why="This is the conjugate of the bottom, which is what you multiply by, but it is not the answer. The two roots added would give a number bigger than the root of r plus one, while the fraction is small.">It is {m:sqrt(r+1)+sqrt(r)}</li>
+        <li data-why="This has the sign the wrong way round. The fraction is positive, but the root of r take away the root of r plus one is negative.">It is {m:sqrt(r)-sqrt(r+1)}</li>
+      </ul>
+      <ol class="ladder"><li>Multiply top and bottom by {m:sqrt(r+1)-sqrt(r)}.</li><li>The bottom becomes {m:(r+1)-r}.</li></ol>
+      <div class="solution"><p>{m:frac(1, sqrt(r+1)+sqrt(r))*frac(sqrt(r+1)-sqrt(r), sqrt(r+1)-sqrt(r))=frac(sqrt(r+1)-sqrt(r), (r+1)-r)=sqrt(r+1)-sqrt(r)}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 99)frac(1, sqrt(r+1)+sqrt(r))}. Type only the number.</p>
+      <ol class="ladder"><li>Each term is {m:sqrt(r+1)-sqrt(r)}.</li><li>The sum is {m:sqrt(100)-sqrt(1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You forgot to take away {m:sqrt(1)=1}. The sum is {m:sqrt(100)-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(100)-1=10-1=9}.</p></div>
+    </div>
+    <div class="q" data-answers="1330" data-mode="value">
+      <p class="qtext">Given that {m:(r+1)^3-r^3=3r^2+3r+1}, work out {m:sum(r=1, 10)(3r^2+3r+1)}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r+1)-f(r)} with {m:f(r)=r^3}.</li><li>The sum is {m:f(11)-f(1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1331">You forgot to take away {m:f(1)=1}. The sum is {m:11^3-1^3}.</li>
+        <li data-if="1000">You used {m:10^3}. The last term is {m:11^3-10^3}, so the piece left at the end is {m:11^3}.</li>
+      </ul>
+      <div class="solution"><p>{m:11^3-1^3=1331-1=1330}. Check with the standard sums: {m:3*385+3*55+10=1155+165+10=1330}.</p></div>
+    </div>
+    <div class="q" data-answers="1295" data-mode="value">
+      <p class="qtext">Given that {m:(r+1)^4-r^4=4r^3+6r^2+4r+1}, work out {m:sum(r=1, 5)(4r^3+6r^2+4r+1)}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r+1)-f(r)} with {m:f(r)=r^4}.</li><li>{m:6^4=1296}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1296">You forgot to take away {m:f(1)=1^4}. The sum is {m:6^4-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:6^4-1^4=1296-1=1295}. Check: {m:4*225+6*55+4*15+5=900+330+60+5=1295}.</p></div>
+    </div>
+    <div class="q" data-answers="510" data-mode="value">
+      <p class="qtext">{m:2^r=2^(r+1)-2^r}. Use this to work out {m:sum(r=1, 8)2^r}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r+1)-f(r)} with {m:f(r)=2^r}.</li><li>The sum is {m:f(9)-f(1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="512">You forgot to take away {m:f(1)=2^1=2}, not 1. The sum is {m:2^9-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^9-2^1=512-2=510}. Check: {m:2+4+8+16+32+64+128+256=510}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The sum to infinity</h2>
+    <p>The sum of the first {m:n} terms is written {m:S_n}. If {m:S_n} gets closer and closer to one fixed number as {m:n} grows, with no limit on how close, that number is the <b>sum to infinity</b>, written {m:sum(r=1, infinity)u_r}, and the series is said to <b>converge</b>. Otherwise the series <b>diverges</b>, and there is no sum to infinity.</p>
+    <p>For a telescoping series, the pieces that depend on {m:n} are the ones at the end of the sum. Take {m:S_n=1-frac(1, n+1)} for {m:sum(r=1, n)frac(1, r(r+1))}. As {m:n} gets bigger, {m:frac(1, n+1)} gets smaller, closer and closer to 0, so {m:S_n} gets closer to 1. The picture shows the first few values of {m:S_n}: {m:frac(1, 2), frac(2, 3), frac(3, 4), "..."}.</p>
+    <figure class="figure-lg">{fig:method-of-differences-partial-sums}<figcaption>The sum of the first {m:n} terms of {m:frac(1, r(r+1))} is {m:S_n=frac(n, n+1)}. The points get closer and closer to the dashed line at 1, which is the sum to infinity.</figcaption></figure>
+    <p>In symbols, {m:S_(infinity)=lim(n -> infinity)S_n=lim(n -> infinity)(1-frac(1, n+1))=1}. In practice you find {m:S_n} first, and then say which pieces go to 0.</p>
+    <p>Be careful: a series does not converge just because its terms get small. The terms {m:ln(frac(r+1, r))} get closer and closer to 0, but their sum {m:S_n=ln(n+1)} has no upper limit, so that series diverges. A telescoping series converges only if the pieces left at the end settle down to a fixed value.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find {m:S_n} by telescoping, then let {m:n} become large. A piece such as {m:frac(1, n+1)}, {m:frac(1, n(n+1))} or {m:frac(1, 2n+1)} tends to 0, so it disappears, and the sum to infinity is the pieces left at the start. A piece such as {m:ln(n+1)}, {m:sqrt(n+1)} or {m:(n+1)!} grows without limit, so the series diverges and there is no sum to infinity. The error after {m:n} terms is {m:S_(infinity)-S_n}, the pieces that were left at the end.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum to infinity</h3>
+      <p>Find {m:sum(r=1, infinity)frac(1, r(r+2))}.</p>
+      <ol class="steps">
+        <li>From lesson 3, {m:S_n=frac(3, 4)-frac(1, 2(n+1))-frac(1, 2(n+2))}.</li>
+        <li>As {m:n} grows, {m:frac(1, 2(n+1))} and {m:frac(1, 2(n+2))} both tend to 0.</li>
+        <li>So {m:S_n} tends to {m:frac(3, 4)}, and {m:sum(r=1, infinity)frac(1, r(r+2))=frac(3, 4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum that starts at 2</h3>
+      <p>Find {m:sum(r=2, infinity)frac(1, r^2-1)}.</p>
+      <ol class="steps">
+        <li>{m:r^2-1=(r-1)(r+1)}, so {m:frac(1, r^2-1)=frac(1, 2)(frac(1, r-1)-frac(1, r+1))}. The gap is 2.</li>
+        <li>From lesson 2, {m:sum(r=2, n)(frac(1, r-1)-frac(1, r+1))=frac(3, 2)-frac(1, n)-frac(1, n+1)}. So {m:S_n=frac(1, 2)(frac(3, 2)-frac(1, n)-frac(1, n+1))}.</li>
+        <li>As {m:n} grows, {m:frac(1, n)} and {m:frac(1, n+1)} tend to 0, so the sum to infinity is {m:frac(1, 2)*frac(3, 2)=frac(3, 4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a series that diverges</h3>
+      <p>Does {m:sum(r=1, infinity)ln(frac(r+1, r))} have a sum to infinity?</p>
+      <ol class="steps">
+        <li>From lesson 4, {m:S_n=ln(n+1)}.</li>
+        <li>As {m:n} grows, {m:ln(n+1)} grows without limit, so {m:S_n} does not settle on a number.</li>
+        <li>The series diverges: it has no sum to infinity, even though each term is smaller than the one before.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how close after {m:n} terms</h3>
+      <p>For {m:sum(r=1, n)frac(1, r(r+1))}, what is the smallest {m:n} for which {m:S_n} is within 0.003 of the sum to infinity?</p>
+      <ol class="steps">
+        <li>{m:S_(infinity)=1} and {m:S_n=1-frac(1, n+1)}, so {m:S_(infinity)-S_n=frac(1, n+1)}.</li>
+        <li>Solve {m:frac(1, n+1)<0.003}: {m:n+1>frac(1, 0.003)=333.3"..."}, so {m:n+1>=334}.</li>
+        <li>The smallest {m:n} is 333. Check: {m:frac(1, 334)=0.002994} is less than 0.003, and {m:frac(1, 333)=0.003003} is not.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:sum(r=1, infinity)frac(1, (2r-1)(2r+1))}.</p>
+      <ol class="steps">
+        <li>{m:S_n=frac(1, 2)(1-frac(1, 2n+1))}. As {m:n} grows, {m:frac(1, 2n+1)} tends to {m:a}, where {m:a=}<span class="blank" data-answers="0">___</span>.</li>
+        <li>So {m:S_(infinity)=frac(1, 2)(1-a)=frac(1, k)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:S_(infinity)=frac(1, 2)(1-0)=frac(1, 2)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the sum to infinity</h2>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">Find {m:sum(r=1, infinity)(frac(1, r+1)-frac(1, r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:S_n=f(1)-f(n+1)} with {m:f(r)=frac(1, r+1)}.</li><li>What does {m:frac(1, n+2)} tend to?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the first piece of a sum with {m:f(r)=frac(1, r)}. Here the first term is {m:frac(1, 2)-frac(1, 3)}, so the piece left at the start is {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_n=frac(1, 2)-frac(1, n+2)}, which tends to {m:frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">Find {m:sum(r=1, infinity)frac(1, r(r+1)(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>From lesson 3, {m:S_n=frac(1, 4)-frac(1, 2(n+1)(n+2))}.</li><li>What does {m:frac(1, 2(n+1)(n+2))} tend to?</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You forgot the factor of {m:frac(1, 2)} in front of the sum. The first piece is {m:frac(1, 2)*g(1)=frac(1, 2)*frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2(n+1)(n+2))} tends to 0, so {m:S_(infinity)=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="11/18" data-mode="value">
+      <p class="qtext">Find {m:sum(r=1, infinity)frac(1, r(r+3))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(1, r(r+3))=frac(1, 3)(frac(1, r)-frac(1, r+3))}.</li><li>Three pieces are left at the start: {m:1+frac(1, 2)+frac(1, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11/6">You forgot the {m:frac(1, 3)} in front. {m:frac(1, r(r+3))} is one third of {m:frac(1, r)-frac(1, r+3)}.</li>
+        <li data-if="1/3">That is {m:frac(1, 3)*1}, the first piece only. The gap is 3, so three pieces are left at the start: {m:1+frac(1, 2)+frac(1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_(infinity)=frac(1, 3)(1+frac(1, 2)+frac(1, 3))=frac(1, 3)*frac(11, 6)=frac(11, 18)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:sum(r=1, infinity)frac(4, (2r-1)(2r+1))}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sum(r=1, infinity)frac(1, (2r-1)(2r+1))=frac(1, 2)}, from the faded example.</li><li>The 4 multiplies the whole sum.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That is the sum without the 4. Multiply it by 4.</li>
+      </ul>
+      <div class="solution"><p>{m:4*frac(1, 2)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find {m:sum(r=2, infinity)frac(1, r(r-1))}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(1, r(r-1))=frac(1, r-1)-frac(1, r)}.</li><li>The first piece, for {m:r=2}, is {m:frac(1, 2-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That is the first term, {m:frac(1, 2*1)}, on its own. The first term is {m:frac(1, 1)-frac(1, 2)}, and the {m:-frac(1, 2)} is cancelled by the next term, so the piece left at the start is {m:frac(1, 1)=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:sum(r=2, n)(frac(1, r-1)-frac(1, r))=1-frac(1, n)}, which tends to 1.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A series has {m:S_n=5-frac(2, n+1)}. Find its sum to infinity. Type only the number.</p>
+      <ol class="ladder"><li>What does {m:frac(2, n+1)} tend to as {m:n} grows?</li><li>The sum to infinity is the number {m:S_n} settles on.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:S_1=5-frac(2, 2)}, the first term. The sum to infinity is what {m:S_n} tends to, not its first value.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2, n+1)} tends to 0, so {m:S_n} tends to 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these series has a sum to infinity?</p>
+      <ul class="options">
+        <li data-correct>It is {m:sum(r=1, infinity)frac(1, r(r+1))}</li>
+        <li data-why="The sum of the first n terms is the log of n plus one, which grows without limit. The terms get smaller, but that is not enough: the series has no sum to infinity.">It is {m:sum(r=1, infinity)ln(frac(r+1, r))}</li>
+        <li data-why="The sum of the first n terms is the square root of n plus one, minus one, which grows without limit. The terms get smaller, but the series still has no sum to infinity.">It is {m:sum(r=1, infinity)(sqrt(r+1)-sqrt(r))}</li>
+      </ul>
+      <ol class="ladder"><li>Find the sum of the first {m:n} terms for each.</li><li>Which of them settles on a fixed number as {m:n} grows?</li></ol>
+      <div class="solution"><p>{m:S_n=1-frac(1, n+1)} tends to 1. The others have {m:S_n=ln(n+1)} and {m:S_n=sqrt(n+1)-1}, and neither settles on a number.</p></div>
+    </div>
+    <div class="q" data-answers="100" data-mode="value">
+      <p class="qtext">For {m:sum(r=1, n)frac(1, r(r+1))}, find the smallest {m:n} for which {m:S_(infinity)-S_n<0.01}. Type only the number.</p>
+      <ol class="ladder"><li>{m:S_(infinity)-S_n=frac(1, n+1)}. Solve {m:frac(1, n+1)<0.01}.</li><li>{m:n+1>100}. The inequality is strict.</li></ol>
+      <ul class="wrong">
+        <li data-if="99">With {m:n=99}, {m:frac(1, 100)=0.01}, which is not less than 0.01. The inequality is strict, so {m:n+1} must be more than 100, and {m:n=100}.</li>
+        <li data-if="101">That is {m:n+1}. Solve {m:n+1>100} for {m:n}, and the smallest whole number is {m:n=100}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, n+1)<0.01} means {m:n+1>100}, so {m:n>99}, and the smallest whole number is 100. Check: {m:frac(1, 101)=0.0099"..."<0.01}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">Find {m:sum(r=1, infinity)(frac(1, r)-frac(1, r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The gap is 2, so two pieces are left at the start.</li><li>{m:1+frac(1, 2)}, and the pieces at the end tend to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You treated the gap as 1 and kept only the first piece. The gap is 2, so the second piece, {m:frac(1, 2)}, is not cancelled either.</li>
+      </ul>
+      <div class="solution"><p>{m:S_n=frac(3, 2)-frac(1, n+1)-frac(1, n+2)}, which tends to {m:frac(3, 2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Prove it</h2>
+    <p>You have used two facts without proof: that the sum of {m:f(r)-f(r+1)} is {m:f(1)-f(n+1)}, and that a product of two factors splits into a difference. Here are the proofs.</p>
+    <div class="worked">
+      <h3>Worked proof: the pieces that survive</h3>
+      <p>Show that {m:sum(r=1, n)(f(r)-f(r+1))=f(1)-f(n+1)}.</p>
+      <ol class="steps">
+        <li>Split the sum into two sums: {m:sum(r=1, n)f(r)-sum(r=1, n)f(r+1)}.</li>
+        <li>Write each one out: {m:[f(1)+f(2)+"..."+f(n)]} take away {m:[f(2)+"..."+f(n+1)]}.</li>
+        <li>Both brackets contain {m:f(2), f(3), "...", f(n)}, which cancel. The first has {m:f(1)} on its own, and the second has {m:f(n+1)} on its own.</li>
+        <li>So the sum is {m:f(1)-f(n+1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked proof: splitting a product</h3>
+      <p>Show that {m:frac(1, r(r+k))=frac(1, k)(frac(1, r)-frac(1, r+k))}, for {m:k} not zero.</p>
+      <ol class="steps">
+        <li>Put the bracket over a common bottom: {m:frac(1, r)-frac(1, r+k)=frac((r+k)-r, r(r+k))=frac(k, r(r+k))}.</li>
+        <li>Multiply by {m:frac(1, k)}: {m:frac(1, k)*frac(k, r(r+k))=frac(1, r(r+k))}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:frac(1, r(r+1)(r+2))=frac(1, 2)(frac(1, r(r+1))-frac(1, (r+1)(r+2)))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put the two fractions in the bracket over their common bottom, which is {m:r(r+1)(r+2)}.</li><li>The tops are {m:(r+2)} and {m:r}.</li></ol>
+      <div class="solution"><p>{m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac((r+2)-r, r(r+1)(r+2))=frac(2, r(r+1)(r+2))}. Multiplying by {m:frac(1, 2)} gives {m:frac(1, r(r+1)(r+2))}.</p><ul class="markscheme"><li><b>M1</b> for a common bottom, {m:r(r+1)(r+2)}</li><li><b>A1</b> for the top {m:(r+2)-r=2}</li><li><b>A1</b> for multiplying by {m:frac(1, 2)} and the conclusion</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:sum(r=1, n)r*r! =(n+1)!-1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Show first that {m:(r+1)!-r! =r*r!}.</li><li>Then write the sum out as a sum of differences, and cancel.</li></ol>
+      <div class="solution"><p>{m:(r+1)!-r! =(r+1)r!-r! =r*r!}. So {m:sum(r=1, n)r*r! =sum(r=1, n)((r+1)!-r!)=(2!-1!)+(3!-2!)+"..."+((n+1)!-n!)}. The terms in the middle cancel, leaving {m:(n+1)!-1! =(n+1)!-1}.</p><ul class="markscheme"><li><b>B1</b> for {m:(r+1)! =(r+1)r!}</li><li><b>M1</b> for {m:(r+1)!-r! =r*r!}</li><li><b>M1</b> for writing the sum out as differences and cancelling</li><li><b>A1</b> for {m:(n+1)!-1! =(n+1)!-1}</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:sum(r=1, n)frac(2r+1, r^2(r+1)^2)=1-frac(1, (n+1)^2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Try {m:frac(1, r^2)-frac(1, (r+1)^2)}. Put it over a common bottom.</li><li>{m:(r+1)^2-r^2=2r+1}.</li></ol>
+      <div class="solution"><p>{m:frac(1, r^2)-frac(1, (r+1)^2)=frac((r+1)^2-r^2, r^2(r+1)^2)=frac(2r+1, r^2(r+1)^2)}. So the term is {m:f(r)-f(r+1)} with {m:f(r)=frac(1, r^2)}, and the sum is {m:f(1)-f(n+1)=1-frac(1, (n+1)^2)}.</p><ul class="markscheme"><li><b>M1</b> for a common bottom, {m:r^2(r+1)^2}</li><li><b>A1</b> for the top {m:(r+1)^2-r^2=2r+1}, so the term is {m:f(r)-f(r+1)}</li><li><b>M1</b> for {m:f(1)-f(n+1)} (the cancelling)</li><li><b>A1</b> for {m:1-frac(1, (n+1)^2)}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the total back to the term</h2>
+    <p>So far you started with the terms and found the total. You can also go the other way: you know the sum of the first {m:n} terms, and you find a term, or you build a series that adds up to what you want.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the term {m:u_r} to the sum: write {m:u_r} as a difference {m:f(r)-f(r+1)}, cancel, and get {m:S_n=f(1)-f(n+1)}.</p><p>{m:u_r=frac(1, r(r+1))=frac(1, r)-frac(1, r+1)}, so {m:S_n=1-frac(1, n+1)=frac(n, n+1)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the sum to the term: {m:S_r} adds the first {m:r} terms and {m:S_(r-1)} adds all but the last, so {m:u_r=S_r-S_(r-1)}, for {m:r>=2}. The first term is {m:u_1=S_1}.</p><p>{m:S_n=frac(n, n+1)}: {m:u_r=frac(r, r+1)-frac(r-1, r)=frac(r^2-(r-1)(r+1), r(r+1))=frac(1, r(r+1))}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a term from the sum</h3>
+      <p>The sum of the first {m:n} terms of a series is {m:S_n=n^2}. Find {m:u_r}.</p>
+      <ol class="steps">
+        <li>For {m:r>=2}, {m:u_r=S_r-S_(r-1)=r^2-(r-1)^2=2r-1}.</li>
+        <li>For {m:r=1}, {m:u_1=S_1=1}, and the formula {m:2r-1} also gives 1, so it holds for every {m:r>=1}.</li>
+      </ol>
+      <p>The series is {m:1+3+5+"..."}: the odd numbers. The sum of the first {m:n} odd numbers is {m:n^2}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: building a series that telescopes</h3>
+      <p>Find a series of fractions whose sum of the first {m:n} terms is {m:frac(1, 3)-frac(1, 2n+3)}.</p>
+      <ol class="steps">
+        <li>This has the form {m:f(1)-f(n+1)}, with {m:f(r)=frac(1, 2r+1)}. Check: {m:f(1)=frac(1, 3)} and {m:f(n+1)=frac(1, 2n+3)}.</li>
+        <li>So the term is {m:f(r)-f(r+1)=frac(1, 2r+1)-frac(1, 2r+3)=frac(2, (2r+1)(2r+3))}.</li>
+      </ol>
+      <p>Check with {m:n=1}: the sum is {m:frac(2, 3*5)=frac(2, 15)}, and {m:frac(1, 3)-frac(1, 5)=frac(2, 15)}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1/10" data-mode="value">
+      <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=frac(n, n+2)}. Find {m:u_3}, the third term. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:u_3=S_3-S_2}.</li><li>{m:S_3=frac(3, 5)} and {m:S_2=frac(2, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/5">That is {m:S_3}, the sum of three terms. The third term is {m:S_3-S_2}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_3=S_3-S_2=frac(3, 5)-frac(1, 2)=frac(6, 10)-frac(5, 10)=frac(1, 10)}.</p></div>
+    </div>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=n^2+2n}. Find {m:u_10}, the tenth term. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_10=S_10-S_9}.</li><li>{m:S_10=120} and {m:S_9=99}.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That is {m:S_10}, the sum of ten terms. The tenth term is {m:S_10-S_9}.</li>
+        <li data-if="19">That is {m:S_9-S_8}, the ninth term. The tenth is {m:S_10-S_9}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_10=S_10-S_9=(100+20)-(81+18)=120-99=21}. In general {m:u_r=r^2+2r-(r-1)^2-2(r-1)=2r+1}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=1-frac(1, n+1)}. Find {m:u_1}, the first term. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The first term is the sum of one term.</li><li>{m:u_1=S_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the first piece, {m:f(1)}, not the first term. The first term is {m:S_1=1-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_1=S_1=1-frac(1, 2)=frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/6" data-mode="value">
+      <p class="qtext">The terms of a series are {m:u_r=f(r)-f(r+1)}, where {m:f(r)=frac(5, r+1)}. Find {m:u_4}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:u_4=f(4)-f(5)}.</li><li>{m:f(4)=frac(5, 5)} and {m:f(5)=frac(5, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/6">That is {m:f(5)}, the second piece. The term is {m:f(4)-f(5)=1-frac(5, 6)}.</li>
+        <li data-if="1">That is {m:f(4)}, the first piece. The term is {m:f(4)-f(5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_4=frac(5, 5)-frac(5, 6)=1-frac(5, 6)=frac(1, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which series has {m:S_n=frac(1, 3)-frac(1, 2n+3)}?</p>
+      <ul class="options">
+        <li data-correct>It is {m:sum(r=1, n)frac(2, (2r+1)(2r+3))}</li>
+        <li data-why="Each term of this one is half as big, so the sum of the first n terms is half of the one given. The numerator must be two, because one over two r plus one, minus one over two r plus three, has a top of two.">It is {m:sum(r=1, n)frac(1, (2r+1)(2r+3))}</li>
+        <li data-why="This series starts with a first term of two over three, but the first term of the given sum, with n equal to one, is one third minus one fifth, which is two fifteenths.">It is {m:sum(r=1, n)frac(2, (2r-1)(2r+1))}</li>
+      </ul>
+      <ol class="ladder"><li>Check the first term: {m:S_1=frac(1, 3)-frac(1, 5)}.</li><li>Which series starts with that first term?</li></ol>
+      <div class="solution"><p>{m:S_1=frac(1, 3)-frac(1, 5)=frac(2, 15)}, and the first series has {m:u_1=frac(2, 3*5)=frac(2, 15)}. In general {m:frac(1, 2r+1)-frac(1, 2r+3)=frac(2, (2r+1)(2r+3))}.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=3^n-1}. Find {m:u_4}, the fourth term. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_4=S_4-S_3}.</li><li>{m:S_4=3^4-1=80}.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">That is {m:S_4}, the sum of four terms. The fourth term is {m:S_4-S_3}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_4=S_4-S_3=80-26=54}. In general {m:u_r=3^r-3^(r-1)=2*3^(r-1)}, and {m:2*27=54}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:sum(r=1, n)(frac(1, r)-frac(1, r+1))=1-frac(1, n)}, because the last term is {m:frac(1, n)-frac(1, n+1)} and the {m:frac(1, n)} is left over. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The {m:frac(1, n)} in the last term is cancelled by the {m:+frac(1, n)} in the term before. The piece left is the second half of the last term, {m:-frac(1, n+1)}, so the sum is {m:1-frac(1, n+1)}</li>
+        <li data-why="The first piece is right: the first term is 1 minus one half, and the 1 is not cancelled by anything. The mistake is at the end of the sum.">The first piece should not be 1</li>
+        <li data-why="The sum telescopes: every middle piece cancels. There is no need to add the terms up, and the mistake is only in which piece is left at the end.">The terms should be added one at a time</li>
+      </ul>
+      <ol class="ladder"><li>Test it with {m:n=1}: the sum is the single term {m:1-frac(1, 2)}.</li><li>Ana&rsquo;s formula gives {m:1-frac(1, 1)}. Is that the same?</li></ol>
+      <div class="solution"><p>Ana&rsquo;s formula gives 0 for {m:n=1}, but the sum is {m:frac(1, 2)}. The correct formula {m:1-frac(1, n+1)} gives {m:frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))=1-frac(1, n+2)}, because the pieces cancel and leave the first and the last. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The gap is 2, so two pieces are left at each end. The sum is {m:1+frac(1, 2)-frac(1, n+1)-frac(1, n+2)}</li>
+        <li data-why="The first piece, one, is right, and so is the last piece, minus one over n plus two. The mistake is that those are not the only pieces left.">The first piece should not be 1</li>
+        <li data-why="Whether the series is a difference of fractions or of anything else, the method of cancelling is the same. The fault is the number of pieces left, which depends on the gap.">The method only works for a gap of 1</li>
+      </ul>
+      <ol class="ladder"><li>Write out the first three terms and see which pieces are cancelled.</li><li>The second term is {m:frac(1, 2)-frac(1, 4)}. Does anything cancel the {m:frac(1, 2)}?</li></ol>
+      <div class="solution"><p>The {m:frac(1, 2)} in the second term is cancelled by nothing: the terms before it have only {m:1} and {m:-frac(1, 3)}. So {m:frac(1, 2)} is a surviving piece, and so is {m:-frac(1, n+1)} at the end. Check with {m:n=2}: the sum is {m:frac(2, 3)+frac(1, 4)=frac(11, 12)}, and Ben&rsquo;s formula gives {m:1-frac(1, 4)=frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:frac(1, r(r+2))=frac(1, r)-frac(1, r+2)}, so {m:sum(r=1, n)frac(1, r(r+2))=frac(3, 2)-frac(1, n+1)-frac(1, n+2)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The pieces {m:frac(1, r)-frac(1, r+2)} combine to {m:frac(2, r(r+2))}, which is twice the term. The term is {m:frac(1, 2)(frac(1, r)-frac(1, r+2))}, and the sum is half of Cleo&rsquo;s answer</li>
+        <li data-why="The cancelling is done correctly: the surviving pieces for a gap of two are the right ones. The mistake is earlier, in the partial fractions.">The pieces left at the end are wrong</li>
+        <li data-why="A product of two linear factors does split into two partial fractions. The mistake is in the numbers on top, which is a factor of one half missing.">The fraction cannot be split</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:r=1} into both sides of Cleo&rsquo;s splitting.</li><li>The left side is {m:frac(1, 3)}. The right side is {m:1-frac(1, 3)}.</li></ol>
+      <div class="solution"><p>{m:1-frac(1, 3)=frac(2, 3)}, which is not {m:frac(1, 3)}. Combining over a common bottom: {m:frac(1, r)-frac(1, r+2)=frac(2, r(r+2))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> the terms {m:ln(frac(r+1, r))} get closer and closer to 0, so {m:sum(r=1, infinity)ln(frac(r+1, r))=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The sum of the first {m:n} terms is {m:ln(n+1)}, which grows without limit. The series diverges, so there is no sum to infinity</li>
+        <li data-why="The terms do tend to zero: the log of one plus one over r goes to the log of one, which is zero. The mistake is the next step, from the terms to the sum.">The terms do not tend to 0</li>
+        <li data-why="There is no rule that says the sum of terms that tend to zero is zero. Terms of 1 over r tend to zero as well, and their sum is as large as you like.">The sum to infinity is 1</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:S_n} by telescoping, and ask what it does as {m:n} grows.</li><li>{m:ln(frac(r+1, r))=ln(r+1)-ln r}.</li></ol>
+      <div class="solution"><p>{m:S_n=ln(n+1)-ln 1=ln(n+1)}, which has no upper limit. A series can diverge even when its terms tend to 0.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:sum(r=3, n)(frac(1, r)-frac(1, r+1))=1-frac(1, n+1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The sum starts at {m:r=3}, so the first piece is {m:frac(1, 3)}, not 1. The sum is {m:frac(1, 3)-frac(1, n+1)}</li>
+        <li data-why="The last piece, minus one over n plus one, is right. The mistake is at the start of the sum.">The last piece should be {m:-frac(1, n)}</li>
+        <li data-why="The terms still telescope when a sum does not start at one. The first piece is simply the first function value in the sum.">A sum that does not start at 1 does not telescope</li>
+      </ul>
+      <ol class="ladder"><li>Write out the first term of the sum.</li><li>It is {m:frac(1, 3)-frac(1, 4)}.</li></ol>
+      <div class="solution"><p>The first term is {m:frac(1, 3)-frac(1, 4)}, so {m:frac(1, 3)} is the first piece that is not cancelled. Check with {m:n=3}: the sum is the single term {m:frac(1, 3)-frac(1, 4)=frac(1, 12)}. The correct formula gives {m:frac(1, 3)-frac(1, 4)=frac(1, 12)}, but Eve&rsquo;s formula gives {m:1-frac(1, 4)=frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Faye says:</b> if {m:S_n=frac(n, n+1)}, then {m:u_r=frac(r, r+1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:S_r} is the sum of the first {m:r} terms, not the {m:r}th term. The term is {m:u_r=S_r-S_(r-1)=frac(1, r(r+1))}</li>
+        <li data-why="The sum formula is right as given. The mistake is treating the sum of r terms as if it were a single term.">The sum formula should be {m:frac(n+1, n)}</li>
+        <li data-why="The first term is the sum of one term, which is one half, and the formula for u r gives one half for r equal to one. The fault is in using the sum in place of the term, not at the first term.">The first term should be 1</li>
+      </ul>
+      <ol class="ladder"><li>Use the formula for {m:r=1}: Faye gets {m:u_1=frac(1, 2)}. Now try {m:r=2}.</li><li>{m:S_2=frac(2, 3)}, and {m:u_1=S_1=frac(1, 2)}, so {m:u_2=S_2-S_1}.</li></ol>
+      <div class="solution"><p>Faye&rsquo;s formula gives {m:u_2=frac(2, 3)}, but {m:u_2=S_2-S_1=frac(2, 3)-frac(1, 2)=frac(1, 6)}. The correct term is {m:frac(1, r(r+1))}, which is {m:frac(1, 6)} for {m:r=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4245/11" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 10)(r^2+frac(1, r(r+1)))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Split the sum in two: the squares with the standard result, and the fractions by cancelling.</li><li>{m:sum(r=1, 10)r^2=385} and {m:sum(r=1, 10)frac(1, r(r+1))=1-frac(1, 11)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="385">That is only the sum of the squares. The sum also has the fractions, which add up to {m:frac(10, 11)}.</li>
+      </ul>
+      <div class="solution"><p>{m:385+frac(10, 11)=frac(4235, 11)+frac(10, 11)=frac(4245, 11)}.</p></div>
+    </div>
+    <div class="q" data-answers="10/231" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=11, 20)frac(1, r(r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(1, r(r+1))=frac(1, r)-frac(1, r+1)}.</li><li>The sum starts at {m:r=11}, so the first piece is {m:frac(1, 11)}, and the last is {m:-frac(1, 21)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20/21">That is the sum from {m:r=1}. The sum from {m:r=11} starts with the piece {m:frac(1, 11)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 11)-frac(1, 21)=frac(21-11, 231)=frac(10, 231)}.</p></div>
+    </div>
+    <div class="q" data-answers="168" data-mode="value">
+      <p class="qtext">Use the standard sums to work out {m:sum(r=1, 12)(2r+1)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sum(r=1, n)(2r+1)=2sum(r=1, n)r+n}.</li><li>{m:sum(r=1, 12)r=78}.</li></ol>
+      <ul class="wrong">
+        <li data-if="156">You added {m:2*78} and forgot the {m:+1} in each of the 12 terms: {m:2*78+12=168}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*78+12=156+12=168}. Check with the telescoping form: {m:(2r+1)=(r+1)^2-r^2}, so the sum is {m:13^2-1^2=168}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">{m:frac(1, (r+1)(r+3))=frac(A, r+1)+frac(B, r+3)}. Find {m:A}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:1=A(r+3)+B(r+1)}.</li><li>Put {m:r=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/2">That is {m:B}, which comes from {m:r=-3}. For {m:A}, put {m:r=-1}: {m:1=2A}.</li>
+      </ul>
+      <div class="solution"><p>Put {m:r=-1}: {m:1=2A}, so {m:A=frac(1, 2)}. Put {m:r=-3}: {m:1=-2B}, so {m:B=-frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="240" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 4)(3^(r+1)-3^r)}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r+1)-f(r)} with {m:f(r)=3^r}.</li><li>The sum is {m:f(5)-f(1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="243">You forgot to take away {m:f(1)=3^1=3}. The sum is {m:3^5-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:3^5-3^1=243-3=240}. Check: the terms are {m:6, 18, 54, 162}, and they add up to 240.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">The sum of the first {m:n} terms of {m:sum(r=1, n)frac(1, r(r+1))} is {m:frac(29, 30)}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:S_n=frac(n, n+1)}.</li><li>Set {m:frac(n, n+1)=frac(29, 30)}, and compare the tops and the bottoms.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is {m:n+1}, the bottom of the fraction. {m:S_n=frac(n, n+1)}, so {m:n=29}, and {m:n+1=30}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(n, n+1)=frac(29, 30)} gives {m:30n=29n+29}, so {m:n=29}.</p></div>
+    </div>
+    <div class="q" data-answers="216" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 6)(r^3-(r-1)^3)}. Type only the number.</p>
+      <ol class="ladder"><li>The term is {m:f(r)-f(r-1)} with {m:f(r)=r^3}.</li><li>The sum is {m:f(6)-f(0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="215">You took away {m:f(1)=1}. The first term is {m:1^3-0^3}, so the piece that is not cancelled is {m:-0^3=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:6^3-0^3=216}.</p></div>
+    </div>
+    <div class="q" data-answers="17/30" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=2, 5)frac(1, r^2-1)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:r^2-1=(r-1)(r+1)}, so {m:frac(1, r^2-1)=frac(1, 2)(frac(1, r-1)-frac(1, r+1))}.</li><li>The inner sum is {m:1+frac(1, 2)-frac(1, 5)-frac(1, 6)=frac(17, 15)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17/15">That is the inner sum, before multiplying by {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*frac(17, 15)=frac(17, 30)}. Check by adding: {m:frac(1, 3)+frac(1, 8)+frac(1, 15)+frac(1, 24)=frac(40+15+8+5, 120)=frac(68, 120)=frac(17, 30)}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:sum(r=1, 7)ln(frac(r+1, r))=ln k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The sum is {m:ln(n+1)-ln 1}.</li><li>{m:n=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You used {m:n}. The piece left at the end is {m:ln(n+1)=ln 8}.</li>
+      </ul>
+      <div class="solution"><p>{m:ln 8-ln 1=ln 8}, so {m:k=8}.</p></div>
+    </div>
+    <div class="q" data-answers="91/72" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 7)frac(2, r(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(2, r(r+2))=frac(1, r)-frac(1, r+2)}.</li><li>The pieces left are {m:1+frac(1, 2)-frac(1, 8)-frac(1, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="91/144">You multiplied by {m:frac(1, 2)}, as for {m:frac(1, r(r+2))}. For {m:frac(2, r(r+2))}, the 2 and the {m:frac(1, 2)} cancel, and the sum is {m:frac(1, r)-frac(1, r+2)} itself.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3, 2)-frac(1, 8)-frac(1, 9)=frac(108, 72)-frac(9, 72)-frac(8, 72)=frac(91, 72)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 24)frac(1, sqrt(r)+sqrt(r+1))}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(1, sqrt(r)+sqrt(r+1))=sqrt(r+1)-sqrt(r)}.</li><li>The sum is {m:sqrt(25)-sqrt(1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You forgot to take away {m:sqrt(1)=1}. The sum is {m:sqrt(25)-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(25)-sqrt(1)=5-1=4}.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=frac(n(n+1)(n+2), 3)}. Find {m:u_5}, the fifth term. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_5=S_5-S_4}.</li><li>{m:S_5=70} and {m:S_4=40}.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That is {m:S_5}, the sum of five terms. The fifth term is {m:S_5-S_4}.</li>
+      </ul>
+      <div class="solution"><p>{m:S_5-S_4=frac(5*6*7, 3)-frac(4*5*6, 3)=70-40=30}. This is {m:5*6}, the term {m:r(r+1)} for {m:r=5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that {m:frac(1, r)-frac(1, r+2)=frac(2, r(r+2))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put the left side over a common bottom.</li><li>The common bottom is {m:r(r+2)}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(1, r)-frac(1, r+2)=frac((r+2)-r, r(r+2))=frac(2, r(r+2))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for a common bottom, {m:r(r+2)}</li>
+          <li><b>A1</b> for the top {m:(r+2)-r=2}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Hence show that {m:sum(r=1, n)frac(1, r(r+2))=frac(3, 4)-frac(2n+3, 2(n+1)(n+2))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use part (a): {m:frac(1, r(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+2))}.</li><li>The gap is 2, so two pieces are left at each end. Combine the end pieces over a common bottom.</li></ol>
+      <div class="solution">
+        <p>By part (a), the sum is {m:frac(1, 2)sum(r=1, n)(frac(1, r)-frac(1, r+2))}. The terms cancel, leaving {m:frac(1, 2)(1+frac(1, 2)-frac(1, n+1)-frac(1, n+2))=frac(3, 4)-frac(1, 2)(frac(1, n+1)+frac(1, n+2))}. Over a common bottom, {m:frac(1, n+1)+frac(1, n+2)=frac(2n+3, (n+1)(n+2))}, so the sum is {m:frac(3, 4)-frac(2n+3, 2(n+1)(n+2))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using part (a) to write the term as {m:frac(1, 2)(frac(1, r)-frac(1, r+2))}</li>
+          <li><b>M1</b> for writing out terms and cancelling</li>
+          <li><b>A1</b> for the four pieces {m:1+frac(1, 2)-frac(1, n+1)-frac(1, n+2)}</li>
+          <li><b>A1</b> for combining the last two to give the answer shown</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:sum(r=1, infinity)frac(1, r(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use the formula from part (b). What does {m:frac(2n+3, 2(n+1)(n+2))} tend to as {m:n} grows?</li><li>It tends to 0, because the bottom is of degree 2 and the top is of degree 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">You forgot the {m:frac(1, 2)} in front. The pieces {m:1+frac(1, 2)} add to {m:frac(3, 2)}, and the sum is half of that.</li>
+      </ul>
+      <div class="solution">
+        <p>As {m:n} grows, {m:frac(2n+3, 2(n+1)(n+2))} tends to 0, so the sum to infinity is {m:frac(3, 4)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for saying that the last term of the formula tends to 0</li>
+          <li><b>A1</b> for {m:frac(3, 4)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11/60" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find {m:sum(r=5, infinity)frac(1, r(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take away the first four terms from the sum to infinity.</li><li>The first four terms are {m:sum(r=1, 4)frac(1, r(r+2))=frac(1, 2)*frac(17, 15)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/4">That is the sum from {m:r=1}. The sum from {m:r=5} leaves out the first four terms.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sum(r=1, 4)frac(1, r(r+2))=frac(1, 2)(frac(3, 2)-frac(1, 5)-frac(1, 6))=frac(17, 30)}, so the sum from {m:r=5} is {m:frac(3, 4)-frac(17, 30)=frac(45, 60)-frac(34, 60)=frac(11, 60)}. Check: the pieces from {m:r=5} are {m:frac(1, 2)(frac(1, 5)+frac(1, 6))=frac(1, 2)*frac(11, 30)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for subtracting the sum of the first four terms from {m:frac(3, 4)}</li>
+          <li><b>A1</b> for {m:frac(11, 60)}</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:frac(1, (2r-1)(2r+1))=frac(1, 2)(frac(1, 2r-1)-frac(1, 2r+1))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Start from the right side: put the bracket over a common bottom.</li><li>{m:(2r+1)-(2r-1)=2}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(1, 2r-1)-frac(1, 2r+1)=frac((2r+1)-(2r-1), (2r-1)(2r+1))=frac(2, (2r-1)(2r+1))}. Half of that is {m:frac(1, (2r-1)(2r+1))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for a common bottom, {m:(2r-1)(2r+1)}</li>
+          <li><b>A1</b> for the top {m:(2r+1)-(2r-1)=2}</li>
+          <li><b>A1</b> for multiplying by {m:frac(1, 2)} and the conclusion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence show that {m:sum(r=1, n)frac(1, (2r-1)(2r+1))=frac(n, 2n+1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use part (a), take the {m:frac(1, 2)} outside, and write out the first and last terms.</li><li>The first piece is {m:frac(1, 1)}. The last is {m:-frac(1, 2n+1)}.</li></ol>
+      <div class="solution">
+        <p>The sum is {m:frac(1, 2)sum(r=1, n)(frac(1, 2r-1)-frac(1, 2r+1))}. Writing it out, that is {m:frac(1, 2)} times {m:[(1-frac(1, 3))+(frac(1, 3)-frac(1, 5))+"..."]} up to the last bracket {m:(frac(1, 2n-1)-frac(1, 2n+1))}, which is {m:frac(1, 2)(1-frac(1, 2n+1))=frac(1, 2)*frac(2n, 2n+1)=frac(n, 2n+1)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using part (a) and taking out {m:frac(1, 2)}</li>
+          <li><b>M1</b> for writing out terms and cancelling</li>
+          <li><b>A1</b> for {m:frac(1, 2)(1-frac(1, 2n+1))=frac(n, 2n+1)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:sum(r=1, infinity)frac(1, (2r-1)(2r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:S_n=frac(n, 2n+1)}, or {m:S_n=frac(1, 2)(1-frac(1, 2n+1))}.</li><li>What does {m:frac(1, 2n+1)} tend to?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You dropped the {m:frac(1, 2)} in front. {m:S_n=frac(1, 2)(1-frac(1, 2n+1))}, which tends to {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2n+1)} tends to 0, so {m:S_n} tends to {m:frac(1, 2)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:frac(1, 2n+1)} tends to 0 (or for dividing the top and bottom of {m:frac(n, 2n+1)} by {m:n})</li>
+          <li><b>A1</b> for {m:frac(1, 2)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The sum of the first {m:n} terms of the series in part (b) is {m:S_n}. Find the smallest {m:n} for which {m:S_n>0.49}. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:frac(n, 2n+1)>0.49}. The bottom is positive, so multiply it across.</li><li>{m:n>0.49(2n+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">With {m:n=24}, {m:S_24=frac(24, 49)=0.4898"..."}, which is less than 0.49. Solving {m:n>0.98n+0.49} gives {m:n>24.5}, so the smallest whole number is 25.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:n>0.49(2n+1)=0.98n+0.49}, so {m:0.02n>0.49} and {m:n>24.5}. The smallest whole number is 25. Check: {m:S_25=frac(25, 51)=0.4902"..."}, which is more than 0.49.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for forming and solving the inequality {m:frac(n, 2n+1)>0.49}</li>
+          <li><b>A1</b> for {m:n>24.5} and the answer 25</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:(r+1)!-r! =r*r!}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:(r+1)!} in terms of {m:r!}.</li><li>{m:(r+1)! =(r+1)*r!}.</li></ol>
+      <div class="solution">
+        <p>{m:(r+1)!-r! =(r+1)*r!-r! =r!((r+1)-1)=r*r!}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:(r+1)! =(r+1)*r!}</li>
+          <li><b>M1</b> for taking out the common factor {m:r!}</li>
+          <li><b>A1</b> for {m:(r+1)-1=r} and the conclusion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence show that {m:sum(r=1, n)r*r! =(n+1)!-1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use part (a) to write each term as a difference of factorials.</li><li>Write out the first and the last few terms and cancel.</li></ol>
+      <div class="solution">
+        <p>By part (a), the sum is {m:(2!-1!)+(3!-2!)+"..."+((n+1)!-n!)}. Everything cancels except {m:(n+1)!} and {m:-1!}, so the sum is {m:(n+1)!-1}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using part (a) to write each term as {m:(r+1)!-r!}</li>
+          <li><b>M1</b> for writing out terms and cancelling</li>
+          <li><b>A1</b> for {m:(n+1)!-1! =(n+1)!-1}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5039" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:sum(r=1, 6)r*r!}. Type only the number.</p>
+      <ol class="ladder"><li>Use part (b) with {m:n=6}.</li><li>{m:7! =5040}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5040">You forgot to take away 1. The sum is {m:7!-1}.</li>
+        <li data-if="719">That is {m:6!-1}. With {m:n=6}, the formula has {m:(n+1)! =7!}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:7!-1=5040-1=5039}. Check: {m:1+4+18+96+600+4320=5039}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:(6+1)!-1}</li>
+          <li><b>A1</b> for 5039</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Given that {m:sum(r=1, n)r*r! =119}, find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>Use part (b): {m:(n+1)!-1=119}.</li><li>{m:(n+1)! =120}. Which factorial is 120?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:n+1}: {m:5! =120}. The factorial in the formula is {m:(n+1)!}, so {m:n+1=5} and {m:n=4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(n+1)! =120=5!}, so {m:n+1=5} and {m:n=4}. Check: {m:1+4+18+96=119}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:(n+1)! =120}</li>
+          <li><b>A1</b> for {m:n=4}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why only the ends are left.</b> In {m:sum(r=1, n)(f(r)-f(r+1))}, each value {m:f(2), f(3), "...", f(n)} appears twice: once with a plus sign, in the term for {m:r}, and once with a minus sign, in the term for {m:r-1}. The two cancel. {m:f(1)} appears only with a plus, in the first term, and {m:f(n+1)} only with a minus, in the last.</li>
+      <li><b>Why a gap of {m:k} leaves {m:k} pieces at each end.</b> In {m:f(r)-f(r+k)}, the value {m:f(j)} is cancelled by the term {m:k} steps earlier. The first {m:k} terms have nothing {m:k} steps earlier, so {m:f(1), "...", f(k)} stay. The last {m:k} terms have nothing {m:k} steps later, so {m:f(n+1), "...", f(n+k)} stay.</li>
+      <li><b>Why partial fractions help.</b> A fraction such as {m:frac(1, r(r+1))} has no pieces to cancel. Splitting it makes two fractions with the same shape, one at {m:r} and one at {m:r+1}, and so they can cancel.</li>
+      <li><b>Why the sum to infinity needs {m:S_n} first.</b> A sum to infinity is the number that {m:S_n} settles on. With a formula for {m:S_n}, you can see what happens as {m:n} grows. Without one, you cannot tell whether the partial sums settle at all.</li>
+      <li><b>Why terms that tend to 0 are not enough.</b> The terms {m:ln(frac(r+1, r))} tend to 0, but each is the difference of two logs, and the logs grow, so the total has no limit. The terms must get small fast enough, and a telescoping formula tells you whether they do.</li>
+      <li><b>Why {m:u_r=S_r-S_(r-1)}.</b> {m:S_r} adds the first {m:r} terms and {m:S_(r-1)} adds the same terms without the last. The difference is the last term.</li>
+      <li><b>Why the standard sums come from here.</b> The difference {m:(r+1)^3-r^3=3r^2+3r+1} telescopes to {m:(n+1)^3-1}. That fixes {m:sum(r=1, n)r^2} once {m:sum(r=1, n)r} is known. In the same way {m:(r+1)^4-r^4} fixes {m:sum(r=1, n)r^3}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Leaving the wrong piece at the end: {m:f(n)} instead of {m:f(n+1)}. Write out the last term to see which piece survives.</li>
+      <li>Forgetting that a gap of {m:k} leaves {m:k} pieces at each end, not one.</li>
+      <li>Forgetting the {m:frac(1, k)} when splitting {m:frac(1, r(r+k))}, or the 2 in {m:frac(2, r(r+2))}.</li>
+      <li>Starting from {m:f(1)} when the sum starts at another value, such as {m:r=4}. The first piece is {m:f} of the first value of {m:r}.</li>
+      <li>Mixing up {m:f(r)-f(r+1)} and {m:f(r+1)-f(r)}. The sign of the answer follows the sign of each term.</li>
+      <li>Not checking the answer with {m:n=1} and {m:n=2}. A formula in {m:n} that is wrong for one term is wrong.</li>
+      <li>Saying a series converges because its terms tend to 0. Find {m:S_n} and see what it does.</li>
+      <li>Forgetting that pieces such as {m:ln(n+1)} or {m:sqrt(n+1)} grow without limit, so the series diverges.</li>
+      <li>Using {m:S_r} as the {m:r}th term. The term is {m:S_r-S_(r-1)}, and the first term is {m:S_1}.</li>
+      <li>Strict inequalities: {m:frac(1, n+1)<0.01} needs {m:n+1>100}, so {m:n=100} and not 99.</li>
+      <li>Leaving a sum to infinity as a limit: say what each piece tends to, then write the number.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="method-of-differences">
+      <li><label><input type="checkbox"> sum a series whose terms are {m:f(r)-f(r+1)}, by writing out the first and last terms and finding the pieces that survive</label></li>
+      <li><label><input type="checkbox"> sum a series whose terms are {m:f(r)-f(r+k)}, with {m:k} pieces left at each end, and one that starts at a value other than 1</label></li>
+      <li><label><input type="checkbox"> split a term such as {m:frac(1, r(r+k))} or {m:frac(1, (2r-1)(2r+1))} into partial fractions so that the series telescopes</label></li>
+      <li><label><input type="checkbox"> use a given difference, and telescope logs, surds, factorials, powers and products of consecutive numbers</label></li>
+      <li><label><input type="checkbox"> write the sum as a formula in {m:n}, simplify it to a single fraction, and check it with {m:n=1}</label></li>
+      <li><label><input type="checkbox"> find a sum to infinity, and say when there is none</label></li>
+      <li><label><input type="checkbox"> go from the sum back to the term with {m:u_r=S_r-S_(r-1)}, and build a series that telescopes</label></li>
+      <li><label><input type="checkbox"> prove that the pieces that survive are {m:f(1)-f(n+1)}, and that a product splits into a difference</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
