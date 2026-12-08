@@ -1,0 +1,219 @@
+// Figures for the Further Pure "Area in polar coordinates" page (src/pages/courses/further-pure/polar-area.html).
+//
+// Every curve and every shaded region is drawn FROM its polar equation r = f(theta): a region is the polygon between the outer curve and the
+// inner curve (or the pole) over a range of theta, so the picture cannot disagree with the integral beside it. The grid, the rings and the equal
+// scale on both axes come from the polar-coordinates figures (polarPlane), which this file imports rather than copies.
+// The figures that sit beside a question have titles and descriptions that do not give the answer; the others may give the numbers.
+import { polarPlane, drawCurve, finish } from './polar-coordinates.mjs';
+
+const SHADE_SAMPLES = 240;
+const THIRD = Math.PI / 3;
+const noRadius = () => 0;
+
+/** The equations the figures draw, so the unit test can check each picture against the same function. */
+export const CURVES = Object.freeze({
+  spiral: (theta) => theta / 2,
+  cardioid: (theta) => 1 + Math.cos(theta),
+  rose: (theta) => 2 * Math.cos(3 * theta),
+  bigCardioid: (theta) => 2 + 2 * Math.cos(theta),
+  ringCircle: () => 2,
+  circle: (theta) => 3 * Math.cos(theta),
+  loop: (theta) => 1 + 2 * Math.cos(theta),
+  cutCircle: (theta) => 2 * Math.cos(theta),
+  cutLine: (theta) => 1 / (2 * Math.cos(theta)),
+  readRose: (theta) => 4 * Math.cos(3 * theta),
+});
+
+/** The ranges of theta over which each curve is drawn (r is not negative on any of them, except the inner loop). */
+export const RANGES = Object.freeze({
+  spiral: [[0, Math.PI]],
+  cardioid: [[-Math.PI, Math.PI]],
+  rose: [[-Math.PI / 6, Math.PI / 6], [Math.PI / 2, 5 * Math.PI / 6], [7 * Math.PI / 6, 3 * Math.PI / 2]],
+  bigCardioid: [[-Math.PI, Math.PI]],
+  ringCircle: [[-Math.PI, Math.PI]],
+  circle: [[-Math.PI / 2, Math.PI / 2]],
+  outerLoop: [[-2 * Math.PI / 3, 2 * Math.PI / 3]],
+  innerLoop: [[2 * Math.PI / 3, 4 * Math.PI / 3]],
+  cutCircle: [[-Math.PI / 2, Math.PI / 2]],
+  readRose: [[-Math.PI / 6, Math.PI / 6], [Math.PI / 2, 5 * Math.PI / 6], [7 * Math.PI / 6, 3 * Math.PI / 2]],
+});
+
+/** The regions the figures shade, each a list of pieces { outer, inner, from, to }: between two curves, or between a curve and the pole. */
+export const REGIONS = Object.freeze({
+  sweep: [{ outer: CURVES.spiral, inner: noRadius, from: 0, to: Math.PI }],
+  cardioid: [{ outer: CURVES.cardioid, inner: noRadius, from: -Math.PI, to: Math.PI }],
+  petal: [{ outer: CURVES.rose, inner: noRadius, from: -Math.PI / 6, to: Math.PI / 6 }],
+  ring: [{ outer: CURVES.bigCardioid, inner: CURVES.ringCircle, from: -Math.PI / 2, to: Math.PI / 2 }],
+  common: [
+    { outer: CURVES.circle, inner: noRadius, from: -Math.PI / 2, to: -THIRD },
+    { outer: CURVES.cardioid, inner: noRadius, from: -THIRD, to: THIRD },
+    { outer: CURVES.circle, inner: noRadius, from: THIRD, to: Math.PI / 2 },
+  ],
+  lune: [{ outer: CURVES.circle, inner: CURVES.cardioid, from: -THIRD, to: THIRD }],
+  innerLoop: [{ outer: CURVES.loop, inner: noRadius, from: 2 * Math.PI / 3, to: 4 * Math.PI / 3 }],
+  lineCut: [{ outer: CURVES.cutCircle, inner: CURVES.cutLine, from: -THIRD, to: THIRD }],
+});
+
+/** The picture's box in graph units (x then y), the radii of the dashed rings and the length of the rays, per figure. */
+export const BOXES = Object.freeze({
+  sweep: { x: [-2, 2], y: [-0.5, 1.5], radii: [0.5, 1, 1.5], rayLength: 2.2 },
+  cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3 },
+  petal: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3 },
+  ring: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
+  twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
+  loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
+  lineCut: { x: [-0.5, 2.5], y: [-1.25, 1.25], radii: [1, 2], rayLength: 3 },
+  readRose: { x: [-4.5, 4.5], y: [-4.5, 4.5], radii: [1, 2, 3, 4], rayLength: 5 },
+});
+
+/** Shades one region: for each piece, the points of the outer curve from `from` to `to`, then the points of the inner curve back again. */
+function shade(graph, pieces) {
+  for (const { outer, inner, from, to } of pieces) {
+    const pointAt = (radius, theta) => `${graph.X(radius(theta) * Math.cos(theta)).toFixed(2)},${graph.Y(radius(theta) * Math.sin(theta)).toFixed(2)}`;
+    const angleAt = (sample) => from + ((to - from) * sample) / SHADE_SAMPLES;
+    const there = Array.from({ length: SHADE_SAMPLES + 1 }, (_, sample) => pointAt(outer, angleAt(sample)));
+    const back = Array.from({ length: SHADE_SAMPLES + 1 }, (_, sample) => pointAt(inner, angleAt(SHADE_SAMPLES - sample)));
+    graph.raw(`<polygon class="shade" points="${[...there, ...back].join(' ')}"/>`);
+  }
+}
+
+export const FIGURES = {
+  // ---- lesson 1: a thin sector, and the region swept out by the spiral r = theta / 2 ----
+  'polar-area-sweep': () => {
+    const graph = polarPlane(BOXES.sweep);
+    shade(graph, REGIONS.sweep);
+    drawCurve(graph, CURVES.spiral, RANGES.spiral);
+    const from = 1.2;
+    const to = 1.55;
+    graph.line(0, 0, CURVES.spiral(from) * Math.cos(from), CURVES.spiral(from) * Math.sin(from), { cls: 'curve-b' });
+    graph.line(0, 0, CURVES.spiral(to) * Math.cos(to), CURVES.spiral(to) * Math.sin(to), { cls: 'curve-b' });
+    graph.text(0.18, 0.62, 'r', { cls: 'alt' });
+    graph.text(0.55, 1.12, '\u03b4\u03b8', { cls: 'alt' });
+    graph.point(-CURVES.spiral(Math.PI), 0, { label: '(\u03c0/2, \u03c0)', dx: -2, dy: -16, anchor: 'end' });
+    graph.point(0, 0, { open: true });
+    return finish(graph, {
+      id: 'polar-area-sweep',
+      title: 'The region swept out by the spiral r equals theta over 2, from theta 0 to pi, with one thin sector marked',
+      desc: 'A polar grid with the initial line along the positive x axis. A spiral starts at the origin and curves anticlockwise through the upper half plane, getting further from the origin as it turns, and ends on the negative x axis at distance pi over 2, about 1.57. The whole region between the spiral and the origin, above the x axis, is shaded. Two dashed lines from the origin, a small angle apart (called delta theta), mark one thin sector of the region, with the length r of the line to the spiral marked.',
+    });
+  },
+
+  // ---- lesson 2: the cardioid r = 1 + cos(theta), shaded ----
+  'polar-area-cardioid': () => {
+    const graph = polarPlane(BOXES.cardioid);
+    shade(graph, REGIONS.cardioid);
+    drawCurve(graph, CURVES.cardioid, RANGES.cardioid);
+    graph.point(2, 0, { label: '(2, 0)', dx: -12, dy: -14, anchor: 'end' });
+    graph.point(0, 0, { open: true });
+    return finish(graph, {
+      id: 'polar-area-cardioid',
+      title: 'The cardioid r equals 1 plus cos theta, with the whole region it encloses shaded',
+      desc: 'A heart-shaped closed curve on a polar grid with dashed rings at distances 1 and 2, and the whole region inside it shaded. It is symmetrical about the initial line (the positive x axis). It reaches distance 2 from the origin on the positive x axis, where theta is 0, and comes to a point (a cusp) at the origin, where theta is pi. The area of the shaded region is 3 pi over 2.',
+    });
+  },
+
+  // ---- lesson 3: one petal of the rose r = 2 cos(3 theta), between the two angles where r = 0 ----
+  'polar-area-petal': () => {
+    const graph = polarPlane(BOXES.petal);
+    shade(graph, REGIONS.petal);
+    drawCurve(graph, CURVES.rose, RANGES.rose);
+    for (const angle of [-Math.PI / 6, Math.PI / 6]) graph.line(0, 0, 2.6 * Math.cos(angle), 2.6 * Math.sin(angle), { cls: 'curve-b' });
+    graph.text(2.05, 1.12, '\u03b8 = \u03c0/6', { cls: 'alt', anchor: 'start' });
+    graph.text(2.05, -1.18, '\u03b8 = \u2212\u03c0/6', { cls: 'alt', anchor: 'start' });
+    graph.point(2, 0, { label: '(2, 0)', dx: 12, dy: 30 });
+    return finish(graph, {
+      id: 'polar-area-petal',
+      title: 'The rose r equals 2 cos 3 theta, with the petal along the positive x axis shaded and the two half-lines that bound it',
+      desc: 'A rose of three equal petals on a polar grid with dashed rings at distances 1 and 2. The petal along the positive x axis is shaded: it runs from the origin out to distance 2 on the x axis and back to the origin. Two dashed half-lines from the origin, at the angles minus pi over 6 and pi over 6, touch the petal at the origin and mark where r is 0 on either side of it. The other two petals point to the upper left and the lower left and are not shaded. The area of the shaded petal is pi over 3.',
+    });
+  },
+
+  // ---- lesson 4: inside the cardioid r = 2 + 2 cos(theta) and outside the circle r = 2 ----
+  'polar-area-ring': () => {
+    const graph = polarPlane(BOXES.ring);
+    shade(graph, REGIONS.ring);
+    drawCurve(graph, CURVES.bigCardioid, RANGES.bigCardioid);
+    drawCurve(graph, CURVES.ringCircle, RANGES.ringCircle, 'curve-b');
+    for (const angle of [-Math.PI / 2, Math.PI / 2]) graph.point(0, 2 * Math.sin(angle), { label: angle > 0 ? '\u03b8 = \u03c0/2' : '\u03b8 = \u2212\u03c0/2', dx: 14, dy: angle > 0 ? -12 : 30 });
+    graph.point(4, 0, { label: '(4, 0)', dx: -12, dy: -14, anchor: 'end' });
+    return finish(graph, {
+      id: 'polar-area-ring',
+      title: 'The cardioid r equals 2 plus 2 cos theta and the circle r equals 2, with the region inside the cardioid and outside the circle shaded',
+      desc: 'A cardioid, drawn as a solid line, and a circle of radius 2 about the origin, drawn as a dashed line, on a polar grid with dashed rings at distances 1 to 4. They cross at two points on the y axis, where theta is pi over 2 and minus pi over 2. The region that is inside the cardioid and outside the circle is shaded: a crescent on the right, between the two crossing points, which is widest on the x axis, where the cardioid reaches distance 4. The area of the shaded region is 8 plus pi.',
+    });
+  },
+
+  // ---- lesson 4: the region inside both the cardioid r = 1 + cos(theta) and the circle r = 3 cos(theta) ----
+  'polar-area-common': () => {
+    const graph = polarPlane(BOXES.twoCurves);
+    shade(graph, REGIONS.common);
+    drawCurve(graph, CURVES.cardioid, RANGES.cardioid);
+    drawCurve(graph, CURVES.circle, RANGES.circle, 'curve-b');
+    for (const angle of [-THIRD, THIRD]) graph.line(0, 0, 3.4 * Math.cos(angle), 3.4 * Math.sin(angle), { cls: 'guide' });
+    graph.point(1.5 * Math.cos(THIRD), 1.5 * Math.sin(THIRD), { label: '(3/2, \u03c0/3)', dx: 12, dy: -14 });
+    graph.point(1.5 * Math.cos(THIRD), -1.5 * Math.sin(THIRD), { dx: 12, dy: 28 });
+    return finish(graph, {
+      id: 'polar-area-common',
+      title: 'The cardioid r equals 1 plus cos theta and the circle r equals 3 cos theta, with the region inside both shaded',
+      desc: 'A solid cardioid and a dashed circle through the origin on a polar grid. They cross at two points, one above and one below the x axis, at distance 3 over 2 from the origin and at the angles pi over 3 and minus pi over 3, marked by two faint half-lines. The region inside both curves is shaded. Between the two half-lines the cardioid is the nearer curve to the origin, and outside them, towards the y axis, the circle is nearer. The area of the shaded region is 5 pi over 4.',
+    });
+  },
+
+  // ---- beside a question (lesson 4): inside the circle r = 3 cos(theta) and outside the cardioid r = 1 + cos(theta) ----
+  'polar-area-lune': () => {
+    const graph = polarPlane(BOXES.twoCurves);
+    shade(graph, REGIONS.lune);
+    drawCurve(graph, CURVES.cardioid, RANGES.cardioid);
+    drawCurve(graph, CURVES.circle, RANGES.circle, 'curve-b');
+    graph.point(0, 0, { open: true });
+    return finish(graph, {
+      id: 'polar-area-lune',
+      title: 'A cardioid and a circle through the origin, with a region between them shaded',
+      desc: 'A solid heart-shaped curve (a cardioid) and a dashed circle, both passing through the origin, drawn on a polar grid with dashed rings at distances 1 to 3. The circle reaches further from the origin than the cardioid along the x axis, and the two curves cross at two points, one above and one below the x axis. The shaded region is the part between the two curves on the right: it is inside the circle and outside the cardioid.',
+    });
+  },
+
+  // ---- lesson 5: the limacon r = 1 + 2 cos(theta), with its inner loop shaded ----
+  'polar-area-inner-loop': () => {
+    const graph = polarPlane(BOXES.loop);
+    shade(graph, REGIONS.innerLoop);
+    drawCurve(graph, CURVES.loop, RANGES.outerLoop);
+    drawCurve(graph, CURVES.loop, RANGES.innerLoop, 'curve-b');
+    graph.point(3, 0, { label: '(3, 0)', dx: 12, dy: -14 });
+    graph.point(1, 0, { label: '(\u22121, \u03c0)', dx: -12, dy: 30, anchor: 'end' });
+    graph.point(0, 0, { open: true });
+    return finish(graph, {
+      id: 'polar-area-inner-loop',
+      title: 'The curve r equals 1 plus 2 cos theta, a large loop with a small loop inside it, and the small loop shaded',
+      desc: 'A curve on a polar grid with dashed rings at distances 1 to 3, symmetrical about the initial line. The large outer loop, drawn as a solid line, starts and ends at the origin and reaches the point at distance 3 on the positive x axis. A small loop inside it, drawn as a dashed line, also starts and ends at the origin and reaches the point 1 unit to the right of the origin, which is the point with r equal to minus 1 and theta equal to pi. The small inner loop is shaded. It is traced when theta goes from 2 pi over 3 to 4 pi over 3, where r is negative. The area of the shaded loop is pi minus 3 root 3 over 2.',
+    });
+  },
+
+  // ---- lesson 5: the part of the circle r = 2 cos(theta) to the right of the line x = 1/2 ----
+  'polar-area-line-cut': () => {
+    const graph = polarPlane(BOXES.lineCut);
+    shade(graph, REGIONS.lineCut);
+    drawCurve(graph, CURVES.cutCircle, RANGES.cutCircle);
+    graph.line(0.5, -1.25, 0.5, 1.25, { cls: 'curve-b' });
+    graph.text(0.58, -1.05, 'x = 1/2', { cls: 'alt', anchor: 'start' });
+    graph.point(0.5, 0.5 * Math.sqrt(3), { label: '', dx: 0, dy: 0 });
+    graph.point(0.5, -0.5 * Math.sqrt(3), { label: '', dx: 0, dy: 0 });
+    graph.point(0, 0, { open: true });
+    return finish(graph, {
+      id: 'polar-area-line-cut',
+      title: 'The circle r equals 2 cos theta and the straight line x equals one half, with the part of the circle to the right of the line shaded',
+      desc: 'A circle through the origin, with its centre on the positive x axis at distance 1, on a polar grid with dashed rings at distances 1 and 2. A dashed vertical line crosses it at x equal to one half, at two points marked by dots, where theta is pi over 3 and minus pi over 3. The part of the circle to the right of the line is shaded. It is the larger part, because the line is to the left of the centre. The area of the shaded region is 2 pi over 3 plus root 3 over 4.',
+    });
+  },
+
+  // ---- beside a question (flip it): a rose r = a cos(n theta), to be read off the picture ----
+  'polar-area-read-rose': () => {
+    const graph = polarPlane(BOXES.readRose);
+    drawCurve(graph, CURVES.readRose, RANGES.readRose);
+    return finish(graph, {
+      id: 'polar-area-read-rose',
+      title: 'A curve of equal petals meeting at the origin, on a polar grid with rings at distances 1 to 4',
+      desc: 'A curve made of equal petals that all meet at the origin, drawn on a polar grid with dashed rings at distances 1 to 4. The petals are evenly spaced round the origin and all the same size, and the tip of one of them is on the positive x axis. The curve is drawn only where r is not negative.',
+    });
+  },
+};
