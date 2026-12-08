@@ -542,6 +542,15 @@ test('a function name such as ln or sin is one symbol, never a product of letter
   ok('3sin2x', ['3sin(2x)']);
 });
 
+test('sinh, cosh and tanh are one symbol each, never sin, cos or tan followed by the letter h', () => {
+  const no = (typed, keys) => assert.ok(!matches(typed, keys, 'exact'), `${typed} should not match ${keys}`);
+  const ok = (typed, keys) => assert.ok(matches(typed, keys, 'exact'), `${typed} should match ${keys}`);
+  ok('sinh(2x)', ['sinh(2x)']); ok('sinh2x', ['sinh(2x)']); ok('2sinhxcoshx', ['2sinh(x)cosh(x)']);
+  ok('cosh^2(x)-1', ['cosh(x)^2-1']); ok('tanh(x)', ['tanh(x)']); ok('sech(x)', ['sech(x)']);
+  no('sin(2x)', ['sinh(2x)']); no('sinh(2x)', ['sin(2x)']); no('cosh(x)', ['sinh(x)']); no('tanh(2x)', ['tanh(x)']);
+  no('2sinh(x)', ['sinh(2x)']);
+});
+
 test('function names give honest feedback: a different log is not "equal to the answer"', async () => {
   const { feedbackFor } = await import('../public/js/book-answer.mjs');
   assert.doesNotMatch(feedbackFor('ln7-ln2', ['ln5']) ?? '', /equal to the answer/);
