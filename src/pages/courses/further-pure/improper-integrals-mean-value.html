@@ -1,0 +1,1308 @@
+<main class="book strand-fp-calculus" data-calc="scientific" data-book-page="topic" data-topic="improper-integrals-mean-value">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
+      <h1>Improper integrals and mean value</h1>
+      <p class="lead">How much area is under {m:y=frac(1, x^2)} all the way from {m:x=1} out to infinity? You might expect &ldquo;infinite&rdquo;, because the region never stops. But the curve falls so fast that the area is exactly 1. This page shows you how to give a meaning to an integral that runs to infinity, or that reaches a point where the function is undefined, how to decide whether it has a value at all, and how to find the <b>mean value</b> of a function over an interval: the one height that would give the same area.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any exam question that asks you to &ldquo;show that the integral converges&rdquo; or to find an area that stretches to infinity, in probability, where a total of 1 is shared out over a whole range of values, and in physics and engineering, where a mean value is an average current, an average speed or an average power. At university these integrals are the start of analysis and of probability theory.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Improper integrals and mean value</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/integration-parts.html">Integration by parts</a> and <a href="../a-level/integration-standard.html">Integrating standard functions</a>. You need to integrate powers, {m:e^(kx)} and {m:frac(1, x)}, to integrate by parts, and to put limits into a definite integral. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-integrating-to-infinity">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> The main Further Maths specifications include integrals with an infinite limit or an integrand that is undefined at a point, and some boards ask for the limits of {m:x^k e^(-x)} and {m:x^k ln x} to be quoted. The mean value of a function is in the A-level content of some boards and in the Further content of others, so check your own specification for exactly which cases it lists. Lesson 5 covers the mean value for everyone.</p>
+    <p><b>Calculator or by hand?</b> Do these by hand. A question that says &ldquo;show that&rdquo; wants every step, including the limit, and a calculator cannot evaluate an integral to infinity exactly. A calculator is useful afterwards for checking: integrate up to a large number and see whether the total settles.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">3/4</span>. A value that is a fraction should be typed as a fraction.</li>
+        <li>Type a negative number like <span class="typed">-1</span>, with the minus sign first.</li>
+        <li>Where an answer involves {m:e}, {m:pi} or a logarithm, the question gives it as a decimal to a stated number of places, and you type only the number.</li>
+        <li>Questions that ask whether something converges are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 4) frac(1, x^2) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Write {m:frac(1, x^2)} as {m:x^(-2)}, add 1 to the power and divide by the new power.</li><li>The antiderivative is {m:-frac(1, x)}. Put in 4, then take away what you get from 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/4">You used only the upper limit. Take away the value at the lower limit too: {m:-frac(1, 4)-(-1)=frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, 4) frac(1, x^2) dx=[-frac(1, x)]_1^4=-frac(1, 4)+1=frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Use integration by parts to work out {m:int(0, 1) x e^x dx}. Type only the number.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=e^x}, so {m:frac(du, dx)=1} and {m:v=e^x}.</li><li>{m:int() x e^x dx=x e^x-int() e^x dx=x e^x-e^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the value at 1 only: {m:e-e=0}. You also need to take away the value at 0, which is {m:0-1=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 1) x e^x dx=[x e^x-e^x]_0^1=(e-e)-(0-1)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">As {m:t} gets larger and larger, {m:5-frac(1, t)} gets closer and closer to a number. What is the number? Type only the number.</p>
+      <ol class="ladder"><li>Try {m:t=10}, then {m:t=100}, then {m:t=1000}.</li><li>What does {m:frac(1, t)} get closer to?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the value when {m:t=1}. The question is about large {m:t}, when {m:frac(1, t)} is almost 0.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, t)} tends to 0, so {m:5-frac(1, t)} tends to 5.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Work out {m:int(1, e) frac(1, x) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative of {m:frac(1, x)} is {m:ln x}.</li><li>{m:ln e=1} and {m:ln 1=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">{m:ln e} is 1, not 0. The integral is {m:ln e-ln 1=1-0}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, e) frac(1, x) dx=[ln x]_1^e=1-0=1}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 2) 3x^2 dx}. Type only the number.</p>
+      <ol class="ladder"><li>Add 1 to the power and divide by the new power: {m:frac(3x^3, 3)}.</li><li>The antiderivative is {m:x^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">You forgot to divide by the new power, 3. The antiderivative of {m:3x^2} is {m:x^3}, not {m:3x^3}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 2) 3x^2 dx=[x^3]_0^2=8-0=8}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 9) x^(-1/2) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Add 1 to the power: {m:-frac(1, 2)+1=frac(1, 2)}. Divide by {m:frac(1, 2)}, which is the same as multiplying by 2.</li><li>The antiderivative is {m:2 sqrt(x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the value at 9 only: {m:2 sqrt(9)=6}. Take away the value at 1, which is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, 9) x^(-1/2) dx=[2 sqrt(x)]_1^9=6-2=4}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Integrating to infinity</h2>
+    <p>Every definite integral you have met so far had two numbers as limits, and a function that was well behaved in between. An <b>improper integral</b> breaks one of those two rules. In this lesson the upper limit is infinity. Infinity is not a number, so you cannot put it into an antiderivative. Instead you stop at a number {m:t}, and then let {m:t} grow without limit.</p>
+    <p>{m:int(1, infinity) frac(1, x^2) dx=lim(t -> infinity) int(1, t) frac(1, x^2) dx}</p>
+    <p>The right-hand side is an ordinary integral followed by an ordinary limit:</p>
+    <p>{m:int(1, t) frac(1, x^2) dx=[-frac(1, x)]_1^t=1-frac(1, t)}</p>
+    <p>As {m:t} grows, {m:frac(1, t)} tends to 0, so the area tends to 1. The area up to {m:t} is always a little less than 1, and gets closer and closer.</p>
+    <figure class="figure-lg">{fig:improper-integrals-mean-value-to-infinity}<figcaption>The area under {m:y=frac(1, x^2)} from {m:x=1} to {m:x=t} is {m:1-frac(1, t)}. Move the right-hand edge further out and the area grows, but it never reaches 1.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:int(a, infinity) f(x) dx=lim(t -> infinity) int(a, t) f(x) dx}. If the limit is a number, the integral <b>converges</b> to that number. If the limit does not exist, because the answer grows without limit, the integral <b>diverges</b> and has no value. A lower limit of minus infinity works the same way: {m:int(-infinity, b) f(x) dx=lim(t -> -infinity) int(t, b) f(x) dx}. Always write the integral up to {m:t}, find it, then take the limit.</p>
+    </div>
+    <p>Not every integral that runs to infinity has a value. Try {m:frac(1, x)}:</p>
+    <p>{m:int(1, t) frac(1, x) dx=[ln x]_1^t=ln t}</p>
+    <p>As {m:t} grows, {m:ln t} grows too. It grows slowly, but it has no upper limit. So {m:int(1, infinity) frac(1, x) dx} diverges, even though the curve {m:y=frac(1, x)} also falls towards 0.</p>
+    <div class="worked">
+      <h3>Worked example: a power</h3>
+      <p>Find {m:int(1, infinity) frac(1, x^3) dx}, or show that it diverges.</p>
+      <ol class="steps">
+        <li>Stop at {m:t}: {m:int(1, t) x^(-3) dx=[-frac(1, 2x^2)]_1^t=-frac(1, 2t^2)+frac(1, 2)}.</li>
+        <li>As {m:t} grows, {m:frac(1, 2t^2)} tends to 0.</li>
+        <li>So the integral converges, to {m:frac(1, 2)}.</li>
+      </ol>
+      <p>Check with a large {m:t}: with {m:t=100}, {m:frac(1, 2)-frac(1, 20000)=0.49995}, which is already very close to {m:frac(1, 2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential</h3>
+      <p>Find {m:int(0, infinity) e^(-2x) dx}.</p>
+      <ol class="steps">
+        <li>Stop at {m:t}: {m:int(0, t) e^(-2x) dx=[-frac(1, 2) e^(-2x)]_0^t=-frac(1, 2) e^(-2t)+frac(1, 2)}.</li>
+        <li>As {m:t} grows, {m:e^(-2t)} tends to 0.</li>
+        <li>So the integral converges, to {m:frac(1, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a lower limit of minus infinity</h3>
+      <p>Find {m:int(-infinity, 0) e^(3x) dx}.</p>
+      <ol class="steps">
+        <li>Start at {m:t}, a large negative number: {m:int(t, 0) e^(3x) dx=[frac(1, 3) e^(3x)]_t^0=frac(1, 3)-frac(1, 3) e^(3t)}.</li>
+        <li>As {m:t} tends to {m:-infinity}, {m:3t} is a large negative number, and {m:e^(3t)} tends to 0.</li>
+        <li>So the integral converges, to {m:frac(1, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power that diverges</h3>
+      <p>Find {m:int(1, infinity) frac(1, sqrt(x)) dx}, or show that it diverges.</p>
+      <ol class="steps">
+        <li>{m:int(1, t) x^(-1/2) dx=[2 sqrt(x)]_1^t=2 sqrt(t)-2}.</li>
+        <li>As {m:t} grows, {m:2 sqrt(t)} grows without limit.</li>
+        <li>So the integral diverges. It has no value.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the whole family</h3>
+      <p>For which values of {m:p} does {m:int(1, infinity) x^(-p) dx} converge, and what is its value?</p>
+      <ol class="steps">
+        <li>If {m:p} is not 1, {m:int(1, t) x^(-p) dx=[frac(x^(1-p), 1-p)]_1^t=frac(t^(1-p)-1, 1-p)}.</li>
+        <li>If {m:p>1}, then {m:1-p} is negative, so {m:t^(1-p)} tends to 0, and the integral tends to {m:frac(-1, 1-p)=frac(1, p-1)}.</li>
+        <li>If {m:p<1}, then {m:t^(1-p)} grows without limit. If {m:p=1}, the integral is {m:ln t}. Both diverge.</li>
+      </ol>
+      <p>So {m:int(1, infinity) x^(-p) dx} converges to {m:frac(1, p-1)} if {m:p>1}, and diverges if {m:p<=1}. For example {m:p=2} gives 1, and {m:p=3} gives {m:frac(1, 2)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int(2, infinity) frac(1, x^3) dx}.</p>
+      <ol class="steps">
+        <li>{m:int(2, t) x^(-3) dx=[-frac(1, k x^2)]_2^t}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The value at the lower limit is {m:-frac(1, k*4)=-frac(1, m)}, where {m:m=}<span class="blank" data-answers="8">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int(2, t) x^(-3) dx=-frac(1, 2t^2)+frac(1, 8)}, which tends to {m:frac(1, 8)}. The integral converges to {m:frac(1, 8)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: integrating to infinity</h2>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">Find {m:int(1, infinity) frac(1, x^3) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:int(1, t) x^(-3) dx=[-frac(1, 2x^2)]_1^t}.</li><li>What does {m:frac(1, 2t^2)} tend to?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the answer for {m:frac(1, x^2)}. Here the power is 3, so you divide by {m:-2}, and the integral is {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, t) x^(-3) dx=frac(1, 2)-frac(1, 2t^2)}, which tends to {m:frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">Find {m:int(2, infinity) frac(1, x^2) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:int(2, t) x^(-2) dx=[-frac(1, x)]_2^t}.</li><li>The value at 2 is {m:-frac(1, 2)}. Take it away.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">That is {m:frac(1, 2^2)}, the height of the curve at 2. The integral is the area, {m:0-(-frac(1, 2))}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(2, t) x^(-2) dx=-frac(1, t)+frac(1, 2)}, which tends to {m:frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">Find {m:int(0, infinity) e^(-3x) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The antiderivative of {m:e^(-3x)} is {m:-frac(1, 3) e^(-3x)}.</li><li>At {m:x=0} it is {m:-frac(1, 3)}, and at infinity it tends to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You multiplied by 3. Integrating {m:e^(kx)} divides by {m:k}.</li>
+        <li data-if="-1/3">The sign is wrong. The upper value tends to 0 and the lower value is {m:-frac(1, 3)}, so the integral is {m:0-(-frac(1, 3))}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, t) e^(-3x) dx=frac(1, 3)-frac(1, 3) e^(-3t)}, which tends to {m:frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:int(1, infinity) frac(6, x^4) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Take the 6 outside: {m:6 int(1, infinity) x^(-4) dx}.</li><li>{m:int(1, t) x^(-4) dx=[-frac(1, 3x^3)]_1^t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You forgot to divide by 3 when integrating {m:x^(-4)}. The antiderivative of {m:6x^(-4)} is {m:-2x^(-3)}.</li>
+        <li data-if="-2">The sign is wrong. The value at the upper limit tends to 0, and the value at the lower limit is {m:-2}, so you take away {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, t) 6x^(-4) dx=[-2x^(-3)]_1^t=2-frac(2, t^3)}, which tends to 2.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">Find {m:int(-infinity, 0) e^(2x) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Write it as {m:int(t, 0) e^(2x) dx} and let {m:t} tend to {m:-infinity}.</li><li>{m:[frac(1, 2) e^(2x)]_t^0=frac(1, 2)-frac(1, 2) e^(2t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You put {m:e^(2t)} to 0, which is right, but forgot the value at {m:x=0}. {m:frac(1, 2) e^0=frac(1, 2)}.</li>
+        <li data-if="2">You multiplied by 2. Integrating {m:e^(2x)} divides by 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)-frac(1, 2) e^(2t)} tends to {m:frac(1, 2)}, because {m:e^(2t)} tends to 0 as {m:t} tends to {m:-infinity}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these integrals converges?</p>
+      <ul class="options">
+        <li data-correct>It is {m:int(1, infinity) frac(1, x^2) dx}</li>
+        <li data-why="The area up to t is the natural log of t, which grows without limit. The curve falls towards zero, but not fast enough for the area to settle.">It is {m:int(1, infinity) frac(1, x) dx}</li>
+        <li data-why="The area up to t is two times the square root of t, minus two, which grows without limit. The curve falls towards zero, but not fast enough.">It is {m:int(1, infinity) frac(1, sqrt(x)) dx}</li>
+      </ul>
+      <ol class="ladder"><li>Find the integral up to {m:t} for each.</li><li>Which of them settles on a number as {m:t} grows?</li></ol>
+      <div class="solution"><p>{m:int(1, t) frac(1, x^2) dx=1-frac(1, t)}, which tends to 1. The others give {m:ln t} and {m:2 sqrt(t)-2}, and neither settles on a number.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">Find {m:int(2, infinity) frac(12, x^3) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:int(2, t) 12x^(-3) dx=[-6x^(-2)]_2^t}.</li><li>The value at 2 is {m:-frac(6, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You forgot to divide by 2 when integrating {m:x^(-3)}. The antiderivative of {m:12x^(-3)} is {m:-6x^(-2)}, not {m:-12x^(-2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(2, t) 12x^(-3) dx=-frac(6, t^2)+frac(6, 4)}, which tends to {m:frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:int(1, infinity) x^(-p) dx} converges when {m:p} is large enough. What is the smallest whole number {m:p} for which it converges? Type only the number.</p>
+      <ol class="ladder"><li>It converges to {m:frac(1, p-1)} when {m:p>1}.</li><li>What happens when {m:p=1}?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">When {m:p=1} the integral is {m:int(1, t) frac(1, x) dx=ln t}, which grows without limit. It diverges, so you need {m:p>1}.</li>
+      </ul>
+      <div class="solution"><p>{m:p=1} gives {m:ln t}, which diverges, and {m:p=2} gives 1. So the smallest whole number is 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Limits you can rely on</h2>
+    <p>Every improper integral ends in a limit, so it helps to know the limits that come up again and again. They all have the same shape: two things pull in opposite directions, and one of them wins.</p>
+    <p>{m:lim(t -> infinity) t e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t)=0}, {m:lim(x -> "0+") x ln x=0}</p>
+    <p>In the first, {m:t} grows but {m:e^(-t)} shrinks much faster. In the second, {m:ln t} grows but {m:t} grows faster. In the third, {m:x} shrinks to 0 while {m:ln x} heads off to {m:-infinity}, but {m:x} wins. The table shows the numbers for the first two; lesson 2 checks the third.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for any positive number {m:k}: {m:lim(t -> infinity) t^k e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t^k)=0} and {m:lim(x -> "0+") x^k ln x=0}. In words, an exponential beats any power, and any power beats a logarithm. Also {m:e^(-t)} and {m:frac(1, t^k)} tend to 0 as {m:t} tends to infinity. Most specifications let you quote these; check yours. The notation {m:x -> "0+"} means that {m:x} comes down to 0 from above, through positive numbers, because {m:ln x} is not defined for {m:x<=0}.</p>
+    </div>
+    <table class="data">
+      <caption>How fast {m:t e^(-t)}, {m:t^2 e^(-t)} and {m:frac(ln t, t)} shrink as {m:t} grows</caption>
+      <thead><tr><th scope="col">{m:t}</th><th scope="col">{m:t e^(-t)}</th><th scope="col">{m:t^2 e^(-t)}</th><th scope="col">{m:frac(ln t, t)}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">10</th><td>0.00045</td><td>0.0045</td><td>0.230</td></tr>
+        <tr><th scope="row">20</th><td>0.000000041</td><td>0.00000082</td><td>0.150</td></tr>
+        <tr><th scope="row">1000</th><td>almost 0</td><td>almost 0</td><td>0.0069</td></tr>
+      </tbody>
+    </table>
+    <div class="worked">
+      <h3>Worked example: a limit with a constant</h3>
+      <p>Find {m:lim(t -> infinity)(3-2e^(-t))}.</p>
+      <ol class="steps">
+        <li>{m:e^(-t)} tends to 0, so {m:2e^(-t)} tends to 0.</li>
+        <li>The limit is {m:3-0=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power times an exponential</h3>
+      <p>Find {m:lim(t -> infinity)(1-(t+1) e^(-t))}.</p>
+      <ol class="steps">
+        <li>{m:(t+1) e^(-t)=t e^(-t)+e^(-t)}.</li>
+        <li>{m:t e^(-t)} tends to 0, because an exponential beats a power. {m:e^(-t)} tends to 0 as well.</li>
+        <li>The limit is {m:1-0=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm over a power</h3>
+      <p>Find {m:lim(t -> infinity)(2-frac(ln t, t))}.</p>
+      <ol class="steps">
+        <li>{m:frac(ln t, t)} tends to 0, because a power beats a logarithm.</li>
+        <li>The limit is {m:2-0=2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: towards 0 from above</h3>
+      <p>Find {m:lim(x -> "0+")(4+x ln x)}.</p>
+      <ol class="steps">
+        <li>{m:x ln x} tends to 0 as {m:x} comes down to 0 from above, because {m:x} beats {m:ln x}.</li>
+        <li>The limit is {m:4+0=4}.</li>
+      </ol>
+      <p>Check with {m:x=0.001}: {m:ln 0.001=-6.908}, so {m:x ln x=-0.0069}, which is already very small.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a limit that is not 0</h3>
+      <p>Does {m:ln t} tend to 0 as {m:t} tends to infinity?</p>
+      <ol class="steps">
+        <li>{m:ln t} grows without limit: it passes 10 when {m:t} is about 22 000, and keeps going.</li>
+        <li>So it does not tend to 0. The limits above are for a logarithm <i>divided by a power</i>, or for {m:x ln x} near 0, not for {m:ln t} alone.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:lim(t -> infinity)(5-t^2 e^(-t))}.</p>
+      <ol class="steps">
+        <li>An exponential beats a power, so {m:t^2 e^(-t)} tends to {m:a}, where {m:a=}<span class="blank" data-answers="0">___</span>.</li>
+        <li>The limit is {m:5-a=b}, where {m:b=}<span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:t^2 e^(-t)} tends to 0, so the limit is {m:5-0=5}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: limits you can rely on</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find {m:lim(t -> infinity)(3-2e^(-t))}. Type only the number.</p>
+      <ol class="ladder"><li>What does {m:e^(-t)} tend to as {m:t} grows?</li><li>Put that into {m:3-2e^(-t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You took {m:e^(-t)} to be 1, which is its value at {m:t=0}. For large {m:t}, {m:e^(-t)} is almost 0.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-t)} tends to 0, so the limit is {m:3-0=3}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Find {m:lim(t -> infinity) t^3 e^(-t)}. Type only the number.</p>
+      <ol class="ladder"><li>Two things pull against each other: {m:t^3} grows, and {m:e^(-t)} shrinks.</li><li>Which one wins?</li></ol>
+      <div class="solution"><p>An exponential beats any power, so {m:t^3 e^(-t)} tends to 0.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find {m:lim(x -> "0+")(4+x ln x)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x ln x} is a product of something tending to 0 and something tending to {m:-infinity}.</li><li>Which one wins?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You have the limit of {m:x ln x}, which is 0, but the 4 stays. The limit is {m:4+0}.</li>
+      </ul>
+      <div class="solution"><p>{m:x ln x} tends to 0, so the limit is {m:4+0=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these tends to 0 as {m:t} tends to infinity?</p>
+      <ul class="options">
+        <li data-correct>It is {m:t^5 e^(-t)}</li>
+        <li data-why="The log of t grows more slowly than any power, but it still grows without limit. It does not tend to 0. Only a log divided by a power does.">It is {m:ln t}</li>
+        <li data-why="A power beats a logarithm, so this grows without limit. A log divided by a power tends to 0, but a power divided by a log does not.">It is {m:frac(t^2, ln t)}</li>
+      </ul>
+      <ol class="ladder"><li>Decide for each whether it grows, shrinks or settles.</li><li>An exponential beats a power. A power beats a log.</li></ol>
+      <div class="solution"><p>{m:t^5 e^(-t)} tends to 0, because the exponential beats the power. {m:ln t} and {m:frac(t^2, ln t)} both grow without limit.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:t} for which {m:t e^(-t)<0.01}. Type only the number.</p>
+      <ol class="ladder"><li>Try {m:t=5}, {m:t=6}, {m:t=7} on a calculator.</li><li>{m:6 e^(-6)=0.0149"..."}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">At {m:t=6}, {m:6 e^(-6)=0.0149"..."}, which is still more than 0.01. Try the next whole number.</li>
+      </ul>
+      <div class="solution"><p>{m:7 e^(-7)=0.0064"..."<0.01}, and {m:6 e^(-6)=0.0149"..."}, which is too big. The values of {m:t e^(-t)} fall for {m:t>1}, so 7 is the smallest.</p></div>
+    </div>
+    <div class="q" data-answers="-0.046" data-mode="value">
+      <p class="qtext">Work out {m:x ln x} when {m:x=0.01}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:ln 0.01=-4.605"..."}.</li><li>Multiply by 0.01.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.046">The sign is wrong. {m:ln 0.01} is negative, because 0.01 is less than 1, so the answer is negative.</li>
+        <li data-if="-4.605">That is {m:ln 0.01} on its own. You still have to multiply it by {m:x=0.01}.</li>
+      </ul>
+      <div class="solution"><p>{m:0.01*ln 0.01=0.01*(-4.605"...")=-0.046"..."}. It is small, as the limit {m:x ln x -> 0} promises.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find {m:lim(t -> infinity)(1-(t+1) e^(-t))}. Type only the number.</p>
+      <ol class="ladder"><li>Split {m:(t+1) e^(-t)} into {m:t e^(-t)+e^(-t)}.</li><li>Both pieces tend to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You took {m:(t+1) e^(-t)} to be 1. It tends to 0, because the exponential beats the power, so the limit is {m:1-0}.</li>
+      </ul>
+      <div class="solution"><p>{m:t e^(-t)} and {m:e^(-t)} both tend to 0, so the limit is {m:1-0=1}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:lim(x -> "0+")(2-5x^2 ln x)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x^2 ln x} is the same kind of product as {m:x ln x}, with a power of {m:x}.</li><li>A positive power of {m:x} beats {m:ln x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You took {m:x^2 ln x} to be 1. It tends to 0, because {m:x^2} shrinks to 0 faster than {m:ln x} grows.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2 ln x} tends to 0, so the limit is {m:2-0=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. When the function blows up</h2>
+    <p>The other way an integral can be improper is that the function is not defined at one of the limits, or somewhere between them. A curve such as {m:y=frac(1, sqrt(x))} climbs without limit as {m:x} comes down to 0, so {m:int(0, 1) frac(1, sqrt(x)) dx} has a problem at the lower limit. The cure is the same as before: stop short of the trouble spot, then close the gap.</p>
+    <p>{m:int(0, 1) frac(1, sqrt(x)) dx=lim(s -> "0+") int(s, 1) x^(-1/2) dx=lim(s -> "0+")[2 sqrt(x)]_s^1=lim(s -> "0+")(2-2 sqrt(s))=2}</p>
+    <p>The region is infinitely tall near {m:x=0}, but it is also infinitely thin, and the area is finite: exactly 2.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:f} is not defined at {m:x=a}, the left-hand end, then {m:int(a, b) f(x) dx=lim(s -> "a+") int(s, b) f(x) dx}. If it is not defined at the right-hand end, {m:x=b}, use {m:lim(s -> "b-") int(a, s) f(x) dx}. If it is not defined at a point {m:c} <b>between</b> the limits, split the integral at {m:c} and treat each piece as an improper integral. The whole integral converges only if <b>both</b> pieces do.</p>
+    </div>
+    <p>For a power near 0 the rule is the opposite of the rule at infinity. For {m:int(0, 1) x^(-p) dx}: if {m:p<1} the area is {m:frac(1, 1-p)}, and if {m:p>=1} it diverges. So {m:frac(1, sqrt(x))} (with {m:p=frac(1, 2)}) converges near 0, but {m:frac(1, x)} and {m:frac(1, x^2)} do not.</p>
+    <div class="worked">
+      <h3>Worked example: a root</h3>
+      <p>Find {m:int(0, 4) frac(1, sqrt(x)) dx}.</p>
+      <ol class="steps">
+        <li>The function is not defined at 0. Start at {m:s} instead: {m:int(s, 4) x^(-1/2) dx=[2 sqrt(x)]_s^4=4-2 sqrt(s)}.</li>
+        <li>As {m:s} comes down to 0, {m:2 sqrt(s)} tends to 0.</li>
+        <li>So the integral converges, to 4.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power that diverges</h3>
+      <p>Find {m:int(0, 1) frac(1, x^2) dx}, or show that it diverges.</p>
+      <ol class="steps">
+        <li>{m:int(s, 1) x^(-2) dx=[-frac(1, x)]_s^1=-1+frac(1, s)}.</li>
+        <li>As {m:s} comes down to 0, {m:frac(1, s)} grows without limit.</li>
+        <li>So the integral diverges. It has no value.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cube root</h3>
+      <p>Find {m:int(0, 8) x^(-2/3) dx}.</p>
+      <ol class="steps">
+        <li>{m:int(s, 8) x^(-2/3) dx=[3 x^(1/3)]_s^8=6-3 s^(1/3)}.</li>
+        <li>As {m:s} comes down to 0, {m:s^(1/3)} tends to 0.</li>
+        <li>So the integral converges, to 6.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the trouble is at the upper limit</h3>
+      <p>Find {m:int(1, 2) frac(1, sqrt(2-x)) dx}.</p>
+      <ol class="steps">
+        <li>The function is not defined at {m:x=2}. Stop at {m:s}, a little less than 2: {m:int(1, s) (2-x)^(-1/2) dx=[-2 sqrt(2-x)]_1^s=-2 sqrt(2-s)+2}.</li>
+        <li>As {m:s} comes up to 2, {m:sqrt(2-s)} tends to 0.</li>
+        <li>So the integral converges, to 2.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a point in the middle</h3>
+      <p>Explain what is wrong with {m:int(-1, 1) frac(1, x^2) dx=[-frac(1, x)]_(-1)^1=-1-1=-2}.</p>
+      <ol class="steps">
+        <li>The function {m:frac(1, x^2)} is not defined at {m:x=0}, which is between the limits. You cannot integrate straight through it.</li>
+        <li>Split at 0. {m:int(0, 1) frac(1, x^2) dx} diverges, as above, so the whole integral diverges.</li>
+        <li>The answer {m:-2} cannot be right in any case: {m:frac(1, x^2)} is never negative, so its area cannot be negative.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int(0, 1) x^(-1/3) dx}.</p>
+      <ol class="steps">
+        <li>Add 1 to the power: {m:-frac(1, 3)+1=frac(a, 3)}, where {m:a=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>So {m:int(s, 1) x^(-1/3) dx=[frac(3, a) x^(a/3)]_s^1=frac(3, a)-frac(3, a) s^(a/3)}, which tends to {m:frac(3, a)}. Write {m:frac(3, a)} as {m:frac(b, 2)}, where {m:b=}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int(0, 1) x^(-1/3) dx=frac(3, 2)}. The integral converges.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when the function blows up</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) x^(-3/4) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Add 1 to the power: {m:-frac(3, 4)+1=frac(1, 4)}.</li><li>Divide by {m:frac(1, 4)}, which is the same as multiplying by 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">You divided by 4 instead of by {m:frac(1, 4)}. The antiderivative is {m:4 x^(1/4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(s, 1) x^(-3/4) dx=[4 x^(1/4)]_s^1=4-4 s^(1/4)}, which tends to 4.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) x^(-1/3) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Add 1 to the power: {m:-frac(1, 3)+1=frac(2, 3)}.</li><li>Divide by {m:frac(2, 3)}, which is the same as multiplying by {m:frac(3, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3">You divided by {m:frac(3, 2)} instead of by {m:frac(2, 3)}. The antiderivative is {m:frac(3, 2) x^(2/3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(s, 1) x^(-1/3) dx=[frac(3, 2) x^(2/3)]_s^1=frac(3, 2)-frac(3, 2) s^(2/3)}, which tends to {m:frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find {m:int(0, 8) x^(-2/3) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative of {m:x^(-2/3)} is {m:3 x^(1/3)}.</li><li>{m:8^(1/3)=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:8^(1/3)}, without the 3 in front. Dividing {m:x^(1/3)} by the new power {m:frac(1, 3)} multiplies it by 3.</li>
+      </ul>
+      <div class="solution"><p>{m:[3 x^(1/3)]_0^8=3*2-0=6}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:int(1, 2) frac(1, sqrt(x-1)) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The function is not defined at {m:x=1}, the lower limit.</li><li>The antiderivative of {m:(x-1)^(-1/2)} is {m:2 sqrt(x-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You forgot the 2 in front. Integrating {m:(x-1)^(-1/2)} divides by the new power {m:frac(1, 2)}, so the antiderivative is {m:2 sqrt(x-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(s, 2) (x-1)^(-1/2) dx=[2 sqrt(x-1)]_s^2=2-2 sqrt(s-1)}, which tends to 2 as {m:s} comes down to 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these integrals converges?</p>
+      <ul class="options">
+        <li data-correct>It is {m:int(0, 1) frac(1, sqrt(x)) dx}</li>
+        <li data-why="The area from s to one is one over s, minus one, which grows without limit as s comes down to zero. The function climbs too fast near zero.">It is {m:int(0, 1) frac(1, x^2) dx}</li>
+        <li data-why="The area from s to one is minus the natural log of s, which grows without limit as s comes down to zero. This one only just fails.">It is {m:int(0, 1) frac(1, x) dx}</li>
+      </ul>
+      <ol class="ladder"><li>Integrate from {m:s} to 1 for each.</li><li>Does the result settle as {m:s} comes down to 0?</li></ol>
+      <div class="solution"><p>{m:int(s, 1) x^(-1/2) dx=2-2 sqrt(s)}, which tends to 2. The others give {m:-1+frac(1, s)} and {m:-ln s}, and both grow without limit.</p></div>
+    </div>
+    <div class="q" data-answers="4/5" data-mode="value">
+      <p class="qtext">{m:int(0, 1) x^(-p) dx=5}, where {m:p<1}. Find {m:p}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:int(0, 1) x^(-p) dx=frac(1, 1-p)}.</li><li>Solve {m:frac(1, 1-p)=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/5">That is {m:1-p}. You solved {m:1-p=frac(1, 5)}, which is right, but the question asks for {m:p}, which is {m:1-frac(1, 5)}.</li>
+        <li data-if="-4">You solved {m:1-p=5}. The equation is {m:frac(1, 1-p)=5}, so {m:1-p=frac(1, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 1-p)=5} gives {m:1-p=frac(1, 5)}, so {m:p=frac(4, 5)}. Check: {m:int(0, 1) x^(-4/5) dx=[5 x^(1/5)]_0^1=5}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) (x^(-1/2)+1) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate each term. The first is improper, and the second is not.</li><li>{m:int(0, 1) x^(-1/2) dx=2} and {m:int(0, 1) 1 dx=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the first term only. The integral of the constant 1 from 0 to 1 is 1, and it is added.</li>
+      </ul>
+      <div class="solution"><p>{m:[2 sqrt(x)+x]_0^1=3-0=3}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) 6x^(-1/3) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Take the 6 outside: {m:6 int(0, 1) x^(-1/3) dx}.</li><li>{m:int(0, 1) x^(-1/3) dx=frac(3, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You divided by {m:frac(3, 2)} instead of by {m:frac(2, 3)}. The antiderivative of {m:x^(-1/3)} is {m:frac(3, 2) x^(2/3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:6*frac(3, 2)=9}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Parts, and deciding whether it converges</h2>
+    <p>Many improper integrals need integration by parts, and then a limit from lesson 2. The pattern is always the same: integrate up to {m:t} (or from {m:s}), simplify, and then say what each piece tends to.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find an improper integral, (1) replace the troublesome limit by a letter, (2) find the ordinary integral, by parts if you need to, (3) say what each piece tends to, using the limits in lesson 2, and (4) write the value, or say that it diverges. Do not write {m:t e^(-t)=0}: write that it <i>tends to</i> 0.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: x times an exponential</h3>
+      <p>Find {m:int(0, infinity) x e^(-x) dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=e^(-x)}, so {m:frac(du, dx)=1} and {m:v=-e^(-x)}.</li>
+        <li>{m:int(0, t) x e^(-x) dx=[-x e^(-x)]_0^t+int(0, t) e^(-x) dx=-t e^(-t)+[-e^(-x)]_0^t=-t e^(-t)-e^(-t)+1}.</li>
+        <li>{m:t e^(-t)} and {m:e^(-t)} both tend to 0, so the integral converges, to 1.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm over a power</h3>
+      <p>Find {m:int(1, infinity) frac(ln x, x^2) dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=x^(-2)}, so {m:frac(du, dx)=frac(1, x)} and {m:v=-frac(1, x)}.</li>
+        <li>{m:int(1, t) frac(ln x, x^2) dx=[-frac(ln x, x)]_1^t+int(1, t) x^(-2) dx=-frac(ln t, t)+[-frac(1, x)]_1^t=-frac(ln t, t)-frac(1, t)+1}.</li>
+        <li>{m:frac(ln t, t)} and {m:frac(1, t)} both tend to 0, so the integral converges, to 1.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the integral of ln x, near 0</h3>
+      <p>Find {m:int(0, 1) ln x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=1}, so {m:v=x}: {m:int() ln x dx=x ln x-int() 1 dx=x ln x-x}.</li>
+        <li>{m:int(s, 1) ln x dx=[x ln x-x]_s^1=(0-1)-(s ln s-s)=-1-s ln s+s}.</li>
+        <li>As {m:s} comes down to 0, {m:s ln s} tends to 0 and {m:s} tends to 0. So the integral converges, to {m:-1}.</li>
+      </ol>
+      <p>The answer is negative, and that is right: {m:ln x} is below the axis for {m:x<1}, so the area is counted as negative.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: x times a logarithm, near 0</h3>
+      <p>Find {m:int(0, 1) x ln x dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=ln x} and {m:frac(dv, dx)=x}, so {m:v=frac(x^2, 2)}.</li>
+        <li>{m:int(s, 1) x ln x dx=[frac(x^2, 2) ln x]_s^1-int(s, 1) frac(x, 2) dx=-frac(s^2, 2) ln s-[frac(x^2, 4)]_s^1=-frac(s^2, 2) ln s-frac(1, 4)+frac(s^2, 4)}.</li>
+        <li>{m:s^2 ln s} tends to 0 and {m:s^2} tends to 0, so the integral converges, to {m:-frac(1, 4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a divergence found by parts</h3>
+      <p>Does {m:int(1, infinity) ln x dx} converge?</p>
+      <ol class="steps">
+        <li>{m:int(1, t) ln x dx=[x ln x-x]_1^t=t ln t-t+1=t(ln t-1)+1}.</li>
+        <li>As {m:t} grows, {m:t} and {m:ln t-1} both grow without limit, so the product grows without limit.</li>
+        <li>So the integral diverges.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: trouble at both ends</h3>
+      <p>Does {m:int(0, infinity) frac(1, sqrt(x)) dx} converge?</p>
+      <ol class="steps">
+        <li>The integral has two problems: the function is not defined at 0, and the upper limit is infinity. Split it at any point between, such as 1.</li>
+        <li>{m:int(0, 1) x^(-1/2) dx=2} converges. But {m:int(1, infinity) x^(-1/2) dx} diverges, from lesson 1.</li>
+        <li>The whole integral converges only if both pieces do, so it diverges.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int(0, infinity) x e^(-2x) dx}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x} and {m:frac(dv, dx)=e^(-2x)}, so {m:v=-frac(1, a) e^(-2x)}, where {m:a=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>{m:int(0, t) x e^(-2x) dx=[-frac(x, 2) e^(-2x)]_0^t+frac(1, 2) int(0, t) e^(-2x) dx}. The second integral tends to {m:frac(1, 2)*frac(1, 2)=frac(1, k)}, where {m:k=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The first term, {m:-frac(t, 2) e^(-2t)}, tends to 0. The integral converges, to {m:frac(1, 4)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: parts, and deciding whether it converges</h2>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">Find {m:int(0, infinity) x e^(-2x) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take {m:u=x} and {m:frac(dv, dx)=e^(-2x)}, so {m:v=-frac(1, 2) e^(-2x)}.</li><li>The second integral is {m:frac(1, 2) int() e^(-2x) dx=-frac(1, 4) e^(-2x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You left out one factor of {m:frac(1, 2)}. The second integral is {m:frac(1, 2) int() e^(-2x) dx}, and integrating {m:e^(-2x)} gives another {m:-frac(1, 2)}, so the integral is {m:frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, t) x e^(-2x) dx=[-frac(x, 2) e^(-2x)-frac(1, 4) e^(-2x)]_0^t=frac(1, 4)-(frac(t, 2)+frac(1, 4)) e^(-2t)}, which tends to {m:frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/9" data-mode="value">
+      <p class="qtext">Find {m:int(0, infinity) x e^(-3x) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use parts with {m:u=x}. The antiderivative is {m:-frac(x, 3) e^(-3x)-frac(1, 9) e^(-3x)}.</li><li>At {m:x=0} it is {m:-frac(1, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">You left out one factor of {m:frac(1, 3)}. The second integral is {m:frac(1, 3) int() e^(-3x) dx=-frac(1, 9) e^(-3x)}.</li>
+      </ul>
+      <div class="solution"><p>The antiderivative is {m:-(frac(x, 3)+frac(1, 9)) e^(-3x)}. It tends to 0 at infinity, and is {m:-frac(1, 9)} at 0, so the integral is {m:frac(1, 9)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:int(0, infinity) x^2 e^(-x) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Use parts twice. The antiderivative is {m:-(x^2+2x+2) e^(-x)}.</li><li>At {m:x=0} it is {m:-2}, and at infinity it tends to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You forgot the 2 from differentiating {m:x^2}. After one round of parts the integral is {m:2 int(0, infinity) x e^(-x) dx=2*1}.</li>
+      </ul>
+      <div class="solution"><p>{m:[-(x^2+2x+2) e^(-x)]_0^t=2-(t^2+2t+2) e^(-t)}, which tends to 2.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">Find {m:int(1, infinity) frac(ln x, x^3) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x^(-3)}, so {m:v=-frac(1, 2x^2)}.</li><li>The antiderivative is {m:-frac(ln x, 2x^2)-frac(1, 4x^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You left out one factor of {m:frac(1, 2)}. The second integral is {m:frac(1, 2) int() x^(-3) dx=-frac(1, 4x^2)}.</li>
+        <li data-if="1">That is the answer for {m:frac(ln x, x^2)}. With {m:x^3} the factors of {m:frac(1, 2)} appear.</li>
+      </ul>
+      <div class="solution"><p>{m:[-frac(ln x, 2x^2)-frac(1, 4x^2)]_1^t=frac(1, 4)-frac(ln t, 2t^2)-frac(1, 4t^2)}, which tends to {m:frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/9" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) x^2 ln x dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x^2}, so {m:v=frac(x^3, 3)}.</li><li>The second integral is {m:int() frac(x^2, 3) dx=frac(x^3, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/9">The sign is wrong. {m:ln x} is negative between 0 and 1, so the area is negative.</li>
+        <li data-if="-1/3">You integrated {m:frac(x^2, 3)} as {m:frac(x^3, 3)}. Dividing by 3 again gives {m:frac(x^3, 9)}, so the second part is {m:-frac(1, 9)}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(s, 1) x^2 ln x dx=[frac(x^3, 3) ln x-frac(x^3, 9)]_s^1=-frac(1, 9)-frac(s^3, 3) ln s+frac(s^3, 9)}, which tends to {m:-frac(1, 9)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these integrals converges?</p>
+      <ul class="options">
+        <li data-correct>It is {m:int(1, infinity) frac(ln x, x^2) dx}</li>
+        <li data-why="The area up to t is half of the log of t, squared, which grows without limit. The log of x over x tends to zero, but that is not enough for the area to settle.">It is {m:int(1, infinity) frac(ln x, x) dx}</li>
+        <li data-why="The area up to t is t times the log of t, minus t, plus one, which grows without limit. The log of x itself does not tend to zero.">It is {m:int(1, infinity) ln x dx}</li>
+      </ul>
+      <ol class="ladder"><li>Find each integral up to {m:t}, by parts or by noticing a pattern.</li><li>Which of them settles on a number as {m:t} grows?</li></ol>
+      <div class="solution"><p>{m:int(1, t) frac(ln x, x^2) dx=1-frac(ln t, t)-frac(1, t)}, which tends to 1. The others give {m:frac((ln t)^2, 2)} and {m:t ln t-t+1}, and neither settles.</p></div>
+    </div>
+    <div class="q" data-answers="0.406" data-mode="value">
+      <p class="qtext">Find {m:int(2, infinity) x e^(-x) dx}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative is {m:-(x+1) e^(-x)}.</li><li>The value at 2 is {m:-3 e^(-2)}. At infinity it tends to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.271">You used {m:x e^(-x)} instead of {m:(x+1) e^(-x)}, which leaves out the second part of the parts working. At {m:x=2} the value is {m:3 e^(-2)}, not {m:2 e^(-2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:[-(x+1) e^(-x)]_2^t=3 e^(-2)-(t+1) e^(-t)}, which tends to {m:3 e^(-2)=0.406"..."}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/16" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) x^3 ln x dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x^3}, so {m:v=frac(x^4, 4)}.</li><li>The second integral is {m:int() frac(x^3, 4) dx=frac(x^4, 16)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/4">You stopped before the second integral was done: {m:int() frac(x^3, 4) dx=frac(x^4, 16)}, not {m:frac(x^3, 4)}.</li>
+        <li data-if="1/16">The sign is wrong. {m:ln x} is negative between 0 and 1, so the area is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:[frac(x^4, 4) ln x-frac(x^4, 16)]_s^1=-frac(1, 16)-frac(s^4, 4) ln s+frac(s^4, 16)}, which tends to {m:-frac(1, 16)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The mean value of a function</h2>
+    <p>The mean of a list of numbers is their total divided by how many there are. A function has a whole interval of values, so &ldquo;total&rdquo; becomes an integral and &ldquo;how many&rdquo; becomes the width of the interval.</p>
+    <p>{m:"mean value"=frac(1, b-a) int(a, b) f(x) dx}</p>
+    <div class="key">
+      <p><b>Key idea:</b> the <b>mean value</b> of {m:f(x)} over {m:a<=x<=b} is {m:frac(1, b-a) int(a, b) f(x) dx}. It is the height of the rectangle on the same base, {m:b-a}, that has the same area as the region under the curve. So {m:int(a, b) f(x) dx=(b-a)*"mean value"}. The mean value is the integral divided by the width, and not by {m:a} or {m:b}.</p>
+    </div>
+    <figure class="figure-lg">{fig:improper-integrals-mean-value-mean-rectangle}<figcaption>The area under {m:y=x^2} from 0 to 3 is 9. A rectangle with the same base and the same area has height 3, so the mean value of {m:x^2} on this interval is 3.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a power</h3>
+      <p>Find the mean value of {m:x^2} over {m:0<=x<=3}.</p>
+      <ol class="steps">
+        <li>{m:int(0, 3) x^2 dx=[frac(x^3, 3)]_0^3=9}.</li>
+        <li>The width is {m:3-0=3}, so the mean value is {m:frac(9, 3)=3}.</li>
+      </ol>
+      <p>The mean is not halfway up the curve: the curve is 0 at one end and 9 at the other, but spends more of its length near the bottom.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sine</h3>
+      <p>Find the mean value of {m:sin x} over {m:0<=x<=pi}, to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:int(0, pi) sin x dx=[-cos x]_0^pi=1+1=2}.</li>
+        <li>The width is {m:pi}, so the mean value is {m:frac(2, pi)=0.637"..."}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential</h3>
+      <p>Find the mean value of {m:e^(2x)} over {m:0<=x<=1}, to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:int(0, 1) e^(2x) dx=[frac(1, 2) e^(2x)]_0^1=frac(e^2-1, 2)}.</li>
+        <li>The width is 1, so the mean value is {m:frac(e^2-1, 2)=3.195"..."}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a straight line</h3>
+      <p>Find the mean value of {m:3x+1} over {m:1<=x<=5}.</p>
+      <ol class="steps">
+        <li>{m:int(1, 5) (3x+1) dx=[frac(3x^2, 2)+x]_1^5=(frac(75, 2)+5)-(frac(3, 2)+1)=40}.</li>
+        <li>The width is 4, so the mean value is {m:frac(40, 4)=10}.</li>
+      </ol>
+      <p>Check: for a straight line, the mean is the value at the midpoint. The midpoint of 1 and 5 is 3, and {m:3*3+1=10}. The Prove it section shows why.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the function equals its mean</h3>
+      <p>At what value of {m:x} between 0 and 3 does {m:x^2} equal its mean value over that interval?</p>
+      <ol class="steps">
+        <li>The mean value is 3, from above.</li>
+        <li>{m:x^2=3}, so {m:x=sqrt(3)=1.732"..."}, which is between 0 and 3.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the mean value of {m:3x^2} over {m:1<=x<=3}.</p>
+      <ol class="steps">
+        <li>{m:int(1, 3) 3x^2 dx=[x^k]_1^3=27-1=26}, where {m:k=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The width is {m:3-1=w}, where {m:w=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The mean value is {m:frac(26, 2)=13}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the mean value of a function</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the mean value of {m:x^3} over {m:0<=x<=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(0, 2) x^3 dx=[frac(x^4, 4)]_0^2}.</li><li>Divide by the width, {m:2-0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the integral, which is the area. The mean value is the area divided by the width, 2.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 2) x^3 dx=4}, so the mean value is {m:frac(4, 2)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the mean value of {m:x^2+1} over {m:1<=x<=4}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(1, 4) (x^2+1) dx=[frac(x^3, 3)+x]_1^4}.</li><li>The width is {m:4-1=3}, not 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the integral. Divide it by the width, 3.</li>
+        <li data-if="6">You divided by 4, the upper limit. Divide by the width, {m:4-1=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, 4) (x^2+1) dx=(frac(64, 3)+4)-(frac(1, 3)+1)=24}, so the mean value is {m:frac(24, 3)=8}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">Find the mean value of {m:frac(1, x^2)} over {m:1<=x<=4}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:int(1, 4) x^(-2) dx=[-frac(1, x)]_1^4}.</li><li>The width is 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/4">That is the integral, which is the area. Divide it by the width, 3.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, 4) x^(-2) dx=1-frac(1, 4)=frac(3, 4)}, so the mean value is {m:frac(3, 4)*frac(1, 3)=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.827" data-mode="value">
+      <p class="qtext">Find the mean value of {m:cos x} over {m:0<=x<=frac(pi, 3)}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(0, pi/3) cos x dx=sin frac(pi, 3)=0.866"..."}.</li><li>Divide by the width, {m:frac(pi, 3)=1.047"..."}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.866">That is the integral, which is the area. Divide it by the width, {m:frac(pi, 3)}.</li>
+        <li data-if="0.907">You multiplied by the width instead of dividing. The mean value is the area divided by the width.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(0.866"...", 1.047"...")=0.827"..."}.</p></div>
+    </div>
+    <div class="q" data-answers="0.432" data-mode="value">
+      <p class="qtext">Find the mean value of {m:e^(-x)} over {m:0<=x<=2}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(0, 2) e^(-x) dx=[-e^(-x)]_0^2=1-e^(-2)}.</li><li>Divide by the width, 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.865">That is the integral, {m:1-e^(-2)}. Divide it by the width, 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1-e^(-2), 2)=frac(0.8647"...", 2)=0.432"..."}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the mean value of {m:5-2x} over {m:0<=x<=4}. Type only the number.</p>
+      <ol class="ladder"><li>It is a straight line, so its mean value is its value at the midpoint of the interval.</li><li>The midpoint of 0 and 4 is 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the integral, {m:[5x-x^2]_0^4=4}. Divide it by the width, 4.</li>
+      </ul>
+      <div class="solution"><p>The value at {m:x=2} is {m:5-4=1}. Check: {m:int(0, 4) (5-2x) dx=20-16=4}, and {m:frac(4, 4)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="3.464" data-mode="value">
+      <p class="qtext">The mean value of {m:x^2} over {m:0<=x<=6} is 12. At what value of {m:x} in that interval does {m:x^2} equal 12? Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:x^2=12}, and take the positive root.</li><li>{m:sqrt(12)=2 sqrt(3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the mean value, which is the height. The question asks for the value of {m:x} at which the curve reaches that height.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sqrt(12)=3.464"..."}, which is between 0 and 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The mean value of {m:f(x)} over {m:1<=x<=5} is 3. What is {m:int(1, 5) f(x) dx}?</p>
+      <ul class="options">
+        <li data-correct>It is 12</li>
+        <li data-why="This multiplies the mean value by 5, the upper limit. The integral is the mean value times the width of the interval, which is 5 minus 1, or 4.">It is 15</li>
+        <li data-why="This divides the mean value by the width. The integral is the mean value multiplied by the width.">It is {m:frac(3, 4)}</li>
+      </ul>
+      <ol class="ladder"><li>The mean value is the integral divided by the width.</li><li>The width is {m:5-1}.</li></ol>
+      <div class="solution"><p>{m:int(1, 5) f(x) dx=(5-1)*3=12}. It is the area of a rectangle 4 wide and 3 tall.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Prove it</h2>
+    <p>You have used two facts without proof: that the mean value of a straight line is its value at the midpoint, and that {m:int(0, 1) x^(-p) dx} converges exactly when {m:p<1}. Here are the proofs.</p>
+    <div class="worked">
+      <h3>Worked proof: the mean of a straight line</h3>
+      <p>Show that the mean value of {m:f(x)=mx+c} over {m:a<=x<=b} is {m:f(frac(a+b, 2))}.</p>
+      <ol class="steps">
+        <li>{m:int(a, b) (mx+c) dx=[frac(m x^2, 2)+c x]_a^b=frac(m(b^2-a^2), 2)+c(b-a)}.</li>
+        <li>Divide by {m:b-a}, using {m:b^2-a^2=(b-a)(b+a)}: the mean value is {m:frac(m(a+b), 2)+c}.</li>
+        <li>That is {m:m*frac(a+b, 2)+c=f(frac(a+b, 2))}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked proof: when a power converges near 0</h3>
+      <p>Show that {m:int(0, 1) x^(-p) dx} converges if {m:p<1}, and diverges if {m:p>=1}.</p>
+      <ol class="steps">
+        <li>If {m:p<1}: {m:int(s, 1) x^(-p) dx=[frac(x^(1-p), 1-p)]_s^1=frac(1-s^(1-p), 1-p)}. The power {m:1-p} is positive, so {m:s^(1-p)} tends to 0, and the integral tends to {m:frac(1, 1-p)}.</li>
+        <li>If {m:p=1}: {m:int(s, 1) frac(1, x) dx=-ln s}, which grows without limit as {m:s} comes down to 0.</li>
+        <li>If {m:p>1}: {m:frac(s^(1-p)-1, p-1)}, where {m:1-p} is negative, so {m:s^(1-p)} grows without limit. Both diverge.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:int(0, 1) x^(-1/2) dx=2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The function is not defined at 0, so start at {m:s}.</li><li>The antiderivative of {m:x^(-1/2)} is {m:2 sqrt(x)}.</li></ol>
+      <div class="solution"><p>{m:int(s, 1) x^(-1/2) dx=[2 sqrt(x)]_s^1=2-2 sqrt(s)}. As {m:s} comes down to 0, {m:sqrt(s)} tends to 0, so the integral tends to 2.</p><ul class="markscheme"><li><b>M1</b> for starting at {m:s} and taking a limit as {m:s} comes down to 0</li><li><b>A1</b> for {m:2-2 sqrt(s)}</li><li><b>A1</b> for saying {m:sqrt(s)} tends to 0, and the conclusion 2</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that the mean value of {m:x^2} over {m:0<=x<=b} is {m:frac(b^2, 3)}, and that {m:x^2} equals its mean value at {m:x=frac(b, sqrt(3))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:int(0, b) x^2 dx} and divide by the width.</li><li>Then solve {m:x^2=frac(b^2, 3)}.</li></ol>
+      <div class="solution"><p>{m:int(0, b) x^2 dx=frac(b^3, 3)}, and the width is {m:b}, so the mean value is {m:frac(b^3, 3)*frac(1, b)=frac(b^2, 3)}. Then {m:x^2=frac(b^2, 3)} gives {m:x=frac(b, sqrt(3))}, which is between 0 and {m:b}.</p><ul class="markscheme"><li><b>M1</b> for {m:int(0, b) x^2 dx=frac(b^3, 3)}</li><li><b>A1</b> for dividing by {m:b} to get {m:frac(b^2, 3)}</li><li><b>M1</b> for solving {m:x^2=frac(b^2, 3)}</li><li><b>A1</b> for {m:x=frac(b, sqrt(3))}</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Given that {m:k>0}, show that {m:int(0, infinity) x e^(-k x) dx=frac(1, k^2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use parts with {m:u=x}, to find the integral up to {m:t}.</li><li>{m:int() e^(-k x) dx=-frac(1, k) e^(-k x)}.</li></ol>
+      <div class="solution"><p>{m:int(0, t) x e^(-k x) dx=[-frac(x, k) e^(-k x)]_0^t+frac(1, k) int(0, t) e^(-k x) dx=-frac(t, k) e^(-k t)+frac(1, k^2)(1-e^(-k t))}. As {m:t} grows, {m:t e^(-k t)} and {m:e^(-k t)} tend to 0, so the integral tends to {m:frac(1, k^2)}.</p><ul class="markscheme"><li><b>M1</b> for parts with {m:u=x}</li><li><b>A1</b> for {m:-frac(t, k) e^(-k t)+frac(1, k^2)(1-e^(-k t))}</li><li><b>B1</b> for the terms in {m:t e^(-k t)} and {m:e^(-k t)} tending to 0</li><li><b>A1</b> for the conclusion {m:frac(1, k^2)}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the answer back to the question</h2>
+    <p>So far you started with the function and found the value. You can also go the other way: you know the value of the integral, or the mean value, and you find a missing limit, a constant or a power.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the function to the value: integrate up to {m:t}, take the limit, and read off the number. For the mean value, divide the integral by the width.</p><p>{m:int(1, infinity) frac(k, x^2) dx=k}, and the mean value of {m:x^2} over {m:0<=x<=b} is {m:frac(b^2, 3)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the value to the missing number: write the value as a formula in the unknown, then solve. The formula is the same as before, with a letter in place of the number.</p><p>If {m:int(1, infinity) frac(k, x^2) dx=5}, then {m:k=5}. If the mean value of {m:x^2} over {m:0<=x<=b} is 12, then {m:frac(b^2, 3)=12} and {m:b=6}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a constant</h3>
+      <p>Find {m:k} so that {m:int(0, infinity) k e^(-2x) dx=3}.</p>
+      <ol class="steps">
+        <li>{m:int(0, infinity) k e^(-2x) dx=frac(k, 2)}, because {m:int(0, infinity) e^(-2x) dx=frac(1, 2)}.</li>
+        <li>{m:frac(k, 2)=3}, so {m:k=6}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the end of the interval</h3>
+      <p>The mean value of {m:x^2} over {m:0<=x<=b} is 12. Find {m:b}, where {m:b>0}.</p>
+      <ol class="steps">
+        <li>From the Prove it section, the mean value is {m:frac(b^2, 3)}.</li>
+        <li>{m:frac(b^2, 3)=12} gives {m:b^2=36}, so {m:b=6}.</li>
+      </ol>
+      <p>Check: {m:int(0, 6) x^2 dx=72}, and {m:frac(72, 6)=12}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:int(1, infinity) frac(k, x^3) dx=2}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(1, infinity) frac(1, x^3) dx=frac(1, 2)}.</li><li>So {m:frac(k, 2)=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took {m:int(1, infinity) frac(1, x^3) dx} to be 1. It is {m:frac(1, 2)}, so {m:frac(k, 2)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(k, 2)=2} gives {m:k=4}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:int(0, infinity) e^(-a x) dx=frac(1, 4)}, where {m:a>0}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(0, infinity) e^(-a x) dx=frac(1, a)}.</li><li>Solve {m:frac(1, a)=frac(1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">That is the value of the integral, not of {m:a}. The integral is {m:frac(1, a)}, so {m:a} is its reciprocal, 4.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, a)=frac(1, 4)} gives {m:a=4}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:int(0, b) x^(-1/2) dx=6}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(0, b) x^(-1/2) dx=2 sqrt(b)}.</li><li>Solve {m:2 sqrt(b)=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:sqrt(b)}. Square it to get {m:b}.</li>
+        <li data-if="36">You squared 6 without dividing by 2 first. {m:2 sqrt(b)=6} gives {m:sqrt(b)=3}, so {m:b=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:2 sqrt(b)=6} gives {m:sqrt(b)=3}, so {m:b=9}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:int(1, infinity) x^(-p) dx=frac(1, 3)}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(1, infinity) x^(-p) dx=frac(1, p-1)}.</li><li>Solve {m:frac(1, p-1)=frac(1, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:p-1}. The question asks for {m:p}, which is one more.</li>
+      </ul>
+      <div class="solution"><p>{m:p-1=3} gives {m:p=4}. Check: {m:int(1, infinity) x^(-4) dx=frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The mean value of {m:f(x)} over {m:0<=x<=6} is 4. Which is {m:int(0, 6) f(x) dx}?</p>
+      <ul class="options">
+        <li data-correct>It is 24</li>
+        <li data-why="This divides the mean value by the width. The integral is the mean value multiplied by the width, 6.">It is {m:frac(2, 3)}</li>
+        <li data-why="This adds the mean value and the width. The integral is their product, the area of a rectangle.">It is 10</li>
+      </ul>
+      <ol class="ladder"><li>The mean value is the integral divided by the width.</li><li>So the integral is the mean value times the width.</li></ol>
+      <div class="solution"><p>{m:int(0, 6) f(x) dx=4*6=24}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The mean value of {m:2x+1} over {m:0<=x<=b} is 9. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>It is a straight line, so its mean value is its value at the midpoint, {m:x=frac(b, 2)}.</li><li>{m:2*frac(b, 2)+1=b+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You used the value at {m:x=b} instead of the midpoint: {m:2b+1=9}. The mean value of a straight line is its value at the midpoint, {m:b+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:b+1=9} gives {m:b=8}. Check: {m:int(0, 8) (2x+1) dx=72}, and {m:frac(72, 8)=9}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> the curve {m:y=frac(1, x)} falls towards 0, so {m:int(1, infinity) frac(1, x) dx} converges. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A curve that falls towards 0 does not have to have a finite area. {m:int(1, t) frac(1, x) dx=ln t}, which grows without limit, so the integral diverges</li>
+        <li data-why="The curve does fall towards zero, and that is true. The mistake is the conclusion drawn from it: falling to zero is not enough to give a finite area.">The curve does not fall towards 0</li>
+        <li data-why="The antiderivative of one over x is the natural log of x, which is correct. The mistake is in what happens to it as t grows.">The antiderivative of {m:frac(1, x)} is not {m:ln x}</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:int(1, t) frac(1, x) dx}.</li><li>What does {m:ln t} do as {m:t} grows?</li></ol>
+      <div class="solution"><p>{m:ln t} is 4.6 when {m:t=100} and 6.9 when {m:t=1000}: it keeps growing. Compare {m:frac(1, x^2)}, which falls faster, and gives a finite area.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:int(-1, 1) frac(1, x^2) dx=[-frac(1, x)]_(-1)^1=-1-1=-2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(1, x^2)} is not defined at {m:x=0}, which is between the limits. Split the integral at 0: each half diverges, so the integral has no value</li>
+        <li data-why="The antiderivative is correct: the antiderivative of x to the minus two is minus one over x. The mistake is not in the integration.">The antiderivative of {m:x^(-2)} is {m:frac(1, x)}</li>
+        <li data-why="The limits are put in correctly. The fault is that the function blows up between the limits, which makes the integral improper.">The limits should be put in the other way round</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:frac(1, x^2)} ever negative? Can its area be {m:-2}?</li><li>What is {m:frac(1, x^2)} at {m:x=0}?</li></ol>
+      <div class="solution"><p>{m:frac(1, x^2)} is never negative, so the area cannot be negative. At {m:x=0} the function is undefined, so the integral must be split at 0, and {m:int(0, 1) frac(1, x^2) dx} diverges.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:int(0, 1) ln x dx=[x ln x-x]_0^1}, and {m:ln 0} is not defined, so the integral does not exist. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Put {m:s} in place of 0 and take a limit. {m:s ln s} tends to 0 as {m:s} comes down to 0, so the integral exists, and equals {m:-1}</li>
+        <li data-why="The antiderivative is correct: differentiating x log x minus x gives the log of x. The mistake is in how the lower limit is handled.">The antiderivative of {m:ln x} is wrong</li>
+        <li data-why="The limit does exist, because x times the log of x tends to zero. It is one of the standard limits in lesson 2.">The limit of {m:s ln s} does not exist</li>
+      </ul>
+      <ol class="ladder"><li>You cannot put in 0, but you can put in {m:s} and let {m:s} shrink.</li><li>What does {m:s ln s} tend to?</li></ol>
+      <div class="solution"><p>{m:int(s, 1) ln x dx=-1-s ln s+s}, which tends to {m:-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> the mean value of {m:x^2} over {m:0<=x<=3} is {m:int(0, 3) x^2 dx=9}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:9} is the integral, which is the area. The mean value is the integral divided by the width of the interval, {m:frac(9, 3)=3}</li>
+        <li data-why="The integral is correct: the antiderivative of x squared is x cubed over three, and at three that is nine. The mistake comes after.">The integral should be {m:frac(27, 3)}</li>
+        <li data-why="The width is three, and the mean value is the area divided by it, not multiplied. Multiplying would give twenty-seven.">The mean value should be 9 times 3</li>
+      </ul>
+      <ol class="ladder"><li>The mean of a list is the total divided by how many there are.</li><li>What plays the part of &ldquo;how many&rdquo; for an interval?</li></ol>
+      <div class="solution"><p>The mean value is {m:frac(1, 3-0)*9=3}. Check: the curve goes from 0 to 9, so a mean of 9 would be as high as the end of the curve, which is too much.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:int(0, infinity) x e^(-x) dx=[-x e^(-x)]_0^t=0-0=0}, because {m:t e^(-t)} tends to 0 and the lower value is 0. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She left out the second part of the parts working, {m:int() e^(-x) dx}. The integral is {m:1}, and it cannot be 0 anyway, because {m:x e^(-x)} is positive</li>
+        <li data-why="The limit of x times e to the minus x is zero, which is correct and is used. The mistake is elsewhere: a term of the parts working is missing.">{m:t e^(-t)} does not tend to 0</li>
+        <li data-why="The upper limit is infinity, so a limit is needed, and she was right to use one. The fault is the missing term.">The integral should not be improper</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:x e^(-x)} ever negative for {m:x>0}? What does that say about the area?</li><li>Write out the full parts formula.</li></ol>
+      <div class="solution"><p>{m:int(0, t) x e^(-x) dx=1-(t+1) e^(-t)}, which tends to 1. Eve stopped after the first term of the parts formula.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Faye says:</b> {m:int(0, infinity) frac(1, sqrt(x)) dx} converges near 0, because the power is {m:frac(1, 2)}, which is less than 1, so it converges. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The integral has two problems, at 0 and at infinity. It converges near 0 but diverges at infinity, and it converges only if both pieces do</li>
+        <li data-why="The rule near zero is correct: a power less than one gives a finite area. The mistake is thinking that is the whole story.">A power of {m:frac(1, 2)} diverges near 0</li>
+        <li data-why="The integral from zero to one is two, which is a finite number. It is the other end that causes the fault.">{m:int(0, 1) frac(1, sqrt(x)) dx} diverges</li>
+      </ul>
+      <ol class="ladder"><li>Split the integral at 1.</li><li>What does {m:int(1, infinity) x^(-1/2) dx} do?</li></ol>
+      <div class="solution"><p>{m:int(0, 1) x^(-1/2) dx=2} converges, but {m:int(1, t) x^(-1/2) dx=2 sqrt(t)-2} does not. Between them, the integral diverges.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find {m:int(2, infinity) frac(1, (x-1)^2) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative of {m:(x-1)^(-2)} is {m:-frac(1, x-1)}.</li><li>The value at 2 is {m:-frac(1, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You put 2 into {m:-frac(1, x)}. The bracket is {m:x-1}, so at {m:x=2} it is 1.</li>
+      </ul>
+      <div class="solution"><p>{m:[-frac(1, x-1)]_2^t=-frac(1, t-1)+1}, which tends to 1.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:int(0, infinity) e^(-x/2) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative of {m:e^(-x/2)} is {m:-2 e^(-x/2)}.</li><li>At 0 it is {m:-2}. At infinity it tends to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You divided by 2. Integrating {m:e^(-x/2)} divides by {m:-frac(1, 2)}, which multiplies by {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:[-2 e^(-x/2)]_0^t=2-2 e^(-t/2)}, which tends to 2.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find {m:int(0, 16) x^(-3/4) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative is {m:4 x^(1/4)}.</li><li>{m:16^(1/4)=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:16^(1/4)} without the 4 in front. Dividing by the new power {m:frac(1, 4)} multiplies by 4.</li>
+      </ul>
+      <div class="solution"><p>{m:[4 x^(1/4)]_0^16=4*2-0=8}.</p></div>
+    </div>
+    <div class="q" data-answers="13/3" data-mode="value">
+      <p class="qtext">Find the mean value of {m:x^2} over {m:1<=x<=3}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:int(1, 3) x^2 dx=[frac(x^3, 3)]_1^3}.</li><li>The width is 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="26/3">That is the integral. Divide it by the width, 2.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, 3) x^2 dx=9-frac(1, 3)=frac(26, 3)}, so the mean value is {m:frac(26, 3)*frac(1, 2)=frac(13, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="101" data-mode="value">
+      <p class="qtext">Find the smallest whole number {m:t} for which {m:int(1, t) frac(1, x^2) dx>0.99}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(1, t) frac(1, x^2) dx=1-frac(1, t)}. Solve {m:1-frac(1, t)>0.99}.</li><li>{m:frac(1, t)<0.01}. The inequality is strict.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">With {m:t=100}, {m:1-frac(1, 100)=0.99}, which is not more than 0.99. The inequality is strict, so {m:t} must be more than 100.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, t)<0.01} means {m:t>100}, so the smallest whole number is 101.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these integrals diverges?</p>
+      <ul class="options">
+        <li data-correct>It is {m:int(0, 1) frac(1, x) dx}</li>
+        <li data-why="This converges, to one half. The area up to t is one half minus one over two t squared, which tends to one half.">It is {m:int(1, infinity) frac(1, x^3) dx}</li>
+        <li data-why="This converges, to two. The area from s to one is two minus two times the square root of s, which tends to two.">It is {m:int(0, 1) frac(1, sqrt(x)) dx}</li>
+      </ul>
+      <ol class="ladder"><li>Find each integral up to {m:t}, or from {m:s}.</li><li>Which does not settle on a number?</li></ol>
+      <div class="solution"><p>{m:int(s, 1) frac(1, x) dx=-ln s}, which grows without limit as {m:s} comes down to 0. The others converge, to {m:frac(1, 2)} and to 2.</p></div>
+    </div>
+    <div class="q" data-answers="0.549" data-mode="value">
+      <p class="qtext">Find the mean value of {m:frac(1, x)} over {m:1<=x<=3}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(1, 3) frac(1, x) dx=ln 3}.</li><li>Divide by the width, 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.099">That is {m:ln 3}, the integral. Divide it by the width, 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(ln 3, 2)=frac(1.0986"...", 2)=0.549"..."}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find {m:int(1, e) ln x dx}. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative of {m:ln x} is {m:x ln x-x}.</li><li>At {m:x=e} it is {m:e-e=0}. At {m:x=1} it is {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You used only the upper limit. Take away the value at 1, which is {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:[x ln x-x]_1^e=0-(0-1)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find {m:int(-infinity, -1) frac(1, x^2) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The antiderivative is {m:-frac(1, x)}.</li><li>At {m:x=-1} it is {m:1}. As {m:x} tends to {m:-infinity} it tends to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">The sign is wrong. {m:frac(1, x^2)} is never negative, so the area is positive. The value at {m:x=-1} is {m:-frac(1, -1)=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:[-frac(1, x)]_t^(-1)=1+frac(1, t)}, which tends to 1 as {m:t} tends to {m:-infinity}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find {m:int(1, 5) frac(1, sqrt(5-x)) dx}. Type only the number.</p>
+      <ol class="ladder"><li>The function is not defined at {m:x=5}, the upper limit.</li><li>The antiderivative of {m:(5-x)^(-1/2)} is {m:-2 sqrt(5-x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You forgot the 2 in front. Integrating {m:(5-x)^(-1/2)} divides by {m:-frac(1, 2)}, so the antiderivative is {m:-2 sqrt(5-x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:[-2 sqrt(5-x)]_1^s=-2 sqrt(5-s)+4}, which tends to 4 as {m:s} comes up to 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:int(0, t) x e^(-x) dx=1-(t+1) e^(-t)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use parts with {m:u=x} and {m:frac(dv, dx)=e^(-x)}.</li><li>{m:v=-e^(-x)}.</li></ol>
+      <div class="solution">
+        <p>{m:int(0, t) x e^(-x) dx=[-x e^(-x)]_0^t+int(0, t) e^(-x) dx=-t e^(-t)+[-e^(-x)]_0^t=-t e^(-t)-e^(-t)+1=1-(t+1) e^(-t)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for parts with {m:u=x}</li>
+          <li><b>A1</b> for {m:[-x e^(-x)]_0^t+int(0, t) e^(-x) dx}</li>
+          <li><b>A1</b> for the conclusion {m:1-(t+1) e^(-t)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Hence find {m:int(0, infinity) x e^(-x) dx}. Type only the number.</p>
+      <ol class="ladder"><li>Let {m:t} grow in the result of part (a).</li><li>What does {m:(t+1) e^(-t)} tend to?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You took {m:(t+1) e^(-t)} to 1, or left out the 1. The term {m:(t+1) e^(-t)} tends to 0, so the integral is {m:1-0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:t e^(-t)} and {m:e^(-t)} tend to 0, so {m:(t+1) e^(-t)} tends to 0, and the integral converges, to 1.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for saying that {m:(t+1) e^(-t)} tends to 0</li>
+          <li><b>A1</b> for 1</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.736" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Hence find {m:int(1, infinity) x e^(-x) dx}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(1, infinity)=int(0, infinity)-int(0, 1)}.</li><li>Put {m:t=1} into part (a): {m:1-2 e^(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.264">That is {m:int(0, 1) x e^(-x) dx=1-2 e^(-1)}. The integral from 1 to infinity is what is left of the total, 1, after taking that away.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(1, infinity) x e^(-x) dx=1-(1-2 e^(-1))=2 e^(-1)=0.736"..."}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for subtracting {m:int(0, 1) x e^(-x) dx=1-2 e^(-1)} from 1</li>
+          <li><b>A1</b> for 0.736</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:int(0, infinity) x^2 e^(-x) dx=2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use parts with {m:u=x^2}, and use part (b).</li><li>{m:int(0, t) x^2 e^(-x) dx=[-x^2 e^(-x)]_0^t+2 int(0, t) x e^(-x) dx}.</li></ol>
+      <div class="solution">
+        <p>{m:int(0, t) x^2 e^(-x) dx=-t^2 e^(-t)+2 int(0, t) x e^(-x) dx}. As {m:t} grows, {m:t^2 e^(-t)} tends to 0 and the integral tends to {m:2*1=2}, by part (b).</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for parts with {m:u=x^2}</li>
+          <li><b>A1</b> for {m:-t^2 e^(-t)+2 int(0, t) x e^(-x) dx}</li>
+          <li><b>A1</b> for {m:t^2 e^(-t)} tending to 0, and the conclusion 2</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:int(0, 1) frac(1, sqrt(x)) dx} converges, and find its value. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The function is not defined at 0. Start at {m:s}.</li><li>The antiderivative is {m:2 sqrt(x)}.</li></ol>
+      <div class="solution">
+        <p>{m:int(s, 1) x^(-1/2) dx=[2 sqrt(x)]_s^1=2-2 sqrt(s)}, which tends to 2 as {m:s} comes down to 0. So the integral converges, to 2.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for starting at {m:s}, with a limit as {m:s} comes down to 0</li>
+          <li><b>A1</b> for {m:2-2 sqrt(s)}</li>
+          <li><b>A1</b> for the conclusion 2</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Show that {m:int(0, 1) frac(1, x) dx} diverges. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Start at {m:s} again.</li><li>What does {m:ln s} do as {m:s} comes down to 0?</li></ol>
+      <div class="solution">
+        <p>{m:int(s, 1) frac(1, x) dx=[ln x]_s^1=-ln s}, which grows without limit as {m:s} comes down to 0. So the integral diverges.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:-ln s}</li>
+          <li><b>A1</b> for saying it grows without limit, so the integral diverges</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7/2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:int(0, 1) (x^(-1/2)+x^(-1/3)) dx}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Integrate each term. Both are improper at 0, and both converge.</li><li>{m:int(0, 1) x^(-1/3) dx=frac(3, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">That is the second term only. The first term, {m:int(0, 1) x^(-1/2) dx}, is 2, and the integral is their sum.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:[2 sqrt(x)+frac(3, 2) x^(2/3)]_0^1=2+frac(3, 2)=frac(7, 2)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for integrating each term</li>
+          <li><b>A1</b> for {m:frac(7, 2)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:int(0, infinity) frac(1, sqrt(x)) dx} diverges. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The integral is improper at both ends. Split it at 1.</li><li>Look at {m:int(1, t) x^(-1/2) dx}.</li></ol>
+      <div class="solution">
+        <p>Split at 1. The first piece converges, to 2, by part (a). For the second, {m:int(1, t) x^(-1/2) dx=2 sqrt(t)-2}, which grows without limit as {m:t} grows. So the second piece diverges, and so does the whole integral.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for splitting at a point between 0 and infinity</li>
+          <li><b>A1</b> for {m:2 sqrt(t)-2} growing without limit</li>
+          <li><b>A1</b> for the conclusion that the whole integral diverges, because one piece does</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <div class="q" data-answers="2.164" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the mean value of {m:e^(2x)} over {m:0<=x<=ln 2}. Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:int(0, ln 2) e^(2x) dx=[frac(1, 2) e^(2x)]_0^(ln 2)}, and {m:e^(2 ln 2)=4}.</li><li>The width is {m:ln 2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the integral, {m:frac(4-1, 2)}. Divide it by the width, {m:ln 2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, ln 2) e^(2x) dx=frac(4-1, 2)=frac(3, 2)}, so the mean value is {m:frac(3, 2 ln 2)=2.164"..."}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:int(0, ln 2) e^(2x) dx}</li>
+          <li><b>A1</b> for {m:frac(3, 2)}</li>
+          <li><b>A1</b> for dividing by {m:ln 2}, to give 2.164</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.386" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] At what value of {m:x} between 0 and {m:ln 2} does {m:e^(2x)} equal its mean value? Give your answer to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:e^(2x)=frac(3, 2 ln 2)}.</li><li>Take logs: {m:2x=ln(frac(3, 2 ln 2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.772">That is {m:2x}. Divide it by 2 to find {m:x}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=frac(1, 2) ln(frac(3, 2 ln 2))=0.386"..."}, which is between 0 and {m:ln 2=0.693"..."}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for taking logs of {m:e^(2x)=frac(3, 2 ln 2)}</li>
+          <li><b>A1</b> for 0.386</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that the mean value of {m:ln x} over {m:1<=x<=e} is {m:frac(1, e-1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:int(1, e) ln x dx} by parts.</li><li>The width is {m:e-1}.</li></ol>
+      <div class="solution">
+        <p>{m:int(1, e) ln x dx=[x ln x-x]_1^e=(e-e)-(0-1)=1}. The width is {m:e-1}, so the mean value is {m:frac(1, e-1)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the antiderivative {m:x ln x-x}, found by parts</li>
+          <li><b>A1</b> for {m:int(1, e) ln x dx=1}</li>
+          <li><b>A1</b> for dividing by {m:e-1}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.582" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Work out the mean value in part (c) to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:e=2.71828"..."}.</li><li>{m:frac(1, e-1)=frac(1, 1.71828"...")}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.368">That is {m:frac(1, e)}. The bottom of the fraction is {m:e-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, e-1)=frac(1, 1.71828"...")=0.582"..."}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:e-1=1.718"..."}</li>
+          <li><b>A1</b> for 0.582</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why use a limit.</b> An integral is a total of thin slices, and with infinitely many slices you cannot just add them. A limit asks what the total of the first {m:t} units tends to. If it tends to a number, that number is the only sensible value to give the whole thing.</li>
+      <li><b>Why {m:frac(1, x^2)} converges but {m:frac(1, x)} does not.</b> Between {m:x=10} and {m:x=100}, the area under {m:frac(1, x)} is {m:ln 10=2.3}, and between {m:x=100} and {m:x=1000} it is the same again, and so on, forever. For {m:frac(1, x^2)} the same intervals give 0.09, then 0.009, then 0.0009: each is a tenth of the last, and the total is finite.</li>
+      <li><b>Why the power rule flips at 0.</b> At infinity a bigger power of {m:x} on the bottom helps, because it makes the curve fall faster. Near 0 a bigger power on the bottom hurts, because it makes the curve climb faster. The border between the two is {m:p=1}, which is {m:frac(1, x)}, and it diverges at both.</li>
+      <li><b>Why an exponential beats a power.</b> Each time {m:t} goes up by 1, {m:e^(-t)} is multiplied by about 0.37, but {m:t^k} is multiplied by only {m:(1+frac(1, t))^k}, which is close to 1 for large {m:t}. The exponential loses a fixed fraction every step, and the power cannot keep up.</li>
+      <li><b>Why the mean value uses the width.</b> A rectangle of height {m:h} and width {m:b-a} has area {m:h(b-a)}. Setting it equal to the area under the curve gives {m:h=frac(1, b-a) int(a, b) f(x) dx}.</li>
+      <li><b>Why a continuous function equals its mean somewhere.</b> The mean value lies between the smallest and the largest values of the function on the interval, and a continuous function takes every value in between, so it must equal its mean at some {m:x}.</li>
+      <li><b>Why the integral of {m:ln x} from 0 is finite.</b> Near 0, {m:ln x} is large and negative, but {m:ln x} grows more slowly than any power of {m:frac(1, x)} as {m:x} comes down to 0, so it is smaller than {m:frac(1, sqrt(x))}, whose area is finite.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Putting infinity into the antiderivative. Write the integral up to {m:t}, then let {m:t} tend to infinity.</li>
+      <li>Thinking a curve that falls towards 0 must have a finite area. {m:frac(1, x)} falls towards 0 and its area is infinite.</li>
+      <li>Writing {m:t e^(-t)=0}. It <i>tends to</i> 0. Use the limits in lesson 2, and say so.</li>
+      <li>Integrating straight through a point where the function is undefined, as in {m:int(-1, 1) frac(1, x^2) dx}. Split the integral there.</li>
+      <li>Forgetting that an integral with two problems, such as {m:int(0, infinity) frac(1, sqrt(x)) dx}, converges only if both pieces do.</li>
+      <li>Leaving out the second part of a parts calculation, as in {m:int(0, infinity) x e^(-x) dx}.</li>
+      <li>Using the wrong sign for a limit of {m:-infinity}: {m:int(-infinity, 0) e^(2x) dx} has the value at 0 minus the value at {m:t}, with {m:t} tending to {m:-infinity}.</li>
+      <li>Forgetting that {m:ln x} is negative for {m:0<x<1}, so an integral of it over that interval is negative.</li>
+      <li>Dividing the integral by {m:b} instead of {m:b-a} to get a mean value.</li>
+      <li>Giving the mean value as the integral. It is the integral divided by the width.</li>
+      <li>Strict inequalities: {m:frac(1, t)<0.01} needs {m:t>100}, so {m:t=101} and not 100.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="improper-integrals-mean-value">
+      <li><label><input type="checkbox"> write an integral with an infinite limit as a limit, find it, and say whether it converges or diverges</label></li>
+      <li><label><input type="checkbox"> use the limits of {m:t^k e^(-t)}, {m:frac(ln t, t^k)} and {m:x^k ln x}, and say that an expression tends to a value</label></li>
+      <li><label><input type="checkbox"> deal with an integrand that is undefined at an end of the interval, and split an integral at a point inside it</label></li>
+      <li><label><input type="checkbox"> use the rule for {m:x^(-p)} at infinity and near 0 to decide whether a power converges</label></li>
+      <li><label><input type="checkbox"> find an improper integral that needs integration by parts, using a limit</label></li>
+      <li><label><input type="checkbox"> find the mean value of a function over an interval, and the point where the function equals it</label></li>
+      <li><label><input type="checkbox"> go backwards: find an unknown constant, power or end of an interval from the value</label></li>
+      <li><label><input type="checkbox"> prove the rule for {m:x^(-p)}, and that the mean of a straight line is its value at the midpoint</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
