@@ -19,6 +19,12 @@ export const PAGES: SitePage[] = [
     heading: /Free online maths courses, from primary school to A level/i,
   },
   {
+    path: '/introduction.html',
+    navLabel: 'Introduction',
+    titleContains: 'Introduction',
+    heading: /Welcome to Maths Courses/i,
+  },
+  {
     path: '/courses/',
     navLabel: 'Courses',
     titleContains: 'Courses \| Maths Courses',

@@ -6,6 +6,7 @@ import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs
 
 export const NAV = [
   { href: 'index.html', label: 'Home' },
+  { href: 'introduction.html', label: 'Introduction' },
   { href: 'courses/', label: 'Courses' },
   { href: 'teachers.html', label: 'Teachers' },
 ];
@@ -16,6 +17,12 @@ export const PAGES = [
     title: 'Free Online Maths Courses, KS2 to GCSE | Maths Courses',
     description: 'Free online maths courses from primary school to GCSE, with help whenever you are stuck. No accounts, no tracking, and a page for teachers on every course.',
     active: 'index.html',
+  },
+  {
+    slug: 'introduction',
+    title: 'Introduction: Free Maths Courses for Everyone | Maths Courses',
+    description: 'What Maths Courses is, how the courses build on each other, help with reading and listening, anonymous feedback, and resources for teachers. Always free.',
+    active: 'introduction.html',
   },
   {
     slug: 'teachers',
