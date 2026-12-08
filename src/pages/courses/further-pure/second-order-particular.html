@@ -1,0 +1,1477 @@
+<main class="book strand-fp-diffeq" data-calc="scientific" data-book-page="topic" data-topic="second-order-particular">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Differential equations &middot; Part 2</span>
+      <h1>Particular integrals</h1>
+      <p class="lead">Last time the right-hand side was zero. Now it is not: {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=f(x)}, where {m:f(x)} is a polynomial, an exponential, or a sine or cosine. The method has two halves. The <b>complementary function</b> (CF) is the general solution of the equation with zero on the right, which you can already find. The <b>particular integral</b> (PI) is any one solution of the full equation, found by trying a function of the same family as {m:f(x)} and comparing coefficients. Add them and you have the general solution. This page shows the trial form for each kind of right-hand side, what to do when the trial is already part of the CF (multiply by {m:x}, or by {m:x^2} for a repeated root), and how to find the two constants from starting values using the <em>whole</em> solution.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topics, where a forced oscillation is a second-order equation with a sine on the right, and in exam questions that give an equation with a right-hand side and ask for a general or particular solution.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Particular integrals</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="second-order-homogeneous.html">Second-order equations: the auxiliary equation</a>. You need to find the roots of the auxiliary equation, write the general solution for two different real roots, a repeated root or complex roots, and find {m:A} and {m:B} from the starting values of {m:y} and {m:frac(dy, dx)} (remember the product rule for a repeated root). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-complementary-function-plus-particular">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include second-order equations with constant coefficients and a right-hand side that is a polynomial, an exponential or a trigonometric function, solved as the complementary function plus a particular integral, with the constants found from starting values. Boards differ over which right-hand sides they set and how much working they expect, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Names.</b> This page writes the equation as {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=f(x)}, with {m:a}, {m:b} and {m:c} real numbers and {m:a!=0}. The CF is written {m:y_c} and the PI is written {m:y_p}. The general solution is {m:y=y_c+y_p}. The CF has two arbitrary constants, {m:A} and {m:B}. The PI has none.</p>
+    <p><b>Calculator or by hand?</b> The algebra is done by hand, and most answers are exact. Use a calculator only for decimal answers, and keep the exact form until the last line.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>When a question asks for two roots, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>A decimal answer says how many decimal places.</li>
+        <li>Put brackets round a power that has more than one symbol in it: <span class="typed">e^(2x)</span>, not <span class="typed">e^2x</span>. Put the argument of sin and cos in brackets too, like <span class="typed">cos(5x)</span>.</li>
+        <li>When a question asks for a function, type it like <span class="typed">3x+1</span> or <span class="typed">2cos(3x)+sin(3x)</span> or <span class="typed">5xe^(2x)</span>. Any equal way of writing it is accepted.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="3, 4;4, 3;3 or 4;4 or 3;3 and 4;4 and 3" data-mode="value">
+      <p class="qtext">Solve {m:m^2-7m+12=0}. Type the two roots like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Find two numbers with product {m:12} and sum {m:-7}.</li><li>The numbers are {m:-3} and {m:-4}. Write the brackets, then the roots.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3, -4;-4, -3;-3 or -4;-4 or -3;-3 and -4;-4 and -3">You gave each root the sign it has inside its bracket. {m:(m-3)(m-4)=0} means {m:m=3} or {m:m=4}. Check {m:m=4}: {m:16-28+12=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-7m+12=(m-3)(m-4)=0}, so {m:m=3} or {m:m=4}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">{m:y=x^2+3x}. Find the value of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y} when {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:y} twice, then put {m:x=1} into all three.</li><li>{m:frac(dy, dx)=2x+3=5}, {m:frac(d^2y, dx^2)=2} and {m:y=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You left out the second derivative, which is 2. The full sum is {m:2+2*5+4=16}, not {m:10+4=14}.</li>
+        <li data-if="11">You forgot the 2 in front of {m:frac(dy, dx)}. It is {m:2*5=10}, so the sum is {m:2+10+4=16}, not {m:2+5+4=11}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=2+2*5+4=16}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:m^2+2m+5=0} has roots {m:p plusminus q i} with {m:q>0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:m=frac(-b plusminus sqrt(b^2-4a c), 2a)}.</li><li>The discriminant is {m:4-20=-16}, and {m:sqrt(-16)=4i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You stopped at the square root, {m:sqrt(-16)=4i}. The formula then divides by {m:2a=2}: {m:frac(-2 plusminus 4i, 2)=-1 plusminus 2i}, so {m:q=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:m=frac(-2 plusminus 4i, 2)=-1 plusminus 2i}. So {m:p=-1} and {m:q=2}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The general solution of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+4y=0} is {m:y=(A+B x)e^(m x)}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2-4m+4=0}.</li><li>It is a perfect square.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">The sign is wrong. {m:(m-2)^2=0} means {m:m-2=0}, so {m:m=2}. Check: {m:4-8+4=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-4m+4=(m-2)^2=0}, so {m:m=2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:y=A e^(3x)+B e^(-x)}, with {m:y=5} and {m:frac(dy, dx)=7} when {m:x=0}. Find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>Write the two equations: {m:A+B=5} and {m:y'(0)=3A-B}.</li><li>Add the two equations to remove {m:B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You wrote {m:y'(0)=3A+B}. The root {m:-1} goes with {m:B}, so {m:y'(0)=3A-B=7}. Adding {m:A+B=5} gives {m:4A=12} and {m:A=3}, not {m:2A=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=5} and {m:3A-B=7}. Add: {m:4A=12}, so {m:A=3} and {m:B=2}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Complementary function plus particular integral</h2>
+    <p>Suppose the right-hand side is not zero. Take the equation {m:frac(d^2y, dx^2)-5 frac(dy, dx)+6y=12}. The function {m:y=2} is a solution: both derivatives are zero, and {m:6*2=12}. But it is only <em>one</em> solution, and a second-order equation has a whole family of them. To find the rest, solve the equation with zero on the right as well. That is the part you already know.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to solve {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=f(x)}, do three things. (1) Solve the equation with {m:0} in place of {m:f(x)}, by the auxiliary equation. That gives the <b>complementary function</b> {m:y_c}, with two arbitrary constants. (2) Find any one solution {m:y_p} of the full equation. That is the <b>particular integral</b>. It has no arbitrary constants. (3) The <b>general solution</b> is {m:y=y_c+y_p}.</p>
+    </div>
+    <p>The sum works because the equation is linear. Put {m:y_c+y_p} into the left side. The {m:y_c} part gives zero, and the {m:y_p} part gives {m:f(x)}. Every solution has this form: if {m:y} is any solution, then {m:y-y_p} has zero on the right, so it belongs to the CF.</p>
+    <div class="worked">
+      <h3>Worked example: checking a particular integral</h3>
+      <p>Show that {m:y=x+1} satisfies {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=2x+5}.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=1} and {m:frac(d^2y, dx^2)=0}.</li>
+        <li>Substitute: {m:0+3*1+2(x+1)=3+2x+2=2x+5}.</li>
+        <li>The left side equals the right side for every {m:x}, so {m:y=x+1} is a particular integral.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: real roots</h3>
+      <p>Given that {m:y=2} is a particular integral of {m:frac(d^2y, dx^2)-5 frac(dy, dx)+6y=12}, find the general solution.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:m^2-5m+6=(m-2)(m-3)=0}, so {m:y_c=A e^(2x)+B e^(3x)}.</li>
+        <li>The general solution is {m:y=y_c+y_p=A e^(2x)+B e^(3x)+2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: complex roots</h3>
+      <p>Given that {m:y=2e^x} is a particular integral of {m:frac(d^2y, dx^2)+4y=10e^x}, find the general solution.</p>
+      <ol class="steps">
+        <li>Check: {m:y''=2e^x}, so {m:2e^x+4*2e^x=10e^x}.</li>
+        <li>The auxiliary equation is {m:m^2+4=0}, so {m:m=plusminus 2i} and {m:y_c=A cos 2x+B sin 2x}.</li>
+        <li>The general solution is {m:y=A cos 2x+B sin 2x+2e^x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated root</h3>
+      <p>Given that {m:y=8} is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=8}, find the general solution.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:m^2+2m+1=(m+1)^2=0}, so {m:m=-1} is repeated and {m:y_c=(A+B x)e^(-x)}.</li>
+        <li>The general solution is {m:y=(A+B x)e^(-x)+8}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why the two parts add</h3>
+      <p>Show that if {m:y_c} satisfies the equation with zero on the right and {m:y_p} satisfies the full equation, then {m:y_c+y_p} satisfies the full equation.</p>
+      <ol class="steps">
+        <li>The derivatives of a sum are the sums of the derivatives, so the left side for {m:y_c+y_p} is {m:(a y_c''+b y_c'+c y_c)+(a y_p''+b y_p'+c y_p)}.</li>
+        <li>The first bracket is {m:0} and the second is {m:f(x)}.</li>
+        <li>So the left side is {m:f(x)}, and {m:y_c+y_p} is a solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: other choices of the constants</h3>
+      <p>For {m:frac(d^2y, dx^2)-5 frac(dy, dx)+6y=12} with {m:y=A e^(2x)+B e^(3x)+2}, take {m:A=1} and {m:B=0}. Check that {m:y=e^(2x)+2} is still a solution.</p>
+      <ol class="steps">
+        <li>{m:frac(dy, dx)=2e^(2x)} and {m:frac(d^2y, dx^2)=4e^(2x)}.</li>
+        <li>Substitute: {m:4e^(2x)-10e^(2x)+6e^(2x)+12=0*e^(2x)+12=12}.</li>
+        <li>So every choice of {m:A} and {m:B} gives a solution. The {m:2} at the end is not a constant you may change: it is the particular integral.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the general solution of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=6}.</p>
+      <ol class="steps">
+        <li>The auxiliary equation {m:m^2-3m+2=0} factorises as {m:(m-1)(m-n)}, where {m:n=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>Try {m:y=k}. Then {m:2k=6}, so {m:k=}<span class="blank" data-answers="3">___</span>, and {m:y=A e^x+B e^(n x)+k}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:m^2-3m+2=(m-1)(m-2)}, so {m:y_c=A e^x+B e^(2x)}. The PI is {m:y=3}, because {m:2*3=6}. So {m:y=A e^x+B e^(2x)+3}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: complementary function plus particular integral</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:y=3x-1} is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+4y=12x+k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:y}, then put {m:y}, {m:frac(dy, dx)} and {m:frac(d^2y, dx^2)} into the left side.</li><li>{m:frac(dy, dx)=3} and {m:frac(d^2y, dx^2)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You left out the {m:4y} term. The left side is {m:0+2*3+4(3x-1)=12x+2}, so {m:k=2}, and the constants are {m:6-4}, not just 6.</li>
+        <li data-if="10">You took {m:4y} as {m:12x+4}, with the wrong sign on the 1. {m:4(3x-1)=12x-4}, so {m:6-4=2}, not {m:6+4=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:0+2*3+4(3x-1)=6+12x-4=12x+2}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the larger root of the auxiliary equation of {m:frac(d^2y, dx^2)-2 frac(dy, dx)-8y=5}. Type only the number.</p>
+      <ol class="ladder"><li>The right-hand side does not change the auxiliary equation. Use {m:m^2-2m-8=0}.</li><li>Find two numbers with product {m:-8} and sum {m:-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You read the brackets with the signs the wrong way round, giving the roots {m:-4} and {m:2}, so the larger is 2. {m:(m-4)(m+2)=0} gives {m:m=4} and {m:m=-2}, so the larger root is 4.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-2m-8=(m-4)(m+2)=0}, so {m:m=4} or {m:m=-2}. The larger root is 4.</p></div>
+    </div>
+    <div class="q" data-answers="-4/3" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+frac(dy, dx)-6y=8} has a particular integral {m:y=k}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>A constant has both derivatives equal to zero.</li><li>The equation becomes {m:-6k=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">The sign is lost. The coefficient of {m:y} is {m:-6}, so {m:-6k=8} gives {m:k=-frac(8, 6)=-frac(4, 3)}.</li>
+        <li data-if="8">You took {m:k} to be the right-hand side. The left side is {m:-6k}, so {m:-6k=8} and {m:k=-frac(4, 3)}, not 8.</li>
+      </ul>
+      <div class="solution"><p>{m:0+0-6k=8}, so {m:k=-frac(8, 6)=-frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="22.821" data-mode="value">
+      <p class="qtext">A general solution is {m:y=A e^(-x)+B e^(3x)+2}. Find {m:y} when {m:x=1}, {m:A=2} and {m:B=1}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Put the numbers in: {m:y=2e^(-1)+e^3+2}.</li><li>{m:e^(-1)=0.368} and {m:e^3=20.086}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20.821">You left out the {m:+2} at the end, which is the particular integral. {m:2e^(-1)+e^3=20.821}, and the full value is {m:20.821+2=22.821}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=2e^(-1)+e^3+2=0.736+20.086+2=22.821}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">{m:y=2e^x} is a particular integral of {m:frac(d^2y, dx^2)+5 frac(dy, dx)+2y=r e^x}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>Every derivative of {m:2e^x} is {m:2e^x}.</li><li>The left side is {m:2e^x+5*2e^x+2*2e^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You added the coefficients {m:1+5+2=8} without the 2 from {m:y=2e^x}. Every term has the factor 2, so the left side is {m:2(1+5+2)e^x=16e^x}.</li>
+      </ul>
+      <div class="solution"><p>{m:2e^x+10e^x+4e^x=16e^x}, so {m:r=16}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many arbitrary constants are there in the general solution of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+3y=6x}? Type only the number.</p>
+      <ol class="ladder"><li>Only the complementary function has arbitrary constants.</li><li>The auxiliary equation is a quadratic.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You counted the two numbers in the trial {m:p x+q} as well, which gives {m:2+2=4}. They are not arbitrary: comparing coefficients gives each one a single value. Only {m:A} and {m:B} are free, so there are 2.</li>
+      </ul>
+      <div class="solution"><p>The CF has {m:A} and {m:B}. The PI has none. So there are 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the general solution of {m:frac(d^2y, dx^2)-4y=8}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=A e^(2x)+B e^(-2x)-2}</li>
+        <li data-why="The sign of the particular integral is wrong. Trying y equal to k gives minus 4 times k equal to 8, so k is minus 2, not 2.">{m:y=A e^(2x)+B e^(-2x)+2}</li>
+        <li data-why="That is only the complementary function. It solves the equation with zero on the right, so the particular integral still has to be added.">{m:y=A e^(2x)+B e^(-2x)}</li>
+      </ul>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2-4=0}. Find the CF.</li><li>For the PI try {m:y=k}.</li></ol>
+      <div class="solution"><p>{m:y_c=A e^(2x)+B e^(-2x)}. For {m:y=k}: {m:-4k=8}, so {m:k=-2}. Add them.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does a particular integral have no arbitrary constants?</p>
+      <ul class="options">
+        <li data-correct>It is one fixed solution, so every number in it is decided by the equation. The arbitrary constants belong to the complementary function</li>
+        <li data-why="A particular integral is not always a constant function. It can be a polynomial, an exponential or a trigonometric function. It is called particular because all of its numbers have been fixed.">Because it is always a constant function</li>
+        <li data-why="Nothing cancels like that. The numbers in a trial are found by comparing coefficients, and each takes one fixed value, so none of them stays arbitrary.">Because the constants cancel when it is substituted into the equation</li>
+      </ul>
+      <ol class="ladder"><li>How many different particular integrals do you need?</li><li>Where do A and B come from?</li></ol>
+      <div class="solution"><p>The PI is any single solution of the full equation. Its numbers are fixed by comparing coefficients. {m:A} and {m:B} come from the CF.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:y_1} and {m:y_2} are both solutions of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=6x}. Which equation does {m:y_1-y_2} satisfy?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=0}</li>
+        <li data-why="The right-hand side of a difference is the difference of the two right-hand sides. Both are the same function, so they cancel and leave zero, not the same function again.">{m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=6x}</li>
+        <li data-why="Doubling would come from adding the two solutions. Subtracting them subtracts the right-hand sides, and the result is zero, not a larger multiple.">{m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=12x}</li>
+      </ul>
+      <ol class="ladder"><li>The left side is linear, so it can be applied to {m:y_1} and {m:y_2} separately.</li><li>What is {m:6x-6x}?</li></ol>
+      <div class="solution"><p>The left side for {m:y_1-y_2} is {m:6x-6x=0}. This is why the difference of two particular integrals belongs to the complementary function.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. A polynomial on the right-hand side</h2>
+    <p>When {m:f(x)} is a polynomial, differentiating a polynomial gives a polynomial of one degree lower. So a polynomial trial can match a polynomial right-hand side. The trial must have the <em>same degree</em> as {m:f(x)}, and it must have <em>every</em> power up to that degree, even if {m:f(x)} has gaps. Then you compare the coefficients of each power of {m:x}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a constant right-hand side try {m:y=k}. For {m:f(x)=r x+s} try {m:y=p x+q}. For a quadratic try {m:y=p x^2+q x+r}. Substitute into the left side, collect the powers of {m:x}, and match each power with the right-hand side. This gives one equation for each unknown, starting from the highest power. The trial works when {m:c!=0}. If {m:c=0} the constant term is already in the complementary function, which lesson 4 deals with.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant</h3>
+      <p>Find the general solution of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=4}.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:m^2+3m+2=(m+1)(m+2)=0}, so {m:y_c=A e^(-x)+B e^(-2x)}.</li>
+        <li>Try {m:y=k}. Both derivatives are zero, so {m:2k=4} and {m:k=2}.</li>
+        <li>The general solution is {m:y=A e^(-x)+B e^(-2x)+2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a linear right-hand side</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-5 frac(dy, dx)+6y=6x+1}.</p>
+      <ol class="steps">
+        <li>Try {m:y=p x+q}. Then {m:frac(dy, dx)=p} and {m:frac(d^2y, dx^2)=0}.</li>
+        <li>The left side is {m:0-5p+6(p x+q)=6p x+(6q-5p)}.</li>
+        <li>Compare the {m:x} terms: {m:6p=6}, so {m:p=1}. Compare the constants: {m:6q-5p=1}, so {m:6q=6} and {m:q=1}.</li>
+        <li>The particular integral is {m:y=x+1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic right-hand side</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=2x^2-4x+1}.</p>
+      <ol class="steps">
+        <li>Try {m:y=p x^2+q x+r}. Then {m:frac(dy, dx)=2p x+q} and {m:frac(d^2y, dx^2)=2p}.</li>
+        <li>The left side is {m:2p-3(2p x+q)+2(p x^2+q x+r)}, which is {m:2p x^2+(2q-6p)x+(2r-3q+2p)}.</li>
+        <li>The {m:x^2} terms give {m:2p=2}, so {m:p=1}. The {m:x} terms give {m:2q-6=-4}, so {m:q=1}. The constants give {m:2r-3+2=1}, so {m:r=1}.</li>
+        <li>The particular integral is {m:y=x^2+x+1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a coefficient in front of the second derivative</h3>
+      <p>Find a particular integral of {m:2 frac(d^2y, dx^2)+frac(dy, dx)-3y=6x+7}.</p>
+      <ol class="steps">
+        <li>Try {m:y=p x+q}. The left side is {m:0+p-3(p x+q)=-3p x+(p-3q)}.</li>
+        <li>The {m:x} terms give {m:-3p=6}, so {m:p=-2}. The constants give {m:p-3q=7}, so {m:-2-3q=7} and {m:q=-3}.</li>
+        <li>The particular integral is {m:y=-2x-3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing term still needs a full trial</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+2y=2x}.</p>
+      <ol class="steps">
+        <li>The right-hand side has no constant term, but the trial still needs one. Try {m:y=p x+q}.</li>
+        <li>The left side is {m:4p+2(p x+q)=2p x+(4p+2q)}.</li>
+        <li>The {m:x} terms give {m:2p=2}, so {m:p=1}. The constants give {m:4p+2q=0}, so {m:q=-2}.</li>
+        <li>The particular integral is {m:y=x-2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why a trial that is too short fails</h3>
+      <p>For the same equation, try {m:y=p x} with no constant term.</p>
+      <ol class="steps">
+        <li>The left side is {m:4p+2p x}.</li>
+        <li>Matching {m:2x} needs {m:2p=2}, so {m:p=1}. Matching the missing constant needs {m:4p=0}, so {m:p=0}.</li>
+        <li>No value of {m:p} does both, so the trial fails. The constant {m:q} is there to cancel the constant {m:4p} that differentiation makes.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the whole general solution</h3>
+      <p>Find the general solution of {m:frac(d^2y, dx^2)+frac(dy, dx)-2y=4x}.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:m^2+m-2=(m+2)(m-1)=0}, so {m:y_c=A e^x+B e^(-2x)}.</li>
+        <li>Try {m:y=p x+q}. The left side is {m:p-2(p x+q)=-2p x+(p-2q)}.</li>
+        <li>So {m:-2p=4} gives {m:p=-2}, and {m:p-2q=0} gives {m:q=-1}.</li>
+        <li>The general solution is {m:y=A e^x+B e^(-2x)-2x-1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)+5 frac(dy, dx)+6y=12x+16}.</p>
+      <ol class="steps">
+        <li>Try {m:y=p x+q}. The left side is {m:5p+6(p x+q)=6p x+(5p+6q)}. The {m:x} terms give {m:6p=12}, so {m:p=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The constants give {m:5p+6q=16}, so {m:10+6q=16} and {m:q=}<span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:p=2} and {m:q=1}, so {m:y=2x+1}. Check: {m:5*2+6(2x+1)=12x+16}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a polynomial on the right-hand side</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+4 frac(dy, dx)+3y=6} has a particular integral {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>A constant has both derivatives equal to zero.</li><li>The equation becomes {m:3k=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You took {m:k} to be the right-hand side. The left side is {m:3k}, because only the {m:3y} term is left, so {m:3k=6} and {m:k=2}, not 6.</li>
+        <li data-if="3/2">You divided by 4, the coefficient of {m:frac(dy, dx)}, to get {m:frac(6, 4)=frac(3, 2)}. The coefficient of {m:y} is 3, so {m:3k=6} and {m:k=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:0+0+3k=6}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">For {m:frac(d^2y, dx^2)-4 frac(dy, dx)+3y=3x+1}, the trial {m:y=p x+q} gives {m:p=1}. Find {m:q}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The left side is {m:-4p+3(p x+q)}.</li><li>The constants give {m:-4p+3q=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You used {m:+4p}, so {m:4+3q=1} and {m:q=-1}. The term is {m:-4 frac(dy, dx)=-4p}, so {m:-4+3q=1} and {m:q=frac(5, 3)}.</li>
+        <li data-if="1/3">You left out the {m:-4p} from the first derivative, so {m:3q=1}. The constants give {m:-4+3q=1}, so {m:3q=5} and {m:q=frac(5, 3)}, not {m:frac(1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-4*1+3q=1}, so {m:3q=5} and {m:q=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2x+2;2+2x" data-mode="exact">
+      <p class="qtext">Find a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=4x+10}. Type it like <span class="typed">3x-1</span>.</p>
+      <ol class="ladder"><li>Try {m:y=p x+q}.</li><li>The left side is {m:3p+2(p x+q)}. The {m:x} terms give {m:2p=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2x+5;5+2x">You left out the {m:3p} from the first derivative, so {m:2q=10} and {m:q=5}. The constants give {m:3p+2q=10}, that is {m:6+2q=10}, so {m:q=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:2p=4} gives {m:p=2}. {m:3*2+2q=10} gives {m:q=2}. So {m:y=2x+2}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=x^2+3x+5} has the trial {m:y=p x^2+q x+r}, with {m:p=1}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The left side is {m:2p+2(2p x+q)+(p x^2+q x+r)}.</li><li>The {m:x} terms give {m:4p+q=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You took the {m:x} term of the right-hand side as {m:q}. The {m:x} terms on the left are {m:4p+q}, so {m:4+q=3} and {m:q=-1}, not 3.</li>
+        <li data-if="7">You added {m:4p} to the right-hand side, so {m:q=3+4=7}. The equation is {m:4p+q=3}, so {m:q=3-4=-1}.</li>
+      </ul>
+      <div class="solution"><p>The {m:x} terms: {m:4p+q=3}, so {m:4+q=3} and {m:q=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="-9/4" data-mode="value">
+      <p class="qtext">{m:3 frac(d^2y, dx^2)+2 frac(dy, dx)+4y=8x-5} has the trial {m:y=p x+q}. Find {m:q}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The left side is {m:2p+4(p x+q)}. The {m:x} terms give {m:4p=8}.</li><li>The constants give {m:2p+4q=-5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5/4">You left out the {m:2p} from the first derivative, so {m:4q=-5} and {m:q=-frac(5, 4)}. The constants give {m:2p+4q=-5}, that is {m:4+4q=-5}, so {m:q=-frac(9, 4)}.</li>
+        <li data-if="-1/4">You used {m:-2p}, so {m:-4+4q=-5}. The first derivative term is {m:+2p}, so {m:4+4q=-5} and {m:q=-frac(9, 4)}, not {m:-frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:4p=8} gives {m:p=2}. {m:2*2+4q=-5} gives {m:4q=-9} and {m:q=-frac(9, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The right-hand side of an equation is {m:5x^2}. The trial is a polynomial of the same degree with every power present. How many unknown numbers does it have? Type only the number.</p>
+      <ol class="ladder"><li>The trial is {m:p x^2+q x+r}.</li><li>Count the letters.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You counted only the {m:x^2} term, which is {m:p}, giving 1. Differentiating {m:p x^2} makes an {m:x} term and a constant term, so the trial also needs {m:q x} and {m:r}: that is 3 unknowns.</li>
+      </ul>
+      <div class="solution"><p>{m:y=p x^2+q x+r} has 3 unknowns, {m:p}, {m:q} and {m:r}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the trial for a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=5x^2}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=p x^2+q x+r}</li>
+        <li data-why="Differentiating a squared term leaves an x term and a constant, so the left side has x terms and constants that this trial cannot cancel. Every lower power must be in the trial.">{m:y=p x^2}</li>
+        <li data-why="The degree of the trial equals the degree of the right-hand side when the coefficient of y is not zero. A cubic would bring in an x cubed term that nothing on the right can match.">{m:y=p x^3+q x^2+r x+s}</li>
+      </ul>
+      <ol class="ladder"><li>What does differentiating {m:x^2} produce?</li><li>The trial has the same degree as the right-hand side.</li></ol>
+      <div class="solution"><p>The trial is a quadratic with all three terms, {m:y=p x^2+q x+r}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The right-hand side is {m:6x}. Which trial should you use?</p>
+      <ul class="options">
+        <li data-correct>{m:y=p x+q}</li>
+        <li data-why="The numbers in the trial must be left unknown. Writing the right-hand side itself fixes the coefficient before the equation has been used, and leaves nothing to cancel the constant terms.">{m:y=6x}</li>
+        <li data-why="A trial with no constant term is too short. Differentiating p times x leaves the constant p, which needs a constant term in the trial to cancel it.">{m:y=p x}</li>
+      </ul>
+      <ol class="ladder"><li>The trial has the same degree as {m:6x}.</li><li>Include every power, down to the constant.</li></ol>
+      <div class="solution"><p>The trial is {m:y=p x+q}: degree 1 with the constant term included.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=4x}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=4x-8}</li>
+        <li data-why="The sign of the constant is wrong. With y equal to 4x plus q, the left side is 8 plus 4x plus q, so q has to cancel the 8 and is minus 8.">{m:y=4x+8}</li>
+        <li data-why="This trial has no constant term. The left side is then 8 plus 4x, which has an extra constant 8 beyond the right-hand side, so a constant term is needed to cancel it.">{m:y=4x}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:y=p x+q}. The left side is {m:2p+p x+q}.</li><li>The {m:x} terms give {m:p=4}.</li></ol>
+      <div class="solution"><p>{m:p=4}, and the constants give {m:2p+q=0}, so {m:q=-8}. Check: {m:2*4+4x-8=4x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Exponential and trigonometric right-hand sides</h2>
+    <p>An exponential is its own derivative, up to a number. So when {m:f(x)=r e^(p x)}, every derivative of {m:k e^(p x)} is a multiple of {m:e^(p x)}, and the whole left side is a number times {m:e^(p x)}. A sine or cosine is different: differentiating a sine gives a cosine, so the trial must hold <em>both</em>, even if the right-hand side has only one. For {m:y=P cos w x+Q sin w x}, the derivatives are {m:y'=-w P sin w x+w Q cos w x} and {m:y''=-w^2 P cos w x-w^2 Q sin w x}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:f(x)=r e^(p x)} try {m:y=k e^(p x)}. For {m:f(x)=r cos w x}, or {m:r sin w x}, or a sum of the two, try {m:y=P cos w x+Q sin w x}, always with both terms. If {m:f(x)} is a sum of different kinds, add one trial for each kind, with its own unknowns. Substitute, collect the terms, and compare the coefficients of each function. For {m:f(x)=r cos w x+s sin w x} this gives two equations, one for the cosines and one for the sines. This works unless the trial is already in the complementary function, which lesson 4 deals with.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=6e^(3x)}.</p>
+      <ol class="steps">
+        <li>The roots are 1 and 2, so {m:e^(3x)} is not in the CF. Try {m:y=k e^(3x)}.</li>
+        <li>{m:y'=3k e^(3x)} and {m:y''=9k e^(3x)}, so the left side is {m:(9-9+2)k e^(3x)=2k e^(3x)}.</li>
+        <li>Then {m:2k=6} and {m:k=3}. The particular integral is {m:y=3e^(3x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative exponent</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)+5 frac(dy, dx)+6y=4e^(-x)}.</p>
+      <ol class="steps">
+        <li>The roots are {m:-2} and {m:-3}, so {m:e^(-x)} is not in the CF. Try {m:y=k e^(-x)}.</li>
+        <li>{m:y'=-k e^(-x)} and {m:y''=k e^(-x)}, so the left side is {m:(1-5+6)k e^(-x)=2k e^(-x)}.</li>
+        <li>Then {m:2k=4} and {m:k=2}. The particular integral is {m:y=2e^(-x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sine on the right</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=10 sin x}.</p>
+      <ol class="steps">
+        <li>Try {m:y=P cos x+Q sin x}. Then {m:y'=-P sin x+Q cos x} and {m:y''=-P cos x-Q sin x}.</li>
+        <li>The cosine terms on the left are {m:-P+3Q+2P=P+3Q}. The sine terms are {m:-Q-3P+2Q=Q-3P}.</li>
+        <li>Match {m:10 sin x}: {m:P+3Q=0} and {m:Q-3P=10}. From the first, {m:P=-3Q}, so {m:Q+9Q=10}.</li>
+        <li>So {m:Q=1} and {m:P=-3}. The particular integral is {m:y=-3cos x+sin x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cosine with 2x</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-frac(dy, dx)-2y=20 cos 2x}.</p>
+      <ol class="steps">
+        <li>Try {m:y=P cos 2x+Q sin 2x}. Then {m:y'=-2P sin 2x+2Q cos 2x} and {m:y''=-4P cos 2x-4Q sin 2x}.</li>
+        <li>The cosine terms are {m:-4P-2Q-2P=-6P-2Q}. The sine terms are {m:-4Q+2P-2Q=2P-6Q}.</li>
+        <li>Match {m:20 cos 2x}: {m:-6P-2Q=20} and {m:2P-6Q=0}. The second gives {m:P=3Q}, so {m:-20Q=20}.</li>
+        <li>So {m:Q=-1} and {m:P=-3}. The particular integral is {m:y=-3cos 2x-sin 2x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why both terms are needed</h3>
+      <p>For {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=10 sin x}, try {m:y=Q sin x} alone.</p>
+      <ol class="steps">
+        <li>{m:y'=Q cos x} and {m:y''=-Q sin x}, so the left side is {m:-Q sin x+3Q cos x+2Q sin x=Q sin x+3Q cos x}.</li>
+        <li>Matching {m:10 sin x} needs {m:Q=10}. Matching the missing cosine needs {m:3Q=0}.</li>
+        <li>No value of {m:Q} does both. The cosine term in the trial is what cancels the cosine that the first derivative makes.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum on the right</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=4x+6e^x}.</p>
+      <ol class="steps">
+        <li>Use one trial for each part: {m:y=p x+q+k e^x}.</li>
+        <li>The polynomial part gives {m:3p+2(p x+q)=2p x+(3p+2q)}. This must equal {m:4x}, so {m:p=2} and {m:6+2q=0}, so {m:q=-3}.</li>
+        <li>The exponential part gives {m:(1+3+2)k e^x=6k e^x}. This must equal {m:6e^x}, so {m:k=1}.</li>
+        <li>The particular integral is {m:y=2x-3+e^x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the general solution</h3>
+      <p>Find the general solution of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+3y=16e^(-x)}.</p>
+      <ol class="steps">
+        <li>The roots are 1 and 3, so {m:y_c=A e^x+B e^(3x)}.</li>
+        <li>Try {m:y=k e^(-x)}. The left side is {m:(1+4+3)k e^(-x)=8k e^(-x)}, so {m:8k=16} and {m:k=2}.</li>
+        <li>The general solution is {m:y=A e^x+B e^(3x)+2e^(-x)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)+5 frac(dy, dx)+6y=24e^x}.</p>
+      <ol class="steps">
+        <li>Try {m:y=k e^x}. Every derivative is {m:k e^x}, so the left side is {m:(1+5+6)k e^x=}<span class="blank" data-answers="12">___</span>{m:k e^x}.</li>
+        <li>So {m:12k=24} and {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:12k=24} gives {m:k=2}, so {m:y=2e^x}. Check: {m:2e^x+10e^x+12e^x}, which is {m:24e^x}, from {m:y'=y''=2e^x}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: exponential and trigonometric right-hand sides</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-5 frac(dy, dx)+6y=12e^(4x)} has a particular integral {m:y=k e^(4x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=4k e^(4x)} and {m:y''=16k e^(4x)}.</li><li>The left side is {m:(16-20+6)k e^(4x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You took {m:k} to be the coefficient on the right. The left side is {m:2k e^(4x)}, so {m:2k=12} and {m:k=6}, not 12.</li>
+        <li data-if="-3">You left out the {m:6y} term, so {m:16-20=-4} and {m:k=frac(12, -4)=-3}. With it, {m:16-20+6=2}, so {m:2k=12} and {m:k=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(16-20+6)k=2k=12}, so {m:k=6}.</p></div>
+    </div>
+    <div class="q" data-answers="-8/3" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+2 frac(dy, dx)-3y=8e^(-2x)} has a particular integral {m:y=k e^(-2x)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y'=-2k e^(-2x)} and {m:y''=4k e^(-2x)}.</li><li>The left side is {m:(4-4-3)k e^(-2x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/3">The sign is lost. {m:(4-4-3)k=-3k}, so {m:-3k=8} and {m:k=-frac(8, 3)}.</li>
+        <li data-if="8/5">You used {m:+4} for the first derivative term. With the exponent {m:-2}, {m:2y'=-4k e^(-2x)}, so the coefficient is {m:4-4-3=-3}, not {m:4+4-3=5}, which would give {m:k=frac(8, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(4-4-3)k=-3k=8}, so {m:k=-frac(8, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="3e^x;3e^(x)" data-mode="exact">
+      <p class="qtext">Find a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)-8y=-15e^x}. Type it like <span class="typed">4e^(2x)</span>.</p>
+      <ol class="ladder"><li>Try {m:y=k e^x}. Every derivative is {m:k e^x}.</li><li>The left side is {m:(1+2-8)k e^x=-5k e^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3e^x;-3e^(x)">The sign is lost. {m:-5k=-15} gives {m:k=3}, not {m:k=-3}. Check: {m:-5*3=-15}.</li>
+      </ul>
+      <div class="solution"><p>{m:-5k=-15}, so {m:k=3} and {m:y=3e^x}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+4 frac(dy, dx)+3y=10 sin x} has a particular integral {m:y=P cos x+Q sin x}. Find {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>The cosine terms on the left are {m:-P+4Q+3P=2P+4Q}.</li><li>The sine terms are {m:-Q-4P+3Q=2Q-4P}. Match them with {m:0} and {m:10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The sign is wrong. {m:2P+4Q=0} gives {m:P=-2Q}, and {m:2Q-4P=10} gives {m:10Q=10}, so {m:Q=1} and {m:P=-2}.</li>
+        <li data-if="0">You dropped the cosine term because the right-hand side has only a sine. The first derivative makes a cosine, so {m:P} is needed: {m:P=-2}, not 0.</li>
+      </ul>
+      <div class="solution"><p>{m:2P+4Q=0} gives {m:P=-2Q}. {m:2Q-4P=10} gives {m:2Q+8Q=10}, so {m:Q=1} and {m:P=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="cos(x)+2sin(x);2sin(x)+cos(x)" data-mode="exact">
+      <p class="qtext">Find a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+2y=5 cos x}. Type it like <span class="typed">3cos(2x)+sin(2x)</span>.</p>
+      <ol class="ladder"><li>Try {m:y=P cos x+Q sin x}.</li><li>The cosine terms are {m:P+2Q} and the sine terms are {m:Q-2P}. Match them with 5 and 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="cos(x)">You left out the sine term. The equations are {m:P+2Q=5} and {m:Q-2P=0}, so {m:Q=2P}, {m:5P=5}, {m:P=1} and {m:Q=2}. The sine term is {m:2 sin x}.</li>
+        <li data-if="2cos(x)+sin(x);sin(x)+2cos(x)">You swapped the two numbers. {m:Q-2P=0} gives {m:Q=2P}, so {m:P=1} and {m:Q=2}, and the cosine has the smaller number.</li>
+      </ul>
+      <div class="solution"><p>{m:P+2Q=5} and {m:Q-2P=0}. So {m:Q=2P} and {m:5P=5}, giving {m:P=1} and {m:Q=2}. The PI is {m:y=cos x+2 sin x}.</p></div>
+    </div>
+    <div class="q" data-answers="5.437" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=12e^x}. Find the value of its particular integral {m:y=k e^x} when {m:x=1}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Every derivative of {m:k e^x} is {m:k e^x}. The left side is {m:(1+3+2)k e^x}.</li><li>{m:6k=12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32.619">You used {m:k=12}, the right-hand side. The left side is {m:6k e^x}, so {m:6k=12} and {m:k=2}. Then {m:y(1)=2e=5.437}, not {m:12e=32.619}.</li>
+      </ul>
+      <div class="solution"><p>{m:6k=12}, so {m:k=2} and {m:y=2e^x}. At {m:x=1}: {m:2e=5.437}.</p></div>
+    </div>
+    <div class="q" data-answers="2-4e^(2x);-4e^(2x)+2" data-mode="exact">
+      <p class="qtext">Find a particular integral of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+3y=6+4e^(2x)}. Type it like <span class="typed">1+5e^(3x)</span>.</p>
+      <ol class="ladder"><li>Use one trial for each part: {m:y=c+k e^(2x)}.</li><li>The constant gives {m:3c=6}. The exponential gives {m:(4-8+3)k=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+4e^(2x);4e^(2x)+2">The sign of the exponential term is lost, which gives {m:y=2+4e^(2x)}. But {m:(4-8+3)k=-k}, so {m:-k=4} and {m:k=-4}, and the term is {m:-4e^(2x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:3c=6} gives {m:c=2}. {m:-k=4} gives {m:k=-4}. So {m:y=2-4e^(2x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the trial for a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=5 cos 2x}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=P cos 2x+Q sin 2x}</li>
+        <li data-why="The first derivative of a cosine is a sine, so a trial with only a cosine leaves a sine term on the left that nothing on the right can match. Both terms are needed.">{m:y=k cos 2x}</li>
+        <li data-why="The angle has to be the same as in the right-hand side. A trial in x gives terms in x, which cannot match terms in 2x.">{m:y=P cos x+Q sin x}</li>
+      </ul>
+      <ol class="ladder"><li>The trial uses the same angle as the right-hand side.</li><li>Differentiating a cosine makes a sine.</li></ol>
+      <div class="solution"><p>The trial is {m:y=P cos 2x+Q sin 2x}, with both terms and the angle {m:2x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does the trial {m:y=k e^(p x)} work when the right-hand side is {m:r e^(p x)}?</p>
+      <ul class="options">
+        <li data-correct>Every derivative of the trial is a number times {m:e^(p x)}, so the whole left side is a number times {m:e^(p x)}, which can match the right side</li>
+        <li data-why="The derivative of an exponential is not zero. If it were, the left side could not match a right-hand side that is not zero. The derivatives are non-zero multiples of the same exponential.">Because every derivative of an exponential is zero</li>
+        <li data-why="The trial is not chosen to equal the right-hand side. Its coefficient is unknown until the equation is used, and it is found by comparing the two sides.">Because the trial is the same as the right-hand side</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate {m:k e^(p x)} twice.</li><li>What do the three terms on the left have in common?</li></ol>
+      <div class="solution"><p>{m:y'=p k e^(p x)} and {m:y''=p^2 k e^(p x)}, so the left side is {m:(a p^2+b p+c)k e^(p x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the trial for {m:frac(d^2y, dx^2)+6 frac(dy, dx)+8y=7e^x+3 sin 2x}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=k e^x+P cos 2x+Q sin 2x}</li>
+        <li data-why="The sine part needs both a cosine and a sine in its trial, because differentiating makes the other one. A single sine term leaves a cosine on the left unmatched.">{m:y=k e^x+Q sin 2x}</li>
+        <li data-why="A product is a different kind of function. Each part of the right-hand side has its own trial, and the trials are added, not multiplied.">{m:y=k e^x(P cos 2x+Q sin 2x)}</li>
+      </ul>
+      <ol class="ladder"><li>One trial for each part of the right-hand side.</li><li>A sine part needs a cosine and a sine.</li></ol>
+      <div class="solution"><p>Add the exponential trial {m:k e^x} and the trigonometric trial {m:P cos 2x+Q sin 2x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. When the trial is already in the complementary function</h2>
+    <p>Sometimes the obvious trial is already a solution of the equation with zero on the right. Take {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=6e^(2x)}. The roots are 1 and 2, so {m:e^(2x)} is in the CF. Put {m:y=k e^(2x)} into the left side: {m:(4-6+2)k e^(2x)=0}. The left side is zero for every {m:k}, so it can never equal {m:6e^(2x)}. The trial has to be changed.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find the roots first, then compare the trial with the CF. If the trial, or a term of it, is already in the CF, <b>multiply the trial by {m:x}</b>. If it is still in the CF, which happens for a repeated root, multiply by {m:x} again, so the factor is {m:x^2}. For {m:f(x)=r e^(p x)}: if {m:p} is a single root, try {m:y=k x e^(p x)}, which gives {m:k(2a p+b)e^(p x)}, so {m:k=frac(r, 2a p+b)}: the numerator is {m:r} and the denominator is {m:2a p+b}. If {m:p} is a repeated root, try {m:y=k x^2 e^(p x)}, which gives {m:2a k e^(p x)}, so {m:k=frac(r, 2a)}. For a sine or cosine, when the roots are {m:plusminus w i}, try {m:y=x(P cos w x+Q sin w x)}. For a polynomial when {m:c=0}, a constant is in the CF (it is {m:e^(0x)}), so multiply the polynomial trial by {m:x}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a single root</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=6e^(2x)}.</p>
+      <ol class="steps">
+        <li>The roots are 1 and 2, and the exponent 2 is a root. Try {m:y=k x e^(2x)}.</li>
+        <li>{m:y'=k(1+2x)e^(2x)} and {m:y''=k(4+4x)e^(2x)}.</li>
+        <li>The left side is {m:k e^(2x)} times {m:(4+4x)-3(1+2x)+2x}. The bracket is {m:4+4x-3-6x+2x=1}, so the left side is {m:k e^(2x)}.</li>
+        <li>So {m:k=6} and the particular integral is {m:y=6x e^(2x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated root</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-6 frac(dy, dx)+9y=10e^(3x)}.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:(m-3)^2=0}, so 3 is a repeated root. Both {m:e^(3x)} and {m:x e^(3x)} are in the CF. Try {m:y=k x^2 e^(3x)}.</li>
+        <li>{m:y'=k(2x+3x^2)e^(3x)} and {m:y''=k(2+12x+9x^2)e^(3x)}.</li>
+        <li>The left side is {m:k e^(3x)} times {m:(2+12x+9x^2)-6(2x+3x^2)+9x^2}. The bracket is {m:2}, so the left side is {m:2k e^(3x)}.</li>
+        <li>So {m:2k=10}, {m:k=5} and the particular integral is {m:y=5x^2 e^(3x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cosine when the CF has a cosine</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)+4y=8 cos 2x}.</p>
+      <ol class="steps">
+        <li>The roots are {m:plusminus 2i}, so {m:y_c=A cos 2x+B sin 2x}. The usual trial is in the CF. Try {m:y=x(P cos 2x+Q sin 2x)}.</li>
+        <li>By the product rule {m:y''=2(-2P sin 2x+2Q cos 2x)-4x(P cos 2x+Q sin 2x)}.</li>
+        <li>The left side is {m:y''+4y=-4P sin 2x+4Q cos 2x}, because the terms with {m:x} cancel.</li>
+        <li>Match {m:8 cos 2x}: {m:4Q=8} and {m:-4P=0}. So {m:Q=2} and {m:P=0}, and the particular integral is {m:y=2x sin 2x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a polynomial when there is no y term</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-3 frac(dy, dx)=6}, and of {m:frac(d^2y, dx^2)+2 frac(dy, dx)=8x+2}.</p>
+      <ol class="steps">
+        <li>The first has {m:c=0}, so a constant is in the CF. Try {m:y=k x}. Then {m:-3k=6} and {m:k=-2}, so {m:y=-2x}.</li>
+        <li>The second also has {m:c=0}. A linear right-hand side needs a quadratic trial with no constant term: {m:y=p x^2+q x}.</li>
+        <li>The left side is {m:2p+2(2p x+q)=4p x+(2p+2q)}. So {m:4p=8} gives {m:p=2}, and {m:4+2q=2} gives {m:q=-1}.</li>
+        <li>The particular integral is {m:y=2x^2-x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing the trial from the roots</h3>
+      <p>Which trial should be used for {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=f(x)} when {m:f(x)} is {m:e^x}, when it is {m:e^(2x)}, and when it is {m:e^(3x)}?</p>
+      <ol class="steps">
+        <li>The roots are 1 and 2. For {m:e^x}, the exponent 1 is a root, so use {m:k x e^x}.</li>
+        <li>For {m:e^(2x)}, the exponent 2 is a root, so use {m:k x e^(2x)}.</li>
+        <li>For {m:e^(3x)}, the exponent 3 is not a root, so the plain trial {m:k e^(3x)} is safe.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the whole general solution</h3>
+      <p>Find the general solution of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=4e^(-x)}.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:(m+1)^2=0}, so {m:y_c=(A+B x)e^(-x)}. Both {m:e^(-x)} and {m:x e^(-x)} are in the CF.</li>
+        <li>Try {m:y=k x^2 e^(-x)}. The left side is {m:2k e^(-x)}, so {m:2k=4} and {m:k=2}.</li>
+        <li>The general solution is {m:y=(A+B x)e^(-x)+2x^2 e^(-x)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find a particular integral of {m:frac(d^2y, dx^2)-5 frac(dy, dx)+6y=6e^(2x)}.</p>
+      <ol class="steps">
+        <li>The roots are 2 and 3, so the exponent 2 is a root. Try {m:y=k x e^(2x)}. The left side is {m:k(2*2-5)e^(2x)}, and {m:2*2-5=}<span class="blank" data-answers="-1">___</span>.</li>
+        <li>So {m:-k=6} and {m:k=}<span class="blank" data-answers="-6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2*2-5=-1}, so {m:-k=6} and {m:k=-6}. The particular integral is {m:y=-6x e^(2x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when the trial is already in the complementary function</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-7 frac(dy, dx)+10y=9e^(5x)} has a particular integral {m:y=k x e^(5x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The left side is {m:k(2*5-7)e^(5x)}.</li><li>{m:2*5-7=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-9/2">You used {m:p} where the formula has {m:2p}, so {m:5-7=-2} and {m:k=-frac(9, 2)}. The derivative of {m:x e^(5x)} gives {m:2*5-7=3}, so {m:3k=9} and {m:k=3}.</li>
+        <li data-if="9">You took {m:k} to be the right-hand side. The left side is {m:3k e^(5x)}, so {m:3k=9} and {m:k=3}, not 9.</li>
+      </ul>
+      <div class="solution"><p>{m:y'=k(1+5x)e^(5x)} and {m:y''=k(10+25x)e^(5x)}. The left side is {m:k e^(5x)(10-7)=3k e^(5x)}, so {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=14e^(-2x)} has a particular integral {m:y=k x^2 e^(-2x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The root {m:-2} is repeated, so the left side is {m:2k e^(-2x)}.</li><li>{m:2k=14}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You took {m:k} to be the right-hand side. The left side is {m:2k e^(-2x)}, so {m:2k=14} and {m:k=7}, not 14.</li>
+        <li data-if="28">You multiplied by 2 instead of dividing. {m:2k=14} gives {m:k=frac(14, 2)=7}, not {m:2*14=28}.</li>
+      </ul>
+      <div class="solution"><p>{m:(m+2)^2=0}, so the left side is {m:2k e^(-2x)}. {m:2k=14} gives {m:k=7}.</p></div>
+    </div>
+    <div class="q" data-answers="1613.715" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-frac(dy, dx)-6y=10e^(3x)} has a particular integral {m:y=k x e^(3x)}. Find its value when {m:x=2}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The left side is {m:k(2*3-1)e^(3x)=5k e^(3x)}, so {m:5k=10}.</li><li>{m:y=2x e^(3x)}. Put {m:x=2} in the {m:x} and in the exponent.</li></ol>
+      <ul class="wrong">
+        <li data-if="806.858">You left out the factor {m:x}, which is 2 here. {m:y=2*2*e^6=4e^6=1613.715}, not {m:2e^6=806.858}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=2}, so {m:y=2x e^(3x)}. At {m:x=2}: {m:4e^6=1613.715}.</p></div>
+    </div>
+    <div class="q" data-answers="-2xcos(3x)" data-mode="exact">
+      <p class="qtext">Find a particular integral of {m:frac(d^2y, dx^2)+9y=12 sin 3x}. Type it like <span class="typed">5xsin(2x)</span>.</p>
+      <ol class="ladder"><li>The roots are {m:plusminus 3i}, so the trial is {m:y=x(P cos 3x+Q sin 3x)}.</li><li>The left side is {m:-6P sin 3x+6Q cos 3x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2xcos(3x)">The sign is wrong. {m:-6P=12} gives {m:P=-2}, so the particular integral is {m:y=-2x cos 3x}.</li>
+        <li data-if="-2cos(3x)">You left out the factor {m:x}. The trial {m:P cos 3x+Q sin 3x} is in the CF, so the left side is zero. The factor gives {m:y=-2x cos 3x}.</li>
+      </ul>
+      <div class="solution"><p>{m:-6P=12} gives {m:P=-2}, and {m:6Q=0} gives {m:Q=0}. So {m:y=-2x cos 3x}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+4 frac(dy, dx)=8x+6} has the trial {m:y=p x^2+q x}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The left side is {m:2p+4(2p x+q)=8p x+(2p+4q)}.</li><li>The {m:x} terms give {m:p=1}. The constants give {m:2p+4q=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">You left out the {m:2p} from the second derivative, so {m:4q=6} and {m:q=frac(3, 2)}. With it, {m:2+4q=6} and {m:q=1}.</li>
+        <li data-if="2">You used {m:-2p}, so {m:-2+4q=6} and {m:q=2}. The second derivative of {m:p x^2} is {m:+2p}, so {m:2+4q=6} and {m:q=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:8p=8} gives {m:p=1}. {m:2*1+4q=6} gives {m:q=1}. So {m:y=x^2+x}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-4 frac(dy, dx)+3y=e^(p x)} with {m:p>1}. The trial {m:k e^(p x)} fails for exactly one value of {m:p}. Find it. Type only the number.</p>
+      <ol class="ladder"><li>The trial fails when {m:p} is a root of {m:m^2-4m+3=0}.</li><li>The roots are 1 and another number.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You gave the sum of the roots, which is {m:-b=4}. The roots are the solutions of {m:m^2-4m+3=0}, which are 1 and 3. Check {m:m=4}: {m:16-16+3=3}, which is not 0.</li>
+        <li data-if="1">That is the other root, but the question asks for {m:p>1}. The roots of {m:(m-1)(m-3)=0} are 1 and 3, so the value above 1 is 3.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-4m+3=(m-1)(m-3)=0}, so {m:p=1} or {m:p=3}. With {m:p>1}, {m:p=3}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-6 frac(dy, dx)=18} has a particular integral {m:y=k x}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>A constant is in the CF here, so the trial is {m:k x}, not {m:k}.</li><li>{m:y'=k} and {m:y''=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The sign is lost. The coefficient of {m:frac(dy, dx)} is {m:-6}, so {m:-6k=18} and {m:k=-3}.</li>
+        <li data-if="18">You took {m:k} to be the right-hand side. The left side is {m:-6k}, so {m:-6k=18} and {m:k=-3}, not 18.</li>
+      </ul>
+      <div class="solution"><p>{m:0-6k=18}, so {m:k=-3} and {m:y=-3x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the trial for a particular integral of {m:frac(d^2y, dx^2)-5 frac(dy, dx)+6y=4e^(2x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=k x e^(2x)}</li>
+        <li data-why="Two is a root of the auxiliary equation, so e to the 2x is in the complementary function. Substituting it gives zero, which can never equal four e to the 2x.">{m:y=k e^(2x)}</li>
+        <li data-why="The extra factor x squared is only for a repeated root. Here 2 is a single root, because the roots are 2 and 3, so one factor x is enough.">{m:y=k x^2 e^(2x)}</li>
+      </ul>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2-5m+6=0}.</li><li>Is the exponent a root, and is it repeated?</li></ol>
+      <div class="solution"><p>The roots are 2 and 3, so the exponent 2 is a single root. Use {m:y=k x e^(2x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the trial for a particular integral of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=e^(-2x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=k x^2 e^(-2x)}</li>
+        <li data-why="Minus 2 is a repeated root, so both e to the minus 2x and x times it are in the complementary function. Substituting x times the exponential gives zero again, so the factor x squared is needed.">{m:y=k x e^(-2x)}</li>
+        <li data-why="This is in the complementary function, so the left side is zero for every k and cannot equal the right-hand side, which is not zero.">{m:y=k e^(-2x)}</li>
+      </ul>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+4m+4=(m+2)^2}.</li><li>A repeated root means two terms of the CF are used up.</li></ol>
+      <div class="solution"><p>The root {m:-2} is repeated, so the CF is {m:(A+B x)e^(-2x)}. The trial is {m:y=k x^2 e^(-2x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the trial for a particular integral of {m:frac(d^2y, dx^2)+16y=5 cos 4x}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=x(P cos 4x+Q sin 4x)}</li>
+        <li data-why="The roots are plus and minus 4i, so this form is the complementary function. Substituting it gives zero, which cannot equal five cosine 4x. A factor x is needed.">{m:y=P cos 4x+Q sin 4x}</li>
+        <li data-why="The cosine alone is not enough: differentiating makes sines, so both a cosine and a sine are needed, and the factor x is applied to both of them.">{m:y=P x cos 4x}</li>
+      </ul>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+16=0}.</li><li>The CF is {m:A cos 4x+B sin 4x}.</li></ol>
+      <div class="solution"><p>The roots are {m:plusminus 4i}, so the CF contains the usual trial. Multiply by {m:x}: {m:y=x(P cos 4x+Q sin 4x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Finding A and B from starting values</h2>
+    <p>The general solution has two constants, so it takes two starting values to fix them. The usual pair are the value of {m:y} and the value of {m:frac(dy, dx)} at {m:x=0}. The order of the work matters. You must <em>add the particular integral first</em>, then use the starting values on the <em>whole</em> solution. The PI is not zero at {m:x=0} in general, and its derivative is not zero either, so both starting values involve it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> (1) Find the CF. (2) Find the PI. (3) Write {m:y=y_c+y_p}. (4) Differentiate the <em>whole</em> of it: {m:y'=y_c'+y_p'}. (5) Put {m:x=0} into {m:y} and into {m:y'} and solve the two equations for {m:A} and {m:B}. If you find {m:A} and {m:B} from the CF alone and add the PI afterwards, the answer fails the starting values.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the whole solution</h3>
+      <p>Solve {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=6} given that {m:y=5} and {m:frac(dy, dx)=-3} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y_c=A e^(-x)+B e^(-2x)}. Try {m:y=k}: {m:2k=6}, so {m:y_p=3}. The general solution is {m:y=A e^(-x)+B e^(-2x)+3}.</li>
+        <li>Differentiate: {m:frac(dy, dx)=-A e^(-x)-2B e^(-2x)}. The PI is constant, so its derivative is 0.</li>
+        <li>At {m:x=0}: {m:A+B+3=5} gives {m:A+B=2}, and {m:-A-2B=-3} gives {m:A+2B=3}.</li>
+        <li>Subtract: {m:B=1}, then {m:A=1}. The particular solution is {m:y=e^(-x)+e^(-2x)+3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what goes wrong with the CF alone</h3>
+      <p>For the same problem, find {m:A} and {m:B} from {m:y_c} alone and see what happens.</p>
+      <ol class="steps">
+        <li>Using {m:y_c} alone, {m:A+B=5} and {m:-A-2B=-3}. So {m:B=-2} and {m:A=7}.</li>
+        <li>The solution would be {m:y=7e^(-x)-2e^(-2x)+3}. At {m:x=0}: {m:7-2+3=8}.</li>
+        <li>That is not 5, so the starting value is not met. The 3 from the PI was left out of the equation for {m:y(0)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential</h3>
+      <p>Solve {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=6e^(3x)} given that {m:y=4} and {m:frac(dy, dx)=12} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y_c=A e^x+B e^(2x)} and {m:y_p=3e^(3x)}, so {m:y=A e^x+B e^(2x)+3e^(3x)}.</li>
+        <li>{m:frac(dy, dx)=A e^x+2B e^(2x)+9e^(3x)}.</li>
+        <li>At {m:x=0}: {m:A+B+3=4} gives {m:A+B=1}, and {m:A+2B+9=12} gives {m:A+2B=3}.</li>
+        <li>Subtract: {m:B=2} and {m:A=-1}. So {m:y=-e^x+2e^(2x)+3e^(3x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sine on the right</h3>
+      <p>Solve {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=10 sin x} given that {m:y=0} and {m:frac(dy, dx)=1} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y_p=-3cos x+sin x}, so {m:y=A e^(-x)+B e^(-2x)-3cos x+sin x}.</li>
+        <li>{m:frac(dy, dx)=-A e^(-x)-2B e^(-2x)+3 sin x+cos x}.</li>
+        <li>At {m:x=0}: {m:A+B-3=0} gives {m:A+B=3}, and {m:-A-2B+1=1} gives {m:A+2B=0}.</li>
+        <li>Subtract: {m:B=-3} and {m:A=6}. So {m:y=6e^(-x)-3e^(-2x)-3cos x+sin x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a particular integral with a factor x</h3>
+      <p>Solve {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=6e^(2x)} given that {m:y=1} and {m:frac(dy, dx)=9} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y_p=6x e^(2x)}, so {m:y=A e^x+B e^(2x)+6x e^(2x)}.</li>
+        <li>By the product rule {m:frac(dy, dx)=A e^x+2B e^(2x)+6e^(2x)+12x e^(2x)}.</li>
+        <li>At {m:x=0}: {m:A+B=1}, and {m:A+2B+6=9} gives {m:A+2B=3}.</li>
+        <li>Subtract: {m:B=2} and {m:A=-1}. So {m:y=-e^x+2e^(2x)+6x e^(2x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated root and a polynomial</h3>
+      <p>Solve {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=2x} given that {m:y=1} and {m:frac(dy, dx)=3} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y_c=(A+B x)e^(-x)}. Try {m:y=p x+q}: {m:2p+p x+q=2x} gives {m:p=2} and {m:q=-4}. So {m:y=(A+B x)e^(-x)+2x-4}.</li>
+        <li>{m:frac(dy, dx)=(B-A-B x)e^(-x)+2}.</li>
+        <li>At {m:x=0}: {m:A-4=1} gives {m:A=5}, and {m:B-A+2=3} gives {m:B=6}.</li>
+        <li>So {m:y=(5+6x)e^(-x)+2x-4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the solution</h3>
+      <p>For the first example, find {m:y} when {m:x=1}, to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:y=e^(-x)+e^(-2x)+3}.</li>
+        <li>At {m:x=1}: {m:y=0.368+0.135+3=3.503}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:frac(d^2y, dx^2)+5 frac(dy, dx)+4y=8} given that {m:y=3} and {m:frac(dy, dx)=-7} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>The CF is {m:A e^(-x)+B e^(-4x)} and the PI is {m:y=2}. At {m:x=0}: {m:A+B+2=3}, so {m:A+B=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>Also {m:-A-4B=-7}, so {m:A+4B=7}. Subtract {m:A+B=1}: {m:3B=6}, so {m:B=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:B=2} and {m:A=-1}, so {m:y=-e^(-x)+2e^(-4x)+2}. Check {m:y'(0)=1-8=-7}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding A and B from starting values</h2>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:y=A e^x+B e^(3x)+2} is the general solution of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+3y=6}, with {m:y=5} and {m:frac(dy, dx)=1} when {m:x=0}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>Write the two equations: {m:A+B+2=5} and {m:y'(0)=A+3B}.</li><li>Subtract the first equation, {m:A+B=3}, from {m:A+3B=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You used {m:A+B=5}, leaving the PI out of the first equation. {m:A+B+2=5} gives {m:A+B=3}, and {m:A+3B=1} gives {m:2B=-2}, so {m:B=-1}, not {m:2B=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=3} and {m:A+3B=1}. Subtract: {m:2B=-2}, so {m:B=-1} and {m:A=4}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:y=A e^(-x)+B e^(-3x)-2cos x+sin x} is the general solution of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+3y=10 sin x}, with {m:y=3} and {m:frac(dy, dx)=0} when {m:x=0}. Find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y(0)=A+B-2}. Differentiate the whole solution: the PI part gives {m:2 sin x+cos x}.</li><li>{m:y'(0)=-A-3B+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15/2">You left out the derivative of the PI, which is {m:2 sin x+cos x=1} at zero. Without it, {m:-A-3B=0} gives {m:B=-frac(5, 2)} and {m:A=frac(15, 2)}. With it, {m:A+3B=1} and {m:A+B=5}, so {m:B=-2} and {m:A=7}.</li>
+        <li data-if="8">You took the derivative of {m:-2cos x} as {m:-2 sin x}, so the PI part of {m:y'(0)} is {m:-1}. The derivative of {m:-2cos x} is {m:+2 sin x}, so the PI part is {m:+1}, and {m:A=7}, not 8.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=5} and {m:-A-3B+1=0}, so {m:A+3B=1}. Subtract: {m:2B=-4}, so {m:B=-2} and {m:A=7}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">{m:y=A e^x+B e^(2x)+2e^(3x)} is the general solution of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=4e^(3x)}, with {m:y=1} and {m:frac(dy, dx)=7} when {m:x=0}. Find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y(0)=A+B+2}. The derivative of {m:2e^(3x)} is {m:6e^(3x)}.</li><li>{m:y'(0)=A+2B+6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">You found {m:A} and {m:B} from the CF alone, with {m:A+B=1} and {m:A+2B=7}. That gives {m:A=-5}. The whole solution gives {m:A+B=-1} and {m:A+2B=1}, so {m:B=2} and {m:A=-3}.</li>
+        <li data-if="-7">You differentiated {m:2e^(3x)} as {m:2e^(3x)}, forgetting the factor 3, so {m:A+2B+2=7}. The derivative is {m:6e^(3x)}, so {m:A+2B=1}, and {m:A=-3}, not {m:-7}.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=-1} and {m:A+2B=1}. Subtract: {m:B=2}, so {m:A=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="2.014" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+5 frac(dy, dx)+6y=12}, with {m:y=4} and {m:frac(dy, dx)=-7} when {m:x=0}. The solution is {m:y=A e^(-2x)+B e^(-3x)+2}. Find {m:y} when {m:x=1}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:A+B+2=4} and {m:-2A-3B=-7}.</li><li>{m:A+B=2} and {m:2A+3B=7}, so {m:B=3} and {m:A=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.627">You found the constants from the CF alone, with {m:A+B=4}, giving {m:A=5} and {m:B=-1}, so {m:y(1)=2.627}. The whole solution has {m:A+B=2}, so {m:A=-1}, {m:B=3} and {m:y(1)=2.014}.</li>
+        <li data-if="0.014">You left out the {m:+2} at the end. {m:-e^(-2)+3e^(-3)=0.014}, and the full value is {m:0.014+2=2.014}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=-e^(-2x)+3e^(-3x)+2}. At {m:x=1}: {m:-0.135+0.149+2=2.014}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:y=A e^x+B e^(-2x)+2x e^x} is the general solution of {m:frac(d^2y, dx^2)+frac(dy, dx)-2y=6e^x}, with {m:y=2} and {m:frac(dy, dx)=1} when {m:x=0}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+B=2}. Use the product rule on {m:2x e^x}.</li><li>The derivative of {m:2x e^x} is {m:2e^x+2x e^x}, which is 2 at zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">You left out the product rule's {m:2e^x}, so {m:A-2B=1} and {m:3B=1}. The derivative of {m:2x e^x} is 2 at zero, so {m:A-2B+2=1}, and with {m:A+B=2} that gives {m:3B=3} and {m:B=1}, not {m:frac(1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'(0)=A-2B+2=1}, so {m:A-2B=-1}. With {m:A+B=2}: {m:3B=3}, so {m:B=1} and {m:A=1}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:y=(A+B x)e^(-2x)+x+1} is the general solution of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=4x+8}, with {m:y=3} and {m:frac(dy, dx)=2} when {m:x=0}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+1=3}, so {m:A=2}.</li><li>{m:y'(0)=B-2A+1}, using the product rule and the derivative of {m:x+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You left out the derivative of the PI, which is 1. Without it, {m:B-4=2} gives {m:B=6}. The derivative of {m:x+1} is 1, so {m:B-4+1=2} and {m:B=5}.</li>
+        <li data-if="1">You took the derivative of the CF as {m:B e^(-2x)}, leaving out the {m:-2A} from the exponential, so {m:B+1=2} and {m:B=1}. The product rule gives {m:B-2A=B-4}, so {m:B-4+1=2} and {m:B=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:A=2}, and {m:B-4+1=2}, so {m:B=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student finds {m:A} and {m:B} from the complementary function alone, then adds the particular integral. Why is this wrong?</p>
+      <ul class="options">
+        <li data-correct>The starting values apply to the whole solution, and the particular integral adds to both {m:y(0)} and {m:y'(0)}, so constants found from the CF alone do not meet them</li>
+        <li data-why="A particular integral is not zero at zero in general. A constant particular integral such as 3 is 3 at zero, and a linear one such as 2x plus 1 has a nonzero derivative as well.">Nothing is wrong, because the particular integral is always zero at {m:x=0}</li>
+        <li data-why="Both starting values apply to the whole solution. The particular integral adds to the value at zero as well as to the derivative at zero, so neither equation can be written from the CF alone.">It is wrong only for the second starting value, which involves the derivative</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=0} into {m:y_c+y_p}.</li><li>Does {m:y_p} contribute?</li></ol>
+      <div class="solution"><p>{m:y(0)=y_c(0)+y_p(0)}, and {m:y_p(0)} is usually not zero. The same goes for the derivative.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The solution is {m:y=y_c+y_p}. Which do you differentiate to find {m:y'(0)}?</p>
+      <ul class="options">
+        <li data-correct>Both parts, then put {m:x=0}</li>
+        <li data-why="The particular integral is part of the solution, and its derivative at zero is usually not zero. For example, a particular integral of 2x plus 1 has the derivative 2 at zero.">Only {m:y_c}</li>
+        <li data-why="The constants A and B are in the complementary function, so its derivative is needed to bring them into the second equation. Otherwise the equation says nothing about them.">Only {m:y_p}</li>
+      </ul>
+      <ol class="ladder"><li>The derivative of a sum is the sum of the derivatives.</li><li>Which part has the constants?</li></ol>
+      <div class="solution"><p>{m:y'=y_c'+y_p'}. Put {m:x=0} into the whole of it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For {m:y=A e^(-x)+B e^(-2x)+3e^x}, which is {m:y'(0)}?</p>
+      <ul class="options">
+        <li data-correct>{m:-A-2B+3}</li>
+        <li data-why="That leaves out the particular integral. The derivative of three e to the x is three e to the x, which is 3 at zero, so it adds 3.">{m:-A-2B}</li>
+        <li data-why="The signs of the first two terms are wrong. The derivatives of the two exponentials in the complementary function are negative multiples, so A and B come with minus signs.">{m:A+2B+3}</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate each of the three terms.</li><li>At {m:x=0}, every exponential is 1.</li></ol>
+      <div class="solution"><p>{m:y'=-A e^(-x)-2B e^(-2x)+3e^x}, which is {m:-A-2B+3} at {m:x=0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that if {m:y_1} and {m:y_2} both satisfy {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=f(x)}, then {m:y_1-y_2} satisfies {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The derivatives of a difference are the differences of the derivatives.</li><li>Group the terms with {m:y_1} and the terms with {m:y_2}.</li></ol>
+      <div class="solution">
+        <p>The left side for {m:y_1-y_2} is {m:a(y_1''-y_2'')+b(y_1'-y_2')+c(y_1-y_2)}, which is {m:(a y_1''+b y_1'+c y_1)-(a y_2''+b y_2'+c y_2)}. Each bracket is {m:f(x)}, so the difference is {m:f(x)-f(x)=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the derivatives of {m:y_1-y_2}</li><li><b>M1</b> for substituting and grouping the {m:y_1} terms and the {m:y_2} terms</li><li><b>A1</b> for each bracket being {m:f(x)}, so the difference is zero</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The number {m:p} is a root of {m:a m^2+b m+c=0}. Show that {m:y=k x e^(p x)} gives {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=k(2a p+b)e^(p x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the product rule twice.</li><li>Collect the terms with {m:x} and the terms without.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=k(1+p x)e^(p x)} and {m:frac(d^2y, dx^2)=k(2p+p^2 x)e^(p x)}. So the left side is {m:k e^(p x)} times {m:a(2p+p^2 x)+b(1+p x)+c x}, which is {m:k e^(p x)} times {m:x(a p^2+b p+c)+(2a p+b)}. The first bracket is zero because {m:p} is a root, so the left side is {m:k(2a p+b)e^(p x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=k(1+p x)e^(p x)}</li><li><b>M1</b> for {m:frac(d^2y, dx^2)=k(2p+p^2 x)e^(p x)}</li><li><b>M1</b> for substituting and collecting the terms in {m:x}</li><li><b>A1</b> for the bracket in {m:x} being zero, leaving {m:k(2a p+b)e^(p x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The number {m:p} is a repeated root of {m:a m^2+b m+c=0}, so {m:2a p+b=0}. Show that {m:y=k x^2 e^(p x)} gives {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=2a k e^(p x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The product rule gives {m:frac(dy, dx)=k(2x+p x^2)e^(p x)}.</li><li>Collect the terms in {m:x^2}, {m:x} and the constant.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=k(2x+p x^2)e^(p x)} and {m:frac(d^2y, dx^2)=k(2+4p x+p^2 x^2)e^(p x)}. The left side is {m:k e^(p x)} times {m:x^2(a p^2+b p+c)+x(4a p+2b)+2a}. The first bracket is zero because {m:p} is a root, and {m:4a p+2b=2(2a p+b)=0}. So the left side is {m:2a k e^(p x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=k(2x+p x^2)e^(p x)}</li><li><b>M1</b> for {m:frac(d^2y, dx^2)=k(2+4p x+p^2 x^2)e^(p x)}</li><li><b>M1</b> for substituting and collecting in powers of {m:x}</li><li><b>A1</b> for showing that the {m:x^2} and {m:x} brackets are zero, leaving {m:2a k e^(p x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that substituting {m:y=P cos 2x+Q sin 2x} into {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y} gives {m:(6Q-2P)cos 2x-(6P+2Q)sin 2x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate twice.</li><li>Collect the cosine terms, then the sine terms.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=-2P sin 2x+2Q cos 2x} and {m:frac(d^2y, dx^2)=-4P cos 2x-4Q sin 2x}. The cosine terms are {m:-4P+6Q+2P=6Q-2P}. The sine terms are {m:-4Q-6P+2Q=-6P-2Q}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=-2P sin 2x+2Q cos 2x}</li><li><b>M1</b> for {m:frac(d^2y, dx^2)=-4P cos 2x-4Q sin 2x}</li><li><b>A1</b> for collecting the cosine terms and the sine terms</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the solution back to the equation</h2>
+    <p>So far you started with an equation and found a solution. You can also start with a function and ask which right-hand side it is a solution for. Put the function into the left side and work out what comes out. This is much faster than the forward direction, because there is nothing to solve: you only differentiate.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation to the particular integral: {m:frac(d^2y, dx^2)+2 frac(dy, dx)+3y=3x+8} is solved by the trial {m:y=p x+q}, and comparing coefficients gives {m:y=x+2}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the function to the right-hand side: put {m:y=x+2} into the left side, {m:0+2*1+3(x+2)=3x+8}. So {m:y=x+2} is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+3y=3x+8}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential</h3>
+      <p>Find {m:r} so that {m:y=e^(2x)} is a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=r e^(2x)}.</p>
+      <ol class="steps">
+        <li>{m:y'=2e^(2x)} and {m:y''=4e^(2x)}.</li>
+        <li>The left side is {m:(4+6+2)e^(2x)=12e^(2x)}, so {m:r=12}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a polynomial</h3>
+      <p>Find {m:f(x)} so that {m:y=x^2} is a particular integral of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+3y=f(x)}.</p>
+      <ol class="steps">
+        <li>{m:y'=2x} and {m:y''=2}.</li>
+        <li>The left side is {m:2+8x+3x^2}, so {m:f(x)=3x^2+8x+2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sine</h3>
+      <p>Find {m:f(x)} so that {m:y=sin 2x} is a particular integral of {m:frac(d^2y, dx^2)+frac(dy, dx)+4y=f(x)}.</p>
+      <ol class="steps">
+        <li>{m:y'=2cos 2x} and {m:y''=-4 sin 2x}.</li>
+        <li>The left side is {m:-4 sin 2x+2cos 2x+4 sin 2x}. The sine terms cancel, so {m:f(x)=2cos 2x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a whole general solution</h3>
+      <p>Find {m:f(x)} so that {m:y=(A+B x)e^(-x)+x} satisfies {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=f(x)} for every {m:A} and {m:B}.</p>
+      <ol class="steps">
+        <li>The CF part {m:(A+B x)e^(-x)} gives zero, because {m:(m+1)^2=0} has the repeated root {m:-1}.</li>
+        <li>The part {m:y=x} gives {m:0+2*1+x=x+2}. So {m:f(x)=x+2}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">{m:y=x+3} is a particular integral of {m:frac(d^2y, dx^2)+5 frac(dy, dx)+6y=f(x)}. Find the constant term of {m:f(x)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=1} and {m:y''=0}.</li><li>The left side is {m:0+5*1+6(x+3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">You left out the {m:5y'} term. The constants come from {m:5*1} and {m:6*3=18}, so the constant term is {m:5+18=23}, not 18.</li>
+        <li data-if="5">You left out the {m:6y} term. The constants are {m:5*1=5} from the derivative and {m:6*3=18} from {m:6y}, so the constant term is {m:5+18=23}, not 5.</li>
+      </ul>
+      <div class="solution"><p>{m:0+5+6x+18=6x+23}, so the constant term is 23.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:y=e^(3x)} is a particular integral of {m:frac(d^2y, dx^2)-frac(dy, dx)-2y=r e^(3x)}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=3e^(3x)} and {m:y''=9e^(3x)}.</li><li>The left side is {m:(9-3-2)e^(3x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You left out the {m:-2y} term, so {m:9-3=6}. All three terms count: {m:9-3-2=4}.</li>
+        <li data-if="10">You added the first derivative term, {m:9+3-2=10}. The equation has {m:-frac(dy, dx)}, so it is subtracted: {m:9-3-2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:(9-3-2)e^(3x)=4e^(3x)}, so {m:r=4}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:y=cos 2x} is a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=P cos 2x+Q sin 2x}. Find {m:Q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=-2 sin 2x} and {m:y''=-4cos 2x}.</li><li>Only {m:3y'} makes a sine term.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The sign is wrong. The derivative of {m:cos 2x} is {m:-2 sin 2x}, so {m:3y'=-6 sin 2x} and {m:Q=-6}.</li>
+        <li data-if="0">You took the derivative of a cosine to be a cosine, so there would be no sine and {m:Q=0}. The derivative of {m:cos 2x} is {m:-2 sin 2x}, so {m:3y'=-6 sin 2x} and {m:Q=-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:-4cos 2x-6 sin 2x+2cos 2x=-2cos 2x-6 sin 2x}, so {m:Q=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:y=x^2} is a particular integral of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=f(x)}. Find {m:f(1)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=2x} and {m:y''=2}.</li><li>{m:f(x)=2+8x+4x^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You left out the second derivative, which is 2. {m:f(1)=2+8+4=14}, not {m:8+4=12}.</li>
+        <li data-if="6">You left out the {m:4y'} term. {m:f(1)=2+4*2+4=14}, not {m:2+4=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:f(x)=2+4*2x+4x^2}, so {m:f(1)=2+8+4=14}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:y=x e^x} is a particular integral of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=r e^x}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=(1+x)e^x} and {m:y''=(2+x)e^x}.</li><li>The terms in {m:x} cancel.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The sign is wrong. {m:(2+x)-3(1+x)+2x=-1}, so {m:r=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2+x)-3(1+x)+2x=2+x-3-3x+2x=-1}, so {m:r=-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:y=x} is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=f(x)}. Which is {m:f(x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:x+2}</li>
+        <li data-why="That leaves out the first derivative. The derivative of x is 1, so two times it adds a constant 2 to the left side.">{m:x}</li>
+        <li data-why="That leaves out the term in y itself. The last term of the left side is y, which is x here, so the x term is needed as well.">{m:2}</li>
+      </ul>
+      <ol class="ladder"><li>{m:y'=1} and {m:y''=0}.</li><li>The left side is {m:0+2*1+x}.</li></ol>
+      <div class="solution"><p>{m:0+2*1+x=x+2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can {m:y=e^(2x)} not be a particular integral of {m:frac(d^2y, dx^2)-4y=8e^(2x)}?</p>
+      <ul class="options">
+        <li data-correct>Substituting it gives {m:4e^(2x)-4e^(2x)=0}, because 2 is a root of the auxiliary equation, and zero is not {m:8e^(2x)}</li>
+        <li data-why="The coefficient does not decide it. Any multiple of e to the 2x also gives zero on the left, because it is in the complementary function. The factor x is what is needed.">Because the coefficient should be 8</li>
+        <li data-why="An exponential is allowed as a particular integral. What fails is this particular exponential, which is part of the complementary function and so gives zero.">Because a particular integral cannot be an exponential</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:y=e^(2x)} into the left side.</li><li>Is 2 a root of {m:m^2-4=0}?</li></ol>
+      <div class="solution"><p>{m:y''=4e^(2x)}, so {m:y''-4y=0}. The roots are {m:plusminus 2}. The trial needs a factor {m:x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> For {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=6e^(-x)} I try {m:y=k e^(-x)}. The left side is {m:(1-3+2)k e^(-x)=0}, so there is no particular integral. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The exponent {m:-1} is a root of the auxiliary equation, so the trial is in the CF. She should try {m:y=k x e^(-x)}, which gives {m:k=6}</li>
+        <li data-why="The trial of the right type was chosen. What failed was that it is already part of the complementary function, so it gives zero. A factor x fixes this, and no change of type is needed.">The trial should be a cosine and a sine</li>
+        <li data-why="Any multiple of that exponential gives zero on the left, so no value of k can make it equal six times the exponential. The trial needs the extra factor x.">The value of {m:k} should be 6</li>
+      </ul>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+3m+2=0}. What are the roots?</li><li>When the trial gives zero, multiply it by {m:x}.</li></ol>
+      <div class="solution"><p>The roots are {m:-1} and {m:-2}. For {m:y=k x e^(-x)}, {m:k(2p+b)=k(-2+3)=k=6}, so {m:y=6x e^(-x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> For {m:frac(d^2y, dx^2)+5 frac(dy, dx)+6y=5 sin x} I try {m:y=Q sin x}. I get {m:5Q sin x+5Q cos x}, and matching the sine gives {m:Q=1}, so {m:y=sin x}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The cosine term {m:5Q cos x} is left over, so the trial needs a cosine as well: {m:y=P cos x+Q sin x}, which gives {m:P=-frac(1, 2)} and {m:Q=frac(1, 2)}</li>
+        <li data-why="The derivative working is right: a sine differentiates to a cosine, which is why a cosine term appears on the left. The fault is that the trial has no cosine to cancel it.">The derivatives of sin x were wrong</li>
+        <li data-why="The right-hand side is a sine, and the trial is of the right kind. The difficulty is that a sine alone cannot cancel the cosine that the first derivative makes.">The trial should be an exponential</li>
+      </ul>
+      <ol class="ladder"><li>Does the left side match the right side if {m:Q=1}?</li><li>A trial for a sine needs a cosine too.</li></ol>
+      <div class="solution"><p>With {m:y=P cos x+Q sin x}: the cosine terms {m:5P+5Q=0} and the sine terms {m:5Q-5P=5}. So {m:P=-Q} and {m:10Q=5}. Check {m:y=frac(1, 2)sin x-frac(1, 2)cos x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=6}, with {m:y=4} and {m:frac(dy, dx)=0} when {m:x=0}. The general solution is {m:y=A e^(-x)+B e^(-2x)+3}. So {m:A+B=4} and {m:-A-2B=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The first equation should be {m:A+B+3=4}, because the PI is 3 at {m:x=0}. So {m:A+B=1}, which gives {m:A=2} and {m:B=-1}</li>
+        <li data-why="The derivative equation is right. The particular integral is a constant, so its derivative is zero and the equation for the derivative has no extra term. The fault is in the first equation.">The second equation should be {m:-A-2B+3=0}</li>
+        <li data-why="The general solution is right. The roots are minus 1 and minus 2, and the particular integral is 3. The fault is in how the starting value of y was used.">The general solution should have no PI</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=0} into the whole of {m:y}.</li><li>What does the {m:+3} do?</li></ol>
+      <div class="solution"><p>{m:y(0)=A+B+3=4}, so {m:A+B=1}. With {m:A+2B=0}: {m:B=-1} and {m:A=2}. Check {m:y'(0)=-2+2=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> For {m:frac(d^2y, dx^2)-4 frac(dy, dx)+4y=6e^(2x)} the root 2 is in the CF, so I try {m:y=k x e^(2x)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The root 2 is repeated, because {m:m^2-4m+4=(m-2)^2}. The CF has {m:e^(2x)} and {m:x e^(2x)}, so the trial must be {m:y=k x^2 e^(2x)}, which gives {m:k=3}</li>
+        <li data-why="The factor x was a sensible idea, but here it is not enough, because x times the exponential is also in the complementary function and gives zero again. A second factor x is needed.">He should not multiply by x at all</li>
+        <li data-why="The coefficient is found afterwards, by comparing both sides, and it cannot repair a trial that gives zero. The trial itself needs a higher power of x first.">The trial should be {m:y=6x e^(2x)}</li>
+      </ul>
+      <ol class="ladder"><li>Factorise the auxiliary equation.</li><li>Is the root single or repeated?</li></ol>
+      <div class="solution"><p>{m:(m-2)^2=0}, so for {m:y=k x^2 e^(2x)} the left side is {m:2k e^(2x)=6e^(2x)} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> For {m:frac(d^2y, dx^2)+frac(dy, dx)-6y=12} I try {m:y=k}. Then {m:6k=12}, so {m:k=2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The coefficient of {m:y} is {m:-6}, so {m:-6k=12} and {m:k=-2}. Check: {m:-6*(-2)=12}</li>
+        <li data-why="A constant is a correct trial here, because the coefficient of y is not zero. The fault is only in the sign when the equation for k was written down.">The trial should be {m:y=k x}</li>
+        <li data-why="The particular integral is a single function with no constants, and it does not change the roots. The fault is that the sign of the coefficient of y was lost.">The roots should be found first</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:y=k} into the left side.</li><li>Which sign does the {m:y} term have?</li></ol>
+      <div class="solution"><p>The left side is {m:0+0-6k}. So {m:-6k=12} and {m:k=-2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-2 frac(dy, dx)-3y=8e^(3x)} has a particular integral {m:y=k x e^(3x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The roots are 3 and {m:-1}, so the exponent 3 is a root.</li><li>The left side is {m:k(2*3-2)e^(3x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You added the {m:-2} from the equation as {m:+2}, so {m:2*3+2=8} and {m:k=1}. The coefficient is {m:b=-2}, so the bracket is {m:6-2=4}, and {m:4k=8} gives {m:k=2}.</li>
+        <li data-if="8">You took {m:k} to be the right-hand side. The left side is {m:4k e^(3x)}, so {m:4k=8} and {m:k=2}, not 8.</li>
+      </ul>
+      <div class="solution"><p>{m:k(2*3-2)=4k=8}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=4x^2} has the trial {m:y=p x^2+q x+r}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:x^2} terms give {m:2p=4}.</li><li>The {m:x} terms on the left are {m:6p+2q}, and on the right 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You assumed there is no {m:x} term in the answer because there is none on the right. The first derivative of {m:p x^2} makes an {m:x} term, so {m:6p+2q=0} and {m:q=-6}, not 0.</li>
+        <li data-if="6">The sign is wrong. {m:6p+2q=0} gives {m:2q=-12}, so {m:q=-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:p=2}. The {m:x} terms: {m:3*2p x+2q x=0}, so {m:12+2q=0} and {m:q=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="22.167" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+frac(dy, dx)-2y=12e^(2x)} has a particular integral {m:y=k e^(2x)}. Find its value when {m:x=1}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The left side is {m:(4+2-2)k e^(2x)=4k e^(2x)}.</li><li>{m:4k=12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="88.669">You used {m:k=12}, the right-hand side. The left side is {m:4k e^(2x)}, so {m:k=3}. Then {m:y(1)=3e^2=22.167}, not {m:12e^2=88.669}.</li>
+        <li data-if="14.778">You left out the {m:-2y} term, so {m:4+2=6} and {m:k=2}. With it, {m:4+2-2=4} and {m:k=3}, so {m:y(1)=3e^2=22.167}, not {m:2e^2=14.778}.</li>
+      </ul>
+      <div class="solution"><p>{m:4k=12}, so {m:k=3} and {m:y=3e^(2x)}. At {m:x=1}: {m:3e^2=22.167}.</p></div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-4y=8e^(2x)}, with {m:y=1} and {m:frac(dy, dx)=3} when {m:x=0}. The general solution is {m:y=A e^(2x)+B e^(-2x)+2x e^(2x)}. Find {m:A}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:A+B=1}. Use the product rule on {m:2x e^(2x)}.</li><li>{m:y'(0)=2A-2B+2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/4">You left out the {m:2e^(2x)} from the product rule, so {m:2A-2B=3} and {m:A=frac(5, 4)}. With it, {m:2A-2B+2=3}, so {m:A-B=frac(1, 2)} and {m:A=frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=1} and {m:A-B=frac(1, 2)}. Add: {m:2A=frac(3, 2)}, so {m:A=frac(3, 4)} and {m:B=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=10}, with {m:y=3} and {m:frac(dy, dx)=1} when {m:x=0}. The general solution is {m:y=e^(-x)(A cos 2x+B sin 2x)+2}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+2=3}, so {m:A=1}.</li><li>{m:y'(0)=-A+2B}. The PI is constant, so it adds nothing to the derivative.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You used {m:A=3}, leaving the PI out of the first equation. Then {m:-3+2B=1} gives {m:B=2}. The first equation is {m:A+2=3}, so {m:A=1}, and {m:-1+2B=1} gives {m:B=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:A=1}. {m:-A+2B=1} gives {m:2B=2}, so {m:B=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which equation does the particular integral need a factor {m:x}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=5e^(-2x)}</li>
+        <li data-why="The exponent is 2, and the roots of the auxiliary equation are minus 1 and minus 2. Since 2 is not a root, the plain trial works and no factor x is needed.">{m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=5e^(2x)}</li>
+        <li data-why="The exponent is minus 3, which is not one of the roots, minus 1 and minus 2. The plain trial works here, so no factor x is needed.">{m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=5e^(-3x)}</li>
+      </ul>
+      <ol class="ladder"><li>The roots are {m:-1} and {m:-2}.</li><li>Compare each exponent with them.</li></ol>
+      <div class="solution"><p>Only {m:-2} is a root, so only the first equation needs {m:y=k x e^(-2x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the general solution of {m:frac(d^2y, dx^2)+9y=18}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=A cos 3x+B sin 3x+2}</li>
+        <li data-why="That is only the complementary function. The right-hand side is not zero, so a particular integral has to be added.">{m:y=A cos 3x+B sin 3x}</li>
+        <li data-why="The particular integral is not the right-hand side. Trying y equal to k gives 9k equal to 18, so k is 2, not 18.">{m:y=A cos 3x+B sin 3x+18}</li>
+      </ul>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+9=0}.</li><li>For the PI try {m:y=k}.</li></ol>
+      <div class="solution"><p>{m:y_c=A cos 3x+B sin 3x}. {m:9k=18} gives {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)-2 frac(dy, dx)+y=4e^x} has a particular integral {m:y=k x^2 e^x}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:(m-1)^2=0}, so 1 is repeated.</li><li>The left side is {m:2k e^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took {m:k} to be the right-hand side. The left side is {m:2a k e^x=2k e^x}, so {m:2k=4} and {m:k=2}, not 4.</li>
+        <li data-if="8">You multiplied by 2 instead of dividing. {m:2k=4} gives {m:k=frac(4, 2)=2}, not {m:2*4=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:2k=4}, so {m:k=2} and {m:y=2x^2 e^x}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+4y=12 sin 2x} has the trial {m:y=x(P cos 2x+Q sin 2x)}. Find {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>The left side is {m:-4P sin 2x+4Q cos 2x}.</li><li>Match it with {m:12 sin 2x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The sign is wrong. {m:-4P=12} gives {m:P=-3}.</li>
+        <li data-if="-6">You used {m:-2P} as the coefficient, which comes from the first derivative alone. With the factor {m:x}, the coefficient is {m:-4P}, so {m:-4P=12} and {m:P=-3}, not {m:-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:-4P=12} gives {m:P=-3}, and {m:4Q=0} gives {m:Q=0}. So {m:y=-3x cos 2x}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:y=A e^x+B e^(2x)+x+2} is a solution of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=2x+c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The CF part gives zero. Put {m:y=x+2} into the left side.</li><li>{m:y'=1} and {m:y''=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added the first derivative term, {m:+3*1}, instead of subtracting it. {m:0-3*1+2(x+2)=2x+1}, so {m:c=1}, not {m:3+4=7}.</li>
+        <li data-if="4">You left out the {m:-3y'} term. The constants are {m:-3*1+2*2=1}, not just {m:2*2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:0-3*1+2(x+2)=2x+1}, so {m:c=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The equation {m:frac(d^2y, dx^2)-7 frac(dy, dx)+10y=20x+6} is to be solved.</p>
+    <div class="q" data-answers="2, 5;5, 2;2 or 5;5 or 2;2 and 5;5 and 2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Form the auxiliary equation and find its roots. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2-7m+10=0}.</li><li>Factorise it.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2, -5;-5, -2;-2 or -5;-5 or -2;-2 and -5;-5 and -2">Each root has the opposite sign to the number in its bracket. {m:(m-2)(m-5)=0} gives {m:m=2} and {m:m=5}. Check {m:m=5}: {m:25-35+10=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:m^2-7m+10=(m-2)(m-5)=0}, so {m:m=2} or {m:m=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:m^2-7m+10=0}</li><li><b>A1</b> for both roots, 2 and 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2x+2;2+2x" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find a particular integral of the equation. Type it like <span class="typed">3x-1</span>.</p>
+      <ol class="ladder"><li>Try {m:y=p x+q}.</li><li>The left side is {m:-7p+10(p x+q)=10p x+(10q-7p)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2x+3/5;3/5+2x">You left out the {m:-7p} from the first derivative, so {m:10q=6} and {m:q=frac(3, 5)}. The constants give {m:10q-7p=6}, that is {m:10q-14=6}, so {m:q=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:10p=20} gives {m:p=2}. {m:10q-14=6} gives {m:q=2}. So {m:y=2x+2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the trial {m:y=p x+q} and the left side {m:10p x+(10q-7p)}</li><li><b>A1</b> for {m:p=2}</li><li><b>A1</b> for {m:q=2}, so {m:y=2x+2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The general solution is {m:y=A e^(2x)+B e^(5x)+2x+2}. Given that {m:y=3} and {m:frac(dy, dx)=10} when {m:x=0}, find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+B+2=3} and {m:y'(0)=2A+5B+2}.</li><li>Eliminate {m:B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/3">You found {m:A} and {m:B} from the CF alone, with {m:A+B=3} and {m:2A+5B=10}, giving {m:A=frac(5, 3)}. The whole solution gives {m:A+B=1} and {m:2A+5B=8}, so {m:3B=6}, {m:B=2} and {m:A=-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A+B=1} and {m:2A+5B=8}. Then {m:3B=6}, so {m:B=2} and {m:A=-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A+B=1} and {m:2A+5B=8}, using the whole solution</li><li><b>A1</b> for {m:A=-1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The solution is {m:y=-e^(2x)+2e^(5x)+2x+2}. Show that {m:y>0} for every {m:x>=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Compare {m:e^(5x)} with {m:e^(2x)} when {m:x>=0}.</li><li>Group {m:2e^(5x)-e^(2x)}.</li></ol>
+      <div class="solution">
+        <p>For {m:x>=0}, {m:e^(5x)>=e^(2x)}, so {m:2e^(5x)-e^(2x)>=e^(2x)>0}. Also {m:2x+2>0}. So {m:y} is the sum of two positive parts.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:e^(5x)>=e^(2x)} when {m:x>=0}</li><li><b>M1</b> for {m:2e^(5x)-e^(2x)>=e^(2x)>0}</li><li><b>A1</b> for adding {m:2x+2>0} and concluding</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>The equation {m:frac(d^2y, dx^2)-6 frac(dy, dx)+8y=10e^(4x)} is to be solved.</p>
+    <div class="q" data-answers="2, 4;4, 2;2 or 4;4 or 2;2 and 4;4 and 2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the roots of the auxiliary equation. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2-6m+8=0}.</li><li>Factorise it.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2, -4;-4, -2;-2 or -4;-4 or -2;-2 and -4;-4 and -2">Each root has the opposite sign to the number in its bracket. {m:(m-2)(m-4)=0} gives {m:m=2} and {m:m=4}. Check {m:m=4}: {m:16-24+8=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:m^2-6m+8=(m-2)(m-4)=0}, so {m:m=2} or {m:m=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:m^2-6m+8=0}</li><li><b>A1</b> for both roots, 2 and 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The exponent 4 is a root, so the trial is {m:y=k x e^(4x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The left side is {m:k(2*4-6)e^(4x)}.</li><li>{m:2*4-6=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">You used {m:p+b=4-6=-2} in place of {m:2p+b=8-6=2}. The derivative of {m:x e^(4x)} gives {m:2p}, so {m:2k=10} and {m:k=5}, not {m:-2k=10}.</li>
+        <li data-if="10">You took {m:k} to be the right-hand side. The left side is {m:2k e^(4x)}, so {m:2k=10} and {m:k=5}, not 10.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y'=k(1+4x)e^(4x)} and {m:y''=k(8+16x)e^(4x)}. The left side is {m:k e^(4x)(8+16x-6-24x+8x)=2k e^(4x)}. So {m:2k=10} and {m:k=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y'=k(1+4x)e^(4x)} and {m:y''=k(8+16x)e^(4x)}</li><li><b>M1</b> for substituting and collecting, leaving {m:2k e^(4x)}</li><li><b>A1</b> for {m:k=5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The general solution is {m:y=A e^(2x)+B e^(4x)+5x e^(4x)}. Given that {m:y=1} and {m:frac(dy, dx)=11} when {m:x=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+B=1}.</li><li>{m:y'(0)=2A+4B+5}, using the product rule on {m:5x e^(4x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/2">You left out the {m:5e^(4x)} from the product rule, so {m:2A+4B=11} and {m:B=frac(9, 2)}. With it, {m:2A+4B+5=11}, so {m:A+2B=3} and {m:B=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2A+4B+5=11} gives {m:A+2B=3}. With {m:A+B=1}: {m:B=2} and {m:A=-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y'(0)=2A+4B+5}</li><li><b>A1</b> for {m:B=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:y=5x e^(4x)} satisfies the equation. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the product rule for {m:frac(dy, dx)} and again for {m:frac(d^2y, dx^2)}.</li><li>Substitute and collect the terms in {m:x}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=5(1+4x)e^(4x)} and {m:frac(d^2y, dx^2)=5(8+16x)e^(4x)}. The left side is {m:5e^(4x)[(8+16x)-6(1+4x)+8x]=5e^(4x)(2)=10e^(4x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=5(1+4x)e^(4x)}</li><li><b>M1</b> for {m:frac(d^2y, dx^2)=5(8+16x)e^(4x)}</li><li><b>A1</b> for substituting and showing that the left side is {m:10e^(4x)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>The equation {m:frac(d^2y, dx^2)+5 frac(dy, dx)+6y=52 sin 2x} is to be solved.</p>
+    <div class="q" data-answers="-5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] A particular integral has the form {m:y=P cos 2x+Q sin 2x}. Find {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>The cosine terms on the left are {m:2P+10Q}, and the sine terms are {m:2Q-10P}.</li><li>Match them with 0 and 52.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You left out the {m:5 frac(dy, dx)} term, so the cosine terms are {m:-4P+6P=2P=0} and {m:P=0}. With it, {m:2P+10Q=0} and {m:2Q-10P=52}, so {m:P=-5}.</li>
+        <li data-if="5">The sign is wrong. {m:2P+10Q=0} gives {m:P=-5Q}, and {m:2Q-10P=52} gives {m:52Q=52}, so {m:Q=1} and {m:P=-5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y'=-2P sin 2x+2Q cos 2x} and {m:y''=-4P cos 2x-4Q sin 2x}. The cosine terms: {m:-4P+10Q+6P=2P+10Q=0}. The sine terms: {m:-4Q-10P+6Q=2Q-10P=52}. So {m:P=-5Q} and {m:52Q=52}, giving {m:Q=1} and {m:P=-5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y'} and {m:y''}</li><li><b>M1</b> for {m:2P+10Q=0} and {m:2Q-10P=52}</li><li><b>A1</b> for {m:P=-5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:Q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:P=-5Q} from the cosine terms.</li><li>Put it into the sine terms: {m:2Q-10P=52}.</li></ol>
+      <ul class="wrong">
+        <li data-if="26">You left out the {m:5 frac(dy, dx)} term, so {m:2Q=52} and {m:Q=26}. With it, {m:2Q+50Q=52}, so {m:Q=1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2Q-10(-5Q)=52Q=52}, so {m:Q=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:P=-5Q} into {m:2Q-10P=52}</li><li><b>A1</b> for {m:Q=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The general solution is {m:y=A e^(-2x)+B e^(-3x)-5cos 2x+sin 2x}. Given that {m:y=0} and {m:frac(dy, dx)=-3} when {m:x=0}, find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+B-5=0}.</li><li>The derivative of {m:-5cos 2x+sin 2x} is {m:10 sin 2x+2cos 2x}, which is 2 at zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You left out the derivative of the particular integral, which is 2 at zero. Without it, {m:-2A-3B=-3} gives {m:A=12}. With it, {m:-2A-3B+2=-3}, so {m:2A+3B=5} and {m:A=10}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A+B=5} and {m:2A+3B=5}. Then {m:2A+3(5-A)=5}, so {m:-A=-10} and {m:A=10}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A+B=5} and {m:-2A-3B+2=-3}</li><li><b>A1</b> for {m:A=10}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that, for large {m:x}, the solution is close to a wave of amplitude {m:sqrt(26)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to {m:e^(-2x)} and {m:e^(-3x)} as {m:x} grows?</li><li>Write {m:-5cos 2x+sin 2x} as a single cosine, {m:R cos(2x-alpha)}.</li></ol>
+      <div class="solution">
+        <p>As {m:x} grows, {m:e^(-2x)} and {m:e^(-3x)} tend to 0, so {m:y} is close to {m:-5cos 2x+sin 2x}. This is {m:R cos(2x-alpha)} with {m:R=sqrt((-5)^2+1^2)=sqrt(26)}, so the amplitude is {m:sqrt(26)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the CF terms tending to 0</li><li><b>M1</b> for {m:R=sqrt((-5)^2+1^2)}</li><li><b>A1</b> for the amplitude {m:sqrt(26)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>The equation {m:frac(d^2y, dx^2)+6 frac(dy, dx)+9y=9x+15} is to be solved.</p>
+    <div class="q" data-answers="-3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The auxiliary equation has a repeated root. Find it. Type only the number.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+6m+9=0}.</li><li>It is a perfect square.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The sign is wrong. {m:(m+3)^2=0} means {m:m+3=0}, so {m:m=-3}. Check: {m:9-18+9=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:m^2+6m+9=(m+3)^2=0}, so {m:m=-3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:m^2+6m+9=0}</li><li><b>A1</b> for {m:m=-3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="x+1;1+x" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find a particular integral. Type it like <span class="typed">3x-1</span>.</p>
+      <ol class="ladder"><li>Try {m:y=p x+q}.</li><li>The left side is {m:6p+9(p x+q)=9p x+(6p+9q)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x+5/3;5/3+x">You left out the {m:6p} from the first derivative, so {m:9q=15} and {m:q=frac(5, 3)}. The constants give {m:6p+9q=15}, that is {m:6+9q=15}, so {m:q=1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:9p=9} gives {m:p=1}. {m:6+9q=15} gives {m:q=1}. So {m:y=x+1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the trial {m:y=p x+q} and the left side {m:9p x+(6p+9q)}</li><li><b>A1</b> for {m:p=1}</li><li><b>A1</b> for {m:q=1}, so {m:y=x+1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The general solution is {m:y=(A+B x)e^(-3x)+x+1}. Given that {m:y=4} and {m:frac(dy, dx)=-2} when {m:x=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+1=4}, so {m:A=3}.</li><li>{m:y'(0)=B-3A+1}, using the product rule and the derivative of {m:x+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You left out the derivative of the particular integral, which is 1. Without it, {m:B-9=-2} gives {m:B=7}. With it, {m:B-9+1=-2}, so {m:B=6}.</li>
+        <li data-if="-3">You took the derivative of the CF part as {m:B e^(-3x)}, leaving out the {m:-3A} from the exponential, so {m:B+1=-2} and {m:B=-3}. The product rule gives {m:B-3A=B-9}, so {m:B-9+1=-2} and {m:B=6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A=3}. {m:y'(0)=B-9+1=-2}, so {m:B=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y'(0)=B-3A+1}</li><li><b>A1</b> for {m:B=6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The solution is {m:y=(3+6x)e^(-3x)+x+1}. Show that {m:y-(x+1)} tends to 0 as {m:x} grows. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:y-(x+1)=(3+6x)e^(-3x)}.</li><li>An exponential shrinks faster than any power of {m:x} grows.</li></ol>
+      <div class="solution">
+        <p>{m:y-(x+1)=3e^(-3x)+6x e^(-3x)}. The first term tends to 0. The term {m:x e^(-3x)} also tends to 0, because the exponential decays faster than {m:x} grows. So the whole difference tends to 0.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:y-(x+1)=(3+6x)e^(-3x)}</li><li><b>M1</b> for saying that {m:x e^(-3x)} tends to 0, because the exponential decays faster than {m:x} grows</li><li><b>A1</b> for the conclusion</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the two parts add.</b> The equation is linear, so applying it to a sum applies it to each part. The complementary function gives zero, and the particular integral gives {m:f(x)}.</li>
+      <li><b>Why every solution is covered.</b> If {m:y} and {m:y_p} both solve the full equation, their difference solves the equation with zero on the right, so the difference is a complementary function. The general solution has no gaps.</li>
+      <li><b>Why the trial is the same family as the right-hand side.</b> Differentiating a polynomial, an exponential, or a sine and cosine pair gives something of the same family. So the left side stays inside that family, and comparing coefficients can balance it.</li>
+      <li><b>Why a sine needs a cosine.</b> A sine differentiates to a cosine and a cosine to a sine. A trial with only one of them leaves the other on the left with nothing to cancel it.</li>
+      <li><b>Why multiply by {m:x} when the trial is in the CF.</b> A term in the CF makes the left side zero, so it cannot produce a right-hand side that is not zero. Multiplying by {m:x} makes a new function. The product rule then leaves a term that is not zero, {m:k(2a p+b)e^(p x)}, and this is what matches the right-hand side. For a repeated root that term is zero again, so a second factor {m:x} is needed.</li>
+      <li><b>Why the starting values need the whole solution.</b> They are facts about the one function {m:y}, which is the CF plus the PI. The two constants are chosen so that the sum, and not the CF alone, has the right value and slope at {m:x=0}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using a sine alone for a sine on the right (or a cosine alone). The trial needs both, {m:P cos w x+Q sin w x}.</li>
+      <li>Leaving out the lower powers in a polynomial trial, such as {m:p x} for {m:f(x)=2x}, which has no constant term to cancel the constant the derivative makes.</li>
+      <li>Not checking the roots first, and so using a trial that is already in the complementary function. It gives zero on the left.</li>
+      <li>Multiplying by {m:x} once for a repeated root. Both {m:e^(m x)} and {m:x e^(m x)} are used up, so the factor is {m:x^2}.</li>
+      <li>Losing a sign when comparing coefficients, especially for a negative coefficient on {m:y} or a negative exponent.</li>
+      <li>Finding {m:A} and {m:B} from the complementary function alone, then adding the particular integral. The starting values apply to the whole solution.</li>
+      <li>Forgetting that the PI has a derivative too, or forgetting the product rule when the PI has a factor {m:x}.</li>
+      <li>Putting arbitrary constants into the particular integral, or leaving the particular integral out of the general solution.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="second-order-particular">
+      <li><label><input type="checkbox"> write the general solution as the complementary function plus a particular integral, and say why the two parts add</label></li>
+      <li><label><input type="checkbox"> choose and use a trial for a polynomial right-hand side, with every power present, and compare coefficients</label></li>
+      <li><label><input type="checkbox"> choose and use a trial for an exponential right-hand side, and for a sine or cosine (both terms)</label></li>
+      <li><label><input type="checkbox"> add trials for a right-hand side made of several parts</label></li>
+      <li><label><input type="checkbox"> spot a trial that is in the complementary function, and multiply by {m:x} (or {m:x^2} for a repeated root)</label></li>
+      <li><label><input type="checkbox"> find {m:A} and {m:B} from starting values using the whole solution, including the product rule where it is needed</label></li>
+      <li><label><input type="checkbox"> work backwards from a function to the right-hand side it is a solution for, and prove a claimed particular integral</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
