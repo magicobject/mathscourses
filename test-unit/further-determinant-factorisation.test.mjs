@@ -182,7 +182,7 @@ number('Find {m:dmat(1, 1, 1; 2, 3, 5; 4, 9, 25)}', det3([[1, 1, 1], [2, 3, 5], 
 // lesson 5
 formula('dmat(x, 5, 5; 5, x, 5; 5, 5, x)', withLetters((v) => [[v.x, 5, 5], [5, v.x, 5], [5, 5, v.x]]), { '(x+5)(x-5)^2': (v) => (v.x + 5) * (v.x - 5) ** 2, '(x+10)(x-5)': (v) => (v.x + 10) * (v.x - 5) });
 list('Solve {m:dmat(5-x, 2, 2', integerRootsOf((x) => det3([[5 - x, 2, 2], [2, 5 - x, 2], [2, 2, 5 - x]])), { '2, -4': [2, -4] });
-list('dmat(x, 1, 1; 1, x, 1; 1, 1, x)} zero', integerRootsOf((x) => det3([[x, 1, 1], [1, x, 1], [1, 1, x]])), { '1, 2': [1, 2] });
+list('dmat(x, 7, 7; 7, x, 7; 7, 7, x)} zero', integerRootsOf((x) => det3([[x, 7, 7], [7, x, 7], [7, 7, x]])), { '7, 14': [7, 14] });
 formula('dmat(a+3, a, a', withLetters((v) => [[v.a + 3, v.a, v.a], [v.a, v.a + 3, v.a], [v.a, v.a, v.a + 3]]), { '9(a+1)': (v) => 9 * (v.a + 1) });
 number('Find {m:dmat(2, 5, 9; 4, 25, 81; 1, 1, 1)}', det3([[2, 5, 9], [4, 25, 81], [1, 1, 1]]), { '-84': -(5 - 2) * (9 - 2) * (9 - 5) });
 // flip it
@@ -194,7 +194,7 @@ list('make the determinant equal to 6', integerRootsOf((c) => det3([[1, 1, 1], [
 // mixed review
 number('Find {m:dmat(2, 1, 3; 0, 4, 1; 0, 0, 5)}', det3([[2, 1, 3], [0, 4, 1], [0, 0, 5]]), { 11: 2 + 4 + 5 });
 number('after rows 1 and 2 are swapped', -det3([[3, 1, 2], [1, 0, 4], [2, 5, 1]]), { '-43': det3([[3, 1, 2], [1, 0, 4], [2, 5, 1]]) });
-number('What is the determinant of {m:2A}', det3(scaleAll(diagonalMatrix(5, 1, 1), 2)), { 10: 2 * 5 });
+number('What is the determinant of {m:3A}', det3(scaleAll(diagonalMatrix(3, 1, 1), 3)), { 9: 3 * 3 });
 formula('dmat(x+1, 2, 2; 2, x+1, 2; 2, 2, x+1)', withLetters((v) => [[v.x + 1, 2, 2], [2, v.x + 1, 2], [2, 2, v.x + 1]]), { '(x+4)(x-2)^2': (v) => (v.x + 4) * (v.x - 2) ** 2 });
 list('dmat(1, x, x^2; 1, 6, 36; 1, 7, 49)', integerRootsOf((x) => det3([[1, x, x * x], [1, 6, 36], [1, 7, 49]])), { '-6, -7': [-6, -7] });
 number('Find {m:dmat(1, 1, 1; 2, 3, 6; 4, 9, 36)}', det3([[1, 1, 1], [2, 3, 6], [4, 9, 36]]), { '-12': (2 - 3) * (2 - 6) * (3 - 6) });
@@ -210,25 +210,17 @@ const BASIC = (v) => [[1, 1, 1], [v.a, v.b, v.c], [v.a ** 2, v.b ** 2, v.c ** 2]
 formula('so that {m:D=p*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}', (v) => det3(POWERS(v)) / det3(BASIC(v)), { 'a+b+c': (v) => v.a + v.b + v.c });
 formula('Fully factorise {m:D}. Type it like TYPED', withLetters(POWERS), { '(b-a)(c-a)(c-b)': (v) => (v.b - v.a) * (v.c - v.a) * (v.c - v.b), 'abc(a-b)(a-c)(b-c)': (v) => v.a * v.b * v.c * (v.a - v.b) * (v.a - v.c) * (v.b - v.c) });
 number('Find {m:D} when {m:a=1}, {m:b=2} and {m:c=4}', det3(POWERS({ a: 1, b: 2, c: 4 })), { 6: (2 - 1) * (4 - 1) * (4 - 2) });
-const SYMMETRIC_TWO = (v) => [[v.x, 2, 2], [2, v.x, 2], [2, 2, v.x]];
-formula('Find {m:p}. Type it like TYPED', (v) => SYMMETRIC_TWO(v).reduce((total, row) => total + row[0], 0), { 'x+2': (v) => v.x + 2 });
-formula('Hence fully factorise {m:D}. Type it like TYPED', withLetters(SYMMETRIC_TWO), { '(x+4)(x+2)^2': (v) => (v.x + 4) * (v.x + 2) ** 2 });
-list('Solve {m:D=0}', integerRootsOf((x) => det3(SYMMETRIC_TWO({ x }))), { '4, -2': [4, -2] });
-const PRODUCTS = (v) => [[1, 1, 1], [v.a, v.b, v.c], [v.b * v.c, v.c * v.a, v.a * v.b]];
-formula('By what is the determinant multiplied', (v) => det3(PRODUCTS(v).map((row) => [row[0] * v.a, row[1] * v.b, row[2] * v.c])) / det3(PRODUCTS(v)), { 'a+b+c': (v) => v.a + v.b + v.c });
-number('How many swaps of two rows are needed', (() => {
-  // the rows are now (a, b, c), (a^2, ...), (1, 1, 1) and must become (1, 1, 1), (a, b, c), (a^2, ...): count the swaps of a sorting
-  const current = ['a', 'a2', 'one'];
-  const wanted = ['one', 'a', 'a2'];
-  const order = [...current];
-  let swaps = 0;
-  for (let place = 0; place < wanted.length; place += 1) {
-    const at = order.indexOf(wanted[place]);
-    if (at !== place) { [order[place], order[at]] = [order[at], order[place]]; swaps += 1; }
-  }
-  return swaps;
-})(), { 1: 1 });
-formula('Hence fully factorise {m:D}. Type it like TYPED', withLetters(PRODUCTS), { '-(b-a)(c-a)(c-b)': (v) => -(v.b - v.a) * (v.c - v.a) * (v.c - v.b), '(b-a)(c-a)': (v) => (v.b - v.a) * (v.c - v.a) });
+const SYMMETRIC_SIX = (v) => [[v.x, 6, 6], [6, v.x, 6], [6, 6, v.x]];
+formula('Find {m:p}. Type it like TYPED', (v) => SYMMETRIC_SIX(v).reduce((total, row) => total + row[0], 0), { 'x+6': (v) => v.x + 6 });
+formula('Hence fully factorise {m:D}. Type it like TYPED', withLetters(SYMMETRIC_SIX), { '(x+12)(x+6)^2': (v) => (v.x + 12) * (v.x + 6) ** 2 });
+list('Solve {m:D=0}', integerRootsOf((x) => det3(SYMMETRIC_SIX({ x }))), { '12, -6': [12, -6] });
+// exam question 4: D has rows (1, 1, 1), (a^2, b^2, c^2), (2a, 2b, 2c)
+const TWICE = (v) => [[1, 1, 1], [v.a ** 2, v.b ** 2, v.c ** 2], [2 * v.a, 2 * v.b, 2 * v.c]];
+const ROW_THREE_OUT = (v) => [[1, 1, 1], [v.a ** 2, v.b ** 2, v.c ** 2], [v.a, v.b, v.c]];
+const constantRatio = (top, bottom) => { const ratios = LETTER_SETS.map((v) => det3(top(v)) / det3(bottom(v))); assert.ok(ratios.every((ratio) => close(ratio, ratios[0])), 'the ratio is the same for every choice of the letters'); return ratios[0]; };
+number('Find {m:p}. Type only the number', constantRatio(TWICE, ROW_THREE_OUT), { 8: 2 ** 3 });
+number('Find {m:q}. Type only the number', constantRatio(ROW_THREE_OUT, BASIC), { 1: 1 });
+formula('Hence fully factorise {m:D}. Type it like TYPED', withLetters(TWICE), { '2(b-a)(c-a)(c-b)': (v) => 2 * (v.b - v.a) * (v.c - v.a) * (v.c - v.b), '-(b-a)(c-a)(c-b)': (v) => -(v.b - v.a) * (v.c - v.a) * (v.c - v.b) });
 
 // ---- every multiple-choice claim, in the order the page lists the options (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -285,7 +277,7 @@ mc('Ana says', [det3([[2, 4, 2], [4, 2, 6], [2, 6, 4]]) === 8 * det3([[1, 2, 1],
 mc('Ben says', [det3([[0, 1, 2], [1, 3, 4], [2, 0, 1]]) === -5 && det3([[1, 3, 4], [0, 1, 2], [2, 0, 1]]) === 5, null, null]);
 mc('Cleo says', [det3([[1, 2, 3], [2, 7, 4], [1, 0, 5]]) === 2 && det3([[1, 2, 3], [0, 6, -4], [1, 0, 5]]) === 4 && det3(addMultiple(scaleRow([[1, 2, 3], [2, 7, 4], [1, 0, 5]], 1, 2), 1, 0, -4)) === 4, null, null]);
 mc('Dan says', [LETTER_SETS.every((v) => close(det3(BASIC(v)), (v.b - v.a) * (v.c - v.a) * (v.c - v.b))), null, null]);
-mc('Eve says', [close(det3([[3, 1, 1], [1, 3, 1], [1, 1, 3]]), 4 * 5) && close(det3([[3, 1, 1], [1, 3, 1], [1, 1, 3]]), 20) && !close(2 * 5, 20), null, null]);
+mc('Eve says', [sameFunction(withLetters((v) => [[v.x + 2, 1, 1], [1, v.x + 2, 1], [1, 1, v.x + 2]]), (v) => (v.x + 1) ** 2 * (v.x + 4)), sameFunction(withLetters((v) => [[v.x + 2, 1, 1], [1, v.x + 2, 1], [1, 1, v.x + 2]]), (v) => (v.x + 1) * (v.x + 3)), sameFunction(withLetters((v) => [[v.x + 2, 1, 1], [1, v.x + 2, 1], [1, 1, v.x + 2]]), (v) => (v.x + 1) * (v.x + 4) ** 2)]);
 mc('Which row operation leaves the value of a determinant unchanged?', (() => {
   const unchanged = (apply) => close(det3(apply(BASE_ROWS)), SAMPLE);
   return [unchanged((m) => addMultiple(m, 1, 0, -3)), unchanged((m) => addMultiple(scaleRow(m, 1, 3), 1, 0, -1)), unchanged((m) => swapRows(m, 0, 1))];
@@ -442,11 +434,12 @@ test('every exam-style show-that part is true', () => {
   for (const v of LETTER_SETS) assert.ok(close(det3(scaleRow(M_EXAM(v), 1, 2)), 2 * v.k - 10));
   // Q2(d): for a, b, c = n-1, n, n+1 the determinant is 2n(n-1)(n+1)
   for (const n of [-3, 2, 5, 10.5]) assert.ok(close(det3(POWERS({ a: n - 1, b: n, c: n + 1 })), 2 * n * (n - 1) * (n + 1)));
-  // Q3(d): for x > 2 each factor is positive
-  for (const x of [2.01, 3, 10, 100]) assert.ok(det3(SYMMETRIC_TWO({ x })) > 0 && x + 4 > 6 && (x - 2) > 0);
-  // Q4(d): D is zero exactly when two of a, b, c are equal
+  // Q3(d): for x > 6 each factor is positive
+  for (const x of [6.01, 7, 10, 100]) assert.ok(det3(SYMMETRIC_SIX({ x })) > 0 && x + 12 > 18 && (x - 6) > 0);
+  // Q4(d): D is zero exactly when two of a, b, c are equal, and its value is -2(b-a)(c-a)(c-b)
   for (const [a, b, c] of [[1, 1, 3], [2, 5, 2], [4, 7, 7], [1, 2, 3], [-1, 4, 6]]) {
-    const value = det3(PRODUCTS({ a, b, c }));
+    const value = det3(TWICE({ a, b, c }));
+    assert.equal(value + 0, -2 * (b - a) * (c - a) * (c - b) + 0);
     assert.equal(value === 0, a === b || a === c || b === c, `a, b, c = ${a}, ${b}, ${c}`);
   }
 });
@@ -636,4 +629,33 @@ test('the page builds on determinants and nothing else, and the topic row is in 
   assert.match(SOURCE, /\{fig:determinant-factorisation-before\}/);
   assert.match(SOURCE, /\{fig:determinant-factorisation-after\}/);
   assert.match(SOURCE, /data-checklist="determinant-factorisation"/);
+});
+
+// ---- no two worked examples or questions are about the same determinant ----
+// Each worked example is identified by the problem it sets and each question by its text; the determinants written as dmat(...) in
+// them are compared with the spaces taken out. The same determinant may appear twice only where the page means it to, and every
+// such reuse is listed here with the reason.
+const DELIBERATE_REUSE = {
+  // the Vandermonde result is quoted in many questions as the fact to use: it is given, not asked
+  'dmat(1,1,1;a,b,c;a^2,b^2,c^2)': 'the result of section 4, quoted as a given in several questions',
+  // the cyclic determinant is worked in section 5, and a later question gives the result and asks for a number
+  'dmat(a,b,c;b,c,a;c,a,b)': 'section 5 worked example, then quoted as a given in a mixed-review question',
+  'dmat(1,1,1;a,b,c;a^3,b^3,c^3)': 'section 4 worked example, then quoted as a given in a mixed-review question',
+  // exam question 4, parts (a) and (b), work on the same determinant in two steps
+  'dmat(1,1,1;a^2,b^2,c^2;a,b,c)': 'exam question 4, parts (a) and (b)',
+};
+test('no two worked examples or questions are about the same determinant, except where listed', () => {
+  const items = [
+    ...[...SOURCE.matchAll(/<div class="worked[^"]*">\s*<h3>([^<]*)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map((found) => ({ label: `worked example: ${found[1]}`, text: found[2] })),
+    ...QUESTIONS.map((question) => ({ label: `question: ${readableText(question).slice(0, 60)}`, text: question.text })),
+  ];
+  const seenIn = new Map();
+  for (const item of items) {
+    const forms = new Set([...item.text.matchAll(/dmat\(([^()]*)\)/g)].map((found) => found[1].replace(/\s+/g, '')));
+    for (const form of forms) seenIn.set(form, [...(seenIn.get(form) ?? []), item.label]);
+  }
+  const repeats = [...seenIn].filter(([, labels]) => labels.length > 1).map(([form, labels]) => ({ form: `dmat(${form})`, labels }));
+  const unlisted = repeats.filter(({ form }) => !(form in DELIBERATE_REUSE));
+  assert.deepEqual(unlisted, [], 'a determinant is used twice without being listed as deliberate');
+  for (const form of Object.keys(DELIBERATE_REUSE)) assert.ok(repeats.some((repeat) => repeat.form === form), `${form} is listed as deliberate reuse but is not reused`);
 });

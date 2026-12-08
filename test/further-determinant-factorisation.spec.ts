@@ -26,7 +26,7 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
 
 // the factorising question has the key (x+10)(x-5)^2; the pair question has the keys "3, 9" and "3 or 9"; the number question has the key 84;
 // "best first step" is a multiple-choice question
-const FACTORISE_QUESTION = '.q[data-mode="exact"][data-answers="(x+10)(x-5)^2"]';
+const FACTORISE_QUESTION = '.q[data-mode="exact"][data-answers="(x+10)(x-5)^2;(x+10)(x-5)(x-5)"]';
 const PAIR_QUESTION = '.q[data-answers="3, 9;3 or 9"]';
 const NUMBER_QUESTION = '.q[data-answers="84"]';
 const CHOICE_QUESTION = '.q[data-type="mc"]';
