@@ -204,6 +204,7 @@ const SAYS = {
   reversed: /wrong way round/,
   mirror: /mirror image/,
   multipliedModuli: /multiplied the moduli/,
+  clockwise: /clockwise/,
   anything: /./,
 };
 const slip = (value, name, theta, r) => ({ value, name, theta, r });
@@ -503,6 +504,59 @@ test('the last mixed questions and the exam parts are worked out from the number
   complexCase('(f) [3 marks] {m:z} has modulus 6', fromPolar(6, -2 * PI / 3), [{ value: '-3+3sqrt(3)i', z: c(-3, 3 * SQRT3) }, { value: '3-3sqrt(3)i', z: c(3, -3 * SQRT3) }]);
 });
 
+test('exam questions 3 and 4 are worked out again from the numbers, and each slip is the value its mistake gives', () => {
+  // ---- question 3: the modulus of a quotient, and w divided by its conjugate ----
+  const numerator = c(3, 4);
+  const denominator = c(5, -12);
+  const quotient = div(numerator, denominator);
+  assert.ok(near(polar(quotient).r, polar(numerator).r / polar(denominator).r), 'the modulus of a quotient is the quotient of the moduli');
+  polarCase('(a) [2 marks] {m:z=frac(3+4i, 5-12i)}', quotient, [rt('13/5', 'anything', polar(denominator).r / polar(numerator).r), rt('7/17', 'anything', (numerator.re + numerator.im) / (denominator.re + Math.abs(denominator.im)))]);
+  // (b): for any w = r(cos t + i sin t), w over its conjugate has modulus 1 and argument 2t, up to whole turns
+  for (const modulus of [0.5, 2, 7]) {
+    for (const angle of [-3, -1.2, 0.4, 1.9, 3]) {
+      const w = fromPolar(modulus, angle);
+      const ratio = div(w, conj(w));
+      assert.ok(near(polar(ratio).r, 1), `the modulus at r = ${modulus}, theta = ${angle}`);
+      assert.ok(turnsApart(polar(ratio).theta, 2 * angle) < 1e-9, `the argument at r = ${modulus}, theta = ${angle}`);
+      assert.ok(turnsApart(polar(conj(w)).theta, -angle) < 1e-9, 'the conjugate has argument minus theta');
+    }
+  }
+  const w3 = c(-3, 3);
+  const ratio3 = div(w3, conj(w3));
+  assert.ok(same(ratio3, c(0, -1)), 'w over its conjugate is -i');
+  assert.ok(near(polar(w3).theta, 3 * PI / 4), 'the argument of w is 3 pi over 4, in the second quarter');
+  polarCase('(c) [3 marks] {m:w=-3+3i}', ratio3, [rt('(1, 3pi/2)', 'turn', 1, 3 * PI / 2), rt('(1, pi/2)', 'acute', 1, 2 * acute(w3))]);
+  numberCase('{m:frac(w, w^("*"))=k i}', ratio3.im, [-ratio3.im]);
+  assert.ok(near(ratio3.re, 0), 'the number is purely imaginary, so k i is all there is');
+
+  // ---- question 4: an unknown that fixes an argument, a turn through pi over 3, an equilateral triangle and a rhombus ----
+  /** The a for which the argument of (real part, imaginary part) is pi over 4: found by halving the interval where it crosses. */
+  const solveForA = (parts) => {
+    let [low, high] = [0.6, 40];
+    const gap = (a) => { const [re, im] = parts(a); return Math.atan2(im, re) - PI / 4; };
+    assert.ok(gap(low) > 0 && gap(high) < 0, 'the argument crosses pi over 4 once on the interval');
+    for (let step = 0; step < 200; step += 1) { const middle = (low + high) / 2; if (gap(middle) > 0) low = middle; else high = middle; }
+    return (low + high) / 2;
+  };
+  const productParts = (a) => { const product = mul(c(a, 1), c(2, 1)); return [product.re, product.im]; };
+  const solvedA = solveForA(productParts);
+  assert.ok(near(solvedA, 3), 'a is 3');
+  // the slips: i squared taken as +1 (real part 2a + 1), and the i squared term left out (real part 2a)
+  numberCase('{m:a} is a real number and', solvedA, [solveForA((a) => [productParts(a)[0] + 2, productParts(a)[1]]), solveForA((a) => [productParts(a)[0] + 1, productParts(a)[1]])]);
+  const pointA = c(0, 4);
+  const pointB = mul(pointA, fromPolar(1, PI / 3));
+  assert.ok(same(pointB, c(-2 * SQRT3, 2)), 'B is 4i turned through pi over 3');
+  complexCase('(b) [2 marks] The point', pointB, [{ value: '2sqrt(3)+2i', z: mul(pointA, fromPolar(1, -PI / 3)), name: 'clockwise' }, { value: '-2+2sqrt(3)i', z: mul(pointA, c(Math.sin(PI / 3), Math.cos(PI / 3))), name: 'cosSwap' }]);
+  assert.ok(near(polar(pointB).theta, PI / 2 + PI / 3), 'B has argument 5 pi over 6, which is in the second quarter');
+  const sides = [polar(pointA).r, polar(pointB).r, polar(sub(pointB, pointA)).r];
+  for (const side of sides) assert.ok(near(side, 4), `a side of the triangle is ${side}`);
+  const fourth = add(pointA, pointB);
+  assert.ok(same(fourth, c(-2 * SQRT3, 6)), 'C is -2 root 3 + 6i');
+  assert.ok(near(polar(sub(fourth, pointA)).r, polar(pointB).r) && near(polar(sub(fourth, pointB)).r, polar(pointA).r), 'OACB is a parallelogram with two sides of length 4: a rhombus');
+  polarCase('(d) [2 marks] The points', fourth, [rt('8', 'addModuli', polar(pointA).r + polar(pointB).r), rt('4', 'anything', polar(sub(pointB, pointA)).r)]);
+  assert.ok(near(polar(fourth).r, 4 * SQRT3), 'the diagonal is 4 root 3');
+});
+
 test('the spot-the-mistake claims are true, and the corrected answers are right', () => {
   // Ben: -1 - i has argument -3pi/4, not pi/4
   assert.ok(near(Math.atan((-1) / (-1)), PI / 4) && near(polar(c(-1, -1)).theta, -3 * PI / 4));
@@ -549,9 +603,16 @@ test('the multiple-choice figure questions point at the right labelled point', (
 test('the exam parts carry the right marks, and the written part has a mark scheme that adds up', () => {
   const exam = SOURCE.slice(SOURCE.indexOf('exam-section'));
   const questions = QUESTIONS.filter((question) => question.marks !== undefined);
-  assert.ok(questions.length >= 12, 'twelve exam parts');
+  assert.ok(questions.length >= 20, 'twenty exam parts');
   const total = questions.reduce((sum, question) => sum + question.marks, 0);
-  assert.equal(total, 32, 'the exam is out of 32 marks');
+  assert.equal(total, 52, 'the exam is out of 52 marks');
+  // a question is its parts from "(a)" up to the next "(a)": the first two are long, the two added on 8 Dec 2026 are 10 marks each
+  const marksPerQuestion = [];
+  for (const question of questions) {
+    if (plain(question.text).startsWith('(a)')) marksPerQuestion.push(0);
+    marksPerQuestion[marksPerQuestion.length - 1] += question.marks;
+  }
+  assert.deepEqual(marksPerQuestion, [17, 15, 10, 10], 'four exam questions');
   for (const question of questions) {
     const schemeLines = (question.block.match(/<ul class="markscheme">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) ?? []).length;
     assert.equal(schemeLines, question.marks, `a mark scheme line for each of the ${question.marks} marks`);
