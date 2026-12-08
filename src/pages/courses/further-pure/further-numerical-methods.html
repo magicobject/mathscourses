@@ -44,9 +44,9 @@
     </div>
     <div class="q" data-answers="8.155" data-mode="value">
       <p class="qtext">{m:frac(dy, dx)=2y} and {m:y=3} when {m:x=0}. Find {m:y} when {m:x=0.5}, to 3 decimal places.</p>
-      <ol class="ladder"><li>Separate the variables: {m:frac(1, y) dy=2 dx}.</li><li>Integrating gives {m:ln y=2x+c}, so {m:y=A e^(2x)}. Use {m:y=3} at {m:x=0} to find {m:A}.</li></ol>
-      <ul class="wrong"><li data-if="4.946">You left the 2 out of the power. The solution is {m:y=3e^(2x)}, so at {m:x=0.5} it is {m:3e^1=8.155}, not {m:3e^(0.5)=4.946}.</li><li data-if="4.718">You added the starting value instead of multiplying by it. The solution is {m:y=A e^(2x)} with {m:A=3}, so {m:y=3e=8.155}, not {m:e+2=4.718}.</li></ul>
-      <div class="solution"><p>{m:y=A e^(2x)}, and {m:y=3} at {m:x=0} gives {m:A=3}. At {m:x=0.5}, {m:y=3e^1=8.155}.</p></div>
+      <ol class="ladder"><li>Separate the variables: {m:frac(1, y) dy=2 dx}.</li><li>Integrating gives {m:ln y=2x+C}, so {m:y=C e^(2x)}. Use {m:y=3} at {m:x=0} to find {m:C}.</li></ol>
+      <ul class="wrong"><li data-if="4.946">You left the 2 out of the power. The solution is {m:y=3e^(2x)}, so at {m:x=0.5} it is {m:3e^1=8.155}, not {m:3e^(0.5)=4.946}.</li><li data-if="5.718">You added the starting value instead of multiplying by it. The solution is {m:y=C e^(2x)} with {m:C=3}, so {m:y=3e=8.155}, not {m:e+3=5.718}.</li></ul>
+      <div class="solution"><p>{m:y=C e^(2x)}, and {m:y=3} at {m:x=0} gives {m:C=3}. At {m:x=0.5}, {m:y=3e^1=8.155}.</p></div>
     </div>
     <div class="q" data-answers="9.2" data-mode="value">
       <p class="qtext">{m:f(x, y)=x+y^2}. Find {m:f(0.2, 3)}. Type only the number.</p>
@@ -123,7 +123,7 @@
       <ol class="steps">
         <li>For the mid-ordinate rule, {m:h=1} and the middles are {m:0.5} and {m:1.5}, so {m:M=1*(0.125+3.375)=3.5}. The error is {m:3.5-4=-0.5}, so the estimate is too small.</li>
         <li>For the trapezium rule, {m:T=frac(1, 2)(0+8+2*1)=5}. The error is {m:5-4=1}, so the estimate is too big.</li>
-        <li>The exact value lies between the two. The trapezium error, {m:+1}, is twice the size of the mid-ordinate error, {m:-0.5}, and opposite in sign. That is no accident: the proof is in the Prove it set.</li>
+        <li>The exact value lies between the two. For a cubic, the trapezium error, {m:+1}, is exactly twice the size of the mid-ordinate error, {m:-0.5}, and opposite in sign. That is no accident: the proof is in the Prove it set.</li>
         <li>The percentage error of the mid-ordinate estimate is {m:frac(0.5, 4)*100=12.5} per cent.</li>
       </ol>
     </div>
@@ -160,7 +160,7 @@
       <p class="qtext">Use the mid-ordinate rule with 4 strips to estimate {m:int(0, 2) sqrt(1+x^3) dx}. Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>{m:h=0.5}. The middles are {m:0.25}, {m:0.75}, {m:1.25} and {m:1.75}.</li><li>Add the four values of {m:sqrt(1+x^3)} and multiply by {m:h}.</li></ol>
       <ul class="wrong"><li data-if="6.440">You added the four mid-ordinates and stopped. The sum is {m:6.440}, and it must be multiplied by {m:h=0.5}, giving 3.220.</li></ul>
-      <div class="solution"><p>The mid-ordinates are {m:1.0078}, {m:1.1927}, {m:1.7133} and {m:2.4939}. Their sum is {m:6.440}, and {m:M=0.5*6.440=3.220}.</p></div>
+      <div class="solution"><p>The mid-ordinates are {m:1.0078}, {m:1.1924}, {m:1.7185} and {m:2.5218}. Their sum is {m:6.4405}, and {m:M=0.5*6.4405=3.220}.</p></div>
     </div>
     <div class="q" data-answers="2.4" data-mode="value">
       <p class="qtext">The mid-ordinate rule with 4 strips of width {m:h=0.5} gives {m:4.1}. Three of the mid-ordinates are {m:2.3}, {m:2.1} and {m:1.4}. Find the fourth, {m:p}. Type only the number.</p>
@@ -168,11 +168,11 @@
       <ul class="wrong"><li data-if="-1.7">You subtracted without dividing by {m:h}. The sum of the mid-ordinates is {m:frac(4.1, 0.5)=8.2}, so {m:p=8.2-5.8=2.4}, not {m:4.1-5.8=-1.7}.</li></ul>
       <div class="solution"><p>{m:0.5(2.3+2.1+1.4+p)=4.1}, so {m:5.8+p=8.2} and {m:p=2.4}.</p></div>
     </div>
-    <div class="q" data-answers="12.5" data-mode="value">
-      <p class="qtext">A mid-ordinate estimate of 3.5 is made for an integral whose exact value is 4. Find the percentage error as a positive number, to 1 decimal place.</p>
-      <ol class="ladder"><li>The error is the difference, {m:0.5}.</li><li>A percentage error compares the error with the exact value.</li></ol>
-      <ul class="wrong"><li data-if="14.3">You compared the error with the estimate, {m:frac(0.5, 3.5)*100=14.3}. A percentage error is a fraction of the exact value: {m:frac(0.5, 4)*100=12.5}.</li></ul>
-      <div class="solution"><p>{m:frac(4-3.5, 4)*100=12.5} per cent.</p></div>
+    <div class="q" data-answers="10.0" data-mode="value">
+      <p class="qtext">A mid-ordinate estimate of 5.4 is made for an integral whose exact value is 6. Find the percentage error as a positive number, to 1 decimal place.</p>
+      <ol class="ladder"><li>The error is the difference, {m:0.6}.</li><li>A percentage error compares the error with the exact value.</li></ol>
+      <ul class="wrong"><li data-if="11.1">You compared the error with the estimate, {m:frac(0.6, 5.4)*100=11.1}. A percentage error is a fraction of the exact value: {m:frac(0.6, 6)*100=10}.</li></ul>
+      <div class="solution"><p>{m:frac(6-5.4, 6)*100=10} per cent.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">How many mid-ordinates are used by the mid-ordinate rule with strips of width {m:0.25} on an interval from 1 to 3? Type only the number.</p>
@@ -184,8 +184,8 @@
       <p class="qtext">The curve {m:y=frac(1, x)} bends upwards. What does the mid-ordinate rule give for {m:int(1, 3) frac(1, x) dx}?</p>
       <ul class="options">
         <li data-correct>An under-estimate</li>
-        <li data-why="A rectangle does not always stick out. For a curve that bends upwards, the curve rises above the flat upper edge near both ends of the strip, so the rectangle misses more than it gains.">An over-estimate, because every rectangle sticks out above the curve</li>
-        <li data-why="The middle balances the two ends only for a straight line. A curve that bends upwards is above the flat upper edge by more at the ends, so the estimate is too small.">The exact value, because the middle of a strip balances its two ends</li>
+        <li data-why="A rectangle does not always stick out. On each strip the curve is above the flat upper edge on the left of the middle and below it on the right, and for a curve that bends upwards the part above is the bigger, so the rectangle misses more than it gains.">An over-estimate, because every rectangle sticks out above the curve</li>
+        <li data-why="The middle balances the two ends only for a straight line. For a curve that bends upwards the curve is above the flat upper edge by more on one side than it is below on the other, so the estimate is too small.">The exact value, because the middle of a strip balances its two ends</li>
       </ul>
       <ol class="ladder"><li>Look at the figure: where is the curve above the upper edge of a rectangle, and where below?</li><li>Compare the answer for {m:ln 3=1.0986} with the worked example.</li></ol>
       <div class="solution"><p>The estimate was {m:1.090}, and the exact value is {m:1.099}. For a curve that bends upwards, the mid-ordinate rule is an under-estimate.</p></div>
@@ -270,11 +270,11 @@
       <h3>Now you finish it</h3>
       <p>Use Simpson&rsquo;s rule with 4 strips to estimate {m:int(0, 4) sqrt(x) dx}.</p>
       <ol class="steps">
-        <li>{m:h=}<span class="blank" data-answers="1">___</span>. The ordinates at {m:x=0, 1, 2, 3, 4} are {m:0.0000}, {m:1.0000}, {m:1.4142}, {m:1.7321}, {m:2.0000}.</li>
+        <li>{m:h=}<span class="blank" data-answers="1">___</span>. The ordinates at {m:x=0, 1, 2, 3, 4} are {m:0}, {m:1}, {m:1.41421}, {m:1.73205}, {m:2}.</li>
         <li>The ordinates {m:y_1} and {m:y_3} are multiplied by <span class="blank" data-answers="4">___</span>, and {m:y_2} is multiplied by 2.</li>
         <li>Add the first and last, then the two groups. Multiply the total by {m:frac(h, 3)}.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The first and last: {m:0+2=2}. The odd positions: {m:4(1+1.7321)=10.9284}. The even position: {m:2*1.4142=2.8284}. The total is {m:15.7568}, and {m:S=frac(1, 3)*15.7568=5.2522}. The exact value is {m:frac(16, 3)=5.3333}: the curve is steep at 0, which makes the estimate less good.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>The first and last: {m:0+2=2}. The odd positions: {m:4(1+1.73205)=10.9282}. The even position: {m:2*1.41421=2.8284}. The total is {m:15.7566}, and {m:S=frac(1, 3)*15.7566=5.2522}. The exact value is {m:frac(16, 3)=5.3333}: the curve is steep at 0, which makes the estimate less good.</p></details>
     </div>
   </div>
 </section>
@@ -295,11 +295,11 @@
       <ul class="wrong"><li data-if="3.267">You swapped the multipliers, giving 2 to the odd positions and 4 to the middle ordinate. The 4s belong to {m:1.9} and {m:2.0}: {m:frac(0.5, 3)(2.6+4*3.9+2*2.3)=3.8}, not 3.267.</li></ul>
       <div class="solution"><p>The bracket is {m:1.2+1.4+4(1.9+2.0)+2*2.3=22.8}, so the estimate is {m:frac(0.5, 3)*22.8=3.8}.</p></div>
     </div>
-    <div class="q" data-answers="3.2396" data-mode="value">
-      <p class="qtext">Use Simpson&rsquo;s rule with 4 strips to estimate {m:int(0, 2) sqrt(1+x^3) dx}. Give your answer to 4 decimal places.</p>
+    <div class="q" data-answers="3.24" data-mode="value">
+      <p class="qtext">Use Simpson&rsquo;s rule with 4 strips to estimate {m:int(0, 2) sqrt(1+x^3) dx}. Give your answer to 2 decimal places.</p>
       <ol class="ladder"><li>{m:h=0.5}. The ordinates are at {m:x=0, 0.5, 1, 1.5, 2}.</li><li>The ordinates at {m:x=0.5} and {m:x=1.5} are multiplied by 4, and the one at {m:x=1} by 2.</li></ol>
-      <ul class="wrong"><li data-if="3.7110">You multiplied all three middle ordinates by 4. The middle one, at {m:x=1}, is multiplied by 2. That gives 3.2396, not 3.7110.</li></ul>
-      <div class="solution"><p>The ordinates are {m:1.0000}, {m:1.0607}, {m:1.4142}, {m:2.0917}, {m:3.0000}. The first and last add to {m:1.0000+3.0000=4.0000}. The odd positions give {m:4(1.0607+2.0917)=12.6092} and the even position gives {m:2*1.4142=2.8284}. The bracket is {m:4.0000+12.6092+2.8284=19.4377}, so {m:S=frac(0.5, 3)*19.4377=3.2396}.</p></div>
+      <ul class="wrong"><li data-if="3.71">You multiplied all three middle ordinates by 4. The middle one, at {m:x=1}, is multiplied by 2. That gives 3.24, not 3.71.</li></ul>
+      <div class="solution"><p>The ordinates are {m:1.0000}, {m:1.0607}, {m:1.4142}, {m:2.0917}, {m:3.0000}. The first and last add to {m:1.0000+3.0000=4.0000}. The odd positions give {m:4(1.0607+2.0917)=12.6096} and the even position gives {m:2*1.4142=2.8284}. The bracket is {m:4.0000+12.6096+2.8284=19.4380}, so {m:S=frac(0.5, 3)*19.4380=3.2397}, which is {m:3.24} to 2 decimal places. Before rounding, the estimate is {m:3.2396}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Simpson&rsquo;s rule with {m:h=2} gives {m:32}. The five ordinates are {m:1}, {m:3}, {m:p}, {m:5} and {m:7}. Find {m:p}. Type only the number.</p>
@@ -439,11 +439,11 @@
       <ul class="wrong"><li data-if="4.5">You used {m:x=1} again in the second step. After the first step {m:x=1.5}, so {m:f(1.5, 3)=4.5} and {m:y_2=3+0.5*4.5=5.25}, not {m:3+0.5*(1*3)=4.5}.</li></ul>
       <div class="solution"><p>{m:y_1=2+0.5*(1*2)=3}. {m:y_2=3+0.5*(1.5*3)=3+2.25=5.25}.</p></div>
     </div>
-    <div class="q" data-answers="1.328" data-mode="value">
-      <p class="qtext">{m:frac(dy, dx)=sqrt(x+y)} with {m:y=1} when {m:x=0}. Use Euler&rsquo;s method with {m:h=0.1} to estimate {m:y(0.3)}, to 3 decimal places.</p>
+    <div class="q" data-answers="1.3283" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=sqrt(x+y)} with {m:y=1} when {m:x=0}. Use Euler&rsquo;s method with {m:h=0.1} to estimate {m:y(0.3)}, to 4 decimal places.</p>
       <ol class="ladder"><li>Three steps take {m:x} from 0 to 0.3.</li><li>{m:y_1=1+0.1*sqrt(1)=1.1}. Keep every digit your calculator gives for the later steps.</li></ol>
-      <ul class="wrong"><li data-if="1.342">You used the {m:x}-value from the end of each step in the gradient. Euler&rsquo;s method uses the start of the step, so the first gradient is {m:sqrt(0+1)}. That gives 1.328, not 1.342.</li></ul>
-      <div class="solution"><p>{m:y_1=1.1000}, {m:y_2=1.2095} and {m:y_3=1.3283}.</p></div>
+      <ul class="wrong"><li data-if="1.3424">You used the {m:x}-value from the end of each step in the gradient. Euler&rsquo;s method uses the start of the step, so the first gradient is {m:sqrt(0+1)}. That gives 1.3283, not 1.3424.</li></ul>
+      <div class="solution"><p>{m:y_1=1.10000}, {m:y_2=1.20954} and {m:y_3=1.32827}, so {m:y(0.3)=1.3283} to 4 decimal places.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">Euler&rsquo;s method takes steps of {m:0.05} from {m:x=1} to {m:x=1.4}. How many steps is that? Type only the number.</p>
@@ -501,7 +501,7 @@
       <p>Use the improved Euler method with {m:h=0.1} to estimate {m:y(0.2)}, where {m:frac(dy, dx)=x+y} and {m:y=1} when {m:x=0}.</p>
       <ol class="steps">
         <li>Step 1 ({m:x_0=0}, {m:y_0=1}): {m:k_1=0.1*(0+1)=0.1000} and {m:k_2=0.1*(0.1+1.1000)=0.1200}. So {m:y_1=1+frac(1, 2)(0.1000+0.1200)=1.1100}.</li>
-        <li>Step 2 ({m:x_1=0.1}, {m:y_1=1.1100}): {m:k_1=0.1*(0.1+1.1100)=0.1210} and {m:k_2=0.1*(0.2+1.2310)=0.1431}. So {m:y_2=1.1100+frac(1, 2)(0.1210+0.1431)=1.2421}.</li>
+        <li>Step 2 ({m:x_1=0.1}, {m:y_1=1.1100}): {m:k_1=0.1*(0.1+1.1100)=0.1210} and {m:k_2=0.1*(0.2+1.2310)=0.1431}. So {m:y_2=1.1100+frac(1, 2)(0.1210+0.1431)=1.24205}, to 5 decimal places.</li>
         <li>The exact solution is {m:y=2e^x-x-1}, so {m:y(0.2)=1.2428}. Euler&rsquo;s method with the same {m:h} gives {m:1.2200}. The improved method is out by {m:-0.0008}, against {m:-0.0228} for Euler&rsquo;s method.</li>
       </ol>
     </div>
@@ -657,7 +657,7 @@
         <li>Use the central difference for {m:y'} and the second difference for {m:y''}: {m:frac(y_(r+1)-2y_r+y_(r-1), 0.01)+2*frac(y_(r+1)-y_(r-1), 0.2)+2y_r=0}.</li>
         <li>Multiply by {m:0.01}: {m:y_(r+1)-2y_r+y_(r-1)+0.1(y_(r+1)-y_(r-1))+0.02y_r=0}. Collect: {m:1.1y_(r+1)=1.98y_r-0.9y_(r-1)}.</li>
         <li>With {m:r=1}: {m:1.1y_2=1.98*0.9-0.9*1=0.882}, so {m:y_2=0.8018}.</li>
-        <li>The exact solution with these starting values is {m:y=e^(-x)cos x}, and {m:y(0.2)=0.8024}.</li>
+        <li>The solution with {m:y(0)=1} and {m:y'(0)=-1} is {m:y=e^(-x)cos x}, and {m:y(0.2)=0.8024}. (Its exact {m:y(0.1)} is {m:0.9003}, so the given {m:y_1=0.9} is a rounded value.)</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -748,19 +748,19 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that Simpson&rsquo;s rule with 2 strips of width {m:h} gives the exact value of the integral of the cubic {m:A x^3+B x^2+C x+D} from {m:-h} to {m:h}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[4 marks] Show that Simpson&rsquo;s rule with 2 strips of width {m:h} gives the exact value of the integral of the cubic {m:d_3 x^3+d_2 x^2+d_1 x+d_0} from {m:-h} to {m:h}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Integrate each term. The odd powers give zero over {m:-h} to {m:h}.</li><li>Find the three ordinates at {m:-h}, {m:0} and {m:h}.</li></ol>
       <div class="solution">
-        <p>The exact integral is {m:[frac(A x^4, 4)+frac(B x^3, 3)+frac(C x^2, 2)+D x]} from {m:-h} to {m:h}, and the odd terms cancel, leaving {m:frac(2B h^3, 3)+2D h}. The ordinates are {m:-A h^3+B h^2-C h+D}, {m:D} and {m:A h^3+B h^2+C h+D}. Their weighted sum is {m:2B h^2+2D+4D=2B h^2+6D}, so {m:frac(h, 3)(2B h^2+6D)=frac(2B h^3, 3)+2D h}, which equals the exact integral.</p>
-        <ul class="markscheme"><li><b>M1</b> for the exact integral {m:frac(2B h^3, 3)+2D h}, with the odd terms cancelling</li><li><b>M1</b> for the three ordinates at {m:-h}, {m:0} and {m:h}</li><li><b>M1</b> for {m:y(-h)+4y(0)+y(h)=2B h^2+6D}</li><li><b>A1</b> for {m:frac(h, 3)(2B h^2+6D)}, which equals the exact integral</li></ul>
+        <p>The exact integral is {m:[frac(d_3 x^4, 4)+frac(d_2 x^3, 3)+frac(d_1 x^2, 2)+d_0 x]} from {m:-h} to {m:h}, and the odd terms cancel, leaving {m:frac(2 d_2 h^3, 3)+2 d_0 h}. The ordinates are {m:-d_3 h^3+d_2 h^2-d_1 h+d_0}, {m:d_0} and {m:d_3 h^3+d_2 h^2+d_1 h+d_0}. Their weighted sum is {m:2 d_2 h^2+2 d_0+4 d_0=2 d_2 h^2+6 d_0}, so {m:frac(h, 3)(2 d_2 h^2+6 d_0)=frac(2 d_2 h^3, 3)+2 d_0 h}, which equals the exact integral.</p>
+        <ul class="markscheme"><li><b>M1</b> for the exact integral {m:frac(2 d_2 h^3, 3)+2 d_0 h}, with the odd terms cancelling</li><li><b>M1</b> for the three ordinates at {m:-h}, {m:0} and {m:h}</li><li><b>M1</b> for {m:y(-h)+4y(0)+y(h)=2 d_2 h^2+6 d_0}</li><li><b>A1</b> for {m:frac(h, 3)(2 d_2 h^2+6 d_0)}, which equals the exact integral</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that Euler&rsquo;s method with step {m:h} applied to {m:frac(dy, dx)=c y} gives {m:y_n=(1+c h)^n y_0}. Hence show that, with {m:y_0=1} and {m:h=frac(1, n)}, the estimate of {m:y(1)} is {m:(1+frac(1, n))^n} when {m:c=1}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put {m:f(x, y)=c y} into {m:y_(r+1)=y_r+h f(x_r, y_r)}.</li><li>Each step multiplies by the same number.</li></ol>
+      <p class="qtext">[4 marks] Show that Euler&rsquo;s method with step {m:h} applied to {m:frac(dy, dx)=a y} gives {m:y_n=(1+a h)^n y_0}. Hence show that, with {m:y_0=1} and {m:h=frac(1, n)}, the estimate of {m:y(1)} is {m:(1+frac(1, n))^n} when {m:a=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:f(x, y)=a y} into {m:y_(r+1)=y_r+h f(x_r, y_r)}.</li><li>Each step multiplies by the same number.</li></ol>
       <div class="solution">
-        <p>{m:y_(r+1)=y_r+h c y_r=(1+c h)y_r}. Each step multiplies by {m:1+c h}, so after {m:n} steps {m:y_n=(1+c h)^n y_0}. With {m:c=1}, {m:y_0=1} and {m:h=frac(1, n)}, the {m:n} steps reach {m:x=1} and {m:y_n=(1+frac(1, n))^n}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:y_(r+1)=y_r+h c y_r}</li><li><b>A1</b> for {m:y_(r+1)=(1+c h)y_r}</li><li><b>M1</b> for the same multiplier at each of {m:n} steps</li><li><b>A1</b> for {m:y_n=(1+c h)^n y_0} and then {m:(1+frac(1, n))^n}</li></ul>
+        <p>{m:y_(r+1)=y_r+h a y_r=(1+a h)y_r}. Each step multiplies by {m:1+a h}, so after {m:n} steps {m:y_n=(1+a h)^n y_0}. With {m:a=1}, {m:y_0=1} and {m:h=frac(1, n)}, the {m:n} steps reach {m:x=1} and {m:y_n=(1+frac(1, n))^n}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y_(r+1)=y_r+h a y_r}</li><li><b>A1</b> for {m:y_(r+1)=(1+a h)y_r}</li><li><b>M1</b> for the same multiplier at each of {m:n} steps</li><li><b>A1</b> for {m:y_n=(1+a h)^n y_0} and then {m:(1+frac(1, n))^n}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
@@ -779,15 +779,15 @@
     <h2>Flip it: from the answer back to the set-up</h2>
     <p>So far you started with a rule and found an estimate. You can also start with the estimate and ask what was fed in. These questions find a missing ordinate, a missing constant in an equation, a missing step length or a missing rise. Each is the same formula, solved for a different letter.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the equation and the starting point to the next value: {m:frac(dy, dx)=x+2y} with {m:y=1} at {m:x=0} and {m:h=0.1} gives {m:y_1=1+0.1(0+2)=1.2}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the next value to the equation: if {m:y_1=1.2} for {m:frac(dy, dx)=x+k y} with the same start and step, then {m:1+0.1k=1.2}, so {m:k=2}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation and the starting point to the next value: {m:frac(dy, dx)=x+3y} with {m:y=1} at {m:x=0} and {m:h=0.1} gives {m:y_1=1+0.1(0+3)=1.3}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the next value to the equation: if {m:y_1=1.3} for {m:frac(dy, dx)=x+q y} with the same start and step, then {m:1+0.1q=1.3}, so {m:q=3}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: a missing constant in an equation</h3>
-      <p>For {m:frac(dy, dx)=x+k y} with {m:y=2} when {m:x=0}, Euler&rsquo;s method with {m:h=0.2} gives {m:y_1=2.8}. Find {m:k}.</p>
+      <p>For {m:frac(dy, dx)=x+q y} with {m:y=2} when {m:x=0}, Euler&rsquo;s method with {m:h=0.2} gives {m:y_1=2.8}. Find {m:q}.</p>
       <ol class="steps">
-        <li>{m:y_1=2+0.2*f(0, 2)=2+0.2*(0+2k)=2+0.4k}.</li>
-        <li>{m:2+0.4k=2.8}, so {m:0.4k=0.8} and {m:k=2}.</li>
+        <li>{m:y_1=2+0.2*f(0, 2)=2+0.2*(0+2q)=2+0.4q}.</li>
+        <li>{m:2+0.4q=2.8}, so {m:0.4q=0.8} and {m:q=2}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -816,10 +816,10 @@
     <h2>Check your knowledge: flip it</h2>
     
     <div class="q" data-answers="1.5" data-mode="value">
-      <p class="qtext">{m:frac(dy, dx)=x+k y} with {m:y=2} when {m:x=0}. Euler&rsquo;s method with {m:h=0.1} gives {m:y_1=2.3}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:y_1=2+0.1*f(0, 2)}.</li><li>{m:f(0, 2)=0+2k}.</li></ol>
-      <ul class="wrong"><li data-if="0.15">You forgot to multiply the gradient by {m:h}. The step is {m:h*2k=0.2k}, so {m:2+0.2k=2.3} and {m:k=1.5}, not {m:2+2k=2.3}, which gives 0.15.</li></ul>
-      <div class="solution"><p>{m:2+0.1*2k=2.3}, so {m:0.2k=0.3} and {m:k=1.5}.</p></div>
+      <p class="qtext">{m:frac(dy, dx)=x+q y} with {m:y=2} when {m:x=0}. Euler&rsquo;s method with {m:h=0.1} gives {m:y_1=2.3}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y_1=2+0.1*f(0, 2)}.</li><li>{m:f(0, 2)=0+2q}.</li></ol>
+      <ul class="wrong"><li data-if="0.15">You forgot to multiply the gradient by {m:h}. The step is {m:h*2q=0.2q}, so {m:2+0.2q=2.3} and {m:q=1.5}, not {m:2+2q=2.3}, which gives 0.15.</li></ul>
+      <div class="solution"><p>{m:2+0.1*2q=2.3}, so {m:0.2q=0.3} and {m:q=1.5}.</p></div>
     </div>
     <div class="q" data-answers="0.2" data-mode="value">
       <p class="qtext">{m:frac(dy, dx)=5-y} with {m:y=2} when {m:x=0}. Euler&rsquo;s method with step {m:h} gives {m:y_1=2.6}. Find {m:h}. Type only the number.</p>
@@ -839,11 +839,11 @@
       <ul class="wrong"><li data-if="13">You forgot to divide by {m:h=2}. The three mid-ordinates add up to {m:frac(21, 2)=10.5}, so the third is {m:10.5-8=2.5}, not {m:21-8=13}.</li></ul>
       <div class="solution"><p>{m:2(3.5+4.5+p)=21}, so {m:8+p=10.5} and {m:p=2.5}.</p></div>
     </div>
-    <div class="q" data-answers="0.75" data-mode="value">
-      <p class="qtext">For {m:frac(dy, dx)=y}, an improved Euler step with {m:h=0.5} from {m:y=1} has {m:k_1=0.5} and gives {m:y_1=1.625}. Find {m:k_2}. Type only the number.</p>
-      <ol class="ladder"><li>{m:y_1-y_0=0.625}.</li><li>That is {m:frac(1, 2)(k_1+k_2)}.</li></ol>
-      <ul class="wrong"><li data-if="0.125">You forgot the half. The rise is {m:frac(1, 2)(k_1+k_2)=0.625}, so {m:k_1+k_2=1.25} and {m:k_2=0.75}, not {m:0.625-0.5=0.125}.</li></ul>
-      <div class="solution"><p>{m:frac(1, 2)(0.5+k_2)=0.625}, so {m:0.5+k_2=1.25} and {m:k_2=0.75}.</p></div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">For {m:frac(dy, dx)=2y}, an improved Euler step with {m:h=0.5} from {m:y=1} has {m:k_1=1} and gives {m:y_1=2.5}. Find {m:k_2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y_1-y_0=1.5}.</li><li>That is {m:frac(1, 2)(k_1+k_2)}.</li></ol>
+      <ul class="wrong"><li data-if="0.5">You forgot the half. The rise is {m:frac(1, 2)(k_1+k_2)=1.5}, so {m:k_1+k_2=3} and {m:k_2=2}, not {m:1.5-1=0.5}.</li></ul>
+      <div class="solution"><p>{m:frac(1, 2)(1+k_2)=1.5}, so {m:1+k_2=3} and {m:k_2=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The equation {m:y''+2y'+2y=0} is solved with central differences and {m:h=0.1}. Which rule for {m:y_(r+1)} results?</p>
@@ -883,20 +883,20 @@
       <div class="solution"><p>The middles are {m:0.5}, {m:1.5}, {m:2.5} and {m:3.5}. The sum of their squares is {m:0.25+2.25+6.25+12.25=21}, so {m:M=1*21=21}. The exact value is {m:frac(64, 3)=21.33}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cleo says:</b> For {m:frac(dy, dx)=x+y} with {m:y=1} when {m:x=0} and {m:h=0.1}, Euler&rsquo;s method gives {m:y_1=1+0.1(0.1+1)=1.11}. What went wrong?</p>
+      <p class="qtext"><b>Cleo says:</b> For {m:frac(dy, dx)=x+2y} with {m:y=1} when {m:x=0} and {m:h=0.1}, Euler&rsquo;s method gives {m:y_1=1+0.1(0.1+2)=1.21}. What went wrong?</p>
       <ul class="options">
         <li data-correct>She used the x at the end of the step</li>
-        <li data-why="The question asks for Euler&rsquo;s method. The fault is in the x value used in the gradient, which should be the one at the start of the step.">She should have used the improved method, which is always better</li>
-        <li data-why="The value of y at the end of the step is not known until the step is taken. The gradient uses the values at the start, which are x equal to 0 and y equal to 1.">She should have used y = 1.1 in the gradient as well</li>
+        <li data-why="The improved method is usually more accurate but it is not always better, and the question asks for Euler&rsquo;s method. The fault is in the x value used in the gradient, which should be the one at the start of the step.">She should have used the improved method, which is always better</li>
+        <li data-why="The value of y at the end of the step is not known until the step is taken. The gradient uses the values at the start, which are x equal to 0 and y equal to 1.">She should have used y = 1.2 in the gradient as well</li>
       </ul>
       <ol class="ladder"><li>Which point is the step taken from?</li><li>Euler&rsquo;s method uses the gradient at the start of the step.</li></ol>
-      <div class="solution"><p>The start of the step is {m:(0, 1)}, so {m:f(0, 1)=0+1=1} and {m:y_1=1+0.1*1=1.1}. Cleo used the {m:x}-value from the end of the step.</p></div>
+      <div class="solution"><p>The start of the step is {m:(0, 1)}, so {m:f(0, 1)=0+2=2} and {m:y_1=1+0.1*2=1.2}. Cleo used the {m:x}-value from the end of the step.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> An improved Euler step has {m:k_1=0.2} and {m:k_2=0.28}, so {m:y_1=1+0.2+0.28=1.48}. What went wrong?</p>
       <ul class="options">
         <li data-correct>He forgot to halve the sum of k1 and k2</li>
-        <li data-why="The method uses the average of both rises. Using only the second one would be a different method, and would give 1.28.">He should have used only k2, which is the better gradient</li>
+        <li data-why="The method uses the average of both rises. Using only the second one would be a different method, and would give 1.28.">He should have used only k2, which is the end gradient, and is only a prediction</li>
         <li data-why="Using only the first rise is Euler&rsquo;s method and would give 1.2. The improved method averages both rises, giving 1.24.">He should have used only k1, which is the true gradient</li>
       </ul>
       <ol class="ladder"><li>The step should be the average of two rises.</li><li>What is the average of 0.2 and 0.28?</li></ol>
@@ -992,7 +992,7 @@
       <p class="qtext"><b>(b)</b> [3 marks] Use Simpson&rsquo;s rule with these 4 strips to estimate {m:I}, to 4 decimal places.</p>
       <ol class="ladder"><li>The ordinates are {m:0.0000}, {m:0.4055}, {m:0.6931}, {m:0.9163}, {m:1.0986}.</li><li>The 4s go with the ordinates at {m:x=1.5} and {m:x=2.5}.</li></ol>
       <ul class="wrong"><li data-if="1.2821">You used the trapezium rule, which gives 1.2821. Simpson&rsquo;s rule weights the ordinates at {m:x=1.5} and {m:x=2.5} by 4 and the one at {m:x=2} by 2, and gives 1.2953.</li></ul>
-      <div class="solution"><p>The first and last add to {m:0.0000+1.0986=1.0986}. The odd positions give {m:4(0.4055+0.9163)=5.2870} and the even position gives {m:2*0.6931=1.3863}. The bracket is {m:1.0986+5.2870+1.3863=7.7719}, so {m:S=frac(0.5, 3)*7.7719=1.2953}.</p><ul class="markscheme"><li><b>M1</b> for using {m:frac(h, 3)} with the weights 1, 4, 2, 4, 1</li><li><b>M1</b> for substituting the five ordinates</li><li><b>A1</b> for 1.2953</li></ul></div>
+      <div class="solution"><p>The first and last add to {m:0.0000+1.0986=1.0986}. The odd positions give {m:4(0.4055+0.9163)=5.2872} and the even position gives {m:2*0.6931=1.3862}. The bracket is {m:1.0986+5.2872+1.3862=7.7720}, so {m:S=frac(0.5, 3)*7.7720=1.2953}.</p><ul class="markscheme"><li><b>M1</b> for using {m:frac(h, 3)} with the weights 1, 4, 2, 4, 1</li><li><b>M1</b> for substituting the five ordinates</li><li><b>A1</b> for 1.2953</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] <b>(c)</b> Use integration by parts to show that the exact value of {m:I} is {m:3 ln 3-2}. Write your answer on paper, then open the mark scheme.</p>
@@ -1026,8 +1026,8 @@
       <p class="qtext">[3 marks] <b>(c)</b> Solve the differential equation exactly to show that {m:y=e^(x^2)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Separate the variables: {m:frac(1, y) dy=2x dx}.</li><li>Integrate both sides and use {m:y=1} when {m:x=0}.</li></ol>
       <div class="solution">
-        <p>{m:int() frac(1, y) dy=int() 2x dx} gives {m:ln y=x^2+c}. When {m:x=0}, {m:y=1}, so {m:0=0+c} and {m:c=0}. Then {m:y=e^(x^2)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for separating the variables and integrating both sides</li><li><b>A1</b> for {m:ln y=x^2+c}</li><li><b>A1</b> for {m:c=0} from the point {m:(0, 1)}, and {m:y=e^(x^2)}</li></ul>
+        <p>{m:int() frac(1, y) dy=int() 2x dx} gives {m:ln y=x^2+C}. When {m:x=0}, {m:y=1}, so {m:0=0+C} and {m:C=0}. Then {m:y=e^(x^2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for separating the variables and integrating both sides</li><li><b>A1</b> for {m:ln y=x^2+C}</li><li><b>A1</b> for {m:C=0} from the point {m:(0, 1)}, and {m:y=e^(x^2)}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.0057" data-mode="value" data-marks="2">
@@ -1037,7 +1037,7 @@
       <div class="solution"><p>{m:y(0.5)=e^(0.25)=1.2840}, and {m:1.2840-1.2783=0.0057}.</p><ul class="markscheme"><li><b>M1</b> for {m:e^(0.25)=1.2840}</li><li><b>A1</b> for 0.0057</li></ul></div>
     </div>
     <h3>Question 3 (10 marks)</h3>
-    <p>The equation {m:y''+4y'+5y=0} is to be solved numerically at {m:x_r=0.1r}, with {m:y_0=1} and {m:y_1=0.81}.</p>
+    <p>The equation {m:y''+4y'+5y=0} is to be solved numerically at {m:x_r=0.1r}, with {m:y_0=1} and {m:y_1=0.81}, where {m:y_1} is a starting value rounded to 2 decimal places.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] <b>(a)</b> By replacing {m:y''} with a second difference and {m:y'} with a central difference, show that {m:1.2y_(r+1)=1.95y_r-0.8y_(r-1)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write {m:frac(y_(r+1)-2y_r+y_(r-1), 0.01)+4*frac(y_(r+1)-y_(r-1), 0.2)+5y_r=0}.</li><li>Multiply by {m:0.01} and collect the terms in {m:y_(r+1)}, {m:y_r} and {m:y_(r-1)}.</li></ol>
@@ -1059,38 +1059,38 @@
       <div class="solution"><p>{m:1.2y_3=1.95*0.6496-0.8*0.81}, so {m:y_3=0.5156}.</p><ul class="markscheme"><li><b>M1</b> for the rule with {m:r=2}: {m:1.2y_3=1.95y_2-0.8y_1}</li><li><b>M1</b> for substituting {m:y_2} and {m:y_1}</li><li><b>A1</b> for 0.5156</li></ul></div>
     </div>
     <div class="q" data-answers="0.0087" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] The exact solution is {m:y=e^(-2x)cos x}. Find the exact value of {m:y(0.3)} minus {m:y_3}, to 4 decimal places.</p>
+      <p class="qtext"><b>(d)</b> [2 marks] The exact solution is {m:y=e^(-2x)cos x}. Find the exact value of {m:y(0.3)} minus {m:y_3}, to 4 decimal places. Most of the difference comes from the rounded starting value.</p>
       <ol class="ladder"><li>The calculator must be in radians.</li><li>{m:e^(-0.6)cos 0.3=0.5243}.</li></ol>
       <ul class="wrong"><li data-if="-0.0087">You subtracted the other way round. The question asks for the exact value minus {m:y_3}, so the answer is positive: {m:0.5243-0.5156=0.0087}.</li></ul>
-      <div class="solution"><p>{m:y(0.3)=e^(-0.6)cos 0.3=0.5243}, and {m:0.5243-0.5156=0.0087}.</p><ul class="markscheme"><li><b>M1</b> for {m:e^(-0.6)cos 0.3=0.5243}, in radians</li><li><b>A1</b> for 0.0087</li></ul></div>
+      <div class="solution"><p>{m:y(0.3)=e^(-0.6)cos 0.3=0.5243}, and {m:0.5243-0.5156=0.0087}. The exact {m:y(0.1)} is {m:0.8146}, not {m:0.81}, so most of this difference comes from the rounded starting value.</p><ul class="markscheme"><li><b>M1</b> for {m:e^(-0.6)cos 0.3=0.5243}, in radians</li><li><b>A1</b> for 0.0087</li></ul></div>
     </div>
     <h3>Question 4 (10 marks)</h3>
-    <p>The integral {m:J=int(0, 1) frac(4, 1+x^2) dx} is estimated using 4 strips of equal width.</p>
-    <div class="q" data-answers="3.14157" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Use Simpson&rsquo;s rule to estimate {m:J}, to 5 decimal places.</p>
-      <ol class="ladder"><li>{m:h=0.25}. The ordinates are at {m:x=0, 0.25, 0.5, 0.75, 1}.</li><li>The integrand is {m:frac(4, 1+x^2)}, so the ordinates start at 4.</li></ol>
-      <ul class="wrong"><li data-if="0.78539">You left out the factor 4 in the integrand. That estimates {m:int(0, 1) frac(1, 1+x^2) dx}, which gives 0.78539. The integral {m:J} is four times as big: 3.14157.</li></ul>
-      <div class="solution"><p>The ordinates are {m:4, 3.7647, 3.2, 2.56, 2}. The first and last add to {m:4.0000+2.0000=6.0000}. The odd positions give {m:4(3.7647+2.5600)=25.2988} and the even position gives {m:2*3.2000=6.4000}. The bracket is {m:6.0000+25.2988+6.4000=37.6988}, so {m:S=frac(0.25, 3)*37.6988=3.14157}.</p><ul class="markscheme"><li><b>M1</b> for the ordinates {m:4, 3.7647, 3.2, 2.56, 2}</li><li><b>M1</b> for Simpson&rsquo;s rule with the correct weights</li><li><b>A1</b> for 3.14157</li></ul></div>
+    <p>The integral {m:J=int(0, 1) frac(6, sqrt(4-x^2)) dx} is estimated using 4 strips of equal width.</p>
+    <div class="q" data-answers="3.1417" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Use Simpson&rsquo;s rule to estimate {m:J}, to 4 decimal places.</p>
+      <ol class="ladder"><li>{m:h=0.25}. The ordinates are at {m:x=0, 0.25, 0.5, 0.75, 1}.</li><li>The integrand is {m:frac(6, sqrt(4-x^2))}, so the ordinate at {m:x=0} is {m:frac(6, 2)=3}.</li></ol>
+      <ul class="wrong"><li data-if="0.5236">You left out the factor 6 in the integrand. That estimates {m:int(0, 1) frac(1, sqrt(4-x^2)) dx}, which gives 0.5236. The integral {m:J} is six times as big: 3.1417.</li></ul>
+      <div class="solution"><p>The ordinates are {m:3.0000}, {m:3.0237}, {m:3.0984}, {m:3.2362}, {m:3.4641}. The first and last add to {m:3.0000+3.4641=6.4641}. The odd positions give {m:4(3.0237+3.2362)=25.0396} and the even position gives {m:2*3.0984=6.1968}. The bracket is {m:6.4641+25.0396+6.1968=37.7005}, so {m:S=frac(0.25, 3)*37.7005=3.1417}.</p><ul class="markscheme"><li><b>M1</b> for the ordinates {m:3.0000}, {m:3.0237}, {m:3.0984}, {m:3.2362}, {m:3.4641}</li><li><b>M1</b> for Simpson&rsquo;s rule with the correct weights</li><li><b>A1</b> for 3.1417</li></ul></div>
     </div>
-    <div class="q" data-answers="3.1468" data-mode="value" data-marks="2">
+    <div class="q" data-answers="3.1386" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Use the mid-ordinate rule with the same 4 strips to estimate {m:J}, to 4 decimal places.</p>
-      <ol class="ladder"><li>The middles are {m:0.125, 0.375, 0.625, 0.875}.</li><li>Add the four values of {m:frac(4, 1+x^2)} and multiply by {m:0.25}.</li></ol>
-      <ul class="wrong"><li data-if="0.7867">You left out the factor 4 in the integrand, so you estimated {m:int(0, 1) frac(1, 1+x^2) dx}, which gives 0.7867. The integral {m:J} is four times as big: 3.1468.</li></ul>
-      <div class="solution"><p>The mid-ordinates are {m:3.9385}, {m:3.5068}, {m:2.8764} and {m:2.2655}. Their sum is {m:12.5872}, so {m:M=0.25*12.5872}, which is {m:3.1468}.</p><ul class="markscheme"><li><b>M1</b> for the mid-ordinates at {m:x=0.125, 0.375, 0.625, 0.875}</li><li><b>A1</b> for 3.1468</li></ul></div>
+      <ol class="ladder"><li>The middles are {m:0.125, 0.375, 0.625, 0.875}.</li><li>Add the four values of {m:frac(6, sqrt(4-x^2))} and multiply by {m:0.25}.</li></ol>
+      <ul class="wrong"><li data-if="0.5231">You left out the factor 6 in the integrand, so you estimated {m:int(0, 1) frac(1, sqrt(4-x^2)) dx}, which gives 0.5231. The integral {m:J} is six times as big: 3.1386.</li></ul>
+      <div class="solution"><p>The mid-ordinates are {m:3.0059}, {m:3.0542}, {m:3.1582}, {m:3.3362}. Their sum is {m:12.5545}, so {m:M=0.25*12.5545}, which is {m:3.1386}.</p><ul class="markscheme"><li><b>M1</b> for the mid-ordinates at {m:x=0.125, 0.375, 0.625, 0.875}</li><li><b>A1</b> for 3.1386</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] <b>(c)</b> Use the substitution {m:x=tan theta} to show that the exact value of {m:J} is {m:pi}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:frac(dx, d theta)=sec^2 theta} and {m:1+tan^2 theta=sec^2 theta}.</li><li>Find the new limits: {m:x=0} and {m:x=1}.</li></ol>
+      <p class="qtext">[3 marks] <b>(c)</b> Use the substitution {m:x=2 sin theta} to show that the exact value of {m:J} is {m:pi}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:frac(dx, d theta)=2 cos theta} and {m:4-4 sin^2 theta=4 cos^2 theta}.</li><li>Find the new limits: {m:x=0} and {m:x=1}.</li></ol>
       <div class="solution">
-        <p>With {m:x=tan theta}, {m:dx=sec^2 theta d theta} and {m:1+x^2=sec^2 theta}. So {m:J=int(0, frac(pi, 4)) frac(4 sec^2 theta, sec^2 theta) d theta=int(0, frac(pi, 4)) 4 d theta=[4 theta]}, which is {m:4*frac(pi, 4)=pi}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:dx=sec^2 theta d theta} and {m:1+x^2=sec^2 theta}</li><li><b>A1</b> for the integrand {m:4} and the limits {m:0} and {m:frac(pi, 4)}</li><li><b>A1</b> for {m:4*frac(pi, 4)=pi}</li></ul>
+        <p>With {m:x=2 sin theta}, {m:dx=2 cos theta d theta} and {m:sqrt(4-x^2)=2 cos theta}. The limits are {m:theta=0} and, since {m:sin theta=frac(1, 2)}, {m:theta=frac(pi, 6)}. The integrand becomes {m:frac(6*2 cos theta, 2 cos theta)=6}. So {m:J=int(0, frac(pi, 6)) 6 d theta=[6 theta]}, which is {m:6*frac(pi, 6)=pi}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:dx=2 cos theta d theta} and {m:sqrt(4-x^2)=2 cos theta}</li><li><b>A1</b> for the integrand {m:6} and the limits {m:0} and {m:frac(pi, 6)}</li><li><b>A1</b> for {m:6*frac(pi, 6)=pi}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.0052" data-mode="value" data-marks="2">
+    <div class="q" data-answers="-0.0030" data-mode="value" data-marks="2">
       <p class="qtext"><b>(d)</b> [2 marks] Find the mid-ordinate estimate from part (b) minus {m:pi}, to 4 decimal places.</p>
-      <ol class="ladder"><li>{m:pi=3.14159"..."}. Keep every digit of the estimate.</li><li>The estimate is the bigger one.</li></ol>
-      <ul class="wrong"><li data-if="0.0068">You used {m:pi=3.14}. That is only an approximation, and it gives {m:3.1468-3.14=0.0068}. With the value of {m:pi} on your calculator, {m:3.1468-3.14159=0.0052}.</li></ul>
-      <div class="solution"><p>{m:3.1468-pi=0.0052}. The estimate is a little too big.</p><ul class="markscheme"><li><b>M1</b> for subtracting {m:pi} from the estimate</li><li><b>A1</b> for 0.0052</li></ul></div>
+      <ol class="ladder"><li>{m:pi=3.14159"..."}. Keep every digit of the estimate.</li><li>The estimate is the smaller one.</li></ol>
+      <ul class="wrong"><li data-if="-0.0014">You used {m:pi=3.14}. That is only an approximation, and it gives {m:3.1386-3.14=-0.0014}. With the value of {m:pi} on your calculator, {m:3.1386-3.14159=-0.0030}.</li></ul>
+      <div class="solution"><p>{m:3.1386-pi=-0.0030}. The estimate is a little too small.</p><ul class="markscheme"><li><b>M1</b> for subtracting {m:pi} from the estimate</li><li><b>A1</b> for -0.0030</li></ul></div>
     </div>
   </div>
 </section>
