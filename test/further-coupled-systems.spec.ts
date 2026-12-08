@@ -26,7 +26,7 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
 
 // the function question has the key -e^(2t)+2e^(3t); the roots question has the roots -2 and 5; the decimal question has the key
 // 7.889; "Which equation does" is a multiple-choice question
-const FORMULA_QUESTION = '.q[data-mode="exact"][data-answers="-e^(2t)+2e^(3t);2e^(3t)-e^(2t)"]';
+const FORMULA_QUESTION = '.q[data-mode="exact"][data-answers^="-e^(2t)+2e^(3t);2e^(3t)-e^(2t)"]';
 const ROOTS_QUESTION = '.q[data-answers*="-2, 5"]';
 const DECIMAL_QUESTION = '.q[data-answers="7.889"]';
 const CHOICE_QUESTION = '.q[data-type="mc"]';
@@ -41,7 +41,7 @@ test.describe('the Coupled first-order systems page marks answers as it promises
     await answer(page, q, '3e^(2t)-2e^(3t)');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('You took');
-    for (const typed of ['-e^(2t)+2e^(3t)', '2e^(3t)-e^(2t)']) {
+    for (const typed of ['-e^(2t)+2e^(3t)', '2e^(3t)-e^(2t)', '2e^(3t)-1e^(2t)']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
