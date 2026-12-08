@@ -1,0 +1,1248 @@
+<main class="book strand-fp-algebra" data-calc="scientific" data-book-page="topic" data-topic="rational-inequalities">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Algebra, series and graphs &middot; Part 3</span>
+      <h1>Further inequalities</h1>
+      <p class="lead">At A-level you solved quadratic inequalities by finding where a curve is above or below the axis. This page does the same job for harder expressions: cubics, quartics and fractions with {m:x} in the denominator. The method has one idea behind it. A polynomial, or a fraction of polynomials, can only change sign at a <b>critical value</b>: a root, or a value that makes a denominator zero. So you find the critical values, check the sign in each gap between them, and read off the answer. The one rule that is never broken: <b>never multiply or divide by an expression whose sign you do not know</b>. For a fraction, multiply by the <em>square</em> of the denominator instead, because a square is never negative. The last lesson uses graphs to see the answer, and to check it.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, Graphs of rational functions, where the critical values you find here become asymptotes and intercepts, and in exam questions that ask you to solve an inequality and then use the answer to describe where a curve lies.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Further inequalities</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the A-level topics <a href="../a-level/inequalities.html">Inequalities</a> and <a href="../a-level/graphs-polynomials.html">Graphs of polynomials and reciprocals</a>. You need to solve a quadratic inequality, factorise a cubic using the factor theorem, and say where a polynomial curve is above or below the x-axis. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-cubic-and-quartic-inequalities">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include solving inequalities that involve a rational function, and cubic or quartic inequalities, by sketching a graph or using a sign diagram. Boards differ over how much they expect you to show, so check your own specification for what is set and what you must learn.</p>
+    <p><b>Names.</b> A <b>critical value</b> is a value of {m:x} where an expression is zero or undefined. A <b>sign diagram</b> lists the critical values in order and shows the sign of the expression in each gap. A value that makes a denominator zero is <b>excluded</b>: it is never part of an answer. The answer to an inequality is a set of values, written as a chain such as {m:-1<x<2} or with the word or.</p>
+    <p><b>Calculator or by hand?</b> Everything is done by hand. A calculator can check a test value, and a graph can check the whole answer, but neither replaces the working.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a number like <span class="typed">-3</span> or a decimal like <span class="typed">0.5</span>, with the minus sign first. Fractions are not used in inequality answers: write <span class="typed">0.5</span> in place of a half.</li>
+        <li>Type an inequality with the letter x and the signs below and above the keys: <span class="typed">x&lt;2</span>, <span class="typed">x&gt;=4</span> (for at least 4) and <span class="typed">x&lt;=-1</span>.</li>
+        <li>Type a range as a chain with the smaller number on the left: <span class="typed">-3&lt;x&lt;=2</span>.</li>
+        <li>When the answer has two separate parts, join them with the word or, like <span class="typed">x&lt;-1 or 2&lt;x&lt;5</span>. Either order is fine.</li>
+        <li>When a question asks for two roots or critical values, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="2&lt;x&lt;3;3&gt;x&gt;2;x&gt;2 and x&lt;3" data-mode="exact">
+      <p class="qtext">Solve {m:x^2-5x+6<0}. Type it like <span class="typed">-1&lt;x&lt;4</span>.</p>
+      <ol class="ladder"><li>Factorise: find two numbers with product {m:6} and sum {m:-5}.</li><li>The roots are 2 and 3. Is the curve above or below the axis between them?</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;2 or x&gt;3;x&gt;3 or x&lt;2">That is where {m:x^2-5x+6>0}, the parts of the curve above the axis outside the roots: {m:x<2} or {m:x>3}. Less than zero needs the part below the axis, between the roots.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-5x+6=(x-2)(x-3)}. The curve is below the axis between the roots, so {m:2<x<3}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;-4 or x&gt;4;x&gt;4 or x&lt;-4" data-mode="exact">
+      <p class="qtext">Solve {m:x^2>16}. Type it like <span class="typed">x&lt;-1 or x&gt;1</span>.</p>
+      <ol class="ladder"><li>Move everything to one side: {m:x^2-16>0}.</li><li>Factorise as a difference of two squares, then ask where the curve is above the axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;4">You used only the positive square root. {m:x=-5} also works, because {m:25>16}, so the answer has two parts, {m:x<-4} or {m:x>4}.</li>
+        <li data-if="-4&lt;x&lt;4;4&gt;x&gt;-4">That is where {m:x^2<16}, the part between the roots, {m:-4<x<4}. Greater than 16 needs the two outside parts, not the part between the roots.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-16=(x-4)(x+4)>0} when the curve is above the axis, which is outside the roots. So {m:x<-4} or {m:x>4}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Let {m:f(x)=frac(x-3, x+2)}. Find {m:f(-3)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=-3} into the numerator and into the denominator separately.</li><li>The numerator is {m:-3-3=-6}. Now the denominator.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">You found the numerator, {m:-6}, and forgot to divide by the denominator {m:-3+2=-1}. {m:frac(-6, -1)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:f(-3)=frac(-3-3, -3+2)=frac(-6, -1)=6}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Given that {m:x=1} is a root of {m:x^3-2x^2-5x+6=0}, find the largest root. Type only the number.</p>
+      <ol class="ladder"><li>Divide by {m:(x-1)} to get a quadratic.</li><li>The quadratic is {m:x^2-x-6}. Factorise it.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You gave the constant term, 6. It is not a root: {m:216-72-30+6=120}, not 0. The roots are the numbers that make the cubic zero.</li>
+      </ul>
+      <div class="solution"><p>{m:x^3-2x^2-5x+6=(x-1)(x^2-x-6)=(x-1)(x-3)(x+2)}. The roots are 1, 3 and {m:-2}, so the largest is 3.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Let {m:y=(x-1)(x+2)(x-4)}. Find {m:y} when {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} into each bracket.</li><li>The brackets are {m:-1}, {m:2} and {m:-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">The last bracket is {m:0-4=-4}, not 4. {m:(-1)(2)(-4)=8}, not {m:(-1)(2)(4)=-8}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=(0-1)(0+2)(0-4)=(-1)(2)(-4)=8}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Cubic and quartic inequalities</h2>
+    <p>A quadratic inequality is solved by looking at where a curve is above or below the axis. A cubic or a quartic works the same way. The curve of a polynomial is smooth, so it can only go from above the axis to below it by crossing the axis, and that happens at a root. Between two neighbouring roots the sign stays the same. So the roots, which are the <b>critical values</b>, cut the number line into gaps, and the sign is the same all the way across each gap.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to solve a polynomial inequality, (1) move everything to one side so the other side is {m:0}; (2) factorise, and find the critical values; (3) find the sign in each gap, by testing one value or by working from the right-hand end, where the sign is that of the highest power; (4) choose the gaps with the sign the inequality asks for. Include a critical value only if the inequality says <em>or equal to</em>. A factor that appears once makes the sign change. A factor that is squared does not.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three different roots</h3>
+      <p>Solve {m:(x+1)(x-2)(x-4)>0}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-1}, {m:2} and {m:4}.</li>
+        <li>For {m:x>4}, every bracket is positive, so the product is positive.</li>
+        <li>Each time you cross a critical value, one bracket changes sign, so the sign of the product changes. Moving left, the signs are: positive for {m:x>4}, negative for {m:2<x<4}, positive for {m:-1<x<2}, negative for {m:x<-1}.</li>
+        <li>The product is positive for {m:-1<x<2} and for {m:x>4}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-inequalities-cubic}<figcaption>The curve {m:y=(x+1)(x-2)(x-4)}. It is above the x-axis, so the product is positive, between {m:-1} and 2, and to the right of 4.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: move everything to one side</h3>
+      <p>Solve {m:x^3>9x}.</p>
+      <ol class="steps">
+        <li>Subtract {m:9x} from both sides: {m:x^3-9x>0}. Never divide by {m:x}, because you do not know its sign.</li>
+        <li>Factorise: {m:x(x-3)(x+3)>0}. The critical values are {m:-3}, 0 and 3.</li>
+        <li>The signs, from the right, are: positive for {m:x>3}, negative for {m:0<x<3}, positive for {m:-3<x<0}, negative for {m:x<-3}.</li>
+        <li>The product is positive for {m:-3<x<0} and for {m:x>3}. Check {m:x=-1}: {m:-1>-9}, which is true.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why you do not divide by x</h3>
+      <p>Divide both sides of {m:x^3>9x} by {m:x}, and see what goes wrong.</p>
+      <ol class="steps">
+        <li>Dividing gives {m:x^2>9}, so {m:x<-3} or {m:x>3}.</li>
+        <li>Test {m:x=-4}: {m:x^3=-64} and {m:9x=-36}. Is {m:-64>-36}? No. So {m:x=-4} is not a solution, although this answer includes it.</li>
+        <li>The division was only safe for {m:x>0}. For {m:x<0}, dividing by {m:x} reverses the inequality. Moving everything to one side avoids having to know the sign.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: or equal to</h3>
+      <p>Solve {m:x^3-3x^2-10x>=0}.</p>
+      <ol class="steps">
+        <li>Factorise: {m:x(x^2-3x-10)=x(x-5)(x+2)}. The critical values are {m:-2}, 0 and 5.</li>
+        <li>The signs, from the right, are: positive for {m:x>5}, negative for {m:0<x<5}, positive for {m:-2<x<0}, negative for {m:x<-2}.</li>
+        <li>The inequality says greater than <em>or equal to</em> zero, so the critical values themselves are included: {m:-2<=x<=0} or {m:x>=5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic that needs the factor theorem</h3>
+      <p>Solve {m:x^3-7x+6<0}.</p>
+      <ol class="steps">
+        <li>Try {m:x=1}: {m:1-7+6=0}, so {m:(x-1)} is a factor. Divide: {m:x^3-7x+6=(x-1)(x^2+x-6)=(x-1)(x-2)(x+3)}.</li>
+        <li>The critical values are {m:-3}, 1 and 2.</li>
+        <li>The signs, from the right, are: positive for {m:x>2}, negative for {m:1<x<2}, positive for {m:-3<x<1}, negative for {m:x<-3}.</li>
+        <li>The product is negative for {m:x<-3} and for {m:1<x<2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a squared factor does not change the sign</h3>
+      <p>Solve {m:(x-1)^2(x+3)<=0}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-3} and 1. The factor {m:(x-1)^2} is never negative, and it is zero only at {m:x=1}.</li>
+        <li>So apart from {m:x=1}, the sign of the product is the sign of {m:x+3}. It is negative for {m:x<-3}.</li>
+        <li>The product is also zero at {m:x=-3} and at {m:x=1}, and the inequality allows zero. So the solution is {m:x<=-3}, together with the single value {m:x=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quartic</h3>
+      <p>Solve {m:x^4-5x^2+4>0}.</p>
+      <ol class="steps">
+        <li>This is a quadratic in {m:x^2}: {m:x^4-5x^2+4=(x^2-1)(x^2-4)=(x-1)(x+1)(x-2)(x+2)}.</li>
+        <li>The critical values are {m:-2}, {m:-1}, 1 and 2.</li>
+        <li>The signs, from the right, are: positive for {m:x>2}, negative for {m:1<x<2}, positive for {m:-1<x<1}, negative for {m:-2<x<-1}, positive for {m:x<-2}.</li>
+        <li>The product is positive for {m:x<-2}, for {m:-1<x<1} and for {m:x>2}. Check {m:x=0}: {m:4>0}, which is true.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a factor that is always positive</h3>
+      <p>Solve {m:(x+1)(x^2+x+1)<0}.</p>
+      <ol class="steps">
+        <li>The quadratic {m:x^2+x+1} has discriminant {m:1-4=-3}, which is negative, so it has no roots. It is positive for every {m:x}, because its curve opens upwards and never touches the axis.</li>
+        <li>A factor that is always positive cannot change the sign, so it can be divided out without reversing the inequality.</li>
+        <li>That leaves {m:x+1<0}, so {m:x<-1}. Check {m:x=-2}: {m:(-1)(3)=-3<0}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:(x+2)(x-1)(x-3)<=0}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-2}, {m:1} and <span class="blank" data-answers="3">___</span>.</li>
+        <li>For {m:x>3} the product is positive. The sign alternates, so it is negative for {m:1<x<3} and for {m:x<}<span class="blank" data-answers="-2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The critical values are {m:-2}, 1 and 3. The product is negative for {m:x<-2} and for {m:1<x<3}. The inequality allows zero, so {m:x<=-2} or {m:1<=x<=3}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cubic and quartic inequalities</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the largest critical value of {m:(x+4)(x-1)(x-7)>0}. Type only the number.</p>
+      <ol class="ladder"><li>A critical value is a root of the product.</li><li>Each bracket is zero at a different value of {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You used the number inside each bracket as it is written. The bracket {m:(x+4)} is zero at {m:x=-4}, and {m:(x-7)} at {m:x=7}. The roots are {m:-4}, 1 and 7, so the largest is 7, not 4.</li>
+      </ul>
+      <div class="solution"><p>The roots are {m:x=-4}, {m:x=1} and {m:x=7}. The largest is 7.</p></div>
+    </div>
+    <div class="q" data-answers="1&lt;x&lt;3 or x&gt;6;x&gt;6 or 1&lt;x&lt;3" data-mode="exact">
+      <p class="qtext">Solve {m:(x-1)(x-3)(x-6)>0}. Type it like <span class="typed">x&lt;-1 or 2&lt;x&lt;5</span>.</p>
+      <ol class="ladder"><li>The critical values are 1, 3 and 6. For {m:x>6} all three brackets are positive.</li><li>The signs alternate as you cross each critical value.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;1 or 3&lt;x&lt;6;3&lt;x&lt;6 or x&lt;1">That is where the product is negative. For {m:x>6} the product is positive, so the positive parts are {m:x>6} and {m:1<x<3}, not {m:x<1} and {m:3<x<6}.</li>
+        <li data-if="x&gt;6">You kept only the right-hand part, {m:x>6}. The signs alternate, so the product is also positive for {m:1<x<3}.</li>
+      </ul>
+      <div class="solution"><p>The signs from the right are positive for {m:x>6}, negative for {m:3<x<6}, positive for {m:1<x<3} and negative for {m:x<1}. So {m:1<x<3} or {m:x>6}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;=-4 or 0&lt;=x&lt;=4;0&lt;=x&lt;=4 or x&lt;=-4" data-mode="exact">
+      <p class="qtext">Solve {m:x^3-16x<=0}. Type it like <span class="typed">x&lt;=-1 or 0&lt;=x&lt;=2</span>.</p>
+      <ol class="ladder"><li>Factorise: {m:x^3-16x=x(x-4)(x+4)}.</li><li>The critical values are {m:-4}, 0 and 4. For {m:x>4} the product is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4&lt;=x&lt;=4;4&gt;=x&gt;=-4">You divided by {m:x}, which reverses the inequality for negative {m:x}. That gives {m:x^2<=16}, but {m:x=-5} gives {m:-125-16*(-5)=-45}, which is less than 0, so {m:x=-5} should be in the answer.</li>
+        <li data-if="x&lt;-4 or 0&lt;x&lt;4;0&lt;x&lt;4 or x&lt;-4">The inequality has <em>or equal to</em>, so the critical values {m:-4}, 0 and 4 are included: {m:x<=-4} and {m:0<=x<=4}.</li>
+      </ul>
+      <div class="solution"><p>The signs from the right are positive for {m:x>4}, negative for {m:0<x<4}, positive for {m:-4<x<0} and negative for {m:x<-4}. Less than or equal to zero, with the critical values: {m:x<=-4} or {m:0<=x<=4}.</p></div>
+    </div>
+    <div class="q" data-answers="-3&lt;x&lt;-1 or 1&lt;x&lt;3;1&lt;x&lt;3 or -3&lt;x&lt;-1" data-mode="exact">
+      <p class="qtext">Solve {m:x^4-10x^2+9<0}. Type it like <span class="typed">-4&lt;x&lt;-2 or 1&lt;x&lt;5</span>.</p>
+      <ol class="ladder"><li>Factorise as {m:(x^2-1)(x^2-9)}, then as four brackets.</li><li>The critical values are {m:-3}, {m:-1}, 1 and 3. Which gaps are negative?</li></ol>
+      <ul class="wrong">
+        <li data-if="-3&lt;x&lt;3;3&gt;x&gt;-3">You treated it like a quadratic with roots {m:plusminus 3}. The factor {m:x^2-1} also changes sign, so {m:-1<x<1} is positive and must be left out.</li>
+      </ul>
+      <div class="solution"><p>{m:x^4-10x^2+9=(x-1)(x+1)(x-3)(x+3)}. The signs from the right are positive for {m:x>3}, negative for {m:1<x<3}, positive for {m:-1<x<1}, negative for {m:-3<x<-1} and positive for {m:x<-3}. So {m:-3<x<-1} or {m:1<x<3}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x}, with {m:-10<=x<=10}, satisfy {m:(x-1)(x-4)(x-7)<0}? Type only the number.</p>
+      <ol class="ladder"><li>The product is negative for {m:x<1} and for {m:4<x<7}.</li><li>Count the whole numbers from {m:-10} to 0, then those from 5 to 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You counted where the product is positive: 2 and 3, then 8, 9 and 10, which is 5 numbers. For {m:x>7} the product is positive, so it is negative on the other side of 7, in {m:4<x<7}, and for {m:x<1}.</li>
+      </ul>
+      <div class="solution"><p>The whole numbers from {m:-10} to 0 are 11 numbers, and 5 and 6 are 2 more. That is 13.</p></div>
+    </div>
+    <div class="q" data-answers="x&gt;-1" data-mode="exact">
+      <p class="qtext">Solve {m:(x+1)(x^2+2x+5)>0}. Type it like <span class="typed">x&lt;4</span>.</p>
+      <ol class="ladder"><li>Look at the discriminant of {m:x^2+2x+5}.</li><li>It is {m:4-20=-16}, so the quadratic is always positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-1">The wrong direction. The quadratic factor is positive, so it does not reverse anything, and {m:x+1>0} gives {m:x>-1}. Check {m:x=0}: {m:1*5=5>0}.</li>
+      </ul>
+      <div class="solution"><p>The discriminant of {m:x^2+2x+5} is {m:4-20=-16}, so it is positive for every {m:x}. Dividing by it leaves {m:x+1>0}, so {m:x>-1}.</p></div>
+    </div>
+    <div class="q" data-answers="-2&lt;=x&lt;=2 or x&gt;=3;x&gt;=3 or -2&lt;=x&lt;=2" data-mode="exact">
+      <p class="qtext">{m:x=2} is a root of {m:x^3-3x^2-4x+12}. Solve {m:x^3-3x^2-4x+12>=0}. Type it like <span class="typed">x&lt;=-5 or 0&lt;=x&lt;=1</span>.</p>
+      <ol class="ladder"><li>Divide by {m:(x-2)} to get a quadratic, then factorise it.</li><li>The quadratic is {m:x^2-x-6}. The critical values are {m:-2}, 2 and 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;=-2 or 2&lt;=x&lt;=3;2&lt;=x&lt;=3 or x&lt;=-2">That is where the cubic is negative or zero. For {m:x>3} it is positive, so the positive parts are {m:x>3} and {m:-2<x<2}.</li>
+        <li data-if="-2&lt;x&lt;2 or x&gt;3;x&gt;3 or -2&lt;x&lt;2">The inequality has <em>or equal to</em>, so the critical values are included: {m:-2<=x<=2} and {m:x>=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^3-3x^2-4x+12=(x-2)(x^2-x-6)=(x-2)(x-3)(x+2)}. The signs from the right are positive for {m:x>3}, negative for {m:2<x<3}, positive for {m:-2<x<2} and negative for {m:x<-2}. So {m:-2<=x<=2} or {m:x>=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the solution of {m:(x-2)^2(x+1)>=0}?</p>
+      <ul class="options">
+        <li data-correct>{m:x>=-1}</li>
+        <li data-why="At x equal to 2 the product is zero, and the inequality allows zero, so 2 is included. The squared bracket never makes the product negative.">{m:x>=-1}, with {m:x=2} left out</li>
+        <li data-why="That treats every bracket as changing the sign. The squared bracket never goes negative, so the sign depends only on the bracket x plus 1.">{m:x<=-1} or {m:x>=2}</li>
+      </ul>
+      <ol class="ladder"><li>The squared factor is never negative.</li><li>It is zero at {m:x=2}, which the inequality allows.</li></ol>
+      <div class="solution"><p>{m:(x-2)^2>=0} for every {m:x}, so the sign of the product is the sign of {m:x+1} (and the product is zero at {m:x=2}). So {m:x+1>=0}, which is {m:x>=-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can you not divide both sides of {m:x^3>4x} by {m:x}?</p>
+      <ul class="options">
+        <li data-correct>Because {m:x} could be negative, and dividing by a negative number reverses the inequality</li>
+        <li data-why="You can divide an inequality by a positive number and it keeps its direction. The difficulty is only that x might be negative, which reverses it.">Because dividing is never allowed in an inequality, and only adding and subtracting are allowed</li>
+        <li data-why="It is divisible: x cubed divided by x is x squared. The difficulty is the sign of x, which decides whether the inequality is reversed.">Because {m:x^3} is not divisible by {m:x} without leaving a remainder, so the division fails</li>
+      </ul>
+      <ol class="ladder"><li>What happens to an inequality when you divide by a negative number?</li><li>Do you know whether {m:x} is positive or negative?</li></ol>
+      <div class="solution"><p>Dividing by a negative number reverses the inequality, and you do not know the sign of {m:x}. Move everything to one side and factorise instead: {m:x^3-4x=x(x-2)(x+2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Rational inequalities: multiply by the square of the denominator</h2>
+    <p>Now let the expression be a fraction, such as {m:frac(x-1, x+2)>0}. The temptation is to multiply both sides by the denominator and clear the fraction. That is dangerous. If {m:x+2} is positive the inequality keeps its direction, and if {m:x+2} is negative it reverses, and you do not know which until you have solved the problem. The way out is to multiply by the <em>square</em> of the denominator. A square is never negative, and it is zero only at the value you must leave out anyway, so it never reverses the inequality. One factor of the square cancels the denominator, and a polynomial inequality is left.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to solve an inequality with a fraction, (1) write down the values that make a denominator zero: they are <b>excluded</b> from the answer; (2) multiply both sides by the square of the denominator, which is positive for every other {m:x}, so the direction does not change; (3) one factor of the denominator cancels, and you have a polynomial inequality; (4) solve it with critical values, as in lesson 1; (5) take out any excluded value that is still in the answer.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a numerator and a denominator</h3>
+      <p>Solve {m:frac(x-1, x+2)>0}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=-2}, so {m:x!=-2}.</li>
+        <li>Multiply both sides by {m:(x+2)^2}, which is positive: {m:(x-1)(x+2)>0}.</li>
+        <li>The critical values are {m:-2} and 1. The curve of {m:(x-1)(x+2)} is above the axis outside the roots: {m:x<-2} or {m:x>1}.</li>
+        <li>Check {m:x=-3}: {m:frac(-4, -1)=4>0}. Check {m:x=0}: {m:frac(-1, 2)<0}, so 0 is correctly left out.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an excluded value that is also a critical value</h3>
+      <p>Solve {m:frac(x+3, x-1)<=0}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=1}, so {m:x!=1}.</li>
+        <li>Multiply both sides by {m:(x-1)^2}: {m:(x+3)(x-1)<=0}.</li>
+        <li>The curve is below or on the axis between the roots: {m:-3<=x<=1}.</li>
+        <li>The value {m:x=1} makes the denominator zero, so it must be left out. The solution is {m:-3<=x<1}. The value {m:x=-3} is included, because there the fraction is {m:frac(0, -4)=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number on the right-hand side</h3>
+      <p>Solve {m:frac(3, x-2)<1}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=2}, so {m:x!=2}.</li>
+        <li>Multiply both sides by {m:(x-2)^2}: {m:3(x-2)<(x-2)^2}.</li>
+        <li>Expand: {m:3x-6<x^2-4x+4}. Collect on one side: {m:0<x^2-7x+10=(x-2)(x-5)}.</li>
+        <li>So {m:(x-2)(x-5)>0}, which is {m:x<2} or {m:x>5}. Check {m:x=0}: {m:frac(3, -2)=-1.5<1}. Check {m:x=3}: {m:3<1} is false. Check {m:x=6}: {m:0.75<1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic is left</h3>
+      <p>Solve {m:frac(2, x+1)>=x}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=-1}, so {m:x!=-1}.</li>
+        <li>Multiply both sides by {m:(x+1)^2}: {m:2(x+1)>=x(x+1)^2}.</li>
+        <li>Move everything to the right: {m:0>=x(x+1)^2-2(x+1)=(x+1)(x^2+x-2)=(x+1)(x+2)(x-1)}.</li>
+        <li>So {m:(x+1)(x+2)(x-1)<=0}. The critical values are {m:-2}, {m:-1} and 1. The signs from the right are positive, negative, positive, negative. The product is negative or zero for {m:x<=-2} and for {m:-1<=x<=1}.</li>
+        <li>Leave out the excluded value {m:x=-1}: the solution is {m:x<=-2} or {m:-1<x<=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic numerator</h3>
+      <p>Solve {m:frac(x^2-4, x+1)>0}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=-1}, so {m:x!=-1}.</li>
+        <li>Multiply both sides by {m:(x+1)^2}: {m:(x^2-4)(x+1)>0}, which is {m:(x-2)(x+2)(x+1)>0}.</li>
+        <li>The critical values are {m:-2}, {m:-1} and 2. The signs from the right are positive, negative, positive, negative.</li>
+        <li>The product is positive for {m:-2<x<-1} and for {m:x>2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what goes wrong if you multiply by the denominator</h3>
+      <p>Multiply {m:frac(x-1, x+2)>0} by {m:x+2} and see what you get.</p>
+      <ol class="steps">
+        <li>That gives {m:x-1>0}, so {m:x>1}.</li>
+        <li>But {m:x=-3} satisfies the original inequality: {m:frac(-4, -1)=4>0}. The answer {m:x>1} has lost the whole part {m:x<-2}.</li>
+        <li>For {m:x<-2} the denominator {m:x+2} is negative, and multiplying by it should have reversed the inequality. The square never needs this decision.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the numerator is zero</h3>
+      <p>Solve {m:frac(x-4, x+1)>=0}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=-1}, so {m:x!=-1}.</li>
+        <li>Multiply both sides by {m:(x+1)^2}: {m:(x-4)(x+1)>=0}.</li>
+        <li>The curve is above or on the axis outside the roots, and on them: {m:x<=-1} or {m:x>=4}.</li>
+        <li>Leave out {m:x=-1}: the solution is {m:x<-1} or {m:x>=4}. The value {m:x=4} stays in, because the fraction is {m:frac(0, 5)=0}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:frac(x+5, x-3)<0}.</p>
+      <ol class="steps">
+        <li>The denominator is zero at {m:x=3}. Multiply both sides by {m:(x-3)^2}: {m:(x+5)(x-3)<0}. The critical values are {m:-5} and <span class="blank" data-answers="3">___</span>.</li>
+        <li>The curve is below the axis between the roots, so {m:-5<x<}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The critical values are {m:-5} and 3. The curve of {m:(x+5)(x-3)} is below the axis between them, so {m:-5<x<3}. The value 3 is already outside this range, so nothing more needs leaving out.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: multiply by the square of the denominator</h2>
+    <div class="q" data-answers="x&lt;-1 or x&gt;1.5;x&gt;1.5 or x&lt;-1" data-mode="exact">
+      <p class="qtext">Solve {m:frac(2x-3, x+1)>0}. Type it like <span class="typed">x&lt;-2 or x&gt;0.5</span>.</p>
+      <ol class="ladder"><li>The denominator is zero at {m:x=-1}. Multiply both sides by {m:(x+1)^2}.</li><li>You get {m:(2x-3)(x+1)>0}. The roots are {m:-1} and {m:1.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;1.5">You multiplied by {m:x+1} as if it were positive. That gives {m:2x-3>0}, which is {m:x>1.5}, and loses {m:x<-1}: at {m:x=-2}, {m:frac(-7, -1)=7>0}.</li>
+        <li data-if="-1&lt;x&lt;1.5;1.5&gt;x&gt;-1">That is where the fraction is negative, {m:-1<x<1.5}. The curve of {m:(2x-3)(x+1)} is above the axis outside the roots.</li>
+      </ul>
+      <div class="solution"><p>{m:(2x-3)(x+1)>0} outside the roots {m:-1} and {m:1.5}. So {m:x<-1} or {m:x>1.5}.</p></div>
+    </div>
+    <div class="q" data-answers="-6&lt;=x&lt;2;2&gt;x&gt;=-6" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x+6, x-2)<=0}. Type it like <span class="typed">-1&lt;=x&lt;4</span>.</p>
+      <ol class="ladder"><li>The denominator is zero at {m:x=2}. Multiply both sides by {m:(x-2)^2}.</li><li>You get {m:(x+6)(x-2)<=0}, which gives {m:-6<=x<=2}. Now check the excluded value.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6&lt;=x&lt;=2;2&gt;=x&gt;=-6">You included {m:x=2}, where the denominator is zero and the fraction does not exist. Leave it out: {m:-6<=x<2}.</li>
+        <li data-if="x&lt;=-6 or x&gt;2;x&gt;2 or x&lt;=-6">That is where the fraction is positive or zero. Less than or equal to zero is the part between the roots, {m:-6} and 2.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+6)(x-2)<=0} gives {m:-6<=x<=2}. The value {m:x=2} is excluded, so {m:-6<=x<2}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;1 or x&gt;3;x&gt;3 or x&lt;1" data-mode="exact">
+      <p class="qtext">Solve {m:frac(4, x-1)<2}. Type it like <span class="typed">x&lt;0 or x&gt;5</span>.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:(x-1)^2} to get {m:4(x-1)<2(x-1)^2}.</li><li>Move everything to one side: {m:2(x-1)^2-4(x-1)>0}, and take out a common factor {m:2(x-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;3">You multiplied by {m:x-1} as if it were positive. That gives {m:4<2(x-1)}, so {m:x>3}. The part {m:x<1} is lost: at {m:x=0}, {m:frac(4, -1)=-4<2}.</li>
+        <li data-if="1&lt;x&lt;3;3&gt;x&gt;1">That is where the fraction is greater than 2, {m:1<x<3}. Check {m:x=2}: {m:frac(4, 1)=4}, which is not less than 2.</li>
+      </ul>
+      <div class="solution"><p>{m:4(x-1)<2(x-1)^2} gives {m:0<2(x-1)(x-3)}, so {m:(x-1)(x-3)>0}: {m:x<1} or {m:x>3}.</p></div>
+    </div>
+    <div class="q" data-answers="3&lt;x&lt;=3.5;3.5&gt;=x&gt;3" data-mode="exact">
+      <p class="qtext">Solve {m:frac(1, x-3)>=2}. Type it like <span class="typed">0&lt;x&lt;=2.5</span>.</p>
+      <ol class="ladder"><li>The denominator is zero at {m:x=3}. Multiply both sides by {m:(x-3)^2}: {m:x-3>=2(x-3)^2}.</li><li>Move everything to one side and take out the common factor {m:(x-3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3&lt;=x&lt;=3.5;3.5&gt;=x&gt;=3">You included {m:x=3}, where the denominator is zero. The fraction does not exist there, so {m:3<=x<=3.5} should start just above 3, as {m:3<x<=3.5}.</li>
+        <li data-if="x&lt;3 or x&gt;3.5;x&gt;3.5 or x&lt;3">That is where the fraction is less than 2. At {m:x=4}, {m:frac(1, 1)=1}, which is less than 2, so {m:x>3.5} is part of that, and it is the opposite of what is wanted.</li>
+      </ul>
+      <div class="solution"><p>{m:x-3>=2(x-3)^2} gives {m:(x-3)(2(x-3)-1)<=0}, which is {m:(x-3)(2x-7)<=0}. So {m:3<=x<=3.5}, and leaving out {m:x=3} gives {m:3<x<=3.5}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} satisfy {m:frac(x-1, x+4)<=0}? Type only the number.</p>
+      <ol class="ladder"><li>Multiply by {m:(x+4)^2}: {m:(x-1)(x+4)<=0}, so {m:-4<=x<=1}.</li><li>Which end must be left out? Then list the whole numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You counted {m:x=-4}, where the denominator is zero. The whole numbers are {m:-3}, {m:-2}, {m:-1}, 0 and 1, which is 5, not 6.</li>
+      </ul>
+      <div class="solution"><p>The solution is {m:-4<x<=1}, so the whole numbers are {m:-3}, {m:-2}, {m:-1}, 0 and 1. That is 5 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;-3 or 1&lt;x&lt;3;1&lt;x&lt;3 or x&lt;-3" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x^2-9, x-1)<0}. Type it like <span class="typed">x&lt;-2 or 0&lt;x&lt;4</span>.</p>
+      <ol class="ladder"><li>Multiply by {m:(x-1)^2} to get {m:(x^2-9)(x-1)<0}, and factorise.</li><li>The critical values are {m:-3}, 1 and 3. For {m:x>3} the product is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3&lt;x&lt;1 or x&gt;3;x&gt;3 or -3&lt;x&lt;1">That is where the fraction is positive. For {m:x>3} the product is positive, so it is negative for {m:1<x<3} and for {m:x<-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-3)(x+3)(x-1)<0}. The signs from the right are positive, negative, positive, negative. So {m:x<-3} or {m:1<x<3}.</p></div>
+    </div>
+    <div class="q" data-answers="0&lt;x&lt;6;6&gt;x&gt;0" data-mode="exact">
+      <p class="qtext">Solve {m:frac(6, x)>1}. Type it like <span class="typed">0&lt;x&lt;3</span>.</p>
+      <ol class="ladder"><li>The denominator is zero at {m:x=0}. Multiply both sides by {m:x^2}: {m:6x>x^2}.</li><li>Move everything to one side: {m:x^2-6x<0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;6">You multiplied by {m:x} as if it were positive. That gives {m:6>x}. But {m:x=-1} gives {m:frac(6, -1)=-6}, which is not greater than 1.</li>
+        <li data-if="x&lt;0 or x&gt;6;x&gt;6 or x&lt;0">That is where {m:x(x-6)>0}, the wrong way round. We need {m:x(x-6)<0}, which is between the roots.</li>
+      </ul>
+      <div class="solution"><p>{m:6x>x^2} gives {m:x(x-6)<0}, which is {m:0<x<6}. Check {m:x=3}: {m:frac(6, 3)=2>1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is the square of the denominator used to clear a fraction in an inequality?</p>
+      <ul class="options">
+        <li data-correct>A square is positive, so the inequality keeps its direction whatever the sign of the denominator</li>
+        <li data-why="The excluded value is still excluded. The original fraction does not exist where the denominator is zero, so that value never belongs to the answer.">A square removes the denominator completely, so no value has to be left out of the answer afterwards</li>
+        <li data-why="The size of the square does not help. What matters is that a square is never negative, so it cannot reverse the inequality.">A square is larger than the denominator, so the numbers in the inequality become easier to work with</li>
+      </ul>
+      <ol class="ladder"><li>What does an inequality do when you multiply by a negative number?</li><li>Can a square ever be negative?</li></ol>
+      <div class="solution"><p>A square is never negative. Multiplying by a positive number keeps the direction of the inequality, so there is no need to know the sign of the denominator.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Both sides of {m:frac(x, x+3)<=2} are multiplied by {m:(x+3)^2}. Which is the correct result?</p>
+      <ul class="options">
+        <li data-correct>{m:x(x+3)<=2(x+3)^2}</li>
+        <li data-why="The right side has been multiplied by an extra factor of x plus 3. Both sides are multiplied by the same square and nothing more, so the right side stays 2 times the square.">{m:x(x+3)<=2(x+3)^2(x+3)}</li>
+        <li data-why="The inequality has been reversed. The square of x plus 3 is positive, so the direction stays the same.">{m:x(x+3)>=2(x+3)^2}</li>
+      </ul>
+      <ol class="ladder"><li>One factor of {m:(x+3)^2} cancels the denominator on the left.</li><li>The right-hand side is {m:2} times the whole square.</li></ol>
+      <div class="solution"><p>{m:frac(x, x+3)*(x+3)^2=x(x+3)}, and {m:2*(x+3)^2} stays as it is. The direction does not change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. One fraction and a sign diagram</h2>
+    <p>When there are fractions on both sides, or an {m:x} on one side and a fraction on the other, you can still multiply by a square, but the working grows. A tidier way is to <b>subtract so that one side is zero</b>, put everything over a common denominator, and factorise the numerator and the denominator. The sign of a fraction depends on the signs of its factors, and it changes at every critical value, whether the factor is in the numerator or the denominator. List the critical values from both in order, find the sign in each gap, and you have a <b>sign diagram</b>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to solve {m:frac(P, Q)>0}, {m:frac(P, Q)<0} and the versions with <em>or equal to</em>: (1) move everything to one side and combine into one fraction; (2) factorise the numerator and denominator; (3) list every critical value, from both, in order; (4) find the sign of the fraction in each gap: it is positive for {m:x} larger than every critical value (when the factors have positive coefficients of {m:x}), and it changes each time you cross a value that makes a factor of odd power zero; (5) choose the gaps. A critical value from the numerator is included only with <em>or equal to</em>. A critical value from the denominator is <b>never</b> included.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two fractions</h3>
+      <p>Solve {m:frac(2, x-3)>frac(1, x+1)}.</p>
+      <ol class="steps">
+        <li>Subtract: {m:frac(2, x-3)-frac(1, x+1)>0}. Use the common denominator {m:(x-3)(x+1)}.</li>
+        <li>The numerator is {m:2(x+1)-(x-3)=x+5}. So {m:frac(x+5, (x-3)(x+1))>0}.</li>
+        <li>The critical values are {m:-5}, {m:-1} and 3. The fraction is positive for {m:x>3}, and the sign alternates as you move left: negative for {m:-1<x<3}, positive for {m:-5<x<-1}, negative for {m:x<-5}.</li>
+        <li>The fraction is positive for {m:-5<x<-1} and for {m:x>3}. Check {m:x=-3}: {m:frac(2, -6)=-0.33} and {m:frac(1, -2)=-0.5}, and {m:-0.33>-0.5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number on the right-hand side</h3>
+      <p>Solve {m:frac(x+1, x-2)>=3}.</p>
+      <ol class="steps">
+        <li>Subtract: {m:frac(x+1, x-2)-3>=0}. Put it over {m:x-2}: {m:frac(x+1-3(x-2), x-2)=frac(7-2x, x-2)}.</li>
+        <li>The critical values are 2 (from the denominator) and {m:3.5} (from the numerator).</li>
+        <li>For {m:x>3.5} the numerator is negative and the denominator is positive, so the fraction is negative. For {m:2<x<3.5} both are positive, so the fraction is positive. For {m:x<2} the numerator is positive and the denominator is negative, so the fraction is negative.</li>
+        <li>The fraction is positive or zero for {m:2<x<=3.5}. The value 3.5 is included because the numerator is zero there and the inequality allows zero. The value 2 is never included. Check {m:x=3}: {m:frac(4, 1)=4>=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: four critical values</h3>
+      <p>Solve {m:frac((x+2)(x-3), x(x-1))<=0}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-2}, 0, 1 and 3. The values 0 and 1 come from the denominator and can never be in the answer.</li>
+        <li>For {m:x>3} every factor is positive, so the fraction is positive.</li>
+        <li>Moving left, the sign changes at each critical value: negative for {m:1<x<3}, positive for {m:0<x<1}, negative for {m:-2<x<0}, positive for {m:x<-2}.</li>
+        <li>The fraction is negative or zero for {m:-2<=x<0} and for {m:1<x<=3}. The values {m:-2} and 3 are included (numerator zero). The values 0 and 1 are not. Check {m:x=2}: {m:frac(4*(-1), 2*1)=-2<=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a squared factor in the denominator</h3>
+      <p>Solve {m:frac(x-2, (x+1)^2)<0}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-1} and 2. The denominator {m:(x+1)^2} is positive for every {m:x} except {m:x=-1}, where it is zero.</li>
+        <li>So the sign of the fraction is the sign of {m:x-2}. It is negative for {m:x<2}.</li>
+        <li>Leave out {m:x=-1}: the solution is {m:x<-1} or {m:-1<x<2}. A squared factor does not change the sign, so the sign is the same on both sides of {m:-1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: cancelling a common factor</h3>
+      <p>Solve {m:frac(x^2-1, x-1)>0}.</p>
+      <ol class="steps">
+        <li>Factorise the numerator: {m:frac((x-1)(x+1), x-1)}. The value {m:x=1} makes the denominator zero, so {m:x!=1}.</li>
+        <li>For every other {m:x}, the fraction is equal to {m:x+1}. This is cancelling a common factor, and it does not need the sign of {m:x-1}.</li>
+        <li>So {m:x+1>0}, which is {m:x>-1}. Leave out {m:x=1}: the solution is {m:-1<x<1} or {m:x>1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a denominator with no roots</h3>
+      <p>Solve {m:frac(x+1, x^2-2x+5)<=0}.</p>
+      <ol class="steps">
+        <li>The denominator has discriminant {m:4-20=-16}, which is negative, so it is never zero and never negative: it is positive for every {m:x}.</li>
+        <li>The sign of the fraction is the sign of the numerator, {m:x+1}. It is negative or zero for {m:x<=-1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why you do not cross-multiply</h3>
+      <p>Cross-multiply {m:frac(2, x-3)>frac(1, x+1)} and see what you get.</p>
+      <ol class="steps">
+        <li>Cross-multiplying gives {m:2(x+1)>x-3}, so {m:x>-5}.</li>
+        <li>But {m:x=0} gives {m:frac(2, -3)=-0.67} and {m:frac(1, 1)=1}, and {m:-0.67>1} is false. So {m:x=0} is not a solution, although {m:x>-5} includes it.</li>
+        <li>Cross-multiplying means multiplying by both denominators, and the product {m:(x-3)(x+1)} can be negative. Subtracting first avoids the problem.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:frac(1, x)>frac(1, x+3)}.</p>
+      <ol class="steps">
+        <li>Subtract: {m:frac(1, x)-frac(1, x+3)=frac(m, x(x+3))}, where the numerator is {m:(x+3)-x=m} and {m:m=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The numerator is positive, so the fraction is positive when {m:x(x+3)>0}. The critical values are {m:-3} and <span class="blank" data-answers="0">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The numerator is {m:(x+3)-x=3}, which is positive. So the fraction is positive when {m:x(x+3)>0}, which is {m:x<-3} or {m:x>0}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one fraction and a sign diagram</h2>
+    <div class="q" data-answers="-8&lt;x&lt;-2 or x&gt;1;x&gt;1 or -8&lt;x&lt;-2" data-mode="exact">
+      <p class="qtext">Solve {m:frac(3, x-1)>frac(2, x+2)}. Type it like <span class="typed">x&lt;-3 or 0&lt;x&lt;4</span>.</p>
+      <ol class="ladder"><li>Subtract and use the common denominator {m:(x-1)(x+2)}.</li><li>The numerator is {m:3(x+2)-2(x-1)}. Simplify it, then find the critical values.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;-8">You cross-multiplied: {m:3(x+2)>2(x-1)} gives {m:x>-8}. That includes {m:x=0}, but {m:frac(3, -1)=-3} is not greater than {m:frac(2, 2)=1}.</li>
+        <li data-if="x&lt;-8 or -2&lt;x&lt;1;-2&lt;x&lt;1 or x&lt;-8">That is where the fraction is negative, {m:x<-8} or {m:-2<x<1}. For {m:x>1} every factor is positive, so the fraction is positive there, and it alternates going left.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3, x-1)-frac(2, x+2)=frac(x+8, (x-1)(x+2))>0}. The critical values are {m:-8}, {m:-2} and 1. The signs from the right are positive, negative, positive, negative. So {m:-8<x<-2} or {m:x>1}.</p></div>
+    </div>
+    <div class="q" data-answers="-2&lt;=x&lt;-1;-1&gt;x&gt;=-2" data-mode="exact">
+      <p class="qtext">Solve {m:frac(2x+3, x+1)<=1}. Type it like <span class="typed">0&lt;=x&lt;3</span>.</p>
+      <ol class="ladder"><li>Subtract 1 and write it as one fraction: {m:frac(2x+3-(x+1), x+1)}.</li><li>The numerator is {m:x+2}. The critical values are {m:-2} and {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2&lt;=x&lt;=-1;-1&gt;=x&gt;=-2">You included {m:x=-1}, where the denominator is zero. The fraction does not exist there, so {m:-2<=x<=-1} must stop just before {m:-1}.</li>
+        <li data-if="x&lt;=-2 or x&gt;-1;x&gt;-1 or x&lt;=-2">That is where the fraction is positive or zero. Less than or equal to zero is the gap between {m:-2} and {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(x+2, x+1)<=0}. The fraction is negative between the critical values, and zero at {m:x=-2}. So {m:-2<=x<-1}. Check {m:x=-1.5}: {m:frac(0.5, -0.5)=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="-4&lt;=x&lt;=1 or x&gt;3;x&gt;3 or -4&lt;=x&lt;=1" data-mode="exact">
+      <p class="qtext">Solve {m:frac((x-1)(x+4), x-3)>=0}. Type it like <span class="typed">x&lt;=-2 or 0&lt;=x&lt;5</span>.</p>
+      <ol class="ladder"><li>The critical values are {m:-4}, 1 and 3. For {m:x>3} the fraction is positive.</li><li>The sign changes at each critical value, going left.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4&lt;=x&lt;=1 or x&gt;=3;x&gt;=3 or -4&lt;=x&lt;=1">You included {m:x=3}, where the denominator is zero. The numerator values {m:-4} and 1 are included, but 3 comes from the denominator and never is.</li>
+        <li data-if="x&lt;=-4 or 1&lt;=x&lt;3;1&lt;=x&lt;3 or x&lt;=-4">That is where the fraction is negative or zero, {m:x<=-4} or {m:1<=x<3}. For {m:x>3} it is positive, and the sign alternates going left.</li>
+      </ul>
+      <div class="solution"><p>The signs from the right are positive for {m:x>3}, negative for {m:1<x<3}, positive for {m:-4<x<1} and negative for {m:x<-4}. Positive or zero, with the numerator values included and 3 left out: {m:-4<=x<=1} or {m:x>3}.</p></div>
+    </div>
+    <div class="q" data-answers="x&gt;5" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x-5, x^2+4)>0}. Type it like <span class="typed">x&gt;2</span>.</p>
+      <ol class="ladder"><li>Does {m:x^2+4} ever equal zero, or go negative?</li><li>It is at least 4, so it is always positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;5">The wrong direction. The denominator {m:x^2+4} is positive, so the sign is the sign of {m:x-5}, which is positive for {m:x>5}. Check {m:x=6}: {m:frac(1, 40)>0}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+4>=4>0} for every {m:x}, so the sign of the fraction is the sign of {m:x-5}. So {m:x>5}.</p></div>
+    </div>
+    <div class="q" data-answers="-3&lt;=x&lt;1 or x&gt;1;x&gt;1 or -3&lt;=x&lt;1" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x+3, (x-1)^2)>=0}. Type it like <span class="typed">x&lt;-1 or x&gt;-1</span>.</p>
+      <ol class="ladder"><li>The squared factor in the denominator is never negative.</li><li>So the sign is the sign of {m:x+3}, except at {m:x=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;=-3">You forgot the excluded value. The denominator is zero at {m:x=1}, so the fraction does not exist there, and 1 must be left out of {m:x>=-3}.</li>
+        <li data-if="x&lt;=-3">The wrong direction. The squared denominator is positive, so the sign is the sign of {m:x+3}, which is positive or zero for {m:x>=-3}.</li>
+      </ul>
+      <div class="solution"><p>The fraction has the sign of {m:x+3} for {m:x!=1}. So {m:x>=-3}, leaving out {m:x=1}: {m:-3<=x<1} or {m:x>1}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x}, with {m:-6<=x<=6}, satisfy {m:frac(1, x)>frac(1, x+4)}? Type only the number.</p>
+      <ol class="ladder"><li>Subtract: the fraction is {m:frac(4, x(x+4))}, and its numerator is positive.</li><li>So {m:x(x+4)>0}, which is {m:x<-4} or {m:x>0}. Count the whole numbers in range.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You counted {m:x=-4} and {m:x=0}, where a denominator is zero. The whole numbers are {m:-6}, {m:-5} and 1 to 6, which is 8, not 10.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, x)-frac(1, x+4)=frac(4, x(x+4))>0} gives {m:x<-4} or {m:x>0}. The whole numbers are {m:-6}, {m:-5}, and 1 to 6. That is 8 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="x&gt;=4" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x^2-9, x+3)>=1}. Type it like <span class="typed">x&gt;=2</span>.</p>
+      <ol class="ladder"><li>Factorise the numerator: {m:(x-3)(x+3)}. Cancel the common factor, remembering that {m:x!=-3}.</li><li>The fraction equals {m:x-3} for every {m:x!=-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;=-3 or x&gt;=4;x&gt;=4 or x&lt;=-3">You multiplied by {m:x+3} as if it were positive, which gives {m:(x+3)(x-4)>=0}. But {m:x=-4} gives {m:frac(7, -1)=-7}, which is not at least 1, and {m:x=-3} is not allowed.</li>
+      </ul>
+      <div class="solution"><p>For {m:x!=-3}, the fraction equals {m:x-3}. So {m:x-3>=1}, which gives {m:x>=4}. This already leaves out {m:x=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the sum of the critical values of {m:frac((x-1)(x+3), x(x-5))}. Type only the number.</p>
+      <ol class="ladder"><li>Critical values come from the numerator and the denominator.</li><li>List all four, then add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You added only the numerator values, {m:1+(-3)=-2}. The denominator is zero at 0 and 5, so those are critical values too. The sum is {m:1-3+0+5=3}.</li>
+      </ul>
+      <div class="solution"><p>The numerator is zero at 1 and {m:-3}. The denominator is zero at 0 and 5. The sum is {m:1-3+0+5=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the solution of {m:frac(x-2, x+1)<=0} is true?</p>
+      <ul class="options">
+        <li data-correct>The value {m:x=2} is in the solution, but {m:x=-1} is not</li>
+        <li data-why="The fraction does not exist at x equal to minus 1, because the denominator is zero there. A value that makes the denominator zero is never in the solution.">Both {m:x=2} and {m:x=-1} are in the solution, because the inequality says or equal to</li>
+        <li data-why="Only the values that make the denominator zero are never included. At x equal to 2 the fraction is zero, and the inequality allows zero, so 2 is included.">Neither {m:x=2} nor {m:x=-1} is in the solution, because critical values are never included</li>
+      </ul>
+      <ol class="ladder"><li>What is the fraction at {m:x=2}?</li><li>What happens to the fraction at {m:x=-1}?</li></ol>
+      <div class="solution"><p>At {m:x=2} the fraction is {m:frac(0, 3)=0}, which is allowed. At {m:x=-1} the denominator is zero, so the fraction does not exist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Reading the answer from a graph</h2>
+    <p>An inequality {m:f(x)>g(x)} asks where the graph of {m:y=f(x)} lies <em>above</em> the graph of {m:y=g(x)}. So a sketch can both solve an inequality and check the algebra. The boundary points are where the graphs meet, which you find by solving {m:f(x)=g(x)}. For a fraction, the curve also jumps across each vertical asymptote, so the asymptotes are boundaries too. Between neighbouring boundaries, one graph stays above the other.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to use a graph for {m:f(x)>g(x)}: (1) sketch both graphs; (2) find the {m:x}-values where they meet by solving {m:f(x)=g(x)}, and mark the values where a vertical asymptote is; (3) read off where {m:y=f(x)} is above {m:y=g(x)}. A meeting point is included only if the inequality has <em>or equal to</em>. An asymptote is never included. To check an algebraic answer, test one value in each region and compare with the graph.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve above a line</h3>
+      <p>Solve {m:frac(6, x-1)>x}, using the graph of {m:y=frac(6, x-1)} and the line {m:y=x}.</p>
+      <ol class="steps">
+        <li>Solve {m:frac(6, x-1)=x}: {m:6=x(x-1)}, so {m:x^2-x-6=(x-3)(x+2)=0}. The curve meets the line at {m:x=-2} and {m:x=3}, at the points {m:(-2, -2)} and {m:(3, 3)}.</li>
+        <li>The asymptote is the vertical line {m:x=1}.</li>
+        <li>Reading the picture, the curve is above the line to the left of {m:-2} and between the asymptote {m:x=1} and {m:x=3}.</li>
+        <li>The solution is {m:x<-2} or {m:1<x<3}. Check by algebra: {m:frac(6, x-1)-x=frac(-(x-3)(x+2), x-1)}, which is positive when {m:frac((x-3)(x+2), x-1)<0}, and the signs from the right are positive, negative, positive, negative.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:rational-inequalities-above-line}<figcaption>The curve {m:y=frac(6, x-1)} (solid) and the line {m:y=x} (dashed), with the asymptote {m:x=1}. They meet at {m:(-2, -2)} and {m:(3, 3)}. The curve is above the line for {m:x<-2} and for {m:1<x<3}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a curve that touches without crossing</h3>
+      <p>Solve {m:x^3>3x+2}.</p>
+      <ol class="steps">
+        <li>Move everything to one side: {m:x^3-3x-2>0}. Try {m:x=-1}: {m:-1+3-2=0}. So {m:(x+1)} is a factor.</li>
+        <li>Divide: {m:x^3-3x-2=(x+1)(x^2-x-2)=(x+1)^2(x-2)}.</li>
+        <li>The critical values are {m:-1} (squared) and 2. The curve of {m:y=x^3} meets the line {m:y=3x+2} at both values, but at {m:x=-1} it touches the line and carries on above it, without crossing.</li>
+        <li>So the sign changes only at {m:x=2}. The factor {m:(x+1)^2} is positive except at {m:x=-1}, where the two sides are equal, and that is not greater. The solution is {m:x>2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve above a line, with a graph</h3>
+      <p>Solve {m:frac(2, x-2)>=1}.</p>
+      <ol class="steps">
+        <li>Solve {m:frac(2, x-2)=1}: {m:2=x-2}, so {m:x=4}. The asymptote of the curve is {m:x=2}.</li>
+        <li>To the right of 2 the curve comes down from a great height, and meets the line {m:y=1} at {m:x=4}, so it is above the line for {m:2<x<4}. To the left of 2 the curve is below the axis, so it is below the line.</li>
+        <li>The meeting point {m:x=4} is included, because the inequality has <em>or equal to</em>. The asymptote is not. So {m:2<x<=4}.</li>
+        <li>Check by algebra: multiply by {m:(x-2)^2}: {m:2(x-2)>=(x-2)^2}, so {m:(x-2)(4-x)>=0}, which is {m:2<=x<=4}, and leaving out {m:x=2} gives the same answer.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking an answer with test values</h3>
+      <p>A student finds that {m:frac(3, x-2)<1} has the solution {m:x<2} or {m:x>5}. Check it.</p>
+      <ol class="steps">
+        <li>Choose one value in each region the answer separates. In {m:x<2}, take {m:x=0}: {m:frac(3, -2)=-1.5<1}, true.</li>
+        <li>In {m:2<x<5}, take {m:x=3}: {m:frac(3, 1)=3<1}, false. So this region should be left out, and it is.</li>
+        <li>In {m:x>5}, take {m:x=6}: {m:frac(3, 4)=0.75<1}, true.</li>
+        <li>The test values agree with the answer. A single test value in each region is enough, because the sign cannot change inside a region.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Use the graph in the first worked example to solve {m:frac(6, x-1)<x}.</p>
+      <ol class="steps">
+        <li>The curve is below the line between {m:x=}<span class="blank" data-answers="-2">___</span> and the asymptote {m:x=1}.</li>
+        <li>The curve is also below the line to the right of {m:x=}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The curve is below the line for {m:-2<x<1} and for {m:x>3}. The meeting points and the asymptote are left out, because the inequality is strict.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: reading the answer from a graph</h2>
+    <div class="q" data-answers="0&lt;x&lt;1 or x&gt;4;x&gt;4 or 0&lt;x&lt;1" data-mode="exact">
+      <p class="qtext">The graphs of {m:y=frac(4, x)} and {m:y=5-x} are shown. Use them to solve {m:frac(4, x)>5-x}. Type it like <span class="typed">x&lt;-2 or 1&lt;x&lt;3</span>.</p>
+      <figure class="figure qfig">{fig:rational-inequalities-which-region}</figure>
+      <ol class="ladder"><li>Read the {m:x}-values where the curve meets the line. The asymptote of the curve is the {m:y}-axis, {m:x=0}.</li><li>Where is the solid curve above the dashed line?</li></ol>
+      <ul class="wrong">
+        <li data-if="1&lt;x&lt;4;4&gt;x&gt;1">That is where the line is above the curve, between {m:1} and {m:4}. The curve is above the line near the {m:y}-axis on the right, and again further right, not between the meeting points.</li>
+        <li data-if="x&gt;4">You found the part to the right of 4, and missed the part between the {m:y}-axis and 1, where the curve rises steeply above the line.</li>
+      </ul>
+      <div class="solution"><p>The graphs meet at {m:x=1} and {m:x=4}, and the asymptote is {m:x=0}. The curve is above the line for {m:0<x<1} and for {m:x>4}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;0 or 1&lt;x&lt;4;1&lt;x&lt;4 or x&lt;0" data-mode="exact">
+      <p class="qtext">Use the graphs of {m:y=frac(4, x)} and {m:y=5-x} in the last question to solve {m:frac(4, x)<5-x}. Type it like <span class="typed">x&lt;-2 or 1&lt;x&lt;3</span>.</p>
+      <ol class="ladder"><li>The curve is below the line where the solid curve is under the dashed line.</li><li>Remember the left-hand piece of the curve, where {m:x<0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1&lt;x&lt;4;4&gt;x&gt;1">You missed the left-hand piece. The part {m:1<x<4} is right, but for {m:x<0} the curve is below the axis and the line is above it, so the curve is below the line there too.</li>
+        <li data-if="0&lt;x&lt;1 or x&gt;4;x&gt;4 or 0&lt;x&lt;1">That is where the curve is above the line, {m:0<x<1} or {m:x>4}, which was the answer to the last question. Here the curve must be below.</li>
+      </ul>
+      <div class="solution"><p>The curve is below the line for {m:x<0} and for {m:1<x<4}. The meeting points {m:x=1} and {m:x=4}, and the asymptote {m:x=0}, are left out.</p></div>
+    </div>
+    <div class="q" data-answers="2, 5;5, 2;2 or 5;5 or 2;2 and 5;5 and 2" data-mode="value">
+      <p class="qtext">Find the {m:x}-coordinates of the points where {m:y=frac(10, x)} meets {m:y=7-x}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Put the two expressions for {m:y} equal: {m:frac(10, x)=7-x}.</li><li>Multiply by {m:x} (this is an equation, so it is safe) and collect: {m:x^2-7x+10=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2, -5;-5, -2;-2 or -5;-5 or -2;-2 and -5;-5 and -2">You read each root with the sign inside its bracket. {m:(x-2)(x-5)=0} gives {m:x=2} and {m:x=5}. Check {m:x=5}: {m:frac(10, 5)=2=7-5}.</li>
+      </ul>
+      <div class="solution"><p>{m:10=7x-x^2} gives {m:x^2-7x+10=(x-2)(x-5)=0}, so {m:x=2} or {m:x=5}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;0 or x&gt;2;x&gt;2 or x&lt;0" data-mode="exact">
+      <p class="qtext">Solve {m:x^2>frac(8, x)}. Type it like <span class="typed">x&lt;-1 or x&gt;3</span>.</p>
+      <ol class="ladder"><li>The denominator is zero at {m:x=0}. Multiply both sides by {m:x^2}: {m:x^4>8x}.</li><li>Move everything to one side: {m:x^4-8x=x(x^3-8)=x(x-2)(x^2+2x+4)}, and the last factor is always positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;2">You multiplied by {m:x} as if it were positive, giving {m:x^3>8}. For {m:x=-1}, {m:x^2=1} and {m:frac(8, -1)=-8}, and {m:1>-8}, so negative values work too.</li>
+      </ul>
+      <div class="solution"><p>{m:x^4-8x>0} gives {m:x(x-2)(x^2+2x+4)>0}. The quadratic factor has discriminant {m:4-16<0}, so it is positive. So {m:x(x-2)>0}: {m:x<0} or {m:x>2}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">The curve {m:y=x^3} and the line {m:y=12x-16} touch at one point and cross at another. Find the {m:x}-coordinate of the point where they cross. Type only the number.</p>
+      <ol class="ladder"><li>Put the two equal: {m:x^3-12x+16=0}. One root is {m:x=2}.</li><li>A touching point is a repeated root. Factorise fully.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You found the point where they touch. At {m:x=2} the factor {m:(x-2)} is squared, so the curve does not cross the line there. The crossing is at the single root, {m:x=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^3-12x+16=(x-2)^2(x+4)=0}. The repeated root {m:x=2} is where they touch, and the single root {m:x=-4} is where they cross.</p></div>
+    </div>
+    <div class="q" data-answers="x&gt;=-4" data-mode="exact">
+      <p class="qtext">Solve {m:x^3>=12x-16}. Type it like <span class="typed">x&gt;=3</span>.</p>
+      <ol class="ladder"><li>Move everything to one side: {m:x^3-12x+16>=0}.</li><li>It factorises as {m:(x-2)^2(x+4)}. The squared factor is never negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;-4">The inequality has <em>or equal to</em>. At {m:x=-4} and at {m:x=2} the two sides are equal, which is allowed, so {m:x=-4} is included.</li>
+        <li data-if="x&lt;=-4">The wrong direction. For {m:x=0}, {m:0>=-16}, which is true, and 0 is not in {m:x<=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)^2(x+4)>=0}. The squared factor is zero at {m:x=2} and positive elsewhere, so the sign is that of {m:x+4}. So {m:x+4>=0}, which is {m:x>=-4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The graphs of {m:y=f(x)} and {m:y=g(x)} cross at {m:x=1} and {m:x=4}, and {m:f} has a vertical asymptote at {m:x=0}. The graph of {m:f} is above the graph of {m:g} for {m:x<0} and for {m:1<x<4}. Which is the solution of {m:f(x)>=g(x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:x<0} or {m:1<=x<=4}</li>
+        <li data-why="The function f does not exist at x equal to 0, because of the asymptote. A value at an asymptote is never included, even when the inequality has or equal to.">{m:x<=0} or {m:1<=x<=4}</li>
+        <li data-why="At x equal to 1 and at x equal to 4 the two graphs meet, so f equals g there, and the inequality allows equal, so those values are included.">{m:x<0} or {m:1<x<4}</li>
+      </ul>
+      <ol class="ladder"><li>At a point where the graphs cross, are {m:f(x)} and {m:g(x)} equal?</li><li>Does {m:f(0)} exist?</li></ol>
+      <div class="solution"><p>The crossing points {m:x=1} and {m:x=4} are included, because {m:f=g} there. The asymptote {m:x=0} is not.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The graphs of {m:y=frac(4, x)} and {m:y=5-x} meet at two points. Find the larger of the two {m:y}-coordinates. Type only the number.</p>
+      <ol class="ladder"><li>The graphs meet at {m:x=1} and {m:x=4}.</li><li>Find {m:y} at each point using {m:y=5-x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You gave the {m:y}-coordinate of the point at {m:x=4}, which is {m:5-4=1}. The point at {m:x=1} has {m:y=5-1=4}, which is larger.</li>
+      </ul>
+      <div class="solution"><p>At {m:x=1}, {m:y=5-1=4}. At {m:x=4}, {m:y=5-4=1}. The larger is 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that, for {m:x!=-2}, the inequality {m:frac(x-1, x+2)>0} has the same solutions as {m:(x-1)(x+2)>0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply both sides of the first inequality by {m:(x+2)^2}.</li><li>Say why the direction of the inequality does not change.</li></ol>
+      <div class="solution">
+        <p>For {m:x!=-2}, {m:(x+2)^2>0}. Multiplying both sides of {m:frac(x-1, x+2)>0} by it keeps the direction: {m:frac(x-1, x+2)*(x+2)^2=(x-1)(x+2)}, so {m:(x-1)(x+2)>0}. Dividing by {m:(x+2)^2} reverses each step, so the two inequalities have the same solutions.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:(x+2)^2>0} when {m:x!=-2}, so the direction of the inequality is kept</li><li><b>M1</b> for multiplying: {m:frac(x-1, x+2)*(x+2)^2=(x-1)(x+2)}</li><li><b>A1</b> for the conclusion that the two inequalities have the same solutions (the steps can be reversed by dividing)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:frac(1, x-a)-frac(1, x-b)=frac(a-b, (x-a)(x-b))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the common denominator {m:(x-a)(x-b)}.</li><li>Write the numerator, taking care with the brackets.</li></ol>
+      <div class="solution">
+        <p>The common denominator is {m:(x-a)(x-b)}, so the left side is {m:frac((x-b)-(x-a), (x-a)(x-b))}. The numerator is {m:x-b-x+a=a-b}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the common denominator {m:(x-a)(x-b)}</li><li><b>M1</b> for the numerator {m:(x-b)-(x-a)}, with the brackets</li><li><b>A1</b> for {m:x-b-x+a=a-b}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:x^3-3x^2+4=(x+1)(x-2)^2}, and deduce that {m:x^3-3x^2+4>=0} for every {m:x>=-1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Expand {m:(x-2)^2} first, then multiply by {m:(x+1)}.</li><li>For the deduction, look at the sign of each factor when {m:x>=-1}.</li></ol>
+      <div class="solution">
+        <p>{m:(x-2)^2=x^2-4x+4}. Then {m:(x+1)(x^2-4x+4)=x^3-4x^2+4x+x^2-4x+4=x^3-3x^2+4}. For {m:x>=-1}, {m:x+1>=0}, and {m:(x-2)^2>=0} for every {m:x}, so the product of the two is at least 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x-2)^2=x^2-4x+4}</li><li><b>M1</b> for multiplying by {m:(x+1)}</li><li><b>A1</b> for collecting to {m:x^3-3x^2+4}</li><li><b>A1</b> for {m:x+1>=0} and {m:(x-2)^2>=0}, so the product is at least 0</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that, when {m:g(x)!=0}, the fraction {m:frac(f(x), g(x))} and the product {m:f(x)g(x)} always have the same sign. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the fraction as {m:f(x)g(x)} divided by something.</li><li>What is the sign of {m:g(x)^2}?</li></ol>
+      <div class="solution">
+        <p>{m:frac(f(x), g(x))=frac(f(x)g(x), g(x)^2)}. Since {m:g(x)!=0}, {m:g(x)^2>0}. Dividing a number by a positive number does not change its sign, so the fraction has the sign of {m:f(x)g(x)}, and is zero when {m:f(x)g(x)} is zero.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(f(x), g(x))=frac(f(x)g(x), g(x)^2)}</li><li><b>B1</b> for {m:g(x)^2>0}</li><li><b>A1</b> for the conclusion that the signs agree</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the solution back to the inequality</h2>
+    <p>So far you started with an inequality and found its solution. You can also start with a solution and build an inequality that has it. The critical values tell you which factors to use, and the pattern of signs tells you which way the inequality goes. This is a good way to test that you understand sign diagrams: if you can build one, you can read one.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the inequality to the solution: {m:frac(x-4, x-1)>0} has the critical values 1 and 4, and the signs from the right are positive, negative, positive. So {m:x<1} or {m:x>4}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the solution to the inequality: the solution {m:x<1} or {m:x>4} has the critical values 1 and 4. The solution is positive on the outside, and 1 must be an excluded value. So {m:frac(x-4, x-1)>0} has this solution.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic</h3>
+      <p>Write a cubic inequality whose solution is {m:x<-1} or {m:2<x<5}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-1}, 2 and 5, so the factors are {m:(x+1)}, {m:(x-2)} and {m:(x-5)}.</li>
+        <li>For {m:x>5} the product {m:(x+1)(x-2)(x-5)} is positive. The solution has {m:2<x<5} and {m:x<-1}, which are the negative gaps.</li>
+        <li>So the inequality is {m:(x+1)(x-2)(x-5)<0}. Check {m:x=0}: {m:(1)(-2)(-5)=10>0}, so 0 is correctly not in the solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fraction with a gap between</h3>
+      <p>Write a fraction inequality whose solution is {m:-3<x<2}.</p>
+      <ol class="steps">
+        <li>Put the factor {m:(x+3)} on the numerator and {m:(x-2)} on the denominator. The value 2 is then excluded, and the end values are not included.</li>
+        <li>The fraction {m:frac(x+3, x-2)} is negative between {m:-3} and 2, and positive outside.</li>
+        <li>So {m:frac(x+3, x-2)<0}. Check {m:x=0}: {m:frac(3, -2)<0}, which is in the solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an end value that is included</h3>
+      <p>Write a fraction inequality whose solution is {m:x<1} or {m:x>=4}.</p>
+      <ol class="steps">
+        <li>The value 1 is excluded, so its factor goes in the denominator. The value 4 is included, so its factor goes in the numerator and the inequality has <em>or equal to</em>.</li>
+        <li>The fraction {m:frac(x-4, x-1)} is positive outside {m:1} and 4. So {m:frac(x-4, x-1)>=0}.</li>
+        <li>Check {m:x=4}: the fraction is {m:frac(0, 3)=0}, which is allowed.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: every value except one</h3>
+      <p>Write an inequality whose solution is every {m:x} except {m:x=3}.</p>
+      <ol class="steps">
+        <li>A square is positive except where it is zero. So {m:(x-3)^2>0} is true for every {m:x} except {m:x=3}.</li>
+        <li>So the inequality is {m:(x-3)^2>0}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The inequality {m:(x-2)(x+k)(x-6)<0} has the solution {m:x<-3} or {m:2<x<6}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The critical values of the product are {m:2}, {m:-k} and 6.</li><li>The three critical values of the solution are {m:-3}, 2 and 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You took the critical value, {m:-3}, as {m:k}. The bracket {m:(x+k)} is zero at {m:x=-k}, so {m:-k=-3} and {m:k=3}.</li>
+      </ul>
+      <div class="solution"><p>The critical values are {m:-3}, 2 and 6, so {m:-k=-3} and {m:k=3}. Check {m:x=-4}: {m:(-6)(-1)(-10)=-60<0}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The inequality {m:frac(x-p, x+1)>=0} has the solution {m:x<-1} or {m:x>=5}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>The numerator is zero at {m:x=p}.</li><li>The numerator value is the included end of the solution.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">The bracket {m:(x-p)} is zero at {m:x=p}, not at {m:x=-p}. So {m:p=5}, not {m:-5}. Check {m:x=5}: the fraction is {m:frac(0, 6)=0}, which is allowed.</li>
+      </ul>
+      <div class="solution"><p>The numerator is zero at {m:x=p}, and that is the included value {m:x=5}. So {m:p=5}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The inequality {m:frac(a, x+1)>2} has the solution {m:-1<x<2}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>Subtract: {m:frac(a-2x-2, x+1)>0}. Multiply by {m:(x+1)^2}.</li><li>You get {m:(a-2-2x)(x+1)>0}. The upper end of the solution is where {m:a-2-2x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You put {m:a-2=2} and forgot the 2 in front of {m:x}. The bracket {m:a-2-2x} is zero at {m:x=frac(a-2, 2)}, and this must equal 2, so {m:a-2=4} and {m:a=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(a-2-2x)(x+1)>0} is the same as {m:(x-frac(a-2, 2))(x+1)<0}, with the solution {m:-1<x<frac(a-2, 2)}. So {m:frac(a-2, 2)=2}, which gives {m:a=6}. Check {m:x=0}: {m:frac(6, 1)=6>2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which inequality is true for every {m:x} except {m:x=2}?</p>
+      <ul class="options">
+        <li data-correct>{m:(x-2)^2>0}</li>
+        <li data-why="A square is at least zero for every x, including x equal to 2, where it equals zero, and the inequality allows zero. So this is true for all x, with no exception.">{m:(x-2)^2>=0}</li>
+        <li data-why="A square is never negative, so it is at most zero only when it equals zero. That is true only at x equal to 2, the opposite of what is wanted.">{m:(x-2)^2<=0}</li>
+      </ul>
+      <ol class="ladder"><li>A square is never negative.</li><li>When is a square equal to zero?</li></ol>
+      <div class="solution"><p>{m:(x-2)^2} is positive for every {m:x} except {m:x=2}, where it is zero. So {m:(x-2)^2>0} fails only at {m:x=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which inequality has the solution {m:-2<x<1} or {m:x>3}?</p>
+      <ul class="options">
+        <li data-correct>{m:(x+2)(x-1)(x-3)>0}</li>
+        <li data-why="This is the opposite direction, and it includes the critical values. Its solution is x at most minus 2, or between 1 and 3 including both ends, where the product is negative or zero.">{m:(x+2)(x-1)(x-3)<=0}</li>
+        <li data-why="These brackets have the wrong signs. This product is zero at 2, minus 1 and minus 3, not at minus 2, 1 and 3.">{m:(x-2)(x+1)(x+3)>0}</li>
+      </ul>
+      <ol class="ladder"><li>Find the three critical values and write the factors.</li><li>For {m:x>3} the product is positive. Which gaps are positive?</li></ol>
+      <div class="solution"><p>The critical values are {m:-2}, 1 and 3. The product is positive for {m:x>3}, negative for {m:1<x<3}, positive for {m:-2<x<1} and negative for {m:x<-2}. So {m:(x+2)(x-1)(x-3)>0}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the largest whole number {m:x} that satisfies {m:(x-1)^2(x-4)<=0}. Type only the number.</p>
+      <ol class="ladder"><li>The squared factor is never negative.</li><li>Where is {m:x-4} negative or zero?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You treated the inequality as strict. It has <em>or equal to</em>, so {m:x=4} is included, because {m:(3)^2*0=0<=0}. The largest whole number is 4, not 3.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-1)^2>=0}, so the product is at most 0 when {m:x-4<=0}, or when {m:x=1}. So {m:x<=4}, and the largest whole number is 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> To solve {m:frac(x, x-3)>2}, I multiply both sides by {m:x-3} to get {m:x>2(x-3)}. So {m:x>2x-6}, which gives {m:x<6}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She multiplied by {m:x-3}, which can be negative. The answer is {m:3<x<6}</li>
+        <li data-why="The expansion is right: 2 times x minus 3 is 2x minus 6. The error is earlier, in multiplying by an expression of unknown sign without checking.">The expansion was wrong: {m:2(x-3)} is {m:2x-3}, not {m:2x-6}, and that changes the answer</li>
+        <li data-why="Test x equal to 0, which is in x less than 6. The fraction is 0 divided by minus 3, which is 0, and 0 is not greater than 2. So x less than 6 includes values that fail.">Nothing is wrong, because {m:x<6} is a correct solution and the working is valid</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:x-3} positive or negative?</li><li>Try {m:x=0} in the original inequality.</li></ol>
+      <div class="solution"><p>Multiplying by {m:(x-3)^2} gives {m:x(x-3)>2(x-3)^2}, so {m:(x-3)(x-2(x-3))>0}, which is {m:(x-3)(6-x)>0}, so {m:3<x<6}. Check {m:x=4}: {m:frac(4, 1)=4>2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> To solve {m:x^3>25x}, I divide both sides by {m:x} to get {m:x^2>25}. So {m:x<-5} or {m:x>5}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He divided by {m:x}, which can be negative. The answer is {m:-5<x<0} or {m:x>5}</li>
+        <li data-why="The step x squared greater than 25 gives the outside parts, x less than minus 5 or x greater than 5. The error is the division by x before that, not this step.">{m:x^2>25} should give {m:-5<x<5}, because a square is greater than a number only between its roots</li>
+        <li data-why="At x equal to 0 both sides are 0, and 0 is not greater than 0, so 0 is correctly left out. The fault is the division by a value of unknown sign.">The value {m:x=0} should be in the answer, because both sides are zero there</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=-6} in {m:x^3>25x}.</li><li>Move everything to one side and factorise: {m:x(x-5)(x+5)}.</li></ol>
+      <div class="solution"><p>{m:x^3-25x=x(x-5)(x+5)>0}. The signs from the right are positive, negative, positive, negative. So {m:-5<x<0} or {m:x>5}. At {m:x=-6}, {m:-216>-150} is false, so {m:x<-5} is wrong.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> To solve {m:frac(x+1, x-2)<=0}, I multiply by {m:(x-2)^2} to get {m:(x+1)(x-2)<=0}. So {m:-1<=x<=2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The value {m:x=2} must be left out. The solution is {m:-1<=x<2}</li>
+        <li data-why="At x equal to minus 1 the numerator is zero and the fraction is zero, which the inequality allows. Only the value that makes the denominator zero is left out.">The value {m:x=-1} should be left out as well, because it is a critical value</li>
+        <li data-why="Test x equal to 3. The fraction is 4 divided by 1, which is 4, and 4 is not less than or equal to 0. So x greater than 2 is not part of the solution.">The solution should be {m:x<=-1} or {m:x>2}</li>
+      </ul>
+      <ol class="ladder"><li>What is the fraction at {m:x=2}?</li><li>What is the fraction at {m:x=-1}?</li></ol>
+      <div class="solution"><p>The square step is right, and gives {m:-1<=x<=2}. But the fraction does not exist at {m:x=2}, so that value is removed: {m:-1<=x<2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> To solve {m:(x-1)^2(x+3)>=0}, I put {m:-3} and 1 on a sign diagram. The product is positive for {m:x>1}, so it is negative for {m:-3<x<1}, and positive for {m:x<-3}. The solution is {m:x<=-3} or {m:x>=1}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The squared factor does not change sign. The solution is {m:x>=-3}</li>
+        <li data-why="The sign at the right-hand end is right: all brackets are positive for x greater than 1. The fault is that a squared factor does not change the sign when you cross its root.">The sign should change at every critical value, but he started with the wrong sign at the right-hand end</li>
+        <li data-why="A squared factor does not change the sign at all. Test x equal to 0: the product is 1 times 3, which is 3, and 3 is at least 0, but 0 is not in his answer.">Nothing is wrong, because a squared factor changes the sign twice and the answer is correct</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:x=0} in the original inequality.</li><li>How many times does the sign change at a squared factor?</li></ol>
+      <div class="solution"><p>{m:(x-1)^2>=0} for every {m:x}, so the sign of the product is the sign of {m:x+3}. It is at least 0 for {m:x>=-3}. At {m:x=0}, the product is {m:1*3=3>=0}, and {m:x=0} is in the solution.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> To solve {m:frac(x^2-4, x-2)>0}, I cancel {m:x-2} to get {m:x+2>0}. So {m:x>-2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The value {m:x=2} is still excluded. The solution is {m:x>-2} with {m:x!=2}</li>
+        <li data-why="Cancelling a common factor is allowed. The fraction really equals x plus 2 for every x except 2. The only thing missed is that 2 must still be left out.">Cancelling is not allowed in an inequality, only in an equation, so the whole method is wrong</li>
+        <li data-why="Cancelling a common factor is not multiplying by it, so nothing reverses. The fraction equals x plus 2 wherever it exists, with no change of direction.">The inequality should be reversed, because x minus 2 is negative for some values of x</li>
+      </ul>
+      <ol class="ladder"><li>Is the original fraction defined at {m:x=2}?</li><li>Cancelling does not need the sign of the factor, only that it is not zero.</li></ol>
+      <div class="solution"><p>For {m:x!=2}, the fraction equals {m:x+2}. So {m:x+2>0}, which is {m:x>-2}, and {m:x=2} is still left out: {m:-2<x<2} or {m:x>2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="x&lt;-5 or 0&lt;x&lt;2;0&lt;x&lt;2 or x&lt;-5" data-mode="exact">
+      <p class="qtext">Solve {m:x(x+5)(x-2)<0}. Type it like <span class="typed">x&lt;-4 or 0&lt;x&lt;1</span>.</p>
+      <ol class="ladder"><li>The critical values are {m:-5}, 0 and 2. For {m:x>2} the product is positive.</li><li>The signs alternate going left.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5&lt;x&lt;0 or x&gt;2;x&gt;2 or -5&lt;x&lt;0">That is where the product is positive. For {m:x>2} the product is positive, so it is negative for {m:0<x<2} and for {m:x<-5}.</li>
+      </ul>
+      <div class="solution"><p>The signs from the right are positive, negative, positive, negative. The product is negative for {m:0<x<2} and for {m:x<-5}.</p></div>
+    </div>
+    <div class="q" data-answers="-3&lt;x&lt;=1;1&gt;=x&gt;-3" data-mode="exact">
+      <p class="qtext">Solve {m:frac(4, x+3)>=1}. Type it like <span class="typed">0&lt;x&lt;=5</span>.</p>
+      <ol class="ladder"><li>Subtract 1: {m:frac(4-(x+3), x+3)=frac(1-x, x+3)>=0}.</li><li>The critical values are {m:-3} and 1. Which one can be included?</li></ol>
+      <ul class="wrong">
+        <li data-if="-3&lt;=x&lt;=1;1&gt;=x&gt;=-3">You included {m:x=-3}, where the denominator is zero. The fraction does not exist there, so {m:-3<=x<=1} should start just above {m:-3}.</li>
+        <li data-if="x&lt;-3 or x&gt;1;x&gt;1 or x&lt;-3">That is where the fraction is less than 1, {m:x<-3} or {m:x>1}. Check {m:x=2}: {m:frac(4, 5)=0.8}, which is less than 1, so {m:x>1} belongs to that answer, and it is the opposite of what is wanted.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1-x, x+3)>=0} between the critical values, with 1 included and {m:-3} left out: {m:-3<x<=1}. Check {m:x=0}: {m:frac(4, 3)>=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-3&lt;x&lt;0.5;0.5&gt;x&gt;-3" data-mode="exact">
+      <p class="qtext">Solve {m:frac(2x-1, x+3)<0}. Type it like <span class="typed">-2&lt;x&lt;1.5</span>.</p>
+      <ol class="ladder"><li>The numerator is zero at {m:x=0.5}, not {m:x=2}. The denominator is zero at {m:x=-3}.</li><li>The fraction is negative between the critical values.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-3 or x&gt;0.5;x&gt;0.5 or x&lt;-3">That is where the fraction is positive. The fraction is negative only between the critical values {m:-3} and {m:0.5}.</li>
+        <li data-if="-3&lt;x&lt;2;2&gt;x&gt;-3">You took the root of {m:2x-1} to be 2, which gives {m:-3<x<2}. It is {m:2x=1}, so {m:x=0.5}. Check {m:x=1}: {m:frac(1, 4)>0}, which is not negative.</li>
+      </ul>
+      <div class="solution"><p>{m:(2x-1)(x+3)<0} between the roots {m:-3} and {m:0.5}. So {m:-3<x<0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="-3&lt;=x&lt;=-2 or 2&lt;=x&lt;=3;2&lt;=x&lt;=3 or -3&lt;=x&lt;=-2" data-mode="exact">
+      <p class="qtext">Solve {m:x^4-13x^2+36<=0}. Type it like <span class="typed">-4&lt;=x&lt;=-2 or 1&lt;=x&lt;=2</span>.</p>
+      <ol class="ladder"><li>Factorise as {m:(x^2-4)(x^2-9)}, then as four brackets.</li><li>The critical values are {m:-3}, {m:-2}, 2 and 3. For {m:x>3} the product is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3&lt;=x&lt;=3;3&gt;=x&gt;=-3">You treated it as a quadratic with roots {m:plusminus 3}. The factor {m:x^2-4} also changes sign, so {m:-2<x<2} is positive and must be left out.</li>
+        <li data-if="-3&lt;x&lt;-2 or 2&lt;x&lt;3;2&lt;x&lt;3 or -3&lt;x&lt;-2">The inequality has <em>or equal to</em>, so the critical values are included: {m:-3<=x<=-2} and {m:2<=x<=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)(x+2)(x-3)(x+3)<=0}. The signs from the right are positive, negative, positive, negative, positive. Negative or zero: {m:-3<=x<=-2} or {m:2<=x<=3}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} satisfy {m:frac(2, x-1)>=1}? Type only the number.</p>
+      <ol class="ladder"><li>Subtract 1: {m:frac(3-x, x-1)>=0}, so {m:1<x<=3}.</li><li>List the whole numbers in the range.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You counted {m:x=1}, where the denominator is zero. The solution is {m:1<x<=3}, so the whole numbers are 2 and 3, which is 2, not 3.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2, x-1)-1=frac(3-x, x-1)>=0} gives {m:1<x<=3}. The whole numbers are 2 and 3. That is 2 numbers.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Let {m:f(x)=frac((x-1)(x-4), x+2)}. What is the sign of {m:f(2)}?</p>
+      <ul class="options">
+        <li data-correct>Negative</li>
+        <li data-why="At x equal to 2 the brackets are 1, minus 2 and 4. The bracket x minus 4 is negative, so the numerator is 1 times minus 2, which is minus 2, and the fraction is negative.">Positive, because two of the three brackets are positive</li>
+        <li data-why="The fraction is zero only when a numerator factor is zero, which happens at x equal to 1 or 4. At x equal to 2 neither is zero.">Zero, because the numerator has the brackets in it</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=2} into each bracket.</li><li>The numerator is {m:(1)(-2)} and the denominator is {m:4}.</li></ol>
+      <div class="solution"><p>{m:f(2)=frac((1)(-2), 4)=-0.5}, which is negative.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;2 or x&gt;3;x&gt;3 or x&lt;2" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x, x-2)<3}. Type it like <span class="typed">x&lt;-1 or x&gt;4</span>.</p>
+      <ol class="ladder"><li>Subtract 3: {m:frac(x-3(x-2), x-2)=frac(6-2x, x-2)<0}.</li><li>Write {m:6-2x=2(3-x)}. The critical values are 2 and 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&gt;3">You multiplied by {m:x-2} as if it were positive, giving {m:x<3(x-2)}, so {m:x>3}. That loses {m:x<2}: at {m:x=0}, {m:frac(0, -2)=0<3}.</li>
+        <li data-if="2&lt;x&lt;3;3&gt;x&gt;2">That is where the fraction is greater than 3. Check {m:x=2.5}: {m:frac(2.5, 0.5)=5}, which is not less than 3.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(6-2x, x-2)<0} means {m:(6-2x)(x-2)<0}, which is {m:(x-3)(x-2)>0}. So {m:x<2} or {m:x>3}.</p></div>
+    </div>
+    <div class="q" data-answers="x&lt;-1 or x&gt;5;x&gt;5 or x&lt;-1" data-mode="exact">
+      <p class="qtext">Solve {m:frac((x-3)^2(x+1), x-5)>0}. Type it like <span class="typed">x&lt;-2 or x&gt;4</span>.</p>
+      <ol class="ladder"><li>The factor {m:(x-3)^2} is squared, so the sign does not change at 3.</li><li>The sign of the fraction is the sign of {m:frac(x+1, x-5)}, except at {m:x=3}, where the fraction is zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1&lt;x&lt;3 or x&gt;5;x&gt;5 or -1&lt;x&lt;3">You changed the sign at {m:x=3}. That factor is squared, so the sign does not change there. At {m:x=0} the fraction is {m:frac(9, -5)=-1.8}, which is negative, so {m:-1<x<3} is not in the answer.</li>
+      </ul>
+      <div class="solution"><p>The sign of the fraction is that of {m:frac(x+1, x-5)}: positive for {m:x<-1} and for {m:x>5}, and negative for {m:-1<x<5}. At {m:x=3} the fraction is zero, which is not greater than 0, and 3 is not in the answer anyway.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The function {m:f(x)=x^3-4x^2-11x+30} is given.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:f(x)=(x-2)(x-5)(x+3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply the first two brackets.</li><li>Then multiply the result by {m:(x+3)}.</li></ol>
+      <div class="solution">
+        <p>{m:(x-2)(x-5)=x^2-7x+10}. Then {m:(x^2-7x+10)(x+3)=x^3-7x^2+10x+3x^2-21x+30=x^3-4x^2-11x+30}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x-2)(x-5)=x^2-7x+10}</li><li><b>M1</b> for multiplying by {m:(x+3)}</li><li><b>A1</b> for collecting the terms to {m:x^3-4x^2-11x+30}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-3&lt;x&lt;2 or x&gt;5;x&gt;5 or -3&lt;x&lt;2" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Solve {m:f(x)>0}. Type it like <span class="typed">x&lt;-1 or 2&lt;x&lt;3</span>.</p>
+      <ol class="ladder"><li>The critical values are {m:-3}, 2 and 5. For {m:x>5} all three brackets are positive.</li><li>The signs alternate going left.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-3 or 2&lt;x&lt;5;2&lt;x&lt;5 or x&lt;-3">That is where {m:f(x)<0}. For {m:x>5} the function is positive, so the positive parts are {m:x>5} and {m:-3<x<2}.</li>
+        <li data-if="x&gt;5">You kept only the right-hand part, {m:x>5}. The signs alternate, so {m:f(x)} is also positive for {m:-3<x<2}.</li>
+      </ul>
+      <div class="solution">
+        <p>The signs from the right are positive for {m:x>5}, negative for {m:2<x<5}, positive for {m:-3<x<2} and negative for {m:x<-3}. So {m:-3<x<2} or {m:x>5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the critical values {m:-3}, 2 and 5</li><li><b>M1</b> for the sign of {m:f(x)} in each gap</li><li><b>A1</b> for {m:-3<x<2} or {m:x>5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] How many whole numbers {m:x}, with {m:x>=-5}, satisfy {m:f(x)<=0}? Type only the number.</p>
+      <ol class="ladder"><li>{m:f(x)<=0} for {m:x<=-3} and for {m:2<=x<=5}.</li><li>List the whole numbers from {m:-5} to {m:-3}, and from 2 to 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You left out the end values. The inequality has <em>or equal to</em>, so {m:-3}, 2 and 5 are included: {m:-5}, {m:-4}, {m:-3}, 2, 3, 4 and 5, which is 7, not 4.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f(x)<=0} for {m:x<=-3} and {m:2<=x<=5}. With {m:x>=-5}: {m:-5}, {m:-4}, {m:-3}, 2, 3, 4, 5. That is 7 numbers.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x<=-3} and {m:2<=x<=5} (the end values included)</li><li><b>A1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The inequality {m:f(x)>0} holds for every {m:x>=n}, where {m:n} is a whole number. Find the smallest possible value of {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f(x)>0} for {m:x>5}.</li><li>Is {m:f(5)>0}?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">At {m:x=5}, {m:f(5)=0}, and zero is not greater than 0. So {m:n=5} fails, and the smallest whole number is 6.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f(x)>0} for {m:x>5}, but {m:f(5)=0}. So the smallest whole number is {m:n=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f(x)>0} when {m:x>5}</li><li><b>A1</b> for {m:n=6}, since {m:f(5)=0}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>The inequality {m:frac(2x+1, x-3)>=1} is to be solved.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Given that {m:frac(2x+1, x-3)-1=frac(x+c, x-3)}, find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Write the left side over {m:x-3}: {m:frac(2x+1-(x-3), x-3)}.</li><li>Take care with the minus sign in front of the bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You wrote {m:2x+1-x-3}, which leaves the {m:-3} without its sign changed. The bracket {m:-(x-3)} is {m:-x+3}, so the numerator is {m:2x+1-x+3=x+4} and {m:c=4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(2x+1, x-3)-1=frac(2x+1-(x-3), x-3)=frac(x+4, x-3)}, so {m:c=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the single fraction with numerator {m:2x+1-(x-3)}</li><li><b>A1</b> for {m:c=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="x&lt;=-4 or x&gt;3;x&gt;3 or x&lt;=-4" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Solve {m:frac(2x+1, x-3)>=1}. Type it like <span class="typed">x&lt;=-2 or x&gt;1</span>.</p>
+      <ol class="ladder"><li>You need {m:frac(x+4, x-3)>=0}. The critical values are {m:-4} and 3.</li><li>Which of the two can be included?</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;=-4 or x&gt;=3;x&gt;=3 or x&lt;=-4">You included {m:x=3}, where the denominator is zero. The fraction does not exist there, so {m:x<=-4} or {m:x>=3} should be {m:x<=-4} or {m:x>3}.</li>
+        <li data-if="-4&lt;=x&lt;3;3&gt;x&gt;=-4">That is where the fraction is negative or zero. The fraction is positive outside the critical values, so it is at least 0 for {m:x<=-4} and {m:x>3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(x+4, x-3)>=0} outside the critical values, with {m:-4} included (numerator zero) and 3 left out (denominator zero). So {m:x<=-4} or {m:x>3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(x+4, x-3)>=0}, or {m:(x+4)(x-3)>=0} after multiplying by {m:(x-3)^2}</li><li><b>M1</b> for the critical values {m:-4} and 3 and the sign outside them</li><li><b>A1</b> for {m:x<=-4} or {m:x>3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] How many whole numbers {m:x}, with {m:-10<=x<=10}, satisfy the inequality? Type only the number.</p>
+      <ol class="ladder"><li>The solution is {m:x<=-4} or {m:x>3}.</li><li>Count the whole numbers from {m:-10} to {m:-4}, and from 4 to 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You counted {m:x=3}, where the denominator is zero. The whole numbers are {m:-10} to {m:-4}, which is 7, and 4 to 10, which is 7, so the total is 14, not 15.</li>
+      </ul>
+      <div class="solution">
+        <p>The whole numbers from {m:-10} to {m:-4} are 7 numbers, and from 4 to 10 are 7 numbers. The total is 14.</p>
+        <ul class="markscheme"><li><b>M1</b> for the two ranges, {m:-10} to {m:-4} and 4 to 10</li><li><b>A1</b> for 14</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:frac(2x+1, x-3)>2} for every {m:x>3}, and for no {m:x<3}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Subtract 2 and combine into one fraction.</li><li>The numerator turns out to be a constant. What is its sign?</li></ol>
+      <div class="solution">
+        <p>{m:frac(2x+1, x-3)-2=frac(2x+1-2(x-3), x-3)=frac(7, x-3)}. The numerator 7 is positive, so the fraction {m:frac(7, x-3)} has the sign of {m:x-3}. It is positive for {m:x>3} and negative for {m:x<3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2x+1-2(x-3), x-3)}</li><li><b>A1</b> for {m:frac(7, x-3)}</li><li><b>A1</b> for the sign of {m:x-3}: positive for {m:x>3}, negative for {m:x<3}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>The function {m:g(x)=frac(x, x^2-4)} is given.</p>
+    <div class="q" data-answers="-2, 2;2, -2;-2 or 2;2 or -2;-2 and 2;2 and -2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the values of {m:x} for which {m:g(x)} is not defined. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>{m:g(x)} is not defined where the denominator is zero.</li><li>Solve {m:x^2-4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You found only the positive root. {m:x^2=4} has two roots, {m:x=2} and {m:x=-2}, and the denominator is zero at both.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^2-4=(x-2)(x+2)=0}, so {m:x=2} or {m:x=-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^2-4=0}</li><li><b>A1</b> for both values, 2 and {m:-2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2&lt;x&lt;0 or x&gt;2;x&gt;2 or -2&lt;x&lt;0" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Solve {m:g(x)>0}. Type it like <span class="typed">x&lt;-1 or 0&lt;x&lt;4</span>.</p>
+      <ol class="ladder"><li>Factorise the denominator. The critical values are {m:-2}, 0 and 2.</li><li>For {m:x>2} every factor is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-2 or 0&lt;x&lt;2;0&lt;x&lt;2 or x&lt;-2">That is where {m:g(x)<0}. For {m:x>2} the fraction is positive, so the positive parts are {m:x>2} and {m:-2<x<0}.</li>
+        <li data-if="x&gt;0">You looked only at the numerator. The denominator {m:x^2-4} is negative for {m:-2<x<2}, so {m:g(x)} is negative for {m:0<x<2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:g(x)=frac(x, (x-2)(x+2))}. The signs from the right are positive for {m:x>2}, negative for {m:0<x<2}, positive for {m:-2<x<0} and negative for {m:x<-2}. So {m:-2<x<0} or {m:x>2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the critical values {m:-2}, 0 and 2</li><li><b>M1</b> for the sign in each gap</li><li><b>A1</b> for {m:-2<x<0} or {m:x>2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] How many whole numbers {m:x}, with {m:-6<=x<=6}, satisfy {m:g(x)<0}? Type only the number.</p>
+      <ol class="ladder"><li>{m:g(x)<0} for {m:x<-2} and for {m:0<x<2}.</li><li>List the whole numbers from {m:-6} to {m:-3}, and between 0 and 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You counted {m:x=-2}, where {m:g(x)} is not defined. The whole numbers are {m:-6}, {m:-5}, {m:-4}, {m:-3} and 1, which is 5, not 6.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:g(x)<0} for {m:x<-2} and for {m:0<x<2}. The whole numbers are {m:-6}, {m:-5}, {m:-4}, {m:-3} and 1. That is 5 numbers.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x<-2} and {m:0<x<2}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:g(x)<0} for every {m:x<-2}, without solving the inequality. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Look at the sign of the numerator, then of the denominator, for {m:x<-2}.</li><li>For {m:x<-2}, {m:x^2>4}.</li></ol>
+      <div class="solution">
+        <p>For {m:x<-2}, the numerator {m:x} is negative. Also {m:x^2>4}, because {m:x<-2} means {m:x} is further than 2 from 0, so the denominator {m:x^2-4} is positive. A negative number divided by a positive number is negative, so {m:g(x)<0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the numerator {m:x<0} when {m:x<-2}</li><li><b>B1</b> for the denominator {m:x^2-4>0} when {m:x<-2}</li><li><b>A1</b> for the conclusion that {m:g(x)<0}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>The curve {m:y=frac(2, x-1)} and the line {m:y=x} are given.</p>
+    <div class="q" data-answers="-1, 2;2, -1;-1 or 2;2 or -1;-1 and 2;2 and -1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the {m:x}-coordinates of the points where the curve meets the line. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Put {m:frac(2, x-1)=x}. Multiply by {m:x-1} (this is an equation, so it is safe).</li><li>You get {m:2=x^2-x}, so {m:x^2-x-2=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2, 1;1, -2;-2 or 1;1 or -2;-2 and 1;1 and -2">You read each root with the sign inside its bracket. {m:(x-2)(x+1)=0} gives {m:x=2} and {m:x=-1}. Check {m:x=2}: {m:frac(2, 1)=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2=x(x-1)} gives {m:x^2-x-2=(x-2)(x+1)=0}, so {m:x=2} or {m:x=-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^2-x-2=0}</li><li><b>A1</b> for {m:x=-1} and {m:x=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1&lt;x&lt;1 or x&gt;2;x&gt;2 or -1&lt;x&lt;1" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Solve {m:frac(2, x-1)<x}. Type it like <span class="typed">x&lt;-3 or 0&lt;x&lt;2</span>.</p>
+      <ol class="ladder"><li>Subtract: {m:frac(2, x-1)-x=frac(2-x(x-1), x-1)=frac(-(x-2)(x+1), x-1)}.</li><li>The fraction is negative when {m:frac((x-2)(x+1), x-1)>0}. The critical values are {m:-1}, 1 and 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;-1 or 1&lt;x&lt;2;1&lt;x&lt;2 or x&lt;-1">That is where the curve is above the line. The fraction {m:frac((x-2)(x+1), x-1)} is positive for {m:x>2}, and the signs alternate going left.</li>
+        <li data-if="-1&lt;x&lt;2;2&gt;x&gt;-1">You ignored the asymptote {m:x=1}. The fraction does not exist there, and the curve is above the line for {m:1<x<2}, which is not in the answer.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(2, x-1)-x=-frac((x-2)(x+1), x-1)<0} means {m:frac((x-2)(x+1), x-1)>0}. The signs from the right are positive, negative, positive, negative. So {m:-1<x<1} or {m:x>2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for one fraction, {m:frac(2-x(x-1), x-1)} or the square multiplication</li><li><b>M1</b> for the critical values {m:-1}, 1 and 2 and the signs</li><li><b>A1</b> for {m:-1<x<1} or {m:x>2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the smallest whole number {m:x}, with {m:x>0}, that satisfies {m:frac(2, x-1)<x}. Type only the number.</p>
+      <ol class="ladder"><li>The solution is {m:-1<x<1} or {m:x>2}.</li><li>Which positive whole numbers are in it?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">At {m:x=2} the curve meets the line: {m:frac(2, 1)=2}, and 2 is not less than 2. The inequality is strict, so {m:x=2} is not included. The smallest is 3.</li>
+      </ul>
+      <div class="solution">
+        <p>The positive whole numbers in {m:-1<x<1} or {m:x>2} are 3, 4, 5, and so on. The smallest is 3.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:x>2} (no positive whole number lies in {m:-1<x<1})</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:frac(2, x-1)>x} for every {m:x} with {m:1<x<2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Subtract {m:x}, combine into one fraction, and factorise the numerator.</li><li>Look at the sign of each factor for {m:1<x<2}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(2, x-1)-x=frac(2-x^2+x, x-1)=frac((2-x)(x+1), x-1)}. For {m:1<x<2}, {m:2-x>0}, {m:x+1>0} and {m:x-1>0}, so the fraction is positive.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2, x-1)-x=frac(2-x^2+x, x-1)}</li><li><b>A1</b> for the factorised form {m:frac((2-x)(x+1), x-1)}</li><li><b>A1</b> for the three positive factors and the conclusion</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the sign only changes at a critical value.</b> A polynomial is a smooth curve with no gaps, so to go from above the axis to below it, the curve must cross the axis, and that happens only at a root. A fraction of polynomials can also jump from one sign to the other, but only across a value where the denominator is zero. Between neighbouring critical values the sign cannot change.</li>
+      <li><b>Why a squared factor does not change the sign.</b> {m:(x-a)^2} is never negative, so on both sides of {m:x=a} it has the same sign. The curve touches the axis at {m:x=a} and turns back.</li>
+      <li><b>Why you may not multiply by an expression of unknown sign.</b> Multiplying an inequality by a negative number reverses it. If the sign depends on {m:x}, the inequality reverses for some {m:x} and not for others, so a single line of working cannot be right for all of them.</li>
+      <li><b>Why the square of the denominator is safe.</b> A square is positive for every {m:x} where the denominator is not zero, and those are the only {m:x} that can be in an answer. So the direction never changes, and one factor of the square cancels the denominator.</li>
+      <li><b>Why the denominator's values are never included.</b> The fraction does not exist there. A value from the numerator makes the fraction zero, which is allowed by <em>or equal to</em> and not by a strict inequality.</li>
+      <li><b>Why a graph works.</b> {m:f(x)>g(x)} is the statement that the point on the first graph is higher than the point on the second, for the same {m:x}. Solving {m:f(x)=g(x)} finds where the graphs swap places.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Dividing both sides by {m:x}, or multiplying by the denominator, when you do not know the sign. Move everything to one side, or multiply by the square.</li>
+      <li>Reading the critical values off the brackets with the wrong sign: {m:(x+4)} is zero at {m:x=-4}.</li>
+      <li>Starting the sign diagram with the wrong sign. For {m:x} larger than every critical value, check the sign of each bracket rather than guessing.</li>
+      <li>Changing the sign at a squared factor. It does not change.</li>
+      <li>Including a value that makes the denominator zero, especially with <em>or equal to</em>.</li>
+      <li>Leaving out a critical value from the numerator when the inequality has <em>or equal to</em>.</li>
+      <li>Cross-multiplying two fractions. Subtract so that one side is zero, and combine into one fraction.</li>
+      <li>Cancelling a common factor and forgetting that the value that makes it zero is still not allowed.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="rational-inequalities">
+      <li><label><input type="checkbox"> solve a cubic or quartic inequality by factorising, finding the critical values and reading the sign in each gap</label></li>
+      <li><label><input type="checkbox"> explain why I never divide by {m:x} or multiply by an expression of unknown sign</label></li>
+      <li><label><input type="checkbox"> solve a rational inequality by multiplying by the square of the denominator</label></li>
+      <li><label><input type="checkbox"> combine fractions into one, and use a sign diagram that has critical values from both the numerator and the denominator</label></li>
+      <li><label><input type="checkbox"> decide which end values are included, and never include a value that makes a denominator zero</label></li>
+      <li><label><input type="checkbox"> use the graphs of two functions to solve an inequality, and check an algebraic answer with test values</label></li>
+      <li><label><input type="checkbox"> work backwards from a solution to an inequality, and prove a result about the sign of a fraction</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
