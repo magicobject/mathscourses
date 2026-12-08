@@ -92,10 +92,11 @@ const T = (n) => integrate((x) => Math.tan(x) ** n, 0, PI / 4); // tan^n, 0 to p
 const U = (n) => integrate((x) => Math.tan(x) ** n, 0, PI / 3); // tan^n, 0 to pi/3
 const K = (n) => integrate((x) => Math.tan(x) ** n, 0, PI / 6); // tan^n, 0 to pi/6
 const V = (n) => integrate((x) => x ** n * exp(-2 * x), 0, 1); // x^n e^(-2x), 0 to 1
-const B = (n) => integrate((x) => ln(x) ** n / (x * x), 1, e); // (ln x)^n / x^2, 1 to e
+const B = (n) => integrate((x) => ln(x) ** n / (x * x * x), 1, e); // (ln x)^n / x^3, 1 to e
 const W = (n, k) => integrate((x) => x ** n * exp(k * x), 0, 1); // x^n e^(kx), 0 to 1
 const factorial = (n) => (n <= 1 ? 1 : n * factorial(n - 1));
 const invE = exp(-1);
+const invESquared = exp(-2);
 
 // ---- a small calculator for typed answers: numbers, e, pi, ln, sqrt, n, x, + - * / ^ and implied multiplication ----
 const FUNCTIONS = { ln: Math.log, sqrt: Math.sqrt };
@@ -225,7 +226,7 @@ number(LESSON_TWO, 'Find {m:int(0, pi/2) cos^8 x dx} exactly', C(8), 'exact', { 
 formulaInN(LESSON_THREE, 'Parts gives {m:R_n=frac(e^4, 4)-q R_(n-1)}', (n) => (e ** 4 / 4 - R(n)) / R(n - 1), { 'n/3': (n) => n / 3, n: (n) => n });
 number(LESSON_THREE, 'Find {m:R_1} to 3 decimal places', R(1), 'value', { '0.25': e ** 4 / 4 - R(0), '10.237': e ** 4 / 4 - (e ** 4 / 4) / 4 });
 number(LESSON_THREE, 'Find {m:M_2} to 3 decimal places', M(2), 'value', { '-9.389': e * e - 2 * M(1), '46.334': 4 * e * e + 2 * M(1) });
-number(LESSON_THREE, 'to find {m:R_2} to 3 decimal places', R(2), 'value', { '-6.950': e ** 4 / 4 - 2 * R(1) });
+number(LESSON_THREE, 'to find {m:R_2} to 2 decimal places', R(2), 'value', { '-6.95': e ** 4 / 4 - 2 * R(1) });
 // lesson 4: tan^n
 number(LESSON_FOUR, 'find {m:T_7} to 3 decimal places', T(7), 'value', { '0.263': 1 / 6 + T(5), '0.046': 1 / 7 - T(5) });
 number(LESSON_FOUR, 'find {m:T_5} exactly', T(5), 'exact', { '3/4-(1/2)ln2': 1 / 4 + T(3), '(1/2)ln2-3/10': 1 / 5 - T(3) });
@@ -247,10 +248,10 @@ number(FLIP, 'has the value {m:frac(5 pi, 32)}', (() => {
 // mixed review
 number(MIXED, 'Find {m:S_11}', S(11), 'value', { '704/1575': (11 / 10) * S(9) });
 number(MIXED, 'Find {m:T_8} to 3 decimal places', T(8), 'value', { '0.224': 1 / 7 + T(6), '0.044': 1 / 8 - T(6) });
-number(MIXED, 'Find {m:Q_2} to 4 decimal places', Q(2), 'value', { '5.1703': e ** 3 / 3 - Q(1) / 3 });
+number(MIXED, 'Find {m:Q_3} to 2 decimal places', Q(3), 'value', { '5.48': e ** 3 / 3 - Q(2) / 3 });
 number(MIXED, 'Find {m:int(0, pi/2) sin^2 x cos^2 x dx} exactly', integrate((x) => Math.sin(x) ** 2 * Math.cos(x) ** 2, 0, PI / 2), 'exact', { '7pi/16': S(2) + S(4), 'pi^2/16': S(2) * C(2) });
 number(MIXED, 'find {m:S_4 S_5} exactly', S(4) * S(5), 'exact', { 'pi/8': PI / 8, 'pi/12': PI / 12 });
-number(MIXED, 'Find the smallest {m:n}', [0, 1, 2, 3, 4, 5, 6, 7, 8].find((n) => I(n) < 0.4), 'value', { 4: 4, 6: 6 });
+number(MIXED, 'Find the smallest {m:n}', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find((n) => I(n) < 0.3), 'value', { 7: 7, 9: 9 });
 number(MIXED, 'Find {m:G_4} to 3 decimal places', G(4), 'value', { '0.456': 4 * G(3), '0.824': 4 * G(3) + invE });
 // exam style
 number(EXAM, 'Find {m:V_0} to 3 decimal places', V(0), 'value', { '0.865': 1 - exp(-2) });
@@ -262,8 +263,8 @@ number(EXAM, 'to find {m:C_9}', C(9), 'value', { '256/567': (PI / 18) / C(10) })
 number(EXAM, 'find {m:K_2} to 3 decimal places', K(2), 'value', { '0.577': Math.tan(PI / 6) });
 number(EXAM, 'Find {m:K_4} to 4 decimal places', K(4), 'value', { '0.1387': Math.tan(PI / 6) ** 3 - K(2) });
 number(EXAM, 'find {m:K_3} to 3 decimal places', K(3), 'value', { '0.356': 1 / 2 - K(1) });
-number(EXAM, 'Find {m:B_0} to 3 decimal places', B(0), 'value', { '1.368': 1 + invE });
-number(EXAM, 'find {m:B_2} to 3 decimal places', B(2), 'value', { '-0.104': B(1) - invE });
+number(EXAM, 'Find {m:B_0} to 3 decimal places', B(0), 'value', { '0.865': 1 - invESquared });
+number(EXAM, 'find {m:B_2} to 3 decimal places', B(2), 'value', { '0.229': 2 * B(1) - invESquared / 2 });
 
 // ---- multiple choice: the claims each option makes, in the order the page lists them (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -285,12 +286,12 @@ mc('What is the value of {m:[x(ln x)^n]_1^e}', (() => {
 mc('Which reduction formula is correct for {m:D_n=', [[1, 2, 3, 4].every((n) => close(D(n), e * e / 2 - (n / 2) * D(n - 1))), [1, 2, 3, 4].every((n) => close(D(n), e * e / 2 - n * D(n - 1))), [1, 2, 3, 4].every((n) => close(D(n), e * e - (n / 2) * D(n - 1)))]);
 mc('Why does the tan formula need no integration by parts?', [null, null, null]);
 mc('Why is {m:T_n} smaller than {m:T_(n-1)}', [[1, 2, 3, 4, 5, 6, 7, 8].every((n) => T(n) < T(n - 1)), Math.tan(PI / 4) > 1 + 1e-9, [1, 2, 3].every((n) => close(T(n), T(n - 1) - 1))]);
-mc('Which integral {m:I_n} satisfies {m:I_n=frac(n-1, n)I_(n-2)}', [
+mc('Which integral {m:Z_n} satisfies {m:Z_n=frac(n-1, n)Z_(n-2)}', [
   [2, 3, 4, 5, 6, 7].every((n) => close(S(n), ((n - 1) / n) * S(n - 2))),
   [2, 3, 4, 5, 6].every((n) => close(T(n), ((n - 1) / n) * T(n - 2))),
   [2, 3, 4, 5, 6].every((n) => close(I(n), ((n - 1) / n) * I(n - 2))),
 ]);
-mc('Which integral {m:I_n} satisfies {m:I_n+I_(n-2)=frac(1, n-1)}', [
+mc('Which integral {m:Z_n} satisfies {m:Z_n+Z_(n-2)=frac(1, n-1)}', [
   [2, 3, 4, 5, 6, 7].every((n) => close(T(n) + T(n - 2), 1 / (n - 1))),
   [2, 3, 4].every((n) => close(S(n) + S(n - 2), 1 / (n - 1))),
   [2, 3, 4].every((n) => close(L(n) + L(n - 2), 1 / (n - 1))),
@@ -314,7 +315,7 @@ test('the exact values in the worked examples agree with numerical integration',
     ['S_7 = 16/35', S(7), 16 / 35], ['S_8 = 35pi/256', S(8), 35 * PI / 256], ['S_9 = 128/315', S(9), 128 / 315], ['S_10 = 63pi/512', S(10), 63 * PI / 512], ['S_11 = 256/693', S(11), 256 / 693],
     ['J_0 = pi/3', J(0), PI / 3], ['J_2 = pi/6 - sqrt3/8', J(2), PI / 6 - sqrt3 / 8],
     ['L_0 = e - 1', L(0), e - 1], ['L_1 = 1', L(1), 1], ['L_2 = e - 2', L(2), e - 2],
-    ['Q_0 = (e^3 - 1)/3', Q(0), (e ** 3 - 1) / 3], ['Q_1 = (2e^3 + 1)/9', Q(1), (2 * e ** 3 + 1) / 9], ['Q_2 = (5e^3 - 2)/27', Q(2), (5 * e ** 3 - 2) / 27],
+    ['Q_0 = (e^3 - 1)/3', Q(0), (e ** 3 - 1) / 3], ['Q_1 = (2e^3 + 1)/9', Q(1), (2 * e ** 3 + 1) / 9], ['Q_2 = (5e^3 - 2)/27', Q(2), (5 * e ** 3 - 2) / 27], ['Q_3 = (4e^3 + 2)/27', Q(3), (4 * e ** 3 + 2) / 27],
     ['R_0 = (e^4 - 1)/4', R(0), (e ** 4 - 1) / 4], ['R_1 = (3e^4 + 1)/16', R(1), (3 * e ** 4 + 1) / 16], ['R_2 = (5e^4 - 1)/32', R(2), (5 * e ** 4 - 1) / 32],
     ['M_1 = e^2 + 1', M(1), e * e + 1], ['M_2 = 2e^2 - 2', M(2), 2 * e * e - 2],
     ['T_0 = pi/4', T(0), PI / 4], ['T_1 = ln2/2', T(1), ln(2) / 2], ['T_2 = 1 - pi/4', T(2), 1 - PI / 4], ['T_3 = 1/2 - ln2/2', T(3), 1 / 2 - ln(2) / 2], ['T_4 = pi/4 - 2/3', T(4), PI / 4 - 2 / 3],
@@ -322,7 +323,7 @@ test('the exact values in the worked examples agree with numerical integration',
     ['U_1 = ln 2', U(1), ln(2)], ['U_3 = 3/2 - ln 2', U(3), 3 / 2 - ln(2)],
     ['K_0 = pi/6', K(0), PI / 6], ['K_1 = ln(2/sqrt3)', K(1), ln(2 / sqrt3)], ['K_2 = 1/sqrt3 - pi/6', K(2), 1 / sqrt3 - PI / 6],
     ['V_0 = (1 - e^-2)/2', V(0), (1 - exp(-2)) / 2], ['V_1 = (1 - 3e^-2)/4', V(1), (1 - 3 * exp(-2)) / 4], ['V_2 = (1 - 5e^-2)/4', V(2), (1 - 5 * exp(-2)) / 4], ['V_3 = (3 - 19e^-2)/8', V(3), (3 - 19 * exp(-2)) / 8],
-    ['B_0 = 1 - 1/e', B(0), 1 - invE], ['B_1 = 1 - 2/e', B(1), 1 - 2 * invE], ['B_2 = 2 - 5/e', B(2), 2 - 5 * invE],
+    ['B_0 = 1/2 - e^-2/2', B(0), 0.5 - invESquared / 2], ['B_1 = 1/4 - 3e^-2/4', B(1), 0.25 - 0.75 * invESquared], ['B_2 = 1/4 - 5e^-2/4', B(2), 0.25 - 1.25 * invESquared],
     ['C_8 = 35pi/256', C(8), 35 * PI / 256], ['C_10 = 63pi/512', C(10), 63 * PI / 512], ['C_9 = 128/315', C(9), 128 / 315],
   ];
   for (const [name, found, stated] of printed) assert.ok(close(found, stated, 1e-9), `${name}: numerical ${found}, stated ${stated}`);
@@ -354,7 +355,7 @@ test('every reduction formula the page states is true for several values of n', 
   eachN(2, 10, (n) => assert.ok(close(U(n), (sqrt3 ** (n - 1)) / (n - 1) - U(n - 2)), `U_n at ${n}`));
   eachN(2, 10, (n) => assert.ok(close(K(n), (1 / sqrt3) ** (n - 1) / (n - 1) - K(n - 2)), `K_n at ${n}`));
   eachN(1, 6, (n) => assert.ok(close(V(n), (n / 2) * V(n - 1) - exp(-2) / 2), `V_n at ${n}`));
-  eachN(1, 6, (n) => assert.ok(close(B(n), n * B(n - 1) - invE), `B_n at ${n}`));
+  eachN(1, 6, (n) => assert.ok(close(B(n), (n / 2) * B(n - 1) - invESquared / 2), `B_n at ${n}`));
   // the indefinite cos formula, tested between 0 and 0.8
   const upTo = 0.8;
   const cosUpTo = (n) => integrate((x) => Math.cos(x) ** n, 0, upTo);
@@ -374,7 +375,7 @@ test('every reduction formula the page states is true for several values of n', 
 });
 
 test('the proof questions and exam show-that parts are true: tested with numbers', () => {
-  // prove it 1: I_n = a e + b with whole numbers a and b, built by the recurrence from the base case
+  // prove it 1: I_n = a e + b with integers a and b, built by the recurrence from the base case
   let a = 1;
   let b = -1;
   for (let n = 1; n <= 9; n += 1) { a = 1 - n * a; b = -n * b; assert.ok(Number.isInteger(a) && Number.isInteger(b)); assert.ok(close(a * e + b, I(n), 1e-6), `I_${n} = ${a}e + ${b}`); }
@@ -385,7 +386,7 @@ test('the proof questions and exam show-that parts are true: tested with numbers
   // prove it 4: the bounds on T_n
   for (let n = 2; n <= 14; n += 1) assert.ok(1 / (2 * (n + 1)) < T(n) && T(n) < 1 / (2 * (n - 1)), `bounds at ${n}`);
   // exam Q4(d): B_n < n!
-  for (let n = 0; n <= 12; n += 1) assert.ok(B(n) < factorial(n), `B_${n} < ${n}!`);
+  for (let n = 0; n <= 12; n += 1) assert.ok(B(n) < factorial(n) / 2 ** (n + 1), `B_${n} < ${n}! / 2^${n + 1}`);
   // exam Q2(d): C_n C_(n+1) = pi / (2(n+1)) with n = 9
   assert.ok(close(C(9) * C(10), PI / 20));
   // exam Q2(c): the volume is pi times C_10
@@ -449,6 +450,9 @@ test('typed answers are accepted in their other written forms, and wrong ones ar
   assert.ok(matches('0.5ln2-0.25', find('find {m:T_5} exactly').keys, 'exact'));
   assert.ok(matches('ln2/2-1/4', find('find {m:T_5} exactly').keys, 'exact'));
   assert.ok(!matches('ln2/2-1/5', find('find {m:T_5} exactly').keys, 'exact'));
+  for (const typed of ['(ln2)/2-1/4', '(ln 2)/2-1/4', '(2ln2-1)/4', '1/2 ln 2 - 1/4', '(1/2)ln2-0.25', 'ln2/2-0.25']) assert.ok(matches(typed, find('find {m:T_5} exactly').keys, 'exact'), `${typed} is accepted for T_5`);
+  // the checker reads 1/2ln2 as 1/(2 ln 2), as it does everywhere, so that unbracketed form is not a key: it must not be accepted as the value 0.097
+  assert.ok(!matches('1/(2ln2)-1/4', find('find {m:T_5} exactly').keys, 'exact'), '1/(2 ln 2) - 1/4 is a different number');
   assert.ok(matches('n/2', find('Integrating by parts gives {m:H_n=frac(e^2, 2)-q H_(n-1)}').keys, 'exact'));
   assert.ok(matches('n/4', find('Parts gives {m:R_n=frac(e^4, 4)-q R_(n-1)}').keys, 'exact'));
   assert.ok(matches('0.3', ['0.3'], 'value'));
@@ -546,6 +550,25 @@ test('the exam-style questions have four ten-mark questions, each part with a ma
   }
   for (const part of examParts) assert.ok(part.block.includes('class="markscheme"'), `${readableText(part).slice(0, 60)}: an exam part has a mark scheme`);
   for (const part of QUESTIONS.filter((question) => question.heading === 'Check your knowledge: prove it')) assert.ok(part.block.includes('class="markscheme"'), 'a proof has a mark scheme');
+});
+
+test('each letter keeps one meaning where two meanings would clash', () => {
+  // the parts function is u, so the substitution in the cos-to-sin proof uses w, and the induction step uses the index j
+  assert.match(SOURCE, /dx=-dw/, 'the substitution letter is w');
+  assert.ok(!/\{m:dx=-du\}/.test(SOURCE), 'the substitution does not reuse u');
+  assert.match(SOURCE, /\{m:I_j=a e\+b\}/, 'the induction index is j');
+  assert.ok(!/\{m:I_k=a e\+b\}/.test(SOURCE), 'the induction proof does not use k');
+  // the upper limit of the tan integral is h, so b stays the integer in a e + b
+  assert.match(SOURCE, /tan\^\(n-1\) h, n-1\)\}, where \{m:h\} is the upper limit/);
+  // the exponent constant in W_n is r, so k stays the unknown number in the blanks
+  assert.ok(!/e\^\(k x\)/.test(SOURCE), 'W_n uses r for the exponent constant');
+  // the reduction family in the flip-it stems is Z, because I_n is the x^n e^x family
+  assert.equal((SOURCE.match(/Which integral \{m:Z_n\} satisfies/g) ?? []).length, 2);
+  assert.ok(!/Which integral \{m:I_n\}/.test(SOURCE), 'no flip-it stem reuses I_n');
+  // integers, not "whole numbers", in the I_n = a e + b proof
+  const proofStart = SOURCE.indexOf('for some integers {m:a} and {m:b}');
+  assert.ok(proofStart > 0, 'the proof says integers');
+  assert.ok(!/whole number/.test(SOURCE.slice(proofStart - 300, proofStart + 2200)), 'no "whole number" in that proof');
 });
 
 test('the page wording follows the house style', () => {

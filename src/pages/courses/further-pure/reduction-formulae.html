@@ -59,12 +59,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">In a proof by induction, what does the inductive step do?</p>
       <ul class="options">
-        <li data-correct>Shows that if it is true for {m:n=k}, it is true for {m:n=k+1}</li>
+        <li data-correct>Shows that if it is true for {m:n=j}, it is true for {m:n=j+1}</li>
         <li data-why="Checking the first value is the base case, which is a separate step. The inductive step is about moving from one value to the next, whatever the value is.">Checks that the statement is true for the first value of {m:n}</li>
-        <li data-why="Assuming the result for k plus 1 and arriving at it would be circular. The step assumes it for k, which is allowed because the base case has already started the chain, and proves it for k plus 1.">Shows that if it is true for {m:n=k+1}, it is true for {m:n=k}</li>
+        <li data-why="Assuming the result for j plus 1 and arriving at it would be circular. The step assumes it for j, which is allowed because the base case has already started the chain, and proves it for j plus 1.">Shows that if it is true for {m:n=j+1}, it is true for {m:n=j}</li>
       </ul>
       <ol class="ladder"><li>The base case starts the chain. What does the step do to keep it going?</li><li>Think of dominoes: each one knocks over the next.</li></ol>
-      <div class="solution"><p>The step proves &ldquo;if it is true for {m:k}, then it is true for {m:k+1}&rdquo;. With the base case, the statement is true for every value from the start.</p></div>
+      <div class="solution"><p>The step proves &ldquo;if it is true for {m:j}, then it is true for {m:j+1}&rdquo;. With the base case, the statement is true for every value from the start.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="1.104" data-mode="value">
@@ -285,9 +285,9 @@
       <h3>Worked example: the same value for cos</h3>
       <p>Show that {m:int(0, pi/2) cos^n x dx=S_n}.</p>
       <ol class="steps">
-        <li>Substitute {m:u=frac(pi, 2)-x}. Then {m:dx=-du}, and {m:cos x=cos(frac(pi, 2)-u)=sin u}.</li>
-        <li>The limits {m:x=0} and {m:x=pi/2} become {m:u=pi/2} and {m:u=0}. Swapping them cancels the minus sign from {m:dx=-du}.</li>
-        <li>So {m:int(0, pi/2) cos^n x dx=int(0, pi/2) sin^n u du=S_n}. The cos integral has the same reduction formula and the same values.</li>
+        <li>Substitute {m:w=frac(pi, 2)-x}. Then {m:dx=-dw}, and {m:cos x=cos(frac(pi, 2)-w)=sin w}.</li>
+        <li>The limits {m:x=0} and {m:x=pi/2} become {m:w=pi/2} and {m:w=0}. Swapping them cancels the minus sign from {m:dx=-dw}.</li>
+        <li>So {m:int(0, pi/2) cos^n x dx=int(0, pi/2) sin^n w dw=S_n}. The cos integral has the same reduction formula and the same values.</li>
       </ol>
     </div>
     <div class="worked">
@@ -372,7 +372,7 @@
       <p class="qtext">In the derivation, which fact turns {m:int() sin^(n-2) x cos^2 x dx} into {m:int() sin^(n-2) x dx-int() sin^n x dx}?</p>
       <ul class="options">
         <li data-correct>{m:cos^2 x=1-sin^2 x}</li>
-        <li data-why="This identity is true, but it makes the integrand cos squared times cos to the n minus 2, with no sine, so it cannot return the original integral of sin to the n. The step needs cos squared written with sines.">{m:sin^2 x=1-cos^2 x}</li>
+        <li data-why="This identity is true, but the integrand already has cos squared in it, so it is no help here. The step needs that cos squared rewritten as 1 minus sin squared.">{m:sin^2 x=1-cos^2 x}</li>
         <li data-why="The double angle formula is correct, but it changes the argument to 2x and would not bring back a power of sin x with the same angle. The integral needs cos squared written as 1 minus sin squared.">{m:cos 2x=2cos^2 x-1}</li>
       </ul>
       <ol class="ladder"><li>You want {m:sin^n x} to reappear: {m:sin^(n-2) x*sin^2 x=sin^n x}.</li><li>So write {m:cos^2 x} using {m:sin^2 x}.</li></ol>
@@ -486,13 +486,13 @@
       </ul>
       <div class="solution"><p>{m:M_2=4e^2-2(e^2+1)=2e^2-2=14.778-2=12.778}.</p></div>
     </div>
-    <div class="q" data-answers="8.500;8.5" data-mode="value">
-      <p class="qtext">Continue with {m:R_n=int(1, e) x^3(ln x)^n dx} and {m:R_1=frac(3e^4+1, 16)}. Use {m:R_n=frac(e^4, 4)-frac(n, 4)R_(n-1)} to find {m:R_2} to 3 decimal places.</p>
+    <div class="q" data-answers="8.50;8.5" data-mode="value">
+      <p class="qtext">Continue with {m:R_n=int(1, e) x^3(ln x)^n dx} and {m:R_1=frac(3e^4+1, 16)}. Use {m:R_n=frac(e^4, 4)-frac(n, 4)R_(n-1)} to find {m:R_2} to 2 decimal places.</p>
       <ol class="ladder"><li>{m:R_2=frac(e^4, 4)-frac(2, 4)R_1=frac(e^4, 4)-frac(1, 2)R_1}.</li><li>Keep {m:R_1} exact: {m:frac(1, 2)R_1=frac(3e^4+1, 32)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-6.950">You multiplied {m:R_1} by 2 instead of {m:frac(2, 4)}: {m:13.650-2*10.300=-6.950}. A negative value is impossible, because {m:x^3(ln x)^2} is never negative. The multiplier is {m:frac(n, 4)=frac(1, 2)}, which gives {m:R_2=8.500}.</li>
+        <li data-if="-6.95">You multiplied {m:R_1} by 2 instead of {m:frac(2, 4)}: {m:13.65-2*10.30=-6.95}. A negative value is impossible, because {m:x^3(ln x)^2} is never negative. The multiplier is {m:frac(n, 4)=frac(1, 2)}, which gives {m:R_2=8.50}.</li>
       </ul>
-      <div class="solution"><p>{m:R_2=frac(e^4, 4)-frac(3e^4+1, 32)=frac(5e^4-1, 32)=frac(272.991-1, 32)=8.500}.</p></div>
+      <div class="solution"><p>{m:R_2=frac(e^4, 4)-frac(3e^4+1, 32)=frac(5e^4-1, 32)=frac(272.991-1, 32)=8.50}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why is {m:u=(ln x)^n} the right choice for {m:int(1, e) (ln x)^n dx}?</p>
@@ -517,9 +517,9 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which reduction formula is correct for {m:D_n=int(1, e) x(ln x)^n dx}?</p>
       <ul class="options">
-        <li data-correct>{m:D_n=frac(e^2, 2)-frac(n, 2)D_(n-1)}</li>
+        <li data-correct>{m:D_n=frac(e^2-n D_(n-1), 2)}</li>
         <li data-why="The factor in front of D should be n over 2, because integrating x gives x squared over 2. A test with n equal to 1 shows the problem: this version gives a value near 0.5 for D 1, but the true value is about 2.1.">{m:D_n=frac(e^2, 2)-n D_(n-1)}</li>
-        <li data-why="The first term is the value of x squared over 2 times the power of ln x at the upper limit, which is e squared over 2, not e squared. The 2 in the denominator comes from integrating x.">{m:D_n=frac(e^2, 1)-frac(n, 2)D_(n-1)}</li>
+        <li data-why="The boundary term is x squared over 2 times the power of ln x, put in at x equal to e. That is e squared over 2, not e squared, because integrating x gives the 2 in the denominator.">{m:D_n=e^2-frac(n, 2)D_(n-1)}</li>
       </ul>
       <ol class="ladder"><li>Take {m:u=(ln x)^n} and {m:frac(dv, dx)=x}.</li><li>{m:v=frac(x^2, 2)}. What is the boundary term at {m:x=e}?</li></ol>
       <div class="solution"><p>{m:D_n=[frac(x^2, 2)(ln x)^n]_1^e-frac(n, 2)int(1, e) x(ln x)^(n-1) dx=frac(e^2, 2)-frac(n, 2)D_(n-1)}.</p></div>
@@ -532,7 +532,7 @@
     <h2>4. Powers of tan x</h2>
     <p>For {m:T_n=int(0, pi/4) tan^n x dx} integration by parts is not needed. The identity {m:tan^2 x=sec^2 x-1} splits {m:tan^n x} into {m:tan^(n-2) x sec^2 x}, which integrates by the reverse chain rule because {m:sec^2 x} is the derivative of {m:tan x}, and a lower power {m:tan^(n-2) x}. Again the index goes down by 2, so there are two base cases, {m:T_0} and {m:T_1}.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:T_n+T_(n-2)=frac(1, n-1)} for {m:n>=2}, which is {m:T_n=frac(1, n-1)-T_(n-2)}. The base cases are {m:T_0=frac(pi, 4)} and {m:T_1=frac(1, 2)ln 2}. The upper limit {m:pi/4} has {m:tan(pi/4)=1}, so the boundary term is just {m:frac(1, n-1)}. For other limits it is {m:frac(tan^(n-1) b, n-1)}, where {m:b} is the upper limit. For an indefinite integral, {m:int() tan^n x dx=frac(tan^(n-1) x, n-1)-int() tan^(n-2) x dx}.</p>
+      <p><b>Key idea:</b> {m:T_n+T_(n-2)=frac(1, n-1)} for {m:n>=2}, which is {m:T_n=frac(1, n-1)-T_(n-2)}. The base cases are {m:T_0=frac(pi, 4)} and {m:T_1=frac(1, 2)ln 2}. The upper limit {m:pi/4} has {m:tan(pi/4)=1}, so the boundary term is just {m:frac(1, n-1)}. For other limits it is {m:frac(tan^(n-1) h, n-1)}, where {m:h} is the upper limit. For an indefinite integral, {m:int() tan^n x dx=frac(tan^(n-1) x, n-1)-int() tan^(n-2) x dx}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: deriving the formula</h3>
@@ -603,7 +603,7 @@
       </ul>
       <div class="solution"><p>{m:T_7=frac(1, 6)-(frac(1, 2)ln 2-frac(1, 4))=frac(5, 12)-frac(1, 2)ln 2=0.4167-0.3466=0.070}.</p></div>
     </div>
-    <div class="q" data-answers="(1/2)ln2-1/4;ln2/2-1/4;0.5ln2-0.25;-1/4+(1/2)ln2;-1/4+ln2/2" data-mode="exact">
+    <div class="q" data-answers="(1/2)ln2-1/4;ln2/2-1/4;0.5ln2-0.25;-1/4+(1/2)ln2;-1/4+ln2/2;(ln2)/2-1/4;(2ln2-1)/4;(1/2)ln2-0.25;ln2/2-0.25" data-mode="exact">
       <p class="qtext">Given {m:T_3=frac(1, 2)-frac(1, 2)ln 2}, find {m:T_5} exactly. Type it like <span class="typed">1/3-ln3</span>.</p>
       <ol class="ladder"><li>{m:T_5=frac(1, 4)-T_3}.</li><li>Take away {m:frac(1, 2)} and add {m:frac(1, 2)ln 2}.</li></ol>
       <ul class="wrong">
@@ -645,7 +645,7 @@
       <ul class="options">
         <li data-correct>{m:tan^2 x=sec^2 x-1} splits it, and {m:tan^(n-2) x sec^2 x} integrates directly</li>
         <li data-why="The integral of tan to the n x is not simple in general. It is only after splitting off sec squared that one part integrates directly. Without the identity there is no obvious way to start.">{m:tan^n x} can be integrated directly, like a power of {m:x}, with no splitting at all</li>
-        <li data-why="Tan x is not the derivative of anything in the integrand here. What helps is that sec squared x is the derivative of tan x, which only appears after the identity is used.">{m:tan x} is the derivative of {m:sec x}, so the powers cancel out neatly</li>
+        <li data-why="The derivative of sec x is sec x tan x, not tan x. What helps is that sec squared x is the derivative of tan x.">{m:tan x} is the derivative of {m:sec x}, so the powers cancel out neatly</li>
       </ul>
       <ol class="ladder"><li>What identity links {m:tan^2 x} and {m:sec^2 x}?</li><li>What is the derivative of {m:tan x}?</li></ol>
       <div class="solution"><p>{m:frac(d, dx)tan^(n-1) x=(n-1)tan^(n-2) x sec^2 x}, so {m:int() tan^(n-2) x sec^2 x dx=frac(tan^(n-1) x, n-1)}.</p></div>
@@ -668,27 +668,27 @@
     <h2>Check your knowledge: prove it</h2>
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] The integrals {m:I_n=int(0, 1) x^n e^x dx} satisfy {m:I_n=e-n I_(n-1)} for {m:n>=1}, and {m:I_0=e-1}. Prove by induction that, for every whole number {m:n>=0}, {m:I_n=a e+b} for some whole numbers {m:a} and {m:b}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Check {m:n=0}: write {m:e-1} in the form {m:a e+b}.</li><li>Assume {m:I_k=a e+b} and put it into the formula for {m:I_(k+1)}.</li></ol>
+      <p class="qtext">[4 marks] The integrals {m:I_n=int(0, 1) x^n e^x dx} satisfy {m:I_n=e-n I_(n-1)} for {m:n>=1}, and {m:I_0=e-1}. Prove by induction that, for every integer {m:n>=0}, {m:I_n=a e+b} for some integers {m:a} and {m:b}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=0}: write {m:e-1} in the form {m:a e+b}.</li><li>Assume {m:I_j=a e+b} and put it into the formula for {m:I_(j+1)}.</li></ol>
       <div class="solution">
-        <p>Base case: {m:I_0=e-1=1*e+(-1)}, and 1 and {m:-1} are whole numbers. Assume {m:I_k=a e+b} with {m:a} and {m:b} whole numbers. Then {m:I_(k+1)=e-(k+1)(a e+b)=(1-(k+1)a)e-(k+1)b}. Both {m:1-(k+1)a} and {m:-(k+1)b} are whole numbers, so the statement is true for {m:k+1}. It is true for {m:n=0}, and true for {m:k+1} whenever it is true for {m:k}, so it is true for every whole number {m:n>=0}.</p>
-        <ul class="markscheme"><li><b>B1</b> for the base case {m:I_0=1*e+(-1)}</li><li><b>M1</b> for assuming {m:I_k=a e+b} and substituting into {m:I_(k+1)=e-(k+1)I_k}</li><li><b>A1</b> for {m:(1-(k+1)a)e-(k+1)b}, with both coefficients whole numbers</li><li><b>A1</b> for the conclusion: true for {m:n=0}, and true for {m:k} implies true for {m:k+1}, so true for all {m:n>=0}</li></ul>
+        <p>Base case: {m:I_0=e-1=1*e+(-1)}, and 1 and {m:-1} are integers. Assume {m:I_j=a e+b} with {m:a} and {m:b} integers. Then {m:I_(j+1)=e-(j+1)(a e+b)=(1-(j+1)a)e-(j+1)b}. Both {m:1-(j+1)a} and {m:-(j+1)b} are integers, so the statement is true for {m:j+1}. It is true for {m:n=0}, and true for {m:j+1} whenever it is true for {m:j}, so it is true for every integer {m:n>=0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the base case {m:I_0=1*e+(-1)}</li><li><b>M1</b> for assuming {m:I_j=a e+b} and substituting into {m:I_(j+1)=e-(j+1)I_j}</li><li><b>A1</b> for {m:(1-(j+1)a)e-(j+1)b}, with both coefficients integers</li><li><b>A1</b> for the conclusion: true for {m:n=0}, and true for {m:j} implies true for {m:j+1}, so true for all {m:n>=0}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] {m:S_n=int(0, pi/2) sin^n x dx} satisfies {m:S_n=frac(n-1, n)S_(n-2)} for {m:n>=2}, with {m:S_0=frac(pi, 2)} and {m:S_1=1}. Prove by induction that {m:S_n S_(n+1)=frac(pi, 2(n+1))} for every whole number {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Check {m:n=0}: {m:S_0 S_1=frac(pi, 2)*1}.</li><li>For the step, write {m:S_(k+2)} as a multiple of {m:S_k}, then use the assumption for {m:S_k S_(k+1)}.</li></ol>
+      <p class="qtext">[4 marks] {m:S_n=int(0, pi/2) sin^n x dx} satisfies {m:S_n=frac(n-1, n)S_(n-2)} for {m:n>=2}, with {m:S_0=frac(pi, 2)} and {m:S_1=1}. Prove by induction that {m:S_n S_(n+1)=frac(pi, 2(n+1))} for every integer {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=0}: {m:S_0 S_1=frac(pi, 2)*1}.</li><li>For the step, write {m:S_(j+2)} as a multiple of {m:S_j}, then use the assumption for {m:S_j S_(j+1)}.</li></ol>
       <div class="solution">
-        <p>Base case: {m:S_0 S_1=frac(pi, 2)*1=frac(pi, 2*1)}, which is the statement for {m:n=0}. Assume {m:S_k S_(k+1)=frac(pi, 2(k+1))}. By the formula with {m:n=k+2}, {m:S_(k+2)=frac(k+1, k+2)S_k}. So {m:S_(k+1)S_(k+2)=S_(k+1)*frac(k+1, k+2)S_k=frac(k+1, k+2)*frac(pi, 2(k+1))=frac(pi, 2(k+2))}. This is the statement for {m:k+1}. The statement is true for {m:n=0} and passes from {m:k} to {m:k+1}, so it is true for every {m:n>=0}.</p>
-        <ul class="markscheme"><li><b>B1</b> for the base case {m:S_0 S_1=frac(pi, 2)}</li><li><b>M1</b> for {m:S_(k+2)=frac(k+1, k+2)S_k}</li><li><b>M1</b> for using the assumption {m:S_k S_(k+1)=frac(pi, 2(k+1))} to replace the product</li><li><b>A1</b> for {m:frac(pi, 2(k+2))} and the conclusion</li></ul>
+        <p>Base case: {m:S_0 S_1=frac(pi, 2)*1=frac(pi, 2*1)}, which is the statement for {m:n=0}. Assume {m:S_j S_(j+1)=frac(pi, 2(j+1))}. By the formula with {m:n=j+2}, {m:S_(j+2)=frac(j+1, j+2)S_j}. So {m:S_(j+1)S_(j+2)=S_(j+1)*frac(j+1, j+2)S_j=frac(j+1, j+2)*frac(pi, 2(j+1))=frac(pi, 2(j+2))}. This is the statement for {m:j+1}. The statement is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for every {m:n>=0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the base case {m:S_0 S_1=frac(pi, 2)}</li><li><b>M1</b> for {m:S_(j+2)=frac(j+1, j+2)S_j}</li><li><b>M1</b> for using the assumption {m:S_j S_(j+1)=frac(pi, 2(j+1))} to replace the product</li><li><b>A1</b> for {m:frac(pi, 2(j+2))} and the conclusion</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] Show that {m:int(0, pi/2) cos^n x dx=int(0, pi/2) sin^n x dx}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Substitute {m:u=frac(pi, 2)-x}.</li><li>What do the limits become? What is {m:cos(frac(pi, 2)-u)}?</li></ol>
+      <ol class="ladder"><li>Substitute {m:w=frac(pi, 2)-x}.</li><li>What do the limits become? What is {m:cos(frac(pi, 2)-w)}?</li></ol>
       <div class="solution">
-        <p>Let {m:u=frac(pi, 2)-x}, so {m:dx=-du} and {m:cos x=sin u}. When {m:x=0}, {m:u=frac(pi, 2)}, and when {m:x=frac(pi, 2)}, {m:u=0}. So {m:int(0, pi/2) cos^n x dx=-int(pi/2, 0) sin^n u du}. Swapping the limits changes the sign, so this is {m:int(0, pi/2) sin^n u du}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the substitution {m:u=frac(pi, 2)-x} with {m:dx=-du}</li><li><b>M1</b> for {m:cos x=sin u} and the new limits {m:frac(pi, 2)} and {m:0}</li><li><b>A1</b> for swapping the limits and the result</li></ul>
+        <p>Let {m:w=frac(pi, 2)-x}, so {m:dx=-dw} and {m:cos x=sin w}. When {m:x=0}, {m:w=frac(pi, 2)}, and when {m:x=frac(pi, 2)}, {m:w=0}. So {m:int(0, pi/2) cos^n x dx=-int(pi/2, 0) sin^n w dw}. Swapping the limits changes the sign, so this is {m:int(0, pi/2) sin^n w dw}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the substitution {m:w=frac(pi, 2)-x} with {m:dx=-dw}</li><li><b>M1</b> for {m:cos x=sin w} and the new limits {m:frac(pi, 2)} and {m:0}</li><li><b>A1</b> for swapping the limits and the result</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
@@ -729,10 +729,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: finding a missing number</h3>
-      <p>{m:W_n=int(0, 1) x^n e^(k x) dx} satisfies {m:W_n=frac(e^5, 5)-frac(n, 5)W_(n-1)}. Find {m:k}.</p>
+      <p>{m:W_n=int(0, 1) x^n e^(r x) dx} satisfies {m:W_n=frac(e^5, 5)-frac(n, 5)W_(n-1)}. Find {m:r}.</p>
       <ol class="steps">
-        <li>By parts, {m:v=frac(e^(k x), k)}, so the boundary term is {m:frac(e^k, k)} and the factor on {m:W_(n-1)} is {m:frac(n, k)}.</li>
-        <li>Comparing with {m:frac(e^5, 5)-frac(n, 5)W_(n-1)} gives {m:k=5}.</li>
+        <li>By parts, {m:v=frac(e^(r x), r)}, so the boundary term is {m:frac(e^r, r)} and the factor on {m:W_(n-1)} is {m:frac(n, r)}.</li>
+        <li>Comparing with {m:frac(e^5, 5)-frac(n, 5)W_(n-1)} gives {m:r=5}.</li>
       </ol>
     </div>
   </div>
@@ -751,7 +751,7 @@
       <div class="solution"><p>{m:H_2=frac(e^2-2 H_3, 3)=frac(7.389-2.597, 3)=1.597}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which integral {m:I_n} satisfies {m:I_n=frac(n-1, n)I_(n-2)}?</p>
+      <p class="qtext">Which integral {m:Z_n} satisfies {m:Z_n=frac(n-1, n)Z_(n-2)}?</p>
       <ul class="options">
         <li data-correct>{m:int(0, pi/2) sin^n x dx}</li>
         <li data-why="The tan integral satisfies a different relation, with a plus sign: the two terms add to one over n minus 1. Testing n equal to 4, three quarters of T 2 is about 0.16, but T 4 is about 0.12.">{m:int(0, pi/4) tan^n x dx}</li>
@@ -761,7 +761,7 @@
       <div class="solution"><p>{m:S_4=frac(3 pi, 16)=frac(3, 4)*frac(pi, 4)=frac(3, 4)S_2}. The other two do not satisfy the relation.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which integral {m:I_n} satisfies {m:I_n+I_(n-2)=frac(1, n-1)}?</p>
+      <p class="qtext">Which integral {m:Z_n} satisfies {m:Z_n+Z_(n-2)=frac(1, n-1)}?</p>
       <ul class="options">
         <li data-correct>{m:int(0, pi/4) tan^n x dx}</li>
         <li data-why="The sin integral gives a product relation, not a sum: S n is n minus 1 over n times S n minus 2. Also the sum of S 4 and S 2 is about 1.37, which is much more than one third.">{m:int(0, pi/2) sin^n x dx}</li>
@@ -771,12 +771,12 @@
       <div class="solution"><p>{m:T_4+T_2=0.119+0.215=0.333=frac(1, 3)}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:W_n=int(0, 1) x^n e^(k x) dx} has a reduction formula that begins {m:W_n=frac(e^3, 3)-frac(n, 3)W_(n-1)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The boundary term is {m:[frac(x^n e^(k x), k)]_0^1}.</li><li>At {m:x=1} it is {m:frac(e^k, k)}. Match it to {m:frac(e^3, 3)}.</li></ol>
+      <p class="qtext">{m:W_n=int(0, 1) x^n e^(r x) dx} has a reduction formula that begins {m:W_n=frac(e^3, 3)-frac(n, 3)W_(n-1)}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>The boundary term is {m:[frac(x^n e^(r x), r)]_0^1}.</li><li>At {m:x=1} it is {m:frac(e^r, r)}. Match it to {m:frac(e^3, 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/3">You took {m:k} to be the fraction {m:frac(1, 3)} that appears when you integrate. The boundary term is {m:frac(e^k, k)}, and both the exponent and the denominator are {m:k}, so {m:k=3}. Check: {m:e^(1/3)} is not {m:e^3}.</li>
+        <li data-if="1/3">You took {m:r} to be the fraction {m:frac(1, 3)} that appears when you integrate. The boundary term is {m:frac(e^r, r)}, and both the exponent and the denominator are {m:r}, so {m:r=3}. Check: {m:e^(1/3)} is not {m:e^3}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(e^k, k)=frac(e^3, 3)} gives {m:k=3}.</p></div>
+      <div class="solution"><p>{m:frac(e^r, r)=frac(e^3, 3)} gives {m:r=3}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">{m:S_n=int(0, pi/2) sin^n x dx} has the value {m:frac(5 pi, 32)}. Find {m:n}. Type only the number.</p>
@@ -807,7 +807,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ana says:</b> {m:S_4=frac(3, 4)S_3=frac(3, 4)*frac(2, 3)=frac(1, 2)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The formula steps down by 2, so {m:S_4} uses {m:S_2}: {m:S_4=frac(3, 4)*frac(pi, 4)=frac(3 pi, 16)}</li>
+        <li data-correct>{m:S_4} comes from {m:S_2}, not {m:S_3}, because the formula steps down by 2</li>
         <li data-why="The value of S 3 is correct: it is two thirds, found from S 1. The fault is that S 4 does not come from S 3. The reduction formula links an index to the one two below it.">{m:S_3} should be {m:frac(1, 2)}, because it should be found from the value of {m:S_1}</li>
         <li data-why="The multiplier is the right one for n equal to 4: it is three quarters. What is wrong is which earlier integral it multiplies, so changing the multiplier would not repair the working.">The multiplier should be {m:frac(4, 3)}, exactly the reciprocal of the one Ana used at this very step</li>
       </ul>
@@ -841,8 +841,8 @@
         <li data-why="The substitution at the lower limit is correct: the logarithm of 1 is 0 and any power of 0 is 0 for n at least 1. The mistake is that the upper limit also gives a term, which was ignored.">At {m:x=1}, {m:ln 1} is not {m:0}, so the lower limit gives a term too</li>
         <li data-why="The choice of u and dv is right: u is the power of the logarithm and dv is dx. The fault is only in evaluating the bracket, where the upper limit was forgotten.">The choice {m:u=(ln x)^n} should be reversed, with the power of the logarithm integrated</li>
       </ul>
-      <ol class="ladder"><li>Evaluate {m:x(ln x)^n} at the upper limit {m:x=e}.</li><li>Check: with {m:-n L_(n-1)}, would {m:L_2} be positive?</li></ol>
-      <div class="solution"><p>At {m:x=e}, {m:e(ln e)^n=e}. So {m:L_n=e-n L_(n-1)}, and {m:L_2=e-2=0.718}.</p></div>
+      <ol class="ladder"><li>Evaluate {m:x(ln x)^n} at the upper limit {m:x=e}.</li><li>Check: with {m:-n L_(n-1)}, would {m:L_1} be positive?</li></ol>
+      <div class="solution"><p>At {m:x=e}, {m:e(ln e)^n=e}. So {m:L_n=e-n L_(n-1)}, and {m:L_1=e-L_0=e-(e-1)=1}. With the slip, {m:L_1=-(e-1)}, which is negative, but the area under a curve above the axis cannot be.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> Put {m:n=1} in {m:S_n=frac(n-1, n)S_(n-2)}: {m:S_1=frac(0, 1)S_(-1)=0}. What went wrong?</p>
@@ -877,13 +877,13 @@
       </ul>
       <div class="solution"><p>{m:T_8=frac(1, 7)-(frac(13, 15)-frac(pi, 4))=frac(pi, 4)-frac(76, 105)=0.7854-0.7238=0.062}.</p></div>
     </div>
-    <div class="q" data-answers="3.6455" data-mode="value">
-      <p class="qtext">{m:Q_n=int(1, e) x^2(ln x)^n dx} satisfies {m:Q_n=frac(e^3, 3)-frac(n, 3)Q_(n-1)}, and {m:Q_1=frac(2e^3+1, 9)}. Find {m:Q_2} to 4 decimal places.</p>
-      <ol class="ladder"><li>{m:Q_2=frac(e^3, 3)-frac(2, 3)Q_1}.</li><li>Keep exact: {m:frac(2, 3)Q_1=frac(4e^3+2, 27)}, so {m:Q_2=frac(9e^3-4e^3-2, 27)}.</li></ol>
+    <div class="q" data-answers="3.05" data-mode="value">
+      <p class="qtext">{m:Q_n=int(1, e) x^2(ln x)^n dx} satisfies {m:Q_n=frac(e^3, 3)-frac(n, 3)Q_(n-1)}, and {m:Q_2=frac(5e^3-2, 27)}. Find {m:Q_3} to 2 decimal places.</p>
+      <ol class="ladder"><li>{m:Q_3=frac(e^3, 3)-frac(3, 3)Q_2=frac(e^3, 3)-Q_2}.</li><li>Keep exact: {m:frac(e^3, 3)=frac(9e^3, 27)}, so {m:Q_3=frac(9e^3-5e^3+2, 27)}.</li></ol>
       <ul class="wrong">
-        <li data-if="5.1703">You used the multiplier {m:frac(1, 3)} (the one for {m:n=1}) instead of {m:frac(n, 3)=frac(2, 3)}: {m:frac(e^3, 3)-frac(1, 3)Q_1=5.1703}. The multiplier changes with {m:n}, and with {m:n=2} it is {m:frac(2, 3)}.</li>
+        <li data-if="5.48">You used the multiplier {m:frac(1, 3)} (the one for {m:n=1}) instead of {m:frac(n, 3)=frac(3, 3)=1}: {m:frac(e^3, 3)-frac(1, 3)Q_2=5.48}. The multiplier changes with {m:n}, and with {m:n=3} it is {m:1}, which gives {m:Q_3=3.05}.</li>
       </ul>
-      <div class="solution"><p>{m:Q_2=frac(5e^3-2, 27)=frac(100.4277-2, 27)=3.6455}.</p></div>
+      <div class="solution"><p>{m:Q_3=frac(4e^3+2, 27)=frac(80.3421+2, 27)=3.05}.</p></div>
     </div>
     <div class="q" data-answers="pi/16;(1/16)pi;1/16pi" data-mode="exact">
       <p class="qtext">Find {m:int(0, pi/2) sin^2 x cos^2 x dx} exactly, using {m:cos^2 x=1-sin^2 x}. Type it like <span class="typed">3pi/16</span>.</p>
@@ -913,14 +913,14 @@
       </ul>
       <div class="solution"><p>{m:S_4 S_5=frac(pi, 2*5)=frac(pi, 10)}. Check: {m:frac(3 pi, 16)*frac(8, 15)=frac(24 pi, 240)=frac(pi, 10)}.</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">{m:I_n=int(0, 1) x^n e^x dx} gets smaller as {m:n} grows. Find the smallest {m:n} for which {m:I_n<0.4}. Type only the number.</p>
-      <ol class="ladder"><li>Use {m:I_n=e-n I_(n-1)} from {m:I_0=e-1}, or the exact values you have: {m:I_3=6-2e}, {m:I_4=9e-24}.</li><li>{m:I_4=0.4645}. Is that below 0.4? Then find {m:I_5}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:I_n=int(0, 1) x^n e^x dx} gets smaller as {m:n} grows. Find the smallest {m:n} for which {m:I_n<0.3}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:I_n=e-n I_(n-1)}, starting from {m:I_5=120-44e=0.3956}.</li><li>Work out {m:I_6}, {m:I_7} and {m:I_8} in turn, keeping 4 decimal places, and stop at the first one below 0.3.</li></ol>
       <ul class="wrong">
-        <li data-if="4">{m:I_4=9e-24=0.4645}, which is bigger than 0.4. The first one below 0.4 is {m:I_5=120-44e=0.3956}.</li>
-        <li data-if="6">{m:I_6=0.3447} is below 0.4, but so is {m:I_5=0.3956}, which comes first. The smallest such {m:n} is 5.</li>
+        <li data-if="7">{m:I_7=e-7 I_6=0.3055} is still above 0.3. The first one below 0.3 is {m:I_8=e-8 I_7=0.2744}.</li>
+        <li data-if="9">{m:I_9=0.2490} is below 0.3, but so is {m:I_8=0.2744}, which comes first. The smallest such {m:n} is 8.</li>
       </ul>
-      <div class="solution"><p>{m:I_4=0.4645} and {m:I_5=120-44e=0.3956}. The first value below 0.4 is {m:I_5}, so {m:n=5}.</p></div>
+      <div class="solution"><p>{m:I_6=0.3447}, {m:I_7=0.3055} and {m:I_8=e-8 I_7=0.2744}. The first value below 0.3 is {m:I_8}, so {m:n=8}.</p></div>
     </div>
     <div class="q" data-answers="0.088" data-mode="value">
       <p class="qtext">{m:G_n=int(0, 1) x^n e^(-x) dx} satisfies {m:G_n=n G_(n-1)-e^(-1)}, and {m:G_3=6-16e^(-1)}. Find {m:G_4} to 3 decimal places. Keep {m:G_3} exact: the two parts you subtract are close together.</p>
@@ -939,7 +939,7 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
     <h3>Question 1 (10 marks)</h3>
-    <p>For whole numbers {m:n>=0}, let {m:V_n=int(0, 1) x^n e^(-2x) dx}.</p>
+    <p>For integers {m:n>=0}, let {m:V_n=int(0, 1) x^n e^(-2x) dx}.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Show that {m:V_n=frac(n, 2)V_(n-1)-frac(1, 2)e^(-2)} for {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Take {m:u=x^n} and {m:frac(dv, dx)=e^(-2x)}.</li><li>{m:v=-frac(1, 2)e^(-2x)}. Evaluate the bracket between 0 and 1.</li></ol>
@@ -983,7 +983,7 @@
       </div>
     </div>
     <h3>Question 2 (10 marks)</h3>
-    <p>Let {m:C_n=int(0, pi/2) cos^n x dx} for whole numbers {m:n>=0}.</p>
+    <p>Let {m:C_n=int(0, pi/2) cos^n x dx} for integers {m:n>=0}.</p>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext"><b>(a)</b> [4 marks] Show that, for {m:n>=2}, {m:int() cos^n x dx=frac(1, n)cos^(n-1) x sin x+frac(n-1, n)int() cos^(n-2) x dx}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Take {m:u=cos^(n-1) x} and {m:frac(dv, dx)=cos x}.</li><li>The integral that appears has {m:sin^2 x}. Replace it by {m:1-cos^2 x}.</li></ol>
@@ -1027,7 +1027,7 @@
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
-    <p>For whole numbers {m:n>=0}, let {m:K_n=int(0, pi/6) tan^n x dx}. Use {m:tan(pi/6)=frac(1, sqrt(3))}.</p>
+    <p>For integers {m:n>=0}, let {m:K_n=int(0, pi/6) tan^n x dx}. Use {m:tan(pi/6)=frac(1, sqrt(3))}.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Show that {m:K_n=frac(1, n-1)(frac(1, sqrt(3)))^(n-1)-K_(n-2)} for {m:n>=2}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write {m:tan^n x=tan^(n-2) x(sec^2 x-1)}.</li><li>{m:int() tan^(n-2) x sec^2 x dx=frac(tan^(n-1) x, n-1)}.</li></ol>
@@ -1070,43 +1070,43 @@
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
-    <p>For whole numbers {m:n>=0}, let {m:B_n=int(1, e) frac((ln x)^n, x^2) dx}.</p>
+    <p>For integers {m:n>=0}, let {m:B_n=int(1, e) frac((ln x)^n, x^3) dx}.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:B_n=n B_(n-1)-e^(-1)} for {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Take {m:u=(ln x)^n} and {m:frac(dv, dx)=x^(-2)}.</li><li>{m:v=-frac(1, x)}. Evaluate the bracket at {m:x=e} and {m:x=1}.</li></ol>
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:B_n=frac(n, 2)B_(n-1)-frac(1, 2)e^(-2)} for {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take {m:u=(ln x)^n} and {m:frac(dv, dx)=x^(-3)}.</li><li>{m:v=-frac(1, 2 x^2)}. Evaluate the bracket at {m:x=e} and {m:x=1}.</li></ol>
       <div class="solution">
-        <p>{m:frac(du, dx)=frac(n(ln x)^(n-1), x)} and {m:v=-frac(1, x)}. So {m:B_n=[-frac((ln x)^n, x)]_1^e+n int(1, e) frac((ln x)^(n-1), x^2) dx}. The bracket is {m:-frac(1, e)-0=-e^(-1)}, and the integral is {m:n B_(n-1)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:u=(ln x)^n}, {m:v=-frac(1, x)}</li><li><b>M1</b> for the bracket {m:-e^(-1)}, with the lower limit giving 0</li><li><b>A1</b> for the integral term {m:n B_(n-1)} and the result</li></ul>
+        <p>{m:frac(du, dx)=frac(n(ln x)^(n-1), x)} and {m:v=-frac(1, 2 x^2)}. So {m:B_n=[-frac((ln x)^n, 2 x^2)]_1^e+frac(n, 2) int(1, e) frac((ln x)^(n-1), x^3) dx}. The bracket is {m:-frac(1, 2e^2)-0=-frac(1, 2)e^(-2)}, and the integral is {m:frac(n, 2)B_(n-1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:u=(ln x)^n}, {m:v=-frac(1, 2 x^2)}</li><li><b>M1</b> for the bracket {m:-frac(1, 2)e^(-2)}, with the lower limit giving 0</li><li><b>A1</b> for the integral term {m:frac(n, 2)B_(n-1)} and the result</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.632" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.432" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find {m:B_0} to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:B_0=int(1, e) x^(-2) dx}.</li><li>The integral of {m:x^(-2)} is {m:-x^(-1)}.</li></ol>
+      <ol class="ladder"><li>{m:B_0=int(1, e) x^(-3) dx}.</li><li>The integral of {m:x^(-3)} is {m:-frac(1, 2 x^2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1.368">You added {m:e^(-1)} to 1, which gives {m:1+e^(-1)=1.368}. At the upper limit {m:-x^(-1)=-e^(-1)} and at the lower limit {m:-x^(-1)=-1}, so the value is {m:-e^(-1)-(-1)=1-e^(-1)=0.632}.</li>
+        <li data-if="0.865">You left out the {m:frac(1, 2)} when integrating, which gives {m:1-e^(-2)=0.865}. The integral of {m:x^(-3)} is {m:-frac(1, 2 x^2)}, so {m:B_0=frac(1, 2)-frac(1, 2)e^(-2)=0.432}.</li>
       </ul>
       <div class="solution">
-        <p>{m:B_0=[-x^(-1)]_1^e=-e^(-1)+1=0.632}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:[-x^(-1)]_1^e}</li><li><b>A1</b> for {m:0.632}</li></ul>
+        <p>{m:B_0=[-frac(1, 2 x^2)]_1^e=-frac(1, 2)e^(-2)+frac(1, 2)=0.432}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:[-frac(1, 2 x^2)]_1^e}</li><li><b>A1</b> for {m:0.432}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.161" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.081" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Use the result of part (a) to find {m:B_2} to 3 decimal places. Keep your values exact until the last line.</p>
-      <ol class="ladder"><li>{m:B_1=B_0-e^(-1)=1-2e^(-1)}.</li><li>{m:B_2=2 B_1-e^(-1)}.</li></ol>
+      <ol class="ladder"><li>{m:B_1=frac(1, 2)B_0-frac(1, 2)e^(-2)=frac(1, 4)-frac(3, 4)e^(-2)}.</li><li>{m:B_2=frac(2, 2)B_1-frac(1, 2)e^(-2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-0.104">You left out the factor {m:n=2}: {m:B_1-e^(-1)=-0.104}. A negative value is impossible, because the integrand is never negative. With the factor, {m:B_2=2 B_1-e^(-1)=0.161}.</li>
+        <li data-if="0.229">You used the factor {m:n=2} instead of {m:frac(n, 2)=1}: {m:2 B_1-frac(1, 2)e^(-2)=0.229}. That is bigger than {m:B_1=0.1485}, but the integrals get smaller as n grows. With the factor 1, {m:B_2=B_1-frac(1, 2)e^(-2)=0.081}.</li>
       </ul>
       <div class="solution">
-        <p>{m:B_2=2(1-2e^(-1))-e^(-1)=2-5e^(-1)=2-1.8394=0.161}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:B_2=2 B_1-e^(-1)} with {m:B_1=1-2e^(-1)}</li><li><b>A1</b> for {m:0.161}</li></ul>
+        <p>{m:B_2=B_1-frac(1, 2)e^(-2)=frac(1, 4)-frac(5, 4)e^(-2)=0.25-0.1692=0.081}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:B_2=B_1-frac(1, 2)e^(-2)} with {m:B_1=frac(1, 4)-frac(3, 4)e^(-2)}</li><li><b>A1</b> for {m:0.081}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Prove by induction that {m:B_n<n!} for every whole number {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Check {m:n=0}, where {m:0! =1}.</li><li>Use {m:B_(k+1)=(k+1)B_k-e^(-1)}, and note that {m:e^(-1)>0}.</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] Prove by induction that {m:B_n<frac(n!, 2^(n+1))} for every integer {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=0}, where {m:frac(0!, 2^1)=frac(1, 2)}.</li><li>Use {m:B_(j+1)=frac(j+1, 2)B_j-frac(1, 2)e^(-2)}, and note that {m:e^(-2)>0}.</li></ol>
       <div class="solution">
-        <p>Base case: {m:B_0=1-e^(-1)<1=0!}. Assume {m:B_k<k!}. Then {m:B_(k+1)=(k+1)B_k-e^(-1)<(k+1)B_k<(k+1)k! =(k+1)!}. So the statement is true for {m:k+1}. It is true for {m:n=0} and passes from {m:k} to {m:k+1}, so it is true for all {m:n>=0}.</p>
-        <ul class="markscheme"><li><b>B1</b> for the base case {m:B_0=1-e^(-1)<1=0!}</li><li><b>M1</b> for {m:B_(k+1)<(k+1)B_k<(k+1)k!}, using the assumption</li><li><b>A1</b> for {m:(k+1)!} and the conclusion</li></ul>
+        <p>Base case: {m:B_0=frac(1, 2)-frac(1, 2)e^(-2)<frac(1, 2)=frac(0!, 2^1)}. Assume {m:B_j<frac(j!, 2^(j+1))}. Then {m:B_(j+1)=frac(j+1, 2)B_j-frac(1, 2)e^(-2)<frac(j+1, 2)B_j<frac(j+1, 2)*frac(j!, 2^(j+1))=frac((j+1)!, 2^(j+2))}. So the statement is true for {m:j+1}. It is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for all {m:n>=0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the base case {m:B_0<frac(1, 2)=frac(0!, 2^1)}</li><li><b>M1</b> for {m:B_(j+1)<frac(j+1, 2)B_j<frac(j+1, 2)*frac(j!, 2^(j+1))}, using the assumption</li><li><b>A1</b> for {m:frac((j+1)!, 2^(j+2))} and the conclusion</li></ul>
       </div>
     </div>
   </div>
