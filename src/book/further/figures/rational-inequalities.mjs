@@ -40,7 +40,7 @@ export const FIGURES = {
     graph.point(-2, -2, { label: '(-2, -2)', dx: 12, dy: 28 });
     graph.point(3, 3, { label: '(3, 3)', dx: 12, dy: -14 });
     graph.text(1.2, 7.2, 'x = 1', { anchor: 'start' });
-    graph.text(4.1, 6.4, 'y = x', { anchor: 'start' });
+    graph.text(4.6, 3.2, 'y = x', { anchor: 'start' });
     return graph.svg({
       id: 'rational-inequalities-above-line',
       title: 'The curve y equals 6 over (x minus 1) and the line y equals x, with the vertical asymptote x equal to 1 and the two points where they meet',
@@ -52,8 +52,8 @@ export const FIGURES = {
     const graph = plane({ xmin: -3, xmax: 7, ymin: -6, ymax: 8, xstep: 1, ystep: 2, xlabel: 'x', ylabel: 'y' });
     graph.curve(hyperbolaFour, { from: -3, to: 7 });
     graph.curve(lineFiveMinus, { cls: 'curve-b', from: -3, to: 7 });
-    graph.text(5.2, 2.6, 'y = 4/x', { anchor: 'start' });
-    graph.text(-2.9, 7.2, 'y = 5 - x', { anchor: 'start' });
+    graph.text(4.8, 1.4, 'y = 4/x', { anchor: 'start' });
+    graph.text(-2.2, 4.8, 'y = 5 - x', { anchor: 'start' });
     return graph.svg({
       id: 'rational-inequalities-which-region',
       title: 'The curve y equals 4 over x and the straight line y equals 5 minus x',

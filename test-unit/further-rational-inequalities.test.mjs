@@ -155,7 +155,7 @@ set('Solve (x-1)(x-3)(x-6)>0', gt(product(1, 3, 6)), [1, 3, 6], { 'x<1 or 3<x<6'
 set('Solve x^3-16x<=0', le((x) => x ** 3 - 16 * x), [-4, 0, 4], { '-4<=x<=4': le((x) => x * x, () => 16), 'x<-4 or 0<x<4': lt((x) => x ** 3 - 16 * x) });
 set('Solve x^4-10x^2+9<0', lt((x) => x ** 4 - 10 * x * x + 9), [-3, -1, 1, 3], { '-3<x<3': lt((x) => x * x, () => 9) });
 number('How many whole numbers x, with -10<=x<=10, satisfy (x-1)(x-4)(x-7)<0', () => wholeNumbersWhere(lt(product(1, 4, 7)), -10, 10), { 5: () => wholeNumbersWhere(gt(product(1, 4, 7)), -10, 10) });
-set('Solve (x+1)(x^2+2x+5)>0', gt((x) => (x + 1) * (x * x + 2 * x + 5)), [-1], { 'x<-1': lt((x) => (x + 1) * (x * x + 2 * x + 5)) });
+set('Solve (x+1)(x^2+4x+7)>0', gt((x) => (x + 1) * (x * x + 4 * x + 7)), [-1], { 'x<-1': lt((x) => (x + 1) * (x * x + 4 * x + 7)) });
 set('Solve x^3-3x^2-4x+12>=0', ge((x) => x ** 3 - 3 * x * x - 4 * x + 12), [-2, 2, 3], { 'x<=-2 or 2<=x<=3': le((x) => x ** 3 - 3 * x * x - 4 * x + 12), '-2<x<2 or x>3': gt((x) => x ** 3 - 3 * x * x - 4 * x + 12) });
 // lesson 2
 set('Solve (2x-3)/(x+1)>0', gt((x) => (2 * x - 3) / (x + 1)), [-1, 1.5], { 'x>1.5': gt((x) => 2 * x - 3), '-1<x<1.5': lt((x) => (2 * x - 3) / (x + 1)) });
@@ -259,7 +259,7 @@ mc('Which inequality is true for every x except x=2?', [
 ]);
 mc('Which inequality has the solution -2<x<1 or x>3?', [
   sameSet(gt(product(-2, 1, 3)), setFromAnswer('-2<x<1 or x>3'), [-2, 1, 3]),
-  sameSet(le(product(-2, 1, 3)), setFromAnswer('-2<x<1 or x>3'), [-2, 1, 3]),
+  sameSet(le(product(-3, 1, 4)), setFromAnswer('-2<x<1 or x>3'), [-3, -2, 1, 3, 4]),
   sameSet(gt(product(2, -1, -3)), setFromAnswer('-2<x<1 or x>3'), [-2, 1, 3]),
 ]);
 // spot the mistake
@@ -279,9 +279,9 @@ mc('Cleo says', [
   sameSet(le((x) => (x + 1) / (x - 2)), setFromAnswer('x<=-1 or x>2'), [-1, 2]),
 ]);
 mc('Dan says', [
-  !sameSet(ge((x) => (x - 1) ** 2 * (x + 3)), setFromAnswer('x<=-3 or x>=1'), [-3, 1]) && sameSet(ge((x) => (x - 1) ** 2 * (x + 3)), setFromAnswer('x>=-3'), [-3, 1]),
-  !(((x) => (x - 1) ** 2 * (x + 3))(2) > 0),
-  sameSet(ge((x) => (x - 1) ** 2 * (x + 3)), setFromAnswer('x<=-3 or x>=1'), [-3, 1]),
+  !sameSet(ge((x) => (x - 2) ** 2 * (x + 4)), setFromAnswer('x<=-4 or x>=2'), [-4, 2]) && sameSet(ge((x) => (x - 2) ** 2 * (x + 4)), setFromAnswer('x>=-4'), [-4, 2]),
+  !(((x) => (x - 2) ** 2 * (x + 4))(3) > 0),
+  sameSet(ge((x) => (x - 2) ** 2 * (x + 4)), setFromAnswer('x<=-4 or x>=2'), [-4, 2]),
 ]);
 mc('Eve says', [
   !sameSet(gt((x) => (x * x - 4) / (x - 2)), (x) => x > -2, [-2, 2]) && sameSet(gt((x) => (x * x - 4) / (x - 2)), both((x) => x > -2, (x) => x !== 2), [-2, 2]),
@@ -316,7 +316,7 @@ const WORKED = [
   ['faded, lesson 3', gt((x) => 1 / x, (x) => 1 / (x + 3)), 'x<-3 or x>0', [-3, 0]],
   ['a curve above a line', gt((x) => 6 / (x - 1), (x) => x), 'x<-2 or 1<x<3', [-2, 1, 3]],
   ['a curve that touches without crossing', gt((x) => x ** 3, (x) => 3 * x + 2), 'x>2', [-1, 2]],
-  ['a curve above a line, with a graph', ge((x) => 2 / (x - 2), () => 1), '2<x<=4', [2, 4]],
+  ['a curve above a line, read from a sketch', ge((x) => 2 / (x - 2), () => 1), '2<x<=4', [2, 4]],
   ['checking an answer with test values', lt((x) => 3 / (x - 2), () => 1), 'x<2 or x>5', [2, 5]],
   ['faded, lesson 4', lt((x) => 6 / (x - 1), (x) => x), '-2<x<1 or x>3', [-2, 1, 3]],
   ['flip it, a cubic', lt(product(-1, 2, 5)), 'x<-1 or 2<x<5', [-1, 2, 5]],
@@ -635,4 +635,30 @@ test('the page builds on the two A-level topics and nothing else, and the topic 
   const figures = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 'rational-inequalities.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(figures), 'the figures file is plain ASCII'); // eslint-disable-line no-control-regex
   assert.ok(keysOf(typed[0]).length > 0);
+});
+
+test('where the page says a curve touches without crossing, the sign is the same on both sides, and the wording says which', () => {
+  // [the function that is zero at the touching point, the touching point, the side of zero it stays on]
+  const touchingPoints = [
+    [(x) => x ** 3 - (3 * x + 2), -1, 'below'], // the worked example: the cubic touches the line y = 3x + 2
+    [(x) => (x - 1) ** 2 * (x + 3), 1, 'above'], // the squared-factor worked example
+    [(x) => (x - 2) ** 2 * (x + 4), 2, 'above'], // Dan's product
+    [(x) => x ** 3 - 12 * x + 16, 2, 'above'], // the cubic with a squared factor
+  ];
+  for (const [difference, point, side] of touchingPoints) {
+    assert.ok(close(difference(point), 0, 1e-9), `zero at ${point}`);
+    for (const step of [0.5, 0.1, 0.01]) {
+      for (const sign of [-1, 1]) {
+        const value = difference(point + sign * step);
+        assert.ok(side === 'below' ? value < 0 : value > 0, `${side} zero at ${point} ${sign > 0 ? 'after' : 'before'} by ${step}`);
+      }
+    }
+  }
+  const touchingExample = /a curve that touches without crossing([\s\S]*?)Worked example/.exec(SOURCE)?.[1] ?? '';
+  assert.match(touchingExample, /stays below it on both sides/);
+  assert.doesNotMatch(SOURCE, /carries on above it/);
+});
+
+test('no question points back to "the last question", which the page cannot promise stays last', () => {
+  assert.doesNotMatch(SOURCE.replace(/<[^>]+>/g, ' '), /\b(the|in the) last question\b/);
 });
