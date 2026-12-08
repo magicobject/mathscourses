@@ -1,0 +1,1054 @@
+<main class="book strand-fp-calculus" data-calc="scientific" data-book-page="topic" data-topic="volumes-of-revolution">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
+      <h1>Volumes of revolution</h1>
+      <p class="lead">Spin a flat region once round a line and it sweeps out a solid, such as a cone, a bowl or a vase. Cut the solid into thin slices, find the volume of each slice, and add them up with an integral. This page does it for a region spun about the x-axis, about the y-axis, between two curves (which leaves a hole in the middle) and for a curve given by parametric equations. It ends with cones, spheres and the unknown numbers that exam questions hide.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next calculus topics, arc length and the surface area of a solid of revolution, which start from the same picture, and in any question about the capacity of a container such as a bowl, a vase or a bottle.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Volumes of revolution</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/definite-integrals.html">Definite integrals and area</a>, <a href="../a-level/integration-substitution.html">Integration by substitution</a> (changing the variable and the limits together) and <a href="../a-level/parametric.html">Parametric equations</a>. You need to be able to integrate powers of {m:x} between two limits, and to find {m:frac(dx, dt)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-spinning-a-region-about-the-x-axis">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Volumes of revolution about the x-axis and the y-axis are part of the Further Maths pure content, and some specifications also ask for a region between two curves or for a curve given by parametric equations. Check your own specification for exactly which cases it lists, and whether your formula booklet prints the volume formulae.</p>
+    <p><b>Calculator or by hand?</b> Do the integration by hand and leave {m:pi} in the answer, so a volume is written {m:8pi} and not 25.13. An exam that says &ldquo;find the exact volume&rdquo; wants the {m:pi}. A calculator that can work out a definite integral is a good way to check your answer (check what your own course allows), and a decimal is needed only when the question asks for one.</p>
+    <p><b>How to type an answer.</b> Many volumes on this page are a number times {m:pi}. When a typed answer is a volume of that kind, the question says &ldquo;{m:V=k*pi}&rdquo; and asks for {m:k} only. So if {m:V=frac(32pi, 5)}, type <span class="typed">32/5</span>.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 2) 3x^2 dx}. Type only the number.</p>
+      <ol class="ladder"><li>Raise the power of {m:x} by one, and divide by the new power.</li><li>{m:int() 3x^2 dx=x^3}. Then put in {m:x=2} and {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the value of {m:3x^2} at {m:x=2}. An integral adds up the whole curve, so integrate first: {m:int() 3x^2 dx=x^3}.</li>
+        <li data-if="24">That is {m:3x^3} at {m:x=2}. When you integrate {m:3x^2} the power goes up to 3, and you also divide by 3, so the 3 in front cancels.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 2) 3x^2 dx=[x^3]_0^2=8-0=8}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Expand {m:(x^2+1)^2}. Type the number in front of {m:x^2}.</p>
+      <ol class="ladder"><li>{m:(x^2+1)^2=(x^2+1)(x^2+1)}. Multiply every term by every term.</li><li>The two middle terms are both {m:x^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That squares each term on its own, to get {m:x^4+1}. A squared bracket has a middle term as well: {m:(x^2+1)^2=x^4+2x^2+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x^2+1)^2=x^4+x^2+x^2+1=x^4+2x^2+1}. The number in front of {m:x^2} is 2.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:x=t^2} and {m:y=3t}. Work out {m:frac(dx, dt)} when {m:t=3}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:x=t^2} with respect to {m:t}.</li><li>{m:frac(dx, dt)=2t}. Then put {m:t=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:x=t^2} itself at {m:t=3}. {m:frac(dx, dt)} is the derivative, {m:2t}.</li>
+        <li data-if="2">That drops the {m:t}. The derivative of {m:t^2} is {m:2t}, so at {m:t=3} it is 6.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dx, dt)=2t=2*3=6}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="16/3" data-mode="value">
+      <p class="qtext">Work out {m:int(0, 4) sqrt(x) dx}. Type your answer as a fraction.</p>
+      <ol class="ladder"><li>Write {m:sqrt(x)=x^(1/2)}.</li><li>{m:int() x^(1/2) dx=frac(2, 3)x^(3/2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:x^(3/2)} at {m:x=4} with no division. After the power goes up to {m:frac(3, 2)} you divide by {m:frac(3, 2)}, which is multiplying by {m:frac(2, 3)}.</li>
+        <li data-if="2">That is {m:sqrt(4)}, the value of the curve at the top limit. The integral adds up the whole curve, so integrate first.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 4) x^(1/2) dx=[frac(2, 3)x^(3/2)]_0^4=frac(2, 3)*8=frac(16, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:y=sqrt(x-1)}. Work out the value of {m:x} when {m:y=2}. Type only the number.</p>
+      <ol class="ladder"><li>Square both sides: {m:y^2=x-1}.</li><li>Then make {m:x} the subject.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That takes 1 away. Squaring gives {m:y^2=x-1}, so {m:x=y^2+1}: you add 1.</li>
+        <li data-if="4">That is {m:y^2}. Squaring gives {m:y^2=x-1}, and you still have to add 1 to find {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2=x-1}, so {m:x=y^2+1=4+1=5}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Spinning a region about the x-axis</h2>
+    <p>Take the region under a curve {m:y=f(x)}, above the x-axis, between {m:x=a} and {m:x=b}. Spin it once all the way round (a full turn, {m:360deg}) about the x-axis. It sweeps out a solid such as a cone, a bowl or a vase. This is a <b>solid of revolution</b>.</p>
+    <p>Cut the solid into thin slices at right angles to the x-axis, each of thickness {m:delta x}. A slice at a point where the curve has height {m:y} is almost a short cylinder, a <b>disc</b>, with radius {m:y} and thickness {m:delta x}. Its volume is {m:pi y^2 delta x}: the area of the circular face, {m:pi y^2}, times the thickness. Add up all the slices, and let each one get thinner and thinner. The sum becomes an integral:</p>
+    <p class="formula">{m:V=pi int(a, b) y^2 dx}</p>
+    <ol class="steps">
+      <li><b>Square</b> the whole of {m:y}, written in terms of {m:x}.</li>
+      <li><b>Integrate</b> with respect to {m:x}.</li>
+      <li><b>Put in the limits</b>, and keep {m:pi} in front. The answer is exact, a number times {m:pi}.</li>
+    </ol>
+    <p>Squaring the whole of {m:y} is the step that goes wrong most often. If {m:y=x+1} then {m:y^2=(x+1)^2=x^2+2x+1}, and this is not {m:x^2+1}. The {m:pi} is a constant, so it comes outside the integral and waits until the end.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a thin slice is a disc of radius {m:y}, so its volume is {m:pi y^2 delta x}. About the x-axis, {m:V=pi int(a, b) y^2 dx}: square the whole of {m:y}, then integrate.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curve with a square root</h3>
+      <p>The region under {m:y=sqrt(x)} between {m:x=0} and {m:x=4} is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>Square: {m:y^2=(sqrt(x))^2=x}.</li><li>Integrate: {m:V=pi int(0, 4) x dx=pi[frac(x^2, 2)]_0^4}.</li><li>Put in the limits: {m:pi(frac(16, 2)-0)=8pi}.</li></ol>
+      <p>The volume is {m:8pi}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bracket that has to be squared</h3>
+      <p>The region under {m:y=x^2+1} between {m:x=0} and {m:x=1} is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>Square the whole of {m:y}: {m:y^2=(x^2+1)^2=x^4+2x^2+1}.</li><li>Integrate: {m:V=pi int(0, 1)(x^4+2x^2+1) dx=pi[frac(x^5, 5)+frac(2x^3, 3)+x]_0^1}.</li><li>Put in the limits: {m:pi(frac(1, 5)+frac(2, 3)+1)=pi*frac(3+10+15, 15)=frac(28pi, 15)}.</li></ol>
+      <p>The volume is {m:frac(28pi, 15)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The region under {m:y=2x+1} between {m:x=0} and {m:x=1} is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>At {m:x=1} the radius is {m:y=2*1+1=}<span class="blank" data-answers="3">___</span>, and at {m:x=0} it is {m:y=2*0+1=}<span class="blank" data-answers="1">___</span>.</li><li>Square: {m:y^2=(2x+1)^2=4x^2+4x+1}. Integrate: {m:int(0, 1)(4x^2+4x+1) dx=[frac(4x^3, 3)+2x^2+x]_0^1}.</li><li>At {m:x=1}: {m:2*1^2=}<span class="blank" data-answers="2">___</span> and {m:frac(4*1^3, 3)=}<span class="blank" data-answers="4/3">___</span>.</li><li>The bracket is {m:frac(4, 3)+2+1=}<span class="blank" data-answers="13/3">___</span>, so {m:V=frac(13pi, 3)}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The radius grows from 1 to 3, so the solid is a cone with its tip cut off. {m:(2x+1)^2=4x^2+4x+1}, and {m:frac(4, 3)+2+1=frac(13, 3)}. The volume is {m:frac(13pi, 3)}, which is about 13.6. A cylinder of radius 3 and length 1 would hold {m:9pi}, about 28.3, and the solid fits inside it.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: spinning about the x-axis</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A cylinder has radius 3 and length 2. Its volume is {m:V=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>Volume of a cylinder is the area of the circular face times the length.</li><li>The area of the face is {m:pi*3^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:3*2}, with the radius not squared. The area of the face is {m:pi*3^2=9pi}, and then you multiply by the length 2.</li>
+        <li data-if="36">That squares the whole of {m:3*2}. Only the radius is squared: {m:pi*3^2*2=18pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:V=pi*3^2*2=18pi}, so {m:k=18}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A thin slice of a solid of revolution about the x-axis has radius {m:y} and thickness {m:delta x}. What is its volume, approximately?</p>
+      <ul class="options">
+        <li data-correct>{m:pi y^2 delta x}</li>
+        <li data-why="That uses the radius, not the radius squared. The area of a circle is pi times the radius squared.">{m:pi y delta x}</li>
+        <li data-why="Two pi times the radius is the distance round the edge of the disc. That would give the area of its curved side, not the volume.">{m:2 pi y delta x}</li>
+      </ul>
+      <ol class="ladder"><li>The slice is a short cylinder.</li><li>Its volume is the area of the circular face times the thickness.</li></ol>
+      <div class="solution"><p>The circular face has area {m:pi y^2}, and the thickness is {m:delta x}, so the volume is {m:pi y^2 delta x}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Expand {m:(x+2)^2}. Type the number in front of {m:x}.</p>
+      <ol class="ladder"><li>{m:(x+2)^2=(x+2)(x+2)}.</li><li>The two middle terms are both {m:2x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That squares each term on its own, to get {m:x^2+4}. A squared bracket has a middle term: {m:(x+2)^2=x^2+4x+4}.</li>
+        <li data-if="2">That is the 2 from the bracket. The middle term is {m:2*x*2=4x}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+2)^2=x^2+2x+2x+4=x^2+4x+4}.</p></div>
+    </div>
+    <div class="q" data-answers="81/2" data-mode="value">
+      <p class="qtext">The region under {m:y=sqrt(x)} between {m:x=0} and {m:x=9} is spun about the x-axis. {m:V=pi int(0, 9) x dx=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:int() x dx=frac(x^2, 2)}.</li><li>Put in {m:x=9} and {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="81">That forgets to divide by 2. {m:int() x dx=frac(x^2, 2)}, so the answer is {m:frac(81, 2)}.</li>
+        <li data-if="9">That is {m:9} itself, the top limit. Integrate {m:x} first to get {m:frac(x^2, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(x^2, 2)]_0^9=pi*frac(81, 2)}, so {m:k=frac(81, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/5" data-mode="value">
+      <p class="qtext">The region under {m:y=x^2} between {m:x=0} and {m:x=1} is spun about the x-axis. {m:V=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>Square the whole of {m:y}: {m:y^2=(x^2)^2}.</li><li>{m:(x^2)^2=x^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That integrates {m:y=x^2} and does not square it. The disc has area {m:pi y^2}, so integrate {m:y^2=x^4}.</li>
+        <li data-if="1">That puts {m:x=1} into {m:x^4} without integrating. Integrate first: {m:int() x^4 dx=frac(x^5, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi int(0, 1) x^4 dx=pi[frac(x^5, 5)]_0^1=frac(pi, 5)}, so {m:k=frac(1, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The region under {m:y=2sqrt(x)} between {m:x=1} and {m:x=4} is spun about the x-axis. Which integral gives the volume?</p>
+      <ul class="options">
+        <li data-correct>{m:pi int(1, 4) 4x dx}</li>
+        <li data-why="The 2 has to be squared as well as the root. 2 root x squared is 4x, not 2x.">{m:pi int(1, 4) 2x dx}</li>
+        <li data-why="This does not square y. The slice is a disc of radius y, so the integrand is y squared.">{m:pi int(1, 4) 2 sqrt(x) dx}</li>
+      </ul>
+      <ol class="ladder"><li>The integrand is {m:y^2}.</li><li>{m:(2sqrt(x))^2=2^2*(sqrt(x))^2}.</li></ol>
+      <div class="solution"><p>{m:y^2=(2sqrt(x))^2=4x}, so {m:V=pi int(1, 4) 4x dx}.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">{m:V=pi int(1, 4) 4x dx=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:int() 4x dx=2x^2}.</li><li>Put in {m:x=4}, then take away the value at {m:x=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That only puts in the top limit, {m:2*4^2=32}. Take away the value at the lower limit, {m:2*1^2=2}.</li>
+        <li data-if="34">That adds the value at the lower limit. A definite integral is the value at the top limit minus the value at the bottom limit.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[2x^2]_1^4=pi(32-2)=30pi}, so {m:k=30}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">The region under {m:y=frac(1, x)} between {m:x=1} and {m:x=2} is spun about the x-axis. {m:V=pi int(1, 2) frac(1, x^2) dx=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>Write {m:frac(1, x^2)=x^(-2)}.</li><li>{m:int() x^(-2) dx=-x^(-1)=-frac(1, x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/2">That takes the limits the wrong way round. A volume is not negative. Put in the top limit first: {m:-frac(1, 2)-(-1)}.</li>
+        <li data-if="3/2">That adds {m:frac(1, 2)} and 1. The bracket is {m:-frac(1, x)}, so at the lower limit you take away {m:-1}, which gives {m:-frac(1, 2)+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[-frac(1, x)]_1^2=pi(-frac(1, 2)+1)=frac(pi, 2)}, so {m:k=frac(1, 2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Spinning a region about the y-axis</h2>
+    <p>Now spin the region between a curve and the <b>y-axis</b>, from {m:y=c} up to {m:y=d}, about the y-axis. The slices are stacked up the y-axis. Each is a disc of thickness {m:delta y} and radius {m:x}, so its volume is {m:pi x^2 delta y}. Adding them up gives</p>
+    <p class="formula">{m:V=pi int(c, d) x^2 dy}</p>
+    <p>Everything is now in terms of {m:y}, because the slices are stacked along the y-axis:</p>
+    <ol class="steps">
+      <li>Make {m:x^2} the subject, so that it is written in terms of {m:y}. There is no need to find {m:x} itself.</li>
+      <li>The limits are <b>y-values</b>, {m:y=c} and {m:y=d}, because you integrate with respect to {m:dy}.</li>
+      <li>Integrate with respect to {m:y}, and put in the limits.</li>
+    </ol>
+    <p>This is the formula for the x-axis with the two letters swapped. A curve such as {m:y=x^2} (with {m:x>=0}) rearranges to {m:x^2=y}, and a root such as {m:y=sqrt(x)} to {m:x=y^2}, so {m:x^2=y^4}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> about the y-axis, {m:V=pi int(c, d) x^2 dy}. Write {m:x^2} in terms of {m:y}, and use limits that are values of {m:y}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bowl</h3>
+      <p>The region between {m:y=x^2} (with {m:x>=0}), the y-axis and the lines {m:y=1} and {m:y=9} is spun about the y-axis. Find the exact volume.</p>
+      <ol class="steps"><li>Make {m:x^2} the subject: {m:x^2=y}.</li><li>The limits are {m:y=1} and {m:y=9}: {m:V=pi int(1, 9) y dy=pi[frac(y^2, 2)]_1^9}.</li><li>Put in the limits: {m:pi(frac(81, 2)-frac(1, 2))=40pi}.</li></ol>
+      <p>The volume is {m:40pi}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fractional power</h3>
+      <p>The region between {m:y=x^3} (with {m:x>=0}), the y-axis and the line {m:y=8} is spun about the y-axis. Find the exact volume.</p>
+      <ol class="steps"><li>{m:y=x^3} gives {m:x=y^(1/3)}, so {m:x^2=y^(2/3)}.</li><li>The limits are {m:y=0} and {m:y=8}: {m:V=pi int(0, 8) y^(2/3) dy=pi[frac(3, 5)y^(5/3)]_0^8}.</li><li>{m:8^(5/3)=(8^(1/3))^5=2^5=32}, so {m:V=pi*frac(3, 5)*32=frac(96pi, 5)}.</li></ol>
+      <p>The volume is {m:frac(96pi, 5)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The region between the curve {m:y=sqrt(x-1)}, the y-axis and the lines {m:y=0} and {m:y=2} is spun about the y-axis. Find the exact volume.</p>
+      <ol class="steps"><li>{m:y^2=x-1} gives {m:x=y^2+1}, so {m:x^2=(y^2+1)^2=y^4+2y^2+1}.</li><li>The limits are {m:y=0} and {m:y=2}: {m:V=pi[frac(y^5, 5)+frac(2y^3, 3)+y]_0^2}.</li><li>At {m:y=2}: {m:2^5=}<span class="blank" data-answers="32">___</span> and {m:2*2^3=}<span class="blank" data-answers="16">___</span>.</li><li>The bracket is {m:frac(32, 5)+frac(16, 3)+2=}<span class="blank" data-answers="206/15">___</span>, and at {m:y=0} it is 0.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2^5=32}, {m:2*2^3=16}, and {m:frac(32, 5)+frac(16, 3)+2=frac(96+80+30, 15)=frac(206, 15)}. So {m:V=frac(206pi, 15)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: spinning about the y-axis</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:y=2x}. Work out {m:x^2} when {m:y=6}. Type only the number.</p>
+      <ol class="ladder"><li>Make {m:x} the subject first: {m:x=frac(y, 2)}.</li><li>When {m:y=6}, {m:x=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is {m:y^2}. The question asks for {m:x^2}, and {m:x=frac(y, 2)=3}.</li>
+        <li data-if="3">That is {m:x}. The question asks for {m:x^2}, so square it.</li>
+      </ul>
+      <div class="solution"><p>{m:x=frac(6, 2)=3}, so {m:x^2=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A region is spun about the y-axis, and the volume is {m:pi int(c, d) x^2 dy}. What are {m:c} and {m:d}?</p>
+      <ul class="options">
+        <li data-correct>The lowest and highest values of {m:y} in the region</li>
+        <li data-why="The integral is with respect to y (it ends in dy), so the limits are values of y. The x limits belong to the formula for the x-axis.">The lowest and highest values of {m:x} in the region</li>
+        <li data-why="The radius of a slice changes from one slice to the next, and the limits are fixed numbers. They are the ends of the solid along the y-axis.">The smallest and largest radius of a slice</li>
+      </ul>
+      <ol class="ladder"><li>The integral ends in {m:dy}.</li><li>The slices are stacked along the y-axis.</li></ol>
+      <div class="solution"><p>The slices run from the lowest to the highest point along the y-axis, so the limits are values of {m:y}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">The region between {m:y=x^2} (with {m:x>=0}), the y-axis and the line {m:y=6} is spun about the y-axis. {m:V=pi int(0, 6) y dy=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:int() y dy=frac(y^2, 2)}.</li><li>Put in {m:y=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That forgets to divide by 2. {m:int() y dy=frac(y^2, 2)}, so the answer is {m:frac(36, 2)}.</li>
+        <li data-if="6">That is the value of {m:y} at the top limit. Integrate first: {m:int() y dy=frac(y^2, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(y^2, 2)]_0^6=pi*frac(36, 2)=18pi}, so {m:k=18}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The region between {m:y=3x^2} (with {m:x>=0}), the y-axis and the line {m:y=12} is spun about the y-axis. Which integral gives the volume?</p>
+      <ul class="options">
+        <li data-correct>{m:pi int(0, 12) frac(y, 3) dy}</li>
+        <li data-why="Dividing both sides of y = 3x squared by 3 gives x squared equals y over 3. Multiplying by 3 goes the wrong way.">{m:pi int(0, 12) 3y dy}</li>
+        <li data-why="x squared is already y over 3. It does not need squaring again: the disc area is pi times x squared.">{m:pi int(0, 12) frac(y^2, 9) dy}</li>
+      </ul>
+      <ol class="ladder"><li>Make {m:x^2} the subject of {m:y=3x^2}.</li><li>Divide both sides by 3.</li></ol>
+      <div class="solution"><p>{m:x^2=frac(y, 3)}, so {m:V=pi int(0, 12) frac(y, 3) dy}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">{m:V=pi int(0, 12) frac(y, 3) dy=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:int() frac(y, 3) dy=frac(y^2, 6)}.</li><li>Put in {m:y=12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">That is {m:frac(y^2, 3)}. Integrating {m:frac(y, 3)} gives {m:frac(y^2, 6)}, because you divide by the new power 2 as well.</li>
+        <li data-if="4">That is the value of {m:frac(y, 3)} at {m:y=12}. Integrate first: {m:int() frac(y, 3) dy=frac(y^2, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(y^2, 6)]_0^12=pi*frac(144, 6)=24pi}, so {m:k=24}.</p></div>
+    </div>
+    <div class="q" data-answers="32/5" data-mode="value">
+      <p class="qtext">The region between {m:y=sqrt(x)}, the y-axis and the line {m:y=2} is spun about the y-axis. {m:x=y^2}, so {m:x^2=y^4}. {m:V=pi int(0, 2) y^4 dy=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:int() y^4 dy=frac(y^5, 5)}.</li><li>Put in {m:y=2}: {m:2^5=32}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/3">That integrates {m:y^2}, not {m:y^4}. The integrand is {m:x^2=(y^2)^2=y^4}.</li>
+        <li data-if="16">That is {m:y^4} at {m:y=2}, not integrated. Integrate first: {m:int() y^4 dy=frac(y^5, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(y^5, 5)]_0^2=frac(32pi, 5)}, so {m:k=frac(32, 5)}. The same curve spun about the x-axis between {m:x=0} and {m:x=4} gives {m:8pi}, a different solid.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student spins the region under {m:y=x^2} about the y-axis, using {m:pi int() y^2 dx}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>That formula is for the x-axis. About the y-axis the integrand is {m:x^2} written in terms of {m:y}, integrated with {m:dy}</li>
+        <li data-why="The formula for the x-axis works only for the x-axis. About the y-axis the discs have radius x and are stacked along y, so the formula changes.">Nothing: {m:pi int() y^2 dx} works about either axis</li>
+        <li data-why="The disc volume formula already has pi and not 2 pi. The error is that the formula is for the x-axis.">The {m:pi} should be {m:2pi}</li>
+      </ul>
+      <ol class="ladder"><li>Which direction are the slices stacked in?</li><li>What is the radius of each disc?</li></ol>
+      <div class="solution"><p>About the y-axis the radius of a disc is {m:x}, and the thickness is {m:dy}, so the volume is {m:pi int() x^2 dy}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The region between {m:y=4-x^2} (with {m:x>=0}), the y-axis and the x-axis is spun about the y-axis. {m:x^2=4-y}, and {m:y} runs from 0 to 4. {m:V=pi int(0, 4)(4-y) dy=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:int()(4-y) dy=4y-frac(y^2, 2)}.</li><li>Put in {m:y=4}: {m:16-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:4y} at {m:y=4}, with the second term left out. The integral of {m:4-y} is {m:4y-frac(y^2, 2)}.</li>
+        <li data-if="0">That is the value of {m:4-y} at {m:y=4}. Integrate first: {m:int()(4-y) dy=4y-frac(y^2, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[4y-frac(y^2, 2)]_0^4=pi(16-8)=8pi}, so {m:k=8}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. A region between two curves</h2>
+    <p>When the region lies between two curves (or a curve and a line) and does not touch the x-axis, spinning it leaves a hole down the middle. Each slice is a <b>washer</b>, a flat ring, with an outer radius {m:y_1} (the upper curve) and an inner radius {m:y_2} (the lower curve). The area of a ring is the area of the big circle minus the area of the hole, {m:pi y_1^2-pi y_2^2}, so</p>
+    <p class="formula">{m:V=pi int(a, b)(y_1^2-y_2^2) dx}</p>
+    <p>The limits {m:a} and {m:b} are usually the {m:x}-values where the two curves meet. Find them by solving {m:y_1=y_2}.</p>
+    <p><b>Square each curve first, then subtract.</b> Do not subtract first and then square. Here is a check with numbers. The region between the lines {m:y=2} and {m:y=1} for {m:0<=x<=1} spins into a tube of outer radius 2 and inner radius 1, with volume {m:pi*2^2-pi*1^2=3pi}. The wrong way, {m:(2-1)^2=1}, gives {m:pi}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a region between two curves spins into a solid with a hole. Subtract the squares, {m:V=pi int(a, b)(y_1^2-y_2^2) dx}, never the square of the difference.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line and a curve</h3>
+      <p>The region between {m:y=x} and {m:y=x^2} (they meet where {m:x=0} and {m:x=1}) is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>Between 0 and 1 the line is above the curve: at {m:x=frac(1, 2)} the line is {m:frac(1, 2)} and the curve is {m:frac(1, 4)}. So {m:y_1=x} and {m:y_2=x^2}.</li><li>Subtract the squares: {m:y_1^2-y_2^2=x^2-x^4}.</li><li>Integrate: {m:V=pi int(0, 1)(x^2-x^4) dx=pi[frac(x^3, 3)-frac(x^5, 5)]_0^1=pi(frac(1, 3)-frac(1, 5))=frac(2pi, 15)}.</li></ol>
+      <p>The volume is {m:frac(2pi, 15)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding where the curves meet</h3>
+      <p>The region between {m:y=2x} and {m:y=x^2} is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>The curves meet where {m:2x=x^2}, so {m:x^2-2x=0}, {m:x(x-2)=0}, and {m:x=0} or {m:x=2}.</li><li>At {m:x=1} the line is 2 and the curve is 1, so the line is above. {m:y_1^2-y_2^2=(2x)^2-(x^2)^2=4x^2-x^4}.</li><li>{m:V=pi int(0, 2)(4x^2-x^4) dx=pi[frac(4x^3, 3)-frac(x^5, 5)]_0^2=pi(frac(32, 3)-frac(32, 5))=pi*frac(160-96, 15)=frac(64pi, 15)}.</li></ol>
+      <p>The volume is {m:frac(64pi, 15)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The region between {m:y=sqrt(x)} and {m:y=x^2} (they meet where {m:x=0} and {m:x=1}) is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>At {m:x=1}: {m:sqrt(1)=}<span class="blank" data-answers="1">___</span> and {m:1^2=}<span class="blank" data-answers="1">___</span>, so they do meet there. Between 0 and 1 the root is above the parabola.</li><li>Subtract the squares: {m:y_1^2-y_2^2=x-x^4}. Integrate: {m:pi[frac(x^2, 2)-frac(x^5, 5)]_0^1}.</li><li>At {m:x=1}: {m:frac(1^2, 2)=}<span class="blank" data-answers="1/2">___</span> and {m:frac(1^5, 5)=}<span class="blank" data-answers="1/5">___</span>.</li><li>The bracket is {m:frac(1, 2)-frac(1, 5)=}<span class="blank" data-answers="3/10">___</span>, so {m:V=frac(3pi, 10)}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(1)=1} and {m:1^2=1}. {m:frac(1, 2)-frac(1, 5)=frac(5-2, 10)=frac(3, 10)}, so {m:V=frac(3pi, 10)}. The solid is smaller than the one made by spinning the region under {m:y=sqrt(x)}, which is {m:frac(pi, 2)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a region between two curves</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">The region between the lines {m:y=3} and {m:y=1} for {m:0<=x<=2} is spun about the x-axis. {m:V=pi int(0, 2)(3^2-1^2) dx=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:3^2-1^2=8}.</li><li>{m:int(0, 2) 8 dx=8*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That squares the difference, {m:(3-1)^2=4}, and gets {m:4*2=8}. Subtract the squares, {m:3^2-1^2=8}, then multiply by the length 2.</li>
+        <li data-if="18">That is a solid cylinder, {m:3^2*2=18}. The region does not touch the x-axis, so there is a hole of radius 1 to take away.</li>
+      </ul>
+      <div class="solution"><p>{m:pi int(0, 2) 8 dx=pi[8x]_0^2=16pi}, so {m:k=16}. This is a tube: {m:pi*3^2*2-pi*1^2*2=18pi-2pi=16pi}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The region between {m:y=x} and {m:y=x^2} for {m:0<=x<=1} is spun about the x-axis. Which integral gives the volume?</p>
+      <ul class="options">
+        <li data-correct>{m:pi int(0, 1)(x^2-x^4) dx}</li>
+        <li data-why="This squares the difference of the heights. The ring has area pi y1 squared minus pi y2 squared, which is not pi times the square of y1 minus y2.">{m:pi int(0, 1)(x-x^2)^2 dx}</li>
+        <li data-why="This does not square the heights at all. The area of each ring has the radii squared.">{m:pi int(0, 1)(x-x^2) dx}</li>
+      </ul>
+      <ol class="ladder"><li>Outer radius {m:y_1=x}, inner radius {m:y_2=x^2}.</li><li>Subtract the squares of the two radii.</li></ol>
+      <div class="solution"><p>{m:y_1^2-y_2^2=x^2-(x^2)^2=x^2-x^4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The upper curve is {m:y_1=2x} and the lower is {m:y_2=x^2}. Work out {m:y_1^2-y_2^2} when {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>At {m:x=1}, {m:y_1=2} and {m:y_2=1}.</li><li>Square each, then subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That squares the difference, {m:(2-1)^2=1}. Square each height first: {m:2^2-1^2}.</li>
+        <li data-if="5">That adds the squares. A ring is the big circle minus the hole, so subtract: {m:4-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:y_1^2-y_2^2=2^2-1^2=4-1=3}.</p></div>
+    </div>
+    <div class="q" data-answers="2/15" data-mode="value">
+      <p class="qtext">{m:V=pi int(0, 1)(x^2-x^4) dx=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:int() x^2 dx=frac(x^3, 3)} and {m:int() x^4 dx=frac(x^5, 5)}.</li><li>Put in {m:x=1}: {m:frac(1, 3)-frac(1, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/15">That adds {m:frac(1, 3)} and {m:frac(1, 5)}. The second term has a minus sign in front: {m:frac(1, 3)-frac(1, 5)}.</li>
+        <li data-if="1/3">That is the volume with no hole, from {m:x^2} only. The {m:-x^4} term takes the hole away.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(x^3, 3)-frac(x^5, 5)]_0^1=pi(frac(1, 3)-frac(1, 5))=frac(2pi, 15)}, so {m:k=frac(2, 15)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The curves {m:y=x^2} and {m:y=x+2} meet at two points. Type the positive value of {m:x} at which they meet.</p>
+      <ol class="ladder"><li>Solve {m:x^2=x+2}, so {m:x^2-x-2=0}.</li><li>Factorise: {m:(x-2)(x+1)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is the other meeting point. The question asks for the positive value of {m:x}.</li>
+        <li data-if="4">That is the value of {m:y} at the meeting point, {m:2^2=4}. The question asks for {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-x-2=(x-2)(x+1)=0}, so {m:x=2} or {m:x=-1}. The positive value is 2.</p></div>
+    </div>
+    <div class="q" data-answers="4/21" data-mode="value">
+      <p class="qtext">The region between {m:y=x} and {m:y=x^3} for {m:0<=x<=1} is spun about the x-axis. {m:V=pi int(0, 1)(x^2-x^6) dx=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:int() x^6 dx=frac(x^7, 7)}.</li><li>{m:frac(1, 3)-frac(1, 7)=frac(7-3, 21)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10/21">That adds {m:frac(1, 3)} and {m:frac(1, 7)}. A ring is the big circle minus the hole, so subtract.</li>
+        <li data-if="1/4">That integrates {m:x-x^3}, with no squaring. Square each height first: {m:x^2-(x^3)^2=x^2-x^6}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(x^3, 3)-frac(x^7, 7)]_0^1=pi(frac(1, 3)-frac(1, 7))=frac(4pi, 21)}, so {m:k=frac(4, 21)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which region needs the form {m:pi int()(y_1^2-y_2^2) dx}, with two curves?</p>
+      <ul class="options">
+        <li data-correct>The region between {m:y=x} and {m:y=x^2}, spun about the x-axis, because neither curve is the x-axis and so the solid has a hole</li>
+        <li data-why="This region touches the x-axis all the way along, so the solid has no hole, and the single curve formula is enough.">The region between {m:y=x^2} and the x-axis, spun about the x-axis</li>
+        <li data-why="The number of curves, not the axis, decides. A region between a curve and the axis you spin about has no hole.">Every region spun about the y-axis</li>
+      </ul>
+      <ol class="ladder"><li>Does the region touch the axis it is spun about?</li><li>If it does not, there is a gap to take away.</li></ol>
+      <div class="solution"><p>A hole appears when there is a gap between the region and the axis. Where the region touches the axis, there is no hole.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. A curve given by parametric equations</h2>
+    <p>Suppose the curve is given by {m:x=x(t)} and {m:y=y(t)}. About the x-axis the volume is still {m:pi int y^2 dx}. Change {m:dx} to {m:frac(dx, dt) dt}, and change the limits to values of {m:t}:</p>
+    <p class="formula">{m:V=pi int(t_1, t_2) y^2 frac(dx, dt) dt}</p>
+    <p>Here {m:t_1} and {m:t_2} are the values of {m:t} at the two ends, found by putting the end values of {m:x} into {m:x=x(t)}. About the y-axis the same idea gives {m:V=pi int x^2 frac(dy, dt) dt}, with the limits worked out from the values of {m:y}.</p>
+    <ol class="steps">
+      <li>Find {m:frac(dx, dt)}.</li>
+      <li>Write {m:y^2} in terms of {m:t}, and multiply by {m:frac(dx, dt)}.</li>
+      <li>Find the limits in {m:t}: solve {m:x(t)=a} and {m:x(t)=b}, unless the question gives them.</li>
+      <li>Integrate with respect to {m:t}.</li>
+    </ol>
+    <p>Use the limits that match {m:x} running from {m:a} to {m:b}. This page keeps to curves where {m:x} grows as {m:t} grows, so the lower limit of {m:t} is the smaller number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> about the x-axis, {m:V=pi int y^2 frac(dx, dt) dt}. Never leave out {m:frac(dx, dt)}, and make the limits values of {m:t}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: with limits in t</h3>
+      <p>The curve {m:x=t^2}, {m:y=t} for {m:0<=t<=2} is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>{m:frac(dx, dt)=2t} and {m:y^2=t^2}.</li><li>{m:V=pi int(0, 2) t^2*2t dt=pi int(0, 2) 2t^3 dt=pi[frac(t^4, 2)]_0^2}.</li><li>{m:pi*frac(16, 2)=8pi}.</li></ol>
+      <p>The volume is {m:8pi}. Check: eliminating {m:t} gives {m:y^2=x}, spun from {m:x=0} to {m:x=4}, which was the first worked example and also gave {m:8pi}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: limits given as x-values</h3>
+      <p>The curve {m:x=t^2+1}, {m:y=t} for {m:t>=0} is spun about the x-axis, between {m:x=2} and {m:x=5}. Find the exact volume.</p>
+      <ol class="steps"><li>Find the limits in {m:t}. {m:t^2+1=2} gives {m:t=1}, and {m:t^2+1=5} gives {m:t=2}.</li><li>{m:frac(dx, dt)=2t} and {m:y^2=t^2}, so {m:V=pi int(1, 2) 2t^3 dt=pi[frac(t^4, 2)]_1^2}.</li><li>{m:pi(frac(16, 2)-frac(1, 2))=frac(15pi, 2)}.</li></ol>
+      <p>The volume is {m:frac(15pi, 2)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The curve {m:x=t^2}, {m:y=t+1} for {m:0<=t<=1} is spun about the x-axis. Find the exact volume.</p>
+      <ol class="steps"><li>{m:frac(dx, dt)=2t} and {m:y^2=(t+1)^2=t^2+2t+1}.</li><li>Multiply: {m:(t+1)^2*2t=2t^3+4t^2+2t}.</li><li>Integrate: {m:pi[frac(t^4, 2)+frac(4t^3, 3)+t^2]_0^1}.</li><li>At {m:t=1}: {m:frac(1^4, 2)=}<span class="blank" data-answers="1/2">___</span>, {m:frac(4*1^3, 3)=}<span class="blank" data-answers="4/3">___</span> and {m:1^2=}<span class="blank" data-answers="1">___</span>.</li><li>The bracket is {m:frac(1, 2)+frac(4, 3)+1=}<span class="blank" data-answers="17/6">___</span>, so {m:V=frac(17pi, 6)}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)+frac(4, 3)+1=frac(3+8+6, 6)=frac(17, 6)}, so {m:V=frac(17pi, 6)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: parametric curves</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:x=t^2} and {m:y=3t}. Work out {m:frac(dx, dt)} when {m:t=4}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(dx, dt)=2t}.</li><li>Put in {m:t=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:x=t^2} at {m:t=4}. {m:frac(dx, dt)} is the derivative, {m:2t}.</li>
+        <li data-if="2">That drops the {m:t}. The derivative of {m:t^2} is {m:2t}, so at {m:t=4} it is 8.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dx, dt)=2t=8}.</p></div>
+    </div>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">{m:x=t^3} and {m:y=t}. Work out {m:y^2 frac(dx, dt)} when {m:t=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(dx, dt)=3t^2}, and {m:y^2=t^2}.</li><li>The product is {m:3t^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:y^2} on its own. The integrand also has the factor {m:frac(dx, dt)=3t^2}.</li>
+        <li data-if="32">That multiplies by {m:x=t^3} in place of {m:frac(dx, dt)}. The factor that changes {m:dx} into {m:dt} is the derivative, {m:3t^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2 frac(dx, dt)=t^2*3t^2=3t^4=3*16=48}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve is given by {m:x=x(t)} and {m:y=y(t)}. Which gives the volume when the region under it is spun about the x-axis?</p>
+      <ul class="options">
+        <li data-correct>{m:pi int y^2 frac(dx, dt) dt}</li>
+        <li data-why="This forgets dx over dt. The original integral is with respect to x, and dx is dx over dt times dt, so the factor has to stay.">{m:pi int y^2 dt}</li>
+        <li data-why="This is the volume about the y-axis, with radius x and the slices stacked along y. The question spins the region about the x-axis.">{m:pi int x^2 frac(dy, dt) dt}</li>
+      </ul>
+      <ol class="ladder"><li>Start from {m:pi int y^2 dx}.</li><li>{m:dx=frac(dx, dt) dt}.</li></ol>
+      <div class="solution"><p>{m:dx=frac(dx, dt) dt}, so {m:pi int y^2 dx=pi int y^2 frac(dx, dt) dt}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">The curve {m:x=2t}, {m:y=t} for {m:0<=t<=3} is spun about the x-axis. {m:V=pi int(0, 3) 2t^2 dt=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:int() 2t^2 dt=frac(2t^3, 3)}.</li><li>Put in {m:t=3}: {m:frac(2*27, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That leaves out the factor {m:frac(dx, dt)=2}, which gives {m:int(0, 3) t^2 dt=9}. The integrand is {m:y^2 frac(dx, dt)=2t^2}.</li>
+        <li data-if="54">That is {m:2t^3} at {m:t=3}, without dividing by 3. Integrating {m:2t^2} gives {m:frac(2t^3, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(2t^3, 3)]_0^3=pi*frac(54, 3)=18pi}, so {m:k=18}. The solid is a cone of radius 3 and height 6, and {m:frac(1, 3)pi*3^2*6=18pi}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:x=2t+1}. The curve is spun between {m:x=1} and {m:x=5}. Type the upper limit of {m:t}.</p>
+      <ol class="ladder"><li>Put {m:x=5} into {m:x=2t+1}.</li><li>{m:2t+1=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the upper limit of {m:x}. The integral is with respect to {m:t}, so solve {m:2t+1=5} for {m:t}.</li>
+        <li data-if="0">That is the lower limit of {m:t}, from {m:2t+1=1}. The question asks for the upper limit.</li>
+      </ul>
+      <div class="solution"><p>{m:2t+1=5} gives {m:t=2}. (The lower limit is {m:2t+1=1}, so {m:t=0}.)</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">The curve {m:x=t^2}, {m:y=t^3} for {m:0<=t<=1} is spun about the x-axis. {m:V=pi int(0, 1) 2t^7 dt=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:y^2=t^6} and {m:frac(dx, dt)=2t}, so the integrand is {m:2t^7}.</li><li>{m:int() 2t^7 dt=frac(2t^8, 8)=frac(t^8, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/7">That leaves out the factor {m:frac(dx, dt)=2t}, and integrates {m:t^6}. The integrand is {m:y^2 frac(dx, dt)=2t^7}.</li>
+        <li data-if="2">That is {m:2t^7} at {m:t=1}, with no integration. Integrate first: {m:int() 2t^7 dt=frac(t^8, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(t^8, 4)]_0^1=frac(pi, 4)}, so {m:k=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A solution uses {m:x=t^2} with limits {m:t=0} to {m:t=2}. What are the limits of {m:x}?</p>
+      <ul class="options">
+        <li data-correct>{m:x=0} to {m:x=4}</li>
+        <li data-why="Those are the t-values. Put them into x equals t squared: x goes from 0 to 4.">{m:x=0} to {m:x=2}</li>
+        <li data-why="x equals 1 would need t equals 1. At the end t is 2, so x is 2 squared, which is 4.">{m:x=0} to {m:x=1}</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=2} into {m:x=t^2}.</li><li>Put {m:t=0} into {m:x=t^2}.</li></ol>
+      <div class="solution"><p>{m:t=0} gives {m:x=0}, and {m:t=2} gives {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="81/2" data-mode="value">
+      <p class="qtext">The curve {m:x=t^2}, {m:y=t} for {m:0<=t<=3} is spun about the x-axis. {m:V=pi int(0, 3) 2t^3 dt=k*pi}. Type {m:k} as a fraction. (Eliminating {m:t} gives {m:y^2=x} with {m:x} from 0 to 9, the same as the earlier question with answer {m:frac(81, 2)}.)</p>
+      <ol class="ladder"><li>{m:int() 2t^3 dt=frac(2t^4, 4)=frac(t^4, 2)}.</li><li>Put in {m:t=3}: {m:3^4=81}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That leaves out {m:frac(dx, dt)=2t}, so it integrates {m:t^2}. The integrand is {m:t^2*2t=2t^3}.</li>
+        <li data-if="162">That is {m:2t^4} at {m:t=3}, without dividing by 4. Integrating {m:2t^3} gives {m:frac(2t^4, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(t^4, 2)]_0^3=frac(81pi, 2)}, so {m:k=frac(81, 2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Cones, spheres and unknown numbers</h2>
+    <p>The formulae for the volume of a cone and a sphere are two more of the results that come from this method. In every case, say which region is being spun, write the integral, and finish with units if the question has them (a volume of a shape measured in centimetres is in cubic centimetres).</p>
+    <p><b>A cone.</b> Spin the line {m:y=frac(r, h)x} for {m:0<=x<=h} about the x-axis. The cone has base radius {m:r} and height {m:h}. <b>A sphere.</b> Spin the half-circle {m:y=sqrt(r^2-x^2)} for {m:-r<=x<=r} about the x-axis. It sweeps out a sphere of radius {m:r}, so {m:y^2=r^2-x^2} and there is no root left to integrate.</p>
+    <p><b>Two pieces.</b> When the curve changes rule part of the way along, split the integral there and add the two volumes. <b>An unknown.</b> A constant {m:k} or a limit {m:b} may be hidden in the curve. Write the volume in terms of it, set it equal to the volume given, and solve.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a cone has {m:V=frac(1, 3)pi r^2 h} and a sphere has {m:V=frac(4, 3)pi r^3}. If a curve has a hidden number, find the volume in terms of it, and solve for it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the volume of a cone</h3>
+      <p>Show that the cone made by spinning {m:y=frac(r, h)x} for {m:0<=x<=h} has volume {m:frac(1, 3)pi r^2 h}.</p>
+      <ol class="steps"><li>{m:y^2=frac(r^2, h^2)x^2}.</li><li>{m:V=pi int(0, h) frac(r^2, h^2)x^2 dx=pi*frac(r^2, h^2)[frac(x^3, 3)]_0^h}.</li><li>{m:pi*frac(r^2, h^2)*frac(h^3, 3)=frac(1, 3)pi r^2 h}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the volume of a sphere</h3>
+      <p>Show that the sphere made by spinning {m:y=sqrt(r^2-x^2)} for {m:-r<=x<=r} has volume {m:frac(4, 3)pi r^3}.</p>
+      <ol class="steps"><li>{m:y^2=r^2-x^2}.</li><li>{m:V=pi int(-r, r)(r^2-x^2) dx=pi[r^2 x-frac(x^3, 3)]_(-r)^r}.</li><li>At {m:x=r}: {m:r^3-frac(r^3, 3)=frac(2r^3, 3)}. At {m:x=-r}: {m:-frac(2r^3, 3)}.</li><li>{m:V=pi(frac(2r^3, 3)+frac(2r^3, 3))=frac(4, 3)pi r^3}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bowl</h3>
+      <p>A bowl is made by spinning the curve {m:x^2=y} about the y-axis, from {m:y=0} to {m:y=16}. The lengths are in centimetres. Find how much water it holds when full.</p>
+      <ol class="steps"><li>{m:V=pi int(0, 16) y dy=pi[frac(y^2, 2)]_0^16=pi*frac(256, 2)=128pi}.</li><li>{m:128pi~=402.1} to 4 significant figures.</li></ol>
+      <p>The bowl holds {m:128pi} cubic centimetres, about 402 cubic centimetres.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The region under {m:y=k*sqrt(x)} (with {m:k>0}) between {m:x=0} and {m:x=4} is spun about the x-axis. The volume is {m:32pi}. Find {m:k}.</p>
+      <ol class="steps"><li>{m:y^2=k^2 x}, so {m:V=pi k^2 int(0, 4) x dx}.</li><li>{m:int(0, 4) x dx=[frac(x^2, 2)]_0^4=frac(4^2, 2)=}<span class="blank" data-answers="8">___</span>.</li><li>So {m:V=8pi k^2=32pi}, and {m:k^2=frac(32, 8)=}<span class="blank" data-answers="4">___</span>.</li><li>Since {m:k>0}, {m:k=}<span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(4^2, 2)=8}, {m:k^2=frac(32, 8)=4}, and {m:k=2}. Check: {m:y=2sqrt(x)} gives {m:pi int(0, 4) 4x dx=pi[2x^2]_0^4=32pi}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cones, spheres and unknown numbers</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A cone has base radius 3 and height 4. {m:V=frac(1, 3)pi r^2 h=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:r^2=9} and {m:h=4}.</li><li>{m:frac(1, 3)*9*4=frac(36, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That leaves out the {m:frac(1, 3)}. A cone is a third of the cylinder with the same base and height.</li>
+        <li data-if="4">That does not square the radius: {m:frac(1, 3)*3*4=4}. The formula has {m:r^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 3)*3^2*4=12}, so {m:k=12}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A sphere has radius 3. {m:V=frac(4, 3)pi r^3=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:r^3=27}.</li><li>{m:frac(4, 3)*27=4*9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="108">That leaves out the {m:frac(1, 3)}: {m:4*27=108}. The formula is {m:frac(4, 3)pi r^3}.</li>
+        <li data-if="12">That squares the radius, not cubes it: {m:frac(4, 3)*9=12}. The formula has {m:r^3=27}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(4, 3)*27=36}, so {m:k=36}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The sphere comes from spinning {m:y=sqrt(r^2-x^2)}, with {m:x} from {m:-r} to {m:r}. Why do the limits go from {m:-r} to {m:r}?</p>
+      <ul class="options">
+        <li data-correct>The half-circle runs from {m:x=-r} to {m:x=r}, and spinning the whole half-circle gives the whole sphere</li>
+        <li data-why="r is the radius of the circle, not its diameter. The half-circle spans from minus r to r, a width of 2r.">Because {m:r} is the diameter</li>
+        <li data-why="Volumes do not cancel. Every slice adds a positive volume. The left half has the same volume as the right half, so you could use 0 to r and double it.">So the left half cancels the right half</li>
+      </ul>
+      <ol class="ladder"><li>Where does the circle {m:x^2+y^2=r^2} cross the x-axis?</li><li>The half-circle above the axis runs between those points.</li></ol>
+      <div class="solution"><p>The circle crosses the x-axis at {m:x=-r} and {m:x=r}. The half-circle above the axis runs between them, and spinning it sweeps out a whole sphere.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A hemisphere (half a sphere) has radius 3. {m:V=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>A sphere of radius 3 has volume {m:36pi}.</li><li>Take half of it.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is the whole sphere. A hemisphere is half of it.</li>
+        <li data-if="9">That halves the volume twice. A hemisphere is half the sphere, so {m:frac(1, 2)*36=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*frac(4, 3)*pi*27=18pi}, so {m:k=18}. Spinning {m:y=sqrt(9-x^2)} for {m:0<=x<=3} gives the same.</p></div>
+    </div>
+    <div class="q" data-answers="64" data-mode="value">
+      <p class="qtext">A bowl is made by spinning the curve {m:x^2=2y} about the y-axis, from {m:y=0} to {m:y=8}. {m:V=pi int(0, 8) 2y dy=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:int() 2y dy=y^2}.</li><li>Put in {m:y=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="128">That is {m:2y^2} at {m:y=8}. Integrating {m:2y} gives {m:y^2}, because you divide by the new power 2.</li>
+        <li data-if="16">That is {m:2y} at {m:y=8}, the integrand and not the integral. Integrate first: {m:int() 2y dy=y^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[y^2]_0^8=64pi}, so {m:k=64}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The region under {m:y=k*x} (with {m:k>0}) between {m:x=0} and {m:x=3} is spun about the x-axis. The volume is {m:36pi}, and {m:V=9pi k^2}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:9pi k^2=36pi}.</li><li>Divide by {m:9pi}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:k^2}. The equation gives {m:k^2=4}, and {m:k} is the square root of that.</li>
+      </ul>
+      <div class="solution"><p>{m:9pi k^2=36pi} gives {m:k^2=4}. Since {m:k>0}, {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">The line {m:y=x} for {m:0<=x<=1} followed by the line {m:y=1} for {m:1<=x<=2} is spun about the x-axis. {m:V=pi int(0, 1) x^2 dx+pi int(1, 2) 1 dx=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>The first part is {m:frac(1, 3)}. The second is {m:1}.</li><li>Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That is the first piece only, a cone. The second piece, from 1 to 2, is a cylinder, and it adds to the total.</li>
+        <li data-if="2">That treats the whole solid as a cylinder of radius 1 and length 2. The first piece is a cone, which holds a third as much as the cylinder with the same base and height.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(x^3, 3)]_0^1+pi[x]_1^2=pi(frac(1, 3)+1)=frac(4pi, 3)}, so {m:k=frac(4, 3)}. It is a cone of volume {m:frac(pi, 3)} joined to a cylinder of volume {m:pi}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The lengths are in centimetres and the bowl's volume works out as {m:128pi}. What are the units of the volume?</p>
+      <ul class="options">
+        <li data-correct>cubic centimetres, {m:cm^3}</li>
+        <li data-why="Centimetres measure a length. A volume is a length times a length times a length.">centimetres, {m:cm}</li>
+        <li data-why="Square centimetres measure an area. A volume has three lengths multiplied together.">square centimetres, {m:cm^2}</li>
+      </ul>
+      <ol class="ladder"><li>How many lengths are multiplied in a volume?</li><li>One length, two lengths or three?</li></ol>
+      <div class="solution"><p>A volume multiplies three lengths, so the unit is {m:cm^3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the volume back to the region</h2>
+    <p>So far you were given a region and found its volume. You can also go the other way. You know the volume, and you find a limit or a constant hidden in the region, or you read an integral and say which solid it describes.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the region to the volume. Square the curve, integrate, put in the limits.</p><p>{m:V=pi int(a, b) y^2 dx}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the volume to the region. Write the integral with the unknown in it, set it equal to the volume given, and solve. Or read the integrand as {m:y^2}, and take its square root.</p><p>{m:pi int(0, b) y^2 dx=V}, solve for {m:b}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown limit</h3>
+      <p>The region under {m:y=sqrt(x)} between {m:x=0} and {m:x=b} is spun about the x-axis. The volume is {m:18pi}. Find {m:b}.</p>
+      <ol class="steps"><li>{m:V=pi int(0, b) x dx=pi*frac(b^2, 2)}.</li><li>{m:frac(pi b^2, 2)=18pi} gives {m:b^2=36}.</li></ol>
+      <p>Since {m:b>0}, {m:b=6}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which solid?</h3>
+      <p>A volume is {m:pi int(0, 3) 4x^2 dx}. Say which solid it is, and find its volume.</p>
+      <ol class="steps"><li>The integrand is {m:y^2=4x^2}, so {m:y=2x}. This is the line {m:y=2x} for {m:0<=x<=3}, spun about the x-axis.</li><li>It is a cone with height 3 and base radius {m:2*3=6}.</li><li>{m:pi int(0, 3) 4x^2 dx=pi[frac(4x^3, 3)]_0^3=36pi}, and the cone formula gives {m:frac(1, 3)pi*6^2*3=36pi}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown height about the y-axis</h3>
+      <p>The region between {m:x^2=3y}, the y-axis and the line {m:y=d} is spun about the y-axis. The volume is {m:24pi}. Find {m:d}.</p>
+      <ol class="steps"><li>{m:V=pi int(0, d) 3y dy=pi*frac(3d^2, 2)}.</li><li>{m:frac(3pi d^2, 2)=24pi} gives {m:d^2=16}.</li></ol>
+      <p>Since {m:d>0}, {m:d=4}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The region under {m:y=sqrt(x)} between {m:x=0} and {m:x=b} is spun about the x-axis. The volume is {m:8pi}, and {m:V=frac(pi b^2, 2)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(pi b^2, 2)=8pi}.</li><li>Multiply by 2 and divide by {m:pi}: {m:b^2=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:b^2}. Take the square root to find {m:b}.</li>
+        <li data-if="8">That is the number in front of {m:pi}. The equation is {m:frac(b^2, 2)=8}, so {m:b^2=16}.</li>
+      </ul>
+      <div class="solution"><p>{m:b^2=16}, and {m:b>0}, so {m:b=4}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The region under {m:y=x^2} between {m:x=0} and {m:x=b} is spun about the x-axis. The volume is {m:frac(32pi, 5)}, and {m:V=frac(pi b^5, 5)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(pi b^5, 5)=frac(32pi, 5)}, so {m:b^5=32}.</li><li>What number to the power 5 is 32?</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That is {m:b^5}. Take the fifth root to find {m:b}: {m:2^5=32}.</li>
+      </ul>
+      <div class="solution"><p>{m:b^5=32=2^5}, so {m:b=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A volume is {m:pi int(0, 2) 9 dx}. Which solid does it describe?</p>
+      <ul class="options">
+        <li data-correct>A cylinder of radius 3 and length 2</li>
+        <li data-why="The integrand is y squared, so 9 means y equals 3, not 9. The radius is the square root of 9.">A cylinder of radius 9 and length 2</li>
+        <li data-why="A cone would have y changing with x. Here y squared is the constant 9, so y is the constant 3.">A cone with base radius 3 and height 2</li>
+      </ul>
+      <ol class="ladder"><li>The integrand is {m:y^2}.</li><li>What is {m:y} if {m:y^2=9}?</li></ol>
+      <div class="solution"><p>{m:y^2=9} gives {m:y=3}, a constant radius, so the solid is a cylinder of radius 3 and length 2. Its volume is {m:pi*9*2=18pi}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The region between {m:x^2=3y}, the y-axis and the line {m:y=d} is spun about the y-axis. The volume is {m:24pi}, and {m:V=frac(3pi d^2, 2)}. Find {m:d}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(3pi d^2, 2)=24pi}.</li><li>{m:d^2=frac(24*2, 3)=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:d^2}. Take the square root to find {m:d}.</li>
+        <li data-if="8">That is {m:frac(24, 3)}, which leaves out the 2. Multiply both sides by 2 first: {m:3d^2=48}, so {m:d^2=16}.</li>
+      </ul>
+      <div class="solution"><p>{m:d^2=16}, and {m:d>0}, so {m:d=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The line {m:y=x} for {m:0<=x<=h} is spun about the x-axis. The volume is {m:9pi}, and {m:V=frac(pi h^3, 3)}. Find {m:h}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(pi h^3, 3)=9pi}.</li><li>{m:h^3=27}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is {m:h^3}. Take the cube root to find {m:h}.</li>
+        <li data-if="9">That is the number in front of {m:pi}. The equation is {m:frac(h^3, 3)=9}, so {m:h^3=27}.</li>
+      </ul>
+      <div class="solution"><p>{m:h^3=27=3^3}, so {m:h=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The region under {m:y=sqrt(x)} between {m:x=0} and {m:x=4} has volume {m:8pi} when spun about the x-axis. Which check shows that the answer is reasonable?</p>
+      <ul class="options">
+        <li data-correct>The solid fits inside a cylinder of radius 2 and length 4, which has volume {m:16pi}, and {m:8pi} is less than that</li>
+        <li data-why="Being a whole number of pi says nothing about whether the size is right. A size check compares the answer with a simple shape that you can work out.">{m:8pi} is a whole number of {m:pi}</li>
+        <li data-why="The volume is not always half of the cylinder. Here it happens to be, but for y equal to x squared from 0 to 2 it is only a fifth of the cylinder.">The volume must always be exactly half of the cylinder round it</li>
+      </ul>
+      <ol class="ladder"><li>The largest value of {m:y} is {m:sqrt(4)=2}.</li><li>Compare with a cylinder of radius 2 and length 4.</li></ol>
+      <div class="solution"><p>The cylinder has volume {m:pi*2^2*4=16pi}. The solid fits inside it, so its volume must be less than {m:16pi}, and {m:8pi} is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;The region under {m:y=x^2} for {m:0<=x<=2} is spun about the x-axis, so {m:V=pi int(0, 2) x^2 dx}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not square {m:y}. The integrand should be {m:y^2=x^4}</li>
+        <li data-why="The limits 0 and 2 are the x values of the region, so they are right. The error is in the integrand.">The limits should be {m:y=0} and {m:y=4}</li>
+        <li data-why="The disc formula needs pi, so this is right. The error is that y was not squared: y is x squared, and y squared is x to the fourth.">The {m:pi} should not be there</li>
+      </ul>
+      <ol class="ladder"><li>What should the integrand be, before you integrate?</li><li>The integrand is {m:y^2}, and here {m:y=x^2}.</li></ol>
+      <div class="solution"><p>The integrand is {m:y^2=(x^2)^2=x^4}, so {m:V=pi int(0, 2) x^4 dx=frac(32pi, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;For {m:y=sqrt(x)} from 0 to 4, {m:V=pi(int(0, 4) sqrt(x) dx)^2}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The square belongs to {m:y} inside the integral, {m:pi int y^2 dx}, and not to the whole integral</li>
+        <li data-why="The integral of a function is a number, and squaring that number does not add up the squares of the heights of the slices.">Nothing: squaring the answer is the same as squaring the function</li>
+        <li data-why="The limits are right. The problem is where the square goes.">The limits should be 0 and 2</li>
+      </ul>
+      <ol class="ladder"><li>Each slice is a disc of area {m:pi y^2}.</li><li>Are the squares added up, or is the sum squared?</li></ol>
+      <div class="solution"><p>The volume adds up the slices, each of area {m:pi y^2}. That is {m:pi int(0, 4) x dx=8pi}. Squaring the integral of {m:y} gives a different number, {m:pi(frac(16, 3))^2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cai says:</b> &ldquo;The region between {m:y=x^2}, the y-axis and {m:y=4} is spun about the y-axis. {m:V=pi int(0, 2) x^2 dy}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The integral has {m:dy}, so {m:x^2} must be written as {m:y} and the limits must be {m:y=0} to {m:y=4}</li>
+        <li data-why="The formula about the y-axis is correct. The mistake is mixing an x-limit with a dy.">The formula should have {m:2pi}</li>
+        <li data-why="The limits 0 and 2 are x values. With dy the integral needs y values, so changing the limits is part of the fix, but so is writing x squared as y.">Only the limits are wrong</li>
+      </ul>
+      <ol class="ladder"><li>What letter does the integral end in?</li><li>Rewrite {m:x^2} using {m:y=x^2}.</li></ol>
+      <div class="solution"><p>With {m:dy} everything must be in {m:y}: {m:x^2=y}, and the limits are {m:y=0} and {m:y=4}. {m:V=pi int(0, 4) y dy=8pi}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;The region between {m:y=x} and {m:y=x^2} is spun about the x-axis, so {m:V=pi int(0, 1)(x-x^2)^2 dx}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He squared the difference. The ring has area {m:pi x^2-pi(x^2)^2}, so the integrand is {m:x^2-x^4}</li>
+        <li data-why="The limits 0 and 1 are where the curves meet, so they are right. The mistake is in the integrand.">The limits should be 0 and 2</li>
+        <li data-why="A region between two curves is spun with the two squared separately, then subtracted. Dev did not do that, so the claim is wrong.">Nothing: this is the correct formula</li>
+      </ul>
+      <ol class="ladder"><li>Test with the lines {m:y=2} and {m:y=1}: is the volume {m:pi*(2-1)^2}?</li><li>The ring is the big circle minus the hole.</li></ol>
+      <div class="solution"><p>The ring has area {m:pi y_1^2-pi y_2^2}. With {m:y_1=x} and {m:y_2=x^2} the integrand is {m:x^2-x^4}, and {m:V=frac(2pi, 15)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> &ldquo;The region under {m:y=x^2} between {m:x=0} and {m:x=1} is spun about the x-axis. {m:V=int(0, 1) x^4 dx=frac(1, 5)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the {m:pi}. The volume is {m:frac(pi, 5)}</li>
+        <li data-why="The integral of x to the fourth is x to the fifth over five, so the one fifth is right. The problem is the missing constant in front.">The integral of {m:x^4} is not {m:frac(1, 5)}</li>
+        <li data-why="Squaring y gives x to the fourth, which is what Eli used, so the integrand is right.">The integrand should be {m:x^2}</li>
+      </ul>
+      <ol class="ladder"><li>What is the area of a disc of radius {m:y}?</li><li>Every disc has a factor {m:pi}.</li></ol>
+      <div class="solution"><p>The disc area is {m:pi y^2}, so the volume is {m:pi int(0, 1) x^4 dx=frac(pi, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> &ldquo;{m:x=t^2}, {m:y=t} for {m:0<=t<=2} is spun about the x-axis, so {m:V=pi int(0, 2) t^2 dt=frac(8pi, 3)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She left out {m:frac(dx, dt)=2t}. The integrand should be {m:t^2*2t=2t^3}, and the volume is {m:8pi}</li>
+        <li data-why="The limits are t values, and they should be: the integral is with respect to t. The error is the missing factor.">The limits should be {m:x=0} to {m:x=4}</li>
+        <li data-why="The integrand is y squared times dx over dt, so y squared alone is not enough.">Nothing: {m:y^2=t^2} is the whole integrand</li>
+      </ul>
+      <ol class="ladder"><li>The integral started as {m:pi int y^2 dx}.</li><li>{m:dx=frac(dx, dt) dt}.</li></ol>
+      <div class="solution"><p>{m:pi int y^2 dx=pi int y^2 frac(dx, dt) dt=pi int(0, 2) 2t^3 dt=8pi}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> &ldquo;{m:V=pi int(4, 0) x dx=-8pi}, so the volume is {m:-8pi}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The limits are the wrong way round. A volume cannot be negative, and the correct limits 0 and 4 give {m:8pi}</li>
+        <li data-why="The integral is correct as written. It is the order of the limits that gives the negative sign.">The integral of {m:x} is not {m:frac(x^2, 2)}</li>
+        <li data-why="A negative volume does not exist. A negative answer means an error somewhere, here in the limits.">Nothing: a volume can be negative if the curve is below the axis</li>
+      </ul>
+      <ol class="ladder"><li>Can a volume be negative?</li><li>The lower limit goes first, then the upper limit.</li></ol>
+      <div class="solution"><p>{m:pi[frac(x^2, 2)]_0^4=8pi}. Put the lower limit at the bottom of the integral sign, and the upper limit at the top.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="31/5" data-mode="value">
+      <p class="qtext">The region under {m:y=x^2} between {m:x=1} and {m:x=2} is spun about the x-axis. {m:V=pi int(1, 2) x^4 dx=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:int() x^4 dx=frac(x^5, 5)}.</li><li>Put in {m:x=2}, then take away the value at {m:x=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32/5">That only puts in the top limit. Take away the value at {m:x=1}, which is {m:frac(1, 5)}.</li>
+        <li data-if="33/5">That adds the value at the lower limit. A definite integral is the value at the top limit minus the value at the bottom limit.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(x^5, 5)]_1^2=pi(frac(32, 5)-frac(1, 5))=frac(31pi, 5)}, so {m:k=frac(31, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The region under {m:y=sqrt(2x)} between {m:x=0} and {m:x=3} is spun about the x-axis. {m:V=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:y^2=2x}.</li><li>{m:int() 2x dx=x^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is {m:2x^2} at {m:x=3}. Integrating {m:2x} gives {m:x^2}, because you divide by the new power 2.</li>
+        <li data-if="6">That is {m:2x} at {m:x=3}, the integrand and not the integral. Integrate first: {m:int() 2x dx=x^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi int(0, 3) 2x dx=pi[x^2]_0^3=9pi}, so {m:k=9}.</p></div>
+    </div>
+    <div class="q" data-answers="3/5" data-mode="value">
+      <p class="qtext">The region between {m:y=x^3} (with {m:x>=0}), the y-axis and the line {m:y=1} is spun about the y-axis. {m:x^2=y^(2/3)}. {m:V=pi int(0, 1) y^(2/3) dy=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:int() y^(2/3) dy=frac(y^(5/3), 5/3)=frac(3, 5)y^(5/3)}.</li><li>At {m:y=1}, {m:y^(5/3)=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/3">That multiplies by {m:frac(5, 3)}. You divide by the new power {m:frac(5, 3)}, which is multiplying by {m:frac(3, 5)}.</li>
+        <li data-if="1">That is {m:y^(2/3)} at {m:y=1} with no integration. Integrate first.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(3, 5)y^(5/3)]_0^1=frac(3pi, 5)}, so {m:k=frac(3, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The region between the lines {m:y=x} and {m:y=2x} for {m:0<=x<=1} is spun about the x-axis. {m:V=pi int(0, 1)(4x^2-x^2) dx=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:4x^2-x^2=3x^2}.</li><li>{m:int(0, 1) 3x^2 dx=[x^3]_0^1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That squares the difference, {m:(2x-x)^2=x^2}. Subtract the squares, {m:4x^2-x^2=3x^2}.</li>
+        <li data-if="4/3">That is the outer line only, {m:int(0, 1) 4x^2 dx}. The hole, {m:int(0, 1) x^2 dx=frac(1, 3)}, has to be taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[x^3]_0^1=pi}, so {m:k=1}.</p></div>
+    </div>
+    <div class="q" data-answers="32/5" data-mode="value">
+      <p class="qtext">The curve {m:x=t}, {m:y=t^2} for {m:0<=t<=2} is spun about the x-axis. {m:V=pi int(0, 2) t^4 dt=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:frac(dx, dt)=1}, so the integrand is {m:y^2=t^4}.</li><li>{m:int() t^4 dt=frac(t^5, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/3">That integrates {m:t^2}, which is {m:y}. The integrand is {m:y^2=t^4}.</li>
+        <li data-if="16">That is {m:t^4} at {m:t=2}, with no integration. Integrate first: {m:int() t^4 dt=frac(t^5, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(t^5, 5)]_0^2=frac(32pi, 5)}, so {m:k=frac(32, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">A cone has base radius 6 and height 5. {m:V=frac(1, 3)pi r^2 h=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:r^2=36} and {m:h=5}.</li><li>{m:frac(1, 3)*36*5=frac(180, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="180">That leaves out the {m:frac(1, 3)}. A cone is a third of the cylinder with the same base and height.</li>
+        <li data-if="120">That uses {m:frac(2, 3)}. The cone formula has {m:frac(1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 3)*6^2*5=60}, so {m:k=60}.</p></div>
+    </div>
+    <div class="q" data-answers="288" data-mode="value">
+      <p class="qtext">A sphere has radius 6. {m:V=frac(4, 3)pi r^3=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:r^3=216}.</li><li>{m:frac(4, 3)*216=4*72}.</li></ol>
+      <ul class="wrong">
+        <li data-if="864">That leaves out the {m:frac(1, 3)}: {m:4*216=864}. The formula is {m:frac(4, 3)pi r^3}.</li>
+        <li data-if="48">That squares the radius, not cubes it: {m:frac(4, 3)*36=48}. The formula has {m:r^3=216}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(4, 3)*216=288}, so {m:k=288}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these needs the equation of the curve to be rewritten before you can integrate?</p>
+      <ul class="options">
+        <li data-correct>The curve {m:y=x^2}, spun about the y-axis, because {m:x^2} has to be written in terms of {m:y}</li>
+        <li data-why="About the x-axis the integrand is y squared, and y squared is x to the fourth. The curve is already in terms of x, so nothing has to be rewritten.">The curve {m:y=x^2}, spun about the x-axis</li>
+        <li data-why="About the x-axis the integrand is y squared, and y squared is x for this curve. It is already in terms of x.">The curve {m:y=sqrt(x)}, spun about the x-axis</li>
+      </ul>
+      <ol class="ladder"><li>Which letter does the integral end in?</li><li>The integrand must be written in that same letter.</li></ol>
+      <div class="solution"><p>About the y-axis the integral ends in {m:dy}, so {m:x^2} has to be written in terms of {m:y}. About the x-axis a curve written as {m:y=f(x)} is already in {m:x}.</p></div>
+    </div>
+    <div class="q" data-answers="16/3" data-mode="value">
+      <p class="qtext">The region between the line {m:y=2x}, the y-axis and the line {m:y=4} is spun about the y-axis. {m:x=frac(y, 2)}. {m:V=pi int(0, 4) frac(y^2, 4) dy=k*pi}. Type {m:k} as a fraction.</p>
+      <ol class="ladder"><li>{m:int() frac(y^2, 4) dy=frac(y^3, 12)}.</li><li>{m:4^3=64}.</li></ol>
+      <ul class="wrong">
+        <li data-if="64/3">That leaves out the division by 4: {m:int() frac(y^2, 4) dy=frac(y^3, 12)}, and not {m:frac(y^3, 3)}.</li>
+        <li data-if="4">That is the integral of {m:x=frac(y, 2)} with no square. The integrand is {m:x^2=frac(y^2, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[frac(y^3, 12)]_0^4=pi*frac(64, 12)=frac(16pi, 3)}, so {m:k=frac(16, 3)}. This is a cone of radius 2 and height 4, and {m:frac(1, 3)pi*2^2*4=frac(16pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The curve {m:x=3t}, {m:y=2t} for {m:0<=t<=1} is spun about the x-axis. {m:V=pi int(0, 1) 12t^2 dt=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:y^2=4t^2} and {m:frac(dx, dt)=3}.</li><li>{m:int() 12t^2 dt=4t^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:12t^2} at {m:t=1}, with no integration. Integrate first: {m:int() 12t^2 dt=4t^3}.</li>
+        <li data-if="4/3">That leaves out the factor {m:frac(dx, dt)=3}. The integrand is {m:4t^2*3=12t^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi[4t^3]_0^1=4pi}, so {m:k=4}. It is a cone of radius 2 and height 3, and {m:frac(1, 3)pi*2^2*3=4pi}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper. For the longer parts, open the mark scheme and tick each mark you earned. For a typed answer, type it, then read the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or value. Give each exact volume in terms of {m:pi}, and do the working by hand.</p>
+    <div class="q" data-answers="18" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:y=3sqrt(x)}. Work out {m:y^2} when {m:x=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y^2=9x}.</li><li>Put in {m:x=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That treats {m:y=3sqrt(x)} as {m:y=3x} and squares it. The root squares to {m:x}, so {m:y^2=9x}.</li>
+        <li data-if="9">That squares the 3 but forgets {m:(sqrt(x))^2=x}. {m:y^2=9x=18} when {m:x=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2=9x=18}.</p><ul class="markscheme"><li><b>B1</b> for 18</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] <b>(b)</b> The region under {m:y=3sqrt(x)} between {m:x=0} and {m:x=2} is spun about the x-axis. Find the exact volume. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The volume is {m:pi int y^2 dx}.</li><li>{m:y^2=9x}.</li></ol>
+      <div class="solution"><p>{m:V=pi int(0, 2) y^2 dx=pi int(0, 2) 9x dx=pi[frac(9x^2, 2)]_0^2=pi*frac(36, 2)=18pi}.</p><ul class="markscheme"><li><b>M1</b> for {m:pi int y^2 dx} with limits 0 and 2</li><li><b>A1</b> for {m:y^2=9x}</li><li><b>M1</b> for integrating to {m:frac(9x^2, 2)}</li><li><b>A1</b> for {m:18pi}</li></ul></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] {m:y=x^2+1}. Work out {m:x^2} when {m:y=5}. Type only the number.</p>
+      <ol class="ladder"><li>Make {m:x^2} the subject: {m:x^2=y-1}.</li><li>Put in {m:y=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That adds 1. {m:y=x^2+1} gives {m:x^2=y-1}, so you take 1 away.</li>
+        <li data-if="5">That is {m:y} itself. {m:x^2=y-1}, which is 4 when {m:y=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=y-1=4}.</p><ul class="markscheme"><li><b>B1</b> for 4</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] <b>(b)</b> The region between {m:y=x^2+1} (with {m:x>=0}), the y-axis and the lines {m:y=1} and {m:y=5} is spun about the y-axis. Find the exact volume. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The volume is {m:pi int x^2 dy}.</li><li>{m:x^2=y-1}, and the limits are {m:y=1} and {m:y=5}.</li></ol>
+      <div class="solution"><p>{m:x^2=y-1}, so {m:V=pi int(1, 5)(y-1) dy=pi[frac(y^2, 2)-y]_1^5=pi((frac(25, 2)-5)-(frac(1, 2)-1))=pi(frac(15, 2)+frac(1, 2))=8pi}.</p><ul class="markscheme"><li><b>B1</b> for {m:x^2=y-1}</li><li><b>M1</b> for {m:pi int x^2 dy} with limits 1 and 5</li><li><b>M1</b> for integrating to {m:frac(y^2, 2)-y}</li><li><b>A1</b> for {m:8pi}</li></ul></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Work out {m:(x+2)^2-x^4} when {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(1+2)^2=9}.</li><li>{m:1^4=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That squares the difference of the heights, {m:(3-1)^2=4}. Square each first: {m:(x+2)^2=9} and {m:x^4=1}, then subtract.</li>
+        <li data-if="2">That is {m:(x+2)-x^2=3-1}, with the bracket not squared. The first term is {m:(x+2)^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+2)^2-1^4=9-1=8}.</p><ul class="markscheme"><li><b>B1</b> for 8</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext">[5 marks] <b>(b)</b> The curves {m:y=x^2} and {m:y=x+2} meet where {m:x=-1} and {m:x=2}. The region between them is spun about the x-axis. Find the exact volume. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The line is above the curve between the two points. Square each, then subtract.</li><li>{m:(x+2)^2-x^4=x^2+4x+4-x^4}.</li><li>Integrate from {m:x=-1} to {m:x=2}.</li></ol>
+      <div class="solution"><p>{m:V=pi int(-1, 2)((x+2)^2-x^4) dx=pi int(-1, 2)(x^2+4x+4-x^4) dx=pi[frac(x^3, 3)+2x^2+4x-frac(x^5, 5)]_(-1)^2}. At {m:x=2} the bracket is {m:frac(8, 3)+8+8-frac(32, 5)=frac(184, 15)}, and at {m:x=-1} it is {m:-frac(1, 3)+2-4+frac(1, 5)=-frac(32, 15)}. So {m:V=pi*frac(216, 15)=frac(72pi, 5)}.</p><ul class="markscheme"><li><b>M1</b> for {m:pi int()(y_1^2-y_2^2) dx} with the line as {m:y_1} and the limits -1 and 2</li><li><b>A1</b> for {m:(x+2)^2-x^4}</li><li><b>M1</b> for expanding and integrating</li><li><b>A1</b> for {m:frac(x^3, 3)+2x^2+4x-frac(x^5, 5)}</li><li><b>A1</b> for {m:frac(72pi, 5)}</li></ul></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:x=t^2} and {m:y=2t}. Work out {m:y^2 frac(dx, dt)} when {m:t=1}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y^2=4t^2} and {m:frac(dx, dt)=2t}.</li><li>The product is {m:8t^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:y^2} on its own. The integrand also has the factor {m:frac(dx, dt)=2t}.</li>
+        <li data-if="2">That is {m:frac(dx, dt)} on its own. The integrand is {m:y^2} times {m:frac(dx, dt)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2 frac(dx, dt)=4t^2*2t=8t^3=8}.</p><ul class="markscheme"><li><b>M1</b> for {m:y^2=4t^2} and {m:frac(dx, dt)=2t}</li><li><b>A1</b> for 8</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] <b>(b)</b> The curve {m:x=t^2}, {m:y=2t} for {m:0<=t<=1} is spun about the x-axis. Find the exact volume. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The volume is {m:pi int y^2 frac(dx, dt) dt}.</li><li>The integrand is {m:8t^3}.</li></ol>
+      <div class="solution"><p>{m:V=pi int(0, 1) 4t^2*2t dt=pi int(0, 1) 8t^3 dt=pi[2t^4]_0^1=2pi}. Check: {m:y^2=4x}, and {m:pi int(0, 1) 4x dx=2pi}.</p><ul class="markscheme"><li><b>M1</b> for {m:pi int y^2 frac(dx, dt) dt}</li><li><b>A1</b> for {m:8t^3}</li><li><b>M1</b> for integrating to {m:2t^4}</li><li><b>A1</b> for {m:2pi}</li></ul></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] A bowl is made by spinning the curve {m:x^2=2y} about the y-axis. Work out {m:x^2} when {m:y=8}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x^2=2y}.</li><li>Put in {m:y=8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:y}. Here {m:x^2} is twice {m:y}.</li>
+        <li data-if="4">That is {m:x}, not {m:x^2}. {m:x^2=16}, so {m:x=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=2*8=16}.</p><ul class="markscheme"><li><b>B1</b> for 16</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] <b>(b)</b> The lengths are in centimetres. The bowl is the solid made by spinning the region between {m:x^2=2y}, the y-axis and the line {m:y=8} about the y-axis. Find the exact volume of the bowl, and its value to 3 significant figures. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The volume is {m:pi int x^2 dy}.</li><li>{m:x^2=2y}, with limits 0 and 8.</li></ol>
+      <div class="solution"><p>{m:V=pi int(0, 8) 2y dy=pi[y^2]_0^8=64pi}. To 3 significant figures, {m:64pi~=201}. The bowl holds {m:64pi} cubic centimetres, which is 201 cubic centimetres.</p><ul class="markscheme"><li><b>M1</b> for {m:pi int x^2 dy} with {m:x^2=2y}</li><li><b>A1</b> for limits 0 and 8</li><li><b>A1</b> for {m:64pi}</li><li><b>B1</b> for 201 cubic centimetres (3 significant figures, with the units)</li></ul></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] A cone has base radius 3 and height 5. {m:V=k*pi}. Type {m:k}.</p>
+      <ol class="ladder"><li>{m:V=frac(1, 3)pi r^2 h}.</li><li>{m:r^2=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">That leaves out the {m:frac(1, 3)}: {m:9*5=45}. A cone is a third of the cylinder with the same base and height.</li>
+        <li data-if="5">That does not square the radius: {m:frac(1, 3)*3*5=5}. The formula has {m:r^2=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 3)*9*5=15}.</p><ul class="markscheme"><li><b>B1</b> for 15</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] <b>(b)</b> Show that the volume of a cone with base radius {m:r} and height {m:h} is {m:frac(1, 3)pi r^2 h}, by spinning a straight line about the x-axis. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Spin the line from the origin to the point {m:(h, r)}. What is its equation?</li><li>The line is {m:y=frac(r, h)x}.</li></ol>
+      <div class="solution"><p>The line {m:y=frac(r, h)x} for {m:0<=x<=h} passes through the origin and {m:(h, r)}. Spinning it about the x-axis gives the cone. {m:V=pi int(0, h) frac(r^2, h^2)x^2 dx=pi*frac(r^2, h^2)[frac(x^3, 3)]_0^h=pi*frac(r^2, h^2)*frac(h^3, 3)=frac(1, 3)pi r^2 h}.</p><ul class="markscheme"><li><b>B1</b> for the line {m:y=frac(r, h)x} between {m:x=0} and {m:x=h}</li><li><b>M1</b> for {m:pi int(0, h) y^2 dx} with {m:y^2=frac(r^2, h^2)x^2}</li><li><b>M1</b> for integrating to {m:frac(x^3, 3)} and putting in the limits</li><li><b>A1</b> for {m:frac(1, 3)pi r^2 h}, with the {m:h^2} cancelled</li></ul></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Work out {m:int(1, 3) x dx}. Type only the number.</p>
+      <ol class="ladder"><li>{m:int() x dx=frac(x^2, 2)}.</li><li>Put in {m:x=3} and take away the value at {m:x=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/2">That only puts in the top limit, {m:frac(9, 2)}. Take away the value at {m:x=1}, which is {m:frac(1, 2)}.</li>
+        <li data-if="5">That adds the value at the lower limit. A definite integral is the value at the top limit minus the value at the bottom limit.</li>
+      </ul>
+      <div class="solution"><p>{m:[frac(x^2, 2)]_1^3=frac(9, 2)-frac(1, 2)=4}.</p><ul class="markscheme"><li><b>B1</b> for 4</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] <b>(b)</b> The region under {m:y=k*sqrt(x)} (with {m:k>0}) between {m:x=1} and {m:x=3} is spun about the x-axis. The volume is {m:32pi}. Find the exact value of {m:k}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:V=pi int(1, 3) k^2 x dx}.</li><li>Use part (a): {m:int(1, 3) x dx=4}.</li></ol>
+      <div class="solution"><p>{m:V=pi k^2 int(1, 3) x dx=4pi k^2}. So {m:4pi k^2=32pi}, which gives {m:k^2=8}. Since {m:k>0}, {m:k=sqrt(8)=2sqrt(2)}.</p><ul class="markscheme"><li><b>M1</b> for {m:pi int(1, 3) k^2 x dx}</li><li><b>A1</b> for {m:4pi k^2=32pi}</li><li><b>A1</b> for {m:k=2sqrt(2)}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a slice has volume {m:pi y^2 delta x}.</b> A thin slice at right angles to the axis is almost a cylinder. Its circular face has radius {m:y}, so its area is {m:pi y^2}, and its thickness is {m:delta x}. Area times thickness is the volume of a cylinder.</li>
+      <li><b>Why the sum becomes an integral.</b> The slices fit the solid better as they get thinner. The total of the slice volumes tends to the integral {m:pi int y^2 dx}, in the same way that the sum of the areas of thin strips tends to the area under a curve.</li>
+      <li><b>Why you square the whole of {m:y}.</b> The area of a circle is {m:pi} times the radius squared, and the radius is the whole of {m:y}. So {m:(x+1)^2} has a middle term, and {m:y=2sqrt(x)} gives {m:4x}.</li>
+      <li><b>Why the y-axis formula has {m:dy}.</b> About the y-axis the slices are stacked along the y-axis, so their thickness is {m:delta y}. The radius is the distance of the curve from the axis, which is {m:x}. That is why the integrand is {m:x^2}, written in terms of {m:y}, with limits that are values of {m:y}.</li>
+      <li><b>Why a washer is a difference of squares.</b> A ring is a big disc with a smaller disc cut out, so its area is {m:pi y_1^2-pi y_2^2}. With {m:y_1=2} and {m:y_2=1} this is {m:3pi}. The square of the difference, {m:pi(2-1)^2}, is {m:pi}, which is too small.</li>
+      <li><b>Why the parametric form has {m:frac(dx, dt)}.</b> {m:dx=frac(dx, dt) dt}, so changing the variable from {m:x} to {m:t} brings the factor {m:frac(dx, dt)} with it, and the limits change to values of {m:t}.</li>
+      <li><b>Why the answer is left in terms of {m:pi}.</b> Every slice has a factor {m:pi}, so it comes outside the integral. {m:8pi} is exact. A decimal such as 25.13 has been rounded.</li>
+      <li><b>Why a cone is a third of a cylinder.</b> A cylinder with the same base and height has volume {m:pi r^2 h}. The cone&rsquo;s squared radius grows from 0 up to {m:r^2}, and {m:int(0, h) x^2 dx=frac(h^3, 3)} is one third of {m:h*h^2}, so the cone holds a third of the cylinder.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Not squaring {m:y}, so integrating {m:y} in place of {m:y^2}.</li>
+      <li>Squaring a bracket term by term, so that {m:(x^2+1)^2} becomes {m:x^4+1}.</li>
+      <li>Squaring the answer in place of the function: {m:pi(int y dx)^2}.</li>
+      <li>Leaving out {m:pi}, or putting {m:pi} in the wrong place.</li>
+      <li>About the y-axis, using x-values as limits, or leaving {m:x^2} in the integrand when the integral ends in {m:dy}.</li>
+      <li>For a region between two curves, squaring the difference in place of subtracting the squares.</li>
+      <li>Reading the limits for a region between two curves from the wrong meeting points, or taking the upper curve to be the lower one.</li>
+      <li>For a parametric curve, leaving out {m:frac(dx, dt)}, or keeping the x-limits for an integral in {m:t}.</li>
+      <li>Putting the limits the wrong way round and getting a negative volume.</li>
+      <li>Forgetting the units, such as cubic centimetres, when the lengths have units.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="volumes-of-revolution">
+      <li><label><input type="checkbox"> explain why a thin slice of a solid of revolution has volume {m:pi y^2 delta x}</label></li>
+      <li><label><input type="checkbox"> find the volume made by spinning a region about the x-axis with {m:pi int y^2 dx}, squaring the whole of {m:y}</label></li>
+      <li><label><input type="checkbox"> find the volume made by spinning a region about the y-axis, writing {m:x^2} in terms of {m:y} and using y-limits</label></li>
+      <li><label><input type="checkbox"> find the volume when the region lies between two curves, subtracting the squares</label></li>
+      <li><label><input type="checkbox"> find the volume for a curve given parametrically, using {m:frac(dx, dt)} and limits in {m:t}</label></li>
+      <li><label><input type="checkbox"> derive the volumes of a cone and a sphere, and use them to check an answer</label></li>
+      <li><label><input type="checkbox"> use a given volume to find a limit or a constant, and say which solid an integral describes</label></li>
+      <li><label><input type="checkbox"> leave an answer exactly in terms of {m:pi}, and give units for a volume</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
