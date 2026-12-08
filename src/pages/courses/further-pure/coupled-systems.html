@@ -1,0 +1,1234 @@
+<main class="book strand-fp-diffeq" data-calc="scientific" data-book-page="topic" data-topic="coupled-systems">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Differential equations &middot; Part 2</span>
+      <h1>Coupled first-order systems</h1>
+      <p class="lead">Until now there has been one unknown function. Here there are two, and each one&rsquo;s rate of change depends on both: {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y}. Think of the salt in two linked tanks, or the numbers of prey and predators in a wood. You cannot solve the first equation alone, because it contains {m:y}, which is changing too. The way through is to <b>eliminate</b> one variable: differentiate the first equation, replace the new {m:frac(dy, dt)} using the second, and replace {m:y} using the first. That leaves one second-order equation for {m:x}, which you can already solve. This page shows the elimination, how to get {m:y} back without any new constants, how to use starting values, what to do when there is a constant or an exponential term, and how to read the long-term behaviour from the roots.</p>
+      <p class="where-use"><b>Where you will use this:</b> in models with two interacting quantities (two tanks, two populations, two linked masses), and in exam questions that give a pair of linked equations and ask you to reduce them to one second-order equation, solve it, and say what happens in the long run.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Coupled first-order systems</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="second-order-particular.html">Particular integrals</a>. You need to solve a second-order equation with constant coefficients from its auxiliary equation (two real roots, a repeated root or a complex pair), to find a particular integral when the right-hand side is a constant or an exponential, and to find {m:A} and {m:B} from starting values. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-two-equations-become-one">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include a pair of coupled first-order linear equations with constant coefficients, reduced to a single second-order equation by eliminating one variable, solved, and interpreted in a context such as populations or tanks. Some boards limit the equations to linear forms, and boards differ over whether a constant or exponential term may appear and how much interpretation they ask for. Check your own specification for what is given and what you must learn.</p>
+    <p><b>Names.</b> This page uses {m:t} for time and writes the system as {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y}, with {m:a}, {m:b}, {m:c} and {m:d} real numbers. In working, {m:x'} means {m:frac(dx, dt)} and {m:x''} means {m:frac(d^2x, dt^2)}. The roots of the auxiliary equation are called {m:m}. When the equations have a constant or other term added on the right, the system is <b>forced</b>, and an <b>equilibrium</b> is a pair of values at which both rates of change are zero.</p>
+    <p><b>Calculator or by hand?</b> The algebra is done by hand, and most answers are exact. Use a calculator only for decimal answers, and keep the exact form until the last line.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>When a question asks for two roots, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>A decimal answer says how many decimal places.</li>
+        <li>Put brackets round a power that has more than one symbol in it: <span class="typed">e^(4t)</span>, not <span class="typed">e^4t</span>.</li>
+        <li>When a question asks for a function of {m:t}, type it like <span class="typed">3e^(2t)-e^t</span>. Any equal way of writing it is accepted.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve {m:m^2-5m-14=0}. Find the larger root. Type only the number.</p>
+      <ol class="ladder"><li>Find two numbers with product {m:-14} and sum {m:-5}.</li><li>The numbers are {m:-7} and {m:2}. Write the brackets, then the roots.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You gave each root the sign it has inside its bracket. {m:(m-7)(m+2)=0} means {m:m=7} or {m:m=-2}. With the signs flipped the roots would be {m:-7} and {m:2}, and the larger would be 2. Check {m:m=7}: {m:49-35-14=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-5m-14=(m-7)(m+2)=0}, so {m:m=7} or {m:m=-2}. The larger root is 7.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">{m:x=A e^(2t)+B e^(-3t)} with {m:A=1} and {m:B=2}. Find {m:frac(dx, dt)} when {m:t=0}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate each term: the exponent comes down as a factor.</li><li>{m:frac(dx, dt)=2A e^(2t)-3B e^(-3t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You left out the factors from the exponents, which gives {m:A+B=3}. Each exponent comes down: {m:2A-3B=2-6=-4}.</li>
+        <li data-if="8">You gave the second term the wrong sign. The factor is {m:-3}, so {m:-3*2=-6} and the total is {m:2-6=-4}, not {m:2+6=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dx, dt)=2A e^(2t)-3B e^(-3t)=2*1-3*2=-4} when {m:t=0}.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">{m:y=e^(3t)+2e^(-2t)}. Find {m:frac(d^2y, dt^2)} when {m:t=0}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate twice: each exponent comes down twice.</li><li>{m:frac(d^2y, dt^2)=9e^(3t)+2*4e^(-2t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You took {m:(-2)^2} as {m:-4}. A negative number squared is positive, so the second term is {m:2*4=8} and the total is {m:9+8=17}, not {m:9-8=1}.</li>
+        <li data-if="-1">You differentiated only once: {m:3-4=-1}. The second derivative squares each exponent, giving {m:9+8=17}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'=3e^(3t)-4e^(-2t)} and {m:y''=9e^(3t)+8e^(-2t)}, which is {m:9+8=17} at {m:t=0}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:m^2+4m+13=0} has roots {m:p plusminus q i} with {m:q>0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:m=frac(-b plusminus sqrt(b^2-4a c), 2a)}.</li><li>The discriminant is {m:16-52=-36}, and {m:sqrt(-36)=6i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You stopped at the square root, {m:sqrt(-36)=6i}. The formula then divides by {m:2a=2}: {m:frac(-4 plusminus 6i, 2)=-2 plusminus 3i}, so {m:q=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:m=frac(-4 plusminus 6i, 2)=-2 plusminus 3i}. So {m:p=-2} and {m:q=3}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:x=(A+B t)e^(2t)}, with {m:x=3} and {m:frac(dx, dt)=11} when {m:t=0}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule: {m:x'=(B+2A+2B t)e^(2t)}.</li><li>At {m:t=0}: {m:A=3} and {m:B+2A=11}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You took {m:x'(0)=B}, which leaves out the {m:2A} from differentiating the exponential. The product rule gives {m:B+2A=11}, so {m:B=11-6=5}, not 11.</li>
+        <li data-if="17">You added {m:2A=6} to 11 instead of taking it away. {m:B+6=11} gives {m:B=5}, not {m:11+6=17}.</li>
+      </ul>
+      <div class="solution"><p>{m:A=3}. {m:x'(0)=B+2A=B+6=11}, so {m:B=5}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Two equations become one</h2>
+    <p>Two tanks of water are joined by pipes. Let {m:x} be the kilograms of salt in the first tank and {m:y} the kilograms in the second, at time {m:t}. Salt flows both ways, so the rate at which {m:x} changes depends on how much salt is in each tank. Suppose {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y}. The first equation contains {m:y}, so it cannot be solved by itself. The second contains {m:x}, so neither can it. The two are <b>coupled</b>.</p>
+    <p>The way out is to turn two first-order equations into one second-order equation, using only differentiation and substitution.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y} with {m:b!=0}: (1) differentiate the first equation, giving {m:x''=a x'+b y'}. (2) Replace {m:y'} using the second equation. (3) Replace {m:y} using the first equation rearranged, {m:y=frac(x'-a x, b)}. The result is always {m:x''-(a+d)x'+(a d-b c)x=0}, a second-order equation with constant coefficients and zero on the right. Solve it by its auxiliary equation {m:m^2-(a+d)m+(a d-b c)=0}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: eliminating y</h3>
+      <p>Reduce {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y} to one equation for {m:x}.</p>
+      <ol class="steps">
+        <li>Differentiate the first equation: {m:x''=x'+2y'}.</li>
+        <li>Replace {m:y'} using the second equation: {m:x''=x'+2(3x+2y)=x'+6x+4y}.</li>
+        <li>The first equation gives {m:2y=x'-x}, so {m:4y=2x'-2x}.</li>
+        <li>Then {m:x''=x'+6x+2x'-2x=3x'+4x}, so {m:x''-3x'-4x=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: solving for x</h3>
+      <p>Solve {m:x''-3x'-4x=0}.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:m^2-3m-4=(m-4)(m+1)=0}, so {m:m=4} or {m:m=-1}.</li>
+        <li>The general solution is {m:x=A e^(4t)+B e^(-t)}, with two arbitrary constants.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: getting y back</h3>
+      <p>For the same system, with {m:x=A e^(4t)+B e^(-t)}, find {m:y}.</p>
+      <ol class="steps">
+        <li>Rearrange the first equation: {m:y=frac(x'-x, 2)}.</li>
+        <li>{m:x'=4A e^(4t)-B e^(-t)}, so {m:x'-x=3A e^(4t)-2B e^(-t)}.</li>
+        <li>So {m:y=frac(3, 2)A e^(4t)-B e^(-t)}. There are no new constants: {m:y} uses the same {m:A} and {m:B}.</li>
+        <li>Check with the second equation: {m:y'=6A e^(4t)+B e^(-t)}, and {m:3x+2y=3A e^(4t)+3B e^(-t)+3A e^(4t)-2B e^(-t)=6A e^(4t)+B e^(-t)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same result in general</h3>
+      <p>Show that the first worked example is an instance of {m:x''-(a+d)x'+(a d-b c)x=0}.</p>
+      <ol class="steps">
+        <li>Here {m:a=1}, {m:b=2}, {m:c=3} and {m:d=2}.</li>
+        <li>So {m:a+d=3} and {m:a d-b c=2-6=-4}.</li>
+        <li>The general result gives {m:x''-3x'-4x=0}, which is what the elimination gave.</li>
+        <li>So once you trust the general result you can write the second-order equation straight from the four numbers.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a second system</h3>
+      <p>Solve {m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=x+2y}.</p>
+      <ol class="steps">
+        <li>Here {m:a+d=4} and {m:a d-b c=4-1=3}, so {m:x''-4x'+3x=0}.</li>
+        <li>The auxiliary equation is {m:m^2-4m+3=(m-1)(m-3)=0}, so {m:x=A e^t+B e^(3t)}.</li>
+        <li>The first equation gives {m:y=x'-2x=(A e^t+3B e^(3t))-2(A e^t+B e^(3t))=-A e^t+B e^(3t)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: eliminating x instead</h3>
+      <p>For {m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=x+2y}, find the equation that {m:y} satisfies.</p>
+      <ol class="steps">
+        <li>Differentiate the second equation: {m:y''=x'+2y'}.</li>
+        <li>Replace {m:x'} with {m:2x+y}, and use {m:x=y'-2y} from the second equation: {m:y''=2(y'-2y)+y+2y'=4y'-3y}.</li>
+        <li>So {m:y''-4y'+3y=0}, the same auxiliary equation as for {m:x}. Both variables are made from the same exponentials.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when one equation has no y</h3>
+      <p>Solve {m:frac(dx, dt)=2x} and {m:frac(dy, dt)=3x+5y}.</p>
+      <ol class="steps">
+        <li>The first equation is {m:x'=2x}, so {m:b=0} and there is nothing to substitute. It gives {m:x=C e^(2t)} straight away.</li>
+        <li>Eliminate {m:x} instead. Differentiate the second equation: {m:y''=3x'+5y'=6x+5y'}. Since {m:3x=y'-5y}, {m:6x=2y'-10y}.</li>
+        <li>So {m:y''=7y'-10y}, which is {m:y''-7y'+10y=0}. Its roots are {m:2} and {m:5}, so {m:y=D e^(2t)+E e^(5t)}.</li>
+        <li>The roots {m:2} and {m:5} are again the roots of {m:m^2-(a+d)m+(a d-b c)}, with {m:a+d=7} and {m:a d-b c=10}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the general solution for {m:x} in {m:frac(dx, dt)=4x+y} and {m:frac(dy, dt)=2x+3y}.</p>
+      <ol class="steps">
+        <li>The second-order equation is {m:x''-7x'+10x=0}. Its auxiliary equation factorises as {m:(m-2)(m-n)}, where {m:n=}<span class="blank" data-answers="5">___</span>.</li>
+        <li>Then {m:x=A e^(2t)+B e^(n t)}. For {m:y=x'-4x}, the coefficient of {m:A e^(2t)} is {m:2-4=}<span class="blank" data-answers="-2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a+d=7} and {m:a d-b c=12-2=10}, so {m:m^2-7m+10=(m-2)(m-5)=0}. So {m:x=A e^(2t)+B e^(5t)} and {m:y=-2A e^(2t)+B e^(5t)}, because {m:5-4=1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two equations become one</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=5x+2y} and {m:frac(dy, dt)=x+4y}. Eliminating {m:y} gives {m:x''-p x'+q x=0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate the first equation and replace {m:y'} using the second.</li><li>The constant is {m:q=a d-b c}, with {m:a=5}, {m:b=2}, {m:c=1} and {m:d=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You used only {m:a d=5*4=20}. The constant is {m:a d-b c=20-2=18}, so {m:b c} must be taken away.</li>
+        <li data-if="22">You added {m:b c} to {m:a d}, which gives {m:20+2=22}. The elimination gives {m:a d-b c=20-2=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:x''=5x'+2y'=5x'+2(x+4y)}, and {m:2y=x'-5x}, so {m:x''=5x'+2x+4x'-20x=9x'-18x}. So {m:x''-9x'+18x=0} and {m:q=18}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=3x+2y} and {m:frac(dy, dt)=2x+6y}. Find the larger root of the auxiliary equation for {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2-(a+d)m+(a d-b c)=0}.</li><li>{m:a+d=9} and {m:a d-b c=18-4=14}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You gave each root the sign it has inside its bracket. {m:(m-2)(m-7)=0} means {m:m=2} or {m:m=7}. With the signs flipped the roots would be {m:-2} and {m:-7}, and the larger would be {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-9m+14=(m-2)(m-7)=0}, so {m:m=2} or {m:m=7}. The larger is 7.</p></div>
+    </div>
+    <div class="q" data-answers="-2, 5;5, -2;-2 or 5;5 or -2;-2 and 5;5 and -2" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=x+3y} and {m:frac(dy, dt)=4x+2y}. Find the roots of the auxiliary equation for {m:x}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>{m:a+d=3} and {m:a d-b c=2-12=-10}.</li><li>Solve {m:m^2-3m-10=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -5;-5, 2;2 or -5;-5 or 2;2 and -5;-5 and 2">Each root has the opposite sign to the number in its bracket. {m:(m+2)(m-5)=0} gives {m:m=-2} and {m:m=5}, not {m:2} and {m:-5}. Check {m:m=5}: {m:25-15-10=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-3m-10=(m+2)(m-5)=0}, so {m:m=-2} or {m:m=5}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=x+3y} and {m:frac(dy, dt)=4x+2y}. The solution for {m:x} is {m:x=A e^(5t)+B e^(-2t)}, and {m:y=frac(x'-x, 3)}. When {m:A=3}, find the coefficient of {m:e^(5t)} in {m:y}. Type only the number.</p>
+      <ol class="ladder"><li>The part of {m:x'} with {m:e^(5t)} is {m:5A e^(5t)}.</li><li>The coefficient is {m:frac(5A-A, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You used {m:x'} alone: {m:frac(15, 3)=5}. The formula is {m:y=frac(x'-x, 3)}, so {m:x} is subtracted first: {m:frac(15-3, 3)=4}.</li>
+        <li data-if="12">You left out the division by 3. The coefficient is {m:frac(15-3, 3)=4}, not {m:15-3=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:x'} has {m:15e^(5t)} and {m:x} has {m:3e^(5t)}. So the coefficient is {m:frac(15-3, 3)=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:frac(dx, dt)=3x+y} and {m:frac(dy, dt)=2x+4y}. Which equation does {m:x} satisfy?</p>
+      <ul class="options">
+        <li data-correct>{m:x''-7x'+10x=0}</li>
+        <li data-why="The constant term is ad minus bc, which is 12 minus 2, so 10, and it keeps its plus sign in the equation. A minus sign would only be right if ad minus bc were minus 10.">{m:x''-7x'-10x=0}</li>
+        <li data-why="That adds bc to ad, giving 12 plus 2. The constant term is ad minus bc, which is 12 minus 2.">{m:x''-7x'+14x=0}</li>
+      </ul>
+      <ol class="ladder"><li>Use {m:x''-(a+d)x'+(a d-b c)x=0}.</li><li>{m:a+d=7}.</li></ol>
+      <div class="solution"><p>{m:a+d=3+4=7} and {m:a d-b c=12-2=10}, so {m:x''-7x'+10x=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The first equation of a system is {m:frac(dx, dt)=4x-2y}. Which gives {m:y} in terms of {m:x} and {m:x'}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=frac(4x-x', 2)}</li>
+        <li data-why="The y term is minus 2y, so rearranging gives minus 2y equals x prime minus 4x. Dividing by minus 2 changes both signs, so the numerator is 4x minus x prime, not x prime minus 4x.">{m:y=frac(x'-4x, 2)}</li>
+        <li data-why="The term 4x must move to the other side with its sign changed. The 4x is subtracted from x prime, so it cannot appear with a plus sign.">{m:y=frac(x'+4x, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Move {m:4x} to the left and {m:x'} to the right.</li><li>Divide by the coefficient of {m:y}, which is {m:-2}.</li></ol>
+      <div class="solution"><p>{m:-2y=x'-4x}, so {m:y=frac(x'-4x, -2)=frac(4x-x', 2)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Finding the other variable and the constants</h2>
+    <p>Once you have {m:x} you do not solve a second equation for {m:y}. You rearrange the first equation, {m:y=frac(x'-a x, b)}, so {m:y} is built from the same {m:A} and {m:B} as {m:x}. A second solve would bring in two new constants that the system does not allow, because the two functions have to fit the equations together.</p>
+    <p>The starting values give two equations for the two constants. Two pieces of information are available: {m:x(0)}, and {m:y(0)} (found from the formula for {m:y}). You can also use the equations themselves at {m:t=0}: {m:x'(0)=a x(0)+b y(0)}, so the slope of {m:x} at the start is not zero in general.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find {m:A} and {m:B} from {m:x(0)} and {m:y(0)}: write {m:x(0)} in terms of {m:A} and {m:B}, then either write {m:y(0)} from the formula for {m:y}, or use {m:x'(0)=a x(0)+b y(0)} and the derivative of {m:x}. Solve the two equations. Then write both {m:x} and {m:y} with the constants in place, and check one of the original equations.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using x and y at the start</h3>
+      <p>{m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y} with {m:x=3} and {m:y=2} when {m:t=0}. From before, {m:x=A e^(4t)+B e^(-t)} and {m:y=frac(3, 2)A e^(4t)-B e^(-t)}.</p>
+      <ol class="steps">
+        <li>At {m:t=0}: {m:A+B=3} and {m:frac(3, 2)A-B=2}.</li>
+        <li>Add the two equations: {m:frac(5, 2)A=5}, so {m:A=2}, and then {m:B=1}.</li>
+        <li>So {m:x=2e^(4t)+e^(-t)} and {m:y=3e^(4t)-e^(-t)}. Check {m:y(0)=3-1=2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the slope instead</h3>
+      <p>Find {m:A} and {m:B} again for the same system and starting values, without the formula for {m:y}.</p>
+      <ol class="steps">
+        <li>The first equation at {m:t=0} gives {m:x'(0)=1*3+2*2=7}.</li>
+        <li>Differentiating {m:x}: {m:x'(0)=4A-B}. So {m:4A-B=7}, and {m:A+B=3}.</li>
+        <li>Add: {m:5A=10}, so {m:A=2} and {m:B=1}, as before.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a value of x</h3>
+      <p>For the same system, find {m:x} when {m:t=1}, to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:x=2e^4+e^(-1)}.</li>
+        <li>{m:e^4=54.598} and {m:e^(-1)=0.368}, so {m:x=109.196+0.368=109.564}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting on one exponential</h3>
+      <p>The same system, but {m:x=2} and {m:y=3} when {m:t=0}.</p>
+      <ol class="steps">
+        <li>{m:A+B=2} and {m:frac(3, 2)A-B=3}. Add: {m:frac(5, 2)A=5}, so {m:A=2} and {m:B=0}.</li>
+        <li>So {m:x=2e^(4t)} and {m:y=3e^(4t)}: only one exponential, and {m:y=frac(3, 2)x} at every time.</li>
+        <li>A start on one of these special lines stays on it.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a second system</h3>
+      <p>{m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=x+2y} with {m:x=4} and {m:y=2} when {m:t=0}. From before, {m:x=A e^t+B e^(3t)} and {m:y=-A e^t+B e^(3t)}.</p>
+      <ol class="steps">
+        <li>{m:A+B=4} and {m:-A+B=2}. Add: {m:2B=6}, so {m:B=3} and {m:A=1}.</li>
+        <li>So {m:x=e^t+3e^(3t)} and {m:y=-e^t+3e^(3t)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking with the other equation</h3>
+      <p>Check the last answer in {m:frac(dy, dt)=x+2y} at {m:t=0}.</p>
+      <ol class="steps">
+        <li>{m:y'=-e^t+9e^(3t)}, so {m:y'(0)=-1+9=8}.</li>
+        <li>{m:x(0)+2y(0)=4+2*2=8}. The two agree, so the constants are right.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=x+2y} with {m:x=5} and {m:y=1} when {m:t=0}. Find {m:B}.</p>
+      <ol class="steps">
+        <li>Using the first equation at {m:t=0}: {m:x'(0)=2*5+1=}<span class="blank" data-answers="11">___</span>.</li>
+        <li>{m:x=A e^t+B e^(3t)} gives {m:A+B=5} and {m:A+3B=11}. Subtract: {m:2B=6}, so {m:B=}<span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:A+B=5} and {m:A+3B=11}, so {m:2B=6}, {m:B=3} and {m:A=2}. Check {m:y(0)=-A+B=1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding the other variable and the constants</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-2x+3y}, with {m:x=1} and {m:y=3} when {m:t=0}. The solution for {m:x} is {m:x=A e^t+B e^(2t)}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>The first equation gives {m:x'(0)=y(0)}.</li><li>{m:A+B=1} and {m:A+2B=x'(0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You took {m:x'(0)=0}, as if nothing was moving at the start. The first equation gives {m:x'(0)=y(0)=3}. Then {m:A+2B=3} and {m:A+B=1} give {m:B=2}, not {m:B=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:x'(0)=y(0)=3}. {m:A+B=1} and {m:A+2B=3}. Subtract: {m:B=2}, and {m:A=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="12.06;12.060" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-2x+3y}, with {m:x=1} and {m:y=3} when {m:t=0}. The solution is {m:x=-e^t+2e^(2t)}. Find {m:x} when {m:t=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Put {m:t=1} into {m:x=-e^t+2e^(2t)}.</li><li>{m:e=2.718} and {m:e^2=7.389}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14.778">You left out the {m:-e^t} term, so {m:x=2e^2=14.778}. The full value is {m:-2.718+14.778=12.060}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=-e+2e^2=-2.718+14.778=12.060}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=x+3y} and {m:frac(dy, dt)=4x+2y}. The solution is {m:x=A e^(5t)+B e^(-2t)} and {m:y=frac(4, 3)A e^(5t)-B e^(-2t)}. Given {m:x=4} and {m:y=3} when {m:t=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>At {m:t=0}: {m:A+B=4}.</li><li>And {m:frac(4, 3)A-B=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13/5">You left out the division by 3 in the formula for {m:y}, so you solved {m:4A-B=3} with {m:A+B=4}, giving {m:B=frac(13, 5)}. The coefficient is {m:frac(4, 3)}, and {m:frac(4, 3)A-B=3} gives {m:A=3} and {m:B=1}.</li>
+      </ul>
+      <div class="solution"><p>Add {m:A+B=4} and {m:frac(4, 3)A-B=3}: {m:frac(7, 3)A=7}, so {m:A=3} and {m:B=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=5x-2y} and {m:frac(dy, dt)=3x+y}, with {m:x=2} and {m:y=7} when {m:t=0}. Find {m:frac(dx, dt)} when {m:t=0}. Type only the number.</p>
+      <ol class="ladder"><li>The first equation holds at every time, including {m:t=0}.</li><li>Put {m:x=2} and {m:y=7} into {m:5x-2y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That is {m:frac(dy, dt)} at the start: {m:3*2+7=13}. The question asks for {m:frac(dx, dt)}, which comes from the first equation: {m:5*2-2*7=-4}.</li>
+        <li data-if="24">You gave the {m:-2y} term the wrong sign, which gives {m:10+14=24}. The term is {m:-2*7=-14}, so the value is {m:10-14=-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dx, dt)=5*2-2*7=10-14=-4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=3x}. The solution is {m:x=A e^(3t)+B e^(-t)} and {m:y=A e^(3t)-3B e^(-t)}. Given {m:x(0)=p} and {m:y(0)=q}, which pair of equations gives {m:A} and {m:B}?</p>
+      <ul class="options">
+        <li data-correct>{m:A+B=p and A-3B=q}</li>
+        <li data-why="The formula for y has minus 3B in it, so at t equals 0 the value of y is A minus 3B. The sign of the second term must be kept.">{m:A+B=p and A+3B=q}</li>
+        <li data-why="That is the slope of x at the start, not the value of y. The value of y at the start comes from the formula for y, which is A minus 3B.">{m:A+B=p and 3A-B=q}</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=0} into both formulas.</li><li>{m:e^0=1}.</li></ol>
+      <div class="solution"><p>{m:x(0)=A+B} and {m:y(0)=A-3B}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does {m:y} need no new arbitrary constants once {m:x} is known?</p>
+      <ul class="options">
+        <li data-correct>It is found from {m:x} by rearranging the first equation, so every number in it is fixed by the same {m:A} and {m:B}</li>
+        <li data-why="The multiple is not the same at every time. With two different exponentials in x, y has a different multiple of each, so y is not just a constant multiple of x.">Because y is always a constant multiple of x</li>
+        <li data-why="Both starting values are needed. They are the two facts from which A and B are found, so y matters from the very start.">Because the starting value of y is not needed</li>
+      </ul>
+      <ol class="ladder"><li>How many constants can a pair of first-order equations have?</li><li>What does the first equation say about {m:y}?</li></ol>
+      <div class="solution"><p>Two first-order equations allow two constants in total. They are in {m:x}, and {m:y} is found from {m:x}.</p></div>
+    </div>
+    <div class="q" data-answers="-e^(2t)+2e^(3t);2e^(3t)-e^(2t);2e^(3t)-1e^(2t);-1e^(2t)+2e^(3t)" data-mode="exact">
+      <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-6x+5y}, with {m:x=1} and {m:y=4} when {m:t=0}. The solution for {m:x} has the form {m:x=A e^(2t)+B e^(3t)}. Type {m:x} as a function of {m:t}, like <span class="typed">3e^(2t)-e^t</span>.</p>
+      <ol class="ladder"><li>The first equation gives {m:x'(0)=y(0)=4}.</li><li>{m:A+B=1} and {m:2A+3B=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3e^(2t)-2e^(3t);-2e^(3t)+3e^(2t)">You took {m:x'(0)=0}. That gives {m:A+B=1} and {m:2A+3B=0}, so {m:x=3e^(2t)-2e^(3t)}. The first equation gives {m:x'(0)=y(0)=4}, so {m:2A+3B=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=1} and {m:2A+3B=4}. Subtract twice the first: {m:B=2}, and {m:A=-1}. So {m:x=-e^(2t)+2e^(3t)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Repeated roots and complex roots</h2>
+    <p>The second-order equation {m:x''-(a+d)x'+(a d-b c)x=0} has an auxiliary equation that can have two real roots, a repeated root or a complex pair, exactly as in the topic on the auxiliary equation. Which one you get depends on the discriminant {m:(a+d)^2-4(a d-b c)}, which simplifies to {m:(a-d)^2+4b c}.</p>
+    <p>For the second variable the rule does not change: {m:y=frac(x'-a x, b)}. With a repeated root you need the product rule, and with a complex pair you need the derivative of a cosine and a sine, so the working is longer but no new idea is needed.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the discriminant of {m:m^2-(a+d)m+(a d-b c)=0} decides the form. Positive: {m:x=A e^(m_1 t)+B e^(m_2 t)}. Zero: {m:x=(A+B t)e^(m t)}. Negative, with roots {m:p plusminus q i}: {m:x=e^(p t)(A cos q t+B sin q t)}, an oscillation of period {m:frac(2 pi, q)} whose size is multiplied by {m:e^(p t)}. In every case {m:y} comes from {m:y=frac(x'-a x, b)}, with the same constants.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: complex roots</h3>
+      <p>Solve {m:frac(dx, dt)=-x+2y} and {m:frac(dy, dt)=-2x-y} for {m:x}.</p>
+      <ol class="steps">
+        <li>{m:a+d=-2} and {m:a d-b c=1-(2)(-2)=5}, so {m:x''+2x'+5x=0}.</li>
+        <li>The auxiliary equation {m:m^2+2m+5=0} has roots {m:m=frac(-2 plusminus sqrt(4-20), 2)=-1 plusminus 2i}.</li>
+        <li>So {m:x=e^(-t)(A cos 2t+B sin 2t)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: y for complex roots</h3>
+      <p>For the same system, find {m:y}.</p>
+      <ol class="steps">
+        <li>The first equation gives {m:y=frac(x'+x, 2)}.</li>
+        <li>Differentiating gives {m:x'=e^(-t)(P cos 2t+Q sin 2t)}, where {m:P=-A+2B} and {m:Q=-B-2A}.</li>
+        <li>Adding {m:x} adds {m:A} to {m:P} and {m:B} to {m:Q}: {m:x'+x=e^(-t)(2B cos 2t-2A sin 2t)}.</li>
+        <li>So {m:y=e^(-t)(B cos 2t-A sin 2t)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting values</h3>
+      <p>Find the constants for the same system when {m:x=4} and {m:y=3} at {m:t=0}.</p>
+      <ol class="steps">
+        <li>{m:x(0)=A=4} and {m:y(0)=B=3}.</li>
+        <li>So {m:x=e^(-t)(4cos 2t+3 sin 2t)} and {m:y=e^(-t)(3cos 2t-4 sin 2t)}.</li>
+        <li>Check with {m:frac(dy, dt)=-2x-y} at {m:t=0}: {m:y'(0)=-3-8=-11}, and {m:-2*4-3=-11}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no real part</h3>
+      <p>Solve {m:frac(dx, dt)=-9y} and {m:frac(dy, dt)=x}.</p>
+      <ol class="steps">
+        <li>{m:a+d=0} and {m:a d-b c=0+9=9}, so {m:x''+9x=0}. The roots are {m:plusminus 3i}.</li>
+        <li>{m:x=A cos 3t+B sin 3t}. Since {m:y=frac(x', -9)}, {m:y=frac(A sin 3t-B cos 3t, 3)}.</li>
+        <li>There is no factor {m:e^(p t)}, so both functions oscillate for ever with swings that never grow or shrink, and the period is {m:frac(2 pi, 3)}. The swings of {m:y} are a third the size of those of {m:x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated root</h3>
+      <p>Solve {m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=-x+4y}.</p>
+      <ol class="steps">
+        <li>{m:a+d=6} and {m:a d-b c=8+1=9}, so {m:x''-6x'+9x=0}.</li>
+        <li>{m:m^2-6m+9=(m-3)^2=0}, so {m:m=3} is repeated and {m:x=(A+B t)e^(3t)}.</li>
+        <li>{m:x'=(3A+B+3B t)e^(3t)} and {m:y=x'-2x=(A+B+B t)e^(3t)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting values for a repeated root</h3>
+      <p>Find the constants for the same system when {m:x=2} and {m:y=5} at {m:t=0}.</p>
+      <ol class="steps">
+        <li>{m:x(0)=A=2} and {m:y(0)=A+B=5}, so {m:B=3}.</li>
+        <li>So {m:x=(2+3t)e^(3t)} and {m:y=(5+3t)e^(3t)}.</li>
+        <li>Check with {m:x'(0)=2x+y=9}: {m:x'(0)=3A+B=6+3=9}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which case is it?</h3>
+      <p>Decide the form of the solution for {m:frac(dx, dt)=x+y} and {m:frac(dy, dt)=-2x+3y}.</p>
+      <ol class="steps">
+        <li>{m:a+d=4} and {m:a d-b c=3+2=5}, so the auxiliary equation is {m:m^2-4m+5=0}.</li>
+        <li>The discriminant is {m:16-20=-4}, which is negative, so the roots are a complex pair: {m:m=2 plusminus i}.</li>
+        <li>So {m:x=e^(2t)(A cos t+B sin t)}: an oscillation that grows, because the real part is positive.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the roots of the auxiliary equation for {m:frac(dx, dt)=2x-5y} and {m:frac(dy, dt)=x}.</p>
+      <ol class="steps">
+        <li>{m:a+d=2} and {m:a d-b c=0+5=5}, so {m:m^2-2m+5=0}. The roots are {m:p plusminus n i}, where {m:p=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>The discriminant is {m:4-20=-16}, so {m:sqrt(-16)=4i} and {m:n=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:m=frac(2 plusminus 4i, 2)=1 plusminus 2i}. So {m:x=e^t(A cos 2t+B sin 2t)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: repeated roots and complex roots</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=x-4y} and {m:frac(dy, dt)=2x+5y}. The roots of the auxiliary equation for {m:x} are {m:p plusminus q i} with {m:q>0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:a+d=6} and {m:a d-b c=5+8=13}, so {m:m^2-6m+13=0}.</li><li>The discriminant is {m:36-52=-16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You stopped at {m:sqrt(-16)=4i}. The formula divides by {m:2a=2}: {m:frac(6 plusminus 4i, 2)=3 plusminus 2i}, so {m:q=2}, not 4.</li>
+      </ul>
+      <div class="solution"><p>{m:m=frac(6 plusminus sqrt(-16), 2)=3 plusminus 2i}, so {m:q=2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=x-4y} and {m:frac(dy, dt)=2x+5y}. Find the real part {m:p} of the roots of the auxiliary equation for {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>The roots are {m:frac(6 plusminus 4i, 2)}.</li><li>The real part is the part without {m:i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You took the real part to be {m:a+d=6}. It is half of that, because the formula divides by 2: {m:frac(6 plusminus 4i, 2)=3 plusminus 2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:m=frac(6 plusminus 4i, 2)=3 plusminus 2i}, so {m:p=3}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=3x+y} and {m:frac(dy, dt)=-x+5y}. The auxiliary equation for {m:x} has a repeated root. Find it. Type only the number.</p>
+      <ol class="ladder"><li>{m:a+d=8} and {m:a d-b c=15+1=16}.</li><li>{m:m^2-8m+16} is a perfect square.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You gave the root the sign it has inside the bracket, which gives {m:m=-4}. But {m:m^2-8m+16=(m-4)^2=0} means {m:m-4=0}, so {m:m=4}. Check: {m:16-32+16=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-8m+16=(m-4)^2=0}, so {m:m=4}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=3x+y} and {m:frac(dy, dt)=-x+5y}. The solution is {m:x=(A+B t)e^(4t)} and {m:y=(A+B+B t)e^(4t)}. Given {m:x=3} and {m:y=2} when {m:t=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x(0)=A}.</li><li>{m:y(0)=A+B}, not just {m:B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took {m:y(0)=B}. In this solution {m:y(0)=A+B}, so {m:3+B=2} and {m:B=-1}, not 2.</li>
+      </ul>
+      <div class="solution"><p>{m:A=3}. {m:y(0)=A+B=3+B=2}, so {m:B=-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:frac(dx, dt)=x-3y} and {m:frac(dy, dt)=3x+y}. What does {m:x} do as {m:t} increases?</p>
+      <ul class="options">
+        <li data-correct>It oscillates, and the size of the swings grows</li>
+        <li data-why="The real part of the roots is plus 1, which is positive, so the factor e to the t grows. A shrinking oscillation needs a negative real part.">It oscillates, and the size of the swings shrinks</li>
+        <li data-why="A steady value needs real roots that are negative. These roots are complex, so x swings up and down, and the real part makes the swings larger.">It settles to a steady value</li>
+      </ul>
+      <ol class="ladder"><li>{m:a+d=2} and {m:a d-b c=1+9=10}.</li><li>The roots are {m:p plusminus q i}. Look at the sign of {m:p}.</li></ol>
+      <div class="solution"><p>{m:m^2-2m+10=0} gives {m:m=1 plusminus 3i}. The real part is positive, so the oscillation grows.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:frac(dx, dt)=x-4y} and {m:frac(dy, dt)=2x+5y}. The solution is {m:x=e^(3t)(A cos 2t+B sin 2t)}, and {m:y=e^(3t)(P cos 2t+Q sin 2t)}. Which gives {m:P} and {m:Q}?</p>
+      <ul class="options">
+        <li data-correct>{m:P=-frac(A+B, 2)} and {m:Q=frac(A-B, 2)}</li>
+        <li data-why="The formula divides by b, which is minus 4, so the sign must be kept. Without the minus sign, P would be plus (A+B)/2 and Q would be plus (B-A)/2, with every sign wrong.">{m:P=frac(A+B, 2)} and {m:Q=frac(B-A, 2)}</li>
+        <li data-why="The sine bracket is B minus A, and the minus sign from dividing by minus 4 applies to it too. That makes Q equal to minus (B-A)/2, which is (A-B)/2, not (B-A)/2.">{m:P=-frac(A+B, 2)} and {m:Q=frac(B-A, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:y=frac(x'-x, -4)}.</li><li>{m:x'=e^(3t)((3A+2B)cos 2t+(3B-2A)sin 2t)}.</li></ol>
+      <div class="solution"><p>{m:x'-x} has cosine coefficient {m:2A+2B} and sine coefficient {m:2B-2A}. Dividing by {m:-4} gives {m:P=-frac(A+B, 2)} and {m:Q=-frac(B-A, 2)=frac(A-B, 2)}, the first option.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Constant terms and equilibrium</h2>
+    <p>A constant on the right of an equation, such as a steady supply pumped into a tank, makes the system <b>forced</b>. The elimination is the same, but the second-order equation now has a non-zero right-hand side, so you need a particular integral as well as a complementary function, exactly as in the last topic.</p>
+    <p>When the forcing is constant there is a short cut for the particular integral. At an <b>equilibrium</b> both rates are zero, so the pair of values can be found by setting both right-hand sides to zero and solving. Those values are the constant particular integrals of {m:x} and {m:y}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with a constant added to a system, (1) eliminate as before, getting {m:x''-(a+d)x'+(a d-b c)x=} a constant. (2) The complementary function comes from the same auxiliary equation as without the constant. (3) The particular integral is the equilibrium value of {m:x}, found by setting both rates to zero. (4) Get {m:y} from the first equation, and use the starting values on the whole solution.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: eliminating with a constant</h3>
+      <p>Two tanks, with salt pumped steadily into the first: {m:frac(dx, dt)=-3x+y+10} and {m:frac(dy, dt)=2x-2y}. Find the equation for {m:x}.</p>
+      <ol class="steps">
+        <li>Rearrange the first equation: {m:y=x'+3x-10}.</li>
+        <li>Differentiate the first equation. The constant 10 differentiates to zero: {m:x''=-3x'+y'=-3x'+2x-2y}.</li>
+        <li>Replace {m:y}: {m:x''=-3x'+2x-2(x'+3x-10)=-5x'-4x+20}.</li>
+        <li>So {m:x''+5x'+4x=20}. The constant 10 has become 20.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: solving it</h3>
+      <p>Solve {m:x''+5x'+4x=20} and find {m:y}.</p>
+      <ol class="steps">
+        <li>The auxiliary equation is {m:m^2+5m+4=(m+1)(m+4)=0}, so {m:y_c=A e^(-t)+B e^(-4t)}.</li>
+        <li>Try {m:x=k}. Then {m:4k=20}, so {m:k=5}.</li>
+        <li>So {m:x=A e^(-t)+B e^(-4t)+5}. Then {m:y=x'+3x-10=2A e^(-t)-B e^(-4t)+5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting values</h3>
+      <p>The tanks start with {m:x=8} and {m:y=5}. Find the solution.</p>
+      <ol class="steps">
+        <li>{m:x(0)=A+B+5=8} gives {m:A+B=3}. {m:y(0)=2A-B+5=5} gives {m:2A-B=0}.</li>
+        <li>Add: {m:3A=3}, so {m:A=1} and {m:B=2}.</li>
+        <li>So {m:x=e^(-t)+2e^(-4t)+5} and {m:y=2e^(-t)-2e^(-4t)+5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the equilibrium</h3>
+      <p>Find the equilibrium of the same system, without solving anything.</p>
+      <ol class="steps">
+        <li>Set both rates to zero: {m:-3x+y+10=0} and {m:2x-2y=0}.</li>
+        <li>The second gives {m:y=x}. Then {m:-2x+10=0}, so {m:x=5} and {m:y=5}.</li>
+        <li>These are the constant parts of the solution, {m:5} and {m:5}. Both tanks settle at 5 kg.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: moving the equilibrium to zero</h3>
+      <p>Show that {m:u=x-5} and {m:v=y-5} satisfy a system with no constant.</p>
+      <ol class="steps">
+        <li>{m:u'=x'=-3(u+5)+(v+5)+10=-3u+v}.</li>
+        <li>{m:v'=y'=2(u+5)-2(v+5)=2u-2v}.</li>
+        <li>So {m:u'=-3u+v} and {m:v'=2u-2v}: the system without the constant. Measuring from the equilibrium removes the forcing.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential on the right</h3>
+      <p>Find the general solution for {m:x} in {m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=x+2y+16e^(-t)}.</p>
+      <ol class="steps">
+        <li>The first equation gives {m:y=x'-2x}. Differentiate it: {m:x''=2x'+y'=2x'+x+2y+16e^(-t)}.</li>
+        <li>Replace {m:y}: {m:x''=2x'+x+2x'-4x+16e^(-t)}, so {m:x''-4x'+3x=16e^(-t)}.</li>
+        <li>The CF is {m:A e^t+B e^(3t)}. Try {m:x=k e^(-t)}: {m:k(1+4+3)=16}, so {m:k=2}.</li>
+        <li>So {m:x=A e^t+B e^(3t)+2e^(-t)}, and {m:y=x'-2x=-A e^t+B e^(3t)-6e^(-t)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the equilibrium of {m:frac(dx, dt)=-4x+2y+12} and {m:frac(dy, dt)=2x-4y}.</p>
+      <ol class="steps">
+        <li>Set the second rate to zero: {m:2x-4y=0}, so {m:x=2y}.</li>
+        <li>Put this into the first: {m:-4(2y)+2y+12=0}, so {m:-6y+12=0} and {m:y=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>Then {m:x=2y=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:-8y+2y+12=0} gives {m:y=2}. Then {m:x=4}. Check the second equation: {m:2*4-4*2=0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: constant terms and equilibrium</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-2x+y+9} and {m:frac(dy, dt)=x-2y}. Find the value of {m:x} at the equilibrium. Type only the number.</p>
+      <ol class="ladder"><li>Set both rates to zero.</li><li>The second equation gives {m:x=2y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the value of {m:y} instead. The second equation gives {m:x=2y}, and the first becomes {m:-4y+y+9=0}, so {m:y=3}. The value of {m:x} is {m:2*3=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-2y=0} gives {m:x=2y}. Then {m:-4y+y+9=0}, so {m:y=3} and {m:x=6}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-2x+y+9} and {m:frac(dy, dt)=x-2y}. Eliminating {m:y} gives {m:x''+4x'+3x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The first equation gives {m:y=x'+2x-9}.</li><li>Differentiate the first equation and replace {m:y'} and then {m:y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You kept the constant 9 as it is. The elimination multiplies the constant in {m:y=x'+2x-9} by {m:-2}: {m:x''=-2x'+x-2y} gives {m:+18}, so {m:k=18}, not 9.</li>
+      </ul>
+      <div class="solution"><p>{m:x''=-2x'+y'=-2x'+x-2y=-2x'+x-2(x'+2x-9)=-4x'-3x+18}. So {m:k=18}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-2x+y+9} and {m:frac(dy, dt)=x-2y}. The solution is {m:x=A e^(-t)+B e^(-3t)+6} and {m:y=A e^(-t)-B e^(-3t)+3}. Given {m:x=12} and {m:y=7} when {m:t=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>At {m:t=0}: {m:A+B+6=12}.</li><li>And {m:A-B+3=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/2">You left out the constants 6 and 3. That gives {m:A+B=12} and {m:A-B=7}, so {m:B=frac(5, 2)}. The constants belong to the solution, so {m:A+B=6} and {m:A-B=4}, giving {m:B=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=6} and {m:A-B=4}. Subtract: {m:2B=2}, so {m:B=1} and {m:A=5}.</p></div>
+    </div>
+    <div class="q" data-answers="7.889" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-2x+y+9} and {m:frac(dy, dt)=x-2y}. The solution is {m:x=5e^(-t)+e^(-3t)+6}. Find {m:x} when {m:t=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:e^(-1)=0.3679} and {m:e^(-3)=0.0498}.</li><li>Do not forget the constant.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.889">You left out the constant 6, which is the particular integral. {m:5e^(-1)+e^(-3)=1.889}, and the full value is {m:1.889+6=7.889}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=5*0.3679+0.0498+6=1.8394+0.0498+6=7.889}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:frac(dx, dt)=-2x+y+9} and {m:frac(dy, dt)=x-2y}. The equilibrium is {m:x=6}, {m:y=3}. Which system do {m:u=x-6} and {m:v=y-3} satisfy?</p>
+      <ul class="options">
+        <li data-correct>{m:u'=-2u+v and v'=u-2v}</li>
+        <li data-why="The constant 9 is removed by the shift, because 6 and 3 are exactly the equilibrium. Substituting x equals u plus 6 and y equals v plus 3 makes the constants add to zero.">{m:u'=-2u+v+9 and v'=u-2v}</li>
+        <li data-why="The leftover constants would be minus 12 plus 3 plus 9, which is zero. A non-zero leftover would mean 6 and 3 were not the equilibrium, but they are.">{m:u'=-2u+v-3 and v'=u-2v}</li>
+      </ul>
+      <ol class="ladder"><li>{m:u'=x'}, and {m:x=u+6}, {m:y=v+3}.</li><li>Collect the constants.</li></ol>
+      <div class="solution"><p>{m:u'=-2(u+6)+(v+3)+9=-2u+v}, and {m:v'=(u+6)-2(v+3)=u-2v}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:frac(dx, dt)=-2x+y+9} and {m:frac(dy, dt)=x-2y}. Both complementary exponentials are {m:e^(-t)} and {m:e^(-3t)}. What do {m:x} and {m:y} tend to as {m:t} grows?</p>
+      <ul class="options">
+        <li data-correct>{m:x} tends to 6 and {m:y} tends to 3</li>
+        <li data-why="The exponentials e to the minus t and e to the minus 3t do tend to zero, but the particular integral does not. It is the constant that is left behind, and it is the equilibrium.">Both tend to 0</li>
+        <li data-why="The starting values only fix the constants A and B. As t grows, the exponentials die away, and the values that remain are the equilibrium values.">{m:x} tends to its starting value and {m:y} tends to its starting value</li>
+      </ul>
+      <ol class="ladder"><li>What happens to {m:e^(-t)} as {m:t} grows?</li><li>What is left of {m:x=A e^(-t)+B e^(-3t)+6}?</li></ol>
+      <div class="solution"><p>The exponentials tend to 0, so {m:x} tends to 6 and {m:y} tends to 3, the equilibrium.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Long-term behaviour and contexts</h2>
+    <p>The roots decide the long-term behaviour. A real root {m:m} contributes {m:e^(m t)}, which dies away if {m:m} is negative and grows if {m:m} is positive. A complex pair {m:p plusminus q i} contributes {m:e^(p t)} times an oscillation of period {m:frac(2 pi, q)}. So the real part {m:p} says whether the swings shrink or grow, and {m:q} says how fast they swing.</p>
+    <p>When one root is bigger than the other, the bigger exponential wins in the end. For large {m:t} both {m:x} and {m:y} are dominated by it, so the ratio {m:frac(y, x)} settles to a fixed number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> read the roots. Both real and negative: the solution dies away to the equilibrium (or to zero if there is none). A positive real root: the solution grows, unless the starting values remove that exponential, and {m:frac(y, x)} tends to {m:frac(m-a, b)} for the largest root {m:m}. Complex with negative real part: swings that shrink. Complex with positive real part: swings that grow. Real part zero: steady swings of the same size, with period {m:frac(2 pi, q)}. Then say what it means in the context.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the roots to the story</h3>
+      <p>Say what happens in the long run for each set of roots of an unforced system.</p>
+      <ol class="steps">
+        <li>Roots {m:-1} and {m:-4}: both exponentials die away, so {m:x} and {m:y} tend to 0.</li>
+        <li>Roots {m:3} and {m:-2}: {m:e^(3t)} grows without limit, so {m:x} and {m:y} grow, unless the starting values make the coefficient of {m:e^(3t)} zero.</li>
+        <li>Roots {m:-1 plusminus 2i}: the swings shrink like {m:e^(-t)}, with period {m:frac(2 pi, 2)=pi}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the ratio in the long run</h3>
+      <p>For {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y}, with {m:x=A e^(4t)+B e^(-t)} and {m:y=frac(3, 2)A e^(4t)-B e^(-t)}, find what {m:frac(y, x)} tends to as {m:t} grows, when {m:A} is not zero.</p>
+      <ol class="steps">
+        <li>For large {m:t}, {m:e^(-t)} is tiny compared with {m:e^(4t)}, so {m:x} is close to {m:A e^(4t)} and {m:y} is close to {m:frac(3, 2)A e^(4t)}.</li>
+        <li>So {m:frac(y, x)} tends to {m:frac(3, 2)}.</li>
+        <li>This is {m:frac(m-a, b)=frac(4-1, 2)} for the largest root {m:m=4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: predator and prey</h3>
+      <p>Near its equilibrium, a model of prey {m:x} and predators {m:y} (both measured from the equilibrium, in hundreds) is {m:frac(dx, dt)=-4y} and {m:frac(dy, dt)=x}. Describe the populations when {m:x=3} and {m:y=0} at {m:t=0}.</p>
+      <ol class="steps">
+        <li>{m:a+d=0} and {m:a d-b c=4}, so {m:x''+4x=0}, with roots {m:plusminus 2i}, and {m:x=A cos 2t+B sin 2t}.</li>
+        <li>{m:y=frac(x', -4)=frac(A sin 2t-B cos 2t, 2)}. With {m:x(0)=3} and {m:y(0)=0}: {m:A=3} and {m:B=0}.</li>
+        <li>So {m:x=3cos 2t} and {m:y=frac(3, 2)sin 2t}. Both oscillate for ever with period {m:frac(2 pi, 2)=pi}.</li>
+        <li>Prey is highest when predators are at their equilibrium level, and predators peak a quarter of a period later, when prey has fallen back to its equilibrium. The populations chase each other round a cycle.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tanks that only trade salt</h3>
+      <p>Two tanks pass salt back and forth and lose none: {m:frac(dx, dt)=-x+2y} and {m:frac(dy, dt)=x-2y}, with {m:x=6} and {m:y=0} at {m:t=0}. What do {m:x} and {m:y} tend to?</p>
+      <ol class="steps">
+        <li>{m:a+d=-3} and {m:a d-b c=2-2=0}, so {m:x''+3x'=0} and the roots are {m:0} and {m:-3}. The root {m:0} gives a constant, so {m:x} does not die away to zero.</li>
+        <li>Adding the equations gives {m:frac(d(x+y), dt)=0}, so {m:x+y=6} always.</li>
+        <li>The other root, {m:-3}, dies away. At the end {m:x'=0}, so {m:-x+2y=0} and {m:x=2y}. With {m:x+y=6}: {m:y=2} and {m:x=4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when are they equal?</h3>
+      <p>For {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y}, with {m:x=2e^(4t)+e^(-t)} and {m:y=3e^(4t)-e^(-t)}, find when {m:x=y}.</p>
+      <ol class="steps">
+        <li>{m:2e^(4t)+e^(-t)=3e^(4t)-e^(-t)} gives {m:2e^(-t)=e^(4t)}.</li>
+        <li>So {m:e^(5t)=2} and {m:t=frac(ln 2, 5)=0.139} to 3 decimal places.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the model stops making sense</h3>
+      <p>The equations {m:frac(dx, dt)=y} and {m:frac(dy, dt)=2x+y}, with {m:x=2} and {m:y=-5} at {m:t=0}, have the solution {m:x=3e^(-t)-e^(2t)}. When does {m:x} reach zero?</p>
+      <ol class="steps">
+        <li>{m:3e^(-t)=e^(2t)} gives {m:e^(3t)=3}, so {m:t=frac(ln 3, 3)=0.366}.</li>
+        <li>After that {m:x} is negative. If {m:x} counted animals, the model has stopped being sensible by then: a population cannot be negative. The solution is only trusted for {m:t} up to this time.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the long-term behaviour of {m:frac(dx, dt)=-3x+y} and {m:frac(dy, dt)=2x-4y}.</p>
+      <ol class="steps">
+        <li>The second-order equation is {m:x''+7x'+10x=0}, so the auxiliary equation is {m:(m+2)(m+5)=0}, with roots {m:-2} and {m:m=}<span class="blank" data-answers="-5">___</span>.</li>
+        <li>Both roots are negative, so {m:x} and {m:y} tend to <span class="blank" data-answers="0">___</span> as {m:t} grows.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a+d=-7} and {m:a d-b c=12-2=10}, so {m:m^2+7m+10=(m+2)(m+5)=0}. Both exponentials die away, so both variables tend to 0.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: long-term behaviour and contexts</h2>
+    <div class="q" data-answers="1.571" data-mode="value">
+      <p class="qtext">Prey {m:x} and predators {m:y}, measured from equilibrium, follow {m:frac(dx, dt)=-2y} and {m:frac(dy, dt)=8x}. Find the time between successive peaks of {m:x}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:a+d=0} and {m:a d-b c=0+16=16}.</li><li>The roots are {m:plusminus q i}, and the period is {m:frac(2 pi, q)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.393">You took {m:q^2=16} to be {m:q}. The roots of {m:m^2+16=0} are {m:plusminus 4i}, so {m:q=4} and the period is {m:frac(2 pi, 4)=1.571}, not {m:frac(2 pi, 16)=0.393}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2+16=0} gives {m:m=plusminus 4i}. The period is {m:frac(2 pi, 4)=frac(pi, 2)=1.571}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=4x+3y}. The roots of the auxiliary equation for {m:x} are {m:-1} and {m:5}. For large {m:t} (when the coefficient of {m:e^(5t)} is not zero), what does {m:frac(y, x)} tend to? Type only the number.</p>
+      <ol class="ladder"><li>The largest root wins. Use {m:y=frac(x'-x, 2)}.</li><li>For large {m:t}, {m:x} is close to {m:A e^(5t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You used the smaller root {m:-1}: {m:frac(-1-1, 2)=-1}. The larger root dominates for large {m:t}, so the ratio is {m:frac(5-1, 2)=2}.</li>
+      </ul>
+      <div class="solution"><p>For large {m:t}, {m:x} is close to {m:A e^(5t)} and {m:y=frac(x'-x, 2)} is close to {m:frac(5A-A, 2)e^(5t)=2A e^(5t)}. So {m:frac(y, x)} tends to 2.</p></div>
+    </div>
+    <div class="q" data-answers="0.196" data-mode="value">
+      <p class="qtext">Two tanks are linked, and the second starts with {m:y=0} kg of salt. As it fills up, the amount in the second is {m:y=3e^(-3t)-3e^(-8t)}. At what time is {m:y} greatest? Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The greatest value is where {m:frac(dy, dt)=0}.</li><li>{m:frac(dy, dt)=-9e^(-3t)+24e^(-8t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.981">You solved {m:e^(-5t)=frac(3, 8)} as {m:t=ln(8/3)} and forgot to divide by 5. That gives {m:0.981}, and dividing by 5 gives {m:0.196}.</li>
+      </ul>
+      <div class="solution"><p>{m:-9e^(-3t)+24e^(-8t)=0} gives {m:e^(-5t)=frac(3, 8)}, so {m:t=frac(ln(8/3), 5)=frac(0.9808, 5)=0.196}.</p></div>
+    </div>
+    <div class="q" data-answers="2.09" data-mode="value">
+      <p class="qtext">Prey {m:x} and predators {m:y}, measured from equilibrium, follow {m:frac(dx, dt)=-x-5y} and {m:frac(dy, dt)=2x-3y}. The swings of {m:x} repeat. Find the time between successive peaks, to 2 decimal places.</p>
+      <ol class="ladder"><li>{m:a+d=-4} and {m:a d-b c=3+10=13}.</li><li>The roots are {m:p plusminus q i}. The period depends on {m:q} only.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.14">You used the real part {m:p=-2} as if it set the speed: {m:frac(2 pi, 2)=3.14}. The imaginary part {m:q=3} sets the speed, so the period is {m:frac(2 pi, 3)=2.09}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2+4m+13=0} gives {m:m=-2 plusminus 3i}. The period is {m:frac(2 pi, 3)=2.09}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a pair of populations, the roots of the auxiliary equation are {m:plusminus 3i}. What does the linear model say?</p>
+      <ul class="options">
+        <li data-correct>Both populations rise and fall for ever, with the same size of swing each time, out of step with each other</li>
+        <li data-why="Dying out needs roots with a negative real part, which would shrink the swings. Roots that are purely imaginary give swings of the same size every time.">Both populations die out slowly</li>
+        <li data-why="Growth without limit needs a positive real part in the roots. Purely imaginary roots give oscillation with no growth and no decay.">Both populations grow without limit</li>
+      </ul>
+      <ol class="ladder"><li>What is the real part of {m:plusminus 3i}?</li><li>What does a real part of zero do to the factor {m:e^(p t)}?</li></ol>
+      <div class="solution"><p>The real part is 0, so there is no growth or decay, and the swings repeat with period {m:frac(2 pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A solution gives a negative value for a population at time {m:t=2}. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>The linear model has stopped being sensible by then, because a population cannot be negative; it can only be trusted up to the time the value reaches zero</li>
+        <li data-why="Not necessarily. A correct solution of the equations can still leave the range where the model makes sense, because a linear model is only an approximation.">The equations must have been solved wrongly</li>
+        <li data-why="A negative population has no meaning. Once the model gives zero, the model has stopped being a description of the real situation.">The population has become extinct and stays at the negative value</li>
+      </ul>
+      <ol class="ladder"><li>Can a population be negative?</li><li>Is the solution wrong, or the model?</li></ol>
+      <div class="solution"><p>A real population is never negative, so the model should only be used up to the time the value reaches zero.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] For the system {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y} with {m:b!=0}, show that {m:x''-(a+d)x'+(a d-b c)x=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate the first equation, then replace {m:y'} using the second.</li><li>The first equation also gives {m:b y=x'-a x}.</li></ol>
+      <div class="solution">
+        <p>{m:x''=a x'+b y'=a x'+b(c x+d y)=a x'+b c x+d(b y)}. Since {m:b y=x'-a x}, {m:x''=a x'+b c x+d x'-a d x}. Collecting: {m:x''=(a+d)x'-(a d-b c)x}, which is the required equation.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x''=a x'+b y'}</li><li><b>M1</b> for replacing {m:y'} by {m:c x+d y}</li><li><b>M1</b> for replacing {m:b y} by {m:x'-a x}</li><li><b>A1</b> for collecting to {m:x''-(a+d)x'+(a d-b c)x=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Two tanks exchange salt according to {m:frac(dx, dt)=-2x+3y} and {m:frac(dy, dt)=2x-3y}. Show that {m:x+y} is constant, and say what that means. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Add the two equations.</li><li>What does a zero derivative tell you?</li></ol>
+      <div class="solution">
+        <p>{m:frac(d(x+y), dt)=(-2x+3y)+(2x-3y)=0}, so {m:x+y} does not change. The total amount of salt in the two tanks stays the same: salt only moves between them.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the two derivatives</li><li><b>A1</b> for {m:(-2x+3y)+(2x-3y)=0}</li><li><b>B1</b> for concluding that {m:x+y} is constant, so the total salt is constant</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The system {m:frac(dx, dt)=a x+b y+k} and {m:frac(dy, dt)=c x+d y+l} has an equilibrium at {m:x=p}, {m:y=q}. Show that {m:u=x-p} and {m:v=y-q} satisfy {m:u'=a u+b v} and {m:v'=c u+d v}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>At the equilibrium both rates are zero: {m:a p+b q+k=0}.</li><li>{m:p} and {m:q} are constants, so {m:u'=x'}.</li></ol>
+      <div class="solution">
+        <p>{m:u'=x'=a x+b y+k=a(u+p)+b(v+q)+k=a u+b v+(a p+b q+k)}, and the bracket is zero at the equilibrium. Similarly {m:v'=c u+d v+(c p+d q+l)=c u+d v}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:u'=x'} and {m:v'=y'}, because {m:p} and {m:q} are constants</li><li><b>M1</b> for substituting {m:x=u+p} and {m:y=v+q}</li><li><b>A1</b> for the constants vanishing because {m:a p+b q+k=0} and {m:c p+d q+l=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:x=e^(-t)(A cos 2t+B sin 2t)} satisfies {m:x''+2x'+5x=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the product rule on {m:e^(-t)} times a cosine and a sine.</li><li>Collect the cosine terms and the sine terms separately.</li></ol>
+      <div class="solution">
+        <p>Both derivatives have the form {m:e^(-t)(P cos 2t+Q sin 2t)}. For {m:x'}, {m:P=-A+2B} and {m:Q=-B-2A}. For {m:x''}, {m:P=-3A-4B} and {m:Q=4A-3B}. The cosine terms of {m:x''+2x'+5x} are {m:(-3A-4B)+2(-A+2B)+5A=0}, and the sine terms are {m:(4A-3B)+2(-B-2A)+5B=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x'} with cosine coefficient {m:-A+2B} and sine coefficient {m:-B-2A}</li><li><b>M1</b> for {m:x''} with cosine coefficient {m:-3A-4B} and sine coefficient {m:4A-3B}</li><li><b>M1</b> for substituting and collecting the cosine terms and the sine terms</li><li><b>A1</b> for both collected terms being zero</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the solution back to the equations</h2>
+    <p>So far you started with a system and found the solution. You can also start with a solution, or with the second-order equation, and ask which system it came from. The first direction needs elimination. The second only needs differentiation, so it is quicker, and it shows why a second-order equation and a pair of first-order equations are two ways of saying the same thing.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the system to one equation: {m:frac(dx, dt)=y} and {m:frac(dy, dt)=-2x+3y} give {m:x''=y'=-2x+3y=-2x+3x'}, so {m:x''-3x'+2x=0}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From one equation to the system: for {m:x''-3x'+2x=0}, let {m:y=x'}. Then {m:x'=y} and {m:y'=x''=3x'-2x=-2x+3y}. This is the same pair of equations.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a second-order equation as a system</h3>
+      <p>Write {m:x''+5x'+6x=0} as two first-order equations.</p>
+      <ol class="steps">
+        <li>Let {m:y=x'}. Then {m:x'=y} is the first equation.</li>
+        <li>The second-order equation gives {m:y'=x''=-6x-5y}.</li>
+        <li>So {m:frac(dx, dt)=y} and {m:frac(dy, dt)=-6x-5y}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a solution to a number in the system</h3>
+      <p>The functions {m:x=2e^(2t)+e^(5t)} and {m:y=-e^(2t)+e^(5t)} satisfy {m:frac(dx, dt)=3x+b y}. Find {m:b}.</p>
+      <ol class="steps">
+        <li>{m:x'=4e^(2t)+5e^(5t)} and {m:3x=6e^(2t)+3e^(5t)}.</li>
+        <li>So {m:b y=x'-3x=-2e^(2t)+2e^(5t)}.</li>
+        <li>Comparing with {m:y=-e^(2t)+e^(5t)}: {m:b=2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from an equilibrium to a constant</h3>
+      <p>The system {m:frac(dx, dt)=-x+2y+k} and {m:frac(dy, dt)=x-y} has an equilibrium at {m:x=3}, {m:y=3}. Find {m:k}.</p>
+      <ol class="steps">
+        <li>At the equilibrium {m:frac(dx, dt)=0}: {m:-3+6+k=0}.</li>
+        <li>So {m:k=-3}. Check the second equation: {m:3-3=0}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:x''-8x'+15x=0} is written as {m:frac(dx, dt)=y} and {m:frac(dy, dt)=p x+q y}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=x''}.</li><li>Make {m:x''} the subject of the second-order equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">The sign is wrong. {m:x''=8x'-15x}, and {m:x'=y}, so {m:y'=-15x+8y}. The coefficient of {m:y} is +8, not -8.</li>
+      </ul>
+      <div class="solution"><p>{m:y'=x''=8x'-15x=-15x+8y}. So {m:q=8}.</p></div>
+    </div>
+    <div class="q" data-answers="-15" data-mode="value">
+      <p class="qtext">{m:x''-8x'+15x=0} is written as {m:frac(dx, dt)=y} and {m:frac(dy, dt)=p x+q y}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=x''}.</li><li>Make {m:x''} the subject of the second-order equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">The sign is wrong. {m:x''=8x'-15x}, so the coefficient of {m:x} is {m:-15}, not 15.</li>
+      </ul>
+      <div class="solution"><p>{m:y'=x''=8x'-15x=-15x+8y}. So {m:p=-15}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The functions {m:x=e^(2t)+2e^(5t)} and {m:y=-2e^(2t)+2e^(5t)} satisfy {m:frac(dx, dt)=4x+y} and {m:frac(dy, dt)=c x+3y}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=-4e^(2t)+10e^(5t)}.</li><li>Compare the coefficients of {m:e^(2t)} on both sides of {m:y'=c x+3y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You took the coefficient of {m:e^(2t)} in {m:y'}, which is {m:-4}, as {m:c}. It is {m:c+3(-2)=-4}, because the term {m:3y} also has {m:e^(2t)} in it, so {m:c=-4+6=2}.</li>
+      </ul>
+      <div class="solution"><p>The coefficient of {m:e^(2t)}: {m:-4=c*1+3*(-2)}, so {m:c=2}. Check {m:e^(5t)}: {m:10=2c+6}.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-3x+y+k} and {m:frac(dy, dt)=x-2y} have an equilibrium at {m:x=6}, {m:y=3}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>At the equilibrium {m:frac(dx, dt)=0}.</li><li>Put {m:x=6} and {m:y=3} into {m:-3x+y+k=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">You took {m:-3x+y} as {m:-18-3=-21}. The term is {m:+y=+3}, so {m:-18+3=-15} and {m:k=15}, not 21.</li>
+      </ul>
+      <div class="solution"><p>{m:-3*6+3+k=0} gives {m:-15+k=0}, so {m:k=15}. Check the second equation: {m:6-2*3=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which system has the solution {m:x=e^(3t)} and {m:y=2e^(3t)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(dx, dt)=x+y} and {m:frac(dy, dt)=2x+2y}</li>
+        <li data-why="For this system x prime would be 1 plus 4, which is 5 times e to the 3t. But the derivative of e to the 3t is 3 times e to the 3t, so the first equation fails.">{m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=2x+y}</li>
+        <li data-why="For this system x prime would be 2 plus 2, which is 4 times e to the 3t. But the derivative of e to the 3t is 3 times e to the 3t, so the first equation fails.">{m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=x+2y}</li>
+      </ul>
+      <ol class="ladder"><li>{m:x'=3e^(3t)} and {m:y'=6e^(3t)}.</li><li>Put {m:x=e^(3t)} and {m:y=2e^(3t)} into the right-hand side of each option.</li></ol>
+      <div class="solution"><p>For the first option, {m:x+y=3e^(3t)} matches {m:x'}, and {m:2x+2y=6e^(3t)} matches {m:y'}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:frac(dx, dt)=2x+y} and {m:frac(dy, dt)=3x+4y}. I differentiate the first equation: {m:x''=2x'+y'=2x'+3x+4y}. The first equation gives {m:y=x'-2x}, so {m:4y=4x'-2x}. Then {m:x''=6x'+x}, so {m:x''-6x'-x=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She multiplied only the {m:x'} part by 4. In fact {m:4y=4x'-8x}, which gives {m:x''=6x'-5x}, so {m:x''-6x'+5x=0}</li>
+        <li data-why="Either equation can be differentiated first. Starting with the first is fine, and the second equation was used correctly to replace y prime. The slip is in the next line.">She should have differentiated the second equation first</li>
+        <li data-why="That formula is right: the first equation gives y as x prime minus 2x. The mistake is that the whole bracket must be multiplied by 4, not just the first term.">The formula y equals x prime minus 2x is wrong</li>
+      </ul>
+      <ol class="ladder"><li>Check each line. Which one multiplies a bracket?</li><li>{m:4y=4(x'-2x)}.</li></ol>
+      <div class="solution"><p>{m:x''=2x'+3x+4(x'-2x)=6x'-5x}. Check with {m:a+d=6} and {m:a d-b c=8-3=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:frac(dx, dt)=3x+y} and {m:frac(dy, dt)=2x+2y}, with {m:x=3} and {m:y=0} when {m:t=0}. The solution is {m:x=A e^t+B e^(4t)}. At the start nothing has had time to move, so {m:x'(0)=0}. That gives {m:A+B=3} and {m:A+4B=0}, so {m:B=-1}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The first equation gives {m:x'(0)=3x(0)+y(0)=9}, not 0. Then {m:A+4B=9}, so {m:B=2} and {m:A=1}</li>
+        <li data-why="The value of x at the start is 3, which is given, so A plus B equals 3 is right. The error is the second equation, not the first.">The equation A plus B equals 3 should be A plus B equals 0</li>
+        <li data-why="The roots of the auxiliary equation are 1 and 4, which is correct for this system, because a plus d is 5 and ad minus bc is 4.">The exponents should be 1 and 3, not 1 and 4</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:x} stand still at {m:t=0}?</li><li>Use the first equation at {m:t=0}.</li></ol>
+      <div class="solution"><p>{m:x'(0)=3*3+0=9}. {m:A+B=3} and {m:A+4B=9} give {m:3B=6}, so {m:B=2} and {m:A=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:frac(dx, dt)=3x+y} and {m:frac(dy, dt)=-x+5y}. The auxiliary equation is {m:m^2-8m+16=(m-4)^2=0}, so {m:m=4} twice. So {m:x=A e^(4t)+B e^(4t)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Two copies of {m:e^(4t)} make one function, {m:(A+B)e^(4t)}, with one constant. The second solution for a repeated root is {m:t e^(4t)}, so {m:x=(A+B t)e^(4t)}</li>
+        <li data-why="The auxiliary equation m squared minus 8m plus 16 gives m equals 4, which is correct. The fault is in how the repeated root is turned into a solution.">The root should be minus 4</li>
+        <li data-why="A solution of a second-order equation has two arbitrary constants. The problem is that Cleo has two constants multiplying the same function, so they act as one.">There should be no constants in the solution</li>
+      </ul>
+      <ol class="ladder"><li>Can {m:A e^(4t)+B e^(4t)} be written with a single constant?</li><li>What did a repeated root do in the topic on the auxiliary equation?</li></ol>
+      <div class="solution"><p>{m:A e^(4t)+B e^(4t)=(A+B)e^(4t)}. The solution needs two independent functions, {m:e^(4t)} and {m:t e^(4t)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> the auxiliary equation for an unforced system is {m:m^2+3m-4=0}, with roots {m:1} and {m:-4}. So {m:x=A e^t+B e^(-4t)}. Since {m:e^(-4t)} tends to 0, {m:x} tends to 0. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The root {m:1} gives {m:e^t}, which grows. So {m:x} grows without limit, unless the starting values make {m:A=0}</li>
+        <li data-why="The roots are found correctly: m squared plus 3m minus 4 factorises as m plus 4 times m minus 1. Roots of different sign are possible, and then one exponential grows.">The roots should both be negative</li>
+        <li data-why="It does tend to zero. The fault is that Dan only looked at one of the two exponentials, and the other one, e to the t, grows instead.">e to the minus 4t does not tend to 0</li>
+      </ul>
+      <ol class="ladder"><li>What happens to {m:e^t} as {m:t} grows?</li><li>Which exponential wins in the end?</li></ol>
+      <div class="solution"><p>{m:e^t} grows and {m:e^(-4t)} dies away, so for large {m:t}, {m:x} is close to {m:A e^t}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-12x+7y}, with {m:x=1} and {m:y=5} when {m:t=0}. The solution for {m:x} is {m:x=A e^(3t)+B e^(4t)}. Find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>The first equation gives {m:x'(0)=y(0)=5}.</li><li>{m:A+B=1} and {m:3A+4B=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took {m:x'(0)=0}. Then {m:3A+4B=0} and {m:A+B=1} give {m:A=4}. The first equation gives {m:x'(0)=y(0)=5}, so {m:3A+4B=5}, and {m:A=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:A+B=1} and {m:3A+4B=5}. Subtract three times the first: {m:B=2}, so {m:A=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.043" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-2x+5y} and {m:frac(dy, dt)=-x}. Its solutions swing up and down. By what factor is the size of the swings multiplied over one full swing? Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:a+d=-2} and {m:a d-b c=0+5=5}, so {m:m^2+2m+5=0}.</li><li>The roots are {m:p plusminus q i}. Over one period {m:frac(2 pi, q)}, the factor is {m:e^(p t)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="23.141">You took the factor as growth: {m:e^pi=23.141}. The real part is {m:p=-1}, which is negative, so the swings shrink and the factor is {m:e^(-pi)=0.043}.</li>
+      </ul>
+      <div class="solution"><p>{m:m=-1 plusminus 2i}. The period is {m:frac(2 pi, 2)=pi}, so the factor is {m:e^(-pi)=0.043}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-x+y+4} and {m:frac(dy, dt)=2x-3y}. Find the value of {m:y} at the equilibrium. Type only the number.</p>
+      <ol class="ladder"><li>Set both rates to zero.</li><li>The second equation gives {m:2x=3y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You gave the value of {m:x}. The second equation gives {m:x=frac(3y, 2)}, and the first becomes {m:-frac(3y, 2)+y+4=0}, so {m:y=8} and {m:x=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x-3y=0} gives {m:x=frac(3y, 2)}. Then {m:-frac(3y, 2)+y+4=0}, so {m:-frac(y, 2)=-4} and {m:y=8}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Two tanks follow {m:frac(dx, dt)=-3x+4y} and {m:frac(dy, dt)=3x-4y}, with {m:x=7} and {m:y=0} when {m:t=0}. What does {m:x} tend to as {m:t} grows? Type only the number.</p>
+      <ol class="ladder"><li>{m:x+y} stays constant, equal to 7.</li><li>At the equilibrium {m:-3x+4y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">You shared the salt equally, 3.5 in each tank. The tanks settle where {m:-3x+4y=0}, so {m:y=frac(3x, 4)}, and {m:x+y=7} gives {m:x=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:x+y=7} always. At the equilibrium {m:3x=4y}, so {m:y=frac(3x, 4)} and {m:frac(7x, 4)=7}. So {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-answers="0.947" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=-x+y} and {m:frac(dy, dt)=-x-3y}. The solution is {m:x=(A+B t)e^(-2t)} and {m:y=(B-A-B t)e^(-2t)}. Given {m:x=2} and {m:y=3} when {m:t=0}, find {m:x} when {m:t=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:x(0)=A} and {m:y(0)=B-A}.</li><li>{m:A=2} and {m:B-2=3}, so {m:x(1)=7e^(-2)}, with {m:e^(-2)=0.13534}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.677">You took {m:y(0)=B}, so {m:B=3}. In this solution {m:y(0)=B-A}, so {m:B=5}, and {m:x(1)=7e^(-2)=0.947} rather than {m:5e^(-2)=0.677}.</li>
+      </ul>
+      <div class="solution"><p>{m:A=2} and {m:B-A=3}, so {m:B=5}. Then {m:x(1)=(2+5)e^(-2)=7*0.1353=0.947}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:x''+k x'+9x=0} with {m:k>0} has a repeated root. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+k m+9=0}.</li><li>A repeated root needs the discriminant to be zero: {m:k^2-36=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You stopped at {m:k^2=36}. The question asks for {m:k}, so take the square root: {m:k=6} (positive, since {m:k>0}).</li>
+      </ul>
+      <div class="solution"><p>The discriminant {m:k^2-4*9=0} gives {m:k^2=36}, so {m:k=6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The auxiliary equation for {m:x} is {m:m^2+3m-4=0}. For an unforced system, what happens to {m:x} as {m:t} grows?</p>
+      <ul class="options">
+        <li data-correct>It grows without limit, unless the starting values remove the growing exponential</li>
+        <li data-why="The roots are 1 and minus 4. The root 1 gives e to the t, which grows. One decaying exponential is not enough for the whole solution to die away.">It dies away to 0</li>
+        <li data-why="Oscillation needs complex roots. The discriminant here is 9 plus 16, which is positive, so the roots are real and there is no oscillation.">It oscillates</li>
+      </ul>
+      <ol class="ladder"><li>Solve the quadratic.</li><li>Look at the sign of each root.</li></ol>
+      <div class="solution"><p>{m:(m+4)(m-1)=0} gives {m:m=-4} and {m:m=1}. The positive root makes {m:x} grow.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the arbitrary constants for a pair of coupled first-order equations is true?</p>
+      <ul class="options">
+        <li data-correct>There are two in total, and the formula for {m:y} uses the same two as {m:x}</li>
+        <li data-why="The equations link x and y, so y is fixed by x. Counting two for each would allow solutions that do not fit the equations together.">There are four, two for x and two for y</li>
+        <li data-why="Each first-order equation allows one constant, and there are two equations, so there are two constants in total.">There is one, because the equations are first-order</li>
+      </ul>
+      <ol class="ladder"><li>How many constants does the second-order equation for {m:x} have?</li><li>Does {m:y} bring any new ones?</li></ol>
+      <div class="solution"><p>The second-order equation for {m:x} has {m:A} and {m:B}, and {m:y} comes from {m:x} with no new constants.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>Salt solution is pumped into the first of two linked tanks. The amounts of salt, in kilograms, are {m:x} and {m:y}, and {m:frac(dx, dt)=-5x+2y+14} and {m:frac(dy, dt)=3x-4y}.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:x} at the equilibrium. Type only the number.</p>
+      <ol class="ladder"><li>Set both rates to zero.</li><li>The second equation gives {m:3x=4y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the value of {m:y}. The second equation gives {m:y=frac(3x, 4)}, and the first becomes {m:-5x+frac(3x, 2)+14=0}, so {m:x=4}. Then {m:y=3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y=frac(3x, 4)}. Then {m:-5x+frac(3x, 2)+14=0}, so {m:-frac(7x, 2)=-14} and {m:x=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting both rates to zero and eliminating {m:y}</li><li><b>A1</b> for {m:x=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="56" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Eliminating {m:y} gives {m:x''+9x'+14x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The first equation gives {m:2y=x'+5x-14}.</li><li>Differentiate the first equation and replace {m:y'}, then {m:y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You kept the constant from the first equation unchanged. It is multiplied when {m:-8y} is replaced: {m:-8y=-4(x'+5x-14)=-4x'-20x+56}, so {m:k=56}, not 14.</li>
+        <li data-if="28">You took {m:8y} as twice {m:(x'+5x-14)}. Since {m:2y=x'+5x-14}, {m:8y} is four times it, so the constant is {m:4*14=56}, not {m:2*14=28}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x''=-5x'+2y'=-5x'+6x-8y=-5x'+6x-4(x'+5x-14)=-9x'-14x+56}. So {m:k=56}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x''=-5x'+2y'} and {m:y'=3x-4y}</li><li><b>M1</b> for replacing {m:y} using {m:2y=x'+5x-14}</li><li><b>A1</b> for {m:k=56}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The solution is {m:x=A e^(-2t)+B e^(-7t)+4}. Given {m:x=10} and {m:y=7} when {m:t=0}, find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+B+4=10}.</li><li>The first equation at {m:t=0} gives {m:x'(0)=-5*10+2*7+14}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.6">You left out the constant 4 in {m:x(0)}, writing {m:A+B=10}. With {m:x'(0)=-22}, {m:-2A-7B=-22} then gives {m:A=9.6}. The constant counts: {m:A+B=6}, so {m:A=4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A+B=6}. {m:x'(0)=-50+14+14=-22=-2A-7B}. Substitute {m:B=6-A}: {m:-2A-42+7A=-22}, so {m:5A=20} and {m:A=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A+B=6} and {m:-2A-7B=-22}, using the first equation at {m:t=0}</li><li><b>A1</b> for {m:A=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The solution is {m:x=4e^(-2t)+2e^(-7t)+4}. Show that {m:x>4} for every {m:t>=0}, and that {m:x} tends to 4 as {m:t} grows. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Both exponential terms are positive.</li><li>What do {m:e^(-2t)} and {m:e^(-7t)} do as {m:t} grows?</li></ol>
+      <div class="solution">
+        <p>Both {m:4e^(-2t)} and {m:2e^(-7t)} are positive for every {m:t}, so {m:x} is more than 4. As {m:t} grows both exponentials tend to 0, so {m:x} tends to 4, the equilibrium.</p>
+        <ul class="markscheme"><li><b>B1</b> for the exponential terms being positive, so {m:x>4}</li><li><b>M1</b> for the exponentials tending to 0 as {m:t} grows</li><li><b>A1</b> for {m:x} tending to 4</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>Near its equilibrium, a wood has prey and predators whose numbers above equilibrium, in hundreds, are {m:x} and {m:y}, with {m:frac(dx, dt)=-x-3y} and {m:frac(dy, dt)=3x-y}.</p>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Eliminating {m:y} gives {m:x''+2x'+k x=0}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:k=a d-b c}.</li><li>{m:a=-1}, {m:b=-3}, {m:c=3} and {m:d=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">You added {m:b c} to {m:a d}: {m:1+(-9)=-8}. The constant is {m:a d-b c=1-(-9)=10}, so {m:b c=-9} is taken away, which adds 9.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a d=1} and {m:b c=-9}, so {m:k=a d-b c=1+9=10}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:a d-b c} with the correct values</li><li><b>A1</b> for {m:k=10}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The roots of {m:m^2+2m+10=0} are {m:-1 plusminus q i} with {m:q>0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The discriminant is {m:4-40=-36}.</li><li>{m:sqrt(-36)=6i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You stopped at {m:sqrt(-36)=6i}. The formula divides by 2: {m:frac(-2 plusminus 6i, 2)=-1 plusminus 3i}, so {m:q=3}, not 6.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:m=frac(-2 plusminus sqrt(-36), 2)=frac(-2 plusminus 6i, 2)=-1 plusminus 3i}. So {m:q=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the discriminant {m:4-40=-36}</li><li><b>M1</b> for {m:frac(-2 plusminus 6i, 2)}</li><li><b>A1</b> for {m:q=3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The solution is {m:x=e^(-t)(A cos 3t+B sin 3t)}. Given {m:x=4} and {m:y=-2} when {m:t=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A=4}.</li><li>The first equation at {m:t=0} gives {m:x'(0)=-4-3(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3">You took {m:x'(0)=3B}, leaving out the {m:-A} from the factor {m:e^(-t)}. The derivative at 0 is {m:-A+3B}, so {m:-4+3B=2} gives {m:B=2}, not {m:B=frac(2, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x'(0)=-4+6=2}. Also {m:x'(0)=-A+3B=-4+3B}. So {m:3B=6} and {m:B=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x'(0)=2} from the first equation and {m:x'(0)=-A+3B} from the solution</li><li><b>A1</b> for {m:B=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:x(t+frac(2 pi, 3))=e^(-frac(2 pi, 3))x(t)} for every {m:t}, and say what this means for the prey. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:cos} and {m:sin} of {m:3t} repeat after {m:t} increases by {m:frac(2 pi, 3)}.</li><li>The factor {m:e^(-t)} becomes {m:e^(-t)} times a constant.</li></ol>
+      <div class="solution">
+        <p>Adding {m:frac(2 pi, 3)} to {m:t} adds {m:2 pi} to {m:3t}, so the cosine and sine are unchanged. The factor {m:e^(-t)} becomes {m:e^(-t)e^(-frac(2 pi, 3))}. So {m:x(t+frac(2 pi, 3))=e^(-frac(2 pi, 3))x(t)}. Each swing is about 0.12 times the size of the one before: the prey numbers swing with shrinking size.</p>
+        <ul class="markscheme"><li><b>B1</b> for the cosine and sine repeating, because {m:3t} increases by {m:2 pi}</li><li><b>M1</b> for {m:e^(-(t+frac(2 pi, 3)))=e^(-t)e^(-frac(2 pi, 3))}</li><li><b>A1</b> for the result and the meaning: swings that shrink by a fixed factor each cycle</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>Two linked quantities {m:x} and {m:y} satisfy {m:frac(dx, dt)=2x+2y} and {m:frac(dy, dt)=2x-y}.</p>
+    <div class="q" data-answers="-2, 3;3, -2;-2 or 3;3 or -2;-2 and 3;3 and -2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the roots of the auxiliary equation for {m:x}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>{m:a+d=1} and {m:a d-b c=-2-4=-6}.</li><li>Solve {m:m^2-m-6=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -3;-3, 2;2 or -3;-3 or 2;2 and -3;-3 and 2">Each root has the opposite sign to the number in its bracket. {m:(m+2)(m-3)=0} gives {m:m=-2} and {m:m=3}, not {m:2} and {m:-3}. Check {m:m=3}: {m:9-3-6=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:m^2-m-6=(m+2)(m-3)=0}, so {m:m=-2} or {m:m=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:m^2-m-6=0}</li><li><b>A1</b> for both roots, {m:-2} and 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The solution is {m:x=A e^(3t)+B e^(-2t)}. Given {m:x=7} and {m:y=-4} when {m:t=0}, find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+B=7}.</li><li>The first equation gives {m:x'(0)=2*7+2(-4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">You took {m:x'(0)=0}. Then {m:3A-2B=0} and {m:A+B=7} give {m:A=2.8}. The first equation gives {m:x'(0)=14-8=6}, so {m:3A-2B=6} and {m:A=4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x'(0)=14-8=6=3A-2B} and {m:A+B=7}. Then {m:5A=20}, so {m:A=4}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:A+B=7}</li><li><b>M1</b> for {m:x'(0)=6} from the first equation and {m:3A-2B=6} from the solution</li><li><b>A1</b> for {m:A=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.22;0.220" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The solution gives {m:y=2e^(3t)-6e^(-2t)}. Find the time at which {m:y=0}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Rearrange to {m:e^(5t)=}a number.</li><li>Take natural logarithms, using {m:ln 3=1.0986}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.099">You solved {m:e^(5t)=3} as {m:5t=ln 3} but then wrote {m:t=ln 3=1.099}. Divide by 5: {m:t=frac(1.0986, 5)=0.220}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2e^(3t)=6e^(-2t)} gives {m:e^(5t)=3}, so {m:t=frac(ln 3, 5)=0.220}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^(5t)=3}</li><li><b>A1</b> for {m:t=0.220}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The solution is {m:x=4e^(3t)+3e^(-2t)} and {m:y=2e^(3t)-6e^(-2t)}. Show that {m:frac(y, x)} tends to {m:frac(1, 2)} as {m:t} grows. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator by {m:e^(3t)}.</li><li>What happens to {m:e^(-5t)} as {m:t} grows?</li></ol>
+      <div class="solution">
+        <p>{m:frac(y, x)=frac(2-6e^(-5t), 4+3e^(-5t))}, after dividing the numerator and the denominator by {m:e^(3t)}. As {m:t} grows, {m:e^(-5t)} tends to 0, so the fraction tends to {m:frac(2, 4)=frac(1, 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing the numerator and the denominator by {m:e^(3t)}</li><li><b>B1</b> for {m:e^(-5t)} tending to 0</li><li><b>A1</b> for the limit {m:frac(2, 4)=frac(1, 2)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>Two quantities satisfy {m:frac(dx, dt)=-x+y} and {m:frac(dy, dt)=-2x-4y+24e^t}.</p>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Eliminating {m:y} gives {m:x''+5x'+q x=24e^t}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The first equation gives {m:y=x'+x}.</li><li>{m:q=a d-b c} with {m:a=-1}, {m:b=1}, {m:c=-2} and {m:d=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You subtracted {m:b c=-2} from {m:a d=4} as if {m:b c} were positive: {m:4-2=2}. Since {m:b c=-2}, {m:a d-b c=4+2=6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a d=4} and {m:b c=-2}, so {m:q=4-(-2)=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:a d-b c} or eliminating {m:y} correctly</li><li><b>A1</b> for {m:q=6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] A particular integral has the form {m:x=k e^t}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=k e^t} into {m:x''+5x'+6x=24e^t}.</li><li>All three derivatives of {m:k e^t} equal {m:k e^t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You divided 24 by 6 only, the coefficient of {m:x}. All three terms give {m:k e^t}, so the left side is {m:(1+5+6)k e^t=12k e^t}, and {m:12k=24} gives {m:k=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:k e^t+5k e^t+6k e^t=12k e^t=24e^t}, so {m:k=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:x=k e^t}</li><li><b>M1</b> for {m:(1+5+6)k=24}</li><li><b>A1</b> for {m:k=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The solution is {m:x=A e^(-2t)+B e^(-3t)+2e^t}, and {m:y=x'+x}. Given {m:x=0} and {m:y=0} when {m:t=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:A+B+2=0}.</li><li>The first equation at {m:t=0} gives {m:x'(0)=-x(0)+y(0)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You left out the particular integral. Without {m:2e^t} the equations {m:A+B=0} and {m:-2A-3B=0} give {m:B=0}. With it, {m:A+B=-2} and {m:-2A-3B+2=0}, and {m:B=6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A+B=-2}. {m:x'(0)=-2A-3B+2=0}. Substitute {m:A=-2-B}: {m:4+2B-3B+2=0}, so {m:B=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A+B+2=0} and {m:-2A-3B+2=0}</li><li><b>A1</b> for {m:B=6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The solution is {m:x=-8e^(-2t)+6e^(-3t)+2e^t} and {m:y=8e^(-2t)-12e^(-3t)+4e^t}. Show that {m:frac(y, x)} tends to 2 as {m:t} grows. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator by {m:e^t}.</li><li>What happens to {m:e^(-3t)} and {m:e^(-4t)} as {m:t} grows?</li></ol>
+      <div class="solution">
+        <p>Dividing the numerator and the denominator by {m:e^t}: {m:frac(y, x)=frac(8e^(-3t)-12e^(-4t)+4, -8e^(-3t)+6e^(-4t)+2)}. As {m:t} grows, {m:e^(-3t)} and {m:e^(-4t)} tend to 0, so the fraction tends to {m:frac(4, 2)=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing the numerator and the denominator by {m:e^t}</li><li><b>B1</b> for the terms in {m:e^(-3t)} and {m:e^(-4t)} tending to 0</li><li><b>A1</b> for the limit {m:frac(4, 2)=2}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why elimination gives a second-order equation.</b> Differentiating the first equation brings in {m:y'}, which the second equation replaces. The rearranged first equation, {m:y=frac(x'-a x, b)}, replaces {m:y}. Only {m:x} and its derivatives are left. The fraction has {m:x'-a x} as its numerator and {m:b} as its denominator, which is why {m:b} cannot be zero.</li>
+      <li><b>Why {m:y} has no new constants.</b> The two equations together allow two constants, because there are two first-order equations. Once {m:x} has taken both, {m:y} is fixed by the first equation.</li>
+      <li><b>Why the answer is symmetric.</b> Eliminating {m:x} instead gives {m:y''-(a+d)y'+(a d-b c)y=0}, with the same auxiliary equation. So {m:x} and {m:y} are built from the same exponentials, in different proportions.</li>
+      <li><b>Why the equilibrium is the particular integral.</b> A constant solution has zero derivatives, so it is exactly a pair of values where both rates are zero. A constant right-hand side is matched by a constant particular integral.</li>
+      <li><b>Why the largest root decides the long run.</b> An exponential with a bigger exponent eventually dwarfs the others. Dividing through by it leaves the other terms tending to zero, so the ratio of {m:y} to {m:x} settles to a fixed number.</li>
+      <li><b>Why the real part and the imaginary part do different jobs.</b> The factor {m:e^(p t)} sets whether the swings grow or shrink, and the cosine and sine set the period. They multiply, so one cannot change the other.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting to multiply the whole of {m:x'-a x} by the coefficient when replacing {m:y}, so only one term gets multiplied.</li>
+      <li>Treating {m:x'(0)} as zero. It is {m:a x(0)+b y(0)}, and it is not zero unless the starting values make it so.</li>
+      <li>Solving the second equation separately for {m:y} and so adding two more constants. Get {m:y} from {m:x}.</li>
+      <li>Taking a repeated root as {m:A e^(m t)+B e^(m t)}, which is one function. The second function is {m:t e^(m t)}.</li>
+      <li>Leaving out the constant of the equilibrium when using the starting values. They apply to the whole solution.</li>
+      <li>Reading {m:p} as the speed of an oscillation. The period depends on {m:q} only: it is {m:frac(2 pi, q)}.</li>
+      <li>Trusting a linear model for ever. A population that is negative means the model has stopped being sensible.</li>
+      <li>Multiplying out the sign of {m:b c} wrongly: the constant is {m:a d-b c}, so a negative {m:b c} is added.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="coupled-systems">
+      <li><label><input type="checkbox"> eliminate one variable from a pair of coupled first-order equations to get a second-order equation, and solve it</label></li>
+      <li><label><input type="checkbox"> find the other variable from the first equation, with no new constants</label></li>
+      <li><label><input type="checkbox"> use starting values, including {m:x'(0)=a x(0)+b y(0)}, to find the constants</label></li>
+      <li><label><input type="checkbox"> deal with a repeated root and a complex pair of roots</label></li>
+      <li><label><input type="checkbox"> find an equilibrium and use it as the particular integral when a constant is added, and handle an exponential term</label></li>
+      <li><label><input type="checkbox"> read the long-term behaviour from the roots and say what it means in a context such as tanks or populations</label></li>
+      <li><label><input type="checkbox"> turn a second-order equation into a pair of first-order equations, and work backwards from a solution to the system</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
