@@ -120,3 +120,13 @@ test('a plain = and a ~ used as a gap are unchanged by the ~= fix', () => {
   assert.equal(toMathML('a ~ b'), '<math alttext="a b"><mi>a</mi><mspace width="0.5em"></mspace><mi>b</mi></math>');
   assert.equal(toLinear('x <= 2'), 'x <= 2');
 });
+
+test('a times or cross sign is "×" in the alttext, so screen readers do not say "star"', () => {
+  assert.match(toMathML('3*4'), /alttext="3 × 4"/);
+  assert.match(toMathML('(r-a)*b=0'), /alttext="\(r - a\) × b = 0"/);
+  assert.equal(toLinear('3*4'), '3 * 4', 'answer keys and search keep the typed form');
+});
+
+test('a quoted star (the conjugate z^("*")) stays a star in the alttext', () => {
+  assert.match(toMathML('z*z^("*")'), /alttext="z × z\^\*"/);
+});
