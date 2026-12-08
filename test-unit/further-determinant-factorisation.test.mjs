@@ -648,6 +648,15 @@ const DELIBERATE_REUSE = {
   // exam question 4, parts (a) and (b), work on the same determinant in two steps
   'dmat(a,b,c;1,1,1;a^2,b^2,c^2)': 'exam question 4, parts (a) and (b)',
 };
+// how many worked examples and questions each listed determinant appears in today
+const REUSE_PLACES = {
+  'dmat(1,1,1;a,b,c;a^2,b^2,c^2)': 5,
+  'dmat(1,1,1;a,b,c;a^3,b^3,c^3)': 2,
+  'dmat(1,2,3;1,4,2;2,5,7)': 2,
+  'dmat(1,a,a^2;1,b,b^2;1,c,c^2)': 2,
+  'dmat(a,b,c;1,1,1;a^2,b^2,c^2)': 2,
+  'dmat(a,b,c;b,c,a;c,a,b)': 2,
+};
 test('no two worked examples or questions are about the same determinant, except where listed', () => {
   const items = [
     // a worked example is its whole block: the problem and every step
@@ -663,6 +672,9 @@ test('no two worked examples or questions are about the same determinant, except
   const unlisted = repeats.filter(({ form }) => !(form in DELIBERATE_REUSE));
   assert.deepEqual(unlisted, [], 'a determinant is used twice without being listed as deliberate');
   for (const form of Object.keys(DELIBERATE_REUSE)) assert.ok(repeats.some((repeat) => repeat.form === form), `${form} is listed as deliberate reuse but is not reused`);
+  // a listed reuse is a fixed set of places, so a new example or question that lands on the same determinant still fails
+  const placesUsed = Object.fromEntries(repeats.filter(({ form }) => form in DELIBERATE_REUSE).map(({ form, labels }) => [form, labels.length]));
+  assert.deepEqual(placesUsed, REUSE_PLACES, 'a deliberately reused determinant now appears in a different number of places: check the new one is meant');
 });
 test('each wrong Eve option message gives that option\'s value at x = 1 and the true value', () => {
   const eve = choices.find((question) => /Eve says/.test(readableText(question)));
