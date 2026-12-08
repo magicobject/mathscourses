@@ -242,9 +242,9 @@
     <h2>2. Limits you can rely on</h2>
     <p>Every improper integral ends in a limit, so it helps to know the limits that come up again and again. They all have the same shape: two things pull in opposite directions, and one of them wins.</p>
     <p>{m:lim(t -> infinity) t e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t)=0}, {m:lim(x -> "0+") x ln x=0}</p>
-    <p>In the first, {m:t} grows but {m:e^(-t)} shrinks much faster. In the second, {m:ln t} grows but {m:t} grows faster. In the third, {m:x} shrinks to 0 while {m:ln x} heads off to {m:-infinity}, but {m:x} wins. The table shows the numbers.</p>
+    <p>In the first, {m:t} grows but {m:e^(-t)} shrinks much faster. In the second, {m:ln t} grows but {m:t} grows faster. In the third, {m:x} shrinks to 0 while {m:ln x} heads off to {m:-infinity}, but {m:x} wins. The table shows the numbers for the first two; lesson 2 checks the third.</p>
     <div class="key">
-      <p><b>Key idea:</b> for any positive number {m:k}: {m:lim(t -> infinity) t^k e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t^k)=0} and {m:lim(x -> "0+") x^k ln x=0}. In words, an exponential beats any power, and any power beats a logarithm. Also {m:e^(-t)} and {m:frac(1, t^k)} tend to 0 as {m:t} tends to infinity. These are results you may quote. The notation {m:x -> "0+"} means that {m:x} comes down to 0 from above, through positive numbers, because {m:ln x} is not defined for {m:x<=0}.</p>
+      <p><b>Key idea:</b> for any positive number {m:k}: {m:lim(t -> infinity) t^k e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t^k)=0} and {m:lim(x -> "0+") x^k ln x=0}. In words, an exponential beats any power, and any power beats a logarithm. Also {m:e^(-t)} and {m:frac(1, t^k)} tend to 0 as {m:t} tends to infinity. Most specifications let you quote these; check yours. The notation {m:x -> "0+"} means that {m:x} comes down to 0 from above, through positive numbers, because {m:ln x} is not defined for {m:x<=0}.</p>
     </div>
     <table class="data">
       <caption>How fast {m:t e^(-t)}, {m:t^2 e^(-t)} and {m:frac(ln t, t)} shrink as {m:t} grows</caption>
@@ -634,7 +634,7 @@
       <ol class="ladder"><li>Take {m:u=ln x} and {m:frac(dv, dx)=x^2}, so {m:v=frac(x^3, 3)}.</li><li>The second integral is {m:int() frac(x^2, 3) dx=frac(x^3, 9)}.</li></ol>
       <ul class="wrong">
         <li data-if="1/9">The sign is wrong. {m:ln x} is negative between 0 and 1, so the area is negative.</li>
-        <li data-if="-1/3">You left out the second integral: the {m:frac(x^3, 3) ln x} term is 0 at both ends. The integral of {m:frac(x^2, 3)} is {m:frac(x^3, 9)}, which gives {m:-frac(1, 9)}.</li>
+        <li data-if="-1/3">You integrated {m:frac(x^2, 3)} as {m:frac(x^3, 3)}. Dividing by 3 again gives {m:frac(x^3, 9)}, so the second part is {m:-frac(1, 9)}.</li>
       </ul>
       <div class="solution"><p>{m:int(s, 1) x^2 ln x dx=[frac(x^3, 3) ln x-frac(x^3, 9)]_s^1=-frac(1, 9)-frac(s^3, 3) ln s+frac(s^3, 9)}, which tends to {m:-frac(1, 9)}.</p></div>
     </div>
@@ -966,7 +966,7 @@
       <ul class="options">
         <li data-correct>Put {m:s} in place of 0 and take a limit. {m:s ln s} tends to 0 as {m:s} comes down to 0, so the integral exists, and equals {m:-1}</li>
         <li data-why="The antiderivative is correct: differentiating x log x minus x gives the log of x. The mistake is in how the lower limit is handled.">The antiderivative of {m:ln x} is wrong</li>
-        <li data-why="The limit does exist, because x times the log of x tends to zero. It is the same limit as in the table.">The limit of {m:s ln s} does not exist</li>
+        <li data-why="The limit does exist, because x times the log of x tends to zero. It is one of the standard limits in lesson 2.">The limit of {m:s ln s} does not exist</li>
       </ul>
       <ol class="ladder"><li>You cannot put in 0, but you can put in {m:s} and let {m:s} shrink.</li><li>What does {m:s ln s} tend to?</li></ol>
       <div class="solution"><p>{m:int(s, 1) ln x dx=-1-s ln s+s}, which tends to {m:-1}.</p></div>
