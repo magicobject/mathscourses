@@ -164,3 +164,8 @@ footer .fcol li{margin-bottom:6px;}
   nav.mainnav ul{gap:14px;font-size:.88rem;}
   .site-header .wrap{flex-direction:column;align-items:flex-start;}
 }
+/* narrow phones: with four menu links the menu takes two rows, so hide the header button when it only
+   repeats the Courses menu link. This keeps the page content where it was before the Introduction link was added. */
+@media (max-width:400px){
+  .site-header .header-cta[href$="courses/"]{display:none;}
+}
