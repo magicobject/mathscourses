@@ -551,6 +551,18 @@ test('sinh, cosh and tanh are one symbol each, never sin, cos or tan followed by
   no('2sinh(x)', ['sinh(2x)']);
 });
 
+test('arsinh, arcosh and artanh are one symbol each, and the arc and power spellings mean the same function', () => {
+  const no = (typed, keys) => assert.ok(!matches(typed, keys, 'exact'), `${typed} should not match ${keys}`);
+  const ok = (typed, keys) => assert.ok(matches(typed, keys, 'exact'), `${typed} should match ${keys}`);
+  ok('arsinh(2x)', ['arsinh(2x)']); ok('arsinh2x', ['arsinh(2x)']); ok('2arcosh(x)', ['2arcosh(x)']);
+  ok('artanh(x)', ['artanh(x)']); ok('arcsinh(x)', ['arsinh(x)']); ok('arccosh(x)', ['arcosh(x)']); ok('arctanh(x)', ['artanh(x)']);
+  ok('sinh^-1(x)', ['arsinh(x)']); ok('cosh^(-1)(x)', ['arcosh(x)']); ok('tanh^-1(x)', ['artanh(x)']);
+  ok('ln(x+sqrt(x^2+1))', ['ln(x+sqrt(x^2+1))']);
+  no('arsinh(x)', ['arcosh(x)']); no('arcosh(x)', ['artanh(x)']); no('arsinh(2x)', ['arsinh(x)']);
+  no('arcsin(x)', ['arsinh(x)']); no('arsinh(x)', ['arcsin(x)']); no('sinh(x)', ['arsinh(x)']); no('sinh^-1(x)', ['sinh(x)']);
+  ok('arcsin(x)', ['arcsin(x)']); ok('sin^-1(x)', ['arcsin(x)']);
+});
+
 test('function names give honest feedback: a different log is not "equal to the answer"', async () => {
   const { feedbackFor } = await import('../public/js/book-answer.mjs');
   assert.doesNotMatch(feedbackFor('ln7-ln2', ['ln5']) ?? '', /equal to the answer/);

@@ -1,0 +1,1333 @@
+<main class="book strand-fp-hyperbolic" data-calc="scientific" data-book-page="topic" data-topic="inverse-hyperbolic">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hyperbolic functions &middot; Part 2</span>
+      <h1>Inverse hyperbolic functions</h1>
+      <p class="lead">The functions {m:sinh}, {m:cosh} and {m:tanh} take a number {m:x} and give a value. Here you go the other way: given the value, which {m:x} produced it? The answer is a new family of functions, {m:sinh^(-1)}, {m:cosh^(-1)} and {m:tanh^(-1)}. They look strange, but each one is secretly a natural logarithm, and you can prove it with nothing more than the definitions from the last topic and a quadratic equation. This page finds the domain and range of each, draws their graphs, derives the logarithm forms, and uses them to solve equations such as {m:cosh(x)=frac(5, 2)}.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, on the calculus of hyperbolic functions, where these functions turn up in the answers; in exam questions that ask you to prove a logarithm form or to give an exact value; and in any problem where you know a value of {m:sinh}, {m:cosh} or {m:tanh} and need the {m:x} that gave it.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Inverse hyperbolic functions</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on <a href="hyperbolic-functions.html">Hyperbolic functions</a> and on A-level <a href="../a-level/quadratics.html">Quadratics</a>. You need the definitions of {m:sinh(x)}, {m:cosh(x)} and {m:tanh(x)} in terms of {m:e^x}, their graphs and ranges, and how to solve a quadratic equation. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-undoing-sinh-cosh-and-tanh">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include the inverse hyperbolic functions, their domains and ranges, and the logarithm forms. Boards differ over whether you must derive a logarithm form or may quote it, and over which spelling of the names they use, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Names.</b> This page writes the inverse of {m:sinh} as {m:sinh^(-1)(x)}, like {m:sin^(-1)(x)} in the A-level course. Some textbooks and formula booklets use other names: {m:arsinh(x)} or {m:arcsinh(x)}. The same goes for {m:cosh^(-1)} (arcosh, arccosh) and {m:tanh^(-1)} (artanh, arctanh). The answer boxes accept every spelling.</p>
+    <p><b>Calculator or by hand?</b> Exact answers, such as {m:ln(2+sqrt(3))}, are done by hand. A scientific calculator has {m:sinh^(-1)}, {m:cosh^(-1)} and {m:tanh^(-1)} keys, often behind a hyperbolic button, which are useful for decimals and for checking. If yours does not, use the logarithm forms from this page: they always work.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>A decimal answer says how many decimal places. Questions that ask for a logarithm give the answer as {m:ln(k)} or {m:frac(1, 2)ln(k)} and ask for the number {m:k}.</li>
+        <li>Type the name of a function, if you need one, with brackets round its argument: <span class="typed">sinh^-1(x)</span>.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">Work out {m:cosh(ln 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:e^(ln 3)=3} and {m:e^(-ln 3)=frac(1, 3)}.</li><li>{m:cosh(x)=frac(e^x+e^(-x), 2)}, so {m:cosh(ln 3)=frac(3+frac(1, 3), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10/3">You did not halve. {m:3+frac(1, 3)=frac(10, 3)} is the numerator, and the definition divides it by 2, giving {m:frac(5, 3)}.</li>
+        <li data-if="4/3">You subtracted, which gives {m:sinh(ln 3)}. {m:cosh} adds: {m:3+frac(1, 3)=frac(10, 3)}, and half of that is {m:frac(5, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(ln 3)=frac(3+frac(1, 3), 2)=frac(frac(10, 3), 2)=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="3.732" data-mode="value">
+      <p class="qtext">The quadratic {m:u^2-4u+1=0} has two roots. Find the larger one, to 3 decimal places.</p>
+      <ol class="ladder"><li>Use the quadratic formula, or complete the square.</li><li>{m:u=frac(4+-sqrt(12), 2)=2+-sqrt(3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.268">That is the smaller root, {m:2-sqrt(3)=0.268}. The larger root is {m:2+sqrt(3)=3.732}.</li>
+        <li data-if="1.732">That is {m:sqrt(3)} on its own. The roots are {m:2+sqrt(3)} and {m:2-sqrt(3)}, so the larger is {m:2+1.732=3.732}.</li>
+      </ul>
+      <div class="solution"><p>{m:u=frac(4+-sqrt(16-4), 2)=2+-sqrt(3)}. The larger root is {m:2+sqrt(3)=3.732}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:f(x)=2x+1}. Find {m:f^(-1)(5)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f^(-1)} undoes {m:f}: it gives the {m:x} that {m:f} turned into 5.</li><li>Solve {m:2x+1=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is {m:f(5)=2*5+1}, which goes forwards. {m:f^(-1)(5)} asks which {m:x} gives 5, and {m:2*2+1=5}, so it is 2.</li>
+        <li data-if="3">That is {m:frac(5+1, 2)}: you added 1 instead of taking it away. Undoing {m:2x+1} first subtracts 1, then halves: {m:frac(5-1, 2)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x+1=5} gives {m:x=2}, so {m:f^(-1)(5)=2}. Check: {m:f(2)=5}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.609" data-mode="value">
+      <p class="qtext">Solve {m:e^x=5}. Give {m:x} to 3 decimal places.</p>
+      <ol class="ladder"><li>Take natural logs of both sides.</li><li>{m:x=ln(5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.699">That is log to base 10 of 5. The inverse of {m:e^x} is the natural log, {m:ln(5)=1.609}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=ln(5)=1.609} to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Write {m:ln(6)-ln(3)} as a single logarithm, {m:ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Subtracting logarithms divides the numbers.</li><li>{m:ln(a)-ln(b)=ln(frac(a, b))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is {m:ln(6)+ln(3)=ln(18)}, where adding logarithms multiplies the numbers. Subtracting divides: {m:frac(6, 3)=2}.</li>
+        <li data-if="3">That is {m:6-3}. The numbers inside the logarithms are divided, not subtracted: {m:frac(6, 3)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:ln(6)-ln(3)=ln(frac(6, 3))=ln(2)}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The point {m:(2, 7)} lies on the graph of {m:y=g(x)}, and {m:g} has an inverse. Find {m:g^(-1)(7)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:g(2)=7}.</li><li>The inverse takes the output back to the input.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is the output of {m:g}, not of {m:g^(-1)}. The inverse takes 7 back to the input that made it, which is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:g(2)=7}, so {m:g^(-1)(7)=2}. The graph of the inverse is the reflection in {m:y=x}, so the point {m:(2, 7)} becomes {m:(7, 2)}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Undoing sinh, cosh and tanh</h2>
+    <p>{m:sinh(x)} takes a number {m:x} and gives a value. The <b>inverse hyperbolic functions</b> take that value and give back the {m:x}. For example, {m:sinh(ln 3)=frac(4, 3)}, so {m:sinh^(-1)(frac(4, 3))=ln 3}. The names are short for &ldquo;area hyperbolic sine&rdquo;, and so on. In {m:sinh^(-1)(x)} the {m:-1} means the inverse function, not a reciprocal: {m:frac(1, sinh(x))} is the different function {m:cosech(x)}.</p>
+    <p>A function has an inverse only if each value is reached from one {m:x}. {m:sinh} rises through every value once, and {m:tanh} rises through every value between {m:-1} and {m:1} once, so both have an inverse. {m:cosh} does not: it is even, so every value above 1 is reached from two numbers, {m:x} and {m:-x}. To make an inverse, {m:cosh} is cut down to {m:x>=0} only. Then {m:cosh^(-1)} gives the <b>principal value</b>, which is never negative.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:y=sinh^(-1)(x)} means {m:x=sinh(y)}. The domain of {m:sinh^(-1)} is every real number, and its range is every real number. {m:y=cosh^(-1)(x)} means {m:x=cosh(y)} with {m:y>=0}: its domain is {m:x>=1} and its range is {m:y>=0}. {m:y=tanh^(-1)(x)} means {m:x=tanh(y)}: its domain is {m:-1<x<1} and its range is every real number. The domain of each inverse is the range of the original, and the range of each inverse is the domain of the original (with {m:cosh} cut down to {m:x>=0}).</p>
+    </div>
+    <figure class="figure-lg">{fig:inverse-hyperbolic-arsinh-graph}<figcaption>The graph of {m:y=sinh^(-1)(x)} (solid) is the reflection of {m:y=sinh(x)} (dashed) in the line {m:y=x} (dotted). The two dots are a pair: {m:(ln 2, frac(3, 4))} on {m:sinh}, and {m:(frac(3, 4), ln 2)} on {m:sinh^(-1)}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: values you already know</h3>
+      <p>From the values {m:sinh(ln 2)=frac(3, 4)}, {m:cosh(ln 2)=frac(5, 4)} and {m:tanh(ln 2)=frac(3, 5)}, write down {m:sinh^(-1)(frac(3, 4))}, {m:cosh^(-1)(frac(5, 4))} and {m:tanh^(-1)(frac(3, 5))}.</p>
+      <ol class="steps">
+        <li>An inverse undoes the function, so {m:sinh^(-1)(frac(3, 4))=ln 2}.</li>
+        <li>{m:cosh^(-1)(frac(5, 4))=ln 2}, and {m:ln 2} is positive, so it is the principal value.</li>
+        <li>{m:tanh^(-1)(frac(3, 5))=ln 2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why cosh needs a restriction</h3>
+      <p>The equation {m:cosh(x)=frac(5, 3)} has two solutions, {m:x=ln 3} and {m:x=-ln 3}. Which one is {m:cosh^(-1)(frac(5, 3))}?</p>
+      <ol class="steps">
+        <li>{m:cosh(ln 3)=frac(3+frac(1, 3), 2)=frac(5, 3)}, and {m:cosh} is even, so {m:cosh(-ln 3)=frac(5, 3)} as well.</li>
+        <li>{m:cosh^(-1)} gives the value with {m:y>=0}, so {m:cosh^(-1)(frac(5, 3))=ln 3}.</li>
+        <li>The other solution is {m:-cosh^(-1)(frac(5, 3))=-ln 3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: domain and range</h3>
+      <p>Does {m:cosh^(-1)(frac(1, 2))} exist? Does {m:tanh^(-1)(2)}? Does {m:sinh^(-1)(100)}?</p>
+      <ol class="steps">
+        <li>The domain of {m:cosh^(-1)} is {m:x>=1}, and {m:frac(1, 2)<1}, so {m:cosh^(-1)(frac(1, 2))} does not exist. No value of {m:cosh} is below 1.</li>
+        <li>The domain of {m:tanh^(-1)} is {m:-1<x<1}, and 2 is outside it, so {m:tanh^(-1)(2)} does not exist.</li>
+        <li>The domain of {m:sinh^(-1)} is every real number, so {m:sinh^(-1)(100)} exists.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: making x the subject</h3>
+      <p>Make {m:x} the subject of {m:y=3sinh(x)} and of {m:y=2cosh(x)+1} with {m:x>=0}.</p>
+      <ol class="steps">
+        <li>{m:y=3sinh(x)} gives {m:sinh(x)=frac(y, 3)}, so {m:x=sinh^(-1)(frac(y, 3))}.</li>
+        <li>{m:y=2cosh(x)+1} gives {m:cosh(x)=frac(y-1, 2)}, so {m:x=cosh^(-1)(frac(y-1, 2))}, because {m:x>=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a value from a calculator</h3>
+      <p>Work out {m:sinh^(-1)(2)} to 3 decimal places.</p>
+      <ol class="steps">
+        <li>Use the {m:sinh^(-1)} key: {m:sinh^(-1)(2)=1.4436}.</li>
+        <li>Check: {m:sinh(1.4436)=frac(4.2361-0.2361, 2)=2}.</li>
+        <li>To 3 decimal places, {m:sinh^(-1)(2)=1.444}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:cosh^(-1)(frac(17, 8))} as a logarithm.</p>
+      <ol class="steps">
+        <li>Try {m:x=ln 4}. {m:e^(ln 4)=4} and {m:e^(-ln 4)=frac(1, 4)}, so {m:cosh(ln 4)=frac(4+frac(1, 4), 2)=frac(k, 8)}, where {m:k=}<span class="blank" data-answers="17">___</span>.</li>
+        <li>So {m:cosh^(-1)(frac(17, 8))=ln(m)}, where {m:m=}<span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cosh(ln 4)=frac(frac(17, 4), 2)=frac(17, 8)}, so {m:cosh^(-1)(frac(17, 8))=ln 4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: undoing sinh, cosh and tanh</h2>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Work out {m:sinh^(-1)(0)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sinh^(-1)(0)} is the {m:x} for which {m:sinh(x)=0}.</li><li>What is {m:sinh(0)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:cosh(0)=1}. {m:sinh^(-1)(0)} asks which {m:x} makes {m:sinh(x)} equal to 0, and {m:sinh(0)=0}, so the answer is 0.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(0)=frac(1-1, 2)=0}, so {m:sinh^(-1)(0)=0}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">Work out {m:cosh^(-1)(1)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:cosh^(-1)(1)} is the {m:x} for which {m:cosh(x)=1}.</li><li>What is {m:cosh(0)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the input, 1, copied across. The answer is the {m:x} that makes {m:cosh(x)=1}, and {m:cosh(0)=1}, so {m:cosh^(-1)(1)=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(0)=1}, so {m:cosh^(-1)(1)=0}. This is the lowest point of the range of {m:cosh^(-1)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(frac(4, 3))=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find a number {m:k} with {m:sinh(ln(k))=frac(4, 3)}.</li><li>{m:sinh(ln(k))=frac(k-frac(1, k), 2)}. Try {m:k=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">That is the input, {m:frac(4, 3)}, copied inside the logarithm. {m:sinh^(-1)(frac(4, 3))=ln(3)}, because {m:sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(4, 3)}.</li>
+        <li data-if="1/3">That gives {m:ln(frac(1, 3))=-ln 3}, which is {m:sinh^(-1)(-frac(4, 3))}, the answer for the negative input. For {m:+frac(4, 3)}, {m:k=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(4, 3)}, so {m:sinh^(-1)(frac(4, 3))=ln 3} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:cosh^(-1)(frac(17, 8))=ln(k)} and {m:k>1}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:k} with {m:cosh(ln(k))=frac(17, 8)}.</li><li>{m:cosh(ln(k))=frac(k+frac(1, k), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">That is the other solution of {m:cosh(x)=frac(17, 8)}, which is {m:x=-ln 4}. {m:cosh^(-1)} is never negative, so it gives {m:ln 4}, not {m:ln(frac(1, 4))}.</li>
+        <li data-if="17/8">That is the input copied inside the logarithm. {m:cosh(ln 4)=frac(4+frac(1, 4), 2)=frac(17, 8)}, so {m:k=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(ln 4)=frac(4+frac(1, 4), 2)=frac(17, 8)}. {m:cosh^(-1)} is not negative, so {m:cosh^(-1)(frac(17, 8))=ln 4} and {m:k=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:tanh^(-1)(frac(4, 5))=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:k} with {m:tanh(ln(k))=frac(4, 5)}.</li><li>{m:tanh(ln(k))=frac(k^2-1, k^2+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:e^(2y)=k^2}, which is the first thing you find. Then {m:y=ln(k)} needs the square root: {m:k=sqrt(9)=3}.</li>
+        <li data-if="4/5">That is the input copied inside the logarithm. {m:tanh(ln 3)=frac(9-1, 9+1)=frac(4, 5)}, so {m:k=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:tanh(ln 3)=frac(3^2-1, 3^2+1)=frac(8, 10)=frac(4, 5)}, so {m:tanh^(-1)(frac(4, 5))=ln 3} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The domain of {m:cosh^(-1)(x)} is {m:x>=a}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>The domain of {m:cosh^(-1)} is the range of {m:cosh}.</li><li>What is the smallest value of {m:cosh(x)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the smallest output of {m:cosh^(-1)}, since its range is {m:y>=0}. The domain is the range of {m:cosh}, and {m:cosh(x)>=1}, so {m:a=1}.</li>
+        <li data-if="-1">That is the edge of the domain of {m:tanh^(-1)}. The values of {m:cosh} are never below 1, so for {m:cosh^(-1)}, {m:a=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(x)>=1}, with equality at {m:x=0}, so the inputs to {m:cosh^(-1)} are {m:x>=1} and {m:a=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about {m:cosh^(-1)(x)} is true?</p>
+      <ul class="options">
+        <li data-correct>Its output is never negative</li>
+        <li data-why="Cosh is even, which is exactly why one value of cosh has two inputs. Inverse cosh is defined to give only the non-negative one, so its output is never negative.">Its output can be negative, because cosh is an even function</li>
+        <li data-why="The inputs to inverse cosh are values of cosh, and cosh never takes a value below one, so inputs below one have no answer.">Its domain is every real number</li>
+      </ul>
+      <ol class="ladder"><li>{m:cosh} is cut down to {m:x>=0}.</li><li>The outputs of the inverse are the inputs of the original.</li></ol>
+      <div class="solution"><p>{m:cosh} is cut down to {m:x>=0} so that it has an inverse. The outputs of {m:cosh^(-1)} are those inputs, so {m:cosh^(-1)(x)>=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the range of {m:tanh^(-1)(x)}?</p>
+      <ul class="options">
+        <li data-correct>Every real number</li>
+        <li data-why="That is the range of tanh, which becomes the domain of inverse tanh. An inverse swaps the two: the outputs of inverse tanh are the inputs of tanh, which can be any real number.">Between {m:-1} and {m:1}</li>
+        <li data-why="That is the range of inverse cosh. The function tanh is odd and takes negative inputs to negative outputs, so inverse tanh gives negative answers for negative inputs.">{m:y>=0}</li>
+      </ul>
+      <ol class="ladder"><li>The range of the inverse is the domain of the original.</li><li>What numbers can you put into {m:tanh(x)}?</li></ol>
+      <div class="solution"><p>{m:tanh(x)} can be worked out for any real {m:x}, so {m:tanh^(-1)(x)} takes every real value as {m:x} runs through {m:-1<x<1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The logarithm form of inverse sinh</h2>
+    <p>Because {m:sinh(y)} is built from {m:e^y}, undoing it needs a logarithm. Start with {m:y=sinh^(-1)(x)}, which means {m:x=sinh(y)=frac(e^y-e^(-y), 2)}. Let {m:u=e^y}, and the equation becomes a quadratic in {m:u}. Solving it gives {m:u}, and then {m:y=ln(u)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> For every real {m:x}, {m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}. To prove it: let {m:y=sinh^(-1)(x)} and {m:u=e^y}. Then {m:x=frac(u-frac(1, u), 2)}, so {m:u^2-2xu-1=0}, and {m:u=x+-sqrt(x^2+1)}. Since {m:u=e^y>0}, and {m:sqrt(x^2+1)>abs(x)}, only the plus sign is possible. Then {m:y=ln(u)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the proof</h3>
+      <p>Show that {m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}.</p>
+      <ol class="steps">
+        <li>Let {m:y=sinh^(-1)(x)}, so {m:x=sinh(y)=frac(e^y-e^(-y), 2)}. Put {m:u=e^y}: {m:x=frac(u-frac(1, u), 2)}.</li>
+        <li>Multiply by {m:2u}: {m:2xu=u^2-1}, so {m:u^2-2xu-1=0}.</li>
+        <li>The quadratic formula gives {m:u=frac(2x+-sqrt(4x^2+4), 2)=x+-sqrt(x^2+1)}.</li>
+        <li>{m:u=e^y} is positive. Since {m:sqrt(x^2+1)} is bigger than {m:x}, the root {m:x-sqrt(x^2+1)} is negative, so it is rejected.</li>
+        <li>So {m:e^y=x+sqrt(x^2+1)}, and {m:y=ln(x+sqrt(x^2+1))}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a value from the formula</h3>
+      <p>Work out {m:sinh^(-1)(1)} exactly, and as a decimal to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:sinh^(-1)(1)=ln(1+sqrt(1^2+1))=ln(1+sqrt(2))}.</li>
+        <li>{m:1+sqrt(2)=2.4142}, and {m:ln(2.4142)=0.8814}.</li>
+        <li>So {m:sinh^(-1)(1)=ln(1+sqrt(2))=0.881}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a check against a known value</h3>
+      <p>Use the formula to work out {m:sinh^(-1)(frac(3, 4))}, and compare it with the first lesson.</p>
+      <ol class="steps">
+        <li>{m:sqrt(frac(9, 16)+1)=sqrt(frac(25, 16))=frac(5, 4)}.</li>
+        <li>{m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+frac(5, 4))=ln(2)}.</li>
+        <li>This agrees with {m:sinh(ln 2)=frac(3, 4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative input</h3>
+      <p>Work out {m:sinh^(-1)(-2)}, and compare it with {m:sinh^(-1)(2)}.</p>
+      <ol class="steps">
+        <li>{m:sinh^(-1)(-2)=ln(-2+sqrt(5))=ln(0.2361)=-1.444}.</li>
+        <li>{m:sinh^(-1)(2)=ln(2+sqrt(5))=ln(4.2361)=1.444}.</li>
+        <li>They are opposites, because {m:(sqrt(5)-2)(sqrt(5)+2)=5-4=1}, so {m:sqrt(5)-2=frac(1, sqrt(5)+2)} and its logarithm is the negative.</li>
+      </ol>
+      <p>So {m:sinh^(-1)(-x)=-sinh^(-1)(x)}: {m:sinh^(-1)} is an odd function, like {m:sinh}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the argument is 2x</h3>
+      <p>Write {m:sinh^(-1)(2x)} as a logarithm.</p>
+      <ol class="steps">
+        <li>Replace {m:x} by {m:2x} in the formula: {m:sinh^(-1)(2x)=ln(2x+sqrt((2x)^2+1))}.</li>
+        <li>{m:(2x)^2=4x^2}, so {m:sinh^(-1)(2x)=ln(2x+sqrt(4x^2+1))}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:sinh^(-1)(frac(12, 5))} as a single logarithm.</p>
+      <ol class="steps">
+        <li>{m:sqrt((frac(12, 5))^2+1)=sqrt(frac(169, 25))=frac(a, 5)}, where {m:a=}<span class="blank" data-answers="13">___</span>.</li>
+        <li>{m:sinh^(-1)(frac(12, 5))=ln(frac(12, 5)+frac(13, 5))=ln(k)}, where {m:k=}<span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sinh^(-1)(frac(12, 5))=ln(frac(25, 5))=ln 5}. Check: {m:sinh(ln 5)=frac(5-frac(1, 5), 2)=frac(12, 5)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the logarithm form of inverse sinh</h2>
+    <div class="q" data-answers="0.481" data-mode="value">
+      <p class="qtext">Work out {m:sinh^(-1)(0.5)} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}.</li><li>{m:sqrt(0.25+1)=1.118}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.618">You stopped before taking the logarithm. {m:0.5+1.118=1.618} is {m:e^y}, and {m:y=ln(1.618)=0.481}.</li>
+        <li data-if="-0.481">That uses the other root, {m:0.5-1.118=-0.618}, whose logarithm does not exist, or a minus sign in front. {m:sinh^(-1)(0.5)} is positive: {m:ln(1.618)=0.481}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^(-1)(0.5)=ln(0.5+sqrt(1.25))=ln(1.618)=0.481}.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(frac(8, 15))=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sqrt((frac(8, 15))^2+1)=sqrt(frac(289, 225))}.</li><li>{m:k=x+sqrt(x^2+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17/15">That is {m:sqrt(x^2+1)} on its own. The formula adds {m:x}: {m:frac(8, 15)+frac(17, 15)=frac(25, 15)=frac(5, 3)}.</li>
+        <li data-if="3/5">That subtracts: {m:frac(17, 15)-frac(8, 15)=frac(3, 5)}, which is the reciprocal and the negative root. The formula adds, so {m:k=frac(5, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(64, 225)+1)=frac(17, 15)}, so {m:k=frac(8, 15)+frac(17, 15)=frac(25, 15)=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4.236" data-mode="value">
+      <p class="qtext">To find {m:sinh^(-1)(2)}, you solve {m:u^2-4u-1=0}. Find the positive root, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:u=frac(4+-sqrt(20), 2)=2+-sqrt(5)}.</li><li>Which of the two roots is positive?</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.236">That is the other root, {m:2-sqrt(5)}, which is negative. Since {m:u=e^y} is positive, the answer is {m:2+sqrt(5)=4.236}.</li>
+      </ul>
+      <div class="solution"><p>{m:u=2+-sqrt(5)}, so {m:u=4.236} or {m:u=-0.236}. Only {m:u=4.236} can be {m:e^y}.</p></div>
+    </div>
+    <div class="q" data-answers="1/3" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(-frac(4, 3))=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh^(-1)} is odd.</li><li>{m:sinh^(-1)(frac(4, 3))=ln 3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:sinh^(-1)(frac(4, 3))}, for the positive input. {m:sinh^(-1)} is odd, so the negative input gives {m:-ln 3=ln(frac(1, 3))}.</li>
+        <li data-if="-3">A logarithm cannot have a negative number inside it. The answer is {m:-ln 3}, and {m:-ln 3=ln(frac(1, 3))}, so {m:k=frac(1, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^(-1)(-frac(4, 3))=-sinh^(-1)(frac(4, 3))=-ln 3=ln(frac(1, 3))}, so {m:k=frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(x)=ln 3}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Go back: {m:x=sinh(ln 3)}.</li><li>{m:e^(ln 3)=3} and {m:e^(-ln 3)=frac(1, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/3">You added, which gives {m:cosh(ln 3)=frac(5, 3)}. {m:x=sinh(ln 3)} subtracts: {m:3-frac(1, 3)=frac(8, 3)}, and half of that is {m:frac(4, 3)}.</li>
+        <li data-if="8/3">You did not halve. {m:3-frac(1, 3)=frac(8, 3)} is the numerator, and the definition of {m:sinh} divides it by 2, giving {m:frac(4, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^(-1)(x)=ln 3} means {m:x=sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:sinh^(-1)(x)} for every real {m:x}?</p>
+      <ul class="options">
+        <li data-correct>{m:ln(x+sqrt(x^2+1))}</li>
+        <li data-why="That is the form for inverse cosh, which is only defined from one upwards. Inverse sinh works for every real input, so the square root must be of x squared plus one, which is never negative.">{m:ln(x+sqrt(x^2-1))}</li>
+        <li data-why="The square root is larger than x, so for every x the bracket is negative and its logarithm does not exist.">{m:ln(x-sqrt(x^2+1))}</li>
+      </ul>
+      <ol class="ladder"><li>Which sign keeps the number inside the logarithm positive?</li><li>Look at the quadratic {m:u^2-2xu-1=0}.</li></ol>
+      <div class="solution"><p>{m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}. The quadratic {m:u^2-2xu-1=0} has {m:x^2+1} under the root.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In finding {m:sinh^(-1)(x)}, why is the root {m:u=x-sqrt(x^2+1)} rejected?</p>
+      <ul class="options">
+        <li data-correct>It is negative, and {m:u=e^y} is always positive</li>
+        <li data-why="The number under the root is x squared plus one, which is never negative, so both roots are real numbers for every value of x. The reason lies in their sign.">It is not a real number</li>
+        <li data-why="A quadratic has two roots, and here the product of the two roots is minus one. That means exactly one is positive and one is negative, so the quadratic has two roots and one is rejected.">The quadratic has only one root</li>
+      </ul>
+      <ol class="ladder"><li>What do you know about {m:e^y}?</li><li>The product of the roots of {m:u^2-2xu-1=0} is {m:-1}.</li></ol>
+      <div class="solution"><p>The roots multiply to {m:-1}, so one is positive and one is negative. {m:e^y>0}, so only the positive root is used.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The logarithm forms of inverse cosh and inverse tanh</h2>
+    <p>The same method works for the other two. For {m:cosh^(-1)}, the quadratic has two positive roots that are reciprocals of each other, and the fact that {m:cosh^(-1)} is never negative picks the larger one. For {m:tanh^(-1)}, {m:tanh} is built from {m:e^(2y)}, so the equation is linear in {m:e^(2y)}, and a half appears in front of the logarithm.</p>
+    <div class="key">
+      <p><b>Key idea:</b> For {m:x>=1}, {m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))}. For {m:-1<x<1}, {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))}. For {m:cosh^(-1)}, let {m:y=cosh^(-1)(x)} with {m:y>=0} and {m:u=e^y}. Then {m:u^2-2xu+1=0} and {m:u=x+-sqrt(x^2-1)}. Both roots are positive, and they multiply to 1, so one is at least 1 and the other is at most 1. Since {m:y>=0}, {m:u>=1}, which picks the plus sign.</p>
+    </div>
+    <figure class="figure-lg">{fig:inverse-hyperbolic-arcosh-artanh-graph}<figcaption>The graph of {m:y=cosh^(-1)(x)} (solid) starts at {m:(1, 0)} and rises for {m:x>=1}. The dotted curve below it is {m:y=-cosh^(-1)(x)}, which is not part of {m:cosh^(-1)}. The graph of {m:y=tanh^(-1)(x)} (dashed) lies between the two vertical lines {m:x=-1} and {m:x=1}, which it gets closer to but never reaches.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the proof for inverse cosh</h3>
+      <p>Show that {m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))} for {m:x>=1}.</p>
+      <ol class="steps">
+        <li>Let {m:y=cosh^(-1)(x)}, so {m:x=cosh(y)} and {m:y>=0}. Put {m:u=e^y}: {m:x=frac(u+frac(1, u), 2)}.</li>
+        <li>Multiply by {m:2u}: {m:2xu=u^2+1}, so {m:u^2-2xu+1=0}, and {m:u=x+-sqrt(x^2-1)}.</li>
+        <li>Because {m:y>=0}, {m:u=e^y>=1}. The root {m:x-sqrt(x^2-1)} is at most 1, so it is rejected (it gives the negative solution).</li>
+        <li>So {m:e^y=x+sqrt(x^2-1)}, and {m:y=ln(x+sqrt(x^2-1))}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact value</h3>
+      <p>Work out {m:cosh^(-1)(frac(5, 3))}.</p>
+      <ol class="steps">
+        <li>{m:sqrt((frac(5, 3))^2-1)=sqrt(frac(25, 9)-1)=sqrt(frac(16, 9))=frac(4, 3)}.</li>
+        <li>{m:cosh^(-1)(frac(5, 3))=ln(frac(5, 3)+frac(4, 3))=ln 3}.</li>
+      </ol>
+      <p>This agrees with {m:cosh(ln 3)=frac(5, 3)} from the first lesson.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the principal value</h3>
+      <p>Work out {m:cosh^(-1)(2)}, and find both solutions of {m:cosh(x)=2}.</p>
+      <ol class="steps">
+        <li>{m:cosh^(-1)(2)=ln(2+sqrt(3))=ln(3.732)=1.317}.</li>
+        <li>The other root is {m:2-sqrt(3)=0.268=frac(1, 3.732)}, which gives {m:ln(0.268)=-1.317}.</li>
+        <li>{m:cosh^(-1)(2)} is the non-negative one, 1.317. The two solutions of {m:cosh(x)=2} are {m:x=+-1.317}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the proof for inverse tanh</h3>
+      <p>Show that {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))} for {m:-1<x<1}.</p>
+      <ol class="steps">
+        <li>Let {m:y=tanh^(-1)(x)}, so {m:x=tanh(y)=frac(e^(2y)-1, e^(2y)+1)}. Put {m:w=e^(2y)}: {m:x=frac(w-1, w+1)}.</li>
+        <li>{m:x(w+1)=w-1}, so {m:xw+x=w-1}, and {m:w(1-x)=1+x}. Then {m:w=frac(1+x, 1-x)}.</li>
+        <li>{m:e^(2y)=frac(1+x, 1-x)}, so {m:2y=ln(frac(1+x, 1-x))} and {m:y=frac(1, 2)ln(frac(1+x, 1-x))}.</li>
+      </ol>
+      <p>The fraction is positive only when {m:-1<x<1}, which is the domain of {m:tanh^(-1)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact value of inverse tanh</h3>
+      <p>Work out {m:tanh^(-1)(frac(1, 2))} and {m:tanh^(-1)(-frac(1, 2))}.</p>
+      <ol class="steps">
+        <li>{m:frac(1+frac(1, 2), 1-frac(1, 2))=frac(frac(3, 2), frac(1, 2))=3}.</li>
+        <li>{m:tanh^(-1)(frac(1, 2))=frac(1, 2)ln 3=0.549}.</li>
+        <li>For {m:-frac(1, 2)}, the fraction is {m:frac(frac(1, 2), frac(3, 2))=frac(1, 3)}, so {m:tanh^(-1)(-frac(1, 2))=frac(1, 2)ln(frac(1, 3))=-frac(1, 2)ln 3}.</li>
+      </ol>
+      <p>So {m:tanh^(-1)} is odd, like {m:tanh}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an input outside the domain</h3>
+      <p>Try to work out {m:tanh^(-1)(2)} from the formula.</p>
+      <ol class="steps">
+        <li>{m:frac(1+2, 1-2)=frac(3, -1)=-3}.</li>
+        <li>{m:ln(-3)} does not exist, so {m:tanh^(-1)(2)} does not exist.</li>
+      </ol>
+      <p>This matches the graph: {m:tanh} never reaches 2, so nothing can be undone to give 2.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:tanh^(-1)(frac(3, 5))} as a single logarithm.</p>
+      <ol class="steps">
+        <li>{m:frac(1+frac(3, 5), 1-frac(3, 5))=frac(frac(8, 5), frac(2, 5))=a}, where {m:a=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>{m:tanh^(-1)(frac(3, 5))=frac(1, 2)ln(4)=ln(m)}, where {m:m=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)ln 4=ln(sqrt(4))=ln 2}. This agrees with {m:tanh(ln 2)=frac(3, 5)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the logarithm forms of inverse cosh and inverse tanh</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:cosh^(-1)(frac(5, 4))=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sqrt((frac(5, 4))^2-1)=sqrt(frac(9, 16))}.</li><li>{m:k=x+sqrt(x^2-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That is {m:frac(5, 4)-frac(3, 4)}, the smaller root. It gives {m:-ln 2}, but {m:cosh^(-1)} is never negative, so use the larger root {m:frac(5, 4)+frac(3, 4)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(25, 16)-1)=frac(3, 4)}, so {m:cosh^(-1)(frac(5, 4))=ln(frac(5, 4)+frac(3, 4))=ln 2}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:cosh^(-1)(frac(37, 12))=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sqrt((frac(37, 12))^2-1)=sqrt(frac(1369-144, 144))}.</li><li>{m:1225=35^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35/12">That is {m:sqrt(x^2-1)} on its own. The formula adds {m:x}: {m:frac(37, 12)+frac(35, 12)=frac(72, 12)=6}.</li>
+        <li data-if="1/6">That is the smaller root, which gives {m:-ln 6}. {m:cosh^(-1)} is never negative, so use the larger root, 6.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(1369, 144)-1)=frac(35, 12)}, so {m:k=frac(37, 12)+frac(35, 12)=6}.</p></div>
+    </div>
+    <div class="q" data-answers="1.763" data-mode="value">
+      <p class="qtext">Work out {m:cosh^(-1)(3)} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))}.</li><li>{m:sqrt(9-1)=2.828}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.099">That is {m:ln 3}, which uses the input without the square root part. The formula is {m:ln(3+sqrt(8))=ln(5.828)=1.763}.</li>
+        <li data-if="-1.763">That is the negative solution of {m:cosh(x)=3}. {m:cosh^(-1)} gives the non-negative one, {m:+1.763}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh^(-1)(3)=ln(3+sqrt(8))=ln(5.828)=1.763}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:tanh^(-1)(frac(1, 3))=frac(1, 2)ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:k=frac(1+x, 1-x)}.</li><li>{m:frac(1+frac(1, 3), 1-frac(1, 3))=frac(frac(4, 3), frac(2, 3))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">That is {m:1+x} on its own. The ratio divides by {m:1-x}: {m:frac(frac(4, 3), frac(2, 3))=2}.</li>
+        <li data-if="1/2">That is upside down, {m:frac(1-x, 1+x)}, which gives {m:-tanh^(-1)(frac(1, 3))}. The ratio is {m:frac(1+x, 1-x)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1+frac(1, 3), 1-frac(1, 3))=frac(frac(4, 3), frac(2, 3))=2}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="9/4" data-mode="value">
+      <p class="qtext">{m:tanh^(-1)(frac(5, 13))=frac(1, 2)ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:k=frac(1+x, 1-x)}.</li><li>{m:1+frac(5, 13)=frac(18, 13)} and {m:1-frac(5, 13)=frac(8, 13)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/9">That is upside down, {m:frac(1-x, 1+x)}, which gives {m:-tanh^(-1)(frac(5, 13))}. The ratio is {m:frac(1+x, 1-x)=frac(9, 4)}.</li>
+        <li data-if="18/13">That is {m:1+x} on its own. The ratio divides by {m:1-x=frac(8, 13)}: {m:frac(18, 8)=frac(9, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1+frac(5, 13), 1-frac(5, 13))=frac(frac(18, 13), frac(8, 13))=frac(18, 8)=frac(9, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">{m:tanh^(-1)(x)=frac(1, 2)ln 5}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=tanh(frac(1, 2)ln 5)}, and {m:e^(2y)=5}.</li><li>{m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12/13">That is {m:tanh(ln 5)}, where the half was missed. Here {m:e^(2y)=e^(ln 5)=5}, so {m:x=frac(5-1, 5+1)=frac(2, 3)}.</li>
+        <li data-if="4/5">That divides by 5, not by {m:5+1}. {m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)=frac(4, 6)=frac(2, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2y)=e^(ln 5)=5}, so {m:x=tanh(y)=frac(5-1, 5+1)=frac(4, 6)=frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:tanh^(-1)(x)} for {m:-1<x<1}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(1, 2)ln(frac(1+x, 1-x))}</li>
+        <li data-why="That is upside down, so it gives the negative of inverse tanh. For a positive input, inverse tanh is positive, but this expression is negative.">{m:frac(1, 2)ln(frac(1-x, 1+x))}</li>
+        <li data-why="That is twice too large. The ratio equals e to the two y, so y is half of the logarithm. The half in front is needed.">{m:ln(frac(1+x, 1-x))}</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:x=frac(3, 5)}, where {m:tanh^(-1)(frac(3, 5))=ln 2}.</li><li>{m:tanh} is built from {m:e^(2y)}, not {m:e^y}.</li></ol>
+      <div class="solution"><p>{m:e^(2y)=frac(1+x, 1-x)}, so {m:y=frac(1, 2)ln(frac(1+x, 1-x))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does {m:cosh^(-1)(x)} use {m:x+sqrt(x^2-1)} and not {m:x-sqrt(x^2-1)}?</p>
+      <ul class="options">
+        <li data-correct>The larger root gives a logarithm that is not negative, and inverse cosh is never negative</li>
+        <li data-why="The two roots multiply to one, so both are positive. The smaller one lies between zero and one and gives a negative answer, which is why it is not used.">The smaller root is not a positive number</li>
+        <li data-why="For inputs of at least one, the square root is real and smaller than the input, so the smaller root is defined and positive. It is not used because of the sign of its logarithm.">The smaller root is not defined for inputs of at least one</li>
+      </ul>
+      <ol class="ladder"><li>The two roots multiply to 1.</li><li>What is the sign of {m:ln(u)} for {m:u<1}?</li></ol>
+      <div class="solution"><p>The roots are reciprocals, both positive. The larger gives {m:ln(u)>=0}. The smaller gives {m:ln(u)<=0}, which is the other solution {m:-cosh^(-1)(x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Exact values and using the logarithm forms</h2>
+    <p>The logarithm forms turn the inverse hyperbolic functions into ordinary logarithms, so everything you know about logarithms and surds can be used. This lesson uses them for exact values, for converting between the three inverses, and for a second form of {m:cosh^(-1)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> For {m:x>=1}, {m:cosh^(-1)(x)=sinh^(-1)(sqrt(x^2-1))}, because {m:sinh^2(y)=cosh^2(y)-1} and {m:y>=0} makes {m:sinh(y)} non-negative. Also {m:ln(x-sqrt(x^2-1))=-ln(x+sqrt(x^2-1))}, because the two roots multiply to 1, so {m:cosh^(-1)(x)=-ln(x-sqrt(x^2-1))}. A root that is a surd is simplified in the usual way, such as {m:sqrt(8)=2sqrt(2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two names for one number</h3>
+      <p>Show that {m:sinh^(-1)(sqrt(3))=cosh^(-1)(2)}.</p>
+      <ol class="steps">
+        <li>{m:sinh^(-1)(sqrt(3))=ln(sqrt(3)+sqrt(3+1))=ln(sqrt(3)+2)}.</li>
+        <li>{m:cosh^(-1)(2)=ln(2+sqrt(4-1))=ln(2+sqrt(3))}.</li>
+        <li>The two are the same number, {m:ln(2+sqrt(3))=1.317}.</li>
+      </ol>
+      <p>As a check, if {m:sinh(y)=sqrt(3)} then {m:cosh^2(y)=1+3=4}, so {m:cosh(y)=2}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: simplifying a surd</h3>
+      <p>Write {m:cosh^(-1)(3)} in the form {m:ln(a+b sqrt(2))}.</p>
+      <ol class="steps">
+        <li>{m:cosh^(-1)(3)=ln(3+sqrt(9-1))=ln(3+sqrt(8))}.</li>
+        <li>{m:sqrt(8)=sqrt(4)*sqrt(2)=2sqrt(2)}.</li>
+        <li>So {m:cosh^(-1)(3)=ln(3+2sqrt(2))=1.763}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: inverse cosh as an inverse sinh</h3>
+      <p>Show that {m:cosh^(-1)(x)=sinh^(-1)(sqrt(x^2-1))} for {m:x>=1}, and use it to check {m:cosh^(-1)(frac(5, 3))}.</p>
+      <ol class="steps">
+        <li>Let {m:y=cosh^(-1)(x)}, so {m:cosh(y)=x} and {m:y>=0}. Then {m:sinh^2(y)=cosh^2(y)-1=x^2-1}.</li>
+        <li>For {m:y>=0}, {m:sinh(y)>=0}, so {m:sinh(y)=sqrt(x^2-1)}, and {m:y=sinh^(-1)(sqrt(x^2-1))}.</li>
+        <li>For {m:x=frac(5, 3)}: {m:sqrt(frac(25, 9)-1)=frac(4, 3)}, and {m:sinh^(-1)(frac(4, 3))=ln 3}. This agrees with {m:cosh^(-1)(frac(5, 3))=ln 3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the second form of inverse cosh</h3>
+      <p>Show that {m:ln(x-sqrt(x^2-1))=-ln(x+sqrt(x^2-1))} for {m:x>=1}.</p>
+      <ol class="steps">
+        <li>{m:(x+sqrt(x^2-1))(x-sqrt(x^2-1))=x^2-(x^2-1)=1}.</li>
+        <li>So {m:x-sqrt(x^2-1)=frac(1, x+sqrt(x^2-1))}.</li>
+        <li>{m:ln(frac(1, a))=-ln(a)}, which gives the result.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decimal value</h3>
+      <p>Work out {m:tanh^(-1)(0.6)} to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:frac(1+0.6, 1-0.6)=frac(1.6, 0.4)=4}.</li>
+        <li>{m:tanh^(-1)(0.6)=frac(1, 2)ln 4=ln 2=0.693}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write {m:cosh^(-1)(5)} in the form {m:ln(a+b sqrt(6))}.</p>
+      <ol class="steps">
+        <li>{m:sqrt(25-1)=sqrt(24)=sqrt(4)*sqrt(6)=b sqrt(6)}, where {m:b=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>So {m:cosh^(-1)(5)=ln(a+2sqrt(6))}, where {m:a=}<span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cosh^(-1)(5)=ln(5+2sqrt(6))=2.292}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: exact values and using the logarithm forms</h2>
+    <div class="q" data-answers="2.478" data-mode="value">
+      <p class="qtext">Work out {m:sinh^(-1)(sqrt(35))} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}.</li><li>{m:sqrt(35+1)=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.778">That is {m:ln(sqrt(35))}, the logarithm of the input alone. The formula adds the root of {m:x^2+1}: {m:ln(sqrt(35)+6)=ln(11.916)=2.478}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^(-1)(sqrt(35))=ln(sqrt(35)+sqrt(36))=ln(5.916+6)=ln(11.916)=2.478}.</p></div>
+    </div>
+    <div class="q" data-answers="0.962" data-mode="value">
+      <p class="qtext">Work out {m:cosh^(-1)(1.5)} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))}.</li><li>{m:sqrt(2.25-1)=1.118}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.405">That is {m:ln(1.5)}, the logarithm of the input. The formula adds the root: {m:ln(1.5+1.118)=ln(2.618)=0.962}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh^(-1)(1.5)=ln(1.5+sqrt(1.25))=ln(2.618)=0.962}.</p></div>
+    </div>
+    <div class="q" data-answers="1.099" data-mode="value">
+      <p class="qtext">Work out {m:tanh^(-1)(0.8)} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))}.</li><li>{m:frac(1.8, 0.2)=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.197">That is {m:ln 9}, where the half was missed. {m:tanh^(-1)(0.8)=frac(1, 2)ln 9=1.099}.</li>
+      </ul>
+      <div class="solution"><p>{m:tanh^(-1)(0.8)=frac(1, 2)ln(frac(1.8, 0.2))=frac(1, 2)ln 9=ln 3=1.099}.</p></div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">{m:cosh^(-1)(frac(5, 4))=sinh^(-1)(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:cosh^(-1)(x)=sinh^(-1)(sqrt(x^2-1))}.</li><li>{m:frac(25, 16)-1=frac(9, 16)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/16">That is {m:x^2-1}, without the square root. {m:k=sqrt(frac(9, 16))=frac(3, 4)}.</li>
+        <li data-if="-3/4">{m:cosh^(-1)} is never negative, and {m:sinh^(-1)(-frac(3, 4))} is negative. The value is {m:sinh^(-1)(frac(3, 4))}, so {m:k=frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=sqrt(frac(25, 16)-1)=frac(3, 4)}. Both sides equal {m:ln 2}.</p></div>
+    </div>
+    <div class="q" data-answers="1.732" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(x)=cosh^(-1)(2)}. Find {m:x} to 3 decimal places.</p>
+      <ol class="ladder"><li>Let {m:y=cosh^(-1)(2)}, so {m:cosh(y)=2}. Then {m:x=sinh(y)}.</li><li>{m:sinh^2(y)=cosh^2(y)-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:sinh^2(y)=4-1=3}, the square. Take the root: {m:x=sqrt(3)=1.732}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sinh(y)=sqrt(cosh^2(y)-1)=sqrt(4-1)=sqrt(3)=1.732}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(2)=ln(2+sqrt(b))}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}.</li><li>Put {m:x=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That uses {m:x^2-1}, which is the inverse cosh form. For {m:sinh^(-1)} it is {m:x^2+1=5}.</li>
+        <li data-if="4">That is {m:x^2} on its own. The root is of {m:x^2+1=4+1=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^(-1)(2)=ln(2+sqrt(4+1))=ln(2+sqrt(5))}, so {m:b=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:cosh^(-1)(x)} for {m:x>=1}?</p>
+      <ul class="options">
+        <li data-correct>{m:-ln(x-sqrt(x^2-1))}</li>
+        <li data-why="That is the negative of inverse cosh. The smaller root has a logarithm that is not positive, so this gives the other solution of cosh equal to x, not the principal value.">{m:ln(x-sqrt(x^2-1))}</li>
+        <li data-why="For inputs of at least one the root is smaller than the input, so the bracket is negative and its logarithm does not exist.">{m:ln(sqrt(x^2-1)-x)}</li>
+      </ul>
+      <ol class="ladder"><li>The two roots multiply to 1.</li><li>{m:ln(frac(1, a))=-ln(a)}.</li></ol>
+      <div class="solution"><p>{m:x-sqrt(x^2-1)=frac(1, x+sqrt(x^2-1))}, so {m:-ln(x-sqrt(x^2-1))=ln(x+sqrt(x^2-1))=cosh^(-1)(x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value is equal to {m:sinh^(-1)(sqrt(3))}?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh^(-1)(2)}</li>
+        <li data-why="If the hyperbolic sine is the square root of three, the hyperbolic cosine squared is one plus three, which is four. So the cosine is two, not three.">{m:cosh^(-1)(3)}</li>
+        <li data-why="Inverse tanh is only defined for inputs between minus one and one, and the square root of three is bigger than one, so this does not exist.">{m:tanh^(-1)(sqrt(3))}</li>
+      </ul>
+      <ol class="ladder"><li>Let {m:sinh(y)=sqrt(3)}. What is {m:cosh(y)}?</li><li>{m:cosh^2(y)=1+sinh^2(y)}.</li></ol>
+      <div class="solution"><p>{m:cosh^2(y)=1+3=4}, so {m:cosh(y)=2} and {m:y=cosh^(-1)(2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Solving equations</h2>
+    <p>There are two kinds of equation. In the first, an inverse hyperbolic function is set equal to a number, and you undo it by applying the original function to both sides. In the second, {m:sinh}, {m:cosh} or {m:tanh} is set equal to a number, and you undo it with the inverse. Always check the domain and range first: they tell you whether there is a solution, and how many.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:sinh^(-1)(x)=k} gives {m:x=sinh(k)}, for any {m:k}. {m:cosh^(-1)(x)=k} needs {m:k>=0}, and then {m:x=cosh(k)}. {m:tanh^(-1)(x)=k} gives {m:x=tanh(k)}. Going the other way, {m:sinh(x)=k} gives {m:x=sinh^(-1)(k)}, one solution for every {m:k}. {m:cosh(x)=k} needs {m:k>=1} and gives {m:x=+-cosh^(-1)(k)}. {m:tanh(x)=k} needs {m:-1<k<1} and gives {m:x=tanh^(-1)(k)}. If an equation is a quadratic in {m:cosh(x)}, reject any value below 1.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: undoing an inverse</h3>
+      <p>Solve {m:sinh^(-1)(x)=ln 3} and {m:cosh^(-1)(2x)=ln 2}.</p>
+      <ol class="steps">
+        <li>{m:x=sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(4, 3)}.</li>
+        <li>{m:2x=cosh(ln 2)=frac(2+frac(1, 2), 2)=frac(5, 4)}, so {m:x=frac(5, 8)}.</li>
+        <li>Check the domain: {m:cosh^(-1)(2x)} needs {m:2x>=1}, and {m:2x=frac(5, 4)} is.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no solution</h3>
+      <p>Solve {m:cosh^(-1)(x)=-1}.</p>
+      <ol class="steps">
+        <li>The range of {m:cosh^(-1)} is {m:y>=0}, so it never takes the value {m:-1}.</li>
+        <li>There is no solution. (Applying {m:cosh} would give {m:x=cosh(-1)=1.543}, but {m:cosh^(-1)(1.543)=+1}, not {m:-1}.)</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sinh equal to a number</h3>
+      <p>Solve {m:sinh(x)=2}, giving the exact answer and a decimal to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:x=sinh^(-1)(2)=ln(2+sqrt(5))}.</li>
+        <li>{m:x=1.444}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: cosh equal to a number</h3>
+      <p>Solve {m:cosh(x)=3}.</p>
+      <ol class="steps">
+        <li>{m:3>=1}, so there are two solutions, {m:x=+-cosh^(-1)(3)}.</li>
+        <li>{m:cosh^(-1)(3)=ln(3+2sqrt(2))=1.763}, so {m:x=1.763} or {m:x=-1.763}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic in cosh</h3>
+      <p>Solve {m:2cosh^2(x)-5cosh(x)+2=0}.</p>
+      <ol class="steps">
+        <li>Factorise with {m:c=cosh(x)}: {m:(2c-1)(c-2)=0}, so {m:cosh(x)=frac(1, 2)} or {m:cosh(x)=2}.</li>
+        <li>{m:cosh(x)>=1}, so {m:cosh(x)=frac(1, 2)} has no solution.</li>
+        <li>{m:cosh(x)=2} gives {m:x=+-cosh^(-1)(2)=+-ln(2+sqrt(3))=+-1.317}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tanh equal to a number</h3>
+      <p>Solve {m:3tanh(x)=2}, and say what happens if you try {m:3tanh(x)=4}.</p>
+      <ol class="steps">
+        <li>{m:tanh(x)=frac(2, 3)}, so {m:x=tanh^(-1)(frac(2, 3))=frac(1, 2)ln(frac(frac(5, 3), frac(1, 3)))=frac(1, 2)ln 5=0.805}.</li>
+        <li>{m:3tanh(x)=4} gives {m:tanh(x)=frac(4, 3)}, which is not between {m:-1} and {m:1}, so there is no solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: undoing inverse tanh</h3>
+      <p>Solve {m:tanh^(-1)(x)=2} to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:x=tanh(2)=frac(e^2-e^(-2), e^2+e^(-2))}.</li>
+        <li>{m:e^2=7.389} and {m:e^(-2)=0.135}, so {m:x=frac(7.254, 7.524)=0.964}.</li>
+      </ol>
+      <p>The answer is between {m:-1} and {m:1}, as the domain of {m:tanh^(-1)} needs.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:tanh^(-1)(x)=ln 3}.</p>
+      <ol class="steps">
+        <li>{m:x=tanh(ln 3)=frac(e^(2ln 3)-1, e^(2ln 3)+1)}, and {m:e^(2ln 3)=}<span class="blank" data-answers="9">___</span>.</li>
+        <li>So {m:x=frac(9-1, 9+1)=frac(8, 10)=}<span class="blank" data-answers="4/5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=frac(4, 5)}. This agrees with {m:tanh^(-1)(frac(4, 5))=ln 3} from the first lesson.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: solving equations</h2>
+    <div class="q" data-answers="15/8" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(x)=ln 4}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=sinh(ln 4)}.</li><li>{m:e^(ln 4)=4} and {m:e^(-ln 4)=frac(1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17/8">You added, which gives {m:cosh(ln 4)}. {m:sinh} subtracts: {m:4-frac(1, 4)=frac(15, 4)}, and half of that is {m:frac(15, 8)}.</li>
+        <li data-if="15/4">You did not halve. {m:4-frac(1, 4)=frac(15, 4)} is the numerator, and the definition divides it by 2, giving {m:frac(15, 8)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sinh(ln 4)=frac(4-frac(1, 4), 2)=frac(frac(15, 4), 2)=frac(15, 8)}.</p></div>
+    </div>
+    <div class="q" data-answers="37/12" data-mode="value">
+      <p class="qtext">{m:cosh^(-1)(x)=ln 6}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=cosh(ln 6)}.</li><li>{m:e^(ln 6)=6} and {m:e^(-ln 6)=frac(1, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="37/6">You did not halve. {m:6+frac(1, 6)=frac(37, 6)} is the numerator, and the definition divides it by 2, giving {m:frac(37, 12)}.</li>
+        <li data-if="35/12">You subtracted, which gives {m:sinh(ln 6)}. {m:cosh} adds: {m:6+frac(1, 6)=frac(37, 6)}, and half of that is {m:frac(37, 12)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=cosh(ln 6)=frac(6+frac(1, 6), 2)=frac(37, 12)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/5" data-mode="value">
+      <p class="qtext">{m:tanh^(-1)(x)=ln 2}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=tanh(ln 2)}.</li><li>{m:tanh(y)=frac(sinh(y), cosh(y))}, with {m:sinh(ln 2)=frac(3, 4)} and {m:cosh(ln 2)=frac(5, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/3">That is upside down: {m:cosh} over {m:sinh}, which is {m:coth(ln 2)}. {m:tanh} is {m:sinh} over {m:cosh}, {m:frac(3, 4)/frac(5, 4)=frac(3, 5)}.</li>
+        <li data-if="3/4">That is {m:sinh(ln 2)} on its own. {m:tanh} divides by {m:cosh(ln 2)=frac(5, 4)}, giving {m:frac(3, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=tanh(ln 2)=frac(2-frac(1, 2), 2+frac(1, 2))=frac(frac(3, 2), frac(5, 2))=frac(3, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(2x)=ln 3}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>First find {m:2x=sinh(ln 3)}.</li><li>Then halve it.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">That is {m:2x}, not {m:x}. {m:sinh(ln 3)=frac(4, 3)} equals {m:2x}, so {m:x=frac(2, 3)}.</li>
+        <li data-if="8/3">You doubled instead of halving. {m:2x=frac(4, 3)}, so {m:x=frac(4, 3)/2=frac(2, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2x=sinh(ln 3)=frac(4, 3)}, so {m:x=frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2.095" data-mode="value">
+      <p class="qtext">Solve {m:sinh(x)=4}. Give {m:x} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:x=sinh^(-1)(4)}.</li><li>{m:sinh^(-1)(4)=ln(4+sqrt(17))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.386">That is {m:ln 4}, the logarithm of the value. {m:sinh(x)=4} gives {m:x=ln(4+sqrt(17))=ln(8.123)=2.095}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sinh^(-1)(4)=ln(4+sqrt(16+1))=ln(8.123)=2.095}.</p></div>
+    </div>
+    <div class="q" data-answers="1.567" data-mode="value">
+      <p class="qtext">Solve {m:cosh(x)=frac(5, 2)} for {m:x>0}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:x=cosh^(-1)(frac(5, 2))}.</li><li>{m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.916">That is {m:ln(2.5)}, the logarithm of the value. {m:x=ln(2.5+sqrt(5.25))=ln(4.791)=1.567}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=cosh^(-1)(2.5)=ln(2.5+sqrt(6.25-1))=ln(4.791)=1.567}.</p></div>
+    </div>
+    <div class="q" data-answers="1.763" data-mode="value">
+      <p class="qtext">Solve {m:3cosh^2(x)-10cosh(x)+3=0} for {m:x>0}, to 3 decimal places.</p>
+      <ol class="ladder"><li>Factorise in {m:cosh(x)}: {m:(3c-1)(c-3)=0}.</li><li>Which of the two values of {m:cosh(x)} is at least 1?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.099">That is {m:ln 3}. {m:cosh(x)=3} gives {m:x=cosh^(-1)(3)=ln(3+sqrt(8))=1.763}, not {m:ln 3}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3c-1)(c-3)=0}, so {m:cosh(x)=frac(1, 3)} or {m:cosh(x)=3}. The first is below 1, so it has no solution. {m:x=cosh^(-1)(3)=1.763}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these equations has no real solution?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh(x)=frac(1, 2)}</li>
+        <li data-why="Sinh takes every real value exactly once, so this equation has one solution, the inverse sinh of five.">{m:sinh(x)=5}</li>
+        <li data-why="Tanh takes every value between minus one and one, and one half is in that range, so this equation has one solution.">{m:tanh(x)=frac(1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Compare each value with the range of the function.</li><li>The range of {m:cosh} is {m:y>=1}.</li></ol>
+      <div class="solution"><p>{m:cosh(x)>=1}, so {m:cosh(x)=frac(1, 2)} has no solution. {m:sinh(x)=5} has one, and {m:tanh(x)=frac(1, 2)} has one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Solve {m:cosh^(-1)(x)=-2}.</p>
+      <ul class="options">
+        <li data-correct>There is no solution, because inverse cosh is never negative</li>
+        <li data-why="Cosh of minus two equals cosh of two, about 3.76, and inverse cosh of that is plus two, not minus two. So this value does not satisfy the equation.">{m:x=cosh(-2)}</li>
+        <li data-why="A negative number is outside the domain of inverse cosh, which starts at one, so inverse cosh of it does not exist.">{m:x=-cosh(2)}</li>
+      </ul>
+      <ol class="ladder"><li>What is the range of {m:cosh^(-1)}?</li><li>Can the output be {m:-2}?</li></ol>
+      <div class="solution"><p>The range of {m:cosh^(-1)} is {m:y>=0}, so its output can never be {m:-2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:y=sinh^(-1)(x)}, so {m:x=sinh(y)}, and write {m:sinh(y)} using {m:e^y}.</li><li>Multiply by {m:e^y} to get a quadratic in {m:e^y}, and think about which root is positive.</li></ol>
+      <div class="solution">
+        <p>{m:x=frac(e^y-e^(-y), 2)}. With {m:u=e^y}: {m:u^2-2xu-1=0}, so {m:u=x+-sqrt(x^2+1)}. {m:u>0} and {m:sqrt(x^2+1)>abs(x)}, so {m:u=x+sqrt(x^2+1)} and {m:y=ln(x+sqrt(x^2+1))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=sinh(y)} written in terms of {m:e^y} and {m:e^(-y)}</li><li><b>M1</b> for a quadratic in {m:u=e^y}</li><li><b>A1</b> for {m:u=x+-sqrt(x^2+1)}</li><li><b>A1</b> for rejecting the negative root because {m:e^y>0}, and taking the logarithm</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))} for {m:-1<x<1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:y=tanh^(-1)(x)}, so {m:x=tanh(y)}.</li><li>Write {m:tanh(y)} using {m:e^(2y)}, then make {m:e^(2y)} the subject.</li></ol>
+      <div class="solution">
+        <p>{m:x=frac(e^(2y)-1, e^(2y)+1)}, so {m:x*e^(2y)+x=e^(2y)-1}, and {m:e^(2y)(1-x)=1+x}. So {m:e^(2y)=frac(1+x, 1-x)} and {m:y=frac(1, 2)ln(frac(1+x, 1-x))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)}</li><li><b>M1</b> for making {m:e^(2y)} the subject: {m:e^(2y)=frac(1+x, 1-x)}</li><li><b>A1</b> for taking logarithms and halving</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:sinh(cosh^(-1)(x))=sqrt(x^2-1)} for {m:x>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:y=cosh^(-1)(x)}, so {m:cosh(y)=x}.</li><li>Use {m:cosh^2(y)-sinh^2(y)=1}, and think about the sign of {m:sinh(y)}.</li></ol>
+      <div class="solution">
+        <p>{m:cosh(y)=x}, so {m:sinh^2(y)=cosh^2(y)-1=x^2-1}. Since {m:y>=0}, {m:sinh(y)>=0}, so {m:sinh(y)=sqrt(x^2-1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cosh(y)=x} with {m:y=cosh^(-1)(x)}</li><li><b>M1</b> for {m:sinh^2(y)=cosh^2(y)-1=x^2-1}</li><li><b>A1</b> for the positive root, because {m:y>=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:tanh(2tanh^(-1)(x))=frac(2x, 1+x^2)} for {m:-1<x<1}. You may use {m:tanh(2y)=frac(2tanh(y), 1+tanh^2(y))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:y=tanh^(-1)(x)}. What is {m:tanh(y)}?</li><li>Put it into the double angle formula.</li></ol>
+      <div class="solution">
+        <p>{m:y=tanh^(-1)(x)} gives {m:tanh(y)=x}. Then {m:tanh(2y)=frac(2tanh(y), 1+tanh^2(y))=frac(2x, 1+x^2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:tanh(y)=x} where {m:y=tanh^(-1)(x)}</li><li><b>M1</b> for substituting into {m:frac(2tanh(y), 1+tanh^2(y))}</li><li><b>A1</b> for {m:frac(2x, 1+x^2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:sinh^(-1)(-x)=-sinh^(-1)(x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:y=sinh^(-1)(x)}, so {m:sinh(y)=x}.</li><li>{m:sinh} is an odd function.</li></ol>
+      <div class="solution">
+        <p>{m:sinh(y)=x}, and {m:sinh} is odd, so {m:sinh(-y)=-x}. That means {m:-y=sinh^(-1)(-x)}, so {m:sinh^(-1)(-x)=-y=-sinh^(-1)(x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y=sinh^(-1)(x)} giving {m:sinh(y)=x}</li><li><b>M1</b> for {m:sinh(-y)=-sinh(y)=-x}</li><li><b>A1</b> for {m:sinh^(-1)(-x)=-y=-sinh^(-1)(x)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the logarithm back to the function</h2>
+    <p>So far you started with a value and found the {m:x} that made it. You can also start with a logarithm and ask what the hyperbolic function of it is. The logarithm form turns {m:sinh}, {m:cosh} and {m:tanh} of a logarithm into plain fractions.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the value to the logarithm: {m:sinh^(-1)(frac(4, 3))=ln 3}, by solving a quadratic in {m:e^y}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the logarithm to the value: {m:sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(4, 3)}. Use {m:e^(ln k)=k} and {m:e^(-ln k)=frac(1, k)}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a hyperbolic function of a logarithm</h3>
+      <p>Work out {m:cosh(ln(3+2sqrt(2)))}.</p>
+      <ol class="steps">
+        <li>Let {m:a=3+2sqrt(2)}. Then {m:frac(1, a)=3-2sqrt(2)}, because {m:(3+2sqrt(2))(3-2sqrt(2))=9-8=1}.</li>
+        <li>{m:cosh(ln a)=frac(a+frac(1, a), 2)=frac(6, 2)=3}.</li>
+      </ol>
+      <p>This is the same fact as {m:cosh^(-1)(3)=ln(3+2sqrt(2))}, run backwards.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the inverse equation</h3>
+      <p>If {m:x=sinh(t)}, write {m:t} in terms of {m:x}.</p>
+      <ol class="steps">
+        <li>Undo {m:sinh} by applying {m:sinh^(-1)} to both sides: {m:t=sinh^(-1)(x)}.</li>
+        <li>It is not {m:frac(1, sinh(x))}: that is a reciprocal, and the inverse function is a different thing.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Work out {m:sinh(ln(1+sqrt(2)))}. Type only the number.</p>
+      <ol class="ladder"><li>Let {m:a=1+sqrt(2)}. Then {m:frac(1, a)=sqrt(2)-1}.</li><li>{m:sinh(ln a)=frac(a-frac(1, a), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You did not halve. {m:a-frac(1, a)=2} is the numerator, and the definition divides it by 2, giving 1.</li>
+        <li data-if="1.414">You added, which gives {m:cosh(ln a)=sqrt(2)}. {m:sinh} subtracts: {m:(1+sqrt(2))-(sqrt(2)-1)=2}, and half of that is 1.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 1+sqrt(2))=sqrt(2)-1}, so {m:sinh(ln(1+sqrt(2)))=frac((1+sqrt(2))-(sqrt(2)-1), 2)=frac(2, 2)=1}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Work out {m:cosh(ln(2+sqrt(3)))}. Type only the number.</p>
+      <ol class="ladder"><li>Let {m:a=2+sqrt(3)}. Then {m:frac(1, a)=2-sqrt(3)}.</li><li>{m:cosh(ln a)=frac(a+frac(1, a), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You did not halve. {m:a+frac(1, a)=4} is the numerator, and the definition divides it by 2, giving 2.</li>
+        <li data-if="1.732">You subtracted, which gives {m:sinh(ln a)=sqrt(3)}. {m:cosh} adds: {m:(2+sqrt(3))+(2-sqrt(3))=4}, and half of that is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2+sqrt(3))=2-sqrt(3)}, so {m:cosh(ln(2+sqrt(3)))=frac(4, 2)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">Work out {m:tanh(frac(1, 2)ln 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)}.</li><li>{m:e^(2y)=e^(ln 3)=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is upside down: the denominator over the numerator. {m:tanh(y)=frac(3-1, 3+1)=frac(1, 2)}.</li>
+        <li data-if="4/5">That is {m:tanh(ln 3)}, where the half was missed. Here {m:e^(2y)=e^(ln 3)=3}, so {m:tanh(y)=frac(3-1, 3+1)=frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2y)=3}, so {m:tanh(y)=frac(3-1, 3+1)=frac(2, 4)=frac(1, 2)}. This is {m:tanh^(-1)(frac(1, 2))=frac(1, 2)ln 3} run backwards.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">A point on the graph of {m:y=cosh^(-1)(x)} has {m:y=ln 3}. Find its {m:x}-coordinate. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y=cosh^(-1)(x)} means {m:x=cosh(y)}.</li><li>{m:cosh(ln 3)=frac(3+frac(1, 3), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">You subtracted, which gives {m:sinh(ln 3)}. {m:cosh} adds: {m:3+frac(1, 3)=frac(10, 3)}, and half of that is {m:frac(5, 3)}.</li>
+        <li data-if="10/3">You did not halve. {m:3+frac(1, 3)=frac(10, 3)} is the numerator, and the definition divides it by 2, giving {m:frac(5, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=cosh(ln 3)=frac(3+frac(1, 3), 2)=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="arsinh(x);arsinh x;arsinhx;arcsinh(x);arcsinh x;sinh^-1(x);sinh^(-1)(x)" data-mode="exact">
+      <p class="qtext">{m:x=sinh(t)}. Write {m:t} in terms of {m:x}. Type your answer on one line, like <span class="typed">tanh^-1(2x)</span>.</p>
+      <ol class="ladder"><li>You need the function that undoes {m:sinh}.</li><li>Write the function {m:sinh} with a power of minus one, then the brackets.</li></ol>
+      <ul class="wrong">
+        <li data-if="cosh^-1(x)">{m:cosh^(-1)} undoes {m:cosh}. Here {m:x} is {m:sinh(t)}, so the function that undoes it is {m:sinh^(-1)}.</li>
+        <li data-if="1/sinh(x)">That is the reciprocal, {m:cosech(x)}, not the inverse. To undo {m:sinh}, apply {m:sinh^(-1)}: {m:t=sinh^(-1)(x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sinh(t)}, so {m:t=sinh^(-1)(x)}. Some books write {m:arsinh(x)} or {m:arcsinh(x)} instead.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The point {m:(a, b)} lies on {m:y=sinh^(-1)(x)}. Which point lies on {m:y=sinh(x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:(b, a)}</li>
+        <li data-why="That is the original point with both signs changed. The graphs of a function and its inverse are reflections in the line y equals x, which swaps the two coordinates rather than changing signs.">{m:(-a, -b)}</li>
+        <li data-why="That keeps the same coordinates, so it would lie on both graphs. The two graphs only meet where a point lies on the line y equals x, so in general this is not on sinh.">{m:(a, b)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:b=sinh^(-1)(a)} means {m:a=sinh(b)}.</li><li>The graph of the inverse is the reflection in {m:y=x}.</li></ol>
+      <div class="solution"><p>{m:b=sinh^(-1)(a)} means {m:sinh(b)=a}, so the point {m:(b, a)} is on the graph of {m:y=sinh(x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:sinh^(-1)(x)=frac(1, sinh(x))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The minus one means the inverse function, not the reciprocal. The reciprocal {m:frac(1, sinh(x))} is {m:cosech(x)}. At {m:x=1}, {m:sinh^(-1)(1)} is about 0.881 but {m:frac(1, sinh(1))} is about 0.851</li>
+        <li data-why="The reciprocal of cosh is sech, which is still a reciprocal and not an inverse. The minus one on a function name means the inverse function, whichever function it is.">It should be one over cosh x</li>
+        <li data-why="The two sides are different functions. At x equal to one, the left side is about 0.881 and the right side is about 0.851, so the statement is false.">Nothing: both sides are the same function</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=1}: {m:sinh(1)=1.1752}.</li><li>What does {m:sinh^(-1)(1)} ask for?</li></ol>
+      <div class="solution"><p>{m:sinh^(-1)(1)=ln(1+sqrt(2))=0.881}, the {m:x} with {m:sinh(x)=1}. But {m:frac(1, sinh(1))=frac(1, 1.1752)=0.851}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:cosh^(-1)(-2)=-cosh^(-1)(2)}, because {m:cosh^(-1)} is odd like {m:sinh^(-1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh^(-1)(-2)} does not exist: the domain is {m:x>=1}, so {m:cosh^(-1)} is not odd, and it has no value at {m:-2}</li>
+        <li data-why="Cosh being an even function does not make minus two a possible input. The cosh function never equals minus two, so there is no number to give.">It should be {m:+cosh^(-1)(2)}, because cosh is even</li>
+        <li data-why="Inverse cosh cannot be odd, because its domain starts at one. An odd function needs minus x to be allowed whenever x is, and here it is not.">Nothing: inverse cosh is an odd function</li>
+      </ul>
+      <ol class="ladder"><li>What is the smallest value of {m:cosh(x)}?</li><li>Can {m:cosh(x)=-2}?</li></ol>
+      <div class="solution"><p>{m:cosh(x)>=1}, so no {m:x} has {m:cosh(x)=-2}. The domain of {m:cosh^(-1)} is {m:x>=1}, which does not include {m:-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:tanh^(-1)(2)=frac(1, 2)ln(frac(1+2, 1-2))=frac(1, 2)ln(-3)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The domain of {m:tanh^(-1)} is {m:-1<x<1}. For {m:x=2} the logarithm is of a negative number, so {m:tanh^(-1)(2)} does not exist</li>
+        <li data-why="The formula is right, and the arithmetic of one plus two over one minus two is also right. The mistake is in carrying on: a logarithm of a negative number does not exist.">The formula should have one minus x on the numerator</li>
+        <li data-why="The value of the logarithm of minus three is not a negative number: there is no such value at all. So the problem is that the input is outside the domain.">The answer should be minus a half of the logarithm of three</li>
+      </ul>
+      <ol class="ladder"><li>What is the range of {m:tanh}?</li><li>Can {m:tanh(y)=2}?</li></ol>
+      <div class="solution"><p>{m:tanh(y)} is always between {m:-1} and {m:1}, so {m:tanh(y)=2} has no solution, and {m:tanh^(-1)(2)} does not exist.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> to find {m:sinh^(-1)(1)}, solve {m:u^2-2u-1=0}, so {m:u=1+-sqrt(2)}, and {m:sinh^(-1)(1)=ln(1+sqrt(2))} or {m:ln(1-sqrt(2))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:1-sqrt(2)} is negative, so {m:ln(1-sqrt(2))} does not exist. There is only one answer, {m:ln(1+sqrt(2))}</li>
+        <li data-why="The quadratic formula does give two roots, one with a plus sign and one with a minus sign. Dan has the roots right. The mistake is using the negative root as if it could be e to the y.">The quadratic has only one root</li>
+        <li data-why="Both would be correct only if the second root were positive, but one minus the square root of two is about minus 0.41. A logarithm of a negative number does not exist.">Both answers are right, because inverse sinh has two values</li>
+      </ul>
+      <ol class="ladder"><li>{m:u=e^y}. Can it be negative?</li><li>{m:sqrt(2)=1.414}.</li></ol>
+      <div class="solution"><p>{m:1-sqrt(2)=-0.414} is negative, but {m:u=e^y>0}. Only {m:u=1+sqrt(2)} is possible, so {m:sinh^(-1)(1)=ln(1+sqrt(2))=0.881}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:cosh(x)=3}, so {m:x=cosh^(-1)(3)=1.763}, and that is the only solution. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh} is even, so {m:cosh(-1.763)=3} as well. The solutions are {m:x=+-1.763}</li>
+        <li data-why="Inverse cosh of three is correct, and one point seven six three is the right value of it. The mistake is only that the equation has a second solution, found by changing the sign.">{m:cosh^(-1)(3)} is not {m:1.763}</li>
+        <li data-why="The equation is solved by taking inverse cosh, not by taking inverse sinh, and the two give different numbers. The mistake is a missing second solution.">She should have used inverse sinh instead</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:cosh(-1.763)}?</li><li>How many times does the graph of {m:cosh} cross the line {m:y=3}?</li></ol>
+      <div class="solution"><p>{m:cosh(x)=3} has two solutions, {m:x=1.763} and {m:x=-1.763}. {m:cosh^(-1)(3)} gives only the positive one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Faye says:</b> {m:sinh^(-1)(a)+sinh^(-1)(b)=sinh^(-1)(a+b)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>It is not true in general. With {m:a=frac(3, 4)} and {m:b=frac(4, 3)}, the left side is {m:ln 2+ln 3=ln 6=1.792}, but {m:sinh^(-1)(frac(25, 12))=1.480}</li>
+        <li data-why="Inverse sinh does have a logarithm form, but that does not make it add up like this. At three quarters and four thirds the two sides are about 1.79 and 1.48, which are different.">It is true only when a and b are both positive</li>
+        <li data-why="The domain of inverse sinh is every real number, so the sum a plus b is always allowed. The statement fails for a different reason: it is false for most values of a and b.">The sum a plus b may be outside the domain</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:a=frac(3, 4)} and {m:b=frac(4, 3)}. You know {m:sinh^(-1)(frac(3, 4))} and {m:sinh^(-1)(frac(4, 3))}.</li><li>{m:frac(3, 4)+frac(4, 3)=frac(25, 12)}.</li></ol>
+      <div class="solution"><p>{m:sinh^(-1)(frac(3, 4))+sinh^(-1)(frac(4, 3))=ln 2+ln 3=1.792}. But {m:sinh^(-1)(frac(25, 12))=ln(frac(25, 12)+frac(sqrt(769), 12))=1.480}. A function of a sum is not the sum of the functions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(frac(5, 12))=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sqrt((frac(5, 12))^2+1)=sqrt(frac(169, 144))}.</li><li>{m:k=x+sqrt(x^2+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3">That subtracts: {m:frac(13, 12)-frac(5, 12)=frac(8, 12)=frac(2, 3)}, which is the reciprocal root. The formula adds, so {m:k=frac(18, 12)=frac(3, 2)}.</li>
+        <li data-if="13/12">That is {m:sqrt(x^2+1)} on its own. The formula adds {m:x}: {m:frac(5, 12)+frac(13, 12)=frac(18, 12)=frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(25, 144)+1)=frac(13, 12)}, so {m:k=frac(5, 12)+frac(13, 12)=frac(18, 12)=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/4" data-mode="value">
+      <p class="qtext">{m:cosh^(-1)(frac(41, 40))=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sqrt((frac(41, 40))^2-1)=sqrt(frac(1681-1600, 1600))}.</li><li>{m:81=9^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/5">That is the smaller root, {m:frac(41, 40)-frac(9, 40)=frac(32, 40)}. It gives {m:-ln(frac(5, 4))}, but {m:cosh^(-1)} is never negative, so use the larger root.</li>
+        <li data-if="9/40">That is {m:sqrt(x^2-1)} on its own. The formula adds {m:x}: {m:frac(41, 40)+frac(9, 40)=frac(50, 40)=frac(5, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(1681, 1600)-1)=frac(9, 40)}, so {m:k=frac(41, 40)+frac(9, 40)=frac(50, 40)=frac(5, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:tanh^(-1)(frac(1, 2))=frac(1, 2)ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:k=frac(1+x, 1-x)}.</li><li>{m:frac(frac(3, 2), frac(1, 2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">That is {m:1+x} on its own. The ratio divides by {m:1-x=frac(1, 2)}: {m:frac(frac(3, 2), frac(1, 2))=3}.</li>
+        <li data-if="1/3">That is upside down, {m:frac(1-x, 1+x)}, which gives {m:-tanh^(-1)(frac(1, 2))}. The ratio is {m:frac(1+x, 1-x)=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1+frac(1, 2), 1-frac(1, 2))=frac(frac(3, 2), frac(1, 2))=3}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many real solutions does {m:tanh(x)=frac(3, 2)} have? Type only the number.</p>
+      <ol class="ladder"><li>What is the range of {m:tanh}?</li><li>Is {m:frac(3, 2)} in it?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the number of solutions of {m:tanh(x)=k} when {m:-1<k<1}. But {m:frac(3, 2)} is above 1, which {m:tanh} never reaches, so there are none.</li>
+        <li data-if="2">That is the answer for {m:cosh(x)=k}, which has two solutions when {m:k>1}. {m:tanh} is different: its outputs are between {m:-1} and {m:1}, so {m:frac(3, 2)} is never reached and there are none.</li>
+      </ul>
+      <div class="solution"><p>{m:-1<tanh(x)<1}, and {m:frac(3, 2)>1}, so there are no solutions.</p></div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(x)=ln 2}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=sinh(ln 2)}.</li><li>{m:e^(ln 2)=2} and {m:e^(-ln 2)=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/4">You added, which gives {m:cosh(ln 2)}. {m:sinh} subtracts: {m:2-frac(1, 2)=frac(3, 2)}, and half of that is {m:frac(3, 4)}.</li>
+        <li data-if="3/2">You did not halve. {m:2-frac(1, 2)=frac(3, 2)} is the numerator, and the definition divides it by 2, giving {m:frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sinh(ln 2)=frac(2-frac(1, 2), 2)=frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.693" data-mode="value">
+      <p class="qtext">Solve {m:tanh(x)=frac(3, 5)}. Give {m:x} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:x=tanh^(-1)(frac(3, 5))=frac(1, 2)ln(frac(1+k, 1-k))} with {m:k=frac(3, 5)}.</li><li>{m:frac(frac(8, 5), frac(2, 5))=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.386">That is {m:ln 4}, where the half was missed. {m:x=frac(1, 2)ln 4=0.693}.</li>
+        <li data-if="0.6">That is the value of {m:tanh(x)}, not the {m:x}. The solution is {m:x=tanh^(-1)(0.6)=frac(1, 2)ln 4=0.693}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=tanh^(-1)(frac(3, 5))=frac(1, 2)ln(frac(8, 5)/frac(2, 5))=frac(1, 2)ln 4=0.693}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:cosh(x)=frac(13, 5)} and {m:x>0}. Write the solution as {m:x=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x=cosh^(-1)(frac(13, 5))}.</li><li>{m:sqrt((frac(13, 5))^2-1)=sqrt(frac(144, 25))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/5">That is the other solution, {m:x=-ln 5}. The question says {m:x>0}, so {m:k>1}, and {m:k=5}.</li>
+        <li data-if="12/5">That is {m:sqrt(x^2-1)} on its own. The formula adds the input: {m:frac(13, 5)+frac(12, 5)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(169, 25)-1)=frac(12, 5)}, so {m:k=frac(13, 5)+frac(12, 5)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="1.175" data-mode="value">
+      <p class="qtext">Solve {m:sinh^(-1)(x)=1}. Give {m:x} to 3 decimal places.</p>
+      <ol class="ladder"><li>Apply {m:sinh} to both sides.</li><li>{m:x=sinh(1)=frac(e-e^(-1), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.881">That is {m:sinh^(-1)(1)}, which goes the wrong way. The equation says that {m:sinh^(-1)(x)} is 1, so {m:x=sinh(1)=1.175}.</li>
+        <li data-if="1.543">That is {m:cosh(1)}. The equation involves {m:sinh^(-1)}, so undo it with {m:sinh}: {m:sinh(1)=1.175}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^(-1)(x)=1} means {m:x=sinh(1)=frac(2.7183-0.3679, 2)=1.175}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">{m:sinh^(-1)(-frac(3, 4))=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh^(-1)} is odd, and {m:sinh^(-1)(frac(3, 4))=ln 2}.</li><li>{m:-ln 2=ln(frac(1, 2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:sinh^(-1)(frac(3, 4))}, for the positive input. The negative input gives {m:-ln 2=ln(frac(1, 2))}.</li>
+        <li data-if="-2">A logarithm cannot have a negative number inside it. The answer is {m:-ln 2}, and {m:-ln 2=ln(frac(1, 2))}, so {m:k=frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^(-1)(-frac(3, 4))=-ln 2=ln(frac(1, 2))}, so {m:k=frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many real solutions does {m:2cosh(x)=3} have? Type only the number.</p>
+      <ol class="ladder"><li>{m:cosh(x)=frac(3, 2)}.</li><li>Is {m:frac(3, 2)} at least 1? How many times does {m:y=cosh(x)} reach it?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the count for {m:sinh(x)=k}. {m:cosh} is even, so {m:cosh(x)=frac(3, 2)} has two solutions, {m:x} and {m:-x}.</li>
+        <li data-if="0">That would be right if {m:frac(3, 2)} were below 1. But {m:cosh(x)>=1}, and {m:frac(3, 2)>1}, so it is reached, twice.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(x)=frac(3, 2)} and {m:frac(3, 2)>1}, so there are two solutions, {m:x=+-cosh^(-1)(frac(3, 2))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is NOT equal to {m:ln 2}?</p>
+      <ul class="options">
+        <li data-correct>{m:sinh^(-1)(frac(5, 4))}</li>
+        <li data-why="This one is equal to the natural log of two, so it is not the odd one out. The hyperbolic sine of the natural log of two is three quarters.">{m:sinh^(-1)(frac(3, 4))}</li>
+        <li data-why="This one is equal to the natural log of two, so it is not the odd one out. The hyperbolic tangent of the natural log of two is three fifths.">{m:tanh^(-1)(frac(3, 5))}</li>
+      </ul>
+      <ol class="ladder"><li>You know {m:sinh(ln 2)}, {m:cosh(ln 2)} and {m:tanh(ln 2)}.</li><li>Which input belongs to a different function?</li></ol>
+      <div class="solution"><p>{m:sinh(ln 2)=frac(3, 4)}, so {m:sinh^(-1)(frac(3, 4))=ln 2}. But {m:frac(5, 4)=cosh(ln 2)}, so {m:cosh^(-1)(frac(5, 4))=ln 2}, and {m:sinh^(-1)(frac(5, 4))=1.048}. Also {m:tanh^(-1)(frac(3, 5))=ln 2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of the functions {m:sinh^(-1)}, {m:cosh^(-1)} and {m:tanh^(-1)} are odd?</p>
+      <ul class="options">
+        <li data-correct>{m:sinh^(-1)} and {m:tanh^(-1)}</li>
+        <li data-why="Inverse cosh is defined only from one upwards, so minus x is not a possible input, and it cannot be an odd function. The odd ones are inverse sinh and inverse tanh.">{m:cosh^(-1)} only</li>
+        <li data-why="Inverse cosh is defined only from one upwards, so minus x is not even allowed as an input. Only two of the three are odd.">All three</li>
+      </ul>
+      <ol class="ladder"><li>{m:sinh} and {m:tanh} are odd.</li><li>An odd function has {m:f(-x)=-f(x)}, so {m:-x} must be allowed whenever {m:x} is.</li></ol>
+      <div class="solution"><p>{m:sinh^(-1)(-x)=-sinh^(-1)(x)} and {m:tanh^(-1)(-x)=-tanh^(-1)(x)}. {m:cosh^(-1)} has domain {m:x>=1}, so it has no value at {m:-x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Show that {m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))} for {m:x>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:y=cosh^(-1)(x)} and {m:u=e^y}.</li><li>You get {m:u^2-2xu+1=0}. Which root has {m:y>=0}?</li></ol>
+      <div class="solution">
+        <p>{m:x=cosh(y)=frac(u+frac(1, u), 2)}, so {m:u^2-2xu+1=0} and {m:u=x+-sqrt(x^2-1)}. Since {m:y>=0}, {m:u>=1}, so {m:u=x+sqrt(x^2-1)} and {m:y=ln(x+sqrt(x^2-1))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=cosh(y)} written in terms of {m:e^y}</li><li><b>M1</b> for a quadratic in {m:u=e^y}</li><li><b>A1</b> for {m:u=x+-sqrt(x^2-1)}</li><li><b>A1</b> for choosing the plus sign, because {m:y>=0} gives {m:u>=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:cosh^(-1)(frac(25, 7))=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Use part (a) with {m:x=frac(25, 7)}.</li><li>{m:sqrt(frac(625, 49)-1)=sqrt(frac(576, 49))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/7">That is the smaller root, which gives {m:-ln 7}. {m:cosh^(-1)} is never negative, so use the larger root, 7.</li>
+        <li data-if="24/7">That is {m:sqrt(x^2-1)} on its own. Part (a) adds {m:x}: {m:frac(25, 7)+frac(24, 7)=7}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sqrt(frac(625, 49)-1)=frac(24, 7)}, so {m:k=frac(25, 7)+frac(24, 7)=frac(49, 7)=7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sqrt(frac(625, 49)-1)=frac(24, 7)}</li><li><b>A1</b> for {m:k=7}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="24/7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:cosh(y)=frac(25, 7)} and {m:y>0}. Find {m:sinh(y)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh^2(y)=cosh^2(y)-1}.</li><li>{m:frac(625, 49)-1=frac(576, 49)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="576/49">That is {m:sinh^2(y)}, the square. Take the square root: {m:frac(24, 7)}.</li>
+        <li data-if="18/7">You took 1 away from {m:cosh(y)}. The identity works with the squares: {m:sinh^2(y)=cosh^2(y)-1=frac(576, 49)}, and then take the root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sinh^2(y)=frac(625, 49)-1=frac(576, 49)}, and {m:sinh(y)>0} for {m:y>0}, so {m:sinh(y)=frac(24, 7)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sinh^2(y)=cosh^2(y)-1}</li><li><b>A1</b> for {m:sinh(y)=frac(24, 7)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Hence write {m:sinh^(-1)(frac(24, 7))=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Parts (b) and (c) are about the same {m:y}.</li><li>{m:sinh(y)=frac(24, 7)} means {m:y=sinh^(-1)(frac(24, 7))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/7">That is {m:ln(frac(1, 7))=-ln 7}, which is {m:sinh^(-1)(-frac(24, 7))}. For the positive input, {m:sinh^(-1)(frac(24, 7))=ln 7}.</li>
+        <li data-if="24/7">That is the input copied inside the logarithm. By part (b), {m:y=ln 7}, and {m:sinh(y)=frac(24, 7)}, so {m:sinh^(-1)(frac(24, 7))=ln 7}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y=cosh^(-1)(frac(25, 7))=ln 7}, and by part (c), {m:sinh(y)=frac(24, 7)}. So {m:sinh^(-1)(frac(24, 7))=y=ln 7}, and {m:k=7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sinh(y)=frac(24, 7)} with {m:y=ln 7}, or {m:sinh^(-1)(frac(24, 7))=ln(frac(24, 7)+frac(25, 7))}</li><li><b>A1</b> for {m:k=7}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:2cosh^2(x)-9cosh(x)+4=0} gives {m:cosh(x)=4} or {m:cosh(x)=frac(1, 2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:c=cosh(x)}.</li><li>Factorise {m:2c^2-9c+4}.</li></ol>
+      <div class="solution">
+        <p>{m:2c^2-9c+4=(2c-1)(c-4)=0}, so {m:c=frac(1, 2)} or {m:c=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a quadratic in {m:cosh(x)}</li><li><b>A1</b> for the factors {m:(2c-1)(c-4)}</li><li><b>A1</b> for both values of {m:cosh(x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] How many real solutions does {m:2cosh^2(x)-9cosh(x)+4=0} have? Type only the number.</p>
+      <ol class="ladder"><li>Take each value of {m:cosh(x)} from part (a) in turn.</li><li>Is it at least 1? How many {m:x} give it?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That counts two solutions for each value of {m:cosh(x)}. But {m:cosh(x)=frac(1, 2)} is below 1 and has none, so only {m:cosh(x)=4} counts, with two solutions.</li>
+        <li data-if="1">That counts only the positive solution. {m:cosh} is even, so {m:cosh(x)=4} has two solutions, {m:x} and {m:-x}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cosh(x)=frac(1, 2)} has no solution, because {m:cosh(x)>=1}. {m:cosh(x)=4} has two, {m:x=+-cosh^(-1)(4)}. So there are 2.</p>
+        <ul class="markscheme"><li><b>B1</b> for no solutions from {m:cosh(x)=frac(1, 2)}, because {m:cosh(x)>=1}</li><li><b>B1</b> for 2 solutions from {m:cosh(x)=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.063" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:x=cosh^(-1)(4)}.</li><li>{m:cosh^(-1)(4)=ln(4+sqrt(15))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.386">That is {m:ln 4}, the logarithm of the value of {m:cosh(x)}. {m:x=cosh^(-1)(4)=ln(4+sqrt(15))=ln(7.873)=2.063}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=cosh^(-1)(4)=ln(4+sqrt(16-1))=ln(7.873)=2.063}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=cosh^(-1)(4)}</li><li><b>M1</b> for {m:ln(4+sqrt(15))}</li><li><b>A1</b> for 2.063</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the sum of all the real solutions of the equation. Type only the number.</p>
+      <ol class="ladder"><li>The solutions come in a pair {m:+-x}.</li><li>Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.063">That is the positive solution alone. The negative solution {m:-2.063} is also a solution, and the two add to 0.</li>
+      </ul>
+      <div class="solution">
+        <p>The solutions are {m:x=2.063} and {m:x=-2.063}, so their sum is 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for both solutions, {m:x=+-2.063}</li><li><b>A1</b> for 0</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:tanh^(-1)(frac(1, 3))=frac(1, 2)ln 2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))}.</li><li>Work out the fraction with {m:x=frac(1, 3)}.</li></ol>
+      <div class="solution">
+        <p>{m:tanh^(-1)(frac(1, 3))=frac(1, 2)ln(frac(1+frac(1, 3), 1-frac(1, 3)))}. The fraction is {m:frac(frac(4, 3), frac(2, 3))=2}, so {m:tanh^(-1)(frac(1, 3))=frac(1, 2)ln 2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2)ln(frac(1+x, 1-x))} with {m:x=frac(1, 3)}</li><li><b>A1</b> for {m:frac(frac(4, 3), frac(2, 3))}</li><li><b>A1</b> for {m:2} and the conclusion</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:tanh^(-1)(x)=frac(1, 2)ln 7}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=tanh(frac(1, 2)ln 7)}, and {m:e^(2y)=7}.</li><li>{m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6/7">That divides by 7, not by {m:7+1}. {m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)=frac(6, 8)=frac(3, 4)}.</li>
+        <li data-if="4/3">That is upside down: the denominator over the numerator. {m:tanh(y)=frac(7-1, 7+1)=frac(3, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:e^(2y)=e^(ln 7)=7}, so {m:x=tanh(y)=frac(7-1, 7+1)=frac(6, 8)=frac(3, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)} with {m:e^(2y)=7}</li><li><b>A1</b> for {m:frac(3, 4)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12/5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] {m:sinh^(-1)(x)=ln 5}. Find {m:x}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x=sinh(ln 5)}.</li><li>{m:e^(ln 5)=5} and {m:e^(-ln 5)=frac(1, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13/5">You added, which gives {m:cosh(ln 5)}. {m:sinh} subtracts: {m:5-frac(1, 5)=frac(24, 5)}, and half of that is {m:frac(12, 5)}.</li>
+        <li data-if="24/5">You did not halve. {m:5-frac(1, 5)=frac(24, 5)} is the numerator, and the definition divides it by 2, giving {m:frac(12, 5)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=sinh(ln 5)=frac(5-frac(1, 5), 2)=frac(frac(24, 5), 2)=frac(12, 5)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=sinh(ln 5)=frac(5-frac(1, 5), 2)}</li><li><b>A1</b> for {m:frac(12, 5)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:sinh^(-1)(frac(3, 4))=cosh^(-1)(frac(5, 4))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Work out each side with its logarithm form.</li><li>{m:sqrt(frac(9, 16)+1)} and {m:sqrt(frac(25, 16)-1)}.</li></ol>
+      <div class="solution">
+        <p>{m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+sqrt(frac(25, 16)))=ln(frac(3, 4)+frac(5, 4))=ln 2}. {m:cosh^(-1)(frac(5, 4))=ln(frac(5, 4)+sqrt(frac(9, 16)))=ln(frac(5, 4)+frac(3, 4))=ln 2}. They are equal.</p>
+        <ul class="markscheme"><li><b>M1</b> for the logarithm form of one side</li><li><b>A1</b> for {m:ln 2} from {m:sinh^(-1)(frac(3, 4))}</li><li><b>A1</b> for {m:ln 2} from {m:cosh^(-1)(frac(5, 4))}, and the conclusion</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the graphs are reflections.</b> If {m:y=sinh(x)}, then {m:x=sinh^(-1)(y)}. Swapping the names of {m:x} and {m:y} reflects the graph in the line {m:y=x}. So every fact about the inputs and outputs of {m:sinh} becomes a fact about the outputs and inputs of {m:sinh^(-1)}.</li>
+      <li><b>Why each inverse is a logarithm.</b> {m:sinh}, {m:cosh} and {m:tanh} are all built from {m:e^x}. A quadratic in {m:e^y} can be solved for {m:e^y}, and the logarithm then undoes the exponential.</li>
+      <li><b>Why inverse cosh needs a restriction.</b> {m:cosh} is even, so it takes each value above 1 twice, at {m:x} and {m:-x}. An inverse must give one answer, so {m:cosh^(-1)} gives the non-negative one. In the quadratic, the two roots {m:x+sqrt(x^2-1)} and {m:x-sqrt(x^2-1)} are reciprocals, which is why their logarithms are opposites.</li>
+      <li><b>Why inverse tanh has a half.</b> {m:tanh(y)=frac(e^(2y)-1, e^(2y)+1)} is built from {m:e^(2y)}, not {m:e^y}. Solving for {m:e^(2y)} gives the ratio, and halving the logarithm gives {m:y}.</li>
+      <li><b>Why the domains are what they are.</b> The domain of each inverse is the range of the original. {m:cosh} reaches only values from 1 upwards, and {m:tanh} only values between {m:-1} and {m:1}, so those are the inputs that {m:cosh^(-1)} and {m:tanh^(-1)} can take.</li>
+      <li><b>Why only the positive root counts.</b> {m:e^y} is always positive, so a negative root of the quadratic cannot be {m:e^y}, and {m:ln} does not exist for it.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Reading {m:sinh^(-1)(x)} as {m:frac(1, sinh(x))}. The minus one means the inverse function; the reciprocal is {m:cosech(x)}.</li>
+      <li>Using {m:x^2-1} for {m:sinh^(-1)} or {m:x^2+1} for {m:cosh^(-1)}: {m:sinh^(-1)} has {m:x^2+1}, and {m:cosh^(-1)} has {m:x^2-1}.</li>
+      <li>Forgetting the half in {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))}.</li>
+      <li>Putting the ratio the wrong way up: {m:frac(1+x, 1-x)}, with {m:1+x} in the numerator.</li>
+      <li>Giving a negative value of {m:cosh^(-1)}: its output is never negative.</li>
+      <li>Giving only one solution to {m:cosh(x)=k}: for {m:k>1} there are two, {m:x=+-cosh^(-1)(k)}.</li>
+      <li>Trying to work out {m:cosh^(-1)} of a number below 1, or {m:tanh^(-1)} of a number outside {m:-1<x<1}: neither exists.</li>
+      <li>Keeping a negative root {m:u<=0} when solving for {m:e^y}.</li>
+      <li>Treating {m:sinh^(-1)(a)+sinh^(-1)(b)} as {m:sinh^(-1)(a+b)}.</li>
+      <li>Forgetting to halve or to add when finding {m:sinh(ln k)} and {m:cosh(ln k)}: they are {m:frac(k-frac(1, k), 2)} and {m:frac(k+frac(1, k), 2)}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="inverse-hyperbolic">
+      <li><label><input type="checkbox"> say what {m:sinh^(-1)}, {m:cosh^(-1)} and {m:tanh^(-1)} undo, and give the domain and range of each</label></li>
+      <li><label><input type="checkbox"> explain why {m:cosh} is cut down to {m:x>=0}, and why {m:cosh^(-1)} is never negative</label></li>
+      <li><label><input type="checkbox"> sketch the graph of an inverse as the reflection of the original in {m:y=x}</label></li>
+      <li><label><input type="checkbox"> derive {m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))} and {m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))} from the definitions, choosing the right root</label></li>
+      <li><label><input type="checkbox"> derive {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))} and say why it needs {m:-1<x<1}</label></li>
+      <li><label><input type="checkbox"> find exact values, such as {m:sinh^(-1)(frac(4, 3))=ln 3}, and simplify surds in the logarithm</label></li>
+      <li><label><input type="checkbox"> solve equations in {m:sinh}, {m:cosh} and {m:tanh}, and equations in their inverses, and say when there is no solution</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

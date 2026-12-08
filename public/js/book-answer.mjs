@@ -50,7 +50,7 @@ function ordinalEnding(n, typed) {
 }
 
 // Function names. In algebra each is one symbol with its argument: "ln" is never the letters l times n.
-const FUNCTION_NAMES = 'arcsin|arccos|arctan|cosech|sinh|cosh|tanh|sech|coth|cosec|sin|cos|tan|sec|cot|ln|log|exp';
+const FUNCTION_NAMES = 'arcsinh|arccosh|arctanh|arsinh|arcosh|artanh|arcsin|arccos|arctan|cosech|sinh|cosh|tanh|sech|coth|cosec|sin|cos|tan|sec|cot|ln|log|exp';
 const GREEK = '[\\u03b1-\\u03c9]';
 
 // The name of the thing asked for, then "=": dropped, so "S_10 = 1060" is read as 1060. One of
@@ -654,7 +654,8 @@ const SAMPLE_LETTERS = (ch) => [1.37, 2.11, 0.73].map((k) => k * (ch.charCodeAt(
  */
 function atomise(src, table) {
   // Spaces are kept while reading, so a space after a number ends an argument ("ln 2 x" is x ln 2), then dropped.
-  const s = src.replace(/\s+/g, ' ').trim().replace(/csc/g, 'cosec').replace(/(?<!arc)(sin|cos|tan)\^\(?-1\)?/g, 'arc$1');
+  const s = src.replace(/\s+/g, ' ').trim().replace(/csc/g, 'cosec').replace(/(?<!arc)(sin|cos|tan)\^\(?-1\)?/g, 'arc$1')
+    .replace(/arc(sinh|cosh|tanh)/g, 'ar$1').replace(/(sinh|cosh|tanh)\^\(?-1\)?/g, 'ar$1'); // arsinh is the one spelling of sinh^-1 and arcsinh
   let out = '';
   let i = 0;
   while (i < s.length) {

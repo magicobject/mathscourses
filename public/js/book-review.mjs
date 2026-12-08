@@ -3,7 +3,7 @@
 // open at once. For checking the book (and printing it for a colleague), not for
 // students. It reads the address only: nothing is stored, sent or changed.
 
-import { parseAnswerMode } from './book-answer.mjs?m=55';
+import { parseAnswerMode } from './book-answer.mjs?m=56';
 
 export function isReviewMode(search) {
   try {
