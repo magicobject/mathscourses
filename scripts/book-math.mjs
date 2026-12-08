@@ -308,6 +308,10 @@ function linSeq(items) {
   return out.replace(/ {2,}/g, ' ').trim();
 }
 
+// While building the alttext (what a screen reader speaks) the times sign is "×", read "times"; the typed "*" is read "star".
+// Only the operator changes: a quoted "*" (the conjugate z^("*")) stays a star.
+let speaking = false;
+
 function lin(n) {
   switch (n.k) {
     case 'num': case 'var': return n.v;
@@ -318,7 +322,7 @@ function lin(n) {
     case 'text': return n.v;
     case 'deg': return '°';
     case 'space': return ' ';
-    case 'op': return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
+    case 'op': if (n.lin === '*' && speaking) return '×'; return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
     case 'group': return `${n.open}${linSeq(n.body)}${n.close}`;
     case 'row': return linSeq(n.body);
     case 'sup': return `${lin(n.base)}^${scriptLin(n.arg)}`;
@@ -373,7 +377,9 @@ export function toMathML(src, { display = false } = {}) {
  */
 function mathElement(tree, display = false, continuation = false) {
   const startsWithOperator = continuation && tree[0]?.k === 'op';
-  const alt = startsWithOperator ? `${lin(tree[0])} ${linSeq(tree.slice(1))}`.trim() : linSeq(tree);
+  speaking = true;
+  let alt;
+  try { alt = startsWithOperator ? `${lin(tree[0])} ${linSeq(tree.slice(1))}`.trim() : linSeq(tree); } finally { speaking = false; }
   const body = startsWithOperator ? mlSeq(tree).replace(/^<mo>/, '<mo form="infix">') : mlSeq(tree);
   return `<math${display ? ' display="block"' : ''} alttext="${esc(alt).replaceAll('"', '&quot;')}">${body}</math>`;
 }
