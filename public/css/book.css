@@ -253,8 +253,10 @@ html.read-easy .rungs li::before,html.read-easy .q .ladder li::before{position:s
 .geo-svg .svg-t{font:700 17px "Source Sans 3",sans-serif;fill:var(--ink);}
 
 /* ---------- the "think it through" clue ---------- */
-/* Contrast: ink #1b2430 on #fff7d6 14.55; clue label teal #0a6a6a on #fff7d6 5.95. */
-.rungs li.duck-rung{background:#fff7d6;border:2px dashed var(--c-statistics);}
+/* Contrast: ink #1b2430 on #fff7d6 14.55; clue label teal #0a6a6a on #fff7d6 5.95.
+   KS2/KS3 dark mode sets --duck-bg #33290d and --duck-border #e0b54a: ink #f4f2ff on it 12.97 (KS3 #eef1f6 12.67),
+   label #7fd8d0 8.63, border 7.43. Without them the light text sat on the cream box. */
+.rungs li.duck-rung{background:var(--duck-bg,#fff7d6);border:2px dashed var(--duck-border,var(--c-statistics));}
 .duck-body-text{flex:1;min-width:0;}
 .duck-body-text p{color:var(--ink);margin-bottom:.5em;}
 .duck-prompts{margin:.2em 0 .8em;padding-left:1.3em;color:var(--ink);}
