@@ -405,7 +405,7 @@
     <p>To keep the working short, write {m:c=cos theta} and {m:s=sin theta}. Then {m:(cos theta+i sin theta)^n=(c+i s)^n}, and the binomial theorem gives {m:(c+i s)^n=c^n+nCr(n, 1)c^(n-1)(i s)+nCr(n, 2)c^(n-2)(i s)^2+"..."}. The powers of {m:i} go round in a cycle, {m:i, -1, -i, 1}: {m:i^2=-1}, {m:i^3=-i} and {m:i^4=1}. So the terms with an even power of {m:i s} are real, and the terms with an odd power are imaginary.</p>
     <p>Because {m:c^2+s^2=1}, you can then swap {m:s^2} for {m:1-c^2} to leave an expression in {m:c} alone, or {m:c^2} for {m:1-s^2} to leave one in {m:s} alone. Take care: an expression that mixes the two is correct, but the question may ask for just one.</p>
     <div class="key">
-      <p><b>Key idea:</b> expand {m:(c+i s)^n} with the binomial theorem. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}. Use {m:i^2=-1} and {m:i^3=-i}, and use {m:c^2+s^2=1} to tidy up. For the tangent, {m:tan n theta=frac("Im", "Re")}, and dividing the top and the bottom by {m:c^n} gives an expression in {m:t=tan theta}.</p>
+      <p><b>Key idea:</b> expand {m:(c+i s)^n} with the binomial theorem. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}. Use {m:i^2=-1} and {m:i^3=-i}, and use {m:c^2+s^2=1} to tidy up. For the tangent, {m:tan n theta=frac("Im", "Re")}, and dividing the numerator and the denominator by {m:c^n} gives an expression in {m:t=tan theta}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: {m:cos 3theta} and {m:sin 3theta}</h3>
@@ -434,7 +434,7 @@
       <p>Write {m:tan 3theta} in terms of {m:t=tan theta}.</p>
       <ol class="steps">
         <li>{m:tan 3theta=frac(sin 3theta, cos 3theta)=frac(3c^2 s-s^3, c^3-3c s^2)}.</li>
-        <li>Divide the top and the bottom by {m:c^3}. Each term loses three factors of {m:c}: {m:frac(3c^2 s-s^3, c^3-3c s^2)=frac(3frac(s, c)-frac(s^3, c^3), 1-3frac(s^2, c^2))}.</li>
+        <li>Divide the numerator and the denominator by {m:c^3}. Each term loses three factors of {m:c}: {m:frac(3c^2 s-s^3, c^3-3c s^2)=frac(3frac(s, c)-frac(s^3, c^3), 1-3frac(s^2, c^2))}.</li>
         <li>With {m:t=frac(s, c)}, {m:tan 3theta=frac(3t-t^3, 1-3t^2)}.</li>
       </ol>
     </div>
@@ -513,12 +513,12 @@
     </div>
     <div class="q" data-answers="(3t-t^3)/(1-3t^2)" data-mode="exact">
       <p class="qtext">Write {m:tan 3theta} in terms of {m:t}, where {m:t=tan theta}. Use {m:tan 3theta=frac(3c^2 s-s^3, c^3-3c s^2)}. Type it like <span class="typed">(3t-t^3)/(1-3t^2)</span>.</p>
-      <ol class="ladder"><li>Divide the top and the bottom by {m:c^3}.</li><li>{m:frac(s, c)=t}, {m:frac(s^2, c^2)=t^2} and {m:frac(s^3, c^3)=t^3}.</li></ol>
+      <ol class="ladder"><li>Divide the numerator and the denominator by {m:c^3}.</li><li>{m:frac(s, c)=t}, {m:frac(s^2, c^2)=t^2} and {m:frac(s^3, c^3)=t^3}.</li></ol>
       <ul class="wrong">
-        <li data-if="(3t+t^3)/(1+3t^2)">You used {m:i^2=1}. With {m:i^2=-1} the minus signs stay: the top is {m:3c^2 s-s^3} and the bottom is {m:c^3-3c s^2}.</li>
-        <li data-if="(3t-t^3)/(3t^2-1)">The bottom is the wrong way round. The real part is {m:c^3-3c s^2}, so after dividing by {m:c^3} the bottom is {m:1-3t^2}, not {m:3t^2-1}.</li>
+        <li data-if="(3t+t^3)/(1+3t^2)">You used {m:i^2=1}. With {m:i^2=-1} the minus signs stay: the numerator is {m:3c^2 s-s^3} and the denominator is {m:c^3-3c s^2}.</li>
+        <li data-if="(3t-t^3)/(3t^2-1)">The denominator is the wrong way round. The real part is {m:c^3-3c s^2}, so after dividing by {m:c^3} the denominator is {m:1-3t^2}, not {m:3t^2-1}.</li>
       </ul>
-      <div class="solution"><p>{m:tan 3theta=frac(3c^2 s-s^3, c^3-3c s^2)=frac(3t-t^3, 1-3t^2)}, after dividing the top and the bottom by {m:c^3}.</p></div>
+      <div class="solution"><p>{m:tan 3theta=frac(3c^2 s-s^3, c^3-3c s^2)=frac(3t-t^3, 1-3t^2)}, after dividing the numerator and the denominator by {m:c^3}.</p></div>
     </div>
     <div class="q" data-answers="20" data-mode="value">
       <p class="qtext">{m:cos 5theta=16c^5-a c^3+5c}. Find {m:a}. The real part of {m:(c+i s)^5} is {m:c^5-10c^3 s^2+5c s^4}. Type only the number.</p>
@@ -612,7 +612,7 @@
       <p>Find the exact value of {m:cos^4(frac(pi, 3))} from the formula.</p>
       <ol class="steps">
         <li>{m:cos^4 theta=frac(cos 4theta+4cos 2theta+3, 8)} with {m:theta=frac(pi, 3)}.</li>
-        <li>{m:cos(frac(4pi, 3))=-frac(1, 2)} and {m:cos(frac(2pi, 3))=-frac(1, 2)}, so the top is {m:-frac(1, 2)+4*(-frac(1, 2))+3=frac(1, 2)}.</li>
+        <li>{m:cos(frac(4pi, 3))=-frac(1, 2)} and {m:cos(frac(2pi, 3))=-frac(1, 2)}, so the numerator is {m:-frac(1, 2)+4*(-frac(1, 2))+3=frac(1, 2)}.</li>
         <li>{m:cos^4(frac(pi, 3))=frac(1, 2)*frac(1, 8)=frac(1, 16)}. This matches {m:(frac(1, 2))^4}.</li>
       </ol>
     </div>
@@ -683,9 +683,9 @@
     </div>
     <div class="q" data-answers="3sqrt(3)/8" data-mode="complex">
       <p class="qtext">Use {m:cos^3 theta=frac(cos 3theta+3cos theta, 4)} to find the exact value of {m:cos^3(frac(pi, 6))}. Type it like <span class="typed">sqrt(3)/4</span>.</p>
-      <ol class="ladder"><li>{m:cos(3*frac(pi, 6))=cos(frac(pi, 2))=0}.</li><li>{m:cos(frac(pi, 6))=frac(sqrt(3), 2)}. Divide the top by 4.</li></ol>
+      <ol class="ladder"><li>{m:cos(3*frac(pi, 6))=cos(frac(pi, 2))=0}.</li><li>{m:cos(frac(pi, 6))=frac(sqrt(3), 2)}. Divide the numerator by 4.</li></ol>
       <ul class="wrong">
-        <li data-if="3sqrt(3)/2">You forgot to divide by 4. The top is {m:0+3*frac(sqrt(3), 2)=frac(3sqrt(3), 2)}, and then the formula divides it by 4.</li>
+        <li data-if="3sqrt(3)/2">You forgot to divide by 4. The numerator is {m:0+3*frac(sqrt(3), 2)=frac(3sqrt(3), 2)}, and then the formula divides it by 4.</li>
       </ul>
       <div class="solution"><p>{m:cos^3(frac(pi, 6))=frac(cos(frac(pi, 2))+3cos(frac(pi, 6)), 4)=frac(0+frac(3sqrt(3), 2), 4)=frac(3sqrt(3), 8)}. Check: {m:(frac(sqrt(3), 2))^3=frac(3sqrt(3), 8)}.</p></div>
     </div>
@@ -720,7 +720,7 @@
     <p>The real part of a sum of complex numbers is the sum of the real parts, so the sum of the cosines is the real part of the geometric series, and the sum of the sines is its imaginary part. A geometric series with first term 1 and common ratio {m:z} has</p>
     <p>{m:sum(k=0, n-1)z^k=frac(1-z^n, 1-z)} for {m:n} terms, and {m:sum(k=0, infinity)z^k=frac(1, 1-z)} for an infinite series when {m:abs(z)<1}.</p>
     <p>The formulae work for a complex ratio in just the same way as for a real one. An infinite series needs {m:abs(z)<1}: if {m:abs(z)=1}, the terms do not shrink, so a series such as {m:1+e^(i theta)+e^(2i theta)+"..."} does not converge. That is why the infinite examples have a ratio such as {m:frac(1, 2)e^(i theta)}, whose modulus is {m:frac(1, 2)}.</p>
-    <p>For a finite sum, the answer from {m:frac(1-z^n, 1-z)} is not in a form you can read the real part from. The trick is to take out the half-angle from the top and from the bottom, as in the topic on Euler&rsquo;s formula. The next worked example does it once for every {m:n} and {m:theta}.</p>
+    <p>For a finite sum, the answer from {m:frac(1-z^n, 1-z)} is not in a form you can read the real part from. The trick is to take out the half-angle from the numerator and from the denominator, as in the topic on Euler&rsquo;s formula. The next worked example does it once for every {m:n} and {m:theta}.</p>
     <div class="key">
       <p><b>Key idea:</b> to sum {m:cos k theta} or {m:sin k theta}, add the geometric series in {m:z=e^(i theta)} (or {m:r e^(i theta)}), then take the real part (cosines) or the imaginary part (sines). For a finite sum use {m:frac(1-z^n, 1-z)}. For an infinite sum use {m:frac(1, 1-z)}, and check {m:abs(z)<1}.</p>
     </div>
@@ -729,7 +729,7 @@
       <p>Find {m:sum(k=0, 5)i^k=1+i+i^2+i^3+i^4+i^5}.</p>
       <ol class="steps">
         <li>This is a geometric series with six terms, first term 1 and common ratio {m:i}.</li>
-        <li>{m:frac(1-i^6, 1-i)}. Since {m:i^2=-1}, {m:i^6=(i^2)^3=-1}, so the top is {m:1-(-1)=2}.</li>
+        <li>{m:frac(1-i^6, 1-i)}. Since {m:i^2=-1}, {m:i^6=(i^2)^3=-1}, so the numerator is {m:1-(-1)=2}.</li>
         <li>{m:frac(2, 1-i)=frac(2(1+i), (1-i)(1+i))=frac(2+2i, 2)=1+i}.</li>
       </ol>
       <p>Check by adding: {m:1+i-1-i+1+i=1+i}.</p>
@@ -752,7 +752,7 @@
       <ol class="steps">
         <li>{m:C+i S=1+frac(1, 2)e^(i theta)+frac(1, 4)e^(2i theta)+"..."}, a geometric series with first term 1 and ratio {m:w=frac(1, 2)e^(i theta)}, with {m:abs(w)=frac(1, 2)<1}.</li>
         <li>{m:C+i S=frac(1, 1-w)=frac(1, 1-frac(1, 2)cos theta-frac(1, 2)i sin theta)=frac(2, 2-cos theta-i sin theta)}.</li>
-        <li>Multiply the top and the bottom by the conjugate of the bottom, {m:2-cos theta+i sin theta}. The new bottom is {m:(2-cos theta)^2+sin^2 theta=4-4cos theta+cos^2 theta+sin^2 theta=5-4cos theta}.</li>
+        <li>Multiply the numerator and the denominator by the conjugate of the denominator, {m:2-cos theta+i sin theta}. The new denominator is {m:(2-cos theta)^2+sin^2 theta=4-4cos theta+cos^2 theta+sin^2 theta=5-4cos theta}.</li>
         <li>{m:C+i S=frac(2(2-cos theta)+2i sin theta, 5-4cos theta)}. The real part is {m:C=frac(2(2-cos theta), 5-4cos theta)}, and the imaginary part is {m:S=frac(2sin theta, 5-4cos theta)}.</li>
       </ol>
       <p>Check at {m:theta=frac(pi, 2)}: the formulae give {m:C=frac(4, 5)} and {m:S=frac(2, 5)}. The series are {m:1-frac(1, 4)+frac(1, 16)-"..."=frac(1, 1+frac(1, 4))=frac(4, 5)} and {m:frac(1, 2)-frac(1, 8)+frac(1, 32)-"..."=frac(frac(1, 2), 1+frac(1, 4))=frac(2, 5)}.</p>
@@ -761,7 +761,7 @@
       <h3>Now you finish it</h3>
       <p>Find {m:1+i+i^2+i^3}.</p>
       <ol class="steps">
-        <li>{m:frac(1-i^4, 1-i)}. Since {m:i^4=}<span class="blank" data-answers="1">___</span>, the top is {m:1-i^4=0}.</li>
+        <li>{m:frac(1-i^4, 1-i)}. Since {m:i^4=}<span class="blank" data-answers="1">___</span>, the numerator is {m:1-i^4=0}.</li>
         <li>The sum is {m:frac(0, 1-i)=k}, so {m:k=}<span class="blank" data-answers="0">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:1+i+i^2+i^3=1+i-1-i=0}.</p></details>
@@ -774,7 +774,7 @@
     <h2>Check your knowledge: sums of series</h2>
     <div class="q" data-answers="4/5+2i/5" data-mode="complex">
       <p class="qtext">Find the sum to infinity of {m:1+z+z^2+"..."}, where {m:z=frac(i, 2)}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
-      <ol class="ladder"><li>The sum to infinity is {m:frac(1, 1-z)}, and {m:abs(z)=frac(1, 2)<1}.</li><li>Multiply the top and the bottom of {m:frac(2, 2-i)} by the conjugate of the bottom.</li></ol>
+      <ol class="ladder"><li>The sum to infinity is {m:frac(1, 1-z)}, and {m:abs(z)=frac(1, 2)<1}.</li><li>Multiply the numerator and the denominator of {m:frac(2, 2-i)} by the conjugate of the denominator.</li></ol>
       <ul class="wrong">
         <li data-if="4/5-2i/5">The sign of the imaginary part is wrong. The conjugate of {m:2-i} is {m:2+i}, and {m:frac(2(2+i), (2-i)(2+i))=frac(4+2i, 5)}.</li>
       </ul>
@@ -798,16 +798,16 @@
     </div>
     <div class="q" data-answers="4/5" data-mode="value">
       <p class="qtext">{m:C=1+frac(1, 2)cos theta+frac(1, 4)cos 2theta+"..."=frac(2(2-cos theta), 5-4cos theta)}. Find the sum when {m:theta=frac(pi, 2)}. Type it as a fraction, like <span class="typed">3/8</span>.</p>
-      <ol class="ladder"><li>{m:cos(frac(pi, 2))=0}.</li><li>Put it into the top and into the bottom.</li></ol>
+      <ol class="ladder"><li>{m:cos(frac(pi, 2))=0}.</li><li>Put it into the numerator and into the denominator.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You found the top, {m:2(2-0)=4}, but did not divide by the bottom. The bottom is {m:5-4*0=5}.</li>
+        <li data-if="4">You found the numerator, {m:2(2-0)=4}, but did not divide by the denominator. The denominator is {m:5-4*0=5}.</li>
         <li data-if="2/5">That is the sum of the sines, {m:S}. The question asks for the cosines, {m:C}.</li>
       </ul>
       <div class="solution"><p>{m:C=frac(2(2-0), 5-4*0)=frac(4, 5)}. Check: {m:1+0-frac(1, 4)+0+frac(1, 16)-"..."=frac(1, 1+frac(1, 4))=frac(4, 5)}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Find {m:sin 0+sin(frac(pi, 2))+sin(pi)}, which is {m:sum(k=0, 2)sin k theta} with {m:theta=frac(pi, 2)}. Use the imaginary part of {m:frac(1-z^3, 1-z)}, with {m:z=i}. Type only the number.</p>
-      <ol class="ladder"><li>{m:frac(1-i^3, 1-i)=frac(1+i, 1-i)}, since {m:i^3=-i}.</li><li>Multiply the top and the bottom by {m:1+i} and find the imaginary part.</li></ol>
+      <ol class="ladder"><li>{m:frac(1-i^3, 1-i)=frac(1+i, 1-i)}, since {m:i^3=-i}.</li><li>Multiply the numerator and the denominator by {m:1+i} and find the imaginary part.</li></ol>
       <ul class="wrong">
         <li data-if="0">That is the sum from {m:k=1} to {m:k=3}, which includes {m:sin(frac(3pi, 2))=-1}. The sum starts at {m:k=0} and has three terms, up to {m:k=2}.</li>
       </ul>
@@ -850,7 +850,7 @@
       <ol class="steps">
         <li>For {m:n=0}: the left side is {m:(cos theta+i sin theta)^0=1}, and the right side is {m:cos 0+i sin 0=1}.</li>
         <li>For {m:n=-m}, with {m:m} a positive integer: {m:(cos theta+i sin theta)^(-m)=frac(1, (cos theta+i sin theta)^m)=frac(1, cos m theta+i sin m theta)}, using the theorem for the positive power {m:m}.</li>
-        <li>Multiply the top and the bottom by the conjugate: {m:frac(cos m theta-i sin m theta, (cos m theta+i sin m theta)(cos m theta-i sin m theta))=frac(cos m theta-i sin m theta, cos^2 m theta+sin^2 m theta)=cos m theta-i sin m theta}.</li>
+        <li>Multiply the numerator and the denominator by the conjugate: {m:frac(cos m theta-i sin m theta, (cos m theta+i sin m theta)(cos m theta-i sin m theta))=frac(cos m theta-i sin m theta, cos^2 m theta+sin^2 m theta)=cos m theta-i sin m theta}.</li>
         <li>Since {m:cos(-m theta)=cos m theta} and {m:sin(-m theta)=-sin m theta}, this is {m:cos(-m theta)+i sin(-m theta)=cos n theta+i sin n theta}. So the theorem holds for every whole number {m:n}.</li>
       </ol>
     </div>
@@ -864,8 +864,8 @@
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] Given that {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta} for every positive integer {m:n}, show that {m:(cos theta+i sin theta)^(-n)=cos n theta-i sin n theta}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write the left side as one over the positive power.</li><li>Multiply the top and the bottom by the conjugate of the bottom.</li></ol>
-      <div class="solution"><p>{m:(cos theta+i sin theta)^(-n)=frac(1, (cos theta+i sin theta)^n)=frac(1, cos n theta+i sin n theta)}. Multiplying the top and the bottom by {m:cos n theta-i sin n theta}, the bottom is {m:cos^2 n theta+sin^2 n theta=1}, so the result is {m:cos n theta-i sin n theta}.</p><ul class="markscheme"><li><b>B1</b> for {m:frac(1, cos n theta+i sin n theta)}, using the theorem for the positive power</li><li><b>M1</b> for multiplying the top and the bottom by the conjugate {m:cos n theta-i sin n theta}</li><li><b>A1</b> for the bottom {m:cos^2 n theta+sin^2 n theta=1}, and the result</li></ul></div>
+      <ol class="ladder"><li>Write the left side as one over the positive power.</li><li>Multiply the numerator and the denominator by the conjugate of the denominator.</li></ol>
+      <div class="solution"><p>{m:(cos theta+i sin theta)^(-n)=frac(1, (cos theta+i sin theta)^n)=frac(1, cos n theta+i sin n theta)}. Multiplying the numerator and the denominator by {m:cos n theta-i sin n theta}, the denominator is {m:cos^2 n theta+sin^2 n theta=1}, so the result is {m:cos n theta-i sin n theta}.</p><ul class="markscheme"><li><b>B1</b> for {m:frac(1, cos n theta+i sin n theta)}, using the theorem for the positive power</li><li><b>M1</b> for multiplying the numerator and the denominator by the conjugate {m:cos n theta-i sin n theta}</li><li><b>A1</b> for the denominator {m:cos^2 n theta+sin^2 n theta=1}, and the result</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Use de Moivre&rsquo;s theorem to show that {m:cos 3theta=4cos^3 theta-3cos theta}. Write your answer on paper, then open the mark scheme.</p>
@@ -1121,7 +1121,7 @@
       <ul class="wrong">
         <li data-if="pi/2">You used {m:+frac(pi, 4)} for the argument of {m:1-i}. It is below the real axis, so its argument is {m:-frac(pi, 4)}, and subtracting a negative adds: {m:frac(3pi, 4)+frac(pi, 4)=pi}.</li>
       </ul>
-      <div class="solution"><p>The argument of the top is {m:frac(3pi, 4)} and of the bottom is {m:-frac(pi, 4)}. The argument of the quotient is {m:frac(3pi, 4)-(-frac(pi, 4))=pi}. Check: {m:(1+i)^3=-2+2i}, and {m:frac(-2+2i, 1-i)=frac((-2+2i)(1+i), 2)=frac(-4, 2)=-2}, with argument {m:pi}.</p></div>
+      <div class="solution"><p>The argument of the numerator is {m:frac(3pi, 4)} and of the denominator is {m:-frac(pi, 4)}. The argument of the quotient is {m:frac(3pi, 4)-(-frac(pi, 4))=pi}. Check: {m:(1+i)^3=-2+2i}, and {m:frac(-2+2i, 1-i)=frac((-2+2i)(1+i), 2)=frac(-4, 2)=-2}, with argument {m:pi}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="complex">
       <p class="qtext">Work out {m:(e^(i frac(pi, 3))+e^(-i frac(pi, 3)))^3}. Type only the number.</p>
@@ -1249,12 +1249,12 @@
     </div>
     <div class="q" data-answers="2t/(1-t^2)" data-mode="exact" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Use de Moivre&rsquo;s theorem with {m:n=2} to write {m:tan 2theta} in terms of {m:t=tan theta}. Type it like <span class="typed">(3t-t^3)/(1-3t^2)</span>.</p>
-      <ol class="ladder"><li>{m:(c+i s)^2=c^2-s^2+2i s c}. {m:tan 2theta} is the imaginary part over the real part.</li><li>Divide the top and the bottom by {m:c^2}.</li></ol>
+      <ol class="ladder"><li>{m:(c+i s)^2=c^2-s^2+2i s c}. {m:tan 2theta} is the imaginary part over the real part.</li><li>Divide the numerator and the denominator by {m:c^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="2t/(1+t^2)">You used {m:i^2=1}. With {m:i^2=-1} the real part is {m:c^2-s^2}, so after dividing by {m:c^2} the bottom is {m:1-t^2}.</li>
+        <li data-if="2t/(1+t^2)">You used {m:i^2=1}. With {m:i^2=-1} the real part is {m:c^2-s^2}, so after dividing by {m:c^2} the denominator is {m:1-t^2}.</li>
       </ul>
       <div class="solution">
-        <p>{m:tan 2theta=frac(sin 2theta, cos 2theta)=frac(2s c, c^2-s^2)=frac(2t, 1-t^2)}, dividing the top and the bottom by {m:c^2}.</p>
+        <p>{m:tan 2theta=frac(sin 2theta, cos 2theta)=frac(2s c, c^2-s^2)=frac(2t, 1-t^2)}, dividing the numerator and the denominator by {m:c^2}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for expanding {m:(c+i s)^2=c^2-s^2+2i s c}</li>
           <li><b>M1</b> for {m:tan 2theta} as the imaginary part over the real part, divided by {m:c^2}</li>
@@ -1306,7 +1306,7 @@
     <h3>Question 4 (9 marks)</h3>
     <div class="q" data-answers="9/10+3i/10" data-mode="complex" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] {m:w=frac(i, 3)}. Find the sum to infinity of {m:1+w+w^2+"..."}, in the form {m:a+bi}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
-      <ol class="ladder"><li>The sum to infinity is {m:frac(1, 1-w)}.</li><li>Multiply the top and the bottom of {m:frac(3, 3-i)} by {m:3+i}.</li></ol>
+      <ol class="ladder"><li>The sum to infinity is {m:frac(1, 1-w)}.</li><li>Multiply the numerator and the denominator of {m:frac(3, 3-i)} by {m:3+i}.</li></ol>
       <ul class="wrong">
         <li data-if="9/10-3i/10">The sign of the imaginary part is wrong. The conjugate of {m:3-i} is {m:3+i}, and {m:frac(3(3+i), (3-i)(3+i))=frac(9+3i, 10)}.</li>
       </ul>
@@ -1321,13 +1321,13 @@
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext"><b>(b)</b> [4 marks] {m:C=1+frac(1, 3)cos theta+frac(1, 9)cos 2theta+"..."}. By considering {m:C+i S}, where {m:S=frac(1, 3)sin theta+frac(1, 9)sin 2theta+"..."}, show that {m:C=frac(3(3-cos theta), 10-6cos theta)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:C+i S=1+frac(1, 3)e^(i theta)+frac(1, 9)e^(2i theta)+"..."}, a geometric series with ratio {m:frac(1, 3)e^(i theta)}.</li><li>Multiply the top and the bottom of the sum by the conjugate of the bottom, then take the real part.</li></ol>
+      <ol class="ladder"><li>{m:C+i S=1+frac(1, 3)e^(i theta)+frac(1, 9)e^(2i theta)+"..."}, a geometric series with ratio {m:frac(1, 3)e^(i theta)}.</li><li>Multiply the numerator and the denominator of the sum by the conjugate of the denominator, then take the real part.</li></ol>
       <div class="solution">
-        <p>{m:C+i S=sum(k=0, infinity)(frac(1, 3)e^(i theta))^k}, a geometric series with ratio of modulus {m:frac(1, 3)<1}. Its sum is {m:frac(1, 1-frac(1, 3)e^(i theta))=frac(3, 3-cos theta-i sin theta)}. Multiply the top and the bottom by {m:3-cos theta+i sin theta}: the bottom is {m:(3-cos theta)^2+sin^2 theta=9-6cos theta+cos^2 theta+sin^2 theta=10-6cos theta}. So {m:C+i S=frac(3(3-cos theta)+3i sin theta, 10-6cos theta)}, and the real part is {m:C=frac(3(3-cos theta), 10-6cos theta)}.</p>
+        <p>{m:C+i S=sum(k=0, infinity)(frac(1, 3)e^(i theta))^k}, a geometric series with ratio of modulus {m:frac(1, 3)<1}. Its sum is {m:frac(1, 1-frac(1, 3)e^(i theta))=frac(3, 3-cos theta-i sin theta)}. Multiply the numerator and the denominator by {m:3-cos theta+i sin theta}: the denominator is {m:(3-cos theta)^2+sin^2 theta=9-6cos theta+cos^2 theta+sin^2 theta=10-6cos theta}. So {m:C+i S=frac(3(3-cos theta)+3i sin theta, 10-6cos theta)}, and the real part is {m:C=frac(3(3-cos theta), 10-6cos theta)}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for writing {m:C+i S} as a geometric series in {m:frac(1, 3)e^(i theta)}, with {m:abs(frac(1, 3)e^(i theta))<1}</li>
-          <li><b>M1</b> for the sum {m:frac(1, 1-frac(1, 3)e^(i theta))} and multiplying by the conjugate of the bottom</li>
-          <li><b>A1</b> for the bottom {m:10-6cos theta}, using {m:cos^2 theta+sin^2 theta=1}</li>
+          <li><b>M1</b> for the sum {m:frac(1, 1-frac(1, 3)e^(i theta))} and multiplying by the conjugate of the denominator</li>
+          <li><b>A1</b> for the denominator {m:10-6cos theta}, using {m:cos^2 theta+sin^2 theta=1}</li>
           <li><b>A1</b> for taking the real part to reach the result</li>
         </ul>
       </div>
@@ -1336,7 +1336,7 @@
       <p class="qtext"><b>(c)</b> [2 marks] Find the value of {m:C} when {m:theta=pi}. Type it as a fraction, like <span class="typed">3/8</span>.</p>
       <ol class="ladder"><li>Put {m:cos pi} into the formula for {m:C}.</li><li>{m:cos pi=-1}.</li></ol>
       <ul class="wrong">
-        <li data-if="3/2">You used {m:cos pi=1}. It is {m:cos pi=-1}, so the top is {m:3(3+1)=12} and the bottom is {m:10+6=16}.</li>
+        <li data-if="3/2">You used {m:cos pi=1}. It is {m:cos pi=-1}, so the numerator is {m:3(3+1)=12} and the denominator is {m:10+6=16}.</li>
       </ul>
       <div class="solution">
         <p>{m:C=frac(3(3-(-1)), 10-6(-1))=frac(12, 16)=frac(3, 4)}. Check: at {m:theta=pi} the series is {m:1-frac(1, 3)+frac(1, 9)-"..."=frac(1, 1+frac(1, 3))=frac(3, 4)}.</p>

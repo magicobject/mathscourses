@@ -453,12 +453,12 @@ slip(['have a quadratic factor that stays whole'], () => [['4', 3 + 1, 'You coun
 const cover = (fragments, entries) => slip(fragments, (c) => entries(c));
 cover(['frac(5x^2+2x+17'], (c) => [['12/5', coverOtherSign(c), 'You put {m:x=1}'], ['20', coverNoDivision(c), 'forgot to divide']]);
 cover(['frac(5x^2-10x-5'], (c) => [['7', coverOtherSign(c), 'You put {m:x=-3}'], ['10', coverNoDivision(c), 'forgot to divide']]);
-cover(['frac(x^2+x+22'], (c) => [['1', topCoefficientSquared(c), 'x^2} coefficient of the top'], ['4', topCoefficientSquared(c) + c.solved.A, 'You added {m:A}']]);
-cover(['frac(3x^2+3x+6'], (c) => [['6', c.N(0), 'number term of the top'], ['-4', c.N(0) - c.solved.A * c.q, 'stopped at']]);
-cover(['frac(3x^2+3x-7'], (c) => [['3', firstCoefficient(c.N), 'coefficient of the top'], ['9', firstCoefficient(c.N) + c.a * c.solved.B, 'You added']]);
+cover(['frac(x^2+x+22'], (c) => [['1', topCoefficientSquared(c), 'x^2} coefficient of the numerator'], ['4', topCoefficientSquared(c) + c.solved.A, 'You added {m:A}']]);
+cover(['frac(3x^2+3x+6'], (c) => [['6', c.N(0), 'number term of the numerator'], ['-4', c.N(0) - c.solved.A * c.q, 'stopped at']]);
+cover(['frac(3x^2+3x-7'], (c) => [['3', firstCoefficient(c.N), 'coefficient of the numerator'], ['9', firstCoefficient(c.N) + c.a * c.solved.B, 'You added']]);
 cover(['frac(x, (x+1)(x^2+1))'], (c) => [['1/2', coverOtherSign(c), 'You put {m:x=1}'], ['-1', coverNoDivision(c), 'forgot to divide']]);
 cover(['frac(5x^2+5, (x+1)(2x^2+3))'], (c) => [['5/2', coverIgnoringK(c), 'You used'], ['10', coverNoDivision(c), 'forgot to divide']]);
-cover(['frac(4x^2-8x+7'], (c) => [['4', topCoefficientSquared(c), 'x^2} coefficient of the top'], ['5', topCoefficientSquared(c) + c.solved.A, 'You added {m:A}']]);
+cover(['frac(4x^2-8x+7'], (c) => [['4', topCoefficientSquared(c), 'x^2} coefficient of the numerator'], ['5', topCoefficientSquared(c) + c.solved.A, 'You added {m:A}']]);
 slip(['Put {m:x=1} into the left side'], () => [['18/5', value('frac(3x^2+4x+11, 1+4)', { x: 1 }), 'forgot the bracket']], 'frac(3x^2+4x+11, (x+1)(x^2+4))=frac(2, x+1)+frac(x+3, x^2+4)');
 // lesson 3
 slip(['frac(8, x-3) dx=k ln'], () => [['1', 1, 'dropped the multiplier']]);
@@ -479,7 +479,7 @@ slip(['{m:int(0, 3) frac(1, x^2+9) dx=frac(pi, k)}'], () => [['4', 4, 'forgot th
 slip(['{m:int(0, sqrt(3)) frac(1, x^2+1) dx=frac(pi, k)}'], () => [['6', 6, 'whose tangent is']]);
 slip(['int(0, 1) frac(x+3, x^2+4)'], () => [['1.503', 0.5 * Math.log(5 / 4) + 3 * Math.atan(0.5), 'forgot to divide by']]);
 // lesson 5
-cover(['frac(4x^3+5x^2+39x+58, (x+1)(x^2+9))=K'], (c) => [['5', (c.N(1) - c.N(-1)) / 2 * 0 + 5, 'x^2} coefficient of the top']]);
+cover(['frac(4x^3+5x^2+39x+58, (x+1)(x^2+9))=K'], (c) => [['5', (c.N(1) - c.N(-1)) / 2 * 0 + 5, 'x^2} coefficient of the numerator']]);
 cover(['=4+frac(A, x+1)'], (c) => [['20', c.N(-1), 'forgot to divide']]);
 cover(['=4+frac(2, x+1)+frac(Bx+C'], (c) => [['3', 5 - 2, 'left out the']]);
 cover(['frac(-x+C, x^2+9)'], (c) => [['3', 39 - 4 * c.q, 'left out the']]);
@@ -830,7 +830,7 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   }
   assert.equal([...SOURCE.matchAll(/<h2>(\d+)\.[^<]*<\/h2>[\s\S]*?<h2>Check your knowledge: ([^<]*)<\/h2>/g)].length, 5, 'a check set after each lesson');
   const words = plain(SOURCE);
-  for (const word of ['partial fractions', 'irreducible', 'top-heavy', 'arctan', 'cover-up', 'comparing coefficients', 'quadratic factor', 'exact value']) assert.ok(words.includes(word) || words.toLowerCase().includes(word), word);
+  for (const word of ['partial fractions', 'irreducible', 'improper fraction', 'arctan', 'cover-up', 'comparing coefficients', 'quadratic factor', 'exact value']) assert.ok(words.includes(word) || words.toLowerCase().includes(word), word);
   assert.match(SOURCE, /<h2>1\. Choosing the form<\/h2>/, 'the skip link goes to the first lesson heading');
   assert.ok(SOURCE.includes('href="#s-1-choosing-the-form"'));
   assert.match(SOURCE, /data-checklist="partial-fractions-quadratic"/);

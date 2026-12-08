@@ -285,7 +285,7 @@ const sumOfOneOver = (low, high) => bruteSum(low, high, printedTerm('frac(1, r)'
 const partialSumsOfSquares = (n) => F(n * (n + 1) * (2 * n + 1), 6);
 /** [the question's fragments, [[the wrong value on the page, the value the slip gives, a phrase the message must contain]]] */
 const SLIPS = [
-  [['Work out {m:frac(1, 2)-frac(1, 3)}'], [['0', div(sub(F(1), F(1)), sub(F(2), F(3))), 'tops and the bottoms'], ['-1', div(F(1), sub(F(2), F(3))), 'bottoms']]],
+  [['Work out {m:frac(1, 2)-frac(1, 3)}'], [['0', div(sub(F(1), F(1)), sub(F(2), F(3))), 'numerators and the denominators'], ['-1', div(F(1), sub(F(2), F(3))), 'denominators']]],
   [['frac(A, r)+frac(B, r+1)}. Find {m:B}', 'r(r+1)'], [['1', coverUp('frac(1, r+1)', 0), 'That is {m:A}']]],
   [['S_n=frac(n, n+1)}. Find {m:S_5}'], [['1', div(F(5), F(5)), 'both places']]],
   [['Work out {m:sum(r=2, 5)r}'], [['15', bruteSum(1, 5, printedTerm('r')), 'starts at']]],

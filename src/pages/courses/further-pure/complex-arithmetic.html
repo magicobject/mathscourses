@@ -45,9 +45,9 @@
     </div>
     <div class="q" data-answers="sqrt(2)-1;-1+sqrt(2)" data-mode="exact">
       <p class="qtext">Rationalise the denominator of {m:frac(1, 1+sqrt(2))}. Type it like <span class="typed">3-sqrt(2)</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-sqrt(2)}.</li><li>The bottom is {m:(1+sqrt(2))(1-sqrt(2))=1-2}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1-sqrt(2)}.</li><li>The denominator is {m:(1+sqrt(2))(1-sqrt(2))=1-2}.</li></ol>
       <ul class="wrong">
-        <li data-if="1-sqrt(2);-sqrt(2)+1">The bottom is {m:1-2=-1}, not 1. Dividing by {m:-1} changes every sign on the top.</li>
+        <li data-if="1-sqrt(2);-sqrt(2)+1">The denominator is {m:1-2=-1}, not 1. Dividing by {m:-1} changes every sign in the numerator.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 1+sqrt(2))=frac(1-sqrt(2), (1+sqrt(2))(1-sqrt(2)))=frac(1-sqrt(2), -1)=sqrt(2)-1}. This is the idea you use again on this page, with {m:i} in place of the surd.</p></div>
     </div>
@@ -554,21 +554,21 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Dividing</h2>
-    <p>You cannot read a quotient such as {m:frac(7+i, 1-i)} as a real part and an imaginary part. The denominator has an {m:i} in it. The fix is the same as when you rationalise a surd in the warm-up. Multiply the top and the bottom by the <b>conjugate of the denominator</b>. The new denominator is {m:c^2+d^2}, a real number, and you can split the top into a real part and an imaginary part.</p>
-    <p>Multiplying the top and the bottom by the same number does not change the value of the fraction. It is multiplying by 1.</p>
+    <p>You cannot read a quotient such as {m:frac(7+i, 1-i)} as a real part and an imaginary part. The denominator has an {m:i} in it. The fix is the same as when you rationalise a surd in the warm-up. Multiply the numerator and the denominator by the <b>conjugate of the denominator</b>. The new denominator is {m:c^2+d^2}, a real number, and you can split the numerator into a real part and an imaginary part.</p>
+    <p>Multiplying the numerator and the denominator by the same number does not change the value of the fraction. It is multiplying by 1.</p>
     <p>Divide the real part and the imaginary part by the denominator separately, and leave each as a fraction in its simplest form. When you type an answer, write the fraction on the {m:i} as {m:3i/5} or {m:(3/5)i}, never as 3/5i, which could mean something else.</p>
     <!-- No figure for this lesson: division has a picture in the Argand diagram topic. -->
     <div class="key">
-      <p><b>Key idea:</b> to work out {m:frac(a+bi, c+di)}, multiply the top and the bottom by {m:c-di}. The bottom becomes {m:c^2+d^2}. Expand the top, collect the real and imaginary parts, and divide each by {m:c^2+d^2}.</p>
+      <p><b>Key idea:</b> to work out {m:frac(a+bi, c+di)}, multiply the numerator and the denominator by {m:c-di}. The denominator becomes {m:c^2+d^2}. Expand the numerator, collect the real and imaginary parts, and divide each by {m:c^2+d^2}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a first division</h3>
       <p>Work out {m:frac(7+i, 1-i)}.</p>
       <ol class="steps">
-        <li>The conjugate of the bottom is {m:1+i}. Multiply the top and the bottom by it.</li>
-        <li>Top: {m:(7+i)(1+i)=7+7i+i+i^2=6+8i}.</li>
-        <li>Bottom: {m:(1-i)(1+i)=1+1=2}.</li>
-        <li>Divide both parts of the top by 2: {m:frac(6+8i, 2)=3+4i}.</li>
+        <li>The conjugate of the denominator is {m:1+i}. Multiply the numerator and the denominator by it.</li>
+        <li>Numerator: {m:(7+i)(1+i)=7+7i+i+i^2=6+8i}.</li>
+        <li>Denominator: {m:(1-i)(1+i)=1+1=2}.</li>
+        <li>Divide both parts of the numerator by 2: {m:frac(6+8i, 2)=3+4i}.</li>
       </ol>
       <p>Check by multiplying back: {m:(3+4i)(1-i)=3-3i+4i-4i^2=7+i}. This is what we started with.</p>
     </div>
@@ -576,8 +576,8 @@
       <h3>Worked example: a fraction as the answer</h3>
       <p>Write {m:frac(1, 2+i)} in the form {m:a+bi}.</p>
       <ol class="steps">
-        <li>Multiply the top and the bottom by {m:2-i}.</li>
-        <li>Top: {m:1*(2-i)=2-i}. Bottom: {m:(2+i)(2-i)=4+1=5}.</li>
+        <li>Multiply the numerator and the denominator by {m:2-i}.</li>
+        <li>Numerator: {m:1*(2-i)=2-i}. Denominator: {m:(2+i)(2-i)=4+1=5}.</li>
         <li>Split: {m:frac(2-i, 5)=frac(2, 5)-frac(1, 5)i}.</li>
       </ol>
       <p>Typed, this is <span class="typed">2/5-i/5</span>. The real part and the imaginary part are each a fraction.</p>
@@ -586,9 +586,9 @@
       <h3>Worked example: dividing by i</h3>
       <p>Work out {m:frac(4-3i, i)}.</p>
       <ol class="steps">
-        <li>The conjugate of {m:i=0+1i} is {m:0-1i=-i}. Multiply the top and the bottom by {m:-i}.</li>
-        <li>Top: {m:(4-3i)(-i)=-4i+3i^2=-3-4i}.</li>
-        <li>Bottom: {m:i*(-i)=-i^2=1}.</li>
+        <li>The conjugate of {m:i=0+1i} is {m:0-1i=-i}. Multiply the numerator and the denominator by {m:-i}.</li>
+        <li>Numerator: {m:(4-3i)(-i)=-4i+3i^2=-3-4i}.</li>
+        <li>Denominator: {m:i*(-i)=-i^2=1}.</li>
       </ol>
       <p>The answer is {m:-3-4i}. Check: {m:(-3-4i)*i=-3i-4i^2=4-3i}.</p>
     </div>
@@ -596,10 +596,10 @@
       <h3>Now you finish it</h3>
       <p>Work out {m:frac(6+2i, 1+i)}.</p>
       <ol class="steps">
-        <li>Multiply the top and the bottom by {m:1-i}.</li>
-        <li>Top: {m:(6+2i)(1-i)=6-6i+2i-2i^2=}<span class="blank" data-answers="8">___</span>{m:-4i}.</li>
-        <li>Bottom: {m:(1+i)(1-i)=1+1=}<span class="blank" data-answers="2">___</span>.</li>
-        <li>Divide by the bottom: {m:frac(8-4i, 2)=4-}<span class="blank" data-answers="2">___</span>{m:i}.</li>
+        <li>Multiply the numerator and the denominator by {m:1-i}.</li>
+        <li>Numerator: {m:(6+2i)(1-i)=6-6i+2i-2i^2=}<span class="blank" data-answers="8">___</span>{m:-4i}.</li>
+        <li>Denominator: {m:(1+i)(1-i)=1+1=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>Divide by the denominator: {m:frac(8-4i, 2)=4-}<span class="blank" data-answers="2">___</span>{m:i}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(6+2i, 1+i)=4-2i}. Check: {m:(4-2i)(1+i)=4+4i-2i-2i^2=6+2i}.</p></details>
     </div>
@@ -611,73 +611,73 @@
     <h2>Check your knowledge: dividing</h2>
     <div class="q" data-answers="3-i" data-mode="complex">
       <p class="qtext">Work out {m:frac(4+2i, 1+i)}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}.</li><li>Top: {m:(4+2i)(1-i)=4-4i+2i-2i^2}. Bottom: {m:(1+i)(1-i)}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1-i}.</li><li>Numerator: {m:(4+2i)(1-i)=4-4i+2i-2i^2}. Denominator: {m:(1+i)(1-i)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6-2i">You forgot to divide by the bottom, which is 2. The top is {m:6-2i}, and {m:frac(6-2i, 2)=3-i}.</li>
-        <li data-if="3+i">The top is {m:4-4i+2i+2=6-2i}. The imaginary part is negative.</li>
+        <li data-if="6-2i">You forgot to divide by the denominator, which is 2. The numerator is {m:6-2i}, and {m:frac(6-2i, 2)=3-i}.</li>
+        <li data-if="3+i">The numerator is {m:4-4i+2i+2=6-2i}. The imaginary part is negative.</li>
       </ul>
-      <div class="solution"><p>Top: {m:4-4i+2i-2i^2=6-2i}. Bottom: {m:1+1=2}. So {m:frac(6-2i, 2)=3-i}.</p></div>
+      <div class="solution"><p>Numerator: {m:4-4i+2i-2i^2=6-2i}. Denominator: {m:1+1=2}. So {m:frac(6-2i, 2)=3-i}.</p></div>
     </div>
     <div class="q" data-answers="1+3i" data-mode="complex">
       <p class="qtext">Work out {m:frac(5+5i, 2-i)}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:2+i}.</li><li>The bottom is {m:4+1=5}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:2+i}.</li><li>The denominator is {m:4+1=5}.</li></ol>
       <ul class="wrong">
-        <li data-if="5+15i">That is the top. Divide by the bottom, 5.</li>
+        <li data-if="5+15i">That is the numerator. Divide by the denominator, 5.</li>
       </ul>
-      <div class="solution"><p>Top: {m:(5+5i)(2+i)=10+5i+10i+5i^2=5+15i}. Bottom: {m:(2-i)(2+i)=4+1=5}. So the answer is {m:1+3i}.</p></div>
+      <div class="solution"><p>Numerator: {m:(5+5i)(2+i)=10+5i+10i+5i^2=5+15i}. Denominator: {m:(2-i)(2+i)=4+1=5}. So the answer is {m:1+3i}.</p></div>
     </div>
     <div class="q" data-answers="-1+2i" data-mode="complex">
       <p class="qtext">Work out {m:frac(1+3i, 1-i)}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:1+i+3i+3i^2}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1+i}.</li><li>Numerator: {m:1+i+3i+3i^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="-2+4i">That is the top. Divide both parts by the bottom, which is 2.</li>
-        <li data-if="2+2i">{m:3i^2=-3}, not {m:+3}, because {m:i^2=-1}. So the top is {m:-2+4i}.</li>
+        <li data-if="-2+4i">That is the numerator. Divide both parts by the denominator, which is 2.</li>
+        <li data-if="2+2i">{m:3i^2=-3}, not {m:+3}, because {m:i^2=-1}. So the numerator is {m:-2+4i}.</li>
       </ul>
-      <div class="solution"><p>Top: {m:(1+3i)(1+i)=1+i+3i+3i^2=-2+4i}. Bottom: {m:(1-i)(1+i)=2}. So the answer is {m:-1+2i}.</p></div>
+      <div class="solution"><p>Numerator: {m:(1+3i)(1+i)=1+i+3i+3i^2=-2+4i}. Denominator: {m:(1-i)(1+i)=2}. So the answer is {m:-1+2i}.</p></div>
     </div>
     <div class="q" data-answers="3/10+i/10" data-mode="complex">
       <p class="qtext">Write {m:frac(1, 3-i)} in the form {m:a+bi}. Type it like <span class="typed">1/5+3i/5</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:3+i}.</li><li>The bottom is {m:(3-i)(3+i)=9+1}. Take care with the sign of the {m:i^2} term.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:3+i}.</li><li>The denominator is {m:(3-i)(3+i)=9+1}. Take care with the sign of the {m:i^2} term.</li></ol>
       <ul class="wrong">
-        <li data-if="3/8+i/8">The bottom is {m:9-i^2=9+1=10}, not {m:9-1}. A number times its conjugate is {m:a^2+b^2}.</li>
-        <li data-if="3+i">That is the top. Divide by the bottom, 10.</li>
+        <li data-if="3/8+i/8">The denominator is {m:9-i^2=9+1=10}, not {m:9-1}. A number times its conjugate is {m:a^2+b^2}.</li>
+        <li data-if="3+i">That is the numerator. Divide by the denominator, 10.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 3-i)=frac(3+i, (3-i)(3+i))=frac(3+i, 10)=frac(3, 10)+frac(1, 10)i}.</p></div>
     </div>
     <div class="q" data-answers="i" data-mode="complex">
       <p class="qtext">Work out {m:frac(2+i, 1-2i)}. Type it like <span class="typed">3-2i, or just i if the answer is i</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+2i}.</li><li>Top: {m:2+4i+i+2i^2}. Bottom: {m:1+4}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1+2i}.</li><li>Numerator: {m:2+4i+i+2i^2}. Denominator: {m:1+4}.</li></ol>
       <ul class="wrong">
-        <li data-if="5i">That is the top. Divide by the bottom, 5.</li>
+        <li data-if="5i">That is the numerator. Divide by the denominator, 5.</li>
       </ul>
-      <div class="solution"><p>Top: {m:(2+i)(1+2i)=2+4i+i+2i^2=0+5i}. Bottom: {m:(1-2i)(1+2i)=1+4=5}. So the answer is {m:frac(5i, 5)=i}.</p></div>
+      <div class="solution"><p>Numerator: {m:(2+i)(1+2i)=2+4i+i+2i^2=0+5i}. Denominator: {m:(1-2i)(1+2i)=1+4=5}. So the answer is {m:frac(5i, 5)=i}.</p></div>
     </div>
     <div class="q" data-answers="1/2+i/2" data-mode="complex">
       <p class="qtext">Work out {m:frac(i, 1+i)}. Type it like <span class="typed">1/5+3i/5</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}.</li><li>Top: {m:i(1-i)=i-i^2}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1-i}.</li><li>Numerator: {m:i(1-i)=i-i^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1/2+i/2">{m:-i^2=+1}, so the top is {m:1+i}, not {m:-1+i}.</li>
-        <li data-if="1/2-i/2">The top is {m:i-i^2=i+1}. The imaginary part is positive.</li>
+        <li data-if="-1/2+i/2">{m:-i^2=+1}, so the numerator is {m:1+i}, not {m:-1+i}.</li>
+        <li data-if="1/2-i/2">The numerator is {m:i-i^2=i+1}. The imaginary part is positive.</li>
       </ul>
-      <div class="solution"><p>Top: {m:i(1-i)=i-i^2=1+i}. Bottom: {m:(1+i)(1-i)=2}. So the answer is {m:frac(1+i, 2)=frac(1, 2)+frac(1, 2)i}.</p></div>
+      <div class="solution"><p>Numerator: {m:i(1-i)=i-i^2=1+i}. Denominator: {m:(1+i)(1-i)=2}. So the answer is {m:frac(1+i, 2)=frac(1, 2)+frac(1, 2)i}.</p></div>
     </div>
     <div class="q" data-answers="-1-3i" data-mode="complex">
       <p class="qtext">Work out {m:frac(3-i, i)}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by the conjugate of {m:i}, which is {m:-i}.</li><li>Top: {m:(3-i)(-i)=-3i+i^2}. Bottom: {m:i*(-i)=1}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by the conjugate of {m:i}, which is {m:-i}.</li><li>Numerator: {m:(3-i)(-i)=-3i+i^2}. Denominator: {m:i*(-i)=1}.</li></ol>
       <ul class="wrong">
         <li data-if="1+3i">{m:i^2=-1}, so the real part is {m:-1}. The result is {m:-1-3i}.</li>
-        <li data-if="-1+3i">The top is {m:-3i+i^2=-1-3i}. Check the sign of the imaginary part.</li>
+        <li data-if="-1+3i">The numerator is {m:-3i+i^2=-1-3i}. Check the sign of the imaginary part.</li>
       </ul>
-      <div class="solution"><p>Top: {m:(3-i)(-i)=-3i+i^2=-1-3i}. Bottom: {m:i*(-i)=-i^2=1}. So the answer is {m:-1-3i}. Check: {m:(-1-3i)*i=-i-3i^2=3-i}.</p></div>
+      <div class="solution"><p>Numerator: {m:(3-i)(-i)=-3i+i^2=-1-3i}. Denominator: {m:i*(-i)=-i^2=1}. So the answer is {m:-1-3i}. Check: {m:(-1-3i)*i=-i-3i^2=3-i}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">To write {m:frac(5, 2+3i)} in the form {m:a+bi}, you multiply the top and the bottom by which number?</p>
+      <p class="qtext">To write {m:frac(5, 2+3i)} in the form {m:a+bi}, you multiply the numerator and the denominator by which number?</p>
       <ul class="options">
-        <li data-correct>{m:2-3i}, the conjugate of the bottom</li>
-        <li data-why="Multiplying the bottom by itself gives (2 + 3i) squared, which is -5 + 12i. It still has an i in it, so nothing is gained.">{m:2+3i}, the bottom itself</li>
+        <li data-correct>{m:2-3i}, the conjugate of the denominator</li>
+        <li data-why="Multiplying the denominator by itself gives (2 + 3i) squared, which is -5 + 12i. It still has an i in it, so nothing is gained.">{m:2+3i}, the denominator itself</li>
         <li data-why="3 - 2i is not the conjugate of 2 + 3i. The conjugate keeps the real part 2 and changes only the sign of the imaginary part.">{m:3-2i}</li>
       </ul>
-      <ol class="ladder"><li>You want the bottom to become real.</li><li>Which number times {m:2+3i} gives {m:a^2+b^2}?</li></ol>
+      <ol class="ladder"><li>You want the denominator to become real.</li><li>Which number times {m:2+3i} gives {m:a^2+b^2}?</li></ol>
       <div class="solution"><p>{m:(2+3i)(2-3i)=4+9=13}, which is real. So multiply by {m:2-3i}.</p></div>
     </div>
   </div>
@@ -790,7 +790,7 @@
     </div>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">{m:b} is a real number, and {m:frac(2+bi, 1+i)} is purely imaginary. Find b. Type only the number.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1-i}, and write the answer as real part plus imaginary part.</li><li>Purely imaginary means the real part is 0.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1-i}, and write the answer as real part plus imaginary part.</li><li>Purely imaginary means the real part is 0.</li></ol>
       <ul class="wrong">
         <li data-if="2">The real part is {m:frac(2+b, 2)}. Set it equal to 0: {m:2+b=0}.</li>
       </ul>
@@ -882,7 +882,7 @@
     <h2>Flip it: from the answer back to the number</h2>
     <p>So far you started with complex numbers and worked out a quotient, a product or a conjugate. You can also go the other way. You are told the result, and you find the number that gave it.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From two numbers to their quotient. Multiply the top and the bottom by the conjugate of the bottom, so that the bottom becomes real.</p><p>{m:frac(7+i, 1-i)=frac((7+i)(1+i), (1-i)(1+i))=frac(6+8i, 2)=3+4i}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From two numbers to their quotient. Multiply the numerator and the denominator by the conjugate of the denominator, so that the denominator becomes real.</p><p>{m:frac(7+i, 1-i)=frac((7+i)(1+i), (1-i)(1+i))=frac(6+8i, 2)=3+4i}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the quotient to a number inside it. Multiply back: if {m:frac(z, w)=q}, then {m:z=q*w}. Or write {m:z=x+yi} and equate the real and imaginary parts.</p><p>If {m:frac(z, 1-i)=3+4i}, then {m:z=(3+4i)(1-i)=3-3i+4i-4i^2=7+i}.</p></div>
     </div>
     <div class="worked">
@@ -899,7 +899,7 @@
       <p>Find the complex number w with {m:(2+i)w=5}.</p>
       <ol class="steps">
         <li>Divide both sides by {m:2+i}: {m:w=frac(5, 2+i)}.</li>
-        <li>Multiply the top and the bottom by {m:2-i}: {m:frac(5(2-i), 5)=2-i}.</li>
+        <li>Multiply the numerator and the denominator by {m:2-i}: {m:frac(5(2-i), 5)=2-i}.</li>
       </ol>
       <p>So {m:w=2-i}. It is the conjugate of {m:2+i}, because {m:(2+i)(2-i)=5}.</p>
     </div>
@@ -930,10 +930,10 @@
     </div>
     <div class="q" data-answers="1-2i" data-mode="complex">
       <p class="qtext">{m:z(1+2i)=5}. Find z. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Divide both sides by {m:1+2i}.</li><li>Multiply the top and the bottom of {m:frac(5, 1+2i)} by {m:1-2i}.</li></ol>
+      <ol class="ladder"><li>Divide both sides by {m:1+2i}.</li><li>Multiply the numerator and the denominator of {m:frac(5, 1+2i)} by {m:1-2i}.</li></ol>
       <ul class="wrong">
-        <li data-if="5-10i">You have not divided by the bottom. The bottom is {m:(1+2i)(1-2i)=1+4=5}.</li>
-        <li data-if="1+2i">Multiplying by {m:1+2i} again does not make the bottom real. Use the conjugate, {m:1-2i}.</li>
+        <li data-if="5-10i">You have not divided by the denominator. The denominator is {m:(1+2i)(1-2i)=1+4=5}.</li>
+        <li data-if="1+2i">Multiplying by {m:1+2i} again does not make the denominator real. Use the conjugate, {m:1-2i}.</li>
       </ul>
       <div class="solution"><p>{m:z=frac(5, 1+2i)=frac(5(1-2i), (1+2i)(1-2i))=frac(5-10i, 5)=1-2i}. Check: {m:(1-2i)(1+2i)=5}.</p></div>
     </div>
@@ -981,10 +981,10 @@
       <div class="solution"><p>{m:(2+3i)(2+3i)=4+6i+6i+9i^2=4+12i-9=-5+12i}. Her real part {m:-5} is right, but the imaginary part {m:12i} is missing.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> to work out {m:frac(5, 1+2i)}, multiply the top and the bottom by {m:1+2i}, because that makes the bottom real. What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> to work out {m:frac(5, 1+2i)}, multiply the numerator and the denominator by {m:1+2i}, because that makes the denominator real. What went wrong?</p>
       <ul class="options">
-        <li data-correct>He needs the conjugate, {m:1-2i}. The bottom would become {m:(1+2i)^2=-3+4i}, which still has an {m:i}</li>
-        <li data-why="Multiplying the top and the bottom by the same number is multiplying by 1, so it does not change the value. That step is allowed.">Multiplying the top and the bottom by the same number changes the value</li>
+        <li data-correct>He needs the conjugate, {m:1-2i}. The denominator would become {m:(1+2i)^2=-3+4i}, which still has an {m:i}</li>
+        <li data-why="Multiplying the numerator and the denominator by the same number is multiplying by 1, so it does not change the value. That step is allowed.">Multiplying the numerator and the denominator by the same number changes the value</li>
         <li data-why="The result can always be written as a + bi. The fraction is not a problem. The multiplier is.">The answer cannot be written as {m:a+bi}</li>
       </ul>
       <ol class="ladder"><li>Work out {m:(1+2i)(1+2i)}.</li><li>Is the result real?</li></ol>
@@ -1016,11 +1016,11 @@
     </div>
     <div class="q" data-answers="9/5-7i/5" data-mode="complex">
       <p class="qtext">Work out {m:frac(5-i, 2+i)}. Type it like <span class="typed">1/5+3i/5</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:2-i}.</li><li>Top: {m:(5-i)(2-i)=10-5i-2i+i^2}. Bottom: {m:4+1}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:2-i}.</li><li>Numerator: {m:(5-i)(2-i)=10-5i-2i+i^2}. Denominator: {m:4+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="9-7i">That is the top. Divide both parts by the bottom, 5.</li>
+        <li data-if="9-7i">That is the numerator. Divide both parts by the denominator, 5.</li>
       </ul>
-      <div class="solution"><p>Top: {m:(5-i)(2-i)=10-5i-2i+i^2=9-7i}. Bottom: {m:(2+i)(2-i)=5}. The answer is {m:frac(9, 5)-frac(7, 5)i}.</p></div>
+      <div class="solution"><p>Numerator: {m:(5-i)(2-i)=10-5i-2i+i^2=9-7i}. Denominator: {m:(2+i)(2-i)=5}. The answer is {m:frac(9, 5)-frac(7, 5)i}.</p></div>
     </div>
     <div class="q" data-answers="-3" data-mode="value">
       <p class="qtext">Find the real part of {m:(1+2i)^2}. Type only the number.</p>
@@ -1050,17 +1050,17 @@
     </div>
     <div class="q" data-answers="i" data-mode="complex">
       <p class="qtext">Work out {m:frac(1+i, 1-i)}. Type it like <span class="typed">3-2i, or just i if the answer is i</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:(1+i)^2}. Bottom: {m:1+1}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1+i}.</li><li>Numerator: {m:(1+i)^2}. Denominator: {m:1+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="2i">That is the top. Divide by the bottom, 2.</li>
+        <li data-if="2i">That is the numerator. Divide by the denominator, 2.</li>
       </ul>
-      <div class="solution"><p>Top: {m:(1+i)(1+i)=1+2i+i^2=2i}. Bottom: {m:(1-i)(1+i)=2}. The answer is {m:frac(2i, 2)=i}.</p></div>
+      <div class="solution"><p>Numerator: {m:(1+i)(1+i)=1+2i+i^2=2i}. Denominator: {m:(1-i)(1+i)=2}. The answer is {m:frac(2i, 2)=i}.</p></div>
     </div>
     <div class="q" data-answers="5/2;2.5" data-mode="value">
       <p class="qtext">Find the imaginary part of {m:frac(3+2i, 1-i)}. Type only the number, like 3/4.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}.</li><li>Top: {m:3+3i+2i+2i^2=1+5i}. Bottom: 2.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1+i}.</li><li>Numerator: {m:3+3i+2i+2i^2=1+5i}. Denominator: 2.</li></ol>
       <ul class="wrong">
-        <li data-if="5">That is the imaginary part of the top. Divide by the bottom, 2.</li>
+        <li data-if="5">That is the imaginary part of the numerator. Divide by the denominator, 2.</li>
         <li data-if="1/2;0.5">That is the real part. The imaginary part is the number that multiplies {m:i}.</li>
       </ul>
       <div class="solution"><p>{m:frac(3+2i, 1-i)=frac((3+2i)(1+i), 2)=frac(1+5i, 2)=frac(1, 2)+frac(5, 2)i}. The imaginary part is {m:frac(5, 2)}.</p></div>
@@ -1118,15 +1118,15 @@
     </div>
     <div class="q" data-answers="1/4-sqrt(3)i/4" data-mode="complex" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Write {m:frac(1, z)} in the form {m:a+bi}, with a and b exact. Type it like <span class="typed">1/5-sqrt(2)i/5</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:z^("*")}.</li><li>The bottom is {m:z*z^("*")}, which you found in part (b).</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:z^("*")}.</li><li>The denominator is {m:z*z^("*")}, which you found in part (b).</li></ol>
       <ul class="wrong">
-        <li data-if="1-sqrt(3)i">That is {m:z^("*")}. Divide by the bottom, 4.</li>
-        <li data-if="1/4+sqrt(3)i/4">The top is {m:z^("*")=1-sqrt(3)i}. The imaginary part is negative.</li>
+        <li data-if="1-sqrt(3)i">That is {m:z^("*")}. Divide by the denominator, 4.</li>
+        <li data-if="1/4+sqrt(3)i/4">The numerator is {m:z^("*")=1-sqrt(3)i}. The imaginary part is negative.</li>
       </ul>
       <div class="solution">
         <p>{m:frac(1, z)=frac(z^("*"), z*z^("*"))=frac(1-sqrt(3)i, 4)=frac(1, 4)-frac(sqrt(3), 4)i}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for multiplying the top and the bottom by {m:1-sqrt(3)i}</li>
+          <li><b>M1</b> for multiplying the numerator and the denominator by {m:1-sqrt(3)i}</li>
           <li><b>A1</b> for the denominator 4</li>
           <li><b>A1</b> for {m:frac(1, 4)-frac(sqrt(3), 4)i}</li>
         </ul>
@@ -1148,16 +1148,16 @@
     </div>
     <div class="q" data-answers="1/2+5i/2" data-mode="complex" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Find {m:frac(z_1, z_2)}, in the form {m:a+bi}. Type it like <span class="typed">1/5+3i/5</span>.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:1+i}, the conjugate of {m:z_2}.</li><li>Top: {m:(3+2i)(1+i)}. Bottom: {m:1+1}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1+i}, the conjugate of {m:z_2}.</li><li>Numerator: {m:(3+2i)(1+i)}. Denominator: {m:1+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1+5i">That is the top. Divide both parts by the bottom, 2.</li>
-        <li data-if="5/2+i/2">The top is {m:3+3i+2i+2i^2=1+5i}. The real part is {m:3-2=1}.</li>
+        <li data-if="1+5i">That is the numerator. Divide both parts by the denominator, 2.</li>
+        <li data-if="5/2+i/2">The numerator is {m:3+3i+2i+2i^2=1+5i}. The real part is {m:3-2=1}.</li>
       </ul>
       <div class="solution">
         <p>{m:frac(3+2i, 1-i)=frac((3+2i)(1+i), (1-i)(1+i))=frac(3+3i+2i+2i^2, 2)=frac(1+5i, 2)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for multiplying the top and the bottom by {m:1+i}</li>
-          <li><b>A1</b> for the top {m:1+5i} and the bottom 2</li>
+          <li><b>M1</b> for multiplying the numerator and the denominator by {m:1+i}</li>
+          <li><b>A1</b> for the numerator {m:1+5i} and the denominator 2</li>
           <li><b>A1</b> for {m:frac(1, 2)+frac(5, 2)i}</li>
         </ul>
       </div>
@@ -1241,16 +1241,16 @@
     </div>
     <div class="q" data-answers="i" data-mode="complex" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Hence find {m:frac(z, z^("*"))}, in the form {m:a+bi}. Type it like <span class="typed">3-2i, or just i if the answer is i</span>.</p>
-      <ol class="ladder"><li>{m:z=2+2i} and {m:z^("*")=2-2i}.</li><li>Multiply the top and the bottom by the conjugate of the bottom, which is {m:2+2i}.</li></ol>
+      <ol class="ladder"><li>{m:z=2+2i} and {m:z^("*")=2-2i}.</li><li>Multiply the numerator and the denominator by the conjugate of the denominator, which is {m:2+2i}.</li></ol>
       <ul class="wrong">
-        <li data-if="8i">That is the top. The bottom is {m:(2-2i)(2+2i)=8}, so divide by 8.</li>
+        <li data-if="8i">That is the numerator. The denominator is {m:(2-2i)(2+2i)=8}, so divide by 8.</li>
         <li data-if="1">z and its conjugate are not equal, so the quotient is not 1.</li>
       </ul>
       <div class="solution">
         <p>{m:frac(2+2i, 2-2i)=frac((2+2i)^2, (2-2i)(2+2i))=frac(4+8i+4i^2, 8)=frac(8i, 8)=i}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for multiplying the top and the bottom by {m:2+2i}</li>
-          <li><b>A1</b> for the top {m:8i} and the bottom 8</li>
+          <li><b>M1</b> for multiplying the numerator and the denominator by {m:2+2i}</li>
+          <li><b>A1</b> for the numerator {m:8i} and the denominator 8</li>
           <li><b>A1</b> for {m:i}</li>
         </ul>
       </div>
@@ -1265,7 +1265,7 @@
       <li><b>Why {m:i} is allowed.</b> A complex number is a pair of real numbers, a and b. Add the pairs part by part, and multiply them by the rule {m:(a, b)(c, d)=(ac-bd, ad+bc)}. This is exactly what you get by expanding brackets and writing {m:i^2=-1}. So nothing contradicts the usual rules of arithmetic. The numbers {m:(a, 0)} behave exactly like the real number a, and {m:(0, 1)} squares to {m:(-1, 0)}.</li>
       <li><b>Equal parts.</b> Suppose {m:a+bi=c+di} with real a, b, c, d. Then {m:a-c=(d-b)i}. If {m:d} were not equal to {m:b}, you could divide to get {m:i=frac(a-c, d-b)}, a real number. No real number squares to {m:-1}, so {m:d=b}. Then {m:a=c} too.</li>
       <li><b>A number times its conjugate.</b> {m:(a+bi)(a-bi)} is a difference of two squares: {m:a^2-(bi)^2=a^2-b^2i^2=a^2+b^2}. It is zero only when {m:a=0} and {m:b=0}, that is, only for the number 0. So you can always divide by a number that is not 0.</li>
-      <li><b>Division.</b> Multiplying the top and the bottom by the same number is multiplying by 1. Choosing the conjugate of the bottom makes the new bottom real, so the answer splits into a real part and an imaginary part.</li>
+      <li><b>Division.</b> Multiplying the numerator and the denominator by the same number is multiplying by 1. Choosing the conjugate of the denominator makes the new denominator real, so the answer splits into a real part and an imaginary part.</li>
       <li><b>The conjugate of a product.</b> {m:(a+bi)(c+di)=(ac-bd)+(ad+bc)i}, whose conjugate is {m:(ac-bd)-(ad+bc)i}. And {m:(a-bi)(c-di)=ac-adi-bci+bdi^2=(ac-bd)-(ad+bc)i}. They are the same, so {m:(zw)^("*")=z^("*")w^("*")}. The same works for sums.</li>
       <li><b>Powers of {m:i}.</b> {m:i^4=(i^2)^2=1}. So every four steps the powers repeat, and only the remainder on dividing by 4 matters.</li>
     </ul>
@@ -1279,7 +1279,7 @@
       <li>Changing the sign of the real part as well when you take the conjugate. Only the imaginary part changes.</li>
       <li>Multiplying the denominator by itself instead of by its conjugate.</li>
       <li>Working out the new denominator as {m:a^2-b^2}. It is {m:a^2+b^2}, because {m:-b^2i^2=+b^2}.</li>
-      <li>Forgetting to divide <i>both</i> parts of the top by the new denominator.</li>
+      <li>Forgetting to divide <i>both</i> parts of the numerator by the new denominator.</li>
       <li>Typing {m:2i/3} as <span class="typed">2/3i</span>. Type <span class="typed">2i/3</span> or <span class="typed">(2/3)i</span>.</li>
       <li>Writing {m:z_1<z_2} for complex numbers that are not real. They cannot be put in order, so do not use {m:<} or {m:>} between them. You can compare their real parts, which are real.</li>
     </ul>
