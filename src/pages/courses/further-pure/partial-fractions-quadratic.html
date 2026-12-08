@@ -5,7 +5,7 @@
       <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
       <h1>Partial fractions with a quadratic factor</h1>
       <p class="lead">The fraction {m:frac(3x^2+4x+11, (x+1)(x^2+4))} cannot be integrated as it stands. Split it into {m:frac(2, x+1)+frac(x+3, x^2+4)} and every piece can be done: a logarithm for the first, a logarithm for the {m:x} on top of the second, and an arctan for the number on top of the second. What is new is the factor {m:x^2+4}, which has no real roots and so cannot be broken into straight-line brackets. It needs a top of the form {m:Bx+C}, not just a number. This page shows you how to choose the form, find the constants, integrate each piece, and cope with a top that is too big.</p>
-      <p class="where-use"><b>Where you will use this:</b> in exam questions that say &ldquo;express in partial fractions&rdquo; and then &ldquo;hence find the integral&rdquo;, in later work on differential equations and on hyperbolic functions, where the same arctan and log integrals turn up, and at university in Laplace transforms, where splitting a fraction is the first step of nearly every problem.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that say &ldquo;express in partial fractions&rdquo; and then &ldquo;hence find the integral&rdquo;, in later work on differential equations, and at university in inverse Laplace transforms, where splitting a fraction is often the first step.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/integration-fractions.html">Integrating with partial fractions</a> and on A-level <a href="../a-level/algebraic-fractions.html">Algebraic fractions</a>, and on the arctan integral from the topic on the calculus of inverse trig functions, which the warm-up recalls. You need partial fractions with straight-line factors, the integral of {m:frac(1, x+a)}, and the integral of {m:frac(1, x^2+a^2)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-choosing-the-form">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> All the main Further Maths specifications include partial fractions with a quadratic factor, nearly always followed by an integral that gives a logarithm and an arctan. Whether the quadratic is always of the form {m:x^2+c}, whether a number may stand in front of {m:x^2}, and whether the top may be as big as the bottom differ between boards, so check your own specification for how far it goes. Lesson 5 covers the top-heavy case for everyone.</p>
+    <p><b>Which exam boards need this?</b> Many Further Maths specifications include partial fractions with a quadratic factor, nearly always followed by an integral that gives a logarithm and an arctan. Whether the quadratic is always of the form {m:x^2+c}, whether a number may stand in front of {m:x^2}, and whether the top may be as big as the bottom differ between boards, so check your own specification for how far it goes. Lesson 5 covers the top-heavy case for everyone.</p>
     <p><b>Calculator or by hand?</b> Do the splitting and the integrating by hand: questions say &ldquo;show that&rdquo; or &ldquo;find the exact value&rdquo;. A calculator, in radian mode, is useful afterwards, to check a decimal answer, or to check the constants by putting a value of {m:x} into both sides.</p></div>
   </div>
 </section>
@@ -376,7 +376,7 @@
       <p class="qtext">It is given that {m:frac(3x^2+4x+11, (x+1)(x^2+4))=frac(2, x+1)+frac(x+3, x^2+4)}. Put {m:x=1} into the left side. What is its value? Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Put {m:x=1} into the top, {m:3x^2+4x+11}, and into the bottom, {m:(x+1)(x^2+4)}.</li><li>The top is 18. The bracket {m:x+1} is 2 at {m:x=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="18/5">You forgot the bracket {m:x+1}, which is 2 at {m:x=1}. The bottom is {m:2*5=10}, so the value is {m:frac(18, 10)}.</li>
+        <li data-if="18/5">You forgot the bracket {m:x+1}, which is 2 at {m:x=1}, and divided by 5 alone to get {m:frac(18, 5)}. The bottom is {m:2*5=10}, so the value is {m:frac(18, 10)}.</li>
       </ul>
       <div class="solution"><p>The top is {m:3+4+11=18}, and the bottom is {m:(1+1)(1+4)=10}, so the value is {m:frac(18, 10)=frac(9, 5)}. Check with the right side: {m:frac(2, 2)+frac(4, 5)=1+frac(4, 5)=frac(9, 5)}.</p></div>
     </div>
@@ -634,7 +634,7 @@
       <p class="qtext">Find {m:int(0, 2) frac(6, x^2+4) dx}, to 3 decimal places. Type only the number.</p>
       <ol class="ladder"><li>{m:a=2}, so the integral is {m:frac(6, 2) arctan(frac(x, 2))=3 arctan(frac(x, 2))}.</li><li>At {m:x=2}, {m:arctan 1=frac(pi, 4)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4.712">You forgot the {m:frac(1, a)}, and used 6 in front of the arctan. It is {m:frac(6, 2)=3}, and {m:3*frac(pi, 4)=2.356}.</li>
+        <li data-if="4.712">You forgot the {m:frac(1, a)}: 6 in front of the arctan gives {m:6*frac(pi, 4)=4.712}. It should be {m:frac(6, 2)=3}, and {m:3*frac(pi, 4)=2.356}.</li>
       </ul>
       <div class="solution"><p>{m:3 arctan(frac(x, 2))} from 0 to 2: {m:3 arctan 1-3 arctan 0=frac(3 pi, 4)=2.356}, to 3 decimal places.</p></div>
     </div>

@@ -801,7 +801,7 @@ test('the exam parts and the written proofs carry the right marks, and every mar
 });
 
 test('the page says which exam boards need it and what to do about calculators, links nowhere outside the site, and is plain ASCII', () => {
-  assert.match(SOURCE, /Which exam boards need this\?<\/b> All the main Further Maths specifications include/);
+  assert.match(SOURCE, /Which exam boards need this\?<\/b> Many Further Maths specifications include/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
