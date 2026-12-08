@@ -187,6 +187,10 @@ const CHECKS = [
   { find: ['Find the mean value of {m:e^(2x)} over'], decimalPlaces: 3, value: () => integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2), slips: [1.5] },
   { find: ['does {m:e^(2x)} equal its mean value'], decimalPlaces: 3, value: () => ln(integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2)) / 2, slips: [roundTo(ln(integrate((x) => Math.exp(2 * x), 0, ln(2)) / ln(2)), 3)] },
   { find: ['Work out the mean value in part (c)'], decimalPlaces: 3, value: () => integrate((x) => ln(x), 1, e) / (e - 1), slips: [roundTo(1 / e, 3)] },
+  // exam question 4: 1/(x^2+4) from 0 to infinity is pi/4, from minus infinity to infinity is pi/2, and its mean value over 0 to 2 is pi/16
+  { find: ['{m:int(0, infinity) frac(1, x^2+4) dx} converges'], value: () => Math.PI / integrate((x) => 1 / (x * x + 4), 0, Infinity), slips: [2] },
+  { find: ['{m:int(-infinity, infinity) frac(1, x^2+4) dx} is improper at both ends'], value: () => Math.PI / (integrate((x) => 1 / (x * x + 4), -Infinity, 0) + integrate((x) => 1 / (x * x + 4), 0, Infinity)), slips: [Math.PI / integrate((x) => 1 / (x * x + 4), 0, Infinity)] },
+  { find: ['mean value of {m:frac(1, x^2+4)} over'], decimalPlaces: 3, value: () => integrate((x) => 1 / (x * x + 4), 0, 2) / 2, slips: [roundTo(integrate((x) => 1 / (x * x + 4), 0, 2), 3)] },
 ];
 
 const findTyped = (fragments) => {

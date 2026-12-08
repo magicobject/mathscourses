@@ -1294,6 +1294,59 @@
         </ul>
       </div>
     </div>
+    <h3>Question 4 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:frac(1, r!)-frac(1, (r+1)!)=frac(r, (r+1)!)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:(r+1)!} in terms of {m:r!}, so that both fractions can go over {m:(r+1)!}.</li><li>{m:frac(1, r!)=frac(r+1, (r+1)!)}.</li></ol>
+      <div class="solution">
+        <p>{m:(r+1)! =(r+1)*r!}, so {m:frac(1, r!)=frac(r+1, (r+1)!)}. Then {m:frac(1, r!)-frac(1, (r+1)!)=frac((r+1)-1, (r+1)!)=frac(r, (r+1)!)}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:(r+1)! =(r+1)*r!}</li>
+          <li><b>M1</b> for a common denominator, {m:(r+1)!}</li>
+          <li><b>A1</b> for the numerator {m:(r+1)-1=r}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence show that {m:sum(r=1, n)frac(r, (r+1)!)=1-frac(1, (n+1)!)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use part (a) to write each term as a difference.</li><li>The first piece is {m:frac(1, 1!)=1}. The last is {m:-frac(1, (n+1)!)}.</li></ol>
+      <div class="solution">
+        <p>By part (a), the sum is {m:(frac(1, 1!)-frac(1, 2!))+(frac(1, 2!)-frac(1, 3!))+"..."+(frac(1, n!)-frac(1, (n+1)!))}. Everything cancels except {m:frac(1, 1!)=1} and {m:-frac(1, (n+1)!)}, so the sum is {m:1-frac(1, (n+1)!)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using part (a) to write each term as {m:frac(1, r!)-frac(1, (r+1)!)}</li>
+          <li><b>M1</b> for writing out terms and cancelling</li>
+          <li><b>A1</b> for {m:frac(1, 1!)-frac(1, (n+1)!)=1-frac(1, (n+1)!)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="719/720" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:sum(r=1, 5)frac(r, (r+1)!)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use part (b) with {m:n=5}.</li><li>{m:(5+1)! =6! =720}.</li></ol>
+      <ul class="wrong">
+        <li data-if="119/120">That uses {m:5!} where the formula has {m:(n+1)!}. With {m:n=5} it is {m:6! =720}, so the sum is {m:1-frac(1, 720)=frac(719, 720)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1-frac(1, 6!)=1-frac(1, 720)=frac(719, 720)}. Check: {m:frac(1, 2)+frac(2, 6)+frac(3, 24)+frac(4, 120)+frac(5, 720)=frac(719, 720)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:1-frac(1, 6!)}</li>
+          <li><b>A1</b> for {m:frac(719, 720)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The sum of the first {m:n} terms of the series in part (b) is {m:S_n}. Find the smallest {m:n} for which {m:1-S_n<0.001}. Type only the number.</p>
+      <ol class="ladder"><li>{m:1-S_n=frac(1, (n+1)!)}. This is less than 0.001 when {m:(n+1)!} is more than 1000.</li><li>{m:6! =720} and {m:7! =5040}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:n+1}. The first factorial above 1000 is {m:7! =5040}, and the formula has {m:(n+1)!}, so {m:n+1=7} and {m:n=6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1-S_n=frac(1, (n+1)!)}, so the condition is {m:(n+1)! >1000}. Since {m:6! =720} is too small and {m:7! =5040} is enough, {m:n+1=7} and {m:n=6}. Check: {m:1-S_6=frac(1, 5040)}, which is less than {m:frac(1, 1000)}, and {m:1-S_5=frac(1, 720)}, which is more.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:1-S_n=frac(1, (n+1)!)} and {m:(n+1)! >1000}</li>
+          <li><b>A1</b> for {m:n=6}</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 

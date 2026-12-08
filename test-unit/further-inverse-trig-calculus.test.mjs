@@ -540,6 +540,10 @@ const NUMERIC_SLIPS = [
   ['sin(y)=frac(3, 5)', '-4/5', () => -Math.sqrt(1 - 0.6 ** 2)],
   ['Work out {m:arcsin(frac(1, 2))}', '3', () => Math.PI / Math.asin(Math.sqrt(3) / 2)],
   ['{m:x^2-6x+10}', '10', () => 10],
+  ['{m:int(0, frac(1, 2))arcsin(x)dx}', '1.128', () => Math.PI / 12 + Math.sqrt(3) / 2],
+  ['{m:int(0, frac(1, 2))arcsin(x)dx}', '0.262', () => Math.PI / 12],
+  ['{m:int(0, 1)(2 arcsin(x)+1)dx}', '1.142', () => Math.PI - 2],
+  ['{m:int(0, 1)(2 arcsin(x)+1)dx}', '1.571', () => Math.PI / 2],
 ];
 test('every wrong number in a numerical question is the value its named slip gives', () => {
   let checked = 0;
@@ -731,6 +735,12 @@ test('the definite integrals the lessons work out have the exact values the page
   // the exam answers
   near(3 * (Math.PI / 8 + 0.25), 1.928097, 1e-5);
   near(Math.log(18 / 13) + 2 * (Math.atan(1) - Math.atan(2 / 3)), 0.720213);
+  // exam question 4: x arcsin(x) + sqrt(1 - x^2) has derivative arcsin(x), so the integral of arcsin from 0 to 1 is pi/2 - 1, and from 0 to 1/2 is 0.128
+  const arcsinAntiderivative = asFunction('x arcsin(x)+sqrt(1-x^2)');
+  for (const x of SAMPLE_POINTS) near(derivativeAt(arcsinAntiderivative, x), Math.asin(x), 1e-6);
+  near(simpson(Math.asin, 0, 1), Math.PI / 2 - 1, 1e-6);
+  near(simpson(Math.asin, 0, 0.5), 0.12781, 1e-4);
+  near(simpson((x) => 2 * Math.asin(x) + 1, 0, 1), Math.PI - 1, 1e-6);
   // the worked checks
   near(Math.atan(2) - Math.atan(1), 0.32175, 1e-4);
   near(Math.asin(2 / 3), 0.7297, 1e-4);

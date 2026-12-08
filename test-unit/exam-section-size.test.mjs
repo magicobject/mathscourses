@@ -25,11 +25,7 @@ const STILL_TO_RAISE = new Set([
   'argand-modulus-argument.html',
   'hyperbolic-calculus.html',
   'hyperbolic-functions.html',
-  'improper-integrals-mean-value.html',
-  'integrating-factor.html',
   'inverse-hyperbolic.html',
-  'inverse-trig-calculus.html',
-  'method-of-differences.html',
   'polar-area.html',
   'polar-coordinates.html',
 ]);

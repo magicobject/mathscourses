@@ -1366,6 +1366,61 @@
         </ul>
       </div>
     </div>
+    <h3>Question 4 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:frac(d, dx)(x arcsin(x)+sqrt(1-x^2))=arcsin(x)}, for {m:-1<x<1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the product rule on {m:x arcsin(x)}.</li><li>The derivative of {m:sqrt(1-x^2)} is {m:frac(-2x, 2 sqrt(1-x^2))}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(d, dx)(x arcsin(x))=arcsin(x)+frac(x, sqrt(1-x^2))}, and {m:frac(d, dx)sqrt(1-x^2)=frac(-2x, 2 sqrt(1-x^2))=-frac(x, sqrt(1-x^2))}. Adding, the two fractions cancel, leaving {m:arcsin(x)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the product rule, giving {m:arcsin(x)+frac(x, sqrt(1-x^2))}</li>
+          <li><b>M1</b> for {m:frac(d, dx)sqrt(1-x^2)=-frac(x, sqrt(1-x^2))}, by the chain rule</li>
+          <li><b>A1</b> for the fractions cancelling, to leave {m:arcsin(x)}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence show that {m:int(0, 1)arcsin(x)dx=frac(pi, 2)-1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Part (a) says that {m:x arcsin(x)+sqrt(1-x^2)} is an antiderivative of {m:arcsin(x)}.</li><li>Put in {m:x=1}, then {m:x=0}, and subtract.</li></ol>
+      <div class="solution">
+        <p>{m:int(0, 1)arcsin(x)dx=[x arcsin(x)+sqrt(1-x^2)]}. At {m:x=1} this is {m:1*frac(pi, 2)+0=frac(pi, 2)}. At {m:x=0} it is {m:0+1=1}. So the integral is {m:frac(pi, 2)-1}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for using part (a) to write the antiderivative {m:x arcsin(x)+sqrt(1-x^2)}</li>
+          <li><b>A1</b> for the value {m:frac(pi, 2)} at {m:x=1}, using {m:arcsin(1)=frac(pi, 2)}</li>
+          <li><b>A1</b> for the value 1 at {m:x=0}, and the conclusion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.128" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Hence work out {m:int(0, frac(1, 2))arcsin(x)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Use the same antiderivative, {m:x arcsin(x)+sqrt(1-x^2)}, with the new upper limit {m:x=frac(1, 2)}.</li><li>{m:arcsin(frac(1, 2))=frac(pi, 6)} and {m:sqrt(1-frac(1, 4))=frac(sqrt(3), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.128">You forgot to take away the value at {m:x=0}, which is 1. {m:frac(pi, 12)+frac(sqrt(3), 2)-1=0.128}.</li>
+        <li data-if="0.262">That is {m:frac(1, 2)*frac(pi, 6)=frac(pi, 12)}, the {m:x arcsin(x)} part only. The {m:sqrt(1-x^2)} part gives {m:frac(sqrt(3), 2)-1=-0.134}, and the total is {m:frac(pi, 12)+frac(sqrt(3), 2)-1=0.128}.</li>
+      </ul>
+      <div class="solution">
+        <p>At {m:x=frac(1, 2)}: {m:frac(1, 2)*frac(pi, 6)+frac(sqrt(3), 2)=frac(pi, 12)+frac(sqrt(3), 2)=1.128}. At {m:x=0} it is 1. So the integral is {m:frac(pi, 12)+frac(sqrt(3), 2)-1=0.128} to 3 decimal places.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for substituting {m:x=frac(1, 2)} and {m:x=0} into the antiderivative</li>
+          <li><b>A1</b> for 0.128</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.142" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Hence work out {m:int(0, 1)(2 arcsin(x)+1)dx}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Split it into {m:2int(0, 1)arcsin(x)dx} and {m:int(0, 1)1 dx}.</li><li>Part (b) gives {m:int(0, 1)arcsin(x)dx=frac(pi, 2)-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.142">You left out the second part. {m:int(0, 1)1 dx=1}, so add 1 to {m:2(frac(pi, 2)-1)=pi-2}: {m:pi-2+1=pi-1=2.142}.</li>
+        <li data-if="1.571">You forgot the 2 in front of {m:arcsin(x)}. Twice the integral is {m:2(frac(pi, 2)-1)=pi-2}, and adding 1 gives {m:pi-1=2.142}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, 1)(2 arcsin(x)+1)dx=2(frac(pi, 2)-1)+1=pi-2+1=pi-1=2.142} to 3 decimal places.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:2(frac(pi, 2)-1)}, using part (b)</li>
+          <li><b>A1</b> for adding {m:int(0, 1)1 dx=1}, to give 2.142</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
