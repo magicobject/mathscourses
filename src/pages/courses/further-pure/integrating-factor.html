@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>First-order linear equations</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on A-level <a href="../a-level/differential-equations.html">Differential equations</a> and <a href="../a-level/differentiation-rules.html">Differentiation rules</a>. You need to know what a general solution and an initial condition are, how to differentiate a product, and how to integrate simple exponentials and powers (integration by parts appears twice). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on A-level <a href="../a-level/differential-equations.html">Differential equations</a> and <a href="../a-level/differentiation-rules.html">Differentiation rules</a>. You need to know what a general solution and an initial condition are, how to differentiate a product, and how to integrate simple exponentials and powers (integration by parts appears several times). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-standard-form-and-integrating-factor">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include first-order linear equations solved with an integrating factor, with general and particular solutions and a modelling context. Boards differ over how much of the proof you must show and over how the integrating factor is written, so check your own specification for what is given and what you must learn.</p>
     <p><b>Names.</b> The standard form is written {m:frac(dy, dx)+P y=Q}, where {m:P} and {m:Q} are functions of {m:x} (or plain numbers). This page calls the integrating factor {m:I}. Some books use the Greek letter mu, or write it as IF. Where an equation has {m:frac(1, x)} in it, {m:x} is taken to be positive, so {m:ln x} needs no modulus bars.</p>
@@ -324,7 +324,7 @@
       <ol class="ladder"><li>{m:I=e^(5x)}, so {m:frac(d, dx)(e^(5x) y)=15e^(5x)}.</li><li>Integrate, add {m:c}, then divide everything by {m:e^(5x)}.</li></ol>
       <ul class="wrong">
         <li data-if="3+c">The {m:c} was added after dividing. It belongs before: {m:e^(5x) y=3e^(5x)+c}, and dividing the {m:c} as well gives {m:y=3+c e^(-5x)}. With {m:y=3+c} the left side of the equation is {m:5(3+c)=15+5c}, not 15.</li>
-        <li data-if="3+ce^(5x)">The exponent has the wrong sign. Dividing by {m:e^(5x)} multiplies the {m:c} by {m:e^(-5x)}. {m:y=3+c e^(5x)} grows, and puts {m:frac(dy, dx)=5c e^(5x)} in the equation, which is not zero.</li>
+        <li data-if="3+ce^(5x)">The exponent has the wrong sign. Dividing by {m:e^(5x)} multiplies the {m:c} by {m:e^(-5x)}. Putting {m:y=3+c e^(5x)} in gives {m:frac(dy, dx)+5y=15+10c e^(5x)}, which is not 15 unless {m:c=0}.</li>
       </ul>
       <div class="solution"><p>{m:e^(5x) y=3e^(5x)+c}, so {m:y=3+c e^(-5x)}.</p></div>
     </div>
@@ -360,7 +360,7 @@
       <ul class="options">
         <li data-correct>{m:e^(3x) frac(dy, dx)+3e^(3x) y}</li>
         <li data-why="The second term must also carry e to the power 3x: the product rule differentiates one factor and keeps the other, so the term is 3e to the power 3x times y, not 3y.">{m:e^(3x) frac(dy, dx)+3y}</li>
-        <li data-why="That differentiates the exponential in the first term but keeps no dy/dx term of its own. The product rule has two terms: one with dy/dx, and one where the exponential is differentiated.">{m:3e^(3x) frac(dy, dx)}</li>
+        <li data-why="That has only one term. The product rule gives two: one with dy/dx, and one with 3e to the power 3x times y.">{m:3e^(3x) frac(dy, dx)}</li>
       </ul>
       <ol class="ladder"><li>Use the product rule on {m:e^(3x)} and {m:y}.</li><li>The derivative of {m:e^(3x)} is {m:3e^(3x)}.</li></ol>
       <div class="solution"><p>Product rule: {m:frac(d, dx)(e^(3x) y)=e^(3x) frac(dy, dx)+3e^(3x) y}.</p></div>
@@ -450,7 +450,7 @@
       <p class="qtext">{m:frac(dy, dx)+y=2x}, and {m:y=1} when {m:x=0}. The general solution is {m:y=2x-2+c e^(-x)}. Find {m:y} when {m:x=1}, to 3 decimal places.</p>
       <ol class="ladder"><li>Find {m:c} from {m:x=0}, {m:y=1}.</li><li>{m:1=0-2+c}.</li></ol>
       <ul class="wrong">
-        <li data-if="-0.368">You took {m:c=-1}, as if the {m:-2} were added on the other side. {m:1=-2+c} gives {m:c=3}, so {m:y(1)=0+3e^(-1)=1.104}.</li>
+        <li data-if="-0.368">You took {m:c=-1}, as if the sign of the {m:-2} were flipped ({m:1=2+c}). {m:1=-2+c} gives {m:c=3}, so {m:y(1)=0+3e^(-1)=1.104}.</li>
       </ul>
       <div class="solution"><p>{m:1=-2+c}, so {m:c=3}. At {m:x=1}: {m:y=2-2+3e^(-1)=1.104}.</p></div>
     </div>
@@ -913,7 +913,7 @@
       <p class="qtext"><b>Cleo says:</b> {m:frac(dy, dx)-3y=e^x}, so {m:P=3} and {m:I=e^(3x)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The equation is {m:frac(dy, dx)+(-3)y=e^x}, so {m:P=-3} and {m:I=e^(-3x)}</li>
-        <li data-why="The integral of P is not needed twice. With P equal to 3 you would get an integrating factor of e to the power 3x, which is the mistake. It is P equal to minus 3 that is correct.">The integrating factor should be {m:e^(3x)} but with {m:Q} changed</li>
+        <li data-why="With P equal to 3 you would get e to the power 3x. That is the mistake, since P equal to minus 3 is correct and gives e to the power minus 3x. Q does not change the integrating factor.">The integrating factor should be {m:e^(3x)} but with {m:Q} changed</li>
         <li data-why="The equation is already in standard form, since the coefficient of dy/dx is 1. The problem is only the sign of P.">The equation has to be divided by 3 first</li>
       </ul>
       <ol class="ladder"><li>The standard form is {m:frac(dy, dx)+P y=Q}.</li><li>What is {m:P} when the equation has {m:-3y}?</li></ol>
@@ -1109,7 +1109,7 @@
         <li data-if="2.030">That is {m:15e^(-2)}, the amount still to go. {m:C=15-15e^(-2)=15-2.030=12.970}.</li>
       </ul>
       <div class="solution">
-        <p>{m:C=15(1-e^(-2))=15*0.8647=12.970}.</p>
+        <p>{m:C=15(1-e^(-2))=15*0.86466=12.970}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:C=15(1-e^(-2))}</li><li><b>A1</b> for 12.970</li></ul>
       </div>
     </div>

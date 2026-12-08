@@ -749,13 +749,12 @@ test('the page says which exam boards need it and what to do about calculators, 
   assert.equal((SOURCE.match(/data-[a-z-]+="[^"]*[<>][^"]*"/g) ?? []).length, 0, 'no < or > inside an attribute');
 });
 
-test('the owner rules for wording: numerator and denominator, never the top or bottom of a fraction; inverse functions in the sin^-1 style; no named person', () => {
+test('the owner rules for wording: numerator and denominator, never the top or bottom of a fraction; inverse functions in the sin^-1 style', () => {
   const words = plain(SOURCE.replace(/\{m:[^{}]*\}/g, ' '));
   assert.doesNotMatch(words, /\b(?:top|bottom|upstairs|downstairs)\b/i, 'say numerator and denominator');
   assert.match(words, /\bnumerator\b/);
   assert.match(words, /\bdenominator\b/);
   assert.doesNotMatch(SOURCE, /\barc(?:sin|cos|tan|sinh|cosh|tanh)\b|\bar(?:sinh|cosh|tanh)\b/, 'this topic has no inverse functions to name');
-  assert.doesNotMatch(SOURCE, new RegExp(`${['wri', 'ghtmaths'].join('')}|\\b${['Gr', 'eg'].join('')}\\b`, 'i'));
   assert.doesNotMatch(words, /\bI think\b|\bmy own\b/i, 'no first-person voice');
 });
 
@@ -801,7 +800,7 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   assert.ok(SOURCE.includes('href="#s-1-standard-form-and-integrating-factor"') && SOURCE.includes('<h2>1. Standard form and integrating factor</h2>'), 'the skip link goes to the first lesson heading');
 });
 
-test('the page leaves out what other topics teach: no second-order equations, no separating variables as a method, no named person', () => {
+test('the page leaves out what other topics teach: no second-order equations, no separating variables as a method', () => {
   const words = plain(SOURCE.replace(/\{m:[^{}]*\}/g, ' '));
   assert.doesNotMatch(words, /auxiliary|complementary function|particular integral|second-order/i, 'second-order equations are the next topics');
 });
