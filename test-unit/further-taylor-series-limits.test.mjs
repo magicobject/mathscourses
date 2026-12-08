@@ -236,7 +236,7 @@ const CHECKS = [
   // ---- exam style ----
   { where: [HEADINGS.exam, "Find {m:f'(8)}"], truth: () => coefficientOf(cbrt, 8, 1), slips: { '1/6': () => (1 / 3) * (1 / 2), '1/3': () => 1 / 3 } },
   { where: [HEADINGS.exam, 'coefficient of {m:(x-8)^2} in the series'], truth: () => coefficientOf(cbrt, 8, 2), slips: { '-1/144': () => derivativeOf(cbrt, 8, 2), '1/288': () => -coefficientOf(cbrt, 8, 2) } },
-  { where: [HEADINGS.exam, 'to estimate {m:9.2^(1/3)}'], truth: () => cubeRootSeriesAbout8(2, 1.2), slips: { 2.1: () => cubeRootSeriesAbout8(1, 1.2), 2.105: () => cubeRootSeriesAbout8(1, 1.2) - coefficientOf(cbrt, 8, 2) * 1.2 ** 2 } },
+  { where: [HEADINGS.exam, 'to estimate {m:9.2^(1/3)}'], truth: () => cubeRootSeriesAbout8(2, 1.2), slips: { 2.0954: () => Math.cbrt(9.2), 2.1: () => cubeRootSeriesAbout8(1, 1.2), 2.105: () => cubeRootSeriesAbout8(1, 1.2) - coefficientOf(cbrt, 8, 2) * 1.2 ** 2 } },
   { where: [HEADINGS.exam, 'coefficient of {m:x^3} in the series of {m:e^(2x)}'], truth: () => coefficientOf(exponentialOfTwoX, 0, 3), slips: { 8: () => 2 ** 3, '1/3': () => 2 / factorial(3) } },
   { where: [HEADINGS.exam, 'frac(e^(2x)-1-2x, x^2)}'], truth: () => limitAt((x) => (exp(2 * x) - 1 - 2 * x) / (x * x), 0), slips: { 4: () => 2 ** 2, '1/2': () => coefficientOf(exp, 0, 2) } },
   { where: [HEADINGS.exam, 'frac(e^(2x)-1, sin 4x)}'], truth: () => limitAt((x) => (exp(2 * x) - 1) / sin(4 * x), 0), slips: { 2: () => 4 / 2, '1/4': () => 1 / 4 } },
@@ -677,7 +677,7 @@ test('the ranges of validity stated for the estimating series are right, and the
   }
   assert.ok(/works for \{m:x\} above 0 and up to 2 \(including 2\)/.test(SOURCE), 'the range for ln x about 1');
   assert.ok(/works for \{m:x\} between 0 and 8/.test(SOURCE), 'the range for sqrt x about 4');
-  assert.ok(/works for \{m:x\} between 0 and 2, that is, when \{m:h\} is less than 1 in size/.test(SOURCE), 'the range for 1/x about 1');
+  assert.ok(/works for \{m:x\} between 0 and 2 \(when \{m:h\} is less than 1 in size\)/.test(SOURCE), 'the range for 1/x about 1');
   assert.ok(!/odd derivatives alternate/.test(SOURCE), 'no false claim about odd derivatives');
   assert.ok(/is negative at \{m:x=1\}/.test(SOURCE), 'the sign message names the value');
   assert.ok(/as \{m:x\} tends to 0 from above\?/.test(SOURCE), 'the e^x-1-x question says from above');

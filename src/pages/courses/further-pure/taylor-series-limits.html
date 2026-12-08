@@ -248,7 +248,7 @@
     <p>A Taylor series is a polynomial copy of a function near {m:a}, and a polynomial is quick to calculate. To estimate {m:f(x)}, choose a point {m:a} near {m:x} where {m:f} and its derivatives have values that are quick to find, build the series about {m:a}, and put in {m:x}. The closer {m:x} is to {m:a}, the better the estimate, and each extra term improves it. The number {m:h=x-a} is small, so {m:h^2}, {m:h^3} and the later powers shrink quickly.</p>
     <div class="key">
       <p><b>Key idea:</b> to estimate {m:f(x)}, pick {m:a} near {m:x} with values that are quick to find, find {m:h=x-a}, and use {m:f(a)+f'(a)h+frac(f''(a), 2!)h^2+"..."}. The first term you leave out gives a rough idea of the size of the error. The error is smaller when {m:h} is smaller and when more terms are used.</p>
-      <p>A series gives estimates only inside its range of validity. The series of {m:ln x} about {m:x=1} works for {m:x} above 0 and up to 2 (including 2), the series of {m:sqrt(x)} about {m:x=4} works for {m:x} between 0 and 8, and the series of {m:frac(1, x)} about {m:x=1} works for {m:x} between 0 and 2, that is, when {m:h} is less than 1 in size. Outside the range the terms grow and the estimate fails.</p>
+      <p>A series gives estimates only inside its range of validity. The series of {m:ln x} about {m:x=1} works for {m:x} above 0 and up to 2 (including 2), the series of {m:sqrt(x)} about {m:x=4} works for {m:x} between 0 and 8, and the series of {m:frac(1, x)} about {m:x=1} works for {m:x} between 0 and 2 (when {m:h} is less than 1 in size). Outside the range the terms grow and the estimate fails.</p>
     </div>
     <p>A known series can save the differentiating. For {m:ln x} about {m:x=2}, write {m:x=2+h}, so {m:ln x=ln(2+h)=ln 2+ln(1+frac(h, 2))}, and use the series of {m:ln(1+u)} with {m:u=frac(h, 2)}. The series is true while {m:abs(u)<1}, so {m:abs(h)<2}.</p>
     <div class="worked">
@@ -669,7 +669,7 @@
       <ol class="ladder"><li>First use: {m:frac(e^x+e^(-x)-2, 3x^2)}, which is still {m:frac(0, 0)}.</li><li>Second use: {m:frac(e^x-e^(-x), 6x)}. A third use is needed.</li></ol>
       <ul class="wrong">
         <li data-if="0">You stopped when the numerator became {m:e^0+e^0-2=0}. The denominator is also 0, so the rule must be used again. After three uses the fraction is {m:frac(e^x+e^(-x), 6)}, which tends to {m:frac(2, 6)=frac(1, 3)}.</li>
-        <li data-if="2/3">You took the derivative of {m:3x^2} to be {m:3x}, not {m:6x}. The second step is {m:frac(e^x-e^(-x), 6x)}, and the third is {m:frac(e^x+e^(-x), 6)}, so the limit is {m:frac(1, 3)}, not {m:frac(2, 3)}.</li>
+        <li data-if="2/3">You took the derivative of {m:3x^2} to be {m:3x}, not {m:6x}. The second step is {m:frac(e^x-e^(-x), 6x)}, and the third is {m:frac(e^x+e^(-x), 6)}, so the limit is {m:frac(1, 3)}. Using {m:3x} gives {m:frac(e^x+e^(-x), 3)} at the end, which is {m:frac(2, 3)}.</li>
       </ul>
       <div class="solution"><p>{m:frac(e^x-e^(-x)-2x, x^3)} becomes {m:frac(e^x+e^(-x)-2, 3x^2)}, then {m:frac(e^x-e^(-x), 6x)}, then {m:frac(e^x+e^(-x), 6)}, which tends to {m:frac(2, 6)=frac(1, 3)}.</p></div>
     </div>
@@ -1150,9 +1150,10 @@
       </div>
     </div>
     <div class="q" data-answers="2.095" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Use the series up to the term in {m:(x-8)^2} to estimate {m:9.2^(1/3)}. Give your answer to 4 decimal places.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] Use the series up to the term in {m:(x-8)^2} to estimate {m:9.2^(1/3)}. Give the value of your series estimate to 4 decimal places.</p>
       <ol class="ladder"><li>{m:h=1.2}, and the series starts {m:2+frac(h, 12)-frac(h^2, 288)}.</li><li>{m:frac(1.2, 12)=0.1} and {m:frac(1.44, 288)=0.005}.</li></ol>
       <ul class="wrong">
+        <li data-if="2.0954">That is the true cube root, from a calculator. The question asks for the series estimate: {m:2+0.1-0.005=2.0950}.</li>
         <li data-if="2.1">You stopped after the linear term, {m:2+0.1=2.1}. The next term, {m:-0.005}, brings the estimate to {m:2.095}.</li>
         <li data-if="2.105">You added the {m:(x-8)^2} term, {m:+0.005}, instead of subtracting it. Its coefficient is negative, so the estimate is {m:2+0.1-0.005=2.095}, not 2.105.</li>
       </ul>
