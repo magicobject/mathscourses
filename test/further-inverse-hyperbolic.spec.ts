@@ -50,10 +50,10 @@ test.describe('the Inverse hyperbolic functions page marks answers as it promise
   test('an inverse function is marked right in each spelling, and a different function gets its message', async ({ page }) => {
     const q = page.locator(NAME_QUESTION);
     await expect(q).toHaveCount(1);
-    await answer(page, q, 'arcosh(x)');
+    await answer(page, q, 'cosh^-1(x)');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('undoes');
-    for (const typed of ['arsinh(x)', 'arcsinh(x)', 'sinh^-1(x)', 'arsinh x']) {
+    for (const typed of ['sinh^-1(x)', 'sinh^(-1)(x)', 'arsinh(x)', 'arcsinh(x)', 'arsinh x']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
@@ -90,10 +90,10 @@ test.describe('the Inverse hyperbolic functions page marks answers as it promise
   test('the two graphs are drawn, with their marked points and titles that say what they are', async ({ page }) => {
     const first = page.locator('figure', { hasText: 'is the reflection of' }).first();
     await expect(first.locator('svg circle.pt')).toHaveCount(2);
-    expect(await first.locator('svg title').first().textContent()).toContain('arsinh');
+    expect(await first.locator('svg title').first().textContent()).toContain('inverse sinh');
     const second = page.locator('figure', { hasText: 'is not part of' }).first();
     await expect(second.locator('svg circle.pt')).toHaveCount(1);
-    expect(await second.locator('svg title').first().textContent()).toContain('arcosh');
+    expect(await second.locator('svg title').first().textContent()).toContain('inverse cosh');
   });
 
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
@@ -131,9 +131,9 @@ test.describe('the maths is drawn and the page is navigable', () => {
     await expect(page.locator('main math msqrt').first()).toBeAttached();
   });
 
-  test('arsinh, arcosh and artanh are drawn as upright words, not as separate italic letters', async ({ page }) => {
+  test('sinh, cosh, tanh, arsinh and arcsinh are drawn as upright words, not as separate italic letters', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    for (const word of ['arsinh', 'arcosh', 'artanh', 'arcsinh']) await expect(page.locator('main math mi[mathvariant="normal"]', { hasText: new RegExp(`^${word}$`) }).first()).toBeAttached();
+    for (const word of ['sinh', 'cosh', 'tanh', 'arsinh', 'arcsinh']) await expect(page.locator('main math mi[mathvariant="normal"]', { hasText: new RegExp(`^${word}$`) }).first()).toBeAttached();
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {

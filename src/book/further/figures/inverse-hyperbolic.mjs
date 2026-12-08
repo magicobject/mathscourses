@@ -26,12 +26,12 @@ export const FIGURES = {
     graph.point(MARKED_INPUT, MARKED_OUTPUT);
     graph.point(MARKED_OUTPUT, MARKED_INPUT);
     graph.text(-3.9, -2.2, 'y = sinh x', { anchor: 'start' });
-    graph.text(2, 0.5, 'y = arsinh x', { anchor: 'start' });
+    graph.text(2, 0.5, 'y = sinh^-1 x', { anchor: 'start' });
     graph.text(-3.9, -3.1, 'y = x', { anchor: 'start' });
     return graph.svg({
       id: 'inverse-hyperbolic-arsinh-graph',
-      title: 'The graphs of y equals sinh x and y equals arsinh x, with the line y equals x between them',
-      desc: 'A graph with both axes from minus 4 to 4. The sinh curve is a dashed S shape through the origin that climbs steeply on the right and falls steeply on the left. The arsinh curve is a solid S shape through the origin that rises slowly: it is the mirror image of the sinh curve in the dotted line y equals x. Two dots are marked, one on each curve, where the first dot at x equals ln 2 and y equals 3 over 4 on the sinh curve swaps its coordinates with the second dot on the arsinh curve.',
+      title: 'The graphs of y equals sinh x and y equals inverse sinh x, with the line y equals x between them',
+      desc: 'A graph with both axes from minus 4 to 4. The sinh curve is a dashed S shape through the origin that climbs steeply on the right and falls steeply on the left. The inverse sinh curve is a solid S shape through the origin that rises slowly: it is the mirror image of the sinh curve in the dotted line y equals x. Two dots are marked, one on each curve, where the first dot at x equals ln 2 and y equals 3 over 4 on the sinh curve swaps its coordinates with the second dot on the inverse sinh curve.',
     });
   },
   // ---- lesson 3: arcosh and artanh ----
@@ -43,15 +43,15 @@ export const FIGURES = {
     graph.curve(arcosh, { from: 1, to: 3 });
     graph.curve(artanh, { cls: 'curve-b', from: -0.9999, to: 0.9999 });
     graph.point(1, 0, { label: '(1, 0)', dx: 16, dy: -14 });
-    graph.text(1.7, 2.3, 'y = arcosh x', { anchor: 'start' });
-    graph.text(1.7, -2.1, 'y = -arcosh x', { anchor: 'start' });
-    graph.text(-2.9, 1.2, 'y = artanh x', { anchor: 'start' });
+    graph.text(1.7, 2.3, 'y = cosh^-1 x', { anchor: 'start' });
+    graph.text(1.7, -2.1, 'y = -cosh^-1 x', { anchor: 'start' });
+    graph.text(-2.9, 1.2, 'y = tanh^-1 x', { anchor: 'start' });
     graph.text(1.05, 2.7, 'x = 1', { anchor: 'start' });
     graph.text(-1.05, 2.7, 'x = -1', { anchor: 'end' });
     return graph.svg({
       id: 'inverse-hyperbolic-arcosh-artanh-graph',
-      title: 'The graphs of y equals arcosh x and y equals artanh x, with the lines x equals 1 and x equals minus 1',
-      desc: 'A graph with both axes from minus 3 to 3 and two vertical dashed lines at x equals minus 1 and x equals 1. The arcosh curve is solid. It starts at the dot at 1, 0, leaves the x-axis steeply and then rises more slowly to the right. A dotted curve below it, the mirror image in the x-axis, is not part of arcosh. The artanh curve is dashed. It lies between the two vertical lines, passes through the origin, rises steeply as it nears x equals 1 and falls steeply as it nears x equals minus 1, without reaching either line.',
+      title: 'The graphs of y equals inverse cosh x and y equals inverse tanh x, with the lines x equals 1 and x equals minus 1',
+      desc: 'A graph with both axes from minus 3 to 3 and two vertical dashed lines at x equals minus 1 and x equals 1. The inverse cosh curve is solid. It starts at the dot at 1, 0, leaves the x-axis steeply and then rises more slowly to the right. A dotted curve below it, the mirror image in the x-axis, is not part of inverse cosh. The inverse tanh curve is dashed. It lies between the two vertical lines, passes through the origin, rises steeply as it nears x equals 1 and falls steeply as it nears x equals minus 1, without reaching either line.',
     });
   },
 };

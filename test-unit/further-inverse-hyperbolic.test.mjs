@@ -233,37 +233,37 @@ number('Solve {m:e^x=5}', () => onlyRoot('Solve {m:e^x=5}'), { 0.699: () => Math
 number('as a single logarithm, {m:ln(k)}', () => asLnArgument(Math.log(6) - Math.log(3)), { 18: () => 6 * 3, 3: () => 6 - 3 });
 number('Find {m:g^(-1)(7)}', () => 2, { 7: () => 7 });
 // lesson 1
-number('Work out {m:arsinh(0)}', () => arsinh(0), { 1: () => cosh(0) });
-number('Work out {m:arcosh(1)}', () => arcosh(1), { 1: () => 1 });
-number('{m:arsinh(frac(4, 3))=ln(k)}', () => asLnArgument(arsinh(4 / 3)), { '4/3': () => 4 / 3, '1/3': () => asLnArgument(arsinh(-4 / 3)) });
-number('{m:arcosh(frac(17, 8))=ln(k)}', () => asLnArgument(arcosh(17 / 8)), { '1/4': () => asLnArgument(-arcosh(17 / 8)), '17/8': () => 17 / 8 });
-number('{m:artanh(frac(4, 5))=ln(k)}', () => asLnArgument(artanh(4 / 5)), { 9: () => asLnArgument(2 * artanh(4 / 5)), '4/5': () => 4 / 5 });
-number('The domain of {m:arcosh(x)}', () => Math.min(...Array.from({ length: 4001 }, (_, index) => cosh((index - 2000) / 200))), { 0: () => arcosh(1), '-1': () => tanh(-18) });
+number('Work out {m:sinh^(-1)(0)}', () => arsinh(0), { 1: () => cosh(0) });
+number('Work out {m:cosh^(-1)(1)}', () => arcosh(1), { 1: () => 1 });
+number('{m:sinh^(-1)(frac(4, 3))=ln(k)}', () => asLnArgument(arsinh(4 / 3)), { '4/3': () => 4 / 3, '1/3': () => asLnArgument(arsinh(-4 / 3)) });
+number('{m:cosh^(-1)(frac(17, 8))=ln(k)}', () => asLnArgument(arcosh(17 / 8)), { '1/4': () => asLnArgument(-arcosh(17 / 8)), '17/8': () => 17 / 8 });
+number('{m:tanh^(-1)(frac(4, 5))=ln(k)}', () => asLnArgument(artanh(4 / 5)), { 9: () => asLnArgument(2 * artanh(4 / 5)), '4/5': () => 4 / 5 });
+number('The domain of {m:cosh^(-1)(x)}', () => Math.min(...Array.from({ length: 4001 }, (_, index) => cosh((index - 2000) / 200))), { 0: () => arcosh(1), '-1': () => tanh(-18) });
 // lesson 2
-number('Work out {m:arsinh(0.5)}', () => arsinh(0.5), { 1.618: () => 0.5 + Math.sqrt(0.25 + 1), '-0.481': () => -arsinh(0.5) });
-number('{m:arsinh(frac(8, 15))=ln(k)}', () => asLnArgument(arsinh(8 / 15)), { '17/15': () => Math.sqrt((8 / 15) ** 2 + 1), '3/5': () => Math.sqrt((8 / 15) ** 2 + 1) - 8 / 15 });
+number('Work out {m:sinh^(-1)(0.5)}', () => arsinh(0.5), { 1.618: () => 0.5 + Math.sqrt(0.25 + 1), '-0.481': () => -arsinh(0.5) });
+number('{m:sinh^(-1)(frac(8, 15))=ln(k)}', () => asLnArgument(arsinh(8 / 15)), { '17/15': () => Math.sqrt((8 / 15) ** 2 + 1), '3/5': () => Math.sqrt((8 / 15) ** 2 + 1) - 8 / 15 });
 number('you solve {m:u^2-4u-1=0}', () => positiveRoot('you solve {m:u^2-4u-1=0}'), { '-0.236': () => negativeRoot('you solve {m:u^2-4u-1=0}') });
-number('{m:arsinh(-frac(4, 3))=ln(k)}', () => asLnArgument(arsinh(-4 / 3)), { 3: () => asLnArgument(arsinh(4 / 3)), '-3': () => -3 });
-number('{m:arsinh(x)=ln 3}. Find', () => constant('sinh(ln 3)'), { '5/3': () => cosh(Math.log(3)), '8/3': () => 3 - 1 / 3 });
+number('{m:sinh^(-1)(-frac(4, 3))=ln(k)}', () => asLnArgument(arsinh(-4 / 3)), { 3: () => asLnArgument(arsinh(4 / 3)), '-3': () => -3 });
+number('{m:sinh^(-1)(x)=ln 3}. Find', () => constant('sinh(ln 3)'), { '5/3': () => cosh(Math.log(3)), '8/3': () => 3 - 1 / 3 });
 // lesson 3
-number('{m:arcosh(frac(5, 4))=ln(k)}', () => asLnArgument(arcosh(5 / 4)), { '1/2': () => asLnArgument(-arcosh(5 / 4)) });
-number('{m:arcosh(frac(37, 12))=ln(k)}', () => asLnArgument(arcosh(37 / 12)), { '35/12': () => Math.sqrt((37 / 12) ** 2 - 1), '1/6': () => asLnArgument(-arcosh(37 / 12)) });
-number('Work out {m:arcosh(3)}', () => arcosh(3), { 1.099: () => Math.log(3), '-1.763': () => -arcosh(3) });
-number('{m:artanh(frac(1, 3))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(1 / 3)), { '4/3': () => 1 + 1 / 3, '1/2': () => asLnArgument(-2 * artanh(1 / 3)) });
-number('{m:artanh(frac(5, 13))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(5 / 13)), { '4/9': () => asLnArgument(-2 * artanh(5 / 13)), '18/13': () => 1 + 5 / 13 });
-number('{m:artanh(x)=frac(1, 2)ln 5}', () => tanh(Math.log(5) / 2), { '12/13': () => tanh(Math.log(5)), '4/5': () => (5 - 1) / 5 });
+number('{m:cosh^(-1)(frac(5, 4))=ln(k)}', () => asLnArgument(arcosh(5 / 4)), { '1/2': () => asLnArgument(-arcosh(5 / 4)) });
+number('{m:cosh^(-1)(frac(37, 12))=ln(k)}', () => asLnArgument(arcosh(37 / 12)), { '35/12': () => Math.sqrt((37 / 12) ** 2 - 1), '1/6': () => asLnArgument(-arcosh(37 / 12)) });
+number('Work out {m:cosh^(-1)(3)}', () => arcosh(3), { 1.099: () => Math.log(3), '-1.763': () => -arcosh(3) });
+number('{m:tanh^(-1)(frac(1, 3))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(1 / 3)), { '4/3': () => 1 + 1 / 3, '1/2': () => asLnArgument(-2 * artanh(1 / 3)) });
+number('{m:tanh^(-1)(frac(5, 13))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(5 / 13)), { '4/9': () => asLnArgument(-2 * artanh(5 / 13)), '18/13': () => 1 + 5 / 13 });
+number('{m:tanh^(-1)(x)=frac(1, 2)ln 5}', () => tanh(Math.log(5) / 2), { '12/13': () => tanh(Math.log(5)), '4/5': () => (5 - 1) / 5 });
 // lesson 4
-number('Work out {m:arsinh(sqrt(35))}', () => arsinh(Math.sqrt(35)), { 1.778: () => Math.log(Math.sqrt(35)) });
-number('Work out {m:arcosh(1.5)}', () => arcosh(1.5), { 0.405: () => Math.log(1.5) });
-number('Work out {m:artanh(0.8)}', () => artanh(0.8), { 2.197: () => Math.log(9) });
-number('{m:arcosh(frac(5, 4))=arsinh(k)}', () => sinh(arcosh(5 / 4)), { '9/16': () => (5 / 4) ** 2 - 1, '-3/4': () => -sinh(arcosh(5 / 4)) });
-number('{m:arsinh(x)=arcosh(2)}', () => sinh(arcosh(2)), { 3: () => cosh(arcosh(2)) ** 2 - 1 });
-number('{m:arsinh(2)=ln(2+sqrt(b))}', () => (asLnArgument(arsinh(2)) - 2) ** 2, { 3: () => 2 ** 2 - 1, 4: () => 2 ** 2 });
+number('Work out {m:sinh^(-1)(sqrt(35))}', () => arsinh(Math.sqrt(35)), { 1.778: () => Math.log(Math.sqrt(35)) });
+number('Work out {m:cosh^(-1)(1.5)}', () => arcosh(1.5), { 0.405: () => Math.log(1.5) });
+number('Work out {m:tanh^(-1)(0.8)}', () => artanh(0.8), { 2.197: () => Math.log(9) });
+number('{m:cosh^(-1)(frac(5, 4))=sinh^(-1)(k)}', () => sinh(arcosh(5 / 4)), { '9/16': () => (5 / 4) ** 2 - 1, '-3/4': () => -sinh(arcosh(5 / 4)) });
+number('{m:sinh^(-1)(x)=cosh^(-1)(2)}', () => sinh(arcosh(2)), { 3: () => cosh(arcosh(2)) ** 2 - 1 });
+number('{m:sinh^(-1)(2)=ln(2+sqrt(b))}', () => (asLnArgument(arsinh(2)) - 2) ** 2, { 3: () => 2 ** 2 - 1, 4: () => 2 ** 2 });
 // lesson 5
-number('{m:arsinh(x)=ln 4}', () => constant('sinh(ln 4)'), { '17/8': () => cosh(Math.log(4)), '15/4': () => 4 - 1 / 4 });
-number('{m:arcosh(x)=ln 6}', () => constant('cosh(ln 6)'), { '37/6': () => 6 + 1 / 6, '35/12': () => sinh(Math.log(6)) });
-number('{m:artanh(x)=ln 2}', () => constant('tanh(ln 2)'), { '5/3': () => 1 / tanh(Math.log(2)), '3/4': () => sinh(Math.log(2)) });
-number('{m:arsinh(2x)=ln 3}', () => sinh(Math.log(3)) / 2, { '4/3': () => sinh(Math.log(3)), '8/3': () => 2 * sinh(Math.log(3)) });
+number('{m:sinh^(-1)(x)=ln 4}', () => constant('sinh(ln 4)'), { '17/8': () => cosh(Math.log(4)), '15/4': () => 4 - 1 / 4 });
+number('{m:cosh^(-1)(x)=ln 6}', () => constant('cosh(ln 6)'), { '37/6': () => 6 + 1 / 6, '35/12': () => sinh(Math.log(6)) });
+number('{m:tanh^(-1)(x)=ln 2}', () => constant('tanh(ln 2)'), { '5/3': () => 1 / tanh(Math.log(2)), '3/4': () => sinh(Math.log(2)) });
+number('{m:sinh^(-1)(2x)=ln 3}', () => sinh(Math.log(3)) / 2, { '4/3': () => sinh(Math.log(3)), '8/3': () => 2 * sinh(Math.log(3)) });
 number('Solve {m:sinh(x)=4}', () => onlyRoot('Solve {m:sinh(x)=4}'), { 1.386: () => Math.log(4) });
 number('Solve {m:cosh(x)=frac(5, 2)} for', () => positiveRoot('Solve {m:cosh(x)=frac(5, 2)} for'), { 0.916: () => Math.log(2.5) });
 number('{m:3cosh^2(x)-10cosh(x)+3=0}', () => positiveRoot('{m:3cosh^2(x)-10cosh(x)+3=0}'), { 1.099: () => Math.log(3) });
@@ -272,27 +272,27 @@ number('Work out {m:sinh(ln(1+sqrt(2)))}', () => constant('sinh(ln(1+sqrt(2)))')
 number('Work out {m:cosh(ln(2+sqrt(3)))}', () => constant('cosh(ln(2+sqrt(3)))'), { 4: () => (2 + Math.sqrt(3)) + 1 / (2 + Math.sqrt(3)), 1.732: () => sinh(Math.log(2 + Math.sqrt(3))) });
 number('Work out {m:tanh(frac(1, 2)ln 3)}', () => constant('tanh(frac(1, 2)ln 3)'), { 2: () => 1 / constant('tanh(frac(1, 2)ln 3)'), '4/5': () => tanh(Math.log(3)) });
 number('has {m:y=ln 3}. Find its', () => cosh(Math.log(3)), { '4/3': () => sinh(Math.log(3)), '10/3': () => 3 + 1 / 3 });
-formula('{m:x=sinh(t)}. Write {m:t} in terms of {m:x}', () => arsinh, { 'arcosh(x)': () => arcosh, '1/sinh(x)': () => (x) => 1 / sinh(x) });
+formula('{m:x=sinh(t)}. Write {m:t} in terms of {m:x}', () => arsinh, { 'cosh^-1(x)': () => arcosh, '1/sinh(x)': () => (x) => 1 / sinh(x) });
 // mixed review
-number('{m:arsinh(frac(5, 12))=ln(k)}', () => asLnArgument(arsinh(5 / 12)), { '2/3': () => Math.sqrt((5 / 12) ** 2 + 1) - 5 / 12, '13/12': () => Math.sqrt((5 / 12) ** 2 + 1) });
-number('{m:arcosh(frac(41, 40))=ln(k)}', () => asLnArgument(arcosh(41 / 40)), { '4/5': () => 41 / 40 - Math.sqrt((41 / 40) ** 2 - 1), '9/40': () => Math.sqrt((41 / 40) ** 2 - 1) });
-number('{m:artanh(frac(1, 2))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(1 / 2)), { '3/2': () => 1 + 1 / 2, '1/3': () => asLnArgument(-2 * artanh(1 / 2)) });
+number('{m:sinh^(-1)(frac(5, 12))=ln(k)}', () => asLnArgument(arsinh(5 / 12)), { '2/3': () => Math.sqrt((5 / 12) ** 2 + 1) - 5 / 12, '13/12': () => Math.sqrt((5 / 12) ** 2 + 1) });
+number('{m:cosh^(-1)(frac(41, 40))=ln(k)}', () => asLnArgument(arcosh(41 / 40)), { '4/5': () => 41 / 40 - Math.sqrt((41 / 40) ** 2 - 1), '9/40': () => Math.sqrt((41 / 40) ** 2 - 1) });
+number('{m:tanh^(-1)(frac(1, 2))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(1 / 2)), { '3/2': () => 1 + 1 / 2, '1/3': () => asLnArgument(-2 * artanh(1 / 2)) });
 number('How many real solutions does {m:tanh(x)=frac(3, 2)}', () => countSolutions(tanh, 3 / 2), { 1: () => countSolutions(tanh, 1 / 2), 2: () => countSolutions(cosh, 3 / 2) });
-number('{m:arsinh(x)=ln 2}. Find', () => constant('sinh(ln 2)'), { '5/4': () => cosh(Math.log(2)), '3/2': () => 2 - 1 / 2 });
+number('{m:sinh^(-1)(x)=ln 2}. Find', () => constant('sinh(ln 2)'), { '5/4': () => cosh(Math.log(2)), '3/2': () => 2 - 1 / 2 });
 number('Solve {m:tanh(x)=frac(3, 5)}', () => onlyRoot('Solve {m:tanh(x)=frac(3, 5)}'), { 1.386: () => Math.log(4), 0.6: () => 3 / 5 });
 number('{m:cosh(x)=frac(13, 5)} and {m:x>0}. Write', () => asLnArgument(positiveRoot('{m:cosh(x)=frac(13, 5)} and {m:x>0}. Write')), { '1/5': () => asLnArgument(negativeRoot('{m:cosh(x)=frac(13, 5)} and {m:x>0}. Write')), '12/5': () => Math.sqrt((13 / 5) ** 2 - 1) });
-number('Solve {m:arsinh(x)=1}', () => constant('sinh(1)'), { 0.881: () => arsinh(1), 1.543: () => cosh(1) });
-number('{m:arsinh(-frac(3, 4))=ln(k)}', () => asLnArgument(arsinh(-3 / 4)), { 2: () => asLnArgument(arsinh(3 / 4)), '-2': () => -2 });
+number('Solve {m:sinh^(-1)(x)=1}', () => constant('sinh(1)'), { 0.881: () => arsinh(1), 1.543: () => cosh(1) });
+number('{m:sinh^(-1)(-frac(3, 4))=ln(k)}', () => asLnArgument(arsinh(-3 / 4)), { 2: () => asLnArgument(arsinh(3 / 4)), '-2': () => -2 });
 number('How many real solutions does {m:2cosh(x)=3} have', () => countSolutions((x) => 2 * cosh(x), 3), { 1: () => countSolutions(sinh, 3 / 2), 0: () => countSolutions(cosh, 1 / 2) });
 // exam style
-number('{m:arcosh(frac(25, 7))=ln(k)}', () => asLnArgument(arcosh(25 / 7)), { '1/7': () => asLnArgument(-arcosh(25 / 7)), '24/7': () => Math.sqrt((25 / 7) ** 2 - 1) });
+number('{m:cosh^(-1)(frac(25, 7))=ln(k)}', () => asLnArgument(arcosh(25 / 7)), { '1/7': () => asLnArgument(-arcosh(25 / 7)), '24/7': () => Math.sqrt((25 / 7) ** 2 - 1) });
 number('{m:cosh(y)=frac(25, 7)} and {m:y>0}. Find {m:sinh(y)}', () => sinh(arcosh(25 / 7)), { '576/49': () => sinh(arcosh(25 / 7)) ** 2, '18/7': () => 25 / 7 - 1 });
-number('Hence write {m:arsinh(frac(24, 7))=ln(k)}', () => asLnArgument(arsinh(24 / 7)), { '1/7': () => asLnArgument(arsinh(-24 / 7)), '24/7': () => 24 / 7 });
+number('Hence write {m:sinh^(-1)(frac(24, 7))=ln(k)}', () => asLnArgument(arsinh(24 / 7)), { '1/7': () => asLnArgument(arsinh(-24 / 7)), '24/7': () => 24 / 7 });
 number('How many real solutions does {m:2cosh^2(x)-9cosh(x)+4=0}', () => rootsOfPrinted('How many real solutions does {m:2cosh^2(x)-9cosh(x)+4=0}').length, { 4: () => 2 * 2, 1: () => 1 });
 number('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}', () => positiveRoot('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}'), { 1.386: () => Math.log(4) });
 number('Find the sum of all the real solutions', () => rootsOfPrinted('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}').reduce((total, root) => total + root, 0), { 2.063: () => positiveRoot('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}') });
-number('{m:artanh(x)=frac(1, 2)ln 7}', () => tanh(Math.log(7) / 2), { '6/7': () => 6 / 7, '4/3': () => (7 + 1) / (7 - 1) });
-number('{m:arsinh(x)=ln 5}. Find', () => constant('sinh(ln 5)'), { '13/5': () => cosh(Math.log(5)), '24/5': () => 5 - 1 / 5 });
+number('{m:tanh^(-1)(x)=frac(1, 2)ln 7}', () => tanh(Math.log(7) / 2), { '6/7': () => 6 / 7, '4/3': () => (7 + 1) / (7 - 1) });
+number('{m:sinh^(-1)(x)=ln 5}. Find', () => constant('sinh(ln 5)'), { '13/5': () => cosh(Math.log(5)), '24/5': () => 5 - 1 / 5 });
 
 // The question for a table entry: a fragment that is matched against the readable text. "TYPED" stands for the hidden typed example.
 const questionFor = (check) => find(...check.fragments);
@@ -381,7 +381,7 @@ test('every accepted answer is accepted by the checker, in the mode the question
 test('the name question accepts each spelling of the inverse, and not the reciprocal or another inverse', () => {
   const question = find('{m:x=sinh(t)}. Write {m:t} in terms of {m:x}');
   for (const typedAnswer of ['arsinh(x)', 'arcsinh(x)', 'sinh^-1(x)', 'sinh^(-1)(x)', 'arsinh x']) assert.ok(matches(typedAnswer, question.keys, question.mode), typedAnswer);
-  for (const typedAnswer of ['arcosh(x)', 'artanh(x)', 'sinh(x)', '1/sinh(x)', 'arsinh(2x)', 'arcsin(x)']) assert.ok(!matches(typedAnswer, question.keys, question.mode), typedAnswer);
+  for (const typedAnswer of ['arcosh(x)', 'cosh^-1(x)', 'artanh(x)', 'sinh(x)', '1/sinh(x)', 'arsinh(2x)', 'arcsin(x)']) assert.ok(!matches(typedAnswer, question.keys, question.mode), typedAnswer);
 });
 
 test('a message for a wrong number states the value that slip gives, not only the method', () => {
@@ -400,9 +400,9 @@ const FIRST_MATH = /\{m:([^{}]*)\}/;
 const optionMath = (option) => FIRST_MATH.exec(option.html)?.[1];
 /** The formula multiple-choice questions: the question, the true function, and where it is defined (the points to test at). */
 const FORMULA_CHOICES = [
-  { pattern: /^Which expression equals \{m:arsinh\(x\)\} for every real \{m:x\}\?$/, truth: arsinh, points: [-3.2, -1.1, -0.4, 0.3, 1.7, 4.5] },
-  { pattern: /^Which expression equals \{m:artanh\(x\)\} for \{m:-1<x<1\}\?$/, truth: artanh, points: [-0.9, -0.55, -0.2, 0.1, 0.45, 0.8] },
-  { pattern: /^Which expression equals \{m:arcosh\(x\)\} for \{m:x>=1\}\?$/, truth: arcosh, points: [1, 1.2, 1.9, 3.3, 7.5] },
+  { pattern: /^Which expression equals \{m:sinh\^\(-1\)\(x\)\} for every real \{m:x\}\?$/, truth: arsinh, points: [-3.2, -1.1, -0.4, 0.3, 1.7, 4.5] },
+  { pattern: /^Which expression equals \{m:tanh\^\(-1\)\(x\)\} for \{m:-1<x<1\}\?$/, truth: artanh, points: [-0.9, -0.55, -0.2, 0.1, 0.45, 0.8] },
+  { pattern: /^Which expression equals \{m:cosh\^\(-1\)\(x\)\} for \{m:x>=1\}\?$/, truth: arcosh, points: [1, 1.2, 1.9, 3.3, 7.5] },
 ];
 
 test('in each formula multiple-choice question exactly the right option is true, checked numerically at many points, and no two options are the same', () => {
@@ -586,7 +586,7 @@ test('the figures are drawn from the inverse functions: the curves, the guides a
   const firstDots = dots(first);
   assert.equal(firstDots.length, 2);
   for (const [dotX, dotY] of [[Math.log(2), 3 / 4], [3 / 4, Math.log(2)]]) assert.ok(firstDots.some(([pixelX, pixelY]) => Math.abs(pixelX - a.x(dotX)) < 0.01 && Math.abs(pixelY - a.y(dotY)) < 0.01), `a dot at (${dotX}, ${dotY})`);
-  for (const stated of ['sinh curve is a dashed S shape', 'arsinh curve is a solid S shape', 'mirror image', 'dotted line y equals x', 'y equals 3 over 4']) assert.ok(descOf(first).includes(stated), stated);
+  for (const stated of ['sinh curve is a dashed S shape', 'inverse sinh curve is a solid S shape', 'mirror image', 'dotted line y equals x', 'y equals 3 over 4']) assert.ok(descOf(first).includes(stated), stated);
 
   const second = FIGURES['inverse-hyperbolic-arcosh-artanh-graph']();
   assert.match(second, /role="img" aria-labelledby="inverse-hyperbolic-arcosh-artanh-graph-t inverse-hyperbolic-arcosh-artanh-graph-d"/);
@@ -600,7 +600,7 @@ test('the figures are drawn from the inverse functions: the curves, the guides a
   const secondDots = dots(second);
   assert.equal(secondDots.length, 1);
   assert.ok(Math.abs(secondDots[0][0] - b.x(1)) < 0.01 && Math.abs(secondDots[0][1] - b.y(0)) < 0.01, 'the dot at (1, 0)');
-  for (const stated of ['arcosh curve is solid', 'starts at the dot at 1, 0', 'not part of arcosh', 'artanh curve is dashed', 'without reaching either line']) assert.ok(descOf(second).includes(stated), stated);
+  for (const stated of ['inverse cosh curve is solid', 'starts at the dot at 1, 0', 'not part of inverse cosh', 'inverse tanh curve is dashed', 'without reaching either line']) assert.ok(descOf(second).includes(stated), stated);
 
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `the page places ${id} once`);
 });
@@ -711,6 +711,6 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   }
   assert.equal([...SOURCE.matchAll(/<h2>(\d+)\.[^<]*<\/h2>[\s\S]*?<h2>Check your knowledge: ([^<]*)<\/h2>/g)].length, 5, 'a check set after each lesson');
   const words = plain(SOURCE);
-  for (const word of ['arsinh', 'arcosh', 'artanh', 'domain', 'range', 'principal value', 'reflection', 'quadratic', 'logarithm', 'odd', 'exact', 'No solution'.toLowerCase()]) assert.ok(words.toLowerCase().includes(word.toLowerCase()), word);
+  for (const word of ['sinh^(-1)', 'cosh^(-1)', 'tanh^(-1)', 'arsinh', 'arcsinh', 'domain', 'range', 'principal value', 'reflection', 'quadratic', 'logarithm', 'odd', 'exact', 'No solution'.toLowerCase()]) assert.ok(words.toLowerCase().includes(word.toLowerCase()), word);
   assert.ok(SOURCE.includes('href="#s-1-undoing-sinh-cosh-and-tanh"') && SOURCE.includes('<h2>1. Undoing sinh, cosh and tanh</h2>'), 'the skip link goes to the first lesson heading');
 });
