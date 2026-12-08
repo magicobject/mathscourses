@@ -227,7 +227,7 @@
     <ul class="tick">
       <li><b>They are on the unit circle, evenly spaced.</b> Each is {m:frac(2pi, n)} further round than the one before.</li>
       <li><b>The roots that are not real come in conjugate pairs.</b> {m:omega^(n-k)=omega^(-k)=e^(-i frac(2pi k, n))}, which is the conjugate of {m:omega^k}.</li>
-      <li><b>The roots add up to zero.</b> For {m:n>=2}, {m:1+omega+omega^2+"..."+omega^(n-1)=0}. The reason is a geometric series: the sum is {m:frac(1-omega^n, 1-omega)}, the top is {m:1-1=0}, and the bottom is not zero because {m:omega} is not 1. The picture agrees: the points are spread evenly round the origin, so their average is the origin.</li>
+      <li><b>The roots add up to zero.</b> For {m:n>=2}, {m:1+omega+omega^2+"..."+omega^(n-1)=0}. The reason is a geometric series: the sum is {m:frac(1-omega^n, 1-omega)}, the numerator is {m:1-1=0}, and the denominator is not zero because {m:omega} is not 1. The picture agrees: the points are spread evenly round the origin, so their average is the origin.</li>
     </ul>
     <p>The third fact has a useful partner. The polynomial {m:z^n-1} has the roots {m:1, omega, "...", omega^(n-1)}, so it factorises as {m:z^n-1=(z-1)(z^(n-1)+z^(n-2)+"..."+z+1)}. The long bracket is zero for the roots that are not 1. For {m:n=3} that gives {m:z^3-1=(z-1)(z^2+z+1)}, so the two complex cube roots of unity are the roots of {m:z^2+z+1=0}.</p>
     <div class="key">
@@ -731,7 +731,7 @@
       <ol class="steps">
         <li>Let {m:z_0} be one root, and {m:omega=e^(i frac(2pi, n))}. The roots are {m:z_0, z_0 omega, "...", z_0 omega^(n-1)}: each is a root because {m:(z_0 omega^k)^n=z_0^n(omega^n)^k=w*1}, and there are {m:n} of them, all different, because {m:omega^k} is different for each {m:k} from 0 to {m:n-1}.</li>
         <li>Their sum is {m:z_0(1+omega+omega^2+"..."+omega^(n-1))}.</li>
-        <li>The bracket is a geometric series with first term 1 and ratio {m:omega}, so it equals {m:frac(1-omega^n, 1-omega)}. Since {m:omega^n=1}, the top is {m:0}. Since {m:n>=2}, {m:omega} is not 1, so the bottom is not zero.</li>
+        <li>The bracket is a geometric series with first term 1 and ratio {m:omega}, so it equals {m:frac(1-omega^n, 1-omega)}. Since {m:omega^n=1}, the numerator is {m:0}. Since {m:n>=2}, {m:omega} is not 1, so the denominator is not zero.</li>
         <li>So the bracket is {m:0}, and the sum of the roots is {m:z_0*0=0}.</li>
       </ol>
     </div>
@@ -856,7 +856,7 @@
       <ul class="options">
         <li data-correct>The four roots other than 1 add up to {m:-1}, not 0. The sum of all five is {m:0}</li>
         <li data-why="The five roots are 1, omega, omega squared, omega cubed and omega to the fourth, and they are all roots of z to the 5 minus 1, so the list is right. The mistake is in the sum.">The roots are not {m:1, omega, "...", omega^4}</li>
-        <li data-why="The sum of the roots of unity is zero for every n of 2 or more, so 5 is no exception: the geometric series (1 minus omega to the fifth) over (1 minus omega) has a top of 0.">The sum of the roots depends on whether {m:n} is odd or even</li>
+        <li data-why="The sum of the roots of unity is zero for every n of 2 or more, so 5 is no exception: the geometric series (1 minus omega to the fifth) over (1 minus omega) has a numerator of 0.">The sum of the roots depends on whether {m:n} is odd or even</li>
       </ul>
       <ol class="ladder"><li>What is the sum of all {m:n} roots?</li><li>Take away the root 1.</li></ol>
       <div class="solution"><p>{m:1+omega+omega^2+omega^3+omega^4=frac(1-omega^5, 1-omega)=0}, so {m:omega+omega^2+omega^3+omega^4=-1}.</p></div>
@@ -1003,12 +1003,12 @@
       <p class="qtext"><b>(a)</b> [4 marks] Show that {m:1+omega+omega^2+omega^3+omega^4=0}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>The left side is a geometric series. What is its first term, its ratio and its number of terms?</li><li>{m:omega^5=e^(2pi i)}.</li></ol>
       <div class="solution">
-        <p>The sum is a geometric series with first term 1, ratio {m:omega} and 5 terms, so it equals {m:frac(1-omega^5, 1-omega)}. {m:omega^5=e^(2pi i)=1}, so the top is {m:1-1=0}. {m:omega=cos frac(2pi, 5)+i sin frac(2pi, 5)} is not 1, so the bottom is not zero. So the sum is {m:0}.</p>
+        <p>The sum is a geometric series with first term 1, ratio {m:omega} and 5 terms, so it equals {m:frac(1-omega^5, 1-omega)}. {m:omega^5=e^(2pi i)=1}, so the numerator is {m:1-1=0}. {m:omega=cos frac(2pi, 5)+i sin frac(2pi, 5)} is not 1, so the denominator is not zero. So the sum is {m:0}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for the sum of a geometric series, {m:frac(1-omega^5, 1-omega)}</li>
           <li><b>B1</b> for {m:omega^5=e^(2pi i)=1}</li>
-          <li><b>A1</b> for the top being 0</li>
-          <li><b>A1</b> for saying the bottom is not 0 because {m:omega} is not 1, and the conclusion</li>
+          <li><b>A1</b> for the numerator being 0</li>
+          <li><b>A1</b> for saying the denominator is not 0 because {m:omega} is not 1, and the conclusion</li>
         </ul>
       </div>
     </div>

@@ -684,7 +684,7 @@
         <li>{m:int(0, 3) x^2 dx=[frac(x^3, 3)]_0^3=9}.</li>
         <li>The width is {m:3-0=3}, so the mean value is {m:frac(9, 3)=3}.</li>
       </ol>
-      <p>The mean is not halfway up the curve: the curve is 0 at one end and 9 at the other, but spends more of its length near the bottom.</p>
+      <p>The mean is not halfway up the curve: the curve is 0 at one end and 9 at the other, but spends more of its length near the denominator.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a sine</h3>
@@ -1245,7 +1245,7 @@
       <p class="qtext"><b>(d)</b> [2 marks] Work out the mean value in part (c) to 3 decimal places. Type only the number.</p>
       <ol class="ladder"><li>{m:e=2.71828"..."}.</li><li>{m:frac(1, e-1)=frac(1, 1.71828"...")}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.368">That is {m:frac(1, e)}. The bottom of the fraction is {m:e-1}.</li>
+        <li data-if="0.368">That is {m:frac(1, e)}. The denominator of the fraction is {m:e-1}.</li>
       </ul>
       <div class="solution">
         <p>{m:frac(1, e-1)=frac(1, 1.71828"...")=0.582"..."}.</p>
@@ -1264,7 +1264,7 @@
     <ul class="tick">
       <li><b>Why use a limit.</b> An integral is a total of thin slices, and with infinitely many slices you cannot just add them. A limit asks what the total of the first {m:t} units tends to. If it tends to a number, that number is the only sensible value to give the whole thing.</li>
       <li><b>Why {m:frac(1, x^2)} converges but {m:frac(1, x)} does not.</b> Between {m:x=10} and {m:x=100}, the area under {m:frac(1, x)} is {m:ln 10=2.3}, and between {m:x=100} and {m:x=1000} it is the same again, and so on, forever. For {m:frac(1, x^2)} the same intervals give 0.09, then 0.009, then 0.0009: each is a tenth of the last, and the total is finite.</li>
-      <li><b>Why the power rule flips at 0.</b> At infinity a bigger power of {m:x} on the bottom helps, because it makes the curve fall faster. Near 0 a bigger power on the bottom hurts, because it makes the curve climb faster. The border between the two is {m:p=1}, which is {m:frac(1, x)}, and it diverges at both.</li>
+      <li><b>Why the power rule flips at 0.</b> At infinity a bigger power of {m:x} in the denominator helps, because it makes the curve fall faster. Near 0 a bigger power in the denominator hurts, because it makes the curve climb faster. The border between the two is {m:p=1}, which is {m:frac(1, x)}, and it diverges at both.</li>
       <li><b>Why an exponential beats a power.</b> Each time {m:t} goes up by 1, {m:e^(-t)} is multiplied by about 0.37, but {m:t^k} is multiplied by only {m:(1+frac(1, t))^k}, which is close to 1 for large {m:t}. The exponential loses a fixed fraction every step, and the power cannot keep up.</li>
       <li><b>Why the mean value uses the width.</b> A rectangle of height {m:h} and width {m:b-a} has area {m:h(b-a)}. Setting it equal to the area under the curve gives {m:h=frac(1, b-a) int(a, b) f(x) dx}.</li>
       <li><b>Why a continuous function equals its mean somewhere.</b> The mean value lies between the smallest and the largest values of the function on the interval, and a continuous function takes every value in between, so it must equal its mean at some {m:x}.</li>

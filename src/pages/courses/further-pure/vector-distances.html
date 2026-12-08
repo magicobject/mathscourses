@@ -220,7 +220,7 @@
     <figure class="figure-lg">{fig:vector-distances-point-plane}<figcaption>The plane {m:2x+y+2z=5}, the point {m:P(3, 2, 3)} and the dashed segment {m:PF} that is the shortest way from {m:P} to the plane. It runs along the normal {m:col(2, 1, 2)}. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.</figcaption></figure>
     <p>In Cartesian form the plane is {m:ax+by+cz=d}, with normal {m:col(a, b, c)}, and for a point {m:P(x_1, y_1, z_1)} this is {m:frac(abs(a x_1+b y_1+c z_1-d), sqrt(a^2+b^2+c^2))}. The foot is {m:F=p-frac(n"."p-k, n"."n)n}. If the plane is given in the form {m:r=a+lambda b+mu c}, first find a normal with the vector product {m:b*c}, then {m:k=a"."n}. Four things to get right every time:</p>
     <ul class="tick">
-      <li><b>The top has a modulus.</b> {m:n"."p-k} is negative when {m:P} is on the other side of the plane from where the normal points. A distance is never negative, so take the modulus. The sign tells you which side {m:P} is on.</li>
+      <li><b>The numerator has a modulus.</b> {m:n"."p-k} is negative when {m:P} is on the other side of the plane from where the normal points. A distance is never negative, so take the modulus. The sign tells you which side {m:P} is on.</li>
       <li><b>Divide by {m:abs(n)}, not {m:n"."n} and not {m:a+b+c}.</b> The length of the normal is {m:sqrt(a^2+b^2+c^2)}.</li>
       <li><b>Take {m:k} away.</b> {m:n"."p} alone is the distance only for a plane through the origin, and then only after dividing by {m:abs(n)}.</li>
       <li><b>A vector-form plane needs its normal first.</b> The two direction vectors are not normals.</li>
@@ -270,8 +270,8 @@
       <p class="qtext">Find the distance from {m:P(2, 1, 3)} to the plane {m:3y+4z=10}. Type only the number.</p>
       <ol class="ladder"><li>The normal is {m:n=col(0, 3, 4)}, so {m:abs(n)=5}.</li><li>{m:n"."p-k=0*2+3*1+4*3-10}.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You forgot to divide by {m:abs(n)=5}. {m:n"."p-k=5} is the top of the fraction.</li>
-        <li data-if="3">You forgot to take away {m:k=10}. The top is {m:n"."p-k=15-10=5}, not {m:n"."p=15}.</li>
+        <li data-if="5">You forgot to divide by {m:abs(n)=5}. {m:n"."p-k=5} is the numerator of the fraction.</li>
+        <li data-if="3">You forgot to take away {m:k=10}. The numerator is {m:n"."p-k=15-10=5}, not {m:n"."p=15}.</li>
       </ul>
       <div class="solution"><p>{m:n"."p-k=0*2+3*1+4*3-10=15-10=5} and {m:abs(n)=sqrt(0+9+16)=5}, so the distance is {m:frac(5, 5)=1}.</p></div>
     </div>
@@ -291,7 +291,7 @@
       <ol class="ladder"><li>The normal is {m:n=col(1, -2, 2)}.</li><li>{m:n"."p-k=3-2+0-7}.</li></ol>
       <ul class="wrong">
         <li data-if="6/5">You took the length of the normal as {m:1+2+2=5}. The entries are squared first: {m:abs(n)=sqrt(1+4+4)=3}.</li>
-        <li data-if="6">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(-6)=6}, and the distance is {m:frac(6, 3)}.</li>
+        <li data-if="6">You forgot to divide by {m:abs(n)=3}. The numerator is {m:abs(-6)=6}, and the distance is {m:frac(6, 3)}.</li>
       </ul>
       <div class="solution"><p>{m:n"."p-k=3-2+0-7=-6} and {m:abs(n)=sqrt(1+4+4)=3}, so the distance is {m:frac(abs(-6), 3)=2}.</p></div>
     </div>
@@ -309,9 +309,9 @@
 
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Find the distance from the origin to the plane {m:2x-2y+z=12}. Type only the number.</p>
-      <ol class="ladder"><li>At the origin {m:n"."p=0}, so the top is {m:abs(0-12)}.</li><li>{m:abs(n)=sqrt(4+4+1)}.</li></ol>
+      <ol class="ladder"><li>At the origin {m:n"."p=0}, so the numerator is {m:abs(0-12)}.</li><li>{m:abs(n)=sqrt(4+4+1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The top is 12, and the distance is {m:frac(12, 3)}.</li>
+        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The numerator is 12, and the distance is {m:frac(12, 3)}.</li>
         <li data-if="36">You multiplied by {m:abs(n)=3} instead of dividing by it. The distance is {m:frac(12, 3)}.</li>
       </ul>
       <div class="solution"><p>{m:abs(n)=sqrt(4+4+1)=3} and {m:abs(0-12)=12}, so the distance is {m:frac(12, 3)=4}.</p></div>
@@ -339,7 +339,7 @@
     <ul class="tick">
       <li><b>Check the lines or planes really are parallel first.</b> The formulas only measure a constant distance when the direction (or the normal) is shared.</li>
       <li><b>Give both planes the same normal before you subtract.</b> {m:x+2y+2z=6} and {m:2x+4y+4z=-6} have right-hand sides 6 and {m:-6}, but the second plane is {m:x+2y+2z=-3}.</li>
-      <li><b>The top is {m:abs(k_1-k_2)}.</b> Two planes with the same equation are the same plane, a distance of 0 apart.</li>
+      <li><b>The numerator is {m:abs(k_1-k_2)}.</b> Two planes with the same equation are the same plane, a distance of 0 apart.</li>
       <li><b>A line parallel to a plane is not the same as a line in it.</b> If the distance from a point of the line to the plane is 0, the line lies in the plane.</li>
     </ul>
     <div class="key">
@@ -398,7 +398,7 @@
       <ol class="ladder"><li>Give both planes the same normal first: divide the second equation by 2.</li><li>The second plane is {m:x+2y+2z=-3}.</li></ol>
       <ul class="wrong">
         <li data-if="4">You did not divide the second plane by 2. Its right-hand side is {m:-3} once the normal is {m:col(1, 2, 2)}, not {m:-6}.</li>
-        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(6-(-3))=9}.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The numerator is {m:abs(6-(-3))=9}.</li>
       </ul>
       <div class="solution"><p>The second plane is {m:x+2y+2z=-3}. {m:abs(k_1-k_2)=abs(6-(-3))=9} and {m:abs(n)=sqrt(1+4+4)=3}, so the distance is {m:frac(9, 3)=3}.</p></div>
     </div>
@@ -408,8 +408,8 @@
       <figure class="figure qfig">{fig:vector-distances-alongside}</figure>
       <ol class="ladder"><li>The line is parallel to the plane, so use any one point of it, such as {m:(1, 1, 2)}.</li><li>{m:n"."p-k=2*1+1*1+2*2-19}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(7-19)=12}.</li>
-        <li data-if="7/3">You forgot to take away {m:k=19}. {m:n"."p=7} on its own is not the top: it is {m:n"."p-k=-12}.</li>
+        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The numerator is {m:abs(7-19)=12}.</li>
+        <li data-if="7/3">You forgot to take away {m:k=19}. {m:n"."p=7} on its own is not the numerator: it is {m:n"."p-k=-12}.</li>
       </ul>
       <div class="solution"><p>{m:d"."n=1*2+0*1+(-1)*2=0}, so the line is parallel to the plane. {m:n"."p-k=2+1+4-19=-12} and {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(abs(-12), 3)=4}.</p></div>
     </div>
@@ -518,7 +518,7 @@
       <ol class="ladder"><li>{m:n=d_1*d_2} and {m:b-a=col(3, 1, 1)}.</li><li>The top entry of {m:n} is {m:1*(-2)-(-2)*0}.</li></ol>
       <ul class="wrong">
         <li data-if="-3">A distance cannot be negative. {m:(b-a)"."n=-9} is negative because of the direction {m:n} points, so take the modulus.</li>
-        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:abs((b-a)"."n)=9}.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The numerator is {m:abs((b-a)"."n)=9}.</li>
       </ul>
       <div class="solution"><p>{m:n=col(0, 1, -2)*col(1, 0, -2)=col(1*(-2)-(-2)*0, (-2)*1-0*(-2), 0*0-1*1)=col(-2, -2, -1)} and {m:abs(n)=3}. {m:(b-a)"."n=col(3, 1, 1)"."col(-2, -2, -1)=-6-2-1=-9}. The distance is {m:frac(abs(-9), 3)=3}.</p></div>
     </div>
@@ -527,7 +527,7 @@
       <p class="qtext">{m:l_1}: {m:r=s col(1, 2, 2)} and {m:l_2}: {m:r=col(1, 3, 0)+t col(2, 1, -2)}. Find the shortest distance between them as a fraction. Type only the fraction.</p>
       <ol class="ladder"><li>{m:n=col(1, 2, 2)*col(2, 1, -2)} and {m:b-a=col(1, 3, 0)}.</li><li>The top entry of {m:n} is {m:2*(-2)-2*1}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">You forgot to divide by {m:abs(n)}. {m:abs((b-a)"."n)=12} is the top of the fraction.</li>
+        <li data-if="12">You forgot to divide by {m:abs(n)}. {m:abs((b-a)"."n)=12} is the numerator of the fraction.</li>
         <li data-if="4">You divided by the length of a direction vector, {m:abs(d_1)=3}. Divide by {m:abs(n)=abs(d_1*d_2)=9}.</li>
       </ul>
       <div class="solution"><p>{m:n=col(2*(-2)-2*1, 2*2-1*(-2), 1*1-2*2)=col(-6, 6, -3)} and {m:abs(n)=sqrt(36+36+9)=9}. {m:(b-a)"."n=col(1, 3, 0)"."col(-6, 6, -3)=-6+18+0=12}. The distance is {m:frac(12, 9)=frac(4, 3)}.</p></div>
@@ -537,7 +537,7 @@
       <p class="qtext">{m:l_1}: {m:r=col(0, 1, 0)+s col(1, 0, 1)} and {m:l_2}: {m:r=col(4, 1, 1)+t col(0, 1, 1)}. Find the shortest distance between them, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>{m:n=col(1, 0, 1)*col(0, 1, 1)} and {m:b-a=col(4, 0, 1)}.</li><li>The top entry of {m:n} is {m:0*1-1*1}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You forgot to divide by {m:abs(n)}. {m:abs((b-a)"."n)=3} is the top of the fraction.</li>
+        <li data-if="3">You forgot to divide by {m:abs(n)}. {m:abs((b-a)"."n)=3} is the numerator of the fraction.</li>
         <li data-if="1">You took the length of {m:n} as {m:1+1+1=3}. The entries are squared first: {m:abs(n)=sqrt(1+1+1)=sqrt(3)}.</li>
       </ul>
       <div class="solution"><p>{m:n=col(0*1-1*1, 1*0-1*1, 1*1-0*0)=col(-1, -1, 1)} and {m:abs(n)=sqrt(3)}. {m:(b-a)"."n=col(4, 0, 1)"."col(-1, -1, 1)=-4+0+1=-3}. The distance is {m:frac(abs(-3), sqrt(3))=sqrt(3)}, which is about {m:1.73}.</p></div>
@@ -548,10 +548,10 @@
       <ul class="options">
         <li data-correct>The lines meet at one point</li>
         <li data-why="Parallel lines have d_1 * d_2 equal to the zero vector, but here n is not the zero vector, so the lines are not parallel.">The lines are parallel</li>
-        <li data-why="Skew lines are a distance apart, so the top of the fraction would not be 0. A distance of 0 means the lines touch.">The lines are skew</li>
+        <li data-why="Skew lines are a distance apart, so the numerator of the fraction would not be 0. A distance of 0 means the lines touch.">The lines are skew</li>
       </ul>
       <ol class="ladder"><li>The distance is {m:frac(abs((b-a)"."n), abs(n))}.</li><li>What does a distance of 0 mean?</li></ol>
-      <div class="solution"><p>The top of the fraction is 0, so the shortest distance is 0 and the lines touch. They are not parallel, since {m:n} is not the zero vector, so they meet at one point.</p></div>
+      <div class="solution"><p>The numerator of the fraction is 0, so the shortest distance is 0 and the lines touch. They are not parallel, since {m:n} is not the zero vector, so they meet at one point.</p></div>
     </div>
 
     <div class="q" data-answers="0 | -2 | 4" data-mode="matrix" data-rows="3" data-cols="1">
@@ -685,7 +685,7 @@
     <h2>6. Putting it together</h2>
     <p>Choose the method from the objects, then build what the method needs.</p>
     <ul class="tick">
-      <li><b>A point and a line:</b> {m:frac(abs((p-a)*d), abs(d))}, or the foot from {m:t=frac((p-a)"."d, d"."d)}. A line written as {m:frac(x-1, 2)=frac(y+1, 1)=frac(z-2, 2)} has a point {m:(1, -1, 2)} and a direction {m:col(2, 1, 2)}: the numbers on the bottom are the direction, and the numbers taken away in the tops are the point.</li>
+      <li><b>A point and a line:</b> {m:frac(abs((p-a)*d), abs(d))}, or the foot from {m:t=frac((p-a)"."d, d"."d)}. A line written as {m:frac(x-1, 2)=frac(y+1, 1)=frac(z-2, 2)} has a point {m:(1, -1, 2)} and a direction {m:col(2, 1, 2)}: the numbers in the denominator are the direction, and the numbers taken away in the tops are the point.</li>
       <li><b>A point and a plane:</b> {m:frac(abs(n"."p-k), abs(n))}. A plane through three points has the normal {m:vec(AB)*vec(AC)}.</li>
       <li><b>Parallel lines or planes:</b> any point of one, then the point-to-line or point-to-plane distance.</li>
       <li><b>Skew lines:</b> {m:frac(abs((b-a)"."n), abs(n))}, with {m:n=d_1*d_2}.</li>
@@ -736,8 +736,8 @@
       <p class="qtext">The plane {m:alpha} passes through {m:A(3, 0, 0)}, {m:B(0, 3, 0)} and {m:C(0, 0, 6)}. Find the distance from {m:P(3, 3, 3)} to {m:alpha}. Type only the number.</p>
       <ol class="ladder"><li>{m:vec(AB)=col(-3, 3, 0)} and {m:vec(AC)=col(-3, 0, 6)}. Their vector product is a normal.</li><li>The normal is a multiple of {m:col(2, 2, 1)}, and {m:k=n"."a}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:n"."p-k=15-6=9}.</li>
-        <li data-if="5">You forgot to take away {m:k=6}. The top is {m:n"."p-k=15-6=9}, not {m:n"."p=15}.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The numerator is {m:n"."p-k=15-6=9}.</li>
+        <li data-if="5">You forgot to take away {m:k=6}. The numerator is {m:n"."p-k=15-6=9}, not {m:n"."p=15}.</li>
       </ul>
       <div class="solution"><p>{m:vec(AB)*vec(AC)=col(3*6-0*0, 0*(-3)-(-3)*6, (-3)*0-3*(-3))=col(18, 18, 9)=9 col(2, 2, 1)}, so take {m:n=col(2, 2, 1)}, with {m:k=2*3=6} and {m:abs(n)=3}. {m:n"."p-k=2*3+2*3+1*3-6=9}, so the distance is {m:frac(9, 3)=3}.</p></div>
     </div>
@@ -777,8 +777,8 @@
       <p class="qtext">The planes {m:r=col(1, 1, 0)+lambda col(1, 0, -1)+mu col(1, 2, 0)} and {m:2x-y+2z=10} are parallel. Find the distance between them. Type only the number.</p>
       <ol class="ladder"><li>Find a normal to the first plane with the vector product, then {m:k=n"."a}.</li><li>The normal is {m:col(2, -1, 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(1-10)=9}.</li>
-        <li data-if="11/3">You added the right-hand sides, {m:1+10}. The top is {m:abs(k_1-k_2)=abs(1-10)=9}.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The numerator is {m:abs(1-10)=9}.</li>
+        <li data-if="11/3">You added the right-hand sides, {m:1+10}. The numerator is {m:abs(k_1-k_2)=abs(1-10)=9}.</li>
       </ul>
       <div class="solution"><p>{m:n=col(1, 0, -1)*col(1, 2, 0)=col(2, -1, 2)} and {m:k=n"."a=2-1+0=1}, so the first plane is {m:2x-y+2z=1}. The distance is {m:frac(abs(1-10), abs(n))=frac(9, 3)=3}.</p></div>
     </div>
@@ -841,12 +841,12 @@
 
     <div class="q" data-answers="7.5" data-mode="value">
       <p class="qtext">The point {m:P(h, 1, 0)}, with {m:h>0}, is 4 units from the plane {m:2x-2y+z=1}. Find {m:h}. Type only the number.</p>
-      <ol class="ladder"><li>{m:abs(n)=3}, so the top of the fraction is {m:abs(2h-2*1+0-1)=12}.</li><li>The top is {m:abs(2h-3)}.</li></ol>
+      <ol class="ladder"><li>{m:abs(n)=3}, so the numerator of the fraction is {m:abs(2h-2*1+0-1)=12}.</li><li>The numerator is {m:abs(2h-3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You left out the {m:-3}. The top is {m:abs(2h-2*1+0-1)=abs(2h-3)}, not {m:abs(2h)}.</li>
+        <li data-if="6">You left out the {m:-3}. The numerator is {m:abs(2h-2*1+0-1)=abs(2h-3)}, not {m:abs(2h)}.</li>
         <li data-if="-4.5">That is the point on the other side of the plane, from {m:2h-3=-12}. The question says {m:h>0}, so use {m:2h-3=12}.</li>
       </ul>
-      <div class="solution"><p>The top is {m:abs(2h-2*1+0-1)=abs(2h-3)} and {m:abs(n)=3}, so {m:abs(2h-3)=12}. That gives {m:2h=15} or {m:2h=-9}, so {m:h=7.5} or {m:h=-4.5}. Since {m:h>0}, {m:h=7.5}.</p></div>
+      <div class="solution"><p>The numerator is {m:abs(2h-2*1+0-1)=abs(2h-3)} and {m:abs(n)=3}, so {m:abs(2h-3)=12}. That gives {m:2h=15} or {m:2h=-9}, so {m:h=7.5} or {m:h=-4.5}. Since {m:h>0}, {m:h=7.5}.</p></div>
     </div>
 
     <div class="q" data-answers="2 | 3 | 2" data-mode="matrix" data-rows="3" data-cols="1">
@@ -900,7 +900,7 @@
       <p class="qtext"><b>Ben says:</b> the distance from {m:P(3, 2, 3)} to the plane {m:2x+y+2z=5} is {m:abs(2*3+2+2*3-5)=9}. What went wrong?</p>
       <ul class="options">
         <li data-correct>He did not divide by {m:abs(n)=3}. The distance is {m:frac(9, 3)=3}</li>
-        <li data-why="The top of the fraction is correct: 6 + 2 + 6 - 5 = 9. The mistake is in what he does next.">The top should be 14, not 9</li>
+        <li data-why="The numerator of the fraction is correct: 6 + 2 + 6 - 5 = 9. The mistake is in what he does next.">The numerator should be 14, not 9</li>
         <li data-why="A distance is never negative, and 9 is already positive. The modulus is not the problem here.">He should have taken the modulus of 9</li>
       </ul>
       <ol class="ladder"><li>The formula is {m:frac(abs(n"."p-k), abs(n))}.</li><li>What is {m:abs(n)}?</li></ol>
@@ -922,10 +922,10 @@
       <p class="qtext"><b>Dev says:</b> for two skew lines, {m:(b-a)"."n=-6} and {m:abs(n)=3}, so the distance between them is {m:frac(-6, 3)=-2}. What went wrong?</p>
       <ul class="options">
         <li data-correct>A distance cannot be negative. He should take the modulus: {m:frac(abs(-6), 3)=2}</li>
-        <li data-why="The sign of the top only says which way n points compared with the direction from one line to the other. It does not make a distance negative.">The lines are on the other side of each other, so the distance really is {m:-2}</li>
-        <li data-why="Dividing by the length of n is what turns the top of the fraction into a length. The top on its own is 3 times too big for a distance here.">The distance is 6, because he should not divide by {m:abs(n)}</li>
+        <li data-why="The sign of the numerator only says which way n points compared with the direction from one line to the other. It does not make a distance negative.">The lines are on the other side of each other, so the distance really is {m:-2}</li>
+        <li data-why="Dividing by the length of n is what turns the numerator of the fraction into a length. The numerator on its own is 3 times too big for a distance here.">The distance is 6, because he should not divide by {m:abs(n)}</li>
       </ul>
-      <ol class="ladder"><li>Can a distance be negative?</li><li>The formula has a modulus on the top.</li></ol>
+      <ol class="ladder"><li>Can a distance be negative?</li><li>The formula has a modulus in the numerator.</li></ol>
       <div class="solution"><p>The formula is {m:frac(abs((b-a)"."n), abs(n))}. {m:abs(-6)=6} and {m:frac(6, 3)=2}, so the lines are 2 apart. The sign of {m:(b-a)"."n} only depends on which of the two lines is called {m:l_1}.</p></div>
     </div>
   </div>
@@ -947,7 +947,7 @@
       <p class="qtext">Find the distance from {m:P(5, -2, 7)} to the plane {m:3x-4y=10}. Type only the number.</p>
       <ol class="ladder"><li>The normal is {m:n=col(3, -4, 0)}, so {m:abs(n)=5}.</li><li>{m:n"."p-k=3*5+(-4)*(-2)+0*7-10}.</li></ol>
       <ul class="wrong">
-        <li data-if="13">You forgot to divide by {m:abs(n)=5}. The top is {m:n"."p-k=13}.</li>
+        <li data-if="13">You forgot to divide by {m:abs(n)=5}. The numerator is {m:n"."p-k=13}.</li>
         <li data-if="3/5">You lost the sign of {m:(-4)*(-2)}. A negative times a negative is positive: {m:+8}, so {m:n"."p-k=15+8-10=13}.</li>
       </ul>
       <div class="solution"><p>{m:n"."p-k=3*5+(-4)*(-2)+0*7-10=15+8+0-10=13} and {m:abs(n)=sqrt(9+16+0)=5}, so the distance is {m:frac(13, 5)}.</p></div>
@@ -979,16 +979,16 @@
       <ol class="ladder"><li>{m:n=col(0, 1, -1)*col(2, 0, -1)} and {m:b-a=col(2, 2, 0)}.</li><li>The top entry of {m:n} is {m:1*(-1)-(-1)*0}.</li></ol>
       <ul class="wrong">
         <li data-if="-2">A distance cannot be negative. {m:(b-a)"."n=-6} is negative because of the direction {m:n} points, so take the modulus.</li>
-        <li data-if="6">You forgot to divide by {m:abs(n)=3}. The top is {m:abs((b-a)"."n)=6}.</li>
+        <li data-if="6">You forgot to divide by {m:abs(n)=3}. The numerator is {m:abs((b-a)"."n)=6}.</li>
       </ul>
       <div class="solution"><p>{m:n=col(0, 1, -1)*col(2, 0, -1)=col(1*(-1)-(-1)*0, (-1)*2-0*(-1), 0*0-1*2)=col(-1, -2, -2)} and {m:abs(n)=3}. {m:(b-a)"."n=col(2, 2, 0)"."col(-1, -2, -2)=-2-4+0=-6}. The distance is {m:frac(abs(-6), 3)=2}.</p></div>
     </div>
 
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">Find the distance from the origin to the plane {m:r"."col(2, 3, 6)=14}. Type only the number.</p>
-      <ol class="ladder"><li>At the origin {m:n"."p=0}, so the top is {m:abs(0-14)}.</li><li>{m:abs(n)=sqrt(4+9+36)}.</li></ol>
+      <ol class="ladder"><li>At the origin {m:n"."p=0}, so the numerator is {m:abs(0-14)}.</li><li>{m:abs(n)=sqrt(4+9+36)}.</li></ol>
       <ul class="wrong">
-        <li data-if="14">You forgot to divide by {m:abs(n)=7}. The top is 14, and the distance is {m:frac(14, 7)}.</li>
+        <li data-if="14">You forgot to divide by {m:abs(n)=7}. The numerator is 14, and the distance is {m:frac(14, 7)}.</li>
         <li data-if="2/7">You divided by {m:n"."n=49} instead of {m:abs(n)=7}. The distance is {m:frac(14, 7)}.</li>
       </ul>
       <div class="solution"><p>{m:abs(n)=sqrt(4+9+36)=sqrt(49)=7} and {m:abs(0-14)=14}, so the distance is {m:frac(14, 7)=2}.</p></div>
@@ -1056,10 +1056,10 @@
       <p class="qtext"><b>(b)</b> [2 marks] Find the shortest distance from {m:D} to {m:alpha}. Type only the number.</p>
       <ol class="ladder"><li>{m:n=col(2, -1, 2)} and {m:abs(n)=3}.</li><li>{m:n"."d-k=2*3+(-1)*0+2*4-5}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The top is {m:n"."d-k=9}.</li>
-        <li data-if="14/3">You forgot to take away {m:k=5}. The top is {m:n"."d-k=14-5=9}, not {m:n"."d=14}.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. The numerator is {m:n"."d-k=9}.</li>
+        <li data-if="14/3">You forgot to take away {m:k=5}. The numerator is {m:n"."d-k=14-5=9}, not {m:n"."d=14}.</li>
       </ul>
-      <div class="solution"><p>{m:n"."d-k=2*3+(-1)*0+2*4-5=14-5=9} and {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(9, 3)=3}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs(n"."d-k), abs(n))} with the top worked out</li><li><b>A1</b> for {m:3}</li></ul></div>
+      <div class="solution"><p>{m:n"."d-k=2*3+(-1)*0+2*4-5=14-5=9} and {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(9, 3)=3}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs(n"."d-k), abs(n))} with the numerator worked out</li><li><b>A1</b> for {m:3}</li></ul></div>
     </div>
 
     <div class="q" data-answers="1 | 1 | 2" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
@@ -1096,7 +1096,7 @@
       <p class="qtext"><b>(b)</b> [2 marks] Find the shortest distance between {m:l_1} and {m:l_2}. Type only the number.</p>
       <ol class="ladder"><li>The distance is {m:frac(abs((b-a)"."n), abs(n))}.</li><li>{m:b-a=col(1, 3, 4)-col(0, 2, 1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You forgot to divide by {m:abs(n)=3}. {m:abs((b-a)"."n)=9} is the top of the fraction.</li>
+        <li data-if="9">You forgot to divide by {m:abs(n)=3}. {m:abs((b-a)"."n)=9} is the numerator of the fraction.</li>
         <li data-if="1">You divided by {m:n"."n=9} instead of {m:abs(n)=3}. The distance is {m:frac(9, 3)}.</li>
       </ul>
       <div class="solution"><p>{m:b-a=col(1, 1, 3)} and {m:(b-a)"."n=col(1, 1, 3)"."col(2, 1, 2)=2+1+6=9}. {m:abs(n)=sqrt(4+1+4)=3}, so the distance is {m:frac(9, 3)=3}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs((b-a)"."n), abs(n))} with {m:(b-a)"."n} worked out</li><li><b>A1</b> for {m:3}</li></ul></div>
@@ -1120,8 +1120,8 @@
       <p class="qtext"><b>(b)</b> [2 marks] Given that {m:k=17}, find the distance between {m:l} and {m:alpha}. Type only the number.</p>
       <ol class="ladder"><li>Use the point {m:(0, 1, 3)} of the line, and {m:abs(n)=3}.</li><li>{m:n"."p-k=2*0+(-1)*1+2*3-17}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The top is {m:abs(5-17)=12}.</li>
-        <li data-if="5/3">You forgot to take away {m:k=17}. {m:n"."p=5} on its own is not the top: it is {m:n"."p-k=-12}.</li>
+        <li data-if="12">You forgot to divide by {m:abs(n)=3}. The numerator is {m:abs(5-17)=12}.</li>
+        <li data-if="5/3">You forgot to take away {m:k=17}. {m:n"."p=5} on its own is not the numerator: it is {m:n"."p-k=-12}.</li>
       </ul>
       <div class="solution"><p>{m:n"."p-k=0-1+6-17=-12} and {m:abs(n)=3}, so the distance is {m:frac(abs(-12), 3)=4}.</p><ul class="markscheme"><li><b>M1</b> for {m:frac(abs(n"."p-k), abs(n))} with a point of the line</li><li><b>A1</b> for {m:4}</li></ul></div>
     </div>
@@ -1160,7 +1160,7 @@
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Using {m:abs(p-a)}, the distance to a point of the line, as the shortest distance.</li>
-      <li>Forgetting to divide by {m:abs(d)}, {m:abs(n)} or {m:abs(d_1*d_2)}, and giving the top of the fraction as the distance.</li>
+      <li>Forgetting to divide by {m:abs(d)}, {m:abs(n)} or {m:abs(d_1*d_2)}, and giving the numerator of the fraction as the distance.</li>
       <li>Dividing by {m:d"."d}, {m:n"."n} or {m:a+b+c} when the length is {m:sqrt(d"."d)} or {m:sqrt(a^2+b^2+c^2)}.</li>
       <li>Using the scalar product where the vector product is needed for a point and a line, or the other way round.</li>
       <li>Leaving a negative distance, instead of taking the modulus.</li>
