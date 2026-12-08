@@ -1,0 +1,1215 @@
+<main class="book strand-fp-proof" data-calc="scientific" data-book-page="topic" data-topic="induction-further">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Proof &middot; Part 2</span>
+      <h1>Induction beyond the three standard contexts</h1>
+      <p class="lead">Induction is not only for sums, divisibility and matrix powers. It also proves that an inequality such as {m:2^n>n^2} is true from some starting value onwards, that a result about factorials holds for every {m:n}, and that a formula for the {m:n}th derivative is right. This page uses the same four parts as before: basis, assumption, step and conclusion. The new skills are starting at a value other than 1, working with an inequality in the step, and guessing a formula from the first few cases before proving it.</p>
+      <p class="where-use"><b>Where you will use this:</b> in De Moivre&rsquo;s theorem, diagonalisation, reduction formulae and recurrence relations, where the last step of the method is an induction proof, and in any exam question that says &ldquo;prove by induction&rdquo; and does not tell you which kind of result to expect.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Induction beyond the three standard contexts</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on <a href="induction.html">Proof by induction</a> in this course, and on A-level <a href="../a-level/differentiation-rules.html">The chain, product, quotient and inverse rules</a>. You need to know the four parts of an induction proof, and how to differentiate a product. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-inequalities-with-powers">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> OCR A and OCR MEI ask for induction in more general contexts than the standard three, such as inequalities and derivatives. AQA and Edexcel name only sums of series, divisibility and matrix powers (the previous topic), so for those courses this page is extra practice with the same method, and the inequalities are good preparation for any proof question. Check your own board&rsquo;s specification for exactly which contexts it lists.</p>
+    <p><b>Calculator or by hand?</b> A calculator can check an inequality or a formula for a few values of {m:n}. A check is not a proof, and an induction proof has to be written out. So every question here is meant to be done by hand. The exam questions say &ldquo;prove by induction&rdquo;, and you must write the four parts.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="120" data-mode="value">
+      <p class="qtext">Work out {m:5!}. Type only the number.</p>
+      <ol class="ladder"><li>{m:5!} means {m:5*4*3*2*1}.</li><li>{m:5*4=20}, then {m:20*3=60}, then keep going.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is {m:5^2}. A factorial multiplies all the whole numbers down to 1: {m:5*4*3*2*1}.</li>
+        <li data-if="15">That is {m:5+4+3+2+1}. A factorial multiplies the numbers, it does not add them.</li>
+      </ul>
+      <div class="solution"><p>{m:5! =5*4*3*2*1=120}.</p></div>
+    </div>
+    <div class="q" data-answers="42" data-mode="value">
+      <p class="qtext">Work out {m:frac(7!, 5!)}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:7!} as {m:7*6*5!}.</li><li>Cancel the {m:5!} on the top and the bottom.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:7-5}. Dividing factorials is not the same as subtracting the numbers. Cancel the {m:5!}, and what is left is {m:7*6}.</li>
+        <li data-if="7">That cancels too much. {m:7! =7*6*5!}, so after cancelling {m:5!} you are left with {m:7*6}, not just 7.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(7!, 5!)=7*6=42}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:y=x*e^x}. Work out the value of {m:frac(dy, dx)} when {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule: {m:frac(dy, dx)=1*e^x+x*e^x}.</li><li>Put {m:x=0}, and remember {m:e^0=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That treats the function as 0 when {m:x=0}. The gradient is not the same as the value. The product rule gives {m:e^x+x*e^x}, which is 1 at {m:x=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)=e^x+x*e^x=(x+1)e^x}. At {m:x=0} this is {m:1*e^0=1}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">Work out {m:2^6-6^2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2^6} means six 2s multiplied together, and {m:6^2=36}.</li><li>{m:2^6=64}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-24">That uses {m:2*6=12} in place of {m:2^6}. A power means repeated multiplication: {m:2^6=64}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^6-6^2=64-36=28}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">Work out {m:(k+1)^2-(2k+1)} when {m:k=6}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:k=6}. Then {m:(k+1)^2=7^2}.</li><li>{m:2k+1=13}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is {m:(k+1)^2} only. The question also takes away {m:2k+1=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:7^2-13=49-13=36}, which is {m:k^2}. In general {m:(k+1)^2-(2k+1)=k^2}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Inequalities with powers</h2>
+    <p>A statement such as {m:2^n>n^2} is an <b>inequality</b>. It is not true for every positive whole number. Try some values: {m:n=1} gives {m:2>1}, which is true, but {m:n=2} gives {m:4>4}, and {m:n=3} gives {m:8>9}, and {m:n=4} gives {m:16>16}. None of these three is true. From {m:n=5} on it is true: {m:32>25}. So the claim is &ldquo;for all whole numbers {m:n} from 5 onwards&rdquo;, and the basis is {m:n=5}.</p>
+    <p>An induction proof for an inequality has the same four parts, with two differences.</p>
+    <ol class="steps">
+      <li><b>Basis.</b> Check the first value that the claim starts at, not always 1.</li>
+      <li><b>Assumption.</b> Assume that the inequality is true for {m:n=k}, where {m:k} is the starting value or more.</li>
+      <li><b>Step.</b> Start from the {m:(k+1)} side. Use the assumption to replace the {m:k} side by something smaller (for a &ldquo;greater than&rdquo; claim), then show that what is left is still at least the target. Write it as a chain, one sign at a time: {m:2^(k+1)=2*2^k>2k^2>=(k+1)^2}.</li>
+      <li><b>Conclusion.</b> Say &ldquo;for all whole numbers {m:n} from the starting value onwards, by induction&rdquo;.</li>
+    </ol>
+    <p><b>Never skip the basis.</b> The step only says that a true case leads to the next one. If the first case is false, the step proves nothing, so always put the starting value into both sides and write both numbers down. Lesson 6 shows a &ldquo;proof&rdquo; whose step works perfectly and whose claim is false. The conclusion then models the logic: true for the starting value, and if true for {m:n=k} then true for {m:n=k+1}, so true for every whole number from the start, by induction.</p>
+    <p>These rules keep the chain honest. You may <b>add</b> the same number to both sides of an inequality. You may <b>multiply</b> both sides by a positive number. If {m:a>b>0} and {m:c>d>0} you may multiply the two inequalities to get {m:a*c>b*d}. You may <b>not</b> subtract one inequality from another, and you may not multiply by a negative number without turning the sign round.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the basis is the first value at which the claim is true. In the step, write the {m:(k+1)} side as a chain of {m:>} or {m:>=} signs that uses the assumption once, and finish at the target.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first inequality</h3>
+      <p>Prove by induction that {m:2^n>=n+1} for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the left side is {m:2^1=2} and the right side is {m:1+1=2}. So {m:2>=2} is true.</li><li><b>Assumption.</b> Assume that {m:2^k>=k+1} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:2^(k+1)=2*2^k>=2(k+1)=2k+2}. Now {m:2k+2>=k+2} because {m:k>=0}. The target is {m:2^(k+1)>=(k+1)+1=k+2}, so the chain {m:2^(k+1)>=2k+2>=k+2} proves it.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an inequality that starts at 5</h3>
+      <p>Prove by induction that {m:2^n>n^2} for all whole numbers {m:n>=5}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=5} the left side is {m:2^5=32} and the right side is {m:5^2=25}. So {m:32>25} is true.</li><li><b>Assumption.</b> Assume that {m:2^k>k^2} for some whole number {m:k>=5}.</li><li><b>Step.</b> {m:2^(k+1)=2*2^k>2k^2}. Now compare {m:2k^2} with {m:(k+1)^2}: {m:2k^2-(k+1)^2=k^2-2k-1=(k-1)^2-2}. Since {m:k>=5}, {m:(k-1)^2>=16}, so {m:(k-1)^2-2>0}. So {m:2k^2>(k+1)^2}, and the chain {m:2^(k+1)>2k^2>(k+1)^2} gives the target {m:2^(k+1)>(k+1)^2}.</li><li><b>Conclusion.</b> The result is true for {m:n=5}, and if it is true for {m:n=k} (with {m:k>=5}) then it is true for {m:n=k+1}. So it is true for all whole numbers {m:n>=5}, by induction.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The result is {m:n^2>2n+1} for all whole numbers {m:n>=3}. Check the step with numbers, taking {m:k=4}.</p>
+      <ol class="steps"><li>The assumption says {m:4^2=}<span class="blank" data-answers="16">___</span> is greater than {m:2*4+1=}<span class="blank" data-answers="9">___</span>.</li><li>Then {m:(4+1)^2=4^2+2*4+1=16+9=}<span class="blank" data-answers="25">___</span>.</li><li>The target is that this is greater than {m:2*5+1=}<span class="blank" data-answers="11">___</span>.</li><li>{m:25>11}, as the step proves for every {m:k>=3}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4^2=16}, {m:2*4+1=9}, {m:16+9=25} and {m:2*5+1=11}. In general {m:(k+1)^2=k^2+2k+1>(2k+1)+2k+1=4k+2>=2k+3}, because {m:2k>=1}, and {m:2k+3=2(k+1)+1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: inequalities with powers</h2>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">Work out {m:2^n-n^2} when {m:n=6}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2^6=64} and {m:6^2=36}.</li><li>Take the second from the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is {m:2^6} on its own. The question takes {m:6^2=36} away as well.</li>
+        <li data-if="-24">That uses {m:2*6=12} in place of {m:2^6}. A power is repeated multiplication: {m:2^6=64}.</li>
+      </ul>
+      <div class="solution"><p>{m:64-36=28}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does the proof of {m:2^n>n^2} start at {m:n=5} and not at {m:n=1}?</p>
+      <ul class="options">
+        <li data-correct>The statement is false for {m:n=2}, {m:n=3} and {m:n=4}, and {m:n=5} is where it becomes true and stays true</li>
+        <li data-why="It is true for n = 1 (2 is greater than 1), and 5 is not special for being prime. The reason is that n = 2, 3 and 4 fail, so the chain of cases breaks.">Because 5 is the first prime number for which it works</li>
+        <li data-why="The basis is the first case you check, and it can be any value. The reason for 5 is that the statement fails at 2, 3 and 4.">Because induction always has to start at 5 for an inequality</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:n=2}, {m:n=3} and {m:n=4} in {m:2^n>n^2}.</li><li>Is {m:4>4} true?</li></ol>
+      <div class="solution"><p>At {m:n=2} both sides are 4, at {m:n=3} the sides are {m:8} and {m:9}, and at {m:n=4} both sides are 16. None of these is a case of &ldquo;greater than&rdquo;. The claim holds from {m:n=5} on.</p></div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">{m:2^k=40}. Work out {m:2^(k+1)}. Type only the number.</p>
+      <ol class="ladder"><li>One more power of 2 means one more factor of 2.</li><li>{m:2^(k+1)=2*2^k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="41">That adds 1. One more power of 2 doubles the number: {m:2^(k+1)=2*2^k}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^(k+1)=2*2^k=2*40=80}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The assumption is {m:2^k>k^2}. Which is the correct first line of the step for {m:2^(k+1)>(k+1)^2}?</p>
+      <ul class="options">
+        <li data-correct>{m:2^(k+1)=2*2^k>2k^2}</li>
+        <li data-why="2^(k+1) is 2 times 2^k, not 2^k plus 2. Adding 2 would give the wrong number.">{m:2^(k+1)=2^k+2>k^2+2}</li>
+        <li data-why="2^k times 2^k is 2^(2k), which is far bigger than 2^(k+1).">{m:2^(k+1)=2^k*2^k>k^2*k^2}</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:2^(k+1)} using {m:2^k}.</li><li>Then replace {m:2^k} by something smaller.</li></ol>
+      <div class="solution"><p>{m:2^(k+1)=2*2^k}, and the assumption {m:2^k>k^2} gives {m:2*2^k>2k^2}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">In the step, {m:2k^2} is compared with {m:(k+1)^2}. Work out {m:2k^2-(k+1)^2} when {m:k=5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2k^2=2*25} and {m:(k+1)^2=6^2}.</li><li>{m:50-36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That squares the 2 as well, {m:(2*5)^2=100}. Only the {m:k} is squared in {m:2k^2}, so it is {m:2*25=50}.</li>
+        <li data-if="-11">That uses {m:k^2=25} without the 2. The first part is {m:2k^2=50}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*5^2-6^2=50-36=14}. This is positive, so {m:2k^2>(k+1)^2} when {m:k=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is allowed in the step of an inequality proof?</p>
+      <ul class="options">
+        <li data-correct>Multiply both sides of {m:a>b} by a positive number</li>
+        <li data-why="Take 5 greater than 1 and 4 greater than 0. Subtracting would give 1 greater than 1, which is false. You cannot subtract inequalities.">Subtract {m:c>d} from {m:a>b} to get {m:a-c>b-d}</li>
+        <li data-why="3 is greater than 2, but multiplying both sides by -1 gives -3 greater than -2, which is false. A negative number turns the sign round.">Multiply both sides of {m:a>b} by {m:-1} and keep the sign</li>
+      </ul>
+      <ol class="ladder"><li>Test each with numbers, such as {m:3>2}.</li><li>Which one always keeps the inequality true?</li></ol>
+      <div class="solution"><p>Multiplying both sides by a positive number is always safe. Subtracting two inequalities, or multiplying by a negative number without turning the sign, can make a true statement false.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:n^2>2n+1} is false for {m:n=1} and {m:n=2}. Type the smallest positive whole number {m:n} for which it is true.</p>
+      <ol class="ladder"><li>Try {m:n=1}: is {m:1>3}? Then try {m:n=2}.</li><li>For {m:n=3}: {m:9>7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">At {m:n=1} the two sides are {m:1} and {m:3}, and {m:1>3} is false.</li>
+        <li data-if="2">At {m:n=2} the two sides are {m:4} and {m:5}, and {m:4>5} is false.</li>
+      </ul>
+      <div class="solution"><p>{m:n=1}: {m:1>3} false. {m:n=2}: {m:4>5} false. {m:n=3}: {m:9>7} true. So the proof starts at {m:n=3}.</p></div>
+    </div>
+    <div class="q" data-answers="22" data-mode="value">
+      <p class="qtext">In the step for {m:n^2>2n+1}, {m:(k+1)^2>(2k+1)+2k+1=4k+2}. Work out {m:4k+2} when {m:k=5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:4k=20} when {m:k=5}.</li><li>Then add 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is {m:4k=20} only. The expression is {m:4k+2}, so add the 2.</li>
+      </ul>
+      <div class="solution"><p>{m:4*5+2=22}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the correct conclusion for the proof of {m:2^n>n^2}?</p>
+      <ul class="options">
+        <li data-correct>It is true for {m:n=5}, and if true for {m:n=k} (with {m:k>=5}) then true for {m:n=k+1}. So it is true for all whole numbers {m:n>=5}, by induction</li>
+        <li data-why="It is false for n = 2, 3 and 4, so it cannot be true for all positive whole numbers. The conclusion must say from 5 onwards.">It is true for all positive whole numbers {m:n}, by induction</li>
+        <li data-why="The step carries the result on from each case to the next, so the proof covers every n from 5, not only n = 5.">It is true for {m:n=5} only</li>
+      </ul>
+      <ol class="ladder"><li>Which values does the chain of cases reach?</li><li>It starts at the basis and goes upwards.</li></ol>
+      <div class="solution"><p>The basis gives {m:n=5}, and the step carries the result up to {m:n=6, 7, 8} and so on. It says nothing about {m:n=2, 3, 4}, which are false.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Factorials: sums and inequalities</h2>
+    <p>{m:n!} is the product of the whole numbers from {m:n} down to 1. The fact that does all the work in the step is {m:(k+1)! =(k+1)*k!}: one more factor. In the same way {m:(k+2)! =(k+2)(k+1)!}. So in a step you write the new factorial in terms of the old one, and then use the assumption.</p>
+    <p>A product such as {m:(k+2)*(k+1)!} is a factorial again: {m:(k+2)(k+1)! =(k+2)!}. Look for this when you finish a step for a sum with factorials. For an inequality such as {m:n!>2^n} the factor {m:(k+1)} that appears is large, and the step uses the fact that it is bigger than the {m:2} that {m:2^(k+1)} needs.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:(k+1)! =(k+1)*k!}. Write each new factorial using the previous one, take out the common factorial, and look for {m:(k+2)(k+1)! =(k+2)!} at the end.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum with factorials</h3>
+      <p>Prove by induction that {m:sum(r=1, n)r*r! =(n+1)!-1} for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the left side is {m:1*1! =1}, and the right side is {m:2!-1=1}. They are equal.</li><li><b>Assumption.</b> Assume that {m:sum(r=1, k)r*r! =(k+1)!-1} for some positive whole number {m:k}.</li><li><b>Step.</b> The next term is {m:(k+1)(k+1)!}. So {m:sum(r=1, k+1)r*r! =(k+1)!-1+(k+1)(k+1)! =(k+1)!(1+k+1)-1=(k+2)(k+1)!-1=(k+2)!-1}. The target is {m:((k+1)+1)!-1=(k+2)!-1}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: factorial against a power</h3>
+      <p>Prove by induction that {m:n!>2^n} for all whole numbers {m:n>=4}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=4} the left side is {m:4! =24} and the right side is {m:2^4=16}. So {m:24>16} is true.</li><li><b>Assumption.</b> Assume that {m:k!>2^k} for some whole number {m:k>=4}.</li><li><b>Step.</b> {m:(k+1)! =(k+1)*k!}, and the assumption gives {m:(k+1)*k!>(k+1)*2^k}. Since {m:k>=4}, {m:k+1>=5>2}, so {m:(k+1)*2^k>2*2^k=2^(k+1)}. So {m:(k+1)!>(k+1)2^k} and {m:(k+1)2^k>2^(k+1)}, which proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=4}, and if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. So it is true for all whole numbers {m:n>=4}, by induction.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The result is {m:n!>=2^(n-1)} for all positive whole numbers {m:n}. Check the step with numbers, taking {m:k=4}.</p>
+      <ol class="steps"><li>The assumption says {m:4! =}<span class="blank" data-answers="24">___</span> is at least {m:2^3=}<span class="blank" data-answers="8">___</span>.</li><li>Then {m:5! =5*24=}<span class="blank" data-answers="120">___</span>.</li><li>Also {m:5*2^3=}<span class="blank" data-answers="40">___</span>, which is at least {m:2*2^3=}<span class="blank" data-answers="16">___</span>.</li><li>The target is {m:5!>=2^4}, and {m:120>=16}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*3*2*1=24}, {m:2^3=8}, {m:5*24=120}, {m:5*8=40} and {m:2*8=16}. In general {m:(k+1)! =(k+1)k!>=(k+1)2^(k-1)}, which is at least {m:2*2^(k-1)=2^k}, because {m:k+1>=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: factorials</h2>
+    <div class="q" data-answers="40320" data-mode="value">
+      <p class="qtext">{m:7! =5040}. Work out {m:8!}. Type only the number.</p>
+      <ol class="ladder"><li>{m:8! =8*7!}.</li><li>{m:8*5040}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5048">That adds 8. The next factorial multiplies by 8: {m:8! =8*7!}.</li>
+        <li data-if="5041">That adds 1. The next factorial multiplies by 8: {m:8! =8*7!}.</li>
+      </ul>
+      <div class="solution"><p>{m:8! =8*5040=40320}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is equal to {m:(k+2)*(k+1)!}?</p>
+      <ul class="options">
+        <li data-correct>{m:(k+2)!}</li>
+        <li data-why="(k+2)! is the product (k+2)(k+1)!, not the sum. Adding would give a different number.">{m:(k+2)!+(k+1)!}</li>
+        <li data-why="(k+3)! has one more factor, k + 3, than (k+2)!.">{m:(k+3)!}</li>
+      </ul>
+      <ol class="ladder"><li>{m:(k+2)! =(k+2)(k+1)k(k-1)"..."}.</li><li>Group everything after the {m:(k+2)}.</li></ol>
+      <div class="solution"><p>{m:(k+2)! =(k+2)*(k+1)!}, one more factor each time.</p></div>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)r*r! =(n+1)!-1}. Work out the sum of the first 3 terms, {m:1*1!+2*2!+3*3!}. Type only the number.</p>
+      <ol class="ladder"><li>The terms are {m:1*1}, {m:2*2} and {m:3*6}.</li><li>Add {m:1+4+18}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That adds {m:1!+2!+3! =9}. Each term is {m:r*r!}, so multiply the factorial by {m:r} as well.</li>
+        <li data-if="18">That is the third term only. The sum has three terms.</li>
+      </ul>
+      <div class="solution"><p>{m:1+4+18=23}. Check: {m:4!-1=23}.</p></div>
+    </div>
+    <div class="q" data-answers="600" data-mode="value">
+      <p class="qtext">In the step for {m:sum(r=1, n)r*r!}, the next term is {m:(k+1)(k+1)!}. Work out it when {m:k=4}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:k=4}: {m:5*5!}.</li><li>{m:5! =120}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is {m:5*5}. The second factor is {m:5! =120}, not 5.</li>
+        <li data-if="480">That is {m:4*5!}. The next term has {m:(k+1)=5} in front, not {m:k=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:5*5! =5*120=600}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the step, {m:(k+1)!+(k+1)(k+1)!} has the common factor {m:(k+1)!}. What is left in the bracket?</p>
+      <ul class="options">
+        <li data-correct>{m:1+(k+1)=k+2}</li>
+        <li data-why="The first term (k+1)! has a 1 left after taking out (k+1)!, not nothing, so the bracket starts with 1.">{m:k+1}</li>
+        <li data-why="Taking out (k+1)! from (k+1)(k+1)! leaves k + 1, and from (k+1)! leaves 1. The two parts are added, not multiplied.">{m:1*(k+1)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:(k+1)! =(k+1)!*1}.</li><li>{m:(k+1)(k+1)! =(k+1)!*(k+1)}.</li></ol>
+      <div class="solution"><p>{m:(k+1)!+(k+1)(k+1)! =(k+1)!(1+(k+1))=(k+1)!(k+2)=(k+2)!}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:n!>2^n} is false for {m:n=1}, {m:n=2} and {m:n=3}. Type the smallest positive whole number {m:n} for which it is true.</p>
+      <ol class="ladder"><li>Check {m:n=3}: {m:6>8}?</li><li>Try {m:n=4}: {m:24>16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">At {m:n=3} the two sides are {m:6} and {m:8}, and {m:6>8} is false.</li>
+        <li data-if="1">At {m:n=1} the two sides are {m:1} and {m:2}, and {m:1>2} is false.</li>
+      </ul>
+      <div class="solution"><p>{m:1>2}, {m:2>4} and {m:6>8} are all false. {m:4! =24>16=2^4} is true, so the proof starts at {m:n=4}.</p></div>
+    </div>
+    <div class="q" data-answers="192" data-mode="value">
+      <p class="qtext">In the step for {m:n!>2^n} with {m:k=5}, {m:6! =6*5!>6*2^5}. Work out {m:6*2^5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2^5=32}.</li><li>Multiply by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is {m:2^6}. The step has {m:6*2^5}, because {m:6! =6*5!}. It is {m:6*32}.</li>
+        <li data-if="12">That is {m:6*2}. A power is repeated multiplication: {m:2^5=32}.</li>
+      </ul>
+      <div class="solution"><p>{m:6*32=192}, which is greater than {m:2^6=64}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the step for {m:n!>2^n}, why is {m:(k+1)*2^k>2*2^k}?</p>
+      <ul class="options">
+        <li data-correct>Because {m:k>=4}, so {m:k+1>=5}, which is greater than 2</li>
+        <li data-why="k + 1 is not equal to 2 here. k is at least 4, so k + 1 is at least 5. That is bigger than 2, which is what the step needs.">Because {m:k+1=2}</li>
+        <li data-why="2^k is positive, so you can multiply by it, but what matters is that k + 1 is bigger than 2. The sizes of 2^k and k! do not decide it.">Because {m:2^k>k!}</li>
+      </ul>
+      <ol class="ladder"><li>Both sides have the factor {m:2^k}.</li><li>Compare the other factors, {m:k+1} and 2.</li></ol>
+      <div class="solution"><p>The factor {m:2^k} is the same on both sides and is positive. The other factors are {m:k+1} and 2, and {m:k+1>=5>2}.</p></div>
+    </div>
+    <div class="q" data-answers="719" data-mode="value">
+      <p class="qtext">Work out {m:(n+1)!-1} when {m:n=5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(5+1)! =6!}.</li><li>{m:6! =720}.</li></ol>
+      <ul class="wrong">
+        <li data-if="720">That is {m:6!}. The expression also takes away 1.</li>
+        <li data-if="119">That is {m:5!-1}. Put {m:n=5} into {m:(n+1)!}, which is {m:6!}.</li>
+      </ul>
+      <div class="solution"><p>{m:6!-1=720-1=719}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Proving a formula for an nth derivative</h2>
+    <p>The {m:n}th derivative of {m:y} is written {m:frac(d^n y, dx^n)}: differentiate {m:n} times. Differentiate a few times and a pattern often appears, as it does for {m:y=x*e^x}: the derivatives are {m:(x+1)e^x}, {m:(x+2)e^x}, {m:(x+3)e^x} and so on. Induction proves that the pattern carries on.</p>
+    <p>The step has a shape of its own. The {m:(k+1)}th derivative is the derivative of the {m:k}th derivative, so:</p>
+    <ol class="steps">
+      <li>Write the {m:(k+1)}th derivative as the derivative of the {m:k}th, and replace the {m:k}th derivative by the assumed formula.</li>
+      <li>Differentiate that formula once, with the product, chain or power rule.</li>
+      <li>Tidy up until it matches the formula with {m:n=k+1}.</li>
+    </ol>
+    <div class="key">
+      <p><b>Key idea:</b> the {m:(k+1)}th derivative is the derivative of the {m:k}th. Put the assumed formula in, differentiate it once, and match the target.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the derivative of a power</h3>
+      <p>Prove by induction that {m:frac(d, dx)(x^n)=n*x^(n-1)} for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the derivative of {m:x} is 1, and {m:1*x^0=1}. They are equal.</li><li><b>Assumption.</b> Assume that {m:frac(d, dx)(x^k)=k*x^(k-1)} for some positive whole number {m:k}.</li><li><b>Step.</b> Write {m:x^(k+1)=x*x^k} and use the product rule: {m:frac(d, dx)(x*x^k)=1*x^k+x*k*x^(k-1)=x^k+k*x^k=(k+1)x^k}. The target is {m:(k+1)x^((k+1)-1)=(k+1)x^k}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the nth derivative of x e^x</h3>
+      <p>Prove by induction that {m:frac(d^n y, dx^n)=(x+n)e^x} for {m:y=x*e^x}, for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1}, the product rule gives {m:frac(dy, dx)=e^x+x*e^x=(x+1)e^x}. This is {m:(x+n)e^x} with {m:n=1}.</li><li><b>Assumption.</b> Assume that {m:frac(d^k y, dx^k)=(x+k)e^x} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:frac(d^(k+1) y, dx^(k+1))=frac(d, dx)((x+k)e^x)=1*e^x+(x+k)e^x=(x+k+1)e^x}. The target is {m:(x+(k+1))e^x=(x+k+1)e^x}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the nth derivative of ln x</h3>
+      <p>Prove by induction that {m:frac(d^n y, dx^n)=(-1)^(n-1)(n-1)!*x^(-n)} for {m:y=ln x} and {m:x>0}, for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the derivative of {m:ln x} is {m:1/x=x^(-1)}. The formula gives {m:(-1)^0*0!*x^(-1)=x^(-1)}. They are equal.</li><li><b>Assumption.</b> Assume that {m:frac(d^k y, dx^k)=(-1)^(k-1)(k-1)!*x^(-k)} for some positive whole number {m:k}.</li><li><b>Step.</b> Differentiate the power: {m:frac(d, dx)(x^(-k))=-k*x^(-k-1)}. The number in front is {m:(-1)^(k-1)(k-1)!}, and multiplying it by {m:-k} gives {m:(-1)^k*k!}, because {m:(-1)^(k-1)*(-1)=(-1)^k} and {m:(k-1)!*k=k!}. So the {m:(k+1)}th derivative is {m:(-1)^k*k!*x^(-(k+1))}. The target is the formula with {m:n=k+1}, which is the same expression.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The result is {m:frac(d^n y, dx^n)=2^n*e^(2x)} for {m:y=e^(2x)}. Check the step with numbers, taking {m:k=4}.</p>
+      <ol class="steps"><li>The assumption says the 4th derivative is {m:2^4=}<span class="blank" data-answers="16">___</span> times {m:e^(2x)}.</li><li>Differentiating {m:e^(2x)} gives {m:2e^(2x)}, so the 5th derivative is {m:16*2=}<span class="blank" data-answers="32">___</span> times {m:e^(2x)}.</li><li>The formula for {m:n=5} says {m:2^5=}<span class="blank" data-answers="32">___</span> times {m:e^(2x)}. They agree.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2^4=16}, {m:16*2=32} and {m:2^5=32}. In general {m:frac(d, dx)(2^k*e^(2x))=2^k*2*e^(2x)=2^(k+1)e^(2x)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: nth derivatives</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For {m:y=x*e^x} the {m:n}th derivative is {m:(x+n)e^x}. Work out the 4th derivative when {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=4} and {m:x=0} into {m:(x+n)e^x}.</li><li>{m:e^0=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That puts {m:x=0} but leaves out the {m:n=4}. The factor is {m:(0+4)=4}.</li>
+        <li data-if="1">That is {m:e^0=1} only. The factor {m:(x+n)=4} multiplies it.</li>
+      </ul>
+      <div class="solution"><p>{m:(0+4)e^0=4*1=4}.</p></div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">The derivative of {m:x^k} is {m:k*x^(k-1)}. Work out its value when {m:k=5} and {m:x=2}. Type only the number.</p>
+      <ol class="ladder"><li>The power of {m:x} is {m:k-1=4}.</li><li>{m:2^4=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="160">That uses {m:x^k=2^5=32}. The power goes down by one: {m:x^(k-1)=2^4=16}.</li>
+        <li data-if="10">That is {m:5*2}. The factor is {m:x^(k-1)=2^4=16}, not {m:x=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:5*2^4=5*16=80}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the step for the {m:n}th derivative of {m:x*e^x}, which is the correct first line?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(d^(k+1) y, dx^(k+1))=frac(d, dx)((x+k)e^x)}</li>
+        <li data-why="(x + k + 1)e^x is the answer you want, the target. The step must reach it, not start from it.">{m:frac(d^(k+1) y, dx^(k+1))=(x+k+1)e^x}</li>
+        <li data-why="The (k+1)th derivative is one more derivative of the kth derivative. It is not the first derivative plus k.">{m:frac(d^(k+1) y, dx^(k+1))=frac(dy, dx)+k}</li>
+      </ul>
+      <ol class="ladder"><li>The {m:(k+1)}th derivative comes from the {m:k}th.</li><li>Which expression is the assumption?</li></ol>
+      <div class="solution"><p>Differentiate the assumed {m:k}th derivative, {m:(x+k)e^x}, once.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:frac(d, dx)((x+4)e^x)=(x+c)e^x}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Product rule: {m:1*e^x+(x+4)e^x}.</li><li>Collect the terms in front of {m:e^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the derivative of {m:x+4} only. The product rule also keeps {m:(x+4)} times the derivative of {m:e^x}, which is {m:(x+4)e^x}.</li>
+        <li data-if="4">That has not used the product rule. The derivative of {m:x+4} is 1, and it adds to the 4.</li>
+      </ul>
+      <div class="solution"><p>{m:e^x+(x+4)e^x=(1+x+4)e^x=(x+5)e^x}, so {m:c=5}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">For {m:y=ln x} the {m:n}th derivative is {m:(-1)^(n-1)(n-1)!*x^(-n)}. Work out the 4th derivative when {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=4}: {m:(-1)^3*3!*1^(-4)}.</li><li>{m:(-1)^3=-1} and {m:3! =6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That has lost the sign. {m:(-1)^3} is negative.</li>
+        <li data-if="-24">That uses {m:4! =24}. The factorial is {m:(n-1)! =3! =6}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-1)^3*3!*1=-6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What do you differentiate to get the {m:(k+1)}th derivative in the step?</p>
+      <ul class="options">
+        <li data-correct>The assumed formula for the {m:k}th derivative, once</li>
+        <li data-why="That is the formula you want to reach. It is the target, so it cannot be used to start the step.">The formula for the {m:(k+1)}th derivative</li>
+        <li data-why="That would be the derivative of the original function, starting again from scratch. The step uses the assumption for the kth derivative so that only one more differentiation is needed.">The original function, {m:k+1} times from the start</li>
+      </ul>
+      <ol class="ladder"><li>What does the assumption give you?</li><li>How many more derivatives do you need?</li></ol>
+      <div class="solution"><p>The assumption is the {m:k}th derivative. One more differentiation gives the {m:(k+1)}th.</p></div>
+    </div>
+    <div class="q" data-answers="64" data-mode="value">
+      <p class="qtext">The {m:k}th derivative of {m:e^(2x)} is {m:2^k*e^(2x)}. Work out the number in front of {m:e^(2x)} in the 6th derivative. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:k=6}.</li><li>{m:2^6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:2*6}. The factor 2 appears once for every derivative, so it is {m:2^6}.</li>
+        <li data-if="32">That is {m:2^5}. The 6th derivative has {m:2^6}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^6=64}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Work out {m:(-1)^(k-1)*(-k)} when {m:k=6}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(-1)^5=-1}.</li><li>Multiply {m:-1} by {m:-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">That has lost a sign. {m:(-1)^5=-1} and {m:-6} are both negative, so the product is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:(-1)^5*(-6)=(-1)*(-6)=6}, which is {m:(-1)^6*6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the correct basis for {m:frac(d^n y, dx^n)=(x+n)e^x} with {m:y=x*e^x}?</p>
+      <ul class="options">
+        <li data-correct>{m:n=1}: the product rule gives {m:e^x+x*e^x=(x+1)e^x}, which is the formula with {m:n=1}</li>
+        <li data-why="The derivative of x e^x needs the product rule. e^x alone leaves out the term x e^x.">{m:n=1}: the derivative is {m:e^x}, which is {m:(x+1)e^x}</li>
+        <li data-why="The basis checks the first case, n = 1, by differentiating once. Assuming the formula for k is the second part of the proof, not the basis.">Assume that {m:frac(d^k y, dx^k)=(x+k)e^x}</li>
+      </ul>
+      <ol class="ladder"><li>The basis differentiates once.</li><li>Use the product rule for {m:x*e^x}.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(x*e^x)=1*e^x+x*e^x=(x+1)e^x}, which matches {m:(x+n)e^x} when {m:n=1}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Inequalities with sums and with brackets</h2>
+    <p>Two more kinds of inequality come up. In the first, a power of a bracket is compared with a straight line, as in {m:(1+x)^n>=1+n*x}. In the second, a sum is bounded above by a simple expression, as in {m:sum(r=1, n)frac(1, r^2)<=2-frac(1, n)}.</p>
+    <p>For the bracket, the step multiplies the assumption by {m:(1+x)}. That is only safe if {m:1+x} is positive, so the condition {m:x>-1} is used there, and nowhere else. For the sum, the step adds the next term to the bound, and then shows that the result is at most the new bound. That means proving a small inequality in {m:k} alone, and the way to do it is to work out the difference between the two sides.</p>
+    <div class="key">
+      <p><b>Key idea:</b> multiplying an inequality by a positive bracket keeps the sign, and a bound for a sum is carried on by adding the next term and then proving one small inequality about {m:k}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: Bernoulli&rsquo;s inequality</h3>
+      <p>Prove by induction that {m:(1+x)^n>=1+n*x} for all positive whole numbers {m:n}, when {m:x>-1}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the left side is {m:1+x} and the right side is {m:1+x}. They are equal, so the inequality holds (with equality).</li><li><b>Assumption.</b> Assume that {m:(1+x)^k>=1+k*x} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:(1+x)^(k+1)=(1+x)(1+x)^k}. Since {m:x>-1}, {m:1+x} is positive, so multiplying the assumption by {m:(1+x)} keeps the sign: {m:(1+x)(1+x)^k>=(1+x)(1+k*x)=1+(k+1)x+k*x^2}. Now {m:k*x^2>=0}, so {m:1+(k+1)x+k*x^2>=1+(k+1)x}. The chain {m:(1+x)^(k+1)>=1+(k+1)x+k*x^2>=1+(k+1)x} proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bound for a sum</h3>
+      <p>Prove by induction that {m:sum(r=1, n)frac(1, r^2)<=2-frac(1, n)} for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the left side is {m:frac(1, 1^2)=1} and the right side is {m:2-1=1}. So {m:1<=1} is true.</li><li><b>Assumption.</b> Assume that {m:sum(r=1, k)frac(1, r^2)<=2-frac(1, k)} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:sum(r=1, k+1)frac(1, r^2)=sum(r=1, k)frac(1, r^2)+frac(1, (k+1)^2)<=2-frac(1, k)+frac(1, (k+1)^2)}. The target is {m:2-frac(1, k+1)}, so it is enough to show that {m:frac(1, (k+1)^2)<=frac(1, k)-frac(1, k+1)}. The right side is {m:frac(1, k)-frac(1, k+1)=frac(1, k(k+1))}. Since {m:(k+1)^2>k(k+1)>0}, {m:frac(1, (k+1)^2)<frac(1, k(k+1))}. So {m:2-frac(1, k)+frac(1, (k+1)^2)<=2-frac(1, k)+frac(1, k(k+1))=2-frac(1, k+1)}.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The result is {m:3^n>=1+2n}, which is Bernoulli&rsquo;s inequality with {m:x=2}. Check the step with numbers, taking {m:k=3}.</p>
+      <ol class="steps"><li>The assumption says {m:3^3=}<span class="blank" data-answers="27">___</span> is at least {m:1+2*3=}<span class="blank" data-answers="7">___</span>.</li><li>Multiply both sides by 3: {m:3^4=}<span class="blank" data-answers="81">___</span> is at least {m:3*7=}<span class="blank" data-answers="21">___</span>.</li><li>The target is that {m:3^4} is at least {m:1+2*4=}<span class="blank" data-answers="9">___</span>, and {m:21>=9}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3^3=27}, {m:1+2*3=7}, {m:3^4=81}, {m:3*7=21} and {m:1+2*4=9}. In general {m:3*(1+2k)=3+6k>=1+2(k+1)=2k+3}, because {m:4k>=0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: inequalities with sums and with brackets</h2>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Work out {m:(1+x)^n-(1+n*x)} when {m:x=2} and {m:n=3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(1+2)^3=27}.</li><li>{m:1+3*2=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is {m:(1+x)^n=27} only. The question takes {m:1+n*x=7} away.</li>
+        <li data-if="7">That is {m:1+n*x} only. The question takes it away from {m:(1+x)^n=27}.</li>
+      </ul>
+      <div class="solution"><p>{m:27-7=20}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:(1+x)(1+k*x)=1+(k+1)x+c*x^2}. Work out {m:c} when {m:k=5}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:x^2} term comes from {m:x*k*x}.</li><li>It is {m:k*x^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:k+1}, the coefficient of {m:x}. The {m:x^2} term is {m:x*(k*x)=k*x^2}.</li>
+        <li data-if="1">That is the {m:x} from the first bracket only. It multiplies {m:k*x} from the second bracket.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+x)(1+5x)=1+5x+x+5x^2=1+6x+5x^2}, so {m:c=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the proof of {m:(1+x)^n>=1+n*x}, where is the condition {m:x>-1} used?</p>
+      <ul class="options">
+        <li data-correct>To multiply the assumption by {m:(1+x)} without turning the sign round, because {m:1+x>0}</li>
+        <li data-why="k x squared is not negative for any x, because x squared is not negative. The condition is used earlier, when multiplying.">To show that {m:k*x^2>=0}</li>
+        <li data-why="At n = 1 the two sides are equal for every x, so the basis needs no condition.">In the basis, to make the two sides equal</li>
+      </ul>
+      <ol class="ladder"><li>What happens to an inequality when you multiply by a negative number?</li><li>Which step multiplies by {m:(1+x)}?</li></ol>
+      <div class="solution"><p>If {m:1+x} were negative, multiplying would reverse the sign. The condition {m:x>-1} makes {m:1+x} positive.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the correct first line of the step for {m:(1+x)^(k+1)}?</p>
+      <ul class="options">
+        <li data-correct>{m:(1+x)^(k+1)=(1+x)(1+x)^k}</li>
+        <li data-why="(1+x)^(k+1) is the product of (1+x) and (1+x)^k. It is not a sum, and x^(k+1) is not part of it.">{m:(1+x)^(k+1)=(1+x)^k+x^(k+1)}</li>
+        <li data-why="1 + (k+1)x is the target on the right of the inequality, so it cannot be the starting line.">{m:(1+x)^(k+1)=1+(k+1)x}</li>
+      </ul>
+      <ol class="ladder"><li>One more power of {m:(1+x)} means one more factor.</li><li>Then replace {m:(1+x)^k} by the assumption.</li></ol>
+      <div class="solution"><p>{m:(1+x)^(k+1)=(1+x)*(1+x)^k}, and the assumption bounds {m:(1+x)^k} from below.</p></div>
+    </div>
+    <div class="q" data-answers="7/4" data-mode="value">
+      <p class="qtext">The bound for {m:sum(r=1, n)frac(1, r^2)} is {m:2-frac(1, n)}. Work out the bound when {m:n=4}. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>Put {m:n=4}: {m:2-frac(1, 4)}.</li><li>{m:2=frac(8, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">That is {m:frac(1, n)} only. The bound is 2 take away this fraction.</li>
+        <li data-if="3/2">That is the bound for {m:n=2}. Put {m:n=4} into {m:frac(1, n)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2-frac(1, 4)=frac(7, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/12" data-mode="value">
+      <p class="qtext">Work out {m:frac(1, k)-frac(1, k+1)} when {m:k=3}. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>The two fractions are {m:frac(1, 3)} and {m:frac(1, 4)}.</li><li>Use a common denominator of 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is {m:frac(1, 3-4)}. Subtract the fractions, using a common denominator: {m:frac(4, 12)-frac(3, 12)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 3)-frac(1, 4)=frac(4, 12)-frac(3, 12)=frac(1, 12)}. This is {m:frac(1, k(k+1))=frac(1, 12)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is {m:frac(1, (k+1)^2)<frac(1, k(k+1))}?</p>
+      <ul class="options">
+        <li data-correct>The bottom {m:(k+1)^2} is bigger than {m:k(k+1)}, and a bigger bottom gives a smaller fraction</li>
+        <li data-why="The bottom (k+1)^2 is bigger, not smaller. A smaller bottom would give a bigger fraction.">The bottom {m:(k+1)^2} is smaller than {m:k(k+1)}</li>
+        <li data-why="k + 1 and k are not equal. The two bottoms are different: (k+1)(k+1) and k(k+1), and only the first factors differ.">The two fractions are equal</li>
+      </ul>
+      <ol class="ladder"><li>Both bottoms have a factor {m:(k+1)}. Compare the other factors.</li><li>{m:k+1} against {m:k}.</li></ol>
+      <div class="solution"><p>{m:(k+1)(k+1)>k(k+1)} because {m:k+1>k}, and for positive numbers the bigger the bottom, the smaller the fraction.</p></div>
+    </div>
+    <div class="q" data-answers="1/16" data-mode="value">
+      <p class="qtext">Work out {m:(1+x)^4} when {m:x=-frac(1, 2)}. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>{m:1+x=frac(1, 2)}.</li><li>Raise {m:frac(1, 2)} to the power 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/8">That is {m:(frac(1, 2))^3}. The power is 4, so there are four factors of {m:frac(1, 2)}.</li>
+        <li data-if="1/2">That is {m:1+x} only. Raise it to the power 4.</li>
+      </ul>
+      <div class="solution"><p>{m:(frac(1, 2))^4=frac(1, 16)}. Check Bernoulli: {m:1+4x=-1}, and {m:frac(1, 16)>=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="11/36" data-mode="value">
+      <p class="qtext">Work out {m:2-frac(1, n)-sum(r=1, n)frac(1, r^2)} when {m:n=3}. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>The sum is {m:1+frac(1, 4)+frac(1, 9)}. Use a denominator of 36.</li><li>{m:2-frac(1, 3)=frac(5, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/3">That is the bound {m:2-frac(1, 3)} only. The question takes the sum away from it.</li>
+        <li data-if="49/36">That is the sum {m:1+frac(1, 4)+frac(1, 9)} only. The question takes it away from the bound.</li>
+      </ul>
+      <div class="solution"><p>The sum is {m:frac(36+9+4, 36)=frac(49, 36)}, the bound is {m:frac(5, 3)=frac(60, 36)}, and {m:frac(60, 36)-frac(49, 36)=frac(11, 36)}. This is positive, as the inequality says.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Spotting the pattern first, then proving it</h2>
+    <p>Sometimes a question does not give the result. It says &ldquo;find a formula for {m:u_n}, and prove it&rdquo;, or &ldquo;find an expression for the sum, and prove it by induction&rdquo;. Work in three stages.</p>
+    <ol class="steps">
+      <li><b>Calculate</b> the first four or five cases. Keep the answers in a form that shows the pattern: do not cancel a fraction to a form that hides the factorial or the power.</li>
+      <li><b>Conjecture.</b> Write down the formula that fits every case. A conjecture is a guess. It is <em>not</em> a proof, however many cases it fits.</li>
+      <li><b>Prove</b> the conjecture by induction, with the four parts.</li>
+    </ol>
+    <p>For a sequence defined by a rule such as {m:u_(n+1)=3u_n+2}, the step starts from the rule: write {m:u_(k+1)=3u_k+2}, replace {m:u_k} by the assumed formula, and simplify to the formula with {m:n=k+1}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> calculate, keep the pattern visible, conjecture a formula, then prove it by induction. The conjecture is only a conjecture until the proof is done.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum with factorials</h3>
+      <p>Let {m:S_n=sum(r=1, n)frac(r, (r+1)!)}. Find a formula for {m:S_n}, and prove it by induction.</p>
+      <ol class="steps"><li><b>Calculate.</b> {m:S_1=frac(1, 2)}, {m:S_2=frac(1, 2)+frac(2, 6)=frac(5, 6)}, {m:S_3=frac(5, 6)+frac(3, 24)=frac(23, 24)}, {m:S_4=frac(23, 24)+frac(4, 120)=frac(119, 120)}.</li><li><b>Conjecture.</b> The bottoms are {m:2!}, {m:3!}, {m:4!} and {m:5!}, that is {m:2, 6, 24, 120}, and each fraction is 1 take away one over the bottom: {m:frac(1, 2)=1-frac(1, 2)}, {m:frac(5, 6)=1-frac(1, 6)}, {m:frac(23, 24)=1-frac(1, 24)}, {m:frac(119, 120)=1-frac(1, 120)}. So {m:S_n=1-frac(1, (n+1)!)}.</li><li><b>Basis.</b> When {m:n=1}, {m:S_1=frac(1, 2)} and {m:1-frac(1, 2!)=frac(1, 2)}. They are equal.</li><li><b>Assumption.</b> Assume that {m:S_k=1-frac(1, (k+1)!)} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:S_(k+1)=S_k+frac(k+1, (k+2)!)=1-frac(1, (k+1)!)+frac(k+1, (k+2)!)}. Since {m:(k+2)! =(k+2)(k+1)!}, {m:frac(1, (k+1)!)=frac(k+2, (k+2)!)}. So {m:S_(k+1)=1-frac(k+2, (k+2)!)+frac(k+1, (k+2)!)=1-frac(1, (k+2)!)}. The target is {m:1-frac(1, ((k+1)+1)!)=1-frac(1, (k+2)!)}.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sequence from its rule</h3>
+      <p>{m:u_1=1} and {m:u_(n+1)=3u_n+2}. Find a formula for {m:u_n}, and prove it by induction.</p>
+      <ol class="steps"><li><b>Calculate.</b> {m:u_1=1}, {m:u_2=3*1+2=5}, {m:u_3=3*5+2=17}, {m:u_4=3*17+2=53}.</li><li><b>Conjecture.</b> Add 1 to each term: {m:2, 6, 18, 54}. Each is 3 times the one before, starting at 2, so {m:u_n+1=2*3^(n-1)}. So {m:u_n=2*3^(n-1)-1}.</li><li><b>Basis.</b> When {m:n=1} the formula gives {m:2*3^0-1=1}, which is {m:u_1}. It is true for {m:n=1}.</li><li><b>Assumption.</b> Assume that {m:u_k=2*3^(k-1)-1} for some positive whole number {m:k}.</li><li><b>Step.</b> Start from the rule: {m:u_(k+1)=3u_k+2=3(2*3^(k-1)-1)+2=2*3^k-3+2=2*3^k-1}. The target is {m:2*3^((k+1)-1)-1=2*3^k-1}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:u_1=1} and {m:u_(n+1)=u_n+2n+1}. Work out the first terms, guess the pattern, and check the step with numbers.</p>
+      <ol class="steps"><li>{m:u_2=1+(2*1+1)=}<span class="blank" data-answers="4">___</span>, {m:u_3=4+(2*2+1)=}<span class="blank" data-answers="9">___</span> and {m:u_4=9+(2*3+1)=}<span class="blank" data-answers="16">___</span>.</li><li>The terms {m:1, 4, 9, 16} are the squares, so the conjecture is {m:u_n=n^2}.</li><li>Take {m:k=4}. The assumption says {m:u_4=16}. The rule gives {m:u_5=16+(2*4+1)=}<span class="blank" data-answers="25">___</span>.</li><li>The formula for {m:n=5} says {m:5^2=}<span class="blank" data-answers="25">___</span>. They agree.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1+3=4}, {m:4+5=9}, {m:9+7=16}, {m:16+9=25} and {m:5^2=25}. In general {m:u_(k+1)=u_k+2k+1=k^2+2k+1=(k+1)^2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: spotting the pattern first</h2>
+    <div class="q" data-answers="5/6" data-mode="value">
+      <p class="qtext">{m:S_n=sum(r=1, n)frac(r, (r+1)!)}. Work out {m:S_2=frac(1, 2!)+frac(2, 3!)} as a fraction. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>{m:2! =2} and {m:3! =6}.</li><li>{m:frac(1, 2)+frac(2, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/6">That has {m:frac(2, 3)} for the second term, using {m:3} instead of {m:3! =6}. The bottom of the second term is the factorial.</li>
+        <li data-if="1/3">That is the second term {m:frac(2, 6)} only. The sum has two terms.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)+frac(2, 6)=frac(3, 6)+frac(2, 6)=frac(5, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">{m:u_1=4} and {m:u_(n+1)=2u_n-3}. Work out {m:u_4}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:u_2}, then {m:u_3}.</li><li>The terms are 4, 5, 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is {m:u_3}. Go one step further, to {m:u_4=2*7-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_2=2*4-3=5}, {m:u_3=2*5-3=7}, {m:u_4=2*7-3=11}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The terms {m:u_n+1} for {m:n=1, 2, 3, 4} are {m:2, 6, 18, 54}. Which conjecture for {m:u_n} fits?</p>
+      <ul class="options">
+        <li data-correct>{m:u_n=2*3^(n-1)-1}</li>
+        <li data-why="With 2*3^n - 1, n = 1 gives 5, but u_1 + 1 = 2 means u_1 = 1.">{m:u_n=2*3^n-1}</li>
+        <li data-why="2*3^(n-1) is the value of u_n + 1, not of u_n. The 1 has to be taken away.">{m:u_n=2*3^(n-1)}</li>
+      </ul>
+      <ol class="ladder"><li>The terms go up by a factor of 3 each time.</li><li>The first is 2, and {m:u_n} is one less than each.</li></ol>
+      <div class="solution"><p>{m:u_n+1=2*3^(n-1)}, so {m:u_n=2*3^(n-1)-1}. Check: {m:n=3} gives {m:2*9-1=17}.</p></div>
+    </div>
+    <div class="q" data-answers="161" data-mode="value">
+      <p class="qtext">{m:u_n=2*3^(n-1)-1}. Work out {m:u_5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:3^(5-1)=3^4=81}.</li><li>Double it, then take away 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="162">That is {m:2*81}. The formula also takes away 1.</li>
+        <li data-if="485">That is {m:2*3^5-1}. The power is {m:n-1=4}, not 5.</li>
+      </ul>
+      <div class="solution"><p>{m:2*81-1=161}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student works out {m:u_1} to {m:u_4}, sees a pattern that fits, and writes &ldquo;so the formula is proved&rdquo;. What is missing?</p>
+      <ul class="options">
+        <li data-correct>An induction proof: the pattern is only a conjecture, however many cases it fits</li>
+        <li data-why="Four cases is not enough, and neither are forty. Only a proof covers every n.">Nothing: four cases is enough</li>
+        <li data-why="No number of extra cases turns a pattern into a proof. A pattern can fit many cases and fail later.">Five more cases, to be sure</li>
+      </ul>
+      <ol class="ladder"><li>Can a list of cases cover every {m:n}?</li><li>What method covers every {m:n}?</li></ol>
+      <div class="solution"><p>A pattern in a few cases is a conjecture. Induction turns it into a proof for every {m:n}.</p></div>
+    </div>
+    <div class="q" data-answers="53" data-mode="value">
+      <p class="qtext">In the step, {m:u_(k+1)=3u_k+2=3(2*3^(k-1)-1)+2}. Work out this when {m:k=3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:3^(k-1)=3^2=9}, so {m:2*9-1=17}.</li><li>Then {m:3*17+2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="51">That is {m:3*17}. The rule also adds 2.</li>
+      </ul>
+      <div class="solution"><p>{m:3*17+2=53}. This is {m:2*3^3-1=53}, the formula for {m:n=4}.</p></div>
+    </div>
+    <div class="q" data-answers="119/120" data-mode="value">
+      <p class="qtext">{m:S_n=1-frac(1, (n+1)!)}. Work out {m:S_4}. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>{m:(4+1)! =5! =120}.</li><li>{m:1-frac(1, 120)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/120">That is {m:frac(1, 5!)} only. The formula takes it away from 1.</li>
+        <li data-if="23/24">That is {m:S_3=1-frac(1, 4!)}. Put {m:n=4}, so the factorial is {m:5!}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-frac(1, 120)=frac(119, 120)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To prove {m:u_n=2*3^(n-1)-1} for the rule {m:u_(n+1)=3u_n+2}, which is the correct start of the step?</p>
+      <ul class="options">
+        <li data-correct>{m:u_(k+1)=3u_k+2}, then replace {m:u_k} by the assumed formula</li>
+        <li data-why="That starts from the answer you want to reach. A proof starts from what you know, which is the rule, and arrives at the formula.">{m:u_(k+1)=2*3^k-1}, then show it equals {m:3u_k+2}</li>
+        <li data-why="The rule is u(k+1) = 3u(k) + 2. It does not add 2 to u(k) on its own.">{m:u_(k+1)=u_k+2}, then replace {m:u_k}</li>
+      </ul>
+      <ol class="ladder"><li>What do you know about {m:u_(k+1)}?</li><li>It is the rule.</li></ol>
+      <div class="solution"><p>The rule gives {m:u_(k+1)} from {m:u_k}. Use it, replace {m:u_k} by the assumption, and simplify.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">{m:u_1=1} and {m:u_(n+1)=u_n+2n+1}. Work out {m:u_6}. Type only the number.</p>
+      <ol class="ladder"><li>The terms start 1, 4, 9, 16.</li><li>{m:u_5=16+9=25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is {m:u_5}. Go one step further: {m:u_6=25+(2*5+1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_6=25+11=36}, which is {m:6^2}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Writing a proof, and spotting a bad one</h2>
+    <p>A full answer to an inequality question has the same four parts, and the first and last carry a detail that is easy to lose: say where the claim starts. The basis is at the starting value. The step may use that {m:k} is at least the starting value. The conclusion says &ldquo;for all whole numbers {m:n} from the starting value onwards&rdquo;.</p>
+    <p>Typical faults in a bad proof are a basis at the wrong value, a step that works only for some {m:k}, subtracting inequalities, multiplying by a negative number, and assuming what is to be proved. A good check is to try the step with the smallest allowed {m:k}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> write the starting value in the basis and in the conclusion, use {m:k>=} that value in the step, and check that every line of the chain is true for the smallest {m:k}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full proof that starts at 7</h3>
+      <p>Prove by induction that {m:n!>3^n} for all whole numbers {m:n>=7}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=7} the left side is {m:7! =5040} and the right side is {m:3^7=2187}. So {m:5040>2187} is true.</li><li><b>Assumption.</b> Assume that {m:k!>3^k} for some whole number {m:k>=7}.</li><li><b>Step.</b> {m:(k+1)! =(k+1)*k!}, and the assumption gives {m:(k+1)*k!>(k+1)*3^k}. Since {m:k>=7}, {m:k+1>=8>3}, so {m:(k+1)*3^k>3*3^k=3^(k+1)}. So {m:(k+1)!>(k+1)3^k} and {m:(k+1)3^k>3^(k+1)}, which proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=7}, and if it is true for {m:n=k} (with {m:k>=7}) then it is true for {m:n=k+1}. So it is true for all whole numbers {m:n>=7}, by induction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a proof that breaks</h3>
+      <p>A student claims that {m:2^n>n^2} for all positive whole numbers {m:n}, and writes: &ldquo;Basis: {m:n=1}, {m:2>1}. Step: {m:2^(k+1)=2*2^k>2k^2>=(k+1)^2}. So it is true for all {m:n}.&rdquo; Find the error.</p>
+      <ol class="steps"><li>The claim is false: {m:n=2} gives {m:4>4}, which is not true. So there must be a mistake.</li><li>The basis and the first part of the chain are fine. The last sign, {m:2k^2>=(k+1)^2}, is the problem.</li><li>Test it with small {m:k}: when {m:k=1}, {m:2>=4} is false. When {m:k=2}, {m:8>=9} is false. It first holds at {m:k=3}, where {m:18>=16}.</li><li>So the step is only valid for {m:k>=3}. The chain cannot carry the result from {m:n=1} to {m:n=2}, so the proof from {m:n=1} fails.</li></ol>
+      <p>The repair is to start the proof at a value where the claim is true and where the step is valid for every {m:k} from there. That value is 5.</p>
+    </div>
+    <div class="key">
+      <p><b>Warning: never skip or rush the check at the start.</b> The step on its own proves nothing. It says only &ldquo;if the result is true for one case, then it is true for the next&rdquo;. If the first case is false, a working step proves nothing at all, and the claim can be false for every {m:n}. Always put the starting value into both sides, and write down both numbers.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a proof that breaks at the base case</h3>
+      <p>A student claims that {m:2+4+"..."+2n=n^2+n+1} for all positive whole numbers {m:n}, and writes: &ldquo;Assume it is true for {m:n=k}. Then adding the next term, {m:2(k+1)}, gives {m:k^2+k+1+2(k+1)=k^2+3k+3=(k+1)^2+(k+1)+1}. So the step works, and the result is true for all {m:n}.&rdquo; Find the error.</p>
+      <ol class="steps"><li>The step is correct: {m:(k+1)^2+(k+1)+1=k^2+2k+1+k+1+1=k^2+3k+3}.</li><li>The student never checked the basis. When {m:n=1} the left side is {m:2} and the right side is {m:1^2+1+1=3}. They are not equal, so the claim is false for {m:n=1}.</li><li>The step only carries a true case on to the next one. With no true first case, nothing is carried, and the claim is false for every {m:n}: the true sum is {m:n^2+n}, and the claim is always 1 too big.</li></ol>
+      <p>A correct proof of {m:2+4+"..."+2n=n(n+1)} has a true basis, {m:2=1*2}. A complete proof says: true for {m:n=1}, and if true for {m:n=k} then true for {m:n=k+1}, so true for all positive whole numbers {m:n}, by induction.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The result is {m:n!>3^n} for {m:n>=7}. Check the step with numbers, taking {m:k=7}. You are given {m:7! =5040}.</p>
+      <ol class="steps"><li>The assumption says that 5040 is greater than {m:3^7=}<span class="blank" data-answers="2187">___</span>.</li><li>Then {m:8! =8*5040=}<span class="blank" data-answers="40320">___</span>.</li><li>Also {m:8*3^7=8*2187=}<span class="blank" data-answers="17496">___</span>, and this is at least {m:3*3^7=3*2187=}<span class="blank" data-answers="6561">___</span>, which is {m:3^8}.</li><li>So {m:40320>17496>6561}, and the result holds for {m:n=8}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3^7=2187}, {m:8*5040=40320}, {m:8*2187=17496} and {m:3*2187=6561}. In general {m:(k+1)! =(k+1)k!>(k+1)3^k}, which is at least {m:3*3^k=3^(k+1)}, because {m:k+1>=3}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: writing a proof, and spotting a bad one</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:n!>3^n} is false for {m:n=1} to {m:n=6}. Type the smallest positive whole number {m:n} for which it is true. You are given {m:6! =720} and {m:3^6=729}.</p>
+      <ol class="ladder"><li>Check {m:n=6}: {m:720>729}?</li><li>Try {m:n=7}: {m:5040>2187}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">At {m:n=6} the two sides are {m:720} and {m:729}, and {m:720>729} is false.</li>
+        <li data-if="4">That is where {m:n!>2^n} starts. For {m:3^n} the claim starts later: at {m:n=4}, {m:24>81} is false.</li>
+      </ul>
+      <div class="solution"><p>{m:6! =720<729=3^6}, so {m:n=6} fails. {m:7! =5040>2187=3^7}, so the claim starts at {m:n=7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the complete conclusion for {m:n!>3^n}?</p>
+      <ul class="options">
+        <li data-correct>It is true for {m:n=7}, and if true for {m:n=k} (with {m:k>=7}) then true for {m:n=k+1}. So it is true for all whole numbers {m:n>=7}, by induction</li>
+        <li data-why="It is false for n = 1 to 6, so the conclusion must say from 7 onwards.">It is true for all positive whole numbers {m:n}, by induction</li>
+        <li data-why="The conclusion has to say what the proof covers, which is every whole number from 7 on, not only n = 7.">It is true when {m:n=7}</li>
+      </ul>
+      <ol class="ladder"><li>Which values did the basis and the step reach?</li><li>The step is valid for {m:k>=7}.</li></ol>
+      <div class="solution"><p>The proof covers every whole number from 7 onwards, and the conclusion should say so.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the step for {m:n!>3^n}, why is {m:(k+1)*3^k>3*3^k}?</p>
+      <ul class="options">
+        <li data-correct>Because {m:k>=7}, so {m:k+1>=8}, which is bigger than 3</li>
+        <li data-why="k + 1 is not 3 for any allowed k, because k is at least 7. It is bigger than 3, which is what is needed.">Because {m:k+1=3}</li>
+        <li data-why="3^k is the same on both sides. What matters is that k + 1 is bigger than 3, which is true because k is at least 7.">Because {m:3^k>k!}</li>
+      </ul>
+      <ol class="ladder"><li>Both sides have the factor {m:3^k}.</li><li>Compare {m:k+1} with 3.</li></ol>
+      <div class="solution"><p>The factor {m:3^k} is positive and the same on both sides, and {m:k+1>=8>3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The student in the example writes {m:2k^2>=(k+1)^2}, &ldquo;true for all {m:k}&rdquo;, to prove {m:2^n>n^2} for all {m:n>=1}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>It is false for {m:k=1} and {m:k=2}, because {m:2<4} and {m:8<9}. It needs {m:k>=3}</li>
+        <li data-why="The claim that 2^n is greater than n^2 is not true for every positive whole number n. For n = 2 both sides are 4. So the student has proved something false, and the error is in the step.">Nothing: {m:2^n>n^2} is true for all {m:n>=1}</li>
+        <li data-why="2 times 2^k is 2^(k+1), so the first step is right. The error is in the last sign of the chain.">The first step is wrong, because {m:2^(k+1)} is not {m:2*2^k}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:k=1} and {m:k=2} in {m:2k^2>=(k+1)^2}.</li><li>Is {m:8>=9} true?</li></ol>
+      <div class="solution"><p>{m:2*1^2=2<4=2^2} and {m:2*2^2=8<9=3^2}. The sign {m:>=} first holds at {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Work out {m:2k^2-(k+1)^2} when {m:k=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2*2^2=8}.</li><li>{m:(2+1)^2=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That has the wrong sign. {m:8} is less than {m:9}, so {m:8-9} is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:8-9=-1}. This is negative, so {m:2k^2>=(k+1)^2} fails for {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Type the smallest positive whole number {m:k} for which {m:2k^2>=(k+1)^2} is true.</p>
+      <ol class="ladder"><li>Try {m:k=1}, then {m:k=2}.</li><li>Then {m:k=3}: {m:18} and {m:16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">At {m:k=2} the two sides are {m:8} and {m:9}, and {m:8>=9} is false.</li>
+        <li data-if="1">At {m:k=1} the two sides are {m:2} and {m:4}, and {m:2>=4} is false.</li>
+      </ul>
+      <div class="solution"><p>{m:k=1}: {m:2>=4} false. {m:k=2}: {m:8>=9} false. {m:k=3}: {m:18>=16} true.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student writes: &ldquo;{m:k!>3^k} and {m:k+1>3}, so multiplying, {m:(k+1)*k!>3*3^k}.&rdquo; Is this allowed?</p>
+      <ul class="options">
+        <li data-correct>Yes: you may multiply two inequalities between positive numbers, here {m:k+1>3} and {m:k!>3^k}</li>
+        <li data-why="Multiplying two inequalities of positive numbers is allowed. What is not allowed is subtracting them, or multiplying by a negative number.">No: inequalities can never be multiplied</li>
+        <li data-why="3^k and k! are positive, so the multiplication is fine. The sign of an inequality only turns round when you multiply by a negative number.">No: the sign must be turned round</li>
+      </ul>
+      <ol class="ladder"><li>Are all four numbers positive?</li><li>Multiplying {m:a>b>0} and {m:c>d>0} gives {m:ac>bd}.</li></ol>
+      <div class="solution"><p>{m:k+1>3>0} and {m:k!>3^k>0}, so {m:(k+1)*k!>3*3^k}. This is allowed.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:n} from 1 to 10 is {m:2^n>n^2} true? Type only the number.</p>
+      <ol class="ladder"><li>It is true for {m:n=1}, false for {m:n=2, 3, 4}.</li><li>It is true for every {m:n} from 5 to 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That counts {m:n=5} to {m:n=10} only. {m:n=1} also works: {m:2>1}.</li>
+        <li data-if="10">The claim is false for {m:n=2, 3, 4}, so not all ten work.</li>
+      </ul>
+      <div class="solution"><p>{m:n=1} works, {m:n=2, 3, 4} do not, and {m:n=5, 6, 7, 8, 9, 10} do: {m:1+6=7}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A student claims that {m:2+4+"..."+2n=n^2+n+1}. Work out the right side minus the left side when {m:n=1}. Type only the number.</p>
+      <ol class="ladder"><li>The left side at {m:n=1} is just the first term, 2.</li><li>The right side is {m:1^2+1+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the right side only. The question takes the left side, 2, away from it.</li>
+        <li data-if="2">That is the left side only. The question takes it away from the right side, 3.</li>
+      </ul>
+      <div class="solution"><p>{m:1^2+1+1-2=3-2=1}. The two sides are not equal, so the claim fails at {m:n=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student proves that {m:2+4+"..."+2n=n^2+n+1} is true if it is true for {m:n=k}, and concludes that it is true for all {m:n}. Why is the &ldquo;proof&rdquo; wrong?</p>
+      <ul class="options">
+        <li data-correct>The basis fails: when {m:n=1} the left side is 2 and the right side is 3, so the claim is false, and a working step cannot rescue it</li>
+        <li data-why="The step is correct: adding 2(k+1) to k^2 + k + 1 gives (k+1)^2 + (k+1) + 1. The fault is that the first case is false.">The step is wrong, because adding {m:2(k+1)} does not give the formula for {m:k+1}</li>
+        <li data-why="A working step proves nothing without a true first case. Here n = 1 gives 2 on one side and 3 on the other.">Nothing: if the step works, the result is proved</li>
+      </ul>
+      <ol class="ladder"><li>Check the first case, {m:n=1}, on both sides.</li><li>Is the step enough on its own?</li></ol>
+      <div class="solution"><p>The step is fine, but {m:n=1} gives {m:2} and {m:3}. Without a true basis the chain of cases never starts.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the result back to the unknown</h2>
+    <p>So far you were given a result and proved it. You can also go the other way. You know that a result is true, and you find an unknown number in it, or the value from which it starts, or the rule that a formula came from.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the statement to the proof. Basis, assumption, step, conclusion.</p><p>{m:P(N)} and {m:P(k)=>P(k+1)} for {m:k>=N}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the result to the unknown. Put in {m:n=1}, or try values of {m:n} in turn, and read off the unknown or the first case that works.</p><p>The smallest {m:N} with {m:P(N)} true.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown number in a result</h3>
+      <p>{m:sum(r=1, n)r*r! =(n+1)!-c} is true for every positive whole number {m:n}. Find {m:c}.</p>
+      <ol class="steps"><li>Put {m:n=1}. The left side is {m:1*1! =1}. The right side is {m:2!-c=2-c}.</li><li>So {m:2-c=1}, which gives {m:c=1}.</li></ol>
+      <p>Check with {m:n=2}: the left side is {m:1+2*2=5}, and {m:3!-1=5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the proof starts</h3>
+      <p>{m:n!>4^n} is true from some value on. Find the smallest {m:N} such that it is true for every whole number {m:n>=N}.</p>
+      <ol class="steps"><li>Try values. {m:7! =5040} and {m:4^7=16384}, so {m:n=7} fails. {m:8! =40320} and {m:4^8=65536}, so {m:n=8} fails.</li><li>{m:9! =362880} and {m:4^9=262144}, so {m:n=9} works.</li><li>From then on the step works: {m:(k+1)! =(k+1)k!>(k+1)4^k}, which is bigger than {m:4*4^k=4^(k+1)}, when {m:k+1>4}, which is true for {m:k>=9}.</li></ol>
+      <p>So {m:N=9}, and the basis of the proof is {m:n=9}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the unknown in a derivative</h3>
+      <p>{m:y=e^(a*x)}, where {m:a>0}, has third derivative {m:27e^(a*x)}. Find {m:a}.</p>
+      <ol class="steps"><li>The {m:n}th derivative of {m:e^(a*x)} is {m:a^n*e^(a*x)}, as lesson 3 shows for {m:a=2}.</li><li>For {m:n=3} this is {m:a^3*e^(a*x)}, so {m:a^3=27}.</li></ol>
+      <p>So {m:a=3}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">{m:2^n>n^3} is true for {m:n=1}, false for {m:n=2} to {m:n=9}, and true for every {m:n>=10}. Type the smallest {m:N} such that it is true for every whole number {m:n>=N}.</p>
+      <ol class="ladder"><li>{m:n=1} is true, but the chain from {m:n=1} breaks at {m:n=2}.</li><li>Check {m:n=9}: {m:512>729}? Then {m:n=10}: {m:1024>1000}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">At {m:n=9} the two sides are {m:512} and {m:729}, and {m:512>729} is false.</li>
+        <li data-if="1">It is true at {m:n=1}, but not at {m:n=2}, so it is not true for every {m:n>=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^9=512<729=9^3}, so {m:n=9} fails. {m:2^10=1024>1000=10^3}, so {m:N=10}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:y=e^(a*x)} with {m:a>0} has 4th derivative {m:81e^(a*x)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>The 4th derivative is {m:a^4*e^(a*x)}.</li><li>So {m:a^4=81}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20.25">That is {m:frac(81, 4)}. The power is {m:a^4}, so find the number whose fourth power is 81.</li>
+      </ul>
+      <div class="solution"><p>{m:a^4=81} gives {m:a=3}, since {m:3^4=81}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)frac(r, (r+1)!)=1-frac(1, (n+a)!)} is true for every positive whole number {m:n}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=1}. The left side is {m:frac(1, 2)}.</li><li>So {m:frac(1, (1+a)!)=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That gives {m:(1+a)! =3! =6}. It should be {m:(1+a)! =2}, so {m:1+a=2}.</li>
+        <li data-if="0">That gives {m:(1+a)! =1! =1}, and {m:1-1=0}, not {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-frac(1, (1+a)!)=frac(1, 2)} gives {m:(1+a)! =2}, so {m:1+a=2} and {m:a=1}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">{m:u_n=4^(n-1)+1}. It follows the rule {m:u_(n+1)=4u_n+c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_(n+1)=4^n+1}.</li><li>{m:4u_n=4*4^(n-1)+4=4^n+4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That has lost the sign. {m:4u_n=4^n+4} is bigger than {m:u_(n+1)=4^n+1} by 3, so {m:c} is {m:-3}.</li>
+        <li data-if="1">That is the constant in the formula for {m:u_n}. The rule needs {m:u_(n+1)-4u_n}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_(n+1)-4u_n=(4^n+1)-(4^n+4)=-3}. Check: {m:u_1=2} and {m:u_2=5=4*2-3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can you not find the starting value {m:N} of {m:n!>4^n} from the step alone?</p>
+      <ul class="options">
+        <li data-correct>The step only says that a true case leads to the next. The first true case, the basis, has to be found by trying values</li>
+        <li data-why="The step works for every k with k + 1 greater than 4, which includes k = 5 and k = 6, but those cases are false. The step cannot make a false case true.">Because the step only works for {m:k=9}</li>
+        <li data-why="The step is needed to carry the result on. It is the basis that decides where the chain starts.">Because the step is not needed in an inequality</li>
+      </ul>
+      <ol class="ladder"><li>What does the step say about a case that is false?</li><li>Where does the chain of true cases begin?</li></ol>
+      <div class="solution"><p>The step proves &ldquo;if {m:P(k)} is true then {m:P(k+1)} is true&rdquo;. It does not say which {m:P(k)} are true. You find the first true one by trying values.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:n!>5^n} is false for {m:n=1} to {m:n=11}, and true for every {m:n>=12}. You are given {m:11! =39916800} and {m:5^11=48828125}. Type the smallest {m:N} such that it is true for every whole number {m:n>=N}.</p>
+      <ol class="ladder"><li>Compare {m:11!} with {m:5^11}.</li><li>Then {m:12! =12*11! =479001600} and {m:5^12=244140625}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">At {m:n=11} the two sides are {m:39916800} and {m:48828125}, and the first is smaller, so {m:n=11} fails.</li>
+        <li data-if="5">That is where {m:k+1>5} starts to be useful, but the claim is false at {m:n=5}: {m:120>3125} is false.</li>
+      </ul>
+      <div class="solution"><p>{m:11! =39916800<48828125=5^11}, so {m:n=11} fails. {m:12! =479001600>244140625=5^12}, so {m:N=12}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> &ldquo;{m:2^n>n^2} is true for {m:n=1}, because {m:2>1}. So I will start my induction at {m:n=1}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The result is false for {m:n=2, 3, 4}, so a true case at {m:n=1} cannot carry on. The proof has to start at {m:n=5}</li>
+        <li data-why="A true basis is needed, but it is not enough. The step has to carry the result from each case to the next, and from n = 1 to n = 2 it cannot, because the claim is false at n = 2.">Nothing: {m:n=1} is true, so it is a good basis</li>
+        <li data-why="2 is greater than 1, which is true, so the basis check is correct. The problem is that the claim fails at n = 2, 3 and 4.">{m:2>1} is false, so the basis fails</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:n=2} in {m:2^n>n^2}.</li><li>Does the chain from {m:n=1} reach {m:n=5}?</li></ol>
+      <div class="solution"><p>{m:n=2} gives {m:4>4}, which is false. The claim holds from {m:n=5}, so the proof must start there.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:2^(k+1)=2*2^k>2k^2>(k+1)^2}, so the step is done.&rdquo; He gives no reason for the last sign. What is missing?</p>
+      <ul class="options">
+        <li data-correct>A reason why {m:2k^2>(k+1)^2}, which holds only for {m:k>=3}, and is true here because {m:k>=5}</li>
+        <li data-why="2k^2 is not always greater than (k+1)^2. For k = 1 and 2 it is smaller, so the sign needs a reason.">Nothing: {m:2k^2>(k+1)^2} is true for every {m:k}</li>
+        <li data-why="2^(k+1) is 2 times 2^k, so the first step is correct. The missing part is the reason for the last sign.">The first step is wrong, because {m:2^(k+1)} is not {m:2*2^k}</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:2k^2>(k+1)^2} with {m:k=2}.</li><li>What do you know about {m:k} in this proof?</li></ol>
+      <div class="solution"><p>{m:2k^2-(k+1)^2=(k-1)^2-2}, which is positive when {m:k>=3}. The proof needs to say this, using {m:k>=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> &ldquo;{m:(k+1)!>(k+1)2^k=2^(k+1)}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:(k+1)*2^k} is not equal to {m:2^(k+1)}. It is greater than {m:2*2^k=2^(k+1)}, because {m:k+1>2}</li>
+        <li data-why="Try k = 4: 5 times 16 is 80, but 2^5 is 32. They are not equal.">Nothing: it is correct</li>
+        <li data-why="(k+1)! = (k+1) k! is correct, and k! greater than 2^k is the assumption. The error is the equals sign at the end.">{m:(k+1)!} is not {m:(k+1)*k!}</li>
+      </ul>
+      <ol class="ladder"><li>Test with {m:k=4}.</li><li>Compare {m:(k+1)} with 2.</li></ol>
+      <div class="solution"><p>With {m:k=4}: {m:5*16=80} and {m:2^5=32}. The chain needs {m:>} in place of {m:=}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> &ldquo;In the step for {m:sum(r=1, n)r*r!} the next term is {m:(k+1)!}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The term is {m:r*r!}, so with {m:r=k+1} the next term is {m:(k+1)(k+1)!}</li>
+        <li data-why="The term is r times r factorial, not r factorial. Put r = k + 1 in the whole of it.">Nothing: the terms are the factorials</li>
+        <li data-why="The next term has r = k + 1 in both places. With k, it would be the term already in the sum.">The next term is {m:k*(k+1)!}</li>
+      </ul>
+      <ol class="ladder"><li>What is the {m:r}th term?</li><li>Put {m:r=k+1}.</li></ol>
+      <div class="solution"><p>The {m:r}th term is {m:r*r!}. With {m:r=k+1}, it is {m:(k+1)(k+1)!}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> &ldquo;{m:frac(d, dx)((x+k)e^x)=e^x}, since the derivative of {m:x+k} is 1.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He forgot the product rule. The derivative is {m:1*e^x+(x+k)e^x=(x+k+1)e^x}</li>
+        <li data-why="The derivative of x + k is 1, which is correct. The problem is that e^x is also differentiated, and the product rule keeps both parts.">The derivative of {m:x+k} is not 1</li>
+        <li data-why="The derivative of e^x is e^x, not 0, and it multiplies (x + k) in the product rule.">The derivative of {m:e^x} is 0</li>
+      </ul>
+      <ol class="ladder"><li>The expression is a product of two functions.</li><li>Which rule differentiates a product?</li></ol>
+      <div class="solution"><p>Product rule: {m:frac(d, dx)(u*v)=u'v+u*v'}, with {m:u=x+k} and {m:v=e^x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> &ldquo;{m:u_n=2*3^(n-1)-1} is correct for {m:n=1, 2, 3, 4}, so it is proved.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Checking some cases is not a proof. She needs an induction proof, with a step, to cover every {m:n}</li>
+        <li data-why="Four cases agree, but a formula can fit many cases and fail later. Only a proof covers every n.">Nothing: four cases is enough</li>
+        <li data-why="More cases would still not be a proof. A proof for every n needs the step.">She should check ten cases instead</li>
+      </ul>
+      <ol class="ladder"><li>Does a list of cases cover every {m:n}?</li><li>What does the step add?</li></ol>
+      <div class="solution"><p>The cases are the basis and some examples. Only the step shows that each case makes the next one true.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gus says:</b> &ldquo;{m:(1+x)^k>=1+k*x}, so multiplying both sides by {m:(1+x)}, the sign stays, for any {m:x}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Multiplying keeps the sign only if {m:1+x} is positive, that is {m:x>-1}. If {m:1+x} is negative, the sign turns round</li>
+        <li data-why="Multiplying by a positive number keeps the sign. The problem is that 1 + x can be negative if x is less than -1.">Nothing: multiplying never changes the sign</li>
+        <li data-why="Dividing would have the same problem, and it is not what the step needs. The step multiplies, and needs 1 + x to be positive.">He should divide both sides by {m:(1+x)}</li>
+      </ul>
+      <ol class="ladder"><li>What happens when you multiply an inequality by a negative number?</li><li>Is {m:1+x} always positive?</li></ol>
+      <div class="solution"><p>For example {m:3>2}, but multiplying by {m:-1} gives {m:-3<-2}. The condition {m:x>-1} makes {m:1+x>0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:n!>2^n} is true from {m:n=4} on, and false for {m:n=1, 2, 3}. For how many whole numbers {m:n} from 1 to 8 is it true? Type only the number.</p>
+      <ol class="ladder"><li>List the values from 4 to 8.</li><li>They are {m:4, 5, 6, 7, 8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:8-4}. Both 4 and 8 are included, so count again.</li>
+        <li data-if="8">The claim is false for {m:n=1, 2, 3}, so not all eight work.</li>
+      </ul>
+      <div class="solution"><p>The values {m:4, 5, 6, 7, 8} work, which is {m:8-4+1=5}.</p></div>
+    </div>
+    <div class="q" data-answers="232" data-mode="value">
+      <p class="qtext">Work out {m:3^n-(2n+1)} when {m:n=5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:3^5=243}.</li><li>{m:2*5+1=11}.</li></ol>
+      <ul class="wrong">
+        <li data-if="243">That is {m:3^5} only. The question takes {m:2n+1=11} away.</li>
+        <li data-if="11">That is {m:2n+1} only. The question takes it away from {m:3^5=243}.</li>
+      </ul>
+      <div class="solution"><p>{m:243-11=232}.</p></div>
+    </div>
+    <div class="q" data-answers="81" data-mode="value">
+      <p class="qtext">The {m:n}th derivative of {m:e^(3x)} is {m:3^n*e^(3x)}. Work out the number in front of {m:e^(3x)} in the 4th derivative. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=4}.</li><li>{m:3^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:3*4}. The factor 3 appears once for each derivative, so it is {m:3^4}.</li>
+        <li data-if="64">That is {m:4^3}. The 3 is the base and the 4 is the power.</li>
+      </ul>
+      <div class="solution"><p>{m:3^4=81}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">The {m:n}th derivative of {m:ln x} is {m:(-1)^(n-1)(n-1)!*x^(-n)}. Work out the 5th derivative when {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(-1)^4=1}.</li><li>{m:(5-1)! =4!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That is {m:5!}. The factorial is {m:(n-1)! =4! =24}.</li>
+        <li data-if="-24">That has the wrong sign. {m:(-1)^4} is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:(-1)^4*4!*1=24}.</p></div>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">{m:u_1=2} and {m:u_(n+1)=2u_n+1}. Work out {m:u_4}. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_2=5}.</li><li>{m:u_3=2*5+1=11}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is {m:u_3}. Go one step further: {m:u_4=2*11+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_2=5}, {m:u_3=11}, {m:u_4=2*11+1=23}.</p></div>
+    </div>
+    <div class="q" data-answers="95" data-mode="value">
+      <p class="qtext">The sequence in the previous question has {m:u_n=3*2^(n-1)-1}. Work out {m:u_6} from the formula. Type only the number.</p>
+      <ol class="ladder"><li>{m:2^(6-1)=2^5=32}.</li><li>Multiply by 3, then take away 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="96">That is {m:3*32}. The formula also takes away 1.</li>
+        <li data-if="191">That is {m:3*2^6-1}. The power is {m:n-1=5}, not 6.</li>
+      </ul>
+      <div class="solution"><p>{m:3*32-1=95}. Check the rule: {m:u_5=3*16-1=47} and {m:2*47+1=95}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these results needs a basis other than {m:n=1}?</p>
+      <ul class="options">
+        <li data-correct>{m:n!>2^n}, which is false for {m:n=1, 2, 3}</li>
+        <li data-why="This sum is true from n = 1: 1 times 1! is 1, and 2! - 1 is 1. The basis is n = 1.">{m:sum(r=1, n)r*r! =(n+1)!-1}</li>
+        <li data-why="The derivative of x^n is n x^(n-1) for every positive whole number n, starting at 1.">{m:frac(d, dx)(x^n)=n*x^(n-1)}</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:n=1} in each.</li><li>Which is false there?</li></ol>
+      <div class="solution"><p>{m:1! =1>2=2^1} is false, so the factorial inequality cannot start at 1. The other two are true from {m:n=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the step for an inequality, after replacing the {m:k} case by the assumption, what must you still show?</p>
+      <ul class="options">
+        <li data-correct>That the result is at least the target for {m:k+1}, using what you know about {m:k}</li>
+        <li data-why="The assumption is assumed, not proved, in the step. What the step has to show is the next case.">That the assumption is true</li>
+        <li data-why="The basis is checked once, at the start. The step carries the result on from k to k + 1.">That the basis holds again</li>
+      </ul>
+      <ol class="ladder"><li>What is the step trying to reach?</li><li>The target is the statement for {m:k+1}.</li></ol>
+      <div class="solution"><p>After the assumption has been used, a small inequality in {m:k} remains. Showing it gives the target for {m:k+1}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">Work out {m:(2-frac(1, n))-sum(r=1, n)frac(1, r^2)} when {m:n=2}. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>{m:2-frac(1, 2)=frac(3, 2)}.</li><li>The sum is {m:1+frac(1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2">That is the bound {m:2-frac(1, 2)} only. The question takes the sum away from it.</li>
+        <li data-if="5/4">That is the sum {m:1+frac(1, 4)} only. The question takes it away from the bound.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3, 2)-frac(5, 4)=frac(6, 4)-frac(5, 4)=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Work out {m:frac((k+1)!, k!)} when {m:k=9}. Type only the number.</p>
+      <ol class="ladder"><li>{m:(k+1)! =(k+1)*k!}.</li><li>Cancel {m:k!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:k}. The quotient is {m:k+1=10}.</li>
+        <li data-if="1">That cancels everything. {m:(k+1)! =(k+1)*k!}, so one factor, {m:k+1}, is left.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(10!, 9!)=10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A proof shows that {m:P(5)} is true and that {m:P(k)} gives {m:P(k+1)} for every {m:k>=5}. Which of these does it prove?</p>
+      <ul class="options">
+        <li data-correct>{m:P(5)}, {m:P(6)} and {m:P(100)}, but not {m:P(4)}</li>
+        <li data-why="The chain starts at 5 and goes up. It says nothing about P(4), which is before the start.">{m:P(4)}, {m:P(5)} and {m:P(6)}</li>
+        <li data-why="The step carries the result up from 5, so it also proves P(6), P(7) and so on, not only P(5).">{m:P(5)} only</li>
+      </ul>
+      <ol class="ladder"><li>The chain starts at the basis.</li><li>It carries on upwards, never downwards.</li></ol>
+      <div class="solution"><p>The basis gives {m:P(5)}, and the step gives {m:P(6)}, {m:P(7)} and every later one. {m:P(4)} is before the start.</p></div>
+    </div>
+    <div class="q" data-answers="79" data-mode="value">
+      <p class="qtext">Work out {m:2^n-n^2} when {m:n=7}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2^7=128}.</li><li>{m:7^2=49}.</li></ol>
+      <ul class="wrong">
+        <li data-if="128">That is {m:2^7} only. The question takes {m:7^2=49} away.</li>
+        <li data-if="-35">That uses {m:2*7=14} in place of {m:2^7}. A power is repeated multiplication: {m:2^7=128}.</li>
+      </ul>
+      <div class="solution"><p>{m:128-49=79}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper. For the proofs, open the mark scheme and tick each mark you earned. For a typed answer, type it, then read the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement or value. Do the working by hand, as an exam question that says &ldquo;prove by induction&rdquo; would need.</p>
+    <div class="q" data-answers="21" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Work out {m:2^n-(2n+1)} when {m:n=5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2^5=32}.</li><li>{m:2*5+1=11}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That is {m:2^5} only. The question takes {m:2n+1=11} away.</li>
+        <li data-if="22">That takes away {m:2n=10} only. The bracket is {m:2n+1=11}.</li>
+      </ul>
+      <div class="solution"><p>{m:32-11=21}.</p><ul class="markscheme"><li><b>B1</b> for 21</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext">[5 marks] <b>(b)</b> Prove by induction that {m:2^n>2n+1} for all whole numbers {m:n>=3}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=3}: {m:8} and {m:7}.</li><li>In the step, {m:2^(k+1)=2*2^k>2(2k+1)=4k+2}.</li><li>Then show that {m:4k+2>=2(k+1)+1=2k+3}.</li></ol>
+      <div class="solution"><p>When {m:n=3} the left side is {m:2^3=8} and the right side is {m:2*3+1=7}, and {m:8>7}, so the result is true for {m:n=3}. Assume that {m:2^k>2k+1} for some whole number {m:k>=3}. Then {m:2^(k+1)=2*2^k>2(2k+1)=4k+2}. Now {m:4k+2-(2k+3)=2k-1>0} since {m:k>=3}, so {m:4k+2>2k+3=2(k+1)+1}. So {m:2^(k+1)>2(k+1)+1}. The result is true for {m:n=3}, and if it is true for {m:n=k} (with {m:k>=3}) then it is true for {m:n=k+1}. By induction it is true for all whole numbers {m:n>=3}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=3}: {m:8>7}</li><li><b>M1</b> for {m:2^(k+1)=2*2^k>2(2k+1)}, using the assumption</li><li><b>A1</b> for {m:4k+2}</li><li><b>M1</b> for showing that {m:4k+2} is at least {m:2k+3}, for example by working out the difference {m:2k-1}</li><li><b>A1</b> for a correct conclusion that gives the starting value {m:n=3} and covers all whole numbers {m:n>=3}</li></ul></div>
+    </div>
+    <div class="q" data-answers="72" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:sum(r=1, n)(r^2+1)r! =n(n+1)!}. Work out the sum of the first 3 terms, {m:2*1!+5*2!+10*3!}. Type only the number.</p>
+      <ol class="ladder"><li>The terms are {m:2*1}, {m:5*2} and {m:10*6}.</li><li>Add {m:2+10+60}.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That is the third term only. The sum has three terms.</li>
+        <li data-if="12">That stops after two terms. The sum has three terms.</li>
+      </ul>
+      <div class="solution"><p>{m:2+10+60=72}. Check: {m:3*4! =72}.</p><ul class="markscheme"><li><b>M1</b> for the three terms 2, 10 and 60</li><li><b>A1</b> for 72</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext">[5 marks] <b>(b)</b> Prove by induction that {m:sum(r=1, n)(r^2+1)r! =n(n+1)!} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=1}: both sides are 2.</li><li>In the step, add {m:((k+1)^2+1)(k+1)!} to {m:k(k+1)!}.</li><li>Take out {m:(k+1)!}. You need to reach {m:(k+1)(k+2)!}.</li></ol>
+      <div class="solution"><p>When {m:n=1} the left side is {m:(1+1)*1! =2} and the right side is {m:1*2! =2}, so the result is true for {m:n=1}. Assume that {m:sum(r=1, k)(r^2+1)r! =k(k+1)!} for some positive whole number {m:k}. Then {m:sum(r=1, k+1)(r^2+1)r! =k(k+1)!+((k+1)^2+1)(k+1)! =(k+1)!(k+(k+1)^2+1)=(k+1)!(k^2+3k+2)=(k+1)!(k+1)(k+2)=(k+1)(k+2)!}. This is {m:n(n+1)!} with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}, with both sides worked out</li><li><b>M1</b> for adding the {m:(k+1)}th term, {m:((k+1)^2+1)(k+1)!}, to the assumed formula</li><li><b>M1</b> for taking out the factor {m:(k+1)!}</li><li><b>A1</b> for {m:(k+1)!(k+1)(k+2)=(k+1)(k+2)!}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:y=x*e^(2x)} has {m:n}th derivative {m:2^(n-1)(2x+n)e^(2x)}. Work out {m:2^(n-1)(2x+n)} when {m:x=0} and {m:n=3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:2^(n-1)=2^2=4}.</li><li>{m:2x+n=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:2x+n=3} only. The factor {m:2^(n-1)=4} multiplies it.</li>
+        <li data-if="24">That uses {m:2^n=8}. The power is {m:n-1=2}, so {m:2^2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^2*(0+3)=4*3=12}.</p><ul class="markscheme"><li><b>M1</b> for {m:2^2=4} and {m:2x+n=3}</li><li><b>A1</b> for 12</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext">[5 marks] <b>(b)</b> Prove by induction that the {m:n}th derivative of {m:y=x*e^(2x)} is {m:2^(n-1)(2x+n)e^(2x)}, for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>For {m:n=1}, use the product rule on {m:x*e^(2x)}.</li><li>In the step, differentiate {m:2^(k-1)(2x+k)e^(2x)} with the product rule.</li><li>Take out the common factor {m:2^(k-1)*2}.</li></ol>
+      <div class="solution"><p>When {m:n=1} the product rule gives {m:frac(dy, dx)=e^(2x)+2x*e^(2x)=(2x+1)e^(2x)}, which is {m:2^0(2x+1)e^(2x)}, so the result is true for {m:n=1}. Assume that the {m:k}th derivative is {m:2^(k-1)(2x+k)e^(2x)} for some positive whole number {m:k}. Differentiate it with the product rule: {m:2^(k-1)(2e^(2x)+2(2x+k)e^(2x))=2^(k-1)*2(1+2x+k)e^(2x)=2^k(2x+k+1)e^(2x)}. This is the formula with {m:n=k+1}, because {m:2^((k+1)-1)(2x+(k+1))e^(2x)=2^k(2x+k+1)e^(2x)}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for differentiating the assumed {m:k}th derivative with the product rule</li><li><b>A1</b> for {m:2^(k-1)(2e^(2x)+2(2x+k)e^(2x))}</li><li><b>A1</b> for {m:2^k(2x+k+1)e^(2x)}, matched with the formula for {m:n=k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Work out {m:3^n-n^3} when {m:n=4}. Type only the number.</p>
+      <ol class="ladder"><li>{m:3^4=81}.</li><li>{m:4^3=64}.</li></ol>
+      <ul class="wrong">
+        <li data-if="81">That is {m:3^4} only. The question takes {m:4^3=64} away.</li>
+        <li data-if="-52">That uses {m:3*4=12} in place of {m:3^4}. A power is repeated multiplication: {m:3^4=81}.</li>
+      </ul>
+      <div class="solution"><p>{m:81-64=17}.</p><ul class="markscheme"><li><b>B1</b> for 17</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext">[6 marks] <b>(b)</b> Prove by induction that {m:3^n>n^3} for all whole numbers {m:n>=4}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=4}: {m:81} and {m:64}.</li><li>In the step, {m:3^(k+1)=3*3^k>3k^3}. Then compare {m:3k^3} with {m:(k+1)^3}.</li><li>For {m:k>=4}, {m:k+1<=frac(5, 4)k}.</li></ol>
+      <div class="solution"><p>When {m:n=4} the left side is {m:3^4=81} and the right side is {m:4^3=64}, and {m:81>64}, so the result is true for {m:n=4}. Assume that {m:3^k>k^3} for some whole number {m:k>=4}. Then {m:3^(k+1)=3*3^k>3k^3}. Since {m:k>=4}, {m:k+1=k(1+frac(1, k))<=frac(5, 4)k}, so {m:(k+1)^3<=frac(125, 64)k^3<2k^3<3k^3}. So {m:3^(k+1)>3k^3>(k+1)^3}. The result is true for {m:n=4}, and if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. By induction it is true for all whole numbers {m:n>=4}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=4}: {m:81>64}</li><li><b>M1</b> for {m:3^(k+1)=3*3^k>3k^3}, using the assumption</li><li><b>M1</b> for bounding {m:(k+1)^3} above by a multiple of {m:k^3}, using {m:k>=4}</li><li><b>A1</b> for {m:(k+1)^3<=frac(125, 64)k^3} or an equivalent correct bound</li><li><b>A1</b> for {m:3k^3>(k+1)^3}, and so {m:3^(k+1)>(k+1)^3}</li><li><b>A1</b> for a correct conclusion that gives the starting value {m:n=4} and covers all whole numbers {m:n>=4}</li></ul></div>
+    </div>
+    <div class="q" data-answers="33" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:u_1=3} and {m:u_(n+1)=2u_n-1}. Work out {m:u_5}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:u_2}, {m:u_3} and {m:u_4} first.</li><li>The terms are 3, 5, 9 and 17.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That is {m:u_4}. Go one step further: {m:u_5=2*17-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:u_2=5}, {m:u_3=9}, {m:u_4=17}, {m:u_5=2*17-1=33}.</p><ul class="markscheme"><li><b>M1</b> for using the rule to find at least {m:u_3} and {m:u_4}</li><li><b>A1</b> for 33</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext">[2 marks] <b>(b)</b> Write down {m:u_2}, {m:u_3} and {m:u_4}, and make a conjecture for a formula for {m:u_n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take 1 away from each term.</li><li>Look at the numbers you get.</li></ol>
+      <div class="solution"><p>{m:u_2=5}, {m:u_3=9} and {m:u_4=17}. Taking 1 from each term, including {m:u_1=3}, gives {m:2, 4, 8, 16}, which are the powers of 2. So the conjecture is {m:u_n=2^n+1}. This is a conjecture, not a proof.</p><ul class="markscheme"><li><b>B1</b> for {m:u_2=5}, {m:u_3=9} and {m:u_4=17}</li><li><b>B1</b> for the conjecture {m:u_n=2^n+1}</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] <b>(c)</b> Prove by induction that {m:u_n=2^n+1} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=1}: {m:2^1+1}.</li><li>In the step, start from the rule: {m:u_(k+1)=2u_k-1}.</li><li>Replace {m:u_k} by the assumed formula.</li></ol>
+      <div class="solution"><p>When {m:n=1} the formula gives {m:2^1+1=3}, which is {m:u_1}. So it is true for {m:n=1}. Assume that {m:u_k=2^k+1} for some positive whole number {m:k}. Then {m:u_(k+1)=2u_k-1=2(2^k+1)-1=2^(k+1)+2-1=2^(k+1)+1}. This is the formula with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for {m:u_(k+1)=2u_k-1} with {m:u_k} replaced by the assumed formula</li><li><b>A1</b> for {m:2^(k+1)+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] <b>(a)</b> A student proves that {m:3^n>n^3} is true for {m:n=4}, and that if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. The student concludes: &ldquo;So it is true for all positive whole numbers {m:n}, by induction.&rdquo; Explain the error, and show that the claim is false for some {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which values does a chain that starts at {m:n=4} reach?</li><li>Try {m:n=3} in {m:3^n>n^3}.</li></ol>
+      <div class="solution"><p>The proof starts at {m:n=4} and carries the result upwards, so it proves the claim only for whole numbers {m:n>=4}. It says nothing about {m:n=1, 2, 3}. The claim is in fact false for {m:n=3}, since both sides are 27 when {m:n=3}, and {m:27>27} is not true. The conclusion should be &ldquo;true for all whole numbers {m:n>=4}, by induction&rdquo;.</p><ul class="markscheme"><li><b>B1</b> for saying that the proof covers only {m:n>=4}, because the chain starts at the basis {m:n=4}</li><li><b>B1</b> for a value for which the claim is false, such as {m:n=3}: {m:27>27} is not true</li><li><b>B1</b> for the correct conclusion, for all whole numbers {m:n>=4}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why an induction can start at any whole number.</b> The chain of cases only needs a first case that is true and a step that works from there. Starting at 5 gives a chain {m:P(5), P(6), P(7), "..."}, and every member is reached. The cases before 5 are simply not part of the claim.</li>
+      <li><b>Why the step for an inequality is written as a chain.</b> Each sign in {m:2^(k+1)=2*2^k>2k^2>(k+1)^2} is a statement you can check on its own, and {m:>} passes along the chain: if {m:a>b} and {m:b>c} then {m:a>c}. That is why the proof is read from left to right.</li>
+      <li><b>Why you may multiply inequalities, but not subtract them.</b> If {m:a>b>0} and {m:c>d>0} then {m:a*c>b*c>b*d}, using positive numbers each time. For subtraction there is no such argument, and {m:5>1} with {m:4>0} gives {m:1>1}, which is false.</li>
+      <li><b>Why {m:(k+1)!} is written as {m:(k+1)*k!}.</b> {m:(k+1)!} is the product of all whole numbers down to 1, and {m:k!} is all of them except the first factor {m:k+1}. Writing it this way brings the assumption into view.</li>
+      <li><b>Why the derivative step differentiates the assumption.</b> The {m:(k+1)}th derivative of a function is the derivative of its {m:k}th. So differentiating the assumed formula once is the whole step.</li>
+      <li><b>Why Bernoulli&rsquo;s inequality needs {m:x>-1}.</b> The step multiplies by {m:1+x}. If {m:1+x} were negative the sign would turn round and the chain would break.</li>
+      <li><b>Why a conjecture needs a proof.</b> {m:n^2+n+41} is prime for {m:n=1} to {m:39} and not for {m:n=40}. A pattern in the first few cases can break later. Only a proof covers every {m:n}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Starting an inequality proof at {m:n=1} when the claim is false for some small values.</li>
+      <li>Writing the conclusion as &ldquo;for all positive whole numbers&rdquo; when the claim starts later.</li>
+      <li>Subtracting two inequalities, or multiplying by a negative number without turning the sign round.</li>
+      <li>Not giving a reason for the last sign in the chain, such as {m:2k^2>(k+1)^2}, and not saying which {m:k} it needs.</li>
+      <li>Writing {m:(k+1)*2^k=2^(k+1)}. It is {m:>} when {m:k+1>2}.</li>
+      <li>Adding {m:(k+1)!} in a sum with {m:r*r!}. The next term is {m:(k+1)(k+1)!}.</li>
+      <li>Forgetting the product rule in the step for a derivative.</li>
+      <li>Starting a sequence step from the formula in place of the rule.</li>
+      <li>Treating a pattern in four cases as a proof.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="induction-further">
+      <li><label><input type="checkbox"> choose the starting value of an inductive proof, and write it in the basis and the conclusion</label></li>
+      <li><label><input type="checkbox"> prove an inequality with powers or factorials, using a chain of signs in the step</label></li>
+      <li><label><input type="checkbox"> prove a result about a sum with factorials, writing {m:(k+1)!} as {m:(k+1)*k!}</label></li>
+      <li><label><input type="checkbox"> prove a formula for an {m:n}th derivative by differentiating the assumption</label></li>
+      <li><label><input type="checkbox"> prove Bernoulli&rsquo;s inequality, and say where {m:x>-1} is needed</label></li>
+      <li><label><input type="checkbox"> work out the first few cases, conjecture a formula, and then prove it</label></li>
+      <li><label><input type="checkbox"> find where a proof starts, or an unknown in a result, by trying values</label></li>
+      <li><label><input type="checkbox"> say what is wrong with a proof that starts too early, or checks cases only</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
