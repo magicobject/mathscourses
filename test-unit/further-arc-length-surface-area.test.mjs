@@ -118,7 +118,7 @@ number('y=frac(2, 3)(1+x)^(3/2)}', () => lengthOf(cartesian((x) => (2 / 3) * (1 
 number('frac(1, 2)ln x}', () => lengthOf(cartesian((x) => (x * x) / 4 - log(x) / 2), 1, 4), { 3.75: () => integrate((x) => x / 2, 1, 4), 5.136: () => integrate((x) => x / 2, 1, 4) + log(4) }, LESSON_1);
 number('y=2cosh(frac(x, 2))}', () => lengthOf(cartesian((x) => 2 * cosh(x / 2)), 0, 2 * log(3)), { '4/3': () => sinh(log(3)), '10/3': () => 2 * cosh(log(3)) }, LESSON_1);
 number('x=frac(2, 3)y^(3/2)}', () => lengthOf([(t) => (2 / 3) * t ** 1.5, (t) => t], 3, 15), { 56: () => 64 - 8, '104/3': () => (2 / 3) * 64 - 8 }, LESSON_1);
-number('Find the length of {m:y=frac(x^2, 2)} from {m:x=0} to {m:x=1}', () => lengthOf(cartesian((x) => (x * x) / 2), 0, 1), { '4/3': () => integrate((x) => 1 + x * x, 0, 1), 1.414: () => sqrt(2) }, LESSON_1);
+number('Find the length of {m:y=frac(x^2, 2)} from {m:x=0} to {m:x=1.6}', () => lengthOf(cartesian((x) => (x * x) / 2), 0, 1.6), { 2.965: () => integrate((x) => 1 + x * x, 0, 1.6), 1.887: () => sqrt(1 + 1.6 ** 2) }, LESSON_1);
 number('(2x+1)^2}, with', () => integrate((x) => sqrt((2 * x + 1) ** 2), 0, 2), { '62/3': () => integrate((x) => (2 * x + 1) ** 2, 0, 2) }, LESSON_1);
 // lesson 2
 const LESSON_2 = 'Check your knowledge: arc length of a parametric';
@@ -128,14 +128,14 @@ number('x=2(t-sin(t))}', () => lengthOf([(t) => 2 * (t - sin(t)), (t) => 2 * (1 
 number('x=frac(t^2, 2)}, {m:y=frac(t^3, 6)', () => lengthOf([(t) => (t * t) / 2, (t) => t ** 3 / 6 - t / 2], 1, 3), { '32/3': () => integrate((t) => t * t + 1, 1, 3), 6: () => 0.5 * 12 }, LESSON_2);
 number('x=t^3}, {m:y=frac(3, 2)t^2}', () => lengthOf([(t) => t ** 3, (t) => 1.5 * t * t], 0, sqrt(3)), { 8: () => (1 + 3) ** 1.5 }, LESSON_2);
 number('x=4cos^3(t)}', () => lengthOf([(t) => 4 * cos(t) ** 3, (t) => 4 * sin(t) ** 3], 0, PI / 2), { 12: () => 12 * 1 }, LESSON_2);
-number('x=t^2}, {m:y=2t} for {m:0<=t<=2}', () => lengthOf([(t) => t * t, (t) => 2 * t], 0, 2), { 8: () => 2 * (2 + 2) }, LESSON_2);
+number('x=t^2}, {m:y=2t} for {m:0<=t<=frac(3, 2)}', () => lengthOf([(t) => t * t, (t) => 2 * t], 0, 1.5), { 5.25: () => 2 * (1.5 ** 2 / 2 + 1.5) }, LESSON_2);
 // lesson 3
 const LESSON_3 = 'Check your knowledge: arc length in polar';
 number('The curve {m:r=5} is drawn', () => lengthOf(polar(() => 5), 0, PI / 3) / PI, { '25/6': () => (0.5 * integrate(() => 25, 0, PI / 3)) / PI }, LESSON_3);
 number('r=e^(theta/2)}', () => lengthOf(polar((t) => exp(t / 2)), 0, 2 * log(3)), { 4: () => 2 * (3 - 1), 2.236: () => (sqrt(5) / 2) * 2 }, LESSON_3);
 number('whole cardioid', () => lengthOf(polar((t) => 3 * (1 + cos(t))), -PI, PI), { 12: () => 24 / 2 }, LESSON_3);
 number('r=theta^2}', () => lengthOf(polar((t) => t * t), 0, sqrt(5)), { 19: () => 27 - 8 }, LESSON_3);
-number('Find the length of {m:r=theta} for', () => lengthOf(polar((t) => t), 0, 3), { 7.5: () => 9 / 2 + 3 }, LESSON_3);
+number('Find the length of {m:r=theta} for', () => lengthOf(polar((t) => t), 0, 3.5), { 9.625: () => 3.5 ** 2 / 2 + 3.5 }, LESSON_3);
 number('r=2sec(theta)}', () => lengthOf(polar((t) => 2 / cos(t)), 0, PI / 3), { 2.634: () => 2 * log(2 + sqrt(3)) }, LESSON_3);
 // lesson 4
 const LESSON_4 = 'Check your knowledge: surface area of revolution (Cartesian)';
@@ -155,7 +155,7 @@ number('x=5cos^3(t)}', () => areaAboutX([(t) => 5 * cos(t) ** 3, (t) => 5 * sin(
 number('x=t^2}, {m:y=2t} for {m:0<=t<=1}', () => areaAboutX([(t) => t * t, (t) => 2 * t], 0, 1), { 2.438: () => areaAboutX([(t) => t * t, (t) => 2 * t], 0, 1) / 2 }, LESSON_5);
 // flip it
 const FLIP = 'Check your knowledge: flip it';
-number('The curve {m:y=cosh(x)} has length', () => solveIncreasing((k) => lengthOf(cartesian(cosh), 0, k), 15 / 8, 0, 5), { 1.242: () => Math.acosh(15 / 8), '15/8': () => 15 / 8 }, FLIP);
+number('The curve {m:y=cosh(x)} has length', () => solveIncreasing((k) => lengthOf(cartesian(cosh), 0, k), 24 / 7, 0, 5), { 1.903: () => Math.acosh(24 / 7), '24/7': () => 24 / 7 }, FLIP);
 number('has length {m:42}', () => solveIncreasing((u) => lengthOf(power32, 0, u), 42, 0, 10) ** 2, { 16: () => 1 + 15 }, FLIP);
 number('and the surface area is {m:585 pi}', () => solveIncreasing((k) => areaAboutX(cartesian((x) => (5 * x) / 12), 0, k), 585, 0, 100), { 1296: () => 36 ** 2 }, FLIP);
 number('frac(ds, dx)=sqrt(1+9x)', () => integrate((u) => sqrt((1 + 9 * u * u) - 1) * 2 * u, 0, 2), { 72: () => integrate((x) => 9 * x, 0, 4) }, FLIP);
@@ -186,7 +186,7 @@ number('Find the exact length of the spiral', () => lengthOf(examThree, 0, (4 / 
 number('Find the length of the part from', () => lengthOf(examThree, (4 / 3) * log(2), (4 / 3) * log(6)), { 4: () => 6 - 2 }, EXAM);
 // question 4: y = 2 sqrt(x), 0 <= x <= 3, spun about the x-axis (x = u^2, y = 2u)
 const examFour = [(u) => u * u, (u) => 2 * u];
-number('Find {m:frac(dy, dx)} when {m:x=4}', () => derivative((x) => 2 * sqrt(x), 4), { '1/4': () => 1 / 4 }, EXAM);
+number('Find {m:frac(dy, dx)} when {m:x=frac(1, 4)}', () => derivative((x) => 2 * sqrt(x), 0.25), { 4: () => 1 / 0.25 }, EXAM);
 number('The curved surface area of the bowl', () => areaAboutX(examFour, 0, sqrt(3)), { '28/3': () => areaAboutX(examFour, 0, sqrt(3)) / 2, 28: () => 4 * 7 }, EXAM);
 number('The bowl is closed by a flat circular lid', () => areaAboutX(examFour, 0, sqrt(3)) + examFour[1](sqrt(3)) ** 2, { '56/3': () => areaAboutX(examFour, 0, sqrt(3)), '65/3': () => areaAboutX(examFour, 0, sqrt(3)) + sqrt(3) ** 2 }, EXAM);
 
@@ -243,7 +243,7 @@ const squareCurve = cartesian((x) => x * x);
 mc('Ana says', [!close(integrate((x) => 1 + (2 * x) ** 2, 0, 1), lengthOf(squareCurve, 0, 1)) && close(integrate((x) => sqrt(1 + (2 * x) ** 2), 0, 1), lengthOf(squareCurve, 0, 1)), close(derivative(squareCurve[1], 0.6), 0.6), null]);
 mc('Ben says', [close(derivative((x) => x ** 1.5, 1.7) ** 2, 2.25 * 1.7) && !close((1.7 ** 1.5) ** 2, 2.25 * 1.7), !close((1.7 ** 1.5) ** 2, 1.7 ** 3), null]);
 const rootOfX = [(u) => u * u, (u) => u];
-mc('Cleo says', [!close(areaAboutY(rootOfX, 0, sqrt(2)), areaAboutX(rootOfX, 0, sqrt(2))), close(areaAboutX(rootOfX, 0, sqrt(2)) / 2, areaAboutX(rootOfX, 0, sqrt(2))), close(2 * integrate((u) => u * 2 * u, 0, sqrt(2)), areaAboutX(rootOfX, 0, sqrt(2)))]);
+mc('Cleo says', [!close(areaAboutY(rootOfX, 0, 1), areaAboutX(rootOfX, 0, 1)), close(areaAboutX(rootOfX, 0, 1) / 2, areaAboutX(rootOfX, 0, 1)), close(2 * integrate((u) => u * 2 * u, 0, 1), areaAboutX(rootOfX, 0, 1))]);
 const danCurve = [(t) => t * t, (t) => t ** 3];
 mc('Dan says', [
   close(speedOf(danCurve)(0.7) ** 2, 4 * 0.7 ** 2 + 9 * 0.7 ** 4) && !close(speedOf(danCurve)(0.7) ** 2, 2 * 0.7 + 3 * 0.7 ** 2),
@@ -315,7 +315,8 @@ const WORKED = [
 // ================= the tests =================
 const valueOfKey = (key) => { const fraction = /^(-?\d+)\/(\d+)$/.exec(key); return fraction ? Number(fraction[1]) / Number(fraction[2]) : Number(key); };
 const isDecimalKey = (key) => key.includes('.');
-const farFromRoundingEdge = (value) => Math.abs(((Math.abs(value) * 1000) % 1) - 0.5) > 0.05;
+/** A decimal answer must be at least 0.0003 from the point where the 3rd decimal place rounds the other way. */
+const farFromRoundingEdge = (value) => Math.abs(((Math.abs(value) * 1000) % 1) - 0.5) >= 0.3;
 const numbersIn = (key) => key.match(/\d+\/\d+|\d+(?:\.\d+)?/g) ?? [];
 const mentionsValue = (message, wrongKey) => numbersIn(wrongKey).every((found) => {
   const fraction = /^(\d+)\/(\d+)$/.exec(found);
@@ -419,6 +420,38 @@ test('the three figures carry numbers that are true, and every curve in them is 
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id}: the page uses it`);
   }
   assert.equal(Object.keys(FIGURES).length, 3);
+});
+
+test('the solutions in the spot-the-mistake and flip-it options quote true numbers', () => {
+  // Ana: the right integral is (1/4)(2 sqrt(5) + asinh 2) = 1.479, and the half-version the page used to print is 1.840
+  const anaLength = lengthOf(cartesian((x) => x * x), 0, 1);
+  assert.ok(close(anaLength, (2 * sqrt(5) + asinh(2)) / 4) && roundTo3(anaLength) === 1.479);
+  assert.ok(!close(anaLength, (sqrt(5) + asinh(2)) / 2) && roundTo3((sqrt(5) + asinh(2)) / 2) === 1.84);
+  assert.ok(close(sqrt(5) * 2, 4.4721, 1e-4) && close(asinh(2), 1.4436, 1e-4));
+  // flip it: ds/dx = cosh x. For y = ln(cosh x) at x = 1 the root is about 1.58 and cosh squared is about 2.38 (at x = 0 both are 1)
+  const chainSpeedSquared = speedOf(cartesian((x) => log(cosh(x))))(1) ** 2;
+  assert.ok(close(chainSpeedSquared, 1.58, 3e-3) && close(cosh(1) ** 2, 2.38, 3e-3));
+  assert.ok(close(speedOf(cartesian((x) => log(cosh(x))))(0) ** 2, cosh(0) ** 2, 1e-6));
+  // Cleo: the sqrt(x) bowl on 0 <= x <= 1 has S = (pi/6)(5 sqrt(5) - 1)
+  assert.ok(close(areaAboutX(rootOfX, 0, 1) * PI, (PI / 6) * (5 * sqrt(5) - 1)) && roundTo3((PI / 6) * (5 * sqrt(5) - 1)) === 5.33);
+  // r = theta on 0 to 3.5 is 7.353, and a student who rounds as they go (3dp intermediates) lands on the same answer
+  const rounded = (roundTo3(3.5 * sqrt(13.25)) + roundTo3(asinh(3.5))) / 2;
+  assert.equal(roundTo3(rounded), 7.353);
+  const halfCurve = (roundTo3(1.6 * sqrt(3.56)) + roundTo3(asinh(1.6))) / 2;
+  assert.equal(roundTo3(halfCurve), 2.134);
+});
+
+test('every typed decimal answer is at least 0.0003 from a rounding boundary', () => {
+  let decimals = 0;
+  for (const check of CHECKS) {
+    const question = findIn(check.within, ...check.fragments);
+    if (!question.keys.some(isDecimalKey)) continue;
+    decimals += 1;
+    const value = check.truth();
+    const distance = Math.abs(((Math.abs(value) * 1000) % 1) - 0.5) / 1000;
+    assert.ok(distance >= 0.0003, `${check.fragments[0]}: ${value} is only ${distance} from a rounding boundary`);
+  }
+  assert.ok(decimals >= 10, 'the decimal questions were found');
 });
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {

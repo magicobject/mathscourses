@@ -25,14 +25,15 @@ export const FIGURES = {
     for (let i = 0; i + 1 < CHORD_XS.length; i += 1) {
       graph.line(CHORD_XS[i], chordCurve(CHORD_XS[i]), CHORD_XS[i + 1], chordCurve(CHORD_XS[i + 1]), { cls: 'curve-b' });
     }
+    for (const x of CHORD_XS.slice(1, -1)) graph.point(x, chordCurve(x));
     graph.point(1, chordCurve(1), { label: '(1, 2/3)', dx: -12, dy: -12, anchor: 'end' });
     graph.point(2, chordCurve(2), { label: '(2, 19/12)', dx: -12, dy: -14, anchor: 'end' });
-    graph.text(1, 0.5, 'chords: 1.4125', { anchor: 'start' });
-    graph.text(1, 0.2, 'curve: 1.4167', { anchor: 'start' });
+    graph.text(1.1, 0.5, 'chords: 1.4125', { anchor: 'start' });
+    graph.text(1.1, 0.2, 'curve: 1.4167', { anchor: 'start' });
     return graph.svg({
       id: 'arc-length-surface-area-chords',
       title: 'The curve y equals x cubed over 6 plus 1 over 2x from x equals 1 to 2, with four straight chords joining points on it',
-      desc: 'A graph with x from 0 to 2.4 and y from 0 to 2. A curve runs from the dot at 1, 2/3, where it is flat, rising more and more steeply to the dot at 2, 19/12. Four short straight chords, drawn dashed, join five points on the curve and sit just above it. The chords add up to about 1.4125, and the exact length of the curve is 17/12, about 1.4167, so the chords are a little shorter than the curve.',
+      desc: 'A graph with x from 0 to 2.4 and y from 0 to 2. A curve runs from the dot at 1, 2/3, where it is flat, rising more and more steeply to the dot at 2, 19/12. Five dots mark points on the curve, at x equal to 1, 1.25, 1.5, 1.75 and 2. Four short straight chords, drawn dashed, join the dots in turn and sit just above the curve. The chords add up to about 1.4125, and the exact length of the curve is 17/12, about 1.4167, so the chords are a little shorter than the curve.',
     });
   },
   // ---- lesson 2: one arch of a cycloid ----

@@ -238,14 +238,14 @@
       </ul>
       <div class="solution"><p>{m:s=[frac(2, 3)(1+y)^(3/2)]_3^15=frac(2, 3)(64-8)=frac(112, 3)}.</p></div>
     </div>
-    <div class="q" data-answers="1.148" data-mode="value">
-      <p class="qtext">Find the length of {m:y=frac(x^2, 2)} from {m:x=0} to {m:x=1}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:s=int(0, 1) sqrt(1+x^2) dx}. Use {m:x=sinh(u)}.</li><li>{m:s=frac(1, 2)[x sqrt(1+x^2)+sinh^(-1)(x)]_0^1}.</li></ol>
+    <div class="q" data-answers="2.134" data-mode="value">
+      <p class="qtext">Find the length of {m:y=frac(x^2, 2)} from {m:x=0} to {m:x=1.6}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:s=int(0, 1.6) sqrt(1+x^2) dx}. Use {m:x=sinh(u)}.</li><li>{m:s=frac(1, 2)[x sqrt(1+x^2)+sinh^(-1)(x)]_0^(1.6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="4/3">You dropped the square root and integrated {m:1+x^2}, which gives {m:1+frac(1, 3)=frac(4, 3)}. The root matters: the integrand is {m:sqrt(1+x^2)}, and the length is {m:1.148}.</li>
-        <li data-if="1.414">That is the height of the integrand at {m:x=1}, {m:sqrt(1+1)=1.414}. An integral adds up the whole curve, so integrate first: {m:s=frac(1, 2)(sqrt(2)+sinh^(-1)(1))=1.148}.</li>
+        <li data-if="2.965">You dropped the square root and integrated {m:1+x^2}, which gives {m:1.6+1.365=2.965}. The root matters: the integrand is {m:sqrt(1+x^2)}, and the length is {m:2.134}.</li>
+        <li data-if="1.887">That is the height of the integrand at {m:x=1.6}, {m:sqrt(1+2.56)=1.887}. An integral adds up the whole curve, so integrate first: {m:s=frac(1, 2)(3.0189+1.2490)=2.134}.</li>
       </ul>
-      <div class="solution"><p>{m:s=frac(1, 2)(sqrt(2)+sinh^(-1)(1))=frac(1, 2)(1.4142+0.8814)=1.148}.</p></div>
+      <div class="solution"><p>{m:s=frac(1, 2)(1.6 sqrt(3.56)+sinh^(-1)(1.6))=frac(1, 2)(3.0189+1.2490)=2.134}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">For a curve, {m:1+(frac(dy, dx))^2=(2x+1)^2}, with {m:x>=0}. Find its length from {m:x=0} to {m:x=2}. Type only the number.</p>
@@ -408,13 +408,13 @@
       </ul>
       <div class="solution"><p>{m:s=12[frac(1, 2)sin^2(t)]_0^(pi/2)=12*frac(1, 2)=6}.</p></div>
     </div>
-    <div class="q" data-answers="5.916" data-mode="value">
-      <p class="qtext">Find the length of {m:x=t^2}, {m:y=2t} for {m:0<=t<=2}. Give your answer to 3 decimal places.</p>
+    <div class="q" data-answers="3.899" data-mode="value">
+      <p class="qtext">Find the length of {m:x=t^2}, {m:y=2t} for {m:0<=t<=frac(3, 2)}. Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>The speed is {m:sqrt(4t^2+4)=2 sqrt(t^2+1)}.</li><li>Use {m:int() sqrt(1+t^2) dt=frac(1, 2)(t sqrt(1+t^2)+sinh^(-1)(t))}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">You replaced {m:sqrt(t^2+1)} by {m:t+1}, which gives {m:2[frac(t^2, 2)+t]_0^2=8}. A root of a sum is not the sum of the roots: at {m:t=2} the root is {m:sqrt(5)=2.236}, not 3. The length is {m:5.916}.</li>
+        <li data-if="5.25">You replaced {m:sqrt(t^2+1)} by {m:t+1}, which gives {m:2[frac(t^2, 2)+t]_0^(3/2)=5.25}. A root of a sum is not the sum of the roots: at {m:t=1.5} the root is {m:sqrt(3.25)=1.803}, not 2.5. The length is {m:3.899}.</li>
       </ul>
-      <div class="solution"><p>{m:s=2int(0, 2) sqrt(t^2+1) dt=[t sqrt(1+t^2)+sinh^(-1)(t)]_0^2=2 sqrt(5)+ln(2+sqrt(5))=5.916}.</p></div>
+      <div class="solution"><p>{m:s=2int(0, 1.5) sqrt(t^2+1) dt=[t sqrt(1+t^2)+sinh^(-1)(t)]_0^(1.5)}. This is {m:2.7042+1.1948=3.899}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which expression is the small length {m:ds} for a curve with parametric equations {m:x=x(t)}, {m:y=y(t)}?</p>
@@ -556,13 +556,13 @@
       </ul>
       <div class="solution"><p>{m:s=int(0, sqrt(5)) theta sqrt(theta^2+4) d theta=[frac(1, 3)(theta^2+4)^(3/2)]_0^(sqrt(5))}. Then {m:s=frac(1, 3)(27-8)=frac(19, 3)}.</p></div>
     </div>
-    <div class="q" data-answers="5.653" data-mode="value">
-      <p class="qtext">Find the length of {m:r=theta} for {m:0<=theta<=3}. Give your answer to 3 decimal places.</p>
+    <div class="q" data-answers="7.353" data-mode="value">
+      <p class="qtext">Find the length of {m:r=theta} for {m:0<=theta<=frac(7, 2)}. Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>The root is {m:sqrt(theta^2+1)}.</li><li>Use {m:int() sqrt(1+theta^2) d theta=frac(1, 2)(theta sqrt(1+theta^2)+sinh^(-1)(theta))}.</li></ol>
       <ul class="wrong">
-        <li data-if="7.5">You replaced {m:sqrt(theta^2+1)} by {m:theta+1}, which gives {m:frac(9, 2)+3=7.5}. A root of a sum is not the sum of the roots: at {m:theta=3} the root is {m:sqrt(10)=3.162}, not 4. The length is {m:5.653}.</li>
+        <li data-if="9.625">You replaced {m:sqrt(theta^2+1)} by {m:theta+1}, which gives {m:6.125+3.5=9.625}. A root of a sum is not the sum of the roots: at {m:theta=3.5} the root is {m:sqrt(13.25)=3.640}, not 4.5. The length is {m:7.353}.</li>
       </ul>
-      <div class="solution"><p>{m:s=frac(1, 2)(3 sqrt(10)+sinh^(-1)(3))=frac(1, 2)(9.4868+1.8184)=5.653}.</p></div>
+      <div class="solution"><p>{m:s=frac(1, 2)(3.5 sqrt(13.25)+sinh^(-1)(3.5))=frac(1, 2)(12.7402+1.9657)=7.353}.</p></div>
     </div>
     <div class="q" data-answers="3.464" data-mode="value">
       <p class="qtext">Find the length of {m:r=2sec(theta)} for {m:0<=theta<=frac(pi, 3)}. Give your answer to 3 decimal places.</p>
@@ -690,7 +690,7 @@
       <ol class="ladder"><li>{m:y ds=sqrt(x+frac(1, 4)) dx}, as in the worked example.</li><li>{m:int() (x+frac(1, 4))^(1/2) dx=frac(2, 3)(x+frac(1, 4))^(3/2)}.</li></ol>
       <ul class="wrong">
         <li data-if="31/3">You used {m:pi} in place of {m:2 pi}. The integral is {m:frac(31, 3)}, and the surface area is {m:2 pi} times it, which is {m:frac(62, 3)pi}, not {m:frac(31, 3)pi}.</li>
-        <li data-if="31">You forgot the {m:frac(2, 3)} when integrating. The integral is {m:frac(2, 3)(frac(125, 8)-frac(1, 8))=frac(31, 3)}, not {m:frac(31, 2)}, so {m:S=2 pi*frac(31, 3)=frac(62, 3)pi}.</li>
+        <li data-if="31">You forgot the {m:frac(2, 3)} when integrating. Without it the integral is {m:frac(125, 8)-frac(1, 8)=frac(31, 2)}, so you got {m:S=2 pi*frac(31, 2)=31 pi}. With it the integral is {m:frac(31, 3)}, so {m:S=2 pi*frac(31, 3)=frac(62, 3)pi}.</li>
       </ul>
       <div class="solution"><p>{m:S=2 pi*frac(2, 3)[(x+frac(1, 4))^(3/2)]_0^6=frac(4 pi, 3)(frac(125, 8)-frac(1, 8))}, which is {m:frac(4 pi, 3)*frac(31, 2)=frac(62 pi, 3)}.</p></div>
     </div>
@@ -966,14 +966,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="1.386" data-mode="value">
-      <p class="qtext">The curve {m:y=cosh(x)} has length {m:frac(15, 8)} from {m:x=0} to {m:x=k}. Find {m:k} to 3 decimal places.</p>
-      <ol class="ladder"><li>The length from {m:0} to {m:k} is {m:sinh(k)}. Set {m:sinh(k)=frac(15, 8)}.</li><li>Then {m:cosh(k)=sqrt(1+frac(225, 64))=frac(17, 8)}, and {m:e^k=sinh(k)+cosh(k)}.</li></ol>
+    <div class="q" data-answers="1.946" data-mode="value">
+      <p class="qtext">The curve {m:y=cosh(x)} has length {m:frac(24, 7)} from {m:x=0} to {m:x=k}. Find {m:k} to 3 decimal places.</p>
+      <ol class="ladder"><li>The length from {m:0} to {m:k} is {m:sinh(k)}. Set {m:sinh(k)=frac(24, 7)}.</li><li>Then {m:cosh(k)=sqrt(1+frac(576, 49))=frac(25, 7)}, and {m:e^k=sinh(k)+cosh(k)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1.242">You set {m:cosh(k)=frac(15, 8)}, which is the height of the curve, and not the length. The length is {m:sinh(k)}, so {m:sinh(k)=frac(15, 8)} gives {m:k=ln 4=1.386}, not {m:cosh^(-1)(frac(15, 8))=1.242}.</li>
-        <li data-if="15/8">You took {m:k} to be the length. The length is {m:sinh(k)=frac(15, 8)}, which gives {m:k=ln 4=1.386}, not {m:frac(15, 8)}.</li>
+        <li data-if="1.903">You set {m:cosh(k)=frac(24, 7)}, which is the height of the curve, and not the length. The length is {m:sinh(k)}, so {m:sinh(k)=frac(24, 7)} gives {m:k=ln 7=1.946}, not {m:cosh^(-1)(frac(24, 7))=1.903}.</li>
+        <li data-if="24/7">You took {m:k} to be the length. The length is {m:sinh(k)=frac(24, 7)}, which gives {m:k=ln 7=1.946}, not {m:frac(24, 7)}.</li>
       </ul>
-      <div class="solution"><p>{m:e^k=frac(15, 8)+frac(17, 8)=4}, so {m:k=ln 4=1.386}.</p></div>
+      <div class="solution"><p>{m:e^k=frac(24, 7)+frac(25, 7)=7}, so {m:k=ln 7=1.946}.</p></div>
     </div>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">The curve {m:y=frac(2, 3)x^(3/2)} has length {m:42} from {m:x=0} to {m:x=k}. Find {m:k}. Type only the number.</p>
@@ -1004,7 +1004,7 @@
       <ul class="options">
         <li data-correct>{m:y=cosh(x)}</li>
         <li data-why="The derivative of sinh is cosh, and 1 plus cosh squared is not cosh squared. The root is then bigger than cosh, so this curve has a different length element.">{m:y=sinh(x)}</li>
-        <li data-why="The derivative of this function is tanh, and 1 plus tanh squared is not equal to cosh squared. At x equal to 0, the first is 2 and the second is 1.">{m:y=ln(cosh(x))}</li>
+        <li data-why="The derivative of this function is tanh, and 1 plus tanh squared is not equal to cosh squared. At x equal to 1, the first is about 1.58 and the second is about 2.38.">{m:y=ln(cosh(x))}</li>
       </ul>
       <ol class="ladder"><li>{m:frac(ds, dx)=sqrt(1+(frac(dy, dx))^2)}. Which {m:y} makes this {m:cosh(x)}?</li><li>You need {m:(frac(dy, dx))^2=cosh^2(x)-1}.</li></ol>
       <div class="solution"><p>{m:cosh^2(x)-1=sinh^2(x)}, so {m:frac(dy, dx)=sinh(x)} and {m:y=cosh(x)+K}.</p></div>
@@ -1024,7 +1024,7 @@
         <li data-why="The question gives the limits as 0 and 1, and Ana used them. The mistake is in the integrand, where the square root has been left out.">The upper limit should be 2</li>
       </ul>
       <ol class="ladder"><li>Compare her integrand with {m:sqrt(1+(frac(dy, dx))^2)}.</li><li>Is anything missing?</li></ol>
-      <div class="solution"><p>The integrand is {m:sqrt(1+4x^2)}, not {m:1+4x^2}. With the root, the integral is {m:s=frac(1, 2)(sqrt(5)+sinh^(-1)(2))=1.479}.</p></div>
+      <div class="solution"><p>The integrand is {m:sqrt(1+4x^2)}, not {m:1+4x^2}. With the root, the integral is {m:s=frac(1, 4)(2 sqrt(5)+sinh^(-1)(2))=frac(1, 4)(4.4721+1.4436)=1.479}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> The length of {m:y=x^(3/2)} from {m:x=0} to {m:x=4} is {m:int(0, 4) sqrt(1+x^3) dx}, because {m:y^2=x^3}. What went wrong?</p>
@@ -1037,14 +1037,14 @@
       <div class="solution"><p>{m:frac(dy, dx)=frac(3, 2)x^(1/2)}, so {m:(frac(dy, dx))^2=frac(9, 4)x}. The length is {m:int(0, 4) sqrt(1+frac(9, 4)x) dx=frac(8, 27)(10^(3/2)-1)=9.073}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cleo says:</b> The curve {m:y=sqrt(x)} for {m:0<=x<=2} is spun about the {m:x}-axis, so the surface area is {m:2 pi int(0, 2) x sqrt(1+(frac(dy, dx))^2) dx}. What went wrong?</p>
+      <p class="qtext"><b>Cleo says:</b> The curve {m:y=sqrt(x)} for {m:0<=x<=1} is spun about the {m:x}-axis, so the surface area is {m:2 pi int(0, 1) x sqrt(1+(frac(dy, dx))^2) dx}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The distance from the {m:x}-axis is {m:y}, so {m:y} should replace {m:x}</li>
         <li data-why="The factor of 2 pi is right for one full turn. The mistake is the distance from the axis, which for a spin about the x-axis is y, not x.">The {m:2 pi} should be {m:pi}, because the curve only turns through half a circle</li>
         <li data-why="Surface area always uses the length element, with its square root. The volume formula is the one without a root. The fault is the distance from the axis.">The root should be left out</li>
       </ul>
       <ol class="ladder"><li>Which axis is the curve spun about?</li><li>How far is a point of the curve from that axis?</li></ol>
-      <div class="solution"><p>The band at {m:(x, y)} has radius {m:y}, so {m:S=2 pi int(0, 2) y sqrt(1+(frac(dy, dx))^2) dx=frac(13 pi, 3)}.</p></div>
+      <div class="solution"><p>The band at {m:(x, y)} has radius {m:y}, so {m:S=2 pi int(0, 1) y sqrt(1+(frac(dy, dx))^2) dx=2 pi[frac(2, 3)(x+frac(1, 4))^(3/2)]_0^1}. This is {m:frac(4 pi, 3)(frac(5 sqrt(5), 8)-frac(1, 8))=frac(pi, 6)(5 sqrt(5)-1)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> For {m:x=t^2}, {m:y=t^3}, the length element is {m:ds=sqrt(2t+3t^2) dt}. What went wrong?</p>
@@ -1258,7 +1258,7 @@
     </div>
     <div class="q" data-answers="10/3" data-mode="value" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Find the exact length of the spiral. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>By part (b), the root is {m:frac(5, 4)e^(3 theta/4)}.</li><li>An integral of {m:e^(3 theta/4)} is {m:frac(4, 3)e^(3 theta/4)}.</li><li>At the upper limit,{m:e^(3 theta/4)=e^(ln 3)=3}.</li></ol>
+      <ol class="ladder"><li>By part (b), the root is {m:frac(5, 4)e^(3 theta/4)}.</li><li>An integral of {m:e^(3 theta/4)} is {m:frac(4, 3)e^(3 theta/4)}.</li><li>At the upper limit, {m:e^(3 theta/4)=e^(ln 3)=3}.</li></ol>
       <ul class="wrong">
         <li data-if="15/8">You multiplied by {m:frac(3, 4)} when you integrated {m:e^(3 theta/4)}. Integrating divides by it, so the integral is {m:frac(4, 3)e^(3 theta/4)} and the length is {m:frac(5, 4)*frac(4, 3)*(3-1)=frac(10, 3)}, and not {m:frac(5, 4)*frac(3, 4)*2=frac(15, 8)}.</li>
         <li data-if="5/2">You left out the factor from the integration, so you used {m:frac(5, 4)*(3-1)=frac(5, 2)}. Integrating {m:e^(3 theta/4)} gives a factor {m:frac(4, 3)}, so the length is {m:frac(5, 4)*frac(4, 3)*2=frac(10, 3)}.</li>
@@ -1281,15 +1281,15 @@
     </div>
     <h3>Question 4 (10 marks)</h3>
     <p>The curve {m:y=2 sqrt(x)} for {m:0<=x<=3} is spun through {m:2 pi} about the {m:x}-axis to make a bowl.</p>
-    <div class="q" data-answers="1/2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Find {m:frac(dy, dx)} when {m:x=4}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:frac(dy, dx)} when {m:x=frac(1, 4)}. Type only the number.</p>
       <ol class="ladder"><li>Write {m:2 sqrt(x)} as {m:2x^(1/2)}.</li><li>{m:frac(dy, dx)=x^(-1/2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/4">You took {m:x^(-1/2)} to be {m:frac(1, x)}. It is {m:frac(1, sqrt(x))}, which is {m:frac(1, 2)} at {m:x=4}, and not {m:frac(1, 4)}.</li>
+        <li data-if="4">You took {m:x^(-1/2)} to be {m:frac(1, x)}, which is 4 at {m:x=frac(1, 4)}. It is {m:frac(1, sqrt(x))}, which is {m:frac(1, frac(1, 2))=2} there, and not 4.</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(dy, dx)=x^(-1/2)=frac(1, sqrt(x))}, which is {m:frac(1, 2)} at {m:x=4}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=x^(-1/2)}</li><li><b>A1</b> for {m:frac(1, 2)}</li></ul>
+        <p>{m:frac(dy, dx)=x^(-1/2)=frac(1, sqrt(x))}, which is {m:frac(1, frac(1, 2))=2} at {m:x=frac(1, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=x^(-1/2)}</li><li><b>A1</b> for 2</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
