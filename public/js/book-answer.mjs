@@ -50,7 +50,7 @@ function ordinalEnding(n, typed) {
 }
 
 // Function names. In algebra each is one symbol with its argument: "ln" is never the letters l times n.
-const FUNCTION_NAMES = 'arcsin|arccos|arctan|cosec|sin|cos|tan|sec|cot|ln|log|exp';
+const FUNCTION_NAMES = 'arcsin|arccos|arctan|cosech|sinh|cosh|tanh|sech|coth|cosec|sin|cos|tan|sec|cot|ln|log|exp';
 const GREEK = '[\\u03b1-\\u03c9]';
 
 // The name of the thing asked for, then "=": dropped, so "S_10 = 1060" is read as 1060. One of

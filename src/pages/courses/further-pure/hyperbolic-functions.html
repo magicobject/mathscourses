@@ -1,0 +1,1346 @@
+<main class="book strand-fp-hyperbolic" data-calc="scientific" data-book-page="topic" data-topic="hyperbolic-functions">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hyperbolic functions &middot; Part 2</span>
+      <h1>Hyperbolic functions</h1>
+      <p class="lead">Add {m:e^x} and {m:e^(-x)}, halve the result, and you have a function called {m:cosh(x)}. Subtract and halve, and you have {m:sinh(x)}. Nothing else goes into them, yet they behave like a second family of trig functions: {m:cosh} and {m:sinh} have their own graphs, their own identities that look almost like the ones you know, and a rule (Osborn&rsquo;s rule) that turns each trig identity into the matching hyperbolic one. This page builds them from {m:e^x}, draws their graphs, proves their identities and uses them to solve equations such as {m:5cosh(x)-3sinh(x)=5}.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next two topics, on inverse hyperbolic functions and on the calculus of hyperbolic functions, which are built on everything here; in exam questions that ask you to prove a hyperbolic identity from the exponential definitions, or to solve an equation in {m:sinh} and {m:cosh}; and later on, in arc length, where these functions turn up. A chain hanging between two posts takes the shape of a {m:cosh} curve.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Hyperbolic functions</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a> and <a href="../a-level/functions.html">Functions</a>. You need to be comfortable with {m:e^x} and {m:ln(x)} as inverses of each other, with the laws of indices, and with the ideas of range, even and odd functions. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-sinh-cosh-and-tanh-from-e-to-the-x">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include the definitions of the hyperbolic functions, their graphs, the identities and Osborn&rsquo;s rule, and solving equations. Boards differ over which identities you must remember and which are printed in the formula booklet, and over the reciprocal functions {m:sech}, {m:cosech} and {m:coth}, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Calculator or by hand?</b> Exact answers, such as {m:frac(4, 5)} or {m:ln(2)}, are done by hand. A scientific calculator has {m:sinh}, {m:cosh} and {m:tanh} keys, often behind a hyperbolic button, and they are useful for decimal answers and for checking. If yours does not have them, work from {m:e^x}: you can always do that.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type an answer that is a formula on one line, with brackets round the argument of a function: <span class="typed">sinh(3x)</span>, <span class="typed">cosh(x)^2</span>. Type a power of {m:e} with its power in brackets: <span class="typed">e^(2x)</span>, <span class="typed">e^(-x)</span>.</li>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>A decimal answer says how many decimal places. Questions that ask for a logarithm give the answer as {m:ln(k)} and ask for the number {m:k}.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Work out {m:e^(ln 5)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e^x} and {m:ln(x)} undo each other.</li><li>What happens when you put {m:ln 5} into {m:e^x}?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.609">That is {m:ln 5}, the power you put in. {m:e^(ln 5)} is {m:e} raised to that power, and the two functions undo each other, which leaves 5.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(ln 5)=5}, because {m:e^x} undoes {m:ln(x)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">Work out {m:e^(-ln 2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>A negative power means a reciprocal.</li><li>{m:e^(-ln 2)=frac(1, e^(ln 2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That drops the minus sign. {m:e^(ln 2)=2}, but {m:e^(-ln 2)} is its reciprocal, {m:frac(1, 2)}.</li>
+        <li data-if="-2">A power of {m:e} is never negative. {m:e^(-ln 2)=frac(1, 2)}, a positive number.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-ln 2)=frac(1, e^(ln 2))=frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">{m:f(x)=x^3}. Find {m:f(-2)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:-2} in for {m:x}.</li><li>Cube it: {m:(-2)*(-2)*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">An odd power keeps the sign: {m:(-2)^3=-8}. The sign would only vanish for an even power.</li>
+        <li data-if="-6">That is {m:3*(-2)}. {m:x^3} means {m:x} multiplied by itself three times: {m:(-2)^3=-8}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-2)^3=(-2)*(-2)*(-2)=4*(-2)=-8}. This is an odd function: {m:f(-x)=-f(x)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.946" data-mode="value">
+      <p class="qtext">Solve {m:e^x=7}. Give {m:x} to 3 decimal places.</p>
+      <ol class="ladder"><li>Take natural logs of both sides.</li><li>{m:x=ln(7)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.845">That is log to base 10 of 7. The inverse of {m:e^x} is the natural log, {m:ln(7)=1.946}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=ln(7)=1.946} to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:u^2-5u+4=0} has two roots. Find the larger one. Type only the number.</p>
+      <ol class="ladder"><li>Factorise: two numbers that multiply to 4 and add to 5.</li><li>{m:(u-1)(u-4)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the smaller root. The roots are 1 and 4, and the larger is 4.</li>
+        <li data-if="-4">Both roots are positive: {m:(u-1)(u-4)=0} gives {m:u=1} or {m:u=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:(u-1)(u-4)=0}, so {m:u=1} or {m:u=4}. The larger is 4.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Simplify {m:e^x*e^(-x)}. Type only the number.</p>
+      <ol class="ladder"><li>When you multiply powers of the same base, add the powers.</li><li>{m:x+(-x)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The powers add to 0, but the answer is {m:e^0}, and {m:e^0=1}, not 0.</li>
+      </ul>
+      <div class="solution"><p>{m:e^x*e^(-x)=e^(x-x)=e^0=1}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Sinh, cosh and tanh from e to the x</h2>
+    <p>Every function can be split into an even part and an odd part. For {m:e^x} the two parts have names. The even part, {m:frac(e^x+e^(-x), 2)}, is {m:cosh(x)}, and the odd part, {m:frac(e^x-e^(-x), 2)}, is {m:sinh(x)}. Their ratio is {m:tanh(x)}. These are the <b>hyperbolic functions</b>. The names are short for hyperbolic cosine, hyperbolic sine and hyperbolic tangent.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:sinh(x)=frac(e^x-e^(-x), 2)}, {m:cosh(x)=frac(e^x+e^(-x), 2)} and {m:tanh(x)=frac(sinh(x), cosh(x))=frac(e^x-e^(-x), e^x+e^(-x))}. The reciprocals are {m:sech(x)=frac(1, cosh(x))}, {m:cosech(x)=frac(1, sinh(x))} and {m:coth(x)=frac(1, tanh(x))}. Two facts follow at once: {m:cosh(x)+sinh(x)=e^x} and {m:cosh(x)-sinh(x)=e^(-x)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the values at 0</h3>
+      <p>Find {m:sinh(0)}, {m:cosh(0)} and {m:tanh(0)}.</p>
+      <ol class="steps">
+        <li>{m:e^0=1}, so {m:sinh(0)=frac(1-1, 2)=0}.</li>
+        <li>{m:cosh(0)=frac(1+1, 2)=1}.</li>
+        <li>{m:tanh(0)=frac(0, 1)=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact value</h3>
+      <p>Find {m:sinh(ln 2)}, {m:cosh(ln 2)} and {m:tanh(ln 2)} as fractions.</p>
+      <ol class="steps">
+        <li>{m:e^(ln 2)=2} and {m:e^(-ln 2)=frac(1, 2)}.</li>
+        <li>{m:sinh(ln 2)=frac(2-frac(1, 2), 2)=frac(3, 4)}.</li>
+        <li>{m:cosh(ln 2)=frac(2+frac(1, 2), 2)=frac(5, 4)}.</li>
+        <li>{m:tanh(ln 2)=frac(3, 4)/frac(5, 4)=frac(3, 5)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a value from a calculator</h3>
+      <p>Work out {m:cosh(1.5)} to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:e^(1.5)=4.4817} and {m:e^(-1.5)=0.2231}.</li>
+        <li>{m:cosh(1.5)=frac(4.4817+0.2231, 2)=2.352}.</li>
+      </ol>
+      <p>A calculator&rsquo;s {m:cosh} key gives the same value.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: even and odd</h3>
+      <p>Show that {m:sinh(-x)=-sinh(x)} and {m:cosh(-x)=cosh(x)}.</p>
+      <ol class="steps">
+        <li>Replace {m:x} by {m:-x}: {m:e^x} becomes {m:e^(-x)}, and {m:e^(-x)} becomes {m:e^x}.</li>
+        <li>{m:sinh(-x)=frac(e^(-x)-e^x, 2)=-frac(e^x-e^(-x), 2)=-sinh(x)}.</li>
+        <li>{m:cosh(-x)=frac(e^(-x)+e^x, 2)=cosh(x)}.</li>
+      </ol>
+      <p>So {m:sinh} is an odd function, and {m:cosh} is an even function. Then {m:tanh(-x)=-tanh(x)}, so {m:tanh} is odd.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: e to the x from cosh and sinh</h3>
+      <p>Given {m:cosh(x)=frac(5, 3)} and {m:sinh(x)=frac(4, 3)}, find {m:e^x} and {m:e^(-x)}.</p>
+      <ol class="steps">
+        <li>{m:e^x=cosh(x)+sinh(x)=frac(5, 3)+frac(4, 3)=3}.</li>
+        <li>{m:e^(-x)=cosh(x)-sinh(x)=frac(5, 3)-frac(4, 3)=frac(1, 3)}.</li>
+        <li>Check: {m:e^x*e^(-x)=3*frac(1, 3)=1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:cosh(ln 5)} as a fraction.</p>
+      <ol class="steps">
+        <li>{m:e^(ln 5)=a}, where {m:a=}<span class="blank" data-answers="5">___</span>. So {m:e^(-ln 5)=frac(1, 5)}.</li>
+        <li>{m:cosh(ln 5)=frac(5+frac(1, 5), 2)=frac(k, 5)}, where {m:k=}<span class="blank" data-answers="13">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cosh(ln 5)=frac(frac(26, 5), 2)=frac(13, 5)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sinh, cosh and tanh from e to the x</h2>
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">Work out {m:sinh(ln 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:e^(ln 3)=3} and {m:e^(-ln 3)=frac(1, 3)}.</li><li>{m:sinh(ln 3)=frac(3-frac(1, 3), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/3">You did not halve. {m:3-frac(1, 3)=frac(8, 3)} is the numerator, and the definition divides it by 2, giving {m:frac(4, 3)}.</li>
+        <li data-if="10/3">You added, which gives {m:cosh(ln 3)}. {m:sinh} subtracts: {m:3-frac(1, 3)=frac(8, 3)}, and half of that is {m:frac(4, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(frac(8, 3), 2)=frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="17/8" data-mode="value">
+      <p class="qtext">Work out {m:cosh(ln 4)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:e^(ln 4)=4} and {m:e^(-ln 4)=frac(1, 4)}.</li><li>{m:cosh(ln 4)=frac(4+frac(1, 4), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17/4">You did not halve. {m:4+frac(1, 4)=frac(17, 4)} is the numerator, and the definition divides it by 2, giving {m:frac(17, 8)}.</li>
+        <li data-if="15/8">You subtracted, which gives {m:sinh(ln 4)}. {m:cosh} adds: {m:4+frac(1, 4)=frac(17, 4)}, and half of that is {m:frac(17, 8)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(ln 4)=frac(4+frac(1, 4), 2)=frac(frac(17, 4), 2)=frac(17, 8)}.</p></div>
+    </div>
+    <div class="q" data-answers="4/5" data-mode="value">
+      <p class="qtext">Work out {m:tanh(ln 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:tanh(x)=frac(sinh(x), cosh(x))}.</li><li>{m:sinh(ln 3)=frac(4, 3)} and {m:cosh(ln 3)=frac(5, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/4">That is upside down: {m:cosh} divided by {m:sinh}. {m:tanh} is {m:sinh} over {m:cosh}, {m:frac(4, 3)/frac(5, 3)=frac(4, 5)}.</li>
+        <li data-if="4/3">That is {m:sinh(ln 3)} on its own. {m:tanh} divides by {m:cosh(ln 3)=frac(5, 3)}, giving {m:frac(4, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:tanh(ln 3)=frac(frac(4, 3), frac(5, 3))=frac(4, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="12/5" data-mode="value">
+      <p class="qtext">Work out {m:sinh(ln 5)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:e^(ln 5)=5} and {m:e^(-ln 5)=frac(1, 5)}.</li><li>{m:sinh(ln 5)=frac(5-frac(1, 5), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13/5">You added, which gives {m:cosh(ln 5)}. {m:sinh} subtracts: {m:5-frac(1, 5)=frac(24, 5)}, and half of that is {m:frac(12, 5)}.</li>
+        <li data-if="24/5">You did not halve. {m:5-frac(1, 5)=frac(24, 5)} is the numerator, and the definition divides it by 2, giving {m:frac(12, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(ln 5)=frac(5-frac(1, 5), 2)=frac(frac(24, 5), 2)=frac(12, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="3.627" data-mode="value">
+      <p class="qtext">Work out {m:sinh(2)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:sinh(2)=frac(e^2-e^(-2), 2)}.</li><li>{m:e^2=7.389} and {m:e^(-2)=0.135}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.254">You did not halve. {m:e^2-e^(-2)=7.254} is the numerator, and half of it is 3.627.</li>
+        <li data-if="3.762">You added, which gives {m:cosh(2)=3.762}. {m:sinh} subtracts: {m:frac(7.389-0.135, 2)=3.627}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(2)=frac(7.389-0.135, 2)=3.627} to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="e^x" data-mode="exact">
+      <p class="qtext">Write {m:cosh(x)+sinh(x)} in terms of {m:e}, as one power. Type your answer on one line, like <span class="typed">e^(3x)</span>.</p>
+      <ol class="ladder"><li>Write both out in terms of {m:e^x} and {m:e^(-x)}.</li><li>The two halves add up to a whole.</li></ol>
+      <ul class="wrong">
+        <li data-if="2e^x">You did not halve. {m:frac(e^x+e^(-x), 2)+frac(e^x-e^(-x), 2)=frac(2e^x, 2)}, which is {m:e^x}, not {m:2e^x}.</li>
+        <li data-if="e^(-x)">That is {m:cosh(x)-sinh(x)}. Adding, the {m:e^(-x)} terms cancel and the {m:e^x} terms stay.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(e^x+e^(-x), 2)+frac(e^x-e^(-x), 2)=frac(2e^x, 2)=e^x}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">{m:sinh(x)=frac(3, 4)} and {m:cosh(x)=frac(5, 4)}. Find {m:e^(-x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:cosh(x)-sinh(x)=e^(-x)}.</li><li>{m:frac(5, 4)-frac(3, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:e^x=cosh(x)+sinh(x)=frac(5, 4)+frac(3, 4)=2}. {m:e^(-x)} is {m:cosh(x)-sinh(x)}, the reciprocal of 2.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(-x)=cosh(x)-sinh(x)=frac(5, 4)-frac(3, 4)=frac(1, 2)}. This agrees with {m:e^x=2}, because {m:e^x*e^(-x)=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about {m:cosh(x)} is true for every real {m:x}?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh(x)>=1}</li>
+        <li data-why="That describes the cosine function. The hyperbolic cosine has no upper limit: it grows as e to the x does.">{m:-1<=cosh(x)<=1}</li>
+        <li data-why="Both e to the x and e to the minus x are positive, so their sum is positive, and halving keeps it positive.">{m:cosh(x)} can be negative</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:cosh(x)} using {m:e^x} and {m:e^(-x)}.</li><li>Try {m:x=0}, then a large {m:x}.</li></ol>
+      <div class="solution"><p>{m:cosh(0)=1}, and for any other {m:x} the sum {m:e^x+e^(-x)} is bigger than 2, so {m:cosh(x)>=1}, with equality only at {m:x=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is {m:sinh(-x)} equal to?</p>
+      <ul class="options">
+        <li data-correct>{m:-sinh(x)}</li>
+        <li data-why="That would make sinh an even function. Swapping x for minus x swaps the two exponentials in the numerator, which reverses the subtraction and changes the sign.">{m:sinh(x)}</li>
+        <li data-why="That is the reciprocal function, cosech. Replacing x by minus x does not take a reciprocal.">{m:frac(1, sinh(x))}</li>
+      </ul>
+      <ol class="ladder"><li>Replace {m:x} by {m:-x} in {m:frac(e^x-e^(-x), 2)}.</li><li>{m:e^(-(-x))=e^x}.</li></ol>
+      <div class="solution"><p>{m:sinh(-x)=frac(e^(-x)-e^x, 2)=-sinh(x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The graphs</h2>
+    <p>Adding or subtracting {m:e^x} and {m:e^(-x)} gives three shapes with very different behaviour. For large positive {m:x}, {m:e^(-x)} is tiny, so {m:sinh(x)} and {m:cosh(x)} are both close to {m:frac(e^x, 2)}. For large negative {m:x}, it is {m:e^x} that is tiny, and the two functions are close to {m:-frac(e^(-x), 2)} and {m:frac(e^(-x), 2)}.</p>
+    <figure class="figure-lg">{fig:hyperbolic-functions-sinh-cosh-graph}<figcaption>The graphs of {m:y=cosh(x)} (solid) and {m:y=sinh(x)} (dashed), with the dotted curve {m:y=frac(e^x, 2)}. For large {m:x} both of them join it. The dots show {m:x=ln 2}, where {m:sinh} is {m:frac(3, 4)} and {m:cosh} is {m:frac(5, 4)}.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> {m:cosh(x)} is even: its graph is symmetric about the {m:y}-axis, with its lowest point at {m:(0, 1)}, so its range is {m:y>=1}. {m:sinh(x)} is odd: its graph has rotational symmetry about the origin, passes through {m:(0, 0)}, always rises, and takes every value, so its range is all real numbers. {m:tanh(x)} is odd, passes through the origin, and always lies between the lines {m:y=-1} and {m:y=1}, which it gets closer to but never reaches.</p>
+    </div>
+    <figure class="figure-lg">{fig:hyperbolic-functions-tanh-graph}<figcaption>The graph of {m:y=tanh(x)} between its two asymptotes, {m:y=1} and {m:y=-1}. The dot marks one point on the curve.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: why tanh stays between minus 1 and 1</h3>
+      <p>Show that {m:tanh(x)} gets close to 1 for large positive {m:x}, and never reaches it.</p>
+      <ol class="steps">
+        <li>Divide the numerator and denominator of {m:frac(e^x-e^(-x), e^x+e^(-x))} by {m:e^x}: {m:tanh(x)=frac(1-e^(-2x), 1+e^(-2x))}.</li>
+        <li>For large {m:x}, {m:e^(-2x)} is very small, so {m:tanh(x)} is close to {m:frac(1, 1)=1}.</li>
+        <li>The numerator is always smaller than the denominator, because {m:e^(-2x)>0}, so {m:tanh(x)<1} for every {m:x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how many solutions</h3>
+      <p>How many solutions are there to {m:cosh(x)=3}, to {m:sinh(x)=3} and to {m:tanh(x)=3}?</p>
+      <ol class="steps">
+        <li>{m:cosh(x)=3}: the range of {m:cosh} is {m:y>=1}, so 3 is reached. The graph is symmetric, so there are two solutions, {m:x} and {m:-x}.</li>
+        <li>{m:sinh(x)=3}: {m:sinh} rises through every value exactly once, so there is one solution.</li>
+        <li>{m:tanh(x)=3}: the range of {m:tanh} is {m:-1<y<1}, so there is no solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: moving the graph</h3>
+      <p>The curve {m:y=4cosh(x)-1} has a minimum point. Find it.</p>
+      <ol class="steps">
+        <li>{m:cosh(x)} has its minimum value, 1, at {m:x=0}.</li>
+        <li>So {m:y} has its minimum at {m:x=0}, where {m:y=4*1-1=3}.</li>
+        <li>The minimum point is {m:(0, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the range after a transformation</h3>
+      <p>Find the range of {m:y=2+3tanh(x)}.</p>
+      <ol class="steps">
+        <li>{m:-1<tanh(x)<1}, so {m:-3<3tanh(x)<3}.</li>
+        <li>Add 2: {m:-1<y<5}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the equation of the horizontal asymptote on the right of {m:y=5tanh(x)}, and the minimum value of {m:y=cosh(x)+6}.</p>
+      <ol class="steps">
+        <li>For large {m:x}, {m:tanh(x)} is close to 1, so {m:y} is close to {m:5*1=k}, where {m:k=}<span class="blank" data-answers="5">___</span>.</li>
+        <li>The minimum of {m:cosh(x)} is 1, so the minimum of {m:cosh(x)+6} is {m:m}, where {m:m=}<span class="blank" data-answers="7">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The asymptote is {m:y=5}, and the minimum value is 7.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the graphs</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the minimum value of {m:3cosh(x)+2}. Type only the number.</p>
+      <ol class="ladder"><li>What is the smallest value {m:cosh(x)} can take?</li><li>The minimum of {m:cosh(x)} is 1, at {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That uses {m:cosh(0)=0}. In fact {m:cosh(0)=1}, so the {m:3cosh(x)} contributes 3 at its smallest: {m:3*1+2=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(x)>=1}, so {m:3cosh(x)+2>=3*1+2=5}, with equality at {m:x=0}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">As {m:x} gets large, the curve {m:y=2tanh(x)} approaches the line {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>What does {m:tanh(x)} approach for large {m:x}?</li><li>{m:tanh(x)} approaches 1, and the 2 multiplies it.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the asymptote of {m:tanh(x)} on its own. The 2 in front multiplies it, so the curve approaches {m:2*1=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:tanh(x)} approaches 1, so {m:2tanh(x)} approaches 2.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many solutions does {m:cosh(x)=3} have? Type only the number.</p>
+      <ol class="ladder"><li>Sketch {m:y=cosh(x)} and draw the line {m:y=3}.</li><li>{m:cosh} is an even function.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The graph is symmetric about the {m:y}-axis, so a solution {m:x} always comes with its mirror image {m:-x}. There are two.</li>
+        <li data-if="0">The range of {m:cosh} is {m:y>=1}, and 3 is bigger than 1, so the line {m:y=3} does cross the curve.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(x)} takes the value 3 twice, once for positive {m:x} and once for the negative of it.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many solutions does {m:sinh(x)=5} have? Type only the number.</p>
+      <ol class="ladder"><li>Sketch {m:y=sinh(x)} and draw the line {m:y=5}.</li><li>Does {m:sinh} ever turn round?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">{m:sinh} is odd, not even, and it always rises. It reaches each value once. Two solutions is the answer for {m:cosh}, not {m:sinh}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(x)} rises through every value exactly once, so there is one solution.</p></div>
+    </div>
+    <div class="q" data-answers="-3/4" data-mode="value">
+      <p class="qtext">Work out {m:sinh(-ln 2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh} is an odd function: {m:sinh(-x)=-sinh(x)}.</li><li>{m:sinh(ln 2)=frac(3, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/4">You lost the sign. {m:sinh} is odd, so {m:sinh(-ln 2)=-sinh(ln 2)=-frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(-ln 2)=-sinh(ln 2)=-frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">Work out {m:cosh(-ln 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:cosh} is an even function: {m:cosh(-x)=cosh(x)}.</li><li>{m:cosh(ln 3)=frac(3+frac(1, 3), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5/3">You changed the sign. {m:cosh} is even, so {m:cosh(-ln 3)=cosh(ln 3)=frac(5, 3)}, which is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(-ln 3)=cosh(ln 3)=frac(3+frac(1, 3), 2)=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The range of {m:y=4+tanh(x)} is {m:m<y<n}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:-1<tanh(x)<1}.</li><li>Add 4 to every part.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the upper end of the range of {m:tanh(x)} on its own. Adding 4 moves every part up by 4: {m:3<y<5}.</li>
+        <li data-if="4">That is the value of {m:y} at {m:x=0}, where {m:tanh(0)=0}. The upper end of the range is {m:4+1=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:-1<tanh(x)<1}, so {m:3<y<5}, and {m:n=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which description fits the graph of {m:y=cosh(x)}?</p>
+      <ul class="options">
+        <li data-correct>Symmetric about the {m:y}-axis, with a lowest point at {m:(0, 1)}</li>
+        <li data-why="That describes sinh, which is odd. The graph of cosh crosses the y-axis at 1, not at the origin.">Rotational symmetry about the origin, passing through the origin</li>
+        <li data-why="Those belong to tanh. The graph of cosh has no horizontal asymptote: it grows without limit in both directions.">Horizontal asymptotes at {m:y=1} and {m:y=-1}</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:cosh} even or odd?</li><li>What is {m:cosh(0)}?</li></ol>
+      <div class="solution"><p>{m:cosh} is even, so its graph is symmetric about the {m:y}-axis, and its lowest value is {m:cosh(0)=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many solutions does {m:tanh(x)=1} have?</p>
+      <ul class="options">
+        <li data-correct>None, because {m:tanh(x)<1} for every {m:x}</li>
+        <li data-why="At x equal to zero the value of tanh is zero, not one. The value one is only approached for large x.">One, at {m:x=0}</li>
+        <li data-why="The value of tanh gets closer and closer to one as x grows, but the numerator is always a little smaller than the denominator, so it never equals one.">One, for a very large {m:x}</li>
+      </ul>
+      <ol class="ladder"><li>Look at the graph of {m:tanh(x)} and the line {m:y=1}.</li><li>Write {m:tanh(x)} as {m:frac(1-e^(-2x), 1+e^(-2x))}.</li></ol>
+      <div class="solution"><p>{m:frac(1-e^(-2x), 1+e^(-2x))<1} because {m:e^(-2x)>0}, so {m:tanh(x)} never equals 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Identities and Osborn&rsquo;s rule</h2>
+    <p>The hyperbolic functions obey identities that look very like the trig ones. They are close relatives, but not twins: some signs change. Two ways to find the right version are to prove it from the definitions in {m:e^x}, which always works, and to use <b>Osborn&rsquo;s rule</b>, which is a quick way to turn a trig identity into a hyperbolic one.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:cosh^2(x)-sinh^2(x)=1}. Dividing by {m:cosh^2(x)} gives {m:1-tanh^2(x)=sech^2(x)}. The double angle results are {m:sinh(2x)=2sinh(x)cosh(x)} and {m:cosh(2x)=cosh^2(x)+sinh^2(x)=2cosh^2(x)-1=1+2sinh^2(x)}. The addition formulae are {m:sinh(A+B)=sinh(A)cosh(B)+cosh(A)sinh(B)} and {m:cosh(A+B)=cosh(A)cosh(B)+sinh(A)sinh(B)}.</p>
+    </div>
+    <div class="key">
+      <p><b>Osborn&rsquo;s rule.</b> To turn a trig identity into a hyperbolic one, replace each trig function by the hyperbolic one with the same name (so {m:cos} becomes {m:cosh}), and change the sign of any term that has a product of two sines in it. A square of a sine counts, so does {m:sin^3}, and so does {m:tan^2}, because {m:tan} is {m:sin} over {m:cos}. For example, {m:cos(2x)=1-2sin^2(x)} becomes {m:cosh(2x)=1+2sinh^2(x)}.</p>
+      <p>It is a memory aid, not a proof. In an exam question that says &ldquo;show that&rdquo;, use the definitions, unless the question lets you quote an identity.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: cosh squared minus sinh squared</h3>
+      <p>Show that {m:cosh^2(x)-sinh^2(x)=1}.</p>
+      <ol class="steps">
+        <li>{m:cosh^2(x)=frac(e^(2x)+2+e^(-2x), 4)}, because {m:e^x*e^(-x)=1}.</li>
+        <li>{m:sinh^2(x)=frac(e^(2x)-2+e^(-2x), 4)}.</li>
+        <li>Subtract: {m:frac(2-(-2), 4)=frac(4, 4)=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: Osborn&rsquo;s rule on an addition formula</h3>
+      <p>Use Osborn&rsquo;s rule to write down {m:cosh(A+B)}, given {m:cos(A+B)=cos(A)cos(B)-sin(A)sin(B)}.</p>
+      <ol class="steps">
+        <li>Replace each function: {m:cosh(A+B)=cosh(A)cosh(B)-sinh(A)sinh(B)}, so far.</li>
+        <li>The term {m:sin(A)sin(B)} is a product of two sines, so its sign changes.</li>
+        <li>{m:cosh(A+B)=cosh(A)cosh(B)+sinh(A)sinh(B)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: Osborn&rsquo;s rule with a tangent</h3>
+      <p>Write down {m:tanh(2x)}, given {m:tan(2x)=frac(2tan(x), 1-tan^2(x))}.</p>
+      <ol class="steps">
+        <li>Replace each function: {m:frac(2tanh(x), 1-tanh^2(x))}, so far.</li>
+        <li>{m:tan^2(x)} contains two sines, so its sign changes.</li>
+        <li>{m:tanh(2x)=frac(2tanh(x), 1+tanh^2(x))}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the other functions from one</h3>
+      <p>Given {m:cosh(x)=frac(5, 4)} with {m:x>0}, find {m:sinh(x)}, {m:sinh(2x)} and {m:cosh(2x)}.</p>
+      <ol class="steps">
+        <li>{m:sinh^2(x)=cosh^2(x)-1=frac(25, 16)-1=frac(9, 16)}. For {m:x>0}, {m:sinh(x)>0}, so {m:sinh(x)=frac(3, 4)}.</li>
+        <li>{m:sinh(2x)=2sinh(x)cosh(x)=2*frac(3, 4)*frac(5, 4)=frac(15, 8)}.</li>
+        <li>{m:cosh(2x)=cosh^2(x)+sinh^2(x)=frac(25, 16)+frac(9, 16)=frac(17, 8)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tanh of a double angle</h3>
+      <p>Given {m:tanh(x)=frac(1, 3)}, find {m:tanh(2x)}.</p>
+      <ol class="steps">
+        <li>{m:tanh(2x)=frac(2tanh(x), 1+tanh^2(x))=frac(frac(2, 3), 1+frac(1, 9))}.</li>
+        <li>{m:1+frac(1, 9)=frac(10, 9)}, so {m:tanh(2x)=frac(2, 3)*frac(9, 10)=frac(3, 5)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Given {m:sinh(x)=frac(4, 3)} and {m:x>0}, find {m:cosh(x)} and {m:cosh(2x)}.</p>
+      <ol class="steps">
+        <li>{m:cosh^2(x)=1+sinh^2(x)=1+frac(16, 9)=frac(a, 9)}, where {m:a=}<span class="blank" data-answers="25">___</span>.</li>
+        <li>So {m:cosh(x)=frac(5, 3)}, taking the positive root, and {m:cosh(2x)=2cosh^2(x)-1=frac(50, 9)-1=frac(b, 9)}, where {m:b=}<span class="blank" data-answers="41">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:cosh(x)=frac(5, 3)} and {m:cosh(2x)=frac(41, 9)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: identities and Osborn&rsquo;s rule</h2>
+    <div class="q" data-answers="12/5" data-mode="value">
+      <p class="qtext">{m:cosh(x)=frac(13, 5)} and {m:x>0}. Find {m:sinh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:cosh^2(x)-sinh^2(x)=1}.</li><li>{m:sinh^2(x)=frac(169, 25)-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="144/25">That is {m:sinh^2(x)}, the square. Take the square root: {m:sqrt(frac(144, 25))=frac(12, 5)}.</li>
+        <li data-if="-12/5">The question says {m:x>0}, and {m:sinh(x)} is positive for positive {m:x}. The negative root would belong to {m:x<0}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh^2(x)=frac(169, 25)-1=frac(144, 25)}, and {m:sinh(x)>0} for {m:x>0}, so {m:sinh(x)=frac(12, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="17/15" data-mode="value">
+      <p class="qtext">{m:sinh(x)=frac(8, 15)}. Find {m:cosh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:cosh^2(x)=1+sinh^2(x)}.</li><li>{m:1+frac(64, 225)=frac(289, 225)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="161/225">You subtracted: {m:1-frac(64, 225)=frac(161, 225)}. The identity is {m:cosh^2(x)-sinh^2(x)=1}, so {m:cosh^2(x)=1+sinh^2(x)=frac(289, 225)}, and {m:cosh(x)=frac(17, 15)}.</li>
+        <li data-if="289/225">That is {m:cosh^2(x)}, the square. Take the square root: {m:sqrt(frac(289, 225))=frac(17, 15)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh^2(x)=1+frac(64, 225)=frac(289, 225)}, and {m:cosh(x)>0}, so {m:cosh(x)=frac(17, 15)}.</p></div>
+    </div>
+    <div class="q" data-answers="65/72" data-mode="value">
+      <p class="qtext">{m:sinh(x)=frac(5, 12)} and {m:cosh(x)=frac(13, 12)}. Find {m:sinh(2x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh(2x)=2sinh(x)cosh(x)}.</li><li>{m:2*frac(5, 12)*frac(13, 12)=frac(130, 144)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/6">That is {m:2sinh(x)}, with the factor {m:cosh(x)} missing. {m:sinh(2x)=2sinh(x)cosh(x)=frac(65, 72)}.</li>
+        <li data-if="65/144">You left out the 2. {m:sinh(2x)=2sinh(x)cosh(x)}, which is twice {m:frac(65, 144)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(2x)=2*frac(5, 12)*frac(13, 12)=frac(130, 144)=frac(65, 72)}.</p></div>
+    </div>
+    <div class="q" data-answers="97/72" data-mode="value">
+      <p class="qtext">{m:sinh(x)=frac(5, 12)} and {m:cosh(x)=frac(13, 12)}. Find {m:cosh(2x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:cosh(2x)=cosh^2(x)+sinh^2(x)}.</li><li>{m:frac(169, 144)+frac(25, 144)=frac(194, 144)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:cosh^2(x)-sinh^2(x)}, which is always 1. For {m:cosh(2x)} the two squares are added: {m:frac(169, 144)+frac(25, 144)=frac(97, 72)}.</li>
+        <li data-if="169/144">That is {m:cosh^2(x)} alone. {m:cosh(2x)=cosh^2(x)+sinh^2(x)}, so add {m:frac(25, 144)} as well.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(2x)=frac(169, 144)+frac(25, 144)=frac(194, 144)=frac(97, 72)}.</p></div>
+    </div>
+    <div class="q" data-answers="4/5" data-mode="value">
+      <p class="qtext">{m:tanh(x)=frac(1, 2)}. Find {m:tanh(2x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:tanh(2x)=frac(2tanh(x), 1+tanh^2(x))}.</li><li>{m:1+frac(1, 4)=frac(5, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">You used the trig version, with a minus in the denominator: {m:1-frac(1, 4)=frac(3, 4)}. For {m:tanh} the sign changes, as Osborn&rsquo;s rule says, so the denominator is {m:1+frac(1, 4)=frac(5, 4)}, and the answer is {m:frac(4, 5)}.</li>
+        <li data-if="1">That is {m:2tanh(x)} on its own, with the denominator missing. Divide by {m:1+tanh^2(x)=frac(5, 4)}, giving {m:frac(4, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:tanh(2x)=frac(2*frac(1, 2), 1+frac(1, 4))=frac(1, frac(5, 4))=frac(4, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="sinh(2x);sinh2x" data-mode="exact">
+      <p class="qtext">Write {m:2sinh(x)cosh(x)} as one function. Type your answer on one line, like <span class="typed">tanh(5x)</span>.</p>
+      <ol class="ladder"><li>This is the double angle formula for {m:sinh}, read backwards.</li><li>{m:sinh(2x)=2sinh(x)cosh(x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="cosh(2x)">{m:cosh(2x)} is {m:cosh^2(x)+sinh^2(x)}. The product {m:2sinh(x)cosh(x)} is {m:sinh(2x)}.</li>
+        <li data-if="2sinh(2x)">The 2 in front is already part of the formula: {m:sinh(2x)=2sinh(x)cosh(x)}. Writing the 2 again doubles it.</li>
+      </ul>
+      <div class="solution"><p>{m:2sinh(x)cosh(x)=sinh(2x)}.</p></div>
+    </div>
+    <div class="q" data-answers="cosh(2x);cosh2x" data-mode="exact">
+      <p class="qtext">Write {m:1+2sinh^2(x)} as one function. Type your answer on one line, like <span class="typed">tanh(5x)</span>.</p>
+      <ol class="ladder"><li>One of the forms of {m:cosh(2x)} is {m:1+2sinh^2(x)}.</li><li>Osborn&rsquo;s rule: {m:cos(2x)=1-2sin^2(x)}, with the sign changed.</li></ol>
+      <ul class="wrong">
+        <li data-if="sinh(2x)">{m:sinh(2x)} is {m:2sinh(x)cosh(x)}. The form with a 1 and a {m:sinh^2} in it is {m:cosh(2x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(2x)=1+2sinh^2(x)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Osborn&rsquo;s rule turns {m:sin(3x)=3sin(x)-4sin^3(x)} into {m:sinh(3x)=3sinh(x)+k sinh^3(x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sin^3(x)} has a product of two sines in it.</li><li>A product of two sines changes sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">The term {m:-4sin^3(x)} has two sines in it, so its sign changes, and {m:-4} becomes {m:+4}. Keeping the minus would be a mistake.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(3x)=3sinh(x)+4sinh^3(x)}, so {m:k=4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Osborn&rsquo;s rule turns {m:cos(3x)=4cos^3(x)-3cos(x)} into {m:cosh(3x)=4cosh^3(x)-k cosh(x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Look for a product of two sines.</li><li>There are no sines in this identity.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">There is no sine here, so no sign changes: the minus stays, and {m:k=3}. Changing it would give {m:4cosh^3(x)+3cosh(x)}, which is not right.</li>
+      </ul>
+      <div class="solution"><p>There are no sines in {m:cos(3x)=4cos^3(x)-3cos(x)}, so no signs change: {m:cosh(3x)=4cosh^3(x)-3cosh(x)}, and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which identity is true for every {m:x}?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh^2(x)-sinh^2(x)=1}</li>
+        <li data-why="At x equal to zero this holds, but at x equal to one the left side is about 3.8, so it fails. The true identity has a minus, as Osborn rule says for a square of sinh.">{m:cosh^2(x)+sinh^2(x)=1}</li>
+        <li data-why="Both squares are positive, and cosh is always larger than sinh in size, so the difference is positive, never minus one. At x equal to zero it is plus one.">{m:cosh^2(x)-sinh^2(x)=-1}</li>
+      </ul>
+      <ol class="ladder"><li>Test each at {m:x=0}, then at another value.</li><li>{m:cosh(0)=1} and {m:sinh(0)=0}.</li></ol>
+      <div class="solution"><p>{m:cosh^2(x)-sinh^2(x)=1} is proved from the definitions: the cross terms cancel and the {m:e^(2x)} and {m:e^(-2x)} terms cancel, leaving {m:frac(4, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the hyperbolic version of {m:cos(A-B)=cos(A)cos(B)+sin(A)sin(B)}?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh(A-B)=cosh(A)cosh(B)-sinh(A)sinh(B)}</li>
+        <li data-why="That keeps the trig sign. The term with two sines changes sign under Osborn rule, so the plus becomes a minus. Check with B equal to A: the left side is one.">{m:cosh(A-B)=cosh(A)cosh(B)+sinh(A)sinh(B)}</li>
+        <li data-why="That is the pattern for sinh of a difference. For cosh of a difference, the two cosh functions are multiplied together, and so are the two sinh functions.">{m:cosh(A-B)=sinh(A)cosh(B)-cosh(A)sinh(B)}</li>
+      </ul>
+      <ol class="ladder"><li>Replace each function, then look for the product of two sines.</li><li>Check with {m:B=A}: {m:cosh(0)=1}.</li></ol>
+      <div class="solution"><p>The product {m:sin(A)sin(B)} changes sign. With {m:B=A} the right side is {m:cosh^2(A)-sinh^2(A)=1=cosh(0)}, as it should be.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Proving identities from the definitions</h2>
+    <p>When a question says &ldquo;show that&rdquo; or &ldquo;prove&rdquo;, the safe route is to write each hyperbolic function in terms of {m:e^x} and {m:e^(-x)}, expand, and simplify. The one fact that does most of the work is {m:e^x*e^(-x)=1}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> To prove a hyperbolic identity: write one side (the more complicated one) in terms of {m:e^x} and {m:e^(-x)}, expand brackets, use {m:e^x*e^(-x)=1} and {m:e^(2x)=(e^x)^2}, and simplify until it matches the other side. Two useful forms: {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)} and {m:frac(1, cosh(x))=sech(x)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the double angle formula</h3>
+      <p>Show that {m:sinh(2x)=2sinh(x)cosh(x)}.</p>
+      <ol class="steps">
+        <li>{m:2sinh(x)cosh(x)=2*frac(e^x-e^(-x), 2)*frac(e^x+e^(-x), 2)}.</li>
+        <li>The numbers multiply to {m:frac(2, 4)=frac(1, 2)}, and {m:(e^x-e^(-x))(e^x+e^(-x))=e^(2x)-e^(-2x)}.</li>
+        <li>So {m:2sinh(x)cosh(x)=frac(e^(2x)-e^(-2x), 2)=sinh(2x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tanh in terms of e to the 2x</h3>
+      <p>Show that {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</p>
+      <ol class="steps">
+        <li>{m:tanh(x)=frac(e^x-e^(-x), e^x+e^(-x))}.</li>
+        <li>Multiply the numerator and denominator by {m:e^x}: {m:frac(e^(2x)-1, e^(2x)+1)}, because {m:e^x*e^(-x)=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using it for an exact value</h3>
+      <p>Work out {m:tanh(ln 3)} using {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</p>
+      <ol class="steps">
+        <li>{m:e^(2ln 3)=e^(ln 9)=9}.</li>
+        <li>{m:tanh(ln 3)=frac(9-1, 9+1)=frac(8, 10)=frac(4, 5)}.</li>
+      </ol>
+      <p>This agrees with the answer from the definitions.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product of e to the x terms</h3>
+      <p>Given {m:cosh(x)+sinh(x)=4}, find {m:cosh(x)-sinh(x)}.</p>
+      <ol class="steps">
+        <li>{m:cosh(x)+sinh(x)=e^x}, so {m:e^x=4}.</li>
+        <li>{m:cosh(x)-sinh(x)=e^(-x)=frac(1, e^x)=frac(1, 4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square of a sum</h3>
+      <p>Simplify {m:(cosh(x)+sinh(x))^2}.</p>
+      <ol class="steps">
+        <li>{m:cosh(x)+sinh(x)=e^x}.</li>
+        <li>So {m:(cosh(x)+sinh(x))^2=(e^x)^2=e^(2x)}.</li>
+      </ol>
+      <p>Check by expanding: {m:cosh^2(x)+2sinh(x)cosh(x)+sinh^2(x)=cosh(2x)+sinh(2x)=e^(2x)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a value from an exponential</h3>
+      <p>Given {m:e^(2x)=16} and {m:x>0}, find {m:sinh(x)}.</p>
+      <ol class="steps">
+        <li>{m:e^x=4}, taking the positive root, and {m:e^(-x)=frac(1, 4)}.</li>
+        <li>{m:sinh(x)=frac(4-frac(1, 4), 2)=frac(15, 8)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that {m:cosh(2x)=2cosh^2(x)-1}.</p>
+      <ol class="steps">
+        <li>{m:2cosh^2(x)=2*frac((e^x+e^(-x))^2, 4)=frac(e^(2x)+2+e^(-2x), 2)}.</li>
+        <li>Take away 1, which is {m:frac(2, 2)}: {m:frac(e^(2x)+e^(-2x), 2)=cosh(k x)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2cosh^2(x)-1=frac(e^(2x)+2+e^(-2x), 2)-1=frac(e^(2x)+e^(-2x), 2)=cosh(2x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: proving identities from the definitions</h2>
+    <div class="q" data-answers="15/17" data-mode="value">
+      <p class="qtext">Work out {m:tanh(ln 4)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</li><li>{m:e^(2ln 4)=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/5">You used {m:e^x=4} where {m:e^(2x)=16} belongs. In the formula it is {m:e^(2x)}: {m:frac(16-1, 16+1)=frac(15, 17)}.</li>
+        <li data-if="17/15">That is upside down: {m:cosh} over {m:sinh}. {m:tanh} has the {m:-1} in the numerator: {m:frac(15, 17)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2ln 4)=16}, so {m:tanh(ln 4)=frac(16-1, 16+1)=frac(15, 17)}.</p></div>
+    </div>
+    <div class="q" data-answers="12/5" data-mode="value">
+      <p class="qtext">{m:e^x=5}. Find {m:sinh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:e^(-x)=frac(1, e^x)=frac(1, 5)}.</li><li>{m:sinh(x)=frac(5-frac(1, 5), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24/5">You did not halve. {m:5-frac(1, 5)=frac(24, 5)} is the numerator; the definition divides it by 2, giving {m:frac(12, 5)}.</li>
+        <li data-if="13/5">You added, which gives {m:cosh(x)}. {m:sinh(x)} subtracts: {m:frac(5-frac(1, 5), 2)=frac(12, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(x)=frac(5-frac(1, 5), 2)=frac(12, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">{m:e^(2x)=9} and {m:x>0}. Find {m:cosh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take the positive square root to find {m:e^x}.</li><li>{m:e^x=3} and {m:e^(-x)=frac(1, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="41/9">You put {m:e^(2x)=9} into the formula where {m:e^x} belongs: {m:frac(9+frac(1, 9), 2)=frac(41, 9)}. That is {m:cosh(2x)}. For {m:cosh(x)} use {m:e^x=3}: {m:frac(3+frac(1, 3), 2)=frac(5, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^x=3}, so {m:cosh(x)=frac(3+frac(1, 3), 2)=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">{m:cosh(x)+sinh(x)=4}. Find {m:cosh(x)-sinh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:cosh(x)+sinh(x)=e^x}.</li><li>{m:cosh(x)-sinh(x)=e^(-x)}, the reciprocal of {m:e^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That repeats {m:cosh(x)+sinh(x)=e^x=4}. The difference is {m:e^(-x)}, the reciprocal, {m:frac(1, 4)}.</li>
+        <li data-if="-4">The difference is {m:e^(-x)}, which is positive: {m:frac(1, 4)}. A power of {m:e} is never negative.</li>
+      </ul>
+      <div class="solution"><p>{m:e^x=4}, so {m:cosh(x)-sinh(x)=e^(-x)=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="e^(2x)" data-mode="exact">
+      <p class="qtext">Simplify {m:(cosh(x)+sinh(x))^2}. Type your answer on one line, like <span class="typed">e^(5x)</span>.</p>
+      <ol class="ladder"><li>{m:cosh(x)+sinh(x)} is a single power of {m:e}.</li><li>Square it.</li></ol>
+      <ul class="wrong">
+        <li data-if="cosh(2x)">That is {m:cosh^2(x)+sinh^2(x)}. Squaring the bracket also gives the cross term {m:2sinh(x)cosh(x)=sinh(2x)}, and the total is {m:e^(2x)}.</li>
+        <li data-if="1">That is {m:cosh^2(x)-sinh^2(x)}. Here the bracket is added first and then squared: {m:(e^x)^2=e^(2x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(cosh(x)+sinh(x))^2=(e^x)^2=e^(2x)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2" data-mode="value">
+      <p class="qtext">{m:sinh(x)cosh(x)=k sinh(2x)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh(2x)=2sinh(x)cosh(x)}.</li><li>Divide both sides by 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the other way round. {m:sinh(2x)=2sinh(x)cosh(x)}, so {m:sinh(x)cosh(x)} is half of {m:sinh(2x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(x)cosh(x)=frac(1, 2)sinh(2x)}, so {m:k=frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:sinh(x)=frac(1, 2)}. Use {m:cosh(2x)=1+2sinh^2(x)} to find {m:cosh(2x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh^2(x)=frac(1, 4)}.</li><li>{m:1+2*frac(1, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You used the trig sign, {m:1-2sin^2}. For {m:cosh(2x)} the sign changes: {m:1+2*frac(1, 4)=frac(3, 2)}, not {m:1-frac(1, 2)=frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(2x)=1+2*frac(1, 4)=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To prove {m:cosh^2(x)-sinh^2(x)=1} from the definitions, what do you do first?</p>
+      <ul class="options">
+        <li data-correct>Write {m:cosh(x)} and {m:sinh(x)} using {m:e^x} and {m:e^(-x)}, then expand the squares</li>
+        <li data-why="That would give the plus sign, which is false for hyperbolic functions. The signs change, so a trig identity cannot just be copied. It is not a proof.">Start from the trig identity with cos and sin and replace them with cosh and sinh</li>
+        <li data-why="One value shows nothing about the other values of x. A proof has to work for every x, so it needs the definitions.">Put in x equal to zero and check that both sides are one</li>
+      </ul>
+      <ol class="ladder"><li>A proof has to work for every {m:x}.</li><li>The definitions are in terms of {m:e^x}.</li></ol>
+      <div class="solution"><p>Writing {m:cosh^2(x)=frac(e^(2x)+2+e^(-2x), 4)} and {m:sinh^2(x)=frac(e^(2x)-2+e^(-2x), 4)} and subtracting gives {m:frac(4, 4)=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Solving equations</h2>
+    <p>An equation in {m:sinh(x)} and {m:cosh(x)} can nearly always be solved by writing it in terms of {m:u=e^x}. The {m:e^(-x)} becomes {m:frac(1, u)}, multiplying through by {m:u} clears the fractions, and what is left is a quadratic in {m:u}. Because {m:e^x} is always positive, only a positive root {m:u} gives a solution, and then {m:x=ln(u)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> To solve an equation in {m:sinh}, {m:cosh} or {m:tanh}: replace each by its form in {m:u=e^x}, multiply by {m:u} (or {m:u^2}) to clear the fractions, solve the quadratic, throw away any root with {m:u<=0}, and take {m:x=ln(u)}. For {m:a cosh(x)+b sinh(x)=c} this gives {m:frac(a+b, 2)u^2-c u+frac(a-b, 2)=0}. If the equation also has {m:cosh(2x)} or a square, an identity may turn it into a quadratic in {m:sinh(x)} or {m:cosh(x)} first.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sinh x equals a number</h3>
+      <p>Solve {m:sinh(x)=frac(3, 4)}.</p>
+      <ol class="steps">
+        <li>Let {m:u=e^x}. Then {m:frac(u-frac(1, u), 2)=frac(3, 4)}, so {m:u-frac(1, u)=frac(3, 2)}.</li>
+        <li>Multiply by {m:2u}: {m:2u^2-2=3u}, so {m:2u^2-3u-2=0}.</li>
+        <li>{m:(2u+1)(u-2)=0}, so {m:u=-frac(1, 2)} or {m:u=2}.</li>
+        <li>{m:e^x} is positive, so {m:u=2}, and {m:x=ln(2)}.</li>
+      </ol>
+      <p>This matches {m:sinh(ln 2)=frac(3, 4)} from the first lesson.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: cosh x equals a number</h3>
+      <p>Solve {m:cosh(x)=frac(5, 3)}.</p>
+      <ol class="steps">
+        <li>{m:u+frac(1, u)=frac(10, 3)}, so {m:3u^2-10u+3=0}.</li>
+        <li>{m:(3u-1)(u-3)=0}, so {m:u=frac(1, 3)} or {m:u=3}. Both are positive.</li>
+        <li>{m:x=ln(3)} or {m:x=ln(frac(1, 3))=-ln(3)}.</li>
+      </ol>
+      <p>There are two solutions, {m:x=ln(3)} and {m:x=-ln(3)}, as the symmetry of the graph says.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cosh plus a sinh</h3>
+      <p>Solve {m:5cosh(x)-3sinh(x)=5}.</p>
+      <ol class="steps">
+        <li>{m:frac(5(u+frac(1, u)), 2)-frac(3(u-frac(1, u)), 2)=5}. The numerator is {m:2u+frac(8, u)}, so the left side is {m:u+frac(4, u)}.</li>
+        <li>{m:u+frac(4, u)=5}, so {m:u^2-5u+4=0}, and {m:(u-1)(u-4)=0}.</li>
+        <li>{m:u=1} or {m:u=4}, so {m:x=0} or {m:x=ln(4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an answer to 3 decimal places</h3>
+      <p>Solve {m:2cosh(x)+sinh(x)=3}, giving each answer to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:2*frac(u+frac(1, u), 2)+frac(u-frac(1, u), 2)=frac(3u+frac(1, u), 2)=3}, so {m:3u+frac(1, u)=6}.</li>
+        <li>{m:3u^2-6u+1=0}, so {m:u=frac(6+-sqrt(24), 6)=1+-frac(sqrt(6), 3)}, which is 1.8165 or 0.1835.</li>
+        <li>Both are positive, so {m:x=ln(1.8165)=0.597} or {m:x=ln(0.1835)=-1.696}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using an identity first</h3>
+      <p>Solve {m:cosh(2x)-3sinh(x)=1}.</p>
+      <ol class="steps">
+        <li>{m:cosh(2x)=1+2sinh^2(x)}, so {m:1+2sinh^2(x)-3sinh(x)=1}, and {m:2sinh^2(x)-3sinh(x)=0}.</li>
+        <li>{m:sinh(x)(2sinh(x)-3)=0}, so {m:sinh(x)=0} or {m:sinh(x)=frac(3, 2)}.</li>
+        <li>{m:sinh(x)=0} gives {m:x=0}. For {m:sinh(x)=frac(3, 2)}: {m:u-frac(1, u)=3}, so {m:u^2-3u-1=0}, and {m:u=frac(3+sqrt(13), 2)}.</li>
+        <li>The other root is negative, so {m:x=ln(frac(3+sqrt(13), 2))=1.195}. The solutions are {m:x=0} and {m:x=1.195}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tanh x equals a number</h3>
+      <p>Solve {m:tanh(x)=frac(1, 2)}.</p>
+      <ol class="steps">
+        <li>{m:tanh(x)=frac(u^2-1, u^2+1)}, so {m:frac(u^2-1, u^2+1)=frac(1, 2)}.</li>
+        <li>{m:2u^2-2=u^2+1}, so {m:u^2=3}, and {m:u=sqrt(3)}.</li>
+        <li>{m:x=ln(sqrt(3))=frac(1, 2)ln(3)=0.549}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:cosh(x)=frac(5, 4)}.</p>
+      <ol class="steps">
+        <li>{m:u+frac(1, u)=frac(5, 2)}, so {m:2u^2-5u+2=0}, which factorises as {m:(2u-1)(u-a)=0}, where {m:a=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The roots are {m:u=frac(1, 2)} and {m:u=2}, so {m:x=+-ln(b)}, where {m:b=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=ln(2)} or {m:x=-ln(2)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: solving equations</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:sinh(x)=frac(4, 3)}. Write the solution as {m:x=ln(k)}. Find {m:k}. Type it as a number or a fraction.</p>
+      <ol class="ladder"><li>Let {m:u=e^x}: {m:u-frac(1, u)=frac(8, 3)}.</li><li>{m:3u^2-8u-3=0}, which factorises as {m:(3u+1)(u-3)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/3">That is the other root of the quadratic. {m:e^x} can never be negative, so {m:u=-frac(1, 3)} is thrown away, and the solution comes from {m:u=3}.</li>
+        <li data-if="8/3">That is {m:u-frac(1, u)=2*sinh(x)}, the right side of the first equation, not {m:u}. Solve the quadratic: {m:u=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:u-frac(1, u)=frac(8, 3)}, so {m:3u^2-8u-3=0} and {m:(3u+1)(u-3)=0}. {m:u=3} (the root {m:-frac(1, 3)} is rejected), so {m:x=ln(3)} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">{m:cosh(x)=frac(17, 15)} and {m:x>0}. Write the solution as {m:x=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:u+frac(1, u)=frac(34, 15)}, so {m:15u^2-34u+15=0}.</li><li>The roots are {m:frac(5, 3)} and {m:frac(3, 5)}, which multiply to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/5">That is the other root, which gives the negative solution: {m:ln(frac(3, 5))=-ln(frac(5, 3))}. The question says {m:x>0}, so {m:u>1}, and {m:u=frac(5, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:15u^2-34u+15=0} gives {m:u=frac(34+-16, 30)}, so {m:u=frac(5, 3)} or {m:frac(3, 5)}. For {m:x>0}, {m:u>1}, so {m:k=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:tanh(x)=frac(3, 5)}. Write the solution as {m:x=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:tanh(x)=frac(u^2-1, u^2+1)} with {m:u=e^x}.</li><li>{m:5u^2-5=3u^2+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:u^2=e^(2x)}. The equation {m:2u^2=8} gives {m:u^2=4}, and then {m:u=e^x=2}, so {m:k=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:5(u^2-1)=3(u^2+1)}, so {m:2u^2=8} and {m:u^2=4}. {m:u=2} (positive), so {m:x=ln(2)} and {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="1.763" data-mode="value">
+      <p class="qtext">Solve {m:cosh(x)=3} for {m:x>0}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:u+frac(1, u)=6}, so {m:u^2-6u+1=0}.</li><li>{m:u=3+sqrt(8)} for {m:x>0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.099">That is {m:ln(3)}. The equation {m:cosh(x)=3} does not make {m:e^x} equal to 3. It makes {m:e^x+e^(-x)=6}, a quadratic in {m:e^x}, whose larger root is {m:3+sqrt(8)=5.828}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2-6u+1=0}, so {m:u=3+-sqrt(8)}. For {m:x>0} take {m:u=3+sqrt(8)=5.828}, and {m:x=ln(5.828)=1.763}.</p></div>
+    </div>
+    <div class="q" data-answers="0.881" data-mode="value">
+      <p class="qtext">Solve {m:sinh(x)=1}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:u-frac(1, u)=2}, so {m:u^2-2u-1=0}.</li><li>{m:u=1+sqrt(2)}, because the other root is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.481">You used {m:u-frac(1, u)=1}, missing the halves in the definition. The equation is {m:u-frac(1, u)=2}, giving {m:u=1+sqrt(2)} and {m:x=0.881}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2-2u-1=0}, so {m:u=1+-sqrt(2)}. Only {m:u=1+sqrt(2)=2.414} is positive, so {m:x=ln(2.414)=0.881}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:5cosh(x)+sinh(x)=7} has a solution with {m:x>0}. Write it as {m:x=ln(k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(5(u+frac(1, u)), 2)+frac(u-frac(1, u), 2)=3u+frac(2, u)}.</li><li>{m:3u+frac(2, u)=7}, so {m:3u^2-7u+2=0}, which factorises as {m:(3u-1)(u-2)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That is the other root. {m:ln(frac(1, 3))} is negative, so it is a solution, but not the one with {m:x>0}. The one with {m:x>0} has {m:u>1}, so {m:u=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:3u^2-7u+2=0}, so {m:(3u-1)(u-2)=0}, and {m:u=frac(1, 3)} or {m:u=2}. For {m:x>0}, {m:u>1}, so {m:u=2} and {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.481" data-mode="value">
+      <p class="qtext">{m:cosh(2x)+sinh(x)=1} has one negative solution. Give it to 3 decimal places.</p>
+      <ol class="ladder"><li>Use {m:cosh(2x)=1+2sinh^2(x)}, then factorise.</li><li>{m:sinh(x)(2sinh(x)+1)=0}, so {m:sinh(x)=-frac(1, 2)} for the negative solution.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.481">You lost the sign. {m:sinh(x)=-frac(1, 2)} is negative, and {m:sinh} is odd, so {m:x} is negative: {m:x=-0.481}.</li>
+      </ul>
+      <div class="solution"><p>{m:1+2sinh^2(x)+sinh(x)=1} gives {m:sinh(x)(2sinh(x)+1)=0}. {m:sinh(x)=-frac(1, 2)} gives {m:u-frac(1, u)=-1}, so {m:u^2+u-1=0} and {m:u=frac(-1+sqrt(5), 2)=0.618}. So {m:x=ln(0.618)=-0.481}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You solve a hyperbolic equation and reach {m:e^x=-frac(1, 2)}. What do you do?</p>
+      <ul class="options">
+        <li data-correct>Reject it, because {m:e^x} is always positive</li>
+        <li data-why="The natural log of a negative number does not exist, so this does not give a value of x. A power of e is always positive.">Write x equals ln of minus a half</li>
+        <li data-why="A solution has to satisfy the equation itself. Changing the sign gives a different equation, so it is not a solution of this one.">Take the positive value, a half, instead</li>
+      </ul>
+      <ol class="ladder"><li>What is the range of {m:e^x}?</li><li>Can {m:ln(x)} be found for a negative {m:x}?</li></ol>
+      <div class="solution"><p>{m:e^x>0} for every {m:x}, so {m:e^x=-frac(1, 2)} has no solution. Only the positive root of the quadratic is used.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many solutions does {m:cosh(x)+sinh(x)=frac(1, 2)} have?</p>
+      <ul class="options">
+        <li data-correct>One</li>
+        <li data-why="The left side is just e to the x, which can equal one half, at x equal to minus the natural log of two. So there is a solution.">None</li>
+        <li data-why="The left side simplifies to e to the x, which takes each positive value exactly once. It is cosh alone that gives two solutions.">Two</li>
+      </ul>
+      <ol class="ladder"><li>{m:cosh(x)+sinh(x)=e^x}.</li><li>How many times does {m:e^x} take the value {m:frac(1, 2)}?</li></ol>
+      <div class="solution"><p>{m:e^x=frac(1, 2)} gives {m:x=ln(frac(1, 2))=-ln(2)}, the only solution.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:cosh^2(x)-sinh^2(x)=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:cosh(x)} and {m:sinh(x)} using {m:e^x} and {m:e^(-x)}.</li><li>Expand each square, and use {m:e^x*e^(-x)=1}.</li></ol>
+      <div class="solution">
+        <p>{m:cosh^2(x)=frac(e^(2x)+2+e^(-2x), 4)} and {m:sinh^2(x)=frac(e^(2x)-2+e^(-2x), 4)}. The difference is {m:frac(2-(-2), 4)=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the definitions of both functions in terms of {m:e^x} and {m:e^(-x)}</li><li><b>A1</b> for both squares expanded, with {m:e^x*e^(-x)=1}</li><li><b>A1</b> for subtracting and reaching 1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:sinh(2x)=2sinh(x)cosh(x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Start with the right side, and write it using {m:e^x}.</li><li>{m:(e^x-e^(-x))(e^x+e^(-x))} is a difference of two squares.</li></ol>
+      <div class="solution">
+        <p>{m:2sinh(x)cosh(x)=2*frac(e^x-e^(-x), 2)*frac(e^x+e^(-x), 2)=frac(e^(2x)-e^(-2x), 2)=sinh(2x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the definitions of {m:sinh(x)} and {m:cosh(x)} in terms of {m:e^x}</li><li><b>A1</b> for {m:(e^x-e^(-x))(e^x+e^(-x))=e^(2x)-e^(-2x)}</li><li><b>A1</b> for the factor {m:frac(1, 2)} and the conclusion {m:sinh(2x)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:tanh(x)} using {m:e^x} and {m:e^(-x)}.</li><li>Multiply the numerator and the denominator by {m:e^x}.</li></ol>
+      <div class="solution">
+        <p>{m:tanh(x)=frac(e^x-e^(-x), e^x+e^(-x))=frac(e^x(e^x-e^(-x)), e^x(e^x+e^(-x)))=frac(e^(2x)-1, e^(2x)+1)}, since {m:e^x*e^(-x)=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tanh(x)=frac(e^x-e^(-x), e^x+e^(-x))}, with the halves cancelled</li><li><b>M1</b> for multiplying the numerator and the denominator by {m:e^x}</li><li><b>A1</b> for {m:frac(e^(2x)-1, e^(2x)+1)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:cosh(A+B)=cosh(A)cosh(B)+sinh(A)sinh(B)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Expand the right side, using the definitions.</li><li>Four terms in each product: look for the ones that cancel.</li></ol>
+      <div class="solution">
+        <p>{m:cosh(A)cosh(B)=frac(e^(A+B)+e^(A-B)+e^(-A+B)+e^(-A-B), 4)} and {m:sinh(A)sinh(B)=frac(e^(A+B)-e^(A-B)-e^(-A+B)+e^(-A-B), 4)}. Adding gives {m:frac(2e^(A+B)+2e^(-A-B), 4)=cosh(A+B)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the definitions of the four functions</li><li><b>A1</b> for {m:cosh(A)cosh(B)} expanded correctly</li><li><b>A1</b> for {m:sinh(A)sinh(B)} expanded correctly</li><li><b>A1</b> for adding, cancelling the cross terms and reaching {m:cosh(A+B)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:1-tanh^2(x)=sech^2(x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Start from {m:cosh^2(x)-sinh^2(x)=1}.</li><li>Divide every term by {m:cosh^2(x)}.</li></ol>
+      <div class="solution">
+        <p>{m:cosh^2(x)-sinh^2(x)=1}. Dividing by {m:cosh^2(x)}: {m:1-tanh^2(x)=frac(1, cosh^2(x))=sech^2(x)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for quoting {m:cosh^2(x)-sinh^2(x)=1}</li><li><b>M1</b> for dividing by {m:cosh^2(x)}</li><li><b>A1</b> for {m:1-tanh^2(x)=sech^2(x)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the exponentials back to the functions</h2>
+    <p>So far you started with {m:sinh} or {m:cosh} and wrote it in terms of {m:e^x}. You can also go the other way: you start with a mixture of {m:e^x} and {m:e^(-x)}, and rebuild it from {m:cosh(x)} and {m:sinh(x)}.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the function to the exponentials: replace {m:cosh(x)} by {m:frac(e^x+e^(-x), 2)} and {m:sinh(x)} by {m:frac(e^x-e^(-x), 2)}.</p><p>{m:cosh(x)+sinh(x)=e^x}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the exponentials to the functions: use {m:e^x=cosh(x)+sinh(x)} and {m:e^(-x)=cosh(x)-sinh(x)}.</p><p>{m:3e^x+e^(-x)=3(cosh(x)+sinh(x))+(cosh(x)-sinh(x))=4cosh(x)+2sinh(x)}.</p></div>
+    </div>
+        <div class="worked">
+      <h3>Worked example: from exponentials to cosh and sinh</h3>
+      <p>Write {m:6e^x-2e^(-x)} in the form {m:a cosh(x)+b sinh(x)}.</p>
+      <ol class="steps">
+        <li>Replace {m:e^x} by {m:cosh(x)+sinh(x)} and {m:e^(-x)} by {m:cosh(x)-sinh(x)}.</li>
+        <li>{m:6(cosh(x)+sinh(x))-2(cosh(x)-sinh(x))=4cosh(x)+8sinh(x)}.</li>
+      </ol>
+    </div>
+        <div class="worked">
+      <h3>Worked example: recognising a function</h3>
+      <p>Write {m:frac(e^(3x)-e^(-3x), e^(3x)+e^(-3x))} as one function.</p>
+      <ol class="steps">
+        <li>The numerator divided by 2 is {m:sinh(3x)}, and the denominator divided by 2 is {m:cosh(3x)}. The 2s cancel in the fraction.</li>
+        <li>The fraction is {m:frac(sinh(3x), cosh(3x))=tanh(3x)}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:3e^x+5e^(-x)=a cosh(x)+b sinh(x)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>Replace {m:e^x} by {m:cosh(x)+sinh(x)} and {m:e^(-x)} by {m:cosh(x)-sinh(x)}.</li><li>The {m:cosh(x)} terms: {m:3+5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the coefficient of {m:e^x} alone. Both {m:e^x} and {m:e^(-x)} contain a {m:cosh(x)}, so the coefficients add: {m:3+5=8}.</li>
+        <li data-if="-2">That is {m:3-5}, which is the coefficient of {m:sinh(x)}. The {m:cosh(x)} terms add: {m:3+5=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:3(cosh(x)+sinh(x))+5(cosh(x)-sinh(x))=8cosh(x)-2sinh(x)}, so {m:a=8}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:5e^x-3e^(-x)=a cosh(x)+b sinh(x)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:sinh(x)} terms: {m:e^x} gives {m:+sinh(x)}, and {m:e^(-x)} gives {m:-sinh(x)}.</li><li>{m:5*1+(-3)*(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:5-3}, which is the coefficient of {m:cosh(x)}. For {m:sinh(x)}, the {m:-3e^(-x)} contributes {m:-3*(-sinh(x))=+3sinh(x)}, so {m:b=5+3=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:5(cosh(x)+sinh(x))-3(cosh(x)-sinh(x))=2cosh(x)+8sinh(x)}, so {m:b=8}.</p></div>
+    </div>
+    <div class="q" data-answers="cosh(3x);cosh3x" data-mode="exact">
+      <p class="qtext">Write {m:frac(e^(3x)+e^(-3x), 2)} as one function. Type your answer on one line, like <span class="typed">tanh(5x)</span>.</p>
+      <ol class="ladder"><li>{m:cosh(x)=frac(e^x+e^(-x), 2)}, with {m:x} replaced by {m:3x}.</li><li>The 3 goes inside the function.</li></ol>
+      <ul class="wrong">
+        <li data-if="cosh(x)^3">The power belongs to {m:e}, so the 3 multiplies the {m:x} inside the function, {m:cosh(3x)}. Cubing {m:cosh(x)} would be a different thing.</li>
+        <li data-if="sinh(3x)">{m:sinh(3x)} has a minus between the exponentials. The plus sign makes it {m:cosh(3x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(e^(3x)+e^(-3x), 2)=cosh(3x)}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:e^(2x)-e^(-2x)=k sinh(2x)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:sinh(2x)=frac(e^(2x)-e^(-2x), 2)}.</li><li>Multiply both sides by 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That is the other way round. {m:sinh(2x)} already includes a half, so {m:e^(2x)-e^(-2x)} is twice {m:sinh(2x)}, and {m:k=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^(2x)-e^(-2x)=2sinh(2x)}, so {m:k=2}.</p></div>
+    </div>
+    <div class="q" data-answers="tanh(x);tanhx" data-mode="exact">
+      <p class="qtext">Write {m:frac(e^x-e^(-x), e^x+e^(-x))} as one function. Type your answer on one line, like <span class="typed">sinh(5x)</span>.</p>
+      <ol class="ladder"><li>The numerator is {m:2sinh(x)} and the denominator is {m:2cosh(x)}.</li><li>Their ratio is the definition of one of the three functions.</li></ol>
+      <ul class="wrong">
+        <li data-if="coth(x)">That is upside down. {m:coth(x)=frac(cosh(x), sinh(x))}. Here the {m:sinh} is in the numerator, which is {m:tanh(x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(e^x-e^(-x), e^x+e^(-x))=frac(2sinh(x), 2cosh(x))=tanh(x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is {m:e^(-x)} in terms of {m:cosh(x)} and {m:sinh(x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:cosh(x)-sinh(x)}</li>
+        <li data-why="That is the negative of the right answer. The result must be positive, and cosh is always bigger than sinh, so sinh minus cosh is negative.">{m:sinh(x)-cosh(x)}</li>
+        <li data-why="That is e to the x, not e to the minus x. Adding the two functions makes the minus-x terms cancel; subtracting makes the plus-x terms cancel.">{m:cosh(x)+sinh(x)}</li>
+      </ul>
+      <ol class="ladder"><li>Which terms cancel when you subtract?</li><li>{m:cosh(x)-sinh(x)=frac(e^x+e^(-x)-e^x+e^(-x), 2)}.</li></ol>
+      <div class="solution"><p>{m:cosh(x)-sinh(x)=frac(2e^(-x), 2)=e^(-x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:cosh^2(x)+sinh^2(x)=1}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The sign in the middle is wrong: the identity is {m:cosh^2(x)-sinh^2(x)=1}. Ana&rsquo;s version is only true at {m:x=0}; at {m:x=1} the left side is about 3.76</li>
+        <li data-why="At x equal to zero, cosh is one and sinh is zero, so the sum of the squares is one, not two. The right side is correct; the problem is the sign between the squares.">The 1 on the right should be 2</li>
+        <li data-why="Swapping them gives the same sum, because addition can be done in either order. The sign between the two squares is what is wrong.">The cosh and the sinh should be swapped</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=1}: {m:cosh(1)=1.543} and {m:sinh(1)=1.175}.</li><li>Square each, and add.</li></ol>
+      <div class="solution"><p>{m:1.543^2+1.175^2=2.381+1.381=3.76}, which is not 1. The true identity subtracts: {m:2.381-1.381=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:sinh(2x)=2sinh(x)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A factor {m:cosh(x)} is missing: {m:sinh(2x)=2sinh(x)cosh(x)}</li>
+        <li data-why="At x equal to one, sinh of two is about 3.63, while twice sinh of one is about 2.35, and four times sinh of one is 4.70. Neither works; the missing piece is a cosh factor, not a different number.">The 2 should be a 4</li>
+        <li data-why="At x equal to one, twice the square of sinh is about 2.76, and sinh of two is about 3.63. The correct identity is the product of sinh and cosh, not a square.">It should be the square of sinh x, times 2</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=1}: {m:sinh(2)=3.627}, but {m:2sinh(1)=2.350}.</li><li>Compare with the double angle formula for {m:sin(2x)}.</li></ol>
+      <div class="solution"><p>{m:sinh(2)=3.627} but {m:2sinh(1)=2.350}, so the claim fails. The correct formula is {m:2sinh(1)cosh(1)=2*1.1752*1.5431=3.627}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:cosh(-x)=-cosh(x)}, because replacing {m:x} by {m:-x} swaps the two exponentials. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The two exponentials are added in {m:cosh}, so swapping them changes nothing: {m:cosh(-x)=cosh(x)}, and {m:cosh} is even</li>
+        <li data-why="Cosh is a sum of the two exponentials and sinh is a difference. Swapping the exponentials in a sum gives the same sum, so it does not turn cosh into sinh.">It should say that cosh of minus x equals sinh of x</li>
+        <li data-why="It is allowed: minus x in place of x does exactly that, since e to the minus x becomes e to the x. The mistake is in what happens to a sum when its two parts swap places.">Swapping the exponentials is not allowed</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=1}: {m:cosh(-1)} and {m:cosh(1)}.</li><li>Is the sum {m:e^(-x)+e^x} different from {m:e^x+e^(-x)}?</li></ol>
+      <div class="solution"><p>{m:cosh(-x)=frac(e^(-x)+e^x, 2)=cosh(x)}. It is {m:sinh} that changes sign, because there the two terms are subtracted.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:cos(2x)=1-2sin^2(x)}, so {m:cosh(2x)=1-2sinh^2(x)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The term with {m:sin^2(x)} changes sign under Osborn&rsquo;s rule: {m:cosh(2x)=1+2sinh^2(x)}. With {m:sinh(x)=frac(1, 2)} this gives {m:frac(3, 2)}, not {m:frac(1, 2)}</li>
+        <li data-why="Osborn rule replaces each trig function by the hyperbolic one with the same name, so cos becomes cosh on the left. That part of Dan working is right.">The cos should stay as cos</li>
+        <li data-why="The numbers stay the same. Only the sign of a term with a product of two sines changes, and the 2 is not a sine.">The 2 in front should change</li>
+      </ul>
+      <ol class="ladder"><li>Test it with {m:sinh(x)=frac(1, 2)}, so {m:e^x=1.618}.</li><li>{m:cosh(2x)=frac(e^(2x)+e^(-2x), 2)} with {m:e^(2x)=2.618}.</li></ol>
+      <div class="solution"><p>Dan&rsquo;s formula gives {m:1-2*frac(1, 4)=frac(1, 2)}, but {m:cosh(2x)=frac(2.618+0.382, 2)=1.5}. The correct formula is {m:1+2sinh^2(x)=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> to solve {m:sinh(x)=frac(3, 4)}, write {m:u=e^x}, so {m:u-frac(1, u)=frac(3, 4)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She forgot the 2 in the definition: {m:frac(u-frac(1, u), 2)=frac(3, 4)} gives {m:u-frac(1, u)=frac(3, 2)}</li>
+        <li data-why="Plus gives the equation for cosh. For sinh the two exponentials are subtracted, so the minus is right. The slip is in the right side, because of the half in the definition.">She should have written u plus one over u</li>
+        <li data-why="The choice makes no real difference to the work. The slip is that the half in the definition was left out, so the right side should be double.">She should have set u equal to e to the minus x</li>
+      </ul>
+      <ol class="ladder"><li>The definition of {m:sinh(x)} starts with a fraction with denominator 2.</li><li>Multiply both sides of {m:frac(u-frac(1, u), 2)=frac(3, 4)} by 2.</li></ol>
+      <div class="solution"><p>{m:frac(u-frac(1, u), 2)=frac(3, 4)}, so {m:u-frac(1, u)=frac(3, 2)}, not {m:frac(3, 4)}. That leads to {m:2u^2-3u-2=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Faye says:</b> {m:e^x=-frac(1, 2)}, so {m:x=ln(-frac(1, 2))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:e^x} is always positive, so {m:e^x=-frac(1, 2)} has no solution, and the root {m:-frac(1, 2)} must be rejected</li>
+        <li data-why="The base does not matter: no power of ten or of e is negative, so a log of a negative number does not exist in any base.">She should have used the log to base 10</li>
+        <li data-why="That changes the number, and so changes the equation. It would solve e to the x equals a positive half, which is a different equation.">It should be x equals the log of a positive one half</li>
+      </ul>
+      <ol class="ladder"><li>What is the smallest value {m:e^x} takes?</li><li>Can you take {m:ln} of a negative number?</li></ol>
+      <div class="solution"><p>{m:e^x>0} for every {m:x}, so a negative value of {m:u=e^x} gives no solution. Throw it away and use the other root of the quadratic.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="37/12" data-mode="value">
+      <p class="qtext">Work out {m:cosh(ln 6)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:e^(ln 6)=6} and {m:e^(-ln 6)=frac(1, 6)}.</li><li>{m:frac(6+frac(1, 6), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="37/6">You did not halve. {m:6+frac(1, 6)=frac(37, 6)} is the numerator, and half of it is {m:frac(37, 12)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(ln 6)=frac(6+frac(1, 6), 2)=frac(frac(37, 6), 2)=frac(37, 12)}.</p></div>
+    </div>
+    <div class="q" data-answers="-4/3" data-mode="value">
+      <p class="qtext">Work out {m:sinh(-ln 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh} is odd.</li><li>{m:sinh(ln 3)=frac(4, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">You lost the sign. {m:sinh} is odd, so {m:sinh(-ln 3)=-frac(4, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(-ln 3)=-sinh(ln 3)=-frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Simplify {m:5cosh^2(x)-5sinh^2(x)}. Type only the number.</p>
+      <ol class="ladder"><li>Take out the common factor 5.</li><li>{m:cosh^2(x)-sinh^2(x)=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:cosh^2(x)-sinh^2(x)}, without the 5 in front. The factor 5 stays: {m:5*1=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:5(cosh^2(x)-sinh^2(x))=5*1=5}.</p></div>
+    </div>
+    <div class="q" data-answers="cosh(2x);cosh2x" data-mode="exact">
+      <p class="qtext">Write {m:2cosh^2(x)-1} as one function. Type your answer on one line, like <span class="typed">tanh(5x)</span>.</p>
+      <ol class="ladder"><li>This is one of the forms of the double angle formula.</li><li>Which of {m:sinh(2x)} and {m:cosh(2x)} has a squared term in it?</li></ol>
+      <ul class="wrong">
+        <li data-if="sinh(2x)">{m:sinh(2x)} is {m:2sinh(x)cosh(x)}. The form {m:2cosh^2(x)-1} is one of the forms of {m:cosh(2x)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(2x)=2cosh^2(x)-1}.</p></div>
+    </div>
+    <div class="q" data-answers="144/169" data-mode="value">
+      <p class="qtext">{m:tanh(x)=frac(5, 13)}. Find {m:sech^2(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sech^2(x)=1-tanh^2(x)}.</li><li>{m:1-frac(25, 169)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="194/169">You added: {m:1+frac(25, 169)=frac(194, 169)}. That is the trig pattern {m:sec^2=1+tan^2}. For the hyperbolic functions the sign changes: {m:sech^2(x)=1-tanh^2(x)=frac(144, 169)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sech^2(x)=1-frac(25, 169)=frac(144, 169)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:cosh(x)=frac(13, 12)} and {m:x>0}. Write the solution as {m:x=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:u+frac(1, u)=frac(13, 6)}, so {m:6u^2-13u+6=0}.</li><li>{m:(2u-3)(3u-2)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3">That is the other root, which gives the negative solution {m:x=ln(frac(2, 3))}. The question says {m:x>0}, so {m:u>1}, and {m:u=frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:6u^2-13u+6=0}, so {m:(2u-3)(3u-2)=0} and {m:u=frac(3, 2)} or {m:frac(2, 3)}. For {m:x>0}, {m:u=frac(3, 2)}, so {m:k=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">{m:sinh(x)=frac(8, 15)}. Write the solution as {m:x=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:u-frac(1, u)=frac(16, 15)}, so {m:15u^2-16u-15=0}.</li><li>The roots of the quadratic are {m:frac(5, 3)} and {m:-frac(3, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3/5">That is the other root of the quadratic. {m:e^x} can never be negative, so it is rejected, and the solution comes from {m:u=frac(5, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:15u^2-16u-15=0} gives {m:u=frac(16+-34, 30)}, so {m:u=frac(5, 3)} or {m:-frac(3, 5)}. Only the positive root is used, so {m:k=frac(5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.317" data-mode="value">
+      <p class="qtext">Solve {m:cosh(x)=2} for {m:x>0}, to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:u+frac(1, u)=4}, so {m:u^2-4u+1=0}.</li><li>{m:u=2+sqrt(3)} for {m:x>0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.693">That is {m:ln(2)}. The equation {m:cosh(x)=2} gives {m:e^x+e^(-x)=4}, a quadratic in {m:e^x}, not {m:e^x=2}. The larger root is {m:2+sqrt(3)=3.732}.</li>
+      </ul>
+      <div class="solution"><p>{m:u=2+-sqrt(3)}, and for {m:x>0}, {m:u=3.732}, so {m:x=ln(3.732)=1.317}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:5e^x+3e^(-x)=a cosh(x)+b sinh(x)}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Replace {m:e^x} by {m:cosh(x)+sinh(x)} and {m:e^(-x)} by {m:cosh(x)-sinh(x)}.</li><li>The {m:sinh(x)} terms: {m:5-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:5+3}, which is the coefficient of {m:cosh(x)}. The {m:sinh(x)} terms have opposite signs, {m:5-3=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:5(cosh(x)+sinh(x))+3(cosh(x)-sinh(x))=8cosh(x)+2sinh(x)}, so {m:b=2}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many solutions does {m:tanh(x)=-frac(3, 4)} have? Type only the number.</p>
+      <ol class="ladder"><li>What is the range of {m:tanh(x)}?</li><li>{m:tanh} is increasing, so it takes each value in its range once.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The range of {m:tanh} is {m:-1<y<1}, and {m:-frac(3, 4)} is inside it, so there is a solution.</li>
+      </ul>
+      <div class="solution"><p>{m:-1<-frac(3, 4)<1}, so the value is reached, and since {m:tanh} is always increasing it is reached once.</p></div>
+    </div>
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">{m:e^(2x)=9} and {m:x>0}. Find {m:sinh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:e^x=3} and {m:e^(-x)=frac(1, 3)}.</li><li>{m:sinh(x)=frac(3-frac(1, 3), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="40/9">You used {m:e^(2x)=9} where {m:e^x} belongs: {m:frac(9-frac(1, 9), 2)=frac(40, 9)} is {m:sinh(2x)}. For {m:sinh(x)} use {m:e^x=3}: {m:frac(4, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^x=3}, so {m:sinh(x)=frac(3-frac(1, 3), 2)=frac(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:cosh(2x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:1+2sinh^2(x)}</li>
+        <li data-why="That is the trig pattern for cos of two x, with sin changed to sinh. Under Osborn rule the sign changes, so the minus becomes a plus.">{m:1-2sinh^2(x)}</li>
+        <li data-why="That is sinh of two x. The double angle formula for cosh has squares in it.">{m:2sinh(x)cosh(x)}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=0}: {m:cosh(0)=1}, but that does not tell the first two apart. Try {m:sinh(x)=frac(1, 2)}.</li><li>Use Osborn&rsquo;s rule on {m:cos(2x)=1-2sin^2(x)}.</li></ol>
+      <div class="solution"><p>{m:cosh(2x)=cosh^2(x)+sinh^2(x)=1+2sinh^2(x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which values of {m:k} does {m:cosh(x)=k} have solutions?</p>
+      <ul class="options">
+        <li data-correct>{m:k>=1}</li>
+        <li data-why="The range of cosh is not all numbers. The values below one are never reached, because cosh is always at least one.">Every real {m:k}</li>
+        <li data-why="That is the range of tanh. The range of cosh is the values from one upwards.">{m:-1<k<1}</li>
+      </ul>
+      <ol class="ladder"><li>What is the lowest value of {m:cosh(x)}?</li><li>Look at the graph.</li></ol>
+      <div class="solution"><p>The range of {m:cosh(x)} is {m:y>=1}, so {m:cosh(x)=k} has solutions exactly when {m:k>=1}: one when {m:k=1} and two when {m:k>1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:cosh(2x)=2cosh^2(x)-1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Start from {m:cosh(2x)=cosh^2(x)+sinh^2(x)}.</li><li>Use {m:cosh^2(x)-sinh^2(x)=1} to replace {m:sinh^2(x)}.</li></ol>
+      <div class="solution">
+        <p>{m:cosh(2x)=cosh^2(x)+sinh^2(x)}, and {m:sinh^2(x)=cosh^2(x)-1}. So {m:cosh(2x)=cosh^2(x)+cosh^2(x)-1=2cosh^2(x)-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cosh(2x)=cosh^2(x)+sinh^2(x)}, from the addition formula or the definitions</li><li><b>M1</b> for {m:sinh^2(x)=cosh^2(x)-1}</li><li><b>A1</b> for {m:2cosh^2(x)-1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4/3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] {m:cosh(x)=frac(5, 3)} and {m:x>0}. Find {m:sinh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh^2(x)=cosh^2(x)-1}.</li><li>{m:frac(25, 9)-1=frac(16, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16/9">That is {m:sinh^2(x)}, the square. Take the square root: {m:frac(4, 3)}.</li>
+        <li data-if="2/3">You took 1 away from {m:cosh(x)}. The identity works with the squares: {m:sinh^2(x)=cosh^2(x)-1=frac(16, 9)}, and then take the root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sinh^2(x)=frac(25, 9)-1=frac(16, 9)}, and {m:sinh(x)>0} for {m:x>0}, so {m:sinh(x)=frac(4, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sinh^2(x)=cosh^2(x)-1=frac(16, 9)}</li><li><b>A1</b> for {m:sinh(x)=frac(4, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="41/9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Use part (a) to work out {m:cosh(2x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use part (a): {m:cosh(2x)=2cosh^2(x)-1}.</li><li>{m:2*frac(25, 9)=frac(50, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="50/9">You left out the {m:-1}. {m:cosh(2x)=2cosh^2(x)-1=frac(50, 9)-1=frac(41, 9)}.</li>
+        <li data-if="25/9">That is {m:cosh^2(x)} alone. {m:cosh(2x)=2cosh^2(x)-1}, so double it and take away 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cosh(2x)=2*frac(25, 9)-1=frac(50, 9)-frac(9, 9)=frac(41, 9)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:cosh(2x)=2cosh^2(x)-1} (or {m:cosh^2(x)+sinh^2(x)})</li><li><b>M1</b> for substituting {m:cosh^2(x)=frac(25, 9)}</li><li><b>A1</b> for {m:frac(41, 9)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="40/41" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Hence work out {m:tanh(2x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sinh(2x)=2sinh(x)cosh(x)}, and part (c) gives {m:cosh(2x)}.</li><li>{m:sinh(2x)=2*frac(4, 3)*frac(5, 3)=frac(40, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="41/40">That is upside down: {m:cosh(2x)} over {m:sinh(2x)}. {m:tanh(2x)=frac(sinh(2x), cosh(2x))=frac(40, 41)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sinh(2x)=2*frac(4, 3)*frac(5, 3)=frac(40, 9)}, so {m:tanh(2x)=frac(40, 9)/frac(41, 9)=frac(40, 41)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(sinh(2x), cosh(2x))} with {m:sinh(2x)=frac(40, 9)}</li><li><b>A1</b> for {m:frac(40, 41)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the equation {m:sinh(x)=frac(5, 12)} can be written as {m:6e^(2x)-5e^x-6=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:sinh(x)} using {m:e^x} and {m:e^(-x)}.</li><li>Multiply through by {m:e^x}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(e^x-e^(-x), 2)=frac(5, 12)}, so {m:e^x-e^(-x)=frac(5, 6)}. Multiplying by {m:6e^x}: {m:6e^(2x)-6=5e^x}, so {m:6e^(2x)-5e^x-6=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the definition of {m:sinh(x)} in terms of {m:e^x}</li><li><b>M1</b> for multiplying through by {m:e^x} and clearing the fractions</li><li><b>A1</b> for {m:6e^(2x)-5e^x-6=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Hence solve {m:sinh(x)=frac(5, 12)}, writing the answer as {m:x=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Factorise {m:6u^2-5u-6} with {m:u=e^x}.</li><li>{m:(2u-3)(3u+2)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2/3">That is the other root, {m:-frac(2, 3)}. {m:e^x} is never negative, so it is rejected, and {m:k=frac(3, 2)}.</li>
+        <li data-if="2/3">That is the size of the negative root with its sign dropped. The roots are {m:frac(3, 2)} and {m:-frac(2, 3)}; only {m:frac(3, 2)} is possible for {m:e^x}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(2u-3)(3u+2)=0}, so {m:u=frac(3, 2)} or {m:u=-frac(2, 3)}. {m:e^x>0}, so {m:u=frac(3, 2)} and {m:x=ln(frac(3, 2))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for solving the quadratic in {m:e^x}</li><li><b>A1</b> for {m:e^x=frac(3, 2)}, with the negative root rejected because {m:e^x>0}</li><li><b>A1</b> for {m:k=frac(3, 2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.597" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] Solve {m:2cosh(x)+sinh(x)=3}. Give the larger solution to 3 decimal places.</p>
+      <ol class="ladder"><li>Write both functions using {m:u=e^x} and clear the fractions.</li><li>{m:3u^2-6u+1=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.696">That is the smaller solution. The two roots are {m:u=1.8165} and {m:u=0.1835}, and the larger solution comes from the larger root, {m:x=ln(1.8165)=0.597}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2*frac(u+frac(1, u), 2)+frac(u-frac(1, u), 2)=3} gives {m:3u^2-6u+1=0}, so {m:u=1+-frac(sqrt(6), 3)}. The larger solution has {m:u=1.8165}, so {m:x=0.597}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the definitions of {m:cosh(x)} and {m:sinh(x)} in terms of {m:e^x}</li><li><b>A1</b> for {m:3u^2-6u+1=0}, or {m:3e^(2x)-6e^x+1=0}</li><li><b>M1</b> for solving the quadratic and taking {m:x=ln(u)}</li><li><b>A1</b> for 0.597</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve {m:y=3+2cosh(x)} has a minimum point. Find its {m:y}-coordinate. Type only the number.</p>
+      <ol class="ladder"><li>What is the smallest value of {m:cosh(x)}?</li><li>{m:cosh(x)>=1}, with equality at {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That uses {m:cosh(0)=0}. In fact {m:cosh(0)=1}, so the minimum is {m:3+2*1=5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cosh(x)>=1}, so {m:y>=3+2*1=5}, with equality at {m:x=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cosh(x)>=1}, or the minimum at {m:x=0}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Show that {m:cosh(3x)=4cosh^3(x)-3cosh(x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:3x=2x+x} and use the addition formula for {m:cosh}.</li><li>Use {m:cosh(2x)=2cosh^2(x)-1}, {m:sinh(2x)=2sinh(x)cosh(x)} and {m:sinh^2(x)=cosh^2(x)-1}.</li></ol>
+      <div class="solution">
+        <p>{m:cosh(3x)=cosh(2x)cosh(x)+sinh(2x)sinh(x)=(2cosh^2(x)-1)cosh(x)+2sinh^2(x)cosh(x)}. With {m:sinh^2(x)=cosh^2(x)-1}: {m:2cosh^3(x)-cosh(x)+2cosh^3(x)-2cosh(x)=4cosh^3(x)-3cosh(x)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cosh(2x+x)=cosh(2x)cosh(x)+sinh(2x)sinh(x)}</li><li><b>M1</b> for substituting the double angle formulae</li><li><b>A1</b> for {m:(2cosh^2(x)-1)cosh(x)+2sinh^2(x)cosh(x)}</li><li><b>A1</b> for {m:sinh^2(x)=cosh^2(x)-1} and the result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Given that {m:cosh(x)=2}, find {m:cosh(3x)}. Type only the number.</p>
+      <ol class="ladder"><li>Use the result of part (b).</li><li>{m:4*2^3-3*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="38">You changed the sign of the 3, as if Osborn&rsquo;s rule had applied. There are no sines in this identity, so the minus stays: {m:32-6=26}, not {m:32+6=38}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cosh(3x)=4*2^3-3*2=32-6=26}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:cosh(x)=2} into {m:4cosh^3(x)-3cosh(x)}</li><li><b>A1</b> for 26</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3/4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] {m:e^(2x)=7}. Find {m:tanh(x)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)}.</li><li>{m:frac(7-1, 7+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/3">That is upside down. {m:tanh(x)} has {m:e^(2x)-1} in the numerator: {m:frac(6, 8)=frac(3, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)=frac(7-1, 7+1)=frac(6, 8)=frac(3, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tanh(x)=frac(e^(2x)-1, e^(2x)+1)} with {m:e^(2x)=7}</li><li><b>A1</b> for {m:frac(3, 4)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why they are called hyperbolic.</b> The point {m:(cosh(t), sinh(t))} lies on the curve {m:x^2-y^2=1}, which is a hyperbola, just as {m:(cos(t), sin(t))} lies on the circle {m:x^2+y^2=1}. The identity {m:cosh^2(t)-sinh^2(t)=1} is the equation of that hyperbola.</li>
+      <li><b>Why cosh is even and sinh is odd.</b> Every function is an even part plus an odd part. For {m:e^x}, the even part is {m:frac(e^x+e^(-x), 2)} and the odd part is {m:frac(e^x-e^(-x), 2)}, and they are exactly {m:cosh(x)} and {m:sinh(x)}. That is why {m:cosh(x)+sinh(x)=e^x}.</li>
+      <li><b>Why tanh never reaches 1.</b> {m:tanh(x)=frac(1-e^(-2x), 1+e^(-2x))}. The {m:e^(-2x)} is always positive, so the numerator is always smaller than the denominator. For large {m:x} it is nearly zero, so {m:tanh(x)} is nearly 1.</li>
+      <li><b>Why the signs differ from trig.</b> Swapping {m:x} for {m:ix} turns {m:cos} into {m:cosh}, and {m:sin(ix)} into {m:i sinh(x)}. A product of two sines picks up a factor {m:i^2=-1}, and that is the sign change of Osborn&rsquo;s rule. You meet this properly when you study complex numbers in exponential form.</li>
+      <li><b>Why a quadratic in {m:e^x} appears.</b> {m:sinh}, {m:cosh} and {m:tanh} are all built from {m:e^x} and {m:e^(-x)}, and {m:e^(-x)} is {m:frac(1, e^x)}. Multiplying through by {m:e^x} clears the fraction and leaves a quadratic in {m:u=e^x}.</li>
+      <li><b>Why only the positive root counts.</b> {m:e^x} is positive for every {m:x}, so a quadratic root {m:u<=0} is not a value {m:e^x} can take, and {m:ln(u)} does not exist for it.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting the half in the definitions: {m:sinh(x)=frac(e^x-e^(-x), 2)}, not {m:e^x-e^(-x)}.</li>
+      <li>Writing {m:cosh^2(x)+sinh^2(x)=1}. It is {m:cosh^2(x)-sinh^2(x)=1}. The sum of the squares is {m:cosh(2x)}.</li>
+      <li>Copying a trig identity without changing the sign of a term with two sines: {m:cosh(2x)=1+2sinh^2(x)}, not {m:1-2sinh^2(x)}.</li>
+      <li>Changing a sign when there is no sine in the identity: {m:cosh(3x)=4cosh^3(x)-3cosh(x)}.</li>
+      <li>Mixing up the two double angle results: {m:sinh(2x)=2sinh(x)cosh(x)}, and {m:cosh(2x)} has squares in it.</li>
+      <li>Using {m:e^(2x)} where {m:e^x} belongs in a definition, or the other way round.</li>
+      <li>Keeping a root {m:u<=0} after solving the quadratic in {m:e^x}.</li>
+      <li>Giving only one solution to {m:cosh(x)=k}: for {m:k>1} there are two, {m:x} and {m:-x}.</li>
+      <li>Expecting {m:tanh(x)=1} or {m:cosh(x)=frac(1, 2)} to have a solution: the ranges rule them out.</li>
+      <li>Treating Osborn&rsquo;s rule as a proof. In a &ldquo;show that&rdquo; question, prove it from {m:e^x} unless the question lets you quote the identity.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="hyperbolic-functions">
+      <li><label><input type="checkbox"> write {m:sinh(x)}, {m:cosh(x)} and {m:tanh(x)} in terms of {m:e^x}, and find exact values such as {m:sinh(ln 2)}</label></li>
+      <li><label><input type="checkbox"> sketch their graphs, and give the range, symmetry and asymptotes of each</label></li>
+      <li><label><input type="checkbox"> use {m:cosh^2(x)-sinh^2(x)=1} and the double angle and addition formulae to find one value from another</label></li>
+      <li><label><input type="checkbox"> use Osborn&rsquo;s rule, and say why it is not a proof</label></li>
+      <li><label><input type="checkbox"> prove a hyperbolic identity from the exponential definitions</label></li>
+      <li><label><input type="checkbox"> solve equations such as {m:a cosh(x)+b sinh(x)=c} by writing them as a quadratic in {m:e^x}, and reject a root {m:u<=0}</label></li>
+      <li><label><input type="checkbox"> go from a mixture of {m:e^x} and {m:e^(-x)} back to {m:cosh(x)} and {m:sinh(x)}</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
