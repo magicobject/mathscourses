@@ -714,3 +714,14 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   for (const word of ['sinh^(-1)', 'cosh^(-1)', 'tanh^(-1)', 'arsinh', 'arcsinh', 'domain', 'range', 'principal value', 'reflection', 'quadratic', 'logarithm', 'odd', 'exact', 'No solution'.toLowerCase()]) assert.ok(words.toLowerCase().includes(word.toLowerCase()), word);
   assert.ok(SOURCE.includes('href="#s-1-undoing-sinh-cosh-and-tanh"') && SOURCE.includes('<h2>1. Undoing sinh, cosh and tanh</h2>'), 'the skip link goes to the first lesson heading');
 });
+
+test('the notation switch left no self-equalities, and the other names appear only where they are introduced', () => {
+  const again = SOURCE.match(/\{m:([^{}]+)\}\s*(is|=)\s*\{m:\1\}/);
+  assert.equal(again, null, `a piece of maths equated to itself: ${again?.[0]}`);
+  for (const [, piece] of SOURCE.matchAll(/\{m:([^{}]*)\}/g)) {
+    const sides = piece.split(/(?<![<>!])=(?!=)/).map((side) => side.trim());
+    assert.equal(new Set(sides).size, sides.length, `the same expression twice in one chain of equalities: ${piece}`);
+  }
+  const outsideIntroductions = SOURCE.replace(/ data-answers="[^"]*"/g, '').replace(/\{fig:[^{}]*\}/g, '').replace(/<p><b>Names\.<\/b>[\s\S]*?<\/p>/, '').replace(/<div class="solution"><p>[^<]*Some books write[\s\S]*?<\/div>/, '');
+  assert.equal(outsideIntroductions.match(/\bar(sinh|cosh|tanh)\b|\barc(sinh|cosh|tanh)\b/), null, 'arsinh, arcosh or artanh outside the Names paragraph, the answer lists and the one deliberate solution');
+});

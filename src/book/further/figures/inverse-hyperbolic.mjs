@@ -25,7 +25,7 @@ export const FIGURES = {
     graph.curve(arsinh);
     graph.point(MARKED_INPUT, MARKED_OUTPUT);
     graph.point(MARKED_OUTPUT, MARKED_INPUT);
-    graph.text(-3.9, -2.2, 'y = sinh x', { anchor: 'start' });
+    graph.text(-2.6, -3.3, 'y = sinh x', { anchor: 'start' });
     graph.text(2, 0.5, 'y = sinh^-1 x', { anchor: 'start' });
     graph.text(-3.9, -3.1, 'y = x', { anchor: 'start' });
     return graph.svg({
