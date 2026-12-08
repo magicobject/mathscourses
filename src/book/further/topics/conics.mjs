@@ -1,0 +1,4 @@
+// Search words for the Conic sections topic page (src/pages/courses/further-pure/conics.html).
+export const TOPIC_EXTRAS = {
+  aka: 'conic conics conic section conic sections parabola y squared equals 4 a x ellipse x squared over a squared plus y squared over b squared equals 1 hyperbola x squared over a squared minus y squared over b squared equals 1 rectangular hyperbola x y equals c squared asymptote asymptotes vertex vertices centre major axis minor axis semi-axis intercepts sketch a conic parametric equations of a conic a t squared 2 a t a cos t b sin t a sec t b tan t c t c over t eliminate the parameter translate a conic complete the square stretch a conic with a matrix image of a conic under a transformation area of an ellipse pi a b line meets a conic discriminant tangent to a conic number of intersections chord gradient 2 over t1 plus t2',
+};
