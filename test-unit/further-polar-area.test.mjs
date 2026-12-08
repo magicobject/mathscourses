@@ -243,6 +243,9 @@ const PATTERNS = {
   cardioidScale: /^The cardioid \{m:r=a\(1\+cos\(theta\)\)\} encloses an area of \{m:(.+?)\}, where \{m:a>0\}\. Find \{m:a\}\. Type only the number\.$/,
   roseScale: /^The curve \{m:r=a cos\(3theta\)\}, drawn for \{m:r>=0\}, encloses an area of \{m:(.+?)\}, where \{m:a>0\}\. Find \{m:a\}\. Type only the number\.$/,
   roseFromPetal: /^One petal of the curve \{m:r=(\d+)cos\(n theta\)\}, drawn for \{m:r>=0\}, has area \{m:(.+?)\}\. Find \{m:n\}\. Type only the number\.$/,
+  lemniscatePole: /^The curve \{m:r\^2=(.+?)\}, with \{m:r>=0\}, reaches the pole at \{m:theta=frac\(pi, k\)\}, for \{m:0<theta<frac\(pi, 2\)\}\. Find \{m:k\}\. Type only the number\.$/,
+  lemniscateSlice: /^The curve \{m:r\^2=(.+?)\}, with \{m:r>=0\}, is a single loop for \{m:-frac\(pi, 4\)<=theta<=frac\(pi, 4\)\}\. Find the area of the part of the loop between \{m:theta=0\} and \{m:theta=(.+?)\}\. Give your answer to 3 decimal places\.$/,
+  lemniscateHalve: /^The curve \{m:r\^2=(.+?)\}, with \{m:r>=0\}, is a single loop for \{m:-frac\(pi, 4\)<=theta<=frac\(pi, 4\)\}\. The half-line \{m:theta=frac\(pi, k\)\} divides the part of the loop above the initial line into two regions of equal area\. Find \{m:k\}\. Type only the number\.$/,
   readRose: /^The curve in the picture is \{m:r=a cos\(n theta\)\}, drawn for \{m:r>=0\}\. The region it encloses has area \{m:k pi\}\. Find \{m:k\}\. Type only the number\.$/,
 };
 const matchPattern = (question) => {
@@ -386,6 +389,9 @@ test('the exact results the lessons quote are true', () => {
   near(negativeLoop(curveOf('4+8cos(theta)')), 16 * Math.PI - 24 * Math.sqrt(3), 'scaled inner loop');
   near(wholeArea(curveOf('4+8cos(theta)')) - negativeLoop(curveOf('4+8cos(theta)')), 16 * Math.PI + 48 * Math.sqrt(3), 'scaled region between');
   near(wholeArea(curveOf('frac(1, 2)+cos(theta)')), Math.PI / 2 + (3 * Math.sqrt(3)) / 8, 'half-size outer loop');
+  // the exam question on the loop of r squared = 8 cos(2 theta): the area of the loop and of the slice from 0 to pi over 6
+  near(halfSquare((theta) => Math.sqrt(Math.max(0, 8 * Math.cos(2 * theta))), -Math.PI / 4, Math.PI / 4), 4, 'lemniscate loop');
+  near(halfSquare((theta) => Math.sqrt(Math.max(0, 8 * Math.cos(2 * theta))), 0, Math.PI / 6), Math.sqrt(3), 'lemniscate slice');
 });
 
 test('every area a lesson quotes after "about" is the number its printed exact value gives', () => {
@@ -553,9 +559,41 @@ test('every unknown in a "find the number" question is the one that gives the st
   note(picture, [16, 2 * onlyKey(picture), onlyKey(picture) / 3]);
 });
 
+test('exam question 4: the loop of r squared = 8 cos(2 theta) is worked out from the printed r squared, by numerical integration', () => {
+  // r squared is printed, so the area of a slice is half the integral of that expression itself
+  const sliceArea = (rSquared, from, to) => 0.5 * simpson(rSquared, from, to, 20000);
+  const [pole] = ofKind('lemniscatePole');
+  const rSquared = curveOf(kindOf.get(pole).found[1]);
+  const atPole = rootsOf(rSquared, 1e-6, Math.PI / 2 - 1e-6);
+  assert.equal(atPole.length, 1, 'r squared changes sign once between 0 and pi over 2');
+  assert.ok(close(Math.PI / atPole[0], onlyKey(pole), 1e-6), 'the pole is at pi over the key');
+  // the slips: pi over 2 (cos theta = 0, the 2 in the angle forgotten) and pi over 8 (the angle halved twice)
+  note(pole, [Math.PI / (Math.PI / 2), Math.PI / (atPole[0] / 2)]);
+  assert.ok(rSquared(Math.PI / 8) > 1, 'at pi over 8 the curve is not at the pole');
+  assert.ok(rSquared(Math.PI / 2) < 0, 'at pi over 2 there is no curve at all, because r squared is negative');
+  // the whole loop, from -pi/4 to pi/4, is the written part (b): its area is 4
+  const loopArea = sliceArea(rSquared, -atPole[0], atPole[0]);
+  assert.ok(close(loopArea, 4, 1e-9), `the loop has area ${loopArea}`);
+  // (c) the slice from 0 to pi over 6
+  const [slice] = ofKind('lemniscateSlice');
+  const sliceEnd = constant(kindOf.get(slice).found[2]);
+  const slicedArea = sliceArea(rSquared, 0, sliceEnd);
+  areaQuestion(slice, slicedArea, [2 * slicedArea, 0.5 * 8 * Math.sin(sliceEnd) / 2]);
+  assert.ok(close(slicedArea, Math.sqrt(3), 1e-9), 'the slice is root 3');
+  // (d) the half-line that cuts the upper half of the loop into two equal areas, found by halving the interval
+  const [halve] = ofKind('lemniscateHalve');
+  const upperHalf = sliceArea(rSquared, 0, atPole[0]);
+  assert.ok(close(upperHalf, loopArea / 2, 1e-9), 'the upper half is half the loop');
+  let [low, high] = [0, atPole[0]];
+  for (let step = 0; step < 80; step += 1) { const middle = (low + high) / 2; if (sliceArea(rSquared, 0, middle) < upperHalf / 2) low = middle; else high = middle; }
+  assert.ok(close(Math.PI / low, onlyKey(halve), 1e-6), 'the half-line is at pi over the key');
+  note(halve, [Math.PI / (2 * low), Math.PI / (atPole[0] / 2)]);
+  assert.ok(sliceArea(rSquared, 0, atPole[0] / 2) > upperHalf / 2 * 1.4, 'the angle bisector cuts off more than half of the area');
+});
+
 test('every typed question is covered by a check above', () => {
   assert.deepEqual(unmatched.map((question) => readableText(question)), []);
-  assert.equal(typed.length, 71);
+  assert.equal(typed.length, 74);
 });
 
 // ---- the format example is never the answer, every key is accepted, no wrong answer is also right, and every wrong answer is its slip ----
@@ -680,9 +718,9 @@ test('the six spot-the-mistake questions are multiple choice, each starting "Nam
 
 // ---- the shape of the page ----
 test('the page has the parts every Further Pure topic has, at the sizes the course expects', () => {
-  assert.equal(QUESTIONS.length, 96);
-  assert.equal(typed.length, 71);
-  assert.equal(written.length, 8);
+  assert.equal(QUESTIONS.length, 100);
+  assert.equal(typed.length, 74);
+  assert.equal(written.length, 9);
   assert.ok((SOURCE.match(/Check your knowledge:/g) ?? []).length >= 6);
   assert.equal((SOURCE.match(/class="flip-section"/g) ?? []).length, 1);
   assert.equal((SOURCE.match(/class="flip-grid"/g) ?? []).length, 1);
@@ -696,17 +734,17 @@ test('the page has the parts every Further Pure topic has, at the sizes the cour
   assert.doesNotMatch(SOURCE, /(?<!on )\b(?:top|bottom)\b/i, 'a fraction has a numerator and a denominator, never a top and a bottom');
 });
 
-test('the exam-style section is three 10-mark questions of marked parts, each with a mark scheme', () => {
+test('the exam-style section is four 10-mark questions of marked parts, each with a mark scheme', () => {
   const section = /<section[^>]*exam-section[^>]*>([\s\S]*?)<\/section>/.exec(SOURCE)?.[1] ?? '';
   const questions = section.split(/(?=<h3>Question \d+ \(10 marks\)<\/h3>)/).filter((part) => part.startsWith('<h3>Question'));
-  assert.equal(questions.length, 3);
+  assert.equal(questions.length, 4);
   let parts = 0;
   for (const examQuestion of questions) {
     const marks = [...examQuestion.matchAll(/<div class="q"[^>]*data-marks="(\d+)"/g)].map((found) => Number(found[1]));
     assert.equal(marks.reduce((total, mark) => total + mark, 0), 10, 'the parts add up to 10 marks');
     parts += marks.length;
   }
-  assert.equal(parts, 12);
+  assert.equal(parts, 16);
   for (const question of written) {
     const items = (/<ul class="markscheme">([\s\S]*?)<\/ul>/.exec(question.block)?.[1].match(/<li>/g) ?? []).length;
     assert.equal(items, question.marks, `${readableText(question).slice(0, 60)}: one mark-scheme line per mark`);
