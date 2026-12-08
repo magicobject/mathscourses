@@ -1,0 +1,98 @@
+// Figures for the Further Pure "Distances" page (src/pages/courses/further-pure/vector-distances.html).
+//
+// Every picture is a static drawing of space made with the A-level book's rule (src/book/alevel/figures/vectors-3d.mjs): the
+// y-axis points to the right, the z-axis up, and the x-axis comes towards you, drawn down and to the left. A plane is drawn FROM
+// its equation as a four-sided patch (patchCorners() from the planes figures), a line as an arrow from its equation, and the
+// shortest distance as a dashed segment between two marked points. Each arrow and segment carries its start and its vector as
+// data-from and data-vec, which test-unit/further-vector-distances.test.mjs reads back: every foot must be the foot of the
+// perpendicular worked out again from the equations, and every dashed segment must be at right angles to what it measures.
+// No script and no request: plain inline SVG.
+//
+// A drawing of space is not to scale along the x-axis and right angles do not look like right angles, so a shortest distance does not
+// look perpendicular. The figure that asks a question says that the picture cannot decide it.
+import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
+import { patchCorners } from './vector-planes.mjs';
+
+/** The lines, planes and points each picture shows, written once, so the picture and the page print the same numbers. */
+export const SHAPES = {
+  // lesson 1: the point P and the line r = a + t d; F is the foot of the perpendicular (t = 1)
+  pointLine: { line: { point: r(1, 0, 2), direction: r(1, 2, 2) }, P: r(4, 0, 5), foot: r(2, 2, 4) },
+  // lesson 2: the plane 2x + y + 2z = 5 and the point P; F is the foot of the perpendicular
+  pointPlane: { plane: { normal: r(2, 1, 2), k: 5, point: r(1, 1, 1), inPlane: [r(1, 0, -1), r(0, 2, -1)], reach: [1.3, 0.6] }, P: r(3, 2, 3), foot: r(1, 1, 1) },
+  // lesson 3 (a question): the plane 2x + y + 2z = 19 and a line r = (1, 1, 2) + t (1, 0, -1) that lies alongside it
+  alongside: { plane: { normal: r(2, 1, 2), k: 19, point: r(4, 1, 5), inPlane: [r(1, 0, -1), r(0, 2, -1)], reach: [1.2, 0.7] }, line: { point: r(1, 1, 2), direction: r(1, 0, -1) }, P: r(1, 1, 2) },
+  // lesson 4: two skew lines; A is on l1 at s = 1 and B is on l2 at t = 1
+  skew: { first: { point: r(1, 0, 2), direction: r(0, -1, 1) }, second: { point: r(0, 2, 5), direction: r(2, -1, 0) }, A: r(1, -1, 3), B: r(2, 1, 5) },
+};
+
+const along = (point, direction, t) => point.map((entry, axis) => entry + t * direction[axis]);
+const between = (from, to) => to.map((entry, axis) => entry - from[axis]);
+
+/** Draw a plane as the outline of its patch. `name` names the four edges (name-1 to name-4). */
+function patch(picture, name, plane) {
+  const corners = patchCorners(plane);
+  corners.forEach((from, index) => edge(picture, { name: `${name}-${index + 1}`, from, to: corners[(index + 1) % 4] }));
+}
+
+/** The part of the line r = point + t direction from t = from to t = to, as an arrow (so it also shows which way t increases). */
+function lineArrow(picture, { name, line, from, to, text = '', at = 0.5, cls = 'curve' }) {
+  arrow(picture, { name, from: along(line.point, line.direction, from), vec: line.direction.map((entry) => entry * (to - from)), text, cls, t: at });
+}
+
+export const FIGURES = {
+  // ---- lesson 1: the shortest distance from a point to a line ----
+  'vector-distances-point-line': () => {
+    const { line, P, foot } = SHAPES.pointLine;
+    const st = scene('vector-distances-point-line', { axes: { x: 4, y: 3, z: 5 }, maxUnit: 100 });
+    lineArrow(st, { name: 'l', line, from: -0.5, to: 2, text: 'l', at: 0.1 });
+    guide(st, { name: 'shortest', from: P, vec: between(P, foot) });
+    mark(st, { name: 'P', at: P, text: 'P' });
+    mark(st, { name: 'F', at: foot, text: 'F' });
+    return finish(st, {
+      title: 'A point P, a straight line l, and the shortest distance from P to l',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A straight line l, r = (1, 0, 2) + t times (1, 2, 2), is drawn with an arrow showing the way t increases. A point P is at (4, 0, 5), off the line. A dashed segment joins P to the point F of the line at (2, 2, 4), and it is the shortest way from P to the line: it meets the line at a right angle at F. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.',
+    });
+  },
+
+  // ---- lesson 2: the shortest distance from a point to a plane ----
+  'vector-distances-point-plane': () => {
+    const { plane, P, foot } = SHAPES.pointPlane;
+    const st = scene('vector-distances-point-plane', { axes: { x: 4, y: 3, z: 4 }, maxUnit: 105 });
+    patch(st, 'plane', plane);
+    guide(st, { name: 'shortest', from: P, vec: between(P, foot) });
+    mark(st, { name: 'P', at: P, text: 'P' });
+    mark(st, { name: 'F', at: foot, text: 'F' });
+    return finish(st, {
+      title: 'A point P above a plane, and the shortest distance from P to the plane',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A flat four-sided patch of the plane 2x + y + 2z = 5 is drawn. A point P is at (3, 2, 3), off the plane, on the side that the normal vector (2, 1, 2) points to. A dashed segment joins P to the point F of the plane at (1, 1, 1), and it is the shortest way from P to the plane: it is along the normal, so it meets the plane at a right angle at F. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.',
+    });
+  },
+
+  // ---- a question: a line alongside a plane (no answer in the title or description) ----
+  'vector-distances-alongside': () => {
+    const { plane, line, P } = SHAPES.alongside;
+    const st = scene('vector-distances-alongside', { axes: { x: 5, y: 3, z: 5 }, maxUnit: 100 });
+    patch(st, 'plane', plane);
+    lineArrow(st, { name: 'l', line, from: -0.5, to: 3, text: 'l', at: 0.9 });
+    mark(st, { name: 'P', at: P, text: 'P' });
+    return finish(st, {
+      title: 'A flat plane and a straight line l, with a point P marked on the line',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A flat four-sided patch of a plane is drawn, and a straight line l with an arrow showing its direction, and a point P marked on l. The equations of the plane and of the line are in the question. A drawing of space is not to scale along the x-axis and cannot show a distance, so the distance has to be worked out from the equations.',
+    });
+  },
+
+  // ---- lesson 4: the shortest distance between two skew lines ----
+  'vector-distances-skew': () => {
+    const { first, second, A, B } = SHAPES.skew;
+    const st = scene('vector-distances-skew', { axes: { x: 3, y: 3, z: 5 }, maxUnit: 100 });
+    lineArrow(st, { name: 'l1', line: first, from: -1, to: 3, text: 'l_1', at: 0.2 });
+    lineArrow(st, { name: 'l2', line: second, from: -1, to: 2, text: 'l_2', at: 0.15 });
+    guide(st, { name: 'shortest', from: A, vec: between(A, B) });
+    mark(st, { name: 'A', at: A, text: 'A' });
+    mark(st, { name: 'B', at: B, text: 'B' });
+    return finish(st, {
+      title: 'Two skew lines l1 and l2, and the shortest distance between them',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). Two straight lines are drawn, each with an arrow. l 1 is r = (1, 0, 2) + s times (0, -1, 1) and l 2 is r = (0, 2, 5) + t times (2, -1, 0). They are not parallel and they never meet, so they are skew. A dashed segment joins the point A of l 1, at (1, -1, 3), to the point B of l 2, at (2, 1, 5). It is the shortest way between the two lines: it meets both at a right angle. The picture is not to scale along the x-axis, so the right angles do not look like right angles.',
+    });
+  },
+};
