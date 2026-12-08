@@ -55,7 +55,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'rational-inequalities-above-line',
       title: 'The curve y equals 6 over (x minus 1) and the line y equals x, with the vertical asymptote x equal to 1 and the two points where they meet',
-      desc: 'A graph with x from minus 5 to 6 and y from minus 6 to 8. A dashed vertical line at x equal to 1 is an asymptote. The curve has two pieces. The left piece lies below the axis to the left of the asymptote and falls towards the axis as x goes to minus infinity. The right piece comes down from a great height beside the asymptote and then flattens towards the axis. The straight dashed line y equals x rises from bottom left to top right. It meets the left piece of the curve at the dot at minus 2, minus 2, and meets the right piece at the dot at 3, 3. The curve is above the line to the left of minus 2 and between the asymptote and 3, and below it everywhere else.',
+      desc: 'A graph with x from minus 5 to 6 and y from minus 6 to 8. A dashed vertical line at x equal to 1 is an asymptote. The curve has two pieces. The left piece lies below the axis to the left of the asymptote and flattens towards the axis as x goes to minus infinity. The right piece comes down from a great height beside the asymptote and then flattens towards the axis. The straight dashed line y equals x rises from bottom left to top right. It meets the left piece of the curve at the dot at minus 2, minus 2, and meets the right piece at the dot at 3, 3. The curve is above the line to the left of minus 2 and between the asymptote and 3, and below it everywhere else.',
     });
   },
   // ---- lesson 4, question: which parts of the curve are above the line? (nothing in the picture says) ----
