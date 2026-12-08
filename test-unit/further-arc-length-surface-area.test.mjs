@@ -242,8 +242,9 @@ mc('Which curve has {m:frac(ds, dx)=cosh(x)}', [cosh, sinh, (x) => log(cosh(x))]
 const squareCurve = cartesian((x) => x * x);
 mc('Ana says', [!close(integrate((x) => 1 + (2 * x) ** 2, 0, 1), lengthOf(squareCurve, 0, 1)) && close(integrate((x) => sqrt(1 + (2 * x) ** 2), 0, 1), lengthOf(squareCurve, 0, 1)), close(derivative(squareCurve[1], 0.6), 0.6), null]);
 mc('Ben says', [close(derivative((x) => x ** 1.5, 1.7) ** 2, 2.25 * 1.7) && !close((1.7 ** 1.5) ** 2, 2.25 * 1.7), !close((1.7 ** 1.5) ** 2, 1.7 ** 3), null]);
-const rootOfX = [(u) => u * u, (u) => u];
-mc('Cleo says', [!close(areaAboutY(rootOfX, 0, 1), areaAboutX(rootOfX, 0, 1)), close(areaAboutX(rootOfX, 0, 1) / 2, areaAboutX(rootOfX, 0, 1)), close(2 * integrate((u) => u * 2 * u, 0, 1), areaAboutX(rootOfX, 0, 1))]);
+const cleoCurve = [(u) => (u * u) / 2, (u) => u]; // y = sqrt(2x) for 0 <= x <= 12, as x = u^2/2, y = u with u up to sqrt(24)
+const cleoTop = sqrt(24);
+mc('Cleo says', [!close(areaAboutY(cleoCurve, 0, cleoTop), areaAboutX(cleoCurve, 0, cleoTop)), close(areaAboutX(cleoCurve, 0, cleoTop) / 2, areaAboutX(cleoCurve, 0, cleoTop)), close(2 * integrate((u) => u * u, 0, cleoTop), areaAboutX(cleoCurve, 0, cleoTop))]);
 const danCurve = [(t) => t * t, (t) => t ** 3];
 mc('Dan says', [
   close(speedOf(danCurve)(0.7) ** 2, 4 * 0.7 ** 2 + 9 * 0.7 ** 4) && !close(speedOf(danCurve)(0.7) ** 2, 2 * 0.7 + 3 * 0.7 ** 2),
@@ -432,8 +433,9 @@ test('the solutions in the spot-the-mistake and flip-it options quote true numbe
   const chainSpeedSquared = speedOf(cartesian((x) => log(cosh(x))))(1) ** 2;
   assert.ok(close(chainSpeedSquared, 1.58, 3e-3) && close(cosh(1) ** 2, 2.38, 3e-3));
   assert.ok(close(speedOf(cartesian((x) => log(cosh(x))))(0) ** 2, cosh(0) ** 2, 1e-6));
-  // Cleo: the sqrt(x) bowl on 0 <= x <= 1 has S = (pi/6)(5 sqrt(5) - 1)
-  assert.ok(close(areaAboutX(rootOfX, 0, 1) * PI, (PI / 6) * (5 * sqrt(5) - 1)) && roundTo3((PI / 6) * (5 * sqrt(5) - 1)) === 5.33);
+  // Cleo: y = sqrt(2x) on 0 <= x <= 12 has S = 248 pi / 3 (about 259.7), and y times the root is sqrt(2x + 1)
+  assert.ok(close(areaAboutX(cleoCurve, 0, cleoTop) * PI, (248 * PI) / 3) && Math.abs((248 * PI) / 3 - 259.7) < 0.05);
+  for (const x of [0.5, 3, 11]) assert.ok(close(sqrt(2 * x) * speedOf(cartesian((u) => sqrt(2 * u)))(x), sqrt(2 * x + 1), 1e-6));
   // r = theta on 0 to 3.5 is 7.353, and a student who rounds as they go (3dp intermediates) lands on the same answer
   const rounded = (roundTo3(3.5 * sqrt(13.25)) + roundTo3(asinh(3.5))) / 2;
   assert.equal(roundTo3(rounded), 7.353);

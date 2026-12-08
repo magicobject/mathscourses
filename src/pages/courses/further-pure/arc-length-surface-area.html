@@ -1037,14 +1037,14 @@
       <div class="solution"><p>{m:frac(dy, dx)=frac(3, 2)x^(1/2)}, so {m:(frac(dy, dx))^2=frac(9, 4)x}. The length is {m:int(0, 4) sqrt(1+frac(9, 4)x) dx=frac(8, 27)(10^(3/2)-1)=9.073}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cleo says:</b> The curve {m:y=sqrt(x)} for {m:0<=x<=1} is spun about the {m:x}-axis, so the surface area is {m:2 pi int(0, 1) x sqrt(1+(frac(dy, dx))^2) dx}. What went wrong?</p>
+      <p class="qtext"><b>Cleo says:</b> The curve {m:y=sqrt(2x)} for {m:0<=x<=12} is spun about the {m:x}-axis, so the surface area is {m:2 pi int(0, 12) x sqrt(1+(frac(dy, dx))^2) dx}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The distance from the {m:x}-axis is {m:y}, so {m:y} should replace {m:x}</li>
         <li data-why="The factor of 2 pi is right for one full turn. The mistake is the distance from the axis, which for a spin about the x-axis is y, not x.">The {m:2 pi} should be {m:pi}, because the curve only turns through half a circle</li>
         <li data-why="Surface area always uses the length element, with its square root. The volume formula is the one without a root. The fault is the distance from the axis.">The root should be left out</li>
       </ul>
       <ol class="ladder"><li>Which axis is the curve spun about?</li><li>How far is a point of the curve from that axis?</li></ol>
-      <div class="solution"><p>The band at {m:(x, y)} has radius {m:y}, so {m:S=2 pi int(0, 1) y sqrt(1+(frac(dy, dx))^2) dx=2 pi[frac(2, 3)(x+frac(1, 4))^(3/2)]_0^1}. This is {m:frac(4 pi, 3)(frac(5 sqrt(5), 8)-frac(1, 8))=frac(pi, 6)(5 sqrt(5)-1)}.</p></div>
+      <div class="solution"><p>The band at {m:(x, y)} has radius {m:y}, so {m:S=2 pi int(0, 12) y sqrt(1+(frac(dy, dx))^2) dx}. Here {m:frac(dy, dx)=frac(1, sqrt(2x))}, so {m:y sqrt(1+(frac(dy, dx))^2)=sqrt(2x)*sqrt(frac(2x+1, 2x))=sqrt(2x+1)}. Then {m:S=2 pi[frac(1, 3)(2x+1)^(3/2)]_0^12=frac(2 pi, 3)(125-1)=frac(248 pi, 3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> For {m:x=t^2}, {m:y=t^3}, the length element is {m:ds=sqrt(2t+3t^2) dt}. What went wrong?</p>
