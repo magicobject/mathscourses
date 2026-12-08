@@ -1,0 +1,1193 @@
+<main class="book strand-fp-complex" data-calc="scientific" data-book-page="topic" data-topic="complex-roots">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Complex numbers &middot; Part 2</span>
+      <h1>nth roots and roots of unity</h1>
+      <p class="lead">The equation {m:z^2=4} has two solutions, {m:2} and {m:-2}. The equation {m:z^3=8} has three: one real, and two that are complex. In general {m:z^n=w} has exactly {m:n} solutions, the <b>nth roots</b> of {m:w}, and they all have the same modulus and are spaced evenly round a circle, so on an Argand diagram they are the corners of a regular polygon. This page shows you how to find them with de Moivre&rsquo;s theorem, why the roots of {m:z^n=1} (the <b>roots of unity</b>) add up to zero, and how to use the polygon to solve problems in geometry.</p>
+      <p class="where-use"><b>Where you will use this:</b> in solving polynomial equations such as {m:z^6+7z^3-8=0}, in factorising {m:z^n-1} into real quadratics, in finding exact values such as {m:cos frac(2pi, 5)}, and in the later topics that use complex numbers in the plane: transformations of loci and the auxiliary equation of a differential equation.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>nth roots and roots of unity</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on two topics: <a href="de-moivre.html">De Moivre&rsquo;s theorem</a> and <a href="complex-loci.html">Loci and regions</a>. You need to write a complex number as {m:r e^(i theta)}, to raise it to a whole power, to bring an angle into a stated range, and to know that {m:abs(z-a)} is the distance from the point {m:z} to the point {m:a}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-nth-roots-of-a-complex-number">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. All four expect you to find the nth roots of a complex number, to know the roots of unity and that they add up to zero, to see the roots as the corners of a regular polygon on an Argand diagram, and to use them in geometry problems. The formula for the roots of unity is printed in the formulae booklets of AQA, OCR A and OCR MEI. The Edexcel booklet has not been checked for this page, so learn the formula for that board, and check what your own board gives you. One part is named by a single board: OCR MEI lists multiplying by a complex number as a rotation and an enlargement. It is useful in the geometry problems for every board, so lesson 5 covers it for everyone.</p>
+    <p><b>Calculator or by hand?</b> Do exact roots by hand: the answers come out in surds and multiples of {m:pi}, and an exam will say &ldquo;exact&rdquo; or &ldquo;show that&rdquo;. A calculator that handles complex numbers is useful afterwards, to check that a root raised to the power {m:n} gives back {m:w}. Angles are in radians.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>For a number as {m:a+bi}, type it like <span class="typed">3-2i</span>, or <span class="typed">1/2+sqrt(3)i/2</span> when it has fractions and roots. A number with a bracket, such as {m:(1+sqrt(3))i}, is typed <span class="typed">(1+sqrt(3))i</span>.</li>
+        <li>When a question asks for all the roots, type them with commas, in any order, like <span class="typed">1, i, -1, -i</span>.</li>
+        <li>For a modulus and argument, write {m:r e^(i theta)} as <span class="typed">2e^(i pi/3)</span>. The whole power goes in brackets, and the i comes first. The box also understands a pair, <span class="typed">(2, pi/3)</span>, and {m:r(cos theta+i sin theta)}. A negative angle is <span class="typed">2e^(-i pi/3)</span>.</li>
+        <li>Give an angle as an exact multiple of pi. Every question says which range it wants. If it says nothing, use {m:-pi<theta<=pi}.</li>
+        <li>For a quadratic in {m:z}, type it like <span class="typed">z^2-3z+2</span>, with the powers in order and no brackets.</li>
+        <li>For a single number, type the number, like <span class="typed">5</span>, <span class="typed">3pi/16</span> or <span class="typed">(sqrt(5)-1)/4</span>.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="(8, pi)" data-mode="modarg">
+      <p class="qtext">Write {m:-8} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>The number is on the real axis. Which side of the origin?</li><li>The modulus is 8. The argument is the angle from the positive real axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="(8, 0)">That is the argument of {m:+8}. The number {m:-8} is on the negative real axis, half a turn round, so {m:theta=pi}.</li>
+        <li data-if="(8, -pi)">That is the same direction, but {m:-pi} is outside the range {m:-pi<theta<=pi}. Use {m:pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(-8)=8}, and {m:-8} lies on the negative real axis, half a turn from the positive real axis. So {m:-8=8e^(i pi)}, with modulus 8 and argument {m:pi}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="complex">
+      <p class="qtext">Work out {m:1+i+i^2+i^3}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:i^2=-1}.</li><li>{m:i^3=i^2*i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+2i">You used {m:i^2=1} and {m:i^3=i}. In fact {m:i^2=-1} and {m:i^3=-i}, so the terms cancel in pairs.</li>
+      </ul>
+      <div class="solution"><p>{m:1+i+i^2+i^3=1+i-1-i=0}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2" data-mode="value">
+      <p class="qtext">Work out {m:cos frac(2pi, 3)}. Type it as a fraction, like <span class="typed">-3/4</span>.</p>
+      <ol class="ladder"><li>{m:frac(2pi, 3)} is in the second quarter. What is the sign of cosine there?</li><li>The acute angle is {m:frac(pi, 3)}, and {m:cos frac(pi, 3)=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That is the cosine of the acute angle, {m:frac(pi, 3)}. In the second quarter the cosine is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:cos frac(2pi, 3)=-cos(pi-frac(2pi, 3))=-cos frac(pi, 3)=-frac(1, 2)}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2" data-mode="complex">
+      <p class="qtext">The locus {m:abs(z-2)=3} is a circle. Write its centre as a complex number. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:abs(z-a)=r} is a circle with radius {m:r}.</li><li>The centre is the point {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">{m:abs(z-2)} is the distance from {m:z} to the point {m:2}, not to {m:-2}. The centre is {m:2}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(z-2)=3} is every point {m:z} at distance 3 from the point {m:2}. The centre is {m:2}, which is {m:2+0i}.</p></div>
+    </div>
+    <div class="q" data-answers="(sqrt(2), -pi/4)" data-mode="modarg">
+      <p class="qtext">{m:z=1-i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(1^2+(-1)^2)}.</li><li>The number is below the real axis, so its argument is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="(sqrt(2), pi/4)">That is the argument of {m:1+i}, above the real axis. The number {m:1-i} is below it, so the angle is negative.</li>
+        <li data-if="(2, -pi/4)">That is {m:r^2}. Take the square root: {m:sqrt(2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=sqrt(1+1)=sqrt(2)}, and the acute angle is {m:arctan(1)=frac(pi, 4)}. The number is in the fourth quarter, so {m:theta=-frac(pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="(8, pi)" data-mode="modarg">
+      <p class="qtext">{m:z=2e^(i frac(pi, 3))}. Find {m:z^3} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>The modulus is raised to the power 3.</li><li>The argument is multiplied by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="(6, pi)">You multiplied the modulus by 3. The modulus is raised to the power 3: {m:2^3=8}.</li>
+        <li data-if="(8, -pi)">That is the same direction, but {m:-pi} is outside the range {m:-pi<theta<=pi}. Use {m:pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:z^3=2^3 e^(i*3*frac(pi, 3))=8e^(i pi)}. The modulus is {m:2^3=8} and the argument is {m:pi}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. nth roots of a complex number</h2>
+    <p>An <b>nth root</b> of a number {m:w} is a number {m:z} with {m:z^n=w}. Every complex number except 0 has exactly {m:n} different nth roots. De Moivre&rsquo;s theorem finds them. Write {m:w=R e^(i phi)}, with {m:R=abs(w)}, and look for a root {m:z=r e^(i theta)}. Then</p>
+    <p>{m:z^n=r^n e^(i n theta)=R e^(i phi)}</p>
+    <p>Two complex numbers in exponential form are equal when their moduli are equal and their arguments differ by a whole number of turns. So {m:r^n=R}, and since {m:r} is a positive real number, {m:r=R^(frac(1, n))}, the ordinary positive nth root. The arguments satisfy {m:n theta=phi+2pi k}, where {m:k} is a whole number, so {m:theta=frac(phi+2pi k, n)}.</p>
+    <p>Different values of {m:k} give different roots, until {m:k=n}, when the argument has gone on by {m:2pi} and the root is the same as the one for {m:k=0}. So the {m:n} roots come from {m:k=0, 1, 2, "...", n-1}. They all have the same modulus, and each argument is {m:frac(2pi, n)} more than the one before. That is one {m:n}th of a turn.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {m:n} roots of {m:z^n=R e^(i phi)} are {m:z_k=R^(frac(1, n))e^(i frac(phi+2pi k, n))} for {m:k=0, 1, "...", n-1}. Take the nth root of the modulus. Divide the whole argument, with the {m:2pi k} added, by {m:n}. Then add or subtract {m:2pi} to bring each argument into the range the question asks for.</p>
+    </div>
+    <p>The diagram shows the three cube roots of 8. They are {m:2e^(i*0)=2}, {m:2e^(i frac(2pi, 3))} and {m:2e^(i frac(4pi, 3))}. The last argument is bigger than {m:pi}, so it is written as {m:-frac(2pi, 3)}.</p>
+    <figure class="figure-lg">{fig:complex-roots-cube-roots}<figcaption>The cube roots of 8: {m:z_0=2}, {m:z_1=-1+sqrt(3)i} and {m:z_2=-1-sqrt(3)i}. All three are 2 from the origin, and each is a third of a turn from the next.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the cube roots of a real number</h3>
+      <p>Solve {m:z^3=8}. Give the roots in exponential form with {m:-pi<theta<=pi}, and as {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:8=8e^(i*0)}, so {m:R=8} and {m:phi=0}. The modulus of each root is {m:8^(frac(1, 3))=2}.</li>
+        <li>The arguments are {m:frac(0+2pi k, 3)}: {m:0}, {m:frac(2pi, 3)} and {m:frac(4pi, 3)} for {m:k=0, 1, 2}.</li>
+        <li>{m:frac(4pi, 3)} is outside the range. Subtract {m:2pi}: {m:frac(4pi, 3)-2pi=-frac(2pi, 3)}.</li>
+        <li>The roots are {m:2}, {m:2e^(i frac(2pi, 3))} and {m:2e^(-i frac(2pi, 3))}. As {m:a+bi}: {m:2}, {m:-1+sqrt(3)i} and {m:-1-sqrt(3)i}, because {m:cos frac(2pi, 3)=-frac(1, 2)} and {m:sin frac(2pi, 3)=frac(sqrt(3), 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the fourth roots of a negative number</h3>
+      <p>Solve {m:z^4=-16}, giving the roots as {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:-16=16e^(i pi)}, so {m:R=16} and {m:phi=pi}. The modulus of each root is {m:16^(frac(1, 4))=2}.</li>
+        <li>The arguments are {m:frac(pi+2pi k, 4)}: {m:frac(pi, 4)}, {m:frac(3pi, 4)}, {m:frac(5pi, 4)} and {m:frac(7pi, 4)}.</li>
+        <li>Each is {m:2(cos theta+i sin theta)}, and every cosine and sine is {m:plusminus frac(sqrt(2), 2)}, so the roots are {m:sqrt(2)+sqrt(2)i}, {m:-sqrt(2)+sqrt(2)i}, {m:-sqrt(2)-sqrt(2)i} and {m:sqrt(2)-sqrt(2)i}.</li>
+      </ol>
+      <p>Check one: {m:(sqrt(2)+sqrt(2)i)^2=2+4i+2i^2=4i}, and {m:(4i)^2=-16}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number that is not on an axis</h3>
+      <p>Solve {m:z^3=27i}. Give the roots in exponential form with {m:-pi<theta<=pi}.</p>
+      <ol class="steps">
+        <li>{m:27i=27e^(i frac(pi, 2))}, so {m:R=27} and {m:phi=frac(pi, 2)}. The modulus of each root is {m:27^(frac(1, 3))=3}.</li>
+        <li>The arguments are {m:frac(frac(pi, 2)+2pi k, 3)}. For {m:k=0}: {m:frac(pi, 6)}. For {m:k=1}: {m:frac(frac(5pi, 2), 3)=frac(5pi, 6)}. For {m:k=2}: {m:frac(frac(9pi, 2), 3)=frac(3pi, 2)}.</li>
+        <li>{m:frac(3pi, 2)} is outside the range, so subtract {m:2pi}: {m:-frac(pi, 2)}.</li>
+        <li>The roots are {m:3e^(i frac(pi, 6))}, {m:3e^(i frac(5pi, 6))} and {m:3e^(-i frac(pi, 2))}. The last one is {m:-3i}, and indeed {m:(-3i)^3=-27i^3=27i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: square roots</h3>
+      <p>Find the square roots of {m:2i} in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>{m:2i=2e^(i frac(pi, 2))}, so the modulus of each root is {m:sqrt(2)}.</li>
+        <li>The arguments are {m:frac(frac(pi, 2)+2pi k, 2)}: {m:frac(pi, 4)} for {m:k=0} and {m:frac(5pi, 4)} for {m:k=1}.</li>
+        <li>The roots are {m:sqrt(2)e^(i frac(pi, 4))=sqrt(2)(frac(sqrt(2), 2)+frac(sqrt(2), 2)i)=1+i}, and {m:-1-i}. The two square roots are always negatives of each other.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:z^3=-8}.</p>
+      <ol class="steps">
+        <li>{m:-8=8e^(i pi)}, so each root has modulus {m:8^(frac(1, 3))=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>For {m:k=1} the argument is {m:frac(pi+2pi, 3)=pi}, so that root is {m:2e^(i pi)=}<span class="blank" data-answers="-2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The arguments {m:frac(pi+2pi k, 3)} are {m:frac(pi, 3)}, {m:pi} and {m:frac(5pi, 3)-2pi=-frac(pi, 3)}, so the roots are {m:1+sqrt(3)i}, {m:-2} and {m:1-sqrt(3)i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: nth roots</h2>
+    <div class="q" data-answers="3, 3i, -3, -3i" data-mode="complex">
+      <p class="qtext">Solve {m:z^4=81}. Type your four answers like <span class="typed">1, i, -1, -i</span>.</p>
+      <ol class="ladder"><li>{m:81=81e^(i*0)}. The modulus of each root is the fourth root of 81.</li><li>The arguments are {m:frac(2pi k, 4)}: a quarter of a turn apart, starting at 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, -3">Those are the two real roots. The equation has four, and the other two are a quarter of a turn from them, at {m:frac(pi, 2)} and {m:frac(3pi, 2)}: {m:3i} and {m:-3i}.</li>
+        <li data-if="9, 9i, -9, -9i">You took the square root of 81, which is 9, instead of the fourth root. The modulus of each root is {m:81^(frac(1, 4))=3}: check {m:3^4=81}.</li>
+      </ul>
+      <div class="solution"><p>The modulus is {m:81^(frac(1, 4))=3}. The arguments are {m:0}, {m:frac(pi, 2)}, {m:pi} and {m:frac(3pi, 2)}, so the roots are {m:3}, {m:3i}, {m:-3} and {m:-3i}. Check: {m:(3i)^4=81i^4=81}.</p></div>
+    </div>
+    <div class="q" data-answers="(3, 5pi/6)" data-mode="modarg">
+      <p class="qtext">One of the cube roots of {m:27i} is in the second quarter of the Argand diagram. Find it in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:27i=27e^(i frac(pi, 2))}. The modulus of each root is {m:27^(frac(1, 3))}.</li><li>The arguments are {m:frac(frac(pi, 2)+2pi k, 3)}. Try {m:k=0} and then {m:k=1}: which is in the second quarter?</li></ol>
+      <ul class="wrong">
+        <li data-if="(3, pi/6)">That is the root for {m:k=0}, which is in the first quarter. The next root has {m:k=1}, and its argument is {m:frac(frac(pi, 2)+2pi, 3)=frac(5pi, 6)}.</li>
+        <li data-if="(27, 5pi/6)">You did not take the cube root of the modulus. The modulus of each root is {m:27^(frac(1, 3))=3}, not 27.</li>
+      </ul>
+      <div class="solution"><p>The modulus is {m:27^(frac(1, 3))=3}. For {m:k=1} the argument is {m:frac(frac(pi, 2)+2pi, 3)=frac(5pi, 6)}, which is between {m:frac(pi, 2)} and {m:pi}, in the second quarter. The root is {m:3e^(i frac(5pi, 6))}.</p></div>
+    </div>
+    <div class="q" data-answers="-3, 3/2+3sqrt(3)i/2, 3/2-3sqrt(3)i/2" data-mode="complex">
+      <p class="qtext">Solve {m:z^3=-27}. Type your three answers like <span class="typed">-3, 1/2+sqrt(3)i/2, 1/2-sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>{m:-27=27e^(i pi)}. The modulus of each root is 3.</li><li>The arguments are {m:frac(pi+2pi k, 3)}: {m:frac(pi, 3)}, {m:pi} and {m:frac(5pi, 3)}, which is {m:-frac(pi, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3, -3/2+3sqrt(3)i/2, -3/2-3sqrt(3)i/2">Those are the cube roots of 27, which start at {m:3}. The number is {m:-27}, with argument {m:pi}, so the arguments are {m:frac(pi+2pi k, 3)} and the real root is {m:-3}.</li>
+        <li data-if="-3">That is one root, and it is the real one. The equation has three roots, a third of a turn apart: the other two are at {m:plusminus frac(pi, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-27=27e^(i pi)}, so the modulus is 3 and the arguments are {m:frac(pi, 3)}, {m:pi} and {m:-frac(pi, 3)}. The roots are {m:3(frac(1, 2)+frac(sqrt(3), 2)i)=frac(3, 2)+frac(3sqrt(3), 2)i}, {m:-3} and {m:frac(3, 2)-frac(3sqrt(3), 2)i}.</p></div>
+    </div>
+    <div class="q" data-answers="1.122" data-mode="value">
+      <p class="qtext">The cube roots of {m:1+i} all have the same modulus. Find it, to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:abs(1+i)=sqrt(2)}. The modulus of each root is the cube root of that.</li><li>{m:sqrt(2)=2^(frac(1, 2))}, so the modulus of each root is {m:2^(frac(1, 6))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.471">You divided {m:sqrt(2)} by 3. The modulus of each root is the cube <i>root</i> of {m:sqrt(2)}, not a third of it.</li>
+        <li data-if="1.414">That is {m:abs(1+i)=sqrt(2)} itself. The modulus of each root is the cube root of the modulus of {m:1+i}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(z)^3=abs(1+i)=sqrt(2)}, so {m:abs(z)=2^(frac(1, 6))=1.122}, to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="-pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The equation {m:z^4=-64} has a root in the fourth quarter of the Argand diagram. Find its argument, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/3</span>.</p>
+      <ol class="ladder"><li>{m:-64=64e^(i pi)}. The arguments are {m:frac(pi+2pi k, 4)}.</li><li>Find them for {m:k=0, 1, 2, 3}, and bring each into the range. The fourth quarter has a negative argument.</li></ol>
+      <ul class="wrong">
+        <li data-if="7pi/4">That is the right direction, but {m:frac(7pi, 4)} is outside the range {m:-pi<theta<=pi}. Subtract {m:2pi}: {m:-frac(pi, 4)}.</li>
+        <li data-if="pi/4">That is the root for {m:k=0}, in the first quarter. The root in the fourth quarter has {m:k=3}, and a negative argument once it is in the range.</li>
+      </ul>
+      <div class="solution"><p>The arguments are {m:frac(pi, 4)}, {m:frac(3pi, 4)}, {m:frac(5pi, 4)} and {m:frac(7pi, 4)}. Bringing the last two into the range gives {m:-frac(3pi, 4)} and {m:-frac(pi, 4)}. The fourth quarter is below the real axis and to the right, so the argument is {m:-frac(pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="2pi/5" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The roots of {m:z^5=w} have arguments that go up by the same amount from one root to the next, going anticlockwise. Find that amount, as an angle between 0 and {m:pi}. Type it like <span class="typed">pi/3</span>.</p>
+      <ol class="ladder"><li>The arguments are {m:frac(phi+2pi k, 5)}.</li><li>Take the argument for {m:k+1} and subtract the argument for {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/5">That is half a step. The arguments are {m:frac(phi+2pi k, 5)}, and going from {m:k} to {m:k+1} adds {m:frac(2pi, 5)}, because the five roots share one whole turn, {m:2pi}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(phi+2pi(k+1), 5)-frac(phi+2pi k, 5)=frac(2pi, 5)}: one fifth of a whole turn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Roots of unity</h2>
+    <p>The special case {m:z^n=1} has its own name. Its solutions are the <b>nth roots of unity</b> (unity is another word for 1). Put {m:R=1} and {m:phi=0} into the formula from lesson 1, and every root has modulus 1, with arguments {m:frac(2pi k, n)}:</p>
+    <p>{m:z_k=e^(i frac(2pi k, n))} for {m:k=0, 1, "...", n-1}</p>
+    <p>Let {m:omega=e^(i frac(2pi, n))}, the root with the smallest positive argument. By de Moivre&rsquo;s theorem {m:omega^k=e^(i frac(2pi k, n))}, so the roots are simply</p>
+    <p>{m:1, omega, omega^2, "...", omega^(n-1)}</p>
+    <p>and {m:omega^n=e^(2pi i)=1}. Because {m:omega^n=1}, the powers of {m:omega} repeat every {m:n} steps: {m:omega^(n+k)=omega^k}. To work out a high power such as {m:omega^23} when {m:n=7}, divide the power by 7 and keep the remainder: {m:23=3*7+2}, so {m:omega^23=omega^2}.</p>
+    <p>Three facts about the roots of unity come up all the time.</p>
+    <ul class="tick">
+      <li><b>They are on the unit circle, evenly spaced.</b> Each is {m:frac(2pi, n)} further round than the one before.</li>
+      <li><b>The roots that are not real come in conjugate pairs.</b> {m:omega^(n-k)=omega^(-k)=e^(-i frac(2pi k, n))}, which is the conjugate of {m:omega^k}.</li>
+      <li><b>The roots add up to zero.</b> For {m:n>=2}, {m:1+omega+omega^2+"..."+omega^(n-1)=0}. The reason is a geometric series: the sum is {m:frac(1-omega^n, 1-omega)}, the top is {m:1-1=0}, and the bottom is not zero because {m:omega} is not 1. The picture agrees: the points are spread evenly round the origin, so their average is the origin.</li>
+    </ul>
+    <p>The third fact has a useful partner. The polynomial {m:z^n-1} has the roots {m:1, omega, "...", omega^(n-1)}, so it factorises as {m:z^n-1=(z-1)(z^(n-1)+z^(n-2)+"..."+z+1)}. The long bracket is zero for the roots that are not 1. For {m:n=3} that gives {m:z^3-1=(z-1)(z^2+z+1)}, so the two complex cube roots of unity are the roots of {m:z^2+z+1=0}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the nth roots of unity are {m:1, omega, omega^2, "...", omega^(n-1)}, where {m:omega=e^(i frac(2pi, n))} and {m:omega^n=1}. Their sum is zero: {m:1+omega+"..."+omega^(n-1)=0}. To simplify {m:omega^m}, divide {m:m} by {m:n} and keep the remainder.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sixth roots of unity</h3>
+      <p>Write down the sixth roots of unity in the form {m:a+bi}.</p>
+      <ol class="steps">
+        <li>The arguments are {m:frac(2pi k, 6)=frac(pi k, 3)}: {m:0}, {m:frac(pi, 3)}, {m:frac(2pi, 3)}, {m:pi}, {m:frac(4pi, 3)} and {m:frac(5pi, 3)}.</li>
+        <li>Each is {m:cos theta+i sin theta}, so the roots are {m:1}, {m:frac(1, 2)+frac(sqrt(3), 2)i}, {m:-frac(1, 2)+frac(sqrt(3), 2)i}, {m:-1}, {m:-frac(1, 2)-frac(sqrt(3), 2)i} and {m:frac(1, 2)-frac(sqrt(3), 2)i}.</li>
+        <li>Check the sum: the real parts are {m:1+frac(1, 2)-frac(1, 2)-1-frac(1, 2)+frac(1, 2)=0}, and the imaginary parts cancel in pairs, so the total is {m:0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a high power</h3>
+      <p>{m:omega=e^(i frac(2pi, 7))}. Write {m:omega^23} in exponential form, with {m:-pi<theta<=pi}.</p>
+      <ol class="steps">
+        <li>{m:omega^7=1}, so divide 23 by 7: {m:23=3*7+2}. Then {m:omega^23=(omega^7)^3 omega^2=omega^2}.</li>
+        <li>{m:omega^2=e^(i frac(4pi, 7))}, and {m:frac(4pi, 7)} is already inside the range.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using {m:1+omega+omega^2=0}</h3>
+      <p>{m:omega} is a complex cube root of 1 (so {m:omega^3=1} and {m:omega} is not 1). Find {m:(1-omega)(1-omega^2)}.</p>
+      <ol class="steps">
+        <li>Multiply out: {m:(1-omega)(1-omega^2)=1-omega-omega^2+omega^3}.</li>
+        <li>{m:omega^3=1}, and {m:omega+omega^2=-1} because {m:1+omega+omega^2=0}.</li>
+        <li>So the product is {m:1-(-1)+1=3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sums of cosines</h3>
+      <p>Show that {m:cos frac(2pi, 5)+cos frac(4pi, 5)=-frac(1, 2)}.</p>
+      <ol class="steps">
+        <li>Let {m:omega=e^(i frac(2pi, 5))}. The five roots add up to zero: {m:1+omega+omega^2+omega^3+omega^4=0}.</li>
+        <li>Take the real part of each term: {m:1+cos frac(2pi, 5)+cos frac(4pi, 5)+cos frac(6pi, 5)+cos frac(8pi, 5)=0}.</li>
+        <li>{m:cos frac(6pi, 5)=cos(2pi-frac(4pi, 5))=cos frac(4pi, 5)}, and in the same way {m:cos frac(8pi, 5)=cos frac(2pi, 5)}. So {m:1+2cos frac(2pi, 5)+2cos frac(4pi, 5)=0}.</li>
+        <li>Rearranging, {m:cos frac(2pi, 5)+cos frac(4pi, 5)=-frac(1, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:omega=e^(i frac(2pi, 3))}. Find the real part of {m:omega^10}.</p>
+      <ol class="steps">
+        <li>{m:omega^3=1}, and {m:10=3*3+r}, so {m:r=}<span class="blank" data-answers="1">___</span>, and {m:omega^10=omega^r=omega}.</li>
+        <li>The real part of {m:omega} is {m:cos frac(2pi, 3)=-frac(1, k)}, so {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:omega^10=omega=-frac(1, 2)+frac(sqrt(3), 2)i}, so the real part is {m:-frac(1, 2)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: roots of unity</h2>
+    <div class="q" data-answers="(1, -4pi/7)" data-mode="modarg">
+      <p class="qtext">{m:omega=e^(i frac(2pi, 7))}. Find {m:omega^5} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:omega^5=e^(i*5*frac(2pi, 7))}. What is the angle?</li><li>{m:frac(10pi, 7)} is more than {m:pi}: subtract {m:2pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(1, 10pi/7)">That is the right direction, but {m:frac(10pi, 7)} is outside the range {m:-pi<theta<=pi}. Subtract {m:2pi}: {m:frac(10pi, 7)-2pi=-frac(4pi, 7)}.</li>
+        <li data-if="(5, -4pi/7)">You multiplied the modulus by 5. The modulus of {m:omega} is 1, and {m:1^5=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^5=e^(i frac(10pi, 7))}. The angle is bigger than {m:pi}, so subtract {m:2pi}: {m:frac(10pi, 7)-frac(14pi, 7)=-frac(4pi, 7)}. So {m:omega^5=e^(-i frac(4pi, 7))}, with modulus {m:1}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2-sqrt(3)i/2" data-mode="complex">
+      <p class="qtext">{m:omega=e^(i frac(2pi, 3))}. Find {m:omega^20}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>{m:omega^3=1}. Divide 20 by 3 and keep the remainder.</li><li>{m:20=3*6+2}, so {m:omega^20=omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:omega^6}. You kept the whole number of threes in 20 instead of the remainder. {m:omega^20=(omega^3)^6 omega^2=omega^2}.</li>
+        <li data-if="-1/2+sqrt(3)i/2">That is {m:omega}, which is {m:omega^1}. The remainder when 20 is divided by 3 is 2, not 1: {m:3*6=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^20=(omega^3)^6 omega^2=omega^2=e^(i frac(4pi, 3))=-frac(1, 2)-frac(sqrt(3), 2)i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="complex">
+      <p class="qtext">{m:omega=e^(i frac(2pi, 8))}. Find {m:omega+omega^2+omega^3+omega^4+omega^5+omega^6+omega^7}. Type only the number.</p>
+      <ol class="ladder"><li>The eight roots of unity are {m:1, omega, "...", omega^7}. What do they add up to?</li><li>The sum in the question has every root except one.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the sum of all eight roots. The sum in the question leaves out the root 1, so it is {m:0-1}.</li>
+        <li data-if="1">The sign is the wrong way round. All eight add up to 0, so with the root 1 taken away, what is left is {m:0-1=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:1+omega+"..."+omega^7=0}, so {m:omega+"..."+omega^7=0-1=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="complex">
+      <p class="qtext">{m:omega} is a complex cube root of 1, so {m:omega^3=1} and {m:1+omega+omega^2=0}. Find {m:(1+omega)^3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:1+omega=-omega^2}, because {m:1+omega+omega^2=0}.</li><li>Cube it: {m:(-omega^2)^3=-omega^6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You lost the minus sign. {m:1+omega=-omega^2}, and {m:(-omega^2)^3=-omega^6=-1}.</li>
+        <li data-if="2">You cubed each term: {m:1^3+omega^3=2}. A cube of a sum is not the sum of the cubes, so {m:(1+omega)^3} has more terms.</li>
+      </ul>
+      <div class="solution"><p>{m:1+omega=-omega^2}, so {m:(1+omega)^3=(-omega^2)^3=-omega^6=-(omega^3)^2=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="16pi/9" data-mode="modarg" data-asks="argument" data-angle-range="positive">
+      <p class="qtext">{m:omega=e^(i frac(2pi, 9))}. Find the argument of {m:omega^8}, with {m:0<=theta<2pi}. Type it like <span class="typed">pi/3</span>.</p>
+      <ol class="ladder"><li>The argument of {m:omega^8} is {m:8*frac(2pi, 9)}.</li><li>Is the angle inside the range {m:0<=theta<2pi}?</li></ol>
+      <ul class="wrong">
+        <li data-if="8pi/9">You multiplied 8 by {m:frac(pi, 9)}. The argument of {m:omega} is {m:frac(2pi, 9)}, so the argument of {m:omega^8} is {m:frac(16pi, 9)}.</li>
+        <li data-if="-2pi/9">That is the same direction, but {m:-frac(2pi, 9)} is outside the range {m:0<=theta<2pi}. Add {m:2pi}: {m:frac(16pi, 9)}.</li>
+      </ul>
+      <div class="solution"><p>{m:8*frac(2pi, 9)=frac(16pi, 9)}, which is between 0 and {m:2pi}. It is also {m:omega^(-1)}, the conjugate of {m:omega}, because {m:omega^9=1}.</p></div>
+    </div>
+    <div class="q" data-answers="z^2+z+1" data-mode="exact">
+      <p class="qtext">{m:z^3-1=(z-1)(z^2+a z+b)}. Write the quadratic factor {m:z^2+a z+b}. Type it like <span class="typed">z^2-3z+2</span>.</p>
+      <ol class="ladder"><li>The second factor is {m:z^2+z+"..."}: for {m:n=3} it is the sum {m:z^(n-1)+z^(n-2)+"..."+1}.</li><li>Multiply your answer by {m:z-1} to check that it gives {m:z^3-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="z^2-z+1">Multiply it out: {m:(z-1)(z^2-z+1)=z^3-2z^2+2z-1}, not {m:z^3-1}. The signs in the long bracket are all plus.</li>
+        <li data-if="z^2+1">Multiply it out: {m:(z-1)(z^2+1)=z^3-z^2+z-1}, not {m:z^3-1}. A term is missing: the bracket is {m:z^2+z+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(z-1)(z^2+z+1)=z^3+z^2+z-z^2-z-1=z^3-1}. So the quadratic factor is {m:z^2+z+1}, and its roots are the two complex cube roots of unity.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Regular polygons on the Argand diagram</h2>
+    <p>The {m:n} roots of {m:z^n=w} all have the same modulus, {m:r=abs(w)^(frac(1, n))}, so they lie on one circle centred on the origin. Their arguments go up by the same amount, {m:frac(2pi, n)}, so the gaps round the circle are equal. Points on a circle at equal gaps are the corners of a <b>regular polygon</b>. So the roots of {m:z^n=w} are the corners of a regular {m:n}-sided polygon, centred on the origin, with {m:r} as its distance from the centre to each corner.</p>
+    <p>Going from one root to the next anticlockwise adds {m:frac(2pi, n)} to the argument and leaves the modulus alone. That is the same as multiplying by {m:omega=e^(i frac(2pi, n))}. So if you know <i>one</i> corner {m:z_0} of a regular {m:n}-gon centred on the origin, you know all of them: they are {m:z_0, z_0 omega, z_0 omega^2, "...", z_0 omega^(n-1)}. To go clockwise, multiply by {m:omega^(-1)=e^(-i frac(2pi, n))}.</p>
+    <p>Two measurements of the polygon come straight from the numbers. Take the corners {m:z_0} and {m:z_0 omega}, with {m:abs(z_0)=r}. The side of the polygon is the distance between them, {m:abs(z_0 omega-z_0)=r*abs(omega-1)}, and {m:abs(omega-1)=abs(e^(i frac(pi, n)))*abs(e^(i frac(pi, n))-e^(-i frac(pi, n)))=abs(2i sin frac(pi, n))=2sin frac(pi, n)}. The area is made of {m:n} thin triangles with their tips at the centre. Each has two sides of length {m:r} with an angle {m:frac(2pi, n)} between them, so each has area {m:frac(1, 2)r^2 sin frac(2pi, n)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the roots of {m:z^n=w} are the corners of a regular {m:n}-gon centred on the origin, {m:r=abs(w)^(frac(1, n))} from the centre. Anticlockwise from one corner to the next is multiplying by {m:omega=e^(i frac(2pi, n))}. The side is {m:2r sin frac(pi, n)} and the area is {m:frac(n, 2)r^2 sin frac(2pi, n)}. If the centre is a point {m:c} instead of the origin, the corners are {m:c} plus the roots of {m:z^n=w}: that is the solutions of {m:(z-c)^n=w}.</p>
+    </div>
+    <figure class="figure-lg">{fig:complex-roots-hexagon}<figcaption>The sixth roots of 64, {m:2e^(i frac(pi k, 3))}, are the corners of a regular hexagon centred on the origin, 2 from the centre. Each corner is a sixth of a turn from the next.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: finding the other corners</h3>
+      <p>A square has its centre at the origin and one corner at {m:3+i}. Find the other three corners.</p>
+      <ol class="steps">
+        <li>A square has four corners, a quarter of a turn apart, so going anticlockwise means multiplying by {m:e^(i frac(pi, 2))=i}.</li>
+        <li>{m:i(3+i)=3i+i^2=-1+3i}. Then {m:i(-1+3i)=-i+3i^2=-3-i}. Then {m:i(-3-i)=-3i-i^2=1-3i}.</li>
+        <li>The corners are {m:3+i}, {m:-1+3i}, {m:-3-i} and {m:1-3i}. The opposite corners, {m:3+i} and {m:-3-i}, are negatives of each other: that is a half turn.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: side and area of a hexagon</h3>
+      <p>The corners of a regular hexagon are the roots of {m:z^6=64}. Find the length of a side and the area.</p>
+      <ol class="steps">
+        <li>{m:r=64^(frac(1, 6))=2}.</li>
+        <li>The side is {m:2r sin frac(pi, 6)=2*2*frac(1, 2)=2}. For a regular hexagon the side is equal to the distance from the centre to a corner.</li>
+        <li>The area is {m:frac(6, 2)*2^2*sin frac(pi, 3)=3*4*frac(sqrt(3), 2)=6sqrt(3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a centre that is not the origin</h3>
+      <p>Solve {m:(z-2)^3=1}.</p>
+      <ol class="steps">
+        <li>Let {m:u=z-2}. Then {m:u^3=1}, so {m:u} is one of {m:1}, {m:-frac(1, 2)+frac(sqrt(3), 2)i} or {m:-frac(1, 2)-frac(sqrt(3), 2)i}.</li>
+        <li>{m:z=2+u}, so the solutions are {m:3}, {m:frac(3, 2)+frac(sqrt(3), 2)i} and {m:frac(3, 2)-frac(sqrt(3), 2)i}.</li>
+      </ol>
+      <p>These are the corners of an equilateral triangle with its centre at {m:2}, not at the origin. The whole picture has been moved two units to the right.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from two opposite corners</h3>
+      <p>Two opposite corners of a square are {m:1} and {m:5+4i}. Find the other two.</p>
+      <ol class="steps">
+        <li>The centre of the square is halfway between opposite corners: {m:frac(1+5+4i, 2)=3+2i}.</li>
+        <li>From the centre to the corner {m:5+4i} is the number {m:(5+4i)-(3+2i)=2+2i}. The other two corners are a quarter of a turn from that, either way, so the vectors from the centre are {m:plusminus i(2+2i)=plusminus(-2+2i)}.</li>
+        <li>Add them to the centre: {m:3+2i+(-2+2i)=1+4i} and {m:3+2i-(-2+2i)=5}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A regular hexagon has its centre at the origin and one corner at 2. Find the next corner anticlockwise.</p>
+      <ol class="steps">
+        <li>A sixth of a turn is {m:frac(pi, 3)}, so multiply by {m:e^(i frac(pi, 3))=cos frac(pi, 3)+i sin frac(pi, 3)=frac(1, k)+frac(sqrt(3), 2)i}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>{m:2e^(i frac(pi, 3))=a+sqrt(3)i}, where {m:a=}<span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The corner is {m:2(frac(1, 2)+frac(sqrt(3), 2)i)=1+sqrt(3)i}, which is also the corner B in the picture above.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: polygons</h2>
+    <div class="q" data-answers="-1+2i" data-mode="complex">
+      <p class="qtext">A square has its centre at the origin and one corner at {m:2+i}. Find the next corner going anticlockwise. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Anticlockwise by a quarter of a turn means multiplying by {m:i}.</li><li>{m:i(2+i)=2i+i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1-2i">You turned clockwise, which is multiplying by {m:-i}. Anticlockwise is multiplying by {m:i}.</li>
+        <li data-if="-2-i">That is the opposite corner: a half turn from {m:2+i}. The next corner of a square is a quarter of a turn round.</li>
+      </ul>
+      <div class="solution"><p>{m:i(2+i)=2i+i^2=-1+2i}. Check: its modulus is {m:sqrt(5)}, the same as {m:abs(2+i)}.</p></div>
+    </div>
+    <div class="q" data-answers="-3/2+3sqrt(3)i/2, -3/2-3sqrt(3)i/2" data-mode="complex">
+      <p class="qtext">The corners of an equilateral triangle are three complex numbers, centred on the origin, with one corner at {m:3}. Find the other two. Type your two answers like <span class="typed">1/2+sqrt(3)i/2, 1/2-sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>Three corners share a whole turn, so they are a third of a turn apart.</li><li>Multiply 3 by {m:e^(i frac(2pi, 3))} and by {m:e^(-i frac(2pi, 3))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3i, -3i">You turned by a quarter of a turn, which is for a square. A triangle has three corners, so they are a third of a turn, {m:frac(2pi, 3)}, apart.</li>
+      </ul>
+      <div class="solution"><p>{m:3e^(i frac(2pi, 3))=3(-frac(1, 2)+frac(sqrt(3), 2)i)} and {m:3e^(-i frac(2pi, 3))=3(-frac(1, 2)-frac(sqrt(3), 2)i)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The corners of a regular hexagon are the roots of {m:z^6=729}. Find the length of one side. Type only the number.</p>
+      <ol class="ladder"><li>{m:r=729^(frac(1, 6))}. What is {m:3^6}?</li><li>The side is {m:2r sin frac(pi, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the distance between opposite corners, {m:2r}. The side joins corners that are next to each other: {m:2r sin frac(pi, 6)=r}.</li>
+        <li data-if="18">That is the distance all the way round, six sides. The question asks for one side.</li>
+      </ul>
+      <div class="solution"><p>{m:r=729^(frac(1, 6))=3}. The side is {m:2*3*sin frac(pi, 6)=2*3*frac(1, 2)=3}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The corners of a square are the roots of {m:z^4=16}. Find the area of the square. Type only the number.</p>
+      <ol class="ladder"><li>{m:r=16^(frac(1, 4))}. The area is {m:frac(n, 2)r^2 sin frac(2pi, n)} with {m:n=4}.</li><li>{m:sin frac(pi, 2)=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You used the distance across the square, from corner to opposite corner, which is 4, as if it were the side. The side is {m:2*2*sin frac(pi, 4)=2sqrt(2)}, so the area is {m:8}.</li>
+        <li data-if="2">That is the area of one of the four triangles from the centre. The square is four of them: {m:4*2=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:r=2}, and the area is {m:frac(4, 2)*2^2*sin frac(pi, 2)=2*4*1=8}. Check: the diagonals of the square are both 4 long and meet at right angles, so the area is {m:frac(1, 2)*4*4=8}.</p></div>
+    </div>
+    <div class="q" data-answers="(2, 2pi/3)" data-mode="modarg">
+      <p class="qtext">The diagram shows the point {m:A}, one corner of a regular hexagon whose centre is the origin. Find the next corner {m:B} going anticlockwise, in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <figure class="figure qfig">{fig:complex-roots-find-vertex}</figure>
+      <ol class="ladder"><li>Read {m:A} from the picture, and find its modulus and argument.</li><li>A hexagon has six corners. By how much does the argument go up from one corner to the next?</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, pi)">You turned by a third of a turn, {m:frac(2pi, 3)}, which is for a triangle. A hexagon has six corners, so each step is a sixth of a turn, {m:frac(pi, 3)}.</li>
+        <li data-if="(2, 0)">You turned clockwise, so the argument went down from {m:frac(pi, 3)} to 0. The question asks for the next corner anticlockwise, so the argument goes up by {m:frac(pi, 3)}, not down.</li>
+      </ul>
+      <div class="solution"><p>{m:A=1+sqrt(3)i} has modulus {m:2} and argument {m:frac(pi, 3)}. The next corner anticlockwise has the same modulus and the argument {m:frac(pi, 3)+frac(2pi, 6)=frac(2pi, 3)}. So {m:B=2e^(i frac(2pi, 3))}.</p></div>
+    </div>
+    <div class="q" data-answers="3, sqrt(3)i, -sqrt(3)i" data-mode="complex">
+      <p class="qtext">Solve {m:(z-1)^3=8}. Type your three answers like <span class="typed">3, i, -i</span>.</p>
+      <ol class="ladder"><li>Let {m:u=z-1}. Solve {m:u^3=8} first.</li><li>Then {m:z=1+u}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -1+sqrt(3)i, -1-sqrt(3)i">Those are the solutions of {m:u^3=8}, where {m:u=z-1}. You still need to add 1 to each to get {m:z}.</li>
+        <li data-if="1, -2+sqrt(3)i, -2-sqrt(3)i">You subtracted 1 instead of adding it. {m:z-1=u} means {m:z=u+1}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^3=8} gives {m:u=2}, {m:-1+sqrt(3)i} and {m:-1-sqrt(3)i}. Add 1: {m:z=3}, {m:sqrt(3)i} and {m:-sqrt(3)i}. Check: {m:(sqrt(3)i-1)^3=(-1+sqrt(3)i)^3=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The diagram shows four points on the circle with radius 2 and centre the origin. Which of them is a root of {m:z^6=64}?</p>
+      <figure class="figure qfig">{fig:complex-roots-choose-vertex}</figure>
+      <ul class="options">
+        <li data-why="Point A is at root 3 plus i. Its angle with the real axis is pi over 6, and six times that is pi, so A to the sixth is 64 times e to the i pi, which is minus 64, not 64.">Point A</li>
+        <li data-correct>Point B</li>
+        <li data-why="Point C is at 2i. Its sixth power is 64 times i to the sixth, and i to the sixth is minus 1, so C to the sixth is minus 64, not 64.">Point C</li>
+        <li data-why="Point D is at minus root 3 plus i. Its angle with the positive real axis is 5 pi over 6, and six times that is 5 pi, a half turn, so D to the sixth is minus 64, not 64.">Point D</li>
+      </ul>
+      <ol class="ladder"><li>The roots of {m:z^6=64} have modulus 2 and arguments {m:frac(pi k, 3)}.</li><li>Which of the points has an argument that is a multiple of {m:frac(pi, 3)}?</li></ol>
+      <div class="solution"><p>B is at {m:1+sqrt(3)i}, with argument {m:frac(pi, 3)}, so {m:B^6=64e^(2pi i)=64}. The other three have arguments {m:frac(pi, 6)}, {m:frac(pi, 2)} and {m:frac(5pi, 6)}, whose sixth powers are all {m:-64}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Solving equations with roots</h2>
+    <p>Many equations turn into a statement about an nth root. Three methods cover most of them.</p>
+    <ol>
+      <li><b>Substitute.</b> An equation in {m:z^3} only, such as {m:z^6+7z^3-8=0}, is a quadratic in {m:u=z^3}. Solve the quadratic for {m:u}, then find the cube roots for each value of {m:u}. That gives six roots.</li>
+      <li><b>Factorise.</b> The roots of unity give factors. A conjugate pair of roots {m:e^(i alpha)} and {m:e^(-i alpha)} multiply out to a real quadratic: {m:(z-e^(i alpha))(z-e^(-i alpha))=z^2-2cos alpha*z+1}, because the sum of the roots is {m:2cos alpha} and the product is {m:e^(i alpha)e^(-i alpha)=1}. So {m:z^n-1} splits into factors with real coefficients.</li>
+      <li><b>Divide by {m:z^2} and use {m:w=z+frac(1, z)}.</b> For a root on the unit circle, {m:z+frac(1, z)=e^(i theta)+e^(-i theta)=2cos theta}. An equation with symmetric coefficients, such as {m:z^4+z^3+z^2+z+1=0}, becomes a quadratic in {m:w}, and that gives exact values of cosines.</li>
+    </ol>
+    <div class="key">
+      <p><b>Key idea:</b> reduce the equation to {m:z^n=w} when you can, and use the roots of unity to factorise. A pair of conjugate roots {m:e^(plusminus i alpha)} gives the real quadratic factor {m:z^2-2cos alpha*z+1}. For a root on the unit circle, {m:z+frac(1, z)=2cos theta}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic in {m:z^3}</h3>
+      <p>Solve {m:z^6+7z^3-8=0}.</p>
+      <ol class="steps">
+        <li>Let {m:u=z^3}. Then {m:u^2+7u-8=0}, which factorises as {m:(u+8)(u-1)=0}, so {m:u=1} or {m:u=-8}.</li>
+        <li>{m:z^3=1} has the roots {m:1}, {m:-frac(1, 2)+frac(sqrt(3), 2)i} and {m:-frac(1, 2)-frac(sqrt(3), 2)i}, the cube roots of unity.</li>
+        <li>{m:z^3=-8=8e^(i pi)} has modulus 2 and arguments {m:frac(pi+2pi k, 3)}: {m:frac(pi, 3)}, {m:pi} and {m:-frac(pi, 3)}. The roots are {m:1+sqrt(3)i}, {m:-2} and {m:1-sqrt(3)i}.</li>
+        <li>All six roots: {m:1}, {m:-frac(1, 2)plusminus frac(sqrt(3), 2)i}, {m:-2}, {m:1plusminus sqrt(3)i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: real quadratic factors</h3>
+      <p>Factorise {m:z^6-1} into real factors.</p>
+      <ol class="steps">
+        <li>The roots are {m:1}, {m:-1}, and four others in two conjugate pairs: {m:e^(plusminus i frac(pi, 3))} and {m:e^(plusminus i frac(2pi, 3))}.</li>
+        <li>The real roots give the factors {m:(z-1)(z+1)}.</li>
+        <li>The pair {m:e^(plusminus i frac(pi, 3))} gives {m:z^2-2cos frac(pi, 3)*z+1=z^2-z+1}. The pair {m:e^(plusminus i frac(2pi, 3))} gives {m:z^2-2cos frac(2pi, 3)*z+1=z^2+z+1}.</li>
+        <li>So {m:z^6-1=(z-1)(z+1)(z^2-z+1)(z^2+z+1)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exact value of {m:cos frac(2pi, 5)}</h3>
+      <p>Show that {m:cos frac(2pi, 5)=frac(sqrt(5)-1, 4)}.</p>
+      <ol class="steps">
+        <li>{m:z^5-1=(z-1)(z^4+z^3+z^2+z+1)}, so the four roots of {m:z^4+z^3+z^2+z+1=0} are the fifth roots of unity other than 1. They include {m:z=e^(i frac(2pi, 5))}.</li>
+        <li>{m:z} is not zero, so divide by {m:z^2}: {m:z^2+z+1+frac(1, z)+frac(1, z^2)=0}, which is {m:(z^2+frac(1, z^2))+(z+frac(1, z))+1=0}.</li>
+        <li>Let {m:w=z+frac(1, z)}. Then {m:w^2=z^2+2+frac(1, z^2)}, so {m:z^2+frac(1, z^2)=w^2-2}. The equation is {m:w^2-2+w+1=0}, which is {m:w^2+w-1=0}.</li>
+        <li>For {m:z=e^(i frac(2pi, 5))}, {m:w=2cos frac(2pi, 5)}, which is positive. The quadratic gives {m:w=frac(-1plusminus sqrt(5), 2)}, and the positive value is {m:frac(sqrt(5)-1, 2)}.</li>
+        <li>So {m:2cos frac(2pi, 5)=frac(sqrt(5)-1, 2)}, and {m:cos frac(2pi, 5)=frac(sqrt(5)-1, 4)}. The other root, {m:frac(-1-sqrt(5), 2)}, is {m:2cos frac(4pi, 5)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:z^6=-1}, and find the root with the argument {m:frac(pi, 2)}.</p>
+      <ol class="steps">
+        <li>{m:-1=e^(i pi)}, so the arguments are {m:frac(pi+2pi k, 6)}. For {m:k=1} the argument is {m:frac(3pi, 6)=frac(pi, k)}, so {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The root with the argument {m:frac(pi, 2)} is {m:cos frac(pi, 2)+i sin frac(pi, 2)=0+m i}, so {m:m=}<span class="blank" data-answers="1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The roots of {m:z^6=-1} have arguments {m:frac(pi, 6)}, {m:frac(pi, 2)}, {m:frac(5pi, 6)}, {m:-frac(5pi, 6)}, {m:-frac(pi, 2)} and {m:-frac(pi, 6)}. The root with argument {m:frac(pi, 2)} is {m:i}, and {m:i^6=-1}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: solving equations</h2>
+    <div class="q" data-answers="1+i, 1-i, -1+i, -1-i" data-mode="complex">
+      <p class="qtext">Solve {m:z^4=-4}. Type your four answers like <span class="typed">1+i, 1-i, 2i, -2i</span>.</p>
+      <ol class="ladder"><li>{m:-4=4e^(i pi)}. The modulus of each root is {m:4^(frac(1, 4))=sqrt(2)}.</li><li>The arguments are {m:frac(pi+2pi k, 4)}, a quarter of a turn apart, and {m:sqrt(2)e^(i frac(pi, 4))=1+i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1+i, -1-i">Those are two of the four. The other two are a quarter of a turn from them: multiply by {m:i} to go round the square.</li>
+        <li data-if="sqrt(2)/2+sqrt(2)i/2, sqrt(2)/2-sqrt(2)i/2, -sqrt(2)/2+sqrt(2)i/2, -sqrt(2)/2-sqrt(2)i/2">You divided the modulus 4 by 4 and got 1. The modulus of each root is the fourth <i>root</i> of 4, which is {m:sqrt(2)}, so the roots are {m:sqrt(2)(cos theta+i sin theta)=plusminus 1plusminus i}.</li>
+      </ul>
+      <div class="solution"><p>The modulus is {m:4^(frac(1, 4))=sqrt(2)}, and the arguments are {m:frac(pi, 4)}, {m:frac(3pi, 4)}, {m:-frac(3pi, 4)} and {m:-frac(pi, 4)}. So the roots are {m:plusminus 1plusminus i}. Check: {m:(1+i)^4=(2i)^2=-4}.</p></div>
+    </div>
+    <div class="q" data-answers="1, -1/2+sqrt(3)i/2, -1/2-sqrt(3)i/2, -2, 1+sqrt(3)i, 1-sqrt(3)i" data-mode="complex">
+      <p class="qtext">Solve {m:z^6+7z^3-8=0}. Type your six answers, like <span class="typed">1, i, -i, 2, 2i, -2i</span>.</p>
+      <ol class="ladder"><li>Let {m:u=z^3}: {m:u^2+7u-8=0}. Solve for {m:u}.</li><li>Then solve {m:z^3=u} for each of the two values.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, -2">Those are the two real roots. The equation has six roots, three for each value of {m:u}: the cube roots of 1 and the cube roots of {m:-8}.</li>
+        <li data-if="2, -1+sqrt(3)i, -1-sqrt(3)i, -1, 1/2+sqrt(3)i/2, 1/2-sqrt(3)i/2">You swapped the signs of the factors. {m:u^2+7u-8=(u+8)(u-1)}, so {m:u=-8} or {m:u=1}, not {m:u=8} or {m:u=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:(u+8)(u-1)=0} gives {m:u=1} or {m:u=-8}. The cube roots of 1 are {m:1} and {m:-frac(1, 2)plusminus frac(sqrt(3), 2)i}. The cube roots of {m:-8} are {m:-2} and {m:1plusminus sqrt(3)i}.</p></div>
+    </div>
+    <div class="q" data-answers="0.309" data-mode="value">
+      <p class="qtext">The roots of {m:z^4+z^3+z^2+z+1=0} include {m:z=e^(i frac(2pi, 5))}. Putting {m:w=z+frac(1, z)} gives {m:w^2+w-1=0}. Use this to find {m:cos frac(2pi, 5)}, to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>For this {m:z}, {m:w=2cos frac(2pi, 5)}, which is positive. Solve the quadratic and pick the positive value.</li><li>Then halve it, because {m:w=2cos theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.618">That is {m:w=2cos frac(2pi, 5)}, the value of {m:z+frac(1, z)}. The cosine is half of it.</li>
+        <li data-if="-0.809">That is {m:cos frac(4pi, 5)}, from the other root of the quadratic. The root {m:z=e^(i frac(2pi, 5))} has a positive cosine, so it comes from the positive value of {m:w}.</li>
+      </ul>
+      <div class="solution"><p>{m:w=frac(-1plusminus sqrt(5), 2)}. The positive value is {m:frac(sqrt(5)-1, 2)=0.618}, and {m:w=2cos frac(2pi, 5)}, so {m:cos frac(2pi, 5)=0.309}, to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="z^2-z+1" data-mode="exact">
+      <p class="qtext">Write the quadratic with real coefficients, with leading term {m:z^2}, whose roots are {m:e^(i frac(pi, 3))} and {m:e^(-i frac(pi, 3))}. Type it like <span class="typed">z^2-3z+2</span>.</p>
+      <ol class="ladder"><li>The sum of the roots is {m:2cos frac(pi, 3)}, and the product is 1.</li><li>The quadratic is {m:z^2} minus the sum times {m:z}, plus the product.</li></ol>
+      <ul class="wrong">
+        <li data-if="z^2+z+1">That quadratic has the roots {m:e^(plusminus i frac(2pi, 3))}. The middle coefficient is minus the sum of the roots: {m:-2cos frac(pi, 3)=-1}, not {m:+1}.</li>
+        <li data-if="z^2-2z+1">You left out the cosine. The sum of the roots is {m:2cos frac(pi, 3)=1}, not 2, so the middle term is {m:-z}.</li>
+      </ul>
+      <div class="solution"><p>The sum of the roots is {m:e^(i frac(pi, 3))+e^(-i frac(pi, 3))=2cos frac(pi, 3)=1} and the product is 1. So the quadratic is {m:z^2-z+1}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many different complex numbers satisfy {m:(z^2-1)(z^3-1)=0}? Type only the number.</p>
+      <ol class="ladder"><li>Solve each bracket separately: {m:z^2=1} and {m:z^3=1}.</li><li>Do the two lists share a root?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the degree, 2 + 3. But {m:z=1} is a root of both brackets, so it appears in both lists and is counted twice. There are four different roots.</li>
+      </ul>
+      <div class="solution"><p>{m:z^2=1} gives {m:1} and {m:-1}. {m:z^3=1} gives {m:1} and {m:-frac(1, 2)plusminus frac(sqrt(3), 2)i}. The root 1 is in both lists, so the different roots are {m:1}, {m:-1}, and the two complex cube roots: {m:2+2=4} different roots.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="complex">
+      <p class="qtext">Find the product of the four roots of {m:z^4=1}. Type only the number.</p>
+      <ol class="ladder"><li>The roots are {m:1, i, -1, -i}.</li><li>Multiply them in pairs: {m:i*(-i)} and {m:1*(-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">{m:i*(-i)=-i^2=1}, but that is only one pair. The other pair is {m:1*(-1)=-1}, so the whole product is {m:1*(-1)=-1}.</li>
+        <li data-if="0">That is the sum of the roots, not the product. The sum is {m:1+i-1-i=0}, but the question asks for the product.</li>
+      </ul>
+      <div class="solution"><p>{m:1*i*(-1)*(-i)=(1*(-1))*(i*(-i))=(-1)(1)=-1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Rotation, enlargement and geometry with roots</h2>
+    <p>In lesson 3 you moved from one corner to the next by multiplying by {m:omega}. That is one case of a general fact. Multiply any complex number {m:z=r e^(i theta)} by {m:w=s e^(i alpha)}. The product is {m:s r e^(i(theta+alpha))}: the modulus is multiplied by {m:s} and the argument goes up by {m:alpha}. On the Argand diagram, <b>multiplying by {m:w} is an enlargement by scale factor {m:abs(w)} followed by (or together with) a rotation through {m:arg w} anticlockwise, both about the origin</b>. Multiplying by {m:i} is a quarter turn. Multiplying by {m:omega} is a turn of {m:frac(2pi, n)}. Multiplying by {m:sqrt(3)+i=2e^(i frac(pi, 6))} enlarges by 2 and turns by {m:frac(pi, 6)}.</p>
+    <p>To rotate about a point {m:a} instead of the origin, move the point to the origin, rotate, then move it back. A point {m:z} goes to {m:z'}, where</p>
+    <p>{m:z'-a=e^(i alpha)(z-a)}, so {m:z'=a+e^(i alpha)(z-a)}</p>
+    <p>and with an enlargement of scale factor {m:s} as well, {m:z'=a+s e^(i alpha)(z-a)}. The point {m:a} itself stays where it is.</p>
+    <p>These ideas solve geometry problems about the corners of the polygons from lesson 3. The distance between two points {m:z_1} and {m:z_2} is {m:abs(z_1-z_2)}. The corners {m:1} and {m:omega^k} of the polygon for {m:z^n=1} are {m:abs(1-omega^k)=2sin frac(pi k, n)} apart, from the same working as in lesson 3 with the angle {m:frac(2pi k, n)}. The third corner of an equilateral triangle on a given side comes from rotating one end of the side about the other through {m:plusminus frac(pi, 3)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> multiplying by {m:w} enlarges by {m:abs(w)} and rotates by {m:arg w}, about the origin. Rotation through {m:alpha} about {m:a} is {m:z'=a+e^(i alpha)(z-a)}. The distance from {m:1} to the root {m:omega^k} is {m:2sin frac(pi k, n)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: multiplying as a transformation</h3>
+      <p>The point {m:4+i} is rotated through {m:frac(pi, 2)} anticlockwise about the origin, and then enlarged by scale factor 2 about the origin. Find its image.</p>
+      <ol class="steps">
+        <li>Rotation through {m:frac(pi, 2)} is multiplication by {m:i}, and an enlargement by 2 is multiplication by 2. Together, multiply by {m:2i}.</li>
+        <li>{m:2i(4+i)=8i+2i^2=-2+8i}.</li>
+        <li>Check: the modulus of {m:4+i} is {m:sqrt(17)}, and the modulus of {m:-2+8i} is {m:sqrt(68)=2sqrt(17)}, twice as big.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: rotating about another point</h3>
+      <p>Rotate {m:1+2i} through {m:frac(pi, 2)} clockwise about the point {m:3}.</p>
+      <ol class="steps">
+        <li>Clockwise is a negative angle, so the multiplier is {m:e^(-i frac(pi, 2))=-i}.</li>
+        <li>{m:z-a=(1+2i)-3=-2+2i}. Multiply by {m:-i}: {m:-i(-2+2i)=2i-2i^2=2+2i}.</li>
+        <li>Add the centre back: {m:z'=3+2+2i=5+2i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a distance between roots</h3>
+      <p>Find the distance between the cube roots of unity {m:1} and {m:omega=-frac(1, 2)+frac(sqrt(3), 2)i}.</p>
+      <ol class="steps">
+        <li>{m:abs(1-omega)=abs(frac(3, 2)-frac(sqrt(3), 2)i)=sqrt(frac(9, 4)+frac(3, 4))=sqrt(3)}.</li>
+        <li>The formula gives the same: {m:2sin frac(pi, 3)=2*frac(sqrt(3), 2)=sqrt(3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an equilateral triangle on a side</h3>
+      <p>Two corners of an equilateral triangle are {m:0} and {m:2}. Find the third corner, if it is above the real axis.</p>
+      <ol class="steps">
+        <li>Rotate the corner {m:2} about {m:0} through {m:frac(pi, 3)} anticlockwise: multiply by {m:e^(i frac(pi, 3))}.</li>
+        <li>{m:2e^(i frac(pi, 3))=2(frac(1, 2)+frac(sqrt(3), 2)i)=1+sqrt(3)i}.</li>
+        <li>Check: the distance from {m:2} to {m:1+sqrt(3)i} is {m:abs(-1+sqrt(3)i)=sqrt(1+3)=2}, the same as the other two sides. The other possible corner, below the axis, is {m:1-sqrt(3)i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product of distances</h3>
+      <p>{m:omega=e^(i frac(2pi, n))}. Show that the distances from the point 1 to the other {m:n-1} roots of unity multiply to give {m:n}.</p>
+      <ol class="steps">
+        <li>The roots of {m:z^n-1} are {m:1, omega, "...", omega^(n-1)}, so {m:z^n-1=(z-1)(z-omega)(z-omega^2)"..."(z-omega^(n-1))}.</li>
+        <li>Divide by {m:z-1}: {m:1+z+z^2+"..."+z^(n-1)=(z-omega)(z-omega^2)"..."(z-omega^(n-1))}.</li>
+        <li>Put {m:z=1}. The left side is {m:n}, and the right side is the product of the numbers {m:1-omega^k}. Taking moduli, the product of the distances {m:abs(1-omega^k)} is {m:n}.</li>
+      </ol>
+      <p>For {m:n=4} the other roots are {m:i}, {m:-1} and {m:-i}, so {m:1-(-1)=2} and {m:1-(-i)=1+i}. The product is {m:abs(1-i)*2*abs(1+i)=sqrt(2)*2*sqrt(2)=4}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The point {m:2+i} is rotated through {m:frac(pi, 2)} anticlockwise and enlarged by scale factor 3, both about the origin. Find its image.</p>
+      <ol class="steps">
+        <li>Multiply by {m:3i}: {m:3i(2+i)=6i+3i^2=6i-k}, so {m:k=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The image is {m:-3+bi}, where {m:b=}<span class="blank" data-answers="6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3i(2+i)=6i+3i^2=-3+6i}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: rotation and geometry</h2>
+    <div class="q" data-answers="4+6i" data-mode="complex">
+      <p class="qtext">The point {m:3-2i} is rotated through {m:frac(pi, 2)} anticlockwise about the origin, and then enlarged by scale factor 2 about the origin. Find its image. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Rotation through {m:frac(pi, 2)} anticlockwise is multiplying by {m:i}. Enlarging by 2 multiplies by 2.</li><li>Multiply {m:3-2i} by {m:2i} and use {m:i^2=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4-6i">You rotated clockwise, which is multiplying by {m:-i}. The question says anticlockwise, which is multiplying by {m:i}.</li>
+        <li data-if="2+3i">You did not enlarge. The rotation alone gives {m:i(3-2i)=2+3i}, and the enlargement by 2 doubles it.</li>
+      </ul>
+      <div class="solution"><p>{m:2i(3-2i)=6i-4i^2=4+6i}.</p></div>
+    </div>
+    <div class="q" data-answers="3i" data-mode="complex">
+      <p class="qtext">The point {m:4+i} is rotated through {m:frac(pi, 2)} anticlockwise about the point {m:1}. Find its image. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:z'=a+e^(i alpha)(z-a)}, with {m:a=1}.</li><li>First find {m:z-a=3+i}, then multiply by {m:i}, then add {m:a} back.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+3i">You forgot to add the centre back. {m:i(3+i)=-1+3i} is the image relative to the centre; add {m:a=1} to get {m:z'}.</li>
+        <li data-if="-1+4i">You rotated about the origin: {m:i(4+i)=-1+4i}. The question says about the point {m:1}, so subtract 1 first and add it back after.</li>
+      </ul>
+      <div class="solution"><p>{m:z-a=(4+i)-1=3+i}. Then {m:i(3+i)=3i+i^2=-1+3i}. Add the centre: {m:z'=1+(-1+3i)=3i}. Check: the distance from {m:3i} to {m:1} is {m:sqrt(10)}, the same as the distance from {m:4+i} to {m:1}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The transformation {m:z->(sqrt(3)+i)z} is an enlargement together with a rotation, both about the origin. Find the scale factor of the enlargement. Type only the number.</p>
+      <ol class="ladder"><li>The scale factor is the modulus of the multiplier.</li><li>{m:abs(sqrt(3)+i)=sqrt((sqrt(3))^2+1^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:abs(sqrt(3)+i)^2=3+1}. You did not take the square root. The scale factor is the modulus, {m:sqrt(4)=2}.</li>
+        <li data-if="1+sqrt(3)">You added the real and imaginary parts. The modulus is {m:sqrt(a^2+b^2)}, not {m:a+b}.</li>
+      </ul>
+      <div class="solution"><p>The scale factor is {m:abs(sqrt(3)+i)=sqrt(3+1)=2}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/6" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The transformation {m:z->(sqrt(3)+i)z} includes a rotation about the origin. Find the angle of the rotation, as an angle with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/3</span>.</p>
+      <ol class="ladder"><li>The angle of rotation is the argument of the multiplier.</li><li>{m:tan theta=frac(b, a)}, the imaginary part over the real part.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/3">You divided the real part by the imaginary part. {m:tan theta=frac(b, a)=frac(1, sqrt(3))}, which gives {m:frac(pi, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(3)+i} is in the first quarter, so {m:theta=arctan(frac(1, sqrt(3)))=frac(pi, 6)}. So the transformation enlarges by 2 and rotates through {m:frac(pi, 6)} anticlockwise.</p></div>
+    </div>
+    <div class="q" data-answers="1.176" data-mode="value">
+      <p class="qtext">The fifth roots of unity are the corners of a regular pentagon. Find the distance between the corner {m:1} and the next corner anticlockwise, {m:e^(i frac(2pi, 5))}, to 3 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>The distance from 1 to {m:omega^k} is {m:2sin frac(pi k, n)}.</li><li>Here {m:n=5} and {m:k=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.902">That is {m:2sin frac(2pi, 5)}, the distance from 1 to the corner after next, {m:omega^2}. The next corner is {m:omega^1}, so use {m:2sin frac(pi, 5)}.</li>
+        <li data-if="0.588">You left out the 2. The distance is {m:2sin frac(pi, 5)}, and {m:sin frac(pi, 5)=0.588} is only half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(1-omega)=2sin frac(pi, 5)=2*0.5878=1.176}, to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="2+2sqrt(3)i" data-mode="complex">
+      <p class="qtext">Two corners of an equilateral triangle are {m:0} and {m:4}. Find the third corner, which is above the real axis. Type it like <span class="typed">1+2sqrt(3)i</span>.</p>
+      <ol class="ladder"><li>Rotate the corner 4 about 0. Which angle is there at each corner of an equilateral triangle?</li><li>The angle at a corner is {m:frac(pi, 3)}. Multiply 4 by {m:e^(i frac(pi, 3))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2sqrt(3)+2i">You turned through {m:frac(pi, 6)}. The angle at each corner of an equilateral triangle is {m:frac(pi, 3)} (60 degrees), so multiply by {m:e^(i frac(pi, 3))}.</li>
+        <li data-if="2-2sqrt(3)i">That is the other possible corner, below the real axis. The question asks for the one above it, from turning anticlockwise.</li>
+      </ul>
+      <div class="solution"><p>{m:4e^(i frac(pi, 3))=4(frac(1, 2)+frac(sqrt(3), 2)i)=2+2sqrt(3)i}. Check: the distance from {m:4} to {m:2+2sqrt(3)i} is {m:abs(-2+2sqrt(3)i)=sqrt(4+12)=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Prove it</h2>
+    <p>You have used two facts without proving them: that {m:z^n=w} has exactly {m:n} roots, and that the roots add up to zero. Here are the proofs. They use de Moivre&rsquo;s theorem and the sum of a geometric series.</p>
+    <div class="worked">
+      <h3>Worked proof: there are exactly {m:n} roots</h3>
+      <p>Show that {m:z^n=R e^(i phi)}, with {m:R>0}, has exactly {m:n} different solutions.</p>
+      <ol class="steps">
+        <li><b>They are roots.</b> Let {m:z_k=R^(frac(1, n))e^(i frac(phi+2pi k, n))}. By de Moivre&rsquo;s theorem, {m:z_k^n=R e^(i(phi+2pi k))=R e^(i phi)*e^(2pi i k)=R e^(i phi)}, because {m:e^(2pi i k)=1} for a whole number {m:k}.</li>
+        <li><b>The numbers for {m:k=0, 1, "...", n-1} are different.</b> They have the same modulus. Two of them, {m:z_j} and {m:z_k}, have arguments that differ by {m:frac(2pi(j-k), n)}. For {m:j} and {m:k} different and between 0 and {m:n-1}, {m:j-k} is a whole number between {m:-(n-1)} and {m:n-1} that is not zero, so this difference is not a whole number of turns. Numbers with the same modulus and arguments that differ by less than a whole turn, and are not equal, are different.</li>
+        <li><b>There are no others.</b> {m:z^n-R e^(i phi)} is a polynomial of degree {m:n}, and a polynomial of degree {m:n} has at most {m:n} roots (by the factor theorem). We have found {m:n} different ones, so those are all of them.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked proof: the roots add up to zero</h3>
+      <p>Show that the sum of the {m:n} roots of {m:z^n=w} is zero, for any {m:w} that is not zero and any {m:n>=2}.</p>
+      <ol class="steps">
+        <li>Let {m:z_0} be one root, and {m:omega=e^(i frac(2pi, n))}. The roots are {m:z_0, z_0 omega, "...", z_0 omega^(n-1)}: each is a root because {m:(z_0 omega^k)^n=z_0^n(omega^n)^k=w*1}, and there are {m:n} of them, all different, because {m:omega^k} is different for each {m:k} from 0 to {m:n-1}.</li>
+        <li>Their sum is {m:z_0(1+omega+omega^2+"..."+omega^(n-1))}.</li>
+        <li>The bracket is a geometric series with first term 1 and ratio {m:omega}, so it equals {m:frac(1-omega^n, 1-omega)}. Since {m:omega^n=1}, the top is {m:0}. Since {m:n>=2}, {m:omega} is not 1, so the bottom is not zero.</li>
+        <li>So the bracket is {m:0}, and the sum of the roots is {m:z_0*0=0}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that if {m:z} is an nth root of unity, then so is its complex conjugate. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The conjugate of a product is the product of the conjugates, so the conjugate of {m:z^n} is the conjugate of {m:z}, raised to the power {m:n}.</li><li>Take the conjugate of both sides of {m:z^n=1}. What is the conjugate of 1?</li></ol>
+      <div class="solution"><p>Suppose {m:z^n=1}. Take the complex conjugate of both sides. The conjugate of a power is the power of the conjugate, so the left side becomes the conjugate of {m:z}, raised to the power {m:n}. The conjugate of 1 is 1. So the conjugate of {m:z} satisfies the same equation {m:z^n=1}, and is an nth root of unity.</p><ul class="markscheme"><li><b>B1</b> for the fact that the conjugate of {m:z^n} is the conjugate of {m:z}, to the power {m:n}</li><li><b>M1</b> for taking the conjugate of both sides of {m:z^n=1}</li><li><b>A1</b> for the conjugate of 1 being 1, and the conclusion</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that the product of the {m:n} roots of {m:z^n=1} is {m:(-1)^(n-1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The roots are {m:1, omega, omega^2, "...", omega^(n-1)}. Multiply them: the powers of {m:omega} add.</li><li>{m:0+1+2+"..."+(n-1)=frac(n(n-1), 2)}, and {m:omega^n=1}.</li></ol>
+      <div class="solution"><p>With {m:omega=e^(i frac(2pi, n))}, the product is {m:1*omega*omega^2"..."omega^(n-1)=omega^(0+1+2+"..."+(n-1))=omega^(frac(n(n-1), 2))}. This is {m:e^(i frac(2pi, n)*frac(n(n-1), 2))=e^(i pi(n-1))}, which is {m:cos((n-1)pi)+i sin((n-1)pi)=(-1)^(n-1)}.</p><ul class="markscheme"><li><b>B1</b> for the roots {m:1, omega, "...", omega^(n-1)} with {m:omega=e^(i frac(2pi, n))}</li><li><b>M1</b> for adding the powers: {m:0+1+"..."+(n-1)=frac(n(n-1), 2)}</li><li><b>M1</b> for substituting into the exponent: {m:frac(2pi, n)*frac(n(n-1), 2)=(n-1)pi}</li><li><b>A1</b> for {m:e^(i(n-1)pi)=(-1)^(n-1)}</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:abs(1-e^(i theta))=2sin frac(theta, 2)}, for {m:0<theta<2pi}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:e^(i theta)=cos theta+i sin theta}, find the real and imaginary parts of {m:1-e^(i theta)}, and find its modulus squared.</li><li>{m:1-cos theta=2sin^2 frac(theta, 2)} and {m:sin theta=2sin frac(theta, 2)cos frac(theta, 2)}.</li></ol>
+      <div class="solution"><p>{m:1-e^(i theta)=(1-cos theta)-i sin theta}, so {m:abs(1-e^(i theta))^2=(1-cos theta)^2+sin^2 theta=1-2cos theta+cos^2 theta+sin^2 theta=2-2cos theta}. Using {m:1-cos theta=2sin^2 frac(theta, 2)}, this is {m:4sin^2 frac(theta, 2)}. For {m:0<theta<2pi}, {m:sin frac(theta, 2)} is positive, so the modulus is {m:2sin frac(theta, 2)}.</p><ul class="markscheme"><li><b>B1</b> for the real and imaginary parts {m:1-cos theta} and {m:-sin theta}</li><li><b>M1</b> for {m:abs(1-e^(i theta))^2=(1-cos theta)^2+sin^2 theta}</li><li><b>A1</b> for {m:2-2cos theta}, using {m:cos^2 theta+sin^2 theta=1}</li><li><b>A1</b> for {m:4sin^2 frac(theta, 2)}, and taking the positive square root because {m:sin frac(theta, 2)>0}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the roots back to the equation</h2>
+    <p>So far you started with an equation and found its roots. You can also go the other way: you know one root, or the shape the roots make, and you find the equation.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:z^n=w} to its roots: take the nth root of the modulus, and divide the argument, with {m:2pi k} added, by {m:n}.</p><p>{m:z^4=16}: modulus {m:16^(frac(1, 4))=2}, arguments {m:frac(2pi k, 4)}, so {m:z=2, 2i, -2, -2i}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a root {m:z_0} and the number of corners to the equation: raise the root to the power {m:n} to get {m:w=z_0^n}. Spacing the corners tells you {m:n}: the gap between neighbours is {m:frac(2pi, n)}.</p><p>One corner is {m:2}, and there are 4: {m:w=2^4=16}, so the equation is {m:z^4=16}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding {m:w} from a root</h3>
+      <p>One of the cube roots of {m:w} is {m:1+i}. Find {m:w}, and the other roots.</p>
+      <ol class="steps">
+        <li>{m:w=(1+i)^3=(1+i)^2(1+i)=2i(1+i)=2i+2i^2=-2+2i}.</li>
+        <li>The other roots are a third of a turn round: {m:(1+i)e^(plusminus i frac(2pi, 3))}. They have the same modulus, {m:sqrt(2)}, as {m:1+i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding how many corners</h3>
+      <p>Two neighbouring corners of a regular polygon centred on the origin have arguments {m:frac(pi, 12)} and {m:frac(7pi, 12)}. How many corners does it have?</p>
+      <ol class="steps">
+        <li>The gap between neighbours is {m:frac(7pi, 12)-frac(pi, 12)=frac(pi, 2)}.</li>
+        <li>The gap is {m:frac(2pi, n)}, so {m:frac(2pi, n)=frac(pi, 2)}, which gives {m:n=4}. It is a square.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-8i" data-mode="complex">
+      <p class="qtext">One of the sixth roots of {m:w} is {m:1+i}. Find {m:w}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:w=(1+i)^6}. Work out {m:(1+i)^2} first.</li><li>{m:(1+i)^2=2i}, so {m:(1+i)^6=(2i)^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8i">You used {m:i^3=i}. In fact {m:i^3=-i}, so {m:(2i)^3=8i^3=-8i}.</li>
+        <li data-if="6+6i">You multiplied by 6. A sixth root means {m:z^6=w}, so {m:w} is {m:(1+i)} to the power 6, not 6 times {m:1+i}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1+i)^2=1+2i+i^2=2i}, so {m:w=(1+i)^6=(2i)^3=8i^3=-8i}. Check with the exponential form: {m:(sqrt(2))^6=8} and the argument is {m:6*frac(pi, 4)=frac(3pi, 2)}, which points straight down, so {m:w=8(-i)=-8i}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Two neighbouring corners of a regular polygon centred on the origin have arguments {m:frac(pi, 12)} and {m:frac(5pi, 12)}. How many corners does the polygon have? Type only the number.</p>
+      <ol class="ladder"><li>Find the gap between the two arguments.</li><li>The gap is {m:frac(2pi, n)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You divided {m:pi}, half a turn, by the gap. The corners share a whole turn, {m:2pi}, so {m:n=2pi} divided by the gap {m:frac(pi, 3)}, which is 6.</li>
+      </ul>
+      <div class="solution"><p>The gap is {m:frac(5pi, 12)-frac(pi, 12)=frac(pi, 3)}. {m:frac(2pi, n)=frac(pi, 3)} gives {m:n=6}.</p></div>
+    </div>
+    <div class="q" data-answers="(8, 3pi/4)" data-mode="modarg">
+      <p class="qtext">One cube root of {m:w} is {m:2e^(i frac(pi, 4))}. Find {m:w} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:w=z^3}. The modulus is cubed.</li><li>The argument is multiplied by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="(6, 3pi/4)">You multiplied the modulus by 3. The modulus is cubed: {m:2^3=8}.</li>
+        <li data-if="(8, pi/12)">You divided the argument by 3, which is what you do to find a root. To find the number whose root it is, multiply the argument by 3: {m:3*frac(pi, 4)=frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:w=(2e^(i frac(pi, 4)))^3=2^3 e^(i*3*frac(pi, 4))=8e^(i frac(3pi, 4))}. The modulus is {m:2^3=8}, and the angle {m:frac(3pi, 4)} is inside the range.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(3)-i, -sqrt(3)-i" data-mode="complex">
+      <p class="qtext">One of the cube roots of {m:w} is {m:2i}. Find the other two cube roots of {m:w}. Type your two answers like <span class="typed">1+sqrt(3)i, 1-sqrt(3)i</span>.</p>
+      <ol class="ladder"><li>The roots are a third of a turn apart, so multiply {m:2i} by {m:e^(plusminus i frac(2pi, 3))}.</li><li>{m:e^(i frac(2pi, 3))=-frac(1, 2)+frac(sqrt(3), 2)i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="sqrt(3)+i, -sqrt(3)+i">You turned through a sixth of a turn, {m:frac(pi, 3)}, which is for a hexagon. Three roots are a third of a turn, {m:frac(2pi, 3)}, apart.</li>
+      </ul>
+      <div class="solution"><p>{m:2i(-frac(1, 2)+frac(sqrt(3), 2)i)=-i+sqrt(3)i^2=-sqrt(3)-i} and {m:2i(-frac(1, 2)-frac(sqrt(3), 2)i)=-i-sqrt(3)i^2=sqrt(3)-i}. Check: all three roots have modulus 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> the cube roots of 8 are {m:2}, {m:2e^(i frac(pi, 3))} and {m:2e^(i frac(2pi, 3))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The roots are a third of a turn apart, {m:frac(2pi, 3)}, not {m:frac(pi, 3)}. They are {m:2}, {m:2e^(i frac(2pi, 3))} and {m:2e^(-i frac(2pi, 3))}</li>
+        <li data-why="The modulus of each cube root of 8 is the cube root of 8, which is 2, so the modulus in Ana's answer is right. The mistake is in the arguments.">The modulus should not be 2</li>
+        <li data-why="Every cube root has the same modulus, and 8 has argument 0, so 2 is a root: 2 cubed is 8. The mistake is in the other two, whose arguments are wrong.">{m:2} is not a root of {m:z^3=8}</li>
+      </ul>
+      <ol class="ladder"><li>Cube Ana&rsquo;s second root: {m:2^3e^(i pi)}. Is that 8?</li><li>Three roots share one whole turn.</li></ol>
+      <div class="solution"><p>{m:(2e^(i frac(pi, 3)))^3=8e^(i pi)=-8}, which is not 8. The arguments are {m:frac(2pi k, 3)}, a third of a turn apart.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:z^4=-16} has no solutions, because a number to the power 4 cannot be negative. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That is true for real numbers only. {m:z} may be complex, and there are four solutions: {m:plusminus sqrt(2)plusminus sqrt(2)i}</li>
+        <li data-why="A real number to the fourth power cannot be negative, and Ben is right about that. The question is about complex numbers, which have four fourth roots of any number that is not zero.">A real number to the power 4 can be negative</li>
+        <li data-why="The number minus 16 is not zero, so it has exactly four fourth roots, not two. Taking two roots, as for a square, is a different mistake.">It has exactly two solutions</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:-16} as {m:16e^(i pi)} and use the nth root formula.</li><li>Check one root by raising it to the power 4.</li></ol>
+      <div class="solution"><p>{m:-16=16e^(i pi)}, so the roots have modulus 2 and arguments {m:frac(pi+2pi k, 4)}. Check: {m:(sqrt(2)+sqrt(2)i)^4=(4i)^2=-16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> the fifth roots of unity are {m:1, omega, omega^2, omega^3, omega^4}, and the four roots other than 1 cancel in pairs, so the sum of all five is 1. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The four roots other than 1 add up to {m:-1}, not 0. The sum of all five is {m:0}</li>
+        <li data-why="The five roots are 1, omega, omega squared, omega cubed and omega to the fourth, and they are all roots of z to the 5 minus 1, so the list is right. The mistake is in the sum.">The roots are not {m:1, omega, "...", omega^4}</li>
+        <li data-why="The sum of the roots of unity is zero for every n of 2 or more, so 5 is no exception: the geometric series (1 minus omega to the fifth) over (1 minus omega) has a top of 0.">The sum of the roots depends on whether {m:n} is odd or even</li>
+      </ul>
+      <ol class="ladder"><li>What is the sum of all {m:n} roots?</li><li>Take away the root 1.</li></ol>
+      <div class="solution"><p>{m:1+omega+omega^2+omega^3+omega^4=frac(1-omega^5, 1-omega)=0}, so {m:omega+omega^2+omega^3+omega^4=-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> the solutions of {m:(z-2)^3=1} are {m:2*1}, {m:2omega} and {m:2omega^2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He multiplied by 2 instead of adding 2. {m:z-2} is a cube root of 1, so {m:z=2+1}, {m:2+omega} and {m:2+omega^2}</li>
+        <li data-why="Dan has the right idea of taking the cube roots of unity, and the roots 1, omega and omega squared are right. The mistake is what he does with the 2.">The cube roots of 1 are not {m:1, omega, omega^2}</li>
+        <li data-why="Solving (z minus 2) cubed equals 1 does have three solutions, because it is a cubic in z. The number 3 is right; the mistake is in how the 2 is used.">The equation has only one solution</li>
+      </ul>
+      <ol class="ladder"><li>Let {m:u=z-2}. Solve for {m:u}, then for {m:z}.</li><li>Check {m:z=2}: what is {m:(2-2)^3}? Is it 1?</li></ol>
+      <div class="solution"><p>{m:u=z-2} satisfies {m:u^3=1}, so {m:u=1, omega, omega^2} and {m:z=2+u=3, 2+omega, 2+omega^2}. Dan&rsquo;s {m:z=2} gives {m:(2-2)^3=0}, not 1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> the corners of the regular hexagon with the sixth roots of unity as its corners are 2 apart, so its side is 2. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The side is {m:2sin frac(pi, 6)=1}. The distance 2 is between opposite corners, the diameter of the circle</li>
+        <li data-why="The roots of unity have modulus 1, so the circle has radius 1, not 2. That part of the working is right. The mistake is taking the diameter of the circle, 2, as the side.">The radius of the circle should be 2</li>
+        <li data-why="The side of a regular hexagon is the same as the distance from its centre to a corner, which here is 1. A side of 2 would make the hexagon twice as big as the circle that holds it.">The side of the hexagon is {m:sqrt(3)}</li>
+      </ul>
+      <ol class="ladder"><li>The side joins neighbours: {m:abs(1-omega)} with {m:omega=e^(i frac(pi, 3))}.</li><li>{m:2sin frac(pi, 6)=2*frac(1, 2)}.</li></ol>
+      <div class="solution"><p>{m:abs(1-e^(i frac(pi, 3)))=abs(frac(1, 2)-frac(sqrt(3), 2)i)=sqrt(frac(1, 4)+frac(3, 4))=1}. The distance 2 is {m:abs(1-(-1))}, between opposite corners.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="7-i" data-mode="complex">
+      <p class="qtext">Work out {m:(3+i)(2-i)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Multiply out the two brackets, four terms.</li><li>{m:i^2=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5-i">You used {m:i^2=1}. It is {m:i^2=-1}, so the last term {m:-i^2} is {m:+1}, and the real part is {m:6+1=7}, not {m:6-1=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:(3+i)(2-i)=6-3i+2i-i^2=6-i+1=7-i}.</p></div>
+    </div>
+    <div class="q" data-answers="(8, -pi/2)" data-mode="modarg">
+      <p class="qtext">{m:z=2e^(i frac(pi, 2))}. Find {m:z^3} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>The modulus is cubed, and the argument is multiplied by 3.</li><li>{m:3*frac(pi, 2)=frac(3pi, 2)}: is it inside the range?</li></ol>
+      <ul class="wrong">
+        <li data-if="(8, 3pi/2)">That is the right direction, but {m:frac(3pi, 2)} is outside the range {m:-pi<theta<=pi}. Subtract {m:2pi}: {m:-frac(pi, 2)}.</li>
+        <li data-if="(6, -pi/2)">You multiplied the modulus by 3. The modulus is cubed: {m:2^3=8}.</li>
+      </ul>
+      <div class="solution"><p>The modulus is {m:2^3=8}. {m:z^3=8e^(i frac(3pi, 2))}, and {m:frac(3pi, 2)-2pi=-frac(pi, 2)}, so {m:z^3=8e^(-i frac(pi, 2))=-8i}. Check: {m:z=2i} and {m:(2i)^3=8i^3=-8i}.</p></div>
+    </div>
+    <div class="q" data-answers="1-i, -1+i" data-mode="complex">
+      <p class="qtext">Solve {m:z^2=-2i}. Type your two answers like <span class="typed">1+i, -1-i</span>.</p>
+      <ol class="ladder"><li>{m:-2i=2e^(-i frac(pi, 2))}. The modulus of each root is {m:sqrt(2)}.</li><li>The arguments are {m:frac(-frac(pi, 2)+2pi k, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1+i, -1-i">Those are the roots of {m:z^2=+2i}, because {m:(1+i)^2=2i}. The number is {m:-2i}, on the negative imaginary axis, so one root is in the fourth quarter, with argument {m:-frac(pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-2i=2e^(-i frac(pi, 2))}, so the arguments are {m:-frac(pi, 4)} and {m:frac(3pi, 4)}, and the roots are {m:sqrt(2)e^(-i frac(pi, 4))=1-i} and {m:-1+i}. Check: {m:(1-i)^2=1-2i+i^2=-2i}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="complex">
+      <p class="qtext">{m:omega=e^(i frac(2pi, 3))}. Find {m:omega^100+omega^200}. Type only the number.</p>
+      <ol class="ladder"><li>{m:omega^3=1}. Divide each power by 3 and keep the remainder.</li><li>{m:100=3*33+1} and {m:200=3*66+2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took both powers to be 1. {m:omega^m=1} only when {m:m} is a multiple of 3. {m:100=3*33+1} and {m:200=3*66+2}, so the powers are {m:omega} and {m:omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^100=omega^1} and {m:omega^200=omega^2}, so the sum is {m:omega+omega^2=-1}, because {m:1+omega+omega^2=0}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/5" data-mode="modarg" data-asks="argument">
+      <p class="qtext">One of the fifth roots of {m:-1} is in the first quarter of the Argand diagram. Find its argument, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/3</span>.</p>
+      <ol class="ladder"><li>{m:-1=e^(i pi)}, so the arguments are {m:frac(pi+2pi k, 5)}.</li><li>Try {m:k=0}: is {m:frac(pi, 5)} in the first quarter?</li></ol>
+      <ul class="wrong">
+        <li data-if="3pi/5">That is the root for {m:k=1}, which is in the second quarter, since {m:frac(3pi, 5)} is bigger than {m:frac(pi, 2)}. The first quarter root has {m:k=0}.</li>
+        <li data-if="pi">That is the root {m:-1} itself, on the negative real axis. It is a root, because {m:(-1)^5=-1}, but it is not in the first quarter.</li>
+      </ul>
+      <div class="solution"><p>The arguments are {m:frac(pi, 5)}, {m:frac(3pi, 5)}, {m:pi}, {m:-frac(3pi, 5)} and {m:-frac(pi, 5)}. Only {m:frac(pi, 5)} is between 0 and {m:frac(pi, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="sqrt(3)/2+i/2" data-mode="complex">
+      <p class="qtext">{m:z^3=i} has one root with a positive real part. Find it. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>{m:i=e^(i frac(pi, 2))}, so the arguments are {m:frac(frac(pi, 2)+2pi k, 3)}.</li><li>The roots have arguments {m:frac(pi, 6)}, {m:frac(5pi, 6)} and {m:-frac(pi, 2)}. Which has a positive real part?</li></ol>
+      <ul class="wrong">
+        <li data-if="-sqrt(3)/2+i/2">That is the root with argument {m:frac(5pi, 6)}, in the second quarter, where the real part is negative.</li>
+        <li data-if="-i">That root, with argument {m:-frac(pi, 2)}, is on the imaginary axis, so its real part is 0, not positive.</li>
+      </ul>
+      <div class="solution"><p>The roots are {m:cos frac(pi, 6)+i sin frac(pi, 6)=frac(sqrt(3), 2)+frac(1, 2)i}, {m:-frac(sqrt(3), 2)+frac(1, 2)i} and {m:-i}. Only the first has a positive real part. Check: {m:(-i)^3=-i^3=i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>{m:w=8-8sqrt(3)i}.</p>
+    <div class="q" data-answers="(16, -pi/3)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Write {m:w} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/6)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(8^2+(8sqrt(3))^2)}.</li><li>The number is below the real axis, so the argument is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="(16, -pi/6)">You divided the real part by the imaginary part. {m:tan theta=frac(b, a)}, the imaginary part over the real part: {m:arctan(frac(-8sqrt(3), 8))=-frac(pi, 3)}.</li>
+        <li data-if="(256, -pi/3)">That is {m:r^2}. Take the square root: {m:sqrt(256)=16}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r=sqrt(64+192)=sqrt(256)=16} and {m:theta=arctan(frac(-8sqrt(3), 8))=-frac(pi, 3)}, in the fourth quarter. So {m:w=16e^(-i frac(pi, 3))}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for the modulus 16</li>
+          <li><b>M1</b> for {m:arctan(frac(8sqrt(3), 8))} or a right-angled triangle with sides 8 and {m:8sqrt(3)}</li>
+          <li><b>A1</b> for {m:16e^(-i frac(pi, 3))}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(2, 5pi/12)" data-mode="modarg" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Solve {m:z^4=w}. Find the root with the smallest positive argument, in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/6)</span>.</p>
+      <ol class="ladder"><li>Use {m:w=16e^(-i frac(pi, 3))}. The modulus of each root is {m:16^(frac(1, 4))}.</li><li>The arguments are {m:frac(-frac(pi, 3)+2pi k, 4)}. Find them for {m:k=0, 1, 2, 3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, -pi/12)">That is the root for {m:k=0}, and its argument is negative. The next root, for {m:k=1}, has the smallest positive argument.</li>
+        <li data-if="(16, 5pi/12)">You did not take the fourth root of the modulus. The modulus of each root is {m:16^(frac(1, 4))=2}.</li>
+        <li data-if="(2, pi/12)">You used the argument {m:frac(pi, 3)}, which is the argument of {m:8+8sqrt(3)i}. The argument of {m:w} is {m:-frac(pi, 3)}, because {m:w} is below the real axis.</li>
+      </ul>
+      <div class="solution">
+        <p>The modulus is {m:16^(frac(1, 4))=2}. The arguments are {m:-frac(pi, 12)}, {m:frac(5pi, 12)}, {m:frac(11pi, 12)} and {m:frac(17pi, 12)}, and the last is {m:-frac(7pi, 12)} in the range. The smallest positive one is {m:frac(5pi, 12)}, so the root is {m:2e^(i frac(5pi, 12))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the modulus {m:16^(frac(1, 4))=2}</li>
+          <li><b>M1</b> for arguments of the form {m:frac(-frac(pi, 3)+2pi k, 4)}</li>
+          <li><b>A1</b> for the four arguments {m:-frac(pi, 12)}, {m:frac(5pi, 12)}, {m:frac(11pi, 12)} and {m:-frac(7pi, 12)}</li>
+          <li><b>A1</b> for choosing {m:2e^(i frac(5pi, 12))}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2sqrt(2)" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The four roots of {m:z^4=w} are the corners of a square. Find the length of one side, as a surd. Type it like <span class="typed">3sqrt(2)</span>.</p>
+      <ol class="ladder"><li>The roots are 2 from the origin, and the square is centred on the origin.</li><li>The side is {m:2r sin frac(pi, n)} with {m:n=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the length of a diagonal, from corner to opposite corner, {m:2r}. The side joins neighbouring corners: {m:2r sin frac(pi, 4)=2sqrt(2)}.</li>
+        <li data-if="2">That is the distance from the centre to a corner, {m:r}. The side is longer: {m:2r sin frac(pi, 4)=2sqrt(2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>The side is {m:2*2*sin frac(pi, 4)=4*frac(sqrt(2), 2)=2sqrt(2)}. Check: the diagonal is 4, and a square with diagonal 4 has side {m:frac(4, sqrt(2))=2sqrt(2)}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:r=2}, from part (b)</li>
+          <li><b>M1</b> for {m:2r sin frac(pi, 4)}, or the distance between {m:2} and {m:2i}</li>
+          <li><b>A1</b> for {m:2sqrt(2)}</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>{m:omega=e^(i frac(2pi, 5))}.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Show that {m:1+omega+omega^2+omega^3+omega^4=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The left side is a geometric series. What is its first term, its ratio and its number of terms?</li><li>{m:omega^5=e^(2pi i)}.</li></ol>
+      <div class="solution">
+        <p>The sum is a geometric series with first term 1, ratio {m:omega} and 5 terms, so it equals {m:frac(1-omega^5, 1-omega)}. {m:omega^5=e^(2pi i)=1}, so the top is {m:1-1=0}. {m:omega=cos frac(2pi, 5)+i sin frac(2pi, 5)} is not 1, so the bottom is not zero. So the sum is {m:0}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the sum of a geometric series, {m:frac(1-omega^5, 1-omega)}</li>
+          <li><b>B1</b> for {m:omega^5=e^(2pi i)=1}</li>
+          <li><b>A1</b> for the top being 0</li>
+          <li><b>A1</b> for saying the bottom is not 0 because {m:omega} is not 1, and the conclusion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] By taking real parts of the result in part (a), find the value of {m:2cos frac(2pi, 5)+2cos frac(4pi, 5)}. Type only the number.</p>
+      <ol class="ladder"><li>The real part of {m:omega^k} is {m:cos frac(2pi k, 5)}.</li><li>{m:cos frac(6pi, 5)=cos frac(4pi, 5)} and {m:cos frac(8pi, 5)=cos frac(2pi, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/2">That is {m:cos frac(2pi, 5)+cos frac(4pi, 5)}. The question asks for twice that, with a 2 in front of each cosine, so it is {m:2*(-frac(1, 2))=-1}.</li>
+        <li data-if="1">The sign is the wrong way round. The real parts add up to 0, and the first term is {m:cos 0=1}, so the other four add to {m:-1}, which is {m:2cos frac(2pi, 5)+2cos frac(4pi, 5)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1+cos frac(2pi, 5)+cos frac(4pi, 5)+cos frac(6pi, 5)+cos frac(8pi, 5)=0}, and {m:cos frac(6pi, 5)=cos frac(4pi, 5)} and {m:cos frac(8pi, 5)=cos frac(2pi, 5)}. So {m:1+2cos frac(2pi, 5)+2cos frac(4pi, 5)=0}, and {m:2cos frac(2pi, 5)+2cos frac(4pi, 5)=-1}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for taking real parts, with {m:cos frac(6pi, 5)=cos frac(4pi, 5)} and {m:cos frac(8pi, 5)=cos frac(2pi, 5)}</li>
+          <li><b>A1</b> for {m:-1}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-(1+sqrt(5))/4" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] The numbers {m:2cos frac(2pi, 5)} and {m:2cos frac(4pi, 5)} are the two roots of {m:w^2+w-1=0}, and {m:cos frac(2pi, 5)} is positive. Find the exact value of {m:cos frac(4pi, 5)}. Type it like <span class="typed">(sqrt(3)+1)/4</span>.</p>
+      <ol class="ladder"><li>Solve {m:w^2+w-1=0} with the quadratic formula.</li><li>One root is positive and one is negative. {m:cos frac(4pi, 5)} is in the second quarter: which root is it? Then halve it.</li></ol>
+      <ul class="wrong">
+        <li data-if="(sqrt(5)-1)/4">That is {m:cos frac(2pi, 5)}, from the positive root. The angle {m:frac(4pi, 5)} is in the second quarter, where the cosine is negative, so it comes from the negative root.</li>
+        <li data-if="-(1+sqrt(5))/2">You did not halve it. {m:w=2cos frac(4pi, 5)}, so the cosine is {m:frac(w, 2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:w=frac(-1plusminus sqrt(5), 2)}. {m:frac(4pi, 5)} is in the second quarter, so its cosine is negative: {m:2cos frac(4pi, 5)=frac(-1-sqrt(5), 2)}. So {m:cos frac(4pi, 5)=-frac(1+sqrt(5), 4)}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for solving {m:w^2+w-1=0}</li>
+          <li><b>A1</b> for {m:w=frac(-1plusminus sqrt(5), 2)}</li>
+          <li><b>B1</b> for choosing the negative root because {m:frac(4pi, 5)} is in the second quarter</li>
+          <li><b>A1</b> for {m:-frac(1+sqrt(5), 4)}</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>An equilateral triangle has its centre at the point {m:1+i} and one corner at {m:3+i}.</p>
+    <div class="q" data-answers="(1+sqrt(3))i, (1-sqrt(3))i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the other two corners. Type your two answers like <span class="typed">(1+sqrt(2))i, (1-sqrt(2))i</span>.</p>
+      <ol class="ladder"><li>The corner relative to the centre is {m:(3+i)-(1+i)=2}. Rotate that through {m:plusminus frac(2pi, 3)}.</li><li>Then add the centre back.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+sqrt(3)i, -1-sqrt(3)i">Those corners are relative to the centre. The centre is {m:1+i}, not the origin, so add {m:1+i} to each.</li>
+        <li data-if="1+3i, 1-i">You turned through a quarter of a turn, which is for a square. The corners of a triangle are a third of a turn, {m:frac(2pi, 3)}, apart.</li>
+      </ul>
+      <div class="solution">
+        <p>Relative to the centre the corner is {m:2}. Rotating through {m:plusminus frac(2pi, 3)}: {m:2e^(plusminus i frac(2pi, 3))=-1plusminus sqrt(3)i}. Add the centre {m:1+i}: {m:(-1+sqrt(3)i)+(1+i)=(1+sqrt(3))i} and {m:(-1-sqrt(3)i)+(1+i)=(1-sqrt(3))i}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for subtracting the centre: {m:(3+i)-(1+i)=2}</li>
+          <li><b>M1</b> for multiplying by {m:e^(plusminus i frac(2pi, 3))}</li>
+          <li><b>A1</b> for both corners, after adding the centre back</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.46" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the length of one side of the triangle, to 2 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>The distance from the centre to a corner is 2.</li><li>The side is {m:2r sin frac(pi, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the distance from the centre to a corner. The side joins two corners, and it is longer: {m:2r sin frac(pi, 3)=2sqrt(3)}.</li>
+        <li data-if="4">That is {m:2r}, the diameter of the circle through the corners. For a triangle the side is {m:2r sin frac(pi, 3)}, not {m:2r}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r=2}, so the side is {m:2*2*sin frac(pi, 3)=4*frac(sqrt(3), 2)=2sqrt(3)=3.46}, to 2 decimal places. Check: the distance between {m:3+i} and {m:(1+sqrt(3))i} is {m:abs(3+i-(1+sqrt(3))i)=sqrt(9+(1-1-sqrt(3))^2)=sqrt(9+3)=sqrt(12)}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for {m:r=2}</li>
+          <li><b>M1</b> for {m:2r sin frac(pi, 3)} or the distance between two corners</li>
+          <li><b>A1</b> for {m:3.46}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(c)</b> [4 marks] Show that the area of the triangle is {m:3sqrt(3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The triangle is made of three thin triangles with their tips at the centre.</li><li>Each has two sides of length 2, with an angle {m:frac(2pi, 3)} between them. Its area is {m:frac(1, 2)ab sin C}.</li></ol>
+      <div class="solution">
+        <p>Each of the three triangles from the centre has area {m:frac(1, 2)*2*2*sin frac(2pi, 3)=2*frac(sqrt(3), 2)=sqrt(3)}. The three together have area {m:3sqrt(3)}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for the three triangles meeting at the centre, with equal sides {m:r=2}</li>
+          <li><b>M1</b> for {m:frac(1, 2)ab sin C} with {m:C=frac(2pi, 3)}</li>
+          <li><b>A1</b> for {m:sin frac(2pi, 3)=frac(sqrt(3), 2)}, giving {m:sqrt(3)} for one triangle</li>
+          <li><b>A1</b> for multiplying by 3 to reach {m:3sqrt(3)}</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>{m:w=-4sqrt(2)+4sqrt(2)i}.</p>
+    <div class="q" data-answers="(8, 3pi/4)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Express {m:w} as {m:r e^(i theta)}, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/6)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt((4sqrt(2))^2+(4sqrt(2))^2)}.</li><li>The number is in the second quarter.</li></ol>
+      <ul class="wrong">
+        <li data-if="(8, -pi/4)">That is what a calculator gives for {m:arctan(frac(4sqrt(2), -4sqrt(2)))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 4)+pi=frac(3pi, 4)}.</li>
+        <li data-if="(64, 3pi/4)">That is {m:r^2}. Take the square root: {m:sqrt(64)=8}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:r=sqrt(32+32)=8}. The acute angle is {m:arctan(1)=frac(pi, 4)}, and the number is in the second quarter, so {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}. So {m:w=8e^(i frac(3pi, 4))}.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for the modulus 8</li>
+          <li><b>M1</b> for {m:arctan(1)=frac(pi, 4)} as the acute angle</li>
+          <li><b>A1</b> for {m:theta=frac(3pi, 4)}, with {m:w=8e^(i frac(3pi, 4))}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="(2, -5pi/12)" data-mode="modarg" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] One of the cube roots of {m:w} has a negative argument. Find it in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/6)</span>.</p>
+      <ol class="ladder"><li>Use {m:w=8e^(i frac(3pi, 4))}. The modulus of each root is {m:8^(frac(1, 3))}.</li><li>The arguments are {m:frac(frac(3pi, 4)+2pi k, 3)}. Bring each into the range.</li></ol>
+      <ul class="wrong">
+        <li data-if="(2, 19pi/12)">That is the right direction, but {m:frac(19pi, 12)} is outside the range {m:-pi<theta<=pi}. Subtract {m:2pi}: {m:-frac(5pi, 12)}.</li>
+        <li data-if="(2, pi/4)">That is the root for {m:k=0}, and its argument is positive. The root with a negative argument has {m:k=2}, once it is brought into the range.</li>
+      </ul>
+      <div class="solution">
+        <p>The modulus is {m:8^(frac(1, 3))=2}. The arguments are {m:frac(pi, 4)}, {m:frac(11pi, 12)} and {m:frac(19pi, 12)}. The last is bigger than {m:pi}, so subtract {m:2pi}: {m:-frac(5pi, 12)}. The root is {m:2e^(-i frac(5pi, 12))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for the modulus {m:8^(frac(1, 3))=2}</li>
+          <li><b>M1</b> for arguments of the form {m:frac(frac(3pi, 4)+2pi k, 3)}</li>
+          <li><b>A1</b> for the arguments {m:frac(pi, 4)}, {m:frac(11pi, 12)} and {m:frac(19pi, 12)}</li>
+          <li><b>A1</b> for {m:2e^(-i frac(5pi, 12))}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the sum of the three cube roots of {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>The three roots are a third of a turn apart on a circle.</li><li>If {m:z_0} is one root, the roots are {m:z_0, z_0 omega, z_0 omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You added the moduli, {m:2+2+2}. The roots point in different directions, so their sum is not the sum of their lengths. The roots are spread evenly round the origin and cancel.</li>
+      </ul>
+      <div class="solution">
+        <p>The roots are {m:z_0(1+omega+omega^2)} added together, with {m:omega=e^(i frac(2pi, 3))}, and {m:1+omega+omega^2=0}. So the sum is {m:0}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for writing the roots as {m:z_0, z_0 omega, z_0 omega^2}</li>
+          <li><b>M1</b> for taking out {m:z_0}: the sum is {m:z_0(1+omega+omega^2)}</li>
+          <li><b>A1</b> for {m:1+omega+omega^2=0}, so the sum is {m:0}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why there are {m:n} roots.</b> The equation {m:z^n=w} says that the modulus of {m:z} to the power {m:n} is {m:abs(w)}, and that {m:n} times the argument is the argument of {m:w}, <i>up to whole turns</i>. The whole turns are the reason: {m:n theta=phi} and {m:n theta=phi+2pi} give different {m:theta}, a {m:n}th of a turn apart, and after {m:n} of them you are back to the start.</li>
+      <li><b>Why the roots form a regular polygon.</b> They have the same modulus, so they are on one circle. Their arguments go up by the same amount, {m:frac(2pi, n)}, so the points are equally spaced round that circle. Equal gaps on a circle make a regular polygon.</li>
+      <li><b>Why the roots of unity add up to zero.</b> The points are spread evenly round the origin, so the origin is their balance point. In algebra, it is the geometric series {m:frac(1-omega^n, 1-omega)} with {m:omega^n=1}. A third reason: {m:z^n-1} has no {m:z^(n-1)} term, and the sum of the roots of a polynomial is minus that coefficient.</li>
+      <li><b>Why multiplying by a complex number is a rotation and an enlargement.</b> Multiply moduli, add arguments. Adding an argument turns the arrow, and multiplying the modulus stretches it.</li>
+      <li><b>Why the roots of a real polynomial come in conjugate pairs.</b> If {m:z^n=1} then the conjugate of {m:z} also satisfies it, because conjugating both sides of an equation with real coefficients gives an equation of the same kind. That is why a real quadratic factor {m:z^2-2cos alpha*z+1} appears for each pair.</li>
+      <li><b>Why {m:w=z+frac(1, z)} gives exact cosines.</b> For a root {m:z=e^(i theta)} of a polynomial with symmetric coefficients, {m:frac(1, z)} is also a root, and the sum {m:z+frac(1, z)} is {m:2cos theta}, a real number. The quadratic in {m:w} then has real roots, which can be found exactly.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Giving only one root. {m:z^n=w} has {m:n} roots unless the question asks for a single one.</li>
+      <li>Not taking the nth root of the modulus: dividing by {m:n}, or leaving the modulus alone. {m:abs(z)=abs(w)^(frac(1, n))}.</li>
+      <li>Forgetting the {m:2pi k} before dividing by {m:n}. The step is {m:frac(2pi, n)}, not {m:2pi}.</li>
+      <li>Leaving an argument outside the range the question asks for. Add or subtract {m:2pi}.</li>
+      <li>Using the wrong argument of {m:w}: a calculator&rsquo;s arctan without checking the quarter, or the sign of the argument of a number below the real axis.</li>
+      <li>Turning the wrong way round the polygon, or by the wrong amount: {m:frac(2pi, n)} for {m:n} corners.</li>
+      <li>Confusing the roots of {m:z^n=1} with the roots of {m:z^n=-1} or another {m:w}. Check a root by raising it to the power {m:n}.</li>
+      <li>Solving {m:(z-c)^n=w} and forgetting to add {m:c} back to each root.</li>
+      <li>Rotating about the origin when the question says about a point {m:a}: subtract {m:a}, rotate, add {m:a}.</li>
+      <li>Leaving out a root of unity from a sum, such as the root 1, when you use {m:1+omega+"..."+omega^(n-1)=0}.</li>
+      <li>Working out {m:omega^m} for a large {m:m} by taking the quotient instead of the remainder when dividing by {m:n}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="complex-roots">
+      <li><label><input type="checkbox"> find all {m:n} roots of {m:z^n=w} in exponential form and as {m:a+bi}, with each argument in the range asked</label></li>
+      <li><label><input type="checkbox"> write down the nth roots of unity as {m:1, omega, "...", omega^(n-1)}, simplify powers of {m:omega} using {m:omega^n=1}, and use {m:1+omega+"..."+omega^(n-1)=0}</label></li>
+      <li><label><input type="checkbox"> see the roots as the corners of a regular polygon, find the other corners from one, and find a side length or an area</label></li>
+      <li><label><input type="checkbox"> solve {m:(z-c)^n=w} and equations that reduce to {m:z^n=w}, and factorise {m:z^n-1} into real quadratics</label></li>
+      <li><label><input type="checkbox"> use {m:z+frac(1, z)=2cos theta} to find an exact value such as {m:cos frac(2pi, 5)}</label></li>
+      <li><label><input type="checkbox"> use multiplication by a complex number as a rotation and an enlargement, about the origin and about another point</label></li>
+      <li><label><input type="checkbox"> go from a root, or from the shape of the polygon, back to the equation</label></li>
+      <li><label><input type="checkbox"> prove that there are exactly {m:n} roots, and that the roots of {m:z^n=w} add up to zero</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
