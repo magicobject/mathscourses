@@ -58,7 +58,7 @@ export const heightFor = ({ x, y }) => {
 const fmt = (value) => (Math.round(value * 100) / 100).toString();
 
 /** A plane with the polar grid drawn: rings (dashed) and rays every 30 degrees. */
-function polarPlane(box) {
+export function polarPlane(box) {
   const { x, y, radii, rayLength } = box;
   const graph = plane({
     xmin: x[0], xmax: x[1], ymin: y[0], ymax: y[1], xstep: 1, ystep: 1,
@@ -87,13 +87,13 @@ function polarPlane(box) {
 }
 
 /** The curve r = f(theta) for each range of theta, in the given class. */
-function drawCurve(graph, equation, ranges, cls = 'curve') {
+export function drawCurve(graph, equation, ranges, cls = 'curve') {
   for (const [from, to] of ranges) {
     graph.parametric((theta) => equation(theta) * Math.cos(theta), (theta) => equation(theta) * Math.sin(theta), from, to, { cls, samples: CURVE_SAMPLES });
   }
 }
 
-const finish = (graph, meta) => graph.svg({ cls: 'graph-svg polar', ...meta });
+export const finish = (graph, meta) => graph.svg({ cls: 'graph-svg polar', ...meta });
 
 export const FIGURES = {
   // ---- lesson 1: a point from its distance and its angle ----
