@@ -49,7 +49,7 @@ test.describe('the Complex numbers page marks answers as it promises', () => {
     await q.getByLabel('Your answer').fill('6-2i');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('forgot to divide by the bottom');
+    await expect(q.locator('.q-feedback')).toContainText('forgot to divide by the denominator');
   });
 
   test('both roots are needed, in any order, and one root gets its own message', async ({ page }) => {

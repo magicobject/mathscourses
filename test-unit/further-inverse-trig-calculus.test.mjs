@@ -421,7 +421,7 @@ test('no wrong answer is also a right one, and every wrong answer has a message 
 
 // ---- every wrong answer is what its named slip gives ----
 const SIGN_WORDS = /minus|negative|sign/i;
-const FACTOR_WORDS = /forgot|factor|in front|twice|too big|times too|half|halved|multipl|left out|on top/i;
+const FACTOR_WORDS = /forgot|factor|in front|twice|too big|times too|half|halved|multipl|left out|in the numerator/i;
 // A wrong formula that is not the key times a constant: the slip written out as a function.
 const FORMULA_SLIPS = [
   { find: 'Differentiate {m:arctan(5x)}', wrong: '5/(1+5x^2)', slip: (x) => 5 / (1 + 5 * x * x), word: /squared/ },

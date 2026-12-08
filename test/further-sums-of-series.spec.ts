@@ -39,7 +39,7 @@ test.describe('the Standard sums page marks answers as it promises', () => {
     await expect(q.locator('.q-feedback')).toContainText('sum of the cubes');
   });
 
-  test('the top of the formula left undivided gets its own message', async ({ page }) => {
+  test('the numerator of the formula left undivided gets its own message', async ({ page }) => {
     const q = page.locator(HUNDRED);
     await q.getByLabel('Your answer').fill('10100');
     await q.getByRole('button', { name: 'Check' }).click();

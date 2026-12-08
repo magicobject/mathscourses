@@ -15,7 +15,7 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Method of differences</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on <a href="sums-of-series.html">Standard sums</a> and on A-level <a href="../a-level/algebraic-fractions.html">Algebraic fractions</a>. You need sigma notation, the standard sums, and how to split a fraction with a product of linear factors on the bottom into partial fractions. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on <a href="sums-of-series.html">Standard sums</a> and on A-level <a href="../a-level/algebraic-fractions.html">Algebraic fractions</a>. You need sigma notation, the standard sums, and how to split a fraction with a product of linear factors in the denominator into partial fractions. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-cancelling-in-pairs">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> All the main Further Maths specifications include summing a series by the method of differences, usually with partial fractions. How much of it is in the first year and how much in the second differs between boards, and some boards only ask for the simple cases without partial fractions early on, so check your own specification for how far it goes. Questions often end with a sum to infinity, so lesson 5 covers it for everyone.</p>
     <p><b>Calculator or by hand?</b> Do these by hand. Questions say &ldquo;show that&rdquo; or &ldquo;without using a calculator&rdquo;, and they ask for a formula in {m:n}, which a calculator cannot give. A calculator is useful afterwards, to check a formula for one or two values of {m:n}: add the first few terms and compare.</p></div>
@@ -37,10 +37,10 @@
     </div>
     <div class="q" data-answers="1/6" data-mode="value">
       <p class="qtext">Work out {m:frac(1, 2)-frac(1, 3)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>Write both fractions over a common bottom: the smallest number that 2 and 3 both go into.</li><li>{m:frac(1, 2)=frac(3, 6)} and {m:frac(1, 3)=frac(2, 6)}.</li></ol>
+      <ol class="ladder"><li>Write both fractions over a common denominator: the smallest number that 2 and 3 both go into.</li><li>{m:frac(1, 2)=frac(3, 6)} and {m:frac(1, 3)=frac(2, 6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="0">You subtracted the tops and the bottoms separately: {m:frac(1-1, 2-3)}. To subtract fractions, put them over a common bottom first.</li>
-        <li data-if="-1">You subtracted the bottoms, {m:2-3=-1}, and kept the top. The bottoms stay as they are, once they match.</li>
+        <li data-if="0">You subtracted the numerators and the denominators separately: {m:frac(1-1, 2-3)}. To subtract fractions, put them over a common denominator first.</li>
+        <li data-if="-1">You subtracted the denominators, {m:2-3=-1}, and kept the numerator. The denominators stay as they are, once they match.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 2)-frac(1, 3)=frac(3, 6)-frac(2, 6)=frac(1, 6)}.</p></div>
     </div>
@@ -54,9 +54,9 @@
     </div>
     <div class="q" data-answers="5/6" data-mode="value">
       <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=frac(n, n+1)}. Find {m:S_5}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>Put {m:n=5} into the formula.</li><li>The top is 5. The bottom is {m:n+1}.</li></ol>
+      <ol class="ladder"><li>Put {m:n=5} into the formula.</li><li>The numerator is 5. The denominator is {m:n+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You put 5 in both places. The bottom is {m:n+1=6}, not {m:n}.</li>
+        <li data-if="1">You put 5 in both places. The denominator is {m:n+1=6}, not {m:n}.</li>
       </ul>
       <div class="solution"><p>{m:S_5=frac(5, 5+1)=frac(5, 6)}.</p></div>
     </div>
@@ -257,7 +257,7 @@
       <p>Show that {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))=frac(n(3n+5), 2(n+1)(n+2))}.</p>
       <ol class="steps">
         <li>From above, the sum is {m:frac(3, 2)-frac(1, n+1)-frac(1, n+2)}.</li>
-        <li>The last two pieces over a common bottom: {m:frac(1, n+1)+frac(1, n+2)=frac(2n+3, (n+1)(n+2))}.</li>
+        <li>The last two pieces over a common denominator: {m:frac(1, n+1)+frac(1, n+2)=frac(2n+3, (n+1)(n+2))}.</li>
         <li>So the sum is {m:frac(3(n+1)(n+2)-2(2n+3), 2(n+1)(n+2))=frac(3n^2+9n+6-4n-6, 2(n+1)(n+2))=frac(3n^2+5n, 2(n+1)(n+2))=frac(n(3n+5), 2(n+1)(n+2))}.</li>
       </ol>
       <p>Check with {m:n=1}: the sum is {m:1-frac(1, 3)=frac(2, 3)}, and {m:frac(1*8, 2*2*3)=frac(2, 3)}.</p>
@@ -267,7 +267,7 @@
       <p>Work out {m:sum(r=1, 10)(frac(1, r)-frac(1, r+2))}.</p>
       <ol class="steps">
         <li>Two pieces at each end, with {m:n=10}: {m:1+frac(1, 2)-frac(1, 11)-frac(1, 12)}.</li>
-        <li>Over a common bottom of 132: {m:frac(198, 132)-frac(12, 132)-frac(11, 132)=frac(175, 132)}.</li>
+        <li>Over a common denominator of 132: {m:frac(198, 132)-frac(12, 132)-frac(11, 132)=frac(175, 132)}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -387,7 +387,7 @@
     <p>A product of two factors {m:r} and {m:r+k} always splits in the same way. The pieces have a gap of {m:k}, and the sum is divided by {m:k}:</p>
     <p>{m:frac(1, r(r+k))=frac(1, k)(frac(1, r)-frac(1, r+k))}</p>
     <div class="key">
-      <p><b>Key idea:</b> split the term into partial fractions, then check that the pieces are the same function evaluated at two different places, such as {m:r} and {m:r+k}. If they are, the series telescopes: write out the first few terms and the last few, and find the pieces that survive. A number in front of a term is taken outside the sum. If the factors are {m:2r-1} and {m:2r+1}, the pieces are {m:f(r)=frac(1, 2r-1)} and {m:f(r+1)=frac(1, 2r+1)}. They are neighbours as values of {m:r}, even though the numbers in the bottoms are 2 apart, so the gap is 1.</p>
+      <p><b>Key idea:</b> split the term into partial fractions, then check that the pieces are the same function evaluated at two different places, such as {m:r} and {m:r+k}. If they are, the series telescopes: write out the first few terms and the last few, and find the pieces that survive. A number in front of a term is taken outside the sum. If the factors are {m:2r-1} and {m:2r+1}, the pieces are {m:f(r)=frac(1, 2r-1)} and {m:f(r+1)=frac(1, 2r+1)}. They are neighbours as values of {m:r}, even though the numbers in the denominators are 2 apart, so the gap is 1.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a product of neighbours</h3>
@@ -480,7 +480,7 @@
       <p class="qtext">Which of these is equal to {m:frac(1, r(r+3))}?</p>
       <ul class="options">
         <li data-correct>It is {m:frac(1, 3)(frac(1, r)-frac(1, r+3))}</li>
-        <li data-why="This leaves out the factor of one third. Putting the pieces over a common bottom gives three over r times r plus three, which is three times too big.">It is {m:frac(1, r)-frac(1, r+3)}</li>
+        <li data-why="This leaves out the factor of one third. Putting the pieces over a common denominator gives three over r times r plus three, which is three times too big.">It is {m:frac(1, r)-frac(1, r+3)}</li>
         <li data-why="This is the negative of the right answer. For positive r, one over r is bigger than one over r plus three, so this version is negative, but the original fraction is positive.">It is {m:frac(1, 3)(frac(1, r+3)-frac(1, r))}</li>
       </ul>
       <ol class="ladder"><li>Combine {m:frac(1, r)-frac(1, r+3)} into one fraction.</li><li>{m:frac(1, r)-frac(1, r+3)=frac(3, r(r+3))}.</li></ol>
@@ -498,7 +498,7 @@
       <p class="qtext">Use {m:sum(r=1, n)frac(1, r(r+1)(r+2))=frac(1, 4)-frac(1, 2(n+1)(n+2))} to work out {m:sum(r=1, 5)frac(1, r(r+1)(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Put {m:n=5}: {m:2(n+1)(n+2)=2*6*7}.</li><li>{m:frac(1, 4)-frac(1, 84)}.</li></ol>
       <ul class="wrong">
-        <li data-if="19/84">You forgot the 2 in {m:2(n+1)(n+2)}: you used {m:frac(1, 42)}. The bottom is {m:2*6*7=84}.</li>
+        <li data-if="19/84">You forgot the 2 in {m:2(n+1)(n+2)}: you used {m:frac(1, 42)}. The denominator is {m:2*6*7=84}.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 4)-frac(1, 84)=frac(21, 84)-frac(1, 84)=frac(20, 84)=frac(5, 21)}.</p></div>
     </div>
@@ -537,7 +537,7 @@
     <ul class="tick">
       <li><b>A product of consecutive numbers.</b> {m:r(r+1)(r+2)-(r-1)r(r+1)=3r(r+1)}, because both products have the factors {m:r(r+1)}, and what is left is {m:(r+2)-(r-1)=3}.</li>
       <li><b>Logarithms.</b> {m:ln(frac(r+1, r))=ln(r+1)-ln r}, because the log of a quotient is a difference.</li>
-      <li><b>Surds.</b> {m:frac(1, sqrt(r)+sqrt(r+1))=sqrt(r+1)-sqrt(r)}, by multiplying the top and bottom by {m:sqrt(r+1)-sqrt(r)}.</li>
+      <li><b>Surds.</b> {m:frac(1, sqrt(r)+sqrt(r+1))=sqrt(r+1)-sqrt(r)}, by multiplying the numerator and denominator by {m:sqrt(r+1)-sqrt(r)}.</li>
       <li><b>Factorials.</b> {m:(r+1)!-r! =r*r!}, because {m:(r+1)! =(r+1)*r!}.</li>
     </ul>
     <div class="key">
@@ -566,7 +566,7 @@
       <h3>Worked example: surds</h3>
       <p>Show that {m:frac(1, sqrt(r)+sqrt(r+1))=sqrt(r+1)-sqrt(r)}, and find {m:sum(r=1, n)frac(1, sqrt(r)+sqrt(r+1))}.</p>
       <ol class="steps">
-        <li>Multiply the top and bottom by {m:sqrt(r+1)-sqrt(r)}. The bottom is {m:(sqrt(r+1)+sqrt(r))(sqrt(r+1)-sqrt(r))=(r+1)-r=1}.</li>
+        <li>Multiply the numerator and denominator by {m:sqrt(r+1)-sqrt(r)}. The denominator is {m:(sqrt(r+1)+sqrt(r))(sqrt(r+1)-sqrt(r))=(r+1)-r=1}.</li>
         <li>So the term is {m:sqrt(r+1)-sqrt(r)}, a difference of {m:f(r)=sqrt(r)}.</li>
         <li>The sum is {m:f(n+1)-f(1)=sqrt(n+1)-1}.</li>
       </ol>
@@ -644,10 +644,10 @@
       <p class="qtext">Which of these is equal to {m:frac(1, sqrt(r+1)+sqrt(r))}?</p>
       <ul class="options">
         <li data-correct>It is {m:sqrt(r+1)-sqrt(r)}</li>
-        <li data-why="This is the conjugate of the bottom, which is what you multiply by, but it is not the answer. The two roots added would give a number bigger than the root of r plus one, while the fraction is small.">It is {m:sqrt(r+1)+sqrt(r)}</li>
+        <li data-why="This is the conjugate of the denominator, which is what you multiply by, but it is not the answer. The two roots added would give a number bigger than the root of r plus one, while the fraction is small.">It is {m:sqrt(r+1)+sqrt(r)}</li>
         <li data-why="This has the sign the wrong way round. The fraction is positive, but the root of r take away the root of r plus one is negative.">It is {m:sqrt(r)-sqrt(r+1)}</li>
       </ul>
-      <ol class="ladder"><li>Multiply top and bottom by {m:sqrt(r+1)-sqrt(r)}.</li><li>The bottom becomes {m:(r+1)-r}.</li></ol>
+      <ol class="ladder"><li>Multiply numerator and denominator by {m:sqrt(r+1)-sqrt(r)}.</li><li>The denominator becomes {m:(r+1)-r}.</li></ol>
       <div class="solution"><p>{m:frac(1, sqrt(r+1)+sqrt(r))*frac(sqrt(r+1)-sqrt(r), sqrt(r+1)-sqrt(r))=frac(sqrt(r+1)-sqrt(r), (r+1)-r)=sqrt(r+1)-sqrt(r)}.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
@@ -845,7 +845,7 @@
       <h3>Worked proof: splitting a product</h3>
       <p>Show that {m:frac(1, r(r+k))=frac(1, k)(frac(1, r)-frac(1, r+k))}, for {m:k} not zero.</p>
       <ol class="steps">
-        <li>Put the bracket over a common bottom: {m:frac(1, r)-frac(1, r+k)=frac((r+k)-r, r(r+k))=frac(k, r(r+k))}.</li>
+        <li>Put the bracket over a common denominator: {m:frac(1, r)-frac(1, r+k)=frac((r+k)-r, r(r+k))=frac(k, r(r+k))}.</li>
         <li>Multiply by {m:frac(1, k)}: {m:frac(1, k)*frac(k, r(r+k))=frac(1, r(r+k))}.</li>
       </ol>
     </div>
@@ -858,8 +858,8 @@
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] Show that {m:frac(1, r(r+1)(r+2))=frac(1, 2)(frac(1, r(r+1))-frac(1, (r+1)(r+2)))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put the two fractions in the bracket over their common bottom, which is {m:r(r+1)(r+2)}.</li><li>The tops are {m:(r+2)} and {m:r}.</li></ol>
-      <div class="solution"><p>{m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac((r+2)-r, r(r+1)(r+2))=frac(2, r(r+1)(r+2))}. Multiplying by {m:frac(1, 2)} gives {m:frac(1, r(r+1)(r+2))}.</p><ul class="markscheme"><li><b>M1</b> for a common bottom, {m:r(r+1)(r+2)}</li><li><b>A1</b> for the top {m:(r+2)-r=2}</li><li><b>A1</b> for multiplying by {m:frac(1, 2)} and the conclusion</li></ul></div>
+      <ol class="ladder"><li>Put the two fractions in the bracket over their common denominator, which is {m:r(r+1)(r+2)}.</li><li>The numerators are {m:(r+2)} and {m:r}.</li></ol>
+      <div class="solution"><p>{m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac((r+2)-r, r(r+1)(r+2))=frac(2, r(r+1)(r+2))}. Multiplying by {m:frac(1, 2)} gives {m:frac(1, r(r+1)(r+2))}.</p><ul class="markscheme"><li><b>M1</b> for a common denominator, {m:r(r+1)(r+2)}</li><li><b>A1</b> for the numerator {m:(r+2)-r=2}</li><li><b>A1</b> for multiplying by {m:frac(1, 2)} and the conclusion</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Show that {m:sum(r=1, n)r*r! =(n+1)!-1}. Write your answer on paper, then open the mark scheme.</p>
@@ -868,8 +868,8 @@
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Show that {m:sum(r=1, n)frac(2r+1, r^2(r+1)^2)=1-frac(1, (n+1)^2)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Try {m:frac(1, r^2)-frac(1, (r+1)^2)}. Put it over a common bottom.</li><li>{m:(r+1)^2-r^2=2r+1}.</li></ol>
-      <div class="solution"><p>{m:frac(1, r^2)-frac(1, (r+1)^2)=frac((r+1)^2-r^2, r^2(r+1)^2)=frac(2r+1, r^2(r+1)^2)}. So the term is {m:f(r)-f(r+1)} with {m:f(r)=frac(1, r^2)}, and the sum is {m:f(1)-f(n+1)=1-frac(1, (n+1)^2)}.</p><ul class="markscheme"><li><b>M1</b> for a common bottom, {m:r^2(r+1)^2}</li><li><b>A1</b> for the top {m:(r+1)^2-r^2=2r+1}, so the term is {m:f(r)-f(r+1)}</li><li><b>M1</b> for {m:f(1)-f(n+1)} (the cancelling)</li><li><b>A1</b> for {m:1-frac(1, (n+1)^2)}</li></ul></div>
+      <ol class="ladder"><li>Try {m:frac(1, r^2)-frac(1, (r+1)^2)}. Put it over a common denominator.</li><li>{m:(r+1)^2-r^2=2r+1}.</li></ol>
+      <div class="solution"><p>{m:frac(1, r^2)-frac(1, (r+1)^2)=frac((r+1)^2-r^2, r^2(r+1)^2)=frac(2r+1, r^2(r+1)^2)}. So the term is {m:f(r)-f(r+1)} with {m:f(r)=frac(1, r^2)}, and the sum is {m:f(1)-f(n+1)=1-frac(1, (n+1)^2)}.</p><ul class="markscheme"><li><b>M1</b> for a common denominator, {m:r^2(r+1)^2}</li><li><b>A1</b> for the numerator {m:(r+1)^2-r^2=2r+1}, so the term is {m:f(r)-f(r+1)}</li><li><b>M1</b> for {m:f(1)-f(n+1)} (the cancelling)</li><li><b>A1</b> for {m:1-frac(1, (n+1)^2)}</li></ul></div>
     </div>
   </div>
 </section>
@@ -944,7 +944,7 @@
       <p class="qtext">Which series has {m:S_n=frac(1, 3)-frac(1, 2n+3)}?</p>
       <ul class="options">
         <li data-correct>It is {m:sum(r=1, n)frac(2, (2r+1)(2r+3))}</li>
-        <li data-why="Each term of this one is half as big, so the sum of the first n terms is half of the one given. The numerator must be two, because one over two r plus one, minus one over two r plus three, has a top of two.">It is {m:sum(r=1, n)frac(1, (2r+1)(2r+3))}</li>
+        <li data-why="Each term of this one is half as big, so the sum of the first n terms is half of the one given. The numerator must be two, because one over two r plus one, minus one over two r plus three, has a numerator of two.">It is {m:sum(r=1, n)frac(1, (2r+1)(2r+3))}</li>
         <li data-why="This series starts with a first term of two over three, but the first term of the given sum, with n equal to one, is one third minus one fifth, which is two fifteenths.">It is {m:sum(r=1, n)frac(2, (2r-1)(2r+1))}</li>
       </ul>
       <ol class="ladder"><li>Check the first term: {m:S_1=frac(1, 3)-frac(1, 5)}.</li><li>Which series starts with that first term?</li></ol>
@@ -990,10 +990,10 @@
       <ul class="options">
         <li data-correct>The pieces {m:frac(1, r)-frac(1, r+2)} combine to {m:frac(2, r(r+2))}, which is twice the term. The term is {m:frac(1, 2)(frac(1, r)-frac(1, r+2))}, and the sum is half of Cleo&rsquo;s answer</li>
         <li data-why="The cancelling is done correctly: the surviving pieces for a gap of two are the right ones. The mistake is earlier, in the partial fractions.">The pieces left at the end are wrong</li>
-        <li data-why="A product of two linear factors does split into two partial fractions. The mistake is in the numbers on top, which is a factor of one half missing.">The fraction cannot be split</li>
+        <li data-why="A product of two linear factors does split into two partial fractions. The mistake is in the numbers in the numerator, which is a factor of one half missing.">The fraction cannot be split</li>
       </ul>
       <ol class="ladder"><li>Put {m:r=1} into both sides of Cleo&rsquo;s splitting.</li><li>The left side is {m:frac(1, 3)}. The right side is {m:1-frac(1, 3)}.</li></ol>
-      <div class="solution"><p>{m:1-frac(1, 3)=frac(2, 3)}, which is not {m:frac(1, 3)}. Combining over a common bottom: {m:frac(1, r)-frac(1, r+2)=frac(2, r(r+2))}.</p></div>
+      <div class="solution"><p>{m:1-frac(1, 3)=frac(2, 3)}, which is not {m:frac(1, 3)}. Combining over a common denominator: {m:frac(1, r)-frac(1, r+2)=frac(2, r(r+2))}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> the terms {m:ln(frac(r+1, r))} get closer and closer to 0, so {m:sum(r=1, infinity)ln(frac(r+1, r))=0}. What went wrong?</p>
@@ -1073,9 +1073,9 @@
     </div>
     <div class="q" data-answers="29" data-mode="value">
       <p class="qtext">The sum of the first {m:n} terms of {m:sum(r=1, n)frac(1, r(r+1))} is {m:frac(29, 30)}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:S_n=frac(n, n+1)}.</li><li>Set {m:frac(n, n+1)=frac(29, 30)}, and compare the tops and the bottoms.</li></ol>
+      <ol class="ladder"><li>{m:S_n=frac(n, n+1)}.</li><li>Set {m:frac(n, n+1)=frac(29, 30)}, and compare the numerators and the denominators.</li></ol>
       <ul class="wrong">
-        <li data-if="30">That is {m:n+1}, the bottom of the fraction. {m:S_n=frac(n, n+1)}, so {m:n=29}, and {m:n+1=30}.</li>
+        <li data-if="30">That is {m:n+1}, the denominator of the fraction. {m:S_n=frac(n, n+1)}, so {m:n=29}, and {m:n+1=30}.</li>
       </ul>
       <div class="solution"><p>{m:frac(n, n+1)=frac(29, 30)} gives {m:30n=29n+29}, so {m:n=29}.</p></div>
     </div>
@@ -1137,20 +1137,20 @@
     <h3>Question 1 (10 marks)</h3>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Show that {m:frac(1, r)-frac(1, r+2)=frac(2, r(r+2))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put the left side over a common bottom.</li><li>The common bottom is {m:r(r+2)}.</li></ol>
+      <ol class="ladder"><li>Put the left side over a common denominator.</li><li>The common denominator is {m:r(r+2)}.</li></ol>
       <div class="solution">
         <p>{m:frac(1, r)-frac(1, r+2)=frac((r+2)-r, r(r+2))=frac(2, r(r+2))}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for a common bottom, {m:r(r+2)}</li>
-          <li><b>A1</b> for the top {m:(r+2)-r=2}</li>
+          <li><b>M1</b> for a common denominator, {m:r(r+2)}</li>
+          <li><b>A1</b> for the numerator {m:(r+2)-r=2}</li>
         </ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext"><b>(b)</b> [4 marks] Hence show that {m:sum(r=1, n)frac(1, r(r+2))=frac(3, 4)-frac(2n+3, 2(n+1)(n+2))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use part (a): {m:frac(1, r(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+2))}.</li><li>The gap is 2, so two pieces are left at each end. Combine the end pieces over a common bottom.</li></ol>
+      <ol class="ladder"><li>Use part (a): {m:frac(1, r(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+2))}.</li><li>The gap is 2, so two pieces are left at each end. Combine the end pieces over a common denominator.</li></ol>
       <div class="solution">
-        <p>By part (a), the sum is {m:frac(1, 2)sum(r=1, n)(frac(1, r)-frac(1, r+2))}. The terms cancel, leaving {m:frac(1, 2)(1+frac(1, 2)-frac(1, n+1)-frac(1, n+2))=frac(3, 4)-frac(1, 2)(frac(1, n+1)+frac(1, n+2))}. Over a common bottom, {m:frac(1, n+1)+frac(1, n+2)=frac(2n+3, (n+1)(n+2))}, so the sum is {m:frac(3, 4)-frac(2n+3, 2(n+1)(n+2))}.</p>
+        <p>By part (a), the sum is {m:frac(1, 2)sum(r=1, n)(frac(1, r)-frac(1, r+2))}. The terms cancel, leaving {m:frac(1, 2)(1+frac(1, 2)-frac(1, n+1)-frac(1, n+2))=frac(3, 4)-frac(1, 2)(frac(1, n+1)+frac(1, n+2))}. Over a common denominator, {m:frac(1, n+1)+frac(1, n+2)=frac(2n+3, (n+1)(n+2))}, so the sum is {m:frac(3, 4)-frac(2n+3, 2(n+1)(n+2))}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for using part (a) to write the term as {m:frac(1, 2)(frac(1, r)-frac(1, r+2))}</li>
           <li><b>M1</b> for writing out terms and cancelling</li>
@@ -1161,7 +1161,7 @@
     </div>
     <div class="q" data-answers="3/4" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Find {m:sum(r=1, infinity)frac(1, r(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>Use the formula from part (b). What does {m:frac(2n+3, 2(n+1)(n+2))} tend to as {m:n} grows?</li><li>It tends to 0, because the bottom is of degree 2 and the top is of degree 1.</li></ol>
+      <ol class="ladder"><li>Use the formula from part (b). What does {m:frac(2n+3, 2(n+1)(n+2))} tend to as {m:n} grows?</li><li>It tends to 0, because the denominator is of degree 2 and the numerator is of degree 1.</li></ol>
       <ul class="wrong">
         <li data-if="3/2">You forgot the {m:frac(1, 2)} in front. The pieces {m:1+frac(1, 2)} add to {m:frac(3, 2)}, and the sum is half of that.</li>
       </ul>
@@ -1190,12 +1190,12 @@
     <h3>Question 2 (10 marks)</h3>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Show that {m:frac(1, (2r-1)(2r+1))=frac(1, 2)(frac(1, 2r-1)-frac(1, 2r+1))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Start from the right side: put the bracket over a common bottom.</li><li>{m:(2r+1)-(2r-1)=2}.</li></ol>
+      <ol class="ladder"><li>Start from the right side: put the bracket over a common denominator.</li><li>{m:(2r+1)-(2r-1)=2}.</li></ol>
       <div class="solution">
         <p>{m:frac(1, 2r-1)-frac(1, 2r+1)=frac((2r+1)-(2r-1), (2r-1)(2r+1))=frac(2, (2r-1)(2r+1))}. Half of that is {m:frac(1, (2r-1)(2r+1))}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for a common bottom, {m:(2r-1)(2r+1)}</li>
-          <li><b>A1</b> for the top {m:(2r+1)-(2r-1)=2}</li>
+          <li><b>M1</b> for a common denominator, {m:(2r-1)(2r+1)}</li>
+          <li><b>A1</b> for the numerator {m:(2r+1)-(2r-1)=2}</li>
           <li><b>A1</b> for multiplying by {m:frac(1, 2)} and the conclusion</li>
         </ul>
       </div>
@@ -1221,14 +1221,14 @@
       <div class="solution">
         <p>{m:frac(1, 2n+1)} tends to 0, so {m:S_n} tends to {m:frac(1, 2)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:frac(1, 2n+1)} tends to 0 (or for dividing the top and bottom of {m:frac(n, 2n+1)} by {m:n})</li>
+          <li><b>M1</b> for {m:frac(1, 2n+1)} tends to 0 (or for dividing the numerator and denominator of {m:frac(n, 2n+1)} by {m:n})</li>
           <li><b>A1</b> for {m:frac(1, 2)}</li>
         </ul>
       </div>
     </div>
     <div class="q" data-answers="25" data-mode="value" data-marks="2">
       <p class="qtext"><b>(d)</b> [2 marks] The sum of the first {m:n} terms of the series in part (b) is {m:S_n}. Find the smallest {m:n} for which {m:S_n>0.49}. Type only the number.</p>
-      <ol class="ladder"><li>Solve {m:frac(n, 2n+1)>0.49}. The bottom is positive, so multiply it across.</li><li>{m:n>0.49(2n+1)}.</li></ol>
+      <ol class="ladder"><li>Solve {m:frac(n, 2n+1)>0.49}. The denominator is positive, so multiply it across.</li><li>{m:n>0.49(2n+1)}.</li></ol>
       <ul class="wrong">
         <li data-if="24">With {m:n=24}, {m:S_24=frac(24, 49)=0.4898"..."}, which is less than 0.49. Solving {m:n>0.98n+0.49} gives {m:n>24.5}, so the smallest whole number is 25.</li>
       </ul>

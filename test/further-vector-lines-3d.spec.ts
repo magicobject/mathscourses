@@ -84,7 +84,7 @@ test.describe('the Lines in 3-D page marks answers as it promises', () => {
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Dev says' });
     await q.getByRole('button', { name: /He is right: every sign/ }).click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('Only the sign of the number in a top is turned round');
+    await expect(q.locator('.q-feedback.oops')).toContainText('Only the sign of the number in a numerator is turned round');
     await q.getByRole('button', { name: /The point has the wrong signs/ }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
