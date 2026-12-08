@@ -92,7 +92,7 @@
         <li>The zero vector is never called an eigenvector: {m:A*0=lambda*0} is true for every matrix and every {m:lambda}, so it tells you nothing.</li>
       </ul>
     </div>
-    <figure class="figure-lg">{fig:eigenvalues-eigenvectors-lines}<figcaption>The matrix {m:mat(4, 1; 2, 3)} on four vectors. The vector {m:v=(1, 1)} goes to {m:(5, 5)}, on the same line. The vector {m:w=(1, 0)} goes to {m:(4, 2)}, which is off its line. The dashed lines are the two lines that this matrix keeps in place.</figcaption></figure>
+    <figure class="figure-lg">{fig:eigenvalues-eigenvectors-lines}<figcaption>The matrix {m:mat(4, 1; 2, 3)} applied to two vectors, {m:v} and {m:w}. The vector {m:v=(1, 1)} goes to {m:Av=(5, 5)}, on the same line. The vector {m:w=(1, 0)} goes to {m:Aw=(4, 2)}, which is off its line. The dashed lines are the two lines that this matrix keeps in place.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: testing a vector</h3>
       <p>Is {m:v=col(1, 1)} an eigenvector of {m:A=mat(4, 1; 2, 3)}? If it is, find the eigenvalue.</p>
@@ -447,10 +447,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: a repeated eigenvalue with every direction</h3>
-      <p>Find the eigenvectors of {m:T=mat(5, 0; 0, 5)}.</p>
+      <p>Find the eigenvectors of {m:N=mat(5, 0; 0, 5)}.</p>
       <ol class="steps">
         <li>{m:lambda=5} is repeated, because the matrix is triangular with {m:5} twice on the diagonal.</li>
-        <li>{m:T-5I=mat(0, 0; 0, 0)}, so both equations are {m:0 x+0 y=0}.</li>
+        <li>{m:N-5I=mat(0, 0; 0, 0)}, so both equations are {m:0 x+0 y=0}.</li>
         <li>Every non-zero vector satisfies them, so every non-zero vector is an eigenvector. This matrix is an enlargement.</li>
       </ol>
     </div>
@@ -649,7 +649,7 @@
       <p class="qtext">{m:A=mat(2, 0, 0; 0, 3, 4; 0, 0, 5)} has the eigenvalue {m:5}. Find an eigenvector. Type it in the grid (any non-zero multiple is accepted).</p>
       <ol class="ladder"><li>{m:A-5I=mat(-3, 0, 0; 0, -2, 4; 0, 0, 0)}.</li><li>The equations are {m:-3x=0} and {m:-2y+4z=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="0 | 1 | 2">You swapped {m:y} and {m:z}. The equation {m:-2y+4z=0} gives {m:y=2z}, so {m:z=1} gives {m:y=2}, not {m:y=1}. Check: {m:A col(0, 1, 2)=col(0, 11, 10)}, which is not a multiple of {m:col(0, 1, 2)}.</li>
+        <li data-if="0 | 1 | 2">You swapped {m:y} and {m:z}. The equation {m:-2y+4z=0} gives {m:y=2z}, so {m:(0, 1, 2)} fails: it has {m:y=1} and {m:z=2}. Taking {m:z=1} gives {m:y=2}, so the vector is {m:(0, 2, 1)}. Check: {m:A col(0, 1, 2)=col(0, 11, 10)}, which is not a multiple of {m:col(0, 1, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:-3x=0} gives {m:x=0}, and {m:-2y+4z=0} gives {m:y=2z}. Put {m:z=1}: {m:v=col(0, 2, 1)}. Check: {m:A col(0, 2, 1)=col(0, 6+4, 5)=col(0, 10, 5)=5 col(0, 2, 1)}.</p></div>
     </div>
@@ -663,11 +663,11 @@
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">A 3 by 3 matrix has trace {m:10}. Two of its eigenvalues are {m:1} and {m:4}. Find the third. Type only the number.</p>
-      <ol class="ladder"><li>The three eigenvalues add up to the trace.</li><li>{m:1+4+x=10}.</li></ol>
+      <ol class="ladder"><li>The three eigenvalues add up to the trace.</li><li>{m:1+4+r=10}.</li></ol>
       <ul class="wrong">
         <li data-if="6">You took away only the 4: {m:10-4=6}. Both known eigenvalues must be taken away: {m:10-1-4=5}.</li>
       </ul>
-      <div class="solution"><p>{m:1+4+x=10}, so {m:x=5}.</p></div>
+      <div class="solution"><p>{m:1+4+r=10}, so {m:r=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A 3 by 3 matrix {m:A} has {m:det A=0}. What does this tell you?</p>
@@ -746,7 +746,7 @@
       <h3>Worked example: three missing numbers</h3>
       <p>A 3 by 3 matrix has eigenvalues {m:2} and {m:5}, and trace {m:12}. Find its third eigenvalue and its determinant.</p>
       <ol class="steps">
-        <li>The three eigenvalues add to 12: {m:2+5+x=12}, so {m:x=5}.</li>
+        <li>The three eigenvalues add to 12: {m:2+5+r=12}, so {m:r=5}.</li>
         <li>The eigenvalues are {m:2}, {m:5} and {m:5} (the {m:5} is repeated).</li>
         <li>The determinant is their product: {m:2*5*5=50}.</li>
       </ol>
@@ -972,8 +972,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ana says:</b> For {m:A=mat(3, 2; 1, 4)} and {m:v=col(2, 1)} I worked out {m:A v=col(8, 6)}. The first entry is 8, so {m:v} is an eigenvector with eigenvalue 8. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:col(8, 6)} is not a multiple of {m:col(2, 1)}, so {m:v} is not an eigenvector at all</li>
-        <li data-why="Neither entry of the answer is the eigenvalue. If the eigenvalue were 6, the answer would be 6 times the vector, which is 12 and 6, but the matrix gave 8 and 6. The vector is not an eigenvector at all.">The eigenvalue should be 6, the second entry of the answer, so that {m:v} is an eigenvector with eigenvalue 6</li>
+        <li data-correct>{m:col(8, 6)} is not a multiple of {m:col(2, 1)}, because 8 over 2 is not 6 over 1, so {m:v} is not an eigenvector at all, for any eigenvalue</li>
+        <li data-why="Neither entry of the answer is the eigenvalue. If the eigenvalue were 6, the answer would be 6 times the vector, which is 12 and 6, but the matrix gave 8 and 6. The vector is not an eigenvector at all.">The eigenvalue should be 6, the second entry of the answer, so that {m:v} is an eigenvector with eigenvalue 6, by reading it straight off the answer</li>
         <li data-why="If the eigenvalue were 4, the answer would be 4 times the vector, which is 8 and 4, but the matrix gave 8 and 6. The second entries disagree, so the vector is not an eigenvector at all.">The eigenvalue should be 4, because 8 divided by 2 is 4, so that {m:v} is an eigenvector with eigenvalue 4</li>
       </ul>
       <ol class="ladder"><li>If {m:A v=lambda v}, then every entry of {m:A v} is {m:lambda} times the matching entry of {m:v}.</li><li>Compare {m:8} with {m:2} and {m:6} with {m:1}.</li></ol>
@@ -982,8 +982,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> For {m:A=mat(5, 2; 1, 4)} I took {m:lambda} from every entry, not only the diagonal: {m:dmat(5-lambda, 2-lambda; 1-lambda, 4-lambda)=18-6 lambda}. So {m:lambda=3}, and {m:A} has just one eigenvalue. What went wrong?</p>
       <ul class="options">
-        <li data-correct>Only the diagonal entries lose {m:lambda}. The equation is {m:(5-lambda)(4-lambda)-2=0}, which gives {m:lambda=3} and {m:lambda=6}</li>
-        <li data-why="Adding lambda finds the determinant of A plus lambda times the identity, which is zero when lambda is minus 3 or minus 6. Those are the negatives of the eigenvalues. For example A plus 3 times the identity has determinant 54, so minus 3 is not an eigenvalue of A.">He should have added {m:lambda} to the diagonal entries instead of taking it away, so that the eigenvalues are {m:-3} and {m:-6} for the matrix {m:A}</li>
+        <li data-correct>Only the diagonal entries lose {m:lambda}. Other entries stay. The equation is {m:(5-lambda)(4-lambda)-2=0}, which gives {m:lambda=3} and {m:lambda=6}</li>
+        <li data-why="Adding lambda finds the determinant of A plus lambda times the identity, which is zero when lambda is minus 3 or minus 6. Those are the negatives of the eigenvalues. For example A plus 3 times the identity has determinant 54, so minus 3 is not an eigenvalue of A.">He should have added {m:lambda} to the diagonal entries instead of taking it away, so that the eigenvalues are {m:-3} and {m:-6} for the matrix {m:A}, which is what a careful check would show</li>
         <li data-why="The eigenvalue equation is that the determinant is zero, because an eigenvector needs the matrix with lambda taken off the diagonal to have no inverse. The determinant of A minus 3 times the identity is zero, not the trace, which is 9.">He should have set the determinant equal to the trace, not to zero, when finding the eigenvalues of the matrix</li>
       </ul>
       <ol class="ladder"><li>{m:A-lambda I} has {m:lambda} only down the main diagonal.</li><li>Expand {m:dmat(5-lambda, 2; 1, 4-lambda)}.</li></ol>
@@ -992,7 +992,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> {m:A=mat(4, 2; 1, 3)} has the eigenvalue {m:5}. I formed {m:A-5I=mat(-1, 2; 1, -2)}, so {m:-x+2y=0} gives {m:x=-2y}, and the eigenvector is {m:col(-2, 1)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:-x+2y=0} gives {m:x=2y}, so the eigenvector is {m:col(2, 1)}</li>
+        <li data-correct>Moving {m:-x} across gives {m:x=2y}, not {m:x=-2y}, so the eigenvector is {m:col(2, 1)}. The sign was lost when {m:x} moved across</li>
         <li data-why="The numbers in an equation are not the entries of the vector. The column 1, 2 is sent by A to 8, 7, which is not a multiple of it. The equation minus x plus 2y equals 0 gives x equal to 2y, so the vector is 2, 1.">The vector should be {m:col(1, 2)}, because the numbers in the equation {m:-x+2y=0} are taken in order, so that {m:col(1, 2)} is the eigenvector</li>
         <li data-why="The entries must satisfy the equation. Only multiples of 2, 1 do. The column minus 2, 1 is sent by A to minus 6, 1, which is not a multiple of it, so it is not an eigenvector.">Nothing: an eigenvector may have any signs for its entries, so that {m:col(-2, 1)} is also an eigenvector of {m:A}</li>
       </ul>
@@ -1002,8 +1002,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> {m:A=mat(1, 3; 3, 9)} has a determinant of zero, so it has no inverse, so it has no eigenvectors. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:0} is an eigenvalue, with eigenvector {m:col(3, -1)}, and {m:10} is another, with eigenvector {m:col(1, 3)}</li>
-        <li data-why="The eigenvector equation never needs an inverse. The matrix sends the column 3, minus 1 to the zero vector, which is 0 times the column, so that column is an eigenvector with eigenvalue 0.">Nothing: a matrix with no inverse has no eigenvectors, because the eigenvector equation needs an inverse to be solved</li>
+        <li data-correct>A zero determinant means {m:0} is an eigenvalue, with eigenvector {m:col(3, -1)}, and {m:10} is another, with eigenvector {m:col(1, 3)}</li>
+        <li data-why="The eigenvector equation never needs an inverse. The matrix sends the column 3, minus 1 to the zero vector, which is 0 times the column, so that column is an eigenvector with eigenvalue 0.">Nothing: a matrix with no inverse has no eigenvectors, because the eigenvector equation needs an inverse to be solved, so Dan is quite right</li>
         <li data-why="The column 3, minus 1 is also an eigenvector: the matrix sends it to the zero vector, which is 0 times the column. So there are two directions of eigenvectors, not one.">Only that it has exactly one eigenvector, the vector {m:col(1, 3)} with eigenvalue 10, and no others at all</li>
       </ul>
       <ol class="ladder"><li>A zero determinant means that {m:0} is an eigenvalue.</li><li>Find an eigenvector for {m:0}, then use the trace to find the other eigenvalue.</li></ol>
@@ -1153,7 +1153,7 @@
         <li data-if="0">You took away only the {m:3}: {m:3-3=0}. The two known eigenvalues, {m:1} and {m:3}, must both be taken away from the trace: {m:3-1-3=-1}.</li>
       </ul>
       <div class="solution">
-        <p>The trace is {m:1+1+1=3}, so {m:1+3+x=3} and {m:x=-1}.</p>
+        <p>The trace is {m:1+1+1=3}, so {m:1+3+r=3} and {m:r=-1}.</p>
         <ul class="markscheme"><li><b>M1</b> for the trace {m:3} equal to the sum of the eigenvalues</li><li><b>A1</b> for {m:-1}</li></ul>
       </div>
     </div>
@@ -1292,7 +1292,7 @@
       <li>Turning the equation round the wrong way when finding a vector, such as reading {m:2x-y=0} as {m:x=2y}. Always check your vector: {m:A v} should be {m:lambda} times {m:v}.</li>
       <li>Reading the coefficients of the equation as the entries of the eigenvector. The vector is a <em>solution</em> of the equation, not a copy of its numbers.</li>
       <li>Believing that a repeated eigenvalue always has a whole plane (or every direction) of eigenvectors. A shear has a repeated eigenvalue and only one direction.</li>
-      <li>Believing that a triangular matrix has its eigenvalues on the diagonal, and then using that for a matrix that is not triangular.</li>
+      <li>Reading the diagonal entries as the eigenvalues of a matrix that is not triangular. That shortcut works only when every entry below the diagonal, or every entry above it, is zero.</li>
       <li>Giving the trace when the question asks for the product of the eigenvalues, or the other way round.</li>
     </ul>
   </div>

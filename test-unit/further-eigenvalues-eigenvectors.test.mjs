@@ -454,6 +454,7 @@ test('every multiple-choice question has one true option, and every other option
     assert.equal(new Set(texts).size, texts.length, `${check.fragment}: no two options are the same`);
     const longest = Math.max(...texts.map((text) => text.length));
     assert.ok(texts[0].length < longest || texts.filter((text) => text.length === longest).length > 1, `${check.fragment}: the correct option is not the longest`);
+    if (/says/.test(check.fragment)) assert.ok(texts[0].length > Math.min(...texts.map((text) => text.length)), `${check.fragment}: in a spot-the-mistake question the correct option is not the shortest either`);
   });
 });
 
