@@ -245,7 +245,7 @@ test('digest: worst-rated pages first, titles and links from the list, counts la
   );
   assert.equal(digest.subject, DIGEST_SUBJECT);
   assert.deepEqual(Object.keys(digest).sort(), ['subject', 'text']);
-  const order = ['Fractions', 'Adding in your head', 'GCSE Maths Book'].map((title) => digest.text.indexOf(title));
+  const order = ['Fractions', 'Adding in your head', 'GCSE Maths Course'].map((title) => digest.text.indexOf(title));
   assert.ok(order[0] > 0 && order[0] < order[1] && order[1] < order[2], 'ordered by Unhappy count');
   assert.ok(digest.text.includes(`https://mathscourses.uk${TEST_PAGE_PATH}`));
   assert.ok(digest.text.includes('Happy 1, Not sure 1, Unhappy 3'));
