@@ -611,7 +611,7 @@ test('every equation written with numbers is true when worked out again', () => 
   }
   assert.deepEqual(wrong, []);
   assert.ok(checked >= 250, `only ${checked} equations were checked`);
-  assert.ok(columnChains >= 20, `only ${columnChains} were columns`);
+  assert.ok(columnChains >= 8, `only ${columnChains} were columns`);
   assert.ok(dotChains >= 10, `only ${dotChains} were scalar products`);
   assert.ok(determinantChains >= 4, `only ${determinantChains} were determinants`);
 });

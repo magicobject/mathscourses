@@ -269,7 +269,7 @@
       <h3>Worked example: the box in the picture</h3>
       <p>Find the volume of the box on {m:a=col(2, 2, 0)}, {m:b=col(0, 3, 2)} and {m:c=col(0, 0, 2)}, and check it from the floor and the height.</p>
       <ol class="steps">
-        <li>{m:b*c=col(3*2-2*0, 2*0-0*2, 0*0-3*0)=col(6, 0, 0)}.</li>
+        <li>The entries are {m:3*2-2*0=6}, {m:2*0-0*2=0} and {m:0*0-3*0=0}, so {m:b*c=col(6, 0, 0)}.</li>
         <li>{m:a"."(b*c)=2*6+2*0+0*0=12}, so the volume is 12.</li>
         <li>Check: the floor has area {m:abs(b*c)=6}. The vector {m:b*c} points along the x-axis, so the height is the x-entry of {m:a}, which is 2. And {m:6*2=12}.</li>
       </ol>
@@ -278,7 +278,7 @@
       <h3>Worked example: a negative triple product</h3>
       <p>Find the volume of the parallelepiped on {m:a=col(1, 3, -2)}, {m:b=col(2, 3, -3)} and {m:c=col(3, 3, 0)}.</p>
       <ol class="steps">
-        <li>{m:b*c=col(3*0-(-3)*3, (-3)*3-2*0, 2*3-3*3)=col(9, -9, -3)}.</li>
+        <li>The entries are {m:3*0-(-3)*3=9}, {m:(-3)*3-2*0=-9} and {m:2*3-3*3=-3}, so {m:b*c=col(9, -9, -3)}.</li>
         <li>{m:a"."(b*c)=1*9+3*(-9)+(-2)*(-3)=9-27+6=-12}.</li>
         <li>A volume cannot be negative, so the volume is {m:abs(-12)=12}.</li>
       </ol>
@@ -287,7 +287,7 @@
       <h3>Worked example: a tetrahedron on three edge vectors</h3>
       <p>A tetrahedron has edges {m:a=col(2, -3, 3)}, {m:b=col(-3, 1, 1)} and {m:c=col(4, -2, 1)} from one corner. Find its volume.</p>
       <ol class="steps">
-        <li>{m:b*c=col(1*1-1*(-2), 1*4-(-3)*1, (-3)*(-2)-1*4)=col(3, 7, 2)}.</li>
+        <li>The entries are {m:1*1-1*(-2)=3}, {m:1*4-(-3)*1=7} and {m:(-3)*(-2)-1*4=2}, so {m:b*c=col(3, 7, 2)}.</li>
         <li>{m:a"."(b*c)=2*3+(-3)*7+3*2=6-21+6=-9}.</li>
         <li>The volume is {m:frac(1, 6)abs(-9)=frac(9, 6)=frac(3, 2)}.</li>
       </ol>
@@ -297,7 +297,7 @@
       <p>Find the volume of the tetrahedron with corners {m:A(4, 0, -2)}, {m:B(2, 3, 1)}, {m:C(4, 2, 2)} and {m:D(4, 4, 3)}.</p>
       <ol class="steps">
         <li>Take the three edges from {m:A}. {m:vec(AB)=col(2, 3, 1)-col(4, 0, -2)=col(-2, 3, 3)}, {m:vec(AC)=col(4, 2, 2)-col(4, 0, -2)=col(0, 2, 4)} and {m:vec(AD)=col(4, 4, 3)-col(4, 0, -2)=col(0, 4, 5)}.</li>
-        <li>{m:vec(AC)*vec(AD)=col(2*5-4*4, 4*0-0*5, 0*4-2*0)=col(-6, 0, 0)}.</li>
+        <li>The entries are {m:2*5-4*4=-6}, {m:4*0-0*5=0} and {m:0*4-2*0=0}, so {m:vec(AC)*vec(AD)=col(-6, 0, 0)}.</li>
         <li>{m:vec(AB)"."(vec(AC)*vec(AD))=(-2)*(-6)+3*0+3*0=12}.</li>
         <li>The volume is {m:frac(1, 6)*12=2}.</li>
       </ol>
@@ -306,7 +306,7 @@
       <h3>Worked example: an unknown number from a volume</h3>
       <p>The parallelepiped on {m:a=col(p, 3, 0)}, {m:b=col(-3, 0, 1)} and {m:c=col(-1, -3, 0)} has volume 6. Find the possible values of {m:p}.</p>
       <ol class="steps">
-        <li>{m:b*c=col(0*0-1*(-3), 1*(-1)-(-3)*0, (-3)*(-3)-0*(-1))=col(3, -1, 9)}.</li>
+        <li>The entries are {m:0*0-1*(-3)=3}, {m:1*(-1)-(-3)*0=-1} and {m:(-3)*(-3)-0*(-1)=9}, so {m:b*c=col(3, -1, 9)}.</li>
         <li>{m:a"."(b*c)=3p+3*(-1)+0*9=3p-3}.</li>
         <li>The volume is the size of this, so {m:3p-3=6} or {m:3p-3=-6}.</li>
         <li>{m:3p-3=6} gives {m:p=3}, and {m:3p-3=-6} gives {m:p=-1}. Both work, because both give a volume of 6.</li>
@@ -422,7 +422,7 @@
       <h3>Worked example: three coplanar vectors</h3>
       <p>Show that {m:a=col(9, 1, 4)}, {m:b=col(1, 3, -2)} and {m:c=col(4, -1, 3)} are coplanar.</p>
       <ol class="steps">
-        <li>{m:b*c=col(3*3-(-2)*(-1), (-2)*4-1*3, 1*(-1)-3*4)=col(7, -11, -13)}.</li>
+        <li>The entries are {m:3*3-(-2)*(-1)=7}, {m:(-2)*4-1*3=-11} and {m:1*(-1)-3*4=-13}, so {m:b*c=col(7, -11, -13)}.</li>
         <li>{m:a"."(b*c)=9*7+1*(-11)+4*(-13)=63-11-52=0}.</li>
         <li>The triple product is zero, so the vectors are coplanar. Indeed {m:b+2c=col(1+8, 3-2, -2+6)=col(9, 1, 4)=a}.</li>
       </ol>
@@ -432,7 +432,7 @@
       <p>Show that {m:A(2, 3, 4)}, {m:B(-1, 5, 1)}, {m:C(1, 0, 5)} and {m:D(-2, 2, 2)} lie in one plane.</p>
       <ol class="steps">
         <li>{m:vec(AB)=col(-3, 2, -3)}, {m:vec(AC)=col(-1, -3, 1)} and {m:vec(AD)=col(-4, -1, -2)}.</li>
-        <li>{m:vec(AC)*vec(AD)=col((-3)*(-2)-1*(-1), 1*(-4)-(-1)*(-2), (-1)*(-1)-(-3)*(-4))=col(7, -6, -11)}.</li>
+        <li>The entries are {m:(-3)*(-2)-1*(-1)=7}, {m:1*(-4)-(-1)*(-2)=-6} and {m:(-1)*(-1)-(-3)*(-4)=-11}, so {m:vec(AC)*vec(AD)=col(7, -6, -11)}.</li>
         <li>{m:vec(AB)"."(vec(AC)*vec(AD))=(-3)*7+2*(-6)+(-3)*(-11)=-21-12+33=0}.</li>
         <li>The triple product is zero, so the four points are coplanar.</li>
       </ol>
@@ -442,7 +442,7 @@
       <p>{m:A(0, 4, 2)}, {m:B(3, 4, 4)}, {m:C(-1, 3, 1)} and {m:D(p, 3, -1)} lie in one plane. Find {m:p}.</p>
       <ol class="steps">
         <li>{m:vec(AB)=col(3, 0, 2)}, {m:vec(AC)=col(-1, -1, -1)} and {m:vec(AD)=col(p, -1, -3)}.</li>
-        <li>{m:vec(AB)*vec(AC)=col(0*(-1)-2*(-1), 2*(-1)-3*(-1), 3*(-1)-0*(-1))=col(2, 1, -3)}.</li>
+        <li>The entries are {m:0*(-1)-2*(-1)=2}, {m:2*(-1)-3*(-1)=1} and {m:3*(-1)-0*(-1)=-3}, so {m:vec(AB)*vec(AC)=col(2, 1, -3)}.</li>
         <li>The triple product is {m:vec(AD)"."(vec(AB)*vec(AC))=2p+(-1)*1+(-3)*(-3)=2p+8}. Moving the vectors round in a circle does not change the value.</li>
         <li>For the points to be coplanar, {m:2p+8=0}, so {m:p=-4}.</li>
       </ol>
@@ -452,7 +452,7 @@
       <p>Show that {m:A(4, 4, 0)}, {m:B(3, 8, 4)} and {m:C(2, 12, 8)} are collinear.</p>
       <ol class="steps">
         <li>{m:vec(AB)=col(-1, 4, 4)} and {m:vec(AC)=col(-2, 8, 8)}.</li>
-        <li>{m:vec(AB)*vec(AC)=col(4*8-4*8, 4*(-2)-(-1)*8, (-1)*8-4*(-2))=col(0, 0, 0)}.</li>
+        <li>The entries are {m:4*8-4*8=0}, {m:4*(-2)-(-1)*8=0} and {m:(-1)*8-4*(-2)=0}, so {m:vec(AB)*vec(AC)=col(0, 0, 0)}.</li>
         <li>The vector product is the zero vector, so {m:vec(AB)} and {m:vec(AC)} are parallel. They share the point {m:A}, so the three points are on one line. (Indeed {m:vec(AC)=2vec(AB)}.)</li>
       </ol>
     </div>
@@ -704,7 +704,7 @@
       <p>{m:A(3, -1, 3)}, {m:B(3, -2, 2)}, {m:C(-1, 3, 0)} and {m:D(0, 2, 3)} are the corners of a tetrahedron. Find the height of {m:D} above the plane {m:ABC}.</p>
       <ol class="steps">
         <li>{m:vec(AB)=col(0, -1, -1)}, {m:vec(AC)=col(-4, 4, -3)} and {m:vec(AD)=col(-3, 3, 0)}.</li>
-        <li>{m:vec(AB)*vec(AC)=col((-1)*(-3)-(-1)*4, (-1)*(-4)-0*(-3), 0*4-(-1)*(-4))=col(7, 4, -4)}, which has length {m:sqrt(49+16+16)=9}.</li>
+        <li>The entries are {m:(-1)*(-3)-(-1)*4=7}, {m:(-1)*(-4)-0*(-3)=4} and {m:0*4-(-1)*(-4)=-4}, so {m:vec(AB)*vec(AC)=col(7, 4, -4)}, which has length {m:sqrt(49+16+16)=9}.</li>
         <li>{m:vec(AD)"."(vec(AB)*vec(AC))=(-3)*7+3*4+0*(-4)=-21+12=-9}, so the volume is {m:V=frac(9, 6)=frac(3, 2)}.</li>
         <li>The floor has area {m:frac(9, 2)}, and {m:frac(3, 2)=frac(1, 3)*frac(9, 2)*h=frac(3, 2)h}, so {m:h=1}.</li>
       </ol>
@@ -713,7 +713,7 @@
       <h3>Worked example: corners on the axes</h3>
       <p>{m:O} is the origin, and {m:A(4, 0, 0)}, {m:B(0, 5, 0)} and {m:C(0, 0, p)} lie on the axes, with {m:p>0}. The tetrahedron {m:OABC} has volume 20. Find {m:p}.</p>
       <ol class="steps">
-        <li>{m:vec(OB)*vec(OC)=col(5*p-0*0, 0*0-0*p, 0*0-5*0)=col(5p, 0, 0)}.</li>
+        <li>The entries are {m:5*p-0*0=5p}, {m:0*0-0*p=0} and {m:0*0-5*0=0}, so {m:vec(OB)*vec(OC)=col(5p, 0, 0)}.</li>
         <li>{m:vec(OA)"."(vec(OB)*vec(OC))=4*5p+0+0=20p}, so the volume is {m:frac(20p, 6)=frac(10p, 3)}.</li>
         <li>{m:frac(10p, 3)=20} gives {m:p=6}.</li>
       </ol>
@@ -867,7 +867,7 @@
       <h3>Worked example: a missing entry from a volume</h3>
       <p>{m:a=col(-2, -1, k)}, {m:b=col(-3, -1, -1)} and {m:c=col(-3, 1, -2)} make a box of volume 9. Find the possible values of {m:k}.</p>
       <ol class="steps">
-        <li>{m:b*c=col((-1)*(-2)-(-1)*1, (-1)*(-3)-(-3)*(-2), (-3)*1-(-1)*(-3))=col(3, -3, -6)}.</li>
+        <li>The entries are {m:(-1)*(-2)-(-1)*1=3}, {m:(-1)*(-3)-(-3)*(-2)=-3} and {m:(-3)*1-(-1)*(-3)=-6}, so {m:b*c=col(3, -3, -6)}.</li>
         <li>{m:a"."(b*c)=(-2)*3+(-1)*(-3)+k*(-6)=-3-6k}.</li>
         <li>The volume is 9, so {m:-3-6k=9} or {m:-3-6k=-9}.</li>
         <li>The first gives {m:-6k=12}, so {m:k=-2}. The second gives {m:-6k=-6}, so {m:k=1}.</li>
@@ -878,7 +878,7 @@
       <p>{m:a=col(-2, 1, 0)}, {m:b=col(-2, -2, 1)} and {m:c=col(x, 4, -1)} make a box of volume 7, with {m:x>0}. Find {m:x}.</p>
       <ol class="steps">
         <li>It is easier to take the unknown last: {m:a"."(b*c)=c"."(a*b)}, because the order of the three vectors can be moved round in a circle.</li>
-        <li>{m:a*b=col(1*1-0*(-2), 0*(-2)-(-2)*1, (-2)*(-2)-1*(-2))=col(1, 2, 6)}.</li>
+        <li>The entries are {m:1*1-0*(-2)=1}, {m:0*(-2)-(-2)*1=2} and {m:(-2)*(-2)-1*(-2)=6}, so {m:a*b=col(1, 2, 6)}.</li>
         <li>{m:c"."(a*b)=x*1+4*2+(-1)*6=x+2}.</li>
         <li>{m:x+2=7} gives {m:x=5}, and {m:x+2=-7} gives {m:x=-9}. Since {m:x>0}, {m:x=5}.</li>
       </ol>
@@ -1004,7 +1004,7 @@
         <li data-if="-22">You used the wrong sign for the middle term, {m:2-18-6=-22}. The middle entry of {m:b*c} is {m:+6}, and it is added: {m:2+18-6=14}.</li>
         <li data-if="-14">You worked out {m:b"."(a*c)}, which swaps two of the vectors and changes the sign. The order in the question gives {m:+14}.</li>
       </ul>
-      <div class="solution"><p>{m:b*c=col(1*2-0*(-1), 0*5-(-3)*2, (-3)*(-1)-1*5)=col(2, 6, -2)}. Then {m:a"."(b*c)=2+18-6=14}.</p></div>
+      <div class="solution"><p>The entries are {m:1*2-0*(-1)=2}, {m:0*5-(-3)*2=6} and {m:(-3)*(-1)-1*5=-2}, so {m:b*c=col(2, 6, -2)}. Then {m:a"."(b*c)=2+18-6=14}.</p></div>
     </div>
     <div class="q" data-answers="11/6" data-mode="value">
       <p class="qtext">The tetrahedron {m:ABCD} has {m:A(4, 3, -1)}, {m:B(4, -1, 0)}, {m:C(2, 0, -2)} and {m:D(3, -2, -2)}. Find its volume. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -1080,7 +1080,7 @@
         <li data-if="3 | -2 | 6">You worked out {m:vec(AC)*vec(AB)}, the other way round. The question asks for {m:vec(AB)*vec(AC)}.</li>
         <li data-if="-3 | -2 | -6">You lost the sign of the middle entry. It is {m:(-1)*(-2)-0*0=2}.</li>
       </ul>
-      <div class="solution"><p>{m:vec(AB)*vec(AC)=col((-3)*0-(-1)*(-3), (-1)*(-2)-0*0, 0*(-3)-(-3)*(-2))=col(-3, 2, -6)}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1} with {m:vec(AB)} and {m:vec(AC)}</li><li><b>A1</b> for {m:col(-3, 2, -6)}</li></ul></div>
+      <div class="solution"><p>The entries are {m:(-3)*0-(-1)*(-3)=-3}, {m:(-1)*(-2)-0*0=2} and {m:0*(-3)-(-3)*(-2)=-6}, so {m:vec(AB)*vec(AC)=col(-3, 2, -6)}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1} with {m:vec(AB)} and {m:vec(AC)}</li><li><b>A1</b> for {m:col(-3, 2, -6)}</li></ul></div>
     </div>
 
     <div class="q" data-answers="7/3" data-mode="value" data-marks="2">
@@ -1167,7 +1167,7 @@
         <li data-if="-1 | -5 | 6">You worked out {m:c*b}, the other way round. The question asks for {m:b*c}.</li>
         <li data-if="1 | -5 | -6">You lost the sign of the middle entry. It is {m:(-1)*3-4*(-2)=5}.</li>
       </ul>
-      <div class="solution"><p>{m:b*c=col((-2)*(-2)-(-1)*(-3), (-1)*3-4*(-2), 4*(-3)-(-2)*3)=col(1, 5, -6)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions {m:b_2 c_3-b_3 c_2}, {m:b_3 c_1-b_1 c_3} and {m:b_1 c_2-b_2 c_1}</li><li><b>A1</b> for {m:col(1, 5, -6)}</li></ul></div>
+      <div class="solution"><p>The entries are {m:(-2)*(-2)-(-1)*(-3)=1}, {m:(-1)*3-4*(-2)=5} and {m:4*(-3)-(-2)*3=-6}, so {m:b*c=col(1, 5, -6)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions {m:b_2 c_3-b_3 c_2}, {m:b_3 c_1-b_1 c_3} and {m:b_1 c_2-b_2 c_1}</li><li><b>A1</b> for {m:col(1, 5, -6)}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">
@@ -1246,7 +1246,7 @@
         <li data-if="6 | 3 | 3">You worked out {m:r_2*r_1}, the other way round. The question asks for {m:r_1*r_2}.</li>
         <li data-if="-6 | 3 | -3">You lost the sign of the middle entry. It is {m:(-3)*1-1*0=-3}.</li>
       </ul>
-      <div class="solution"><p>{m:r_1*r_2=col(1*0-(-3)*(-2), (-3)*1-1*0, 1*(-2)-1*1)=col(-6, -3, -3)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions with {m:r_1} first</li><li><b>A1</b> for {m:col(-6, -3, -3)}</li></ul></div>
+      <div class="solution"><p>The entries are {m:1*0-(-3)*(-2)=-6}, {m:(-3)*1-1*0=-3} and {m:1*(-2)-1*1=-3}, so {m:r_1*r_2=col(-6, -3, -3)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions with {m:r_1} first</li><li><b>A1</b> for {m:col(-6, -3, -3)}</li></ul></div>
     </div>
 
     <div class="q" data-type="show" data-marks="2">

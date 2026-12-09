@@ -116,6 +116,8 @@ test.describe('the More vector products page marks answers as it promises', () =
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(blanks.nth(1)).toHaveClass(/blank-wrong/);
     await blanks.nth(1).fill('-11');
+    await blanks.nth(2).fill('-4');
+    await blanks.nth(3).fill('16');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
@@ -176,7 +178,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
       cols: Number((node as HTMLElement).dataset.cols),
       boxes: node.querySelectorAll('input.mx-cell').length,
     })));
-    expect(shapes.length).toBeGreaterThan(8);
+    expect(shapes.length).toBeGreaterThanOrEqual(8);
     for (const shape of shapes) {
       expect(shape.boxes, JSON.stringify(shape)).toBe(shape.rows * shape.cols);
       expect([shape.rows, shape.cols]).toEqual([3, 1]);
