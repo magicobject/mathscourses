@@ -62,7 +62,7 @@ export const BOOK_PAGES: BookPage[] = [
   { path: '/courses/gcse/route.html', titleContains: 'Study Routes', heading: /^Which route is for you\?$/ },
   { path: '/courses/gcse/foundation.html', titleContains: 'Practice Papers for Grades 4 to 6', heading: /^Practice papers for grades 4 to 6$/ },
   { path: '/courses/gcse/stretch.html', titleContains: 'Stretch Papers', heading: /^Stretch papers for grades 7, 8 and 9$/ },
-  { path: '/courses/gcse/teachers.html', titleContains: 'For Teachers', heading: /Using the book in a classroom/ },
+  { path: '/courses/gcse/teachers.html', titleContains: 'For Teachers', heading: /Using the course in a classroom/ },
   { path: '/courses/gcse/parents.html', titleContains: 'Parents and Carers', heading: /guide for parents and carers/i },
   { path: '/courses/gcse/how-to-use.html', titleContains: 'How to Use This Course', heading: /^How to use this course$/ },
   { path: '/courses/gcse/raise-your-grade.html', titleContains: 'Raise Your Grade', heading: /move up a grade/i },
