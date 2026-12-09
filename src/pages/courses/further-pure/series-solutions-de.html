@@ -38,7 +38,7 @@
       <p class="qtext">The Taylor series of {m:f(x)=x^4} about {m:x=1} has a term {m:frac(f''(1), 2!)(x-1)^2}. Find the coefficient of {m:(x-1)^2}. Type only the number.</p>
       <ol class="ladder"><li>The coefficient of {m:(x-a)^n} is {m:frac(f^(n)(a), n!)}.</li><li>{m:f''(x)=12x^2}, so {m:f''(1)=12}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">You gave {m:f''(1)=12} itself. The series divides by {m:2!=2}, so the coefficient is {m:frac(12, 2)=6}, not 12.</li>
+        <li data-if="12">You gave {m:f''(1)=12} itself. The series divides by {m:2! =2}, so the coefficient is {m:frac(12, 2)=6}, not 12.</li>
       </ul>
       <div class="solution"><p>{m:f''(x)=12x^2}, so {m:f''(1)=12} and the coefficient is {m:frac(12, 2!)=6}.</p></div>
     </div>
@@ -177,8 +177,8 @@
       <p class="qtext">{m:y'=x-3y} with {m:y=1} when {m:x=0}. Find the coefficient of {m:x^3} in the Taylor series of {m:y}. Type only the number.</p>
       <ol class="ladder"><li>{m:y'(0)=0-3=-3}. Differentiate: {m:y''=1-3y'}, then {m:y'''=-3y''}.</li><li>{m:y''(0)=1+9=10}, so {m:y'''(0)=-30}. The coefficient is {m:y'''(0)} divided by {m:3!}.</li></ol>
       <ul class="wrong">
-        <li data-if="-30">You gave {m:y'''(0)=-30} itself. The coefficient of {m:x^3} is {m:y'''(0)} divided by {m:3!=6}, which is {m:-5}, not {m:-30}.</li>
-        <li data-if="-10">You divided by 3 instead of {m:3!=6}. {m:frac(-30, 6)=-5}, not {m:frac(-30, 3)=-10}.</li>
+        <li data-if="-30">You gave {m:y'''(0)=-30} itself. The coefficient of {m:x^3} is {m:y'''(0)} divided by {m:3! =6}, which is {m:-5}, not {m:-30}.</li>
+        <li data-if="-10">You divided by 3 instead of {m:3! =6}. {m:frac(-30, 6)=-5}, not {m:frac(-30, 3)=-10}.</li>
       </ul>
       <div class="solution"><p>{m:y''(0)=10} and {m:y'''(0)=-30}. The coefficient is {m:frac(-30, 3!)=-5}.</p></div>
     </div>
@@ -203,7 +203,7 @@
       <p class="qtext">The Taylor series of the solution of a first-order equation begins {m:5+2x-3x^2} (the later terms are not shown). Find {m:y''(0)}. Type only the number.</p>
       <ol class="ladder"><li>The coefficient of {m:x^2} is {m:frac(y''(0), 2!)}.</li><li>So {m:frac(y''(0), 2)=-3}.</li></ol>
       <ul class="wrong">
-        <li data-if="-3">You gave the coefficient itself. It equals {m:y''(0)} divided by {m:2!=2}, so {m:y''(0)=2*(-3)=-6}, not {m:-3}.</li>
+        <li data-if="-3">You gave the coefficient itself. It equals {m:y''(0)} divided by {m:2! =2}, so {m:y''(0)=2*(-3)=-6}, not {m:-3}.</li>
         <li data-if="6">The sign is lost. The coefficient is {m:-3}, so {m:y''(0)=2*(-3)=-6}, not 6.</li>
       </ul>
       <div class="solution"><p>{m:frac(y''(0), 2)=-3}, so {m:y''(0)=-6}.</p></div>
@@ -324,7 +324,7 @@
       <p class="qtext">{m:y''=4y'+y}, with {m:y=3} and {m:y'=-1} when {m:x=0}. Find the coefficient of {m:x^2} in the Taylor series of {m:y}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Put {m:x=0} into the equation to find {m:y''(0)}.</li><li>The coefficient of {m:x^2} is {m:y''(0)} divided by {m:2!}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1">You gave {m:y''(0)=-1} itself. Divide by {m:2!=2}: the coefficient is {m:-frac(1, 2)}, not {m:-1}.</li>
+        <li data-if="-1">You gave {m:y''(0)=-1} itself. Divide by {m:2! =2}: the coefficient is {m:-frac(1, 2)}, not {m:-1}.</li>
         <li data-if="11/2">You swapped the starting values. {m:y''(0)=4y'(0)+y(0)=4*(-1)+3=-1}, not {m:4*3-1=11}, so the coefficient is {m:-frac(1, 2)}, not {m:frac(11, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:y''(0)=4*(-1)+3=-1}, so the coefficient is {m:frac(-1, 2)}.</p></div>
@@ -499,7 +499,7 @@
       <ol class="ladder"><li>Differentiating {m:c_3 x^3} three times gives {m:3!*c_3}.</li><li>The coefficient of {m:x^3} is 2.</li></ol>
       <ul class="wrong">
         <li data-if="2">You gave the coefficient of {m:x^3}. Three differentiations of {m:2x^3} give {m:3!*2=12}, not 2.</li>
-        <li data-if="6">You multiplied by 3 instead of {m:3!=6}. {m:6*2=12}, not {m:3*2=6}.</li>
+        <li data-if="6">You multiplied by 3 instead of {m:3! =6}. {m:6*2=12}, not {m:3*2=6}.</li>
       </ul>
       <div class="solution"><p>{m:y'''(0)=3!*2=12}.</p></div>
     </div>
@@ -507,7 +507,7 @@
       <p class="qtext">The series is {m:y=sum(n=0, infinity) c_n x^n}. Which is the coefficient of {m:x^n} in {m:y''}?</p>
       <ul class="options">
         <li data-correct>{m:(n+2)(n+1)c_(n+2)}</li>
-        <li data-why="This is the number that multiplies x to the power n minus 2 after differentiating twice. The term needed for x to the power n comes from the term with power n plus 2.">{m:n(n-1)c_n}</li>
+        <li data-why="This is the number that multiplies x to the power n minus 2 after differentiating twice. The term needed for x to the power n comes from the term with power n plus 2.">{m:n(n-1)c_n x^(n-2)}</li>
         <li data-why="That is the coefficient of x to the power n in the first derivative. A second differentiation takes the power down by two, so two factors are needed.">{m:(n+1)c_(n+1)}</li>
       </ul>
       <ol class="ladder"><li>Differentiate {m:c_(n+2) x^(n+2)} twice.</li><li>Which term of {m:y} becomes a multiple of {m:x^n}?</li></ol>
@@ -517,8 +517,8 @@
       <p class="qtext">Why are {m:c_0} and {m:c_1} left free in the series solution of {m:y''=x y}?</p>
       <ul class="options">
         <li data-correct>They are y(0) and y'(0), which the equation does not decide</li>
-        <li data-why="The first comparison gives c two equal to zero, and nothing else. It does not force c zero or c one to be zero, so they can take any values.">Both of them have to be zero for the equation to hold</li>
-        <li data-why="Nothing cancels. The recurrence never gives the first two numbers from the equation, so they stay as the two arbitrary constants of a second-order equation.">They are mistakes in the working that cancel later</li>
+        <li data-why="The first comparison gives c two equal to zero, and nothing else. It does not force c zero or c one to be zero, so they can take any values.">Both of them have to be zero for the equation to hold true at the start</li>
+        <li data-why="Nothing cancels. The recurrence never gives the first two numbers from the equation, so they stay as the two arbitrary constants of a second-order equation.">They are mistakes in the working that cancel out later on in the series</li>
       </ul>
       <ol class="ladder"><li>How many arbitrary constants does a second-order equation have?</li><li>Which values does the series start with?</li></ol>
       <div class="solution"><p>{m:c_0=y(0)} and {m:c_1=y'(0)}. A second-order equation has two arbitrary constants, and the comparison of coefficients gives every other {m:c_n} in terms of these two.</p></div>
@@ -674,8 +674,8 @@
       <p class="qtext">Why does the substitution {m:x=e^t} help with {m:x^2 y''+p x y'+q y=0}?</p>
       <ul class="options">
         <li data-correct>Each term becomes one with a constant coefficient</li>
-        <li data-why="The derivatives are not zero. They are written in terms of t, and the new equation still has first and second derivatives, only with constant numbers in front.">It makes the derivatives of y all equal to zero</li>
-        <li data-why="Starting values are still needed to find the two arbitrary constants. The substitution changes the variable, not how many constants the general solution has.">It removes the need for any starting values</li>
+        <li data-why="The derivatives are not zero. They are written in terms of t, and the new equation still has first and second derivatives, only with constant numbers in front.">It makes all the derivatives of y equal to zero at every point</li>
+        <li data-why="Starting values are still needed to find the two arbitrary constants. The substitution changes the variable, not how many constants the general solution has.">It removes the need for any starting values at all in the problem</li>
       </ul>
       <ol class="ladder"><li>Compare the coefficients before and after the substitution.</li><li>Which earlier topic solves equations with constant coefficients?</li></ol>
       <div class="solution"><p>In the new equation the coefficients {m:p-1} and {m:q} are numbers, so the auxiliary equation method applies.</p></div>
@@ -1001,8 +1001,8 @@
       <p class="qtext"><b>Cleo says:</b> With {m:x=e^t}, {m:x^2 y''+2x y'-6y=0} becomes {m:frac(d^2y, dt^2)+2 frac(dy, dt)-6y=0}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The term {m:x^2 y''} also gives {m:-frac(dy, dt)}, so it is {m:frac(d^2y, dt^2)+frac(dy, dt)-6y=0}</li>
-        <li data-why="Multiplying the first derivative by x gives the first derivative with respect to t, so it stays a first-order term and does not turn into a second derivative at all.">The term {m:2x y'} should become {m:2 frac(d^2y, dt^2)}, a second derivative</li>
-        <li data-why="The substitution given is x equals e to the t, so that t equals the natural logarithm of x. The fault is not the choice of substitution but the coefficient that results from it.">The substitution should have been {m:x=ln t} instead, to match the logarithm</li>
+        <li data-why="Multiplying the first derivative by x gives the first derivative with respect to t, so it stays a first-order term and does not turn into a second derivative at all.">The term {m:2x y'} should become {m:2 frac(d^2y, dt^2)}, a second derivative of y with respect to t</li>
+        <li data-why="The substitution given is x equals e to the t, so that t equals the natural logarithm of x. The fault is not the choice of substitution but the coefficient that results from it.">The substitution should have been {m:x=ln t} instead, so that the logarithm matches the variable t</li>
       </ul>
       <ol class="ladder"><li>What does {m:x^2 y''} become?</li><li>Collect all the {m:frac(dy, dt)} terms.</li></ol>
       <div class="solution"><p>{m:x^2 y''=frac(d^2y, dt^2)-frac(dy, dt)} and {m:2x y'=2 frac(dy, dt)}, so the equation is {m:frac(d^2y, dt^2)+frac(dy, dt)-6y=0}.</p></div>
@@ -1056,7 +1056,7 @@
       <ol class="ladder"><li>{m:y''(0)=0}. Differentiate: {m:y'''=-y-x y'}, then {m:y''''=-2y'-x y''}.</li><li>{m:y'''(0)=-1} and {m:y''''(0)=-2}. Divide by {m:4!}.</li></ol>
       <ul class="wrong">
         <li data-if="-2">You gave {m:y''''(0)=-2} itself. The coefficient is {m:frac(-2, 4!)=-frac(1, 12)}, not {m:-2}.</li>
-        <li data-if="-1/2">You divided by 4 instead of {m:4!=24}. {m:frac(-2, 24)=-frac(1, 12)}, not {m:frac(-2, 4)=-frac(1, 2)}.</li>
+        <li data-if="-1/2">You divided by 4 instead of {m:4! =24}. {m:frac(-2, 24)=-frac(1, 12)}, not {m:frac(-2, 4)=-frac(1, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:y'''=-y-x y'}, so {m:y'''(0)=-1}. {m:y''''=-2y'-x y''}, so {m:y''''(0)=-2}. The coefficient is {m:frac(-2, 24)=-frac(1, 12)}.</p></div>
     </div>
@@ -1202,8 +1202,8 @@
       <p class="qtext"><b>(c)</b> [2 marks] Find the coefficient of {m:(x-2)^3} in the series for {m:y} in powers of {m:x-2}. Type only the number.</p>
       <ol class="ladder"><li>The coefficient is {m:frac(y'''(2), 3!)}.</li><li>{m:y'''(2)=6}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You gave {m:y'''(2)=6} itself. Divide by {m:3!=6}: the coefficient is 1, not 6.</li>
-        <li data-if="3">You divided by 2 instead of {m:3!=6}. {m:frac(6, 6)=1}, not {m:frac(6, 2)=3}.</li>
+        <li data-if="6">You gave {m:y'''(2)=6} itself. Divide by {m:3! =6}: the coefficient is 1, not 6.</li>
+        <li data-if="3">You divided by 2 instead of {m:3! =6}. {m:frac(6, 6)=1}, not {m:frac(6, 2)=3}.</li>
       </ul>
       <div class="solution">
         <p>{m:frac(y'''(2), 3!)=frac(6, 6)=1}.</p>

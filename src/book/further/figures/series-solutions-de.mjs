@@ -39,7 +39,7 @@ export const solution = (x) => {
 export const FIGURES = {
   // ---- lesson 1: the series polynomials against the solution ----
   'series-solutions-de-curves': () => {
-    const graph = plane({ xmin: -0.1, xmax: 0.8, ymin: -0.5, ymax: 6, xstep: 0.1, ystep: 1, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -0.1, xmax: 0.9, ymin: -0.5, ymax: 6, xstep: 0.2, ystep: 1, xlabel: 'x', ylabel: 'y' });
     graph.curve(solution, { from: 0, to: 0.8 });
     graph.curve(threeTerms, { cls: 'curve-b', from: 0, to: 0.8 });
     graph.curve(fiveTerms, { cls: 'curve-c', from: 0, to: 0.8 });
@@ -50,7 +50,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'series-solutions-de-curves',
       title: 'The solution of y prime equals x plus y squared with y equal to 1 at x equal to 0, and two polynomials from its Taylor series',
-      desc: 'A graph with x from minus 0.1 to 0.8 and y from minus a half to 6. Three curves start together at the dot at 0, 1 and rise to the right. The solid curve is the solution, and it climbs faster and faster, reaching about 5.5 near x equal to 0.75. The dashed curve, made from three terms of the series, rises more slowly: by x equal to 0.6 it is at about 2.1 while the solution is near 3. The dotted curve, made from five terms, stays close to the solution for longer, but it also falls below it, ending at about 4 when x is 0.8.',
+      desc: 'A graph with x from minus 0.1 to 0.9 and y from minus a half to 6. Three curves start together at the dot at 0, 1 and rise to the right. The solid curve is the solution, and it climbs faster and faster, reaching about 5.5 near x equal to 0.75. The dashed curve, made from three terms of the series, rises more slowly: by x equal to 0.6 it is at about 2.1 while the solution is near 3. The dotted curve, made from five terms, stays close to the solution for longer, but it also falls below it, ending at about 4 when x is 0.8.',
     });
   },
 };

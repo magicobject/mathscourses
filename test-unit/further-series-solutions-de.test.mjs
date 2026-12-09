@@ -431,19 +431,12 @@ mc('Eve says', (() => {
 })());
 mc('Which function is it', (() => {
   const printed = [1, 0, 1, 0, 0.5, 0, 1 / 6];
-  const matchesSeries = (f) => printed.every((value, index) => close(derivativeSeriesOfFunction(f, index) / Number(factorial(index)), value, 1e-4));
+  const exactSeries = exactOf("mixed: y' = 2x y");
+  const matchesSeries = () => printed.every((value, index) => close(exactSeries[index].toNumber(), value, 1e-12));
   const satisfiesEquation = (f) => close(f(0), 1) && [0.3, 0.6].every((x) => close(derivative(f, x), 2 * x * f(x), 1e-6));
-  return [satisfiesEquation((x) => exp(x * x)) && matchesSeries((x) => exp(x * x)), satisfiesEquation((x) => 1 / (1 - x * x)), satisfiesEquation((x) => exp(2 * x))];
+  return [satisfiesEquation((x) => exp(x * x)) && matchesSeries(), satisfiesEquation((x) => 1 / (1 - x * x)), satisfiesEquation((x) => exp(2 * x))];
 })());
 mc('Which function is a solution of {m:x^2 y\'\'-5x y\'+8y=0}', [(x) => x ** 4, (x) => x ** 3, (x) => x ** -2].map((y) => vanishes((x) => x * x * secondDerivative(y, x) - 5 * x * derivative(y, x) + 8 * y(x), [0.9, 1.3, 1.9])));
-/** The k-th derivative of fn at 0 by repeated finite differences (small orders only; used to compare a printed series with a function). */
-function derivativeSeriesOfFunction(fn, order) {
-  if (order === 0) return fn(0);
-  if (order === 1) return derivative(fn, 0);
-  if (order === 2) return secondDerivative(fn, 0);
-  return derivativeSeriesOfFunction((x) => derivative(fn, x), order - 1);
-}
-
 // ================= the tests =================
 const isDecimalKey = (key) => key.includes('.');
 const numbersIn = (key) => key.match(/\d+\/\d+|\d+(?:\.\d+)?/g) ?? [];
@@ -639,7 +632,7 @@ test('every worked example and show-that part in "flip it" and the exam is true'
   assert.ok(close(derivative((x) => exp(x * x), 0.7), 2 * 0.7 * exp(0.49), 1e-6));
   const zSolution = (x) => -1 / (2 * Math.log(x) - 0.5);
   assert.ok(close(zSolution(1), 2));
-  assert.ok(vanishes((x) => x * derivative(zSolution, x) - 2 * zSolution(x) ** 2, [1.1, 1.3, 1.6]));
+  assert.ok(vanishes((x) => x * derivative(zSolution, x) - 2 * zSolution(x) ** 2, [0.9, 1.0, 1.1]));
 });
 
 test('the figure is drawn from the solution and its Taylor polynomials, with the dot where the page says', () => {
@@ -655,12 +648,12 @@ test('the figure is drawn from the solution and its Taylor polynomials, with the
     const reference = rungeKutta((u, v) => u + v * v, 1, 0, [1], x);
     assert.ok(Math.abs(figureSolution(x) - reference) < 1e-5 * (1 + reference), `the solid curve at x = ${x}`);
   }
-  // the picture is 720 by 440 with the margins 64, 48, 44 and 52, x from -0.1 to 0.8 and y from -0.5 to 6
+  // the picture is 720 by 440 with the margins 64, 48, 44 and 52, x from -0.1 to 0.9 and y from -0.5 to 6
   const svg = FIGURES['series-solutions-de-curves']();
   assert.match(svg, /role="img" aria-labelledby="series-solutions-de-curves-t series-solutions-de-curves-d"/);
-  const pixelsX = (value) => 64 + ((value + 0.1) / 0.9) * (720 - 64 - 48);
+  const pixelsX = (value) => 64 + ((value + 0.1) / 1.0) * (720 - 64 - 48);
   const pixelsY = (value) => 44 + (440 - 44 - 52) - ((value + 0.5) / 6.5) * (440 - 44 - 52);
-  const graphX = (pixel) => -0.1 + ((pixel - 64) / (720 - 64 - 48)) * 0.9;
+  const graphX = (pixel) => -0.1 + ((pixel - 64) / (720 - 64 - 48)) * 1.0;
   const paths = [...svg.matchAll(/<path class="(curve[a-z-]*)" d="([^"]+)"/g)].map((found) => ({ className: found[1], points: [...found[2].matchAll(/[ML]([\d.]+) ([\d.]+)/g)].map((point) => [Number(point[1]), Number(point[2])]) }));
   assert.deepEqual(paths.map((path) => path.className).sort(), ['curve', 'curve-b', 'curve-c']);
   const functionOf = { curve: figureSolution, 'curve-b': threeTerms, 'curve-c': fiveTerms };
