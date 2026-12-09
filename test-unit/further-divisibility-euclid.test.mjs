@@ -187,7 +187,7 @@ number('The numbers 7 and {m:b} satisfy', () => { const found = Array.from({ len
 // mixed review
 number('Find the HCF of 2940 and 1155', () => hcf(2940, 1155), { 630: () => remainderOf(2940, 1155), 5: () => euclidLines(2940, 1155).at(-1).q }, MIXED);
 number('The HCF of 130 and 91 is 13', () => { assert.equal(hcf(130, 91), 13); return (13 - 130 * 5) / 91; }, { 7: () => 7, 3: () => { assert.equal(130 * -2 + 91 * 3, 13); return 3; } }, MIXED);
-number('The equation {m:8x+13y=200} has exactly one solution in positive whole numbers', () => { assert.equal(pairsFor(8, 13, 200).length, 1); return pairsFor(8, 13, 200)[0][0]; }, { 8: () => pairsFor(8, 13, 200)[0][1], 25: () => { assert.equal(8 * 25 + 13 * 0, 200); return 25; } }, MIXED);
+number('The equation {m:9x+14y=160} has exactly one solution in positive whole numbers', () => { assert.equal(pairsFor(9, 14, 160).length, 1); assert.equal(9 * -3 + 14 * 2, 1); assert.equal(9 * -480 + 14 * 320, 160); return pairsFor(9, 14, 160)[0][0]; }, { 5: () => pairsFor(9, 14, 160)[0][1], 24: () => { const x = -480 + 14 * 36; assert.equal(320 - 9 * 36, -4); return x; } }, MIXED);
 number('leaves remainder 5 when divided by 9', () => { const found = [5, 14, 23, 32].map((a) => remainderOf(4 * a, 9)); assert.equal(new Set(found).size, 1); return found[0]; }, { 20: () => 4 * 5, 5: () => 5 }, MIXED);
 number('Find the largest possible value of the HCF of {m:n+5} and {m:n+13}', () => highestHcf((n) => n + 5, (n) => n + 13), { 13: () => 13, 1: () => 1 }, MIXED);
 number('Find the lowest common multiple of 210 and 495', () => lcm(210, 495), { 15: () => hcf(210, 495), 103950: () => 210 * 495 }, MIXED);
@@ -306,7 +306,7 @@ test('every sentence that states an HCF or an LCM is true', () => {
   const stated = [...SOURCE.matchAll(/HCF\((\d+), (\d+)\) (?:is|equals) (\d+)/g)];
   assert.ok(stated.length > 25, `the page states many HCFs in words (found ${stated.length})`);
   for (const found of stated) assert.equal(hcf(Number(found[1]), Number(found[2])), Number(found[3]), found[0]);
-  const ofForm = [...SOURCE.matchAll(/(?:The )?HCF of (\d+) and (\d+) is (\d+)(?!\d)(?!, not)(?:, and their LCM is (\d+))?/g)];
+  const ofForm = [...SOURCE.matchAll(/(?:The )?HCF of (\d+) and (\d+) is (\d+)(?!\d)(?!<\/li>)(?:, and their LCM is (\d+))?/g)];
   for (const found of ofForm) {
     assert.equal(hcf(Number(found[1]), Number(found[2])), Number(found[3]), found[0]);
     if (found[4] !== undefined) assert.equal(lcm(Number(found[1]), Number(found[2])), Number(found[4]), found[0]);
@@ -449,9 +449,9 @@ test('the written proofs say what they claim', () => {
   const through = Array.from({ length: 41 }, (_, index) => index - 20).filter((s) => 12 + 13 * s > 0 && 8 - 8 * s > 0);
   assert.deepEqual(through, [0]);
   for (const s of [-3, -1, 0, 2, 5]) assert.equal(8 * (12 + 13 * s) + 13 * (8 - 8 * s), 200);
-  // exam 3(b), (d): 13 is prime; 6x + 9y = 100 has no solution, and 3 does not divide 100
+  // exam 3(b), (d): 13 is prime; 14x + 21y = 100 has no solution, and 7 does not divide 100
   assert.ok(isPrime(13) && divisorsOf(13).join() === '1,13');
-  assert.ok(!canWrite(100, 6, 9, 200) && 100 === 33 * 3 + 1);
+  assert.ok(!canWrite(100, 14, 21, 200) && 100 === 14 * 7 + 2 && hcf(14, 21) === 7);
   // lesson 5: the worked examples about expressions
   assert.ok([1, 2, 3, 10, 57].every((n) => 3 * (5 * n + 2) - 5 * (3 * n + 1) === 1 && hcf(5 * n + 2, 3 * n + 1) === 1));
   assert.ok([2, 3, 4, 10, 57].every((n) => hcf(2 * n + 1, 3 * n + 2) === 1 && hcf(3 * n + 4, 4 * n + 5) === 1));
@@ -603,4 +603,26 @@ test('no question repeats a worked example, a warm-up question or a question on 
   assert.ok(own.length > 15, 'the page has question maths');
   const theirs = new Set(mathsOfQuestionTexts(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'proof-methods.html'), 'utf8')));
   assert.deepEqual([...new Set(own.filter((piece) => theirs.has(piece)))], [], 'no question maths is shared with proof-methods');
+});
+
+test('every "K more Ns fit" sentence has K equal to the whole number of times N fits into the leftover', () => {
+  const sentences = [...SOURCE.matchAll(/The sum is true, but the remainder (\d+) is bigger than (\d+)\. (One|Two|Three|Four) more \d+s? fits?/g)];
+  assert.ok(sentences.length >= 1, 'the sentence is on the page');
+  for (const found of sentences) assert.equal(['One', 'Two', 'Three', 'Four'].indexOf(found[3]) + 1, Math.floor(Number(found[1]) / Number(found[2])), found[0]);
+});
+
+test('no equation in a check section is also in the exam-style questions', () => {
+  const equationsIn = (html) => new Set([...html.matchAll(/\{m:(\d+x\+\d+y=\d+)\}/g)].map((found) => found[1]));
+  const examStart = SOURCE.indexOf('<section class="exam-section">');
+  const examEnd = SOURCE.indexOf('</section>', examStart);
+  const exam = equationsIn(SOURCE.slice(examStart, examEnd));
+  assert.ok(exam.size >= 3);
+  const elsewhere = equationsIn(SOURCE.slice(0, examStart));
+  assert.deepEqual([...exam].filter((equation) => elsewhere.has(equation)), []);
+});
+
+test('the correct option is the strict shortest in at most 20% of the multiple-choice questions', () => {
+  const visibleLength = (html) => plain(html).replace(/\{m:/g, '').replace(/\}/g, '').length;
+  const shortest = choices.filter((question) => { const lengths = question.options.map((option) => visibleLength(option.html)); const correct = lengths[question.options.findIndex((option) => option.isCorrect)]; return lengths.every((length, index) => question.options[index].isCorrect || length > correct); });
+  assert.ok(shortest.length <= 0.2 * choices.length, `${shortest.length} of ${choices.length} correct options are the strict shortest`);
 });
