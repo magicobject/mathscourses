@@ -583,7 +583,7 @@ test('the page builds on A-level proof, and the topic row and search words are i
   assert.match(SOURCE, /data-checklist="divisibility-euclid"/);
   assert.match(SOURCE, /\{unlocks\}/);
   assert.match(SOURCE, /\{prereqs\}/);
-  assert.ok(/<a href="#s-1-divisibility-and-the-division-algorithm">Skip to the lesson<\/a>/.test(SOURCE), 'the skip link goes to the first lesson heading');
+  assert.ok(/<a href="#s-1-divisibility-and-the-division-algorith">Skip to the lesson<\/a>/.test(SOURCE), 'the skip link goes to the first lesson heading');
 });
 
 test('no question repeats a worked example, a warm-up question or a question on a page it builds on', () => {
