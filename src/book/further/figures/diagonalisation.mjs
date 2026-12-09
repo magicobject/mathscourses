@@ -57,7 +57,7 @@ export const FIGURES = {
       const [x, y] = settlingPoint(times);
       graph.point(x, y, { label: `p_${times}`, dx: 14, dy: -14 });
     });
-    graph.point(SETTLING_LIMIT[0], SETTLING_LIMIT[1], { label: 'limit', dx: -10, dy: 40, anchor: 'end' });
+    graph.point(SETTLING_LIMIT[0], SETTLING_LIMIT[1], { label: 'limit', dx: 20, dy: -30 });
     graph.text(0.84, 0.44, 'the line x + y = 1', { anchor: 'start' });
     return graph.svg({
       id: 'diagonalisation-settling',
