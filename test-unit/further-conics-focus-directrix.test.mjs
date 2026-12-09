@@ -568,9 +568,9 @@ test('every multiple-choice question has one true option, and every other option
     assert.ok(texts[0].length <= longestWrong, `${check.fragments[0]}: the correct option (${texts[0].length} characters) is not the longest (${longestWrong})`);
   }
   assert.equal(seen.size, choices.length, 'every multiple-choice question is checked');
-  // the right answer must not give itself away by being the shortest: at most 40% of the questions may have it strictly shortest
+  // the right answer must not give itself away by being the shortest: at most 20% of the questions may have it strictly shortest
   const strictlyShortest = choices.filter((question) => { const lengths = question.options.map((option) => plain(option.html).length); return lengths[0] < Math.min(...lengths.slice(1)); });
-  assert.ok(strictlyShortest.length <= 0.4 * choices.length, `the correct option is the strict shortest in ${strictlyShortest.length} of ${choices.length} questions`);
+  assert.ok(strictlyShortest.length <= 0.2 * choices.length, `the correct option is the strict shortest in ${strictlyShortest.length} of ${choices.length} questions`);
 });
 
 test('the letter c appears in the maths only where xy = c^2 is the subject', () => {
