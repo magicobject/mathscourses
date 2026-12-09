@@ -16,7 +16,7 @@
 // scientific one (sin, cos, tan and inverses, log, ln, pi, e and e^x, cubes, roots, x10^x, angles in degrees).
 // To add another keypad, add an entry to LAYOUTS: rows of keys, a profile from book-calc-engine.mjs,
 // optional cols, show (how an inserted piece is displayed) and note.
-import { calculate, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from './book-calc-engine.mjs?m=40';
+import { calculate, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from './book-calc-engine.mjs';
 
 /** True inside a page whose one floating calculator replaces the per-question buttons (the A-level book). */
 export const usesPageCalculator = (node) => node.closest('main[data-calc="scientific"]') !== null;

@@ -30,8 +30,9 @@ import {
   sizeWideDiagrams,
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
-import { loadShell, renderShell } from './page-shell.mjs';
+import { loadShell, readBuildId, renderShell } from './page-shell.mjs';
 import { copyPersonalDetailsScreen, copyReplyAddressCheck, writeFeedbackPageList } from './feedback-pages.mjs';
+import { writeTokenedModules } from './module-tokens.mjs';
 import { writeSiteSwitchFiles } from './site-switch.mjs';
 import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
 import { fillContactRoute } from './privacy-contact.mjs';
@@ -288,5 +289,6 @@ await import('./build-ks3.mjs');
 writeFeedbackPageList(root);
 copyPersonalDetailsScreen(root);
 copyReplyAddressCheck(root);
+writeTokenedModules(root, readBuildId()); // public/js/built/: the hand-written modules with content-hash tokens on their imports
 writeSiteSwitchFiles(root); // public/robots.txt and public/_headers, from the go-live switch in site.config.mjs
 checkBuiltPrivacyPage(root); // fails the build if the site is live and the privacy page still has a placeholder

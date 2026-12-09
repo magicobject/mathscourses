@@ -9,7 +9,7 @@
 //   3. focus it and press the arrow keys (Home and End go to the ends).
 // Every move is said in words (aria-live). A line above the column says which end is which ("Top = smallest. Bottom = greatest."). If this script does not run, the typed answer box stays, and the list is visible.
 // Nothing is stored or sent anywhere.
-import { make, live } from './ks-ui.mjs?m=1';
+import { make, live } from './ks-ui.mjs';
 
 const DRAG_START_PX = 6;
 let nextId = 0;

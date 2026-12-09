@@ -17,7 +17,7 @@
 // that rounds to it. An exact key (pi/3, sqrt(13)) accepts the exact value only: a decimal that is close is "nearly".
 // An equal angle outside the range in force is "nearly: right angle, wrong range". The same value in a non-standard form is "nearly" too
 // (a negative modulus, r(cos t - i sin t), 2pi/6 for pi/3).
-import { readComplexAnswer } from './book-answer-complex.mjs?m=3';
+import { readComplexAnswer } from './book-answer-complex.mjs';
 
 export const ANGLE_UNITS = Object.freeze(['radians', 'degrees']);
 export const ANGLE_RANGES = Object.freeze(['principal', 'positive', 'general']);

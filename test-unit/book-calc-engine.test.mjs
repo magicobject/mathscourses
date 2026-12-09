@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate, calculate, formatNumber, tokenize, CalcError, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from '../public/js/book-calc-engine.mjs?m=40'; // same URL as book-calc.mjs uses, so both share one module instance
+import { evaluate, calculate, formatNumber, tokenize, CalcError, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from '../public/js/book-calc-engine.mjs'; // same URL as book-calc.mjs uses, so both share one module instance
 
 const val = (text, options) => evaluate(text, options);
 const text = (t, options) => calculate(t, options).text;
