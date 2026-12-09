@@ -1,0 +1,1420 @@
+<main class="book strand-fp-complex" data-calc="scientific" data-book-page="topic" data-topic="further-loci-transformations">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Complex numbers &middot; Part 3</span>
+      <h1>Further complex loci and transformations</h1>
+      <p class="lead">In the topic on loci you drew pictures of rules about {m:z}: circles, half-lines and straight lines. Now the rule is a <b>map</b>. A map takes each complex number {m:z} in the <b>{m:z}-plane</b> and sends it to another number {m:w} in the <b>{m:w}-plane</b>. The question is then: if {m:z} runs along a circle or a line, where does {m:w} run? This page looks at four maps, {m:w=a z+b}, {m:w=frac(1, z)}, {m:w=frac(a z+b, c z+d)} and {m:w=z^2}, and shows how to find the image of a locus by working in {m:x} and {m:y}, by using what a map does to lengths and angles, or by making {m:z} the subject. It also looks at two new loci in the {m:z}-plane: {m:abs(z-p)=lambda abs(z-q)} and {m:"arg"~frac(z-p, z-q)=theta}.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Further Maths questions that give a map and ask what happens to a circle, a line or a region, and in applied maths, where maps like {m:w=frac(1, z)} turn a hard shape into an easy one.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Further complex loci and transformations</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topics <a href="complex-loci.html">Loci and regions</a> (circles, half-lines and lines on an Argand diagram, and the Cartesian equation of each) and <a href="complex-exponential-form.html">Exponential form</a> (writing {m:z=r e^(i theta)}, so that multiplying turns an angle and stretches a length). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-shifts-stretches-and-turns">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> This is an extension topic, not part of every board&rsquo;s compulsory content. Some Further Maths specifications ask for the image of a circle or a line under a simple map such as {m:w=a z+b}, {m:w=frac(1, z)} or {m:w=frac(a z+b, c z+d)}, and for loci such as {m:abs(z-p)=lambda abs(z-q)}. Boards differ over which maps they set, so check your own specification. If your board does not list it, you can skip this page.</p>
+    <p><b>Names.</b> {m:z=x+i y} is a point of the {m:z}-plane and {m:w=u+i v} is a point of the {m:w}-plane, so the {m:z}-plane has axes {m:x} and {m:y}, and the {m:w}-plane has axes {m:u} and {m:v}. The letters {m:a}, {m:b}, {m:c} and {m:d} are fixed complex numbers in a map. The letters {m:p} and {m:q} are two fixed points of the {m:z}-plane, {m:lambda} is a positive number that is not 1, and {m:r} is a radius. The letter {m:theta} is an angle. The letters {m:h} and {m:g} are the numbers in the lines {m:"Re"~z=h} and {m:"Im"~z=g}.</p>
+    <p><b>Calculator or by hand?</b> By hand. The numbers are chosen so that centres and radii come out exactly. Draw a quick sketch for every question: it shows you what a sensible answer looks like.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>For a complex number, type it like <span class="typed">3-2i</span> or <span class="typed">4i</span>, with the real part first. Type a fraction like <span class="typed">3/4</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>For a radius or any other number, type only the number, like <span class="typed">5</span> or <span class="typed">3/8</span>. A decimal such as 0.12 is also accepted where it is exact.</li>
+        <li>Give a root exactly, like <span class="typed">3sqrt(2)</span>, and a multiple of pi like <span class="typed">2pi/3</span>. The keys under the box give you pi, brackets, i and a root. Do not round.</li>
+        <li>Every angle on this page is the principal argument, with {m:-pi<theta<=pi}, unless a question says otherwise.</li>
+        <li>Questions where you choose between statements are multiple choice, and proofs are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="5-i" data-mode="complex">
+      <p class="qtext">Work out {m:(3+2i)(1-i)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Multiply each part of the first bracket by each part of the second.</li><li>{m:3-3i+2i-2i^2}, and {m:i^2=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1-i">You treated {m:i^2} as {m:+1}, so {m:-2i^2} became {m:-2}. It is {m:-2*(-1)=+2}, so the real part is {m:3+2=5}.</li>
+        <li data-if="3-i">You left out the term {m:-2i^2}. It is {m:+2}, so the real part is {m:3+2=5}, not 3.</li>
+      </ul>
+      <div class="solution"><p>{m:(3+2i)(1-i)=3-3i+2i-2i^2=3-i+2=5-i}.</p></div>
+    </div>
+    <div class="q" data-answers="-3+2i" data-mode="complex">
+      <p class="qtext">Find the centre of the circle {m:abs(z+3-2i)=5}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The centre is the number being subtracted from {m:z}.</li><li>{m:z+3-2i=z-(-3+2i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-2i">That copies the signs from the equation. The centre is the number being subtracted: {m:z+3-2i=z-(-3+2i)}, so the centre is {m:-3+2i}.</li>
+        <li data-if="-3-2i">You changed the real part but not the imaginary part. {m:z+3-2i=z-(-3+2i)}, so the imaginary part of the centre is {m:+2}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+3-2i=z-(-3+2i)}, so the centre is {m:-3+2i} and the radius is 5.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The circle {m:x^2+y^2-6x+8y=11} has a radius {m:r}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>Complete the square in {m:x} and in {m:y}.</li><li>{m:(x-3)^2+(y+4)^2=11+9+16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is {m:r^2}. The radius is its square root: {m:sqrt(36)=6}.</li>
+        <li data-if="sqrt(11)">You forgot to add the {m:9} and the {m:16} that completing the squares puts on the left. Add them to the right-hand side as well: {m:11+9+16=36}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-3)^2-9+(y+4)^2-16=11}, so {m:(x-3)^2+(y+4)^2=36} and {m:r=6}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2/5;0.4" data-mode="value">
+      <p class="qtext">Find the real part of {m:frac(1, 2+i)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by the conjugate of the denominator.</li><li>{m:frac(1, 2+i)=frac(2-i, (2+i)(2-i))=frac(2-i, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2;0.5">You took the reciprocal of the real part only. Multiply by the conjugate instead: {m:frac(2-i, 5)} has real part {m:frac(2, 5)}.</li>
+        <li data-if="1/5;0.2">That is the imaginary part with its sign dropped. The real part of {m:frac(2-i, 5)} is {m:frac(2, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2+i)=frac(2-i, 4+1)=frac(2, 5)-frac(i, 5)}, so the real part is {m:frac(2, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Find {m:abs(-5+12i)}. Type only the number.</p>
+      <ol class="ladder"><li>The modulus is the distance from the origin.</li><li>{m:sqrt(5^2+12^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="169">That is the square of the modulus. Take the square root: {m:sqrt(169)=13}.</li>
+        <li data-if="7">You added {m:-5} and {m:12}. Square each part, add them and take the square root: {m:sqrt(25+144)=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(-5+12i)=sqrt(25+144)=sqrt(169)=13}.</p></div>
+    </div>
+    <div class="q" data-answers="-pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">Find the argument of {m:3-3i}, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>The point {m:3-3i} is in the fourth quarter.</li><li>The angle to the real axis is {m:frac(pi, 4)}, below the axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">The point is below the real axis, so the argument is negative: {m:-frac(pi, 4)}.</li>
+        <li data-if="3pi/4">That is the argument of {m:-3+3i}. The point {m:3-3i} has a positive real part, so it is in the fourth quarter and the argument is {m:-frac(pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>The real part is positive and the imaginary part is negative, with equal size. So {m:theta=-frac(pi, 4)}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Shifts, stretches and turns</h2>
+    <p>A <b>map</b> is a rule that sends each {m:z} to a number {m:w}. The simplest maps are the ones from earlier topics, seen in a new way. Adding a number, {m:w=z+b}, shifts every point by {m:b}. Multiplying, {m:w=a z}, stretches every length by {m:abs(a)} and turns every direction through {m:"arg"~a}, because {m:a z} has modulus {m:abs(a)abs(z)} and argument {m:"arg"~a+"arg"~z}. The map {m:w=a z+b} does the multiplying first and then the shift.</p>
+    <p>Because every point is stretched by the same amount and turned by the same angle, shapes keep their form. A circle stays a circle: its centre goes where the centre goes, and its radius is multiplied by {m:abs(a)}. A straight line stays a straight line, turned through {m:"arg"~a}. A half-line stays a half-line, and its direction is turned through {m:"arg"~a}.</p>
+    <p>There is also a method that never needs the picture. Make {m:z} the subject: {m:z=frac(w-b, a)}. Then write the locus in terms of {m:z}, put this in, and tidy up.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the map {m:w=a z+b}, with {m:a} not 0, stretches by {m:abs(a)}, turns through {m:"arg"~a}, then shifts by {m:b}. The circle {m:abs(z-p)=r} goes to the circle {m:abs(w-(a p+b))=abs(a)r}. A half-line {m:"arg"~(z-p)=theta} goes to {m:"arg"~(w-(a p+b))=theta+"arg"~a}. For anything else, substitute {m:z=frac(w-b, a)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the image of a point</h3>
+      <p>The map is {m:w=2i z+1+i}. Find the images of {m:z=-2} and of {m:z=-2+i}.</p>
+      <ol class="steps">
+        <li>For {m:z=-2}: {m:2i*(-2)=-4i}, so {m:w=-4i+1+i=1-3i}.</li>
+        <li>For {m:z=-2+i}: {m:2i(-2+i)=-4i+2i^2=-2-4i}, so {m:w=-2-4i+1+i=-1-3i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what the map does</h3>
+      <p>Describe the map {m:w=2i z+1+i} in words.</p>
+      <ol class="steps">
+        <li>The multiplier is {m:2i}. {m:abs(2i)=2} and {m:"arg"~(2i)=frac(pi, 2)}.</li>
+        <li>So every length is doubled and every direction is turned through a quarter turn anticlockwise. Then the whole picture is shifted by {m:1+i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the image of a circle</h3>
+      <p>The circle {m:abs(z+2)=1} is mapped by {m:w=2i z+1+i}. Find the image.</p>
+      <ol class="steps">
+        <li>The centre {m:-2} goes to {m:2i(-2)+1+i=1-3i}, which was found above.</li>
+        <li>The radius is multiplied by {m:abs(2i)=2}, so it becomes 2.</li>
+        <li>The image is the circle {m:abs(w-1+3i)=2}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:further-loci-transformations-shift-turn}<figcaption>The circle {m:abs(z+2)=1}, with centre {m:C}, and its image {m:abs(w-1+3i)=2}, with centre {m:C'}, under {m:w=2i z+1+i}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: by substitution</h3>
+      <p>The map is {m:w=(1+i)z}. Find the image of the line {m:"Re"~z=3}.</p>
+      <ol class="steps">
+        <li>{m:z=frac(w, 1+i)=frac(w(1-i), 2)}. With {m:w=u+i v}, {m:w(1-i)=(u+v)+i(v-u)}.</li>
+        <li>So {m:x=frac(u+v, 2)}, and {m:x=3} gives {m:u+v=6}.</li>
+        <li>The image is a straight line with gradient {m:-1}. The line {m:x=3} was vertical, and {m:"arg"~(1+i)=frac(pi, 4)} turns it to {m:frac(pi, 2)+frac(pi, 4)=frac(3pi, 4)}, whose tangent is {m:-1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a half-line</h3>
+      <p>The map is {m:w=2i z}. Find the image of the half-line {m:"arg"~(z-1)=frac(pi, 3)}.</p>
+      <ol class="steps">
+        <li>The start point {m:1} goes to {m:2i*1=2i}.</li>
+        <li>The direction is turned through {m:"arg"~(2i)=frac(pi, 2)}, so the angle becomes {m:frac(pi, 3)+frac(pi, 2)=frac(5pi, 6)}.</li>
+        <li>The image is the half-line {m:"arg"~(w-2i)=frac(5pi, 6)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking by substitution</h3>
+      <p>The map is {m:w=i z+4}. Show that the circle {m:abs(z-2i)=1} goes to {m:abs(w-2)=1}.</p>
+      <ol class="steps">
+        <li>{m:z=frac(w-4, i)=-i(w-4)}.</li>
+        <li>{m:z-2i=-i(w-4)-2i=-i(w-4+2)=-i(w-2)}.</li>
+        <li>{m:abs(z-2i)=abs(-i)abs(w-2)=abs(w-2)}, so {m:abs(z-2i)=1} becomes {m:abs(w-2)=1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The map is {m:w=3z-4i}. Find the image of the circle {m:abs(z-3)=2}.</p>
+      <ol class="steps">
+        <li>The centre {m:3} goes to {m:3*3-4i=}<span class="blank" data-answers="9">___</span>{m:-4i}. So the real part of the new centre is 9.</li>
+        <li>The radius is {m:abs(3)*2=}<span class="blank" data-answers="6">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The image is {m:abs(w-9+4i)=6}: centre {m:9-4i}, radius 6.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: shifts, stretches and turns</h2>
+    <div class="q" data-answers="7+3i" data-mode="complex">
+      <p class="qtext">The map is {m:w=(2-i)z+3}. Find {m:w} when {m:z=1+2i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>First work out {m:(2-i)(1+2i)}.</li><li>{m:2+4i-i-2i^2}, and {m:i^2=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3+3i">You treated {m:i^2} as {m:+1}, so the product came out as {m:3i}. It is {m:4+3i}, and adding 3 gives {m:7+3i}.</li>
+        <li data-if="4+3i">You left out the shift. The product is {m:4+3i}, and {m:w=4+3i+3=7+3i}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-i)(1+2i)=2+4i-i-2i^2=4+3i}, so {m:w=4+3i+3=7+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The map {m:w=(3-4i)z+2i} multiplies every length by a factor {m:s}. Find {m:s}. Type only the number.</p>
+      <ol class="ladder"><li>The factor is the modulus of the multiplier.</li><li>{m:abs(3-4i)=sqrt(3^2+4^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is {m:abs(3-4i)^2}. The factor is the modulus itself: {m:sqrt(25)=5}.</li>
+        <li data-if="7">You added 3 and 4. The modulus is {m:sqrt(9+16)=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(3-4i)=sqrt(9+16)=5}. The shift {m:2i} does not change lengths.</p></div>
+    </div>
+    <div class="q" data-answers="3pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The map {m:w=(-1+i)z+5} turns every direction through an angle {m:theta}, with {m:-pi<theta<=pi}. Find {m:theta}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>The angle is the argument of the multiplier {m:-1+i}.</li><li>The point {m:-1+i} is in the second quarter.</li></ol>
+      <ul class="wrong">
+        <li data-if="-pi/4">That is what a calculator gives for {m:arctan(-1)}. The number {m:-1+i} is in the second quarter, so add {m:pi}: {m:-frac(pi, 4)+pi=frac(3pi, 4)}.</li>
+        <li data-if="pi/4">That is the acute angle. The multiplier {m:-1+i} is in the second quarter, so the argument is {m:pi-frac(pi, 4)=frac(3pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:-1+i} has one to the left and one up, so it is in the second quarter with acute angle {m:frac(pi, 4)}. {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="4-7i" data-mode="complex">
+      <p class="qtext">The circle {m:abs(z-1+2i)=3} is mapped by {m:w=4z+i}. Find the centre of the image. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The centre of the circle is {m:1-2i}.</li><li>Apply the map to it.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4+9i">You used {m:-1+2i} as the centre, which is the numbers copied with their signs. The centre is {m:1-2i}, so {m:4(1-2i)+i=4-7i}.</li>
+        <li data-if="4-8i">You left out the shift {m:i}. {m:4(1-2i)=4-8i}, and adding {m:i} gives {m:4-7i}.</li>
+      </ul>
+      <div class="solution"><p>The centre is {m:1-2i}. {m:4(1-2i)+i=4-8i+i=4-7i}.</p></div>
+    </div>
+    <div class="q" data-answers="2sqrt(2);sqrt(8)" data-mode="value">
+      <p class="qtext">The circle {m:abs(z)=2} is mapped by {m:w=(1-i)z+5}. The image has radius {m:r}. Find {m:r}. Type it like <span class="typed">3sqrt(2)</span>.</p>
+      <ol class="ladder"><li>The radius is multiplied by the modulus of the multiplier.</li><li>{m:abs(1-i)=sqrt(2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left the radius unchanged. Every length is multiplied by {m:abs(1-i)=sqrt(2)}, so the radius is {m:2sqrt(2)}.</li>
+        <li data-if="4">You multiplied by {m:abs(1-i)^2=2}. The factor is {m:abs(1-i)=sqrt(2)}, so the radius is {m:2sqrt(2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(1-i)=sqrt(1+1)=sqrt(2)}, so {m:r=2sqrt(2)}. The shift 5 moves the centre and does not change the radius.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2;-0.5" data-mode="value">
+      <p class="qtext">The line {m:y=2x} is mapped by {m:w=i z}. The image is a line {m:v=m u}. Find {m:m}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Multiplying by {m:i} turns every direction through {m:frac(pi, 2)}.</li><li>A point of the line is {m:1+2i}. Multiply it by {m:i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The line has been left as it was. A quarter turn changes its direction: {m:i(1+2i)=-2+i}, so the gradient is {m:frac(1, -2)=-frac(1, 2)}.</li>
+        <li data-if="1/2;0.5">The sign is lost. {m:i(1+2i)=-2+i} points up and to the left, so the gradient is {m:frac(1, -2)=-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:i(1+2i)=i+2i^2=-2+i}, so the image goes through the origin and {m:-2+i}. Its gradient is {m:frac(1, -2)=-frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="6-8i" data-mode="complex">
+      <p class="qtext">The map is {m:w=2z-6+8i}. Find the number {m:z} that the map leaves unchanged, so that {m:w=z}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Put {m:z=2z-6+8i}.</li><li>Collect the {m:z} terms on one side.</li></ol>
+      <ul class="wrong">
+        <li data-if="3-4i">That is the number sent to 0, from {m:2z-6+8i=0}. For a number that stays where it is, solve {m:z=2z-6+8i}, which gives {m:z=6-8i}.</li>
+        <li data-if="-6+8i">That is the shift on its own. Solving {m:z=2z-6+8i} gives {m:-z=-6+8i}, so {m:z=6-8i}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=2z-6+8i} gives {m:-z=-6+8i}, so {m:z=6-8i}. Check: {m:2(6-8i)-6+8i=6-8i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which sentence describes the map {m:w=-2z+5}?</p>
+      <ul class="options">
+        <li data-correct>It doubles every length, turns the plane through a half turn, then shifts it by 5</li>
+        <li data-why="The multiplier is minus 2, which is on the negative real axis, so its argument is pi, a half turn. A quarter turn would need the multiplier to be on the imaginary axis.">It doubles every length, turns the plane through a quarter turn, then shifts it by 5</li>
+        <li data-why="Lengths cannot be multiplied by a negative number. The factor is the modulus of the multiplier, which is 2, and the minus sign is what turns the plane.">It multiplies every length by minus 2, with no turn, then shifts it by 5</li>
+      </ul>
+      <ol class="ladder"><li>Find the modulus and the argument of {m:-2}.</li><li>{m:abs(-2)=2} and {m:-2} lies on the negative real axis.</li></ol>
+      <div class="solution"><p>{m:abs(-2)=2} and {m:"arg"~(-2)=pi}, so the map doubles lengths, turns the plane through {m:pi}, then shifts by 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The map {m:w=frac(1, z)}</h2>
+    <p>The map {m:w=frac(1, z)} is the first one that bends straight lines. In exponential form, {m:z=r e^(i theta)} gives {m:w=frac(1, r)e^(-i theta)}. The modulus is turned into its reciprocal and the argument changes sign. So points close to the origin go far away, and the point {m:z=0} has no image at all.</p>
+    <p>For a locus, work in {m:x} and {m:y}. Since {m:frac(1, z)=frac(x-i y, x^2+y^2)}, {m:u=frac(x, x^2+y^2)} and {m:v=frac(-y, x^2+y^2)}. The same thing works backwards, because {m:z=frac(1, w)}: {m:x=frac(u, u^2+v^2)} and {m:y=frac(-v, u^2+v^2)}. To find the image of a locus, write its equation in {m:x} and {m:y}, put in these two, and multiply through by {m:u^2+v^2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> under {m:w=frac(1, z)}, with {m:x=frac(u, u^2+v^2)} and {m:y=frac(-v, u^2+v^2)}: a line through the origin goes to a line through the origin; a line that misses the origin goes to a circle through the origin; a circle through the origin goes to a line that misses the origin; and a circle that misses the origin goes to a circle that misses the origin. Also {m:abs(z)=r} goes to {m:abs(w)=frac(1, r)}, and {m:"arg"~z=theta} goes to {m:"arg"~w=-theta}. The origin itself is left out of every image.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the image of a point</h3>
+      <p>Find the images of {m:z=1+i} and of {m:z=-3i} under {m:w=frac(1, z)}.</p>
+      <ol class="steps">
+        <li>{m:frac(1, 1+i)=frac(1-i, (1+i)(1-i))=frac(1-i, 2)}.</li>
+        <li>{m:frac(1, -3i)=frac(i, -3i*i)=frac(i, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle and a half-line</h3>
+      <p>Find the images of {m:abs(z)=4} and of {m:"arg"~z=frac(pi, 3)}.</p>
+      <ol class="steps">
+        <li>The modulus becomes {m:frac(1, 4)}, so the circle {m:abs(z)=4} goes to the circle {m:abs(w)=frac(1, 4)}.</li>
+        <li>The argument changes sign, so the half-line {m:"arg"~z=frac(pi, 3)} goes to the half-line {m:"arg"~w=-frac(pi, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line through the origin</h3>
+      <p>Find the image of the line {m:y=x}.</p>
+      <ol class="steps">
+        <li>Put in {m:x=frac(u, u^2+v^2)} and {m:y=frac(-v, u^2+v^2)}: {m:frac(-v, u^2+v^2)=frac(u, u^2+v^2)}.</li>
+        <li>Multiply by {m:u^2+v^2}: {m:-v=u}, so {m:v=-u}.</li>
+        <li>The image is the line {m:v=-u}, without the origin. A line through the origin goes to a line through the origin.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line that misses the origin</h3>
+      <p>Find the image of the line {m:x=2}.</p>
+      <ol class="steps">
+        <li>{m:frac(u, u^2+v^2)=2}, so {m:u=2(u^2+v^2)}.</li>
+        <li>Divide by 2 and collect: {m:u^2-frac(u, 2)+v^2=0}.</li>
+        <li>Complete the square: {m:(u-frac(1, 4))^2+v^2=frac(1, 16)}.</li>
+        <li>The image is a circle with centre {m:frac(1, 4)} and radius {m:frac(1, 4)}. It passes through the origin, which is the one point missing.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:further-loci-transformations-inverse-line}<figcaption>The line {m:x=2} and its image under {m:w=frac(1, z)}, the circle with centre {m:frac(1, 4)} and radius {m:frac(1, 4)}. The point {m:P(2, 0)} goes to {m:P'(frac(1, 2), 0)}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a horizontal line</h3>
+      <p>Find the image of the line {m:y=3}.</p>
+      <ol class="steps">
+        <li>{m:frac(-v, u^2+v^2)=3}, so {m:-v=3(u^2+v^2)}.</li>
+        <li>{m:u^2+v^2+frac(v, 3)=0}, which is {m:u^2+(v+frac(1, 6))^2=frac(1, 36)}.</li>
+        <li>The image is a circle with centre {m:-frac(i, 6)} and radius {m:frac(1, 6)}. Check: {m:z=3i} goes to {m:-frac(i, 3)}, the lowest point of that circle.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle through the origin</h3>
+      <p>Find the image of the circle {m:abs(z-1)=1}.</p>
+      <ol class="steps">
+        <li>{m:(x-1)^2+y^2=1} is {m:x^2+y^2-2x=0}.</li>
+        <li>Put in {m:x^2+y^2=frac(1, u^2+v^2)} and {m:x=frac(u, u^2+v^2)}: {m:frac(1, u^2+v^2)-frac(2u, u^2+v^2)=0}.</li>
+        <li>Multiply by {m:u^2+v^2}: {m:1-2u=0}. The image is the line {m:u=frac(1, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a circle that misses the origin</h3>
+      <p>Find the image of the circle {m:abs(z-2)=1}.</p>
+      <ol class="steps">
+        <li>{m:(x-2)^2+y^2=1} is {m:x^2+y^2-4x+3=0}.</li>
+        <li>{m:frac(1, u^2+v^2)-frac(4u, u^2+v^2)+3=0}. Multiply by {m:u^2+v^2}: {m:1-4u+3(u^2+v^2)=0}.</li>
+        <li>{m:u^2+v^2-frac(4u, 3)+frac(1, 3)=0}, so {m:(u-frac(2, 3))^2+v^2=frac(4, 9)-frac(1, 3)=frac(1, 9)}.</li>
+        <li>The image is the circle with centre {m:frac(2, 3)} and radius {m:frac(1, 3)}. Check: {m:z=1} goes to 1 and {m:z=3} goes to {m:frac(1, 3)}, and these are the two ends of a diameter.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the image of the line {m:x=5}.</p>
+      <ol class="steps">
+        <li>{m:frac(u, u^2+v^2)=5} gives {m:u=5(u^2+v^2)}, so {m:u^2-frac(u, 5)+v^2=0}.</li>
+        <li>Complete the square: {m:(u-n)^2+v^2=n^2}, where {m:n=}<span class="blank" data-answers="1/10;0.1">___</span>. The radius of the circle is also <span class="blank" data-answers="1/10;0.1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:n=frac(1, 10)}, so the circle has centre {m:frac(1, 10)} and radius {m:frac(1, 10)}. Check: {m:z=5} goes to {m:frac(1, 5)}, the far end of a diameter from the origin.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the map {m:w=frac(1, z)}</h2>
+    <div class="q" data-answers="3/25;0.12" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(1, z)}. Find the real part of {m:w} when {m:z=3-4i}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:3+4i}.</li><li>The new denominator is {m:(3-4i)(3+4i)=25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/5;0.6">You divided by the modulus, 5. The denominator after multiplying by the conjugate is {m:abs(3-4i)^2=25}, so the real part is {m:frac(3, 25)}.</li>
+        <li data-if="4/25;0.16">That is the imaginary part of {m:frac(3+4i, 25)}, with its sign dropped. The real part is {m:frac(3, 25)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 3-4i)=frac(3+4i, 25)}, so the real part is {m:frac(3, 25)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/5;0.2" data-mode="value">
+      <p class="qtext">The circle {m:abs(z)=5} is mapped by {m:w=frac(1, z)} to a circle {m:abs(w)=r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The modulus of {m:frac(1, z)} is the reciprocal of the modulus of {m:z}.</li><li>{m:abs(w)=frac(1, abs(z))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You left the radius as it was. The map turns the modulus upside down: {m:r=frac(1, 5)}.</li>
+        <li data-if="1/25;0.04">You turned 25 upside down. The modulus is {m:abs(z)=5}, so {m:abs(w)=frac(1, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(w)=frac(1, abs(z))=frac(1, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2pi/3" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The half-line {m:"arg"~z=frac(2pi, 3)} is mapped by {m:w=frac(1, z)} to the half-line {m:"arg"~w=theta}, with {m:-pi<theta<=pi}. Find {m:theta}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>The argument of {m:frac(1, z)} is minus the argument of {m:z}.</li><li>Check that your answer is in the range {m:-pi<theta<=pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2pi/3">The argument is unchanged here. It changes sign: {m:"arg"~frac(1, z)=-"arg"~z=-frac(2pi, 3)}.</li>
+        <li data-if="pi/3">That is {m:pi-frac(2pi, 3)}, the angle of a reflection in the imaginary axis. The map reflects in the real axis, so the argument is {m:-frac(2pi, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:"arg"~w=-"arg"~z=-frac(2pi, 3)}, which is in the range {m:-pi<theta<=pi}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The line {m:y=3x} is mapped by {m:w=frac(1, z)} to the line {m:v=m u}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=frac(u, u^2+v^2)} and {m:y=frac(-v, u^2+v^2)} into {m:y=3x}.</li><li>Multiply by {m:u^2+v^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That has the sign of {m:y} wrong. {m:y=frac(-v, u^2+v^2)} has a minus sign, so {m:-v=3u} and {m:m=-3}.</li>
+        <li data-if="-1/3">You turned the gradient upside down, as for {m:abs(z)}. Put the substitutions into {m:y=3x}: {m:-v=3u}, so {m:v=-3u}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(-v, u^2+v^2)=3frac(u, u^2+v^2)} gives {m:-v=3u}, so {m:v=-3u} and {m:m=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="1/8;0.125" data-mode="value">
+      <p class="qtext">The line {m:x=4} is mapped by {m:w=frac(1, z)} to a circle of radius {m:r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The circle passes through the origin and through the image of {m:z=4}.</li><li>The image of 4 is {m:frac(1, 4)}. That is the end of a diameter.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4;0.25">That is the diameter, from the origin to {m:frac(1, 4)}. The radius is half of it: {m:frac(1, 8)}.</li>
+        <li data-if="8">You turned the radius upside down. The circle {m:u=4(u^2+v^2)} has radius {m:frac(1, 8)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(u, u^2+v^2)=4} gives {m:(u-frac(1, 8))^2+v^2=frac(1, 64)}, so {m:r=frac(1, 8)}.</p></div>
+    </div>
+    <div class="q" data-answers="i/4;0.25i" data-mode="complex">
+      <p class="qtext">The line {m:y=-2} is mapped by {m:w=frac(1, z)} to a circle. Find its centre. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:y=frac(-v, u^2+v^2)=-2}.</li><li>So {m:v=2(u^2+v^2)}. Complete the square in {m:v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-i/4;-0.25i">The sign is wrong. {m:frac(-v, u^2+v^2)=-2} gives {m:v=2(u^2+v^2)}, with {m:v} positive, so the centre is above the real axis.</li>
+      </ul>
+      <div class="solution"><p>{m:v=2(u^2+v^2)} gives {m:u^2+v^2-frac(v, 2)=0}, so {m:u^2+(v-frac(1, 4))^2=frac(1, 16)}. The centre is {m:frac(i, 4)}, and the radius is {m:frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4;0.25" data-mode="value">
+      <p class="qtext">The circle {m:abs(z-2)=2} is mapped by {m:w=frac(1, z)} to the line {m:u=k}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The circle passes through the origin: {m:x^2+y^2-4x=0}.</li><li>Put in {m:x^2+y^2=frac(1, u^2+v^2)} and {m:x=frac(u, u^2+v^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You turned the line upside down. {m:1-4u=0} gives {m:u=frac(1, 4)}, and 4 is the far end of the circle before the map.</li>
+        <li data-if="1/2;0.5">That is the reciprocal of the centre, 2. The line comes from the far point of the circle, {m:z=4}, which goes to {m:frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, u^2+v^2)-frac(4u, u^2+v^2)=0} gives {m:1-4u=0}, so {m:u=frac(1, 4)}. Check: {m:z=4} goes to {m:frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/8;0.375" data-mode="value">
+      <p class="qtext">The circle {m:abs(z-3)=1} is mapped by {m:w=frac(1, z)} to a circle. Find the real part of its centre. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The circle crosses the real axis at 2 and at 4.</li><li>Their images are the two ends of a diameter of the image.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That is the reciprocal of the old centre, 3. The centre of the image is halfway between {m:frac(1, 4)} and {m:frac(1, 2)}, which is {m:frac(3, 8)}.</li>
+        <li data-if="3/4;0.75">That is {m:frac(1, 4)+frac(1, 2)}, the sum of the two ends. The centre is half of the sum: {m:frac(3, 8)}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=2} goes to {m:frac(1, 2)} and {m:z=4} goes to {m:frac(1, 4)}. The centre is {m:frac(1, 2)(frac(1, 2)+frac(1, 4))=frac(3, 8)}, and the radius is {m:frac(1, 8)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The line {m:x=1} is mapped by {m:w=frac(1, z)}. What is the image?</p>
+      <ul class="options">
+        <li data-correct>A circle through the origin</li>
+        <li data-why="A line that misses the origin goes to a circle that passes through the origin. Only a line through the origin goes to a line, and the line x equal to 1 does not pass through the origin.">A straight line that misses the origin</li>
+        <li data-why="A circle that misses the origin would come from a circle that misses the origin. A straight line that misses the origin goes to a circle that passes through the origin.">A circle that misses the origin altogether</li>
+      </ul>
+      <ol class="ladder"><li>Does the line {m:x=1} pass through the origin?</li><li>Use the four cases in the Key idea.</li></ol>
+      <div class="solution"><p>{m:frac(u, u^2+v^2)=1} gives {m:(u-frac(1, 2))^2+v^2=frac(1, 4)}: a circle through the origin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Maps of the form {m:w=frac(a z+b, c z+d)}</h2>
+    <p>A <b>M&ouml;bius map</b> has the form {m:w=frac(a z+b, c z+d)}, where {m:a}, {m:b}, {m:c} and {m:d} are fixed numbers and {m:c} is not 0. Two things are worth knowing straight away. The point {m:z=-frac(d, c)} makes the denominator 0, so it has no image. And when {m:abs(z)} is very large, {m:w} gets close to {m:frac(a, c)}, the ratio of the coefficients of {m:z}.</p>
+    <p>Two methods find the image of a circle or a line. <b>Method 1:</b> make {m:z} the subject. From {m:w(c z+d)=a z+b} you get {m:z=frac(d w-b, -c w+a)}. Put this into the locus. <b>Method 2:</b> split the map into steps you already know. Dividing the numerator by the denominator writes {m:w} as a constant plus a multiple of {m:frac(1, c z+d)}, which is a shift, then the map {m:frac(1, z)}, then a stretch and turn, then a shift.</p>
+    <p>Either way, the image of a circle or a line is again a circle or a line.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a map {m:w=frac(a z+b, c z+d)} sends circles and lines to circles and lines. The point {m:-frac(d, c)} has no image, and a circle or line through it goes to a line. Make {m:z} the subject, or write {m:w} as a constant plus a multiple of {m:frac(1, c z+d)} and use the steps. Moduli work well too: {m:abs(w)=frac(abs(a z+b), abs(c z+d))}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the image of a point</h3>
+      <p>The map is {m:w=frac(z-1, z+1)}. Find the images of {m:z=0}, {m:z=1} and {m:z=i}.</p>
+      <ol class="steps">
+        <li>{m:z=0} gives {m:w=frac(-1, 1)=-1}, and {m:z=1} gives {m:w=frac(0, 2)=0}.</li>
+        <li>{m:z=i} gives {m:frac(i-1, i+1)=frac((i-1)(1-i), (1+i)(1-i))=frac(2i, 2)=i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: making {m:z} the subject</h3>
+      <p>Make {m:z} the subject of {m:w=frac(z-1, z+1)}.</p>
+      <ol class="steps">
+        <li>{m:w(z+1)=z-1}, so {m:w z+w=z-1}.</li>
+        <li>Collect the {m:z} terms: {m:1+w=z-w z=z(1-w)}.</li>
+        <li>{m:z=frac(1+w, 1-w)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the imaginary axis</h3>
+      <p>The map is {m:w=frac(z-1, z+1)}. Find the image of the line {m:"Re"~z=0}.</p>
+      <ol class="steps">
+        <li>The points with {m:"Re"~z=0} are the points equally far from 1 and from {m:-1}, so {m:abs(z-1)=abs(z+1)}.</li>
+        <li>{m:abs(w)=frac(abs(z-1), abs(z+1))=1}.</li>
+        <li>The image is the unit circle {m:abs(w)=1}. The point {m:w=1} is missing, because it would need {m:z=frac(1+w, 1-w)} to be infinite.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the unit circle</h3>
+      <p>For the same map, find the image of {m:abs(z)=1}.</p>
+      <ol class="steps">
+        <li>{m:z=frac(1+w, 1-w)}, so {m:abs(z)=1} gives {m:abs(1+w)=abs(1-w)}.</li>
+        <li>The points equally far from {m:-1} and from 1 are the points of the imaginary axis.</li>
+        <li>The image is the line {m:"Re"~w=0}, the imaginary axis. Check: {m:z=i} went to {m:i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: splitting into steps</h3>
+      <p>The map is {m:w=frac(z+3, z-1)}. Find the image of the circle {m:abs(z-1)=2}.</p>
+      <ol class="steps">
+        <li>Divide: {m:frac(z+3, z-1)=frac((z-1)+4, z-1)=1+frac(4, z-1)}.</li>
+        <li>So {m:w-1=frac(4, z-1)} and {m:abs(w-1)=frac(4, abs(z-1))=frac(4, 2)=2}.</li>
+        <li>The image is the circle {m:abs(w-1)=2}, with centre 1 and radius 2.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line that misses the origin</h3>
+      <p>For the same map, find the image of the line {m:"Re"~z=2}.</p>
+      <ol class="steps">
+        <li>Make {m:z} the subject. {m:w(z-1)=z+3} gives {m:z(w-1)=w+3}, so {m:z=frac(w+3, w-1)=1+frac(4, w-1)}.</li>
+        <li>With {m:w-1=(u-1)+i v}, {m:frac(4, w-1)=frac(4(u-1)-4i v, (u-1)^2+v^2)}. So {m:x=1+frac(4(u-1), (u-1)^2+v^2)}.</li>
+        <li>{m:x=2} gives {m:4(u-1)=(u-1)^2+v^2}, so {m:(u-3)^2+v^2=4}.</li>
+        <li>The image is the circle with centre 3 and radius 2. Check: {m:z=2} goes to {m:frac(5, 1)=5}, and 5 is on that circle.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The map is {m:w=3+frac(2, z+1)}. Find the image of the circle {m:abs(z+1)=4}.</p>
+      <ol class="steps">
+        <li>{m:w-3=frac(2, z+1)}, so {m:abs(w-3)=frac(2, 4)=}<span class="blank" data-answers="1/2;0.5">___</span>.</li>
+        <li>The image is a circle with centre <span class="blank" data-answers="3">___</span> and that radius.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:abs(w-3)=frac(1, 2)}: centre 3, radius {m:frac(1, 2)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: maps of the form {m:w=frac(a z+b, c z+d)}</h2>
+    <div class="q" data-answers="-3/2;-1.5" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(2z+1, z-3)}. Find {m:w} when {m:z=1}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Put {m:z=1} in the numerator and in the denominator.</li><li>{m:2*1+1=3} and {m:1-3=-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/2;1.5">The sign is lost. The denominator is {m:1-3=-2}, so {m:w=frac(3, -2)=-frac(3, 2)}.</li>
+        <li data-if="-2/3">You turned the fraction upside down. The numerator is {m:2z+1=3} and the denominator is {m:z-3=-2}, so {m:w=-frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:w=frac(2*1+1, 1-3)=frac(3, -2)=-frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The number {m:z=k} has no image under {m:w=frac(3z-1, z+2)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The image does not exist when the denominator is 0.</li><li>Solve {m:z+2=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The sign is wrong. {m:z+2=0} gives {m:z=-2}.</li>
+        <li data-if="1/3">That is where the numerator is 0, so that is the number sent to 0. The number with no image makes the denominator 0, which is {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+2=0} gives {m:z=-2}. Then {m:k=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(2z+1, z+3)}. As {m:abs(z)} becomes very large, {m:w} gets close to a number {m:L}. Find {m:L}. Type only the number.</p>
+      <ol class="ladder"><li>Divide the numerator and the denominator by {m:z}.</li><li>{m:frac(2+frac(1, z), 1+frac(3, z))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That is the ratio of the constants, {m:frac(1, 3)}. For a large {m:z} the terms in {m:z} win, so {m:L=frac(2, 1)=2}.</li>
+        <li data-if="-3">That is the number with no image, which makes the denominator 0. Large {m:z} gives {m:w} close to {m:frac(2, 1)=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2z+1, z+3)=frac(2+1/z, 1+3/z)}, and {m:frac(1, z)} gets close to 0, so {m:L=2}.</p></div>
+    </div>
+    <div class="q" data-answers="8/3" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(2z+3, z-1)}, which can be rearranged to {m:z=frac(w+3, w-2)}. Find the number {m:z} that goes to {m:w=5}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Put {m:w=5} into {m:z=frac(w+3, w-2)}.</li><li>{m:5+3=8} and {m:5-2=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/8">You turned the fraction upside down. The numerator is {m:w+3=8} and the denominator is {m:w-2=3}.</li>
+        <li data-if="8/7">You used {m:w+2} in the denominator. The denominator is {m:w-2=3}, so {m:z=frac(8, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(5+3, 5-2)=frac(8, 3)}. Check: {m:frac(2*frac(8, 3)+3, frac(8, 3)-1)=frac(25/3, 5/3)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4;0.25" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(z-1, z+1)}, and {m:z=frac(1+w, 1-w)}. The line {m:"Re"~z=3} goes to a circle. Find its radius. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:z=3} goes to {m:frac(2, 4)}. The point at infinity goes to 1.</li><li>They are the two ends of a diameter, on the real axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2;0.5">That is the diameter, from {m:frac(1, 2)} to 1. The radius is half of it: {m:frac(1, 4)}.</li>
+        <li data-if="3/4;0.75">That is the centre, halfway between {m:frac(1, 2)} and 1. The radius is the distance from the centre to an end: {m:frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:z=3} goes to {m:frac(3-1, 3+1)=frac(1, 2)}, and {m:abs(z)} very large goes to 1. The circle has diameter from {m:frac(1, 2)} to 1, so the centre is {m:frac(3, 4)} and the radius is {m:frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/5;0.2" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(2z+3, z+1)}, which is {m:w=2+frac(1, z+1)}. The circle {m:abs(z+1)=5} goes to a circle of radius {m:r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:w-2=frac(1, z+1)}.</li><li>Take the modulus of both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You left the radius as it was. {m:abs(w-2)=frac(1, abs(z+1))=frac(1, 5)}.</li>
+        <li data-if="2">That is the real part of the centre of the image. The radius is {m:abs(w-2)=frac(1, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(w-2)=frac(1, abs(z+1))=frac(1, 5)}. The image has centre 2 and radius {m:frac(1, 5)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Under {m:w=frac(a z+b, c z+d)}, with {m:c} not 0, what can the image of a circle be?</p>
+      <ul class="options">
+        <li data-correct>A circle, or a straight line if the circle passes through the point with no image</li>
+        <li data-why="A circle that passes through the point with no image has a point that goes off to infinity. Its image is a straight line, so a circle is not the only possibility.">Always a circle, whatever the circle is</li>
+        <li data-why="Most circles go to circles. Only a circle through the point that makes the denominator zero goes to a straight line, so this is the unusual case.">Always a straight line, whatever the circle is</li>
+      </ul>
+      <ol class="ladder"><li>Think of {m:w=frac(1, z)}: which circles go to lines?</li><li>Those through the point with no image.</li></ol>
+      <div class="solution"><p>A circle that passes through {m:-frac(d, c)} goes to a line. Every other circle goes to a circle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Two new loci in the {m:z}-plane</h2>
+    <p>In the topic on loci, {m:abs(z-p)=abs(z-q)} was a straight line, the perpendicular bisector of {m:p} and {m:q}. Now let one distance be {m:lambda} times the other: {m:abs(z-p)=lambda abs(z-q)}, with {m:lambda} positive and not 1. The points where this holds make a <b>circle</b>, not a line. The quickest way to see it is to write {m:z=x+i y}, square both sides and collect. An even quicker way is to find the two points of the line through {m:p} and {m:q} that obey the rule: they are the two ends of a diameter.</p>
+    <p>The second new locus is {m:"arg"~frac(z-p, z-q)=theta}. Since {m:"arg"~frac(z-p, z-q)="arg"~(z-p)-"arg"~(z-q)}, it is the angle at {m:z} between the two arrows towards {m:p} and {m:q}, and the circle theorem says that this angle is the same everywhere on one arc of a circle through {m:p} and {m:q}. For {m:theta=frac(pi, 2)} the arc is a semicircle with {m:p q} as the diameter. For other angles it is a bigger or smaller arc, and the centre sees {m:p} and {m:q} at an angle of {m:2theta}. The points {m:p} and {m:q} themselves are not on the locus.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:abs(z-p)=lambda abs(z-q)}, with {m:lambda} not 1, is a circle. Find it by squaring in {m:x} and {m:y}, or find the two points of the line {m:p q} that obey it and use them as the ends of a diameter. {m:"arg"~frac(z-p, z-q)=theta} is an arc of a circle through {m:p} and {m:q}, with the centre on the perpendicular bisector of {m:p q}. For {m:theta=frac(pi, 2)} it is a semicircle on the diameter {m:p q}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: squaring in {m:x} and {m:y}</h3>
+      <p>Find the locus {m:abs(z-6)=2abs(z)}.</p>
+      <ol class="steps">
+        <li>Square both sides, with {m:z=x+i y}: {m:(x-6)^2+y^2=4(x^2+y^2)}.</li>
+        <li>Expand: {m:x^2-12x+36+y^2=4x^2+4y^2}, so {m:3x^2+12x+3y^2=36}, which is {m:x^2+4x+y^2=12}.</li>
+        <li>Complete the square: {m:(x+2)^2+y^2=16}. The locus is the circle with centre {m:-2} and radius 4.</li>
+      </ol>
+      <p>Check on the real axis: {m:z=2} has {m:abs(2-6)=4=2*2}, and {m:z=-6} has {m:abs(-12)=12=2*6}. The points 2 and {m:-6} are the two ends of a diameter.</p>
+    </div>
+    <figure class="figure-lg">{fig:further-loci-transformations-apollonius}<figcaption>The circle {m:abs(z-6)=2abs(z)}, with centre {m:-2} and radius 4. The dots {m:q} and {m:p} are the fixed points 0 and 6, and the circle meets the real axis at {m:-6} and 2.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a circle on the imaginary axis</h3>
+      <p>Find the locus {m:abs(z-4i)=3abs(z)}.</p>
+      <ol class="steps">
+        <li>{m:x^2+(y-4)^2=9(x^2+y^2)}, so {m:x^2+y^2-8y+16=9x^2+9y^2}.</li>
+        <li>Collect: {m:8x^2+8y^2+8y=16}, so {m:x^2+y^2+y=2}.</li>
+        <li>{m:x^2+(y+frac(1, 2))^2=2+frac(1, 4)=frac(9, 4)}. The centre is {m:-frac(i, 2)} and the radius is {m:frac(3, 2)}.</li>
+      </ol>
+      <p>Check on the imaginary axis: {m:z=i} has {m:abs(i-4i)=3=3*1}, and {m:z=-2i} has {m:abs(-6i)=6=3*2}. The centre is halfway between {m:i} and {m:-2i}, at {m:-frac(i, 2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the diameter method</h3>
+      <p>Find the locus {m:abs(z+1)=2abs(z-2)}.</p>
+      <ol class="steps">
+        <li>The two fixed points are on the real axis, so find the points {m:z=x} of the real axis that obey the rule: {m:abs(x+1)=2abs(x-2)}.</li>
+        <li>{m:x+1=2(x-2)} gives {m:x=5}, and {m:x+1=-2(x-2)} gives {m:3x=3}, so {m:x=1}.</li>
+        <li>The circle has a diameter from 1 to 5, so its centre is 3 and its radius is 2.</li>
+      </ol>
+      <p>Check with squaring: {m:(x+1)^2+y^2=4(x-2)^2+4y^2} gives {m:3x^2-18x+15+3y^2=0}, which is {m:(x-3)^2+y^2=4}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which side?</h3>
+      <p>On the Argand diagram, shade the region {m:abs(z-6)<2abs(z)}.</p>
+      <ol class="steps">
+        <li>The boundary is the circle {m:abs(z-6)=2abs(z)}, with centre {m:-2} and radius 4. It is dashed, because the inequality is strict.</li>
+        <li>Test the centre: {m:abs(-2-6)=8} and {m:2abs(-2)=4}, and 8 is not less than 4. So the inside of the circle is not in the region.</li>
+        <li>Test a point far out: {m:z=10} gives {m:abs(4)=4} and {m:2abs(10)=20}, and 4 is less than 20. So the region is the outside of the circle.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a semicircle</h3>
+      <p>Describe the locus {m:"arg"~frac(z-2, z+2)=frac(pi, 2)}.</p>
+      <ol class="steps">
+        <li>This is {m:"arg"~frac(z-p, z-q)=frac(pi, 2)} with {m:p=2} and {m:q=-2}. The angle at {m:z} is a right angle, so {m:z} is on the circle with diameter {m:p q}: {m:abs(z)=2}.</li>
+        <li>Test {m:z=2i}: {m:frac(2i-2, 2i+2)=frac(i-1, i+1)=i}, which has argument {m:frac(pi, 2)}. So the upper half is included.</li>
+        <li>Test {m:z=-2i}: {m:frac(-2i-2, -2i+2)=frac(-i-1, -i+1)=-i}, which has argument {m:-frac(pi, 2)}. So the lower half is not.</li>
+      </ol>
+      <p>The locus is the semicircle {m:abs(z)=2} with {m:"Im"~z>0}, without its two end points {m:2} and {m:-2}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an arc</h3>
+      <p>Find the locus {m:"arg"~frac(z-2, z+2)=frac(pi, 4)}.</p>
+      <ol class="steps">
+        <li>The angle at {m:z} is {m:frac(pi, 4)}, so the angle at the centre is {m:frac(pi, 2)}. The centre sees {m:p=2} and {m:q=-2} at a right angle.</li>
+        <li>The centre is on the perpendicular bisector of {m:p q}, which is the imaginary axis. A right angle over a chord of length 4 puts it a distance 2 from the chord, so the centre is {m:2i}, and the radius is {m:sqrt(2^2+2^2)=2sqrt(2)}.</li>
+        <li>The angle is less than {m:frac(pi, 2)}, so {m:z} is on the larger arc, above the real axis.</li>
+      </ol>
+      <p>Check at {m:z=2sqrt(2)+2i}, which is on the circle: {m:"arg"~(z-2)=frac(3pi, 8)} and {m:"arg"~(z+2)=frac(pi, 8)}, and the difference is {m:frac(pi, 4)}.</p>
+    </div>
+    <figure class="figure-lg">{fig:further-loci-transformations-arc}<figcaption>The locus {m:"arg"~frac(z-2, z+2)=frac(pi, 4)}: the arc of the circle with centre {m:2i} and radius {m:2sqrt(2)} that lies above the real axis. The end points are {m:p=2} and {m:q=-2}.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the locus {m:abs(z-8)=3abs(z)}.</p>
+      <ol class="steps">
+        <li>{m:(x-8)^2+y^2=9(x^2+y^2)} gives {m:8x^2+16x+8y^2=64}, so {m:x^2+2x+y^2=8}.</li>
+        <li>Add the same number to both sides to complete the square in {m:x}. The number is <span class="blank" data-answers="1">___</span>. Then the right-hand side of {m:(x+1)^2+y^2=}<span class="blank" data-answers="9">___</span> is the radius squared.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(x+1)^2+y^2=9}: centre {m:-1}, radius 3. Check: {m:z=2} has {m:abs(2-8)=6=3*2}, and {m:z=-4} has {m:abs(-12)=12=3*4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two new loci in the {m:z}-plane</h2>
+    <div class="q" data-answers="9/2;4.5" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-12)=3abs(z)} is a circle of radius {m:r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Find the points of the real axis with {m:abs(x-12)=3abs(x)}.</li><li>{m:x-12=3x} and {m:x-12=-3x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the diameter, from {m:-6} to 3. The radius is half of it: {m:frac(9, 2)}.</li>
+        <li data-if="3/2;1.5">That is the distance of the centre from the origin. The radius is half of the diameter from {m:-6} to 3, which is {m:frac(9, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-12=3x} gives {m:x=-6}, and {m:x-12=-3x} gives {m:x=3}. The diameter is {m:3-(-6)=9}, so {m:r=frac(9, 2)}. The centre is {m:-frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="complex">
+      <p class="qtext">The locus {m:abs(z-15)=4abs(z)} is a circle. Find its centre. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Find the two points of the real axis that obey {m:abs(x-15)=4abs(x)}.</li><li>The centre is halfway between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The sign is wrong. The two points are {m:-5} and 3, and halfway between them is {m:frac(-5+3, 2)=-1}.</li>
+        <li data-if="-5">That is one end of the diameter, not its middle. The centre is halfway between {m:-5} and 3.</li>
+      </ul>
+      <div class="solution"><p>{m:x-15=4x} gives {m:x=-5}, and {m:x-15=-4x} gives {m:x=3}. The centre is {m:frac(-5+3, 2)=-1}, and the radius is 4.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-1)=2abs(z-4)} is a circle of radius {m:r}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>Find the points of the real axis with {m:abs(x-1)=2abs(x-4)}.</li><li>{m:x-1=2(x-4)} and {m:x-1=-2(x-4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the diameter, from 3 to 7. The radius is half of it: 2.</li>
+        <li data-if="5">That is the centre, halfway between 3 and 7. The radius is half of the distance between them: 2.</li>
+      </ul>
+      <div class="solution"><p>{m:x-1=2(x-4)} gives {m:x=7}, and {m:x-1=-2(x-4)} gives {m:3x=9}, so {m:x=3}. The diameter is 4, so {m:r=2}. The centre is 5.</p></div>
+    </div>
+    <div class="q" data-answers="-3i" data-mode="complex">
+      <p class="qtext">The locus {m:abs(z-9i)=2abs(z)} is a circle. Find its centre. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Find the two points of the imaginary axis, {m:z=i y}, that obey the rule.</li><li>{m:abs(y-9)=2abs(y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3i">The sign is wrong. The two points are {m:3i} and {m:-9i}, and halfway between them is {m:-3i}.</li>
+        <li data-if="-9i">That is one end of the diameter, not its middle. The centre is halfway between {m:3i} and {m:-9i}.</li>
+      </ul>
+      <div class="solution"><p>{m:y-9=2y} gives {m:y=-9}, and {m:y-9=-2y} gives {m:y=3}. The centre is {m:frac(3i+(-9i), 2)=-3i}, and the radius is 6.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The circle {m:abs(z-12)=3abs(z)} crosses the positive real axis at {m:x=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:z=x} on the real axis and solve {m:abs(x-12)=3abs(x)}.</li><li>There are two solutions. One is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">That is the other crossing, on the negative real axis. The positive one is 3.</li>
+        <li data-if="4">You divided 12 by 3. The rule is {m:x-12=-3x}, so {m:4x=12} and {m:x=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-12=-3x} gives {m:4x=12}, so {m:x=3}. (The other solution is {m:x=-6}.) Check: {m:abs(3-12)=9=3*3}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The locus {m:"arg"~frac(z-3, z+3)=frac(pi, 2)} is a semicircle of radius {m:r}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>The angle is a right angle, so the points 3 and {m:-3} are the ends of a diameter.</li><li>How long is that diameter?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the diameter, from {m:-3} to 3. The radius is half of it: 3.</li>
+      </ul>
+      <div class="solution"><p>The diameter runs from {m:-3} to 3, which is 6 long, so {m:r=3}. The centre is 0.</p></div>
+    </div>
+    <div class="q" data-answers="3sqrt(2);sqrt(18)" data-mode="value">
+      <p class="qtext">The locus {m:"arg"~frac(z-3, z+3)=frac(pi, 4)} is an arc of a circle of radius {m:r}. Find {m:r}. Type it like <span class="typed">3sqrt(2)</span>.</p>
+      <ol class="ladder"><li>The angle at the centre is {m:frac(pi, 2)}, so the triangle from the centre to the two points has a right angle.</li><li>Its two equal sides are the radius, and its third side is the chord, 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is half the chord. The radius is the equal side of a right-angled triangle whose hypotenuse is 6, so {m:r=frac(6, sqrt(2))=3sqrt(2)}.</li>
+        <li data-if="6">That is the length of the chord. The chord is the hypotenuse, and the radius is the shorter equal side: {m:r=3sqrt(2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2r^2=6^2=36}, so {m:r^2=18} and {m:r=3sqrt(2)}. The centre is {m:3i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which description fits the locus {m:"arg"~frac(z-p, z-q)=frac(pi, 2)}?</p>
+      <ul class="options">
+        <li data-correct>The semicircle on one side of the line through {m:p} and {m:q}, with {m:p q} as its diameter</li>
+        <li data-why="The perpendicular bisector is the locus where the two moduli are equal. Here it is the argument of the quotient that is fixed, which is a statement about an angle and gives an arc of a circle.">The straight line that is the perpendicular bisector of the two points</li>
+        <li data-why="Only half of the circle has this argument. On the other half the angle comes out as minus a right angle, so the argument is negative and those points are not on the locus.">The whole circle that has the two points as the ends of a diameter</li>
+      </ul>
+      <ol class="ladder"><li>Think of the angle at {m:z} in the circle theorem.</li><li>Which half of the circle gives a positive argument?</li></ol>
+      <div class="solution"><p>The angle at {m:z} is a right angle, so {m:z} is on the circle with diameter {m:p q}, on the side where the argument is positive.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The map {m:w=z^2}</h2>
+    <p>Squaring is the simplest map that is not a M&ouml;bius map. In exponential form, {m:z=r e^(i theta)} gives {m:w=r^2 e^(2i theta)}: the modulus is squared and the argument is doubled. In Cartesian form, {m:(x+i y)^2=(x^2-y^2)+2x y i}, so {m:u=x^2-y^2} and {m:v=2x y}.</p>
+    <p>Two different numbers, {m:z} and {m:-z}, have the same square, so the map is two-to-one. A circle {m:abs(z)=r} goes to the circle {m:abs(w)=r^2}, and is traced twice. A half-line {m:"arg"~z=theta} goes to the half-line {m:"arg"~w=2theta}, with the angle brought back to the range {m:-pi<theta<=pi} if needed. A quarter of the plane becomes a half of it.</p>
+    <p>Lines that miss the origin go to curves. For {m:"Re"~z=h}, put {m:x=h}: {m:u=h^2-y^2} and {m:v=2h y}, so {m:y=frac(v, 2h)} and {m:u=h^2-frac(v^2, 4h^2)}. This is a parabola opening to the left, with its vertex at {m:u=h^2}. For {m:"Im"~z=g}, put {m:y=g}: {m:u=x^2-g^2} and {m:v=2g x}, so {m:u=frac(v^2, 4g^2)-g^2}, a parabola opening to the right with its vertex at {m:u=-g^2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> under {m:w=z^2}, {m:abs(w)=abs(z)^2} and {m:"arg"~w=2"arg"~z}, and {m:u=x^2-y^2}, {m:v=2x y}. The circle {m:abs(z)=r} goes to {m:abs(w)=r^2}. The half-line {m:"arg"~z=theta} goes to {m:"arg"~w=2theta}. The line {m:"Re"~z=h} goes to the parabola {m:u=h^2-frac(v^2, 4h^2)}, and the line {m:"Im"~z=g} to {m:u=frac(v^2, 4g^2)-g^2}. Every {m:w} not equal to 0 has two square roots, {m:z} and {m:-z}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the image of a point</h3>
+      <p>Find {m:w} when {m:z=3+4i}.</p>
+      <ol class="steps">
+        <li>{m:(3+4i)^2=9+24i+16i^2=9-16+24i=-7+24i}.</li>
+        <li>Check the modulus: {m:abs(z)=5} and {m:abs(w)=sqrt(49+576)=25=5^2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the exponential form</h3>
+      <p>Find {m:w} when {m:z=2e^(i frac(2pi, 3))}, with {m:-pi<theta<=pi}.</p>
+      <ol class="steps">
+        <li>{m:w=2^2 e^(i frac(4pi, 3))=4e^(i frac(4pi, 3))}.</li>
+        <li>The angle {m:frac(4pi, 3)} is bigger than {m:pi}. Take away a whole turn: {m:frac(4pi, 3)-2pi=-frac(2pi, 3)}.</li>
+        <li>{m:w=4e^(-i frac(2pi, 3))}, with modulus 4 and argument {m:-frac(2pi, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: circles and half-lines</h3>
+      <p>Find the images of {m:abs(z)=3} and of {m:"arg"~z=frac(pi, 6)}.</p>
+      <ol class="steps">
+        <li>{m:abs(w)=3^2=9}, so the circle goes to {m:abs(w)=9}.</li>
+        <li>{m:"arg"~w=2*frac(pi, 6)=frac(pi, 3)}, so the half-line goes to {m:"arg"~w=frac(pi, 3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a vertical line</h3>
+      <p>Find the image of the line {m:"Re"~z=2}.</p>
+      <ol class="steps">
+        <li>{m:z=2+i y}, so {m:w=(2+i y)^2=4-y^2+4y i}, which gives {m:u=4-y^2} and {m:v=4y}.</li>
+        <li>{m:y=frac(v, 4)}, so {m:u=4-frac(v^2, 16)}.</li>
+        <li>The image is a parabola opening to the left with its vertex at {m:u=4}. Check: {m:z=2+4i} goes to {m:4-16+16i=-12+16i}, and {m:4-frac(256, 16)=-12}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:further-loci-transformations-square}<figcaption>The line {m:"Re"~z=2}, and its image under {m:w=z^2}, the parabola {m:u=4-frac(v^2, 16)}. The point {m:P(2, 2)} goes to {m:P'(0, 8)}. Both are drawn on one set of axes.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a horizontal line</h3>
+      <p>Find the image of the line {m:"Im"~z=1}.</p>
+      <ol class="steps">
+        <li>{m:z=x+i}, so {m:w=x^2-1+2x i}, which gives {m:u=x^2-1} and {m:v=2x}.</li>
+        <li>{m:x=frac(v, 2)}, so {m:u=frac(v^2, 4)-1}.</li>
+        <li>The image is a parabola opening to the right with its vertex at {m:u=-1}. Check: {m:z=3+i} goes to {m:8+6i}, and {m:frac(36, 4)-1=8}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a region</h3>
+      <p>The region is {m:1<=abs(z)<=2} with {m:0<="arg"~z<=frac(pi, 3)}. Describe its image.</p>
+      <ol class="steps">
+        <li>The moduli are squared: {m:1<=abs(w)<=4}.</li>
+        <li>The arguments are doubled: {m:0<="arg"~w<=frac(2pi, 3)}.</li>
+        <li>The image is a part of a ring, a sector with a hole, twice as wide as the original.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: square roots</h3>
+      <p>Find the numbers {m:z} with {m:z^2=-3+4i}.</p>
+      <ol class="steps">
+        <li>{m:x^2-y^2=-3} and {m:2x y=4}, so {m:y=frac(2, x)}.</li>
+        <li>{m:x^2-frac(4, x^2)=-3} gives {m:x^4+3x^2-4=0}, so {m:(x^2+4)(x^2-1)=0} and {m:x=plusminus 1}.</li>
+        <li>{m:x=1} gives {m:y=2}, and {m:x=-1} gives {m:y=-2}. So {m:z=1+2i} or {m:z=-1-2i}. Check: {m:(1+2i)^2=1+4i-4=-3+4i}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the image of the line {m:"Re"~z=3} under {m:w=z^2}.</p>
+      <ol class="steps">
+        <li>{m:z=3+i y} gives {m:u=9-y^2} and {m:v=6y}, so {m:y=frac(v, 6)}.</li>
+        <li>{m:u=}<span class="blank" data-answers="9">___</span>{m:-frac(v^2, n)}, where {m:n=}<span class="blank" data-answers="36">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u=9-frac(v^2, 36)}, a parabola opening to the left with its vertex at {m:u=9}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the map {m:w=z^2}</h2>
+    <div class="q" data-answers="-5-12i" data-mode="complex">
+      <p class="qtext">The map is {m:w=z^2}. Find {m:w} when {m:z=2-3i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Expand {m:(2-3i)^2}.</li><li>{m:4-12i+9i^2}, and {m:i^2=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13-12i">You treated {m:i^2} as {m:+1}, so {m:9i^2} became {m:+9} and the real part came out as 13. It is {m:-9}, so the real part is {m:4-9=-5}.</li>
+        <li data-if="-5+12i">The sign of the middle term is lost. {m:2*2*(-3i)=-12i}, so the imaginary part is {m:-12}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-3i)^2=4-12i+9i^2=4-9-12i=-5-12i}. Check: {m:abs(w)=13=abs(z)^2=(sqrt(13))^2}.</p></div>
+    </div>
+    <div class="q" data-answers="49" data-mode="value">
+      <p class="qtext">The circle {m:abs(z)=7} is mapped by {m:w=z^2} to the circle {m:abs(w)=r}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>The modulus is squared.</li><li>{m:abs(w)=abs(z)^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">The radius is unchanged here. The map squares the modulus, so {m:r=7^2=49}.</li>
+        <li data-if="14">You doubled it, as for the argument. The modulus is squared: {m:7^2=49}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(w)=abs(z)^2=7^2=49}.</p></div>
+    </div>
+    <div class="q" data-answers="-pi/2" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The half-line {m:"arg"~z=frac(3pi, 4)} is mapped by {m:w=z^2} to the half-line {m:"arg"~w=theta}, with {m:-pi<theta<=pi}. Find {m:theta}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>The argument is doubled.</li><li>{m:2*frac(3pi, 4)=frac(3pi, 2)}, which is outside the range. Take away a whole turn.</li></ol>
+      <ul class="wrong">
+        <li data-if="3pi/2">That is the doubled angle, not reduced. It is bigger than {m:pi}, so take away {m:2pi}: {m:frac(3pi, 2)-2pi=-frac(pi, 2)}.</li>
+        <li data-if="3pi/8">You halved the angle. The map squares {m:z}, so the argument is doubled, and then reduced to the range.</li>
+      </ul>
+      <div class="solution"><p>{m:2*frac(3pi, 4)=frac(3pi, 2)}, and {m:frac(3pi, 2)-2pi=-frac(pi, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">The line {m:"Re"~z=5} is mapped by {m:w=z^2} to a parabola that opens to the left. Its vertex is the point {m:u=k} on the real axis. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The vertex is at {m:v=0}, which is {m:y=0}.</li><li>Put {m:z=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is where the line meets the real axis, {m:z=5}. The vertex is its image: {m:5^2=25}.</li>
+        <li data-if="10">You doubled it. The vertex is the square of the point {m:z=5}: {m:25}.</li>
+      </ul>
+      <div class="solution"><p>The vertex is the image of {m:z=5}, which is {m:5^2=25}. In full, {m:u=25-frac(v^2, 100)}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">The line {m:"Im"~z=3} is mapped by {m:w=z^2} to the parabola {m:u=frac(v^2, n)-9}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:z=x+3i}. Then {m:u=x^2-9} and {m:v=6x}.</li><li>{m:x=frac(v, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You used {m:4g=12}. The number is {m:4g^2=4*9=36}, from {m:x=frac(v, 6)} and {m:x^2=frac(v^2, 36)}.</li>
+        <li data-if="18">You used {m:2g^2=18}. The number is {m:4g^2=36}, because {m:v=2g x=6x}, so {m:x^2=frac(v^2, 36)}.</li>
+      </ul>
+      <div class="solution"><p>{m:v=6x} gives {m:x^2=frac(v^2, 36)}, so {m:u=x^2-9=frac(v^2, 36)-9} and {m:n=36}.</p></div>
+    </div>
+    <div class="q" data-answers="3+i" data-mode="complex">
+      <p class="qtext">The number {m:z} has a positive real part, and {m:z^2=8+6i}. Find {m:z}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write {m:z=x+i y}: {m:x^2-y^2=8} and {m:2x y=6}.</li><li>Try whole numbers: {m:x y=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3-i">That is the other square root, with a negative real part. The question asks for the one with a positive real part.</li>
+        <li data-if="4+3i">That is {m:z^2} halved. A square root is not found by halving: {m:(3+i)^2=9+6i-1=8+6i}.</li>
+      </ul>
+      <div class="solution"><p>{m:x y=3} and {m:x^2-y^2=8} give {m:x=3} and {m:y=1}. Check: {m:(3+i)^2=9+6i+i^2=8+6i}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The region {m:0<="arg"~z<=frac(pi, 2)}, the first quarter of the plane, is mapped by {m:w=z^2}. What is the image?</p>
+      <ul class="options">
+        <li data-correct>The upper half of the plane, with {m:"Im"~w>=0}</li>
+        <li data-why="The argument is doubled, so the range from zero to a right angle becomes the range from zero to a half turn. That fills the upper half-plane, and so it is bigger than one quarter.">The first quarter again, because squaring keeps the angle</li>
+        <li data-why="Only half of the angles are covered: arguments from zero to pi. The other half, below the real axis, is the image of the second and fourth quarters, which are not in this region.">The whole plane, because squaring covers every point</li>
+      </ul>
+      <ol class="ladder"><li>The argument is doubled.</li><li>Arguments from 0 to {m:frac(pi, 2)} become arguments from 0 to what?</li></ol>
+      <div class="solution"><p>{m:0<="arg"~z<=frac(pi, 2)} becomes {m:0<="arg"~w<=pi}, which is the upper half-plane, including the real axis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The map is {m:w=a z+b}, with {m:a} not 0. Show that it sends the circle {m:abs(z-p)=r} to the circle {m:abs(w-(a p+b))=abs(a)r}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Make {m:z} the subject.</li><li>Write {m:z-p} in terms of {m:w}, as a single fraction.</li></ol>
+      <div class="solution">
+        <p>{m:z=frac(w-b, a)}, so {m:z-p=frac(w-b-a p, a)=frac(w-(a p+b), a)}. Taking moduli, {m:abs(z-p)=frac(abs(w-(a p+b)), abs(a))=r}, so {m:abs(w-(a p+b))=abs(a)r}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:z=frac(w-b, a)}</li><li><b>M1</b> for {m:z-p=frac(w-(a p+b), a)}</li><li><b>A1</b> for taking moduli to reach {m:abs(w-(a p+b))=abs(a)r}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The number {m:h} is real and not 0. Show that the map {m:w=frac(1, z)} sends the line {m:"Re"~z=h} to the circle with centre {m:frac(1, 2h)} and radius {m:frac(1, 2abs(h))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:z=frac(1, w)=frac(u-i v, u^2+v^2)}.</li><li>Put the real part equal to {m:h}, multiply out and complete the square in {m:u}.</li></ol>
+      <div class="solution">
+        <p>{m:x=frac(u, u^2+v^2)=h}, so {m:u=h(u^2+v^2)}, which is {m:u^2-frac(u, h)+v^2=0}. Completing the square, {m:(u-frac(1, 2h))^2+v^2=frac(1, 4h^2)}, a circle with centre {m:frac(1, 2h)} and radius {m:frac(1, 2abs(h))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=frac(u, u^2+v^2)}</li><li><b>M1</b> for equating to {m:h} and reaching {m:u^2+v^2-frac(u, h)=0}</li><li><b>M1</b> for completing the square</li><li><b>A1</b> for the centre {m:frac(1, 2h)} and the radius {m:frac(1, 2abs(h))}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The map is {m:w=frac(z-1, z+1)}. The point {m:z} is on the circle {m:abs(z)=1}, so {m:z=e^(i theta)} with {m:theta} not equal to {m:pi}. Show that {m:w=i tan(frac(theta, 2))}, and say what this tells you about the image. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take {m:e^(i frac(theta, 2))} out of the numerator and out of the denominator.</li><li>{m:e^(i phi)-e^(-i phi)=2i sin phi} and {m:e^(i phi)+e^(-i phi)=2cos phi}.</li></ol>
+      <div class="solution">
+        <p>{m:e^(i theta)-1=e^(i frac(theta, 2))(e^(i frac(theta, 2))-e^(-i frac(theta, 2)))=e^(i frac(theta, 2))*2i sin(frac(theta, 2))}, and {m:e^(i theta)+1=e^(i frac(theta, 2))*2cos(frac(theta, 2))}. Dividing, {m:w=i tan(frac(theta, 2))}. This is purely imaginary, so the image is on the imaginary axis.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:z=e^(i theta)}</li><li><b>M1</b> for taking out the factor {m:e^(i frac(theta, 2))}</li><li><b>A1</b> for {m:2i sin(frac(theta, 2))} and {m:2cos(frac(theta, 2))}</li><li><b>A1</b> for {m:w=i tan(frac(theta, 2))} and the conclusion</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The number {m:h} is real and not 0. Show that the map {m:w=z^2} sends the line {m:"Re"~z=h} to the parabola {m:u=h^2-frac(v^2, 4h^2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:z=h+i y} and expand {m:z^2}.</li><li>Use {m:v} to eliminate {m:y}.</li></ol>
+      <div class="solution">
+        <p>{m:(h+i y)^2=h^2-y^2+2h y i}, so {m:u=h^2-y^2} and {m:v=2h y}. Then {m:y=frac(v, 2h)}, and {m:u=h^2-frac(v^2, 4h^2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:u=h^2-y^2} and {m:v=2h y}</li><li><b>M1</b> for {m:y=frac(v, 2h)}</li><li><b>A1</b> for {m:u=h^2-frac(v^2, 4h^2)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the image back to the original</h2>
+    <p>So far you started with a locus and a map and found the image. You can also start with the image, or with where two points go, and work back to the map or to the original locus. The same tools do the job, read the other way round, and {m:z=frac(w-b, a)} or {m:z=frac(1, w)} is often the first step.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the map and the locus to the image: {m:w=2i z} sends the circle {m:abs(z+2i)=3} to the circle {m:abs(w-4)=6}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the image to the original: the circle {m:abs(w-4)=6} has centre 4 and radius 6. Dividing by {m:2i} gives centre {m:frac(4, 2i)=-2i} and radius 3, which is the circle {m:abs(z+2i)=3}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the map from two images</h3>
+      <p>The map {m:w=a z+b} sends {m:z=1} to {m:w=3} and {m:z=i} to {m:w=i}. Find {m:a} and {m:b}.</p>
+      <ol class="steps">
+        <li>{m:a+b=3} and {m:a i+b=i}. Subtract: {m:a(1-i)=3-i}.</li>
+        <li>{m:a=frac(3-i, 1-i)=frac((3-i)(1+i), 2)=frac(4+2i, 2)=2+i}.</li>
+        <li>{m:b=3-a=1-i}. Check: {m:(2+i)i+1-i=2i-1+1-i=i}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the original circle</h3>
+      <p>The map {m:w=2i z} sends a circle to {m:abs(w-4)=6}. Find the circle.</p>
+      <ol class="steps">
+        <li>{m:z=frac(w, 2i)=-frac(i w, 2)}, so {m:z+2i=-frac(i, 2)(w-4)}.</li>
+        <li>{m:abs(z+2i)=frac(1, 2)abs(w-4)=3}.</li>
+        <li>The original circle is {m:abs(z+2i)=3}. Check: the centre {m:-2i} goes to {m:2i(-2i)=4}, and the radius 3 is doubled to 6.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the original of a line</h3>
+      <p>The map {m:w=frac(1, z)} sends a circle to the line {m:u=frac(1, 4)}. Find the circle.</p>
+      <ol class="steps">
+        <li>{m:u=frac(x, x^2+y^2)}, so {m:frac(x, x^2+y^2)=frac(1, 4)}, which is {m:x^2+y^2=4x}.</li>
+        <li>{m:(x-2)^2+y^2=4}, the circle with centre 2 and radius 2.</li>
+        <li>Check: it passes through the origin, as a circle must if its image is a line. The far point {m:z=4} goes to {m:frac(1, 4)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the original of a circle</h3>
+      <p>The map is {m:w=frac(z-1, z+1)}. Find the locus of {m:z} that goes to {m:abs(w)=2}.</p>
+      <ol class="steps">
+        <li>{m:abs(w)=frac(abs(z-1), abs(z+1))=2}, so {m:abs(z-1)=2abs(z+1)}.</li>
+        <li>On the real axis, {m:x-1=2(x+1)} gives {m:x=-3}, and {m:x-1=-2(x+1)} gives {m:3x=-1}, so {m:x=-frac(1, 3)}.</li>
+        <li>These are the ends of a diameter, so the locus is the circle with centre {m:-frac(5, 3)} and radius {m:frac(4, 3)}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1+2i" data-mode="complex">
+      <p class="qtext">The map {m:w=a z+b} sends {m:z=0} to {m:1+i} and {m:z=1} to {m:2+3i}. Find {m:a}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>{m:z=0} gives {m:w=b}, so {m:b=1+i}.</li><li>{m:z=1} gives {m:w=a+b}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2+3i">That is {m:a+b}, the image of 1. Take away {m:b=1+i} to find {m:a}.</li>
+        <li data-if="-1-2i">The subtraction is the wrong way round. {m:a=(a+b)-b=(2+3i)-(1+i)=1+2i}.</li>
+      </ul>
+      <div class="solution"><p>{m:b=1+i} and {m:a+b=2+3i}, so {m:a=(2+3i)-(1+i)=1+2i}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The map {m:w=(3-4i)z+2} sends the circle {m:abs(z-1)=r} to a circle of radius 15. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>The radius is multiplied by {m:abs(3-4i)}.</li><li>{m:abs(3-4i)=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="75">You multiplied by 5 instead of dividing. The image radius is {m:5r=15}, so {m:r=3}.</li>
+        <li data-if="15">You used the image radius as it stands. The map multiplies the radius by 5, so the original is {m:frac(15, 5)=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(3-4i)=5}, so {m:5r=15} and {m:r=3}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The map {m:w=frac(1, z)} sends a circle through the origin to the line {m:u=frac(1, 10)}. The circle has radius {m:r}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>{m:u=frac(x, x^2+y^2)=frac(1, 10)}.</li><li>So {m:x^2+y^2=10x}. Complete the square.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the diameter, from the origin to {m:z=10}. The radius is half of it: 5.</li>
+        <li data-if="1/10;0.1">That is the line, not the circle. The circle is {m:(x-5)^2+y^2=25}, with radius 5.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+y^2=10x} gives {m:(x-5)^2+y^2=25}, so {m:r=5}. The centre is 5.</p></div>
+    </div>
+    <div class="q" data-answers="3/4;0.75" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(z-1, z+1)}. The numbers {m:z} that go to the circle {m:abs(w)=3} form a circle of radius {m:r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:abs(z-1)=3abs(z+1)}.</li><li>Find the two points of the real axis that obey it.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/4;1.25">That is the distance of the centre from the origin. The points on the real axis are {m:-2} and {m:-frac(1, 2)}, so the radius is half of the distance between them: {m:frac(3, 4)}.</li>
+        <li data-if="3">That is the radius of {m:abs(w)=3}. The original circle is a different one: its diameter is from {m:-2} to {m:-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-1=3(x+1)} gives {m:x=-2}, and {m:x-1=-3(x+1)} gives {m:4x=-2}, so {m:x=-frac(1, 2)}. The diameter is {m:frac(3, 2)}, so {m:r=frac(3, 4)}. The centre is {m:-frac(5, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2;1.5" data-mode="value">
+      <p class="qtext">The map {m:w=2i z} sends the line {m:"Re"~z=h} to the line {m:"Im"~w=3}. Find {m:h}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Write {m:z=h+i y} and work out the imaginary part of {m:2i z}.</li><li>{m:2i(h+i y)=2h i-2y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You used the image line as it stands. The imaginary part of {m:w} is {m:2h}, not {m:h}, so {m:2h=3}.</li>
+        <li data-if="6">You multiplied by 2 instead of dividing. {m:"Im"~w=2h=3} gives {m:h=frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:w=2i(h+i y)=-2y+2h i}, so {m:"Im"~w=2h}. Then {m:2h=3} and {m:h=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Under {m:w=z^2}, which half-lines {m:"arg"~z=theta} go to the half-line {m:"arg"~w=frac(pi, 2)}?</p>
+      <ul class="options">
+        <li data-correct>{m:theta=frac(pi, 4)} and {m:theta=-frac(3pi, 4)}</li>
+        <li data-why="The map is two-to-one, so a half-line in the image has two original half-lines. Doubling pi over 4 gives pi over 2, but the opposite half-line also doubles to the same direction.">{m:theta=frac(pi, 4)} on its own</li>
+        <li data-why="Doubling an argument of pi over 2 gives pi, which is the negative real axis, and doubling minus pi over 2 gives minus pi, which is the same direction. Neither is the positive imaginary axis.">{m:theta=frac(pi, 2)} and {m:theta=-frac(pi, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Half of {m:frac(pi, 2)} is {m:frac(pi, 4)}.</li><li>Squaring {m:-z} gives the same number as squaring {m:z}, and {m:-z} has an argument {m:pi} away.</li></ol>
+      <div class="solution"><p>{m:2*frac(pi, 4)=frac(pi, 2)}, and {m:2*(-frac(3pi, 4))=-frac(3pi, 2)}, which is {m:frac(pi, 2)} after adding a whole turn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> The map is {m:w=2z+3}. The centre 1 of the circle {m:abs(z-1)=2} goes to {m:2*1+3=5}, so the image is {m:abs(w-5)=2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The map doubles every length, so the radius is also doubled: the image is {m:abs(w-5)=4}</li>
+        <li data-why="The centre is right. The map doubles the number 1 and then adds 3, which is 5, so the centre of the image is at 5. The slip is in the radius, which Ana left alone.">The centre should be {m:2*1-3=-1}, because a shift is taken away</li>
+        <li data-why="A shift moves every point, but the map also multiplies by 2 first, so the centre is two times its old position plus three. Adding 3 to 1 alone ignores the stretch.">The centre should be {m:1+3=4}, because the map only shifts the circle</li>
+      </ul>
+      <ol class="ladder"><li>Every length is multiplied by {m:abs(2)=2}.</li><li>A radius is a length.</li></ol>
+      <div class="solution"><p>The radius becomes {m:2*2=4}, so the image is {m:abs(w-5)=4}. Check: {m:z=3} is on the circle and goes to {m:9}, and {m:abs(9-5)=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> Under {m:w=frac(1, z)}, the line {m:x=2} is a straight line, and the map takes straight lines to straight lines. So the image is a straight line. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A straight line that misses the origin goes to a circle through the origin, here with centre {m:frac(1, 4)} and radius {m:frac(1, 4)}</li>
+        <li data-why="The map does take every line through the origin to a line through the origin, but the line x equal to 2 misses the origin, so it does not follow the same rule. The slip is the general claim.">The line {m:x=2} passes through the origin, so its image must be a line too</li>
+        <li data-why="The map does not turn lines into bigger circles with centres far away. The point z equal to 2 goes to one half, which is close to the origin, and the whole image is a small circle.">The image is a circle with a large radius, because the line extends without limit</li>
+      </ul>
+      <ol class="ladder"><li>Work out the images of {m:z=2} and of {m:z=2+2i}.</li><li>Do they lie on a line with the image of the point far away?</li></ol>
+      <div class="solution"><p>{m:frac(u, u^2+v^2)=2} gives {m:(u-frac(1, 4))^2+v^2=frac(1, 16)}. Check: {m:z=2} goes to {m:frac(1, 2)}, which is on this circle, since {m:abs(frac(1, 2)-frac(1, 4))=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> {m:abs(z-6)=2abs(z)} is a rule about two distances, like a perpendicular bisector, so it is a straight line. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The two distances are not equal, because of the factor 2, so it is a circle with centre {m:-2} and radius 4</li>
+        <li data-why="The midpoint of 0 and 6 is 3, but that would be the centre of a circle only if the two distances were equal, which gives a line. With the factor 2 the circle is centred elsewhere.">It is a circle with centre 3 and radius 3, because 3 is halfway between 0 and 6</li>
+        <li data-why="The perpendicular bisector of 0 and 6 is the vertical line through 3, and a point there is the same distance from both, so abs z equals abs of z minus 6. That is not true for this rule.">It is the line {m:"Re"~z=3}, but Cleo drew it in the wrong place</li>
+      </ul>
+      <ol class="ladder"><li>The line {m:abs(z-6)=abs(z)} is the perpendicular bisector.</li><li>What happens when one side has a factor 2?</li></ol>
+      <div class="solution"><p>{m:(x-6)^2+y^2=4(x^2+y^2)} gives {m:(x+2)^2+y^2=16}. Check: {m:z=2} has {m:abs(2-6)=4=2*2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> Under {m:w=z^2}, the half-line {m:"arg"~z=frac(pi, 3)} goes to {m:"arg"~w=frac(pi, 6)}, because a square root is half. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Squaring doubles the argument, so the image is {m:"arg"~w=frac(2pi, 3)}</li>
+        <li data-why="The argument is doubled when a number is squared, and halved only when a square root is taken. Dan applied the rule for the inverse. The new argument is bigger than pi over 3, not smaller.">The argument is unchanged, so the image is {m:"arg"~w=frac(pi, 3)}</li>
+        <li data-why="Tripling is what happens when a number is cubed. Squaring multiplies the argument by two, so pi over 3 becomes two pi over 3, which is below pi and needs no more adjustment.">Squaring triples the argument, so the image is {m:"arg"~w=pi}</li>
+      </ul>
+      <ol class="ladder"><li>{m:z=r e^(i theta)} gives {m:z^2=r^2 e^(2i theta)}.</li><li>Does the argument go up or down?</li></ol>
+      <div class="solution"><p>{m:z=r e^(i frac(pi, 3))} gives {m:z^2=r^2 e^(i frac(2pi, 3))}. Check: {m:z=1+sqrt(3)i} goes to {m:1-3+2sqrt(3)i=-2+2sqrt(3)i}, which has argument {m:frac(2pi, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:frac(1, 1+i)=1-i}, because the reciprocal of a complex number is its conjugate. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The conjugate must be divided by {m:abs(1+i)^2=2}, so the reciprocal is {m:frac(1-i, 2)}</li>
+        <li data-why="The reciprocal of a complex number has the conjugate as its direction, but the length is also turned upside down. The sign of the imaginary part is already right in the answer given.">The sign of the imaginary part is wrong, and the reciprocal is {m:1+i}</li>
+        <li data-why="A complex number times its reciprocal must be 1. Multiplying 1 plus i by minus 1 minus i gives minus 1 plus a different term, which is not 1, so that is not the reciprocal either.">The reciprocal is the negative of the conjugate, which is {m:-1+i}</li>
+      </ul>
+      <ol class="ladder"><li>Multiply {m:1+i} by Eve&rsquo;s answer {m:1-i}.</li><li>Is the product 1?</li></ol>
+      <div class="solution"><p>{m:(1+i)(1-i)=1+1=2}, not 1. So {m:frac(1, 1+i)=frac(1-i, 2)}, and {m:(1+i)*frac(1-i, 2)=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="1+3i" data-mode="complex">
+      <p class="qtext">The map is {m:w=3i z-2}. Find {m:w} when {m:z=1-i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Multiply {m:3i(1-i)} first.</li><li>{m:3i-3i^2}, and {m:i^2=-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5+3i">You treated {m:i^2} as {m:+1}, so {m:-3i^2} became {m:-3}. It is {m:+3}, so the product is {m:3+3i} and {m:w=1+3i}.</li>
+        <li data-if="3+3i">You left out the shift {m:-2}. The product is {m:3+3i}, and {m:w=3+3i-2=1+3i}.</li>
+      </ul>
+      <div class="solution"><p>{m:3i(1-i)=3i-3i^2=3+3i}, so {m:w=3+3i-2=1+3i}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2;0.5" data-mode="value">
+      <p class="qtext">The line {m:y=-1} is mapped by {m:w=frac(1, z)} to a circle of radius {m:r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y=frac(-v, u^2+v^2)=-1}, so {m:v=u^2+v^2}.</li><li>Complete the square in {m:v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the diameter, from the origin to {m:z=-i}, which goes to {m:i}. The radius is half of it: {m:frac(1, 2)}.</li>
+        <li data-if="2">You turned the radius upside down. {m:u^2+(v-frac(1, 2))^2=frac(1, 4)} has radius {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2+v^2-v=0} gives {m:u^2+(v-frac(1, 2))^2=frac(1, 4)}, so {m:r=frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="7/4;1.75" data-mode="value">
+      <p class="qtext">The map is {m:w=frac(3z-2, z+1)}. Find {m:w} when {m:z=3}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The numerator is {m:3*3-2}.</li><li>The denominator is {m:3+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/2;3.5">You used {m:z-1} in the denominator. The denominator is {m:z+1=4}, so {m:w=frac(7, 4)}.</li>
+        <li data-if="4/7">You turned the fraction upside down. The numerator is {m:7} and the denominator is {m:4}.</li>
+      </ul>
+      <div class="solution"><p>{m:w=frac(9-2, 3+1)=frac(7, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2;1.5" data-mode="value">
+      <p class="qtext">The locus {m:abs(z-2)=3abs(z+2)} is a circle of radius {m:r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Find the points of the real axis with {m:abs(x-2)=3abs(x+2)}.</li><li>{m:x-2=3(x+2)} and {m:x-2=-3(x+2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the diameter, from {m:-4} to {m:-1}. The radius is half of it: {m:frac(3, 2)}.</li>
+        <li data-if="5/2;2.5">That is the distance of the centre from the origin. The radius is half of the diameter: {m:frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x-2=3(x+2)} gives {m:x=-4}, and {m:x-2=-3(x+2)} gives {m:4x=-4}, so {m:x=-1}. The diameter is 3, so {m:r=frac(3, 2)}. The centre is {m:-frac(5, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-3-4i" data-mode="complex">
+      <p class="qtext">The map is {m:w=z^2}. Find {m:w} when {m:z=1-2i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Expand {m:(1-2i)^2}.</li><li>{m:1-4i+4i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5-4i">You treated {m:i^2} as {m:+1}. It is {m:-1}, so {m:4i^2=-4} and the real part is {m:1-4=-3}.</li>
+        <li data-if="-3+4i">The sign of the middle term is lost. {m:2*1*(-2i)=-4i}.</li>
+      </ul>
+      <div class="solution"><p>{m:(1-2i)^2=1-4i+4i^2=1-4-4i=-3-4i}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/2" data-mode="modarg" data-asks="argument">
+      <p class="qtext">The map is {m:w=z^2}. The number {m:z=-2-2i} goes to {m:w}. Find {m:"arg"~w}, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>{m:"arg"~z=-frac(3pi, 4)}, because {m:-2-2i} is in the third quarter.</li><li>Double it, then bring it into the range.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3pi/2">That is the doubled angle, not reduced. It is below {m:-pi}, so add {m:2pi}: {m:-frac(3pi, 2)+2pi=frac(pi, 2)}.</li>
+        <li data-if="-3pi/8">You halved the angle. The map squares {m:z}, so the argument is doubled.</li>
+      </ul>
+      <div class="solution"><p>{m:2*(-frac(3pi, 4))=-frac(3pi, 2)}, and {m:-frac(3pi, 2)+2pi=frac(pi, 2)}. Check: {m:(-2-2i)^2=4+8i+4i^2=8i}, which has argument {m:frac(pi, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/2;0.5" data-mode="value">
+      <p class="qtext">The map is {m:w=5+frac(3, z)}. The circle {m:abs(z)=6} goes to a circle of radius {m:r}. Find {m:r}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:w-5=frac(3, z)}.</li><li>Take the modulus of both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You turned the radius upside down. {m:abs(w-5)=frac(3, abs(z))=frac(3, 6)=frac(1, 2)}.</li>
+        <li data-if="18">You multiplied by 3 and by 6. The map has {m:z} in the denominator, so {m:abs(w-5)=frac(3, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(w-5)=frac(3, abs(z))=frac(3, 6)=frac(1, 2)}. The centre of the image is 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Under the map {m:w=frac(1, z)}, what is the image of the circle {m:abs(z)=1}?</p>
+      <ul class="options">
+        <li data-correct>The same circle, {m:abs(w)=1}</li>
+        <li data-why="The modulus one is its own reciprocal, so the image has modulus one, and it is not a line. A circle goes to a line only if it passes through the origin, which this one does not.">A straight line through the origin</li>
+        <li data-why="The modulus of the image is the reciprocal of one, which is one again. A radius of one half would need the original circle to have radius two.">The circle {m:abs(w)=frac(1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:abs(w)=frac(1, abs(z))}.</li><li>Put {m:abs(z)=1}.</li></ol>
+      <div class="solution"><p>{m:abs(w)=frac(1, 1)=1}. The circle is mapped onto itself, with each point {m:e^(i theta)} going to {m:e^(-i theta)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: reading a figure</h2>
+    <div class="q" data-answers="2-2i" data-mode="complex">
+      <p class="qtext">The figure shows a circle in the {m:z}-plane. It is mapped by {m:w=i z+3}. Find the centre of the image. Type it like <span class="typed">3-2i</span>.</p>
+      <figure class="figure qfig qfig-lg">{fig:further-loci-transformations-which-circle}</figure>
+      <ol class="ladder"><li>Read the centre of the circle from the figure.</li><li>Apply {m:w=i z+3} to it.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1-2i">You left out the shift. The centre {m:-2+i} goes to {m:i(-2+i)=-1-2i}, and adding 3 gives {m:2-2i}.</li>
+        <li data-if="4+2i">You read the centre as {m:2-i}, with both signs wrong. The centre is to the left of the vertical axis and above the horizontal axis, so it is {m:-2+i}.</li>
+      </ul>
+      <div class="solution"><p>The centre is {m:-2+i}. {m:i(-2+i)+3=-2i-1+3=2-2i}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The figure shows the image of the line {m:"Re"~z=h}, with {m:h>0}, under {m:w=z^2}. Find {m:h}. Type only the number.</p>
+      <figure class="figure qfig qfig-lg">{fig:further-loci-transformations-which-parabola}</figure>
+      <ol class="ladder"><li>The vertex of the parabola is the image of the point {m:z=h} on the real axis.</li><li>Read the vertex, then take a square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the vertex, {m:h^2}. The line is {m:"Re"~z=h}, and {m:h=sqrt(9)=3}.</li>
+        <li data-if="81">You squared the vertex instead of taking its square root. The vertex is {m:h^2=9}, so {m:h=3}.</li>
+      </ul>
+      <div class="solution"><p>The vertex is at {m:u=9}, which is {m:h^2}, so {m:h=3}. Check: {m:u=9-frac(v^2, 36)} meets {m:u=0} at {m:v=plusminus 18}, and {m:z=3+3i} goes to {m:9-9+18i=18i}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>A map from the {m:z}-plane to the {m:w}-plane is {m:w=(3+4i)z+5-10i}.</p>
+    <div class="q" data-answers="4-3i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the image of {m:z=1+i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Work out {m:(3+4i)(1+i)} first.</li><li>{m:3+3i+4i+4i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1+7i">You left out the shift {m:5-10i}. The product is {m:-1+7i}, and {m:w=-1+7i+5-10i=4-3i}.</li>
+        <li data-if="12-3i">You treated {m:i^2} as {m:+1}, so the product came out as {m:7+7i}. It is {m:-1+7i}, so {m:w=4-3i}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(3+4i)(1+i)=3+3i+4i+4i^2=-1+7i}, so {m:w=-1+7i+5-10i=4-3i}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(3+4i)(1+i)=-1+7i}</li><li><b>A1</b> for {m:w=4-3i}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The map multiplies every length by a factor {m:s}. Find {m:s}. Type only the number.</p>
+      <ol class="ladder"><li>The factor is the modulus of the multiplier.</li><li>{m:abs(3+4i)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is {m:abs(3+4i)^2}. The factor is the modulus itself: {m:sqrt(25)=5}.</li>
+        <li data-if="7">You added 3 and 4. The modulus is {m:sqrt(9+16)=5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:abs(3+4i)=sqrt(9+16)=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sqrt(3^2+4^2)}</li><li><b>A1</b> for {m:s=5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11-2i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The circle {m:abs(z-2)=4} is mapped to a circle by the map. Find the centre of the image. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The centre of the circle is 2.</li><li>Apply the map to it.</li></ol>
+      <ul class="wrong">
+        <li data-if="6+8i">You left out the shift. {m:(3+4i)*2=6+8i}, and adding {m:5-10i} gives {m:11-2i}.</li>
+        <li data-if="1+18i">You took the shift away, {m:6+8i-5+10i}. The map adds it: {m:6+8i+5-10i=11-2i}.</li>
+      </ul>
+      <div class="solution">
+        <p>The centre is 2. {m:(3+4i)*2+5-10i=6+8i+5-10i=11-2i}. The radius of the image is {m:5*4=20}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the centre of the circle, 2</li><li><b>M1</b> for {m:(3+4i)*2+5-10i}</li><li><b>A1</b> for {m:11-2i}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that the map leaves the number {m:z=frac(3, 2)+2i} unchanged. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:(3+4i)(frac(3, 2)+2i)}.</li><li>Add {m:5-10i} and compare with {m:z}.</li></ol>
+      <div class="solution">
+        <p>{m:(3+4i)(frac(3, 2)+2i)=frac(9, 2)+6i+6i+8i^2=-frac(7, 2)+12i}. Adding {m:5-10i} gives {m:frac(3, 2)+2i}, which is {m:z}.</p>
+        <ul class="markscheme"><li><b>M1</b> for expanding {m:(3+4i)(frac(3, 2)+2i)}</li><li><b>M1</b> for {m:-frac(7, 2)+12i} and adding {m:5-10i}</li><li><b>A1</b> for {m:frac(3, 2)+2i} and the conclusion</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>A map from the {m:z}-plane to the {m:w}-plane is {m:w=frac(1, z)}.</p>
+    <div class="q" data-answers="-2/5;-0.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the imaginary part of {m:w} when {m:z=1+2i}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:1-2i}.</li><li>{m:(1+2i)(1-2i)=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/5;0.4">The sign is lost. {m:frac(1, 1+2i)=frac(1-2i, 5)}, so the imaginary part is {m:-frac(2, 5)}.</li>
+        <li data-if="-2">You did not divide by 5. The conjugate {m:1-2i} must be divided by {m:abs(1+2i)^2=5}, which gives {m:-frac(2, 5)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 1+2i)=frac(1-2i, (1+2i)(1-2i))=frac(1-2i, 5)}, so the imaginary part is {m:-frac(2, 5)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying by the conjugate, with denominator 5</li><li><b>A1</b> for {m:-frac(2, 5)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1/6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The circle {m:abs(z-3)=3} passes through the origin. Its image is the line {m:u=k}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The circle is {m:x^2+y^2-6x=0}.</li><li>Put in {m:x^2+y^2=frac(1, u^2+v^2)} and {m:x=frac(u, u^2+v^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You turned the line upside down. {m:1-6u=0} gives {m:u=frac(1, 6)}; 6 is the far end of the circle before the map.</li>
+        <li data-if="1/3">That is the reciprocal of the centre, 3. The line comes from the far end of the circle, {m:z=6}, which goes to {m:frac(1, 6)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(x-3)^2+y^2=9} is {m:x^2+y^2-6x=0}. Then {m:frac(1, u^2+v^2)-frac(6u, u^2+v^2)=0}, so {m:1-6u=0} and {m:k=frac(1, 6)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^2+y^2-6x=0}</li><li><b>M1</b> for substituting {m:x} and {m:x^2+y^2} in terms of {m:u} and {m:v}</li><li><b>A1</b> for {m:k=frac(1, 6)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that the image of the line {m:"Re"~z=frac(1, 2)} is the circle {m:abs(w-1)=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:x=frac(u, u^2+v^2)}.</li><li>Put {m:x=frac(1, 2)}, multiply out and complete the square.</li></ol>
+      <div class="solution">
+        <p>{m:frac(u, u^2+v^2)=frac(1, 2)} gives {m:2u=u^2+v^2}, so {m:u^2-2u+v^2=0} and {m:(u-1)^2+v^2=1}. This is the circle {m:abs(w-1)=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=frac(u, u^2+v^2)}</li><li><b>M1</b> for {m:2u=u^2+v^2}</li><li><b>A1</b> for completing the square to {m:(u-1)^2+v^2=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-pi/4" data-mode="modarg" data-asks="argument" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The half-line {m:"arg"~z=frac(pi, 4)} goes to the half-line {m:"arg"~w=theta}, with {m:-pi<theta<=pi}. Find {m:theta}. Type it like <span class="typed">pi/4</span>.</p>
+      <ol class="ladder"><li>The argument of {m:frac(1, z)} is minus the argument of {m:z}.</li><li>Check the range.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4">The argument is unchanged here. It changes sign: {m:"arg"~frac(1, z)=-frac(pi, 4)}.</li>
+        <li data-if="3pi/4">That is {m:pi-frac(pi, 4)}, a reflection in the imaginary axis. The map reflects in the real axis, so the argument is {m:-frac(pi, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:"arg"~w=-"arg"~z=-frac(pi, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:"arg"~frac(1, z)=-"arg"~z}</li><li><b>A1</b> for {m:-frac(pi, 4)}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>The locus {m:L} is the set of numbers {m:z} with {m:abs(z+6)=2abs(z-3)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:L} is the circle {m:abs(z-6)=6}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Square both sides, with {m:z=x+i y}.</li><li>Collect and complete the square in {m:x}.</li></ol>
+      <div class="solution">
+        <p>{m:(x+6)^2+y^2=4(x-3)^2+4y^2} gives {m:x^2+12x+36+y^2=4x^2-24x+36+4y^2}, so {m:3x^2-36x+3y^2=0}, which is {m:x^2-12x+y^2=0}. So {m:(x-6)^2+y^2=36}.</p>
+        <ul class="markscheme"><li><b>M1</b> for squaring both moduli in terms of {m:x} and {m:y}</li><li><b>M1</b> for expanding and collecting to {m:x^2-12x+y^2=0}</li><li><b>A1</b> for {m:(x-6)^2+y^2=36}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3sqrt(3);sqrt(27)" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The circle {m:L} meets the line {m:"Re"~z=3} at two points. Find the larger of their imaginary parts. Type it like <span class="typed">3sqrt(2)</span>.</p>
+      <ol class="ladder"><li>Put {m:x=3} into {m:(x-6)^2+y^2=36}.</li><li>{m:9+y^2=36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is {m:y^2}. Take the square root: {m:sqrt(27)=3sqrt(3)}.</li>
+        <li data-if="6">That is the radius. The imaginary part comes from {m:9+y^2=36}, so {m:y=sqrt(27)=3sqrt(3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(3-6)^2+y^2=36} gives {m:y^2=27}, so {m:y=3sqrt(3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y^2=36-9=27}</li><li><b>A1</b> for {m:3sqrt(3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The locus {m:"arg"~frac(z-4, z+4)=frac(pi, 2)} is a semicircle of radius {m:r}. Find {m:r}. Type only the number.</p>
+      <ol class="ladder"><li>The angle is a right angle, so the points 4 and {m:-4} are the ends of a diameter.</li><li>How long is that diameter?</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the diameter, from {m:-4} to 4. The radius is half of it: 4.</li>
+      </ul>
+      <div class="solution">
+        <p>The diameter runs from {m:-4} to 4, which is 8 long, so {m:r=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the right angle and the diameter from {m:-4} to 4</li><li><b>A1</b> for {m:r=4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="36pi" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The region {m:R} is the set of numbers with {m:2abs(z-3)<=abs(z+6)}. It is the inside of {m:L}, and {m:L} itself. Find the area of {m:R}. Type it like <span class="typed">9pi</span>.</p>
+      <ol class="ladder"><li>The region is a disc, with the radius from part (a).</li><li>The area of a disc is {m:pi r^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6pi">You used {m:pi r}. The area of a disc is {m:pi r^2=pi*36=36pi}.</li>
+        <li data-if="12pi">That is the circumference, {m:2pi r}. The area is {m:pi r^2=36pi}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R} is the disc with radius 6, so its area is {m:pi*6^2=36pi}. Check that the centre is inside: {m:2abs(6-3)=6<=abs(6+6)=12}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the radius 6</li><li><b>M1</b> for {m:pi r^2}</li><li><b>A1</b> for {m:36pi}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>A map from the {m:z}-plane to the {m:w}-plane is {m:w=z^2}.</p>
+    <div class="q" data-answers="5-12i" data-mode="complex" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the image of {m:z=3-2i}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Expand {m:(3-2i)^2}.</li><li>{m:9-12i+4i^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13-12i">You treated {m:i^2} as {m:+1}. It is {m:-1}, so {m:4i^2=-4} and the real part is {m:9-4=5}.</li>
+        <li data-if="5+12i">The sign of the middle term is lost. {m:2*3*(-2i)=-12i}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(3-2i)^2=9-12i+4i^2=9-4-12i=5-12i}.</p>
+        <ul class="markscheme"><li><b>M1</b> for expanding with {m:i^2=-1}</li><li><b>A1</b> for {m:5-12i}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that the image of the line {m:"Im"~z=2} is the parabola {m:u=frac(v^2, 16)-4}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:z=x+2i} and expand {m:z^2}.</li><li>Use {m:v} to eliminate {m:x}.</li></ol>
+      <div class="solution">
+        <p>{m:(x+2i)^2=x^2-4+4x i}, so {m:u=x^2-4} and {m:v=4x}. Then {m:x=frac(v, 4)}, and {m:u=frac(v^2, 16)-4}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:u=x^2-4} and {m:v=4x}</li><li><b>M1</b> for {m:x=frac(v, 4)}</li><li><b>A1</b> for {m:u=frac(v^2, 16)-4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The parabola {m:v^2=16(u+4)}, from part (b), is a parabola whose focus is on the {m:u}-axis at {m:u=f}. Find {m:f}. Type only the number.</p>
+      <ol class="ladder"><li>Compare {m:v^2=16(u+4)} with {m:y^2=4a x}, shifted.</li><li>The vertex is at {m:u=-4}, and {m:4a=16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That is the vertex. The focus is a distance {m:a=4} to the right of the vertex, at {m:u=-4+4=0}.</li>
+        <li data-if="4">That is {m:a}, the distance from the vertex to the focus. The vertex is at {m:-4}, so the focus is at {m:-4+4=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4a=16} gives {m:a=4}. The vertex is at {m:u=-4}, and the parabola opens to the right, so {m:f=-4+4=0}: the focus is the origin.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a=4} and the vertex {m:u=-4}</li><li><b>A1</b> for {m:f=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="16pi/3" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The region {m:S} is {m:abs(z)<=2} with {m:0<="arg"~z<=frac(pi, 3)}. Find the area of its image under the map. Type it like <span class="typed">5pi/6</span>.</p>
+      <ol class="ladder"><li>The modulus is squared and the argument is doubled.</li><li>The image is a sector. Its area is {m:frac(1, 2)r^2 phi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2pi/3">That is the area of {m:S}. The image has radius 4 and angle {m:frac(2pi, 3)}, so its area is {m:frac(1, 2)*16*frac(2pi, 3)=frac(16pi, 3)}.</li>
+        <li data-if="32pi/3">You left out the half. The area of a sector is {m:frac(1, 2)r^2 phi}, which is {m:frac(16pi, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>The image is the sector {m:abs(w)<=4} with {m:0<="arg"~w<=frac(2pi, 3)}. Its area is {m:frac(1, 2)*4^2*frac(2pi, 3)=frac(16pi, 3)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for radius 4</li><li><b>B1</b> for angle {m:frac(2pi, 3)}</li><li><b>A1</b> for {m:frac(16pi, 3)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:w=a z+b} keeps circles as circles.</b> Every point is stretched from the origin by the same factor {m:abs(a)} and turned by the same angle {m:"arg"~a}, then shifted. A stretch, a turn and a shift never change the shape of a figure, only its size, direction and position, so a circle stays round.</li>
+      <li><b>Why {m:w=frac(1, z)} sends a line that misses the origin to a circle through the origin.</b> The points of the line close to the origin go far away, and the points far away come close to the origin. The one point of the circle that is the origin is where {m:z} is infinitely far along the line, which the line never reaches.</li>
+      <li><b>Why a M&ouml;bius map is made of simple steps.</b> Dividing the numerator by the denominator writes {m:frac(a z+b, c z+d)} as a constant plus a multiple of {m:frac(1, c z+d)}. That is a shift, then {m:frac(1, z)}, then a stretch and turn, then a shift, and each step turns circles and lines into circles and lines.</li>
+      <li><b>Why {m:abs(z-p)=lambda abs(z-q)} is a circle.</b> On the line through {m:p} and {m:q}, one point between them and one beyond them obey the rule, and the picture is symmetric about that line. Those two points are the ends of a diameter. When {m:lambda=1} the second point runs off to infinity, and the circle becomes the perpendicular bisector.</li>
+      <li><b>Why squaring doubles angles.</b> {m:z^2} has argument {m:2theta} because {m:e^(i theta)*e^(i theta)=e^(2i theta)}. So the map folds the plane: one half-turn of {m:z} wraps once round the whole of the {m:w}-plane.</li>
+      <li><b>Why the parabolas from {m:w=z^2} have their focus at the origin.</b> On the line {m:"Re"~z=h}, {m:abs(w)=abs(z)^2=h^2+y^2}, and {m:u=h^2-y^2}, so {m:abs(w)=2h^2-u}. The distance from the origin is a fixed multiple of the distance from the line {m:u=2h^2}, which is the focus-directrix rule with {m:e=1}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting to multiply the radius by {m:abs(a)} when a map has a multiplier. The centre moves by the whole map, the radius only by {m:abs(a)}.</li>
+      <li>Taking the centre of the image to be the image of a shifted number. The centre of the image is the image of the centre: put the centre into the map.</li>
+      <li>Saying that {m:w=frac(1, z)} maps lines to lines. Only a line through the origin goes to a line.</li>
+      <li>Losing the minus sign in {m:y=frac(-v, u^2+v^2)}, which flips the image of a horizontal line above or below the real axis.</li>
+      <li>Treating {m:abs(z-p)=lambda abs(z-q)} as a perpendicular bisector. That is only for {m:lambda=1}.</li>
+      <li>Giving only one of the two numbers whose square is {m:w}, or one of the two half-lines whose square is a given half-line.</li>
+      <li>Not bringing a doubled argument back into the range {m:-pi<theta<=pi}.</li>
+      <li>Forgetting the point with no image: {m:z=0} for {m:frac(1, z)}, and {m:z=-frac(d, c)} for {m:frac(a z+b, c z+d)}. It is left out of every image.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="further-loci-transformations">
+      <li><label><input type="checkbox"> find the image of a point, a circle, a line or a half-line under {m:w=a z+b}, by the geometry or by substitution</label></li>
+      <li><label><input type="checkbox"> find the image of a line or a circle under {m:w=frac(1, z)}, using {m:x=frac(u, u^2+v^2)} and {m:y=frac(-v, u^2+v^2)}</label></li>
+      <li><label><input type="checkbox"> make {m:z} the subject, or split into steps, to find images under {m:w=frac(a z+b, c z+d)}</label></li>
+      <li><label><input type="checkbox"> find the circle {m:abs(z-p)=lambda abs(z-q)}, by squaring or by the ends of a diameter, and say which side an inequality describes</label></li>
+      <li><label><input type="checkbox"> describe the locus {m:"arg"~frac(z-p, z-q)=theta} as an arc of a circle through {m:p} and {m:q}</label></li>
+      <li><label><input type="checkbox"> find the images of circles, half-lines and lines under {m:w=z^2}, and the square roots of a complex number</label></li>
+      <li><label><input type="checkbox"> work back from an image to the map or to the original locus</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
