@@ -26,12 +26,17 @@ export const FORBIDDEN_TERMS = [
 
 // Decision (5 Dec 2026): the privacy page names the data controller, and nowhere else does. That is the one allowed
 // hit: the term "wright", in the privacy page's source and its built page, on the line that holds exactly the controller
-// sentence below. Each entry is [file, term, the text the line must contain]. Never add another.
+// sentence below. Each entry is [file, term, the text the line must contain].
+// Decision (9 Dec 2026): the owner chose to sign one page, the self-paced learning page, with his first name. That adds
+// exactly two entries: the term "greg", in that page's source and its built page, on the sign-off line only. Never add another.
 export const CONTROLLER_NAME = 'Gregory Wright';
 export const CONTROLLER_SENTENCE = `The data controller for this site is ${CONTROLLER_NAME}, who is responsible for the information described on this page.`;
+export const SIGN_OFF_LINE = '<p class="sign-off">Greg</p>';
 export const ALLOWLIST = [
   ['src/pages/privacy.html', 'wright', CONTROLLER_SENTENCE],
   ['public/privacy.html', 'wright', CONTROLLER_SENTENCE],
+  ['src/pages/self-paced-learning.html', 'greg', SIGN_OFF_LINE],
+  ['public/self-paced-learning.html', 'greg', SIGN_OFF_LINE],
 ];
 
 const SCANNED = ['src', 'templates', 'docs', 'scripts', 'worker', 'test', 'test-unit', 'public', '.github'];
@@ -84,10 +89,12 @@ test('the scan really covers the built pages (so a hit in public/*.html would be
 
 // ---------- the one allowed exception (R1, decision 5 Dec 2026) ----------
 
-test('the allowlist is only the term "wright", on the controller sentence, in the privacy page and its built page', () => {
+test('the allowlist is only "wright" on the controller sentence (privacy page) and "greg" on the sign-off line (self-paced learning page), each in its source and built page', () => {
   assert.deepEqual(ALLOWLIST, [
     ['src/pages/privacy.html', 'wright', CONTROLLER_SENTENCE],
     ['public/privacy.html', 'wright', CONTROLLER_SENTENCE],
+    ['src/pages/self-paced-learning.html', 'greg', SIGN_OFF_LINE],
+    ['public/self-paced-learning.html', 'greg', SIGN_OFF_LINE],
   ]);
 });
 

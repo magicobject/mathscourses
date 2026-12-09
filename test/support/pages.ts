@@ -55,4 +55,12 @@ export const CONTACT_PAGE: SitePage = {
   heading: /Contact us/i,
 };
 
-export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE];
+/** The self-paced learning page: reached from a pill on the Introduction page, not from the main menu. */
+export const SELF_PACED_PAGE: SitePage = {
+  path: '/self-paced-learning.html',
+  navLabel: 'Self-paced learning',
+  titleContains: 'Self-paced Learning',
+  heading: /Why self-paced learning is important/i,
+};
+
+export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE];
