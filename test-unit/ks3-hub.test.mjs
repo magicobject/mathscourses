@@ -12,14 +12,14 @@ test('the legend is empty when no card carries a chip', () => {
   assert.equal(renderLegend([unit('y7-a', 1), unit('y7-b', 2)]), '');
 });
 
-test('the legend explains "Coming soon" only while a unit is planned, and "GCSE preview" only while a unit has it', () => {
+test('the legend explains "Coming soon" only while a unit is planned, and "Optional, GCSE topic" only while a unit has it', () => {
   const planned = renderLegend([unit('y7-a', 1), unit('y7-b', 2, { status: 'planned' })]);
   assert.match(planned, /Coming soon/);
-  assert.doesNotMatch(planned, /GCSE preview/);
+  assert.doesNotMatch(planned, /Optional, GCSE topic/);
   const preview = renderLegend([unit('y7-a', 1, { preview: true })]);
-  assert.match(preview, /GCSE preview/);
+  assert.match(preview, /Optional, GCSE topic/);
   assert.doesNotMatch(preview, /Coming soon/);
-  assert.match(renderLegend([unit('y7-a', 1, { preview: true }), unit('y7-b', 2, { status: 'planned' })]), /Coming soon[\s\S]*GCSE preview/);
+  assert.match(renderLegend([unit('y7-a', 1, { preview: true }), unit('y7-b', 2, { status: 'planned' })]), /Coming soon[\s\S]*Optional, GCSE topic/);
 });
 
 test('the year count is a plain count when every unit is live, and "x of y" while some are not', () => {
@@ -43,7 +43,7 @@ test('the built hub: the legend, the year counts and every card agree with the u
   const anyPreview = units.some((u) => u.preview);
   assert.equal(/class="ks3-soon"/.test(hub), anyPlanned, 'a "Coming soon" chip is on a card only for a planned unit');
   assert.equal(hub.includes('<span class="ks3-key">Coming soon</span>'), anyPlanned, 'the legend explains "Coming soon" only if a card has it');
-  assert.equal(hub.includes('ks3-key ks3-key-tag'), anyPreview, 'the legend explains "GCSE preview" only if a card has it');
+  assert.equal(hub.includes('ks3-key ks3-key-tag'), anyPreview, 'the legend explains "Optional, GCSE topic" only if a card has it');
   for (const year of YEARS) {
     const inYear = units.filter((u) => u.year === year);
     assert.ok(hub.includes(`<p class="ks3-count">${yearCountText(inYear)}</p>`), `Year ${year} count`);

@@ -3,7 +3,7 @@ export const UNIT = {
   year: 8,
   strand: "g",
   title: "3-D shapes",
-  covers: "core: faces, edges, vertices of prisms, cylinders, pyramids, cones, spheres; nets; isometric drawing; [GCSE preview] plans and elevations",
+  covers: "core: faces, edges, vertices of prisms, cylinders, pyramids, cones, spheres; nets; isometric drawing; [optional, GCSE topic] plans and elevations",
   blurb: "Describe, unfold and draw solid shapes",
   needs: ["y6-draw-shapes","y7-triangles-quads"],
   leadsTo: ["area-perimeter"],

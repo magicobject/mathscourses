@@ -768,20 +768,24 @@ function initReadingTools() {
     // setting as "Hide the Listen buttons", so the two always agree.
     const slot = main.dataset.voiceSwitch !== undefined ? main.querySelector('.hero .ks2-start-wrap, .hero .ks3-start-wrap') ?? main.querySelector('.hero .lead') : null;
     if (slot) {
-      // A toggle: aria-pressed says whether voice is on, and the visible name says it in words too.
-      const voiceSwitch = el('button', { type: 'button', class: 'voice-switch', 'aria-pressed': String(!prefs.nolisten) });
-      const label = () => { voiceSwitch.textContent = prefs.nolisten ? 'Voice: off' : 'Voice: on'; };
-      voiceSwitch.addEventListener('mc-sync', () => { voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten)); label(); });
+      // KS2: a toggle. aria-pressed says whether voice is on, and the visible name says it in words too.
+      // KS3: the name changes ("Listen buttons: on") and there is no aria-pressed, so a screen reader hears the state once.
+      const stateInNameOnly = main.classList.contains('ks3');
+      const voiceSwitch = el('button', { type: 'button', class: 'voice-switch' });
+      const label = () => {
+        voiceSwitch.textContent = stateInNameOnly ? `Listen buttons: ${prefs.nolisten ? 'off' : 'on'}` : prefs.nolisten ? 'Voice: off' : 'Voice: on';
+        if (!stateInNameOnly) voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten));
+      };
+      voiceSwitch.addEventListener('mc-sync', label);
       label();
       voiceSwitch.addEventListener('click', () => {
         prefs.nolisten = !prefs.nolisten;
         if (prefs.nolisten) stopListening();
-        voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten));
         hideListen.setAttribute('aria-pressed', String(prefs.nolisten));
         label();
         persist();
       });
-      hideListen.addEventListener('click', () => { voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten)); label(); });
+      hideListen.addEventListener('click', label);
       slot.after(voiceSwitch);
     }
   }
