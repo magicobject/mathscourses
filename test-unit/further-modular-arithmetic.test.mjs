@@ -811,7 +811,7 @@ test('no power question uses the same base and modulus as one on a prerequisite 
   // a question about powers names its modulus in words ("modulo 15", "divided by 11"), so the (base, modulus) pairs are read from the words
   const pairsIn = (html) => {
     const text = plain(html);
-    const bases = [...text.matchAll(/\{m:(\d+)\^/g)].map((found) => found[1]);
+    const bases = [...text.matchAll(/(?:\{m:(\d+)\^|powers of (\d+))/g)].map((found) => found[1] ?? found[2]);
     const modulus = /(?:modulo|divided by|mod) (\d+)/.exec(text)?.[1];
     return modulus ? [...new Set(bases)].map((base) => `${base} mod ${modulus}`) : [];
   };
@@ -819,7 +819,7 @@ test('no power question uses the same base and modulus as one on a prerequisite 
   // a worked example states its problem in its first paragraph; the modulus is that paragraph's words, or the first "(mod N)" or "last digit" (10) after it
   const ownWorked = new Set(SOURCE.split('<div class="worked').slice(1).flatMap((chunk) => {
     const problem = /<p>([\s\S]*?)<\/p>/.exec(chunk)?.[1] ?? '';
-    const bases = [...new Set([...plain(problem).matchAll(/\{m:(\d+)\^/g)].map((found) => found[1]))];
+    const bases = [...new Set([...plain(problem).matchAll(/(?:\{m:(\d+)\^|powers of (\d+))/g)].map((found) => found[1] ?? found[2]))] /* "powers of 2 modulo 9" names a base in words */;
     const modulus = /(?:modulo|divided by|mod) (\d+)/.exec(plain(problem))?.[1] ?? (/last digit/.test(problem) ? '10' : /\(mod (\d+)\)/.exec(chunk)?.[1]);
     return modulus ? bases.map((base) => `${base} mod ${modulus}`) : [];
   }));
