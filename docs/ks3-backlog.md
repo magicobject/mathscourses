@@ -21,7 +21,7 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 14. [x] Recordings review page `/courses/ks3/audio-review.html` (noindex, not linked); `book:audio` covers the KS3 pages.
 15. [ ] `test/support/ks3-pages.ts` and a fast tier (`--project=ks3`): structure lints and one smoke page per year, with the full tier in CI (plan section 8).
 16. [ ] Build-time lints from plan section 9 (`data-why` format, MC option counts, answer in own solution, figure `desc` not giving the answer, exact-mode answers, sentence length), as unit tests over live pages.
-17. [ ] Move `public/js/ks2.mjs` onto `ks-ui.mjs` (no change in behaviour) so the folds and Start-focus code exists once.
+17. [x] Move `public/js/ks2.mjs` onto `ks-ui.mjs` (no change in behaviour) so the folds and Start-focus code exists once (9 Dec 2026: ks2.mjs imports `make`, `num`, `button`, `live`, `svg`, `initFolds` and `initStartFocus`).
 18. [x] Fix on KS2: the site hero's decorative circle covers the Start button on a phone (`.hero::after` in `style.css`); KS3 hides it, KS2 still has it.
 
 ## Stage 2: tools core
