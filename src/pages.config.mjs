@@ -31,6 +31,13 @@ export const PAGES = [
     active: 'teachers.html',
   },
   {
+    // Reached from a pill on the Introduction page, not from the menu.
+    slug: 'self-paced-learning',
+    title: 'Self-paced Learning: Why It Matters | Maths Courses',
+    description: 'Why Maths Courses lets students work at their own pace, and the teacher who showed the author how well that can work.',
+    active: null,
+  },
+  {
     slug: 'privacy',
     title: 'Privacy: What We Keep | Maths Courses',
     description: 'What this site collects, who else handles it, and how long it is kept. The site is designed not to collect personal data.',

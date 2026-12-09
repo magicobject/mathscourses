@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, SELF_PACED_PAGE } from './support/pages';
 import { BOOK_PAGES, LESSON_PAGES } from './support/book-pages';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 import { FURTHER_PAGES } from './support/further-pages';
@@ -30,6 +30,30 @@ for (const sitePage of [...ALL_PAGES, { path: '/404.html' }]) {
     expect(await violations(page, MAIN_SITE_KNOWN)).toEqual([]);
   });
 }
+
+// The self-paced learning page and the Introduction page that links to it, light and dark and at a 320px phone width.
+for (const sitePage of [SELF_PACED_PAGE, { path: '/introduction.html' }]) {
+  test(`${sitePage.path} has no axe violations, light and dark, at 320px wide`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(sitePage.path);
+      expect(await violations(page, MAIN_SITE_KNOWN), `${sitePage.path} ${scheme}`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    }
+  });
+}
+
+test('the Introduction page offers a pill to the self-paced learning page, which shows its photo and credit from this site', async ({ page }) => {
+  await page.goto('/introduction.html');
+  await page.getByRole('link', { name: 'Self-paced learning' }).click();
+  await expect(page).toHaveURL(/\/self-paced-learning\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Why self-paced learning is important');
+  const photo = page.getByRole('img', { name: 'Philip Duffy' });
+  await expect(photo).toHaveAttribute('src', 'images/philip-duffy.png');
+  expect(await photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(142);
+  await expect(page.getByText('Photo: Nephrolithiasis, CC BY-SA 4.0, via Wikimedia Commons')).toBeVisible();
+});
 
 for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES]) {
   test(`${bookPage.path} has no axe violations`, async ({ page }) => {
