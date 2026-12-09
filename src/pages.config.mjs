@@ -42,6 +42,7 @@ export const PAGES = [
     title: 'Privacy: What We Keep | Maths Courses',
     description: 'What this site collects, who else handles it, and how long it is kept. The site is designed not to collect personal data.',
     active: null,
+    insideLinksOnly: true, // no outside link on the page, so no footer YouTube link (test-unit/privacy-page.test.mjs)
   },
   {
     // The contact page: not in the menu or the footer. It is kept out of search results until its own go-live gate opens.
@@ -52,6 +53,7 @@ export const PAGES = [
     robots: CONTACT_SENDING_APPROVED ? undefined : 'noindex, nofollow',
     extraCss: ['css/page-feedback.css'],
     extraModuleScripts: ['js/contact-form.mjs'],
+    insideLinksOnly: true, // no outside link on the page, so no footer YouTube link (test-unit/contact-config.test.mjs C6)
   },
   {
     slug: 'courses/index',

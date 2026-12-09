@@ -13,3 +13,19 @@ for (const path of ALL_PATHS) {
     await expect(page.locator('footer')).not.toContainText(/DBS/i);
   });
 }
+
+// Owner's request (9 Dec 2026): the YouTube channel in the footer, with the YouTube logo. The logo is drawn inline,
+// so nothing is fetched from YouTube; the share-tracking "?si=" part of the link is left off.
+test('the footer links to the YouTube channel with an inline YouTube logo', async ({ page }) => {
+  const thirdParty: string[] = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://localhost') && !r.url().startsWith('http://127.0.0.1')) thirdParty.push(r.url()); });
+  await page.goto('/');
+  const link = page.locator('footer').getByRole('link', { name: /YouTube/ });
+  await expect(link).toHaveAttribute('href', 'https://www.youtube.com/@mathscoursesuk');
+  await expect(link).toHaveAttribute('rel', /noopener/);
+  await expect(link.locator('svg')).toHaveCount(1);
+  await expect(link.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  const box = await link.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(24);
+  expect(thirdParty).toEqual([]);
+});

@@ -49,9 +49,14 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
     return `        <li><a href="${withBase(href, base)}"${current}>${label}</a></li>`;
   }).join('\n');
 
-  const footer = footerTemplate.replace('{{FOOTER_NAV_ITEMS}}', () =>
-    nav.map(({ href, label }) => `        <li><a href="${withBase(href, base)}">${label}</a></li>`).join('\n'),
-  );
+  // The YouTube channel (owner's request, 9 Dec 2026). Left off pages that must link only inside the site (privacy, contact).
+  // The logo is drawn inline so nothing is fetched from YouTube; the share-tracking "?si=" part is left off the address.
+  const social = merged.insideLinksOnly ? '' : '      <p><a class="social" href="https://www.youtube.com/@mathscoursesuk" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 28 20" width="28" height="20"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Watch us on YouTube</a></p>\n';
+  const footer = footerTemplate
+    .replace('{{SOCIAL}}', () => social)
+    .replace('{{FOOTER_NAV_ITEMS}}', () =>
+      nav.map(({ href, label }) => `        <li><a href="${withBase(href, base)}">${label}</a></li>`).join('\n'),
+    );
   const header = headerTemplate
     .replace('{{NAV_ITEMS}}', () => renderNavItems(merged.active))
     .replace('{{CTA_HREF}}', () => withBase(cta.href, base))
