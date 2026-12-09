@@ -376,7 +376,7 @@ test('3. coplanar, parallel and collinear: every answer and slip', () => {
   check('{m:A(-2, 2, -1)}, {m:B(-3, 5, 0)} and {m:C(-5, p, 2)} lie on one straight line', collinearP, [[/to be p\. It is p-2/, 9], [/to be p\+2/, 7]]);
   const coplanarP = linearRoot((p) => tripleProduct([p, 2, 1], [2, 0, 3], [0, 3, -1]));
   assert.equal(tripleProduct([coplanarP, 2, 1], [2, 0, 3], [0, 3, -1]), 0);
-  check('{m:a=col(p, 2, 1)}, {m:b=col(2, 0, 3)} and {m:c=col(0, 3, -1)} are coplanar', coplanarP, [[/sign is lost/, -coplanarP], [/upside down/, 1 / coplanarP]]);
+  check('{m:a=col(p, 2, 1)}, {m:b=col(2, 0, 3)} and {m:c=col(0, 3, -1)} are coplanar', coplanarP, [[/lost the sign/, -coplanarP], [/upside down/, 1 / coplanarP]]);
 });
 
 test('4. direction ratios and direction cosines: every answer and slip', () => {
@@ -535,11 +535,11 @@ test('the answer checker accepts every key and no named wrong answer', () => {
 test('multiple choice: the right option is true and the others are false', () => {
   const [a, b, c] = [[7, -2, -6], [3, 0, -2], [-1, 2, 2]];
   assert.equal(tripleProduct(a, b, c), 0);
-  checkChoice('Which statement is true?', /coplanar/);
+  checkChoice('Which statement is true?', /one plane/);
   assert.match(correctText(find('{m:a"."(b*c)=-14}')), /14/);
   assert.match(correctText(find('A tetrahedron and a parallelepiped have the same three edges')), /sixth|frac\(1, 6\)/);
   assert.match(correctText(find('What does {m:a*b=0} tell you')), /parallel/);
-  assert.match(correctText(find('Which test shows that three points')), /vec\(AB\)\*vec\(AC\)=0/);
+  assert.match(correctText(find('Which test shows that three points')), /vec\(AB\)\*vec\(AC\)\} is zero/);
   // direction cosines (1/3, 2/3, 2/3) have squares adding to 1; the others do not
   const options = optionsOf(find('Which could be the direction cosines'));
   const sumsOfSquares = options.map((option) => [...option.text.matchAll(/frac\((\d+), (\d+)\)/g)].map((found) => Number(found[1]) / Number(found[2])).reduce((total, x) => total + x * x, 0));
@@ -577,6 +577,15 @@ test('every multiple-choice question: one right option, a reason for each other,
   }
   assert.deepEqual(problems, []);
   assert.ok(choices.length >= 15, `${choices.length} multiple-choice questions`);
+});
+
+test('the right option is the strict shortest in at most 40% of the multiple-choice questions, so length gives nothing away', () => {
+  const shortestCount = choices.filter((question) => {
+    const lengths = optionsOf(question).map((option) => plain(option.text).length);
+    const correctLength = plain(correctText(question)).length;
+    return lengths.filter((length) => length <= correctLength).length === 1;
+  }).length;
+  assert.ok(shortestCount <= Math.floor(choices.length * 0.4), `the right option is the strict shortest in ${shortestCount} of ${choices.length}`);
 });
 
 test('no attribute holds maths shorthand or a > sign', () => {
@@ -837,7 +846,7 @@ test('the page links back, names the calculator advice and the boards, links now
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /<iframe|<script|\{term:/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\btop of the fraction\b|\bbottom of the fraction\b|\btop number\b|\bbottom number\b/i);
+  assert.doesNotMatch(SOURCE, /\btop of the fraction\b|\bbottom of the fraction\b|\btop number\b|\bbottom number\b|\bon top\b|\bon the bottom\b/i);
   assert.equal((SOURCE.match(/<div/g) ?? []).length, (SOURCE.match(/<\/div>/g) ?? []).length, 'balanced divs');
   assert.ok(SOURCE.includes('data-checklist="vector-product-applications"'));
 });

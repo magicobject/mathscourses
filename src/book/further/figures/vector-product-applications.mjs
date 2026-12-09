@@ -20,16 +20,31 @@ export const SHAPES = {
 const plus = (u, v) => u.map((entry, axis) => entry + v[axis]);
 
 /** A pointed shape ABCD: the six edges and the four corner labels. The question prints the corners' coordinates. */
-function tetrahedronFigure(id, corners, axes) {
+function tetrahedronFigure(id, corners, axes, labelPlacements = {}) {
   const st = scene(id, { axes, maxUnit: 100 });
   for (let first = 0; first < 4; first += 1) {
     for (let second = first + 1; second < 4; second += 1) edge(st, { name: `${'ABCD'[first]}${'ABCD'[second]}`, from: corners[first], to: corners[second] });
   }
   corners.forEach((corner, index) => mark(st, { name: 'ABCD'[index], at: corner, text: 'ABCD'[index] }));
-  return finish(st, {
+  const drawing = finish(st, {
     title: 'A pointed shape ABCD with four triangular faces, drawn in three dimensions',
     desc: 'Three axes meet at the origin O, (0, 0, 0). Four corners are marked A, B, C and D, and the six straight edges that join each pair of them are drawn. The coordinates of the corners are in the question, and a drawing of space is not to scale along the x-axis, so the size of the shape has to be worked out from them.',
   });
+  return moveLabels(drawing, labelPlacements);
+}
+
+/**
+ * The shared label placer can leave a corner label far from its dot. A placement hint puts a named label at a
+ * chosen offset in pixels from its dot, centred on it; the offsets used here were checked against the edges.
+ */
+function moveLabels(drawing, placements) {
+  let moved = drawing;
+  for (const [name, [offsetX, offsetY]] of Object.entries(placements)) {
+    const dot = drawing.match(new RegExp(`<circle class="pt" data-name="${name}" cx="([\\d.]+)" cy="([\\d.]+)"`));
+    const label = new RegExp(`(data-for="${name}") x="[\\d.]+" y="[\\d.]+" text-anchor="\\w+"`);
+    moved = moved.replace(label, `$1 x="${(Number(dot[1]) + offsetX).toFixed(2)}" y="${(Number(dot[2]) + offsetY).toFixed(2)}" text-anchor="middle"`);
+  }
+  return moved;
 }
 
 export const FIGURES = {
@@ -55,5 +70,5 @@ export const FIGURES = {
   'vector-product-applications-tetrahedron': () => tetrahedronFigure('vector-product-applications-tetrahedron', SHAPES.tetrahedron.corners, { x: 3, y: 4, z: 4 }),
 
   // ---- the exam question: a tetrahedron with five parts (no answer in the title or description) ----
-  'vector-product-applications-exam': () => tetrahedronFigure('vector-product-applications-exam', SHAPES.examTetrahedron.corners, { x: 4, y: 4, z: 4 }),
+  'vector-product-applications-exam': () => tetrahedronFigure('vector-product-applications-exam', SHAPES.examTetrahedron.corners, { x: 4, y: 4, z: 4 }, { A: [0, -29] }),
 };

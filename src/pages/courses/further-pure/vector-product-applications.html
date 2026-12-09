@@ -18,7 +18,7 @@
     <div class="key"><p>This page builds on the topic <a href="vector-product.html">The vector product</a>. You need to work out {m:b*c} from the components, with the middle entry the one that goes wrong; to know that the result is perpendicular to both vectors and that swapping the vectors reverses it; to find the scalar product of two vectors; and to find the length of a vector. The 3 by 3 determinant, expanded along the top row, is used too. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-scalar-triple-product">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> This topic is an option, not part of every course. Edexcel lists it in its optional Further Pure 1 paper and OCR A in its Additional Pure content, so check whether your own course includes it. The scalar triple product, volumes, and the test {m:a*b=0} for parallel vectors are what the specifications describe. Direction ratios and direction cosines are the part that Edexcel adds, so skip lesson 4 if your course does not list them. Boards differ over how much working they expect, so check your own specification.</p>
-    <p><b>Names.</b> This page writes the scalar triple product as {m:a"."(b*c)}: work out the vector product first, then take the scalar product. {m:V} is a volume and {m:h} is a height. {m:theta} is the angle between {m:a} and the direction of {m:b*c}. {m:p} is an unknown number. In lesson 4, {m:l}, {m:m} and {m:n} are the direction cosines of a line, and {m:alpha}, {m:beta} and {m:gamma} are its angles with the three axes.</p>
+    <p><b>Names.</b> This page writes the scalar triple product as {m:a"."(b*c)}: work out the vector product first, then take the scalar product. {m:V} is a volume and {m:h} is a height. {m:phi} is the angle between {m:a} and the direction of {m:b*c}. {m:theta} is the angle between two vectors {m:a} and {m:b}. {m:k} and {m:p} are unknown numbers. In lesson 4, {m:l}, {m:m} and {m:n} are the direction cosines of a line, and {m:alpha}, {m:beta} and {m:gamma} are its angles with the three axes.</p>
     <p><b>Calculator or by hand?</b> Work out each vector product and each triple product by hand: an exam question that says &ldquo;show that&rdquo; needs your working written down. A calculator is a good way to check, and many have a vector product and a determinant, but check what your own course allows. A calculator is needed only to turn a cosine into an angle, and it must be in <b>degrees</b> mode (the question says if it wants radians).</p></div>
   </div>
 </section>
@@ -235,8 +235,8 @@
     <div class="q" data-type="mc">
       <p class="qtext">Why is {m:a"."(a*b)=0} for every {m:a} and {m:b}?</p>
       <ul class="options">
-        <li data-correct>{m:a*b} is perpendicular to {m:a}, so the scalar product is 0</li>
-        <li data-why="The vector product is zero only when the two vectors are parallel. For most vectors a and b it is a non-zero vector, and it is its direction that makes the scalar product zero.">{m:a*b} is always the zero vector, so any scalar product with it is zero</li>
+        <li data-correct>{m:a*b} is perpendicular to {m:a}, so the scalar product of {m:a} with {m:a*b} is 0</li>
+        <li data-why="The vector product is zero only when the two vectors are parallel. For most vectors a and b it is a non-zero vector, and it is its direction that makes the scalar product zero.">{m:a*b} is always the zero vector, so any scalar product with it is zero, whatever {m:a} and {m:b} are</li>
         <li data-why="Nothing needs a and b to be perpendicular. It is the vector product a cross b that is perpendicular to a, for any a and b that are not parallel.">{m:a} and {m:b} are always perpendicular to each other, for any choice</li>
       </ul>
       <ol class="ladder"><li>Which two things does {m:a*b} point at right angles to?</li><li>What is the scalar product of two perpendicular vectors?</li></ol>
@@ -245,8 +245,8 @@
     <div class="q" data-type="mc">
       <p class="qtext">What kind of quantity is {m:a"."(b*c)}?</p>
       <ul class="options">
-        <li data-correct>A single number</li>
-        <li data-why="A vector has three entries. The vector product b cross c is a vector, but the next step is a scalar product with a, and a scalar product of two vectors is one number.">A vector with three entries</li>
+        <li data-correct>A single number, called a scalar</li>
+        <li data-why="A vector has three entries. The vector product b cross c is a vector, but the next step is a scalar product with a, and a scalar product of two vectors is one number.">A vector with three entries, like {m:b*c}</li>
         <li data-why="The answer need not point anywhere. It is one number, which can be positive, negative or zero, and it is not a direction at all.">A vector perpendicular to {m:a}</li>
       </ul>
       <ol class="ladder"><li>What kind of quantity is {m:b*c}?</li><li>What kind of quantity is a scalar product?</li></ol>
@@ -258,9 +258,9 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Volumes of boxes and pointed shapes</h2>
-    <p>Three vectors {m:a}, {m:b} and {m:c} that start at the same corner make the three edges of a slanted box, called a <b>parallelepiped</b>. The picture shows one. The floor of the box is the parallelogram on {m:b} and {m:c}, and its area is {m:abs(b*c)}. The vector {m:b*c} stands at right angles to that floor. So the height of the box is how far {m:a} rises along that direction: {m:abs(a)abs(cos theta)}, where {m:theta} is the angle between {m:a} and {m:b*c}.</p>
+    <p>Three vectors {m:a}, {m:b} and {m:c} that start at the same corner make the three edges of a slanted box, called a <b>parallelepiped</b>. The picture shows one. The floor of the box is the parallelogram on {m:b} and {m:c}, and its area is {m:abs(b*c)}. The vector {m:b*c} stands at right angles to that floor. So the height of the box is how far {m:a} rises along that direction: {m:abs(a)abs(cos phi)}, where {m:phi} is the angle between {m:a} and {m:b*c}.</p>
     <figure class="figure-lg">{fig:vector-product-applications-box}<figcaption>The box on {m:a=col(2, 2, 0)}, {m:b=col(0, 3, 2)} and {m:c=col(0, 0, 2)}. The three arrows start at the origin, and the other nine edges are the solid lines. The picture is not to scale along the x-axis, so the right angles do not look like right angles.</figcaption></figure>
-    <p>The volume of a box is the area of its floor times its height, so it is {m:abs(b*c)abs(a)abs(cos theta)}. That is exactly the size of the scalar product of {m:a} with {m:b*c}. The scalar triple product can be negative, when {m:a} points to the other side of the floor from {m:b*c}, but a volume cannot, so you take the size.</p>
+    <p>The volume of a box is the area of its floor times its height, so it is {m:abs(b*c)abs(a)abs(cos phi)}. That is exactly the size of the scalar product of {m:a} with {m:b*c}. The scalar triple product can be negative, when {m:a} points to the other side of the floor from {m:b*c}, but a volume cannot, so you take the size.</p>
     <p>A pointed shape with four triangular faces is a <b>tetrahedron</b>. Take the corner where {m:a}, {m:b} and {m:c} start and the three corners at their ends. The floor is now a triangle, which is half the parallelogram. A pointed shape has one third of the volume of the matching prism (area of the floor times the height). So the tetrahedron is {m:frac(1, 3)*frac(1, 2)=frac(1, 6)} of the box.</p>
     <div class="key">
       <p><b>Key idea:</b> the volume of the parallelepiped on {m:a}, {m:b} and {m:c} is {m:V=abs(a"."(b*c))}. The volume of the tetrahedron on the same three edges is {m:V=frac(1, 6)abs(a"."(b*c))}. For four points {m:A}, {m:B}, {m:C} and {m:D}, use the three edges from {m:A}: {m:vec(AB)}, {m:vec(AC)} and {m:vec(AD)}.</p>
@@ -399,9 +399,9 @@
     <div class="q" data-type="mc">
       <p class="qtext">{m:a"."(b*c)=-14}. What is the volume of the parallelepiped on {m:a}, {m:b} and {m:c}?</p>
       <ul class="options">
-        <li data-correct>14</li>
-        <li data-why="A volume is a size, so it cannot be negative. The sign of the triple product only says which side of the floor the vector a points to. The volume is the size, 14.">-14</li>
-        <li data-why="The volume is the size of the triple product, which is a single value. It is not two values, and the negative one is not a volume.">Either 14 or -14</li>
+        <li data-correct>14, the size of the triple product</li>
+        <li data-why="A volume is a size, so it cannot be negative. The sign of the triple product only says which side of the floor the vector a points to. The volume is the size, 14.">-14, the triple product itself</li>
+        <li data-why="The volume is the size of the triple product, which is a single value. It is not two values, and the negative one is not a volume.">Either 14 or -14, as both give the same box</li>
       </ul>
       <ol class="ladder"><li>The volume is {m:abs(a"."(b*c))}.</li><li>What is the size of {m:-14}?</li></ol>
       <div class="solution"><p>{m:abs(-14)=14}.</p></div>
@@ -485,7 +485,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">{m:a=col(7, -2, -6)}, {m:b=col(3, 0, -2)} and {m:c=col(-1, 2, 2)}. Which statement is true?</p>
       <ul class="options">
-        <li data-correct>{m:a"."(b*c)=0}, so the vectors are coplanar</li>
+        <li data-correct>{m:a"."(b*c)=0}, so the three vectors lie in one plane</li>
         <li data-why="The triple product is zero, but that does not make the vectors perpendicular to each other. A zero triple product means the box is flat, which is the test for coplanar vectors.">{m:a"."(b*c)=0}, so the vectors are perpendicular</li>
         <li data-why="Work it out: b cross c is the vector with entries 4, minus 4 and 6, and its scalar product with a is 28 plus 8 minus 36, which is zero, not a number that gives a volume.">{m:a"."(b*c)} is not zero, so the vectors make a box with volume</li>
       </ul>
@@ -512,7 +512,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">What does {m:a*b=0} tell you about the vectors {m:a} and {m:b}?</p>
       <ul class="options">
-        <li data-correct>They are parallel, or one is the zero vector</li>
+        <li data-correct>They are parallel to each other, or one of them is the zero vector</li>
         <li data-why="Perpendicular vectors have a scalar product of zero. Their vector product is not zero: its length is the product of the two lengths, which is not zero for non-zero vectors.">They are perpendicular to each other, as their scalar product is zero</li>
         <li data-why="Having the same length does not make the vector product zero. Two vectors of the same length at any angle apart from zero or 180 degrees have a vector product that is not zero.">They have the same length, whatever the angle between them</li>
       </ul>
@@ -522,7 +522,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which test shows that three points {m:A}, {m:B} and {m:C} lie on one straight line?</p>
       <ul class="options">
-        <li data-correct>{m:vec(AB)*vec(AC)=0}</li>
+        <li data-correct>{m:vec(AB)*vec(AC)} is zero</li>
         <li data-why="A zero scalar product means that AB and AC are perpendicular, so the points form a right angle at A. That is the opposite of a straight line.">{m:vec(AB)"."vec(AC)=0}</li>
         <li data-why="Three points need only three vectors from one point, and this triple product has a fourth. It is the test for four points in one plane, not for three points in one line.">{m:vec(AB)"."(vec(AC)*vec(AD))=0}</li>
       </ul>
@@ -542,8 +542,8 @@
       <p class="qtext">{m:a=col(p, 2, 1)}, {m:b=col(2, 0, 3)} and {m:c=col(0, 3, -1)} are coplanar. Find {m:p}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Coplanar means {m:a"."(b*c)=0}.</li><li>{m:b*c=col(-9, 2, 6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-10/9">The sign is lost. {m:-9p+4+6=0} gives {m:-9p=-10}, so {m:p=frac(10, 9)}.</li>
-        <li data-if="9/10">You turned the fraction upside down. {m:-9p+10=0} gives {m:9p=10}, so {m:p=frac(10, 9)}, with the 10 on top.</li>
+        <li data-if="-10/9">You lost the sign when dividing. {m:-9p+10=0} gives {m:-9p=-10}, and dividing both sides by {m:-9} gives {m:p=frac(10, 9)}, not {m:-frac(10, 9)}.</li>
+        <li data-if="9/10">You turned the fraction upside down. {m:-9p+10=0} gives {m:9p=10}, so {m:p=frac(10, 9)}, with 10 as the numerator.</li>
       </ul>
       <div class="solution"><p>{m:a"."(b*c)=-9p+2*2+1*6=-9p+10=0}, so {m:p=frac(10, 9)}.</p></div>
     </div>
@@ -723,7 +723,7 @@
       <p>The matrix {m:M=mat(-1, -2, 1; -2, -3, 2; -2, -1, -3)} transforms a tetrahedron of volume 2. Find the volume of its image.</p>
       <ol class="steps">
         <li>{m:det M=(-1)*dmat(-3, 2; -1, -3)-(-2)*dmat(-2, 2; -2, -3)+1*dmat(-2, -3; -2, -1)=(-1)*11+2*10+1*(-4)=5}.</li>
-        <li>The rows of {m:M} are three vectors, and their triple product is the determinant, so the unit cube becomes a box of volume {m:abs(5)=5}. Every volume is multiplied by 5.</li>
+        <li>The columns of {m:M} are the images of the three edges of the unit cube, so the unit cube becomes a box with volume {m:abs(det M)=abs(5)=5}. (The determinant is also the triple product of the rows.) Every volume is multiplied by 5.</li>
         <li>The image has volume {m:5*2=10}.</li>
       </ol>
     </div>
@@ -783,7 +783,7 @@
       <ul class="options">
         <li data-correct>{m:frac(6V, abs(vec(AB)*vec(AC)))}</li>
         <li data-why="This leaves out the half in the area of the triangle. The floor is half of the length of the vector product, so the 3 has to become a 6.">{m:frac(3V, abs(vec(AB)*vec(AC)))}</li>
-        <li data-why="This uses the length of the vector product as the whole volume. A volume is one sixth of the triple product, and a height needs the floor area as well, so the 6 is missing.">{m:frac(V, abs(vec(AB)*vec(AC)))}</li>
+        <li data-why="It leaves out the factor 6: the height needs 6V, not V.">{m:frac(V, abs(vec(AB)*vec(AC)))}</li>
       </ul>
       <ol class="ladder"><li>The floor has area {m:frac(1, 2)abs(vec(AB)*vec(AC))}.</li><li>The volume is one third of floor times height.</li></ol>
       <div class="solution"><p>{m:V=frac(1, 3)*frac(1, 2)abs(vec(AB)*vec(AC))*h=frac(1, 6)abs(vec(AB)*vec(AC))h}, so {m:h=frac(6V, abs(vec(AB)*vec(AC)))}.</p></div>
@@ -858,7 +858,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from the volume back to the vectors</h2>
-    <p>So far you started with three vectors and found a volume. You can go the other way: you know the volume, and an entry of one vector is missing. The tool is the same, read in reverse. The size sign makes two answers, because a triple product of {m:V} or of {m:-V} both give the volume {m:V}.</p>
+    <p>So far you started with three vectors and found a volume. You can go the other way: you know the volume, and an entry of one vector is missing. The tool is the same, read in reverse. Taking the size of the triple product makes two answers, because a triple product of {m:V} or of {m:-V} both give the volume {m:V}.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From three vectors to the volume: {m:a=col(4, 0, 0)}, {m:b=col(0, 5, 0)} and {m:c=col(0, 0, 2)} give {m:b*c=col(10, 0, 0)} and {m:a"."(b*c)=40}. The volume is 40.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From a volume of 40: many different sets of three vectors give it, so the volume cannot tell you the vectors. But if two vectors and two entries of the third are known, the missing entry is fixed, apart from the sign of the triple product, which gives up to two values.</p></div>
@@ -919,9 +919,9 @@
     <div class="q" data-type="mc">
       <p class="qtext">{m:a"."(b*c)=12}. What is {m:c"."(b*a)}?</p>
       <ul class="options">
-        <li data-correct>{m:-12}, because two vectors have been swapped</li>
+        <li data-correct>{m:-12}, because the first and last vectors have swapped</li>
         <li data-why="Swapping two vectors in a triple product changes its sign. It is the cyclic order a, b, c to b, c, a, or c, a, b, that keeps the value, and c, b, a is not a cyclic order of a, b, c.">{m:12}, because the same three vectors are used</li>
-        <li data-why="A triple product is zero only when the three vectors are in one plane. Nothing in the question says that, and swapping two vectors does not change that.">{m:0}, because the order has been changed round</li>
+        <li data-why="A triple product is zero only when the three vectors are in one plane. Nothing in the question says that, and swapping two vectors does not change that.">{m:0}, because the order of the vectors has been changed round</li>
       </ul>
       <ol class="ladder"><li>Is {m:c, b, a} a cyclic order of {m:a, b, c}?</li><li>It swaps the first and the last vectors.</li></ol>
       <div class="solution"><p>{m:c"."(b*a)} is the determinant with rows {m:c}, {m:b}, {m:a}. That is {m:a}, {m:b}, {m:c} with the first and last rows swapped, so the sign changes and the value is {m:-12}.</p></div>
@@ -954,8 +954,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> the triple product {m:vec(AB)"."(vec(AC)*vec(AD))} is 18, so the tetrahedron {m:ABCD} has volume 18. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The tetrahedron is one sixth of the box, so its volume is 3</li>
-        <li data-why="The volume of a box cannot be less than the volume of the shape inside it, and the tetrahedron is smaller. The triple product 18 gives the box, and one sixth of it, 3, is the tetrahedron.">The tetrahedron is half of the box on its three edges, so its volume is 9</li>
+        <li data-correct>The tetrahedron is one sixth of the box on its edges, so its volume is 3</li>
+        <li data-why="A tetrahedron is one sixth of the box, not one half; one half is the triangular prism. One sixth of 18 is 3.">The tetrahedron is half of the box on its three edges, so its volume is 9</li>
         <li data-why="The triple product is the volume of the box on the three edges, and it needs no further square root. The tetrahedron is one sixth of the box, so 3.">The volume is the square root of 18, because a volume is a size</li>
       </ul>
       <ol class="ladder"><li>The triple product is the volume of a parallelepiped.</li><li>The tetrahedron has one sixth of its volume.</li></ol>
@@ -964,7 +964,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Chloe says:</b> {m:A(-2, 1, 3)}, {m:B(-5, 0, 1)}, {m:C(-4, 1, 0)} and {m:D(-10, -1, -4)} have {m:vec(AB)*vec(AC)=col(3, -5, -2)}, which is not the zero vector, so the four points are not in one plane. What went wrong?</p>
       <ul class="options">
-        <li data-correct>That tests only three points. The triple product is {m:-24+10+14=0}, so they are coplanar</li>
+        <li data-correct>That tests only three points. The triple product is {m:-24+10+14=0}, so the four points are in one plane</li>
         <li data-why="The vector product is correct: it is not the zero vector, so A, B and C are not in a line. That says nothing about the fourth point, which is why the triple product is needed.">She has worked out the vector product wrongly, and it should be the zero vector for these points</li>
         <li data-why="The points can be in one plane, and these are. A vector product that is not zero only shows that A, B and C are not in a line, and it says nothing about D.">She is right, because a vector product that is not zero means not coplanar, so no further check is needed</li>
       </ul>
@@ -975,7 +975,7 @@
       <p class="qtext"><b>Ana says:</b> {m:a=col(-1, 3, -1)}, {m:b=col(3, 4, -2)} and {m:c=col(1, 4, -1)} give {m:a"."(b*c)=-1*4+3*(-1)+(-1)*8=-15}, using the top row expansion. What went wrong?</p>
       <ul class="options">
         <li data-correct>The middle term needs a minus sign: {m:-1*4-3*(-1)+(-1)*8=-9}</li>
-        <li data-why="The three entries of the vector product b cross c are 4, 1 and 8, and Ana used 4, minus 1 and 8 correctly in her working. The sign in front of the middle term is the problem.">The entries of {m:b*c} should be {m:col(4, 1, 8)} with every sign changed</li>
+        <li data-why="The entries of b cross c are 4, 1 and 8, none with its sign changed. Ana's working used 4, -1 and 8: she took the middle 2 by 2 determinant, -1, without its minus sign. That sign in front of the middle term is the problem, not the entries.">The entries of {m:b*c} should be {m:col(4, 1, 8)} with every sign changed</li>
         <li data-why="The first and last terms, -4 and -8, are right. Only the middle one has the wrong sign, and the answer changes from -15 to -9.">All three terms should have a minus sign</li>
       </ul>
       <ol class="ladder"><li>The sign pattern for expanding along the top row is plus, minus, plus.</li><li>The middle entry of {m:b*c} is {m:b_3 c_1-b_1 c_3}.</li></ol>
@@ -984,7 +984,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> a line has direction ratios {m:1:2:2}, so its length is {m:sqrt(1+2+2)=sqrt(5)}, and {m:l=frac(1, sqrt(5))}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The squares are added: {m:sqrt(1+4+4)=3}, so {m:l=frac(1, 3)}</li>
+        <li data-correct>The squares are added first: {m:sqrt(1+4+4)=3}, so {m:l=frac(1, 3)}</li>
         <li data-why="The direction cosine is the entry divided by the length of the vector, which is right for the 1. The mistake is in the length itself, not in the idea of dividing.">A direction cosine is the entry itself, with no division, so {m:l=1}</li>
         <li data-why="The length is worked out with the squares of the entries, 1, 4 and 4, which add to 9. Adding 1, 2 and 2 does not give a length.">The length is {m:sqrt(5)} but {m:l} should be {m:frac(sqrt(5), 5)}</li>
       </ul>
