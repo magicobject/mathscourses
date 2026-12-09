@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the KS2 book (public/courses/ks2/) from src/book/ks2/. scripts/build.mjs runs this at the end.
+// Builds the KS2 course (public/courses/ks2/) from src/book/ks2/. scripts/build.mjs runs this at the end.
 // Plan: docs/ks2-plan.md. Every mission is a folder (src/book/ks2/missions/<id>/); one with page.html is live and
 // gets its own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list.
 

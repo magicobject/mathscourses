@@ -256,7 +256,7 @@ export const TERMS = [
     level: 'Y2',
     def: 'A curve that bends downwards on an interval, like the top of a hill. A negative second derivative on an interval shows that the curve is concave there.',
     example: 'For {m:y=-x^2}, {m:frac(d^2y, dx^2)=-2}, which is negative. The curve is concave everywhere. Any chord lies below the curve.',
-    watch: 'Some books say "concave down" for concave and "concave up" for convex. Check the meaning when you read another book. In this book, concave means the curve bends downwards.',
+    watch: 'Some books say "concave down" for concave and "concave up" for convex. Check the meaning when you read another book. In this course, concave means the curve bends downwards.',
     flip: 'Convex is the opposite: it bends upwards.',
     see: ['convex', 'second-derivative', 'point-of-inflection'],
     aka: ['concave down'],

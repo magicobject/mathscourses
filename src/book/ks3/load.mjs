@@ -1,6 +1,6 @@
-// Loads the KS3 book's source. Nothing here is a hand-kept list: units are the folders in units/, a unit is live
+// Loads the KS3 course's source. Nothing here is a hand-kept list: units are the folders in units/, a unit is live
 // when its folder has page.html, and glossary terms are the files in glossary/. A unit PR therefore adds files and
-// never edits a shared one (the lesson from the A-level book's merge conflicts, 30 Nov 2026).
+// never edits a shared one (the lesson from the A-level course's merge conflicts, 30 Nov 2026).
 // Used by scripts/build-ks3.mjs and by test-unit/ks3.test.mjs. Plan: docs/ks3-plan.md; unit list: docs/ks3-syllabus.md.
 
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ export const YEARS = [7, 8, 9];
 // On since every unit has a panel (3 Dec 2026, docs/extension-plan.md): a live unit with no more.mjs, or no {know-more} marker, fails the build.
 export const ENFORCE_KNOW_MORE = true;
 
-// Same letters as the GCSE book. Colours are per year (public/css/ks3.css); a strand is shown by its words, never by colour.
+// Same letters as the GCSE course. Colours are per year (public/css/ks3.css); a strand is shown by its words, never by colour.
 export const STRANDS = {
   n: { name: 'Number', short: 'Number' },
   a: { name: 'Algebra', short: 'Algebra' },
@@ -95,7 +95,7 @@ export const loadGlossary = () => loadGlossaryFolder(join(KS3_DIR, 'glossary'), 
 
 /**
  * The prerequisite graph. A unit's `needs` may name KS3 units or KS2 missions: each KS2 mission a unit needs becomes a
- * node of its own (year 0, no needs, linking into the KS2 book) so layers, "unlocks" and the "Before you start" box work.
+ * node of its own (year 0, no needs, linking into the KS2 course) so layers, "unlocks" and the "Before you start" box work.
  * Throws on an unknown id, a cycle, or a unit that needs a unit in a later year.
  */
 export async function buildUnitGraph(units) {

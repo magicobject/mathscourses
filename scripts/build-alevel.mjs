@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Builds the A-level book (public/courses/a-level/) from src/book/alevel/ (topic graph, glossary, pages)
+// Builds the A-level course (public/courses/a-level/) from src/book/alevel/ (topic graph, glossary, pages)
 // and src/pages/courses/a-level/*.html. scripts/build.mjs runs this at the end, so `npm run build` and the
 // pre-commit hook build both books; it can also be run on its own.
 //
 // It shares the page shell (scripts/page-shell.mjs) and the helpers (scripts/book-lib.mjs, book-math.mjs) with
-// the GCSE book. Differences by design: no voice output at all, ten strands instead of six, Year 1 / Year 2
+// the GCSE course. Differences by design: no voice output at all, ten strands instead of six, Year 1 / Year 2
 // instead of Foundation / Higher, and maths written as native MathML ({m:...}).
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
@@ -72,7 +72,7 @@ for (const id of Object.keys(TERM_FIGURES)) {
 const liveTopics = [...graph.values()].filter((t) => t.status === 'live');
 
 // "I want to know more" panels (src/book/alevel/extensions.mjs, docs/extension-plan.md). A GCSE topic an entry names is
-// linked when its page exists (the GCSE book is public) and only named when it does not.
+// linked when its page exists (the GCSE course is public) and only named when it does not.
 const gcseTitles = new Map(GCSE_TOPICS.map((t) => [t.id, t.title]));
 const knowMoreContext = {
   course: 'alevel',
@@ -183,7 +183,7 @@ for (const page of ordered) {
   const merged = { ...pageDefaults, ...page };
   let content = merged.keyTopic
     ? renderAnswerKey(graph.get(merged.keyTopic), expandFigures(read(`${SRC}/${merged.keyTopic}.html`), merged.slug), {
-      openHref: `../${merged.keyTopic}.html`, backHref: '../index.html', backText: 'Back to the book', bookId: BOOK,
+      openHref: `../${merged.keyTopic}.html`, backHref: '../index.html', backText: 'Back to the course', bookId: BOOK,
     })
     : read(`src/pages/${merged.slug}.html`).trimEnd();
   if (!merged.keyTopic) {
@@ -196,14 +196,14 @@ for (const page of ordered) {
         .replaceAll('{glossary-count}', () => String(count));
       if (/\{glossary-/.test(content)) throw new Error('a-level glossary page: unexpanded glossary token');
     }
-    // No voice output anywhere in this book: every page says so, and book.mjs skips all of it.
+    // No voice output anywhere in this course: every page says so, and book.mjs skips all of it.
     content = content.replace('<main class="book', `<main id="main" tabindex="-1" data-book-id="${BOOK}" data-audio="off" class="book`);
     const topic = merged.bookTopic ? graph.get(merged.bookTopic) : null;
     searchPages.push({
       href: `${merged.slug.replace(`courses/${BOOK}/`, '')}.html`,
       title: plainText(merged.title.split(' | ')[0]),
       kind: topic ? 'Topic' : 'Page',
-      sub: topic ? topic.strandName : 'Book',
+      sub: topic ? topic.strandName : 'Course',
       snippet: topic ? topic.flip : merged.description,
       sections: merged.searchSections,
       aliases: [merged.searchWords, topic?.aka, ...(topic?.words ?? []).map((id) => glossaryById.get(id)?.term)].filter(Boolean).join(' '),

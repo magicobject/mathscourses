@@ -1,4 +1,4 @@
-// Drawing helpers for the A-level book's large diagrams. Every graph is drawn FROM the function that defines it,
+// Drawing helpers for the A-level course's large diagrams. Every graph is drawn FROM the function that defines it,
 // so a picture can never disagree with its equation. Output is plain inline SVG (no script, no request).
 //
 //   const p = plane({ xmin: -1, xmax: 6, ymin: -3, ymax: 10, xstep: 1, ystep: 2 });

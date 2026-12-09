@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Builds the Further Pure book (public/courses/further-pure/) from src/book/further/ (topic graph, glossary,
+// Builds the Further Pure course (public/courses/further-pure/) from src/book/further/ (topic graph, glossary,
 // pages) and src/pages/courses/further-pure/*.html. scripts/build.mjs runs this at the end, so `npm run build` builds
 // every book; it can also be run on its own. Design: docs/further-pure-engine-design.md.
 //
 // It is modelled on scripts/build-alevel.mjs and shares the page shell and helpers with the other books. Differences
 // by design: a topic is live when its page exists (no status field); a prerequisite written "al:<id>" points into the
-// A-level book; Part 3 topics carry the exam boards they are for; no voice output at all.
+// A-level course; Part 3 topics carry the exam boards they are for; no voice output at all.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -138,7 +138,7 @@ const keyPages = liveTopics.map((t) => ({
   keyTopic: t.id,
   base: '../../../',
   robots: 'noindex, nofollow', // the answers stay out of search results
-  title: `${t.title}: teacher answer key | Further Pure Maths Book | Maths Courses`,
+  title: `${t.title}: teacher answer key | Further Pure Maths Course | Maths Courses`,
   description: `Answers and mark schemes for every question on the ${t.title} page.`,
 }));
 
@@ -157,19 +157,19 @@ for (const page of [...FURTHER_PAGES, ...bookTopicPages, ...keyPages]) {
   const merged = { ...pageDefaults, ...page };
   let content = merged.keyTopic
     ? renderAnswerKey(graph.get(merged.keyTopic), expandFigures(read(`${SRC}/${merged.keyTopic}.html`), merged.slug), {
-      openHref: `../${merged.keyTopic}.html`, backHref: '../index.html', backText: 'Back to the book', bookId: BOOK_ID,
+      openHref: `../${merged.keyTopic}.html`, backHref: '../index.html', backText: 'Back to the course', bookId: BOOK_ID,
     })
     : read(`src/pages/${merged.slug}.html`).trimEnd();
   if (!merged.keyTopic) {
     content = renderBookContent(merged, content);
-    // No voice output anywhere in this book: every page says so, and book.mjs skips all of it.
+    // No voice output anywhere in this course: every page says so, and book.mjs skips all of it.
     content = content.replace('<main class="book', `<main id="main" tabindex="-1" data-book-id="${BOOK_ID}" data-audio="off" class="book`);
     const topic = merged.bookTopic ? graph.get(merged.bookTopic) : null;
     searchPages.push({
       href: `${merged.slug.replace(`courses/${BOOK}/`, '')}.html`,
       title: plainText(merged.title.split(' | ')[0]),
       kind: topic ? 'Topic' : 'Page',
-      sub: topic ? topic.strandName : 'Book',
+      sub: topic ? topic.strandName : 'Course',
       snippet: topic ? topic.flip : merged.description,
       sections: merged.searchSections,
       aliases: [merged.searchWords, topic?.aka, ...(topic?.words ?? []).map((id) => glossaryById.get(id)?.term)].filter(Boolean).join(' '),

@@ -10,7 +10,7 @@
 //   next:     { topicId: 'why it builds on this' } for EVERY GCSE topic this one unlocks
 //             (unlocks are derived from src/book/topics.mjs, so this is checked, not trusted).
 //   also:     other GCSE topics, further on, that use it: [{ id, why }].
-//   alevel:   A-level topics it leads to: [{ id, why }]. The A-level book is still a hidden
+//   alevel:   A-level topics it leads to: [{ id, why }]. The A-level course is still a hidden
 //             preview, so these are named but not linked until it is public.
 //   subjects: where else it turns up: [{ subject, note }]. Every claim must be checkable.
 //   puzzle:   { q, a } one optional thing to try, with a worked answer behind a button.
@@ -1099,7 +1099,7 @@ export const EXTENSIONS = {
     deeper: `<p>Bearings are measured clockwise from north, and written with three figures, so that 045&deg; cannot be confused with anything else. Pilots use the same idea. Runways are numbered by their magnetic compass direction, rounded to the nearest 10&deg; with the last zero left off. A runway marked 27 points along a bearing of about 270&deg;, which is west.</p>
 <p>The back bearing is the original bearing plus or minus 180&deg;. It works because the north lines at the two places are parallel, and so the angles between them add to 180&deg;.</p>
 <p>A real compass needle points to magnetic north, which is in a different place from the geographic North Pole. The difference, called magnetic variation, depends on where you are and slowly changes over the years, so navigators correct for it.</p>
-<p>On a flat map, a straight line looks like the shortest route. On the curved Earth, the shortest route between two faraway places, called a great circle, often looks curved on a flat map. This is why many flights from London to New York pass well north of a straight line on the map. For short distances, the flat-map methods in this book work very well.</p>`,
+<p>On a flat map, a straight line looks like the shortest route. On the curved Earth, the shortest route between two faraway places, called a great circle, often looks curved on a flat map. This is why many flights from London to New York pass well north of a straight line on the map. For short distances, the flat-map methods in this course work very well.</p>`,
     next: {
       'sine-cosine-rules': 'a bearing problem often gives a triangle that has no right angle, and the sine and cosine rules solve it.',
     },

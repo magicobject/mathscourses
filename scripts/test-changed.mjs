@@ -5,9 +5,9 @@
 //   - only docs or Markdown changed: nothing to run
 //   - only KS2 files changed: build, the KS2 unit tests and `playwright test ks2`
 //   - only KS3 files changed: build, the KS3 unit tests and `playwright test ks3`
-//   - only Further Pure files changed: build, unit tests and the Further Pure book spec
+//   - only Further Pure files changed: build, unit tests and the Further Pure course spec
 //   - only A-level topic pages (or their specs) changed: build, unit tests, those topics' specs and the shared A-level specs
-//   - only GCSE book pages changed: build, unit tests and the GCSE book specs
+//   - only GCSE course pages changed: build, unit tests and the GCSE course specs
 //   - anything else, or no list: the full suite
 // Only one run at a time per checkout family: a lock in the shared .git folder makes a second run wait (two runs
 // on one port killed each other, and two runs at once overload the laptop). The lock records its owner's process id,

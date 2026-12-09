@@ -1,4 +1,4 @@
-// Maths shorthand for the A-level book: {m:x^2+5x+4} becomes native MathML (no script, no font, no third party).
+// Maths shorthand for the A-level course: {m:x^2+5x+4} becomes native MathML (no script, no font, no third party).
 //
 // One small, strict syntax, so a typo fails the build instead of shipping a broken equation:
 //   numbers            12   3.5

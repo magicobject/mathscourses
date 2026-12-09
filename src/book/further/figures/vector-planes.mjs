@@ -1,6 +1,6 @@
 // Figures for the Further Pure "Planes" page (src/pages/courses/further-pure/vector-planes.html).
 //
-// Every picture is a static drawing of space made with the A-level book's rule (src/book/alevel/figures/vectors-3d.mjs): the
+// Every picture is a static drawing of space made with the A-level course's rule (src/book/alevel/figures/vectors-3d.mjs): the
 // y-axis points to the right, the z-axis up, and the x-axis comes towards you, drawn down and to the left. A plane is drawn FROM
 // its equation as a four-sided patch: patch() takes a point of the plane and two directions that lie in it, and draws the outline
 // of the parallelogram. Each edge carries data-from and data-to, which test-unit/further-vector-planes.test.mjs reads back and

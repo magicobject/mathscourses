@@ -1,4 +1,4 @@
-// Pure helpers for building the Further Pure book (public/courses/further-pure/). No file I/O here, so
+// Pure helpers for building the Further Pure course (public/courses/further-pure/). No file I/O here, so
 // test-unit/further.test.mjs can exercise every function directly. The build itself is scripts/build-further.mjs.
 
 /**

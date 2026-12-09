@@ -1,4 +1,4 @@
-// Interactive layer for the GCSE book. The pages read fine without it (hints
+// Interactive layer for the GCSE course. The pages read fine without it (hints
 // and answers simply show in full); this upgrades each question with an answer
 // box, a "Help, I'm stuck!" ladder, specific feedback and saved ticks.
 //
@@ -666,7 +666,7 @@ function enhanceGlossary() {
   const status = document.querySelector('[data-glossary-status]');
   if (!filter || !search) return;
   const entries = [...document.querySelectorAll('.g-entry')];
-  // The two boxes on this page do different jobs, so they are named differently (the header box searches the whole book).
+  // The two boxes on this page do different jobs, so they are named differently (the header box searches the whole course).
   const label = document.querySelector(`label[for="${search.id}"]`);
   if (label) label.textContent = 'Find a word in this glossary';
   // The same forgiving matching as the header search (typos, plurals, other names), loaded the first time it is needed.
@@ -876,7 +876,7 @@ function initToc(main, after) {
 
   const top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top', text: 'Top \u2191' });
   top.hidden = true;
-  // The A-level book's one calculator: an icon button stacked above Top, opening a floating keypad.
+  // The A-level course's one calculator: an icon button stacked above Top, opening a floating keypad.
   const calcRoot = usesPageCalculator(main) ? createCalculator(layoutFor(main), { floating: true }) : null;
   top.addEventListener('click', () => {
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

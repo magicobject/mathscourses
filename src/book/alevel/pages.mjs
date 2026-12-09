@@ -1,7 +1,7 @@
-// The non-topic pages of the A-level book (indexed since 9 Dec 2026, at /courses/a-level/). Topic pages come from the graph in
-// topics.mjs, not from this list. Like the GCSE book: indexable, with the home page and glossary in the sitemap; the teacher answer keys stay noindex and out of it.
+// The non-topic pages of the A-level course (indexed since 9 Dec 2026, at /courses/a-level/). Topic pages come from the graph in
+// topics.mjs, not from this list. Like the GCSE course: indexable, with the home page and glossary in the sitemap; the teacher answer keys stay noindex and out of it.
 
-const TITLE_TAIL = 'A-level Maths Book | Maths Courses';
+const TITLE_TAIL = 'A-level Maths Course | Maths Courses';
 
 export const ALEVEL_PAGES = [
   {
@@ -10,7 +10,7 @@ export const ALEVEL_PAGES = [
     searchWords: 'home hub contents pyramid map',
     book: 'hub',
     title: `A-level Pure Maths, Years 1 and 2 | ${TITLE_TAIL}`,
-    description: 'An online A-level pure maths book. Years 1 and 2, topic by topic: every idea explained from both sides, every term defined, and large clear diagrams.',
+    description: 'An online A-level pure maths course. Years 1 and 2, topic by topic: every idea explained from both sides, every term defined, and large clear diagrams.',
     canonicalPath: 'courses/a-level/',
   },
   {
@@ -24,15 +24,15 @@ export const ALEVEL_PAGES = [
     slug: 'courses/a-level/how-to-use',
     searchWords: 'help guide instructions accessibility keyboard print notation arcsin',
     book: 'guide',
-    title: `How to use this book | ${TITLE_TAIL}`,
-    description: 'How the A-level book is laid out, how to use the hints, how your progress is saved on your own device, and how the maths is written.',
+    title: `How to use this course | ${TITLE_TAIL}`,
+    description: 'How the A-level course is laid out, how to use the hints, how your progress is saved on your own device, and how the maths is written.',
   },
   {
     slug: 'courses/a-level/proofs',
     searchWords: 'proofs index proof you should be able to write first principles sum of arithmetic series geometric series addition formulae root 2 irrational infinitely many primes arc length sector area',
     book: 'proofs',
     title: `Proofs index | ${TITLE_TAIL}`,
-    description: 'Every proof an A-level student should be able to write, each with the result, the idea in one line and a link to where the book proves it.',
+    description: 'Every proof an A-level student should be able to write, each with the result, the idea in one line and a link to where the course proves it.',
   },
   {
     slug: 'courses/a-level/mixed-trig-calculus',

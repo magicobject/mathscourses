@@ -1,6 +1,6 @@
 // Figures for the Further Pure "More vector products" page (src/pages/courses/further-pure/vector-product-applications.html).
 //
-// Every picture is a static drawing of space made with the A-level book's rule (src/book/alevel/figures/vectors-3d.mjs): the
+// Every picture is a static drawing of space made with the A-level course's rule (src/book/alevel/figures/vectors-3d.mjs): the
 // y-axis points to the right, the z-axis up, and the x-axis comes towards you, drawn down and to the left. Each arrow is drawn FROM
 // its vector and each edge from its two end points, and carries them as data-from and data-vec (data-to), which
 // test-unit/further-vector-product-applications.test.mjs reads back: the box must be built from its three vectors, and the

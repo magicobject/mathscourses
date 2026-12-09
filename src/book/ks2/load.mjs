@@ -1,6 +1,6 @@
-// Loads the KS2 book's source. Nothing here is a hand-kept list: missions are the folders in missions/, a mission is
+// Loads the KS2 course's source. Nothing here is a hand-kept list: missions are the folders in missions/, a mission is
 // live when its folder has page.html, and glossary terms are the files in glossary/. A mission PR therefore adds
-// files and never edits a shared one (the lesson from the A-level book's merge conflicts, 30 Nov 2026).
+// files and never edits a shared one (the lesson from the A-level course's merge conflicts, 30 Nov 2026).
 // Used by scripts/build-ks2.mjs and by test-unit/ks2.test.mjs.
 
 import { readdirSync, existsSync } from 'node:fs';

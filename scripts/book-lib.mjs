@@ -1,4 +1,4 @@
-// Pure helpers for building the GCSE book (public/courses/gcse/). No file I/O
+// Pure helpers for building the GCSE course (public/courses/gcse/). No file I/O
 // here so test-unit/book-lib.test.mjs can exercise every function directly.
 
 import { expandMath, mathToLinear, toLinear } from './book-math.mjs';
@@ -10,7 +10,7 @@ import { checkModArgKey, readModArgSettings } from '../public/js/book-answer-mod
 export { ANSWER_MODES };
 
 export const STRAND_CLASS = { n: 'number', a: 'algebra', r: 'ratio', g: 'geometry', p: 'probability', s: 'statistics' };
-// A book with its own strands (the A-level book) uses the strand id as the class name directly.
+// A book with its own strands (the A-level course) uses the strand id as the class name directly.
 export const strandClass = (strand) => STRAND_CLASS[strand] ?? strand;
 
 export function escapeAttr(text) {
@@ -30,7 +30,7 @@ function escapeDefAttr(text) {
  *
  * A need written "book:id" (for example "al:quadratics") is a prerequisite in another book. `resolveExternal(book, id)`
  * checks it: it returns { title, bookLabel, href? } or undefined for an unknown id (which throws). It is kept in
- * `externalNeeds` and takes no part in layers, unlocks or cycle checks, which only follow this book's own topics.
+ * `externalNeeds` and takes no part in layers, unlocks or cycle checks, which only follow this course's own topics.
  * Without a resolver a prefixed need throws, so a book that has no such links behaves exactly as before.
  */
 export function buildGraph(topics, { hasPage = null, resolveExternal = null } = {}) {
@@ -38,7 +38,7 @@ export function buildGraph(topics, { hasPage = null, resolveExternal = null } = 
   for (const t of topics) {
     if (byId.has(t.id)) throw new Error(`topics: duplicate id "${t.id}"`);
     const externalNeeds = t.needs.filter((need) => need.includes(':')).map((need) => {
-      if (!resolveExternal) throw new Error(`topics: "${t.id}" needs "${need}" in another book, but this book has no cross-book prerequisites`);
+      if (!resolveExternal) throw new Error(`topics: "${t.id}" needs "${need}" in another book, but this course has no cross-book prerequisites`);
       const parts = /^(al):([a-z0-9-]+)$/.exec(need);
       if (!parts) throw new Error(`topics: "${t.id}" has a malformed cross-book need "${need}" (it must look like "al:<topic-id>")`);
       const found = resolveExternal(parts[1], parts[2]);
@@ -258,7 +258,7 @@ export function renderPrereqs(id, graph, wording = 'standard') {
   if (hasNoPrerequisites) {
     return `<aside class="bys" aria-labelledby="bys-title">
     <h2 id="bys-title">Before you start: the base of the pyramid</h2>
-    <p>Maths is built like a pyramid, each topic standing on the ones below. This topic is at the very bottom, so there is nothing underneath it to check first. Everything else in the book stands on it.</p>
+    <p>Maths is built like a pyramid, each topic standing on the ones below. This topic is at the very bottom, so there is nothing underneath it to check first. Everything else in the course stands on it.</p>
   </aside>`;
   }
   const items = [

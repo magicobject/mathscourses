@@ -1,4 +1,4 @@
-// Study routes through the book. Topic ids only; titles and links are generated, so a route can never point at a page that does not exist.
+// Study routes through the course. Topic ids only; titles and links are generated, so a route can never point at a page that does not exist.
 // The build fails if an id is not a live topic. "extra" entries link to the practice pages.
 
 export const ROUTES = [
@@ -19,7 +19,7 @@ export const ROUTES = [
   },
   {
     id: 'full',
-    title: 'The whole book (12 weeks)',
+    title: 'The whole course (12 weeks)',
     blurb: 'Four topics a week, base first. Each topic has about 50 to 100 questions: you do not have to finish every set. Use "Skip the basics" if a topic feels easy.',
     weeks: [
       ['place-value', 'four-operations', 'negative-numbers', 'order-of-operations'],

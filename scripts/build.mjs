@@ -3,7 +3,7 @@
 // Run `npm run build` after editing anything in templates/ or src/, and commit the
 // regenerated public/*.html — Cloudflare serves that directory as-is.
 //
-// The GCSE book (public/courses/gcse/) is built here too, from
+// The GCSE course (public/courses/gcse/) is built here too, from
 // src/book/topics.mjs (topic graph) and src/book/glossary.mjs (terms); see
 // docs/book-authoring.md.
 
@@ -43,7 +43,7 @@ const read = (path) => readFileSync(join(root, path), 'utf8');
 
 const shell = loadShell(root);
 
-// ---------- the GCSE book ----------
+// ---------- the GCSE course ----------
 
 const topics = TOPICS.map((t) => ({ ...t, strandName: STRANDS[t.strand].short }));
 const graph = buildGraph(topics, {
@@ -114,7 +114,7 @@ function renderBookContent(page, raw) {
 const bookTopicPages = liveTopics.map((t) => ({
   slug: `courses/gcse/${t.id}`,
   bookTopic: t.id,
-  title: `${t.title} | GCSE Maths Book | Maths Courses`,
+  title: `${t.title} | GCSE Maths Course | Maths Courses`,
   description: `GCSE maths: ${t.title}. Explanations, worked examples and check-your-knowledge questions with help when you are stuck.`,
 }));
 
@@ -129,7 +129,7 @@ const keyPages = [...liveTopics, ...PAPERS].map((t) => ({
   keyTopic: t.id,
   base: '../../../',
   robots: 'noindex, nofollow', // the answers stay out of search results
-  title: `${t.title}: teacher answer key | GCSE Maths Book | Maths Courses`,
+  title: `${t.title}: teacher answer key | GCSE Maths Course | Maths Courses`,
   description: `Answers and mark schemes for every question on the ${t.title} page.`,
 }));
 
@@ -153,8 +153,8 @@ const lessonIndexPage = {
   lessonHtml: renderLessonIndex(lessonPlans),
   base: '../../../',
   robots: 'noindex, nofollow',
-  title: 'Lesson plans | GCSE Maths Book | Maths Courses',
-  description: 'Teacher lesson plans for the GCSE maths book: a starter, a main lesson and a plenary for each lesson.',
+  title: 'Lesson plans | GCSE Maths Course | Maths Courses',
+  description: 'Teacher lesson plans for the GCSE maths course: a starter, a main lesson and a plenary for each lesson.',
 };
 const lessonPages = [lessonIndexPage, ...lessonPlans.map((plan) => ({
   slug: `courses/gcse/lessons/${plan.slug}`,
@@ -162,8 +162,8 @@ const lessonPages = [lessonIndexPage, ...lessonPlans.map((plan) => ({
   lessonHtml: renderLessonPage(plan),
   base: '../../../',
   robots: 'noindex, nofollow', // pilot: like the answer keys, kept out of search results and the sitemap
-  title: `${plan.topicTitle}, lesson ${plan.number}: ${plan.title} | Teacher lesson plan | GCSE Maths Book | Maths Courses`,
-  description: `A teacher's lesson plan for ${plan.topicTitle}, lesson ${plan.number}: a starter, a main lesson and a plenary, with links into the book.`,
+  title: `${plan.topicTitle}, lesson ${plan.number}: ${plan.title} | Teacher lesson plan | GCSE Maths Course | Maths Courses`,
+  description: `A teacher's lesson plan for ${plan.topicTitle}, lesson ${plan.number}: a starter, a main lesson and a plenary, with links into the course.`,
 }))];
 
 function renderTeacherTable() {
@@ -207,7 +207,7 @@ function renderNextUp(topicId) {
   return `<section class="next-up"><div class="wrap narrow"><h2 id="s-what-next">What next?</h2><p>Next in the 12-week route: <a class="btn btn-gold" href="${next}.html">${t.title}</a> <a href="route.html">See all the routes</a></p></div></section>`;
 }
 
-// Pages that go into the book's search index (answer keys never do: they are all answers).
+// Pages that go into the course's search index (answer keys never do: they are all answers).
 const searchPages = [];
 function searchPageFor(page, html) {
   const topic = page.bookTopic ? graph.get(page.bookTopic) : null;
@@ -215,7 +215,7 @@ function searchPageFor(page, html) {
     href: `${page.slug.replace('courses/gcse/', '')}.html`,
     title: plainText(page.title.split(' | ')[0]),
     kind: topic ? 'Topic' : 'Page',
-    sub: topic ? topic.strandName : 'Book',
+    sub: topic ? topic.strandName : 'Course',
     snippet: topic ? topic.flip : page.description,
     sections: page.searchSections,
     aliases: [page.searchWords, topic?.aka, ...(topic?.words ?? []).map((id) => glossaryById.get(id)?.term)].filter(Boolean).join(' '),
@@ -279,7 +279,7 @@ const searchIndex = buildSearchIndex({ pages: searchPages, glossary: GLOSSARY, s
 writeFileSync(join(root, 'public/courses/gcse/search-index.json'), JSON.stringify(searchIndex));
 console.log(`built public/courses/gcse/search-index.json (${searchIndex.length} entries)`);
 
-// The A-level book is built from its own script (it shares the helpers above).
+// The A-level course is built from its own script (it shares the helpers above).
 await import('./build-alevel.mjs');
 await import('./build-further.mjs');
 await import('./build-ks2.mjs');

@@ -1434,7 +1434,7 @@ export const LESSONS = {
       questions: '55-62',
       can: [3],
       hook: `Write the names of the six special quadrilaterals on the board. Think of one without saying which. Students ask yes or no questions, and after each answer you cross out every name that is ruled out. Before the game, ask students which first question would rule out the most names, and why.`,
-      notes: `Each name is a promise about sides, angles, diagonals and symmetry. Build the table together and keep it on the board. Add the sorting facts from the topic page one at a time, and remind students that this book defines a trapezium as having exactly one pair of parallel sides; a shape with two pairs is a parallelogram (some other books differ). A square is a special rectangle and a special rhombus, so it has every fact that either of them has. A frequent slip is to say that a square is not a rectangle, or that a rhombus always has right angles. For symmetry, have students use tracing paper and a mirror rather than guess.`,
+      notes: `Each name is a promise about sides, angles, diagonals and symmetry. Build the table together and keep it on the board. Add the sorting facts from the topic page one at a time, and remind students that this course defines a trapezium as having exactly one pair of parallel sides; a shape with two pairs is a parallelogram (some other books differ). A square is a special rectangle and a special rhombus, so it has every fact that either of them has. A frequent slip is to say that a square is not a rectangle, or that a rhombus always has right angles. For symmetry, have students use tracing paper and a mirror rather than guess.`,
     },
     {
       title: 'Angles in the special quadrilaterals',

@@ -1,4 +1,4 @@
-// Single source of truth for the A-level book's topic graph (see docs/alevel-pure-syllabus.md, section 4).
+// Single source of truth for the A-level course's topic graph (see docs/alevel-pure-syllabus.md, section 4).
 //
 // Same rules as src/book/topics.mjs: each topic declares what it needs (`needs`); "unlocks" and the layer are
 // DERIVED by scripts/book-lib.mjs, never written by hand. The build fails on an unknown prerequisite or a cycle.

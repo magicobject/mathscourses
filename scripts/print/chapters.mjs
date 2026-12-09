@@ -1,7 +1,7 @@
 // The order and numbers of the chapters. Nothing here is stored: the order comes from the topic graph, so a new base topic
 // renumbers the chapters and each print run is an edition.
 
-/** Live topics in book order: base of the pyramid first (layer), then alphabetical by title. */
+/** Live topics in course order: base of the pyramid first (layer), then alphabetical by title. */
 export function chapterOrder(graph) {
   return [...graph.values()]
     .filter((t) => t.status === 'live')

@@ -1,8 +1,8 @@
-// The non-topic pages of the Further Pure book (indexed since 9 Dec 2026, at /courses/further-pure/). Topic pages come from the
-// graph in topics.mjs, not from this list. Like the A-level book: indexable, with its home page in the sitemap; the teacher answer keys stay noindex and out of it.
+// The non-topic pages of the Further Pure course (indexed since 9 Dec 2026, at /courses/further-pure/). Topic pages come from the
+// graph in topics.mjs, not from this list. Like the A-level course: indexable, with its home page in the sitemap; the teacher answer keys stay noindex and out of it.
 // Linked from the home, Courses and A-level pages (owner, 6 Dec 2026). Decision (9 Dec 2026): indexed.
 
-const TITLE_TAIL = 'Further Pure Maths Book | Maths Courses';
+const TITLE_TAIL = 'Further Pure Maths Course | Maths Courses';
 
 export const FURTHER_PAGES = [
   {
@@ -11,7 +11,7 @@ export const FURTHER_PAGES = [
     searchWords: 'home hub contents pyramid map further mathematics complex numbers matrices',
     book: 'hub',
     title: `Further Pure Maths, topic by topic | ${TITLE_TAIL}`,
-    description: 'An online book for the pure content of A-level Further Mathematics: complex numbers, matrices, proof by induction, further calculus and more. All 62 topics are ready.',
+    description: 'An online course for the pure content of A-level Further Mathematics: complex numbers, matrices, proof by induction, further calculus and more. All 62 topics are ready.',
     canonicalPath: 'courses/further-pure/',
   },
 ];
