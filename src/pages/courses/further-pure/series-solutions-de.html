@@ -1,0 +1,1402 @@
+<main class="book strand-fp-diffeq" data-calc="scientific" data-book-page="topic" data-topic="series-solutions-de">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Differential equations &middot; Part 6</span>
+      <h1>Series solutions and substitutions</h1>
+      <p class="lead">Some equations cannot be solved by the methods so far, but you can still find out what the solution looks like. <b>Method one</b> builds the solution as a power series: the equation and the starting values give the derivatives of {m:y} one at a time at the starting point, and the Taylor series assembles them. It works even when no formula for {m:y} exists, and it gives a polynomial that is close to the true solution near the start. <b>Method two</b> changes the variable. A substitution that the question gives you, such as {m:x=e^t} or {m:z=x y}, can turn an equation with awkward coefficients into one with constant coefficients, which the earlier topics solve, or into one you can separate. This page shows both methods, and how to work back from the new variable to {m:y} and {m:x}.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that give a first-order or second-order equation and ask for the first few terms of its series, and in questions that say &ldquo;use the substitution &hellip; to show that the equation becomes &hellip;&rdquo; and then ask for the general solution.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Series solutions and substitutions</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topics <a href="taylor-series-limits.html">Taylor series and limits</a> and <a href="second-order-particular.html">Particular integrals</a>. You need to write the Taylor series of a function about a point, using {m:frac(f^(n)(a), n!)} for the coefficient of {m:(x-a)^n}, and to solve a second-order equation with constant coefficients: the auxiliary equation, the complementary function, and a particular integral found by a trial. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-taylor-series-for-a-first-order-equa">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications from some boards include Taylor series solutions of first-order and second-order equations, and the use of a given substitution to reduce an equation to a standard form. Boards differ over which equations and substitutions are set, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Names.</b> {m:y'} means {m:frac(dy, dx)} and {m:y''} means {m:frac(d^2y, dx^2)}. The letter {m:a} is the point the series is built about, so {m:y(a)} and {m:y'(a)} are the starting values. In lesson 3 the unknown numbers in a series are {m:c_0}, {m:c_1}, {m:c_2} and so on, and {m:n} is the position of a term. In lesson 4, {m:p} and {m:q} are the numbers in {m:x^2 y''+p x y'+q y}, and {m:t=ln x}. In lesson 5, {m:z} is the new variable that the question gives you, and {m:A} and {m:B} are arbitrary constants.</p>
+    <p><b>Calculator or by hand?</b> The derivatives are worked out by hand and most answers are exact fractions. Use a calculator only for decimal answers, in radians, and keep exact values until the last line.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>A decimal answer says how many decimal places. Work in radians.</li>
+        <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The Taylor series of {m:f(x)=x^5} about {m:x=1} has a term {m:frac(f''(1), 2!)(x-1)^2}. Find the coefficient of {m:(x-1)^2}. Type only the number.</p>
+      <ol class="ladder"><li>The coefficient of {m:(x-a)^n} is {m:frac(f^(n)(a), n!)}.</li><li>{m:f''(x)=20x^3}, so {m:f''(1)=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You gave {m:f''(1)=20} itself. The series divides by {m:2! =2}, so the coefficient is {m:frac(20, 2)=10}, not 20.</li>
+      </ul>
+      <div class="solution"><p>{m:f''(x)=20x^3}, so {m:f''(1)=20} and the coefficient is {m:frac(20, 2!)=10}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">At {m:x=2}, {m:y=3} and {m:y'=5}. Find the value of {m:frac(d, dx)(x y)} at that point. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule on {m:x y}: {m:x} and {m:y} are both changing.</li><li>{m:frac(d, dx)(x y)=1*y+x*y'}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You left out the {m:y} term. The product rule gives {m:y+x y'=3+2*5=13}, not {m:x y'=10}.</li>
+        <li data-if="30">You multiplied the three numbers {m:2*3*5=30}. The product rule adds two products: {m:y+x y'=3+10=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d, dx)(x y)=y+x y'=3+2*5=13}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">Find the smaller root of {m:m^2-m-12=0}. Type only the number.</p>
+      <ol class="ladder"><li>Find two numbers with product {m:-12} and sum {m:-1}.</li><li>They are {m:-4} and {m:3}, so the brackets are {m:(m-4)(m+3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the number in the bracket with its own sign. {m:(m+3)=0} means {m:m=-3}, so the roots are 4 and {m:-3}, and the smaller is {m:-3}, not 3.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2-m-12=(m-4)(m+3)=0}, so {m:m=4} or {m:m=-3}. The smaller root is {m:-3}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">{m:t=ln x}. Find {m:frac(dt, dx)} when {m:x=4}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The derivative of {m:ln x} is {m:frac(1, x)}.</li><li>Put in {m:x=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You turned the fraction upside down. {m:frac(dt, dx)=frac(1, x)=frac(1, 4)}, not 4.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dt, dx)=frac(1, x)=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:y''+4y=12} has a particular integral {m:y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>A constant has {m:y''=0}.</li><li>The equation becomes {m:4k=12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You took {m:k} to be the right-hand side. Both derivatives are zero, so {m:4k=12} and {m:k=3}, not 12.</li>
+      </ul>
+      <div class="solution"><p>{m:0+4k=12}, so {m:k=3}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. A Taylor series for a first-order equation</h2>
+    <p>You are given an equation of the form {m:y'=f(x, y)} and one starting value {m:y(a)}. The equation tells you the slope {m:y'(a)} at the start. To get the next derivative, <em>differentiate the equation itself</em>, remembering that {m:y} depends on {m:x}, so the derivative of {m:y^2} is {m:2y y'}. Put the starting values in, and you have {m:y''(a)}. Differentiate again for {m:y'''(a)}, and so on. The Taylor series then assembles them. You never need a formula for {m:y}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the solution has the Taylor series {m:y=y(a)+y'(a)(x-a)+frac(y''(a), 2!)(x-a)^2+frac(y'''(a), 3!)(x-a)^3} and so on. Get {m:y(a)} from the question, {m:y'(a)} by putting {m:x=a} and {m:y=y(a)} into the equation, then differentiate the equation (product rule, chain rule) to get {m:y''}, {m:y'''} and so on, evaluating each one at {m:x=a} before you differentiate again. Divide each value by its factorial when you write the series: each coefficient is a fraction with the value of the derivative as its numerator and the factorial as its denominator.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first derivative that contains y squared</h3>
+      <p>Find the Taylor series, up to the term in {m:x^4}, of the solution of {m:y'=x+y^2} with {m:y=1} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y(0)=1} and {m:y'(0)=0+1^2=1}.</li>
+        <li>Differentiate the equation. The derivative of {m:y^2} is {m:2y y'}, so {m:y''=1+2y y'}. At {m:x=0}: {m:y''(0)=1+2*1*1=3}.</li>
+        <li>Differentiate again. The product rule on {m:2y y'} gives {m:y'''=2y'^2+2y y''}. At {m:x=0}: {m:y'''(0)=2*1+2*1*3=8}.</li>
+        <li>Once more: {m:y''''=4y' y''+2y' y''+2y y'''=6y' y''+2y y'''}. At {m:x=0}: {m:6*1*3+2*1*8=34}.</li>
+        <li>Divide by the factorials: {m:y=1+x+frac(3, 2)x^2+frac(8, 6)x^3+frac(34, 24)x^4}, which is {m:y=1+x+frac(3, 2)x^2+frac(4, 3)x^3+frac(17, 12)x^4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a linear equation you can check</h3>
+      <p>Find the Taylor series, up to the term in {m:x^4}, of the solution of {m:y'=2x-y} with {m:y=3} when {m:x=0}. Then check it against the exact solution {m:y=2x-2+5e^(-x)}.</p>
+      <ol class="steps">
+        <li>{m:y'(0)=0-3=-3}.</li>
+        <li>{m:y''=2-y'}, so {m:y''(0)=2+3=5}. Then {m:y'''=-y''}, so {m:y'''(0)=-5}, and {m:y''''=-y'''}, so {m:y''''(0)=5}.</li>
+        <li>The series is {m:y=3-3x+frac(5, 2)x^2-frac(5, 6)x^3+frac(5, 24)x^4}.</li>
+        <li>Check: {m:5e^(-x)=5-5x+frac(5, 2)x^2-frac(5, 6)x^3+frac(5, 24)x^4}. Adding {m:2x-2} gives {m:3-3x} for the first two terms, and the other terms are unchanged. The two series agree.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a trigonometric function in the equation</h3>
+      <p>Find the Taylor series, up to the term in {m:x^4}, of the solution of {m:y'=y cos x} with {m:y=2} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y(0)=2} and {m:y'(0)=2cos 0=2}.</li>
+        <li>Product rule: {m:y''=y' cos x-y sin x}. At {m:x=0}: {m:2*1-0=2}.</li>
+        <li>Differentiate again: {m:y'''=y'' cos x-2y' sin x-y cos x}. At {m:x=0}: {m:2-0-2=0}.</li>
+        <li>And again: {m:y''''=y''' cos x-3y'' sin x-3y' cos x+y sin x}. At {m:x=0}: {m:0-0-6+0=-6}.</li>
+        <li>The series is {m:y=2+2x+x^2+0x^3-frac(1, 4)x^4}. The coefficient of {m:x^3} is zero, so that term does not appear.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a series about a point that is not zero</h3>
+      <p>Find the series, in powers of {m:x-1} up to {m:(x-1)^4}, of the solution of {m:y'=x y} with {m:y=2} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>{m:y(1)=2} and {m:y'(1)=1*2=2}.</li>
+        <li>{m:y''=y+x y'}, so {m:y''(1)=2+1*2=4}.</li>
+        <li>{m:y'''=y'+y'+x y''=2y'+x y''}, so {m:y'''(1)=4+4=8}.</li>
+        <li>{m:y''''=2y''+y''+x y'''=3y''+x y'''}, so {m:y''''(1)=12+8=20}.</li>
+        <li>{m:y=2+2(x-1)+frac(4, 2)(x-1)^2+frac(8, 6)(x-1)^3+frac(20, 24)(x-1)^4}, which is {m:y=2+2(x-1)+2(x-1)^2+frac(4, 3)(x-1)^3+frac(5, 6)(x-1)^4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the series to estimate a value</h3>
+      <p>Use the series from the first worked example, {m:y=1+x+frac(3, 2)x^2+frac(4, 3)x^3+frac(17, 12)x^4}, to estimate {m:y} when {m:x=0.2}.</p>
+      <ol class="steps">
+        <li>Put in {m:x=0.2}: {m:1+0.2+frac(3, 2)*0.04+frac(4, 3)*0.008+frac(17, 12)*0.0016}.</li>
+        <li>The terms add up to {m:1+0.2+0.06+0.01067+0.00227=1.27294}. So {m:y(0.2)~=1.273}.</li>
+        <li>The next term of the series is about {m:0.0005}, so only the first two decimal places can be trusted. A series is accurate close to {m:x=a} and gets worse further away.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:series-solutions-de-curves}<figcaption>The solution of {m:y'=x+y^2} with {m:y=1} when {m:x=0} (solid), with the polynomials made from the first three terms (dashed) and from all five terms (dotted). All three start together. The longer the polynomial, the longer it stays close to the solution.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the series, up to the term in {m:x^4}, of the solution of {m:y'=x^2+y} with {m:y=1} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y'(0)=0+1=1}. Differentiate: {m:y''=2x+y'}, so {m:y''(0)=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>{m:y'''=2+y''}, so {m:y'''(0)=}<span class="blank" data-answers="3">___</span>. Then {m:y''''=y'''}, so {m:y''''(0)=3}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y''(0)=1} and {m:y'''(0)=3}. The series is {m:y=1+x+frac(1, 2)x^2+frac(3, 6)x^3+frac(3, 24)x^4}, which is {m:y=1+x+frac(1, 2)x^2+frac(1, 2)x^3+frac(1, 8)x^4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a Taylor series for a first-order equation</h2>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">{m:y'=3x+y^2} with {m:y=2} when {m:x=0}. Find {m:y''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate both sides. The derivative of {m:y^2} is {m:2y y'}.</li><li>{m:y'(0)=0+2^2=4}, so {m:y''(0)=3+2*2*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You differentiated {m:y^2} as {m:2y}, with no {m:y'}. The chain rule gives {m:2y y'=2*2*4=16}, so {m:y''(0)=3+16=19}, not {m:3+2*2=7}.</li>
+        <li data-if="11">You differentiated {m:y^2} as {m:2y'}, which loses the factor {m:y}. It is {m:2y y'=16}, so {m:y''(0)=3+16=19}, not {m:3+2*4=11}.</li>
+      </ul>
+      <div class="solution"><p>{m:y''=3+2y y'}. At {m:x=0}, {m:y'(0)=4}, so {m:y''(0)=3+2*2*4=19}.</p></div>
+    </div>
+    <div class="q" data-answers="108" data-mode="value">
+      <p class="qtext">For {m:y'=3x+y^2} with {m:y=2} when {m:x=0} you have {m:y''=3+2y y'}, with {m:y'(0)=4} and {m:y''(0)=19}. Find {m:y'''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:3+2y y'} with the product rule: the derivative of {m:2y y'} is {m:2y'*y'+2y*y''}.</li><li>{m:y'''(0)=2*4^2+2*2*19}.</li></ol>
+      <ul class="wrong">
+        <li data-if="76">You left out the {m:2y'^2} term. The product rule on {m:2y y'} gives two terms, {m:2y'^2+2y y''=32+76=108}, not {m:76}.</li>
+        <li data-if="228">You wrote the first term as {m:2y' y''=2*4*19=152}, but the derivative of {m:y} is {m:y'}, so it is {m:2y'*y'=32}. Then {m:y'''(0)=32+76=108}, not {m:152+76=228}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''=2y'^2+2y y''}, so {m:y'''(0)=2*16+2*2*19=32+76=108}.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">{m:y'=x-3y} with {m:y=1} when {m:x=0}. Find the coefficient of {m:x^3} in the Taylor series of {m:y}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'(0)=0-3=-3}. Differentiate: {m:y''=1-3y'}, then {m:y'''=-3y''}.</li><li>{m:y''(0)=1+9=10}, so {m:y'''(0)=-30}. The coefficient is {m:y'''(0)} divided by {m:3!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-30">You gave {m:y'''(0)=-30} itself. The coefficient of {m:x^3} is {m:y'''(0)} divided by {m:3! =6}, which is {m:-5}, not {m:-30}.</li>
+        <li data-if="-10">You divided by 3 instead of {m:3! =6}. {m:frac(-30, 6)=-5}, not {m:frac(-30, 3)=-10}.</li>
+      </ul>
+      <div class="solution"><p>{m:y''(0)=10} and {m:y'''(0)=-30}. The coefficient is {m:frac(-30, 3!)=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="3.58" data-mode="value">
+      <p class="qtext">{m:y'=y+2x} with {m:y=2} when {m:x=0}. Use the terms up to {m:x^3} of its Taylor series to estimate {m:y} when {m:x=0.5}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>{m:y'(0)=2}. Then {m:y''=y'+2} and {m:y'''=y''}.</li><li>The series is {m:y=2+2x+2x^2+frac(2, 3)x^3}. Put in {m:x=0.5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">You stopped at the {m:x^2} term. The {m:x^3} term is {m:frac(2, 3)*0.125=0.083}, which changes the second decimal place: {m:2+1+0.5+0.08=3.58}, not 3.5.</li>
+      </ul>
+      <div class="solution"><p>{m:y''(0)=2+2=4} and {m:y'''(0)=4}. {m:2+2*0.5+2*0.25+frac(2, 3)*0.125=2+1+0.5+0.0833=3.5833}, which is 3.58 to 2 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:y'=2y-x} with {m:y=3} when {m:x=1}. Find the coefficient of {m:(x-1)^3} in the series for {m:y} in powers of {m:x-1}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'(1)=6-1=5}. Then {m:y''=2y'-1} and {m:y'''=2y''}.</li><li>{m:y''(1)=9}, so {m:y'''(1)=18}. Divide by {m:3!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">You gave {m:y'''(1)=18} itself. The coefficient is {m:frac(18, 3!)=frac(18, 6)=3}, not 18.</li>
+        <li data-if="10/3">You lost the {m:-1} when differentiating, because the derivative of {m:-x} is {m:-1}. Then {m:y''(1)=10}, {m:y'''(1)=20} and the coefficient is {m:frac(10, 3)}. The right values are {m:y''(1)=9}, {m:y'''(1)=18} and the coefficient 3.</li>
+      </ul>
+      <div class="solution"><p>{m:y''(1)=2*5-1=9} and {m:y'''(1)=2*9=18}. The coefficient is {m:frac(18, 6)=3}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">The Taylor series of the solution of a first-order equation begins {m:5+2x-3x^2} (the later terms are not shown). Find {m:y''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>The coefficient of {m:x^2} is {m:frac(y''(0), 2!)}.</li><li>So {m:frac(y''(0), 2)=-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You gave the coefficient itself. It equals {m:y''(0)} divided by {m:2! =2}, so {m:y''(0)=2*(-3)=-6}, not {m:-3}.</li>
+        <li data-if="6">The sign is lost. The coefficient is {m:-3}, so {m:y''(0)=2*(-3)=-6}, not 6.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(y''(0), 2)=-3}, so {m:y''(0)=-6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:y'=x^2 y}. Which is {m:y''}?</p>
+      <ul class="options">
+        <li data-correct>{m:2x y+x^2 y'}</li>
+        <li data-why="This differentiates only the y and treats x squared as a constant. The product rule also differentiates x squared, which gives 2x times y as a separate term.">{m:x^2 y'}</li>
+        <li data-why="The derivatives have gone on the wrong factors. Differentiate x squared to get 2x and keep y, then keep x squared and differentiate y to get y prime.">{m:2x y'+x^2 y}</li>
+      </ul>
+      <ol class="ladder"><li>Use the product rule on {m:x^2 y}.</li><li>The derivative of {m:x^2} is {m:2x}.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(x^2 y)=2x*y+x^2*y'}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does a first-order equation need only one starting value before you can build its series?</p>
+      <ul class="options">
+        <li data-correct>The equation gives each derivative from the ones before it</li>
+        <li data-why="A first-order equation has a solution with one arbitrary constant, and the starting value is what fixes it, so one value is needed.">The solution of a first-order equation has no arbitrary constant</li>
+        <li data-why="Higher derivatives are not zero in general. They are found from the equation by differentiating it, using the starting value each time.">Every derivative after the first is zero at the start</li>
+      </ul>
+      <ol class="ladder"><li>Which derivative does the equation give you straight away?</li><li>What do you do to the equation to get the next one?</li></ol>
+      <div class="solution"><p>The equation gives {m:y'} from {m:x} and {m:y}. Differentiating it gives {m:y''} from {m:x}, {m:y} and {m:y'}, and so on. Only {m:y(a)} has to be given.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. A Taylor series for a second-order equation</h2>
+    <p>A second-order equation {m:y''=f(x, y, y')} needs <em>two</em> starting values, {m:y(a)} and {m:y'(a)}. The equation then gives {m:y''(a)}. To go further, differentiate the equation. Now {m:y''} appears on the right as well, because the derivative of {m:y'} is {m:y''}, and each new derivative uses all the earlier ones. The method is the same as in lesson 1, with one more starting value.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a second-order equation, take {m:y(a)} and {m:y'(a)} from the question and {m:y''(a)} from the equation. Then differentiate the equation to get {m:y'''}, and again to get {m:y''''}, putting in the values you already have at {m:x=a} each time. The series is {m:y(a)+y'(a)(x-a)+frac(y''(a), 2!)(x-a)^2+frac(y'''(a), 3!)(x-a)^3} and so on, exactly as before. Any term in {m:y''} that appears on the right of the equation is differentiated to give {m:y'''}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product with x</h3>
+      <p>Find the Taylor series, up to the term in {m:x^4}, of the solution of {m:y''=x y+y'} with {m:y=1} and {m:y'=2} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y(0)=1} and {m:y'(0)=2}. The equation gives {m:y''(0)=0*1+2=2}.</li>
+        <li>Differentiate the equation. The product rule on {m:x y} gives {m:y+x y'}, and the derivative of {m:y'} is {m:y''}. So {m:y'''=y+x y'+y''}. At {m:x=0}: {m:1+0+2=3}.</li>
+        <li>Differentiate again: {m:y''''=y'+y'+x y''+y'''=2y'+x y''+y'''}. At {m:x=0}: {m:4+0+3=7}.</li>
+        <li>{m:y=1+2x+frac(2, 2)x^2+frac(3, 6)x^3+frac(7, 24)x^4}, which is {m:y=1+2x+x^2+frac(1, 2)x^3+frac(7, 24)x^4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential on the right</h3>
+      <p>Find the Taylor series, up to the term in {m:x^4}, of the solution of {m:y''=e^x-y} with {m:y=0} and {m:y'=2} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y''(0)=e^0-0=1}.</li>
+        <li>{m:y'''=e^x-y'}, so {m:y'''(0)=1-2=-1}.</li>
+        <li>{m:y''''=e^x-y''}, so {m:y''''(0)=1-1=0}.</li>
+        <li>{m:y=0+2x+frac(1, 2)x^2-frac(1, 6)x^3+0x^4}. The {m:x^4} term is zero, so the series stops at {m:x^3} in this form.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the square of the first derivative</h3>
+      <p>Find the Taylor series, up to the term in {m:x^4}, of the solution of {m:y''=x-y'^2} with {m:y=0} and {m:y'=1} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y''(0)=0-1^2=-1}.</li>
+        <li>The derivative of {m:y'^2} is {m:2y' y''}. So {m:y'''=1-2y' y''}, and {m:y'''(0)=1-2*1*(-1)=3}.</li>
+        <li>Differentiate {m:-2y' y''} with the product rule: {m:y''''=-2y''^2-2y' y'''}. At {m:x=0}: {m:-2*1-2*1*3=-8}.</li>
+        <li>{m:y=x-frac(1, 2)x^2+frac(3, 6)x^3-frac(8, 24)x^4}, which is {m:y=x-frac(1, 2)x^2+frac(1, 2)x^3-frac(1, 3)x^4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a series about a point that is not zero</h3>
+      <p>Find the series, in powers of {m:x-1} up to {m:(x-1)^4}, of the solution of {m:y''=2y'-y+x} with {m:y=1} and {m:y'=3} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>{m:y''(1)=2*3-1+1=6}.</li>
+        <li>{m:y'''=2y''-y'+1}, so {m:y'''(1)=12-3+1=10}.</li>
+        <li>{m:y''''=2y'''-y''}, so {m:y''''(1)=20-6=14}.</li>
+        <li>{m:y=1+3(x-1)+frac(6, 2)(x-1)^2+frac(10, 6)(x-1)^3+frac(14, 24)(x-1)^4}, which is {m:y=1+3(x-1)+3(x-1)^2+frac(5, 3)(x-1)^3+frac(7, 12)(x-1)^4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking the series against a known solution</h3>
+      <p>Find the series, up to the term in {m:x^4}, of the solution of {m:y''=4y} with {m:y=1} and {m:y'=0} when {m:x=0}. Compare it with the solution from the earlier topics.</p>
+      <ol class="steps">
+        <li>{m:y''(0)=4}. Then {m:y'''=4y'}, so {m:y'''(0)=0}, and {m:y''''=4y''}, so {m:y''''(0)=16}.</li>
+        <li>{m:y=1+frac(4, 2)x^2+frac(16, 24)x^4}, which is {m:y=1+2x^2+frac(2, 3)x^4}.</li>
+        <li>The auxiliary equation {m:m^2=4} gives {m:y=A e^(2x)+B e^(-2x)}. The starting values give {m:A=B=frac(1, 2)}, so {m:y=cosh 2x}. Its series is {m:1+frac((2x)^2, 2!)+frac((2x)^4, 4!)=1+2x^2+frac(2, 3)x^4}, the same as before.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the series, up to the term in {m:x^4}, of the solution of {m:y''=x-y} with {m:y=2} and {m:y'=0} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>{m:y''(0)=0-2=}<span class="blank" data-answers="-2">___</span>.</li>
+        <li>{m:y'''=1-y'}, so {m:y'''(0)=}<span class="blank" data-answers="1">___</span>. Then {m:y''''=-y''}, so {m:y''''(0)=2}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y''(0)=-2}, {m:y'''(0)=1} and {m:y''''(0)=2}. The series is {m:y=2+0x-frac(2, 2)x^2+frac(1, 6)x^3+frac(2, 24)x^4}, which is {m:y=2-x^2+frac(1, 6)x^3+frac(1, 12)x^4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a Taylor series for a second-order equation</h2>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">{m:y''=x y'-3y}, with {m:y=2} and {m:y'=1} when {m:x=0}. Find {m:y'''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:x y'} with the product rule: {m:y'+x y''}.</li><li>{m:y'''=y'+x y''-3y'}. Put in {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You left out the {m:-3y'} that comes from differentiating {m:-3y}. All three parts count: {m:y'''(0)=1+0-3=-2}, not 1.</li>
+        <li data-if="-3">You left out the {m:y'} from the product rule on {m:x y'}. It gives {m:y'+x y''}, so {m:y'''(0)=1+0-3=-2}, not {m:-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''=y'+x y''-3y'=-2y'+x y''}. At {m:x=0}: {m:-2*1+0=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">For {m:y''=x y'-3y}, with {m:y=2} and {m:y'=1} when {m:x=0}, you have {m:y'''=-2y'+x y''} and {m:y''(0)=-6}. Find {m:y''''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:-2y'+x y''}. The product rule on {m:x y''} gives {m:y''+x y'''}.</li><li>{m:y''''=-2y''+y''+x y'''=-y''+x y'''}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You left out the {m:y''} from the product rule on {m:x y''}. The full result is {m:-2y''+y''+0=12-6=6}, not {m:-2y''=12}.</li>
+        <li data-if="-6">You wrote {m:-y''(0)} as {m:-6}, but {m:y''(0)} is itself {m:-6}, so {m:-y''(0)=+6}, not {m:-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:y''''=-2y''+y''+x y'''=-y''+x y'''}. At {m:x=0}: {m:-(-6)+0=6}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2" data-mode="value">
+      <p class="qtext">{m:y''=4y'+y}, with {m:y=3} and {m:y'=-1} when {m:x=0}. Find the coefficient of {m:x^2} in the Taylor series of {m:y}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Put {m:x=0} into the equation to find {m:y''(0)}.</li><li>The coefficient of {m:x^2} is {m:y''(0)} divided by {m:2!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You gave {m:y''(0)=-1} itself. Divide by {m:2! =2}: the coefficient is {m:-frac(1, 2)}, not {m:-1}.</li>
+        <li data-if="11/2">You swapped the starting values. {m:y''(0)=4y'(0)+y(0)=4*(-1)+3=-1}, not {m:4*3-1=11}, so the coefficient is {m:-frac(1, 2)}, not {m:frac(11, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y''(0)=4*(-1)+3=-1}, so the coefficient is {m:frac(-1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-5/6" data-mode="value">
+      <p class="qtext">For {m:y''=4y'+y}, with {m:y=3} and {m:y'=-1} when {m:x=0}, the value {m:y''(0)} is {m:-1}. Find the coefficient of {m:x^3}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Differentiate the equation: {m:y'''=4y''+y'}.</li><li>{m:y'''(0)=4*(-1)+(-1)}. Divide by {m:3!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">You gave {m:y'''(0)=-5} itself. The coefficient is {m:frac(-5, 3!)=-frac(5, 6)}, not {m:-5}.</li>
+        <li data-if="-2/3">You left out the {m:y'} that comes from differentiating {m:y}. Then {m:y'''(0)=-4}, giving {m:-frac(2, 3)}. The right value is {m:y'''(0)=-4-1=-5}, giving {m:-frac(5, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''(0)=4*(-1)+(-1)=-5}, so the coefficient is {m:frac(-5, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/6" data-mode="value">
+      <p class="qtext">{m:y''=y+x}, with {m:y=1} and {m:y'=0} when {m:x=2}. Find the coefficient of {m:(x-2)^3} in the series for {m:y} in powers of {m:x-2}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y''(2)=1+2=3}. Differentiate {m:y+x}: {m:y'''=y'+1}.</li><li>{m:y'''(2)=0+1}. Divide by {m:3!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You gave {m:y'''(2)=1} itself. The coefficient is {m:frac(1, 3!)=frac(1, 6)}, not 1.</li>
+        <li data-if="0">You took the derivative of {m:x} to be 0, but it is 1. So {m:y'''=y'+1=1} at {m:x=2}, and the coefficient is {m:frac(1, 6)}, not 0.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''=y'+1}, so {m:y'''(2)=0+1=1} and the coefficient is {m:frac(1, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.494" data-mode="value">
+      <p class="qtext">{m:y''=x^2+y'}, with {m:y=1} and {m:y'=1} when {m:x=0}. Use the terms up to {m:x^4} of the Taylor series to estimate {m:y} when {m:x=0.4}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:y''(0)=0+1=1}. Differentiate: {m:y'''=2x+y''} and {m:y''''=2+y'''}.</li><li>{m:y'''(0)=1} and {m:y''''(0)=3}, so the series is {m:1+x+frac(1, 2)x^2+frac(1, 6)x^3+frac(1, 8)x^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.491">You stopped at the {m:x^3} term. The {m:x^4} term is {m:frac(1, 8)*0.0256=0.0032}, so the sum is {m:1+0.4+0.08+0.0107+0.0032=1.4939}, which is 1.494, not 1.491.</li>
+      </ul>
+      <div class="solution"><p>{m:1+0.4+frac(1, 2)*0.16+frac(1, 6)*0.064+frac(1, 8)*0.0256=1+0.4+0.08+0.01067+0.0032=1.49387}, which is 1.494 to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many starting values does a second-order equation need before the series can be built?</p>
+      <ul class="options">
+        <li data-correct>Two: the values of y and y' at the start, from the question</li>
+        <li data-why="The equation gives the second derivative, not the first, so the slope at the start has to be given as well as the value of y.">One: the value of y is enough because the equation gives the slope</li>
+        <li data-why="The second derivative at the start is found from the equation once y and its first derivative are known, so it is not an extra starting value.">Three: the values of y, y' and y'' at the start</li>
+      </ul>
+      <ol class="ladder"><li>Which derivative does the equation give you directly?</li><li>What must you already know before you can use the equation?</li></ol>
+      <div class="solution"><p>The equation gives {m:y''} from {m:x}, {m:y} and {m:y'}, so you need {m:y(a)} and {m:y'(a)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:y''=x y}. Which is {m:y'''}?</p>
+      <ul class="options">
+        <li data-correct>{m:y+x y'}</li>
+        <li data-why="This differentiates only y and treats x as a constant. The product rule also differentiates x, which gives 1 times y as a separate term.">{m:x y'}</li>
+        <li data-why="In the second term the y should be differentiated once, to y prime. The second derivative would be two differentiations of y, but only one has been done.">{m:y+x y''}</li>
+      </ul>
+      <ol class="ladder"><li>Use the product rule on {m:x y}.</li><li>The derivative of {m:x} is 1 and the derivative of {m:y} is {m:y'}.</li></ol>
+      <div class="solution"><p>{m:y'''=frac(d, dx)(x y)=1*y+x*y'}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. A series with unknown coefficients</h2>
+    <p>The Taylor method finds the derivatives one at a time. A second method writes the answer as a series with <em>unknown</em> coefficients, {m:y=c_0+c_1 x+c_2 x^2} and so on, and lets the equation decide them. It is the same idea as the trial in the topic on particular integrals: put the trial in, then compare coefficients of each power of {m:x}. The advantage is that you get a rule for every coefficient, and the general solution with its arbitrary constants in one go.</p>
+    <div class="key">
+      <p><b>Key idea:</b> write {m:y=sum(n=0, infinity) c_n x^n}, with the numbers {m:c_n} unknown. Differentiate term by term, put the series into the equation, and compare the coefficients of {m:x^n} on both sides. The coefficient of {m:x^n} in each piece is:</p>
+      <ul>
+        <li>in {m:y}: {m:c_n}, and in {m:x y}: {m:c_(n-1)} (for {m:n>=1}), and in {m:x^2 y}: {m:c_(n-2)} (for {m:n>=2});</li>
+        <li>in {m:y'}: {m:(n+1)c_(n+1)}, and in {m:x y'}: {m:n c_n};</li>
+        <li>in {m:y''}: {m:(n+2)(n+1)c_(n+2)}.</li>
+      </ul>
+      <p>Comparing the coefficients for each {m:n} gives a rule that links each {m:c_n} to earlier ones, called a <b>recurrence</b>. The numbers {m:c_0} and {m:c_1} are not decided by it: they are {m:y(0)} and {m:y'(0)}, the two arbitrary constants of a second-order equation.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the coefficient of x^n gives a recurrence</h3>
+      <p>Find the general solution of {m:y''=x y} as a series, up to the terms in {m:x^7}.</p>
+      <ol class="steps">
+        <li>Write {m:y=sum(n=0, infinity) c_n x^n}. The coefficient of {m:x^n} in {m:y''} is {m:(n+2)(n+1)c_(n+2)}, and in {m:x y} it is {m:c_(n-1)}, which is zero when {m:n=0}.</li>
+        <li>For {m:n=0}: {m:2c_2=0}, so {m:c_2=0}. For {m:n>=1}: {m:(n+2)(n+1)c_(n+2)=c_(n-1)}.</li>
+        <li>{m:n=1}: {m:6c_3=c_0}. {m:n=2}: {m:12c_4=c_1}. {m:n=3}: {m:20c_5=c_2=0}. {m:n=4}: {m:30c_6=c_3}. {m:n=5}: {m:42c_7=c_4}.</li>
+        <li>So {m:c_3=frac(c_0, 6)}, {m:c_4=frac(c_1, 12)}, {m:c_5=0}, {m:c_6=frac(c_0, 180)} and {m:c_7=frac(c_1, 504)}.</li>
+        <li>{m:y=c_0(1+frac(x^3, 6)+frac(x^6, 180))+c_1(x+frac(x^4, 12)+frac(x^7, 504))}. The numbers {m:c_0} and {m:c_1} are free.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first derivative in the equation</h3>
+      <p>Find the general solution of {m:y''+x y'+y=0} as a series, up to the terms in {m:x^6}.</p>
+      <ol class="steps">
+        <li>The coefficients of {m:x^n} are {m:(n+2)(n+1)c_(n+2)} for {m:y''}, {m:n c_n} for {m:x y'} and {m:c_n} for {m:y}. So {m:(n+2)(n+1)c_(n+2)+n c_n+c_n=0}.</li>
+        <li>The last two terms are {m:(n+1)c_n}, so {m:(n+2)(n+1)c_(n+2)=-(n+1)c_n}. Divide by {m:n+1}: {m:c_(n+2)=-frac(c_n, n+2)}.</li>
+        <li>Even terms: {m:c_2=-frac(c_0, 2)}, {m:c_4=-frac(c_2, 4)=frac(c_0, 8)}, {m:c_6=-frac(c_4, 6)=-frac(c_0, 48)}.</li>
+        <li>Odd terms: {m:c_3=-frac(c_1, 3)}, {m:c_5=-frac(c_3, 5)=frac(c_1, 15)}.</li>
+        <li>{m:y=c_0(1-frac(x^2, 2)+frac(x^4, 8)-frac(x^6, 48))+c_1(x-frac(x^3, 3)+frac(x^5, 15))}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first-order equation, and a series you can recognise</h3>
+      <p>Find the series solution of {m:y'=2x y} with {m:y=c_0} when {m:x=0}.</p>
+      <ol class="steps">
+        <li>The coefficient of {m:x^n} in {m:y'} is {m:(n+1)c_(n+1)}, and in {m:2x y} it is {m:2c_(n-1)}. For {m:n=0}: {m:c_1=0}. For {m:n>=1}: {m:(n+1)c_(n+1)=2c_(n-1)}.</li>
+        <li>{m:n=1}: {m:2c_2=2c_0}, so {m:c_2=c_0}. {m:n=3}: {m:4c_4=2c_2}, so {m:c_4=frac(c_0, 2)}. {m:n=5}: {m:6c_6=2c_4}, so {m:c_6=frac(c_0, 6)}. All the odd terms are zero because {m:c_1=0}.</li>
+        <li>{m:y=c_0(1+x^2+frac(x^4, 2)+frac(x^6, 6))}.</li>
+        <li>This is {m:c_0} times {m:1+x^2+frac((x^2)^2, 2!)+frac((x^2)^3, 3!)}, the start of the series of {m:e^(x^2)}. So {m:y=c_0 e^(x^2)}, which you can check: {m:y'=2x c_0 e^(x^2)=2x y}. A first-order equation has one arbitrary constant, {m:c_0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: putting in starting values</h3>
+      <p>Use the series for {m:y''=x y} to find the solution with {m:y=2} and {m:y'=-3} when {m:x=0}, up to the term in {m:x^7}.</p>
+      <ol class="steps">
+        <li>{m:c_0=y(0)=2} and {m:c_1=y'(0)=-3}.</li>
+        <li>{m:c_3=frac(2, 6)=frac(1, 3)}, {m:c_4=frac(-3, 12)=-frac(1, 4)}, {m:c_6=frac(2, 180)=frac(1, 90)} and {m:c_7=frac(-3, 504)=-frac(1, 168)}. Also {m:c_2=c_5=0}.</li>
+        <li>{m:y=2-3x+frac(1, 3)x^3-frac(1, 4)x^4+frac(1, 90)x^6-frac(1, 168)x^7}.</li>
+        <li>Check against lesson 2: {m:y'''=y+x y'} gives {m:y'''(0)=2}, and the coefficient of {m:x^3} is {m:frac(2, 6)=frac(1, 3)}. Both methods agree.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the series stops</h3>
+      <p>Find the odd part of the series solution of {m:y''-x y'+3y=0}.</p>
+      <ol class="steps">
+        <li>The coefficients of {m:x^n} give {m:(n+2)(n+1)c_(n+2)-n c_n+3c_n=0}, so {m:(n+2)(n+1)c_(n+2)=(n-3)c_n}.</li>
+        <li>{m:n=1}: {m:6c_3=-2c_1}, so {m:c_3=-frac(c_1, 3)}. {m:n=3}: {m:20c_5=0*c_3=0}, so {m:c_5=0}, and every later odd term is zero too.</li>
+        <li>The odd part is exactly {m:c_1(x-frac(x^3, 3))}. Check it: {m:y=x-frac(x^3, 3)} gives {m:y''=-2x}, {m:-x y'=-x+x^3} and {m:3y=3x-x^3}. The sum is {m:-2x-x+x^3+3x-x^3=0}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the coefficients {m:c_4} and {m:c_5} of the series solution of {m:y''=x^2 y}.</p>
+      <ol class="steps">
+        <li>The coefficient of {m:x^n} in {m:x^2 y} is {m:c_(n-2)}, so {m:(n+2)(n+1)c_(n+2)=c_(n-2)} for {m:n>=2}. Also {m:c_2=c_3=0}.</li>
+        <li>{m:n=2}: {m:12c_4=c_0}, so {m:c_4} is {m:c_0} divided by <span class="blank" data-answers="12">___</span>.</li>
+        <li>{m:n=3}: {m:20c_5=c_1}, so {m:c_5} is {m:c_1} divided by <span class="blank" data-answers="20">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:c_4=frac(c_0, 12)} and {m:c_5=frac(c_1, 20)}. The next terms are {m:c_6=c_7=0} and {m:c_8=frac(c_4, 56)=frac(c_0, 672)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a series with unknown coefficients</h2>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">The series {m:y=sum(n=0, infinity) c_n x^n} solves {m:y''=3y}, with {m:c_0=2} and {m:c_1=0}. Find {m:c_4}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Compare the coefficients of {m:x^n}: {m:(n+2)(n+1)c_(n+2)=3c_n}.</li><li>{m:n=0}: {m:2c_2=3c_0}, so {m:c_2=3}. Then {m:n=2}: {m:12c_4=3c_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/4">You divided by 4 only, and forgot the factor {m:(n+1)=3} in {m:(n+2)(n+1)=12}. {m:12c_4=3c_2=9}, so {m:c_4=frac(9, 12)=frac(3, 4)}, not {m:frac(9, 4)}.</li>
+        <li data-if="9">You did not divide. {m:12c_4=3c_2=9}, so {m:c_4=frac(9, 12)=frac(3, 4)}, not 9.</li>
+      </ul>
+      <div class="solution"><p>{m:2c_2=3*2=6} gives {m:c_2=3}. {m:12c_4=3*3=9} gives {m:c_4=frac(9, 12)=frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="5/2" data-mode="value">
+      <p class="qtext">The series {m:y=sum(n=0, infinity) c_n x^n} solves {m:y'=3x^2 y}, with {m:c_0=5}. Find {m:c_6}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The coefficient of {m:x^n} in {m:x^2 y} is {m:c_(n-2)}, so {m:(n+1)c_(n+1)=3c_(n-2)} for {m:n>=2}.</li><li>{m:n=2}: {m:3c_3=3c_0}, so {m:c_3=5}. Then {m:n=5}: {m:6c_6=3c_3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You did not divide by 6. {m:6c_6=3c_3=15}, so {m:c_6=frac(15, 6)=frac(5, 2)}, not 15.</li>
+        <li data-if="5/6">You left out the 3 on the right. {m:6c_6=3c_3=15}, so {m:c_6=frac(15, 6)=frac(5, 2)}, not {m:frac(5, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:c_3=c_0=5}. {m:6c_6=3*5=15}, so {m:c_6=frac(15, 6)=frac(5, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2" data-mode="value">
+      <p class="qtext">The series {m:y=sum(n=0, infinity) c_n x^n} solves {m:y''+x y=0}, with {m:c_0=0} and {m:c_1=6}. Find {m:c_4}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y''=-x y}, so the coefficient of {m:x^n} gives {m:(n+2)(n+1)c_(n+2)=-c_(n-1)}.</li><li>{m:n=2}: {m:12c_4=-c_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You lost the minus sign. The equation is {m:y''=-x y}, so {m:12c_4=-c_1=-6} and {m:c_4=-frac(1, 2)}, not {m:frac(1, 2)}.</li>
+        <li data-if="-3/2">You divided by 4, but {m:(n+2)(n+1)=4*3=12}. {m:12c_4=-6} gives {m:c_4=-frac(1, 2)}, not {m:-frac(3, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:12c_4=-c_1=-6}, so {m:c_4=-frac(6, 12)=-frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="2/5" data-mode="value">
+      <p class="qtext">The series {m:y=sum(n=0, infinity) c_n x^n} solves {m:y''=x y'+y}, with {m:c_1=6}. Find {m:c_5}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The coefficient of {m:x^n} gives {m:(n+2)(n+1)c_(n+2)=n c_n+c_n=(n+1)c_n}.</li><li>Cancel {m:n+1}: {m:c_(n+2)=frac(c_n, n+2)}. Find {m:c_3} first.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/10">You divided {m:c_3=2} by 20 and left out the factor {m:(n+1)=4} on the right. The rule is {m:20c_5=4c_3=8}, so {m:c_5=frac(8, 20)=frac(2, 5)}, not {m:frac(1, 10)}.</li>
+        <li data-if="2">You gave {m:c_3=2}, not {m:c_5}. Then {m:c_5=frac(c_3, 5)=frac(2, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:c_3=frac(c_1, 3)=2}. {m:c_5=frac(c_3, 5)=frac(2, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A solution begins {m:y=4-3x+5x^2+2x^3} (the later terms are not shown). Find {m:y'''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiating {m:c_3 x^3} three times gives {m:3!*c_3}.</li><li>The coefficient of {m:x^3} is 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You gave the coefficient of {m:x^3}. Three differentiations of {m:2x^3} give {m:3!*2=12}, not 2.</li>
+        <li data-if="6">You multiplied by 3 instead of {m:3! =6}. {m:6*2=12}, not {m:3*2=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''(0)=3!*2=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The series is {m:y=sum(n=0, infinity) c_n x^n}. Which is the coefficient of {m:x^n} in {m:y''}?</p>
+      <ul class="options">
+        <li data-correct>{m:(n+2)(n+1)c_(n+2)}</li>
+        <li data-why="This is the number that multiplies x to the power n minus 2 after differentiating twice. The term needed for x to the power n comes from the term with power n plus 2.">{m:n(n-1)c_n x^(n-2)}</li>
+        <li data-why="That is the coefficient of x to the power n in the first derivative. A second differentiation takes the power down by two, so two factors are needed.">{m:(n+1)c_(n+1)}</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate {m:c_(n+2) x^(n+2)} twice.</li><li>Which term of {m:y} becomes a multiple of {m:x^n}?</li></ol>
+      <div class="solution"><p>{m:frac(d^2, dx^2)(c_(n+2) x^(n+2))=(n+2)(n+1)c_(n+2) x^n}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why are {m:c_0} and {m:c_1} left free in the series solution of {m:y''=x y}?</p>
+      <ul class="options">
+        <li data-correct>They are y(0) and y'(0), which the equation does not decide by itself</li>
+        <li data-why="The first comparison gives c two equal to zero, and nothing else. It does not force c zero or c one to be zero, so they can take any values.">Both of them have to be zero for the equation to hold true at the start</li>
+        <li data-why="Nothing cancels. The recurrence never gives the first two numbers from the equation, so they stay as the two arbitrary constants of a second-order equation.">They are mistakes in the working that cancel out later on in the series</li>
+      </ul>
+      <ol class="ladder"><li>How many arbitrary constants does a second-order equation have?</li><li>Which values does the series start with?</li></ol>
+      <div class="solution"><p>{m:c_0=y(0)} and {m:c_1=y'(0)}. A second-order equation has two arbitrary constants, and the comparison of coefficients gives every other {m:c_n} in terms of these two.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The series {m:y=sum(n=0, infinity) c_n x^n} solves {m:y'=y}. Which rule links the coefficients?</p>
+      <ul class="options">
+        <li data-correct>{m:(n+1)c_(n+1)=c_n}</li>
+        <li data-why="The first derivative of c to the n plus one times x to the n plus one has a factor n plus one, so the coefficient of x to the n in y prime is not just c to the n plus one.">{m:c_(n+1)=c_n}</li>
+        <li data-why="The right-hand side is y, whose coefficient of x to the n is c to the n, with no extra factor. The factor n plus one belongs only to the derivative.">{m:(n+1)c_(n+1)=(n+1)c_n}</li>
+      </ul>
+      <ol class="ladder"><li>The coefficient of {m:x^n} in {m:y'} is {m:(n+1)c_(n+1)}.</li><li>The coefficient of {m:x^n} in {m:y} is {m:c_n}.</li></ol>
+      <div class="solution"><p>Comparing the coefficients of {m:x^n} on both sides of {m:y'=y} gives {m:(n+1)c_(n+1)=c_n}. With {m:c_0=1} this gives {m:c_n=frac(1, n!)}, the series of {m:e^x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Changing the independent variable: x = e^t</h2>
+    <p>The equation {m:x^2 y''+3x y'+y=0} has coefficients that change with {m:x}, so the auxiliary equation does not apply. But look at the pattern: each term has a power of {m:x} that matches the order of its derivative, {m:x^2} with {m:y''}, {m:x} with {m:y'}, and no {m:x} with {m:y}. The substitution {m:x=e^t}, which means {m:t=ln x}, turns this pattern into constant coefficients. Exam questions give you the substitution; your job is to carry it out and then solve the new equation with the methods of the earlier topics.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with {m:x=e^t} the chain rule gives {m:frac(dy, dx)=frac(1, x) frac(dy, dt)}, so {m:x frac(dy, dx)=frac(dy, dt)}. A second differentiation (done in the prove-it section) gives {m:x^2 frac(d^2y, dx^2)=frac(d^2y, dt^2)-frac(dy, dt)}. So {m:x^2 y''+p x y'+q y=f(x)} becomes {m:frac(d^2y, dt^2)+(p-1) frac(dy, dt)+q y=f(e^t)}. Solve this with the auxiliary equation and a particular integral, then replace {m:t} by {m:ln x}. A term {m:e^(m t)} becomes {m:x^m}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first-order equation</h3>
+      <p>Use {m:x=e^t} to solve {m:x frac(dy, dx)+2y=0}.</p>
+      <ol class="steps">
+        <li>The chain rule gives {m:frac(dy, dx)=frac(dy, dt)*frac(dt, dx)=frac(1, x) frac(dy, dt)}, so {m:x frac(dy, dx)=frac(dy, dt)}.</li>
+        <li>The equation becomes {m:frac(dy, dt)+2y=0}, so {m:y=A e^(-2t)}.</li>
+        <li>Replace {m:e^(-2t)=(e^t)^(-2)=x^(-2)}. So {m:y=frac(A, x^2)}. Check: {m:x y'=-frac(2A, x^2)}, and {m:-frac(2A, x^2)+frac(2A, x^2)=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated root</h3>
+      <p>Use {m:x=e^t} to find the general solution of {m:x^2 y''+3x y'+y=0}.</p>
+      <ol class="steps">
+        <li>Here {m:p=3} and {m:q=1}, so the equation becomes {m:frac(d^2y, dt^2)+2 frac(dy, dt)+y=0}.</li>
+        <li>The auxiliary equation is {m:m^2+2m+1=(m+1)^2=0}, so {m:m=-1} is repeated and {m:y=(A+B t)e^(-t)}.</li>
+        <li>Replace {m:t=ln x} and {m:e^(-t)=frac(1, x)}: {m:y=frac(A+B ln x, x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of x on the right-hand side</h3>
+      <p>Use {m:x=e^t} to find the general solution of {m:x^2 y''-2x y'+2y=x^3}.</p>
+      <ol class="steps">
+        <li>Here {m:p=-2} and {m:q=2}, so the equation becomes {m:frac(d^2y, dt^2)-3 frac(dy, dt)+2y=e^(3t)}, because {m:x^3=e^(3t)}.</li>
+        <li>The auxiliary equation is {m:m^2-3m+2=(m-1)(m-2)=0}, so {m:y_c=A e^t+B e^(2t)}.</li>
+        <li>Try {m:y=k e^(3t)}. The left side is {m:(9-9+2)k e^(3t)=2k e^(3t)}, so {m:2k=1} and {m:k=frac(1, 2)}.</li>
+        <li>So {m:y=A e^t+B e^(2t)+frac(1, 2)e^(3t)}, and with {m:e^(m t)=x^m}: {m:y=A x+B x^2+frac(1, 2)x^3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm on the right-hand side and complex roots</h3>
+      <p>Use {m:x=e^t} to find the general solution of {m:x^2 y''+x y'+4y=8 ln x}.</p>
+      <ol class="steps">
+        <li>Here {m:p=1} and {m:q=4}, so the equation becomes {m:frac(d^2y, dt^2)+4y=8t}, because {m:ln x=t}.</li>
+        <li>The auxiliary equation {m:m^2+4=0} gives {m:m=plusminus 2i}, so {m:y_c=A cos 2t+B sin 2t}.</li>
+        <li>Try {m:y=k t+r}. Then {m:4k t+4r=8t}, so {m:k=2} and {m:r=0}. The particular integral is {m:y=2t}.</li>
+        <li>So {m:y=A cos 2t+B sin 2t+2t}. Replace {m:t=ln x}: {m:y=A cos(2 ln x)+B sin(2 ln x)+2 ln x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting values</h3>
+      <p>Use {m:x=e^t} to solve {m:x^2 y''-4x y'+6y=0} with {m:y=3} and {m:y'=7} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>Here {m:p=-4} and {m:q=6}, so the equation becomes {m:frac(d^2y, dt^2)-5 frac(dy, dt)+6y=0}. The auxiliary equation is {m:(m-2)(m-3)=0}, so {m:y=A e^(2t)+B e^(3t)=A x^2+B x^3}.</li>
+        <li>Now use the starting values with {m:y} as a function of {m:x}: {m:y(1)=A+B=3}, and {m:y'=2A x+3B x^2} gives {m:y'(1)=2A+3B=7}.</li>
+        <li>Double the first equation to get {m:2A+2B=6}, and subtract it from {m:2A+3B=7}: {m:B=1}, so {m:A=2}. The solution is {m:y=2x^2+x^3}.</li>
+        <li>Check the equation: {m:x^2(4+6x)-4x(4x+3x^2)+6(2x^2+x^3)=4x^2+6x^3-16x^2-12x^3+12x^2+6x^3=0}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Use {m:x=e^t} to find the general solution of {m:x^2 y''+4x y'+2y=0}.</p>
+      <ol class="steps">
+        <li>Here {m:p=4} and {m:q=2}, so the equation becomes {m:frac(d^2y, dt^2)+alpha frac(dy, dt)+2y=0}, where {m:alpha=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The auxiliary equation {m:m^2+3m+2=0} has the roots {m:m=-1} and {m:m=}<span class="blank" data-answers="-2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The equation in {m:t} is {m:frac(d^2y, dt^2)+3 frac(dy, dt)+2y=0}, with roots {m:-1} and {m:-2}. So {m:y=A e^(-t)+B e^(-2t)}, which is {m:y=frac(A, x)+frac(B, x^2)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: changing the independent variable</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">With {m:x=e^t}, {m:x^2 y''+7x y'+3y=0} becomes {m:frac(d^2y, dt^2)+alpha frac(dy, dt)+3y=0}. Find {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x^2 y''} becomes {m:frac(d^2y, dt^2)-frac(dy, dt)}, and {m:x y'} becomes {m:frac(dy, dt)}.</li><li>Collect the {m:frac(dy, dt)} terms: {m:7-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You kept the 7 from the original equation. The term {m:x^2 y''} also gives {m:-frac(dy, dt)}, so the coefficient is {m:7-1=6}, not 7.</li>
+        <li data-if="8">You added 1 instead of subtracting. {m:x^2 y''} gives {m:-frac(dy, dt)}, so the coefficient is {m:7-1=6}, not {m:7+1=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2 y''+7x y'+3y} becomes {m:frac(d^2y, dt^2)-frac(dy, dt)+7 frac(dy, dt)+3y}, so {m:alpha=7-1=6}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">With {m:x=e^t}, {m:x^2 y''-3x y'+4y=0} becomes an equation whose auxiliary equation has one repeated root. Find the root. Type only the number.</p>
+      <ol class="ladder"><li>The equation in {m:t} is {m:frac(d^2y, dt^2)-4 frac(dy, dt)+4y=0}.</li><li>Its auxiliary equation is {m:m^2-4m+4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">The sign is wrong. {m:m^2-4m+4=(m-2)^2=0} means {m:m-2=0}, so {m:m=2}, not {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:p-1=-4}, so {m:m^2-4m+4=(m-2)^2=0} and {m:m=2}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:x^2 y''+2x y'-6y=0} has the general solution {m:y=A x^(m_1)+B x^(m_2)} with {m:m_1>m_2}. Find {m:m_1}. Type only the number.</p>
+      <ol class="ladder"><li>With {m:x=e^t} the equation becomes {m:frac(d^2y, dt^2)+frac(dy, dt)-6y=0}.</li><li>Solve {m:m^2+m-6=0}. A term {m:e^(m t)} is {m:x^m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You gave the number in the bracket with its own sign. {m:(m+3)(m-2)=0} gives {m:m=-3} or {m:m=2}, so the larger is 2, not {m:-2}.</li>
+        <li data-if="3">You gave the number in the bracket with its own sign. {m:(m+3)=0} means {m:m=-3}, not 3. The roots are {m:-3} and 2, so the larger is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2+m-6=(m+3)(m-2)=0}, so the exponents are {m:-3} and 2, and the larger is 2.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:x^2 y''+x y'-9y=5x^2} becomes {m:frac(d^2y, dt^2)-9y=5e^(2t)} with {m:x=e^t}. A particular integral is {m:y=k e^(2t)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:y=k e^(2t)} twice with respect to {m:t}: {m:frac(d^2y, dt^2)=4k e^(2t)}.</li><li>The equation gives {m:4k-9k=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The sign is lost. {m:4k-9k=-5k=5} gives {m:k=-1}, not 1.</li>
+        <li data-if="5/13">You added the {m:9k}. The equation has {m:-9y}, so {m:4k-9k=-5k=5} and {m:k=-1}. The fraction {m:frac(5, 13)} comes from {m:4k+9k}.</li>
+      </ul>
+      <div class="solution"><p>{m:4k e^(2t)-9k e^(2t)=5e^(2t)} gives {m:-5k=5}, so {m:k=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The general solution of an equation is {m:y=frac(A+B ln x, x)}, with {m:y=3} and {m:y'=1} when {m:x=1}. Find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y(1)=A}, so {m:A=3}. Differentiate with the quotient rule: {m:y'=frac(B-A-B ln x, x^2)}.</li><li>{m:y'(1)=B-A=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You forgot the {m:-A} from differentiating {m:frac(1, x)}, and took {m:y'(1)=B}. The quotient rule gives {m:y'(1)=B-A=1}, so {m:B=1+3=4}, not 1.</li>
+        <li data-if="2">You turned {m:B-A=1} into {m:B=A-1=2}. Add {m:A} to both sides: {m:B=1+A=4}, not 2.</li>
+      </ul>
+      <div class="solution"><p>{m:A=3}. {m:y'(1)=B-3=1}, so {m:B=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The substitution is {m:x=e^t}. What is {m:t} in terms of {m:x}?</p>
+      <ul class="options">
+        <li data-correct>{m:t=ln x}</li>
+        <li data-why="This is the other way round. Taking natural logarithms of both sides of x equals e to the t gives t equals the natural logarithm of x.">{m:t=e^x}</li>
+        <li data-why="The reciprocal of x is not what the substitution gives. The inverse of the exponential is the logarithm, and that is the function that undoes e to the t.">{m:t=frac(1, x)}</li>
+      </ul>
+      <ol class="ladder"><li>Which function undoes {m:e^t}?</li><li>Take natural logarithms of both sides of {m:x=e^t}.</li></ol>
+      <div class="solution"><p>{m:ln x=ln(e^t)=t}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">With {m:x=e^t}, {m:x^2 y''+6x y'+6y=0} becomes which equation?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(d^2y, dt^2)+5 frac(dy, dt)+6y=0}</li>
+        <li data-why="The coefficient 6 of the first derivative is not kept. The second-derivative term also contributes minus the first derivative, so one has to be taken off.">{m:frac(d^2y, dt^2)+6 frac(dy, dt)+6y=0}</li>
+        <li data-why="The extra first-derivative term from the second derivative is subtracted, not added. Seven is the coefficient you get from adding one by mistake.">{m:frac(d^2y, dt^2)+7 frac(dy, dt)+6y=0}</li>
+      </ul>
+      <ol class="ladder"><li>{m:x^2 y''} becomes {m:frac(d^2y, dt^2)-frac(dy, dt)}.</li><li>{m:x y'} becomes {m:frac(dy, dt)}.</li></ol>
+      <div class="solution"><p>{m:frac(d^2y, dt^2)-frac(dy, dt)+6 frac(dy, dt)+6y=frac(d^2y, dt^2)+5 frac(dy, dt)+6y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does the substitution {m:x=e^t} help with {m:x^2 y''+p x y'+q y=0}?</p>
+      <ul class="options">
+        <li data-correct>The new equation has constant numbers in front of each of its terms</li>
+        <li data-why="The derivatives are not zero. They are written in terms of t, and the new equation still has first and second derivatives, only with constant numbers in front.">It makes all the derivatives of y equal to zero at every point</li>
+        <li data-why="Starting values are still needed to find the two arbitrary constants. The substitution changes the variable, not how many constants the general solution has.">It removes the need for any starting values at all in the whole problem</li>
+      </ul>
+      <ol class="ladder"><li>Compare the coefficients before and after the substitution.</li><li>Which earlier topic solves equations with constant coefficients?</li></ol>
+      <div class="solution"><p>In the new equation the coefficients {m:p-1} and {m:q} are numbers, so the auxiliary equation method applies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Changing the dependent variable</h2>
+    <p>The other kind of substitution replaces {m:y} by a new variable {m:z} that is made from {m:y} and {m:x}, such as {m:z=x y} or {m:z=frac(y, x)}. The question tells you which one to use. You write the derivatives of {m:y} in terms of the derivatives of {m:z} (the product rule does the work), put them into the equation, and simplify. The new equation in {m:z} is one that you can solve: it may have constant coefficients, or it may separate. Then you replace {m:z} by its expression to get {m:y}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with {m:z=x y}, the product rule gives {m:z'=y+x y'} and {m:z''=2y'+x y''}. With {m:y=x z}, it gives {m:y'=z+x z'}. Substitute into the equation, cancel what you can, solve for {m:z}, and finish by writing {m:y} in terms of {m:x}. Always check that the derivatives you substitute are the derivatives of the right function.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a second-order equation that becomes constant-coefficient</h3>
+      <p>Use {m:z=x y} to find the general solution of {m:x y''+2y'-4x y=0}.</p>
+      <ol class="steps">
+        <li>The product rule gives {m:z'=y+x y'} and {m:z''=y'+y'+x y''=2y'+x y''}.</li>
+        <li>The left side of the equation is exactly {m:x y''+2y'}, which is {m:z''}. And {m:4x y=4z}. So the equation becomes {m:z''-4z=0}.</li>
+        <li>The auxiliary equation {m:m^2-4=0} gives {m:m=plusminus 2}, so {m:z=A e^(2x)+B e^(-2x)}.</li>
+        <li>Since {m:z=x y}, the general solution is {m:y=frac(A e^(2x)+B e^(-2x), x)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a right-hand side</h3>
+      <p>Use {m:z=x y} to find the general solution of {m:x y''+2y'+4x y=8x}.</p>
+      <ol class="steps">
+        <li>As before, {m:x y''+2y'=z''} and {m:4x y=4z}. The right side {m:8x} stays as it is. So {m:z''+4z=8x}.</li>
+        <li>The auxiliary equation {m:m^2+4=0} gives {m:z_c=A cos 2x+B sin 2x}.</li>
+        <li>Try {m:z=k x+r}. Then {m:z''=0}, so {m:4k x+4r=8x}, which gives {m:k=2} and {m:r=0}. A particular integral is {m:z=2x}.</li>
+        <li>So {m:z=A cos 2x+B sin 2x+2x}, and {m:y=frac(z, x)=frac(A cos 2x+B sin 2x, x)+2}. Check the constant part: {m:y=2} gives {m:0+0+4x*2=8x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first-order equation that separates</h3>
+      <p>Use {m:z=frac(y, x)} to solve {m:y'=frac(x^2+y^2, x y)}.</p>
+      <ol class="steps">
+        <li>Write {m:y=x z}, so {m:y'=z+x z'}. The right side is {m:frac(x^2+x^2 z^2, x*x z)=frac(1+z^2, z)}.</li>
+        <li>So {m:z+x z'=frac(1+z^2, z)}, and {m:x z'=frac(1+z^2, z)-z=frac(1, z)}.</li>
+        <li>Separate the variables: {m:z dz=frac(dx, x)}. Integrate: {m:frac(z^2, 2)=ln x+C}.</li>
+        <li>Put back {m:z=frac(y, x)}: {m:y^2=x^2(2 ln x+K)}, where {m:K=2C}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a first-order equation with a starting value</h3>
+      <p>Use {m:z=frac(y, x)} to solve {m:y'=frac(y, x)+frac(y^2, x^2)} with {m:y=2} when {m:x=1}.</p>
+      <ol class="steps">
+        <li>Write {m:y=x z}, so {m:y'=z+x z'}. The right side is {m:z+z^2}. So {m:z+x z'=z+z^2}, which gives {m:x z'=z^2}.</li>
+        <li>Separate the variables: {m:frac(dz, z^2)=frac(dx, x)}. Integrate: {m:-frac(1, z)=ln x+C}.</li>
+        <li>When {m:x=1}, {m:z=frac(2, 1)=2}, so {m:-frac(1, 2)=0+C} and {m:C=-frac(1, 2)}.</li>
+        <li>{m:z=frac(1, frac(1, 2)-ln x)=frac(2, 1-2 ln x)}, so {m:y=x z=frac(2x, 1-2 ln x)}. Check: {m:y(1)=2}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Use {m:z=x y} to find the general solution of {m:x y''+2y'+25x y=0}.</p>
+      <ol class="steps">
+        <li>As before, {m:x y''+2y'=z''}, and {m:25x y=25z}. So {m:z''+alpha z=0}, where {m:alpha=}<span class="blank" data-answers="25">___</span>.</li>
+        <li>The auxiliary equation {m:m^2+25=0} gives {m:m=plusminus 5i}, so {m:z=A cos(wx)+B sin(wx)} with {m:w=}<span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z''+25z=0} gives {m:z=A cos 5x+B sin 5x}. Since {m:y=frac(z, x)}, the general solution is {m:y=frac(A cos 5x+B sin 5x, x)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: changing the dependent variable</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:z=x y}. At {m:x=2}, {m:y'=-1} and {m:y''=5}. Find {m:z''} at that point. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:z=x y} twice: {m:z''=2y'+x y''}.</li><li>Put in {m:x=2}, {m:y'=-1} and {m:y''=5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You left out the {m:2y'} term. The product rule twice gives {m:z''=2y'+x y''=-2+10=8}, not {m:x y''=10}.</li>
+        <li data-if="9">You used {m:y'} instead of {m:2y'}. The derivative of {m:y} appears twice, so {m:z''=2*(-1)+2*5=8}, not {m:-1+10=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:z''=2y'+x y''=2*(-1)+2*5=-2+10=8}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">With {m:z=x y}, {m:x y''+2y'-9x y=0} becomes {m:z''=alpha z}. Find {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x y''+2y'=z''} and {m:x y=z}.</li><li>The equation is {m:z''-9z=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-9">The sign is wrong. {m:z''-9z=0} means {m:z''=9z}, so {m:alpha=9}, not {m:-9}.</li>
+        <li data-if="3">You took the square root, which is the exponent in the solution {m:e^(3x)}. The equation itself is {m:z''=9z}, so {m:alpha=9}, not 3.</li>
+      </ul>
+      <div class="solution"><p>{m:z''-9z=0}, so {m:z''=9z} and {m:alpha=9}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:x y''+2y'+16x y=0} has the general solution {m:y=frac(A cos w x+B sin w x, x)}. Find {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>With {m:z=x y} the equation becomes {m:z''+16z=0}.</li><li>The auxiliary equation {m:m^2+16=0} has the roots {m:m=plusminus w i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You gave {m:w^2}. The auxiliary equation {m:m^2+16=0} gives {m:m=plusminus 4i}, so {m:w=4}, not 16.</li>
+      </ul>
+      <div class="solution"><p>{m:z''+16z=0}, so {m:m^2=-16}, {m:m=plusminus 4i} and {m:w=4}.</p></div>
+    </div>
+    <div class="q" data-answers="-0.339" data-mode="value">
+      <p class="qtext">A solution of an equation is {m:y=frac(3 cos 2x+sin 2x, x)}. Find {m:y} when {m:x=1}. Give your answer to 3 decimal places, with your calculator in radians.</p>
+      <ol class="ladder"><li>Put {m:x=1}: {m:y=3 cos 2+sin 2}, with the angle 2 in radians.</li><li>{m:cos 2=-0.416} and {m:sin 2=0.909}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.033">Your calculator was in degrees. In degrees {m:3 cos 2+sin 2=3.033}. In radians {m:3 cos 2+sin 2=-1.248+0.909=-0.339}.</li>
+      </ul>
+      <div class="solution"><p>{m:y(1)=3 cos 2+sin 2=3*(-0.416)+0.909=-1.248+0.909=-0.339}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">With {m:y=x z}, the equation {m:y'=frac(2y, x)+frac(y^2, x^2)} becomes {m:x z'=alpha z+z^2}. Find {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=z+x z'}, and the right side is {m:2z+z^2}.</li><li>{m:z+x z'=2z+z^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You forgot the {m:z} that the product rule gives, and took {m:y'=x z'}. The equation is {m:z+x z'=2z+z^2}, so {m:x z'=z+z^2} and {m:alpha=1}, not 2.</li>
+        <li data-if="3">You added {m:z} instead of subtracting it. {m:x z'=2z+z^2-z=z+z^2}, so {m:alpha=1}, not {m:2+1=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:z+x z'=2z+z^2}, so {m:x z'=z+z^2} and {m:alpha=1}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">With {m:y=x z}, the equation {m:y'=frac(x^2+4y^2, x y)} becomes {m:x z'=frac(1+alpha z^2, z)}. Find {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>The right side is {m:frac(1+4z^2, z)} and {m:y'=z+x z'}.</li><li>{m:x z'=frac(1+4z^2, z)-z}. Write {m:z} as {m:frac(z^2, z)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You forgot to take away the {m:z} from the product rule. {m:frac(1+4z^2, z)-z=frac(1+3z^2, z)}, so {m:alpha=3}, not 4.</li>
+        <li data-if="5">You added {m:z^2} instead of subtracting it. {m:frac(1+4z^2-z^2, z)=frac(1+3z^2, z)}, so {m:alpha=3}, not 5.</li>
+      </ul>
+      <div class="solution"><p>{m:x z'=frac(1+4z^2, z)-z=frac(1+4z^2-z^2, z)=frac(1+3z^2, z)}, so {m:alpha=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which substitution turns {m:x y''+2y'+4x y=0} into {m:z''+4z=0}?</p>
+      <ul class="options">
+        <li data-correct>{m:z=x y}</li>
+        <li data-why="With this substitution y equals x times z, and the second derivative of y has an extra term in z prime, which leaves x in the coefficients and does not give a constant-coefficient equation.">{m:z=frac(y, x)}</li>
+        <li data-why="This replaces y by its derivative, which lowers the order of the equation but does not remove the x from the coefficients, so it does not give z double prime plus 4z.">{m:z=y'}</li>
+      </ul>
+      <ol class="ladder"><li>Which substitution gives {m:z''=x y''+2y'}?</li><li>Differentiate each option twice.</li></ol>
+      <div class="solution"><p>{m:z=x y} gives {m:z''=x y''+2y'}, which is the first two terms of the equation, and {m:4x y=4z}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">After you have solved the new equation for {m:z}, what is the last step?</p>
+      <ul class="options">
+        <li data-correct>Write y in terms of x using the substitution</li>
+        <li data-why="The substitution connects y and z directly, so y is found by rearranging it, not by differentiating. Differentiating would give a different function.">Differentiate z to get y</li>
+        <li data-why="The question asked for y as a function of x, and z is only a helper variable that was introduced to make the equation easier to solve.">Nothing, because z is the answer to the question</li>
+      </ul>
+      <ol class="ladder"><li>What did the question ask for?</li><li>How are {m:y} and {m:z} connected?</li></ol>
+      <div class="solution"><p>The question asks for {m:y}. Use the substitution to replace {m:z}, for example {m:y=frac(z, x)} when {m:z=x y}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The substitution is {m:x=e^t}. Show that {m:x^2 frac(d^2y, dx^2)=frac(d^2y, dt^2)-frac(dy, dt)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>First find {m:frac(dy, dx)} using {m:frac(dt, dx)=frac(1, x)}.</li><li>Differentiate {m:frac(1, x) frac(dy, dt)} with the product rule, and use the chain rule again on {m:frac(dy, dt)}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(dt, dx)=frac(1, x)}, so {m:frac(dy, dx)=frac(1, x) frac(dy, dt)}. Differentiate with respect to {m:x}: {m:frac(d^2y, dx^2)=-frac(1, x^2) frac(dy, dt)+frac(1, x) frac(d, dx)(frac(dy, dt))}. By the chain rule {m:frac(d, dx)(frac(dy, dt))=frac(1, x) frac(d^2y, dt^2)}. So {m:frac(d^2y, dx^2)=frac(1, x^2)(frac(d^2y, dt^2)-frac(dy, dt))}. Multiply by {m:x^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=frac(1, x) frac(dy, dt)}</li><li><b>M1</b> for the product rule on {m:frac(1, x) frac(dy, dt)}, giving {m:-frac(1, x^2) frac(dy, dt)} and a second term</li><li><b>M1</b> for the chain rule {m:frac(d, dx)(frac(dy, dt))=frac(1, x) frac(d^2y, dt^2)}</li><li><b>A1</b> for {m:frac(d^2y, dx^2)=frac(1, x^2)(frac(d^2y, dt^2)-frac(dy, dt))} and multiplying by {m:x^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that if {m:z=x y} then {m:z''=x y''+2y'}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the product rule for {m:z'}.</li><li>Differentiate {m:z'} again, using the product rule on {m:x y'}.</li></ol>
+      <div class="solution">
+        <p>{m:z'=y+x y'}. Then {m:z''=y'+(y'+x y'')=2y'+x y''}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:z'=y+x y'}</li><li><b>M1</b> for differentiating {m:y+x y'} with the product rule on {m:x y'}</li><li><b>A1</b> for {m:z''=2y'+x y''}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Given that {m:y''=x y'+y}, show that {m:y'''=2y'+x y''} and that {m:y''''=3y''+x y'''}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate both sides of {m:y''=x y'+y} with respect to {m:x}.</li><li>The product rule on {m:x y'} gives {m:y'+x y''}.</li></ol>
+      <div class="solution">
+        <p>{m:y'''=(y'+x y'')+y'=2y'+x y''}. Differentiating again, {m:y''''=2y''+(y''+x y''')=3y''+x y'''}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule on {m:x y'}, giving {m:y'+x y''}</li><li><b>A1</b> for {m:y'''=2y'+x y''}</li><li><b>M1</b> for differentiating {m:2y'+x y''} with the product rule on {m:x y''}</li><li><b>A1</b> for {m:y''''=3y''+x y'''}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] The series {m:y=sum(n=0, infinity) c_n x^n} satisfies {m:y''=x y}. Show that {m:c_2=0} and that {m:(n+2)(n+1)c_(n+2)=c_(n-1)} for {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate the series twice. The term {m:c_(n+2) x^(n+2)} becomes {m:(n+2)(n+1)c_(n+2) x^n}.</li><li>Multiply the series by {m:x}: {m:c_(n-1) x^(n-1)} becomes {m:c_(n-1) x^n}.</li></ol>
+      <div class="solution">
+        <p>{m:y''=sum(n=0, infinity) (n+2)(n+1)c_(n+2) x^n}. And {m:x y=sum(n=1, infinity) c_(n-1) x^n}, with no constant term. The constant terms give {m:2c_2=0}, so {m:c_2=0}. The terms in {m:x^n} for {m:n>=1} give {m:(n+2)(n+1)c_(n+2)=c_(n-1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y''=sum(n=0, infinity) (n+2)(n+1)c_(n+2) x^n}</li><li><b>M1</b> for {m:x y=sum(n=1, infinity) c_(n-1) x^n}, with no constant term</li><li><b>A1</b> for comparing the constant terms: {m:2c_2=0}</li><li><b>A1</b> for comparing the terms in {m:x^n}: {m:(n+2)(n+1)c_(n+2)=c_(n-1)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the solution back to the equation</h2>
+    <p>So far you started with an equation and found the series or the solution. You can also start with what is known about the solution and ask which equation, or which number in the equation, it comes from. Put the known values into the equation instead of solving it. This is much quicker, because there is nothing to differentiate more than once.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the equation to the series: {m:y'=2x+y} with {m:y=1} when {m:x=0} gives {m:y'(0)=1}, then {m:y''=2+y'=3} and {m:y'''=y''=3}. So {m:y=1+x+frac(3, 2)x^2+frac(1, 2)x^3} and so on.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the starting values to the equation: if a solution of {m:y'=2x+P y} has {m:y=1} and {m:y'=1} when {m:x=0}, then {m:1=0+P*1}, so {m:P=1}.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number in a first-order equation</h3>
+      <p>A solution of {m:y'=x+P y} has {m:y=2} and {m:y'=3} when {m:x=0}. Find {m:P}.</p>
+      <ol class="steps">
+        <li>Put {m:x=0} into the equation: {m:y'(0)=0+P*y(0)}.</li>
+        <li>{m:3=P*2}, so {m:P=frac(3, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two numbers in a second-order equation</h3>
+      <p>A solution of {m:y''=P y+Q y'} has {m:y=1}, {m:y'=2}, {m:y''=7} and {m:y'''=23} when {m:x=0}. Find {m:P} and {m:Q}.</p>
+      <ol class="steps">
+        <li>Put {m:x=0} into the equation: {m:7=P+2Q}.</li>
+        <li>Differentiate the equation: {m:y'''=P y'+Q y''}. At {m:x=0}: {m:23=2P+7Q}.</li>
+        <li>From the first, {m:P=7-2Q}. Then {m:14-4Q+7Q=23}, so {m:3Q=9}, {m:Q=3} and {m:P=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the general solution to the equation</h3>
+      <p>The general solution of {m:x^2 y''+p x y'+q y=0} is {m:y=A x^2+frac(B, x)}. Find {m:p} and {m:q}.</p>
+      <ol class="steps">
+        <li>The terms are {m:x^2=e^(2t)} and {m:frac(1, x)=e^(-t)}, so the roots of the auxiliary equation are {m:2} and {m:-1}.</li>
+        <li>The auxiliary equation is {m:(m-2)(m+1)=m^2-m-2=0}. With {m:x=e^t}, it is also {m:m^2+(p-1)m+q=0}.</li>
+        <li>So {m:p-1=-1} and {m:q=-2}. That is {m:p=0} and {m:q=-2}, and the equation is {m:x^2 y''-2y=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the solution back to the substitution</h3>
+      <p>Find the equation of the form {m:x y''+2y'+P x y=0} that has the general solution {m:y=frac(A cos 3x+B sin 3x, x)}.</p>
+      <ol class="steps">
+        <li>With {m:z=x y}, the solution gives {m:z=A cos 3x+B sin 3x}, which satisfies {m:z''+9z=0}.</li>
+        <li>Since {m:z''=x y''+2y'} and {m:9z=9x y}, the equation is {m:x y''+2y'+9x y=0}. So {m:P=9}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A solution of {m:y'=x^2+P y} has {m:y=3} and {m:y'=6} when {m:x=0}. Find {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} into the equation: {m:y'(0)=0+P*y(0)}.</li><li>The equation becomes {m:6=3P}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You took {m:P} to be {m:y'(0)}. The slope is {m:0+3P=6}, so {m:P=2}, not 6.</li>
+        <li data-if="1/2">You divided the wrong way round. {m:3P=6} gives {m:P=frac(6, 3)=2}, not {m:frac(3, 6)=frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'(0)=0^2+P*3=3P=6}, so {m:P=2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A solution of {m:y''=P y+2y'} has {m:y=1}, {m:y'=1} and {m:y''=5} when {m:x=0}. Find {m:P}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=0} into the equation.</li><li>{m:5=P*1+2*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You took {m:P} to be {m:y''(0)}. The equation gives {m:5=P+2}, so {m:P=3}, not 5.</li>
+        <li data-if="7">You added the {m:2y'=2} instead of taking it away. {m:P=5-2=3}, not {m:5+2=7}.</li>
+      </ul>
+      <div class="solution"><p>{m:y''(0)=P y(0)+2y'(0)}, so {m:5=P+2} and {m:P=3}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:y=A x^3+B x^(-2)} is the general solution of {m:x^2 y''+p x y'+q y=0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The exponents 3 and {m:-2} are the roots of the auxiliary equation in {m:t}.</li><li>The auxiliary equation is {m:(m-3)(m+2)=0}, which is {m:m^2+(p-1)m+q=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The sign is wrong. The product of the roots {m:3*(-2)=-6} is the constant term {m:q}, so {m:q=-6}, not 6.</li>
+      </ul>
+      <div class="solution"><p>{m:(m-3)(m+2)=m^2-m-6}, so {m:q=-6} (and {m:p-1=-1}, so {m:p=0}).</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:y=x^3} is a solution of {m:x^2 y''-4x y'+q y=0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'=3x^2} and {m:y''=6x}.</li><li>Put them in: {m:x^2*6x-4x*3x^2+q x^3=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">The sign is wrong. {m:6x^3-12x^3+q x^3=0} gives {m:q=12-6=6}, not {m:-6}.</li>
+        <li data-if="18">You added the two terms. The middle term is {m:-4x y'=-12x^3}, so {m:6-12+q=0} and {m:q=6}, not {m:6+12=18}.</li>
+      </ul>
+      <div class="solution"><p>{m:6x^3-12x^3+q x^3=0}, so {m:-6+q=0} and {m:q=6}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A solution of {m:y''=P y'+y} begins {m:y=4+2x+3x^2} (the later terms are not shown). Find {m:P}. Type it as a fraction, like <span class="typed">2/9</span>, or a whole number.</p>
+      <ol class="ladder"><li>The coefficient of {m:x^2} is {m:frac(y''(0), 2)}, so find {m:y''(0)}.</li><li>{m:y(0)=4}, {m:y'(0)=2} and {m:y''(0)=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/2">You used the coefficient 3 as {m:y''(0)}. It is {m:y''(0)=2*3=6}, so {m:6=2P+4} and {m:P=1}. With 3 you would get {m:3=2P+4}, which gives {m:P=-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y''(0)=2*3=6}. The equation gives {m:6=P*2+4}, so {m:P=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation has the general solution {m:y=frac(A e^(3x)+B e^(-3x), x)}?</p>
+      <ul class="options">
+        <li data-correct>{m:x y''+2y'-9x y=0}</li>
+        <li data-why="The sign of the last term is wrong. With z equal to x times y, a plus sign gives z double prime plus 9z equal to 0, whose solutions are a cosine and a sine, not exponentials.">{m:x y''+2y'+9x y=0}</li>
+        <li data-why="The coefficient of y prime has to be 2, because the second derivative of x times y contains 2y prime. With 1 the equation does not reduce to z double prime minus 9z.">{m:x y''+y'-9x y=0}</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:z=x y}, so {m:z=A e^(3x)+B e^(-3x)}.</li><li>What equation has the roots {m:plusminus 3}?</li></ol>
+      <div class="solution"><p>{m:z''-9z=0} and {m:z''=x y''+2y'}, so the equation is {m:x y''+2y'-9x y=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation has the general solution {m:y=A x+B x^2}?</p>
+      <ul class="options">
+        <li data-correct>{m:x^2 y''-2x y'+2y=0}</li>
+        <li data-why="Try y equal to x. The terms become 0, plus 2x and plus 2x, which add to 4x, not zero. So x is not a solution of this equation.">{m:x^2 y''+2x y'+2y=0}</li>
+        <li data-why="Try y equal to x. The terms become 0, minus 3x and plus 2x, which add to minus x, not zero. So x is not a solution of this equation.">{m:x^2 y''-3x y'+2y=0}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:y=x} in each equation.</li><li>The exponents 1 and 2 are the roots of {m:m^2+(p-1)m+q=0}.</li></ol>
+      <div class="solution"><p>{m:(m-1)(m-2)=m^2-3m+2}, so {m:p-1=-3} and {m:q=2}. That is {m:p=-2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> For {m:y'=x y} with {m:y=3} when {m:x=0}, I get {m:y''=x y'}, so {m:y''(0)=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She forgot the product rule of {m:x y}, which gives {m:y''=y+x y'} and so {m:y''(0)=3}</li>
+        <li data-why="The value 3 is y at zero. The slope y prime at zero comes from the equation, and it is 0 because x is 0, so that part of her working is correct.">The starting value should have been used as {m:y'(0)=3}, so the slope is wrong</li>
+        <li data-why="One differentiation gives the second derivative, which is all that is needed. The fault is in how the product x times y was differentiated, not in how many times it was done.">She should have differentiated the equation twice before she put in {m:x=0}</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate {m:x y} with respect to {m:x}.</li><li>Both {m:x} and {m:y} change.</li></ol>
+      <div class="solution"><p>{m:y''=1*y+x*y'}. At {m:x=0}: {m:y''(0)=3+0=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> {m:y(0)=1}, {m:y'(0)=2} and {m:y''(0)=6}, so the series is {m:y=1+2x+6x^2} and so on. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The term in {m:x^2} is {m:y''(0)} divided by 2, which is 3 here</li>
+        <li data-why="The term in x is y prime at zero times x, which is 2x, because dividing by one factorial changes nothing, so this term of his series is right.">The term in {m:x} should be {m:4x}, because the slope is doubled</li>
+        <li data-why="The constant term is just y at zero, which is 1. Both the power of x and the factorial are 1 here, so nothing else multiplies it and nothing else is added.">The constant term should be 2, because it is the slope</li>
+      </ul>
+      <ol class="ladder"><li>The Taylor coefficient of {m:x^2} is {m:frac(y''(0), 2!)}.</li><li>Check each of the three terms against this rule.</li></ol>
+      <div class="solution"><p>The series is {m:y=1+2x+frac(6, 2)x^2}, so the term in {m:x^2} is {m:3x^2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> With {m:x=e^t}, {m:x^2 y''+2x y'-6y=0} becomes {m:frac(d^2y, dt^2)+2 frac(dy, dt)-6y=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The term {m:x^2 y''} also gives {m:-frac(dy, dt)} too, so it is {m:frac(d^2y, dt^2)+frac(dy, dt)-6y=0}</li>
+        <li data-why="Multiplying the first derivative by x gives the first derivative with respect to t, so it stays a first-order term and does not turn into a second derivative at all.">The term {m:2x y'} should become {m:2 frac(d^2y, dt^2)}, a second derivative of y with respect to t</li>
+        <li data-why="The substitution given is x equals e to the t, so that t equals the natural logarithm of x. The fault is not the choice of substitution but the coefficient that results from it.">The substitution should have been {m:x=ln t} instead, so that the logarithm matches the variable t</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:x^2 y''} become?</li><li>Collect all the {m:frac(dy, dt)} terms.</li></ol>
+      <div class="solution"><p>{m:x^2 y''=frac(d^2y, dt^2)-frac(dy, dt)} and {m:2x y'=2 frac(dy, dt)}, so the equation is {m:frac(d^2y, dt^2)+frac(dy, dt)-6y=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> With {m:z=x y}, I get {m:z'=y+x y'} and {m:z''=y'+x y''}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The {m:y} in {m:z'} was not differentiated a second time, so {m:z''=2y'+x y''}</li>
+        <li data-why="The product rule gives y plus x times y prime, so his first derivative is correct. The mistake is in the second derivative, where the first term was not differentiated.">The first derivative should be {m:z'=x y'}, with no separate y term</li>
+        <li data-why="The term y in the first derivative has to be differentiated too, and it gives y prime. Leaving it out would lose a term, so the second derivative is not x y double prime alone.">The second derivative should be {m:z''=x y''} only, with no other terms</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate {m:y+x y'} term by term.</li><li>The derivative of {m:y} is {m:y'}, and the product rule on {m:x y'} gives two terms.</li></ol>
+      <div class="solution"><p>{m:z''=y'+(y'+x y'')=2y'+x y''}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> From {m:y''=x y} with {m:y=sum(n=0, infinity) c_n x^n} I get {m:(n+2)(n+1)c_(n+2)=c_n}, so {m:c_3=frac(c_1, 6)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:x y} has {m:c_(n-1)} as its coefficient of {m:x^n}, so {m:c_3=frac(c_0, 6)}</li>
+        <li data-why="The coefficient of x to the n in the second derivative is the one with c at n plus two, which she wrote correctly. The mistake is on the right-hand side of her rule.">The left side should be {m:n(n-1)c_n}, as in the second derivative</li>
+        <li data-why="Taking n equal to 1 gives c three on the left, since n plus two is 3. The left side is right, and it is the right-hand side that has the wrong index in her rule.">The value {m:c_3} comes from {m:n=2}, not from {m:n=1}, in the rule</li>
+      </ul>
+      <ol class="ladder"><li>Multiplying the series by {m:x} moves each term up by one power.</li><li>Which {m:c} multiplies {m:x^n} in {m:x y}?</li></ol>
+      <div class="solution"><p>{m:x y} has the coefficient {m:c_(n-1)} of {m:x^n}, so {m:(n+2)(n+1)c_(n+2)=c_(n-1)}. For {m:n=1}: {m:6c_3=c_0}, so {m:c_3=frac(c_0, 6)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:y'=x y+2} with {m:y=1} when {m:x=0}. Find {m:y'''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'(0)=0+2=2}. The product rule gives {m:y''=y+x y'}, so {m:y''(0)=1}.</li><li>Differentiate again: {m:y'''=y'+y'+x y''}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left out one {m:y'} from the product rule. {m:y'''=y'+y'+x y''=2+2+0=4}, not {m:y'+x y''=2}.</li>
+        <li data-if="1">You gave {m:y''(0)=1}, which is one derivative too early. One more differentiation gives {m:y'''(0)=2y'(0)+0=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''=2y'+x y''}, so {m:y'''(0)=2*2+0=4}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:y''=y y'}, with {m:y=1} and {m:y'=2} when {m:x=0}. Find {m:y'''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y''(0)=1*2=2}. Differentiate {m:y y'} with the product rule.</li><li>{m:y'''=y'*y'+y*y''}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You left out the {m:y y''} term. {m:y'''=y'^2+y y''=4+2=6}, not {m:y'^2=4}.</li>
+        <li data-if="2">You stopped one derivative early and gave {m:y''(0)=2}. Differentiating once more gives {m:y'''(0)=4+2=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''=y'^2+y y''}, so {m:y'''(0)=2^2+1*2=6}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/12" data-mode="value">
+      <p class="qtext">{m:y''=-x y}, with {m:y=1} and {m:y'=1} when {m:x=0}. Find the coefficient of {m:x^4} in the Taylor series. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y''(0)=0}. Differentiate: {m:y'''=-y-x y'}, then {m:y''''=-2y'-x y''}.</li><li>{m:y'''(0)=-1} and {m:y''''(0)=-2}. Divide by {m:4!}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You gave {m:y''''(0)=-2} itself. The coefficient is {m:frac(-2, 4!)=-frac(1, 12)}, not {m:-2}.</li>
+        <li data-if="-1/2">You divided by 4 instead of {m:4! =24}. {m:frac(-2, 24)=-frac(1, 12)}, not {m:frac(-2, 4)=-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y'''=-y-x y'}, so {m:y'''(0)=-1}. {m:y''''=-2y'-x y''}, so {m:y''''(0)=-2}. The coefficient is {m:frac(-2, 24)=-frac(1, 12)}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/8" data-mode="value">
+      <p class="qtext">The series {m:y=sum(n=0, infinity) c_n x^n} solves {m:y'=-x y}, with {m:c_0=6}. Find {m:c_6}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The coefficient of {m:x^n} gives {m:(n+1)c_(n+1)=-c_(n-1)}. Also {m:c_1=0}.</li><li>Find {m:c_2}, then {m:c_4}, then {m:c_6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/8">You lost a minus sign. Each step multiplies by a negative, and three negatives make a negative: {m:c_2=-3}, {m:c_4=frac(3, 4)} and {m:c_6=-frac(1, 8)}, not {m:frac(1, 8)}.</li>
+        <li data-if="-3/4">You did not divide by 6 in the last step. {m:6c_6=-c_4=-frac(3, 4)}, so {m:c_6=-frac(1, 8)}, not {m:-frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2c_2=-c_0}, so {m:c_2=-3}. {m:4c_4=-c_2=3}, so {m:c_4=frac(3, 4)}. {m:6c_6=-c_4}, so {m:c_6=-frac(1, 8)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">With {m:x=e^t}, the equation {m:x^2 y''+5x y'+4y=0} has a repeated root {m:m} and the general solution {m:y=(A+B ln x)x^m}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>The equation in {m:t} is {m:frac(d^2y, dt^2)+4 frac(dy, dt)+4y=0}.</li><li>Its auxiliary equation is {m:m^2+4m+4=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The sign is wrong. {m:(m+2)^2=0} means {m:m+2=0}, so {m:m=-2}, not 2. Check: {m:y=x^(-2)} gives {m:6-10+4=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2+4m+4=(m+2)^2=0}, so {m:m=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="0.624" data-mode="value">
+      <p class="qtext">{m:y''=2y'+x}, with {m:y=0} and {m:y'=1} when {m:x=0}. Use the terms up to {m:x^4} of the Taylor series to estimate {m:y} when {m:x=0.4}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:y''(0)=2}. Differentiate: {m:y'''=2y''+1} and {m:y''''=2y'''}.</li><li>{m:y'''(0)=5} and {m:y''''(0)=10}, so the series is {m:x+x^2+frac(5, 6)x^3+frac(5, 12)x^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.613">You stopped at the {m:x^3} term. The {m:x^4} term is {m:frac(5, 12)*0.0256=0.0107}, so the sum is {m:0.4+0.16+0.0533+0.0107=0.624}, not 0.613.</li>
+      </ul>
+      <div class="solution"><p>{m:0.4+0.16+frac(5, 6)*0.064+frac(5, 12)*0.0256=0.4+0.16+0.05333+0.01067=0.624}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:x y''+2y'+36x y=0} has the general solution {m:y=frac(A cos w x+B sin w x, x)}. Find {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>With {m:z=x y} the equation becomes {m:z''+36z=0}.</li><li>The roots of {m:m^2+36=0} are {m:plusminus w i}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You gave {m:w^2}. {m:m^2=-36} gives {m:m=plusminus 6i}, so {m:w=6}, not 36.</li>
+      </ul>
+      <div class="solution"><p>{m:z''+36z=0}, so {m:m=plusminus 6i} and {m:w=6}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/2" data-mode="value">
+      <p class="qtext">The substitution {m:y=x z} turns {m:y'=frac(y, x)+frac(2y^2, x^2)} into {m:x z'=2z^2}, which separates to {m:-frac(1, z)=2 ln x+C}. Given that {m:y=2} when {m:x=1}, find {m:C}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>When {m:x=1}, {m:z=frac(y, x)=2}.</li><li>Put {m:x=1} and {m:z=2} into {m:-frac(1, z)=2 ln x+C}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You lost the minus sign. {m:-frac(1, 2)=2 ln 1+C=C}, so {m:C=-frac(1, 2)}, not {m:frac(1, 2)}.</li>
+        <li data-if="-2">You wrote {m:-z} instead of {m:-frac(1, z)}. The left side is {m:-frac(1, 2)}, so {m:C=-frac(1, 2)}, not {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:-frac(1, 2)=2*0+C}, so {m:C=-frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A solution of {m:y'=2x y} with {m:y=1} when {m:x=0} has the series {m:1+x^2+frac(x^4, 2)+frac(x^6, 6)} and so on. Which function is it?</p>
+      <ul class="options">
+        <li data-correct>{m:e^(x^2)}</li>
+        <li data-why="The series of one over one minus x squared has every coefficient equal to 1, so the term in x to the fourth would be 1, not one half.">{m:frac(1, 1-x^2)}</li>
+        <li data-why="The series of e to the 2x has a term 2x, so it is not the series given. That series has no odd powers at all, only even ones.">{m:e^(2x)}</li>
+      </ul>
+      <ol class="ladder"><li>Compare the coefficient of {m:x^4}.</li><li>The series of {m:e^u} is {m:1+u+frac(u^2, 2)+frac(u^3, 6)}, with {m:u=x^2}.</li></ol>
+      <div class="solution"><p>With {m:u=x^2}, {m:e^u=1+x^2+frac(x^4, 2)+frac(x^6, 6)}, which matches. Check: {m:y'=2x e^(x^2)=2x y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which function is a solution of {m:x^2 y''-5x y'+8y=0}?</p>
+      <ul class="options">
+        <li data-correct>{m:y=x^4}</li>
+        <li data-why="Try y equal to x cubed: the terms are 6x cubed, minus 15x cubed and plus 8x cubed. These add to minus x cubed, which is not zero, so it fails.">{m:y=x^3}</li>
+        <li data-why="Try y equal to x to the minus 2: the terms are 6, plus 10 and plus 8, all over x squared. These add to 24 over x squared, which is not zero, so it fails.">{m:y=x^(-2)}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:y=x^m} in the equation, or use {m:x=e^t}.</li><li>The equation in {m:t} is {m:frac(d^2y, dt^2)-6 frac(dy, dt)+8y=0}.</li></ol>
+      <div class="solution"><p>{m:m^2-6m+8=(m-2)(m-4)=0}, so {m:y=x^2} and {m:y=x^4} are solutions. Check {m:x^4}: {m:12x^4-20x^4+8x^4=0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;show that&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The equation {m:frac(dy, dx)=2x y-1} is to be solved as a series, with {m:y=1} when {m:x=0}.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Differentiate the equation to find {m:frac(d^2y, dx^2)}, and find its value when {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>The product rule on {m:2x y} gives {m:2y+2x y'}.</li><li>Put {m:x=0} and {m:y=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You differentiated {m:2x y} as {m:2x y'} and left out the {m:2y}. The product rule gives {m:2y+2x y'=2+0=2}, not {m:0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y''=2y+2x y'}. At {m:x=0}: {m:2*1+0=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y''=2y+2x y'}</li><li><b>A1</b> for {m:y''(0)=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:y'''(0)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y'(0)=2*0*1-1=-1}.</li><li>Differentiate {m:2y+2x y'}: the product rule on {m:2x y'} gives {m:2y'+2x y''}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You left out one {m:2y'}. {m:y'''=2y'+2y'+2x y''=4y'+2x y''}, so {m:y'''(0)=-4}, not {m:2y'=-2}.</li>
+        <li data-if="4">You used {m:y'(0)=+1}, but {m:y'(0)=0-1=-1}. So {m:y'''(0)=4*(-1)=-4}, not 4.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y'''=2y'+2y'+2x y''=4y'+2x y''}. With {m:y'(0)=-1}: {m:4*(-1)+0=-4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:2x y'} with the product rule</li><li><b>A1</b> for {m:y'''=4y'+2x y''}</li><li><b>A1</b> for {m:y'(0)=-1} and {m:y'''(0)=-4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.776" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The fourth derivative at {m:x=0} is {m:y''''(0)=12}. Use the Taylor series up to the term in {m:x^4} to estimate {m:y} when {m:x=0.3}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The values at {m:x=0} are {m:1}, {m:-1}, {m:2}, {m:-4} and {m:12}.</li><li>The series is {m:1-x+x^2-frac(2, 3)x^3+frac(1, 2)x^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.772">You stopped at the {m:x^3} term. The {m:x^4} term is {m:frac(1, 2)*0.0081=0.00405}, so the sum is {m:0.772+0.004=0.776}, not 0.772.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y=1-x+frac(2, 2)x^2-frac(4, 6)x^3+frac(12, 24)x^4}, so {m:y(0.3)~=1-0.3+0.09-0.018+0.00405=0.77605}, which is 0.776.</p>
+        <ul class="markscheme"><li><b>M1</b> for the series {m:1-x+x^2-frac(2, 3)x^3+frac(1, 2)x^4}</li><li><b>A1</b> for 0.776</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:y''''=6y''+2x y'''}, and hence that {m:y''''(0)=12}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate {m:y'''=4y'+2x y''}.</li><li>The product rule on {m:2x y''} gives {m:2y''+2x y'''}.</li></ol>
+      <div class="solution">
+        <p>{m:y''''=4y''+(2y''+2x y''')=6y''+2x y'''}. At {m:x=0}: {m:y''''(0)=6*2+0=12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:4y'+2x y''} with the product rule on {m:2x y''}</li><li><b>A1</b> for {m:y''''=6y''+2x y'''}</li><li><b>A1</b> for substituting {m:y''(0)=2} to get {m:12}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>A function {m:y} satisfies {m:y''=y'+x y}, with {m:y=1} and {m:y'=1} when {m:x=2}.</p>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:y''(2)}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:x=2}, {m:y=1} and {m:y'=1} into the equation.</li><li>{m:y''(2)=1+2*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You left out the factor {m:x=2} in the term {m:x y}. It is {m:2*1=2}, so {m:y''(2)=1+2=3}, not {m:1+1=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y''(2)=y'(2)+2y(2)=1+2*1=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:x=2}, {m:y=1} and {m:y'=1} into the equation</li><li><b>A1</b> for {m:y''(2)=3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find {m:y'''(2)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate the equation. The product rule on {m:x y} gives {m:y+x y'}.</li><li>{m:y'''=y''+y+x y'}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You left out the {m:x y'} part of the product rule. {m:y'''=y''+y+x y'=3+1+2=6}, not {m:y''+y=4}.</li>
+        <li data-if="5">You left out the {m:y} part of the product rule. {m:y'''=y''+y+x y'=3+1+2=6}, not {m:y''+x y'=5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y'''=y''+y+x y'}. At {m:x=2}: {m:3+1+2*1=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule on {m:x y}</li><li><b>A1</b> for {m:y'''=y''+y+x y'}</li><li><b>A1</b> for {m:y'''(2)=6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the coefficient of {m:(x-2)^3} in the series for {m:y} in powers of {m:x-2}. Type only the number.</p>
+      <ol class="ladder"><li>The coefficient is {m:frac(y'''(2), 3!)}.</li><li>{m:y'''(2)=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You gave {m:y'''(2)=6} itself. Divide by {m:3! =6}: the coefficient is 1, not 6.</li>
+        <li data-if="3">You divided by 2 instead of {m:3! =6}. {m:frac(6, 6)=1}, not {m:frac(6, 2)=3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(y'''(2), 3!)=frac(6, 6)=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing {m:y'''(2)} by {m:3!}</li><li><b>A1</b> for 1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:y''''(2)=14}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate {m:y'''=y''+y+x y'}.</li><li>The product rule on {m:x y'} gives {m:y'+x y''}.</li></ol>
+      <div class="solution">
+        <p>{m:y''''=y'''+y'+(y'+x y'')=y'''+2y'+x y''}. At {m:x=2}: {m:6+2*1+2*3=14}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:y''+y+x y'}</li><li><b>A1</b> for {m:y''''=y'''+2y'+x y''}</li><li><b>A1</b> for substituting the values to get {m:14}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>The series {m:y=sum(n=0, infinity) c_n x^n} satisfies {m:y''+x y'+2y=0}, with {m:y=3} and {m:y'=-2} when {m:x=0}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:(n+2)(n+1)c_(n+2)+(n+2)c_n=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The coefficient of {m:x^n} in {m:y''} is {m:(n+2)(n+1)c_(n+2)}.</li><li>The coefficients of {m:x^n} in {m:x y'} and {m:2y} are {m:n c_n} and {m:2c_n}.</li></ol>
+      <div class="solution">
+        <p>The coefficient of {m:x^n} in {m:y''+x y'+2y} is {m:(n+2)(n+1)c_(n+2)+n c_n+2c_n}. This is zero for every {m:n}, and {m:n c_n+2c_n=(n+2)c_n}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the coefficient of {m:x^n} in {m:y''}</li><li><b>M1</b> for the coefficients of {m:x^n} in {m:x y'} and {m:2y}</li><li><b>A1</b> for {m:(n+2)(n+1)c_(n+2)+(n+2)c_n=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Use {m:n=0} to find {m:c_2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:c_0=y(0)=3}.</li><li>{m:n=0} gives {m:2c_2+2c_0=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The sign is lost. {m:2c_2=-2c_0=-6}, so {m:c_2=-3}, not 3.</li>
+        <li data-if="-3/2">You used {m:2c_2+c_0=0}, with {m:c_0} instead of {m:2c_0}. The equation is {m:2c_2+2c_0=0}, so {m:c_2=-3}, not {m:-frac(3, 2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2c_2+2*3=0}, so {m:c_2=-3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:n=0}: {m:2c_2+2c_0=0}</li><li><b>A1</b> for {m:c_2=-3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find {m:c_4}. Type only the number.</p>
+      <ol class="ladder"><li>Divide the rule from part (a) by {m:n+2}: {m:(n+1)c_(n+2)=-c_n}.</li><li>{m:n=2}: {m:3c_4=-c_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You did not divide by 3. {m:3c_4=-c_2=3}, so {m:c_4=1}, not 3.</li>
+        <li data-if="3/2">You divided by 2 instead of 3. The rule for {m:n=2} is {m:3c_4=-c_2=3}, so {m:c_4=1}, not {m:frac(3, 2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(n+1)c_(n+2)=-c_n}. For {m:n=2}: {m:3c_4=-(-3)=3}, so {m:c_4=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing by {m:n+2} to get {m:(n+1)c_(n+2)=-c_n}</li><li><b>A1</b> for {m:3c_4=-c_2=3}</li><li><b>A1</b> for {m:c_4=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find {m:c_3}. Type only the number.</p>
+      <ol class="ladder"><li>{m:c_1=y'(0)=-2}.</li><li>{m:n=1}: {m:2c_3=-c_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">The sign is wrong. {m:2c_3=-c_1=2}, so {m:c_3=1}, not {m:-1}.</li>
+        <li data-if="2">You did not divide by 2. {m:2c_3=-c_1=2}, so {m:c_3=1}, not 2.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2c_3=-c_1=2}, so {m:c_3=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:n=1}: {m:2c_3=-c_1}</li><li><b>A1</b> for {m:c_3=1}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>Use the substitution {m:x=e^t} on the equation {m:x^2 frac(d^2y, dx^2)-3x frac(dy, dx)+5y=6x}.</p>
+    <div class="q" data-answers="-4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The equation becomes {m:frac(d^2y, dt^2)+alpha frac(dy, dt)+5y=6e^t}. Find {m:alpha}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x^2 y''=frac(d^2y, dt^2)-frac(dy, dt)} and {m:x y'=frac(dy, dt)}.</li><li>The coefficient of {m:frac(dy, dt)} is {m:-3-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You kept the {m:-3}. The term {m:x^2 y''} also gives {m:-frac(dy, dt)}, so the coefficient is {m:-3-1=-4}, not {m:-3}.</li>
+        <li data-if="-2">You added 1 instead of taking it away. {m:-3-1=-4}, not {m:-3+1=-2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(d^2y, dt^2)-frac(dy, dt)-3 frac(dy, dt)+5y=6e^t}, so {m:alpha=-1-3=-4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^2 y''=frac(d^2y, dt^2)-frac(dy, dt)} and {m:x y'=frac(dy, dt)}</li><li><b>A1</b> for {m:alpha=-4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A particular integral of {m:frac(d^2y, dt^2)-4 frac(dy, dt)+5y=6e^t} is {m:y=k e^t}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Every derivative of {m:k e^t} is {m:k e^t}.</li><li>The left side is {m:(1-4+5)k e^t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You took {m:k} to be the right-hand side. The left side is {m:2k e^t}, so {m:2k=6} and {m:k=3}, not 6.</li>
+        <li data-if="3/5">You used {m:1+4+5=10}, with the wrong sign on the middle term. The coefficient is {m:1-4+5=2}, so {m:2k=6} and {m:k=3}, not {m:frac(6, 10)=frac(3, 5)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(1-4+5)k e^t=2k e^t=6e^t}, so {m:k=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:y=k e^t} to get {m:2k e^t=6e^t}</li><li><b>A1</b> for {m:k=3}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The general solution is {m:y=x^2(A cos(ln x)+B sin(ln x))+3x}. Given that {m:y=5} and {m:frac(dy, dx)=9} when {m:x=1}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y(1)=A+3=5}, because {m:ln 1=0}.</li><li>The derivative at {m:x=1} is {m:2A+B+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You left out the particular integral {m:3x}, which has value 3 and slope 3 at {m:x=1}. Without it, {m:A=5} and {m:2A+B=9} give {m:B=-1}. With it, {m:A=2} and {m:2A+B+3=9} give {m:B=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A+3=5} gives {m:A=2}. {m:y'(1)=2A+B+3=9}, so {m:4+B+3=9} and {m:B=2}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:y(1)=A+3} and {m:A=2}</li><li><b>M1</b> for {m:y'(1)=2A+B+3}, including the slope of {m:3x}</li><li><b>A1</b> for {m:B=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:y=3x} satisfies {m:x^2 frac(d^2y, dx^2)-3x frac(dy, dx)+5y=6x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:y'} and {m:y''} for {m:y=3x}.</li><li>Put them into the left side.</li></ol>
+      <div class="solution">
+        <p>{m:y'=3} and {m:y''=0}. The left side is {m:x^2*0-3x*3+5*3x=-9x+15x=6x}, which is the right side.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y'=3} and {m:y''=0}</li><li><b>M1</b> for substituting into the left side</li><li><b>A1</b> for {m:-9x+15x=6x}</li></ul>
+      </div>
+    </div>
+    <h3>Question 5 (10 marks)</h3>
+    <p>Use the substitution {m:z=x y} on the equation {m:x frac(d^2y, dx^2)+2 frac(dy, dx)-9x y=18x}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the equation becomes {m:frac(d^2z, dx^2)-9z=18x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate {m:z=x y} twice.</li><li>Compare {m:z''} with the first two terms of the equation.</li></ol>
+      <div class="solution">
+        <p>{m:z'=y+x y'} and {m:z''=2y'+x y''}. The first two terms of the equation are {m:x y''+2y'=z''}, and {m:9x y=9z}. So {m:z''-9z=18x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:z'=y+x y'}</li><li><b>M1</b> for {m:z''=2y'+x y''}</li><li><b>A1</b> for replacing {m:x y''+2y'} by {m:z''} and {m:9x y} by {m:9z}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A particular integral of {m:z''-9z=18x} is {m:z=k x}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:z=k x} has {m:z''=0}.</li><li>The equation becomes {m:-9k x=18x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The sign is lost. {m:-9k=18} gives {m:k=-2}, not 2.</li>
+        <li data-if="-1/2">You turned the fraction upside down. {m:k=frac(18, -9)=-2}, not {m:frac(-9, 18)=-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0-9k x=18x}, so {m:k=-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:z''=0} and {m:-9k x=18x}</li><li><b>A1</b> for {m:k=-2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The general solution is {m:y=frac(A e^(3x)+B e^(-3x), x)-2}. For {m:y} to stay finite as {m:x} tends to 0, {m:B=-A}. Given that {m:y} tends to 4 as {m:x} tends to 0, find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>With {m:B=-A}, {m:y=A frac(e^(3x)-e^(-3x), x)-2}.</li><li>For small {m:x}, {m:e^(3x)-e^(-3x)} is about {m:6x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You used {m:e^(3x)-e^(-3x)~=3x}, which only has the first exponential. Both terms count: {m:e^(3x)-e^(-3x)~=3x+3x=6x}, so {m:6A-2=4} and {m:A=1}, not 2.</li>
+        <li data-if="2/3">You left out the {m:-2} on the end. {m:y} tends to {m:6A-2=4}, so {m:6A=6} and {m:A=1}, not {m:6A=4} giving {m:frac(2, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>For small {m:x}, {m:e^(3x)-e^(-3x)} is about {m:6x}, so {m:frac(e^(3x)-e^(-3x), x)} tends to 6. Then {m:6A-2=4} and {m:A=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:B=-A} and the series of the exponentials</li><li><b>A1</b> for the limit {m:6A-2}</li><li><b>A1</b> for {m:A=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.52" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] With {m:A=1} and {m:B=-1}, find {m:y} when {m:x=0.5}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>{m:y=frac(e^(3x)-e^(-3x), x)-2}. Put in {m:x=0.5}.</li><li>{m:e^(1.5)=4.48} and {m:e^(-1.5)=0.22}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.52">You left out the {m:-2} on the end. {m:frac(4.48-0.22, 0.5)=8.52}, and subtracting 2 gives {m:6.52}, not 8.52.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:y=frac(4.48-0.22, 0.5)-2=8.52-2=6.52}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:x=0.5} into {m:frac(e^(3x)-e^(-3x), x)-2}</li><li><b>A1</b> for 6.52</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the Taylor series solves the equation.</b> For the equations on this page, the solution is described, near {m:a}, by its Taylor series. The equation fixes each derivative from the earlier ones, so the starting values and the equation together decide the whole series. The polynomial from the first few terms is close to the solution near {m:x=a} and drifts away from it further out.</li>
+      <li><b>Why differentiating the equation is allowed.</b> The equation is true for every {m:x}, so it can be differentiated like any identity. Differentiating it is the only way to learn about {m:y''}, {m:y'''} and so on, because the equation itself only links {m:y'} (or {m:y''}) to lower derivatives.</li>
+      <li><b>Why comparing coefficients works.</b> Two power series are equal only if the coefficients of every power of {m:x} agree. This is what lets you turn one series equation into a rule for each {m:c_n}.</li>
+      <li><b>Why {m:x=e^t} gives constant coefficients.</b> The operator {m:x frac(d, dx)} becomes {m:frac(d, dt)}, because {m:frac(dt, dx)=frac(1, x)}. Each factor of {m:x} that sits with a derivative is absorbed, and a power {m:x^m} becomes {m:e^(m t)}, which the auxiliary equation handles.</li>
+      <li><b>Why a substitution can simplify an equation.</b> A substitution does not change the solutions, only how they are written. A good one is chosen so that the awkward coefficients cancel, as {m:x y''+2y'} does when it becomes {m:z''} for {m:z=x y}.</li>
+      <li><b>Why you must change back.</b> The question asks for {m:y} as a function of {m:x}. The new variable is a tool, so the last step is always to replace it, and to carry any starting values through the same way.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Differentiating {m:y^2} as {m:2y} with no {m:y'}, or a product such as {m:x y} as {m:x y'} with the other term left out.</li>
+      <li>Putting {m:x=a} into the equation after it has been differentiated, but forgetting to use the value of a derivative found earlier, such as {m:y''(a)}.</li>
+      <li>Writing the series with {m:y''(a)} where it should be {m:frac(y''(a), 2!)}, or dividing by {m:n} instead of {m:n!}.</li>
+      <li>Using a series about {m:x=0} when the starting values are given at another point, so the powers must be of {m:x-a}.</li>
+      <li>Comparing coefficients with the wrong index, such as {m:c_n} instead of {m:c_(n-1)} for the coefficient of {m:x^n} in {m:x y}.</li>
+      <li>Forgetting that {m:x^2 y''} gives {m:frac(d^2y, dt^2)-frac(dy, dt)}, so the coefficient of {m:frac(dy, dt)} is {m:p-1}, not {m:p}.</li>
+      <li>Leaving the answer in terms of {m:t} or {m:z}, or using starting values for {m:y} on a solution written in {m:z}.</li>
+      <li>Trusting a series far from the starting point. A few terms are reliable only near {m:x=a}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="series-solutions-de">
+      <li><label><input type="checkbox"> find the Taylor series of the solution of a first-order equation by differentiating the equation and using the starting value</label></li>
+      <li><label><input type="checkbox"> do the same for a second-order equation with two starting values, including a series about a point other than zero</label></li>
+      <li><label><input type="checkbox"> use the first few terms of a series to estimate a value of the solution, and say how far it can be trusted</label></li>
+      <li><label><input type="checkbox"> write a solution as a series with unknown coefficients, find the recurrence by comparing coefficients, and use it</label></li>
+      <li><label><input type="checkbox"> use {m:x=e^t} to turn {m:x^2 y''+p x y'+q y=f(x)} into a constant-coefficient equation, solve it, and change back</label></li>
+      <li><label><input type="checkbox"> use a given substitution such as {m:z=x y} or {m:y=x z} to reduce an equation to one I can solve, and change back</label></li>
+      <li><label><input type="checkbox"> work back from the starting values or the general solution to a number or an equation</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
