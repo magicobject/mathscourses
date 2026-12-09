@@ -44,14 +44,14 @@
       </ul>
       <div class="solution"><p>{m:u_2=2*6-1=11} and {m:u_3=2*11-1=21}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Solve {m:m^2-5m+6=0}. Type the larger root.</p>
-      <ol class="ladder"><li>Find two numbers with product {m:6} and sum {m:-5}.</li><li>They are {m:-2} and {m:-3}, so {m:(m-2)(m-3)=0}.</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve {m:m^2-7m+10=0}. Type the larger root.</p>
+      <ol class="ladder"><li>Find two numbers with product {m:10} and sum {m:-7}.</li><li>They are {m:-2} and {m:-5}, so {m:(m-2)(m-5)=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is the smaller root. The roots are 2 and 3, and the larger is 3.</li>
-        <li data-if="6">That is the product of the roots, which is the constant term {m:6}. The roots are 2 and 3.</li>
+        <li data-if="2">That is the smaller root. The roots are 2 and 5, and the larger is 5.</li>
+        <li data-if="10">That is the product of the roots, which is the constant term {m:10}. The roots are 2 and 5.</li>
       </ul>
-      <div class="solution"><p>{m:m^2-5m+6=(m-2)(m-3)=0}, so {m:m=2} or {m:m=3}. The larger root is 3.</p></div>
+      <div class="solution"><p>{m:m^2-7m+10=(m-2)(m-5)=0}, so {m:m=2} or {m:m=5}. The larger root is 5.</p></div>
     </div>
     <div class="q" data-answers="48" data-mode="value">
       <p class="qtext">A geometric sequence has first term 3 and common ratio 2. Work out the 5th term. Type only the number.</p>
@@ -154,7 +154,7 @@
       <ul class="options">
         <li data-correct>{m:L=3L+8}</li>
         <li data-why="That leaves out the 8. The fixed point is the value that the whole rule leaves alone, and the rule adds 8.">{m:L=3L}</li>
-        <li data-why="That applies the rule twice to L. A fixed point stays the same after one use of the rule, so L = 3L + 8 is enough.">{m:L=3(3L+8)+8}</li>
+        <li data-why="That multiplies the 8 by 3 as well as L. In the rule only the previous term is multiplied by 3, and the 8 is added afterwards.">{m:L=3(L+8)+8}</li>
       </ul>
       <ol class="ladder"><li>A fixed point is a value that stays the same when the rule is used.</li><li>Put {m:u_n=L} and {m:u_(n+1)=L} into the rule.</li></ol>
       <div class="solution"><p>If {m:u_n=L} then the rule gives {m:u_(n+1)=3L+8}. For this to be {m:L} again, {m:L=3L+8}.</p></div>
@@ -206,14 +206,14 @@
       <div class="solution"><p>{m:u_n=7-3(n-1)}, so {m:u_20=7-3*19=7-57=-50}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why can the fixed point method not be used for {m:u_(n+1)=u_n+4}?</p>
+      <p class="qtext">Why can the fixed point method not be used for {m:u_(n+1)=u_n+6}?</p>
       <ul class="options">
-        <li data-correct>{m:L=L+4} has no solution, because the multiplier is 1 and the sequence keeps adding 4</li>
-        <li data-why="The multiplier is 1, not 0, and the sequence does change. The point is that L = L + 4 can never be true, so there is nothing to find.">{m:L=L+4} gives {m:L=0}</li>
+        <li data-correct>{m:L=L+6} has no solution, because the multiplier is 1 and the sequence keeps adding 6</li>
+        <li data-why="The multiplier is 1, not 0, and the sequence does change. The point is that L = L + 6 can never be true, so there is nothing to find.">{m:L=L+6} gives {m:L=0}</li>
         <li data-why="The method works for any starting value u_1. What stops it here is the multiplier 1, which makes the equation for L impossible.">The starting value is not known, and without it no fixed point exists, for any rule at all</li>
       </ul>
-      <ol class="ladder"><li>Try to solve {m:L=L+4}.</li><li>Take {m:L} from both sides.</li></ol>
-      <div class="solution"><p>Taking {m:L} from both sides gives {m:0=4}, which is never true. Use the arithmetic formula {m:u_n=u_1+4(n-1)} instead.</p></div>
+      <ol class="ladder"><li>Try to solve {m:L=L+6}.</li><li>Take {m:L} from both sides.</li></ol>
+      <div class="solution"><p>Taking {m:L} from both sides gives {m:0=6}, which is never true. Use the arithmetic formula {m:u_n=u_1+6(n-1)} instead.</p></div>
     </div>
   </div>
 </section>
@@ -282,7 +282,7 @@
       <p class="qtext">{m:u_(n+1)=-3u_n+4} and {m:u_1=2}. Which statement describes the terms?</p>
       <ul class="options">
         <li data-correct>They swing either side of 1 and move further away each time</li>
-        <li data-why="The multiplier is -3, which is below -1, so the swings grow. They would approach 1 only if the multiplier were between -1 and 1.">They swing either side of 1 and get closer to it</li>
+        <li data-why="The multiplier is -3, which is below -1, so the swings grow. They would approach 1 only if the multiplier were between -1 and 1.">They swing either side of 1, and each swing is a little smaller than the one before it, so they get closer to 1</li>
         <li data-why="The multiplier is negative, so the terms change sign relative to 1 at every step. A sequence that only grows would have a multiplier above 1.">They grow steadily, and stay above 1 for ever</li>
       </ul>
       <ol class="ladder"><li>The fixed point satisfies {m:L=-3L+4}.</li><li>The multiplier is {m:-3}. Is it between {m:-1} and 1?</li></ol>
@@ -308,13 +308,13 @@
       <div class="solution"><p>{m:a^(n-1)} tends to 0 exactly when {m:-1<a<1}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">{m:u_1=2} and {m:u_(n+1)=3u_n-2}, so {m:u_n=1+3^(n-1)}. Type the smallest {m:n} for which {m:u_n>500}.</p>
-      <ol class="ladder"><li>You need {m:3^(n-1)>499}.</li><li>{m:3^5=243} and {m:3^6=729}.</li></ol>
+      <p class="qtext">{m:u_1=4} and {m:u_(n+1)=3u_n-6}, so {m:u_n=3+3^(n-1)}. Type the smallest {m:n} for which {m:u_n>500}.</p>
+      <ol class="ladder"><li>You need {m:3^(n-1)>497}.</li><li>{m:3^5=243} and {m:3^6=729}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That is {m:n-1=6}, the power. The power is 6 when {m:n=7}, so the answer is {m:n=7}.</li>
-        <li data-if="730">That is the value {m:u_7=1+729=730}. The question asks for the position {m:n}, which is 7.</li>
+        <li data-if="732">That is the value {m:u_7=3+729=732}. The question asks for the position {m:n}, which is 7.</li>
       </ul>
-      <div class="solution"><p>{m:3^5=243} is too small, and {m:3^6=729} is enough, so {m:n-1=6} and {m:n=7}. Check: {m:u_6=244} and {m:u_7=730}.</p></div>
+      <div class="solution"><p>{m:3^5=243} is too small, and {m:3^6=729} is enough, so {m:n-1=6} and {m:n=7}. Check: {m:u_6=246} and {m:u_7=732}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">{m:u_1=3} and {m:u_(n+1)=8-u_n}. Work out {m:u_100}. Type only the number.</p>
@@ -450,7 +450,7 @@
       <p class="qtext">Why does the trial {m:u_n=P*n+Q} fail for {m:u_(n+1)=u_n+4n}?</p>
       <ul class="options">
         <li data-correct>The terms in {m:Q} cancel, which leaves {m:P=4n} and cannot hold for every {m:n}</li>
-        <li data-why="A straight line can be a solution of a rule. It fails here for a different reason: the constant Q cancels between the two sides, and P is left equal to 4n.">A straight line can never be a solution of a rule</li>
+        <li data-why="A straight line can be a solution of a rule. It fails here for a different reason: the constant Q cancels between the two sides, and P is left equal to 4n.">A straight line can never be a solution of any rule that has an extra term in {m:n} on the right</li>
         <li data-why="The trial can have any numbers in it. The failure is that Q cancels from both sides and leaves P equal to 4n, so the problem is the shape of the trial.">The numbers {m:P} and {m:Q} must both be whole numbers</li>
       </ul>
       <ol class="ladder"><li>Put the trial into both sides of the rule.</li><li>{m:P(n+1)+Q-P*n-Q=P}.</li></ol>
@@ -616,14 +616,14 @@
       </ul>
       <div class="solution"><p>{m:m^2-5m-14=(m-7)(m+2)=0}, so {m:m=7} or {m:m=-2}. The smaller root is {m:-2}.</p></div>
     </div>
-    <div class="q" data-answers="-1" data-mode="value">
-      <p class="qtext">The roots of {m:m^2-m-1=0} are {m:frac(1+sqrt(5), 2)} and {m:frac(1-sqrt(5), 2)}. Work out their product. Type only the number.</p>
-      <ol class="ladder"><li>{m:(1+sqrt(5))(1-sqrt(5))=1-5}.</li><li>Divide by {m:2*2}.</li></ol>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The roots of {m:m^2-4m+1=0} are {m:2+sqrt(3)} and {m:2-sqrt(3)}. Work out their product. Type only the number.</p>
+      <ol class="ladder"><li>{m:(2+sqrt(3))(2-sqrt(3))=2^2-sqrt(3)*sqrt(3)}.</li><li>{m:sqrt(3)*sqrt(3)=3}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That has the sign wrong. {m:1-5=-4} is negative, so the product is {m:frac(-4, 4)=-1}.</li>
-        <li data-if="-4">That leaves out the division by 4. The denominators multiply to {m:2*2=4}, so the product is {m:frac(-4, 4)=-1}.</li>
+        <li data-if="-1">That has the sign wrong. The product is {m:4-3=1}, and {m:3-4=-1} takes the wrong number from the other.</li>
+        <li data-if="4">That is {m:2*2=4} only. The product also takes away {m:sqrt(3)*sqrt(3)=3}, so it is {m:4-3=1}.</li>
       </ul>
-      <div class="solution"><p>{m:frac((1+sqrt(5))(1-sqrt(5)), 4)=frac(1-5, 4)=-1}. This is the constant term of {m:m^2-m-1}.</p></div>
+      <div class="solution"><p>{m:(2+sqrt(3))(2-sqrt(3))=4-3=1}. This is the constant term of {m:m^2-4m+1}.</p></div>
     </div>
   </div>
 </section>
@@ -714,7 +714,7 @@
       <ul class="options">
         <li data-correct>{m:u_n=A*3^n+B*(-2)^n+2}</li>
         <li data-why="That leaves out the particular part. It solves the rule without the minus 12, so it cannot be the general solution of this rule.">{m:u_n=A*3^n+B*(-2)^n}</li>
-        <li data-why="The sign is wrong. P = g / (1 - c - d) = -12 / (1 - 7) = 2, and the constant is plus 2.">{m:u_n=A*3^n+B*(-2)^n-2}</li>
+        <li data-why="The constant is wrong. P = g / (1 - c - d) = -12 / (1 - 7) = 2, so the constant is plus 2, not minus 12.">{m:u_n=A*3^n+B*(-2)^n-12}</li>
       </ul>
       <ol class="ladder"><li>Find {m:P} from {m:P=P+6P-12}.</li><li>Add it to the complementary part.</li></ol>
       <div class="solution"><p>{m:P=7P-12} gives {m:-6P=-12}, so {m:P=2}. The general solution is {m:A*3^n+B*(-2)^n+2}.</p></div>
@@ -870,7 +870,7 @@
       <p class="qtext">Why does the step of an induction proof for a sequence start from the rule?</p>
       <ul class="options">
         <li data-correct>The rule is what defines the sequence, so it is the fact that links one case to the next</li>
-        <li data-why="The formula is the claim to be proved, so it cannot be used as the starting point. Starting from it would assume what is to be shown.">The formula is already known to be true</li>
+        <li data-why="The formula is the claim to be proved, so it cannot be used as the starting point. Starting from it would assume what is to be shown.">The formula is already known to be true, so the proof can start from it and only has to check the next case</li>
         <li data-why="The step is not a numerical check. It must work for every k, so it needs the rule written in terms of k, and the rule does not depend on the starting values.">The rule gives the numerical values of the first few terms, which is all the step needs</li>
       </ul>
       <ol class="ladder"><li>What do you know for certain about every term?</li><li>What links {m:u_(k+1)} to {m:u_k}?</li></ol>
@@ -1052,7 +1052,7 @@
       <p class="qtext"><b>Ben says:</b> &ldquo;The closed form is {m:u_n=L+(u_1-L)a^n}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The power should be {m:n-1}. With {m:a^n} the formula gives {m:L+(u_1-L)a} when {m:n=1}, which is not {m:u_1}</li>
-        <li data-why="The formula for the gap is fine. What is wrong is the power: at n = 1 the gap should be u_1 - L exactly, with no factor of a.">The fixed point {m:L} should not be added</li>
+        <li data-why="The formula for the gap is fine. What is wrong is the power: at n = 1 the gap should be u_1 - L exactly, with no factor of a.">The fixed point {m:L} should not be added, because the sequence has no fixed point unless the multiplier {m:a} is 1</li>
         <li data-why="Nothing needs to change in the formula when a is a fraction. The fault is the power, which is the same for every a.">The formula only works when {m:a} is a whole number</li>
       </ul>
       <ol class="ladder"><li>Put {m:n=1} into his formula.</li><li>What should {m:u_1} be?</li></ol>
@@ -1062,7 +1062,7 @@
       <p class="qtext"><b>Cara says:</b> &ldquo;The auxiliary equation is {m:(m-3)^2=0}, so the solution is {m:u_n=A*3^n+B*3^n}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The two terms are the same function, so {m:A} and {m:B} cannot both be found. A repeated root gives {m:(A+B*n)*3^n}</li>
-        <li data-why="The equation (m - 3) squared equals 0 does have the repeated root 3, so that part is right. The error is in the form of the solution.">The root is not 3</li>
+        <li data-why="The equation (m - 3) squared equals 0 does have the repeated root 3, so that part is right. The error is in the form of the solution.">The root is wrong: the root of {m:(m-3)^2=0} is {m:m=-3}, so the solution should be built from {m:(-3)^n} and not {m:3^n}</li>
         <li data-why="Both roots are the same number, but that does not make the solution a sum of two equal powers. The second solution needs a factor of n.">She should have used {m:3^n} twice, with the same constant</li>
       </ul>
       <ol class="ladder"><li>Combine {m:A*3^n+B*3^n} into one term.</li><li>How many unknown numbers are left?</li></ol>
@@ -1072,7 +1072,7 @@
       <p class="qtext"><b>Dev says:</b> &ldquo;The rule {m:u_(n+2)=5u_(n+1)-6u_n} has the auxiliary equation {m:m^2+5m-6=0}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>He moved the terms to the wrong side. The equation is {m:m^2=5m-6}, which is {m:m^2-5m+6=0}</li>
-        <li data-why="The coefficients in the equation come from the rule, and the signs depend on which side each term is on. The numbers 5 and 6 are right, but both signs are wrong.">The numbers 5 and 6 should be swapped</li>
+        <li data-why="The coefficients in the equation come from the rule, and the signs depend on which side each term is on. The numbers 5 and 6 are right, but both signs are wrong.">The numbers 5 and 6 should be swapped, so that the equation reads {m:m^2+6m-5=0} in place of the one she wrote</li>
         <li data-why="The auxiliary equation always has m squared in it. Replacing u(n+2) by m squared is how it is found.">The equation should not have {m:m^2} in it</li>
       </ul>
       <ol class="ladder"><li>Replace {m:u_(n+2)}, {m:u_(n+1)} and {m:u_n} by {m:m^2}, {m:m} and 1.</li><li>Then move everything to the left.</li></ol>
@@ -1082,7 +1082,7 @@
       <p class="qtext"><b>Eli says:</b> &ldquo;For a second-order rule I checked {m:n=1}, assumed the formula for {m:n=k}, and used it to prove {m:n=k+1}. So the proof is complete.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The step for a second-order rule gives {m:u_(k+2)} from {m:u_(k+1)} and {m:u_k}, so it needs two cases assumed and two checked</li>
-        <li data-why="The conclusion is not the problem. A conclusion cannot repair a basis that is too small and a step that uses only one earlier term.">The conclusion should say &ldquo;by induction&rdquo; twice</li>
+        <li data-why="The conclusion is not the problem. A conclusion cannot repair a basis that is too small and a step that uses only one earlier term.">The conclusion should say &ldquo;by induction&rdquo; twice, once for the basis and once for the step, since a second-order proof has two parts to close</li>
         <li data-why="Nothing wrong with starting at n = 1. The problem is that one case is not enough for a rule that uses two earlier terms.">The basis should start at {m:n=0}</li>
       </ul>
       <ol class="ladder"><li>How many earlier terms does {m:u_(k+1)} use in a second-order rule?</li><li>So how many cases does the step need?</li></ol>
@@ -1092,7 +1092,7 @@
       <p class="qtext"><b>Fay says:</b> &ldquo;For {m:u_(n+1)=u_n+n} the trial {m:P*n+Q} gives {m:P=n}, which is impossible, so there is no formula.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The trial was too small. Try {m:P*n^2+Q*n}, which gives a formula with {m:n^2} in it</li>
-        <li data-why="A rule always produces a sequence, because each term is built from the one before. The sequence has a formula here, but the trial must have the right shape to find it.">She is right: a rule with an extra term in {m:n} sometimes has no formula</li>
+        <li data-why="A rule always produces a sequence, because each term is built from the one before. The sequence has a formula here, but the trial must have the right shape to find it.">She is right: a rule with an extra term in {m:n} sometimes has no formula at all, and this is one of those rules, so nothing can be done</li>
         <li data-why="The extra term in the rule is n, which is a straight line in n, so the first trial was the right kind. Making it a power of 2 would not help.">The trial should have been {m:P*2^n}</li>
       </ul>
       <ol class="ladder"><li>The multiplier is 1, so the complementary part is a constant.</li><li>What do you do when the trial is already in the complementary part?</li></ol>
@@ -1102,7 +1102,7 @@
       <p class="qtext"><b>Gus says:</b> &ldquo;For {m:u_(n+1)=-3u_n+4}, the fixed point is {m:L=1}, so the terms approach 1.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The terms approach {m:L} only if the multiplier is between {m:-1} and 1, and here it is {m:-3}</li>
-        <li data-why="The fixed point L = 1 is right, since -3 times 1 plus 4 is 1. The error is the claim that the terms approach it, which needs a multiplier between -1 and 1.">The fixed point is wrong, and should be {m:L=-1}</li>
+        <li data-why="The fixed point L = 1 is right, since -3 times 1 plus 4 is 1. The error is the claim that the terms approach it, which needs a multiplier between -1 and 1.">The fixed point is wrong, and should be {m:L=-1}, because the equation has to be solved with the signs of both sides reversed</li>
         <li data-why="The terms do not approach a limit when the multiplier is -3. They swing further from 1 each time, so the problem is the claim, not the arithmetic.">The terms approach 1 from one side only, never from both</li>
       </ul>
       <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4} starting from {m:u_1=2}.</li><li>Do they get closer to 1?</li></ol>
@@ -1112,7 +1112,7 @@
       <p class="qtext"><b>Hana says:</b> &ldquo;For {m:u_(n+2)=5u_(n+1)-4u_n+9} I tried {m:u_n=P}. It gave {m:0=9}, so the rule has no solution.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The constant trial fails because 1 is a root of the auxiliary equation. Try {m:P*n} instead, which gives {m:P=-3}</li>
-        <li data-why="Every rule has solutions: choose the first two terms and the rule gives all the rest. A failed trial means the trial has the wrong shape, not that no solution exists.">She is right, and the rule has no solution</li>
+        <li data-why="Every rule has solutions: choose the first two terms and the rule gives all the rest. A failed trial means the trial has the wrong shape, not that no solution exists.">She is right, and the rule has no solution, because {m:0=9} is false and no trial can change that for any value of {m:P}</li>
         <li data-why="The extra term 9 is a constant, so a constant trial is the first thing to try. The fix is to multiply the trial by n, not to change the constant.">The constant 9 should be taken away before trying a trial</li>
       </ul>
       <ol class="ladder"><li>Find the roots of {m:m^2-5m+4=0}.</li><li>Is 1 one of them?</li></ol>
@@ -1189,7 +1189,7 @@
       <div class="solution"><p>{m:4*(-27)+1=-108+1=-107}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The Fibonacci formula {m:F_n=frac(m_1^n-m_2^n, sqrt(5))} has square roots in it. Why is every {m:F_n} still a whole number?</p>
+      <p class="qtext">The closed form for the Fibonacci numbers has square roots in it. Why is every {m:F_n} still a whole number?</p>
       <ul class="options">
         <li data-correct>The square roots cancel when the two powers are subtracted</li>
         <li data-why="The roots m_1 and m_2 are (1 plus or minus the square root of 5) over 2, which are not whole numbers. The whole numbers come from the subtraction.">Because {m:m_1} and {m:m_2} are both whole numbers</li>
