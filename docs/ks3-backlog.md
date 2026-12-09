@@ -26,7 +26,7 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 
 ## Stage 2: tools core
 19. [x] Number line with negatives, algebra tiles, graph plotter (built in stage 1, above).
-20. [ ] Use each tool in its first live unit (`y7-negatives-calc`, `y7-solve-linear`, `y8-straight-line-graphs`) and remove it from the tools page only if a unit page covers every behaviour in the tools spec.
+20. [x] Use each tool in its first live unit (`y7-negatives-calc`, `y7-solve-linear`, `y8-straight-line-graphs`) and remove it from the tools page only if a unit page covers every behaviour in the tools spec (9 Dec 2026: each unit has a "Try it" prompt before its tool, and `test/ks3-tools-in-units.spec.ts` runs the tool's behaviours on the unit page. Nothing was removed from the tools page: the units do not use the decimal-hop number line or the divide-by-3 tile button, and the tools-page tests also fix the count of tools there).
 
 ## Stage 3: pilot (Year 7 number)
 21. [x] (maths check and recordings done; `tester` and `ux-designer` review not yet) `y7-ready`, `y7-place-value-decimals`, `y7-negatives-calc`, `y7-order-ops` end to end with recorded audio, maths check by a second agent, `tester` and `ux-designer` review with a student pass.
