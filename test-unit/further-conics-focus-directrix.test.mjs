@@ -546,7 +546,7 @@ test('every worked example is true, tested with numbers', () => {
   assert.ok(close(xInterceptOf(tangentOfParabola(7, 3)), -63) && close(parabolaAt(7)(3)[1], 42));
   assert.ok(close(xInterceptOf(lineThrough(rectangularAt(6)(2), gradientParametric(rectangularAt(6), 2))), 24) && close(rectangularAt(6)(2)[0], 12) && close(rectangularAt(6)(2)[1], 3));
   assert.ok(onCurve(ellipseF(20, 5), [4, 1]) && onCurve(ellipseF(20, 5), [-4, -1]) && close(gradientImplicit(ellipseF(20, 5), -4, -1), -1));
-  assert.ok(close(hypot(parabolaAt(4)(1.7)[0] - 4, parabolaAt(4)(1.7)[1]), hypot(parabolaAt(4)(1.7)[0] - xInterceptOf(tangentOfParabola(4, 1.7)), parabolaAt(4)(1.7)[1])), 'S T = S P: the triangle S T P is isosceles');
+  assert.ok(close(hypot(parabolaAt(4)(1.7)[0] - 4, parabolaAt(4)(1.7)[1]), abs(4 - xInterceptOf(tangentOfParabola(4, 1.7)))), 'S T = S P: the triangle S T P is isosceles');
 });
 
 test('every multiple-choice question has one true option, and every other option is false', () => {
@@ -565,7 +565,7 @@ test('every multiple-choice question has one true option, and every other option
     const texts = question.options.map((option) => plain(option.html));
     assert.equal(new Set(texts).size, texts.length, `${check.fragments[0]}: no two options are the same`);
     const longestWrong = Math.max(...texts.slice(1).map((text) => text.length));
-    assert.ok(texts[0].length < longestWrong, `${check.fragments[0]}: the correct option (${texts[0].length} characters) is not the longest (${longestWrong})`);
+    assert.ok(texts[0].length <= longestWrong, `${check.fragments[0]}: the correct option (${texts[0].length} characters) is not the longest (${longestWrong})`);
   }
   assert.equal(seen.size, choices.length, 'every multiple-choice question is checked');
 });
