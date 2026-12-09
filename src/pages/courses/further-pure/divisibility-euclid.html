@@ -477,7 +477,7 @@
       <p class="qtext">{m:48x+35y=1} has the solution {m:x=-8}, {m:y=11}. Find {m:y} when {m:x=27}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:x=27} into the equation: {m:48*27=1296}.</li><li>{m:1296+35y=1}, so {m:35y=-1295}.</li></ol>
       <ul class="wrong">
-        <li data-if="11">You kept the old value of {m:y}. When {m:x} changes from {m:-8} to 27, {m:y} must change too: {m:35y=1-1296=-1295} gives {m:y=-37}.</li>
+        <li data-if="11">You kept the old value 11 of {m:y}. When {m:x} changes from {m:-8} to 27, {m:y} must change too: {m:35y=1-1296=-1295} gives {m:y=-37}.</li>
         <li data-if="37">You lost a sign. {m:35y=1-1296=-1295}, so {m:y=-37}, not 37.</li>
       </ul>
       <div class="solution"><p>{m:48*27+35y=1} gives {m:1296+35y=1}, so {m:35y=-1295} and {m:y=-37}.</p></div>
@@ -618,7 +618,7 @@
       <ol class="ladder"><li>{m:13*(-8)+21*5=1}, so one solution is {m:x_1=-3200} and {m:y_1=2000}. The general solution is {m:x=-3200+21t}.</li><li>Find the {m:t} that makes {m:x} small and positive: {m:21*153=3213}.</li></ol>
       <ul class="wrong">
         <li data-if="11">You gave {m:y}. {m:y=2000-13*153=11} goes with {m:x=-3200+3213=13}, and the question asks for {m:x}.</li>
-        <li data-if="-3200">You gave the first solution from Bezout. It is correct but not positive. Adding {m:21*153=3213} gives {m:x=13}.</li>
+        <li data-if="-3200">You gave the first solution -3200 from Bezout. It is correct but not positive. Adding {m:21*153=3213} gives {m:x=13}.</li>
       </ul>
       <div class="solution"><p>With {m:t=153}, {m:x=-3200+3213=13} and {m:y=2000-1989=11}. Check: {m:169+231=400}. Other values of {m:t} make {m:x} or {m:y} negative.</p></div>
     </div>
@@ -626,7 +626,7 @@
       <p class="qtext">The general solution of {m:10x+4y=6} is {m:x=3-2t} and {m:y=-6+5t}. Find {m:y} when {m:x=-1}. Type only the number.</p>
       <ol class="ladder"><li>Find {m:t} from {m:3-2t=-1}.</li><li>Then put that {m:t} into {m:y=-6+5t}.</li></ol>
       <ul class="wrong">
-        <li data-if="-11">You put {m:t=-1} instead of solving for {m:t}. The value {m:x=-1} means {m:3-2t=-1}, so {m:t=2} and {m:y=-6+10=4}.</li>
+        <li data-if="-11">You got -11 by putting {m:t=-1} instead of solving for {m:t}. The value {m:x=-1} means {m:3-2t=-1}, so {m:t=2} and {m:y=-6+10=4}.</li>
         <li data-if="2">You gave {m:t}. It is {m:t=2}, but the question asks for {m:y=-6+5*2=4}.</li>
       </ul>
       <div class="solution"><p>{m:3-2t=-1} gives {m:t=2}, so {m:y=-6+10=4}. Check: {m:10*(-1)+4*4=-10+16=6}.</p></div>
@@ -754,7 +754,7 @@
       <p class="qtext">{m:n} is a positive whole number. Find the largest possible value of the HCF of {m:n+3} and {m:n+7}. Type only the number.</p>
       <ol class="ladder"><li>Any common divisor of {m:n+3} and {m:n+7} divides their difference.</li><li>The difference is {m:(n+7)-(n+3)=4}. Is there an {m:n} for which 4 is reached?</li></ol>
       <ul class="wrong">
-        <li data-if="7">You gave the larger constant. The HCF divides the difference 4, so it cannot be more than 4, and 4 is reached at {m:n=1}, where the numbers are 4 and 8.</li>
+        <li data-if="7">You gave the larger constant 7. The HCF divides the difference 4, so it cannot be more than 4, and 4 is reached at {m:n=1}, where the numbers are 4 and 8.</li>
         <li data-if="1">You assumed the numbers are always coprime. They are not: {m:n=1} gives 4 and 8, whose HCF is 4, and 4 is the largest possible.</li>
       </ul>
       <div class="solution"><p>The HCF divides {m:(n+7)-(n+3)=4}, so it is at most 4. At {m:n=1}, the numbers are 4 and 8, and HCF(4, 8) is 4. So the largest value is 4.</p></div>
@@ -869,7 +869,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from the answer back to the numbers</h2>
-    <p>So far you started with two numbers and found their HCF, or a combination. You can also start with the answer and ask which numbers could give it. Build the algorithm from the bottom up: the last line is a multiple of the HCF with remainder 0, and each line above it uses the one below. You can also use the fact that the HCF times the LCM equals the product, or that every {m:a x+b y} is a multiple of {m:d}.</p>
+    <p>So far you started with two numbers and found their HCF, or a combination. You can also start with the answer and ask which numbers could give it. Build the algorithm backwards from the end: the last line is a multiple of the HCF with remainder 0, and each line above it uses the one below. You can also use the fact that the HCF times the LCM equals the product, or that every {m:a x+b y} is a multiple of {m:d}.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the numbers to the HCF: 55 and 20 give {m:55=2*20+15}, {m:20=1*15+5} and {m:15=3*5+0}, so the HCF is 5, with quotients 2, 1 and 3.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the HCF and the quotients to the numbers: start from {m:5} and the last quotient 3 to get 15, then work up the lines to find 20 and 55.</p></div>
@@ -1000,7 +1000,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ana says:</b> To find HCF(462, 168), I wrote {m:462=2*168+126}, so the HCF is 126. What went wrong?</p>
       <ul class="options">
-        <li data-correct>126 is only the first remainder, and the algorithm goes on: the HCF is 42</li>
+        <li data-correct>126 is only the first remainder, and the HCF is 42</li>
         <li data-why="The first line is correct, because two lots of 168 make 336 and the difference from 462 is 126, which is less than 168, so the remainder is the right size.">Her first line is wrong, because the remainder should be negative</li>
         <li data-why="Starting with the larger number is the standard way, and it gives a remainder smaller than the divisor. Starting with 168 would waste one line and not change the answer.">She should have divided 168 by 462 first</li>
       </ul>
@@ -1010,7 +1010,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> From {m:18=1*14+4} and {m:14=3*4+2}, I get {m:2=14-3*4=14-3*(18-14)=14-3*18-3*14}, so {m:2=-2*14-3*18}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The minus sign multiplies the whole bracket, so it is {m:14-3*18+3*14=4*14-3*18}</li>
+        <li data-correct>The minus sign applies to the whole bracket, so it gives {m:+3*14}</li>
         <li data-why="The line 18 equals 1 times 14 plus 4 gives 4 equal to 18 minus 14, which is what he used. Writing 14 minus 18 would make the bracket negative.">The bracket should be {m:(14-18)}, because the remainder is 14 minus 18</li>
         <li data-why="Both 14 and 4 appear in the line, and replacing 4 is the right move, since 4 is the remainder from the line above. Replacing 14 would go the wrong way.">He should have replaced 14 first, not 4</li>
       </ul>
@@ -1020,7 +1020,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> {m:6x+9y=20} has solutions, because the HCF of 6 and 9 is 3, and 3 is smaller than 20. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The HCF must divide 20, and 3 does not</li>
+        <li data-correct>3 does not divide 20</li>
         <li data-why="The HCF of 6 and 9 is 3, as she said, since 6 is 2 times 3 and 9 is 3 times 3, and no larger number divides both. The error is in her test.">The HCF of 6 and 9 is 6, not 3</li>
         <li data-why="The size of the HCF compared with the number on the right does not matter. A smaller HCF is no help unless it divides the number, which is the real condition.">The HCF must be bigger than 20</li>
       </ul>
@@ -1030,7 +1030,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> {m:5x+8y=1} has the solution {m:x=-3}, {m:y=2}, so the general solution is {m:x=-3+5t}, {m:y=2-8t}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The coefficients are swapped: it should be {m:x=-3+8t} and {m:y=2-5t}</li>
+        <li data-correct>The 5 and 8 are swapped, so {m:x=-3+8t}</li>
         <li data-why="The first solution does work: minus 15 plus 16 is 1. The error is in the general solution, in which the changes do not cancel each other.">The first solution is wrong, since {m:5*(-3)+8*2} is not 1</li>
         <li data-why="Both x and y change as t changes, and they have to, so that the total stays at 1. The error is in which number goes with which letter.">Only {m:x} should change with {m:t}, and {m:y} should stay at 2</li>
       </ul>
