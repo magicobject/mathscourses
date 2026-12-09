@@ -10,6 +10,7 @@ npm run build     # generate public/*.html, robots.txt and _headers from templat
 npm run serve     # serve public/ locally at http://localhost:4173
 npm test          # build, run the unit tests, then the whole Playwright suite (the full gate, before any push)
 npm run test:quick  # build, the unit tests and a sitewide browser smoke test (nav, footer, 404, page content, no third-party requests, contact): a few minutes, not a replacement for npm test
+npm run test:ks3:fast  # the KS3 book's fast tier: build, the KS3 unit tests and lints, then one smoke page per year and structure lints over every unit page (docs/ks3-plan.md section 8)
 ```
 
 ## How the build works

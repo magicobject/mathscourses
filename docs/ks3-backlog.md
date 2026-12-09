@@ -5,9 +5,9 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 ## Stage 0: plan, syllabus, design
 1. [x] `docs/ks3-plan.md` (30 Nov 2026).
 2. [x] `docs/ks3-syllabus.md`: 94 units with `needs` (KS2 mission ids allowed) and the GCSE topics each leads to.
-3. [ ] Syllabus checked by a second agent against the published programme of study (anything marked **(check)** is resolved or listed for the owner).
+3. [x] Syllabus checked by a second agent against the published programme of study (anything marked **(check)** is resolved or listed for the owner). (#83, follow-ups #85)
 4. [x] Design: `docs/ks3-design.md` with year accents and every colour pairing's contrast computed (light and dark).
-5. [ ] `ux-designer` review of the hub and the first unit page at 320px and desktop, light and dark.
+5. [x] `ux-designer` review of the hub and the first unit page at 320px and desktop, light and dark. The six MUST fixes are done (#84); the `ux-designer`'s SHOULD and COULD items are still open.
 6. [x] the owner answers the open questions in plan section 13: he accepted the plan and its defaults as written (1 Dec 2026).
 
 ## Stage 1: engine
@@ -19,8 +19,8 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 12. [x] Tests: `test-unit/ks3.test.mjs` (units, years, strands, needs incl. KS2 ids, 94 units, preview flags, live-page rules) and `test/ks3-book.spec.ts` (public, every unit shown, no third-party requests, axe light/dark/320, every tool by keyboard, success state, big screens).
 13. [x] `scripts/test-changed.mjs`: a KS3-only path (build, `test-unit/ks3.test.mjs`, `playwright test ks3`).
 14. [x] Recordings review page `/courses/ks3/audio-review.html` (noindex, not linked); `book:audio` covers the KS3 pages.
-15. [ ] `test/support/ks3-pages.ts` and a fast tier (`--project=ks3`): structure lints and one smoke page per year, with the full tier in CI (plan section 8).
-16. [ ] Build-time lints from plan section 9 (`data-why` format, MC option counts, answer in own solution, figure `desc` not giving the answer, exact-mode answers, sentence length), as unit tests over live pages.
+15. [x] `test/support/ks3-pages.ts` and a fast tier (`--project=ks3`): structure lints and one smoke page per year, with the full tier in CI (plan section 8). Done: `npm run test:ks3:fast` (the lints below, `ks3*.test.mjs`, then `playwright test --project=ks3`: structure lints over every built unit page and one smoke page per year, `test/ks3-fast.spec.ts`); the page list is derived in `test/support/ks3-pages.ts`. A plain `npx playwright test` (CI) runs both projects. `scripts/test-scope.mjs` treats these files as KS3-only and runs `test-unit/ks3*.test.mjs` for them.
+16. [x] Build-time lints from plan section 9 (`data-why` format, MC option counts, answer in own solution, figure `desc` not giving the answer, exact-mode answers, sentence length), as unit tests over live pages. Done: `test-unit/support/ks3-lints.mjs` (the lints) and `test-unit/ks3-lints.test.mjs` (run over every live unit, with self-tests on bad snippets). Real faults that are not trivial to fix are listed, with a reason, in `test-unit/ks3-lints-known.json`, which may only shrink (a stale entry fails the test). Checks that `test-unit/ks3.test.mjs` already made per unit are not repeated.
 17. [x] Move `public/js/ks2.mjs` onto `ks-ui.mjs` (no change in behaviour) so the folds and Start-focus code exists once (9 Dec 2026: ks2.mjs imports `make`, `num`, `button`, `live`, `svg`, `initFolds` and `initStartFocus`).
 18. [x] Fix on KS2: the site hero's decorative circle covers the Start button on a phone (`.hero::after` in `style.css`); KS3 hides it, KS2 still has it.
 

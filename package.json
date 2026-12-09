@@ -13,6 +13,7 @@
     "test": "npm run build && npm run test:unit && playwright test",
     "test:quick": "npm run build && npm run test:unit && playwright test test/nav.spec.ts test/footer.spec.ts test/not-found.spec.ts test/page-content.spec.ts test/no-third-party.spec.ts test/contact.spec.ts",
     "test:unit": "node --test test-unit/*.test.mjs",
+    "test:ks3:fast": "npm run build && node --test test-unit/ks3*.test.mjs && playwright test --project=ks3",
     "test:changed": "node scripts/test-changed.mjs",
     "test:timings": "node scripts/test-timings.mjs",
     "test:ui": "playwright test --ui",
