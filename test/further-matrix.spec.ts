@@ -128,7 +128,7 @@ test.describe('a matrix answer in a real page', () => {
 
   test('right values in another form is "nearly", not right and not a cross', async ({ page }) => {
     await openDemo(page);
-    const q = await fillAndCheck(page, 0, [['3/2', '-1/2'], ['-4/2', '1']]);
+    const q = await fillAndCheck(page, 2, [['sqrt(3)/2', '50%']]);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toHaveClass(/nearly/);
     await expect(q.locator('.q-feedback')).toContainText('Right values!');
@@ -294,7 +294,7 @@ test.describe('the demo page is accessible in every state', () => {
       expect(await violations(page), `${width} ${scheme}: as loaded`).toEqual([]);
     }
     await fillAndCheck(page, 0, [['3/2', '1/2'], ['-2', '']]); // a wrong box and an empty one
-    await fillAndCheck(page, 2, [['sqrt(3)/2', '2/4']]); // nearly
+    await fillAndCheck(page, 2, [['sqrt(3)/2', '50%']]); // nearly
     for (const [width, scheme] of states) {
       await page.setViewportSize({ width, height: 800 });
       await page.emulateMedia({ colorScheme: scheme });

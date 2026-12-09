@@ -218,9 +218,10 @@ test('nudge: nothing to say for an ordinary wrong matrix', () => {
   assert.equal(matrixNudge('9, 8 | 7, 6', [KEY]), null);
 });
 
-test('nearly: right values, not in the form asked for', () => {
-  assert.match(matrixNearly('3, -1 | 0, 2.0', [KEY]), /Right values/);
-  assert.match(matrixNearly('2/4, 0 | 0, 1', ['1/2, 0 | 0, 1']), /Right values/);
+test('nearly: right values, not in the form asked for (an equal decimal or fraction is right, not nearly)', () => {
+  assert.match(matrixNearly('3, -1 | 0, 50%', ['3, -1 | 0, 1/2']), /Right values/);
+  assert.equal(matrixNearly('3, -1 | 0, 2.0', [KEY]), null);
+  assert.equal(matrixNearly('2/4, 0 | 0, 1', ['1/2, 0 | 0, 1']), null);
   assert.equal(matrixNearly(KEY, [KEY]), null);
   assert.equal(matrixNearly('3, -1 | 0, 5', [KEY]), null);
   assert.equal(matrixNearly('3, -1', [KEY]), null);
@@ -229,7 +230,8 @@ test('nearly: right values, not in the form asked for', () => {
 // ---------- marking one box at a time ----------
 
 test('cell states: right, nearly and wrong per box, against the closest key of the same shape', () => {
-  assert.deepEqual(matrixCellStates('3, 5 | 0, 2.0', [KEY]), { rows: 2, cols: 2, states: [['right', 'wrong'], ['right', 'nearly']] });
+  assert.deepEqual(matrixCellStates('3, 5 | 0, 2.0', [KEY]), { rows: 2, cols: 2, states: [['right', 'wrong'], ['right', 'right']] });
+  assert.deepEqual(matrixCellStates('3, 5 | 0, 50%', ['3, 5 | 0, 1/2']).states, [['right', 'right'], ['right', 'nearly']]);
   assert.deepEqual(matrixCellStates('1, 2 | 3, 4', ['1, 2 | 3, 5', '9, 9 | 9, 9']).states, [['right', 'right'], ['right', 'wrong']]);
 });
 

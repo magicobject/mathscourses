@@ -740,12 +740,12 @@ test('the matrix keys are readable, the right size, within the box limit, and no
   assert.ok(gridQuestions.some((question) => question.rows === 2 && question.cols === 3), 'a 2 by 3 grid for the corners of a shape');
 });
 
-test('the surd and decimal forms of a rotation matrix are accepted, and the wrong forms are not', () => {
+test('the surd and decimal forms of a rotation matrix are accepted, and so is an equal fraction (2/4 for 1/2); wrong signs are not', () => {
   const sixty = find('rotation through {m:60deg} anticlockwise about the origin.');
   assert.ok(matches('1/2, -sqrt(3)/2 | sqrt(3)/2, 1/2', sixty.keys, 'matrix'));
   assert.ok(matches('0.5, -sqrt(3)/2 | sqrt(3)/2, 0.5', sixty.keys, 'matrix'));
   assert.ok(!matches('1/2, sqrt(3)/2 | -sqrt(3)/2, 1/2', sixty.keys, 'matrix'));
-  assert.ok(!matches('1/2, -sqrt(3)/2 | sqrt(3)/2, 2/4', sixty.keys, 'matrix'));
+  assert.ok(matches('1/2, -sqrt(3)/2 | sqrt(3)/2, 2/4', sixty.keys, 'matrix'));
   const fortyFive = find('rotation through {m:45deg} anticlockwise about the origin.');
   assert.ok(matches('1/sqrt(2), -1/sqrt(2) | 1/sqrt(2), 1/sqrt(2)', fortyFive.keys, 'matrix'));
   assert.ok(matches('sqrt(2)/2, -sqrt(2)/2 | sqrt(2)/2, sqrt(2)/2', fortyFive.keys, 'matrix'));
