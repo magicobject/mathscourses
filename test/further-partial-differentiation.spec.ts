@@ -134,7 +134,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 });
 
 test.describe('the figures are legible', () => {
-  // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or curve lies inside it, with a margin of 4px (CI fonts differ)
+  // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or curve lies inside it, with a margin of 2px (CI fonts differ)
   const MARGIN = 2;
   for (const figureId of ['partial-differentiation-slice', 'partial-differentiation-contours', 'partial-differentiation-which-point']) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
@@ -144,6 +144,7 @@ test.describe('the figures are legible', () => {
         const figure = page.locator(`svg[aria-labelledby^="${figureId}-t "]`);
         await expect(figure).toHaveCount(1);
         await figure.scrollIntoViewIfNeeded();
+        await figure.screenshot({ path: test.info().outputPath(`${figureId}-${viewport.width}.png`) });
         const problems = await figure.evaluate((svg, margin) => {
           const boxes = [...svg.querySelectorAll('text')].map((node) => {
             const box = (node as SVGTextElement).getBBox();

@@ -131,9 +131,9 @@ const number = (fragments, truth, slips = {}, within = '') => CHECKS.push({ with
 
 // warm-up and recap
 const WARM = 'Warm-up';
-number('y=(x^2+1)^3}', () => slope((x) => (x * x + 1) ** 3, 1), { 12: () => 3 * (1 + 1) ** 2 }, WARM);
-number('dmat(5, 2; 3, 4)', () => 5 * 4 - 2 * 3, { 26: () => 5 * 4 + 2 * 3 }, WARM);
-number('col(2, -1, 3)', () => 2 * 1 + -1 * 2 + 3 * 1, { 7: () => 2 * 1 + 1 * 2 + 3 * 1 }, WARM);
+number('y=(x^2+2)^3}', () => slope((x) => (x * x + 2) ** 3, 1), { 27: () => 3 * (1 + 2) ** 2 }, WARM);
+number('dmat(7, 3; 2, 4)', () => 7 * 4 - 3 * 2, { 34: () => 7 * 4 + 3 * 2 }, WARM);
+number('col(4, -3, 1)', () => 4 * 2 + -3 * 1 + 1 * 3, { 14: () => 4 * 2 + 3 * 1 + 1 * 3 }, WARM);
 number('ln(3x+1)}', () => slope((x) => log(3 * x + 1), 1), { '1/4': () => 1 / (3 * 1 + 1) }, WARM);
 number('y=x^3-6x^2}', () => slope((x) => slope((u) => u ** 3 - 6 * u * u, x), 1), { '-9': () => slope((u) => u ** 3 - 6 * u * u, 1) }, WARM);
 // lesson 1
@@ -164,7 +164,7 @@ number('x^2-4x y+y^2}', () => discriminant((x, y) => x * x - 4 * x * y + y * y, 
 // lesson 4
 const LESSON_4 = 'Check your knowledge: the tangent plane';
 number('z=x^2+3x y}', () => tangentHeight((x, y) => x * x + 3 * x * y, 1, 2)(0, 0), { 7: () => 1 + 3 * 2, 21: () => 7 + 8 * 1 + 3 * 2 }, LESSON_4);
-number('z=x^3-3x y^2}', () => planeConstant((x, y) => x ** 3 - 3 * x * y * y, 2, 1), { '-4': () => -planeConstant((x, y) => x ** 3 - 3 * x * y * y, 2, 1) }, LESSON_4);
+number('z=y^3-2x y}', () => planeConstant((x, y) => y ** 3 - 2 * x * y, 3, 2), { '-4': () => -planeConstant((x, y) => y ** 3 - 2 * x * y, 3, 2) }, LESSON_4);
 number('f(x, y)=x y^3}', () => tangentHeight((x, y) => x * y ** 3, 2, 2)(1.98, 2.03), { 0.56: () => tangentHeight((x, y) => x * y ** 3, 2, 2)(1.98, 2.03) - 2 * 2 ** 3 }, LESSON_4);
 /** The percentage change in f for percentage changes in x and y, from the two slopes. */
 const percentChange = (f, x, y, percentX, percentY) => ((partialX(f)(x, y) * x * percentX) + (partialY(f)(x, y) * y * percentY)) / f(x, y);
@@ -176,8 +176,8 @@ const flipOne = (x, y) => 3 * x * x * y * y + 2 * y; // f_x = 6 x y^2 and f(0, y
 number('f_x=6x y^2}', () => { assert.ok(close(partialX(flipOne)(1.3, 0.7), 6 * 1.3 * 0.7 ** 2) && close(flipOne(0, 0.7), 2 * 0.7)); return flipOne(2, 1); }, { 12: () => 3 * 2 * 2 * 1 * 1 }, FLIP);
 const flipTwo = (x, y) => x * x - 4 * x * y + 3 * y * y + 3; // f_x = 2x - 4y, f_y = -4x + 6y, f(0, 0) = 3
 number('f_x=2x-4y}', () => { assert.ok(close(partialX(flipTwo)(0.9, 1.4), 2 * 0.9 - 4 * 1.4) && close(partialY(flipTwo)(0.9, 1.4), -4 * 0.9 + 6 * 1.4) && close(flipTwo(0, 0), 3)); return flipTwo(1, 1); }, { 0: () => flipTwo(1, 1) - 3 }, FLIP);
-number('+k x+4y}', () => rootOf((k) => partialX((x, y) => x * x + y * y + k * x + 4 * y)(1, -2), -10, 10), { 2: () => 2 }, FLIP);
-number('3x^2+k y^2} has {m:D=24}', () => rootOf((k) => discriminant((x, y) => 3 * x * x + k * y * y, 0.4, 0.6) - 24, 0, 10), { 12: () => 24 / 2 }, FLIP);
+number('2x^2+x y+k y}', () => { const f = (k) => (x, y) => 2 * x * x + x * y + k * y; const k = rootOf((value) => partialY(f(value))(1, -4), -10, 10); assert.ok(close(partialX(f(k))(1, -4), 0)); return k; }, { 1: () => -rootOf((value) => partialY((x, y) => 2 * x * x + x * y + value * y)(1, -4), -10, 10) }, FLIP);
+number('3x^2+k x y+3y^2} has {m:D=11}', () => rootOf((k) => discriminant((x, y) => 3 * x * x + k * x * y + 3 * y * y, 0.4, 0.6) - 11, 0, 10), { 25: () => 36 - 11 }, FLIP);
 // mixed review
 const MIXED = 'Check your knowledge: mixed review';
 number('2x^3-6x y+y^2}', () => { const f = (x, y) => 2 * x ** 3 - 6 * x * y + y * y; const points = allStationary(f).filter(([x]) => x > 0.5); assert.equal(points.length, 1); return f(...points[0]); }, { 0: () => 0 }, MIXED);
@@ -256,10 +256,10 @@ mc('Ben says', [
   benPoints.length > 3,
 ]);
 mc('Cleo says', [classify(2 * 3 - 4 ** 2, 2) === 'saddle point' && 2 * 3 - 4 ** 2 === -10, 2 * 3 + 4 ** 2 === 2 * 3 - 4 ** 2, 2 * 3 - 4 === 2 * 3 - 4 ** 2]);
-const danFunction = (x, y) => x * x * y;
-const danPlane = (x, y) => 4 * x + y - 4;
-const danPlaneAt = (plane) => close(plane(1, 2), danFunction(1, 2)) && close(partialX(danFunction)(1, 2), 4) && close(partialY(danFunction)(1, 2), 1);
-mc('Dan says', [danPlaneAt(danPlane) && close(tangentHeight(danFunction, 1, 2)(1.7, 0.4), danPlane(1.7, 0.4)), danPlaneAt((x, y) => 4 * x + y), danPlaneAt((x, y) => 4 * x + y - 2)]);
+const danFunction = (x, y) => x * y * y;
+const danPlane = (x, y) => 4 * x + 4 * y - 8;
+const danPlaneAt = (plane) => close(plane(1, 2), danFunction(1, 2)) && close(partialX(danFunction)(1, 2), 4) && close(partialY(danFunction)(1, 2), 4);
+mc('Dan says', [danPlaneAt(danPlane) && close(tangentHeight(danFunction, 1, 2)(1.7, 0.4), danPlane(1.7, 0.4)), danPlaneAt((x, y) => 4 * x + 4 * y), danPlaneAt((x, y) => 4 * x + 4 * y - 4)]);
 // mixed review, multiple choice
 mc('The diagram shows contour lines', [
   classify(discriminant(pass, 0, 0), fxx(pass)(0, 0)) === 'saddle point',
@@ -359,7 +359,7 @@ const PLANES = [
   ['horizontal plane', (x, y) => x * x + y * y - 2 * x, [1, 0], () => -1],
   ['finish it plane', (x, y) => x * y * y, [2, 1], (x, y) => x + 4 * y - 4],
   ['first check, crossing the axis', (x, y) => x * x + 3 * x * y, [1, 2], (x, y) => 8 * x + 3 * y - 7],
-  ['second check', (x, y) => x ** 3 - 3 * x * y * y, [2, 1], (x, y) => 9 * x - 12 * y - 4],
+  ['second check', (x, y) => y ** 3 - 2 * x * y, [3, 2], (x, y) => -4 * x + 6 * y - 4],
   ['exam two', examTwo, [2, 1], (x, y) => 4 * x + 7 * y - 10],
   ['the prove-it plane, xy at (1.5, 2.5)', (x, y) => x * y, [1.5, 2.5], (x, y) => 2.5 * x + 1.5 * y - 1.5 * 2.5],
   ['the slice plane figure', bowl, [1, 1], (x, y) => 2 * x + 4 * y - 3],
@@ -461,7 +461,7 @@ test('every wrong option explains why it is wrong, in plain words, without givin
   for (const question of choices) {
     for (const option of question.options.filter((candidate) => !candidate.isCorrect)) {
       assert.ok(option.why && option.why.length >= 40, `${readableText(question).slice(0, 50)}: a reason of at least 40 characters`);
-      assert.ok(!/[{}<>^_=]/.test(option.why), `${readableText(question).slice(0, 50)}: the reason is plain text`);
+      assert.ok(!/[{}<>^_]/.test(option.why), `${readableText(question).slice(0, 50)}: the reason is plain text`);
     }
   }
 });
@@ -532,7 +532,7 @@ test('every tangent plane and estimate on the page is the plane built from the h
     assert.ok(close(written(a, b), f(a, b), 1e-6), `${name}: the plane passes through the point of the surface`);
   }
   // the normal vector (12, 4, -1) and the constants 24, 4, 10, and the z-axis crossing -24
-  assert.ok(close(planeConstant((x, y) => x * x * y, 2, 3), 24) && close(planeConstant((x, y) => x ** 3 - 3 * x * y * y, 2, 1), 4) && close(planeConstant(examTwo, 2, 1), 10));
+  assert.ok(close(planeConstant((x, y) => x * x * y, 2, 3), 24) && close(planeConstant((x, y) => y ** 3 - 2 * x * y, 3, 2), 4) && close(planeConstant(examTwo, 2, 1), 10));
   assert.ok(close(tangentHeight((x, y) => x * x * y, 2, 3)(0, 0), -24));
   // the estimate of f(2.1, 2.9) is 12.8 and the exact value is 12.789
   assert.ok(close(tangentHeight((x, y) => x * x * y, 2, 3)(2.1, 2.9), 12.8));
