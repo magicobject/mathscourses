@@ -408,18 +408,107 @@ if (unitMain) {
   // A graph in a question figure (it has grid lines) writes its tick labels as plain <text font-size="10">, x labels centred
   // under the axis and y labels ending at it. On a phone ks3.css grows them and hides the ones marked "minor": every other
   // one, counting back from the largest, so the end of each axis keeps its number.
+  // A tick label is a number (it may start with a minus sign) centred under the axis or ending at it; the font size varies (9 to 11).
+  const isTickLabel = (label) => ['middle', 'end'].includes(label.getAttribute('text-anchor')) && /^[−-]?[\d.,]+$/.test(label.textContent.trim());
   const markQuestionGraphs = () => {
     for (const picture of unitMain.querySelectorAll('figure.qfig svg:not(.qfig-graph)')) {
       if (!picture.querySelector('line[stroke-opacity]')) continue;
       picture.classList.add('qfig-graph');
+      for (const label of picture.querySelectorAll('text')) if (isTickLabel(label)) label.classList.add('qfig-tick');
       for (const alignment of ['middle', 'end']) {
-        const tickLabels = [...picture.querySelectorAll(`text[font-size="10"][text-anchor="${alignment}"]`)].reverse();
+        const tickLabels = [...picture.querySelectorAll(`.qfig-tick[text-anchor="${alignment}"]`)].reverse();
         tickLabels.forEach((label, position) => { if (position % 2 === 1) label.classList.add('qfig-label-minor'); });
       }
     }
   };
 
-  const tidyUnitPage = () => { labelAnswerBoxes(); tidyControls(); markQuestionGraphs(); };
+  // On a phone (500px or less) a graph's labels are sized in pixels, not picture units: ks3.css multiplies a pixel size by
+  // --qfig-unit (picture units per screen pixel). Then, for each graph: a tick label that would overlap an earlier one is hidden
+  // (the two origin labels), the rotated y title and the x title are moved clear of the tick labels, and the picture's
+  // viewBox grows just enough that no label is cut off at an edge. Wider screens put everything back as written.
+  const graphPhone = window.matchMedia('(max-width: 500px)');
+  const NEAR_PX = 2;
+  const overlaps = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+  const rotatedPivot = /rotate\((-?[\d.]+)[ ,]+(-?[\d.]+)[ ,]+(-?[\d.]+)\)/;
+  const restoreGraph = (picture) => {
+    if (picture.dataset.viewBox) picture.setAttribute('viewBox', picture.dataset.viewBox);
+    picture.style.removeProperty('--qfig-unit');
+    for (const label of picture.querySelectorAll('text')) {
+      if (label.dataset.x !== undefined) { label.setAttribute('x', label.dataset.x); label.setAttribute('y', label.dataset.y); }
+      if (label.dataset.transform) label.setAttribute('transform', label.dataset.transform);
+      label.classList.remove('qfig-label-hidden');
+    }
+  };
+  const fitGraph = (picture) => {
+    picture.dataset.viewBox ??= picture.getAttribute('viewBox');
+    for (const label of picture.querySelectorAll('text')) {
+      label.dataset.x ??= label.getAttribute('x');
+      label.dataset.y ??= label.getAttribute('y');
+      if (label.hasAttribute('transform')) label.dataset.transform ??= label.getAttribute('transform');
+    }
+    restoreGraph(picture);
+    if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) return;
+    const shown = () => [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
+    const rect = (label) => label.getBoundingClientRect();
+    for (let pass = 0; pass < 3; pass += 1) {
+      const [minX, minY, width, height] = picture.getAttribute('viewBox').split(/\s+/).map(Number);
+      const unitsPerPixel = width / picture.getBoundingClientRect().width;
+      picture.style.setProperty('--qfig-unit', unitsPerPixel.toFixed(4));
+      for (const label of picture.querySelectorAll('.qfig-label-hidden')) label.classList.remove('qfig-label-hidden');
+      const kept = [];
+      for (const label of shown()) {
+        if (label.classList.contains('qfig-tick') && kept.some((other) => overlaps(rect(label), rect(other)))) label.classList.add('qfig-label-hidden');
+        else kept.push(label);
+      }
+      const ticks = kept.filter((label) => label.classList.contains('qfig-tick'));
+      const titles = kept.filter((label) => !label.classList.contains('qfig-tick'));
+      for (const title of titles) {
+        const pivot = (title.getAttribute('transform') ?? '').match(rotatedPivot);
+        const yTicks = ticks.filter((tick) => tick.getAttribute('text-anchor') === 'end');
+        if (pivot && yTicks.length) {
+          const gap = rect(title).right + NEAR_PX - Math.min(...yTicks.map((tick) => rect(tick).left));
+          if (gap > 0) {
+            const shift = gap * unitsPerPixel;
+            title.setAttribute('x', String(Number(title.getAttribute('x')) - shift));
+            title.setAttribute('transform', title.getAttribute('transform').replace(rotatedPivot, `rotate(${pivot[1]} ${Number(pivot[2]) - shift} ${pivot[3]})`));
+          }
+        } else if (!pivot) {
+          const xTicks = ticks.filter((tick) => tick.getAttribute('text-anchor') === 'middle');
+          const gap = Math.max(0, ...xTicks.map((tick) => rect(tick).bottom + NEAR_PX - rect(title).top));
+          if (gap > 0 && xTicks.every((tick) => Number(tick.getAttribute('y')) < Number(title.getAttribute('y')))) title.setAttribute('y', String(Number(title.getAttribute('y')) + gap * unitsPerPixel));
+        }
+      }
+      const frame = picture.getBoundingClientRect();
+      const overflow = { left: 0, right: 0, top: 0, bottom: 0 };
+      for (const label of kept) {
+        const box = rect(label);
+        overflow.left = Math.max(overflow.left, frame.left - box.left + NEAR_PX);
+        overflow.right = Math.max(overflow.right, box.right - frame.right + NEAR_PX);
+        overflow.top = Math.max(overflow.top, frame.top - box.top + NEAR_PX);
+        overflow.bottom = Math.max(overflow.bottom, box.bottom - frame.bottom + NEAR_PX);
+      }
+      picture.setAttribute('viewBox', [minX - overflow.left * unitsPerPixel, minY - overflow.top * unitsPerPixel, width + (overflow.left + overflow.right) * unitsPerPixel, height + (overflow.top + overflow.bottom) * unitsPerPixel].map((value) => Math.round(value * 100) / 100).join(' '));
+    }
+  };
+  const fitQuestionGraphs = () => {
+    for (const picture of unitMain.querySelectorAll('svg.qfig-graph')) {
+      const key = `${graphPhone.matches}:${Math.round(picture.getBoundingClientRect().width)}`;
+      if (picture.dataset.fitKey === key) continue;
+      fitGraph(picture);
+      if (key.endsWith(':0') === false) picture.dataset.fitKey = key;
+    }
+  };
+  let fitQueued = false;
+  const queueFit = () => {
+    if (fitQueued) return;
+    fitQueued = true;
+    window.requestAnimationFrame(() => { fitQueued = false; fitQuestionGraphs(); });
+  };
+  window.addEventListener('resize', queueFit);
+  graphPhone.addEventListener('change', queueFit);
+  unitMain.addEventListener('toggle', queueFit, true); // a graph inside a closed <details> has no size until it opens
+
+  const tidyUnitPage = () => { labelAnswerBoxes(); tidyControls(); markQuestionGraphs(); queueFit(); };
   tidyUnitPage();
   // At most one tidy per frame, however many nodes book.mjs adds at once.
   let tidyQueued = false;

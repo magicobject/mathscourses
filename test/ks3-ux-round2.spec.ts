@@ -23,22 +23,76 @@ test('M1: a question figure is at most 480 x 420 px on a wide screen, so the que
   }
 });
 
-test('M1: on a phone the tick labels of a question graph render at 14px or more, and every other one is hidden', async ({ page }) => {
+test('M1: on a phone the tick labels of a question graph render at 13px, axis titles at 12px, and every other tick label is hidden', async ({ page }) => {
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(GRAPH_UNIT);
     const graph = page.locator('figure.qfig svg.qfig-graph').first();
     await expect(graph, `${width}px: the graph is marked`).toHaveCount(1);
-    expect(await renderedLabelPx(page, 'figure.qfig svg.qfig-graph text[font-size="10"]:visible'), `${width}px question graph tick label`).toBeGreaterThanOrEqual(14);
-    expect(await renderedLabelPx(page, 'figure.qfig svg.qfig-graph text[text-anchor="middle"]:not([font-size="10"]):visible'), `${width}px axis title`).toBeGreaterThanOrEqual(11);
-    const xTicks = graph.locator('text[font-size="10"][text-anchor="middle"]');
+    await page.waitForTimeout(300);
+    expect(await renderedLabelPx(page, 'figure.qfig svg.qfig-graph text.qfig-tick:visible'), `${width}px question graph tick label`).toBeGreaterThanOrEqual(12.5);
+    expect(await renderedLabelPx(page, 'figure.qfig svg.qfig-graph text[text-anchor="middle"]:not(.qfig-tick):visible'), `${width}px axis title`).toBeGreaterThanOrEqual(11.5);
+    const xTicks = graph.locator('text.qfig-tick[text-anchor="middle"]');
     expect(await xTicks.locator('visible=true').count(), `${width}px: every other x label is hidden`).toBe(Math.ceil((await xTicks.count()) / 2));
     await expect(xTicks.last(), 'the largest value keeps its number').toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
   // On a wide screen nothing is hidden.
   await page.setViewportSize({ width: 1280, height: 800 });
-  expect(await page.locator('figure.qfig svg.qfig-graph text[font-size="10"]').evaluateAll((labels) => labels.filter((label) => getComputedStyle(label).display === 'none').length)).toBe(0);
+  await page.waitForTimeout(300);
+  expect(await page.locator('figure.qfig svg.qfig-graph text.qfig-tick').evaluateAll((labels) => labels.filter((label) => getComputedStyle(label).display === 'none').length)).toBe(0);
+  expect(await page.locator('figure.qfig svg.qfig-graph').first().evaluate((svg) => svg.getAttribute('viewBox') === (svg as unknown as HTMLElement).dataset.viewBox)).toBe(true);
+});
+
+// F2 and F3: on a phone no label overlaps another or is cut off by the picture's edge (y8-transformations has 9-unit labels, y8-scatter
+// has long axis titles, y9-quadratic-graphs has negative numbers, y8-real-graphs has "kilometres").
+for (const unit of ['y8-real-graphs', 'y9-other-graphs', 'y9-quadratic-graphs', 'y8-scatter', 'y8-transformations', 'y7-coordinates']) {
+  test(`${unit}: on a phone, no graph label overlaps another or is cut off`, async ({ page }) => {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`/courses/ks3/${unit}.html`);
+      await page.evaluate(() => document.querySelectorAll('details').forEach((fold) => { fold.open = true; }));
+      await page.waitForTimeout(500);
+      const problems = await page.locator('figure.qfig svg.qfig-graph').evaluateAll((pictures) => {
+        const found: string[] = [];
+        pictures.forEach((picture, index) => {
+          const frame = picture.getBoundingClientRect();
+          if (frame.width === 0) return;
+          const labels = [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
+          labels.forEach((label, position) => {
+            const box = label.getBoundingClientRect();
+            const name = `graph ${index} "${label.textContent}"`;
+            if (box.left < frame.left - 0.5 || box.right > frame.right + 0.5 || box.top < frame.top - 0.5 || box.bottom > frame.bottom + 0.5) found.push(`${name} is cut off`);
+            for (const other of labels.slice(position + 1)) {
+              const o = other.getBoundingClientRect();
+              if (box.left < o.right - 0.5 && o.left < box.right - 0.5 && box.top < o.bottom - 0.5 && o.top < box.bottom - 0.5) found.push(`${name} overlaps "${other.textContent}"`);
+            }
+          });
+        });
+        return found;
+      });
+      expect(problems, `${unit} at ${width}px`).toEqual([]);
+    }
+  });
+}
+
+test('F1: at 320px inline links and tinted terms stay on their own line, and each still has a 44px tap area', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const unit of ['y9-surds', 'y7-negatives-calc']) {
+    await page.goto(`/courses/ks3/${unit}.html`);
+    const problems = await page.locator('main.ks3 a:visible').evaluateAll((links) => {
+      const found: string[] = [];
+      for (const link of links) {
+        if (!link.closest('p, li, dd') || getComputedStyle(link).display !== 'inline') continue; // buttons that are links are not inline text
+        const lineHeight = parseFloat(getComputedStyle(link.closest('p, li, dd')!).lineHeight);
+        for (const box of link.getClientRects()) if (box.height > lineHeight + 0.5) found.push(`"${link.textContent}" paints ${box.height}px on a ${lineHeight}px line`);
+        const tapHeight = parseFloat(getComputedStyle(link, '::after').height);
+        if (link.matches('.wrap p a, .wrap li a, .term') && !(tapHeight >= 43.5)) found.push(`"${link.textContent}" has a ${tapHeight}px tap area`);
+      }
+      return found;
+    });
+    expect(problems, unit).toEqual([]);
+  }
 });
 
 test('M1: question graphs keep a clean axe result on a phone, light and dark', async ({ page }) => {
@@ -95,8 +149,9 @@ test('S8: inline links are 44px high, an "I can" row is a 44px tap target, and i
   const links = await page.locator('main.ks3 .words-strip a:visible, main.ks3 .needs a:visible, main.ks3 .crumbs a:visible, main.ks3 .fast-route a:visible, main.ks3 .wrap p a:visible').all();
   expect(links.length).toBeGreaterThan(3);
   for (const link of links) {
-    const heights = await link.evaluate((el) => [...el.getClientRects()].map((r) => r.height));
-    for (const height of heights) expect(height, `${await link.textContent()}`).toBeGreaterThanOrEqual(43.5);
+    // The tap area is the link's box or, for a link in a sentence, the invisible ::after that reaches above and below it.
+    const tapHeight = await link.evaluate((el) => Math.max(Math.min(...[...el.getClientRects()].map((r) => r.height)), parseFloat(getComputedStyle(el, '::after').height) || 0));
+    expect(tapHeight, `${await link.textContent()}`).toBeGreaterThanOrEqual(43.5);
   }
   const row = page.locator('.ican li label').first();
   await row.scrollIntoViewIfNeeded();

@@ -205,12 +205,14 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 
 /* Links and summaries are easy to hit. */
 .ks3 .crumbs a, .ks3 .needs a { display: inline-block; min-height: 44px; padding: .5rem .35rem; }
-/* Inline links: the padding makes the box 44px high (text box about 19px plus 2 x .8rem), so a thumb can hit them. */
-.ks3 .wrap p a, .ks3 .wrap li a { padding: .8rem .15rem; }
+/* Inline links: the visible padding is small, so a tinted term or a focus ring stays on its own line. The thumb target is an
+   invisible box that reaches .7rem above and below (about 44px in all), drawn by ::after and clipped by nothing. */
+.ks3 p a:not(.btn):not(.ks3-start), .ks3 li a:not(.btn):not(.ks3-start), .ks3 .term { position: relative; padding: .1rem .15rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ks3 p a:not(.btn):not(.ks3-start)::after, .ks3 li a:not(.btn):not(.ks3-start)::after, .ks3 .term::after { content: ""; position: absolute; inset: -.7rem -.15rem; }
+.ks3 .toc a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 .ks3 .fast-route a.fast-link { display: inline-flex; align-items: center; min-height: 44px; }
 .ks3 :is(.know-more, .know-more-answer, .know-more-hint, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
 .ks3 .blank-input { min-width: 3rem; }
-.ks3 .term { padding: .5rem .15rem; }
 
 /* A right answer: a green border and a tick badge on the question (words and a tick, never colour alone). The text is also
    spoken by the question's own live region (book.mjs), so the badge's text is hidden from screen readers. */
@@ -477,11 +479,12 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .ks3 figure.qfig { max-width: 480px; margin-left: auto; margin-right: auto; }
 .ks3 figure.qfig svg { max-height: 420px; }
 
-/* On a phone the picture shrinks with the screen, so a graph's labels grow in picture units: ticks 20 units (about 15px at a
-   320px screen, where the picture is 230px wide), axis titles and point labels 16 (about 12px). ks3.mjs adds .qfig-graph to
-   graphs and .qfig-label-minor to every other tick label counting back from the largest, and those are hidden to make room. */
+/* On a phone a graph's labels are sized in screen pixels: ks3.mjs sets --qfig-unit (picture units per pixel) on each graph, so tick
+   labels are 13px, axis titles and point labels 12px, whatever the picture's scale. ks3.mjs also hides tick labels that would
+   overlap (.qfig-label-hidden), moves the axis titles clear of the numbers and widens the viewBox so nothing is cut off.
+   .qfig-label-minor marks every other tick label, counting back from the largest. Without JavaScript the labels stay as written. */
 @media (max-width: 500px) {
-  .ks3 .qfig-graph text { font-size: 16px; }
-  .ks3 .qfig-graph text[font-size="10"] { font-size: 20px; }
-  .ks3 .qfig-graph .qfig-label-minor { display: none; }
+  .ks3 .qfig-graph text { font-size: calc(12px * var(--qfig-unit, 1.3)); }
+  .ks3 .qfig-graph text.qfig-tick { font-size: calc(13px * var(--qfig-unit, 1.3)); }
+  .ks3 .qfig-graph .qfig-label-minor, .ks3 .qfig-graph .qfig-label-hidden { display: none; }
 }
