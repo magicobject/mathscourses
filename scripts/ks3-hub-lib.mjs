@@ -28,3 +28,35 @@ export function renderLegend(units) {
     <p>${lines.join(' ')}</p>
   </section>`;
 }
+
+/** "Ready for Year 7?" and "Ready for GCSE?" are check-ups, not lessons: the hub labels them so instead of with a strand. */
+export const isCheckUp = (unit) => /^y\d-ready(-|$)/.test(unit.id);
+
+/** [1, 2, 3, 5] as "1-3,5": the question numbers a card carries without listing every one. */
+export function compactRanges(numbers) {
+  const parts = [];
+  for (let at = 0; at < numbers.length; at += 1) {
+    let end = at;
+    while (numbers[end + 1] === numbers[end] + 1) end += 1;
+    parts.push(end === at ? String(numbers[at]) : `${numbers[at]}-${numbers[end]}`);
+    at = end;
+  }
+  return parts.join(',');
+}
+
+/**
+ * How many questions a built unit page has, and which of them (by number) are core. A heading that says "optional" makes
+ * every question up to the next heading optional: they are GCSE work and do not count towards finishing the unit.
+ */
+export function countQuestions(html) {
+  let optionalNow = false;
+  let total = 0;
+  const coreNumbers = [];
+  for (const [, heading, question] of html.matchAll(/<h2[^>]*>(.*?)<\/h2>|(<div class="q"[ >])/g)) {
+    if (heading !== undefined) { optionalNow = /optional/i.test(heading); continue; }
+    if (question === undefined) continue;
+    total += 1;
+    if (!optionalNow) coreNumbers.push(total);
+  }
+  return { total, coreNumbers };
+}

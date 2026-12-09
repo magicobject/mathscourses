@@ -14,7 +14,7 @@ import { renderLivePrereqs, addStartButton, keepTogether, writeBookPages, writeS
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { loadShell } from './page-shell.mjs';
-import { orderForHub, yearCountText, renderLegend } from './ks3-hub-lib.mjs';
+import { orderForHub, yearCountText, renderLegend, isCheckUp, compactRanges, countQuestions } from './ks3-hub-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks3';
@@ -55,15 +55,25 @@ const covers = (text) => esc(text.replace(/\bincl\./g, 'including'))
   .replace(/\^(\w+)/g, '<sup>$1</sup>')
   .replace(/&lt;=/g, '&le;').replace(/&gt;=/g, '&ge;');
 
+// A check-up ("Ready for Year 7?") is a check, not a lesson in a strand, so its label says so. Its data-strand stays, so the strand filter still lists it.
+const strandLabel = (u) => (isCheckUp(u) ? '<span class="ks3-strand ks3-checkup">Check-up</span>' : `<span class="ks3-strand">${esc(STRANDS[u.strand].short)}</span>`);
+// What the hub script needs to show "Started" and "Done" from this device's saved answers: how many questions a unit has and which
+// numbers are core (the saved key of question n is "<unit id>-<n>"). Read from the built unit page, so it can never disagree with it.
+const questionAttributes = (u) => {
+  if (u.status !== 'live') return '';
+  const { total, coreNumbers } = countQuestions(unitHtml(u));
+  return ` data-questions="${total}" data-core="${compactRanges(coreNumbers)}"`;
+};
+
 function renderYear(year) {
   const inYear = units.filter((u) => u.year === year);
   const cards = orderForHub(inYear).map((u) => {
     const head = u.status === 'live' ? `<h3><a href="${u.id}.html">${esc(u.title)}</a></h3>` : `<h3>${esc(u.title)}</h3>`;
     const state = u.status === 'live' ? '' : '<span class="ks3-soon">Coming soon</span>';
     const tag = u.preview ? '<span class="ks3-tag">Optional, GCSE topic</span>' : '';
-    return `<li class="ks3-card ${u.status}" data-unit="${u.id}" data-strand="${u.strand}">
+    return `<li class="ks3-card ${u.status}" data-unit="${u.id}" data-strand="${u.strand}"${questionAttributes(u)}>
           ${head}
-          <p class="ks3-meta"><span class="ks3-unit-number">Unit ${u.number}</span> <span class="ks3-strand">${esc(STRANDS[u.strand].short)}</span> ${tag} ${state}</p>
+          <p class="ks3-meta"><span class="ks3-unit-number">Unit ${u.number}</span> ${strandLabel(u)} ${tag} ${state}</p>
           <p class="ks3-blurb">${esc(u.blurb)}</p>
           <p class="ks3-covers"><span class="ks3-covers-label">Covers:</span> ${covers(u.covers)}</p>
         </li>`;
@@ -84,8 +94,10 @@ function renderHub() {
     <p class="ks3-lead">A clear, interactive maths course for Key Stage 3, from the end of primary school to the start of GCSE.</p>
     <p class="ks3-note">Your progress stays on this device. Nothing is sent anywhere.</p>
   </section>
+  <section class="ks3-start-here" aria-label="Where to start"><p>Not sure where to start? Try <a href="y7-ready.html">Ready for Year 7?</a>, a short check-up.</p></section>
   <nav class="ks3-years" aria-label="Jump to a year">
-    <ul>${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>
+    <p class="ks3-jump-label">Jump to:</p>
+    <ul>${YEARS.map((y) => `<li class="ks3-y${y}"><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>
   </nav>
   ${renderLegend(units)}
   ${YEARS.map(renderYear).join('\n  ')}
@@ -104,6 +116,13 @@ const nextLiveUnit = (u) => teachingOrder.slice(teachingOrder.indexOf(u.id) + 1)
 
 const usage = new Map();
 
+// Each unit page is built once: the hub reads its question counts from it, and the page list below writes it.
+const builtUnits = new Map();
+const unitHtml = (u) => {
+  if (!builtUnits.has(u.id)) builtUnits.set(u.id, renderUnit(u));
+  return builtUnits.get(u.id);
+};
+
 function renderUnit(u) {
   let html = readFileSync(u.pageFile, 'utf8').trimEnd();
   checkClosedAttributes(html, `ks3 ${u.id}`);
@@ -118,7 +137,8 @@ function renderUnit(u) {
   // The eyebrow names the unit's place in its year; the end of the page offers the hub and the next live unit.
   html = html.replace(/(<span class="eyebrow">[^<]*)(<\/span>)/, (_, start, end) => `${start} &middot; Unit ${u.number} of ${u.yearCount}${end}`);
   const next = nextLiveUnit(u);
-  html = html.replace(/<\/main>\s*$/, () => `<section class="ks3-finish-wrap"><div class="wrap narrow"><aside class="ks3-finish" aria-labelledby="finish-title"><h2 id="finish-title">Finished?</h2><p data-ks3-finish-state aria-live="polite"></p><ul class="ks3-finish-links"><li><a href="index.html">Back to the KS3 hub</a></li>${next ? `<li><a href="${next.id}.html">Next unit: ${esc(next.title)}</a></li>` : ''}</ul></aside></div></section>
+  const questionTotals = countQuestions(html);
+  html = html.replace(/<\/main>\s*$/, () => `<section class="ks3-finish-wrap"><div class="wrap narrow"><aside class="ks3-finish" aria-labelledby="finish-title"><h2 id="finish-title">Finished?</h2><p data-ks3-finish-state data-questions="${questionTotals.total}" data-core="${compactRanges(questionTotals.coreNumbers)}" aria-live="polite"></p><ul class="ks3-finish-links"><li><a href="index.html">Back to the KS3 hub</a></li>${next ? `<li><a href="${next.id}.html">Next unit: ${esc(next.title)}</a></li>` : ''}</ul></aside></div></section>
 </main>`);
   html = expandInline(html, { glossaryById, usage, page: u.id });
   const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md|nb)[:}]/);
@@ -323,7 +343,7 @@ const pages = [
     slug: `courses/${BOOK}/${u.id}`,
     title: `${u.title} | Year ${u.year} | KS3 Maths`,
     description: u.covers,
-    content: renderUnit(u),
+    content: unitHtml(u),
     unit: u,
   })),
   {

@@ -256,7 +256,10 @@ function graphPlotter(box) {
   const controls = make('div', { class: 'gp-controls' }, field(mInput.id, 'm (gradient)', mInput, mNote), field(cInput.id, 'c (y-intercept)', cInput, cNote));
   const traceLabel = make('label', { for: trace.id, text: 'Trace along the line: x = 0' });
   const traceField = make('div', { class: 'gp-field gp-field-wide' }, traceLabel, trace);
-  box.replaceChildren(make('div', { class: 'gp-wrap' }, pic), equation, controls, traceField, points, describe, out);
+  // The controls come first in reading order and sit above the graph on a phone and beside it on a wide screen (ks3.css), so the
+  // numbers a pupil changes and the line that moves are on screen together.
+  const panel = make('div', { class: 'gp-panel' }, equation, controls, traceField, points);
+  box.replaceChildren(make('div', { class: 'gp-layout' }, panel, make('div', { class: 'gp-wrap' }, pic), make('div', { class: 'gp-readout' }, describe, out)));
   draw(false);
 }
 
@@ -280,6 +283,20 @@ for (const box of document.querySelectorAll('.ks3 .manip[data-manip]')) {
 initFolds('ks3');
 initStartFocus('ks3-start');
 
+// ---------- this device's saved answers (mc-ks3-v1, written by book.mjs) ----------
+// Read only; nothing here stores or sends anything. A damaged or missing store reads as "nothing answered".
+const savedAnswers = () => {
+  try {
+    const data = JSON.parse(window.localStorage.getItem('mc-ks3-v1') ?? 'null');
+    return data && typeof data.done === 'object' && data.done ? data.done : {};
+  } catch { return {}; }
+};
+// "1-3,5" as the set {1, 2, 3, 5}: the question numbers a card or a unit page names as core (compactRanges in scripts/ks3-hub-lib.mjs).
+const numbersInRanges = (text) => new Set((text ?? '').split(',').flatMap((part) => {
+  const [from, to = from] = part.split('-').map(Number);
+  return Number.isInteger(from) && Number.isInteger(to) && to >= from && to - from < 1000 ? Array.from({ length: to - from + 1 }, (_, step) => from + step) : [];
+}));
+
 // ---------- the hub: filter by strand, and one switch shows the curriculum wording on every card ----------
 const hub = document.querySelector('main.ks3[data-book-page="hub"]');
 if (hub) {
@@ -288,7 +305,9 @@ if (hub) {
   const status = make('p', { class: 'ks3-filter-status', 'aria-live': 'polite' });
   const ORDER = ['n', 'a', 'r', 'g', 'p', 's'];
   const strands = [...new Set(cards.map((card) => card.dataset.strand))].sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y));
-  const names = new Map(cards.map((card) => [card.dataset.strand, card.querySelector('.ks3-strand')?.textContent ?? card.dataset.strand]));
+  // A check-up card carries its strand for the filter but is labelled "Check-up", so it is no source for the strand's name.
+  const names = new Map(cards.filter((card) => !card.querySelector('.ks3-checkup')).map((card) => [card.dataset.strand, card.querySelector('.ks3-strand').textContent]));
+  for (const strand of strands) if (!names.has(strand)) names.set(strand, strand);
   let chosen = null;
   const buttons = [];
   const apply = () => {
@@ -330,6 +349,36 @@ if (hub) {
   });
   hub.querySelector('.ks3-years')?.after(make('section', { class: 'ks3-tools-bar' }, filters, toggle));
   apply();
+
+  // Where to start and what is done, from this device's saved answers only. A card is Done when every core question is
+  // answered (optional GCSE-topic questions do not count), Started when any question is. Nothing is stored or sent.
+  const done = savedAnswers();
+  const stateOf = (card) => {
+    const total = Number(card.dataset.questions);
+    if (!total) return 'none';
+    const core = [...numbersInRanges(card.dataset.core)];
+    const isAnswered = (number) => Boolean(done[`${card.dataset.unit}-${number}`]);
+    if (core.length > 0 && core.every(isAnswered)) return 'done';
+    return Array.from({ length: total }, (_, index) => index + 1).some(isAnswered) ? 'started' : 'none';
+  };
+  const stateWords = { done: 'Done', started: 'Started', start: 'Start here' };
+  const mark = (card, state) => card.querySelector('.ks3-meta')?.append(' ', make('span', { class: 'ks3-progress', 'data-state': state, text: stateWords[state] }));
+  const liveCards = cards.filter((card) => card.classList.contains('live'));
+  const states = new Map(liveCards.map((card) => [card, stateOf(card)]));
+  for (const [card, state] of states) if (state !== 'none') mark(card, state);
+  const doneCount = [...states.values()].filter((state) => state === 'done').length;
+  const startedCount = [...states.values()].filter((state) => state === 'started').length;
+  const startHere = hub.querySelector('.ks3-start-here p');
+  if (doneCount + startedCount === 0) {
+    const first = hub.querySelector('.ks3-card[data-unit="y7-ready"]');
+    if (first) mark(first, 'start');
+  } else if (startHere) {
+    hub.classList.add('ks3-has-progress');
+    const next = liveCards.find((card) => states.get(card) === 'started') ?? liveCards.find((card) => states.get(card) === 'none');
+    const link = next?.querySelector('h3 a');
+    startHere.replaceChildren(...(link ? [next === liveCards.find((card) => states.get(card) === 'started') ? 'Pick up where you left off: ' : 'Next up: ', make('a', { href: link.getAttribute('href'), text: link.textContent }), '.'] : ['Every unit on this page is done. Well done!']));
+    startHere.after(make('p', { class: 'ks3-progress-summary', text: `${doneCount} ${doneCount === 1 ? 'unit' : 'units'} done, ${startedCount} started, on this device.` }));
+  }
 }
 
 // ---------- unit pages: "Your five areas" and "Unit complete" ----------
@@ -337,15 +386,9 @@ if (hub) {
 // Nothing is stored here and nothing is sent anywhere.
 const unitMain = document.querySelector('main.ks3[data-book-page="topic"]');
 if (unitMain) {
-  const savedDone = () => {
-    try {
-      const data = JSON.parse(window.localStorage.getItem('mc-ks3-v1') ?? 'null');
-      return data && typeof data.done === 'object' && data.done ? data.done : {};
-    } catch { return {}; }
-  };
   const questionIds = (nodes) => nodes.map((q) => q.dataset.qid).filter(Boolean);
   const update = () => {
-    const done = savedDone();
+    const done = savedAnswers();
     // "Your five areas": each item names a numbered section (data-section="1"); its check set is the next section on the page.
     for (const item of unitMain.querySelectorAll('[data-ks3-areas] li[data-section]')) {
       const heading = unitMain.querySelector(`h2[id^="s-${item.dataset.section}-"]`);
@@ -359,11 +402,23 @@ if (unitMain) {
       const back = item.querySelector('.ks3-area-back');
       if (back) back.hidden = !low;
     }
-    // "Unit complete": every question on the page answered.
+    // "Unit complete": every core question on the page answered. A question in an "optional, GCSE topic" section is not core
+    // (the build writes which numbers are core on the Finished? line, from the same rule the hub uses).
     const all = questionIds([...unitMain.querySelectorAll('.q')]);
-    const answered = all.filter((id) => done[id]).length;
     const state = unitMain.querySelector('[data-ks3-finish-state]');
-    if (state) state.textContent = answered === all.length && all.length > 0 ? 'Unit complete. You have answered every question.' : `${answered} of ${all.length} questions answered so far.`;
+    if (!state) return;
+    const coreNumbers = numbersInRanges(state.dataset.core);
+    const core = all.filter((id) => coreNumbers.has(Number(id.match(/-(\d+)$/)?.[1])));
+    const answered = all.filter((id) => done[id]).length;
+    const optionalLeft = all.length - core.length - all.filter((id) => done[id] && !core.includes(id)).length;
+    if (core.length > 0 && core.every((id) => done[id])) {
+      const everyKind = core.length === all.length ? 'every question' : 'every core question';
+      state.textContent = `Unit complete. You have answered ${everyKind}.${optionalLeft > 0 ? ` The other ${optionalLeft} are optional.` : ''}`;
+    } else {
+      const optionalCount = all.length - core.length;
+      const countingNote = optionalCount > 0 ? `${core.length} core questions finish the unit; the other ${optionalCount} are optional.` : 'Every question counts towards finishing the unit.';
+      state.textContent = `${answered} of ${all.length} questions answered so far. ${countingNote}`;
+    }
   };
   update();
   unitMain.addEventListener('mc-solved', () => setTimeout(update, 0));
