@@ -1,0 +1,168 @@
+// Figures for the Further Pure "Focus, directrix and eccentricity" page (src/pages/courses/further-pure/conics-focus-directrix.html).
+//
+// Every curve is drawn from its own equation, and test-unit/further-conics-focus-directrix.test.mjs checks each one against the
+// focus-directrix rule (PS = e times PM) at many points, and against its Cartesian equation, so a picture cannot disagree with the
+// working. Each picture has the SAME scale on both axes (a parabola must look like a parabola, and a right angle like a right angle).
+// No figure shows tick numbers: the points that matter are labelled with short letters, and the page's caption gives the numbers. Every
+// label sits clear of every curve, line and other label (test/further-conics-focus-directrix.spec.ts measures that in a real browser, at
+// 1280px and 320px). The first five are lesson pictures and may give the numbers; the sixth belongs to a question, so its title and
+// description say what the picture shows and never what kind of curve it is or what its eccentricity is.
+//   1. The parabola y^2 = 28x, with its focus S(7, 0), directrix x = -7 and the point P(7, 14) where PS and PM are both 14.
+//   2. The ellipse x^2/100 + y^2/64 = 1, with foci S(6, 0) and S'(-6, 0), both directrices x = +/- 50/3 and the point P(6, 32/5).
+//   3. The hyperbola x^2/36 - y^2/64 = 1, with focus S(10, 0), directrix x = 18/5 and the point P(10, 32/3).
+//   4. The parabola y^2 = 6x, with its tangent 2y = x + 6 and normal y + 2x = 18 at P(6, 6), meeting the x-axis at T(-6, 0) and N(9, 0).
+//   5. The rectangular hyperbola xy = 9, with the tangent x + 4y = 12 at P(6, 3/2), meeting the axes at (12, 0) and (0, 3).
+//   6. A question figure: a closed curve with a focus S(9, 0), a directrix x = 25, and a point P(0, 12) with PS = 15 and PM = 25 marked.
+import { plane } from '../../alevel/figure-lib.mjs';
+
+const WIDTH = 720;
+const LEFT = 64;
+const RIGHT = 48;
+const TOP = 44;
+const BOTTOM = 52;
+const bare = { ticks: false, tickLabels: false };
+
+/** A plane with the same scale along both axes: the height is worked out from the width and the two ranges. */
+function equalPlane({ xmin, xmax, ymin, ymax, step }) {
+  const pixelsPerUnit = (WIDTH - LEFT - RIGHT) / (xmax - xmin);
+  const height = Math.round(TOP + BOTTOM + (ymax - ymin) * pixelsPerUnit);
+  return plane({ xmin, xmax, ymin, ymax, xstep: step, ystep: step, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, ...bare });
+}
+
+/** The parabola y^2 = 28x as (7 t^2, 14 t). */
+export const lessonParabolaPoint = (t) => [7 * t * t, 14 * t];
+export const LESSON_PARABOLA = { focus: [7, 0], directrixX: -7, point: [7, 14], foot: [-7, 14], tRange: [-1.15, 1.15] };
+
+/** The ellipse x^2/100 + y^2/64 = 1 as (10 cos t, 8 sin t). */
+export const lessonEllipsePoint = (t) => [10 * Math.cos(t), 8 * Math.sin(t)];
+export const LESSON_ELLIPSE = { focus: [6, 0], otherFocus: [-6, 0], directrixX: 50 / 3, point: [6, 32 / 5], foot: [50 / 3, 32 / 5] };
+
+/** The hyperbola x^2/36 - y^2/64 = 1 as (+/- 6 cosh u, 8 sinh u). */
+export const lessonHyperbolaRightPoint = (u) => [6 * Math.cosh(u), 8 * Math.sinh(u)];
+export const lessonHyperbolaLeftPoint = (u) => [-6 * Math.cosh(u), 8 * Math.sinh(u)];
+export const LESSON_HYPERBOLA = { focus: [10, 0], directrixX: 18 / 5, point: [10, 32 / 3], foot: [18 / 5, 32 / 3], uRange: [-1.12, 1.12] };
+
+/** The parabola y^2 = 6x as (3 t^2 / 2, 3 t), its tangent and its normal at the point with t = 2. */
+export const tangentParabolaPoint = (t) => [1.5 * t * t, 3 * t];
+export const TANGENT_PARABOLA = { point: [6, 6], tangentGradient: 0.5, tangentIntercept: 3, normalGradient: -2, normalIntercept: 18, tangentMeetsAxis: [-6, 0], normalMeetsAxis: [9, 0], focus: [1.5, 0], tRange: [-2.4, 2.4] };
+
+/** The rectangular hyperbola xy = 9: y = 9/x, its tangent x + 4y = 12 at P(6, 3/2). */
+export const rectangularHeight = (x) => 9 / x;
+export const RECTANGULAR = { point: [6, 1.5], tangentGradient: -0.25, tangentIntercept: 3, xIntercept: [12, 0], yIntercept: [0, 3], xRange: [1.05, 15] };
+
+/** The question curve x^2/225 + y^2/144 = 1 as (15 cos t, 12 sin t). */
+export const questionCurvePoint = (t) => [15 * Math.cos(t), 12 * Math.sin(t)];
+export const QUESTION_CURVE = { focus: [9, 0], directrixX: 25, point: [0, 12], foot: [25, 12] };
+
+export const FIGURES = {
+  // ---- lesson 1: the parabola y^2 = 28x ----
+  'conics-focus-directrix-parabola': () => {
+    const graph = equalPlane({ xmin: -14, xmax: 20, ymin: -17, ymax: 17, step: 4 });
+    const [low, high] = LESSON_PARABOLA.tRange;
+    graph.parametric((t) => lessonParabolaPoint(t)[0], (t) => lessonParabolaPoint(t)[1], low, high);
+    graph.vline(LESSON_PARABOLA.directrixX, { cls: 'line' });
+    graph.line(7, 0, 7, 14, { cls: 'guide' });
+    graph.line(-7, 14, 7, 14, { cls: 'guide' });
+    graph.point(7, 0, { label: 'S', dx: 14, dy: 36 });
+    graph.point(7, 14, { label: 'P', dx: 18, dy: 34 });
+    graph.point(-7, 14, { label: 'M', dx: -16, dy: -14, anchor: 'end' });
+    graph.text(7, 7, '14', { anchor: 'end', dx: -14, dy: 8 });
+    graph.text(-3.5, 14, '14', { dy: -14 });
+    graph.text(-7, -14, 'directrix', { anchor: 'end', dx: -14 });
+    return graph.svg({
+      id: 'conics-focus-directrix-parabola',
+      title: 'The parabola y squared equals 28x, with its focus S, its directrix, and a point P at the same distance from both',
+      desc: 'A graph with x from minus 14 to 20 and y from minus 17 to 17, drawn to the same scale on both axes. A parabola opens to the right with its vertex at the origin. A vertical line at x equals minus 7 is the directrix. The focus S is the dot at 7, 0 on the x-axis. The point P is the dot at 7, 14 on the curve, straight above S. A dashed segment from S up to P is 14 long, and a dashed segment from P across to the point M at minus 7, 14 on the directrix is also 14 long.',
+    });
+  },
+  // ---- lesson 2: the ellipse x^2/100 + y^2/64 = 1 ----
+  'conics-focus-directrix-ellipse': () => {
+    const graph = equalPlane({ xmin: -21, xmax: 21, ymin: -10, ymax: 10, step: 3 });
+    graph.parametric((t) => lessonEllipsePoint(t)[0], (t) => lessonEllipsePoint(t)[1], 0, 2 * Math.PI);
+    graph.vline(LESSON_ELLIPSE.directrixX, { cls: 'line' });
+    graph.vline(-LESSON_ELLIPSE.directrixX, { cls: 'line' });
+    graph.line(6, 0, 6, 6.4, { cls: 'guide' });
+    graph.line(6, 6.4, 50 / 3, 6.4, { cls: 'guide' });
+    graph.point(6, 0, { label: 'S', dx: 14, dy: 36 });
+    graph.point(-6, 0, { label: "S'", dx: -14, dy: 36, anchor: 'end' });
+    graph.point(6, 6.4, { label: 'P', dx: 12, dy: -14 });
+    graph.point(50 / 3, 6.4, { label: 'M', dx: -16, dy: -14, anchor: 'end' });
+    graph.text(50 / 3, -8.4, 'directrix', { anchor: 'end', dx: -14 });
+    return graph.svg({
+      id: 'conics-focus-directrix-ellipse',
+      title: 'The ellipse x squared over 100 plus y squared over 64 equals 1, with its two foci, its two directrices and a point P with the distances to a focus and a directrix marked',
+      desc: 'A graph with x from minus 21 to 21 and y from minus 10 to 10, drawn to the same scale on both axes. A smooth closed oval is centred on the origin. It is wider than it is tall. There are two foci, the dots S at 6, 0 and S dash at minus 6, 0 on the x-axis. There are two vertical lines, the directrices, outside the oval at x equal to plus and minus 50 over 3. The point P is the dot on the upper part of the oval at 6, 6.4, straight above S. A dashed segment joins S to P, and a dashed segment joins P across to the point M on the right directrix.',
+    });
+  },
+  // ---- lesson 2: the hyperbola x^2/36 - y^2/64 = 1 ----
+  'conics-focus-directrix-hyperbola': () => {
+    const graph = equalPlane({ xmin: -13, xmax: 13, ymin: -12, ymax: 12, step: 2 });
+    const [low, high] = LESSON_HYPERBOLA.uRange;
+    graph.parametric((u) => lessonHyperbolaRightPoint(u)[0], (u) => lessonHyperbolaRightPoint(u)[1], low, high);
+    graph.parametric((u) => lessonHyperbolaLeftPoint(u)[0], (u) => lessonHyperbolaLeftPoint(u)[1], low, high);
+    graph.vline(LESSON_HYPERBOLA.directrixX, { cls: 'line' });
+    graph.line(10, 0, 10, 32 / 3, { cls: 'guide' });
+    graph.line(18 / 5, 32 / 3, 10, 32 / 3, { cls: 'guide' });
+    graph.point(10, 0, { label: 'S', dx: 14, dy: 36 });
+    graph.point(10, 32 / 3, { label: 'P', dx: 14, dy: 34 });
+    graph.point(18 / 5, 32 / 3, { label: 'M', dx: -16, dy: -12, anchor: 'end' });
+    graph.text(18 / 5, -11.2, 'directrix', { anchor: 'start', dx: 14 });
+    return graph.svg({
+      id: 'conics-focus-directrix-hyperbola',
+      title: 'The hyperbola x squared over 36 minus y squared over 64 equals 1, with a focus S on its right-hand branch, a directrix, and a point P with the distances to both marked',
+      desc: 'A graph with x from minus 13 to 13 and y from minus 12 to 12, drawn to the same scale on both axes. A hyperbola has two branches, one opening to the right and one opening to the left, symmetrical about both axes. A vertical line, the directrix, crosses the x-axis between the origin and the right-hand branch, at x equal to 3.6. The focus S is the dot at 10, 0 on the x-axis, inside the right-hand branch. The point P is the dot at 10, 10.67 on the right-hand branch, straight above S. A dashed segment joins S to P, and a dashed segment joins P across to the point M on the directrix.',
+    });
+  },
+  // ---- lesson 3: a tangent and a normal to y^2 = 6x ----
+  'conics-focus-directrix-tangent-normal': () => {
+    const graph = equalPlane({ xmin: -9, xmax: 13, ymin: -9, ymax: 9, step: 3 });
+    const [low, high] = TANGENT_PARABOLA.tRange;
+    graph.parametric((t) => tangentParabolaPoint(t)[0], (t) => tangentParabolaPoint(t)[1], low, high);
+    graph.straight(0.5, 3, { cls: 'tangent' });
+    graph.straight(-2, 18, { cls: 'curve-b' });
+    graph.point(6, 6, { label: 'P', dx: -34, dy: -8, anchor: 'end' });
+    graph.point(-6, 0, { label: 'T', dx: -14, dy: 38, anchor: 'end' });
+    graph.point(1.5, 0, { label: 'S', dx: 14, dy: 38 });
+    graph.point(9, 0, { label: 'N', dx: 14, dy: 38 });
+    graph.text(-6.5, 3, 'tangent', { anchor: 'end', dx: -10, dy: -22 });
+    graph.text(11.5, -5, 'normal', { anchor: 'middle', dx: 6, dy: 40 });
+    return graph.svg({
+      id: 'conics-focus-directrix-tangent-normal',
+      title: 'The parabola y squared equals 6x with its tangent and its normal at the point P, which meet the x-axis at T and N',
+      desc: 'A graph with x from minus 9 to 13 and y from minus 9 to 9, drawn to the same scale on both axes. A parabola opens to the right with its vertex at the origin. A solid straight line, the tangent, touches the parabola at the dot P at 6, 6 and rises gently to the right. It crosses the x-axis at the dot T at minus 6, 0. A dashed straight line, the normal, crosses the tangent at P at a right angle and slopes steeply downwards to the right. It crosses the x-axis at the dot N at 9, 0. The focus S is the dot at 1.5, 0, between T and N.',
+    });
+  },
+  // ---- lesson 4: the rectangular hyperbola xy = 9 with its tangent at (6, 3/2) ----
+  'conics-focus-directrix-rectangular': () => {
+    const graph = equalPlane({ xmin: -3, xmax: 15, ymin: -2, ymax: 8, step: 1 });
+    const [from, to] = RECTANGULAR.xRange;
+    graph.curve(rectangularHeight, { from, to });
+    graph.straight(RECTANGULAR.tangentGradient, RECTANGULAR.tangentIntercept, { cls: 'tangent' });
+    graph.point(6, 1.5, { label: 'P', dx: 14, dy: -14 });
+    graph.point(12, 0, { label: '(12, 0)', dx: 0, dy: 40, anchor: 'middle' });
+    graph.point(0, 3, { label: '(0, 3)', dx: -14, dy: -6, anchor: 'end' });
+    return graph.svg({
+      id: 'conics-focus-directrix-rectangular',
+      title: 'The rectangular hyperbola x y equals 9 with its tangent at the point P, and the two points where the tangent meets the axes',
+      desc: 'A graph with x from minus 3 to 15 and y from minus 2 to 8, drawn to the same scale on both axes. A smooth curve in the top right part of the graph falls steeply from the top left, flattens out, and gets closer and closer to the x-axis as it goes right. A straight line, the tangent, touches the curve at the dot P at 6, 1.5. The line falls to the right, crossing the y-axis at the dot at 0, 3 and the x-axis at the dot at 12, 0. Together with the two axes it makes a triangle.',
+    });
+  },
+  // ---- question figure: a focus, a directrix and a point P with two distances ----
+  'conics-focus-directrix-which-conic': () => {
+    const graph = equalPlane({ xmin: -18, xmax: 28, ymin: -14, ymax: 14, step: 4 });
+    graph.parametric((t) => questionCurvePoint(t)[0], (t) => questionCurvePoint(t)[1], 0, 2 * Math.PI);
+    graph.vline(QUESTION_CURVE.directrixX, { cls: 'line' });
+    graph.line(0, 12, 9, 0, { cls: 'guide' });
+    graph.line(0, 12, 25, 12, { cls: 'guide' });
+    graph.point(9, 0, { label: 'S', dx: 14, dy: 36 });
+    graph.point(0, 12, { label: 'P', dx: -14, dy: -16, anchor: 'end' });
+    graph.text(4.5, 6, '15', { anchor: 'end', dx: -22, dy: 4 });
+    graph.text(12.5, 12, '25', { dy: -14 });
+    graph.text(25, -11, 'directrix', { anchor: 'end', dx: -14 });
+    return graph.svg({
+      id: 'conics-focus-directrix-which-conic',
+      title: 'A closed curve with a focus S, a straight line called the directrix, and a point P on the curve with its distance to S marked 15 and its distance to the directrix marked 25',
+      desc: 'A graph with x from minus 18 to 28 and y from minus 14 to 14, drawn to the same scale on both axes. A smooth closed curve is centred on the origin. A vertical line, the directrix, is to the right of the curve. The focus S is the dot on the x-axis inside the curve, to the right of the origin. The point P is the dot at the top of the curve, on the y-axis. A dashed segment from P down to S is marked 15, and a dashed segment from P straight across to the directrix is marked 25.',
+    });
+  },
+};
