@@ -56,7 +56,7 @@ test.describe('the Matrices page marks answers as it promises', () => {
     await expect(q.locator('.q-feedback')).toContainText('That is AB');
   });
 
-  test('a half is right as 1/2 and as 0.5, and 2/4 is nearly right, not right', async ({ page }) => {
+  test('a half is right as 1/2, as 0.5 and as 2/4, but 0.33 is not right', async ({ page }) => {
     const q = page.locator('.q[data-answers^="2, 1/2 | -1, 3"]');
     await fillAndCheck(q, [['2', '1/2'], ['-1', '3']]);
     await expect(q).toHaveClass(/q-correct/);
@@ -65,8 +65,11 @@ test.describe('the Matrices page marks answers as it promises', () => {
     await expect(q).toHaveClass(/q-correct/);
     await page.reload();
     await fillAndCheck(q, [['2', '2/4'], ['-1', '3']]);
+    await expect(q).toHaveClass(/q-correct/);
+    await page.reload();
+    await fillAndCheck(q, [['2', '0.33'], ['-1', '3']]);
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.mx-cell.mx-nearly')).toHaveCount(1);
+    await expect(q.locator('.mx-cell.mx-wrong')).toHaveCount(1);
   });
 
   test('an answer with a letter in it is right in either order of the sum', async ({ page }) => {
