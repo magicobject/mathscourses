@@ -72,6 +72,9 @@ nav.mainnav a:hover,nav.mainnav a[aria-current="page"]{color:var(--gold-light);b
 .hero h1 .accent{color:var(--gold-light);}
 .eyebrow{display:inline-block;background:rgba(198,154,73,0.15);color:var(--gold-light);border:1px solid rgba(198,154,73,0.4);padding:5px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:18px;}
 .hero p.lead{color:#d9e0ea;font-size:1.12rem;max-width:52ch;}
+.hero p.lead a{color:var(--gold-light);text-decoration:underline;}
+.hero p.lead a:hover{color:var(--white);}
+/* Contrast (WCAG relative luminance): --gold-light on --navy 9.58:1, white on --navy 15.59:1; --navy-dark, the other end of the hero gradient, is darker still. */
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;}
 .btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem;border:2px solid transparent;}
 .btn-gold{background:var(--gold);color:var(--navy-dark);}
@@ -79,7 +82,16 @@ nav.mainnav a:hover,nav.mainnav a[aria-current="page"]{color:var(--gold-light);b
 .btn-ghost{border-color:rgba(255,255,255,0.5);color:var(--white);}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);}
 .btn-navy{background:var(--navy);color:var(--white);}
-.btn-navy:hover{background:var(--navy-mid);}
+.btn-navy:hover{background:var(--navy-mid);color:var(--white);}
+/* Contrast (WCAG relative luminance): white on --navy 15.59:1; white on --navy-mid (hover) 11.56:1. The hover colour is set
+   explicitly because a:hover would otherwise turn the text gold, which is only 4.40:1 on --navy-mid. */
+.pill-line{margin:0 0 28px;}
+.pill-line .btn{margin-top:6px;padding:8px 20px;}
+.portrait{float:left;margin:4px 24px 12px 0;max-width:142px;}
+.portrait img{width:142px;height:192px;max-width:none;border-radius:var(--radius);}
+.portrait figcaption{font-size:.8rem;line-height:1.4;color:var(--ink-soft);margin-top:6px;}
+@media (max-width:480px){.portrait{float:none;margin:0 0 16px;}}
+.sign-off{clear:both;font-weight:700;}
 
 .hero-badges{display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);padding:22px;backdrop-filter:blur(2px);}
 .hero-badges .badge{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:#e7ecf3;}
