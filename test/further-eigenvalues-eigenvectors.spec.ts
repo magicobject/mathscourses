@@ -272,3 +272,28 @@ test.describe('the page is accessible in the states a student sees', () => {
     expect(outside).toEqual([]);
   });
 });
+
+// Owner decision, 9 Dec 2026: a grid entry exactly equal to the key is right whichever way it is written.
+// The eigenvector of (5, -2; 1, 2) for the eigenvalue 4 is (2, 1), so (1, 1/2) is a listed multiple.
+const HALF_MULTIPLE_QUESTION = '.q[data-mode="matrix"][data-rows="2"][data-cols="1"][data-answers^="2 | 1;4 | 2;"]';
+
+test.describe('the Eigenvalues and eigenvectors grid accepts an exactly equal decimal', () => {
+  test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
+
+  test('0.5 is right where the key is 1/2, and so is 2/4, with no "different form" message', async ({ page }) => {
+    const q = page.locator(HALF_MULTIPLE_QUESTION);
+    await expect(q).toHaveCount(1);
+    await fillColumn(q, ['1', '0.5']);
+    await expect(q).toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).not.toContainText('different form');
+    await page.reload();
+    await fillColumn(page.locator(HALF_MULTIPLE_QUESTION), ['1', '2/4']);
+    await expect(page.locator(HALF_MULTIPLE_QUESTION)).toHaveClass(/q-correct/);
+  });
+
+  test('a rounded decimal is not right', async ({ page }) => {
+    const q = page.locator(HALF_MULTIPLE_QUESTION);
+    await fillColumn(q, ['1', '0.51']);
+    await expect(q).not.toHaveClass(/q-correct/);
+  });
+});

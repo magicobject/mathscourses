@@ -279,3 +279,8 @@ test.describe('the page is accessible in the states a student sees', () => {
     expect(outside).toEqual([]);
   });
 });
+
+test('the how-to-type note no longer tells students to avoid decimals in a grid', () => {
+  expect(BUILT).not.toContain('not as decimals');
+  expect(BUILT).toContain('an exact decimal is fine for a fraction');
+});

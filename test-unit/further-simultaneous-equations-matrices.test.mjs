@@ -943,10 +943,11 @@ test('every accepted answer is accepted by the checker, in the mode the question
   assert.deepEqual([...new Set(typed.map((question) => question.mode))].sort(), ['matrix', 'value']);
 });
 
-test('a fraction in simplest form is right in a grid box, and the same value written another way is only nearly right; the lists of values of k work in either order', () => {
+test('a fraction in simplest form is right in a grid box, and so is the same value written another way (an equal fraction or decimal, 9 Dec 2026); the lists of values of k work in either order', () => {
   const fractions = find('{m:2x+y=1} and {m:3x+4y=2}');
   assert.ok(matches('2/5 | 1/5', fractions.keys, 'matrix'));
-  assert.ok(!matches('4/10 | 1/5', fractions.keys, 'matrix'), 'an unsimplified fraction is not right');
+  assert.ok(matches('4/10 | 1/5', fractions.keys, 'matrix'), 'an equal unsimplified fraction is right');
+  assert.ok(!matches('0.39 | 1/5', fractions.keys, 'matrix'), 'a rounded decimal is not right');
   assert.ok(!matches('1/5 | 2/5', fractions.keys, 'matrix'), 'the solution the wrong way round is not right');
   const two = find('{m:kx+3y=1} and {m:12x+ky=2}');
   for (const typedAnswer of ['6, -6', '-6, 6', '6 or -6', '-6 or 6']) assert.ok(matches(typedAnswer, two.keys, 'value'), typedAnswer);
