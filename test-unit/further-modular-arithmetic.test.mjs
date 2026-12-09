@@ -182,8 +182,8 @@ number('satisfy {m:x=4~"(mod 6)"}', () => range(0, 39).filter((x) => x % 6 === 4
 number('last digit of {m:3^2022}', () => powMod(3, 2022, 10), { 1: () => powMod(3, 4, 10), 2: () => 2022 % 4 }, L2);
 number('{m:2^45} is divided by 11', () => powMod(2, 45, 11), { 5: () => 45 % 10, 32: () => 2 ** 5 }, L2);
 number('{m:5^77} is divided by 7', () => powMod(5, 77, 7), { 5: () => 77 % 6, 1: () => powMod(5, 6, 7) }, L2);
-number('such that {m:3^k=1~"(mod 13)"}', () => cycleLength(3, 13), { 12: () => { assert.equal(powMod(3, 12, 13), 1); return 12; }, 27: () => 3 ** 3 }, L2);
-number('How many different remainders do they take', () => new Set(range(1, 24).map((k) => powMod(2, k, 9))).size, { 8: () => { assert.notEqual(powMod(2, 8, 9), 1); return 9 - 1; }, 9: () => 9 }, L2);
+number('such that {m:9^k=1~"(mod 13)"}', () => cycleLength(9, 13), { 12: () => { assert.equal(powMod(9, 12, 13), 1); return 12; }, 9: () => 9 }, L2);
+number('How many different remainders do they take', () => new Set(range(1, 24).map((k) => powMod(2, k, 15))).size, { 14: () => { assert.notEqual(powMod(2, 14, 15), 1); return 15 - 1; }, 3: () => new Set(range(1, 3).map((k) => powMod(2, k, 15))).size }, L2);
 number('{m:4^101} is divided by 15', () => powMod(4, 101, 15), { 1: () => powMod(4, 2, 15), 16: () => 4 ** 2 }, L2);
 // lesson 3
 number('remainder when 7391568 is divided by 9', () => mod(7391568, 9), { 39: () => digitSum(7391568), 4: () => mod(digitSum(739156), 9) }, L3);
@@ -221,7 +221,7 @@ number('{m:x=3~"(mod 7)"} and {m:x=4~"(mod 9)"}', () => leastPositive([[3, 7], [
 number('satisfy {m:x^2=1~"(mod 15)"}', () => range(0, 14).filter((x) => (x * x) % 15 === 1).length, { 2: () => range(0, 14).filter((x) => (x * x) % 15 === 1 && (x === 1 || x === 14)).length, 3: () => range(0, 14).filter((x) => (x * x) % 15 === 1 && x !== 11).length }, MIXED);
 number('{m:5^203} is divided by 13', () => powMod(5, 203, 13), { 3: () => 203 % 4, 125: () => 5 ** 3 }, MIXED);
 number('such that {m:12x=6~"(mod 14)"}', () => solveLinear(12, 6, 14).find((x) => x > 0), { 11: () => { assert.ok(solveLinear(12, 6, 14).includes(11)); return 11; }, 3: () => { assert.ok(!solveLinear(12, 6, 14).includes(3)); return 6 / 2; } }, MIXED);
-number('{m:2^50+3^50} is divided by 7', () => mod(powMod(2, 50, 7) + powMod(3, 50, 7), 7), { 2: () => 1 + 1, 13: () => powMod(2, 50, 7) + 3 ** 2 }, MIXED);
+number('{m:2^34+3^34} is divided by 11', () => mod(powMod(2, 34, 11) + powMod(3, 34, 11), 11), { 2: () => 1 + 1, 97: () => 2 ** 4 + 3 ** 4 }, MIXED);
 // exam
 number('{m:31u+77v=1}', () => only(range(1, 76).filter((u) => (31 * u - 1) % 77 === 0), 'one u from 1 to 76'), { '-2': () => (1 - 31 * 5) / 77, 15: () => 77 - 2 * 31 }, EXAM);
 number('Hence solve {m:31x=12~"(mod 77)"}', () => only(solveLinear(31, 12, 77), 'one solution'), { 5: () => inverseOf(31, 77), '-17': () => 60 - 77 }, EXAM);
@@ -687,7 +687,7 @@ test('one letter has one meaning across the page', () => {
   const names = plain(/<p><b>Names\.<\/b>([\s\S]*?)<\/p>/.exec(SOURCE)[1]);
   const explained = ['a', 'b', 'c', 'e', 'n', 'q', 'r', 'j', 'k', 's', 'p', 'd', 'x', 'u', 'v', 't', 'm'];
   for (const letter of explained) assert.ok(names.includes(`{m:${letter}}`), `the letter ${letter} is explained in the Names paragraph`);
-  for (const subscripted of ['x_1', 'n_1', 'n_2', 'r_1', 'r_2', 'q_1', 'q_2']) assert.ok(names.includes(`{m:${subscripted}}`), `${subscripted} is explained`);
+  for (const subscripted of ['x_1', 'n_1', 'n_2', 'r_1', 'r_2', 'q_1', 'q_2', 'k_1', 'k_2']) assert.ok(names.includes(`{m:${subscripted}}`), `${subscripted} is explained`);
   // every single letter the page's maths uses is one of those, so no letter is used without being named
   const allowed = new Set([...explained, 'f']);
   const words = new Set(['mod', 'frac', 'sqrt', 'det', 'plusminus']);
@@ -799,4 +799,35 @@ test('no check question repeats a worked example, a warm-up question or an exam 
   const examStatements = statementsIn(SOURCE.slice(examStart, examEnd));
   assert.ok(examStatements.size >= 3, 'the exam questions have linear congruences');
   assert.deepEqual([...examStatements].filter((statement) => statementsIn(SOURCE.slice(0, examStart)).has(statement)), []);
+});
+
+test('a question that asks for a Bezout coefficient says which one: a range is named', () => {
+  const asking = QUESTIONS.filter((question) => /find whole numbers \{m:u\} and \{m:v\}/.test(question.text));
+  assert.ok(asking.length >= 1, 'the exam question on Bezout coefficients is found');
+  for (const question of asking) assert.ok(/from \d+ to \d+/.test(plain(question.text)), `${readableText(question).slice(0, 60)}: names a range for the coefficient`);
+});
+
+test('no power question uses the same base and modulus as one on a prerequisite page or as a worked example here', () => {
+  // a question about powers names its modulus in words ("modulo 15", "divided by 11"), so the (base, modulus) pairs are read from the words
+  const pairsIn = (html) => {
+    const text = plain(html);
+    const bases = [...text.matchAll(/\{m:(\d+)\^/g)].map((found) => found[1]);
+    const modulus = /(?:modulo|divided by|mod) (\d+)/.exec(text)?.[1];
+    return modulus ? [...new Set(bases)].map((base) => `${base} mod ${modulus}`) : [];
+  };
+  const theirs = new Set(prerequisitePages('modular-arithmetic').flatMap((page) => readQuestions(readSource(...page.path)).flatMap((question) => pairsIn(question.text))));
+  // a worked example states its problem in its first paragraph; the modulus is that paragraph's words, or the first "(mod N)" or "last digit" (10) after it
+  const ownWorked = new Set(SOURCE.split('<div class="worked').slice(1).flatMap((chunk) => {
+    const problem = /<p>([\s\S]*?)<\/p>/.exec(chunk)?.[1] ?? '';
+    const bases = [...new Set([...plain(problem).matchAll(/\{m:(\d+)\^/g)].map((found) => found[1]))];
+    const modulus = /(?:modulo|divided by|mod) (\d+)/.exec(plain(problem))?.[1] ?? (/last digit/.test(problem) ? '10' : /\(mod (\d+)\)/.exec(chunk)?.[1]);
+    return modulus ? bases.map((base) => `${base} mod ${modulus}`) : [];
+  }));
+  assert.ok(ownWorked.size >= 3, `the worked examples about powers were read (found ${ownWorked.size})`);
+  for (const question of QUESTIONS.filter((candidate) => candidate.heading !== EXAM)) {
+    for (const pair of pairsIn(question.text)) {
+      assert.ok(!theirs.has(pair), `${readableText(question).slice(0, 60)} uses ${pair}, as a question on a prerequisite page does`);
+      assert.ok(!ownWorked.has(pair), `${readableText(question).slice(0, 60)} uses ${pair}, as one of this page's worked examples does`);
+    }
+  }
 });

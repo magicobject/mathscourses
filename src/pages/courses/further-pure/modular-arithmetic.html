@@ -17,8 +17,8 @@
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="divisibility-euclid.html">Divisibility</a>. You need the division statement {m:a=b q+r} with {m:0<=r<b}, the highest common factor and Euclid&rsquo;s algorithm, and Bezout&rsquo;s identity, which writes the HCF of two numbers as a combination of them. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-congruence-and-remainders">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Two of the Further Maths boards include it, as part of a pure option: Edexcel in Further Pure 2 and OCR A in Additional Pure. They set arithmetic with congruences, powers and last digits, Fermat&rsquo;s little theorem, proofs of divisibility, linear congruences and simultaneous congruences. Boards differ over which results you may quote and which you must prove, so check your own specification.</p>
-    <p><b>Names.</b> A congruence is written with an equals sign and the modulus in brackets, as in {m:17=3~"(mod 7)"}, and read &ldquo;seventeen is congruent to three, modulo seven&rdquo;. The equals sign here means &ldquo;leaves the same remainder&rdquo;, so this is true although 17 is not 3. The letter {m:n} is the modulus, a whole number of at least 2. The letters {m:a} and {m:b} are the two whole numbers in a congruence, and in {m:a x=b~"(mod n)"} {m:a} is the number multiplying the unknown and {m:b} is the number on the right. In the rules for combining congruences, {m:c} and {m:e} are a second pair of whole numbers. In a division line {m:a=n q+r}, {m:q} is the quotient and {m:r} the remainder, and {m:j} is any whole number multiplier, as in {m:a-b=n j}. A letter with a subscript, such as {m:q_1} and {m:q_2}, is another number of the same kind. The letter {m:k} is a power, {m:s} is the number of steps before a cycle of powers repeats, {m:p} is a prime, {m:d} is the HCF of {m:a} and {m:n}, and {m:x} is the unknown. In lesson 4, {m:u} is the inverse of {m:a}, {m:v} is the other number in a combination {m:a u+n v}, and {m:t} is a whole-number parameter, with {m:x_1} one solution. In lesson 5, {m:n_1} and {m:n_2} are two moduli and {m:r_1} and {m:r_2} are the remainders asked for. The letter {m:m} is any whole number, in a proof, or a whole number to be found.</p>
+    <p><b>Which exam boards need this?</b> Some Further Maths boards include it, as part of a pure option. They set arithmetic with congruences, powers and last digits, Fermat&rsquo;s little theorem, proofs of divisibility and linear congruences, and some boards also set simultaneous congruences. Boards differ over which results you may quote and which you must prove, so check your own specification.</p>
+    <p><b>Names.</b> A congruence is written with an equals sign and the modulus in brackets, as in {m:17=3~"(mod 7)"}, and read &ldquo;seventeen is congruent to three, modulo seven&rdquo;. The equals sign here means &ldquo;leaves the same remainder&rdquo;, so this is true although 17 is not 3. The letter {m:n} is the modulus, a whole number of at least 2. The letters {m:a} and {m:b} are the two whole numbers in a congruence, and in {m:a x=b~"(mod n)"} {m:a} is the number multiplying the unknown and {m:b} is the number on the right. In the rules for combining congruences, {m:c} and {m:e} are a second pair of whole numbers. In a division line {m:a=n q+r}, {m:q} is the quotient and {m:r} the remainder, and {m:j} is any whole number multiplier, as in {m:a-b=n j}. A letter with a subscript, such as {m:q_1} and {m:q_2}, is another number of the same kind. The letter {m:k} is a power, {m:k_1} and {m:k_2} are two different powers, {m:s} is the number of steps before a cycle of powers repeats, {m:p} is a prime, {m:d} is the HCF of {m:a} and {m:n}, and {m:x} is the unknown. In lesson 4, {m:u} is the inverse of {m:a}, {m:v} is the other number in a combination {m:a u+n v}, and {m:t} is a whole-number parameter, with {m:x_1} one solution. In lesson 5, {m:n_1} and {m:n_2} are two moduli and {m:r_1} and {m:r_2} are the remainders asked for. The letter {m:m} is any whole number, in a proof, or a whole number to be found.</p>
     <p><b>Calculator or by hand?</b> Everything here is done by hand with small numbers, because the lines of working are the answer. A calculator is useful to check a remainder, but a big power such as {m:3^100} overflows it, and the whole point is to avoid that. Reduce at every step and keep every line.</p></div>
   </div>
 </section>
@@ -149,7 +149,7 @@
       <h3>Now you finish it</h3>
       <p>Find the remainder when {m:478*293} is divided by 13.</p>
       <ol class="steps">
-        <li>{m:13*36=468}, so {m:478=10~"(mod 13)"}. {m:13*22=286}, so {m:293=}<span class="blank" data-answers="7">___</span>{m:~"(mod 13)"}.</li>
+        <li>{m:13*36=468}, so {m:478=10~"(mod 13)"}. {m:13*22=286}, so {m:293=}<span class="blank" data-answers="7">___</span>{m:~"(mod 13)"} (from 0 to 12).</li>
         <li>{m:10*7=70=5*13+}<span class="blank" data-answers="5">___</span>, so the remainder is 5.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:478=10~"(mod 13)"} and {m:293=7~"(mod 13)"}, so {m:478*293=10*7=70~"(mod 13)"}. {m:70=5*13+5}, so the remainder is 5.</p></details>
@@ -240,9 +240,9 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Powers and Fermat&rsquo;s little theorem</h2>
-    <p>Powers of a number, taken modulo {m:n}, always fall into a pattern that repeats, because there are only {m:n} possible remainders and each power is the last one multiplied by {m:a}. Once a remainder comes back, everything after it comes back too. So to find a big power you find the pattern, and then use the remainder of the power on the length of the pattern. The last digit of a number is its remainder modulo 10, so the same idea gives last digits. When the modulus is a <em>prime</em> there is a result that tells you the length of the pattern in advance.</p>
+    <p>Powers of a number, taken modulo {m:n}, always fall into a pattern that repeats, because there are only {m:n} possible remainders and each power is the last one multiplied by {m:a}. Once a remainder comes back, everything after it comes back too. So to find a big power you find the pattern, and then use the remainder of the power on the length of the pattern. The last digit of a number is its remainder modulo 10, so the same idea gives last digits. When the modulus is a <em>prime</em> there is a result that gives you a block length that always works, so you do not have to find the cycle first.</p>
     <div class="key">
-      <p><b>Key idea:</b> to find {m:a^k} modulo {m:n}, write out the powers {m:a}, {m:a^2}, {m:a^3} and so on modulo {m:n}, reducing each one from the last, until a power equals 1. If the first power that equals 1 is {m:a^s}, then the powers repeat in blocks of {m:s}, so {m:a^k} has the same remainder as {m:a^r}, where {m:r} is the remainder of {m:k} on division by {m:s}. <b>Fermat&rsquo;s little theorem:</b> if {m:p} is a prime and {m:p} does not divide {m:a}, then {m:a^(p-1)=1~"(mod p)"}. So the block length divides {m:p-1}, and you can always take blocks of {m:p-1}. It needs a prime: it does not hold for a composite modulus such as 9.</p>
+      <p><b>Key idea:</b> to find {m:a^k} modulo {m:n}, write out the powers {m:a}, {m:a^2}, {m:a^3} and so on modulo {m:n}, reducing each one from the last, until a power equals 1 (this happens only when {m:a} and {m:n} have HCF 1; otherwise, as with 8 modulo 10, stop when a remainder comes back). If the first power that equals 1 is {m:a^s}, then the powers repeat in blocks of {m:s}, so {m:a^k} has the same remainder as {m:a^r}, where {m:r} is the remainder of {m:k} on division by {m:s}. <b>Fermat&rsquo;s little theorem:</b> if {m:p} is a prime and {m:p} does not divide {m:a}, then {m:a^(p-1)=1~"(mod p)"}. So the block length divides {m:p-1}, and you can always take blocks of {m:p-1}. It needs a prime: it does not always hold for a composite modulus, as 9 shows.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the last digit of a big power</h3>
@@ -313,7 +313,7 @@
       <p>Find the remainder when {m:8^47} is divided by 11.</p>
       <ol class="steps">
         <li>11 is prime, so {m:8^10=1~"(mod 11)"}. {m:47=4*10+7}, so {m:8^47=8^7~"(mod 11)"}. The exponent is now <span class="blank" data-answers="7">___</span>.</li>
-        <li>{m:8^2=64=9}, {m:8^4=81=4} and {m:8^6=8^4*8^2=36=3}, so {m:8^7=3*8=24=}<span class="blank" data-answers="2">___</span>{m:~"(mod 11)"}.</li>
+        <li>{m:8^2=64=9}, {m:8^4=81=4} and {m:8^6=8^4*8^2=36=3}, so {m:8^7=3*8=24=}<span class="blank" data-answers="2">___</span>{m:~"(mod 11)"} (from 0 to 10).</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:8^47=8^7~"(mod 11)"}, and {m:8^7=24=2~"(mod 11)"}, so the remainder is 2.</p></details>
     </div>
@@ -351,22 +351,22 @@
       <div class="solution"><p>{m:5^2=25=4}, {m:5^4=16=2} and {m:5^5=10=3~"(mod 7)"}. So {m:5^77=(5^6)^12*5^5=5^5=3~"(mod 7)"}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Find the smallest positive whole number {m:k} such that {m:3^k=1~"(mod 13)"}. Type only the number.</p>
-      <ol class="ladder"><li>Work out {m:3}, {m:3^2}, {m:3^3} in turn, reducing modulo 13, until you reach 1.</li><li>{m:3^2=9}, and {m:3^3=27}. What is 27 modulo 13?</li></ol>
+      <p class="qtext">Find the smallest positive whole number {m:k} such that {m:9^k=1~"(mod 13)"}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:9}, {m:9^2}, {m:9^3} in turn, reducing modulo 13, until you reach 1.</li><li>{m:9^2=81=3~"(mod 13)"}. What is 3 times 9, modulo 13?</li></ol>
       <ul class="wrong">
-        <li data-if="12">You gave the exponent from Fermat&rsquo;s theorem. {m:3^12=1~"(mod 13)"} is true, but it is not the smallest: {m:3^3=27=2*13+1}, so {m:k=3}.</li>
-        <li data-if="27">You gave the value {m:3^3=27}. The question asks for the power {m:k}, which is 3, and 27 leaves remainder 1 on division by 13.</li>
+        <li data-if="12">You gave the exponent from Fermat&rsquo;s theorem. {m:9^12=1~"(mod 13)"} is true, but it is not the smallest: {m:9^3=3*9=27=2*13+1}, so {m:k=3}.</li>
+        <li data-if="9">You gave the base 9. The question asks for the power {m:k}, which is 3, because {m:9^3=3*9=27=2*13+1~"(mod 13)"}.</li>
       </ul>
-      <div class="solution"><p>{m:3^1=3}, {m:3^2=9} and {m:3^3=27=2*13+1}. So {m:3^3=1~"(mod 13)"}, and the smallest {m:k} is 3.</p></div>
+      <div class="solution"><p>{m:9^1=9}, {m:9^2=81=6*13+3} and {m:9^3=3*9=27=2*13+1}. So {m:9^3=1~"(mod 13)"}, and the smallest {m:k} is 3.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The powers {m:2^1}, {m:2^2}, {m:2^3} and so on are written modulo 9. How many different remainders do they take? Type only the number.</p>
-      <ol class="ladder"><li>List them: 2, 4, 8, and carry on, reducing modulo 9, until a remainder comes back.</li><li>{m:2^4=16=7~"(mod 9)"} and {m:2^5=14=5~"(mod 9)"}. What comes next?</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The powers {m:2^1}, {m:2^2}, {m:2^3} and so on are written modulo 15. How many different remainders do they take? Type only the number.</p>
+      <ol class="ladder"><li>List them: 2, 4, 8, and carry on, reducing modulo 15, until a remainder comes back.</li><li>{m:2^3=8}. What is {m:2^4=16} modulo 15?</li></ol>
       <ul class="wrong">
-        <li data-if="8">You used {m:9-1=8}, as in Fermat&rsquo;s theorem. But 9 is not prime, and the remainders 2, 4, 8, 7, 5, 1 come round again after 6 steps, so there are 6, not 8.</li>
-        <li data-if="9">You counted every remainder from 0 to 8. A power of 2 is never a multiple of 3, so it is never 0, 3 or 6, and there are 6 values, not 9.</li>
+        <li data-if="14">You used {m:15-1=14}, as in Fermat&rsquo;s theorem. But 15 is not prime, and the remainders 2, 4, 8, 1 come round again after 4 steps, so there are 4, not 14.</li>
+        <li data-if="3">You stopped at 2, 4, 8 and left out the 1. {m:2^4=16=1~"(mod 15)"} is a fourth remainder, so there are 4, not 3.</li>
       </ul>
-      <div class="solution"><p>The remainders are 2, 4, 8, 7, 5 and then {m:2^6=10=1~"(mod 9)"}. Then {m:2^7=2~"(mod 9)"} starts the cycle again, so there are 6 different remainders.</p></div>
+      <div class="solution"><p>The remainders are 2, 4, 8 and then {m:2^4=16=1~"(mod 15)"}. Then {m:2^5=2~"(mod 15)"} starts the cycle again, so there are 4 different remainders.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Find the remainder when {m:4^101} is divided by 15. Type only the number.</p>
@@ -606,7 +606,7 @@
       <h3>Now you finish it</h3>
       <p>Solve {m:8x=5~"(mod 21)"}, giving {m:x} from 0 to 20.</p>
       <ol class="steps">
-        <li>{m:8*8=64=3*21+1}, so the inverse of 8 modulo 21 is <span class="blank" data-answers="8">___</span>.</li>
+        <li>{m:8*8=64=3*21+1}, so the inverse of 8 modulo 21 is <span class="blank" data-answers="8">___</span> (from 1 to 20).</li>
         <li>{m:x=8*5=40=1*21+19}, so {m:x=}<span class="blank" data-answers="19">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>The inverse is 8, and {m:x=8*5=40=19~"(mod 21)"}. Check: {m:8*19=152=7*21+5}.</p></details>
@@ -750,7 +750,7 @@
       <h3>Now you finish it</h3>
       <p>Find the solution of {m:x=3~"(mod 8)"} and {m:x=5~"(mod 11)"}, as a number from 0 to 87.</p>
       <ol class="steps">
-        <li>{m:x=3+8t}, so {m:3+8t=5~"(mod 11)"} and {m:8t=2~"(mod 11)"}. {m:8*7=56=1~"(mod 11)"}, so {m:t=7*2=14=}<span class="blank" data-answers="3">___</span>{m:~"(mod 11)"}.</li>
+        <li>{m:x=3+8t}, so {m:3+8t=5~"(mod 11)"} and {m:8t=2~"(mod 11)"}. {m:8*7=56=1~"(mod 11)"}, so {m:t=7*2=14=}<span class="blank" data-answers="3">___</span>{m:~"(mod 11)"} (from 0 to 10).</li>
         <li>{m:x=3+8*3=}<span class="blank" data-answers="27">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:t=3}, so {m:x=3+24=27~"(mod 88)"}. Check: {m:27=3*8+3} and {m:27=2*11+5}.</p></details>
@@ -873,7 +873,7 @@
     <p>So far you started with a number and its modulus and found the remainder. You can also start with the answer and ask which numbers or moduli could give it. If {m:a=b~"(mod n)"}, then {m:n} divides {m:a-b}, so the modulus must be a factor of the difference. If a number leaves the same remainder on division by several numbers, it is that remainder plus a multiple of their lowest common multiple. And a linear congruence has a solution only for certain right sides, which you can list.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the number and modulus to the remainder: 59 divided by 8 leaves 3, so {m:59=3~"(mod 8)"}, and {m:59-3=56} is a multiple of 8.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the remainders to the modulus: if 59 and 3 are congruent modulo {m:n}, then {m:n} divides 56, so {m:n} is one of 1, 2, 4, 7, 8, 14, 28 or 56.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the remainders to the modulus: if 59 and 3 are congruent modulo {m:n}, then {m:n} divides 56, so {m:n} is one of 2, 4, 7, 8, 14, 28 or 56.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: finding the modulus</h3>
@@ -1116,24 +1116,24 @@
       </ul>
       <div class="solution"><p>{m:6x=3~"(mod 7)"} gives {m:-x=3}, so {m:x=-3=4~"(mod 7)"}. The smallest positive solution is 4. Check: {m:12*4=48=3*14+6}.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">Find the remainder when {m:2^50+3^50} is divided by 7. Type only the number.</p>
-      <ol class="ladder"><li>7 is prime, so {m:2^6=1} and {m:3^6=1~"(mod 7)"}. Write {m:50=8*6+2}.</li><li>So {m:2^50=2^2} and {m:3^50=3^2}, modulo 7. Add them and reduce.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Find the remainder when {m:2^34+3^34} is divided by 11. Type only the number.</p>
+      <ol class="ladder"><li>11 is prime, so {m:2^10=1} and {m:3^10=1~"(mod 11)"}. Write {m:34=3*10+4}.</li><li>So {m:2^34=2^4} and {m:3^34=3^4}, modulo 11. Add them and reduce.</li></ol>
       <ul class="wrong">
-        <li data-if="2">You took both powers as 1. That needs a multiple of 6, and 50 is not one: {m:50=8*6+2}. The powers are {m:2^2=4} and {m:3^2=9=2}, and {m:4+2=6}.</li>
-        <li data-if="13">You added {m:4+9=13} and did not reduce {m:3^2=9}. {m:13=1*7+6}, so the remainder is 6.</li>
+        <li data-if="2">You took both powers as 1. That needs a multiple of 10, and 34 is not one: {m:34=3*10+4}. The powers are {m:2^4=16=5} and {m:3^4=81=4}, and {m:5+4=9}.</li>
+        <li data-if="97">You added {m:16+81=97} and did not reduce. {m:97=8*11+9}, so the remainder is 9.</li>
       </ul>
-      <div class="solution"><p>{m:2^50=2^2=4} and {m:3^50=3^2=9=2~"(mod 7)"}. The sum is {m:4+2=6}, so the remainder is 6.</p></div>
+      <div class="solution"><p>{m:2^34=2^4=16=5} and {m:3^34=3^4=81=4~"(mod 11)"}. The sum is {m:5+4=9}, so the remainder is 9.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is divisible by 3 for every positive whole number {m:n}?</p>
+      <p class="qtext">Which of these is divisible by 3 for every positive whole number {m:m}?</p>
       <ul class="options">
-        <li data-correct>{m:n^3+2n}</li>
-        <li data-why="Try n equal to 1. The value is 2, which is not a multiple of 3, so this is not divisible by 3 for every whole number.">{m:n^3+n}</li>
-        <li data-why="Try n equal to 2. The value is 7, which is not a multiple of 3, so this is not divisible by 3 for every whole number.">{m:n^2+n+1}</li>
+        <li data-correct>{m:m^3+2m}</li>
+        <li data-why="Try m equal to 1. The value is 2, which is not a multiple of 3, so this is not divisible by 3 for every whole number.">{m:m^3+m}</li>
+        <li data-why="Try m equal to 2. The value is 7, which is not a multiple of 3, so this is not divisible by 3 for every whole number.">{m:m^2+m+1}</li>
       </ul>
-      <ol class="ladder"><li>Try {m:n=1}, 2 and 3 in each option.</li><li>One option gives a multiple of 3 each time. Then check {m:n=0}, 1, 2 modulo 3.</li></ol>
-      <div class="solution"><p>{m:1+2=3}, {m:8+4=12} and {m:27+6=33} are all multiples of 3, and the cases {m:n=0}, 1, 2 modulo 3 give 0, 3 and 12. The other two options fail at {m:n=1}, where the value is 2, and at {m:n=2}, where it is 7.</p></div>
+      <ol class="ladder"><li>Try {m:m=1}, 2 and 3 in each option.</li><li>One option gives a multiple of 3 each time. Then check {m:m=0}, 1, 2 modulo 3.</li></ol>
+      <div class="solution"><p>{m:1+2=3}, {m:8+4=12} and {m:27+6=33} are all multiples of 3, and the cases {m:m=0}, 1, 2 modulo 3 give 0, 3 and 12. The other two options fail at {m:m=1}, where the value is 2, and at {m:m=2}, where it is 7.</p></div>
     </div>
   </div>
 </section>
@@ -1145,7 +1145,7 @@
     <h3>Question 1 (10 marks)</h3>
     <p>This question is about the congruence {m:31x=12~"(mod 77)"}.</p>
     <div class="q" data-answers="5" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Use Euclid&rsquo;s algorithm on 77 and 31 to find whole numbers {m:u} and {m:v} with {m:31u+77v=1}. Type the value of {m:u}.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] Use Euclid&rsquo;s algorithm on 77 and 31 to find whole numbers {m:u} and {m:v} with {m:31u+77v=1}. Take {m:u} from 1 to 76. Type the value of {m:u}.</p>
       <ol class="ladder"><li>{m:77=2*31+15}. Now divide 31 by 15.</li><li>{m:31=2*15+1}, so {m:1=31-2*15}. Replace 15 by {m:77-2*31}.</li></ol>
       <ul class="wrong">
         <li data-if="-2">You gave {m:v}. {m:1=31-2*(77-2*31)=5*31-2*77}, so {m:v=-2} and the number multiplying 31 is {m:u=5}.</li>
@@ -1335,8 +1335,8 @@
     <ul class="tick">
       <li><b>Why congruent means the same remainder.</b> Write {m:a=n q_1+r_1} and {m:b=n q_2+r_2} with each remainder from 0 to {m:n-1}. Then {m:a-b=n(q_1-q_2)+(r_1-r_2)}, and {m:r_1-r_2} is less than {m:n} in size. So {m:n} divides {m:a-b} exactly when {m:r_1-r_2=0}, which is when the remainders are equal.</li>
       <li><b>Why you can add and multiply.</b> If {m:a=b+n j_1} and {m:c=e+n j_2}, then {m:a+c=b+e+n(j_1+j_2)} and {m:a c=b e+n(b j_2+e j_1+n j_1 j_2)}. Each has the form &ldquo;the new value plus a multiple of {m:n}&rdquo;. Repeating the product gives powers.</li>
-      <li><b>Why powers repeat.</b> There are only {m:n} remainders, so two powers {m:a^j} and {m:a^k}, with {m:j<k}, must share one. If {m:a} and {m:n} are coprime, {m:a} has an inverse, so you can cancel {m:a^j} and get {m:a^(k-j)=1}. That is why the cycle goes back to 1.</li>
-      <li><b>Why Fermat&rsquo;s theorem holds.</b> Let {m:p} be prime and let {m:a} be coprime to {m:p}. The numbers {m:a}, {m:2a}, up to {m:(p-1)a} are all different modulo {m:p}, since a difference of two of them is {m:a} times a number smaller than {m:p}. So they are the numbers 1 to {m:p-1} in some order. Multiplying them all gives {m:a^(p-1)(p-1)! =(p-1)! ~"(mod p)"}, and {m:(p-1)!} is coprime to {m:p}, so it can be cancelled.</li>
+      <li><b>Why powers repeat.</b> There are only {m:n} remainders, so two powers {m:a^(k_1)} and {m:a^(k_2)}, with {m:k_1<k_2}, must share one. If {m:a} and {m:n} are coprime, {m:a} has an inverse, so you can cancel {m:a^(k_1)} and get {m:a^(k_2-k_1)=1}. That is why the cycle goes back to 1.</li>
+      <li><b>Why Fermat&rsquo;s theorem holds.</b> Let {m:p} be prime and let {m:a} be coprime to {m:p}. The numbers {m:a}, {m:2a}, up to {m:(p-1)a} are all different modulo {m:p}, and none is 0, because {m:p} is prime and does not divide {m:a} or any number from 1 to {m:p-1}. So they are the numbers 1 to {m:p-1} in some order. Multiplying them all gives {m:a^(p-1)(p-1)! =(p-1)! ~"(mod p)"}, and {m:(p-1)!} is coprime to {m:p}, so it can be cancelled.</li>
       <li><b>Why the digit tests work.</b> Every power of 10 is 1 modulo 9, and alternately 1 and {m:-1} modulo 11. So a number is congruent to its digit sum modulo 9, and to its alternating sum modulo 11.</li>
       <li><b>Why an inverse needs the HCF to be 1.</b> If {m:a u=1~"(mod n)"}, then {m:a u-n v=1}, so any common factor of {m:a} and {m:n} divides 1. Conversely, Bezout writes the HCF 1 as {m:a u+n v}. The same argument shows that {m:a x=b~"(mod n)"} needs the HCF to divide {m:b}.</li>
       <li><b>Why simultaneous congruences work.</b> The numbers {m:r_1+n_1 t} are exactly those that satisfy the first congruence. If {m:n_1} and {m:n_2} are coprime, then {m:n_1} has an inverse modulo {m:n_2}, so the second congruence gives exactly one {m:t} modulo {m:n_2}. So {m:x} is fixed modulo {m:n_1 n_2}.</li>
