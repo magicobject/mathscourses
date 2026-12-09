@@ -4,10 +4,10 @@
 // says what changed in words (aria-live), so nothing depends on seeing it or dragging. Without JavaScript the
 // markup's own text (a sentence inside the div) is shown instead. Nothing is stored or sent anywhere.
 
-import './ks2-rewards.mjs?m=4'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
-import './ks2-scroll-hints.mjs?m=1'; // "Swipe sideways to see more" before a chart or number line that scrolls
-import { describeGroups, flipGroups, flipLabel, describeFlip } from './ks2-counters.mjs?m=1'; // the counters tool's words
-import { initOrder } from './ks2-order.mjs?m=2'; // the drag-or-buttons "put in order" answer (backlog 7a)
+import './ks2-rewards.mjs'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
+import './ks2-scroll-hints.mjs'; // "Swipe sideways to see more" before a chart or number line that scrolls
+import { describeGroups, flipGroups, flipLabel, describeFlip } from './ks2-counters.mjs'; // the counters tool's words
+import { initOrder } from './ks2-order.mjs'; // the drag-or-buttons "put in order" answer (backlog 7a)
 
 const make = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);

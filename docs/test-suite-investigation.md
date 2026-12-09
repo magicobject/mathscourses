@@ -42,7 +42,7 @@ Every new A-level topic PR edits the **same single lines** in three shared files
 | `test/support/alevel-pages.ts` | `ALEVEL_TOPICS` has one line per topic, appended in the order topics were built. | Two PRs adding a line at the same place (the end of the list) conflict. |
 | `src/book/alevel/topics.mjs` | The topic's own row is edited (`status: 'live'` plus `words` and `aka`). | Conflicts when two PRs edit neighbouring rows (the Sequences rows did, three times). |
 
-Secondary: the hand-kept `?m=` numbers in `book.mjs` and `book-blanks.mjs`, and `docs/alevel-pure-syllabus.md` rows, conflict whenever two PRs touch the engine or the same syllabus table.
+Secondary: `docs/alevel-pure-syllabus.md` rows conflict whenever two PRs touch the engine or the same syllabus table.
 
 `FIGURES_CHECKED` is also stale by design: its comment says "only pages whose figures have been fixed are listed". There are 39 live topics and 29 entries, so 10 older pages are not checked, and nothing says which or why.
 
@@ -53,7 +53,7 @@ Secondary: the hand-kept `?m=` numbers in `book.mjs` and `book-blanks.mjs`, and 
    - `FIGURES_CHECKED`: replace with "every live A-level topic page except an explicit `FIGURES_NOT_YET_CHECKED` list of the 10 older pages" (one id per line, so the list only shrinks). New pages are then checked by default, and nobody edits the test to add a page.
 2. **`topics.mjs`: make `live` automatic.** A topic is live when `src/pages/courses/a-level/<id>.html` exists. Then a topic PR adds the page file and edits only its own `words` and `aka` (or those move to a small per-topic data file next to the page, so even that edit is in a new file). The build already reads the page folder; it only needs to set `status`.
 3. **Add `.gitattributes` `merge=union` to line-per-entry lists** that stay hand-edited (glossary entry files, the `ALEVEL_PAGES` list if kept). Union keeps both sides' added lines.
-4. **Make the cache-bust token automatic** (a hash of the file content, computed by the build) so `?m=` numbers are not edited by hand.
+4. ~~**Make the cache-bust token automatic**~~ (done 9 Dec 2026: the build hashes each module and what it imports, `scripts/module-tokens.mjs`).
 5. Until then: the merge helper I used (`res3.py`, `restopics.py`, `mres.sh`) resolves these conflicts mechanically; it is in the session scratch folder and could be kept in `scripts/` as `merge-topic-lists.mjs`.
 
 With 1 and 2, a topic PR touches: its page, its figures file, its spec, its glossary additions, and nothing shared. That is the end of the conflicts and of most of the need to rerun a topic's whole suite after another PR lands.

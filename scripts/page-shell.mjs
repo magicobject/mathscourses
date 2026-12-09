@@ -7,6 +7,7 @@ import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { feedbackCourseFor, renderFeedback } from './feedback-pages.mjs';
 import { SITE_ORIGIN } from '../site.config.mjs';
+import { BUILT_DIR_NAME } from './module-tokens.mjs';
 
 // Links that already point somewhere absolute are left alone; site-relative
 // ones get the page's base ("" for top-level pages, "../../" for a book).
@@ -75,8 +76,10 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
   for (const js of merged.extraBootScripts ?? []) {
     extraHead += `<script src="${base}${js}?v={{BUILD_ID}}"></script>\n`;
   }
+  // Module scripts load the build's copy in js/built/, whose imports carry content-hash tokens (scripts/module-tokens.mjs).
+  const builtModulePath = (js) => js.replace(/^js\//, `js/${BUILT_DIR_NAME}/`);
   const extraScripts = (merged.extraModuleScripts ?? [])
-    .map((js) => `\n<script type="module" src="${base}${js}?v={{BUILD_ID}}"></script>`)
+    .map((js) => `\n<script type="module" src="${base}${builtModulePath(js)}?v={{BUILD_ID}}"></script>`)
     .join('');
 
   // No page loads a third-party font: a child's IP address must not go to Google. Book pages use the system font stack;

@@ -25,9 +25,15 @@
 /js/book-boot.js
   Cache-Control: public, max-age=31536000, immutable
 
-# The helper modules (book-answer.mjs, book-queue.mjs, ...) are imported by book.mjs with a small ?m= tag,
-# not the build number, so they must never be cached for a year: the browser checks for a newer copy every time.
-# (A browser that kept an old copy once broke the page: 'does not provide an export named feedbackFor'.)
+# Pages load their modules from /js/built/ (made by the build, scripts/module-tokens.mjs). Every import there carries
+# ?m=<hash of the imported module and of everything it imports>, and the pages' entry modules carry the build token,
+# so a URL never changes meaning and can be cached for a year.
+/js/built/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The hand-written source modules in /js/ import each other without a token, so they must never be cached for a year:
+# the browser checks for a newer copy every time. (A browser that kept an old copy once broke the page:
+# 'does not provide an export named feedbackFor'.) Pages do not load these; tools that use the source copy do.
 /js/book-*.mjs
   Cache-Control: no-cache
 

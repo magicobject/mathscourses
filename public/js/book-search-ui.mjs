@@ -3,7 +3,7 @@
 //
 // Privacy: the index is one small file from this same site, fetched the first time the box is used (not on every
 // page load). The query is never stored, never sent anywhere and never put in the address.
-import { searchIndex, emptyAdvice } from './book-search.mjs?m=2';
+import { searchIndex, emptyAdvice } from './book-search.mjs';
 
 const MAX_RESULTS = 6;
 const KIND_LABEL = { Topic: 'Topic', Term: 'Word meaning', Page: 'Page' };

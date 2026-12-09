@@ -1,10 +1,10 @@
 // KS2 book: the sticker panel on a mission page, and the sticker collection and filled-in map on the hub (backlog 15).
 // Hand-maintained. It runs when ks2.mjs imports it. All of it lives in this browser (ks2-stickers.mjs): nothing is sent
 // anywhere, there are no streaks, timers or surprise rewards, and "Start again" clears it.
-import { make } from './ks-ui.mjs?m=1';
+import { make } from './ks-ui.mjs';
 import {
   loadStickers, awardSticker, clearEverything, loadFinishedQuestions, isMissionFinished, stickerSvg, confetti,
-} from './ks2-stickers.mjs?m=1';
+} from './ks2-stickers.mjs';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const yearOf = (el) => Number(/ks2-y([3-6])/.exec(el?.className ?? '')?.[1] ?? 3);

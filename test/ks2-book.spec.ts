@@ -768,7 +768,7 @@ test('order answer: 44px targets on a phone, no sideways scroll, no third-party 
 });
 
 test('order answer: without the KS2 script the list is shown and the typed answer box still works', async ({ page }) => {
-  await page.route('**/js/ks2.mjs*', (route) => route.abort());
+  await page.route('**/js/built/ks2.mjs*', (route) => route.abort());
   await page.goto(ORDER_PAGE);
   const q = page.locator(SMALLEST_FIRST);
   await expect(q.locator('.ord-list')).toHaveCount(0);

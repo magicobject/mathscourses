@@ -1,7 +1,7 @@
 // The words of the KS2 counters tool, including "Flip it": no browser needed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { describeGroups, flipGroups, flipLabel, describeFlip } from '../public/js/ks2-counters.mjs?m=1';
+import { describeGroups, flipGroups, flipLabel, describeFlip } from '../public/js/ks2-counters.mjs';
 
 const TIMES = String.fromCharCode(0xd7);
 
