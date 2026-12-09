@@ -18,7 +18,7 @@
     <div class="key"><p>This page builds on the topic <a href="matrices-arithmetic.html">Matrices</a>. You need to multiply two {m:2*2} matrices, entry by entry, as rows with columns, and to know that the order of a product matters. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-a-group-is">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Several Further Maths specifications include groups, as an option or as an extra topic, and they ask for the four rules, Cayley tables, the order of an element and cyclic groups. Boards differ over how far they go, and over which examples (symmetries, matrices, arithmetic modulo a number) they set, so check your own specification. The next topic covers subgroups and Lagrange&rsquo;s theorem, so they are not used here.</p>
-    <p><b>Names.</b> {m:G} is a group, and {m:e} is its identity element. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:g} is a generator (lesson 5), and {m:x} is an unknown element or number to find. The letter {m:n} is the number you work modulo, and {m:k} is a whole-number power or a count of steps. In lesson 6, {m:r} is a turn of a triangle and {m:s} is a reflection of it, and the capital letters {m:R}, {m:N}, {m:U}, {m:W}, {m:Z} and {m:P} are matrices, with {m:I} the identity matrix. In the proofs, {m:f} is a second identity. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
+    <p><b>Names.</b> {m:G} is a group, and {m:e} is its identity element. In the warm-up, {m:A} and {m:B} are matrices. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:g} is a generator (lesson 5), and {m:x} is an unknown element or number to find. The letter {m:n} is the number you work modulo, and {m:k} is a whole-number power or a count of steps. In lesson 6, {m:r} is a turn of a triangle and {m:s} is a reflection of it, and the capital letters {m:R}, {m:N}, {m:U}, {m:W}, {m:Z} and {m:P} are matrices, with {m:I} the identity matrix. In the proofs, {m:f} is a second identity. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
     <p><b>Calculator or by hand?</b> Every answer here is a small whole number, and the working is short. Do it by hand. A calculator&rsquo;s remainder key can check a product modulo {m:n}, but it will not tell you whether a set is a group.</p></div>
   </div>
 </section>
@@ -48,7 +48,7 @@
       <p class="qtext">What is the remainder when 23 is divided by 7? Type only the number.</p>
       <ol class="ladder"><li>Find the largest multiple of 7 that is not more than 23.</li><li>It is {m:3*7=21}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">That is the number of times 7 goes into 23. The remainder is what is left over, {m:23-21=2}.</li>
+        <li data-if="3">That is 3, the number of times 7 goes into 23. The remainder is what is left over, {m:23-21=2}.</li>
       </ul>
       <div class="solution"><p>{m:23=3*7+2}, so the remainder is 2.</p></div>
     </div>
@@ -65,7 +65,7 @@
       <p class="qtext">Work out {m:(-3)*(-4)+5}. Type only the number.</p>
       <ol class="ladder"><li>A negative number times a negative number is positive.</li><li>{m:(-3)*(-4)=12}.</li></ol>
       <ul class="wrong">
-        <li data-if="-7">You took {m:(-3)*(-4)=-12}, which gives {m:-12+5=-7}. A negative times a negative is positive, so it is {m:12+5=17}.</li>
+        <li data-if="-7">You took the product as {m:-12}, which gives {m:-12+5=-7}. A negative times a negative is positive, so it is {m:12+5=17}.</li>
       </ul>
       <div class="solution"><p>{m:(-3)*(-4)+5=12+5=17}.</p></div>
     </div>
@@ -311,7 +311,7 @@
       <p class="qtext">The numbers 1 to 12 form a group under multiplication modulo 13. How many elements does this group have? Type only the number.</p>
       <ol class="ladder"><li>Count the numbers from 1 to 12.</li><li>0 is not in the set.</li></ol>
       <ul class="wrong">
-        <li data-if="13">That counts 0 as well. The number 0 has no inverse under multiplication, so it is left out, and there are 12 elements.</li>
+        <li data-if="13">That is 13, which counts 0 as well. The number 0 has no inverse under multiplication, so it is left out, and there are 12 elements.</li>
       </ul>
       <div class="solution"><p>The set is &lbrace;1, 2, &hellip;, 12&rbrace;, which has 12 elements, so the order is 12.</p></div>
     </div>
@@ -411,8 +411,8 @@
       <p class="qtext">A group has 9 elements. How many entries does its Cayley table have, not counting the headings? Type only the number.</p>
       <ol class="ladder"><li>There is one row for each element, and one column for each element.</li><li>Rows times columns.</li></ol>
       <ul class="wrong">
-        <li data-if="9">That is the number of rows (or of columns). Each of the 9 rows has 9 entries, so there are {m:9*9=81}.</li>
-        <li data-if="18">You added the rows and the columns. They multiply: {m:9*9=81}.</li>
+        <li data-if="9">That is 9, the number of rows (or of columns). Each of the 9 rows has 9 entries, so there are {m:9*9=81}.</li>
+        <li data-if="18">You added the rows and the columns to get 18. They multiply: {m:9*9=81}.</li>
       </ul>
       <div class="solution"><p>{m:9*9=81} entries.</p></div>
     </div>
@@ -450,7 +450,7 @@
       <ol class="ladder"><li>The entry is {m:4*5}, then reduced modulo 7.</li><li>{m:4*5=20}.</li></ol>
       <ul class="wrong">
         <li data-if="20">That is the product before taking the remainder. {m:20=2*7+6}, so the entry is 6.</li>
-        <li data-if="9">That is {m:4+5}. The operation is multiplication: {m:4*5=20=6~"(mod 7)"}.</li>
+        <li data-if="9">That is {m:4+5=9}. The operation is multiplication: {m:4*5=20=6~"(mod 7)"}.</li>
       </ul>
       <div class="solution"><p>{m:4*5=20=2*7+6}, so the entry is 6.</p></div>
     </div>
@@ -502,7 +502,7 @@
       <p class="qtext">In the group of addition modulo 14, find the order of 6. Type only the number.</p>
       <ol class="ladder"><li>Add copies of 6 and reduce modulo 14, until you reach 0.</li><li>The multiples are 6, 12, 18=4, &hellip;</li></ol>
       <ul class="wrong">
-        <li data-if="14">That is the order of the whole group. The multiples of 6 reach 0 earlier: 6, 12, 4, 10, 2, 8, 0.</li>
+        <li data-if="14">That is 14, the order of the whole group. The multiples of 6 reach 0 earlier: 6, 12, 4, 10, 2, 8, 0.</li>
         <li data-if="3">You stopped after three copies. {m:3*6=18=4~"(mod 14)"}, which is not 0. The multiples are 6, 12, 4, 10, 2, 8, 0.</li>
       </ul>
       <div class="solution"><p>The multiples of 6 are 6, 12, 4, 10, 2, 8, 0. The 7th copy gives 0, so 6 has order 7.</p></div>
@@ -511,7 +511,7 @@
       <p class="qtext">In the group &lbrace;1, 2, &hellip;, 10&rbrace; under multiplication modulo 11, find the order of 5. Type only the number.</p>
       <ol class="ladder"><li>Take powers of 5 modulo 11 until you reach 1.</li><li>{m:5^2=25=3}, {m:5^3=3*5=15=4}.</li></ol>
       <ul class="wrong">
-        <li data-if="10">That is the order of the whole group. The powers of 5 reach 1 earlier: 5, 3, 4, 9, 1.</li>
+        <li data-if="10">That is 10, the order of the whole group. The powers of 5 reach 1 earlier: 5, 3, 4, 9, 1.</li>
       </ul>
       <div class="solution"><p>The powers of 5 are {m:5}, {m:5^2=3}, {m:5^3=4}, {m:5^4=9}, {m:5^5=45=1}. So 5 has order 5.</p></div>
     </div>
@@ -670,7 +670,7 @@
       <p class="qtext">The group of those eight numbers has order 8, and its largest element order is 4. So the group is</p>
       <ul class="options">
         <li data-correct>not cyclic: no element has order 8</li>
-        <li data-why="Having 8 elements is not enough. A cyclic group needs one element of order 8, and the largest order is only 4.">cyclic, because it has 8 elements</li>
+        <li data-why="Having 8 elements is not enough. A cyclic group needs one element of order 8, and the largest order is only 4.">cyclic, because it has exactly 8 elements</li>
         <li data-why="Abelian groups need not be cyclic. This group is abelian, but no element has order 8.">cyclic, because it is abelian</li>
       </ul>
       <ol class="ladder"><li>A cyclic group of order 8 has a generator of order 8.</li><li>Is there an element of order 8?</li></ol>
@@ -696,7 +696,7 @@
       <p class="qtext">Why is every cyclic group abelian?</p>
       <ul class="options">
         <li data-correct>Any two elements are powers {m:g^i} and {m:g^j}, and {m:g^i g^j=g^(i+j)=g^j g^i}</li>
-        <li data-why="Every group has an identity, but groups with an identity need not be abelian, so this is not the reason.">Every group has an identity and an inverse for each element</li>
+        <li data-why="Every group has an identity, but groups with an identity need not be abelian, so this is not the reason.">Every group has an identity and an inverse for each element, whatever its order</li>
         <li data-why="A cyclic group of any order is abelian, so the reason is not the order of the group.">A cyclic group can only have a small number of elements</li>
       </ul>
       <ol class="ladder"><li>Write two elements of a cyclic group as powers of the generator.</li><li>{m:i+j=j+i} for numbers.</li></ol>
@@ -709,6 +709,7 @@
     <h2>6. Symmetries and matrices</h2>
     <p>Groups also come from turning and reflecting shapes. A <b>symmetry</b> of a shape is a turn or a reflection that leaves the shape looking the same. Combining two symmetries (do one, then the other) gives another symmetry, so closure holds. Doing nothing is the identity, and every turn or reflection can be undone, so inverses exist.</p>
     <p>An equilateral triangle has six symmetries. Let {m:r} be the turn by 120 degrees, and let {m:s} be a reflection in a line through a corner. In a product, {m:xy} means do {m:y} first, then {m:x}. Then {m:r^3=e} and {m:s^2=e}, and turning and reflecting in the other order gives {m:rs=sr^2}. The six symmetries are {m:e}, {m:r}, {m:r^2}, {m:s}, {m:sr} and {m:sr^2}. Here is the table.</p>
+    <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the symmetries of a triangle">
     <table class="key-table">
       <caption>The symmetries of an equilateral triangle</caption>
       <thead><tr><th scope="col">&nbsp;</th><th scope="col">{m:e}</th><th scope="col">{m:r}</th><th scope="col">{m:r^2}</th><th scope="col">{m:s}</th><th scope="col">{m:sr}</th><th scope="col">{m:sr^2}</th></tr></thead>
@@ -721,6 +722,7 @@
         <tr><th scope="row">{m:sr^2}</th><td>{m:sr^2}</td><td>{m:s}</td><td>{m:sr}</td><td>{m:r}</td><td>{m:r^2}</td><td>{m:e}</td></tr>
       </tbody>
     </table>
+    </div>
     <p>Matrices give groups too. You can multiply matrices, and matrix multiplication is associative. For a set of matrices to be a group under multiplication, check closure by multiplying, take the identity matrix {m:I}, and check each matrix has a partner whose product is {m:I}.</p>
     <div class="key">
       <p><b>Key idea:</b> the symmetries of a shape form a group, with &ldquo;do one then the other&rdquo; as the operation. A group of symmetries or matrices is read like any other: find orders by taking powers, and the group is abelian only if every product can be swapped.</p>
@@ -783,13 +785,13 @@
       <ul class="wrong">
         <li data-if="1">Only the identity matrix has order 1, and {m:Z != I}. {m:Z^2=I}, so the order is 2.</li>
       </ul>
-      <div class="solution"><p>{m:Z^2=mat(0*0+(-1)*(-1), 0*(-1)+(-1)*0; -1*0+0*(-1), -1*(-1)+0*0)=mat(1, 0; 0, 1)=I}. So {m:Z} has order 2.</p></div>
+      <div class="solution"><p>{m:Z^2=Z Z=mat(1, 0; 0, 1)=I}, because the top-left entry is {m:0*0+(-1)*(-1)=1}, and the entries off the diagonal are {m:0*(-1)+(-1)*0=0}. So {m:Z} has order 2.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">In the group of symmetries of the triangle (the table in this lesson), how many of the six elements have order 2? Type only the number.</p>
       <ol class="ladder"><li>An element has order 2 when its square is {m:e}. Look at the diagonal of the table.</li><li>The diagonal entries are the squares of the elements.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You counted only {m:s}. The diagonal also has {m:e} for {m:sr} and for {m:sr^2}.</li>
+        <li data-if="1">You counted only {m:s}, which gives 1. The diagonal also has {m:e} for {m:sr} and for {m:sr^2}.</li>
         <li data-if="2">That is the number of elements of order 3, {m:r} and {m:r^2}. The elements of order 2 are {m:s}, {m:sr} and {m:sr^2}.</li>
       </ul>
       <div class="solution"><p>The diagonal reads {m:e}, {m:r^2}, {m:r}, {m:e}, {m:e}, {m:e}. The squares equal {m:e} for {m:e}, {m:s}, {m:sr} and {m:sr^2}. The identity has order 1, so three elements, {m:s}, {m:sr} and {m:sr^2}, have order 2.</p></div>
@@ -806,8 +808,8 @@
       <p class="qtext">How can you tell from the table that the triangle group is not abelian?</p>
       <ul class="options">
         <li data-correct>The table is not symmetric: row {m:r}, column {m:s} is {m:sr^2}, but row {m:s}, column {m:r} is {m:sr}</li>
-        <li data-why="Then it would not be a group table at all. In this table each element appears once in each row.">Some element appears twice in a row</li>
-        <li data-why="e appears exactly once in every row and in every column. Non-abelian is about the order of a product.">The identity appears more than once</li>
+        <li data-why="Then it would not be a group table at all. In this table each element appears once in each row.">Some element appears twice in the same row, which is what shows a group is not abelian</li>
+        <li data-why="e appears exactly once in every row and in every column. Non-abelian is about the order of a product.">The identity appears more than once in the same row, which is what shows a group is not abelian</li>
       </ul>
       <ol class="ladder"><li>Abelian means the same answer when the two elements are swapped.</li><li>Compare row {m:r}, column {m:s} with row {m:s}, column {m:r}.</li></ol>
       <div class="solution"><p>{m:rs=sr^2} and {m:sr} are different elements, so {m:rs != sr}. A table of an abelian group is symmetric, and this one is not.</p></div>
@@ -1022,7 +1024,7 @@
       <p class="qtext">The numbers 1, 2, &hellip;, {m:n-1} form a group of order 12 under multiplication modulo {m:n}. Find {m:n}. Type only the number.</p>
       <ol class="ladder"><li>The group has {m:n-1} elements.</li><li>{m:n-1=12}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">That is the number of elements, {m:n-1}. The modulus {m:n} is one more.</li>
+        <li data-if="12">That is 12, the number of elements, {m:n-1}. The modulus {m:n} is one more.</li>
       </ul>
       <div class="solution"><p>{m:n-1=12}, so {m:n=13}. The number 13 is prime, so this is a group.</p></div>
     </div>
@@ -1050,7 +1052,7 @@
       </ul>
       <div class="solution"><p>The elements with {m:5a=0} are 0, 3, 6, 9 and 12. Leaving out the identity 0 gives 4 elements of order 5.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
+    <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">The numbers below 22 that have no common factor with 22 other than 1 form a group under multiplication modulo 22. How many elements does this group have? Type only the number.</p>
       <ol class="ladder"><li>List the numbers from 1 to 21 that have no common factor with 22.</li><li>22 is {m:2*11}. Leave out the even numbers and 11.</li></ol>
       <ul class="wrong">
@@ -1080,8 +1082,8 @@
       <p class="qtext"><b>Ana says:</b> &ldquo;The set &lbrace;1, 2, 3, 4, 5&rbrace; is a group under multiplication modulo 6, because every product I tried was less than 6.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>{m:2*3=6=0}, which is not in the set, so it is not closed</li>
-        <li data-why="Every group has an identity, and here the identity is 1, which is in the set. Closure is the rule that fails.">There is no identity in the set</li>
-        <li data-why="Associativity holds for multiplication, modulo 6 as well. The failure is of closure.">Multiplication modulo 6 is not associative</li>
+        <li data-why="Every group has an identity, and here the identity is 1, which is in the set. Closure is the rule that fails.">There is no identity in the set, so it cannot be a group</li>
+        <li data-why="Associativity holds for multiplication, modulo 6 as well. The failure is of closure.">Multiplication modulo 6 is not associative, so the set cannot be a group</li>
       </ul>
       <ol class="ladder"><li>Try some products of numbers that share a factor with 6.</li><li>What is {m:2*3} modulo 6?</li></ol>
       <div class="solution"><p>{m:2*3=6}, which leaves remainder 0, and 0 is not in the set. Closure fails, so it is not a group. The numbers 1 and 5 alone do form a group.</p></div>
@@ -1090,8 +1092,8 @@
       <p class="qtext"><b>Ben says:</b> &ldquo;In the group of addition modulo 8, the inverse of 3 is {m:-3}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The elements are 0 to 7, so use {m:8-3=5}, and {m:3+5=0}</li>
-        <li data-why="The identity of addition modulo 8 is 0, and 3 + 3 = 6, which is not 0. So 3 is not its own inverse.">The inverse of 3 is 3</li>
-        <li data-why="1/3 is not an element of this group, which has only whole numbers from 0 to 7. The operation is addition, so the inverse adds to 0.">The inverse of 3 is {m:frac(1, 3)}</li>
+        <li data-why="The identity of addition modulo 8 is 0, and 3 + 3 = 6, which is not 0. So 3 is not its own inverse.">The inverse of 3 is 3, since 3 is its own inverse in this group</li>
+        <li data-why="1/3 is not an element of this group, which has only whole numbers from 0 to 7. The operation is addition, so the inverse adds to 0.">The inverse of 3 is {m:frac(1, 3)}, because it is the reciprocal of 3</li>
       </ul>
       <ol class="ladder"><li>Which numbers are in the group?</li><li>Find the element that adds to 3 to leave remainder 0 on dividing by 8.</li></ol>
       <div class="solution"><p>The group is &lbrace;0, 1, &hellip;, 7&rbrace;. The inverse of 3 is 5, since {m:3+5=8=0~"(mod 8)"}. The number {m:-3} is the same as 5 modulo 8, but 5 is the element to write.</p></div>
@@ -1100,7 +1102,7 @@
       <p class="qtext"><b>Cara says:</b> &ldquo;{m:(ab)^(-1)=a^(-1)b^(-1)}, because the inverse of a product is the product of the inverses.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The order reverses: {m:(ab)^(-1)=b^(-1)a^(-1)}, and the two can differ</li>
-        <li data-why="The inverse of a product is found by combining the inverses, so there is no need for a sum. The mistake is in the order.">The inverse of a product is a sum of inverses</li>
+        <li data-why="The inverse of a product is found by combining the inverses, so there is no need for a sum. The mistake is in the order.">The inverse of a product is a sum of the inverses, not a product of them</li>
         <li data-why="This is true in an abelian group, but it is not true in general, so it cannot be used for every group.">Nothing is wrong: it is true in every group</li>
       </ul>
       <ol class="ladder"><li>Multiply {m:ab} by {m:a^(-1)b^(-1)}. Do the middle elements cancel?</li><li>You get {m:a b a^(-1)b^(-1)}. Is {m:b a^(-1)} the identity?</li></ol>
@@ -1109,8 +1111,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> &ldquo;Every group with 4 elements is cyclic, because addition modulo 4 is cyclic.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>One example does not cover every group: &lbrace;1, 3, 5, 7&rbrace; modulo 8 has order 4 and is not cyclic</li>
-        <li data-why="Addition modulo 4 is cyclic, with generator 1. The mistake is in the claim that every group of order 4 is the same.">Addition modulo 4 is not cyclic</li>
+        <li data-correct>One example is not enough: &lbrace;1, 3, 5, 7&rbrace; modulo 8 has 4 elements and is not cyclic</li>
+        <li data-why="Addition modulo 4 is cyclic, with generator 1. The mistake is in the claim that every group of order 4 is the same.">Addition modulo 4 is not cyclic, because no element of it has order 4, so the claim cannot rest on it</li>
         <li data-why="The generator 1 has order 4, which is the order of the group, so that part is fine.">The element 1 does not have order 4</li>
       </ul>
       <ol class="ladder"><li>One example cannot prove a claim about every group.</li><li>Look for a group of order 4 in which every element squares to the identity.</li></ol>
@@ -1120,7 +1122,7 @@
       <p class="qtext"><b>Eve says:</b> &ldquo;In the group of multiplication modulo 7, the identity is 0, because 0 is the identity for addition.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>For multiplication the identity is 1, and 0 is not even in the group</li>
-        <li data-why="The identity of multiplication is the number that leaves other numbers unchanged when multiplied, and that is 1, not 7.">The identity is 7</li>
+        <li data-why="The identity of multiplication is the number that leaves other numbers unchanged when multiplied, and that is 1, not 7.">The identity is 7, because 7 is the number the group is taken modulo, so it is 0</li>
         <li data-why="0 times any number is 0, so it cannot be the identity. The identity is 1.">Nothing is wrong: 0 works for every operation</li>
       </ul>
       <ol class="ladder"><li>The identity leaves every element unchanged. What is {m:5*0}?</li><li>What number leaves 5 unchanged when you multiply?</li></ol>
@@ -1129,8 +1131,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Faye says:</b> &ldquo;In the group of addition modulo 8, the order of 6 is 6, because 6 is the number.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The order is the number of copies to reach 0: 6, 4, 2, 0 is 4 copies, so the order is 4</li>
-        <li data-why="Two copies give 6+6=12=4, which is not 0. Count the copies until you get the identity 0.">The order is 2</li>
+        <li data-correct>The order is the number of copies that reach 0: 6, 4, 2, 0, so it is 4</li>
+        <li data-why="Two copies give 6+6=12=4, which is not 0. Count the copies until you get the identity 0.">The order is 2, because two copies of 6 give 12 and the group has 8 elements</li>
         <li data-why="8 is the order of the group. The order of the element 6 is the number of copies that add to 0, and that comes earlier.">The order is 8</li>
       </ul>
       <ol class="ladder"><li>Add copies of 6, reducing modulo 8.</li><li>6, then {m:6+6=12=4}.</li></ol>
@@ -1172,7 +1174,7 @@
       <p class="qtext">In the group &lbrace;1, 2, &hellip;, 12&rbrace; under multiplication modulo 13, find the order of 3. Type only the number.</p>
       <ol class="ladder"><li>Take powers of 3 modulo 13 until you reach 1.</li><li>{m:3^2=9}, {m:3^3=27}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">That is the order of the whole group. The powers of 3 reach 1 earlier: 3, 9, 1.</li>
+        <li data-if="12">That is 12, the order of the whole group. The powers of 3 reach 1 earlier: 3, 9, 1.</li>
       </ul>
       <div class="solution"><p>{m:3^2=9} and {m:3^3=27=2*13+1=1}. So 3 has order 3.</p></div>
     </div>
@@ -1180,7 +1182,7 @@
       <p class="qtext">The group &lbrace;1, 2, &hellip;, 12&rbrace; under multiplication modulo 13 is cyclic, and 2 is a generator. How many generators does it have? Type only the number.</p>
       <ol class="ladder"><li>Every element is a power {m:2^k}, with {m:k} from 1 to 12. The powers of 2 are 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1.</li><li>The power {m:2^k} has order 12 when {m:k} has no common factor with 12 other than 1.</li></ol>
       <ul class="wrong">
-        <li data-if="12">Not every element is a generator. For example 12 has order 2, since {m:12*12=144=11*13+1}.</li>
+        <li data-if="12">The answer 12 would mean every element is a generator. But, for example, 12 has order 2, since {m:12*12=144=11*13+1}.</li>
       </ul>
       <div class="solution"><p>{m:2^k} is a generator when {m:k} is 1, 5, 7 or 11. These give {m:2^1=2}, {m:2^5=6}, {m:2^7=11} and {m:2^11=7}. So there are 4 generators: 2, 6, 7 and 11.</p></div>
     </div>
@@ -1196,7 +1198,7 @@
       <p class="qtext">How many generators does the group of addition modulo 15 have? Type only the number.</p>
       <ol class="ladder"><li>The generators are the numbers from 1 to 14 with no common factor with 15 other than 1.</li><li>Leave out the multiples of 3 and of 5.</li></ol>
       <ul class="wrong">
-        <li data-if="14">That is every non-zero element. The multiples of 3 and of 5 share a factor with 15 and are not generators.</li>
+        <li data-if="14">That is 14, every non-zero element. The multiples of 3 and of 5 share a factor with 15 and are not generators.</li>
       </ul>
       <div class="solution"><p>The numbers are 1, 2, 4, 7, 8, 11, 13 and 14, so there are 8 generators.</p></div>
     </div>
@@ -1245,7 +1247,7 @@
       <p class="qtext"><b>(c)</b> [2 marks] Which statement shows that the group is cyclic?</p>
       <ul class="options">
         <li data-correct>The element 3 has order 6, the same as the number of elements</li>
-        <li data-why="Every group has an identity, so this does not show a group is cyclic.">The group has an identity</li>
+        <li data-why="Every group has an identity, so this does not show a group is cyclic.">The group has an identity, and every element has an inverse in it</li>
         <li data-why="A group can be abelian and not cyclic. A cyclic group needs an element whose order equals the order of the group.">The group is abelian</li>
       </ul>
       <ol class="ladder"><li>A cyclic group has a generator.</li><li>A generator has order equal to the order of the group.</li></ol>
@@ -1266,7 +1268,7 @@
       </div>
     </div>
     <div class="q" data-answers="13" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(e)</b> [3 marks] Solve {m:9x=5} in this group. Type only the number.</p>
+      <p class="qtext"><b>(e)</b> [3 marks] Solve {m:9x=5} in this group, which uses multiplication modulo 14. Type only the number.</p>
       <ol class="ladder"><li>Find the inverse of 9.</li><li>{m:9*11=99=7*14+1}, so the inverse of 9 is 11.</li></ol>
       <ul class="wrong">
         <li data-if="11">That is the inverse of 9, not the solution. Multiply it by 5: {m:11*5=55=3*14+13}.</li>
@@ -1282,7 +1284,7 @@
       <p class="qtext"><b>(a)</b> [2 marks] Find the order of 12. Type only the number.</p>
       <ol class="ladder"><li>Add copies of 12 and reduce modulo 18 until you reach 0.</li><li>{m:12+12=24=6}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">Two copies give {m:12+12=24=6}, not 0. A third copy gives {m:6+12=18=0}, so the order is 3.</li>
+        <li data-if="2">You stopped at 2 copies. Two copies give {m:12+12=24=6}, not 0. A third copy gives {m:6+12=18=0}, so the order is 3.</li>
       </ul>
       <div class="solution">
         <p>12, {m:12+12=24=6}, {m:6+12=18=0}. Three copies, so the order is 3.</p>
@@ -1377,7 +1379,7 @@
       <p class="qtext"><b>(e)</b> [1 mark] The inverse of {m:P} is {m:P^k}, where {m:k} is 1 or 2. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>Which power of {m:P} multiplies {m:P} to give {m:P^3=I}?</li><li>{m:P*P^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">{m:P P=P^2}, which is not {m:I}. The inverse is the power that makes {m:P^3}, so {m:k=2}.</li>
+        <li data-if="1">With {m:k=1}, {m:P P=P^2}, which is not {m:I}. The inverse is the power that makes {m:P^3}, so {m:k=2}.</li>
       </ul>
       <div class="solution">
         <p>{m:P P^2=P^3=I}, so {m:P^(-1)=P^2} and {m:k=2}.</p>
@@ -1388,7 +1390,7 @@
       <p class="qtext"><b>(f)</b> [2 marks] Is the group abelian? Choose the statement with the right reason.</p>
       <ul class="options">
         <li data-correct>Yes: {m:P^i P^j=P^(i+j)=P^j P^i} for any two elements</li>
-        <li data-why="Having an identity does not make a group abelian. The reason must be about swapping the order of any two elements.">Yes: it has an identity matrix</li>
+        <li data-why="Having an identity does not make a group abelian. The reason must be about swapping the order of any two elements.">Yes: it has an identity matrix, and every group has one</li>
         <li data-why="Matrix multiplication is not commutative in general, but here every element is a power of P, and powers of one matrix can be swapped.">No: matrices do not commute</li>
       </ul>
       <ol class="ladder"><li>Every element is a power of {m:P}.</li><li>Combine two powers of {m:P}.</li></ol>
@@ -1411,7 +1413,7 @@
       <p class="qtext"><b>(b)</b> [2 marks] For the group &lbrace;1, 3, 5, 7&rbrace; under multiplication modulo 8, how many elements {m:x} satisfy {m:x^2=1}? Type only the number.</p>
       <ol class="ladder"><li>Square each of 1, 3, 5 and 7, and reduce modulo 8.</li><li>{m:3^2=9}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You left out the identity. {m:1^2=1} too, so all four elements square to 1.</li>
+        <li data-if="3">That is 3, which leaves out the identity. {m:1^2=1} too, so all four elements square to 1.</li>
       </ul>
       <div class="solution">
         <p>{m:1^2=1}, {m:3^2=9=1}, {m:5^2=25=1}, {m:7^2=49=1}, all modulo 8. All 4 elements.</p>
@@ -1430,7 +1432,7 @@
       <p class="qtext"><b>(d)</b> [1 mark] How many elements of this group have order exactly 2? Type only the number.</p>
       <ol class="ladder"><li>The identity has order 1.</li><li>Every other element squares to 1.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That counts the identity 1, which has order 1, not 2. The elements of order 2 are 3, 5 and 7.</li>
+        <li data-if="4">That is 4, which counts the identity 1. The identity has order 1, not 2. The elements of order 2 are 3, 5 and 7.</li>
       </ul>
       <div class="solution">
         <p>The elements 3, 5 and 7 each have order 2. The element 1 has order 1. So 3 elements.</p>
