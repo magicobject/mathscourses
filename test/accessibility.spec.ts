@@ -44,7 +44,7 @@ for (const sitePage of [SELF_PACED_PAGE, { path: '/introduction.html' }]) {
   });
 }
 
-test('the Introduction page offers a pill to the self-paced learning page, which shows its photo and credit from this site', async ({ page }) => {
+test('the Introduction page links to the self-paced learning page, which shows its photo and credit from this site', async ({ page }) => {
   await page.goto('/introduction.html');
   await page.getByRole('link', { name: 'Self-paced learning' }).click();
   await expect(page).toHaveURL(/\/self-paced-learning\.html$/);
