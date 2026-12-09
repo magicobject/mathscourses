@@ -167,7 +167,7 @@ test('the typed answer of every number question equals what the question asks fo
     'How many elements does this group have': () => unitsMod(13).length,
     // lesson 3
     'entries does its Cayley table have': () => 9 * 9,
-    'find the entry in row 4, column 5': () => (4 * 5) % 7,
+    'find the entry in row 6, column 7': () => (6 * 7) % 11,
     // lesson 4
     'In the group of addition modulo 14, find the order of 6': () => orderOf(6, 0, addition(14)),
     'find the order of 5. Type only the number': () => orderOf(5, 1, multiplication(11)),
@@ -214,8 +214,8 @@ test('the typed answer of every number question equals what the question asks fo
     'There is exactly one element of order 2': () => { const found = range(1, 17).filter((a) => orderOf(a, 0, addition(18)) === 2); assert.equal(found.length, 1); return found[0]; },
     '[1 mark] State the order of {m:P}': () => matOrder(namedMatrix(SOURCE, 'P')),
     'The inverse of {m:P} is {m:P^k}': () => { const P = namedMatrix(SOURCE, 'P'); return [1, 2].filter((k) => matSame(matMul(P, matPower(P, k)), IDENTITY2))[0]; },
-    'how many elements {m:x} satisfy {m:x^2=1}': () => [1, 3, 5, 7].filter((x) => (x * x) % 8 === 1).length,
-    'How many elements of this group have order exactly 2': () => [1, 3, 5, 7].filter((x) => orderOf(x, 1, multiplication(8)) === 2).length,
+    'how many elements {m:x} satisfy {m:x^2=1}': () => [1, 5, 7, 11].filter((x) => (x * x) % 12 === 1).length,
+    'How many elements of this group have order exactly 2': () => [1, 5, 7, 11].filter((x) => orderOf(x, 1, multiplication(12)) === 2).length,
   };
   const checked = new Set();
   for (const [fragment, compute] of Object.entries(answers)) {
@@ -294,9 +294,10 @@ test('the options of the multiple-choice questions about sets, rows and orders a
   assert.match(correct('has order 8, and its largest element order is 4'), /^not cyclic/);
   // subtraction is not associative, positive integers have no inverses
   assert.notEqual((5 - 3) - 1, 5 - (3 - 1));
-  assert.match(correct('Which of these is a group?'), /^The integers under addition$/);
-  // odd numbers under addition are not closed; 1 + 1 = 2; the even integers are the answer
-  assert.match(correct('Which of these is a group under addition?'), /^The even integers$/);
+  assert.match(correct('Which of these is a group?'), /^The integers under ordinary addition$/);
+  // odd numbers under addition are not closed; 1 + 1 = 2; the multiples of 5 are closed, contain 0 and are negated within the set
+  assert.match(correct('Which of these is a group under addition?'), /^The multiples of 5$/);
+  assert.ok([-10, -5, 0, 5, 15].every((a) => [-10, -5, 0, 5, 15].every((b) => (a + b) % 5 === 0)) && -(-15) % 5 === 0);
   // a has order 4, so a^3 is the inverse
   assert.equal(correct('The element {m:a} has order 4. Which element is the inverse of {m:a}?'), '{m:a^3}');
   // exam question 1: the group of order 6 is cyclic because 3 has order 6
@@ -307,14 +308,17 @@ test('the options of the multiple-choice questions about sets, rows and orders a
   assert.match(correct('Is the group abelian?'), /^Yes/);
   // spot the mistake: closure fails in Ana's set, the numbers given are right
   assert.equal((2 * 3) % 6, 0);
-  assert.ok(!isGroup([1, 2, 3, 4, 5], multiplication(6)));
+  assert.equal((3 * 3) % 9, 0);
+  assert.ok(!isGroup(range(1, 8), multiplication(9)));
+  assert.ok(isGroup([1, 2, 4, 5, 7, 8], multiplication(9)));
   assert.ok(isGroup([1, 5], multiplication(6)));
   // Ben: the inverse of 3 in addition modulo 8 is 5
   assert.equal(inverseOf(3, range(0, 7), addition(8), 0), 5);
   // Dev: addition modulo 4 is cyclic and 1, 3, 5, 7 modulo 8 is not
   assert.equal(orderOf(1, 0, addition(4)), 4);
-  assert.ok(isGroup([1, 3, 5, 7], multiplication(8)));
-  assert.ok([1, 3, 5, 7].every((a) => orderOf(a, 1, multiplication(8)) <= 2));
+  assert.ok(isGroup([1, 5, 7, 11], multiplication(12)));
+  assert.ok([1, 5, 7, 11].every((a) => orderOf(a, 1, multiplication(12)) <= 2), 'every element squares to 1, so none has order 4');
+  assert.deepEqual([1, 5, 7, 11].filter((a) => orderOf(a, 1, multiplication(12)) === 2), [5, 7, 11]);
   // Eve: 5 times 0 is 0, times 1 is 5
   assert.equal(5 * 0, 0);
   assert.equal(5 * 1, 5);
@@ -547,7 +551,7 @@ test('the numbers named in the wrong-answer messages are what the slips produce'
   // sums not reduced, products not reduced
   assert.deepEqual(wrongsOf('work out {m:7+5}'), [String(7 + 5)]);
   assert.deepEqual(wrongsOf('Work out {m:4*7} modulo 9'), [String(4 * 7)]);
-  assert.deepEqual(wrongsOf('find the entry in row 4, column 5'), ['20', '9']);
+  assert.deepEqual(wrongsOf('find the entry in row 6, column 7'), [String(6 * 7), String(6 + 7)]);
   assert.deepEqual(wrongsOf('work out {m:5+6}'), ['11']);
   // an inverse given for the integers, where the group has elements 0 up to n - 1
   assert.equal(mod(-2, 9), 7);
@@ -677,6 +681,32 @@ test('in every multiple-choice question the options differ, and the right one is
     if (right.length > longestOther) problems.push(`${plainOf(question.text).slice(0, 50)}: the right option (${right.length}) is the longest (${longestOther})`);
   }
   assert.deepEqual(problems, []);
+});
+
+test('the right option is the strict shortest in at most one multiple-choice question in five', () => {
+  const choices = QUESTIONS.filter((candidate) => candidate.type === 'mc');
+  const shortestCount = choices.filter((question) => {
+    const lengthOf = (html) => plainOf(html).trim().length;
+    const right = lengthOf(/<li data-correct>([\s\S]*?)<\/li>/.exec(question.block)[1]);
+    const others = [...question.block.matchAll(/<li data-why="[^"]*">([\s\S]*?)<\/li>/g)].map((found) => lengthOf(found[1]));
+    return others.every((length) => right < length);
+  }).length;
+  assert.ok(shortestCount <= choices.length * 0.2, `${shortestCount} of ${choices.length} have the right option strictly shortest`);
+});
+
+test('no check question names a set and modulus that a worked example already uses', () => {
+  const signature = (html) => {
+    const found = /&lbrace;([^&]*)&rbrace;[^.&]*?modulo (\d+)/.exec(html);
+    return found ? `${found[1].replace(/\s+/g, '')} mod ${found[2]}` : null;
+  };
+  const workedSignatures = new Map();
+  for (const found of SOURCE.matchAll(/<div class="worked[^"]*">([\s\S]*?)<\/p>/g)) {
+    const key = signature(found[1]);
+    if (key) workedSignatures.set(key, plainOf(found[1]).slice(0, 40));
+  }
+  assert.ok(workedSignatures.size >= 4, `${workedSignatures.size} worked examples name a set`);
+  const clashes = QUESTIONS.map((question) => [signature(question.text), question.text]).filter(([key]) => key && workedSignatures.has(key)).map(([key, text]) => `${key}: ${plainOf(text).slice(0, 50)}`);
+  assert.deepEqual(clashes, []);
 });
 
 test('no maths shorthand and no ">" sits inside a data-why or a data-if, and divs are balanced', () => {

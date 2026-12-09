@@ -75,11 +75,11 @@ test.describe('the Groups page marks answers as it promises', () => {
   });
 
   test('a typed number marks right, and a slip gets a message that states the value', async ({ page }) => {
-    const q = page.locator('.q[data-answers="6"]', { hasText: 'row 4, column 5' });
-    await q.getByLabel('Your answer').fill('20');
+    const q = page.locator('.q[data-answers="9"]', { hasText: 'row 6, column 7' });
+    await q.getByLabel('Your answer').fill('42');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q.locator('.q-feedback')).toContainText('before taking the remainder');
-    await q.getByLabel('Your answer').fill('6');
+    await q.getByLabel('Your answer').fill('9');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).toHaveClass(/q-correct/);
   });
