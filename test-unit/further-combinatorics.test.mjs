@@ -198,7 +198,7 @@ const CHECKS = [
   { starts: 'circular table in 720 ways', compute: () => range(2, 8).filter((people) => ringsOf(people).length === 720).join(), slips: { 6: 6 } },
   { starts: 'A team of 3 can be chosen from', compute: () => range(3, 20).filter((people) => countWhere(combinations(range(1, people), 3)) === 120).join(), slips: { 5: 5 } },
   { starts: 'sharing', compute: () => range(0, 20).filter((sweets) => sharingsAnyNumber(sweets, 3) === 36).join(), slips: { 9: 9 } },
-  { starts: 'Choosing 2 items from', compute: () => range(3, 30).filter((people) => countWhere(combinations(range(1, people), 2)) === countWhere(combinations(range(1, people), 3))).join(), slips: { 6: 2 * 3 } },
+  { starts: 'Choosing 3 items from', compute: () => range(4, 30).filter((people) => countWhere(combinations(range(1, people), 3)) === countWhere(combinations(range(1, people), 4))).join(), slips: { 12: 3 * 4 } },
   // mixed review
   { starts: 'COMMITTEE', compute: () => countWhere(distinctWords([...'COMMITTEE'])), slips: { 181440: factorial(9) / 2, 362880: factorial(9) } },
   { starts: 'A committee of 3 is chosen at random from 8 people', compute: () => new Fraction(BigInt(countWhere(combinations(range(1, 8), 3), (group) => group.includes(1) && group.includes(2))), BigInt(countWhere(combinations(range(1, 8), 3)))), slips: { 6: 6 } },
@@ -607,9 +607,15 @@ test('no typed question repeats another typed question: the same answer reached 
   // an answer may be reused (counts coincide), but never inside one set of questions, and never by the same method (the same first words)
   const methods = typed.map((question, index) => `${answers[index]} ${readableText(question).slice(0, 30)}`);
   assert.equal(new Set(methods).size, methods.length);
-  // against the prerequisite page: no question there has the same maths and the same answer (the question-maths test above covers the maths)
-  const answersOf = (html) => [...html.matchAll(/<p class="qtext">([\s\S]*?)<\/p>[\s\S]*?(?=<div class="q"|$)/g)].length;
-  assert.ok(answersOf(SOURCE) > 50);
+  // against the prerequisite page: none of its typed questions has the same answer set AND the same slip set as a typed question here
+  const typedSignatures = (html) => html.split(/(?=<div class="q")/).filter((block) => block.startsWith('<div class="q"') && /^<div class="q"[^>]*data-answers="/.test(block)).map((block) => {
+    const answerSet = /data-answers="([^"]*)"/.exec(block)[1].split(';').map((entry) => entry.trim()).sort().join('|');
+    const slipSet = [...block.matchAll(/<li data-if="([^"]*)">/g)].flatMap((found) => found[1].split(';').map((entry) => entry.trim())).sort().join('|');
+    return `${answerSet} / ${slipSet}`;
+  });
+  const prerequisiteSignatures = new Set(typedSignatures(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'binomial-positive.html'), 'utf8')));
+  assert.ok(prerequisiteSignatures.size > 5, 'the prerequisite page has typed questions');
+  assert.deepEqual(typedSignatures(SOURCE).filter((signature) => prerequisiteSignatures.has(signature)), [], 'no typed question repeats a typed question of the prerequisite page');
 });
 
 test('no check question repeats the numbers of a worked example, a warm-up or another check question', () => {
