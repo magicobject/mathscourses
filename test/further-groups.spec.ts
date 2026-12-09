@@ -65,9 +65,8 @@ test.describe('the Groups page marks answers as it promises', () => {
 
   test('a multiple-choice question about a group shows a reason for a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Which of these is a group under multiplication modulo 9?' });
-    await q.locator('button[data-letter="A"]').click();
-    const first = await q.locator('.q-feedback').innerText();
-    expect(first.length).toBeGreaterThan(10);
+    await q.getByRole('button', { name: /0, 1, 2, 4/ }).click();
+    await expect(q.locator('.q-feedback')).toContainText('0 has no inverse');
     for (const letter of ['A', 'B', 'C']) {
       await q.locator(`button[data-letter="${letter}"]`).click();
       if (await q.evaluate((node) => node.classList.contains('q-correct'))) break;

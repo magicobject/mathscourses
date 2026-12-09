@@ -735,13 +735,13 @@
     <div class="worked">
       <h3>Worked example: a rotation matrix</h3>
       <p>{m:R=mat(0, -1; 1, 0)} turns the plane through a quarter turn. Find {m:R^2}, {m:R^3} and {m:R^4}, and the order of {m:R}.</p>
-      <ol class="steps"><li>{m:R^2=mat(0*0+(-1)*1, 0*(-1)+(-1)*0; 1*0+0*1, 1*(-1)+0*0)=mat(-1, 0; 0, -1)}.</li><li>{m:R^3=R^2 R=mat(-1*0+0*1, -1*(-1)+0*0; 0*0+(-1)*1, 0*(-1)+(-1)*0)=mat(0, 1; -1, 0)}.</li><li>{m:R^4=R^3 R=mat(0*0+1*1, 0*(-1)+1*0; -1*0+0*1, -1*(-1)+0*0)=mat(1, 0; 0, 1)=I}.</li></ol>
+      <ol class="steps"><li>{m:R^2=R R=mat(-1, 0; 0, -1)}, from entries such as {m:0*0+(-1)*1=-1}.</li><li>{m:R^3=R^2 R=mat(0, 1; -1, 0)}, from entries such as {m:(-1)*(-1)+0*0=1}.</li><li>{m:R^4=R^3 R=mat(1, 0; 0, 1)=I}, from entries such as {m:0*0+1*1=1}.</li></ol>
       <p>The first power equal to the identity is {m:R^4}, so {m:R} has order 4. The set &lbrace;{m:I}, {m:R}, {m:R^2}, {m:R^3}&rbrace; is a cyclic group of order 4, with generator {m:R}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a matrix of order 2</h3>
       <p>{m:N=mat(0, 1; 1, 0)}. Show that {m:I} and {m:N} form a group under multiplication.</p>
-      <ol class="steps"><li>{m:N^2=mat(0*0+1*1, 0*1+1*0; 1*0+0*1, 1*1+0*0)=mat(1, 0; 0, 1)=I}.</li><li>So the products are {m:I I=I}, {m:I N=N I=N} and {m:N N=I}. The set is closed, the identity is {m:I}, and {m:N} is its own inverse.</li></ol>
+      <ol class="steps"><li>{m:N^2=N N=mat(1, 0; 0, 1)=I}, from entries such as {m:0*0+1*1=1}.</li><li>So the products are {m:I I=I}, {m:I N=N I=N} and {m:N N=I}. The set is closed, the identity is {m:I}, and {m:N} is its own inverse.</li></ol>
       <p>It is a group of order 2.</p>
     </div>
     <div class="worked faded">

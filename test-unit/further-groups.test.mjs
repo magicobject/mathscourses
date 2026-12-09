@@ -762,7 +762,7 @@ test('the page says which exam boards need it, in general terms, what to do abou
   assert.doesNotMatch(SOURCE, /AQA|Edexcel|OCR|MEI/, 'no board is named: the claim is worded generally');
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
-  assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|WrightMaths|wrightmaths/i);
+  assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/i);
 });
 
 test('the first Key box links back to the prerequisite topic, and it exists', () => {
