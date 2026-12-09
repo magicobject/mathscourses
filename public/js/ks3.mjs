@@ -4,7 +4,7 @@
 // words (aria-live). Without JavaScript the markup's own <p> is shown instead. Nothing is stored or sent anywhere.
 // Tools: number-line (negatives and decimals), algebra-tiles (balance an equation), graph-plotter (y = mx + c).
 
-import { make, num, button, live, svg, initFolds, initStartFocus } from './ks-ui.mjs?m=1';
+import { make, num, button, live, svg, initFolds, initStartFocus } from './ks-ui.mjs';
 
 const MINUS = '\u2212';
 const round = (v, places = 6) => Math.round(v * 10 ** places) / 10 ** places;

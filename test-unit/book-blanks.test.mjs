@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { markBlanks, distinctGroups } from '../public/js/book-blanks.mjs?m=39';
+import { markBlanks, distinctGroups } from '../public/js/book-blanks.mjs';
 
 test('markBlanks: right, wrong and empty gaps are told apart', () => {
   const r = markBlanks(['11', '12', ''], [['11'], ['10'], ['5']]);

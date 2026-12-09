@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { normalize, stem, searchIndex } from '../public/js/book-search.mjs?m=1';
+import { normalize, stem, searchIndex } from '../public/js/book-search.mjs';
 import { extractHeadings, stripAnswerBlocks, buildSearchIndex } from '../scripts/book-search-lib.mjs';
 
 const entries = [
@@ -183,7 +183,7 @@ test('the built index has no HTML entities, no one-letter headings, no meta sect
 
 // ---------- round 6: numbers, symbols, everyday words ----------
 
-import { cleanQuery, emptyAdvice } from '../public/js/book-search.mjs?m=2';
+import { cleanQuery, emptyAdvice } from '../public/js/book-search.mjs';
 import { SEARCH_SYNONYMS } from '../scripts/book-search-lib.mjs';
 
 test('cleanQuery turns % and the root sign into words, and drops bare numbers and "year 10"', () => {
