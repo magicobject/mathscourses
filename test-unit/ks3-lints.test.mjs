@@ -83,6 +83,10 @@ test('figure text must not say the multiple-choice answer, but may use the word 
   assert.deepEqual(lintFigureDoesNotGiveMultipleChoiceAnswer(mcQuestion(sin, 'Use sin.', figure('A triangle with one side marked, and the angle is in the corner.'))), []);
   assert.match(lintFigureDoesNotGiveMultipleChoiceAnswer(mcQuestion(sin, 'Use sin.', figure('A triangle for which sin is the ratio to use.'))).join(), /says the right option "sin"/);
   assert.match(lintFigureDoesNotGiveMultipleChoiceAnswer(mcQuestion('<li data-why="Slopes, so longer.">Route A</li><li data-correct>Route B</li><li data-why="Slopes, so longer.">Route C</li>', 'Route B.', figure('Route B goes straight down.'))).join(), /Route B/);
+  const routes = '<li data-why="Slopes, so longer.">Route A</li><li data-correct>Route B</li><li data-why="Slopes, so longer.">Route C</li>';
+  assert.deepEqual(lintFigureDoesNotGiveMultipleChoiceAnswer(mcQuestion(routes, 'Route B.', figure('Three routes, labelled Route A, Route B and Route C, join P to the line.'))), [], 'a list naming every label is not an answer');
+  assert.match(lintFigureDoesNotGiveMultipleChoiceAnswer(mcQuestion(routes, 'Route B.', figure('Route A and Route B join P to the line.'))).join(), /Route B/, 'naming only some labels, including the right one, still fires');
+  assert.match(lintFigureDoesNotGiveMultipleChoiceAnswer(mcQuestion(routes, 'Route B.', figure('Only Route B is drawn in bold.'))).join(), /Route B/, 'naming only the right label still fires');
 });
 
 const typedQuestion = (qtext, answers, mode = 'exact') => `<div class="q" data-answers="${answers}" data-mode="${mode}"><p class="qtext">${qtext}</p><ol class="ladder"><li>One.</li><li>Two.</li></ol><div class="solution"><p>Done.</p></div></div>`;

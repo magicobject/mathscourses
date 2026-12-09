@@ -113,13 +113,19 @@ export function lintMultipleChoiceAnswerInSolution(html) {
   return problems;
 }
 
-/** A figure's title or description is read aloud to a student who has not answered yet: it must not say the multiple-choice answer. */
+/**
+ * A figure's title or description is read aloud to a student who has not answered yet: it must not say the multiple-choice answer.
+ * Two exceptions: a right option of one or two characters is skipped (it would match a stray letter), and a title or
+ * description that names every option label (A, B and C) is a list of labels, not an answer, so it is skipped.
+ */
 export function lintFigureDoesNotGiveMultipleChoiceAnswer(html) {
   const problems = [];
   for (const question of questionsOf(html).filter(isMultipleChoice)) {
     const right = optionsOf(question).find((option) => option.isCorrect);
-    if (!right || squash(right.text).length < 3) continue; // a one or two character option would match a stray letter
+    if (!right || squash(right.text).length < 3) continue;
+    const options = optionsOf(question);
     for (const [, picturePart] of question.matchAll(/(<(?:title|desc)[^>]*>[\s\S]*?<\/(?:title|desc)>)/g)) {
+      if (options.every((option) => containsToken(option.text, picturePart))) continue;
       if (containsToken(right.text, picturePart)) problems.push(`"${snippet(qtextOf(question))}": a figure title or description says the right option "${snippet(right.text)}"`);
     }
   }
