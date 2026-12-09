@@ -1,5 +1,4 @@
-// Small helpers shared by the KS-level books' scripts (KS3 uses them now; ks2.mjs can move onto them later without a change
-// in behaviour). Hand-maintained. Nothing here stores or sends anything.
+// Small helpers shared by the KS-level books' scripts (ks2.mjs and ks3.mjs use them). Hand-maintained. Nothing here stores or sends anything.
 
 export const make = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);

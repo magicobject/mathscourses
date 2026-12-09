@@ -8,27 +8,9 @@ import './ks2-rewards.mjs'; // stickers, the hub's filled-in map and "Start agai
 import './ks2-scroll-hints.mjs'; // "Swipe sideways to see more" before a chart or number line that scrolls
 import { describeGroups, flipGroups, flipLabel, describeFlip } from './ks2-counters.mjs'; // the counters tool's words
 import { initOrder } from './ks2-order.mjs'; // the drag-or-buttons "put in order" answer (backlog 7a)
+import { make, num, button, live, svg, initFolds, initStartFocus } from './ks-ui.mjs'; // helpers, phone folds and Start focus shared with KS3
 
-const make = (tag, attrs = {}, ...kids) => {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'text') el.textContent = v;
-    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else el.setAttribute(k, v);
-  }
-  for (const kid of kids) if (kid != null) el.append(kid);
-  return el;
-};
-const num = (v, d = 0) => (Number.isFinite(Number(v)) && v !== '' && v != null ? Number(v) : d);
 const say = (n) => n.toLocaleString('en-GB');
-const button = (text, label, onclick) => make('button', { type: 'button', class: 'manip-btn', 'aria-label': label, text, onclick });
-const live = () => make('p', { class: 'manip-say', 'aria-live': 'polite' });
-const SVG = 'http://www.w3.org/2000/svg';
-const svg = (tag, attrs = {}) => {
-  const el = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  return el;
-};
 
 // Place-value chart with base-10 blocks. data-value: the starting number; data-cols: "th,h,t,o" (default "h,t,o").
 // Each column has + and - buttons; a column can hold more than 9 (so children can see 12 ones exchange for 1 ten),
@@ -284,42 +266,9 @@ padAll();
 // book.mjs builds the answer boxes too; catch the ones it adds after this script runs.
 new MutationObserver(padAll).observe(document.querySelector('main.ks2') ?? document.body, { childList: true, subtree: true });
 
-// ---------- phones: the grown-up parts fold away (UX review 30 Nov 2026) ----------
-// "Before you start", "Words you need" and the skip/print bar sit in closed <details> on a phone (600px or less),
-// so a child reaches the lesson without scrolling past them. On a bigger screen they stay open and the summary is
-// hidden by CSS. The headings stay outside the <details>, so the page outline does not change.
-const PHONE = window.matchMedia('(max-width: 600px)');
-const folds = [];
-function foldInto(box, summaryText, { keepHeading }) {
-  if (box.dataset.ks2Fold) return;
-  box.dataset.ks2Fold = '1';
-  const details = make('details', { class: 'ks2-fold' }, make('summary', { text: summaryText }));
-  const body = make('div', { class: 'ks2-fold-body' });
-  const heading = keepHeading ? box.querySelector(':scope > h2') : null;
-  for (const child of [...box.childNodes]) if (child !== heading) body.append(child);
-  details.append(body);
-  box.append(details);
-  details.open = !PHONE.matches;
-  folds.push(details);
-}
-function foldAll() {
-  for (const box of document.querySelectorAll('main.ks2 .bys:not(.unlocks)')) foldInto(box, 'What to know first', { keepHeading: true });
-  for (const box of document.querySelectorAll('main.ks2 .words-strip')) foldInto(box, `Words you need (${box.querySelectorAll('dt').length})`, { keepHeading: true });
-  for (const box of document.querySelectorAll('main.ks2 .fast-route')) foldInto(box, 'Skip ahead or print', { keepHeading: false });
-}
-PHONE.addEventListener('change', () => { for (const details of folds) details.open = !PHONE.matches; });
-foldAll();
-new MutationObserver(foldAll).observe(document.querySelector('main.ks2') ?? document.body, { childList: true, subtree: true });
-
-// "Start the mission" (built into the hero): a normal in-page link, and focus moves to the first lesson heading so
-// a keyboard or screen-reader user carries on from there instead of from the top of the page.
-document.addEventListener('click', (event) => {
-  const link = event.target instanceof Element ? event.target.closest('a.ks2-start') : null;
-  const target = link ? document.getElementById(link.hash.slice(1)) : null;
-  if (!target) return;
-  target.setAttribute('tabindex', '-1');
-  target.focus({ preventScroll: true });
-});
+// Phones: the grown-up parts fold away (UX review 30 Nov 2026), and "Start the mission" moves focus to the first lesson heading. Both live in ks-ui.mjs.
+initFolds('ks2');
+initStartFocus('ks2-start');
 
 // ---------- the hub: one switch shows the curriculum wording on every card (for grown-ups) ----------
 const hub = document.querySelector('main.ks2[data-book-page="hub"]');
