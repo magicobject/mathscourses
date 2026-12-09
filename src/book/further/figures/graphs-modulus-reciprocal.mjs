@@ -61,7 +61,7 @@ const picture = (window, steps) => plane({ ...window, ...steps, xlabel: 'x', yla
 export const FIGURES = {
   // ---- lesson 1: the part of the parabola below the axis is turned over ----
   'graphs-modulus-reciprocal-abs-quadratic': () => {
-    const graph = picture({ xmin: -3, xmax: 5, ymin: -6, ymax: 8 }, { xstep: 1, ystep: 2 });
+    const graph = picture({ xmin: -3, xmax: 5, ymin: -8, ymax: 8 }, { xstep: 1, ystep: 2 });
     edgeNumbers(graph, { xstep: 1, ystep: 2 });
     graph.curve(quadraticWithTwoRoots, { cls: 'curve-b', samples: 480 });
     graph.curve(absoluteOfQuadratic, { samples: 480 });
@@ -73,7 +73,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'graphs-modulus-reciprocal-abs-quadratic',
       title: 'The curve y equals the modulus of (x squared minus 2x minus 3), drawn solid, with the parabola y equals x squared minus 2x minus 3 dashed',
-      desc: 'A graph with x from minus 3 to 5 and y from minus 6 to 8. The dashed parabola opens upwards, crosses the x-axis at the dots at minus 1, 0 and 3, 0 and has its lowest point at the dot at 1, minus 4, below the axis. The solid curve follows the parabola where it is on or above the axis. Between the two dots the solid curve is the dashed cup turned over: it rises from the dot at minus 1, 0 to a highest point at the dot at 1, 4, crosses the y-axis at the dot at 0, 3, and falls to the dot at 3, 0. The solid curve has a sharp corner at each of the two dots on the axis and is never below the x-axis.',
+      desc: 'A graph with x from minus 3 to 5 and y from minus 8 to 8. The dashed parabola opens upwards, crosses the x-axis at the dots at minus 1, 0 and 3, 0 and has its lowest point at the dot at 1, minus 4, below the axis. The solid curve follows the parabola where it is on or above the axis. Between the two dots the solid curve is the dashed cup turned over: it rises from the dot at minus 1, 0 to a highest point at the dot at 1, 4, crosses the y-axis at the dot at 0, 3, and falls to the dot at 3, 0. The solid curve has a sharp corner at each of the two dots on the axis and is never below the x-axis.',
     });
   },
   // ---- lesson 1: a fraction, with the piece below the axis turned over ----
@@ -114,14 +114,14 @@ export const FIGURES = {
   // ---- lesson 2: a straight line and its reciprocal ----
   'graphs-modulus-reciprocal-reciprocal-line': () => {
     const graph = picture({ xmin: -2, xmax: 5, ymin: -5, ymax: 5 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1, skipX: [-1] });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipX: [-1] });
     graph.vline(1.5);
     graph.curve(straightLineThroughOneAndMinusOne, { cls: 'curve-b' });
     graph.curve(reciprocalOfStraightLine, { from: -2, to: 1.499, samples: 900 });
     graph.curve(reciprocalOfStraightLine, { from: 1.501, to: 5, samples: 900 });
     graph.point(2, 1);
     graph.point(1, -1);
-    graph.text(1.25, 4.4, 'x = 1.5', { anchor: 'end' });
+    graph.text(1.75, -4.2, 'x = 1.5', { anchor: 'start' });
     return graph.svg({
       id: 'graphs-modulus-reciprocal-reciprocal-line',
       title: 'The curve y equals 1 over (2x minus 3), with the line y equals 2x minus 3 dashed and the vertical asymptote x equal to 1.5',
@@ -131,7 +131,7 @@ export const FIGURES = {
   // ---- lesson 2: a parabola with two roots and its reciprocal ----
   'graphs-modulus-reciprocal-reciprocal-quadratic': () => {
     const graph = picture({ xmin: -1, xmax: 7, ymin: -5, ymax: 5 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2 });
     graph.vline(1);
     graph.vline(5);
     graph.curve(quadraticWithRootsOneAndFive, { cls: 'curve-b', samples: 480 });
@@ -151,7 +151,7 @@ export const FIGURES = {
   // ---- lesson 2: a parabola that never reaches the axis, and its reciprocal ----
   'graphs-modulus-reciprocal-reciprocal-no-roots': () => {
     const graph = picture({ xmin: -3, xmax: 5, ymin: -2, ymax: 8 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2 });
     graph.curve(quadraticWithNoRoots, { cls: 'curve-b', samples: 480 });
     graph.curve(reciprocalOfQuadraticWithNoRoots, { samples: 480 });
     graph.point(1, 4, { label: '(1, 4)', dx: 22, dy: 36 });
@@ -165,7 +165,7 @@ export const FIGURES = {
   // ---- lesson 3: a fraction and its reciprocal ----
   'graphs-modulus-reciprocal-reciprocal-fraction': () => {
     const graph = picture({ xmin: -7, xmax: 9, ymin: -5, ymax: 5 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 2, ystep: 1, skipX: [2] });
+    edgeNumbers(graph, { xstep: 2, ystep: 2, skipX: [2] });
     graph.vline(-1);
     graph.vline(3);
     graph.hline(0.5);
@@ -174,9 +174,9 @@ export const FIGURES = {
     graph.curve(fractionWithAsymptoteAtMinusOne, { from: -0.999, to: 9, cls: 'curve-b', samples: 900 });
     graph.curve(reciprocalOfFraction, { from: -7, to: 2.999, samples: 900 });
     graph.curve(reciprocalOfFraction, { from: 3.001, to: 9, samples: 900 });
-    graph.text(-1.4, -4.4, 'x = -1', { anchor: 'end' });
-    graph.text(3.4, -4.4, 'x = 3', { anchor: 'start' });
-    graph.text(-6.8, 2.75, 'y = 2', { anchor: 'start' });
+    graph.text(-1.8, -4.4, 'x = -1', { anchor: 'end' });
+    graph.text(3.8, -4.4, 'x = 3', { anchor: 'start' });
+    graph.text(-5.4, 2.75, 'y = 2', { anchor: 'start' });
     return graph.svg({
       id: 'graphs-modulus-reciprocal-reciprocal-fraction',
       title: 'The curve y equals (2x plus 2) over (x minus 3), solid, which is 1 over the dashed curve y equals (x minus 3) over (2x plus 2), with the asymptotes x equal to minus 1, x equal to 3, y equal to 2 and y equal to a half',
@@ -203,7 +203,7 @@ export const FIGURES = {
   // ---- lesson 4: a V-shaped graph and a line ----
   'graphs-modulus-reciprocal-solve-line': () => {
     const graph = picture({ xmin: -2, xmax: 6, ymin: -2, ymax: 8 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2 });
     graph.curve(absoluteOfLine, { samples: 480 });
     graph.line(-2, -1, 6, 7, { cls: 'curve-b' });
     graph.point(2 / 3, 5 / 3);
@@ -239,7 +239,7 @@ export const FIGURES = {
   // ---- question: a V-shaped graph and a line (the question asks where the V is below the line) ----
   'graphs-modulus-reciprocal-which-values': () => {
     const graph = picture({ xmin: -1, xmax: 9, ymin: -1, ymax: 9 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2 });
     graph.curve(questionAbsoluteLine, { samples: 480 });
     graph.line(-1, -1, 9, 9, { cls: 'curve-b' });
     return graph.svg({

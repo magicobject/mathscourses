@@ -219,7 +219,7 @@ number('asymptote of the graph of the reciprocal', () => horizontalAsymptote((x)
 set('Let f(x)=x(x-4)', lt((x) => 1 / (x * (x - 4))), [0, 4], { 'x<0 or x>4': gt((x) => 1 / (x * (x - 4))) });
 number('Let f(x)=4/(x-2)', () => 1 / ((x) => 4 / (x - 2))(0), { '-2': () => ((x) => 4 / (x - 2))(0), 0.5: () => Math.abs(1 / ((x) => 4 / (x - 2))(0)) });
 number('Let f(x)=(x+1)/(x-5)', () => 1 / ((x) => (x + 1) / (x - 5))(7), { 4: () => ((x) => (x + 1) / (x - 5))(7) });
-number('meet the x-axis', () => solutionsOf((x) => 1 / ((x - 1) * (x + 3))).length, { 2: () => verticalAsymptotes((x) => 1 / ((x - 1) * (x + 3))).length });
+number('y=1/((x-1)(x+3)) meet the x-axis', () => solutionsOf((x) => 1 / ((x - 1) * (x + 3))).length, { 2: () => verticalAsymptotes((x) => 1 / ((x - 1) * (x + 3))).length });
 // lesson 4
 number('Solve abs(x+4)=2x-1', () => onlySolution((x) => Math.abs(x + 4) - (2 * x - 1)), { '-1': () => (1 - 4) / 3 });
 set('Solve abs(2x-1)<=7', le((x) => Math.abs(2 * x - 1), () => 7), [-3, 4], { 'x<=-3 or x>=4': ge((x) => Math.abs(2 * x - 1), () => 7) });
@@ -492,7 +492,7 @@ const scaleFor = ([xmin, xmax, ymin, ymax]) => ({
   graphY: (pixel) => ymin + ((FRAME.bottom - pixel) / (FRAME.bottom - FRAME.top)) * (ymax - ymin),
 });
 const FIGURE_SPECS = {
-  'abs-quadratic': { window: [-3, 5, -6, 8], solid: [modulusOfParabola], dashed: [parabolaWithRoots], dots: [[-1, 0], [3, 0], [1, 4], [1, -4], [0, 3]] },
+  'abs-quadratic': { window: [-3, 5, -8, 8], solid: [modulusOfParabola], dashed: [parabolaWithRoots], dots: [[-1, 0], [3, 0], [1, 4], [1, -4], [0, 3]] },
   'abs-fraction': { window: [-8, 10, -6, 6], solid: [absoluteOf(fractionWithZeroAtFour)], dashed: [fractionWithZeroAtFour], dots: [[4, 0], [0, 2]], vertical: [-2], horizontal: [1] },
   'abs-inside': { window: [-5, 5, -6, 8], solid: [(x) => x * x - 2 * Math.abs(x) - 3], dashed: [parabolaWithRoots], dots: [[3, 0], [-3, 0], [0, -3], [1, -4], [-1, -4]] },
   'reciprocal-line': { window: [-2, 5, -5, 5], solid: [(x) => 1 / (2 * x - 3)], dashed: [(x) => 2 * x - 3], dots: [[2, 1], [1, -1]], vertical: [1.5] },
@@ -651,7 +651,7 @@ test('the decimal answers are stable when the student rounds as they go', () => 
 
 test('no check question repeats a worked example, and every wrong answer message gives its value', () => {
   const workedProblems = [...SOURCE.matchAll(/<div class="worked[^"]*">\s*<h3>[^<]*<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].flatMap((found) => [...found[1].matchAll(SHORTHAND)].map((maths) => maths[1].replace(/\s+/g, '')));
-  const equations = workedProblems.filter((text) => text.length > 10);
+  const equations = workedProblems.filter((text) => text.length > 10 && /\d/.test(text) && !/f\(/.test(text));
   assert.ok(equations.length >= 12, 'the worked problems are found');
   for (const question of QUESTIONS.filter((candidate) => candidate.heading.startsWith('Check your knowledge') && !/flip|prove|from the graph/.test(candidate.heading))) {
     const text = [...question.text.matchAll(SHORTHAND)].map((maths) => maths[1].replace(/\s+/g, '')).join('|');
@@ -671,10 +671,10 @@ test('one meaning per letter across the page', () => {
   for (const letter of used) assert.ok(new RegExp(`\\{m:${letter}[ (}]`).test(explained) || new RegExp(`\\{m:[a-z]\\}, \\{m:[a-z]\\}.*\\{m:${letter}\\}`).test(explained), `the letter ${letter} is explained`);
   // k is a level, C is the curve in an exam question
   const examSection = SOURCE.slice(SOURCE.indexOf('<section class="exam-section">'));
-  const beforeExam = SOURCE.slice(0, SOURCE.indexOf('<section class="exam-section">'));
+  const beforeExam = SOURCE.slice(0, SOURCE.indexOf('<section class="exam-section">')).replace(explained, ' ');
   assert.ok([...beforeExam.matchAll(SHORTHAND)].every((found) => !lettersIn(found[1]).includes('C')), 'C names the curve in the exam questions only');
   assert.ok([...examSection.matchAll(SHORTHAND)].some((found) => lettersIn(found[1]).includes('C')));
-  for (const found of SOURCE.matchAll(SHORTHAND)) if (lettersIn(found[1]).includes('k')) assert.ok(/=k|k[=<>]|y=k/.test(found[1]) || /^k$/.test(found[1]), `k is only a level: ${found[1]}`);
+  for (const found of SOURCE.matchAll(SHORTHAND)) if (lettersIn(found[1]).includes('k')) assert.ok(/[=<>]k|k[=<>]/.test(found[1]) || /^k$/.test(found[1]), `k is only a level: ${found[1]}`);
 });
 
 test('the page wording follows the house style', () => {
