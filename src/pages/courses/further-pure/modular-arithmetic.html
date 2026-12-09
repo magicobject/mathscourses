@@ -1,0 +1,1377 @@
+<main class="book strand-fp-options" data-calc="scientific" data-book-page="topic" data-topic="modular-arithmetic">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Pure options &middot; Part 3</span>
+      <h1>Congruences</h1>
+      <p class="lead">A clock shows 3 hours after 10 as 1, not 13, because it only keeps the remainder on division by 12. <b>Modular arithmetic</b> does the same with any whole number {m:n}: it keeps only remainders, so that a huge number such as {m:3^100} can be handled with small ones. Two numbers are <b>congruent</b> modulo {m:n} when they leave the same remainder, and you can add, subtract, multiply and take powers of congruences just as you do with equations. This page shows you how to calculate with remainders, how to find the last digits of big powers and use <b>Fermat&rsquo;s little theorem</b>, how to prove divisibility results by checking a few remainders, how to solve an equation such as {m:a x=b~"(mod n)"} by finding an inverse with Euclid&rsquo;s algorithm, and how to solve two or more congruences together.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions on last digits, remainders of big powers, divisibility tests, solving congruences and finding a number from its remainders. It also gives you the arithmetic of remainders that the topic Groups uses, where the numbers {m:0} to {m:n-1} form a group under addition modulo {m:n}.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Congruences</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="divisibility-euclid.html">Divisibility</a>. You need the division statement {m:a=b q+r} with {m:0<=r<b}, the highest common factor and Euclid&rsquo;s algorithm, and Bezout&rsquo;s identity, which writes the HCF of two numbers as a combination of them. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-congruence-and-remainders">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Two of the Further Maths boards include it, as part of a pure option: Edexcel in Further Pure 2 and OCR A in Additional Pure. They set arithmetic with congruences, powers and last digits, Fermat&rsquo;s little theorem, proofs of divisibility, linear congruences and simultaneous congruences. Boards differ over which results you may quote and which you must prove, so check your own specification.</p>
+    <p><b>Names.</b> A congruence is written with an equals sign and the modulus in brackets, as in {m:17=3~"(mod 7)"}, and read &ldquo;seventeen is congruent to three, modulo seven&rdquo;. The equals sign here means &ldquo;leaves the same remainder&rdquo;, so this is true although 17 is not 3. The letter {m:n} is the modulus, a whole number of at least 2. The letters {m:a} and {m:b} are the two whole numbers in a congruence, and in {m:a x=b~"(mod n)"} {m:a} is the number multiplying the unknown and {m:b} is the number on the right. In a division line {m:a=n q+r}, {m:q} is the quotient and {m:r} the remainder, and {m:j} is any whole number multiplier, as in {m:a-b=n j}. The letter {m:k} is a power, {m:s} is the number of steps before a cycle of powers repeats, {m:p} is a prime, {m:d} is the HCF of {m:a} and {m:n}, and {m:x} is the unknown. In lesson 4, {m:u} is the inverse of {m:a}, {m:v} is the other number in a combination {m:a u+n v}, and {m:t} is a whole-number parameter, with {m:x_1} one solution. In lesson 5, {m:n_1} and {m:n_2} are two moduli and {m:r_1} and {m:r_2} are the remainders asked for. The letter {m:m} is any whole number, in a proof, or a whole number to be found.</p>
+    <p><b>Calculator or by hand?</b> Everything here is done by hand with small numbers, because the lines of working are the answer. A calculator is useful to check a remainder, but a big power such as {m:3^100} overflows it, and the whole point is to avoid that. Reduce at every step and keep every line.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a whole number like <span class="typed">42</span>, and a negative number like <span class="typed">-3</span> with the minus sign first.</li>
+        <li>Every answer here is a whole number. Where a question asks for a remainder, or for the smallest or least positive solution, it names the range, so there is only one right answer.</li>
+        <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the remainder when 389 is divided by 11. Type only the number.</p>
+      <ol class="ladder"><li>Find the largest multiple of 11 that is not more than 389.</li><li>{m:11*35=385}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">You gave the quotient. {m:389=35*11+4}, so 35 is how many 11s fit, and the remainder is 4.</li>
+        <li data-if="7">You measured to the multiple above, {m:11*36=396}, and found {m:396-389=7}. The remainder is measured from the multiple below: {m:389-385=4}, not 7.</li>
+      </ul>
+      <div class="solution"><p>{m:389=35*11+4}, so the remainder is 4.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Find the highest common factor of 54 and 90. Type only the number.</p>
+      <ol class="ladder"><li>Write each as a product of prime factors, or use Euclid&rsquo;s algorithm.</li><li>{m:90=1*54+36}, then {m:54=1*36+18}, then {m:36=2*18+0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="270">You found the lowest common multiple. The HCF is the largest number that divides both, which is 18, not 270.</li>
+        <li data-if="9">You kept only the factor {m:3^2=9} and lost the factor 2. Both numbers are even, so the HCF is {m:2*3^2=18}, not 9.</li>
+      </ul>
+      <div class="solution"><p>{m:90=1*54+36}, {m:54=1*36+18} and {m:36=2*18+0}. The last non-zero remainder is 18, so the HCF is 18.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the remainder when {m:7*13} is divided by 9. Type only the number.</p>
+      <ol class="ladder"><li>Work out the product first, then divide by 9.</li><li>{m:7*13=91}, and {m:9*10=90}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You gave the quotient. {m:91=10*9+1}, so 10 is how many 9s fit, and the remainder is 1.</li>
+        <li data-if="2">You added 7 and 13 instead of multiplying. {m:7+13=20=2*9+2}, which leaves 2, but the product is 91, which leaves 1.</li>
+      </ul>
+      <div class="solution"><p>{m:7*13=91=10*9+1}, so the remainder is 1.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">How many positive whole numbers divide 48? Type only the number.</p>
+      <ol class="ladder"><li>List them in pairs that multiply to 48, starting with {m:1*48}.</li><li>The pairs are {m:1*48}, {m:2*24}, {m:3*16}, {m:4*12} and {m:6*8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You counted the pairs. Each pair gives two numbers, so the five pairs give 10 factors, not 5.</li>
+        <li data-if="9">You missed one of the factors 1 and 48. The list is 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48, which is 10 numbers, not 9.</li>
+      </ul>
+      <div class="solution"><p>The factors are 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48, which is 10 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="97" data-mode="value">
+      <p class="qtext">Find the smallest prime number that is bigger than 90. Type only the number.</p>
+      <ol class="ladder"><li>Test each number after 90 for a factor 2, 3, 5 or 7.</li><li>91 and 93 each have a small factor. Try 97 last, so you know that no earlier number works.</li></ol>
+      <ul class="wrong">
+        <li data-if="91">You took 91 as a prime. It is {m:7*13}, so it is not, and the next prime is 97.</li>
+        <li data-if="93">You took 93 as a prime. It is {m:3*31}, so it is not, and the next prime is 97.</li>
+      </ul>
+      <div class="solution"><p>{m:91=7*13}, 92 is even, {m:93=3*31}, 94 is even, 95 is a multiple of 5 and 96 is even. 97 has no factor 2, 3, 5 or 7, so it is prime.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Congruence and remainders</h2>
+    <p>Two whole numbers {m:a} and {m:b} are <em>congruent modulo {m:n}</em> when {m:n} divides {m:a-b}. That means {m:a-b=n j} for some whole number {m:j}, which may be negative, and it is the same as saying that {m:a} and {m:b} leave the same remainder on division by {m:n}. Every whole number is congruent modulo {m:n} to exactly one number from {m:0} to {m:n-1}, namely its remainder. For a negative number, add multiples of {m:n} until you are in that range.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:a=b~"(mod n)"} and {m:c=d~"(mod n)"}, then {m:a+c=b+d~"(mod n)"}, {m:a-c=b-d~"(mod n)"}, {m:a c=b d~"(mod n)"} and {m:a^k=b^k~"(mod n)"} for every whole number {m:k} of at least 1. So <b>reduce first</b>: replace each number by its remainder, and then add, subtract, multiply or take a power. You may also do this at every step of a long calculation. There is <em>no</em> rule for dividing: lesson 4 shows what takes its place.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reducing a number</h3>
+      <p>Find the number from 0 to 14 that is congruent to 2023 modulo 15, and the number from 0 to 6 that is congruent to {m:-23} modulo 7.</p>
+      <ol class="steps">
+        <li>{m:15*134=2010}, so {m:2023=134*15+13}. The remainder is 13, and {m:2023=13~"(mod 15)"}.</li>
+        <li>For {m:-23}, add multiples of 7 until the result is not negative: {m:-23+28=5}. So {m:-23=5~"(mod 7)"}.</li>
+        <li>Check: {m:-23-5=-28=7*(-4)}, so 7 divides the difference.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reduce, then add and multiply</h3>
+      <p>Find the remainder when {m:347+589} is divided by 12, and the remainder when {m:347*589} is divided by 12.</p>
+      <ol class="steps">
+        <li>{m:347=28*12+11}, so {m:347=11~"(mod 12)"}. {m:589=49*12+1}, so {m:589=1~"(mod 12)"}.</li>
+        <li>Sum: {m:11+1=12=0~"(mod 12)"}. The remainder is 0, so 12 divides {m:347+589=936}.</li>
+        <li>Product: {m:11*1=11=11~"(mod 12)"}. The remainder is 11. This avoids the big product {m:347*589=204383}, and 12 times 17031 is 204372, which leaves 11.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the definition</h3>
+      <p>Show that {m:1000=-1~"(mod 7)"}.</p>
+      <ol class="steps">
+        <li>This means that 7 divides {m:1000-(-1)=1001}.</li>
+        <li>{m:1001=7*143}, so 7 does divide it.</li>
+        <li>So {m:1000=-1~"(mod 7)"}, which is the same as {m:1000=6~"(mod 7)"}. A thousand leaves remainder 6.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why a product keeps the congruence</h3>
+      <p>Given that {m:a=b~"(mod n)"} and {m:c=d~"(mod n)"}, show that {m:a c=b d~"(mod n)"}.</p>
+      <ol class="steps">
+        <li>Write {m:a=b+n j_1} and {m:c=d+n j_2}, for whole numbers {m:j_1} and {m:j_2}.</li>
+        <li>Then {m:a c=(b+n j_1)(d+n j_2)=b d+n(b j_2+d j_1+n j_1 j_2)}.</li>
+        <li>The bracket is a whole number, so {m:a c-b d} is a multiple of {m:n}. That is, {m:a c=b d~"(mod n)"}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a simple congruence for x</h3>
+      <p>Solve {m:x+9=4~"(mod 11)"}, giving the answer from 0 to 10.</p>
+      <ol class="steps">
+        <li>Subtract 9 from both sides, which is allowed: {m:x=4-9=-5~"(mod 11)"}.</li>
+        <li>Add 11 to get into the range: {m:-5+11=6}. So {m:x=6~"(mod 11)"}.</li>
+        <li>Check: {m:6+9=15=1*11+4}, which leaves 4.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why you cannot just divide</h3>
+      <p>Show that {m:6=14~"(mod 8)"}, but that dividing both sides by 2 gives a false statement.</p>
+      <ol class="steps">
+        <li>{m:14-6=8}, which 8 divides, so {m:6=14~"(mod 8)"}.</li>
+        <li>Dividing both sides by 2 gives {m:3} and {m:7}. But {m:7-3=4}, which 8 does not divide, so {m:3} is not congruent to {m:7} modulo 8.</li>
+        <li>So you cannot divide a congruence by a number without care. Lesson 4 shows that dividing by 2 only works if you also divide the modulus: {m:3=7~"(mod 4)"}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the remainder when {m:478*293} is divided by 13.</p>
+      <ol class="steps">
+        <li>{m:13*36=468}, so {m:478=10~"(mod 13)"}. {m:13*22=286}, so {m:293=}<span class="blank" data-answers="7">___</span>{m:~"(mod 13)"}.</li>
+        <li>{m:10*7=70=5*13+}<span class="blank" data-answers="5">___</span>, so the remainder is 5.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:478=10~"(mod 13)"} and {m:293=7~"(mod 13)"}, so {m:478*293=10*7=70~"(mod 13)"}. {m:70=5*13+5}, so the remainder is 5.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: congruence and remainders</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Find the number {m:x} with {m:0<=x<19} such that {m:x=1500~"(mod 19)"}. Type only the number.</p>
+      <ol class="ladder"><li>The number is the remainder when 1500 is divided by 19.</li><li>{m:19*78=1482}.</li></ol>
+      <ul class="wrong">
+        <li data-if="78">You gave the quotient. {m:1500=78*19+18}, so 78 is how many 19s fit, and the remainder is 18.</li>
+        <li data-if="1">You measured from the multiple above. {m:19*79=1501} is one more than 1500, but the remainder is measured from the multiple below: {m:1500-1482=18}, not 1.</li>
+      </ul>
+      <div class="solution"><p>{m:19*78=1482} and {m:1500-1482=18}, so {m:x=18}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Find the number {m:x} with {m:0<=x<9} such that {m:x=-40~"(mod 9)"}. Type only the number.</p>
+      <ol class="ladder"><li>Add multiples of 9 to {m:-40} until the result is not negative.</li><li>{m:9*5=45}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You found {m:-40=-4*9-4} and gave the remainder {m:-4}. A remainder must be from 0 to 8, so add 9 to get 5.</li>
+        <li data-if="4">You ignored the minus sign. {m:40=4*9+4}, which leaves 4, but {m:-40} leaves 5, since {m:-40+45=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:-40+45=5}, and {m:0<=5<9}, so {m:x=5}. Check: {m:-40-5=-45=9*(-5)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Find the remainder when {m:6471*8359} is divided by 8. Type only the number.</p>
+      <ol class="ladder"><li>Find the remainder of each number first.</li><li>{m:6471=808*8+7} and {m:8359=1044*8+7}. Multiply the remainders.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">You multiplied the remainders but did not reduce. {m:49=6*8+1}, so the remainder is 1, not 49.</li>
+        <li data-if="6">You added the remainders. {m:7+7=14=1*8+6} leaves 6, but the product asks for {m:7*7=49}, which leaves 1.</li>
+      </ul>
+      <div class="solution"><p>{m:6471=7~"(mod 8)"} and {m:8359=7~"(mod 8)"}, so the product is {m:7*7=49=1~"(mod 8)"}. The remainder is 1.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A number {m:a} leaves remainder 5 when divided by 12, and a number {m:b} leaves remainder 9 when divided by 12. Find the remainder when {m:a-b} is divided by 12. Type only the number.</p>
+      <ol class="ladder"><li>{m:a-b=5-9~"(mod 12)"}.</li><li>The remainder must be from 0 to 11.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You did not reduce. {m:5-9=-4}, but a remainder is never negative, and {m:-4+12=8}, so the remainder is 8, not {m:-4}.</li>
+        <li data-if="4">You subtracted the other way round, {m:9-5=4}. The question asks for {m:a-b=5-9=-4}, which leaves 8.</li>
+      </ul>
+      <div class="solution"><p>{m:a-b=5-9=-4~"(mod 12)"}, and {m:-4+12=8}, so the remainder is 8.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Find the least positive whole number {m:x} such that {m:x+17=5~"(mod 23)"}. Type only the number.</p>
+      <ol class="ladder"><li>Subtract 17 from both sides.</li><li>{m:x=5-17=-12~"(mod 23)"}. Add 23 to get a number in range.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You dropped the sign. {m:5-17=-12}, not 12, and {m:-12+23=11}. Check 12: {m:12+17=29=1*23+6}, which leaves 6 and not 5.</li>
+        <li data-if="-12">You solved {m:x=5-17=-12} but did not add 23. The question asks for the least positive solution, which is {m:-12+23=11}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=5-17=-12=11~"(mod 23)"}. Check: {m:11+17=28=1*23+5}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} with {m:0<=x<30} satisfy {m:x=4~"(mod 6)"}? Type only the number.</p>
+      <ol class="ladder"><li>The numbers are 4 and then every sixth number after it.</li><li>List them: 4, 10, 16, and so on, and stop before 30.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You stopped one early. The list is 4, 10, 16, 22 and 28, and 28 is less than 30, so there are 5, not 4.</li>
+        <li data-if="6">You gave the modulus. The numbers are 4, 10, 16, 22 and 28, which is 5 numbers, not 6.</li>
+      </ul>
+      <div class="solution"><p>{m:x=4+6 j} for {m:j=0}, 1, 2, 3, 4 gives 4, 10, 16, 22 and 28. The next, 34, is too big. So there are 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these whole numbers is congruent to 3 modulo 8?</p>
+      <ul class="options">
+        <li data-correct>{m:59}</li>
+        <li data-why="Divide 41 by 8: it is 5 lots of 8, which is 40, and then 1 is left over, so 41 leaves remainder 1 and not 3.">{m:41}</li>
+        <li data-why="Divide 22 by 8: it is 2 lots of 8, which is 16, and then 6 is left over, so 22 leaves remainder 6 and not 3.">{m:22}</li>
+      </ul>
+      <ol class="ladder"><li>A number is congruent to 3 modulo 8 when its remainder on division by 8 is 3.</li><li>Divide each option by 8 and look at the remainder.</li></ol>
+      <div class="solution"><p>{m:59=7*8+3}, which leaves 3. The others leave 1 and 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Given that {m:a=2~"(mod 7)"}, which of these must be true?</p>
+      <ul class="options">
+        <li data-correct>{m:3a+1=0~"(mod 7)"}</li>
+        <li data-why="Replace a by 2: the left side is 2 plus 5, which is 7, and 7 leaves remainder 0 on division by 7, not 2.">{m:a+5=2~"(mod 7)"}</li>
+        <li data-why="Replace a by 2: the left side is 4 plus 2, which is 6, and 6 is not 3, so this is false for every a that leaves 2.">{m:a^2+a=3~"(mod 7)"}</li>
+      </ul>
+      <ol class="ladder"><li>Replace {m:a} by its remainder 2 in each option.</li><li>Work out each left side, and reduce it modulo 7.</li></ol>
+      <div class="solution"><p>{m:3a+1=3*2+1=7=0~"(mod 7)"}. The other two give {m:2+5=7=0} and {m:4+2=6}, and neither is the number on the right.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Powers and Fermat&rsquo;s little theorem</h2>
+    <p>Powers of a number, taken modulo {m:n}, always fall into a pattern that repeats, because there are only {m:n} possible remainders and each power is the last one multiplied by {m:a}. Once a remainder comes back, everything after it comes back too. So to find a big power you find the pattern, and then use the remainder of the power on the length of the pattern. The last digit of a number is its remainder modulo 10, so the same idea gives last digits. When the modulus is a <em>prime</em> there is a result that tells you the length of the pattern in advance.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find {m:a^k} modulo {m:n}, write out the powers {m:a}, {m:a^2}, {m:a^3} and so on modulo {m:n}, reducing each one from the last, until a power equals 1. If the first power that equals 1 is {m:a^s}, then the powers repeat in blocks of {m:s}, so {m:a^k} has the same remainder as {m:a^r}, where {m:r} is the remainder of {m:k} on division by {m:s}. <b>Fermat&rsquo;s little theorem:</b> if {m:p} is a prime and {m:p} does not divide {m:a}, then {m:a^(p-1)=1~"(mod p)"}. So the block length divides {m:p-1}, and you can always take blocks of {m:p-1}. It needs a prime: it does not hold for a composite modulus such as 9.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the last digit of a big power</h3>
+      <p>Find the last digit of {m:7^2023}.</p>
+      <ol class="steps">
+        <li>The last digit is the remainder modulo 10. {m:7^1=7}, {m:7^2=49=9}, {m:7^3=9*7=63=3} and {m:7^4=3*7=21=1~"(mod 10)"}.</li>
+        <li>So the pattern 7, 9, 3, 1 has block length 4. {m:2023=505*4+3}, so {m:7^2023=7^3=3~"(mod 10)"}.</li>
+        <li>The last digit is 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cycle of remainders</h3>
+      <p>List the powers of 3 modulo 7, and say how long the cycle is.</p>
+      <ol class="steps">
+        <li>{m:3^1=3}, {m:3^2=9=2}, {m:3^3=2*3=6}, {m:3^4=6*3=18=4}, {m:3^5=4*3=12=5} and {m:3^6=5*3=15=1~"(mod 7)"}.</li>
+        <li>The first power equal to 1 is {m:3^6}, so the block length is 6, and the next power {m:3^7=3} starts the same cycle again.</li>
+        <li>The cycle visits every remainder from 1 to 6 once. The picture shows the six remainders in the order that the powers reach them.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:modular-arithmetic-cycle}<figcaption>The powers of 3 modulo 7, going round clockwise: 1, 3, 2, 6, 4, 5, and back to 1 after 6 steps. The label beside each ring shows which power gives it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: repeated squaring</h3>
+      <p>Find the remainder when {m:5^13} is divided by 17.</p>
+      <ol class="steps">
+        <li>Square again and again, reducing each time: {m:5^2=25=8}, {m:5^4=8^2=64=13} and {m:5^8=13^2=169=16~"(mod 17)"}.</li>
+        <li>Write 13 as {m:8+4+1}, so {m:5^13=5^8*5^4*5=16*13*5~"(mod 17)"}.</li>
+        <li>{m:16=-1~"(mod 17)"}, so {m:5^13=(-1)*13*5=-65~"(mod 17)"}. {m:-65+68=3}, so the remainder is 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using Fermat to shorten a power</h3>
+      <p>Find the remainder when {m:3^100} is divided by 13.</p>
+      <ol class="steps">
+        <li>13 is prime and does not divide 3, so {m:3^12=1~"(mod 13)"}.</li>
+        <li>{m:100=8*12+4}, so {m:3^100=(3^12)^8*3^4=1^8*3^4=3^4~"(mod 13)"}.</li>
+        <li>{m:3^4=81=6*13+3}, so the remainder is 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sum of two powers</h3>
+      <p>Find the remainder when {m:2^100+3^100} is divided by 5.</p>
+      <ol class="steps">
+        <li>5 is prime and divides neither 2 nor 3, so {m:2^4=1~"(mod 5)"} and {m:3^4=1~"(mod 5)"}.</li>
+        <li>{m:100=25*4}, so {m:2^100=(2^4)^25=1} and {m:3^100=(3^4)^25=1~"(mod 5)"}.</li>
+        <li>The sum is {m:1+1=2}, so the remainder is 2.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: Fermat needs a prime</h3>
+      <p>Find the powers of 2 modulo 9, and say why Fermat&rsquo;s theorem gives the wrong block length.</p>
+      <ol class="steps">
+        <li>{m:2^1=2}, {m:2^2=4}, {m:2^3=8}, {m:2^4=16=7}, {m:2^5=14=5} and {m:2^6=10=1~"(mod 9)"}.</li>
+        <li>The block length is 6. Fermat would say 8, if 9 were prime, since {m:9-1=8}.</li>
+        <li>But 9 is not prime, so the theorem does not apply. In fact {m:2^8=256=4~"(mod 9)"}, not 1. The block length divides 6, not 8.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a small block length</h3>
+      <p>Find the remainder when {m:2^50} is divided by 7.</p>
+      <ol class="steps">
+        <li>{m:2^1=2}, {m:2^2=4} and {m:2^3=8=1~"(mod 7)"}, so the block length is 3.</li>
+        <li>{m:50=16*3+2}, so {m:2^50=2^2=4~"(mod 7)"}.</li>
+        <li>Check with Fermat, which says that {m:2^6=1~"(mod 7)"}: {m:50=8*6+2} gives {m:2^2=4} again. A block length of 3 divides 6.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the remainder when {m:8^47} is divided by 11.</p>
+      <ol class="steps">
+        <li>11 is prime, so {m:8^10=1~"(mod 11)"}. {m:47=4*10+7}, so {m:8^47=8^7~"(mod 11)"}. The exponent is now <span class="blank" data-answers="7">___</span>.</li>
+        <li>{m:8^2=64=9}, {m:8^4=81=4} and {m:8^6=8^4*8^2=36=3}, so {m:8^7=3*8=24=}<span class="blank" data-answers="2">___</span>{m:~"(mod 11)"}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:8^47=8^7~"(mod 11)"}, and {m:8^7=24=2~"(mod 11)"}, so the remainder is 2.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: powers and Fermat&rsquo;s little theorem</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Find the last digit of {m:3^2022}. Type only the number.</p>
+      <ol class="ladder"><li>The powers of 3 end in 3, 9, 7, 1, and then repeat.</li><li>{m:2022=505*4+2}. Which power in the cycle is the second?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You took the exponent as a multiple of 4. But {m:2022=505*4+2}, so the power is the second in the cycle, and the last digit is 9, not 1.</li>
+        <li data-if="2">You gave the remainder of the exponent. {m:2022=505*4+2}, so 2 says which power in the cycle to use, and {m:3^2=9} is the last digit.</li>
+      </ul>
+      <div class="solution"><p>The last digits of {m:3^1}, {m:3^2}, {m:3^3} and {m:3^4} are 3, 9, 7 and 1. {m:2022=505*4+2}, so the last digit of {m:3^2022} is that of {m:3^2}, which is 9.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Find the remainder when {m:2^45} is divided by 11. Type only the number.</p>
+      <ol class="ladder"><li>11 is prime, so {m:2^10=1~"(mod 11)"}.</li><li>{m:45=4*10+5}, so {m:2^45=2^5~"(mod 11)"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You gave the remainder of the exponent. {m:45=4*10+5}, so 5 is the power to use, and {m:2^5=32=10~"(mod 11)"}.</li>
+        <li data-if="32">You worked out {m:2^5=32} and did not reduce. {m:32=2*11+10}, so the remainder is 10.</li>
+      </ul>
+      <div class="solution"><p>{m:2^45=(2^10)^4*2^5=2^5=32=10~"(mod 11)"}, so the remainder is 10.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the remainder when {m:5^77} is divided by 7. Type only the number.</p>
+      <ol class="ladder"><li>7 is prime, so {m:5^6=1~"(mod 7)"}.</li><li>{m:77=12*6+5}, so {m:5^77=5^5~"(mod 7)"}. Reduce {m:5^2}, then {m:5^4}, then {m:5^5}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You gave the remainder of the exponent. {m:77=12*6+5}, so 5 is the power to use, and {m:5^5=3125=3~"(mod 7)"}.</li>
+        <li data-if="1">You said that Fermat makes every power 1. Only {m:5^6=1}, and 77 is not a multiple of 6, so {m:5^77=5^5=3~"(mod 7)"}.</li>
+      </ul>
+      <div class="solution"><p>{m:5^2=25=4}, {m:5^4=16=2} and {m:5^5=10=3~"(mod 7)"}. So {m:5^77=(5^6)^12*5^5=5^5=3~"(mod 7)"}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:k} such that {m:3^k=1~"(mod 13)"}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:3}, {m:3^2}, {m:3^3} in turn, reducing modulo 13, until you reach 1.</li><li>{m:3^2=9}, and {m:3^3=27}. What is 27 modulo 13?</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You gave the exponent from Fermat&rsquo;s theorem. {m:3^12=1~"(mod 13)"} is true, but it is not the smallest: {m:3^3=27=2*13+1}, so {m:k=3}.</li>
+        <li data-if="27">You gave the value {m:3^3=27}. The question asks for the power {m:k}, which is 3, and 27 leaves remainder 1 on division by 13.</li>
+      </ul>
+      <div class="solution"><p>{m:3^1=3}, {m:3^2=9} and {m:3^3=27=2*13+1}. So {m:3^3=1~"(mod 13)"}, and the smallest {m:k} is 3.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The powers {m:2^1}, {m:2^2}, {m:2^3} and so on are written modulo 9. How many different remainders do they take? Type only the number.</p>
+      <ol class="ladder"><li>List them: 2, 4, 8, and carry on, reducing modulo 9, until a remainder comes back.</li><li>{m:2^4=16=7} and {m:2^5=14=5}. What comes next?</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You used {m:9-1=8}, as in Fermat&rsquo;s theorem. But 9 is not prime, and the remainders 2, 4, 8, 7, 5, 1 come round again after 6 steps, so there are 6, not 8.</li>
+        <li data-if="9">You counted every remainder from 0 to 8. A power of 2 is never a multiple of 3, so it is never 0, 3 or 6, and there are 6 values, not 9.</li>
+      </ul>
+      <div class="solution"><p>The remainders are 2, 4, 8, 7, 5 and then {m:2^6=10=1}. Then {m:2^7=2} starts the cycle again, so there are 6 different remainders.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the remainder when {m:4^101} is divided by 15. Type only the number.</p>
+      <ol class="ladder"><li>{m:4^2=16}. What is 16 modulo 15?</li><li>{m:101=2*50+1}, so {m:4^101=(4^2)^50*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You used {m:4^2=1~"(mod 15)"} and forgot the leftover factor. {m:4^101=(4^2)^50*4=1*4=4}, so the remainder is 4, not 1.</li>
+        <li data-if="16">You gave the value {m:4^2=16}. The remainder must be less than 15, and 16 is one more than 15, so it reduces to 1, which then gets the leftover factor 4.</li>
+      </ul>
+      <div class="solution"><p>{m:4^2=16=1~"(mod 15)"}, so {m:4^101=(4^2)^50*4=1^50*4=4~"(mod 15)"}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is Fermat&rsquo;s little theorem?</p>
+      <ul class="options">
+        <li data-correct>If {m:p} is prime and {m:p} does not divide {m:a}, then {m:a^(p-1)=1~"(mod p)"}</li>
+        <li data-why="Try p equal to 3 and a equal to 2: 2 cubed is 8, which leaves remainder 2 and not 1. The true statement is that a to the p is congruent to a.">If {m:p} is prime, then {m:a^p=1~"(mod p)"} for every whole number {m:a}</li>
+        <li data-why="Try n equal to 4 and a equal to 2: 2 cubed is 8, which leaves remainder 0 on division by 4, not 1. The theorem needs a prime modulus, and a not a multiple of it.">If {m:n} is any whole number above 1, then {m:a^(n-1)=1~"(mod n)"} for every {m:a}</li>
+      </ul>
+      <ol class="ladder"><li>Test each option with a small prime or a small modulus.</li><li>Try {m:p=3} and {m:a=2}.</li></ol>
+      <div class="solution"><p>The first option is the theorem. For the second, {m:2^3=8=2~"(mod 3)"}, not 1. For the third, {m:2^3=8=0~"(mod 4)"}, not 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Tests for divisibility and proofs</h2>
+    <p>Every whole number is congruent modulo {m:n} to one of {m:0}, {m:1}, up to {m:n-1}. So a statement about <em>every</em> whole number {m:m} can be proved by trying only those {m:n} remainders, one after another. This is a proof, because each whole number falls into exactly one of the cases. The same idea explains the tests for divisibility that you know, such as adding the digits to test for 9, because {m:10=1~"(mod 9)"} makes every power of 10 leave remainder 1.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:10=1~"(mod 9)"}, so {m:10^k=1~"(mod 9)"} for every {m:k}, and a number is congruent modulo 9 to the <b>sum of its digits</b>. It is divisible by 9 exactly when that sum is. In the same way {m:10=-1~"(mod 11)"}, so {m:10^k=(-1)^k~"(mod 11)"}, and a number is congruent modulo 11 to its <b>alternating sum</b>: units digit, minus tens digit, plus hundreds digit, and so on. To prove a statement for every whole number {m:m}, work out the expression modulo {m:n} for {m:m=0}, 1, up to {m:n-1}, and show that each case gives what you want.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the test for 9</h3>
+      <p>Show that 61236 is divisible by 9.</p>
+      <ol class="steps">
+        <li>{m:61236=6*10^4+1*10^3+2*10^2+3*10+6}. Since {m:10=1~"(mod 9)"}, every power of 10 is 1 modulo 9.</li>
+        <li>So {m:61236=6+1+2+3+6=18~"(mod 9)"}, and {m:18=2*9=0~"(mod 9)"}.</li>
+        <li>The remainder is 0, so 9 divides 61236. Check: {m:61236=9*6804}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the test for 11</h3>
+      <p>Show that 82951 is divisible by 11.</p>
+      <ol class="steps">
+        <li>Since {m:10=-1~"(mod 11)"}, the powers of 10 go 1, {m:-1}, 1, {m:-1}, and so on, starting from the units digit.</li>
+        <li>So {m:82951=1-5+9-2+8=11~"(mod 11)"}, and {m:11=0~"(mod 11)"}.</li>
+        <li>The remainder is 0, so 11 divides 82951. Check: {m:82951=11*7541}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the squares modulo 4</h3>
+      <p>Show that a square number leaves remainder 0 or 1 when divided by 4.</p>
+      <ol class="steps">
+        <li>Every whole number {m:m} is congruent modulo 4 to 0, 1, 2 or 3, so try each.</li>
+        <li>{m:m=0}: {m:m^2=0}. {m:m=1}: {m:m^2=1}. {m:m=2}: {m:m^2=4=0}. {m:m=3}: {m:m^2=9=1~"(mod 4)"}.</li>
+        <li>So {m:m^2} is congruent to 0 or 1 in every case, and never to 2 or 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: divisible by 6 for every {m:m}</h3>
+      <p>Show that {m:m^3+5m} is divisible by 6 for every whole number {m:m}.</p>
+      <ol class="steps">
+        <li>Try {m:m=0}, 1, 2, 3, 4, 5 modulo 6. {m:m=0} gives 0. {m:m=1} gives {m:1+5=6}. {m:m=2} gives {m:8+10=18}.</li>
+        <li>{m:m=3} gives {m:27+15=42}. {m:m=4} gives {m:64+20=84}. {m:m=5} gives {m:125+25=150}.</li>
+        <li>{m:0}, {m:6}, {m:18}, {m:42}, {m:84} and {m:150} are all multiples of 6, so {m:m^3+5m=0~"(mod 6)"} in every case.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an expression that is never a multiple</h3>
+      <p>Show that {m:m^2+2} is never divisible by 5.</p>
+      <ol class="steps">
+        <li>Try {m:m=0}, 1, 2, 3, 4 modulo 5. The squares are 0, 1, 4, 9, 16, which are 0, 1, 4, 4, 1 modulo 5.</li>
+        <li>Adding 2 gives {m:0+2=2}, {m:1+2=3}, {m:4+2=6=1}, {m:4+2=6=1} and {m:1+2=3~"(mod 5)"}.</li>
+        <li>The values are 2, 3, 1, 1, 3, and none of them is 0. So 5 never divides {m:m^2+2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two consecutive squares</h3>
+      <p>Show that {m:m^2+(m+1)^2} always leaves remainder 1 when divided by 4.</p>
+      <ol class="steps">
+        <li>Try {m:m=0}, 1, 2, 3 modulo 4. {m:m=0}: {m:0+1=1}. {m:m=1}: {m:1+4=5=1}. {m:m=2}: {m:4+9=13=1}. {m:m=3}: {m:9+16=25=1~"(mod 4)"}.</li>
+        <li>Every case gives 1, so the remainder is always 1.</li>
+        <li>Check with {m:m=10}: {m:100+121=221=55*4+1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that {m:m^2+1} is never divisible by 3.</p>
+      <ol class="steps">
+        <li>Try {m:m=0}, 1, 2 modulo 3. {m:m=0}: {m:0+1=1}. {m:m=1}: {m:1+1=2}. {m:m=2}: {m:4+1=5}, which leaves <span class="blank" data-answers="2">___</span> on division by 3.</li>
+        <li>So {m:m^2+1} leaves remainder 1, 2 or 2, and is never congruent to <span class="blank" data-answers="0">___</span> modulo 3.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5=1*3+2}, so the three cases leave 1, 2 and 2. None of them is 0, so 3 never divides {m:m^2+1}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tests for divisibility and proofs</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the remainder when 7391568 is divided by 9. Type only the number.</p>
+      <ol class="ladder"><li>A number is congruent modulo 9 to the sum of its digits.</li><li>Add the digits 7, 3, 9, 1, 5, 6, 8, and then reduce the total modulo 9.</li></ol>
+      <ul class="wrong">
+        <li data-if="39">You gave the digit sum, which is 39, and did not reduce it. {m:39=4*9+3}, so the remainder is 3.</li>
+        <li data-if="4">You left out the last digit 8. The digits 7, 3, 9, 1, 5, 6 add to 31, which leaves 4, but all seven digits add to 39, which leaves 3.</li>
+      </ul>
+      <div class="solution"><p>{m:7+3+9+1+5+6+8=39=4*9+3}, so the remainder is 3.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The five-digit number 52?83 has a missing digit, shown as ?. Find the digit that makes the number divisible by 11. Type only the number.</p>
+      <ol class="ladder"><li>Use the alternating sum, starting from the units digit: 3, minus 8, plus the missing digit, minus 2, plus 5.</li><li>The numbers apart from the missing digit give {m:3-8-2+5=-2}. Find the digit that makes the whole sum a multiple of 11.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You used the digit sum, which is the test for 9, not 11. {m:5+2+4+8+3=22} is a multiple of 11, but the number 52483 is not, since its alternating sum is {m:3-8+4-2+5=2}.</li>
+        <li data-if="9">You used the test for 9: {m:5+2+9+8+3=27}. For 11 the alternating sum {m:3-8+9-2+5=7} is not a multiple of 11, so 9 fails.</li>
+      </ul>
+      <div class="solution"><p>The alternating sum is the missing digit plus {m:3-8-2+5=-2}. It is a multiple of 11 when the digit is 2, which gives 0. Check: {m:52283=11*4753}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many of the numbers {m:m=0}, 1, 2, 3, 4, 5, 6, 7 satisfy {m:m^2=1~"(mod 8)"}? Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:m^2} for each, and reduce modulo 8.</li><li>{m:1^2=1}. What about {m:3^2=9}, {m:5^2=25} and {m:7^2=49}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You found only {m:m=1} and {m:m=7}, as if there were only two square roots of 1. But {m:3^2=9=1} and {m:5^2=25=1~"(mod 8)"} too, so there are 4, not 2.</li>
+        <li data-if="1">You found only {m:m=1}. {m:7^2=49=6*8+1}, {m:3^2=9=1*8+1} and {m:5^2=25=3*8+1} also leave 1, so there are 4, not 1.</li>
+      </ul>
+      <div class="solution"><p>The squares modulo 8 are 0, 1, 4, 1, 0, 1, 4, 1 for {m:m=0} to 7. Four of them equal 1, for {m:m=1}, 3, 5 and 7.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many different remainders can a square number leave when it is divided by 7? Type only the number.</p>
+      <ol class="ladder"><li>Square {m:m=0}, 1, 2, 3, 4, 5, 6 and reduce modulo 7.</li><li>{m:4^2=16=2}, and {m:5^2=25=4}. Count the different values.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You left out 0. The square of 7, or of any multiple of 7, leaves 0, so the remainders are 0, 1, 2 and 4, which is 4 values, not 3.</li>
+        <li data-if="7">You counted all seven possible remainders. The squares of 0 to 6 leave only 0, 1, 4, 2, 2, 4, 1, which is 4 different values, not 7.</li>
+      </ul>
+      <div class="solution"><p>The squares leave 0, 1, 4, 2, 2, 4, 1, which gives the four values 0, 1, 2 and 4.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:m} such that {m:m^2=2~"(mod 7)"}. Type only the number.</p>
+      <ol class="ladder"><li>Try {m:m=1}, 2, 3, and so on, reducing {m:m^2} modulo 7.</li><li>{m:1^2=1} and {m:2^2=4}. Which is next?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You gave the other solution. {m:4^2=16=2~"(mod 7)"} is true, but 3 is smaller, since {m:3^2=9=2~"(mod 7)"}.</li>
+        <li data-if="9">You gave the square {m:3^2=9}. The question asks for the number {m:m}, which is 3, and 9 leaves 2 on division by 7.</li>
+      </ul>
+      <div class="solution"><p>{m:1^2=1}, {m:2^2=4} and {m:3^2=9=1*7+2}. So {m:m=3} is the smallest.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:m} from 1 to 30 is {m:m^2+1} divisible by 5? Type only the number.</p>
+      <ol class="ladder"><li>Find which remainders of {m:m} modulo 5 make {m:m^2+1} a multiple of 5.</li><li>{m:m=2}: {m:4+1=5}. {m:m=3}: {m:9+1=10}. The others fail.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You counted only {m:m=2~"(mod 5)"}, which gives 2, 7, 12, 17, 22 and 27, so 6 numbers. {m:m=3~"(mod 5)"} also works, giving 3, 8, 13, 18, 23 and 28, so the total is 12.</li>
+      </ul>
+      <div class="solution"><p>{m:m^2+1} is a multiple of 5 only when {m:m=2} or 3 modulo 5. In 1 to 30 that is 2, 7, 12, 17, 22, 27 and 3, 8, 13, 18, 23, 28, which is 12 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the remainder when {m:10^50+1} is divided by 11. Type only the number.</p>
+      <ol class="ladder"><li>{m:10=-1~"(mod 11)"}, so {m:10^50=(-1)^50}.</li><li>Is the power 50 even or odd? Then add 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You found that {m:10^50=1} and dropped the {m:+1}. The remainder of {m:10^50+1} is {m:1+1=2}, not 1.</li>
+        <li data-if="0">You took {m:(-1)^50} as {m:-1}, as if the power were odd. 50 is even, so {m:(-1)^50=1}, and {m:1+1=2}, not 0.</li>
+      </ul>
+      <div class="solution"><p>{m:10^50=(-1)^50=1~"(mod 11)"}, so {m:10^50+1=1+1=2~"(mod 11)"}. The remainder is 2.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these whole numbers cannot be a perfect square?</p>
+      <ul class="options">
+        <li data-correct>{m:7843}</li>
+        <li data-why="This is 89 times 89, so it is a perfect square. It leaves remainder 1 on division by 4, which a square is allowed to do.">{m:7921}</li>
+        <li data-why="This is 88 times 88, so it is a perfect square. It leaves remainder 0 on division by 4, which a square is allowed to do.">{m:7744}</li>
+      </ul>
+      <ol class="ladder"><li>A square leaves remainder 0 or 1 when divided by 4.</li><li>A number leaves the same remainder modulo 4 as its last two digits.</li></ol>
+      <div class="solution"><p>{m:43=10*4+3}, so 7843 leaves 3 on division by 4, and a square never does. {m:7921=1980*4+1} and {m:7744=1936*4+0} are both possible, and they are {m:89^2} and {m:88^2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Solving linear congruences</h2>
+    <p>To solve {m:a x=b~"(mod n)"} you would like to divide by {m:a}. A fraction such as {m:frac(b, a)} has {m:b} as its numerator and {m:a} as its denominator, and it only makes sense modulo {m:n} if there is a whole number {m:u} that acts as {m:frac(1, a)}, that is, with {m:a u=1~"(mod n)"}. Such a {m:u} is the <em>inverse</em> of {m:a} modulo {m:n}. Bezout&rsquo;s identity from the last topic says exactly when it exists: if the HCF of {m:a} and {m:n} is 1, then {m:a u+n v=1} for whole numbers {m:u} and {m:v}, and reducing modulo {m:n} gives {m:a u=1}. Euclid&rsquo;s algorithm, worked back, finds {m:u}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> let {m:d} be the HCF of {m:a} and {m:n}. If {m:d=1}, then {m:a} has an inverse {m:u}, found by working back through Euclid&rsquo;s algorithm (or by trial for small numbers), and {m:a x=b~"(mod n)"} has exactly one solution from 0 to {m:n-1}, namely {m:x=u b~"(mod n)"}. If {m:d>1}, there is <b>no solution</b> unless {m:d} divides {m:b}. If {m:d} does divide {m:b}, divide {m:a}, {m:b} <em>and</em> {m:n} by {m:d} to get a congruence with an inverse. It has one solution {m:x_1} modulo {m:frac(n, d)}, so the original has {m:d} solutions modulo {m:n}, namely {m:x=x_1+frac(n, d)t} for {m:t=0}, 1, up to {m:d-1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an inverse with Euclid</h3>
+      <p>Find the inverse of 17 modulo 43, as a number from 1 to 42.</p>
+      <ol class="steps">
+        <li>Euclid&rsquo;s algorithm: {m:43=2*17+9}, {m:17=1*9+8}, {m:9=1*8+1}. The HCF is 1, so an inverse exists.</li>
+        <li>Work back: {m:1=9-8=9-(17-9)=2*9-17=2*(43-2*17)-17=2*43-5*17}.</li>
+        <li>So {m:17*(-5)=1~"(mod 43)"}, and {m:-5+43=38}. The inverse is 38. Check: {m:17*38=646=15*43+1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the inverse</h3>
+      <p>Solve {m:17x=11~"(mod 43)"}, giving {m:x} from 0 to 42.</p>
+      <ol class="steps">
+        <li>Multiply both sides by the inverse 38: {m:x=38*11=418~"(mod 43)"}.</li>
+        <li>{m:418=9*43+31}, so {m:x=31}.</li>
+        <li>Check: {m:17*31=527=12*43+11}, which leaves 11.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an inverse found by trial</h3>
+      <p>Solve {m:7x=3~"(mod 20)"}, giving {m:x} from 0 to 19.</p>
+      <ol class="steps">
+        <li>The HCF of 7 and 20 is 1. Try multiples of 7: {m:7*3=21=1~"(mod 20)"}, so the inverse of 7 is 3.</li>
+        <li>{m:x=3*3=9~"(mod 20)"}.</li>
+        <li>Check: {m:7*9=63=3*20+3}, which leaves 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative number on the right</h3>
+      <p>Solve {m:4x=-3~"(mod 11)"}, giving {m:x} from 0 to 10.</p>
+      <ol class="steps">
+        <li>{m:4*3=12=1~"(mod 11)"}, so the inverse of 4 is 3.</li>
+        <li>{m:x=3*(-3)=-9~"(mod 11)"}, and {m:-9+11=2}. So {m:x=2}.</li>
+        <li>Check: {m:4*2=8}, and {m:8-(-3)=11}, which 11 divides.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no solution</h3>
+      <p>Show that {m:6x=5~"(mod 9)"} has no solution.</p>
+      <ol class="steps">
+        <li>The HCF of 6 and 9 is 3.</li>
+        <li>A solution would need {m:6x-9j=5} for some whole number {m:j}. The left side is a multiple of 3, since 3 divides 6 and 9.</li>
+        <li>But 3 does not divide 5, so there is no solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: several solutions</h3>
+      <p>Solve {m:6x=12~"(mod 15)"}, giving every {m:x} from 0 to 14.</p>
+      <ol class="steps">
+        <li>The HCF of 6 and 15 is 3, and 3 divides 12, so there are 3 solutions. Divide through by 3, including the modulus: {m:2x=4~"(mod 5)"}.</li>
+        <li>The inverse of 2 modulo 5 is 3, so {m:x=3*4=12=2~"(mod 5)"}. So {m:x=2+5t}.</li>
+        <li>The values from 0 to 14 are 2, 7 and 12. Check {m:x=7}: {m:6*7=42=2*15+12}. Check {m:x=12}: {m:6*12=72=4*15+12}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:8x=5~"(mod 21)"}, giving {m:x} from 0 to 20.</p>
+      <ol class="steps">
+        <li>{m:8*8=64=3*21+1}, so the inverse of 8 modulo 21 is <span class="blank" data-answers="8">___</span>.</li>
+        <li>{m:x=8*5=40=1*21+19}, so {m:x=}<span class="blank" data-answers="19">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The inverse is 8, and {m:x=8*5=40=19~"(mod 21)"}. Check: {m:8*19=152=7*21+5}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: solving linear congruences</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the inverse of 9 modulo 17, as a number from 1 to 16. Type only the number.</p>
+      <ol class="ladder"><li>You need a whole number {m:u} with {m:9u=1~"(mod 17)"}.</li><li>Try {m:9*2=18}. What is 18 modulo 17?</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You found the number with {m:9*15=135=7*17+16}, which leaves 16, or {m:-1}, not 1. The inverse is 2, since {m:9*2=18=1*17+1}.</li>
+        <li data-if="18">You gave the product {m:9*2=18}. The inverse is the multiplier 2, and 18 is the product, which leaves 1 on division by 17.</li>
+      </ul>
+      <div class="solution"><p>{m:9*2=18=1*17+1}, so {m:9*2=1~"(mod 17)"}. The inverse is 2.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve {m:4x=7~"(mod 13)"}, giving {m:x} from 0 to 12. Type only the number.</p>
+      <ol class="ladder"><li>Find the inverse of 4 modulo 13: {m:4*10=40}.</li><li>{m:40=3*13+1}, so the inverse is 10. Multiply both sides by it and reduce.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You gave the inverse of 4, which is 10. The solution is the inverse times 7: {m:10*7=70=5*13+5}, so {m:x=5}.</li>
+        <li data-if="70">You multiplied by the inverse and did not reduce. {m:70=5*13+5}, so {m:x=5}, not 70.</li>
+      </ul>
+      <div class="solution"><p>{m:x=10*7=70=5*13+5}, so {m:x=5}. Check: {m:4*5=20=1*13+7}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Solve {m:11x=4~"(mod 30)"}, giving {m:x} from 0 to 29. Type only the number.</p>
+      <ol class="ladder"><li>Find the inverse of 11 modulo 30: try {m:11*11=121}.</li><li>{m:121=4*30+1}, so the inverse is 11. Multiply both sides by it and reduce.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You gave the inverse of 11, which is 11. The solution is the inverse times 4: {m:11*4=44=1*30+14}, so {m:x=14}.</li>
+        <li data-if="44">You multiplied by the inverse and did not reduce. {m:44=1*30+14}, so {m:x=14}, not 44.</li>
+      </ul>
+      <div class="solution"><p>{m:x=11*4=44=14~"(mod 30)"}. Check: {m:11*14=154=5*30+4}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} from 0 to 34 satisfy {m:14x=21~"(mod 35)"}? Type only the number.</p>
+      <ol class="ladder"><li>Find the HCF of 14 and 35, and see whether it divides 21.</li><li>The HCF is 7, and 7 divides 21. Divide through by 7, including the modulus.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You assumed there is one solution. That is only so when the HCF is 1. Here the HCF is 7 and there are 7 solutions: 4, 9, 14, 19, 24, 29 and 34.</li>
+        <li data-if="5">You gave the new modulus {m:frac(35, 7)=5}. That is the spacing between solutions, not how many there are: from 0 to 34 there are 7.</li>
+      </ul>
+      <div class="solution"><p>{m:14x=21~"(mod 35)"} becomes {m:2x=3~"(mod 5)"}, so {m:x=4~"(mod 5)"}. From 0 to 34 that gives 4, 9, 14, 19, 24, 29 and 34, which is 7 solutions.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:x} such that {m:6x=9~"(mod 15)"}. Type only the number.</p>
+      <ol class="ladder"><li>The HCF of 6 and 15 is 3, and 3 divides 9. Divide through by 3, including the modulus.</li><li>{m:2x=3~"(mod 5)"}. The inverse of 2 modulo 5 is 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You divided by 3 but kept the modulus 15, which gives {m:2x=3~"(mod 15)"} and {m:x=9}. That is a solution ({m:6*9=54=3*15+9}), but not the smallest. The modulus should be {m:frac(15, 3)=5}, so {m:x=4}.</li>
+        <li data-if="3">You gave {m:frac(9, 3)=3}, the right side after dividing. But {m:6*3=18=1*15+3} leaves 3 and not 9, so 3 is not a solution.</li>
+      </ul>
+      <div class="solution"><p>{m:2x=3~"(mod 5)"}, so {m:x=3*3=9=4~"(mod 5)"}. The smallest positive solution is 4. Check: {m:6*4=24=1*15+9}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">For how many values of {m:b} from 0 to 11 does {m:4x=b~"(mod 12)"} have a solution? Type only the number.</p>
+      <ol class="ladder"><li>The HCF of 4 and 12 is 4. When is there a solution?</li><li>There is a solution exactly when 4 divides {m:b}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You assumed every {m:b} works. The HCF is 4, so only the multiples of 4 do, and that is 3 values, not 12.</li>
+        <li data-if="2">You left out {m:b=0}. It works, with {m:x=0}, since 4 divides 0. So the values are 0, 4 and 8, which is 3, not 2.</li>
+      </ul>
+      <div class="solution"><p>4 must divide {m:b}, so {m:b=0}, 4 or 8. That is 3 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these congruences has no solution?</p>
+      <ul class="options">
+        <li data-correct>{m:6x=10~"(mod 15)"}</li>
+        <li data-why="The highest common factor of 6 and 15 is 3, and 3 divides 9, so solutions exist. For example, 4 gives 24, which leaves 9 on division by 15.">{m:6x=9~"(mod 15)"}</li>
+        <li data-why="The numbers 11 and 15 have no common factor, so 11 has an inverse modulo 15 and there is always a solution. For example, 5 gives 55, which leaves 10.">{m:11x=10~"(mod 15)"}</li>
+      </ul>
+      <ol class="ladder"><li>Find the HCF of the number multiplying {m:x} and the modulus.</li><li>There is a solution exactly when that HCF divides the number on the right.</li></ol>
+      <div class="solution"><p>The HCF of 6 and 15 is 3, and 3 does not divide 10, so the first has no solution. The others do: {m:6*4=24=9~"(mod 15)"} and {m:11*5=55=10~"(mod 15)"}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does {m:8x=3~"(mod 12)"} have no solution?</p>
+      <ul class="options">
+        <li data-correct>The HCF of 8 and 12 is 4, and 4 does not divide 3</li>
+        <li data-why="Multiples of 8 can be larger than 12 and then be reduced modulo 12, so size alone proves nothing. The reason is about the highest common factor.">No multiple of 8 is as small as 3</li>
+        <li data-why="Not being coprime does not rule out solutions. For example, 8x with x equal to 2 gives 16, which leaves 4 on division by 12, so some right sides are possible.">8 and 12 are not coprime, so a congruence with coefficient 8 and modulus 12 never has a solution</li>
+      </ul>
+      <ol class="ladder"><li>Find the HCF of 8 and 12.</li><li>Does that HCF divide 3?</li></ol>
+      <div class="solution"><p>{m:12=1*8+4} and {m:8=2*4+0}, so the HCF is 4. Every value of {m:8x-12j} is a multiple of 4, and 3 is not.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Simultaneous congruences</h2>
+    <p>Sometimes you know the remainders of a number on division by two or more different numbers, and want the number itself. For example, a number leaves remainder 2 when divided by 5 and remainder 3 when divided by 7. This is a pair of <em>simultaneous congruences</em>, {m:x=r_1~"(mod n_1)"} and {m:x=r_2~"(mod n_2)"}. The method is to write the first as {m:x=r_1+n_1 t}, put that into the second, and solve the linear congruence for {m:t} using lesson 4. When the two moduli have no common factor, this always works, and the answer repeats every {m:n_1 n_2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:n_1} and {m:n_2} are coprime, the pair {m:x=r_1~"(mod n_1)"} and {m:x=r_2~"(mod n_2)"} has exactly one solution modulo {m:n_1 n_2} (the <em>Chinese remainder theorem</em>). To find it, write {m:x=r_1+n_1 t}, substitute into the second congruence, solve for {m:t}, and put {m:t} back. For three or more congruences, combine two at a time. If the moduli share a factor, the pair has a solution only if {m:r_1} and {m:r_2} leave the same remainder on division by the HCF of the moduli, and then the solution repeats every lowest common multiple of {m:n_1} and {m:n_2}, not every product.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two coprime moduli</h3>
+      <p>Find the solution of {m:x=2~"(mod 5)"} and {m:x=3~"(mod 7)"}, as a number from 0 to 34.</p>
+      <ol class="steps">
+        <li>Write {m:x=2+5t}. Put this into the second congruence: {m:2+5t=3~"(mod 7)"}, so {m:5t=1~"(mod 7)"}.</li>
+        <li>{m:5*3=15=1~"(mod 7)"}, so the inverse of 5 is 3, and {m:t=3~"(mod 7)"}. Take {m:t=3}: {m:x=2+5*3=17}.</li>
+        <li>So {m:x=17~"(mod 35)"}. Check: {m:17=3*5+2} and {m:17=2*7+3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three congruences</h3>
+      <p>Find the solution of {m:x=1~"(mod 3)"}, {m:x=2~"(mod 4)"} and {m:x=3~"(mod 5)"}, as a number from 0 to 59.</p>
+      <ol class="steps">
+        <li>First two: {m:x=1+3t}, so {m:1+3t=2~"(mod 4)"} and {m:3t=1~"(mod 4)"}. {m:3*3=9=1~"(mod 4)"}, so {m:t=3} and {m:x=10~"(mod 12)"}.</li>
+        <li>Now {m:x=10+12t}, and {m:10+12t=3~"(mod 5)"}. {m:10=0} and {m:12=2~"(mod 5)"}, so {m:2t=3~"(mod 5)"}.</li>
+        <li>{m:2*4=8=3~"(mod 5)"}, so {m:t=4} and {m:x=10+12*4=58~"(mod 60)"}. Check: {m:58=19*3+1}, {m:58=14*4+2} and {m:58=11*5+3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: moduli with a common factor</h3>
+      <p>Find the solution of {m:x=5~"(mod 12)"} and {m:x=11~"(mod 18)"}, as a number from 0 to 35.</p>
+      <ol class="steps">
+        <li>The HCF of 12 and 18 is 6. {m:11-5=6}, which 6 divides, so the two agree and a solution exists.</li>
+        <li>Write {m:x=5+12t}. Then {m:5+12t=11~"(mod 18)"}, so {m:12t=6~"(mod 18)"}. Divide by 6, including the modulus: {m:2t=1~"(mod 3)"}, so {m:t=2~"(mod 3)"}.</li>
+        <li>Take {m:t=2}: {m:x=5+24=29}. The solution repeats every lowest common multiple 36, not every product 216, so {m:x=29~"(mod 36)"}. Check: {m:29-5=24=2*12} and {m:29-11=18=1*18}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no solution</h3>
+      <p>Show that {m:x=1~"(mod 6)"} and {m:x=2~"(mod 9)"} have no common solution.</p>
+      <ol class="steps">
+        <li>The HCF of 6 and 9 is 3.</li>
+        <li>If {m:x=1~"(mod 6)"}, then {m:x=1+6j}, which leaves 1 on division by 3. If {m:x=2~"(mod 9)"}, then {m:x=2+9j}, which leaves 2 on division by 3.</li>
+        <li>No number leaves both 1 and 2 on division by 3, so there is no solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a problem in words</h3>
+      <p>A number leaves remainder 3 when divided by 4 and remainder 5 when divided by 7. Find the smallest positive such number.</p>
+      <ol class="steps">
+        <li>{m:x=5+7t}, and {m:5+7t=3~"(mod 4)"}. {m:5=1} and {m:7=3~"(mod 4)"}, so {m:1+3t=3} and {m:3t=2~"(mod 4)"}.</li>
+        <li>{m:3*3=9=1~"(mod 4)"}, so the inverse of 3 is 3, and {m:t=3*2=6=2~"(mod 4)"}.</li>
+        <li>Take {m:t=2}: {m:x=5+14=19}. Check: {m:19=4*4+3} and {m:19=2*7+5}. The solutions are 19, 47, 75, and so on.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the solution of {m:x=3~"(mod 8)"} and {m:x=5~"(mod 11)"}, as a number from 0 to 87.</p>
+      <ol class="steps">
+        <li>{m:x=3+8t}, so {m:3+8t=5~"(mod 11)"} and {m:8t=2~"(mod 11)"}. {m:8*7=56=1~"(mod 11)"}, so {m:t=7*2=14=}<span class="blank" data-answers="3">___</span>{m:~"(mod 11)"}.</li>
+        <li>{m:x=3+8*3=}<span class="blank" data-answers="27">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:t=3}, so {m:x=3+24=27~"(mod 88)"}. Check: {m:27=3*8+3} and {m:27=2*11+5}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: simultaneous congruences</h2>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Find the least positive whole number {m:x} such that {m:x=4~"(mod 7)"} and {m:x=3~"(mod 8)"}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x=3+8t}, and put it into the first congruence.</li><li>{m:3+8t=4~"(mod 7)"}, and {m:8=1~"(mod 7)"}, so {m:3+t=4~"(mod 7)"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="52">You swapped the remainders and solved {m:x=3~"(mod 7)"} and {m:x=4~"(mod 8)"}, which gives 52. The question asks for remainder 4 on division by 7, and {m:11=1*7+4} and {m:11=1*8+3} fit.</li>
+        <li data-if="1">You gave {m:t=1}. The solution is {m:x=3+8*1=11}, and 11 is the number that leaves 4 on division by 7.</li>
+      </ul>
+      <div class="solution"><p>{m:x=3+8t} and {m:3+t=4~"(mod 7)"}, so {m:t=1} and {m:x=11}. Check: {m:11=1*7+4} and {m:11=1*8+3}.</p></div>
+    </div>
+    <div class="q" data-answers="83" data-mode="value">
+      <p class="qtext">Find the least positive whole number {m:x} such that {m:x=2~"(mod 9)"} and {m:x=5~"(mod 13)"}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x=5+13t}. Then {m:5+13t=2~"(mod 9)"}, and {m:13=4~"(mod 9)"}.</li><li>{m:4t=-3~"(mod 9)"}, which is {m:4t=6~"(mod 9)"}. The inverse of 4 modulo 9 is 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You gave {m:t=7*6=42=6~"(mod 9)"}, not {m:x}. Then {m:x=5+13*6=83}.</li>
+        <li data-if="-34">You took {m:t=-3}, which gives {m:x=5-39=-34}. That satisfies both, but it is not positive. Add the repeat length {m:9*13=117} to get {m:-34+117=83}.</li>
+      </ul>
+      <div class="solution"><p>{m:t=7*6=42=6~"(mod 9)"}, so {m:x=5+13*6=83}. Check: {m:83=9*9+2} and {m:83=6*13+5}.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">Find the least positive whole number {m:x} such that {m:x=3~"(mod 8)"} and {m:x=7~"(mod 12)"}. Type only the number.</p>
+      <ol class="ladder"><li>The HCF of 8 and 12 is 4, and {m:7-3=4}, so a solution exists.</li><li>List the numbers that leave 7 on division by 12: 7, 19, 31, and so on. Which leaves 3 on division by 8?</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You gave the first number in the list for the second congruence. {m:7=0*8+7} leaves 7, not 3, on division by 8. The least solution is 19.</li>
+        <li data-if="24">You gave the repeat length, the lowest common multiple of 8 and 12, which is 24. The least solution is 19, and the next is {m:19+24=43}.</li>
+      </ul>
+      <div class="solution"><p>The numbers 7, 19, 31 leave 7, 3, 7 on division by 8. So 19 is the first, and {m:19=2*8+3} and {m:19=1*12+7}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} from 0 to 59 satisfy both {m:x=2~"(mod 5)"} and {m:x=3~"(mod 6)"}? Type only the number.</p>
+      <ol class="ladder"><li>5 and 6 are coprime, so there is one solution in every block of 30.</li><li>Find the one from 0 to 29, and then add 30.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You found only 27. The solutions repeat every 30, so 57 also works: {m:57=11*5+2} and {m:57=9*6+3}. So there are 2, not 1.</li>
+        <li data-if="30">You gave the repeat length 30. That is the gap between solutions, and from 0 to 59 the solutions are 27 and 57, which is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:x=2+5t} and {m:2+5t=3~"(mod 6)"}, so {m:5t=1~"(mod 6)"} and {m:t=5}. Then {m:x=27}, with repeat 30. So 27 and 57 are the solutions, and there are 2.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A number {m:x} leaves remainder 2 when divided by 3 and remainder 3 when divided by 5. Find the remainder when {m:x} is divided by 15. Type only the number.</p>
+      <ol class="ladder"><li>The moduli 3 and 5 are coprime, so {m:x} is fixed modulo 15.</li><li>List the numbers that leave 3 on division by 5: 3, 8, 13. Which leaves 2 on division by 3?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You added the remainders {m:2+3=5}. But 5 leaves 2 on division by 3 and 0 on division by 5, so it does not leave 3. The answer is 8.</li>
+        <li data-if="6">You multiplied the remainders {m:2*3=6}. But 6 leaves 0 on division by 3, not 2. The answer is 8.</li>
+      </ul>
+      <div class="solution"><p>{m:x=3+5t} and {m:3+5t=2~"(mod 3)"}, so {m:2t=-1~"(mod 3)"} and {m:t=1}. Then {m:x=8}. Check: {m:8=2*3+2} and {m:8=1*5+3}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} from 0 to 35 satisfy both {m:x=1~"(mod 6)"} and {m:x=3~"(mod 9)"}? Type only the number.</p>
+      <ol class="ladder"><li>The HCF of 6 and 9 is 3. What remainder does each congruence give on division by 3?</li><li>{m:x=1+6j} leaves 1 on division by 3. What does {m:x=3+9j} leave?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You assumed a solution exists and counted blocks of 18, the lowest common multiple, in 0 to 35. But 1 and 3 leave different remainders on division by 3, so there are none, not 2.</li>
+        <li data-if="1">You assumed there is exactly one solution. The HCF of the moduli is 3, and {m:1-3=-2} is not a multiple of 3, so there are none, not 1.</li>
+      </ul>
+      <div class="solution"><p>A number {m:1+6j} leaves 1 on division by 3, and a number {m:3+9j} leaves 0. They never agree, so there are 0 solutions.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these pairs of congruences has no solution?</p>
+      <ul class="options">
+        <li data-correct>{m:x=2~"(mod 4)"} and {m:x=3~"(mod 6)"}</li>
+        <li data-why="The moduli 4 and 6 have highest common factor 2, and 1 and 3 both leave 1 on division by 2, so the pair agrees. For example, 9 leaves 1 on division by 4 and 3 on division by 6.">{m:x=1~"(mod 4)"} and {m:x=3~"(mod 6)"}</li>
+        <li data-why="The moduli 5 and 6 are coprime, so there is always a solution. For example, 27 leaves 2 on division by 5 and 3 on division by 6.">{m:x=2~"(mod 5)"} and {m:x=3~"(mod 6)"}</li>
+      </ul>
+      <ol class="ladder"><li>Find the HCF of the two moduli, and see what each remainder is on division by it.</li><li>A solution exists when the two remainders agree.</li></ol>
+      <div class="solution"><p>The HCF of 4 and 6 is 2. The number 2 leaves 0 on division by 2, but 3 leaves 1, so the first pair has no solution. The other two pairs agree on the common factor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:a=b~"(mod n)"} exactly when {m:a} and {m:b} leave the same remainder on division by {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:a=n q_1+r_1} and {m:b=n q_2+r_2}, with {m:0<=r_1<n} and {m:0<=r_2<n}.</li><li>Look at {m:a-b=n(q_1-q_2)+(r_1-r_2)}, and at the size of {m:r_1-r_2}.</li></ol>
+      <div class="solution">
+        <p>{m:a-b=n(q_1-q_2)+(r_1-r_2)}. If {m:r_1=r_2}, then {m:a-b=n(q_1-q_2)}, so {m:n} divides {m:a-b}. Conversely, if {m:n} divides {m:a-b}, then {m:n} divides {m:r_1-r_2}. But {m:-n<r_1-r_2<n}, and the only multiple of {m:n} in that range is 0, so {m:r_1=r_2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for writing both numbers as {m:n q+r}, and subtracting</li><li><b>A1</b> for equal remainders giving {m:a-b=n(q_1-q_2)}, so {m:n} divides {m:a-b}</li><li><b>A1</b> for {m:n} divides {m:r_1-r_2} with {m:-n<r_1-r_2<n}, so {m:r_1=r_2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that the sum of two square numbers never leaves remainder 3 when divided by 4. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>First find the possible remainders of one square number modulo 4, by trying a whole number congruent to 0, 1, 2 and 3.</li><li>Then add every pair of those remainders.</li></ol>
+      <div class="solution">
+        <p>A whole number {m:m} is congruent to 0, 1, 2 or 3 modulo 4, and {m:m^2} is congruent to {m:0}, {m:1}, {m:4=0} or {m:9=1}. So every square is congruent to 0 or 1. The sum of two squares is then congruent to {m:0+0=0}, {m:0+1=1} or {m:1+1=2}. None of these is 3.</p>
+        <ul class="markscheme"><li><b>M1</b> for trying the four cases {m:m=0}, 1, 2, 3 modulo 4</li><li><b>A1</b> for every square congruent to 0 or 1</li><li><b>M1</b> for adding the possible remainders in pairs</li><li><b>A1</b> for the sums 0, 1 and 2, never 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Use Fermat&rsquo;s little theorem to show that {m:m^5-m} is divisible by 5 for every whole number {m:m}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take two cases: 5 divides {m:m}, and 5 does not divide {m:m}.</li><li>In the second case, Fermat says {m:m^4=1~"(mod 5)"}. Multiply by {m:m}.</li></ol>
+      <div class="solution">
+        <p>If 5 divides {m:m}, then 5 divides {m:m^5} and {m:m}, so it divides {m:m^5-m}. If 5 does not divide {m:m}, then since 5 is prime, {m:m^4=1~"(mod 5)"}. Multiplying by {m:m} gives {m:m^5=m~"(mod 5)"}, so 5 divides {m:m^5-m}. Both cases work.</p>
+        <ul class="markscheme"><li><b>B1</b> for the case where 5 divides {m:m}, so 5 divides {m:m^5-m}</li><li><b>M1</b> for {m:m^4=1~"(mod 5)"} when 5 does not divide {m:m}</li><li><b>A1</b> for {m:m^5=m~"(mod 5)"}, so 5 divides {m:m^5-m}, in both cases</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Given that the HCF of {m:a} and {m:n} is 1, show that {m:a x=b~"(mod n)"} has a solution, whatever whole number {m:b} is. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Bezout&rsquo;s identity gives whole numbers {m:u} and {m:v} with {m:a u+n v=1}. Reduce it modulo {m:n}.</li><li>Then multiply by {m:b}, and say what {m:x} is.</li></ol>
+      <div class="solution">
+        <p>By Bezout, {m:a u+n v=1} for whole numbers {m:u} and {m:v}. Modulo {m:n}, {m:n v=0}, so {m:a u=1~"(mod n)"}. Multiplying by {m:b}, {m:a(u b)=b~"(mod n)"}. So {m:x=u b} is a solution.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:a u+n v=1} from Bezout</li><li><b>M1</b> for {m:n v=0}, so {m:a u=1~"(mod n)"}</li><li><b>M1</b> for multiplying both sides by {m:b}</li><li><b>A1</b> for {m:x=u b} as a solution</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the remainders back to the number</h2>
+    <p>So far you started with a number and its modulus and found the remainder. You can also start with the answer and ask which numbers or moduli could give it. If {m:a=b~"(mod n)"}, then {m:n} divides {m:a-b}, so the modulus must be a factor of the difference. If a number leaves the same remainder on division by several numbers, it is that remainder plus a multiple of their lowest common multiple. And a linear congruence has a solution only for certain right sides, which you can list.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the number and modulus to the remainder: 59 divided by 8 leaves 3, so {m:59=3~"(mod 8)"}, and {m:59-3=56} is a multiple of 8.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the remainders to the modulus: if 59 and 3 are congruent modulo {m:n}, then {m:n} divides 56, so {m:n} is one of 1, 2, 4, 7, 8, 14, 28 or 56.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the modulus</h3>
+      <p>Given that {m:75=19~"(mod n)"} and {m:n>10}, find every possible value of {m:n}.</p>
+      <ol class="steps">
+        <li>{m:75-19=56}, so {m:n} divides 56.</li>
+        <li>The factors of 56 are 1, 2, 4, 7, 8, 14, 28 and 56. Those bigger than 10 are 14, 28 and 56.</li>
+        <li>Check {m:n=14}: {m:75=5*14+5} and {m:19=1*14+5}, which both leave 5.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the right side</h3>
+      <p>The solution of {m:3x=b~"(mod 10)"} is {m:x=7~"(mod 10)"}. Find {m:b}, from 0 to 9.</p>
+      <ol class="steps">
+        <li>Multiply the solution by 3: {m:b=3*7=21~"(mod 10)"}.</li>
+        <li>{m:21=2*10+1}, so {m:b=1}.</li>
+        <li>Check: {m:3x=1~"(mod 10)"} has the solution {m:x=7}, since {m:3*7=21=1~"(mod 10)"}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same remainder on several divisions</h3>
+      <p>Find the smallest whole number bigger than 3 that leaves remainder 3 when divided by 4, by 6 and by 10.</p>
+      <ol class="steps">
+        <li>If {m:x} leaves 3 each time, then {m:x-3} is a multiple of 4, of 6 and of 10.</li>
+        <li>The lowest common multiple of 4, 6 and 10 is 60. So {m:x-3=60} gives the smallest bigger value.</li>
+        <li>{m:x=63}. Check: {m:63=15*4+3}, {m:63=10*6+3} and {m:63=6*10+3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which right sides give a solution</h3>
+      <p>For which {m:b} from 0 to 24 does {m:10x=b~"(mod 25)"} have a solution?</p>
+      <ol class="steps">
+        <li>The HCF of 10 and 25 is 5, so there is a solution exactly when 5 divides {m:b}.</li>
+        <li>The values are {m:b=0}, 5, 10, 15 and 20.</li>
+        <li>Check {m:b=15}: {m:2x=3~"(mod 5)"} has {m:x=4}, and {m:10*4=40=1*25+15}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the modulus from an inverse</h3>
+      <p>The number 8 is the inverse of 5 modulo {m:n}, where {m:n>8}. Find every possible {m:n}.</p>
+      <ol class="steps">
+        <li>{m:5*8=1~"(mod n)"}, so {m:n} divides {m:5*8-1=39}.</li>
+        <li>The factors of 39 are 1, 3, 13 and 39. Those bigger than 8 are 13 and 39.</li>
+        <li>Check {m:n=13}: {m:40=3*13+1}. Check {m:n=39}: {m:40=1*39+1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the last digit back to the power</h3>
+      <p>Find the smallest whole number {m:k} such that {m:2^k} ends in the digit 6.</p>
+      <ol class="steps">
+        <li>The last digits of {m:2^1}, {m:2^2}, {m:2^3} and {m:2^4} are 2, 4, 8 and 6.</li>
+        <li>The first one ending in 6 is {m:2^4=16}, so {m:k=4}.</li>
+        <li>The pattern repeats every 4 powers, so {m:2^8=256} and {m:2^12=4096} also end in 6.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">Given that {m:100=16~"(mod n)"} and {m:n>20}, find the smallest possible value of {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n} divides {m:100-16}.</li><li>List the factors of 84 that are bigger than 20.</li></ol>
+      <ul class="wrong">
+        <li data-if="84">You gave the largest value. 84 is a possible {m:n}, but 21 is smaller and also works: {m:100=4*21+16} and {m:16} is less than 21.</li>
+        <li data-if="14">You gave 14, a factor of 84 that is not bigger than 20. The factors bigger than 20 are 21, 28, 42 and 84, and the smallest is 21.</li>
+      </ul>
+      <div class="solution"><p>{m:100-16=84=2^2*3*7}. The factors of 84 are 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42 and 84. The smallest above 20 is 21.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Given that {m:x=9~"(mod 13)"}, find {m:b}, from 0 to 12, such that {m:x} is a solution of {m:4x=b~"(mod 13)"}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply {m:x=9} by 4.</li><li>Then reduce the product modulo 13.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You multiplied and did not reduce. {m:36=2*13+10}, so {m:b=10}, not 36.</li>
+        <li data-if="9">You gave {m:x}, not {m:b}. The right side is {m:4*9=36=10~"(mod 13)"}, so {m:b=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:b=4*9=36=2*13+10}, so {m:b=10}. Check: {m:4*9=36=10~"(mod 13)"}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The congruence {m:6x=b~"(mod 21)"} has a solution for exactly those whole numbers {m:b} that are multiples of a number {m:m}. Find {m:m}. Type only the number.</p>
+      <ol class="ladder"><li>Find the HCF of 6 and 21.</li><li>There is a solution exactly when the HCF divides {m:b}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You gave the coefficient 6. The number that matters is the HCF of 6 and 21, which is 3. For example {m:b=3} works, with {m:x=4}, since {m:6*4=24=1*21+3}.</li>
+        <li data-if="21">You gave the modulus 21. The number that matters is the HCF of 6 and 21, which is 3, and the right sides that work are the multiples of 3.</li>
+      </ul>
+      <div class="solution"><p>{m:21=3*6+3} and {m:6=2*3+0}, so the HCF is 3. There is a solution exactly when 3 divides {m:b}, so {m:m=3}.</p></div>
+    </div>
+    <div class="q" data-answers="122" data-mode="value">
+      <p class="qtext">A whole number leaves remainder 2 when divided by 3, by 5 and by 8. Find the smallest such number that is bigger than 2. Type only the number.</p>
+      <ol class="ladder"><li>Subtracting 2 gives a number that 3, 5 and 8 all divide.</li><li>Find the lowest common multiple of 3, 5 and 8, and add 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">You gave the lowest common multiple. That leaves remainder 0, not 2, on division by 3, 5 and 8. Add 2 to get {m:120+2=122}.</li>
+        <li data-if="2">You gave the remainder. The number 2 does leave remainder 2, but the question asks for one that is bigger than 2, which is {m:120+2=122}.</li>
+      </ul>
+      <div class="solution"><p>The LCM of 3, 5 and 8 is 120, so the number is {m:120+2=122}. Check: {m:122=40*3+2}, {m:122=24*5+2} and {m:122=15*8+2}.</p></div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">The number {m:n} is prime and bigger than 10, and {m:7*9=1~"(mod n)"}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:n} divides {m:7*9-1}.</li><li>Work out {m:7*9-1}, and find its prime factors.</li></ol>
+      <ul class="wrong">
+        <li data-if="62">You gave the number {m:7*9-1=62}. It is divisible by {m:n}, but it is not prime, since {m:62=2*31}. The prime factor bigger than 10 is 31.</li>
+        <li data-if="63">You gave the product {m:7*9=63}. The modulus divides {m:63-1=62}, not 63, and {m:62=2*31}, so {m:n=31}.</li>
+      </ul>
+      <div class="solution"><p>{m:n} divides {m:63-1=62=2*31}. The only prime bigger than 10 that divides it is 31. Check: {m:63=2*31+1}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:k} such that {m:3^k} ends in the digit 7. Type only the number.</p>
+      <ol class="ladder"><li>The last digits of the powers of 3 are 3, 9, 7, 1, and then repeat.</li><li>Which power gives the digit 7?</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You gave the digit 7. The question asks for the power {m:k}: {m:3^3=27} ends in 7, so {m:k=3}.</li>
+        <li data-if="4">You gave the length of the cycle, which is 4. The digit 7 is the third in it, so {m:k=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:3^1=3}, {m:3^2=9} and {m:3^3=27}, which ends in 7. So {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these congruences has {m:x=7~"(mod 11)"} as its solution?</p>
+      <ul class="options">
+        <li data-correct>{m:3x=10~"(mod 11)"}</li>
+        <li data-why="Put x equal to 7: 3 times 7 is 21, which leaves 10 on division by 11, and that is not 7.">{m:3x=7~"(mod 11)"}</li>
+        <li data-why="Put x equal to 7: the left side is 35, which leaves 2, but minus 13 leaves 9 on division by 11, so the two sides do not match.">{m:5x=-13~"(mod 11)"}</li>
+      </ul>
+      <ol class="ladder"><li>Replace {m:x} by 7 in each congruence.</li><li>Reduce both sides modulo 11 and compare them.</li></ol>
+      <div class="solution"><p>{m:3*7=21=1*11+10}, so {m:3x=10} fits. In the second option, {m:3*7=21} leaves 10, not 7. In the third, {m:5*7=35=3*11+2} leaves 2, but {m:-13+22=9}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> To solve {m:12x=18~"(mod 30)"}, I divided everything by 6 and got {m:2x=3~"(mod 30)"}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The modulus must be divided by 6 too, so it is {m:2x=3~"(mod 5)"}</li>
+        <li data-why="Dividing is allowed when the same number divides the coefficient, the right side and the modulus, and 6 divides 12, 18 and 30. The error is leaving the modulus alone.">He should not divide at all, because a congruence can never be divided</li>
+        <li data-why="Dividing by 12 does not divide 18 exactly, so it would give a fraction. The number to divide by is the HCF of all three numbers, which is 6, not 12.">He should have divided by 12, since 12 is the number multiplying x</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:2x=3~"(mod 30)"} have a solution? Think about whether {m:2x} can be odd.</li><li>Check {m:x=4} in the original: {m:12*4=48}.</li></ol>
+      <div class="solution"><p>{m:2x=3~"(mod 30)"} has no solution, since {m:2x-30j} is even and 3 is odd. But {m:12*4=48=1*30+18} shows that {m:x=4} solves the original. Divide the modulus too: {m:2x=3~"(mod 5)"}, so {m:x=4~"(mod 5)"}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> By Fermat, {m:2^10=1~"(mod 11)"}. So {m:2^25=2^3~"(mod 11)"}, because 25 leaves remainder 3 on division by 11, and the answer is 8. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The powers repeat every 10, so she should have used 25 divided by 10, which leaves 5</li>
+        <li data-why="Fermat&rsquo;s theorem is about the modulus being prime, and 11 is prime. The exponent does not need to be prime, so this is not the problem.">Fermat&rsquo;s theorem does not apply, because 25 is not a prime number</li>
+        <li data-why="Try it: 2 to the 11 is 2048, which is 186 lots of 11 plus 2. So it leaves 2, not 1, and the block length is 10, not 11.">She should have used that 2 to the power 11 is congruent to 1, since the modulus is 11</li>
+      </ul>
+      <ol class="ladder"><li>Which power of 2 is congruent to 1 modulo 11?</li><li>Divide the exponent 25 by that power&rsquo;s exponent.</li></ol>
+      <div class="solution"><p>The block length is 10. {m:25=2*10+5}, so {m:2^25=2^5=32=10~"(mod 11)"}. Her answer 8 is {m:2^3}, which uses the wrong block length 11.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> {m:4*6=4*1~"(mod 10)"}, since 24 and 4 both leave 4. Cancelling the 4 on both sides gives {m:6=1~"(mod 10)"}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He can only cancel a number that has an inverse, and 4 and 10 share the factor 2</li>
+        <li data-why="Check: 24 is 2 lots of 10 plus 4, so it leaves 4, and 4 leaves 4. So the first line is true, and the mistake is in the cancelling.">His first line is wrong, because 24 and 4 do not leave the same remainder</li>
+        <li data-why="Cancelling 6 would have the same trouble, since 6 and 10 also share the factor 2. What matters is whether the number shares a factor with the modulus.">He should have cancelled the 6 instead of the 4</li>
+      </ul>
+      <ol class="ladder"><li>Is 6 congruent to 1 modulo 10? Look at {m:6-1}.</li><li>Does 4 have an inverse modulo 10? Find the HCF of 4 and 10.</li></ol>
+      <div class="solution"><p>{m:6-1=5}, which 10 does not divide. The HCF of 4 and 10 is 2, so 4 has no inverse. Dividing the modulus by 2 as well gives the true statement {m:6=1~"(mod 5)"}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eli says:</b> {m:x=3~"(mod 6)"} and {m:x=5~"(mod 9)"} have a solution, by the Chinese remainder theorem, and it repeats every 54. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>6 and 9 are not coprime, and 3 and 5 leave different remainders on division by 3, so there is no solution</li>
+        <li data-why="The lowest common multiple of 6 and 9 is 18, but the bigger problem is that there is no solution to repeat, so no repeat length can be right.">The solution should repeat every 15, not every 54</li>
+        <li data-why="Each congruence has its own modulus, and the remainder 5 is less than its modulus 9, so the second congruence is fine as it is written.">The remainder 5 is bigger than 3, so the second congruence is not allowed</li>
+      </ul>
+      <ol class="ladder"><li>Find the HCF of 6 and 9.</li><li>What remainder do 3 and 5 leave on division by that HCF?</li></ol>
+      <div class="solution"><p>The HCF of 6 and 9 is 3. {m:3=1*3+0} leaves 0, but {m:5=1*3+2} leaves 2. They disagree, so no number satisfies both.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Fay says:</b> {m:17=3*5+2}, so {m:-17=-2~"(mod 5)"}, and the remainder of {m:-17} on division by 5 is {m:-2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>A remainder cannot be negative, and {m:-2+5=3}, so the remainder is 3</li>
+        <li data-why="The sign matters. A number and its negative usually leave different remainders: 17 leaves 2, and minus 17 leaves 3, since adding 20 to minus 17 gives 3.">The sign does not matter, so the remainder is 2</li>
+        <li data-why="The modulus is 5, so dividing by 5 is correct. The first line is right, and the mistake is that the remainder she gave is negative.">She should have divided 17 by 3 instead of by 5, to find the remainder</li>
+      </ul>
+      <ol class="ladder"><li>The remainder must be from 0 to 4.</li><li>Add a multiple of 5 to {m:-2} to bring it into that range.</li></ol>
+      <div class="solution"><p>{m:-17=-2~"(mod 5)"} is true, but the remainder is the number from 0 to 4, which is {m:-2+5=3}. Check: {m:-17+20=3}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the last digit of {m:8^2025}. Type only the number.</p>
+      <ol class="ladder"><li>The powers of 8 end in 8, 4, 2, 6, and then repeat.</li><li>{m:2025=506*4+1}. Which power in the cycle is the first?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You took the exponent as a multiple of 4, which would end in 6. But {m:2025=506*4+1}, so it is the first in the cycle, and the last digit is 8, not 6.</li>
+        <li data-if="1">You gave the remainder of the exponent. {m:2025=506*4+1}, so 1 says which power in the cycle to use, and {m:8^1=8} is the last digit.</li>
+      </ul>
+      <div class="solution"><p>The last digits of {m:8^1}, {m:8^2}, {m:8^3} and {m:8^4} are 8, 4, 2 and 6. {m:2025=506*4+1}, so the last digit of {m:8^2025} is that of {m:8^1}, which is 8.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Solve {m:13x=5~"(mod 40)"}, giving {m:x} from 0 to 39. Type only the number.</p>
+      <ol class="ladder"><li>Find the inverse of 13 modulo 40: try {m:13*37}.</li><li>{m:13*37=481=12*40+1}, so the inverse is 37. Multiply both sides by it and reduce.</li></ol>
+      <ul class="wrong">
+        <li data-if="37">You gave the inverse of 13, which is 37. The solution is the inverse times 5: {m:37*5=185=4*40+25}, so {m:x=25}.</li>
+        <li data-if="185">You multiplied by the inverse and did not reduce. {m:185=4*40+25}, so {m:x=25}, not 185.</li>
+      </ul>
+      <div class="solution"><p>{m:x=37*5=185=25~"(mod 40)"}. Check: {m:13*25=325=8*40+5}.</p></div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">Find the least positive whole number {m:x} such that {m:x=3~"(mod 7)"} and {m:x=4~"(mod 9)"}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x=4+9t}. Then {m:4+9t=3~"(mod 7)"}, and {m:9=2~"(mod 7)"}.</li><li>{m:2t=-1~"(mod 7)"}, which is {m:2t=6~"(mod 7)"}. Divide by 2 using the inverse of 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave {m:t=3}, not {m:x}. Then {m:x=4+9*3=31}.</li>
+        <li data-if="63">You gave the repeat length {m:7*9=63}. The least solution is 31, and the next is {m:31+63=94}.</li>
+      </ul>
+      <div class="solution"><p>{m:2t=6~"(mod 7)"} gives {m:t=3}, so {m:x=4+27=31}. Check: {m:31=4*7+3} and {m:31=3*9+4}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} from 0 to 14 satisfy {m:x^2=1~"(mod 15)"}? Type only the number.</p>
+      <ol class="ladder"><li>Square each of 0, 1, 2, and so on up to 14, and reduce modulo 15.</li><li>{m:1^2=1}, and {m:14^2=196=13*15+1}. Look for two more.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You found only {m:x=1} and {m:x=14}, which is {m:-1}. But {m:4^2=16=1} and {m:11^2=121=8*15+1~"(mod 15)"} also work, so there are 4, not 2.</li>
+        <li data-if="1">You found only {m:x=1}. {m:14^2=196=13*15+1}, {m:4^2=16=1*15+1} and {m:11^2=121=8*15+1} also leave 1, so there are 4, not 1.</li>
+      </ul>
+      <div class="solution"><p>The numbers are 1, 4, 11 and 14: {m:1^2=1}, {m:4^2=16}, {m:11^2=121} and {m:14^2=196}, which each leave 1 on division by 15. No other number from 0 to 14 does. So there are 4.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the remainder when {m:5^203} is divided by 13. Type only the number.</p>
+      <ol class="ladder"><li>{m:5^2=25=12=-1~"(mod 13)"}. What is {m:5^4}?</li><li>{m:5^4=1}, so use {m:203=50*4+3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the remainder of the exponent. {m:203=50*4+3}, so 3 is the power to use, and {m:5^3=125=9*13+8}, so the remainder is 8.</li>
+        <li data-if="125">You worked out {m:5^3=125} and did not reduce. {m:125=9*13+8}, so the remainder is 8.</li>
+      </ul>
+      <div class="solution"><p>{m:5^4=(5^2)^2=(-1)^2=1~"(mod 13)"}, so {m:5^203=(5^4)^50*5^3=5^3=125=8~"(mod 13)"}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:x} such that {m:12x=6~"(mod 14)"}. Type only the number.</p>
+      <ol class="ladder"><li>The HCF of 12 and 14 is 2, and 2 divides 6. Divide through by 2, including the modulus.</li><li>{m:6x=3~"(mod 7)"}, and {m:6=-1~"(mod 7)"}, so {m:-x=3~"(mod 7)"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You gave a larger solution. {m:x=4+7=11} also works, since {m:12*11=132=9*14+6}, but 4 is the smallest, since {m:12*4=48=3*14+6}.</li>
+        <li data-if="3">You gave {m:frac(6, 2)=3}, the right side after dividing. But {m:12*3=36=2*14+8}, which leaves 8 and not 6, so 3 is not a solution.</li>
+      </ul>
+      <div class="solution"><p>{m:6x=3~"(mod 7)"} gives {m:-x=3}, so {m:x=-3=4~"(mod 7)"}. The smallest positive solution is 4. Check: {m:12*4=48=3*14+6}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the remainder when {m:2^50+3^50} is divided by 7. Type only the number.</p>
+      <ol class="ladder"><li>7 is prime, so {m:2^6=1} and {m:3^6=1~"(mod 7)"}. Write {m:50=8*6+2}.</li><li>So {m:2^50=2^2} and {m:3^50=3^2}, modulo 7. Add them and reduce.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You took both powers as 1. That needs a multiple of 6, and 50 is not one: {m:50=8*6+2}. The powers are {m:2^2=4} and {m:3^2=9=2}, and {m:4+2=6}.</li>
+        <li data-if="13">You added {m:4+9=13} and did not reduce {m:3^2=9}. {m:13=1*7+6}, so the remainder is 6.</li>
+      </ul>
+      <div class="solution"><p>{m:2^50=2^2=4} and {m:3^50=3^2=9=2~"(mod 7)"}. The sum is {m:4+2=6}, so the remainder is 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is divisible by 3 for every positive whole number {m:n}?</p>
+      <ul class="options">
+        <li data-correct>{m:n^3+2n}</li>
+        <li data-why="Try n equal to 1. The value is 2, which is not a multiple of 3, so this is not divisible by 3 for every whole number.">{m:n^3+n}</li>
+        <li data-why="Try n equal to 2. The value is 7, which is not a multiple of 3, so this is not divisible by 3 for every whole number.">{m:n^2+n+1}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:n=1}, 2 and 3 in each option.</li><li>One option gives a multiple of 3 each time. Then check {m:n=0}, 1, 2 modulo 3.</li></ol>
+      <div class="solution"><p>{m:1+2=3}, {m:8+4=12} and {m:27+6=33} are all multiples of 3, and the cases {m:n=0}, 1, 2 modulo 3 give 0, 3 and 12. The other two options fail at {m:n=1}, where the value is 2, and at {m:n=2}, where it is 7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Show every line of Euclid&rsquo;s algorithm, and every reduction modulo {m:n}: the lines are what the marks are for.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>This question is about the congruence {m:31x=12~"(mod 77)"}.</p>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Use Euclid&rsquo;s algorithm on 77 and 31 to find whole numbers {m:u} and {m:v} with {m:31u+77v=1}. Type the value of {m:u}.</p>
+      <ol class="ladder"><li>{m:77=2*31+15}. Now divide 31 by 15.</li><li>{m:31=2*15+1}, so {m:1=31-2*15}. Replace 15 by {m:77-2*31}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You gave {m:v}. {m:1=31-2*(77-2*31)=5*31-2*77}, so {m:v=-2} and the number multiplying 31 is {m:u=5}.</li>
+        <li data-if="15">You gave the first remainder. The lines are {m:77=2*31+15} and {m:31=2*15+1}, and working back gives {m:1=5*31-2*77}, so {m:u=5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:77=2*31+15} and {m:31=2*15+1}. So {m:1=31-2*15=31-2*(77-2*31)=5*31-2*77}. So {m:u=5} and {m:v=-2}. Check: {m:5*31=155} and {m:2*77=154}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:77=2*31+15}</li><li><b>M1</b> for {m:31=2*15+1}, and working back by replacing 15</li><li><b>A1</b> for {m:u=5} and {m:v=-2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Hence solve {m:31x=12~"(mod 77)"}, giving {m:x} from 0 to 76. Type only the number.</p>
+      <ol class="ladder"><li>From (a), {m:31*5=1~"(mod 77)"}, so 5 is the inverse of 31.</li><li>Multiply both sides by 5, and reduce modulo 77.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You gave the inverse of 31, which is 5. The solution is the inverse times 12: {m:5*12=60}, so {m:x=60}.</li>
+        <li data-if="-17">You gave {m:-17}, which is 60 minus 77. It is congruent to 60, since {m:-17+77=60}, but the question asks for {m:x} from 0 to 76, so the answer is 60.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=5*12=60~"(mod 77)"}. Check: {m:31*60=1860=24*77+12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying both sides by the inverse 5</li><li><b>A1</b> for {m:x=60}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that {m:21x=10~"(mod 77)"} has no solution. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the HCF of 21 and 77 with Euclid&rsquo;s algorithm.</li><li>If there were a solution, {m:21x-77j=10} for some whole number {m:j}. What divides the left side?</li></ol>
+      <div class="solution">
+        <p>{m:77=3*21+14}, {m:21=1*14+7} and {m:14=2*7+0}, so the HCF of 21 and 77 is 7. A solution would give {m:21x-77j=10}, and 7 divides the left side. But 7 does not divide 10, so there is no solution.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding the HCF 7 of 21 and 77</li><li><b>M1</b> for {m:21x-77j=10}, with 7 dividing the left side</li><li><b>A1</b> for 7 does not divide 10, so no solution</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] How many whole numbers {m:x} from 0 to 76 satisfy {m:21x=14~"(mod 77)"}? Type only the number.</p>
+      <ol class="ladder"><li>The HCF of 21 and 77 is 7, and 7 divides 14.</li><li>Divide through by 7, including the modulus. How many solutions does the original have?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You assumed there is one solution. That is only so when the HCF is 1. Here the HCF is 7, so there are 7 solutions.</li>
+        <li data-if="11">You gave the new modulus {m:frac(77, 7)=11}. That is the spacing between solutions, not how many there are: from 0 to 76 there are 7.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3x=2~"(mod 11)"} has one solution modulo 11, which is {m:x=8}, since {m:3*8=24=2*11+2}. So {m:x=8+11t} for {m:t=0} to 6, which is 7 solutions.</p>
+        <ul class="markscheme"><li><b>M1</b> for dividing by 7, including the modulus, to get a congruence modulo 11</li><li><b>A1</b> for 7 solutions</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>The number 13 is prime. This question is about powers modulo 13.</p>
+    <div class="q" data-answers="9" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Use Fermat&rsquo;s little theorem to find the remainder when {m:6^100} is divided by 13. Type only the number.</p>
+      <ol class="ladder"><li>{m:6^12=1~"(mod 13)"}. Write {m:100=8*12+4}.</li><li>So {m:6^100=6^4}. Reduce {m:6^2}, then {m:6^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You gave the remainder of the exponent. {m:100=8*12+4}, so 4 is the power to use, and {m:6^4=1296=99*13+9}, so the remainder is 9.</li>
+        <li data-if="1296">You worked out {m:6^4=1296} and did not reduce. {m:1296=99*13+9}, so the remainder is 9.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:6^100=(6^12)^8*6^4=6^4~"(mod 13)"}. {m:6^2=36=10} and {m:6^4=100=9~"(mod 13)"}. The remainder is 9.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:6^12=1~"(mod 13)"} and {m:100=8*12+4}</li><li><b>A1</b> for 9</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the smallest positive whole number {m:k} such that {m:4^k=1~"(mod 13)"}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:4}, {m:4^2}, {m:4^3} in turn, reducing modulo 13 at each step.</li><li>{m:4^2=16=3} and {m:4^3=12}. Carry on until you reach 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You gave the exponent from Fermat&rsquo;s theorem. {m:4^12=1~"(mod 13)"} is true, but it is not the smallest: {m:4^6=1~"(mod 13)"} already, so {m:k=6}.</li>
+        <li data-if="3">You gave the value {m:4^2=3}, which is where the list had reached after two steps. The powers are 4, 3, 12, 9, 10, 1, so the first 1 is at {m:k=6}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4^1=4}, {m:4^2=16=3}, {m:4^3=12}, {m:4^4=48=9}, {m:4^5=36=10} and {m:4^6=40=1~"(mod 13)"}. So {m:k=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for working out the powers of 4 modulo 13, reducing each from the last</li><li><b>M1</b> for reaching {m:4^5=10} correctly</li><li><b>A1</b> for {m:4^6=1}, so {m:k=6}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that {m:4^42-1} is divisible by 13. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the result of (b) that {m:4^6=1~"(mod 13)"}.</li><li>Is 42 a multiple of 6?</li></ol>
+      <div class="solution">
+        <p>{m:42=7*6}, so {m:4^42=(4^6)^7=1^7=1~"(mod 13)"}. So {m:4^42-1=0~"(mod 13)"}, which says that 13 divides {m:4^42-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:4^6=1~"(mod 13)"}</li><li><b>M1</b> for {m:42=7*6} and {m:4^42=(4^6)^7}</li><li><b>A1</b> for {m:4^42=1}, so 13 divides {m:4^42-1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the remainder when {m:4^42+6^100} is divided by 13. Type only the number.</p>
+      <ol class="ladder"><li>Use the results of (c) and (a).</li><li>{m:4^42=1} and {m:6^100=9}, modulo 13.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You left out the first term. {m:4^42=1~"(mod 13)"}, so the sum is {m:1+9=10}, not 9.</li>
+        <li data-if="1">You left out the second term. {m:6^100=9~"(mod 13)"}, so the sum is {m:1+9=10}, not 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4^42+6^100=1+9=10~"(mod 13)"}, so the remainder is 10.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the two remainders {m:1+9}</li><li><b>A1</b> for 10</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>This question is about whole numbers {m:x} that leave given remainders.</p>
+    <div class="q" data-answers="29" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the least positive whole number {m:x} such that {m:x=4~"(mod 5)"} and {m:x=5~"(mod 8)"}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x=5+8t}. Then {m:5+8t=4~"(mod 5)"}.</li><li>{m:5=0} and {m:8=3~"(mod 5)"}, so {m:3t=4~"(mod 5)"}. Use the inverse of 3 modulo 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave {m:t=3}, not {m:x}. Then {m:x=5+8*3=29}.</li>
+        <li data-if="40">You gave the repeat length {m:5*8=40}. The least solution is 29, and the next is {m:29+40=69}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3t=4~"(mod 5)"} and {m:3*2=6=1~"(mod 5)"}, so {m:t=2*4=8=3~"(mod 5)"}. Then {m:x=5+24=29}. Check: {m:29=5*5+4} and {m:29=3*8+5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=5+8t} put into the first congruence</li><li><b>M1</b> for solving {m:3t=4~"(mod 5)"} to get {m:t=3}</li><li><b>A1</b> for {m:x=29}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="109" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] All the solutions of part (a) are {m:x=29~"(mod 40)"}. Find the least positive whole number that also satisfies {m:x=1~"(mod 3)"}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:x=29+40t}. Then {m:29+40t=1~"(mod 3)"}.</li><li>{m:29=2} and {m:40=1~"(mod 3)"}, so {m:2+t=1~"(mod 3)"}.</li></ol>
+      <ul class="wrong">
+        <li data-if="69">You took {m:t=1}, which gives {m:29+40=69}. But {m:69=23*3+0} leaves 0, not 1, on division by 3. The right value is {m:t=2}, which gives 109.</li>
+        <li data-if="120">You gave the repeat length {m:40*3=120}. The least solution is 109, and the next is {m:109+120=229}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2+t=1~"(mod 3)"} gives {m:t=-1=2~"(mod 3)"}. So {m:x=29+80=109}. Check: {m:109=21*5+4}, {m:109=13*8+5} and {m:109=36*3+1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=29+40t} put into the third congruence</li><li><b>M1</b> for {m:2+t=1~"(mod 3)"}, so {m:t=2}</li><li><b>A1</b> for {m:x=109}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that no whole number satisfies all three of {m:x=4~"(mod 5)"}, {m:x=5~"(mod 8)"} and {m:x=7~"(mod 10)"}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What remainder does a number {m:x=7~"(mod 10)"} leave when divided by 5?</li><li>Compare that with the first congruence.</li></ol>
+      <div class="solution">
+        <p>If {m:x=7~"(mod 10)"}, then {m:x=7+10j}, which leaves 2 on division by 5. But the first congruence says {m:x} leaves 4 on division by 5. These disagree, so no number satisfies all three.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=7+10j} leaving 2 on division by 5</li><li><b>A1</b> for this disagrees with remainder 4, so there is no solution</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] How many whole numbers from 1 to 1000 satisfy both congruences in part (a)? Type only the number.</p>
+      <ol class="ladder"><li>The solutions are {m:x=29+40j} for whole numbers {m:j} from 0 upwards.</li><li>Find the largest {m:j} with {m:29+40j<=1000}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">You left out the first solution {m:x=29}, which is {m:j=0}. The values {m:j=0} to 24 give 25 numbers, not 24.</li>
+        <li data-if="26">You counted one too many. {m:29+40*25=1029} is more than 1000, so the last is {m:j=24}, which gives {m:29+960=989}, and there are 25 numbers.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:29+40j<=1000} gives {m:40j<=971}, so {m:j<=24}, since {m:40*24=960} and {m:40*25=1000} is too big. The values {m:j=0} to 24 give 25 numbers.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=29+40j<=1000}, so {m:j<=24}</li><li><b>A1</b> for 25</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>This question is about divisibility and remainders of squares.</p>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The five-digit number 4?735 has a missing digit, shown as ?. Find the digit that makes the number divisible by 9. Type only the number.</p>
+      <ol class="ladder"><li>Add the digits 4, 7, 3 and 5.</li><li>Find the digit that takes the total to the next multiple of 9.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You used the test for 11. The alternating sum {m:5-3+7-2+4=11} is a multiple of 11, but the question asks about 9. For 9 the digit sum {m:4+7+3+5=19} needs 8 more, to reach 27.</li>
+        <li data-if="27">You gave the total 27. The digit that takes {m:19} to 27 is {m:27-19=8}, and 8 is the answer.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4+7+3+5=19}, and the next multiple of 9 is 27, so the digit is {m:27-19=8}. Check: {m:48735=9*5415}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the digit sum {m:19} with the missing digit</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the remainder when 123456789 is divided by 11. Type only the number.</p>
+      <ol class="ladder"><li>{m:10=-1~"(mod 11)"}, so use the alternating sum, starting from the units digit.</li><li>The digits from the right are 9, 8, 7, 6, 5, 4, 3, 2, 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">You gave the digit sum, which is 45, and used the test for 9. For 11 the alternating sum is {m:9-8+7-6+5-4+3-2+1=5}, so the remainder is 5.</li>
+        <li data-if="1">You reduced the digit sum {m:45=4*11+1}. That is the test for 9. The alternating sum {m:9-8+7-6+5-4+3-2+1=5} gives the remainder 5.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:123456789=9-8+7-6+5-4+3-2+1=5~"(mod 11)"}. The remainder is 5.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:10=-1~"(mod 11)"}, so the alternating sum</li><li><b>M1</b> for {m:9-8+7-6+5-4+3-2+1}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that {m:m^2+2} is never divisible by 4, for any whole number {m:m}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Try {m:m=0}, 1, 2, 3 modulo 4, and work out {m:m^2}.</li><li>Add 2 to each square and look at the remainder.</li></ol>
+      <div class="solution">
+        <p>Modulo 4, {m:m^2} is {m:0}, {m:1}, {m:4=0} and {m:9=1} for {m:m=0}, 1, 2, 3. So {m:m^2+2} is 2, 3, 2, 3. None of these is 0, so 4 never divides {m:m^2+2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for trying the four cases {m:m=0}, 1, 2, 3 modulo 4</li><li><b>A1</b> for squares congruent to 0 or 1</li><li><b>A1</b> for {m:m^2+2} congruent to 2 or 3, never 0</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] For how many whole numbers {m:m} from 1 to 100 does {m:m^2+2} leave remainder 3 when divided by 4? Type only the number.</p>
+      <ol class="ladder"><li>From (c), {m:m^2+2} is 2 for some {m:m} and 3 for the others. Which {m:m} give 3?</li><li>The square must leave 1, which happens for odd {m:m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">You counted only {m:m=1~"(mod 4)"}, which gives 1, 5, 9, up to 97, so 25 numbers. {m:m=3~"(mod 4)"} also gives a square leaving 1, so all 50 odd numbers count.</li>
+        <li data-if="100">You counted every number. Only the odd {m:m} give remainder 3, since an even {m:m} gives 2, so there are 50, not 100.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:m^2+2} leaves 3 exactly when {m:m^2} leaves 1, which is when {m:m} is odd. There are 50 odd numbers from 1 to 100.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:m^2+2=3~"(mod 4)"} exactly when {m:m} is odd</li><li><b>A1</b> for 50</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why congruent means the same remainder.</b> Write {m:a=n q_1+r_1} and {m:b=n q_2+r_2} with each remainder from 0 to {m:n-1}. Then {m:a-b=n(q_1-q_2)+(r_1-r_2)}, and {m:r_1-r_2} is less than {m:n} in size. So {m:n} divides {m:a-b} exactly when {m:r_1-r_2=0}, which is when the remainders are equal.</li>
+      <li><b>Why you can add and multiply.</b> If {m:a=b+n j_1} and {m:c=d+n j_2}, then {m:a+c=b+d+n(j_1+j_2)} and {m:a c=b d+n(b j_2+d j_1+n j_1 j_2)}. Each has the form &ldquo;the new value plus a multiple of {m:n}&rdquo;. Repeating the product gives powers.</li>
+      <li><b>Why powers repeat.</b> There are only {m:n} remainders, so two powers {m:a^i} and {m:a^k}, with {m:i<k}, must share one. If {m:a} and {m:n} are coprime, {m:a} has an inverse, so you can cancel {m:a^i} and get {m:a^(k-i)=1}. That is why the cycle goes back to 1.</li>
+      <li><b>Why Fermat&rsquo;s theorem holds.</b> Let {m:p} be prime and let {m:a} be coprime to {m:p}. The numbers {m:a}, {m:2a}, up to {m:(p-1)a} are all different modulo {m:p}, since a difference of two of them is {m:a} times a number smaller than {m:p}. So they are the numbers 1 to {m:p-1} in some order. Multiplying them all gives {m:a^(p-1)(p-1)! =(p-1)! ~"(mod p)"}, and {m:(p-1)!} is coprime to {m:p}, so it can be cancelled.</li>
+      <li><b>Why the digit tests work.</b> Every power of 10 is 1 modulo 9, and alternately 1 and {m:-1} modulo 11. So a number is congruent to its digit sum modulo 9, and to its alternating sum modulo 11.</li>
+      <li><b>Why an inverse needs the HCF to be 1.</b> If {m:a u=1~"(mod n)"}, then {m:a u-n v=1}, so any common factor of {m:a} and {m:n} divides 1. Conversely, Bezout writes the HCF 1 as {m:a u+n v}. The same argument shows that {m:a x=b~"(mod n)"} needs the HCF to divide {m:b}.</li>
+      <li><b>Why simultaneous congruences work.</b> The numbers {m:r_1+n_1 t} are exactly those that satisfy the first congruence. If {m:n_1} and {m:n_2} are coprime, then {m:n_1} has an inverse modulo {m:n_2}, so the second congruence gives exactly one {m:t} modulo {m:n_2}. So {m:x} is fixed modulo {m:n_1 n_2}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Giving a remainder that is negative or not smaller than the modulus. Reduce into the range 0 to {m:n-1}, and say which range the question asks for.</li>
+      <li>Reducing the exponent modulo {m:n} instead of modulo the length of the cycle. For a prime {m:p}, the exponent is reduced modulo {m:p-1}.</li>
+      <li>Using Fermat&rsquo;s theorem for a composite modulus, or for a number that is a multiple of {m:p}.</li>
+      <li>Stopping at the cycle position: the remainder of the exponent says <em>which power</em> to work out, and you still have to work it out.</li>
+      <li>Dividing a congruence without dividing the modulus too. Cancel a number only if it has an inverse, or divide all three of the coefficient, the right side and the modulus by their common factor.</li>
+      <li>Forgetting to check whether the HCF of {m:a} and {m:n} divides {m:b} before you try to solve {m:a x=b~"(mod n)"}.</li>
+      <li>Counting one solution when the HCF is more than 1. There are {m:d} solutions modulo {m:n}.</li>
+      <li>Using the product {m:n_1 n_2} as the repeat length when the moduli are not coprime. It is the lowest common multiple.</li>
+      <li>Swapping the remainders when setting up {m:x=r_1+n_1 t}: the remainder goes with its own modulus.</li>
+      <li>Using the digit-sum test for 11, or the alternating-sum test for 9.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="modular-arithmetic">
+      <li><label><input type="checkbox"> say what a congruence means, reduce a number modulo {m:n}, and add, subtract and multiply by reducing first</label></li>
+      <li><label><input type="checkbox"> find the last digit or the remainder of a big power, by finding the cycle or by using Fermat&rsquo;s little theorem</label></li>
+      <li><label><input type="checkbox"> prove a divisibility statement by trying every remainder, and use the digit tests for 9 and 11</label></li>
+      <li><label><input type="checkbox"> find an inverse modulo {m:n} with Euclid&rsquo;s algorithm, and solve {m:a x=b~"(mod n)"}</label></li>
+      <li><label><input type="checkbox"> decide when {m:a x=b~"(mod n)"} has no solution, and find all of the solutions when there are several</label></li>
+      <li><label><input type="checkbox"> solve two or more simultaneous congruences, including when the moduli share a factor</label></li>
+      <li><label><input type="checkbox"> work backwards from remainders to the modulus, or to the right side of a congruence</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
