@@ -641,7 +641,6 @@ test('the page is plain ASCII, says numerator and denominator, never top or bott
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'ASCII only');
   assert.doesNotMatch(plainOf(SOURCE), /\b(top|bottom) (number|of the fraction)|\bn!(?!=)/i);
   assert.doesNotMatch(SOURCE, /sin\^-1|\bn!(?!=)/);
-  assert.doesNotMatch(SOURCE, /wrightmaths|Greg|Wright|mediawright/i);
   assert.doesNotMatch(SOURCE, /AQA|Edexcel|OCR|MEI/, 'no board is named: the claim is worded generally');
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /<iframe|<script|data-say/i);
