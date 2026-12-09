@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Pure options &middot; Part 3</span>
       <h1>Surfaces and partial differentiation</h1>
-      <p class="lead">A hill has a height at every point of the map, so its height is a function of <em>two</em> variables, written {m:z=f(x, y)}. Standing on the hill, you can walk east or north, and the slope you feel depends on the direction. <b>Partial differentiation</b> measures the slope in one direction at a time: hold one variable still, and differentiate with respect to the other as you always have. That one move gives the slope in each direction, the second derivatives that describe how the slope changes, the <b>stationary points</b> of the surface (tops, bottoms and passes), the <b>tangent plane</b> that touches it, and a quick way to estimate how much {m:z} changes when {m:x} and {m:y} change a little.</p>
+      <p class="lead">A hill has a height at every point of the map, so its height is a function of <em>two</em> variables, written {m:z=f(x, y)}. Standing on the hill, you can walk east or north, and the slope you feel depends on the direction. <b>Partial differentiation</b> measures the slope in one direction at a time: hold one variable still, and differentiate with respect to the other as you always have. That one move gives the slope in each direction, the second derivatives that describe how the slope changes, the <b>stationary points</b> of the surface (summits, hollows and passes), the <b>tangent plane</b> that touches it, and a quick way to estimate how much {m:z} changes when {m:x} and {m:y} change a little.</p>
       <p class="where-use"><b>Where you will use this:</b> in the surfaces questions of the Further Maths pure options, in finding the smallest or largest value of a quantity that depends on two things at once, and later in physics and economics, where nearly every quantity depends on several others.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -210,7 +210,7 @@
       <ul class="options">
         <li data-correct>The gradient of the surface in the direction of the {m:x}-axis, at the point where {m:x=2} and {m:y=3}</li>
         <li data-why="The height of the surface at that point is the value f(2, 3). The partial derivative is a gradient, which says how quickly the height changes, not the height itself.">The height of the surface above the point {m:(2, 3)}</li>
-        <li data-why="A gradient in the direction of the y-axis is the other partial derivative, f_y. The subscript x says that only x changes while y is held fixed at 3, so the walk is parallel to the x-axis.">The gradient of the surface in the direction of the {m:y}-axis, at the point where {m:x=2} and {m:y=3}, because the other variable is the one that is held fixed</li>
+        <li data-why="A gradient in the direction of the y-axis is the other partial derivative, the one with respect to y. The small x in the name says that only x changes while y is held fixed at 3, so the walk is parallel to the x-axis.">The gradient of the surface in the direction of the {m:y}-axis, at the point where {m:x=2} and {m:y=3}, with {m:x} held fixed</li>
       </ul>
       <ol class="ladder"><li>Which variable is being held fixed?</li><li>A partial derivative is a gradient, not a height.</li></ol>
       <div class="solution"><p>{m:f_x} holds {m:y} fixed and changes {m:x}, so it is the gradient parallel to the {m:x}-axis, here at {m:(2, 3)}.</p></div>
@@ -220,7 +220,7 @@
       <ul class="options">
         <li data-correct>{m:f_x} measures how {m:f} changes when {m:x} alone changes, so {m:y} is held fixed</li>
         <li data-why="The value of y is not always a whole number, and it does not need to be. It is held fixed because only x is allowed to change, whatever number y happens to be.">Because {m:y} is always a whole number</li>
-        <li data-why="The derivative with respect to x does not delete y from the answer, and y can still appear in f_x, as in 2xy. It is held fixed, not removed, while x changes.">Because {m:y} cannot appear anywhere in the answer, so every term with {m:y} in it must be removed</li>
+        <li data-why="The derivative with respect to x does not delete y from the answer, and y can still appear in it, as in 2xy. It is held fixed, not removed, while x changes.">Because {m:y} cannot appear anywhere in the answer, so every term with {m:y} in it must be removed</li>
       </ul>
       <ol class="ladder"><li>What changes, and what stays the same, on a walk parallel to the {m:x}-axis?</li><li>Does {m:f_x} ever contain {m:y}? Look at the first worked example.</li></ol>
       <div class="solution"><p>The slope is measured along a walk in which only {m:x} changes. So {m:y} is a number during the differentiation, and it can still appear in the answer.</p></div>
@@ -359,8 +359,8 @@
     <div class="q" data-type="mc">
       <p class="qtext">For {m:f(x, y)=x^3 y+y^4}, which statement about the mixed derivatives is true?</p>
       <ul class="options">
-        <li data-correct>{m:f_(xy)} and {m:f_(yx)} are both equal to {m:3x^2}</li>
-        <li data-why="The derivative of x cubed times y with respect to y is x cubed, but that is f_y, not the mixed derivative. Differentiating f_y by x then gives 3x squared, the same as f_xy.">{m:f_(xy)=3x^2} but {m:f_(yx)=x^3}, so the order of differentiation changes the answer here</li>
+        <li data-correct>{m:f_(xy)} and {m:f_(yx)} are equal, and both are {m:3x^2}, with no {m:y} left in either</li>
+        <li data-why="The derivative of x cubed times y with respect to y is x cubed, but that is only the first step. Differentiating it by x then gives 3x squared, the same as the other order.">{m:f_(xy)=3x^2} but {m:f_(yx)=x^3}</li>
         <li data-why="The first derivative with respect to x is 3x squared times y, and that still has to be differentiated with respect to y. The result is 3x squared, which has no y in it.">{m:f_(xy)=3x^2 y} and {m:f_(yx)=3x^2 y}, which are equal, but both still contain {m:y}</li>
       </ul>
       <ol class="ladder"><li>Find {m:f_x=3x^2 y}, then differentiate with respect to {m:y}.</li><li>Find {m:f_y=x^3+4y^3}, then differentiate with respect to {m:x}.</li></ol>
@@ -382,11 +382,11 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Stationary points</h2>
-    <p>On a hill, the top, the bottom of a hollow and the middle of a pass are all places where the ground is level in every direction. These are the <b>stationary points</b> of the surface. Level in the {m:x} direction means {m:f_x=0}, and level in the {m:y} direction means {m:f_y=0}, so a stationary point is where both partial derivatives are zero together. Solving the two equations at once finds the point. To tell a top from a bottom from a pass, look at how the slopes change: the second derivatives. The number {m:D} below combines them, and it is a determinant, the same kind of number you used to test whether a matrix has an inverse.</p>
+    <p>On a hill, the summit, the floor of a hollow and the middle of a pass are all places where the ground is level in every direction. These are the <b>stationary points</b> of the surface. Level in the {m:x} direction means {m:f_x=0}, and level in the {m:y} direction means {m:f_y=0}, so a stationary point is where both partial derivatives are zero together. Solving the two equations at once finds the point. To tell a summit from a hollow from a pass, look at how the slopes change: the second derivatives. The number {m:D} below combines them, and it is a determinant, the same kind of number you used to test whether a matrix has an inverse.</p>
     <div class="key">
       <p><b>Key idea:</b> a stationary point of {m:z=f(x, y)} is where {m:f_x=0} and {m:f_y=0}. At such a point {m:P}, work out {m:D=f_(xx) f_(yy)-f_(xy)^2}, which is the determinant {m:dmat(f_(xx), f_(xy); f_(xy), f_(yy))}. If {m:D>0} and {m:f_(xx)>0}, it is a <b>minimum</b>. If {m:D>0} and {m:f_(xx)<0}, it is a <b>maximum</b>. If {m:D<0}, it is a <b>saddle point</b>: a minimum in one direction and a maximum in another, like the middle of a pass. If {m:D=0}, the test does not decide, and you look at the surface another way.</p>
     </div>
-    <figure class="figure-lg">{fig:partial-differentiation-contours}<figcaption>Contour lines of {m:z=x^2+2y^2}. Each oval joins the points of one height, written beside it. The heights rise outwards, so the origin is at the bottom of a bowl: a minimum.</figcaption></figure>
+    <figure class="figure-lg">{fig:partial-differentiation-contours}<figcaption>Contour lines of {m:z=x^2+2y^2}. Each oval joins the points of one height, written beside it. The heights rise outwards, so the origin is at the lowest point of a bowl: a minimum.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a minimum</h3>
       <p>Find and classify the stationary point of {m:f(x, y)=x^2+y^2-4x+6y}.</p>
@@ -503,8 +503,8 @@
       <p class="qtext">At a stationary point, {m:D=-5} and {m:f_(xx)=4}. What kind of point is it?</p>
       <ul class="options">
         <li data-correct>A saddle point, because {m:D} is negative</li>
-        <li data-why="A positive f_xx would give a minimum only if D were also positive. A negative D means the surface bends up one way and down another, whatever the sign of f_xx.">A minimum</li>
-        <li data-why="A maximum needs D to be positive and f_xx to be negative. Here D is negative, and the sign of f_xx is positive, so neither condition for a maximum is met by the numbers given.">A maximum, because the value of {m:D} is below zero</li>
+        <li data-why="A positive second derivative with respect to x would give a minimum only if D were also positive. A negative D means the surface bends up one way and down another, whatever the sign of that second derivative.">A minimum</li>
+        <li data-why="A maximum needs D to be positive and the second derivative with respect to x to be negative. Here D is negative, so the condition for a maximum is not met, whatever the sign of that second derivative.">A maximum, because the value of {m:D} is below zero</li>
       </ul>
       <ol class="ladder"><li>Check the sign of {m:D} first.</li><li>Only if {m:D>0} does the sign of {m:f_(xx)} matter.</li></ol>
       <div class="solution"><p>{m:D<0} means a saddle point, whatever the value of {m:f_(xx)}.</p></div>
@@ -512,7 +512,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">At a stationary point, {m:D=0}. What can you say about it?</p>
       <ul class="options">
-        <li data-correct>The test does not decide: it could be a minimum, a maximum or neither, so look at the surface another way</li>
+        <li data-correct>The test cannot decide, so it could be a minimum, a maximum or neither</li>
         <li data-why="A zero value of D does not tell you the point is a saddle. The functions x to the fourth plus y squared and its negative both have D equal to zero at the origin, and neither has a saddle there.">It is a saddle point</li>
         <li data-why="A zero value of D does not make the point a minimum. The test needs D to be positive, and the surface may still bend downwards in some direction, so nothing is settled by D alone.">It is a minimum, because {m:D} is not negative, so the surface cannot bend downwards in any direction there</li>
       </ul>
@@ -560,7 +560,8 @@
       <h3>Worked example: a percentage change</h3>
       <p>The quantity {m:z=x^2 y} is calculated from {m:x} and {m:y}. {m:x} increases by 1% and {m:y} by 2%. Estimate the percentage change in {m:z}.</p>
       <ol class="steps">
-        <li>{m:frac(delta f, f) ~= frac(f_x, f) delta x+frac(f_y, f) delta y=frac(2x y, x^2 y) delta x+frac(x^2, x^2 y) delta y=2 frac(delta x, x)+frac(delta y, y)}.</li>
+        <li>{m:frac(delta f, f) ~= frac(f_x, f) delta x+frac(f_y, f) delta y}. Here {m:frac(f_x, f)=frac(2x y, x^2 y)=frac(2, x)} and {m:frac(f_y, f)=frac(x^2, x^2 y)=frac(1, y)}.</li>
+        <li>So {m:frac(delta f, f) ~= 2 frac(delta x, x)+frac(delta y, y)}.</li>
         <li>The relative changes are {m:frac(delta x, x)=0.01} and {m:frac(delta y, y)=0.02}, so {m:frac(delta f, f) ~= 2*0.01+0.02=0.04}.</li>
         <li>{m:z} increases by about 4%. The power 2 on {m:x} doubles the effect of the change in {m:x}.</li>
       </ol>
@@ -642,7 +643,7 @@
       <p class="qtext">Which vector is normal to the tangent plane to {m:z=f(x, y)} at a point?</p>
       <ul class="options">
         <li data-correct>{m:col(f_x, f_y, -1)}</li>
-        <li data-why="The plane is f_x x + f_y y - z = k, so the coefficient of z is minus one, not plus one. Plus one would be the normal of the plane with z on the other side, which is a different plane.">{m:col(f_x, f_y, 1)}</li>
+        <li data-why="The tangent plane has an x term, a y term and a minus z term, so the coefficient of z is minus one, not plus one. Plus one would be the normal of a different plane, with z on the other side.">{m:col(f_x, f_y, 1)}</li>
         <li data-why="This is the vector of the two partial derivatives with a zero in the last place. A normal has to have the z component that the plane equation gives, and the z coefficient is not zero here.">{m:col(f_x, f_y, 0)} and so the normal is horizontal at every point</li>
       </ul>
       <ol class="ladder"><li>Write the tangent plane as {m:f_x x+f_y y-z=k}.</li><li>The normal vector holds the coefficients of {m:x}, {m:y} and {m:z}.</li></ol>
@@ -651,9 +652,9 @@
     <div class="q" data-type="mc">
       <p class="qtext">The estimate {m:delta f ~= f_x delta x+f_y delta y} is used. When is it most accurate?</p>
       <ul class="options">
-        <li data-correct>When {m:delta x} and {m:delta y} are both small</li>
+        <li data-correct>When {m:delta x} and {m:delta y} are small, so the plane stays close to the surface</li>
         <li data-why="The estimate follows the tangent plane, which leaves the surface as you move away from the point of contact. Large changes put the estimate far from the true value, not near it.">When {m:delta x} and {m:delta y} are both large</li>
-        <li data-why="The estimate does not need f_x and f_y to be equal. It uses each slope with its own change, and its accuracy depends on how far you move from the point of contact, not on the slopes.">Only when {m:f_x=f_y}, so that the two slopes are the same</li>
+        <li data-why="The estimate does not need the two slopes to be equal. It uses each slope with its own change, and its accuracy depends on how far you move from the point of contact, not on the slopes.">Only when {m:f_x=f_y}, so that the two slopes are equal, whatever the size of the changes</li>
       </ul>
       <ol class="ladder"><li>The estimate replaces the surface by its tangent plane.</li><li>How far does a tangent plane stay close to the surface?</li></ol>
       <div class="solution"><p>The tangent plane stays close to the surface only near the point of contact, so the changes must be small.</p></div>
@@ -756,12 +757,12 @@
       <div class="solution"><p>{m:f_x=2x+k=2+k=0}, so {m:k=-2}. Check: {m:f_y=2y+4=0} at {m:y=-2}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The function {m:f(x, y)=x^2+k y^2} has {m:D=8} at the origin. Find {m:k}. Type only the number.</p>
+      <p class="qtext">The function {m:f(x, y)=3x^2+k y^2} has {m:D=24} at the origin. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>Find {m:f_(xx)}, {m:f_(yy)} and {m:f_(xy)}.</li><li>{m:D=f_(xx) f_(yy)-f_(xy)^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You set {m:2k=8}, missing the factor {m:f_(xx)=2} in {m:D}. In fact {m:D=2*2k=4k}, so {m:4k=8} gives {m:k=2}.</li>
+        <li data-if="12">You set {m:2k=24}, missing the factor {m:f_(xx)=6} in {m:D}. In fact {m:D=6*2k=12k}, so {m:12k=24} gives {m:k=2}, not {m:12}.</li>
       </ul>
-      <div class="solution"><p>{m:f_(xx)=2}, {m:f_(yy)=2k} and {m:f_(xy)=0}, so {m:D=4k=8} and {m:k=2}.</p></div>
+      <div class="solution"><p>{m:f_(xx)=6}, {m:f_(yy)=2k} and {m:f_(xy)=0}, so {m:D=12k=24} and {m:k=2}.</p></div>
     </div>
   </div>
 </section>
@@ -774,7 +775,7 @@
       <p class="qtext"><b>Ana says:</b> For {m:f(x, y)=x^2 y^3}, I used the product rule and got {m:f_x=2x y^3+3x^2 y^2}. What went wrong?</p>
       <ul class="options">
         <li data-correct>She also differentiated {m:y^3}, but {m:y} is held fixed, so {m:f_x=2x y^3}</li>
-        <li data-why="Nothing about this answer follows from the product rule. When y is held fixed, the factor y cubed is a constant, and a constant factor is simply carried along, so the second term has no place.">Nothing: the product rule needs both terms, so her answer is right</li>
+        <li data-why="Nothing about this answer follows from the product rule. When y is held fixed, the factor y cubed is a constant, and a constant factor is simply carried along, so the second term has no place.">Nothing: the product rule needs both terms</li>
         <li data-why="Differentiating only the y part gives the slope in the other direction, which is the partial derivative with respect to y. The question asks about x, which is the variable that is changing.">She should have differentiated only {m:y^3}, which gives {m:3x^2 y^2}, because the second term is the one that matters for a surface</li>
       </ul>
       <ol class="ladder"><li>Which variable is held fixed when finding {m:f_x}?</li><li>If {m:y} is fixed, is {m:y^3} a number or a variable?</li></ol>
@@ -784,7 +785,7 @@
       <p class="qtext"><b>Ben says:</b> For {m:f(x, y)=x^3-3x+y^2}, {m:f_x=3x^2-3=0} gives {m:x=1}, and {m:f_y=2y=0} gives {m:y=0}. The only stationary point is {m:(1, 0)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>{m:3x^2-3=0} has two solutions, {m:x=1} and {m:x=-1}, so there is a second stationary point {m:(-1, 0)}</li>
-        <li data-why="The point (1, 0) does make both partial derivatives zero, so it is stationary. The error is a missing solution, not a false one.">The point {m:(1, 0)} is not stationary, because only one of the two partial derivatives is zero there</li>
+        <li data-why="The point (1, 0) does make both partial derivatives zero, so it is stationary. The error is a missing solution, not a false one.">The point {m:(1, 0)} is not stationary, since only one slope is zero there</li>
         <li data-why="The equation for y has one solution only. The error is in the equation for x, where two values satisfy it, and each of them pairs with the single value of y.">{m:2y=0} has two solutions, so there are two more stationary points with different values of {m:y}, which Ben has left out</li>
       </ul>
       <ol class="ladder"><li>How many solutions does {m:x^2=1} have?</li><li>Does each solution for {m:x} give a point with {m:y=0}?</li></ol>
@@ -793,8 +794,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> At a stationary point {m:f_(xx)=2}, {m:f_(yy)=3} and {m:f_(xy)=4}. So {m:D=2*3-4=2}, which is positive, and {m:f_(xx)>0}, so it is a minimum. What went wrong?</p>
       <ul class="options">
-        <li data-correct>She did not square {m:f_(xy)}. {m:D=6-16=-10}, which is negative, so it is a saddle point</li>
-        <li data-why="The formula takes the square of the mixed derivative away from the product. Adding it would make the discriminant larger and hide the saddle that the true value shows.">{m:D} should be {m:6+16=22}, which is also positive, so a minimum is the right answer here</li>
+        <li data-correct>She did not square {m:f_(xy)}. {m:D=6-16=-10}, so it is a saddle point</li>
+        <li data-why="The formula takes the square of the mixed derivative away from the product. Adding it would make the discriminant larger and hide the saddle that the true value shows.">{m:D} should be {m:6+16=22}, so it is a minimum</li>
         <li data-why="Her working has the right pieces of the test, but the arithmetic of the discriminant is wrong, so her conclusion cannot be right. Stating that nothing is wrong ignores the missing square.">Nothing: the arithmetic is right, and a positive {m:D} with a positive {m:f_(xx)} is a minimum</li>
       </ul>
       <ol class="ladder"><li>Write the formula for {m:D}. What happens to {m:f_(xy)}?</li><li>Work out {m:D} again with {m:f_(xy)^2=16}.</li></ol>
@@ -873,7 +874,7 @@
       <ul class="options">
         <li data-correct>A maximum, because {m:D=11} is positive and {m:f_(xx)} is negative</li>
         <li data-why="With D equal to 11, the point is not a saddle. A saddle needs D to be negative, and here the product of the two pure second derivatives is larger than the square of the mixed one.">A saddle point</li>
-        <li data-why="A positive D does not by itself give a minimum, because the sign of f_xx matters as well. Here f_xx is negative, so the surface bends downwards, which makes the point a maximum and not a minimum.">A minimum, because D is positive, and that is the condition for a minimum whatever the sign of {m:f_(xx)}</li>
+        <li data-why="A positive D does not by itself give a minimum, because the sign of the second derivative with respect to x matters as well. Here that second derivative is negative, so the surface bends downwards, which makes the point a maximum and not a minimum.">A minimum, because D is positive, and that is the condition for a minimum whatever the sign of {m:f_(xx)}</li>
       </ul>
       <ol class="ladder"><li>Work out {m:D=f_(xx) f_(yy)-f_(xy)^2}.</li><li>When {m:D>0}, the sign of {m:f_(xx)} decides.</li></ol>
       <div class="solution"><p>{m:D=(-3)*(-5)-2^2=15-4=11>0} and {m:f_(xx)<0}, so it is a maximum.</p></div>
