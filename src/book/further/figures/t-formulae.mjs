@@ -28,7 +28,7 @@ export const FIGURES = {
     return graph.svg({
       id: 't-formulae-tan-half',
       title: 'The graph of t equals tan of theta over 2 for theta from 0 to 180 degrees, with a vertical line at theta equal to 180',
-      desc: 'A graph with theta in degrees from 0 to 260 and t from 0 to 6. A curve starts at the origin and rises, passing through the dot at 90, 1. It then climbs more and more steeply and leaves the top of the graph just before theta reaches 180. A dashed vertical line at theta equal to 180 is the line the curve never reaches, so t is undefined there.',
+      desc: 'A graph with theta in degrees from 0 to 260 and t from 0 to 6. A curve starts at the origin and rises, passing through the dot at 90, 1. It then climbs more and more steeply and leaves the top of the graph at about theta equal to 161, before it reaches the dashed line at 180. A dashed vertical line at theta equal to 180 is the line the curve never reaches, so t is undefined there.',
     });
   },
   // ---- question: where is sin theta greatest? (nothing in the picture says) ----

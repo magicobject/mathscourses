@@ -24,11 +24,11 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
   await question.getByRole('button', { name: 'Check' }).click();
 }
 
-// the fraction question has the key 4/5 (sin theta when t = 2), the decimal question 0.839, the formula question is 1 - cos theta
+// the fraction question has the key 8/17 (sin theta when t = 1/4), the decimal question 0.364, the formula question is 2 - cos theta
 // in exact mode, and "not correct" is a multiple-choice question
-const FRACTION_QUESTION = '.q[data-answers="4/5"]';
-const DECIMAL_QUESTION = '.q[data-answers="0.839"]';
-const FORMULA_QUESTION = '.q[data-mode="exact"][data-answers="2t^2/(1+t^2);2t^2/(t^2+1)"]';
+const FRACTION_QUESTION = '.q[data-answers="8/17"]';
+const DECIMAL_QUESTION = '.q[data-answers="0.364"]';
+const FORMULA_QUESTION = '.q[data-mode="exact"][data-answers="(1+3t^2)/(1+t^2);(3t^2+1)/(1+t^2)"]';
 const CHOICE_QUESTION = '.q[data-type="mc"]';
 const CHOICE_TEXT = 'is not correct';
 
@@ -38,10 +38,10 @@ test.describe('the t-formulae page marks answers as it promises', () => {
   test('a fraction is marked right however it is written, and the wrong formula gets its own message', async ({ page }) => {
     const q = page.locator(FRACTION_QUESTION);
     await expect(q).toHaveCount(1);
-    await answer(page, q, '-4/3');
+    await answer(page, q, '8/15');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('tangent formula');
-    for (const typed of ['4/5', '8/10', '0.8']) {
+    for (const typed of ['8/17', '16/34']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
@@ -51,10 +51,10 @@ test.describe('the t-formulae page marks answers as it promises', () => {
   test('a formula in t is marked right in each accepted form, and a lost 2 gets its own message', async ({ page }) => {
     const q = page.locator(FORMULA_QUESTION);
     await expect(q).toHaveCount(1);
-    await answer(page, q, 't^2/(1+t^2)');
+    await answer(page, q, '(3+t^2)/(1+t^2)');
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('lost the 2');
-    for (const typed of ['2t^2/(1+t^2)', '2t^2/(t^2+1)']) {
+    await expect(q.locator('.q-feedback')).toContainText('added the cosine');
+    for (const typed of ['(1+3t^2)/(1+t^2)', '(3t^2+1)/(1+t^2)']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
@@ -64,10 +64,10 @@ test.describe('the t-formulae page marks answers as it promises', () => {
   test('a decimal is marked right to 3 decimal places, and using the angle itself is named', async ({ page }) => {
     const q = page.locator(DECIMAL_QUESTION);
     await expect(q).toHaveCount(1);
-    await answer(page, q, '5.671');
-    await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('tan(40');
     await answer(page, q, '0.839');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('tan(20');
+    await answer(page, q, '0.364');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -215,10 +215,10 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(FRACTION_QUESTION);
-      await answer(page, q, '-4/3');
+      await answer(page, q, '8/15');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await answer(page, q, '4/5');
+      await answer(page, q, '8/17');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }
