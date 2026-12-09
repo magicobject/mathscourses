@@ -34,13 +34,13 @@
         <li>Every count on this page is a whole number of ways, so no rounding is ever needed.</li>
       </ul>
     </div>
-    <div class="q" data-answers="42" data-mode="value">
-      <p class="qtext">Find the value of {m:frac(7!, 5!)}. Type only the number.</p>
-      <ol class="ladder"><li>Write out the factorials: {m:7! =7*6*5*4*3*2*1} and {m:5! =5*4*3*2*1}.</li><li>Most of the product cancels.</li></ol>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">Find the value of {m:frac(6!, 4!)}. Type only the number.</p>
+      <ol class="ladder"><li>Write out the factorials: {m:6! =6*5*4*3*2*1} and {m:4! =4*3*2*1}.</li><li>Most of the product cancels.</li></ol>
       <ul class="wrong">
-        <li data-if="2">You took {m:7-5=2}. A factorial is a product, so {m:frac(7!, 5!)=7*6=42}, not the difference of 7 and 5.</li>
+        <li data-if="2">You took {m:6-4=2}. A factorial is a product, so {m:frac(6!, 4!)=6*5=30}, not the difference of 6 and 4.</li>
       </ul>
-      <div class="solution"><p>{m:frac(7!, 5!)=7*6=42}.</p></div>
+      <div class="solution"><p>{m:frac(6!, 4!)=6*5=30}.</p></div>
     </div>
     <div class="q" data-answers="56" data-mode="value">
       <p class="qtext">Find the value of {m:nCr(8, 3)}. Type only the number.</p>
@@ -191,7 +191,7 @@
       <p class="qtext">Why are the arrangements of a word with repeated letters fewer than {m:n!}?</p>
       <ul class="options">
         <li data-correct>Swapping identical letters gives the same word, so {m:n!} counts each word more than once</li>
-        <li data-why="The factorial counts every order of n different things, and the repeated letters have not removed any of them. It counts words too often, not too rarely.">The factorial leaves out the words that have a repeated letter in them</li>
+        <li data-why="The factorial counts every order of n different things, and the repeated letters have not removed any of them. It counts words too often, not too rarely.">The factorial leaves out the words that contain a repeated letter, so it is too small a count</li>
         <li data-why="Two different words can never be the same word. The count is too large because identical letters can be swapped without changing the word.">A repeated letter makes several different words look alike, so some are lost</li>
       </ul>
       <ol class="ladder"><li>What happens to a word if you swap the two As in BANANA?</li><li>How many times is each word counted in {m:6!}?</li></ol>
@@ -340,7 +340,7 @@
       <p class="qtext">For a count of selections with &ldquo;at least one&rdquo; of something, which is usually quickest?</p>
       <ul class="options">
         <li data-correct>Count all the selections, then subtract those that have none</li>
-        <li data-why="Adding the cases is correct but slow, since every size has to be worked out one at a time. Subtracting the one case that is not allowed is much shorter.">Count the cases with one, two, three and more, then add them</li>
+        <li data-why="Adding the cases is correct but slow, since every size has to be worked out one at a time. Subtracting the one case that is not allowed is much shorter.">Count the cases with one, two, three and more of them, then add all the cases up</li>
         <li data-why="The selections with exactly one are only some of those with at least one, so this would miss the ones with two or more of the thing.">Count the selections with exactly one</li>
       </ul>
       <ol class="ladder"><li>How many cases are there for &ldquo;at least one&rdquo;?</li><li>How many cases are there for &ldquo;none&rdquo;?</li></ol>
@@ -469,7 +469,7 @@
       <p class="qtext">Why are there {m:(n-1)!} seatings round a table and not {m:n!}?</p>
       <ul class="options">
         <li data-correct>Moving everyone along one seat gives the same seating, so one person can be fixed</li>
-        <li data-why="The seats are different places, but only who sits next to whom matters at a round table, and that does not depend on where the circle starts.">The seats round the table are all the same, so nobody has a different seat</li>
+        <li data-why="The seats are different places, but only who sits next to whom matters at a round table, and that does not depend on where the circle starts.">The seats round the table are all the same, so nobody has a different seat to sit in at all</li>
         <li data-why="Every person is counted. One person is fixed so as to avoid counting the same ring of people again for each turn of the table.">One person is left out of the seating so that there is one place fewer</li>
       </ul>
       <ol class="ladder"><li>Turn the whole table round by one seat.</li><li>Who is next to whom afterwards?</li></ol>
@@ -479,7 +479,7 @@
       <p class="qtext">Two people must not be together in a row. What is a sound first step?</p>
       <ul class="options">
         <li data-correct>Count all the arrangements, then subtract those with the two together</li>
-        <li data-why="Gluing the two people into a block counts the arrangements in which they are together, which are the ones that are not wanted here.">Glue the two people into one block, then arrange the blocks</li>
+        <li data-why="Gluing the two people into a block counts the arrangements in which they are together, which are the ones that are not wanted here.">Glue the two people into one block, then arrange the blocks and the people left over</li>
         <li data-why="Fixing the two people at the ends only counts a small part of the arrangements, and many other ways to keep them apart would be missed.">Place the two people at opposite ends and arrange the rest</li>
       </ul>
       <ol class="ladder"><li>Which count is quick to find, the arrangements apart or together?</li><li>How do the two counts add up to the total?</li></ol>
@@ -600,8 +600,8 @@
     <div class="q" data-type="mc">
       <p class="qtext">In the sum {m:abs(P)+abs(Q)}, which elements are counted twice?</p>
       <ul class="options">
-        <li data-correct>The elements that are in both {m:P} and {m:Q}</li>
-        <li data-why="An element in only one of the sets is counted once, in the count of that one set, so it does not need correcting in the rule for the union.">The elements that are in only one of the two sets</li>
+        <li data-correct>The elements that are in both of the sets {m:P} and {m:Q} at once</li>
+        <li data-why="An element in only one of the sets is counted once, in the count of that one set, so it does not need correcting in the rule for the union.">The elements that are in only one of the two sets, and in no other set</li>
         <li data-why="Elements in neither set are not in either count at all, so they are counted no times, which is the reason for subtracting the union from the total.">The elements that are in neither of the sets, at all</li>
       </ul>
       <ol class="ladder"><li>Take an element of {m:P} that is also in {m:Q}.</li><li>Is it in the count of {m:P}? Is it in the count of {m:Q}?</li></ol>
@@ -611,7 +611,7 @@
       <p class="qtext">Why is the count of all three sets, {m:abs(P intersect Q intersect T)}, added back in the three-set rule?</p>
       <ul class="options">
         <li data-correct>Subtracting the three pair counts removes an element in all three sets too many times</li>
-        <li data-why="The elements in all three sets have been counted three times and taken off three times, so they would be missing without this step and not counted twice.">An element in all three sets would be counted twice if it were not added back</li>
+        <li data-why="The elements in all three sets have been counted three times and taken off three times, so they would be missing without this step and not counted twice.">An element in all three sets would be counted twice if it were not added back again at the end</li>
         <li data-why="The three-set rule is not different from the two-set rule in what it does with overlaps. It still corrects for repeated counts, one overlap size at a time.">Elements in all three sets are not counted at all in the singles</li>
       </ul>
       <ol class="ladder"><li>Take an element in all three sets. How many times is it in the singles?</li><li>How many pairs of sets is it in? What is left after they are subtracted?</li></ol>
@@ -746,7 +746,7 @@
       <p class="qtext">Which is the correct method for giving 8 different toys to 3 children, with any child allowed none?</p>
       <ul class="options">
         <li data-correct>Each toy has 3 choices of child, so multiply 3 by itself 8 times</li>
-        <li data-why="Stars and bars treats the toys as identical, since only the number each child gets is recorded. Different toys can go to different children in many more ways.">Use stars and bars with 8 stars and 2 bars in the line</li>
+        <li data-why="Stars and bars treats the toys as identical, since only the number each child gets is recorded. Different toys can go to different children in many more ways.">Use stars and bars with 8 stars and 2 bars in the line of toys that are given out</li>
         <li data-why="A child can get more than one toy, or none, so the toys are not shared one each. Each toy is given out separately, which is the multiplication rule.">Choose 3 of the toys, because each child gets exactly one toy</li>
       </ul>
       <ol class="ladder"><li>Does it matter which toy a child gets?</li><li>How many choices of child does the first toy have? The second?</li></ol>
@@ -900,9 +900,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ana says:</b> Seven books stand on a shelf, and two particular books must be next to each other. I glue them into a block, which leaves 6 things, so the answer is {m:6! =720}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>She did not count the two books swapping inside the block, so the answer is {m:6! *2! =1440}</li>
-        <li data-why="Gluing the books is the right idea, and it is the reason there are six things to arrange. A count of seven things would ignore the condition altogether.">She should have used all 7 books, which gives {m:7! =5040}</li>
-        <li data-why="Dividing would make the count smaller, but the book order inside the block gives more arrangements, so the count has to be multiplied and not divided.">She should have divided by {m:2! =2}, which gives {m:frac(720, 2)=360}</li>
+        <li data-correct>She forgot the two books can swap places in the block, so it is {m:6! *2! =1440}</li>
+        <li data-why="Gluing the books is the right idea, and it is the reason there are six things to arrange. A count of seven things would ignore the condition altogether.">She should have used all 7 books, with no block, which gives {m:7! =5040}</li>
+        <li data-why="Dividing would make the count smaller, but the book order inside the block gives more arrangements, so the count has to be multiplied and not divided.">She should have divided by {m:2! =2}, because the two books swap, which gives {m:frac(720, 2)=360}</li>
       </ul>
       <ol class="ladder"><li>The block holds two different books. In how many orders can they stand?</li><li>Multiply the arrangements of the 6 things by the arrangements inside the block.</li></ol>
       <div class="solution"><p>{m:6! *2! =720*2=1440}.</p></div>
@@ -910,8 +910,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> To choose a group of 3 from 10 people I multiply {m:10*9*8=720}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>That counts the three in order, so it must be divided by {m:3! =6} to give 120</li>
-        <li data-why="The product of 10, 9 and 8 already uses three people. A further factor of 7 would pick a fourth person, which the group does not have.">He needed one more factor, {m:10*9*8*7=5040}, for a fourth person</li>
+        <li data-correct>That counts the three in order, so divide by {m:3! =6} to give 120</li>
+        <li data-why="The product of 10, 9 and 8 already uses three people. A further factor of 7 would pick a fourth person, which the group does not have.">He needed one more factor for a fourth person, so the product is {m:10*9*8*7=5040}</li>
         <li data-why="Multiplying by 3 factorial would count the groups in even more orders than before, and the number of groups is meant to be smaller than the number of orders.">He should have multiplied by {m:3! =6}, which gives {m:720*6=4320}</li>
       </ul>
       <ol class="ladder"><li>Is the group Ann, Bea, Cal different from the group Cal, Bea, Ann?</li><li>How many orders does one group of 3 have?</li></ol>
@@ -920,7 +920,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> The letters of BEEF can be arranged in {m:4! =24} ways. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The two Es are the same, so each word is counted twice, and the answer is {m:frac(24, 2)=12}</li>
+        <li data-correct>The two Es are the same, so each word is counted twice: {m:frac(24, 2)=12}</li>
         <li data-why="The factorial of the number of letters is the right start. The error is that two of the four letters are identical, which has not been allowed for.">There are 4 letters, so the factorial should have been {m:3! =6}</li>
         <li data-why="Each of the letters B and F is used once, so they cause no repeats. Only a letter that appears more than once gives the same word when swapped.">The B and the F are only used once, so they must be divided out, giving {m:frac(24, 1)=24}</li>
       </ul>
@@ -931,7 +931,7 @@
       <p class="qtext"><b>Dan says:</b> A team of 3 is chosen from 4 boys and 3 girls with at least one girl. I choose a girl in 3 ways, then any 2 of the other 6 people in {m:nCr(6, 2)=15} ways, so the answer is {m:3*15=45}. What went wrong?</p>
       <ul class="options">
         <li data-correct>A team with 2 or 3 girls is counted more than once, and the answer is {m:35-4=31}</li>
-        <li data-why="Choosing the girl first and then the others is a sound way to start, but it is not why the total is wrong. The fault is repeated teams, not the method.">The first girl should be chosen from 7 people, not from the 3 girls</li>
+        <li data-why="Choosing the girl first and then the others is a sound way to start, but it is not why the total is wrong. The fault is repeated teams, not the method.">The first girl should be chosen from all 7 people in the group, and not from only the 3 girls</li>
         <li data-why="The number of ways to choose two more people from six is 15, which is right. The fault is in what happens when more than one girl is in the team.">The remaining 2 people should be chosen from 5 people, not from 6</li>
       </ul>
       <ol class="ladder"><li>Take a team with two girls, Amy and Bea. In how many of Dan&rsquo;s counts does it appear?</li><li>Use all the teams minus the teams with no girl.</li></ol>
@@ -941,7 +941,7 @@
       <p class="qtext"><b>Eve says:</b> Five people sit at a round table, so the number of seatings is {m:5! =120}. What went wrong?</p>
       <ul class="options">
         <li data-correct>Turning the table gives the same seating, so one person is fixed and the answer is {m:4! =24}</li>
-        <li data-why="Every one of the five people is seated. Taking a person away would seat only four people, so the count would be for a different question altogether.">One of the five people should be left out, so the answer is {m:frac(5!, 2)=60}</li>
+        <li data-why="Every one of the five people is seated. Taking a person away would seat only four people, so the count would be for a different question altogether.">One of the five people should be left out of the count altogether, so the answer is {m:frac(5!, 2)=60}</li>
         <li data-why="The seats at a round table have no first place, so there is no reason for any seat to be different. The error is in how many times each seating has been counted.">The first seat is different from the rest, so the answer is {m:5! *2=240}</li>
       </ul>
       <ol class="ladder"><li>Move every person one seat to the left. Is the seating different?</li><li>How many turns of the table are there, counting the one that does nothing?</li></ol>
@@ -1005,7 +1005,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which situation is counted by {m:nCr(10, 3)} and not by {m:10*9*8}?</p>
       <ul class="options">
-        <li data-correct>Choosing a group of 3 people from 10 for a committee</li>
+        <li data-correct>Choosing a group of 3 people from 10 people to sit on a committee</li>
         <li data-why="A prize for first, second and third place gives each of the three people a different position, so the order of the three matters.">Awarding first, second and third place to 3 of 10 runners</li>
         <li data-why="Filling the three named jobs gives each person a separate role, so the same three people in a different order count as another way.">Choosing 3 of 10 people for the jobs of chair, secretary and treasurer</li>
       </ul>
