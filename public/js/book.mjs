@@ -144,6 +144,8 @@ function duckRung(li, q) {
   const done = el('button', { type: 'button', class: 'btn-check', text: 'Done: let me try again' });
   done.addEventListener('click', () => {
     area.value = '';
+    // Reset the whole question (the question's own code listens for this), then put the cursor in the answer box.
+    q.dispatchEvent(new CustomEvent('q-reset'));
     q.querySelector('.q-input:not([hidden]), .mx-cell, .mc-option')?.focus();
   });
   const typed = el('details', { class: 'duck-typed' }, el('summary', { text: 'Type it here' }), chips, area, note);
@@ -189,6 +191,7 @@ export function enhanceQuestion(q, index) {
   let rungsShown = 0;
   let wrongCount = 0;
   let solved = false;
+  let resetAnswer = () => {}; // each kind of question (typed, multiple choice, show) clears its own answer: set below
 
   const help = el('div', { class: 'q-help' });
   const hintList = el('ol', { class: 'rungs', 'aria-live': 'polite' });
@@ -234,6 +237,24 @@ export function enhanceQuestion(q, index) {
       return;
     }
     revealRung();
+  });
+
+  // "Done: let me try again" (Clue C): start the question afresh. The answer box is emptied and editable again (after a
+  // right answer it was read-only), the clues, message and worked solution are put away, and the clues start from A.
+  // Progress already earned is kept: a question marked done stays done.
+  q.addEventListener('q-reset', () => {
+    solved = false;
+    q.classList.remove('q-correct');
+    solution?.classList.remove('open');
+    feedback.className = 'q-feedback';
+    feedback.replaceChildren();
+    hintList.replaceChildren();
+    rungsShown = 0;
+    delete helpBtn.dataset.final;
+    helpBtn.disabled = false;
+    helpBtn.textContent = 'Give me a clue';
+    q.querySelector('.btn-check[disabled]')?.removeAttribute('disabled');
+    resetAnswer();
   });
 
   // Mark scheme with tick boxes: the student ticks each mark they earned. Counted on screen only.
@@ -347,6 +368,15 @@ export function enhanceQuestion(q, index) {
     }
     optionList.after(group);
     group.after(feedback);
+    resetAnswer = () => {
+      for (const option of group.querySelectorAll('.mc-option')) {
+        option.classList.remove('is-right', 'is-wrong');
+        option.removeAttribute('aria-disabled');
+        option.querySelectorAll(':scope > .sr-only').forEach((note) => { if (note.textContent === ' (incorrect)') note.remove(); });
+        const name = option.getAttribute('aria-label');
+        if (name?.endsWith(' (incorrect)')) option.setAttribute('aria-label', name.slice(0, -' (incorrect)'.length));
+      }
+    };
   } else if (q.dataset.type === 'show') {
     // "Show that" / explain questions: written on paper, then marked against the mark scheme. Nothing typed, nothing stored.
     const reveal = el('button', { type: 'button', class: 'btn-check', text: 'I have written my answer: show me the mark scheme' });
@@ -423,6 +453,11 @@ export function enhanceQuestion(q, index) {
     const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to question ${index + 1}` });
     const check = el('button', { type: 'submit', class: 'btn-check', text: 'Check' });
     const form = el('form', { class: 'q-form', novalidate: '' }, grid ? grid.element : label, input, check, symbols);
+    resetAnswer = () => {
+      input.readOnly = false;
+      input.value = '';
+      grid?.reset();
+    };
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (solved) return;
