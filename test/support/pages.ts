@@ -55,7 +55,7 @@ export const CONTACT_PAGE: SitePage = {
   heading: /Contact us/i,
 };
 
-/** The self-paced learning page: reached from a pill on the Introduction page, not from the main menu. */
+/** The self-paced learning page: reached from a link in the Introduction page's Enjoying maths section, not from the main menu. */
 export const SELF_PACED_PAGE: SitePage = {
   path: '/self-paced-learning.html',
   navLabel: 'Self-paced learning',
