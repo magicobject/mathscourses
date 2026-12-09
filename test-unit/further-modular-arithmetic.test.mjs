@@ -140,7 +140,13 @@ const stepAround = (position) => {
   const ends = [SOURCE.indexOf('</li>', position), SOURCE.indexOf('</p>', position)].filter((end) => end >= 0);
   return SOURCE.slice(start, Math.min(...ends));
 };
-const moduliNamedIn = (step) => [...step.matchAll(/\(mod (\d+)\)|modulo (\d+)|modulus (\d+)/g)].map((found) => Number(found[1] ?? found[2] ?? found[3]));
+/** The whole question, worked example or section a position is in: a modulus named once there applies to its later lines. */
+const blockAround = (position) => {
+  const start = Math.max(...['<div class="q"', '<div class="worked', '<section'].map((marker) => SOURCE.lastIndexOf(marker, position)));
+  const ends = ['<div class="q"', '<div class="worked', '<section'].map((marker) => SOURCE.indexOf(marker, position)).filter((end) => end >= 0);
+  return SOURCE.slice(start, Math.min(...ends, SOURCE.length));
+};
+const moduliNamedIn =(step) => [...step.matchAll(/\(mod (\d+)\)|modulo (\d+)|modulus (\d+)/g)].map((found) => Number(found[1] ?? found[2] ?? found[3]));
 // the lines of working that are false on purpose: somebody's wrong claim in a spot-the-mistake question
 const FALSE_ON_PURPOSE = new Set(['6=1~"(mod 10)"', '2^25=2^3~"(mod 11)"']);
 
@@ -264,6 +270,7 @@ const slipValue = (slip) => (typeof slip === 'function' ? slip() : slip);
 test('every line of numbers on the page adds up as written, exactly, equal or congruent', () => {
   assert.ok(CHAINS.length > 300, `the page has many lines of working that are only numbers (found ${CHAINS.length})`);
   let checkedCongruences = 0;
+  const unmodulated = [];
   for (const { text, index, parts } of CHAINS) {
     if (FALSE_ON_PURPOSE.has(text) || text.endsWith('+')) continue; // a line that ends in a blank to fill in has nothing to add up
     const values = parts[1].split('=').map((side) => evaluateNumbers(side));
@@ -271,10 +278,11 @@ test('every line of numbers on the page adds up as written, exactly, equal or co
       checkedCongruences += 1;
       assert.ok(values.every((value) => congruent(value, values[0], Number(parts[2]))), `${text} is not true modulo ${parts[2]}: ${values.join(' and ')}`);
     } else if (!values.every((value) => closest(value, values[0]))) {
-      const named = moduliNamedIn(stepAround(index));
-      assert.ok(named.some((modulus) => values.every((value) => congruent(value, values[0], modulus))), `${text} is not an equation, and is not a true congruence modulo any number named in the same step (${named.join(', ')}): ${values.join(' and ')}`);
+      const named = [...moduliNamedIn(stepAround(index)), ...moduliNamedIn(blockAround(index))];
+      if (!named.some((modulus) => values.every((value) => congruent(value, values[0], modulus)))) unmodulated.push(`${text} (moduli named in the step: ${named.join(', ') || 'none'})`);
     }
   }
+  assert.deepEqual(unmodulated, [], 'every line that is not an equation is a true congruence modulo a number named in the same step');
   assert.ok(checkedCongruences > 120, `many congruences with their modulus were checked (found ${checkedCongruences})`);
   // the false claims in a spot-the-mistake question are on the page, and are false
   for (const [text, modulus] of [['6=1', 10], ['2^25=2^3', 11]]) {
