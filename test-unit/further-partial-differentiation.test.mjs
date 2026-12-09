@@ -242,11 +242,11 @@ mc('Which vector is normal to the tangent plane', [
 const estimateError = (size) => Math.abs(tangentHeight((x, y) => x * y ** 3, 2, 2)(2 + size, 2 + size) - (2 + size) * (2 + size) ** 3);
 mc('When is it most accurate', [estimateError(0.01) < estimateError(0.5) * 0.01, estimateError(0.5) < estimateError(0.01), null]);
 // spot the mistake
-const anaFunction = (x, y) => x * x * y ** 3;
+const anaFunction = (x, y) => x ** 3 * y * y;
 mc('Ana says', [
-  close(partialX(anaFunction)(1.3, 0.7), 2 * 1.3 * 0.7 ** 3) && !close(partialX(anaFunction)(1.3, 0.7), 2 * 1.3 * 0.7 ** 3 + 3 * 1.3 ** 2 * 0.7 ** 2),
-  close(partialX(anaFunction)(1.3, 0.7), 2 * 1.3 * 0.7 ** 3 + 3 * 1.3 ** 2 * 0.7 ** 2),
-  close(partialX(anaFunction)(1.3, 0.7), 3 * 1.3 ** 2 * 0.7 ** 2),
+  close(partialX(anaFunction)(1.3, 0.7), 3 * 1.3 ** 2 * 0.7 ** 2) && !close(partialX(anaFunction)(1.3, 0.7), 3 * 1.3 ** 2 * 0.7 ** 2 + 2 * 1.3 ** 3 * 0.7),
+  close(partialX(anaFunction)(1.3, 0.7), 3 * 1.3 ** 2 * 0.7 ** 2 + 2 * 1.3 ** 3 * 0.7),
+  close(partialX(anaFunction)(1.3, 0.7), 2 * 1.3 ** 3 * 0.7),
 ]);
 const benFunction = (x, y) => x ** 3 - 3 * x + y * y;
 const benPoints = allStationary(benFunction);
@@ -657,10 +657,10 @@ test('no check question repeats a worked example, an exam question or a function
     assert.ok(!prerequisiteFunctions.has(text), `an exam question repeats a prerequisite page: ${text}`);
     assert.ok(!seenInChecks.has(text), `an exam question repeats a check question: ${text}`);
   }
-  // the shapes in the warm-up: a typed question here may not have the same answers and the same slips as a typed question there
-  const signature = (question) => `${question.keys.join(';')}|${question.wrongs.flatMap((wrong) => wrong.values).sort().join(';')}`;
+  // a typed question here may not have the same maths, answers and slips as a typed question there
+  const signature = (question) => `${question.keys.join(';')}|${question.wrongs.flatMap((wrong) => wrong.values).sort().join(';')}|${shorthandIn(question.text).join(';')}`;
   const prerequisiteSignatures = new Set(prerequisiteQuestions.filter((question) => question.type === undefined && question.wrongs.length).map(signature));
-  assert.deepEqual(typed.filter((question) => prerequisiteSignatures.has(signature(question))).map(readableText), [], 'no typed question has the same answers and slips as a typed question on a prerequisite page');
+  assert.deepEqual(typed.filter((question) => prerequisiteSignatures.has(signature(question))).map(readableText), [], 'no typed question has the same maths, answers and slips as a typed question on a prerequisite page');
   // any whole question text that a prerequisite page also has
   const prerequisiteTexts = new Set(prerequisiteQuestions.map((question) => normal(rendered(question.text))));
   assert.deepEqual(QUESTIONS.filter((question) => prerequisiteTexts.has(normal(rendered(question.text)))).map(readableText), [], 'no question has the wording of a prerequisite question');

@@ -33,16 +33,17 @@ const ring = (height) => [(t) => Math.sqrt(height) * Math.cos(t), (t) => Math.sq
 export const FIGURES = {
   // ---- lesson 1: slicing the surface to get one variable ----
   'partial-differentiation-slice': () => {
-    const graph = plane({ xmin: -2, xmax: 3.5, ymin: -1, ymax: 12, xstep: 1, ystep: 4, xlabel: 'x', ylabel: 'z' });
+    const graph = plane({ xmin: -2, xmax: 4.5, ymin: -1, ymax: 13, xstep: 1, ystep: 4, xlabel: 'x', ylabel: 'z' });
     graph.curve(sliceOfBowl, { from: -2, to: 3.5 });
     graph.line(0.2, 1.4, 3, 7, { cls: 'tangent' });
     graph.point(SLICE_TANGENT_X, sliceOfBowl(SLICE_TANGENT_X), { label: '(1, 3)', dx: 14, dy: 26 });
-    graph.text(-1.9, 10.2, 'slice y = 1: z = x^2 + 2', { anchor: 'start' });
-    graph.text(2.2, 1.2, 'tangent: gradient 2', { anchor: 'start' });
+    graph.text(0.2, 11, 'slice y = 1:', { anchor: 'start' });
+    graph.text(0.2, 9.2, 'z = x^2 + 2', { anchor: 'start' });
+    graph.text(2.5, 4.2, 'gradient 2', { anchor: 'start' });
     return graph.svg({
       id: 'partial-differentiation-slice',
       title: 'The curve z equals x squared plus 2, and its tangent at the point 1, 3 with gradient 2',
-      desc: 'A graph with x from minus 2 to 3.5 and z from minus 1 to 12. A U-shaped curve with its lowest point at x equal to 0 and z equal to 2 rises on both sides. A straight line touches the curve at the dot at 1, 3 and rises to the right with gradient 2. The curve is the slice y equal to 1 of the surface z equals x squared plus 2 y squared.',
+      desc: 'A graph with x from minus 2 to 4.5 and z from minus 1 to 13. A U-shaped curve with its lowest point at x equal to 0 and z equal to 2 rises on both sides. A straight line touches the curve at the dot at 1, 3 and rises to the right with gradient 2. The curve is the slice y equal to 1 of the surface z equals x squared plus 2 y squared.',
     });
   },
   // ---- lesson 3: closed rings round a minimum ----
@@ -51,7 +52,7 @@ export const FIGURES = {
     for (const height of BOWL_RING_HEIGHTS) {
       const [horizontal, vertical] = ring(height);
       graph.parametric(horizontal, vertical, 0, 2 * Math.PI);
-      graph.text(Math.sqrt(height), 0, String(height), { anchor: 'start', dx: 10, dy: -10 });
+      graph.text(Math.sqrt(height), 0, String(height), { anchor: 'start', dx: 10, dy: -14 });
     }
     graph.point(0, 0, { label: '' });
     return graph.svg({
@@ -66,15 +67,15 @@ export const FIGURES = {
     for (const height of [1, 4]) {
       // the branches x = +/- sqrt(height + y^2), where x^2 - y^2 = height; each label sits just outside its branch, above the x-axis
       for (const sign of [1, -1]) graph.parametric((t) => sign * Math.sqrt(height + t * t), (t) => t, -3.4, 3.4);
-      graph.text(Math.sqrt(height), 0, String(height), { anchor: 'start', dx: 12, dy: -10 });
-      graph.text(-Math.sqrt(height), 0, String(height), { anchor: 'end', dx: -12, dy: -10 });
+      graph.text(Math.sqrt(height), 0, String(height), { anchor: 'start', dx: 22, dy: -10 });
+      graph.text(-Math.sqrt(height), 0, String(height), { anchor: 'end', dx: -22, dy: -10 });
     }
     for (const height of [-1, -4]) {
-      // the branches y = +/- sqrt(-height + x^2), where x^2 - y^2 = height; each label sits just outside its branch, right of the y-axis
+      // the branches y = +/- sqrt(-height + x^2), where x^2 - y^2 = height; each label sits right of the y-axis: the -1 labels in the gap between the two branches, the -4 labels outside them (above one and below the other, clear of the -1 curves)
       const reach = Math.sqrt(3.4 * 3.4 + height);
       for (const sign of [1, -1]) graph.parametric((t) => t, (t) => sign * Math.sqrt(-height + t * t), -reach, reach);
-      graph.text(0, Math.sqrt(-height), String(height), { anchor: 'start', dx: 10, dy: -20 });
-      graph.text(0, -Math.sqrt(-height), String(height), { anchor: 'start', dx: 10, dy: 30 });
+      graph.text(0, Math.sqrt(-height), String(height), { anchor: 'start', dx: 14, dy: height === -1 ? 33 : -28 });
+      graph.text(0, -Math.sqrt(-height), String(height), { anchor: 'start', dx: 14, dy: height === -1 ? -13 : 46 });
     }
     graph.point(0, 0, { label: '' });
     return graph.svg({
