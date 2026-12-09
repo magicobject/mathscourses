@@ -125,7 +125,7 @@ export const FIGURES = {
     graph.point(1.5, 0, { label: 'S', dx: 14, dy: 38 });
     graph.point(9, 0, { label: 'N', dx: -10, dy: 38, anchor: 'end' });
     graph.text(-6.5, 3, 'tangent', { anchor: 'end', dx: -10, dy: -22 });
-    graph.text(11.5, -5, 'normal', { anchor: 'end', dx: -14, dy: 6 });
+    graph.text(11.5, -5, 'normal', { anchor: 'end', dx: -24, dy: 8 });
     return graph.svg({
       id: 'conics-focus-directrix-tangent-normal',
       title: 'The parabola y squared equals 6x with its tangent and its normal at the point P, which meet the x-axis at T and N',

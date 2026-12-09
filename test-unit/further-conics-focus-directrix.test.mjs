@@ -343,7 +343,7 @@ number('x y=100', () => xInterceptOf(lineThrough(rectangularAt(10)(5), gradientP
 number('(8, 0)', () => heightAtCentre(8, 2 / 3, 18).b ** 2, { 48: () => heightAtCentre(8, 2 / 3, 18).a ** 2 * (1 - 2 / 3), 64: () => 64 }, HEADINGS.mixed);
 const angleOfCosine = Math.acos(3 / 5);
 number('20 cos theta', () => gradientParametric((t) => [20 * cos(t), 15 * sin(t)], angleOfCosine), { '9/16': () => -gradientParametric((t) => [20 * cos(t), 15 * sin(t)], angleOfCosine), '-3/4': () => -15 / 20 }, HEADINGS.mixed);
-number('PS=15', () => hypot(QUESTION_CURVE.point[0] - QUESTION_CURVE.focus[0], QUESTION_CURVE.point[1]) / hypot(QUESTION_CURVE.directrixX - QUESTION_CURVE.point[0], 0), { '5/3': () => 25 / 15, '4/5': () => QUESTION_CURVE.point[1] / 15 }, HEADINGS.reading);
+number('PS=15', () => hypot(QUESTION_CURVE.point[0] - QUESTION_CURVE.focus[0], QUESTION_CURVE.point[1]) / hypot(QUESTION_CURVE.directrixX - QUESTION_CURVE.point[0], 0), { '5/3': () => 25 / 15, '2/5': () => (25 - 15) / 25 }, HEADINGS.reading);
 // exam style
 const examParabola = tangentOfParabola(9, 2);
 number('Find the gradient of the tangent at {m:P}', () => gradientParametric(parabolaAt(9), 2), { 2: () => 2, '-1/2': () => -gradientParametric(parabolaAt(9), 2) }, HEADINGS.exam);
@@ -568,6 +568,22 @@ test('every multiple-choice question has one true option, and every other option
     assert.ok(texts[0].length <= longestWrong, `${check.fragments[0]}: the correct option (${texts[0].length} characters) is not the longest (${longestWrong})`);
   }
   assert.equal(seen.size, choices.length, 'every multiple-choice question is checked');
+  // the right answer must not give itself away by being the shortest: at most 40% of the questions may have it strictly shortest
+  const strictlyShortest = choices.filter((question) => { const lengths = question.options.map((option) => plain(option.html).length); return lengths[0] < Math.min(...lengths.slice(1)); });
+  assert.ok(strictlyShortest.length <= 0.4 * choices.length, `the correct option is the strict shortest in ${strictlyShortest.length} of ${choices.length} questions`);
+});
+
+test('the letter c appears in the maths only where xy = c^2 is the subject', () => {
+  // each section, or each exam question, is a context: its introduction (the text before its first question or example) may name the curve
+  const subjectIsRectangular = (text) => /x y=|rectangular hyperbola/.test(text);
+  for (const chunk of SOURCE.split(/(?=<section|<h3)/)) {
+    const [introduction] = chunk.split(/<div class="(?:q|worked|key)[" ]/);
+    for (const block of chunk.split(/(?=<div class="(?:q|worked|key)[" ])/)) {
+      const uses = [...block.matchAll(/\{m:((?:[^{}]|\{[^{}]*\})*)\}/g)].map((found) => found[1]).filter((text) => /(^|[^a-z])c([^a-z]|$)/.test(text));
+      if (uses.length === 0) continue;
+      assert.ok(subjectIsRectangular(block) || subjectIsRectangular(introduction), `"c" is used outside an x y = c^2 context: ${uses[0]}`);
+    }
+  }
 });
 
 test('every wrong option explains why it is wrong without giving away the right one', () => {
