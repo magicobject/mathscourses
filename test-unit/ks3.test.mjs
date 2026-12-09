@@ -86,8 +86,8 @@ test('every unit says what it covers, has a short plain blurb that differs from 
 test('GCSE preview: two whole units are flagged, and seventeen more units carry a preview part in their wording', () => {
   const whole = units.filter((u) => u.preview).map((u) => u.id).sort();
   assert.deepEqual(whole, ['y9-bearings', 'y9-fractional-indices']);
-  for (const id of whole) assert.match(units.find((u) => u.id === id).covers, /^\[GCSE preview\]/);
-  const parts = units.filter((u) => !u.preview && u.covers.includes('[GCSE preview]')).map((u) => u.id).sort();
+  for (const id of whole) assert.match(units.find((u) => u.id === id).covers, /^\[optional, GCSE topic\]/);
+  const parts = units.filter((u) => !u.preview && u.covers.includes('[optional, GCSE topic]')).map((u) => u.id).sort();
   assert.deepEqual(parts, [
     // the seven parts labelled first
     'y8-inequalities', 'y9-3d-problems', 'y9-factorise', 'y9-percentage-multipliers', 'y9-simultaneous', 'y9-surds', 'y9-transformations-combined',
@@ -97,7 +97,7 @@ test('GCSE preview: two whole units are flagged, and seventeen more units carry 
   for (const u of units) assert.equal(typeof u.preview, 'boolean', `${u.id} preview must be a boolean`);
 });
 
-// A unit whose wording says [GCSE preview] must also say so to the student on its page.
+// A unit whose wording says [optional, GCSE topic] must also say so to the student on its page.
 // The sections labelled on 7 Dec 2026 are pinned here so a label cannot be dropped by accident.
 const PREVIEW_SECTIONS = {
   'y8-standard-form': [4, 5],
@@ -112,8 +112,8 @@ const PREVIEW_SECTIONS = {
 };
 const PREVIEW_NOTES = { 'y8-transformations': 'Invariant points', 'y9-quadratic-graphs': 'The turning point', 'y9-circle-properties': 'The names chord, tangent' };
 test('GCSE preview: every unit with a preview part says so on its page, and the labelled sections and notes are all there', () => {
-  for (const u of units.filter((x) => x.status === 'live' && !x.preview && x.covers.includes('[GCSE preview]'))) {
-    assert.match(readFileSync(u.pageFile, 'utf8'), /GCSE preview/, `${u.id}: the wording has a [GCSE preview] part but the page does not say so`);
+  for (const u of units.filter((x) => x.status === 'live' && !x.preview && x.covers.includes('[optional, GCSE topic]'))) {
+    assert.match(readFileSync(u.pageFile, 'utf8'), /optional, GCSE topic/i, `${u.id}: the wording has a [optional, GCSE topic] part but the page does not say so`);
   }
   const readPage = (id) => readFileSync(units.find((u) => u.id === id).pageFile, 'utf8').replace(/\r\n/g, '\n');
   const section = (html, number) => html.match(new RegExp('<h2>' + number + '\. [^<]*</h2>\n[^\n]*'))?.[0] ?? '';
@@ -121,13 +121,15 @@ test('GCSE preview: every unit with a preview part says so on its page, and the 
     const html = readPage(id);
     for (const number of numbers) {
       const labelled = section(html, number);
-      assert.ok(labelled.includes(' (optional preview)</h2>\n<p class="muted"><b>GCSE preview.</b> This section is not part of the KS3 programme.'), `${id} section ${number} is not labelled`);
+      assert.ok(labelled.includes(' (optional, GCSE topic)</h2>\n<p class="muted"><b>Optional, GCSE topic.</b> This section is GCSE work.'), `${id} section ${number} is not labelled`);
     }
-    assert.equal(html.split('(optional preview)</h2>').length - 1, numbers.length, `${id}: only the listed sections are labelled`);
+    // Someone moving by headings must also hear that the matching questions are optional: 2 headings per section.
+    assert.equal(html.split('(optional, GCSE topic)</h2>').length - 1, numbers.length * 2, `${id}: each labelled section and its Check heading say so, and no other heading does`);
+    assert.doesNotMatch(html, /\(optional preview\)|GCSE preview|programme/i, `${id}: one phrase only, "optional, GCSE topic", and no "programme"`);
   }
   for (const [id, start] of Object.entries(PREVIEW_NOTES)) {
     const html = readPage(id);
-    assert.ok(html.includes('<p class="muted"><b>GCSE preview.</b> ' + start), `${id} has no GCSE preview note`);
+    assert.ok(html.includes('<p class="muted"><b>Optional, GCSE topic.</b> ' + start), `${id} has no optional-GCSE-topic note`);
   }
 });
 

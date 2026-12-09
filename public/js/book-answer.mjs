@@ -983,7 +983,7 @@ export const modArgNudge = (input, answers, options) => modArgFeedback(input, an
 
 /** feedbackFor, but never empty: the wording to use where no step-by-step nudge is wanted (for example a timed set). */
 export function feedbackOrDefault(input, answers, context = '') {
-  return feedbackFor(input, answers, context) ?? 'Not yet. Read the question again, then have another go.';
+  return feedbackFor(input, answers, context) ?? 'Not yet. Tap Give me a clue, or try again.';
 }
 
 export function diagnose(input, answers) {

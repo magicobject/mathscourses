@@ -60,7 +60,7 @@ function renderYear(year) {
   const cards = orderForHub(inYear).map((u) => {
     const head = u.status === 'live' ? `<h3><a href="${u.id}.html">${esc(u.title)}</a></h3>` : `<h3>${esc(u.title)}</h3>`;
     const state = u.status === 'live' ? '' : '<span class="ks3-soon">Coming soon</span>';
-    const tag = u.preview ? '<span class="ks3-tag">GCSE preview</span>' : '';
+    const tag = u.preview ? '<span class="ks3-tag">Optional, GCSE topic</span>' : '';
     return `<li class="ks3-card ${u.status}" data-unit="${u.id}" data-strand="${u.strand}">
           ${head}
           <p class="ks3-meta"><span class="ks3-unit-number">Unit ${u.number}</span> <span class="ks3-strand">${esc(STRANDS[u.strand].short)}</span> ${tag} ${state}</p>
@@ -141,7 +141,7 @@ function renderSchemeYear(year) {
     const rows = run.map((id) => {
       const u = unitById.get(id);
       const title = u.status === 'live' ? `<a href="${u.id}.html">${esc(u.title)}</a>` : `${esc(u.title)} (coming soon)`;
-      const tag = u.preview ? ' <span class="ks3-tag">GCSE preview</span>' : '';
+      const tag = u.preview ? ' <span class="ks3-tag">Optional, GCSE topic</span>' : '';
       return `<tr data-unit="${u.id}"><th scope="row">${u.number}</th><td>${title}${tag}</td><td>${esc(STRANDS[u.strand].short)}</td><td>${covers(u.covers)}</td></tr>`;
     }).join('');
     const termName = BLOCK_NAMES[termIndex];
@@ -173,7 +173,7 @@ function renderScheme() {
     <nav aria-label="Jump to a year"><ul class="ks3-key-jump">${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul></nav>
     <h2>Suggested order, in three equal blocks of units</h2>
     <p>This is a suggestion, not a requirement. Within each year the units are in the order in which they build on each other, and each year is split into three equal blocks of units, not weeks. Schools plan their terms differently, and units differ in length, so move the breaks to suit your school. The National Curriculum does not say which year each idea belongs to at Key Stage 3, so the year each unit sits in is our choice.</p>
-    <p>The <b>Covers</b> column uses shortened wording from the National Curriculum programme of study for Key Stage 3. Check it against your own scheme before you rely on it. Units marked <b>GCSE preview</b> go beyond that programme and are optional.</p>
+    <p>The <b>Covers</b> column uses shortened wording from the National Curriculum for Key Stage 3. Check it against your own scheme before you rely on it. Units marked <b>Optional, GCSE topic</b> are GCSE work and optional.</p>
     ${YEARS.map(renderSchemeYear).join('\n    ')}
     <p>Answer keys, tools and classroom tips are on <a href="teachers.html">the page for teachers</a>.</p>
   </div>

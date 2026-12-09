@@ -38,7 +38,7 @@ test('the hub: the "Parent, carer or teacher?" line sits in the page column, lin
   expect(Math.abs((adultsX ?? 0) - (legendX ?? -100))).toBeLessThan(2);
 });
 
-test('the hub shows every unit under its year; unwritten ones say "Coming soon"; two whole units are tagged GCSE preview', async ({ page }) => {
+test('the hub shows every unit under its year; unwritten ones say "Coming soon"; two whole units are tagged optional, GCSE topic', async ({ page }) => {
   await page.goto('/courses/ks3/');
   await expect(page.locator('[data-unit]')).toHaveCount(ALL.length);
   await expect(page.locator('.ks3-card.planned .ks3-soon')).toHaveCount(ALL.length - LIVE.length);
@@ -47,8 +47,8 @@ test('the hub shows every unit under its year; unwritten ones say "Coming soon";
     await expect(page.locator(`.ks3-y${year} .ks3-card`)).toHaveCount(ALL.filter((id) => id.startsWith(`y${year}-`)).length);
   }
   await expect(page.locator('.ks3-tag')).toHaveCount(2);
-  await expect(page.locator('[data-unit="y9-bearings"] .ks3-tag')).toHaveText('GCSE preview');
-  await expect(page.locator('[data-unit="y9-fractional-indices"] .ks3-tag')).toHaveText('GCSE preview');
+  await expect(page.locator('[data-unit="y9-bearings"] .ks3-tag')).toHaveText('Optional, GCSE topic');
+  await expect(page.locator('[data-unit="y9-fractional-indices"] .ks3-tag')).toHaveText('Optional, GCSE topic');
   await expect(page.locator('[data-unit="y7-ready"] .ks3-tag')).toHaveCount(0);
   for (const card of await page.locator('.ks3-card').all()) {
     await expect(card.locator('h3')).toContainText(/\S/);
@@ -481,9 +481,11 @@ for (const id of LIVE) test(`${id}: Voice on/off has the hero switch, and it agr
   {
     await page.goto(`/courses/ks3/${id}.html`);
     const voice = page.locator('.hero .voice-switch');
-    await expect(voice, id).toHaveText('Voice: on');
+    await expect(voice, id).toHaveText('Listen buttons: on');
+    await expect(voice, 'the state is in the name, so there is no aria-pressed as well').not.toHaveAttribute('aria-pressed');
     await voice.click();
-    await expect(voice).toHaveText('Voice: off');
+    await expect(voice).toHaveText('Listen buttons: off');
+    await expect(voice).not.toHaveAttribute('aria-pressed');
     await expect(page.locator('.listen').first()).toBeHidden();
     await page.evaluate(() => localStorage.clear()); // the switch is remembered, so the next unit starts with the voice on
   }
@@ -678,7 +680,7 @@ test('hub top: one-sentence lead, a legend only for chips that are on a card, fi
     // The filter comes first, then the legend that explains the chips on the cards below it.
     expect((await legend.boundingBox())!.y).toBeGreaterThan((await page.locator('.ks3-tools-bar').boundingBox())!.y);
     if (plannedCards > 0) await expect(legend).toContainText('Coming soon'); else await expect(legend).not.toContainText('Coming soon');
-    if (previewCards > 0) await expect(legend).toContainText('GCSE preview'); else await expect(legend).not.toContainText('GCSE preview');
+    if (previewCards > 0) await expect(legend).toContainText('Optional, GCSE topic'); else await expect(legend).not.toContainText('Optional, GCSE topic');
   }
   expect(await page.locator('.ks3-filter').allTextContents()).toEqual(['All strands', 'Number', 'Algebra', 'Ratio', 'Geometry', 'Probability', 'Statistics']);
   const total = await page.locator('.ks3-y7 .ks3-card[data-strand="a"]').count();

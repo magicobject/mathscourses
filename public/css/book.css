@@ -407,8 +407,11 @@ body nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;}
 .diag-list .bar{background:var(--line);}
 .diag-list .bar-fill{background:var(--c-right);}
 .book[data-book-page="practice"] .qnum,.book[data-book-page="diagnostic"] .qnum,.book[data-book-page="stretch"] .qnum,.book[data-book-page="foundation"] .qnum,.book[data-book-page="parents"] .qnum{background:var(--navy);}
-.skip-link{position:absolute;left:-999px;top:8px;z-index:200;background:var(--navy);color:var(--white);padding:10px 16px;border-radius:8px;font-weight:700;}
-.skip-link:focus{left:8px;}
+/* The skip link is off screen until it is focused; then it sits in the page above the header (so it never covers the logo)
+   on a solid white block: ink on white 15.65:1, a 3px navy outline against the page's paper 14.32:1, and an inner gold band.
+   The gold is decoration only (gold on white is 2.63:1), the navy outline is what shows the focus. */
+.skip-link{position:absolute;left:-999px;top:8px;z-index:200;background:#ffffff;color:#1b2430;padding:10px 16px;border-radius:8px;font-weight:700;}
+.skip-link:focus{position:static;display:block;width:max-content;max-width:calc(100% - 16px);margin:8px;outline:3px solid #0f2440;outline-offset:0;box-shadow:inset 0 0 0 3px #c19a49;}
 body :focus-visible{outline:3px solid #0f2440;outline-offset:2px;}
 .term-pop a:focus-visible{outline-color:#fff;}
 .site-header :focus-visible,footer :focus-visible{outline-color:#e4c886;}
