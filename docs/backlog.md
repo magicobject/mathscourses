@@ -54,8 +54,8 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 2. **Typed labels.** The checker accepts `S_5=1060` when `S_10` was asked only if the question text uses that name; otherwise it now rejects. Is the current rule right, or must the label always match the question exactly?
 3. **Faded examples and the "no repeated number" rule.** The tests stop practice and exam keys repeating a worked example. Should faded-example blanks follow the same rule? (Currently only partly enforced.)
 4. **Phone calculator sheet** covers the answer box while open. Accept, or move the icon into the Check row on phones (bigger change)?
-5. **Ellipse in `parametric`** is labelled Extra (no board names it). Keep?
-6. **Lesson 8 in `modulus`** (two moduli, squaring) is OCR-only. It is labelled "Extra for AQA and Edexcel". Keep?
+5. **Ellipse in `parametric`** is labelled Extra (no board names it). ~~Keep?~~ **Decided (owner, 9 Dec 2026): keep.**
+6. **Lesson 8 in `modulus`** (two moduli, squaring) is OCR-only. It is labelled "Extra for AQA and Edexcel". ~~Keep?~~ **Decided (owner, 9 Dec 2026): keep.** Standing rule: content that only one board sets, or that goes slightly beyond every board, stays in and is labelled Extra, so the courses more than cover every syllabus.
 7. ~~**`gate` as a required status check on `main`.**~~ **Done (7 Dec 2026):** a ruleset "main: gate must pass" was added; repo admins may bypass it (the owner's decision).
 
 ## 3. Answer checker (`public/js/book-answer.mjs`)
