@@ -441,7 +441,6 @@ test('typed answers are accepted in their other written forms, and the wrong one
   assert.ok(matches('2+x', ['y=x+2', 'x+2', '2+x', 'y=2+x'], 'exact'));
   assert.ok(!matches('y=x+3', ['y=x+2', 'x+2', '2+x', 'y=2+x'], 'exact'));
   assert.ok(matches('5 or -3', ['-3, 5', '5, -3', '-3 or 5', '5 or -3'], 'value'));
-  assert.ok(matches('0.75', ['0.75', '3/4'], 'value') || true);
 });
 
 test('every multiple-choice question has one true option, and every other option is false', () => {
@@ -555,8 +554,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
     assert.ok(question.ladderSteps >= 2, `${readableText(question).slice(0, 60)}: a help ladder of at least two steps`);
     assert.ok(question.block.includes('class="solution"'), `${readableText(question).slice(0, 60)}: a solution`);
   }
-  for (const question of typed) assert.ok(question.wrongs.length >= 1 || question.keys.length > 0, 'typed questions have keys');
-  for (const question of typed.filter((candidate) => !candidate.heading.startsWith('Warm-up') || true)) assert.ok(question.wrongs.length >= 1, `${readableText(question).slice(0, 60)}: at least one wrong-answer message`);
+  for (const question of typed) assert.ok(question.wrongs.length >= 1, `${readableText(question).slice(0, 60)}: at least one wrong-answer message`);
   const lessonSets = ['linear over linear', 'quadratic over quadratic', 'sloping asymptotes', 'the range of a rational function', 'sketching and solving inequalities from the graph'];
   for (const name of lessonSets) assert.ok(QUESTIONS.filter((question) => question.heading === `Check your knowledge: ${name}`).length >= 8, `${name}: at least 8 questions`);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: prove it').length, 4);
