@@ -121,11 +121,11 @@ export const FIGURES = {
     graph.straight(0.5, 3, { cls: 'tangent' });
     graph.straight(-2, 18, { cls: 'curve-b' });
     graph.point(6, 6, { label: 'P', dx: -34, dy: -8, anchor: 'end' });
-    graph.point(-6, 0, { label: 'T', dx: -14, dy: 38, anchor: 'end' });
+    graph.point(-6, 0, { label: 'T', dx: -10, dy: -16, anchor: 'end' });
     graph.point(1.5, 0, { label: 'S', dx: 14, dy: 38 });
-    graph.point(9, 0, { label: 'N', dx: 14, dy: 38 });
+    graph.point(9, 0, { label: 'N', dx: -10, dy: 38, anchor: 'end' });
     graph.text(-6.5, 3, 'tangent', { anchor: 'end', dx: -10, dy: -22 });
-    graph.text(11.5, -5, 'normal', { anchor: 'middle', dx: 6, dy: 40 });
+    graph.text(11.5, -5, 'normal', { anchor: 'end', dx: -14, dy: 6 });
     return graph.svg({
       id: 'conics-focus-directrix-tangent-normal',
       title: 'The parabola y squared equals 6x with its tangent and its normal at the point P, which meet the x-axis at T and N',
@@ -140,7 +140,7 @@ export const FIGURES = {
     graph.straight(RECTANGULAR.tangentGradient, RECTANGULAR.tangentIntercept, { cls: 'tangent' });
     graph.point(6, 1.5, { label: 'P', dx: 14, dy: -14 });
     graph.point(12, 0, { label: '(12, 0)', dx: 0, dy: 40, anchor: 'middle' });
-    graph.point(0, 3, { label: '(0, 3)', dx: -14, dy: -6, anchor: 'end' });
+    graph.point(0, 3, { label: '(0, 3)', dx: -14, dy: 28, anchor: 'end' });
     return graph.svg({
       id: 'conics-focus-directrix-rectangular',
       title: 'The rectangular hyperbola x y equals 9 with its tangent at the point P, and the two points where the tangent meets the axes',
