@@ -1,0 +1,1302 @@
+<main class="book strand-fp-vectors" data-calc="scientific" data-book-page="topic" data-topic="vector-product-applications">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Vectors &middot; Part 3</span>
+      <h1>More vector products</h1>
+      <p class="lead">The vector product {m:b*c} is a vector. Take its scalar product with a third vector and you get a single number, the <b>scalar triple product</b> {m:a"."(b*c)}. Its size is a volume: the volume of the slanted box (a <b>parallelepiped</b>) that {m:a}, {m:b} and {m:c} make, and one sixth of it is the volume of the pointed shape (a <b>tetrahedron</b>) on the same three edges. When it is zero the box is flat, so the three vectors lie in one plane. This page works out the triple product from components and as a determinant, uses it for volumes and for testing whether points lie in one plane, uses {m:a*b=0} to test for parallel vectors and collinear points, and ends with direction ratios and direction cosines.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that ask for the volume of a tetrahedron from four points, ask whether four points lie in one plane, or find an unknown number from a volume. The same number is the volume scale factor of a three-dimensional transformation, so it links back to the 3 by 3 determinant.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>More vector products</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the topic <a href="vector-product.html">The vector product</a>. You need to work out {m:b*c} from the components, with the middle entry the one that goes wrong; to know that the result is perpendicular to both vectors and that swapping the vectors reverses it; to find the scalar product of two vectors; and to find the length of a vector. The 3 by 3 determinant, expanded along the top row, is used too. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-scalar-triple-product">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> This topic is an option, not part of every course. Edexcel lists it in its optional Further Pure 1 paper and OCR A in its Additional Pure content, so check whether your own course includes it. The scalar triple product, volumes, and the test {m:a*b=0} for parallel vectors are what the specifications describe. Direction ratios and direction cosines are the part that Edexcel adds, so skip lesson 4 if your course does not list them. Boards differ over how much working they expect, so check your own specification.</p>
+    <p><b>Names.</b> This page writes the scalar triple product as {m:a"."(b*c)}: work out the vector product first, then take the scalar product. {m:V} is a volume and {m:h} is a height. {m:phi} is the angle between {m:a} and the direction of {m:b*c}. {m:theta} is the angle between two vectors {m:a} and {m:b}. {m:k} and {m:p} are unknown numbers. In lesson 4, {m:l}, {m:m} and {m:n} are the direction cosines of a line, and {m:alpha}, {m:beta} and {m:gamma} are its angles with the three axes.</p>
+    <p><b>Calculator or by hand?</b> Work out each vector product and each triple product by hand: an exam question that says &ldquo;show that&rdquo; needs your working written down. A calculator is a good way to check, and many have a vector product and a determinant, but check what your own course allows. A calculator is needed only to turn a cosine into an angle, and it must be in <b>degrees</b> mode (the question says if it wants radians).</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>When a question asks for two values, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>A decimal answer says how many decimal places.</li>
+        <li>A column of three numbers is typed in a grid of boxes, one number to a box. The instructions for the grid come before the first one.</li>
+        <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:a=col(2, -3, 1)} and {m:b=col(4, 1, -2)}. Find the top entry of {m:a*b}. Type only the number.</p>
+      <ol class="ladder"><li>The top entry is {m:a_2 b_3-a_3 b_2}.</li><li>{m:a_2 b_3=(-3)*(-2)=6} and {m:a_3 b_2=1*1=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added the two products, {m:6+1=7}. The top entry takes the second product away: {m:6-1=5}.</li>
+        <li data-if="-5">You took the products the wrong way round, {m:1-6=-5}. The top entry starts with {m:a_2 b_3=6}, so it is {m:6-1=5}.</li>
+      </ul>
+      <div class="solution"><p>{m:a_2 b_3-a_3 b_2=(-3)*(-2)-1*1=6-1=5}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">{m:u=col(3, -1, 4)} and {m:v=col(2, 5, -2)}. Find {m:u"."v}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply the matching components, then add the products.</li><li>The products are {m:3*2=6}, {m:(-1)*5=-5} and {m:4*(-2)=-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">You dropped the minus signs, {m:6+5+8=19}. A positive times a negative is negative, so the products are {m:6}, {m:-5} and {m:-8}.</li>
+        <li data-if="1">You left out the last pair, {m:6-5=1}. All three products are added: {m:6-5-8=-7}.</li>
+      </ul>
+      <div class="solution"><p>{m:u"."v=3*2+(-1)*5+4*(-2)=6-5-8=-7}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Find {m:dmat(2, 1, 0; 1, 3, 1; 0, 2, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row with the signs plus, minus, plus.</li><li>The first term is {m:2*dmat(3, 1; 2, 4)=2*(12-2)=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">You added the middle term. It has a minus sign in front: {m:-1*dmat(1, 1; 0, 4)=-4}, so the total is {m:20-4=16}, not {m:20+4=24}.</li>
+        <li data-if="20">You left out the middle term, which is {m:-1*dmat(1, 1; 0, 4)=-4}. The last term is {m:0}, so the total is {m:20-4=16}, not 20.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(2, 1, 0; 1, 3, 1; 0, 2, 4)=2*dmat(3, 1; 2, 4)-1*dmat(1, 1; 0, 4)+0*dmat(1, 3; 0, 2)=2*10-4+0=16}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:w=col(3, -4, 12)}. Find {m:abs(w)}. Type only the number.</p>
+      <ol class="ladder"><li>Square each component, add the squares, then take the square root.</li><li>The squares are {m:3^2=9}, {m:(-4)^2=16} and {m:12^2=144}.</li></ol>
+      <ul class="wrong">
+        <li data-if="169">You forgot the square root. {m:abs(w)^2=169} is the sum of the squares, so {m:abs(w)=sqrt(169)=13}.</li>
+        <li data-if="11">You added the components, {m:3-4+12=11}. Add the squares of the components, then take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(w)^2=3^2+(-4)^2+12^2=9+16+144=169}, so {m:abs(w)=13}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:col(p, 2, 3)} and {m:col(2, 1, -2)} are perpendicular. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>Perpendicular vectors have scalar product {m:0}.</li><li>The scalar product is {m:2p+2-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You stopped at {m:2p=4}. Divide both sides by 2 to get {m:p=2}.</li>
+        <li data-if="-4">You took the last product to be {m:+6}, which gives {m:2p+2+6=0} and {m:p=-4}. It is {m:3*(-2)=-6}, so {m:2p+2-6=0} and {m:p=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:col(p, 2, 3)"."col(2, 1, -2)=2p+2-6=2p-4=0}, so {m:p=2}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The scalar triple product</h2>
+    <p>You can take the vector product of two vectors, {m:b*c}, and then take the scalar product of the result with a third vector {m:a}. The answer is a <b>number</b>, because a scalar product is a number. It is called the <b>scalar triple product</b> of {m:a}, {m:b} and {m:c}:</p>
+    <p>{m:a"."(b*c)}</p>
+    <p>The brackets matter. {m:b*c} is worked out first, and it is a vector. Without the brackets, {m:a"."b*c} would mean taking a number and then trying to take a vector product with it, which makes no sense.</p>
+    <p>There is a second way to write the same number. Put the three vectors in the three rows of a 3 by 3 determinant:</p>
+    <p>{m:a"."(b*c)=dmat(a_1, a_2, a_3; b_1, b_2, b_3; c_1, c_2, c_3)}</p>
+    <p>This works because the entries of {m:b*c} are exactly the three 2 by 2 determinants that appear when you expand along the top row, with the signs plus, minus, plus. So the scalar product of {m:a} with {m:b*c} is the same sum. (The proof is in the <a href="#s-prove-it">prove it</a> section.)</p>
+    <p>Rearranging the rows of a determinant changes its sign when two rows swap and leaves it alone when the rows move round in a circle. That gives the rules for the triple product:</p>
+    <ul class="tick">
+      <li><b>Round in a circle: no change.</b> {m:a"."(b*c)=b"."(c*a)=c"."(a*b)}.</li>
+      <li><b>Swap any two: the sign changes.</b> {m:a"."(c*b)=-a"."(b*c)}.</li>
+      <li><b>A repeated vector gives zero.</b> {m:a"."(a*b)=0}, because {m:a*b} is perpendicular to {m:a}, so its scalar product with {m:a} is zero. The same happens if two of the three vectors are equal or parallel.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> {m:a"."(b*c)} is a single number. Work out {m:b*c} first, then take the scalar product with {m:a}; or write {m:a}, {m:b} and {m:c} as the rows of a 3 by 3 determinant. Moving the vectors round in a circle keeps the value, and swapping two of them reverses its sign.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the components</h3>
+      <p>Find {m:a"."(b*c)} for {m:a=col(1, 2, -3)}, {m:b=col(-3, -2, 4)} and {m:c=col(1, 4, -2)}.</p>
+      <ol class="steps">
+        <li>The top entry of {m:b*c} is {m:b_2 c_3-b_3 c_2=(-2)*(-2)-4*4=4-16=-12}.</li>
+        <li>The middle entry is {m:b_3 c_1-b_1 c_3=4*1-(-3)*(-2)=4-6=-2}.</li>
+        <li>The bottom entry is {m:b_1 c_2-b_2 c_1=(-3)*4-(-2)*1=-12+2=-10}.</li>
+        <li>So {m:b*c=col(-12, -2, -10)}, and {m:a"."(b*c)=1*(-12)+2*(-2)+(-3)*(-10)=-12-4+30=14}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the determinant form</h3>
+      <p>Find the scalar triple product of {m:a=col(1, -2, 1)}, {m:b=col(-3, 1, 2)} and {m:c=col(-3, 2, 4)}, using the determinant.</p>
+      <ol class="steps">
+        <li>Write the vectors as rows and expand along the top row: {m:dmat(1, -2, 1; -3, 1, 2; -3, 2, 4)=1*dmat(1, 2; 2, 4)-(-2)*dmat(-3, 2; -3, 4)+1*dmat(-3, 1; -3, 2)}.</li>
+        <li>The three small determinants are {m:dmat(1, 2; 2, 4)=1*4-2*2=0}, {m:dmat(-3, 2; -3, 4)=(-3)*4-2*(-3)=-6} and {m:dmat(-3, 1; -3, 2)=(-3)*2-1*(-3)=-3}.</li>
+        <li>So the value is {m:1*0+2*(-6)+1*(-3)=-12-3=-15}.</li>
+        <li>Check by the first method: {m:b*c=col(0, 6, -3)}, and {m:a"."(b*c)=0-12-3=-15}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: round in a circle</h3>
+      <p>For the vectors in the first example, show that {m:b"."(c*a)} and {m:c"."(a*b)} also equal 14.</p>
+      <ol class="steps">
+        <li>{m:c*a=col(-8, 1, -2)}, because the top entry is {m:c_2 a_3-c_3 a_2=4*(-3)-(-2)*2=-8}, the middle entry is {m:c_3 a_1-c_1 a_3=(-2)*1-1*(-3)=1} and the bottom entry is {m:c_1 a_2-c_2 a_1=1*2-4*1=-2}.</li>
+        <li>{m:b"."(c*a)=(-3)*(-8)+(-2)*1+4*(-2)=24-2-8=14}.</li>
+        <li>{m:a*b=col(2, 5, 4)}, and {m:c"."(a*b)=1*2+4*5+(-2)*4=2+20-8=14}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: swapping two vectors</h3>
+      <p>For the same vectors, find {m:a"."(c*b)}.</p>
+      <ol class="steps">
+        <li>{m:c*b} is the other way round from {m:b*c}, so every entry changes sign: {m:c*b=col(12, 2, 10)}.</li>
+        <li>{m:a"."(c*b)=1*12+2*2+(-3)*10=12+4-30=-14}.</li>
+        <li>The value is {m:-14}, which is {m:-(a"."(b*c))}. Swapping two vectors reverses the sign and keeps the size.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a repeated vector</h3>
+      <p>Find {m:a"."(b*a)} for {m:a=col(-3, -3, 1)} and {m:b=col(2, 4, -3)}.</p>
+      <ol class="steps">
+        <li>{m:b*a=col(-5, 7, 6)}, because the top entry is {m:b_2 a_3-b_3 a_2=4*1-(-3)*(-3)=-5}, the middle entry is {m:b_3 a_1-b_1 a_3=(-3)*(-3)-2*1=7} and the bottom entry is {m:b_1 a_2-b_2 a_1=2*(-3)-4*(-3)=6}.</li>
+        <li>{m:a"."(b*a)=(-3)*(-5)+(-3)*7+1*6=15-21+6=0}.</li>
+        <li>It is zero, as it must be: {m:b*a} is perpendicular to {m:a}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:a"."(b*c)} for {m:a=col(-1, -2, -1)}, {m:b=col(-3, -2, -2)} and {m:c=col(4, 4, -1)}.</p>
+      <ol class="steps">
+        <li>The top entry of {m:b*c} is {m:b_2 c_3-b_3 c_2=(-2)*(-1)-(-2)*4=2+8}, which is <span class="blank" data-answers="10">___</span>.</li>
+        <li>The middle entry is {m:b_3 c_1-b_1 c_3=(-2)*4-(-3)*(-1)=-8-3}, which is <span class="blank" data-answers="-11">___</span>.</li>
+        <li>The bottom entry is {m:b_1 c_2-b_2 c_1=(-3)*4-(-2)*4=-12+8}, which is <span class="blank" data-answers="-4">___</span>.</li>
+        <li>Then {m:a"."(b*c)=(-1)*10+(-2)*(-11)+(-1)*(-4)=-10+22+4}, which is <span class="blank" data-answers="16">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:b*c=col(10, -11, -4)} and {m:a"."(b*c)=-10+22+4=16}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the scalar triple product</h2>
+    <div class="key" id="how-to-type-matrix">
+      <p><b>How to type a matrix answer.</b></p>
+      <ul>
+        <li>The grid of boxes is the matrix, with one box for each entry and row 1 along the top. Its size is the size of the answer. A column vector is a grid with one column.</li>
+        <li>Type one number in each box. Press Tab to move along a row, the Up and Down arrow keys to move between rows, and Enter to check.</li>
+        <li>Work out every entry. Do not leave a sum inside a box.</li>
+        <li>Type a negative number as <span class="typed">-3</span> and a fraction as <span class="typed">1/2</span> or <span class="typed">-3/2</span>, in its simplest form.</li>
+        <li>After you press Check, each box is marked right, nearly right or not right. A box marked nearly right has the right value in the wrong form, such as <span class="typed">2/4</span> for <span class="typed">1/2</span>.</li>
+        <li>Do not type commas, brackets or bars in a box.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="-8 | -4 | 4" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:b=col(-2, 1, -3)} and {m:c=col(2, -3, 1)}. Find {m:b*c}. Type it in the grid.</p>
+      <ol class="ladder"><li>The top entry is {m:b_2 c_3-b_3 c_2}.</li><li>The middle entry is {m:b_3 c_1-b_1 c_3=(-3)*2-(-2)*1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8 | 4 | -4">You worked out {m:c*b}, which is the other way round. {m:b*c} starts with {m:b_2 c_3-b_3 c_2=1-9=-8}.</li>
+        <li data-if="-8 | 4 | 4">You lost the sign of the middle entry. It is {m:b_3 c_1-b_1 c_3=-6+2=-4}.</li>
+      </ul>
+      <div class="solution"><p>The top entry is {m:1*1-(-3)*(-3)=-8}. The middle entry is {m:(-3)*2-(-2)*1=-4}. The bottom entry is {m:(-2)*(-3)-1*2=4}. So {m:b*c=col(-8, -4, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">{m:a=col(-3, 3, 2)}, {m:b=col(0, -2, 2)} and {m:c=col(-3, 1, 3)}. Find {m:a"."(b*c)}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:b*c} first. Its top entry is {m:(-2)*3-2*1=-8}.</li><li>{m:b*c=col(-8, -6, -6)}. Then take the scalar product with {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You worked out {m:a"."(c*b)}, with the vectors in the other order. {m:c*b=col(8, 6, 6)} gives {m:-24+18+12=6}, but the question asks for {m:b*c}, which gives {m:-6}.</li>
+        <li data-if="30">You lost the sign of the middle entry of {m:b*c}, using {m:col(-8, 6, -6)}. That gives {m:24+18-12=30}. The middle entry is {m:-6}, so the total is {m:24-18-12=-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:b*c=col(-8, -6, -6)}, so {m:a"."(b*c)=(-3)*(-8)+3*(-6)+2*(-6)=24-18-12=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="-20" data-mode="value">
+      <p class="qtext">Find {m:dmat(-3, -1, -2; 2, 4, -1; 2, 4, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Expand along the top row with the signs plus, minus, plus.</li><li>The first term is {m:(-3)*dmat(4, -1; 4, 1)=(-3)*8=-24}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-28">You did not change the sign of the middle term. It is {m:-(-1)*dmat(2, -1; 2, 1)=4}, so the total is {m:-24+4+0=-20}, not {m:-24-4=-28}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-3)*dmat(4, -1; 4, 1)-(-1)*dmat(2, -1; 2, 1)+(-2)*dmat(2, 4; 2, 4)=(-3)*8+1*4+(-2)*0=-24+4+0=-20}.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">{m:a"."(b*c)=9}. Find {m:b"."(a*c)}. Type only the number.</p>
+      <ol class="ladder"><li>Compare the order {m:b, a, c} with the order {m:a, b, c}.</li><li>Two of the vectors have swapped places.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You treated the new order as a move round in a circle. The order {m:b, a, c} has {m:a} and {m:b} swapped, which reverses the sign, so the value is {m:-9}.</li>
+      </ul>
+      <div class="solution"><p>{m:b, a, c} is {m:a, b, c} with the first two swapped. Swapping two vectors reverses the sign, so {m:b"."(a*c)=-9}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:a=col(0, -2, -3)}, {m:b=col(0, 4, 3)} and {m:c=col(2, -2, -1)}. Find {m:a"."(b*c)}. Type only the number.</p>
+      <ol class="ladder"><li>The top entry of {m:b*c} is {m:4*(-1)-3*(-2)=2}.</li><li>{m:b*c=col(2, 6, -8)}. The first entry of {m:a} is 0, so that term adds nothing.</li></ol>
+      <ul class="wrong">
+        <li data-if="-12">You worked out {m:a"."(c*b)}, with {m:c*b=col(-2, -6, 8)}, which gives {m:0+12-24=-12}. The question asks for {m:b*c=col(2, 6, -8)}, which gives {m:0-12+24=12}.</li>
+        <li data-if="36">You lost the sign of the middle entry of {m:b*c}, using {m:col(2, -6, -8)}. That gives {m:0+12+24=36}. The middle entry is {m:6}, so the total is {m:0-12+24=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:b*c=col(2, 6, -8)}, so {m:a"."(b*c)=0*2+(-2)*6+(-3)*(-8)=-12+24=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is always equal to {m:a"."(b*c)}?</p>
+      <ul class="options">
+        <li data-correct>{m:b"."(c*a)}</li>
+        <li data-why="This has b and c swapped, which reverses the sign. It equals minus the triple product of a, b and c, not the same number.">{m:a"."(c*b)}</li>
+        <li data-why="This has the order c, b, a, which is a, b, c with the first and last swapped. One swap reverses the sign, so it is minus the triple product.">{m:c"."(b*a)}</li>
+      </ul>
+      <ol class="ladder"><li>Moving the three vectors round in a circle keeps the value.</li><li>Which option is {m:a, b, c} moved round one place?</li></ol>
+      <div class="solution"><p>{m:b, c, a} is {m:a, b, c} moved round one place, so {m:b"."(c*a)=a"."(b*c)}. The other two orders each have one swap.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is {m:a"."(a*b)=0} for every {m:a} and {m:b}?</p>
+      <ul class="options">
+        <li data-correct>{m:a*b} is perpendicular to {m:a}, so the scalar product of {m:a} with {m:a*b} is 0</li>
+        <li data-why="The vector product is zero only when the two vectors are parallel. For most vectors a and b it is a non-zero vector, and it is its direction that makes the scalar product zero.">{m:a*b} is always the zero vector, so any scalar product with it is zero, whatever {m:a} and {m:b} are</li>
+        <li data-why="Nothing needs a and b to be perpendicular. It is the vector product a cross b that is perpendicular to a, for any a and b that are not parallel.">{m:a} and {m:b} are always perpendicular to each other, for any choice</li>
+      </ul>
+      <ol class="ladder"><li>Which two things does {m:a*b} point at right angles to?</li><li>What is the scalar product of two perpendicular vectors?</li></ol>
+      <div class="solution"><p>{m:a*b} is perpendicular to both {m:a} and {m:b}. Perpendicular vectors have scalar product zero, so {m:a"."(a*b)=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What kind of quantity is {m:a"."(b*c)}?</p>
+      <ul class="options">
+        <li data-correct>A single number, called a scalar</li>
+        <li data-why="A vector has three entries. The vector product b cross c is a vector, but the next step is a scalar product with a, and a scalar product of two vectors is one number.">A vector with three entries, like {m:b*c}</li>
+        <li data-why="The answer need not point anywhere. It is one number, which can be positive, negative or zero, and it is not a direction at all.">A vector perpendicular to {m:a}</li>
+      </ul>
+      <ol class="ladder"><li>What kind of quantity is {m:b*c}?</li><li>What kind of quantity is a scalar product?</li></ol>
+      <div class="solution"><p>{m:b*c} is a vector, and the scalar product of {m:a} with it is a single number (a scalar), which is why the whole is called the scalar triple product.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Volumes of boxes and pointed shapes</h2>
+    <p>Three vectors {m:a}, {m:b} and {m:c} that start at the same corner make the three edges of a slanted box, called a <b>parallelepiped</b>. The picture shows one. The floor of the box is the parallelogram on {m:b} and {m:c}, and its area is {m:abs(b*c)}. The vector {m:b*c} stands at right angles to that floor. So the height of the box is how far {m:a} rises along that direction: {m:abs(a)abs(cos phi)}, where {m:phi} is the angle between {m:a} and {m:b*c}.</p>
+    <figure class="figure-lg">{fig:vector-product-applications-box}<figcaption>The box on {m:a=col(2, 2, 0)}, {m:b=col(0, 3, 2)} and {m:c=col(0, 0, 2)}. The three arrows start at the origin, and the other nine edges are the solid lines. The picture is not to scale along the x-axis, so the right angles do not look like right angles.</figcaption></figure>
+    <p>The volume of a box is the area of its floor times its height, so it is {m:abs(b*c)abs(a)abs(cos phi)}. That is exactly the size of the scalar product of {m:a} with {m:b*c}. The scalar triple product can be negative, when {m:a} points to the other side of the floor from {m:b*c}, but a volume cannot, so you take the size.</p>
+    <p>A pointed shape with four triangular faces is a <b>tetrahedron</b>. Take the corner where {m:a}, {m:b} and {m:c} start and the three corners at their ends. The floor is now a triangle, which is half the parallelogram. A pointed shape has one third of the volume of the matching prism (area of the floor times the height). So the tetrahedron is {m:frac(1, 3)*frac(1, 2)=frac(1, 6)} of the box.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the volume of the parallelepiped on {m:a}, {m:b} and {m:c} is {m:V=abs(a"."(b*c))}. The volume of the tetrahedron on the same three edges is {m:V=frac(1, 6)abs(a"."(b*c))}. For four points {m:A}, {m:B}, {m:C} and {m:D}, use the three edges from {m:A}: {m:vec(AB)}, {m:vec(AC)} and {m:vec(AD)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the box in the picture</h3>
+      <p>Find the volume of the box on {m:a=col(2, 2, 0)}, {m:b=col(0, 3, 2)} and {m:c=col(0, 0, 2)}, and check it from the floor and the height.</p>
+      <ol class="steps">
+        <li>The entries are {m:3*2-2*0=6}, {m:2*0-0*2=0} and {m:0*0-3*0=0}, so {m:b*c=col(6, 0, 0)}.</li>
+        <li>{m:a"."(b*c)=2*6+2*0+0*0=12}, so the volume is 12.</li>
+        <li>Check: the floor has area {m:abs(b*c)=6}. The vector {m:b*c} points along the x-axis, so the height is the x-entry of {m:a}, which is 2. And {m:6*2=12}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative triple product</h3>
+      <p>Find the volume of the parallelepiped on {m:a=col(1, 3, -2)}, {m:b=col(2, 3, -3)} and {m:c=col(3, 3, 0)}.</p>
+      <ol class="steps">
+        <li>The entries are {m:3*0-(-3)*3=9}, {m:(-3)*3-2*0=-9} and {m:2*3-3*3=-3}, so {m:b*c=col(9, -9, -3)}.</li>
+        <li>{m:a"."(b*c)=1*9+3*(-9)+(-2)*(-3)=9-27+6=-12}.</li>
+        <li>A volume cannot be negative, so the volume is {m:abs(-12)=12}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tetrahedron on three edge vectors</h3>
+      <p>A tetrahedron has edges {m:a=col(2, -3, 3)}, {m:b=col(-3, 1, 1)} and {m:c=col(4, -2, 1)} from one corner. Find its volume.</p>
+      <ol class="steps">
+        <li>The entries are {m:1*1-1*(-2)=3}, {m:1*4-(-3)*1=7} and {m:(-3)*(-2)-1*4=2}, so {m:b*c=col(3, 7, 2)}.</li>
+        <li>{m:a"."(b*c)=2*3+(-3)*7+3*2=6-21+6=-9}.</li>
+        <li>The volume is {m:frac(1, 6)abs(-9)=frac(9, 6)=frac(3, 2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from four points</h3>
+      <p>Find the volume of the tetrahedron with corners {m:A(4, 0, -2)}, {m:B(2, 3, 1)}, {m:C(4, 2, 2)} and {m:D(4, 4, 3)}.</p>
+      <ol class="steps">
+        <li>Take the three edges from {m:A}. {m:vec(AB)=col(2, 3, 1)-col(4, 0, -2)=col(-2, 3, 3)}, {m:vec(AC)=col(4, 2, 2)-col(4, 0, -2)=col(0, 2, 4)} and {m:vec(AD)=col(4, 4, 3)-col(4, 0, -2)=col(0, 4, 5)}.</li>
+        <li>The entries are {m:2*5-4*4=-6}, {m:4*0-0*5=0} and {m:0*4-2*0=0}, so {m:vec(AC)*vec(AD)=col(-6, 0, 0)}.</li>
+        <li>{m:vec(AB)"."(vec(AC)*vec(AD))=(-2)*(-6)+3*0+3*0=12}.</li>
+        <li>The volume is {m:frac(1, 6)*12=2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown number from a volume</h3>
+      <p>The parallelepiped on {m:a=col(p, 3, 0)}, {m:b=col(-3, 0, 1)} and {m:c=col(-1, -3, 0)} has volume 6. Find the possible values of {m:p}.</p>
+      <ol class="steps">
+        <li>The entries are {m:0*0-1*(-3)=3}, {m:1*(-1)-(-3)*0=-1} and {m:(-3)*(-3)-0*(-1)=9}, so {m:b*c=col(3, -1, 9)}.</li>
+        <li>{m:a"."(b*c)=3p+3*(-1)+0*9=3p-3}.</li>
+        <li>The volume is the size of this, so {m:3p-3=6} or {m:3p-3=-6}.</li>
+        <li>{m:3p-3=6} gives {m:p=3}, and {m:3p-3=-6} gives {m:p=-1}. Both work, because both give a volume of 6.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why one sixth</h3>
+      <p>Show, with the box in the picture (volume 12), that the tetrahedron on the same three edges has volume 2.</p>
+      <ol class="steps">
+        <li>The floor of the tetrahedron is the triangle on {m:b} and {m:c}. It is half of the parallelogram floor of the box, so its area is {m:frac(6, 2)=3}.</li>
+        <li>Its height is the same as the height of the box, which is 2.</li>
+        <li>A pointed shape has one third of the volume of floor times height, so the volume is {m:frac(1, 3)*3*2=2}.</li>
+        <li>That is one sixth of the box: {m:frac(1, 6)*12=2}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the volume of the tetrahedron with corners {m:A(1, 1, 4)}, {m:B(-2, -1, 3)}, {m:C(0, 2, 3)} and {m:D(0, -2, 1)}. The edges from {m:A} are {m:vec(AB)=col(-3, -2, -1)}, {m:vec(AC)=col(-1, 1, -1)} and {m:vec(AD)=col(-1, -3, -3)}.</p>
+      <ol class="steps">
+        <li>The top entry of {m:vec(AC)*vec(AD)} is {m:1*(-3)-(-1)*(-3)=-3-3}, which is <span class="blank" data-answers="-6">___</span>.</li>
+        <li>The middle entry is {m:(-1)*(-1)-(-1)*(-3)=1-3}, which is <span class="blank" data-answers="-2">___</span>.</li>
+        <li>The bottom entry is {m:(-1)*(-3)-1*(-1)=3+1}, which is <span class="blank" data-answers="4">___</span>.</li>
+        <li>Then {m:vec(AB)"."(vec(AC)*vec(AD))=(-3)*(-6)+(-2)*(-2)+(-1)*4=18+4-4}, which is <span class="blank" data-answers="18">___</span>.</li>
+        <li>The volume is {m:frac(1, 6)*18}, which is <span class="blank" data-answers="3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:vec(AC)*vec(AD)=col(-6, -2, 4)}, so the triple product is 18 and the volume is {m:frac(18, 6)=3}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: volumes</h2>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">Find the volume of the parallelepiped with edges {m:a=col(1, -2, 2)}, {m:b=col(0, 4, -1)} and {m:c=col(3, 0, -3)}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:b*c} first, then take the scalar product with {m:a}.</li><li>{m:b*c=col(-12, -3, -12)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-30">You gave the triple product {m:-30} as the volume. A volume cannot be negative, so take the size: the volume is 30.</li>
+        <li data-if="5">You used the volume of a tetrahedron, {m:frac(1, 6)*30=5}. The question asks for the whole parallelepiped, which is {m:abs(a"."(b*c))=30}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."(b*c)=1*(-12)+(-2)*(-3)+2*(-12)=-12+6-24=-30}. The volume is {m:abs(-30)=30}.</p></div>
+    </div>
+    <div class="q" data-answers="10/3" data-mode="value">
+      <p class="qtext">A tetrahedron has edges {m:a=col(-2, 0, 2)}, {m:b=col(-1, -2, -2)} and {m:c=col(-2, -2, 4)} from one corner. Find its volume. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The volume is {m:frac(1, 6)abs(a"."(b*c))}.</li><li>{m:b*c=col(-12, 8, -2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You left out the {m:frac(1, 6)}. The triple product is 20, which is the volume of the parallelepiped. The tetrahedron is one sixth of it.</li>
+        <li data-if="20/3">You used {m:frac(1, 3)}, which gives {m:frac(20, 3)}. The floor of a tetrahedron is a triangle, which is half the parallelogram, so the fraction is {m:frac(1, 3)*frac(1, 2)=frac(1, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."(b*c)=(-2)*(-12)+0*8+2*(-2)=24-4=20}, so the volume is {m:frac(20, 6)=frac(10, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="9/2" data-mode="value">
+      <p class="qtext">A tetrahedron has corners {m:A(-2, 2, -1)}, {m:B(3, 3, 3)}, {m:C(4, 4, 2)} and {m:D(-1, 0, -2)}. Find its volume. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(5, 1, 4)}, {m:vec(AC)=col(6, 2, 3)} and {m:vec(AD)=col(1, -2, -1)}.</li><li>{m:vec(AC)*vec(AD)=col(4, 9, -14)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-9/2">You gave the signed value {m:frac(-27, 6)=-frac(9, 2)}. A volume cannot be negative, so take the size of the triple product first.</li>
+        <li data-if="27">You left out the {m:frac(1, 6)}. The triple product is {m:-27}, and the volume of the tetrahedron is {m:frac(27, 6)=frac(9, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)"."(vec(AC)*vec(AD))=5*4+1*9+4*(-14)=20+9-56=-27}. The volume is {m:frac(27, 6)=frac(9, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="0, 4;4, 0;0 or 4;4 or 0;0 and 4;4 and 0" data-mode="value">
+      <p class="qtext">The parallelepiped on {m:a=col(p, 0, 1)}, {m:b=col(-1, 3, -3)} and {m:c=col(3, -3, 4)} has volume 6. Find the possible values of {m:p}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>{m:b*c=col(3, -5, -6)}, so {m:a"."(b*c)=3p-6}.</li><li>The volume is the size of {m:3p-6}, so it can be {m:6} or {m:-6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You found only {m:3p-6=6}. The volume is the size of the triple product, so {m:3p-6=-6} works too, and it gives {m:p=0}.</li>
+        <li data-if="2">You made the triple product zero, {m:3p-6=0}, which gives {m:p=2}. A zero triple product means the volume is 0, not 6.</li>
+      </ul>
+      <div class="solution"><p>{m:3p-6=6} gives {m:p=4}, and {m:3p-6=-6} gives {m:p=0}.</p></div>
+    </div>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">The picture shows a tetrahedron {m:ABCD} with {m:A(3, 0, 1)}, {m:B(2, 3, 3)}, {m:C(1, 3, 2)} and {m:D(2, 0, 3)}. Find its volume. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <figure class="qfig-lg">{fig:vector-product-applications-tetrahedron}</figure>
+      <ol class="ladder"><li>Use the three edges from {m:A}: {m:vec(AB)=col(-1, 3, 2)}, {m:vec(AC)=col(-2, 3, 1)} and {m:vec(AD)=col(-1, 0, 2)}.</li><li>{m:vec(AC)*vec(AD)=col(6, 3, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You left out the {m:frac(1, 6)}. The triple product is 9, which is the volume of the parallelepiped on the same three edges. The tetrahedron is one sixth of it.</li>
+        <li data-if="3">You used {m:frac(1, 3)}, which gives {m:frac(9, 3)=3}. The floor of a tetrahedron is half a parallelogram, so the fraction is {m:frac(1, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)"."(vec(AC)*vec(AD))=(-1)*6+3*3+2*3=-6+9+6=9}. The volume is {m:frac(9, 6)=frac(3, 2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A tetrahedron and a parallelepiped have the same three edges from one corner. What fraction of the parallelepiped is the tetrahedron?</p>
+      <ul class="options">
+        <li data-correct>One sixth</li>
+        <li data-why="One third is the fraction for a pointed shape on the same floor and height as a prism. The floor of the tetrahedron is only half of the parallelogram floor, so another half is needed.">One third</li>
+        <li data-why="One half is the fraction for the triangular prism cut off the box. The tetrahedron is one third of that prism, which is smaller still.">One half</li>
+      </ul>
+      <ol class="ladder"><li>The tetrahedron is a pointed shape: it has one third of the volume of the matching prism.</li><li>The prism is half of the box.</li></ol>
+      <div class="solution"><p>{m:frac(1, 3)*frac(1, 2)=frac(1, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a"."(b*c)=-14}. What is the volume of the parallelepiped on {m:a}, {m:b} and {m:c}?</p>
+      <ul class="options">
+        <li data-correct>14, the size of the triple product</li>
+        <li data-why="A volume is a size, so it cannot be negative. The sign of the triple product only says which side of the floor the vector a points to. The volume is the size, 14.">-14, the triple product itself</li>
+        <li data-why="The volume is the size of the triple product, which is a single value. It is not two values, and the negative one is not a volume.">Either 14 or -14, as both give the same box</li>
+      </ul>
+      <ol class="ladder"><li>The volume is {m:abs(a"."(b*c))}.</li><li>What is the size of {m:-14}?</li></ol>
+      <div class="solution"><p>{m:abs(-14)=14}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Flat boxes: coplanar points and parallel vectors</h2>
+    <p>If {m:a"."(b*c)=0}, the box on {m:a}, {m:b} and {m:c} has no volume: it has been squashed flat. That happens when the three vectors lie in one plane through their common start. Three vectors with this property are called <b>coplanar</b>. For example, if {m:a} can be built from {m:b} and {m:c} as {m:a=b+2c}, then {m:a} lies in the plane of {m:b} and {m:c}, and the triple product is zero.</p>
+    <p>The same test works for four points. {m:A}, {m:B}, {m:C} and {m:D} lie in one plane exactly when the tetrahedron {m:ABCD} has no volume, that is when {m:vec(AB)"."(vec(AC)*vec(AD))=0}.</p>
+    <p>A related test uses the vector product on its own. The length of {m:a*b} is {m:abs(a)abs(b)sin theta}, and this is zero only when {m:sin theta=0} (the vectors are parallel) or when one vector is the zero vector. So {m:a*b=0} means {m:a} and {m:b} are <b>parallel</b>. Then, if {m:vec(AB)*vec(AC)=0}, the vectors {m:vec(AB)} and {m:vec(AC)} are parallel and share the point {m:A}, so {m:A}, {m:B} and {m:C} lie on one straight line. They are <b>collinear</b>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:a"."(b*c)=0} means {m:a}, {m:b} and {m:c} are coplanar; for points, {m:vec(AB)"."(vec(AC)*vec(AD))=0} means {m:A}, {m:B}, {m:C} and {m:D} are in one plane. {m:a*b=0} means {m:a} and {m:b} are parallel, and {m:vec(AB)*vec(AC)=0} means {m:A}, {m:B} and {m:C} are in a straight line. The zero in {m:a*b=0} is the zero <em>vector</em>, with three zero entries.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three coplanar vectors</h3>
+      <p>Show that {m:a=col(9, 1, 4)}, {m:b=col(1, 3, -2)} and {m:c=col(4, -1, 3)} are coplanar.</p>
+      <ol class="steps">
+        <li>The entries are {m:3*3-(-2)*(-1)=7}, {m:(-2)*4-1*3=-11} and {m:1*(-1)-3*4=-13}, so {m:b*c=col(7, -11, -13)}.</li>
+        <li>{m:a"."(b*c)=9*7+1*(-11)+4*(-13)=63-11-52=0}.</li>
+        <li>The triple product is zero, so the vectors are coplanar. Indeed {m:b+2c=col(1+8, 3-2, -2+6)=col(9, 1, 4)=a}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: four points in one plane</h3>
+      <p>Show that {m:A(2, 3, 4)}, {m:B(-1, 5, 1)}, {m:C(1, 0, 5)} and {m:D(-2, 2, 2)} lie in one plane.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(-3, 2, -3)}, {m:vec(AC)=col(-1, -3, 1)} and {m:vec(AD)=col(-4, -1, -2)}.</li>
+        <li>The entries are {m:(-3)*(-2)-1*(-1)=7}, {m:1*(-4)-(-1)*(-2)=-6} and {m:(-1)*(-1)-(-3)*(-4)=-11}, so {m:vec(AC)*vec(AD)=col(7, -6, -11)}.</li>
+        <li>{m:vec(AB)"."(vec(AC)*vec(AD))=(-3)*7+2*(-6)+(-3)*(-11)=-21-12+33=0}.</li>
+        <li>The triple product is zero, so the four points are coplanar.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown coordinate</h3>
+      <p>{m:A(0, 4, 2)}, {m:B(3, 4, 4)}, {m:C(-1, 3, 1)} and {m:D(p, 3, -1)} lie in one plane. Find {m:p}.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(3, 0, 2)}, {m:vec(AC)=col(-1, -1, -1)} and {m:vec(AD)=col(p, -1, -3)}.</li>
+        <li>The entries are {m:0*(-1)-2*(-1)=2}, {m:2*(-1)-3*(-1)=1} and {m:3*(-1)-0*(-1)=-3}, so {m:vec(AB)*vec(AC)=col(2, 1, -3)}.</li>
+        <li>The triple product is {m:vec(AD)"."(vec(AB)*vec(AC))=2p+(-1)*1+(-3)*(-3)=2p+8}. Moving the vectors round in a circle does not change the value.</li>
+        <li>For the points to be coplanar, {m:2p+8=0}, so {m:p=-4}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three points in a line</h3>
+      <p>Show that {m:A(4, 4, 0)}, {m:B(3, 8, 4)} and {m:C(2, 12, 8)} are collinear.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(-1, 4, 4)} and {m:vec(AC)=col(-2, 8, 8)}.</li>
+        <li>The entries are {m:4*8-4*8=0}, {m:4*(-2)-(-1)*8=0} and {m:(-1)*8-4*(-2)=0}, so {m:vec(AB)*vec(AC)=col(0, 0, 0)}.</li>
+        <li>The vector product is the zero vector, so {m:vec(AB)} and {m:vec(AC)} are parallel. They share the point {m:A}, so the three points are on one line. (Indeed {m:vec(AC)=2vec(AB)}.)</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: parallel vectors</h3>
+      <p>{m:a=col(4, -6, p)} and {m:b=col(-6, 9, -15)} are parallel. Find {m:p}.</p>
+      <ol class="steps">
+        <li>Parallel vectors have {m:a*b=0}. The top entry is {m:a_2 b_3-a_3 b_2=(-6)*(-15)-p*9=90-9p}.</li>
+        <li>Setting it to zero gives {m:90-9p=0}, so {m:p=10}.</li>
+        <li>Check the other entries. The middle entry is {m:a_3 b_1-a_1 b_3=10*(-6)-4*(-15)=-60+60=0}, and the bottom entry is {m:a_1 b_2-a_2 b_1=4*9-(-6)*(-6)=36-36=0}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that {m:A(-2, 2, 3)}, {m:B(3, 4, 1)}, {m:C(2, 2, 2)} and {m:D(5, 0, 2)} lie in one plane. The edges from {m:A} are {m:vec(AB)=col(5, 2, -2)}, {m:vec(AC)=col(4, 0, -1)} and {m:vec(AD)=col(7, -2, -1)}.</p>
+      <ol class="steps">
+        <li>The top entry of {m:vec(AC)*vec(AD)} is {m:0*(-1)-(-1)*(-2)=0-2}, which is <span class="blank" data-answers="-2">___</span>.</li>
+        <li>The middle entry is {m:(-1)*7-4*(-1)=-7+4}, which is <span class="blank" data-answers="-3">___</span>.</li>
+        <li>The bottom entry is {m:4*(-2)-0*7}, which is <span class="blank" data-answers="-8">___</span>.</li>
+        <li>Then {m:vec(AB)"."(vec(AC)*vec(AD))=5*(-2)+2*(-3)+(-2)*(-8)=-10-6+16}, which is <span class="blank" data-answers="0">___</span>, so the points are coplanar.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:vec(AC)*vec(AD)=col(-2, -3, -8)} and the triple product is {m:-10-6+16=0}. A volume of zero means the four points lie in one plane.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: coplanar points and parallel vectors</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a=col(7, -2, -6)}, {m:b=col(3, 0, -2)} and {m:c=col(-1, 2, 2)}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>{m:a"."(b*c)=0}, so the three vectors lie in one plane</li>
+        <li data-why="The triple product is zero, but that does not make the vectors perpendicular to each other. A zero triple product means the box is flat, which is the test for coplanar vectors.">{m:a"."(b*c)=0}, so the vectors are perpendicular</li>
+        <li data-why="Work it out: b cross c is the vector with entries 4, minus 4 and 6, and its scalar product with a is 28 plus 8 minus 36, which is zero, not a number that gives a volume.">{m:a"."(b*c)} is not zero, so the vectors make a box with volume</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:b*c}. Its top entry is {m:0*2-(-2)*2=4}.</li><li>{m:b*c=col(4, -4, 6)}. Take the scalar product with {m:a}.</li></ol>
+      <div class="solution"><p>{m:a"."(b*c)=7*4+(-2)*(-4)+(-6)*6=28+8-36=0}. The triple product is zero, so the box is flat and the vectors are coplanar.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:A(-1, 3, 0)}, {m:B(-2, -2, 4)}, {m:C(0, -2, 3)} and {m:D(p, 3, -2)} lie in one plane. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(-1, -5, 4)}, {m:vec(AC)=col(1, -5, 3)} and {m:vec(AD)=col(p+1, 0, -2)}.</li><li>{m:vec(AB)*vec(AC)=col(5, 7, 10)}. Set the triple product equal to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took the first entry of {m:vec(AD)} to be {m:p}. It is {m:p-(-1)=p+1}, so the equation is {m:5(p+1)-20=0}, which gives {m:p=3}, not {m:5p-20=0} giving 4.</li>
+        <li data-if="5">You took the first entry of {m:vec(AD)} to be {m:p-1}. {m:A} has x-coordinate {m:-1}, so it is {m:p-(-1)=p+1}. Then {m:5(p+1)-20=0} gives {m:p=3}, not {m:5(p-1)-20=0} giving 5.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AD)"."(vec(AB)*vec(AC))=5(p+1)+7*0+10*(-2)=5p-15=0}, so {m:p=3}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:a=col(6, -4, p)} and {m:b=col(-9, 6, -12)} are parallel. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>Parallel vectors have {m:a*b=0}. Use the top entry.</li><li>The top entry is {m:a_2 b_3-a_3 b_2=(-4)*(-12)-p*6=48-6p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">The sign is wrong. The vectors point in opposite directions, with {m:b=-frac(3, 2)a}. So {m:-12=-frac(3, 2)p} gives {m:p=8}, not {m:-12=frac(3, 2)p} giving {m:-8}.</li>
+      </ul>
+      <div class="solution"><p>{m:48-6p=0}, so {m:p=8}. Check: {m:b=-frac(3, 2)col(6, -4, 8)=col(-9, 6, -12)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does {m:a*b=0} tell you about the vectors {m:a} and {m:b}?</p>
+      <ul class="options">
+        <li data-correct>They are parallel to each other, or one of them is the zero vector</li>
+        <li data-why="Perpendicular vectors have a scalar product of zero. Their vector product is not zero: its length is the product of the two lengths, which is not zero for non-zero vectors.">They are perpendicular to each other, as their scalar product is zero</li>
+        <li data-why="Having the same length does not make the vector product zero. Two vectors of the same length at any angle apart from zero or 180 degrees have a vector product that is not zero.">They have the same length, whatever the angle between them</li>
+      </ul>
+      <ol class="ladder"><li>The length of {m:a*b} is {m:abs(a)abs(b)sin theta}.</li><li>When is that zero?</li></ol>
+      <div class="solution"><p>{m:abs(a*b)=abs(a)abs(b)sin theta} is zero when {m:sin theta=0} (parallel) or when a length is 0 (the zero vector).</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which test shows that three points {m:A}, {m:B} and {m:C} lie on one straight line?</p>
+      <ul class="options">
+        <li data-correct>{m:vec(AB)*vec(AC)} is zero</li>
+        <li data-why="A zero scalar product means that AB and AC are perpendicular, so the points form a right angle at A. That is the opposite of a straight line.">{m:vec(AB)"."vec(AC)=0}</li>
+        <li data-why="Three points need only three vectors from one point, and this triple product has a fourth. It is the test for four points in one plane, not for three points in one line.">{m:vec(AB)"."(vec(AC)*vec(AD))=0}</li>
+      </ul>
+      <ol class="ladder"><li>Three points on a line give two parallel vectors from {m:A}.</li><li>Which test is for parallel vectors?</li></ol>
+      <div class="solution"><p>{m:vec(AB)} and {m:vec(AC)} must be parallel, which is {m:vec(AB)*vec(AC)=0}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">{m:A(-2, 2, -1)}, {m:B(-3, 5, 0)} and {m:C(-5, p, 2)} lie on one straight line. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(-1, 3, 1)} and {m:vec(AC)=col(-3, p-2, 3)}.</li><li>The top entry of {m:vec(AB)*vec(AC)} is {m:3*3-1*(p-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You took the middle entry of {m:vec(AC)} to be {m:p}. It is {m:p-2}, because {m:A} has y-coordinate 2. So {m:p-2=9} and {m:p=11}.</li>
+        <li data-if="7">You took the middle entry of {m:vec(AC)} to be {m:p+2}. It is {m:p-2}, because {m:A} has y-coordinate 2. So {m:p-2=9} and {m:p=11}, not {m:p+2=9} giving 7.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AC)=3vec(AB)} needs {m:p-2=9}, so {m:p=11}. By the top entry: {m:9-(p-2)=11-p=0}, so {m:p=11}.</p></div>
+    </div>
+    <div class="q" data-answers="10/9" data-mode="value">
+      <p class="qtext">{m:a=col(p, 2, 1)}, {m:b=col(2, 0, 3)} and {m:c=col(0, 3, -1)} are coplanar. Find {m:p}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Coplanar means {m:a"."(b*c)=0}.</li><li>{m:b*c=col(-9, 2, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10/9">You lost the sign when dividing. {m:-9p+10=0} gives {m:-9p=-10}, and dividing both sides by {m:-9} gives {m:p=frac(10, 9)}, not {m:-frac(10, 9)}.</li>
+        <li data-if="9/10">You turned the fraction upside down. {m:-9p+10=0} gives {m:9p=10}, so {m:p=frac(10, 9)}, with 10 as the numerator.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."(b*c)=-9p+2*2+1*6=-9p+10=0}, so {m:p=frac(10, 9)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Direction ratios and direction cosines <span class="chip">Edexcel</span></h2>
+    <p>This lesson is for courses that list direction ratios and direction cosines (Edexcel does). If yours does not, skip to lesson 5 without losing anything else.</p>
+    <p>A line has a direction, and any vector parallel to it describes that direction. The entries of such a vector are called <b>direction ratios</b>. The vectors {m:col(1, 4, 8)} and {m:col(2, 8, 16)} are parallel, so they give the same direction, and only the ratios {m:1:4:8} matter.</p>
+    <p>A more exact way to describe a direction uses angles. Let a line make angles {m:alpha}, {m:beta} and {m:gamma} with the positive x, y and z axes. Its <b>direction cosines</b> are {m:l=cos alpha}, {m:m=cos beta} and {m:n=cos gamma}. They are the entries of the vector of length 1 in the direction of the line. So if the direction ratios are {m:x}, {m:y} and {m:z}, divide each by the length of the vector:</p>
+    <p>{m:l=frac(x, sqrt(x^2+y^2+z^2))}, {m:m=frac(y, sqrt(x^2+y^2+z^2))}, {m:n=frac(z, sqrt(x^2+y^2+z^2))}</p>
+    <p>A vector of length 1 has {m:l^2+m^2+n^2=1}, so the three direction cosines always satisfy this. Reversing the direction of the line changes the sign of all three direction cosines, and replaces each angle {m:alpha} by {m:180deg-alpha}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> direction ratios are the entries of any vector along the line. Direction cosines are the direction ratios divided by the length of that vector, and they are {m:cos alpha}, {m:cos beta} and {m:cos gamma} for the angles with the three axes. They always satisfy {m:l^2+m^2+n^2=1}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from direction ratios to direction cosines</h3>
+      <p>A line has direction ratios {m:1:4:8}. Find its direction cosines.</p>
+      <ol class="steps">
+        <li>The length is {m:sqrt(1^2+4^2+8^2)=sqrt(1+16+64)=sqrt(81)=9}.</li>
+        <li>So {m:l=frac(1, 9)}, {m:m=frac(4, 9)} and {m:n=frac(8, 9)}.</li>
+        <li>Check: {m:l^2+m^2+n^2=frac(1, 81)+frac(16, 81)+frac(64, 81)=frac(81, 81)=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the angles with the axes</h3>
+      <p>A line has direction ratios {m:2:-6:3}. Find the angles it makes with the three axes, to 1 decimal place.</p>
+      <ol class="steps">
+        <li>The length is {m:sqrt(4+36+9)=sqrt(49)=7}, so {m:l=frac(2, 7)}, {m:m=-frac(6, 7)} and {m:n=frac(3, 7)}.</li>
+        <li>{m:alpha=cos^(-1)(frac(2, 7))}, which is about {m:73.4deg}.</li>
+        <li>{m:beta=cos^(-1)(-frac(6, 7))}, which is about {m:149.0deg}. A negative cosine gives an obtuse angle.</li>
+        <li>{m:gamma=cos^(-1)(frac(3, 7))}, which is about {m:64.6deg}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line through two points</h3>
+      <p>Find the direction cosines of the line through {m:A(1, 3, -2)} and {m:B(5, -1, 5)}, in the direction from {m:A} to {m:B}.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(5, -1, 5)-col(1, 3, -2)=col(4, -4, 7)}, so the direction ratios are {m:4:-4:7}.</li>
+        <li>The length is {m:sqrt(16+16+49)=sqrt(81)=9}.</li>
+        <li>So {m:l=frac(4, 9)}, {m:m=-frac(4, 9)} and {m:n=frac(7, 9)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the third angle</h3>
+      <p>A line makes angles of {m:60deg} with the x-axis and {m:45deg} with the y-axis. Find the possible angles with the z-axis.</p>
+      <ol class="steps">
+        <li>{m:l=cos 60deg=frac(1, 2)} and {m:m=cos 45deg=frac(sqrt(2), 2)}, so {m:l^2=frac(1, 4)} and {m:m^2=frac(1, 2)}.</li>
+        <li>{m:n^2=1-frac(1, 4)-frac(1, 2)=frac(1, 4)}, so {m:n=frac(1, 2)} or {m:n=-frac(1, 2)}.</li>
+        <li>{m:cos gamma=frac(1, 2)} gives {m:gamma=60deg}, and {m:cos gamma=-frac(1, 2)} gives {m:gamma=120deg}. Both are possible: one line slopes up out of the plane of the x-axis and y-axis, and the other slopes down.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: equal angles with the axes</h3>
+      <p>A line makes the same acute angle with all three axes. Find its direction cosines.</p>
+      <ol class="steps">
+        <li>The three direction cosines are equal, so {m:l=m=n}, and {m:l^2+m^2+n^2=3l^2=1}.</li>
+        <li>So {m:l^2=frac(1, 3)}. The angles are acute, so each cosine is positive, and {m:l=m=n=frac(1, sqrt(3))}.</li>
+        <li>The direction ratios are {m:1:1:1}. The angle is {m:cos^(-1)(frac(1, sqrt(3)))}, which is about {m:54.7deg}. Keep {m:frac(1, sqrt(3))} exact on the calculator: rounding it to 0.577 first would give 54.8 instead.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the direction cosines of a line with direction ratios {m:6:2:-9}.</p>
+      <ol class="steps">
+        <li>The sum of the squares is {m:36+4+81}, which is <span class="blank" data-answers="121">___</span>.</li>
+        <li>The length is the square root of that, which is <span class="blank" data-answers="11">___</span>.</li>
+        <li>So {m:l=frac(6, 11)} and {m:m=frac(2, 11)}, and {m:n=frac(z, 11)} where {m:z} is <span class="blank" data-answers="-9">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:l=frac(6, 11)}, {m:m=frac(2, 11)} and {m:n=-frac(9, 11)}. Check: {m:frac(36, 121)+frac(4, 121)+frac(81, 121)=frac(121, 121)=1}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: direction ratios and direction cosines</h2>
+    <div class="q" data-answers="-1/9" data-mode="value">
+      <p class="qtext">A line has direction ratios {m:8:-1:4}. Find its direction cosine {m:m}, for the y-axis. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Find the length of the vector {m:col(8, -1, 4)} first.</li><li>{m:sqrt(64+1+16)=sqrt(81)=9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You gave the direction ratio, which is the entry of the vector. A direction cosine is the entry divided by the length 9, so {m:m=-frac(1, 9)}.</li>
+        <li data-if="1/9">You lost the minus sign. The entry is {m:-1}, so {m:m=-frac(1, 9)}. The angle with the y-axis is obtuse.</li>
+      </ul>
+      <div class="solution"><p>{m:m=frac(-1, sqrt(64+1+16))=frac(-1, 9)=-frac(1, 9)}.</p></div>
+    </div>
+    <div class="q" data-answers="50.5" data-mode="value">
+      <p class="qtext">A line has direction ratios {m:6:7:6}. Find the angle it makes with the y-axis. Give your answer in degrees to 1 decimal place.</p>
+      <ol class="ladder"><li>The length is {m:sqrt(36+49+36)=11}.</li><li>{m:cos beta=frac(7, 11)}, so {m:beta=cos^(-1)(frac(7, 11))}. Keep the fraction exact on the calculator.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">Your calculator was in radians. {m:cos^(-1)(frac(7, 11))=0.881} radians, which is 0.9 to 1 decimal place. Switch it to degrees: the answer is 50.5.</li>
+        <li data-if="56.9">You found the angle with the x-axis, which uses the entry 6. The y-axis uses the middle entry 7, so {m:cos beta=frac(7, 11)} and {m:beta=50.5deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos beta=frac(7, 11)}, so {m:beta=cos^(-1)(frac(7, 11))=50.5deg} to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">A line has direction cosines {m:l=frac(1, 3)}, {m:m=frac(2, 3)} and {m:n}, with {m:n>0}. Find {m:n}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:l^2+m^2+n^2=1}.</li><li>{m:l^2=frac(1, 9)} and {m:m^2=frac(4, 9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/9">You stopped at {m:n^2=frac(4, 9)}. Take the square root: {m:n=frac(2, 3)}.</li>
+        <li data-if="0">You added the cosines instead of their squares, {m:n=1-frac(1, 3)-frac(2, 3)=0}. The rule adds the squares: {m:n^2=1-frac(1, 9)-frac(4, 9)=frac(4, 9)}.</li>
+      </ul>
+      <div class="solution"><p>{m:n^2=1-frac(1, 9)-frac(4, 9)=frac(4, 9)}, and {m:n>0}, so {m:n=frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2 | 9 | 6" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">{m:A(0, 1, -2)} and {m:B(2, 10, 4)}. Find direction ratios for the line from {m:A} to {m:B}, as the vector {m:vec(AB)}. Type them in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:2-0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2 | -9 | -6">You worked out {m:A} minus {m:B}, which is {m:vec(BA)}. The line is from {m:A} to {m:B}, so take the start point away from the end point.</li>
+        <li data-if="2 | 11 | 2">You added the coordinates of the two points. The vector between them is {m:B-A}, which takes {m:A} away.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(2, 10, 4)-col(0, 1, -2)=col(2, 9, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="12/13" data-mode="value">
+      <p class="qtext">{m:A(-2, 3, 1)} and {m:B(10, -1, 4)}. Find the direction cosine {m:l}, for the x-axis, of the line from {m:A} to {m:B}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(12, -4, 3)}.</li><li>The length is {m:sqrt(144+16+9)=sqrt(169)=13}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You gave the direction ratio 12. A direction cosine is the entry divided by the length 13.</li>
+        <li data-if="10/13">You used the x-coordinate of {m:B}, which is 10. The direction ratio is the difference of the coordinates, {m:10-(-2)=12}, so {m:l=frac(12, 13)}.</li>
+      </ul>
+      <div class="solution"><p>{m:l=frac(12, sqrt(144+16+9))=frac(12, 13)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which could be the direction cosines {m:l}, {m:m} and {m:n} of a line?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(1, 3)}, {m:frac(2, 3)}, {m:frac(2, 3)}</li>
+        <li data-why="The squares are one quarter each, and three quarters is not 1. Direction cosines must have squares that add to 1, which these do not.">{m:frac(1, 2)}, {m:frac(1, 2)}, {m:frac(1, 2)}</li>
+        <li data-why="The squares are one ninth each, and three ninths is a third, not 1. Direction cosines must have squares that add to 1, which these do not.">{m:frac(1, 3)}, {m:frac(1, 3)}, {m:frac(1, 3)}</li>
+      </ul>
+      <ol class="ladder"><li>Direction cosines satisfy {m:l^2+m^2+n^2=1}.</li><li>Square each entry and add.</li></ol>
+      <div class="solution"><p>{m:frac(1, 9)+frac(4, 9)+frac(4, 9)=frac(9, 9)=1}. The other two sets of squares add to {m:frac(3, 4)} and {m:frac(1, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A line makes angles of {m:60deg} with the x-axis and with the y-axis, and an acute angle {m:gamma} with the z-axis. Find {m:gamma} in degrees. Type only the number.</p>
+      <ol class="ladder"><li>{m:cos 60deg=frac(1, 2)}, so {m:l^2=m^2=frac(1, 4)}.</li><li>{m:n^2=1-frac(1, 4)-frac(1, 4)=frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">You assumed all three angles are equal. The squares of the cosines must add to 1, and {m:3*frac(1, 4)=frac(3, 4)}, which is not 1. So {m:n^2=frac(1, 2)} and {m:gamma=45deg}.</li>
+        <li data-if="90">You added the cosines instead of their squares: {m:n=1-frac(1, 2)-frac(1, 2)=0}, which gives {m:90deg}. The rule adds the squares, {m:n^2=frac(1, 2)}, so {m:gamma=45deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:n^2=frac(1, 2)}, so {m:n=frac(1, sqrt(2))} (acute), and {m:gamma=cos^(-1)(frac(1, sqrt(2)))=45deg}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Putting it together</h2>
+    <p>The volume of a tetrahedron gives a quick way to find a <b>height</b>. Take the triangle {m:ABC} as the floor. Its area is {m:frac(1, 2)abs(vec(AB)*vec(AC))}. A pointed shape has volume {m:frac(1, 3)} times floor times height, so with the volume {m:V} from the triple product, the height {m:h} of {m:D} above the plane {m:ABC} satisfies {m:V=frac(1, 3)*(frac(1, 2)abs(vec(AB)*vec(AC)))*h}. Solving for {m:h}:</p>
+    <p>{m:h=frac(6V, abs(vec(AB)*vec(AC)))=frac(abs(vec(AB)"."(vec(AC)*vec(AD))), abs(vec(AB)*vec(AC)))}</p>
+    <p>Two more ideas often come up. If the corners are {m:O}, and a point on each axis, {m:A(p, 0, 0)}, {m:B(0, q, 0)} and {m:C(0, 0, r)}, then the three edges are at right angles and the triple product is just {m:p q r}, so the volume is {m:frac(p q r, 6)}. And the 3 by 3 determinant is the triple product of its rows, so a transformation with matrix {m:M} multiplies every volume by {m:abs(det M)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the height of {m:D} above the plane {m:ABC} is {m:h=frac(6V, abs(vec(AB)*vec(AC)))}, where {m:V} is the volume of the tetrahedron {m:ABCD}. Volumes multiply by {m:abs(det M)} under a matrix {m:M}. For corners on the axes at {m:p}, {m:q} and {m:r}, the volume is {m:frac(p q r, 6)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the height of a tetrahedron</h3>
+      <p>{m:A(3, -1, 3)}, {m:B(3, -2, 2)}, {m:C(-1, 3, 0)} and {m:D(0, 2, 3)} are the corners of a tetrahedron. Find the height of {m:D} above the plane {m:ABC}.</p>
+      <ol class="steps">
+        <li>{m:vec(AB)=col(0, -1, -1)}, {m:vec(AC)=col(-4, 4, -3)} and {m:vec(AD)=col(-3, 3, 0)}.</li>
+        <li>The entries are {m:(-1)*(-3)-(-1)*4=7}, {m:(-1)*(-4)-0*(-3)=4} and {m:0*4-(-1)*(-4)=-4}, so {m:vec(AB)*vec(AC)=col(7, 4, -4)}, which has length {m:sqrt(49+16+16)=9}.</li>
+        <li>{m:vec(AD)"."(vec(AB)*vec(AC))=(-3)*7+3*4+0*(-4)=-21+12=-9}, so the volume is {m:V=frac(9, 6)=frac(3, 2)}.</li>
+        <li>The floor has area {m:frac(9, 2)}, and {m:frac(3, 2)=frac(1, 3)*frac(9, 2)*h=frac(3, 2)h}, so {m:h=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: corners on the axes</h3>
+      <p>{m:O} is the origin, and {m:A(4, 0, 0)}, {m:B(0, 5, 0)} and {m:C(0, 0, p)} lie on the axes, with {m:p>0}. The tetrahedron {m:OABC} has volume 20. Find {m:p}.</p>
+      <ol class="steps">
+        <li>The entries are {m:5*p-0*0=5p}, {m:0*0-0*p=0} and {m:0*0-5*0=0}, so {m:vec(OB)*vec(OC)=col(5p, 0, 0)}.</li>
+        <li>{m:vec(OA)"."(vec(OB)*vec(OC))=4*5p+0+0=20p}, so the volume is {m:frac(20p, 6)=frac(10p, 3)}.</li>
+        <li>{m:frac(10p, 3)=20} gives {m:p=6}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a volume scale factor</h3>
+      <p>The matrix {m:M=mat(-1, -2, 1; -2, -3, 2; -2, -1, -3)} transforms a tetrahedron of volume 2. Find the volume of its image.</p>
+      <ol class="steps">
+        <li>{m:det M=(-1)*dmat(-3, 2; -1, -3)-(-2)*dmat(-2, 2; -2, -3)+1*dmat(-2, -3; -2, -1)=(-1)*11+2*10+1*(-4)=5}.</li>
+        <li>The columns of {m:M} are the images of the three edges of the unit cube, so the unit cube becomes a box with volume {m:abs(det M)=abs(5)=5}. (The determinant is also the triple product of the rows.) Every volume is multiplied by 5.</li>
+        <li>The image has volume {m:5*2=10}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:A(0, -2, -1)}, {m:B(-1, -2, -2)}, {m:C(2, 4, -2)} and {m:D(1, 4, 3)} are the corners of a tetrahedron. Find the height of {m:D} above the plane {m:ABC}. The edges from {m:A} are {m:vec(AB)=col(-1, 0, -1)}, {m:vec(AC)=col(2, 6, -1)} and {m:vec(AD)=col(1, 6, 4)}, and {m:vec(AB)*vec(AC)=col(6, -3, -6)}.</p>
+      <ol class="steps">
+        <li>The triple product is {m:vec(AD)"."(vec(AB)*vec(AC))=6-18-24}, which is <span class="blank" data-answers="-36">___</span>.</li>
+        <li>The volume is {m:frac(36, 6)}, which is <span class="blank" data-answers="6">___</span>.</li>
+        <li>{m:abs(vec(AB)*vec(AC))=sqrt(36+9+36)=9}, so the area of {m:ABC} is {m:frac(9, 2)}. Then {m:h=frac(3*6, 9/2)=frac(18, 9/2)}, which is <span class="blank" data-answers="4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:V=6} and the area is {m:frac(9, 2)}. From {m:6=frac(1, 3)*frac(9, 2)*h=frac(3, 2)h}, {m:h=4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: putting it together</h2>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">{m:A(3, -2, 0)}, {m:B(-1, 3, 2)}, {m:C(2, 0, 2)} and {m:D(3, 1, 4)} are the corners of a tetrahedron. Find the height of {m:D} above the plane {m:ABC}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(-4, 5, 2)}, {m:vec(AC)=col(-1, 2, 2)} and {m:vec(AD)=col(0, 3, 4)}.</li><li>{m:vec(AB)*vec(AC)=col(6, 6, -3)}, which has length 9.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/9">You left out the 3 when you rearranged the volume as one third of floor times height. The volume is 1 and the floor is {m:frac(9, 2)}, so {m:h=frac(3*1, 9/2)=frac(2, 3)}, not {m:frac(1, 9/2)=frac(2, 9)}.</li>
+        <li data-if="4">You used the triple product 6 as the volume. The volume of the tetrahedron is {m:frac(6, 6)=1}, so {m:h=frac(3*1, 9/2)=frac(2, 3)}, not {m:frac(3*6, 9/2)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AD)"."(vec(AB)*vec(AC))=0+18-12=6}, so {m:V=1}. The floor has area {m:frac(9, 2)}, and {m:1=frac(1, 3)*frac(9, 2)*h=frac(3, 2)h}, so {m:h=frac(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:O} is the origin, and {m:A(5, 0, 0)}, {m:B(0, 6, 0)} and {m:C(0, 0, p)} lie on the axes, with {m:p>0}. The tetrahedron {m:OABC} has volume 15. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>The volume of the tetrahedron is {m:frac(5*6*p, 6)}.</li><li>Solve {m:5p=15}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You left out the {m:frac(1, 6)}, so {m:30p=15} gave {m:p=frac(1, 2)}. The volume is {m:frac(30p, 6)=5p}, so {m:5p=15} and {m:p=3}.</li>
+        <li data-if="3/2">You used {m:frac(1, 3)} in place of {m:frac(1, 6)}, so {m:10p=15} gave {m:p=frac(3, 2)}. A tetrahedron is one sixth of the box, so {m:5p=15} and {m:p=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:V=frac(5*6*p, 6)=5p=15}, so {m:p=3}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A tetrahedron has volume 8, and one face has area 12. Find the height of the opposite corner above that face. Type only the number.</p>
+      <ol class="ladder"><li>Use the volume as one third of floor times height.</li><li>{m:8=frac(1, 3)*12*h=4h}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/3">You left out the {m:frac(1, 3)}, so {m:8=12h} gave {m:h=frac(2, 3)}. A pointed shape has one third of floor times height, so {m:8=4h} and {m:h=2}.</li>
+        <li data-if="4/3">You used {m:frac(1, 2)}, so {m:8=6h} gave {m:h=frac(4, 3)}. A pointed shape has one third of floor times height, so {m:8=4h} and {m:h=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:8=frac(1, 3)*12*h=4h}, so {m:h=2}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A parallelepiped has volume 24, and its floor has area 6. Find its height. Type only the number.</p>
+      <ol class="ladder"><li>Volume is floor times height.</li><li>{m:24=6*h}.</li></ol>
+      <ul class="wrong">
+        <li data-if="144">You multiplied. The volume is the floor times the height, so the height is the volume divided by the floor: {m:frac(24, 6)=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:h=frac(24, 6)=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:V} is the volume of the tetrahedron {m:ABCD}. Which gives the height of {m:D} above the plane {m:ABC}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(6V, abs(vec(AB)*vec(AC)))}</li>
+        <li data-why="This leaves out the half in the area of the triangle. The floor is half of the length of the vector product, so the 3 has to become a 6.">{m:frac(3V, abs(vec(AB)*vec(AC)))}</li>
+        <li data-why="It leaves out the factor 6: the height needs 6V, not V.">{m:frac(V, abs(vec(AB)*vec(AC)))}</li>
+      </ul>
+      <ol class="ladder"><li>The floor has area {m:frac(1, 2)abs(vec(AB)*vec(AC))}.</li><li>The volume is one third of floor times height.</li></ol>
+      <div class="solution"><p>{m:V=frac(1, 3)*frac(1, 2)abs(vec(AB)*vec(AC))*h=frac(1, 6)abs(vec(AB)*vec(AC))h}, so {m:h=frac(6V, abs(vec(AB)*vec(AC)))}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:p}, {m:q} and {m:r} are positive. What is the volume of the tetrahedron with corners {m:O}, {m:A(p, 0, 0)}, {m:B(0, q, 0)} and {m:C(0, 0, r)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(p q r, 6)}</li>
+        <li data-why="This is the volume of the pointed shape on a floor of the whole rectangle p by q, which is not what the three corners make. The floor of this tetrahedron is a triangle, half of that rectangle, which leads to one sixth, not one third.">{m:frac(p q r, 3)}</li>
+        <li data-why="This is the volume of the whole box with edges p, q and r. The tetrahedron fills only one sixth of that box.">{m:p q r}</li>
+      </ul>
+      <ol class="ladder"><li>The three edges from {m:O} are at right angles, so the triple product is {m:p q r}.</li><li>The tetrahedron is one sixth of the box.</li></ol>
+      <div class="solution"><p>{m:vec(OA)"."(vec(OB)*vec(OC))=p q r}, so the volume is {m:frac(p q r, 6)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Prove it</h2>
+    <p>Two facts have been used without proof: that {m:a"."(b*c)} is the 3 by 3 determinant, and that the volume of the box is the size of it. Here is why both are true.</p>
+    <div class="worked">
+      <h3>Worked proof: the triple product is a determinant</h3>
+      <p>Show that {m:a"."(b*c)} equals the determinant with rows {m:a}, {m:b} and {m:c}.</p>
+      <ol class="steps">
+        <li>Write {m:a=col(a_1, a_2, a_3)}, {m:b=col(b_1, b_2, b_3)} and {m:c=col(c_1, c_2, c_3)}. The entries of {m:b*c} are {m:b_2 c_3-b_3 c_2}, {m:b_3 c_1-b_1 c_3} and {m:b_1 c_2-b_2 c_1}.</li>
+        <li>The scalar product with {m:a} is {m:a_1(b_2 c_3-b_3 c_2)+a_2(b_3 c_1-b_1 c_3)+a_3(b_1 c_2-b_2 c_1)}.</li>
+        <li>Now expand the determinant along its top row. It is {m:a_1 dmat(b_2, b_3; c_2, c_3)-a_2 dmat(b_1, b_3; c_1, c_3)+a_3 dmat(b_1, b_2; c_1, c_2)}.</li>
+        <li>The middle term is {m:-a_2(b_1 c_3-b_3 c_1)}, which is {m:a_2(b_3 c_1-b_1 c_3)}. So the two lines have the same three terms, and the triple product is the determinant.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked proof: the volume of the box</h3>
+      <p>Show that the box on {m:a}, {m:b} and {m:c} has volume {m:abs(a"."(b*c))}.</p>
+      <ol class="steps">
+        <li>Take the parallelogram on {m:b} and {m:c} as the floor. Its area is {m:abs(b*c)}.</li>
+        <li>The vector {m:b*c} is at right angles to the floor, so the height of the box is the part of {m:a} along it. If {m:phi} is the angle between {m:a} and {m:b*c}, the height is {m:abs(a)abs(cos phi)}.</li>
+        <li>So the volume is {m:abs(b*c)abs(a)abs(cos phi)=abs(abs(a)abs(b*c)cos phi)}, and {m:abs(a)abs(b*c)cos phi} is the scalar product {m:a"."(b*c)}.</li>
+        <li>The volume is {m:abs(a"."(b*c))}. The size is taken because {m:cos phi} is negative when {m:a} points below the floor.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:a"."(b*c)=c"."(a*b)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:a"."(b*c)} as a determinant with rows {m:a}, {m:b} and {m:c}.</li><li>The rows {m:c}, {m:a}, {m:b} can be reached from {m:a}, {m:b}, {m:c} by swapping two rows twice.</li></ol>
+      <div class="solution"><p>{m:a"."(b*c)} is the determinant with rows {m:a}, {m:b}, {m:c}, and {m:c"."(a*b)} is the determinant with rows {m:c}, {m:a}, {m:b}. Swap the first and last rows of the first one to get {m:c}, {m:b}, {m:a}, and then swap the last two to get {m:c}, {m:a}, {m:b}. Each swap changes the sign of a determinant, and two changes of sign cancel, so the two determinants are equal.</p><ul class="markscheme"><li><b>B1</b> for writing both products as determinants with the vectors as rows</li><li><b>M1</b> for turning one order of rows into the other with swaps of two rows</li><li><b>A1</b> for two swaps, so two changes of sign, so the same value</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The vector {m:a} satisfies {m:a=lambda b+mu c} for numbers {m:lambda} and {m:mu}. Show that {m:a"."(b*c)=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:lambda b+mu c} in place of {m:a}, and split the scalar product in two.</li><li>The vector {m:b*c} is perpendicular to both {m:b} and {m:c}.</li></ol>
+      <div class="solution"><p>{m:a"."(b*c)=(lambda b+mu c)"."(b*c)=lambda b"."(b*c)+mu c"."(b*c)}. The vector {m:b*c} is perpendicular to {m:b} and to {m:c}, so {m:b"."(b*c)=0} and {m:c"."(b*c)=0}. So the whole expression is {m:lambda*0+mu*0=0}.</p><ul class="markscheme"><li><b>M1</b> for substituting {m:a=lambda b+mu c} and splitting into two scalar products</li><li><b>B1</b> for {m:b"."(b*c)=0} and {m:c"."(b*c)=0}, because {m:b*c} is perpendicular to both</li><li><b>A1</b> for the conclusion that the result is 0</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] The box on {m:a}, {m:b} and {m:c} has volume {m:V}. Show that the tetrahedron {m:OABC}, with {m:vec(OA)=a}, {m:vec(OB)=b} and {m:vec(OC)=c}, has volume {m:frac(V, 6)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The triangle {m:OBC} is half of the parallelogram on {m:b} and {m:c}.</li><li>A pointed shape is one third of floor times height.</li></ol>
+      <div class="solution"><p>The floor {m:OBC} is half of the parallelogram on {m:b} and {m:c}, so its area is {m:frac(1, 2)abs(b*c)}. The height of {m:A} above the floor is the height {m:h} of the box, and {m:V=abs(b*c)h}. The tetrahedron has volume {m:frac(1, 3)*frac(1, 2)abs(b*c)*h=frac(1, 6)abs(b*c)h=frac(V, 6)}.</p><ul class="markscheme"><li><b>B1</b> for the area of the floor as half of {m:abs(b*c)}, and {m:V=abs(b*c)h}</li><li><b>M1</b> for the volume of the tetrahedron as {m:frac(1, 3)} of floor times height</li><li><b>A1</b> for {m:frac(1, 3)*frac(1, 2)=frac(1, 6)}, so the volume is {m:frac(V, 6)}</li></ul></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] A line has direction ratios {m:x}, {m:y} and {m:z}, and direction cosines {m:l}, {m:m} and {m:n}. Show that {m:l^2+m^2+n^2=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:r} be the length of the vector {m:col(x, y, z)}.</li><li>Each direction cosine is one entry divided by {m:r}.</li></ol>
+      <div class="solution"><p>Let {m:r=sqrt(x^2+y^2+z^2)}. The direction cosines are {m:l=frac(x, r)}, {m:m=frac(y, r)} and {m:n=frac(z, r)}. So {m:l^2+m^2+n^2=frac(x^2+y^2+z^2, r^2)=frac(r^2, r^2)=1}.</p><ul class="markscheme"><li><b>B1</b> for {m:r=sqrt(x^2+y^2+z^2)}</li><li><b>M1</b> for {m:l=frac(x, r)}, {m:m=frac(y, r)} and {m:n=frac(z, r)}, and squaring and adding</li><li><b>A1</b> for {m:frac(x^2+y^2+z^2, r^2)=1}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the volume back to the vectors</h2>
+    <p>So far you started with three vectors and found a volume. You can go the other way: you know the volume, and an entry of one vector is missing. The tool is the same, read in reverse. Taking the size of the triple product makes two answers, because a triple product of {m:V} or of {m:-V} both give the volume {m:V}.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From three vectors to the volume: {m:a=col(4, 0, 0)}, {m:b=col(0, 5, 0)} and {m:c=col(0, 0, 2)} give {m:b*c=col(10, 0, 0)} and {m:a"."(b*c)=40}. The volume is 40.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a volume of 40: many different sets of three vectors give it, so the volume cannot tell you the vectors. But if two vectors and two entries of the third are known, the missing entry is fixed, apart from the sign of the triple product, which gives up to two values.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing entry from a volume</h3>
+      <p>{m:a=col(-2, -1, k)}, {m:b=col(-3, -1, -1)} and {m:c=col(-3, 1, -2)} make a box of volume 9. Find the possible values of {m:k}.</p>
+      <ol class="steps">
+        <li>The entries are {m:(-1)*(-2)-(-1)*1=3}, {m:(-1)*(-3)-(-3)*(-2)=-3} and {m:(-3)*1-(-1)*(-3)=-6}, so {m:b*c=col(3, -3, -6)}.</li>
+        <li>{m:a"."(b*c)=(-2)*3+(-1)*(-3)+k*(-6)=-3-6k}.</li>
+        <li>The volume is 9, so {m:-3-6k=9} or {m:-3-6k=-9}.</li>
+        <li>The first gives {m:-6k=12}, so {m:k=-2}. The second gives {m:-6k=-6}, so {m:k=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing entry, using a different order</h3>
+      <p>{m:a=col(-2, 1, 0)}, {m:b=col(-2, -2, 1)} and {m:c=col(x, 4, -1)} make a box of volume 7, with {m:x>0}. Find {m:x}.</p>
+      <ol class="steps">
+        <li>It is easier to take the unknown last: {m:a"."(b*c)=c"."(a*b)}, because the order of the three vectors can be moved round in a circle.</li>
+        <li>The entries are {m:1*1-0*(-2)=1}, {m:0*(-2)-(-2)*1=2} and {m:(-2)*(-2)-1*(-2)=6}, so {m:a*b=col(1, 2, 6)}.</li>
+        <li>{m:c"."(a*b)=x*1+4*2+(-1)*6=x+2}.</li>
+        <li>{m:x+2=7} gives {m:x=5}, and {m:x+2=-7} gives {m:x=-9}. Since {m:x>0}, {m:x=5}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a direction cosine from the other two</h3>
+      <p>A line has {m:l=frac(3, 13)} and {m:m=frac(4, 13)}, and the angle with the z-axis is acute. Find {m:n}, and direction ratios.</p>
+      <ol class="steps">
+        <li>{m:n^2=1-l^2-m^2=1-frac(9, 169)-frac(16, 169)=frac(144, 169)}.</li>
+        <li>The angle is acute, so {m:n} is positive and {m:n=frac(12, 13)}.</li>
+        <li>Multiplying all three by 13 gives direction ratios {m:3:4:12}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:a=col(3, -4, k)}, {m:b=col(-1, 3, 4)} and {m:c=col(0, -1, -3)} make a box of volume 11. Find {m:k}, given that {m:k>0}. Type only the number.</p>
+      <ol class="ladder"><li>{m:b*c=col(-5, -3, 1)}.</li><li>{m:a"."(b*c)=3*(-5)+(-4)*(-3)+k*1=k-3}. The volume is the size of this.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You took 3 from 11. The equation is {m:k-3=11}, so you add 3 to both sides: {m:k=14}.</li>
+        <li data-if="-8">You used {m:k-3=-11}, which gives {m:k=-8}. The question says {m:k>0}, so the answer is from {m:k-3=11}, which is {m:k=14}.</li>
+      </ul>
+      <div class="solution"><p>{m:a"."(b*c)=-15+12+k=k-3}. The volume is 11, so {m:k-3=11} or {m:k-3=-11}, which give {m:k=14} or {m:k=-8}. Since {m:k>0}, {m:k=14}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The tetrahedron {m:ABCD} has {m:A(-2, 2, 1)}, {m:B(3, 4, 2)}, {m:C(2, 4, 1)} and {m:D(-1, 2, k)}, with {m:k>0}, and its volume is 2. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(5, 2, 1)}, {m:vec(AC)=col(4, 2, 0)} and {m:vec(AD)=col(1, 0, k-1)}. Then {m:vec(AB)*vec(AC)=col(-2, 4, 2)}.</li><li>The triple product is {m:-2+0+2(k-1)=2k-4}. It is 6 times the volume.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You set the triple product equal to 2. The volume is one sixth of it, so {m:2k-4=12} and {m:k=8}, not {m:2k-4=2} giving {m:k=3}.</li>
+        <li data-if="4">You used {m:2k+4=12}. The entry {m:k-1} is multiplied by 2 and the other terms add to {m:-2}, so the triple product is {m:2k-4}, and {m:2k-4=12} gives {m:k=8}, not 4.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AD)"."(vec(AB)*vec(AC))=1*(-2)+0*4+(k-1)*2=2k-4}. The volume is {m:frac(abs(2k-4), 6)=2}, so {m:2k-4=12} or {m:2k-4=-12}. These give {m:k=8} and {m:k=-4}. Since {m:k>0}, {m:k=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:a"."(b*c)=12}. What is {m:c"."(b*a)}?</p>
+      <ul class="options">
+        <li data-correct>{m:-12}, because the first and last vectors have swapped</li>
+        <li data-why="Swapping two vectors in a triple product changes its sign. It is the cyclic order a, b, c to b, c, a, or c, a, b, that keeps the value, and c, b, a is not a cyclic order of a, b, c.">{m:12}, because the same three vectors are used</li>
+        <li data-why="A triple product is zero only when the three vectors are in one plane. Nothing in the question says that, and swapping two vectors does not change that.">{m:0}, because the order of the vectors has been changed round</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:c, b, a} a cyclic order of {m:a, b, c}?</li><li>It swaps the first and the last vectors.</li></ol>
+      <div class="solution"><p>{m:c"."(b*a)} is the determinant with rows {m:c}, {m:b}, {m:a}. That is {m:a}, {m:b}, {m:c} with the first and last rows swapped, so the sign changes and the value is {m:-12}.</p></div>
+    </div>
+    <div class="q" data-answers="-108" data-mode="value">
+      <p class="qtext">{m:a"."(b*c)=-18}. Find {m:(2a)"."(b*(3c))}. Type only the number.</p>
+      <ol class="ladder"><li>Doubling {m:a} doubles the triple product, and tripling {m:c} triples it.</li><li>{m:2*3=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="108">You gave the volume, which is the size of the triple product. The question asks for the triple product, which keeps its sign: {m:6*(-18)=-108}.</li>
+        <li data-if="-90">You added the factors, {m:(2+3)*(-18)}. The factors multiply: {m:2*3=6}, so {m:6*(-18)=-108}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2a)"."(b*(3c))=2*3*a"."(b*c)=6*(-18)=-108}.</p></div>
+    </div>
+    <div class="q" data-answers="4 | 6 | -12" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">A vector has length 14 and direction cosines {m:l=frac(2, 7)}, {m:m=frac(3, 7)} and {m:n}, where {m:n} is negative. Find the vector. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:n^2=1-frac(4, 49)-frac(9, 49)=frac(36, 49)}, so {m:n=-frac(6, 7)}.</li><li>Each entry is a direction cosine times 14.</li></ol>
+      <ul class="wrong">
+        <li data-if="4 | 6 | 12">You took {m:n} to be positive. The question says {m:n} is negative, so the bottom entry is {m:-frac(6, 7)*14=-12}.</li>
+        <li data-if="2 | 3 | -6">You multiplied by 7 instead of 14. The length of the vector is 14, so each entry is the direction cosine times 14.</li>
+      </ul>
+      <div class="solution"><p>{m:n=-frac(6, 7)}, and the vector is {m:14col(frac(2, 7), frac(3, 7), -frac(6, 7))=col(4, 6, -12)}. Its length is {m:sqrt(16+36+144)=14}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each of these students has made a mistake. Find it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> the triple product {m:vec(AB)"."(vec(AC)*vec(AD))} is 18, so the tetrahedron {m:ABCD} has volume 18. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The tetrahedron is one sixth of the box on its edges, so its volume is 3</li>
+        <li data-why="A tetrahedron is one sixth of the box, not one half; one half is the triangular prism. One sixth of 18 is 3.">The tetrahedron is half of the box on its three edges, so its volume is 9</li>
+        <li data-why="The triple product is the volume of the box on the three edges, and it needs no further square root. The tetrahedron is one sixth of the box, so 3.">The volume is the square root of 18, because a volume is a size</li>
+      </ul>
+      <ol class="ladder"><li>The triple product is the volume of a parallelepiped.</li><li>The tetrahedron has one sixth of its volume.</li></ol>
+      <div class="solution"><p>{m:abs(18)=18} is the volume of the parallelepiped on {m:vec(AB)}, {m:vec(AC)} and {m:vec(AD)}. The tetrahedron is one sixth of it, so its volume is {m:frac(18, 6)=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chloe says:</b> {m:A(-2, 1, 3)}, {m:B(-5, 0, 1)}, {m:C(-4, 1, 0)} and {m:D(-10, -1, -4)} have {m:vec(AB)*vec(AC)=col(3, -5, -2)}, which is not the zero vector, so the four points are not in one plane. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That tests only three points. The triple product is {m:-24+10+14=0}, so the four points are in one plane</li>
+        <li data-why="The vector product is correct: it is not the zero vector, so A, B and C are not in a line. That says nothing about the fourth point, which is why the triple product is needed.">She has worked out the vector product wrongly, and it should be the zero vector for these points</li>
+        <li data-why="The points can be in one plane, and these are. A vector product that is not zero only shows that A, B and C are not in a line, and it says nothing about D.">She is right, because a vector product that is not zero means not coplanar, so no further check is needed</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:vec(AB)*vec(AC)=0} test?</li><li>Work out {m:vec(AD)=col(-8, -2, -7)}, and take its scalar product with {m:col(3, -5, -2)}.</li></ol>
+      <div class="solution"><p>{m:vec(AB)*vec(AC)} not being zero only means that {m:A}, {m:B} and {m:C} are not in a line. For the fourth point: {m:vec(AD)=col(-8, -2, -7)} and {m:vec(AD)"."col(3, -5, -2)=-24+10+14=0}. The triple product is zero, so the four points are in one plane.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> {m:a=col(-1, 3, -1)}, {m:b=col(3, 4, -2)} and {m:c=col(1, 4, -1)} give {m:a"."(b*c)=-1*4+3*(-1)+(-1)*8=-15}, using the top row expansion. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The middle term needs a minus sign: {m:-1*4-3*(-1)+(-1)*8=-9}</li>
+        <li data-why="The entries of b cross c are 4, 1 and 8, none with its sign changed. Ana's working used 4, -1 and 8: she took the middle 2 by 2 determinant, -1, without its minus sign. That sign in front of the middle term is the problem, not the entries.">The entries of {m:b*c} should be {m:col(4, 1, 8)} with every sign changed</li>
+        <li data-why="The first and last terms, -4 and -8, are right. Only the middle one has the wrong sign, and the answer changes from -15 to -9.">All three terms should have a minus sign</li>
+      </ul>
+      <ol class="ladder"><li>The sign pattern for expanding along the top row is plus, minus, plus.</li><li>The middle entry of {m:b*c} is {m:b_3 c_1-b_1 c_3}.</li></ol>
+      <div class="solution"><p>{m:b*c=col(4, 1, 8)}, so {m:a"."(b*c)=(-1)*4+3*1+(-1)*8=-4+3-8=-9}. Ana took the middle entry as {m:-1}, which is the 2 by 2 determinant before its minus sign is applied.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a line has direction ratios {m:1:2:2}, so its length is {m:sqrt(1+2+2)=sqrt(5)}, and {m:l=frac(1, sqrt(5))}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The squares are added first: {m:sqrt(1+4+4)=3}, so {m:l=frac(1, 3)}</li>
+        <li data-why="The direction cosine is the entry divided by the length of the vector, which is right for the 1. The mistake is in the length itself, not in the idea of dividing.">A direction cosine is the entry itself, with no division, so {m:l=1}</li>
+        <li data-why="The length is worked out with the squares of the entries, 1, 4 and 4, which add to 9. Adding 1, 2 and 2 does not give a length.">The length is {m:sqrt(5)} but {m:l} should be {m:frac(sqrt(5), 5)}</li>
+      </ul>
+      <ol class="ladder"><li>The length of {m:col(x, y, z)} is {m:sqrt(x^2+y^2+z^2)}.</li><li>Square each of 1, 2 and 2.</li></ol>
+      <div class="solution"><p>The length is {m:sqrt(1^2+2^2+2^2)=sqrt(9)=3}, so {m:l=frac(1, 3)}, {m:m=frac(2, 3)} and {m:n=frac(2, 3)}. Check: {m:frac(1, 9)+frac(4, 9)+frac(4, 9)=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:a=col(1, 3, 3)}, {m:b=col(-3, 1, 0)} and {m:c=col(5, -1, 2)}. Find {m:a"."(b*c)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:b*c=col(2, 6, -2)}.</li><li>The scalar product with {m:a} is {m:1*2+3*6+3*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-22">You used the wrong sign for the middle term, {m:2-18-6=-22}. The middle entry of {m:b*c} is {m:+6}, and it is added: {m:2+18-6=14}.</li>
+        <li data-if="-14">You worked out {m:b"."(a*c)}, which swaps two of the vectors and changes the sign. The order in the question gives {m:+14}.</li>
+      </ul>
+      <div class="solution"><p>The entries are {m:1*2-0*(-1)=2}, {m:0*5-(-3)*2=6} and {m:(-3)*(-1)-1*5=-2}, so {m:b*c=col(2, 6, -2)}. Then {m:a"."(b*c)=2+18-6=14}.</p></div>
+    </div>
+    <div class="q" data-answers="11/6" data-mode="value">
+      <p class="qtext">The tetrahedron {m:ABCD} has {m:A(4, 3, -1)}, {m:B(4, -1, 0)}, {m:C(2, 0, -2)} and {m:D(3, -2, -2)}. Find its volume. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(0, -4, 1)}, {m:vec(AC)=col(-2, -3, -1)} and {m:vec(AD)=col(-1, -5, -1)}.</li><li>{m:vec(AB)*vec(AC)=col(7, -2, -8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You gave the triple product, 11. The tetrahedron is one sixth of the box, so its volume is {m:frac(11, 6)}.</li>
+        <li data-if="11/3">You used one third. A tetrahedron is one sixth of the box on its three edges: {m:frac(11, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AD)"."(vec(AB)*vec(AC))=(-1)*7+(-5)*(-2)+(-1)*(-8)=-7+10+8=11}. The volume is {m:frac(11, 6)}.</p></div>
+    </div>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">{m:A(-2, 0, 3)}, {m:B(-1, 3, -2)}, {m:C(-1, 2, -1)} and {m:D(3, p, 1)} lie in one plane. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(1, 3, -5)}, {m:vec(AC)=col(1, 2, -4)} and {m:vec(AD)=col(5, p, -2)}.</li><li>{m:vec(AB)*vec(AC)=col(-2, -1, -1)}. Set the triple product equal to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You lost a sign: {m:-10-p+2=0} gives {m:p=-8}, not 8.</li>
+        <li data-if="-12">You took the bottom entry of {m:vec(AD)} to be {m:+2}. It is {m:1-3=-2}, so the equation is {m:-10-p+2=0}, not {m:-10-p-2=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AD)"."(vec(AB)*vec(AC))=5*(-2)+p*(-1)+(-2)*(-1)=-8-p=0}, so {m:p=-8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is true for any three vectors {m:a}, {m:b} and {m:c}?</p>
+      <ul class="options">
+        <li data-correct>{m:a"."(b*c)=c"."(a*b)}</li>
+        <li data-why="Swapping b and c changes the sign of the vector product, so the two sides have opposite signs. They are equal only when the triple product is zero.">{m:a"."(b*c)=a"."(c*b)}</li>
+        <li data-why="Swapping a and b changes the sign of the triple product, so the two sides are opposite. They are equal only when the vectors are coplanar.">{m:a"."(b*c)=b"."(a*c)}</li>
+      </ul>
+      <ol class="ladder"><li>Moving the three vectors round in a circle keeps the value.</li><li>Swapping any two changes the sign.</li></ol>
+      <div class="solution"><p>The order {m:c, a, b} is {m:a, b, c} moved round in a circle, so the value is the same. The other two statements swap two vectors, which changes the sign.</p></div>
+    </div>
+    <div class="q" data-answers="48.2" data-mode="value">
+      <p class="qtext">The line from {m:A(0, 3, 3)} to {m:B(6, 9, 6)} makes an angle {m:beta} with the y-axis. Find {m:beta} in degrees to 1 decimal place.</p>
+      <ol class="ladder"><li>{m:vec(AB)=col(6, 6, 3)}, which has length {m:sqrt(36+36+9)=9}.</li><li>{m:cos beta=frac(6, 9)=frac(2, 3)}. Keep the fraction exact on the calculator.</li></ol>
+      <ul class="wrong">
+        <li data-if="70.5">You used the bottom entry, 3, which is for the z-axis. The y-axis uses the middle entry 6, so {m:cos beta=frac(6, 9)} and {m:beta=48.2deg}.</li>
+        <li data-if="0.8">Your calculator was in radians. {m:cos^(-1)(frac(2, 3))=0.841} radians, which is 0.8 to 1 decimal place. Switch it to degrees: the answer is 48.2.</li>
+      </ul>
+      <div class="solution"><p>{m:cos beta=frac(6, 9)=frac(2, 3)}, so {m:beta=cos^(-1)(frac(2, 3))=48.2deg} to 1 decimal place.</p></div>
+    </div>
+    <div class="q" data-answers="52" data-mode="value">
+      <p class="qtext">The matrix {m:M=mat(2, 0, 1; 1, 3, 0; 0, 1, 2)} transforms a solid of volume 4. Find the volume of its image. Type only the number.</p>
+      <ol class="ladder"><li>The volume is multiplied by the size of {m:det M}.</li><li>{m:det M=2*dmat(3, 0; 1, 2)-0*dmat(1, 0; 0, 2)+1*dmat(1, 3; 0, 1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You gave the determinant, which is the scale factor. The image has volume {m:13*4=52}.</li>
+        <li data-if="17">You added the 4 to the determinant. A scale factor multiplies: {m:13*4=52}.</li>
+      </ul>
+      <div class="solution"><p>{m:det M=2*6-0+1*1=13}. The image has volume {m:13*4=52}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. For a written answer, open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Do the working by hand, as an exam question that says &ldquo;without using a calculator&rdquo; would need.</p>
+
+    <h3>Question 1 (10 marks)</h3>
+    <p>The tetrahedron {m:ABCD} has corners {m:A(4, 3, 4)}, {m:B(4, 0, 3)}, {m:C(2, 0, 4)} and {m:D(2, 4, 3)}. The picture is not to scale along the x-axis, so work from the coordinates.</p>
+    <figure class="qfig-lg">{fig:vector-product-applications-exam}</figure>
+
+    <div class="q" data-answers="0 | -3 | -1" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find {m:vec(AB)}. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:4-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0 | 3 | 1">You worked out {m:A} minus {m:B}, which is {m:vec(BA)}. Take the start point away from the end point: {m:vec(AB)=b-a}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(4, 0, 3)-col(4, 3, 4)=col(0, -3, -1)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(0, -3, -1)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-3 | 2 | -6" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The vector {m:vec(AC)=col(-2, -3, 0)}. Find {m:vec(AB)*vec(AC)}. Type it in the grid.</p>
+      <ol class="ladder"><li>The top entry is {m:(-3)*0-(-1)*(-3)}.</li><li>The middle entry is {m:(-1)*(-2)-0*0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3 | -2 | 6">You worked out {m:vec(AC)*vec(AB)}, the other way round. The question asks for {m:vec(AB)*vec(AC)}.</li>
+        <li data-if="-3 | -2 | -6">You lost the sign of the middle entry. It is {m:(-1)*(-2)-0*0=2}.</li>
+      </ul>
+      <div class="solution"><p>The entries are {m:(-3)*0-(-1)*(-3)=-3}, {m:(-1)*(-2)-0*0=2} and {m:0*(-3)-(-3)*(-2)=-6}, so {m:vec(AB)*vec(AC)=col(-3, 2, -6)}.</p><ul class="markscheme"><li><b>M1</b> for using {m:a_2 b_3-a_3 b_2}, {m:a_3 b_1-a_1 b_3} and {m:a_1 b_2-a_2 b_1} with {m:vec(AB)} and {m:vec(AC)}</li><li><b>A1</b> for {m:col(-3, 2, -6)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="7/3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The vector {m:vec(AD)=col(-2, 1, -1)}. Find the volume of the tetrahedron {m:ABCD}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Take the scalar product of {m:vec(AD)} with {m:col(-3, 2, -6)}.</li><li>{m:(-2)*(-3)+1*2+(-1)*(-6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">You gave the triple product, 14, which is the volume of the box. The tetrahedron is one sixth of it: {m:frac(14, 6)=frac(7, 3)}.</li>
+        <li data-if="14/3">You used one third. A tetrahedron is one sixth of the box on its three edges, so the volume is {m:frac(14, 6)=frac(7, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AD)"."(vec(AB)*vec(AC))=(-2)*(-3)+1*2+(-1)*(-6)=6+2+6=14}. The volume is {m:frac(14, 6)=frac(7, 3)}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of {m:vec(AD)} with {m:col(-3, 2, -6)}, giving 14</li><li><b>A1</b> for the volume {m:frac(7, 3)}, after dividing by 6</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the height of {m:D} above the plane {m:ABC}. Type only the number.</p>
+      <ol class="ladder"><li>The area of the triangle {m:ABC} is half of the length of {m:vec(AB)*vec(AC)}.</li><li>{m:abs(col(-3, 2, -6))=sqrt(9+4+36)=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You used the area of the parallelogram, 7, as the floor. The triangle is half of it, {m:frac(7, 2)}, so {m:h=frac(3*frac(7, 3), frac(7, 2))=2}.</li>
+        <li data-if="2/3">You left out the 3 when you rearranged the volume as one third of floor times height. Dividing the volume by the floor gives {m:frac(7, 3)*frac(2, 7)=frac(2, 3)}, but the height is 3 times that, which is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:abs(vec(AB)*vec(AC))=sqrt(9+4+36)=7}, so the area of {m:ABC} is {m:frac(7, 2)}. Then {m:frac(7, 3)=frac(1, 3)*frac(7, 2)*h=frac(7, 6)h}, so {m:h=2}.</p><ul class="markscheme"><li><b>B1</b> for the area of triangle {m:ABC} as {m:frac(7, 2)}</li><li><b>M1</b> for the volume as one third of the floor area times the height, with the volume from part (c)</li><li><b>A1</b> for {m:h=2}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(e)</b> [2 marks] The point {m:E(p, 3, 2)} lies in the plane {m:ABC}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:vec(AE)=col(p-4, 0, -2)}. The triple product of {m:vec(AE)} with {m:vec(AB)} and {m:vec(AC)} must be 0.</li><li>{m:vec(AE)"."col(-3, 2, -6)=-3(p-4)+0+12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took the top entry of {m:vec(AE)} to be {m:p}. It is {m:p-4}, so the equation is {m:-3(p-4)+12=0}, which gives {m:p=8}, not {m:-3p+12=0} giving 4.</li>
+        <li data-if="0">You took the bottom entry of {m:vec(AE)} to be {m:+2}. It is {m:2-4=-2}, so the equation is {m:24-3p=0}, which gives {m:p=8}, not {m:-3p+12-12=0} giving 0.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AE)"."(vec(AB)*vec(AC))=(p-4)*(-3)+0*2+(-2)*(-6)=24-3p=0}, so {m:p=8}.</p><ul class="markscheme"><li><b>M1</b> for {m:vec(AE)=col(p-4, 0, -2)} and setting the scalar product with {m:col(-3, 2, -6)} to 0</li><li><b>A1</b> for {m:p=8}</li></ul></div>
+    </div>
+
+    <h3>Question 2 (10 marks) <span class="chip">Edexcel</span></h3>
+    <p>The line {m:L} passes through {m:A(-2, -3, 2)} and {m:B(4, -5, 11)}.</p>
+
+    <div class="q" data-answers="6 | -2 | 9" data-mode="matrix" data-rows="3" data-cols="1" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find direction ratios for {m:L}, as the vector {m:vec(AB)}. Type them in the grid.</p>
+      <ol class="ladder"><li>{m:vec(AB)} is the position vector of {m:B} minus the position vector of {m:A}.</li><li>The top entry is {m:4-(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6 | 2 | -9">You worked out {m:A} minus {m:B}, which is {m:vec(BA)}. Take the start point away from the end point.</li>
+      </ul>
+      <div class="solution"><p>{m:vec(AB)=col(4, -5, 11)-col(-2, -3, 2)=col(6, -2, 9)}.</p><ul class="markscheme"><li><b>B1</b> for {m:col(6, -2, 9)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-2/11" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the direction cosine {m:m}, for the y-axis, of the direction from {m:A} to {m:B}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The length of {m:col(6, -2, 9)} is {m:sqrt(36+4+81)}.</li><li>The y direction cosine is the middle entry divided by the length.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You gave the direction ratio, which is the entry of the vector. A direction cosine is the entry divided by the length, 11.</li>
+        <li data-if="2/11">You lost the minus sign. The entry is {m:-2}, so {m:m=-frac(2, 11)}.</li>
+      </ul>
+      <div class="solution"><p>The length is {m:sqrt(36+4+81)=sqrt(121)=11}, so {m:m=frac(-2, 11)=-frac(2, 11)}.</p><ul class="markscheme"><li><b>M1</b> for the length {m:sqrt(6^2+(-2)^2+9^2)=11}</li><li><b>A1</b> for {m:m=-frac(2, 11)}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="35.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the angle between the direction from {m:A} to {m:B} and the positive z-axis. Give your answer in degrees to 1 decimal place.</p>
+      <ol class="ladder"><li>The z direction cosine is {m:n=frac(9, 11)}.</li><li>{m:gamma=cos^(-1)(frac(9, 11))}. Keep the fraction exact on the calculator.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">Your calculator was in radians. {m:cos^(-1)(frac(9, 11))=0.613} radians, which is 0.6 to 1 decimal place. Switch it to degrees: the answer is 35.1.</li>
+        <li data-if="54.9">You used {m:sin^(-1)(frac(9, 11))}, which is 54.9. The direction cosine is a cosine, so use {m:cos^(-1)}: {m:gamma=35.1deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos gamma=frac(9, 11)}, so {m:gamma=cos^(-1)(frac(9, 11))=35.1deg} to 1 decimal place.</p><ul class="markscheme"><li><b>M1</b> for {m:cos gamma=frac(9, 11)}</li><li><b>A1</b> for {m:35.1deg}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Show that the direction cosines of {m:L} satisfy {m:l^2+m^2+n^2=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The direction cosines are {m:frac(6, 11)}, {m:-frac(2, 11)} and {m:frac(9, 11)}.</li><li>Square each, and add.</li></ol>
+      <div class="solution"><p>{m:frac(36, 121)+frac(4, 121)+frac(81, 121)=frac(121, 121)=1}.</p><ul class="markscheme"><li><b>M1</b> for the three direction cosines {m:frac(6, 11)}, {m:-frac(2, 11)} and {m:frac(9, 11)}, squared</li><li><b>A1</b> for {m:frac(36+4+81, 121)=1}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(e)</b> [3 marks] A different line makes angles of {m:30deg} with the x-axis and {m:60deg} with the y-axis. Show that it is at right angles to the z-axis. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:cos 30deg=frac(sqrt(3), 2)} and {m:cos 60deg=frac(1, 2)}.</li><li>Use {m:l^2+m^2+n^2=1} to find {m:n^2}.</li></ol>
+      <div class="solution"><p>{m:l^2+m^2=cos^2 30deg+cos^2 60deg=frac(3, 4)+frac(1, 4)=1}. So {m:n^2=1-1=0}, so {m:n=0}, and {m:cos gamma=0} gives {m:gamma=90deg}.</p><ul class="markscheme"><li><b>M1</b> for {m:l^2+m^2+n^2=1} with {m:l=cos 30deg} and {m:m=cos 60deg}</li><li><b>A1</b> for {m:frac(3, 4)+frac(1, 4)=1}, so {m:n^2=0}</li><li><b>A1</b> for {m:cos gamma=0}, so {m:gamma=90deg}</li></ul></div>
+    </div>
+
+    <h3>Question 3 (10 marks)</h3>
+    <p>The vectors {m:a=col(k, -2, -3)}, {m:b=col(4, -2, -1)} and {m:c=col(3, -3, -2)} are three edges of a parallelepiped from one corner.</p>
+
+    <div class="q" data-answers="1 | 5 | -6" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:b*c}. Type it in the grid.</p>
+      <ol class="ladder"><li>The top entry is {m:(-2)*(-2)-(-1)*(-3)}.</li><li>The middle entry is {m:(-1)*3-4*(-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1 | -5 | 6">You worked out {m:c*b}, the other way round. The question asks for {m:b*c}.</li>
+        <li data-if="1 | -5 | -6">You lost the sign of the middle entry. It is {m:(-1)*3-4*(-2)=5}.</li>
+      </ul>
+      <div class="solution"><p>The entries are {m:(-2)*(-2)-(-1)*(-3)=1}, {m:(-1)*3-4*(-2)=5} and {m:4*(-3)-(-2)*3=-6}, so {m:b*c=col(1, 5, -6)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions {m:b_2 c_3-b_3 c_2}, {m:b_3 c_1-b_1 c_3} and {m:b_1 c_2-b_2 c_1}</li><li><b>A1</b> for {m:col(1, 5, -6)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Show that {m:a"."(b*c)=k+8}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:b*c=col(1, 5, -6)} from part (a).</li><li>The scalar product with {m:col(k, -2, -3)} is {m:k*1+(-2)*5+(-3)*(-6)}.</li></ol>
+      <div class="solution"><p>{m:a"."(b*c)=k*1+(-2)*5+(-3)*(-6)=k-10+18=k+8}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of {m:col(k, -2, -3)} with {m:col(1, 5, -6)}</li><li><b>A1</b> for {m:k-10+18=k+8}, with the working shown</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="4, -20;-20, 4;4 or -20;-20 or 4;4 and -20;-20 and 4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The parallelepiped has volume 12. Find the possible values of {m:k}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>The volume is the size of {m:k+8}.</li><li>{m:k+8=12} or {m:k+8=-12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You found only {m:k+8=12}. The volume is the size of the triple product, so {m:k+8=-12} works too, and it gives {m:k=-20}.</li>
+        <li data-if="-20">You found only {m:k+8=-12}. The volume is the size of the triple product, so {m:k+8=12} works too, and it gives {m:k=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:k+8=12} gives {m:k=4}, and {m:k+8=-12} gives {m:k=-20}.</p><ul class="markscheme"><li><b>M1</b> for {m:abs(k+8)=12}, or both {m:k+8=12} and {m:k+8=-12}</li><li><b>A1</b> for {m:k=4} and {m:k=-20}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Given that {m:k=4}, find the volume of the tetrahedron that has {m:a}, {m:b} and {m:c} as three of its edges from one corner. Type only the number.</p>
+      <ol class="ladder"><li>With {m:k=4}, the triple product is {m:4+8=12}.</li><li>The tetrahedron is one sixth of the box.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You gave the volume of the box. The tetrahedron is one sixth of it: {m:frac(12, 6)=2}.</li>
+        <li data-if="4">You used one third. A tetrahedron is one sixth of the box on its three edges: {m:frac(12, 6)=2}.</li>
+      </ul>
+      <div class="solution"><p>The triple product is {m:4+8=12}, so the volume of the tetrahedron is {m:frac(12, 6)=2}.</p><ul class="markscheme"><li><b>M1</b> for dividing the volume of the box, 12, by 6</li><li><b>A1</b> for 2</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(e)</b> [2 marks] Find the value of {m:k} for which {m:a}, {m:b} and {m:c} are coplanar. Type only the number.</p>
+      <ol class="ladder"><li>Coplanar means the triple product is 0.</li><li>{m:k+8=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You lost a sign. {m:k+8=0} gives {m:k=-8}, not 8.</li>
+        <li data-if="28">You made the last term of the triple product {m:-18}. It is {m:(-3)*(-6)=+18}, so the triple product is {m:k+8}, not {m:k-28}.</li>
+      </ul>
+      <div class="solution"><p>Coplanar vectors have {m:a"."(b*c)=0}, so {m:k+8=0} and {m:k=-8}.</p><ul class="markscheme"><li><b>M1</b> for setting the triple product {m:k+8} equal to 0</li><li><b>A1</b> for {m:k=-8}</li></ul></div>
+    </div>
+
+    <h3>Question 4 (10 marks)</h3>
+    <p>The matrix {m:M=mat(1, 1, -3; 1, -2, 0; 4, -3, k)}, where {m:k} is a number. The three rows of {m:M} are the vectors {m:r_1=col(1, 1, -3)}, {m:r_2=col(1, -2, 0)} and {m:r_3=col(4, -3, k)}.</p>
+
+    <div class="q" data-answers="-21" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:det M} when {m:k=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:det M} is the triple product {m:r_3"."(r_1*r_2)}.</li><li>{m:r_1*r_2=col(-6, -3, -3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">You gave the size of the determinant. The question asks for {m:det M}, which keeps its sign: {m:-24+9-6=-21}.</li>
+        <li data-if="-9">You lost the sign of the last term. It is {m:2*(-3)=-6}, so {m:-24+9-6=-21}, not {m:-24+9+6=-9}.</li>
+      </ul>
+      <div class="solution"><p>{m:r_3"."(r_1*r_2)=4*(-6)+(-3)*(-3)+2*(-3)=-24+9-6=-21}.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of {m:col(4, -3, 2)} with {m:r_1*r_2=col(-6, -3, -3)}</li><li><b>A1</b> for {m:-21}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="84" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] With {m:k=2}, {m:M} transforms a solid of volume 4. Find the volume of its image. Type only the number.</p>
+      <ol class="ladder"><li>The volume is multiplied by the size of the determinant.</li><li>{m:abs(-21)=21}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-84">A volume cannot be negative. The scale factor is the size of the determinant, {m:abs(-21)=21}, so the volume is {m:21*4=84}.</li>
+        <li data-if="21">You gave the scale factor. The image has volume {m:21*4=84}.</li>
+      </ul>
+      <div class="solution"><p>The scale factor is {m:abs(-21)=21}, so the image has volume {m:21*4=84}.</p><ul class="markscheme"><li><b>M1</b> for the scale factor {m:abs(det M)=21}</li><li><b>A1</b> for {m:21*4=84}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the value of {m:k} for which {m:M} is singular, so that the image of a solid is flat. Type only the number.</p>
+      <ol class="ladder"><li>Singular means {m:det M=0}.</li><li>{m:det M=-24+9-3k=-15-3k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You lost a sign. {m:-15-3k=0} gives {m:-3k=15}, so {m:k=-5}.</li>
+        <li data-if="-15">You gave the constant term. {m:-15-3k=0} means {m:-3k=15}, so divide by {m:-3} to get {m:k=-5}, not {m:k=-15}.</li>
+      </ul>
+      <div class="solution"><p>{m:det M=r_3"."(r_1*r_2)=4*(-6)+(-3)*(-3)+k*(-3)=-15-3k}. Setting it to 0 gives {m:-3k=15}, so {m:k=-5}.</p><ul class="markscheme"><li><b>M1</b> for {m:det M=-15-3k}, set equal to 0</li><li><b>A1</b> for {m:k=-5}</li></ul></div>
+    </div>
+
+    <div class="q" data-answers="-6 | -3 | -3" data-mode="matrix" data-rows="3" data-cols="1" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find {m:r_1*r_2}. Type it in the grid.</p>
+      <ol class="ladder"><li>The top entry is {m:1*0-(-3)*(-2)}.</li><li>The middle entry is {m:(-3)*1-1*0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6 | 3 | 3">You worked out {m:r_2*r_1}, the other way round. The question asks for {m:r_1*r_2}.</li>
+        <li data-if="-6 | 3 | -3">You lost the sign of the middle entry. It is {m:(-3)*1-1*0=-3}.</li>
+      </ul>
+      <div class="solution"><p>The entries are {m:1*0-(-3)*(-2)=-6}, {m:(-3)*1-1*0=-3} and {m:1*(-2)-1*1=-3}, so {m:r_1*r_2=col(-6, -3, -3)}.</p><ul class="markscheme"><li><b>M1</b> for using the three expressions with {m:r_1} first</li><li><b>A1</b> for {m:col(-6, -3, -3)}</li></ul></div>
+    </div>
+
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(e)</b> [2 marks] Show that when {m:k=-5} the three rows of {m:M} are coplanar. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Coplanar vectors have a triple product of 0.</li><li>With {m:k=-5}, {m:r_3=col(4, -3, -5)}.</li></ol>
+      <div class="solution"><p>{m:r_3"."(r_1*r_2)=col(4, -3, -5)"."col(-6, -3, -3)=-24+9+15=0}. The triple product is 0, so the rows are coplanar.</p><ul class="markscheme"><li><b>M1</b> for the scalar product of {m:col(4, -3, -5)} with {m:col(-6, -3, -3)}</li><li><b>A1</b> for {m:-24+9+15=0}, with a conclusion that the rows are coplanar</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the triple product is a volume.</b> The size of {m:b*c} is the area of the floor, and the vector {m:b*c} is at right angles to the floor. The scalar product of {m:a} with it is the height of {m:a} above the floor, times the area. So {m:a"."(b*c)} is the area times the height, which is the volume.</li>
+      <li><b>Why the sign can be negative.</b> If {m:a} points below the floor, the height measured along {m:b*c} is negative. The box is the same box, so the volume is the size of the triple product.</li>
+      <li><b>Why a tetrahedron is one sixth.</b> A prism on a triangle is half of the box, and a pointed shape on the same floor is one third of the prism. So {m:frac(1, 2)*frac(1, 3)=frac(1, 6)}.</li>
+      <li><b>Why zero means flat.</b> If the three vectors lie in one plane, the floor and the height line up in that plane, and {m:b*c} is at right angles to the plane. Then {m:a} is at right angles to {m:b*c}, and the scalar product is 0.</li>
+      <li><b>Why the direction cosines have squares adding to 1.</b> They are the entries of a vector of length 1, and the length is the square root of the sum of the squares.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting that the volume is the <em>size</em> of the triple product, so that {m:abs(k+8)=12} gives two values of {m:k}.</li>
+      <li>Giving the triple product as the volume of a tetrahedron, without dividing by 6.</li>
+      <li>Using {m:frac(1, 3)} or {m:frac(1, 2)} for the tetrahedron, in place of {m:frac(1, 6)}.</li>
+      <li>Swapping two vectors in the triple product without noticing that the sign changes. Moving all three round in a circle keeps the value.</li>
+      <li>Taking {m:vec(AB)*vec(AC)=0} as the test for four points. It tests three points in a line. Four points in a plane need the triple product.</li>
+      <li>Giving the sign of the middle term wrongly when expanding the determinant.</li>
+      <li>Using the position vectors of the points, in place of the edges {m:vec(AB)}, {m:vec(AC)} and {m:vec(AD)}, when the tetrahedron does not start at the origin.</li>
+      <li>Giving a direction cosine as the entry of the vector, without dividing by the length.</li>
+      <li>Using {m:sin^(-1)} for an angle with an axis. The direction cosine is a cosine.</li>
+      <li>Working with the calculator in radians. Check the mode.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="vector-product-applications">
+      <li><label><input type="checkbox"> work out {m:a"."(b*c)} as a determinant, and know what happens to it when two vectors are swapped or the vectors are moved round in a circle</label></li>
+      <li><label><input type="checkbox"> find the volume of a parallelepiped, and of a tetrahedron from four points, and use them to find a missing number</label></li>
+      <li><label><input type="checkbox"> test whether vectors or points are coplanar, and whether points are collinear, and find an unknown that makes them so</label></li>
+      <li><label><input type="checkbox"> find the height of a corner of a tetrahedron above the opposite face</label></li>
+      <li><label><input type="checkbox"> find the direction cosines of a line, and the angles it makes with the axes (if your course asks for them)</label></li>
+      <li><label><input type="checkbox"> use the determinant of a 3 by 3 matrix as a volume scale factor</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
