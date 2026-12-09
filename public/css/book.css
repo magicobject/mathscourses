@@ -179,7 +179,15 @@
 .q-correct .sym-row{display:none !important;}
 .sym-btn{font:inherit;font-weight:700;min-width:44px;min-height:44px;border:2px solid var(--navy-mid);border-radius:10px;background:var(--white);color:var(--navy);cursor:pointer;}
 .sym-btn:hover{background:var(--paper-dim);}
-.duck-typed summary{cursor:pointer;color:var(--navy);font-weight:700;min-height:44px;display:flex;align-items:center;}
+/* "Type it here" looks like a drop-down: a bordered box with a chevron that turns when it opens. Same colours as the
+   Reading options pill: navy on white 15.59:1; KS3 dark (#e6e9ff on #1a1f2b) 13.70:1; KS2 dark uses the same swapped tokens. */
+.duck-typed summary{cursor:pointer;color:var(--navy);font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 14px;border:2px solid var(--navy);border-radius:8px;background:var(--white);list-style:none;}
+.duck-typed summary::-webkit-details-marker{display:none;}
+.duck-typed summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s;}
+.duck-typed[open] summary::after{transform:translateY(2px) rotate(-135deg);}
+.duck-typed summary:hover{background:var(--paper);}
+.duck-typed[open] summary{margin-bottom:10px;}
+@media (prefers-reduced-motion:reduce){.duck-typed summary::after{transition:none;}}
 @media (max-width:640px){.q-live:not(.q-correct) .q-form .sym-row{display:flex;visibility:visible;}
 .q-live .q-form{position:sticky;bottom:0;background:var(--paper);padding:8px 0;z-index:5;}}
 .btn-check{background:var(--navy);color:var(--white);border:2px solid var(--navy);border-radius:999px;padding:9px 22px;font-weight:700;}
