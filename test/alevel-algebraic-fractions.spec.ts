@@ -726,7 +726,7 @@ test('the page states the conditions on each general rule exactly, and each rule
   expect((text.match(/the numerator is a number or a multiple of x plus a number/gi) ?? []).length).toBeGreaterThanOrEqual(3);
   // the Extra is labelled, says which specifications do not state it, and is not needed for the lessons
   expect(text).toContain('Extra: when the numerator is as big as the denominator');
-  expect(text).toContain('None of the four specifications this book follows (AQA, Edexcel, OCR and MEI) states this idea. You never need it for the lessons above.');
+  expect(text).toContain('None of the four specifications this course follows (AQA, Edexcel, OCR and MEI) states this idea. You never need it for the lessons above.');
   expect((text.match(/\[Extra\]/g) ?? []).length).toBeGreaterThanOrEqual(3);
 });
 

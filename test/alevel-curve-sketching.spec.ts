@@ -919,7 +919,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   }
   // the wording the review fixed
   expect(SOURCE).toContain('Convex and concave are about the bend, not about whether the curve goes up or down.');
-  expect(SOURCE).toContain('This book uses the shorter words.');
+  expect(SOURCE).toContain('This course uses the shorter words.');
   expect(SOURCE).toContain('Every derivative of a trigonometric function on this page needs radians.');
   expect(SOURCE).toContain('Type it like (x^2+2x)e^(-x).');
   expect(SOURCE).toContain('Type it like 3+sqrt(2).');

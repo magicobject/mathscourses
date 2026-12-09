@@ -21,7 +21,7 @@ export const TEST_START_MS = Date.UTC(2026, 11, 3, 10, 0, 0);
 export const TEST_PAGE_LIST: PageList = new Map([
   [TEST_PAGE_PATH, { path: TEST_PAGE_PATH, title: TEST_PAGE_TITLE, course: 'GCSE' }],
   ['/courses/ks2/y3-addition.html', { path: '/courses/ks2/y3-addition.html', title: 'Adding in your head', course: 'KS2' }],
-  ['/courses/gcse/index.html', { path: '/courses/gcse/index.html', title: 'GCSE Maths Book', course: 'GCSE' }],
+  ['/courses/gcse/index.html', { path: '/courses/gcse/index.html', title: 'GCSE Maths Course', course: 'GCSE' }],
 ]);
 
 export const TEST_SETTINGS: FeedbackSettings = {
