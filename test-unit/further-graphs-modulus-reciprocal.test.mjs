@@ -225,7 +225,7 @@ number('Solve abs(x+4)=2x-1', () => onlySolution((x) => Math.abs(x + 4) - (2 * x
 set('Solve abs(2x-1)<=7', le((x) => Math.abs(2 * x - 1), () => 7), [-3, 4], { 'x<=-3 or x>=4': ge((x) => Math.abs(2 * x - 1), () => 7) });
 set('abs(x-1)>abs(x-5)', gt((x) => Math.abs(x - 1), (x) => Math.abs(x - 5)), [3], { 'x<3': lt((x) => Math.abs(x - 1), (x) => Math.abs(x - 5)) });
 set('Solve 1/(x+1)>1', gt((x) => 1 / (x + 1), () => 1), [-1, 0], { 'x<0': (x) => x < 0 });
-roots('Solve abs(x^2-4x)=x', solutionsOf((x) => Math.abs(x * x - 4 * x) - x), { '0, 5': solutionsOf((x) => (x * x - 4 * x) - x) });
+roots('Solve abs(x^2-6x)=x', solutionsOf((x) => Math.abs(x * x - 6 * x) - x), { '0, 7': solutionsOf((x) => (x * x - 6 * x) - x) });
 set('Use the picture to solve', lt((x) => Math.abs(2 * x - 6), (x) => x), [2, 6], { 'x<2 or x>6': gt((x) => Math.abs(2 * x - 6), (x) => x), 'x>2': (x) => x > 2 });
 number('abs(x-4)=0.5x', () => solutionsOf((x) => Math.abs(x - 4) - 0.5 * x).length, { 1: () => solutionsOf((x) => (x - 4) - 0.5 * x).length });
 // flip it
@@ -241,7 +241,7 @@ asymptote('horizontal asymptote of y=abs((x+1)/(3-x))', () => ({ axis: 'y', valu
 number('least value of y=1/(5-x^2)', () => extremes((x) => 1 / (5 - x * x), -1.9995, 1.9995).min, { 5: () => extremes((x) => 5 - x * x, -2, 2).max, 1: () => 1 / extremes((x) => 5 - x * x, -2, 2).min });
 set('Solve abs(x-2)>=3', ge((x) => Math.abs(x - 2), () => 3), [-1, 5], { '-1<=x<=5': le((x) => Math.abs(x - 2), () => 3) });
 set('Solve 1/(x-2)<1', lt((x) => 1 / (x - 2), () => 1), [2, 3], { 'x>3': (x) => x > 3, '2<x<3': gt((x) => 1 / (x - 2), () => 1) });
-number('f(abs(x))=0', () => solutionsOf((x) => ((y) => y * y - 6 * y + 5)(Math.abs(x))).length, { 2: () => solutionsOf((x) => x * x - 6 * x + 5).length });
+number('f(abs(x))=0', () => solutionsOf((x) => ((y) => y * y - 8 * y + 15)(Math.abs(x))).length, { 2: () => solutionsOf((x) => x * x - 8 * x + 15).length });
 // exam style
 number('greatest value of y on C', () => extremes(absoluteOf(examParabola), -2, 4).max, { '-9': () => extremes(examParabola, -80, 80).min, 1: () => extremes(examParabola, -80, 80).argMin }, 'Exam style');
 roots('Find the three', solutionsOf((x) => Math.abs(examParabola(x)) - (x + 2)), { '-2, 5': solutionsOf((x) => examParabola(x) - (x + 2)) }, 'Exam style');
@@ -294,7 +294,8 @@ mc('Ana says', [
 mc('Ben says', [
   3 * 1.5 - 5 < 0 && Math.abs(1.5 - 1) !== 3 * 1.5 - 5 && Math.abs(2 - 1) === 3 * 2 - 5,
   !(Math.abs(-1 - 1) === -1 + 3),
-  (1 + 5) / 4 !== 1.5,
+  // the claim: x-1=-(3x-5) gives x=2. It is false: it gives 4x=6, so x=1.5
+  nearList(solutionsOf((x) => (x - 1) + (3 * x - 5)), [2]),
 ]);
 const dipOfThree = (x) => (x - 2) ** 2 - 3;
 const reciprocalBetweenAsymptotes = extremes((x) => 1 / dipOfThree(x), 2 - Math.sqrt(3) + 0.0005, 2 + Math.sqrt(3) - 0.0005);
@@ -317,7 +318,7 @@ mc('Eve says', [
 ]);
 mc('Which statement is true for every function', [
   [(x) => x - 1, (x) => 1 / x, (x) => x * x - 9].every((fn) => GRID.every((x) => !finite(fn(x)) || Math.abs(fn(x)) >= 0)),
-  solutionsOf((x) => 1 / (1 / x)).length === 0,
+  [(x) => 1 / (x * x + 4)].every((fn) => verticalAsymptotes(fn).length > 0),
   GRID.every((x) => x - 1 === Math.abs(x) - 1),
 ]);
 
@@ -355,7 +356,7 @@ const WORKED = [
   ['flip it: asymptotes of a reciprocal', () => { const reciprocal = (x) => (3 * x + 3) / (x - 2); const fn = (x) => (x - 2) / (3 * x + 3); return GRID.every((x) => !finite(reciprocal(x)) || !finite(fn(x)) || close(fn(x), 1 / reciprocal(x))) && nearList(verticalAsymptotes(reciprocal), [2]) && nearList(solutionsOf(reciprocal), [-1]) && close(horizontalAsymptote(reciprocal), 3) && close(horizontalAsymptote(fn), 1 / 3, 1e-4) && close(3 * (-1) + 3, 0); }],
   ['prove it: 1/(x^2+4x+7) is at most a third', () => GRID.every((x) => close(x * x + 4 * x + 7, (x + 2) ** 2 + 3) && 1 / (x * x + 4 * x + 7) <= 1 / 3 + 1e-12) && close(extremes((x) => 1 / (x * x + 4 * x + 7), -80, 80).max, 1 / 3, 1e-6)],
   ['prove it: the graphs of f and 1/f meet only where f is 1 or -1', () => [(x) => x * x - 6 * x + 5, (x) => x ** 3 - x, (x) => 2 * x + 1].every((fn) => { const found = solutionsOf((x) => fn(x) - 1 / fn(x)); return found.length >= 1 && found.every((root) => close(Math.abs(fn(root)), 1, 1e-4)); })],
-  ['prove it: the difference of two squares', () => GRID.every((x) => close((2 * x - 1) ** 2 - (x + 3) ** 2, (x - 4) * (3 * x + 2)))],
+  ['prove it: the difference of two squares', () => GRID.every((x) => close((3 * x + 1) ** 2 - (x - 5) ** 2, (2 * x + 6) * (4 * x - 4)) && close((2 * x + 6) * (4 * x - 4), 8 * (x + 3) * (x - 1)) && (Math.abs(3 * x + 1) < Math.abs(x - 5)) === ((x + 3) * (x - 1) < 0)) && sameSet((x) => Math.abs(3 * x + 1) < Math.abs(x - 5), (x) => x > -3 && x < 1, [-3, 1])],
   ['prove it: f(|x|) is symmetrical', () => [(x) => x * x - 6 * x + 5, (x) => x ** 3 + 2 * x, (x) => 3 * x - 1].every((fn) => GRID.every((x) => close(fn(Math.abs(x)), fn(Math.abs(-x))))) && GRID.every((x) => Math.abs(-x) === Math.abs(x))],
   ['exam 1: the quadratic and its two cases', () => GRID.every((x) => close(examParabola(x), (x - 1) ** 2 - 9) && close(examParabola(x) - (x + 2), x * x - 3 * x - 10) && close(-examParabola(x) - (x + 2), -(x * x - x - 6)) && close(x * x - 3 * x - 10, (x - 5) * (x + 2)) && close(x * x - x - 6, (x - 3) * (x + 2))) && nearList(signChanges(examParabola), [-2, 4]) && close(extremes(examParabola, -80, 80).min, -9) && close(extremes(examParabola, -80, 80).argMin, 1) && close(4 + 48, 52) && close(4 + 16, 20) && 52 > 0 && 20 > 0 && GRID.every((x) => close(examParabola(x) - 4, x * x - 2 * x - 12) && close(-examParabola(x) - 4, -(x * x - 2 * x - 4))) && [-2, 3, 5].every((x) => x + 2 >= 0)],
   ['exam 2: the denominator and the level -0.1', () => GRID.every((x) => close(examDenominator(x), (x - 1) ** 2 - 16) && close(examDenominator(x), (x + 3) * (x - 5))) && nearList(verticalAsymptotes((x) => 1 / examDenominator(x)), [-3, 5]) && close(extremes(examDenominator, -80, 80).min, -16) && close(1 / -16, -0.0625) && nearList(solutionsOf((x) => 1 / examDenominator(x), -0.1), [1 - Math.sqrt(6), 1 + Math.sqrt(6)]) && close((-2) ** 2 - 4 * 1 * -5, 24) && GRID.every((x) => close(examDenominator(x) + 10, x * x - 2 * x - 5)) && sameSet(gt((x) => 1 / examDenominator(x)), (x) => x < -3 || x > 5, [-3, 5])],
@@ -450,6 +451,7 @@ test('typed answers are accepted in their other written forms, and the wrong one
 
 test('every multiple-choice question has one true option, and every other option is false', () => {
   const seen = new Set();
+  const lengthProblems = [];
   for (const check of MC_CHECKS) {
     const question = findIn(check.within, ...check.fragments);
     assert.ok(!seen.has(question), `${check.fragments[0]}: checked twice`);
@@ -464,8 +466,10 @@ test('every multiple-choice question has one true option, and every other option
     const texts = question.options.map((option) => plain(option.html));
     assert.equal(new Set(texts).size, texts.length, `${check.fragments[0]}: no two options are the same`);
     const longestWrong = Math.max(...texts.slice(1).map((text) => text.length));
-    assert.ok(texts[0].length < longestWrong, `${check.fragments[0]}: the correct option (${texts[0].length} characters) is not the longest (${longestWrong})`);
+    const shortestWrong = Math.min(...texts.slice(1).map((text) => text.length));
+    if (!(texts[0].length < longestWrong && texts[0].length > shortestWrong)) lengthProblems.push(`${check.fragments[0]}: correct ${texts[0].length}, wrong ${texts.slice(1).map((text) => text.length).join('/')}`);
   }
+  assert.deepEqual(lengthProblems, [], 'the correct option is neither the shortest nor the longest');
   assert.equal(seen.size, choices.length, 'every multiple-choice question is checked');
 });
 
@@ -585,7 +589,7 @@ test('the question figures give nothing away, and every figure is placed once, i
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `the page places ${id} once`);
   for (const id of Object.keys(FIGURES).filter((figure) => /which-/.test(figure))) {
     const holder = QUESTIONS.find((question) => question.block.includes(`{fig:${id}}`));
-    assert.ok(holder && holder.block.includes('figure class="figure qfig"'), `${id} sits in its question, in a qfig figure`);
+    assert.ok(holder && holder.block.includes('figure class="qfig-lg"'), `${id} sits in its question, in a qfig figure`);
   }
   for (const id of Object.keys(FIGURES).filter((figure) => !/which-/.test(figure))) assert.ok(new RegExp(`<figure class="figure-lg">\\{fig:${id}\\}`).test(SOURCE), `${id} is a large lesson figure`);
   assert.ok(/^[\x00-\x7f]*$/.test(readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 'graphs-modulus-reciprocal.mjs'), 'utf8')), 'the figures file is plain ASCII'); // eslint-disable-line no-control-regex

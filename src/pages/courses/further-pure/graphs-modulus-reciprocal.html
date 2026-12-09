@@ -100,7 +100,7 @@
     <h2>1. The modulus of a function</h2>
     <p>The modulus of a number is never negative: it is the number with any minus sign taken off. So {m:y=abs(f(x))} is the height of the graph of {m:f} above the axis, whichever side it is on. Wherever {m:f(x)} is positive or zero, {m:abs(f(x))} is the same as {m:f(x)}, and wherever {m:f(x)} is negative, {m:abs(f(x))} is {m:-f(x)}. On the graph this means one thing only: turn over every piece that is below the {m:x}-axis.</p>
     <div class="key">
-      <p><b>Key idea:</b> to sketch {m:y=abs(f(x))} from the graph of {m:y=f(x)}: (1) keep every part that is on or above the {m:x}-axis; (2) reflect every part that is below the {m:x}-axis in the {m:x}-axis; (3) the result is never below the axis; (4) a point of {m:f} on the axis does not move, and where {m:f} <em>crosses</em> the axis the new graph has a <b>corner</b>, but where {m:f} only touches the axis there is no corner; (5) a lowest point of {m:f} that is below the axis becomes a highest point, at the same {m:x} and the same distance from the axis, on the other side; (6) the {m:y}-intercept becomes {m:abs(f(0))}; (7) a vertical asymptote stays, and a horizontal asymptote {m:y=c} becomes {m:y=abs(c)}. A different graph, {m:y=f(abs(x))}, keeps the part of {m:f} with {m:x>=0} and mirrors it in the {m:y}-axis.</p>
+      <p><b>Key idea:</b> to sketch {m:y=abs(f(x))} from the graph of {m:y=f(x)}: (1) keep every part that is on or above the {m:x}-axis; (2) reflect every part that is below the {m:x}-axis in the {m:x}-axis; (3) the result is never below the axis; (4) a point of {m:f} on the axis does not move, and where {m:f} <em>crosses</em> the axis at a simple root (a single factor) the new graph has a <b>corner</b>, but at a repeated root (a squared or cubed factor) there is no corner; (5) a lowest point of {m:f} that is below the axis becomes a highest point, at the same {m:x} and the same distance from the axis, on the other side; (6) the {m:y}-intercept becomes {m:abs(f(0))}; (7) a vertical asymptote stays, and a horizontal asymptote {m:y=c} becomes {m:y=abs(c)}. A different graph, {m:y=f(abs(x))}, keeps the part of {m:f} with {m:x>=0} and mirrors it in the {m:y}-axis.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a parabola with two roots</h3>
@@ -200,7 +200,7 @@
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">How many corners does the graph of {m:y=abs((x-2)^2(x+1))} have? Type only the number.</p>
-      <ol class="ladder"><li>A corner appears where the graph of {m:f} crosses the axis, not where it only touches.</li><li>Which of the roots {m:x=2} and {m:x=-1} comes from a squared factor?</li></ol>
+      <ol class="ladder"><li>A corner appears where the graph of {m:f} crosses the axis at a simple root (a single factor), not at a repeated root.</li><li>Which of the roots {m:x=2} and {m:x=-1} comes from a squared factor?</li></ol>
       <ul class="wrong">
         <li data-if="2">You counted both roots, {m:x=2} and {m:x=-1}. At {m:x=2} the factor is squared, so the graph only touches the axis there, and there is a corner only at {m:x=-1}: 1 corner, not 2.</li>
       </ul>
@@ -209,7 +209,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">The graph of {m:y=f(x)} has the horizontal asymptote {m:y=-3}. What is the horizontal asymptote of {m:y=abs(f(x))}?</p>
       <ul class="options">
-        <li data-correct>{m:y=3}</li>
+        <li data-correct>{m:y=3}, because the line {m:y=-3} is turned over above the axis</li>
         <li data-why="The modulus turns over every part that is below the axis, and the horizontal asymptote is below the axis, so it is turned over as well. It cannot stay where it was.">{m:y=-3}, because an asymptote does not move when a graph is changed</li>
         <li data-why="Nothing makes the curve flatten onto the axis. Far out the curve was close to the line at height minus 3, so after it is turned over it is close to the line at height 3.">{m:y=0}, because the modulus removes every negative value</li>
       </ul>
@@ -243,7 +243,7 @@
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">The graph of {m:y=f(x)} is a parabola, shown below. The graph of {m:y=abs(f(x))} has a highest point between the two places where the parabola meets the {m:x}-axis. Type the {m:y}-coordinate of that highest point.</p>
-      <figure class="figure qfig">{fig:graphs-modulus-reciprocal-which-parabola}</figure>
+      <figure class="qfig-lg">{fig:graphs-modulus-reciprocal-which-parabola}</figure>
       <ol class="ladder"><li>Find the lowest point of the parabola on the scale.</li><li>That piece of the parabola is below the axis, so it is turned over.</li></ol>
       <ul class="wrong">
         <li data-if="-9">That is the lowest point of the parabola itself. After the modulus the piece below the axis is turned over, and {m:-9} becomes {m:9}.</li>
@@ -259,7 +259,7 @@
     <h2>2. The reciprocal of a function</h2>
     <p>The reciprocal of a number is {m:1} divided by it. When {m:f(x)} is large, {m:frac(1, f(x))} is small. When {m:f(x)} is small, {m:frac(1, f(x))} is large. When {m:f(x)} is zero, {m:frac(1, f(x))} does not exist, and just beside that value of {m:x} it is enormous. These three facts are enough to build the graph of {m:y=frac(1, f(x))} from the graph of {m:y=f(x)}, and the signs tell you which side of the axis each piece is on.</p>
     <div class="key">
-      <p><b>Key idea:</b> to sketch {m:y=frac(1, f(x))} from the graph of {m:y=f(x)}: (1) wherever {m:f(x)=0} there is a <b>vertical asymptote</b> of the new graph; (2) the new graph has the same sign as {m:f}: above the axis where {m:f} is above it, below where {m:f} is below; (3) where {m:f} is very large (positive or negative) the new graph is very close to the {m:x}-axis, so {m:y=0} is a horizontal asymptote; (4) where {m:f(x)=1} or {m:f(x)=-1} the two graphs have the same height, because {m:frac(1, 1)=1} and {m:frac(1, -1)=-1}; (5) a <b>lowest</b> point of {m:f} becomes a <b>highest</b> point of the new graph at the same {m:x}, and a highest point becomes a lowest point, with the height replaced by its reciprocal; (6) where {m:f} has no real roots the new graph has no vertical asymptote.</p>
+      <p><b>Key idea:</b> to sketch {m:y=frac(1, f(x))} from the graph of {m:y=f(x)}: (1) wherever {m:f(x)=0} there is a <b>vertical asymptote</b> of the new graph; (2) the new graph has the same sign as {m:f}: above the axis where {m:f} is above it, below where {m:f} is below; (3) where {m:f} is very large because {m:x} is far out ({m:x} tending to {m:+-infinity}) the new graph is very close to the {m:x}-axis, so {m:y=0} is a horizontal asymptote; (4) where {m:f(x)=1} or {m:f(x)=-1} the two graphs have the same height, because {m:frac(1, 1)=1} and {m:frac(1, -1)=-1}; (5) a <b>lowest</b> point of {m:f} becomes a <b>highest</b> point of the new graph at the same {m:x}, and a highest point becomes a lowest point, with the height replaced by its reciprocal; (6) where {m:f} has no real roots the new graph has no vertical asymptote.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a straight line</h3>
@@ -378,7 +378,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which description fits the graph of {m:y=frac(1, x^2+4)}?</p>
       <ul class="options">
-        <li data-correct>It is one smooth hump above the axis, with highest value {m:frac(1, 4)}</li>
+        <li data-correct>It is one smooth hump above the axis, with highest value {m:frac(1, 4)} and no vertical asymptotes</li>
         <li data-why="Those asymptotes belong to a denominator that is zero at x equal to 2 and minus 2, which is x squared minus 4. Here the denominator is x squared plus 4, which is never zero.">It has vertical asymptotes at {m:x=2} and {m:x=-2}, because {m:x^2=4} there and the curve is split into three pieces</li>
         <li data-why="The denominator x squared plus 4 has its least value 4 at x equal to 0, so the reciprocal has its greatest value, not its least, at x equal to 0.">It is a bowl with lowest value {m:frac(1, 4)} at {m:x=0}, and it rises without limit on both sides</li>
       </ul>
@@ -404,7 +404,7 @@
     </div>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">The graph of {m:y=f(x)} is shown. Find the smallest value of {m:x} at which {m:y=frac(1, f(x))} has a vertical asymptote. Type only the number.</p>
-      <figure class="figure qfig">{fig:graphs-modulus-reciprocal-which-cubic}</figure>
+      <figure class="qfig-lg">{fig:graphs-modulus-reciprocal-which-cubic}</figure>
       <ol class="ladder"><li>A vertical asymptote of the reciprocal is where {m:f(x)=0}.</li><li>Find where the curve meets the {m:x}-axis on the scale.</li></ol>
       <ul class="wrong">
         <li data-if="2">The sign is wrong. The curve crosses the axis at {m:x=-2}, to the left of the {m:y}-axis, and the question asks for that smallest value.</li>
@@ -418,7 +418,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Reciprocals of fractions and repeated roots</h2>
-    <p>The same rules work when {m:f} is a fraction, a repeated root or something that has asymptotes of its own. There is one new idea: an asymptote of {m:f} is a place where {m:f} is enormous, so the reciprocal there is close to zero. A vertical asymptote of {m:f} therefore becomes a point where the new graph reaches the {m:x}-axis, and a horizontal asymptote {m:y=c} of {m:f}, with {m:c} not zero, becomes the horizontal asymptote {m:y=frac(1, c)}.</p>
+    <p>The same rules work when {m:f} is a fraction, a repeated root or something that has asymptotes of its own. There is one new idea: an asymptote of {m:f} is a place where {m:f} is enormous, so the reciprocal there is close to zero. A vertical asymptote of {m:f} therefore becomes a point where the new graph reaches the {m:x}-axis (the function {m:f} does not exist at that value of {m:x}, but the graph is drawn through the point on the axis, which is the usual convention), and a horizontal asymptote {m:y=c} of {m:f}, with {m:c} not zero, becomes the horizontal asymptote {m:y=frac(1, c)}.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:y=frac(1, f(x))}: (1) a root of {m:f} gives a vertical asymptote; (2) a vertical asymptote of {m:f} gives a point on the {m:x}-axis, at the same {m:x}; (3) a horizontal asymptote {m:y=c} of {m:f}, where {m:c!=0}, gives the horizontal asymptote {m:y=frac(1, c)}; (4) if {m:f} tends to zero far out, then {m:frac(1, f)} grows without limit and has no horizontal asymptote; (5) a root where {m:f} only <em>touches</em> the axis keeps its sign on both sides, so the new graph goes to the same infinity on both sides of that asymptote, whereas a root where {m:f} <em>crosses</em> the axis gives opposite infinities; (6) {m:frac(1, abs(f(x)))} and {m:abs(frac(1, f(x)))} are the same graph, which is {m:y=frac(1, f(x))} with its negative pieces turned over.</p>
     </div>
@@ -518,7 +518,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">Let {m:f(x)=(x-2)^2(x+1)}. What does the graph of {m:y=frac(1, f(x))} do near {m:x=2}?</p>
       <ul class="options">
-        <li data-correct>It goes up to plus infinity on both sides of {m:x=2}</li>
+        <li data-correct>It goes up to plus infinity on both sides of {m:x=2}, because {m:f} stays positive on each side of it</li>
         <li data-why="That would happen at a root where the graph of f crosses the axis. At x equal to 2 the factor is squared, so f stays positive on both sides and the reciprocal has the same sign on both sides.">It goes up to plus infinity on one side of {m:x=2} and down to minus infinity on the other side</li>
         <li data-why="The factor x minus 2 is zero at x equal to 2 whether or not it is squared, so f is zero there and the reciprocal does not exist. There is an asymptote there.">There is no asymptote at {m:x=2}, because the factor {m:(x-2)} is squared, so the curve is smooth there</li>
       </ul>
@@ -666,17 +666,17 @@
       </ul>
       <div class="solution"><p>The curve is above the line {m:y=1} from just right of the asymptote {m:x=-1} down to the meeting point {m:x=0}, so {m:-1<x<0}.</p></div>
     </div>
-    <div class="q" data-answers="0, 3, 5;0, 5, 3;3, 0, 5;3, 5, 0;5, 0, 3;5, 3, 0;0 or 3 or 5;0 or 5 or 3;3 or 0 or 5;3 or 5 or 0;5 or 0 or 3;5 or 3 or 0" data-mode="value">
-      <p class="qtext">Solve {m:abs(x^2-4x)=x}. Type the three solutions like <span class="typed">-4 or 1 or 7</span>.</p>
-      <ol class="ladder"><li>Solve {m:x^2-4x=x} and {m:-(x^2-4x)=x}.</li><li>Check each answer: {m:x} must not be negative.</li></ol>
+    <div class="q" data-answers="0, 5, 7;0, 7, 5;5, 0, 7;5, 7, 0;7, 0, 5;7, 5, 0;0 or 5 or 7;0 or 7 or 5;5 or 0 or 7;5 or 7 or 0;7 or 0 or 5;7 or 5 or 0" data-mode="value">
+      <p class="qtext">Solve {m:abs(x^2-6x)=x}. Type the three solutions like <span class="typed">-4 or 1 or 9</span>.</p>
+      <ol class="ladder"><li>Solve {m:x^2-6x=x} and {m:-(x^2-6x)=x}.</li><li>Check each answer: {m:x} must not be negative.</li></ol>
       <ul class="wrong">
-        <li data-if="0, 5;5, 0;0 or 5;5 or 0">That is only the first case, {m:x^2-4x=x}, which gives {m:x=0} or {m:x=5}. The second case, {m:-(x^2-4x)=x}, gives {m:x^2-3x=0}, so {m:x=0} or {m:x=3}, and {m:3} is a solution too.</li>
+        <li data-if="0, 7;7, 0;0 or 7;7 or 0">That is only the first case, {m:x^2-6x=x}, which gives {m:x=0} or {m:x=7}. The second case, {m:-(x^2-6x)=x}, gives {m:x^2-5x=0}, so {m:x=0} or {m:x=5}, and {m:5} is a solution too.</li>
       </ul>
-      <div class="solution"><p>Case 1: {m:x^2-5x=0} gives {m:x=0} or {m:x=5}. Case 2: {m:-x^2+4x=x} gives {m:x^2-3x=0}, so {m:x=0} or {m:x=3}. In each case {m:x>=0}, so all work: {m:x=0}, {m:x=3} and {m:x=5}.</p></div>
+      <div class="solution"><p>Case 1: {m:x^2-7x=0} gives {m:x=0} or {m:x=7}. Case 2: {m:-x^2+6x=x} gives {m:x^2-5x=0}, so {m:x=0} or {m:x=5}. In each case {m:x>=0}, so all work: {m:x=0}, {m:x=5} and {m:x=7}.</p></div>
     </div>
     <div class="q" data-answers="2&lt;x&lt;6;6&gt;x&gt;2" data-mode="exact">
       <p class="qtext">The graphs of {m:y=abs(2x-6)} and {m:y=x} are shown, the V solid and the line dashed. Use the picture to solve {m:abs(2x-6)<x}. Type it like <span class="typed">-2&lt;x&lt;5</span>.</p>
-      <figure class="figure qfig">{fig:graphs-modulus-reciprocal-which-values}</figure>
+      <figure class="qfig-lg">{fig:graphs-modulus-reciprocal-which-values}</figure>
       <ol class="ladder"><li>Find the two places where the V and the line meet.</li><li>The inequality asks where the V is below the line.</li></ol>
       <ul class="wrong">
         <li data-if="x&lt;2 or x&gt;6;x&gt;6 or x&lt;2">That is where the V is above the line, outside the meeting points {m:x=2} and {m:x=6}. The inequality asks where the V is below the line, between them.</li>
@@ -695,7 +695,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which is a correct way to solve {m:abs(f(x))<abs(g(x))}?</p>
       <ul class="options">
-        <li data-correct>Square both sides, because both are never negative, to get {m:(f(x))^2<(g(x))^2}</li>
+        <li data-correct>Square both sides, because both are never negative, to get {m:(f(x))^2<(g(x))^2}, and then solve that</li>
         <li data-why="Taking the bars off only one side changes the meaning of the inequality. The bars exist on both sides because both quantities may be negative, and removing one pair leaves a different problem.">Remove the bars from one side only and solve what is left as an ordinary inequality, because one pair of bars is enough to keep the answer positive</li>
         <li data-why="Squaring is only allowed when both sides are never negative, and the bars guarantee that. But squaring only one side makes the two sides different kinds of quantity, and the inequality no longer means the same thing.">Square only the larger of the two sides, because the smaller side is already known to be less</li>
       </ul>
@@ -726,11 +726,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that {m:abs(2x-1)<abs(x+3)} is the same as {m:(x-4)(3x+2)<0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Both sides are never negative, so you may square both sides.</li><li>Use the difference of two squares on {m:(2x-1)^2-(x+3)^2}.</li></ol>
+      <p class="qtext">[4 marks] Show that {m:abs(3x+1)<abs(x-5)} is the same as {m:(x+3)(x-1)<0}, and so solve it. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Both sides are never negative, so you may square both sides.</li><li>Use the difference of two squares on {m:(3x+1)^2-(x-5)^2}.</li></ol>
       <div class="solution">
-        <p>Both {m:abs(2x-1)} and {m:abs(x+3)} are never negative, so the inequality is the same as {m:(2x-1)^2<(x+3)^2}. Then {m:(2x-1)^2-(x+3)^2<0}, and by the difference of two squares this is {m:(2x-1-x-3)(2x-1+x+3)<0}, which is {m:(x-4)(3x+2)<0}.</p>
-        <ul class="markscheme"><li><b>B1</b> for saying that both sides are never negative, so squaring is allowed</li><li><b>M1</b> for {m:(2x-1)^2<(x+3)^2}</li><li><b>M1</b> for the difference of two squares</li><li><b>A1</b> for {m:(x-4)(3x+2)<0}</li></ul>
+        <p>Both {m:abs(3x+1)} and {m:abs(x-5)} are never negative, so the inequality is the same as {m:(3x+1)^2<(x-5)^2}. Then {m:(3x+1)^2-(x-5)^2<0}, and by the difference of two squares this is {m:(3x+1-x+5)(3x+1+x-5)<0}, which is {m:(2x+6)(4x-4)<0}, that is {m:8(x+3)(x-1)<0}. So {m:(x+3)(x-1)<0}, and the solution is {m:-3<x<1}.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that both sides are never negative, so squaring is allowed</li><li><b>M1</b> for {m:(3x+1)^2<(x-5)^2}</li><li><b>M1</b> for the difference of two squares, {m:(2x+6)(4x-4)<0}</li><li><b>A1</b> for {m:(x+3)(x-1)<0} and {m:-3<x<1}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -867,7 +867,7 @@
       <ul class="options">
         <li data-correct>At {m:x=1.5} the right-hand side is {m:-0.5}, which is negative, so {m:x=1.5} must be rejected</li>
         <li data-why="Both cases are right to use. The mistake is not in the equations but in not checking the answers, because one of them makes the right-hand side negative and cannot be a solution.">Only the first case should be used, because the bars always take the minus sign off a bracket</li>
-        <li data-why="The algebra of both cases is correct, and the answers are 2 and 1.5. The fault is that an answer was not checked in the original equation, where one of them fails.">The second case should be {m:x-1=-(3x-5)}, which gives a different value of {m:x}</li>
+        <li data-why="The equation x minus 1 equals minus (3x minus 5) is the same equation as minus (x minus 1) equals 3x minus 5, so it still gives x equal to 1.5. The fault is not checking that answer in the original equation.">The second case should be {m:x-1=-(3x-5)}, which gives {m:x=2}</li>
       </ul>
       <ol class="ladder"><li>Put {m:x=1.5} into both sides of the original equation.</li><li>Can {m:abs(x-1)} equal a negative number?</li></ol>
       <div class="solution"><p>At {m:x=2}: {m:abs(1)=1} and {m:3(2)-5=1}, so it works. At {m:x=1.5}: {m:abs(0.5)=0.5} but {m:3(1.5)-5=-0.5}, so it does not. The only solution is {m:x=2}.</p></div>
@@ -875,8 +875,8 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> The graph of {m:y=f(x)} has a lowest point at {m:(2, -3)}, so the graph of {m:y=frac(1, f(x))} has a lowest point at {m:(2, -frac(1, 3))}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>It is a highest point: a lowest point of {m:f} becomes a highest point of the reciprocal</li>
-        <li data-why="The height is right. The reciprocal of minus 3 is minus one third, and the point is at the same x. The fault is in calling it a lowest point, since the reciprocal reverses up and down.">The height should be {m:frac(1, 3)}, without the minus sign, because a reciprocal is always positive</li>
+        <li data-correct>It is a highest point: a lowest point of {m:f} becomes a highest point of the reciprocal, at the same {m:x}</li>
+        <li data-why="The height is right. The reciprocal of minus 3 is minus one third, and the point is at the same x. The fault is in calling it a lowest point, since the reciprocal reverses up and down.">The height should be {m:frac(1, 3)}, without the minus sign, because a reciprocal is always positive, whatever {m:f} is</li>
         <li data-why="The reciprocal keeps the same x, so the point cannot move to another x. What changes is the height, which is the reciprocal, and the kind of turning point, which is reversed.">The point should be at {m:x=-frac(1, 2)}, because the reciprocal of {m:2} is {m:frac(1, 2)} with its sign changed</li>
       </ul>
       <ol class="ladder"><li>Which is larger, {m:frac(1, -3)} or {m:frac(1, -5)}?</li><li>Is the point {m:(2, -frac(1, 3))} above or below the points beside it?</li></ol>
@@ -896,8 +896,8 @@
       <p class="qtext"><b>Eve says:</b> {m:abs(x-3)<2} means {m:x-3<2}, so {m:x<5}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The modulus is less than {m:2} means {m:-2<x-3<2}, so {m:1<x<5}. The lower limit was left out</li>
-        <li data-why="The upper limit is correct, since x minus 3 less than 2 gives x less than 5. The fault is that the lower limit is missing, which comes from the other side of the modulus.">The answer should be {m:x<-1}, because the bars reverse the direction of the inequality</li>
-        <li data-why="The strict inequality is right for a modulus that is less than 2. The mistake is that only one side was used, and that leaves out the values of x below 1, which are too far from 3.">The inequality should be {m:x-3<=2}, because a modulus can equal its upper limit</li>
+        <li data-why="The claim x less than minus 1 is wrong: the upper limit x less than 5 was correct, and the fault is that the lower limit is missing, which comes from the other side of the modulus.">The answer should be {m:x<-1}, because the bars reverse the direction of the inequality</li>
+        <li data-why="The claim x minus 3 at most 2 is wrong: the strict inequality is right for a modulus that is less than 2. The real mistake is that only one side was used, which leaves out the values of x below 1.">The inequality should be {m:x-3<=2}, because a modulus can equal its upper limit</li>
       </ul>
       <ol class="ladder"><li>Try {m:x=-10}. Is {m:abs(-10-3)<2}?</li><li>The modulus is a distance: {m:x} must be within {m:2} of {m:3}.</li></ol>
       <div class="solution"><p>{m:abs(x-3)<2} says {m:x} is less than {m:2} away from {m:3}, so {m:1<x<5}. Eve's answer {m:x<5} wrongly includes {m:x=-10}, where {m:abs(-13)=13}.</p></div>
@@ -962,22 +962,22 @@
       <div class="solution"><p>The curve meets {m:y=1} at {m:x=3}. It is above the line for {m:2<x<3}, and below it for {m:x>3} and for all of {m:x<2}, where it is negative. So {m:x<2} or {m:x>3}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Let {m:f(x)=x^2-6x+5}. How many solutions does {m:f(abs(x))=0} have? Type only the number.</p>
-      <ol class="ladder"><li>The roots of {m:f} are {m:1} and {m:5}.</li><li>{m:f(abs(x))=0} means {m:abs(x)=1} or {m:abs(x)=5}.</li></ol>
+      <p class="qtext">Let {m:f(x)=x^2-8x+15}. How many solutions does {m:f(abs(x))=0} have? Type only the number.</p>
+      <ol class="ladder"><li>The roots of {m:f} are {m:3} and {m:5}.</li><li>{m:f(abs(x))=0} means {m:abs(x)=3} or {m:abs(x)=5}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">You counted only the 2 roots of {m:f}, {m:x=1} and {m:x=5}. For {m:f(abs(x))} each root also has a mirror image, {m:x=-1} and {m:x=-5}, so there are 4.</li>
+        <li data-if="2">You counted only the 2 roots of {m:f}, {m:x=3} and {m:x=5}. For {m:f(abs(x))} each root also has a mirror image, {m:x=-3} and {m:x=-5}, so there are 4.</li>
       </ul>
-      <div class="solution"><p>{m:x^2-6x+5=(x-1)(x-5)} has roots {m:1} and {m:5}. So {m:abs(x)=1} or {m:abs(x)=5}, which gives {m:x=-5}, {m:-1}, {m:1} and {m:5}: 4 solutions.</p></div>
+      <div class="solution"><p>{m:x^2-8x+15=(x-3)(x-5)} has roots {m:3} and {m:5}. So {m:abs(x)=3} or {m:abs(x)=5}, which gives {m:x=-5}, {m:-3}, {m:3} and {m:5}: 4 solutions.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which statement is true for every function {m:f}?</p>
       <ul class="options">
-        <li data-correct>The graph of {m:y=abs(f(x))} is never below the {m:x}-axis</li>
-        <li data-why="The reciprocal can meet the axis when f has a vertical asymptote there. For f of x equal to 1 over x, the reciprocal is x, which is zero at x equal to 0.">The graph of {m:y=frac(1, f(x))} never meets the {m:x}-axis, because a fraction with numerator {m:1} is never zero, whatever {m:f} is</li>
+        <li data-correct>The graph of {m:y=abs(f(x))} is never below the {m:x}-axis, because a modulus is never negative</li>
+        <li data-why="The function x squared plus 4 is never zero, so 1 over x squared plus 4 has no vertical asymptote. A vertical asymptote needs a root of f, and some functions have none.">The graph of {m:y=frac(1, f(x))} always has at least one vertical asymptote, whatever {m:f} is</li>
         <li data-why="They agree for x at least 0, but for negative x the second graph is the mirror image of the right-hand side, while the first is whatever f does on the left. They differ unless f is already symmetrical.">The graphs of {m:y=f(x)} and {m:y=f(abs(x))} are the same for every value of {m:x}, because the bars only remove minus signs</li>
       </ul>
-      <ol class="ladder"><li>Try {m:f(x)=frac(1, x)} for the second statement.</li><li>Try {m:f(x)=x-1} for the third.</li></ol>
-      <div class="solution"><p>{m:abs(f(x))>=0} for every {m:x}, so the graph is never below the axis. The other two are false: {m:f(x)=frac(1, x)} gives {m:frac(1, f(x))=x}, which meets the axis at the origin, and {m:f(x)=x-1} has {m:f(abs(-2))=1} but {m:f(-2)=-3}.</p></div>
+      <ol class="ladder"><li>Try {m:f(x)=x^2+4} for the second statement.</li><li>Try {m:f(x)=x-1} for the third.</li></ol>
+      <div class="solution"><p>{m:abs(f(x))>=0} for every {m:x}, so the graph is never below the axis. The other two are false: {m:f(x)=x^2+4} is never zero, so {m:frac(1, f(x))} has no vertical asymptote, and {m:f(x)=x-1} has {m:f(abs(-2))=1} but {m:f(-2)=-3}.</p></div>
     </div>
   </div>
 </section>
@@ -1170,7 +1170,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why the modulus turns the negative pieces over.</b> {m:abs(f(x))} is {m:f(x)} when {m:f(x)} is positive or zero, and {m:-f(x)} when {m:f(x)} is negative. Changing a value {m:t} into {m:-t} moves a point to the mirror-image position on the other side of the {m:x}-axis, so the negative pieces are reflected in the axis and everything else stays still.</li>
-      <li><b>Why there is a corner where the graph crosses and not where it touches.</b> A graph that crosses the axis comes in at a slope and goes out on the other side at the opposite slope after reflection, so the direction changes suddenly. A graph that only touches the axis stays on one side, so nothing is reflected.</li>
+      <li><b>Why there is a corner at a simple root and not at a repeated one.</b> At a simple root the graph crosses the axis at a slope, and after reflection it goes out at the opposite slope, so the direction changes suddenly. At a repeated root the graph is flat on the axis (or stays on one side), so reflecting it does not make a sharp point.</li>
       <li><b>Why a root becomes an asymptote.</b> Close to a root, {m:f} is a tiny number, and dividing {m:1} by a tiny number gives an enormous one. Positive tiny numbers give a huge positive reciprocal and negative tiny numbers a huge negative one, so the sign on each side decides which way the curve runs.</li>
       <li><b>Why a lowest point becomes a highest point.</b> The reciprocal reverses order for numbers of the same sign: {m:frac(1, 2)} is bigger than {m:frac(1, 3)}, and {m:-frac(1, 3)} is bigger than {m:-frac(1, 2)}. So the smallest value of {m:f} gives the biggest reciprocal in that region, and the other way round.</li>
       <li><b>Why the two graphs meet where {m:f} is {m:1} or {m:-1}.</b> Only {m:1} and {m:-1} are their own reciprocals, because {m:t=frac(1, t)} gives {m:t^2=1}.</li>
@@ -1180,7 +1180,7 @@
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Turning over the part of the graph that is above the axis, or reflecting in the {m:y}-axis, when the question asks for {m:abs(f(x))}. The reflection is in the {m:x}-axis.</li>
-      <li>Putting a corner where {m:f} only touches the axis. A squared factor gives a smooth touching point.</li>
+      <li>Putting a corner at a repeated root of {m:f}. A squared factor gives a smooth touching point.</li>
       <li>Keeping the height of a turning point when taking the reciprocal. The height becomes the reciprocal, and a lowest point becomes a highest point.</li>
       <li>Forgetting that the new graph has the same sign as {m:f}, so a piece that was below the axis is still below it.</li>
       <li>Treating a vertical asymptote of {m:f} as an asymptote of the reciprocal. It becomes a point on the {m:x}-axis.</li>
