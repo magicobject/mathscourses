@@ -690,6 +690,6 @@ test('every Further Pure source page has as many closing divs as opening divs', 
   assert.ok(pages.length > 5);
   for (const name of pages) {
     const html = readFileSync(join(folder, name), 'utf8');
-    assert.equal((html.match(/<div/g) ?? []).length, (html.match(/<\/div>/g) ?? []).length, `${name}: balanced div tags`);
+    assert.equal((html.match(/<div[ >]/g) ?? []).length, (html.match(/<\/div>/g) ?? []).length, `${name}: balanced div tags`);
   }
 });
