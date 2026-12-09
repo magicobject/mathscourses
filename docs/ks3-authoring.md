@@ -113,7 +113,7 @@ Also enforced for every unit: 28 to 36 questions; each taught section has a work
 
 ## Tools
 
-A tool is a `<div class="manip" data-manip="..."><p>fallback sentence</p></div>`. The `<p>` shows without JavaScript and is the description for a screen reader. `public/js/ks3.mjs` builds the tool, adds a one-line instruction above it (`data-help` replaces the default sentence) and says every change in words in a polite region. Every tool works from the keyboard. Put the tool in the section where it helps the idea, not at the top for decoration, and never rely on it for a check question: a student with scripts off must still be able to answer.
+A tool is a `<div class="manip" data-manip="..."><p>fallback sentence</p></div>`. The `<p>` shows without JavaScript and is the description for a screen reader. `public/js/ks3.mjs` builds the tool, adds a one-line instruction above it (`data-help` replaces the default sentence) and says every change in words in a polite region. Every tool works from the keyboard. Put a short `<p class="try-it"><b>Try it.</b> ...</p>` straight before the tool saying what to do with it (a question about what the student will see, never the answer to a check question). Put the tool in the section where it helps the idea, not at the top for decoration, and never rely on it for a check question: a student with scripts off must still be able to answer.
 
 | `data-manip` | Attributes | Use it for |
 |---|---|---|
