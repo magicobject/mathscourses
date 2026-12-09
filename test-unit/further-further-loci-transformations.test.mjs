@@ -234,7 +234,7 @@ number(HEADINGS.warm, 'frac(1, 2+i)', () => div(c(1), c(2, 1)).re, { '1/2': () =
 number(HEADINGS.warm, 'abs(-5+12i)', () => modulus(c(-5, 12)), { 169: () => -5 * -5 + 12 * 12, 7: () => -5 + 12 });
 angle(HEADINGS.warm, 'Find the argument of', () => argument(c(3, -3)), { 'pi/4': () => PI / 4, '3pi/4': () => argument(c(-3, 3)) });
 // lesson 1
-complexNumber(HEADINGS.shift, 'w=(2-i)z+3', () => affine(c(2, -1), c(3))(c(1, 2)), { '3+3i': () => add(multiplyWithIsquaredPlusOne(c(2, -1), c(1, 2)), c(3)), '4+3i': () => mul(c(2, -1), c(1, 2)) });
+complexNumber(HEADINGS.shift, 'w=(2-i)z+3', () => affine(c(2, -1), c(3))(c(4, -1)), { '12-6i': () => add(multiplyWithIsquaredPlusOne(c(2, -1), c(4, -1)), c(3)), '7-6i': () => mul(c(2, -1), c(4, -1)) });
 number(HEADINGS.shift, 'w=(3-4i)z+2i', () => { const map = affine(c(3, -4), c(0, 2)); return modulus(sub(map(c(1)), map(c(0)))); }, { 25: () => 3 * 3 + 4 * 4, 7: () => 3 + 4 });
 angle(HEADINGS.shift, 'w=(-1+i)z+5', () => argument(sub(affine(c(-1, 1), c(5))(c(1)), affine(c(-1, 1), c(5))(c(0)))), { '-pi/4': () => Math.atan(1 / -1), 'pi/4': () => Math.atan(1) });
 complexNumber(HEADINGS.shift, 'abs(z-1+2i)=3', () => imageOfCircle(affine(c(4), c(0, 1)), c(1, -2), 3).centre, { '-4+9i': () => affine(c(4), c(0, 1))(c(-1, 2)), '4-8i': () => mul(c(4), c(1, -2)) });
