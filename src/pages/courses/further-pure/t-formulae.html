@@ -1,0 +1,1388 @@
+<main class="book strand-fp-calculus" data-calc="scientific" data-book-page="topic" data-topic="t-formulae">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Calculus &middot; Part 3 &middot; Extension</span>
+      <h1>The t-formulae</h1>
+      <p class="lead">Some trigonometric equations and integrals fight back. {m:2 sin(theta)+cos(theta)=1} mixes a sine and a cosine, and {m:int(0, pi/2) frac(1, 2+cos(theta)) d theta} has no obvious substitution. The <b>t-formulae</b> turn both into algebra. Write {m:t=tan(theta/2)}. Then {m:sin(theta)}, {m:cos(theta)} and {m:tan(theta)} are all fractions in {m:t} with the same kind of denominator, and {m:d theta} becomes a fraction times {m:dt}. An equation becomes a quadratic in {m:t}, and an integral becomes the integral of a fraction in {m:t}. This page derives the three formulae, uses them to rewrite and prove identities, solves equations of the form {m:a cos(theta)+b sin(theta)=c} (including the solution that the method loses), and integrates fractions in {m:sin(theta)} and {m:cos(theta)}, with the new limits for {m:t}.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that say &ldquo;use the substitution {m:t=tan(theta/2)}&rdquo; and then ask you to show a result, solve an equation or find the exact value of a definite integral.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>The t-formulae</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on A-level <a href="../a-level/trig-compound.html">Compound angle formulae</a> and <a href="../a-level/integration-substitution.html">Integration by substitution</a>. You need the double-angle formulae for sine, cosine and tangent, the identity {m:1+tan^2(theta)=sec^2(theta)}, and the method for changing a substitution&rsquo;s limits. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-writing-sin-cos-and-tan-using-t">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> The t-formulae are listed in some Further Maths specifications as an option or an extension, and not in others, so check your own specification before you decide whether you need them. Where they are set, the usual question asks you to prove a formula or an identity with the substitution, to solve an equation of the form {m:a cos(theta)+b sin(theta)=c}, or to find an exact integral, and it often gives you the formulae to use in the question itself.</p>
+    <p><b>Names.</b> On this page {m:t} always means {m:tan(theta/2)}, and {m:theta} is the angle. In an equation {m:a cos(theta)+b sin(theta)=c}, the letters {m:a}, {m:b} and {m:c} are the three numbers in it. In a partial-fraction step the letters {m:A} and {m:B} are the two constants, and {m:C} is the constant of integration. In a question, {m:w} stands for a number that the question asks you to find. In lesson 5, {m:a+b cos(theta)} uses {m:a} and {m:b} as two plain numbers, which is a different use from the numbers in {m:a cos(theta)+b sin(theta)=c}. For a quadratic, {m:p}, {m:q} and {m:r} are its coefficients. Angles are in degrees unless a question uses {m:pi}, and an equation is solved for {m:0<=theta<360deg} unless it says otherwise.</p>
+    <p><b>Calculator or by hand?</b> The algebra and the exact values are done by hand. Use a calculator for {m:tan^(-1)}, and for decimal answers, and keep the exact form until the last line. A value of {m:t} such as {m:frac(1, 7)} should go into the calculator as a fraction, not as a rounded decimal.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
+        <li>When a question asks for two numbers, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
+        <li>A decimal answer says how many decimal places. An angle in degrees is typed as a number, like <span class="typed">36.9</span>.</li>
+        <li>Put brackets round a denominator or a power that has more than one symbol in it: <span class="typed">2/(1+t^2)</span>, not <span class="typed">2/1+t^2</span>. Type the letter t as t.</li>
+        <li>An exact answer uses <span class="typed">pi</span> and <span class="typed">ln</span> like <span class="typed">3pi/4</span> or <span class="typed">ln(2)/3</span>.</li>
+        <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="5/12" data-mode="value">
+      <p class="qtext">{m:tan(2 phi)=frac(2 tan(phi), 1-tan^2(phi))}. Find {m:tan(2 phi)} when {m:tan(phi)=frac(1, 5)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Work out {m:tan^2(phi)} first: it is {m:frac(1, 25)}.</li><li>The numerator is {m:2*frac(1, 5)=frac(2, 5)}. The denominator is {m:1-frac(1, 25)=frac(24, 25)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You left out the square in the denominator, so {m:1-frac(1, 5)=frac(4, 5)} and the answer was {m:frac(2/5, 4/5)=frac(1, 2)}. The formula has {m:tan^2(phi)=frac(1, 25)}, so the denominator is {m:frac(24, 25)} and the answer is {m:frac(5, 12)}.</li>
+        <li data-if="5/13">You added in the denominator, {m:1+frac(1, 25)=frac(26, 25)}, which gives {m:frac(5, 13)}. The formula has a minus sign: {m:1-frac(1, 25)=frac(24, 25)}, so the answer is {m:frac(5, 12)}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(2 phi)=frac(2/5, 24/25)=frac(5, 12)}.</p></div>
+    </div>
+    <div class="q" data-answers="16/25" data-mode="value">
+      <p class="qtext">{m:1+tan^2(theta)=sec^2(theta)}. Given {m:tan(theta)=frac(3, 4)}, find {m:cos^2(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:sec(theta)=frac(1, cos(theta))}, so {m:cos^2(theta)=frac(1, sec^2(theta))}.</li><li>{m:sec^2(theta)=1+frac(9, 16)=frac(25, 16)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/7">You did not square the tangent, so {m:1+frac(3, 4)=frac(7, 4)} and the answer was {m:frac(4, 7)}. The identity has {m:tan^2(theta)=frac(9, 16)}, so {m:sec^2(theta)=frac(25, 16)} and {m:cos^2(theta)=frac(16, 25)}.</li>
+        <li data-if="9/25">That is {m:sin^2(theta)=frac(9, 25)}, which is {m:1-frac(16, 25)}. The question asks for {m:cos^2(theta)}, which is the reciprocal of {m:sec^2(theta)=frac(25, 16)}, so it is {m:frac(16, 25)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sec^2(theta)=1+frac(9, 16)=frac(25, 16)}, so {m:cos^2(theta)=frac(16, 25)}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The substitution {m:u=2 theta+1} is used in an integral from {m:theta=1} to {m:theta=3}. What is the upper limit for {m:u}? Type only the number.</p>
+      <ol class="ladder"><li>A limit written for {m:theta} must be changed into a limit for {m:u}.</li><li>Put {m:theta=3} into {m:u=2 theta+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You left the limit as 3. When the variable changes, the limits change too: {m:u=2*3+1=7}.</li>
+        <li data-if="6">You doubled the 3 and forgot the +1, which gives {m:2*3=6}. The substitution is {m:u=2 theta+1}, so {m:u=2*3+1=7}.</li>
+      </ul>
+      <div class="solution"><p>When {m:theta=3}, {m:u=2*3+1=7}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="720/1681" data-mode="value">
+      <p class="qtext">{m:sin(theta)=2 sin(theta/2) cos(theta/2)}. Find {m:sin(theta)} when {m:sin(theta/2)=frac(9, 41)} and {m:cos(theta/2)=frac(40, 41)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Multiply the two values together, then double.</li><li>{m:frac(9, 41)*frac(40, 41)=frac(360, 1681)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="360/1681">You left out the 2 in the double-angle formula. The product is {m:frac(360, 1681)}, and doubling it gives {m:frac(720, 1681)}.</li>
+        <li data-if="1519/1681">That is {m:cos(theta)=cos^2(theta/2)-sin^2(theta/2)=frac(1600, 1681)-frac(81, 1681)=frac(1519, 1681)}. The question asks for {m:sin(theta)=2*frac(360, 1681)=frac(720, 1681)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sin(theta)=2*frac(9, 41)*frac(40, 41)=frac(720, 1681)}.</p></div>
+    </div>
+    <div class="q" data-answers="3pi/2;(3/2)pi;3/2pi" data-mode="exact">
+      <p class="qtext">Find {m:int(0, 1) frac(6, 1+u^2) du}. Type it like <span class="typed">3pi/4</span>.</p>
+      <ol class="ladder"><li>{m:int() frac(1, 1+u^2) du=tan^(-1)(u)+C}.</li><li>{m:tan^(-1)(1)=frac(pi, 4)} and {m:tan^(-1)(0)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4;(1/4)pi;1/4pi">You left out the factor 6 in front. The integral is {m:6[tan^(-1)(u)]=6*frac(pi, 4)=frac(3 pi, 2)}, not {m:frac(pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:6[tan^(-1)(u)]=6(frac(pi, 4)-0)=frac(3 pi, 2)}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Writing sin, cos and tan using t</h2>
+    <p>Pick an angle {m:theta}, and let {m:t=tan(theta/2)}. The three formulae below say that {m:sin(theta)}, {m:cos(theta)} and {m:tan(theta)} are each a fraction made only from {m:t}. They come straight from the double-angle formulae, with {m:theta/2} playing the part of the angle {m:phi}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if {m:t=tan(theta/2)}, then {m:sin(theta)=frac(2t, 1+t^2)}, {m:cos(theta)=frac(1-t^2, 1+t^2)} and {m:tan(theta)=frac(2t, 1-t^2)}. They hold whenever {m:t} is defined, which means {m:theta} is not {m:180deg} (or {m:180deg} plus a multiple of {m:360deg}). The formula for {m:tan(theta)} needs {m:t} to be different from {m:1} and {m:-1}, which is where {m:tan(theta)} itself is undefined.</p>
+    </div>
+    <figure class="figure-lg">{fig:t-formulae-tan-half}<figcaption>The graph of {m:t=tan(theta/2)} for {m:theta} from {m:0deg} up to {m:180deg}. The curve climbs without limit as {m:theta} approaches {m:180deg}, so there is no value of {m:t} for {m:theta=180deg}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the formula for sine</h3>
+      <p>Show that {m:sin(theta)=frac(2t, 1+t^2)}.</p>
+      <ol class="steps">
+        <li>Start from {m:sin(theta)=2 sin(theta/2) cos(theta/2)}. Since {m:t=frac(sin(theta/2), cos(theta/2))}, write {m:sin(theta/2)=t cos(theta/2)}. Then {m:sin(theta)=2t cos^2(theta/2)}.</li>
+        <li>From {m:1+tan^2(theta/2)=sec^2(theta/2)} we get {m:1+t^2=frac(1, cos^2(theta/2))}, so {m:cos^2(theta/2)=frac(1, 1+t^2)}.</li>
+        <li>Put this in: {m:sin(theta)=2t*frac(1, 1+t^2)=frac(2t, 1+t^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the formula for cosine</h3>
+      <p>Show that {m:cos(theta)=frac(1-t^2, 1+t^2)}.</p>
+      <ol class="steps">
+        <li>Start from {m:cos(theta)=cos^2(theta/2)-sin^2(theta/2)}. Write {m:sin^2(theta/2)=t^2 cos^2(theta/2)}.</li>
+        <li>So {m:cos(theta)=cos^2(theta/2)(1-t^2)}.</li>
+        <li>Use {m:cos^2(theta/2)=frac(1, 1+t^2)}: {m:cos(theta)=frac(1-t^2, 1+t^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the formula for tangent</h3>
+      <p>Show that {m:tan(theta)=frac(2t, 1-t^2)}.</p>
+      <ol class="steps">
+        <li>{m:tan(theta)=frac(sin(theta), cos(theta))=frac(2t, 1+t^2)*frac(1+t^2, 1-t^2)}.</li>
+        <li>The factors {m:1+t^2} cancel, leaving {m:frac(2t, 1-t^2)}. This is the formula {m:tan(2 phi)=frac(2 tan(phi), 1-tan^2(phi))} with {m:phi=theta/2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking with a known angle</h3>
+      <p>Check the three formulae for {m:theta=60deg}.</p>
+      <ol class="steps">
+        <li>{m:t=tan(30deg)=frac(1, sqrt(3))}, so {m:t^2=frac(1, 3)}, {m:1+t^2=frac(4, 3)} and {m:1-t^2=frac(2, 3)}.</li>
+        <li>{m:sin(60deg)=frac(2/sqrt(3), 4/3)=frac(2, sqrt(3))*frac(3, 4)=frac(sqrt(3), 2)}.</li>
+        <li>{m:cos(60deg)=frac(2/3, 4/3)=frac(1, 2)} and {m:tan(60deg)=frac(2/sqrt(3), 2/3)=sqrt(3)}. All three are the values you know.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from t to the three ratios</h3>
+      <p>Given {m:t=frac(1, 2)}, find {m:sin(theta)}, {m:cos(theta)} and {m:tan(theta)}.</p>
+      <ol class="steps">
+        <li>{m:1+t^2=frac(5, 4)} and {m:1-t^2=frac(3, 4)}.</li>
+        <li>{m:sin(theta)=frac(1, 5/4)=frac(4, 5)}, {m:cos(theta)=frac(3/4, 5/4)=frac(3, 5)} and {m:tan(theta)=frac(1, 3/4)=frac(4, 3)}.</li>
+        <li>These are the sides of a 3-4-5 triangle, and {m:tan(theta)=frac(sin(theta), cos(theta))=frac(4, 3)} agrees.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why every denominator is 1 + t squared</h3>
+      <p>Show that the three formulae agree with {m:sin^2(theta)+cos^2(theta)=1}.</p>
+      <ol class="steps">
+        <li>{m:sin^2(theta)+cos^2(theta)=frac(4t^2, (1+t^2)^2)+frac((1-t^2)^2, (1+t^2)^2)}.</li>
+        <li>The numerator is {m:4t^2+1-2t^2+t^4=1+2t^2+t^4=(1+t^2)^2}.</li>
+        <li>So the sum is {m:frac((1+t^2)^2, (1+t^2)^2)=1}, as it must be.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from t back to the angle</h3>
+      <p>Given {m:t=2} and {m:0<theta<180deg}, find {m:theta} and check {m:sin(theta)}.</p>
+      <ol class="steps">
+        <li>{m:theta/2=tan^(-1)(2)=63.43deg}, so {m:theta=126.87deg}.</li>
+        <li>The formula gives {m:sin(theta)=frac(2*2, 1+4)=frac(4, 5)=0.8}, and {m:sin(126.87deg)=0.8}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Given {m:t=frac(1, 3)}, find {m:sin(theta)} and {m:cos(theta)}.</p>
+      <ol class="steps">
+        <li>{m:1+t^2=frac(10, 9)}. So {m:sin(theta)=frac(2/3, 10/9)=frac(2, 3)*frac(9, 10)=}<span class="blank" data-answers="3/5">___</span>.</li>
+        <li>{m:1-t^2=frac(8, 9)}. So {m:cos(theta)=frac(8/9, 10/9)=}<span class="blank" data-answers="4/5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sin(theta)=frac(3, 5)} and {m:cos(theta)=frac(4, 5)}. Check: {m:frac(9, 25)+frac(16, 25)=1}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: writing sin, cos and tan using t</h2>
+    <div class="q" data-answers="8/17" data-mode="value">
+      <p class="qtext">Given {m:t=frac(1, 4)}, find {m:sin(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:sin(theta)=frac(2t, 1+t^2)}.</li><li>The numerator is {m:2*frac(1, 4)=frac(1, 2)} and the denominator is {m:1+frac(1, 16)=frac(17, 16)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/15">You used the tangent formula, {m:frac(2t, 1-t^2)=frac(1/2, 15/16)=frac(8, 15)}. The denominator for sine has a plus: {m:1+t^2=frac(17, 16)}, so {m:sin(theta)=frac(8, 17)}.</li>
+        <li data-if="4/17">You left out the 2 in the numerator, {m:frac(t, 1+t^2)=frac(1/4, 17/16)=frac(4, 17)}. The numerator is {m:2t=frac(1, 2)}, so {m:sin(theta)=frac(8, 17)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sin(theta)=frac(1/2, 17/16)=frac(8, 17)}.</p></div>
+    </div>
+    <div class="q" data-answers="-4/5" data-mode="value">
+      <p class="qtext">Given {m:t=3}, find {m:cos(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:cos(theta)=frac(1-t^2, 1+t^2)}.</li><li>The numerator is {m:1-9=-8} and the denominator is {m:1+9=10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4/5">The sign is lost: you used {m:t^2-1=8}. The numerator is {m:1-t^2=1-9=-8}, so {m:cos(theta)=frac(-8, 10)=-frac(4, 5)}, not {m:frac(4, 5)}.</li>
+        <li data-if="-8">You forgot the denominator {m:1+t^2=10}, and stopped at {m:1-t^2=-8}. The answer is {m:frac(-8, 10)=-frac(4, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(1-9, 1+9)=frac(-8, 10)=-frac(4, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="-8/15" data-mode="value">
+      <p class="qtext">Given {m:t=4}, find {m:tan(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:tan(theta)=frac(2t, 1-t^2)}.</li><li>The numerator is {m:8} and the denominator is {m:1-16=-15}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8/17">You used the sine formula, with {m:1+t^2=17} in the denominator, which gives {m:frac(8, 17)}. For tangent the denominator is {m:1-t^2=1-16=-15}, so {m:tan(theta)=-frac(8, 15)}.</li>
+        <li data-if="8/15">The sign is lost: you used {m:t^2-1=15}. The denominator is {m:1-t^2=-15}, so {m:tan(theta)=frac(8, -15)=-frac(8, 15)}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(2*4, 1-16)=frac(8, -15)=-frac(8, 15)}.</p></div>
+    </div>
+    <div class="q" data-answers="7/25" data-mode="value">
+      <p class="qtext">Given {m:t=frac(3, 4)}, find {m:cos(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:t^2=frac(9, 16)}, so {m:1-t^2=frac(7, 16)} and {m:1+t^2=frac(25, 16)}.</li><li>Divide: {m:frac(7/16, 25/16)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/16">You stopped at the numerator {m:1-t^2=frac(7, 16)}. The formula divides it by {m:1+t^2=frac(25, 16)}, which gives {m:frac(7, 25)}.</li>
+        <li data-if="25/7">You turned the fraction upside down, which gives {m:frac(25, 7)}. {m:cos(theta)=frac(1-t^2, 1+t^2)=frac(7/16, 25/16)=frac(7, 25)}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(7/16, 25/16)=frac(7, 25)}.</p></div>
+    </div>
+    <div class="q" data-answers="1.732" data-mode="value">
+      <p class="qtext">Find {m:t=tan(theta/2)} when {m:theta=120deg}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Halve the angle first.</li><li>{m:theta/2=60deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.732">You used {m:tan(120deg)=-1.732}. The substitution is {m:tan(theta/2)}, and {m:theta/2=60deg}, so {m:t=tan(60deg)=1.732}.</li>
+      </ul>
+      <div class="solution"><p>{m:t=tan(60deg)=sqrt(3)=1.732}.</p></div>
+    </div>
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">{m:t=tan(theta/2)=1} and {m:0<theta<180deg}. Find {m:theta} in degrees. Type only the number.</p>
+      <ol class="ladder"><li>First find the angle whose tangent is 1.</li><li>That angle is {m:theta/2}, not {m:theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">You stopped at {m:theta/2=45deg}. The angle {m:theta} is twice that: {m:theta=90deg}. Check: {m:sin(90deg)=frac(2, 2)=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:theta/2=tan^(-1)(1)=45deg}, so {m:theta=90deg}.</p></div>
+    </div>
+    <div class="q" data-answers="180" data-mode="value">
+      <p class="qtext">For which value of {m:theta}, from {m:0deg} to {m:360deg}, is {m:t=tan(theta/2)} undefined? Type only the number of degrees.</p>
+      <ol class="ladder"><li>The tangent of an angle is undefined at {m:90deg}.</li><li>Which {m:theta} makes {m:theta/2} equal to that angle?</li></ol>
+      <ul class="wrong">
+        <li data-if="90">You gave 90, the value of {m:theta/2} where the tangent is undefined. {m:theta} is twice that, so {m:theta=180deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta/2)} is undefined when {m:theta/2=90deg}, so {m:theta=180deg}.</p></div>
+    </div>
+    <div class="q" data-answers="(5+3t^2)/(1+t^2);(3t^2+5)/(1+t^2)" data-mode="exact">
+      <p class="qtext">Write {m:4+cos(theta)} in terms of {m:t}, as one fraction. Type it like <span class="typed">3t/(1+t^2)</span>.</p>
+      <ol class="ladder"><li>Write {m:4} as {m:frac(4(1+t^2), 1+t^2)}.</li><li>Add the numerators: {m:4(1+t^2)+(1-t^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(5-t^2)/(1+t^2);(-t^2+5)/(1+t^2)">You added 4 to the numerator only, giving {m:frac(5-t^2, 1+t^2)}. The 4 needs the same denominator: {m:4=frac(4(1+t^2), 1+t^2)}, so the numerator is {m:4+4t^2+1-t^2=5+3t^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:4+cos(theta)=frac(4+4t^2+1-t^2, 1+t^2)=frac(5+3t^2, 1+t^2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the formula for {m:sin(theta)} in terms of {m:t=tan(theta/2)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(2t, 1+t^2)}</li>
+        <li data-why="That is the formula for tan theta. It has 1 minus t squared in the denominator, and it comes from dividing the sine formula by the cosine formula.">{m:frac(2t, 1-t^2)}</li>
+        <li data-why="That is the formula for cos theta. Its numerator is 1 minus t squared, and a sine formula starts with 2t because sin theta is two times sine times cosine of the half angle.">{m:frac(1-t^2, 1+t^2)}</li>
+      </ul>
+      <ol class="ladder"><li>Which formula has {m:2t} in the numerator and a plus sign in the denominator?</li><li>Test {m:t=1}: then {m:theta=90deg} and {m:sin(theta)=1}.</li></ol>
+      <div class="solution"><p>{m:sin(theta)=frac(2t, 1+t^2)}. At {m:t=1} it gives {m:frac(2, 2)=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is equal to {m:1+t^2}, where {m:t=tan(theta/2)}?</p>
+      <ul class="options">
+        <li data-correct>{m:sec^2(theta/2)}</li>
+        <li data-why="That is the reciprocal. Since 1 plus tan squared equals sec squared, the value of 1 plus t squared is 1 over cos squared of the half angle, not cos squared.">{m:cos^2(theta/2)}</li>
+        <li data-why="That is a different quantity. The identity is 1 plus tan squared equals sec squared, and it is about squares, so a square of a sine does not appear.">{m:sin^2(theta/2)}</li>
+      </ul>
+      <ol class="ladder"><li>Recall {m:1+tan^2(phi)=sec^2(phi)}.</li><li>Put {m:phi=theta/2}.</li></ol>
+      <div class="solution"><p>{m:1+tan^2(theta/2)=sec^2(theta/2)}, which is why {m:cos^2(theta/2)=frac(1, 1+t^2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Rewriting expressions and proving identities</h2>
+    <p>Because every part is a fraction with denominator {m:1+t^2} (or {m:1-t^2}), an expression in {m:sin(theta)} and {m:cos(theta)} turns into a fraction in {m:t}. The working is nearly always the same: put in the three formulae, write any whole number over {m:1+t^2} too, add the numerators, and cancel. To prove an identity, change both sides into {m:t} and show they are the same.</p>
+    <div class="key">
+      <p><b>Key idea:</b> replace {m:sin(theta)}, {m:cos(theta)} and {m:tan(theta)} by their fractions in {m:t}, and write every number as a fraction with denominator {m:1+t^2}. Three results are worth knowing: {m:1+cos(theta)=frac(2, 1+t^2)}, {m:1-cos(theta)=frac(2t^2, 1+t^2)} and {m:1+sin(theta)=frac((1+t)^2, 1+t^2)}. The first two are shown below, and the third is the faded example. Whenever the working leaves a fraction inside a fraction, multiply the numerator and the denominator by {m:1+t^2} to clear it.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one plus cosine and one minus cosine</h3>
+      <p>Write {m:1+cos(theta)} and {m:1-cos(theta)} in terms of {m:t}.</p>
+      <ol class="steps">
+        <li>Write {m:1=frac(1+t^2, 1+t^2)}. Then {m:1+cos(theta)=frac(1+t^2, 1+t^2)+frac(1-t^2, 1+t^2)=frac(2, 1+t^2)}.</li>
+        <li>And {m:1-cos(theta)=frac(1+t^2, 1+t^2)-frac(1-t^2, 1+t^2)=frac(2t^2, 1+t^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quotient that becomes t</h3>
+      <p>Show that {m:frac(1-cos(theta), sin(theta))=t}.</p>
+      <ol class="steps">
+        <li>The numerator is {m:frac(2t^2, 1+t^2)} and the denominator is {m:frac(2t, 1+t^2)}.</li>
+        <li>Divide: {m:frac(2t^2, 1+t^2)*frac(1+t^2, 2t)=t}.</li>
+        <li>Check with {m:theta=90deg}: {m:frac(1-0, 1)=1} and {m:t=tan(45deg)=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: another quotient</h3>
+      <p>Show that {m:frac(sin(theta), 1+cos(theta))=t}.</p>
+      <ol class="steps">
+        <li>The numerator is {m:frac(2t, 1+t^2)} and the denominator is {m:frac(2, 1+t^2)}.</li>
+        <li>Divide: {m:frac(2t, 1+t^2)*frac(1+t^2, 2)=t}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: proving an identity</h3>
+      <p>Show that {m:tan(theta)+sec(theta)=frac(1+t, 1-t)}.</p>
+      <ol class="steps">
+        <li>{m:sec(theta)=frac(1, cos(theta))=frac(1+t^2, 1-t^2)}, and {m:tan(theta)=frac(2t, 1-t^2)}.</li>
+        <li>Add: {m:frac(2t+1+t^2, 1-t^2)=frac((1+t)^2, (1-t)(1+t))}.</li>
+        <li>Cancel one factor {m:1+t}: the result is {m:frac(1+t, 1-t)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one fraction from several terms</h3>
+      <p>Write {m:5 sin(theta)+2cos(theta)+3} as a single fraction in {m:t}.</p>
+      <ol class="steps">
+        <li>{m:5 sin(theta)=frac(10t, 1+t^2)}, {m:2cos(theta)=frac(2-2t^2, 1+t^2)} and {m:3=frac(3+3t^2, 1+t^2)}.</li>
+        <li>Add the numerators: {m:10t+2-2t^2+3+3t^2=t^2+10t+5}.</li>
+        <li>So {m:5 sin(theta)+2cos(theta)+3=frac(t^2+10t+5, 1+t^2)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking a result with one angle</h3>
+      <p>Check {m:1+cos(theta)=frac(2, 1+t^2)} when {m:theta=120deg}.</p>
+      <ol class="steps">
+        <li>{m:t=tan(60deg)}, so {m:t^2=3} and {m:frac(2, 1+t^2)=frac(2, 4)=frac(1, 2)}.</li>
+        <li>{m:1+cos(120deg)=1-frac(1, 2)=frac(1, 2)}. The two sides agree.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that {m:1+sin(theta)=frac((1+t)^2, 1+t^2)}, and check it for {m:t=2}.</p>
+      <ol class="steps">
+        <li>{m:1+sin(theta)=frac(1+t^2+2t, 1+t^2)}, and the numerator is {m:(1+t)^2}. When {m:t=2} the numerator {m:(1+t)^2} is <span class="blank" data-answers="9">___</span>.</li>
+        <li>When {m:t=2}, the denominator {m:1+t^2} is <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac((1+2)^2, 1+4)=frac(9, 5)}. And {m:sin(theta)=frac(4, 5)} when {m:t=2}, so {m:1+sin(theta)=frac(9, 5)}. They agree.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: rewriting expressions and proving identities</h2>
+    <div class="q" data-answers="(1+3t^2)/(1+t^2);(3t^2+1)/(1+t^2)" data-mode="exact">
+      <p class="qtext">Write {m:2-cos(theta)} in terms of {m:t}, as one fraction. Type it like <span class="typed">3t/(1+t^2)</span>.</p>
+      <ol class="ladder"><li>Write {m:2} as {m:frac(2(1+t^2), 1+t^2)}.</li><li>Subtract the numerators: {m:2(1+t^2)-(1-t^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(3+t^2)/(1+t^2);(t^2+3)/(1+t^2)">You added the cosine instead of subtracting it, which gives the numerator {m:2+2t^2+1-t^2=3+t^2}. The minus sign changes it: {m:2+2t^2-(1-t^2)=1+3t^2}, so the fraction is {m:frac(1+3t^2, 1+t^2)}, not {m:frac(3+t^2, 1+t^2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2-cos(theta)=frac(2+2t^2-1+t^2, 1+t^2)=frac(1+3t^2, 1+t^2)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Given {m:t=3}, use the formulae for {m:sin(theta)} and {m:cos(theta)} to find {m:frac(1-cos(theta), sin(theta))}. Type only the number.</p>
+      <ol class="ladder"><li>With {m:t=3}: {m:sin(theta)=frac(6, 10)} and {m:cos(theta)=frac(-8, 10)}.</li><li>The numerator is {m:1+frac(4, 5)=frac(9, 5)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">You turned the quotient upside down, which is {m:frac(sin(theta), 1-cos(theta))=frac(3/5, 9/5)=frac(1, 3)}. The question has {m:1-cos(theta)} on the numerator: {m:frac(9/5, 3/5)=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1+4/5, 3/5)=frac(9/5, 3/5)=3}, which is {m:t}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:2+3cos(theta)=frac(5+w t^2, 1+t^2)}. Find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:2} as {m:frac(2+2t^2, 1+t^2)}.</li><li>Collect the {m:t^2} terms: {m:2t^2} from the 2 and {m:-3t^2} from the cosine.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You added the numbers 2 and 3, which gives the constant 5 that is already in the numerator. The {m:t^2} terms are {m:2t^2-3t^2=-t^2}, so {m:w=-1}.</li>
+        <li data-if="1">You dropped the sign. {m:3cos(theta)=frac(3-3t^2, 1+t^2)} has {m:-3t^2}, so {m:w=2-3=-1}, not {m:3-2=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2+2t^2+3-3t^2, 1+t^2)=frac(5-t^2, 1+t^2)}, so {m:w=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:5-4cos(theta)=frac(1+w t^2, 1+t^2)}. Find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:5} as {m:frac(5+5t^2, 1+t^2)}.</li><li>{m:-4cos(theta)=frac(-4+4t^2, 1+t^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You combined 5 and {m:-4} as {m:5-4=1} for the {m:t^2} term as well. The {m:t^2} terms are {m:5t^2} and {m:+4t^2}, because {m:-4(1-t^2)=-4+4t^2}. So {m:w=9}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5+5t^2-4+4t^2, 1+t^2)=frac(1+9t^2, 1+t^2)}, so {m:w=9}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:3 sin(theta)-cos(theta)+2=frac(w t^2+6t+1, 1+t^2)}. Find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>{m:3 sin(theta)=frac(6t, 1+t^2)} and {m:2=frac(2+2t^2, 1+t^2)}.</li><li>{m:-cos(theta)=frac(-1+t^2, 1+t^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You wrote {m:-cos(theta)} with {m:-1-t^2} on the numerator, so the {m:t^2} terms were {m:-1+2=1}. The minus applies to both terms: {m:-(1-t^2)=-1+t^2}. The {m:t^2} terms are {m:1+2=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(6t-1+t^2+2+2t^2, 1+t^2)=frac(3t^2+6t+1, 1+t^2)}, so {m:w=3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.364" data-mode="value">
+      <p class="qtext">Use {m:frac(1-cos(theta), sin(theta))=t} to find the value of {m:frac(1-cos(theta), sin(theta))} when {m:theta=40deg}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The quotient equals {m:t=tan(theta/2)}.</li><li>Halve the angle: {m:theta/2=20deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.839">You used {m:tan(40deg)=0.839}. The quotient equals {m:tan(theta/2)=tan(20deg)=0.364}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1-cos(40deg), sin(40deg))=tan(20deg)=0.364}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is equal to {m:frac(1-cos(theta), 1+cos(theta))}?</p>
+      <ul class="options">
+        <li data-correct>{m:t^2}</li>
+        <li data-why="That is the value of the quotient with sin theta on the numerator and 1 plus cos theta on the denominator. Here the numerator is 2t squared over 1 plus t squared, and dividing by 2 over 1 plus t squared leaves t squared.">{m:t}</li>
+        <li data-why="That turns the quotient upside down. The numerator, 1 minus cos theta, is the one with the t squared in it, so the answer is t squared and not one over t squared.">{m:frac(1, t^2)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:1-cos(theta)=frac(2t^2, 1+t^2)} and {m:1+cos(theta)=frac(2, 1+t^2)}.</li><li>Divide the first by the second.</li></ol>
+      <div class="solution"><p>{m:frac(2t^2, 1+t^2)*frac(1+t^2, 2)=t^2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why do you multiply the numerator and the denominator of a combined fraction in {m:t} by {m:1+t^2}?</p>
+      <ul class="options">
+        <li data-correct>It clears the small fractions, leaving polynomials in {m:t}</li>
+        <li data-why="The value of 1 plus t squared is not 1, so multiplying by it changes the form of the fraction but not its value. It is used because it removes the small fractions, not because it is equal to 1.">Because {m:1+t^2} is always equal to 1, so the value of the fraction is kept</li>
+        <li data-why="Multiplying a fraction's numerator and denominator by the same number does not make t any smaller. It keeps the value the same while removing the fractions inside the fraction.">To make {m:t} smaller, so the numbers are easier to use by hand</li>
+      </ul>
+      <ol class="ladder"><li>Each small fraction has denominator {m:1+t^2} or {m:1-t^2}.</li><li>What happens to {m:frac(2t, 1+t^2)} when you multiply it by {m:1+t^2}?</li></ol>
+      <div class="solution"><p>Multiplying by {m:1+t^2} turns {m:frac(2t, 1+t^2)} into {m:2t}, so no fraction is left inside the main one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Solving a cosine plus b sine equals c</h2>
+    <p>An equation such as {m:3 cos(theta)+4 sin(theta)=4} has both a cosine and a sine, so no single inverse function undoes it. The t-formulae make it a quadratic in {m:t}. Solve the quadratic, then turn each value of {m:t} back into an angle. There is one trap: the method cannot see {m:theta=180deg}, because {m:t} is undefined there, so you must test {m:180deg} in the original equation yourself.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to solve {m:a cos(theta)+b sin(theta)=c}: (1) replace {m:cos(theta)} and {m:sin(theta)} by the {m:t}-formulae and multiply every term by {m:1+t^2}. (2) Collect the terms into the quadratic {m:(a+c)t^2-2b t+(c-a)=0}. (3) Solve for {m:t}. (4) For each {m:t}, find {m:theta/2=tan^(-1)(t)}, adding {m:180deg} if {m:t} is negative so that {m:theta/2} lies between {m:0deg} and {m:180deg}, then double it. (5) Always test {m:theta=180deg} in the original equation.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two solutions</h3>
+      <p>Solve {m:2 sin(theta)+cos(theta)=1} for {m:0<=theta<360deg}. Give angles to 1 decimal place.</p>
+      <ol class="steps">
+        <li>Substitute: {m:frac(4t, 1+t^2)+frac(1-t^2, 1+t^2)=1}. Multiply by {m:1+t^2}: {m:4t+1-t^2=1+t^2}.</li>
+        <li>Collect the terms: {m:2t^2-4t=0}, so {m:2t(t-2)=0} and {m:t=0} or {m:t=2}.</li>
+        <li>{m:t=0} gives {m:theta=0deg}. {m:t=2} gives {m:theta/2=63.43deg}, so {m:theta=126.9deg}.</li>
+        <li>Test {m:theta=180deg}: {m:2*0+(-1)=-1}, which is not 1. So {m:theta=0deg} or {m:theta=126.9deg}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the general quadratic</h3>
+      <p>Solve {m:3 cos(theta)+4 sin(theta)=4} for {m:0<=theta<360deg}.</p>
+      <ol class="steps">
+        <li>Here {m:a=3}, {m:b=4} and {m:c=4}. The quadratic {m:(a+c)t^2-2b t+(c-a)=0} is {m:7t^2-8t+1=0}.</li>
+        <li>Factorise: {m:(7t-1)(t-1)=0}, so {m:t=frac(1, 7)} or {m:t=1}.</li>
+        <li>{m:t=frac(1, 7)} gives {m:theta/2=8.13deg}, so {m:theta=16.3deg}. {m:t=1} gives {m:theta=90deg}.</li>
+        <li>At {m:theta=180deg}: {m:3(-1)+0=-3}, which is not 4. So {m:theta=16.3deg} or {m:theta=90deg}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative value of t</h3>
+      <p>Solve {m:3 sin(theta)-4cos(theta)=3} for {m:0<=theta<360deg}.</p>
+      <ol class="steps">
+        <li>Here {m:a=-4}, {m:b=3} and {m:c=3}. The quadratic is {m:(a+c)t^2-2b t+(c-a)=-t^2-6t+7=0}, so {m:t^2+6t-7=0}.</li>
+        <li>Factorise: {m:(t+7)(t-1)=0}, so {m:t=-7} or {m:t=1}.</li>
+        <li>{m:t=1} gives {m:theta=90deg}. For {m:t=-7}, {m:tan^(-1)(-7)=-81.87deg}, which is not between {m:0deg} and {m:180deg}, so add {m:180deg}: {m:theta/2=98.13deg} and {m:theta=196.3deg}.</li>
+        <li>At {m:theta=180deg}: {m:0-4(-1)=4}, which is not 3. So {m:theta=90deg} or {m:theta=196.3deg}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the solution the method loses</h3>
+      <p>Solve {m:3 cos(theta)+4 sin(theta)=-3} for {m:0<=theta<360deg}.</p>
+      <ol class="steps">
+        <li>Substitute and multiply by {m:1+t^2}: {m:3(1-t^2)+8t=-3(1+t^2)}, so {m:3-3t^2+8t=-3-3t^2}.</li>
+        <li>The {m:t^2} terms cancel, leaving {m:8t+6=0}, so {m:t=-frac(3, 4)}. This is {m:c=-a}, so the quadratic has only one root.</li>
+        <li>{m:tan^(-1)(-0.75)=-36.87deg}, so {m:theta/2=143.13deg} and {m:theta=286.3deg}.</li>
+        <li>Test {m:theta=180deg}: {m:3(-1)+4*0=-3}, which is the right-hand side. So {m:theta=180deg} is also a solution, and the method had lost it.</li>
+        <li>The solutions are {m:theta=180deg} and {m:theta=286.3deg}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one repeated root</h3>
+      <p>Solve {m:5 cos(theta)+12 sin(theta)=13} for {m:0<=theta<360deg}.</p>
+      <ol class="steps">
+        <li>The quadratic is {m:(5+13)t^2-24t+(13-5)=0}, which is {m:18t^2-24t+8=0}, so {m:9t^2-12t+4=0}.</li>
+        <li>This is {m:(3t-2)^2=0}, so {m:t=frac(2, 3)} only. Then {m:theta/2=33.69deg} and {m:theta=67.4deg}.</li>
+        <li>At {m:theta=180deg}: {m:-5}, which is not 13. So the only solution is {m:theta=67.4deg}. The largest value of {m:5 cos(theta)+12 sin(theta)} is 13, so the equation only just has a solution.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no solutions</h3>
+      <p>Show that {m:cos(theta)+sin(theta)=2} has no solution.</p>
+      <ol class="steps">
+        <li>The quadratic is {m:(1+2)t^2-2t+(2-1)=3t^2-2t+1=0}.</li>
+        <li>The discriminant is {m:(-2)^2-4*3*1=4-12=-8}, which is negative, so there is no real {m:t}.</li>
+        <li>At {m:theta=180deg}: {m:-1}, which is not 2. So there is no solution.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:4 cos(theta)+3 sin(theta)=4} for {m:0<=theta<360deg}. Give angles to 1 decimal place.</p>
+      <ol class="steps">
+        <li>The quadratic is {m:(4+4)t^2-6t+(4-4)=0}, which is {m:w t^2-6t=0}, where {m:w=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>So {m:t=0} or {m:t=frac(3, 4)}. The second value gives {m:theta=}<span class="blank" data-answers="73.7">___</span> degrees, and {m:t=0} gives {m:theta=0deg}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:8t^2-6t=2t(4t-3)=0}. {m:theta/2=tan^(-1)(0.75)=36.87deg}, so {m:theta=73.7deg}. At {m:180deg}: {m:-4}, which is not 4. The solutions are {m:0deg} and {m:73.7deg}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: solving a cosine plus b sine equals c</h2>
+    <div class="q" data-answers="134.8" data-mode="value">
+      <p class="qtext">{m:5 cos(theta)+12 sin(theta)=5} has two solutions for {m:0<=theta<360deg}. One is {m:theta=0deg}. Find the other, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The quadratic is {m:10t^2-24t=0}. The root that is not 0 is {m:t=frac(12, 5)}.</li><li>{m:theta=2tan^(-1)(2.4)}. Keep two decimal places in {m:theta/2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="67.4">You stopped at {m:theta/2=tan^(-1)(2.4)=67.38deg}. The angle {m:theta} is twice that, {m:theta=134.8deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:10t^2-24t=2t(5t-12)=0}, so {m:t=frac(12, 5)}. {m:theta/2=67.38deg}, so {m:theta=134.8deg}.</p></div>
+    </div>
+    <div class="q" data-answers="61.9" data-mode="value">
+      <p class="qtext">{m:8 cos(theta)+15 sin(theta)=17} has exactly one solution for {m:0<=theta<360deg}. Find it, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The quadratic is {m:25t^2-30t+9=0}, which is a perfect square.</li><li>{m:(5t-3)^2=0}, so {m:t=0.6}. Then {m:theta/2=30.96deg} (keep two decimal places).</li></ol>
+      <ul class="wrong">
+        <li data-if="31">You stopped at {m:theta/2=tan^(-1)(0.6)=30.96deg}, which is 31 to the nearest degree. The angle {m:theta} is twice that, {m:theta=61.9deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:25t^2-30t+9=(5t-3)^2=0}, so {m:t=frac(3, 5)}. {m:theta/2=30.96deg}, so {m:theta=61.9deg}.</p></div>
+    </div>
+    <div class="q" data-answers="110.6" data-mode="value">
+      <p class="qtext">{m:7 cos(theta)+24 sin(theta)=20} becomes {m:27t^2-48t+13=0}, with roots {m:t=frac(1, 3)} and {m:t=frac(13, 9)}. Find the larger of the two solutions for {m:theta}, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The larger {m:t} gives the larger angle, so use {m:t=frac(13, 9)}.</li><li>{m:theta/2=tan^(-1)(frac(13, 9))=55.30deg} (two decimal places).</li></ol>
+      <ul class="wrong">
+        <li data-if="55.3">You stopped at {m:theta/2=55.30deg}. The angle {m:theta} is twice that, {m:theta=110.6deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:theta/2=tan^(-1)(frac(13, 9))=55.30deg}, so {m:theta=110.6deg}. (The other root gives {m:theta=36.9deg}.)</p></div>
+    </div>
+    <div class="q" data-answers="224.8" data-mode="value">
+      <p class="qtext">{m:5 cos(theta)+12 sin(theta)=-12} has solutions {m:theta=270deg} and one other, for {m:0<=theta<360deg}. The quadratic is {m:7t^2+24t+17=0}, with roots {m:-1} and {m:-frac(17, 7)}. Find the other solution, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>{m:t=-1} gives {m:theta=270deg}. Use {m:t=-frac(17, 7)} for the other.</li><li>{m:tan^(-1)(-frac(17, 7))=-67.62deg}. Add {m:180deg} to get {m:theta/2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-135.2">You doubled the negative angle, {m:2*(-67.62deg)=-135.2deg}, which is outside the range. Add {m:180deg} to {m:theta/2} first: {m:theta/2=112.38deg}, so {m:theta=224.8deg}. (Equivalently, {m:-135.2deg+360deg=224.8deg}.)</li>
+      </ul>
+      <div class="solution"><p>{m:theta/2=-67.62deg+180deg=112.38deg}, so {m:theta=224.8deg}.</p></div>
+    </div>
+    <div class="q" data-answers="225.2" data-mode="value">
+      <p class="qtext">{m:12 cos(theta)+5 sin(theta)=-12} has the solution {m:theta=180deg} and one other, for {m:0<=theta<360deg}. The {m:t^2} terms cancel, leaving {m:-10t-24=0}. Find the other solution, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:-10t-24=0}: {m:t=-2.4}.</li><li>{m:tan^(-1)(-2.4)=-67.38deg}. Add {m:180deg} to get {m:theta/2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-134.8">You doubled the negative angle, {m:2*(-67.38deg)=-134.8deg}, which is outside the range. Adding {m:360deg} gives {m:225.2deg}, which is the same as {m:theta/2=112.62deg} doubled.</li>
+      </ul>
+      <div class="solution"><p>{m:t=-frac(12, 5)}. {m:theta/2=-67.38deg+180deg=112.62deg}, so {m:theta=225.2deg}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:5 cos(theta)-3 sin(theta)=4} becomes {m:9t^2+w t-1=0}. Find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>Use {m:(a+c)t^2-2b t+(c-a)=0} with {m:a=5}, {m:b=-3} and {m:c=4}.</li><li>The coefficient of {m:t} is {m:-2b}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-6">You used {m:2b=-6} without changing the sign. The coefficient is {m:-2b}, and {m:b=-3}, so {m:-2*(-3)=6}.</li>
+        <li data-if="3">You used {m:-b=3} and left out the 2. The coefficient of {m:t} is {m:-2b=-2*(-3)=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:5(1-t^2)-6t=4(1+t^2)} gives {m:9t^2+6t-1=0}, so {m:w=6}.</p></div>
+    </div>
+    <div class="q" data-answers="-44" data-mode="value">
+      <p class="qtext">{m:2 cos(theta)+sin(theta)=4} becomes {m:6t^2-2t+2=0}. Find the discriminant {m:q^2-4p r} of this quadratic in {m:t}, with {m:p=6}, {m:q=-2} and {m:r=2}. Type only the number.</p>
+      <ol class="ladder"><li>{m:q^2=(-2)^2}.</li><li>{m:4p r=4*6*2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-52">You squared {m:-2} as {m:-4}, which gives {m:-4-48=-52}. A square is never negative: {m:(-2)^2=4}, so the discriminant is {m:4-48=-44}.</li>
+      </ul>
+      <div class="solution"><p>{m:(-2)^2-4*6*2=4-48=-44}. It is negative, so the equation has no solution.</p></div>
+    </div>
+    <div class="q" data-answers="0.490" data-mode="value">
+      <p class="qtext">{m:t=tan(theta/2)=frac(1, 4)} and {m:0<theta<pi}. Find {m:theta} in radians, to 3 decimal places.</p>
+      <ol class="ladder"><li>Put the calculator in radian mode.</li><li>{m:tan^(-1)(0.25)=0.245}. Double it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.245">You stopped at {m:theta/2=tan^(-1)(0.25)=0.245}. The angle {m:theta} is twice that, {m:theta=0.490}.</li>
+      </ul>
+      <div class="solution"><p>{m:theta=2tan^(-1)(0.25)=2*0.245=0.490}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">When you solve {m:a cos(theta)+b sin(theta)=c} with the t-formulae, which value of {m:theta} must you test in the original equation separately?</p>
+      <ul class="options">
+        <li data-correct>{m:theta=180deg}, because {m:t} is undefined there</li>
+        <li data-why="The angle 0 degrees gives t equal to 0, which is a perfectly good value, so the method already covers it. It is 180 degrees that cannot be written with t.">{m:theta=0deg}, because {m:t=0} is not allowed</li>
+        <li data-why="At 90 degrees, t equals 1, which is defined. The tangent of 90 degrees is a problem for tan theta itself, but the substitution uses tan of theta over 2, which is tan of 45 degrees.">{m:theta=90deg}, because {m:tan(theta)} is undefined there</li>
+      </ul>
+      <ol class="ladder"><li>Where is {m:tan(theta/2)} undefined?</li><li>{m:theta/2=90deg}.</li></ol>
+      <div class="solution"><p>{m:tan(theta/2)} is undefined at {m:theta=180deg}, so any solution there is lost and has to be tested.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which numbers does {m:a cos(theta)+b sin(theta)=c} become an equation with no {m:t^2} term, so that the method loses a solution?</p>
+      <ul class="options">
+        <li data-correct>When {m:c=-a}</li>
+        <li data-why="When c equals a, the constant term c minus a is zero, so t equals 0 is a root. The t squared term is still there, because a plus c is then 2a, which is not zero unless a is zero.">When {m:c=a}, because the constant term vanishes</li>
+        <li data-why="When b is zero the middle term disappears, but the t squared term is still there. The lost solution happens when the t squared term vanishes, which is when c is minus a.">When {m:b=0}, because the middle term vanishes</li>
+      </ul>
+      <ol class="ladder"><li>The quadratic is {m:(a+c)t^2-2b t+(c-a)=0}.</li><li>When is {m:a+c=0}?</li></ol>
+      <div class="solution"><p>The {m:t^2} term vanishes when {m:a+c=0}, that is {m:c=-a}. Then {m:theta=180deg} satisfies {m:a(-1)+b*0=-a=c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An equation gives {m:t=-frac(1, 2)}, and the solutions are wanted for {m:0<=theta<360deg}. Which value of {m:theta} is the solution?</p>
+      <ul class="options">
+        <li data-correct>{m:306.9deg}</li>
+        <li data-why="That is twice the inverse tangent, the doubled negative angle, which is outside the range from 0 to 360 degrees. Add 360 degrees: minus 53.1 plus 360 is 306.9.">{m:-53.1deg}</li>
+        <li data-why="That is the angle for t equal to plus one half. The value is minus one half, so the angle is in a different part of the circle, where sin theta is negative.">{m:53.1deg}</li>
+      </ul>
+      <ol class="ladder"><li>{m:tan^(-1)(-frac(1, 2))=-26.57deg}. Add {m:180deg} to get {m:theta/2}.</li><li>{m:theta/2=153.43deg}.</li></ol>
+      <div class="solution"><p>{m:theta/2=-26.57deg+180deg=153.43deg}, so {m:theta=306.9deg}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Integrating with the substitution</h2>
+    <p>The same substitution turns an integral in {m:theta} into an integral in {m:t}. Three things have to be changed: the integrand (by the {m:t}-formulae), the small piece {m:d theta} (by a derivative), and, for a definite integral, the limits. After that the integral is a fraction in {m:t}, which you can often do at sight.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with {m:t=tan(theta/2)}, {m:frac(dt, d theta)=frac(1, 2)sec^2(theta/2)=frac(1, 2)(1+t^2)}, so {m:d theta=frac(2, 1+t^2) dt}. For a definite integral, change each limit with {m:t=tan(theta/2)}: {m:theta=0} gives {m:t=0}, {m:theta=frac(pi, 2)} gives {m:t=1}. The range of {m:theta} must not include {m:theta=pi}, where {m:t} is undefined.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the small piece d theta</h3>
+      <p>Show that {m:d theta=frac(2, 1+t^2) dt}.</p>
+      <ol class="steps">
+        <li>{m:t=tan(theta/2)}, so {m:frac(dt, d theta)=frac(1, 2)sec^2(theta/2)}.</li>
+        <li>{m:sec^2(theta/2)=1+tan^2(theta/2)=1+t^2}, so {m:frac(dt, d theta)=frac(1+t^2, 2)}.</li>
+        <li>Turn it over: {m:frac(d theta, dt)=frac(2, 1+t^2)}, which is {m:d theta=frac(2, 1+t^2) dt}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an indefinite integral</h3>
+      <p>Find {m:int() frac(1, 1+cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>{m:1+cos(theta)=frac(2, 1+t^2)}, so {m:frac(1, 1+cos(theta))=frac(1+t^2, 2)}.</li>
+        <li>The integral becomes {m:int() frac(1+t^2, 2)*frac(2, 1+t^2) dt=int() 1 dt}.</li>
+        <li>So the result is {m:t+C=tan(theta/2)+C}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one over sine</h3>
+      <p>Find {m:int() frac(1, sin(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>{m:frac(1, sin(theta))=frac(1+t^2, 2t)}, and {m:d theta=frac(2, 1+t^2) dt}.</li>
+        <li>The integral becomes {m:int() frac(1+t^2, 2t)*frac(2, 1+t^2) dt=int() frac(1, t) dt}.</li>
+        <li>So the result is {m:ln(abs(t))+C=ln(abs(tan(theta/2)))+C}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: changing the limits</h3>
+      <p>Find {m:int(0, pi/3) frac(1, 1+cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>When {m:theta=0}, {m:t=tan(0)=0}. When {m:theta=frac(pi, 3)}, {m:t=tan(frac(pi, 6))=frac(1, sqrt(3))}.</li>
+        <li>The integrand was shown to become 1, so the integral is {m:int(0, 1/sqrt(3)) 1 dt=[t]=frac(1, sqrt(3))}.</li>
+        <li>As a decimal this is {m:0.577}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one plus sine</h3>
+      <p>Find {m:int(0, pi/2) frac(1, 1+sin(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>The limits: {m:theta=0} gives {m:t=0}, and {m:theta=frac(pi, 2)} gives {m:t=tan(frac(pi, 4))=1}.</li>
+        <li>{m:1+sin(theta)=frac((1+t)^2, 1+t^2)}, so the integrand is {m:frac(1+t^2, (1+t)^2)*frac(2, 1+t^2)=frac(2, (1+t)^2)}.</li>
+        <li>So the integral is {m:int(0, 1) frac(2, (1+t)^2) dt=[-frac(2, 1+t)]_0^1=-1-(-2)=1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant plus cosine</h3>
+      <p>Find the exact value of {m:int(0, pi/2) frac(1, 2+cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>{m:2+cos(theta)=frac(2+2t^2+1-t^2, 1+t^2)=frac(3+t^2, 1+t^2)}.</li>
+        <li>The integrand is {m:frac(1+t^2, 3+t^2)*frac(2, 1+t^2)=frac(2, 3+t^2)}, and the limits are {m:t=0} to {m:t=1}.</li>
+        <li>{m:int(0, 1) frac(2, 3+t^2) dt=frac(2, sqrt(3))[tan^(-1)(frac(t, sqrt(3)))]_0^1=frac(2, sqrt(3))*frac(pi, 6)}.</li>
+        <li>So the value is {m:frac(pi, 3 sqrt(3))}, which is about {m:0.605}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why the range cannot cross pi</h3>
+      <p>Why can the substitution not be used for {m:int(0, 2 pi) frac(1, 2+cos(theta)) d theta} as it stands?</p>
+      <ol class="steps">
+        <li>As {m:theta} goes from 0 to {m:pi}, {m:t=tan(theta/2)} climbs without limit. It is undefined at {m:theta=pi}.</li>
+        <li>So {m:t} cannot be one continuous variable over the whole range. Split the range at {m:pi}, or use symmetry, and treat each half by itself.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int(0, pi/2) frac(1, 1+sin(theta)+cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>{m:1+sin(theta)+cos(theta)=frac(1+t^2+2t+1-t^2, 1+t^2)=frac(2+w t, 1+t^2)}, where {m:w=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The integrand is {m:frac(1+t^2, 2+2t)*frac(2, 1+t^2)=frac(1, 1+t)}. So the integral is {m:int(0, 1) frac(1, 1+t) dt=[ln(1+t)]_0^1}, which is ln of <span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:ln(2)-ln(1)=ln(2)}, which is about {m:0.693}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: integrating with the substitution</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The substitution gives {m:d theta} equal to a number times {m:frac(dt, 1+t^2)}. Find the number. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:t=tan(theta/2)} with respect to {m:theta}.</li><li>The chain rule gives a factor {m:frac(1, 2)}, so {m:frac(dt, d theta)=frac(1, 2)(1+t^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You left out the factor {m:frac(1, 2)} from the chain rule, so {m:frac(dt, d theta)=1+t^2} and the number was 1. With the {m:frac(1, 2)}, {m:frac(dt, d theta)=frac(1+t^2, 2)}, so the number is 2.</li>
+        <li data-if="1/2">You did not turn {m:frac(dt, d theta)=frac(1+t^2, 2)} upside down, so the number was {m:frac(1, 2)}. {m:d theta} goes on the numerator, so {m:d theta=frac(2, 1+t^2) dt}, and the number is 2.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dt, d theta)=frac(1+t^2, 2)}, so {m:d theta=frac(2, 1+t^2) dt}. The number is 2.</p></div>
+    </div>
+    <div class="q" data-answers="3.732" data-mode="value">
+      <p class="qtext">An integral runs from {m:theta=0} to {m:theta=frac(5 pi, 6)}. What is the upper limit for {m:t=tan(theta/2)}? Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>Halve the angle first: {m:frac(5 pi, 12)}.</li><li>Use radian mode: {m:tan(frac(5 pi, 12))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.577">You used {m:tan(frac(5 pi, 6))=-0.577}. The limit for {m:t} is {m:tan(theta/2)=tan(frac(5 pi, 12))=3.732}.</li>
+      </ul>
+      <div class="solution"><p>{m:t=tan(frac(5 pi, 12))=3.732}.</p></div>
+    </div>
+    <div class="q" data-answers="0.206" data-mode="value">
+      <p class="qtext">Find {m:int(0, pi/2) frac(1, 7+cos(theta)) d theta}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The integrand becomes {m:frac(2, 8+6t^2)=frac(1, 4+3t^2)}, and the limits for {m:t} are {m:0} and {m:tan(frac(pi, 4))=1}.</li><li>{m:int() frac(1, 4+3t^2) dt=frac(1, 2 sqrt(3))tan^(-1)(frac(sqrt(3) t, 2))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.103">You left out the 2 in {m:d theta=frac(2, 1+t^2) dt}, so the integrand was {m:frac(1, 8+6t^2)} and the answer was {m:0.103}. With the 2 the integral is twice as big: {m:0.206}.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 1) frac(1, 4+3t^2) dt=frac(1, 2 sqrt(3))tan^(-1)(frac(sqrt(3), 2))=0.206}.</p></div>
+    </div>
+    <div class="q" data-answers="ln(3);ln3" data-mode="exact">
+      <p class="qtext">Find the exact value of {m:int(pi/3, 2 pi/3) frac(1, sin(theta)) d theta}. Type it like <span class="typed">ln(5)/4</span>.</p>
+      <ol class="ladder"><li>The integral is {m:[ln(abs(tan(theta/2)))]} between the limits.</li><li>{m:tan(frac(pi, 3))=sqrt(3)} and {m:tan(frac(pi, 6))=frac(1, sqrt(3))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="ln(3)/2;(1/2)ln(3);0.5ln(3);ln(sqrt(3))">You left out the lower limit, {m:tan(frac(pi, 6))=frac(1, sqrt(3))}, and gave {m:ln(sqrt(3))=frac(1, 2)ln(3)}. The value is {m:ln(sqrt(3))-ln(frac(1, sqrt(3)))=ln(3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:ln(sqrt(3))-ln(frac(1, sqrt(3)))=ln(3)}.</p></div>
+    </div>
+    <div class="q" data-answers="2.732" data-mode="value">
+      <p class="qtext">Find {m:int(pi/2, 5 pi/6) frac(1, 1+cos(theta)) d theta}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The antiderivative is {m:tan(theta/2)}.</li><li>Upper limit minus lower limit: {m:tan(frac(5 pi, 12))-tan(frac(pi, 4))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.732">You added the two values, {m:3.732+1=4.732}. A definite integral is the upper value minus the lower one: {m:3.732-1=2.732}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(frac(5 pi, 12))-tan(frac(pi, 4))=3.732-1=2.732}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The substitution turns {m:int() frac(1, 1-cos(theta)) d theta} into {m:int() frac(1, t^w) dt}. Find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>{m:1-cos(theta)=frac(2t^2, 1+t^2)}.</li><li>Multiply its reciprocal by {m:frac(2, 1+t^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You used {m:1-cos(theta)=frac(2t, 1+t^2)}, which has a single {m:t}. The numerator is {m:(1+t^2)-(1-t^2)=2t^2}, so the integrand is {m:frac(1+t^2, 2t^2)*frac(2, 1+t^2)=frac(1, t^2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1+t^2, 2t^2)*frac(2, 1+t^2)=frac(1, t^2)}, so {m:w=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The substitution is used on {m:int() frac(1, 5+cos(theta)) d theta}. What integral in {m:t} does it give?</p>
+      <ul class="options">
+        <li data-correct>{m:int() frac(1, 3+2t^2) dt}</li>
+        <li data-why="That keeps the 2 from d theta but not the factor of 2 in the denominator. For 5 plus cos theta the denominator is 6 plus 4t squared, and the 2 in the numerator cancels with one factor of 2 in it.">{m:int() frac(2, 5+t^2) dt}</li>
+        <li data-why="That has the wrong sign on the t squared term. The cosine is 1 minus t squared over 1 plus t squared, so 5 plus cos theta gives a plus sign on t squared in the denominator, not a minus.">{m:int() frac(1, 3-2t^2) dt}</li>
+      </ul>
+      <ol class="ladder"><li>{m:5+cos(theta)=frac(5+5t^2+1-t^2, 1+t^2)}.</li><li>The numerator is {m:6+4t^2}. Multiply the reciprocal by {m:frac(2, 1+t^2)}.</li></ol>
+      <div class="solution"><p>{m:frac(1+t^2, 6+4t^2)*frac(2, 1+t^2)=frac(2, 6+4t^2)=frac(1, 3+2t^2)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can the substitution {m:t=tan(theta/2)} not be used directly on an integral from {m:theta=0} to {m:theta=2 pi}?</p>
+      <ul class="options">
+        <li data-correct>{m:t} is undefined at {m:theta=pi}, inside the range</li>
+        <li data-why="The small piece d theta equals 2 over 1 plus t squared times dt, which is never zero. The difficulty is not with d theta but with t itself, which is not defined at one angle inside the range.">{m:d theta} is zero at some point of the range, so the integrand blows up</li>
+        <li data-why="The sign of cos theta plays no part. The substitution works for positive and negative cosines alike. What matters is that the range includes an angle where t is undefined.">{m:cos(theta)} is negative for part of the range, which the formulae do not allow</li>
+      </ul>
+      <ol class="ladder"><li>Where is {m:tan(theta/2)} undefined?</li><li>Is that angle between 0 and {m:2 pi}?</li></ol>
+      <div class="solution"><p>{m:tan(theta/2)} is undefined at {m:theta=pi}, which lies between 0 and {m:2 pi}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Integrals that give an inverse tangent or a logarithm</h2>
+    <p>For {m:int() frac(1, a+b cos(theta)) d theta} the substitution gives {m:int() frac(2, (a+b)+(a-b)t^2) dt}. What you do next depends on the sign of {m:a-b}. If {m:a} is larger than {m:b} (both positive), the denominator is a sum of positive terms, and the integral is an inverse tangent. If {m:b} is larger, the {m:t^2} term is negative, the denominator factorises, and partial fractions give a logarithm. For a sine in the denominator, complete the square.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:a+b cos(theta)=frac((a+b)+(a-b)t^2, 1+t^2)}, so the integrand becomes {m:frac(2, (a+b)+(a-b)t^2)}. Use {m:int() frac(1, h^2+t^2) dt=frac(1, h)tan^(-1)(frac(t, h))+C} when both terms are positive, where {m:h} is a positive number. When {m:a-b} is negative, write {m:frac(1, h^2-t^2)=frac(1, 2h)(frac(1, h-t)+frac(1, h+t))}, and integrate to get {m:frac(1, 2h)ln(frac(h+t, h-t))}. For {m:a+b sin(theta)} the denominator is a quadratic in {m:t}: complete the square.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an inverse tangent</h3>
+      <p>Find {m:int(0, pi/2) frac(1, 5+4cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>{m:5+4cos(theta)=frac(5+5t^2+4-4t^2, 1+t^2)=frac(9+t^2, 1+t^2)}. The limits are {m:t=0} to {m:t=1}.</li>
+        <li>The integral is {m:int(0, 1) frac(2, 9+t^2) dt=frac(2, 3)[tan^(-1)(frac(t, 3))]_0^1=frac(2, 3)tan^(-1)(frac(1, 3))}.</li>
+        <li>This is {m:frac(2, 3)*0.32175=0.2145}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm from partial fractions</h3>
+      <p>Find the exact value of {m:int(0, pi/2) frac(1, 3+5cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>{m:3+5cos(theta)=frac(3+3t^2+5-5t^2, 1+t^2)=frac(8-2t^2, 1+t^2)}. The integrand is {m:frac(2, 8-2t^2)=frac(1, 4-t^2)}.</li>
+        <li>Partial fractions: {m:frac(1, 4-t^2)=frac(A, 2-t)+frac(B, 2+t)}, and {m:A=B=frac(1, 4)}.</li>
+        <li>So the integral is {m:frac(1, 4)[ln(2+t)-ln(2-t)]_0^1}.</li>
+        <li>At {m:t=1} the bracket is {m:ln(3)-ln(1)=ln(3)}, and at {m:t=0} it is {m:ln(2)-ln(2)=0}. The value is {m:frac(1, 4)ln(3)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: completing the square</h3>
+      <p>Find {m:int(0, pi/2) frac(1, 13+5 sin(theta)) d theta}, as a decimal to 3 decimal places.</p>
+      <ol class="steps">
+        <li>{m:13+5 sin(theta)=frac(13+13t^2+10t, 1+t^2)}, so the integrand is {m:frac(2, 13t^2+10t+13)}.</li>
+        <li>Complete the square: {m:13t^2+10t+13=13((t+frac(5, 13))^2+frac(144, 169))}.</li>
+        <li>So the integral is {m:int(0, 1) frac(2, 13t^2+10t+13) dt=frac(1, 6)[tan^(-1)(frac(13t+5, 12))]_0^1}.</li>
+        <li>That is {m:frac(1, 6)(tan^(-1)(1.5)-tan^(-1)(frac(5, 12)))=frac(1, 6)(0.98279-0.39479)=0.098}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing the form</h3>
+      <p>For each integral, say whether the answer is an inverse tangent or a logarithm: (i) {m:int() frac(1, 6+cos(theta)) d theta}, (ii) {m:int() frac(1, 2+3cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>(i) {m:a-b=6-1=5} is positive, so the denominator is {m:7+5t^2} and the answer is an inverse tangent.</li>
+        <li>(ii) {m:a-b=2-3=-1} is negative, so the denominator is {m:5-t^2}, which factorises, and the answer is a logarithm.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:int(0, pi/2) frac(1, 5+3cos(theta)) d theta}.</p>
+      <ol class="steps">
+        <li>{m:5+3cos(theta)=frac(8+2t^2, 1+t^2)}, so the integrand is {m:frac(2, 8+2t^2)=frac(1, 4+t^2)}. The number {m:8} is {m:a+b}, and {m:2} is {m:a-b}, where {m:a=5} and {m:b=3}.</li>
+        <li>{m:int(0, 1) frac(1, 4+t^2) dt=frac(1, w)tan^(-1)(frac(1, w))}, where {m:w=}<span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)tan^(-1)(frac(1, 2))=frac(1, 2)*0.46365=0.2318}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: integrals that give an inverse tangent or a logarithm</h2>
+    <div class="q" data-answers="ln(2)/3;(1/3)ln(2);ln2/3" data-mode="exact">
+      <p class="qtext">Find the exact value of {m:int(0, pi/2) frac(1, 4+5cos(theta)) d theta}. Type it like <span class="typed">ln(5)/4</span>.</p>
+      <ol class="ladder"><li>The integrand becomes {m:frac(2, 9-t^2)} and the limits are {m:t=0} to {m:t=1}.</li><li>{m:frac(2, 9-t^2)=frac(1, 3)(frac(1, 3-t)+frac(1, 3+t))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="ln(2)">You left out the factor {m:frac(1, 3)} from the partial fractions. {m:frac(2, 9-t^2)=frac(1, 3)(frac(1, 3-t)+frac(1, 3+t))}, so the value is {m:frac(1, 3)ln(2)}, not {m:ln(2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 3)[ln(3+t)-ln(3-t)]_0^1=frac(1, 3)(ln(4)-ln(2))=frac(1, 3)ln(2)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.072" data-mode="value">
+      <p class="qtext">Find {m:int(0, pi/2) frac(1, 17+8cos(theta)) d theta}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The integrand becomes {m:frac(2, 25+9t^2)}.</li><li>{m:int() frac(2, 25+9t^2) dt=frac(2, 15)tan^(-1)(frac(3t, 5))}. Evaluate from {m:t=0} to {m:t=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.540">You left out the factor {m:frac(2, 15)}, and gave {m:tan^(-1)(0.6)=0.540}. Multiply by {m:frac(2, 15)}: {m:frac(2, 15)*0.5404=0.072}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2, 15)tan^(-1)(0.6)=frac(2, 15)*0.5404=0.072}.</p></div>
+    </div>
+    <div class="q" data-answers="ln(5)/12;(1/12)ln(5)" data-mode="exact">
+      <p class="qtext">Find the exact value of {m:int(0, pi/2) frac(1, 5+13cos(theta)) d theta}. Type it like <span class="typed">ln(5)/4</span>.</p>
+      <ol class="ladder"><li>The integrand becomes {m:frac(2, 18-8t^2)=frac(1, 9-4t^2)}.</li><li>{m:frac(1, 9-4t^2)=frac(1, 6)(frac(1, 3-2t)+frac(1, 3+2t))}, and each part integrates to a logarithm with a factor {m:frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="ln(5)/6;(1/6)ln(5)">You left out the factor {m:frac(1, 2)} that comes from the {m:2t} inside each bracket. The integral is {m:frac(1, 12)ln(frac(3+2t, 3-2t))}, which at {m:t=1} is {m:frac(1, 12)ln(5)}, not {m:frac(1, 6)ln(5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 12)[ln(3+2t)-ln(3-2t)]_0^1=frac(1, 12)(ln(5)-ln(1))=frac(1, 12)ln(5)}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The substitution turns {m:int() frac(1, 7+3cos(theta)) d theta} into {m:int() frac(2, 10+w t^2) dt}. Find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>{m:7+3cos(theta)=frac(7+7t^2+3-3t^2, 1+t^2)}.</li><li>The {m:t^2} coefficient is {m:7-3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You gave the constant term {m:7+3=10}, which is already in the question. The {m:t^2} term is {m:7t^2-3t^2=4t^2}, so {m:w=a-b=7-3=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(7+7t^2+3-3t^2, 1+t^2)=frac(10+4t^2, 1+t^2)}, so {m:w=4}.</p></div>
+    </div>
+    <div class="q" data-answers="16/5" data-mode="value">
+      <p class="qtext">{m:5t^2+6t+5=5(t+frac(3, 5))^2+w}. Find the number {m:w}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Expand {m:5(t+frac(3, 5))^2=5t^2+6t+frac(9, 5)}.</li><li>{m:w} is what must be added to make the constant term 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="34/5">You added {m:frac(9, 5)} instead of subtracting it: {m:5+frac(9, 5)=frac(34, 5)}. The square already contributes {m:frac(9, 5)}, so {m:w=5-frac(9, 5)=frac(16, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:5(t+frac(3, 5))^2=5t^2+6t+frac(9, 5)}, so {m:w=5-frac(9, 5)=frac(16, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/6;(1/6)pi;1/6pi" data-mode="exact">
+      <p class="qtext">Find the exact value of {m:int(0, 3) frac(2, 9+t^2) dt}. Type it like <span class="typed">3pi/4</span>.</p>
+      <ol class="ladder"><li>{m:int() frac(1, 9+t^2) dt=frac(1, 3)tan^(-1)(frac(t, 3))}.</li><li>At {m:t=3} the angle is {m:tan^(-1)(1)=frac(pi, 4)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="pi/4;(1/4)pi;1/4pi">You left out the factor {m:frac(2, 3)}: the 2 on the numerator and the {m:frac(1, 3)} from the integral. {m:frac(2, 3)*frac(pi, 4)=frac(pi, 6)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*frac(1, 3)[tan^(-1)(frac(t, 3))]_0^3=frac(2, 3)*frac(pi, 4)=frac(pi, 6)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What kind of answer does {m:int() frac(1, 2+3cos(theta)) d theta} give?</p>
+      <ul class="options">
+        <li data-correct>A logarithm, because {m:5-t^2} factorises</li>
+        <li data-why="An inverse tangent needs a sum of positive terms in the denominator. For 2 plus 3 cos theta the t squared term is negative, because a minus b is 2 minus 3, which is negative, so the denominator factorises.">An inverse tangent, because the denominator is a sum</li>
+        <li data-why="A single power of t appears when the denominator is a perfect square or a constant times t. For a plus b cos theta the denominator is a plus b plus a minus b times t squared, which is not a perfect square here.">A power of {m:t}, because the denominator is a perfect square</li>
+      </ul>
+      <ol class="ladder"><li>The denominator in {m:t} is {m:(a+b)+(a-b)t^2}.</li><li>Is {m:a-b} positive or negative?</li></ol>
+      <div class="solution"><p>{m:a-b=2-3=-1} is negative, so the denominator is {m:5-t^2=(sqrt(5)-t)(sqrt(5)+t)}, and partial fractions give a logarithm.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What kind of answer does {m:int() frac(1, 6+cos(theta)) d theta} give?</p>
+      <ul class="options">
+        <li data-correct>An inverse tangent</li>
+        <li data-why="A logarithm comes from a denominator that factorises into two real brackets. Here a minus b is 6 minus 1, which is positive, so the t squared term is positive and the denominator does not factorise.">A logarithm, because the denominator factorises into real brackets</li>
+        <li data-why="The integral can be done with the t substitution, and gives a single function. It does not come out as a polynomial in t, because the denominator in t is not a constant.">A polynomial in {m:t}, because the denominator cancels</li>
+      </ul>
+      <ol class="ladder"><li>The denominator is {m:7+5t^2}.</li><li>Both terms are positive.</li></ol>
+      <div class="solution"><p>The integrand is {m:frac(2, 7+5t^2)}, which integrates to an inverse tangent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Use {m:cos(theta)=2cos^2(theta/2)-1} to show that {m:cos(theta)=frac(1-t^2, 1+t^2)}, where {m:t=tan(theta/2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>You need {m:cos^2(theta/2)} in terms of {m:t}.</li><li>Use {m:1+tan^2(theta/2)=sec^2(theta/2)}.</li></ol>
+      <div class="solution">
+        <p>{m:1+t^2=sec^2(theta/2)}, so {m:cos^2(theta/2)=frac(1, 1+t^2)}. Then {m:cos(theta)=frac(2, 1+t^2)-1=frac(2-1-t^2, 1+t^2)=frac(1-t^2, 1+t^2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for starting from {m:cos(theta)=2cos^2(theta/2)-1}</li><li><b>M1</b> for {m:cos^2(theta/2)=frac(1, 1+t^2)}, from {m:sec^2=1+tan^2}</li><li><b>A1</b> for combining over {m:1+t^2} to get {m:frac(1-t^2, 1+t^2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:1-sin(theta)=frac((1-t)^2, 1+t^2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:1} as {m:frac(1+t^2, 1+t^2)}.</li><li>Look at the numerator you get. It is a perfect square.</li></ol>
+      <div class="solution">
+        <p>{m:1-sin(theta)=frac(1+t^2, 1+t^2)-frac(2t, 1+t^2)=frac(1-2t+t^2, 1+t^2)=frac((1-t)^2, 1+t^2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for writing {m:1} over {m:1+t^2} and using {m:sin(theta)=frac(2t, 1+t^2)}</li><li><b>M1</b> for the numerator {m:1+t^2-2t}</li><li><b>A1</b> for factorising it as {m:(1-t)^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:frac(1+sin(theta)-cos(theta), 1+sin(theta)+cos(theta))=t}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the numerator as one fraction in {m:t}, then the denominator.</li><li>Both have a factor {m:1+t} to cancel.</li></ol>
+      <div class="solution">
+        <p>The numerator is {m:frac(1+t^2+2t-1+t^2, 1+t^2)=frac(2t^2+2t, 1+t^2)=frac(2t(1+t), 1+t^2)}. The denominator is {m:frac(1+t^2+2t+1-t^2, 1+t^2)=frac(2+2t, 1+t^2)=frac(2(1+t), 1+t^2)}. Dividing, the common factors {m:2(1+t)} and {m:1+t^2} cancel, leaving {m:t}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the numerator in {m:t}, over {m:1+t^2}</li><li><b>M1</b> for the denominator in {m:t}, over {m:1+t^2}</li><li><b>M1</b> for factorising both as {m:2t(1+t)} and {m:2(1+t)}</li><li><b>A1</b> for cancelling to {m:t}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that the substitution {m:t=tan(theta/2)} turns {m:int() frac(1, a+b cos(theta)) d theta} into {m:int() frac(2, (a+b)+(a-b)t^2) dt}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:a} as {m:frac(a(1+t^2), 1+t^2)}.</li><li>{m:d theta=frac(2, 1+t^2) dt}.</li></ol>
+      <div class="solution">
+        <p>{m:a+b cos(theta)=frac(a(1+t^2)+b(1-t^2), 1+t^2)=frac((a+b)+(a-b)t^2, 1+t^2)}. So the integrand is {m:frac(1+t^2, (a+b)+(a-b)t^2)}, and with {m:d theta=frac(2, 1+t^2) dt} the factors {m:1+t^2} cancel, leaving {m:frac(2, (a+b)+(a-b)t^2) dt}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:d theta=frac(2, 1+t^2) dt}</li><li><b>M1</b> for {m:a+b cos(theta)} over {m:1+t^2}</li><li><b>M1</b> for collecting {m:(a+b)+(a-b)t^2}</li><li><b>A1</b> for cancelling {m:1+t^2} to reach the result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:a cos(theta)+b sin(theta)=c} becomes {m:(a+c)t^2-2b t+(c-a)=0}, and that {m:theta=180deg} satisfies the original equation exactly when the {m:t^2} term has coefficient zero. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Substitute the two formulae and multiply by {m:1+t^2}.</li><li>Put {m:theta=180deg} into the equation and compare with {m:a+c}.</li></ol>
+      <div class="solution">
+        <p>{m:a(1-t^2)+2b t=c(1+t^2)}, so {m:0=(a+c)t^2-2b t+(c-a)}. At {m:theta=180deg}, {m:a cos(theta)+b sin(theta)=-a}, so {m:theta=180deg} is a solution exactly when {m:-a=c}, that is {m:a+c=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:frac(1-t^2, 1+t^2)} and {m:frac(2t, 1+t^2)}</li><li><b>M1</b> for multiplying by {m:1+t^2} and moving every term to one side</li><li><b>A1</b> for {m:(a+c)t^2-2b t+(c-a)=0}</li><li><b>B1</b> for {m:cos(180deg)=-1} and {m:sin(180deg)=0}, so the left side is {m:-a}, and {m:-a=c} means {m:a+c=0}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the value of sin, cos or tan back to t</h2>
+    <p>So far you started with {m:t} and found {m:sin(theta)}, {m:cos(theta)} or {m:tan(theta)}. You can also start with a known value of one of them and ask for {m:t}. This is an equation in {m:t}, and it usually has two answers, because two different angles share the same sine, the same cosine or the same tangent.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:t} to the ratios: {m:t=frac(1, 2)} gives {m:sin(theta)=frac(4, 5)}, {m:cos(theta)=frac(3, 5)} and {m:tan(theta)=frac(4, 3)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a ratio to {m:t}: {m:sin(theta)=frac(4, 5)} gives {m:frac(2t, 1+t^2)=frac(4, 5)}, which is {m:2t^2-5t+2=0}, so {m:t=frac(1, 2)} or {m:t=2}. The value {m:frac(1, 2)} is the one you started with. The value {m:2} is the angle {m:180deg-theta}, which has the same sine.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a cosine</h3>
+      <p>Find {m:t} when {m:cos(theta)=frac(3, 5)}.</p>
+      <ol class="steps">
+        <li>{m:frac(1-t^2, 1+t^2)=frac(3, 5)}, so {m:5-5t^2=3+3t^2}.</li>
+        <li>{m:8t^2=2}, so {m:t^2=frac(1, 4)} and {m:t=frac(1, 2)} or {m:t=-frac(1, 2)}.</li>
+        <li>The two values are the angle {m:theta} and the angle {m:-theta}, which have the same cosine.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a tangent</h3>
+      <p>Find {m:t} when {m:tan(theta)=frac(4, 3)}.</p>
+      <ol class="steps">
+        <li>{m:frac(2t, 1-t^2)=frac(4, 3)}, so {m:6t=4-4t^2}, which is {m:2t^2+3t-2=0}.</li>
+        <li>Factorise: {m:(2t-1)(t+2)=0}, so {m:t=frac(1, 2)} or {m:t=-2}.</li>
+        <li>The values are the angle {m:theta} and the angle {m:theta+180deg}, which have the same tangent.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from an integral back to the integrand</h3>
+      <p>Show that the derivative of {m:ln(tan(theta/2))} is {m:frac(1, sin(theta))}.</p>
+      <ol class="steps">
+        <li>The chain rule gives {m:frac(1, tan(theta/2))*frac(1, 2)sec^2(theta/2)=frac(1, 2 sin(theta/2)cos(theta/2))}.</li>
+        <li>{m:2 sin(theta/2)cos(theta/2)=sin(theta)}, so the derivative is {m:frac(1, sin(theta))}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1/5" data-mode="value">
+      <p class="qtext">{m:sin(theta)=frac(5, 13)} and {m:theta} is acute. Find {m:t=tan(theta/2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(2t, 1+t^2)=frac(5, 13)} gives {m:5t^2-26t+5=0}.</li><li>Factorise: {m:(5t-1)(t-5)=0}. An acute {m:theta} has {m:theta/2} below {m:45deg}, so {m:t} is below 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the other root, which belongs to the obtuse angle {m:180deg-theta}, with {m:t=5}. For an acute {m:theta}, {m:theta/2<45deg}, so {m:t<1}, and {m:t=frac(1, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(5t-1)(t-5)=0}, so {m:t=frac(1, 5)} or {m:t=5}. For acute {m:theta}, {m:t=frac(1, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="3/5" data-mode="value">
+      <p class="qtext">{m:cos(theta)=frac(8, 17)} and {m:0<theta<180deg}. Find {m:t=tan(theta/2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:17-17t^2=8+8t^2}, so {m:25t^2=9}.</li><li>Take the positive square root, because {m:theta/2} is acute.</li></ol>
+      <ul class="wrong">
+        <li data-if="9/25">You stopped at {m:t^2=frac(9, 25)}. {m:t} is the square root of that, {m:t=frac(3, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:25t^2=9}, so {m:t^2=frac(9, 25)} and {m:t=frac(3, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">{m:tan(theta)=frac(8, 15)} and {m:theta} is acute. Find {m:t=tan(theta/2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(2t, 1-t^2)=frac(8, 15)} gives {m:4t^2+15t-4=0}.</li><li>Factorise: {m:(4t-1)(t+4)=0}. An acute {m:theta} has a positive {m:t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That is the other root, which belongs to {m:theta+180deg}, where the tangent is the same but {m:theta/2} is obtuse. For an acute {m:theta}, {m:t} is positive, so {m:t=frac(1, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:30t=8-8t^2}, so {m:4t^2+15t-4=(4t-1)(t+4)=0}. For acute {m:theta}, {m:t=frac(1, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:sin(theta)=frac(3, 5)} gives two values of {m:t}. Find the larger one. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(2t, 1+t^2)=frac(3, 5)} gives {m:3t^2-10t+3=0}.</li><li>Factorise it and take the larger root.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/3">That is the smaller root. {m:(3t-1)(t-3)=0} has roots {m:frac(1, 3)} and 3, and the larger is 3.</li>
+      </ul>
+      <div class="solution"><p>{m:3t^2-10t+3=(3t-1)(t-3)=0}, so {m:t=frac(1, 3)} or {m:t=3}. The larger is 3.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The derivative of {m:tan(theta/2)} is {m:frac(w, 1+cos(theta))}. Find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>{m:frac(d, d theta)tan(theta/2)=frac(1, 2)sec^2(theta/2)}.</li><li>{m:1+cos(theta)=2cos^2(theta/2)}, so {m:sec^2(theta/2)=frac(2, 1+cos(theta))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">You stopped at the factor {m:frac(1, 2)}. The derivative is {m:frac(1, 2)*frac(2, 1+cos(theta))=frac(1, 1+cos(theta))}, because {m:sec^2(theta/2)=frac(2, 1+cos(theta))} has a 2 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*frac(2, 1+cos(theta))=frac(1, 1+cos(theta))}, so {m:w=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:t=2} gives a certain value of {m:sin(theta)}. Which other value of {m:t} gives the same {m:sin(theta)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(1, 2)}</li>
+        <li data-why="Changing the sign of t changes the sign of sin theta, because the numerator 2t changes sign and the denominator does not. It would give minus the sine, not the same sine.">{m:-2}</li>
+        <li data-why="This is minus the reciprocal. It gives minus the sine as well, because the sign of the numerator is negative. The value that keeps the sine the same is the plain reciprocal.">{m:-frac(1, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:sin(theta)=frac(2t, 1+t^2)}. Try {m:t=frac(1, 2)}.</li><li>Is {m:frac(1, 2)} bigger or smaller than 1?</li></ol>
+      <div class="solution"><p>For {m:t=frac(1, 2)}: {m:frac(1, 1+1/4)=frac(4, 5)}, and for {m:t=2}: {m:frac(4, 5)}. The two angles are {m:theta} and {m:180deg-theta}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value of {m:t} gives the same {m:cos(theta)} as a given {m:t}?</p>
+      <ul class="options">
+        <li data-correct>{m:-t}</li>
+        <li data-why="Taking the reciprocal changes cos theta, because t squared is replaced by one over t squared. For example t equal to 2 gives minus three fifths, but t equal to one half gives plus three fifths.">{m:frac(1, t)}</li>
+        <li data-why="Adding 1 does not keep the cosine the same. The formula depends on t squared, so only a change of sign leaves it unaltered, and t plus 1 does not.">{m:t+1}</li>
+      </ul>
+      <ol class="ladder"><li>{m:cos(theta)=frac(1-t^2, 1+t^2)} depends on {m:t^2} only.</li><li>Which changes of {m:t} leave {m:t^2} the same?</li></ol>
+      <div class="solution"><p>{m:(-t)^2=t^2}, so {m:t} and {m:-t} give the same cosine. They belong to the angles {m:theta} and {m:-theta}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> For {m:5 cos(theta)+12 sin(theta)=-5} I get {m:5(1-t^2)+24t=-5(1+t^2)}, which gives {m:24t+10=0} and {m:t=-frac(5, 12)}. So {m:theta/2=157.38deg} and {m:theta=314.8deg}. That is the only solution. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:theta=180deg} is also a solution, and the method cannot see it</li>
+        <li data-why="The working is right: adding 180 degrees to the negative angle is the correct way to get the half angle in the right range. The angle 314.8 degrees is a true solution, and what is missing is another one.">The half angle should not have had 180 degrees added to it at all</li>
+        <li data-why="The t squared terms cancel, so the equation is linear and has only the one root. There is no second root hidden in the algebra, and the missing solution is outside the method.">The quadratic has a second root that she missed when solving it</li>
+      </ul>
+      <ol class="ladder"><li>The {m:t^2} terms cancelled. What does that tell you about {m:c} and {m:a}?</li><li>Test {m:theta=180deg} in the original equation.</li></ol>
+      <div class="solution"><p>Here {m:c=-a=-5}, so {m:theta=180deg} satisfies the equation. The solutions are {m:theta=180deg} and {m:theta=314.8deg}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> I solved an equation for {m:0<=theta<360deg} and got {m:t=-3}. Then {m:theta=2tan^(-1)(-3)=-143.1deg}, which is outside the range, so this root gives no solution. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Add {m:360deg} to bring it in: {m:theta=216.9deg} is a solution</li>
+        <li data-why="The value of t equal to minus 3 is a perfectly good value, because tan of a half angle can be negative when the half angle is between 90 and 180 degrees. It does not need to be rejected.">A negative value of {m:t} is never allowed, so this root should be thrown away</li>
+        <li data-why="The angle was found from the right formula, and the arithmetic is right: two times minus 71.57 is minus 143.1. The fault is in discarding it without bringing it into the range.">The inverse tangent should have been taken of {m:3} instead of {m:-3}, to give a positive angle</li>
+      </ul>
+      <ol class="ladder"><li>Angles that differ by {m:360deg} are the same direction.</li><li>Add {m:360deg} to {m:-143.1deg}.</li></ol>
+      <div class="solution"><p>{m:-143.1deg+360deg=216.9deg}. Check: {m:theta/2=-71.57deg+180deg=108.43deg}, and {m:2*108.43=216.9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> For {m:3 cos(theta)+sin(theta)=2} I write {m:3(1-t^2)+2t=2}, and then {m:-3t^2+2t+1=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Multiply the right side by {m:1+t^2} too, to get {m:5t^2-2t-1=0}</li>
+        <li data-why="The two formulae were put in correctly. The numerators 1 minus t squared and 2t are right. What was left out is that 1 plus t squared has to multiply the right-hand side as well as the left.">She used the wrong formula for the sine, so the term in {m:t} is wrong</li>
+        <li data-why="The equation is not made simpler by dividing by 1 plus t squared. The step needed is multiplying every term, including the number on the right, by 1 plus t squared.">She should have divided the right-hand side by {m:1+t^2} instead of multiplying it</li>
+      </ul>
+      <ol class="ladder"><li>Every term is multiplied by {m:1+t^2}, including the constant 2.</li><li>What does {m:2} become?</li></ol>
+      <div class="solution"><p>{m:3-3t^2+2t=2+2t^2}, so {m:0=5t^2-2t-1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> {m:int(0, pi/2) frac(1, 1+cos(theta)) d theta=int(0, pi/2) 1 dt=pi/2}, because the integrand becomes 1. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The limits for {m:t} are {m:0} to {m:1}, so the value is {m:1}</li>
+        <li data-why="The integrand is right: 1 plus cos theta is 2 over 1 plus t squared, and d theta is 2 over 1 plus t squared times dt, so everything cancels to 1. The mistake is in the limits.">The integrand should not be 1, because the factors do not cancel</li>
+        <li data-why="The integral of 1 with respect to t is t, and that part is right. The value pi over 2 comes from putting the old limits into a variable that has new limits.">The integral of {m:1} is {m:0}, so the answer would be zero</li>
+      </ul>
+      <ol class="ladder"><li>The limits are values of {m:theta}. What are the values of {m:t}?</li><li>{m:t=tan(theta/2)} at {m:theta=frac(pi, 2)}.</li></ol>
+      <div class="solution"><p>{m:theta=frac(pi, 2)} gives {m:t=tan(frac(pi, 4))=1}, so the integral is {m:[t]_0^1=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> {m:tan(theta)=frac(2t, 1+t^2)}, so when {m:t=frac(1, 2)} I get {m:tan(theta)=frac(1, 5/4)=frac(4, 5)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That is {m:sin(theta)}. Tangent has {m:1-t^2}, giving {m:frac(4, 3)}</li>
+        <li data-why="The value of t equal to one half is fine. The fault is that the denominator belongs to the sine formula, and the tangent has 1 minus t squared on the denominator.">The value of {m:t} should have been {m:2} rather than {m:frac(1, 2)}</li>
+        <li data-why="The arithmetic is right: 1 over five quarters is four fifths. The fault is that she used the sine formula and called it the tangent.">{m:frac(1, 5/4)} is not equal to {m:frac(4, 5)}, so the sum is wrong</li>
+      </ul>
+      <ol class="ladder"><li>Which formula has {m:1+t^2} on the denominator?</li><li>Check: {m:sin(theta)} and {m:cos(theta)} with {m:t=frac(1, 2)} are {m:frac(4, 5)} and {m:frac(3, 5)}.</li></ol>
+      <div class="solution"><p>{m:tan(theta)=frac(sin(theta), cos(theta))=frac(4/5, 3/5)=frac(4, 3)}, which agrees with {m:frac(2t, 1-t^2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="5/13" data-mode="value">
+      <p class="qtext">Given {m:t=5}, find {m:sin(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Use {m:sin(theta)=frac(2t, 1+t^2)}.</li><li>The numerator is 10 and the denominator is 26.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5/12">You used the tangent formula, {m:frac(2t, 1-t^2)=frac(10, -24)=-frac(5, 12)}. The sine has {m:1+t^2=26} on the denominator, so {m:sin(theta)=frac(10, 26)=frac(5, 13)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sin(theta)=frac(10, 26)=frac(5, 13)}.</p></div>
+    </div>
+    <div class="q" data-answers="12/5" data-mode="value">
+      <p class="qtext">Given {m:t=frac(2, 3)}, find {m:tan(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:t^2=frac(4, 9)}, so {m:1-t^2=frac(5, 9)}.</li><li>{m:tan(theta)=frac(2t, 1-t^2)=frac(4/3, 5/9)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12/13">You used the sine formula, with {m:1+t^2=frac(13, 9)} on the denominator, which gives {m:frac(12, 13)}. The tangent has {m:1-t^2=frac(5, 9)}, so {m:tan(theta)=frac(4/3, 5/9)=frac(12, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(4/3, 5/9)=frac(4, 3)*frac(9, 5)=frac(12, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="163.7" data-mode="value">
+      <p class="qtext">{m:3 cos(theta)-4 sin(theta)=-4} has the solution {m:theta=90deg}. Find the other solution for {m:0<=theta<360deg}, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The quadratic is {m:-t^2+8t-7=0}, so {m:t=1} or {m:t=7}.</li><li>{m:t=1} gives {m:90deg}. Use {m:t=7}, with {m:theta/2=81.87deg} (two decimal places).</li></ol>
+      <ul class="wrong">
+        <li data-if="81.9">You stopped at {m:theta/2=tan^(-1)(7)=81.87deg}. The angle {m:theta} is twice that, {m:theta=163.7deg}.</li>
+      </ul>
+      <div class="solution"><p>{m:3(1-t^2)-8t=-4(1+t^2)} gives {m:t^2-8t+7=0}, so {m:t=1} or {m:t=7}. {m:theta=2tan^(-1)(7)=163.7deg}.</p></div>
+    </div>
+    <div class="q" data-answers="-2/5" data-mode="value">
+      <p class="qtext">{m:3 cos(theta)-sin(theta)=2} becomes a quadratic in {m:t}. Find the sum of its two roots. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>With {m:a=3}, {m:b=-1} and {m:c=2}, the quadratic is {m:(a+c)t^2-2b t+(c-a)=0}, which is {m:5t^2+2t-1=0}.</li><li>The sum of the roots of {m:p t^2+q t+r=0} is {m:-frac(q, p)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2/5">You lost the minus sign. The sum of the roots is {m:-frac(q, p)=-frac(2, 5)}, and the roots are {m:t=frac(-1 plusminus sqrt(6), 5)}, which add to {m:-frac(2, 5)}.</li>
+      </ul>
+      <div class="solution"><p>{m:5t^2+2t-1=0}, so the sum of the roots is {m:-frac(2, 5)}.</p></div>
+    </div>
+    <div class="q" data-answers="3pi/4;(3/4)pi;3/4pi" data-mode="exact">
+      <p class="qtext">Find the exact value of {m:int(0, 2) frac(6, 4+t^2) dt}. Type it like <span class="typed">3pi/4</span>.</p>
+      <ol class="ladder"><li>{m:int() frac(1, 4+t^2) dt=frac(1, 2)tan^(-1)(frac(t, 2))}.</li><li>Multiply by 6, and put in {m:t=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3pi/2;(3/2)pi;3/2pi">You left out the factor {m:frac(1, 2)} from the inverse tangent. {m:6*frac(1, 2)*tan^(-1)(1)=3*frac(pi, 4)=frac(3 pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:6*frac(1, 2)[tan^(-1)(frac(t, 2))]_0^2=3*frac(pi, 4)=frac(3 pi, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">The quadratic from {m:12 cos(theta)+5 sin(theta)=c} has discriminant {m:4(169-c^2)}. Find the positive value of {m:c} for which the equation has exactly one solution. Type only the number.</p>
+      <ol class="ladder"><li>One solution means the discriminant is zero.</li><li>Solve {m:169-c^2=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="169">You stopped at {m:c^2=169}. Then {m:c} is the square root of that, {m:c=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:169-c^2=0} gives {m:c^2=169}, so {m:c=13}. This is the largest value of {m:12 cos(theta)+5 sin(theta)}.</p></div>
+    </div>
+    <div class="q" data-answers="(1+2t-t^2)/(1+t^2);(2t+1-t^2)/(1+t^2);(1-t^2+2t)/(1+t^2)" data-mode="exact">
+      <p class="qtext">Write {m:sin(theta)+cos(theta)} as one fraction in {m:t}. Type it like <span class="typed">(1+3t)/(2+t^2)</span>.</p>
+      <ol class="ladder"><li>Both fractions already have denominator {m:1+t^2}.</li><li>Add the numerators {m:2t} and {m:1-t^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="(1+2t+t^2)/(1+t^2);(2t+1+t^2)/(1+t^2)">You gave the numerator of {m:1+sin(theta)}, which is {m:1+t^2+2t}. The cosine has {m:1-t^2}, so the numerator is {m:2t+1-t^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2t, 1+t^2)+frac(1-t^2, 1+t^2)=frac(1+2t-t^2, 1+t^2)}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">{m:4 cos(theta)+3 sin(theta)=-5} is solved for {m:0<=theta<360deg}. How many solutions does it have? Type only the number.</p>
+      <ol class="ladder"><li>The quadratic is {m:-t^2-6t-9=0}.</li><li>Factorise {m:t^2+6t+9}. Then test {m:theta=180deg}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You counted the repeated root twice. {m:t^2+6t+9=(t+3)^2=0} has one root, {m:t=-3}, so one angle. And {m:theta=180deg} gives {m:-4}, not {m:-5}. So there is 1 solution.</li>
+      </ul>
+      <div class="solution"><p>{m:(t+3)^2=0} gives {m:t=-3}, so {m:theta=216.9deg}. At {m:180deg}, the left side is {m:-4}, which is not {m:-5}. So there is 1 solution.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is <b>not</b> correct?</p>
+      <ul class="options">
+        <li data-correct>{m:tan(theta)=frac(2t, 1+t^2)}</li>
+        <li data-why="This one is correct, so it is not the answer. Adding 1 and cos theta gives two over 1 plus t squared. The statement that is wrong uses the sine denominator for the tangent.">{m:1+cos(theta)=frac(2, 1+t^2)}</li>
+        <li data-why="This one is correct, so it is not the answer. Subtracting cos theta from 1 gives two t squared over 1 plus t squared. The statement that is wrong uses the sine denominator for the tangent.">{m:1-cos(theta)=frac(2t^2, 1+t^2)}</li>
+      </ul>
+      <ol class="ladder"><li>Test each statement with {m:t=1}, where {m:theta=90deg}.</li><li>{m:tan(90deg)} is undefined, so what should the denominator of {m:tan(theta)} be at {m:t=1}?</li></ol>
+      <div class="solution"><p>{m:tan(theta)=frac(2t, 1-t^2)}. The denominator {m:1-t^2} is zero at {m:t=1}, which fits {m:tan(90deg)} being undefined.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The graph shows {m:sin(theta)} against {m:t=tan(theta/2)} for {m:0<theta<180deg}. For which value of {m:t} is {m:sin(theta)} greatest? Type only the number.</p>
+      <figure class="qfig-lg">{fig:t-formulae-sine-against-t}</figure>
+      <ol class="ladder"><li>Read the {m:t} value under the highest point of the curve.</li><li>The question asks for {m:t}, not for the angle {m:theta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That is the angle {m:theta=90deg} at the highest point. The graph is drawn against {m:t=tan(theta/2)}, and {m:tan(45deg)=1}, so the value of {m:t} is 1.</li>
+      </ul>
+      <div class="solution"><p>The highest point is above {m:t=1}. That is {m:theta=90deg}, where {m:sin(theta)=1}. Check: {m:frac(2*1, 1+1)=1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give exact answers where a question says &ldquo;exact&rdquo;, and use the calculator for decimals only when the question asks for them.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>The equation {m:sin(theta)-3cos(theta)=1} is to be solved for {m:0<=theta<360deg}, using {m:t=tan(theta/2)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the equation can be written {m:t^2+t-2=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Replace {m:sin(theta)} and {m:cos(theta)} by their formulae.</li><li>Multiply every term by {m:1+t^2}.</li></ol>
+      <div class="solution">
+        <p>{m:frac(2t, 1+t^2)-frac(3(1-t^2), 1+t^2)=1}. Multiply by {m:1+t^2}: {m:2t-3+3t^2=1+t^2}. So {m:2t^2+2t-4=0}, which is {m:t^2+t-2=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting both formulae</li><li><b>M1</b> for multiplying every term by {m:1+t^2}, including the 1 on the right</li><li><b>A1</b> for collecting to {m:2t^2+2t-4=0} and dividing by 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2, 1;1, -2;-2 or 1;1 or -2;-2 and 1;1 and -2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Solve {m:t^2+t-2=0}. Type the two roots like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Find two numbers with product {m:-2} and sum {m:1}.</li><li>They are {m:2} and {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, -1;-1, 2;2 or -1;-1 or 2;2 and -1;-1 and 2">Each root has the opposite sign to the number in its bracket. {m:(t+2)(t-1)=0} gives {m:t=-2} and {m:t=1}. Check {m:t=-2}: {m:4-2-2=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:t^2+t-2=(t+2)(t-1)=0}, so {m:t=-2} or {m:t=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for factorising, or the quadratic formula</li><li><b>A1</b> for both roots, {m:-2} and {m:1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="233.1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the solution of the equation that comes from the negative root, to 1 decimal place. Type only the number of degrees.</p>
+      <ol class="ladder"><li>{m:tan^(-1)(-2)=-63.43deg}. Add {m:180deg} to get {m:theta/2}.</li><li>Then double it.</li></ol>
+      <ul class="wrong">
+        <li data-if="-126.9">You doubled the negative angle, {m:2*(-63.43deg)=-126.9deg}, which is outside the range. Add {m:360deg}: {m:theta=233.1deg}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:theta/2=-63.43deg+180deg=116.57deg}, so {m:theta=233.1deg}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:tan^(-1)(-2)=-63.43deg}</li><li><b>M1</b> for adding {m:180deg} to the half angle, or {m:360deg} to the angle</li><li><b>A1</b> for {m:theta=233.1deg}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The substitution cannot see {m:theta=180deg}. Find the value of {m:sin(theta)-3cos(theta)} when {m:theta=180deg}, and so decide whether {m:180deg} is a solution. Type only the value.</p>
+      <ol class="ladder"><li>{m:sin(180deg)=0} and {m:cos(180deg)=-1}.</li><li>Compare the value with the right-hand side, 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">You used {m:cos(180deg)=1}. It is {m:-1}, so {m:0-3(-1)=3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0-3(-1)=3}, which is not 1, so {m:180deg} is not a solution.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:sin(180deg)=0} and {m:cos(180deg)=-1}</li><li><b>A1</b> for 3, so {m:180deg} is not a solution</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>The equation {m:4 cos(theta)-3 sin(theta)=-4} is to be solved for {m:0<=theta<360deg}, using {m:t=tan(theta/2)}.</p>
+    <div class="q" data-answers="4/3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Use the substitution to find the value of {m:t}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The equation becomes {m:4(1-t^2)-6t=-4(1+t^2)}.</li><li>The {m:t^2} terms cancel.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4/3">You wrote {m:6t+8=0}. With {m:4-4t^2-6t=-4-4t^2} the {m:t^2} terms cancel and {m:8=6t}, so {m:t=frac(4, 3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4-4t^2-6t=-4-4t^2} gives {m:8-6t=0}, so {m:t=frac(4, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting and multiplying by {m:1+t^2}</li><li><b>M1</b> for the {m:t^2} terms cancelling, leaving {m:8-6t=0}</li><li><b>A1</b> for {m:t=frac(4, 3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="106.3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the value of {m:theta} that this gives, to 1 decimal place. Type only the number of degrees.</p>
+      <ol class="ladder"><li>{m:theta/2=tan^(-1)(frac(4, 3))=53.13deg} (two decimal places).</li><li>Double it.</li></ol>
+      <ul class="wrong">
+        <li data-if="53.1">You stopped at {m:theta/2=53.13deg}. The angle {m:theta} is twice that, {m:theta=106.3deg}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:theta=2*53.13deg=106.3deg}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:theta=2tan^(-1)(frac(4, 3))}</li><li><b>A1</b> for {m:106.3deg}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that {m:theta=180deg} is also a solution of the equation. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:theta=180deg} into the left side.</li><li>{m:cos(180deg)=-1} and {m:sin(180deg)=0}.</li></ol>
+      <div class="solution">
+        <p>{m:4(-1)-3*0=-4}, which equals the right-hand side. So {m:theta=180deg} is a solution. It was lost because {m:t} is undefined there.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:cos(180deg)=-1} and {m:sin(180deg)=0}</li><li><b>A1</b> for {m:-4}, which equals the right-hand side</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:4 cos(theta)-3 sin(theta)=5} has exactly one solution for {m:0<=theta<360deg}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:(a+c)t^2-2b t+(c-a)=0} with {m:a=4}, {m:b=-3} and {m:c=5}.</li><li>Is the quadratic a perfect square? Test {m:theta=180deg} too.</li></ol>
+      <div class="solution">
+        <p>The quadratic is {m:9t^2+6t+1=0}, which is {m:(3t+1)^2=0}. So {m:t=-frac(1, 3)} only, giving one angle. At {m:theta=180deg} the left side is {m:-4}, which is not 5. So there is exactly one solution.</p>
+        <ul class="markscheme"><li><b>M1</b> for the quadratic {m:9t^2+6t+1=0}</li><li><b>M1</b> for {m:(3t+1)^2=0}, a single value of {m:t}</li><li><b>A1</b> for testing {m:theta=180deg} (the left side is {m:-4}, not 5) and concluding that there is one solution</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>The integral {m:I=int(0, pi/2) frac(1, 1+cos(theta)+2 sin(theta)) d theta} is to be found, using {m:t=tan(theta/2)}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:1+cos(theta)+2 sin(theta)=frac(2+4t, 1+t^2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:1} as {m:frac(1+t^2, 1+t^2)}.</li><li>Add the three numerators.</li></ol>
+      <div class="solution">
+        <p>{m:1+cos(theta)+2 sin(theta)=frac(1+t^2+1-t^2+4t, 1+t^2)=frac(2+4t, 1+t^2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for writing {m:1} over {m:1+t^2}</li><li><b>M1</b> for the three numerators {m:1+t^2}, {m:1-t^2} and {m:4t}</li><li><b>A1</b> for {m:frac(2+4t, 1+t^2)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Show that {m:I=int(0, 1) frac(1, 1+w t) dt}, and find the number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>The integrand is {m:frac(1+t^2, 2+4t)*frac(2, 1+t^2)}.</li><li>Take a factor 2 out of {m:2+4t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You took the 4 from {m:2+4t}. The form needs a 1 first, so take out the factor 2: {m:2+4t=2(1+2t)}, and the integrand is {m:frac(2, 2(1+2t))=frac(1, 1+2t)}, so {m:w=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1+t^2, 2+4t)*frac(2, 1+t^2)=frac(2, 2+4t)=frac(1, 1+2t)}, so {m:w=2}. The limits are {m:t=0} to {m:t=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the integrand {m:frac(2, 2+4t)}, with {m:1+t^2} cancelled</li><li><b>A1</b> for {m:frac(1, 1+2t)}, so {m:w=2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="ln(3)/2;(1/2)ln(3);0.5ln(3)" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the exact value of {m:I}. Type it like <span class="typed">ln(5)/4</span>.</p>
+      <ol class="ladder"><li>{m:int() frac(1, 1+2t) dt=frac(1, 2)ln(1+2t)}.</li><li>Put in the limits {m:t=1} and {m:t=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="ln(3)">You left out the factor {m:frac(1, 2)}. The derivative of {m:1+2t} is 2, so {m:int() frac(1, 1+2t) dt=frac(1, 2)ln(1+2t)}, and the value is {m:frac(1, 2)ln(3)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)[ln(1+2t)]_0^1=frac(1, 2)(ln(3)-ln(1))=frac(1, 2)ln(3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2)ln(1+2t)}</li><li><b>M1</b> for using the limits {m:t=0} and {m:t=1}</li><li><b>A1</b> for {m:frac(1, 2)ln(3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Use your answer to (c) to find {m:int(0, pi/2) frac(10, 1+cos(theta)+2 sin(theta)) d theta}, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The integral is 10 times {m:I}.</li><li>{m:ln(3)=1.0986}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You used {m:10 ln(3)=11.0}. The value of {m:I} is {m:frac(1, 2)ln(3)}, so ten times it is {m:5 ln(3)=5.5}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:10 I=5 ln(3)=5.4931}, which is 5.5 to 1 decimal place.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:10 I=5 ln(3)}</li><li><b>A1</b> for 5.5</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>The equation {m:20 cos(theta)+21 sin(theta)=c} is written as a quadratic in {m:t=tan(theta/2)}.</p>
+    <div class="q" data-answers="0" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] When {m:c=29} the quadratic is {m:49t^2-42t+9=0}. Find its discriminant {m:q^2-4p r}, with {m:p=49}, {m:q=-42} and {m:r=9}. Type only the number.</p>
+      <ol class="ladder"><li>{m:q^2=(-42)^2=1764}.</li><li>{m:4p r=4*49*9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1764">You stopped at {m:q^2=1764}. The discriminant is {m:q^2-4p r=1764-4*49*9=1764-1764=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:42^2-4*49*9=1764-1764=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(-42)^2-4*49*9}</li><li><b>A1</b> for 0</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that the discriminant of the quadratic for general {m:c} is {m:4(841-c^2)}, and hence that {m:20 cos(theta)+21 sin(theta)} never exceeds 29. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The quadratic is {m:(20+c)t^2-42t+(c-20)=0}.</li><li>For real {m:t}, the discriminant must be at least 0.</li></ol>
+      <div class="solution">
+        <p>{m:(-42)^2-4(20+c)(c-20)=1764-4(c^2-400)=3364-4c^2=4(841-c^2)}. A real {m:t} needs {m:841-c^2>=0}, so {m:c^2<=841} and {m:c<=29}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(-42)^2-4(20+c)(c-20)}</li><li><b>M1</b> for {m:(20+c)(c-20)=c^2-400} and {m:1764+1600=3364}</li><li><b>A1</b> for {m:4(841-c^2)}, and the conclusion that {m:c<=29}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="46.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] When {m:c=29} the equation has one solution for {m:theta} between {m:0deg} and {m:180deg}. The quadratic {m:49t^2-42t+9=0} gives {m:t=frac(3, 7)}. Find {m:theta}, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>{m:theta/2=tan^(-1)(frac(3, 7))=23.20deg} (two decimal places).</li><li>Double it.</li></ol>
+      <ul class="wrong">
+        <li data-if="23.2">You stopped at {m:theta/2=23.20deg}. The angle {m:theta} is twice that, {m:theta=46.4deg}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:theta=2tan^(-1)(frac(3, 7))=46.4deg}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:theta=2tan^(-1)(frac(3, 7))}</li><li><b>A1</b> for {m:46.4deg}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="226.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] The smallest value of {m:20 cos(theta)+21 sin(theta)} is {m:-29}. Find the value of {m:theta}, for {m:0<=theta<360deg}, where it happens, to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:c=-29} into the quadratic: {m:-9t^2-42t-49=0}, which is {m:(3t+7)^2=0}.</li><li>{m:t=-frac(7, 3)}. Add {m:180deg} to {m:tan^(-1)(-frac(7, 3))=-66.80deg} to get {m:theta/2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-133.6">You doubled the negative angle, {m:2*(-66.80deg)=-133.6deg}, which is outside the range. Add {m:360deg}: {m:theta=226.4deg}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(20-29)t^2-42t+(-29-20)=-9t^2-42t-49=0}, so {m:(3t+7)^2=0} and {m:t=-frac(7, 3)}. {m:theta/2=-66.80deg+180deg=113.20deg}, so {m:theta=226.4deg}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the quadratic {m:9t^2+42t+49=0}, or {m:(3t+7)^2=0}</li><li><b>M1</b> for {m:t=-frac(7, 3)} and adding {m:180deg} to the half angle</li><li><b>A1</b> for {m:theta=226.4deg}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the formulae have {m:1+t^2} underneath.</b> The half-angle ratio {m:t} is the opposite over the adjacent in a right-angled triangle with angle {m:theta/2}. Take the adjacent side as 1, the opposite as {m:t}, and the hypotenuse is {m:sqrt(1+t^2)}. So {m:cos^2(theta/2)=frac(1, 1+t^2)}, and every double-angle formula is made from {m:cos^2(theta/2)} and {m:t}.</li>
+      <li><b>Why the formulae agree with {m:sin^2(theta)+cos^2(theta)=1}.</b> The numerators {m:2t} and {m:1-t^2} satisfy {m:(2t)^2+(1-t^2)^2=(1+t^2)^2}, which is the identity that makes {m:(2t, 1-t^2, 1+t^2)} a right-angled triple for every {m:t}.</li>
+      <li><b>Why {m:d theta=frac(2, 1+t^2) dt}.</b> The derivative of {m:tan(theta/2)} is {m:frac(1, 2)sec^2(theta/2)}, and {m:sec^2=1+tan^2} writes that in terms of {m:t} alone. The 2 is the reciprocal of the {m:frac(1, 2)} from the chain rule.</li>
+      <li><b>Why the equation becomes a quadratic.</b> {m:cos(theta)} and {m:sin(theta)} both have denominator {m:1+t^2}. Multiplying every term by it leaves only {m:t^2}, {m:t} and constants. Each solution {m:t} gives one {m:theta/2} between {m:0deg} and {m:180deg}, so one {m:theta} between {m:0deg} and {m:360deg}.</li>
+      <li><b>Why {m:theta=180deg} is lost.</b> The substitution divides by {m:cos(theta/2)}, which is zero when {m:theta=180deg}. No finite value of {m:t} represents that angle, so the quadratic cannot have it as a root. It can only have it as a missing root: when {m:c=-a} the {m:t^2} term vanishes, which is the quadratic losing a root to infinity.</li>
+      <li><b>Why the limits change.</b> The new integral is a different function of a different variable, so its limits must be the values of that variable at the same two points. The integral is only the same when both the integrand and the limits have been converted.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting to test {m:theta=180deg} in the original equation. The quadratic never contains it.</li>
+      <li>Stopping at {m:theta/2}. The angle {m:theta} is twice the inverse tangent.</li>
+      <li>Doubling a negative inverse tangent and leaving it outside the range. Add {m:180deg} to the half angle, or {m:360deg} to the angle.</li>
+      <li>Multiplying the left side by {m:1+t^2} and not the right, or not the lone numbers.</li>
+      <li>Using {m:1+t^2} on the tangent denominator, and {m:1-t^2} on the sine denominator. Only the tangent has {m:1-t^2}.</li>
+      <li>Leaving the limits as values of {m:theta} after the integrand has become a function of {m:t}.</li>
+      <li>Forgetting that {m:d theta} also changes, so the integrand picks up a factor {m:frac(2, 1+t^2)}.</li>
+      <li>Using the substitution over a range that includes {m:theta=pi}, where {m:t} is undefined.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="t-formulae">
+      <li><label><input type="checkbox"> derive {m:sin(theta)}, {m:cos(theta)} and {m:tan(theta)} in terms of {m:t=tan(theta/2)}, and use them to find a ratio from {m:t}</label></li>
+      <li><label><input type="checkbox"> rewrite an expression in {m:sin(theta)} and {m:cos(theta)} as a fraction in {m:t}, and prove an identity with the substitution</label></li>
+      <li><label><input type="checkbox"> solve {m:a cos(theta)+b sin(theta)=c} as a quadratic in {m:t}, turn each root into an angle in the right range, and test {m:theta=180deg}</label></li>
+      <li><label><input type="checkbox"> use {m:d theta=frac(2, 1+t^2) dt} and the new limits to integrate a fraction in {m:sin(theta)} and {m:cos(theta)}</label></li>
+      <li><label><input type="checkbox"> choose between an inverse tangent, a logarithm and completing the square for the integral that results</label></li>
+      <li><label><input type="checkbox"> work backwards from a value of {m:sin(theta)}, {m:cos(theta)} or {m:tan(theta)} to the two possible values of {m:t}</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
