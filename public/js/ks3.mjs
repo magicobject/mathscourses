@@ -405,7 +405,21 @@ if (unitMain) {
     }
   };
 
-  const tidyUnitPage = () => { labelAnswerBoxes(); tidyControls(); };
+  // A graph in a question figure (it has grid lines) writes its tick labels as plain <text font-size="10">, x labels centred
+  // under the axis and y labels ending at it. On a phone ks3.css grows them and hides the ones marked "minor": every other
+  // one, counting back from the largest, so the end of each axis keeps its number.
+  const markQuestionGraphs = () => {
+    for (const picture of unitMain.querySelectorAll('figure.qfig svg:not(.qfig-graph)')) {
+      if (!picture.querySelector('line[stroke-opacity]')) continue;
+      picture.classList.add('qfig-graph');
+      for (const alignment of ['middle', 'end']) {
+        const tickLabels = [...picture.querySelectorAll(`text[font-size="10"][text-anchor="${alignment}"]`)].reverse();
+        tickLabels.forEach((label, position) => { if (position % 2 === 1) label.classList.add('qfig-label-minor'); });
+      }
+    }
+  };
+
+  const tidyUnitPage = () => { labelAnswerBoxes(); tidyControls(); markQuestionGraphs(); };
   tidyUnitPage();
   // At most one tidy per frame, however many nodes book.mjs adds at once.
   let tidyQueued = false;

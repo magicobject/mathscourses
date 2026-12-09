@@ -154,10 +154,12 @@ html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 .ks3 .hero .bar { box-sizing: border-box; height: 14px; background: transparent; border: 2px solid var(--white); }
 .ks3 .hero .bar-fill { background: var(--white); }
 body:has(main.ks3) .to-top { bottom: 14px; }
-/* The Voice on/off switch in a unit's hero (book.mjs adds it). Ink on paper, accent border: 3:1+ as a UI component. */
+/* The "Listen buttons: on/off" switch in a unit's hero (book.mjs adds it). */
 .ks3 .voice-switch { display: inline-block; margin-top: .75rem; min-height: 44px; padding: .35rem 1.1rem; font: inherit; font-weight: 700;
-  color: var(--ks3-ink); background: var(--ks3-paper); border: 2px solid var(--acc); border-radius: 999px; cursor: pointer; }
-.ks3 .voice-switch[aria-pressed="true"] { background: var(--acc); color: var(--ks3-paper); }
+  color: var(--hero-fg); background: transparent; border: 2px solid var(--hero-fg); border-radius: 999px; cursor: pointer; }
+/* An outline pill, so "Start the unit" stays the one solid action in the hero. The state is in the words ("Listen buttons: on").
+   Text and border are the hero's own text colour on the hero: 15.59 light, 13.57 dark (docs/ks3-design.md). */
+.ks3 .voice-switch:hover { background: rgba(255, 255, 255, .12); }
 .ks3 .voice-switch:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
 
 /* The Start button in a unit's hero. The fill is paper, so it stands out from the hero in both modes. */
@@ -203,7 +205,9 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 
 /* Links and summaries are easy to hit. */
 .ks3 .crumbs a, .ks3 .needs a { display: inline-block; min-height: 44px; padding: .5rem .35rem; }
-.ks3 .wrap p a, .ks3 .wrap li a { padding: .5rem .15rem; }
+/* Inline links: the padding makes the box 44px high (text box about 19px plus 2 x .8rem), so a thumb can hit them. */
+.ks3 .wrap p a, .ks3 .wrap li a { padding: .8rem .15rem; }
+.ks3 .fast-route a.fast-link { display: inline-flex; align-items: center; min-height: 44px; }
 .ks3 :is(.know-more, .know-more-answer, .know-more-hint, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
 .ks3 .blank-input { min-width: 3rem; }
 .ks3 .term { padding: .5rem .15rem; }
@@ -341,8 +345,8 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .ks3 .qtag-challenge { background: var(--ks3-ink); color: var(--ks3-paper); border-color: var(--ks3-ink); }
 .ks3 .ican, .ks3 .say-list { list-style: none; padding-left: 0; }
 .ks3 .ican li, .ks3 .say-list li { margin: .35rem 0; }
-.ks3 .ican label, .ks3 .say-list label { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; align-items: center; cursor: pointer; }
-.ks3 .ican input, .ks3 .say-list input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--acc); }
+.ks3 .ican label, .ks3 .say-list label { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; padding-block: .55rem; box-sizing: border-box; cursor: pointer; }
+.ks3 .ican input, .ks3 .say-list input { width: 1.5rem; height: 1.5rem; flex: none; margin: .1rem 0 0; accent-color: var(--acc); }
 /* "Your five areas" and "Unit complete". */
 .ks3 .ks3-areas ul { list-style: none; padding: 0; margin: .5rem 0; }
 .ks3 .ks3-areas li { margin: .5rem 0; padding: .6rem .9rem; border: 2px solid var(--line); border-left: 6px solid var(--acc); border-radius: .5rem; background: var(--ks3-paper); }
@@ -463,4 +467,21 @@ body:has(main.ks3) .to-top { bottom: 14px; }
   .ks3-year h2 { font-size: 1.5rem; }
   .ks3-count { margin-bottom: .5rem; }
   .ks3 > .ks3-year { padding-top: .5rem; padding-bottom: .5rem; }
+}
+
+/* "On this page" lists headings that already start with their own number ("2. Exact values"), so the list shows no numbers of its own. */
+.ks3 .toc ol { list-style: none; padding-left: 0; }
+
+/* Question figures: never bigger than 480 x 420 px, so on a laptop the question, the picture and the answer box fit together.
+   (They were as wide as the page, about 900 x 800 px at 1280 px.) */
+.ks3 figure.qfig { max-width: 480px; margin-left: auto; margin-right: auto; }
+.ks3 figure.qfig svg { max-height: 420px; }
+
+/* On a phone the picture shrinks with the screen, so a graph's labels grow in picture units: ticks 20 units (about 15px at a
+   320px screen, where the picture is 230px wide), axis titles and point labels 16 (about 12px). ks3.mjs adds .qfig-graph to
+   graphs and .qfig-label-minor to every other tick label counting back from the largest, and those are hidden to make room. */
+@media (max-width: 500px) {
+  .ks3 .qfig-graph text { font-size: 16px; }
+  .ks3 .qfig-graph text[font-size="10"] { font-size: 20px; }
+  .ks3 .qfig-graph .qfig-label-minor { display: none; }
 }

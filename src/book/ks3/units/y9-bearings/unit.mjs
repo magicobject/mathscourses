@@ -3,7 +3,7 @@ export const UNIT = {
   year: 9,
   strand: "g",
   title: "Bearings and scale drawing",
-  covers: "[GCSE preview] three-figure bearings; back bearings; scale drawing with a protractor; link to parallel-line angles. Interpreting scale drawings is core in the Year 7 unit on scale and maps; bearings themselves are GCSE",
+  covers: "[optional, GCSE topic] three-figure bearings; back bearings; scale drawing with a protractor; link to parallel-line angles. Interpreting scale drawings is core in the Year 7 unit on scale and maps; bearings themselves are GCSE",
   blurb: "Give a direction as an angle from north",
   preview: true,
   needs: ["y7-scale","y7-angles-parallel"],

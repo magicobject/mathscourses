@@ -23,7 +23,7 @@ export function yearCountText(unitsInYear) {
 export function renderLegend(units) {
   const lines = [];
   if (units.some((unit) => unit.status !== 'live')) lines.push('<span class="ks3-key">Coming soon</span> units are being written.');
-  if (units.some((unit) => unit.preview)) lines.push('<span class="ks3-key ks3-key-tag">GCSE preview</span> units go beyond the Key Stage 3 programme and are optional.');
+  if (units.some((unit) => unit.preview)) lines.push('<span class="ks3-key ks3-key-tag">Optional, GCSE topic</span> units are GCSE work. You can skip them and come back later.');
   return lines.length === 0 ? '' : `<section class="ks3-legend" aria-label="What the labels mean">
     <p>${lines.join(' ')}</p>
   </section>`;
