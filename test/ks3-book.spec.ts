@@ -907,6 +907,23 @@ test('unit page: the answer label is readable on the card in light and dark, and
   }
 });
 
+test('the think-it-through clue is readable in light and dark: its text and label stand out from its own box', async ({ page }) => {
+  await page.goto(ANGLES);
+  const q = page.locator('.q').filter({ has: page.locator('.btn-stuck') }).first();
+  const help = q.locator('.btn-stuck');
+  while (!(await q.locator('.duck-rung').isVisible())) await help.click();
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const colours = await q.locator('.duck-rung').evaluate((el) => {
+      const text = el.querySelector('p, li, .duck-body-text') ?? el;
+      return { text: getComputedStyle(text).color, label: getComputedStyle(el, '::before').color, box: getComputedStyle(el).backgroundColor };
+    });
+    expect(contrast(channels(colours.text), channels(colours.box)), `${scheme} text`).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(channels(colours.label), channels(colours.box)), `${scheme} label`).toBeGreaterThanOrEqual(4.5);
+    expect(await axe(page)).toEqual([]);
+  }
+});
+
 test('unit page at 1280px: the header, the hero words, the controls and the page body share one left edge, and the hero is still a band', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(ANGLES);
