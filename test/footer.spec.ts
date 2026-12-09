@@ -29,3 +29,9 @@ test('the footer links to the YouTube channel with an inline YouTube logo', asyn
   expect(box?.height ?? 0).toBeGreaterThanOrEqual(24);
   expect(thirdParty).toEqual([]);
 });
+
+// Owner's wording (9 Dec 2026): the footer names A level as well.
+test('the footer says the courses run from KS2 to A level', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer')).toContainText('Free online maths courses for KS2, KS3, GCSE and A level, with a page for teachers on every course.');
+});
