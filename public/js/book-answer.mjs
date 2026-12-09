@@ -11,7 +11,7 @@
 // Non-numeric answers (such as 6x-1) are compared as normalised text.
 
 import { matchesComplex, complexNearlyMessage, complexFeedback } from './book-answer-complex.mjs?m=3';
-import * as matrixAnswer from './book-answer-matrix.mjs?m=2';
+import * as matrixAnswer from './book-answer-matrix.mjs?m=3';
 import { matchesModArg, modArgNearlyMessage, modArgFeedback, readModArgSettings } from './book-answer-modarg.mjs?m=2';
 
 /** Every answer mode a question may name. A CLOSED list: add a mode here only together with the code that marks it. */

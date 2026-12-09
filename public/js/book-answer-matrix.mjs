@@ -8,8 +8,10 @@
 // (book-matrix-grid.mjs) writes exactly this text into the question's answer box, and an author writes the key the same way
 // in data-answers ("1/2, 0 | 0, 1; 0.5, 0 | 0, 1" gives two accepted keys, split on ";" like any other question).
 //
-// Each entry is judged on its own by the book's own matches(), in its "exact" mode (so an entry can be a whole number, a fraction in
-// its simplest form, a negative, or a surd, exactly as in an exact-mode question); this file is handed that function, so it needs no import.
+// Each entry is judged on its own by the book's own matches(), in its "exact" mode (so an entry can be a whole number, a fraction, a
+// negative, or a surd, exactly as in an exact-mode question); this file is handed that function, so it needs no import.
+// A plain number exactly equal to the key is right whichever way it is written (0.5 or 2/4 for 1/2; owner decision, 9 Dec 2026),
+// compared as exact fractions; a rounded decimal (0.333 for 1/3) is not.
 // No entry is ever run as code. A matrix is 1 to 4 rows by 1 to 4 columns. The answer is never a scalar written outside the brackets.
 
 export const MAX_SIDE = 4;
@@ -69,9 +71,52 @@ const readKeys = (answers) => toList(answers).map(readMatrix).filter((read) => r
 
 const sameShape = (a, b) => a.length === b.length && a[0].length === b[0].length;
 
-/** 'right' (the entry in exact form), 'nearly' (the same value in another form) or 'wrong'. */
+const PLAIN_NUMBER = String.raw`(?:\d+(?:\.\d+)?|\.\d+)`;
+const PLAIN_FRACTION = new RegExp(String.raw`^(-?)(${PLAIN_NUMBER})(?:\s*/\s*(${PLAIN_NUMBER}))?$`);
+const MAX_PLAIN_NUMBER_LENGTH = 200;
+
+/** A non-negative decimal such as "0.25" as a whole-number fraction (25/100). */
+const decimalAsFraction = (text) => {
+  const [whole, decimals = ''] = text.split('.');
+  return { numerator: BigInt(`${whole}${decimals}`), denominator: 10n ** BigInt(decimals.length) };
+};
+
+const greatestCommonDivisor = (a, b) => (b === 0n ? a : greatestCommonDivisor(b, a % b));
+
+/**
+ * A plain number typed as a whole number, a terminating decimal or a fraction of those ("3", "-0.25", "2/4"), as an exact fraction in
+ * lowest terms with a positive denominator; null for anything else (a surd, a percentage, a mixed number, a division by zero).
+ * Exact integer arithmetic, so no rounding can make two different values look equal.
+ * @param {string} text
+ * @returns {{ numerator: bigint, denominator: bigint } | null}
+ */
+export function exactFraction(text) {
+  const trimmed = String(text).trim().replace(/\u2212/g, '-');
+  if (trimmed.length > MAX_PLAIN_NUMBER_LENGTH) return null;
+  const read = PLAIN_FRACTION.exec(trimmed);
+  if (read === null) return null;
+  const top = decimalAsFraction(read[2]);
+  const bottom = read[3] === undefined ? { numerator: 1n, denominator: 1n } : decimalAsFraction(read[3]);
+  if (bottom.numerator === 0n) return null;
+  const numerator = (read[1] === '-' ? -1n : 1n) * top.numerator * bottom.denominator;
+  const denominator = top.denominator * bottom.numerator;
+  const divisor = greatestCommonDivisor(numerator < 0n ? -numerator : numerator, denominator) || 1n;
+  return { numerator: numerator / divisor, denominator: denominator / divisor };
+}
+
+/** True when both texts are plain numbers (see exactFraction) of exactly the same value: 0.5 and 2/4 for 1/2, but never 0.333 for 1/3. */
+export function sameExactValue(typed, key) {
+  const typedFraction = exactFraction(typed);
+  const keyFraction = exactFraction(key);
+  return typedFraction !== null && keyFraction !== null && typedFraction.numerator === keyFraction.numerator && typedFraction.denominator === keyFraction.denominator;
+}
+
+/**
+ * 'right' (the entry in exact form, or exactly equal to the key as a plain number: 0.5 and 2/4 are right for 1/2),
+ * 'nearly' (the same value in another form, such as 50% for 1/2) or 'wrong'.
+ */
 const entryState = (typed, key, tools) => {
-  if (tools.cellMatches(typed, key, 'exact')) return 'right';
+  if (sameExactValue(typed, key) || tools.cellMatches(typed, key, 'exact')) return 'right';
   return tools.cellMatches(typed, key, 'value') ? 'nearly' : 'wrong';
 };
 
@@ -105,7 +150,7 @@ export function cellStates(input, answers, tools) {
 }
 
 /**
- * For a matrix whose entries all have the right value but not all in the form asked for (2.0 for 2, 2/4 for 1/2): the "nearly" message. Otherwise null.
+ * For a matrix whose entries all have the right value but not all in the form asked for (50% for 1/2): the "nearly" message. Otherwise null.
  * @param {Tools} tools
  */
 export function nearlyMessage(input, answers, tools) {
@@ -113,7 +158,7 @@ export function nearlyMessage(input, answers, tools) {
   if (!typed.ok) return null;
   const close = readKeys(answers).filter((key) => sameShape(typed.rows, key)).map((key) => stateGrid(typed.rows, key, tools).flat());
   const nearly = close.some((states) => states.every((state) => state !== 'wrong') && states.includes('nearly'));
-  return nearly ? 'Right values! The question wants each entry in a different form (for example, a fraction in its simplest form). One more step.' : null;
+  return nearly ? 'Right values! The question wants each entry in a different form (for example, a plain number, not a percentage). One more step.' : null;
 }
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
