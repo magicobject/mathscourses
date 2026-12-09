@@ -2,7 +2,11 @@
 
 Everything still to do, in the order I would do it. "PR" numbers are `magicobject/mathscourses`. Items marked **The owner** need a decision or a merge from the owner. Where something has a plan document, the plan is the detail and this is only the list.
 
-## Priority order (owner, 7 Dec 2026)
+## Priority order (owner, 7 Dec 2026; revised 9 Dec 2026)
+
+Revised 9 Dec 2026 (owner): finish 1 (test timeouts and typecheck), then 3 (KS3), then the new GCSE Higher gaps item below, then the rest in order. **Stop and ask the owner before starting 7 (new courses and reviews).**
+
+**New, after KS3: GCSE Higher gaps.** The GCSE hub lists Higher topics that are thin or missing: 3D Pythagoras and trigonometry, the equation of a circle, rates of change and the area under a graph, completing the square, and longer proofs. Check them against the AQA, Edexcel and OCR GCSE specifications, then add lessons or topics, each independently maths-checked, and update the hub sentence as each gap closes.
 
 Work in this order. The numbered sections below hold the detail.
 
