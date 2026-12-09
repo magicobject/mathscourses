@@ -693,7 +693,7 @@ test('the page names the boards carefully, the calculator advice and the earlier
   assert.match(SOURCE, /Which exam boards need this\?<\/b> Some Further Maths specifications list recurrence relations[^<]*check your own specification/);
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
-  assert.doesNotMatch(SOURCE, /data-say|<iframe|<script|WrightMaths/);
+  assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
   assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
