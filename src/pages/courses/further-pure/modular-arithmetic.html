@@ -18,7 +18,7 @@
     <div class="key"><p>This page builds on the topic <a href="divisibility-euclid.html">Divisibility</a>. You need the division statement {m:a=b q+r} with {m:0<=r<b}, the highest common factor and Euclid&rsquo;s algorithm, and Bezout&rsquo;s identity, which writes the HCF of two numbers as a combination of them. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-congruence-and-remainders">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Two of the Further Maths boards include it, as part of a pure option: Edexcel in Further Pure 2 and OCR A in Additional Pure. They set arithmetic with congruences, powers and last digits, Fermat&rsquo;s little theorem, proofs of divisibility, linear congruences and simultaneous congruences. Boards differ over which results you may quote and which you must prove, so check your own specification.</p>
-    <p><b>Names.</b> A congruence is written with an equals sign and the modulus in brackets, as in {m:17=3~"(mod 7)"}, and read &ldquo;seventeen is congruent to three, modulo seven&rdquo;. The equals sign here means &ldquo;leaves the same remainder&rdquo;, so this is true although 17 is not 3. The letter {m:n} is the modulus, a whole number of at least 2. The letters {m:a} and {m:b} are the two whole numbers in a congruence, and in {m:a x=b~"(mod n)"} {m:a} is the number multiplying the unknown and {m:b} is the number on the right. In a division line {m:a=n q+r}, {m:q} is the quotient and {m:r} the remainder, and {m:j} is any whole number multiplier, as in {m:a-b=n j}. The letter {m:k} is a power, {m:s} is the number of steps before a cycle of powers repeats, {m:p} is a prime, {m:d} is the HCF of {m:a} and {m:n}, and {m:x} is the unknown. In lesson 4, {m:u} is the inverse of {m:a}, {m:v} is the other number in a combination {m:a u+n v}, and {m:t} is a whole-number parameter, with {m:x_1} one solution. In lesson 5, {m:n_1} and {m:n_2} are two moduli and {m:r_1} and {m:r_2} are the remainders asked for. The letter {m:m} is any whole number, in a proof, or a whole number to be found.</p>
+    <p><b>Names.</b> A congruence is written with an equals sign and the modulus in brackets, as in {m:17=3~"(mod 7)"}, and read &ldquo;seventeen is congruent to three, modulo seven&rdquo;. The equals sign here means &ldquo;leaves the same remainder&rdquo;, so this is true although 17 is not 3. The letter {m:n} is the modulus, a whole number of at least 2. The letters {m:a} and {m:b} are the two whole numbers in a congruence, and in {m:a x=b~"(mod n)"} {m:a} is the number multiplying the unknown and {m:b} is the number on the right. In the rules for combining congruences, {m:c} and {m:e} are a second pair of whole numbers. In a division line {m:a=n q+r}, {m:q} is the quotient and {m:r} the remainder, and {m:j} is any whole number multiplier, as in {m:a-b=n j}. A letter with a subscript, such as {m:q_1} and {m:q_2}, is another number of the same kind. The letter {m:k} is a power, {m:s} is the number of steps before a cycle of powers repeats, {m:p} is a prime, {m:d} is the HCF of {m:a} and {m:n}, and {m:x} is the unknown. In lesson 4, {m:u} is the inverse of {m:a}, {m:v} is the other number in a combination {m:a u+n v}, and {m:t} is a whole-number parameter, with {m:x_1} one solution. In lesson 5, {m:n_1} and {m:n_2} are two moduli and {m:r_1} and {m:r_2} are the remainders asked for. The letter {m:m} is any whole number, in a proof, or a whole number to be found.</p>
     <p><b>Calculator or by hand?</b> Everything here is done by hand with small numbers, because the lines of working are the answer. A calculator is useful to check a remainder, but a big power such as {m:3^100} overflows it, and the whole point is to avoid that. Reduce at every step and keep every line.</p></div>
   </div>
 </section>
@@ -89,7 +89,7 @@
     <h2>1. Congruence and remainders</h2>
     <p>Two whole numbers {m:a} and {m:b} are <em>congruent modulo {m:n}</em> when {m:n} divides {m:a-b}. That means {m:a-b=n j} for some whole number {m:j}, which may be negative, and it is the same as saying that {m:a} and {m:b} leave the same remainder on division by {m:n}. Every whole number is congruent modulo {m:n} to exactly one number from {m:0} to {m:n-1}, namely its remainder. For a negative number, add multiples of {m:n} until you are in that range.</p>
     <div class="key">
-      <p><b>Key idea:</b> if {m:a=b~"(mod n)"} and {m:c=d~"(mod n)"}, then {m:a+c=b+d~"(mod n)"}, {m:a-c=b-d~"(mod n)"}, {m:a c=b d~"(mod n)"} and {m:a^k=b^k~"(mod n)"} for every whole number {m:k} of at least 1. So <b>reduce first</b>: replace each number by its remainder, and then add, subtract, multiply or take a power. You may also do this at every step of a long calculation. There is <em>no</em> rule for dividing: lesson 4 shows what takes its place.</p>
+      <p><b>Key idea:</b> if {m:a=b~"(mod n)"} and {m:c=e~"(mod n)"}, then {m:a+c=b+e~"(mod n)"}, {m:a-c=b-e~"(mod n)"}, {m:a c=b e~"(mod n)"} and {m:a^k=b^k~"(mod n)"} for every whole number {m:k} of at least 1. So <b>reduce first</b>: replace each number by its remainder, and then add, subtract, multiply or take a power. You may also do this at every step of a long calculation. There is <em>no</em> rule for dividing: lesson 4 shows what takes its place.</p>
     </div>
     <div class="worked">
       <h3>Worked example: reducing a number</h3>
@@ -120,11 +120,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: why a product keeps the congruence</h3>
-      <p>Given that {m:a=b~"(mod n)"} and {m:c=d~"(mod n)"}, show that {m:a c=b d~"(mod n)"}.</p>
+      <p>Given that {m:a=b~"(mod n)"} and {m:c=e~"(mod n)"}, show that {m:a c=b e~"(mod n)"}.</p>
       <ol class="steps">
-        <li>Write {m:a=b+n j_1} and {m:c=d+n j_2}, for whole numbers {m:j_1} and {m:j_2}.</li>
-        <li>Then {m:a c=(b+n j_1)(d+n j_2)=b d+n(b j_2+d j_1+n j_1 j_2)}.</li>
-        <li>The bracket is a whole number, so {m:a c-b d} is a multiple of {m:n}. That is, {m:a c=b d~"(mod n)"}.</li>
+        <li>Write {m:a=b+n j_1} and {m:c=e+n j_2}, for whole numbers {m:j_1} and {m:j_2}.</li>
+        <li>Then {m:a c=(b+n j_1)(e+n j_2)=b e+n(b j_2+e j_1+n j_1 j_2)}.</li>
+        <li>The bracket is a whole number, so {m:a c-b e} is a multiple of {m:n}. That is, {m:a c=b e~"(mod n)"}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -205,14 +205,14 @@
       </ul>
       <div class="solution"><p>{m:x=5-17=-12=11~"(mod 23)"}. Check: {m:11+17=28=1*23+5}.</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">How many whole numbers {m:x} with {m:0<=x<30} satisfy {m:x=4~"(mod 6)"}? Type only the number.</p>
-      <ol class="ladder"><li>The numbers are 4 and then every sixth number after it.</li><li>List them: 4, 10, 16, and so on, and stop before 30.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">How many whole numbers {m:x} with {m:0<=x<40} satisfy {m:x=4~"(mod 6)"}? Type only the number.</p>
+      <ol class="ladder"><li>The numbers are 4 and then every sixth number after it.</li><li>List them: 4, 10, 16, and so on, and stop before 40.</li></ol>
       <ul class="wrong">
-        <li data-if="4">You stopped one early. The list is 4, 10, 16, 22 and 28, and 28 is less than 30, so there are 5, not 4.</li>
-        <li data-if="6">You gave the modulus. The numbers are 4, 10, 16, 22 and 28, which is 5 numbers, not 6.</li>
+        <li data-if="5">You stopped one early. The list is 4, 10, 16, 22, 28 and 34, and 34 is less than 40, so there are 6, not 5.</li>
+        <li data-if="7">You rounded 40 divided by 6 up to 7. The first number is 4, not 0, so the list is 4, 10, 16, 22, 28 and 34, which is 6 numbers, not 7.</li>
       </ul>
-      <div class="solution"><p>{m:x=4+6 j} for {m:j=0}, 1, 2, 3, 4 gives 4, 10, 16, 22 and 28. The next, 34, is too big. So there are 5.</p></div>
+      <div class="solution"><p>{m:x=4+6 j} for {m:j=0}, 1, 2, 3, 4, 5 gives 4, 10, 16, 22, 28 and 34. The next, 40, is too big. So there are 6.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these whole numbers is congruent to 3 modulo 8?</p>
@@ -258,7 +258,7 @@
       <p>List the powers of 3 modulo 7, and say how long the cycle is.</p>
       <ol class="steps">
         <li>{m:3^1=3}, {m:3^2=9=2}, {m:3^3=2*3=6}, {m:3^4=6*3=18=4}, {m:3^5=4*3=12=5} and {m:3^6=5*3=15=1~"(mod 7)"}.</li>
-        <li>The first power equal to 1 is {m:3^6}, so the block length is 6, and the next power {m:3^7=3} starts the same cycle again.</li>
+        <li>The first power equal to 1 is {m:3^6}, so the block length is 6, and the next power {m:3^7=3~"(mod 7)"} starts the same cycle again.</li>
         <li>The cycle visits every remainder from 1 to 6 once. The picture shows the six remainders in the order that the powers reach them.</li>
       </ol>
     </div>
@@ -361,12 +361,12 @@
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">The powers {m:2^1}, {m:2^2}, {m:2^3} and so on are written modulo 9. How many different remainders do they take? Type only the number.</p>
-      <ol class="ladder"><li>List them: 2, 4, 8, and carry on, reducing modulo 9, until a remainder comes back.</li><li>{m:2^4=16=7} and {m:2^5=14=5}. What comes next?</li></ol>
+      <ol class="ladder"><li>List them: 2, 4, 8, and carry on, reducing modulo 9, until a remainder comes back.</li><li>{m:2^4=16=7~"(mod 9)"} and {m:2^5=14=5~"(mod 9)"}. What comes next?</li></ol>
       <ul class="wrong">
         <li data-if="8">You used {m:9-1=8}, as in Fermat&rsquo;s theorem. But 9 is not prime, and the remainders 2, 4, 8, 7, 5, 1 come round again after 6 steps, so there are 6, not 8.</li>
         <li data-if="9">You counted every remainder from 0 to 8. A power of 2 is never a multiple of 3, so it is never 0, 3 or 6, and there are 6 values, not 9.</li>
       </ul>
-      <div class="solution"><p>The remainders are 2, 4, 8, 7, 5 and then {m:2^6=10=1}. Then {m:2^7=2} starts the cycle again, so there are 6 different remainders.</p></div>
+      <div class="solution"><p>The remainders are 2, 4, 8, 7, 5 and then {m:2^6=10=1~"(mod 9)"}. Then {m:2^7=2~"(mod 9)"} starts the cycle again, so there are 6 different remainders.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Find the remainder when {m:4^101} is divided by 15. Type only the number.</p>
@@ -662,14 +662,14 @@
       </ul>
       <div class="solution"><p>{m:2x=3~"(mod 5)"}, so {m:x=3*3=9=4~"(mod 5)"}. The smallest positive solution is 4. Check: {m:6*4=24=1*15+9}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">For how many values of {m:b} from 0 to 11 does {m:4x=b~"(mod 12)"} have a solution? Type only the number.</p>
-      <ol class="ladder"><li>The HCF of 4 and 12 is 4. When is there a solution?</li><li>There is a solution exactly when 4 divides {m:b}.</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For how many values of {m:b} from 0 to 11 does {m:9x=b~"(mod 12)"} have a solution? Type only the number.</p>
+      <ol class="ladder"><li>The HCF of 9 and 12 is 3. When is there a solution?</li><li>There is a solution exactly when 3 divides {m:b}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">You assumed every {m:b} works. The HCF is 4, so only the multiples of 4 do, and that is 3 values, not 12.</li>
-        <li data-if="2">You left out {m:b=0}. It works, with {m:x=0}, since 4 divides 0. So the values are 0, 4 and 8, which is 3, not 2.</li>
+        <li data-if="12">You assumed every {m:b} works. The HCF is 3, so only the multiples of 3 do, and that is 4 values, not 12.</li>
+        <li data-if="3">You left out {m:b=0}. It works, with {m:x=0}, since 3 divides 0. So the values are 0, 3, 6 and 9, which is 4, not 3.</li>
       </ul>
-      <div class="solution"><p>4 must divide {m:b}, so {m:b=0}, 4 or 8. That is 3 values.</p></div>
+      <div class="solution"><p>3 must divide {m:b}, so {m:b=0}, 3, 6 or 9. That is 4 values.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these congruences has no solution?</p>
@@ -1029,9 +1029,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dev says:</b> {m:4*6=4*1~"(mod 10)"}, since 24 and 4 both leave 4. Cancelling the 4 on both sides gives {m:6=1~"(mod 10)"}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>He can only cancel a number that has an inverse, and 4 and 10 share the factor 2</li>
-        <li data-why="Check: 24 is 2 lots of 10 plus 4, so it leaves 4, and 4 leaves 4. So the first line is true, and the mistake is in the cancelling.">His first line is wrong, because 24 and 4 do not leave the same remainder</li>
-        <li data-why="Cancelling 6 would have the same trouble, since 6 and 10 also share the factor 2. What matters is whether the number shares a factor with the modulus.">He should have cancelled the 6 instead of the 4</li>
+        <li data-correct>He cannot cancel the 4, because 4 and 10 share the factor 2, so 4 has no inverse</li>
+        <li data-why="Check: 24 is 2 lots of 10 plus 4, so it leaves 4, and 4 leaves 4. So the first line is true, and the mistake is in the cancelling.">His first line is wrong, because 24 and 4 do not leave the same remainder on division by 10</li>
+        <li data-why="Cancelling 6 would have the same trouble, since 6 and 10 also share the factor 2. What matters is whether the number shares a factor with the modulus.">He should have cancelled the 6 instead of the 4, since 6 is the bigger number</li>
       </ul>
       <ol class="ladder"><li>Is 6 congruent to 1 modulo 10? Look at {m:6-1}.</li><li>Does 4 have an inverse modulo 10? Find the HCF of 4 and 10.</li></ol>
       <div class="solution"><p>{m:6-1=5}, which 10 does not divide. The HCF of 4 and 10 is 2, so 4 has no inverse. Dividing the modulus by 2 as well gives the true statement {m:6=1~"(mod 5)"}.</p></div>
@@ -1039,9 +1039,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eli says:</b> {m:x=3~"(mod 6)"} and {m:x=5~"(mod 9)"} have a solution, by the Chinese remainder theorem, and it repeats every 54. What went wrong?</p>
       <ul class="options">
-        <li data-correct>6 and 9 are not coprime, and 3 and 5 leave different remainders on division by 3, so there is no solution</li>
-        <li data-why="The lowest common multiple of 6 and 9 is 18, but the bigger problem is that there is no solution to repeat, so no repeat length can be right.">The solution should repeat every 15, not every 54</li>
-        <li data-why="Each congruence has its own modulus, and the remainder 5 is less than its modulus 9, so the second congruence is fine as it is written.">The remainder 5 is bigger than 3, so the second congruence is not allowed</li>
+        <li data-correct>6 and 9 share a factor 3, but 3 and 5 differ on division by 3, so there is no solution</li>
+        <li data-why="A repeat length would be the lowest common multiple of 6 and 9, which is 18 and not 6 plus 9, and with no solution there is nothing to repeat.">The solution should repeat every 15, not every 54, because 6 plus 9 is 15</li>
+        <li data-why="Each congruence has its own modulus, and the remainder 5 is less than its modulus 9, so the second congruence is fine as it is written.">The remainder 5 is bigger than the remainder 3, so the second congruence is not allowed to be written that way</li>
       </ul>
       <ol class="ladder"><li>Find the HCF of 6 and 9.</li><li>What remainder do 3 and 5 leave on division by that HCF?</li></ol>
       <div class="solution"><p>The HCF of 6 and 9 is 3. {m:3=1*3+0} leaves 0, but {m:5=1*3+2} leaves 2. They disagree, so no number satisfies both.</p></div>
@@ -1094,7 +1094,7 @@
       <ol class="ladder"><li>Square each of 0, 1, 2, and so on up to 14, and reduce modulo 15.</li><li>{m:1^2=1}, and {m:14^2=196=13*15+1}. Look for two more.</li></ol>
       <ul class="wrong">
         <li data-if="2">You found only {m:x=1} and {m:x=14}, which is {m:-1}. But {m:4^2=16=1} and {m:11^2=121=8*15+1~"(mod 15)"} also work, so there are 4, not 2.</li>
-        <li data-if="1">You found only {m:x=1}. {m:14^2=196=13*15+1}, {m:4^2=16=1*15+1} and {m:11^2=121=8*15+1} also leave 1, so there are 4, not 1.</li>
+        <li data-if="3">You found 1, 4 and 14 but missed 11. {m:11^2=121=8*15+1} also leaves 1, so there are 4, not 3.</li>
       </ul>
       <div class="solution"><p>The numbers are 1, 4, 11 and 14: {m:1^2=1}, {m:4^2=16}, {m:11^2=121} and {m:14^2=196}, which each leave 1 on division by 15. No other number from 0 to 14 does. So there are 4.</p></div>
     </div>
@@ -1273,7 +1273,7 @@
       <ol class="ladder"><li>The solutions are {m:x=29+40j} for whole numbers {m:j} from 0 upwards.</li><li>Find the largest {m:j} with {m:29+40j<=1000}.</li></ol>
       <ul class="wrong">
         <li data-if="24">You left out the first solution {m:x=29}, which is {m:j=0}. The values {m:j=0} to 24 give 25 numbers, not 24.</li>
-        <li data-if="26">You counted one too many. {m:29+40*25=1029} is more than 1000, so the last is {m:j=24}, which gives {m:29+960=989}, and there are 25 numbers.</li>
+        <li data-if="26">You gave 26, one too many. {m:29+40*25=1029} is more than 1000, so the last is {m:j=24}, which gives {m:29+960=989}, and there are 25 numbers.</li>
       </ul>
       <div class="solution">
         <p>{m:29+40j<=1000} gives {m:40j<=971}, so {m:j<=24}, since {m:40*24=960} and {m:40*25=1000} is too big. The values {m:j=0} to 24 give 25 numbers.</p>
@@ -1334,8 +1334,8 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why congruent means the same remainder.</b> Write {m:a=n q_1+r_1} and {m:b=n q_2+r_2} with each remainder from 0 to {m:n-1}. Then {m:a-b=n(q_1-q_2)+(r_1-r_2)}, and {m:r_1-r_2} is less than {m:n} in size. So {m:n} divides {m:a-b} exactly when {m:r_1-r_2=0}, which is when the remainders are equal.</li>
-      <li><b>Why you can add and multiply.</b> If {m:a=b+n j_1} and {m:c=d+n j_2}, then {m:a+c=b+d+n(j_1+j_2)} and {m:a c=b d+n(b j_2+d j_1+n j_1 j_2)}. Each has the form &ldquo;the new value plus a multiple of {m:n}&rdquo;. Repeating the product gives powers.</li>
-      <li><b>Why powers repeat.</b> There are only {m:n} remainders, so two powers {m:a^i} and {m:a^k}, with {m:i<k}, must share one. If {m:a} and {m:n} are coprime, {m:a} has an inverse, so you can cancel {m:a^i} and get {m:a^(k-i)=1}. That is why the cycle goes back to 1.</li>
+      <li><b>Why you can add and multiply.</b> If {m:a=b+n j_1} and {m:c=e+n j_2}, then {m:a+c=b+e+n(j_1+j_2)} and {m:a c=b e+n(b j_2+e j_1+n j_1 j_2)}. Each has the form &ldquo;the new value plus a multiple of {m:n}&rdquo;. Repeating the product gives powers.</li>
+      <li><b>Why powers repeat.</b> There are only {m:n} remainders, so two powers {m:a^j} and {m:a^k}, with {m:j<k}, must share one. If {m:a} and {m:n} are coprime, {m:a} has an inverse, so you can cancel {m:a^j} and get {m:a^(k-j)=1}. That is why the cycle goes back to 1.</li>
       <li><b>Why Fermat&rsquo;s theorem holds.</b> Let {m:p} be prime and let {m:a} be coprime to {m:p}. The numbers {m:a}, {m:2a}, up to {m:(p-1)a} are all different modulo {m:p}, since a difference of two of them is {m:a} times a number smaller than {m:p}. So they are the numbers 1 to {m:p-1} in some order. Multiplying them all gives {m:a^(p-1)(p-1)! =(p-1)! ~"(mod p)"}, and {m:(p-1)!} is coprime to {m:p}, so it can be cancelled.</li>
       <li><b>Why the digit tests work.</b> Every power of 10 is 1 modulo 9, and alternately 1 and {m:-1} modulo 11. So a number is congruent to its digit sum modulo 9, and to its alternating sum modulo 11.</li>
       <li><b>Why an inverse needs the HCF to be 1.</b> If {m:a u=1~"(mod n)"}, then {m:a u-n v=1}, so any common factor of {m:a} and {m:n} divides 1. Conversely, Bezout writes the HCF 1 as {m:a u+n v}. The same argument shows that {m:a x=b~"(mod n)"} needs the HCF to divide {m:b}.</li>
