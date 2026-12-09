@@ -54,6 +54,8 @@ Totals: 28 to 36 questions (the pilots have 33). Headings are `h2` for sections 
 - **Symbol keys.** The key row under the answer box offers `- / . %` by default. For an algebra answer add `data-keys="n x y + - / ^"` (single characters separated by spaces, at most 12) to the `q` so the student can type letters and signs on a phone.
 - **Short expressions never break across lines.** Write every expression in a `qtext`, `key` or worked example as `{nb:n + 3}` (not `{m:...}`, which is the A-level maths shorthand). It becomes a no-wrap span with non-breaking spaces. A test fails on an unwrapped `a + b`, `a - b`, `a x b`, `a / b` or `a = b` in a `qtext` or a `key`. A chain such as `{nb:3 &times; 6 + 8 = 18 + 8 = 26}` is one expression. `{frac:...}` may sit inside it.
 - **Spot the mistake options are about the same length** (the longest within 25% of the shortest, tested), so the right answer is not the long one.
+- **No sentence is longer than 35 words** (tested by `lintSentenceLength` in `test-unit/support/ks3-lints.mjs`). The lint reads the text of `<p>` and `<li>` elements and `data-why` attributes only, so a long sentence in a `<td>`, a heading or a figure `desc` is not caught: keep those short too. A long list becomes several short sentences ("Then ...").
+- **A figure's `title` and `desc` never say the multiple-choice answer.** The lint skips a right option of one or two characters (it would match a stray letter), and a `desc` that names every option label (A, B and C) is a list of labels, so it passes; one that names only the right label is flagged.
 - A figure goes right after the `qtext`: `<figure class="figure qfig">` with a `title` and `desc` that never give the answer.
 
 ## Tone for 11 to 14 year olds
@@ -130,7 +132,7 @@ Each term is a file `src/book/ks3/glossary/<id>.mjs`: `term`, `def` (plain text,
 ## Workflow
 
 1. Work in your own worktree on a `claude/<unit>` branch; copy `node_modules`, do not link it.
-2. Write the page, then run `node scripts/build.mjs && node --test test-unit/ks3.test.mjs`, then `npx playwright test ks3` (the Listen-recording test fails until clips exist).
+2. Write the page, then run `npm run test:ks3:fast` (build, the KS3 unit tests and the build-time lints in `test-unit/ks3-lints.test.mjs`, then the fast browser tier). The lints check `data-why` format, multiple-choice options, a bare-value answer in its own solution, figure text not giving a multiple-choice answer, exact-mode keys and sentence length (35 words). A fault that is real but not yours to fix goes in `test-unit/ks3-lints-known.json` with a reason, never as a looser lint. Then run `npx playwright test ks3` (the Listen-recording test fails until clips exist).
 3. Look at the page at 320px and desktop, light and dark, and read `toSpoken` of every `qtext` and `key`.
 4. One unit per PR. Put the "what and why" in the PR description (no changelog, no build number: plan section 8). A different agent does the maths check (section 9, rule 8) before it merges.
 

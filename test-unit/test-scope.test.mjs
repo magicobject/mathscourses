@@ -13,6 +13,16 @@ test('KS2-only and KS3-only changes run that course\'s tests', () => {
   assert.equal(testScopeFor(['scripts/build-ks3.mjs']).course, 'ks3');
 });
 
+test('the KS3 fast tier and its lints are KS3 files: they run the KS3 unit tests (including the lints) and the KS3 browser specs, nothing more', () => {
+  const files = ['test/ks3-fast.spec.ts', 'test/support/ks3-pages.ts', 'test-unit/ks3-lints.test.mjs', 'test-unit/ks3-lints-known.json', 'test-unit/support/ks3-lints.mjs', 'src/book/ks3/units/y7-ready/page.html'];
+  assert.deepEqual(testScopeFor(files), { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3'] });
+});
+
+test('the Playwright config and the package scripts are shared, so they run everything', () => {
+  assert.equal(testScopeFor(['playwright.config.ts', 'test/ks3-fast.spec.ts']).playwrightFilters, 'all');
+  assert.equal(testScopeFor(['package.json', 'test/support/ks3-pages.ts']).playwrightFilters, 'all');
+});
+
 test('a GCSE topic page alone runs the GCSE book specs', () => {
   const scope = testScopeFor(['src/pages/courses/gcse/fractions.html']);
   assert.equal(scope.course, 'gcse');
