@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  addTokensToImports, computeModuleTokens, findHandWrittenTokens, relativeImportsOf, writeTokenedModules,
+  addTokensToImports, computeModuleTokens, dynamicImportsOf, findHandWrittenTokens, findUnrewritableImports, relativeImportsOf, writeTokenedModules,
 } from '../scripts/module-tokens.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,6 +58,39 @@ test('changing a module that nothing imports changes only its own token', () => 
   assert.deepEqual(changed, ['a.mjs']);
 });
 
+test('a module loaded by a dynamic import() takes the build id into its token, and so does everything that imports it', () => {
+  // x loads y dynamically; w imports x statically; v imports nothing from them.
+  const modules = new Map([
+    ['x.mjs', "export const load = () => import('./y.mjs');\n"],
+    ['y.mjs', 'export const y = 1;\n'],
+    ['w.mjs', "import { load } from './x.mjs';\nexport { load };\n"],
+    ['v.mjs', 'export const v = 1;\n'],
+  ]);
+  assert.deepEqual(dynamicImportsOf(modules.get('x.mjs')), ['y.mjs']);
+  const first = computeModuleTokens(modules, 'build-one');
+  const second = computeModuleTokens(modules, 'build-two');
+  const changed = [...first.keys()].filter((name) => first.get(name) !== second.get(name)).sort();
+  assert.deepEqual(changed, ['w.mjs', 'x.mjs', 'y.mjs']);
+  assert.equal(first.get('v.mjs'), second.get('v.mjs'));
+});
+
+test('a build with no dynamic imports gives the same tokens whatever the build id', () => {
+  const staticOnly = () => new Map([['a.mjs', "import './b.mjs';"], ['b.mjs', 'export const b = 1;']]);
+  assert.deepEqual(computeModuleTokens(staticOnly(), 'one'), computeModuleTokens(staticOnly(), 'two'));
+});
+
+test('relative specifiers the rewrite would skip are found, so the build can refuse them', () => {
+  const source = [
+    "import { a } from './sub/x.mjs';",
+    "import './a.b.mjs';",
+    "const m = import('../up.mjs');",
+    "import { ok } from './fine.mjs';",
+    "import { c } from './plain.js';",
+  ].join('\n');
+  assert.deepEqual(findUnrewritableImports(source), ['./sub/x.mjs', './a.b.mjs', '../up.mjs', './plain.js']);
+  assert.deepEqual(findUnrewritableImports("import { ok } from './fine.mjs';"), []);
+});
+
 test('an import cycle and an import of a missing module are build errors', () => {
   assert.throws(
     () => computeModuleTokens(new Map([['a.mjs', "import './b.mjs';"], ['b.mjs', "import './a.mjs';"]])),
@@ -92,13 +125,23 @@ test('writeTokenedModules writes the tokened copies to built/ and refuses a hand
     const jsDir = join(tempRoot, 'public', 'js');
     mkdirSync(jsDir, { recursive: true });
     for (const [file, text] of sampleModules()) writeFileSync(join(jsDir, file), text);
-    const tokens = writeTokenedModules(tempRoot);
+    const tokens = writeTokenedModules(tempRoot, 'test-build');
     assert.equal(
       readFileSync(join(jsDir, 'built', 'b.mjs'), 'utf8'),
       `import { c } from './c.mjs?m=${tokens.get('c.mjs')}';\nexport const b = c;\n`,
     );
     writeFileSync(join(jsDir, 'f.mjs'), "import './e.mjs?m=1';\n");
-    assert.throws(() => writeTokenedModules(tempRoot), /hand-written module token/);
+    assert.throws(() => writeTokenedModules(tempRoot, 'test-build'), /hand-written module token/);
+    writeFileSync(join(jsDir, 'f.mjs'), "import './sub/e.mjs';\n");
+    assert.throws(() => writeTokenedModules(tempRoot, 'test-build'), /cannot give a token/);
+    rmSync(join(jsDir, 'f.mjs'));
+    // a module removed from the source leaves no orphan in built/
+    writeFileSync(join(jsDir, 'g.mjs'), 'export const g = 1;\n');
+    writeTokenedModules(tempRoot, 'test-build');
+    assert.ok(readdirSync(join(jsDir, 'built')).includes('g.mjs'));
+    rmSync(join(jsDir, 'g.mjs'));
+    writeTokenedModules(tempRoot, 'test-build');
+    assert.ok(!readdirSync(join(jsDir, 'built')).includes('g.mjs'));
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -111,7 +154,10 @@ test('built output: every relative module import carries a content-hash token', 
   const missing = [];
   const wrong = [];
   const sources = new Map(readdirSync(sourceDir).filter((file) => file.endsWith('.mjs')).map((file) => [file, readFileSync(join(sourceDir, file), 'utf8')]));
-  const expected = computeModuleTokens(sources);
+  // The build id is the ?v= on the built pages' scripts (the same value the build folded into the dynamically imported modules).
+  const buildId = /js\/built\/book\.mjs\?v=([0-9A-Za-z_-]+)/.exec(readFileSync(join(root, 'public', 'courses', 'gcse', 'index.html'), 'utf8'))?.[1];
+  assert.ok(buildId, 'could not read the build id from the built GCSE page');
+  const expected = computeModuleTokens(sources, buildId);
   for (const file of builtModules()) {
     const text = readFileSync(join(builtDir, file), 'utf8');
     for (const match of text.matchAll(/(?:from\s*|\bimport\s*\(?\s*)(['"])\.\/([A-Za-z0-9_-]+\.mjs)(\?[^'"]*)?\1/g)) {
