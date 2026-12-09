@@ -3,7 +3,7 @@ export const UNIT = {
   year: 8,
   strand: "n",
   title: "Standard form",
-  covers: "core: write large and small numbers as A x 10^n with 1 <= A < 10; convert both ways; order; calculator display; [GCSE preview] add, multiply and divide in standard form",
+  covers: "core: write large and small numbers as A x 10^n with 1 <= A < 10; convert both ways; order; calculator display; [optional, GCSE topic] add, multiply and divide in standard form",
   blurb: "Write very big and very small numbers neatly",
   needs: ["y8-powers-indices","y7-place-value-decimals"],
   leadsTo: ["indices"],

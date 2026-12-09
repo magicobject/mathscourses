@@ -336,6 +336,11 @@ test('feedbackOrDefault never returns an empty message', async () => {
   }
 });
 
+test('the fallback wrong-answer message points to the clue button, which is named "Give me a clue"', async () => {
+  const { feedbackOrDefault } = await import('../public/js/book-answer.mjs');
+  assert.equal(feedbackOrDefault('zzz', ['x+1']), 'Not yet. Tap Give me a clue, or try again.');
+});
+
 test('100 is not "close" to 84, but 900 is close to 1000', async () => {
   const { closeness } = await import('../public/js/book-answer.mjs');
   assert.equal(closeness('100', ['84']), 'far');

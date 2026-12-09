@@ -3,7 +3,7 @@ export const UNIT = {
   year: 9,
   strand: "a",
   title: "Equations of straight lines",
-  covers: "core: find the equation of a line from its graph or from a gradient and a point; interpret gradient and intercept in context; [GCSE preview] find the equation from two points; parallel lines have equal gradients; perpendicular gradients are left out",
+  covers: "core: find the equation of a line from its graph or from a gradient and a point; interpret gradient and intercept in context; [optional, GCSE topic] find the equation from two points; parallel lines have equal gradients; perpendicular gradients are left out",
   blurb: "Go from a graph or two points to y = mx + c",
   needs: ["y8-gradient-intercept"],
   leadsTo: ["coordinates-graphs"],
