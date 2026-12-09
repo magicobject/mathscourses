@@ -837,7 +837,7 @@ test('the page links back, names the calculator advice and the boards, links now
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /<iframe|<script|\{term:/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /WrightMaths|Greg|\btop of the fraction\b|\bbottom of the fraction\b/i);
+  assert.doesNotMatch(SOURCE, /\btop of the fraction\b|\bbottom of the fraction\b|\btop number\b|\bbottom number\b/i);
   assert.equal((SOURCE.match(/<div/g) ?? []).length, (SOURCE.match(/<\/div>/g) ?? []).length, 'balanced divs');
   assert.ok(SOURCE.includes('data-checklist="vector-product-applications"'));
 });
