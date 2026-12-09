@@ -6,8 +6,8 @@ import { ALEVEL_PAGES, ALEVEL_TOPICS } from './support/alevel-pages';
 
 const PUBLIC = join(__dirname, '..', 'public');
 
-test.describe('the A-level book is an early preview: linked only from the Courses page, never indexed', () => {
-  test('only the Courses page links to it, once, to its home page; the sitemap and robots.txt never mention it', async ({ page }) => {
+test.describe('the A-level book is public (decision, 9 Dec 2026): linked from the Courses and home pages, indexed, answer keys stay noindex', () => {
+  test('only the Courses page links to it, once, to its home page; the sitemap lists its home page and glossary but no answer key', async ({ page }) => {
     const toBook = 'a:not([href^="http"])[href*="a-level"], a:not([href^="http"])[href*="alevel"]';
     for (const sitePage of [...ALL_PAGES, { path: '/404.html' }]) {
       // the Courses page and (the owner's decision, 6 Dec 2026) the home page's course list each link to it once
@@ -16,20 +16,30 @@ test.describe('the A-level book is an early preview: linked only from the Course
       await expect(page.locator(toBook), `${sitePage.path} links to the A-level book`).toHaveCount(0);
     }
     await page.goto('/courses/');
-    await expect(page.locator(toBook), 'the Books page links to the A-level preview once').toHaveCount(1);
+    await expect(page.locator(toBook), 'the Books page links to the A-level book once').toHaveCount(1);
     await expect(page.locator(toBook)).toHaveAttribute('href', 'a-level/');
     await page.goto('/index.html');
     await expect(page.locator(toBook), 'the home page links to the A-level book once').toHaveCount(1);
     await expect(page.locator(toBook)).toHaveAttribute('href', 'courses/a-level/');
-    for (const file of ['sitemap.xml', 'robots.txt']) {
-      expect(readFileSync(join(PUBLIC, file), 'utf8'), file).not.toMatch(/a-level\/|alevel/i);
+    const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+    for (const loc of ['courses/a-level/', 'courses/a-level/glossary.html']) expect(sitemap, loc).toContain(`<loc>https://mathscourses.uk/${loc}</loc>`);
+    expect(sitemap, 'no answer key in the sitemap').not.toMatch(/a-level\/key\//);
+    expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
+  });
+
+  test('the teacher answer keys stay noindex', async ({ page }) => {
+    for (const topic of ALEVEL_TOPICS) {
+      await page.goto(topic.path.replace('/a-level/', '/a-level/key/'));
+      await expect(page.locator('meta[name="robots"]'), topic.path).toHaveAttribute('content', /noindex/);
+      await expect(page, topic.path).not.toHaveTitle(/pilot|preview/i);
     }
   });
 
   for (const bookPage of ALEVEL_PAGES) {
-    test(`${bookPage.path} is noindex, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
+    test(`${bookPage.path} can be indexed, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
       await page.goto(bookPage.path);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page).not.toHaveTitle(/pilot|preview/i);
       await expect(page).toHaveTitle(new RegExp(bookPage.titleContains));
       await expect(page.locator('h1')).toHaveText(bookPage.heading);
       await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveCount(0);
@@ -84,7 +94,7 @@ test.describe('the A-level hub', () => {
 
   test('Year 2 is a section like Year 1: all 26 topics are ready and every one is a link', async ({ page }) => {
     await page.goto('/courses/a-level/');
-    await expect(page.locator('.hero .eyebrow')).toHaveText('A-level Pure Maths · Years 1 and 2 · free preview');
+    await expect(page.locator('.hero .eyebrow')).toHaveText('A-level Pure Maths · Years 1 and 2 · free');
     await expect(page.getByRole('link', { name: 'See the Year 2 topics' })).toHaveAttribute('href', '#year-2');
     const section = page.locator('section#year-2');
     await expect(section.locator('.kicker')).toHaveText('Year 2');
@@ -106,7 +116,7 @@ test.describe('the A-level hub', () => {
     await expect(page.locator('main')).not.toContainText(/planned Year 2/i);
     await expect(page.locator('#coming-soon')).toContainText('Further Pure Maths');
     await expect(page.locator('#coming-soon')).not.toContainText('Year 2');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });
 
   test('the pyramid reaches every topic through its prerequisites: no topic is unreachable', async ({ page }) => {

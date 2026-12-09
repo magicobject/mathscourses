@@ -1,4 +1,4 @@
-// Single source of truth for the Further Pure book's topic graph (hidden preview at /courses/further-pure/).
+// Single source of truth for the Further Pure book's topic graph (indexed since 9 Dec 2026, at /courses/further-pure/).
 // The content comes from docs/further-pure-syllabus.md (section 4) and the design from docs/further-pure-engine-design.md.
 //
 // Each topic declares what it needs; "unlocks" and the layer are DERIVED by scripts/book-lib.mjs. A need written

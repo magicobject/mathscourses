@@ -1,6 +1,6 @@
 # Writing for the A-level book
 
-The book lives at `/courses/a-level/` (early preview since 26 Nov 2026, at the owner's request; Years 1 and 2 are both published topic by topic, and the hub has a section for each: linked only from the Books page, never from the nav or other pages, not in the sitemap, every page `noindex`; `test/alevel-book.spec.ts` enforces this). The content plan is [alevel-pure-syllabus.md](alevel-pure-syllabus.md): 47 topics, 10 areas, Year 1 and Year 2, checked against the AQA, Edexcel, OCR A and OCR MEI specifications. **Read [book-authoring.md](book-authoring.md) first**: the A-level book works the same way as the GCSE book. This guide lists only what is different or new.
+The book lives at `/courses/a-level/` (an early preview from 26 Nov 2026; **decision (9 Dec 2026): indexed**, like GCSE. Years 1 and 2 are both published topic by topic, and the hub has a section for each: linked from the Courses page and the home page's course list, never from the nav; the home page and glossary are in the sitemap; the topic pages are indexable and only the teacher answer keys are `noindex` and out of the sitemap; `test/alevel-book.spec.ts` enforces this). The content plan is [alevel-pure-syllabus.md](alevel-pure-syllabus.md): 47 topics, 10 areas, Year 1 and Year 2, checked against the AQA, Edexcel, OCR A and OCR MEI specifications. **Read [book-authoring.md](book-authoring.md) first**: the A-level book works the same way as the GCSE book. This guide lists only what is different or new.
 
 ## What is different from the GCSE book
 

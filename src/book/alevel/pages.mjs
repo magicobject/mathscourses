@@ -1,7 +1,7 @@
-// The non-topic pages of the A-level book (hidden pilot at /courses/a-level/). Topic pages come from the graph in
-// topics.mjs, not from this list. Like the GCSE book: noindex, not in the nav, the footer, the sitemap or robots.txt.
+// The non-topic pages of the A-level book (indexed since 9 Dec 2026, at /courses/a-level/). Topic pages come from the graph in
+// topics.mjs, not from this list. Like the GCSE book: indexable, with the home page and glossary in the sitemap; the teacher answer keys stay noindex and out of it.
 
-const TITLE_TAIL = 'A-level Maths Book (pilot) | Maths Courses';
+const TITLE_TAIL = 'A-level Maths Book | Maths Courses';
 
 export const ALEVEL_PAGES = [
   {

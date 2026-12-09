@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the hidden Further Pure book (public/courses/further-pure/) from src/book/further/ (topic graph, glossary,
+// Builds the Further Pure book (public/courses/further-pure/) from src/book/further/ (topic graph, glossary,
 // pages) and src/pages/courses/further-pure/*.html. scripts/build.mjs runs this at the end, so `npm run build` builds
 // every book; it can also be run on its own. Design: docs/further-pure-engine-design.md.
 //
@@ -137,14 +137,14 @@ const keyPages = liveTopics.map((t) => ({
   book: 'key',
   keyTopic: t.id,
   base: '../../../',
-  title: `${t.title}: teacher answer key | Further Pure Maths Book (preview) | Maths Courses`,
+  robots: 'noindex, nofollow', // the answers stay out of search results
+  title: `${t.title}: teacher answer key | Further Pure Maths Book | Maths Courses`,
   description: `Answers and mark schemes for every question on the ${t.title} page.`,
 }));
 
 const pageDefaults = {
   base: '../../',
   active: null,
-  robots: 'noindex, nofollow',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-further.css'],
   // The figure-label font (latin, bold), preloaded so labels are first drawn, and measured by the tests, in it.
   preloadFonts: ['fonts/source-sans-3-latin-700-normal.woff2'],
