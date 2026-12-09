@@ -17,10 +17,10 @@ async function violations(page: import('@playwright/test').Page) {
 
 // The owner's decision (6 Dec 2026): Further Pure is linked, once each, from the Courses page and the A-level home page,
 // as far as it is written. It is still an early preview, so it is never indexed and stays out of the sitemap.
-test.describe('the Further Pure book is an early preview: linked from the Courses and A-level pages only, never indexed', () => {
-  test('only the Courses page and the A-level home page link to it, once each, to its home page; the sitemap and robots.txt never mention it', async ({ page }) => {
+test.describe('the Further Pure book is an early preview: linked from the home, Courses and A-level pages only, never indexed', () => {
+  test('only the home page, the Courses page and the A-level home page link to it, once each, to its home page; the sitemap and robots.txt never mention it', async ({ page }) => {
     const toBook = 'a[href*="further-pure"], a[href*="further"][href*="courses"]';
-    const linkedFrom: Record<string, string> = { '/courses/': 'further-pure/', '/courses/a-level/': '../further-pure/' };
+    const linkedFrom: Record<string, string> = { '/index.html': 'courses/further-pure/', '/courses/': 'further-pure/', '/courses/a-level/': '../further-pure/' };
     for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/404.html' }]) {
       await page.goto(sitePage.path);
       const expected = linkedFrom[sitePage.path];

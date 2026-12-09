@@ -11,7 +11,7 @@ export const FURTHER_PAGES = [
     searchWords: 'home hub contents pyramid map further mathematics complex numbers matrices',
     book: 'hub',
     title: `Further Pure Maths, topic by topic | ${TITLE_TAIL}`,
-    description: 'An online book for the pure content of A-level Further Mathematics: complex numbers, matrices, proof by induction, further calculus and more. An early preview: the first topics are ready.',
+    description: 'An online book for the pure content of A-level Further Mathematics: complex numbers, matrices, proof by induction, further calculus and more. All 62 topics are ready.',
     canonicalPath: 'courses/further-pure/',
   },
 ];
