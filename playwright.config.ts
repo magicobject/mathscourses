@@ -43,6 +43,8 @@ export default defineConfig({
     env: { PORT: String(PORT) },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
-    timeout: 90_000, // the build (about 15s, longer on a busy machine) runs before the server starts
+    // Already built (npm test, test:quick, test:changed): the server answers in under a second (0.3 s measured), so 30 s is
+    // plenty and a server that cannot start fails fast. Run on its own, the command builds first (about 18 s, longer on a busy machine).
+    timeout: hasJustBuilt ? 30_000 : 90_000,
   },
 });
