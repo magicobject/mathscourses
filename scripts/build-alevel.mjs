@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the hidden A-level book (public/courses/a-level/) from src/book/alevel/ (topic graph, glossary, pages)
+// Builds the A-level book (public/courses/a-level/) from src/book/alevel/ (topic graph, glossary, pages)
 // and src/pages/courses/a-level/*.html. scripts/build.mjs runs this at the end, so `npm run build` and the
 // pre-commit hook build both books; it can also be run on its own.
 //
@@ -159,6 +159,7 @@ const keyPages = liveTopics.map((t) => ({
   book: 'key',
   keyTopic: t.id,
   base: '../../../',
+  robots: 'noindex, nofollow', // the answers stay out of search results
   title: alevelKeyTitle(t),
   description: `Answers and mark schemes for every question on the ${t.title} page.`,
 }));
@@ -166,7 +167,6 @@ const keyPages = liveTopics.map((t) => ({
 const pageDefaults = {
   base: '../../',
   active: null,
-  robots: 'noindex, nofollow',
   extraCss: ['css/book.css', 'css/book-alevel.css'],
   // The figure-label font (latin, bold), preloaded so labels are first drawn, and measured by the tests, in it.
   preloadFonts: ['fonts/source-sans-3-latin-700-normal.woff2'],

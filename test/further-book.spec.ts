@@ -5,8 +5,8 @@ import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { FURTHER_PAGES, FURTHER_TOPICS, FURTHER_TOPIC_DATA } from './support/further-pages';
 
-// The Further Pure book is a hidden preview (docs/further-pure-engine-design.md, build step E1): noindex, out of the
-// sitemap, the main menu and the Books page, nothing sent anywhere. Whether to index it is still the owner's decision.
+// The Further Pure book is public (docs/further-pure-engine-design.md; decision, 9 Dec 2026: indexed, like the GCSE and
+// A-level books): its home page is in the sitemap, its teacher answer keys stay noindex, nothing is sent anywhere.
 const PUBLIC = join(__dirname, '..', 'public');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
@@ -16,9 +16,9 @@ async function violations(page: import('@playwright/test').Page) {
 }
 
 // The owner's decision (6 Dec 2026): Further Pure is linked, once each, from the Courses page and the A-level home page,
-// as far as it is written. It is still an early preview, so it is never indexed and stays out of the sitemap.
-test.describe('the Further Pure book is an early preview: linked from the home, Courses and A-level pages only, never indexed', () => {
-  test('only the home page, the Courses page and the A-level home page link to it, once each, to its home page; the sitemap and robots.txt never mention it', async ({ page }) => {
+// as far as it is written. Decision (9 Dec 2026): it is indexed, and its home page is in the sitemap.
+test.describe('the Further Pure book is public: linked from the home, Courses and A-level pages only, indexed, answer keys stay noindex', () => {
+  test('only the home page, the Courses page and the A-level home page link to it, once each, to its home page; the sitemap lists its home page but no answer key', async ({ page }) => {
     const toBook = 'a[href*="further-pure"], a[href*="further"][href*="courses"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/further-pure/', '/courses/': 'further-pure/', '/courses/a-level/': '../further-pure/' };
     for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/404.html' }]) {
@@ -27,15 +27,25 @@ test.describe('the Further Pure book is an early preview: linked from the home, 
       await expect(page.locator(toBook), `${sitePage.path} links to the Further Pure book`).toHaveCount(expected ? 1 : 0);
       if (expected) await expect(page.locator(toBook)).toHaveAttribute('href', expected);
     }
-    for (const file of ['sitemap.xml', 'robots.txt']) {
-      expect(readFileSync(join(PUBLIC, file), 'utf8'), file).not.toMatch(/further/i);
+    const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+    expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/further-pure/</loc>');
+    expect(sitemap, 'no answer key in the sitemap').not.toMatch(/further-pure\/key\//);
+    expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
+  });
+
+  test('the teacher answer keys stay noindex', async ({ page }) => {
+    for (const topic of FURTHER_TOPICS) {
+      await page.goto(topic.path.replace('/further-pure/', '/further-pure/key/'));
+      await expect(page.locator('meta[name="robots"]'), topic.path).toHaveAttribute('content', /noindex/);
+      await expect(page, topic.path).not.toHaveTitle(/pilot|preview/i);
     }
   });
 
   for (const bookPage of FURTHER_PAGES) {
-    test(`${bookPage.path} is noindex, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
+    test(`${bookPage.path} can be indexed, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
       await page.goto(bookPage.path);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page).not.toHaveTitle(/pilot|preview/i);
       await expect(page).toHaveTitle(new RegExp(bookPage.titleContains));
       await expect(page.locator('h1')).toHaveText(bookPage.heading);
       await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveCount(0);
