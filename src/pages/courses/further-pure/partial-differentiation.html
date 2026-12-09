@@ -1,0 +1,1102 @@
+<main class="book strand-fp-options" data-calc="scientific" data-book-page="topic" data-topic="partial-differentiation">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Pure options &middot; Part 3</span>
+      <h1>Surfaces and partial differentiation</h1>
+      <p class="lead">A hill has a height at every point of the map, so its height is a function of <em>two</em> variables, written {m:z=f(x, y)}. Standing on the hill, you can walk east or north, and the slope you feel depends on the direction. <b>Partial differentiation</b> measures the slope in one direction at a time: hold one variable still, and differentiate with respect to the other as you always have. That one move gives the slope in each direction, the second derivatives that describe how the slope changes, the <b>stationary points</b> of the surface (tops, bottoms and passes), the <b>tangent plane</b> that touches it, and a quick way to estimate how much {m:z} changes when {m:x} and {m:y} change a little.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the surfaces questions of the Further Maths pure options, in finding the smallest or largest value of a quantity that depends on two things at once, and later in physics and economics, where nearly every quantity depends on several others.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Surfaces and partial differentiation</span></nav>
+    {prereqs}
+    <div class="key"><p>This page builds on the A-level topic <a href="../a-level/differentiation-rules.html">The chain, product, quotient and inverse rules</a> and on the topics <a href="vector-planes.html">Planes</a> and <a href="determinants.html">Determinants</a>. You need to differentiate with the chain, product and quotient rules, to write the equation of a plane from a normal vector and a point, and to find the value of a 2 by 2 determinant. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-partial-derivatives">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <p><b>Which exam boards need this?</b> Partial differentiation of a function of two variables is part of the pure options of some Further Maths specifications and not of others. Boards differ over how far they go (the classification of stationary points and the tangent plane are not on every specification), so check your own specification for what is needed.</p>
+    <p><b>Names.</b> {m:f} is a function of two variables, {m:x} and {m:y} are its inputs, and {m:z=f(x, y)} is its value, the height of the surface. A point on the surface sits above the point {m:(a, b)} of the {m:x y}-plane. {m:k} is a constant number, such as the height of a contour. {m:delta x} and {m:delta y} are small changes in {m:x} and {m:y}, and {m:delta f} is the small change in {m:f} that goes with them. {m:D} is the number {m:f_(xx) f_(yy)-f_(xy)^2}, used to classify a stationary point, and {m:n} is a normal vector to a plane. In the lessons on stationary points and on the tangent plane, {m:P} is the point being studied.</p>
+    <p><b>Calculator or by hand?</b> Every derivative is done by hand. Most answers are whole numbers or fractions. A few are decimals, and each of those says how many decimal places to give. Set the calculator to radians for any sine or cosine of a number.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <div class="key" id="how-to-type">
+      <p><b>How to type the answers on this page.</b></p>
+      <ul>
+        <li>Type a whole number like <span class="typed">12</span>, a fraction like <span class="typed">-1/8</span> or a negative number like <span class="typed">-19</span>, with the minus sign first.</li>
+        <li>A decimal answer says how many decimal places. Use the full calculator value until the last step, then round once.</li>
+        <li>Where an answer is a number such as 2 sin 3, the question says how many decimal places to give.</li>
+        <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
+      </ul>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Find the value of {m:frac(dy, dx)} when {m:x=1} for {m:y=(x^2+1)^3}. Type only the number.</p>
+      <ol class="ladder"><li>The chain rule: differentiate the outer power, then multiply by the derivative of the bracket.</li><li>{m:frac(dy, dx)=3(x^2+1)^2*2x}. Then put in {m:x=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You left out the derivative of the bracket, {m:2x}. That gives {m:3*2^2=12}, but the chain rule multiplies by {m:2x=2}, so {m:12*2=24}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3(x^2+1)^2*2x=3*4*2=24}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Find the value of the determinant {m:dmat(5, 2; 3, 4)}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply along the main diagonal, then subtract the product along the other diagonal.</li><li>{m:5*4} minus {m:2*3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="26">You added the two products, {m:20+6=26}. A determinant takes the second product away: {m:20-6=14}.</li>
+      </ul>
+      <div class="solution"><p>{m:dmat(5, 2; 3, 4)=5*4-2*3=20-6=14}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A plane has normal vector {m:col(2, -1, 3)} and passes through the point {m:(1, 2, 1)}. Its equation is {m:2x-y+3z=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The plane is {m:n"."r=k}, and the point is on it.</li><li>Put {m:x=1}, {m:y=2} and {m:z=1} into {m:2x-y+3z}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You added the {m:y} part instead of subtracting it, {m:2+2+3=7}. The normal has {m:-1} for {m:y}, so the {m:y} part is {m:-1*2=-2}, and {m:k=2-2+3=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=2*1-1*2+3*1=2-2+3=3}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="3/4" data-mode="value">
+      <p class="qtext">Find the value of {m:frac(d, dx) ln(3x+1)} when {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>The derivative of {m:ln u} is {m:frac(1, u)}, times the derivative of {m:u}.</li><li>{m:frac(3, 3x+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4">You left out the factor 3 from the bracket: {m:frac(1, 3x+1)=frac(1, 4)}. The chain rule gives {m:frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d, dx) ln(3x+1)=frac(3, 3x+1)=frac(3, 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">For {m:y=x^3-6x^2}, find the value of {m:frac(d^2y, dx^2)} when {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate twice.</li><li>{m:frac(d^2y, dx^2)=6x-12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-9">You found the first derivative, {m:3-12=-9}. Differentiate again to get {m:6x-12=-6}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, dx)=3x^2-12x} and {m:frac(d^2y, dx^2)=6x-12=-6}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Partial derivatives</h2>
+    <p>A function of one variable draws a curve, and its derivative is the gradient of that curve. A function of two variables, {m:z=f(x, y)}, draws a <em>surface</em>: the height {m:z} above each point {m:(x, y)} of the plane. At a point of a surface there is no single gradient, because the slope depends on which way you face. So we measure the slope in two chosen directions. Keep {m:y} fixed and let {m:x} change: that is a walk parallel to the {m:x}-axis, and the slope is the <b>partial derivative with respect to {m:x}</b>. Keep {m:x} fixed and let {m:y} change, and the slope is the partial derivative with respect to {m:y}. To find either one, differentiate as usual and treat the other letter as a number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the partial derivatives of {m:f(x, y)} are written {m:f_x=frac(partial f, partial x)} and {m:f_y=frac(partial f, partial y)}. To find {m:f_x}, differentiate with respect to {m:x}, treating {m:y} as a constant. To find {m:f_y}, differentiate with respect to {m:y}, treating {m:x} as a constant. The value {m:f_x(a, b)} is the gradient of the curve in which the surface is cut by the plane {m:y=b}, at the point where {m:x=a}. Use the chain, product and quotient rules as before, with the other letter acting as a number.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a polynomial</h3>
+      <p>Find {m:f_x} and {m:f_y} for {m:f(x, y)=x^2 y+3y}.</p>
+      <ol class="steps">
+        <li>For {m:f_x}, treat {m:y} as a number. The term {m:x^2 y} becomes {m:2xy}, and {m:3y} is a constant, so it goes to {m:0}: {m:f_x=2xy}.</li>
+        <li>For {m:f_y}, treat {m:x^2} as a number. The term {m:x^2 y} becomes {m:x^2}, and {m:3y} becomes {m:3}: {m:f_y=x^2+3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the value at a point</h3>
+      <p>For {m:f(x, y)=x^3-4xy+y^2}, find {m:f_x(2, 1)} and {m:f_y(2, 1)}.</p>
+      <ol class="steps">
+        <li>{m:f_x=3x^2-4y}, so {m:f_x(2, 1)=3*4-4*1=12-4=8}.</li>
+        <li>{m:f_y=-4x+2y}, so {m:f_y(2, 1)=-4*2+2*1=-8+2=-6}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an exponential</h3>
+      <p>Find {m:f_x} and {m:f_y} for {m:f(x, y)=x e^(3y)}.</p>
+      <ol class="steps">
+        <li>With {m:y} fixed, {m:e^(3y)} is a constant multiplying {m:x}: {m:f_x=e^(3y)}.</li>
+        <li>With {m:x} fixed, {m:x} is a constant multiplying {m:e^(3y)}. The chain rule gives a factor 3: {m:f_y=3x e^(3y)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a logarithm, using the chain rule</h3>
+      <p>Find {m:f_x} and {m:f_y} for {m:f(x, y)=ln(x^2+3y)}.</p>
+      <ol class="steps">
+        <li>The derivative of {m:ln u} is {m:frac(1, u)} times the derivative of {m:u}.</li>
+        <li>With respect to {m:x}, the bracket {m:x^2+3y} has derivative {m:2x}, so {m:f_x=frac(2x, x^2+3y)}.</li>
+        <li>With respect to {m:y}, the bracket has derivative {m:3}, so {m:f_y=frac(3, x^2+3y)}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a product, using the product rule</h3>
+      <p>Find {m:f_x} for {m:f(x, y)=(x^2+1) sin(xy)}.</p>
+      <ol class="steps">
+        <li>Both factors contain {m:x}, so use the product rule. The derivative of {m:x^2+1} is {m:2x}.</li>
+        <li>The derivative of {m:sin(xy)} with respect to {m:x} is {m:y cos(xy)}, because {m:y} multiplies {m:x} inside the bracket.</li>
+        <li>{m:f_x=2x sin(xy)+(x^2+1) y cos(xy)}.</li>
+      </ol>
+    </div>
+    <figure class="figure-lg">{fig:partial-differentiation-slice}<figcaption>The surface {m:z=x^2+2y^2} cut by the plane {m:y=1} is the curve {m:z=x^2+2}. Its tangent at the point {m:(1, 3)} has gradient 2, which is {m:f_x(1, 1)=2x=2}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the meaning, from a slice</h3>
+      <p>The surface is {m:z=x^2+2y^2}. Find the gradient of the curve in which it meets the plane {m:y=1}, at the point where {m:x=1}.</p>
+      <ol class="steps">
+        <li>On the plane {m:y=1}, the height is {m:z=x^2+2*1^2=x^2+2}, a curve in {m:x} alone.</li>
+        <li>Its gradient is {m:frac(dz, dx)=2x}, which is {m:2} where {m:x=1}.</li>
+        <li>This is the partial derivative: {m:f_x=2x}, so {m:f_x(1, 1)=2}. Cutting the surface and differentiating the curve gives the same number as treating {m:y} as a constant.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For {m:f(x, y)=2x^3 y-5x y^2}, find {m:f_x(1, 2)}.</p>
+      <ol class="steps">
+        <li>{m:f_x=6x^2 y-5y^2}. At {m:(1, 2)}, the first term is {m:6*1^2*2=}<span class="blank" data-answers="12">___</span>.</li>
+        <li>The second term is {m:5*2^2=}<span class="blank" data-answers="20">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f_x(1, 2)=12-20=-8}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: partial derivatives</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=3x^2 y^3}, find {m:f_x(2, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Treat {m:y^3} as a number multiplying {m:3x^2}.</li><li>{m:f_x=6x y^3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">You also differentiated the {m:y^3} factor, which is a constant here: {m:6xy^3+9x^2y^2=12+36=48}. Only {m:x} changes, so {m:f_x=6xy^3=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_x=6x y^3}, so {m:f_x(2, 1)=6*2*1=12}.</p></div>
+    </div>
+    <div class="q" data-answers="-19" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=x^3-5xy+2y^2}, find {m:f_y(3, -1)}. Type only the number.</p>
+      <ol class="ladder"><li>With {m:x} fixed, {m:x^3} is a constant.</li><li>{m:f_y=-5x+4y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You also differentiated {m:x^3}, which is a constant when {m:y} varies: {m:27-15-4=8}. The {m:x^3} term goes to zero.</li>
+        <li data-if="-11">You used {m:y=1} where the point has {m:y=-1}. That gives {m:-15+4=-11}. Use {m:-15+4*(-1)=-19}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_y=-5x+4y}, so {m:f_y(3, -1)=-5*3+4*(-1)=-15-4=-19}.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=x^2 e^(3y)}, find {m:f_y(2, 0)}. Type only the number.</p>
+      <ol class="ladder"><li>With {m:x} fixed, {m:x^2} is a constant multiplier.</li><li>The derivative of {m:e^(3y)} is {m:3e^(3y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You differentiated {m:e^(3y)} as {m:e^(3y)}, missing the factor 3 from the chain rule. That gives {m:4*1=4}, but {m:f_y=3x^2 e^(3y)=12}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_y=3x^2 e^(3y)}, so {m:f_y(2, 0)=3*4*e^0=12}.</p></div>
+    </div>
+    <div class="q" data-answers="-1/8" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=frac(x, y)}, find {m:f_y(2, 4)}. Type a fraction.</p>
+      <ol class="ladder"><li>Write {m:frac(x, y)} as {m:x y^(-1)}.</li><li>{m:f_y=-x y^(-2)=-frac(x, y^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/16">You lost the factor {m:x}, which is a constant multiplier: {m:-frac(1, 16)}. With {m:x=2} it is {m:-frac(2, 16)=-frac(1, 8)}.</li>
+        <li data-if="1/8">You lost the minus sign, giving {m:frac(1, 8)}. The derivative of {m:y^(-1)} is {m:-y^(-2)}, so the answer is negative: {m:-frac(1, 8)}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_y=-frac(x, y^2)}, so {m:f_y(2, 4)=-frac(2, 16)=-frac(1, 8)}.</p></div>
+    </div>
+    <div class="q" data-answers="-2.970" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=sin(xy)}, find {m:f_x(1, 3)} to 3 decimal places, with the calculator in radians. Type only the number.</p>
+      <ol class="ladder"><li>The chain rule: the derivative of the bracket {m:xy} with respect to {m:x} is {m:y}.</li><li>{m:f_x=y cos(xy)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.996">The calculator was in degrees, which gives {m:3cos(3 deg)=2.996}. Use radians, {m:3cos 3=-2.970}.</li>
+        <li data-if="-0.990">You left out the factor {m:y}, which the chain rule brings out: {m:cos 3=-0.990}. Multiply by {m:3}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_x=y cos(xy)}, so {m:f_x(1, 3)=3cos 3=3*(-0.990)=-2.970}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The surface {m:z=6x-x^2 y^2} meets the plane {m:y=2} in a curve. Find the gradient of that curve where {m:x=1}. Type only the number.</p>
+      <ol class="ladder"><li>The gradient of the curve in the plane {m:y=2} is {m:f_x} with {m:y=2}.</li><li>{m:f_x=6-2x y^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You swapped the values, using {m:x=2} and {m:y=1}: {m:6-2*2*1=2}. The plane fixes {m:y=2}, and the point has {m:x=1}, so {m:6-2*1*4=-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_x=6-2x y^2}, so with {m:x=1} and {m:y=2} the gradient is {m:6-2*1*4=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does {m:f_x(2, 3)} tell you about the surface {m:z=f(x, y)}?</p>
+      <ul class="options">
+        <li data-correct>The gradient of the surface in the direction of the {m:x}-axis, at the point where {m:x=2} and {m:y=3}</li>
+        <li data-why="The height of the surface at that point is the value f(2, 3). The partial derivative is a gradient, which says how quickly the height changes, not the height itself.">The height of the surface above the point {m:(2, 3)}</li>
+        <li data-why="A gradient in the direction of the y-axis is the other partial derivative, f_y. The subscript x says that only x changes while y is held fixed at 3, so the walk is parallel to the x-axis.">The gradient of the surface in the direction of the {m:y}-axis, at the point where {m:x=2} and {m:y=3}, because the other variable is the one that is held fixed</li>
+      </ul>
+      <ol class="ladder"><li>Which variable is being held fixed?</li><li>A partial derivative is a gradient, not a height.</li></ol>
+      <div class="solution"><p>{m:f_x} holds {m:y} fixed and changes {m:x}, so it is the gradient parallel to the {m:x}-axis, here at {m:(2, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is {m:y} treated as a constant when finding {m:f_x}?</p>
+      <ul class="options">
+        <li data-correct>{m:f_x} measures how {m:f} changes when {m:x} alone changes, so {m:y} is held fixed</li>
+        <li data-why="The value of y is not always a whole number, and it does not need to be. It is held fixed because only x is allowed to change, whatever number y happens to be.">Because {m:y} is always a whole number</li>
+        <li data-why="The derivative with respect to x does not delete y from the answer, and y can still appear in f_x, as in 2xy. It is held fixed, not removed, while x changes.">Because {m:y} cannot appear anywhere in the answer, so every term with {m:y} in it must be removed</li>
+      </ul>
+      <ol class="ladder"><li>What changes, and what stays the same, on a walk parallel to the {m:x}-axis?</li><li>Does {m:f_x} ever contain {m:y}? Look at the first worked example.</li></ol>
+      <div class="solution"><p>The slope is measured along a walk in which only {m:x} changes. So {m:y} is a number during the differentiation, and it can still appear in the answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Second derivatives</h2>
+    <p>The partial derivatives {m:f_x} and {m:f_y} are themselves functions of {m:x} and {m:y}, so they can be differentiated again. There are four second derivatives. Differentiating {m:f_x} with respect to {m:x} again gives {m:f_(xx)}, and differentiating {m:f_y} with respect to {m:y} again gives {m:f_(yy)}. Differentiating {m:f_x} with respect to {m:y}, or {m:f_y} with respect to {m:x}, gives the <b>mixed</b> derivatives {m:f_(xy)} and {m:f_(yx)}. For every function on this page the two mixed derivatives are equal, which is a handy check on your working.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:f_(xx)=frac(partial^2 f, partial x^2)} and {m:f_(yy)=frac(partial^2 f, partial y^2)} say how the slope changes along each direction. The mixed derivative {m:f_(xy)=frac(partial^2 f, partial y partial x)} means differentiate with respect to {m:x}, then {m:y}. For the smooth functions met here, {m:f_(xy)=f_(yx)}, so you may differentiate in either order. An equation that links partial derivatives, such as <b>Laplace&rsquo;s equation</b> {m:f_(xx)+f_(yy)=0}, is tested by finding each second derivative and substituting.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: all four second derivatives</h3>
+      <p>Find {m:f_(xx)}, {m:f_(yy)}, {m:f_(xy)} and {m:f_(yx)} for {m:f(x, y)=x^3 y^2-4xy}.</p>
+      <ol class="steps">
+        <li>{m:f_x=3x^2 y^2-4y} and {m:f_y=2x^3 y-4x}.</li>
+        <li>{m:f_(xx)=6x y^2} and {m:f_(yy)=2x^3}.</li>
+        <li>{m:f_(xy)}: differentiate {m:f_x} with respect to {m:y}, which gives {m:6x^2 y-4}. {m:f_(yx)}: differentiate {m:f_y} with respect to {m:x}, which gives {m:6x^2 y-4}. They agree.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the values at a point</h3>
+      <p>For {m:f(x, y)=x^4-3x^2 y+y^3}, find {m:f_(xx)}, {m:f_(yy)} and {m:f_(xy)} at {m:(1, 2)}.</p>
+      <ol class="steps">
+        <li>{m:f_x=4x^3-6xy} and {m:f_y=-3x^2+3y^2}.</li>
+        <li>{m:f_(xx)=12x^2-6y=12-12=0}.</li>
+        <li>{m:f_(yy)=6y=12}.</li>
+        <li>{m:f_(xy)=-6x=-6}. The same value comes from {m:f_(yx)}: the derivative of {m:-3x^2+3y^2} with respect to {m:x} is {m:-6x=-6}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sines and exponentials</h3>
+      <p>Find {m:f_(xx)}, {m:f_(yy)} and {m:f_(xy)} for {m:f(x, y)=e^(2x) sin(3y)}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2e^(2x) sin(3y)} and {m:f_y=3e^(2x) cos(3y)}.</li>
+        <li>{m:f_(xx)=4e^(2x) sin(3y)}.</li>
+        <li>{m:f_(yy)=-9e^(2x) sin(3y)}.</li>
+        <li>{m:f_(xy)=6e^(2x) cos(3y)}, from differentiating {m:f_x} with respect to {m:y}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: testing Laplace&rsquo;s equation</h3>
+      <p>Show that {m:f(x, y)=x^2-y^2} satisfies {m:f_(xx)+f_(yy)=0}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x}, so {m:f_(xx)=2}.</li>
+        <li>{m:f_y=-2y}, so {m:f_(yy)=-2}.</li>
+        <li>{m:f_(xx)+f_(yy)=2+(-2)=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quotient inside a logarithm</h3>
+      <p>Show that {m:f(x, y)=ln(x^2+y^2)} satisfies {m:f_(xx)+f_(yy)=0}.</p>
+      <ol class="steps">
+        <li>{m:f_x=frac(2x, x^2+y^2)}. By the quotient rule, {m:f_(xx)=frac(2(x^2+y^2)-2x*2x, (x^2+y^2)^2)=frac(2y^2-2x^2, (x^2+y^2)^2)}.</li>
+        <li>The function is the same with {m:x} and {m:y} swapped, so {m:f_(yy)=frac(2x^2-2y^2, (x^2+y^2)^2)}.</li>
+        <li>The two numerators are opposites and the denominators are equal, so {m:f_(xx)+f_(yy)=0}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding a constant</h3>
+      <p>Find the value of {m:k} for which {m:f(x, y)=x^2+k y^2} satisfies {m:f_(xx)+f_(yy)=0}.</p>
+      <ol class="steps">
+        <li>{m:f_(xx)=2} and {m:f_(yy)=2k}.</li>
+        <li>{m:2+2k=0}, so {m:k=-1}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For {m:f(x, y)=x^2 y^3}, find {m:f_(xy)} and {m:f_(yy)} at {m:(1, 2)}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x y^3} and {m:f_(xy)=6x y^2}. At {m:(1, 2)}, {m:f_(xy)=6*1*2^2=}<span class="blank" data-answers="24">___</span>.</li>
+        <li>{m:f_y=3x^2 y^2} and {m:f_(yy)=6x^2 y}. At {m:(1, 2)}, {m:f_(yy)=6*1^2*2=}<span class="blank" data-answers="12">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f_(xy)=24} and {m:f_(yy)=12}. As a check, {m:f_(yx)} is the derivative of {m:3x^2 y^2} with respect to {m:x}, which is {m:6x y^2=24}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: second derivatives</h2>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=x^2 y^4-3xy}, find {m:f_(yy)(2, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate with respect to {m:y} twice, treating {m:x} as a constant.</li><li>{m:f_y=4x^2 y^3-3x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You stopped after one differentiation and found {m:f_y=4*4*1-3*2=10}. Differentiate once more: {m:f_(yy)=12x^2 y^2=48}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_y=4x^2 y^3-3x} and {m:f_(yy)=12x^2 y^2}, so {m:f_(yy)(2, 1)=12*4*1=48}.</p></div>
+    </div>
+    <div class="q" data-answers="-24" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=x^3-6x y^2}, find {m:f_(xy)(1, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:f_x}, then differentiate it with respect to {m:y}.</li><li>{m:f_x=3x^2-6y^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You found {m:f_(xx)}, differentiating {m:f_x} with respect to {m:x} again: {m:6x=6}. The mixed derivative differentiates with respect to {m:y}, giving {m:-12y=-24}.</li>
+        <li data-if="24">You lost the minus sign. The term {m:-6y^2} differentiates to {m:-12y}, which is {m:-24} at {m:y=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_x=3x^2-6y^2} and {m:f_(xy)=-12y}, so {m:f_(xy)(1, 2)=-24}.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=e^(3x) cos(2y)}, find {m:f_(yy)(0, 0)}. Type only the number.</p>
+      <ol class="ladder"><li>Each differentiation of {m:cos(2y)} brings a factor 2.</li><li>{m:f_y=-2e^(3x) sin(2y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You lost the minus sign. The second derivative of {m:cos(2y)} is {m:-4cos(2y)}, so at the origin the value is {m:-4}.</li>
+        <li data-if="-2">You used the factor 2 once instead of twice, which gives {m:-2cos(2y)=-2}. Each differentiation brings a 2, so the factor is {m:2*2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_y=-2e^(3x) sin(2y)} and {m:f_(yy)=-4e^(3x) cos(2y)}, so {m:f_(yy)(0, 0)=-4}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=x^3+k x y^2} satisfies {m:f_(xx)+f_(yy)=0}. Find the value of {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:f_(xx)} and {m:f_(yy)} separately.</li><li>{m:f_(xx)=6x} and {m:f_(yy)=2k x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the positive value {m:3}. From {m:6x+2kx=0}, {m:2k=-6}, so {m:k=-3}: the sign matters.</li>
+        <li data-if="-6">You wrote {m:f_(yy)=kx} and not {m:2kx}, missing the 2 from {m:y^2}. Then {m:6+k=0} gives {m:-6}, but {m:6+2k=0} gives {m:-3}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_(xx)+f_(yy)=6x+2k x=0}, so {m:6+2k=0} and {m:k=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=x^3 y^2+2xy}, find {m:f_(xy)(1, 3)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_x=3x^2 y^2+2y}.</li><li>Now differentiate with respect to {m:y}. Do not forget the second term.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">You forgot the second term. The derivative of {m:2y} with respect to {m:y} is {m:2}, so {m:f_(xy)=6x^2 y+2=18+2=20}, not {m:18}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_(xy)=6x^2 y+2}, so {m:f_(xy)(1, 3)=6*1*3+2=20}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=e^(-2y) sin(k x)}, for {m:k>0}, satisfies {m:f_(xx)+f_(yy)=0}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_(xx)=-k^2 e^(-2y) sin(k x)}.</li><li>{m:f_(yy)=4e^(-2y) sin(k x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You solved {m:k^2=4} and stopped. {m:k} is the square root of {m:4}, so {m:k=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_(xx)+f_(yy)=(4-k^2) e^(-2y) sin(k x)=0} for every point, so {m:k^2=4} and {m:k=2}, taking the positive value.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For {m:f(x, y)=x^3 y+y^4}, which statement about the mixed derivatives is true?</p>
+      <ul class="options">
+        <li data-correct>{m:f_(xy)} and {m:f_(yx)} are both equal to {m:3x^2}</li>
+        <li data-why="The derivative of x cubed times y with respect to y is x cubed, but that is f_y, not the mixed derivative. Differentiating f_y by x then gives 3x squared, the same as f_xy.">{m:f_(xy)=3x^2} but {m:f_(yx)=x^3}, so the order of differentiation changes the answer here</li>
+        <li data-why="The first derivative with respect to x is 3x squared times y, and that still has to be differentiated with respect to y. The result is 3x squared, which has no y in it.">{m:f_(xy)=3x^2 y} and {m:f_(yx)=3x^2 y}, which are equal, but both still contain {m:y}</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:f_x=3x^2 y}, then differentiate with respect to {m:y}.</li><li>Find {m:f_y=x^3+4y^3}, then differentiate with respect to {m:x}.</li></ol>
+      <div class="solution"><p>{m:f_(xy)=3x^2} from {m:f_x=3x^2 y}, and {m:f_(yx)=3x^2} from {m:f_y=x^3+4y^3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation is Laplace&rsquo;s equation for {m:f(x, y)}?</p>
+      <ul class="options">
+        <li data-correct>{m:f_(xx)+f_(yy)=0}</li>
+        <li data-why="Setting only the mixed derivative to zero describes a function that is a sum of a function of x and a function of y. It does not involve the two pure second derivatives that Laplace uses.">{m:f_(xy)=0}</li>
+        <li data-why="Setting the product of the two second derivatives to zero allows one of them to be anything, as long as the other is zero. Laplace's equation adds the two, so that they cancel each other.">{m:f_(xx) f_(yy)=0} and so one of the two is zero everywhere</li>
+      </ul>
+      <ol class="ladder"><li>Laplace&rsquo;s equation links the two pure second derivatives.</li><li>Look at the worked example that shows {m:x^2-y^2} satisfies it.</li></ol>
+      <div class="solution"><p>Laplace&rsquo;s equation is {m:f_(xx)+f_(yy)=0}: the two pure second derivatives cancel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Stationary points</h2>
+    <p>On a hill, the top, the bottom of a hollow and the middle of a pass are all places where the ground is level in every direction. These are the <b>stationary points</b> of the surface. Level in the {m:x} direction means {m:f_x=0}, and level in the {m:y} direction means {m:f_y=0}, so a stationary point is where both partial derivatives are zero together. Solving the two equations at once finds the point. To tell a top from a bottom from a pass, look at how the slopes change: the second derivatives. The number {m:D} below combines them, and it is a determinant, the same kind of number you used to test whether a matrix has an inverse.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a stationary point of {m:z=f(x, y)} is where {m:f_x=0} and {m:f_y=0}. At such a point {m:P}, work out {m:D=f_(xx) f_(yy)-f_(xy)^2}, which is the determinant {m:dmat(f_(xx), f_(xy); f_(xy), f_(yy))}. If {m:D>0} and {m:f_(xx)>0}, it is a <b>minimum</b>. If {m:D>0} and {m:f_(xx)<0}, it is a <b>maximum</b>. If {m:D<0}, it is a <b>saddle point</b>: a minimum in one direction and a maximum in another, like the middle of a pass. If {m:D=0}, the test does not decide, and you look at the surface another way.</p>
+    </div>
+    <figure class="figure-lg">{fig:partial-differentiation-contours}<figcaption>Contour lines of {m:z=x^2+2y^2}. Each oval joins the points of one height, written beside it. The heights rise outwards, so the origin is at the bottom of a bowl: a minimum.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a minimum</h3>
+      <p>Find and classify the stationary point of {m:f(x, y)=x^2+y^2-4x+6y}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x-4=0} gives {m:x=2}. {m:f_y=2y+6=0} gives {m:y=-3}. The point is {m:(2, -3)}.</li>
+        <li>{m:f_(xx)=2}, {m:f_(yy)=2} and {m:f_(xy)=0}, so {m:D=2*2-0=4}.</li>
+        <li>{m:D>0} and {m:f_(xx)>0}, so it is a minimum, with {m:f(2, -3)=4+9-8-18=-13}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a saddle point</h3>
+      <p>Find and classify the stationary point of {m:f(x, y)=x^2-2y^2-6x+8y}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x-6=0} gives {m:x=3}. {m:f_y=-4y+8=0} gives {m:y=2}. The point is {m:(3, 2)}.</li>
+        <li>{m:f_(xx)=2}, {m:f_(yy)=-4} and {m:f_(xy)=0}, so {m:D=2*(-4)-0=-8}.</li>
+        <li>{m:D<0}, so it is a saddle point, with {m:f(3, 2)=9-8-18+16=-1}. It is a minimum along the {m:x} direction and a maximum along the {m:y} direction.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two stationary points</h3>
+      <p>Find and classify the stationary points of {m:f(x, y)=x^3-3x+y^2-4y}.</p>
+      <ol class="steps">
+        <li>{m:f_x=3x^2-3=0} gives {m:x=1} or {m:x=-1}. {m:f_y=2y-4=0} gives {m:y=2}. The points are {m:(1, 2)} and {m:(-1, 2)}.</li>
+        <li>{m:f_(xx)=6x}, {m:f_(yy)=2} and {m:f_(xy)=0}, so {m:D=12x}.</li>
+        <li>At {m:(1, 2)}, {m:D=12>0} and {m:f_(xx)=6>0}: a minimum, with {m:f=1-3+4-8=-6}.</li>
+        <li>At {m:(-1, 2)}, {m:D=-12<0}: a saddle point, with {m:f=-1+3+4-8=-2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a mixed term</h3>
+      <p>Find and classify the stationary point of {m:f(x, y)=x^2+x y+y^2-3x}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x+y-3=0} and {m:f_y=x+2y=0}. The second gives {m:x=-2y}, so {m:-4y+y-3=0} and {m:y=-1}, {m:x=2}.</li>
+        <li>{m:f_(xx)=2}, {m:f_(yy)=2} and {m:f_(xy)=1}, so {m:D=4-1=3}.</li>
+        <li>{m:D>0} and {m:f_(xx)>0}: a minimum, with {m:f(2, -1)=4-2+1-6=-3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a maximum</h3>
+      <p>Find and classify the stationary point of {m:f(x, y)=6x-x^2+4y-2y^2}.</p>
+      <ol class="steps">
+        <li>{m:f_x=6-2x=0} gives {m:x=3}. {m:f_y=4-4y=0} gives {m:y=1}.</li>
+        <li>{m:f_(xx)=-2}, {m:f_(yy)=-4} and {m:f_(xy)=0}, so {m:D=8}.</li>
+        <li>{m:D>0} and {m:f_(xx)<0}: a maximum, with {m:f(3, 1)=18-9+4-2=11}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when the test does not decide</h3>
+      <p>Classify the stationary point of {m:f(x, y)=x^4+y^2} at the origin.</p>
+      <ol class="steps">
+        <li>{m:f_x=4x^3} and {m:f_y=2y}, which are both zero at {m:(0, 0)}.</li>
+        <li>{m:f_(xx)=12x^2=0}, {m:f_(yy)=2} and {m:f_(xy)=0}, so {m:D=0*2-0=0}. The test does not decide.</li>
+        <li>Look at the function. {m:x^4>=0} and {m:y^2>=0}, so {m:f>=0} everywhere, and {m:f(0, 0)=0}. The origin is a minimum.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find and classify the stationary point of {m:f(x, y)=x^2+3y^2-2x+6y}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x-2=0} gives {m:x=}<span class="blank" data-answers="1">___</span>, and {m:f_y=6y+6=0} gives {m:y=}<span class="blank" data-answers="-1">___</span>.</li>
+        <li>{m:f_(xx)=2}, {m:f_(yy)=6} and {m:f_(xy)=0}, so {m:D=2*6=}<span class="blank" data-answers="12">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:D=12>0} and {m:f_(xx)=2>0}, so the point {m:(1, -1)} is a minimum, with {m:f(1, -1)=1+3-2-6=-4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: stationary points</h2>
+    <div class="q" data-answers="-28" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=3x^2+y^2-6x+10y} has one stationary point. Find the value of {m:f} there. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:f_x=0} and {m:f_y=0}.</li><li>{m:6x-6=0} and {m:2y+10=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">You used {m:y=5} where the stationary point has {m:y=-5}. That gives {m:3+25-6+50=72}. With {m:y=-5} the last term is {m:10*(-5)=-50}, so {m:f=-28}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=1} and {m:y=-5}, so {m:f(1, -5)=3+25-6-50=-28}.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=x^3+y^3-3x y} has a stationary point at {m:(1, 1)}. Find {m:D=f_(xx) f_(yy)-f_(xy)^2} there. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_(xx)=6x}, {m:f_(yy)=6y} and {m:f_(xy)=-3}.</li><li>Square the mixed derivative, then take it away.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">You left out the {m:f_(xy)^2} term, which is {m:(-3)^2=9}. {m:D=6*6=36} is only the first product, and {m:36-9=27}.</li>
+        <li data-if="45">You added the mixed term, {m:36+9=45}. {m:D} takes {m:f_(xy)^2} away: {m:36-9=27}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_(xx)=6}, {m:f_(yy)=6}, {m:f_(xy)=-3}, so {m:D=6*6-(-3)^2=36-9=27}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many stationary points does {m:f(x, y)=x^3-12x+y^3-3y} have? Type only the number.</p>
+      <ol class="ladder"><li>{m:f_x=3x^2-12=0} and {m:f_y=3y^2-3=0} are separate equations.</li><li>Each equation has two solutions. Any solution for {m:x} can go with any solution for {m:y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You counted the two values of {m:x} only, or the two values of {m:y} only. Each of the 2 values of {m:x} pairs with each of the 2 values of {m:y}, giving {m:2*2=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=2} or {m:x=-2}, and {m:y=1} or {m:y=-1}. The points are {m:(2, 1)}, {m:(2, -1)}, {m:(-2, 1)} and {m:(-2, -1)}: 4 points.</p></div>
+    </div>
+    <div class="q" data-answers="-9" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=x^2+x y+y^2-6x-3y} has a minimum. Find its minimum value. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:2x+y-6=0} and {m:x+2y-3=0} together.</li><li>Put the stationary point back into {m:f}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">You gave the {m:x}-coordinate of the stationary point, {m:3}. The question asks for the value of {m:f} there: {m:f(3, 0)=9-18=-9}.</li>
+      </ul>
+      <div class="solution"><p>The equations give {m:x=3} and {m:y=0}. {m:D=2*2-1=3>0} and {m:f_(xx)=2>0}, so it is a minimum, and {m:f(3, 0)=9-18=-9}.</p></div>
+    </div>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=x^2-4x y+y^2} has a stationary point at the origin. Find {m:D} there. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_(xx)=2}, {m:f_(yy)=2}.</li><li>{m:f_(xy)=-4}, and it is squared.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">You added the square, {m:4+16=20}. The formula takes it away: {m:4-16=-12}.</li>
+        <li data-if="4">You left out the mixed derivative and used {m:2*2=4}. The term {m:-4xy} gives {m:f_(xy)=-4}, so {m:D=4-16=-12}.</li>
+      </ul>
+      <div class="solution"><p>{m:D=2*2-(-4)^2=4-16=-12}. It is negative, so the origin is a saddle point.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At a stationary point, {m:D=-5} and {m:f_(xx)=4}. What kind of point is it?</p>
+      <ul class="options">
+        <li data-correct>A saddle point, because {m:D} is negative</li>
+        <li data-why="A positive f_xx would give a minimum only if D were also positive. A negative D means the surface bends up one way and down another, whatever the sign of f_xx.">A minimum</li>
+        <li data-why="A maximum needs D to be positive and f_xx to be negative. Here D is negative, and the sign of f_xx is positive, so neither condition for a maximum is met by the numbers given.">A maximum, because the value of {m:D} is below zero</li>
+      </ul>
+      <ol class="ladder"><li>Check the sign of {m:D} first.</li><li>Only if {m:D>0} does the sign of {m:f_(xx)} matter.</li></ol>
+      <div class="solution"><p>{m:D<0} means a saddle point, whatever the value of {m:f_(xx)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At a stationary point, {m:D=0}. What can you say about it?</p>
+      <ul class="options">
+        <li data-correct>The test does not decide: it could be a minimum, a maximum or neither, so look at the surface another way</li>
+        <li data-why="A zero value of D does not tell you the point is a saddle. The functions x to the fourth plus y squared and its negative both have D equal to zero at the origin, and neither has a saddle there.">It is a saddle point</li>
+        <li data-why="A zero value of D does not make the point a minimum. The test needs D to be positive, and the surface may still bend downwards in some direction, so nothing is settled by D alone.">It is a minimum, because {m:D} is not negative, so the surface cannot bend downwards in any direction there</li>
+      </ul>
+      <ol class="ladder"><li>The worked example with {m:x^4+y^2} had {m:D=0}.</li><li>Would the same rule have worked for {m:-x^4-y^2}?</li></ol>
+      <div class="solution"><p>With {m:D=0} the test gives no answer, and the function must be studied directly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The tangent plane and small changes</h2>
+    <p>Near a point, a smooth curve looks like its tangent line. Near a point, a smooth surface looks like its <b>tangent plane</b>, the flat sheet that touches it there. The plane has to match the surface in height and in the slope in both directions, and those are exactly {m:f}, {m:f_x} and {m:f_y}. The same idea gives a quick way to estimate how much {m:f} changes when {m:x} and {m:y} change a little: move along the tangent plane instead of the surface.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the tangent plane to {m:z=f(x, y)} at {m:(a, b)} is {m:z-f(a, b)=f_x(a, b)(x-a)+f_y(a, b)(y-b)}. It can be written as {m:f_x x+f_y y-z=k}, so {m:n=col(f_x, f_y, -1)} is a normal vector to it. For small changes {m:delta x} and {m:delta y}, the change in {m:f} is approximately {m:delta f ~= f_x delta x+f_y delta y}. The approximation is good when {m:delta x} and {m:delta y} are small. For percentage changes, divide by {m:f}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the equation of a tangent plane</h3>
+      <p>Find the tangent plane to {m:z=x^2 y} at {m:(2, 3)}.</p>
+      <ol class="steps">
+        <li>{m:f(2, 3)=4*3=12}. Also {m:f_x=2x y=12} and {m:f_y=x^2=4} at the point.</li>
+        <li>{m:z-12=12(x-2)+4(y-3)}, so {m:z=12x+4y-24}.</li>
+        <li>In the form {m:12x+4y-z=24}, the normal vector is {m:n=col(12, 4, -1)}. Check: the point {m:(2, 3, 12)} gives {m:24+12-12=24}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a surface with a square root</h3>
+      <p>Find the tangent plane to {m:z=sqrt(x^2+y^2)} at {m:(3, 4)}.</p>
+      <ol class="steps">
+        <li>{m:f(3, 4)=sqrt(9+16)=5}. The derivatives are {m:f_x=frac(x, sqrt(x^2+y^2))=frac(3, 5)} and {m:f_y=frac(y, sqrt(x^2+y^2))=frac(4, 5)}.</li>
+        <li>{m:z-5=frac(3, 5)(x-3)+frac(4, 5)(y-4)}. Multiply by 5: {m:5z-25=3x-9+4y-16}.</li>
+        <li>{m:5z=3x+4y}, so the plane is {m:3x+4y-5z=0}. It passes through the origin.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: estimating a value</h3>
+      <p>For {m:f(x, y)=x^2 y}, use {m:f_x} and {m:f_y} at {m:(2, 3)} to estimate {m:f(2.1, 2.9)}.</p>
+      <ol class="steps">
+        <li>At {m:(2, 3)}, {m:f=12}, {m:f_x=12} and {m:f_y=4}. The changes are {m:delta x=0.1} and {m:delta y=-0.1}.</li>
+        <li>{m:delta f ~= 12*0.1+4*(-0.1)=1.2-0.4=0.8}.</li>
+        <li>The estimate is {m:12+0.8=12.8}. The exact value is {m:2.1^2*2.9=12.789}, so the estimate is close.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a percentage change</h3>
+      <p>The quantity {m:z=x^2 y} is calculated from {m:x} and {m:y}. {m:x} increases by 1% and {m:y} by 2%. Estimate the percentage change in {m:z}.</p>
+      <ol class="steps">
+        <li>{m:frac(delta f, f) ~= frac(f_x, f) delta x+frac(f_y, f) delta y=frac(2x y, x^2 y) delta x+frac(x^2, x^2 y) delta y=2 frac(delta x, x)+frac(delta y, y)}.</li>
+        <li>The relative changes are {m:frac(delta x, x)=0.01} and {m:frac(delta y, y)=0.02}, so {m:frac(delta f, f) ~= 2*0.01+0.02=0.04}.</li>
+        <li>{m:z} increases by about 4%. The power 2 on {m:x} doubles the effect of the change in {m:x}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a horizontal tangent plane</h3>
+      <p>Show that the tangent plane to {m:z=x^2+y^2-2x} at {m:(1, 0)} is horizontal, and find its equation.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x-2=0} and {m:f_y=2y=0} at {m:(1, 0)}. Both slopes are zero, so the plane is flat. This is the same test as for a stationary point.</li>
+        <li>{m:f(1, 0)=1+0-2=-1}, so the plane is {m:z=-1}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the plane meets the z-axis</h3>
+      <p>Where does the tangent plane {m:12x+4y-z=24} cross the {m:z}-axis?</p>
+      <ol class="steps">
+        <li>On the {m:z}-axis, {m:x=0} and {m:y=0}.</li>
+        <li>{m:-z=24}, so {m:z=-24}. The plane crosses the axis at {m:(0, 0, -24)}.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the tangent plane to {m:z=x y^2} at {m:(2, 1)}.</p>
+      <ol class="steps">
+        <li>{m:f(2, 1)=2}, {m:f_x=y^2=1} and {m:f_y=2x y=2*2*1=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>{m:z-2=1(x-2)+4(y-1)}, so {m:z=x+4y+k} where {m:k=2-2-4=}<span class="blank" data-answers="-4">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:z=x+4y-4}. At the point {m:(2, 1)}, {m:2+4-4=2}, which is the height of the surface there.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the tangent plane and small changes</h2>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">The tangent plane to {m:z=x^2+3x y} at {m:(1, 2)} crosses the {m:z}-axis at the point {m:(0, 0, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:f}, {m:f_x} and {m:f_y} at {m:(1, 2)}.</li><li>{m:z=7+8(x-1)+3(y-2)}. Put {m:x=0} and {m:y=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">You gave the height of the surface, {m:f(1, 2)=7}, instead of the height of the tangent plane at the {m:z}-axis. Put {m:x=0} and {m:y=0} into the plane: {m:7-8-6=-7}.</li>
+        <li data-if="21">You added the two products {m:8*1} and {m:3*2} to {m:7}, giving {m:7+8+6=21}. They come from {m:x-1} and {m:y-2} at {m:x=0}, {m:y=0}, which are {m:-1} and {m:-2}, so they are taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:f(1, 2)=7}, {m:f_x=2x+3y=8} and {m:f_y=3x=3}. At {m:x=0}, {m:y=0}: {m:k=7+8*(-1)+3*(-2)=-7}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The tangent plane to {m:z=x^3-3x y^2} at {m:(2, 1)} can be written {m:9x-12y-z=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f(2, 1)=8-6=2}, {m:f_x=3x^2-3y^2=9} and {m:f_y=-6x y=-12}.</li><li>The point {m:(2, 1, 2)} is on the plane.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">You moved the {m:z} to the wrong side, so the sign is reversed: {m:z=9x-12y-4}, which means {m:9x-12y-z=4}, not {m:-4}.</li>
+      </ul>
+      <div class="solution"><p>{m:9*2-12*1-2=18-12-2=4}, so {m:k=4}. The plane is {m:z=9x-12y-4}.</p></div>
+    </div>
+    <div class="q" data-answers="16.56" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=x y^3}, use the tangent plane at {m:(2, 2)} to estimate {m:f(1.98, 2.03)}, to 2 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:f(2, 2)=16}, {m:f_x=y^3=8} and {m:f_y=3x y^2=24}.</li><li>{m:delta x=-0.02} and {m:delta y=0.03}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.56">You gave the change, {m:delta f=8*(-0.02)+24*0.03=0.56}, not the estimate. Add it to {m:f(2, 2)=16}: {m:16.56}.</li>
+      </ul>
+      <div class="solution"><p>{m:delta f ~= 8*(-0.02)+24*0.03=-0.16+0.72=0.56}, so the estimate is {m:16+0.56=16.56}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The quantity {m:z=frac(x^3, y)} is found from {m:x} and {m:y}. {m:x} is 2% too big and {m:y} is 5% too big. Estimate the percentage error in {m:z}. Type only the number, with a minus sign if {m:z} is too small.</p>
+      <ol class="ladder"><li>{m:frac(delta f, f) ~= 3 frac(delta x, x)-frac(delta y, y)}.</li><li>The power 3 multiplies the effect of {m:x}, and {m:y} is in the denominator.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">You added the effect of {m:y}, giving {m:3*2+5=11}. As {m:y} is in the denominator, a larger {m:y} makes {m:z} smaller, so the effect is {m:-5}.</li>
+        <li data-if="-3">You forgot the power 3 on {m:x}: {m:2-5=-3}. The power multiplies the change, {m:3*2=6}, and then {m:6-5=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(delta f, f) ~= 3*2-5=1}, that is 1%, so {m:z} is about 1% too big.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A tangent plane to the surface {m:z=x^2+y^2} is parallel to the plane {m:z=4x+6y+1}. Find the height {m:z} of the point of contact. Type only the number.</p>
+      <ol class="ladder"><li>Parallel planes have the same slopes, so {m:f_x=4} and {m:f_y=6}.</li><li>{m:2x=4} and {m:2y=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="52">You set {m:x=4} and {m:y=6}, the slopes, as if they were the coordinates. That gives {m:16+36=52}. The slopes are {m:2x=4} and {m:2y=6}, so {m:x=2}, {m:y=3} and {m:z=4+9=13}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_x=2x=4} gives {m:x=2}, and {m:f_y=2y=6} gives {m:y=3}. The height is {m:z=2^2+3^2=13}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which vector is normal to the tangent plane to {m:z=f(x, y)} at a point?</p>
+      <ul class="options">
+        <li data-correct>{m:col(f_x, f_y, -1)}</li>
+        <li data-why="The plane is f_x x + f_y y - z = k, so the coefficient of z is minus one, not plus one. Plus one would be the normal of the plane with z on the other side, which is a different plane.">{m:col(f_x, f_y, 1)}</li>
+        <li data-why="This is the vector of the two partial derivatives with a zero in the last place. A normal has to have the z component that the plane equation gives, and the z coefficient is not zero here.">{m:col(f_x, f_y, 0)} and so the normal is horizontal at every point</li>
+      </ul>
+      <ol class="ladder"><li>Write the tangent plane as {m:f_x x+f_y y-z=k}.</li><li>The normal vector holds the coefficients of {m:x}, {m:y} and {m:z}.</li></ol>
+      <div class="solution"><p>The coefficients are {m:f_x}, {m:f_y} and {m:-1}, so the normal is {m:col(f_x, f_y, -1)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The estimate {m:delta f ~= f_x delta x+f_y delta y} is used. When is it most accurate?</p>
+      <ul class="options">
+        <li data-correct>When {m:delta x} and {m:delta y} are both small</li>
+        <li data-why="The estimate follows the tangent plane, which leaves the surface as you move away from the point of contact. Large changes put the estimate far from the true value, not near it.">When {m:delta x} and {m:delta y} are both large</li>
+        <li data-why="The estimate does not need f_x and f_y to be equal. It uses each slope with its own change, and its accuracy depends on how far you move from the point of contact, not on the slopes.">Only when {m:f_x=f_y}, so that the two slopes are the same</li>
+      </ul>
+      <ol class="ladder"><li>The estimate replaces the surface by its tangent plane.</li><li>How far does a tangent plane stay close to the surface?</li></ol>
+      <div class="solution"><p>The tangent plane stays close to the surface only near the point of contact, so the changes must be small.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: prove it</h2>
+    <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that {m:f(x, y)=x^3-3x y^2} satisfies Laplace&rsquo;s equation {m:f_(xx)+f_(yy)=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:f_x}, then {m:f_(xx)}.</li><li>Find {m:f_y}, then {m:f_(yy)}, and add.</li></ol>
+      <div class="solution">
+        <p>{m:f_x=3x^2-3y^2}, so {m:f_(xx)=6x}. {m:f_y=-6x y}, so {m:f_(yy)=-6x}. Then {m:f_(xx)+f_(yy)=6x-6x=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_(xx)=6x}</li><li><b>M1</b> for {m:f_(yy)=-6x}</li><li><b>A1</b> for {m:6x+(-6x)=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext">[3 marks] Show that the tangent plane to {m:z=x y} at the point {m:(a, b)} is {m:z=b x+a y-a b}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:f(a, b)}, {m:f_x} and {m:f_y} at the point.</li><li>Put them into {m:z-f(a, b)=f_x(a, b)(x-a)+f_y(a, b)(y-b)} and expand.</li></ol>
+      <div class="solution">
+        <p>{m:f(a, b)=a b}, {m:f_x=y=b} and {m:f_y=x=a} at the point. The plane is {m:z-a b=b(x-a)+a(y-b)=b x-a b+a y-a b}, so {m:z=b x+a y-a b}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f(a, b)=a b}, {m:f_x=b} and {m:f_y=a}</li><li><b>M1</b> for substituting into the tangent plane formula</li><li><b>A1</b> for expanding to {m:z=b x+a y-a b}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Show that {m:f(x, y)=x^2+k x y+y^2} has {m:D=4-k^2} at the origin, and deduce that the origin is a minimum when {m:-2<k<2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:f_(xx)}, {m:f_(yy)} and {m:f_(xy)}.</li><li>For a minimum you need {m:D>0}, and {m:f_(xx)>0}.</li></ol>
+      <div class="solution">
+        <p>{m:f_x=2x+k y} and {m:f_y=k x+2y}, which are both zero at the origin. {m:f_(xx)=2}, {m:f_(yy)=2} and {m:f_(xy)=k}, so {m:D=2*2-k^2=4-k^2}. A minimum needs {m:D>0}, so {m:k^2<4}, which is {m:-2<k<2}. Also {m:f_(xx)=2>0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f_(xx)=2} and {m:f_(yy)=2}</li><li><b>B1</b> for {m:f_(xy)=k}</li><li><b>M1</b> for {m:D=f_(xx) f_(yy)-f_(xy)^2}</li><li><b>A1</b> for {m:D=4-k^2>0} giving {m:-2<k<2}, with {m:f_(xx)>0}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the answer back to the function</h2>
+    <p>So far you have been given a function and asked for its derivatives and stationary points. You can also be given the derivatives, or the position of a stationary point, and asked for the function or a constant in it. Going back from {m:f_x} to {m:f} means integrating with respect to {m:x}, and the constant of integration is now a function of {m:y} alone, called {m:g(y)}, because {m:y} was treated as a constant.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the function to the slope: {m:f(x, y)=x^2 y} has {m:f_x=2x y}, and {m:y} is held fixed.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the slope to the function: {m:f_x=2x y} gives {m:f=x^2 y+g(y)}, where {m:g(y)} is anything that depends on {m:y} alone.</p></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a slope back to the function</h3>
+      <p>{m:f_x=3x^2+2y} and {m:f(0, y)=y^2}. Find {m:f(1, 2)}.</p>
+      <ol class="steps">
+        <li>Integrate with respect to {m:x}: {m:f=x^3+2x y+g(y)}.</li>
+        <li>Put {m:x=0}: {m:f(0, y)=g(y)=y^2}.</li>
+        <li>So {m:f=x^3+2x y+y^2}, and {m:f(1, 2)=1+4+4=9}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant from a stationary point</h3>
+      <p>{m:f(x, y)=x^2+y^2+k x+6y} has a stationary point at {m:(2, -3)}. Find {m:k}.</p>
+      <ol class="steps">
+        <li>{m:f_x=2x+k=0} at {m:x=2}, so {m:4+k=0} and {m:k=-4}.</li>
+        <li>Check the other slope: {m:f_y=2y+6=-6+6=0} at {m:y=-3}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant from D</h3>
+      <p>{m:f(x, y)=2x^2+k y^2} has {m:D=24} at the origin. Find {m:k}.</p>
+      <ol class="steps">
+        <li>{m:f_(xx)=4}, {m:f_(yy)=2k} and {m:f_(xy)=0}.</li>
+        <li>{m:D=4*2k=8k=24}, so {m:k=3}.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:f_x=6x y^2} and {m:f(0, y)=2y}. Find {m:f(2, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate with respect to {m:x}, and add a function {m:g(y)}.</li><li>Use {m:f(0, y)} to find {m:g(y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You left out the function of {m:y}, so {m:f=3x^2 y^2} gives {m:12}. The condition {m:f(0, y)=2y} says {m:g(y)=2y}, which adds {m:2} at {m:y=1}.</li>
+      </ul>
+      <div class="solution"><p>{m:f=3x^2 y^2+g(y)}. At {m:x=0}, {m:g(y)=2y}. So {m:f(2, 1)=3*4*1+2=14}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:f_x=2x-4y}, {m:f_y=-4x+6y} and {m:f(0, 0)=3}. Find {m:f(1, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate {m:f_x} with respect to {m:x}: {m:f=x^2-4x y+g(y)}.</li><li>Differentiate with respect to {m:y} and compare with {m:f_y}, to find {m:g(y)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You left out the constant {m:3} from {m:f(0, 0)=3}. Without it, {m:f(1, 1)=1-4+3=0}, so add {m:3}.</li>
+      </ul>
+      <div class="solution"><p>{m:f=x^2-4x y+g(y)}, so {m:f_y=-4x+g'(y)=-4x+6y} and {m:g'(y)=6y}. Then {m:g(y)=3y^2+c}, and {m:f(0, 0)=c=3}. So {m:f(1, 1)=1-4+3+3=3}.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=x^2+y^2+k x+4y} has a stationary point at {m:(1, -2)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>At a stationary point, {m:f_x=0}.</li><li>{m:f_x=2x+k}, with {m:x=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You gave the positive value {m:2}. From {m:2*1+k=0}, {m:k=-2}: the {m:2} moves to the other side as {m:-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_x=2x+k=2+k=0}, so {m:k=-2}. Check: {m:f_y=2y+4=0} at {m:y=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=x^2+k y^2} has {m:D=8} at the origin. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:f_(xx)}, {m:f_(yy)} and {m:f_(xy)}.</li><li>{m:D=f_(xx) f_(yy)-f_(xy)^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You set {m:2k=8}, missing the factor {m:f_(xx)=2} in {m:D}. In fact {m:D=2*2k=4k}, so {m:4k=8} gives {m:k=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_(xx)=2}, {m:f_(yy)=2k} and {m:f_(xy)=0}, so {m:D=4k=8} and {m:k=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ana says:</b> For {m:f(x, y)=x^2 y^3}, I used the product rule and got {m:f_x=2x y^3+3x^2 y^2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She also differentiated {m:y^3}, but {m:y} is held fixed, so {m:f_x=2x y^3}</li>
+        <li data-why="Nothing about this answer follows from the product rule. When y is held fixed, the factor y cubed is a constant, and a constant factor is simply carried along, so the second term has no place.">Nothing: the product rule needs both terms, so her answer is right</li>
+        <li data-why="Differentiating only the y part gives the slope in the other direction, which is the partial derivative with respect to y. The question asks about x, which is the variable that is changing.">She should have differentiated only {m:y^3}, which gives {m:3x^2 y^2}, because the second term is the one that matters for a surface</li>
+      </ul>
+      <ol class="ladder"><li>Which variable is held fixed when finding {m:f_x}?</li><li>If {m:y} is fixed, is {m:y^3} a number or a variable?</li></ol>
+      <div class="solution"><p>With {m:y} held fixed, {m:y^3} is a constant multiplier, so {m:f_x=2x y^3}. The term {m:3x^2 y^2} is {m:f_y}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> For {m:f(x, y)=x^3-3x+y^2}, {m:f_x=3x^2-3=0} gives {m:x=1}, and {m:f_y=2y=0} gives {m:y=0}. The only stationary point is {m:(1, 0)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:3x^2-3=0} has two solutions, {m:x=1} and {m:x=-1}, so there is a second stationary point {m:(-1, 0)}</li>
+        <li data-why="The point (1, 0) does make both partial derivatives zero, so it is stationary. The error is a missing solution, not a false one.">The point {m:(1, 0)} is not stationary, because only one of the two partial derivatives is zero there</li>
+        <li data-why="The equation for y has one solution only. The error is in the equation for x, where two values satisfy it, and each of them pairs with the single value of y.">{m:2y=0} has two solutions, so there are two more stationary points with different values of {m:y}, which Ben has left out</li>
+      </ul>
+      <ol class="ladder"><li>How many solutions does {m:x^2=1} have?</li><li>Does each solution for {m:x} give a point with {m:y=0}?</li></ol>
+      <div class="solution"><p>{m:x^2=1} gives {m:x=1} or {m:x=-1}, so the stationary points are {m:(1, 0)} and {m:(-1, 0)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cleo says:</b> At a stationary point {m:f_(xx)=2}, {m:f_(yy)=3} and {m:f_(xy)=4}. So {m:D=2*3-4=2}, which is positive, and {m:f_(xx)>0}, so it is a minimum. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not square {m:f_(xy)}. {m:D=6-16=-10}, which is negative, so it is a saddle point</li>
+        <li data-why="The formula takes the square of the mixed derivative away from the product. Adding it would make the discriminant larger and hide the saddle that the true value shows.">{m:D} should be {m:6+16=22}, which is also positive, so a minimum is the right answer here</li>
+        <li data-why="Her working has the right pieces of the test, but the arithmetic of the discriminant is wrong, so her conclusion cannot be right. Stating that nothing is wrong ignores the missing square.">Nothing: the arithmetic is right, and a positive {m:D} with a positive {m:f_(xx)} is a minimum</li>
+      </ul>
+      <ol class="ladder"><li>Write the formula for {m:D}. What happens to {m:f_(xy)}?</li><li>Work out {m:D} again with {m:f_(xy)^2=16}.</li></ol>
+      <div class="solution"><p>{m:D=f_(xx) f_(yy)-f_(xy)^2=6-16=-10<0}, so the point is a saddle point.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dan says:</b> For {m:f(x, y)=x^2 y} at {m:(1, 2)}, {m:f=2}, {m:f_x=4} and {m:f_y=1}. So the tangent plane is {m:z=2+4x+y}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He did not subtract the point: {m:z-2=4(x-1)+(y-2)} gives {m:z=4x+y-4}</li>
+        <li data-why="The tangent plane has to pass through the point on the surface, and the height of the surface there is 2, so a plane with no constant would pass through the wrong point of the surface.">He should have left out the constant, because the plane is {m:z=4x+y}</li>
+        <li data-why="Subtracting 2 once would match the height only if x and y were both zero at the point of contact. Each of x and y is measured from the point (1, 2), which is why two terms are needed.">He should have taken away only the height, {m:z=4x+y-2}, because the point of contact needs no other correction here</li>
+      </ul>
+      <ol class="ladder"><li>The plane must contain the point {m:(1, 2, 2)}. Does {m:z=2+4x+y} do so?</li><li>Put {m:x=1} and {m:y=2} into his plane.</li></ol>
+      <div class="solution"><p>His plane gives {m:2+4+2=8} at {m:(1, 2)}, not {m:2}. The correct plane is {m:z=4x+y-4}, which gives {m:4+2-4=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-27" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=2x^3-6x y+y^2} has two stationary points. Find the value of {m:f} at the one where {m:x>0}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_x=6x^2-6y=0} and {m:f_y=-6x+2y=0}.</li><li>The second equation gives {m:y=3x}. Put it into the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You used the other stationary point, the origin, where {m:f=0}. The question asks for the one with {m:x>0}, which is {m:(3, 9)}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=3x} gives {m:6x^2-18x=0}, so {m:x=0} or {m:x=3}. The point with {m:x>0} is {m:(3, 9)}, and {m:f(3, 9)=54-162+81=-27}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=x^4-2x^2 y^2}, find {m:f_(xx)(1, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_x=4x^3-4x y^2}.</li><li>Differentiate again with respect to {m:x}, and keep both terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You differentiated only the first term, {m:12x^2=12}, and left out {m:-4y^2=-4} from the second. Together, {m:12-4=8}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_(xx)=12x^2-4y^2}, so {m:f_(xx)(1, 1)=12-4=8}.</p></div>
+    </div>
+    <div class="q" data-answers="6.02" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=sqrt(x y)}, use the tangent plane at {m:(4, 9)} to estimate {m:f(4.04, 8.97)}, to 2 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:f(4, 9)=6}. Find {m:f_x} and {m:f_y} there.</li><li>{m:f_x=frac(y, 2 sqrt(x y))} and {m:f_y=frac(x, 2 sqrt(x y))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.02">You gave the change, {m:delta f=0.75*0.04+frac(1, 3)*(-0.03)=0.02}, not the estimate. Add {m:f(4, 9)=6}: {m:6.02}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_x=frac(9, 12)=0.75} and {m:f_y=frac(4, 12)=frac(1, 3)}. {m:delta f ~= 0.75*0.04+frac(1, 3)*(-0.03)=0.03-0.01=0.02}, so the estimate is {m:6.02}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The function {m:f(x, y)=2x^2+3x y+y^2} has a stationary point at the origin. Find {m:D} there. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_(xx)=4} and {m:f_(yy)=2}.</li><li>{m:f_(xy)=3}, which is squared.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">You added the square of {m:f_(xy)}, {m:8+9=17}. The formula takes it away: {m:8-9=-1}.</li>
+        <li data-if="8">You left out the mixed term and used {m:4*2=8}. The square of {m:f_(xy)=3} is {m:9}, so {m:8-9=-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:D=4*2-3^2=8-9=-1}. It is negative, so the origin is a saddle point.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">For {m:f(x, y)=(x+2y)^3}, find {m:f_y(1, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Use the chain rule on the bracket.</li><li>The derivative of {m:x+2y} with respect to {m:y} is {m:2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">You left out the derivative of the bracket, which is {m:2}. That gives {m:3*3^2=27}, but the answer is {m:2*27=54}.</li>
+      </ul>
+      <div class="solution"><p>{m:f_y=3(x+2y)^2*2=6(x+2y)^2}, so {m:f_y(1, 1)=6*9=54}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The diagram shows contour lines of a function {m:f}, each labelled with its value, round the origin {m:O}, which is a stationary point. What kind of stationary point is {m:O}?</p>
+      <figure class="figure qfig qfig-lg">{fig:partial-differentiation-which-point}</figure>
+      <ul class="options">
+        <li data-correct>A saddle point, because {m:f} rises along one axis and falls along the other</li>
+        <li data-why="A minimum would have every nearby contour labelled with a larger value than the point itself. Here the labels above and below the origin are lower than those to its left and right.">A minimum</li>
+        <li data-why="A maximum would have the labels get smaller in every direction away from the point. The labels to the left and right get larger, so that cannot be the case here.">A maximum, because the curves close in round the origin and the labels fall away</li>
+      </ul>
+      <ol class="ladder"><li>Walk along the {m:x}-axis away from {m:O}. Do the labels rise or fall?</li><li>Now walk along the {m:y}-axis. Is it the same?</li></ol>
+      <div class="solution"><p>Along the {m:x}-axis the labels rise, 1 then 4, and along the {m:y}-axis they fall, {m:-1} then {m:-4}. A point that is a minimum in one direction and a maximum in another is a saddle point. The function is {m:x^2-y^2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">At a stationary point, {m:f_(xx)=-3}, {m:f_(yy)=-5} and {m:f_(xy)=2}. What kind of point is it?</p>
+      <ul class="options">
+        <li data-correct>A maximum, because {m:D=11} is positive and {m:f_(xx)} is negative</li>
+        <li data-why="With D equal to 11, the point is not a saddle. A saddle needs D to be negative, and here the product of the two pure second derivatives is larger than the square of the mixed one.">A saddle point</li>
+        <li data-why="A positive D does not by itself give a minimum, because the sign of f_xx matters as well. Here f_xx is negative, so the surface bends downwards, which makes the point a maximum and not a minimum.">A minimum, because D is positive, and that is the condition for a minimum whatever the sign of {m:f_(xx)}</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:D=f_(xx) f_(yy)-f_(xy)^2}.</li><li>When {m:D>0}, the sign of {m:f_(xx)} decides.</li></ol>
+      <div class="solution"><p>{m:D=(-3)*(-5)-2^2=15-4=11>0} and {m:f_(xx)<0}, so it is a maximum.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give a whole number or a fraction unless a decimal is asked for, and show enough working in a &ldquo;show that&rdquo; part for each mark.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>A surface has equation {m:z=f(x, y)}, where {m:f(x, y)=x^3+3x y^2-12x}.</p>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:f_x} at the point {m:(1, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>Treat {m:y} as a constant.</li><li>{m:f_x=3x^2+3y^2-12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You left out the term {m:-12}, which comes from differentiating {m:-12x}. Without it you get {m:3+12=15}. With it, {m:3+12-12=3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_x=3x^2+3y^2-12=3+12-12=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_x=3x^2+3y^2-12}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the number of stationary points of the surface. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_y=6x y}. This is zero when {m:x=0} or {m:y=0}.</li><li>Put each case into {m:f_x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You found only the case {m:y=0}, which gives {m:x=2} and {m:x=-2}, and missed the case {m:x=0}. That case gives {m:y=2} and {m:y=-2}, so there are {m:2+2=4} points in all.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_y=6x y=0} gives {m:x=0} or {m:y=0}. If {m:x=0}, then {m:3y^2=12} and {m:y=2} or {m:y=-2}. If {m:y=0}, then {m:3x^2=12} and {m:x=2} or {m:x=-2}. The points are {m:(0, 2)}, {m:(0, -2)}, {m:(2, 0)} and {m:(-2, 0)}: 4 points.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_y=6x y=0} giving two cases</li><li><b>A1</b> for the points with {m:x=0}</li><li><b>A1</b> for the points with {m:y=0}, and 4 in all</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-144" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:D=f_(xx) f_(yy)-f_(xy)^2} at the stationary point {m:(0, 2)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_(xx)=6x} and {m:f_(yy)=6x}, which are zero when {m:x=0}.</li><li>{m:f_(xy)=6y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="144">You lost the minus sign. {m:D=0*0-12^2=-144}: the square of {m:f_(xy)=12} is taken away.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_(xx)=0}, {m:f_(yy)=0} and {m:f_(xy)=12} at {m:(0, 2)}, so {m:D=0-144=-144}. It is a saddle point.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_(xx)=6x}, {m:f_(yy)=6x} and {m:f_(xy)=6y}</li><li><b>A1</b> for {m:-144}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that the stationary point {m:(2, 0)} is a minimum, and find the value of {m:f} there. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:f_(xx)}, {m:f_(yy)} and {m:f_(xy)} at {m:(2, 0)}.</li><li>Check {m:D>0} and the sign of {m:f_(xx)}.</li></ol>
+      <div class="solution">
+        <p>At {m:(2, 0)}, {m:f_(xx)=12}, {m:f_(yy)=12} and {m:f_(xy)=0}, so {m:D=144>0} and {m:f_(xx)>0}: a minimum. {m:f(2, 0)=8-24=-16}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f_(xx)=12}, {m:f_(yy)=12} and {m:f_(xy)=0}</li><li><b>M1</b> for {m:D=144>0} with {m:f_(xx)>0}, so a minimum</li><li><b>A1</b> for {m:f(2, 0)=-16}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>A surface has equation {m:z=f(x, y)}, where {m:f(x, y)=x^2 y+y^3}.</p>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:f_y} at the point {m:(2, 1)}. Type only the number.</p>
+      <ol class="ladder"><li>Treat {m:x} as a constant.</li><li>{m:f_y=x^2+3y^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You left out the derivative of {m:y^3}, which is {m:3y^2=3}. The first term gives {m:x^2=4}, and together {m:4+3=7}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_y=x^2+3y^2=4+3=7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_y=x^2+3y^2}</li><li><b>A1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The tangent plane at {m:(2, 1)} can be written {m:4x+7y-z=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:f(2, 1)} and {m:f_x(2, 1)}.</li><li>The point {m:(2, 1, f(2, 1))} is on the plane.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10">You wrote the plane as {m:z=4x+7y-10} and gave the constant {m:-10}. In the form {m:4x+7y-z=k}, the {m:z} moves across, and {m:k=+10}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f(2, 1)=5}, {m:f_x=2x y=4} and {m:f_y=7}. The plane is {m:z-5=4(x-2)+7(y-1)}, so {m:z=4x+7y-10}, which is {m:4x+7y-z=10}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f(2, 1)=5} and {m:f_x=4}</li><li><b>M1</b> for {m:z-5=4(x-2)+7(y-1)}</li><li><b>A1</b> for {m:k=10}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.87" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Use the tangent plane to estimate {m:f(2.02, 0.97)}, to 2 decimal places. Type only the number.</p>
+      <ol class="ladder"><li>{m:delta x=0.02} and {m:delta y=-0.03}.</li><li>{m:delta f ~= f_x delta x+f_y delta y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.13">You gave the change in {m:f}, {m:4*0.02+7*(-0.03)=-0.13}, not the estimate. Add it to {m:f(2, 1)=5}: {m:4.87}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:delta f ~= 4*0.02+7*(-0.03)=0.08-0.21=-0.13}, so {m:f(2.02, 0.97) ~= 5-0.13=4.87}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:delta f ~= 4*0.02+7*(-0.03)}</li><li><b>A1</b> for 4.87</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that the distance from the origin to the tangent plane in part (b) is {m:frac(10, sqrt(66))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Read the normal vector from the plane equation.</li><li>The distance from the origin to {m:n"."r=k} is {m:frac(abs(k), abs(n))}.</li></ol>
+      <div class="solution">
+        <p>The plane {m:4x+7y-z=10} has normal {m:n=col(4, 7, -1)}, and {m:abs(n)=sqrt(16+49+1)=sqrt(66)}. The distance from the origin is {m:frac(abs(10), sqrt(66))=frac(10, sqrt(66))}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the normal {m:col(4, 7, -1)}</li><li><b>M1</b> for {m:abs(n)=sqrt(4^2+7^2+1)=sqrt(66)}</li><li><b>A1</b> for {m:frac(10, sqrt(66))}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (10 marks)</h3>
+    <p>A surface has equation {m:z=f(x, y)}, where {m:f(x, y)=e^(-y) cos(2x)}. Give angles in radians.</p>
+    <div class="q" data-answers="-4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:f_(xx)} at the origin. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_x=-2e^(-y) sin(2x)}.</li><li>Differentiate again with respect to {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You used the factor 2 once, giving {m:-2}. Each differentiation brings a 2, so {m:f_(xx)=-4e^(-y) cos(2x)=-4} at the origin.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_(xx)=-4e^(-y) cos(2x)}, which is {m:-4} at {m:(0, 0)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_x=-2e^(-y) sin(2x)}</li><li><b>A1</b> for {m:-4}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the value of {m:f_(yy)} at the origin. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_y=-e^(-y) cos(2x)}.</li><li>Differentiate again with respect to {m:y}. The chain rule brings another {m:-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You lost the second minus sign. The derivative of {m:-e^(-y)} is {m:+e^(-y)}, so {m:f_(yy)=e^(-y) cos(2x)=1}, not {m:-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_(yy)=e^(-y) cos(2x)}, which is {m:1} at {m:(0, 0)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_y=-e^(-y) cos(2x)}</li><li><b>A1</b> for 1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that {m:f_(xx)+4f_(yy)=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:f_(xx)=-4e^(-y) cos(2x)} from part (a).</li><li>Find {m:f_(yy)} for every point, not only the origin.</li></ol>
+      <div class="solution">
+        <p>{m:f_(xx)=-4e^(-y) cos(2x)} and {m:f_(yy)=e^(-y) cos(2x)}, so {m:f_(xx)+4f_(yy)=-4e^(-y) cos(2x)+4e^(-y) cos(2x)=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_(xx)=-4e^(-y) cos(2x)}</li><li><b>M1</b> for {m:f_(yy)=e^(-y) cos(2x)}</li><li><b>A1</b> for the sum equal to {m:0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the value of {m:f_(xy)} at the point {m:(frac(pi, 4), 0)}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:f_x=-2e^(-y) sin(2x)} with respect to {m:y}.</li><li>At {m:x=frac(pi, 4)}, {m:sin(2x)=sin(frac(pi, 2))=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You lost the minus sign from {m:e^(-y)}. The derivative of {m:-2e^(-y) sin(2x)} with respect to {m:y} is {m:+2e^(-y) sin(2x)}, so the value is {m:2}, not {m:-2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_(xy)=2e^(-y) sin(2x)}. At {m:(frac(pi, 4), 0)}, {m:f_(xy)=2*1*1=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for differentiating {m:f_x} with respect to {m:y}</li><li><b>A1</b> for {m:f_(xy)=2e^(-y) sin(2x)}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (10 marks)</h3>
+    <p>A surface has equation {m:z=f(x, y)}, where {m:f(x, y)=x^2-2x y+3y^2+4x-8y}.</p>
+    <div class="q" data-answers="-8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:f_y} at the origin. Type only the number.</p>
+      <ol class="ladder"><li>Treat {m:x} as a constant.</li><li>{m:f_y=-2x+6y-8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You found {m:f_x=2x-2y+4}, which is {m:4} at the origin. The question asks for {m:f_y=-2x+6y-8=-8}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f_y=-2x+6y-8}, which is {m:-8} at {m:(0, 0)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_y=-2x+6y-8}</li><li><b>A1</b> for {m:-8}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The surface has one stationary point. Find its {m:x}-coordinate. Type only the number.</p>
+      <ol class="ladder"><li>Solve {m:f_x=2x-2y+4=0} and {m:f_y=-2x+6y-8=0} together.</li><li>Add the two equations to remove {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You gave the {m:y}-coordinate, {m:1}. Adding the equations gives {m:4y-4=0} and {m:y=1}, and then {m:2x=2y-4=-2} gives {m:x=-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>Adding gives {m:4y-4=0}, so {m:y=1}. Then {m:2x-2+4=0} gives {m:x=-1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_x=0} and {m:f_y=0} solved together</li><li><b>A1</b> for {m:y=1}</li><li><b>A1</b> for {m:x=-1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find {m:D=f_(xx) f_(yy)-f_(xy)^2} at the stationary point. Type only the number.</p>
+      <ol class="ladder"><li>{m:f_(xx)=2} and {m:f_(yy)=6}.</li><li>{m:f_(xy)=-2}, and it is squared.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You added the square of {m:f_(xy)}, {m:12+4=16}. The formula takes it away: {m:12-4=8}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:D=2*6-(-2)^2=12-4=8}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f_(xx)=2}, {m:f_(yy)=6} and {m:f_(xy)=-2}</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Show that the stationary point is a minimum and that the minimum value of {m:f} is {m:-6}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:D} from part (c) and the sign of {m:f_(xx)}.</li><li>Put the stationary point {m:(-1, 1)} into {m:f}.</li></ol>
+      <div class="solution">
+        <p>{m:D=8>0} and {m:f_(xx)=2>0}, so it is a minimum. {m:f(-1, 1)=1+2+3-4-8=-6}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:D=8>0}</li><li><b>M1</b> for {m:f_(xx)=2>0}, so a minimum</li><li><b>A1</b> for {m:f(-1, 1)=1+2+3-4-8=-6}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why holding one variable fixed gives a slope.</b> On the plane {m:y=b}, the surface is an ordinary curve in {m:x}, and its gradient at {m:x=a} is the derivative you already know. Treating {m:y} as a constant while differentiating gives exactly the same number, which is why no new rules are needed.</li>
+      <li><b>Why the mixed derivatives agree.</b> {m:f_(xy)} says how the slope in the {m:x} direction changes as you step in the {m:y} direction, and {m:f_(yx)} says how the slope in the {m:y} direction changes as you step in the {m:x} direction. Both measure the twist of the surface at the point, and for a smooth surface the twist is one number.</li>
+      <li><b>Why a stationary point needs both slopes zero.</b> If either slope were not zero, you could walk in that direction and go up or down. Only where the ground is level in both directions is there no direction in which you start to climb at once.</li>
+      <li><b>Why {m:D} sorts the points.</b> Near a stationary point, the surface looks like a quadratic bowl or a saddle. {m:D} is the determinant of the matrix of second derivatives, and it is positive exactly when the bending is the same way in every direction, and negative when it is up in one direction and down in another.</li>
+      <li><b>Why the tangent plane estimates changes.</b> The plane matches the height and both slopes at the point. A small step from the point changes {m:f} by the slope in {m:x} times the step in {m:x}, plus the slope in {m:y} times the step in {m:y}. The larger the step, the more the surface bends away from the plane, so the estimate is only for small steps.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Differentiating the other variable too. In {m:f_x}, every letter {m:y} is a number, and a term with no {m:x} in it goes to zero.</li>
+      <li>Forgetting the chain rule factor, as in {m:e^(3y)} giving {m:3e^(3y)} or {m:sin(xy)} giving {m:y cos(xy)}.</li>
+      <li>Finding only one value of {m:x} (or {m:y}) when the equation has two, and so missing a stationary point. Pair each solution with every solution of the other equation.</li>
+      <li>Forgetting to square {m:f_(xy)} in {m:D}, or adding it instead of taking it away.</li>
+      <li>Using the sign of {m:f_(xx)} before checking the sign of {m:D}. A negative {m:D} is a saddle point, whatever {m:f_(xx)} is.</li>
+      <li>Writing the tangent plane without {m:x-a} and {m:y-b}, so that it does not pass through the point.</li>
+      <li>Giving the change {m:delta f} when the question asks for the estimate of {m:f}, which is the old value plus the change.</li>
+      <li>Putting the calculator in degrees for a sine or cosine of a number.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="partial-differentiation">
+      <li><label><input type="checkbox"> find {m:f_x} and {m:f_y} by treating the other variable as a constant, using the chain, product and quotient rules, and say what they mean on a surface</label></li>
+      <li><label><input type="checkbox"> find the second derivatives, check that the mixed ones agree, and test a function against Laplace&rsquo;s equation</label></li>
+      <li><label><input type="checkbox"> find the stationary points of a surface and classify them with {m:D} as minimum, maximum or saddle point</label></li>
+      <li><label><input type="checkbox"> write the equation of the tangent plane at a point, and use it to estimate small changes and percentage changes</label></li>
+      <li><label><input type="checkbox"> work back from a slope to the function, and from a stationary point or a value of {m:D} to a constant, and prove the standard results</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
