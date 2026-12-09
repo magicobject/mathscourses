@@ -220,6 +220,7 @@ test('nudge: nothing to say for an ordinary wrong matrix', () => {
 
 test('nearly: right values, not in the form asked for (an equal decimal or fraction is right, not nearly)', () => {
   assert.match(matrixNearly('3, -1 | 0, 50%', ['3, -1 | 0, 1/2']), /Right values/);
+  assert.equal(matrixNearly('3, -1 | 0, 50%', ['3, -1 | 0, 1/2']), 'Right values! The question wants each entry in a different form (for example, a plain number, not a percentage). One more step.');
   assert.equal(matrixNearly('3, -1 | 0, 2.0', [KEY]), null);
   assert.equal(matrixNearly('2/4, 0 | 0, 1', ['1/2, 0 | 0, 1']), null);
   assert.equal(matrixNearly(KEY, [KEY]), null);

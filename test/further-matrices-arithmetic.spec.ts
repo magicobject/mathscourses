@@ -69,6 +69,7 @@ test.describe('the Matrices page marks answers as it promises', () => {
     await page.reload();
     await fillAndCheck(q, [['2', '0.33'], ['-1', '3']]);
     await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.mx-cell.mx-wrong')).toHaveCount(1);
   });
 
   test('an answer with a letter in it is right in either order of the sum', async ({ page }) => {
