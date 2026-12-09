@@ -9,7 +9,7 @@ const PORT = Number(process.env.WM_TEST_PORT ?? folderPort);
 // Build once per run: `npm test` and `npm run test:quick` (npm_lifecycle_event) and `test:changed` (WM_ALREADY_BUILT) build before the
 // unit tests, which read the built pages, so the server must not build a second time. Run on its own
 // (`npx playwright test`), the server still builds first.
-const hasJustBuilt = ['test', 'test:quick'].includes(process.env.npm_lifecycle_event ?? '') || process.env.WM_ALREADY_BUILT === '1';
+const hasJustBuilt = ['test', 'test:quick', 'test:ks3:fast'].includes(process.env.npm_lifecycle_event ?? '') || process.env.WM_ALREADY_BUILT === '1';
 const serverCommand = 'node node_modules/tsx/dist/cli.mjs test/support/static-server.ts';
 
 export default defineConfig({
@@ -30,8 +30,11 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
   },
+  // `ks3` is the KS3 book's fast tier (docs/ks3-plan.md section 8): `npm run test:ks3:fast`, or `--project=ks3`. It is one
+  // spec file, kept out of `chromium` so a plain `playwright test` (CI, `npm test`) runs it exactly once, beside the full tier.
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium', testIgnore: /ks3-fast\.spec\.ts$/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'ks3', testMatch: /ks3-fast\.spec\.ts$/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
     // Run tsx directly: `npx tsx` can spend a minute resolving the package (for example in a git worktree whose node_modules is a link),

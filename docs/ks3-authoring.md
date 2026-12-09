@@ -130,7 +130,7 @@ Each term is a file `src/book/ks3/glossary/<id>.mjs`: `term`, `def` (plain text,
 ## Workflow
 
 1. Work in your own worktree on a `claude/<unit>` branch; copy `node_modules`, do not link it.
-2. Write the page, then run `node scripts/build.mjs && node --test test-unit/ks3.test.mjs`, then `npx playwright test ks3` (the Listen-recording test fails until clips exist).
+2. Write the page, then run `npm run test:ks3:fast` (build, the KS3 unit tests and the build-time lints in `test-unit/ks3-lints.test.mjs`, then the fast browser tier). The lints check `data-why` format, multiple-choice options, a bare-value answer in its own solution, figure text not giving a multiple-choice answer, exact-mode keys and sentence length (35 words). A fault that is real but not yours to fix goes in `test-unit/ks3-lints-known.json` with a reason, never as a looser lint. Then run `npx playwright test ks3` (the Listen-recording test fails until clips exist).
 3. Look at the page at 320px and desktop, light and dark, and read `toSpoken` of every `qtext` and `key`.
 4. One unit per PR. Put the "what and why" in the PR description (no changelog, no build number: plan section 8). A different agent does the maths check (section 9, rule 8) before it merges.
 
