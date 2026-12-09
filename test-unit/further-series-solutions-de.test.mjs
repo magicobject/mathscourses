@@ -250,7 +250,7 @@ const MIXED = 'Check your knowledge: mixed review';
 const EXAM = 'Exam style';
 
 // warm-up and recap
-number('Find the coefficient of {m:(x-1)^2}', () => power(variable(1), 4)[2], { 12: () => derivativeValue(power(variable(1), 4), 2).toNumber() }, WARM);
+number('Find the coefficient of {m:(x-1)^2}', () => power(variable(1), 5)[2], { 20: () => derivativeValue(power(variable(1), 5), 2).toNumber() }, WARM);
 number('Find the value of {m:frac(d, dx)(x y)}', () => { const y = (x) => 3 + 5 * (x - 2); return derivative((x) => x * y(x), 2); }, { 10: () => 2 * 5, 30: () => 2 * 3 * 5 }, WARM);
 number('Find the smaller root of {m:m^2-m-12=0}', () => Math.min(...quadraticRoots(-1, -12)), { 3: () => 3 }, WARM);
 number('Find {m:frac(dt, dx)} when {m:x=4}', () => derivative(Math.log, 4), { 4: () => 4 }, WARM);
@@ -670,7 +670,8 @@ test('the figure is drawn from the solution and its Taylor polynomials, with the
   assert.ok(figureSolution(0.75) > 5.4 && figureSolution(0.75) < 5.6, 'the solution is about 5.5 near x = 0.75');
   assert.ok(threeTerms(0.6) > 2.05 && threeTerms(0.6) < 2.2 && figureSolution(0.6) > 2.8 && figureSolution(0.6) < 3.1, 'at x = 0.6 the three-term polynomial is about 2.1 and the solution about 3');
   assert.ok(fiveTerms(0.8) > 3.9 && fiveTerms(0.8) < 4.1, 'the five-term polynomial ends at about 4');
-  for (const stated of ['about 5.5 near x equal to 0.75', 'about 2.1 while the solution is near 3', 'ending at about 4']) assert.ok(description.includes(stated), stated);
+  assert.ok(figureSolution(0.77) > 6 && figureSolution(0.76) < 6, 'the solid curve leaves the top (y = 6) at about x = 0.77');
+  for (const stated of ['about 5.5 near x equal to 0.75', 'about 2.1 while the solution is near 3', 'ending at about 4', 'leaves the top of the graph at about x equal to 0.77']) assert.ok(description.includes(stated), stated);
   assert.equal((SOURCE.match(/\{fig:series-solutions-de-curves\}/g) ?? []).length, 1, 'the page places the figure once');
   assert.ok(/<figure class="figure-lg">\{fig:series-solutions-de-curves\}<figcaption>/.test(SOURCE), 'the lesson figure is large, with a caption');
 });
@@ -861,4 +862,14 @@ test('the page builds on taylor-series-limits and second-order-particular, and t
   assert.match(SOURCE, /\{unlocks\}/);
   assert.match(SOURCE, /\{prereqs\}/);
   assert.ok(/<a href="#s-1-a-taylor-series-for-a-first-order-equa">Skip to the lesson<\/a>/.test(SOURCE), 'the skip link goes to the first lesson heading');
+});
+
+test('no question on this page repeats a question on a page it builds on', () => {
+  const mathsOfQuestionTexts = (html) => [...html.matchAll(/<p class="qtext">([\s\S]*?)<\/p>/g)].flatMap((found) => [...found[1].matchAll(/\{m:((?:[^{}]|\{[^{}]*\})*)\}/g)].map((piece) => piece[1].replace(/\s+/g, ' ').trim())).filter((piece) => piece.length >= 12);
+  const own = mathsOfQuestionTexts(SOURCE);
+  assert.ok(own.length > 40, 'the page has question maths');
+  for (const prerequisite of ['taylor-series-limits', 'second-order-particular']) {
+    const theirs = new Set(mathsOfQuestionTexts(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', `${prerequisite}.html`), 'utf8')));
+    assert.deepEqual([...new Set(own.filter((piece) => theirs.has(piece)))], [], `no question maths is shared with ${prerequisite}`);
+  }
 });

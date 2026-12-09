@@ -34,13 +34,13 @@
         <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
       </ul>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The Taylor series of {m:f(x)=x^4} about {m:x=1} has a term {m:frac(f''(1), 2!)(x-1)^2}. Find the coefficient of {m:(x-1)^2}. Type only the number.</p>
-      <ol class="ladder"><li>The coefficient of {m:(x-a)^n} is {m:frac(f^(n)(a), n!)}.</li><li>{m:f''(x)=12x^2}, so {m:f''(1)=12}.</li></ol>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The Taylor series of {m:f(x)=x^5} about {m:x=1} has a term {m:frac(f''(1), 2!)(x-1)^2}. Find the coefficient of {m:(x-1)^2}. Type only the number.</p>
+      <ol class="ladder"><li>The coefficient of {m:(x-a)^n} is {m:frac(f^(n)(a), n!)}.</li><li>{m:f''(x)=20x^3}, so {m:f''(1)=20}.</li></ol>
       <ul class="wrong">
-        <li data-if="12">You gave {m:f''(1)=12} itself. The series divides by {m:2! =2}, so the coefficient is {m:frac(12, 2)=6}, not 12.</li>
+        <li data-if="20">You gave {m:f''(1)=20} itself. The series divides by {m:2! =2}, so the coefficient is {m:frac(20, 2)=10}, not 20.</li>
       </ul>
-      <div class="solution"><p>{m:f''(x)=12x^2}, so {m:f''(1)=12} and the coefficient is {m:frac(12, 2!)=6}.</p></div>
+      <div class="solution"><p>{m:f''(x)=20x^3}, so {m:f''(1)=20} and the coefficient is {m:frac(20, 2!)=10}.</p></div>
     </div>
     <div class="q" data-answers="13" data-mode="value">
       <p class="qtext">At {m:x=2}, {m:y=3} and {m:y'=5}. Find the value of {m:frac(d, dx)(x y)} at that point. Type only the number.</p>
@@ -358,7 +358,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">How many starting values does a second-order equation need before the series can be built?</p>
       <ul class="options">
-        <li data-correct>Two: the values of y and y' at the start</li>
+        <li data-correct>Two: the values of y and y' at the start, from the question</li>
         <li data-why="The equation gives the second derivative, not the first, so the slope at the start has to be given as well as the value of y.">One: the value of y is enough because the equation gives the slope</li>
         <li data-why="The second derivative at the start is found from the equation once y and its first derivative are known, so it is not an extra starting value.">Three: the values of y, y' and y'' at the start</li>
       </ul>
@@ -489,7 +489,7 @@
       <p class="qtext">The series {m:y=sum(n=0, infinity) c_n x^n} solves {m:y''=x y'+y}, with {m:c_1=6}. Find {m:c_5}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>The coefficient of {m:x^n} gives {m:(n+2)(n+1)c_(n+2)=n c_n+c_n=(n+1)c_n}.</li><li>Cancel {m:n+1}: {m:c_(n+2)=frac(c_n, n+2)}. Find {m:c_3} first.</li></ol>
       <ul class="wrong">
-        <li data-if="1/10">You divided {m:c_3=2} by 20 and forgot the factor {m:(n+1)=4} on the right, which cancels one factor of 4. {m:20c_5=4c_3=8}, so {m:c_5=frac(8, 20)=frac(2, 5)}, not {m:frac(1, 10)}.</li>
+        <li data-if="1/10">You divided {m:c_3=2} by 20 and left out the factor {m:(n+1)=4} on the right. The rule is {m:20c_5=4c_3=8}, so {m:c_5=frac(8, 20)=frac(2, 5)}, not {m:frac(1, 10)}.</li>
         <li data-if="2">You gave {m:c_3=2}, not {m:c_5}. Then {m:c_5=frac(c_3, 5)=frac(2, 5)}.</li>
       </ul>
       <div class="solution"><p>{m:c_3=frac(c_1, 3)=2}. {m:c_5=frac(c_3, 5)=frac(2, 5)}.</p></div>
@@ -516,7 +516,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">Why are {m:c_0} and {m:c_1} left free in the series solution of {m:y''=x y}?</p>
       <ul class="options">
-        <li data-correct>They are y(0) and y'(0), which the equation does not decide</li>
+        <li data-correct>They are y(0) and y'(0), which the equation does not decide by itself</li>
         <li data-why="The first comparison gives c two equal to zero, and nothing else. It does not force c zero or c one to be zero, so they can take any values.">Both of them have to be zero for the equation to hold true at the start</li>
         <li data-why="Nothing cancels. The recurrence never gives the first two numbers from the equation, so they stay as the two arbitrary constants of a second-order equation.">They are mistakes in the working that cancel out later on in the series</li>
       </ul>
@@ -673,9 +673,9 @@
     <div class="q" data-type="mc">
       <p class="qtext">Why does the substitution {m:x=e^t} help with {m:x^2 y''+p x y'+q y=0}?</p>
       <ul class="options">
-        <li data-correct>Each term becomes one with a constant coefficient</li>
+        <li data-correct>The new equation has constant numbers in front of each of its terms</li>
         <li data-why="The derivatives are not zero. They are written in terms of t, and the new equation still has first and second derivatives, only with constant numbers in front.">It makes all the derivatives of y equal to zero at every point</li>
-        <li data-why="Starting values are still needed to find the two arbitrary constants. The substitution changes the variable, not how many constants the general solution has.">It removes the need for any starting values at all in the problem</li>
+        <li data-why="Starting values are still needed to find the two arbitrary constants. The substitution changes the variable, not how many constants the general solution has.">It removes the need for any starting values at all in the whole problem</li>
       </ul>
       <ol class="ladder"><li>Compare the coefficients before and after the substitution.</li><li>Which earlier topic solves equations with constant coefficients?</li></ol>
       <div class="solution"><p>In the new equation the coefficients {m:p-1} and {m:q} are numbers, so the auxiliary equation method applies.</p></div>
@@ -980,7 +980,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ana says:</b> For {m:y'=x y} with {m:y=3} when {m:x=0}, I get {m:y''=x y'}, so {m:y''(0)=0}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>She forgot the product rule, which gives {m:y''=y+x y'} and so {m:y''(0)=3}</li>
+        <li data-correct>She forgot the product rule of {m:x y}, which gives {m:y''=y+x y'} and so {m:y''(0)=3}</li>
         <li data-why="The value 3 is y at zero. The slope y prime at zero comes from the equation, and it is 0 because x is 0, so that part of her working is correct.">The starting value should have been used as {m:y'(0)=3}, so the slope is wrong</li>
         <li data-why="One differentiation gives the second derivative, which is all that is needed. The fault is in how the product x times y was differentiated, not in how many times it was done.">She should have differentiated the equation twice before she put in {m:x=0}</li>
       </ul>
@@ -990,7 +990,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> {m:y(0)=1}, {m:y'(0)=2} and {m:y''(0)=6}, so the series is {m:y=1+2x+6x^2} and so on. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The term in {m:x^2} is {m:y''(0)} divided by 2, which is 3</li>
+        <li data-correct>The term in {m:x^2} is {m:y''(0)} divided by 2, which is 3 here</li>
         <li data-why="The term in x is y prime at zero times x, which is 2x, because dividing by one factorial changes nothing, so this term of his series is right.">The term in {m:x} should be {m:4x}, because the slope is doubled</li>
         <li data-why="The constant term is just y at zero, which is 1. Both the power of x and the factorial are 1 here, so nothing else multiplies it and nothing else is added.">The constant term should be 2, because it is the slope</li>
       </ul>
@@ -1000,7 +1000,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> With {m:x=e^t}, {m:x^2 y''+2x y'-6y=0} becomes {m:frac(d^2y, dt^2)+2 frac(dy, dt)-6y=0}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The term {m:x^2 y''} also gives {m:-frac(dy, dt)}, so it is {m:frac(d^2y, dt^2)+frac(dy, dt)-6y=0}</li>
+        <li data-correct>The term {m:x^2 y''} also gives {m:-frac(dy, dt)} as well, so it is {m:frac(d^2y, dt^2)+frac(dy, dt)-6y=0}</li>
         <li data-why="Multiplying the first derivative by x gives the first derivative with respect to t, so it stays a first-order term and does not turn into a second derivative at all.">The term {m:2x y'} should become {m:2 frac(d^2y, dt^2)}, a second derivative of y with respect to t</li>
         <li data-why="The substitution given is x equals e to the t, so that t equals the natural logarithm of x. The fault is not the choice of substitution but the coefficient that results from it.">The substitution should have been {m:x=ln t} instead, so that the logarithm matches the variable t</li>
       </ul>
@@ -1010,7 +1010,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> With {m:z=x y}, I get {m:z'=y+x y'} and {m:z''=y'+x y''}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The {m:y} in {m:z'} was not differentiated, so {m:z''=2y'+x y''}</li>
+        <li data-correct>The {m:y} in {m:z'} was not differentiated a second time, so {m:z''=2y'+x y''}</li>
         <li data-why="The product rule gives y plus x times y prime, so his first derivative is correct. The mistake is in the second derivative, where the first term was not differentiated.">The first derivative should be {m:z'=x y'}, with no separate y term</li>
         <li data-why="The term y in the first derivative has to be differentiated too, and it gives y prime. Leaving it out would lose a term, so the second derivative is not x y double prime alone.">The second derivative should be {m:z''=x y''} only, with no other terms</li>
       </ul>
@@ -1361,7 +1361,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the Taylor series solves the equation.</b> A function that has derivatives of every order at {m:x=a} is described, near {m:a}, by its Taylor series. The equation fixes each derivative from the earlier ones, so the starting values and the equation together decide the whole series. The polynomial from the first few terms is close to the solution near {m:x=a} and drifts away from it further out.</li>
+      <li><b>Why the Taylor series solves the equation.</b> For the equations on this page, the solution is described, near {m:a}, by its Taylor series. The equation fixes each derivative from the earlier ones, so the starting values and the equation together decide the whole series. The polynomial from the first few terms is close to the solution near {m:x=a} and drifts away from it further out.</li>
       <li><b>Why differentiating the equation is allowed.</b> The equation is true for every {m:x}, so it can be differentiated like any identity. Differentiating it is the only way to learn about {m:y''}, {m:y'''} and so on, because the equation itself only links {m:y'} (or {m:y''}) to lower derivatives.</li>
       <li><b>Why comparing coefficients works.</b> Two power series are equal only if the coefficients of every power of {m:x} agree. This is what lets you turn one series equation into a rule for each {m:c_n}.</li>
       <li><b>Why {m:x=e^t} gives constant coefficients.</b> The operator {m:x frac(d, dx)} becomes {m:frac(d, dt)}, because {m:frac(dt, dx)=frac(1, x)}. Each factor of {m:x} that sits with a derivative is absorbed, and a power {m:x^m} becomes {m:e^(m t)}, which the auxiliary equation handles.</li>
