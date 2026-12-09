@@ -461,7 +461,7 @@ test('every wrong option explains why it is wrong, in plain words, without givin
   for (const question of choices) {
     for (const option of question.options.filter((candidate) => !candidate.isCorrect)) {
       assert.ok(option.why && option.why.length >= 40, `${readableText(question).slice(0, 50)}: a reason of at least 40 characters`);
-      assert.ok(!/[{}<>^_]/.test(option.why), `${readableText(question).slice(0, 50)}: the reason is plain text`);
+      assert.ok(!/[{}<>^_=]/.test(option.why), `${readableText(question).slice(0, 50)}: the reason is plain text`);
     }
   }
 });
