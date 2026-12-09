@@ -239,6 +239,11 @@ test.describe('the page is accessible in the states a student sees', () => {
     }
   });
 
+  test('no question sits inside another question', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    await expect(page.locator('.q .q')).toHaveCount(0);
+  });
+
   test('the console has no errors and nothing is asked of another website', async ({ page }) => {
     const errors: string[] = [];
     const outside: string[] = [];
