@@ -68,16 +68,18 @@ test.describe('the A-level book has no voice and sends nothing anywhere', () => 
 });
 
 test.describe('the A-level hub', () => {
-  test('lists all 47 topics in two years, with Further Pure marked as in progress and linked', async ({ page }) => {
+  test('lists all 47 topics in two years, with Further Pure marked as complete and linked', async ({ page }) => {
     await page.goto('/courses/a-level/');
     await expect(page.locator('.year-list').first().locator('li')).toHaveCount(21);
     await expect(page.locator('.year-list').nth(1).locator('li')).toHaveCount(26);
     await expect(page.locator('.pyr-node')).toHaveCount(47);
     const live = ALEVEL_TOPICS.length;
     await expect(page.locator('.pyr-node a')).toHaveCount(live);
-    await expect(page.locator('.book-year.is-soon')).toHaveCount(1);
-    await expect(page.locator('.book-year.is-soon', { hasText: 'Further Pure' })).toContainText('In progress');
-    await expect(page.locator('.book-year.is-soon a[href="../further-pure/"]')).toHaveCount(1);
+    await expect(page.locator('.book-year.is-soon')).toHaveCount(0);
+    await expect(page.locator('.book-year', { hasText: 'Further Pure' })).toHaveCount(1);
+    await expect(page.locator('.book-year', { hasText: 'Further Pure' })).toContainText('Complete');
+    await expect(page.locator('.book-year', { hasText: 'Further Pure' })).not.toContainText(/in progress|first topics/i);
+    await expect(page.locator('.book-year a[href="../further-pure/"]')).toHaveCount(1);
   });
 
   test('Year 2 is a section like Year 1: all 26 topics are ready and every one is a link', async ({ page }) => {

@@ -22,9 +22,9 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
       }
       if (sitePage.path === '/index.html') {
         // the owner's decision (6 Dec 2026): the home page's first section lists every live course, so outside the menu and
-        // footer it links to exactly the Courses page and the four course home pages, never deeper into a course.
+        // footer it links to exactly the Courses page and the five course home pages, never deeper into a course.
         const homeLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/']);
+        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/further-pure/', 'courses/']);
         continue;
       }
       // the owner's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
@@ -853,13 +853,15 @@ test.describe('the Courses page', () => {
     await expect(page.locator('h1')).toHaveText('Choose a maths course.');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveText('Courses');
-    // A-level Years 1 and 2 have one link to their home page. Further Pure is "In progress" with one link to its home page.
+    // A-level Years 1 and 2 have one link to their home page. Further Pure is "Complete" with one link to its home page.
     const alevel = page.locator('.card', { hasText: 'A-level Pure Maths, Years 1 and 2' });
     await expect(alevel).toContainText('Complete');
     await expect(alevel).toContainText('Both years are complete');
     await expect(alevel.getByRole('link', { name: /Open the A-level topics/ })).toHaveAttribute('href', 'a-level/');
     const further = page.locator('.card', { hasText: 'Further Pure Maths' });
-    await expect(further).toContainText('In progress');
+    await expect(further).toContainText('Complete');
+    await expect(further).toContainText('every topic is written and checked');
+    await expect(further).not.toContainText(/in progress|first topics|more topics/i);
     await expect(further.getByRole('link')).toHaveCount(1);
     await expect(further.getByRole('link', { name: /Open the Further Pure topics/ })).toHaveAttribute('href', 'further-pure/');
     await expect(alevel).not.toContainText(/Year 2.*coming soon|Open the work in progress/i);
