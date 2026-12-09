@@ -62,7 +62,8 @@ export function addStartButton(html, id, { book, cls, label }) {
 export function writeBookPages({ root, shell, nav, bookId, pages, pageDefaults, unitKind, unitSub }) {
   const searchPages = [];
   for (const page of pages) {
-    const merged = { ...pageDefaults, ...page };
+    // KS2 and KS3 pages (younger children) link to nothing outside the site (test/ks3-fast.spec.ts), so no footer YouTube link.
+    const merged = { ...pageDefaults, ...page, ...(bookId === 'ks2' || bookId === 'ks3' ? { insideLinksOnly: true } : {}) };
     // Every page carries the book id (progress goes to mc-<id>-v1) and the voice switch hook.
     const content = merged.content.replace('<main class="book', `<main data-book-id="${bookId}" data-voice-switch class="book`);
     if (!page.isKey && !page.isPrivate) {
