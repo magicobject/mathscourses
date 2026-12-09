@@ -53,11 +53,11 @@ export const FIGURES = {
     graph.point(-1, 0, { label: '(-1, 0)', dx: -10, dy: 38, anchor: 'end' });
     graph.point(0, -2, { label: '(0, -2)', dx: -14, dy: 24, anchor: 'end' });
     graph.text(1.2, -4.6, 'x = 1', { anchor: 'start' });
-    graph.text(6.9, 0.6, 'y = 2', { anchor: 'end' });
+    graph.text(6.9, 0.9, 'y = 2', { anchor: 'end' });
     return graph.svg({
       id: 'rational-graphs-linear',
       title: 'The curve y equals (2x plus 2) over (x minus 1), with its asymptotes x equal to 1 and y equal to 2 and the two points where it meets the axes',
-      desc: 'A graph with x from minus 4 to 7 and y from minus 6 to 8. A dashed vertical line at x equal to 1 and a dashed horizontal line at y equal to 2 cross near the middle. The curve has two branches. The left branch starts just below the horizontal line on the far left, rises across the x-axis at the dot at minus 1, 0, then falls through the dot at 0, minus 2 and plunges downwards beside the vertical line. The right branch comes down from a great height beside the vertical line and flattens out just above the horizontal line as x grows.',
+      desc: 'A graph with x from minus 4 to 7 and y from minus 6 to 8. A dashed vertical line at x equal to 1 and a dashed horizontal line at y equal to 2 cross near the middle. The curve has two branches. The left branch starts just below the horizontal line on the far left, falls across the x-axis at the dot at minus 1, 0, carries on falling through the dot at 0, minus 2 and plunges downwards beside the vertical line. The right branch comes down from a great height beside the vertical line and flattens out just above the horizontal line as x grows.',
     });
   },
   // ---- lesson 1: the same shape of fraction, with its branches in the other two corners ----

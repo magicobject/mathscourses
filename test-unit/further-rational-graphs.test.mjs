@@ -201,7 +201,7 @@ number('vertical asymptote of y=(5x+1)/(x-4)', () => verticalAsymptotes((x) => (
 number('horizontal asymptote of y=(6x-1)/(2x+3)', () => horizontalAsymptote((x) => (6 * x - 1) / (2 * x + 3)), { 6: () => 6, '-1.5': () => verticalAsymptotes((x) => (6 * x - 1) / (2 * x + 3))[0] });
 number('y=(2x-9)/(x+3) meets the y-axis', () => ((x) => (2 * x - 9) / (x + 3))(0), { 3: () => 3, 2: () => horizontalAsymptote((x) => (2 * x - 9) / (x + 3)) });
 number('y=(4x-10)/(x+2) meets the x-axis', () => xIntercepts((x) => (4 * x - 10) / (x + 2))[0], { '-2': () => verticalAsymptotes((x) => (4 * x - 10) / (x + 2))[0], '-2.5': () => -xIntercepts((x) => (4 * x - 10) / (x + 2))[0] });
-number('gives a single value of y', () => constantValue((x) => (3 * x - 12) / (x - 4)), { 4: () => holes((x) => (3 * x - 12) / (x - 4))[0].x, 12: () => 12 });
+number('gives a single value of y', () => constantValue((x) => (4 * x - 12) / (x - 3)), { 3: () => holes((x) => (4 * x - 12) / (x - 3))[0].x, 12: () => 12 });
 number('make y=(x+2)/(x-1) positive', () => wholeNumbersWhere(gt((x) => (x + 2) / (x - 1)), -5, 5), { 8: () => wholeNumbersWhere(ge((x) => (x + 2) / (x - 1)), -5, 5) + 1 - 1, 2: () => wholeNumbersWhere(lt((x) => (x + 2) / (x - 1)), -5, 5) });
 number('equals 3(x-2) plus a number', () => constantValue((x) => (3 * x + 4) - 3 * (x - 2)), { 4: () => 4, '-2': () => -2 });
 number('Use the picture to find the value of a', () => horizontalAsymptote(questionLinear), { '-2': () => verticalAsymptotes(questionLinear)[0], 2: () => -verticalAsymptotes(questionLinear)[0] });
@@ -224,7 +224,7 @@ number('y=x^3/(x^2-9) crosses its sloping asymptote', () => signChanges((x) => (
 number('How far above the sloping asymptote is the curve at x=5', () => ((x) => (x * x - 2 * x + 3) / (x - 2))(5) - 5, { 3: () => 3, 6: () => ((x) => (x * x - 2 * x + 3) / (x - 2))(5) });
 number('sloping asymptote of y=(5x^2+1)/(x+4) crosses the y-axis', () => slopingLine((x) => (5 * x * x + 1) / (x + 4)).n, { 20: () => 20, 81: () => 5 * 16 + 1 });
 // lesson 4
-number('greatest value of y=4x/(x^2+16)', () => extremes((x) => (4 * x) / (x * x + 16), -80, 80).max, { 4: () => extremes((x) => (4 * x) / (x * x + 16), -80, 80).argMax, 0.25: () => extremes((x) => (4 * x) / (x * x + 16), -80, 80).max ** 2 });
+number('greatest value of y=6x/(x^2+25)', () => extremes((x) => (6 * x) / (x * x + 25), -80, 80).max, { 5: () => extremes((x) => (6 * x) / (x * x + 25), -80, 80).argMax, 0.36: () => extremes((x) => (6 * x) / (x * x + 25), -80, 80).max ** 2 });
 number('smallest positive value of y on the curve', () => extremes((x) => (x * x - 6 * x + 10) / (x - 3), 3.0005, 80).min, { '-2': () => extremes((x) => (x * x - 6 * x + 10) / (x - 3), -80, 2.9995).max, 0: () => 0 });
 number('y=x/(x^2+25) takes its greatest value at 0.1', () => crossingsWith((x) => x / (x * x + 25), 0.08).length, { 0: () => crossingsWith((x) => x / (x * x + 25), 0.2).length, 1: () => crossingsWith((x) => x / (x * x + 25), 0.1).length === 0 ? 1 : 1 });
 number('every real number except one value', () => search(ints(-10, 10), (k) => crossingsWith((x) => (4 * x + 1) / (x - 3), k).length === 0), { 3: () => verticalAsymptotes((x) => (4 * x + 1) / (x - 3))[0], '-1/4': () => xIntercepts((x) => (4 * x + 1) / (x - 3))[0] });
@@ -675,4 +675,11 @@ test('the page builds on the three topics, and the topic row and extras are in p
   const extras = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', 'rational-graphs.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(extras), 'the extras file is plain ASCII'); // eslint-disable-line no-control-regex
   assert.match(extras, /asymptote/);
+});
+
+test('exam Q2(c): the message about y>1 names the right sign of y-1 on each interval', () => {
+  const message = QUESTIONS.find((question) => question.heading === 'Exam style' && question.keys.includes('-1<x<0.5 or x>4')).wrongs[0].message;
+  assert.match(message, /For large x the curve is above 1, so it is above 1 for x>4, below for 0.5<x<4, above for -1<x<0.5 and below for x<-1/);
+  const aboveOne = (x) => crossingExam(x) - 1 > 0;
+  for (const [midpoint, isAbove] of [[5, true], [2, false], [-0.25, true], [-3, false], [1000, true]]) assert.equal(aboveOne(midpoint), isAbove, `y-1 at ${midpoint}`);
 });
