@@ -4,7 +4,7 @@
 const KEY = 'mc-audio-review-v1';
 const PAGE_SIZE = 25;
 const PAUSE_WORDS = /^(dot|period|stop|point)$/;
-const base = new URL('../audio/book/', import.meta.url);
+const base = new URL('/audio/book/', import.meta.url); // absolute, so it works from js/built/ as well as js/
 
 let rows = [];
 let marks = {};
