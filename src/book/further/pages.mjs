@@ -1,8 +1,8 @@
-// The non-topic pages of the Further Pure book (hidden preview at /courses/further-pure/). Topic pages come from the
-// graph in topics.mjs, not from this list. Like the A-level preview: noindex, not in the nav, the footer, the sitemap
-// or robots.txt, and linked only from the Courses page and the A-level home page (owner, 6 Dec 2026). Whether to index it is the owner's decision, still open (design doc, question 1).
+// The non-topic pages of the Further Pure book (indexed since 9 Dec 2026, at /courses/further-pure/). Topic pages come from the
+// graph in topics.mjs, not from this list. Like the A-level book: indexable, with its home page in the sitemap; the teacher answer keys stay noindex and out of it.
+// Linked from the home, Courses and A-level pages (owner, 6 Dec 2026). Decision (9 Dec 2026): indexed.
 
-const TITLE_TAIL = 'Further Pure Maths Book (preview) | Maths Courses';
+const TITLE_TAIL = 'Further Pure Maths Book | Maths Courses';
 
 export const FURTHER_PAGES = [
   {

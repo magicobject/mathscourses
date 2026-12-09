@@ -1,6 +1,6 @@
 # Maths Courses
 
-Free online maths courses (KS2, KS3, GCSE and a hidden A-level preview), with a page for teachers on every course. A static site served by a Cloudflare Worker. The site is on its workers.dev address only and is **not indexed** until the go-live step in [CLAUDE.md](CLAUDE.md) is done. Intended host: https://mathscourses.uk.
+Free online maths courses (KS2, KS3, GCSE and the A-level Pure and Further Pure books), with a page for teachers on every course. A static site served by a Cloudflare Worker. The site is on its workers.dev address only and is **not indexed** until the go-live step in [CLAUDE.md](CLAUDE.md) is done. Intended host: https://mathscourses.uk.
 
 ## Quick start
 

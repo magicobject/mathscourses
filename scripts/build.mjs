@@ -66,7 +66,7 @@ const usage = new Map(); // term id -> Set of topic ids that use it
 
 // "I want to know more" panels: every live topic needs an entry and a {know-more} marker, and every entry a live topic.
 const alevelTitles = new Map(ALEVEL_TOPICS.map((t) => [t.id, t.title]));
-// The A-level book is still a hidden preview: GCSE panels name its topics but do not link them.
+// GCSE panels name the A-level topics but do not link them.
 const knowMoreContext = { course: 'gcse', graph, resolveOther: namesOnly({ alevel: alevelTitles }) };
 checkExtensionCoverage(graph, EXTENSIONS, (id) => read(`src/pages/courses/gcse/${id}.html`).includes('{know-more}'));
 
