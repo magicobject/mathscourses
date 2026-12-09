@@ -69,4 +69,4 @@ Backlog section 5, item 6. The failures had one cause: a single test looped over
 | `page-feedback.spec.ts` | One test that tried all three boxes in turn on one page. | One test per box, each on a fresh page. |
 | `alevel-calculator.spec.ts` | The phone sheet test measured the sheet, the question and the page padding straight after the click. | It polls the same four conditions until the layout has settled. |
 
-`test/support/chunks.ts` (`inChunks(items, parts)`) makes the parts. Rule for new specs: do not write one test that loops over every page; split it with `inChunks`, or, when a browser adds nothing, check the built HTML in Node. Still open from this report: the axe timeouts (the glossary pages) and the `webServer` 90 s start-up.
+`test/support/chunks.ts` (`inChunks(items, parts)`) makes the parts. Rule for new specs: do not write one test that loops over every page; split it with `inChunks`, or, when a browser adds nothing, check the built HTML in Node. The axe timeouts (`test/support/axe-timeout.ts`) and the `webServer` start-up (0.3 s once built; the 90 s was only an allowance, now 30 s when already built) were finished on 9 Dec 2026.
