@@ -42,13 +42,13 @@
       </ul>
       <div class="solution"><p>{m:frac(6!, 4!)=6*5=30}.</p></div>
     </div>
-    <div class="q" data-answers="56" data-mode="value">
-      <p class="qtext">Find the value of {m:nCr(8, 3)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:nCr(8, 3)=frac(8!, 3!*5!)}.</li><li>Cancel {m:5!} from {m:8!} first: {m:frac(8*7*6, 3*2*1)}.</li></ol>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">Find the value of {m:nCr(7, 3)}. Type only the number.</p>
+      <ol class="ladder"><li>{m:nCr(7, 3)=frac(7!, 3!*4!)}.</li><li>Cancel {m:4!} from {m:7!} first: {m:frac(7*6*5, 3*2*1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="336">You left out the division by {m:3! =6}. The product {m:8*7*6=336} counts picks in order, and {m:nCr(8, 3)=frac(336, 6)=56}.</li>
+        <li data-if="210">You left out the division by {m:3! =6}. The product {m:7*6*5=210} counts picks in order, and {m:nCr(7, 3)=frac(210, 6)=35}.</li>
       </ul>
-      <div class="solution"><p>{m:nCr(8, 3)=frac(8*7*6, 3*2*1)=frac(336, 6)=56}.</p></div>
+      <div class="solution"><p>{m:nCr(7, 3)=frac(7*6*5, 3*2*1)=frac(210, 6)=35}.</p></div>
     </div>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">A cafe offers 4 starters and 3 main courses. A meal is one starter and one main course. How many different meals are there? Type only the number.</p>
@@ -148,7 +148,7 @@
       <p class="qtext">In how many ways can 6 different people stand in a queue? Type only the number.</p>
       <ol class="ladder"><li>Any of the 6 people can be first.</li><li>Then 5 people are left for the second place, and so on.</li></ol>
       <ul class="wrong">
-        <li data-if="36">You multiplied 6 by 6. Each person who has been placed is used up, so the product is {m:6*5*4*3*2*1=720}, not {m:6*6=36}.</li>
+        <li data-if="46656">You allowed repeats: {m:6^6=46656}. Each person who has been placed is used up, so the product is {m:6*5*4*3*2*1=720}.</li>
         <li data-if="120">You used {m:5! =120}. All 6 people are placed, so it is {m:6! =720}.</li>
       </ul>
       <div class="solution"><p>{m:6! =6*5*4*3*2*1=720}.</p></div>
@@ -279,7 +279,7 @@
       <ol class="ladder"><li>The order of the panel does not matter.</li><li>{m:nCr(9, 4)=frac(9*8*7*6, 4*3*2*1)}.</li></ol>
       <ul class="wrong">
         <li data-if="3024">You counted the panels in order: {m:9*8*7*6=3024}. Divide by {m:4! =24} because the order does not matter, to get {m:126}.</li>
-        <li data-if="36">You multiplied {m:9*4=36}. The count of panels is {m:nCr(9, 4)=frac(3024, 24)=126}.</li>
+        <li data-if="6561">You allowed the same person to be picked more than once: {m:9^4=6561}. Each person can be picked once, and the order does not matter, so {m:nCr(9, 4)=frac(3024, 24)=126}.</li>
       </ul>
       <div class="solution"><p>{m:nCr(9, 4)=frac(3024, 24)=126}.</p></div>
     </div>
@@ -288,7 +288,7 @@
       <ol class="ladder"><li>The prizes are the same, so the order of the winners does not matter.</li><li>{m:nCr(14, 3)=frac(14*13*12, 3*2*1)}.</li></ol>
       <ul class="wrong">
         <li data-if="2184">You counted the winners in order: {m:14*13*12=2184}. The prizes are the same, so divide by {m:3! =6}: {m:frac(2184, 6)=364}.</li>
-        <li data-if="42">You multiplied {m:14*3=42}. Choose three entrants: {m:nCr(14, 3)=364}.</li>
+        <li data-if="2744">You allowed the same entrant to be chosen more than once: {m:14^3=2744}. Three different entrants are chosen, and the order does not matter: {m:nCr(14, 3)=364}.</li>
       </ul>
       <div class="solution"><p>{m:nCr(14, 3)=frac(2184, 6)=364}.</p></div>
     </div>
@@ -304,7 +304,7 @@
       <p class="qtext">A team of 3 is chosen from 5 men and 4 women, with at least one man. How many teams are there? Type only the number.</p>
       <ol class="ladder"><li>Count all the teams of 3, then remove the teams that break the rule.</li><li>The teams with no man are teams of 3 women.</li></ol>
       <ul class="wrong">
-        <li data-if="140">You chose one man first and then any 2 of the other 8: {m:5*nCr(8, 2)=5*28=140}. A team with two men is counted twice. Use {m:84-4=80}.</li>
+        <li data-if="140">You chose one man first and then any 2 of the other 8: {m:5*nCr(8, 2)=5*28=140}. A team with two men is counted twice, and a team with three men three times. Use {m:84-4=80}.</li>
         <li data-if="84">You gave all the teams, {m:nCr(9, 3)=84}. Take away the {m:nCr(4, 3)=4} teams of women only to get {m:80}.</li>
       </ul>
       <div class="solution"><p>{m:nCr(9, 3)-nCr(4, 3)=84-4=80}.</p></div>
@@ -354,7 +354,7 @@
     <h2>3. Arrangements with conditions</h2>
     <p>Most counting questions add a rule: two people must sit together, two must be apart, one must be at the end, or the seats are round a table. There is a standard move for each. To keep items together, <em>glue</em> them into one block, arrange the blocks, then arrange inside the block. To keep items apart, count every arrangement and subtract the ones with them together, or place the other items first and put the awkward items in the gaps. For a circle, there is no first seat, so fix one person.</p>
     <div class="key">
-      <p><b>Key idea:</b> items that must be together are one block, and the block can be arranged inside itself. Items that must not be together: all arrangements minus the arrangements with them together. {m:n} different people round a table can sit in {m:(n-1)!} ways, because turning everyone round one seat does not change who sits next to whom. When there is a rule about one place, fill that place first.</p>
+      <p><b>Key idea:</b> items that must be together are one block, and the block can be arranged inside itself. Items that must not be together: all arrangements minus the arrangements with them together. {m:n} different people round a table can sit in {m:(n-1)!} ways, because turning everyone round one seat does not change who sits next to whom. A mirror image of a seating counts as a different seating. When there is a rule about one place, fill that place first.</p>
     </div>
     <div class="worked">
       <h3>Worked example: two people together</h3>
@@ -386,7 +386,7 @@
       <h3>Worked example: a round table</h3>
       <p>Six people sit at a round table. How many seatings are there, and how many have two particular people, Ann and Bob, next to each other?</p>
       <ol class="steps">
-        <li>Only the order round the table matters. Fix one person, and arrange the other 5 in the seats going round: {m:5! =120}.</li>
+        <li>Only the order round the table matters, and a mirror image counts as a different seating. Fix one person, and arrange the other 5 in the seats going round: {m:5! =120}.</li>
         <li>With Ann and Bob glued into a block there are 5 things, which is 4 other people and the block, so {m:4! =24} circular arrangements.</li>
         <li>The block can be turned either way: {m:24*2=48}.</li>
       </ol>
@@ -434,7 +434,7 @@
       <div class="solution"><p>{m:7! -6! *2! =5040-1440=3600}.</p></div>
     </div>
     <div class="q" data-answers="5040" data-mode="value">
-      <p class="qtext">Eight people sit at a round table. In how many different ways can they be seated? Type only the number.</p>
+      <p class="qtext">Eight people sit at a round table. In how many different ways can they be seated? A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Type only the number.</p>
       <ol class="ladder"><li>Fix one person to remove the turns of the whole table.</li><li>The other 7 people fill the 7 seats in order.</li></ol>
       <ul class="wrong">
         <li data-if="40320">You gave {m:8! =40320}. Each seating appears 8 times, once for each turn of the table, so divide by 8: {m:7! =5040}.</li>
@@ -458,7 +458,7 @@
       <div class="solution"><p>{m:6! *3! =720*6=4320}.</p></div>
     </div>
     <div class="q" data-answers="72" data-mode="value">
-      <p class="qtext">Six people sit at a round table. Two particular people must not sit next to each other. How many seatings are there? Type only the number.</p>
+      <p class="qtext">Six people sit at a round table. Two particular people must not sit next to each other. How many seatings are there? A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Type only the number.</p>
       <ol class="ladder"><li>All the seatings of 6 people round the table.</li><li>With the two together, they form a block that can be turned either way.</li></ol>
       <ul class="wrong">
         <li data-if="48">You gave the seatings with the two next to each other. Subtract them from the total of 120: {m:120-48=72}.</li>
@@ -466,7 +466,7 @@
       <div class="solution"><p>{m:5! -4! *2! =120-48=72}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why are there {m:(n-1)!} seatings round a table and not {m:n!}?</p>
+      <p class="qtext">Why are there {m:(n-1)!} seatings round a table and not {m:n!}? (A mirror image counts as a different seating.)</p>
       <ul class="options">
         <li data-correct>Moving everyone along one seat gives the same seating, so one person can be fixed</li>
         <li data-why="The seats are different places, but only who sits next to whom matters at a round table, and that does not depend on where the circle starts.">The seats round the table are all the same, so nobody has a different seat to sit in at all</li>
@@ -476,10 +476,10 @@
       <div class="solution"><p>A linear count of {m:n!} counts each ring {m:n} times, once for each turn, so the number of rings is {m:frac(n!, n)=(n-1)!}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Two people must not be together in a row. What is a sound first step?</p>
+      <p class="qtext">What is a sound first step to count the arrangements in which two people are not together?</p>
       <ul class="options">
         <li data-correct>Count all the arrangements, then subtract those with the two together</li>
-        <li data-why="Gluing the two people into a block counts the arrangements in which they are together, which are the ones that are not wanted here.">Glue the two people into one block, then arrange the blocks and the people left over</li>
+        <li data-why="Gluing the two people into a block on its own counts the arrangements in which they are together, which are the ones that are not wanted here.">Glue the two people into one block, then arrange the blocks and the people left over</li>
         <li data-why="Fixing the two people at the ends only counts a small part of the arrangements, and many other ways to keep them apart would be missed.">Place the two people at opposite ends and arrange the rest</li>
       </ul>
       <ol class="ladder"><li>Which count is quick to find, the arrangements apart or together?</li><li>How do the two counts add up to the total?</li></ol>
@@ -637,7 +637,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: everyone gets at least one</h3>
-      <p>In how many ways can 10 identical counters be put into 4 pots so that no pot is empty?</p>
+      <p>In how many ways can 10 identical counters be put into 4 different pots so that no pot is empty?</p>
       <ol class="steps">
         <li>Put one counter in each pot. That uses 4 counters and leaves {m:10-4=6}.</li>
         <li>Share the 6 counters between 4 pots with no condition: the line has {m:6+3=9} symbols and 3 bars, so {m:nCr(9, 3)=84}.</li>
@@ -653,7 +653,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: an upper limit</h3>
-      <p>In how many ways can 9 identical sweets be shared between 3 children so that no child gets more than 5?</p>
+      <p>In how many ways can 9 identical sweets be shared between 3 children so that no child gets more than 5? (A child may get none.)</p>
       <ol class="steps">
         <li>With no limit: {m:nCr(11, 2)=55}.</li>
         <li>Count the sharings where one particular child gets at least 6. Give that child 6 first, which leaves 3 to share between 3 children: {m:nCr(5, 2)=10}.</li>
@@ -671,7 +671,7 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>In how many ways can 6 identical pens be put into 3 pots so that no pot is empty?</p>
+      <p>In how many ways can 6 identical pens be put into 3 different pots so that no pot is empty?</p>
       <ol class="steps">
         <li>Put one pen in each pot, which leaves {m:6-3=}<span class="blank" data-answers="3">___</span> pens to share with no condition.</li>
         <li>The line has {m:3+2=5} symbols and 2 bars, so the number of ways is {m:nCr(5, 2)=}<span class="blank" data-answers="10">___</span>.</li>
@@ -701,7 +701,7 @@
       <div class="solution"><p>{m:11-3=8} sweets are left, with 2 bars: {m:nCr(10, 2)=45}.</p></div>
     </div>
     <div class="q" data-answers="55" data-mode="value">
-      <p class="qtext">How many sets of whole numbers {m:a}, {m:b} and {m:c}, each 0 or more, have {m:a+b+c=9}? Type only the number.</p>
+      <p class="qtext">How many solutions in whole numbers are there to {m:a+b+c=9}, where each of {m:a}, {m:b} and {m:c} is 0 or more? Solutions with the same numbers in a different order count as different. Type only the number.</p>
       <ol class="ladder"><li>This is sharing 9 identical items between 3 unknowns.</li><li>The line has 9 stars and 2 bars.</li></ol>
       <ul class="wrong">
         <li data-if="36">You chose the places for the bars from 9 symbols: {m:nCr(9, 2)=36}. There are {m:9+2=11} symbols, so {m:nCr(11, 2)=55}.</li>
@@ -709,7 +709,7 @@
       <div class="solution"><p>{m:nCr(11, 2)=55}.</p></div>
     </div>
     <div class="q" data-answers="165" data-mode="value">
-      <p class="qtext">How many sets of whole numbers {m:a}, {m:b}, {m:c} and {m:d}, each at least 1, have {m:a+b+c+d=12}? Type only the number.</p>
+      <p class="qtext">How many solutions in whole numbers are there to {m:a+b+c+d=12}, where each of {m:a}, {m:b}, {m:c} and {m:d} is at least 1? Solutions with the same numbers in a different order count as different. Type only the number.</p>
       <ol class="ladder"><li>Each unknown is at least 1, so give 1 to each first.</li><li>Share the remaining {m:12-4=8} between 4 unknowns.</li></ol>
       <ul class="wrong">
         <li data-if="455">You allowed the unknowns to be 0, which is {m:nCr(15, 3)=455}. With a minimum of 1 each, share {m:12-4=8}: {m:nCr(11, 3)=165}.</li>
@@ -717,7 +717,7 @@
       <div class="solution"><p>{m:nCr(8+3, 3)=nCr(11, 3)=165}.</p></div>
     </div>
     <div class="q" data-answers="66" data-mode="value">
-      <p class="qtext">How many sets of whole numbers {m:x}, {m:y} and {m:z} have {m:x+y+z=17}, with {m:x>=4}, {m:y>=3} and {m:z>=0}? Type only the number.</p>
+      <p class="qtext">How many solutions in whole numbers are there to {m:x+y+z=17}, where {m:x>=4}, {m:y>=3} and {m:z>=0}? Solutions with the same numbers in a different order count as different. Type only the number.</p>
       <ol class="ladder"><li>Give {m:x} its minimum of 4 and {m:y} its minimum of 3 first.</li><li>Share what is left, {m:17-4-3=10}, with no condition.</li></ol>
       <ul class="wrong">
         <li data-if="171">You shared all 17 and ignored the minimums: {m:nCr(19, 2)=171}. Take off the minimums first, which leaves 10 to share: {m:nCr(12, 2)=66}.</li>
@@ -725,7 +725,7 @@
       <div class="solution"><p>{m:17-4-3=10}, so there are {m:nCr(12, 2)=66}.</p></div>
     </div>
     <div class="q" data-answers="36" data-mode="value">
-      <p class="qtext">In how many ways can 10 identical sweets be shared between 3 children so that no child gets more than 6? Type only the number.</p>
+      <p class="qtext">In how many ways can 10 identical sweets be shared between 3 children so that no child gets more than 6? (A child may get none.) Type only the number.</p>
       <ol class="ladder"><li>Count the sharings with no limit, then take away those where a child gets 7 or more.</li><li>Give that child 7 first. Two children cannot both have 7.</li></ol>
       <ul class="wrong">
         <li data-if="56">You subtracted the sharings for one child only: {m:66-10=56}. Any of the 3 children could break the limit, so subtract {m:3*10=30}: {m:66-30=36}.</li>
@@ -768,7 +768,7 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that {m:nCr(n, r)+nCr(n, r+1)=nCr(n+1, r+1)}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[4 marks] Show that {m:nCr(n, r)+nCr(n, r+1)=nCr(n+1, r+1)} for whole numbers {m:0<=r<n}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write each term with factorials. The common denominator is {m:(r+1)! *(n-r)!}.</li><li>{m:(r+1)! =(r+1)*r!} and {m:(n-r)! =(n-r)*(n-r-1)!}.</li></ol>
       <div class="solution">
         <p>{m:nCr(n, r)=frac(n!*(r+1), (r+1)! *(n-r)!)} and {m:nCr(n, r+1)=frac(n!*(n-r), (r+1)! *(n-r)!)}. Adding the numerators gives {m:n! *(r+1+n-r)=n! *(n+1)=(n+1)!}. So the sum is {m:frac((n+1)!, (r+1)! *(n-r)!)}, and since {m:(n+1)-(r+1)=n-r} this is {m:nCr(n+1, r+1)}.</p>
@@ -784,11 +784,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Show that {m:n} different people can sit round a circular table in {m:(n-1)!} different ways, where two seatings are the same if one is a turn of the other. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[3 marks] Show that {m:n} different people can sit round a circular table in {m:(n-1)!} different ways, where two seatings are the same if one is a turn of the other, and a mirror image is a different seating. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>First count the ways to put the {m:n} people in a row of {m:n} seats.</li><li>How many of those rows give the same seating when the seats are in a circle?</li></ol>
       <div class="solution">
-        <p>Arranging the people in {m:n} labelled seats in order gives {m:n!} arrangements. Turning the whole circle by one seat, two seats and so on gives {m:n} arrangements that show the same seating. So each seating is counted {m:n} times, and the number of seatings is {m:frac(n!, n)=(n-1)!}.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:n!} arrangements in {m:n} labelled seats</li><li><b>M1</b> for each seating being counted {m:n} times, once for each turn of the table</li><li><b>A1</b> for {m:frac(n!, n)=(n-1)!}</li></ul>
+        <p>Arranging the people in {m:n} labelled seats in order gives {m:n!} arrangements. Turning the whole circle by one seat, two seats and so on gives {m:n} arrangements that show the same seating. These {m:n} arrangements are all different, because the people are different, so each seating is counted exactly {m:n} times, and the number of seatings is {m:frac(n!, n)=(n-1)!}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:n!} arrangements in {m:n} labelled seats</li><li><b>M1</b> for each seating being counted exactly {m:n} times (the {m:n} turns give different arrangements)</li><li><b>A1</b> for {m:frac(n!, n)=(n-1)!}</li></ul>
       </div>
     </div>
   </div>
@@ -813,11 +813,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: the number of runners for the medals</h3>
-      <p>The number of ways of giving gold, silver and bronze to {m:n} runners is 210. Find {m:n}.</p>
+      <p>The number of ways of giving gold, silver and bronze to {m:n} runners is 990. Find {m:n}.</p>
       <ol class="steps">
-        <li>The count is {m:n*(n-1)*(n-2)=210}.</li>
-        <li>Three consecutive whole numbers that multiply to 210 are 7, 6 and 5, so {m:n=7}.</li>
-        <li>Check: {m:7*6*5=210}.</li>
+        <li>The count is {m:n*(n-1)*(n-2)=990}.</li>
+        <li>Three consecutive whole numbers that multiply to 990 are 11, 10 and 9, so {m:n=11}.</li>
+        <li>Check: {m:11*10*9=990}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -859,7 +859,7 @@
       <div class="solution"><p>{m:n*(n-1)=156=13*12}, so {m:n=13}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">{m:n} people can sit round a circular table in 720 ways. Find {m:n}. Type only the number.</p>
+      <p class="qtext">{m:n} people can sit round a circular table in 720 ways. A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Find {m:n}. Type only the number.</p>
       <ol class="ladder"><li>The count is {m:(n-1)! =720}.</li><li>Find the number whose factorial is 720, then add 1.</li></ol>
       <ul class="wrong">
         <li data-if="6">You gave {m:n-1=6}. The factorial is {m:6! =720}, and it is of one fewer than the number of people, so {m:n=7}.</li>
@@ -898,14 +898,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> Seven books stand on a shelf, and two particular books must be next to each other. I glue them into a block, which leaves 6 things, so the answer is {m:6! =720}. What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> Eight books stand on a shelf, and two particular books must be next to each other. I glue them into a block, which leaves 7 things, so the answer is {m:7! =5040}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>She forgot the two books can swap places in the block, so it is {m:6! *2! =1440}</li>
-        <li data-why="Gluing the books is the right idea, and it is the reason there are six things to arrange. A count of seven things would ignore the condition altogether.">She should have used all 7 books, with no block, which gives {m:7! =5040}</li>
-        <li data-why="Dividing would make the count smaller, but the book order inside the block gives more arrangements, so the count has to be multiplied and not divided.">She should have divided by {m:2! =2}, because the two books swap, which gives {m:frac(720, 2)=360}</li>
+        <li data-correct>She forgot the two books can swap places in the block, so it is {m:7! *2! =10080}</li>
+        <li data-why="Gluing the books is the right idea, and it is the reason there are seven things to arrange. A count of eight things would ignore the condition altogether.">She should have used all 8 books, with no block, which gives {m:8! =40320}</li>
+        <li data-why="Dividing would make the count smaller, but the book order inside the block gives more arrangements, so the count has to be multiplied and not divided.">She should have divided by {m:2! =2}, because the two books swap, which gives {m:frac(5040, 2)=2520}</li>
       </ul>
-      <ol class="ladder"><li>The block holds two different books. In how many orders can they stand?</li><li>Multiply the arrangements of the 6 things by the arrangements inside the block.</li></ol>
-      <div class="solution"><p>{m:6! *2! =720*2=1440}.</p></div>
+      <ol class="ladder"><li>The block holds two different books. In how many orders can they stand?</li><li>Multiply the arrangements of the 7 things by the arrangements inside the block.</li></ol>
+      <div class="solution"><p>{m:7! *2! =5040*2=10080}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> To choose a group of 3 from 10 people I multiply {m:10*9*8=720}. What went wrong?</p>
@@ -938,7 +938,7 @@
       <div class="solution"><p>All teams: {m:nCr(7, 3)=35}. Teams of 3 boys: {m:nCr(4, 3)=4}. So {m:35-4=31} teams have at least one girl.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> Five people sit at a round table, so the number of seatings is {m:5! =120}. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> Five people sit at a round table, so the number of seatings is {m:5! =120}. A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. What went wrong?</p>
       <ul class="options">
         <li data-correct>Turning the table gives the same seating, so one person is fixed and the answer is {m:4! =24}</li>
         <li data-why="Every one of the five people is seated. Taking a person away would seat only four people, so the count would be for a different question altogether.">One of the five people should be left out of the count altogether, so the answer is {m:frac(5!, 2)=60}</li>
@@ -1013,14 +1013,14 @@
       <div class="solution"><p>{m:nCr(10, 3)} counts groups of three, where the order does not matter. {m:10*9*8} counts the same people in order.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which statement about {m:nCr(8, 3)} and {m:nCr(8, 5)} is true?</p>
+      <p class="qtext">Which statement about {m:nCr(12, 5)} and {m:nCr(12, 7)} is true?</p>
       <ul class="options">
-        <li data-correct>They are equal, because taking 3 of the 8 means leaving 5 behind</li>
-        <li data-why="The count of ways to choose does not grow just because the number chosen is bigger. Choosing 5 to take is the same as choosing 3 to leave behind.">The second is larger, because 5 items are chosen and not 3 items</li>
-        <li data-why="The two groups have different sizes, but there are the same number of ways to pick them, since each group of 3 is matched with the group of 5 left over.">They are different, because the two groups chosen have different sizes</li>
+        <li data-correct>They are equal, because taking 5 of the 12 means leaving 7 behind</li>
+        <li data-why="The count of ways to choose does not grow just because the number chosen is bigger. Choosing 7 to take is the same as choosing 5 to leave behind.">The second is larger, because 7 items are chosen and not 5 items</li>
+        <li data-why="The two groups have different sizes, but there are the same number of ways to pick them, since each group of 5 is matched with the group of 7 left over.">They are different, because the two groups chosen have different sizes</li>
       </ul>
-      <ol class="ladder"><li>Choose 3 of the 8 people. How many people are not chosen?</li><li>Compare with choosing 5 people to take.</li></ol>
-      <div class="solution"><p>{m:nCr(8, 3)=nCr(8, 5)=56}.</p></div>
+      <ol class="ladder"><li>Choose 5 of the 12 people. How many people are not chosen?</li><li>Compare with choosing 7 people to take.</li></ol>
+      <div class="solution"><p>{m:nCr(12, 5)=nCr(12, 7)=792}.</p></div>
     </div>
   </div>
 </section>
@@ -1116,46 +1116,46 @@
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
-    <p>Four men and four women sit at a round table.</p>
-    <div class="q" data-answers="5040" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Find the number of different seatings, where a seating is the same as another if one is a turn of the other. Type only the number.</p>
-      <ol class="ladder"><li>Fix one person to remove the turns of the table.</li><li>Arrange the other 7 people in order round the table.</li></ol>
+    <p>Seven people sit at a round table. A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating.</p>
+    <div class="q" data-answers="720" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the number of different seatings. Type only the number.</p>
+      <ol class="ladder"><li>Fix one person to remove the turns of the table.</li><li>Arrange the other 6 people in order round the table.</li></ol>
       <ul class="wrong">
-        <li data-if="40320">You gave {m:8! =40320}, which counts each seating 8 times, once for each turn. Divide by 8: {m:7! =5040}.</li>
+        <li data-if="5040">You gave {m:7! =5040}, which counts each seating 7 times, once for each turn. Divide by 7: {m:6! =720}.</li>
       </ul>
       <div class="solution">
-        <p>{m:(8-1)! =7! =5040}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:(8-1)!}</li><li><b>A1</b> for 5040</li></ul>
+        <p>{m:(7-1)! =6! =720}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(7-1)!}</li><li><b>A1</b> for 720</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="1440" data-mode="value" data-marks="3">
+    <div class="q" data-answers="240" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Find the number of seatings in which two particular people, Jo and Kim, sit next to each other. Type only the number.</p>
-      <ol class="ladder"><li>Glue Jo and Kim into one block, so there are 7 things round the table.</li><li>Arrange 7 things round a table, then arrange the two people inside the block.</li></ol>
+      <ol class="ladder"><li>Glue Jo and Kim into one block, so there are 6 things round the table.</li><li>Arrange 6 things round a table, then arrange the two people inside the block.</li></ol>
       <ul class="wrong">
-        <li data-if="720">You did not allow for Jo and Kim swapping inside the block: {m:6! =720}. Multiply by {m:2! =2}: {m:1440}.</li>
+        <li data-if="120">You did not allow for Jo and Kim swapping inside the block: {m:5! =120}. Multiply by {m:2! =2}: {m:240}.</li>
       </ul>
       <div class="solution">
-        <p>7 things round a table: {m:6! =720}. Jo and Kim can swap: {m:720*2=1440}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the block, giving {m:(7-1)! =6!} seatings</li><li><b>M1</b> for multiplying by {m:2!}</li><li><b>A1</b> for 1440</li></ul>
+        <p>6 things round a table: {m:5! =120}. Jo and Kim can swap: {m:120*2=240}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the block, giving {m:(6-1)! =5!} seatings</li><li><b>M1</b> for multiplying by {m:2!}</li><li><b>A1</b> for 240</li></ul>
       </div>
     </div>
     <div class="q" data-answers="144" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Find the number of seatings in which men and women sit in alternate seats. Type only the number.</p>
-      <ol class="ladder"><li>Seat the 4 men round the table first, so that the turns are removed.</li><li>The 4 women then go in the 4 gaps between the men, in any order.</li></ol>
+      <p class="qtext"><b>(c)</b> [3 marks] Find the number of seatings in which Jo, Kim and Lee sit together, in any order. Type only the number.</p>
+      <ol class="ladder"><li>Glue the three into one block. With the other 4 people that makes 5 things round the table.</li><li>The three people can be ordered inside the block in {m:3!} ways.</li></ol>
       <ul class="wrong">
-        <li data-if="576">You did not remove the turns of the table when you seated the men: {m:4! *4! =576}. Seat the men round the table in {m:3! =6} ways: {m:6*24=144}.</li>
+        <li data-if="24">You did not arrange the three inside the block: {m:4! =24}. Multiply by {m:3! =6}: {m:24*6=144}.</li>
       </ul>
       <div class="solution">
-        <p>The men round the table: {m:(4-1)! =6}. The women in the 4 gaps: {m:4! =24}. Total {m:6*24=144}.</p>
-        <ul class="markscheme"><li><b>M1</b> for seating the men round the table in {m:(4-1)! =6} ways</li><li><b>M1</b> for the women in the gaps in {m:4! =24} ways</li><li><b>A1</b> for 144</li></ul>
+        <p>5 things round a table: {m:(5-1)! =24}. The three inside the block: {m:3! =6}. Total {m:24*6=144}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the block, giving {m:(5-1)! =24} seatings</li><li><b>M1</b> for multiplying by {m:3! =6}</li><li><b>A1</b> for 144</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Show that the number of seatings in which Jo and Kim are not next to each other is 3600. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Take the seatings with the two together away from all the seatings.</li><li>You found both numbers in parts (a) and (b).</li></ol>
+      <p class="qtext"><b>(d)</b> [2 marks] Show that the number of seatings in which Jo, Kim and Lee do not all sit together is 576. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take the seatings with the three together away from all the seatings.</li><li>You found both numbers in parts (a) and (c).</li></ol>
       <div class="solution">
-        <p>{m:5040-1440=3600}.</p>
-        <ul class="markscheme"><li><b>M1</b> for subtracting the 1440 seatings with the two together from 5040</li><li><b>A1</b> for {m:5040-1440=3600}</li></ul>
+        <p>{m:720-144=576}.</p>
+        <ul class="markscheme"><li><b>M1</b> for subtracting the 144 seatings with the three together from 720</li><li><b>A1</b> for {m:720-144=576}</li></ul>
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
@@ -1194,7 +1194,7 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Show that the number of ways of sharing the biscuits so that no child gets more than 4 is 68. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(d)</b> [3 marks] Show that the number of ways of sharing the biscuits so that no child gets more than 4 is 68. (A child may get none.) Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Subtract the sharings in which a child gets 5 or more.</li><li>Two children can each get exactly 5, so those sharings have been counted twice.</li></ol>
       <div class="solution">
         <p>For each of the 4 children, the number of sharings with that child getting at least 5 is 56. The sum {m:4*56=224} counts a sharing in which two children get 5 each twice. There are {m:nCr(4, 2)=6} such sharings, one for each pair of children. So the number with some child getting 5 or more is {m:224-6=218}, and {m:286-218=68}.</p>
@@ -1251,7 +1251,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why you multiply.</b> If the first step has a number of ways and, for every one of them, the second step has the same number of ways, there are that many groups of ways to the second step, one group for each first step. This is why every count in this topic is a product, and why a count that follows from steps never needs the steps listed.</li>
+      <li><b>Why you multiply.</b> If the first step can be done in a ways and, whichever way it is done, the second step can be done in b ways, there are a groups of b ways, so a*b in all. This is why every count in this topic is a product, and why a count that follows from steps never needs the steps listed.</li>
       <li><b>Why you divide for repeats and for order.</b> A count of ordered lists treats lists that differ only by swapping equal things as different. If every group is counted the same number of times, dividing by that number gives the count of groups. That is the whole reason for {m:r!} in {m:nCr(n, r)}, and for {m:2!} when a letter is repeated twice.</li>
       <li><b>Why subtracting works for &ldquo;at least one&rdquo; and &ldquo;not together&rdquo;.</b> Every arrangement either has the property or has not, and never both. So the count with the property is the total less the count without it, and the count you subtract is usually a single, simple case.</li>
       <li><b>Why a round table has {m:(n-1)!} seatings.</b> A row of {m:n} labelled seats has {m:n!} arrangements, but a circle has no first seat. Each seating shows up {m:n} times, once for each turn, so the count is {m:n} times too large.</li>

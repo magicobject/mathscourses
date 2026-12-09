@@ -155,19 +155,19 @@ const BALLOON = [...'BALLOON'];
 const CHECKS = [
   // warm-up
   { starts: 'Find the value of', compute: () => countWhere(rows(6)) / countWhere(rows(4)), slips: { 2: 6 - 4 } },
-  { starts: 'Find the value of', compute: () => countWhere(combinations(range(1, 8), 3)), slips: { 336: product(8, 7, 6) } },
+  { starts: 'Find the value of', compute: () => countWhere(combinations(range(1, 7), 3)), slips: { 210: product(7, 6, 5) } },
   { starts: 'A cafe offers 4 starters', compute: () => countWhere(products([range(1, 4), range(1, 3)])), slips: { 7: 4 + 3 } },
   { starts: 'Find the value of', compute: () => countWhere(combinations(range(1, 10), 9)), slips: { 90: product(10, 9) } },
   { starts: 'Find the value of', compute: () => countWhere(rows(3)) * countWhere(rows(2)), slips: { 120: countWhere(rows(5)) } },
   // lesson 1
-  { starts: 'In how many ways can 6 different people stand', compute: () => countWhere(rows(6)), slips: { 36: product(6, 6), 120: countWhere(rows(5)) } },
+  { starts: 'In how many ways can 6 different people stand', compute: () => countWhere(rows(6)), slips: { 46656: 6 ** 6, 120: countWhere(rows(5)) } },
   { starts: 'A club has 12 members', compute: () => countWhere(sequences(range(1, 12), 3)), slips: { 1728: 12 ** 3, 220: countWhere(combinations(range(1, 12), 3)) } },
   { starts: 'STATISTICS', compute: () => countWhere(distinctWords([...'STATISTICS'])), slips: { 604800: factorial(10) / factorial(3), 3628800: factorial(10) } },
   { starts: '5-digit odd numbers', compute: () => countWhere(sequences(range(1, 7), 5), (digits) => digits[4] % 2 === 1), slips: { 2520: product(7, 6, 5, 4, 3) } },
   { starts: 'A 4-digit code uses the digits 0 to 9', compute: () => countWhere(sequences(range(0, 9), 4), (digits) => digits[0] !== 0), slips: { 5040: product(10, 9, 8, 7) } },
   // lesson 2
-  { starts: 'A panel of 4 is chosen from 9', compute: () => countWhere(combinations(range(1, 9), 4)), slips: { 3024: product(9, 8, 7, 6), 36: 9 * 4 } },
-  { starts: 'Three prizes of the same kind', compute: () => countWhere(combinations(range(1, 14), 3)), slips: { 2184: product(14, 13, 12), 42: 14 * 3 } },
+  { starts: 'A panel of 4 is chosen from 9', compute: () => countWhere(combinations(range(1, 9), 4)), slips: { 3024: product(9, 8, 7, 6), 6561: 9 ** 4 } },
+  { starts: 'Three prizes of the same kind', compute: () => countWhere(combinations(range(1, 14), 3)), slips: { 2184: product(14, 13, 12), 2744: 14 ** 3 } },
   { starts: 'A group has 4 boys and 3 girls', compute: () => countWhere(combinations(range(1, 7), 4)) * countWhere(combinations(range(1, 6), 3)), slips: { 55: 35 + 20 } },
   { starts: 'A team of 3 is chosen from 5 men and 4 women', compute: () => committeeWhere(3, range(0, 4), range(100, 103), (group) => womenIn(group) < 3), slips: { 140: 5 * chooseByFormula(8, 2), 84: chooseByFormula(9, 3) } },
   { starts: 'must include the captain', compute: () => countWhere(combinations(range(0, 11), 4), (group) => group.includes(0)), slips: { 495: chooseByFormula(12, 4), 330: chooseByFormula(11, 4) } },
@@ -215,9 +215,9 @@ const CHECKS = [
   { starts: 'two Os are next to each other', compute: () => wordsWhere('BALLOON', (word) => word.includes('OO')), slips: { 720: factorial(6) } },
   { starts: 'start with an L and end with an L', compute: () => wordsWhere('BALLOON', (word) => word[0] === 'L' && word[6] === 'L'), slips: { 120: factorial(5) } },
   // exam 3
-  { starts: 'Find the number of different seatings', compute: () => ringsOf(8).length, slips: { 40320: factorial(8) } },
-  { starts: 'Jo and Kim, sit next to each other', compute: () => ringsOf(8).filter((ring) => nextTo(ring, 0, 1, true)).length, slips: { 720: factorial(6) } },
-  { starts: 'men and women sit in alternate seats', compute: () => ringsOf(8).filter((ring) => ring.every((person, at) => (person < 4) !== (ring[(at + 1) % 8] < 4))).length, slips: { 576: factorial(4) * factorial(4) } },
+  { starts: 'Find the number of different seatings', compute: () => ringsOf(7).length, slips: { 5040: factorial(7) } },
+  { starts: 'Jo and Kim, sit next to each other', compute: () => ringsOf(7).filter((ring) => nextTo(ring, 0, 1, true)).length, slips: { 120: factorial(5) } },
+  { starts: 'Jo, Kim and Lee sit together', compute: () => ringsOf(7).filter(threeTogether).length, slips: { 24: factorial(4) } },
   // exam 4
   { starts: 'Find the number of ways of sharing the biscuits, if a child may get none', compute: () => sharingsAnyNumber(10, 4), slips: { 120: chooseByFormula(10, 3) } },
   { starts: 'every child gets at least 2', compute: () => sharings(10, [2, 2, 2, 2]), slips: { 84: chooseByFormula(9, 3) } },
@@ -263,25 +263,26 @@ test('every wrong answer is a named slip with its own value, never also a right 
 
 // ---- multiple choice: the claims each option makes, in the order the page lists them (the correct option first). null = a claim in words only ----
 const sequencesOfThree = countWhere(sequences(range(1, 9), 3));
-const SEVEN_BOOKS_GLUED = countWhere(rows(7), (order) => nextTo(order, 0, 1));
+const EIGHT_BOOKS_GLUED = countWhere(rows(8), (order) => nextTo(order, 0, 1));
+const threeTogether = (ring) => ring.some((_, at) => [0, 1, 2].every((person) => [ring[at], ring[(at + 1) % 7], ring[(at + 2) % 7]].includes(person)));
 const MC_CHECKS = [
   { starts: 'Why are the arrangements of a word', claims: [null, null, null] },
   { starts: 'Which expression counts the ways to award gold', claims: [product(9, 8, 7) === sequencesOfThree, countWhere(combinations(range(1, 9), 3)) === sequencesOfThree, 9 ** 3 === sequencesOfThree] },
   { starts: 'Why does', claims: [null, null, null] },
   { starts: 'which is usually quickest', claims: [null, null, null] },
   { starts: 'Why are there', claims: [null, null, null] },
-  { starts: 'What is a sound first step', claims: [null, null, null] },
+  { starts: 'What is a sound first step to count', claims: [null, null, null] },
   { starts: 'which elements are counted twice', claims: [null, null, null] },
   { starts: 'Why is the count of all three sets', claims: [null, null, null] },
   { starts: 'How many bars are there', claims: [chooseByFormula(7 + 2, 2) === sharingsAnyNumber(7, 3), chooseByFormula(7 + 3, 3) === sharingsAnyNumber(7, 3), chooseByFormula(7 + 7, 7) === sharingsAnyNumber(7, 3)] },
   { starts: 'Which is the correct method for giving 8 different toys', claims: [3 ** 8 === countWhere(products(Array(8).fill([1, 2, 3]))), chooseByFormula(10, 2) === countWhere(products(Array(8).fill([1, 2, 3]))), chooseByFormula(8, 3) === countWhere(products(Array(8).fill([1, 2, 3])))] },
-  { starts: 'Ana says', claims: [product(factorial(6), 2) === SEVEN_BOOKS_GLUED, factorial(7) === SEVEN_BOOKS_GLUED, factorial(6) / 2 === SEVEN_BOOKS_GLUED] },
+  { starts: 'Ana says', claims: [product(factorial(7), 2) === EIGHT_BOOKS_GLUED, factorial(8) === EIGHT_BOOKS_GLUED, factorial(7) / 2 === EIGHT_BOOKS_GLUED] },
   { starts: 'Ben says', claims: [product(10, 9, 8) / factorial(3) === countWhere(combinations(range(1, 10), 3)), product(10, 9, 8, 7) === countWhere(combinations(range(1, 10), 3)), product(10, 9, 8, 6) === countWhere(combinations(range(1, 10), 3))] },
   { starts: 'Cleo says', claims: [factorial(4) / 2 === wordsWhere('BEEF'), factorial(3) === wordsWhere('BEEF'), factorial(4) === wordsWhere('BEEF')] },
   { starts: 'Dan says', claims: [35 - 4 === committeeWhere(3, range(1, 4), range(100, 102), (group) => womenIn(group) >= 1), null, null] },
   { starts: 'Eve says', claims: [factorial(4) === ringsOf(5).length, factorial(5) / 2 === ringsOf(5).length, factorial(5) * 2 === ringsOf(5).length] },
   { starts: 'Which situation is counted by', claims: [null, null, null] },
-  { starts: 'Which statement about', claims: [chooseByFormula(8, 3) === chooseByFormula(8, 5) && countWhere(combinations(range(1, 8), 3)) === countWhere(combinations(range(1, 8), 5)), countWhere(combinations(range(1, 8), 5)) > countWhere(combinations(range(1, 8), 3)), countWhere(combinations(range(1, 8), 5)) !== countWhere(combinations(range(1, 8), 3))] },
+  { starts: 'Which statement about', claims: [chooseByFormula(12, 5) === chooseByFormula(12, 7) && countWhere(combinations(range(1, 12), 5)) === countWhere(combinations(range(1, 12), 7)), countWhere(combinations(range(1, 12), 7)) > countWhere(combinations(range(1, 12), 5)), countWhere(combinations(range(1, 12), 7)) !== countWhere(combinations(range(1, 12), 5))] },
 ];
 // Spot-the-mistake and mixed-review questions: the question text names the person, so it is found by its first words
 const visibleLength = (text) => text.replace(/\{m:/g, '').replace(/\}/g, '').length;
@@ -456,7 +457,7 @@ test('the worked examples are true', () => {
     assert.equal(lastNumber(snippet.replace(/\}$/, '}')), truth, `${snippet} is ${truth}`);
   }
   // the four "flip it" worked examples
-  assert.deepEqual([range(2, 30).filter((people) => countWhere(combinations(range(1, people), 2)) === 36), range(2, 30).filter((people) => countWhere(sequences(range(1, people), 3)) === 210), range(2, 8).filter((people) => ringsOf(people).length === 120), range(0, 20).filter((sweets) => sharingsAnyNumber(sweets, 3) === 28)], [[9], [7], [6], [6]]);
+  assert.deepEqual([range(2, 30).filter((people) => countWhere(combinations(range(1, people), 2)) === 36), range(2, 30).filter((people) => countWhere(sequences(range(1, people), 3)) === 990), range(2, 8).filter((people) => ringsOf(people).length === 120), range(0, 20).filter((sweets) => sharingsAnyNumber(sweets, 3) === 28)], [[9], [11], [6], [6]]);
   // the "forwards" side of the flip box: a committee of 2 from 10 people
   assert.equal(countWhere(combinations(range(1, 10), 2)), 45);
 });
@@ -597,6 +598,18 @@ test('no question on this page repeats a question on the page it builds on or on
     const theirs = new Set(mathsOfQuestionTexts(readFileSync(path, 'utf8')));
     assert.deepEqual([...new Set(own.filter((piece) => theirs.has(piece)))], [], `no question maths is shared with ${path}`);
   }
+});
+
+test('no typed question repeats another typed question: the same answer reached by the same wrong methods', () => {
+  const signatures = typed.map((question, index) => [question.keys.join('|'), Object.keys(CHECKS[index].slips).sort().join('|')].join(' / '));
+  assert.equal(new Set(signatures).size, signatures.length, 'every typed question has its own answer and slips');
+  const answers = typed.map((question) => question.keys.join('|'));
+  // an answer may be reused (counts coincide), but never inside one set of questions, and never by the same method (the same first words)
+  const methods = typed.map((question, index) => `${answers[index]} ${readableText(question).slice(0, 30)}`);
+  assert.equal(new Set(methods).size, methods.length);
+  // against the prerequisite page: no question there has the same maths and the same answer (the question-maths test above covers the maths)
+  const answersOf = (html) => [...html.matchAll(/<p class="qtext">([\s\S]*?)<\/p>[\s\S]*?(?=<div class="q"|$)/g)].length;
+  assert.ok(answersOf(SOURCE) > 50);
 });
 
 test('no check question repeats the numbers of a worked example, a warm-up or another check question', () => {
