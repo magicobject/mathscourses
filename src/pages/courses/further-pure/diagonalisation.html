@@ -18,7 +18,7 @@
     <div class="key"><p>This page builds on two topics: <a href="eigenvalues-eigenvectors.html">Eigenvalues and eigenvectors</a> (finding the eigenvalues from {m:det(M-lambda I)=0} and an eigenvector for each) and <a href="induction.html">Proof by induction</a> (a base case, an assumption for {m:n=k}, and a step to {m:n=k+1}). You also need to multiply two matrices and to find the inverse of a 2 by 2 matrix. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-diagonalising-means">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> This is an extension topic. Some Further Maths specifications make it compulsory, and others offer it as an option or an extra, and boards differ over how much of the later material (the 3 by 3 case, the Cayley-Hamilton equation and symmetric matrices) they ask for, so check your own specification. The method for diagonalising a matrix and using it for a power is the same in every case.</p>
-    <p><b>Names.</b> This page writes {m:M} for the square matrix, {m:lambda} for an eigenvalue (with {m:lambda_1} and {m:lambda_2} when there are two), {m:v} for an eigenvector (with {m:v_1} and {m:v_2}), {m:U} for the matrix whose columns are eigenvectors, {m:D} for the diagonal matrix of eigenvalues and {m:I} for the identity matrix. The letter {m:n} is a power, {m:k} is the step in an induction proof and {m:t} is an unknown number in a matrix. Later it uses {m:R} for a square root of a matrix, {m:S} for a symmetric matrix, {m:c} and {m:d} for numbers that multiply {m:M} and {m:I}, and {m:U^T} for the transpose of {m:U} (its rows and columns swapped). {m:det M} is the determinant of {m:M}, and the <b>trace</b> is the sum of the entries on its main diagonal.</p>
+    <p><b>Names.</b> This page writes {m:M} for the square matrix, {m:lambda} for an eigenvalue (with {m:lambda_1} and {m:lambda_2} when there are two), {m:v} for an eigenvector (with {m:v_1} and {m:v_2}), {m:U} for the matrix whose columns are eigenvectors, {m:D} for the diagonal matrix of eigenvalues and {m:I} for the identity matrix. The letter {m:n} is a power, {m:k} is the step in an induction proof and {m:t} is an unknown number in a matrix. Later it uses {m:R} for a square root of a matrix, {m:S} for a symmetric matrix, {m:a}, {m:b}, {m:c} and {m:d} for numbers that multiply {m:M} and {m:I}, {m:p_0} for a starting point that is moved again and again (with {m:p_1}, {m:p_2} and so on for the points after each step), and {m:U^T} for the transpose of {m:U} (its rows and columns swapped). {m:det M} is the determinant of {m:M}, and the <b>trace</b> is the sum of the entries on its main diagonal.</p>
     <p><b>Calculator or by hand?</b> Every question here is by hand: the point of the topic is the method, and an exam question needs your working. Use a calculator afterwards to check a product or a power.</p></div>
   </div>
 </section>
@@ -31,7 +31,7 @@
       <ul>
         <li>Type a negative number like <span class="typed">-3</span>, with the minus sign first, and a fraction like <span class="typed">3/4</span>.</li>
         <li>When a question asks for two values, type them with the word or between, like <span class="typed">-4 or 7</span>. Either order is fine.</li>
-        <li>When a question asks for a matrix, it gives you a grid with one box for each entry. Fill in the boxes row by row, and type any fraction like <span class="typed">1/2</span>. The questions are set so that there is only one right answer, such as eigenvectors with a given entry equal to 1.</li>
+        <li>When a question asks for a matrix, it gives you a grid with one box for each entry. Fill in the boxes row by row, and type any fraction like <span class="typed">1/2</span>. In a grid, write fractions in their simplest form, not as decimals. The questions are set so that there is only one right answer, such as eigenvectors with a given entry equal to 1.</li>
         <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
       </ul>
     </div>
@@ -150,7 +150,7 @@
       <p>Can {m:M=mat(4, 1; 0, 4)} be diagonalised?</p>
       <ol class="steps">
         <li>The matrix is triangular, so the eigenvalue is {m:4}, repeated.</li>
-        <li>{m:M-4I=mat(0, 1; 0, 0)}, so the equation is {m:y=0} and {m:x} is free. The only eigenvector direction is {m:col(1, 0)}.</li>
+        <li>{m:M-4I} has first row {m:(0, 1)} and second row {m:(0, 0)}, so the equation is {m:y=0} and {m:x} is free. The only eigenvector direction is {m:col(1, 0)}.</li>
         <li>Any matrix {m:U} with two eigenvectors for columns would have both columns along the x-axis, so {m:det U=0} and {m:U} would have no inverse. So {m:M} cannot be diagonalised. It is a shear.</li>
       </ol>
     </div>
@@ -271,7 +271,7 @@
       <ol class="steps">
         <li>{m:D^n=mat(3^n, 0; 0, 5^n)}, and {m:U D^n=mat(1, 1; 2, 1) mat(3^n, 0; 0, 5^n)=mat(3^n, 5^n; 2*3^n, 5^n)}.</li>
         <li>Multiply by {m:U^-1=mat(-1, 1; 2, -1)}. The top-left entry is {m:-3^n+2*5^n}, the top-right is {m:3^n-5^n}, the bottom-left is {m:-2*3^n+2*5^n} and the bottom-right is {m:2*3^n-5^n}.</li>
-        <li>Each eigenvalue brings one matrix: {m:M^n=5^n mat(2, -1; 2, -1)+3^n mat(-1, 1; -2, 2)}. Its top-left entry is {m:2*5^n-3^n}.</li>
+        <li>Each eigenvalue brings one matrix: {m:M^n=3^n mat(-1, 1; -2, 2)-5^n mat(-2, 1; -2, 1)}. Its top-left entry is {m:2*5^n-3^n}.</li>
         <li>Check: {m:n=1} gives {m:mat(10-3, 3-5; 10-6, 6-5)=mat(7, -2; 4, 1)}, which is {m:M}, and {m:n=2} gives {m:mat(50-9, 9-25; 50-18, 18-25)=mat(41, -16; 32, -7)}, which is {m:M^2}.</li>
       </ol>
     </div>
@@ -280,7 +280,7 @@
       <p>Find {m:M^4} for the same {m:M}.</p>
       <ol class="steps">
         <li>{m:5^4=625} and {m:3^4=81}.</li>
-        <li>{m:M^4=625 mat(2, -1; 2, -1)+81 mat(-1, 1; -2, 2)}, so the top-left entry is {m:2*625-81=1169}, the top-right is {m:-625+81=-544}, the bottom-left is {m:2*625-2*81=1088} and the bottom-right is {m:-625+2*81=-463}.</li>
+        <li>{m:M^4=81 mat(-1, 1; -2, 2)-625 mat(-2, 1; -2, 1)}, so the top-left entry is {m:2*625-81=1169}, the top-right is {m:-625+81=-544}, the bottom-left is {m:2*625-2*81=1088} and the bottom-right is {m:-625+2*81=-463}.</li>
         <li>Check by squaring {m:M^2}: {m:mat(41, -16; 32, -7) mat(41, -16; 32, -7)=mat(1169, -544; 1088, -463)}. For example the top-left entry is {m:41*41-16*32=1169}.</li>
       </ol>
     </div>
@@ -298,9 +298,9 @@
       <h3>Worked example: which eigenvalue wins for large n</h3>
       <p>For {m:M=mat(7, -2; 4, 1)}, show how {m:M^n} behaves when {m:n} is large.</p>
       <ol class="steps">
-        <li>Collect the two powers: {m:M^n=5^n mat(2, -1; 2, -1)+3^n mat(-1, 1; -2, 2)}. Check with {m:n=1}: {m:5 mat(2, -1; 2, -1)+3 mat(-1, 1; -2, 2)=mat(10-3, -5+3; 10-6, -5+6)=mat(7, -2; 4, 1)}.</li>
+        <li>Collect the two powers: {m:M^n=3^n mat(-1, 1; -2, 2)-5^n mat(-2, 1; -2, 1)}. Check with {m:n=1}: {m:3 mat(-1, 1; -2, 2)-5 mat(-2, 1; -2, 1)=mat(-3+10, 3-5; -6+10, 6-5)=mat(7, -2; 4, 1)}.</li>
         <li>{m:5^n} grows faster than {m:3^n}. For {m:n=10}, {m:3^10=59049} is less than 1% of {m:5^10=9765625}.</li>
-        <li>So for large {m:n}, {m:M^n} is very close to {m:5^n mat(2, -1; 2, -1)}: every column is almost a multiple of {m:col(2, 2)}, which is along the eigenvector {m:col(1, 1)} of the larger eigenvalue.</li>
+        <li>So for large {m:n}, {m:M^n} is very close to {m:-5^n mat(-2, 1; -2, 1)}: every column is almost a multiple of {m:col(2, 2)}, which is along the eigenvector {m:col(1, 1)} of the larger eigenvalue.</li>
       </ol>
     </div>
     <div class="worked">
@@ -424,23 +424,23 @@
     </div>
     <div class="worked">
       <h3>Worked example: proving the diagonalisation formula</h3>
-      <p>For {m:M=mat(7, -2; 4, 1)}, prove by induction that {m:M^n=5^n mat(2, -1; 2, -1)+3^n mat(-1, 1; -2, 2)}.</p>
+      <p>For {m:M=mat(7, -2; 4, 1)}, prove by induction that {m:M^n=3^n mat(-1, 1; -2, 2)-5^n mat(-2, 1; -2, 1)}.</p>
       <ol class="steps">
-        <li>Base case: {m:n=1} gives {m:5 mat(2, -1; 2, -1)+3 mat(-1, 1; -2, 2)=mat(7, -2; 4, 1)}, which is {m:M}.</li>
-        <li>Assume the formula for {m:n=k}: {m:M^k=5^k mat(2, -1; 2, -1)+3^k mat(-1, 1; -2, 2)}.</li>
-        <li>Then {m:M^(k+1)=M^k M=5^k mat(2, -1; 2, -1) M+3^k mat(-1, 1; -2, 2) M}.</li>
-        <li>Multiplying out, {m:mat(2, -1; 2, -1) mat(7, -2; 4, 1)=mat(10, -5; 10, -5)=5 mat(2, -1; 2, -1)} and {m:mat(-1, 1; -2, 2) mat(7, -2; 4, 1)=mat(-3, 3; -6, 6)=3 mat(-1, 1; -2, 2)}.</li>
-        <li>So {m:M^(k+1)=5^(k+1) mat(2, -1; 2, -1)+3^(k+1) mat(-1, 1; -2, 2)}, which is the formula with {m:n=k+1}. With the base case, the formula is true for every positive whole number {m:n}.</li>
+        <li>Base case: {m:n=1} gives {m:3 mat(-1, 1; -2, 2)-5 mat(-2, 1; -2, 1)=mat(7, -2; 4, 1)}, which is {m:M}.</li>
+        <li>Assume the formula for {m:n=k}: {m:M^k=3^k mat(-1, 1; -2, 2)-5^k mat(-2, 1; -2, 1)}.</li>
+        <li>Then {m:M^(k+1)=M^k M=3^k mat(-1, 1; -2, 2) M-5^k mat(-2, 1; -2, 1) M}.</li>
+        <li>Multiplying out, {m:mat(-1, 1; -2, 2) mat(7, -2; 4, 1)=mat(-3, 3; -6, 6)=3 mat(-1, 1; -2, 2)} and {m:mat(-2, 1; -2, 1) mat(7, -2; 4, 1)=mat(-10, 5; -10, 5)=5 mat(-2, 1; -2, 1)}.</li>
+        <li>So {m:M^(k+1)=3^(k+1) mat(-1, 1; -2, 2)-5^(k+1) mat(-2, 1; -2, 1)}, which is the formula with {m:n=k+1}. With the base case, the formula is true for every positive whole number {m:n}.</li>
       </ol>
     </div>
     <div class="worked">
       <h3>Worked example: a matrix that cannot be diagonalised</h3>
-      <p>Prove that {m:mat(3, 1; 0, 3)^n=mat(3^n, n*3^(n-1); 0, 3^n)}.</p>
+      <p>Prove that {m:mat(5, 1; 0, 5)^n=mat(5^n, n*5^(n-1); 0, 5^n)}.</p>
       <ol class="steps">
-        <li>The pattern: {m:mat(3, 1; 0, 3) mat(3, 1; 0, 3)=mat(9, 6; 0, 9)} and {m:mat(9, 6; 0, 9) mat(3, 1; 0, 3)=mat(27, 27; 0, 27)}. The top-right entries {m:1}, {m:6}, {m:27} are {m:1*3^0}, {m:2*3^1}, {m:3*3^2}.</li>
-        <li>Base case: {m:n=1} gives {m:mat(3^1, 1*3^0; 0, 3^1)=mat(3, 1; 0, 3)}, which is {m:M}.</li>
-        <li>Assume {m:M^k=mat(3^k, k*3^(k-1); 0, 3^k)}.</li>
-        <li>{m:M^k M} is {m:mat(3^k, k*3^(k-1); 0, 3^k) mat(3, 1; 0, 3)}, which is {m:mat(3^(k+1), 3^k+k*3^k; 0, 3^(k+1))}. The top-right entry is {m:3^k+k*3^k=(k+1)*3^k}, which is the formula with {m:n=k+1}.</li>
+        <li>The pattern: {m:mat(5, 1; 0, 5) mat(5, 1; 0, 5)=mat(25, 10; 0, 25)} and {m:mat(25, 10; 0, 25) mat(5, 1; 0, 5)=mat(125, 75; 0, 125)}. The top-right entries {m:1}, {m:10}, {m:75} are {m:1*5^0}, {m:2*5^1}, {m:3*5^2}.</li>
+        <li>Base case: {m:n=1} gives {m:mat(5^1, 1*5^0; 0, 5^1)=mat(5, 1; 0, 5)}, which is {m:M}.</li>
+        <li>Assume {m:M^k=mat(5^k, k*5^(k-1); 0, 5^k)}.</li>
+        <li>{m:M^k M} is {m:mat(5^k, k*5^(k-1); 0, 5^k) mat(5, 1; 0, 5)}, which is {m:mat(5^(k+1), 5^k+k*5^k; 0, 5^(k+1))}. The top-right entry is {m:5^k+k*5^k=(k+1)*5^k}, which is the formula with {m:n=k+1}.</li>
         <li>So it is true for every positive whole number {m:n}, even though this {m:M} has no diagonalisation.</li>
       </ol>
     </div>
@@ -635,7 +635,7 @@
       <ul class="wrong">
         <li data-if="0">You gave 0. With {m:t=0} the eigenvalues are {m:2} and {m:0}, which are different, so the matrix can be diagonalised. It fails only when the eigenvalues are equal, so {m:t=2}, and then there is just one direction.</li>
       </ul>
-      <div class="solution"><p>If {m:t} is not {m:2}, the two eigenvalues are different and the matrix can be diagonalised. If {m:t=2}, then {m:mat(2, 1; 0, 2)-2I=mat(0, 1; 0, 0)} gives only one direction, so it cannot. The value is {m:2}.</p></div>
+      <div class="solution"><p>If {m:t} is not {m:2}, the two eigenvalues are different and the matrix can be diagonalised. If {m:t=2}, then {m:mat(2, 1; 0, 2)-2I} has first row {m:(0, 1)} and second row {m:(0, 0)}, which gives only one direction, so it cannot. The value is {m:2}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">{m:M=mat(0, 1, 1; 1, 0, 1; 1, 1, 0)=U D U^-1}, with {m:U=mat(1, 1, 0; 1, -1, 1; 1, 0, -1)}, {m:D=mat(2, 0, 0; 0, -1, 0; 0, 0, -1)} and {m:U^-1=frac(1, 3) mat(1, 1, 1; 2, -1, -1; 1, 1, -2)}. Find the top-left entry of {m:M^4}. Type only the number.</p>
@@ -643,7 +643,7 @@
       <ul class="wrong">
         <li data-if="18">You forgot the factor {m:frac(1, 3)} in {m:U^-1}. The sum {m:16*1+1*2+0*1=18} must be divided by 3: {m:frac(18, 3)=6}.</li>
       </ul>
-      <div class="solution"><p>The top row of {m:U D^4} is {m:(16, 1, 0)}, so the top-left entry is {m:frac(1, 3)(16*1+1*2+0*1)=frac(18, 3)=6}. Check: {m:M^2=mat(2, 1, 1; 1, 2, 1; 1, 1, 2)} and its top row times its first column is {m:2*2+1*1+1*1=6}.</p></div>
+      <div class="solution"><p>The top row of {m:U D^4} is {m:(16, 1, 0)}, so the top-left entry is {m:frac(1, 3)(16*1+1*2+0*1)=frac(18, 3)=6}. Check: the top-left entry of {m:M^4} is the top row of {m:M^2} times the first column of {m:M^2}, and that sum is {m:2*2+1*1+1*1=6}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these matrices cannot be diagonalised?</p>
@@ -699,7 +699,7 @@
       </ol>
     </div>
     <div class="key">
-      <p><b>Key idea (Cayley-Hamilton):</b> every square matrix satisfies its own characteristic equation. For a 2 by 2 matrix with trace {m:tr} and determinant {m:det M}, the characteristic equation is {m:lambda^2-(trace) lambda+det M=0}, so</p>
+      <p><b>Key idea (Cayley-Hamilton):</b> every square matrix satisfies its own characteristic equation. For a 2 by 2 matrix with a trace and determinant {m:det M}, the characteristic equation is {m:lambda^2-(trace) lambda+det M=0}, so</p>
       <p>{m:M^2-(trace) M+(det M) I=0},</p>
       <p>where the {m:0} on the right is the zero matrix. This lets you write {m:M^2}, {m:M^3} and {m:M^-1} using only {m:M} and {m:I}.</p>
     </div>
@@ -736,12 +736,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Use Cayley-Hamilton to find {m:M^-1} for {m:M=mat(4, 2; 1, 3)}.</p>
+      <p>Use Cayley-Hamilton to find {m:M^-1} for {m:M=mat(5, 1; 2, 4)}.</p>
       <ol class="steps">
-        <li>The trace is {m:4+3=}<span class="blank" data-answers="7">___</span> and the determinant is {m:4*3-2*1=}<span class="blank" data-answers="10">___</span>, so {m:M^2-7M+10I=0}.</li>
-        <li>So {m:M(7I-M)=10I} and {m:M^-1=frac(1, 10)(7I-M)}. The top-left entry of {m:7I-M} is {m:7-4=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The trace is {m:5+4=}<span class="blank" data-answers="9">___</span> and the determinant is {m:5*4-1*2=}<span class="blank" data-answers="18">___</span>, so {m:M^2-9M+18I=0}.</li>
+        <li>So {m:M(9I-M)=18I} and {m:M^-1=frac(1, 18)(9I-M)}. The top-left entry of {m:9I-M} is {m:9-5=}<span class="blank" data-answers="4">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:7I-M=mat(7-4, -2; -1, 7-3)=mat(3, -2; -1, 4)}, so {m:M^-1=frac(1, 10) mat(3, -2; -1, 4)}. Check with the 2 by 2 formula: the determinant is {m:12-2=10}, and the swapped and sign-changed matrix is {m:mat(3, -2; -1, 4)}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:9I-M=mat(9-5, -1; -2, 9-4)=mat(4, -1; -2, 5)}, so {m:M^-1=frac(1, 18) mat(4, -1; -2, 5)}. Check with the 2 by 2 formula: the determinant is {m:20-2=18}, and the swapped and sign-changed matrix is {m:mat(4, -1; -2, 5)}.</p></details>
     </div>
   </div>
 </section>
@@ -876,7 +876,7 @@
       <h3>Worked example: from M squared back to M</h3>
       <p>{m:M^2=mat(41, -16; 32, -7)}. What can {m:M} have as eigenvalues?</p>
       <ol class="steps">
-        <li>The trace of {m:M^2} is {m:41+(-7)=34} and its determinant is {m:dmat(41, -16; 32, -7)=225}, so its eigenvalues {m:mu} satisfy {m:mu^2-34 mu+225=(mu-9)(mu-25)=0}.</li>
+        <li>The trace of {m:M^2} is {m:41+(-7)=34} and its determinant is {m:dmat(41, -16; 32, -7)=225}, so its eigenvalues {m:lambda} satisfy {m:lambda^2-34 lambda+225=(lambda-9)(lambda-25)=0}.</li>
         <li>The eigenvalues of {m:M^2} are the squares of those of {m:M}, so {m:M} has eigenvalues {m:plusminus 3} and {m:plusminus 5}. You can tell which signs only from {m:M} itself, because {m:M} and a matrix with {m:-3} in place of {m:3} have the same square when they share eigenvectors.</li>
       </ol>
     </div>
@@ -945,7 +945,7 @@
       <p class="qtext"><b>Ana says:</b> {m:M=mat(4, 2; 2, 4)} has the eigenvalue {m:6} with {m:col(1, 1)} and the eigenvalue {m:2} with {m:col(1, -1)}. I took {m:U=mat(1, 1; -1, 1)} and {m:D=mat(6, 0; 0, 2)}, so {m:M=U D U^-1}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The first column of {m:U} goes with the eigenvalue {m:2}, so {m:D} should be {m:mat(2, 0; 0, 6)}</li>
-        <li data-why="The eigenvalues and eigenvectors are right. The columns of U are the eigenvectors, not their negatives, and signs do not matter anyway. The trouble is the order: the first column of U is the vector for 2 but the first entry of D is 6.">The eigenvectors should have been negated, so that {m:U=mat(-1, -1; 1, -1)} and then {m:D=mat(6, 0; 0, 2)}</li>
+        <li data-why="The eigenvectors are right: any non-zero multiple of an eigenvector will do, so negating them changes nothing. The trouble is the order: the first column of U is the vector for 2 but the first entry of D is 6.">The eigenvectors should have been negated, so that {m:U=mat(-1, -1; 1, -1)} and then {m:D=mat(6, 0; 0, 2)}</li>
         <li data-why="Nothing needs to be added to U. The matrix M equals U D inverse of U, not U D, and the eigenvalues belong in D, not U. The trouble is that the first column of U goes with the eigenvalue 2, while the first entry of D is 6.">The eigenvalues {m:6} and {m:2} should be written inside {m:U} as well as in {m:D}</li>
       </ul>
       <ol class="ladder"><li>Which eigenvector is in the first column of {m:U}?</li><li>Which eigenvalue does {m:D} put first?</li></ol>
@@ -1210,15 +1210,15 @@
       </div>
     </div>
     <div class="q" data-answers="43" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Given that {m:S^3=cS+dI}, find {m:c}. Type only the number.</p>
+      <p class="qtext"><b>(d)</b> [3 marks] Given that {m:S^3=aS+bI}, find {m:a}. Type only the number.</p>
       <ol class="ladder"><li>{m:S^2=7S-6I}, so {m:S^3=S S^2=7S^2-6S}.</li><li>Replace {m:S^2} by {m:7S-6I} again.</li></ol>
       <ul class="wrong">
-        <li data-if="49">You replaced {m:S^2} by {m:7S} but forgot the {m:-6S} term. {m:S^3=7(7S-6I)-6S=49S-42I-6S=43S-42I}, so {m:c=49-6=43}.</li>
-        <li data-if="7">That is the number that multiplies {m:S} in {m:S^2=7S-6I}. {m:S^3} has {m:c=43}: {m:S^3=7S^2-6S=7(7S-6I)-6S=43S-42I}.</li>
+        <li data-if="49">You replaced {m:S^2} by {m:7S} but forgot the {m:-6S} term. {m:S^3=7(7S-6I)-6S=49S-42I-6S=43S-42I}, so {m:a=49-6=43}.</li>
+        <li data-if="7">That is the number that multiplies {m:S} in {m:S^2=7S-6I}. {m:S^3} has {m:a=43}: {m:S^3=7S^2-6S=7(7S-6I)-6S=43S-42I}.</li>
       </ul>
       <div class="solution">
-        <p>{m:S^3=7S^2-6S=7(7S-6I)-6S=49S-42I-6S=43S-42I}, so {m:c=43}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:S^2=7S-6I}</li><li><b>M1</b> for {m:S^3=7S^2-6S} and replacing {m:S^2}</li><li><b>A1</b> for {m:c=43}</li></ul>
+        <p>{m:S^3=7S^2-6S=7(7S-6I)-6S=49S-42I-6S=43S-42I}, so {m:a=43}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:S^2=7S-6I}</li><li><b>M1</b> for {m:S^3=7S^2-6S} and replacing {m:S^2}</li><li><b>A1</b> for {m:a=43}</li></ul>
       </div>
     </div>
   </div>

@@ -279,7 +279,7 @@ number('Use the trace of {m:M} to find them', (() => { assert.ok(hasEigenvaluesE
 number('Find the trace of {m:M^5}', trace(power(ALL_ONES_OFF, 5)), { 59049: trace(ALL_ONES_OFF) ** 5, 1025: 1 + 4 ** 5 });
 list('(a) [2 marks] Find the eigenvalues of {m:S}', integerEigenvalues(SYMMETRIC_FIVE), { '5, 2': [5, 2] });
 grid('Use the Cayley-Hamilton equation to find', inverse(SYMMETRIC_FIVE), { '2, -2 | -2, 5': [[2, -2], [-2, 5]] });
-number('Given that {m:S^3=cS+dI}', (() => { const { linear, constant } = reduceByCayleyHamilton(7, 6, 3); const S3 = power(SYMMETRIC_FIVE, 3); assert.ok(sameMatrix(S3, addMM(scaleM(SYMMETRIC_FIVE, linear), scaleM(identity(2), constant)))); return linear; })(), { 49: 49, 7: 7 });
+number('Given that {m:S^3=aS+bI}', (() => { const { linear, constant } = reduceByCayleyHamilton(7, 6, 3); const S3 = power(SYMMETRIC_FIVE, 3); assert.ok(sameMatrix(S3, addMM(scaleM(SYMMETRIC_FIVE, linear), scaleM(identity(2), constant)))); return linear; })(), { 49: 49, 7: 7 });
 
 // ---- every multiple-choice claim, in the order the page lists the options (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -327,7 +327,7 @@ test('the cofactor expansion and inverse used here agree with the six-term formu
   assert.equal(rank([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), 2);
   assert.equal(nullity([[0, 1], [0, 0]]), 1);
   assert.deepEqual(integerEigenvalues(LESSON), [3, 5]);
-  assert.ok(!canDiagonalise2([[3, 1], [0, 3]]) && canDiagonalise2([[3, 0], [0, 3]]) && canDiagonalise2([[1, 2], [3, 2]]));
+  assert.ok(!canDiagonalise2([[5, 1], [0, 5]]) && canDiagonalise2([[3, 0], [0, 3]]) && canDiagonalise2([[1, 2], [3, 2]]));
   assert.ok(canDiagonalise3([[2, 1, 0], [0, 3, 1], [0, 0, 5]]) && !canDiagonalise3([[2, 1, 0], [0, 2, 0], [0, 0, 3]]) && canDiagonalise3([[1, 2, 2], [2, 1, 2], [2, 2, 1]]));
   assert.deepEqual(reduceByCayleyHamilton(5, 4, 2), { constant: -4, linear: 5 });
   assert.deepEqual(reduceByCayleyHamilton(5, 4, 3), { constant: -20, linear: 21 });
@@ -404,7 +404,11 @@ test('the numbers quoted in wrong-answer messages and reasons are true', () => {
   assert.deepEqual(power([[5, 4], [1, 2]], 2), [[29, 28], [7, 8]]);
   assert.deepEqual(power([[5, 4], [1, 2]], 3), [[173, 172], [43, 44]]);
   assert.deepEqual(power([[4, 2], [0, 4]], 3), [[64, 96], [0, 64]]);
-  assert.deepEqual(power([[3, 1], [0, 3]], 3), [[27, 27], [0, 27]]);
+  assert.deepEqual(power([[5, 1], [0, 5]], 2), [[25, 10], [0, 25]]);
+  assert.deepEqual(power([[5, 1], [0, 5]], 3), [[125, 75], [0, 125]]);
+  // the faded Cayley-Hamilton example: trace 9, determinant 18, and 9I - M gives the inverse
+  assert.ok(sameMatrix(mulMM([[5, 1], [2, 4]], scaleM([[4, -1], [-2, 5]], 1 / 18)), identity(2)));
+  assert.ok(sameMatrix(addMM(addMM(power([[5, 1], [2, 4]], 2), scaleM([[5, 1], [2, 4]], -9)), scaleM(identity(2), 18)), [[0, 0], [0, 0]]));
   assert.deepEqual(power([[1, 0], [3, 1]], 3), [[1, 0], [9, 1]]);
   assert.equal(3 ** 10, 59049);
   assert.equal(5 ** 10, 9765625);
@@ -516,7 +520,7 @@ test('the claims in the proof questions are true: tested with numbers', () => {
   for (let n = 1; n <= 8; n += 1) assert.ok(sameMatrix(power(LESSON, n), [[2 * 5 ** n - 3 ** n, 3 ** n - 5 ** n], [2 * 5 ** n - 2 * 3 ** n, 2 * 3 ** n - 5 ** n]]));
   for (let n = 1; n <= 8; n += 1) {
     assert.ok(sameMatrix(power([[1, 2], [0, 1]], n), [[1, 2 * n], [0, 1]]));
-    assert.ok(sameMatrix(power([[3, 1], [0, 3]], n), [[3 ** n, n * 3 ** (n - 1)], [0, 3 ** n]]));
+    assert.ok(sameMatrix(power([[5, 1], [0, 5]], n), [[5 ** n, n * 5 ** (n - 1)], [0, 5 ** n]]));
     assert.ok(sameMatrix(power([[1, 0], [3, 1]], n), [[1, 0], [3 * n, 1]]));
     assert.ok(sameMatrix(power([[1, 4], [0, 1]], n), [[1, 4 * n], [0, 1]]));
     assert.ok(sameMatrix(power([[2, 1], [0, 2]], n), [[2 ** n, n * 2 ** (n - 1)], [0, 2 ** n]]));
@@ -814,6 +818,19 @@ test('the page builds on the two topics in its row and nothing else, and the top
   assert.match(SOURCE, /\{fig:diagonalisation-settling\}/);
   assert.match(SOURCE, /data-checklist="diagonalisation"/);
   assert.ok(SOURCE.includes('href="#s-1-what-diagonalising-means"'), 'the skip link goes to the first lesson heading');
+});
+
+// ---- this page and eigenvalues-eigenvectors share no matrix that is not a diagonal matrix or an identity ----
+const isDiagonalOrIdentity = (rows) => rows.every((row, at) => row.every((entry, column) => at === column || entry === '0'));
+const matricesOf = (text) => [...text.matchAll(/mat\(([^()]*)\)/g)]
+  .map((found) => found[1].split(';').map((row) => row.split(',').map((entry) => entry.trim())))
+  .filter((rows) => rows.length > 1 && !isDiagonalOrIdentity(rows))
+  .map((rows) => rows.map((row) => row.join(',')).join(';'));
+test('this page shares no non-diagonal matrix with eigenvalues-eigenvectors', () => {
+  const sibling = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'eigenvalues-eigenvectors.html'), 'utf8');
+  const siblingMatrices = new Set(matricesOf(sibling));
+  assert.ok(siblingMatrices.size > 10, 'the sibling page has matrices to compare with');
+  assert.deepEqual([...new Set(matricesOf(SOURCE))].filter((matrix) => siblingMatrices.has(matrix)), []);
 });
 
 // ---- no check question repeats the matrix of a worked example ----
