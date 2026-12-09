@@ -197,9 +197,9 @@ const TYPED = [
   ['How many left cosets does H have in G', () => 8 / SQUARE_SUBGROUP_ORDER(), () => [SQUARE_SUBGROUP_ORDER()]],
   ['How many elements of G have order 4', () => SQUARE.names.filter((name) => squareOrder(name) === 4).length, () => [1]],
   // exam: f(g^k) = 7^k modulo 26
-  ['Find f(g^5)', () => powerMod(7, 5, 26), () => [powerMod(7, 3, 26)]],
+  ['Find f(g^5)', () => powerMod(11, 5, 26), () => [powerMod(11, 3, 26)]],
   ['Find the order of f(g^3)', () => 12 / gcd(12, 3), () => [3]],
-  ['L has exactly one subgroup of order 3. Find the largest of its elements', () => Math.max(...generatedBy(powerMod(7, 4, 26), 1, multiplication(26))), () => [Math.min(...generatedBy(powerMod(7, 4, 26), 1, multiplication(26)).filter((a) => a > 1))]],
+  ['L has exactly one subgroup of order 3. Find the largest of its elements', () => Math.max(...generatedBy(powerMod(11, 4, 26), 1, multiplication(26))), () => [Math.min(...generatedBy(powerMod(11, 4, 26), 1, multiplication(26)).filter((a) => a > 1))]],
   // exam: ln from the positive reals to the reals
   ['Use f to solve x*x*x=125 in P', () => Math.cbrt(125), () => [125, Math.floor(125 / 3)]],
   ['Find the value of f(frac(1, 4)) divided by f(2)', () => Math.round(Math.log(1 / 4) / Math.log(2)), () => [2]],
@@ -248,9 +248,12 @@ test('the fact each slip rests on is true: the orders and counts the messages qu
   assert.equal(5 ** 6, 15625);
   assert.equal(15625 % 23, 8);
   assert.deepEqual(powersOf(5, 1, multiplication(23)).slice(0, 7), [5, 2, 10, 4, 20, 8, 17]);
-  // 7^3 is 5 and 7^5 is 11 modulo 26; the subgroup of order 3 is 1, 9, 3
-  assert.equal(powerMod(7, 3, 26), 5);
-  assert.deepEqual(generatedBy(9, 1, multiplication(26)), [1, 3, 9]);
+  // 11^3 is 5, 11^4 is 3 and 11^5 is 7 modulo 26; the subgroup of order 3 is 1, 3, 9
+  assert.equal(powerMod(11, 3, 26), 5);
+  assert.equal(powerMod(11, 4, 26), 3);
+  assert.equal(powerMod(11, 5, 26), 7);
+  assert.equal(orderOf(11, 1, multiplication(26)), 12);
+  assert.deepEqual(generatedBy(3, 1, multiplication(26)), [1, 3, 9]);
   assert.equal((9 * 9) % 26, 3);
   // 125 divided by 3 is 41.67, and rounded down it is 41
   assert.equal(Math.floor(125 / 3), 41);
@@ -388,6 +391,7 @@ test('every list of powers, multiples or divisors printed on the page is the lis
   const expectedPowers = [
     [powersOf(3, 1, multiplication(17)), '3 modulo 17'],
     [powersOf(7, 1, multiplication(26)), '7 modulo 26'],
+    [powersOf(11, 1, multiplication(26)), '11 modulo 26'],
     [powersOf(2, 1, multiplication(23)), '2 modulo 23'],
     [powersOf(2, 1, multiplication(19)), '2 modulo 19'],
     [powersOf(5, 1, multiplication(23)).slice(0, 7), '5 modulo 23'],
@@ -704,4 +708,39 @@ test('one meaning per letter: every single letter the page uses as a name is in 
   assert.deepEqual([...usedLetters].filter((letter) => !named.has(letter)).sort(), [], 'a letter is used without being named');
   assert.doesNotMatch(SOURCE, /\{m:[A-HJ-Za-z]=mat\(/, 'no matrix is given a one-letter name except the identity matrix I');
   assert.doesNotMatch(SOURCE, /\{m:[qwtzABCDFNQSTUVWXYZ]\}/, 'letters the page does not name');
+});
+
+// ---- wording checks ----
+test('no ladder, solution or message says "modulo N" for an N that its question does not name', () => {
+  const moduliIn = (text) => new Set([...plainOf(text).matchAll(/(?:modulo|mod)\s+(\d+)/g)].map((found) => Number(found[1])));
+  const ordersIn = (text) => new Set([...plainOf(text).matchAll(/order\s+(\d+)/g)].map((found) => Number(found[1])));
+  const examStart = SOURCE.indexOf('<section class="exam-section">');
+  const problems = [];
+  // the hints, wrong-answer messages and solution of one question, and nothing after its solution
+  const ownText = (question) => { const solution = question.block.indexOf('<div class="solution">'); return question.block.slice(question.block.indexOf('</p>'), solution < 0 ? undefined : question.block.indexOf('</div>', solution)); };
+  let stem = '';
+  for (const part of SOURCE.slice(examStart).split(/(?=<h3>Question \d+ \(10 marks\)<\/h3>)/)) {
+    // an exam question names its modulus once, in the paragraph under its heading
+    stem = /<\/h3>\s*<p>([\s\S]*?)<\/p>/.exec(part)?.[1] ?? '';
+    for (const question of questionsIn(part)) {
+      const named = new Set([...moduliIn(question.text + stem), ...ordersIn(question.text + stem)]);
+      const rest = ownText(question);
+      for (const modulus of moduliIn(rest)) if (named.size > 0 && !named.has(modulus)) problems.push(`modulo ${modulus} (named: ${[...named].join(', ')}): ${question.plainText.slice(0, 50)}`);
+    }
+  }
+  for (const question of QUESTIONS.filter((candidate) => SOURCE.indexOf(candidate.block) < examStart)) {
+    const named = new Set([...moduliIn(question.text), ...ordersIn(question.text)]);
+    const rest = ownText(question);
+    for (const modulus of moduliIn(rest)) if (named.size > 0 && moduliIn(question.text).size > 0 && !named.has(modulus)) problems.push(`modulo ${modulus} (named: ${[...named].join(', ')}): ${question.plainText.slice(0, 50)}`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('the visible text has no doubled word', () => {
+  // each piece of text between tags is read on its own, so a word ending one list item and the same word starting the next is not a double
+  const pieces = decode(SOURCE.replace(/data-(?:why|if|answers)="[^"]*"/g, '').replace(/\{m:([^}]*)\}/g, '$1').replace(/<[^>]+>/g, '\n')).split('\n');
+  const doubled = pieces.filter((piece) => /\b([A-Za-z]{2,})\s+\1\b/i.test(piece));
+  assert.deepEqual(doubled, []);
+  const reasons = [...SOURCE.matchAll(/data-(?:why|if)="([^"]*)"/g)].map((found) => found[1]);
+  assert.deepEqual(reasons.filter((reason) => /\b([A-Za-z]{2,})\s+\1\b/i.test(reason)), []);
 });

@@ -18,7 +18,7 @@
     <div class="key"><p>This page builds on the topic <a href="groups.html">Groups</a>. You need the four group rules, the order of a group and of an element, cyclic groups and generators, the inverse of a product, and arithmetic modulo a number. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-subgroups-and-the-subgroup-test">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Several Further Maths specifications include subgroups, Lagrange&rsquo;s theorem and isomorphism, as an option or as an extra topic. Boards differ over how far they go: some stop at groups of order up to 8, and some also set groups with infinitely many elements, so check your own specification.</p>
-    <p><b>Names.</b> {m:G} is a group and {m:e} is its identity element. {m:H} and {m:K} are subgroups of {m:G}. In lessons 5 to 7, {m:G} and {m:L} are two groups and {m:f} is a map from one to the other; {m:u} and {m:v} are elements of {m:L}. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:h} is an element of a subgroup, {m:g} is a generator, and {m:x} and {m:y} are numbers or elements to find. The letter {m:n} is the order of a group, {m:d} is the order of a subgroup or a divisor, {m:k} is a whole-number power or a count, {m:i} and {m:j} are whole-number powers in the proofs, and {m:p} is a prime. In lessons 2 to 4 and in exam question 2, {m:r} is a quarter turn of a square and {m:s} is a reflection of it. {m:I} is the identity matrix. In lesson 6 and exam question 4, {m:M} is a group of matrices, {m:P} is the positive real numbers under multiplication, {m:R} is the real numbers under addition, and {m:e^x} is the exponential function, so there the letter {m:e} is the number 2.718 and the identity is written 1 or 0. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
+    <p><b>Names.</b> {m:G} is a group and {m:e} is its identity element. {m:H} and {m:K} are subgroups of {m:G}. In lessons 5 to 7, {m:G} and {m:L} are two groups and {m:f} is a map from one to the other; {m:u} and {m:v} are elements of {m:L}, and in lesson 7 {m:u} is a generator of the second group. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:h} is an element of a subgroup, {m:g} is a generator, and {m:x} and {m:y} are numbers or elements to find. The letter {m:n} is the order of a group, {m:d} is the order of a subgroup or a divisor, {m:k} is a whole-number power or a count, {m:i} and {m:j} are whole-number powers in the proofs, and {m:p} is a prime. In lessons 2 to 4, lesson 7, the mixed review and exam question 2, {m:r} is a quarter turn of a square and {m:s} is a reflection of it. {m:I} is the identity matrix. In lesson 6 and exam question 4, {m:M} is a group of matrices, {m:P} is the positive real numbers under multiplication, {m:R} is the real numbers under addition, and {m:e^x} is the exponential function, so there the letter {m:e} is the number 2.718 and the identity is written 1 or 0. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
     <p><b>Calculator or by hand?</b> Every number here is small, and the working is short. Do it by hand. A calculator&rsquo;s remainder key can check a power modulo a number, but it will not tell you whether a set is a subgroup or a map is an isomorphism.</p></div>
   </div>
 </section>
@@ -689,12 +689,12 @@
     </div>
     <div class="q" data-answers="25" data-mode="value">
       <p class="qtext">The map {m:f(k)=2^k}, worked out modulo 29, is an isomorphism from the group of addition modulo 28 to the group of the numbers 1 to 28 under multiplication modulo 29. Find {m:f(16)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:f(16)=2^16}, taken modulo 25.</li><li>{m:2^10=1024=35*29+9=9~"(mod 29)"}, and {m:2^6=64}.</li></ol>
+      <ol class="ladder"><li>{m:f(16)=2^16}, taken modulo 29.</li><li>{m:2^10=1024=35*29+9=9~"(mod 29)"}, and {m:2^6=64}.</li></ol>
       <ul class="wrong">
         <li data-if="31">You added the images: {m:f(7)+f(9)=12+19=31}. The operation in the second group is multiplication, so {m:f(7)f(9)=12*19=228=7*29+25=25~"(mod 29)"}.</li>
         <li data-if="16">That is {m:k} itself. The map sends {m:k} to {m:2^k}, so {m:f(16)=2^16=65536}, and the remainder modulo 29 is 25.</li>
       </ul>
-      <div class="solution"><p>{m:2^16=2^10*2^6=9*6=54=1*29+25=25}, modulo 29. So {m:f(16)=25}. Check: {m:f(7)=2^7=128=4*29+12=12} and {m:f(9)=2^9=512=17*29+19=19}, modulo 29, and {m:12*19=228=7*29+25=25}.</p></div>
+      <div class="solution"><p>Here {m:2^6=64=2*29+6=6}, so {m:2^16=2^10*2^6=9*6=54=1*29+25=25}, modulo 29. So {m:f(16)=25}. Check: {m:f(7)=2^7=128=4*29+12=12} and {m:f(9)=2^9=512=17*29+19=19}, modulo 29, and {m:12*19=228=7*29+25=25}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The map {m:f} is an isomorphism from {m:G} to {m:L}, and the element {m:a} of {m:G} has order 9. What is true of {m:f(a)}?</p>
@@ -912,7 +912,7 @@
     <div class="worked">
       <h3>Worked example: two cyclic groups of the same order</h3>
       <p>Show that any two cyclic groups of order {m:n} are isomorphic.</p>
-      <ol class="steps"><li>Let the groups be generated by {m:g} and {m:h}, each of order {m:n}. Define {m:f(g^k)=h^k}.</li><li>Well defined and one-to-one: {m:g^j=g^k} exactly when {m:g^(j-k)=e}, which is exactly when {m:n} divides {m:j-k}, because {m:g} has order {m:n}. The same is true of {m:h}, so {m:h^j=h^k} exactly when {m:g^j=g^k}.</li><li>Onto: every element of the second group is a power {m:h^k}, and that is {m:f(g^k)}.</li><li>Products: {m:f(g^j g^k)=f(g^(j+k))=h^(j+k)=h^j h^k=f(g^j)f(g^k)}.</li></ol>
+      <ol class="steps"><li>Let the groups be generated by {m:g} and {m:u}, each of order {m:n}. Define {m:f(g^k)=u^k}.</li><li>Well defined and one-to-one: {m:g^j=g^k} exactly when {m:g^(j-k)=e}, which is exactly when {m:n} divides {m:j-k}, because {m:g} has order {m:n}. The same is true of {m:u}, so {m:u^j=u^k} exactly when {m:g^j=g^k}.</li><li>Onto: every element of the second group is a power {m:u^k}, and that is {m:f(g^k)}.</li><li>Products: {m:f(g^j g^k)=f(g^(j+k))=u^(j+k)=u^j u^k=f(g^j)f(g^k)}.</li></ol>
       <p>So {m:f} is an isomorphism. In particular, the group modulo 26 above, which is cyclic of order 12, is isomorphic to every other cyclic group of order 12.</p>
     </div>
     <div class="worked faded">
@@ -1302,9 +1302,9 @@
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">The element {m:g} generates a cyclic group of order 20. How many elements have order 4? Type only the number.</p>
-      <ol class="ladder"><li>An element of order 4 is {m:g^k} with {m:4k} a multiple of 20 and no smaller multiple of {m:k} working.</li><li>The subgroup of order 4 is generated by {m:g^5}.</li></ol>
+      <ol class="ladder"><li>Every element of order 4 generates a subgroup of order 4, and a cyclic group has only one subgroup of each order.</li><li>The subgroup of order 4 is generated by {m:g^5}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You counted 1 element, {m:g^5}, but but its inverse {m:g^15} has order 4 as well. The elements of order 4 are {m:g^5} and {m:g^15}, which is 2.</li>
+        <li data-if="1">You counted 1 element, {m:g^5}, but its inverse {m:g^15} has order 4 as well. The elements of order 4 are {m:g^5} and {m:g^15}, which is 2.</li>
       </ul>
       <div class="solution"><p>The elements of order 4 are the generators of the subgroup of order 4, which is &lbrace;{m:e, g^5, g^10, g^15}&rbrace;. The element {m:g^10} has order 2, so the elements of order 4 are {m:g^5} and {m:g^15}: 2 elements.</p></div>
     </div>
@@ -1451,24 +1451,24 @@
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
-    <p>The group {m:G} is cyclic of order 12, generated by {m:g}, so {m:g^12=e}. The group {m:L} is the set of the 12 numbers from 1 to 25 that share no factor with 26, under multiplication modulo 26. A map {m:f} is defined by {m:f(g^k)=7^k}, worked out modulo 26. The powers of 7 modulo 26 are 7, 23, 5, 9, 11, 25, 19, 3, 21, 17, 15 and 1, for {m:k=1} to 12.</p>
-    <div class="q" data-answers="11" data-mode="value" data-marks="2">
+    <p>The group {m:G} is cyclic of order 12, generated by {m:g}, so {m:g^12=e}. The group {m:L} is the set of the 12 numbers from 1 to 25 that share no factor with 26, under multiplication modulo 26. A map {m:f} is defined by {m:f(g^k)=11^k}, worked out modulo 26. The powers of 11 modulo 26 are 11, 17, 5, 3, 7, 25, 15, 9, 21, 23, 19 and 1, for {m:k=1} to 12.</p>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find {m:f(g^5)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:f(g^5)=7^5}, modulo 26.</li><li>Use the list of powers: the fifth number.</li></ol>
+      <ol class="ladder"><li>{m:f(g^5)=11^5}, modulo 26.</li><li>Use the list of powers: the fifth number.</li></ol>
       <ul class="wrong">
-        <li data-if="5">That is {m:7^3=5}, the third power. The fifth power is the fifth number in the list, which is 11.</li>
+        <li data-if="5">That is {m:11^3=5}, the third power. The fifth power is the fifth number in the list, which is 7.</li>
       </ul>
       <div class="solution">
-        <p>{m:7^2=49=23}, {m:7^3=7*23=161=5}, {m:7^4=7*5=35=9} and {m:7^5=7*9=63=11}, modulo 26. So {m:f(g^5)=11}.</p>
-        <ul class="markscheme"><li><b>M1</b> for working out powers of 7 modulo 26</li><li><b>A1</b> for 11</li></ul>
+        <p>{m:11^2=121=4*26+17=17}, {m:11^3=11*17=187=7*26+5=5}, {m:11^4=11*5=55=2*26+3=3} and {m:11^5=11*3=33=1*26+7=7}, modulo 26. So {m:f(g^5)=7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for working out powers of 11 modulo 26</li><li><b>A1</b> for 7</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext"><b>(b)</b> [4 marks] Show that {m:f} is an isomorphism from {m:G} to {m:L}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>You need the product rule, one-to-one and onto.</li><li>{m:7^12=1}, so exponents can be taken modulo 12.</li></ol>
+      <ol class="ladder"><li>You need the product rule, one-to-one and onto.</li><li>{m:11^12=1}, so exponents can be taken modulo 12.</li></ol>
       <div class="solution">
-        <p>Products: {m:7^12=1~"(mod 26)"} (the list ends with 1 at {m:k=12}), so exponents can be reduced modulo 12 and {m:f(g^j g^k)=f(g^(j+k))=7^(j+k)=7^j*7^k=f(g^j)f(g^k)}. One-to-one: the 12 values in the list are all different. Onto: {m:L} has 12 elements and {m:f} takes 12 different values, so every element of {m:L} is a value of {m:f}.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:7^12=1}, so the map is well defined</li><li><b>M1</b> for {m:f(g^j g^k)=7^(j+k)=7^j*7^k=f(g^j)f(g^k)}</li><li><b>A1</b> for one-to-one: the 12 values are all different</li><li><b>A1</b> for onto: 12 different values in a group of 12 elements</li></ul>
+        <p>Products: {m:11^12=1~"(mod 26)"} (the list ends with 1 at {m:k=12}), so exponents can be reduced modulo 12 and {m:f(g^j g^k)=f(g^(j+k))=11^(j+k)=11^j*11^k=f(g^j)f(g^k)}. One-to-one: the 12 values in the list are all different. Onto: {m:L} has 12 elements and {m:f} takes 12 different values, so every element of {m:L} is a value of {m:f}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:11^12=1}, so the map is well defined</li><li><b>M1</b> for {m:f(g^j g^k)=11^(j+k)=11^j*11^k=f(g^j)f(g^k)}</li><li><b>A1</b> for one-to-one: the 12 values are all different</li><li><b>A1</b> for onto: 12 different values in a group of 12 elements</li></ul>
       </div>
     </div>
     <div class="q" data-answers="4" data-mode="value" data-marks="2">
@@ -1478,7 +1478,7 @@
         <li data-if="3">That is the power of {m:g}, not the order. The order of {m:g^3} is {m:12/3=4}, since {m:(g^3)^4=g^12=e}, and {m:f} keeps orders, so the order of {m:f(g^3)} is 4.</li>
       </ul>
       <div class="solution">
-        <p>{m:(g^3)^4=g^12=e}, and {m:(g^3)^2=g^6 != e}, {m:g^3 != e}, so {m:g^3} has order 4. An isomorphism keeps orders, so {m:f(g^3)} has order 4. Check: {m:f(g^3)=7^3=5}, and {m:5^2=25}, {m:5^3=125=21}, {m:5^4=105=1}, modulo 26.</p>
+        <p>{m:(g^3)^4=g^12=e}, and {m:(g^3)^2=g^6 != e}, {m:g^3 != e}, so {m:g^3} has order 4. An isomorphism keeps orders, so {m:f(g^3)} has order 4. Check: {m:f(g^3)=11^3=5}, and {m:5^2=25}, {m:5^3=125=21}, {m:5^4=105=1}, modulo 26.</p>
         <ul class="markscheme"><li><b>M1</b> for the order of {m:g^3} being 4, or for the powers of {m:f(g^3)}</li><li><b>A1</b> for 4</li></ul>
       </div>
     </div>
@@ -1486,11 +1486,11 @@
       <p class="qtext"><b>(d)</b> [2 marks] {m:L} has exactly one subgroup of order 3. Find the largest of its elements. Type only the number.</p>
       <ol class="ladder"><li>The subgroup of order 3 is the image of the subgroup of {m:G} of order 3.</li><li>That subgroup of {m:G} is generated by {m:g^4}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">The elements of the subgroup are 1, 9 and 3, and 9 is the largest, not 3. The subgroup is generated by {m:f(g^4)=7^4=9}, and {m:9^2=81=3~"(mod 26)"}.</li>
+        <li data-if="3">The elements of the subgroup are 1, 3 and 9, and 9 is the largest, not 3. The subgroup is generated by {m:f(g^4)=11^4=3}, and {m:3^2=9}.</li>
       </ul>
       <div class="solution">
-        <p>The subgroup of order 3 in {m:G} is generated by {m:g^4}, so the subgroup of {m:L} is generated by {m:f(g^4)=7^4=9}. The powers are {m:9}, {m:9^2=81=3} and {m:9^3=27=1}, modulo 26. The subgroup is &lbrace;1, 3, 9&rbrace;, and the largest element is 9.</p>
-        <ul class="markscheme"><li><b>M1</b> for the subgroup being generated by {m:f(g^4)=9}</li><li><b>A1</b> for 9</li></ul>
+        <p>The subgroup of order 3 in {m:G} is generated by {m:g^4}, so the subgroup of {m:L} is generated by {m:f(g^4)=11^4=3}. The powers are {m:3}, {m:3^2=9} and {m:3^3=27=1}, modulo 26. The subgroup is &lbrace;1, 3, 9&rbrace;, and the largest element is 9.</p>
+        <ul class="markscheme"><li><b>M1</b> for the subgroup being generated by {m:f(g^4)=3}</li><li><b>A1</b> for 9</li></ul>
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
