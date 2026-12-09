@@ -172,13 +172,19 @@ footer a.social svg{flex:none;}
 .areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
 .areas span{background:var(--paper-dim);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--navy);}
 
-/* mobile nav toggle (simple, CSS only fallback: stack) */
+/* Phones (700px and below): a compact header (S6, KS3 UX review round 3). The brand row, one row of four menu links
+   (each 44px tall) and, on course pages, the search box: about 160px, down from about 215px. It scrolls away with the page
+   instead of sticking (book.css already does this on course pages), so it never costs a quarter of every screen.
+   The tagline is dropped to save a line; the logo and name stay. No new colours. */
 @media (max-width:700px){
-  nav.mainnav ul{gap:14px;font-size:.88rem;}
-  .site-header .wrap{flex-direction:column;align-items:flex-start;}
+  .site-header{position:static;}
+  .site-header .wrap{flex-direction:column;align-items:flex-start;gap:4px;padding-left:16px;padding-right:16px;}
+  .brand-text .tag{display:none;}
+  .brand-text .name{font-size:1.15rem;}
+  nav.mainnav ul{gap:0 10px;}
+  nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;padding:0 2px;}
 }
-/* narrow phones: with four menu links the menu takes two rows, so hide the header button when it only
-   repeats the Courses menu link. This keeps the page content where it was before the Introduction link was added. */
-@media (max-width:400px){
+/* On a phone the menu already has Courses, so the header button that only repeats it is hidden. */
+@media (max-width:700px){
   .site-header .header-cta[href$="courses/"]{display:none;}
 }

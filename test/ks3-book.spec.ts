@@ -952,7 +952,7 @@ test('unit page top controls: Reading options and On this page share a row, Prin
   await print.locator('> summary').click();
   await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Print with answers' })).toBeVisible();
-  await expect(page.locator('.fast-route .ks3-print')).toHaveCount(1);
+  await expect(page.locator('.ks3-controls .ks3-print-group .ks3-print')).toHaveCount(1); // Print is its own group, not part of "Know the basics?" (test/ks3-ux-round3-b.spec.ts)
   // An open Reading options panel takes its own line, so "On this page" stays reachable.
   await page.locator('.read-tools > summary').click();
   await expect(page.getByRole('button', { name: 'Tinted page' })).toBeVisible();
@@ -960,13 +960,14 @@ test('unit page top controls: Reading options and On this page share a row, Prin
   await expect(page.locator('.toc a').first()).toBeVisible();
 });
 
-test('unit page on a phone: the print buttons are inside "Skip ahead or print", with no extra Print disclosure to open', async ({ page }) => {
+test('unit page on a phone: Print is its own group with its own button, and "Skip ahead" holds only the fast route', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(ANGLES);
-  await expect(page.locator('.fast-route .ks3-fold > summary')).toHaveText('Skip ahead or print');
-  await page.locator('.fast-route .ks3-fold > summary').click();
-  await expect(page.locator('.ks3-print > summary')).toBeHidden();
+  await expect(page.locator('.fast-route .ks3-fold > summary')).toHaveText('Skip ahead');
+  await expect(page.locator('.fast-route .ks3-print')).toHaveCount(0);
+  await page.locator('.ks3-print > summary').click();
   await expect(page.getByRole('button', { name: 'Print worksheet (questions only)' })).toBeVisible();
+  await page.locator('.fast-route .ks3-fold > summary').click();
   await expect(page.getByRole('button', { name: 'Skip the basics' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

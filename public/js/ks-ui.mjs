@@ -48,7 +48,7 @@ export function initFolds(prefix) {
   function foldAll() {
     for (const box of document.querySelectorAll(`main.${prefix} .bys:not(.unlocks)`)) foldInto(box, 'What to know first', { keepHeading: true });
     for (const box of document.querySelectorAll(`main.${prefix} .words-strip`)) foldInto(box, `Words you need (${box.querySelectorAll('dt').length})`, { keepHeading: true });
-    for (const box of document.querySelectorAll(`main.${prefix} .fast-route`)) foldInto(box, 'Skip ahead or print', { keepHeading: false });
+    for (const box of document.querySelectorAll(`main.${prefix} .fast-route`)) foldInto(box, prefix === 'ks3' ? 'Skip ahead' : 'Skip ahead or print', { keepHeading: false }); // KS3 prints from its own "Print" group (ks3.mjs)
   }
   phone.addEventListener('change', () => { for (const details of folds) details.open = !phone.matches; });
   foldAll();
