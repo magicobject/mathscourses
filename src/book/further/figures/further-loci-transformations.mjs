@@ -110,13 +110,13 @@ export const FIGURES = {
     graph.parametric((t) => pointOnArc(t)[0], (t) => pointOnArc(t)[1], ARC.from, ARC.to);
     graph.line(2, 0, ARC.sample[0], ARC.sample[1], { cls: 'guide' });
     graph.line(-2, 0, ARC.sample[0], ARC.sample[1], { cls: 'guide' });
-    graph.point(2, 0, { label: 'p', dx: 16, dy: 42 });
-    graph.point(-2, 0, { label: 'q', dx: -16, dy: 42, anchor: 'end' });
+    graph.point(2, 0, { label: 'p', dx: 16, dy: 42, open: true });
+    graph.point(-2, 0, { label: 'q', dx: -16, dy: 42, anchor: 'end', open: true });
     graph.point(ARC.sample[0], ARC.sample[1], { label: 'z', dx: 18, dy: -14 });
     return graph.svg({
       id: 'further-loci-transformations-arc',
       title: 'An arc of a circle above the x-axis that starts at the point p, ends at the point q, and has a point z on it joined by dashed segments to p and to q',
-      desc: 'A graph with x from minus 5 to 5 and y from minus 2 to 6, drawn to the same scale on both axes. The dots p at 2, 0 and q at minus 2, 0 are on the x-axis. A smooth arc leaves p, rises on the right, curves over a high point on the y-axis and comes down on the left to q. It is more than half of a circle. The dot z is on the arc, on the right at height 2. Two dashed segments join z to p and to q.',
+      desc: 'A graph with x from minus 5 to 5 and y from minus 2 to 6, drawn to the same scale on both axes. The open dots p at 2, 0 and q at minus 2, 0 are on the x-axis, and are not on the locus. A smooth arc leaves p, rises on the right, curves over a high point on the y-axis and comes down on the left to q. It is more than half of a circle. The dot z is on the arc, on the right at height 2. Two dashed segments join z to p and to q.',
     });
   },
   // ---- lesson 5: the line x = 2 and its image under w = z^2 ----
@@ -128,7 +128,7 @@ export const FIGURES = {
     graph.point(2, 2, { label: 'P', dx: 16, dy: -16 });
     graph.point(0, 8, { label: "P'", dx: 16, dy: -16 });
     graph.text(2, -7, 'line', { anchor: 'start', dx: 16 });
-    graph.text(-4, 0, 'image', { anchor: 'middle', dy: -16 });
+    graph.text(4.4, 3, 'image', { anchor: 'start' });
     return graph.svg({
       id: 'further-loci-transformations-square',
       title: 'The vertical line x equals 2 and its image under w equals z squared, a parabola opening to the left, with a point P on the line and its image P dash on the parabola',

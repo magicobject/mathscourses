@@ -19,6 +19,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { expandMath } from '../scripts/book-math.mjs';
 import { readComplexAnswer } from '../public/js/book-answer-complex.mjs';
 import { assessModArg, readModArg, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
 import {
@@ -52,6 +53,8 @@ const QUESTIONS = SOURCE.split(/(?=<section[ >])/).flatMap((chunk) => {
     };
   });
 });
+/** The text a student sees: the maths shorthand drawn as MathML, then the tags taken away. */
+const renderedText = (html) => decode(plain(expandMath(html)));
 const typed = QUESTIONS.filter((question) => question.type === undefined);
 const choices = QUESTIONS.filter((question) => question.type === 'mc');
 const written = QUESTIONS.filter((question) => question.type === 'show');
@@ -245,7 +248,7 @@ angle(HEADINGS.inverse, 'frac(2pi, 3)', () => argument(reciprocal(polar(2, (2 * 
 number(HEADINGS.inverse, 'y=3x', () => imageOfLine(reciprocal, c(0), c(1, 3)).gradient, { 3: () => 3, '-1/3': () => -1 / 3 });
 number(HEADINGS.inverse, 'x=4', () => imageOfLine(reciprocal, c(4), c(0, 1)).radius, { '1/4': () => 2 * imageOfLine(reciprocal, c(4), c(0, 1)).radius, 8: () => 1 / imageOfLine(reciprocal, c(4), c(0, 1)).radius });
 complexNumber(HEADINGS.inverse, 'y=-2', () => imageOfLine(reciprocal, c(0, -2), c(1)).centre, { '-i/4': () => neg(imageOfLine(reciprocal, c(0, -2), c(1)).centre) });
-number(HEADINGS.inverse, 'abs(z-2)=2', () => { const line = imageOfCircle(reciprocal, c(2), 2); assert.ok(line.line, 'a line'); assert.ok(near(line.from.re, line.to.re), 'a vertical line'); return line.from.re; }, { 4: () => 4, '1/2': () => 1 / 2 });
+number(HEADINGS.inverse, 'abs(z-4)=4', () => { const line = imageOfCircle(reciprocal, c(4), 4); assert.ok(line.line, 'a line'); assert.ok(near(line.from.re, line.to.re), 'a vertical line'); return line.from.re; }, { 8: () => 8, '1/4': () => 1 / 4 });
 number(HEADINGS.inverse, 'abs(z-3)=1', () => imageOfCircle(reciprocal, c(3), 1).centre.re, { '1/3': () => 1 / 3, '3/4': () => 1 / 4 + 1 / 2 });
 // lesson 3
 number(HEADINGS.mobius, 'w=frac(2z+1, z-3)', () => mobius(2, 1, 1, -3)(c(1)).re, { '3/2': () => 3 / 2, '-2/3': () => -2 / 3 });
@@ -281,26 +284,26 @@ number(HEADINGS.mixed, 'y=-1', () => imageOfLine(reciprocal, c(0, -1), c(1)).rad
 number(HEADINGS.mixed, 'w=frac(3z-2, z+1)', () => mobius(3, -2, 1, 1)(c(3)).re, { '7/2': () => mobius(3, -2, 1, -1)(c(3)).re, '4/7': () => 1 / mobius(3, -2, 1, 1)(c(3)).re });
 number(HEADINGS.mixed, 'abs(z-2)=3abs(z+2)', () => apolloniusCircle(c(2), 3, c(-2)).radius, { 3: () => 2 * apolloniusCircle(c(2), 3, c(-2)).radius, '5/2': () => modulus(apolloniusCircle(c(2), 3, c(-2)).centre) });
 complexNumber(HEADINGS.mixed, 'z=1-2i', () => squaring(c(1, -2)), { '5-4i': () => multiplyWithIsquaredPlusOne(c(1, -2), c(1, -2)), '-3+4i': () => conj(squaring(c(1, -2))) });
-angle(HEADINGS.mixed, 'z=-2-2i', () => argument(squaring(c(-2, -2))), { '-3pi/2': () => 2 * argument(c(-2, -2)), '-3pi/8': () => argument(c(-2, -2)) / 2 });
+angle(HEADINGS.mixed, 'z=-3-3i', () => argument(squaring(c(-3, -3))), { '-3pi/2': () => 2 * argument(c(-3, -3)), '-3pi/8': () => argument(c(-3, -3)) / 2 });
 number(HEADINGS.mixed, 'w=5+frac(3, z)', () => imageOfCircle((z) => add(c(5), div(c(3), z)), c(0), 6).radius, { 2: () => 6 / 3, 18: () => 3 * 6 });
 // reading a figure
 complexNumber(HEADINGS.reading, 'w=i z+3', () => imageOfCircle(affine(c(0, 1), c(3)), c(...QUESTION_CIRCLE.centre), QUESTION_CIRCLE.radius).centre, { '-1-2i': () => mul(c(0, 1), c(...QUESTION_CIRCLE.centre)), '4+2i': () => affine(c(0, 1), c(3))(c(2, -1)) });
 number(HEADINGS.reading, 'Find {m:h}', () => bisect((h) => squaring(c(h)).re - QUESTION_PARABOLA.vertex, 0.01, 100), { 9: () => QUESTION_PARABOLA.vertex, 81: () => QUESTION_PARABOLA.vertex ** 2 });
 // exam style
-const examMap = affine(c(3, 4), c(5, -10));
-complexNumber(HEADINGS.exam, 'Find the image of {m:z=1+i}', () => examMap(c(1, 1)), { '-1+7i': () => mul(c(3, 4), c(1, 1)), '12-3i': () => add(multiplyWithIsquaredPlusOne(c(3, 4), c(1, 1)), c(5, -10)) });
-number(HEADINGS.exam, 'multiplies every length', () => modulus(sub(examMap(c(1)), examMap(c(0)))), { 25: () => 3 * 3 + 4 * 4, 7: () => 3 + 4 });
-complexNumber(HEADINGS.exam, 'abs(z-2)=4', () => imageOfCircle(examMap, c(2), 4).centre, { '6+8i': () => mul(c(3, 4), c(2)), '1+18i': () => sub(mul(c(3, 4), c(2)), c(5, -10)) });
+const examMap = affine(c(5, 12), c(18, -26));
+complexNumber(HEADINGS.exam, 'Find the image of {m:z=1+i}', () => examMap(c(1, 1)), { '-7+17i': () => mul(c(5, 12), c(1, 1)), '35-9i': () => add(multiplyWithIsquaredPlusOne(c(5, 12), c(1, 1)), c(18, -26)) });
+number(HEADINGS.exam, 'multiplies every length', () => modulus(sub(examMap(c(1)), examMap(c(0)))), { 169: () => 5 * 5 + 12 * 12, 17: () => 5 + 12 });
+complexNumber(HEADINGS.exam, 'abs(z-2)=4', () => imageOfCircle(examMap, c(2), 4).centre, { '10+24i': () => mul(c(5, 12), c(2)), '-8+50i': () => sub(mul(c(5, 12), c(2)), c(18, -26)) });
 number(HEADINGS.exam, 'imaginary part of', () => reciprocal(c(1, 2)).im, { '2/5': () => abs(reciprocal(c(1, 2)).im), '-2': () => -2 });
-number(HEADINGS.exam, 'abs(z-3)=3', () => { const line = imageOfCircle(reciprocal, c(3), 3); assert.ok(line.line && near(line.from.re, line.to.re), 'a vertical line'); return line.from.re; }, { 6: () => 6, '1/3': () => 1 / 3 });
-angle(HEADINGS.exam, 'frac(pi, 4)} goes', () => argument(reciprocal(polar(1, PI / 4))), { 'pi/4': () => PI / 4, '3pi/4': () => PI - PI / 4 });
+number(HEADINGS.exam, 'passes through the origin', () => { const line = imageOfCircle(reciprocal, c(6), 6); assert.ok(line.line && near(line.from.re, line.to.re), 'a vertical line'); return line.from.re; }, { 12: () => 12, '1/6': () => 1 / 6 });
+angle(HEADINGS.exam, 'frac(3pi, 8)} goes', () => argument(reciprocal(polar(1, (3 * PI) / 8))), { '3pi/8': () => (3 * PI) / 8, '5pi/8': () => PI - (3 * PI) / 8 });
 const examLocus = apolloniusCircle(c(-6), 2, c(3));
 number(HEADINGS.exam, 'larger of their imaginary', () => bisect((y) => modulus(c(3 + 6, y)) - 2 * modulus(c(0, y)), 1e-6, 1e3), { 27: () => examLocus.radius ** 2 - 3 ** 2, 6: () => examLocus.radius });
-number(HEADINGS.exam, 'frac(z-4, z+4)', () => arcCircle(4, PI / 2).radius, { 8: () => 2 * arcCircle(4, PI / 2).radius });
+number(HEADINGS.exam, 'frac(z-5, z+5)', () => arcCircle(5, PI / 2).radius, { 10: () => 2 * arcCircle(5, PI / 2).radius });
 exactNumber(HEADINGS.exam, 'The region {m:R}', () => PI * examLocus.radius ** 2, { '6pi': () => PI * examLocus.radius, '12pi': () => 2 * PI * examLocus.radius });
 complexNumber(HEADINGS.exam, 'z=3-2i', () => squaring(c(3, -2)), { '13-12i': () => multiplyWithIsquaredPlusOne(c(3, -2), c(3, -2)), '5+12i': () => conj(squaring(c(3, -2))) });
 number(HEADINGS.exam, 'focus', () => bisect((f) => hypot(0 - f, 8) - (0 - (-8 - f)), -1, 10), { '-4': () => -4, 4: () => 4 });
-exactNumber(HEADINGS.exam, 'The region {m:S}', () => areaOfSquaredSector(2, PI / 3), { '2pi/3': () => (1 / 2) * 2 * 2 * (PI / 3), '32pi/3': () => 4 * 4 * ((2 * PI) / 3) });
+exactNumber(HEADINGS.exam, 'The region {m:S}', () => areaOfSquaredSector(2, PI / 6), { 'pi/3': () => (1 / 2) * 2 * 2 * (PI / 6), '16pi/3': () => 4 * 4 * ((2 * PI) / 6) });
 
 const readExpected = (mode, key) => (mode === 'complex' ? complexOfKey(key) : valueOfKey(key));
 const expectedMatches = (mode, key, expected) => (mode === 'complex' ? same(complexOfKey(key), expected, 1e-9) : near(valueOfKey(key), expected, isDecimalKey(key) ? 5e-4 : 1e-5));
@@ -364,7 +367,7 @@ test('typed answers are accepted in their other written forms, and no typed ques
   assert.ok(matches('sqrt(8)', findIn(HEADINGS.shift, 'w=(1-i)z+5').keys, 'value'));
   assert.ok(matches('0.25i', findIn(HEADINGS.inverse, 'y=-2').keys, 'complex'));
   assert.ok(matches('3sqrt(2)', findIn(HEADINGS.loci, 'frac(pi, 4)} is an arc').keys, 'value'));
-  assert.ok(matches('1/6', findIn(HEADINGS.exam, 'abs(z-3)=3').keys, 'value'));
+  assert.ok(matches('1/12', findIn(HEADINGS.exam, 'passes through the origin').keys, 'value'));
   const texts = typed.map((question) => readableText(question));
   assert.equal(new Set(texts).size, texts.length, 'no two typed questions have the same text');
   const keys = typed.map((question) => `${question.keys.join(';')}|${question.wrongs.map((wrong) => wrong.values.join(',')).join('|')}`);
@@ -439,14 +442,30 @@ test('every multiple-choice question has one true option, written first, and a c
       if (index === 0) assert.equal(claim, true, `${item.fragments[0]}: the correct option is true`);
       else assert.equal(claim, false, `${item.fragments[0]}: option ${index} is false`);
     });
-    const texts = question.options.map((option) => plain(option.html));
+    const texts = question.options.map((option) => renderedText(option.html));
     assert.equal(new Set(texts).size, texts.length, `${item.fragments[0]}: no two options are the same`);
     const longestWrong = Math.max(...texts.slice(1).map((text) => text.length));
     assert.ok(texts[0].length < longestWrong, `${item.fragments[0]}: the correct option (${texts[0].length} characters) is not the longest (${longestWrong})`);
   }
   assert.equal(seen.size, choices.length, 'every multiple-choice question is checked');
-  const strictlyShortest = choices.filter((question) => { const lengths = question.options.map((option) => plain(option.html).length); return lengths[0] < Math.min(...lengths.slice(1)); });
+  const strictlyShortest = choices.filter((question) => { const lengths = question.options.map((option) => renderedText(option.html).length); return lengths[0] < Math.min(...lengths.slice(1)); });
   assert.ok(strictlyShortest.length <= 0.2 * choices.length, `the correct option is the strict shortest in ${strictlyShortest.length} of ${choices.length} questions (at most 20% allowed)`);
+});
+
+test('no wrong-answer message both says "That is" and "The slip gives"', () => {
+  for (const question of typed) for (const wrong of question.wrongs) assert.ok(!(wrong.message.includes('That is') && wrong.message.includes('The slip gives')), `${readableText(question).slice(0, 50)}: "${wrong.message.slice(0, 40)}"`);
+});
+
+test('no check question repeats the maths of a worked example, a flip example or a prerequisite page', () => {
+  const mathsOf = (html) => [...html.matchAll(/\{m:((?:[^{}]|\{[^{}]*\})*)\}/g)].map((found) => found[1].trim());
+  const worked = [...SOURCE.matchAll(/<div class="worked[^"]*">[\s\S]*?<\/div>/g)].flatMap((found) => mathsOf(found[0]));
+  const flipExample = mathsOf(/<section class="flip-section"[\s\S]*?<\/section>/.exec(SOURCE)?.[0] ?? '');
+  const prerequisites = ['complex-loci', 'complex-exponential-form'].flatMap((name) => [...readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', `${name}.html`), 'utf8').matchAll(/<p class="qtext">([\s\S]*?)<\/p>/g)].flatMap((found) => mathsOf(found[1])));
+  const seenElsewhere = new Set([...worked, ...flipExample, ...prerequisites]);
+  const substantial = (text) => text.length >= 9 && /\d/.test(text) && /[=(]/.test(text) && !text.startsWith('w=') && !text.startsWith('z=frac('); // a map is the subject of a whole lesson, so its definition may come back: the loci, points and numbers may not
+  for (const question of typed.filter((candidate) => !candidate.heading.startsWith(HEADINGS.warm))) {
+    for (const text of mathsOf(question.text).filter(substantial)) assert.ok(!seenElsewhere.has(text), `${readableText(question).slice(0, 60)}: "${text}" is in a worked example, a flip example or a prerequisite question`);
+  }
 });
 
 test('every wrong option explains why it is wrong without giving away the right one', () => {
@@ -475,9 +494,9 @@ test('the show-that parts are true: tested with numbers', () => {
   for (const h of [1, -2, 0.5, 3]) for (const y of [-2, 0.3, 1.7, 4]) { const w = squaring(c(h, y)); assert.ok(near(w.re, h * h - (w.im * w.im) / (4 * h * h), 1e-9), `h = ${h}, y = ${y}`); }
   // exam 1(d): the map leaves 3/2 + 2i unchanged
   assert.ok(same(examMap(c(3 / 2, 2)), c(3 / 2, 2)), 'the fixed point');
-  // exam 2(c): Re z = 1/2 goes to |w - 1| = 1
-  const half = imageOfLine(reciprocal, c(0.5), c(0, 1));
-  assert.ok(same(half.centre, c(1)) && near(half.radius, 1), 'Re z = 1/2');
+  // exam 2(c): Re z = 1/4 goes to |w - 2| = 2
+  const quarter = imageOfLine(reciprocal, c(0.25), c(0, 1));
+  assert.ok(same(quarter.centre, c(2)) && near(quarter.radius, 2), 'Re z = 1/4');
   // exam 3(a): |z + 6| = 2|z - 3| is the circle |z - 6| = 6
   assert.ok(same(examLocus.centre, c(6)) && near(examLocus.radius, 6), 'the locus is |z - 6| = 6');
   // exam 4(b): Im z = 2 goes to u = v^2/16 - 4
