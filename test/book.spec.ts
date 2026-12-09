@@ -306,11 +306,59 @@ test.describe('questions', () => {
     const text = q.getByLabel('What you know so far');
     await text.fill('my secret thought about the problem');
     await q.getByRole('button', { name: /Done: let me try again/ }).click();
-    await expect(text).toHaveValue('');
+    await expect(text).toHaveCount(0); // Done resets the question: the clues, and the box with what was typed, are gone
     await expect(q.locator('.q-input')).toBeFocused();
     const stored = await page.evaluate(() => JSON.stringify({ ...window.localStorage }) + JSON.stringify({ ...window.sessionStorage }));
     expect(stored).not.toContain('secret thought');
     expect(requests).toEqual([]);
+  });
+
+  // Owner's report (9 Dec 2026): "Done: let me try again" put the cursor back in the answer box, but after a right answer
+  // the box was read-only, so nothing could be typed. Done now resets the question so the student can try it afresh.
+  test('"Done: let me try again" resets the question after a wrong answer', async ({ page }) => {
+    await page.goto('/courses/gcse/solving-equations.html');
+    const q = page.locator('.q').first();
+    const input = q.locator('.q-input');
+    await input.fill('999');
+    await q.getByRole('button', { name: 'Check' }).click();
+    await expect(q.locator('.q-feedback')).not.toBeEmpty();
+    const help = q.getByRole('button', { name: /Give me a clue|Another clue/ });
+    await help.click();
+    await help.click();
+    await help.click();
+    await q.getByRole('button', { name: /Done: let me try again/ }).click();
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue('');
+    await expect(input).toBeEditable();
+    await expect(q.locator('.q-feedback')).toBeEmpty();
+    await expect(q.locator('.rungs li')).toHaveCount(0);
+    await expect(q.getByRole('button', { name: 'Give me a clue' })).toBeEnabled();
+    await page.keyboard.type('4');
+    await expect(input).toHaveValue('4');
+  });
+
+  test('"Done: let me try again" after a right answer unlocks the answer box so it can be answered again', async ({ page }) => {
+    await page.goto('/courses/gcse/solving-equations.html');
+    const q = page.locator('.q').first();
+    const input = q.locator('.q-input');
+    const answer = (await q.getAttribute('data-answers'))?.split('|')[0] ?? '';
+    await input.fill(answer);
+    await q.getByRole('button', { name: 'Check' }).click();
+    await expect(q).toHaveClass(/q-correct/);
+    await expect(input).not.toBeEditable();
+    const help = q.getByRole('button', { name: /Another way to see it|Another clue/ });
+    await help.click();
+    await help.click();
+    await help.click();
+    await q.getByRole('button', { name: /Done: let me try again/ }).click();
+    await expect(input).toBeFocused();
+    await expect(input).toBeEditable();
+    await expect(input).toHaveValue('');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.solution')).toBeHidden();
+    await page.keyboard.type(answer);
+    await q.getByRole('button', { name: 'Check' }).click();
+    await expect(q).toHaveClass(/q-correct/);
   });
 
   test('multiple choice explains a wrong pick and celebrates the right one', async ({ page }) => {

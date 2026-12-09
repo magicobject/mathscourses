@@ -36,7 +36,7 @@ const make = (tag, attributes = {}, ...children) => {
  * Build the grid for one question.
  * @param {{ rows: number, cols: number, questionNumber: number, answerBox: HTMLInputElement, idPrefix: string }} options
  *   `answerBox` is the question's ordinary answer box: the grid keeps it up to date and hides it.
- * @returns {{ element: HTMLElement, activeCell: () => HTMLInputElement, isEmpty: () => boolean, mark: (result: { states: string[][] } | null) => void, lock: () => void }}
+ * @returns {{ element: HTMLElement, activeCell: () => HTMLInputElement, isEmpty: () => boolean, mark: (result: { states: string[][] } | null) => void, lock: () => void, reset: () => void }}
  */
 export function createMatrixGrid({ rows, cols, questionNumber, answerBox, idPrefix }) {
   if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || cols < 1 || rows > MAX_SIDE || cols > MAX_SIDE) {
@@ -131,6 +131,17 @@ export function createMatrixGrid({ rows, cols, questionNumber, answerBox, idPref
       element.classList.add('mx-locked');
       for (const line of cells) for (const input of line) input.readOnly = true;
       answerBox.readOnly = true;
+    },
+    /** "Done: let me try again": every box empty, unmarked and editable again. */
+    reset() {
+      element.classList.remove('mx-locked');
+      cells.forEach((line, row) => line.forEach((input, col) => {
+        input.readOnly = false;
+        input.value = '';
+        clearMark(row, col);
+      }));
+      answerBox.readOnly = false;
+      answerBox.value = '';
     },
   };
 }
