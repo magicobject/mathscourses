@@ -17,6 +17,15 @@ test('plain-text form reads as it was written', () => {
   assert.equal(toLinear('abs(x-3)'), '|x - 3|');
 });
 
+test('the partial derivative sign is drawn upright and read as "partial", with a derivative needing no brackets', () => {
+  assert.equal(toLinear('frac(partial f, partial x)'), 'partial f/partial x');
+  assert.equal(toLinear('frac(partial^2 f, partial x^2)'), 'partial^2 f/partial x^2');
+  assert.equal(toLinear('frac(partial^2 f, partial x partial y)'), 'partial^2 f/(partial x partial y)');
+  assert.equal(toLinear('f_x = 2x'), 'f_x = 2x');
+  assert.match(toMathML('frac(partial f, partial x)'), /<mi mathvariant="normal">∂<\/mi><mi>f<\/mi>/);
+  assert.match(toMathML('partial^2 f'), /<msup><mi mathvariant="normal">∂<\/mi><mn>2<\/mn><\/msup>/);
+});
+
 test('MathML has a real structure and a text alternative', () => {
   const m = toMathML('frac(1, 2)');
   assert.match(m, /^<math alttext="1\/2"><mfrac><mrow><mn>1<\/mn><\/mrow><mrow><mn>2<\/mn><\/mrow><\/mfrac><\/math>$/);

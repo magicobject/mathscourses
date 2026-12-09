@@ -849,10 +849,11 @@ test('every accepted answer is accepted by the checker, in the mode the question
   assert.deepEqual([...new Set(typed.map((question) => question.mode))].sort(), ['matrix', 'value']);
 });
 
-test('a fraction in simplest form is right in a grid box, and the same value written another way is only nearly right; the lists of values of k work in either order', () => {
+test('a fraction in simplest form is right in a grid box, and so is the same value written another way (an equal fraction or decimal, 9 Dec 2026); the lists of values of k work in either order', () => {
   const half = find('{m:M=mat(3, 1; 4, 2)}. Type the matrix in the grid');
   assert.ok(matches('1, -1/2 | -2, 3/2', half.keys, 'matrix'));
-  assert.ok(!matches('1, -2/4 | -2, 3/2', half.keys, 'matrix'), 'an unsimplified fraction is not right');
+  assert.ok(matches('1, -2/4 | -2, 3/2', half.keys, 'matrix'), 'an equal unsimplified fraction is right');
+  assert.ok(!matches('1, -0.33 | -2, 3/2', half.keys, 'matrix'), 'a different value is not right');
     assert.ok(!matches('2, -1 | -4, 3', half.keys, 'matrix'), 'the swapped matrix with no division is not right');
   const two = find('{m:mat(k, 1; 6, k-1)} has no inverse');
   for (const typedAnswer of ['3, -2', '-2, 3', '3 or -2', '-2 or 3']) assert.ok(matches(typedAnswer, two.keys, 'value'), typedAnswer);

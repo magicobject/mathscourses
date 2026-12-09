@@ -68,6 +68,7 @@ function tokenise(src) {
       const w = word[0];
       if (FUNCS.has(w) && src[i + w.length] === '(') { out.push({ t: 'func', v: w }); i += w.length; continue; }
       if (SYMS[w]) { out.push({ t: 'named', name: w }); i += w.length; continue; }
+      if (w === 'partial') { out.push({ t: 'partial' }); i += w.length; continue; }
       if (w === 'infinity') { out.push({ t: 'sym', v: '∞' }); i += w.length; continue; }
       if (w === 'deg') { out.push({ t: 'deg' }); i += 3; continue; }
       if (WORDS.has(w)) { out.push({ t: 'word', v: w }); i += w.length; continue; }
@@ -122,6 +123,7 @@ function parse(src) {
       case 'word': return { k: 'word', v: tok.v };
       case 'text': return { k: 'text', v: tok.v };
       case 'deg': return { k: 'deg' };
+      case 'partial': return { k: 'partial' };
       case 'space': return { k: 'space' };
       case 'op': return { k: 'op', v: tok.v, lin: tok.lin, prime: tok.prime };
       case '(': case '[': {
@@ -238,6 +240,7 @@ function ml(n) {
     case 'word': return `<mi mathvariant="normal">${n.v}</mi>`;
     case 'text': return `<mtext>${esc(n.v)}</mtext>`;
     case 'deg': return '<mo>°</mo>';
+    case 'partial': return '<mi mathvariant="normal">∂</mi>';
     case 'space': return '<mspace width="0.5em"></mspace>';
     case 'op': return `<mo>${n.v === '&lt;' ? '&lt;' : n.v === '&gt;' ? '&gt;' : n.v}</mo>`;
     case 'group': return `<mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">${n.open}</mo>${mlSeq(n.body)}<mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">${n.close}</mo></mrow>`;
@@ -279,9 +282,12 @@ function mlFunc({ name, args }) {
 
 // dy and d^2y are one derivative symbol: dy/dx, d^2y/dx^2 need no brackets. Anything with a sign or several terms does.
 const isDerivativeSymbol = (items) => items.length >= 2 && ((items[0].k === 'var' && items[0].v === 'd') || (items[0].k === 'sup' && items[0].base.k === 'var' && items[0].base.v === 'd')) && items.slice(1).every((x) => x.k === 'var');
+// A partial derivative symbol is one partial sign, perhaps squared, then letters: partial f, partial^2 f, partial x^2. Two partial signs (partial x partial y) are bracketed.
+const isPartialSign = (n) => n.k === 'partial' || (n.k === 'sup' && n.base.k === 'partial');
+const isPartialDerivativeSymbol = (items) => items.length >= 2 && isPartialSign(items[0]) && items.slice(1).every((x) => x.k === 'var' || (x.k === 'sup' && x.base.k === 'var'));
 const isFraction = (n) => n.k === 'func' && n.name === 'frac';
 // A lone fraction also needs brackets inside a fraction, or 1/(2/3) and (1/2)/3 would both read "1/2/3".
-const needsBrackets = (items) => !isDerivativeSymbol(items) && (items.length > 1 || (items.length === 1 && (items[0].k === 'op' || isFraction(items[0]))));
+const needsBrackets = (items) => !isDerivativeSymbol(items) && !isPartialDerivativeSymbol(items) && (items.length > 1 || (items.length === 1 && (items[0].k === 'op' || isFraction(items[0]))));
 
 function linSeq(items) {
   let out = '';
@@ -293,10 +299,11 @@ function linSeq(items) {
     if (n.k === 'named' && SYMS[n.name][2] === 'op') { out += ` ${text} `; return; }
     if (n.k !== 'op') {
       const afterBigOperator = prev?.k === 'func' && ['int', 'sum', 'lim'].includes(prev.name);
-      const afterWord = prev?.k === 'word' && ['var', 'num', 'greek', 'sup'].includes(n.k);
+      const afterWord = (prev?.k === 'word' && ['var', 'num', 'greek', 'sup'].includes(n.k)) || (prev && isPartialSign(prev) && n.k !== 'partial' && n.k !== 'sup') || (prev && isPartialSign(prev) && n.k === 'sup' && n.base.k === 'var');
+      const startsPartial = n.k === 'partial' && prev && prev.k !== 'op';
       const startsDifferential = n.k === 'var' && n.v === 'd' && items[i + 1]?.k === 'var' && prev && prev.k !== 'op' && !(prev.k === 'var' && prev.v === 'd');
       const besideMatrix = (n.k === 'matrix' && prev && prev.k !== 'op') || prev?.k === 'matrix'; // "(1/2) matrix with rows ..." not "(1/2)matrix"
-      out += afterBigOperator || afterWord || startsDifferential || besideMatrix ? ` ${text}` : text;
+      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix ? ` ${text}` : text;
       return;
     }
     // "a, b"  "n!"  "-3" (a sign at the start or after another operator) and "x - 1" (a sum).
@@ -321,6 +328,7 @@ function lin(n) {
     case 'word': return n.v;
     case 'text': return n.v;
     case 'deg': return '°';
+    case 'partial': return 'partial';
     case 'space': return ' ';
     case 'op': if (n.lin === '*' && speaking) return '×'; return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
     case 'group': return `${n.open}${linSeq(n.body)}${n.close}`;
