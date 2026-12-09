@@ -196,10 +196,10 @@ const DEGREE_QUESTIONS = new Set([23, 24, 25, 26, 27, 69, 79, 82, 91, 92]);
 const sq3 = Math.sqrt(3);
 const quadraticTSquaredOf = (a, b, c) => quadraticFor(a, b, c);
 // warm-up
-check(0, 'Find {m:tan(2 phi)}', 'number', () => Math.tan(2 * Math.atan(1 / 3)), { 1: () => (2 / 3) / (1 - 1 / 3), '3/5': () => (2 / 3) / (1 + 1 / 9) });
+check(0, 'Find {m:tan(2 phi)}', 'number', () => Math.tan(2 * Math.atan(1 / 5)), { '1/2': () => (2 / 5) / (1 - 1 / 5), '5/13': () => (2 / 5) / (1 + 1 / 25) });
 check(1, 'Given {m:tan(theta)=frac(3, 4)}', 'number', () => Math.cos(Math.atan(0.75)) ** 2, { '4/7': () => 1 / (1 + 0.75), '9/25': () => Math.sin(Math.atan(0.75)) ** 2 });
 check(2, 'upper limit for {m:u}', 'number', () => 2 * 3 + 1, { 3: () => 3, 6: () => 2 * 3 });
-check(3, 'Find {m:sin(theta)} when', 'number', () => Math.sin(2 * Math.asin(5 / 13)), { '60/169': () => (5 / 13) * (12 / 13), '119/169': () => Math.cos(2 * Math.asin(5 / 13)) });
+check(3, 'Find {m:sin(theta)} when', 'number', () => Math.sin(2 * Math.asin(9 / 41)), { '360/1681': () => (9 / 41) * (40 / 41), '1519/1681': () => Math.cos(2 * Math.asin(9 / 41)) });
 check(4, 'frac(6, 1+u^2) du', 'number', () => integrate((u) => 6 / (1 + u * u), 0, 1), { 'pi/4': () => integrate((u) => 1 / (1 + u * u), 0, 1) });
 // lesson 1
 check(5, 'Given {m:t=frac(1, 4)}, find {m:sin(theta)}', 'number', () => sinOfT(0.25), { '8/15': () => tanOfT(0.25), '4/17': () => 0.25 / (1 + 0.0625) });
@@ -229,9 +229,9 @@ check(30, '{m:t=tan(theta/2)=frac(1, 4)} and', 'number', () => 2 * Math.atan(0.2
 // lesson 4
 check(34, 'The substitution gives {m:d theta}', 'number', () => { const k = (t) => (1 + t * t) * derivative(angleFromT, t); assert.ok(close(k(0.4), k(2.2), 1e-7)); return k(0.4); }, { 1: () => 1, '1/2': () => 0.5 });
 check(35, 'upper limit for {m:t=tan(theta/2)}', 'number', () => Math.tan(5 * Math.PI / 12), { '-0.577': () => Math.tan(5 * Math.PI / 6) });
-check(36, 'Find {m:int(0, 2 pi/3) frac(1, 4+cos', 'number', () => integrate((theta) => 1 / (4 + Math.cos(theta)), 0, 2 * Math.PI / 3), { '0.240': () => integrate((theta) => 1 / (4 + Math.cos(theta)), 0, 2 * Math.PI / 3) / 2 });
+check(36, 'Find {m:int(0, pi/2) frac(1, 7+cos', 'number', () => integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2), { '0.103': () => integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2) / 2 });
 check(37, 'Find the exact value of {m:int(pi/3, 2 pi/3) frac(1, sin', 'number', () => integrate((theta) => 1 / Math.sin(theta), Math.PI / 3, 2 * Math.PI / 3), { 'ln(3)/2': () => Math.log(3) / 2 });
-check(38, 'Find {m:int(pi/3, 2 pi/3) frac(1, 1+cos', 'number', () => integrate((theta) => 1 / (1 + Math.cos(theta)), Math.PI / 3, 2 * Math.PI / 3), { '2.309': () => Math.tan(Math.PI / 3) + Math.tan(Math.PI / 6) });
+check(38, 'Find {m:int(pi/2, 5 pi/6) frac(1, 1+cos', 'number', () => integrate((theta) => 1 / (1 + Math.cos(theta)), Math.PI / 2, 5 * Math.PI / 6), { '4.732': () => Math.tan(5 * Math.PI / 12) + Math.tan(Math.PI / 4) });
 check(39, '{m:int() frac(1, t^w) dt}', 'number', () => { const integrand = (t) => (1 / (1 - Math.cos(angleFromT(t)))) * derivative(angleFromT, t); const w = (t) => -Math.log(integrand(t)) / Math.log(t); assert.ok(close(w(0.5), w(2.5), 1e-6)); return w(0.5); }, { 1: () => 1 });
 // lesson 5
 check(42, 'Find the exact value of {m:int(0, pi/2) frac(1, 4+5cos(theta))', 'number', () => integrate((theta) => 1 / (4 + 5 * Math.cos(theta)), 0, Math.PI / 2), { 'ln(2)': () => Math.log(2) });
@@ -450,7 +450,7 @@ const DECIMAL_FACTS = {
   '0.072': integrate((theta) => 1 / (17 + 8 * Math.cos(theta)), 0, Math.PI / 2), '0.098': (Math.atan(1.5) - Math.atan(5 / 12)) / 6, '0.2145': (2 / 3) * Math.atan(1 / 3),
   '0.2318': 0.5 * Math.atan(0.5), '0.32175': Math.atan(1 / 3), '0.46365': Math.atan(0.5), '0.98279': Math.atan(1.5), '0.39479': Math.atan(5 / 12), '0.605': Math.PI / (3 * sq3),
   '0.693': Math.log(2), '1.0986': Math.log(3), '5.4931': 5 * Math.log(3), '5.5': 5 * Math.log(3), '11.0': 10 * Math.log(3),
-  '157.38': atanDegrees(-5 / 12) + 180, '314.8': 2 * (atanDegrees(-5 / 12) + 180), '0.480': integrate((theta) => 1 / (4 + Math.cos(theta)), 0, 2 * Math.PI / 3), '0.240': integrate((theta) => 1 / (4 + Math.cos(theta)), 0, 2 * Math.PI / 3) / 2, '1.155': 2 / sq3, '2.309': sq3 + 1 / sq3, '0.364': Math.tan(20 * DEGREE), '26.57': atanDegrees(0.5), '153.43': atanDegrees(-0.5) + 180, '306.9': 2 * (atanDegrees(-0.5) + 180), '0.6': 3 / 5, '0.75': 3 / 4, '0.25': 1 / 4, '0.5': 1 / 2, '1.5': 3 / 2, '2.4': 12 / 5, '0.8': 4 / 5,
+  '157.38': atanDegrees(-5 / 12) + 180, '314.8': 2 * (atanDegrees(-5 / 12) + 180), '0.206': integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2), '0.103': integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2) / 2, '4.732': 3 + sq3, '0.364': Math.tan(20 * DEGREE), '26.57': atanDegrees(0.5), '153.43': atanDegrees(-0.5) + 180, '306.9': 2 * (atanDegrees(-0.5) + 180), '0.6': 3 / 5, '0.75': 3 / 4, '0.25': 1 / 4, '0.5': 1 / 2, '1.5': 3 / 2, '2.4': 12 / 5, '0.8': 4 / 5,
 };
 test('every decimal printed on the page is a recomputed number, correctly rounded', () => {
   const seen = new Set();
@@ -476,6 +476,26 @@ test('no check question repeats the values given in a worked example, a faded ex
     if (question.heading.startsWith('Exam style') || question.heading.startsWith('Spot the mistake')) continue;
     const given = mathIn(question.text.replace(/<span class="typed">[^<]*<\/span>/g, '')).filter((piece) => /\d/.test(piece) && piece.length >= 9 && !GENERAL.has(piece));
     for (const piece of given) if (exampleMath.has(piece)) repeats.push(`question ${index}: ${piece}`);
+  }
+  assert.deepEqual(repeats, []);
+});
+
+test('no question repeats a question or a value pair from the A-level compound angle page', () => {
+  const alevel = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'trig-compound.html'), 'utf8');
+  const alevelQuestions = alevel.split(/(?=<div class="q")/).filter((block) => block.startsWith('<div class="q"'));
+  assert.ok(alevelQuestions.length >= 10, 'the A-level page has questions, and they were read');
+  const squash = (text) => plain(text.replace(/<span class="typed">[^<]*<\/span>/g, '')).replace(/\s+/g, '');
+  const alevelTexts = new Set(alevelQuestions.map((block) => squash(/<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '')));
+  const alevelAnswers = new Set(alevelQuestions.flatMap((block) => (/data-answers="([^"]*)"/.exec(block)?.[1] ?? '').split(';').map((key) => key.replace(/\s+/g, '')).filter(Boolean)));
+  const alevelMath = new Set(alevelQuestions.flatMap((block) => [...(/<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '').matchAll(/\{m:([^}]*)\}/g)].map((found) => found[1].replace(/\s+/g, ''))));
+  const repeats = [];
+  for (const [index, question] of QUESTIONS.entries()) {
+    const text = squash(question.text);
+    if (alevelTexts.has(text)) repeats.push(`question ${index}: the same question text`);
+    // a value pair: a question here whose given maths expression (with a number in it) is also given in an A-level question, with the same answer
+    const given = [...question.text.matchAll(/\{m:([^}]*)\}/g)].map((found) => found[1].replace(/\s+/g, '')).filter((piece) => /\d/.test(piece) && piece.length >= 9);
+    const sharedGiven = given.filter((piece) => alevelMath.has(piece));
+    if (sharedGiven.length > 0 && question.keys.some((key) => alevelAnswers.has(key.replace(/\s+/g, '')))) repeats.push(`question ${index}: ${sharedGiven.join(', ')} with an answer that page also has`);
   }
   assert.deepEqual(repeats, []);
 });
