@@ -39,8 +39,8 @@ export const FIGURES = {
     graph.point(firstImageX, firstImageY, { label: 'Mv_1', dx: -14, dy: 4, anchor: 'end' });
     graph.point(second[0], second[1], { label: 'v_2', dx: 14, dy: 28 });
     graph.point(secondImageX, secondImageY, { label: 'Mv_2', dx: 14, dy: 32 });
-    graph.text(-0.9, 5.3, 'the line y = 2x', { anchor: 'start' });
-    graph.text(6.9, 3.6, 'the line y = x', { anchor: 'end' });
+    graph.text(0.3, 6.25, 'y = 2x', { anchor: 'start' });
+    graph.text(6.9, 3.6, 'y = x', { anchor: 'end' });
     return graph.svg({
       id: 'diagonalisation-axes',
       title: 'The matrix with rows (7, -2) and (4, 1) applied to two vectors that it only stretches, v_1 along the line y = 2x and v_2 along the line y = x',
@@ -48,13 +48,16 @@ export const FIGURES = {
     });
   },
   'diagonalisation-settling': () => {
-    const graph = plane({ xmin: 0.5, xmax: 1.1, ymin: 0, ymax: 0.5, xstep: 0.1, ystep: 0.1, width: 720, height: 440 });
+    // the axes cross at (0.5, 0), not the origin, so the tick numbers are written here and the plane's own "O" and end numbers are left out
+    const graph = plane({ xmin: 0.5, xmax: 1.1, ymin: 0, ymax: 0.5, xstep: 0.1, ystep: 0.1, width: 720, height: 440, tickLabels: false });
+    for (const x of [0.6, 0.7, 0.8, 0.9, 1]) graph.text(x, 0, String(x), { cls: 'small', dy: 32 });
+    for (const y of [0.1, 0.2, 0.3, 0.4]) graph.text(0.5, y, String(y), { cls: 'small', anchor: 'end', dx: -12, dy: 6 });
     graph.line(0.5, 0.5, 1, 0, { cls: 'guide' });
     SETTLING_POWERS.forEach((times) => {
       const [x, y] = settlingPoint(times);
       graph.point(x, y, { label: `p_${times}`, dx: 14, dy: -14 });
     });
-    graph.point(SETTLING_LIMIT[0], SETTLING_LIMIT[1], { label: 'limit', dx: -14, dy: 28, anchor: 'end' });
+    graph.point(SETTLING_LIMIT[0], SETTLING_LIMIT[1], { label: 'limit', dx: -10, dy: 40, anchor: 'end' });
     graph.text(0.84, 0.44, 'the line x + y = 1', { anchor: 'start' });
     return graph.svg({
       id: 'diagonalisation-settling',
