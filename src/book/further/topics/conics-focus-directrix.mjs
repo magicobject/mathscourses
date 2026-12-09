@@ -1,0 +1,4 @@
+// Search words for the Focus, directrix and eccentricity topic page (src/pages/courses/further-pure/conics-focus-directrix.html).
+export const TOPIC_EXTRAS = {
+  aka: 'focus directrix eccentricity e conic section locus distance from a focus is e times the distance from a directrix PS equals e PM parabola e equals 1 ellipse e less than 1 hyperbola e greater than 1 foci a e directrices x equals plus or minus a over e b squared equals a squared times 1 minus e squared latus rectum focal chord focal distance sum of the distances to the foci tangent to a parabola t y equals x plus a t squared normal to a parabola gradient 1 over t tangent and normal to an ellipse tangent to a hyperbola tangent to a rectangular hyperbola x plus t squared y equals 2 c t implicit differentiation parametric differentiation tangents meet at a t1 t2 chord of contact locus of a midpoint',
+};
