@@ -19,26 +19,26 @@ export const sineAgainstT = (t) => (2 * t) / (1 + t * t);
 export const FIGURES = {
   // ---- lesson 1: why t is undefined at 180 degrees ----
   't-formulae-tan-half': () => {
-    const graph = plane({ xmin: 0, xmax: 240, ymin: 0, ymax: 6, xstep: 30, ystep: 1, xlabel: THETA, ylabel: 't' });
+    const graph = plane({ xmin: 0, xmax: 260, ymin: 0, ymax: 6, xstep: 60, ystep: 1, xlabel: THETA, ylabel: 't' });
     graph.curve(halfAngleTangent, { from: 0, to: 179.9, samples: 720 });
     graph.vline(180);
     graph.point(90, 1, { label: '(90, 1)', dx: 12, dy: 30 });
-    graph.text(186, 3.2, 'undefined', { anchor: 'start' });
-    graph.text(186, 2.7, 'at 180', { anchor: 'start' });
+    graph.text(186, 4.2, 'undefined', { anchor: 'start' });
+    graph.text(186, 3.0, 'at 180', { anchor: 'start' });
     return graph.svg({
       id: 't-formulae-tan-half',
       title: 'The graph of t equals tan of theta over 2 for theta from 0 to 180 degrees, with a vertical line at theta equal to 180',
-      desc: 'A graph with theta in degrees from 0 to 240 and t from 0 to 6. A curve starts at the origin and rises, passing through the dot at 90, 1. It then climbs more and more steeply and leaves the top of the graph just before theta reaches 180. A dashed vertical line at theta equal to 180 is the line the curve never reaches, so t is undefined there.',
+      desc: 'A graph with theta in degrees from 0 to 260 and t from 0 to 6. A curve starts at the origin and rises, passing through the dot at 90, 1. It then climbs more and more steeply and leaves the top of the graph just before theta reaches 180. A dashed vertical line at theta equal to 180 is the line the curve never reaches, so t is undefined there.',
     });
   },
   // ---- question: where is sin theta greatest? (nothing in the picture says) ----
   't-formulae-sine-against-t': () => {
-    const graph = plane({ xmin: 0, xmax: 5, ymin: 0, ymax: 1.2, xstep: 1, ystep: 0.2, xlabel: 't', ylabel: `sin ${THETA}` });
+    const graph = plane({ xmin: 0, xmax: 5, ymin: 0, ymax: 1.25, xstep: 1, ystep: 0.5, xlabel: 't', ylabel: `sin ${THETA}` });
     graph.curve(sineAgainstT, { from: 0, to: 5, samples: 500 });
     return graph.svg({
       id: 't-formulae-sine-against-t',
       title: 'The value of sin theta plotted against t, for t from 0 to 5',
-      desc: 'A graph with t from 0 to 5 and the value of sine theta from 0 to 1.2. A smooth curve starts at the origin, rises to a highest point, and then falls gradually, getting closer to the t-axis without touching it by the right-hand edge of the graph.',
+      desc: 'A graph with t from 0 to 5 and the value of sine theta from 0 to 1.25. A smooth curve starts at the origin, rises to a highest point, and then falls gradually, getting closer to the t-axis without touching it by the right-hand edge of the graph.',
     });
   },
 };

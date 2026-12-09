@@ -202,7 +202,7 @@
       <ol class="ladder"><li>{m:t^2=frac(9, 16)}, so {m:1-t^2=frac(7, 16)} and {m:1+t^2=frac(25, 16)}.</li><li>Divide: {m:frac(7/16, 25/16)}.</li></ol>
       <ul class="wrong">
         <li data-if="7/16">You stopped at the numerator {m:1-t^2=frac(7, 16)}. The formula divides it by {m:1+t^2=frac(25, 16)}, which gives {m:frac(7, 25)}.</li>
-        <li data-if="25/7">You turned the fraction upside down. {m:cos(theta)=frac(1-t^2, 1+t^2)=frac(7/16, 25/16)=frac(7, 25)}.</li>
+        <li data-if="25/7">You turned the fraction upside down, which gives {m:frac(25, 7)}. {m:cos(theta)=frac(1-t^2, 1+t^2)=frac(7/16, 25/16)=frac(7, 25)}.</li>
       </ul>
       <div class="solution"><p>{m:cos(theta)=frac(7/16, 25/16)=frac(7, 25)}.</p></div>
     </div>
@@ -226,7 +226,7 @@
       <p class="qtext">For which value of {m:theta}, from {m:0deg} to {m:360deg}, is {m:t=tan(theta/2)} undefined? Type only the number of degrees.</p>
       <ol class="ladder"><li>The tangent of an angle is undefined at {m:90deg}.</li><li>Which {m:theta} makes {m:theta/2} equal to that angle?</li></ol>
       <ul class="wrong">
-        <li data-if="90">You gave the value of {m:theta/2}, where the tangent is undefined. {m:theta} is twice that, so {m:theta=180deg}.</li>
+        <li data-if="90">You gave 90, the value of {m:theta/2} where the tangent is undefined. {m:theta} is twice that, so {m:theta=180deg}.</li>
       </ul>
       <div class="solution"><p>{m:tan(theta/2)} is undefined when {m:theta/2=90deg}, so {m:theta=180deg}.</p></div>
     </div>
@@ -500,7 +500,7 @@
       <p class="qtext">{m:8 cos(theta)+15 sin(theta)=17} has exactly one solution for {m:0<=theta<360deg}. Find it, to 1 decimal place. Type only the number.</p>
       <ol class="ladder"><li>The quadratic is {m:25t^2-30t+9=0}, which is a perfect square.</li><li>{m:(5t-3)^2=0}, so {m:t=0.6}. Then {m:theta/2=30.96deg} (keep two decimal places).</li></ol>
       <ul class="wrong">
-        <li data-if="31">You stopped at {m:theta/2=tan^(-1)(0.6)=30.96deg}. The angle {m:theta} is twice that, {m:theta=61.9deg}.</li>
+        <li data-if="31">You stopped at {m:theta/2=tan^(-1)(0.6)=30.96deg}, which is 31 to the nearest degree. The angle {m:theta} is twice that, {m:theta=61.9deg}.</li>
       </ul>
       <div class="solution"><p>{m:25t^2-30t+9=(5t-3)^2=0}, so {m:t=frac(3, 5)}. {m:theta/2=30.96deg}, so {m:theta=61.9deg}.</p></div>
     </div>
@@ -541,7 +541,7 @@
       <p class="qtext">{m:2 cos(theta)+sin(theta)=4} becomes {m:6t^2-2t+2=0}. Find the discriminant {m:b^2-4a c} of this quadratic in {m:t}, with {m:a=6}, {m:b=-2} and {m:c=2}. Type only the number.</p>
       <ol class="ladder"><li>{m:b^2=(-2)^2}.</li><li>{m:4a c=4*6*2}.</li></ol>
       <ul class="wrong">
-        <li data-if="-52">You squared {m:-2} as {m:-4}. A square is never negative: {m:(-2)^2=4}, so the discriminant is {m:4-48=-44}.</li>
+        <li data-if="-52">You squared {m:-2} as {m:-4}, which gives {m:-4-48=-52}. A square is never negative: {m:(-2)^2=4}, so the discriminant is {m:4-48=-44}.</li>
       </ul>
       <div class="solution"><p>{m:(-2)^2-4*6*2=4-48=-44}. It is negative, so the equation has no solution.</p></div>
     </div>
@@ -676,7 +676,7 @@
       <ol class="ladder"><li>Differentiate {m:t=tan(theta/2)} with respect to {m:theta}.</li><li>The chain rule gives a factor {m:frac(1, 2)}, so {m:frac(dt, d theta)=frac(1, 2)(1+t^2)}.</li></ol>
       <ul class="wrong">
         <li data-if="1">You left out the factor {m:frac(1, 2)} from the chain rule, so {m:frac(dt, d theta)=1+t^2} and the number was 1. With the {m:frac(1, 2)}, {m:frac(dt, d theta)=frac(1+t^2, 2)}, so the number is 2.</li>
-        <li data-if="1/2">You did not turn {m:frac(dt, d theta)=frac(1+t^2, 2)} upside down. {m:d theta} goes on the numerator, so {m:d theta=frac(2, 1+t^2) dt}, and the number is 2.</li>
+        <li data-if="1/2">You did not turn {m:frac(dt, d theta)=frac(1+t^2, 2)} upside down, so the number was {m:frac(1, 2)}. {m:d theta} goes on the numerator, so {m:d theta=frac(2, 1+t^2) dt}, and the number is 2.</li>
       </ul>
       <div class="solution"><p>{m:frac(dt, d theta)=frac(1+t^2, 2)}, so {m:d theta=frac(2, 1+t^2) dt}. The number is 2.</p></div>
     </div>
@@ -724,7 +724,7 @@
       <p class="qtext">The substitution is used on {m:int() frac(1, 3+cos(theta)) d theta}. What integral in {m:t} does it give?</p>
       <ul class="options">
         <li data-correct>{m:int() frac(1, 2+t^2) dt}</li>
-        <li data-why="That is the integral for 2 plus cos theta, where the denominator is 3 plus t squared and the numerator is 2. For 3 plus cos theta the denominator is 4 plus 2t squared, and the 2 on top cancels with one factor of 2 in it.">{m:int() frac(2, 3+t^2) dt}</li>
+        <li data-why="That is the integral for 2 plus cos theta, where the denominator is 3 plus t squared and the numerator is 2. For 3 plus cos theta the denominator is 4 plus 2t squared, and the 2 in the numerator cancels with one factor of 2 in it.">{m:int() frac(2, 3+t^2) dt}</li>
         <li data-why="That has the wrong sign on the t squared term. The cosine is 1 minus t squared over 1 plus t squared, so 3 plus cos theta gives a plus sign on t squared in the denominator, not a minus.">{m:int() frac(1, 2-t^2) dt}</li>
       </ul>
       <ol class="ladder"><li>{m:3+cos(theta)=frac(3+3t^2+1-t^2, 1+t^2)}.</li><li>The numerator is {m:4+2t^2}. Multiply the reciprocal by {m:frac(2, 1+t^2)}.</li></ol>
@@ -1030,9 +1030,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ana says:</b> For {m:5 cos(theta)+12 sin(theta)=-5} I get {m:5(1-t^2)+24t=-5(1+t^2)}, which gives {m:24t+10=0} and {m:t=-frac(5, 12)}. So {m:theta/2=157.38deg} and {m:theta=314.8deg}. That is the only solution. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:theta=180deg} is also a solution, because {m:5(-1)+12*0=-5}. The method cannot see it</li>
-        <li data-why="The working is right: adding 180 degrees to the negative angle is the correct way to get the half angle in the right range. The angle 314.8 degrees is a true solution, and what is missing is another one.">The half angle should not have 180 degrees added to it</li>
-        <li data-why="The t squared terms cancel, so the equation is linear and has only the one root. There is no second root hidden in the algebra, and the missing solution is outside the method.">The quadratic has a second root that she missed</li>
+        <li data-correct>{m:theta=180deg} is also a solution, and the method cannot see it</li>
+        <li data-why="The working is right: adding 180 degrees to the negative angle is the correct way to get the half angle in the right range. The angle 314.8 degrees is a true solution, and what is missing is another one.">The half angle should not have had 180 degrees added to it at all</li>
+        <li data-why="The t squared terms cancel, so the equation is linear and has only the one root. There is no second root hidden in the algebra, and the missing solution is outside the method.">The quadratic has a second root that she missed when solving it</li>
       </ul>
       <ol class="ladder"><li>The {m:t^2} terms cancelled. What does that tell you about {m:c} and {m:a}?</li><li>Test {m:theta=180deg} in the original equation.</li></ol>
       <div class="solution"><p>Here {m:c=-a=-5}, so {m:theta=180deg} satisfies the equation. The solutions are {m:theta=180deg} and {m:theta=314.8deg}.</p></div>
@@ -1040,9 +1040,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> I solved an equation for {m:0<=theta<360deg} and got {m:t=-3}. Then {m:theta=2tan^(-1)(-3)=-143.1deg}, which is outside the range, so this root gives no solution. What went wrong?</p>
       <ul class="options">
-        <li data-correct>An angle outside the range can be brought in by adding {m:360deg}, so {m:theta=216.9deg} is a solution</li>
-        <li data-why="The value of t equal to minus 3 is a perfectly good value, because tan of a half angle can be negative when the half angle is between 90 and 180 degrees. It does not need to be rejected.">A negative value of {m:t} is never allowed</li>
-        <li data-why="The angle was found from the right formula, and the arithmetic is right: two times minus 71.57 is minus 143.1. The fault is in discarding it without bringing it into the range.">The inverse tangent should have been taken of {m:3} instead</li>
+        <li data-correct>Add {m:360deg} to bring it in: {m:theta=216.9deg} is a solution</li>
+        <li data-why="The value of t equal to minus 3 is a perfectly good value, because tan of a half angle can be negative when the half angle is between 90 and 180 degrees. It does not need to be rejected.">A negative value of {m:t} is never allowed, so this root should be thrown away</li>
+        <li data-why="The angle was found from the right formula, and the arithmetic is right: two times minus 71.57 is minus 143.1. The fault is in discarding it without bringing it into the range.">The inverse tangent should have been taken of {m:3} instead of {m:-3}, to give a positive angle</li>
       </ul>
       <ol class="ladder"><li>Angles that differ by {m:360deg} are the same direction.</li><li>Add {m:360deg} to {m:-143.1deg}.</li></ol>
       <div class="solution"><p>{m:-143.1deg+360deg=216.9deg}. Check: {m:theta/2=-71.57deg+180deg=108.43deg}, and {m:2*108.43=216.9}.</p></div>
@@ -1050,9 +1050,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cleo says:</b> For {m:3 cos(theta)+sin(theta)=2} I write {m:3(1-t^2)+2t=2}, and then {m:-3t^2+2t+1=0}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The right-hand side needs multiplying by {m:1+t^2} too: {m:3(1-t^2)+2t=2(1+t^2)}, which gives {m:5t^2-2t-1=0}</li>
-        <li data-why="The two formulae were put in correctly. The numerators 1 minus t squared and 2t are right. What was left out is that 1 plus t squared has to multiply the right-hand side as well as the left.">She used the wrong formula for the sine</li>
-        <li data-why="The equation is not made simpler by dividing by 1 plus t squared. The step needed is multiplying every term, including the number on the right, by 1 plus t squared.">She should have divided the right-hand side by {m:1+t^2}</li>
+        <li data-correct>Multiply the right side by {m:1+t^2} too, to get {m:5t^2-2t-1=0}</li>
+        <li data-why="The two formulae were put in correctly. The numerators 1 minus t squared and 2t are right. What was left out is that 1 plus t squared has to multiply the right-hand side as well as the left.">She used the wrong formula for the sine, so the term in {m:t} is wrong</li>
+        <li data-why="The equation is not made simpler by dividing by 1 plus t squared. The step needed is multiplying every term, including the number on the right, by 1 plus t squared.">She should have divided the right-hand side by {m:1+t^2} instead of multiplying it</li>
       </ul>
       <ol class="ladder"><li>Every term is multiplied by {m:1+t^2}, including the constant 2.</li><li>What does {m:2} become?</li></ol>
       <div class="solution"><p>{m:3-3t^2+2t=2+2t^2}, so {m:0=5t^2-2t-1}.</p></div>
@@ -1060,9 +1060,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> {m:int(0, pi/2) frac(1, 1+cos(theta)) d theta=int(0, pi/2) 1 dt=pi/2}, because the integrand becomes 1. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The limits were not changed: for {m:t} they are {m:0} to {m:1}, so the value is {m:1}</li>
-        <li data-why="The integrand is right: 1 plus cos theta is 2 over 1 plus t squared, and d theta is 2 over 1 plus t squared times dt, so everything cancels to 1. The mistake is in the limits.">The integrand should not be 1</li>
-        <li data-why="The integral of 1 with respect to t is t, and that part is right. The value pi over 2 comes from putting the old limits into a variable that has new limits.">The integral of {m:1} is {m:0}</li>
+        <li data-correct>The limits for {m:t} are {m:0} to {m:1}, so the value is {m:1}</li>
+        <li data-why="The integrand is right: 1 plus cos theta is 2 over 1 plus t squared, and d theta is 2 over 1 plus t squared times dt, so everything cancels to 1. The mistake is in the limits.">The integrand should not be 1, because the factors do not cancel</li>
+        <li data-why="The integral of 1 with respect to t is t, and that part is right. The value pi over 2 comes from putting the old limits into a variable that has new limits.">The integral of {m:1} is {m:0}, so the answer would be zero</li>
       </ul>
       <ol class="ladder"><li>The limits are values of {m:theta}. What are the values of {m:t}?</li><li>{m:t=tan(theta/2)} at {m:theta=frac(pi, 2)}.</li></ol>
       <div class="solution"><p>{m:theta=frac(pi, 2)} gives {m:t=tan(frac(pi, 4))=1}, so the integral is {m:[t]_0^1=1}.</p></div>
@@ -1070,9 +1070,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> {m:tan(theta)=frac(2t, 1+t^2)}, so when {m:t=frac(1, 2)} I get {m:tan(theta)=frac(1, 5/4)=frac(4, 5)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>That is {m:sin(theta)}. For {m:tan(theta)} the denominator is {m:1-t^2}, which gives {m:frac(1, 3/4)=frac(4, 3)}</li>
-        <li data-why="The value of t equal to one half is fine. The fault is that the denominator belongs to the sine formula, and the tangent has 1 minus t squared on the denominator.">The value of {m:t} should be {m:2}</li>
-        <li data-why="The arithmetic is right: 1 over five quarters is four fifths. The fault is that she used the sine formula and called it the tangent.">{m:frac(1, 5/4)} is not {m:frac(4, 5)}</li>
+        <li data-correct>That is {m:sin(theta)}. Tangent has {m:1-t^2}, giving {m:frac(4, 3)}</li>
+        <li data-why="The value of t equal to one half is fine. The fault is that the denominator belongs to the sine formula, and the tangent has 1 minus t squared on the denominator.">The value of {m:t} should have been {m:2} rather than {m:frac(1, 2)}</li>
+        <li data-why="The arithmetic is right: 1 over five quarters is four fifths. The fault is that she used the sine formula and called it the tangent.">{m:frac(1, 5/4)} is not equal to {m:frac(4, 5)}, so the sum is wrong</li>
       </ul>
       <ol class="ladder"><li>Which formula has {m:1+t^2} on the denominator?</li><li>Check: {m:sin(theta)} and {m:cos(theta)} with {m:t=frac(1, 2)} are {m:frac(4, 5)} and {m:frac(3, 5)}.</li></ol>
       <div class="solution"><p>{m:tan(theta)=frac(sin(theta), cos(theta))=frac(4/5, 3/5)=frac(4, 3)}, which agrees with {m:frac(2t, 1-t^2)}.</p></div>
@@ -1095,7 +1095,7 @@
       <p class="qtext">Given {m:t=frac(2, 3)}, find {m:tan(theta)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:t^2=frac(4, 9)}, so {m:1-t^2=frac(5, 9)}.</li><li>{m:tan(theta)=frac(2t, 1-t^2)=frac(4/3, 5/9)}.</li></ol>
       <ul class="wrong">
-        <li data-if="12/13">You used the sine formula, with {m:1+t^2=frac(13, 9)} on the denominator. The tangent has {m:1-t^2=frac(5, 9)}, so {m:tan(theta)=frac(4/3, 5/9)=frac(12, 5)}.</li>
+        <li data-if="12/13">You used the sine formula, with {m:1+t^2=frac(13, 9)} on the denominator, which gives {m:frac(12, 13)}. The tangent has {m:1-t^2=frac(5, 9)}, so {m:tan(theta)=frac(4/3, 5/9)=frac(12, 5)}.</li>
       </ul>
       <div class="solution"><p>{m:tan(theta)=frac(4/3, 5/9)=frac(4, 3)*frac(9, 5)=frac(12, 5)}.</p></div>
     </div>

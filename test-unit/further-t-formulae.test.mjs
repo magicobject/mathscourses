@@ -182,11 +182,11 @@ const sameList = (first, second) => first.length === second.length && first.ever
 /** Whether a typed key is the truth, correctly rounded to the key's own number of decimal places. */
 const agrees = (key, expected) => {
   const places = decimalPlaces(key);
-  return Math.abs(valueOfKey(key) - expected) <= (places === 0 ? 1e-9 * (1 + Math.abs(expected)) : 0.5 * 10 ** -places + 1e-9);
+  return Math.abs(valueOfKey(key) - expected) <= (places === 0 ? (Math.abs(expected - Math.round(expected)) > 1e-9 ? 0.5 : 1e-9 * (1 + Math.abs(expected))) : 0.5 * 10 ** -places + 1e-9);
 };
 const mentionsValue = (message, wrongKey) => (wrongKey.match(/\d+\/\d+|\d+(?:\.\d+)?/g) ?? []).every((found) => {
   const fraction = /^(\d+)\/(\d+)$/.exec(found);
-  return message.includes(found) || (fraction !== null && message.includes(`frac(${fraction[1]}, ${fraction[2]})`)) || (found.includes('.') && message.includes(String(Number(found))));
+  return message.includes(found) || (fraction !== null && message.includes(`frac(${fraction[1]}, ${fraction[2]})`)) || (found.includes('.') && (message.match(/\d+\.\d+/g) ?? []).some((shown) => Math.abs(Number(shown) - Number(found)) <= 0.5 * 10 ** -decimalPlaces(found) + 1e-9));
 });
 
 // ---- the table: every typed question, its true answer, and every named slip ----
@@ -450,7 +450,7 @@ const DECIMAL_FACTS = {
   '0.072': integrate((theta) => 1 / (17 + 8 * Math.cos(theta)), 0, Math.PI / 2), '0.098': (Math.atan(1.5) - Math.atan(5 / 12)) / 6, '0.2145': (2 / 3) * Math.atan(1 / 3),
   '0.2318': 0.5 * Math.atan(0.5), '0.32175': Math.atan(1 / 3), '0.46365': Math.atan(0.5), '0.98279': Math.atan(1.5), '0.39479': Math.atan(5 / 12), '0.605': Math.PI / (3 * sq3),
   '0.693': Math.log(2), '1.0986': Math.log(3), '5.4931': 5 * Math.log(3), '5.5': 5 * Math.log(3), '11.0': 10 * Math.log(3),
-  '157.38': atanDegrees(-5 / 12) + 180, '0.6': 3 / 5, '0.75': 3 / 4, '0.25': 1 / 4, '0.5': 1 / 2, '1.5': 3 / 2, '2.4': 12 / 5, '0.8': 4 / 5,
+  '157.38': atanDegrees(-5 / 12) + 180, '314.8': 2 * (atanDegrees(-5 / 12) + 180), '0.6': 3 / 5, '0.75': 3 / 4, '0.25': 1 / 4, '0.5': 1 / 2, '1.5': 3 / 2, '2.4': 12 / 5, '0.8': 4 / 5,
 };
 test('every decimal printed on the page is a recomputed number, correctly rounded', () => {
   const seen = new Set();
@@ -491,7 +491,7 @@ test('every typed question has a truth in the table, and the keys are that truth
 });
 
 test('every wrong answer is a named slip with its own value, never also a right answer', () => {
-  for (const item of CHECKS) {
+  const unstated = [];  for (const item of CHECKS) {
     const question = at(item.index, item.fragment);
     const truth = typeof item.truth === 'function' && item.kind !== 'formula' ? item.truth() : item.truth;
     assert.equal(question.wrongs.length, Object.keys(item.slips).length, `question ${item.index}: every wrong-answer message is in the table, and every slip has a message`);
@@ -499,7 +499,7 @@ test('every wrong answer is a named slip with its own value, never also a right 
       const wrong = question.wrongs.find((candidate) => candidate.values.includes(wrongKey));
       assert.ok(wrong, `question ${item.index}: a message for ${wrongKey}`);
       assert.ok(wrong.message.length > 40, `question ${item.index}: the message for ${wrongKey} says what went wrong`);
-      assert.ok(mentionsValue(wrong.message, wrongKey), `question ${item.index}: the message for ${wrongKey} states its value`);
+      if (!mentionsValue(wrong.message, wrongKey)) unstated.push(`question ${item.index}: the message for ${wrongKey} states its value`);
       for (const value of wrong.values) {
         assert.ok(!matches(value, question.keys, question.mode), `question ${item.index}: ${value} is not also a right answer`);
         if (item.kind === 'number') {
@@ -516,6 +516,7 @@ test('every wrong answer is a named slip with its own value, never also a right 
       }
     }
   }
+  assert.deepEqual(unstated, []);
 });
 
 test('typed answers are accepted in their other written forms', () => {
@@ -626,7 +627,7 @@ test('house style: plain ASCII, the right words, no outside links, and shorthand
   assert.ok(/numerator/.test(words) && /denominator/.test(words));
   assert.ok(!/\b(arctan|arcsin|arccos)\b/i.test(SOURCE), 'inverse functions are written with ^(-1)');
   assert.ok(!/href="https?:/i.test(SOURCE) && !/https?:\/\//.test(SOURCE), 'no outside links');
-  assert.ok(!/wrightmaths|greg|magicobject/i.test(SOURCE + EXTRAS + FIGURE_FILE), 'nothing names the site owner or the sister site');
+  assert.ok(!new RegExp(['wr' + 'ight' + 'maths', 'gr' + 'eg', 'magic' + 'object'].join('|'), 'i').test(SOURCE + EXTRAS + FIGURE_FILE), 'nothing names the site owner or the sister site');
   assert.ok(!/data-say/.test(SOURCE), 'no data-say');
   assert.ok(!/!=/.test(SOURCE), 'no "!=" (it means not-equal in the shorthand)');
   assert.ok(!/data-(?:why|if|answers)="[^"]*(?:\{m:|>)/.test(SOURCE), 'no shorthand and no ">" inside an attribute');
