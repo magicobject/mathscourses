@@ -92,8 +92,8 @@ test('every typed number answer is worked out again from the question, and each 
   const linearParticular = (c, g) => g / (2 - c);
   const particular = (c, d, g) => g / (1 - c - d);
   // warm-up and recap
-  const warm = sequence(6, (u) => 2 * u - 1, 3);
-  expectNumber('{m:u_1=6} and {m:u_(n+1)=2u_n-1}. Work out {m:u_3}', warm[2], [warm[1], 4 * 6]);
+  const warm = sequence(1, (u) => 4 * u + 3, 3);
+  expectNumber('{m:u_1=1} and {m:u_(n+1)=4u_n+3}. Work out {m:u_3}', warm[2], [warm[1], 4 * warm[1]]);
   assert.deepEqual(roots(7, -10), [5, 2]);
   expectNumber('Solve {m:m^2-7m+10=0}. Type the larger root', 5, [2, 10]);
   expectNumber('A geometric sequence has first term 3', 3 * 2 ** 4, [3 * 2 ** 5, 3 * 2 * 5]);
@@ -108,11 +108,11 @@ test('every typed number answer is worked out again from the question, and each 
   const tank = sequence(96, (u) => (2 / 3) * u + 20, 3);
   expectNumber('A tank holds 96 litres', tank[2], [tank[1], (2 / 3) * tank[1]]);
   expectNumber('fixed point {m:L} of {m:u_(n+1)=frac(2, 5)u_n+9}', fixedPoint(2 / 5, 9), [9 / (1 + 2 / 5), 9]);
-  expectNumber('{m:u_1=7} and {m:u_(n+1)=u_n-3}. Work out {m:u_20}', sequence(7, (u) => u - 3, 20)[19], [7 - 3 * 20, 19 * -3]);
+  expectNumber('{m:u_1=9} and {m:u_(n+1)=u_n-5}. Work out {m:u_20}', sequence(9, (u) => u - 5, 20)[19], [9 - 5 * 20, 19 * -5]);
   // lesson 2
   expectNumber('{m:u_(n+1)=frac(2, 3)u_n+5} settle down', fixedPoint(2 / 3, 5), [5, 5 / (1 + 2 / 3)]);
   expectNumber('Type the number that the terms approach', 7, [7 + 4, 4]);
-  const powerOfThree = sequence(4, (u) => 3 * u - 6, 12);
+  const powerOfThree = sequence(5, (u) => 3 * u - 8, 12);
   const firstOver500 = firstPast(powerOfThree, 500);
   expectNumber('for which {m:u_n>500}', firstOver500, [firstOver500 - 1, powerOfThree[firstOver500 - 1]]);
   expectNumber('{m:u_100}', sequence(3, (u) => 8 - u, 100)[99], [3, 4]);
@@ -178,8 +178,8 @@ test('every typed number answer is worked out again from the question, and each 
   assert.ok(range(1, 15).every((n) => extra(n) === 1 - 2 * n));
   expectNumber('Work out {m:f(4)}', extra(4), [-extra(4), 3 * (3 ** 4 + 4)]);
   // mixed review
-  const fourRule = sequence(2, (u) => 4 * u - 3, 4);
-  expectNumber('{m:u_1=2} and {m:u_(n+1)=4u_n-3}. Work out {m:u_4}', fourRule[3], [fourRule[2], 4 * fourRule[2]]);
+  const fourRule = sequence(3, (u) => 4 * u - 5, 4);
+  expectNumber('{m:u_1=3} and {m:u_(n+1)=4u_n-5}. Work out {m:u_4}', fourRule[3], [fourRule[2], 4 * fourRule[2]]);
   expectNumber('fixed point {m:L} of {m:u_(n+1)=frac(5, 6)u_n+7}', fixedPoint(5 / 6, 7), [7, 7 * 5]);
   expectNumber('{m:u_n=3+2*4^(n-1)}. Work out {m:u_3}', 3 + 2 * 4 ** 2, [3 + 2 * 4 ** 3, (3 + 2) * 4 ** 2]);
   expectNumber('has the auxiliary equation {m:m^2=4m+21}', roots(4, 21)[0], [-3, 21]);
@@ -248,10 +248,10 @@ test('every closed form for a first-order rule agrees with the rule, and its fix
   firstOrder(-1 / 2, 12, 2, (n) => 8 - 6 * (-0.5) ** (n - 1), 'lesson 2, both sides');
   firstOrder(2, -10, 11, (n) => 10 + 2 ** (n - 1), 'lesson 2, multiplier above 1');
   firstOrder(-1, 6, 2, (n) => 3 + (-1) ** n, 'lesson 2, multiplier -1');
-  firstOrder(3, -6, 4, (n) => 3 + 3 ** (n - 1), 'lesson 2, powers of 3');
+  firstOrder(3, -8, 5, (n) => 4 + 3 ** (n - 1), 'lesson 2, powers of 3');
   firstOrder(2, -5, 9, (n) => 5 + 2 ** (n + 1), 'lesson 1, which formula');
   firstOrder(4, -6, 3, (n) => 2 + 4 ** (n - 1), 'lesson 6, first-order proof');
-  firstOrder(3, -2, 4, (n) => 3 ** n + 1, 'lesson 6, faded example');
+  firstOrder(3, -6, 5, (n) => 3 + 2 * 3 ** (n - 1), 'lesson 6, faded example');
   firstOrder(5, -8, 3, (n) => 2 + 5 ** (n - 1), 'lesson 6, check set');
   firstOrder(0.8, 150, 1200, (n) => 750 + 450 * 0.8 ** (n - 1), 'exam, the insects');
   firstOrder(2, 3, 1, (n) => 2 ** (n + 1) - 3, 'exam, doubling');
@@ -502,21 +502,21 @@ test('every option of a multiple-choice question is tested as a formula, an equa
   const settlesAt = (first) => sequence(first, (u) => 0.5 * u + 3, 80)[79];
   expectOptions('is changed, and {m:a} and {m:b} stay the same', [near(settlesAt(1), settlesAt(100)), near(settlesAt(100) - settlesAt(1), 99), Math.abs(settlesAt(100) - 6) > 1e-6]);
   // spot the mistake: the claim in the correct option is checked, and the claims in the others are shown false
-  assert.ok(near(fixedPoint(3, 8), -4) && !near(3 * 2 + 8, 2), 'Ana: the fixed point is -4, not 2');
+  assert.ok(near(fixedPoint(5, 8), -2) && !near(5 * 2 + 8, 2), 'Ana: the fixed point is -2, not 2');
   expectOptions('Ana says', [true, false, false]);
   const gapFormula = (a, L, u1, n) => L + (u1 - L) * a ** n;
   assert.ok(!near(gapFormula(2, 3, 5, 1), 5), 'Ben: the power n gives the wrong first term');
   expectOptions('Ben says', [true, false, false]);
   assert.ok(solvesSecond((A, B, n) => (A + B) * 3 ** n, 6, -9) && !isGeneral((A, B, n) => (A + B) * 3 ** n, 6, -9), 'Cara: A 3^n + B 3^n is one function');
   expectOptions('Cara says', [true, false, false]);
-  assert.ok(quadraticHasRoots([1, -5, 6], [2, 3]) && !quadraticHasRoots([1, 5, -6], [2, 3]));
+  assert.ok(quadraticHasRoots([1, -10, 24], [4, 6]) && !quadraticHasRoots([1, 10, -24], [4, 6]));
   expectOptions('Dev says', [true, false, false]);
   expectOptions('Eli says', [true, false, false]);
   expectOptions('Fay says', [true, false, false]);
-  const gus = sequence(2, (u) => -3 * u + 4, 8).map((term) => Math.abs(term - 1));
+  const gus = sequence(4, (u) => -2 * u + 9, 8).map((term) => Math.abs(term - 3));
   assert.ok(gus.every((gap, i) => i === 0 || gap > gus[i - 1]));
   expectOptions('Gus says', [true, false, false]);
-  assert.ok(!constantTrialWorks(5, -4, 9));
+  assert.ok(!constantTrialWorks(6, -5, 10));
   expectOptions('Hana says', [true, false, false]);
   // every multiple-choice question has been given a test above, so a new one cannot slip in unchecked
   assert.deepEqual(choices.filter((question) => !checkedChoices.has(question)).map((question) => plain(question.text).slice(0, 60)), []);
@@ -573,7 +573,7 @@ test('every plain-number equation in a hint, message, solution or mark scheme is
     if (!values.every((value) => near(value, values[0]))) wrong.push(found[1]);
   }
   // the only false equations are the ones the page shows on purpose: a trial that fails (0 = 4, 0 = 10, 0 = 9) and Ana's slip
-  assert.deepEqual(wrong.sort(), ['0=10', '0=4', '0=6', '0=9', '0=9', '0=9', '3*2+8=2']);
+  assert.deepEqual(wrong.sort(), ['0=10', '0=10', '0=10', '0=4', '0=6', '0=9', '5*2+8=2']);
   assert.ok(checked >= 150, `only ${checked} number equations were checked`);
 });
 
@@ -744,7 +744,8 @@ test('no check-section equation repeats an equation from a worked example or the
   const sections = SOURCE.split(/(?=<section[ >])/);
   const examSection = sections.find((section) => section.startsWith('<section class="exam-section">'));
   const workedBlocks = [...SOURCE.matchAll(/<div class="worked[^"]*">[\s\S]*?<\/div>/g)].map((found) => found[0]);
-  const used = new Set([...equationsIn(examSection), ...workedBlocks.flatMap((block) => [...equationsIn(block)])]);
+  const earlierPages = ['further-pure/induction.html', 'a-level/sequences.html'].map((page) => readFileSync(join(ROOT, 'src', 'pages', 'courses', page), 'utf8'));
+  const used = new Set([...equationsIn(examSection), ...workedBlocks.flatMap((block) => [...equationsIn(block)]), ...earlierPages.flatMap((page) => [...equationsIn(page)])]);
   assert.ok(used.size > 150, `${used.size} worked and exam equations`);
   const repeats = [];
   for (const section of sections.filter((entry) => entry.startsWith('<section class="ckw">'))) {

@@ -35,14 +35,14 @@
         <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
       </ul>
     </div>
-    <div class="q" data-answers="21" data-mode="value">
-      <p class="qtext">{m:u_1=6} and {m:u_(n+1)=2u_n-1}. Work out {m:u_3}. Type only the number.</p>
-      <ol class="ladder"><li>Use the rule once to find {m:u_2}, then once more.</li><li>{m:u_2=2*6-1=11}.</li></ol>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">{m:u_1=1} and {m:u_(n+1)=4u_n+3}. Work out {m:u_3}. Type only the number.</p>
+      <ol class="ladder"><li>Use the rule once to find {m:u_2}, then once more.</li><li>{m:u_2=4*1+3=7}.</li></ol>
       <ul class="wrong">
-        <li data-if="11">That is {m:u_2=11}. The question asks for {m:u_3}, which is one more use of the rule.</li>
-        <li data-if="24">That leaves out the {m:-1} both times: {m:2*2*6=24}. The rule takes 1 away at each step, so {m:u_3=2*11-1=21}.</li>
+        <li data-if="7">That is {m:u_2=7}. The question asks for {m:u_3}, which is one more use of the rule.</li>
+        <li data-if="28">That leaves out the {m:+3} in the last step: {m:4*7=28}. The rule adds 3 at each step, so {m:u_3=4*7+3=31}.</li>
       </ul>
-      <div class="solution"><p>{m:u_2=2*6-1=11} and {m:u_3=2*11-1=21}.</p></div>
+      <div class="solution"><p>{m:u_2=4*1+3=7} and {m:u_3=4*7+3=31}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">Solve {m:m^2-7m+10=0}. Type the larger root.</p>
@@ -196,14 +196,14 @@
       </ul>
       <div class="solution"><p>{m:frac(3, 5)L=9} gives {m:L=15}. Check: {m:frac(2, 5)*15+9=6+9=15}.</p></div>
     </div>
-    <div class="q" data-answers="-50" data-mode="value">
-      <p class="qtext">{m:u_1=7} and {m:u_(n+1)=u_n-3}. Work out {m:u_20}. Type only the number.</p>
-      <ol class="ladder"><li>The multiplier is 1, so the sequence is arithmetic.</li><li>From {m:u_1} to {m:u_20} there are 19 steps of {m:-3}.</li></ol>
+    <div class="q" data-answers="-86" data-mode="value">
+      <p class="qtext">{m:u_1=9} and {m:u_(n+1)=u_n-5}. Work out {m:u_20}. Type only the number.</p>
+      <ol class="ladder"><li>The multiplier is 1, so the sequence is arithmetic.</li><li>From {m:u_1} to {m:u_20} there are 19 steps of {m:-5}.</li></ol>
       <ul class="wrong">
-        <li data-if="-53">That uses 20 steps: {m:7-3*20=-53}. From {m:u_1} to {m:u_20} there are 19 steps, so {m:7-57=-50}.</li>
-        <li data-if="-57">That is {m:19*(-3)=-57} on its own. The first term 7 is added: {m:7-57=-50}.</li>
+        <li data-if="-91">That uses 20 steps: {m:9-5*20=-91}. From {m:u_1} to {m:u_20} there are 19 steps, so {m:9-95=-86}.</li>
+        <li data-if="-95">That is {m:19*(-5)=-95} on its own. The first term 9 is added: {m:9-95=-86}.</li>
       </ul>
-      <div class="solution"><p>{m:u_n=7-3(n-1)}, so {m:u_20=7-3*19=7-57=-50}.</p></div>
+      <div class="solution"><p>{m:u_n=9-5(n-1)}, so {m:u_20=9-5*19=9-95=-86}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why can the fixed point method not be used for {m:u_(n+1)=u_n+6}?</p>
@@ -226,12 +226,12 @@
       <li>If {m:-1<a<1}, the power {m:a^(n-1)} shrinks towards 0, so the terms <b>converge</b> to {m:L}. If {m:a} is negative they swing either side of {m:L} as they do so.</li>
       <li>If {m:a>1}, the power grows, so the terms move away from {m:L} without limit (unless {m:u_1=L}, when every term is {m:L}).</li>
       <li>If {m:a<-1}, the power grows and its sign alternates, so the terms swing either side of {m:L} by larger and larger amounts.</li>
-      <li>If {m:a=-1}, the terms alternate between two values, and never settle.</li>
+      <li>If {m:a=-1}, the terms alternate between two values, and never settle (unless {m:u_1=L}, when every term is {m:L}).</li>
       <li>If {m:a=1}, the sequence is arithmetic, and it grows or falls without limit unless {m:b=0}.</li>
     </ul>
     <p>When a sequence does converge, the limit satisfies the fixed point equation. If {m:u_n} and {m:u_(n+1)} both approach a number {m:L}, then {m:L=a*L+b}. So you can find the limit without a closed form, as long as you know the terms settle down.</p>
     <div class="key">
-      <p><b>Key idea:</b> the terms converge exactly when {m:-1<a<1} (or when {m:u_1=L}). The limit is then {m:L=frac(b, 1-a)}, whatever the starting value is.</p>
+      <p><b>Key idea:</b> the terms converge exactly when {m:-1<a<1} (or when {m:u_1=L}, or when {m:a=1} and {m:b=0}, so that every term equals {m:u_1}). The limit is then {m:L=frac(b, 1-a)}, whatever the starting value is.</p>
     </div>
     <div class="worked">
       <h3>Worked example: convergence from above</h3>
@@ -298,7 +298,7 @@
       <div class="solution"><p>The power tends to 0, so {m:u_n} tends to {m:7+0=7}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">For which values of {m:a} does {m:u_(n+1)=a*u_n+b} converge, whatever {m:u_1} is?</p>
+      <p class="qtext">For which values of {m:a} does {m:u_(n+1)=a*u_n+b} converge, whatever {m:u_1} and {m:b} are?</p>
       <ul class="options">
         <li data-correct>{m:-1<a<1}</li>
         <li data-why="That only allows a positive multiplier. A negative multiplier between -1 and 0 also converges, with the terms swinging either side of the limit.">{m:0<a<1}</li>
@@ -308,13 +308,13 @@
       <div class="solution"><p>{m:a^(n-1)} tends to 0 exactly when {m:-1<a<1}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">{m:u_1=4} and {m:u_(n+1)=3u_n-6}, so {m:u_n=3+3^(n-1)}. Type the smallest {m:n} for which {m:u_n>500}.</p>
-      <ol class="ladder"><li>You need {m:3^(n-1)>497}.</li><li>{m:3^5=243} and {m:3^6=729}.</li></ol>
+      <p class="qtext">{m:u_1=5} and {m:u_(n+1)=3u_n-8}, so {m:u_n=4+3^(n-1)}. Type the smallest {m:n} for which {m:u_n>500}.</p>
+      <ol class="ladder"><li>You need {m:3^(n-1)>496}.</li><li>{m:3^5=243} and {m:3^6=729}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That is {m:n-1=6}, the power. The power is 6 when {m:n=7}, so the answer is {m:n=7}.</li>
-        <li data-if="732">That is the value {m:u_7=3+729=732}. The question asks for the position {m:n}, which is 7.</li>
+        <li data-if="733">That is the value {m:u_7=4+729=733}. The question asks for the position {m:n}, which is 7.</li>
       </ul>
-      <div class="solution"><p>{m:3^5=243} is too small, and {m:3^6=729} is enough, so {m:n-1=6} and {m:n=7}. Check: {m:u_6=246} and {m:u_7=732}.</p></div>
+      <div class="solution"><p>{m:3^5=243} is too small, and {m:3^6=729} is enough, so {m:n-1=6} and {m:n=7}. Check: {m:u_6=247} and {m:u_7=733}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">{m:u_1=3} and {m:u_(n+1)=8-u_n}. Work out {m:u_100}. Type only the number.</p>
@@ -365,7 +365,7 @@
       <li>The particular part is any one solution of the whole rule. Try a sequence with the same shape as the extra term. For a straight line in {m:n} try {m:u_n=P*n+Q}, and for a multiple of {m:4^n} try {m:u_n=P*4^n}. Put it into the rule and compare coefficients.</li>
     </ul>
     <p>Then add the two parts, and find {m:A} from the starting value {m:u_1}. This is the same idea as in <a href="second-order-particular.html">Particular integrals</a>, with {m:n} in place of {m:x}.</p>
-    <p>If the trial fails because the complementary part already contains that shape (when {m:a=1} and the extra term is a straight line in {m:n}), multiply the trial by {m:n}, as for a differential equation.</p>
+    <p>If the trial fails because the complementary part already contains that shape (when {m:a=1} and the extra term is a straight line in {m:n}), multiply the trial by {m:n}, as for a differential equation. The same repair applies when the extra term is a multiple of {m:a^n} itself: try {m:P*n*a^n}.</p>
     <div class="key">
       <p><b>Key idea:</b> solution = {m:A*a^n} + a particular solution. Find the particular solution by a trial of the same shape as the extra term, then use {m:u_1} to find {m:A}.</p>
     </div>
@@ -423,7 +423,7 @@
       <ul class="options">
         <li data-correct>{m:u_n=P*5^n}</li>
         <li data-why="That has 5 as a fixed factor instead of 5 to the power n. The extra term in the rule is a multiple of 5 to the power n, so the trial must have that shape.">{m:u_n=P*5}</li>
-        <li data-why="That has an extra straight-line part Q times 5 to the power n, which the extra term does not call for. Try the same shape as the extra term, with one unknown number.">{m:u_n=P*n+Q*5^n}</li>
+        <li data-why="That has an extra straight-line part P times n, which the extra term does not call for. Try the same shape as the extra term, with one unknown number.">{m:u_n=P*n+Q*5^n}</li>
       </ul>
       <ol class="ladder"><li>The extra term is a multiple of {m:5^n}.</li><li>Try a sequence of the same shape, with an unknown number in front.</li></ol>
       <div class="solution"><p>{m:P*5^(n+1)=3P*5^n+6*5^n} gives {m:5P=3P+6}, so {m:P=3}.</p></div>
@@ -546,7 +546,7 @@
       <ul class="options">
         <li data-correct>{m:m^2-6m+5=0}</li>
         <li data-why="That has +5 on the right of m squared equals. The rule has minus 5 u_n, so the equation is m squared equals 6m minus 5.">{m:m^2=6m+5}</li>
-        <li data-why="That has minus 5 in the final equation, which comes from moving the 6m and keeping the sign of the 5. Moving the whole right side across gives m squared minus 6m plus 5.">{m:m^2-(6m+5)=0}</li>
+        <li data-why="That takes the whole of 6m+5 across. The rule has minus 5, so the equation is m squared equals 6m minus 5, which gives m squared minus 6m plus 5.">{m:m^2-(6m+5)=0}</li>
       </ul>
       <ol class="ladder"><li>Replace {m:u_(n+2)} by {m:m^2}, {m:u_(n+1)} by {m:m}, and {m:u_n} by 1.</li><li>Then move everything to the left.</li></ol>
       <div class="solution"><p>{m:m^2=6m-5} becomes {m:m^2-6m+5=0}, which has roots 1 and 5.</p></div>
@@ -632,10 +632,10 @@
   <div class="wrap narrow">
     <h2>5. A second-order rule with an extra term</h2>
     <p>Now add a constant on the right: {m:u_(n+2)=c*u_(n+1)+d*u_n+g}. The method has the same two parts as lesson 3. The <b>complementary part</b> is the solution of the rule without {m:g}, from lesson 4. The <b>particular part</b> is one solution of the whole rule. For a constant {m:g}, try the constant sequence {m:u_n=P}.</p>
-    <p>Put {m:u_n=P} into the rule: {m:P=c*P+d*P+g}. So {m:P=frac(g, 1-c-d)}, as long as {m:c+d} is not 1. If {m:c+d=1} then 1 is a root of the auxiliary equation, and a constant is already part of the complementary part, so the trial fails. Try {m:u_n=P*n} instead, the same repair as in lesson 3.</p>
+    <p>Put {m:u_n=P} into the rule: {m:P=c*P+d*P+g}. So {m:P=frac(g, 1-c-d)}, as long as {m:c+d} is not 1. If {m:c+d=1} then 1 is a root of the auxiliary equation, and a constant is already part of the complementary part, so the trial fails. Try {m:u_n=P*n} instead (when 1 is a single root; if 1 is a repeated root, try {m:P*n^2}), the same repair as in lesson 3.</p>
     <p>The general solution is the complementary part plus {m:P}. Only then use {m:u_1} and {m:u_2} to find {m:A} and {m:B}. Using them on the complementary part alone gives the wrong numbers.</p>
     <div class="key">
-      <p><b>Key idea:</b> general solution = complementary part + {m:P}, with {m:P=frac(g, 1-c-d)}. If {m:c+d=1}, try {m:P*n} in place of {m:P}. Use the starting values on the whole solution.</p>
+      <p><b>Key idea:</b> general solution = complementary part + {m:P}, with {m:P=frac(g, 1-c-d)}. If {m:c+d=1}, try {m:P*n} in place of {m:P} (when 1 is a single root; if 1 is a repeated root, try {m:P*n^2}). Use the starting values on the whole solution.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a constant on the right</h3>
@@ -791,9 +791,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:u_1=4} and {m:u_(n+1)=3u_n-2}. The claim is {m:u_n=3^n+1}. Check the step with numbers, taking {m:k=3}.</p>
-      <ol class="steps"><li>The assumption says {m:u_3=3^3+1=}<span class="blank" data-answers="28">___</span>.</li><li>The rule then gives {m:u_4=3*28-2=}<span class="blank" data-answers="82">___</span>.</li><li>The formula for {m:n=4} says {m:3^4+1=}<span class="blank" data-answers="82">___</span>. They agree.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:27+1=28}, {m:84-2=82} and {m:81+1=82}. In general {m:3(3^k+1)-2=3^(k+1)+3-2=3^(k+1)+1}.</p></details>
+      <p>{m:u_1=5} and {m:u_(n+1)=3u_n-6}. The claim is {m:u_n=3+2*3^(n-1)}. Check the step with numbers, taking {m:k=3}.</p>
+      <ol class="steps"><li>The assumption says {m:u_3=3+2*3^2=}<span class="blank" data-answers="21">___</span>.</li><li>The rule then gives {m:u_4=3*21-6=}<span class="blank" data-answers="57">___</span>.</li><li>The formula for {m:n=4} says {m:3+2*3^3=}<span class="blank" data-answers="57">___</span>. They agree.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3+18=21}, {m:63-6=57} and {m:3+54=57}. In general {m:3(3+2*3^(k-1))-6=3+2*3^k}.</p></details>
     </div>
   </div>
 </section>
@@ -1039,14 +1039,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> &ldquo;For {m:u_(n+1)=3u_n+8}, the fixed point equation {m:L=3L+8} gives {m:4L=8}, so {m:L=2}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> &ldquo;For {m:u_(n+1)=5u_n+8}, the fixed point equation {m:L=5L+8} gives {m:4L=8}, so {m:L=2}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>She added {m:3L} to the left side. Take it away: {m:-2L=8}, so {m:L=-4}</li>
-        <li data-why="The equation L = 3L + 8 is correct. The error is in the algebra that follows: moving 3L across should subtract it from L, and it was added instead.">The equation {m:L=3L+8} is wrong, and the 8 should be taken away</li>
-        <li data-why="L = 2 is not a fixed point: 3 times 2 plus 8 is 14, which is not 2. The true fixed point is minus 4.">Nothing: {m:L=2} is the fixed point</li>
+        <li data-correct>She added {m:5L} to the left side. Take it away: {m:-4L=8}, so {m:L=-2}</li>
+        <li data-why="The equation L = 5L + 8 is correct. The error is in the algebra that follows: moving 5L across should subtract it from L, and it was added instead.">The equation {m:L=5L+8} is wrong, and the 8 should be taken away</li>
+        <li data-why="L = 2 is not a fixed point: 5 times 2 plus 8 is 18, which is not 2. The true fixed point is minus 2.">Nothing: {m:L=2} is the fixed point</li>
       </ul>
-      <ol class="ladder"><li>Check her answer: is {m:3*2+8=2}?</li><li>Move {m:3L} to the left side. Is it added or taken away?</li></ol>
-      <div class="solution"><p>{m:L-3L=8} gives {m:-2L=8}, so {m:L=-4}. Check: {m:3*(-4)+8=-4}.</p></div>
+      <ol class="ladder"><li>Check her answer: is {m:5*2+8=2}?</li><li>Move {m:5L} to the left side. Is it added or taken away?</li></ol>
+      <div class="solution"><p>{m:L-5L=8} gives {m:-4L=8}, so {m:L=-2}. Check: {m:5*(-2)+8=-2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> &ldquo;The closed form is {m:u_n=L+(u_1-L)a^n}.&rdquo; What went wrong?</p>
@@ -1069,14 +1069,14 @@
       <div class="solution"><p>{m:A*3^n+B*3^n=(A+B)*3^n} has one unknown number, so two starting values cannot be matched. The second solution is {m:n*3^n}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> &ldquo;The rule {m:u_(n+2)=5u_(n+1)-6u_n} has the auxiliary equation {m:m^2+5m-6=0}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> &ldquo;The rule {m:u_(n+2)=10u_(n+1)-24u_n} has the auxiliary equation {m:m^2+10m-24=0}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>He moved the terms to the wrong side. The equation is {m:m^2=5m-6}, which is {m:m^2-5m+6=0}</li>
-        <li data-why="The coefficients in the equation come from the rule, and the signs depend on which side each term is on. The numbers 5 and 6 are right, but both signs are wrong.">The numbers 5 and 6 should be swapped, so that the equation reads {m:m^2+6m-5=0} in place of the one she wrote</li>
+        <li data-correct>He moved the terms to the wrong side. The equation is {m:m^2=10m-24}, which is {m:m^2-10m+24=0}</li>
+        <li data-why="The coefficients in the equation come from the rule, and the signs depend on which side each term is on. The numbers 10 and 24 are right, but both signs are wrong.">The numbers 10 and 24 should be swapped, so that the equation reads {m:m^2+24m-10=0} in place of the one he wrote</li>
         <li data-why="The auxiliary equation always has m squared in it. Replacing u(n+2) by m squared is how it is found.">The equation should not have {m:m^2} in it</li>
       </ul>
       <ol class="ladder"><li>Replace {m:u_(n+2)}, {m:u_(n+1)} and {m:u_n} by {m:m^2}, {m:m} and 1.</li><li>Then move everything to the left.</li></ol>
-      <div class="solution"><p>{m:m^2=5m-6} gives {m:m^2-5m+6=0}, with roots 2 and 3. His equation {m:m^2+5m-6=(m+6)(m-1)} has roots {m:-6} and 1.</p></div>
+      <div class="solution"><p>{m:m^2=10m-24} gives {m:m^2-10m+24=(m-4)(m-6)=0}, with roots 4 and 6. His equation {m:m^2+10m-24=(m+12)(m-2)} has roots {m:-12} and 2.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eli says:</b> &ldquo;For a second-order rule I checked {m:n=1}, assumed the formula for {m:n=k}, and used it to prove {m:n=k+1}. So the proof is complete.&rdquo; What went wrong?</p>
@@ -1099,24 +1099,24 @@
       <div class="solution"><p>With {m:P*n^2+Q*n}, {m:P(n+1)^2+Q(n+1)-P*n^2-Q*n=2P*n+P+Q=n} gives {m:P=frac(1, 2)} and {m:Q=-frac(1, 2)}, so {m:u_n=u_1+frac(n(n-1), 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Gus says:</b> &ldquo;For {m:u_(n+1)=-3u_n+4}, the fixed point is {m:L=1}, so the terms approach 1.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Gus says:</b> &ldquo;For {m:u_(n+1)=-2u_n+9}, the fixed point is {m:L=3}, so the terms approach 3.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The terms approach {m:L} only if the multiplier is between {m:-1} and 1, and here it is {m:-3}</li>
-        <li data-why="The fixed point L = 1 is right, since -3 times 1 plus 4 is 1. The error is the claim that the terms approach it, which needs a multiplier between -1 and 1.">The fixed point is wrong, and should be {m:L=-1}, because the equation has to be solved with the signs of both sides reversed</li>
-        <li data-why="The terms do not approach a limit when the multiplier is -3. They swing further from 1 each time, so the problem is the claim, not the arithmetic.">The terms approach 1 from one side only, never from both</li>
+        <li data-correct>The terms approach {m:L} only if the multiplier is between {m:-1} and 1, and here it is {m:-2}</li>
+        <li data-why="The fixed point L = 3 is right, since -2 times 3 plus 9 is 3. The error is the claim that the terms approach it, which needs a multiplier between -1 and 1.">The fixed point is wrong, and should be {m:L=-3}, because the equation has to be solved with the signs of both sides reversed</li>
+        <li data-why="The terms do not approach a limit when the multiplier is -2. They swing further from 3 each time, so the problem is the claim, not the arithmetic.">The terms approach 3 from one side only, never from both</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4} starting from {m:u_1=2}.</li><li>Do they get closer to 1?</li></ol>
-      <div class="solution"><p>The terms are {m:2, -2, 10, -26, "..."}. The gap from 1 is multiplied by {m:-3} each time, so it grows.</p></div>
+      <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4} starting from {m:u_1=4}.</li><li>Do they get closer to 3?</li></ol>
+      <div class="solution"><p>The terms are {m:4, 1, 7, -5, "..."}. The gap from 3 is multiplied by {m:-2} each time, so it grows.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Hana says:</b> &ldquo;For {m:u_(n+2)=5u_(n+1)-4u_n+9} I tried {m:u_n=P}. It gave {m:0=9}, so the rule has no solution.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Hana says:</b> &ldquo;For {m:u_(n+2)=6u_(n+1)-5u_n+10} I tried {m:u_n=P}. It gave {m:0=10}, so the rule has no solution.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The constant trial fails because 1 is a root of the auxiliary equation. Try {m:P*n} instead, which gives {m:P=-3}</li>
-        <li data-why="Every rule has solutions: choose the first two terms and the rule gives all the rest. A failed trial means the trial has the wrong shape, not that no solution exists.">She is right, and the rule has no solution, because {m:0=9} is false and no trial can change that for any value of {m:P}</li>
-        <li data-why="The extra term 9 is a constant, so a constant trial is the first thing to try. The fix is to multiply the trial by n, not to change the constant.">The constant 9 should be taken away before trying a trial</li>
+        <li data-correct>The constant trial fails because 1 is a root of the auxiliary equation. Try {m:P*n} instead, which gives {m:P=-2.5}</li>
+        <li data-why="Every rule has solutions: choose the first two terms and the rule gives all the rest. A failed trial means the trial has the wrong shape, not that no solution exists.">She is right, and the rule has no solution, because {m:0=10} is false and no trial can change that for any value of {m:P}</li>
+        <li data-why="The extra term 10 is a constant, so a constant trial is the first thing to try. The fix is to multiply the trial by n, not to change the constant.">The constant 10 should be taken away before trying a trial, and then a constant trial would work for what is left</li>
       </ul>
-      <ol class="ladder"><li>Find the roots of {m:m^2-5m+4=0}.</li><li>Is 1 one of them?</li></ol>
-      <div class="solution"><p>{m:m^2-5m+4=(m-1)(m-4)}, so 1 is a root. With {m:P*n}: {m:2P=5P+9} gives {m:P=-3}, and the general solution is {m:A+B*4^n-3n}.</p></div>
+      <ol class="ladder"><li>Find the roots of {m:m^2-6m+5=0}.</li><li>Is 1 one of them?</li></ol>
+      <div class="solution"><p>{m:m^2-6m+5=(m-1)(m-5)}, so 1 is a root. With {m:P*n}: {m:2P=6P+10} gives {m:P=-frac(5, 2)}, and the general solution is {m:A+B*5^n-frac(5, 2)n}.</p></div>
     </div>
   </div>
 </section>
@@ -1124,14 +1124,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="65" data-mode="value">
-      <p class="qtext">{m:u_1=2} and {m:u_(n+1)=4u_n-3}. Work out {m:u_4}. Type only the number.</p>
-      <ol class="ladder"><li>{m:u_2=4*2-3=5}.</li><li>{m:u_3=4*5-3=17}.</li></ol>
+    <div class="q" data-answers="87" data-mode="value">
+      <p class="qtext">{m:u_1=3} and {m:u_(n+1)=4u_n-5}. Work out {m:u_4}. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_2=4*3-5=7}.</li><li>{m:u_3=4*7-5=23}.</li></ol>
       <ul class="wrong">
-        <li data-if="17">That is {m:u_3=17}. Go one step further: {m:u_4=4*17-3}.</li>
-        <li data-if="68">That leaves out the {m:-3} in the last step: {m:4*17=68}. The rule takes 3 away, so {m:u_4=68-3=65}.</li>
+        <li data-if="23">That is {m:u_3=23}. Go one step further: {m:u_4=4*23-5}.</li>
+        <li data-if="92">That leaves out the {m:-5} in the last step: {m:4*23=92}. The rule takes 5 away, so {m:u_4=92-5=87}.</li>
       </ul>
-      <div class="solution"><p>{m:u_2=5}, {m:u_3=17} and {m:u_4=4*17-3=65}.</p></div>
+      <div class="solution"><p>{m:u_2=7}, {m:u_3=23} and {m:u_4=4*23-5=87}.</p></div>
     </div>
     <div class="q" data-answers="42" data-mode="value">
       <p class="qtext">Find the fixed point {m:L} of {m:u_(n+1)=frac(5, 6)u_n+7}. Type only the number.</p>
@@ -1203,7 +1203,7 @@
       <ol class="ladder"><li>Put {m:n=1}: {m:2A+3-4=7}.</li><li>{m:2A-1=7}.</li></ol>
       <ul class="wrong">
         <li data-if="2">That leaves out the {m:-4}: {m:2A+3=7} gives {m:A=2}. The equation is {m:2A-1=7}, so {m:2A=8}.</li>
-        <li data-if="7">That takes {m:3n-4=-1} the wrong way: {m:2A=7+3+4=14}. The equation {m:2A-1=7} gives {m:2A=8}.</li>
+        <li data-if="7">That moves both the 3 and the 4 across with the wrong signs: {m:2A=7+3+4=14}, so {m:A=7}. The equation {m:2A-1=7} gives {m:2A=8}.</li>
       </ul>
       <div class="solution"><p>{m:2A+3-4=7} gives {m:2A=8}, so {m:A=4}.</p></div>
     </div>
@@ -1240,7 +1240,7 @@
       <ol class="ladder"><li>{m:P=P+2P+14}.</li><li>{m:-2P=14}.</li></ol>
       <ul class="wrong">
         <li data-if="7">That has the sign wrong. {m:P-3P=-2P=14} gives {m:P=-7}.</li>
-        <li data-if="14/3">That is {m:14/(c+d)}. The formula is {m:frac(g, 1-c-d)=frac(14, -2)}.</li>
+        <li data-if="14/3">That is {m:frac(14, c+d)=frac(14, 3)}. The formula is {m:frac(g, 1-c-d)=frac(14, -2)=-7}.</li>
       </ul>
       <div class="solution"><p>{m:P=3P+14} gives {m:-2P=14}, so {m:P=-7}.</p></div>
     </div>
@@ -1379,7 +1379,7 @@
       <ol class="ladder"><li>{m:2^7=128}.</li><li>{m:3*5+4=19}.</li></ol>
       <ul class="wrong">
         <li data-if="128">That is {m:2^7} only. The formula takes {m:3n+4=19} away.</li>
-        <li data-if="117">That is {m:2^7-3*5-4} with the 4 forgotten twice, {m:128-15+4=117}. The formula takes 4 away: {m:128-15-4=109}.</li>
+        <li data-if="117">That adds the 4 where the formula takes it away: {m:128-15+4=117}. The formula takes {m:3n+4=19} away, so {m:128-19=109}.</li>
       </ul>
       <div class="solution"><p>{m:128-15-4=109}. Check: {m:1+5+13+29+61=109}.</p><ul class="markscheme"><li><b>B1</b> for 109</li></ul></div>
     </div>
