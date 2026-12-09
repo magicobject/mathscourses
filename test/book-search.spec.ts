@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-const box = (page: import('@playwright/test').Page) => page.getByRole('combobox', { name: /Search the whole book/ });
+const box = (page: import('@playwright/test').Page) => page.getByRole('combobox', { name: /Search the whole course/ });
 const options = (page: import('@playwright/test').Page) => page.locator('form.book-search').getByRole('option'); // not the page's own <select> options
 
 test.describe('the book search box', () => {
@@ -92,7 +92,7 @@ test.describe('the book search box', () => {
 
   test('the placeholder fits a phone, and a swapped-letter typo and a question both work', async ({ page }) => {
     await page.goto('/courses/gcse/index.html');
-    await expect(box(page)).toHaveAttribute('placeholder', 'Search the whole book');
+    await expect(box(page)).toHaveAttribute('placeholder', 'Search the whole course');
     await box(page).fill('circel theorem');
     await expect(options(page).first()).toHaveAttribute('href', /circle-theorems.html$/);
     await box(page).fill('where do I start');
@@ -250,7 +250,7 @@ test.describe('round 6 search', () => {
 
   test('the glossary has its own, differently named, forgiving filter box', async ({ page }) => {
     await page.goto('/courses/gcse/glossary.html');
-    await expect(page.getByRole('combobox', { name: /Search the whole book/ })).toBeVisible();
+    await expect(page.getByRole('combobox', { name: /Search the whole course/ })).toBeVisible();
     const filter = page.getByLabel('Find a word in this glossary');
     await expect(filter).toBeVisible();
     await filter.fill('denominater');

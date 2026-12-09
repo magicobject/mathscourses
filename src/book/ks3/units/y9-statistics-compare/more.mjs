@@ -3,7 +3,7 @@ export const MORE = {
   deeper: `<p>The word &quot;average&quot; can mean the mean, the median or the mode, and a writer can pick the one that suits the story. Five people in a small firm earn, in thousands of pounds a year, 18, 19, 20, 21 and 122. The total is 200, so the mean is {nb:200 &divide; 5 = 40}. The median is 20. A headline could say that the average pay is &pound;40 thousand, and that is true, but four of the five people earn about half that. Asking which average is used is the first step in reading a statistic.</p>
 <p>The range has a weakness as well: it uses only the smallest and largest values, so one extreme value changes it a great deal. At GCSE you meet a spread called the interquartile range, which is much less affected by one extreme value.</p>`,
   next: {
-    'y9-ready-gcse': 'a short check of the whole of Years 7 to 9 shows which topics to look at again before the GCSE book.',
+    'y9-ready-gcse': 'a short check of the whole of Years 7 to 9 shows which topics to look at again before the GCSE course.',
   },
   gcse: [
     { id: 'averages', why: 'you will find means and medians from tables, and compare data using an average and a spread.' },

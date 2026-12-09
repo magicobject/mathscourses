@@ -3,7 +3,7 @@ export const MORE = {
   deeper: `<p>Multiplying the probabilities only works when the events are independent, and that is an assumption you should check. A bag holds 3 red counters and 2 blue counters. If you take a counter, put it back and take another, the chance of two reds is {nb:3/5 &times; 3/5 = 9/25}. If you keep the first counter out, the bag has changed. The second chance is {nb:2/4}, so the chance of two reds is {nb:3/5 &times; 2/4 = 3/10}. The two draws are no longer independent.</p>
 <p>Real events need the same care. Rain on Monday and rain on Tuesday are not independent, because weather often stays the same for a few days. A model that multiplies their probabilities would give a poor answer, so a mathematician always says what has been assumed.</p>`,
   next: {
-    'y9-ready-gcse': 'a short check of the whole of Years 7 to 9 shows which topics to look at again before the GCSE book.',
+    'y9-ready-gcse': 'a short check of the whole of Years 7 to 9 shows which topics to look at again before the GCSE course.',
   },
   gcse: [
     { id: 'probability-basics', why: 'you will use tree diagrams and the rules for &quot;and&quot; and &quot;or&quot; on more complicated problems.' },

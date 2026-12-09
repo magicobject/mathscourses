@@ -1,4 +1,4 @@
-// KS2 book: stickers. Finishing a mission earns its sticker; the hub shows them all and fills each finished card with colour.
+// KS2 course: stickers. Finishing a mission earns its sticker; the hub shows them all and fills each finished card with colour.
 // Hand-maintained (not generated). Privacy: the stickers are a list of mission ids in this browser's localStorage and
 // nothing else. Nothing is sent anywhere. There are no streaks, timers, scores against other children or surprise
 // rewards: a sticker is earned by finishing, and every finished mission earns exactly one (docs/ks2-plan.md section 4).

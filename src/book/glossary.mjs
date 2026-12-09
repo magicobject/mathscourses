@@ -1,4 +1,4 @@
-// Single source of truth for every mathematical term in the GCSE book.
+// Single source of truth for every mathematical term in the GCSE course.
 // One definition per term: the book pages (via {term:id}), the glossary
 // page and the print index are all generated from this file.
 //
@@ -620,7 +620,7 @@ export const GLOSSARY = [
     id: 'inverse-operation', term: 'Inverse operation', strand: 'a', level: 'F',
     def: 'The operation that undoes another. Adding undoes subtracting, and multiplying undoes dividing.',
     example: 'x + 7 = 12: the inverse of +7 is &minus;7, so x = 12 &minus; 7 = 5.',
-    flip: 'This is the heart of the book: every operation has a partner that undoes it.',
+    flip: 'This is the heart of the course: every operation has a partner that undoes it.',
     see: ['equation'],
   },
   {

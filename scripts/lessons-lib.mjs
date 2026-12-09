@@ -413,7 +413,7 @@ export function renderLessonPage(plan) {
   return `<main class="book strand-${plan.strandClass} lesson-plan" data-book-page="lesson" data-book-id="gcse" data-audio="off">
 <section class="lesson-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <a href="../teachers.html">For teachers</a> <span aria-hidden="true">/</span> <a href="index.html">Lesson plans</a> <span aria-hidden="true">/</span> <span>${esc(plan.topicTitle)}, lesson ${plan.number}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">GCSE Maths Course</a> <span aria-hidden="true">/</span> <a href="../teachers.html">For teachers</a> <span aria-hidden="true">/</span> <a href="index.html">Lesson plans</a> <span aria-hidden="true">/</span> <span>${esc(plan.topicTitle)}, lesson ${plan.number}</span></nav>
     <span class="eyebrow">Teacher lesson plan &middot; ${esc(plan.strandName)} &middot; ${plan.tierName}</span>
     <h1>${esc(plan.topicTitle)}: ${esc(plan.title)}</h1>
     <p class="lead">Lesson ${plan.number} of ${plan.count}. About ${minutes.starter + minutes.main + minutes.plenary} minutes: ${minutes.starter} to start, ${minutes.main} for the main lesson, ${minutes.plenary} to finish.</p>
@@ -478,7 +478,7 @@ export function renderLessonPage(plan) {
 
 <section class="lesson-links" aria-labelledby="lesson-links">
   <div class="wrap">
-    <h2 id="lesson-links">Links into the book</h2>
+    <h2 id="lesson-links">Links into the course</h2>
     ${list(plan.links.map((l) => `<a href="${escapeAttr(l.href)}">${esc(l.label)}</a>`))}
   </div>
 </section>
@@ -495,7 +495,7 @@ export function renderLessonIndex(plans) {
   return `<main class="book lesson-plan" data-book-page="lesson" data-book-id="gcse" data-audio="off">
 <section class="lesson-head">
   <div class="wrap narrow">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <a href="../teachers.html">For teachers</a> <span aria-hidden="true">/</span> <span>Lesson plans</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">GCSE Maths Course</a> <span aria-hidden="true">/</span> <a href="../teachers.html">For teachers</a> <span aria-hidden="true">/</span> <span>Lesson plans</span></nav>
     <span class="eyebrow">For teachers &middot; pilot</span>
     <h1>Lesson plans</h1>
     <p class="lead">A ready-to-teach plan for each lesson: a starter that looks back, a main lesson that follows the topic page, and a plenary that looks ahead. Each plan prints on two sides of A4. There are ${plans.length} lesson plans, for ${byTopic.size} topics.</p>

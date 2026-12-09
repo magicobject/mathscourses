@@ -18,7 +18,7 @@
 // optional cols, show (how an inserted piece is displayed) and note.
 import { calculate, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from './book-calc-engine.mjs';
 
-/** True inside a page whose one floating calculator replaces the per-question buttons (the A-level book). */
+/** True inside a page whose one floating calculator replaces the per-question buttons (the A-level course). */
 export const usesPageCalculator = (node) => node.closest('main[data-calc="scientific"]') !== null;
 
 export function calcAllowed(q) {

@@ -1,4 +1,4 @@
-# A-level book figures
+# A-level course figures
 
 One file per topic: `figures/<topic-id>.mjs`, exporting `FIGURES = { '<topic-id>-<name>': () => svgString }`.
 Draw with `plane()` / `numberLine()` from `../figure-lib.mjs`. A page uses a figure with `{fig:<topic-id>-<name>}`.

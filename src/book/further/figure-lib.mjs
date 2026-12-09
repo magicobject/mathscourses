@@ -1,4 +1,4 @@
-// Drawing helpers for the Further Pure book's figures. Built on the A-level book's plane() (which is not changed), so a
+// Drawing helpers for the Further Pure course's figures. Built on the A-level course's plane() (which is not changed), so a
 // Further figure looks like an A-level one. Design: docs/further-pure-engine-design.md ("Figures").
 //
 //   const a = argand({ re: [-3, 4], im: [-3, 3] });

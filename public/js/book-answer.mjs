@@ -1,4 +1,4 @@
-// Answer checking for the GCSE book. Pure functions with no DOM access, so
+// Answer checking for the GCSE course. Pure functions with no DOM access, so
 // test-unit/book-answer.test.mjs can test every rule directly.
 //
 // Answer modes (set per question with data-mode; ANSWER_MODES is the closed list, parseAnswerMode reads one):
@@ -558,7 +558,7 @@ export function matches(input, answers, mode = 'value', context = '', options = 
 /**
  * With the `simplified` option (KS3 pages): arithmetic left undone (2x+7*2 for 2x+14), or a factor taken out
  * only partly, leaving a decimal inside a bracket (14(x+1.5) for 7(2x+3)), is not the simplified form.
- * Not used by the A-level book, where a chain-rule product such as 5*4(5x+2)^3 is fine.
+ * Not used by the A-level course, where a chain-rule product such as 5*4(5x+2)^3 is fine.
  */
 export function notFullySimplified(input, key) {
   const signs = (t) => clean(t).replace(/×/g, '*');

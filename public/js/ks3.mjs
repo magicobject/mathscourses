@@ -1,4 +1,4 @@
-// KS3 book: the hands-on maths tools ("manipulatives") and the hub's filters. Hand-maintained (not generated).
+// KS3 course: the hands-on maths tools ("manipulatives") and the hub's filters. Hand-maintained (not generated).
 // A page writes plain markup, for example <div class="manip" data-manip="number-line" data-min="-5" data-max="5"><p>...</p></div>,
 // and this script turns it into something to use. Every tool works with the keyboard alone and says what changed in
 // words (aria-live). Without JavaScript the markup's own <p> is shown instead. Nothing is stored or sent anywhere.

@@ -151,7 +151,7 @@ const PROFILES = {
         ...(ext.also ?? []).map((a) => sameCourseItem(graph, a.id, a.why)),
       ];
       const alevel = alevelItems.length
-        ? `\n      <p>Later, at A level (the course after GCSE; that book is not online yet):</p>\n      ${list('know-more-alevel', alevelItems)}`
+        ? `\n      <p>Later, at A level (the course after GCSE; that course is not online yet):</p>\n      ${list('know-more-alevel', alevelItems)}`
         : '';
       return [
         { heading: 'Going deeper', body: ext.deeper },

@@ -14,7 +14,7 @@ export function buildManifest(fileNames) {
   return manifest;
 }
 
-/** Units (from the pages) that have no recording yet, in book order. */
+/** Units (from the pages) that have no recording yet, in course order. */
 export function missingUnits(units, manifest) {
   return units.filter((u) => !manifest[u.hash]);
 }

@@ -106,7 +106,7 @@ test('the page list is bundled into the Worker and is not a public asset (AC55)'
 });
 
 test('page titles are made single-line plain text (AC34)', () => {
-  assert.equal(feedbackTitleFor('Fractions | GCSE Maths Book | Maths Courses'), 'Fractions');
+  assert.equal(feedbackTitleFor('Fractions | GCSE Maths Course | Maths Courses'), 'Fractions');
   assert.equal(feedbackTitleFor('Mixed &amp; matched <em>numbers</em> | x'), 'Mixed & matched numbers');
   assert.equal(feedbackTitleFor('Line one\r\nBcc: x | y'), 'Line one Bcc: x');
   assert.equal(feedbackCourseFor('courses/gcse/key/fractions'), null);

@@ -6,7 +6,7 @@ export const TERMS = [
     def: 'A step-by-step method that finds an approximate answer to a problem which cannot be solved exactly by algebra.',
     example: [
       '{m:x^3-x-1=0} cannot be solved by factorising or by a formula you know. A numerical method finds {m:x=1.3247} to 4 decimal places, or as many as you need.',
-      'Three methods in this book: the {term:change-of-sign} method, {term:iteration} (including {term:newton-raphson}) and the {term:trapezium-rule}.',
+      'Three methods in this course: the {term:change-of-sign} method, {term:iteration} (including {term:newton-raphson}) and the {term:trapezium-rule}.',
     ],
     watch: 'A numerical answer is an approximation. State how accurate the answer is (for example "to 3 decimal places"), and show the working that proves this.',
     see: ['change-of-sign', 'iteration', 'newton-raphson', 'trapezium-rule'],

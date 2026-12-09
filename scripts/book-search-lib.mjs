@@ -108,9 +108,9 @@ export function buildSearchIndex({ pages, glossary, strands, glossaryHref, gener
  */
 export function renderSearchBox(base, bookRoot = 'courses/gcse') {
   return `
-    <form class="book-search" role="search" aria-label="Search the whole book" data-index="${base}${bookRoot}/search-index.json" autocomplete="off" hidden>
-      <label class="sr-only" for="book-search-input">Search the whole book (topics, words and sections)</label>
-      <input id="book-search-input" type="search" role="combobox" aria-expanded="false" aria-controls="book-search-results" aria-autocomplete="list" placeholder="Search the whole book" maxlength="60" spellcheck="false">
+    <form class="book-search" role="search" aria-label="Search the whole course" data-index="${base}${bookRoot}/search-index.json" autocomplete="off" hidden>
+      <label class="sr-only" for="book-search-input">Search the whole course (topics, words and sections)</label>
+      <input id="book-search-input" type="search" role="combobox" aria-expanded="false" aria-controls="book-search-results" aria-autocomplete="list" placeholder="Search the whole course" maxlength="60" spellcheck="false">
       <ul id="book-search-results" class="book-search-results" role="listbox" aria-label="Search results" tabindex="-1" hidden></ul>
       <p class="book-search-empty" id="book-search-empty" hidden></p>
       <p class="sr-only" id="book-search-status" role="status"></p>

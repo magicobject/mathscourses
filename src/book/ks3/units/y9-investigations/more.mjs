@@ -8,7 +8,7 @@ export const MORE = {
     { subject: 'Design and technology', note: 'A designer builds a model, such as a formula for the cost of a product, and checks it against real prices. If it stops fitting for large amounts, the model needs to change.' },
   ],
   next: {
-    'y9-ready-gcse': 'a short check of the whole of Years 7 to 9 shows which topics to look at again before the GCSE book.',
+    'y9-ready-gcse': 'a short check of the whole of Years 7 to 9 shows which topics to look at again before the GCSE course.',
   },
   puzzle: {
     q: 'Some whole numbers can be written as the sum of two or more consecutive whole numbers, such as {nb:9 = 4 + 5} and {nb:9 = 2 + 3 + 4}. Try every number from 1 to 16. Which numbers cannot be written this way? Make a conjecture about which numbers can never be written this way, and try to explain why.',

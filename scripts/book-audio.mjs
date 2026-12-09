@@ -1,4 +1,4 @@
-// Recorded audio for the GCSE book's Listen buttons. Run `npm run book:audio -- help`.
+// Recorded audio for the GCSE course's Listen buttons. Run `npm run book:audio -- help`.
 // It finds every sentence a Listen button reads (by opening the real pages in a
 // browser, so the text is exactly what the page speaks), compares that with the
 // recordings in public/audio/book/, and helps fill the gaps with a speech engine
@@ -169,7 +169,7 @@ if (command === 'status') {
   console.log(`imported ${n} recording(s); manifest updated.`);
 } else if (command === 'prune') {
   // Delete recordings whose sentence no longer exists (it was edited or removed). Needs every page, so no --pages.
-  if (pageFilter.length) throw new Error('prune looks at the whole book: run it without --pages');
+  if (pageFilter.length) throw new Error('prune looks at the whole course: run it without --pages');
   const units = await collectUnits();
   const manifest = buildManifest(clipFiles());
   const orphans = orphanClips(units, manifest);
@@ -187,8 +187,8 @@ if (command === 'status') {
   make [n]    make recordings with a speech engine. Set WM_TTS_CMD to the engine command, which reads the
               sentence on standard input and writes {out}; set WM_TTS_EXT (wav, mp3, m4a, ogg).
               Example:  WM_TTS_CMD='piper --model voice.onnx --output_file {out}'  WM_TTS_EXT=wav
-  import dir  copy recordings named by script number (001.mp3, 002.mp3 ...) into the book
-  prune       delete recordings whose sentence was edited or removed (whole book only)
+  import dir  copy recordings named by script number (001.mp3, 002.mp3 ...) into the course
+  prune       delete recordings whose sentence was edited or removed (whole course only)
   manifest    rebuild public/audio/book/manifest.json from the files there
   Add --pages=place-value,shapes-angles to status, todo or make to work on just those pages.
   Many sentences at once with Piper: python scripts/piper-batch.py --voice <voice.onnx> (reads audio-work/script.json).

@@ -229,7 +229,7 @@ export function topicsForTier(topics, tier) {
   return tier === 'foundation' ? topics.filter((t) => t.tier === 'F') : topics;
 }
 
-/** The papers in each book. The whole book has both, and always has the question words. */
+/** The papers in each book. The whole course has both, and always has the question words. */
 export function papersForTier(papers, tier) {
   if (!tier) return papers;
   return papers.filter((p) => p.id === 'command-words' || p.id === (tier === 'foundation' ? 'foundation' : 'stretch'));

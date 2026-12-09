@@ -71,7 +71,7 @@ export function writeBookPages({ root, shell, nav, bookId, pages, pageDefaults, 
         href: `${merged.slug.replace(`courses/${bookId}/`, '')}.html`,
         title: plainText(merged.title.split(' | ')[0]),
         kind: page.unit ? unitKind : 'Page',
-        sub: page.unit ? unitSub(page.unit) : 'Book',
+        sub: page.unit ? unitSub(page.unit) : 'Course',
         snippet: merged.description,
         sections: page.unit ? undefined : false,
         html: content,
@@ -107,7 +107,7 @@ export async function loadMore(folder, id) {
 
 // {nb:n + 3} keeps a short expression on one line: its spaces become non-breaking spaces (not inside {frac:...} and the like, and never inside an HTML tag).
 // A long one (more than LONG_FORMULA characters of text, like 2 × 12 + 2 × 5 = 24 + 10 = 34) may also break before
-// " = ", and before " + ", " − ", " × " or " ÷ ", as the A-level book's formulas do, so it never runs past a 320px phone.
+// " = ", and before " + ", " − ", " × " or " ÷ ", as the A-level course's formulas do, so it never runs past a 320px phone.
 const LONG_FORMULA = 16;
 const BREAKABLE_BEFORE = /&nbsp;(=|\+|−|×|÷)&nbsp;/g;
 export const keepTogether = (html) => html.replace(/\{nb:((?:[^{}]|\{[^}]*\})*)\}/g, (_, body) => {

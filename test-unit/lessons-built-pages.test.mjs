@@ -51,7 +51,7 @@ test('every plan has a summary, the three parts and the links, in that order, wi
     const main = mainOf(readLesson(name));
     const h2s = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]*>/g, ''));
     const sections = h2s.map((text) => text.split(' (')[0].split(':')[0]);
-    if (JSON.stringify(sections) !== JSON.stringify(['At a glance', 'Starter', 'Main lesson', 'Plenary', 'Links into the book'])) problems.push(`${name}: h2s ${JSON.stringify(h2s)}`);
+    if (JSON.stringify(sections) !== JSON.stringify(['At a glance', 'Starter', 'Main lesson', 'Plenary', 'Links into the course'])) problems.push(`${name}: h2s ${JSON.stringify(h2s)}`);
     const levels = [...main.matchAll(/<h([1-4])\b/g)].map((m) => Number(m[1]));
     if (levels[0] !== 1) problems.push(`${name}: first heading is h${levels[0]}`);
     levels.forEach((level, i) => { if (i > 0 && level - levels[i - 1] > 1) problems.push(`${name}: heading ${i + 1} skips a level`); });

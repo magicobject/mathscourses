@@ -1,5 +1,5 @@
 // The page shell shared by every build script: header, footer, <head> extras and fonts around a page's content.
-// scripts/build.mjs (the site and the GCSE book) and scripts/build-alevel.mjs (the A-level book) both use it,
+// scripts/build.mjs (the site and the GCSE course) and scripts/build-alevel.mjs (the A-level course) both use it,
 // so a change to the header or footer is made once.
 
 import { readFileSync } from 'node:fs';

@@ -1,4 +1,4 @@
-// Single source of truth for the GCSE book's topic graph.
+// Single source of truth for the GCSE course's topic graph.
 //
 // Maths is a pyramid: every topic stands on others. Each topic declares what
 // it needs (`needs`); "unlocks" and each topic's layer are DERIVED by

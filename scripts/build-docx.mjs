@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-// Builds the GCSE book as one Word file: dist/gcse-book.docx (and dist/print-report.json). See docs/print-edition.md.
+// Builds the GCSE course as one Word file: dist/gcse-book.docx (and dist/print-report.json). See docs/print-edition.md.
 //
-//   npm run book:docx                      the whole book
+//   npm run book:docx                      the whole course
 //   node scripts/build-docx.mjs --pages fractions,percentages      just those chapters (used by the tests)
 //   --tier foundation | higher   one of the two KDP paperbacks: dist/gcse-foundation.docx or dist/gcse-higher.docx
-//                                (no --tier is the whole book). npm run book:docx:both builds both.
+//                                (no --tier is the whole course). npm run book:docx:both builds both.
 //   --mono        greyscale figures and box shading
 //   --release     fail if any placeholder or any report is not empty
 //   --no-hints    leave the Hints section out        --no-slips   leave the "If you got..." lines out
 //   --short-answers   the Answers print the answer line and any mark scheme, not the worked solution or the "If you got..." lines
 //   --first-hint      the Hints print only the first clue of each ladder
 //                     Both are ON by default for a --tier book (the page count matters for KDP); opt out with
-//                     --full-answers and --all-hints. The whole book keeps full answers and hints unless asked.
+//                     --full-answers and --all-hints. The whole course keeps full answers and hints unless asked.
 //   --out FILE    where to write the .docx           --report FILE   where to write the report
 
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -46,7 +46,7 @@ export function placeholdersIn(strings) {
   return found;
 }
 
-export const PROPERTIES = { creator: 'Maths Courses', lastModifiedBy: 'Maths Courses', title: 'GCSE Mathematics', subject: 'GCSE Maths', description: 'GCSE maths book, print edition' };
+export const PROPERTIES = { creator: 'Maths Courses', lastModifiedBy: 'Maths Courses', title: 'GCSE Mathematics', subject: 'GCSE Maths', description: 'GCSE maths course, print edition' };
 /** The document properties of one book: the title says which tier. */
 export const propertiesFor = (tier) => (tier ? { ...PROPERTIES, title: `${PROPERTIES.title}: ${TIER_LABEL[tier]}` } : PROPERTIES);
 
@@ -68,7 +68,7 @@ export function parseArgs(argv) {
     else if (a === '--report') opts.report = resolve(argv[(i += 1)]);
     else throw new Error(`unknown option ${a}`);
   }
-  // a single-tier book is short by default (decision, 26 Nov 2026); the whole book is full unless asked
+  // a single-tier book is short by default (decision, 26 Nov 2026); the whole course is full unless asked
   opts.shortAnswers = !asked.has('--full-answers') && (Boolean(opts.tier) || asked.has('--short-answers'));
   opts.firstHint = !asked.has('--all-hints') && (Boolean(opts.tier) || asked.has('--first-hint'));
   opts.out ??= join(root, opts.tier ? `dist/gcse-${opts.tier}.docx` : 'dist/gcse-book.docx');
@@ -120,7 +120,7 @@ async function gather(opts, chosen, ctx) {
       Object.assign(c, { tree: { blocks: t.blocks }, figures: t.figures, qCount: t.qCount });
       walkedTotal += t.qCount;
       // Each chapter of a single-tier book is numbered from 1 in printed order, with no gaps, because part of a page was cut.
-      // The whole book keeps the web numbers (7.12 is question 12 on the page and in the teacher key).
+      // The whole course keeps the web numbers (7.12 is question 12 on the page and in the teacher key).
       if (opts.tier) renumberQuestions(c.tree.blocks);
     }
     return { front, unknown, mismatches, blocked: browser.blocked, walkedTotal };
@@ -169,7 +169,7 @@ function findings(opts, front, chosen, ctx, unknown, blocked) {
     frontNeedsEdit,
     removedSentenceCounts: removed,
     blockedRequests: blocked,
-    // every word a printed chapter links must have an entry in this book's glossary
+    // every word a printed chapter links must have an entry in this course's glossary
     termsNotInGlossary: (() => { const g = new Set(glossaryForBook(GLOSSARY, opts.tier, termsUsed(chosen.map((c) => c.tree.blocks))).map((e) => e.id)); return chosen.flatMap((c) => [...termsUsed(c.tree.blocks)].filter((id) => !g.has(id)).map((term) => ({ page: c.id, term }))); })(),
     higherLeftovers: opts.tier === 'foundation' ? [front, ...chosen].flatMap((c) => chipsLeft(c.tree.blocks).map(() => ({ page: c.id ?? 'front' }))) : [],
   };
@@ -226,7 +226,7 @@ export async function buildDocx(opts) {
     ? chosen.flatMap((c) => collect(c.tree.blocks, (x) => x.t === 'q' && Array.isArray(x.body) && !x.screenOnly && solutionFor(x, true).fallback).map((q) => ({ page: c.id, question: q.webN ?? q.n, printed: `${c.num}.${q.n}` })))
     : [];
   report.stats = {
-    tier: opts.tier ?? 'whole book',
+    tier: opts.tier ?? 'whole course',
     chapters: chosen.length,
     questionsWalked: questions,
     questionsInOtherBook: questions - kept,
@@ -244,7 +244,7 @@ export async function buildDocx(opts) {
     ...report.screenWording.map((s) => `${s.page}: "${s.context.trim()}" mentions "${s.word}": give it data-print or reword it`),
     ...report.deadRefs.map((r) => `${r.page}: "${r.text}" links to ${r.href}, which is not in the printed book`),
     ...report.screenOnlyQuestions.map((q) => `${q.page} question ${q.question}: ${q.why}; needs a print version`),
-    ...(report.termsNotInGlossary ?? []).map((h) => `${h.page}: links the glossary word "${h.term}", which is not in this book's glossary`),
+    ...(report.termsNotInGlossary ?? []).map((h) => `${h.page}: links the glossary word "${h.term}", which is not in this course's glossary`),
     ...report.higherLeftovers.map((h) => `${h.page}: a Higher label is left in the Foundation book`),
     ...report.unknown.map((u) => `${u.page}: unsupported ${u.tag}${u.cls ? `.${u.cls}` : ''} "${u.text}"`),
   ];

@@ -951,7 +951,7 @@ test('the "Which exam boards need this?" claims are exactly what the syllabus ta
   assert.match(claim, /AQA puts the distance from a point to a line, and the distance between lines, in its AS course/);
   assert.match(claim, /Edexcel's AS course includes this topic too/);
   assert.match(claim, /OCR and MEI print the distance from a point to a plane and the distance between skew lines in their formula booklets/);
-  assert.match(claim, /this book has not checked Edexcel's booklet/);
+  assert.match(claim, /this course has not checked Edexcel's booklet/);
   assert.match(claim, /do not list the distance between parallel planes, the foot of a perpendicular or the reflection of a point in a line or a plane as separate requests/);
   // the claim must not name a board's formula booklet beyond what the syllabus row records
   assert.doesNotMatch(claim, /AQA[^.]*formula booklet|compulsory for/);

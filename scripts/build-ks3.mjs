@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the KS3 book (public/courses/ks3/) from src/book/ks3/. scripts/build.mjs runs this at the end, after KS2.
+// Builds the KS3 course (public/courses/ks3/) from src/book/ks3/. scripts/build.mjs runs this at the end, after KS2.
 // Plan: docs/ks3-plan.md. Every unit is a folder (src/book/ks3/units/<id>/); one with page.html is live and gets its
 // own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list. The parts shared with the
 // KS2 build (glossary folder, prerequisite rule, Start button, page writing, search index) are in book-build-lib.mjs.
@@ -27,7 +27,7 @@ const glossaryById = new Map(glossary.map((g) => [g.id, g]));
 const live = units.filter((u) => u.status === 'live');
 
 // "I want to know more" panels (src/book/ks3/units/<id>/more.mjs, docs/extension-plan.md). A GCSE topic an entry names is
-// linked when its page exists (the GCSE book is public) and only named when it does not.
+// linked when its page exists (the GCSE course is public) and only named when it does not.
 const gcseTitles = new Map(GCSE_TOPICS.map((t) => [t.id, t.title]));
 const knowMoreContext = {
   course: 'ks3',

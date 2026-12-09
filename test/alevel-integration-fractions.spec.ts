@@ -559,11 +559,11 @@ test('the page states its scope, its board coverage and the conventions for typi
   expect(SOURCE).not.toMatch(/data-[a-z-]+="[^"]*[<>][^"]*"/);
   expect(SOURCE).not.toMatch(/\b(always|every|all) (exam )?boards?\b/i);
   // board coverage: the straight-line brackets are in every specification; the two [Extra] parts are in none
-  expect(SOURCE).toContain('The lessons use only straight-line brackets in the denominator, a repeated bracket included: each of the four specifications this book follows lists them.');
+  expect(SOURCE).toContain('The lessons use only straight-line brackets in the denominator, a repeated bracket included: each of the four specifications this course follows lists them.');
   expect(SOURCE).toContain('Two parts in lesson 6 are marked <b>[Extra]</b>: none of those four specifications states them');
   expect((SOURCE.match(/\[Extra\]/g) ?? []).length).toBeGreaterThanOrEqual(5);
-  expect(SOURCE).toContain('none of the four specifications this book follows states it.');
-  expect(SOURCE).toContain('None of the four specifications this book follows states this idea.');
+  expect(SOURCE).toContain('none of the four specifications this course follows states it.');
+  expect(SOURCE).toContain('None of the four specifications this course follows states this idea.');
   expect(SOURCE).toContain('Check your own board&rsquo;s booklet');
   // typing conventions are said, and every key that needs + c is in questions that say so
   expect(SOURCE).toContain('Every integral without limits ends in + c');

@@ -1,4 +1,4 @@
-// KS2 book: the "put these in order" answer. Hand-maintained (not generated). Authoring: docs/ks2-authoring.md.
+// KS2 course: the "put these in order" answer. Hand-maintained (not generated). Authoring: docs/ks2-authoring.md.
 // A question marked data-order lists its items in a <ul class="order-items"> (in the order the child starts with). This turns
 // the list into a column the child can rearrange, and writes the arrangement ("136, 163, 316") into the question's own answer
 // box, so the normal Check button, wrong-answer messages, clues and worked answer all work unchanged (book.mjs).

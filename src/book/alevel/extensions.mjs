@@ -8,11 +8,11 @@
 //
 //   deeper:     HTML paragraphs, one level beyond the A-level specification. {term:...} shorthands work.
 //   next:       { topicId: 'why it builds on this' } for A-level topics this one unlocks (checked against the topic graph).
-//   further:    [{ name, why }] topics from Further Maths, as plain text (no links: that course is not in this book).
+//   further:    [{ name, why }] topics from Further Maths, as plain text (no links: that course is not in this course).
 //   university: [{ name, why }] where it appears in a degree, as plain text.
 //   subjects:   [{ subject, note }] where else it turns up. Every claim must be checkable.
 //   puzzle:     { q, a } one thing to try, with a worked answer behind a button. Not question markup.
-//   gcse:       optional [{ id, why }] back-links to the GCSE topics this builds on (the GCSE book is public, so these link).
+//   gcse:       optional [{ id, why }] back-links to the GCSE topics this builds on (the GCSE course is public, so these link).
 //
 // No links to other websites: panels stay inside mathscourses.uk (decision, 29 Nov 2026).
 // Every panel goes through the maths accuracy gate (someone other than its author checks it).

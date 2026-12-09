@@ -1,6 +1,6 @@
 // Figures for the Further Pure "Distances" page (src/pages/courses/further-pure/vector-distances.html).
 //
-// Every picture is a static drawing of space made with the A-level book's rule (src/book/alevel/figures/vectors-3d.mjs): the
+// Every picture is a static drawing of space made with the A-level course's rule (src/book/alevel/figures/vectors-3d.mjs): the
 // y-axis points to the right, the z-axis up, and the x-axis comes towards you, drawn down and to the left. A plane is drawn FROM
 // its equation as a four-sided patch (patchCorners() from the planes figures), a line as an arrow from its equation, and the
 // shortest distance as a dashed segment between two marked points. Each arrow and segment carries its start and its vector as

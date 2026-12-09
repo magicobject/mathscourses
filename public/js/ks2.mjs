@@ -1,4 +1,4 @@
-// KS2 book: the hands-on maths tools ("manipulatives") and the big number pad. Hand-maintained (not generated).
+// KS2 course: the hands-on maths tools ("manipulatives") and the big number pad. Hand-maintained (not generated).
 // A page writes plain markup, for example <div class="manip" data-manip="place-value" data-value="243"></div>,
 // and this script turns it into something to play with. Every tool works with buttons and the keyboard alone, and
 // says what changed in words (aria-live), so nothing depends on seeing it or dragging. Without JavaScript the

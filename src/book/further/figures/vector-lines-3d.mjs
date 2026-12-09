@@ -1,6 +1,6 @@
 // Figures for the Further Pure "Lines in 3-D" page (src/pages/courses/further-pure/vector-lines-3d.html).
 //
-// Every picture is a static drawing of space made with the A-level book's rule (src/book/alevel/figures/vectors-3d.mjs): the
+// Every picture is a static drawing of space made with the A-level course's rule (src/book/alevel/figures/vectors-3d.mjs): the
 // y-axis points to the right, the z-axis up, and the x-axis comes towards you, drawn down and to the left. A line is drawn FROM its
 // equation: lineArrow() draws the part of r = a + t d between two values of t, so the picture cannot disagree with the numbers.
 // Each arrow carries data-from and data-vec, which test-unit/further-vector-lines-3d.test.mjs reads back and compares with the

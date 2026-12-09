@@ -3,7 +3,7 @@ export const MISSION = {
   year: 6,
   strand: "mix",
   title: "Ready for secondary",
-  covers: "bridge to the GCSE book's base layer",
+  covers: "bridge to the GCSE course's base layer",
   kid: "Get ready for secondary school maths",
   needs: ["y6-sats-reasoning"],
   words: ["place-value", "decimal", "round", "factor", "prime-number", "square-number", "cube-number", "fraction", "percent"],

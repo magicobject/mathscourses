@@ -379,7 +379,7 @@ export const TERMS = [
     id: 'ellipse', term: 'Ellipse', strand: 'al-coordinate', level: 'Y2', aka: ['oval', 'stretched circle'],
     def: 'A stretched circle, with an oval shape. With its centre at the origin its equation is x^2/p^2 + y^2/q^2 = 1, where p and q are positive.',
     example: 'The equations {m:x = 4 cos(t)}, {m:y = 3 sin(t)} give {m:frac(x^2, 16) + frac(y^2, 9) = 1}, an ellipse that is 8 wide and 6 tall.',
-    watch: 'This is an Extra in this book. Edexcel and MEI name the circle in parametric form, and no board names the ellipse. The method with {m:sin^2(t) + cos^2(t) = 1} is the same as for the circle. If p and q are equal, the ellipse is a circle.',
+    watch: 'This is an Extra in this course. Edexcel and MEI name the circle in parametric form, and no board names the ellipse. The method with {m:sin^2(t) + cos^2(t) = 1} is the same as for the circle. If p and q are equal, the ellipse is a circle.',
     flip: 'Stretch a circle in one direction and you get an ellipse: {m:x = p cos(t)}, {m:y = q sin(t)} comes from {m:x = cos(t)}, {m:y = sin(t)} by stretching.',
     see: ['parametric-equations', 'circle', 'pythagorean-identity'],
   },

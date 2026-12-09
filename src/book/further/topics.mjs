@@ -1,8 +1,8 @@
-// Single source of truth for the Further Pure book's topic graph (indexed since 9 Dec 2026, at /courses/further-pure/).
+// Single source of truth for the Further Pure course's topic graph (indexed since 9 Dec 2026, at /courses/further-pure/).
 // The content comes from docs/further-pure-syllabus.md (section 4) and the design from docs/further-pure-engine-design.md.
 //
 // Each topic declares what it needs; "unlocks" and the layer are DERIVED by scripts/book-lib.mjs. A need written
-// "al:<id>" is a prerequisite in the A-level book: the build checks it against src/book/alevel/topics.mjs.
+// "al:<id>" is a prerequisite in the A-level course: the build checks it against src/book/alevel/topics.mjs.
 //
 // There is NO status field. A topic is live when its page src/pages/courses/further-pure/<id>.html exists (scripts/build-further.mjs
 // works that out), and test lists are derived the same way, so a topic's PR never edits a shared row.
