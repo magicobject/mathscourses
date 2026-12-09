@@ -316,12 +316,13 @@ test('the matrix keys are readable, the right size, within the box limit, and a 
   }
 });
 
-test('the decimal form of a fraction in a matrix key is accepted, and 2/4 for 1/2 is not marked right', () => {
+test('the decimal form of a fraction in a matrix key is accepted, and so is 2/4 for 1/2 (an equal value, 9 Dec 2026)', () => {
   const halves = gridQuestions.find((question) => question.text.includes('Work out {m:frac(1, 2)B}'));
   assert.equal(halves.keys.length, 2, 'the fractions as written, and the decimals');
   assert.ok(matches('2, 0.5 | -1, 3', halves.keys, 'matrix'));
   assert.ok(matches('2, 1/2 | -1, 3', halves.keys, 'matrix'));
-  assert.ok(!matches('2, 2/4 | -1, 3', halves.keys, 'matrix'));
+  assert.ok(matches('2, 2/4 | -1, 3', halves.keys, 'matrix'));
+  assert.ok(!matches('2, 0.33 | -1, 3', halves.keys, 'matrix'));
 });
 
 test('no wrong answer with its own message is also a right answer, and every message has a written answer to match', () => {
