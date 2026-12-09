@@ -67,7 +67,7 @@ test('S3: "On this page" shows each heading once, with no list numbers of its ow
   await page.goto(OPTIONAL_UNIT);
   await page.locator('.toc > summary').click();
   expect(await page.locator('.toc ol').evaluate((list) => getComputedStyle(list).listStyleType)).toBe('none');
-  await expect(page.locator('.toc li a').first()).toHaveText(/^1\. /);
+  await expect(page.locator('.toc li a', { hasText: /^1\. / })).toHaveCount(1);
 });
 
 test('S4: an optional GCSE section says so in its heading, its Check heading, its note and the "I can" line, and the page never says "preview" or "programme"', async ({ page }) => {

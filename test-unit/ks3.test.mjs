@@ -86,7 +86,7 @@ test('every unit says what it covers, has a short plain blurb that differs from 
 test('GCSE preview: two whole units are flagged, and seventeen more units carry a preview part in their wording', () => {
   const whole = units.filter((u) => u.preview).map((u) => u.id).sort();
   assert.deepEqual(whole, ['y9-bearings', 'y9-fractional-indices']);
-  for (const id of whole) assert.match(units.find((u) => u.id === id).covers, /^\[GCSE preview\]/);
+  for (const id of whole) assert.match(units.find((u) => u.id === id).covers, /^\[optional, GCSE topic\]/);
   const parts = units.filter((u) => !u.preview && u.covers.includes('[optional, GCSE topic]')).map((u) => u.id).sort();
   assert.deepEqual(parts, [
     // the seven parts labelled first
@@ -115,7 +115,7 @@ test('GCSE preview: every unit with a preview part says so on its page, and the 
   for (const u of units.filter((x) => x.status === 'live' && !x.preview && x.covers.includes('[optional, GCSE topic]'))) {
     assert.match(readFileSync(u.pageFile, 'utf8'), /optional, GCSE topic/i, `${u.id}: the wording has a [optional, GCSE topic] part but the page does not say so`);
   }
-  const readPage = (id) => readFileSync(units.find((u) => u.id === id).pageFile, 'utf8').replace(/[optional, GCSE topic]\n/g, '\n');
+  const readPage = (id) => readFileSync(units.find((u) => u.id === id).pageFile, 'utf8').replace(/\r\n/g, '\n');
   const section = (html, number) => html.match(new RegExp('<h2>' + number + '\. [^<]*</h2>\n[^\n]*'))?.[0] ?? '';
   for (const [id, numbers] of Object.entries(PREVIEW_SECTIONS)) {
     const html = readPage(id);

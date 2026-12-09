@@ -7,7 +7,7 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 2. [x] `docs/ks3-syllabus.md`: 94 units with `needs` (KS2 mission ids allowed) and the GCSE topics each leads to.
 3. [ ] Syllabus checked by a second agent against the published programme of study (anything marked **(check)** is resolved or listed for the owner).
 4. [x] Design: `docs/ks3-design.md` with year accents and every colour pairing's contrast computed (light and dark).
-5. [ ] `ux-designer` review of the hub and the first unit page at 320px and desktop, light and dark.
+5. [ ] `ux-designer` review of the hub and the first unit page at 320px and desktop, light and dark. Done 9 Dec 2026: [ks3-ux-review-2026-12-09.md](ks3-ux-review-2026-12-09.md). Round 2 fixed M1, S2, S3, S4, S5, S8, S10 (see ks3-design.md). Left for later: S1 (graph plotter controls beside the graph), S6 (phone header; shared, touches other courses), S7 (hub progress and where to start), S9 (symbol keys: reserve their height, show only the keys a question can use; needs `ks-ui.mjs`), and the COULD items C1 to C10.
 6. [x] the owner answers the open questions in plan section 13: he accepted the plan and its defaults as written (1 Dec 2026).
 
 ## Stage 1: engine
