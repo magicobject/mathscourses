@@ -172,7 +172,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
     expect(alternatives.filter((text) => text.trim() === '')).toEqual([]);
     expect(alternatives.some((text) => text.includes('matrix with rows'))).toBe(true);
     expect(alternatives.some((text) => text.includes('determinant of the matrix with rows'))).toBe(true);
-    expect(alternatives.some((text) => text.includes('^(-1)'))).toBe(true);
+    expect(alternatives.some((text) => text.includes('to the power of minus 1'))).toBe(true);
     await expect(page.locator('main math mtable').first()).toBeAttached();
     await expect(page.locator('main math mfrac').first()).toBeAttached();
   });
