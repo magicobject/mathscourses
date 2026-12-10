@@ -171,6 +171,21 @@ test('S7: the first row of cards is on the first screen at 1280x800', async ({ p
   expect(card.y + 80, 'the top of the first card is on screen').toBeLessThanOrEqual(800);
 });
 
+// A wider fallback font (Linux CI uses DejaVu Sans where Windows has Segoe UI) wraps more lines above the cards: the first card must still be on the first screen.
+const WIDE_FONT = '* { font-family: Verdana, "DejaVu Sans", sans-serif !important; }';
+for (const [width, height, limit] of [[1280, 800, 720], [320, 640, 700]] as const) {
+  for (const withProgress of [false, true]) {
+    test(`S7: with a wide font ${withProgress ? 'and saved progress ' : ''}the first card is on the first ${width}x${height} screen`, async ({ page }) => {
+      if (withProgress) await saveProgress(page, { 'y7-ready-1': true, 'y7-negatives-calc-1': true });
+      await page.setViewportSize({ width, height });
+      await page.goto(HUB);
+      await page.addStyleTag({ content: WIDE_FONT });
+      const card = await box(page, '.ks3-card');
+      expect(card.y, `first card top (px) at ${width}px`).toBeLessThanOrEqual(limit);
+    });
+  }
+}
+
 test('S7: the hub is axe-clean with progress shown, light and dark, at 320 and 1280', async ({ page }) => {
   await saveProgress(page, { 'y7-ready-1': true, 'y7-negatives-calc-1': true });
   for (const width of [320, 1280]) {

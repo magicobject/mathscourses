@@ -93,8 +93,8 @@ function renderHub() {
     <h1>Maths for Years 7 to 9</h1>
     <p class="ks3-lead">A clear, interactive maths course for Key Stage 3, from the end of primary school to the start of GCSE.</p>
     <p class="ks3-note">Your progress stays on this device. Nothing is sent anywhere.</p>
+    <p class="ks3-start-here">Not sure where to start? Try <a href="y7-ready.html">Ready for Year 7?</a></p>
   </section>
-  <section class="ks3-start-here" aria-label="Where to start"><p>Not sure where to start? Try <a href="y7-ready.html">Ready for Year 7?</a>, a short check-up.</p></section>
   <nav class="ks3-years" aria-label="Jump to a year">
     <p class="ks3-jump-label">Jump to:</p>
     <ul>${YEARS.map((y) => `<li class="ks3-y${y}"><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>

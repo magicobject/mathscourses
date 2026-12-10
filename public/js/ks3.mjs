@@ -368,7 +368,7 @@ if (hub) {
   for (const [card, state] of states) if (state !== 'none') mark(card, state);
   const doneCount = [...states.values()].filter((state) => state === 'done').length;
   const startedCount = [...states.values()].filter((state) => state === 'started').length;
-  const startHere = hub.querySelector('.ks3-start-here p');
+  const startHere = hub.querySelector('.ks3-start-here');
   if (doneCount + startedCount === 0) {
     const first = hub.querySelector('.ks3-card[data-unit="y7-ready"]');
     if (first) mark(first, 'start');
