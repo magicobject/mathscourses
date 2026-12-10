@@ -28,7 +28,7 @@ test('the partial derivative sign is drawn upright and read as "partial", with a
 
 test('MathML has a real structure and a text alternative', () => {
   const m = toMathML('frac(1, 2)');
-  assert.match(m, /^<math alttext="1\/2"><mfrac><mrow><mn>1<\/mn><\/mrow><mrow><mn>2<\/mn><\/mrow><\/mfrac><\/math>$/);
+  assert.match(m, /^<math alttext="1 over 2"><mfrac><mrow><mn>1<\/mn><\/mrow><mrow><mn>2<\/mn><\/mrow><\/mfrac><\/math>$/);
   assert.match(toMathML('x^2'), /<msup><mi>x<\/mi><mn>2<\/mn><\/msup>/);
   assert.match(toMathML('a-b'), /<mo>−<\/mo>/);
   assert.match(toMathML('int(0, 1) x dx'), /<msubsup><mo>∫<\/mo>/);
@@ -45,7 +45,7 @@ test('a typo fails loudly', () => {
 
 test('expandMath and mathToLinear handle whole pages of text', () => {
   const html = '<p>Solve {m:x^2=4}.</p>{md:y=x^2}';
-  assert.match(expandMath(html), /<p>Solve <span class="mw"><math alttext="x\^2 = 4">.*<\/math>\.<\/span><\/p>/);
+  assert.match(expandMath(html), /<p>Solve <span class="mw"><math alttext="x squared = 4">.*<\/math>\.<\/span><\/p>/);
   assert.match(expandMath(html), /<span class="eq"><math display="block"/);
   assert.equal(mathToLinear(html), '<p>Solve x^2 = 4.</p>y = x^2');
 });
@@ -53,8 +53,8 @@ test('expandMath and mathToLinear handle whole pages of text', () => {
 test('a long inline formula breaks at its equals signs, and punctuation stays with the last piece', () => {
   const out = expandMath('<p>{m:(x+3)^2-4=x^2+6x+9-4=x^2+6x+5}.</p>');
   assert.ok(out.match(/<math /g).length >= 3);
-  assert.match(out, /<math alttext="= x\^2 \+ 6x \+ 5">.*<\/math>\.<\/span><\/p>$/);
-  assert.match(out, /<span class="mw"><math alttext="= x\^2 \+ 6x \+ 5">/);
+  assert.match(out, /<math alttext="= x squared \+ 6x \+ 5">.*<\/math>\.<\/span><\/p>$/);
+  assert.match(out, /<span class="mw"><math alttext="= x squared \+ 6x \+ 5">/);
 });
 
 test('column vectors, nCr, set symbols, arrows and primes', () => {
@@ -83,7 +83,7 @@ test('a fraction inside a fraction is bracketed, so the two nestings read differ
   assert.equal(toLinear('frac(frac(1, 2), frac(3, 4))'), '(1/2)/(3/4)');
   assert.equal(toLinear('frac(a + b, c)'), '(a + b)/c');
   assert.equal(toLinear('frac(1, 2)'), '1/2');
-  assert.match(toMathML('frac(1, frac(2, 3))'), /alttext="1\/\(2\/3\)"/);
+  assert.match(toMathML('frac(1, frac(2, 3))'), /alttext="1 over \(2 over 3\)"/);
 });
 
 test('only the continuation piece of a split formula gets infix spacing; a leading sign is left alone', () => {
@@ -95,7 +95,7 @@ test('only the continuation piece of a split formula gets infix spacing; a leadi
 
 test('a continuation piece keeps the space after its operator in the text alternative', () => {
   const out = expandMath('<p>{m:x^2+6x+9-4=x^2+6x+9-4-(-4)}</p>');
-  assert.match(out, /alttext="= x\^2"/);
+  assert.match(out, /alttext="= x squared"/);
   assert.match(out, /alttext="\+ 6x"/);
   assert.match(out, /alttext="- 4"/);
 });
@@ -137,7 +137,7 @@ test('a times or cross sign is "×" in the alttext, so screen readers do not say
 });
 
 test('a quoted star (the conjugate z^("*")) stays a star in the alttext', () => {
-  assert.match(toMathML('z*z^("*")'), /alttext="z × z\^\*"/);
+  assert.match(toMathML('z*z^("*")'), /alttext="z × z to the power of \*"/);
 });
 
 test('hyperbolic function names are upright words, not a run of single letters', () => {

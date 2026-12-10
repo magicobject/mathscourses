@@ -90,9 +90,9 @@ test('a mixed option is named with its maths read out, drawn text first', async 
   await openDemo(page);
   const options = page.locator('.mc-option');
   const first = options.nth(OPTIONS.length + 1);
-  await expect(first).toHaveAccessibleName(/3\/4/);
+  await expect(first).toHaveAccessibleName(/3 over 4/);
   await expect(first).toHaveAccessibleName(/^It is /);
-  await expect(options.nth(OPTIONS.length + 2)).toHaveAccessibleName(/1\/2/);
+  await expect(options.nth(OPTIONS.length + 2)).toHaveAccessibleName(/1 over 2/);
 });
 
 test('a mixed option still says "incorrect" after a wrong click', async ({ page }) => {
@@ -100,5 +100,5 @@ test('a mixed option still says "incorrect" after a wrong click', async ({ page 
   const option = page.locator('.mc-option').nth(OPTIONS.length + 1);
   await option.click();
   await expect(option).toHaveAccessibleName(/incorrect/);
-  await expect(option).toHaveAccessibleName(/3\/4/);
+  await expect(option).toHaveAccessibleName(/3 over 4/);
 });

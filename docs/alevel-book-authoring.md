@@ -49,6 +49,8 @@ Minimums per topic page (the tests enforce them): at least 30 questions (`.q`), 
 | `{m:vec(AB)}`, `{m:hat(a)}` | a vector arrow, a unit-vector hat |
 | `~` | a small space |
 
+**What a screen reader says.** The text alternative (`alttext`) is spoken words, not the typed signs: `->` is "tends to" (in a row or column operation such as `R_2 -> R_2 - R_1` it is "becomes"; for a transformation write `z mapsto 2z`, "maps to"), `<=` and `>=` are "is less than or equal to" and "is greater than or equal to" (the "is" is dropped in a chain such as `0 <= t <= 2`), `!=` is "is not equal to", `+-` is "plus or minus", `x^2` is "x squared", `x^n` is "x to the power of n", `u_n` is "u sub n", `[F]_a^b` is "evaluated from a to b" and a fraction or `/` is "over". Quote only words inside `"..."`: a typed `^` or `_` inside quotes is shown and spoken as written, so write `"(mod "n_1")"`, not `"(mod n_1)"`. Answer keys, search and the narration recordings keep the typed form (`toLinear`); `test-unit/math-alttext-signs.test.mjs` checks every built Further Pure page.
+
 Words `sin cos tan sec cosec cot arcsin arccos arctan ln log exp lim` are drawn upright. Any other run of letters is single-letter variables (`dx` is d and x).
 
 **Where it may and may not go.** `{m:}` works in lesson text, `qtext`, solutions, hints, wrong-answer messages and glossary `example`/`watch`/`flip`. It must **not** go in an HTML attribute at all (`data-why`, `data-answers`, `title`: the build fails if it finds it there; write plain text and entities such as `x&sup2;` instead). It must **not** go in a glossary `def` (that is also the pop-up, which is plain text).
