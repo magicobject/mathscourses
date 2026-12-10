@@ -426,8 +426,6 @@ if (unitMain) {
   // ---------- a visible label on every answer box, and tidier controls under the hero ----------
   // book.mjs adds these after the page loads (the answer forms, Reading options, "On this page" and the fast-route bar), so a
   // MutationObserver tidies them as they appear. Nothing is stored or sent anywhere.
-  const phone = window.matchMedia('(max-width: 600px)');
-
   // Each typed-answer box has a label only a screen reader could see ("Your answer to question 3"). Show the first two words
   // and keep the rest for screen readers, so the accessible name is unchanged and contains what a sighted student reads.
   const labelAnswerBoxes = () => {
@@ -439,8 +437,8 @@ if (unitMain) {
     }
   };
 
-  // Reading options and "On this page" share one row. Each stays a <details> (an open one takes the whole row). The two
-  // print buttons go into one "Print" disclosure beside "Skip the basics"; on a phone it is open inside "Skip ahead or print".
+  // Reading options and "On this page" share one row, with Print beside them as its own group: Print is not about knowing the
+  // basics, so it does not live in the "Know the basics?" bar. Each stays a <details> (an open one takes the whole row).
   const tidyControls = () => {
     const readingOptions = unitMain.querySelector(':scope > .read-tools');
     const onThisPage = unitMain.querySelector(':scope > .toc');
@@ -454,10 +452,12 @@ if (unitMain) {
       if (printButtons.length === 0) continue;
       bar.dataset.printFolded = '';
       const fold = make('details', { class: 'ks3-print' }, make('summary', { text: 'Print' }), make('div', { class: 'ks3-print-body' }, ...printButtons));
-      fold.open = phone.matches;
-      phone.addEventListener('change', () => { fold.open = phone.matches; });
-      (bar.querySelector('.ks3-fold-body') ?? bar).append(fold);
+      const group = make('div', { class: 'ks3-print-group', role: 'group', 'aria-label': 'Print' }, fold);
+      bar.after(group);
     }
+    // The group goes in the controls row once the row exists; until then it sits under the bar.
+    const row = unitMain.querySelector(':scope > .ks3-controls');
+    if (row) for (const group of unitMain.querySelectorAll(':scope > .ks3-print-group')) row.append(group);
   };
 
   // A graph in a question figure (it has grid lines) writes its tick labels as plain <text font-size="10">, x labels centred
@@ -494,6 +494,37 @@ if (unitMain) {
       label.classList.remove('qfig-label-hidden');
     }
   };
+  // C9: a plotted point can sit right under or beside an axis number (the points at x = -1 and x = 1 sit under their numbers). Each
+  // axis number that covers a point steps to the other side of its axis: an x number moves above the axis, a y number to the right
+  // of it. The step is made only when the new place is clear of every point and every other label and inside the picture.
+  const POINT_MAX_PX = 24;
+  const keepNumbersOffPoints = (picture) => {
+    const frame = picture.getBoundingClientRect();
+    if (frame.width === 0) return;
+    const [, , viewWidth] = picture.getAttribute('viewBox').split(/\s+/).map(Number);
+    const unitsPerPixel = viewWidth / frame.width;
+    const points = [...picture.querySelectorAll('circle')].filter((dot) => dot.getClientRects().length > 0 && dot.getBoundingClientRect().width < POINT_MAX_PX);
+    if (points.length === 0) return;
+    // A label's box has about 2px of empty line space above and below its digits, so that much touching a point is not a collision.
+    const LINE_SPACE_PX = 2;
+    const hit = (a, b) => a.left < b.right && b.left < a.right && a.top + LINE_SPACE_PX < b.bottom && b.top < a.bottom - LINE_SPACE_PX;
+    const labels = [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
+    for (const number of labels.filter((label) => label.classList.contains('qfig-tick'))) {
+      if (!points.some((dot) => hit(number.getBoundingClientRect(), dot.getBoundingClientRect()))) continue;
+      const home = { x: Number(number.getAttribute('x')), y: Number(number.getAttribute('y')) };
+      const size = number.getBoundingClientRect();
+      const step = number.getAttribute('text-anchor') === 'middle'
+        ? { x: 0, y: -(size.height + 6) * unitsPerPixel }
+        : { x: (size.width + 10) * unitsPerPixel, y: 0 };
+      number.setAttribute('x', String(home.x + step.x));
+      number.setAttribute('y', String(home.y + step.y));
+      const moved = number.getBoundingClientRect();
+      const isClear = moved.left >= frame.left && moved.right <= frame.right && moved.top >= frame.top && moved.bottom <= frame.bottom
+        && !points.some((dot) => hit(moved, dot.getBoundingClientRect()))
+        && !labels.some((other) => other !== number && hit(moved, other.getBoundingClientRect()));
+      if (!isClear) { number.setAttribute('x', String(home.x)); number.setAttribute('y', String(home.y)); }
+    }
+  };
   const fitGraph = (picture) => {
     picture.dataset.viewBox ??= picture.getAttribute('viewBox');
     for (const label of picture.querySelectorAll('text')) {
@@ -502,7 +533,7 @@ if (unitMain) {
       if (label.hasAttribute('transform')) label.dataset.transform ??= label.getAttribute('transform');
     }
     restoreGraph(picture);
-    if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) return;
+    if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) { keepNumbersOffPoints(picture); return; }
     const shown = () => [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
     const rect = (label) => label.getBoundingClientRect();
     for (let pass = 0; pass < 3; pass += 1) {
@@ -544,6 +575,7 @@ if (unitMain) {
       }
       picture.setAttribute('viewBox', [minX - overflow.left * unitsPerPixel, minY - overflow.top * unitsPerPixel, width + (overflow.left + overflow.right) * unitsPerPixel, height + (overflow.top + overflow.bottom) * unitsPerPixel].map((value) => Math.round(value * 100) / 100).join(' '));
     }
+    keepNumbersOffPoints(picture);
   };
   const fitQuestionGraphs = () => {
     for (const picture of unitMain.querySelectorAll('svg.qfig-graph')) {

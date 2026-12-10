@@ -24,6 +24,9 @@ html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
     --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1a1f2b; --paper: #12151c; --paper-dim: #1f2531;
     --ink: #eef1f6; --ink-soft: #c3cad8; --line: #3d4658;
     --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
+    /* Strand tints for dark mode (C4): each ink on its tint 8.3 to 9.1, ink on the card #1a1f2b 8.6 to 10.4 (docs/ks3-design.md). */
+    --c-number: #9fc4ff; --t-number: #14243d; --c-algebra: #cfb0f2; --t-algebra: #261a38; --c-ratio: #f0b98a; --t-ratio: #3a2410;
+    --c-geometry: #8fd9a4; --t-geometry: #12301c; --c-probability: #f5a3c8; --t-probability: #3a1526; --c-statistics: #e6cc7a; --t-statistics: #33290d;
     --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
     --ks3-ink: #eef1f6; --ks3-paper: #12151c; --ks3-grid: #3d4658;
     --duck-bg: #33290d; --duck-border: #e0b54a;
@@ -36,6 +39,9 @@ html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
   --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1a1f2b; --paper: #12151c; --paper-dim: #1f2531;
   --ink: #eef1f6; --ink-soft: #c3cad8; --line: #3d4658;
   --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
+  /* Strand tints for dark mode (C4): each ink on its tint 8.3 to 9.1, ink on the card #1a1f2b 8.6 to 10.4 (docs/ks3-design.md). */
+  --c-number: #9fc4ff; --t-number: #14243d; --c-algebra: #cfb0f2; --t-algebra: #261a38; --c-ratio: #f0b98a; --t-ratio: #3a2410;
+  --c-geometry: #8fd9a4; --t-geometry: #12301c; --c-probability: #f5a3c8; --t-probability: #3a1526; --c-statistics: #e6cc7a; --t-statistics: #33290d;
   --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
   --ks3-ink: #eef1f6; --ks3-paper: #12151c; --ks3-grid: #3d4658;
   --y7: #6cd0d6; --y7-tint: #10282b;
@@ -205,6 +211,9 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 
 /* Links and summaries are easy to hit. */
 .ks3 .crumbs a, .ks3 .needs a { display: inline-block; min-height: 44px; padding: .5rem .35rem; }
+/* C2: the breadcrumb is 16px, and its first word starts at the content edge like the controls above it (the link's padding is only for the tap area). */
+.ks3 .crumbs { font-size: 1rem; }
+.ks3 .crumbs a:first-child { padding-left: 0; }
 /* Inline links: the visible padding is small, so a tinted term or a focus ring stays on its own line. The thumb target is an
    invisible box that reaches .7rem above and below (about 44px in all), drawn by ::after and clipped by nothing. */
 .ks3 p a:not(.btn):not(.ks3-start), .ks3 li a:not(.btn):not(.ks3-start), .ks3 .term { position: relative; padding: .1rem .15rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -415,8 +424,9 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 @media print { .ks3 .ks3-controls { display: none; } }
 /* "Jump to the checklist" is the same ink as the pills beside it, not the year accent. */
 .ks3 .fast-route a.fast-link:not(.btn):not(.term) { color: var(--navy); }
-/* The two print buttons share one "Print" disclosure, styled like its neighbours (navy on white, the same pairing as "Skip the basics").
-   On a phone it is open inside "Skip ahead or print", so its summary is hidden there. */
+/* The two print buttons share one "Print" disclosure in its own group beside Reading options and On this page (C3), styled like its
+   neighbours (navy on white, the same pairing as "Skip the basics": 15.59 light, 13.70 dark). An open one takes the whole row. */
+.ks3 .ks3-controls > .ks3-print-group:has(> details[open]) { flex: 1 1 100%; }
 .ks3 .ks3-print > summary {
   display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 14px; border: 2px solid var(--navy-mid); border-radius: 999px;
   background: var(--white); color: var(--navy); font-weight: 700; cursor: pointer; list-style: none; box-sizing: border-box;
@@ -425,7 +435,6 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .ks3 .ks3-print > summary::after { content: "\25BE"; content: "\25BE" / ""; }
 .ks3 .ks3-print[open] > summary::after { content: "\25B4"; content: "\25B4" / ""; }
 .ks3 .ks3-print-body { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-@media (max-width: 600px) { .ks3 .ks3-print > summary { display: none; } .ks3 .ks3-print-body { margin-top: 0; } }
 
 /* Unit pages on a wide screen: the header, the hero's words and the page body share one left edge. The body column used to be
    centred (800px, or 62rem from 1200px) while the hero and header sat at the left of the wide column. */
