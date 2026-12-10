@@ -123,7 +123,7 @@ export function pathSegments(pathData, halfStroke) {
   return segments;
 }
 
-function arcChords(start, end, radius, largeArc, sweep) {
+function arcGeometry(start, end, radius, largeArc, sweep) {
   // the SVG endpoint-to-centre conversion for a circular arc
   const midX = (start[0] - end[0]) / 2;
   const midY = (start[1] - end[1]) / 2;
@@ -135,11 +135,34 @@ function arcChords(start, end, radius, largeArc, sweep) {
   let sweepAngle = Math.atan2(end[1] - centre[1], end[0] - centre[0]) - startAngle;
   if (sweep === 1 && sweepAngle < 0) sweepAngle += 2 * Math.PI;
   if (sweep === 0 && sweepAngle > 0) sweepAngle -= 2 * Math.PI;
+  return { centre, startAngle, sweepAngle };
+}
+
+function arcChords(start, end, radius, largeArc, sweep) {
+  const { centre, startAngle, sweepAngle } = arcGeometry(start, end, radius, largeArc, sweep);
   const points = Array.from({ length: ARC_STEPS + 1 }, (_, step) => {
     const angle = startAngle + (sweepAngle * step) / ARC_STEPS;
     return [centre[0] + radius * Math.cos(angle), centre[1] + radius * Math.sin(angle)];
   });
   return points.slice(1).map((point, step) => [points[step], point]);
+}
+
+/**
+ * The angle arcs of a figure (a path that is one M then one A, in the angle colour): the vertex each is drawn round and the point half way along it.
+ * A label for that angle belongs next to the middle of its arc.
+ */
+export function angleArcs(svg) {
+  const arcs = [];
+  for (const [tag] of svg.matchAll(/<path [^>]*>/g)) {
+    const match = /^M(-?[\d.]+) (-?[\d.]+) A(-?[\d.]+) -?[\d.]+ 0 ([01]) ([01]) (-?[\d.]+) (-?[\d.]+)$/.exec((attributeOf(tag, 'd') ?? '').trim());
+    if (!match) continue;
+    const [start, end] = [[Number(match[1]), Number(match[2])], [Number(match[6]), Number(match[7])]];
+    const radius = Number(match[3]);
+    const { centre, startAngle, sweepAngle } = arcGeometry(start, end, radius, Number(match[4]), Number(match[5]));
+    const half = startAngle + sweepAngle / 2;
+    arcs.push({ vertex: centre, middle: [centre[0] + radius * Math.cos(half), centre[1] + radius * Math.sin(half)], radius });
+  }
+  return arcs;
 }
 
 /** Everything drawn in a figure that a label must not touch: lines, polyline markers, paths, and rings of circles. */

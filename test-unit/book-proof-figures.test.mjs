@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseDrawing, everyCrossingOfLabel } from './support/figure-label-boxes.mjs';
+import { parseDrawing, everyCrossingOfLabel, angleArcs } from './support/figure-label-boxes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(root, 'src/pages/courses/gcse/proof.html'), 'utf8');
@@ -104,4 +104,59 @@ test('the figure colours clear WCAG AA (navy lines, magenta marks and ink labels
   const checked = new Set(['#e4eefb', '#0f2440', '#ad1f5c', '#1b2430', '#cfe0f6', '#e1f3e6', '#ffffff']);
   const used = new Set([...html.matchAll(/(?:fill|stroke)="(#[0-9a-fA-F]{6})"/g)].map((match) => match[1].toLowerCase()));
   assert.deepEqual([...used].filter((colour) => !checked.has(colour)), [], 'only colours that have been checked');
+});
+
+// ---------- angle labels belong to their own arc ----------
+const distanceBetween = (first, second) => Math.hypot(first[0] - second[0], first[1] - second[1]);
+const labelCentre = ({ box }) => [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
+const strayAngleLabels = (svg) => {
+  const arcs = angleArcs(svg);
+  const stray = [];
+  for (const label of parseDrawing(svg).texts.filter(({ text }) => /^[a-z]$/.test(text))) {
+    const centre = labelCentre(label);
+    const nearestArc = arcs.reduce((best, arc) => (distanceBetween(centre, arc.middle) < distanceBetween(centre, best.middle) ? arc : best));
+    const nearestVertex = arcs.reduce((best, arc) => (distanceBetween(centre, arc.vertex) < distanceBetween(centre, best.vertex) ? arc : best));
+    if (distanceBetween(centre, nearestArc.middle) > 24) stray.push(`"${label.text}" is more than 24 from every arc`);
+    else if (distanceBetween(centre, nearestVertex.vertex) > distanceBetween(centre, nearestArc.vertex) + 0.5) stray.push(`"${label.text}" is nearer another arc's vertex than its own`);
+  }
+  return stray;
+};
+
+test('a single-letter angle label sits next to its own arc, and is nearest that arc\'s vertex', () => {
+  const stray = [];
+  for (const figure of geometryFigures) if (angleArcs(figure.svg).length > 0) stray.push(...strayAngleLabels(figure.svg).map((problem) => `${figure.id}: ${problem}`));
+  assert.deepEqual(stray, []);
+});
+
+test('the stray-label check catches a label that is nowhere near its arc', () => {
+  const arc = '<path d="M130 100 A30 30 0 0 1 100 130" fill="none" stroke="#ad1f5c" stroke-width="2"/>';
+  const label = (y) => `<svg>${arc}<text x="121" y="${y}" text-anchor="middle" style="font-size:15px">a</text></svg>`;
+  assert.equal(strayAngleLabels(label(126)).length, 0);
+  assert.equal(strayAngleLabels(label(210)).length, 1);
+});
+
+// ---------- parallel marks: one arrow for one pair of sides, two for the other ----------
+const arrowCountsBySide = (svg) => {
+  const { segments } = parseDrawing(svg);
+  const sides = segments.filter((segment) => segment.halfStroke === 1.25);
+  const arrows = [...svg.matchAll(/<path d="M(-?[\d.]+) (-?[\d.]+) L(-?[\d.]+) (-?[\d.]+) L(-?[\d.]+) (-?[\d.]+)" fill="none"/g)].map((match) => [Number(match[3]), Number(match[4])]);
+  const distanceToSide = (point, side) => {
+    const [dx, dy] = [side.x2 - side.x1, side.y2 - side.y1];
+    const along = Math.max(0, Math.min(1, ((point[0] - side.x1) * dx + (point[1] - side.y1) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(point[0] - (side.x1 + along * dx), point[1] - (side.y1 + along * dy));
+  };
+  const counts = sides.map(() => 0);
+  for (const tip of arrows) counts[sides.reduce((best, side, index) => (distanceToSide(tip, side) < distanceToSide(tip, sides[best]) ? index : best), 0)] += 1;
+  return counts;
+};
+
+test('in each parallelogram the sides are marked with one arrow on one pair and two on the other, and opposite sides match', () => {
+  for (const id of ['pf-para', 'pf-pang']) {
+    const figure = geometryFigures.find((candidate) => candidate.id === id);
+    const [bottom, right, top, left] = arrowCountsBySide(figure.svg);
+    assert.equal(bottom, top, `${id}: AB and DC carry the same number of arrows`);
+    assert.equal(left, right, `${id}: AD and BC carry the same number of arrows`);
+    assert.deepEqual([bottom, left].sort(), [1, 2], `${id}: one pair has one arrow, the other pair two`);
+    assert.match(figure.description, /one arrow[\s\S]*two arrows/i, `${id}: the description says which pair has one arrow and which two`);
+  }
 });

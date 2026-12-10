@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { matches } from '../public/js/book-answer.mjs';
+import { matches, questionOptions, hasSquaredBracket } from '../public/js/book-answer.mjs';
 import { TOPICS } from '../src/book/topics.mjs';
 import { SPEC_REFS } from '../src/book/spec-refs.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
@@ -52,7 +52,7 @@ const sameFunction = (first, second) => SAMPLE_POINTS.every((point) => Math.abs(
 const ALGEBRA_KEYS = [
   ['Expand and simplify (n + 2)^2. Type', 'n', (n) => (n + 2) ** 2],
   ['next even number after 2n', 'n', (n) => 2 * n + 2],
-  ['Factorise 6n + 6. Type', 'n', (n) => 6 * n + 6],
+  ['Factorise 6n + 6 completely', 'n', (n) => 6 * n + 6],
   ['odd number that comes after 2n + 5', 'n', (n) => 2 * n + 7],
   ['Write n + (n + 1) + (n + 2) in its simplest form', 'n', (n) => n + (n + 1) + (n + 2)],
   ['Four consecutive even numbers are 2n', 'n', (n) => 2 * n + (2 * n + 2) + (2 * n + 4) + (2 * n + 6)],
@@ -74,8 +74,60 @@ for (const [needle, letter, expected] of ALGEBRA_KEYS) {
   });
 }
 
+// What the page itself switches on for a question: its data- attributes, read the way the browser reads them (data-form is dataset.form).
+const datasetOf = (question) => Object.fromEntries([...question.attributes.matchAll(/data-([a-z-]+)="([^"]*)"/g)].map(([, name, value]) => [name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]));
+const checkWith = (question) => (typed) => matches(typed, acceptedAnswers(question), 'exact', plain(stemOf(question)), questionOptions(datasetOf(question)));
+
+// Each table: what the box must accept, and what it must reject. The rejected forms are the ones a checker that only compares values lets through.
+const ANSWER_TABLES = [
+  ['Factorise 6n + 6 completely', findQuestion, ['6(n+1)', '6 (n+1)', '6(1+n)'], ['3(2n+2)', '2(3n+3)', '6n+6', 'n+1']],
+  ['Write 3 - 2x - x^2 in the form a - (x + p)^2', findQuadraticQuestion, ['4-(x+1)^2', '4-(x+1)²', '4 - (x + 1)^2'], ['4-(x^2+2x+1)', '3-(x^2+2x)', '3-2x-x^2', '4-(x+1)^2+1']],
+  ['Write x^2 + 3x + 1 in the form (x + p)^2 + q', findQuadraticQuestion, ['(x+1.5)^2-1.25', '(x + 1.5)^2 - 1.25', '(x+3/2)^2-5/4', '(x+1.5)²-1.25'], ['(x^2+3x)+1', '(x^2+3x+2.25)-1.25', 'x^2+3x+1', '(x+1.5)^2+1.25']],
+];
+for (const [needle, find, accepted, rejected] of ANSWER_TABLES) {
+  test(`answer table: ${needle}`, () => {
+    const check = checkWith(find(needle));
+    for (const typed of accepted) assert.ok(check(typed), `${typed} must be accepted`);
+    for (const typed of rejected) assert.ok(!check(typed), `${typed} must be rejected`);
+  });
+}
+
+test('the "Factorise" stem says "completely", and the question switches on the stricter check', () => {
+  const question = findQuestion('Factorise 6n + 6 completely');
+  assert.equal(datasetOf(question).simplified, 'yes');
+  assert.equal(datasetOf(findQuadraticQuestion('Write x^2 + 3x + 1 in the form')).form, 'squared-bracket');
+  assert.equal(datasetOf(findQuadraticQuestion('Write 3 - 2x - x^2 in the form')).form, 'squared-bracket');
+});
+
+test('the per-question options change nothing for a question that does not ask for them', () => {
+  assert.deepEqual(questionOptions({}), {});
+  assert.ok(matches('3(2n+2)', ['6(n+1)'], 'exact', 'Factorise 6n + 6.', questionOptions({})));
+  assert.ok(matches('(x^2+3x)+1', ['(x+1.5)^2-1.25'], 'exact', '', questionOptions({})));
+  assert.deepEqual(questionOptions({ simplified: 'yes', form: 'squared-bracket', complete: 'linear' }), { simplified: true, form: 'squared-bracket', complete: 'linear' });
+  assert.throws(() => questionOptions({ form: 'cubed-bracket' }), /form/);
+});
+
+test('a squared bracket is needed only where a question asks for one, and "(x+1.5)^2" is read in any usual spelling', () => {
+  for (const typed of ['(x+1.5)^2', '(x - 3/2)^2', '(x)^2', '(x+1.5)²', ' ( x + 4 ) ^ 2 ', '4-(x+1)^2']) assert.ok(hasSquaredBracket(typed), typed);
+  for (const typed of ['(x^2+2x+1)', '(x+1)(x+1)', 'x^2+3x+1', '(x+1)^3', '(2x+1)^2', '(x+1)^2x', '']) assert.ok(!hasSquaredBracket(typed), typed);
+});
+
+// ---------- blanks that must accept every correct spelling ----------
+test('faded blanks accept the other correct ways to write the same thing', () => {
+  const blanks = new Set([...html.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((match) => match[1]));
+  const keysFor = (first) => [...blanks].map((spelling) => spelling.replace(/&frac12;/g, '½').split(';')).find((spellings) => spellings[0] === first);
+  for (const [first, typedForms] of [['180-a-b', ['180-(a+b)', '180-b-a', '180 - (a + b)']], ['k/2', ['(1/2)k', '½k', '0.5k', '0.5 k', 'k/2']], ['AM', ['MA', 'am', 'AM']]]) {
+    const keys = keysFor(first);
+    assert.ok(keys, `a blank has the key ${first}`);
+    for (const typed of typedForms) assert.ok(matches(typed, keys, 'exact', ''), `${typed} is a right way to fill the ${first} blank`);
+  }
+  for (const [first, wrongForms] of [['180-a-b', ['180-a', '180+a+b']], ['k/2', ['2k', 'k']], ['AM', ['AB', 'BM']]]) {
+    for (const typed of wrongForms) assert.ok(!matches(typed, keysFor(first), 'exact', ''), `${typed} is not right for the ${first} blank`);
+  }
+});
+
 test('a "factorise" answer must be factorised: 6(n+1) is accepted, and 6n+6 (the question typed back) is not', () => {
-  const question = findQuestion('Factorise 6n + 6. Type');
+  const question = findQuestion('Factorise 6n + 6 completely');
   const stem = plain(stemOf(question));
   assert.ok(matches('6(n+1)', acceptedAnswers(question), 'exact', stem));
   assert.ok(!matches('6n+6', acceptedAnswers(question), 'exact', stem));
