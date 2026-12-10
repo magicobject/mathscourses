@@ -190,6 +190,11 @@ export const SPEC_REFS = {
     "G20",
     "G22",
     "G23"
+  ],
+  "circle-equation": [
+    "A9",
+    "A16",
+    "G10"
   ]
 };
 
@@ -206,6 +211,7 @@ export const SPEC_STATEMENTS = {
   "A12": "Recognise and sketch standard function graphs, including trigonometric",
   "A13": "Sketch translations and reflections of a function",
   "A14": "Plot and interpret real-context and reciprocal/exponential graphs",
+  "A16": "Equation of a circle with centre at the origin; equation of a tangent to a circle at a given point",
   "A17": "Solve linear equations algebraically and graphically",
   "A18": "Solve quadratics by factorising, completing the square, formula",
   "A19": "Solve simultaneous equations algebraically and graphically",
