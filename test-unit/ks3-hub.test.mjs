@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { orderForHub, yearCountText, renderLegend } from '../scripts/ks3-hub-lib.mjs';
+import { orderForHub, yearCountText, renderLegend, isCheckUp, compactRanges, countQuestions } from '../scripts/ks3-hub-lib.mjs';
 import { loadUnits, YEARS } from '../src/book/ks3/load.mjs';
 
 const unit = (id, number, extra = {}) => ({ id, number, status: 'live', preview: false, ...extra });
@@ -70,4 +70,39 @@ test('the built hub: the year chips come first; the grown-ups line comes after t
   assert.ok(at('aria-label="Jump to a year"') < at('class="ks3-year ks3-y7"'), 'year chips before the first card');
   assert.ok(at('class="ks3-year ks3-y9"') < at('id="grown-ups"'), 'Parent, carer or teacher? is below the cards');
   assert.ok(at('id="grown-ups"') < at('id="onward-title"'));
+});
+
+// ---------- round 3a (9 Dec 2026): check-up label, core questions ----------
+test('the two "Ready for ...?" checks are check-ups, and no ordinary unit is', () => {
+  assert.equal(isCheckUp({ id: 'y7-ready' }), true);
+  assert.equal(isCheckUp({ id: 'y9-ready-gcse' }), true);
+  assert.equal(isCheckUp({ id: 'y7-readiness-of-fractions' }), false);
+  assert.equal(isCheckUp({ id: 'y7-negatives-calc' }), false);
+});
+
+test('compactRanges writes whole-number lists as short ranges', () => {
+  assert.equal(compactRanges([1, 2, 3, 5, 7, 8]), '1-3,5,7-8');
+  assert.equal(compactRanges([]), '');
+});
+
+test('questions after an "optional" heading are not core, until the next heading', () => {
+  const page = [
+    '<h2>Warm-up</h2><div class="q" data-qid="u-1"></div>',
+    '<h2>1. Plain</h2><div class="q" data-qid="u-2"></div>',
+    '<h2>2. Roots (optional, GCSE topic)</h2><div class="q" data-qid="u-3"></div>',
+    '<h2>Check: roots (optional, GCSE topic)</h2><div class="q" data-qid="u-4"></div><div class="q" data-qid="u-5"></div>',
+    '<h2>3. Plain again</h2><div class="q" data-qid="u-6"></div>',
+  ].join('\n');
+  assert.deepEqual(countQuestions(page), { total: 6, coreNumbers: [1, 2, 6] });
+  assert.deepEqual(countQuestions('<h2>x</h2>'), { total: 0, coreNumbers: [] });
+});
+
+test('the built hub: a check-up card says Check-up (not Number), and every live card carries its core question numbers', () => {
+  const card = (id) => hub.match(new RegExp(`<li class="ks3-card [^"]*" data-unit="${id}"[\\s\\S]*?</li>`))[0];
+  for (const id of ['y7-ready', 'y9-ready-gcse']) {
+    assert.match(card(id), /<span class="ks3-strand ks3-checkup">Check-up<\/span>/, id);
+    assert.doesNotMatch(card(id), />Number</, id);
+  }
+  assert.match(card('y7-negatives-calc'), />Number</, 'an ordinary Number unit keeps its strand');
+  for (const u of units.filter((x) => x.status === 'live')) assert.match(card(u.id), /data-questions="\d+" data-core="[\d,-]+"/, u.id);
 });

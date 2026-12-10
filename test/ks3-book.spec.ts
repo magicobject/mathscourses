@@ -811,7 +811,8 @@ test('hub cards show "Unit N" beside the strand word, and the entry check leads 
   await page.goto('/courses/ks3/');
   const meta = page.locator('[data-unit="y7-ready"] .ks3-meta');
   await expect(meta).toContainText('Unit 1');
-  await expect(meta).toContainText('Number');
+  await expect(meta).toContainText('Check-up'); // round 3a, C6: the entry check is a check-up, not a Number unit
+  await expect(page.locator('[data-unit="y7-negatives-calc"] .ks3-meta')).toContainText('Number');
   expect(await page.locator('.ks3-y7 .ks3-card').first().getAttribute('data-unit')).toBe('y7-ready');
   for (const year of YEARS) {
     const numbers = (await page.locator(`.ks3-y${year} .ks3-unit-number`).allTextContents()).map((text) => Number(text.replace('Unit ', '')));
