@@ -16,10 +16,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { compile } from './support/polar-expression.mjs';
+import { splitTangentsLesson } from './support/polar-tangents-lesson.mjs';
 import { FIGURES, CURVES, RANGES, BOXES, heightFor } from '../src/book/further/figures/polar-coordinates.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'polar-coordinates.html'), 'utf8');
+// The tangents lesson (lesson 6) has its own test, test-unit/further-polar-tangents.test.mjs, so this file reads the page without it.
+const SOURCE = splitTangentsLesson(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'polar-coordinates.html'), 'utf8')).rest;
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);
@@ -52,98 +55,6 @@ const find = (...fragments) => {
   return hits[0];
 };
 
-// ---- a small calculator for the page's maths shorthand: numbers, x, y, r, a, theta, pi, e, + - * / ^, brackets, frac, sqrt, arctan, sin, cos, tan ----
-const NAMES = ['arctan', 'theta', 'sqrt', 'frac', 'sin', 'cos', 'tan', 'pi'];
-const LETTERS = ['x', 'y', 'r', 'a', 'e'];
-const FUNCTIONS = { sqrt: Math.sqrt, arctan: Math.atan, sin: Math.sin, cos: Math.cos, tan: Math.tan };
-function tokenize(source) {
-  const tokens = [];
-  let at = 0;
-  while (at < source.length) {
-    const rest = source.slice(at);
-    const space = /^\s+/.exec(rest);
-    if (space) { at += space[0].length; continue; }
-    const number = /^\d+(?:\.\d+)?/.exec(rest);
-    if (number) { tokens.push({ kind: 'number', value: Number(number[0]) }); at += number[0].length; continue; }
-    const word = /^[A-Za-z]+/.exec(rest);
-    if (word) {
-      let remaining = word[0];
-      while (remaining.length > 0) {
-        const name = NAMES.find((candidate) => remaining.startsWith(candidate));
-        if (name) { tokens.push({ kind: 'name', value: name }); remaining = remaining.slice(name.length); } else if (LETTERS.includes(remaining[0])) { tokens.push({ kind: 'name', value: remaining[0] }); remaining = remaining.slice(1); } else throw new Error(`unreadable "${remaining}" in ${source}`);
-      }
-      at += word[0].length;
-      continue;
-    }
-    if ('+-*/^(),'.includes(rest[0])) { tokens.push({ kind: 'symbol', value: rest[0] }); at += 1; continue; }
-    throw new Error(`unreadable "${rest.slice(0, 6)}" in ${source}`);
-  }
-  return tokens;
-}
-/** Turns the shorthand into a function of an environment { x, y, r, a, theta }. */
-function compile(source) {
-  const tokens = tokenize(source);
-  let position = 0;
-  const peek = () => tokens[position];
-  const isSymbol = (value) => peek()?.kind === 'symbol' && peek().value === value;
-  const startsAtom = () => peek() !== undefined && (peek().kind === 'number' || peek().kind === 'name' || isSymbol('('));
-  const expectSymbol = (value) => { assert.ok(isSymbol(value), `expected "${value}" in ${source}`); position += 1; };
-  function expression() {
-    const first = term();
-    const rest = [];
-    while (isSymbol('+') || isSymbol('-')) { const sign = tokens[position].value; position += 1; rest.push([sign, term()]); }
-    return (env) => rest.reduce((total, [sign, part]) => (sign === '+' ? total + part(env) : total - part(env)), first(env));
-  }
-  function term() {
-    const first = unary();
-    const rest = [];
-    for (;;) {
-      if (isSymbol('*')) { position += 1; rest.push(['*', unary()]); } else if (isSymbol('/')) { position += 1; rest.push(['/', unary()]); } else if (startsAtom()) rest.push(['*', unary()]);
-      else break;
-    }
-    return (env) => rest.reduce((total, [sign, part]) => (sign === '*' ? total * part(env) : total / part(env)), first(env));
-  }
-  function unary() {
-    if (isSymbol('-')) { position += 1; const inner = unary(); return (env) => -inner(env); }
-    const base = atom();
-    if (!isSymbol('^')) return base;
-    position += 1;
-    const exponent = exponentAtom();
-    return (env) => base(env) ** exponent(env);
-  }
-  function exponentAtom() {
-    if (isSymbol('-')) { position += 1; const inner = exponentAtom(); return (env) => -inner(env); }
-    return atom();
-  }
-  function atom() {
-    const token = tokens[position];
-    position += 1;
-    assert.ok(token, `the expression ends too soon: ${source}`);
-    if (token.kind === 'number') return () => token.value;
-    if (token.kind === 'symbol' && token.value === '(') { const inner = expression(); expectSymbol(')'); return inner; }
-    assert.equal(token.kind, 'name', `unexpected "${token.value}" in ${source}`);
-    if (['x', 'y', 'r', 'a', 'theta'].includes(token.value)) return (env) => { assert.ok(env[token.value] !== undefined, `${token.value} has no value in ${source}`); return env[token.value]; };
-    if (token.value === 'pi') return () => Math.PI;
-    if (token.value === 'e') return () => Math.E;
-    if (token.value === 'frac') {
-      expectSymbol('(');
-      const top = expression();
-      expectSymbol(',');
-      const bottom = expression();
-      expectSymbol(')');
-      return (env) => top(env) / bottom(env);
-    }
-    const apply = FUNCTIONS[token.value];
-    assert.ok(apply, `unknown function ${token.value} in ${source}`);
-    expectSymbol('(');
-    const argument = expression();
-    expectSymbol(')');
-    return (env) => apply(argument(env));
-  }
-  const whole = expression();
-  assert.equal(position, tokens.length, `unread tokens in ${source}`);
-  return whole;
-}
 /** A number written in the shorthand (such as frac(5pi, 6) or sqrt(3)). */
 const constant = (source) => compile(source)({});
 /** The curve r = f(theta) written as the right-hand side only; `a` is 1 unless given. */
@@ -866,7 +777,8 @@ test('the page is ASCII, keeps maths out of attributes, and loads nothing from e
 });
 
 test('each figure is placed on the page once, and question figures say nothing that gives the answer', () => {
-  for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, id);
+  // the tangents lesson's figure sits in lesson 6, which test-unit/further-polar-tangents.test.mjs checks
+  for (const id of Object.keys(FIGURES).filter((figureId) => figureId !== 'polar-coordinates-tangents')) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, id);
   const questionFigures = FIGURES['polar-coordinates-read-rose']() + FIGURES['polar-coordinates-read-limacon']();
   assert.doesNotMatch(questionFigures, /\bcos\b|r equals|\b(?:four|eight|8) petals|\bfour\b/i);
 });
