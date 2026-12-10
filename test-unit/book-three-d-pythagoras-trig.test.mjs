@@ -16,7 +16,11 @@ const openings = [...html.matchAll(/<div class="q"([^>]*)>/g)];
 const questions = openings.map((opening, index) => ({
   attributes: opening[1],
   markup: html.slice(opening.index, index + 1 < openings.length ? openings[index + 1].index : html.length),
-}));
+})).map((question) => {
+  // a question ends with its solution: anything after that (a worked example, a figure) belongs to the page, not to it
+  const solutionEnd = question.markup.indexOf('</div>', question.markup.indexOf('<div class="solution">'));
+  return { ...question, markup: solutionEnd === -1 ? question.markup : question.markup.slice(0, solutionEnd + 6) };
+});
 const plain = (text) => text.replace(/<[^>]+>/g, '').replace(/&deg;/g, ' deg').replace(/\s+/g, ' ');
 const findQuestion = (needle) => {
   const matches = questions.filter((question) => plain(/<p class="qtext">([\s\S]*?)<\/p>/.exec(question.markup)?.[1] ?? '').includes(needle));
@@ -190,5 +194,118 @@ test('every figure has a title and a description that do not give an answer, and
   assert.equal(new Set(ids).size, ids.length, 'figure ids are unique');
   for (const match of figures) {
     assert.equal(match[1], `${match[2]} ${match[4]}`, 'aria-labelledby names the title and the description');
+  }
+});
+
+// ---------- the figures agree with the words ----------
+const figuresIn = (markup) => [...markup.matchAll(/<figure class="figure qfig[^"]*"><svg[^>]*>[\s\S]*?<\/svg>/g)].map((match) => {
+  const svg = match[0];
+  return {
+    id: /<title id="([^"]+)-t"/.exec(svg)?.[1] ?? '?',
+    desc: /<desc id="[^"]+">([^<]*)<\/desc>/.exec(svg)?.[1] ?? '',
+    labels: [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((label) => label[1].trim()),
+    svg,
+  };
+});
+const allFigures = figuresIn(html);
+
+test('every "marked x", "marked N degrees" and question mark that a figure description mentions is drawn in the figure', () => {
+  assert.ok(allFigures.length >= 50, `${allFigures.length} figures found`);
+  for (const figure of allFigures) {
+    const where = `${figure.id}: ${figure.desc}`;
+    if (/marked x\b/.test(figure.desc)) assert.ok(figure.labels.includes('x'), `no x label (${where})`);
+    if (/question mark/.test(figure.desc)) assert.ok(figure.labels.includes('?'), `no ? label (${where})`);
+    for (const [, degreesGiven] of figure.desc.matchAll(/(\d+(?:\.\d+)?) degrees/g)) {
+      assert.ok(figure.labels.includes(`${degreesGiven}&deg;`), `no ${degreesGiven} degree label (${where})`);
+    }
+    for (const label of figure.labels) assert.notEqual(label, '', `an empty text label (${where})`);
+  }
+});
+
+// Numbers in a stem that are not facts about the figure, with the reason. Keyed by figure id.
+const STEM_NUMBERS_NOT_DRAWN = new Map([
+  ['td40', ['10 cm', '72 cm', '14.1 cm']], // the numbers in Dev's working, which the question asks you to check
+  ['td41', ['67.4 m', '39.8 m', '107.2 m']], // the numbers in Ana's working, which the question asks you to check
+]);
+const quantitiesInStem = (stem) => [
+  ...[...stem.matchAll(/(?<![\w;.])(\d+(?:\.\d+)?) ?(cm|m)(?![\w&])/g)].map((match) => `${match[1]} ${match[2]}`),
+  ...[...stem.matchAll(/(\d+(?:\.\d+)?)&deg;/g)].map((match) => `${match[1]}&deg;`),
+];
+
+test('every length and angle given in a question stem is labelled in its figure', () => {
+  const problems = [];
+  for (const question of questions) {
+    const figures = figuresIn(question.markup);
+    if (figures.length === 0) continue;
+    const stem = /<p class="qtext">([\s\S]*?)<\/p>/.exec(question.markup)?.[1] ?? '';
+    const drawn = new Set(figures.flatMap((figure) => figure.labels));
+    for (const quantity of quantitiesInStem(stem)) {
+      const isRightAngleMark = quantity === '90&deg;' && figures.some((figure) => figure.svg.includes('<polyline'));
+      if (!drawn.has(quantity) && !isRightAngleMark && !(STEM_NUMBERS_NOT_DRAWN.get(figures[0].id) ?? []).includes(quantity)) {
+        problems.push(`${figures[0].id}: "${quantity}" is in the stem but not in the figure (${plain(stem).slice(0, 60)})`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+// ---------- the arithmetic in the solutions ----------
+const TRIG = { sin: Math.sin, cos: Math.cos, tan: Math.tan };
+const evaluablePrefix = (piece) => {
+  const prepared = piece
+    .replace(/(sin|cos|tan)&sup2; ?(\d+(?:\.\d+)?)&deg;/g, (_, fn, angle) => `(${TRIG[fn](radians(Number(angle)))})**2`)
+    .replace(/(sin|cos|tan) ?(\d+(?:\.\d+)?)&deg;/g, (_, fn, angle) => `(${TRIG[fn](radians(Number(angle)))})`)
+    .replace(/(\d+(?:\.\d+)?)&sup2;/g, '($1**2)')
+    .replace(/\{frac:(\d+(?:\.\d+)?)(?:&hellip;)?\/(\d+(?:\.\d+)?)(?:&hellip;)?\}/g, '($1/$2)')
+    .replace(/&times;/g, '*').replace(/&divide;/g, '/').replace(/&minus;/g, '-')
+    .replace(/&radic;(\d+(?:\.\d+)?)/g, 'Math.sqrt($1)');
+  const match = /^\s*([\d(][\d.\s+\-*/()Mathsqrt]*?)\s*(&hellip;)?(?=\s*(?:$|[,;]|\s[a-zA-Z]|\s*\.\s|\.$))/.exec(prepared);
+  if (!match) return null;
+  const expression = match[1].trim();
+  if (!/[\d)]$/.test(expression)) return null;
+  const decimals = /^\d+\.(\d+)$/.exec(expression)?.[1].length ?? (/^\d+$/.test(expression) ? 0 : null);
+  try {
+    const value = Function(`"use strict"; return (${expression});`)();
+    if (!Number.isFinite(value)) return null;
+    const unit = decimals === null ? Math.abs(value) * 5e-4 : Math.max(10 ** -decimals, 0.5 * (decimals === 0 ? 1 : 0));
+    return { expression, value, tolerance: decimals === null ? unit : unit };
+  } catch { return null; }
+};
+
+const solutionLines = (question) => plain(/<div class="solution">([\s\S]*?)<\/div>/.exec(question.markup)?.[1] ?? '');
+const rawSolution = (question) => /<div class="solution">([\s\S]*?)<\/div>/.exec(question.markup)?.[1] ?? '';
+
+test('in every solution, the sides of each "a = b = c" chain of arithmetic agree', () => {
+  let chainsChecked = 0;
+  const problems = [];
+  for (const question of questions) {
+    const text = rawSolution(question).replace(/<[^>]+>/g, '');
+    for (const sentence of text.split(/\.\s+|[,;]\s+(?:so|and|which|then|but)\s|\s+and\s|;\s+/)) {
+      const pieces = sentence.split(' = ');
+      if (pieces.length < 3) continue;
+      const evaluated = pieces.map((piece, index) => (index === 0 ? null : evaluablePrefix(piece))).filter(Boolean);
+      if (evaluated.length < 2) continue;
+      chainsChecked += 1;
+      const [first, ...rest] = evaluated;
+      for (const other of rest) {
+        if (Math.abs(first.value - other.value) > Math.max(first.tolerance, other.tolerance)) {
+          problems.push(`${sentence.slice(0, 120)}  ->  ${first.expression} is ${first.value}, but ${other.expression} is ${other.value}`);
+        }
+      }
+    }
+  }
+  assert.ok(chainsChecked >= 10, `only ${chainsChecked} chains were evaluated`);
+  assert.deepEqual(problems, []);
+});
+
+test('the two-point mast solution (cosine rule for AB) and the common-factor solution have the right intermediate values', () => {
+  const triangleTwoSides = (a, b, includedDegrees) => a * a + b * b - 2 * a * b * Math.cos(radians(includedDegrees));
+  const atA = 25 / Math.tan(radians(32)); const atB = 25 / Math.tan(radians(25));
+  const solution = plain(findQuestion('angle of elevation of P from A is 32').markup.match(/<div class="solution">[\s\S]*?<\/div>/)[0]);
+  assert.ok(solution.includes(`${triangleTwoSides(atA, atB, 110).toFixed(1)}`), `the solution quotes ${triangleTwoSides(atA, atB, 110).toFixed(1)}`);
+  const cotSquared = (angle) => 1 / Math.tan(radians(angle)) ** 2;
+  const mastSolution = plain(rawSolution(findQuestion('angle of elevation of P from A is 26')));
+  for (const value of [cotSquared(26), cotSquared(35), cotSquared(26) + cotSquared(35)]) {
+    assert.ok(mastSolution.includes(value.toFixed(4)), `the solution quotes ${value.toFixed(4)}`);
   }
 });

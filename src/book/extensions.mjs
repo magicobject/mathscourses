@@ -26,6 +26,7 @@ export const EXTENSIONS = {
     next: {
       trigonometry: 'the same right-angled triangles, with the angles brought in.',
       solids: 'the slant height of a cone comes from a right-angled triangle inside it.',
+      'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },
