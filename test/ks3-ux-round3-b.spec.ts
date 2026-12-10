@@ -253,7 +253,7 @@ test('C9: the nudged labels still stay inside the picture and clear of each othe
   }
 });
 
-// ---- Greg's decision (10 Dec 2026): no gold "See the courses" button on KS3 unit pages; the KS3 home and other pages keep it ----
+// ---- Owner's decision (10 Dec 2026): no gold "See the courses" button on KS3 unit pages; the KS3 home and other pages keep it ----
 test('KS3 unit pages have no header "See the courses" button; the KS3 home and other courses keep it', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const path of [UNIT, GRAPH_UNIT]) {
