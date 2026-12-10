@@ -2992,9 +2992,9 @@ export const LESSONS = {
       title: 'Working backwards from a total, and mixed review',
       sections: ['s-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it', 's-check-your-knowledge-mixed-review'],
       questions: '37-39,44-46',
-      can: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-      hook: `Say that the sum of five consecutive integers is 85 and ask students to find them without writing anything. Some will divide by 5 and find the middle one, 17, and then count two either side. Ask others who tried the first number first how they chose. Then show the algebra, 5n + 10 = 85, so n = 15, and compare the two methods.`,
-      notes: `Going backwards uses the same proof tools. Call the unknown numbers n, n + 1 and so on, write the total as an expression, put it equal to the given number, and solve. Then work out which number the question asks for, since n is the smallest and the question may want the largest or the middle. Check by adding or squaring the numbers found. Common slips are answering with n when the question asks for another number, and using n and n + 1 for consecutive odd numbers, which go up in twos, not ones.`,
+      can: [2, 4, 6, 9],
+      hook: `Five consecutive integers add to 85: what are they? Let students try it in their heads (85 divided by 5 is the middle one, 17), then show the algebra, 5n + 10 = 85, so n = 15.`,
+      notes: `Call the numbers n, n + 1 and so on, write the total, set it equal to the given number and solve. Then give the number the question asks for (n is the smallest) and check by adding. Slips: answering with n, and using n and n + 1 for consecutive odd numbers, which go up in twos.`,
     },
     {
       title: 'Spot the mistake, exam questions and going further',
