@@ -82,6 +82,8 @@ Strand colours and the "term" teal are defined as tokens at the top of `public/c
 
 Circle-equation figures (computed, 10 Dec 2026; checked again in test-unit/book-circle-equation.test.mjs): navy line #0f2440 on the pale fill #e4eefb 13.31:1 and on white 15.59:1; magenta tangent #ad1f5c on #e4eefb 5.73:1 and on white 6.71:1; ink labels #1b2430 on #e4eefb 13.36:1 and on white 15.65:1. All clear 4.5:1.
 
+Rates-of-change figures (computed, 10 Dec 2026; checked again in test-unit/book-rates-of-change.test.mjs): navy line #0f2440 on white and on the shaded area #cfe0f6 (3:1 needed for lines): 15.59:1 and 11.62:1; magenta chord or tangent #ad1f5c on white and on #cfe0f6 (3:1 needed): 6.71:1 and 5.00:1; ink label text #1b2430 on white and on #cfe0f6 (4.5:1 needed): 15.65:1 and 11.66:1; the test prints the ratios and rejects any other figure colour.
+
 ## Known gap on the main site
 
 axe-core now runs on every page (`test/accessibility.spec.ts`). The main site's pages have two colour-contrast failures that were there before: the gold `.kicker` labels on cream sections and the footer's first paragraph. The book's own stylesheet fixes both on book pages; the main pages are exempted from the colour-contrast rule only (every other rule is enforced) until `style.css` is changed. That changes how the live site looks, so it is the owner's call.
