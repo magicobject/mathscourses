@@ -222,6 +222,7 @@ export const EXTENSIONS = {
       'squares-roots': 'a square number is one where every prime in its factorisation comes in pairs.',
       fractions: 'simplifying means cancelling a common factor, and adding fractions needs a common multiple.',
       surds: 'simplifying a surd means pulling out a square factor, as in &radic;12 = 2&radic;3.',
+      proof: 'to prove that an expression is a multiple of 8, you factorise it until 8 is a factor.',
     },
     also: [
       { id: 'indices', why: 'prime factorisations are written with powers, like 360 = 2&sup3; &times; 3&sup2; &times; 5.' },
@@ -284,6 +285,7 @@ export const EXTENSIONS = {
       'constructions-loci': 'drawing exact angles and shapes with a ruler and compasses.',
       bearings: 'a bearing is an angle measured clockwise from north.',
       'circle-theorems': 'the angle facts from this topic are used to prove the circle theorems.',
+      proof: 'every step of a geometry proof is an angle fact with its reason, such as alternate angles or angles on a straight line.',
     },
     also: [
       { id: 'trigonometry', why: 'in a right-angled triangle, the sides and an angle are linked by sine, cosine and tangent.' },
@@ -312,6 +314,7 @@ export const EXTENSIONS = {
       'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
       sequences: 'the nth term of a sequence is an algebraic expression.',
       'coordinates-graphs': 'an equation such as y = 2x + 1 describes a whole line of points.',
+      proof: 'a proof uses letters to stand for any number, so that one chain of algebra covers every case.',
     },
     also: [
       { id: 'indices', why: 'x&sup2; means x &times; x, and the same laws of powers work with letters.' },
@@ -338,6 +341,7 @@ export const EXTENSIONS = {
 <p>The more powers of x there are, the more solutions there can be. A quadratic can have up to two, and there is a formula that solves any of them. Equations with x&sup3; also have a formula, found in Italy in the 1500s, but it is long and hard to use. In the 1800s it was proved that the general equation with an x<sup>5</sup> term has no formula that uses only adding, subtracting, multiplying, dividing and roots. Some particular ones, such as x<sup>5</sup> = 32, are easy.</p>
 <p>That does not mean they cannot be solved. When you cannot find an answer exactly you can home in on it: guess, improve the guess and repeat. Computers do this to solve equations that no formula can.</p>`,
     next: {
+      proof: 'working back from a total to the consecutive numbers that make it means writing an equation and solving it.',
       'rearranging-formulae': 'changing the subject of a formula is solving an equation with letters instead of numbers.',
       'simultaneous-equations': 'with two unknowns you need two equations, and you remove one unknown to get an equation you can solve.',
       'quadratic-equations': 'equations with an x&sup2; term, usually with two solutions.',
@@ -481,6 +485,7 @@ export const EXTENSIONS = {
       'algebraic-fractions': 'factorising quadratics is what lets you cancel and simplify.',
       'functions-graphs': 'the solutions of a quadratic equation are where its parabola crosses the x-axis.',
       'circle-equation': 'a missing coordinate comes from an equation such as k&sup2; = 25, which has a positive and a negative solution.',
+      proof: 'completing the square shows that an expression is always positive, and expanding and factorising prove that it is a multiple of a number.',
     },
     also: [
       { id: 'simultaneous-equations', why: 'substituting a line into a curve gives a quadratic equation to solve.' },
@@ -717,6 +722,7 @@ export const EXTENSIONS = {
 <p>The same angle appears all along an arc. Choose any two points A and B. On one side of AB, the points that see AB at a fixed angle form an arc of a circle through A and B.</p>`,
     next: {
       'circle-equation': 'a tangent meets the radius at a right angle, which lets you find the equation of a tangent on a grid.',
+      proof: 'the theorems themselves are proved from the fact that two radii are equal, so the triangle they make is isosceles.',
     },
     also: [],
     alevel: [
@@ -859,6 +865,29 @@ export const EXTENSIONS = {
     puzzle: {
       q: 'A cube has sides of 1 m. How much longer is its longest straight line (a space diagonal) than the longest straight line on one face? Give your answer in metres, to 2 decimal places.',
       a: 'A face diagonal is &radic;(1&sup2; + 1&sup2;) = &radic;2 = 1.414&hellip; m. The space diagonal is &radic;(1&sup2; + 1&sup2; + 1&sup2;) = &radic;3 = 1.732&hellip; m. The difference is 1.732&hellip; &minus; 1.414&hellip; = 0.318&hellip;, which is about 0.32 m.',
+    },
+  },
+
+  proof: {
+    deeper: `<p>Some famous statements look true for a very long time and then fail. The expression n&sup2; + n + 41 gives a prime for every n from 0 to 39, but n = 40 gives 1681 = 41&sup2;. Mathematicians therefore ask for a proof, however many examples agree.</p>
+<p>A proof can also show that something cannot be done. The ancient Greeks proved that no fraction squares to exactly 2, which is why &radic;2 is irrational. The proof starts by supposing that such a fraction exists, and then shows that this leads to a contradiction. That method is called proof by contradiction, and you will meet it at A-level.</p>
+<p>In geometry, Euclid built a whole subject from a few starting facts, and proved everything else from them, one step at a time. The proofs on this page work the same way: each line follows from an earlier one for a stated reason.</p>`,
+    next: {},
+    also: [
+      { id: 'algebraic-fractions', why: 'to prove that two algebraic fractions are equal, you start on one side and simplify step by step.' },
+      { id: 'sequences', why: 'the nth term of a sequence is a proof-style statement about every term at once.' },
+    ],
+    alevel: [
+      { id: 'proof-methods', why: 'proof by deduction, proof by exhaustion and proof by contradiction, with the same habit of a reason for every line.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'Programmers test code with examples, but for software that must never fail, such as in aircraft, they use formal proofs that the code is correct for every input.' },
+      { subject: 'Law', note: 'A legal argument is a chain of reasons from the evidence to a conclusion, and one weak link can break the whole case, as it can in a proof.' },
+      { subject: 'Science', note: 'A scientist can disprove a theory with one experiment that disagrees with it, but no number of agreeing experiments proves it, which is the idea of a counter-example.' },
+    ],
+    puzzle: {
+      q: 'Try 1 &times; 2 &times; 3 &times; 4 + 1 = 25 and 2 &times; 3 &times; 4 &times; 5 + 1 = 121. Both are square numbers. Is the product of four consecutive integers, plus 1, always a square?',
+      a: 'Yes. Let the integers be n, n + 1, n + 2 and n + 3. Multiply the outer pair and the inner pair: n(n + 3) = n&sup2; + 3n and (n + 1)(n + 2) = n&sup2; + 3n + 2. Call n&sup2; + 3n = m. The product plus 1 is m(m + 2) + 1 = m&sup2; + 2m + 1 = (m + 1)&sup2;, a square.',
     },
   },
 
@@ -1032,6 +1061,7 @@ export const EXTENSIONS = {
 <p>Take care with other shapes. Two triangles with the same angles are similar, but two rectangles with the same angles are not: a 1 by 2 rectangle and a 1 by 3 rectangle are both full of right angles, but they have different shapes. A story told about the Greek thinker Thales is that he found the height of a pyramid by measuring its shadow when his own shadow was as long as he was tall.</p>`,
     next: {
       solids: 'similar solids have volumes in the ratio k&sup3;, and a frustum is a cone with a similar smaller cone cut off.',
+      proof: 'congruent triangles, which are similar triangles with scale factor 1, are the main tool in geometry proofs.',
     },
     also: [
       { id: 'trigonometry', why: 'right-angled triangles with the same angles are similar, so sin, cos and tan depend only on the angle.' },

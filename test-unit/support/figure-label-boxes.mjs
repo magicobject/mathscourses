@@ -78,3 +78,78 @@ export function crossingsOfLabel(figure, label) {
     ...figure.circles.filter((ring) => boxTouchesRing(label.box, ring)).map(() => 'the circle'),
   ];
 }
+
+// ---- Whole-drawing checks (every line, marker and arc), used by the proof-topic figures ----
+// The tangent-only checks above are right for the circle-equation figures. A proof figure draws sides, equal-length ticks, angle arcs and
+// right-angle boxes, and a label must stay clear of every one of them, so these helpers read all of it.
+
+const ARC_STEPS = 16;
+
+/** The straight pieces of an SVG path made of M, L and circular-arc A commands (arcs are sampled into short chords). */
+export function pathSegments(pathData, halfStroke) {
+  const tokens = pathData.match(/[MLA]|-?\d+(?:\.\d+)?/g) ?? [];
+  const segments = [];
+  let current = null;
+  let index = 0;
+  const next = () => Number(tokens[index++]);
+  while (index < tokens.length) {
+    const command = tokens[index++];
+    if (command === 'M') { current = [next(), next()]; continue; }
+    if (command === 'L') {
+      const target = [next(), next()];
+      segments.push({ x1: current[0], y1: current[1], x2: target[0], y2: target[1], halfStroke });
+      current = target;
+      continue;
+    }
+    if (command === 'A') {
+      const radius = next(); next(); next(); const largeArc = next(); const sweep = next();
+      const target = [next(), next()];
+      for (const [from, to] of arcChords(current, target, radius, largeArc, sweep)) segments.push({ x1: from[0], y1: from[1], x2: to[0], y2: to[1], halfStroke });
+      current = target;
+    }
+  }
+  return segments;
+}
+
+function arcChords(start, end, radius, largeArc, sweep) {
+  // the SVG endpoint-to-centre conversion for a circular arc
+  const midX = (start[0] - end[0]) / 2;
+  const midY = (start[1] - end[1]) / 2;
+  const halfChordSquared = midX * midX + midY * midY;
+  const scale = Math.sqrt(Math.max(0, (radius * radius - halfChordSquared) / halfChordSquared));
+  const sign = largeArc === sweep ? -1 : 1;
+  const centre = [(start[0] + end[0]) / 2 + sign * scale * midY, (start[1] + end[1]) / 2 - sign * scale * midX];
+  const startAngle = Math.atan2(start[1] - centre[1], start[0] - centre[0]);
+  let sweepAngle = Math.atan2(end[1] - centre[1], end[0] - centre[0]) - startAngle;
+  if (sweep === 1 && sweepAngle < 0) sweepAngle += 2 * Math.PI;
+  if (sweep === 0 && sweepAngle > 0) sweepAngle -= 2 * Math.PI;
+  const points = Array.from({ length: ARC_STEPS + 1 }, (_, step) => {
+    const angle = startAngle + (sweepAngle * step) / ARC_STEPS;
+    return [centre[0] + radius * Math.cos(angle), centre[1] + radius * Math.sin(angle)];
+  });
+  return points.slice(1).map((point, step) => [points[step], point]);
+}
+
+/** Everything drawn in a figure that a label must not touch: lines, polyline markers, paths, and rings of circles. */
+export function parseDrawing(svg) {
+  const figure = parseFigure(svg);
+  const segments = [...figure.tangents, ...figure.otherLines];
+  for (const [tag] of svg.matchAll(/<polyline [^>]*>/g)) {
+    const coordinates = (attributeOf(tag, 'points') ?? '').trim().split(/[\s,]+/).map(Number);
+    const halfStroke = (numberOf(tag, 'stroke-width') || 1.5) / 2;
+    for (let i = 0; i + 3 < coordinates.length; i += 2) segments.push({ x1: coordinates[i], y1: coordinates[i + 1], x2: coordinates[i + 2], y2: coordinates[i + 3], halfStroke });
+  }
+  for (const [tag] of svg.matchAll(/<path [^>]*>/g)) {
+    segments.push(...pathSegments(attributeOf(tag, 'd') ?? '', (numberOf(tag, 'stroke-width') || 1.5) / 2));
+  }
+  return { segments, rings: figure.circles, texts: figure.texts };
+}
+
+/** What a label's box crosses anywhere in the drawing, as short descriptions (empty when it is clear). */
+export function everyCrossingOfLabel(drawing, label) {
+  return [
+    ...drawing.segments.filter((segment) => boxTouchesSegment(label.box, segment)).map((segment) => `a line near (${Math.round(segment.x1)}, ${Math.round(segment.y1)})`),
+    ...drawing.rings.filter((ring) => boxTouchesRing(label.box, ring)).map(() => 'the circle'),
+    ...drawing.texts.filter((other) => other !== label && boxesOverlap(label.box, other.box)).map((other) => `the label "${other.text}"`),
+  ];
+}
