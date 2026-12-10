@@ -35,6 +35,15 @@ const SYMS = {
   implies: ['⇒', '=>', 'op'], iff: ['⇔', '<=>', 'op'], mapsto: ['↦', '->', 'op'], therefore: ['∴', 'therefore', 'op'], prop: ['∝', 'prop', 'op'],
   plusminus: ['±', '+-', 'op'],
 };
+// What a screen reader should say for a sign that is typed as characters (the alttext only; toLinear keeps the typed form).
+// A comparison gets "is" in front of it unless it is part of a chain such as 0 <= t <= 2, where "is" would repeat.
+const SPOKEN_SIGNS = {
+  '->': 'tends to', '<=': 'less than or equal to', '>=': 'greater than or equal to', '!=': 'is not equal to',
+  '=>': 'implies', '<=>': 'if and only if', '+-': 'plus or minus', '/': 'over',
+};
+const SPOKEN_NAMED = { mapsto: 'maps to', implies: 'implies', iff: 'if and only if', plusminus: 'plus or minus' };
+const IS_COMPARISON = new Set(['<=', '>=']);
+const IS_INEQUALITY = new Set(['<', '>', '<=', '>=']);
 const OPS = [['<=>', '⇔', '<=>'], ['=>', '⇒', '=>'], ['+-', '±', '+-'], ['<=', '≤', '<='], ['>=', '≥', '>='], ['!=', '≠', '!='], ['~=', '≈', '≈'], ['->', '→', '->'], ['+', '+', '+'], ['-', '−', '-'], ['*', '×', '*'], ['=', '=', '='], ['<', '&lt;', '<'], ['>', '&gt;', '>'], [',', ',', ','], [';', ';', ';'], [':', ':', ':'], ['/', '/', '/'], ['!', '!', '!']];
 
 function fail(src, msg) {
@@ -289,21 +298,38 @@ const isFraction = (n) => n.k === 'func' && n.name === 'frac';
 // A lone fraction also needs brackets inside a fraction, or 1/(2/3) and (1/2)/3 would both read "1/2/3".
 const needsBrackets = (items) => !isDerivativeSymbol(items) && !isPartialDerivativeSymbol(items) && (items.length > 1 || (items.length === 1 && (items[0].k === 'op' || isFraction(items[0]))));
 
+// "R_2 -> R_2 - R_1": a row or column operation says "becomes"; any other arrow is a limit, "tends to".
+const isRowOrColumnOperation = (items) => items[0]?.k === 'sub' && items[0].base.k === 'var' && (items[0].base.v === 'R' || items[0].base.v === 'C');
+
+function spokenSign(sign, items) {
+  if (sign.lin === '->' && isRowOrColumnOperation(items)) return 'becomes';
+  if (!IS_COMPARISON.has(sign.lin)) return SPOKEN_SIGNS[sign.lin];
+  // Part of a chain when another inequality sits in the same comma-free stretch.
+  let start = items.indexOf(sign);
+  while (start > 0 && !(items[start - 1].k === 'op' && (items[start - 1].lin === ',' || items[start - 1].lin === ';'))) start -= 1;
+  let end = items.indexOf(sign);
+  while (end < items.length - 1 && !(items[end + 1].k === 'op' && (items[end + 1].lin === ',' || items[end + 1].lin === ';'))) end += 1;
+  const inChain = items.slice(start, end + 1).filter((n) => n !== sign && n.k === 'op' && IS_INEQUALITY.has(n.lin)).length > 0;
+  return `${inChain ? '' : 'is '}${SPOKEN_SIGNS[sign.lin]}`;
+}
+
 function linSeq(items) {
   let out = '';
   items.forEach((n, i) => {
     const text = lin(n);
     const prev = items[i - 1];
     // A fraction next to other terms must be bracketed, or "(1/2)x" reads as "1/2x" and "27^(2/3)" as "27^2/3".
-    if (n.k === 'func' && n.name === 'frac' && ((prev && prev.k !== 'op') || (items[i + 1] && items[i + 1].k !== 'op'))) { out += `(${text})`; return; }
+    if (n.k === 'func' && n.name === 'frac' && ((prev && prev.k !== 'op') || (items[i + 1] && items[i + 1].k !== 'op'))) { out += `${speaking && prev?.k === 'func' ? ' ' : ''}(${text})`; return; }
     if (n.k === 'named' && SYMS[n.name][2] === 'op') { out += ` ${text} `; return; }
+    if (speaking && n.k === 'op' && SPOKEN_SIGNS[n.lin]) { out += ` ${spokenSign(n, items)} `; return; }
     if (n.k !== 'op') {
       const afterBigOperator = prev?.k === 'func' && ['int', 'sum', 'lim'].includes(prev.name);
       const afterWord = (prev?.k === 'word' && ['var', 'num', 'greek', 'sup'].includes(n.k)) || (prev && isPartialSign(prev) && n.k !== 'partial' && n.k !== 'sup') || (prev && isPartialSign(prev) && n.k === 'sup' && n.base.k === 'var');
       const startsPartial = n.k === 'partial' && prev && prev.k !== 'op';
       const startsDifferential = n.k === 'var' && n.v === 'd' && items[i + 1]?.k === 'var' && prev && prev.k !== 'op' && !(prev.k === 'var' && prev.v === 'd');
       const besideMatrix = (n.k === 'matrix' && prev && prev.k !== 'op') || prev?.k === 'matrix'; // "(1/2) matrix with rows ..." not "(1/2)matrix"
-      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix ? ` ${text}` : text;
+      const afterSpokenScript = speaking && (prev?.k === 'sup' || prev?.k === 'sub'); // "x squared y", not "x squaredy"
+      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript ? ` ${text}` : text;
       return;
     }
     // "a, b"  "n!"  "-3" (a sign at the start or after another operator) and "x - 1" (a sum).
@@ -323,7 +349,7 @@ function lin(n) {
   switch (n.k) {
     case 'num': case 'var': return n.v;
     case 'greek': return n.name;
-    case 'named': return SYMS[n.name][1];
+    case 'named': return speaking && SPOKEN_NAMED[n.name] ? SPOKEN_NAMED[n.name] : SYMS[n.name][1];
     case 'sym': return n.v === '∞' ? 'infinity' : n.v;
     case 'word': return n.v;
     case 'text': return n.v;
@@ -333,8 +359,8 @@ function lin(n) {
     case 'op': if (n.lin === '*' && speaking) return '×'; return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
     case 'group': return `${n.open}${linSeq(n.body)}${n.close}`;
     case 'row': return linSeq(n.body);
-    case 'sup': return `${lin(n.base)}^${scriptLin(n.arg)}`;
-    case 'sub': return `${lin(n.base)}_${scriptLin(n.arg)}`;
+    case 'sup': return speaking ? spokenPower(n) : `${lin(n.base)}^${scriptLin(n.arg)}`;
+    case 'sub': return speaking ? `${lin(n.base)} sub ${spokenScript(n.arg)}` : `${lin(n.base)}_${scriptLin(n.arg)}`;
     case 'matrix': return linMatrix(n);
     case 'func': return linFunc(n);
     default: return '';
@@ -353,10 +379,26 @@ function scriptLin(arg) {
   return lin(arg);
 }
 
+// A power or subscript as it is spoken: a sign in front is a word ("minus 1"), several terms keep their brackets.
+function spokenScript(arg) {
+  const body = arg.k === 'row' ? arg.body : [arg];
+  if (body.length === 2 && body[0].k === 'op' && (body[0].lin === '-' || body[0].lin === '+')) return `${body[0].lin === '-' ? 'minus' : 'plus'} ${linSeq([body[1]])}`;
+  return scriptLin(arg);
+}
+
+function spokenPower({ base, arg }) {
+  // [F]_a^b is an evaluation between limits.
+  if (base.k === 'sub' && base.base.k === 'group' && base.base.open === '[') return `${lin(base.base)} evaluated from ${spokenScript(base.arg)} to ${spokenScript(arg)}`;
+  const power = spokenScript(arg);
+  if (power === '2') return `${lin(base)} squared`;
+  if (power === '3') return `${lin(base)} cubed`;
+  return `${lin(base)} to the power of ${power}`;
+}
+
 function linFunc({ name, args }) {
   const t = (i) => linSeq(args[i]);
   switch (name) {
-    case 'frac': return `${needsBrackets(args[0]) ? `(${t(0)})` : t(0)}/${needsBrackets(args[1]) ? `(${t(1)})` : t(1)}`;
+    case 'frac': return `${needsBrackets(args[0]) ? `(${t(0)})` : t(0)}${speaking ? ' over ' : '/'}${needsBrackets(args[1]) ? `(${t(1)})` : t(1)}`;
     case 'sqrt': return `sqrt(${t(0)})`;
     case 'root': return `root(${t(0)}, ${t(1)})`;
     case 'abs': return `|${t(0)}|`;
