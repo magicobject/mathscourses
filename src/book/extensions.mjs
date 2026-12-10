@@ -311,6 +311,7 @@ export const EXTENSIONS = {
 <p>Algebra lets you show that something is true for every number at once. Take any two odd numbers. Write them as 2a + 1 and 2b + 1. Their sum is 2a + 2b + 2 = 2(a + b + 1), which is a multiple of 2. So the sum of two odd numbers is always even, and no amount of trying examples could prove that.</p>
 <p>The word &ldquo;algebra&rdquo; comes from al-jabr, a word in the title of a book written in Baghdad around the year 820 by the mathematician al-Khwarizmi. The word &ldquo;algorithm&rdquo; also comes from his name (in its Latin form).</p>`,
     next: {
+      'rates-of-change': 'a formula such as s = t&sup2; + 2t is worked out by putting numbers in for the letters, and its graph shows how the quantity changes.',
       'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
       sequences: 'the nth term of a sequence is an algebraic expression.',
       'coordinates-graphs': 'an equation such as y = 2x + 1 describes a whole line of points.',
@@ -564,6 +565,7 @@ export const EXTENSIONS = {
 <p>When every length is multiplied by k, the perimeter is multiplied by k and the area by k&sup2;, but the volume by k&sup3;. So bigger objects have less surface compared with their volume. This is why a small cell has a lot of surface for its size, and a large animal has much less.</p>
 <p>You can find the area of any triangle from its three sides alone. Let s be half the perimeter. Then the area is &radic;(s(s &minus; a)(s &minus; b)(s &minus; c)). This is called Heron's formula. For the 3, 4, 5 triangle, s = 6 and the area is &radic;(6 &times; 3 &times; 2 &times; 1) = 6.</p>`,
     next: {
+      'rates-of-change': 'the area under a graph is estimated by splitting it into rectangles, triangles and trapezia.',
       circles: 'the circumference and area of a circle are the perimeter and area of a curved shape.',
       'sine-cosine-rules': 'the area of any triangle is &frac12;ab sin C.',
       solids: 'surface area is the total area of the faces, and the volume of a prism is the cross-section area times the length.',
@@ -620,6 +622,7 @@ export const EXTENSIONS = {
 <p>The idea reaches further than the flat page. Add a third number, z, for height and you can name any point in space. Or give a point by its distance from the origin and the angle to turn through. These are polar coordinates, and a bearing with a distance is very similar, except that bearings are measured clockwise from north.</p>
 <p>Coordinates let you measure with algebra. The distance between (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;) is &radic;((x&#8322; &minus; x&#8321;)&sup2; + (y&#8322; &minus; y&#8321;)&sup2;), which is Pythagoras. The midpoint is the mean of the x-values and the mean of the y-values.</p>`,
     next: {
+      'rates-of-change': 'the gradient of a line is a rate of change, and a curve has a different gradient at each point.',
       inequalities: 'the solutions of an inequality in x and y are shown as a shaded region on the graph.',
       'direct-inverse-proportion': 'direct proportion is a straight-line graph through the origin.',
       transformations: 'a transformation moves every point, and coordinates let you say exactly where each one goes.',
@@ -809,7 +812,9 @@ export const EXTENSIONS = {
     deeper: `<p>A graph is a picture of a rule. The same few moves change many graphs in the same way: f(x) + a slides the graph up, f(x + a) slides it sideways, and &minus;f(x) flips it over the x-axis. Learn these moves once and they work for every curve.</p>
 <p>The shape of a graph tells you about its equation. A cubic always crosses the x-axis at least once, but may cross it three times. A graph that is a mirror image of itself in the y-axis, such as y = x&sup2;, is called even. One that looks the same after a half turn about the origin, such as y = x&sup3;, is called odd.</p>
 <p>Calculus asks one more question: how steep is a curve at one exact point? The answer is the gradient of the tangent there, found at A level by differentiating. It connects the shape of a curve to its equation.</p>`,
-    next: {},
+    next: {
+      'rates-of-change': 'a curve has a gradient that changes, so you find average rates from chords and the rate at a point from a tangent.',
+    },
     also: [],
     alevel: [
       { id: 'functions', why: 'domain, range, inverse and composite functions, written with proper notation.' },
@@ -910,6 +915,28 @@ export const EXTENSIONS = {
     puzzle: {
       q: 'How many points with whole-number coordinates (positive, negative or zero) are on the circle x&sup2; + y&sup2; = 25?',
       a: 'Look for two square numbers that add to 25: 0 + 25 and 9 + 16. Using 0 + 25 gives (5, 0), (&minus;5, 0), (0, 5) and (0, &minus;5): 4 points. Using 9 + 16 gives (&plusmn;3, &plusmn;4) and (&plusmn;4, &plusmn;3): 8 points. That is 12 points in all.',
+    },
+  },
+
+  'rates-of-change': {
+    deeper: `<p>The idea of a tangent as the limit of chords is the start of calculus. If the distance is s = t&sup2;, the chord from t = 3 to t = 3 + h has gradient 6 + h, and as h shrinks to 0 the gradient becomes exactly 6. Doing this for any t gives the gradient 2t, so the speed at time t is 2t metres per second. That rule is found by differentiating, which you meet at A-level.</p>
+<p>The area under a curve has a matching idea. Trapezia with narrower and narrower strips give estimates that close in on one number, the exact area. For v = 8t &minus; t&sup2; between 0 and 8 seconds, 2 strips give 64 m, 4 strips give 80 m and 8 strips give 84 m, closing in on 85.33&hellip; m. Finding that exact number is called integration.</p>
+<p>The two ideas are linked. Speed is the gradient of distance, and distance is the area under speed. Going from distance to speed and going from speed to distance undo each other, which is one of the most useful facts in all of mathematics.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'differentiation-basics', why: 'the gradient of a tangent found exactly, as the limit of chord gradients.' },
+      { id: 'definite-integrals', why: 'the area under a curve found exactly, as the limit of sums of thin strips.' },
+      { id: 'trapezium-rule', why: 'the estimate of an area with trapezia, written as a formula.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'the gradient of a distance-time graph is speed, the gradient of a velocity-time graph is acceleration, and the area under a velocity-time graph is the distance travelled.' },
+      { subject: 'Economics', note: 'the gradient of a cost curve at a point shows how fast the cost is rising at that level of output.' },
+      { subject: 'Medicine', note: 'the area under a graph of the concentration of a drug in the blood against time is used to measure how much of the drug the body has been exposed to.' },
+    ],
+    puzzle: {
+      q: 'A car&rsquo;s speed rises steadily from 0 to 20 m/s in 10 seconds. How far does it travel? How far would it travel in 10 seconds at a steady 10 m/s?',
+      a: 'The distance is the area of a triangle: {frac:1/2} &times; 10 &times; 20 = 100 m. At a steady 10 m/s the distance is 10 &times; 10 = 100 m. They are the same, because when the speed changes steadily the average speed is halfway between the start and end speeds, (0 + 20) &divide; 2 = 10 m/s.',
     },
   },
 
@@ -1160,7 +1187,9 @@ export const EXTENSIONS = {
     deeper: `<p>A compound measure is a rate made from two units: speed is distance per time, density is mass per volume, pressure is force per area. Checking the units is a good way to catch a mistake, because a formula that gives metres when you wanted seconds must be wrong. To change units, 1 m/s = 3.6 km/h, because 3600 seconds make an hour and 1000 metres make a kilometre.</p>
 <p>Speed shows up in graphs. The gradient of a distance&ndash;time graph is the speed, and the area under a speed&ndash;time graph is the distance travelled. The speed shown on a car's speedometer is the average speed over a very short time, and shrinking that time towards zero is the idea behind calculus.</p>
 <p>Density tells you whether something floats. Fresh water has a density of about 1 g/cm&sup3;, so a material with a lower density floats on it. Pressure explains why a high heel can dent a floor that a flat shoe cannot: the same force is spread over a much smaller area.</p>`,
-    next: {},
+    next: {
+      'rates-of-change': 'speed is a rate of change, and a distance-time graph and a velocity-time graph show how it changes.',
+    },
     also: [
       { id: 'direct-inverse-proportion', why: 'at a steady speed, distance is directly proportional to time, and time is inversely proportional to speed.' },
     ],

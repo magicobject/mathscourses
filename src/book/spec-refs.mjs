@@ -203,6 +203,12 @@ export const SPEC_REFS = {
     "G5",
     "G6",
     "G10"
+  ],
+  "rates-of-change": [
+    "A14",
+    "A15",
+    "R14",
+    "R15"
   ]
 };
 
@@ -220,6 +226,7 @@ export const SPEC_STATEMENTS = {
   "A12": "Recognise and sketch standard function graphs, including trigonometric",
   "A13": "Sketch translations and reflections of a function",
   "A14": "Plot and interpret real-context and reciprocal/exponential graphs",
+  "A15": "Calculate or estimate gradients of graphs and areas under graphs; interpret them in distance-time, velocity-time and financial contexts (no calculus)",
   "A16": "Equation of a circle with centre at the origin; equation of a tangent to a circle at a given point",
   "A17": "Solve linear equations algebraically and graphically",
   "A18": "Solve quadratics by factorising, completing the square, formula",
@@ -282,6 +289,7 @@ export const SPEC_STATEMENTS = {
   "R12": "Compare lengths, areas, volumes; links to similarity",
   "R13": "Equations describing direct and inverse proportion",
   "R14": "Gradient as rate of change; proportion graphs",
+  "R15": "Interpret the gradient at a point on a curve as the instantaneous rate of change; average rate of change from the gradient of a chord (Higher)",
   "R16": "Growth and decay, compound interest, iterative processes",
   "S2": "Construct and interpret charts and diagrams for categorical data",
   "S3": "Histograms and cumulative frequency graphs",

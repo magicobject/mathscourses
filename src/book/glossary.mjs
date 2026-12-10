@@ -947,6 +947,37 @@ export const GLOSSARY = [
   },
 
   {
+    id: 'rate-of-change', term: 'Rate of change', strand: 'a', level: 'H',
+    def: 'How much one quantity changes for each 1 unit change in another, such as metres per second or pounds per year. On a straight-line graph it is the gradient.',
+    example: ['A tank gains 40 litres in 4 minutes, so the rate of change of the volume is 40 &divide; 4 = 10 litres per minute.', 'A falling quantity has a negative rate of change.'],
+    watch: 'Always give the units, and keep the minus sign when the quantity is falling.',
+    see: ['gradient', 'speed', 'instantaneous-rate', 'acceleration'],
+  },
+  {
+    id: 'instantaneous-rate', term: 'Instantaneous rate of change', strand: 'a', level: 'H',
+    def: 'The rate of change at one exact moment or point on a curve. It is the gradient of the tangent to the curve at that point. A speedometer shows the instantaneous rate of change of distance.',
+    example: ['On the curve s = t&sup2;, the tangent at t = 3 has gradient 6, so the speed at that moment is 6 m/s.', 'At the top of a ball&rsquo;s flight the tangent is flat, so the rate of change of height is 0.'],
+    watch: 'This is different from the average rate of change, which comes from a chord joining two points.',
+    flip: 'Finding the speed at a moment from a tangent, and drawing the tangent for a given point.',
+    see: ['rate-of-change', 'tangent', 'average-speed'],
+  },
+  {
+    id: 'acceleration', term: 'Acceleration', strand: 'a', level: 'H',
+    def: 'The rate of change of speed: the change in speed divided by the time taken, in metres per second squared (m/s&sup2;). On a velocity-time graph it is the gradient. Slowing down gives a negative acceleration.',
+    example: ['A car goes from 0 to 12 m/s in 6 seconds, so its acceleration is 12 &divide; 6 = 2 m/s&sup2;.', 'A car slowing from 20 m/s to 0 in 5 seconds has acceleration &minus;4 m/s&sup2;.'],
+    watch: 'Acceleration is not the same as speed: a car at a steady 30 m/s has an acceleration of 0.',
+    see: ['velocity-time-graph', 'rate-of-change', 'speed'],
+  },
+  {
+    id: 'velocity-time-graph', term: 'Velocity-time graph', strand: 'a', level: 'H',
+    def: 'A graph with time along the bottom and speed (or velocity) up the side. The gradient is the acceleration, and the area under the graph is the distance travelled.',
+    example: ['A line from (0, 0) to (5, 10) shows an acceleration of 2 m/s&sup2;.', 'A speed of 10 m/s for 6 seconds gives an area of 10 &times; 6 = 60, a distance of 60 m.'],
+    watch: 'The gradient is the acceleration, not the speed, and a flat line means a steady speed, not that the object has stopped.',
+    flip: 'Reading the acceleration and the distance from the graph, and finding a missing speed from a total distance.',
+    see: ['acceleration', 'distance-time-graph', 'trapezium'],
+  },
+
+  {
     id: 'circle-equation', term: 'Equation of a circle', strand: 'a', level: 'H',
     def: 'An equation that is true for every point on a circle and no other point. For a circle with its centre at the origin and radius r, it is x&sup2; + y&sup2; = r&sup2;.',
     example: ['The circle with centre O and radius 5 has equation x&sup2; + y&sup2; = 25.', 'The point (3, 4) is on it, because 3&sup2; + 4&sup2; = 9 + 16 = 25.'],
