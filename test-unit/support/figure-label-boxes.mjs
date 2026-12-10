@@ -1,5 +1,5 @@
-// Geometry for the circle-equation figures: where each <text> label sits, and whether it crosses a tangent line or the circle.
-// Used by test-unit/book-circle-equation-figures.test.mjs. Text width is estimated (no browser): a generous 0.62 em per character.
+// Geometry for the circle-equation and rates-of-change figures: where each <text> label sits, and whether it crosses a tangent or chord line, a plotted curve or the circle.
+// Used by test-unit/book-circle-equation-figures.test.mjs and test-unit/book-rates-of-change-figures.test.mjs. Text width is estimated (no browser): a generous 0.62 em per character.
 
 const TANGENT_STROKE = '#ad1f5c';
 const AVERAGE_CHARACTER_WIDTH_EM = 0.62;
@@ -19,7 +19,7 @@ export function textBox({ text, x, y, anchor, fontSize }) {
 }
 
 export function parseFigure(svg) {
-  const figure = { circles: [], tangents: [], otherLines: [], texts: [], rightAngleMarkers: 0 };
+  const figure = { circles: [], tangents: [], curves: [], otherLines: [], texts: [], rightAngleMarkers: 0 };
   for (const [tag] of svg.matchAll(/<circle [^>]*>/g)) {
     const radius = numberOf(tag, 'r');
     if (radius > 10) figure.circles.push({ cx: numberOf(tag, 'cx'), cy: numberOf(tag, 'cy'), r: radius, halfStroke: numberOf(tag, 'stroke-width') / 2 });
@@ -27,6 +27,15 @@ export function parseFigure(svg) {
   for (const [tag] of svg.matchAll(/<line [^>]*>/g)) {
     const segment = { x1: numberOf(tag, 'x1'), y1: numberOf(tag, 'y1'), x2: numberOf(tag, 'x2'), y2: numberOf(tag, 'y2'), halfStroke: numberOf(tag, 'stroke-width') / 2 };
     (attributeOf(tag, 'stroke') === TANGENT_STROKE ? figure.tangents : figure.otherLines).push(segment);
+  }
+  // a plotted curve or graph line: a path of straight pieces (M and L only), drawn with a stroke
+  for (const [tag] of svg.matchAll(/<path [^>]*>/g)) {
+    const path = attributeOf(tag, 'd') ?? '';
+    if (!/^M[\d.\s-]+(?:L[\d.\s-]+)*$/.test(path)) continue;
+    const corners = [...path.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((match) => [Number(match[1]), Number(match[2])]);
+    for (let index = 0; index + 1 < corners.length; index += 1) {
+      figure.curves.push({ x1: corners[index][0], y1: corners[index][1], x2: corners[index + 1][0], y2: corners[index + 1][1], halfStroke: numberOf(tag, 'stroke-width') / 2 });
+    }
   }
   for (const [tag] of svg.matchAll(/<polyline [^>]*fill="none"[^>]*>/g)) if (/points="(?:[\d.\s,-]+)"/.test(tag)) figure.rightAngleMarkers += 1;
   for (const [, tag, content] of svg.matchAll(/(<text [^>]*>)([\s\S]*?)<\/text>/g)) {
@@ -74,7 +83,8 @@ export function boxesOverlap(first, second) {
 /** The tangent lines and circles that a label's box crosses, as short descriptions. */
 export function crossingsOfLabel(figure, label) {
   return [
-    ...figure.tangents.filter((segment) => boxTouchesSegment(label.box, segment)).map(() => 'a tangent line'),
+    ...figure.tangents.filter((segment) => boxTouchesSegment(label.box, segment)).map(() => 'a tangent or chord line'),
+    ...figure.curves.filter((segment) => boxTouchesSegment(label.box, segment)).map(() => 'a plotted curve'),
     ...figure.circles.filter((ring) => boxTouchesRing(label.box, ring)).map(() => 'the circle'),
   ];
 }
