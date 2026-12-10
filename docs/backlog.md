@@ -46,7 +46,7 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 - `differentiation-rules`: figure marks were dropped so automatic label placement could succeed (flat tangent on the sec figure, asymptotes drawn only in their upper part). Check by eye.
 - New figure styles that no `ux-designer` has seen: mapping diagrams, the function-machine chain, number-line validity pictures in binomial-general, cobweb-out with an asymptote, hatched strip figures, the 3D cuboid and pyramid.
 - **Step-through figure not built.** The Year 2 plan describes one optional step-through control per figure; the figures are static.
-- **Mixed pages have no teacher answer keys** (the topic pages have `key/` pages for teachers; the eight Mixed pages do not).
+- ~~**Mixed pages have no teacher answer keys**~~ Done (10 Dec 2026): `scripts/build-alevel.mjs` builds `courses/a-level/key/mixed-*.html` from each Mixed page's own questions, noindex and out of the sitemap, like the topic keys; `test/alevel-key.spec.ts` checks one entry per question. Like the topic keys, they are not linked from any page.
 - **The "mixed-area twice per topic" rule is untested.** The plan says each topic's exam-style section uses mixed-area questions at least twice, but no test counts them across all 26 topics.
 - Rendered-page checks nobody has done: screen-reader reading of `{m:...}` ellipses, forced colours on the new figures, 200% zoom on the calculator sheet.
 
