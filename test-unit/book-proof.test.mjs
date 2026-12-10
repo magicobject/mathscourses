@@ -379,7 +379,7 @@ test('the lesson plans: nine proof lessons covering every section, and the new q
   const lessons = LESSONS.proof;
   assert.equal(lessons.length, 9);
   assert.equal(lessons[0].questions, '1-6');
-  assert.equal(lessons[lessons.length - 1].questions, '40-57');
+  assert.equal(lessons[lessons.length - 1].questions, '40-43,50-57');
   const quadraticLessons = LESSONS['quadratic-equations'];
   assert.equal(quadraticLessons[quadraticLessons.length - 1].questions, '114-123');
   // the hooks quote results: recompute them
