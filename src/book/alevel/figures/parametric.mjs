@@ -44,7 +44,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height, equal = false, y
   GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   ITEMS[id] = [];
-  PENDING[id] = { points: [], segs: [], tags: [], taken: [] };
+  PENDING[id] = { points: [], segs: [], tags: [], taken: [], arrowheads: [] };
   return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, ylabel });
 }
 
@@ -62,6 +62,33 @@ function draw(p, id, curves) {
   for (const c of curves) {
     CURVES[id].push({ name: c.name, cls: c.cls ?? 'curve', fx: c.fx, fy: c.fy, t0: c.t0, t1: c.t1 });
     p.parametric(c.fx, c.fy, c.t0, c.t1, { cls: c.cls ?? 'curve', samples: 400 });
+  }
+}
+
+const ARROW_HALF_LENGTH = 9; // an arrowhead is 18px long and 16px across, wider than the 4.5px line it sits on
+const ARROW_HALF_WIDTH = 8;
+
+/**
+ * Direction arrowheads on the named curve, one at each listed value of t, each pointing the way the point moves as t increases.
+ * The direction is found by walking the curve a little either side of t. place() keeps every label clear of them.
+ */
+function direction(p, id, curveName, values) {
+  const curve = CURVES[id].find((c) => c.name === curveName);
+  const pixelAt = (t) => [p.X(curve.fx(t)), p.Y(curve.fy(t))];
+  const step = (curve.t1 - curve.t0) / 10000;
+  for (const t of values) {
+    const [centreX, centreY] = pixelAt(t);
+    const [beforeX, beforeY] = pixelAt(t - step);
+    const [afterX, afterY] = pixelAt(t + step);
+    const length = Math.hypot(afterX - beforeX, afterY - beforeY);
+    const [ux, uy] = [(afterX - beforeX) / length, (afterY - beforeY) / length];
+    const corners = [
+      [centreX + ux * ARROW_HALF_LENGTH, centreY + uy * ARROW_HALF_LENGTH],
+      [centreX - ux * ARROW_HALF_LENGTH - uy * ARROW_HALF_WIDTH, centreY - uy * ARROW_HALF_LENGTH + ux * ARROW_HALF_WIDTH],
+      [centreX - ux * ARROW_HALF_LENGTH + uy * ARROW_HALF_WIDTH, centreY - uy * ARROW_HALF_LENGTH - ux * ARROW_HALF_WIDTH],
+    ];
+    PENDING[id].arrowheads.push(corners);
+    p.raw(`<polygon class="arrowhead direction" data-curve="${curveName}" data-t="${t}" points="${corners.map(([x, y]) => `${f2(x)},${f2(y)}`).join(' ')}"/>`);
   }
 }
 
@@ -108,6 +135,12 @@ function place(p, id) {
       const y = c.fy(t);
       if (x < g.xmin || x > g.xmax || y < g.ymin || y > g.ymax) continue;
       dots.push([px(x), py(y)]);
+    }
+  }
+  for (const corners of PENDING[id].arrowheads) {
+    for (let side = 0; side < 3; side += 1) {
+      const [from, to] = [corners[side], corners[(side + 1) % 3]];
+      for (let i = 0; i <= 20; i += 1) dots.push([from[0] + ((to[0] - from[0]) * i) / 20, from[1] + ((to[1] - from[1]) * i) / 20]);
     }
   }
   for (const s of segs) {
@@ -197,11 +230,12 @@ export const FIGURES = {
     keyRow(p, id, 0, 'curve', 'x = 2t + 1, y = t^2 - 3');
     keyRow(p, id, 1, '', `for -1 ${LE} t ${LE} 3`);
     draw(p, id, [{ name: 'c', ...lesson1, t0: -1, t1: 3 }]);
+    direction(p, id, 'c', [0.5, 2.5]);
     for (const t of [-1, 0, 1, 2, 3]) mark(p, id, { name: `t${t}`, x: lesson1.fx(t), y: lesson1.fy(t), text: `t = ${t}` });
     return finish(p, {
       id,
-      title: 'The curve x = 2t + 1, y = t squared minus 3 for t from minus 1 to 3, with the point for each whole value of t',
-      desc: `The curve x = 2t + 1, y = t^2 - 3 for -1 ${LE} t ${LE} 3, a U-shaped curve that falls and then rises. Five points are marked and labelled with the value of t that gives them: t = -1 at (-1, -2), t = 0 at (1, -3), t = 1 at (3, -2), t = 2 at (5, 1) and t = 3 at (7, 6). The point for t = 0 is the lowest point. As t grows, the point moves from left to right along the curve.`,
+      title: 'The curve x = 2t + 1, y = t squared minus 3 for t from minus 1 to 3, with the point for each whole value of t and arrowheads showing the direction of increasing t',
+      desc: `The curve x = 2t + 1, y = t^2 - 3 for -1 ${LE} t ${LE} 3, a U-shaped curve that falls and then rises. Five points are marked and labelled with the value of t that gives them: t = -1 at (-1, -2), t = 0 at (1, -3), t = 1 at (3, -2), t = 2 at (5, 1) and t = 3 at (7, 6). The point for t = 0 is the lowest point. Two arrowheads on the curve show the direction of increasing t: as t grows, the point moves from left to right along the curve.`,
     });
   },
 
@@ -228,12 +262,13 @@ export const FIGURES = {
     keyRow(p, id, 0, '', 'x = 2 + 3 cos(t), y = 1 + 3 sin(t)');
     keyRow(p, id, 1, '', 'the labels give t');
     draw(p, id, [circleOf('circle', 2, 1, 3)]);
+    direction(p, id, 'circle', [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4]);
     for (const t of [0, 90, 180, 270]) mark(p, id, { name: `t${t}`, x: circleA.fx(t), y: circleA.fy(t), text: `${t}${DEG}` });
     mark(p, id, { name: 'centre', x: 2, y: 1, text: '(2, 1)' });
     return finish(p, {
       id,
-      title: 'A circle with centre (2, 1) and radius 3, with the points for t = 0, 90, 180 and 270 degrees',
-      desc: `A circle drawn from x = 2 + 3 cos(t), y = 1 + 3 sin(t). Its centre is the marked point (2, 1) and its radius is 3. Four more points are marked and labelled with the value of t that gives them: 0${DEG} at (5, 1), the rightmost point; 90${DEG} at (2, 4), the top; 180${DEG} at (-1, 1), the leftmost point; and 270${DEG} at (2, -2), the bottom. As t grows, the point moves anticlockwise round the circle.`,
+      title: 'A circle with centre (2, 1) and radius 3, with the points for t = 0, 90, 180 and 270 degrees and arrowheads showing the direction of increasing t',
+      desc: `A circle drawn from x = 2 + 3 cos(t), y = 1 + 3 sin(t). Its centre is the marked point (2, 1) and its radius is 3. Four more points are marked and labelled with the value of t that gives them: 0${DEG} at (5, 1), the rightmost point; 90${DEG} at (2, 4), the top; 180${DEG} at (-1, 1), the leftmost point; and 270${DEG} at (2, -2), the bottom. Four arrowheads on the circle, half way between the marked points, show the direction of increasing t: as t grows, the point moves anticlockwise round the circle.`,
     });
   },
 
@@ -244,6 +279,7 @@ export const FIGURES = {
     keyRow(p, id, 0, 'curve', 'x = 3 - t, y = t^2 - 4');
     keyRow(p, id, 1, '', `for -3 ${LE} t ${LE} 3`);
     draw(p, id, [{ name: 'c', ...sketch1, t0: -3, t1: 3 }]);
+    direction(p, id, 'c', [-1, 1]);
     mark(p, id, { name: 'start', x: 6, y: 5, text: 't = -3' });
     mark(p, id, { name: 'end', x: 0, y: 5, text: 't = 3' });
     mark(p, id, { name: 'x1', x: 1, y: 0, text: '(1, 0)' });
@@ -251,8 +287,8 @@ export const FIGURES = {
     mark(p, id, { name: 'low', x: 3, y: -4, text: '(3, -4)' });
     return finish(p, {
       id,
-      title: 'The curve x = 3 minus t, y = t squared minus 4 for t from minus 3 to 3, with its end points and axis crossings marked',
-      desc: `The curve x = 3 - t, y = t^2 - 4 for -3 ${LE} t ${LE} 3, a U-shaped curve. It starts at the marked point (6, 5), where t = -3, on the right, and ends at the marked point (0, 5), where t = 3, on the y-axis on the left. It crosses the x-axis at the marked points (1, 0) and (5, 0). Its lowest point is the marked point (3, -4).`,
+      title: 'The curve x = 3 minus t, y = t squared minus 4 for t from minus 3 to 3, with its end points and axis crossings marked and arrowheads showing the direction of increasing t',
+      desc: `The curve x = 3 - t, y = t^2 - 4 for -3 ${LE} t ${LE} 3, a U-shaped curve. It starts at the marked point (6, 5), where t = -3, on the right, and ends at the marked point (0, 5), where t = 3, on the y-axis on the left. It crosses the x-axis at the marked points (1, 0) and (5, 0). Its lowest point is the marked point (3, -4). Two arrowheads on the curve show the direction of increasing t: the curve is traced from right to left, down the right-hand side, through the lowest point and up the left-hand side.`,
     });
   },
 
@@ -315,11 +351,12 @@ export const FIGURES = {
     keyRow(p, id, 0, 'curve', 'x = 20 sin(12t), y = 25 - 20 cos(12t)');
     keyRow(p, id, 1, '', `for 0 ${LE} t ${LE} 30, labels give t`);
     draw(p, id, [{ name: 'c', ...wheel, t0: 0, t1: 30 }]);
+    direction(p, id, 'c', [3.75, 11.25, 18.75, 26.25]);
     for (const t of [0, 7.5, 15, 22.5]) mark(p, id, { name: `t${t}`, x: wheel.fx(t), y: wheel.fy(t), text: `${t}` });
     return finish(p, {
       id,
-      title: 'A big wheel of radius 20 with its centre 25 above the ground, with the pod at t = 0, 7.5, 15 and 22.5 minutes',
-      desc: `A circle of radius 20 with its centre at (0, 25), above the x-axis, which is the ground. The pod starts at the bottom and moves anticlockwise. Four points are marked and labelled with the time t in minutes: 0 at (0, 5), the bottom; 7.5 at (20, 25), the rightmost point; 15 at (0, 45), the top; and 22.5 at (-20, 25), the leftmost point.`,
+      title: 'A big wheel of radius 20 with its centre 25 above the ground, with the pod at t = 0, 7.5, 15 and 22.5 minutes and arrowheads showing the direction of increasing t',
+      desc: `A circle of radius 20 with its centre at (0, 25), above the x-axis, which is the ground. The pod starts at the bottom and moves anticlockwise: four arrowheads on the circle show the direction of increasing t. Four points are marked and labelled with the time t in minutes: 0 at (0, 5), the bottom; 7.5 at (20, 25), the rightmost point; 15 at (0, 45), the top; and 22.5 at (-20, 25), the leftmost point.`,
     });
   },
 
@@ -330,11 +367,12 @@ export const FIGURES = {
     keyRow(p, id, 0, '', 'x = 4 cos(t), y = 3 sin(t)');
     keyRow(p, id, 1, '', 'the labels give t');
     draw(p, id, [{ name: 'c', ...ellipse, t0: 0, t1: 360 }]);
+    direction(p, id, 'c', [45, 135, 225, 315]);
     for (const t of [0, 90, 180, 270]) mark(p, id, { name: `t${t}`, x: ellipse.fx(t), y: ellipse.fy(t), text: `${t}${DEG}` });
     return finish(p, {
       id,
-      title: 'An ellipse, x = 4 cos(t), y = 3 sin(t), 8 wide and 6 tall, with the points for t = 0, 90, 180 and 270 degrees',
-      desc: `An oval curve, an ellipse, drawn from x = 4 cos(t), y = 3 sin(t). It is 8 wide and 6 tall, with its centre at the origin. Four points are marked and labelled with the value of t that gives them: 0${DEG} at (4, 0), the rightmost point; 90${DEG} at (0, 3), the top; 180${DEG} at (-4, 0), the leftmost point; and 270${DEG} at (0, -3), the bottom. As t grows, the point moves anticlockwise.`,
+      title: 'An ellipse, x = 4 cos(t), y = 3 sin(t), 8 wide and 6 tall, with the points for t = 0, 90, 180 and 270 degrees and arrowheads showing the direction of increasing t',
+      desc: `An oval curve, an ellipse, drawn from x = 4 cos(t), y = 3 sin(t). It is 8 wide and 6 tall, with its centre at the origin. Four points are marked and labelled with the value of t that gives them: 0${DEG} at (4, 0), the rightmost point; 90${DEG} at (0, 3), the top; 180${DEG} at (-4, 0), the leftmost point; and 270${DEG} at (0, -3), the bottom. Four arrowheads on the ellipse show the direction of increasing t: as t grows, the point moves anticlockwise.`,
     });
   },
 

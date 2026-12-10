@@ -164,6 +164,23 @@ const keyPages = liveTopics.map((t) => ({
   description: `Answers and mark schemes for every question on the ${t.title} page.`,
 }));
 
+// The eight Mixed problems pages get keys too, made the same way from the page's own questions.
+const mixedKeyPages = ALEVEL_PAGES.filter((p) => p.book === 'mixed').map((p) => {
+  const id = p.slug.split('/').pop();
+  const [title, ...titleTail] = p.title.split(' | ');
+  const plainTitle = plainText(title);
+  return {
+    slug: `courses/${BOOK}/key/${id}`,
+    book: 'key',
+    keyTopic: id,
+    keyTitle: plainTitle,
+    base: '../../../',
+    robots: 'noindex, nofollow', // the answers stay out of search results
+    title: `${plainTitle}: teacher answer key | ${titleTail.join(' | ')}`,
+    description: `Answers and mark schemes for every question on the ${plainTitle} page.`,
+  };
+});
+
 const pageDefaults = {
   base: '../../',
   active: null,
@@ -174,7 +191,7 @@ const pageDefaults = {
   extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs'],
 };
 
-const allPages = [...ALEVEL_PAGES, ...bookTopicPages, ...keyPages];
+const allPages = [...ALEVEL_PAGES, ...bookTopicPages, ...keyPages, ...mixedKeyPages];
 // Glossary last: it needs the term usage collected from every other page.
 const ordered = [...allPages.filter((p) => p.book !== 'glossary'), ...allPages.filter((p) => p.book === 'glossary')];
 
@@ -182,7 +199,7 @@ const searchPages = [];
 for (const page of ordered) {
   const merged = { ...pageDefaults, ...page };
   let content = merged.keyTopic
-    ? renderAnswerKey(graph.get(merged.keyTopic), expandFigures(read(`${SRC}/${merged.keyTopic}.html`), merged.slug), {
+    ? renderAnswerKey(graph.get(merged.keyTopic) ?? { id: merged.keyTopic, title: merged.keyTitle }, expandFigures(read(`${SRC}/${merged.keyTopic}.html`), merged.slug), {
       openHref: `../${merged.keyTopic}.html`, backHref: '../index.html', backText: 'Back to the course', bookId: BOOK,
     })
     : read(`src/pages/${merged.slug}.html`).trimEnd();

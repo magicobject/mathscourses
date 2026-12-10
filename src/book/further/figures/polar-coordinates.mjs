@@ -22,6 +22,7 @@ export const CURVES = Object.freeze({
   readLimacon: (theta) => 4 + 3 * Math.cos(theta),
   readRose: (theta) => 3 * Math.cos(4 * theta),
   circle: (theta) => 3 * Math.cos(theta),
+  tangentCardioid: (theta) => 2 * (1 + Math.cos(theta)),
 });
 
 /** The ranges of theta that are drawn (r >= 0 on every one), per figure. */
@@ -34,6 +35,7 @@ export const RANGES = Object.freeze({
   readLimacon: [[-Math.PI, Math.PI]],
   readRose: [-1, 0, 1, 2].map((turn) => [turn * Math.PI / 2 - Math.PI / 8, turn * Math.PI / 2 + Math.PI / 8]),
   circle: [[-Math.PI / 2, Math.PI / 2]],
+  tangentCardioid: [[-Math.PI, Math.PI]],
 });
 
 /** The picture's box in graph units (x then y), the radii of the dashed rings and the length of the rays, per figure. */
@@ -47,6 +49,7 @@ export const BOXES = Object.freeze({
   readLimacon: { x: [-2, 8], y: [-5, 5], radii: [1, 2, 3, 4, 5, 6, 7, 8], rayLength: 9 },
   readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3, 4], rayLength: 4 },
   twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
+  tangents: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
 });
 
 /** The picture's height for a box: the same number of pixels per unit along both axes. */
@@ -204,6 +207,39 @@ export const FIGURES = {
       id: 'polar-coordinates-two-curves',
       title: 'The cardioid r equals 1 plus cos theta and the circle r equals 3 cos theta, drawn together',
       desc: 'Two closed curves on a polar grid, both symmetrical about the initial line. The cardioid, drawn as a solid line, is heart-shaped, with a point at the origin. The circle, drawn as a dashed line, passes through the origin and reaches the point at distance 3 on the positive x axis. The curves cross at two points, one above and one below the initial line, at distance 3 over 2 from the origin and at angles pi over 3 and minus pi over 3. They also both pass through the origin.',
+    });
+  },
+
+  // ---- lesson 6: the tangents to r = 2(1 + cos(theta)) that are parallel or perpendicular to the initial line ----
+  'polar-coordinates-tangents': () => {
+    const box = BOXES.tangents;
+    const graph = polarPlane(box);
+    drawCurve(graph, CURVES.tangentCardioid, RANGES.tangentCardioid);
+    const radius = CURVES.tangentCardioid;
+    const xAt = (theta) => radius(theta) * Math.cos(theta);
+    const yAt = (theta) => radius(theta) * Math.sin(theta);
+    const parallelAngle = Math.PI / 3; // dy/dtheta = 0 here
+    const perpendicularAngle = (2 * Math.PI) / 3; // dx/dtheta = 0 here, and at theta = 0
+    const top = yAt(parallelAngle);
+    const right = xAt(0);
+    const left = xAt(perpendicularAngle);
+    // horizontal tangents (parallel to the initial line) at the greatest and least y
+    graph.line(-0.8, top, 3.8, top, { cls: 'tangent' });
+    graph.line(-0.8, -top, 3.8, -top, { cls: 'tangent' });
+    // vertical tangents (perpendicular to the initial line) at the least and greatest x; the one at the right stops short of the "4" under the axis
+    graph.line(left, -1.5, left, 1.5, { cls: 'tangent' });
+    graph.line(right, 0, right, 1.3, { cls: 'tangent' });
+    graph.line(right, -1.3, right, -0.45, { cls: 'tangent' });
+    graph.point(xAt(parallelAngle), top, { label: 'A', dx: 14, dy: -14 });
+    graph.point(xAt(parallelAngle), -top, { label: 'B', dx: 14, dy: 38 });
+    graph.point(right, 0, { label: 'C', dx: 16, dy: -14 });
+    graph.point(left, yAt(perpendicularAngle), { label: 'D', dx: -16, dy: -6, anchor: 'end' });
+    graph.point(left, -yAt(perpendicularAngle), { label: 'E', dx: -16, dy: 22, anchor: 'end' });
+    graph.point(0, 0, { open: true });
+    return finish(graph, {
+      id: 'polar-coordinates-tangents',
+      title: 'The cardioid r equals 2 times 1 plus cos theta, with its two horizontal tangents and two vertical tangents drawn and five points marked',
+      desc: 'The heart-shaped cardioid on a polar grid, symmetrical about the initial line, with its point at the origin and its widest part on the right. Two horizontal lines touch it, one at the top and one at the bottom, at height 3 root 3 over 2, about 2.6, above and below the initial line. They touch it at points A and B, where theta is pi over 3 and minus pi over 3 and r is 3. A vertical line touches the far right of the curve at C, at distance 4 on the initial line, and another vertical line touches the left side of the curve at x equal to minus one half, at the points D and E, where theta is 2 pi over 3 and minus 2 pi over 3 and r is 1. The origin is shown as an open dot, where the curve has its point.',
     });
   },
 
