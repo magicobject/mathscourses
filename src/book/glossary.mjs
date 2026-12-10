@@ -940,6 +940,14 @@ export const GLOSSARY = [
   },
 
   {
+    id: 'circle-equation', term: 'Equation of a circle', strand: 'a', level: 'H',
+    def: 'An equation that is true for every point on a circle and no other point. For a circle with its centre at the origin and radius r, it is x&sup2; + y&sup2; = r&sup2;.',
+    example: ['The circle with centre O and radius 5 has equation x&sup2; + y&sup2; = 25.', 'The point (3, 4) is on it, because 3&sup2; + 4&sup2; = 9 + 16 = 25.'],
+    watch: 'The number on the right is the radius squared, not the radius. The equation x&sup2; + y&sup2; = 49 is a circle of radius 7.',
+    see: ['radius', 'tangent', 'hypotenuse'],
+  },
+
+  {
     id: 'angle', term: 'Angle', strand: 'g', level: 'F',
     def: 'A measure of turn between two lines that meet at a point. It is measured in degrees: a full turn is 360&deg;.',
     example: 'A right angle is 90&deg;. A straight line is an angle of 180&deg;.',

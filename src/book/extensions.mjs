@@ -27,6 +27,7 @@ export const EXTENSIONS = {
       trigonometry: 'the same right-angled triangles, with the angles brought in.',
       solids: 'the slant height of a cone comes from a right-angled triangle inside it.',
       'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
+      'circle-equation': 'the distance from the origin to a point is Pythagoras, and it gives the equation x&sup2; + y&sup2; = r&sup2; of a circle.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },
@@ -59,6 +60,7 @@ export const EXTENSIONS = {
       'rearranging-formulae': 'many formulae have fractions in them, and the same rules apply.',
       'probability-basics': 'probabilities can be written as fractions from 0 to 1, and you add and multiply them.',
       'algebraic-fractions': 'the same rules, with letters as well as numbers.',
+      'circle-equation': 'the gradients of radii and tangents are fractions, and the tangent gradient is the negative reciprocal of the radius gradient.',
     },
     also: [],
     alevel: [
@@ -341,6 +343,7 @@ export const EXTENSIONS = {
       'quadratic-equations': 'equations with an x&sup2; term, usually with two solutions.',
       inequalities: 'solved the same way as equations, except that you turn the sign round when you multiply or divide by a negative number.',
       iteration: 'when no method gives the exact answer, repeating a calculation takes you closer and closer to it.',
+      'circle-equation': 'finding a missing coordinate, or the number c in the equation of a tangent, means solving an equation.',
     },
     also: [
       { id: 'functions-graphs', why: 'the solutions of an equation are where graphs cross each other or cross the x-axis.' },
@@ -477,6 +480,7 @@ export const EXTENSIONS = {
       inequalities: 'a quadratic inequality is solved by first finding where the curve crosses the x-axis.',
       'algebraic-fractions': 'factorising quadratics is what lets you cancel and simplify.',
       'functions-graphs': 'the solutions of a quadratic equation are where its parabola crosses the x-axis.',
+      'circle-equation': 'a missing coordinate comes from an equation such as k&sup2; = 25, which has a positive and a negative solution.',
     },
     also: [
       { id: 'simultaneous-equations', why: 'substituting a line into a curve gives a quadratic equation to solve.' },
@@ -616,6 +620,7 @@ export const EXTENSIONS = {
       transformations: 'a transformation moves every point, and coordinates let you say exactly where each one goes.',
       vectors: 'a column vector is the change in the x and y coordinates from one point to another.',
       'functions-graphs': 'curves are plotted from a table of values in the same way as lines.',
+      'circle-equation': 'a circle with its centre at the origin has a curved equation, and its tangent is a straight line found with perpendicular gradients.',
     },
     also: [
       { id: 'simultaneous-equations', why: 'the answer to two equations is the point where two lines cross.' },
@@ -710,7 +715,9 @@ export const EXTENSIONS = {
     deeper: `<p>Most circle theorems come from one fact about isosceles triangles. Two radii of a circle are equal, so the triangle they make is isosceles. Use that on a few triangles inside a circle and you can prove the {term:angle-at-centre|angle at the centre} theorem. The {term:angle-in-semicircle|angle in a semicircle} and the angles in the same segment follow from it. The angle in a semicircle theorem is traditionally credited to Thales, an ancient Greek mathematician.</p>
 <p>Several theorems also work backwards. If a quadrilateral has opposite angles adding to 180&deg;, a circle can be drawn through all four corners. Any triangle has such a circle, but four points chosen at random usually do not.</p>
 <p>The same angle appears all along an arc. Choose any two points A and B. On one side of AB, the points that see AB at a fixed angle form an arc of a circle through A and B.</p>`,
-    next: {},
+    next: {
+      'circle-equation': 'a tangent meets the radius at a right angle, which lets you find the equation of a tangent on a grid.',
+    },
     also: [],
     alevel: [
       { id: 'circles', why: 'the equation of a circle, and why a tangent is at right angles to the radius.' },
@@ -852,6 +859,28 @@ export const EXTENSIONS = {
     puzzle: {
       q: 'A cube has sides of 1 m. How much longer is its longest straight line (a space diagonal) than the longest straight line on one face? Give your answer in metres, to 2 decimal places.',
       a: 'A face diagonal is &radic;(1&sup2; + 1&sup2;) = &radic;2 = 1.414&hellip; m. The space diagonal is &radic;(1&sup2; + 1&sup2; + 1&sup2;) = &radic;3 = 1.732&hellip; m. The difference is 1.732&hellip; &minus; 1.414&hellip; = 0.318&hellip;, which is about 0.32 m.',
+    },
+  },
+
+  'circle-equation': {
+    deeper: `<p>Move the centre and the equation changes in a way you already know. A circle with centre (a, b) and radius r has equation (x &minus; a)&sup2; + (y &minus; b)&sup2; = r&sup2;. It is the same Pythagoras idea, measured from (a, b) instead of from O.</p>
+<p>A line and a circle can meet twice, once or never. Put the line into the circle's equation and you get a quadratic. Two solutions mean two crossing points, one repeated solution means the line is a tangent, and no solution means it misses. For example, y = 6 &minus; x and x&sup2; + y&sup2; = 18 give x&sup2; + (6 &minus; x)&sup2; = 18, which simplifies to x&sup2; &minus; 6x + 9 = 0, or (x &minus; 3)&sup2; = 0. There is only one solution, x = 3, so the line touches the circle at (3, 3).</p>
+<p>Look for whole numbers. The circle x&sup2; + y&sup2; = 25 passes through (3, 4) and (4, 3) because 3&sup2; + 4&sup2; = 5&sup2;, so Pythagorean triples turn up as points on circles with whole-number coordinates.</p>`,
+    next: {},
+    also: [
+      { id: 'functions-graphs', why: 'a circle is a curve like the ones plotted from tables of values, but its equation has x and y both squared.' },
+    ],
+    alevel: [
+      { id: 'circles', why: 'circles with any centre, and tangents and normals found with the same perpendicular-gradient idea.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'A game checks whether a shot hits a round target by working out x&sup2; + y&sup2; for the hit point and comparing it with r&sup2;.' },
+      { subject: 'Radar and sonar', note: 'A radar that sees 50 kilometres picks out every position with x&sup2; + y&sup2; no bigger than 50&sup2; = 2500.' },
+      { subject: 'Engineering', note: 'A wheel rolling on level ground touches it at one point, and the ground is the tangent to the wheel at that point, at right angles to the radius.' },
+    ],
+    puzzle: {
+      q: 'How many points with whole-number coordinates (positive, negative or zero) are on the circle x&sup2; + y&sup2; = 25?',
+      a: 'Look for two square numbers that add to 25: 0 + 25 and 9 + 16. Using 0 + 25 gives (5, 0), (&minus;5, 0), (0, 5) and (0, &minus;5): 4 points. Using 9 + 16 gives (&plusmn;3, &plusmn;4) and (&plusmn;4, &plusmn;3): 8 points. That is 12 points in all.',
     },
   },
 

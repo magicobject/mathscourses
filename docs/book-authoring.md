@@ -80,6 +80,8 @@ Each entry in `src/book/glossary.mjs` has `id`, `term`, `strand`, `level` (`F`/`
 
 Strand colours and the "term" teal are defined as tokens at the top of `public/css/book.css`, with their contrast ratios recorded beside them. Any new pairing must be computed (WCAG relative luminance), not eyeballed.
 
+Circle-equation figures (computed, 10 Dec 2026; checked again in test-unit/book-circle-equation.test.mjs): navy line #0f2440 on the pale fill #e4eefb 13.31:1 and on white 15.59:1; magenta tangent #ad1f5c on #e4eefb 5.73:1 and on white 6.71:1; ink labels #1b2430 on #e4eefb 13.36:1 and on white 15.65:1. All clear 4.5:1.
+
 ## Known gap on the main site
 
 axe-core now runs on every page (`test/accessibility.spec.ts`). The main site's pages have two colour-contrast failures that were there before: the gold `.kicker` labels on cream sections and the footer's first paragraph. The book's own stylesheet fixes both on book pages; the main pages are exempted from the colour-contrast rule only (every other rule is enforced) until `style.css` is changed. That changes how the live site looks, so it is the owner's call.
