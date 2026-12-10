@@ -43,6 +43,24 @@ for (const width of [320, 375]) {
   }
 }
 
+// A wider fallback font (Chromium on Linux, some phones) must not push the links onto a second row or off the screen.
+for (const font of ['Verdana', '"DejaVu Sans"']) {
+  for (const path of HEADER_PAGES) {
+    test(`S6: at 320px in ${font} the header on ${path} is still one row, inside the screen, under 170px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await page.goto(path);
+      await page.addStyleTag({ content: `* { font-family: ${font}, sans-serif !important; }` });
+      await page.waitForTimeout(200);
+      expect((await page.locator('.site-header').boundingBox())!.height).toBeLessThanOrEqual(170);
+      const boxes = await page.locator('nav.mainnav a').evaluateAll((links) => links.map((link) => { const b = link.getBoundingClientRect(); return { top: Math.round(b.top), right: b.right, height: b.height }; }));
+      expect(new Set(boxes.map((b) => b.top)).size, 'one row').toBe(1);
+      for (const b of boxes) { expect(b.right).toBeLessThanOrEqual(320); expect(b.height).toBeGreaterThanOrEqual(44); }
+      // (Only the header is held to 320px here: a wide font can push some course's body text wider, which is outside this item.)
+      expect(await page.locator('.site-header').evaluate((header) => header.scrollWidth)).toBeLessThanOrEqual(320);
+    });
+  }
+}
+
 test('S6: on a phone the search box is still there, 44px tall, full width, and finds a result', async ({ page }) => {
   for (const path of ['/courses/ks3/', UNIT, '/courses/gcse/', '/courses/ks2/', '/courses/a-level/']) {
     await page.setViewportSize({ width: 320, height: 700 });
