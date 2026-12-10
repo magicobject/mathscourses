@@ -932,6 +932,14 @@ export const GLOSSARY = [
   },
 
   {
+    id: 'space-diagonal', term: 'Space diagonal', strand: 'g', level: 'H',
+    def: 'A line that joins two opposite corners of a solid and passes through its inside. A cuboid has four of them, and they all cross at the centre.',
+    example: ['In a cuboid ABCDEFGH, the line AG is a space diagonal. Its length is the square root of (AB&sup2; + BC&sup2; + CG&sup2;).', 'A box 3 cm by 4 cm by 12 cm has a space diagonal of 13 cm.'],
+    watch: 'A space diagonal is not the diagonal of a face. A face diagonal lies on one flat face. A space diagonal needs Pythagoras twice.',
+    see: ['diagonal', 'line-plane-angle', 'hypotenuse'],
+  },
+
+  {
     id: 'angle', term: 'Angle', strand: 'g', level: 'F',
     def: 'A measure of turn between two lines that meet at a point. It is measured in degrees: a full turn is 360&deg;.',
     example: 'A right angle is 90&deg;. A straight line is an angle of 180&deg;.',

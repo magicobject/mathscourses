@@ -185,6 +185,11 @@ export const SPEC_REFS = {
   ],
   "conditional-probability": [
     "P9"
+  ],
+  "three-d-pythagoras-trig": [
+    "G20",
+    "G22",
+    "G23"
   ]
 };
 
