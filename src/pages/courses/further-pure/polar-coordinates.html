@@ -1039,6 +1039,151 @@
 
 <section>
   <div class="wrap narrow">
+    <h2>6. Tangents parallel and perpendicular to the initial line</h2>
+    <p><b>[Extra]</b> <b>[Edx]</b> Only the Edexcel specification (7.3) names this idea. As this course reads the AQA, OCR A and MEI specifications, they do not set it, so for those boards it is extra: you never need it for the lessons above, but it is good practice with the product rule. Check your own specification.</p>
+    <p>The tangent to a curve points along the curve. To find where the tangent is level, or upright, we need {m:x} and {m:y} as functions of {m:theta}. Every point of the curve {m:r=f(theta)} has {m:x=r cos(theta)} and {m:y=r sin(theta)}, and {m:r} changes with {m:theta}, so we use the product rule.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the tangent is <b>parallel to the initial line</b> (level) where {m:frac(dy, d theta)=0}, which is {m:frac(d, d theta)(r sin(theta))=0}. The tangent is <b>perpendicular to the initial line</b> (upright) where {m:frac(dx, d theta)=0}, which is {m:frac(d, d theta)(r cos(theta))=0}. By the product rule, {m:frac(dy, d theta)=frac(dr, d theta)sin(theta)+r cos(theta)} and {m:frac(dx, d theta)=frac(dr, d theta)cos(theta)-r sin(theta)}. Solve for {m:theta}, then find {m:r}. <b>Not</b> {m:frac(dr, d theta)=0}: that finds where {m:r} stops growing or shrinking, which is a different thing. The pole needs separate care: there {m:r=0} and the tangent is the line {m:theta=alpha}, found as in lesson 5.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tangents parallel to the initial line</h3>
+      <p>Find the point of the cardioid {m:r=2(1+cos(theta))}, for {m:0<theta<pi}, where the tangent is parallel to the initial line.</p>
+      <ol class="steps">
+        <li>{m:y=r sin(theta)=2(1+cos(theta))sin(theta)=2sin(theta)+sin(2theta)}.</li>
+        <li>{m:frac(dy, d theta)=2cos(theta)+2cos(2theta)=2cos(theta)+2(2cos^2(theta)-1)=2(2cos(theta)-1)(cos(theta)+1)}.</li>
+        <li>{m:frac(dy, d theta)=0} gives {m:cos(theta)=frac(1, 2)} or {m:cos(theta)=-1}. In {m:0<theta<pi} only {m:cos(theta)=frac(1, 2)} is possible, so {m:theta=frac(pi, 3)}.</li>
+        <li>{m:r=2(1+frac(1, 2))=3}.</li>
+      </ol>
+      <p>The point is {m:(3, frac(pi, 3))}, which is {m:(frac(3, 2), frac(3sqrt(3), 2))} in Cartesian coordinates. Check that the tangent is not also upright there: {m:frac(dx, d theta)=-2sin(theta)(1+2cos(theta))=-2sqrt(3)}, not 0. By symmetry there is another point at {m:theta=-frac(pi, 3)}. The value {m:cos(theta)=-1} is {m:theta=pi}, the pole, where the tangent is the line {m:theta=pi}: the initial line itself.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: tangents perpendicular to the initial line</h3>
+      <p>Find the points of the same cardioid, {m:r=2(1+cos(theta))}, for {m:0<=theta<pi}, where the tangent is perpendicular to the initial line.</p>
+      <ol class="steps">
+        <li>{m:x=r cos(theta)=2(1+cos(theta))cos(theta)=2cos(theta)+1+cos(2theta)}.</li>
+        <li>{m:frac(dx, d theta)=-2sin(theta)-2sin(2theta)=-2sin(theta)(1+2cos(theta))}.</li>
+        <li>{m:frac(dx, d theta)=0} gives {m:sin(theta)=0} or {m:cos(theta)=-frac(1, 2)}. In {m:0<=theta<pi}, {m:sin(theta)=0} is {m:theta=0}, and {m:cos(theta)=-frac(1, 2)} is {m:theta=frac(2pi, 3)}.</li>
+        <li>{m:r=2(1+1)=4} at {m:theta=0}, and {m:r=2(1-frac(1, 2))=1} at {m:theta=frac(2pi, 3)}.</li>
+      </ol>
+      <p>The points are {m:(4, 0)} and {m:(1, frac(2pi, 3))}, which is {m:(-frac(1, 2), frac(sqrt(3), 2))}. The tangents are the lines {m:x=4} and {m:x=-frac(1, 2)}. At {m:theta=0}, {m:frac(dy, d theta)=4}, not 0, so the tangent there is upright and not level.</p>
+    </div>
+    <figure class="figure-lg">{fig:polar-coordinates-tangents}<figcaption>The cardioid {m:r=2(1+cos(theta))}. The two level tangents touch it at {m:A} and {m:B}, where {m:theta=frac(pi, 3)} and {m:theta=-frac(pi, 3)}. The upright tangents touch it at {m:C}, where {m:theta=0}, and at {m:D} and {m:E}, where {m:theta=frac(2pi, 3)} and {m:theta=-frac(2pi, 3)}. The open dot is the pole.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a circle as a check</h3>
+      <p>The circle {m:r=4sin(theta)}, for {m:0<theta<frac(pi, 2)}, is centred at {m:(0, 2)} with radius 2. Find the points where its tangent is level and where it is upright.</p>
+      <ol class="steps">
+        <li>{m:y=4sin^2(theta)}, so {m:frac(dy, d theta)=8sin(theta)cos(theta)=4sin(2theta)}. This is 0 at {m:theta=frac(pi, 2)}, where {m:r=4}.</li>
+        <li>{m:x=4sin(theta)cos(theta)=2sin(2theta)}, so {m:frac(dx, d theta)=4cos(2theta)}. This is 0 at {m:theta=frac(pi, 4)}, where {m:r=2sqrt(2)}.</li>
+      </ol>
+      <p>The level tangent touches at {m:(4, frac(pi, 2))}, which is {m:(0, 4)}: the top of the circle. The upright tangent touches at {m:(2sqrt(2), frac(pi, 4))}, which is {m:(2, 2)}: the right-hand side of the circle. Both are where a circle with centre {m:(0, 2)} and radius 2 should have them.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why not dr/d(theta) = 0?</h3>
+      <p>For {m:r=3sin(2theta)}, with {m:0<=theta<=frac(pi, 2)}, a student says the tangent is parallel to the initial line where {m:r} is greatest. Is that right?</p>
+      <ol class="steps">
+        <li>{m:frac(dr, d theta)=6cos(2theta)=0} at {m:theta=frac(pi, 4)}, where {m:r=3} is greatest.</li>
+        <li>But {m:frac(dy, d theta)=frac(dr, d theta)sin(theta)+r cos(theta)=0+3cos(frac(pi, 4))=frac(3sqrt(2), 2)}, which is about 2.121, not 0.</li>
+      </ol>
+      <p>So the tangent at the farthest point is not level. (It is not upright either: {m:frac(dx, d theta)=-3sin(frac(pi, 4))} is not 0.) The level tangent is found from {m:y=3sin(2theta)sin(theta)=6sin^2(theta)cos(theta)}: {m:frac(dy, d theta)=6sin(theta)(2cos^2(theta)-sin^2(theta))=0} gives {m:tan^2(theta)=2}, so {m:theta=0.955}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the points of the limacon {m:r=3+2cos(theta)}, for {m:0<theta<pi}, where the tangent is perpendicular to the initial line.</p>
+      <ol class="steps">
+        <li>{m:x=r cos(theta)=3cos(theta)+2cos^2(theta)}.</li>
+        <li>{m:frac(dx, d theta)=-3sin(theta)-4sin(theta)cos(theta)=-sin(theta)(3+a cos(theta))}, where {m:a=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>In {m:0<theta<pi}, {m:sin(theta)} is not 0, so {m:cos(theta)=-frac(3, 4)}. Then {m:r=3+2(-frac(3, 4))=b}, where {m:b=}<span class="blank" data-answers="1.5;3/2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The tangent is upright at the point with {m:cos(theta)=-frac(3, 4)} and {m:r=frac(3, 2)}, where {m:x=frac(3, 2)(-frac(3, 4))=-frac(9, 8)}. The tangent is the line {m:x=-frac(9, 8)}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tangents parallel and perpendicular to the initial line</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The cardioid {m:r=6(1+cos(theta))}, for {m:0<theta<pi}, has a tangent parallel to the initial line at {m:theta=frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:y=r sin(theta)=6(1+cos(theta))sin(theta)} and differentiate it with the product rule.</li><li>{m:y=6sin(theta)+3sin(2theta)}, so {m:frac(dy, d theta)=6cos(theta)+6cos(2theta)=6(2cos(theta)-1)(cos(theta)+1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That treats {m:r} as a constant, so it differentiates only {m:sin(theta)} and gets {m:cos(theta)=0}. But {m:r} changes with {m:theta}, so use the product rule: {m:frac(dy, d theta)=6(2cos(theta)-1)(cos(theta)+1)}, which is 0 when {m:cos(theta)=frac(1, 2)}.</li>
+        <li data-if="1.5">That is {m:theta=frac(2pi, 3)}, where {m:frac(dx, d theta)=0}: the tangent is perpendicular to the initial line there. For a tangent parallel to it, solve {m:frac(dy, d theta)=0}, which gives {m:cos(theta)=frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, d theta)=6(2cos(theta)-1)(cos(theta)+1)=0} gives {m:cos(theta)=frac(1, 2)} in the range, so {m:theta=frac(pi, 3)} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="7.794" data-mode="value">
+      <p class="qtext">The cardioid {m:r=6(1+cos(theta))} has a point of greatest {m:y}-coordinate. Find that greatest {m:y}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The greatest {m:y} is where the tangent is level, so {m:frac(dy, d theta)=0}. This is at {m:theta=frac(pi, 3)}.</li><li>At {m:theta=frac(pi, 3)}, {m:r=6(1+frac(1, 2))=9}. Then use {m:y=r sin(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:r}, the distance from the pole. The {m:y}-coordinate is {m:r sin(theta)=9sin(frac(pi, 3))}.</li>
+        <li data-if="4.5">That is {m:r cos(theta)=9cos(frac(pi, 3))}, the {m:x}-coordinate. The {m:y}-coordinate uses sine: {m:9sin(frac(pi, 3))=7.794}.</li>
+        <li data-if="6">That is {m:y} at {m:theta=frac(pi, 2)}, found by leaving out the product rule. The greatest {m:y} is at {m:theta=frac(pi, 3)}, where {m:y=9sin(frac(pi, 3))=7.794}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dy, d theta)=6(2cos(theta)-1)(cos(theta)+1)=0} gives {m:theta=frac(pi, 3)}, where {m:r=9}. So {m:y=9sin(frac(pi, 3))=frac(9sqrt(3), 2)=7.794} to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="-1.5;-3/2" data-mode="value">
+      <p class="qtext">The cardioid {m:r=6(1+cos(theta))} has a point of least {m:x}-coordinate. Find that least {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>The least {m:x} is where the tangent is upright, so {m:frac(dx, d theta)=0}.</li><li>{m:x=6cos(theta)+6cos^2(theta)}, so {m:frac(dx, d theta)=-6sin(theta)(1+2cos(theta))}. The point we want has {m:cos(theta)=-frac(1, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">Check the sign. This point is to the left of the {m:y}-axis, so {m:x} is negative: {m:x=r cos(theta)=3(-frac(1, 2))=-1.5}.</li>
+        <li data-if="3">That is {m:r=6(1-frac(1, 2))}, the distance from the pole. The {m:x}-coordinate is {m:r cos(theta)=3(-frac(1, 2))}.</li>
+        <li data-if="2.598">That is {m:r sin(theta)=3sin(frac(2pi, 3))}, the {m:y}-coordinate. The {m:x}-coordinate uses cosine, and it is negative here.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dx, d theta)=-6sin(theta)(1+2cos(theta))=0} gives {m:cos(theta)=-frac(1, 2)}, so {m:theta=frac(2pi, 3)} and {m:r=6(1-frac(1, 2))=3}. Then {m:x=3(-frac(1, 2))=-1.5}. (The other solution, {m:theta=0}, gives {m:x=12}, the greatest {m:x}.)</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The circle {m:r=10sin(theta)} has a point of greatest {m:x}-coordinate. Find that greatest {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x=10sin(theta)cos(theta)=5sin(2theta)}.</li><li>The tangent is upright where {m:frac(dx, d theta)=10cos(2theta)=0}. Find {m:theta}, then {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the greatest {m:r}, at {m:theta=frac(pi, 2)}, found from {m:frac(dr, d theta)=0}. That point has {m:x=0}, and its tangent is level. The greatest {m:x} is where {m:frac(dx, d theta)=0}.</li>
+        <li data-if="0">That is {m:x} at {m:theta=frac(pi, 2)}, where {m:frac(dr, d theta)=0} and the tangent is level, at the top of the circle. The greatest {m:x} is where {m:frac(dx, d theta)=0}, which is {m:theta=frac(pi, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=5sin(2theta)}, which is greatest when {m:sin(2theta)=1}, at {m:theta=frac(pi, 4)}. So the greatest {m:x} is 5. (The circle has centre {m:(0, 5)} and radius 5, so its rightmost point has {m:x=5}.)</p></div>
+    </div>
+    <div class="q" data-answers="-1.333" data-mode="value">
+      <p class="qtext">The limacon {m:r=4+3cos(theta)} has a point of least {m:x}-coordinate. Find that least {m:x}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:x=r cos(theta)=4cos(theta)+3cos^2(theta)}. Differentiate and put the result equal to 0.</li><li>{m:frac(dx, d theta)=-sin(theta)(4+6cos(theta))}. The least {m:x} is not at {m:sin(theta)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That is {m:x} at {m:theta=pi}, where {m:frac(dr, d theta)=0}. The curve goes further left than that: it is at its leftmost where {m:frac(dx, d theta)=0}, which has {m:cos(theta)=-frac(2, 3)}.</li>
+        <li data-if="2">That is {m:r=4+3(-frac(2, 3))}, the distance from the pole. The {m:x}-coordinate is {m:r cos(theta)=2(-frac(2, 3))}.</li>
+        <li data-if="1.333">Check the sign. The point is to the left of the {m:y}-axis, so {m:x} is negative: {m:2(-frac(2, 3))=-1.333}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dx, d theta)=-sin(theta)(4+6cos(theta))=0} gives {m:cos(theta)=-frac(2, 3)}, so {m:r=4+3(-frac(2, 3))=2} and {m:x=2(-frac(2, 3))=-frac(4, 3)=-1.333} to 3 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="4.619" data-mode="value">
+      <p class="qtext">The rose {m:r=6sin(2theta)}, for {m:0<=theta<=frac(pi, 2)}, has a point of greatest {m:y}-coordinate. Find that greatest {m:y}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:y=6sin(2theta)sin(theta)=12sin^2(theta)cos(theta)}. Differentiate it.</li><li>{m:frac(dy, d theta)=12sin(theta)(2cos^2(theta)-sin^2(theta))}, which is 0 when {m:tan^2(theta)=2}. Then {m:sin^2(theta)=frac(2, 3)} and {m:cos^2(theta)=frac(1, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.243">That is {m:y} at {m:theta=frac(pi, 4)}, where {m:r} is greatest and {m:frac(dr, d theta)=0}. The tangent there is not level. The greatest {m:y} is where {m:frac(dy, d theta)=0}, at {m:tan^2(theta)=2}.</li>
+        <li data-if="6">That is the greatest {m:r}, found from {m:frac(dr, d theta)=0}. It is not the greatest {m:y}: at that point {m:y=6sin(frac(pi, 4))=4.243}, and the greatest {m:y} is larger still, where {m:frac(dy, d theta)=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:y=12sin^2(theta)cos(theta)=12*frac(2, 3)*frac(1, sqrt(3))=frac(8, sqrt(3))=4.619} to 3 decimal places, at {m:tan^2(theta)=2}, where {m:frac(dy, d theta)=0}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation finds the points of a polar curve {m:r=f(theta)} where the tangent is parallel to the initial line?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(d, d theta)(r sin(theta))=0}</li>
+        <li data-why="This is the condition for the tangent to be perpendicular to the initial line, because x equals r cos theta, and the tangent is upright where x stops changing. A tangent parallel to the initial line needs y to stop changing.">{m:frac(d, d theta)(r cos(theta))=0}</li>
+        <li data-why="This finds where r stops increasing or decreasing, which is where the curve is farthest from or nearest to the pole. It says nothing about the direction of the tangent, so it does not find a tangent parallel to the initial line.">{m:frac(dr, d theta)=0}</li>
+      </ul>
+      <ol class="ladder"><li>The initial line is the {m:x}-axis, so a tangent parallel to it is level.</li><li>A level tangent has {m:frac(dy, d theta)=0}, and {m:y=r sin(theta)}.</li></ol>
+      <div class="solution"><p>A level tangent is where {m:y} stops changing, so {m:frac(dy, d theta)=0}, and {m:y=r sin(theta)}. Use the product rule, because {m:r} depends on {m:theta}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Dev says: &ldquo;On the rose {m:r=6sin(2theta)}, for {m:0<=theta<=frac(pi, 2)}, I solved {m:frac(dr, d theta)=0} and got {m:theta=frac(pi, 4)}, so the tangent there is parallel to the initial line.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(dr, d theta)=0} finds where {m:r} is greatest. The tangent is level only where {m:frac(dy, d theta)=0}, and at {m:theta=frac(pi, 4)} it is {m:6cos(frac(pi, 4))}, not 0.</li>
+        <li data-why="The angle pi over 4 is between 0 and pi over 2, so it is in the range. The mistake is not about the range: it is that dr over d theta equal to 0 is not the condition for a tangent parallel to the initial line.">{m:theta=frac(pi, 4)} is outside the range.</li>
+        <li data-why="At theta equal to pi over 4, dx over d theta is minus r sin theta, which is minus 6 times sin of pi over 4, not 0. So the tangent is not upright either. It is neither level nor upright there.">The tangent there is perpendicular to the initial line.</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:frac(dr, d theta)=0} tell you about the curve?</li><li>At {m:theta=frac(pi, 4)}, {m:frac(dr, d theta)=0}, so {m:frac(dy, d theta)=frac(dr, d theta)sin(theta)+r cos(theta)=r cos(theta)}.</li></ol>
+      <div class="solution"><p>{m:frac(dr, d theta)=12cos(2theta)=0} at {m:theta=frac(pi, 4)}, where {m:r=6} is greatest. But there {m:frac(dy, d theta)=0+6cos(frac(pi, 4))=4.243}, so the tangent is not level. The level tangent has {m:frac(dy, d theta)=0}, which is {m:tan^2(theta)=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
     <h2>Prove it</h2>
     <p>You have used some facts without proof: that {m:r=2a cos(theta)} is a circle, and the distance between two points given in polar form. Here are two proofs. Both use only {m:x=r cos(theta)}, {m:y=r sin(theta)} and {m:x^2+y^2=r^2}, and the second uses the compound angle formula as well.</p>
     <div class="worked">
@@ -1665,6 +1810,7 @@
       <li><label><input type="checkbox"> sketch a cardioid, a limacon, a rose and a spiral for {m:r>=0}, using symmetry, the greatest {m:r} and the angles where {m:r=0}</label></li>
       <li><label><input type="checkbox"> turn or stretch a polar curve by changing {m:theta} to {m:theta-alpha} or by writing {m:r=k f(theta)}</label></li>
       <li><label><input type="checkbox"> find where two polar curves meet, including at the pole, and the tangents at the pole</label></li>
+      <li><label><input type="checkbox"> [Extra] find where the tangent to a polar curve is parallel or perpendicular to the initial line, using {m:frac(d, d theta)(r sin(theta))=0} and {m:frac(d, d theta)(r cos(theta))=0}</label></li>
       <li><label><input type="checkbox"> work back from a picture or a description to the equation of the curve</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
