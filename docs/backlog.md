@@ -87,7 +87,7 @@ Work, from `docs/further-pure-plan.md` (14 batches, 62 topics):
 4. Then batches 2 to 14 in dependency order.
 5. Several Further Year 1 topics need A-level Year 2 topics (compound angles, series, 3D vectors): these are now live, so the plan's "move them earlier" note is done.
 6. Open verification items in `docs/further-pure-syllabus.md` (the ◇ marks): the Edexcel formula booklet, OCR's AS/A split, MEI's AS spec and some garbled MEI codes, AQA D11 modulus bars, AQA discrete group-theory code split, whether Edexcel Issue 4 is the newest.
-7. MEI is withdrawing its Further Pure with Technology paper (last exam summer 2028): decide whether to cover it.
+7. ~~MEI is withdrawing its Further Pure with Technology paper (last exam summer 2028): decide whether to cover it.~~ **Decided (owner, 10 Dec 2026): do not cover it**, because it is being withdrawn and only one board sets it.
 
 ## 5. Test suite and repo hygiene (from the investigation)
 
