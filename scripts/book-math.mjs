@@ -304,11 +304,12 @@ const isRowOrColumnOperation = (items) => items[0]?.k === 'sub' && items[0].base
 function spokenSign(sign, items) {
   if (sign.lin === '->' && isRowOrColumnOperation(items)) return 'becomes';
   if (!IS_COMPARISON.has(sign.lin)) return SPOKEN_SIGNS[sign.lin];
-  // Part of a chain when another inequality sits in the same comma-free stretch.
+  // Part of a chain when another inequality sits in the same stretch (a comma, semicolon, => or <=> starts a new one).
+  const startsNewStretch = (n) => (n.k === 'op' && [',', ';', '=>', '<=>'].includes(n.lin)) || (n.k === 'named' && (n.name === 'implies' || n.name === 'iff'));
   let start = items.indexOf(sign);
-  while (start > 0 && !(items[start - 1].k === 'op' && (items[start - 1].lin === ',' || items[start - 1].lin === ';'))) start -= 1;
+  while (start > 0 && !startsNewStretch(items[start - 1])) start -= 1;
   let end = items.indexOf(sign);
-  while (end < items.length - 1 && !(items[end + 1].k === 'op' && (items[end + 1].lin === ',' || items[end + 1].lin === ';'))) end += 1;
+  while (end < items.length - 1 && !startsNewStretch(items[end + 1])) end += 1;
   const inChain = items.slice(start, end + 1).filter((n) => n !== sign && n.k === 'op' && IS_INEQUALITY.has(n.lin)).length > 0;
   return `${inChain ? '' : 'is '}${SPOKEN_SIGNS[sign.lin]}`;
 }
@@ -390,6 +391,7 @@ function spokenPower({ base, arg }) {
   // [F]_a^b is an evaluation between limits.
   if (base.k === 'sub' && base.base.k === 'group' && base.base.open === '[') return `${lin(base.base)} evaluated from ${spokenScript(base.arg)} to ${spokenScript(arg)}`;
   const power = spokenScript(arg);
+  if (power === 'T') return `${lin(base)} transpose`;
   if (power === '2') return `${lin(base)} squared`;
   if (power === '3') return `${lin(base)} cubed`;
   return `${lin(base)} to the power of ${power}`;
@@ -398,7 +400,8 @@ function spokenPower({ base, arg }) {
 function linFunc({ name, args }) {
   const t = (i) => linSeq(args[i]);
   switch (name) {
-    case 'frac': return `${needsBrackets(args[0]) ? `(${t(0)})` : t(0)}${speaking ? ' over ' : '/'}${needsBrackets(args[1]) ? `(${t(1)})` : t(1)}`;
+    // A bare numerator ending in a power or subscript would run into "over": x^4/16 must not sound like x^(4/16).
+    case 'frac': return `${needsBrackets(args[0]) ? `(${t(0)})` : t(0)}${speaking ? (!needsBrackets(args[0]) && ['sup', 'sub'].includes(args[0].at(-1)?.k) ? ', all over ' : ' over ') : '/'}${needsBrackets(args[1]) ? `(${t(1)})` : t(1)}`;
     case 'sqrt': return `sqrt(${t(0)})`;
     case 'root': return `root(${t(0)}, ${t(1)})`;
     case 'abs': return `|${t(0)}|`;

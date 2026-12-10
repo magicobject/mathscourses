@@ -57,6 +57,24 @@ test('^ reads as squared, cubed or to the power', () => {
   assert.equal(alt('cosh^2(x)'), 'cosh squared (x)');
 });
 
+test('a fraction whose numerator ends in a power says "all over", so it cannot sound like a power of a fraction', () => {
+  assert.equal(alt('frac(x^4, 16)'), 'x to the power of 4, all over 16');
+  assert.equal(alt('frac(u_n, 2)'), 'u sub n, all over 2');
+  assert.notEqual(alt('frac(e^(-x), 2)'), alt('e^(-x/2)'));
+  assert.equal(alt('frac(e^(-x), 2)'), 'e to the power of minus x, all over 2');
+  assert.equal(alt('frac(x^2+1, 2)'), '(x squared + 1) over 2');
+});
+
+test('a power of T is "transpose"', () => {
+  assert.equal(alt('U^T'), 'U transpose');
+  assert.equal(alt('v_1^T v_2'), 'v sub 1 transpose v sub 2');
+});
+
+test('a chain of inequalities is cut at => and <=>, so "is" stays', () => {
+  assert.equal(alt('x <= 1 => y > 2'), 'x is less than or equal to 1 implies y > 2');
+  assert.equal(alt('x <= 1 <=> y >= 2'), 'x is less than or equal to 1 if and only if y is greater than or equal to 2');
+});
+
 test('a power is never run into the next letter', () => {
   assert.equal(alt('x^2y'), 'x squared y');
   assert.equal(alt('e^x dx'), 'e to the power of x dx');
