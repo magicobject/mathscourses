@@ -662,7 +662,14 @@ export const GLOSSARY = [
     def: 'Showing something is true for every number by using letters to stand for any number. A few examples are not a proof.',
     example: 'Sum of three consecutive integers: n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1), always a multiple of 3.',
     watch: 'Checking 1 + 2 + 3 and 4 + 5 + 6 is evidence, not proof.',
-    see: ['consecutive'],
+    see: ['consecutive', 'counter-example'],
+  },
+  {
+    id: 'counter-example', term: 'Counter-example', strand: 'a', level: 'H',
+    def: 'One example that breaks a statement, which shows the statement is false.',
+    example: '&ldquo;All prime numbers are odd&rdquo; is false, because 2 is prime and even.',
+    watch: 'Many examples that work never prove a statement, but one that fails disproves it.',
+    see: ['algebraic-proof', 'proof'],
   },
   {
     id: 'quadratic', term: 'Quadratic', strand: 'a', level: 'F',

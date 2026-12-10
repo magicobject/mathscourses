@@ -4,7 +4,7 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
 import { createMatrixGrid } from './book-matrix-grid.mjs';
 import { mathOptionName, mixedOptionName } from './book-option-name.mjs';
 import { review, isDue, sanitize } from './book-queue.mjs';
@@ -404,7 +404,7 @@ export function enhanceQuestion(q, index) {
   } else {
     const answers = splitList(q.dataset.answers);
     const mode = parseAnswerMode(q.dataset.mode);
-    const options = q.dataset.complete === 'linear' ? { complete: 'linear' } : {}; // "factorise completely": every bracket must be linear
+    const options = questionOptions(q.dataset); // data-complete, data-simplified and data-form: see questionOptions
     if (BOOK_ID === 'ks3') options.simplified = true; // KS3: 2x+7*2 and 14(x+1.5) are not simplified
     if (mode === 'modarg') Object.assign(options, modArgOptions(q.dataset)); // the unit, the range and whether the modulus is asked for (an unknown value throws)
     const modArgSettings = mode === 'modarg' ? options : null;
@@ -489,6 +489,10 @@ export function enhanceQuestion(q, index) {
       }
       if (options.complete === 'linear' && hasNonLinearBracket(value)) {
         failure(null, 'Factorise the quadratic as well.');
+        return;
+      }
+      if (options.form === 'squared-bracket' && !hasSquaredBracket(value) && matches(value, answers, mode, unitContext, { ...options, form: undefined })) {
+        failure(null, 'The value is right. Write it with a squared bracket, like (x+2)^2.');
         return;
       }
       const specific = wrongs.find((w) => matches(value, w.list, mode, '', modArgSettings ?? {}));

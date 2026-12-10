@@ -32,7 +32,7 @@ export const ROUTES = [
       ['surds', 'trigonometry', 'bearings', 'compound-measures'],
       ['histograms-cumulative-frequency', 'conditional-probability', 'constructions-loci', 'circle-theorems'],
       ['bounds', 'vectors', 'algebraic-fractions', 'functions-graphs'],
-      ['sine-cosine-rules', 'three-d-pythagoras-trig', 'circle-equation', 'rates-of-change', 'iteration', '@foundation'],
+      ['sine-cosine-rules', 'three-d-pythagoras-trig', 'circle-equation', 'rates-of-change', 'proof', 'iteration', '@foundation'],
       ['@stretch'],
     ],
   },
@@ -53,7 +53,7 @@ export const ROUTES = [
     weeks: [
       ['surds', 'indices', 'bounds'],
       ['quadratic-equations', 'functions-graphs', 'iteration'],
-      ['sine-cosine-rules', 'three-d-pythagoras-trig', 'circle-theorems', 'circle-equation', 'rates-of-change', 'vectors'],
+      ['sine-cosine-rules', 'three-d-pythagoras-trig', 'circle-theorems', 'circle-equation', 'rates-of-change', 'proof', 'vectors'],
       ['conditional-probability', 'histograms-cumulative-frequency', 'algebraic-fractions'],
       ['percentage-change', 'direct-inverse-proportion', 'similarity'],
       ['@stretch'],

@@ -137,8 +137,8 @@ test('the pilot, the Number, Algebra, Ratio, Geometry and Statistics strands are
     'ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures',
     'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry',
     'transformations', 'vectors', 'constructions-loci', 'bearings', 'sine-cosine-rules', 'solids', 'circle-theorems',
-    'probability-basics', 'averages', 'histograms-cumulative-frequency', 'conditional-probability', 'three-d-pythagoras-trig', 'circle-equation', 'rates-of-change']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11 + 12 + 10 + 10 + 9 + 10 + 11 + 12 + 19 + 17 + 11 + 9 + 5 + 5 + 5);
+    'probability-basics', 'averages', 'histograms-cumulative-frequency', 'conditional-probability', 'three-d-pythagoras-trig', 'circle-equation', 'proof', 'rates-of-change']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 10 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11 + 12 + 10 + 10 + 9 + 10 + 11 + 12 + 19 + 17 + 11 + 9 + 5 + 5 + 9 + 5);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);
@@ -333,7 +333,7 @@ function copiedBlockReason(lessonText, blocks) {
 
 // The new check is applied to the Ratio strand plans and the first Geometry topics. Run over the earlier strands it flags about ten texts, mostly standard
 // facts (the 3 4 5 and 16 25 41 sums, 100 and 1000 conversions, consecutive terms); those need a human look before it can cover them.
-const BLOCK_CHECKED_TOPICS = ['ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures', 'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry', 'transformations', 'vectors', 'constructions-loci', 'bearings', 'sine-cosine-rules', 'solids', 'circle-theorems', 'probability-basics', 'averages', 'histograms-cumulative-frequency', 'conditional-probability', 'three-d-pythagoras-trig', 'circle-equation', 'rates-of-change'];
+const BLOCK_CHECKED_TOPICS = ['ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures', 'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry', 'transformations', 'vectors', 'constructions-loci', 'bearings', 'sine-cosine-rules', 'solids', 'circle-theorems', 'probability-basics', 'averages', 'histograms-cumulative-frequency', 'conditional-probability', 'three-d-pythagoras-trig', 'circle-equation', 'proof', 'rates-of-change'];
 
 test('no hook or note holds a check answer with its question numbers, or three numbers in order from one page block', () => {
   const copies = [];

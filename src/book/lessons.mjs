@@ -873,6 +873,14 @@ export const LESSONS = {
       hook: `Which value of x makes (x minus 5) squared + 2 as small as possible, and what is that smallest value? Let students try a few values of x. (x = 5 makes the bracket 0, so the smallest value is 2. The graph of y = (x minus 5) squared + 2 has its turning point at (5, 2).)`,
       notes: `A squared bracket is never negative, so y = (x + p) squared + q is smallest when the bracket is 0. Its turning point is (minus p, q): the sign of p flips but the sign of q does not. For y = x squared minus 2x + 4 = (x minus 1) squared + 3, the turning point is (1, 3), a minimum. If x squared has a negative number in front, the graph is upside down and the turning point is a maximum. Running it backwards: a turning point of (2, minus 3) on a graph with x squared on its own gives y = (x minus 2) squared minus 3 = x squared minus 4x + 1.`,
     },
+    {
+      title: 'Higher: an odd number in front of x, a minus sign, and what the completed form tells you',
+      sections: ['s-when-b-is-odd-and-when-x-has-a-minus-sig', 's-check-your-knowledge-odd-b-and-a-minus-s', 's-deducing-roots-and-turning-points-and-sh', 's-check-your-knowledge-deductions-higher'],
+      questions: '114-123',
+      can: [13, 14],
+      hook: `Ask for the smallest value that x squared minus 9x + 30 can take. Students may guess or try numbers. Complete the square with them: half of 9 is 4.5, and (x minus 4.5) squared = x squared minus 9x + 20.25, so the expression is (x minus 4.5) squared + 9.75. The bracket is never negative, so the smallest value is 9.75, at x = 4.5. Ask what that tells you about whether the graph ever reaches the x-axis. It never does, because the lowest point is above it.`,
+      notes: `When the number in front of x is odd, half of it is a decimal or a fraction. Keep going the same way, and write it as a decimal if that is easier: half of 7 is 3.5, and 3.5 squared is 12.25. Take away the square of the half from the constant. For a minus sign in front of x squared, take out minus 1 first, complete the square inside, and then take care with the minus sign in front of the whole bracket: it changes the sign of the correction. The result a minus a squared bracket has its greatest value a, at the point where the bracket is 0, so the turning point is a maximum. Once the completed form is known, three things can be read off at once. The turning point has x where the bracket is 0 and y equal to the number added on. The roots, if there are any, come from setting the whole form equal to 0 and taking both square roots. And if the number added on is positive for a bracket plus a number, the expression is always positive. Common slips are using the whole number b in the bracket instead of half, getting the sign of the correction wrong when there is a minus sign in front, and forgetting that a square is never negative.`,
+    },
   ],
 
   'coordinates-graphs': [
@@ -2922,6 +2930,82 @@ export const LESSONS = {
       notes: `Draw the picture first: the origin, the point of contact P, and the point T where the tangent meets an axis. The angle at P is a right angle because the tangent meets the radius at 90 degrees, so Pythagoras applies with OT as the longest side. There are two routes to the area, half of OP times PT or half of OT times the y-coordinate of P, and using both is a good check. Going backwards, the gradient of the tangent gives the gradient of the radius, which is a line through the origin, y = mx. Put that into the equation of the circle and the x squared terms collect into one term, so a square root gives x. The quadrant in the question decides which sign to take. Common slips are using OP as the longest side, forgetting the half in the area, and taking the wrong sign for x.`,
     },
   ],
+
+  proof: [
+    {
+      title: 'What counts as a proof',
+      sections: ['s-warm-up-what-do-you-already-know', 's-1-what-counts-as-a-proof', 's-check-your-knowledge-what-counts-as-a-pr'],
+      questions: '1-6',
+      can: [1],
+      hook: `Write on the board: the sum of two odd numbers is even. Ask the class to test it. Students quickly try pairs such as 9 and 21 and always get an even answer. Then ask: how many pairs of odd numbers are there, and could you ever test them all? Lead to the idea that examples are evidence, and that to be sure for every pair you need letters. Then write a second claim, that n squared plus n plus 17 is prime for every whole number n. Ask students to test it for n = 0, 1, 2 and onwards. It works for every n up to 15, but n = 16 gives 289, which is 17 times 17.`,
+      notes: `Two ideas carry the whole topic. First, examples can show that a statement is false, but they can never show that it is true for every number. Second, a proof uses a letter to stand for any number, so that one chain of working covers every case, and every step has a reason. Stress what a show-that question rewards: the answer is given, so the marks are for the working, ending with a sentence that says what has been shown. Common slips are testing a few cases and calling it a proof, and writing the given answer with no working. Ask students to say in words what each line of a proof tells the reader.`,
+    },
+    {
+      title: 'Even, odd and consecutive numbers',
+      sections: ['s-2-even-odd-and-consecutive-numbers', 's-check-your-knowledge-even-odd-and-consec'],
+      questions: '7-12',
+      can: [2, 3],
+      hook: `Ask students for an expression that is always even, and one that is always odd, whatever whole number n is. (2n, and one more than that.) Then ask for the next even number after 2n, and the next odd number after that. Then ask for two different odd numbers using only the letter n. Most students write one odd number and the next one along, which are consecutive. Ask: can you write two odd numbers that may be far apart? That leads to a different letter for each, with the same shape for both.`,
+      notes: `Even numbers are 2n, odd numbers are 2n + 1, and consecutive integers are n, n + 1, n + 2. Consecutive even numbers and consecutive odd numbers both go up in twos. The commonest slip in a proof is using the same letter for two numbers that are not meant to be equal: the proof then only covers a pair of equal numbers. The end of a proof matters too. To show a total is even, write it as 2 times a whole number. To show it is odd, write it as 2 times a whole number plus 1. To show a multiple of k, factorise so that k is outside a bracket. Ask students to finish every proof with a sentence in words.`,
+    },
+    {
+      title: 'Expanding, factorising and show that',
+      sections: ['s-3-expanding-factorising-and-show-that', 's-check-your-knowledge-expanding-factorisi'],
+      questions: '13-17',
+      can: [4],
+      hook: `Ask students to work out 12 squared minus 10 squared, and 31 squared minus 29 squared, without a calculator if they can. (44 and 120.) Ask what they notice about the answers: both are multiples of 4, and 44 = 4 times 11, 120 = 4 times 30. Then ask them to try 6 squared minus 4 squared. Say that you will prove why by writing the two numbers as n + 1 and n minus 1.`,
+      notes: `A proof of this kind has three parts: expand, simplify, factorise. Expand each squared bracket in full, because the middle term is the most common thing to lose: (n + 3) squared has three terms. When subtracting one bracket from another, every term in the second changes sign, so use brackets around it before multiplying out. Finish by factorising until the number in the question is outside a bracket, and write a sentence: this is 8 times a whole number, so it is a multiple of 8. Common slips are squaring each term of a bracket, a sign slip when subtracting, and stopping at the expanded form without saying what it shows. For squares of expressions such as (2n + 1), remind students that the 2 is squared as well.`,
+    },
+    {
+      title: 'Always positive, or always negative',
+      sections: ['s-4-always-positive-or-always-negative', 's-check-your-knowledge-always-positive-alw'],
+      questions: '18-22',
+      can: [5],
+      hook: `Ask: is x squared always positive? (It is never negative, but it is 0 when x = 0.) Then ask the class for the smallest value of x squared plus 2. (2, at x = 0.) Then ask the smallest value of (x minus 7) squared plus 2. (Still 2, at x = 7.) Say that any expression that can be written as a squared bracket plus a positive number must always be positive, and that completing the square is how to write it that way.`,
+      notes: `Link back to completing the square: halve the number in front of x for the bracket, then take away its square from the constant. The proof needs two statements. A square is never negative, and so the bracket plus the number is at least that number. Then say whether that number is positive. To show an expression is always negative, take out minus 1 first, complete the square inside, and use the fact that minus a square is never positive. With a number other than 1 in front of x squared, take it out of the x terms first and remember to multiply the correction by it. One more case uses factorising: n squared plus n plus 1 is n times n + 1, plus 1, and one of two consecutive numbers is even. Common slips are a wrong sign in the correction and forgetting to say why a square is never negative.`,
+    },
+    {
+      title: 'Disproof by counter-example',
+      sections: ['s-5-disproof-by-counter-example', 's-check-your-knowledge-counter-examples'],
+      questions: '23-28',
+      can: [6],
+      hook: `Say: every whole number above 5 that ends in 7 is prime. Ask the class to test it with 17, 37 and 47. All work. Ask about 27. (3 times 9, so not prime.) Ask what that one example does to the claim, and how many examples it took. Then ask whether 27 would be any use as an example if the claim were "some numbers ending in 7 are prime".`,
+      notes: `A counter-example must fit the statement and must break it. The working matters: work out the value, then say why it breaks the claim. For prime statements, check carefully that the example is really not prime by finding a factor. Many false statements about numbers fail only for small or special numbers: zero, one, negative numbers, fractions between 0 and 1, and the prime 2, which is the only even prime. Students should realise that a counter-example only disproves, and that the opposite is never true. Common slips are choosing an example that fits the statement, giving a counter-example with no working, and calling a few examples that work a proof.`,
+    },
+    {
+      title: 'Proving angle facts and congruence',
+      sections: ['s-6-proving-angle-facts-and-congruence', 's-check-your-knowledge-angle-facts-and-con'],
+      questions: '29-33',
+      can: [7],
+      hook: `Hand out pairs of triangles drawn on paper, with a few sides and angles marked, and ask which pairs are certainly the same shape and size. Include one pair with three equal angles but different sizes, one with two sides and a non-included angle, and one with two sides and the angle between them. Students should find that equal angles are not enough, and that two sides and a non-included angle can leave room for two different triangles. Then name the four rules: SSS, SAS, ASA and RHS.`,
+      notes: `A geometry proof is a list of facts, each with a reason in brackets. Tell students to mark the diagram as they go. Name the pair of triangles, say which rule shows they are congruent, and then say what follows (corresponding sides or angles are equal). Equal angles on their own give similar triangles, not congruent ones. The reasons in this lesson are alternate angles, co-interior angles, angles on a straight line, angles in a triangle and the base angles of an isosceles triangle. For the parallelogram, use the diagonal to make two triangles. Common slips are naming the wrong rule, leaving out the reason, writing the triangles with vertices in the wrong order, and using the fact to be proved as a step.`,
+    },
+    {
+      title: 'Proving circle theorems',
+      sections: ['s-7-proving-circle-theorems', 's-check-your-knowledge-circle-theorem-proo'],
+      questions: '34-36',
+      can: [8],
+      hook: `Draw a circle with centre O and two points A and B on it. Ask how long OA is compared with OB, and why. Then ask what kind of triangle OAB is, and what that tells you about the two angles at the base. Ask which circle theorems students already know, and which one they think comes from this fact. Say that the whole lesson starts from one idea: two radii are equal.`,
+      notes: `Every circle-theorem proof starts from radii being equal, which makes triangles with two radii as sides isosceles. Ask students to mark equal angles with the same letter and then to find an angle that is the sum of two others, as an exterior angle of a triangle or as two parts of one angle. The proof of the angle at the centre is easiest when the centre is inside the angle, and students should know that other positions are proved in a similar way. For a chord, the perpendicular from the centre splits it in half, shown by RHS. Common slips are leaving out the reason for each step, forgetting to draw the extra radius, and quoting the theorem to be proved as a reason.`,
+    },
+    {
+      title: 'Working backwards from a total, and mixed review',
+      sections: ['s-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it', 's-check-your-knowledge-mixed-review'],
+      questions: '37-39,44-46',
+      can: [2, 4, 6, 9],
+      hook: `Five consecutive integers add to 85: what are they? Let students try it in their heads (85 divided by 5 is the middle one, 17), then show the algebra, 5n + 10 = 85, so n = 15.`,
+      notes: `Call the numbers n, n + 1 and so on, write the total, set it equal to the given number and solve. Then give the number the question asks for (n is the smallest) and check by adding. Slips: answering with n, and using n and n + 1 for consecutive odd numbers, which go up in twos.`,
+    },
+    {
+      title: 'Spot the mistake, exam questions and going further',
+      sections: ['s-spot-the-mistake', 's-exam-style', 's-going-further-higher'],
+      questions: '40-43,50-57',
+      can: [1, 2, 3, 4, 5, 6, 7, 8],
+      hook: `Put four claims on the board and ask which proof method each needs: the sum of three consecutive integers is a multiple of 3; n squared plus 2n plus 5 is always positive; every prime is odd; the diagonal of a rectangle splits it into two congruent triangles. (Letters and factorising; complete the square; a counter-example; congruence with a reason for each step.) Ask students to sort them before they begin any working.`,
+      notes: `In mixed practice, first decide what kind of proof it is: algebra with letters, completing the square, a counter-example, or a geometry proof with reasons. The mistakes on the page are the usual ones: testing cases and calling it a proof, using one letter for two different numbers, expanding a bracket without its middle term, and confusing equal angles with congruent triangles. In exam answers, show every step, give a reason for each geometry fact, and finish with a sentence that says what has been shown. For marks, a method mark is for a correct step even if a later line has a slip, and a conclusion mark needs the sentence in words.`,
+    },
+  ],
+
   'rates-of-change': [
     {
       title: 'Rates of change on a straight-line graph',

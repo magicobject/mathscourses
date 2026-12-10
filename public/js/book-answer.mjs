@@ -400,6 +400,30 @@ function orderedNumbers(text) {
 }
 
 /**
+ * The checking options a question switches on with its data- attributes (`dataset` is the element's dataset):
+ *   data-complete="linear"       "factorise completely": every bracket must be linear
+ *   data-simplified="yes"        a factor taken out only partly, or arithmetic left undone, is not the answer (3(2n+2) for 6(n+1))
+ *   data-form="squared-bracket"  the answer must contain a squared bracket such as (x+1.5)^2, not (x^2+3x)+1
+ * A question that sets none of these is checked exactly as before. An unknown data-form throws, so a typo cannot switch the check off.
+ */
+export function questionOptions(dataset) {
+  const options = {};
+  if (dataset.complete === 'linear') options.complete = 'linear';
+  if (dataset.simplified === 'yes') options.simplified = true;
+  if (dataset.form !== undefined) {
+    if (dataset.form !== 'squared-bracket') throw new Error(`Unknown data-form "${dataset.form}"`);
+    options.form = dataset.form;
+  }
+  return options;
+}
+
+/** True when the text has a squared bracket of one letter and at most one number: (x+1.5)^2, (x-3/2)^2, (x)^2. */
+export function hasSquaredBracket(input) {
+  const text = String(input).toLowerCase().replace(MINUS, '-').replace(/²/g, '^2').replace(/\s+/g, '');
+  return /\([a-z]([+-][\d./]+)?\)\^2(?![a-z\d])/.test(text);
+}
+
+/**
  * True when a typed factorisation has a bracket of degree 2 or more, such as "(x-1)(x^2+3x+2)" or "(x^2-1)(x+2)".
  * Used where a question says "factorise completely" (data-complete="linear"): every bracket must be linear.
  */
@@ -464,6 +488,7 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   if (mode === 'complex') return matchesComplex(input, answers, close); // only a question that says so; never because an answer contains "i"
   if (mode === 'modarg') return matchesModArg(input, answers, options); // only a question that says so; never because an answer contains a comma or "cos"
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
+  if (options.form === 'squared-bracket' && !hasSquaredBracket(input)) return false;
   let typed = String(input).replace(/^(\s*-?)\.(?=\d)/, (_, sign) => `${sign}0.`); // ".985" is 0.985
   if (typed.trim() === '') return false;
   let list = Array.isArray(answers) ? answers : [answers];

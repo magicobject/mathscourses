@@ -71,7 +71,8 @@ export const SPEC_REFS = {
   ],
   "quadratic-equations": [
     "A18",
-    "A4"
+    "A4",
+    "A11"
   ],
   "trigonometry": [
     "G20",
@@ -196,6 +197,13 @@ export const SPEC_REFS = {
     "A16",
     "G10"
   ],
+  "proof": [
+    "A6",
+    "A4",
+    "G5",
+    "G6",
+    "G10"
+  ],
   "rates-of-change": [
     "A14",
     "A15",
@@ -210,6 +218,7 @@ export const SPEC_STATEMENTS = {
   "A3": "Vocabulary of expressions, equations, formulae, identities, terms",
   "A4": "Simplify, expand and factorise algebraic expressions",
   "A5": "Rearrange formulae to change the subject",
+  "A6": "Identities and proof: show that and prove that, using algebra and counter-examples",
   "A8": "Work with coordinates in all four quadrants",
   "A9": "Plot straight-line graphs; y = mx + c; line equations",
   "A10": "Interpret gradients and intercepts of linear functions",
@@ -233,6 +242,7 @@ export const SPEC_STATEMENTS = {
   "G3": "Angle facts, parallel lines, angle sums",
   "G4": "Properties of quadrilaterals, triangles and plane figures",
   "G5": "Triangle congruence criteria",
+  "G6": "Apply the congruence and similarity criteria in geometric proofs",
   "G7": "Congruent and similar shapes, transformations, enlargement",
   "G8": "Combinations of rotations, reflections and translations",
   "G9": "Circle definitions and properties",

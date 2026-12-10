@@ -41,6 +41,7 @@ export const BOOK_TOPICS: BookPage[] = [
   { path: '/courses/gcse/sine-cosine-rules.html', titleContains: 'Sine and cosine rules', heading: /^Sine\ and\ cosine\ rules$/ },
   { path: '/courses/gcse/three-d-pythagoras-trig.html', titleContains: '3D Pythagoras and trigonometry', heading: /^3D Pythagoras and trigonometry$/ },
   { path: '/courses/gcse/circle-equation.html', titleContains: 'The equation of a circle and its tangent', heading: /^The equation of a circle and its tangent$/ },
+  { path: '/courses/gcse/proof.html', titleContains: 'Proof', heading: /^Proof$/ },
   { path: '/courses/gcse/rates-of-change.html', titleContains: 'Rates of change and the area under a graph', heading: /^Rates of change and the area under a graph$/ },
   { path: '/courses/gcse/iteration.html', titleContains: 'Iteration', heading: /^Iteration$/ },
   { path: '/courses/gcse/functions-graphs.html', titleContains: 'Functions and graphs', heading: /^Functions\ and\ graphs$/ },
@@ -78,13 +79,13 @@ const PILOT_LESSON_COUNTS: Record<string, number> = {
   pythagoras: 5, fractions: 6, sequences: 5,
   'place-value': 4, 'four-operations': 5, 'negative-numbers': 5, 'order-of-operations': 5, 'factors-multiples': 5,
   'squares-roots': 6, percentages: 7, indices: 8, surds: 6, bounds: 5,
-  'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 9,
+  'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 10,
   'coordinates-graphs': 6,
   inequalities: 8, 'algebraic-fractions': 6, iteration: 5, 'functions-graphs': 5,
   ratio: 7, 'percentage-change': 5, 'direct-inverse-proportion': 7, 'compound-measures': 13,
   'shapes-angles': 9, 'area-perimeter': 9, circles: 8, similarity: 8, trigonometry: 11,
   transformations: 12, vectors: 10, 'constructions-loci': 10, bearings: 9, 'sine-cosine-rules': 10, solids: 11, 'circle-theorems': 12,
-  'probability-basics': 19, averages: 17, 'histograms-cumulative-frequency': 11, 'conditional-probability': 9, 'three-d-pythagoras-trig': 5, 'circle-equation': 5, 'rates-of-change': 5,
+  'probability-basics': 19, averages: 17, 'histograms-cumulative-frequency': 11, 'conditional-probability': 9, 'three-d-pythagoras-trig': 5, 'circle-equation': 5, proof: 9, 'rates-of-change': 5,
 };
 const PILOT_TOPIC_NAMES: Record<string, string> = {
   pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences',
@@ -97,7 +98,7 @@ const PILOT_TOPIC_NAMES: Record<string, string> = {
   ratio: 'Ratio', 'percentage-change': 'Repeated percentage change', 'direct-inverse-proportion': 'Direct and inverse proportion', 'compound-measures': 'Speed, density and other compound measures',
   'shapes-angles': 'Shapes and angles', 'area-perimeter': 'Area and perimeter', circles: 'Circles', similarity: 'Similar shapes', trigonometry: 'Trigonometry',
   transformations: 'Transformations', vectors: 'Vectors', 'constructions-loci': 'Constructions and loci', bearings: 'Bearings', 'sine-cosine-rules': 'Sine and cosine rules', solids: '3D solids: pyramids, cones and spheres', 'circle-theorems': 'Circle theorems',
-  'probability-basics': 'Probability', averages: 'Averages and spread', 'histograms-cumulative-frequency': 'Histograms, cumulative frequency and box plots', 'conditional-probability': 'Conditional probability', 'three-d-pythagoras-trig': '3D Pythagoras and trigonometry', 'circle-equation': 'The equation of a circle and its tangent', 'rates-of-change': 'Rates of change and the area under a graph',
+  'probability-basics': 'Probability', averages: 'Averages and spread', 'histograms-cumulative-frequency': 'Histograms, cumulative frequency and box plots', 'conditional-probability': 'Conditional probability', 'three-d-pythagoras-trig': '3D Pythagoras and trigonometry', 'circle-equation': 'The equation of a circle and its tangent', proof: 'Proof', 'rates-of-change': 'Rates of change and the area under a graph',
 };
 export const LESSON_PAGES: BookPage[] = [
   { path: '/courses/gcse/lessons/', titleContains: 'Lesson plans', heading: /^Lesson plans$/ },
