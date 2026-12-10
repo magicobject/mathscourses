@@ -457,7 +457,9 @@ export function enhanceQuestion(q, index) {
       symbols.append(b);
     }
     input.addEventListener('focus', () => {
-      if (window.matchMedia('(max-width: 640px)').matches) setTimeout(() => input.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+      if (isRestoringFocusAfterCalculator || !window.matchMedia('(max-width: 640px)').matches) return;
+      // Not once the calculator sheet is open: centring the box would slide it back under the sheet.
+      setTimeout(() => { if (!isCalculatorSheetOpen()) input.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 250);
     });
     const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to question ${index + 1}` });
     const check = el('button', { type: 'submit', class: 'btn-check', text: 'Check' });
@@ -929,15 +931,45 @@ function addPageCalculator({ root, toggle, panel }, toc) {
   }
   // The question being worked on: the one last focused, else the one nearest the top of the screen.
   let current = null;
-  document.addEventListener('focusin', (e) => { current = e.target.closest?.('.q') ?? current; });
+  // The answer box the student was typing into when they opened the calculator (the last one focused).
+  let answerBoxInUse = null;
+  document.addEventListener('focusin', (e) => {
+    current = e.target.closest?.('.q') ?? current;
+    if (e.target.matches?.(ANSWER_BOX)) answerBoxInUse = e.target;
+  });
   const questionInUse = () => current ?? [...document.querySelectorAll('main .q')].find((q) => q.getBoundingClientRect().bottom > 80);
   new MutationObserver(() => {
     const open = !panel.hidden;
+    const isPhone = window.matchMedia('(max-width: 640px)').matches;
     // On a phone the open keypad is a sheet over the bottom of the screen: let the page scroll clear of it.
-    document.body.style.paddingBottom = open && window.matchMedia('(max-width: 640px)').matches ? `${panel.offsetHeight}px` : '';
+    document.body.style.paddingBottom = open && isPhone ? `${panel.offsetHeight}px` : '';
+    if (!open) {
+      // Closing the sheet on a phone takes the student back to the box they were typing into.
+      if (isPhone && answerBoxInUse) {
+        isRestoringFocusAfterCalculator = true;
+        answerBoxInUse.focus({ preventScroll: true });
+        isRestoringFocusAfterCalculator = false;
+      }
+      return;
+    }
     // Where the keypad would cover the work, bring the question to the top of the screen, above the keypad.
-    if (open && window.matchMedia('(max-width: 1099px)').matches) questionInUse()?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (window.matchMedia('(max-width: 1099px)').matches) questionInUse()?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (isPhone) keepAnswerBoxAboveSheet(answerBoxInUse ?? questionInUse()?.querySelector(ANSWER_BOX), panel);
   }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+}
+
+// Typed answer boxes: the places a student types an answer, which the calculator sheet must never cover.
+const ANSWER_BOX = '.q-input, .mx-cell';
+// True for the moment the page puts focus back in an answer box after the calculator closes (no re-centring then).
+let isRestoringFocusAfterCalculator = false;
+const isCalculatorSheetOpen = () => document.querySelector('.calc-floating:not([hidden])') !== null;
+const SHEET_GAP_PX = 12; // clear space between the answer box and the top of the sheet
+
+/** Scroll the page (at once, never smoothly) so the answer box sits fully on screen just above the calculator sheet. */
+function keepAnswerBoxAboveSheet(answerBox, sheet) {
+  if (!answerBox || answerBox.offsetParent === null) return;
+  const overlapPx = answerBox.getBoundingClientRect().bottom + SHEET_GAP_PX - sheet.getBoundingClientRect().top;
+  if (overlapPx > 0) window.scrollBy({ top: overlapPx, behavior: 'instant' });
 }
 
 // A short bar for students who already know the basics: jump to the hard parts, or fold away the recaps and check sets.
