@@ -26,6 +26,7 @@ export const EXTENSIONS = {
     next: {
       trigonometry: 'the same right-angled triangles, with the angles brought in.',
       solids: 'the slant height of a cone comes from a right-angled triangle inside it.',
+      'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },
@@ -503,6 +504,7 @@ export const EXTENSIONS = {
     next: {
       bearings: 'a bearing is an angle, and right-angled triangles turn it into distances east and north.',
       'sine-cosine-rules': 'the same ideas, extended to triangles that have no right angle.',
+      'three-d-pythagoras-trig': 'right-angled triangles hidden inside cuboids, wedges and pyramids, and masts on level ground.',
     },
     also: [
       { id: 'surds', why: 'exact values such as sin 60&deg; = &radic;3 &divide; 2 contain surds.' },
@@ -662,7 +664,9 @@ export const EXTENSIONS = {
     deeper: `<p>The {term:sine-rule|sine rule} hides a circle. Draw the circle through all three corners of any triangle. Then a &divide; sin A, b &divide; sin B and c &divide; sin C all equal the diameter of that circle. For example, if a side of 10 cm is opposite an angle of 30&deg;, the diameter is 10 &divide; sin 30&deg; = 20 cm.</p>
 <p>The {term:cosine-rule|cosine rule} is Pythagoras with a correction. In c&sup2; = a&sup2; + b&sup2; &minus; 2ab cos C, the last term vanishes when C = 90&deg;, because cos 90&deg; = 0, and you are back to a&sup2; + b&sup2;. If C is obtuse, cos C is negative, so c&sup2; is bigger than a&sup2; + b&sup2;. If C is acute, c&sup2; is smaller. So the rule tells you what kind of angle a triangle has before you find it.</p>
 <p>Surveyors use both rules together. Measure one baseline carefully, then measure angles to a far-off point from each end. The rules give every other length without walking there. This method is called triangulation.</p>`,
-    next: {},
+    next: {
+      'three-d-pythagoras-trig': 'the cosine rule and the area formula are used on triangles inside cuboids and pyramids.',
+    },
     also: [],
     alevel: [
       { id: 'trig-triangles', why: 'the rules again, with the area formula &frac12;ab sin C, and proofs of why they work.' },
@@ -683,7 +687,9 @@ export const EXTENSIONS = {
     deeper: `<p>A cone holds exactly one third of the volume of the cylinder with the same base and height. A pyramid holds one third of the prism with the same base and height. Why one third? A proof needs the idea of adding up very many thin slices, which is what calculus does at A level.</p>
 <p>The sphere formulas are V = 4/3 &pi;r&sup3; and surface area 4&pi;r&sup2;. The surface area is exactly four times the area of the sphere's biggest flat circle. Archimedes, an ancient Greek mathematician, is traditionally credited with first working out how a sphere compares with the cylinder that fits snugly around it. His result is the puzzle below.</p>
 <p>Scaling is the big idea. Make a solid k times longer in every direction and its lengths grow by k, its areas by k&sup2; and its volumes by k&sup3;. That is why a mouse and an elephant cannot be scaled copies of each other: the elephant's weight grows faster than the strength of its bones.</p>`,
-    next: {},
+    next: {
+      'three-d-pythagoras-trig': 'harder problems with the same right-angled triangles inside pyramids, wedges and cuboids.',
+    },
     also: [],
     alevel: [
       { id: 'definite-integrals', why: 'integration adds up thin slices, which is how the volume formulae are proved.' },
@@ -826,6 +832,26 @@ export const EXTENSIONS = {
     puzzle: {
       q: 'A histogram has three bars. For 0 &lt; x &le; 10 the frequency density is 2. For 10 &lt; x &le; 30 the frequency density is 1.5. For 30 &lt; x &le; 60 the frequency density is 0.5. Find the total frequency, and estimate how many values are 20 or less.',
       a: 'Frequency = frequency density &times; class width. The three classes have 2 &times; 10 = 20, 1.5 &times; 20 = 30 and 0.5 &times; 30 = 15 values, so the total is 65. For the number 20 or less, take all 20 from the first class, plus half of the second class, because 10 to 20 is half of its width: 1.5 &times; 10 = 15. The estimate is 20 + 15 = 35.',
+    },
+  },
+
+  'three-d-pythagoras-trig': {
+    deeper: `<p>Every question on this page is a flat triangle in disguise. At A level you will give each corner coordinates instead. If A is (0, 0, 0) and G is (12, 4, 3), the length AG is &radic;(12&sup2; + 4&sup2; + 3&sup2;) = &radic;169 = 13, with no triangle drawn at all. This is Pythagoras in three dimensions as a distance formula.</p>
+<p>The angle between two lines also gets a formula. It comes from the scalar product of two vectors, and it replaces the cosine rule you used for triangle ACF.</p>
+<p>The slope angle of a wedge is really the angle between two planes. At GCSE you find it along the line of steepest slope, which is at right angles to the place where the two planes meet.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'vectors-3d', why: 'points, lines and angles in 3D space, found with coordinates instead of drawn triangles.' },
+    ],
+    subjects: [
+      { subject: 'Building', note: 'The pitch of a roof is the angle between a sloping face and the horizontal, found from the height and the half-span.' },
+      { subject: 'Surveying', note: 'The height of a tower or a hill can be found from angles of elevation measured at two points on the ground, without climbing it.' },
+      { subject: 'Computing', note: 'Games and design software store every corner of a model as three coordinates and use the three-dimensional distance formula for lengths.' },
+    ],
+    puzzle: {
+      q: 'A cube has sides of 1 m. How much longer is its longest straight line (a space diagonal) than the longest straight line on one face? Give your answer in metres, to 2 decimal places.',
+      a: 'A face diagonal is &radic;(1&sup2; + 1&sup2;) = &radic;2 = 1.414&hellip; m. The space diagonal is &radic;(1&sup2; + 1&sup2; + 1&sup2;) = &radic;3 = 1.732&hellip; m. The difference is 1.732&hellip; &minus; 1.414&hellip; = 0.318&hellip;, which is about 0.32 m.',
     },
   },
 
