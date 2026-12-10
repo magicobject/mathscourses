@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseFigure, textBox, boxTouchesSegment, crossingsOfLabel } from './support/figure-label-boxes.mjs';
+import { parseFigure, textBox, boxTouchesSegment, crossingsOfLabel, clutterAroundLabel, distanceToNearestDot } from './support/figure-label-boxes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(root, 'src/pages/courses/gcse/rates-of-change.html'), 'utf8');
@@ -84,4 +84,45 @@ test('a figure with a right-angle marker says "right angle" in its description, 
 test('a figure whose description names a question mark draws it', () => {
   const unknownFigures = figures.filter((figure) => /question mark/.test(figure.description));
   for (const figure of unknownFigures) assert.ok(figure.texts.some((label) => /\?/.test(label.text)), `${figure.id} names a ? but does not draw it`);
+});
+
+// ---- review fixes: labels clear of axes, tick labels and each other; close to their points; the flip figure keeps its secret ----
+
+test('no label sits on an axis, on a tick label (the column of numbers beside an axis) or on another label', () => {
+  const clutter = [];
+  for (const figure of figures) for (const label of figure.texts) { const found = clutterAroundLabel(figure, label); if (found.length > 0) clutter.push(`${figure.id} "${label.text}" touches ${found.join(' and ')}`); }
+  assert.deepEqual(clutter, []);
+});
+
+test('the label clutter check finds a label on the axis, on a tick label and on a neighbour, and leaves tick labels alone', () => {
+  const axisFigure = parseFigure('<svg><line x1="46" y1="184" x2="46" y2="24" stroke="#0f2440" stroke-width="1.6"/><text x="40" y="100" text-anchor="start" style="font-size:15px">36</text><text x="39" y="100" text-anchor="end" style="font-size:14px">40</text><text x="50" y="104" text-anchor="start" style="font-size:15px">35</text></svg>');
+  const [first, tick] = axisFigure.texts;
+  const found = clutterAroundLabel(axisFigure, first);
+  assert.ok(found.includes('an axis'));
+  assert.ok(found.some((item) => item.startsWith('the tick label')));
+  assert.ok(found.some((item) => item.startsWith('the label')));
+  assert.ok(found.includes('the column of tick numbers left of the vertical axis'));
+  assert.deepEqual(clutterAroundLabel(axisFigure, tick), []);
+});
+
+// A coordinate label that cannot be closer, and why. Everything else is within 36px of its point (a label is about 55px wide).
+const FAR_LABELS_ALLOWED = new Map([['ra46 (8, 4)', 'the point is in the bottom-right corner of the plot, where the time axis and the edge of the picture leave no clear space nearer']]);
+test('a coordinate label is close to the point it names (within 36px of its dot)', () => {
+  const far = [];
+  for (const figure of figures) for (const label of figure.texts) if (/^\(-?[\d.]+, -?[\d.]+\)$/.test(label.text) && figure.dots.length > 0) {
+    const distance = distanceToNearestDot(figure, label);
+    if (distance > 36 && !FAR_LABELS_ALLOWED.has(`${figure.id} ${label.text}`)) far.push(`${figure.id} ${label.text} is ${distance.toFixed(0)}px from its point`);
+  }
+  assert.deepEqual(far, []);
+  for (const [key, reason] of FAR_LABELS_ALLOWED) { assert.ok(reason.length >= 20); const [id, text] = [key.slice(0, key.indexOf(' ')), key.slice(key.indexOf(' ') + 1)]; const figure = figures.find((candidate) => candidate.id === id); assert.ok(distanceToNearestDot(figure, figure.texts.find((label) => label.text === text)) > 36, `${key} is no longer far: remove it from the list`); }
+});
+
+test('the flip figure with a missing point does not draw it: no dot or curve at t = 5, so its height cannot be read off', () => {
+  const figure = figures.find((candidate) => candidate.id === 'ff-rates-of-change-3');
+  assert.ok(figure.texts.some((text) => text.text === '(5, ?)'), 'the (5, ?) label is drawn');
+  assert.equal(figure.dots.length, 1, 'only the known point has a dot');
+  const guideX = 46 + (254 * 5) / 6;
+  assert.ok(figure.curves.every((piece) => Math.max(piece.x1, piece.x2) < guideX - 20), 'the curve stops well short of t = 5');
+  assert.ok(figure.otherLines.some((line) => Math.abs(line.x1 - guideX) < 1 && Math.abs(line.x2 - guideX) < 1), 'a dashed guide marks t = 5');
+  assert.equal(figure.tangents.length, 0, 'no chord is drawn to the missing point');
 });

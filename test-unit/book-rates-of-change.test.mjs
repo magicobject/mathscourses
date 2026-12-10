@@ -83,7 +83,7 @@ const KEYS = [
   ['The graph shows a cycle ride', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b) * 60; }, 0],
   ['water runs into the bath between 2 and 6 minutes', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['At 1 pm a phone battery is at 90%', () => (45 - 90) / (4 - 1), 0],
-  ['after a plug is pulled out. Find the average rate of change of the volume between t = 2 and t = 6', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
+  ['after a pump that speeds up is switched on to empty it. Find the average rate of change of the volume between t = 2 and t = 6', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['average rate of change of the savings between t = 0 and t = 4', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['Find the average rate of change of its temperature between 0 and 10 minutes', () => (48 - 80) / (10 - 0), 1],
   ['Find the average speed between t = 3 and t = 5', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
@@ -136,7 +136,7 @@ for (const [needle, expected, places] of KEYS) {
     const exact = expected(question);
     const keyValue = numberOf(first);
     assert.equal(keyValue, roundHalfUp(exact, places), `${resolvedNeedle}: key ${first}, recomputed ${exact}`);
-    assert.ok(acceptedAnswers(question).every((answer) => Math.abs(numberOf(answer) - keyValue) < 10 ** -Math.max(places, 2) * 1.01 || Math.abs(numberOf(answer) - keyValue) < 1e-9), 'every accepted spelling is the same number');
+    assert.ok(acceptedAnswers(question).every((answer) => Math.abs(numberOf(answer.replace(/(?<=\d)[^\d./].*$/, '')) - keyValue) < 10 ** -Math.max(places, 2) * 1.01 || Math.abs(numberOf(answer.replace(/(?<=\d)[^\d./].*$/, '')) - keyValue) < 1e-9), 'every accepted spelling is the same number');
     assert.ok(!wrongValues(question).some((value) => Math.abs(numberOf(value) - keyValue) < 1e-9), 'no wrong-answer message is really the right answer');
   });
 }
@@ -509,4 +509,72 @@ test('the figure colours clear WCAG AA, and only checked colours are used', () =
   assert.ok(contrast('#0f2440', '#fbe3ee') >= 4.5, 'table header text');
   const coloursUsed = new Set([...html.matchAll(/(?:fill|stroke)="(#[0-9a-fA-F]{6})"/g)].map((match) => match[1].toLowerCase()));
   assert.deepEqual([...coloursUsed].filter((colour) => !['#0f2440', '#ad1f5c', '#cfe0f6', '#ffffff'].includes(colour)), [], 'only colours that have been checked');
+});
+
+// ---------- review fixes: typed units, percentages, the change-only slip, wording and the draining tank ----------
+const modeOf = (question) => /data-mode="(\w+)"/.exec(question.attributes)?.[1] ?? 'value';
+const valueQuestions = questions.filter((question) => /data-answers="/.test(question.attributes) && !/data-type="(?:mc|show)"/.test(question.attributes));
+const typedIsAccepted = (question, typed) => matches(typed, acceptedAnswers(question), modeOf(question), plain(stemOf(question)));
+
+test('the page tells students to type just the number, before the first question, because the answer matcher does not take every spelling of a unit', () => {
+  const boxStart = html.indexOf('Type just the number');
+  assert.ok(boxStart > 0, 'the box says "Type just the number"');
+  assert.ok(boxStart < html.indexOf('<div class="q"'), 'the box comes before the first question');
+  assert.doesNotMatch(html, /Always write the units with a rate/, 'the old advice to type units is gone');
+});
+test('every value question whose stem names a unit is covered: the page says to type only the number, or data-answers accepts the unit form', () => {
+  const unitInStem = /\bin (?:litres|metres|pounds|kWh|km|m\/s|km\/h|percentage points|&deg;C|seconds|minutes|hours|[a-z]+ per [a-z]+)|\d (?:m\/s|km\/h|kWh|litres|km)\b/;
+  const boxSaysNumberOnly = html.includes('Type just the number');
+  const uncovered = valueQuestions.filter((question) => unitInStem.test(stemOf(question)) && !boxSaysNumberOnly && !acceptedAnswers(question).some((answer) => /[a-z]/i.test(answer)));
+  assert.deepEqual(uncovered.map((question) => plain(stemOf(question)).slice(0, 60)), []);
+  assert.ok(valueQuestions.filter((question) => unitInStem.test(stemOf(question))).length >= 15, 'the rule has questions to apply to');
+});
+
+test('the battery question accepts the unit written out in full', () => {
+  const battery = findQuestion('At 1 pm a phone battery is at 90%');
+  for (const typed of ['-15', '-15 percentage points per hour']) assert.ok(typedIsAccepted(battery, typed), typed);
+  assert.ok(!typedIsAccepted(battery, '15 percentage points per hour'));
+});
+
+const PERCENT_NOT_EXPECTED = new Map([['At 1 pm a phone battery is at 90%', 'the answer is a rate in percentage points per hour, so a typed % would be the wrong unit']]);
+test('where a stem asks for a percentage, typing the number with % is accepted (the battery question is the only exception, with its reason)', () => {
+  const asking = valueQuestions.filter((question) => /percentage/.test(plain(stemOf(question))));
+  assert.ok(asking.length >= 2, 'the page has percentage questions');
+  for (const question of asking) {
+    const stemText = plain(stemOf(question));
+    const exception = [...PERCENT_NOT_EXPECTED.keys()].find((needle) => stemText.includes(needle));
+    const [key] = acceptedAnswers(question);
+    if (exception) { assert.ok(PERCENT_NOT_EXPECTED.get(exception).length >= 20); continue; }
+    assert.ok(typedIsAccepted(question, `${key}%`), `${stemText.slice(0, 60)}: ${key}% is accepted`);
+  }
+  const stretch = findQuestion('Find the percentage error of the estimate');
+  assert.deepEqual(acceptedAnswers(stretch), ['3.1', '3.1%']);
+});
+
+test('every question that asks for an average rate between two times has a "change only" wrong-answer message that names the slip', () => {
+  // a change of 1 unit of time makes the change-only answer equal the rate, so that slip cannot be told apart there
+  const NO_DISTINCT_CHANGE_ONLY_SLIP = new Map([['average speed between t = 0 and t = 1', 'the interval is 1 second long, so the change in height and the rate are the same number']]);
+  const asking = valueQuestions.filter((question) => /Find (?:the |its )?average (?:rate of change|speed between)/.test(plain(stemOf(question))) && !/t = 3 \+ h/.test(plain(stemOf(question))) && ![...NO_DISTINCT_CHANGE_ONLY_SLIP.keys()].some((needle) => plain(stemOf(question)).includes(needle)));
+  assert.ok(asking.length >= 8, `${asking.length} questions`);
+  const missing = asking.filter((question) => !wrongEntries(question).some(({ message }) => /the change in [a-z ]+ only/.test(message)));
+  assert.deepEqual(missing.map((question) => plain(stemOf(question)).slice(0, 70)), []);
+  const tea = findQuestion('A cup of tea cools');
+  assert.ok(wrongValues(tea).includes('-32'));
+  assert.equal(48 - 80, -32);
+});
+
+test('the "end value" slip says what was divided: the end distance (or savings) by the end time', () => {
+  assert.ok(!/the end value/.test(html), 'no message calls an end quantity divided by the end time "the end value"');
+  const speed = findQuestion('Find the average speed between t = 3 and t = 5');
+  const endSlip = wrongEntries(speed).find(({ message }) => /end/.test(message));
+  assert.deepEqual(endSlip.values, ['5']);
+  assert.match(endSlip.message, /That is 25 &divide; 5, the end distance divided by the end time/);
+  assert.equal(25 / 5, 5);
+});
+
+test('a tank whose volume curve falls faster and faster is emptied by a pump that speeds up, not by a plug (a plug slows as the tank empties)', () => {
+  assert.doesNotMatch(html, /plug/i);
+  const tankQuestions = questions.filter((question) => /\bV litres of water in a tank\b/.test(plain(stemOf(question))));
+  assert.equal(tankQuestions.length, 3);
+  for (const stem of tankQuestions.map((question) => plain(stemOf(question)))) { assert.match(stem, /pump that speeds up/); assert.match(stem, /empty/); }
 });
