@@ -42,7 +42,8 @@ export function loadShell(root) {
 export function renderShell({ shell, nav, merged, content, isBook, searchBox = '' }) {
   const { pageTemplate, headerTemplate, footerTemplate, feedbackTemplate, buildId } = shell;
   const base = merged.base ?? '';
-  const cta = merged.cta ?? { href: 'courses/', text: 'See the courses' };
+  // cta: false leaves the gold header button off (KS3 unit pages, where it competed with "Start the unit").
+  const cta = merged.cta === false ? null : (merged.cta ?? { href: 'courses/', text: 'See the courses' });
 
   const renderNavItems = (activeHref) => nav.map(({ href, label }) => {
     const current = href === activeHref ? ' aria-current="page"' : '';
@@ -59,8 +60,7 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
     );
   const header = headerTemplate
     .replace('{{NAV_ITEMS}}', () => renderNavItems(merged.active))
-    .replace('{{CTA_HREF}}', () => withBase(cta.href, base))
-    .replace('{{CTA_TEXT}}', () => cta.text)
+    .replace('{{CTA}}', () => (cta ? `<a class="header-cta" href="${withBase(cta.href, base)}">${cta.text}</a>` : ''))
     .replace('{{SEARCH}}', () => searchBox);
 
   let extraHead = '';
