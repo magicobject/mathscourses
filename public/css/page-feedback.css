@@ -58,6 +58,13 @@
 .page-feedback[hidden] { display: none; }
 .page-feedback p { color: inherit; margin: 0 0 .6em; }
 .pf-wrap { max-width: 800px; margin: 0 auto; }
+/* KS3 unit pages, 801px and up: the page body is left-aligned in a 72rem column with 1rem + 24px sides (ks3.css), so the feedback
+   block starts at the same left edge instead of sitting in a centred 800px column. Other courses keep the centred column. */
+@media (min-width: 801px) {
+  body:has(main.ks3[data-book-page="topic"]) .page-feedback { padding-left: 0; padding-right: 0; }
+  body:has(main.ks3[data-book-page="topic"]) .pf-wrap { box-sizing: border-box; max-width: 72rem; padding-left: calc(1rem + 24px); padding-right: calc(1rem + 24px); }
+  body:has(main.ks3[data-book-page="topic"]) .pf-wrap > * { max-width: 800px; }
+}
 
 .pf-question { font-weight: 700; font-size: 1.1rem; }
 .pf-faces { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
