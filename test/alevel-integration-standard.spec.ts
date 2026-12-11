@@ -1321,6 +1321,9 @@ test('at 320px every figure label is at least 12px tall and 4px (2px on screen) 
 });
 
 test('the wording the reviews asked for is on the page', () => {
+  // the angle in the double-angle forms is theta: A is the multiplier A of the earlier lessons
+  expect(SOURCE).not.toMatch(/sin\^2\(A\)|cos\^2\(A\)|cos\(2A\)/);
+  expect(SOURCE).toContain('{m:sin^2(theta)=frac(1-cos(2theta), 2)}');
   // each rule sentence carries its condition
   expect(SOURCE).toContain('on any interval where {m:x != 0}');
   expect(SOURCE).toContain('on an interval where {m:a x+b != 0}');

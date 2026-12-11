@@ -593,6 +593,12 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(undefinedAt((x) => 1 / (x - 4))).toEqual([4]);
   // a polynomial of degree n has at most n roots (each root is a factor): no sample has more sign changes than its degree
   expect(text).toContain('A cubic has at most 3 roots.');
+  // only a continuous function of a continuous function is sure to be continuous (a step function of x is not), on the page and in the glossary
+  const glossarySource = readFileSync(join(ROOT, 'src', 'book', 'alevel', 'glossary', 'numerical.mjs'), 'utf8');
+  for (const source of [SOURCE, glossarySource]) {
+    expect(source).toContain('a continuous function of a continuous function, such as {m:e^(-x)}');
+    expect(source).not.toMatch(/and (so is )?a function of a continuous function/);
+  }
   expect(text).toContain('In the same way a polynomial of degree n has at most n roots.');
   const polys: [number, (x: number) => number][] = [[1, (x) => 3 * x - 5], [2, q43], [3, cubTable], [4, (x) => (x - 1) * (x - 2) * (x - 3) * (x - 4)], [4, quartic]];
   for (const [n, p] of polys) expect(signChanges(Array.from({ length: 6001 }, (_, i) => p(-30 + i * 0.01))) <= n).toBe(true);

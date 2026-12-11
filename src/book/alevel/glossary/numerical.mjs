@@ -18,7 +18,7 @@ export const TERMS = [
     example: [
       '{m:f(x)=x^2-3} is continuous for every x. {m:f(x)=sin(x)} and {m:f(x)=e^x} are continuous too.',
       '{m:f(x)=frac(1, x)} is not continuous on an interval that includes {m:x=0}. It has a break there.',
-      'Sums, differences and products of continuous functions are continuous. So is a fraction of them where the denominator is not 0, and a function of a continuous function. So {m:e^x-4x} is continuous for every x.',
+      'Sums, differences and products of continuous functions are continuous. So is a fraction of them where the denominator is not 0, and a continuous function of a continuous function, such as {m:e^(-x)}. So {m:e^x-4x} is continuous for every x.',
     ],
     watch: 'A function can be continuous on one interval and not on another. For example {m:frac(1, x)} is continuous on {m:1<=x<=2}. Always say on which interval.',
     flip: 'A break in the graph is called a {term:discontinuity}.',
