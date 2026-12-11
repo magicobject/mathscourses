@@ -190,7 +190,7 @@ const CHECKS: Check[] = [
   // ----- 5. modelling -----
   val('500 is invested at 6% compound interest', s(round(500 * 1.06 ** 4, 2)), [{ value: s(500 + 4 * 0.06 * 500), says: /added 6% of the original/ }]),
   val('population of 2000 falls by 5% each year', s(Math.round(term(2000, 0.95, 7))), [{ value: s(2000 - 6 * 0.05 * 2000), says: /took 5% of the original 2000 off each year/ }, { value: s(Math.round(term(2000, 1.05, 7))), says: /multiplier 1\.05/ }]),
-  val('television costs', s(firstN((n) => 300 * 0.9 ** n < 100)), [{ value: s(firstN((n) => 300 * 0.9 ** n < 100) - 1), says: /104\.60/ }]),
+  val('television costs', s(firstN((n) => 300 * 0.9 ** n < 100)), [{ value: s(firstN((n) => 300 * 0.9 ** n < 100) - 1), says: /104\.60/ }, { value: s(firstN((n) => 300 * 0.9 ** n < 100) + 1), says: /counted the price when new as year 1/ }]),
   val('1000 is paid into an account at the start of each year', s(round(sumTo(1040, 1.04, 5), 2)), [{ value: s(round(sumTo(1000, 1.04, 5), 2)), says: /used a=1000.*last payment earns one year of interest.*a=1040/ }]),
   val('A ball is dropped from a height of 4 m', s(4 + 2 * sumInfinity(3, 0.75)), [{ value: s(2 * sumInfinity(3, 0.75)), says: /left out the first fall/ }, { value: s(sumInfinity(4, 0.75)), says: /added each height once/ }]),
   // ----- flip it -----

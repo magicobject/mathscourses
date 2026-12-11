@@ -278,7 +278,7 @@
       <p><b>Key idea:</b> to find every solution of {m:sin(x)=k}, {m:cos(x)=k} or {m:tan(x)=k} in an interval:</p>
       <ol class="steps">
         <li>Find the calculator value {m:alpha}. For sine and cosine, k must be between {m:-1} and 1 (including both). If it is not, there are no solutions.</li>
-        <li>Find the second angle by symmetry. For {m:sin(x)=k} it is {m:180deg-alpha}. For {m:cos(x)=k} it is {m:-alpha}. For {m:tan(x)=k} there is no second angle in the same period: the next solution is {m:alpha+180deg}.</li>
+        <li>Find the second angle by symmetry. For {m:sin(x)=k} it is {m:180deg-alpha}. For {m:cos(x)=k} it is {m:-alpha}. Adding 360&deg; to it gives {m:360deg-alpha}, the pair you met in Trigonometric graphs and exact values. Use {m:-alpha} when the interval has negative angles, and {m:360deg-alpha} when it starts at 0&deg;. For {m:tan(x)=k} there is no second angle in the same period: the next solution is {m:alpha+180deg}.</li>
         <li>Add or subtract 360&deg; to each angle, as many times as you need (180&deg; for tangent). Stop when the angles leave the interval.</li>
         <li>Keep only the angles inside the interval. Include an end point if the interval does. Check how many you expect from the graph.</li>
       </ol>
@@ -394,13 +394,13 @@
     <p>Sometimes the angle inside the sine is not {m:x} but {m:2x}, {m:3x} or {m:frac(x,2)}. The graph of {m:y=sin(2x)} goes through two cycles while {m:y=sin(x)} goes through one, so the line cuts it more often. You must work out the longer interval first.</p>
     <figure class="figure-lg">{fig:trig-identities-sin-2x}<figcaption>Look at the four marked points. The wave {m:y=sin(2x)} has two cycles between 0&deg; and 360&deg;. The dashed line {m:y=0.5} cuts each cycle twice, at 15&deg;, 75&deg;, 195&deg; and 255&deg;.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> to solve an equation in {m:kx}, where k is a positive number, for {m:a<=x<=b}:</p>
+      <p><b>Key idea:</b> to solve an equation in {m:mx}, where m is a positive number, for {m:a<=x<=b}:</p>
       <ol class="steps">
-        <li>Write the interval for {m:kx}. Multiply every part by k: {m:ka<=kx<=kb}.</li>
-        <li>Treat {m:kx} as one unknown. Find every solution for {m:kx} in the new interval, as in lesson 3.</li>
-        <li>Divide each solution by k to get x.</li>
+        <li>Write the interval for {m:mx}. Multiply every part by m: {m:ma<=mx<=mb}.</li>
+        <li>Treat {m:mx} as one unknown. Find every solution for {m:mx} in the new interval, as in lesson 3.</li>
+        <li>Divide each solution by m to get x.</li>
       </ol>
-      <p>The new interval is k times as long, so there are about k times as many solutions.</p>
+      <p>The new interval is m times as long, so there are about m times as many solutions.</p>
     </div>
     <div class="worked">
       <h3>Worked example: doubling the angle</h3>
@@ -505,7 +505,7 @@
   <div class="wrap narrow">
     <h2>5. A shifted angle</h2>
     <p>Sometimes the angle inside the sine or cosine is {m:x+20deg} or {m:x-30deg}. The graph is the wave moved sideways. Again the calculator value belongs to the angle inside the bracket, not to x. So you work out the interval for the bracket first.</p>
-    <figure class="figure-lg">{fig:trig-identities-cos-shift}<figcaption>Look at the two marked points. The wave {m:y=cos(x+20deg)} is the cosine wave moved 20&deg; to the left. The dashed line {m:y=0.5} cuts it at 40&deg; and 280&deg;.</figcaption></figure>
+    <figure class="figure-lg">{fig:trig-identities-cos-shift}<figcaption>Look at the two marked points. The wave {m:y=cos(x+20deg)} is the cosine wave moved 20&deg; to the left. The bracket is 20&deg; ahead of x, so the wave reaches each height 20&deg; sooner: cosine is 0.5 at 60&deg;, and this wave is 0.5 at {m:x=40deg}. The dashed line {m:y=0.5} cuts it at 40&deg; and 280&deg;.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> to solve an equation in {m:x+c}, where c is any number, for {m:a<=x<=b}:</p>
       <ol class="steps">
@@ -620,7 +620,7 @@
     <div class="key">
       <p><b>Key idea:</b> two ways to handle an equation with sine and cosine.</p>
       <ul class="tick">
-        <li>For an equation of the form {m:a sin(x)=b cos(x)}, where a is not 0, divide both sides by {m:a cos(x)} to get {m:tan(x)=frac(b, a)}. This is safe here. If {m:cos(x)} were 0, the equation would force {m:sin(x)} to be 0 as well, and sine and cosine are never both 0.</li>
+        <li>For an equation of the form {m:p sin(x)=q cos(x)}, where p is not 0, divide both sides by {m:p cos(x)} to get {m:tan(x)=frac(q, p)}. This is safe here. If {m:cos(x)} were 0, the equation would force {m:sin(x)} to be 0 as well, and sine and cosine are never both 0.</li>
         <li>Otherwise, never divide both sides by {m:sin(x)} or {m:cos(x)}. It could be 0 at a solution, and dividing by 0 loses that solution. Move every term to one side and factorise instead.</li>
         <li>When a product of factors is 0, set each factor equal to 0 and solve each one separately.</li>
       </ul>
@@ -1055,7 +1055,7 @@
       <li><b>Finding the second solution.</b> The sine wave has a mirror line at 90&deg;, so {m:sin(180deg-x)=sin(x)}. The cosine wave has a mirror line at the y-axis, so {m:cos(-x)=cos(x)}. The tangent wave repeats every 180&deg;. These three facts, with the 360&deg; period of sine and cosine, give all the solutions.</li>
       <li><b>A longer interval for {m:kx}.</b> When x goes from a to b, {m:kx} goes from {m:ka} to {m:kb}. The graph of {m:sin(kx)} makes k times as many cycles as {m:sin(x)}, so a horizontal line cuts it about k times as often. That is why you must solve in the longer interval and then divide.</li>
       <li><b>A shifted angle.</b> When x goes from a to b, {m:x+c} goes from {m:a+c} to {m:b+c}. A solution for the bracket that is outside the new interval does not give an x in the old interval. A solution that was outside the old interval can be inside the new one, as in {m:sin(x+40deg)=0.5}.</li>
-      <li><b>Why not divide by {m:cos(x)} or {m:sin(x)}.</b> If {m:cos(x)=0} at some angle, dividing by it is dividing by 0, and any solution at that angle is lost. For {m:a sin(x)=b cos(x)}, with a not 0, the angle cannot be a solution with {m:cos(x)=0}: it would make {m:sin(x)=0} too, and {m:sin^2(x)+cos^2(x)=1} says they are never both 0. So there the division loses nothing.</li>
+      <li><b>Why not divide by {m:cos(x)} or {m:sin(x)}.</b> If {m:cos(x)=0} at some angle, dividing by it is dividing by 0, and any solution at that angle is lost. For {m:p sin(x)=q cos(x)}, with p not 0, the angle cannot be a solution with {m:cos(x)=0}: it would make {m:sin(x)=0} too, and {m:sin^2(x)+cos^2(x)=1} says they are never both 0. So there the division loses nothing.</li>
       <li><b>Rejecting a value.</b> The sine and cosine of any angle are between {m:-1} and 1, because they are coordinates of a point on the unit circle. A value outside that range cannot happen, so the equation has no solution for it.</li>
     </ul>
     <h2>Common traps</h2>
