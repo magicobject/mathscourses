@@ -2,7 +2,11 @@
 
 Everything still to do, in the order I would do it. "PR" numbers are `magicobject/mathscourses`. Items marked **The owner** need a decision or a merge from the owner. Where something has a plan document, the plan is the detail and this is only the list.
 
-## Priority order (owner, 7 Dec 2026; revised 9 Dec 2026)
+## Priority order (owner, 7 Dec 2026; revised 9 Dec 2026; top item added 11 Dec 2026)
+
+**Top priority (owner, 11 Dec 2026): a clarity review of every course, in the order A-level, Further Pure, GCSE, KS2.** The maths checks test that answers are correct, not that an explanation makes sense to a student meeting it for the first time; the owner found such a leap in Further Pure `recurrence-relations` (fixed in #192). A reviewer reads each topic as a student and flags every step that is asserted rather than shown, every new idea with no example before the letters, and every formula that appears without its reason. Fixes are written by Opus and independently maths-checked; Haiku only for purely mechanical follow-ups. KS3 was not in the owner's list: ask before reviewing it.
+- **Step 1, running now: which model reviews.** The same brief run twice, by Fable 5.2 and by Opus, on three hard topics (A-level `integration-parts` and `proof-contradiction`, Further Pure `complex-loci`). Compare the real gaps each finds and its false alarms, then recommend one model for the full review.
+- **Step 2:** the full review, a few topics at a time, in the course order above, hardest topics first within each course.
 
 Revised 9 Dec 2026 (owner): finish 1 (test timeouts and typecheck), then 3 (KS3), then the new GCSE Higher gaps item below, then the rest in order. **Stop and ask the owner before starting 7 (new courses and reviews).**
 
@@ -97,7 +101,7 @@ Work, from `docs/further-pure-plan.md` (14 batches, 62 topics):
 6. Open verification items in `docs/further-pure-syllabus.md` (the ◇ marks): the Edexcel formula booklet, OCR's AS/A split, MEI's AS spec and some garbled MEI codes, AQA D11 modulus bars, AQA discrete group-theory code split, whether Edexcel Issue 4 is the newest.
 7. ~~MEI is withdrawing its Further Pure with Technology paper (last exam summer 2028): decide whether to cover it.~~ **Decided (owner, 10 Dec 2026): do not cover it**, because it is being withdrawn and only one board sets it.
 8. **Tangents to polar curves: gap closed (10 Dec 2026, independently maths-checked; its fixes applied).** `polar-coordinates` gained lesson 6, tangents parallel and perpendicular to the initial line (the conditions d(r sin theta)/d theta = 0 and d(r cos theta)/d theta = 0, with the slip dr/d theta = 0 named). It is labelled [Extra] and [Edx] because only Edexcel (7.3) names it in the syllabus table; AQA G3, OCR 4.09c and MEI polar 3 are not read as setting it, and the MEI codes are still among the garbled ones in item 6, so check the MEI PDF. It has a figure, four worked examples, a faded example, six typed and two multiple-choice questions, and `test-unit/further-polar-tangents.test.mjs` recomputes every key. The `polar-area` row in `docs/further-pure-syllabus.md` still lists tangents under polar-area; the lesson sits on `polar-coordinates` because it needs only differentiation, not integration.
-9. **Clarity review, topic by topic (owner, 11 Dec 2026; after the exam-board check in item 6).** The maths checks test that answers are correct, not that the explanation makes sense to a student meeting it for the first time. The owner found a leap in `recurrence-relations` (from finding the fixed point L to the closed form; rewritten in its own PR). A reviewer reads each topic as a student and flags every step that is asserted rather than shown, every new idea with no example before the letters, and every formula that appears without its reason. A few topics at a time, starting with the ones students find hardest; each fix independently maths-checked.
+9. **Clarity review:** moved to the top of the priority order and widened to every course (owner, 11 Dec 2026).
 
 ## 5. Test suite and repo hygiene (from the investigation)
 
