@@ -90,24 +90,40 @@
     <h2>1. A first-order rule and its closed form</h2>
     <p>A rule such as {m:u_(n+1)=3u_n-4}, with a starting value such as {m:u_1=5}, gives every term one step at a time: {m:5, 11, 29, 83, "..."}. To find {m:u_50} that way you would need fifty steps. A <b>closed form</b> is a formula for {m:u_n} that uses {m:n} directly, so any term takes one calculation.</p>
     <p>The rule has the shape {m:u_(n+1)=a*u_n+b}, where {m:a} and {m:b} are numbers. The key is a number that the rule leaves alone. The <b>fixed point</b> {m:L} is the value that does not change when you apply the rule, so it satisfies {m:L=a*L+b}. If {m:a} is not 1, this gives {m:L=frac(b, 1-a)}.</p>
-    <p>Now subtract {m:L=a*L+b} from the rule {m:u_(n+1)=a*u_n+b}. The {m:b} cancels: {m:u_(n+1)-L=a(u_n-L)}. So the gap between the terms and {m:L} is multiplied by {m:a} at every step. That is a geometric sequence, which gives the closed form.</p>
+    <p>Why does {m:L} give a closed form? Take the opening example, {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and look at how far each term is from the fixed point. Here {m:L=3L-4} gives {m:L=2}, so measure each term's gap from 2. The table shows the terms and their gaps.</p>
+    <table class="key-table">
+      <caption>The terms of {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and their gaps from 2</caption>
+      <thead><tr><th scope="col">Position</th><th scope="col">Term</th><th scope="col">Gap from 2</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>5</td><td>3</td></tr>
+        <tr><th scope="row">2</th><td>11</td><td>9</td></tr>
+        <tr><th scope="row">3</th><td>29</td><td>27</td></tr>
+        <tr><th scope="row">4</th><td>83</td><td>81</td></tr>
+      </tbody>
+    </table>
+    <p>Each gap is 3 times the one before: {m:9=3*3}, {m:27=3*9} and {m:81=3*27}. The terms themselves show no obvious pattern, but the gaps do.</p>
+    <figure class="figure-lg">{fig:recurrence-relations-gap-jumps}<figcaption>The first three terms of {m:u_(n+1)=3u_n-4} on a number line, with the number {m:L=2} marked. Each term is 3 times as far from {m:L} as the one before: the gaps are 3, 9 and 27.</figcaption></figure>
+    <p>Here is why. The number {m:L=2} satisfies {m:2=3*2-4}. Subtract this from the rule {m:u_(n+1)=3u_n-4}. The {m:-4} cancels, and what is left is {m:u_(n+1)-2=3u_n-3*2}, which is {m:u_(n+1)-2=3(u_n-2)}. That is what {m:L} is for: it is the one number that makes the {m:+b} disappear, so the rule for the gaps is a plain multiplication.</p>
+    <p>Name the gaps {m:g_n=u_n-2}. Then {m:g_(n+1)=3g_n}. This is a geometric sequence with first term {m:g_1=5-2=3} and ratio 3. So {m:g_n=3*3^(n-1)}. The power is {m:n-1} because the first term {m:g_1} has had no multiplications yet: {m:g_2} has had one, {m:g_3} has had two, and so on.</p>
+    <p>Finally add {m:L} back, because {m:u_n=2+g_n}. This gives {m:u_n=2+3*3^(n-1)=2+3^n}. Check: {m:n=4} gives {m:2+81=83}.</p>
+    <p>Now the same steps with the letters {m:a} and {m:b}. The fixed point {m:L} satisfies {m:L=a*L+b}. Subtract this from the rule {m:u_(n+1)=a*u_n+b}. The {m:b} cancels: {m:u_(n+1)-L=a(u_n-L)}. Name the gaps {m:g_n=u_n-L}. Then {m:g_(n+1)=a*g_n}. This is geometric with first term {m:g_1=u_1-L} and ratio {m:a}, so {m:g_n=(u_1-L)*a^(n-1)}. Adding {m:L} back gives {m:u_n=L+g_n=L+(u_1-L)*a^(n-1)}.</p>
     <div class="key">
       <p><b>Key idea:</b> find {m:L} from {m:L=a*L+b}. Then {m:u_n=L+(u_1-L)*a^(n-1)}. If {m:a=1} there is no fixed point and the sequence is arithmetic.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a rule with a whole-number multiplier</h3>
       <p>{m:u_1=5} and {m:u_(n+1)=3u_n-4}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Terms.</b> {m:u_2=3*5-4=11}, {m:u_3=3*11-4=29} and {m:u_4=3*29-4=83}.</li><li><b>Fixed point.</b> {m:L=3L-4} gives {m:2L=4}, so {m:L=2}.</li><li><b>Gap.</b> {m:u_1-L=5-2=3}, and the gap is multiplied by 3 at each step.</li><li><b>Formula.</b> {m:u_n=2+3*3^(n-1)=2+3^n}.</li><li><b>Check.</b> {m:n=1} gives {m:2+3=5}, {m:n=2} gives {m:2+9=11} and {m:n=3} gives {m:2+27=29}.</li></ol>
+      <ol class="steps"><li><b>Terms.</b> {m:u_2=3*5-4=11}, {m:u_3=3*11-4=29} and {m:u_4=3*29-4=83}.</li><li><b>Fixed point.</b> {m:L=3L-4} gives {m:2L=4}, so {m:L=2}.</li><li><b>Gap sequence.</b> {m:g_n=u_n-L} has {m:g_1=5-2=3} and ratio 3, so {m:g_n=3*3^(n-1)}.</li><li><b>Formula.</b> {m:u_n=L+g_n=2+3*3^(n-1)=2+3^n}.</li><li><b>Check.</b> {m:n=1} gives {m:2+3=5}, {m:n=2} gives {m:2+9=11} and {m:n=3} gives {m:2+27=29}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a fraction as the multiplier</h3>
       <p>{m:u_1=4} and {m:u_(n+1)=frac(1, 2)u_n+6}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Fixed point.</b> {m:L=frac(1, 2)L+6} gives {m:frac(1, 2)L=6}, so {m:L=12}.</li><li><b>Gap.</b> {m:u_1-L=4-12=-8}, and the gap is multiplied by {m:frac(1, 2)} at each step.</li><li><b>Formula.</b> {m:u_n=12-8*(frac(1, 2))^(n-1)}.</li><li><b>Check.</b> {m:n=2} gives {m:12-4=8}, and the rule gives {m:frac(1, 2)*4+6=8}. {m:n=3} gives {m:12-2=10}, and the rule gives {m:frac(1, 2)*8+6=10}.</li></ol>
+      <ol class="steps"><li><b>Fixed point.</b> {m:L=frac(1, 2)L+6} gives {m:frac(1, 2)L=6}, so {m:L=12}.</li><li><b>Gap sequence.</b> {m:g_n=u_n-L} has {m:g_1=4-12=-8} and ratio {m:frac(1, 2)}, so {m:g_n=-8*(frac(1, 2))^(n-1)}.</li><li><b>Formula.</b> {m:u_n=L+g_n=12-8*(frac(1, 2))^(n-1)}.</li><li><b>Check.</b> {m:n=2} gives {m:12-4=8}, and the rule gives {m:frac(1, 2)*4+6=8}. {m:n=3} gives {m:12-2=10}, and the rule gives {m:frac(1, 2)*8+6=10}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a negative multiplier</h3>
       <p>{m:u_1=7} and {m:u_(n+1)=-2u_n+5}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Fixed point.</b> {m:L=-2L+5} gives {m:3L=5}, so {m:L=frac(5, 3)}.</li><li><b>Gap.</b> {m:u_1-L=7-frac(5, 3)=frac(16, 3)}, and the gap is multiplied by {m:-2} at each step.</li><li><b>Formula.</b> {m:u_n=frac(5, 3)+frac(16, 3)*(-2)^(n-1)}.</li><li><b>Check.</b> {m:n=2} gives {m:frac(5, 3)-frac(32, 3)=-9}, and the rule gives {m:-2*7+5=-9}. {m:n=3} gives {m:frac(5, 3)+frac(64, 3)=23}, and the rule gives {m:-2*(-9)+5=23}.</li></ol>
+      <ol class="steps"><li><b>Fixed point.</b> {m:L=-2L+5} gives {m:3L=5}, so {m:L=frac(5, 3)}.</li><li><b>Gap sequence.</b> {m:g_n=u_n-L} has {m:g_1=7-frac(5, 3)=frac(16, 3)} and ratio {m:-2}, so {m:g_n=frac(16, 3)*(-2)^(n-1)}.</li><li><b>Formula.</b> {m:u_n=L+g_n=frac(5, 3)+frac(16, 3)*(-2)^(n-1)}.</li><li><b>Check.</b> {m:n=2} gives {m:frac(5, 3)-frac(32, 3)=-9}, and the rule gives {m:-2*7+5=-9}. {m:n=3} gives {m:frac(5, 3)+frac(64, 3)=23}, and the rule gives {m:-2*(-9)+5=23}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: when the multiplier is 1</h3>
@@ -117,7 +133,7 @@
     <div class="worked">
       <h3>Worked example: a model with a rule</h3>
       <p>A pond has 800 fish at the start of year 1. During each year one quarter of the fish die, and then 100 more are added. Find a formula for the number {m:u_n} at the start of year {m:n}.</p>
-      <ol class="steps"><li><b>Rule.</b> Three quarters are left, then 100 are added: {m:u_(n+1)=frac(3, 4)u_n+100}.</li><li><b>Fixed point.</b> {m:L=frac(3, 4)L+100} gives {m:frac(1, 4)L=100}, so {m:L=400}.</li><li><b>Formula.</b> {m:u_1-L=400}, so {m:u_n=400+400*(frac(3, 4))^(n-1)}.</li><li><b>Check.</b> {m:n=2} gives {m:400+300=700}, and the rule gives {m:frac(3, 4)*800+100=700}.</li></ol>
+      <ol class="steps"><li><b>Rule.</b> Three quarters are left, then 100 are added: {m:u_(n+1)=frac(3, 4)u_n+100}.</li><li><b>Fixed point.</b> {m:L=frac(3, 4)L+100} gives {m:frac(1, 4)L=100}, so {m:L=400}.</li><li><b>Gap sequence.</b> {m:g_n=u_n-L} has {m:g_1=800-400=400} and ratio {m:frac(3, 4)}, so {m:g_n=400*(frac(3, 4))^(n-1)}.</li><li><b>Formula.</b> {m:u_n=L+g_n=400+400*(frac(3, 4))^(n-1)}.</li><li><b>Check.</b> {m:n=2} gives {m:400+300=700}, and the rule gives {m:frac(3, 4)*800+100=700}.</li></ol>
       <p>The number of fish falls towards 400 and never goes below it.</p>
     </div>
     <div class="worked faded">
