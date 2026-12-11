@@ -101,12 +101,13 @@
         <li><b>4. Conclude.</b> Say that the assumption is false, so the original statement is true. Write it in the words of the question.</li>
       </ul>
     </div>
-    <p>The negation must be exactly right. If it is too weak or too strong, the proof proves the wrong thing. These rules give the negation:</p>
+    <p>The negation must be exactly right. If it says too much or too little, the proof proves the wrong thing. For example, the negation of &ldquo;every prime is odd&rdquo; is &ldquo;at least one prime is not odd&rdquo;. The statement &ldquo;no prime is odd&rdquo; says too much. These rules give the negation:</p>
     <ul class="tick">
       <li>The negation of &ldquo;every &hellip;&rdquo; is &ldquo;at least one &hellip; is not&rdquo;. It is never &ldquo;none&rdquo;.</li>
       <li>The negation of &ldquo;there is no &hellip;&rdquo; is &ldquo;there is at least one &hellip;&rdquo;.</li>
       <li>The negation of &ldquo;A or B&rdquo; is &ldquo;not A and not B&rdquo;. The negation of &ldquo;A and B&rdquo; is &ldquo;not A or not B&rdquo;.</li>
       <li>The negation of {m:x>3} is {m:x<=3}. The negation of &ldquo;n is even&rdquo; is &ldquo;n is odd&rdquo;, when n is an integer.</li>
+      <li>The negation of &ldquo;if A then B&rdquo; is &ldquo;A and not B&rdquo;. The statement &ldquo;if A then B&rdquo; promises that B is true whenever A is true. The one way to break that promise is a case where A is true and B is false. So in a proof by contradiction of &ldquo;if A then B&rdquo;, you keep A and assume not B.</li>
     </ul>
     <div class="worked">
       <h3>Worked example: there is no greatest integer</h3>
@@ -126,6 +127,7 @@
         <li>&ldquo;Every prime number is odd.&rdquo; Negation: &ldquo;at least one prime number is not odd&rdquo;. The number 2 is prime and even, so the negation is true and the statement is false.</li>
         <li>&ldquo;{m:a>5} or {m:b>5}.&rdquo; Negation: &ldquo;{m:a<=5} and {m:b<=5}&rdquo;. Both parts must fail, so the &ldquo;or&rdquo; becomes &ldquo;and&rdquo;.</li>
         <li>&ldquo;There is no even prime number.&rdquo; Negation: &ldquo;there is an even prime number&rdquo;. The number 2 is one, so the negation is true.</li>
+        <li>&ldquo;If n is a multiple of 6, then n is even.&rdquo; Negation: &ldquo;n is a multiple of 6 and n is not even&rdquo;. It is not &ldquo;if n is a multiple of 6 then n is odd&rdquo;, and it is not &ldquo;n is not a multiple of 6 and n is even&rdquo;. A multiple of 6 is 2 times a multiple of 3, so it is even. The statement is true and the negation is false.</li>
       </ol>
       <p>Exactly one of a statement and its negation is true. They are never both true and never both false.</p>
     </div>
@@ -210,17 +212,18 @@
     <div class="key">
       <p><b>Key idea:</b> for an integer n, if {m:n^2} is even then n is even. If {m:n^2} is a multiple of 3, then n is a multiple of 3.</p>
       <ul class="tick">
-        <li>Assume the opposite: n is not even, or n is not a multiple of 3.</li>
-        <li>Write n in each remaining form, and square it. Each square leaves a remainder that {m:n^2} cannot have.</li>
-        <li>That contradicts what you were told about {m:n^2}.</li>
-        <li>The rule is true when the number is a prime, such as 2, 3 or 5. It is false for 4: {m:2^2=4} is a multiple of 4, but 2 is not.</li>
+        <li>To prove the first, assume {m:n^2} is even and n is not even. Then n is odd, so {m:n=2k+1} for an integer k.</li>
+        <li>Square it. The square is 2 times an integer plus 1, so it is odd. That contradicts &ldquo;{m:n^2} is even&rdquo;.</li>
+        <li>To prove the second, assume {m:n^2} is a multiple of 3 and n is not. Then n is {m:3k+1} or {m:3k+2}. Each square leaves remainder 1 when divided by 3, so {m:n^2} is not a multiple of 3. That is the contradiction.</li>
+        <li>For 5 there are four forms: {m:5k+1}, {m:5k+2}, {m:5k+3} and {m:5k+4}. Their squares leave remainders 1, 4, 4 and 1 when divided by 5, never 0.</li>
+        <li>The fact &ldquo;if {m:n^2} is a multiple of p, then n is a multiple of p&rdquo; is true when p is a prime, such as 2, 3 or 5. It is false for {m:p=4}: {m:2^2=4} is a multiple of 4, but 2 is not.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: {m:n^2} even gives n even</h3>
       <p>Prove that if {m:n^2} is even then n is even, for an integer n.</p>
       <ol class="steps">
-        <li><b>Assume the opposite.</b> {m:n^2} is even and n is not even. So n is odd, and {m:n=2k+1} for an integer k.</li>
+        <li><b>Assume the opposite.</b> The statement is &ldquo;if {m:n^2} is even then n is even&rdquo;. Its negation keeps the &ldquo;if&rdquo; part and breaks the &ldquo;then&rdquo; part: {m:n^2} is even and n is not even. So n is odd, and {m:n=2k+1} for an integer k.</li>
         <li>Square it: {m:(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1}.</li>
         <li>{m:2k^2+2k} is an integer, so this is 2 times an integer plus 1. It is odd.</li>
         <li><b>Contradiction.</b> {m:n^2} is even and {m:n^2} is odd.</li>
@@ -351,7 +354,7 @@
         <li>For {m:frac(17, 12)}: {m:17^2=289} and {m:2*12^2=288}. They differ by 1.</li>
         <li>For {m:frac(99, 70)}: {m:99^2=9801} and {m:2*70^2=9800}. They differ by 1.</li>
       </ol>
-      <p>The proof says that {m:a^2=2b^2} never happens for positive whole numbers. These fractions come very close, but {m:a^2} and {m:2b^2} are never equal.</p>
+      <p>For a fraction {m:frac(a, b)} to equal {m:sqrt(2)}, {m:a^2} would have to equal {m:2b^2}. The proof says that {m:a^2=2b^2} never happens for positive whole numbers. These fractions come very close, but {m:a^2} and {m:2b^2} are never equal.</p>
       <figure class="figure-lg">{fig:proof-contradiction-between}<figcaption>Look at the middle point. {m:sqrt(2)} lies between 1.41 and 1.42, because {m:1.41^2=1.9881} is below 2 and {m:1.42^2=2.0164} is above 2. No fraction is exactly equal to it.</figcaption></figure>
     </div>
     <div class="worked">
@@ -444,6 +447,7 @@
         <li>So {m:a^2} is a multiple of p, so a is a multiple of p (section 2). Write {m:a=pk}.</li>
         <li>Then {m:p^2k^2=p*b^2}, so {m:b^2=p*k^2}. So b is a multiple of p as well.</li>
         <li>Both a and b are multiples of p. This contradicts lowest terms.</li>
+        <li>For {m:p=5}, the step &ldquo;a is a multiple of 5&rdquo; uses the four cases for 5 in section 2. In an exam, show those cases, or say that you are using the result.</li>
       </ul>
       <p>For a rational number r and an irrational number x: {m:r+x} is irrational. If r is not 0, {m:r*x} is irrational. Two irrational numbers can add to a rational number: {m:sqrt(2)+(-sqrt(2))=0}. They can multiply to a rational number too: {m:sqrt(2)*sqrt(2)=2}.</p>
     </div>
@@ -462,9 +466,9 @@
       <h3>Worked example: a rational number added to an irrational number</h3>
       <p>Prove that {m:3+sqrt(2)} is irrational. You may use the fact that {m:sqrt(2)} is irrational.</p>
       <ol class="steps">
-        <li><b>Assume the opposite.</b> {m:3+sqrt(2)=frac(p, q)} for integers p and q, with q not 0.</li>
-        <li>Rearrange: {m:sqrt(2)=frac(p, q)-3=frac(p-3q, q)}.</li>
-        <li>{m:p-3q} is an integer and q is a non-zero integer. So {m:sqrt(2)} is rational.</li>
+        <li><b>Assume the opposite.</b> {m:3+sqrt(2)=frac(a, b)} for integers a and b, with b not 0. This proof does not need lowest terms. The contradiction is with &ldquo;{m:sqrt(2)} is irrational&rdquo;, not with a common factor.</li>
+        <li>Rearrange: {m:sqrt(2)=frac(a, b)-3=frac(a-3b, b)}.</li>
+        <li>{m:a-3b} is an integer and b is a non-zero integer. So {m:sqrt(2)} is rational.</li>
         <li><b>Contradiction.</b> {m:sqrt(2)} is irrational (section 3).</li>
         <li><b>Conclude.</b> The assumption is false. {m:3+sqrt(2)} is irrational.</li>
       </ol>
@@ -483,11 +487,11 @@
       <h3>Now you finish it</h3>
       <p>Prove that {m:4*sqrt(3)} is irrational. You may use the fact that {m:sqrt(3)} is irrational.</p>
       <ol class="steps">
-        <li>Assume {m:4*sqrt(3)=frac(p, q)} for integers p and q, with q not 0.</li>
-        <li>Divide by 4: {m:sqrt(3)=frac(p, kq)}, where k is <span class="blank" data-answers="4">___</span>.</li>
+        <li>Assume {m:4*sqrt(3)=frac(a, b)} for integers a and b, with b not 0.</li>
+        <li>Divide by 4: {m:sqrt(3)=frac(a, kb)}, where k is <span class="blank" data-answers="4">___</span>.</li>
         <li>The numerator and the denominator are integers, and the denominator is not 0. So {m:sqrt(3)} is rational. This contradicts what you know, so {m:4*sqrt(3)} is irrational.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:4*sqrt(3)=frac(p, q)} gives {m:sqrt(3)=frac(p, 4q)}. The denominator {m:4q} is a non-zero integer, because q is. So {m:sqrt(3)} would be rational, which it is not.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*sqrt(3)=frac(a, b)} gives {m:sqrt(3)=frac(a, 4b)}. The denominator {m:4b} is a non-zero integer, because b is. So {m:sqrt(3)} would be rational, which it is not.</p></details>
     </div>
     <h3>Extra: which square roots are irrational?</h3>
     <p><b>[Extra]</b> You do not need this proof for the exam. For a positive integer n, {m:sqrt(n)} is irrational if n is not a square number. If n is a square number, {m:sqrt(n)} is a whole number. A proof uses the prime factors of n. So from {m:sqrt(2)} to {m:sqrt(30)}, only the square numbers 4, 9, 16 and 25 give rational roots.</p>
@@ -524,10 +528,10 @@
       <div class="solution"><p>The first fails for {m:sqrt(2)+(-sqrt(2))=0}. The second fails for the rational number 0. The third is always true: if {m:r+x} were rational, then {m:x=(r+x)-r} would be rational too.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Assume {m:3+sqrt(2)=frac(p, q)}. Then {m:sqrt(2)=frac(p-kq, q)}. Find k.</p>
-      <ol class="ladder"><li>Move the 3 to the other side of the equation.</li><li>Write {m:frac(p, q)-3} as a single fraction with denominator q.</li></ol>
-      <ul class="wrong"><li data-if="-3">That makes {m:p-(-3)q=p+3q}, so you added 3. The 3 on the left is added to the root, so you subtract it from {m:frac(p, q)}.</li></ul>
-      <div class="solution"><p>{m:sqrt(2)=frac(p, q)-3=frac(p, q)-frac(3q, q)=frac(p-3q, q)}. So {m:k=3}.</p></div>
+      <p class="qtext">Assume {m:3+sqrt(2)=frac(a, b)}. Then {m:sqrt(2)=frac(a-kb, b)}. Find k.</p>
+      <ol class="ladder"><li>Move the 3 to the other side of the equation.</li><li>Write {m:frac(a, b)-3} as a single fraction with denominator b.</li></ol>
+      <ul class="wrong"><li data-if="-3">That makes {m:a-(-3)b=a+3b}, so you added 3. The 3 on the left is added to the root, so you subtract it from {m:frac(a, b)}.</li></ul>
+      <div class="solution"><p>{m:sqrt(2)=frac(a, b)-3=frac(a, b)-frac(3b, b)=frac(a-3b, b)}. So {m:k=3}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">Look at these five numbers: {m:sqrt(2)+1}, {m:sqrt(9)}, {m:2*sqrt(3)}, {m:(sqrt(2))^2} and {m:sqrt(2)*sqrt(8)}. How many of them are irrational?</p>
@@ -558,27 +562,28 @@
   <div class="wrap narrow">
     <h2>5. There are infinitely many primes</h2>
     <p>A {term:prime-number|prime number} is an integer greater than 1 with exactly two factors: 1 and itself. The primes start 2, 3, 5, 7, 11, 13. Do they ever stop? Euclid, a Greek mathematician, gave a proof more than two thousand years ago. It is a proof by contradiction.</p>
-    <p>The proof uses three facts. Fact 1: every integer greater than 1 has at least one {term:prime-factor|prime factor}. Fact 2: if a number divides two integers, it divides their difference. Fact 3: no prime number divides 1.</p>
-    <div class="key">
-      <p><b>Key idea:</b> Euclid&rsquo;s proof, step by step.</p>
-      <ul class="tick">
-        <li>Assume there are finitely many primes. List them all: {m:p_1}, {m:p_2}, &hellip;, {m:p_n}.</li>
-        <li>Let P be their product, and let {m:N=P+1}. Then N is greater than 1, so it has a prime factor q.</li>
-        <li>q is a prime, so it is on the list. So q divides P. Also q divides N. So q divides {m:N-P=1}.</li>
-        <li>No prime divides 1. This is a contradiction, so there are infinitely many primes.</li>
-        <li>N does not have to be prime. The proof only needs N to have a prime factor.</li>
-      </ul>
-    </div>
+    <p>The proof uses three facts. Fact 1: every integer greater than 1 has at least one {term:prime-factor|prime factor}. Fact 2: if a number divides two integers, it divides their difference. (If d divides x and y, then {m:x=ds} and {m:y=dt} for integers s and t, so {m:x-y=d(s-t)}.) Fact 3: no prime number divides 1.</p>
     <div class="worked">
       <h3>Worked example: Euclid&rsquo;s numbers</h3>
-      <p>Build N from the first three primes, then from the first six.</p>
+      <p>Start with numbers. Take a list of primes, multiply them to get P, and add 1 to get N. Build N from the first three primes, then from the first six.</p>
       <ol class="steps">
         <li>The primes 2, 3, 5 give {m:P=30} and {m:N=31}. The number 31 is prime, and it is not on the list.</li>
         <li>The primes 2, 3, 5, 7, 11, 13 give {m:P=30030} and {m:N=30031}.</li>
         <li>{m:30031=59*509}. So N is not prime. But its prime factors 59 and 509 are not on the list either.</li>
         <li>Each prime on the list leaves remainder 1 when it divides N. For example {m:30031=2*15015+1} and {m:30031=13*2310+1}. So none of them is a factor of N.</li>
       </ol>
+      <p>So each time, N has a prime factor that is missing from the list you started with. No list of primes you can write down is complete. Euclid&rsquo;s proof turns this into a contradiction: assume some list is complete, and N gives a prime that the list has missed.</p>
       <!-- No figure: Euclid's proof is a chain of written steps about a list that is assumed to be complete, so there is no natural picture. -->
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> Euclid&rsquo;s proof, step by step.</p>
+      <ul class="tick">
+        <li>Assume there are finitely many primes. List them all: {m:p_1}, {m:p_2}, &hellip;, {m:p_n}.</li>
+        <li>Let P be their product, and let {m:N=P+1}. Then N is greater than 1, so it has a prime factor q.</li>
+        <li>q is a prime, and the list was assumed to hold all the primes, so q is on the list. So q divides P. Also q divides N. So q divides {m:N-P=1}.</li>
+        <li>No prime divides 1. This is a contradiction, so there are infinitely many primes.</li>
+        <li>N does not have to be prime. The proof only needs N to have a prime factor.</li>
+      </ul>
     </div>
     <div class="worked">
       <h3>Worked example: where the contradiction comes from</h3>
@@ -692,7 +697,7 @@
       <h3>Worked example: an &ldquo;or&rdquo; in the conclusion</h3>
       <p>For real numbers a and b, prove that if {m:a+b>10} then {m:a>5} or {m:b>5}.</p>
       <ol class="steps">
-        <li><b>Assume the opposite.</b> {m:a+b>10}, and not ({m:a>5} or {m:b>5}). The negation of &ldquo;or&rdquo; is &ldquo;and&rdquo;: {m:a<=5} and {m:b<=5}.</li>
+        <li><b>Assume the opposite.</b> Keep the &ldquo;if&rdquo; part and break the &ldquo;then&rdquo; part: {m:a+b>10}, and not ({m:a>5} or {m:b>5}). The negation of &ldquo;or&rdquo; is &ldquo;and&rdquo;: {m:a<=5} and {m:b<=5}.</li>
         <li>Add the two inequalities: {m:a+b<=10}.</li>
         <li><b>Contradiction.</b> {m:a+b>10} and {m:a+b<=10} cannot both be true.</li>
         <li><b>Conclude.</b> If {m:a+b>10}, then {m:a>5} or {m:b>5}.</li>
@@ -712,7 +717,7 @@
       <h3>Now you finish it</h3>
       <p>Prove that there are no integers x and y such that {m:x^2=4y+2}.</p>
       <ol class="steps">
-        <li>Assume there are such integers. Then {m:x^2} is even, so x is even. Write {m:x=2k}.</li>
+        <li>Assume there are such integers. Then {m:x^2=4y+2=2(2y+1)}, which is 2 times an integer. So {m:x^2} is even, and so x is even (section 2). Write {m:x=2k}.</li>
         <li>Then {m:4k^2=4y+2}. Divide by 2: {m:2k^2=2y+}<span class="blank" data-answers="1">___</span>.</li>
         <li>The left side is even and the right side is odd. This is a contradiction, so there are no such integers.</li>
       </ol>

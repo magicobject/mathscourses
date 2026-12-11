@@ -132,8 +132,8 @@ const CHECKS: Check[] = [
     { value: '25', says: /Squaring sqrt\(5\) gives 5, not 25/, check: () => close(Math.sqrt(5) ** 2, 5) && 5 ** 2 === 25 },
     { value: '1', says: /greater than 1/, check: () => Math.sqrt(5) > 1 },
   ] },
-  { find: 'Assume 3+sqrt(2)=frac(p, q). Then', answer: String(Math.round(3 + Math.SQRT2 - Math.SQRT2)), slips: [
-    { value: '-3', says: /p\+3q, so you added 3/, check: () => close(3 + Math.SQRT2 - 3, Math.SQRT2) && !close(3 + Math.SQRT2 + 3, Math.SQRT2) },
+  { find: 'Assume 3+sqrt(2)=frac(a, b). Then', answer: String(Math.round(3 + Math.SQRT2 - Math.SQRT2)), slips: [
+    { value: '-3', says: /a\+3b, so you added 3/, check: () => close(3 + Math.SQRT2 - 3, Math.SQRT2) && !close(3 + Math.SQRT2 + 3, Math.SQRT2) },
   ] },
   { find: 'How many of them are irrational?', answer: String(irrationalCount), slips: [
     { value: '3', says: /sqrt\(2\)\*sqrt\(8\)=sqrt\(16\)=4, which is rational/, check: () => irrationalCount + 1 === 3 && isSquare(16) },
@@ -435,12 +435,24 @@ test('the page states the conditions on each general rule, and each rule is true
   for (const A of [true, false]) for (const B of [true, false]) { expect(!(A || B)).toBe(!A && !B); expect(!(A && B)).toBe(!A || !B); }
   for (const n of range(-50, 50)) expect(!(n % 2 === 0)).toBe(Math.abs(n % 2) === 1);
   for (const x of [2, 3, 3.5, 4]) expect(!(x > 3)).toBe(x <= 3);
+  // "if A then B" fails exactly when A is true and B is false, so its negation is "A and not B"
+  expect(text).toContain('The negation of "if A then B" is "A and not B".');
+  for (const A of [true, false]) for (const B of [true, false]) expect(!(!A || B)).toBe(A && !B);
+  // the worked example: "if n is a multiple of 6 then n is even" is true, so its negation fails for every n
+  expect(text).toContain('Negation: "n is a multiple of 6 and n is not even".');
+  expect(range(-60, 60).some((n) => n % 6 === 0 && n % 2 !== 0)).toBe(false);
+  // the example of a negation that says too much: "no prime is odd" is false, like "every prime is odd", so it is not the negation
+  expect(text).toContain('The statement "no prime is odd" says too much.');
+  expect(primes(10).some((p) => p % 2 === 1) && primes(10).some((p) => p % 2 === 0)).toBe(true);
   // the squares rule: for an integer n, n^2 even gives n even, n^2 a multiple of 3 gives n a multiple of 3, and the same for 5
   expect(text).toContain('for an integer n, if n^2 is even then n is even. If n^2 is a multiple of 3, then n is a multiple of 3.');
   expect(range(-300, 300).every((n) => [2, 3, 5, 7].every((p) => (n * n) % p !== 0 || n % p === 0))).toBe(true);
   // and it fails for 4, 8 and 9 (counterexamples 2, 4, 3)
   expect(text).toContain('The rule is true when the number is prime, such as 2, 3 and 5. It is not true for every number. The numbers 4, 8 and 9 fail: the squares of 2, 4 and 3 are multiples of 4, 8 and 9.');
-  expect(text).toContain('The rule is true when the number is a prime, such as 2, 3 or 5. It is false for 4: 2^2=4 is a multiple of 4, but 2 is not.');
+  expect(text).toContain('The fact "if n^2 is a multiple of p, then n is a multiple of p" is true when p is a prime, such as 2, 3 or 5. It is false for p=4: 2^2=4 is a multiple of 4, but 2 is not.');
+  // the four cases for 5: the squares of 5k+1, 5k+2, 5k+3 and 5k+4 leave 1, 4, 4 and 1
+  expect(text).toContain('Their squares leave remainders 1, 4, 4 and 1 when divided by 5, never 0.');
+  for (const k of range(-9, 9)) expect([1, 2, 3, 4].map((r) => (((5 * k + r) ** 2 % 5) + 5) % 5)).toEqual([1, 4, 4, 1]);
   expect(text).toContain('The page proves it only for primes.');
   for (const [m, n] of [[4, 2], [8, 4], [9, 3]]) { expect((n * n) % m).toBe(0); expect(n % m).not.toBe(0); }
   // a prime that divides a product divides one of the factors (so the rule is about primes), and 4 does not

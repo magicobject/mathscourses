@@ -64,15 +64,15 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The formula, and where it comes from</h2>
-    <p>The integral {m:int() x e^x dx} has two factors. Neither factor can be dropped, and no earlier rule integrates the product. The product rule gives a way in. It turns a product of two functions into a sum of two terms, so running it backwards turns an integral of a product into a term and a new integral.</p>
-    <p>The new integral can be simpler than the old one, because you choose which factor to differentiate. Differentiating x leaves a number.</p>
+    <p>The integral {m:int() x e^x dx} has two factors. Neither factor can be dropped, and no earlier rule integrates the product. The product rule gives a way in.</p>
+    <p>In the warm-up you found {m:frac(d, dx)(x e^x)=x e^x+e^x}. Integrate both sides. Integrating a derivative gives back the function, so the left side becomes {m:x e^x}: {m:x e^x=int() x e^x dx+int() e^x dx}. Move the last integral across: {m:int() x e^x dx=x e^x-int() e^x dx}. The integral you want is now the product {m:x e^x} minus an integral you already know. So {m:int() x e^x dx=x e^x-e^x+c}, with one + c at the end. The formula below does the same thing for any two functions u and v.</p>
     <figure class="figure-lg">{fig:integration-parts-xexp-area}<figcaption>The curve y = x e^x starts at the origin and passes through (1, e). The shaded area is under the curve from x = 0 to x = 1. A worked example below finds its value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> integration by parts. <b>[Given]</b></p>
       <p>{md:int() u frac(dv, dx) dx=u v-int() v frac(du, dx) dx}</p>
       <ul class="tick">
-        <li>It is the product rule run backwards. The product rule says {m:frac(d, dx)(u v)=u frac(dv, dx)+v frac(du, dx)}. Integrate both sides, and move one term across: {m:u v=int() u frac(dv, dx) dx+int() v frac(du, dx) dx}.</li>
-        <li>Step 1: split the product into {m:u} and {m:frac(dv, dx)}. Step 2: differentiate u to get {m:frac(du, dx)}. Step 3: integrate {m:frac(dv, dx)} to get v. You need no + c for v.</li>
+        <li>It is the product rule run backwards. The product rule says {m:frac(d, dx)(u v)=u frac(dv, dx)+v frac(du, dx)}. Integrate both sides. Integrating a derivative gives back the function, so the left side is {m:u v}: {m:u v=int() u frac(dv, dx) dx+int() v frac(du, dx) dx}. Take {m:int() v frac(du, dx) dx} from both sides, and you have the formula. That subtraction is where its minus sign comes from.</li>
+        <li>Step 1: split the product into {m:u} and {m:frac(dv, dx)}. Step 2: differentiate u to get {m:frac(du, dx)}. Step 3: integrate {m:frac(dv, dx)} to get v. You need no + c for v: any one function whose derivative is {m:frac(dv, dx)} will do, and one + c at the very end covers everything. (Why it works, at the end of the page, shows that a constant in v cancels out.)</li>
         <li>Step 4: put the four pieces into the formula. Step 5: integrate the new integral {m:int() v frac(du, dx) dx} and add + c.</li>
         <li>The new integral must be simpler than the old one. If it is not, the split was a poor choice: lesson 2 says how to choose.</li>
         <li>Check by differentiating the answer. You should get the original product back.</li>
@@ -274,7 +274,7 @@
   <div class="wrap narrow">
     <h2>3. The integral of ln x</h2>
     <p>No earlier rule gives {m:int() ln x dx}. It does not look like a product, but it can be made into one. Write {m:ln x} as {m:1*ln x}. The factor 1 can be integrated at once, and {m:ln x} gets simpler when you differentiate it.</p>
-    <p>This is one of the standard results of the topic, and the same trick finds the integral of any function that you can differentiate but not yet integrate.</p>
+    <p>This is one of the standard results of the topic. The same trick works for some other functions that you can differentiate but not yet integrate. It works when x times the derivative is something you can integrate. For {m:ln x}, that is {m:x*frac(1, x)=1}.</p>
     <figure class="figure-lg">{fig:integration-parts-ln-area}<figcaption>The curve y = ln x crosses the x-axis at (1, 0) and passes through (e, 1). The shaded area is under the curve from x = 1 to x = e. A worked example below finds its value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the integral of {m:ln x}. <b>[Rebuild]</b></p>
@@ -423,7 +423,7 @@
       <h3>Worked example: a definite integral</h3>
       <p>Find the exact value of {m:int(0, 1) x^2 e^x dx}. This is the shaded area in the picture.</p>
       <ol class="steps">
-        <li>From the first example, an integral of {m:x^2 e^x} is {m:F(x)=e^x(x^2-2x+2)}.</li>
+        <li>From the first example of this lesson, an integral of {m:x^2 e^x} is {m:x^2 e^x-2x e^x+2 e^x}. Take out the common factor {m:e^x}: {m:F(x)=e^x(x^2-2x+2)}.</li>
         <li>{m:F(1)=e(1-2+2)=e} and {m:F(0)=1*(0-0+2)=2}.</li>
         <li>So {m:int(0, 1) x^2 e^x dx=e-2}, which is about 0.72.</li>
       </ol>
@@ -434,7 +434,7 @@
       <p>Find {m:int() x^2 e^(2x) dx}.</p>
       <ol class="steps">
         <li>Round 1: take {m:u=x^2} and {m:frac(dv, dx)=e^(2x)}. Then {m:frac(du, dx)=}<span class="blank" data-answers="2x" data-mode="exact">___</span> and {m:v=frac(1, 2) e^(2x)}.</li>
-        <li>So {m:int() x^2 e^(2x) dx=frac(1, 2) x^2 e^(2x)-int() x e^(2x) dx}. Round 2: lesson 1 gave {m:int() x e^(2x) dx=frac(1, 2) x e^(2x)-}<span class="blank" data-answers="(1/4)e^(2x);e^(2x)/4;0.25e^(2x)" data-mode="exact">___</span>.</li>
+        <li>So {m:int() x^2 e^(2x) dx=frac(1, 2) x^2 e^(2x)-int() frac(1, 2) e^(2x)*2x dx=frac(1, 2) x^2 e^(2x)-int() x e^(2x) dx}. The {m:frac(1, 2)} and the 2 cancel. Round 2: lesson 1 gave {m:int() x e^(2x) dx=frac(1, 2) x e^(2x)-}<span class="blank" data-answers="(1/4)e^(2x);e^(2x)/4;0.25e^(2x)" data-mode="exact">___</span>.</li>
         <li>Put round 2 in brackets and subtract it. The result is {m:frac(1, 2) x^2 e^(2x)-frac(1, 2) x e^(2x)+frac(1, 4) e^(2x)+c}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:int() x^2 e^(2x) dx=frac(1, 4) e^(2x)(2x^2-2x+1)+c}. Differentiate it with the product rule: every term except {m:x^2 e^(2x)} cancels.</p></details>
@@ -484,7 +484,7 @@
       <p><b>Key idea:</b> definite integrals by parts.</p>
       <p>{md:int(a, b) u frac(dv, dx) dx=[u v]_a^b-int(a, b) v frac(du, dx) dx}</p>
       <ul class="tick">
-        <li>Put the limits into both parts: into {m:u v}, as the value at the upper limit minus the value at the lower limit, and into the new integral. The limits stay the x-limits: you are not changing the variable.</li>
+        <li>Put the limits into both parts: into {m:u v}, as the value at the upper limit minus the value at the lower limit, and into the new integral. The limits are values of x, and they stay as they are. Put them into {m:u v} and into the new integral.</li>
         <li>You may instead find the integral without limits first, with no + c, then put in the limits at the end. Both ways give the same answer.</li>
         <li>For an exact answer, leave {m:e}, {m:ln} and {m:pi} in the answer, and use {m:e^0=1}, {m:ln 1=0}, {m:e^(ln 2)=2}, {m:sin(pi)=0}, {m:cos(pi)=-1}.</li>
         <li>A definite integral is a number, which can be negative. Where the curve is below the x-axis, the integral counts that area as negative, and the area itself is positive.</li>
@@ -528,7 +528,7 @@
       <h3>Worked example: a curve below the axis</h3>
       <p>Find the exact value of {m:int(pi, 2 pi) x sin(x) dx}, and say what it means for the curve {m:y=x sin(x)}.</p>
       <ol class="steps">
-        <li>From the first example, an integral of {m:x sin(x)} is {m:F(x)=-x cos(x)+sin(x)}.</li>
+        <li>In lesson 1 (Now you finish it) you found that an integral of {m:x sin(x)} is {m:F(x)=-x cos(x)+sin(x)}.</li>
         <li>{m:F(2 pi)=-2 pi cos(2 pi)+sin(2 pi)=-2 pi}, because {m:cos(2 pi)=1}. And {m:F(pi)=-pi cos(pi)+sin(pi)=pi}.</li>
         <li>So the integral is {m:-2 pi-pi=-3 pi}. It is negative because the curve is below the x-axis between {m:pi} and {m:2 pi}.</li>
         <li>The area between the curve and the axis there is {m:3 pi}, a positive number.</li>
@@ -573,7 +573,7 @@
       <ul class="options">
         <li data-correct>Into the u v part and into the new integral</li>
         <li data-why="The part u v is also evaluated between the limits. Leaving it out loses a whole term of the answer.">Only into the new integral</li>
-        <li data-why="In parts the limits stay as x-limits. Here u is a function you chose, not a new variable.">They change to limits for u, as in substitution</li>
+        <li data-why="The new integral is a definite integral too. It keeps the same limits a and b.">Only into the u v part</li>
       </ul>
       <ol class="ladder"><li>Look at the formula for a definite integral: which parts have limits?</li><li>Compare with the formula on the Key idea above.</li></ol>
       <div class="solution"><p>The formula is {m:int(a, b) u frac(dv, dx) dx=[u v]_a^b-int(a, b) v frac(du, dx) dx}. Both parts have the limits a and b.</p></div>
@@ -588,7 +588,8 @@
     <div class="key">
       <p><b>Key idea:</b> choosing between parts and the reverse chain rule.</p>
       <ul class="tick">
-        <li>Test first: apart from a number, is one factor the derivative of the inside of the other? For {m:x e^(x^2)}, the inside of {m:e^(x^2)} is {m:x^2}, and its derivative is {m:2x}. The factor x matches, so use the reverse chain rule from <a href="integration-standard.html">Integrating standard functions</a>. No parts is needed.</li>
+        <li>Test first: apart from a number, is one factor the derivative of the inside of the other? For {m:x e^(x^2)}, the inside of {m:e^(x^2)} is {m:x^2}, and its derivative is {m:2x}. The factor x is half of {m:2x}, so there is a link.</li>
+        <li>When there is a link, use the reverse chain rule. In <a href="integration-standard.html">Integrating standard functions</a> the inside was always a straight line, such as {m:3x+1}. Here it is not, but the same idea works. Try the outside function with the inside left as it is. Differentiate your try with the chain rule. Then fix the number in front. No parts is needed. (Integration by substitution does the same job in a more formal way.)</li>
         <li>If there is no such link, as in {m:x e^x}, a power of x times an exponential, sine or cosine, use parts with u as the power of x.</li>
         <li>For {m:ln x} on its own, use parts with {m:frac(dv, dx)=1}. For {m:ln x} times a power of x, use parts with u as {m:ln x}.</li>
         <li>Look for the link before you start: a link makes a long parts question into a one-line answer.</li>
@@ -607,22 +608,22 @@
       <!-- No figure: this is a method with no natural picture. -->
     </div>
     <div class="worked">
-      <h3>Worked example: a link with ln x</h3>
-      <p>Find {m:int() frac(ln x, x) dx}, for {m:x>0}.</p>
-      <ol class="steps">
-        <li>The factor {m:frac(1, x)} is the derivative of {m:ln x}. So there is a link, and the reverse chain rule applies.</li>
-        <li>Try {m:(ln x)^2}: its derivative is {m:2 ln x*frac(1, x)}. This is twice the integrand.</li>
-        <li>So the integral is {m:frac(1, 2)(ln x)^2+c}.</li>
-      </ol>
-      <!-- No figure: this is a method with no natural picture. -->
-    </div>
-    <div class="worked">
       <h3>Worked example: another link</h3>
       <p>Find {m:int() x^2 e^(x^3) dx}.</p>
       <ol class="steps">
         <li>The inside of {m:e^(x^3)} is {m:x^3}. Its derivative is {m:3x^2}, and the integrand has {m:x^2}.</li>
         <li>The derivative of {m:e^(x^3)} is {m:3x^2 e^(x^3)}, which is 3 times the integrand.</li>
         <li>So the integral is {m:frac(1, 3) e^(x^3)+c}.</li>
+      </ol>
+      <!-- No figure: this is a method with no natural picture. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: a link with ln x</h3>
+      <p>Find {m:int() frac(ln x, x) dx}, for {m:x>0}.</p>
+      <ol class="steps">
+        <li>The factor {m:frac(1, x)} is the derivative of {m:ln x}. So think of {m:ln x} as the inside. The integrand is (the inside) times (the derivative of the inside).</li>
+        <li>Differentiating a power lowers the power by 1. To end with the inside to the power 1, start from the inside squared. Try {m:(ln x)^2}: by the chain rule its derivative is {m:2 ln x*frac(1, x)}. This is twice the integrand.</li>
+        <li>So the integral is {m:frac(1, 2)(ln x)^2+c}. In the same way, {m:frac((ln x)^2, x)} needs a try of {m:(ln x)^3}.</li>
       </ol>
       <!-- No figure: this is a method with no natural picture. -->
     </div>
