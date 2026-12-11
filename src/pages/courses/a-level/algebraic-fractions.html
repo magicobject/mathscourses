@@ -1198,6 +1198,26 @@
         </ul>
       </div>
     </div>
+    <div class="q" data-answers="3ln(4/3);3ln4-3ln3;3(ln4-ln3);6ln2-3ln3;3(2ln2-ln3);ln(64/27);ln(4/3)*3;ln(4/3)3;3*ln(4/3)" data-mode="value" data-marks="6">
+      <p class="qtext">[6 marks] Find {m:int(0, 1) frac(3, (x+1)(x+2)) dx}. Give the exact value as a single logarithm like 2ln(5/2). <span class="uses"><b>Also uses:</b> <a href="definite-integrals.html">Integration with limits, and area</a>.</span></p>
+      <ol class="ladder"><li>Write {m:frac(3, (x+1)(x+2))} as {m:frac(A, x+1)+frac(B, x+2)}. Put in the value of x that makes each bracket 0 to find A and B.</li><li>Integrate each part. The integral of {m:frac(1, x+a)} is {m:ln abs(x+a)}, and the numbers in front stay in front. Put in both limits, then combine the logarithms.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3ln(4/3);3ln(3/4);ln(27/64);-3ln4+3ln3;3ln3-3ln4">Your answer is negative, but the integrand is positive on the interval, so the area must be positive. Check the signs of A and B, and that you took the value at 1 minus the value at 0.</li>
+        <li data-if="ln(4/3);ln4-ln3;2ln2-ln3">You left out the factor 3. The numerator is 3, so A and B are each 3 times as big as for a numerator of 1.</li>
+        <li data-if="3ln3;ln27">You added the two logarithms. The fractions are {m:frac(3, x+1)} and {m:-frac(3, x+2)}: the second one is subtracted.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3=A(x+2)+B(x+1)}. Put {m:x=-1}: {m:3=A}. Put {m:x=-2}: {m:3=-B}, so {m:B=-3}. So {m:frac(3, (x+1)(x+2))=frac(3, x+1)-frac(3, x+2)}. The integral is {m:3ln(x+1)-3ln(x+2)=3ln(frac(x+1, x+2))}. At {m:x=1} this is {m:3ln(frac(2, 3))}. At {m:x=0} it is {m:3ln(frac(1, 2))}. Subtract: {m:3ln(frac(2, 3))-3ln(frac(1, 2))=3ln(frac(2, 3)*2)=3ln(frac(4, 3))}.</p>
+        <ul class="markscheme">
+          <li><b>M1</b> for {m:frac(A, x+1)+frac(B, x+2)} and a method for A and B</li>
+          <li><b>A1</b> for {m:A=3} and {m:B=-3}</li>
+          <li><b>M1</b> for integrating to logarithms</li>
+          <li><b>A1</b> for {m:3ln(x+1)-3ln(x+2)}</li>
+          <li><b>M1</b> for substituting both limits and subtracting</li>
+          <li><b>A1</b> for {m:3ln(frac(4, 3))}</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
