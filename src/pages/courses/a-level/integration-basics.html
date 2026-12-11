@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Integration &middot; Year 1</span>
       <h1>Integration as reverse differentiation</h1>
-      <p class="lead">Differentiating gives the gradient of a curve. Integrating goes the other way: from the gradient back to the curve. This page shows how to do it, and why every integral without limits ends in + c.</p>
+      <p class="lead">Differentiating gives the gradient of a curve. Integrating goes the other way: from the gradient back to the curve. This page shows how to do it, and why every answer ends in + c.</p>
       <p class="where-use"><b>Where you will use this:</b> finding a curve when you know its gradient, finding an area under a curve (the next topic), and working back from a rate of change to the quantity.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -68,7 +68,7 @@
     <figure class="figure-lg">{fig:integration-basics-curve-and-gradient}<figcaption>The curve {m:y=x^2} is on top. Its derivative, {m:frac(dy, dx)=2x}, is below. Look at x = 2: the curve has gradient 4, and the lower graph is 4 high.</figcaption></figure>
     <p>Read the two graphs together. The height of the lower graph is the gradient of the upper graph. Integrating starts from the lower graph and asks: which curve has these gradients?</p>
     <div class="key">
-      <p><b>Key idea:</b> to integrate a function {m:f(x)} is to find a function whose derivative is {m:f(x)}. Any such function is an {term:antiderivative} of {m:f(x)}. The result of integrating is called an {term:integral}.</p>
+      <p><b>Key idea:</b> to integrate a function is to find a function whose derivative it is. For example, to integrate {m:2x} is to find a function whose derivative is {m:2x}, such as {m:x^2}. Any such function is an {term:antiderivative}. A capital letter, such as {m:F(x)}, is often used for an antiderivative of {m:f(x)}. The result of integrating is called an {term:integral}.</p>
     </div>
     <figure class="figure-lg">{fig:integration-basics-two-way}<figcaption>Differentiating takes x&sup3; to 3x&sup2;. Integrating goes back.</figcaption></figure>
     <p>So there is one question to ask each time: <i>what did I differentiate to get this function?</i> Use what you know about differentiating powers. Differentiating brings the power down in front and takes 1 off the power. Integrating must undo that.</p>
@@ -141,9 +141,9 @@
     <p>Differentiate {m:x^2}. You get {m:2x}. Now differentiate {m:x^2+3} and {m:x^2-5}. You get {m:2x} again each time.</p>
     <p>Adding a number moves a curve up or down. It does not change how steep the curve is at any value of x. So many functions have the same derivative. The picture shows three of them.</p>
     <figure class="figure-lg">{fig:integration-basics-family}<figcaption>The curves {m:y=x^2+c} for {m:c=-2}, 0 and 2. Look at x = 1. Each curve has gradient 2, so the three short tangents are parallel.</figcaption></figure>
-    <p>Together, these curves are a family: one curve for each value of c. Every function with derivative {m:2x} has the form {m:x^2+c}, where c is a number. We write all of them at once as {m:x^2+c}.</p>
+    <p>Together, these curves are a family: one curve for each value of c. Every function with derivative {m:2x} has the form {m:x^2+c}, where c is a number. Why are there no others? Suppose two functions have the same derivative. Subtract one from the other. The derivative of the difference is 0 at every x, so the graph of the difference is flat everywhere. A graph that is flat everywhere is a horizontal line, so the difference is a constant. We write all of them at once as {m:x^2+c}.</p>
     <div class="key">
-      <p><b>Key idea:</b> the letter {m:c} is the {term:constant-of-integration|constant of integration}. It stands for an unknown number: any real number. Every integral on this page has no limits, so always write {m:+c}.</p>
+      <p><b>Key idea:</b> the letter {m:c} is the {term:constant-of-integration|constant of integration}. It stands for an unknown number: any real number. Always write {m:+c} when you integrate on this page.</p>
     </div>
     <p>Why can you not find c from the derivative alone? Differentiating turns every constant into 0, so the derivative shows nothing about it. Integrating cannot tell which constant was there. Section 7 shows how a point on the curve gives c.</p>
     <div class="worked">
@@ -217,10 +217,11 @@
 <section>
   <div class="wrap narrow">
     <h2>3. The integral sign, and the rule for powers of x</h2>
-    <p>Integrating has its own notation. {m:int() 2x dx} is read "the integral of 2x with respect to x". The sign {m:int()} is a stretched letter S. The integrals on this page have no numbers on the sign. Numbers there are called limits. They come in the next topic.</p>
+    <p>Integrating has its own notation. {m:int() 2x dx} is read "the integral of 2x with respect to x". The sign {m:int()} is a stretched letter S. The integrals on this page have no numbers on the sign. Numbers there are called limits. This is a new meaning of the word: it is not the limit as h tends to 0 from differentiation. Limits come in the next topic.</p>
     <p>The function between the sign and the dx is the {term:integrand}. The dx says which letter is the variable: this is what {term:with-respect-to|with respect to x} means. Always write the dx.</p>
     {md:int() 2x dx=x^2+c}
     <p>Read this as: the integral of 2x with respect to x equals x squared plus c.</p>
+    <p>Now try {m:int() x^3 dx}. The power in the answer is one more, so try {m:x^4}. But the derivative of {m:x^4} is {m:4x^3}, which is 4 times too big. So divide by 4: the derivative of {m:frac(x^4, 4)} is {m:x^3}. So {m:int() x^3 dx=frac(x^4, 4)+c}. The number you divide by is the new power.</p>
     <div class="key">
       <p><b>Key idea:</b> to integrate a power of x, add 1 to the power, then divide by the new power. Then add c.</p>
       {md:int() x^n dx=frac(x^(n+1), n+1)+c}
@@ -230,7 +231,7 @@
     <h3>Why the rule works</h3>
     <p>Differentiate {m:frac(x^(n+1), n+1)}. The power {m:n+1} comes down in front, and the power drops to n. The result is {m:frac((n+1)x^n, n+1)=x^n}. So the rule undoes the {term:power-rule|power rule}.</p>
     <h3>Why n = &minus;1 is excluded</h3>
-    <p>If {m:n=-1}, then {m:n+1=0}. The rule would divide by 0, which is not possible. The integrand is then {m:x^(-1)=frac(1, x)}. No power of x has {m:frac(1, x)} as its derivative. You meet the answer in Year 2.</p>
+    <p>If {m:n=-1}, then {m:n+1=0}. The rule would divide by 0, which is not possible. The integrand is then {m:x^(-1)=frac(1, x)}. No power of x has {m:frac(1, x)} as its derivative. To end with the power {m:-1} you would have to start with the power 0. But {m:x^0=1}, and the derivative of 1 is 0. You meet the answer in Year 2.</p>
     <p>Every other power works, including negative powers and fractional powers. Write roots and reciprocals as powers first.</p>
     <div class="worked">
       <h3>Worked example</h3>
@@ -319,13 +320,13 @@
     <h2>4. Numbers, multiples and sums</h2>
     <p>Three facts let you integrate longer expressions.</p>
     <ol class="steps">
-      <li><b>A number in front stays in front.</b> {m:int() 6x^2 dx}: integrate {m:x^2} to get {m:frac(x^3, 3)}, then multiply by 6. The answer is {m:2x^3+c}.</li>
-      <li><b>A sum is integrated one term at a time.</b> Integrate each term, then add the results.</li>
+      <li><b>A number in front stays in front.</b> {m:int() 6x^2 dx}: integrate {m:x^2} to get {m:frac(x^3, 3)}, then multiply by 6. The answer is {m:2x^3+c}. This is because differentiating keeps a number in front.</li>
+      <li><b>A sum is integrated one term at a time.</b> Integrate each term, then add the results. This is because differentiating works term by term. For example, {m:int() (2x+3x^2) dx=x^2+x^3+c}.</li>
       <li><b>A number on its own gets an x.</b> {m:int() 5 dx=5x+c}, because the derivative of {m:5x} is 5. This is the rule with {m:5=5x^0}.</li>
     </ol>
     <p>Write one c at the end of the whole answer, not one c for each term. Each term could have its own constant, but a sum of unknown constants is one unknown constant.</p>
     <div class="key">
-      <p><b>Key idea:</b> for {m:n != -1}, {m:int() k x^n dx=frac(k x^(n+1), n+1)+c}. A number in front stays in front. A sum is integrated one term at a time. A number on its own gets an x: {m:int() k dx=k x+c}. Write one c at the end of the whole answer.</p>
+      <p><b>Key idea:</b> here k is any number. For {m:n != -1}, {m:int() k x^n dx=frac(k x^(n+1), n+1)+c}. A number in front stays in front. A sum is integrated one term at a time. A number on its own gets an x: {m:int() k dx=k x+c}. Write one c at the end of the whole answer.</p>
     </div>
     <figure class="figure-lg">{fig:integration-basics-split}<figcaption>Split the expression into terms, integrate each term, then join the results and add c.</figcaption></figure>
     <div class="worked">
@@ -398,7 +399,7 @@
     </div>
     <figure class="figure-lg">{fig:integration-basics-tidy}<figcaption>Rewrite, integrate each term, then add c and check.</figcaption></figure>
     <h3>Brackets: expand first</h3>
-    <p>You cannot integrate a product by integrating each factor. Expand the brackets, then integrate each term.</p>
+    <p>You cannot integrate a product by integrating each factor. Test it on {m:x*x}. This is {m:x^2}, which integrates to {m:frac(x^3, 3)+c}. Integrating each factor would give {m:frac(x^2, 2)*frac(x^2, 2)=frac(x^4, 4)}, and the derivative of that is {m:x^3}, not {m:x^2}. So expand the brackets, then integrate each term.</p>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Find {m:int() (x+2)^2 dx}.</p>
@@ -419,19 +420,6 @@
         <li>Add c: {m:int() (x+3)^2 dx=frac(x^3, 3)+3x^2+9x+c}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:(x+3)(x+3)=x^2+6x+9}. Then {m:6x} integrates to {m:frac(6x^2, 2)=3x^2} and 9 integrates to {m:9x}.</p></details>
-    </div>
-    <h3>Fractions: divide each term first</h3>
-    <p>If the {term:denominator|denominator} of a fraction is a single term, divide each term in the {term:numerator|numerator} by it. Then use the laws of indices. This is allowed because {m:frac(a+b, c)=frac(a, c)+frac(b, c)}. Dividing each term is not allowed when the denominator has two terms.</p>
-    <div class="worked">
-      <h3>Worked example</h3>
-      <p>Find {m:int() frac(x^3+4, x^2) dx}.</p>
-      <ol class="steps">
-        <li>Divide each term in the numerator by {m:x^2}: {m:frac(x^3, x^2)+frac(4, x^2)=x+4x^(-2)}.</li>
-        <li>Integrate {m:x}: {m:frac(x^2, 2)}. Integrate {m:4x^(-2)}: the new power is {m:-1}, so {m:frac(4x^(-1), -1)=-4x^(-1)}.</li>
-        <li>Write {m:-4x^(-1)} as {m:-frac(4, x)}.</li>
-        <li>{m:int() frac(x^3+4, x^2) dx=frac(x^2, 2)-frac(4, x)+c}.</li>
-      </ol>
-      <p>Watch for a term that becomes {m:frac(1, x)}. For example, {m:frac(x^3+4x, x^2)=x+frac(4, x)}. The rule cannot integrate {m:frac(4, x)}. That is the {m:n=-1} case, which you meet in Year 2.</p>
     </div>
     <h3>Roots and reciprocal powers</h3>
     <p>Write a root or a reciprocal as a power of x. Then use the rule. The rule works for negative and fractional powers. To divide by a fraction, multiply by its reciprocal: dividing by {m:frac(3, 2)} is multiplying by {m:frac(2, 3)}.</p>
@@ -466,6 +454,19 @@
         <li>Divide by the new power: {m:frac(x^(-2), -2)=}<span class="blank" data-mode="exact" data-answers="-1/(2x^2);-x^(-2)/2;-(1/2)x^(-2);-0.5x^(-2)">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:-3+1=-2}. Dividing by {m:-2} gives {m:-frac(1, 2)x^(-2)=-frac(1, 2x^2)}. So {m:int() frac(1, x^3) dx=-frac(1, 2x^2)+c}.</p></details>
+    </div>
+    <h3>Fractions: divide each term first</h3>
+    <p>If the {term:denominator|denominator} of a fraction is a single term, divide each term in the {term:numerator|numerator} by it. Then use the laws of indices. This is allowed because dividing a sum shares the division between its terms: {m:frac(6+4, 2)=frac(6, 2)+frac(4, 2)}, and in the same way {m:frac(x^3+4, x^2)=frac(x^3, x^2)+frac(4, x^2)}. Dividing each term is not allowed when the denominator has two terms.</p>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Find {m:int() frac(x^3+4, x^2) dx}.</p>
+      <ol class="steps">
+        <li>Divide each term in the numerator by {m:x^2}: {m:frac(x^3, x^2)+frac(4, x^2)=x+4x^(-2)}.</li>
+        <li>Integrate {m:x}: {m:frac(x^2, 2)}. Integrate {m:4x^(-2)}: the new power is {m:-1}, so {m:frac(4x^(-1), -1)=-4x^(-1)}.</li>
+        <li>Write {m:-4x^(-1)} as {m:-frac(4, x)}.</li>
+        <li>{m:int() frac(x^3+4, x^2) dx=frac(x^2, 2)-frac(4, x)+c}.</li>
+      </ol>
+      <p>Watch for a term that becomes {m:frac(1, x)}. For example, {m:frac(x^3+4x, x^2)=x+frac(4, x)}. The rule cannot integrate {m:frac(4, x)}. That is the {m:n=-1} case, which you meet in Year 2.</p>
     </div>
   </div>
 </section>
@@ -588,7 +589,7 @@
     <h2>7. Finding the curve through a point</h2>
     <p>Sometimes you know the derivative of a function and one point on its graph. The point picks out one curve from the family.</p>
     <figure class="figure-lg">{fig:integration-basics-through-point}<figcaption>The derivative is {m:frac(dy, dx)=2x}. Only the solid curve passes through (1, 5).</figcaption></figure>
-    <p>The derivative of {m:f(x)} is written {m:f'(x)}, read "f prime of x". You are given {m:f'(x)} and a point, and you find {m:f(x)}.</p>
+    <p>Remember that the derivative of {m:f(x)} is also written {m:f'(x)}, read "f dash of x". You are given {m:f'(x)} and a point, and you find {m:f(x)}.</p>
     <div class="key">
       <p><b>Method:</b></p>
       <ol class="steps">
@@ -631,7 +632,7 @@
       <figure class="qfig-lg">{fig:integration-basics-q-gradient-line}</figure>
       <ol class="ladder"><li>First find the equation of the line, which is {m:frac(dy, dx)}. Use its gradient and its y-intercept.</li><li>Integrate {m:frac(dy, dx)}. Include {m:+c}.</li><li>Put in the point (0, 1) to find c.</li></ol>
       <ul class="wrong"><li data-if="x^2-4x">You need {m:+c}. The point (0, 1) gives {m:c=1}.</li><li data-if="2x-4">That is {m:frac(dy, dx)}, the line in the graph. The question asks for the curve, which you find by integrating.</li><li data-if="x^2-4x-1">Check the sign of c. At {m:x=0}, {m:y=1}, so {m:1=0-0+c}.</li></ul>
-      <div class="solution"><p>The line passes through (0, {m:-4}) and (2, 0), so its gradient is 2 and {m:frac(dy, dx)=2x-4}. Integrate: {m:y=x^2-4x+c}. At (0, 1): {m:1=0-0+c}, so {m:c=1}. The curve is {m:y=x^2-4x+1}.</p></div>
+      <div class="solution"><p>From (0, {m:-4}) to (2, 0) the rise is 4 and the run is 2, so the gradient is 2. The line crosses the vertical axis at {m:-4}, so {m:frac(dy, dx)=2x-4}. Integrate: {m:y=x^2-4x+c}. At (0, 1): {m:1=0-0+c}, so {m:c=1}. The curve is {m:y=x^2-4x+1}.</p></div>
     </div>
     <div class="q" data-answers="x^3+3;3+x^3" data-mode="exact">
       <p class="qtext">A curve has {m:frac(dy, dx)=3x^2} and passes through (1, 4). Find the equation of the curve. Type your answer like x^2+1.</p>
@@ -676,12 +677,13 @@
       {md:int() (ax+b)^n dx=frac((ax+b)^(n+1), a(n+1))+c}
       <p>This works for every n except {m:n=-1}, and for {m:a != 0}. It works only when the expression in the bracket is linear.</p>
     </div>
+    <p>Try it on {m:(x^2+1)^2} and it fails. Expanding gives {m:x^4+2x^2+1}, which integrates to {m:frac(x^5, 5)+frac(2x^3, 3)+x+c}. Treating the bracket like x would give {m:frac((x^2+1)^3, 3)}, which has an {m:x^6} term, so the two cannot agree.</p>
     <figure class="figure-lg">{fig:integration-basics-linear-inside}<figcaption>Treat the bracket like x. Then divide by the number in front of x as well.</figcaption></figure>
     <h3>Why you divide by a</h3>
     <p>Test the rule on {m:(2x+1)^2}. Expand first: {m:(2x+1)^2=4x^2+4x+1}. Integrate each term: {m:frac(4x^3, 3)+2x^2+x+c}.</p>
     <p>Now use the rule with {m:a=2} and {m:n=2}. It gives {m:frac((2x+1)^3, 6)+c}. Expand the numerator: {m:frac(8x^3+12x^2+6x+1, 6)=frac(4x^3, 3)+2x^2+x+frac(1, 6)}. This matches the expanded method. The two answers differ only by a constant, and c can be any number, so they agree. The 6 in the denominator is {m:a(n+1)=2*3}.</p>
     <p>Differentiating {m:frac((2x+1)^3, 6)} needs the chain rule, which comes in Year 2. For now, check by expanding, as above.</p>
-    <p>For brackets like {m:(x+2)^2}, where {m:a=1}, the rule gives {m:frac((x+2)^3, 3)+c}. The two answers differ only by a constant, so they agree.</p>
+    <p>For brackets like {m:(x+2)^2}, where {m:a=1}, the rule gives {m:frac((x+2)^3, 3)+c}. Expand it: {m:frac(x^3+6x^2+12x+8, 3)=frac(x^3, 3)+2x^2+4x+frac(8, 3)}. Section 5 gave {m:frac(x^3, 3)+2x^2+4x+c}. The two answers differ only by the constant {m:frac(8, 3)}, so they agree.</p>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Find {m:int() (3x-1)^4 dx}.</p>

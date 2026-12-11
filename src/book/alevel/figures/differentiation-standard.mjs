@@ -200,18 +200,21 @@ export const FIGURES = {
   // ---- 1. e^(2x) rises twice as fast as e^x at x = 0 ----
   [`${P}exp-kx`]: () => {
     const id = `${P}exp-kx`;
-    const p = start(id, { xmin: -1.6, xmax: 1.2, ymin: -0.6, ymax: 6, height: 560 });
+    // The stretch moves the point (1, e) on y = e^x to (1/2, e) on y = e^(2x): the same height, half as far from the y-axis.
+    // The two gradients are compared there, not at (0, 1), where the two readings of "twice as steep" would agree.
+    const p = start(id, { xmin: -0.6, xmax: 1.7, ymin: -0.6, ymax: 6.4, height: 560 });
     curve(p, id, 'e2x', (x) => Math.exp(2 * x));
     curve(p, id, 'ex', Math.exp, { cls: 'curve-b' });
-    seg(p, id, 'tan1', -0.9, 0.1, 1, 2, { cls: 'line', text: 'gradient 1', prefer: [0.9, 2.25] });
-    seg(p, id, 'tan2', -0.4, 0.2, 0.9, 2.8, { text: 'gradient 2', prefer: [-0.5, 0.9] });
-    dot(p, id, 'a', 0, 1, '(0, 1)');
-    tag(p, id, 'eq2', 'e2x', 0.7, Math.exp(1.4), 'y = e^(2x)');
-    tag(p, id, 'eq1', 'ex', 1.1, Math.exp(1.1), 'y = e^x');
+    tangentAt(p, id, 'tan1', Math.exp, Math.exp, 1, 0.55, { cls: 'line', text: 'gradient e', prefer: [1.45, 2.4] });
+    tangentAt(p, id, 'tan2', (x) => Math.exp(2 * x), (x) => 2 * Math.exp(2 * x), 0.5, 0.28, { text: 'gradient 2e', prefer: [-0.1, 2.6] });
+    dot(p, id, 'a', 0.5, E, '(1/2, e)');
+    dot(p, id, 'b', 1, E, '(1, e)');
+    tag(p, id, 'eq2', 'e2x', 0.85, Math.exp(1.7), 'y = e^(2x)');
+    tag(p, id, 'eq1', 'ex', 1.6, Math.exp(1.6), 'y = e^x');
     return finish(p, {
       id,
-      title: 'The curves y = e to the x and y = e to the 2x, both through (0, 1), with their tangents at that point',
-      desc: 'Two curves rise to the right through the point (0, 1). The dashed curve is y = e^x and the solid curve is y = e^(2x), which rises faster. A tangent is drawn to each curve at (0, 1). The tangent to y = e^x has gradient 1. The tangent to y = e^(2x) has gradient 2, twice as steep.',
+      title: 'The curves y = e to the x and y = e to the 2x, with the point (1, e) and its image (1/2, e) under the stretch, and the tangents there',
+      desc: 'Two curves rise to the right. The dashed curve is y = e^x and the solid curve is y = e^(2x), which rises faster. The point (1, e) on y = e^x and the point (1/2, e) on y = e^(2x) are at the same height, and the second is half as far from the y-axis. A tangent is drawn at each point. The tangent to y = e^x at (1, e) has gradient e. The tangent to y = e^(2x) at (1/2, e) has gradient 2e, twice as steep.',
     });
   },
 
