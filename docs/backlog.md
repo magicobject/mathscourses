@@ -66,13 +66,14 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 
 Open items listed in the body of #153:
 
-- **D4** (pre-existing): a unit the question mentions is not told apart from the unit it asks for, so `150 hours` is accepted for "Change 2.5 hours into minutes".
+- ~~**D4**~~ done (11 Dec 2026): where the question names the unit it asks for ("into minutes", "in grams", "to metres"; one unit only, never a single letter), a typed unit that differs is rejected, so `150 hours` is wrong for "Change 2.5 hours into minutes".
 - **D5**: in exact mode a function argument with letters is compared by value, so `14cos(3x+4x)` is accepted for `14cos(7x)`. Comparing arguments as written would also reject `ln(-4+x)` for `ln(x-4)`; needs a careful design.
-- `R=05` is read as `R=5` in value mode.
-- Two `exp-modelling` time questions (keys 5.49 and 24.8) reject an invented unit, which is correct, but should say the unit is not needed.
-- Value mode does not use `sameAlgebra`: `(1-x)^2` for `(x-1)^2` works in exact mode only.
+- ~~`R=05` is read as `R=5` in value mode.~~ Done (11 Dec 2026): a zero followed by another digit (`05`, `005`, `05.0`) is not read as a number; `0`, `0.5`, `.5` and `5.0` still are.
+- ~~Two `exp-modelling` time questions (keys 5.49 and 24.8) reject an invented unit, but should say the unit is not needed.~~ Done (11 Dec 2026): where the question uses no unit of that kind, a right number with a unit gets "The number is right. You do not need a unit here."
+- ~~Value mode does not use `sameAlgebra`.~~ Done (11 Dec 2026): value mode accepts `(1-x)^2` for `(x-1)^2`, but only for a key that is an expression (a key of bare letters such as `AB` stays a name); the "longer" and `simplified` rules apply as in exact mode.
 - `5/6π` is read as `5π/6`; documented, not ambiguous in any current key.
-- A third independent review of the whole checker was **not** done (two were). Consider one regression sweep after the next large change.
+- A third independent review of the whole checker was **not** done (two were). The regression sweep is now `test-unit/book-answer-sweep.test.mjs`: every listed answer on every built course page must be accepted with its own mode, options and question context.
+- GCSE and A-level completed-square questions (16 older ones) now carry `data-form="squared-bracket"` (done 11 Dec 2026); `test-unit/book-answer-round.test.mjs` fails if a new one is missing it.
 - `e^x`, `ln|x|` typing: students must type `ln|x|`; `ln(abs(x))` is not accepted.
 
 ## 4. Further Pure Maths (an online course; plan merged as #143)

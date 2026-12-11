@@ -214,6 +214,7 @@ export function parseNumber(raw, { decimalComma = false, thousandsSpace = true }
     if (Number(m[2]) === 0) return null;
     value = Number(m[1]) / Number(m[2]);
   } else if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) {
+    if (/^-?0\d/.test(s)) return null; // "05" and "05.0": a leading zero is not how a number is written ("0", "0.5" and ".5" are fine)
     value = Number(s);
   }
   if (value === null || Number.isNaN(value)) return null;
@@ -335,23 +336,42 @@ function unitNamed(typedUnit) {
   return UNIT_TABLE.find((u) => u.typed.test(t)) ?? null;
 }
 
-/** True when a unit was typed after the number and the question does not use a unit of that kind. */
-export function unitMismatch(input, context) {
+/**
+ * The one unit a question asks for ("into minutes", "in grams", "to metres", "in km/h"), or null when it names none or names two different ones.
+ * A unit of one letter is never taken from the question ("in m" may be a letter), and a unit followed by a number ("to day 5") is a label, not a unit.
+ */
+function unitAskedFor(squashedText) {
+  const asked = new Set();
+  for (const found of squashedText.matchAll(/\b(?:in|into|to)\s+([a-z][a-z0-9/]*(?:\s+per\s+[a-z]+)?)(?!\s*\d)/g)) {
+    const unit = found[1].length > 1 ? unitNamed(found[1]) : null;
+    if (unit && unit.name !== 'pound') asked.add(unit); // "in pounds" is money as often as mass
+  }
+  return asked.size === 1 ? [...asked][0] : null;
+}
+
+/**
+ * What is wrong with the unit typed after a number, given the question: 'wrong' (the question uses a different unit), 'unneeded'
+ * (the question uses no unit of that kind at all, so none is needed) or null (no unit typed, or a fitting one).
+ */
+export function unitProblem(input, context) {
   const typedUnit = cleanParts(input).unit;
-  if (typedUnit === '' || !context) return false;
+  if (typedUnit === '' || !context) return null;
   const typed = unitNamed(typedUnit);
-  if (!typed) return false; // "units", "degrees" and the like are never wrong
+  if (!typed) return null; // "units", "degrees" and the like are never wrong
   const text = squash(context);
   // The unit the question asks for ("in square metres", "give your answer in cm3"): a different kind is wrong (200 metres for an area).
   const askedFor = /\bin\s+(m2|cm2|mm2|km2|m3|cm3|mm3)\b/.exec(text);
-  if (askedFor && unitNamed(askedFor[1]) && unitNamed(askedFor[1]).kind !== typed.kind) return true;
+  if (askedFor && unitNamed(askedFor[1]) && unitNamed(askedFor[1]).kind !== typed.kind) return 'wrong';
+  // "Change 2.5 hours into minutes": the unit the answer is in is the one asked for, not the one the question starts from.
+  const target = unitAskedFor(text);
+  if (target && target !== typed) return 'wrong';
   // "pounds" is also money: it is a unit of mass only where the question is about mass.
   const isAboutMass = /\b(?:kg|kilograms?|grams?|ounces?|oz|lbs?|mass|weigh\w*)\b/.test(text);
-  if (typed.name === 'pound' && !isAboutMass) return false;
+  if (typed.name === 'pound' && !isAboutMass) return null;
   const mentioned = UNIT_TABLE.filter((u) => text.search(u.inText) !== -1 && (u.name !== 'pound' || isAboutMass));
   const sameKind = mentioned.filter((u) => u.kind === typed.kind);
-  if (sameKind.length > 0 && !sameKind.includes(typed)) return true;
-  if (typed.kind === 'time' && sameKind.length === 0) return true; // "8 days" where the question has no time in it
+  if (sameKind.length > 0 && !sameKind.includes(typed)) return 'wrong';
+  if (typed.kind === 'time' && sameKind.length === 0) return 'unneeded'; // "8 days" where the question has no time in it
   // The last number-and-unit in the solution is the answer's own unit: a different kind of unit is wrong.
   let last = null;
   let lastAt = -1;
@@ -360,7 +380,12 @@ export function unitMismatch(input, context) {
       if (hit.index > lastAt) { lastAt = hit.index; last = u; }
     }
   }
-  return last !== null && last.kind !== typed.kind;
+  return last !== null && last.kind !== typed.kind ? 'wrong' : null;
+}
+
+/** True when a unit was typed after the number and the question does not use a unit of that kind, or asks for another. */
+export function unitMismatch(input, context) {
+  return unitProblem(input, context) !== null;
 }
 
 // A key written with a decimal comma or pair ("2,5") must stay a pair.
@@ -577,7 +602,10 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   const sign = PLUS_OR_MINUS.exec(key);
   if (sign && SYMBOLIC_ROOT.test(key.slice(sign[0].length)) && list.some((a) => textKey(a) === key.slice(sign[0].length))) return true;
   if (list.some((a) => sameEquation(typed, a))) return true;
-  return mode === 'exact' && list.some((a) => sameAlgebra(typed, a) === 'same' && !(options.simplified && notFullySimplified(typed, a)));
+  // Value mode reads algebra the same way, but only for a key that is an expression: a key of bare letters ("AB", "ab") is a name, not a product.
+  // Not a key with i or j in it either: those are the unit vectors (or the imaginary unit), and a vector answer is not reordered.
+  const isExpression = (a) => mode === 'exact' || (/[()^+\-/]/.test(clean(a).replace(/^-/, '')) && !/[ij]/.test(clean(a)));
+  return list.some((a) => isExpression(a) && sameAlgebra(typed, a) === 'same' && !(options.simplified && notFullySimplified(typed, a)));
 }
 
 /**
@@ -932,7 +960,9 @@ export function feedbackFor(input, answers, context = '') {
   const keyValues = list.map((a) => parseNumber(a)).filter((x) => x !== null);
   // A time typed with a dot or a space ("18.15") where the key is written with a colon ("18:15"): a punctuation slip, not a size slip.
   if (list.some((a) => String(a).includes(':')) && /^\d{1,2}[. ]\d{2}$/.test(typed)) return 'Use a colon between the hours and the minutes, like 07:30.';
-  if (context && unitMismatch(typed, context) && typedValue !== null && keyValues.some((k) => close(typedValue, k))) return 'Check the unit. The number is right, but that unit does not fit the question.';
+  const unitFault = context && typedValue !== null && keyValues.some((k) => close(typedValue, k)) ? unitProblem(typed, context) : null;
+  if (unitFault === 'unneeded') return 'The number is right. You do not need a unit here.';
+  if (unitFault === 'wrong') return 'Check the unit. The number is right, but that unit does not fit the question.';
   // A right value under a name the question does not use ("S_9 = 1060" where S_10 is asked): say so, not "very near".
   if (nameOf(typed) !== '' && !namedValues(typed)) {
     const bare = dropPrefix(dropPrefix(lower(typed)));
