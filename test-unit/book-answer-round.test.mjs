@@ -193,6 +193,37 @@ test('F3: a squared bracket may be written ^(2), with nested brackets or a divis
   assert.ok(matches('(x+(3/2))^2-5/4', ['(x+3/2)^2-5/4'], 'exact', '', form));
 });
 
+// Round 2. R1: the page text has the question number glued to the first word and the Listen label glued after the full stop.
+const REAL_PAGE_TEXT = '3Change 2.5 hours into minutes.Listen 2.5 × 60 = 150 minutes.';
+test('R1: the instruction is found in the text exactly as the browser gives it', () => {
+  assert.ok(!matches('150 hours', ['150'], 'value', REAL_PAGE_TEXT));
+  assert.ok(!matches('150 hours', ['150'], 'value', { question: '3Change 2.5 hours into minutes.Listen', solution: '2.5 × 60 = 150 minutes.' }));
+  assert.ok(matches('150 minutes', ['150'], 'value', REAL_PAGE_TEXT));
+  assert.ok(matches('150', ['150'], 'value', REAL_PAGE_TEXT));
+  assert.ok(!matches('2 hours', ['2'], 'value', '7Find the time, in minutes, to travel 2 km.Listen'));
+});
+
+// R2: terms inside a function's bracket may come in another order; the function names stay whole
+test('R2: a function argument may be reordered, a function name never', () => {
+  assert.ok(matches('ln(x+sqrt(25+x^2))', ['ln(x+sqrt(x^2+25))'], 'exact'));
+  assert.ok(matches('ln(sqrt(25+x^2)+x)', ['ln(x+sqrt(x^2+25))'], 'exact'));
+  assert.ok(matches('sqrt(1+x)', ['sqrt(x+1)'], 'exact'));
+  assert.ok(matches('sqrt(1+x)', ['sqrt(x+1)'], 'value'));
+  assert.ok(matches('sin(x+1)', ['sin(1+x)'], 'exact'));
+  assert.ok(!matches('ln(x+sqrt(25-x^2))', ['ln(x+sqrt(x^2+25))'], 'exact'));
+  assert.ok(!matches('ln(qsrt(3))', ['ln(sqrt(3))'], 'exact'));
+  assert.ok(!matches('ln(qsrt(x))', ['ln(sqrt(x))'], 'exact'));
+  assert.ok(!matches('sqrt(1-x)', ['sqrt(x-1)'], 'exact'));
+  assert.ok(!matches('10sqrt(5)/5', ['2sqrt(5)'], 'exact'));
+});
+
+// R3: a bearing with a decimal
+test('R3: a decimal bearing keeps its three figures too', () => {
+  assert.ok(matches('073.7', ['073.7'], 'value'));
+  assert.ok(!matches('73.7', ['073.7'], 'value'));
+  assert.equal(feedbackFor('73.7', ['073.7']), 'That is the right angle. Write a bearing with three figures, like 045.');
+});
+
 // A1: a bracket's sign may flip only where the power is an even whole number
 test('A1: value mode reads (1-x) as (x-1) only under an even whole power', () => {
   for (const [typed, key] of [['(1-x)^2', '(x-1)^2'], ['(1-x)^4', '(x-1)^4'], ['(1-x)^(2)', '(x-1)^(2)'], ['(1-x)^-2', '(x-1)^-2']]) assert.ok(matches(typed, [key], 'value'), typed);

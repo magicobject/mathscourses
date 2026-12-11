@@ -80,6 +80,19 @@ function optionParts(node) {
   });
 }
 
+/**
+ * The words of a question or its worked solution as a reader sees them, for the answer checker's unit rules: the question number, the
+ * Listen button and any other control are left out, and each paragraph, list item or line is set apart by a space, so "3Change 2.5 hours
+ * into minutes.Listen" reaches the checker as "Change 2.5 hours into minutes."
+ */
+function readableText(node) {
+  if (!node) return '';
+  const copy = node.cloneNode(true);
+  copy.querySelectorAll('.qnum, .listen, button, script, style').forEach((control) => control.remove());
+  copy.querySelectorAll('p, li, div, br, ol, ul, h3, h4, figure, tr').forEach((block) => { block.before(' '); block.after(' '); });
+  return copy.textContent.replace(/\s+/g, ' ').trim();
+}
+
 function shuffle(list) {
   for (let i = list.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -478,7 +491,7 @@ export function enhanceQuestion(q, index) {
         return;
       }
       // The question and its worked solution tell the checker which units are sensible (a typed "60 km" is not right for metres).
-      const unitContext = { question: text?.textContent ?? '', solution: solution?.textContent ?? '' };
+      const unitContext = { question: readableText(text), solution: readableText(solution) };
       if (matches(value, answers, mode, unitContext, options)) {
         input.readOnly = true;
         if (grid) { grid.mark(matrixCellStates(value, answers)); grid.lock(); }

@@ -50,7 +50,7 @@ function ordinalEnding(n, typed) {
 }
 
 // Function names. In algebra each is one symbol with its argument: "ln" is never the letters l times n.
-const FUNCTION_NAMES = 'arcsinh|arccosh|arctanh|arsinh|arcosh|artanh|arcsin|arccos|arctan|cosech|sinh|cosh|tanh|sech|coth|cosec|sin|cos|tan|sec|cot|ln|log|exp';
+const FUNCTION_NAMES = 'arcsinh|arccosh|arctanh|arsinh|arcosh|artanh|arcsin|arccos|arctan|cosech|sinh|cosh|tanh|sech|coth|cosec|sin|cos|tan|sec|cot|ln|log|exp|sqrt';
 const GREEK = '[\\u03b1-\\u03c9]';
 
 // The name of the thing asked for, then "=": dropped, so "S_10 = 1060" is read as 1060. One of
@@ -352,29 +352,30 @@ function splitContext(context) {
 }
 
 // An instruction that names the unit of the answer: "Give your answer in grams", "Change 2.5 hours into minutes", "Find the time, in minutes".
-const INSTRUCTION_VERB = /\b(?:give|write|state|answer|express|convert|change|round|work out|find|calculate|how long|how far|how fast|what is|show|leave)\b/;
+const INSTRUCTION_VERB = /(?<![a-z])(?:give|write|state|answer|express|convert|change|round|work out|find|calculate|how long|how far|how fast|what is|show|leave)(?![a-z])/;
 // Words that make an "in X" after the instruction a description ("where w is its weight in kg"), not the unit to answer in.
-const DESCRIBING_WORD = /\b(?:where|is|are|was|were|measured|given|has|have|being|which)\b/;
+const DESCRIBING_WORD = /(?<![a-z])(?:where|is|are|was|were|measured|given|has|have|being|which)(?![a-z])/;
 
 /**
  * The one unit a question asks for ("into minutes", "in grams", "to metres", "in km/h", "how many minutes"), or null when it names none or two.
  * Only an instruction in the question counts, never a description of a quantity ("w is its weight in kg"). A unit of one letter is never
  * taken ("in m" may be a letter), and a unit followed by a number ("to day 5") is a label, not a unit. "Pounds" may be money, so it is skipped.
- * @param {string} squashedQuestion the question text, as squash writes it
+ * The text may come as the page gives it, with the question number in front of the first word ("3Change ...") and a label after the last full stop.
+ * @param {string} questionText the question text as written (squash is applied here, after the sentences are split on their capitals)
  */
-function unitAskedFor(squashedQuestion) {
+function unitAskedFor(questionText) {
   const asked = new Set();
   const note = (word) => {
     const unit = word.length > 1 ? unitNamed(word) : null;
     if (unit && unit.name !== 'pound') asked.add(unit);
   };
-  for (const sentence of squashedQuestion.split(/[.?!]+(?=\s|$)/)) {
-    const howMany = /\bhow many\s+([a-z][a-z0-9]*)/.exec(sentence);
+  for (const sentence of questionText.split(/[.?!]+(?=\s|$|[A-Z])/).map(squash)) {
+    const howMany = /(?<![a-z])how many\s+([a-z][a-z0-9]*)/.exec(sentence);
     if (howMany) note(howMany[1]);
     const verb = INSTRUCTION_VERB.exec(sentence);
     if (!verb) continue;
     const rest = sentence.slice(verb.index + verb[0].length);
-    for (const found of rest.matchAll(/\b(?:in|into|to)\s+([a-z][a-z0-9/]*(?:\s+per\s+[a-z]+)?)(?!\s*\d)/g)) {
+    for (const found of rest.matchAll(/(?<![a-z])(?:in|into|to)\s+([a-z][a-z0-9/]*(?:\s+per\s+[a-z]+)?)(?!\s*\d)/g)) {
       if (DESCRIBING_WORD.test(rest.slice(0, found.index))) break;
       note(found[1]);
     }
@@ -401,7 +402,7 @@ export function unitProblem(input, context) {
   if (askedFor && unitNamed(askedFor[1]) && unitNamed(askedFor[1]).kind !== typed.kind) return 'wrong';
   if (askedFor && unitNamed(askedFor[1]) === typed) return null; // the unit the question asks for is always right, whatever units its solution passes through
   // "Change 2.5 hours into minutes": the unit the answer is in is the one asked for, not the one the question starts from.
-  const target = unitAskedFor(squash(question));
+  const target = unitAskedFor(question);
   if (target && target !== typed) return 'wrong';
   if (target === typed) return null; // the unit the question asks for is always right, whatever units its solution passes through
   const mentioned = UNIT_TABLE.filter((u) => text.search(u.inText) !== -1 && (u.name !== 'pound' || isAboutMass));
@@ -760,7 +761,7 @@ function sameEquation(input, key) {
 const ALG_OK = /^[0-9a-zA-Z.+\-*/^()\s]+$/;
 
 const FUNCTION_AT = new RegExp(`^(?:${FUNCTION_NAMES})`);
-const SAMPLE_LETTERS = (ch) => [1.37, 2.11, 0.73].map((k) => k * (ch.charCodeAt(0) - 94)); // fixed values, to tell two arguments apart
+const SAMPLE_LETTERS = (ch) => [1.37, 2.11, 0.73].map((k) => k * (ch.charCodeAt(0) - (ch < 'a' ? 60 : 94))); // fixed values, to tell two arguments apart
 
 /**
  * Each function with its argument ("ln4", "ln(4)", "sin2x", "cos^2(x)") becomes one capital letter, the same
@@ -805,10 +806,11 @@ function atomise(src, table) {
     }
     const inner = atomise(arg, table);
     // A root inside a function ("ln(sqrt(3))") is not read as the letters s, q, r, t: "ln(qsrt(3))" would be the same product. Compared as written instead.
+    if (name === 'sqrt' && !/[a-zA-Z]/.test(inner)) throw new Error('numeric root'); // a root of numbers only is compared as written
     if (/sqrt/.test(inner)) throw new Error('root');
     let id;
-    if (/[a-z]/.test(inner) && /^[0-9a-z.+\-*/^()]+$/.test(inner)) {
-      const letters = [...new Set(inner.replace(/[^a-z]/g, ''))];
+    if (/[a-zA-Z]/.test(inner) && /^[0-9a-zA-Z.+\-*/^()]+$/.test(inner)) {
+      const letters = [...new Set(inner.replace(/[^a-zA-Z]/g, ''))]; // a capital is a function already read: ln(x+sqrt(25+x^2)) is ln(sqrt(x^2+25)+x)
       id = [0, 1, 2].map((k) => algEval(inner, Object.fromEntries(letters.map((ch) => [ch, SAMPLE_LETTERS(ch)[k]]))).toPrecision(12)).join(',');
     } else {
       id = `"${inner.replace(/^\((.*)\)$/, '$1')}"`;
@@ -1033,7 +1035,7 @@ export function feedbackFor(input, answers, contextInput = '') {
   const typedText = cleanParts(typed).text;
   const typedNumber = parseNumber(withoutZeros(typedText));
   if (typedNumber !== null) {
-    const bearingKeys = list.filter((a) => /^0\d\d$/.test(String(a).trim())).map(Number);
+    const bearingKeys = list.filter((a) => /^0\d\d(?:\.\d+)?$/.test(String(a).trim())).map(Number);
     if (bearingKeys.some((key) => close(typedNumber, key))) return 'That is the right angle. Write a bearing with three figures, like 045.';
     if (typedText !== withoutZeros(typedText) && keyValues.some((k) => close(typedNumber, k))) return 'Do not put a zero in front of a whole number.';
   }
