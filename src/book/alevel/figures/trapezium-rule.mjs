@@ -317,7 +317,7 @@ export const FIGURES = {
     const id = 'trapezium-rule-inner';
     const p = sketch(id, { xmin: -0.35, xmax: 2.3, ymin: -0.9, ymax: 4.7, rows: 2, height: 560 });
     keyRow(p, id, 0, 'curve', 'The curve y = x^2');
-    keyRow(p, id, 1, 'shade', 'Shaded: 4 inner rectangles');
+    keyRow(p, id, 1, 'shade', 'Shaded: 4 left-hand rectangles');
     const pts = [[0, 0]];
     for (let k = 0; k < 4; k += 1) pts.push([k * 0.5, sq(k * 0.5)], [(k + 1) * 0.5, sq(k * 0.5)]);
     pts.push([2, 0]);
@@ -337,7 +337,7 @@ export const FIGURES = {
     const id = 'trapezium-rule-outer';
     const p = sketch(id, { xmin: -0.35, xmax: 2.3, ymin: -0.9, ymax: 4.7, rows: 2, height: 560 });
     keyRow(p, id, 0, 'curve', 'The curve y = x^2');
-    keyRow(p, id, 1, 'shade', 'Shaded: 4 outer rectangles');
+    keyRow(p, id, 1, 'shade', 'Shaded: 4 right-hand rectangles');
     const pts = [[0, 0]];
     for (let k = 0; k < 4; k += 1) pts.push([k * 0.5, sq((k + 1) * 0.5)], [(k + 1) * 0.5, sq((k + 1) * 0.5)]);
     pts.push([2, 0]);
@@ -370,13 +370,13 @@ export const FIGURES = {
     });
   },
 
-  // ---- question figure: a curve and a line enclose the region R ----
+  // ---- question figure: a curve and a line enclose the region S ----
   'trapezium-rule-q-region': () => {
     const id = 'trapezium-rule-q-region';
     const p = sketch(id, { xmin: -0.3, xmax: 2.6, ymin: -1.2, ymax: 11, rows: 3, height: 560 });
     keyRow(p, id, 0, 'curve', 'The curve y = x^3');
     keyRow(p, id, 1, 'curve-b', 'The line y = 4x');
-    keyRow(p, id, 2, 'shade', 'Shaded: the region R');
+    keyRow(p, id, 2, 'shade', 'Shaded: the region S');
     const pts = [];
     for (let i = 0; i <= 120; i += 1) { const x = (2 * i) / 120; pts.push([x, 4 * x]); }
     for (let i = 120; i >= 0; i -= 1) { const x = (2 * i) / 120; pts.push([x, cube(x)]); }
@@ -384,8 +384,8 @@ export const FIGURES = {
     draw(p, id, [{ name: 'cube', fn: cube, from: 0, to: 2.2 }, { name: 'line', cls: 'curve-b', fn: (x) => 4 * x, from: 0, to: 2.2 }]);
     return finish(p, {
       id,
-      title: 'The curve y = x cubed and the straight line y = 4x, which enclose a shaded region R',
-      desc: 'The curve y = x cubed and the straight line y = 4x, which is dashed. Both start at the origin and rise to the right. They cross at the origin and again at the right-hand end of the shaded region R. Between the two crossing points the line is above the curve, and the region R lies between them. The curve climbs more steeply than the line after the second crossing point.',
+      title: 'The curve y = x cubed and the straight line y = 4x, which enclose a shaded region S',
+      desc: 'The curve y = x cubed and the straight line y = 4x, which is dashed. Both start at the origin and rise to the right. They cross at the origin and again at the right-hand end of the shaded region S. Between the two crossing points the line is above the curve, and the region S lies between them. The curve climbs more steeply than the line after the second crossing point.',
     });
   },
 };

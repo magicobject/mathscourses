@@ -73,7 +73,12 @@
   <div class="wrap narrow">
     <h2>1. Expanding a bracket, and Pascal&rsquo;s triangle</h2>
     <p>A {term:binomial} is a bracket with two terms in it, such as {m:(a+b)} or {m:(1+2x)}. To <b>expand</b> a bracket is to multiply it out. You already know {m:(a+b)^2=a^2+2ab+b^2}. Multiply that by one more {m:(a+b)} and you get the cube:</p>
-    <p>{m:(a+b)^3=(a+b)(a^2+2ab+b^2)=a^3+3a^2 b+3a b^2+b^3}.</p>
+    <p>{m:(a+b)^3=(a+b)(a^2+2ab+b^2)}. Multiply each term of the long bracket by a, then by b.</p>
+    <ul class="tick">
+      <li>Multiply by a: {m:a^3+2a^2 b+a b^2}.</li>
+      <li>Multiply by b: {m:a^2 b+2a b^2+b^3}.</li>
+      <li>Add them and collect like terms: {m:(a+b)^3=a^3+3a^2 b+3a b^2+b^3}.</li>
+    </ul>
     <p>Look at the pattern. It is the same for every power n.</p>
     <div class="key">
       <p><b>Key idea:</b> the shape of the {term:binomial-expansion|binomial expansion} of {m:(a+b)^n}.</p>
@@ -82,10 +87,11 @@
         <li>The power of a starts at n and goes down by 1 each term, to 0.</li>
         <li>The power of b starts at 0 and goes up by 1 each term, to n.</li>
         <li>In every term the two powers add up to n.</li>
-        <li>The numbers in front of the terms are the {term:coefficient|coefficients}. They come from {term:pascals-triangle|Pascal&rsquo;s triangle}.</li>
+        <li>Each term has a number from {term:pascals-triangle|Pascal&rsquo;s triangle} in front. For {m:(a+b)^n} these are the {term:coefficient|coefficients}. When a or b is itself a number, the coefficient also includes the powers of that number.</li>
       </ul>
     </div>
     <p>Pascal&rsquo;s triangle is a triangle of numbers. Each row starts and ends with 1. Every other number is the sum of the two numbers above it. The top row, a single 1, is row 0. Row n gives the coefficients for the power n.</p>
+    <p>Check it on what you know. {m:(a+b)^2} has coefficients 1, 2, 1: that is row 2. {m:(a+b)^3} has coefficients 1, 3, 3, 1: that is row 3. Why do you add? In the cube, {m:3a^2 b} came from two places: {m:2ab*a} and {m:a^2*b}. So {m:3=2+1}, the sum of the two numbers above it in row 2.</p>
     <div class="worked">
       <h3>Worked example: building the next row</h3>
       <p>Row 5 is 1, 5, 10, 10, 5, 1. Write down row 6.</p>
@@ -196,16 +202,20 @@
     <p>Pascal&rsquo;s triangle is quick for a small power. For a big power, such as 15, it would take too many rows. You need a way to find any number in the triangle directly.</p>
     <p>A {term:factorial|factorial} is a product of whole numbers counting down to 1. The symbol {m:n!} is read &ldquo;n factorial&rdquo;. For example {m:5! =5*4*3*2*1=120}. By agreement {m:0! =1}.</p>
     <p>The {term:ncr|nCr} number is the number in row n, position r of Pascal&rsquo;s triangle. Position counting starts at 0. It is read &ldquo;n choose r&rdquo;. It is written <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>. The stacked form <math alttext="n over r"><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>r</mi></mfrac><mo>)</mo></mrow></math> means the same thing.</p>
+    <p>Why is it called &ldquo;choose&rdquo;? Write {m:(a+b)^3} as {m:(a+b)(a+b)(a+b)}. To multiply out, you pick a or b from each bracket. To get {m:a^2 b}, you pick b from one bracket and a from the other two. You can choose that one bracket in 3 ways. So the coefficient of {m:a^2 b} is 3, which is <math alttext="3C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>3</mn></mmultiscripts></math>.</p>
+    <p>In general, a term with {m:b^r} comes from picking b in exactly r of the n brackets. The number of ways to choose those r brackets is <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>. That is why <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> is the coefficient.</p>
+    <p>The formula below comes from counting. Take 5 brackets and choose 2 of them. There are 5 ways to pick the first and 4 ways to pick the second: {m:5*4=20}. But bracket 1 then bracket 3 is the same choice as bracket 3 then bracket 1. So each pair is counted {m:2! =2} times. That leaves {m:frac(5*4, 2!)=10} choices. Since {m:5*4=frac(5!, 3!)}, this is {m:frac(5!, 2!3!)}. Row 5, position 2 of the triangle is 10.</p>
     <div class="key">
       <p><b>Key idea:</b> the formula for <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>.</p>
-      {md:frac(n!, r!(n-r)!)}
+      <p><math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> = {m:frac(n!, r!(n-r)!)}</p>
       <ul class="tick">
-        <li>Your calculator has an nCr button. Use it to check your working.</li>
+        <li>A scientific calculator has an nCr button (the calculator on this page does not). For <math alttext="7C3"><mmultiscripts><mi>C</mi><mn>3</mn><none/><mprescripts/><none/><mn>7</mn></mmultiscripts></math> press 7, then nCr, then 3, then =. You get 35. Use it to check your working.</li>
+        <li>{m:0! =1} makes the formula give <math alttext="nC0"><mmultiscripts><mi>C</mi><mn>0</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> = {m:frac(n!, 0!n!)=1}, the 1 at the start of each row.</li>
+        <li><math alttext="nC1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> is n. It is the second number in each row.</li>
         <li><math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> and <math alttext="nCn-r"><mmultiscripts><mi>C</mi><mrow><mi>n</mi><mo>&minus;</mo><mi>r</mi></mrow><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> are equal, because the triangle is the same read from the left or from the right.</li>
         <li><math alttext="nC0"><mmultiscripts><mi>C</mi><mn>0</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> and <math alttext="nCn"><mmultiscripts><mi>C</mi><mi>n</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> are both 1. These are the ends of each row.</li>
       </ul>
     </div>
-    <p>Why does this count the right thing? To expand {m:(a+b)^n}, you pick a or b from each of the n brackets. A term with {m:b^r} comes from picking b in exactly r of the brackets. The number of ways to choose which r brackets is <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>. That is why <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> is the coefficient.</p>
     <div class="worked">
       <h3>Worked example: factorials</h3>
       <p>Work out {m:6!} and {m:frac(8!, 6!)}.</p>
@@ -230,7 +240,8 @@
       <p>Work out <math alttext="12C10"><mmultiscripts><mi>C</mi><mn>10</mn><none/><mprescripts/><none/><mn>12</mn></mmultiscripts></math>.</p>
       <ol class="steps">
         <li><math alttext="12C10"><mmultiscripts><mi>C</mi><mn>10</mn><none/><mprescripts/><none/><mn>12</mn></mmultiscripts></math> equals <math alttext="12C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>12</mn></mmultiscripts></math>, because {m:12-10=2}. Choosing 10 to include is the same as choosing 2 to leave out.</li>
-        <li><math alttext="12C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>12</mn></mmultiscripts></math> = {m:frac(12*11, 2)=frac(132, 2)=66}.</li>
+        <li><math alttext="12C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>12</mn></mmultiscripts></math> = {m:frac(12!, 2!10!)}. Write {m:12! =12*11*10!}. The {m:10!} cancels.</li>
+        <li>So <math alttext="12C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>12</mn></mmultiscripts></math> = {m:frac(12*11, 2)=frac(132, 2)=66}.</li>
         <li>So <math alttext="12C10"><mmultiscripts><mi>C</mi><mn>10</mn><none/><mprescripts/><none/><mn>12</mn></mmultiscripts></math> = {m:66}.</li>
       </ol>
     </div>
@@ -238,7 +249,8 @@
       <h3>Worked example: a missing n</h3>
       <p>Find the value of n, if <math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> = {m:21}.</p>
       <ol class="steps">
-        <li><math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> = {m:frac(n(n-1), 2)}. Set it equal to 21: {m:frac(n(n-1), 2)=21}.</li>
+        <li><math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> = {m:frac(n!, 2!(n-2)!)}. Write {m:n! =n(n-1)(n-2)!}. The {m:(n-2)!} cancels.</li>
+        <li>So <math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> = {m:frac(n(n-1), 2)}. Set it equal to 21: {m:frac(n(n-1), 2)=21}.</li>
         <li>Multiply by 2: {m:n(n-1)=42}.</li>
         <li>Two consecutive whole numbers that multiply to 42 are 7 and 6. So {m:n=7}.</li>
         <li>Check: <math alttext="7C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>7</mn></mmultiscripts></math> = {m:frac(7*6, 2)=21}.</li>
@@ -278,11 +290,11 @@
       <div class="solution"><p><math alttext="8C3"><mmultiscripts><mi>C</mi><mn>3</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math> = {m:frac(8*7*6, 3*2*1)=frac(336, 6)=56}. Check: row 8 is 1, 8, 28, 56, 70, 56, 28, 8, 1. Position 3 is 56.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is equal to 10C7?</p>
+      <p class="qtext">Which of these is equal to <math alttext="10C7"><mmultiscripts><mi>C</mi><mn>7</mn><none/><mprescripts/><none/><mn>10</mn></mmultiscripts></math>?</p>
       <ul class="options">
-        <li data-correct>10C3, because {m:10-7=3}</li>
-        <li data-why="10C4 would need 10 &minus; r = 7 with r = 4, but 10 &minus; 4 = 6. The partner of 10C7 is 10C3.">10C4, because {m:7-3=4}</li>
-        <li data-why="The two numbers are not swapped. In nCr the top number is the total. 7C10 has no meaning, because you cannot choose 10 from 7.">7C10, because the numbers swap</li>
+        <li data-correct><math alttext="10C3"><mmultiscripts><mi>C</mi><mn>3</mn><none/><mprescripts/><none/><mn>10</mn></mmultiscripts></math>, because {m:10-7=3}</li>
+        <li data-why="10C4 would need 10 &minus; r = 7 with r = 4, but 10 &minus; 4 = 6. The partner of 10C7 is 10C3."><math alttext="10C4"><mmultiscripts><mi>C</mi><mn>4</mn><none/><mprescripts/><none/><mn>10</mn></mmultiscripts></math>, because {m:7-3=4}</li>
+        <li data-why="The two numbers are not swapped. In nCr the top number is the total. 7C10 has no meaning, because you cannot choose 10 from 7."><math alttext="7C10"><mmultiscripts><mi>C</mi><mn>10</mn><none/><mprescripts/><none/><mn>7</mn></mmultiscripts></math>, because the numbers swap</li>
       </ul>
       <ol class="ladder"><li><math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> equals <math alttext="nCn-r"><mmultiscripts><mi>C</mi><mrow><mi>n</mi><mo>&minus;</mo><mi>r</mi></mrow><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>.</li><li>Here {m:n=10} and {m:r=7}.</li></ol>
       <div class="solution"><p><math alttext="10C7"><mmultiscripts><mi>C</mi><mn>7</mn><none/><mprescripts/><none/><mn>10</mn></mmultiscripts></math> = <math alttext="10C10-7"><mmultiscripts><mi>C</mi><mrow><mn>10</mn><mo>&minus;</mo><mn>7</mn></mrow><none/><mprescripts/><none/><mn>10</mn></mmultiscripts></math> = <math alttext="10C3"><mmultiscripts><mi>C</mi><mn>3</mn><none/><mprescripts/><none/><mn>10</mn></mmultiscripts></math>. Both equal {m:120}.</p></div>
@@ -306,6 +318,7 @@
   <div class="wrap narrow">
     <h2>3. Expanding (a + bx) to a power</h2>
     <p>Now put the pieces together. The {term:binomial-expansion|binomial expansion} of {m:(a+b)^n} uses <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> for the coefficient of each term. The term with {m:b^r} is <math alttext="nCr"><mmultiscripts><mi>C</mi><mi>r</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> {m:a^(n-r) b^r}.</p>
+    <p>In section 1 the bracket was {m:(a+b)^n}. Now the second term has an x in it, so write it as {m:bx}. Everywhere b stood before, put {m:bx}. From here on, b is the number in front of x.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:general-term|general term}.</p>
       <p>{m:(a+bx)^n=a^n+}<math alttext="nC1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> {m:a^(n-1)(bx)+}<math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> {m:a^(n-2)(bx)^2+}&hellip;{m:+(bx)^n}</p>
@@ -322,7 +335,7 @@
       <ol class="steps">
         <li>Use row 5: 1, 5, 10, 10, 5, 1. Here a is 1 and bx is {m:2x}.</li>
         <li>The powers of {m:2x} are {m:1}, {m:2x}, {m:4x^2}, {m:8x^3}, {m:16x^4}, {m:32x^5}.</li>
-        <li>Multiply each by its coefficient: {m:1}, {m:10x}, {m:40x^2}, {m:80x^3}, {m:80x^4}, {m:32x^5}.</li>
+        <li>Multiply each by its number from row 5: {m:1}, {m:10x}, {m:40x^2}, {m:80x^3}, {m:80x^4}, {m:32x^5}.</li>
         <li>{m:(1+2x)^5=1+10x+40x^2+80x^3+80x^4+32x^5}.</li>
         <li>Check: put {m:x=1}. The left side is {m:3^5=243}. The right side is {m:1+10+40+80+80+32=243}.</li>
       </ol>
@@ -384,7 +397,7 @@
     </div>
     <div class="q" data-answers="32+80x+80x^2" data-mode="exact">
       <p class="qtext">Find the first three terms of {m:(2+x)^5} in ascending powers of x. Type it like 1+3x+2x^2.</p>
-      <ol class="ladder"><li>Row 5 starts 1, 5, 10.</li><li>The powers of 2 go down from {m:2^5}: {m:32}, {m:16}, {m:8}.</li><li>Multiply the coefficient, the power of 2 and the power of x.</li></ol>
+      <ol class="ladder"><li>Row 5 starts 1, 5, 10.</li><li>The powers of 2 go down from {m:2^5}: {m:32}, {m:16}, {m:8}.</li><li>Multiply the number from row 5, the power of 2 and the power of x.</li></ol>
       <ul class="wrong"><li data-if="32+5x+10x^2">You left out the powers of 2 in the second and third terms. They are {m:2^4=16} and {m:2^3=8}.</li></ul>
       <div class="solution"><p>{m:32+5*16x+10*8x^2=32+80x+80x^2}.</p></div>
     </div>
@@ -414,7 +427,7 @@
       <p class="qtext">Find the last term of the expansion of {m:(2+3x)^6}. Type it like 5x^2.</p>
       <ol class="ladder"><li>The last term is {m:(3x)^6}.</li><li>The power 6 applies to the 3 and the x.</li></ol>
       <ul class="wrong"><li data-if="18x^6">You multiplied 3 by 6. The power applies to the 3: {m:3^6=729}.</li><li data-if="3x^6">You left out the power of 3. {m:(3x)^6=3^6 x^6}.</li></ul>
-      <div class="solution"><p>The last term is {m:(3x)^6=3^6 x^6=729x^6}. Its coefficient <math alttext="6C6"><mmultiscripts><mi>C</mi><mn>6</mn><none/><mprescripts/><none/><mn>6</mn></mmultiscripts></math> is 1.</p></div>
+      <div class="solution"><p>The last term is {m:(3x)^6=3^6 x^6=729x^6}. The number from the triangle is <math alttext="6C6"><mmultiscripts><mi>C</mi><mn>6</mn><none/><mprescripts/><none/><mn>6</mn></mmultiscripts></math> = 1, so the coefficient of {m:x^6} is 729.</p></div>
     </div>
   </div>
 </section>
@@ -554,10 +567,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: the coefficient of x</h3>
-      <p>The coefficient of x in the expansion of {m:(2+ax)^5} is 400. Find a.</p>
+      <p>The coefficient of x in the expansion of {m:(2+kx)^5} is 400. Find k.</p>
       <ol class="steps">
-        <li>{m:r=1}. The term is <math alttext="5C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>5</mn></mmultiscripts></math> {m:2^4(ax)=5*16*ax=80a x}.</li>
-        <li>So {m:80a=400}, which gives {m:a=5}.</li>
+        <li>{m:r=1}. The term is <math alttext="5C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>5</mn></mmultiscripts></math> {m:2^4(kx)=5*16*kx=80k x}.</li>
+        <li>So {m:80k=400}, which gives {m:k=5}.</li>
         <li>Check: {m:5*16*5=400}.</li>
       </ol>
     </div>
@@ -605,10 +618,10 @@
       <div class="solution"><p>{m:6k^2=54} gives {m:k^2=9}, so {m:k=3} (k is positive). Check: {m:6*3^2=54}.</p></div>
     </div>
     <div class="q" data-answers="-2" data-mode="value">
-      <p class="qtext">The coefficient of x in the expansion of {m:(3+ax)^4} is {m:-216}. Find a.</p>
-      <ol class="ladder"><li>{m:r=1}. The term is <math alttext="4C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>4</mn></mmultiscripts></math> {m:3^3(ax)=4*27*ax}.</li><li>The coefficient is {m:108a}. Solve {m:108a=-216}.</li></ol>
-      <ul class="wrong"><li data-if="2">You lost the minus sign. {m:108a=-216} gives a negative a.</li></ul>
-      <div class="solution"><p>{m:108a=-216} gives {m:a=-2}. Check: {m:4*27*(-2)=-216}.</p></div>
+      <p class="qtext">The coefficient of x in the expansion of {m:(3+kx)^4} is {m:-216}. Find k.</p>
+      <ol class="ladder"><li>{m:r=1}. The term is <math alttext="4C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>4</mn></mmultiscripts></math> {m:3^3(kx)=4*27*kx}.</li><li>The coefficient is {m:108k}. Solve {m:108k=-216}.</li></ol>
+      <ul class="wrong"><li data-if="2">You lost the minus sign. {m:108k=-216} gives a negative k.</li></ul>
+      <div class="solution"><p>{m:108k=-216} gives {m:k=-2}. Check: {m:4*27*(-2)=-216}.</p></div>
     </div>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">The coefficient of {m:x^2} in the expansion of {m:(1+x)^n} is 45, where n is a positive whole number. Find n.</p>
@@ -690,7 +703,7 @@
         <li>The calculator gives 1.126162. The estimate is correct to 5 decimal places.</li>
       </ol>
     </div>
-    <p><b>In context.</b> The expansion of {m:(0.7+0.3)^3} has terms {m:0.343}, {m:0.441}, {m:0.189} and {m:0.027}. They are the probabilities of 0, 1, 2 and 3 successes in three tries, when each try succeeds with probability 0.3. They add up to 1, because {m:(0.7+0.3)^3=1^3}. This is the link from the binomial expansion to the binomial distribution in statistics.</p>
+    <p><b>In context.</b> The expansion of {m:(0.7+0.3)^3} has terms {m:0.343}, {m:0.441}, {m:0.189} and {m:0.027}. They are the probabilities of 0, 1, 2 and 3 successes in three tries, when each try succeeds with probability 0.3. For example, {m:3*0.7^2*0.3=0.441}: there are 3 ways to choose which one try succeeds, times the chance of two fails and one success. You will meet this in statistics. You do not need it here. The four terms add up to 1, because {m:(0.7+0.3)^3=1^3}. This is the link from the binomial expansion to the binomial distribution in statistics.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Use the first three terms of a binomial expansion to estimate {m:1.01^10}.</p>
@@ -765,16 +778,17 @@
       <h3>Worked example: reading the first terms</h3>
       <p>The expansion of {m:(1+bx)^n} begins {m:1+12x+60x^2+}&hellip;. Find n and b. Here n is a positive whole number.</p>
       <ol class="steps">
-        <li>The coefficient of x is {m:nb=12}, so {m:b=frac(12, n)}.</li>
+        <li>The term in x is <math alttext="nC1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> {m:bx=nbx}. So {m:nb=12}, which gives {m:b=frac(12, n)}.</li>
         <li>The coefficient of {m:x^2} is <math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> {m:b^2=frac(n(n-1), 2)*b^2=60}.</li>
-        <li>Put {m:b=frac(12, n)} in: {m:frac(n(n-1), 2)*frac(144, n^2)=frac(72(n-1), n)=60}.</li>
-        <li>Then {m:72(n-1)=60n}, so {m:72n-72=60n} and {m:12n=72}. So {m:n=6}.</li>
+        <li>Put {m:b=frac(12, n)} in. Then {m:b^2=frac(144, n^2)}, so {m:frac(n(n-1), 2)*frac(144, n^2)=60}.</li>
+        <li>Cancel one n and halve 144: {m:frac(72(n-1), n)=60}.</li>
+        <li>Multiply both sides by n: {m:72(n-1)=60n}. So {m:72n-72=60n} and {m:12n=72}. So {m:n=6}.</li>
         <li>Then {m:b=frac(12, 6)=2}. Check: <math alttext="6C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>6</mn></mmultiscripts></math> {m:2^2=15*4=60}.</li>
       </ol>
     </div>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From a bracket with a minus sign to an expansion whose signs alternate.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From an expansion whose signs alternate to a bracket with a negative number. The first term is {m:a^n}. The sign of b is the sign of the second term.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From an expansion whose signs alternate to a bracket with a negative number. The first term is {m:a^n}. When a is positive, the sign of b is the sign of the second term.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: alternating signs</h3>
@@ -974,17 +988,17 @@
 <section class="exam-section">
   <div class="wrap narrow">
     <h2>Exam style</h2>
-    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer.</p>
-    <div class="q" data-answers="32+240x+720x^2" data-mode="exact" data-marks="3">
-      <p class="qtext">[3 marks] Find the first three terms, in ascending powers of x, of the expansion of {m:(2+3x)^5}. Type it like 1+3x+2x^2.</p>
-      <ol class="ladder"><li>Use the general term with {m:n=5}, {m:a=2} and {m:bx=3x}.</li><li>The first three terms have {m:r=0}, 1 and 2.</li><li>The coefficients are 1, 5 and 10.</li></ol>
-      <ul class="wrong"><li data-if="32+15x+90x^2">You left out the powers of 2. The terms are {m:5*2^4*3x} and {m:10*2^3*(3x)^2}.</li><li data-if="32+240x+240x^2">You did not square the 3 in the third term. {m:(3x)^2=9x^2}.</li></ul>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
+    <div class="q" data-answers="243+810x+1080x^2" data-mode="exact" data-marks="3">
+      <p class="qtext">[3 marks] Find the first three terms, in ascending powers of x, of the expansion of {m:(3+2x)^5}. Type it like 1+3x+2x^2.</p>
+      <ol class="ladder"><li>Use the general term with {m:n=5}, {m:a=3} and {m:bx=2x}.</li><li>The first three terms have {m:r=0}, 1 and 2.</li><li>The numbers from row 5 are 1, 5 and 10.</li></ol>
+      <ul class="wrong"><li data-if="243+10x+40x^2">You left out the powers of 3. The terms are {m:5*3^4*2x} and {m:10*3^3*(2x)^2}.</li><li data-if="243+810x+540x^2">You did not square the 2 in the third term. {m:(2x)^2=4x^2}.</li></ul>
       <div class="solution">
-        <p>{m:2^5=32}. Then {m:5*2^4*3x=240x} and {m:10*2^3*9x^2=720x^2}. So {m:(2+3x)^5=32+240x+720x^2+}&hellip;.</p>
+        <p>{m:3^5=243}. Then {m:5*3^4*2x=810x} and {m:10*3^3*4x^2=1080x^2}. So {m:(3+2x)^5=243+810x+1080x^2+}&hellip;.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for the binomial coefficients 1, 5, 10 (or <math alttext="5C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>5</mn></mmultiscripts></math> and <math alttext="5C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>5</mn></mmultiscripts></math>) with powers of 2 and 3x</li>
-          <li><b>A1</b> for {m:32+240x}</li>
-          <li><b>A1</b> for {m:720x^2}</li>
+          <li><b>M1</b> for the binomial coefficients 1, 5, 10 (or <math alttext="5C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>5</mn></mmultiscripts></math> and <math alttext="5C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>5</mn></mmultiscripts></math>) with powers of 3 and 2x</li>
+          <li><b>A1</b> for {m:243+810x}</li>
+          <li><b>A1</b> for {m:1080x^2}</li>
         </ul>
       </div>
     </div>
@@ -1015,17 +1029,17 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="1.1712" data-mode="value" data-marks="4">
-      <p class="qtext">[4 marks] Find the first three terms of the expansion of {m:(1+2x)^8} in ascending powers of x. Use your answer with {m:x=0.01} to estimate {m:1.02^8}. Give your estimate to 4 decimal places.</p>
-      <ol class="ladder"><li>The terms are {m:1}, <math alttext="8C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math> {m:(2x)} and <math alttext="8C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math> {m:(2x)^2}.</li><li>They are {m:1+16x+112x^2}.</li><li>When {m:x=0.01}, the bracket is {m:1+2*0.01=1.02}.</li></ol>
-      <ul class="wrong"><li data-if="1.16">You used two terms. The third term, {m:112*0.0001=0.0112}, is part of the answer.</li><li data-if="1.1724">You added {m:112*0.01^2} as {m:0.0124}. {m:112*0.0001=0.0112}.</li></ul>
+    <div class="q" data-answers="1.2652" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] Find the first three terms of the expansion of {m:(1+3x)^8} in ascending powers of x. Use your answer with {m:x=0.01} to estimate {m:1.03^8}. Give your estimate to 4 decimal places.</p>
+      <ol class="ladder"><li>The terms are {m:1}, <math alttext="8C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math> {m:(3x)} and <math alttext="8C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math> {m:(3x)^2}.</li><li>They are {m:1+24x+252x^2}.</li><li>When {m:x=0.01}, the bracket is {m:1+3*0.01=1.03}.</li></ol>
+      <ul class="wrong"><li data-if="1.24">You used two terms. The third term, {m:252*0.0001=0.0252}, is part of the answer.</li><li data-if="1.2484">You did not square the 3. {m:(3x)^2=9x^2}, so the third term is {m:28*9x^2=252x^2}.</li></ul>
       <div class="solution">
-        <p>{m:(1+2x)^8=1+16x+112x^2+}&hellip;. At {m:x=0.01}: {m:1+0.16+0.0112=1.1712}.</p>
+        <p>{m:(1+3x)^8=1+24x+252x^2+}&hellip;. At {m:x=0.01}: {m:1+0.24+0.0252=1.2652}. The calculator gives 1.266770, so the estimate is close.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for the coefficients 8 and 28 (or <math alttext="8C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math> and <math alttext="8C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math>) with powers of {m:2x}</li>
-          <li><b>A1</b> for {m:1+16x+112x^2}</li>
+          <li><b>M1</b> for the numbers 8 and 28 from row 8 (or <math alttext="8C1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math> and <math alttext="8C2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mn>8</mn></mmultiscripts></math>) with powers of {m:3x}</li>
+          <li><b>A1</b> for {m:1+24x+252x^2}</li>
           <li><b>M1</b> for substituting {m:x=0.01}</li>
-          <li><b>A1</b> for {m:1.1712}</li>
+          <li><b>A1</b> for {m:1.2652}</li>
         </ul>
       </div>
     </div>

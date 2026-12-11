@@ -73,7 +73,7 @@ const EXPANSIONS: [string, number, number, number, number][] = [
   ['Expand {m:(1-2x)^4}', 1, -2, 4, 0],
   ['Expand {m:(3-x)^3}', 3, -1, 3, 0],
   ['Expand {m:(2+x)^3}', 2, 1, 3, 0],
-  ['first three terms, in ascending powers of x, of the expansion of {m:(2+3x)^5}', 2, 3, 5, 3],
+  ['first three terms, in ascending powers of x, of the expansion of {m:(3+2x)^5}', 3, 2, 5, 3],
 ];
 test('every typed expansion is the exact expansion, with every coefficient and sign right', () => {
   for (const [fragment, a, b, n, terms] of EXPANSIONS) {
@@ -157,8 +157,8 @@ test('the middle numbers of the typed row, the Pascal sums and every nCr = value
 test('every unknown that a typed key gives really does produce the stated coefficient', () => {
   // (1+kx)^4, x^2 coefficient 54, k = 3
   expect(expand(1, Number(find('is 54, and k is positive').answers[0]), 4)[2]).toBe(54n);
-  // (3+ax)^4, x coefficient -216
-  expect(expand(3, Number(find('(3+ax)^4}').answers[0]), 4)[1]).toBe(-216n);
+  // (3+kx)^4, x coefficient -216
+  expect(expand(3, Number(find('(3+kx)^4}').answers[0]), 4)[1]).toBe(-216n);
   // (1+kx)^3, x^2 coefficient 12, k positive
   expect(expand(1, Number(find('is 12, and k is positive').answers[0]), 3)[2]).toBe(12n);
   // (2+x)^n, x coefficient 192: n is the only whole number that works
@@ -204,9 +204,9 @@ test('every typed estimate is the exact sum of the stated terms, rounded as the 
     const q = find(fragment);
     expect(Number(q.answers[0]).toFixed(dp), fragment).toBe(estimate(n, num, den, count, dp));
   }
-  // x = 0.01 in the expansions with a coefficient of x: (1 + 3x)^5 to x^2 and (1 + 2x)^8 to x^2
+  // x = 0.01 in the expansions with a coefficient of x: (1 + 3x)^5 to x^2 and (1 + 3x)^8 to x^2
   expect(Number(find('to estimate {m:1.03^5}').answers[0]).toFixed(3)).toBe(estimate(5, 3n, 100n, 3, 3));
-  expect(Number(find('to estimate {m:1.02^8}. Give your estimate').answers[0]).toFixed(4)).toBe(estimate(8, 2n, 100n, 3, 4));
+  expect(Number(find('to estimate {m:1.03^8}. Give your estimate').answers[0]).toFixed(4)).toBe(estimate(8, 3n, 100n, 3, 4));
 });
 
 test('the numbers worked out in the estimating section are exact', () => {
@@ -230,6 +230,7 @@ test('the numbers worked out in the estimating section are exact', () => {
   expect(truth(10, 100, 5)).toBeCloseTo(1.61051, 7);
   expect(truth(3, 100, 5)).toBeCloseTo(1.15927407, 7);
   expect(truth(4, 100, 5)).toBeCloseTo(1.21665290, 7);
+  expect(truth(3, 100, 8)).toBeCloseTo(1.26677008, 7);
   expect(201n ** 5n).toBe(328080401001n); // 2.01^5 = 32.8080401001, which the page quotes as 32.80804
   // the probabilities in the in-context note
   const p = [0, 1, 2, 3].map((r) => Number(nCr(3, r)) * 0.7 ** (3 - r) * 0.3 ** r);
@@ -385,11 +386,16 @@ test('no math identifier <mi> holds digits or an operator (they must be <mn> and
 // Each wrong value that describes a computable slip is produced by that slip, here recomputed with exact arithmetic.
 test('wrong values tied to a slip are exactly what the slip produces', () => {
   const wrongFor = (fragment: string) => find(fragment).wrongs;
-  const exam = 'first three terms, in ascending powers of x, of the expansion of {m:(2+3x)^5}';
-  // the 3 not squared in the x^2 term: 10 * 2^3 * 3 = 240
-  expect(wrongFor(exam)).toContain(`32+240x+${nCr(5, 2) * pow(2, 3) * 3n}x^2`);
-  // the powers of 2 left out: 5 * 3 = 15 and 10 * 9 = 90
-  expect(wrongFor(exam)).toContain(`32+${nCr(5, 1) * 3n}x+${nCr(5, 2) * 9n}x^2`);
+  const exam = 'first three terms, in ascending powers of x, of the expansion of {m:(3+2x)^5}';
+  // the 2 not squared in the x^2 term: 10 * 3^3 * 2 = 540
+  expect(wrongFor(exam)).toContain(`243+810x+${nCr(5, 2) * pow(3, 3) * 2n}x^2`);
+  // the powers of 3 left out: 5 * 2 = 10 and 10 * 4 = 40
+  expect(wrongFor(exam)).toContain(`243+${nCr(5, 1) * 2n}x+${nCr(5, 2) * 4n}x^2`);
+  // (1+3x)^8 at x = 0.01: two terms only, and the 3 not squared (28 * 3 = 84 in place of 252)
+  const estimateSlips = wrongFor('to estimate {m:1.03^8}. Give your estimate');
+  expect(estimateSlips).toContain(estimate(8, 3n, 100n, 2, 2));
+  expect(estimateSlips).toContain('1.2484');
+  expect(10000n + 2400n + nCr(8, 2) * 3n).toBe(12484n);
   // (3-2x)^5, x^2: sign lost = -1080; the 2 dropped = 10 * 27 * 1 = 270
   const k = wrongFor('coefficient of {m:x^2} in the expansion of {m:(3-2x)^5}');
   expect(k).toContain(String(-expand(3, -2, 5)[2]));

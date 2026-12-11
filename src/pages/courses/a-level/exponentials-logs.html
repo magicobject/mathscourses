@@ -70,14 +70,13 @@
       </ul>
       <div class="solution"><p>{m:-2x<8}. Divide by {m:-2} and reverse the sign: {m:x>-4}.</p></div>
     </div>
-    <div class="q" data-answers="7.39" data-mode="value">
-      <p class="qtext">Use your calculator to find {m:e^2} to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Find the e<sup>x</sup> key. Enter 2.</li><li>Round to 3 significant figures. Look at the fourth digit.</li></ol>
+    <div class="q" data-answers="1.41" data-mode="value">
+      <p class="qtext">Use your calculator to find {m:2^0.5} to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Press 2, then the ^ key (to the power of), then 0.5. The topic <a href="indices-surds.html">Indices and surds</a> has more on powers.</li><li>Round to 3 significant figures. Look at the fourth digit.</li></ol>
       <ul class="wrong">
-        <li data-if="7.38">You cut the number off. The digits are 7.389&hellip;, and the fourth digit is 9, so round up.</li>
-        <li data-if="5.44">You worked out {m:2*e}. The power 2 means {m:e*e}.</li>
+        <li data-if="1">You worked out {m:2*0.5}. The power 0.5 does not multiply. A power of one half is a square root, so {m:2^0.5=sqrt(2)}.</li>
       </ul>
-      <div class="solution"><p>{m:e^2=7.389}, which is 7.39 to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:2^0.5=sqrt(2)=1.414}, which is 1.41 to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="2 or 5;2 and 5;2,5;5 or 2;5 and 2;5,2" data-mode="exact">
       <p class="qtext">Solve {m:u^2-7u+10=0}. Type both answers with &ldquo;or&rdquo; between them, smallest first, like 1 or 4.</p>
@@ -94,7 +93,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Exponential functions and their graphs</h2>
-    <p>An {term:exponential-function|exponential function} has the unknown in the power, as in {m:y=a^x}. The number a is the {term:base-number|base}. It is positive and it is not 1.</p>
+    <p>An {term:exponential-function|exponential function} has the unknown in the power, as in {m:y=a^x}. The number a is the {term:base-number|base}. It is positive and it is not 1. If a were 1, {m:1^x} would be 1 for every x. If a were negative, {m:a^(frac(1,2))} would not be a real number.</p>
     <p>Here is a table for {m:y=2^x}. Each step of 1 in x multiplies y by 2.</p>
     <table class="data">
       <thead><tr><th scope="col">x</th><th scope="col">{m:-2}</th><th scope="col">{m:-1}</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
@@ -105,22 +104,22 @@
       <p><b>Key idea:</b> the graph of {m:y=a^x} always passes through {m:(0, 1)}, because {m:a^0=1}. It is always above the x-axis, because a positive number to any power is positive. The x-axis is an {term:asymptote}: the graph gets closer and closer to it but never reaches it. If {m:a>1} the graph rises, and the function is an {term:increasing-function|increasing function}. If {m:0<a<1} the graph falls.</p>
     </div>
     <h3>The number e</h3>
-    <p>One base is special. The number {term:euler-number|e} is about 2.718. It is an irrational number, like {m:pi}. The function {term:natural-exponential|natural exponential function} is the one whose gradient at every point equals its height. You will use this in Differentiation.</p>
+    <p>One base is special. The number {term:euler-number|e} is about 2.718. It is an irrational number, like {m:pi}. The function {m:y=e^x} is called the {term:natural-exponential|natural exponential function}. It is special because its steepness at any point equals its y-value there. Where {m:y=5}, the curve is climbing at 5 up for each 1 across. You will use this in Differentiation.</p>
     <figure class="figure-lg">{fig:exponentials-logs-e}<figcaption>Look at the order of the three curves to the right of the y-axis. Since 2 is less than e and e is less than 3, the curve {m:y=e^x} lies between {m:y=2^x} and {m:y=3^x}.</figcaption></figure>
     <p>On a calculator, use the e<sup>x</sup> key (the calculator on this page has one, and an e key for the number e). For example, {m:e^1=2.718} and {m:e^(-1)=0.368}.</p>
-    <h3>The graph of y = e<sup>ax+b</sup> + c</h3>
-    <p>The graph of {m:y=e^(ax+b)+c} has the same shape as {m:y=e^x}, moved and squeezed. Three facts help you to sketch it.</p>
+    <h3>The graph of y = e<sup>kx+m</sup> + c</h3>
+    <p>The graph of {m:y=e^(kx+m)+c} has the same shape as {m:y=e^x}, moved, squeezed and sometimes flipped left to right. Here the base is e. The letter k is the number in front of x, and it can be negative. Three facts help you to sketch it.</p>
     <div class="key">
-      <p><b>Key idea:</b> for {m:y=e^(ax+b)+c}, find three things. First, the horizontal asymptote is {m:y=c}, because {m:e^(ax+b)} gets close to 0 on one side. Second, the y-intercept is found by putting {m:x=0}: it is {m:e^b+c}. Third, if {m:a>0} the graph rises, and if {m:a<0} the graph falls.</p>
+      <p><b>Key idea:</b> for {m:y=e^(kx+m)+c}, find three things. First, the horizontal asymptote is {m:y=c}, because {m:e^(kx+m)} gets close to 0 on one side. Second, the y-intercept is found by putting {m:x=0}: it is {m:e^m+c}. Third, if {m:k>0} the graph rises, and if {m:k<0} the graph falls. For example, {m:e^(-x)=(frac(1,e))^x}, and {m:frac(1,e)} is a base between 0 and 1, so {m:y=e^(-x)} falls.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a falling exponential</h3>
       <p>Sketch the main features of {m:y=e^(-x)+2}.</p>
       <ol class="steps">
-        <li>Compare with {m:e^(ax+b)+c}. Here {m:a=-1}, {m:b=0} and {m:c=2}.</li>
+        <li>Compare with {m:e^(kx+m)+c}. Here {m:k=-1}, {m:m=0} and {m:c=2}.</li>
         <li>The asymptote is {m:y=c}, so it is {m:y=2}.</li>
         <li>Put {m:x=0}: {m:y=e^0+2=1+2=3}. The y-intercept is {m:(0, 3)}.</li>
-        <li>The number a is negative, so the graph falls from left to right.</li>
+        <li>The number k is negative, so the graph falls from left to right.</li>
       </ol>
       <p>For large positive x, {m:e^(-x)} is very small. So y is a little above 2 and gets closer to it. For large negative x, y becomes very large. The graph never goes below the asymptote.</p>
     </div>
@@ -129,11 +128,11 @@
       <h3>Worked example: a rising exponential</h3>
       <p>Find the asymptote and the y-intercept of {m:y=e^(2x+1)-5}.</p>
       <ol class="steps">
-        <li>Here {m:a=2}, {m:b=1} and {m:c=-5}. The asymptote is {m:y=-5}.</li>
+        <li>Here {m:k=2}, {m:m=1} and {m:c=-5}. The asymptote is {m:y=-5}.</li>
         <li>Put {m:x=0}: {m:y=e^1-5=e-5}.</li>
         <li>The calculator gives {m:e-5=-2.28} to 3 significant figures.</li>
       </ol>
-      <p>The asymptote is {m:y=-5}. The y-intercept is {m:(0, e-5)}, which is about {m:(0, -2.28)}. The graph rises, because {m:a=2} is positive.</p>
+      <p>The asymptote is {m:y=-5}. The y-intercept is {m:(0, e-5)}, which is about {m:(0, -2.28)}. The graph rises, because {m:k=2} is positive.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -163,7 +162,7 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which statement is true for every graph of {m:y=a^x} with {m:a>1}?</p>
       <ul class="options">
-        <li data-why="At x = 1 the graph gives y = a, not 0. The point (1, 0) is on the graph of a logarithm, not of an exponential.">It passes through the point where x is 1 and y is 0</li>
+        <li data-why="At x = 1 the graph gives y = a, not 0. The graph never meets the x-axis.">It passes through the point where x is 1 and y is 0</li>
         <li data-correct>It passes through the point where x is 0 and y is 1, and it is always above the x-axis</li>
         <li data-why="At x = 0 the graph gives y = 1, not 0. The graph gets closer to the x-axis but never meets it.">It meets the x-axis at the point where x is 0</li>
       </ul>
@@ -199,6 +198,15 @@
       </ul>
       <div class="solution"><p>At {m:x=0}, {m:y=e^0+c=1+c}. So {m:1+c=-1} and {m:c=-2}. The asymptote is {m:y=-2}.</p></div>
     </div>
+    <div class="q" data-answers="7.39" data-mode="value">
+      <p class="qtext">Use your calculator to find {m:e^2} to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Find the e<sup>x</sup> key. Enter 2.</li><li>Round to 3 significant figures. Look at the fourth digit.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.38">You cut the number off. The digits are 7.389&hellip;, and the fourth digit is 9, so round up.</li>
+        <li data-if="5.44">You worked out {m:2*e}. The power 2 means {m:e*e}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^2=7.389}, which is 7.39 to 3 significant figures.</p></div>
+    </div>
   </div>
 </section>
 
@@ -207,8 +215,9 @@
     <h2>2. Logarithms: the power that gives a number</h2>
     <p>You can solve {m:2^x=8} by eye, because {m:2^3=8}. Now try {m:2^x=10}. There is no whole number. You need a new tool that finds the power.</p>
     <p>A {term:logarithm|logarithm} is that tool. It is the power you must raise the base to, to get a given number.</p>
+    <p>For example, {m:2^3=8}, so {m:log_2 8=3}: the logarithm is the power 3.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:log_a x=y} means exactly the same as {m:a^y=x}. Read {m:log_2 8} as &ldquo;log to the base 2 of 8&rdquo;. The base a is positive and not 1, and the number x is positive. Two facts are always true: {m:log_a 1=0}, because {m:a^0=1}, and {m:log_a a=1}, because {m:a^1=a}.</p>
+      <p><b>Key idea:</b> {m:log_a n=p} means exactly the same as {m:a^p=n}. Here n is the number and p is the power. Read {m:log_2 8} as &ldquo;log to the base 2 of 8&rdquo;. The base a is positive and not 1, and the number n is positive. Two facts are always true: {m:log_a 1=0}, because {m:a^0=1}, and {m:log_a a=1}, because {m:a^1=a}.</p>
     </div>
     <table class="data">
       <thead><tr><th scope="col">Power form</th><th scope="col">Logarithm form</th></tr></thead>
@@ -219,7 +228,7 @@
         <tr><td>{m:7^1=7}</td><td>{m:log_7 7=1}</td></tr>
       </tbody>
     </table>
-    <p>Two bases have their own names. The {term:common-logarithm|common logarithm} has base 10. It is the log key on your calculator. The {term:natural-logarithm|natural logarithm} has base e. It is written {m:ln x}, and it is the ln key. So {m:ln x=y} means {m:e^y=x}.</p>
+    <p>Two bases have their own names. The {term:common-logarithm|common logarithm} has base 10. It is the log key on your calculator. The {term:natural-logarithm|natural logarithm} has base e. It is written {m:ln x}, and it is the ln key. So {m:ln n=p} means {m:e^p=n}.</p>
     <div class="worked">
       <h3>Worked example: evaluate a logarithm</h3>
       <p>Find {m:log_3 81}, {m:log_2 (frac(1,8))} and {m:log_4 2}.</p>
@@ -242,6 +251,7 @@
     </div>
     <h3>Logarithms undo powers</h3>
     <p>A logarithm and a power with the same base undo each other. This is what &ldquo;{term:log-exp-inverse|inverse}&rdquo; means here.</p>
+    <p>For example, {m:log_2 (2^5)} asks: 2 to what power is {m:2^5}? The answer is 5. And {m:log_2 8} is the power that turns 2 into 8, so {m:2^(log_2 8)=8}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:log_a (a^x)=x} and {m:a^(log_a x)=x}. In particular {m:ln(e^x)=x} and {m:e^(ln x)=x}. The base of the power and the base of the logarithm must be the same. The second form needs {m:x>0}.</p>
     </div>
@@ -287,7 +297,7 @@
         <li data-why="This puts the wrong number in the base. The base of the power, 5, must be the base of the logarithm.">The log to the base 2 of 25 is 5</li>
         <li data-why="The number 25 goes inside the logarithm, not in the base. The base stays 5.">The log to the base 25 of 5 is 2</li>
       </ul>
-      <ol class="ladder"><li>In {m:log_a x=y}, the base a is also the base of the power.</li><li>The answer to a logarithm is the power.</li></ol>
+      <ol class="ladder"><li>In {m:log_a n=p}, the base a is also the base of the power.</li><li>The answer to a logarithm is the power.</li></ol>
       <div class="solution"><p>{m:5^2=25} says that 5 to the power 2 is 25. So {m:log_5 25=2}: the base is 5, the number is 25 and the logarithm is the power 2.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
@@ -299,15 +309,15 @@
       </ul>
       <div class="solution"><p>{m:ln(e^4)=4} and {m:e^(ln 3)=3}. So the value is {m:4+3=7}.</p></div>
     </div>
-    <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">Solve {m:log_x 49=2}, where x is positive. Type only the number.</p>
-      <ol class="ladder"><li>Write the logarithm as a power: {m:x^2=49}.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Solve {m:log_x 81=2}, where x is positive. Type only the number.</p>
+      <ol class="ladder"><li>Write the logarithm as a power: {m:x^2=81}.</li></ol>
       <ul class="wrong">
-        <li data-if="98">You multiplied 49 by 2. Rewrite as a power: {m:x^2=49}.</li>
-        <li data-if="24.5">You divided 49 by 2. Rewrite as a power: {m:x^2=49}.</li>
-        <li data-if="2401">You worked out {m:49^2}. The base is x, and the equation is {m:x^2=49}.</li>
+        <li data-if="162">You multiplied 81 by 2. Rewrite as a power: {m:x^2=81}.</li>
+        <li data-if="40.5">You divided 81 by 2. Rewrite as a power: {m:x^2=81}.</li>
+        <li data-if="6561">You worked out {m:81^2}. The base is x, and the equation is {m:x^2=81}.</li>
       </ul>
-      <div class="solution"><p>{m:log_x 49=2} means {m:x^2=49}. So {m:x=7}, because a base is positive.</p></div>
+      <div class="solution"><p>{m:log_x 81=2} means {m:x^2=81}. So {m:x=9}, because a base is positive.</p></div>
     </div>
     <div class="q" data-answers="1/8" data-mode="value">
       <p class="qtext">Solve {m:log_2 x=-3}. Type it like 1/5.</p>
@@ -325,7 +335,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. The laws of logarithms</h2>
-    <p>The laws of indices have matching laws for logarithms. Each one turns a hard operation into an easier one.</p>
+    <p>The laws of indices have matching laws for logarithms. Try it with numbers first. {m:log_2 4=2} and {m:log_2 8=3}. Their sum is 5. Now {m:4*8=32}, and {m:log_2 32=5}. The logarithms add because the powers add: {m:2^2*2^3=2^5}. So multiplying two numbers adds their logarithms.</p>
     <div class="key">
       <p><b>Key idea:</b> for any base a, and for {m:x>0} and {m:y>0}, there are three laws.</p>
       <p>The {term:log-product-law|product law}: {m:log_a x+log_a y=log_a (x y)}.</p>
@@ -333,6 +343,7 @@
       <p>The {term:log-power-law|power law}: {m:log_a (x^k)=k log_a x}.</p>
       <p>Every logarithm in a law has the same base.</p>
     </div>
+    <p>Each law is a law of indices read backwards. A multiplication becomes an addition, a division becomes a subtraction, and a power becomes a multiplication. Why it works, near the end of this page, shows this.</p>
     <p>Two special cases follow. {m:log_a frac(1, x)=-log_a x}, from the quotient law with {m:log_a 1=0}. And {m:log_a sqrt(x)=frac(1,2) log_a x}, from the power law with {m:k=frac(1,2)}.</p>
     <p>There is no law for {m:log_a (x+y)}. It is not {m:log_a x+log_a y}. There is no law for a product of logarithms either.</p>
     <div class="worked">
@@ -369,7 +380,7 @@
       <p>Solve {m:ln x+ln 3=4}. Give x to 3 significant figures.</p>
       <ol class="steps">
         <li>Use the product law on the left: {m:ln(3x)=4}.</li>
-        <li>A natural logarithm equals 4, so the {term:log-argument|argument} equals {m:e^4}: {m:3x=e^4}.</li>
+        <li>The number inside a logarithm is called its {term:log-argument|argument}. Here the argument is {m:3x}. A natural logarithm equals 4, so the argument equals {m:e^4}: {m:3x=e^4}.</li>
         <li>So {m:x=frac(e^4, 3)=18.199}, which is 18.2 to 3 significant figures.</li>
       </ol>
       <p>Check: {m:x} is positive, so {m:ln x} exists. And {m:ln 18.2+ln 3=2.90+1.10=4.00}.</p>
@@ -445,14 +456,14 @@
       <ol class="ladder"><li>The quotient law turns a subtraction of logarithms into one logarithm.</li><li>Which number goes in the numerator?</li></ol>
       <div class="solution"><p>By the quotient law, {m:log_a 5-log_a 2=log_a (frac(5,2))}. The first number goes in the numerator.</p></div>
     </div>
-    <div class="q" data-answers="18.2" data-mode="value">
-      <p class="qtext">Solve {m:ln x+ln 3=4}. Give x to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Use the product law to write the left side as one logarithm.</li><li>{m:ln(3x)=4} means {m:3x=e^4}. Then divide by 3.</li></ol>
+    <div class="q" data-answers="5.02" data-mode="value">
+      <p class="qtext">Solve {m:ln x+ln 4=3}. Give x to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Use the product law to write the left side as one logarithm.</li><li>{m:ln(4x)=3} means {m:4x=e^3}. Then divide by 4.</li></ol>
       <ul class="wrong">
-        <li data-if="164">You multiplied {m:e^4} by 3. From {m:3x=e^4} you divide by 3.</li>
-        <li data-if="54.6">That is {m:e^4}. But {m:ln(3x)=4} gives {m:3x=e^4}, so divide by 3 to find x.</li>
+        <li data-if="80.3">You multiplied {m:e^3} by 4. From {m:4x=e^3} you divide by 4.</li>
+        <li data-if="20.1">That is {m:e^3}. But {m:ln(4x)=3} gives {m:4x=e^3}, so divide by 4 to find x.</li>
       </ul>
-      <div class="solution"><p>{m:ln(3x)=4} gives {m:3x=e^4=54.598}, so {m:x=18.199}. To 3 significant figures, {m:x=18.2}.</p></div>
+      <div class="solution"><p>{m:ln(4x)=3} gives {m:4x=e^3=20.086}, so {m:x=5.021}. To 3 significant figures, {m:x=5.02}.</p></div>
     </div>
   </div>
 </section>
@@ -462,7 +473,7 @@
     <h2>4. Solving equations like a<sup>x</sup> = b</h2>
     <p>Now you can solve {m:2^x=10}. The unknown is in the power. The tool is to take logarithms of both sides, then use the power law to bring the power down.</p>
     <div class="key">
-      <p><b>Key idea:</b> to solve {m:a^x=b}, follow these steps. First, get the power on its own on one side. Second, {term:taking-logs|take logarithms of both sides}. You can use ln or log. Third, use the power law to bring the unknown down: {m:x ln a=ln b}. Last, divide by {m:ln a}. Keep the full calculator value until the last step, and round once at the end.</p>
+      <p><b>Key idea:</b> to solve {m:a^x=b}, follow these steps. First, get the term {m:a^x} on its own on one side. Second, {term:taking-logs|take logarithms of both sides}. You can use ln or the log key (base 10). Both give the same x, as long as you use the same one on both sides. This page uses ln. Third, use the power law to bring the unknown down: {m:x ln a=ln b}. Last, divide by {m:ln a}. Keep the full calculator value until the last step, and round once at the end.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the basic equation</h3>
@@ -501,7 +512,7 @@
       <h3>Worked example: divide first</h3>
       <p>Solve {m:3*2^x=48}.</p>
       <ol class="steps">
-        <li>The 3 multiplies the whole power {m:2^x}. Divide both sides by 3 first: {m:2^x=16}.</li>
+        <li>The 3 multiplies the whole of {m:2^x}. Divide both sides by 3 first: {m:2^x=16}.</li>
         <li>16 is a power of 2: {m:2^4=16}. So {m:x=4}.</li>
       </ol>
       <p>You could also take logarithms: {m:x=frac(ln 16, ln 2)=4}. Look for a whole-number answer first.</p>
@@ -566,31 +577,31 @@
       <ol class="ladder"><li>Where is the unknown?</li><li>Which law brings a power down to the front?</li></ol>
       <div class="solution"><p>The unknown is in the power. Taking logarithms and using the power law gives {m:x ln 4=ln 9}. Then {m:x=frac(ln 9, ln 4)=1.585}.</p></div>
     </div>
-    <div class="q" data-answers="1.71" data-mode="value">
-      <p class="qtext">Solve {m:2^(x+1)=3^x}. Give x to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Take logarithms of both sides: {m:(x+1) ln 2=x ln 3}.</li><li>Expand, then collect the x terms on one side.</li><li>{m:ln 2=x(ln 3-ln 2)}.</li></ol>
+    <div class="q" data-answers="2.15" data-mode="value">
+      <p class="qtext">Solve {m:3^(x+1)=5^x}. Give x to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Take logarithms of both sides: {m:(x+1) ln 3=x ln 5}.</li><li>Expand, then collect the x terms on one side.</li><li>{m:ln 3=x(ln 5-ln 3)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1.71">You made a sign slip when collecting. From {m:x ln 2+ln 2=x ln 3} you get {m:ln 2=x(ln 3-ln 2)}, not {m:ln 2=x(ln 2-ln 3)}.</li>
+        <li data-if="-2.15">You made a sign slip when collecting. From {m:x ln 3+ln 3=x ln 5} you get {m:ln 3=x(ln 5-ln 3)}, not {m:ln 3=x(ln 3-ln 5)}.</li>
       </ul>
-      <div class="solution"><p>{m:x ln 2+ln 2=x ln 3}, so {m:ln 2=x(ln 3-ln 2)}. Then {m:x=frac(ln 2, ln 3-ln 2)=1.7095}, which is 1.71 to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:x ln 3+ln 3=x ln 5}, so {m:ln 3=x(ln 5-ln 3)}. Then {m:x=frac(ln 3, ln 5-ln 3)=2.1507}, which is 2.15 to 3 significant figures.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Solve {m:3*2^x=48}. Type only the number.</p>
-      <ol class="ladder"><li>Divide both sides by 3 first.</li><li>Then ask: 2 to what power is the number you have?</li></ol>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve {m:5*2^x=160}. Type only the number.</p>
+      <ol class="ladder"><li>Divide both sides by 5 first.</li><li>Then ask: 2 to what power is the number you have?</li></ol>
       <ul class="wrong">
-        <li data-if="16">That is {m:2^x}, after dividing by 3. The unknown x is the power: {m:2^4=16}.</li>
+        <li data-if="32">That is {m:2^x}, after dividing by 5. The unknown x is the power: {m:2^5=32}.</li>
       </ul>
-      <div class="solution"><p>{m:2^x=16}, so {m:x=4}. Check: {m:3*2^4=3*16=48}.</p></div>
+      <div class="solution"><p>{m:2^x=32}, so {m:x=5}. Check: {m:5*2^5=5*32=160}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">How many solutions does {m:3^x=-4} have?</p>
+      <p class="qtext">How many solutions does {m:5^x=-2} have?</p>
       <ul class="options">
-        <li data-correct>None, because {m:3^x} is always positive</li>
-        <li data-why="This needs the logarithm of a negative number, which does not exist. You can only take the logarithm of a positive number.">One, which is log to the base 3 of negative 4</li>
-        <li data-why="This treats 3 to the power x as 3 times x. The unknown is in the power, so dividing by 3 does not solve it.">One, which is negative 4 divided by 3</li>
+        <li data-correct>None, because {m:5^x} is always positive</li>
+        <li data-why="This needs the logarithm of a negative number, which does not exist. You can only take the logarithm of a positive number.">One, which is log to the base 5 of negative 2</li>
+        <li data-why="This treats 5 to the power x as 5 times x. The unknown is in the power, so dividing by 5 does not solve it.">One, which is negative 2 divided by 5</li>
       </ul>
-      <ol class="ladder"><li>Look at the graph of {m:y=3^x}. Is it ever below the x-axis?</li></ol>
-      <div class="solution"><p>The graph of {m:y=3^x} is always above the x-axis, so it never meets the line {m:y=-4}. There is no solution.</p></div>
+      <ol class="ladder"><li>Look at the graph of {m:y=5^x}. Is it ever below the x-axis?</li></ol>
+      <div class="solution"><p>The graph of {m:y=5^x} is always above the x-axis, so it never meets the line {m:y=-2}. There is no solution.</p></div>
     </div>
   </div>
 </section>
@@ -600,7 +611,7 @@
     <h2>5. Equations with e and ln</h2>
     <p>The same ideas solve equations with e and ln. Here the base is e. So the logarithm to use is ln, and it undoes {m:e^x} exactly.</p>
     <div class="key">
-      <p><b>Key idea:</b> to solve {m:e^(ax+b)=p}, take ln of both sides: {m:ax+b=ln p}. This needs {m:p>0}. To solve {m:ln(ax+b)=q}, raise e to the power of both sides: {m:ax+b=e^q}. Then solve for x. For a logarithm equation, check that the argument {m:ax+b} is positive.</p>
+      <p><b>Key idea:</b> to solve {m:e^(kx+m)=p}, take ln of both sides: {m:kx+m=ln p}. This needs {m:p>0}. To solve {m:ln(kx+m)=q}, raise e to the power of both sides: {m:kx+m=e^q}. Then solve for x. For a logarithm equation, check that the argument {m:kx+m} is positive.</p>
     </div>
     <div class="worked">
       <h3>Worked example: e to a power</h3>
@@ -642,7 +653,7 @@
       </ol>
       <p>The curve crosses the x-axis at {m:(ln 2, 0)}, where {m:ln 2=0.693}.</p>
     </div>
-    <figure class="figure-lg">{fig:exponentials-logs-crossing}<figcaption>Look at the two marked points. The curve {m:y=e^(2x)-4} crosses the y-axis at {m:(0, -3)} and the x-axis at {m:(ln 2, 0)}. It falls towards the dashed line {m:y=-4} on the left.</figcaption></figure>
+    <figure class="figure-lg">{fig:exponentials-logs-crossing}<figcaption>Look at the two marked points. The curve {m:y=e^(2x)-4} crosses the y-axis at {m:(0, -3)} and the x-axis at {m:(ln 2, 0)}. As x gets more negative, the curve gets closer and closer to the dashed line {m:y=-4}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the logarithm of 1</h3>
       <p>Solve {m:ln(2x-5)=0}.</p>
@@ -677,34 +688,34 @@
       </ul>
       <div class="solution"><p>Take ln of both sides: {m:x=ln 4}. This is also {m:2 ln 2}, by the power law.</p></div>
     </div>
-    <div class="q" data-answers="1.3;1.30" data-mode="value">
-      <p class="qtext">Solve {m:e^(2x-1)=5}. Give x to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Take ln of both sides: {m:2x-1=ln 5}.</li><li>Add 1 to both sides. Then divide everything by 2.</li></ol>
+    <div class="q" data-answers="2.47" data-mode="value">
+      <p class="qtext">Solve {m:e^(2x-3)=7}. Give x to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Take ln of both sides: {m:2x-3=ln 7}.</li><li>Add 3 to both sides. Then divide everything by 2.</li></ol>
       <ul class="wrong">
-        <li data-if="2.61">You added 1 to {m:ln 5} and forgot to divide by 2. You have {m:2x}, not x.</li>
-        <li data-if="0.305">You subtracted 1 instead of adding it: {m:frac(ln 5-1, 2)}. From {m:2x-1=ln 5}, add 1 to both sides.</li>
+        <li data-if="4.95">You added 3 to {m:ln 7} and forgot to divide by 2. You have {m:2x}, not x.</li>
+        <li data-if="-0.527">You subtracted 3 instead of adding it: {m:frac(ln 7-3, 2)}. From {m:2x-3=ln 7}, add 3 to both sides.</li>
       </ul>
-      <div class="solution"><p>{m:2x-1=ln 5=1.6094}, so {m:2x=2.6094} and {m:x=1.3047}. To 3 significant figures, {m:x=1.30}.</p></div>
+      <div class="solution"><p>{m:2x-3=ln 7=1.9459}, so {m:2x=4.9459} and {m:x=2.4730}. To 3 significant figures, {m:x=2.47}.</p></div>
     </div>
-    <div class="q" data-answers="17.5" data-mode="value">
-      <p class="qtext">Solve {m:ln(3x+2)=4}. Give x to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Raise e to the power of both sides: {m:3x+2=e^4}.</li><li>Subtract 2, then divide by 3.</li></ol>
+    <div class="q" data-answers="7.54" data-mode="value">
+      <p class="qtext">Solve {m:ln(2x+5)=3}. Give x to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Raise e to the power of both sides: {m:2x+5=e^3}.</li><li>Subtract 5, then divide by 2.</li></ol>
       <ul class="wrong">
-        <li data-if="18.2">You divided {m:e^4} by 3 but left out the 2. Subtract 2 first: {m:frac(e^4-2, 3)}.</li>
-        <li data-if="16.2">You divided {m:e^4} by 3 and then subtracted 2. The 2 is subtracted before dividing: {m:frac(e^4-2, 3)}.</li>
-        <li data-if="0.667">You used 4 where {m:e^4} belongs, giving {m:3x+2=4}. The equation is {m:3x+2=e^4}.</li>
+        <li data-if="10;10.0">You divided {m:e^3} by 2 but left out the 5. Subtract 5 first: {m:frac(e^3-5, 2)}.</li>
+        <li data-if="5.04">You divided {m:e^3} by 2 and then subtracted 5. The 5 is subtracted before dividing: {m:frac(e^3-5, 2)}.</li>
+        <li data-if="-1">You used 3 where {m:e^3} belongs, giving {m:2x+5=3}. The equation is {m:2x+5=e^3}.</li>
       </ul>
-      <div class="solution"><p>{m:3x+2=e^4=54.598}, so {m:3x=52.598} and {m:x=17.533}. To 3 significant figures, {m:x=17.5}.</p></div>
+      <div class="solution"><p>{m:2x+5=e^3=20.086}, so {m:2x=15.086} and {m:x=7.543}. To 3 significant figures, {m:x=7.54}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">How many solutions does {m:e^x=-3} have?</p>
+      <p class="qtext">How many solutions does {m:e^x=-5} have?</p>
       <ul class="options">
         <li data-correct>None, because {m:e^x} is always positive</li>
-        <li data-why="The ln of a negative number does not exist, so x = ln(-3) is not a real number.">One, which is ln of negative 3</li>
-        <li data-why="If x were minus ln 3, then e to the x would be one third, which is positive. It does not equal negative 3.">One, which is negative ln 3</li>
+        <li data-why="The ln of a negative number does not exist, so x = ln(-5) is not a real number.">One, which is ln of negative 5</li>
+        <li data-why="If x were minus ln 5, then e to the x would be one fifth, which is positive. It does not equal negative 5.">One, which is negative ln 5</li>
       </ul>
       <ol class="ladder"><li>Look at the graph of {m:y=e^x}. Is it ever below the x-axis?</li></ol>
-      <div class="solution"><p>{m:e^x>0} for every x, so {m:e^x} cannot equal {m:-3}. There is no solution.</p></div>
+      <div class="solution"><p>{m:e^x>0} for every x, so {m:e^x} cannot equal {m:-5}. There is no solution.</p></div>
     </div>
     <div class="q" data-answers="2.1;2.10" data-mode="value">
       <p class="qtext">The curve {m:y=e^(x-1)-3} crosses the x-axis at one point. Find its x-coordinate to 3 significant figures. Type only the number.</p>
@@ -740,7 +751,7 @@
     <h2>6. Inequalities with exponentials</h2>
     <p>You can solve an inequality in the same way as an equation. Take logarithms of both sides. You must decide whether the sign stays or reverses.</p>
     <div class="key">
-      <p><b>Key idea:</b> the function {m:ln x} is increasing. If {m:A>B>0}, then {m:ln A>ln B}. So taking ln of both sides keeps the inequality sign. Then you divide by {m:ln a} to find x. If {m:a>1}, {m:ln a} is positive and the sign stays. If {m:0<a<1}, {m:ln a} is negative and the sign reverses.</p>
+      <p><b>Key idea:</b> the function {m:ln x} is increasing: a bigger number has a bigger ln. For example, {m:5>3}, and {m:ln 5=1.61} is greater than {m:ln 3=1.10}. So taking ln of both sides keeps the inequality sign. After the power law, you divide by the ln of the base to find x. If the base is greater than 1, its ln is positive and the sign stays. If the base is between 0 and 1, its ln is negative and the sign reverses.</p>
     </div>
     <div class="worked">
       <h3>Worked example: base greater than 1</h3>
@@ -769,7 +780,7 @@
         <li>Take ln of both sides. The sign stays: {m:2x-1<=ln 5}.</li>
         <li>Add 1 and divide by 2: {m:x<=frac(1+ln 5, 2)}.</li>
       </ol>
-      <p>The solution is {m:x<=1.30} to 3 significant figures. This matches the equation in section 5, where {m:e^(2x-1)=5} gave {m:x=1.30}.</p>
+      <p>The solution is {m:x<=1.30} to 3 significant figures. This matches the equation in lesson 5, where {m:e^(2x-1)=5} gave {m:x=1.30}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a whole number</h3>
@@ -833,14 +844,14 @@
       <div class="solution"><p>{m:x+2<ln 10=2.3026}, so {m:x<0.3026}. The solution is {m:x<0.303}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">For which values of x is {m:e^x>-2} true?</p>
+      <p class="qtext">For which values of x is {m:e^x>-4} true?</p>
       <ul class="options">
         <li data-correct>Every real number x</li>
-        <li data-why="This needs the logarithm of negative 2, which does not exist.">Only when x is greater than ln of negative 2</li>
-        <li data-why="e to the power x is always positive, and every positive number is greater than negative 2. So there are values of x that work, in fact all of them.">No value of x</li>
+        <li data-why="This needs the logarithm of negative 4, which does not exist.">Only when x is greater than ln of negative 4</li>
+        <li data-why="e to the power x is always positive, and every positive number is greater than negative 4. So there are values of x that work, in fact all of them.">No value of x</li>
       </ul>
-      <ol class="ladder"><li>Is {m:e^x} ever negative?</li><li>Compare any positive number with {m:-2}.</li></ol>
-      <div class="solution"><p>{m:e^x} is always positive. A positive number is greater than {m:-2}. So the inequality is true for every x.</p></div>
+      <ol class="ladder"><li>Is {m:e^x} ever negative?</li><li>Compare any positive number with {m:-4}.</li></ol>
+      <div class="solution"><p>{m:e^x} is always positive. A positive number is greater than {m:-4}. So the inequality is true for every x.</p></div>
     </div>
   </div>
 </section>
@@ -1132,7 +1143,7 @@
         <li data-why="The point where x is 0 and y is 1 is on the graph of e to the power x. For ln x, the graph passes through where x is 1 and y is 0.">It passes through the point where x is 0 and y is 1</li>
         <li data-why="You cannot take the logarithm of zero or a negative number, so the graph stops at the y-axis. It has no points for x less than or equal to 0.">It exists for every real value of x</li>
       </ul>
-      <ol class="ladder"><li>{m:ln 1=0}, because {m:e^0=1}.</li><li>What is the domain of a logarithm?</li></ol>
+      <ol class="ladder"><li>{m:ln 1=0}, because {m:e^0=1}.</li><li>For which values of x does {m:ln x} exist?</li></ol>
       <div class="solution"><p>{m:ln 1=0}, so the graph passes through {m:(1, 0)}. The logarithm exists only when the argument is positive, so the graph exists only for {m:x>0}.</p></div>
     </div>
     <div class="q" data-answers="3.5" data-mode="value">
@@ -1167,20 +1178,20 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="ln2;ln(2)" data-mode="exact" data-marks="3">
-      <p class="qtext">[3 marks] The curve {m:y=e^(2x)-4} crosses the x-axis at the point P. Find the exact x-coordinate of P, in the form ln k, where k is a whole number. Type it like ln 5.</p>
-      <ol class="ladder"><li>At the x-axis, {m:y=0}. So {m:e^(2x)=4}.</li><li>Take ln of both sides: {m:2x=ln 4}. Then use the power law on {m:ln 4}.</li></ol>
+    <div class="q" data-answers="ln3;ln(3)" data-mode="exact" data-marks="3">
+      <p class="qtext">[3 marks] The curve {m:y=e^(2x)-9} crosses the x-axis at the point P. Find the exact x-coordinate of P, in the form ln k, where k is a whole number. Type it like ln 5.</p>
+      <ol class="ladder"><li>At the x-axis, {m:y=0}. So {m:e^(2x)=9}.</li><li>Take ln of both sides: {m:2x=ln 9}. Then use the power law on {m:ln 9}.</li></ol>
       <ul class="wrong">
-        <li data-if="ln4;ln(4)">You forgot to divide by 2. From {m:2x=ln 4}, {m:x=frac(ln 4, 2)}, and {m:frac(ln 4, 2)=ln 2}.</li>
-        <li data-if="2">You solved {m:2x=4}, as if the e were not there. Take ln of both sides: {m:2x=ln 4}.</li>
-        <li data-if="0.693">That is the right value as a decimal. The question asks for the exact answer, which is {m:ln 2}.</li>
+        <li data-if="ln9;ln(9)">You forgot to divide by 2. From {m:2x=ln 9}, {m:x=frac(ln 9, 2)}, and {m:frac(ln 9, 2)=ln 3}.</li>
+        <li data-if="4.5">You solved {m:2x=9}, as if the e were not there. Take ln of both sides: {m:2x=ln 9}.</li>
+        <li data-if="1.1;1.10;1.099">That is the right value as a decimal. The question asks for the exact answer, which is {m:ln 3}.</li>
       </ul>
       <div class="solution">
-        <p>{m:e^(2x)=4}, so {m:2x=ln 4=2 ln 2}. So {m:x=ln 2}. The point is {m:P(ln 2, 0)}.</p>
+        <p>{m:e^(2x)=9}, so {m:2x=ln 9=2 ln 3}. So {m:x=ln 3}. The point is {m:P(ln 3, 0)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for putting {m:y=0} to get {m:e^(2x)=4}</li>
-          <li><b>M1</b> for taking ln of both sides to get {m:2x=ln 4}</li>
-          <li><b>A1</b> for {m:x=ln 2}</li>
+          <li><b>M1</b> for putting {m:y=0} to get {m:e^(2x)=9}</li>
+          <li><b>M1</b> for taking ln of both sides to get {m:2x=ln 9}</li>
+          <li><b>A1</b> for {m:x=ln 3}</li>
         </ul>
       </div>
     </div>
@@ -1274,7 +1285,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>A logarithm is a power.</b> The statement {m:log_a x=y} is the same statement as {m:a^y=x}, written another way. Every rule about logarithms is a rule about powers in disguise.</li>
+      <li><b>A logarithm is a power.</b> The statement {m:log_a n=p} is the same statement as {m:a^p=n}, written another way. Every rule about logarithms is a rule about powers in disguise.</li>
       <li><b>The product law.</b> Write {m:x=a^m} and {m:y=a^n}. Then {m:log_a x=m} and {m:log_a y=n}. And {m:x y=a^m*a^n=a^(m+n)}, so {m:log_a (x y)=m+n}. Adding the powers is the law of indices for multiplying.</li>
       <li><b>The quotient law.</b> The same working with {m:frac(a^m, a^n)=a^(m-n)}. The power law comes from {m:(a^m)^k=a^(m k)}.</li>
       <li><b>Why you may take logarithms of both sides.</b> If two positive numbers are equal, their logarithms are equal. And the function {m:ln x} is increasing, so a larger positive number has a larger logarithm. That is why the inequality sign stays when you take ln.</li>
@@ -1306,12 +1317,12 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="exponentials-logs">
-      <li><label><input type="checkbox"> sketch the graph of {m:y=a^x} and of {m:y=e^(ax+b)+c}, with its asymptote and y-intercept</label></li>
+      <li><label><input type="checkbox"> sketch the graph of {m:y=a^x} and of {m:y=e^(kx+m)+c}, with its asymptote and y-intercept</label></li>
       <li><label><input type="checkbox"> write a power as a logarithm, and a logarithm as a power</label></li>
       <li><label><input type="checkbox"> say that {m:ln x} and {m:e^x} are inverses, and sketch both graphs</label></li>
       <li><label><input type="checkbox"> use the product, quotient and power laws to simplify, or to write as a single logarithm</label></li>
       <li><label><input type="checkbox"> solve {m:a^x=b} by taking logarithms of both sides</label></li>
-      <li><label><input type="checkbox"> solve {m:e^(ax+b)=p} and {m:ln(ax+b)=q}, and check the argument is positive</label></li>
+      <li><label><input type="checkbox"> solve {m:e^(kx+m)=p} and {m:ln(kx+m)=q}, and check the argument is positive</label></li>
       <li><label><input type="checkbox"> solve an inequality with an exponential, and decide whether the sign reverses</label></li>
       <li><label><input type="checkbox"> solve an equation that is a quadratic in {m:2^x} or {m:e^x}, and reject a value that cannot happen</label></li>
     </ul>
