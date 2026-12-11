@@ -224,6 +224,28 @@ test('R3: a decimal bearing keeps its three figures too', () => {
   assert.equal(feedbackFor('73.7', ['073.7']), 'That is the right angle. Write a bearing with three figures, like 045.');
 });
 
+// CI: a letter after a division is not a hidden multiplication: 3/x(ln(x))^2 reads as 3/(x(ln x)^2)
+test('a term written after a division by a letter is not multiplied in', () => {
+  const keys = ['3(ln(x))^2/x', '(3/x)(ln(x))^2', '3(lnx)^2/x'];
+  for (const mode of ['value', 'exact']) {
+    assert.ok(!matches('3/x(ln(x))^2', keys, mode), mode);
+    assert.ok(!matches('1/x(x+1)', ['(x+1)/x'], mode), mode);
+    assert.ok(matches('(3/x)(ln(x))^2', keys, mode), mode);
+    assert.ok(matches('3(ln(x))^2/x', keys, mode), mode);
+    assert.ok(matches('x/ln(x)', ['x/ln(x)'], mode), mode);
+    assert.ok(matches('(x+1)/x', ['(x+1)/x'], mode), mode);
+  }
+});
+
+// CI: a power straight after a function's bracket is ambiguous, so value mode does not read it as (ln x)^2
+test('ln(x)^2 is not accepted for (ln(x))^2 in value mode', () => {
+  const keys = ['3(ln(x))^2/x', '(3/x)(ln(x))^2'];
+  assert.ok(!matches('3ln(x)^2/x', keys, 'value'));
+  assert.ok(!matches('3ln(x)^2/x', keys, 'exact'));
+  assert.ok(matches('3(ln(x))^2/x', keys, 'value'));
+  assert.ok(matches('sin(x)^2', ['sin(x)^2'], 'value'));
+});
+
 // A1: a bracket's sign may flip only where the power is an even whole number
 test('A1: value mode reads (1-x) as (x-1) only under an even whole power', () => {
   for (const [typed, key] of [['(1-x)^2', '(x-1)^2'], ['(1-x)^4', '(x-1)^4'], ['(1-x)^(2)', '(x-1)^(2)'], ['(1-x)^-2', '(x-1)^-2']]) assert.ok(matches(typed, [key], 'value'), typed);

@@ -935,6 +935,9 @@ export function sameAlgebra(input, key) {
   const rawA = signs(clean(input));
   const rawB = signs(clean(key));
   if (!ALG_OK.test(rawA) || !ALG_OK.test(rawB)) return null;
+  // "ln(x)^2" could mean (ln x)^2 or ln(x^2): a power straight after a logarithm's bracket is only read where the key is written so too (cos(x)^2 is plainly (cos x)^2).
+  const powerAfterCall = (t) => /(?<![a-z])(?:ln|log)\s*\([^()]*\)\s*\^/.test(t);
+  if (powerAfterCall(rawA) && !powerAfterCall(rawB)) return null;
   if (/10\s*\^/.test(rawA) || /10\s*\^/.test(rawB)) return null; // standard form is matched by its written form, not as algebra
   const table = new Map(); // functions such as ln4 or sin(2x), each one capital letter (see atomise)
   let a;
@@ -968,7 +971,9 @@ export function sameAlgebra(input, key) {
     }
   } catch { return null; }
   const ambiguous = (t) => /\/\s*[0-9.]+[a-z]/.test(t);
-  if (ambiguous(clean(input)) && !ambiguous(b)) return null; // 2/3x could mean 2/(3x): not accepted for 2x/3, but (2/3)x is clear
+  // "3/x(ln(x))^2" reads as 3/(x(ln x)^2), not as (3/x)(ln x)^2: a letter after a division, followed at once by a term, is not accepted unless the key is written so too.
+  const impliedAfterDivision = (t) => /\/\s*[a-z][a-zA-Z(]/.test(t);
+  if ((ambiguous(clean(input)) || impliedAfterDivision(a)) && !ambiguous(b) && !impliedAfterDivision(b)) return null; // 2/3x could mean 2/(3x): not accepted for 2x/3, but (2/3)x is clear
   const decimalForm = a.includes('.') && !a.includes('/'); // 1.5x and 0.5(y-1) are the same value as 3x/2 and (y-1)/2
   if (!decimalForm && /[a-zA-Z)]\/|\/[(a-zA-Z]/.test(b) && [...a.replace(/\s+/g, '')].sort().join('') !== [...b.replace(/\s+/g, '')].sort().join('')) return a.includes('/') ? 'longer' : null; // an algebraic fraction must be the same pieces, not just equal in value
   // Dividing by a letter where the key does not divide at all (x^4/x for x^3) is the question retyped, not simplified.
