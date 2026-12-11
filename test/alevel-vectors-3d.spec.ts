@@ -152,7 +152,7 @@ const CHECKS: Check[] = [
   { find: 'find 3a', answer: tri(mul(3, [2, -1, 4])), slips: [{ value: tri([3 * 2, -1, 4]), says: /only the first part/ }, { value: tri(add([2, -1, 4], [3, 3, 3])), says: /added 3/ }] },
   { find: 'find 2a - 3b', answer: ijk(sub(mul(2, [1, 2, -1]), mul(3, [2, -1, 3]))), slips: [{ value: ijk(add(mul(2, [1, 2, -1]), mul(3, [2, -1, 3]))), says: /added 3b/ }, { value: ijk([2 * 1 - 3 * 2, 2 * 2 - 3, 2 * -1 - 3 * 3]), says: /4-\(-3\)=7/ }] },
   { find: 'col(p, 6, -3) is parallel to col(4, 2, -1)', answer: (() => { const k = 6 / 2; expect(-1 * k).toBe(-3); return String(k * 4); })(), slips: [{ value: String(4 / 3), says: /the wrong way round/ }] },
-  { find: 'col(2, 0, -4) is parallel to col(-3, 0, k)', answer: (() => { const k = -3 / 2; expect(Math.abs(0 * k)).toBe(0); return String(-4 * k); })(), slips: [{ value: String(-4 * 1.5), says: /scale factor from 2 to -3 is negative/ }] },
+  { find: 'col(2, 0, -4) is parallel to col(-3, 0, t)', answer: (() => { const k = -3 / 2; expect(Math.abs(0 * k)).toBe(0); return String(-4 * k); })(), slips: [{ value: String(-4 * 1.5), says: /scale factor from 2 to -3 is negative/ }] },
   // 3. magnitude, unit vectors, direction
   { find: 'Find the magnitude of col(2, 3, 6)', answer: String(mag([2, 3, 6])), slips: [{ value: String(2 + 3 + 6), says: /added the parts/ }, { value: String(mag([2, 3, 6]) ** 2), says: /magnitude squared/ }] },
   { find: 'exact magnitude of 3i-j+5k', answer: isqrt(mag([3, -1, 5]) ** 2), slips: [{ value: String(3 + 1 + 5 - 2), says: /3-1\+5=7/ }, { value: isqrt(9 - 1 + 25), says: /subtracted the square of the j part/ }] },
@@ -171,7 +171,7 @@ const CHECKS: Check[] = [
   { find: 'A is (1, -2, 3) and B is (10, 7, -3). The point P is on AB', answer: tri(add([1, -2, 3], mul(1 / 3, sub([10, 7, -3], [1, -2, 3])))), slips: [{ value: tri(add([1, -2, 3], mul(2 / 3, sub([10, 7, -3], [1, -2, 3])))), says: /2 parts out of 3/ }, { value: tri(mul(1 / 3, sub([10, 7, -3], [1, -2, 3]))), says: /vec\(AP\)/ }] },
   { find: 'vec(AB) is col(-2, 5, 1) and A is the point (3, 0, -4)', answer: tri(add([3, 0, -4], [-2, 5, 1])), slips: [{ value: tri(sub([3, 0, -4], [-2, 5, 1])), says: /subtracted the vector/ }, { value: tri([-2, 5, 1]), says: /the vector, not the point/ }] },
   // 5. collinear points, parallelograms, the cuboid
-  { find: 'and vec(AC)=k vec(AB). Find k', answer: (() => { const ab = sub([3, 5, 4], [1, 2, 3]); const ac = sub([7, 11, 6], [1, 2, 3]); const k = ac[0] / ab[0]; expect(mul(k, ab)).toEqual(ac); return String(k); })(), slips: [{ value: '1/3', says: /other way round/ }, { value: String(sub([7, 11, 6], [1, 2, 3])[0]), says: /6 is a part of vec\(AC\)/ }] },
+  { find: 'and vec(AC)=s vec(AB). Find s', answer: (() => { const ab = sub([3, 5, 4], [1, 2, 3]); const ac = sub([7, 11, 6], [1, 2, 3]); const k = ac[0] / ab[0]; expect(mul(k, ab)).toEqual(ac); return String(k); })(), slips: [{ value: '1/3', says: /other way round/ }, { value: String(sub([7, 11, 6], [1, 2, 3])[0]), says: /6 is a part of vec\(AC\)/ }] },
   { find: 'Find the ratio AB : BC', answer: (() => { const ab = sub([3, 5, 4], [1, 2, 3]); const bc = sub([7, 11, 6], [3, 5, 4]); const k = bc[0] / ab[0]; expect(mul(k, ab)).toEqual(bc); return `1:${k}`; })(), slips: [{ value: '2:1', says: /BC : AB/ }, { value: `1:${sub([7, 11, 6], [1, 2, 3])[0] / sub([3, 5, 4], [1, 2, 3])[0]}`, says: /AC in place of BC/ }] },
   { find: 'C (7, p, -1) are collinear. Find p', answer: (() => { const ab = sub([3, 2, 1], [1, 0, 2]); const k = (7 - 1) / ab[0]; expect(-1 - 2).toBe(k * ab[2]); return String(k * ab[1]); })(), slips: [{ value: '2', says: /2 is the y part of vec\(AB\)/ }] },
   { find: 'ABCD is a parallelogram, with the corners in that order', answer: (() => { const A = [1, 2, 0]; const B = [4, 3, 2]; const C = [5, 6, 5]; const D = add(A, sub(C, B)); expect(sub(B, A)).toEqual(sub(C, D)); return tri(D); })(), slips: [{ value: tri(add([4, 3, 2], sub([5, 6, 5], [1, 2, 0]))), says: /b\+c-a/ }, { value: tri(sub(add([1, 2, 0], [4, 3, 2]), [5, 6, 5])), says: /a\+b-c/ }] },
@@ -184,7 +184,7 @@ const CHECKS: Check[] = [
   { find: 'magnitude of the resultant force, in newtons', answer: String(mag(add([3, -1, 2], [-1, 5, 2]))), slips: [{ value: sig3(mag([3, -1, 2]) + mag([-1, 5, 2])), says: /added the magnitudes/ }] },
   { find: 'Find its speed in m/s', answer: String(mag([6, 2, -3])), slips: [{ value: String(6 + 2 + 3), says: /added the sizes of the parts/ }, { value: String(6 + 2 - 3), says: /You added the parts/ }] },
   // flip
-  { find: 'The distance AB is 13. Find the two possible values of k', answer: list(roots((k) => mag(sub([4, k, 15], [1, -2, 3])) - 13)), slips: [{ value: '2', says: /one of two values/ }, { value: '-6', says: /one of two values/ }] },
+  { find: 'The distance AB is 13. Find the two possible values of t', answer: list(roots((k) => mag(sub([4, k, 15], [1, -2, 3])) - 13)), slips: [{ value: '2', says: /one of two values/ }, { value: '-6', says: /one of two values/ }] },
   { find: 'magnitude 21 in the same direction as col(2, -3, 6)', answer: tri(mul(21 / mag([2, -3, 6]), [2, -3, 6])), slips: [{ value: tri(mul(21, [2, -3, 6])), says: /multiplied by 21/ }, { value: unit([2, -3, 6]), says: /unit vector/ }] },
   { find: 'A is (1, 2, 3) and M is (4, 0, -1). Find the coordinates of B', answer: tri(sub(mul(2, [4, 0, -1]), [1, 2, 3])), slips: [{ value: tri(mul(0.5, add([1, 2, 3], [4, 0, -1]))), says: /midpoint of A and M/ }, { value: tri(sub(mul(2, [1, 2, 3]), [4, 0, -1])), says: /2a-m/ }] },
   { find: 'A is (2, -1, 0) and P is (4, 1, 2)', answer: tri(add([4, 1, 2], mul(2, sub([4, 1, 2], [2, -1, 0])))), slips: [{ value: tri(add([4, 1, 2], sub([4, 1, 2], [2, -1, 0]))), says: /same size as AP/ }] },
@@ -192,7 +192,7 @@ const CHECKS: Check[] = [
   { find: 'find |a + b| to 3 significant figures', answer: sig3(mag(add([2, 3, -1], [-1, 4, 2]))), slips: [{ value: sig3(mag([2, 3, -1]) + mag([-1, 4, 2])), says: /added the two magnitudes/ }, { value: sig3(mag(sub([2, 3, -1], [-1, 4, 2]))), says: /You found/ }] },
   { find: 'Find |vec(OM)| to 3 significant figures', answer: sig3(mag(mul(0.5, add([1, 5, -2], [7, -3, 4])))), slips: [{ value: sig3(mag(mul(0.5, sub([7, -3, 4], [1, 5, -2])))), says: /half of vec\(AB\)/ }] },
   { find: 'unit vector in the direction of col(-2, 1, -2)', answer: unit([-2, 1, -2]), slips: [{ value: unit([2, 1, 2], 3), says: /lost the minus signs/ }, { value: unit([-2, 1, -2], 2 + 1 + 2), says: /divided by 2\+1\+2/ }] },
-  { find: 'C (5, k, 5) are collinear', answer: (() => { const ab = sub([3, 5, 4], [1, 2, 3]); const s = (5 - 1) / ab[0]; expect(s * ab[2]).toBe(5 - 3); return String(2 + s * ab[1]); })(), slips: [{ value: String((5 - 1) / 2 * 3), says: /y part of vec\(AC\)/ }] },
+  { find: 'C (5, t, 5) are collinear', answer: (() => { const ab = sub([3, 5, 4], [1, 2, 3]); const s = (5 - 1) / ab[0]; expect(s * ab[2]).toBe(5 - 3); return String(2 + s * ab[1]); })(), slips: [{ value: String((5 - 1) / 2 * 3), says: /y part of vec\(AC\)/ }] },
   // exam style
   { find: 'Find the exact value of |p + 2q|', answer: isqrt(mag(add([2, -1, 2], mul(2, [1, 3, -1]))) ** 2), slips: [{ value: isqrt(mag(sub([2, -1, 2], mul(2, [1, 3, -1]))) ** 2), says: /You found p - 2q/ }, { value: String(4 + 5 + 0), says: /added the parts of the sum/ }] },
   { find: 'Show that t^2-2t-8=0', answer: (() => { for (const t of [-3.5, 0, 1, 2.25, 6]) expect(mag([t - 1, 2, 6]) ** 2 - 49).toBeCloseTo(t * t - 2 * t - 8, 9); return list(roots((t) => mag([t - 1, 2, 6]) - 7)); })(), slips: [{ value: '4', says: /one of the two values/ }, { value: '-4 or 2', says: /changed the sign of both roots/ }] },
@@ -276,8 +276,8 @@ test('students\' usual typings go through the real answer checker', async () => 
   reject('Solve x^2=49', ['7', '-7', '49', '7 or 7']);
   accept('Find the ratio AB : BC', ['1:2', '1 : 2', '1: 2']);
   reject('Find the ratio AB : BC', ['2:1', '1:3', '2', '1/2']);
-  accept('Find the two possible values of k', ['2 or -6', '-6 or 2', '2, -6', 'k=2 or k=-6', '2 and -6']);
-  reject('Find the two possible values of k', ['2', '-6', '6 or -2', '2 or 6']);
+  accept('Find the two possible values of t', ['2 or -6', '-6 or 2', '2, -6', 't=2 or t=-6', '2 and -6']);
+  reject('Find the two possible values of t', ['2', '-6', '6 or -2', '2 or 6']);
   accept('Show that t^2-2t-8=0', ['4 or -2', '-2 or 4', '4, -2', 't=4 or t=-2', '4 and -2']);
   reject('Show that t^2-2t-8=0', ['4', '2 or -4', '-2']);
   accept('Find vec(AG) in terms of a, c and d', ['c+d-a', '-a+c+d', 'c + d - a', 'd+c-a', '-a+d+c']);
@@ -541,10 +541,10 @@ test('the general rules on the page are true, and each rule sentence is on the p
     'This holds for every vector a=x i+y j+z k. The squares are never negative, so the magnitude is never negative.',
     'Only the zero vector has magnitude 0.',
     'For any non-zero vector a, divide by its magnitude to get the unit vector in the same direction.',
-    'two non-zero vectors are parallel when one is a scalar multiple of the other: b=k a for some number k that is not 0.',
-    'If a part of a is 0, the matching part of b must be 0 as well, because k*0=0.',
-    'three distinct points A, B and C are collinear when vec(AC)=k vec(AB) for some number k.',
-    'If k is between 0 and 1, then C is between A and B. If k is more than 1, then C is beyond B. If k is negative, then C is on the other side of A.',
+    'two non-zero vectors are parallel when one is a scalar multiple of the other: b=s a for some number s that is not 0. The letter is s, not k, because k is the unit vector up the z-axis.',
+    'If a part of a is 0, the matching part of b must be 0 as well, because s*0=0.',
+    'three distinct points A, B and C are collinear when vec(AC)=s vec(AB) for some number s.',
+    'If s is between 0 and 1, then C is between A and B. If s is more than 1, then C is beyond B. If s is negative, then C is on the other side of A.',
     'A four-sided shape ABCD, with the corners in that order, is a parallelogram when A, B and C are not on one line and vec(AB)=vec(DC). Then d=a+c-b.',
     'A positive number keeps the direction and multiplies the length by that number. A negative number also reverses the direction.',
     'This layout is called right-handed.',

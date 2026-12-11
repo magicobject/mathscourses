@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Reciprocal and inverse trigonometric functions</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: the idea of a domain and a range, why a many-to-one function has no inverse until its domain is restricted, and the graph of an inverse as a reflection in the line {m:y=x}. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: the identities {m:sin^2(theta)+cos^2(theta)=1} and {m:tan(theta)=frac(sin(theta), cos(theta))}, and solving an equation for every angle in an interval. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees. The graphs of the inverse functions in lesson 6 use radians on their axes. You only need to know that {m:90deg} is {m:frac(pi, 2)} radians and {m:180deg} is {m:pi} radians.</p></div>
+    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: the idea of a domain and a range, why a many-to-one function has no inverse until its domain is restricted, and the graph of an inverse as a reflection in the line {m:y=x}. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: the identities {m:sin^2(theta)+cos^2(theta)=1} and {m:tan(theta)=frac(sin(theta), cos(theta))}, and solving an equation for every angle in an interval. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees. Two graphs in lesson 6 use radians on their axes, and lesson 6 explains the little you need: {m:180deg} is {m:pi} radians, so {m:90deg} is {m:frac(pi, 2)} radians.</p></div>
     <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. The definitions of sec, cosec and cot, the two new identities and the domain and range of each inverse function are all <b>[Learn]</b>. Nothing in this topic is marked <b>[Given]</b>.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Type an angle as a number, like 60. Type a list of angles like 60 or 300. Type a root like sqrt(3), a fraction like 5/4 and a power like tan^2(x). To type {m:pi} write pi. Round only at the end, and round the way the question says.</p></div>
   </div>
@@ -73,7 +73,7 @@
       <ul class="tick">
         <li>{m:sec(theta)=frac(1, cos(theta))}, for every angle where {m:cos(theta) != 0}.</li>
         <li>{m:cosec(theta)=frac(1, sin(theta))}, for every angle where {m:sin(theta) != 0}.</li>
-        <li>{m:cot(theta)=frac(cos(theta), sin(theta))}, for every angle where {m:sin(theta) != 0}. Where {m:tan(theta)} exists and is not 0, this is also {m:frac(1, tan(theta))}.</li>
+        <li>{m:cot(theta)=frac(cos(theta), sin(theta))}, for every angle where {m:sin(theta) != 0}. Where {m:tan(theta)} exists and is not 0, this is also {m:frac(1, tan(theta))}. The two forms differ where {m:cos(theta)=0}, such as at 90&deg;. There {m:tan(theta)} does not exist, so {m:frac(1, tan(theta))} cannot be worked out, but {m:frac(cos(theta), sin(theta))=frac(0, 1)=0}. So {m:cot(90deg)=0}, and that is why the definition uses cosine over sine.</li>
         <li>Secant goes with cosine, and cosecant goes with sine. The names do not match, so learn the pairs.</li>
         <li>A calculator has no sec, cosec or cot key. Press the cos, sin or tan key, then take the reciprocal.</li>
         <li>The raised {m:-1} on a calculator key means the inverse function, not the reciprocal. {m:cos^(-1)(x)} is not {m:sec(x)}. Lesson 5 explains it.</li>
@@ -177,7 +177,7 @@
         <li>{m:y=sec(x)} has asymptotes at {m:x=90deg+180deg*n}, where n is any whole number. It repeats every 360&deg;. Wherever it exists, {m:sec(x)>=1} or {m:sec(x)<=-1}.</li>
         <li>{m:y=cosec(x)} has asymptotes at every multiple of 180&deg;. It repeats every 360&deg;. Wherever it exists, {m:cosec(x)>=1} or {m:cosec(x)<=-1}.</li>
         <li>{m:y=cot(x)} has asymptotes at every multiple of 180&deg;. It repeats every 180&deg;. It takes every value, and it crosses the x-axis at {m:x=90deg+180deg*n}.</li>
-        <li>Why the gap: {m:abs(cos(x))<=1}, so where {m:cos(x) != 0} the reciprocal satisfies {m:abs(sec(x))>=1}. The same holds for sine and cosecant.</li>
+        <li>Why the gap: {m:cos(x)} is never more than 1 and never less than {m:-1}. Dividing 1 by a number between 0 and 1 gives a number that is 1 or more: {m:frac(1, 0.5)=2}. Dividing 1 by a number between {m:-1} and 0 gives a number that is {m:-1} or less: {m:frac(1, -0.5)=-2}. So {m:sec(x)>=1} or {m:sec(x)<=-1}. The same holds for sine and cosecant.</li>
         <li>A reciprocal has the same sign as the number it flips. Where the cosine is positive, so is the secant.</li>
       </ul>
     </div>
@@ -263,7 +263,7 @@
         <li data-why="The secant repeats when the cosine repeats, after 360 degrees. Only tangent and cotangent repeat every 180 degrees.">Its period is 180&deg;</li>
       </ul>
       <ol class="ladder"><li>Think about the values that the cosine takes. What happens when you divide 1 by them?</li><li>Look at the figure of sec in this lesson.</li></ol>
-      <div class="solution"><p>{m:abs(cos(x))<=1}, so wherever {m:sec(x)} exists, {m:abs(sec(x))>=1}. The graph has no points between {m:y=-1} and {m:y=1}. It has asymptotes at 90&deg; and 270&deg;, and its period is 360&deg;.</p></div>
+      <div class="solution"><p>{m:cos(x)} is between {m:-1} and 1, so wherever {m:sec(x)} exists it is at least 1 or at most {m:-1}. The graph has no points between {m:y=-1} and {m:y=1}. It has asymptotes at 90&deg; and 270&deg;, and its period is 360&deg;.</p></div>
     </div>
   </div>
 </section>
@@ -383,7 +383,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Solving equations with sec, cosec and cot</h2>
-    <p>You solve these equations by turning them back into sine, cosine and tangent. After that, the method is the one from <a href="trig-identities.html">Trigonometric identities and equations</a>: a calculator value, its partner, then every repeat inside the interval.</p>
+    <p>You solve these equations by turning them back into sine, cosine and tangent. After that, the method is the one from <a href="trig-identities.html">Trigonometric identities and equations</a>. Find the calculator value. Then find the second angle with the same sine, cosine or tangent, which this page calls its <em>partner</em>: {m:180deg-alpha} for sine, {m:360deg-alpha} for cosine and {m:alpha+180deg} for tangent, where {m:alpha} is the calculator value. Then add or subtract whole periods to find every solution inside the interval.</p>
     <figure class="figure-lg">{fig:trig-reciprocal-inverse-sec-solve}<figcaption>Look at the line {m:y=2}. It cuts the curve {m:y=sec(x)} at {m:(60deg, 2)} and {m:(300deg, 2)}. The middle piece of the curve is below {m:y=-1}, so the line misses it.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> solving an equation with sec, cosec or cot.</p>
@@ -625,17 +625,18 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Graphs of the inverse functions</h2>
-    <p>You reflected a function in the line {m:y=x} to draw its inverse in <a href="functions.html">Functions</a>. Do the same here, using the restricted piece of each graph. The pictures of {m:sin^(-1)(x)} and {m:cos^(-1)(x)} use radians on both axes, with the same scale each way, so the reflection in {m:y=x} is exact. The picture of {m:tan^(-1)(x)} is stretched upwards so that you can see the two asymptotes. Here {m:frac(pi, 2)} is about 1.57, and it is the same as 90&deg;.</p>
-    <figure class="figure-lg">{fig:trig-reciprocal-inverse-arcsin}<figcaption>Look at the dashed curve, the restricted sine, and the solid curve {m:y=sin^(-1)(x)}. They are mirror images in the line {m:y=x}. The end points {m:(frac(pi, 2), 1)} and {m:(1, frac(pi, 2))} swap their coordinates.</figcaption></figure>
-    <figure class="figure-lg">{fig:trig-reciprocal-inverse-arccos}<figcaption>Look at the solid curve {m:y=cos^(-1)(x)}. It falls from {m:(-1, pi)} through {m:(0, frac(pi, 2))} to {m:(1, 0)}. It is the reflection of the restricted cosine, the dashed curve, in the line {m:y=x}.</figcaption></figure>
-    <figure class="figure-lg">{fig:trig-reciprocal-inverse-arctan}<figcaption>Look at the curve {m:y=tan^(-1)(x)}. It rises through the origin and levels off at the dashed lines {m:y=frac(pi, 2)} and {m:y=-frac(pi, 2)}. It has a value for every x.</figcaption></figure>
+    <p>You reflected a function in the line {m:y=x} to draw its inverse in <a href="functions.html">Functions</a>. Do the same here, using the restricted piece of each graph.</p>
+    <p>A mirror in the line {m:y=x} only works when both axes have the same scale. With angles in degrees that is not practical. The restricted sine runs from {m:-90} to 90 across, but only from {m:-1} to 1 up, so its mirror image would not fit on the same axes. So the pictures of {m:sin^(-1)(x)} and {m:cos^(-1)(x)} measure angles in {term:radian|radians}. A radian is another unit for angles. A half turn, 180&deg;, is {m:pi} radians, which is about 3.14. So 90&deg; is {m:frac(pi, 2)} radians, about 1.57. An angle in radians is an ordinary number of about the same size as a sine or cosine, so it fits on the same scale as x. The picture of {m:tan^(-1)(x)} is not drawn as a reflection on equal scales, so it is drawn in degrees, stretched upwards so that you can see the two asymptotes.</p>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-arcsin}<figcaption>Look at the dashed curve, the restricted sine, and the solid curve {m:y=sin^(-1)(x)}. They are mirror images in the line {m:y=x}. The end points {m:(frac(pi, 2), 1)} and {m:(1, frac(pi, 2))} swap their coordinates. In degrees, {m:frac(pi, 2)} is 90&deg;.</figcaption></figure>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-arccos}<figcaption>Look at the solid curve {m:y=cos^(-1)(x)}. It falls from {m:(-1, pi)} through {m:(0, frac(pi, 2))} to {m:(1, 0)}. It is the reflection of the restricted cosine, the dashed curve, in the line {m:y=x}. In degrees, {m:pi} is 180&deg; and {m:frac(pi, 2)} is 90&deg;.</figcaption></figure>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-arctan}<figcaption>Look at the curve {m:y=tan^(-1)(x)}. It rises through the origin and levels off at the dashed lines {m:y=90deg} and {m:y=-90deg}. It has a value for every x.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the graphs of the inverse functions.</p>
       <ul class="tick">
         <li>The graph of {m:y=f^(-1)(x)} is the reflection of the restricted graph of {m:y=f(x)} in the line {m:y=x}. A point {m:(a, b)} on one graph matches the point {m:(b, a)} on the other.</li>
-        <li>{m:y=sin^(-1)(x)} rises from {m:(-1, -frac(pi, 2))} through the origin to {m:(1, frac(pi, 2))}.</li>
-        <li>{m:y=cos^(-1)(x)} falls from {m:(-1, pi)} through {m:(0, frac(pi, 2))} to {m:(1, 0)}.</li>
-        <li>{m:y=tan^(-1)(x)} rises through the origin. It has the horizontal asymptotes {m:y=frac(pi, 2)} and {m:y=-frac(pi, 2)}, because the tangent has vertical asymptotes at those angles.</li>
+        <li>{m:y=sin^(-1)(x)} rises from {m:(-1, -90deg)} through the origin to {m:(1, 90deg)}. In radians these heights are {m:-frac(pi, 2)} and {m:frac(pi, 2)}.</li>
+        <li>{m:y=cos^(-1)(x)} falls from {m:(-1, 180deg)} through {m:(0, 90deg)} to {m:(1, 0)}. In radians these heights are {m:pi} and {m:frac(pi, 2)}.</li>
+        <li>{m:y=tan^(-1)(x)} rises through the origin. It has the horizontal asymptotes {m:y=90deg} and {m:y=-90deg}, because the tangent has vertical asymptotes at those angles. In radians they are {m:y=frac(pi, 2)} and {m:y=-frac(pi, 2)}.</li>
         <li>The usual transformations apply. For example, {m:y=2 sin^(-1)(x)} is stretched by scale factor 2 in the y-direction, so its range is {m:-pi<=y<=pi}, which is {m:-180deg<=y<=180deg}.</li>
       </ul>
     </div>
@@ -690,7 +691,7 @@
     </div>
     <div class="q" data-answers="90" data-mode="value">
       <p class="qtext">The graph of {m:y=tan^(-1)(x)} has a horizontal asymptote above the x-axis. Write down its y-coordinate, in degrees. Type only the number.</p>
-      <ol class="ladder"><li>The asymptote is the greatest height the graph approaches, which is the upper end of the range.</li><li>Look at the figure of {m:tan^(-1)} in this lesson. It is drawn in radians, so change the unit.</li></ol>
+      <ol class="ladder"><li>The asymptote is the greatest height the graph approaches, which is the upper end of the range.</li><li>Look at the figure of {m:tan^(-1)} in this lesson. Read the height of the dashed line above the x-axis.</li></ol>
       <ul class="wrong"><li data-if="1.57;1.571;1.5708;pi/2;&pi;/2">That is {m:frac(pi, 2)}, which is the same angle in radians. The question asks for degrees.</li></ul>
       <div class="solution"><p>The range of {m:tan^(-1)(x)} is {m:-90deg<y<90deg}. The graph approaches {m:y=90deg} without reaching it, so the asymptote is {m:y=90deg}.</p></div>
     </div>
@@ -1114,7 +1115,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the secant never lies between -1 and 1.</b> The cosine is never more than 1 and never less than -1. Dividing 1 by a number whose size is at most 1 gives a number whose size is at least 1. So {m:abs(sec(x))>=1} wherever it exists. The same argument works for cosecant.</li>
+      <li><b>Why the secant never lies between -1 and 1.</b> The cosine is never more than 1 and never less than -1. Dividing 1 by a number whose size is at most 1 gives a number whose size is at least 1. So wherever it exists, {m:sec(x)>=1} or {m:sec(x)<=-1}. The same argument works for cosecant.</li>
       <li><b>Why the asymptotes are where they are.</b> A reciprocal does not exist where the number you divide by is 0. Cosine is 0 at 90&deg;, 270&deg; and every 180&deg; after that, so those are the asymptotes of secant. Sine is 0 at every multiple of 180&deg;, which gives the asymptotes of cosecant and cotangent.</li>
       <li><b>Why {m:1+cot^2(theta)=cosec^2(theta)}.</b> Divide {m:sin^2(theta)+cos^2(theta)=1} by {m:sin^2(theta)}, which is allowed when {m:sin(theta) != 0}. The first term becomes 1, the second {m:frac(cos^2(theta), sin^2(theta))=cot^2(theta)}, and the right side {m:frac(1, sin^2(theta))=cosec^2(theta)}.</li>
       <li><b>Why sine, cosine and tangent need a restricted domain.</b> A function has an inverse only if it is one-to-one. Sine takes the value 0.5 at 30&deg;, at 150&deg; and at infinitely many more angles. The piece from {m:-90deg} to {m:90deg} is the part nearest the origin where sine rises from -1 to 1 and takes each value once. Cosine uses the piece from 0&deg; to 180&deg; for the same reason, and tangent the piece between its two nearest asymptotes. The choice is a convention that every board shares.</li>

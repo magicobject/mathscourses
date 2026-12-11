@@ -380,19 +380,21 @@ export const FIGURES = {
   },
 
   // ---- 8. y = arctan(x) has two horizontal asymptotes ----
+  // Drawn in degrees: this picture is not a reflection in y = x, so it does not need the same scale each way,
+  // and the lesson's questions ask for the asymptote in degrees.
   'trig-reciprocal-inverse-arctan': () => {
     const id = 'trig-reciprocal-inverse-arctan';
-    const p = sketch(id, { xmin: -7, xmax: 7, ymin: -2.2, ymax: 2.2, rows: 1, height: 520 });
+    const p = sketch(id, { xmin: -7, xmax: 7, ymin: -126, ymax: 126, rows: 1, height: 520 });
     keyRow(p, id, 0, 'curve', 'y = arctan(x)');
-    draw(p, id, [{ name: 'f', fn: Math.atan }]);
-    level(p, id, { name: 'k1', y: Math.PI / 2, text: `y = ${PI}/2`, at: 5.5 });
-    level(p, id, { name: 'k2', y: -Math.PI / 2, text: `y = ${MINUS}${PI}/2`, at: -5.5 });
-    mark(p, id, { name: 't1', x: 1, y: Math.PI / 4, text: `(1, ${PI}/4)` });
-    mark(p, id, { name: 't2', x: -1, y: -Math.PI / 4, text: `(-1, ${MINUS}${PI}/4)` });
+    draw(p, id, [{ name: 'f', fn: (x) => (Math.atan(x) * 180) / Math.PI }]);
+    level(p, id, { name: 'k1', y: 90, text: `y = 90${DEG}`, at: 5.5 });
+    level(p, id, { name: 'k2', y: -90, text: `y = ${MINUS}90${DEG}`, at: -5.5 });
+    mark(p, id, { name: 't1', x: 1, y: 45, text: `(1, 45${DEG})` });
+    mark(p, id, { name: 't2', x: -1, y: -45, text: `(-1, ${MINUS}45${DEG})` });
     return finish(p, {
       id,
-      title: 'The graph of y = arctan(x), which levels off at the lines y = pi over 2 and y = minus pi over 2',
-      desc: `The graph of y = arctan(x) in radians. It rises from left to right through the origin, and it is defined for every value of x. Two dashed horizontal lines, labelled y = ${PI}/2 and y = -${PI}/2, are asymptotes: the curve gets closer and closer to them but never reaches them. The curve passes through the marked points (1, ${PI}/4) and (-1, -${PI}/4), and it is steepest at the origin.`,
+      title: 'The graph of y = arctan(x), which levels off at the lines y = 90 degrees and y = minus 90 degrees',
+      desc: `The graph of y = arctan(x), with the angle y in degrees. It rises from left to right through the origin, and it is defined for every value of x. Two dashed horizontal lines, labelled y = 90${DEG} and y = -90${DEG}, are asymptotes: the curve gets closer and closer to them but never reaches them. The curve passes through the marked points (1, 45${DEG}) and (-1, -45${DEG}), and it is steepest at the origin.`,
     });
   },
 

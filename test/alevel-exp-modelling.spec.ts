@@ -56,12 +56,12 @@ const CASES: Case[] = [
   C('gradient 3 and intercept 0.5', 10 ** 0.5, sf3, [['0.5', 0.5], ['1.65', sf3(E ** 0.5)]]),
   C('through {m:(0, 1.5)} and {m:(2, 4.5)}', (4.5 - 1.5) / (2 - 0), exact, [['3', 4.5 - 1.5], ['0.667', sf3((2 - 0) / (4.5 - 1.5))]]),
   C('{m:ln y=2 ln x+1.2}', E ** 1.2, sf3, [['1.2', 1.2], ['2.4', 2 * 1.2]]),
-  // 4 y = k b^x
+  // 4 y = A b^x
   C('{m:y=7*1.5^x}', log(1.5), sf3, [['1.5', 1.5], ['0.405', sf3(ln(1.5))], ['0.845', sf3(log(7))]]),
   C('{m:ln y=0.4x+1.3}', E ** 1.3, sf3, [['1.3', 1.3], ['20', sf3(10 ** 1.3)]]),
   C('through {m:(0, 1.2)} and {m:(4, 2.8)}', 10 ** ((2.8 - 1.2) / 4), sf3, [['0.4', 0.4], ['1.6', 2.8 - 1.2]]),
   C('passes through {m:(2, 20)} and {m:(4, 80)}. Find b', Math.sqrt(80 / 20), exact, [['4', 80 / 20], ['30', (80 - 20) / (4 - 2)]]),
-  C('passes through {m:(2, 20)} and {m:(4, 80)}. Find k', 20 / 2 ** 2, exact, [['10', 20 / 2], ['40', 20 * 2]]),
+  C('passes through {m:(2, 20)} and {m:(4, 80)}. Find A', 20 / 2 ** 2, exact, [['10', 20 / 2], ['40', 20 * 2]]),
   // 5 the gradient of e^(kx)
   C('{m:y=e^(5x)} at the point where {m:x=0}', 5 * Math.exp(0), exact, [['1', Math.exp(0)], ['148', sf3(E ** 5)]]),
   C('{m:y=e^(2x)} at the point where {m:x=1}', 2 * E ** 2, sf3, [['7.39', sf3(E ** 2)], ['5.44', sf3(2 * E)]]),
@@ -737,6 +737,9 @@ test('the wording the review asked for is on the page, and the numbers in it are
   expect(BODY).toContain('a little under half of its value: about 5736 pounds');
   expect(18 + 62).toBe(80);
   expect(BODY).toContain('You added 18 to 62 and used {m:T=80 e^(-k t)}');
+  // a tangent can cross the curve at a point of inflection (y = x^3 at 0), so the definition must not say it never does
+  expect(BODY).not.toContain('without cutting across');
+  expect(BODY).toContain('touches the curve at that point and points the same way as the curve there');
   expect(BODY).toContain('{m:(1+d)^t>=1+t d}');
   expect(BODY).toContain('{m:a>0} and {m:x>0}');
   expect(BODY).toContain('with {m:A>0}, use ln');

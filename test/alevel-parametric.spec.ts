@@ -809,7 +809,10 @@ test('lesson 4: the table, the axes, the loop, the open end and the symmetry rul
   // the faded example and the loop cross the axes where the page says
   expect(roots((t) => 2 * t - 4, -2, 3)).toEqual([2]);
   const text = pageText();
-  expect(text).toContain('The curve is symmetric in the x-axis if x(-t)=x(t) and y(-t)=-y(t) for every t, and the range of t is the same either side of 0.');
+  expect(text).toContain('If this happens for every t, so that x(-t)=x(t) and y(-t)=-y(t), and the range of t is the same either side of 0, the curve is symmetric in the x-axis.');
+  // the example before the rule: x = t^2-4, y = t^3-4t at t = 1 and t = -1
+  expect(text).toContain('At t=1 the point is (-3, -3), and at t=-1 it is (-3, 3)');
+  expect([1 - 4, 1 - 4, 1 - 4, -1 + 4]).toEqual([-3, -3, -3, 3]);
   expect(text).toContain('A curve crosses itself where two different values of t give the same x and the same y.');
 });
 

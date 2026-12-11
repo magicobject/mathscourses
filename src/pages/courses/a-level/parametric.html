@@ -83,6 +83,7 @@
       <p><b>Key idea:</b> points from a parameter.</p>
       <ul class="tick">
         <li>Parametric equations give x and y each as an expression in t. One value of t gives one point, {m:(x, y)}.</li>
+        <li>We write {m:x(t)} for the x-coordinate at the value t, and {m:y(t)} for the y-coordinate, in the same way as {m:f(t)}. So for {m:x=2t+1}, {m:x(3)=7}. It does not mean x times t.</li>
         <li>To find the point for a given t, put that t into both equations.</li>
         <li>To find t for a given point {m:(a, b)}, solve {m:x(t)=a}. Then check that the same t gives {m:y(t)=b}. The point is on the curve only if both are true for one value of t, and that t is allowed.</li>
         <li>The {term:parameter-range|range of the parameter} says which values of t are allowed, such as {m:-1<=t<=3}. If no range is given, t can be any real number.</li>
@@ -294,7 +295,8 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Trigonometric parameters and the circle</h2>
-    <p>When x and y use {m:sin(t)} and {m:cos(t)}, you cannot make t the subject in a useful way. Use the identity {m:sin^2(t)+cos^2(t)=1} instead. The simplest case is a circle. A point is on the circle with centre {m:(a, b)} and radius r when its distance from the centre is r. Pythagoras on the horizontal and vertical distances gives {m:(x-a)^2+(y-b)^2=r^2}. This is the {term:circle-equation|equation of a circle}, from <a href="circles.html">Circles</a>. Now write {m:x-a=r cos(t)} and {m:y-b=r sin(t)}. For every t, these two equations satisfy the circle equation, because {m:r^2 cos^2(t)+r^2 sin^2(t)=r^2}.</p>
+    <p>When x and y use {m:sin(t)} and {m:cos(t)}, you cannot make t the subject in a useful way. Use the identity {m:sin^2(t)+cos^2(t)=1} instead. The simplest case is a circle. A point is on the circle with centre {m:(a, b)} and radius r when its distance from the centre is r. Pythagoras on the horizontal and vertical distances gives {m:(x-a)^2+(y-b)^2=r^2}. This is the {term:circle-equation|equation of a circle}, from <a href="circles.html">Circles</a>.</p>
+    <p>In <a href="trig-graphs.html">Trigonometric graphs and exact values</a> you met the unit circle. The point at angle t, measured anticlockwise from the positive x-direction, is {m:(cos(t), sin(t))}. Make the circle r times as big, and the point is {m:(r cos(t), r sin(t))}. Move the centre to {m:(a, b)}, and the point is {m:(a+r cos(t), b+r sin(t))}. So t is the angle between the radius to the point and the horizontal line through the centre, to the right. That is why the point goes round anticlockwise as t grows. It is also why one full turn of {m:360deg} gives every point of the circle once. Check with the identity: {m:(x-a)^2+(y-b)^2=r^2 cos^2(t)+r^2 sin^2(t)=r^2}.</p>
     <figure class="figure-lg">{fig:parametric-circle}<figcaption>Look at the circle. It is drawn from {m:x=2+3 cos(t)} and {m:y=1+3 sin(t)}. The point for {m:t=0} is at the right, and the point for {m:t=90deg} is at the top. As t grows, the point moves anticlockwise.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the circle in parametric form. <b>[Learn]</b> {m:sin^2(t)+cos^2(t)=1}, for every angle t.</p>
@@ -446,7 +448,7 @@
         <li>The curve meets the y-axis where {m:x(t)=0}. Solve for t, then find y. It meets the x-axis where {m:y(t)=0}. Solve for t, then find x. Use only values of t in the range.</li>
         <li>An end of the range written with &le; is a point on the curve: draw a closed dot. An end written with &lt; is not on the curve: draw an open dot.</li>
         <li>Mark any point where the curve turns round, such as the lowest point of a U-shape.</li>
-        <li>The curve is symmetric in the x-axis if {m:x(-t)=x(t)} and {m:y(-t)=-y(t)} for every t, and the range of t is the same either side of 0. It is symmetric in the y-axis if {m:x(-t)=-x(t)} and {m:y(-t)=y(t)} under the same conditions.</li>
+        <li>Compare the points for t and for {m:-t}. Take {m:x=t^2-4} and {m:y=t^3-4t}. At {m:t=1} the point is {m:(-3, -3)}, and at {m:t=-1} it is {m:(-3, 3)}: the same x, and y with its sign changed. That is the mirror image in the x-axis. If this happens for every t, so that {m:x(-t)=x(t)} and {m:y(-t)=-y(t)}, and the range of t is the same either side of 0, the curve is symmetric in the x-axis. In the same way, if {m:x(-t)=-x(t)} and {m:y(-t)=y(t)}, each point has its mirror image in the y-axis on the curve, and the curve is symmetric in the y-axis.</li>
         <li>A curve crosses itself where two different values of t give the same x and the same y. This is a {term:self-intersection}.</li>
       </ul>
     </div>
@@ -774,12 +776,13 @@
 <section>
   <div class="wrap narrow">
     <h2>7. Area under a parametric curve</h2>
-    <p>You know that the area between a curve, the x-axis and the lines {m:x=a} and {m:x=b} is {m:int(a, b) y dx}. When the curve is given by parametric equations, you can find this area without removing t. A thin strip under the curve has height y and width dx. As t grows by a small amount dt, x grows by {m:frac(dx, dt) dt}, so the width of the strip is {m:frac(dx, dt) dt}. Then you add up the strips with t as the variable, so the limits must be values of t.</p>
+    <p>You know that the area between a curve, the x-axis and the lines {m:x=a} and {m:x=b} is {m:int(a, b) y dx}. When the curve is given by parametric equations, you can find this area without removing t. A thin strip under the curve has height y and width dx. You need that width in terms of t. Here {m:frac(dx, dt)}, read &ldquo;dx by dt&rdquo;, means x differentiated with respect to t: it says how fast x changes as t changes. Take {m:x=t^2+1}, so {m:frac(dx, dt)=2t}. At {m:t=1} this is 2, so x changes about 2 times as fast as t. Check: when t goes from 1 to 1.01, x goes from 2 to 2.0201, a change of about {m:2*0.01}. So a small step dt in t gives a step of about {m:frac(dx, dt) dt} in x, and that is the width of the strip. Then you add up the strips with t as the variable, so the limits must be values of t.</p>
     <div class="key">
       <p><b>Key idea:</b> the area under a parametric curve. <b>[Rebuild]</b> (from {m:int(a, b) y dx} and {m:dx=frac(dx, dt) dt})</p>
       <ul class="tick">
         <li>For a curve on or above the x-axis, the area between the curve, the x-axis and the lines {m:x=a} and {m:x=b} is {m:int(a, b) y dx}.</li>
         <li>For a curve given by {m:x(t)} and {m:y(t)}, write {m:dx=frac(dx, dt) dt}. The area is {m:int(p, q) y frac(dx, dt) dt}. You do not need to remove t.</li>
+        <li>This works when x only increases, or only decreases, as t goes from p to q. Then each x between a and b comes from one value of t. Check the sign of {m:frac(dx, dt)}: it must not change between p and q. If it does, the curve turns back on itself, and you must split the integral where {m:frac(dx, dt)=0}.</li>
         <li>The limits p and q are values of t, not values of x. Put each x-value into the equation for x, solve for t, and keep only a value of t that is in the range.</li>
         <li>Keep the limits in the order of x: p is the t-value for {m:x=a} and q is the t-value for {m:x=b}. If x decreases as t increases, then p is bigger than q and the integral runs from the bigger t to the smaller t.</li>
         <li>If you write the limits in the order of t instead, an integral that runs backwards gives minus the area. An area is positive, so change the sign.</li>
