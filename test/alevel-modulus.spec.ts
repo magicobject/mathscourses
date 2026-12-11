@@ -215,7 +215,7 @@ const eValue = (typed: string): number => {
   if (!/^[-+*/().\dMathexpE]+$/.test(expression)) throw new Error(`cannot read "${typed}"`);
   return new Function(`return (${expression});`)() as number;
 };
-const eValues = (typed: string): number[] => typed.split(/\bor\b/).map(eValue).sort((a, b) => a - b);
+const eValues = (typed: string): number[] => typed.split(/\bor\b|\band\b|,/).map(eValue).sort((a, b) => a - b);
 const sameEValues = (a: string, b: string) => eValues(a).length === eValues(b).length && eValues(a).every((v, i) => close(v, eValues(b)[i], 1e-5));
 const exactList = (find: string, exact: number[], slips: Slip[] = []): Check => ({ find, ref: 'e or 1/e', slips, truth: (t) => sameEValues(t, exact.join(' or ')), same: sameEValues });
 const oneOf = (group: string[], c: Check): Check => ({ ...c, same: (a, b) => (group.includes(a) && group.includes(b)) || c.same(a, b) });
@@ -336,6 +336,8 @@ test('students\' usual typings go through the real answer checker', async () => 
   const q = (find: string) => { const f = qs.filter((x) => x.plain.includes(find)); expect(f.length, find).toBe(1); return f[0]; };
   const accept = (find: string, typings: string[]) => { const x = q(find); for (const t of typings) expect(matches(t, x.answers, x.mode), `"${t}" for ${find}`).toBe(true); };
   const reject = (find: string, typings: string[]) => { const x = q(find); for (const t of typings) expect(matches(t, x.answers, x.mode), `"${t}" for ${find}`).toBe(false); };
+  accept('Solve abs(ln x)=1', ['e or 1/e', '1/e or e', 'e, 1/e', '1/e, e', 'e and 1/e', '1/e and e', 'e, e^-1', 'e^-1, e', 'e and e^-1', 'e^-1 and e', 'e or e^(-1)']);
+  reject('Solve abs(ln x)=1', ['e', '1/e', 'e or -e', 'e, -e', '-e and e']);
   accept('Work out f(-2)', ['-13', '\u221213', '-13.0']);
   accept('Solve 2x-5 < 7', ['x<6', 'x < 6', 'x\u22646'.replace('\u2264', '<'), '6>x']);
   reject('Solve 2x-5 < 7', ['x>6', 'x<=6', 'x<1', '6']);

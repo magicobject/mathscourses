@@ -478,17 +478,26 @@ export function autoLinkQuestionTerms(html, patterns) {
 export function linkTermsInText(inner, patterns, already = new Set()) {
   for (const m of inner.matchAll(/\{term:([a-z0-9-]+)/g)) already.add(m[1]);
   const parts = inner.split(/(<[^>]+>|\{[^}]*\}|&[a-z#0-9]+;)/i);
+  // Text between <a ...> and </a> is already a link: nesting a second link in it is invalid HTML.
+  let linkDepth = 0;
+  const isInsideLink = parts.map((piece) => {
+    if (/^<a[\s>]/i.test(piece)) linkDepth += 1;
+    const inside = linkDepth > 0;
+    if (/^<\/a>/i.test(piece)) linkDepth = Math.max(0, linkDepth - 1);
+    return inside;
+  });
   for (const { id, re } of patterns) {
     if (already.has(id)) continue;
     for (let i = 0; i < parts.length; i += 1) {
       const piece = parts[i];
-      if (!piece || /^(<|\{|&)/.test(piece)) continue;
+      if (!piece || /^(<|\{|&)/.test(piece) || isInsideLink[i]) continue;
       const m = re.exec(piece);
       if (!m) continue;
       const before = piece.slice(0, m.index);
       const matched = piece.slice(m.index, m.index + m[0].length);
       const after = piece.slice(m.index + m[0].length);
       parts.splice(i, 1, before, `{term:${id}|${matched}}`, after);
+      isInsideLink.splice(i, 1, false, false, false);
       already.add(id);
       break;
     }

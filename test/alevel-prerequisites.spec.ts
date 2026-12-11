@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 
@@ -97,4 +97,24 @@ test.describe('Year 2 pages link only to topics they are built on', () => {
       expect(reason.length, link).toBeGreaterThan(20);
     }
   });
+});
+
+test("every \"Also uses\" link has the target topic's real title as its text", async () => {
+  const { TOPICS } = (await import('../src/book/alevel/topics.mjs')) as { TOPICS: (Topic & { title: string })[] };
+  const titleById = new Map(TOPICS.map((topic) => [topic.id, topic.title]));
+  const decode = (text: string) => text.replace(/&amp;/g, '&').replace(/&rsquo;/g, "'");
+  const mismatches: string[] = [];
+  let linkCount = 0;
+  for (const file of readdirSync(PAGES).filter((name) => name.endsWith('.html'))) {
+    const source = readFileSync(join(PAGES, file), 'utf8');
+    for (const span of source.matchAll(ALSO_USES_SPAN)) {
+      for (const link of span[0].matchAll(/<a href="([a-z0-9-]+)\.html">([^<]*)<\/a>/g)) {
+        linkCount += 1;
+        const title = titleById.get(link[1]);
+        if (title !== decode(link[2])) mismatches.push(`${file}: "${link[2]}" links to ${link[1]}, whose title is "${title}"`);
+      }
+    }
+  }
+  expect(linkCount).toBeGreaterThan(50);
+  expect(mismatches).toEqual([]);
 });
