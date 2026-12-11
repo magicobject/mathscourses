@@ -223,7 +223,7 @@
         <li>To test whether k is a term, solve {m:a+(n-1)d=k} for n. When {m:d != 0}, k is a term only if n is a positive whole number.</li>
         <li>A finite arithmetic sequence has first term a, last term l and common difference d. Its number of terms is {m:n=frac(l-a, d)+1}. The fraction counts the steps, and there is one more term than there are steps.</li>
         <li>When {m:d > 0}, to find the first term greater than a value, solve the inequality for n and take the next whole number above the answer. If the boundary value is itself a term, it is not greater than the boundary, so the answer is the term after it.</li>
-        <li>If you divide both sides of an inequality by a negative number, the inequality sign reverses.</li>
+        <li>If you divide both sides of an inequality by a negative number, the inequality sign reverses. For example {m:-2 < 4}, but dividing both by {m:-2} gives 1 and {m:-2}, and {m:1 > -2}. You can avoid this by moving the n term to the other side first, as the worked example below does.</li>
         <li>Three numbers x, y and z are consecutive terms of an arithmetic sequence when {m:y-x=z-y}. Equivalently, the middle term is the {term:arithmetic-mean} of the other two: {m:y=frac(x+z, 2)}.</li>
       </ul>
     </div>
@@ -326,7 +326,7 @@
       <p class="qtext">An arithmetic sequence has first term 40 and common difference {m:-6}. Which term of the sequence is the first to be negative? Type only the position n.</p>
       <ol class="ladder"><li>Write {m:u_n=40+(n-1)*(-6)} and solve {m:u_n < 0}.</li><li>Round up to the next whole number, and check the two terms either side.</li></ol>
       <ul class="wrong"><li data-if="7">At {m:n=7} the term is {m:46-42=4}, which is positive. You rounded 7.67 down. The first negative term comes at the next whole number up.</li></ul>
-      <div class="solution"><p>{m:u_n=40-6(n-1)=46-6n}. {m:46-6n < 0} gives {m:n > 7.67}, to 2 decimal places. The smallest whole number above 7.67 is 8. Check: {m:u_7=4} and {m:u_8=-2}.</p></div>
+      <div class="solution"><p>{m:u_n=40-6(n-1)=46-6n}. {m:46-6n < 0} gives {m:46 < 6n}, so {m:n > 7.67}, to 2 decimal places. The smallest whole number above 7.67 is 8. Check: {m:u_7=4} and {m:u_8=-2}.</p></div>
     </div>
     <div class="q" data-answers="92" data-mode="value">
       <p class="qtext">The 5th term of an arithmetic sequence is 17 and the 12th term is 52. Find the 20th term.</p>
@@ -353,7 +353,7 @@
         <li>{m:S_n=frac(n, 2)(a+l)}, where l is the {term:last-term}, {m:l=a+(n-1)d}. Use this form when you know the first and the last term.</li>
         <li>Both formulae work for any run of n consecutive terms of an arithmetic sequence: take a as the first term of the run and l as its last term.</li>
         <li>If you do not know n, find it first: {m:n=frac(l-a, d)+1}.</li>
-        <li>If the nth term is a linear rule, a number times n plus a number, such as {m:u_n=3n+2}, the sequence is arithmetic, and d is the number in front of n.</li>
+        <li>If the nth term is a linear rule, a number times n plus a number, such as {m:u_n=3n+2}, the sequence is arithmetic, and d is the number in front of n. Here d is 3, because {m:u_(n+1)-u_n=3(n+1)+2-(3n+2)=3}.</li>
         <li>Do not forget the halving. The formula has {m:frac(n, 2)}, and the number of terms n is a positive whole number.</li>
       </ul>
     </div>
@@ -521,7 +521,8 @@
       <h3>Worked example: splitting a sum</h3>
       <p>Evaluate {m:sum(r=1, 20)(3r+4)}.</p>
       <ol class="steps">
-        <li>Take out the constants: {m:sum(r=1, 20)(3r+4)=3*sum(r=1, 20)r+20*4}. The constant 4 is added in each of the 20 terms.</li>
+        <li>Write out the terms: {m:(3*1+4)+(3*2+4)+(3*3+4)+"..."+(3*20+4)}. Collect the multiples of 3 together and the 4s together: {m:3(1+2+3+"..."+20)+(4+4+"..."+4)}, with twenty 4s.</li>
+        <li>So {m:sum(r=1, 20)(3r+4)=3*sum(r=1, 20)r+20*4}. The 3 multiplies every r, so it comes out as a factor. The 4 is added once in each of the 20 terms.</li>
         <li>{m:sum(r=1, 20)r=frac(20*21, 2)=210}.</li>
         <li>So the sum is {m:3*210+80=630+80=710}.</li>
         <li>Check: an arithmetic series with {m:a=7}, {m:d=3} and {m:n=20} has {m:frac(20, 2)(14+57)=710}.</li>
@@ -843,7 +844,7 @@
       <p class="qtext">A pump moves 50 litres of water on day 1, and each day it moves 4 litres less than on the day before. On which day does the model first give a negative amount? Type only the day number.</p>
       <ol class="ladder"><li>Write the rule for {m:u_n} and solve {m:u_n < 0}.</li><li>Check the two days either side of your answer.</li></ol>
       <ul class="wrong"><li data-if="13">On day 13 the model gives 2 litres, which is positive. The first negative amount is on the next day.</li></ul>
-      <div class="solution"><p>{m:u_n=50-4(n-1)=54-4n}. {m:54-4n < 0} gives {m:n > 13.5}. The first whole number above 13.5 is 14. Check: {m:u_13=2} and {m:u_14=-2}.</p></div>
+      <div class="solution"><p>{m:u_n=50-4(n-1)=54-4n}. {m:54-4n < 0} gives {m:54 < 4n}, so {m:n > 13.5}. The first whole number above 13.5 is 14. Check: {m:u_13=2} and {m:u_14=-2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A pump moves 50 litres on day 1, and each day 4 litres less than the day before. For which value of n is the total moved in the first n days, {m:S_n}, the greatest?</p>
@@ -1089,7 +1090,7 @@
       <ol class="ladder"><li>Write the total for each company with the sum formula, and simplify each one.</li><li>Form the difference of the two totals and factorise it. Check the boundary value.</li></ol>
       <ul class="wrong"><li data-if="13">At {m:n=13} the two totals are equal, both &pound;403 000, so A is not greater. The least n for which A is greater is the next whole number.</li></ul>
       <div class="solution">
-        <p>Company A: {m:frac(n, 2)(44000+1500(n-1))=750n^2+21250n}. Company B: {m:frac(n, 2)(50000+1000(n-1))=500n^2+24500n}. The difference is {m:250n^2-3250n=250n(n-13)}. This is positive when {m:n > 13}. At {m:n=13} the totals are equal, so the least n is 14. At {m:n=14} the total from A is &pound;3500 more than the total from B.</p>
+        <p>Company A: {m:frac(n, 2)(44000+1500(n-1))=750n^2+21250n}. Company B: {m:frac(n, 2)(50000+1000(n-1))=500n^2+24500n}. The difference is {m:250n^2-3250n=250n(n-13)}. n is a number of years, so {m:250n} is positive, and the product is positive when {m:n-13 > 0}, that is when {m:n > 13}. At {m:n=13} the totals are equal, so the least n is 14. At {m:n=14} the total from A is &pound;3500 more than the total from B.</p>
         <ul class="markscheme">
           <li><b>M1</b> for a sum formula for company A</li>
           <li><b>M1</b> for a sum formula for company B</li>
