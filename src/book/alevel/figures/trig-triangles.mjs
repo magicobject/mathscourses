@@ -1,7 +1,9 @@
 // Figures for the Trigonometry in triangles page (src/pages/courses/a-level/trig-triangles.html).
 // Every triangle is DRAWN FROM ITS MEASUREMENTS: solve() finds all three sides and all three angles from the numbers the
-// question gives, and the corners are placed from those, so the picture is to scale. A side or angle the question asks for
-// is labelled x or theta, never with its value. Bearing diagrams are drawn from the distances and bearings in the question.
+// question gives, and the corners are placed from those, so the picture is to scale. A side the question asks for is
+// labelled with its own letter (a, b or c), the name the text uses for it; an angle the question asks for is marked "?"
+// (the text calls it by its corner, A, B or C). Neither is ever labelled with its value.
+// Bearing diagrams are drawn from the distances and bearings in the question.
 // GEOMETRY(id) returns the drawn corners and the measurements the figure states, so test/alevel-trig-triangles.spec.ts can
 // measure the drawing and compare it with the question.
 import { plane } from '../figure-lib.mjs';
@@ -12,7 +14,6 @@ const cos = (d) => Math.cos(d * RAD);
 const asin = (x) => Math.asin(x) / RAD;
 const acos = (x) => Math.acos(x) / RAD;
 const DEG = '°';
-const THETA = 'θ';
 const W = 640;
 const H = 400;
 const SIDES = ['a', 'b', 'c'];
@@ -160,28 +161,28 @@ const facts = (lengths = [], angles = [], areas = []) => ({ lengths, angles, are
 
 // ---- single-triangle figures ----
 // `given`: the measurements the question states, and the ones the triangle is solved from. `unknown`: the one the question
-// asks for (labelled x or theta, never with its value). `base`: the two corners on the bottom, left to right.
+// asks for (a side labelled with its letter, an angle marked "?", never with its value). `base`: the two corners on the bottom, left to right.
 // `hidden`: measurements used to draw the triangle but not stated or labelled (the question asks for them).
 const SPECS = {
   'trig-triangles-labels': { given: { a: 8, b: 7, c: 5 }, base: ['B', 'C'], schematic: true, title: 'A triangle with its corners and sides labelled', desc: 'Triangle ABC. The corners are labelled A at the top, B at the bottom left and C at the bottom right. The side opposite corner A is labelled a, the side opposite B is labelled b, and the side opposite C is labelled c. Small arcs mark the three angles.' },
-  'trig-triangles-sine-side': { given: { A: 40, B: 65, b: 12 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 40 degrees, angle B equal to 65 degrees and side b equal to 12 centimetres. The side a, opposite A, is labelled x.' },
-  'trig-triangles-sine-angle': { given: { a: 12, A: 70, b: 9 }, unknown: 'B', base: ['B', 'C'], title: 'Triangle ABC with two sides and one angle', desc: 'Triangle ABC with side a equal to 12 centimetres, angle A equal to 70 degrees and side b equal to 9 centimetres. The angle at B is labelled theta.' },
-  'trig-triangles-choose': { given: { A: 38, B: 60, a: 7 }, unknown: 'c', base: ['A', 'B'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 38 degrees, angle B equal to 60 degrees and side a equal to 7 centimetres. The side c, opposite C, is labelled x.' },
-  'trig-triangles-cos-side': { given: { b: 7, c: 9, A: 52 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC with side b equal to 7 centimetres, side c equal to 9 centimetres and angle A, between them, equal to 52 degrees. The side a, opposite A, is labelled x.' },
-  'trig-triangles-cos-angle': { given: { a: 7, b: 9, c: 12 }, unknown: 'C', base: ['A', 'B'], title: 'Triangle ABC with all three sides', desc: 'Triangle ABC with side a equal to 7 centimetres, side b equal to 9 centimetres and side c equal to 12 centimetres. The angle at C, opposite the longest side, is labelled theta.' },
+  'trig-triangles-sine-side': { given: { A: 40, B: 65, b: 12 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 40 degrees, angle B equal to 65 degrees and side b equal to 12 centimetres. The side a, opposite A, is the one to find and is labelled a.' },
+  'trig-triangles-sine-angle': { given: { a: 12, A: 70, b: 9 }, unknown: 'B', base: ['B', 'C'], title: 'Triangle ABC with two sides and one angle', desc: 'Triangle ABC with side a equal to 12 centimetres, angle A equal to 70 degrees and side b equal to 9 centimetres. The angle at B is the one to find and is marked with a question mark.' },
+  'trig-triangles-choose': { given: { A: 38, B: 60, a: 7 }, unknown: 'c', base: ['A', 'B'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 38 degrees, angle B equal to 60 degrees and side a equal to 7 centimetres. The side c, opposite C, is the one to find and is labelled c.' },
+  'trig-triangles-cos-side': { given: { b: 7, c: 9, A: 52 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC with side b equal to 7 centimetres, side c equal to 9 centimetres and angle A, between them, equal to 52 degrees. The side a, opposite A, is the one to find and is labelled a.' },
+  'trig-triangles-cos-angle': { given: { a: 7, b: 9, c: 12 }, unknown: 'C', base: ['A', 'B'], title: 'Triangle ABC with all three sides', desc: 'Triangle ABC with side a equal to 7 centimetres, side b equal to 9 centimetres and side c equal to 12 centimetres. The angle at C, opposite the longest side, is the one to find and is marked with a question mark.' },
   'trig-triangles-area': { given: { a: 11, b: 8, C: 38 }, base: ['B', 'A'], shade: true, mirror: true, title: 'A triangle with two sides and the angle between them', desc: 'Triangle ABC, shaded. Side a equals 11 centimetres and side b equals 8 centimetres. The angle C between them equals 38 degrees.' },
   'trig-triangles-area-obtuse': { given: { a: 9, b: 6, C: 125 }, base: ['B', 'A'], shade: true, title: 'A triangle with two sides and an obtuse angle between them', desc: 'Triangle ABC, shaded. Side a equals 9 centimetres and side b equals 6 centimetres. The angle C between them equals 125 degrees, which is more than a right angle.' },
-  'trig-triangles-area-angle': { given: { a: 10, b: 7 }, hidden: { C: asin(24 / 35) }, unknown: 'C', area: 24, base: ['B', 'A'], shade: true, title: 'A triangle with two sides and its area', desc: 'Triangle ABC, shaded, with area 24 square centimetres. Side a equals 10 centimetres and side b equals 7 centimetres. The angle C between them is labelled theta.' },
+  'trig-triangles-area-angle': { given: { a: 10, b: 7 }, hidden: { C: asin(24 / 35) }, unknown: 'C', area: 24, base: ['B', 'A'], shade: true, title: 'A triangle with two sides and its area', desc: 'Triangle ABC, shaded, with area 24 square centimetres. Side a equals 10 centimetres and side b equals 7 centimetres. The angle C between them is the one to find and is marked with a question mark.' },
   'trig-triangles-area-sss': { given: { a: 8, b: 9, c: 11 }, base: ['B', 'C'], shade: true, title: 'A triangle with three sides', desc: 'Triangle ABC, shaded. Side a equals 8 centimetres, side b equals 9 centimetres and side c equals 11 centimetres. No angle is given.' },
-  'trig-triangles-q-sine-side': { given: { A: 35, B: 80, a: 6 }, unknown: 'b', base: ['A', 'B'], title: 'Triangle ABC with two angles and a side', desc: 'Triangle ABC with angle A equal to 35 degrees, angle B equal to 80 degrees and side a equal to 6 centimetres. The side b is labelled x.' },
-  'trig-triangles-q-sine-angle': { given: { c: 12.5, C: 75, a: 9 }, unknown: 'A', base: ['A', 'B'], title: 'Triangle ABC with two sides and an angle', desc: 'Triangle ABC with side a equal to 9 centimetres, side c equal to 12.5 centimetres and angle C equal to 75 degrees. The angle at A is labelled theta.' },
-  'trig-triangles-q-cos-side': { given: { b: 8, c: 11, A: 40 }, unknown: 'a', base: ['B', 'C'], mirror: true, title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC with side b equal to 8 centimetres, side c equal to 11 centimetres and the angle A between them equal to 40 degrees. The side a is labelled x.' },
-  'trig-triangles-q-cos-angle': { given: { a: 6, b: 7, c: 10 }, unknown: 'A', base: ['B', 'C'], title: 'Triangle ABC with all three sides', desc: 'Triangle ABC with side a equal to 6 centimetres, side b equal to 7 centimetres and side c equal to 10 centimetres. The angle at A is labelled theta.' },
-  'trig-triangles-q-choose': { given: { A: 44, C: 71, b: 10 }, unknown: 'c', base: ['A', 'C'], title: 'Triangle ABC with two angles and the side between them', desc: 'Triangle ABC with angle A equal to 44 degrees, angle C equal to 71 degrees and side b, between the two angles, equal to 10 centimetres. The side c is labelled x.' },
+  'trig-triangles-q-sine-side': { given: { A: 35, B: 80, a: 6 }, unknown: 'b', base: ['A', 'B'], title: 'Triangle ABC with two angles and a side', desc: 'Triangle ABC with angle A equal to 35 degrees, angle B equal to 80 degrees and side a equal to 6 centimetres. The side b is the one to find and is labelled b.' },
+  'trig-triangles-q-sine-angle': { given: { c: 12.5, C: 75, a: 9 }, unknown: 'A', base: ['A', 'B'], title: 'Triangle ABC with two sides and an angle', desc: 'Triangle ABC with side a equal to 9 centimetres, side c equal to 12.5 centimetres and angle C equal to 75 degrees. The angle at A is the one to find and is marked with a question mark.' },
+  'trig-triangles-q-cos-side': { given: { b: 8, c: 11, A: 40 }, unknown: 'a', base: ['B', 'C'], mirror: true, title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC with side b equal to 8 centimetres, side c equal to 11 centimetres and the angle A between them equal to 40 degrees. The side a is the one to find and is labelled a.' },
+  'trig-triangles-q-cos-angle': { given: { a: 6, b: 7, c: 10 }, unknown: 'A', base: ['B', 'C'], title: 'Triangle ABC with all three sides', desc: 'Triangle ABC with side a equal to 6 centimetres, side b equal to 7 centimetres and side c equal to 10 centimetres. The angle at A is the one to find and is marked with a question mark.' },
+  'trig-triangles-q-choose': { given: { A: 44, C: 71, b: 10 }, unknown: 'c', base: ['A', 'C'], title: 'Triangle ABC with two angles and the side between them', desc: 'Triangle ABC with angle A equal to 44 degrees, angle C equal to 71 degrees and side b, between the two angles, equal to 10 centimetres. The side c is the one to find and is labelled c.' },
   'trig-triangles-q-area': { given: { a: 5, b: 6, c: 7 }, base: ['B', 'C'], shade: true, title: 'A triangle with three sides', desc: 'Triangle ABC, shaded. Side a equals 5 centimetres, side b equals 6 centimetres and side c equals 7 centimetres. No angle is given.' },
   'trig-triangles-q-mc-area': { given: { c: 7, a: 10, B: 40 }, base: ['A', 'C'], shade: true, title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC, shaded. Side c equals 7 centimetres, side a equals 10 centimetres and the angle B between them equals 40 degrees.' },
-  'trig-triangles-e-cos-side': { given: { b: 12, c: 15, A: 64 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC with side b equal to 12 centimetres, side c equal to 15 centimetres and the angle A between them equal to 64 degrees. The side a is labelled x.' },
-  'trig-triangles-e-sine-angle': { given: { a: 14, A: 62, b: 11 }, unknown: 'B', base: ['B', 'C'], mirror: true, title: 'Triangle ABC with two sides and an angle', desc: 'Triangle ABC with side a equal to 14 centimetres, angle A equal to 62 degrees and side b equal to 11 centimetres. The angle at B is labelled theta.' },
+  'trig-triangles-e-cos-side': { given: { b: 12, c: 15, A: 64 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two sides and the angle between them', desc: 'Triangle ABC with side b equal to 12 centimetres, side c equal to 15 centimetres and the angle A between them equal to 64 degrees. The side a is the one to find and is labelled a.' },
+  'trig-triangles-e-sine-angle': { given: { a: 14, A: 62, b: 11 }, unknown: 'B', base: ['B', 'C'], mirror: true, title: 'Triangle ABC with two sides and an angle', desc: 'Triangle ABC with side a equal to 14 centimetres, angle A equal to 62 degrees and side b equal to 11 centimetres. The angle at B is the one to find and is marked with a question mark.' },
   'trig-triangles-e-area': { given: { a: 8.5, b: 11.2, C: 41 }, base: ['B', 'A'], mirror: true, shade: true, title: 'A triangle with two sides and the angle between them', desc: 'Triangle ABC, shaded. Side a equals 8.5 centimetres, side b equals 11.2 centimetres and the angle C between them equals 41 degrees.' },
 };
 
@@ -197,7 +198,7 @@ function buildSingle(id) {
   const lengths = [];
   const angles = [];
   for (const k of SIDES) {
-    const shown = spec.schematic ? k : spec.given[k] != null ? `${num(spec.given[k])} cm` : spec.unknown === k ? 'x' : null;
+    const shown = spec.schematic ? k : spec.given[k] != null ? `${num(spec.given[k])} cm` : spec.unknown === k ? k : null;
     if (!shown) continue;
     const [P, Q] = SIDE_ENDS[k];
     labelSide(p, corners[P], corners[Q], corners[ANGLES.find((K) => K !== P && K !== Q)], shown, [P, Q]);
@@ -205,7 +206,7 @@ function buildSingle(id) {
   }
   for (const K of ANGLES) {
     const others = ANGLES.filter((o) => o !== K);
-    const shown = spec.schematic ? '' : spec.given[K] != null ? `${num(spec.given[K])}${DEG}` : spec.unknown === K ? THETA : null;
+    const shown = spec.schematic ? '' : spec.given[K] != null ? `${num(spec.given[K])}${DEG}` : spec.unknown === K ? '?' : null;
     if (shown === null && !spec.schematic) continue;
     markAngle(p, corners[K], corners[others[0]], corners[others[1]], t[K], shown);
     if (spec.given[K] != null && !spec.schematic) angles.push({ at: K, from: others[0], to: others[1], value: spec.given[K] });
