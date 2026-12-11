@@ -77,6 +77,8 @@ test('value mode leaves vectors and complex numbers (keys with i or j) in the or
 test('value mode never reads a name or a word as algebra', () => {
   assert.ok(!matches('BA', ['AB'], 'value')); // a line, not a product
   assert.ok(!matches('ba', ['ab'], 'value'));
+  assert.ok(!matches('a(b)', ['b(a)'], 'value'));
+  assert.ok(!matches('(xy)', ['(yx)'], 'value'));
   assert.ok(!matches('no', ['yes'], 'value'));
   assert.ok(!matches('-2 or 5', ['-5 or 2'], 'value'));
 });
@@ -134,4 +136,76 @@ test('a unit only mentioned in the question is still fine where it is not the on
   assert.ok(matches('3 hours', ['3'], 'value', 'Round 2.5 hours to the nearest hour.'));
   assert.ok(matches('4 hours', ['4'], 'value', 'A job takes 2 hours in the morning and the same again later. How many hours in all?'));
   assert.ok(matches('7 m', ['7'], 'value', 'Express the area in terms of m: a rectangle is 3 m by 2 m.'));
+});
+
+// ---------- review round (11 Dec 2026) ----------
+// F1: the unit a question asks for comes from an instruction in the question's own text, never from a description or the solution.
+test('F1: a descriptive "in X" is not the unit asked for', () => {
+  assert.ok(matches('120 minutes', ['120'], 'value', 'w is its weight in kg and each kg takes 20 minutes. Find the time it takes when w=6.'));
+  assert.ok(matches('8 m/s', ['8'], 'value', 'A runner covers the distance in metres shown on the graph, in 5 seconds. Find the speed, in m/s.'));
+  assert.ok(matches('22 metres', ['22'], 'value', 'The angle is in degrees. Find the length.'));
+  assert.ok(matches('70 cm', ['70'], 'value', 'The table shows age in weeks and height in cm. Estimate the height of the oldest plant.'));
+  assert.ok(matches('80 minutes', ['80'], 'value', 'Where t is the time in hours and each part takes 20 minutes, find the journey time.'));
+});
+
+test('F1: the solution never sets the unit asked for, and money pounds are not mass', () => {
+  const question = 'A cable costs 14.08 pounds a metre. Find the cost of 5 metres.';
+  assert.ok(matches('70.40 pounds', ['70.40'], 'value', { question, solution: 'In cm: 500 cm. Cost = 70.40' }));
+  assert.ok(matches('150 minutes', ['150'], 'value', { question: 'Change 2.5 hours into minutes.', solution: '2.5 x 60 = 150 minutes' }));
+  assert.ok(!matches('150 hours', ['150'], 'value', { question: 'Change 2.5 hours into minutes.', solution: '2.5 x 60 = 150 minutes' }));
+  assert.ok(!matches('2 hours', ['2'], 'value', { question: 'Find the time, in minutes, to travel 2 km.', solution: '' }));
+  assert.ok(!matches('150 hours', ['150'], 'value', 'How many minutes are there in 2.5 hours?'));
+  assert.ok(matches('150 minutes', ['150'], 'value', 'How many minutes are there in 2.5 hours?'));
+  assert.ok(!matches('90 km', ['90'], 'value', 'Give your answer in metres: a track is 0.09 km.'));
+});
+
+// F2: a leading zero
+test('F2: a bearing keeps its three figures and says so', () => {
+  assert.ok(matches('045', ['045'], 'value'));
+  assert.ok(matches('045°', ['045'], 'value'));
+  assert.ok(!matches('45', ['045'], 'value'));
+  assert.equal(feedbackFor('45', ['045']), 'That is the right angle. Write a bearing with three figures, like 045.');
+  assert.equal(feedbackFor('45°', ['045']), 'That is the right angle. Write a bearing with three figures, like 045.');
+  assert.doesNotMatch(feedbackFor('46', ['045']) ?? '', /three figures/);
+});
+
+test('F2: a zero in front of a whole number is told so, and fractions follow the same rule', () => {
+  assert.equal(feedbackFor('05', ['5']), 'Do not put a zero in front of a whole number.');
+  assert.equal(feedbackFor('R=05', ['5']), 'Do not put a zero in front of a whole number.');
+  assert.ok(!matches('05/10', ['1/2'], 'value'));
+  assert.ok(!matches('01/2', ['1/2'], 'value'));
+  assert.ok(!matches('1/02', ['1/2'], 'value'));
+  assert.ok(matches('1/2', ['1/2'], 'value'));
+  assert.ok(matches('0/5', ['0'], 'value'));
+  assert.ok(matches('0.5/1', ['0.5'], 'value'));
+});
+
+// F3: the squared bracket
+test('F3: a squared bracket may be written ^(2), with nested brackets or a division inside', async () => {
+  const { hasSquaredBracket, squaredBracketMessage } = await import('../public/js/book-answer.mjs');
+  for (const typed of ['(x-3)^(2)-4', '(x+(3/2))^2-5/4', '(x+3÷2)^2-5/4', '((x-3)^2)-4', '(x - (3))^2-4', '(x+(1/2))²']) assert.ok(hasSquaredBracket(typed), typed);
+  for (const typed of ['(x^2+4x)+1', '(2x+1)^2', '(x+1)^3', '(x+1)^2x', '(x+1)(x+1)', 'x^2+3x+1', '(3-x)^2-4', '(-3+x)^2-4', '(x+(3/2))^3']) assert.ok(!hasSquaredBracket(typed), typed);
+  assert.match(squaredBracketMessage('(3-x)^2-4'), /Write the bracket as \(x \+ a number\)/);
+  assert.match(squaredBracketMessage('(-3+x)^2-4'), /Write the bracket as \(x \+ a number\)/);
+  assert.match(squaredBracketMessage('x^2-6x+5'), /squared bracket, like \(x\+2\)\^2/);
+  const form = { form: 'squared-bracket' };
+  assert.ok(matches('(x-3)^(2)-4', ['(x-3)^2-4'], 'exact', '', form));
+  assert.ok(matches('(x+(3/2))^2-5/4', ['(x+3/2)^2-5/4'], 'exact', '', form));
+});
+
+// A1: a bracket's sign may flip only where the power is an even whole number
+test('A1: value mode reads (1-x) as (x-1) only under an even whole power', () => {
+  for (const [typed, key] of [['(1-x)^2', '(x-1)^2'], ['(1-x)^4', '(x-1)^4'], ['(1-x)^(2)', '(x-1)^(2)'], ['(1-x)^-2', '(x-1)^-2']]) assert.ok(matches(typed, [key], 'value'), typed);
+  for (const [typed, key] of [['(1-x)^(1/2)', '(x-1)^(1/2)'], ['(1-x)^0.5', '(x-1)^0.5'], ['(1-x)^(3/2)', '(x-1)^(3/2)'], ['(1-x)^(-1/2)', '(x-1)^(-1/2)'], ['(1-x)^(2/3)', '(x-1)^(2/3)'], ['(1-x)^3', '(x-1)^3']]) assert.ok(!matches(typed, [key], 'value'), typed);
+});
+
+// A2: function names are one symbol each
+test('A2: sqrt is a function, not the letters s, q, r, t', () => {
+  assert.ok(!matches('ln(qsrt(3))', ['ln(sqrt(3))'], 'value'));
+  assert.ok(!matches('ln(qsrt(3))', ['ln(sqrt(3))'], 'exact'));
+  assert.ok(!matches('qsrt(x)+1', ['sqrt(x)+1'], 'value'));
+  assert.ok(matches('ln(sqrt(3))', ['ln(sqrt(3))'], 'value'));
+  assert.ok(!matches('ln(qsrt(x))', ['ln(sqrt(x))'], 'value'));
+  assert.ok(matches('ln(sqrt(x))', ['ln(sqrt(x))'], 'value'));
+  assert.ok(!matches('10sqrt(5)/5', ['2sqrt(5)'], 'value')); // not simplified
 });

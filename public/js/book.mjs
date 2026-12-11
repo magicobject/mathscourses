@@ -4,7 +4,7 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, squaredBracketMessage, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
 import { createMatrixGrid } from './book-matrix-grid.mjs';
 import { mathOptionName, mixedOptionName } from './book-option-name.mjs';
 import { review, isDue, sanitize } from './book-queue.mjs';
@@ -478,7 +478,7 @@ export function enhanceQuestion(q, index) {
         return;
       }
       // The question and its worked solution tell the checker which units are sensible (a typed "60 km" is not right for metres).
-      const unitContext = `${text?.textContent ?? ''} ${solution?.textContent ?? ''}`;
+      const unitContext = { question: text?.textContent ?? '', solution: solution?.textContent ?? '' };
       if (matches(value, answers, mode, unitContext, options)) {
         input.readOnly = true;
         if (grid) { grid.mark(matrixCellStates(value, answers)); grid.lock(); }
@@ -492,7 +492,7 @@ export function enhanceQuestion(q, index) {
         return;
       }
       if (options.form === 'squared-bracket' && !hasSquaredBracket(value) && matches(value, answers, mode, unitContext, { ...options, form: undefined })) {
-        failure(null, 'The value is right. Write it with a squared bracket, like (x+2)^2.');
+        failure(null, squaredBracketMessage(value));
         return;
       }
       const specific = wrongs.find((w) => matches(value, w.list, mode, '', modArgSettings ?? {}));

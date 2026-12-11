@@ -205,6 +205,7 @@ export function parseNumber(raw, { decimalComma = false, thousandsSpace = true }
   if (decimalComma) s = s.replace(/^(-?\d+),(\d{1,2})$/, '$1.$2'); // "5,60" is 5.60
   let value = null;
   let m;
+  if (s.split(/[\s/]+/).some((part) => /^-?0\d/.test(part))) return null; // "05/10", "01/2", "1/02": a leading zero is not how a number is written
   if ((m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/))) {
     const whole = Number(m[1]);
     const frac = Number(m[2]) / Number(m[3]);
@@ -337,14 +338,46 @@ function unitNamed(typedUnit) {
 }
 
 /**
- * The one unit a question asks for ("into minutes", "in grams", "to metres", "in km/h"), or null when it names none or names two different ones.
- * A unit of one letter is never taken from the question ("in m" may be a letter), and a unit followed by a number ("to day 5") is a label, not a unit.
+ * The question and the whole text a checker reads. A context may be one string (the question, or the question and solution
+ * together) or { question, solution }: the unit asked for is then taken from the question only, never from its worked solution.
+ * @param {string | { question?: string, solution?: string } | undefined} context
  */
-function unitAskedFor(squashedText) {
+function splitContext(context) {
+  if (context !== null && typeof context === 'object') {
+    const question = String(context.question ?? '');
+    return { question, all: `${question} ${context.solution ?? ''}` };
+  }
+  const all = String(context ?? '');
+  return { question: all, all };
+}
+
+// An instruction that names the unit of the answer: "Give your answer in grams", "Change 2.5 hours into minutes", "Find the time, in minutes".
+const INSTRUCTION_VERB = /\b(?:give|write|state|answer|express|convert|change|round|work out|find|calculate|how long|how far|how fast|what is|show|leave)\b/;
+// Words that make an "in X" after the instruction a description ("where w is its weight in kg"), not the unit to answer in.
+const DESCRIBING_WORD = /\b(?:where|is|are|was|were|measured|given|has|have|being|which)\b/;
+
+/**
+ * The one unit a question asks for ("into minutes", "in grams", "to metres", "in km/h", "how many minutes"), or null when it names none or two.
+ * Only an instruction in the question counts, never a description of a quantity ("w is its weight in kg"). A unit of one letter is never
+ * taken ("in m" may be a letter), and a unit followed by a number ("to day 5") is a label, not a unit. "Pounds" may be money, so it is skipped.
+ * @param {string} squashedQuestion the question text, as squash writes it
+ */
+function unitAskedFor(squashedQuestion) {
   const asked = new Set();
-  for (const found of squashedText.matchAll(/\b(?:in|into|to)\s+([a-z][a-z0-9/]*(?:\s+per\s+[a-z]+)?)(?!\s*\d)/g)) {
-    const unit = found[1].length > 1 ? unitNamed(found[1]) : null;
-    if (unit && unit.name !== 'pound') asked.add(unit); // "in pounds" is money as often as mass
+  const note = (word) => {
+    const unit = word.length > 1 ? unitNamed(word) : null;
+    if (unit && unit.name !== 'pound') asked.add(unit);
+  };
+  for (const sentence of squashedQuestion.split(/[.?!]+(?=\s|$)/)) {
+    const howMany = /\bhow many\s+([a-z][a-z0-9]*)/.exec(sentence);
+    if (howMany) note(howMany[1]);
+    const verb = INSTRUCTION_VERB.exec(sentence);
+    if (!verb) continue;
+    const rest = sentence.slice(verb.index + verb[0].length);
+    for (const found of rest.matchAll(/\b(?:in|into|to)\s+([a-z][a-z0-9/]*(?:\s+per\s+[a-z]+)?)(?!\s*\d)/g)) {
+      if (DESCRIBING_WORD.test(rest.slice(0, found.index))) break;
+      note(found[1]);
+    }
   }
   return asked.size === 1 ? [...asked][0] : null;
 }
@@ -355,19 +388,22 @@ function unitAskedFor(squashedText) {
  */
 export function unitProblem(input, context) {
   const typedUnit = cleanParts(input).unit;
-  if (typedUnit === '' || !context) return null;
+  const { question, all } = splitContext(context);
+  if (typedUnit === '' || all.trim() === '') return null;
   const typed = unitNamed(typedUnit);
   if (!typed) return null; // "units", "degrees" and the like are never wrong
-  const text = squash(context);
-  // The unit the question asks for ("in square metres", "give your answer in cm3"): a different kind is wrong (200 metres for an area).
-  const askedFor = /\bin\s+(m2|cm2|mm2|km2|m3|cm3|mm3)\b/.exec(text);
-  if (askedFor && unitNamed(askedFor[1]) && unitNamed(askedFor[1]).kind !== typed.kind) return 'wrong';
-  // "Change 2.5 hours into minutes": the unit the answer is in is the one asked for, not the one the question starts from.
-  const target = unitAskedFor(text);
-  if (target && target !== typed) return 'wrong';
+  const text = squash(all);
   // "pounds" is also money: it is a unit of mass only where the question is about mass.
   const isAboutMass = /\b(?:kg|kilograms?|grams?|ounces?|oz|lbs?|mass|weigh\w*)\b/.test(text);
   if (typed.name === 'pound' && !isAboutMass) return null;
+  // The unit the question asks for ("in square metres", "give your answer in cm3"): a different kind is wrong (200 metres for an area).
+  const askedFor = /\bin\s+(m2|cm2|mm2|km2|m3|cm3|mm3)\b/.exec(text);
+  if (askedFor && unitNamed(askedFor[1]) && unitNamed(askedFor[1]).kind !== typed.kind) return 'wrong';
+  if (askedFor && unitNamed(askedFor[1]) === typed) return null; // the unit the question asks for is always right, whatever units its solution passes through
+  // "Change 2.5 hours into minutes": the unit the answer is in is the one asked for, not the one the question starts from.
+  const target = unitAskedFor(squash(question));
+  if (target && target !== typed) return 'wrong';
+  if (target === typed) return null; // the unit the question asks for is always right, whatever units its solution passes through
   const mentioned = UNIT_TABLE.filter((u) => text.search(u.inText) !== -1 && (u.name !== 'pound' || isAboutMass));
   const sameKind = mentioned.filter((u) => u.kind === typed.kind);
   if (sameKind.length > 0 && !sameKind.includes(typed)) return 'wrong';
@@ -442,10 +478,36 @@ export function questionOptions(dataset) {
   return options;
 }
 
-/** True when the text has a squared bracket of one letter and at most one number: (x+1.5)^2, (x-3/2)^2, (x)^2. */
+/** What sits inside each bracket that is squared, such as "x+3/2" in "(x+(3/2))^2-5/4": ^2, ², ^(2) and ÷ are all read, brackets may be nested. */
+function squaredBracketContents(input) {
+  const text = String(input).toLowerCase().replace(MINUS, '-').replace(/÷/g, '/').replace(/²/g, '^2').replace(/\^\(2\)/g, '^2').replace(/\s+/g, '');
+  const contents = [];
+  for (let at = text.indexOf(')^2'); at !== -1; at = text.indexOf(')^2', at + 1)) {
+    if (/[a-z\d]/.test(text[at + 3] ?? '')) continue; // (x+1)^2x and (x+1)^23 are not a squared bracket
+    let depth = 0;
+    let open = at;
+    for (; open >= 0; open -= 1) {
+      if (text[open] === ')') depth += 1;
+      else if (text[open] === '(') { depth -= 1; if (depth === 0) break; }
+    }
+    if (open >= 0) contents.push(text.slice(open + 1, at));
+  }
+  return contents;
+}
+
+const BRACKET_NUMBER = '[\\d./()]*\\d[\\d./()]*'; // 1.5, 3/2, (3/2): digits, a point, a slash, brackets
+
+/** True when the text has a squared bracket of one letter and at most one number: (x+1.5)^2, (x-3/2)^2, (x+(3/2))^2, (x)^2. */
 export function hasSquaredBracket(input) {
-  const text = String(input).toLowerCase().replace(MINUS, '-').replace(/²/g, '^2').replace(/\s+/g, '');
-  return /\([a-z]([+-][\d./]+)?\)\^2(?![a-z\d])/.test(text);
+  return squaredBracketContents(input).some((inside) => new RegExp(`^[a-z](?:[+-]-?${BRACKET_NUMBER})?$`).test(inside));
+}
+
+/** What to tell a right answer that has no squared bracket: a bracket written number-first, (3-x)^2, gets its own advice. */
+export function squaredBracketMessage(input) {
+  const numberFirst = squaredBracketContents(input).some((inside) => new RegExp(`^[+-]?${BRACKET_NUMBER}[+-][a-z]$`).test(inside));
+  return numberFirst
+    ? 'The value is right. Write the bracket as (x + a number), like (x+2)^2.'
+    : 'The value is right. Write it with a squared bracket, like (x+2)^2.';
 }
 
 /**
@@ -507,7 +569,8 @@ function intervalAsInequality(text, list) {
  * True when `input` matches any of `answers` under `mode`. `context` (optional) is the question and
  * solution text: with it a typed unit must suit the question, and "10pi" is read as 10 where the question is about pi.
  */
-export function matches(input, answers, mode = 'value', context = '', options = {}) {
+export function matches(input, answers, mode = 'value', contextInput = '', options = {}) {
+  const context = splitContext(contextInput).all;
   if (mode === 'matrix') return matrixAnswer.matchesMatrix(input, answers, MATRIX_TOOLS); // only a question that says so; never because an answer contains a comma or a bar. Its own length limit, in book-answer-matrix.mjs
   if (String(input).length > 200) return false;
   if (mode === 'complex') return matchesComplex(input, answers, close); // only a question that says so; never because an answer contains "i"
@@ -544,9 +607,9 @@ export function matches(input, answers, mode = 'value', context = '', options = 
       const noun = counted[2].toLowerCase().replace(/(?:es|s)$/, '');
       if (new RegExp(`\\b${noun}(?:e?s)?\\b`, 'i').test(context)) typed = counted[1];
     }
-    if (unitMismatch(typed, context)) return false;
+    if (unitMismatch(typed, contextInput)) return false;
     // Each unit inside a typed list ("2 or 3 hours", "8 mins or 16 mins") must suit the question too.
-    if (numberList(typed)) for (const unit of String(typed).toLowerCase().matchAll(LIST_UNITS)) if (unitMismatch(`1 ${unit[0].trim()}`, context)) return false;
+    if (numberList(typed)) for (const unit of String(typed).toLowerCase().matchAll(LIST_UNITS)) if (unitMismatch(`1 ${unit[0].trim()}`, contextInput)) return false;
     const pi =/^(.*\d)\s*(?:\u03c0|pi)$/i.exec(typed.trim());
     // Only where the question asks for "the number that goes in front of the \u03c0": elsewhere 1/3pi is not 1/3.
     if (pi && !list.some((a) => /\u03c0|pi/i.test(String(a))) && /in front of (?:the )?(?:\u03c0|pi\b)/i.test(context)) typed = pi[1];
@@ -604,7 +667,7 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   if (list.some((a) => sameEquation(typed, a))) return true;
   // Value mode reads algebra the same way, but only for a key that is an expression: a key of bare letters ("AB", "ab") is a name, not a product.
   // Not a key with i or j in it either: those are the unit vectors (or the imaginary unit), and a vector answer is not reordered.
-  const isExpression = (a) => mode === 'exact' || (/[()^+\-/]/.test(clean(a).replace(/^-/, '')) && !/[ij]/.test(clean(a)));
+  const isExpression = (a) => mode === 'exact' || (/[+\-/^]/.test(clean(a).replace(/^-/, '')) && !/[ij]/.test(clean(a)));
   return list.some((a) => isExpression(a) && sameAlgebra(typed, a) === 'same' && !(options.simplified && notFullySimplified(typed, a)));
 }
 
@@ -741,6 +804,8 @@ function atomise(src, table) {
       i += taken.length;
     }
     const inner = atomise(arg, table);
+    // A root inside a function ("ln(sqrt(3))") is not read as the letters s, q, r, t: "ln(qsrt(3))" would be the same product. Compared as written instead.
+    if (/sqrt/.test(inner)) throw new Error('root');
     let id;
     if (/[a-z]/.test(inner) && /^[0-9a-z.+\-*/^()]+$/.test(inner)) {
       const letters = [...new Set(inner.replace(/[^a-z]/g, ''))];
@@ -894,7 +959,9 @@ export function sameAlgebra(input, key) {
       const vars = Object.fromEntries([...letters.map((ch, k) => [ch, sample[k]]), ...functions.map((ch, k) => [ch, sample[3 + k]])]);
       const u = algEval(a, vars);
       const v = algEval(b, vars);
-      if (!Number.isFinite(u) || !Number.isFinite(v)) continue;
+      // A value that exists on one side only is a difference: (1-x)^(1/2) has none where (x-1)^(1/2) has, so they are not the same.
+      if (Number.isFinite(u) !== Number.isFinite(v)) return null;
+      if (!Number.isFinite(u)) continue;
       if (Math.abs(u - v) > 1e-9 * Math.max(1, Math.abs(v))) return null;
     }
   } catch { return null; }
@@ -952,7 +1019,8 @@ export function closeness(input, answers) {
 }
 
 /** A short, honest nudge for a wrong typed answer, or null to fall back to the generic one. */
-export function feedbackFor(input, answers, context = '') {
+export function feedbackFor(input, answers, contextInput = '') {
+  const context = splitContext(contextInput).all;
   const list = Array.isArray(answers) ? answers : [answers];
   const numeric = list.length > 0 && list.every((a) => parseNumber(a) !== null);
   const typed = String(input).trim();
@@ -960,7 +1028,16 @@ export function feedbackFor(input, answers, context = '') {
   const keyValues = list.map((a) => parseNumber(a)).filter((x) => x !== null);
   // A time typed with a dot or a space ("18.15") where the key is written with a colon ("18:15"): a punctuation slip, not a size slip.
   if (list.some((a) => String(a).includes(':')) && /^\d{1,2}[. ]\d{2}$/.test(typed)) return 'Use a colon between the hours and the minutes, like 07:30.';
-  const unitFault = context && typedValue !== null && keyValues.some((k) => close(typedValue, k)) ? unitProblem(typed, context) : null;
+  // A leading zero: right for a three-figure bearing key ("045") only with its three figures, wrong in front of any other whole number.
+  const withoutZeros = (text) => text.replace(/^(-?)0+(?=\d)/, '$1');
+  const typedText = cleanParts(typed).text;
+  const typedNumber = parseNumber(withoutZeros(typedText));
+  if (typedNumber !== null) {
+    const bearingKeys = list.filter((a) => /^0\d\d$/.test(String(a).trim())).map(Number);
+    if (bearingKeys.some((key) => close(typedNumber, key))) return 'That is the right angle. Write a bearing with three figures, like 045.';
+    if (typedText !== withoutZeros(typedText) && keyValues.some((k) => close(typedNumber, k))) return 'Do not put a zero in front of a whole number.';
+  }
+  const unitFault = context && typedValue !== null && keyValues.some((k) => close(typedValue, k)) ? unitProblem(typed, contextInput) : null;
   if (unitFault === 'unneeded') return 'The number is right. You do not need a unit here.';
   if (unitFault === 'wrong') return 'Check the unit. The number is right, but that unit does not fit the question.';
   // A right value under a name the question does not use ("S_9 = 1060" where S_10 is asked): say so, not "very near".
@@ -1037,8 +1114,8 @@ export const modArgNearly = (input, answers, options) => modArgNearlyMessage(inp
 export const modArgNudge = (input, answers, options) => modArgFeedback(input, answers, options);
 
 /** feedbackFor, but never empty: the wording to use where no step-by-step nudge is wanted (for example a timed set). */
-export function feedbackOrDefault(input, answers, context = '') {
-  return feedbackFor(input, answers, context) ?? 'Not yet. Tap Give me a clue, or try again.';
+export function feedbackOrDefault(input, answers, contextInput = '') {
+  return feedbackFor(input, answers, contextInput) ?? 'Not yet. Tap Give me a clue, or try again.';
 }
 
 export function diagnose(input, answers) {

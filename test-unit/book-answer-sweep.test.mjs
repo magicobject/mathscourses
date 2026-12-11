@@ -46,7 +46,7 @@ function builtQuestions() {
         const modArg = mode === 'modarg' ? readModArgSettings({ angleUnit: attributeOf(attributes, 'data-angle-unit'), angleRange: attributeOf(attributes, 'data-angle-range'), asks: attributeOf(attributes, 'data-asks') }) : undefined;
         const questionText = /<p class="qtext">([\s\S]*?)<\/p>/.exec(part)?.[1] ?? '';
         const solutionText = divContent(part, '<div class="solution">');
-        questions.push({ where: `${course}/${file}`, answers, mode, options: modArg ?? questionOptions(dataset), context: `${plainText(questionText)} ${plainText(solutionText)}` });
+        questions.push({ where: `${course}/${file}`, answers, mode, options: modArg ?? questionOptions(dataset), context: { question: plainText(questionText), solution: plainText(solutionText) } });
       }
     }
   }
@@ -68,4 +68,30 @@ test('every answer a question lists as right is accepted with the question as co
     if (!matches(typed, question.answers, question.mode, question.context, question.options)) rejected.push(`${question.where} [${question.mode}] ${answer}`);
   }
   assert.deepEqual(rejected, []);
+});
+
+// A number followed by a unit in the question's own worked solution ("22 metres", "8 m/s", "70.40 pounds") is how the page writes the answer,
+// so a student who types it the same way must be marked right.
+test('every "<key> <unit>" pair written in a question\'s own solution is accepted', () => {
+  const UNIT_AFTER_NUMBER = /^\s*((?:mm|cm|m|km)[23²³]?\/(?:s|h)|(?:mm|cm|m|km)[23²³]?|kg|g|ml|litres?|metres?|centimetres?|kilometres?|seconds?|minutes?|hours?|days?|weeks?|months?|years?|pounds?|miles?|inch(?:es)?|feet|mph)(?![a-z\/\d²³])/i;
+  const rejected = [];
+  let checked = 0;
+  for (const question of QUESTIONS) {
+    if (question.mode !== 'value' && question.mode !== 'exact') continue;
+    for (const answer of question.answers.filter((key) => /^-?\d+(?:\.\d+)?$/.test(key))) {
+      const escaped = answer.replace(/\./g, '\\.');
+      for (const found of question.context.solution.matchAll(new RegExp(`(?<![\\d.])${escaped}(?![\\d.])`, 'g'))) {
+        const unit = UNIT_AFTER_NUMBER.exec(question.context.solution.slice(found.index + answer.length));
+        if (!unit || !question.context.question.toLowerCase().includes(unit[1].toLowerCase())) continue; // the question itself uses that unit
+        if (/^\s*(?:in|per|a|each|every|\/)\b/i.test(question.context.solution.slice(found.index + answer.length + unit[0].length))) continue; // "30 km in 1 hour" is a part of a rate, not an answer
+        checked += 1;
+        const typed = `${answer} ${unit[1]}`;
+        if (!matches(typed, question.answers, question.mode, question.context, question.options)) rejected.push(`${question.where}: "${typed}"`);
+      }
+    }
+  }
+  assert.ok(checked > 100, `checked ${checked} pairs`);
+  // Rightly rejected: the solution passes through a distance of the same size as the speed asked for ("Total distance = 30 km", answer 30 km/h).
+  const DISTANCE_NOT_SPEED = ['gcse/compound-measures.html: "30 km"', 'gcse/coordinates-graphs.html: "60 km"'];
+  assert.deepEqual([...new Set(rejected)].filter((pair) => !DISTANCE_NOT_SPEED.includes(pair.replace(/\\/g, '/'))), []);
 });
