@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Integrating standard functions</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on three earlier pages. <a href="integration-basics.html">Integration as reverse differentiation</a>: integrating powers of x, adding + c, and checking an answer by differentiating it. <a href="differentiation-standard.html">Differentiating standard functions</a>: the derivatives of {m:e^(kx)}, {m:ln x}, {m:sin(kx)}, {m:cos(kx)} and {m:tan(kx)}, which this page reads backwards. <a href="definite-integrals.html">Definite integrals and area</a>: putting in the limits as upper minus lower. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on four earlier pages. <a href="integration-basics.html">Integration as reverse differentiation</a>: integrating powers of x, adding + c, and checking an answer by differentiating it. <a href="differentiation-standard.html">Differentiating standard functions</a>: the derivatives of {m:e^(kx)}, {m:ln x}, {m:sin(kx)}, {m:cos(kx)} and {m:tan(kx)}, which this page reads backwards. <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: the chain rule, which you use to check an answer such as {m:ln(x^2+5)} by differentiating it. <a href="definite-integrals.html">Definite integrals and area</a>: putting in the limits as upper minus lower. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Reminders.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Given]</b> is in the AQA and OCR formula booklets, so you must know how to use it. Check your own board&rsquo;s booklet to see what it gives you. A formula marked <b>[Rebuild]</b> is not in this course&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A definite integral has no + c. In every rule for sine, cosine and secant squared on this page, x is in radians: on this page&rsquo;s calculator, press RAD in the DEG | RAD switch. To type a modulus, write ln|x|. To type {m:pi} in an answer, write pi. Put brackets round a power that has more than one symbol: type e^(2x), because e^2x would mean e squared times x.</p></div>
   </div>
 </section>
@@ -24,7 +24,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember from earlier?</h2>
-    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. Each question uses one of the three pages above: <a href="integration-basics.html">Integration as reverse differentiation</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="definite-integrals.html">Definite integrals and area</a>.</p>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. Each question uses one of the four pages above: <a href="integration-basics.html">Integration as reverse differentiation</a>, <a href="differentiation-standard.html">Differentiating standard functions</a>, <a href="definite-integrals.html">Definite integrals and area</a> and <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</p>
     <p><a href="#s-1-integrating-e-to-the-power-kx">Skip to the lesson</a></p>
     <div class="q" data-answers="2x^3-2x^2+c;-2x^2+2x^3+c;c+2x^3-2x^2" data-mode="exact">
       <p class="qtext">Find {m:int() (6x^2-4x) dx}. Include + c. Type it like x^3+5x+c.</p>
@@ -43,6 +43,12 @@
       <ol class="ladder"><li>Integrate first. Then put in the upper limit, put in the lower limit, and subtract. See <a href="definite-integrals.html">Definite integrals and area</a>.</li><li>No + c is needed when there are limits.</li></ol>
       <ul class="wrong"><li data-if="14">You added the two values. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="-10">You subtracted the wrong way round. The integral is the value at the upper limit minus the value at the lower limit.</li></ul>
       <div class="solution"><p>{m:F(x)=x^2+x}. {m:F(3)=12} and {m:F(1)=2}. So the integral is {m:12-2=10}.</p></div>
+    </div>
+    <div class="q" data-answers="2sin(x)cos(x);2cos(x)sin(x);2sinxcosx;2cosxsinx;sin(2x);sin2x" data-mode="value">
+      <p class="qtext">Differentiate {m:y=sin^2(x)}, for x in radians. Type it like 3cos(x)sin(x).</p>
+      <ol class="ladder"><li>Use the chain rule from <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>. Write {m:y=u^2}, where {m:u=sin(x)}.</li><li>Differentiate the outer function {m:u^2}. Then multiply by the derivative of the inner function {m:sin(x)}.</li></ol>
+      <ul class="wrong"><li data-if="2sin(x);2sinx">You differentiated the outer function, but did not multiply by the derivative of the inner function. The derivative of {m:sin(x)} is {m:cos(x)}.</li><li data-if="2cos(x);2cosx">You differentiated {m:sin(x)} inside the square, but the outer function {m:u^2} has derivative {m:2u=2 sin(x)}, not 2. Multiply {m:2 sin(x)} by {m:cos(x)}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, du)=2u=2 sin(x)} and {m:frac(du, dx)=cos(x)}. So {m:frac(dy, dx)=2 sin(x) cos(x)}. This page uses the chain rule like this to check an answer by differentiating it.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the derivative of {m:tan(x)}, for x in radians, where {m:cos(x) != 0}?</p>
@@ -200,8 +206,8 @@
       <ul class="tick">
         <li>{m:int() frac(1, x) dx=ln(abs(x))+c}, on any interval where {m:x != 0}. For {m:x>0} this is {m:ln x+c}.</li>
         <li>A multiple stays: {m:int() frac(A, x) dx=A ln(abs(x))+c}.</li>
-        <li>Why the modulus: for {m:x<0}, the graph of {m:y=ln(abs(x))} is the graph of {m:y=ln x} reflected in the y-axis. A reflection in the y-axis changes the sign of a gradient. At a point x, the gradient is {m:-frac(1, -x)=frac(1, x)}, which is what we need.</li>
-        <li><b>[Rebuild]</b> For {m:a != 0}: {m:int() frac(1, a x+b) dx=frac(1, a) ln(abs(a x+b))+c}, on an interval where {m:a x+b != 0}. For {m:a>0}, {m:ln(a x+b)=ln a+ln(x+frac(b, a))}. The constant {m:ln a} does not change a gradient. Moving the graph of {m:ln x} sideways by {m:frac(b, a)} moves its gradients with it, so the gradient at x is {m:frac(1, x+b/a)=frac(a, a x+b)}. That is a times too big, so divide by a. For a negative a the same rule holds, with the modulus: check it by differentiating.</li>
+        <li>Why the modulus: for {m:x<0}, the graph of {m:y=ln(abs(x))} is the graph of {m:y=ln x} reflected in the y-axis. Take {m:x=-2}. Its mirror image is the point at {m:x=2} on {m:y=ln x}, where the gradient is {m:frac(1, 2)}. A reflection in the y-axis turns an uphill slope into a downhill slope of the same size, so the gradient at {m:x=-2} is {m:-frac(1, 2)}. That is {m:frac(1, x)} for {m:x=-2}. In general the mirror point is at {m:-x}, where the gradient is {m:frac(1, -x)}, and the reflection changes its sign: {m:-frac(1, -x)=frac(1, x)}, which is what we need.</li>
+        <li><b>[Rebuild]</b> For {m:a != 0}: {m:int() frac(1, a x+b) dx=frac(1, a) ln(abs(a x+b))+c}, on an interval where {m:a x+b != 0}. For {m:a>0}, {m:ln(a x+b)=ln a+ln(x+frac(b, a))}. The constant {m:ln a} does not change a gradient. Moving the graph of {m:ln x} sideways by {m:frac(b, a)} moves its gradients with it, so the gradient at x is {m:frac(1, x+b/a)=frac(a, a x+b)}. That is a times too big, so divide by a. For a negative a the same rule holds, with the modulus. Check it with the chain rule: {m:ln(abs(u))} has gradient {m:frac(1, u)}, as above, and the inner function {m:u=a x+b} has derivative a, so the derivative of {m:ln(abs(a x+b))} is {m:frac(a, a x+b)} for any {m:a != 0}.</li>
         <li>A definite integral of {m:frac(1, x)} must not run across {m:x=0}. The curve has an asymptote there, and no area can be found.</li>
         <li>You will use the log laws: {m:ln a-ln b=ln(frac(a, b))}.</li>
       </ul>
@@ -559,7 +565,7 @@
       <ul class="tick">
         <li>Integrate each term on its own. A constant multiplier stays. A sum is integrated term by term. A product or a quotient of functions is not: expand it or split it first.</li>
         <li>Use the laws of indices and of logarithms before you integrate, as in {m:(e^x)^2=e^(2x)}.</li>
-        <li>To check an answer, differentiate it. It must give back the function you integrated.</li>
+        <li>To check an answer, differentiate it. It must give back the function you integrated. For a function of a function, such as {m:ln(x^2+5)} or {m:cos^3(x)}, use the chain rule.</li>
       </ul>
     </div>
     <div class="worked">
@@ -568,7 +574,7 @@
       <ol class="steps">
         <li>The bracket is squared, so expand it: {m:(e^x+3)^2=e^(2x)+6e^x+9}.</li>
         <li>Integrate each term: {m:frac(1, 2) e^(2x)}, {m:6e^x} and {m:9x}.</li>
-        <li>So the integral is {m:frac(1, 2) e^(2x)+6e^x+9x+c}. A square cannot be integrated as {m:frac((e^x+3)^3, 3)}. That rule works for a power of x. For a power of a linear bracket it needs one more step: {m:int() (a x+b)^n dx=frac((a x+b)^(n+1), a(n+1))+c}, for {m:n != -1}. The bracket {m:e^x+3} is not linear, so expand it.</li>
+        <li>So the integral is {m:frac(1, 2) e^(2x)+6e^x+9x+c}. A square cannot be integrated as {m:frac((e^x+3)^3, 3)}. That rule works for a power of x. For a power of a linear bracket such as {m:(2x+1)^2} you also divide by the number in front of x (see section 8 of <a href="integration-basics.html">Integration as reverse differentiation</a>). The bracket {m:e^x+3} is not linear, so neither rule applies: expand it.</li>
       </ol>
       <!-- No figure: this is an expansion followed by an integration. -->
     </div>
@@ -597,7 +603,7 @@
       <p>Find the exact value of {m:int(0, ln 2) (e^x+e^(-x)) dx}.</p>
       <ol class="steps">
         <li>An integral is {m:F(x)=e^x-e^(-x)}, because {m:int() e^(-x) dx=-e^(-x)}.</li>
-        <li>{m:F(ln 2)=2-frac(1, 2)=frac(3, 2)}, because {m:e^(-ln 2)=frac(1, 2)}. And {m:F(0)=1-1=0}.</li>
+        <li>{m:F(ln 2)=e^(ln 2)-e^(-ln 2)=2-frac(1, 2)=frac(3, 2)}, because {m:e^(-ln 2)=frac(1, e^(ln 2))=frac(1, 2)}. And {m:F(0)=1-1=0}.</li>
         <li>So the value is {m:frac(3, 2)-0=frac(3, 2)}.</li>
       </ol>
       <!-- No figure: this is a substitution of limits. -->
@@ -673,10 +679,11 @@
     <div class="key">
       <p><b>Key idea:</b> an integral of the form {m:frac(f'(x), f(x))}. <b>[Given]</b></p>
       <ul class="tick">
-        <li>{m:int() frac(f'(x), f(x)) dx=ln(abs(f(x)))+c}, on an interval where {m:f(x) != 0}. This is the simplest case of the {term:reverse-chain-rule|reverse chain rule}.</li>
+        <li>{m:int() frac(f'(x), f(x)) dx=ln(abs(f(x)))+c}, on an interval where {m:f(x) != 0}. This is one case of the {term:reverse-chain-rule|reverse chain rule}, which you meet in full in Integration by substitution.</li>
         <li>If the denominator is always positive, such as {m:x^2+1}, you may write {m:ln(f(x))} with no modulus.</li>
-        <li>A constant multiple is carried through. If the numerator is {m:k f'(x)}, the integral is {m:k ln(abs(f(x)))+c}. So {m:int() frac(x, x^2+5) dx=frac(1, 2) ln(x^2+5)+c}, because {m:x} is half of {m:2x}, the derivative of the denominator.</li>
-        <li>Why: when x increases by a small amount h, the denominator f changes by about {m:f'(x) h}. So {m:ln f} changes by {m:ln(1+frac(f'(x) h, f(x)))}, which is about {m:frac(f'(x) h, f(x))}, because {m:ln(1+t)} is close to t for small t (the gradient of {m:y=ln x} at {m:x=1} is {m:frac(1, 1)=1}, and {m:ln 1=0}). The gradient of {m:ln f} is therefore {m:frac(f'(x), f(x))}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. A full proof uses the chain rule, on a later page.</li>
+        <li>A constant multiple is carried through. If the numerator is {m:m f'(x)} for a constant m, the integral is {m:m ln(abs(f(x)))+c}. So {m:int() frac(x, x^2+5) dx=frac(1, 2) ln(x^2+5)+c}, because {m:x} is half of {m:2x}, the derivative of the denominator.</li>
+        <li>Why: when x increases by a small amount h, the denominator f changes by about {m:f'(x) h}, from f to {m:f+f' h}. So {m:ln f} changes by {m:ln(f+f' h)-ln f=ln(frac(f+f' h, f))=ln(1+frac(f' h, f))}, by the quotient law. This is about {m:frac(f' h, f)}, because {m:ln(1+t)} is close to t for small t (the gradient of {m:y=ln x} at {m:x=1} is {m:frac(1, 1)=1}, and {m:ln 1=0}). Divide the change by h: the gradient of {m:ln f} is {m:frac(f'(x), f(x))}. Try it on {m:ln(x^2+1)} at {m:x=1} with {m:h=0.01}: {m:ln(2.0201)-ln 2} is about 0.0100, so the gradient is about 1, and {m:frac(2x, x^2+1)} is 1 at {m:x=1}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears.</li>
+        <li>The chain rule gives the same result in one step: the derivative of {m:ln(f(x))} is {m:frac(1, f(x))*f'(x)=frac(f'(x), f(x))}. Use it to check answers in this lesson.</li>
         <li>The numerator must be the derivative of the denominator, or a constant multiple of it. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}: the derivative of the denominator is {m:2x}, and the numerator is 1.</li>
       </ul>
     </div>
@@ -705,7 +712,7 @@
       <ol class="steps">
         <li>The denominator is {m:x^2+5}, and its derivative is {m:2x}. The numerator {m:x} is {m:frac(1, 2)} of that.</li>
         <li>So the integral is {m:frac(1, 2) ln(x^2+5)+c}. The denominator is always positive.</li>
-        <li>Check: the derivative of {m:frac(1, 2) ln(x^2+5)} is {m:frac(1, 2)*frac(2x, x^2+5)=frac(x, x^2+5)}.</li>
+        <li>Check: by the chain rule, the derivative of {m:ln(x^2+5)} is {m:frac(2x, x^2+5)}. So the derivative of {m:frac(1, 2) ln(x^2+5)} is {m:frac(1, 2)*frac(2x, x^2+5)=frac(x, x^2+5)}.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
     </div>
@@ -737,7 +744,7 @@
         <li>The numerator is this many times that derivative: <span class="blank" data-answers="2">___</span>.</li>
         <li>So the integral is <span class="blank" data-answers="2">___</span> times {m:ln(x^2-3)}, plus c.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:int() frac(4x, x^2-3) dx=2 ln(x^2-3)+c}. Differentiate it: {m:2*frac(2x, x^2-3)=frac(4x, x^2-3)}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:int() frac(4x, x^2-3) dx=2 ln(x^2-3)+c}. Differentiate it with the chain rule: {m:2*frac(2x, x^2-3)=frac(4x, x^2-3)}.</p></details>
     </div>
   </div>
 </section>
@@ -790,11 +797,11 @@
     <div class="key">
       <p><b>Key idea:</b> integrating {m:cos^2(kx)} and {m:sin^2(kx)}. <b>[Rebuild]</b> In radians.</p>
       <ul class="tick">
-        <li>From {m:cos(2A)=2cos^2(A)-1} and {m:cos(2A)=1-2sin^2(A)}, for any angle A: {m:cos^2(A)=frac(1+cos(2A), 2)} and {m:sin^2(A)=frac(1-cos(2A), 2)}.</li>
+        <li>From {m:cos(2theta)=2cos^2(theta)-1} and {m:cos(2theta)=1-2sin^2(theta)}, for any angle {m:theta}: {m:cos^2(theta)=frac(1+cos(2theta), 2)} and {m:sin^2(theta)=frac(1-cos(2theta), 2)}.</li>
         <li>So {m:int() cos^2(x) dx=frac(x, 2)+frac(1, 4) sin(2x)+c} and {m:int() sin^2(x) dx=frac(x, 2)-frac(1, 4) sin(2x)+c}.</li>
         <li>For a constant {m:k != 0}: {m:int() cos^2(kx) dx=frac(x, 2)+frac(1, 4k) sin(2kx)+c}.</li>
         <li>Cosine squared has a plus sign, and sine squared has a minus sign.</li>
-        <li>The power rule does not work on a power of cos(x). {m:int() cos^2(x) dx} is not {m:frac(cos^3(x), 3)}. Differentiate that to see: you get {m:-cos^2(x) sin(x)}.</li>
+        <li>The power rule does not work on a power of cos(x). {m:int() cos^2(x) dx} is not {m:frac(cos^3(x), 3)}. Differentiate that with the chain rule to see. The inner function is {m:cos(x)}, with derivative {m:-sin(x)}, so you get {m:cos^2(x)*(-sin(x))=-cos^2(x) sin(x)}, not {m:cos^2(x)}.</li>
         <li>The picture shows why {m:frac(x, 2)} appears. The curve {m:y=cos^2(x)} swings about the height {m:frac(1, 2)}, so over any interval whose length is a multiple of {m:pi} its average height is {m:frac(1, 2)}.</li>
       </ul>
     </div>
@@ -822,7 +829,7 @@
       <h3>Worked example: a different angle</h3>
       <p>Find {m:int() sin^2(3x) dx}.</p>
       <ol class="steps">
-        <li>Use {m:sin^2(A)=frac(1-cos(2A), 2)} with {m:A=3x}: {m:sin^2(3x)=frac(1-cos(6x), 2)}.</li>
+        <li>Use {m:sin^2(theta)=frac(1-cos(2theta), 2)} with {m:theta=3x}: {m:sin^2(3x)=frac(1-cos(6x), 2)}.</li>
         <li>{m:int() frac(1, 2) cos(6x) dx=frac(1, 12) sin(6x)}, by dividing by {m:k=6}.</li>
         <li>So {m:int() sin^2(3x) dx=frac(x, 2)-frac(1, 12) sin(6x)+c}.</li>
       </ol>
@@ -871,7 +878,7 @@
     </div>
     <div class="q" data-answers="x/2-(1/8)sin(4x)+c;x/2-sin(4x)/8+c;x/2-1/8sin(4x)+c;(1/2)x-(1/8)sin(4x)+c;-(1/8)sin(4x)+x/2+c;-sin(4x)/8+x/2+c;x/2-(1/8)sin4x+c;x/2-sin4x/8+c;1/2x-1/8sin(4x)+c;(1/2)x-(1/8)sin4x+c;0.5x-0.125sin(4x)+c;x/2-0.125sin(4x)+c" data-mode="value">
       <p class="qtext">Find {m:int() sin^2(2x) dx}. Include + c. Type it like x/3-(1/5)sin(6x)+c.</p>
-      <ol class="ladder"><li>Use {m:sin^2(A)=frac(1-cos(2A), 2)} with A as the angle in the question.</li><li>The new angle is double the angle {m:2x}. Divide by it when you integrate the cosine.</li></ol>
+      <ol class="ladder"><li>Use {m:sin^2(theta)=frac(1-cos(2theta), 2)} with {m:theta} as the angle in the question.</li><li>The new angle is double the angle {m:2x}. Divide by it when you integrate the cosine.</li></ol>
       <ul class="wrong"><li data-if="x/2-(1/4)sin(4x)+c;x/2-sin(4x)/4+c;x/2-1/4sin(4x)+c;(1/2)x-(1/4)sin(4x)+c;x/2-(1/4)sin4x+c;x/2-sin4x/4+c">You left out the half from the double-angle formula. The cosine term is {m:frac(1, 2) cos(4x)}, so its integral is {m:frac(1, 2)*frac(1, 4) sin(4x)}.</li><li data-if="x/2-(1/4)sin(2x)+c;x/2-sin(2x)/4+c;x/2-1/4sin(2x)+c;(1/2)x-(1/4)sin(2x)+c;x/2-(1/4)sin2x+c;x/2-sin2x/4+c">That is {m:int() sin^2(x) dx}. For {m:sin^2(2x)} the angle in the cosine is {m:4x}, not {m:2x}.</li></ul>
       <div class="solution"><p>{m:sin^2(2x)=frac(1-cos(4x), 2)}. The integral is {m:frac(x, 2)-frac(1, 2)*frac(1, 4) sin(4x)+c=frac(x, 2)-frac(1, 8) sin(4x)+c}.</p></div>
     </div>
@@ -885,7 +892,7 @@
       <p class="qtext">Which is an antiderivative of {m:cos^2(4x)}?</p>
       <ul class="options">
         <li data-correct>x/2 + sin(8x)/16</li>
-        <li data-why="This uses the power rule on a function. Differentiate it: you get &minus;cos^2(4x) sin(4x), not cos^2(4x).">cos^3(4x) / 12</li>
+        <li data-why="This uses the power rule on a function. Differentiate it with the chain rule: you get &minus;cos^2(4x) sin(4x), not cos^2(4x).">cos^3(4x) / 12</li>
         <li data-why="This is an antiderivative of sin^2(4x), not of cos^2(4x). Differentiate it: you get sin^2(4x).">x/2 &minus; sin(8x)/16</li>
       </ul>
       <ol class="ladder"><li>Replace {m:cos^2(4x)} using the double-angle formula, then integrate.</li><li>Check an option by differentiating it.</li></ol>
@@ -933,14 +940,14 @@
     <div class="q" data-answers="2x/(x^2+6);(2x)/(x^2+6)" data-mode="exact">
       <p class="qtext">Given that {m:int() f(x) dx=ln(x^2+6)+c}, find {m:f(x)}. Type it like 3x/(x^2+4).</p>
       <ol class="ladder"><li>The integral came from a fraction whose numerator is the derivative of the denominator.</li><li>Lesson 6 says which function is in the numerator.</li></ol>
-      <ul class="wrong"><li data-if="1/(x^2+6)">You left out the derivative of the inside. The derivative of {m:ln(x^2+6)} is {m:frac(2x, x^2+6)}: the numerator is the derivative of {m:x^2+6}.</li></ul>
-      <div class="solution"><p>If {m:int() frac(f'(x), f(x)) dx=ln(f(x))+c}, then {m:ln(x^2+6)} has derivative {m:frac(2x, x^2+6)}. So {m:f(x)=frac(2x, x^2+6)}.</p></div>
+      <ul class="wrong"><li data-if="1/(x^2+6)">You left out the derivative of the inside. The derivative of {m:ln(x^2+6)} is not {m:frac(1, x^2+6)}. By the chain rule, or by lesson 6, it is {m:frac(2x, x^2+6)}: the numerator is the derivative of the denominator {m:x^2+6}.</li></ul>
+      <div class="solution"><p>By lesson 6, {m:int() frac(g'(x), g(x)) dx=ln(g(x))+c}. Here the logarithm is of {m:g(x)=x^2+6}, and {m:g'(x)=2x}. So the function that was integrated is {m:f(x)=frac(2x, x^2+6)}.</p></div>
     </div>
     <div class="q" data-answers="ln5;ln(5)" data-mode="value">
-      <p class="qtext">Given that {m:int(0, k) e^(2x) dx=12}, and {m:k>0}, find the exact value of k as a single logarithm. Type it like ln 7.</p>
-      <ol class="ladder"><li>Integrate and put in the limits, to get an equation in {m:e^(2k)}.</li><li>Solve for {m:e^(2k)}, then take logarithms. A power can be moved by a log law.</li></ol>
-      <ul class="wrong"><li data-if="(1/2)ln25;ln(25)/2;1/2ln25;0.5ln25;ln25/2">Right value, but write it as a single logarithm: {m:frac(1, 2) ln 25=ln 5}.</li><li data-if="ln(13)/2;(1/2)ln(13);0.5ln(13);1/2ln13;ln13/2;1/2ln(13);ln(13)*0.5">You did not multiply 12 by 2 when you cleared the fraction. From {m:frac(e^(2k)-1, 2)=12}, {m:e^(2k)-1=24}.</li><li data-if="ln(24)/2;(1/2)ln(24);0.5ln(24);1/2ln24;ln24/2;1/2ln(24)">You left out the value at the lower limit. At {m:x=0}, {m:frac(1, 2) e^0=frac(1, 2)}, and it is taken away.</li></ul>
-      <div class="solution"><p>{m:int(0, k) e^(2x) dx=frac(e^(2k), 2)-frac(1, 2)=12}, so {m:e^(2k)=25}. Then {m:2k=ln 25=2 ln 5}, so {m:k=ln 5}.</p></div>
+      <p class="qtext">Given that {m:int(0, p) e^(2x) dx=12}, and {m:p>0}, find the exact value of p as a single logarithm. Type it like ln 7.</p>
+      <ol class="ladder"><li>Integrate and put in the limits, to get an equation in {m:e^(2p)}.</li><li>Solve for {m:e^(2p)}, then take logarithms. A power can be moved by a log law.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)ln25;ln(25)/2;1/2ln25;0.5ln25;ln25/2">Right value, but write it as a single logarithm: {m:frac(1, 2) ln 25=ln 5}.</li><li data-if="ln(13)/2;(1/2)ln(13);0.5ln(13);1/2ln13;ln13/2;1/2ln(13);ln(13)*0.5">You did not multiply 12 by 2 when you cleared the fraction. From {m:frac(e^(2p)-1, 2)=12}, {m:e^(2p)-1=24}.</li><li data-if="ln(24)/2;(1/2)ln(24);0.5ln(24);1/2ln24;ln24/2;1/2ln(24)">You left out the value at the lower limit. At {m:x=0}, {m:frac(1, 2) e^0=frac(1, 2)}, and it is taken away.</li></ul>
+      <div class="solution"><p>{m:int(0, p) e^(2x) dx=frac(e^(2p), 2)-frac(1, 2)=12}, so {m:e^(2p)=25}. Then {m:2p=ln 25=2 ln 5}, so {m:p=ln 5}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Given that {m:int() f(x) dx=F(x)+c}, which statement is true?</p>
@@ -1013,11 +1020,11 @@
       <p class="qtext"><b>Fay says:</b> &ldquo;{m:int() cos^2(2x) dx=frac(cos^3(2x), 6)+c}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>The power rule is for powers of x, not of cos(2x). Use cos&sup2;(2x) = (1 + cos(4x))/2 first</li>
-        <li data-why="The integral of cos^2(2x) is not a sine squared. Differentiate sin^2(2x) / 4 and you get sin(2x) cos(2x), which is not cos^2(2x).">The answer should be sin^2(2x) / 4 + c</li>
+        <li data-why="The integral of cos^2(2x) is not a sine squared. Differentiate sin^2(2x) / 4 with the chain rule and you get sin(2x) cos(2x), which is not cos^2(2x).">The answer should be sin^2(2x) / 4 + c</li>
         <li data-why="The calculation of the integral does not need a calculator. The mistake is in the method: the power rule does not work on cos(2x).">She should have used the calculator in degree mode</li>
       </ul>
-      <ol class="ladder"><li>Differentiate her answer. Do you get {m:cos^2(2x)}?</li><li>Which identity turns a square into a plain cosine?</li></ol>
-      <div class="solution"><p>Her answer differentiates to {m:-cos^2(2x) sin(2x)}. The correct method is {m:cos^2(2x)=frac(1+cos(4x), 2)}, which gives {m:frac(x, 2)+frac(1, 8) sin(4x)+c}.</p></div>
+      <ol class="ladder"><li>Differentiate her answer with the chain rule. Do you get {m:cos^2(2x)}?</li><li>Which identity turns a square into a plain cosine?</li></ol>
+      <div class="solution"><p>By the chain rule her answer differentiates to {m:frac(3cos^2(2x)*(-2sin(2x)), 6)=-cos^2(2x) sin(2x)}, not {m:cos^2(2x)}. The correct method is {m:cos^2(2x)=frac(1+cos(4x), 2)}, which gives {m:frac(x, 2)+frac(1, 8) sin(4x)+c}.</p></div>
     </div>
   </div>
 </section>
@@ -1184,7 +1191,7 @@
       <li><b>Why k goes underneath.</b> Differentiating {m:e^(kx)} multiplies by k. Integrating must undo that, so it divides by k. The same is true for {m:sin(kx)}, {m:cos(kx)}, {m:sec^2(kx)} and {m:frac(1, a x+b)}. This is the simplest case of the reverse chain rule. It works only when the inside of the function is a straight line {m:kx} or {m:a x+b}.</li>
       <li><b>Why the logarithm has a modulus.</b> The function {m:frac(1, x)} exists for both positive and negative x, but {m:ln x} exists only for {m:x>0}. For {m:x<0}, the graph of {m:ln(abs(x))} is the mirror image of {m:ln x} in the y-axis, so its gradient at x is {m:frac(1, x)}. This is why {m:int() frac(1, x) dx=ln(abs(x))+c} on each side of 0.</li>
       <li><b>Why a definite integral cannot cross an asymptote.</b> Near {m:x=0}, the area under {m:frac(1, x)} grows without limit. Putting the limits into {m:ln(abs(x))} across 0 would give a number, but that number does not measure any area. The same happens for {m:sec^2(x)} across {m:x=frac(pi, 2)}.</li>
-      <li><b>Why {m:frac(f'(x), f(x))} gives a logarithm.</b> For a small h, {m:f(x+h)~=f(x)+f'(x) h}, so {m:ln f(x+h)-ln f(x)=ln(frac(f(x+h), f(x)))}, which is about {m:ln(1+frac(f'(x) h, f(x)))~=frac(f'(x) h, f(x))}. The change in {m:ln f} per unit of h is {m:frac(f'(x), f(x))}. This uses {m:ln(1+t)~=t} for small t, because the gradient of {m:y=ln x} at {m:x=1} is 1 and {m:ln 1=0}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. The proof is complete with the chain rule, on a later page.</li>
+      <li><b>Why {m:frac(f'(x), f(x))} gives a logarithm.</b> For a small h, {m:f(x+h)~=f(x)+f'(x) h}, so {m:ln f(x+h)-ln f(x)=ln(frac(f(x+h), f(x)))}, which is about {m:ln(1+frac(f'(x) h, f(x)))~=frac(f'(x) h, f(x))}. The change in {m:ln f} per unit of h is {m:frac(f'(x), f(x))}. This uses {m:ln(1+t)~=t} for small t, because the gradient of {m:y=ln x} at {m:x=1} is 1 and {m:ln 1=0}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. The chain rule gives the same result in one step.</li>
       <li><b>Why {m:cos^2(x)} integrates to {m:frac(x, 2)} plus a wave.</b> {m:cos^2(x)=frac(1+cos(2x), 2)}. The constant {m:frac(1, 2)} integrates to {m:frac(x, 2)}, which grows steadily. The wave {m:frac(1, 2) cos(2x)} goes up and down, and its integral stays small. So the area under {m:cos^2(x)} over many waves is close to {m:frac(x, 2)}.</li>
     </ul>
     <h2>Common traps</h2>

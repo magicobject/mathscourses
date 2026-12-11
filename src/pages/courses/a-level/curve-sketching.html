@@ -90,6 +90,7 @@
       <ul class="tick">
         <li>A curve is <b>convex</b> on an interval if it bends upwards there, like a bowl. Then {m:frac(d^2y, dx^2)>0} on the interval, and any straight line joining two points of the curve lies above the curve between them.</li>
         <li>A curve is <b>concave</b> on an interval if it bends downwards there, like the top of a hill. Then {m:frac(d^2y, dx^2)<0} on the interval, and any such line lies below the curve.</li>
+        <li>For example, on {m:y=x^2} the line joining {m:(0, 0)} and {m:(2, 4)} is {m:y=2x}. At {m:x=1} the line is at height 2 and the curve is at height 1, so the line is above the curve. A bowl sags below any line drawn across it.</li>
         <li>Convex and concave are about the bend, not about whether the curve goes up or down. {m:y=e^(-x)} goes down all the way, and it is convex.</li>
         <li>Some books say &ldquo;concave up&rdquo; for convex and &ldquo;concave down&rdquo; for concave. This course uses the shorter words.</li>
       </ul>
@@ -190,15 +191,16 @@
     <h2>2. Points of inflection</h2>
     <p>The curve {m:y=x^3-3x} is concave on the left and convex on the right. The bend changes at the origin. A point where this happens is a {term:point-of-inflection|point of inflection}. At that point the second derivative changes sign.</p>
     <figure class="figure-lg">{fig:curve-sketching-inflection}<figcaption>At the origin the tangent has gradient {m:-3}. Close to the origin on its right, the curve is above the tangent. Close to the origin on its left, it is below the tangent. At a point of inflection the tangent crosses the curve.</figcaption></figure>
-    <p>The second derivative must be 0 at a point where it changes sign. But being 0 is not enough. The curve {m:y=x^4} has {m:frac(d^2y, dx^2)=12x^2}, which is 0 at the origin. It is positive on both sides, so the curve is convex on both sides and does not change its bend. There is no point of inflection.</p>
+    <p>The second derivatives on this page are {term:continuous-function|continuous}: each graph is an unbroken curve, with no gaps or jumps, so you can draw it without lifting your pen. To get from negative values to positive values, an unbroken curve has to pass through 0. So the second derivative is 0 at a point where it changes sign. But being 0 is not enough. The curve {m:y=x^4} has {m:frac(d^2y, dx^2)=12x^2}, which is 0 at the origin. It is positive on both sides, so the curve is convex on both sides and does not change its bend. There is no point of inflection.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:inflection-test|test for a point of inflection}.</p>
       <ul class="tick">
         <li>A point of inflection is a point where the curve changes from convex to concave, or from concave to convex.</li>
         <li>Step 1: solve {m:frac(d^2y, dx^2)=0}. A point of inflection can only be at a solution.</li>
         <li>Step 2: check the sign of {m:frac(d^2y, dx^2)} immediately before and immediately after each solution. If the sign changes, the point is a point of inflection. If it does not, it is not.</li>
+        <li>A quick way to check the sign when the second derivative is factorised into factors with different roots: a factor to an odd power, such as {m:(x-1)} or {m:x^3}, changes sign where it is 0, so the second derivative does too. A factor to an even power, such as {m:x^2} or {m:(x-2)^4}, does not, because it is never negative. For example {m:12(x-1)(x+1)} changes sign at {m:x=1} and at {m:x=-1}, and {m:12x^2} does not change sign at {m:x=0}.</li>
         <li>Step 3: find the y-coordinate, by putting the x-value into the equation of the curve.</li>
-        <li>This test needs the second derivative to exist at the point.</li>
+        <li>This test needs the second derivative to exist at the point. Every curve on this page has a second derivative at every point where the curve is defined, so there is nothing extra to check here.</li>
       </ul>
     </div>
     <div class="worked">
@@ -286,7 +288,7 @@
         <li data-why="The second derivative is 0 at x = 1 and at x = -3, and each factor changes sign once, so the second derivative changes sign at both.">One</li>
         <li data-why="The second derivative is 0 at two values, and it changes sign at each of them, so both give points of inflection.">None</li>
       </ul>
-      <ol class="ladder"><li>Where is the second derivative equal to 0?</li><li>Is each factor to the power 1, or to a higher power? That decides whether the sign changes.</li></ol>
+      <ol class="ladder"><li>Where is the second derivative equal to 0?</li><li>Is each factor to an odd power or an even power? A factor to an odd power changes sign where it is 0.</li></ol>
       <div class="solution"><p>The second derivative is 0 at {m:x=1} and at {m:x=-3}. Each factor is to the power 1, so the sign changes at both. There are two points of inflection.</p></div>
     </div>
   </div>
@@ -368,7 +370,7 @@
       <p class="qtext">Find the y-coordinate of the minimum point of {m:y=x^4-8x^3}. Type only the number.</p>
       <ol class="ladder"><li>Solve {m:frac(dy, dx)=0}. There are two x-values. Test each one.</li><li>One of the two stationary points has second derivative 0. Look at the sign of the gradient on each side of it.</li></ol>
       <ul class="wrong"><li data-if="6">That is the x-coordinate of the minimum point. The question asks for the y-coordinate.</li><li data-if="0">You used the stationary point at the origin. There the gradient is negative on both sides, so it is a stationary point of inflection, not a minimum.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=4x^3-24x^2=4x^2(x-6)}, which is 0 at {m:x=0} and {m:x=6}. {m:frac(d^2y, dx^2)=12x^2-48x}. At {m:x=6} it is 144, which is positive, so there is a minimum. At {m:x=0} it is 0, and the gradient is negative on both sides, so that point is a stationary point of inflection. At {m:x=6}, {m:y=1296-1728=-432}.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=4x^3-24x^2=4x^2(x-6)}, which is 0 at {m:x=0} and {m:x=6}. {m:frac(d^2y, dx^2)=12x^2-48x}. At {m:x=6} it is 144, which is positive, so there is a minimum. At {m:x=0} it is 0, so look at the gradient {m:4x^2(x-6)} on each side. At {m:x=-1} it is {m:4*(-7)=-28}, and at {m:x=1} it is {m:4*(-5)=-20}. Both are negative, so that point is a stationary point of inflection. At {m:x=6}, {m:y=1296-1728=-432}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The curve {m:y=x^5-5x^4} has a stationary point at the origin. Its gradient is {m:5x^4-20x^3=5x^3(x-4)}. What kind of point is it?</p>
@@ -433,8 +435,8 @@
         <li>Axes: the curve meets the x-axis at {m:x=0} and {m:x=2}. Both factors are squared, so the curve touches the axis at both points. Multiplied out, {m:y=x^4-4x^3+4x^2}. For large positive or negative x, y is large and positive.</li>
         <li>{m:frac(dy, dx)=4x^3-12x^2+8x=4x(x-1)(x-2)}, which is 0 at {m:x=0}, {m:x=1} and {m:x=2}. Also {m:frac(d^2y, dx^2)=12x^2-24x+8}.</li>
         <li>At {m:x=0} and {m:x=2} the second derivative is 8, so there are minima at {m:(0, 0)} and {m:(2, 0)}. At {m:x=1} it is {m:-4}, so there is a maximum at {m:(1, 1)}.</li>
-        <li>{m:12x^2-24x+8=0} gives {m:3x^2-6x+2=0}, so {m:x=frac(6+-sqrt(12), 6)=1+-frac(sqrt(3), 3)}. The second derivative is a quadratic with two different roots, so its sign changes at both.</li>
-        <li>At these x-values, {m:x(x-2)=(x-1)^2-1=frac(1, 3)-1=-frac(2, 3)}, so {m:y=frac(4, 9)}. The points of inflection are at height {m:frac(4, 9)}, either side of the maximum. The curve is W-shaped.</li>
+        <li>{m:12x^2-24x+8=0} gives {m:3x^2-6x+2=0}, so {m:x=frac(6+-sqrt(12), 6)=1+-frac(sqrt(3), 3)}. The graph of {m:12x^2-24x+8} is a parabola that opens upwards and crosses the x-axis at two different points. It is positive outside the roots and negative between them, so its sign changes at both.</li>
+        <li>The curve is {m:y=x^2(x-2)^2=(x(x-2))^2}, so work out {m:x(x-2)} first. Completing the square, {m:x(x-2)=x^2-2x=(x-1)^2-1}. At both x-values {m:x-1=+-frac(sqrt(3), 3)}, so {m:(x-1)^2=frac(3, 9)=frac(1, 3)} and {m:x(x-2)=frac(1, 3)-1=-frac(2, 3)}. Then {m:y=(-frac(2, 3))^2=frac(4, 9)}. The points of inflection are at height {m:frac(4, 9)}, either side of the maximum. The curve is W-shaped.</li>
       </ol>
       <!-- No figure: the curve is a W-shape described step by step, and the lesson figure above already shows a sketch built the same way. -->
     </div>
@@ -499,15 +501,15 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Sketching with exponentials and logarithms</h2>
-    <p>The same four tools sketch curves with exponentials and logarithms. Two things are new. First, these curves can have an {term:asymptote|asymptote}: a line that the curve gets close to and does not reach. Second, the derivatives need the product rule, the quotient rule or the chain rule, and you use them twice.</p>
-    <figure class="figure-lg">{fig:curve-sketching-x-exp}<figcaption>The curve {m:y=x e^(-x)}. It has a highest point at {m:(1, frac(1, e))} and a point of inflection at {m:(2, frac(2, e^2))}. For large x it gets close to the x-axis.</figcaption></figure>
+    <p>The same four tools sketch curves with exponentials and logarithms. Two things are new. First, these curves can have an {term:asymptote|asymptote}: a line that the curve gets closer and closer to as x gets large, or as x gets close to some value. The curve may meet the line somewhere else. {m:y=x e^(-x)} passes through the origin, and the x-axis is still its asymptote, because of what the curve does for large x. Second, the derivatives need the product rule, the quotient rule or the chain rule, and you use them twice.</p>
+    <figure class="figure-lg">{fig:curve-sketching-x-exp}<figcaption>The curve {m:y=x e^(-x)}. It has a highest point at {m:(1, frac(1, e))} and a point of inflection at {m:(2, frac(2, e^2))}. For large x it gets close to the x-axis, so the x-axis is an asymptote.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> what is different with {m:e^x} and {m:ln x}.</p>
       <ul class="tick">
         <li>The factor {m:e^(kx)} is never 0. When you solve a derivative equal to 0, the zeros come from the other factor.</li>
-        <li>As x gets large, {m:e^(-x)} shrinks to 0 faster than any power of x grows. So {m:x e^(-x)} gets close to 0, and the x-axis is an asymptote. This is a fact about the exponential function that you can use in a sketch.</li>
+        <li>As x gets large, {m:e^(-x)} shrinks to 0 faster than any power of x grows. So {m:x e^(-x)} gets close to 0, and the x-axis is an asymptote. Try some values: at {m:x=5}, {m:x e^(-x)} is about 0.034. At {m:x=10} it is about 0.0005. At {m:x=20} it is about 0.00000004. This is a fact about the exponential function that you can use in a sketch.</li>
         <li>{m:ln x} exists only for {m:x>0}. As x gets close to 0 from above, {m:ln x} falls without limit, so the y-axis can be a vertical asymptote.</li>
-        <li>Say what the curve does at each end, mark every key point with its coordinates, and mark any asymptote with a dashed line or a label.</li>
+        <li>Say what the curve does at each end, mark every key point with its coordinates, and say which lines are asymptotes. When the asymptote is an axis, write that beside the sketch, as the captions here do. Draw any other asymptote as a dashed line.</li>
       </ul>
     </div>
     <div class="worked">
@@ -522,12 +524,12 @@
       </ol>
       <!-- The figure above is this sketch. -->
     </div>
-    <figure class="figure-lg">{fig:curve-sketching-ln-square}<figcaption>The curve {m:y=frac(ln x, x^2)}, for {m:x>0}. It meets the x-axis at {m:(1, 0)}, has a highest point and a point of inflection, and gets close to the x-axis for large x. The y-axis is a vertical asymptote.</figcaption></figure>
+    <figure class="figure-lg">{fig:curve-sketching-ln-square}<figcaption>The curve {m:y=frac(ln x, x^2)}, for {m:x>0}. It meets the x-axis at {m:(1, 0)}, has a highest point and a point of inflection, and gets close to the x-axis for large x, so the x-axis is an asymptote. The y-axis is a vertical asymptote.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a logarithm over a square</h3>
       <p>Sketch {m:y=frac(ln x, x^2)} for {m:x>0}. Find the exact x-coordinates of its stationary point and its point of inflection.</p>
       <ol class="steps">
-        <li>Axes: the curve cannot meet the y-axis, because {m:ln x} needs {m:x>0}. It meets the x-axis when {m:ln x=0}, so at {m:(1, 0)}. As x gets close to 0 from above, {m:ln x} falls without limit and {m:x^2} is small, so y falls without limit: the y-axis is a vertical asymptote. For large x, {m:x^2} grows much faster than {m:ln x}, so y gets close to 0 from above.</li>
+        <li>Axes: the curve cannot meet the y-axis, because {m:ln x} needs {m:x>0}. It meets the x-axis when {m:ln x=0}, so at {m:(1, 0)}. As x gets close to 0 from above, {m:ln x} falls without limit and {m:x^2} is small, so y falls without limit: the y-axis is a vertical asymptote. For {m:x>1}, {m:ln x} is positive and less than x. So {m:frac(ln x, x^2)} is positive and less than {m:frac(x, x^2)=frac(1, x)}, which gets close to 0 for large x. So y gets close to 0 from above.</li>
         <li>Quotient rule with {m:u=ln x} and {m:v=x^2}: {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(x-2x ln x, x^4)=frac(1-2 ln x, x^3)}.</li>
         <li>This is 0 when {m:ln x=frac(1, 2)}, so {m:x=e^(frac(1, 2))=sqrt(e)}. Then {m:y=frac(frac(1, 2), e)=frac(1, 2e)}.</li>
         <li>Quotient rule again with {m:u=1-2 ln x} and {m:v=x^3}. The numerator is {m:x^3*(-frac(2, x))-(1-2 ln x)*3x^2=x^2(6 ln x-5)}. So {m:frac(d^2y, dx^2)=frac(x^2(6 ln x-5), x^6)=frac(6 ln x-5, x^4)}. At {m:x=sqrt(e)} this is {m:frac(3-5, e^2)=-frac(2, e^2)}, which is negative. So the point is a maximum.</li>
@@ -606,7 +608,7 @@
       <ul class="tick">
         <li>Where the graph of f&prime; is above the x-axis, the curve f is increasing. Where it is below, f is decreasing.</li>
         <li>Where the graph of f&prime; crosses the x-axis from below to above, f has a minimum. From above to below, f has a maximum.</li>
-        <li>Where the graph of f&prime; touches the x-axis and turns back, f has a stationary point of inflection.</li>
+        <li>Where the graph of f&prime; touches the x-axis and turns back, f&prime; is 0 there and has the same sign on both sides. So f has a stationary point of inflection.</li>
         <li>The gradient of the graph of f&prime; is f&Prime;. Where the graph of f&prime; rises, f is convex. Where it falls, f is concave.</li>
         <li>Where the graph of f&prime; has a maximum or a minimum, f&Prime; changes sign, so f has a point of inflection.</li>
       </ul>
@@ -617,7 +619,7 @@
       <ol class="steps">
         <li>The graph is below the x-axis for {m:x<-2} and above it for {m:x>-2}, except that it touches the axis at {m:x=1}. So f decreases for {m:x<-2} and increases for {m:x>-2}.</li>
         <li>At {m:x=-2} the graph crosses the x-axis from below to above, so f has a minimum there.</li>
-        <li>At {m:x=1} the graph touches the axis and does not cross it, so f has a stationary point of inflection there.</li>
+        <li>At {m:x=1} the graph touches the axis and does not cross it. So f&prime; is 0 there and positive on both sides, and f has a stationary point of inflection there.</li>
         <li>The graph of f&prime; rises for {m:x<-1}, falls for {m:-1<x<1} and rises for {m:x>1}. So f is convex for {m:x<-1}, concave for {m:-1<x<1} and convex for {m:x>1}. The points of inflection are at {m:x=-1} and {m:x=1}.</li>
       </ol>
       <!-- The figure above shows this graph. -->
@@ -858,7 +860,7 @@
       <ol class="ladder"><li>Set your answer to part (a) equal to 0. The factor {m:e^(-x)} is never 0.</li><li>Use the quadratic formula on the other factor, and keep the answer exact.</li></ol>
       <ul class="wrong"><li data-if="2-sqrt(5);2-sqrt5;-sqrt(5)+2;-sqrt5+2;2-&radic;5">That is the other solution. It is negative, and the question asks for the one with {m:x>0}.</li><li data-if="4.24;4.236">That is the decimal value of the right answer. The question asks for an exact answer, so leave the square root in.</li></ul>
       <div class="solution">
-        <p>The second derivative is 0 when {m:(x^2-4x-1)e^(-x)=0}. Since {m:e^(-x)} is never 0, {m:x^2-4x-1=0}. The quadratic formula gives {m:x=frac(4+-sqrt(20), 2)=2+-sqrt(5)}. The positive solution is {m:x=2+sqrt(5)}. The factor {m:x^2-4x-1} has two different roots, so its sign changes at both.</p>
+        <p>The second derivative is 0 when {m:(x^2-4x-1)e^(-x)=0}. Since {m:e^(-x)} is never 0, {m:x^2-4x-1=0}. The quadratic formula gives {m:x=frac(4+-sqrt(20), 2)=2+-sqrt(5)}. The positive solution is {m:x=2+sqrt(5)}. The graph of {m:x^2-4x-1} is a parabola that opens upwards and crosses the x-axis at two different points. It is positive outside the roots and negative between them, so its sign changes at both.</p>
         <ul class="markscheme"><li><b>M1</b> for setting {m:x^2-4x-1=0}, after removing the factor {m:e^(-x)}</li><li><b>M1</b> for a correct method for solving the quadratic</li><li><b>A1</b> for {m:2+sqrt(5)}</li></ul>
       </div>
     </div>
@@ -961,7 +963,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why a positive second derivative means convex.</b> The second derivative is the rate at which the gradient changes. If it is positive, the gradient increases as you move right, so the tangent turns anticlockwise. A curve whose tangent keeps turning anticlockwise bends upwards, like a bowl, and lies above each of its tangents.</li>
-      <li><b>Why the second derivative is 0 at a point of inflection.</b> At a point of inflection the second derivative changes sign. The second derivatives on this page are continuous functions, and a continuous function that changes sign passes through 0. So the second derivative is 0 there.</li>
+      <li><b>Why the second derivative is 0 at a point of inflection.</b> At a point of inflection the second derivative changes sign. The second derivatives on this page have graphs with no breaks or jumps (they are {term:continuous-function|continuous}), and a graph with no breaks that goes from below the x-axis to above it passes through 0. So the second derivative is 0 there.</li>
       <li><b>Why that is not enough.</b> A function can touch 0 without changing sign. {m:12x^2} is 0 at the origin and positive on both sides. That is why the test has a second step: check the sign on both sides.</li>
       <li><b>Why the tangent crosses the curve at a point of inflection.</b> On one side the curve is convex, so it lies above its tangent. On the other side it is concave, so it lies below it. The curve passes from above the tangent to below it, so the tangent crosses the curve.</li>
       <li><b>Why a cubic has exactly one point of inflection.</b> The second derivative of {m:a x^3+b x^2+c x+d} is {m:6a x+2b}, a linear expression with one solution where it changes sign. If the cubic has two turning points, they are the solutions of {m:3a x^2+2b x+c=0}, whose mean is {m:-frac(b, 3a)}. That is the solution of {m:6a x+2b=0}, so the point of inflection lies halfway between the turning points in the x-direction.</li>
