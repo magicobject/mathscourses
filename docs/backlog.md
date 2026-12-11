@@ -31,6 +31,7 @@ The "Tell us about this page" box and the quick rating faces are live on every c
 |---|---|
 | "A-level Year 2 review fixes" (two stages) | From the independent whole-Year-2 review. Stage 1 (parametric area lesson, hub copy, prerequisite test) and stage 2 (descriptions, three more mixed questions, "Practise it with" links, guide labels, docs). |
 | Test-suite pressure and layout-spec conflicts | Investigated: see [test-suite-investigation.md](test-suite-investigation.md). Fixes proposed in section 5 below. |
+| Recurrence relations: fixed point to closed form (11 Dec 2026) | Section 1 of the Further Pure recurrence-relations page was rewritten after the owner found the step from the fixed point to the closed form hard to follow: a worked table of gaps, the gap sequence named, a number-line figure, and the worked examples relabelled "Gap sequence". The author is the same agent that checked the numbers, so the new text and figure **await an independent maths check**. |
 
 ## 1. A-level Pure, Year 2: complete (47 topics in all, all live)
 

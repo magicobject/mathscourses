@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { FIGURES, termsOfRule, FIXED_POINT } from '../src/book/further/figures/recurrence-relations.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'recurrence-relations.html'), 'utf8');
@@ -696,7 +697,7 @@ test('the page names the boards carefully, the calculator advice and the earlier
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
+  assert.deepEqual(SOURCE.match(/\{fig:[^}]*\}/g), ['{fig:recurrence-relations-gap-jumps}'], 'exactly one figure in this topic');
   assert.doesNotMatch(plain(SOURCE), /\b(top|bottom)\b/i, 'say numerator and denominator, never top and bottom');
   assert.doesNotMatch(SOURCE, /\bX = X\b/);
 });
@@ -755,4 +756,49 @@ test('no check-section equation repeats an equation from a worked example or the
     }
   }
   assert.deepEqual(repeats, []);
+});
+
+// ---- the walk-through from the fixed point to the closed form (section 1) ----
+test('the opening example\'s table, gaps and closed form agree with the rule u(n+1) = 3u(n) - 4, u(1) = 5', () => {
+  const terms = sequence(5, (u) => 3 * u - 4, 4);
+  assert.deepEqual(terms, [5, 11, 29, 83]);
+  assert.equal(3 * 2 - 4, 2, 'L = 2 is a fixed point');
+  const gaps = terms.map((term) => term - 2);
+  assert.deepEqual(gaps, [3, 9, 27, 81]);
+  gaps.slice(1).forEach((gap, index) => assert.equal(gap, 3 * gaps[index], `each gap is 3 times the one before (gap ${index + 2})`));
+  agree(terms, (n) => 2 + 3 * 3 ** (n - 1), 'u_n = 2 + 3 * 3^(n-1)');
+  agree(terms, (n) => 2 + 3 ** n, 'u_n = 2 + 3^n');
+  // the table on the page shows exactly these rows
+  const table = /<table class="key-table">([\s\S]*?)<\/table>/.exec(SOURCE.split('<h2>1. A first-order rule')[1])?.[1] ?? '';
+  const rows = [...table.matchAll(/<tr><th scope="row">(\d+)<\/th><td>(\d+)<\/td><td>(\d+)<\/td><\/tr>/g)].map((row) => row.slice(1).map(Number));
+  assert.deepEqual(rows, terms.map((term, index) => [index + 1, term, term - 2]));
+});
+
+test('every worked example in section 1 names its gap sequence and gives the ratio and first gap that the rule makes', () => {
+  const section = SOURCE.split('<h2>1. A first-order rule')[1].split('<section class="ckw">')[0];
+  assert.doesNotMatch(section, /<b>Gap\.<\/b>/, 'the old "Gap." step is gone');
+  const gapSteps = [...section.matchAll(/<b>Gap sequence\.<\/b>/g)];
+  assert.equal(gapSteps.length, 4, 'the whole-number, fraction, negative and pond examples');
+  assert.equal((section.match(/<b>Formula\.<\/b> \{m:u_n=L\+g_n=/g) ?? []).length, 4, 'each formula step adds L back to g_n');
+  // first gap and ratio, from the rule each example states: [u_1, a, b, g_1, a]
+  for (const [first, a, b, firstGap] of [[5, 3, -4, 3], [4, 0.5, 6, -8], [7, -2, 5, 16 / 3], [800, 0.75, 100, 400]]) {
+    const fixedPoint = b / (1 - a);
+    assert.ok(near(first - fixedPoint, firstGap), `u_1 - L = ${firstGap} for u_1 = ${first}, a = ${a}, b = ${b}`);
+    firstOrder(a, b, first, (n) => fixedPoint + firstGap * a ** (n - 1), `closed form for a = ${a}, b = ${b}`, 12);
+  }
+  assert.match(section, /g_\(n\+1\)=3g_n\}\. This is a geometric sequence with first term \{m:g_1=5-2=3\} and ratio 3/);
+  assert.match(section, /because the first term \{m:g_1\} has had no multiplications yet/);
+  assert.match(section, /That is what \{m:L\} is for: it is the one number that makes the \{m:\+b\} disappear/);
+});
+
+test('the gap figure is drawn from the rule, and is placed once, with a description that gives the gaps', () => {
+  assert.deepEqual(Object.keys(FIGURES), ['recurrence-relations-gap-jumps']);
+  assert.deepEqual(termsOfRule(3), [5, 11, 29]);
+  assert.equal(FIXED_POINT, 2);
+  const svg = FIGURES['recurrence-relations-gap-jumps']();
+  assert.match(svg, /role="img" aria-labelledby="recurrence-relations-gap-jumps-t recurrence-relations-gap-jumps-d"/);
+  const description = /<desc[^>]*>([^<]*)<\/desc>/.exec(svg)[1];
+  for (const stated of ['gap 3', 'gap 9', 'gap 27', 'u 1 equal to 5', 'u 2 equal to 11', 'u 3 equal to 29', 'L equal to 2']) assert.ok(description.includes(stated), stated);
+  assert.equal(((svg.match(/<circle class="pt"/g) ?? []).length), 6, 'three dots on the line and three at the ends of the bars');
+  assert.equal((SOURCE.match(/\{fig:recurrence-relations-gap-jumps\}/g) ?? []).length, 1);
 });
