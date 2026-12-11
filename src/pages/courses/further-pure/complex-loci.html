@@ -96,8 +96,8 @@
   <div class="wrap narrow">
     <h2>1. Circles</h2>
     <p>In the last topic you saw that {m:abs(z-w)} is the <b>distance between the points</b> {m:z} and {m:w}. Now fix the number {m:a} and the distance {m:r}, and look at every {m:z} with {m:abs(z-a)=r}. These are all the points exactly {m:r} from {m:a}. They make a <b>circle</b> with centre {m:a} and radius {m:r}.</p>
-    <p>The centre is the number you <i>subtract</i>. So to read the centre off an equation, first write the inside as {m:z-(a+bi)}. The equation {m:abs(z+2-3i)=4} is {m:abs(z-(-2+3i))=4}, because {m:z+2-3i=z-(-2+3i)}. Its centre is {m:-2+3i}, not {m:2-3i}. When {m:a=0} the equation is {m:abs(z)=r}, a circle centred on the origin.</p>
-    <p>When {m:z} has a number in front of it, divide it out first: {m:abs(2z-6+4i)=abs(2(z-3+2i))=2abs(z-3+2i)}. So {m:abs(2z-6+4i)=10} is {m:abs(z-(3-2i))=5}.</p>
+    <p>The centre is the number you <i>subtract</i>. So to read the centre off an equation, first write the inside as {m:z-(p+qi)}, with p and q real. The centre is {m:p+qi}. The equation {m:abs(z+2-3i)=4} is {m:abs(z-(-2+3i))=4}, because {m:z+2-3i=z-(-2+3i)}. Its centre is {m:-2+3i}, not {m:2-3i}. When {m:a=0} the equation is {m:abs(z)=r}, a circle centred on the origin.</p>
+    <p>When {m:z} has a number in front of it, divide it out first: {m:abs(2z-6+4i)=abs(2(z-3+2i))=abs(2)*abs(z-3+2i)=2abs(z-3+2i)}, because the modulus of a product is the product of the moduli. So {m:abs(2z-6+4i)=10} is {m:abs(z-(3-2i))=5}.</p>
     <p>To get the <b>Cartesian equation</b>, write {m:z=x+iy}, so that {m:z-(p+qi)=(x-p)+(y-q)i}. The modulus is {m:sqrt((x-p)^2+(y-q)^2)}, and squaring both sides of {m:abs(z-(p+qi))=r} gives {m:(x-p)^2+(y-q)^2=r^2}. This is the circle you know from A-level, with centre {m:(p, q)} and radius {m:r}.</p>
     <figure class="figure-lg">{fig:complex-loci-circle}<figcaption>The circle {m:abs(z-3-2i)=2}. Every point on it is 2 from the centre, a.</figcaption></figure>
     <div class="key">
@@ -116,7 +116,7 @@
       <h3>Worked example: a plus sign</h3>
       <p>Find the centre and radius of {m:abs(z+2-3i)=4}.</p>
       <ol class="steps">
-        <li>Write the inside as {m:z-(a+bi)}: {m:z+2-3i=z-(-2+3i)}.</li>
+        <li>Write the inside as {m:z-(p+qi)}: {m:z+2-3i=z-(-2+3i)}.</li>
         <li>So the centre is {m:-2+3i}, and the radius is 4.</li>
       </ol>
       <p>Check: the distance from {m:-2+3i} to the point {m:2+3i} is {m:abs(4)=4}, and {m:(2+3i)-(-2+3i)=4}, so {m:2+3i} is on the circle.</p>
@@ -136,7 +136,7 @@
       <h3>Worked example: a number in front of {m:z}</h3>
       <p>Find the centre and radius of {m:abs(2z-6+4i)=10}.</p>
       <ol class="steps">
-        <li>Take out the 2: {m:abs(2z-6+4i)=abs(2(z-3+2i))=2abs(z-3+2i)}.</li>
+        <li>Take out the 2: {m:abs(2z-6+4i)=abs(2(z-3+2i))=abs(2)*abs(z-3+2i)=2abs(z-3+2i)}. The modulus of a product is the product of the moduli.</li>
         <li>So {m:2abs(z-3+2i)=10}, which is {m:abs(z-3+2i)=5}.</li>
         <li>{m:z-3+2i=z-(3-2i)}, so the centre is {m:3-2i} and the radius is 5.</li>
       </ol>
@@ -168,7 +168,7 @@
     </div>
     <div class="q" data-answers="4+3i" data-mode="complex">
       <p class="qtext">Find the centre of the circle {m:abs(z-4-3i)=5}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z-4-3i=z-(4+3i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z-4-3i=z-(4+3i)}.</li></ol>
       <ul class="wrong">
         <li data-if="-4-3i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z-4-3i=z-(4+3i)}, so the centre is {m:4+3i}.</li>
         <li data-if="4-3i">That changes the sign of the imaginary part only. {m:z-4-3i=z-(4+3i)}, so the imaginary part stays {m:+3}.</li>
@@ -177,7 +177,7 @@
     </div>
     <div class="q" data-answers="-2+5i" data-mode="complex">
       <p class="qtext">Find the centre of the circle {m:abs(z+2-5i)=3}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+2-5i=z-(-2+5i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z+2-5i=z-(-2+5i)}.</li></ol>
       <ul class="wrong">
         <li data-if="2-5i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z+2-5i=z-(-2+5i)}.</li>
         <li data-if="2+5i">That changes the sign of the imaginary part but not of the real part. The real part of the centre is {m:-2}, because {m:z+2=z-(-2)}.</li>
@@ -204,7 +204,7 @@
     </div>
     <div class="q" data-answers="4-3i" data-mode="complex">
       <p class="qtext">Find the centre of the circle {m:abs(2z-8+6i)=10}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Take the 2 out: {m:2z-8+6i=2(z-4+3i)}.</li><li>Then write {m:z-4+3i} as {m:z-(a+bi)}.</li></ol>
+      <ol class="ladder"><li>Take the 2 out: {m:2z-8+6i=2(z-4+3i)}.</li><li>Then write {m:z-4+3i} as {m:z-(p+qi)}.</li></ol>
       <ul class="wrong">
         <li data-if="8-6i">That is the number left over when you do not take the 2 out. Divide it by 2: {m:2z-8+6i=2(z-4+3i)}, so the centre is {m:4-3i}.</li>
         <li data-if="-4+3i">That is the numbers copied with their signs from {m:z-4+3i}. The centre is the number being subtracted: {m:z-4+3i=z-(4-3i)}.</li>
@@ -286,7 +286,7 @@
     <p>The number {m:z-a} is the arrow from the point {m:a} to the point {m:z}. Its argument is the angle of that arrow, measured anticlockwise from the positive real direction. So {m:"arg"~(z-a)=theta} says: the arrow from {m:a} to {m:z} points in the direction {m:theta}. The points that do this make a <b>half-line</b> that starts at {m:a} and goes off in the direction {m:theta}.</p>
     <p>The point {m:a} itself is <i>not</i> on the half-line, because {m:z-a=0} has no argument. So a half-line is drawn with an <b>open dot</b> at its start. Remember that the principal argument satisfies {m:-pi<theta<=pi}.</p>
     <p>The other half of the same straight line points the opposite way, which is a half turn away: {m:theta-pi} (or {m:theta+pi}, if that is the one in the range). So {m:"arg"~(z-a)=theta} and {m:"arg"~(z-a)=theta-pi} together make the whole line, with the point {m:a} missing.</p>
-    <p>The Cartesian equation is a line through {m:a} with gradient {m:tan theta}, but only the half that goes in direction {m:theta}. With {m:a=p+qi}, it is {m:y-q=tan theta*(x-p)}, and {m:x>p} when the arrow goes to the right ({m:-frac(pi, 2)<theta<frac(pi, 2)}), or {m:x<p} when it goes to the left. For {m:theta=frac(pi, 2)} it is the line {m:x=p} above {m:a}, for {m:theta=-frac(pi, 2)} below {m:a}, and for {m:theta=0} and {m:theta=pi} it is the line {m:y=q}, to the right and to the left of {m:a}.</p>
+    <p>To get the Cartesian equation, write {m:z=x+iy} and {m:a=p+qi}. The arrow {m:z-a=(x-p)+(y-q)i} goes {m:x-p} across and {m:y-q} up. When the arrow is not vertical, {m:tan theta=frac(y-q, x-p)}, and that is the gradient of the line from {m:a} to {m:z}. So the half-line is on the line {m:y-q=tan theta*(x-p)}. For {m:"arg"~(z-2)=frac(pi, 4)} this is {m:y=x-2}. The arrow points up and to the right, so the half-line is the part to the right of the start: {m:x>2}. In general, keep {m:x>p} when the arrow goes to the right ({m:-frac(pi, 2)<theta<frac(pi, 2)}), or {m:x<p} when it goes to the left. For {m:theta=frac(pi, 2)} it is the line {m:x=p} above {m:a}, for {m:theta=-frac(pi, 2)} below {m:a}, and for {m:theta=0} and {m:theta=pi} it is the line {m:y=q}, to the right and to the left of {m:a}.</p>
     <figure class="figure-lg">{fig:complex-loci-ray}<figcaption>The half-line {m:"arg"~(z-2)=frac(pi, 4)}. It starts at 2, with an open dot, and rises at 45 degrees.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:"arg"~(z-a)=theta} is the half-line that starts at {m:a} (not included) and points in the direction {m:theta}. The start is the number being subtracted. The other half of the line is {m:"arg"~(z-a)=theta-pi}.</p>
@@ -297,7 +297,7 @@
       <ol class="steps">
         <li>It starts at {m:a=2}, which is not included.</li>
         <li>The direction is {m:frac(pi, 4)}, which is 45 degrees up from the real axis.</li>
-        <li>The gradient is {m:tan(frac(pi, 4))=1}, so the line is {m:y=x-2}, with {m:x>2}.</li>
+        <li>The gradient is {m:tan(frac(pi, 4))=1}, so the line is {m:y-0=1*(x-2)}, which is {m:y=x-2}. The arrow goes to the right, so {m:x>2}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -354,7 +354,7 @@
     <h2>Check your knowledge: half-lines</h2>
     <div class="q" data-answers="3-2i" data-mode="complex">
       <p class="qtext">Where does the half-line {m:"arg"~(z-3+2i)=frac(pi, 6)} start? Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z-3+2i=z-(3-2i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z-3+2i=z-(3-2i)}.</li></ol>
       <ul class="wrong">
         <li data-if="-3+2i">That is the numbers copied with their signs from the equation. The start is the number being subtracted: {m:z-3+2i=z-(3-2i)}.</li>
         <li data-if="3+2i">That changes the sign of the imaginary part only. {m:z-3+2i=z-(3-2i)}, so the imaginary part of the start is {m:-2}.</li>
@@ -363,7 +363,7 @@
     </div>
     <div class="q" data-answers="-4+3i" data-mode="complex">
       <p class="qtext">Where does the half-line {m:"arg"~(z+4-3i)=frac(2pi, 3)} start? Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+4-3i=z-(-4+3i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z+4-3i=z-(-4+3i)}.</li></ol>
       <ul class="wrong">
         <li data-if="4-3i">That is the numbers copied with their signs from the equation. The start is the number being subtracted: {m:z+4-3i=z-(-4+3i)}.</li>
         <li data-if="4+3i">That changes the sign of the imaginary part but not of the real part. {m:z+4=z-(-4)}, so the real part of the start is {m:-4}.</li>
@@ -622,7 +622,7 @@
   <div class="wrap narrow">
     <h2>4. Lines of real and imaginary parts</h2>
     <p>Write {m:z=x+iy}, so {m:"Re"~z=x} and {m:"Im"~z=y}. The locus {m:"Re"~z=c} is every point with {m:x=c}: a <b>vertical</b> line through {m:c} on the real axis. The locus {m:"Im"~z=c} is every point with {m:y=c}: a <b>horizontal</b> line through {m:ci} on the imaginary axis.</p>
-    <p>The real and imaginary parts can be of an expression such as {m:z+3} or {m:z-2i}. Write the expression as {m:a+bi}, with {m:a} and {m:b} real, and read off the part. For {m:a=p+qi}, {m:z-a=(x-p)+(y-q)i}. So {m:"Re"~(z-a)=x-p} and {m:"Im"~(z-a)=y-q}. Watch what each one needs: adding or subtracting a real number changes the real part only, and adding or subtracting a multiple of {m:i} changes the imaginary part only.</p>
+    <p>The real and imaginary parts can be of an expression such as {m:z+3} or {m:z-2i}. Write the expression as (real part) + (imaginary part){m:i}, and read off the part you want. If {m:a=p+qi}, then {m:z-a=(x-p)+(y-q)i}. So {m:"Re"~(z-a)=x-p} and {m:"Im"~(z-a)=y-q}. Watch what each one needs: adding or subtracting a real number changes the real part only, and adding or subtracting a multiple of {m:i} changes the imaginary part only.</p>
     <p>Other rules also draw lines. {m:"Re"~z="Im"~z} means {m:x=y}, a line through the origin with gradient 1, and {m:"Re"~z+"Im"~z=k} means {m:x+y=k}, a line with gradient {m:-1}. And {m:iz=i(x+iy)=-y+xi}, so {m:"Re"~(iz)=-y} and {m:"Im"~(iz)=x}.</p>
     <figure class="figure-lg">{fig:complex-loci-lines}<figcaption>The lines {m:"Re"~z=3} and {m:"Im"~z=-1}. They meet at one point.</figcaption></figure>
     <div class="key">
@@ -782,8 +782,8 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Regions</h2>
-    <p>An inequality picks out a <b>region</b>: every point that makes it true. A circle splits the plane in two. {m:abs(z-a)<r} is the points nearer than {m:r} to {m:a}, which is the <b>inside</b> of the circle, and {m:abs(z-a)>r} is the <b>outside</b>. In the same way {m:"Re"~z>c} is the half of the plane to the right of the line {m:"Re"~z=c}, and {m:"Im"~z<c} is the half below the line {m:"Im"~z=c}.</p>
-    <p>{m:abs(z-a)<abs(z-b)} is the points nearer to {m:a} than to {m:b}: the side of the perpendicular bisector that contains {m:a}. And {m:alpha<"arg"~(z-a)<beta} is the points whose direction from {m:a} is between {m:alpha} and {m:beta}: a <b>wedge</b> between two half-lines, which is read anticlockwise from {m:alpha} to {m:beta}.</p>
+    <p>An inequality picks out a <b>region</b>: every point that makes it true. A circle splits the plane in two. {m:abs(z-a)<r} is the points nearer than {m:r} to {m:a}, which is the <b>inside</b> of the circle, and {m:abs(z-a)>r} is the <b>outside</b>. The circle together with its inside is called a <b>disc</b>. In the same way {m:"Re"~z>c} is the half of the plane to the right of the line {m:"Re"~z=c}, and {m:"Im"~z<c} is the half below the line {m:"Im"~z=c}. Each half of the plane on one side of a line is called a <b>half-plane</b>.</p>
+    <p>{m:abs(z-a)<abs(z-b)} is the points nearer to {m:a} than to {m:b}: the side of the perpendicular bisector that contains {m:a}. And {m:alpha<"arg"~(z-a)<beta} is the points whose direction from {m:a} is between {m:alpha} and {m:beta}: a <b>wedge</b> between two half-lines, which is read anticlockwise from {m:alpha} to {m:beta}. Here {m:alpha<beta}, and both are in the range {m:-pi<theta<=pi}. A wedge that crosses the negative real axis needs two conditions joined by &ldquo;or&rdquo;. For example, the wedge from {m:frac(3pi, 4)} anticlockwise round to {m:-frac(3pi, 4)} is {m:"arg"~(z-a)>frac(3pi, 4)} or {m:"arg"~(z-a)<-frac(3pi, 4)}.</p>
     <p>The <b>boundary</b> is drawn so that you can tell whether it is in the region. A strict inequality, {m:<} or {m:>}, does not include the boundary, so the boundary is drawn <b>dashed</b>. An inequality with {m:<=} or {m:>=} includes the boundary, so it is drawn <b>solid</b>. The set notation &lbrace;z : {m:abs(z-2)<3}&rbrace; says the same thing in words: the set of all {m:z} such that {m:abs(z-2)<3}.</p>
     <p>To find the side to shade, <b>test a point</b> that is not on the boundary, such as the centre of a circle or the origin. If it makes the inequality true, shade its side. When two or more conditions must all be true, shade only the <b>overlap</b>. To check whether a point is in a region, put it into every condition.</p>
     <figure class="figure-lg">{fig:complex-loci-region-circle}<figcaption>The region {m:abs(z-2)<3}. The boundary is dashed because the points on the circle are not in the region.</figcaption></figure>
@@ -809,6 +809,7 @@
         <li>It is a wedge between two half-lines from the origin. Both are dashed, because the inequality is strict.</li>
         <li>The origin itself is not in the region, so it has an open dot.</li>
       </ol>
+      <p>With {m:<=} in place of {m:<}, the two half-lines are solid, but the origin still has an open dot: there {m:z=0}, and 0 has no argument.</p>
     </div>
     <figure class="figure-lg">{fig:complex-loci-region-wedge}<figcaption>The wedge between two half-lines. The open dot at the origin and the dashed edges show that none of the boundary is in the region.</figcaption></figure>
     <div class="worked">
@@ -916,7 +917,7 @@
         <li data-why="This has a dashed circle, because of the strict sign. The circle in the diagram is solid, so the inequality has an equality in it.">{m:abs(z+1-2i)>2}</li>
         <li data-why="This is the inside of the circle. The shaded region is the outside, so the distance from the centre is at least the radius.">{m:abs(z+1-2i)<=2}</li>
       </ul>
-      <ol class="ladder"><li>The centre is {m:-1+2i}, and the radius is 2. Write the inside as {m:z-(a+bi)}.</li><li>The circle is solid and the outside is shaded.</li></ol>
+      <ol class="ladder"><li>The centre is {m:-1+2i}, and the radius is 2. Write the inside as {m:z-(p+qi)}.</li><li>The circle is solid and the outside is shaded.</li></ol>
       <div class="solution"><p>The centre is {m:-1+2i}, so the inside of the modulus is {m:z-(-1+2i)=z+1-2i}. The circle is solid and the outside is shaded, so the inequality is {m:>=}: {m:abs(z+1-2i)>=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -975,7 +976,8 @@
     <p>A sketch helps you answer questions about loci. This lesson puts the earlier ones together, in three kinds of question.</p>
     <p><b>Where two loci meet.</b> Write each locus as an equation in {m:x} and {m:y}, or in terms of a direction and a distance, and solve them together. Then check that the point is on both loci: on a half-line, for example, it must be on the correct side of the start.</p>
     <p><b>The nearest and farthest points.</b> The point of a circle {m:abs(z-a)=r} nearest to the origin and the point farthest from it are on the straight line through the origin and the centre {m:a}. If the origin is outside the circle, the least value of {m:abs(z)} is {m:abs(a)-r} and the greatest is {m:abs(a)+r}. The same is true for the whole disc {m:abs(z-a)<=r}, because the nearest and farthest points are on its edge.</p>
-    <p><b>Least and greatest parts.</b> On the disc {m:abs(z-a)<=r}, the greatest value of {m:"Re"~z} is {m:"Re"~a+r}, and the least is {m:"Re"~a-r}. The same goes for {m:"Im"~z}, from the centre's imaginary part.</p>
+    <p>To see why, walk from the origin towards the centre. The centre is {m:abs(a)} away. You meet the circle at P, which is {m:r} before the centre, so P is {m:abs(a)-r} from the origin. Carry on through the centre for another {m:r} and you reach Q, which is {m:abs(a)+r} from the origin. A straight path is the shortest, so no other point of the circle is nearer or farther. Going from the origin to the centre by way of a point {m:z} of the circle takes {m:abs(z)+r}, and that is at least {m:abs(a)}, so {m:abs(z)>=abs(a)-r}. Going from the origin to {m:z} by way of the centre takes {m:abs(a)+r}, and that is at least {m:abs(z)}. (If the origin is inside the circle, the greatest {m:abs(z)} on the circle is still {m:abs(a)+r} and the least is {m:r-abs(a)}. On the disc the least is 0.)</p>
+    <p><b>Least and greatest parts.</b> On the disc {m:abs(z-a)<=r}, the greatest value of {m:"Re"~z} is {m:"Re"~a+r}, and the least is {m:"Re"~a-r}: the point farthest right is {m:r} to the right of the centre, and the point farthest left is {m:r} to the left. The same goes for {m:"Im"~z}, from the centre's imaginary part.</p>
     <figure class="figure-lg">{fig:complex-loci-meet}<figcaption>A circle and a line meet at two points.</figcaption></figure>
     <figure class="figure-lg">{fig:complex-loci-nearest}<figcaption>The point P is nearest the origin and Q is farthest. Both are on the straight line from the origin through the centre.</figcaption></figure>
     <div class="key">
@@ -996,7 +998,8 @@
       <ol class="steps">
         <li>The centre is {m:a=3+4i}, and {m:abs(a)=sqrt(9+16)=5}. The origin is outside the circle, because {m:5>2}.</li>
         <li>The least value is {m:5-2=3} and the greatest is {m:5+2=7}.</li>
-        <li>P is at distance 3 from the origin on the line to {m:a}: {m:frac(3, 5)*(3+4i)=1.8+2.4i}. Q is at distance 7: {m:frac(7, 5)*(3+4i)=4.2+5.6i}.</li>
+        <li>P is in the same direction as {m:a}, but 3 from the origin and not 5. Multiplying a complex number by a positive real number keeps its direction and multiplies its modulus by that number. So multiply {m:a} by {m:frac(3, 5)}: {m:frac(3, 5)*(3+4i)=1.8+2.4i}. Check: {m:abs(1.8+2.4i)=sqrt(3.24+5.76)=3}.</li>
+        <li>For Q, multiply {m:a} by {m:frac(7, 5)}: {m:frac(7, 5)*(3+4i)=4.2+5.6i}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -1359,7 +1362,7 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="-3-4i" data-mode="complex">
       <p class="qtext">Find the centre of the circle {m:abs(z+3+4i)=2}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+3+4i=z-(-3-4i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z+3+4i=z-(-3-4i)}.</li></ol>
       <ul class="wrong">
         <li data-if="3+4i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z+3+4i=z-(-3-4i)}.</li>
         <li data-if="-3+4i">That changes the sign of the imaginary part only. {m:z+3+4i=z-(-3-4i)}, so the imaginary part of the centre is {m:-4}.</li>
@@ -1396,7 +1399,7 @@
     </div>
     <div class="q" data-answers="-3i" data-mode="complex">
       <p class="qtext">Where does the half-line {m:"arg"~(z+3i)=frac(pi, 6)} start? Type it like <span class="typed">3i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+3i=z-(-3i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z+3i=z-(-3i)}.</li></ol>
       <ul class="wrong">
         <li data-if="3i">That is the number copied with its sign from the equation. The start is the number being subtracted: {m:z+3i=z-(-3i)}.</li>
       </ul>
@@ -1514,7 +1517,7 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Sketch every locus on paper first. Do the working by hand, as an exam question that says &ldquo;show that&rdquo; would need.</p>
     <div class="q" data-answers="6+8i" data-mode="complex" data-marks="1">
       <p class="qtext"><b>Question 1 (a)</b> [1 mark] The locus {m:C} is {m:abs(z-6-8i)=5}. Write down the centre of {m:C}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z-6-8i=z-(6+8i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z-6-8i=z-(6+8i)}.</li></ol>
       <ul class="wrong">
         <li data-if="-6-8i">That is the numbers copied with their signs from the equation. The centre is the number being subtracted: {m:z-6-8i=z-(6+8i)}.</li>
       </ul>
@@ -1563,7 +1566,7 @@
     </div>
     <div class="q" data-answers="-1+2i" data-mode="complex" data-marks="1">
       <p class="qtext"><b>Question 2 (a)</b> [1 mark] The locus {m:H} is {m:"arg"~(z+1-2i)=frac(pi, 4)}. Write down the number where {m:H} starts. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write the inside as {m:z-(a+bi)}.</li><li>{m:z+1-2i=z-(-1+2i)}.</li></ol>
+      <ol class="ladder"><li>Write the inside as {m:z-(p+qi)}.</li><li>{m:z+1-2i=z-(-1+2i)}.</li></ol>
       <ul class="wrong">
         <li data-if="1-2i">That is the numbers copied with their signs from the equation. The start is the number being subtracted: {m:z+1-2i=z-(-1+2i)}.</li>
       </ul>
@@ -1695,7 +1698,7 @@
       <li><b>Perpendicular bisectors.</b> The points equally far from {m:a} and {m:b} make the perpendicular bisector of the segment. Squaring {m:abs(z-a)^2=abs(z-b)^2} gives {m:x^2+y^2} on both sides, which cancel, so what is left has no squares in it: a straight line.</li>
       <li><b>Real and imaginary parts.</b> {m:"Re"~z} is {m:x}, and {m:"Im"~z} is {m:y}. A fixed {m:x} is a vertical line and a fixed {m:y} is a horizontal line. For {m:"Re"~(z-a)=x-p}, only the real part of {m:a} matters, because the real part of a complex number does not depend on its imaginary part.</li>
       <li><b>Regions and the dashed convention.</b> Moving across a boundary changes which way an inequality goes, and nowhere else does it change, so each side of a boundary is wholly in or wholly out. One test point tells you which. A strict inequality leaves out the points where the two sides are equal, which are the boundary, so the boundary is dashed.</li>
-      <li><b>Nearest and farthest points.</b> The triangle inequality gives {m:abs(z)>=abs(a)-abs(z-a)=abs(a)-r} on the circle, with equality when {m:z} is on the line from the origin to {m:a}, between them. It also gives {m:abs(z)<=abs(a)+r}, with equality when {m:z} is on the far side. So these are the least and the greatest values.</li>
+      <li><b>Nearest and farthest points.</b> The triangle inequality says that one side of a triangle is never longer than the other two together: {m:abs(u+w)<=abs(u)+abs(w)} for any complex numbers {m:u} and {m:w}. With {m:u=z} and {m:w=a-z} it gives {m:abs(z)>=abs(a)-abs(z-a)=abs(a)-r} on the circle, with equality when {m:z} is on the line from the origin to {m:a}, between them. With {m:u=a} and {m:w=z-a} it gives {m:abs(z)<=abs(a)+r}, with equality when {m:z} is on the far side. So these are the least and the greatest values.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
