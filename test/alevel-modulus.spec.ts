@@ -209,6 +209,15 @@ const intCount = (pred: (n: number) => boolean) => Array.from({ length: 61 }, (_
 const words = (c: Check): Check => ({ ...c, same: (a, b) => (/^(none|no solutions?)$/.test(a) && /^(none|no solutions?)$/.test(b)) || c.same(a, b) });
 
 /** Several values listed together for one slip (each root alone) are treated as the same slip. */
+/** A list of exact values typed with e ("e or 1/e", "e or e^-1"): the solutions of |ln x| = 1 are found by scanning, and each typed value is read as a number. */
+const eValue = (typed: string): number => {
+  const expression = typed.replace(/\s+/g, '').replace(/e\^\(?(-?[\d.]+)\)?/g, 'Math.exp($1)').replace(/\be\b/g, 'Math.E');
+  if (!/^[-+*/().\dMathexpE]+$/.test(expression)) throw new Error(`cannot read "${typed}"`);
+  return new Function(`return (${expression});`)() as number;
+};
+const eValues = (typed: string): number[] => typed.split(/\bor\b|\band\b|,/).map(eValue).sort((a, b) => a - b);
+const sameEValues = (a: string, b: string) => eValues(a).length === eValues(b).length && eValues(a).every((v, i) => close(v, eValues(b)[i], 1e-5));
+const exactList = (find: string, exact: number[], slips: Slip[] = []): Check => ({ find, ref: 'e or 1/e', slips, truth: (t) => sameEValues(t, exact.join(' or ')), same: sameEValues });
 const oneOf = (group: string[], c: Check): Check => ({ ...c, same: (a, b) => (group.includes(a) && group.includes(b)) || c.same(a, b) });
 
 const CHECKS: Check[] = [
@@ -281,6 +290,8 @@ const CHECKS: Check[] = [
   set('Solve abs(x-2) < x. Type it', (x) => A(x - 2) < x, setString((x) => A(x - 2) < x), [{ value: 'x>2', says: /case 1 only/ }, { value: 'x>=1', says: /strict, so 1 is not included/ }]),
   // ----- exam style -----
   val('Solve abs(3x-4)=x+6', typedList(solve((x) => A(3 * x - 4) - (x + 6))), [{ value: String(case1((x) => 3 * x - 4, (x) => x + 6)[0]), says: /answer from the case 3x-4 >= 0/ }, { value: String(case1((x) => -(3 * x - 4), (x) => x + 6)[0]), says: /answer from the case 3x-4 < 0/ }]),
+  // the Extra exam question: |ln x| = 1, solved from the two cases ln x = 1 and ln x = -1, each value of x kept only if x > 0
+  exactList('Solve abs(ln x)=1', solve((x) => A(Math.log(x)) - 1, 0.01, 30), [{ value: 'e', says: /one of the two solutions/ }, { value: '1/e', says: /one of the two solutions/ }, { value: 'e or -e', says: /bars inside the logarithm/ }]),
   val('Solve abs(2x-3)=x^2-3x+1', typedList(solve((x) => A(2 * x - 3) - (x * x - 3 * x + 1))), [{ value: typedList([...solve((x) => 2 * x - 3 - (x * x - 3 * x + 1)), ...solve((x) => 3 - 2 * x - (x * x - 3 * x + 1))]), says: /did not check them/ }, { value: String(Math.max(...solve((x) => A(2 * x - 3) - (x * x - 3 * x + 1)))), says: /one of the two solutions/ }]),
   val('Find the area of triangle ABC', String(((): number => { const xs = solve((x) => A(x - 2) - 4); const corner = solve((x) => A(x - 2))[0]; return 0.5 * (xs[1] - xs[0]) * (4 - A(corner - 2)); })()), [{ value: String((6 - -2) * 4), says: /base times height/ }]),
   val('Find f^(-1)(5)', String(solve((x) => fExam(x) - 5).filter((x) => x >= 3)[0]), [{ value: String(fExam(5)), says: /That is f\(5\), not/ }, { value: String(solve((x) => A(x - 3) - 5).filter((x) => x >= 3)[0]), says: /left out the -2/ }]),
@@ -325,6 +336,8 @@ test('students\' usual typings go through the real answer checker', async () => 
   const q = (find: string) => { const f = qs.filter((x) => x.plain.includes(find)); expect(f.length, find).toBe(1); return f[0]; };
   const accept = (find: string, typings: string[]) => { const x = q(find); for (const t of typings) expect(matches(t, x.answers, x.mode), `"${t}" for ${find}`).toBe(true); };
   const reject = (find: string, typings: string[]) => { const x = q(find); for (const t of typings) expect(matches(t, x.answers, x.mode), `"${t}" for ${find}`).toBe(false); };
+  accept('Solve abs(ln x)=1', ['e or 1/e', '1/e or e', 'e, 1/e', '1/e, e', 'e and 1/e', '1/e and e', 'e, e^-1', 'e^-1, e', 'e and e^-1', 'e^-1 and e', 'e or e^(-1)']);
+  reject('Solve abs(ln x)=1', ['e', '1/e', 'e or -e', 'e, -e', '-e and e']);
   accept('Work out f(-2)', ['-13', '\u221213', '-13.0']);
   accept('Solve 2x-5 < 7', ['x<6', 'x < 6', 'x\u22646'.replace('\u2264', '<'), '6>x']);
   reject('Solve 2x-5 < 7', ['x>6', 'x<=6', 'x<1', '6']);
@@ -1137,7 +1150,7 @@ test('the page keeps to its scope: no radians, trigonometry, differentiation or 
   expect(SOURCE.slice(0, extraStart)).not.toMatch(/abs\([^)]*\^|f\(abs/);
   const qs = questions();
   const extraQs = qs.filter((q) => q.plain.startsWith('[Extra for AQA and OCR]'));
-  expect(extraQs.length).toBe(2);
+  expect(extraQs.length).toBe(3);
   for (const q of qs) if (/abs\([^)]*\^|f\(abs/.test(q.plain)) expect(q.plain.startsWith('[Extra for AQA and OCR]'), q.plain.slice(0, 50)).toBe(true);
   // nothing outside the Extra uses abs of a non-linear expression
   let outsideExtra = SOURCE.slice(0, extraStart) + SOURCE.slice(extraEnd);

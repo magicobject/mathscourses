@@ -134,7 +134,13 @@ const decode = (t: string) => t.replace(/&#(\d+);/g, (_, n) => String.fromCharCo
 // a "<" inside {m:...} is maths (a<=x), not a tag: protect it before the tags are removed
 const plain = (h: string) => decode(h.replace(/\{m:([^}]*)\}/g, (_, t: string) => t.replace(/</g, '&lt;')).replace(/<[^>]+>/g, '').replace(/\{m:/g, '').replace(/\}/g, '')).replace(/\s+/g, ' ').trim();
 
-const numbersIn = (t: string) => t.replace(/\band\b|\bor\b|[(),]/g, ' ').trim().split(/\s+/).filter(Boolean).map((p) => { const m = /^(-?[\d.]+)\/([\d.]+)$/.exec(p); return m ? Number(m[1]) / Number(m[2]) : Number(p); });
+/** A typed answer with logarithms ("3ln(4/3)", "6ln2-3ln3", "3(ln4-ln3)", "ln(4/3)3") as a number. */
+const logValue = (typed: string): number => {
+  const expression = typed.replace(/\s+/g, '').replace(/ln\(([^()]*)\)/g, 'Math.log($1)').replace(/ln(\d+)/g, 'Math.log($1)').replace(/(\d|\))(?=Math|\()/g, '$1*').replace(/\)(?=\d)/g, ')*');
+  if (!/^[-+*/().\dMathlog]+$/.test(expression)) throw new Error(`cannot read "${typed}"`);
+  return new Function(`return (${expression});`)() as number;
+};
+const numbersIn = (t: string) => /ln/.test(t) ? [logValue(t)] : t.replace(/\band\b|\bor\b|[(),]/g, ' ').trim().split(/\s+/).filter(Boolean).map((p) => { const m = /^(-?[\d.]+)\/([\d.]+)$/.exec(p); return m ? Number(m[1]) / Number(m[2]) : Number(p); });
 /** Whether two typed answers have the same value: a list ("2 or 3") or a number ("5/12"), to the tolerance given. */
 function sameValue(x: string, y: string, tol = 1e-9): boolean {
   const a = numbersIn(x).sort((p, q) => p - q);
@@ -244,6 +250,7 @@ const CHECKS: Check[] = [
   C('Write frac(3x-13, x^2-2x-3) in the form', '3x-13', 'x^2-2x-3', ['x+1', 'x-3'], { accept: PAIR(4, -1), reject: ['-1,4', '4,1', '4'], slips: [{ value: swap, says: /wrong way round.*A goes with \(x\+1\)/ }, { value: (c) => `${c[0]},${-c[1]}`, says: /Check the sign of B.*-4=B\*\(4\)/ }] }),
   E('Given that (x-3) is a factor of x^3-x^2-5x-3', ['frac(7x-5, x^3-x^2-5x-3)'], fx('frac(7x-5, x^3-x^2-5x-3)'), { accept: ['1/(x-3)-1/(x+1)+3/(x+1)^2', '3/(x+1)^2+1/(x-3)-1/(x+1)', '1/(x-3)-1/(x+1)+3/((x+1)^2)', '1/(x-3)-1/(x+1)+3/(x^2+2x+1)', '-1/(x+1)+1/(x-3)+3/(x+1)^2', '1/(x-3)-1/(x+1)+3/(x+1)\u00b2'], reject: ['1/(x-3)+1/(x+1)+3/(x+1)^2', '(7x-5)/((x-3)(x+1)^2)'], slips: [{ value: '1/(x-3)+1/(x+1)+3/(x+1)^2', says: /A\+B=0.*If A=1, then B is -1/ }] }),
   N('Find int(0, 3)', String((() => { const f = fx('frac(x^2+x-2, x+2)'); const n = 600; let s = f(0) + f(3); for (let i = 1; i < n; i += 1) s += f((3 * i) / n) * (i % 2 ? 4 : 2); return Math.round(((s * 3) / n / 3) * 1e6) / 1e6; })()), { shows: ['frac(x^2+x-2, x+2)'], accept: ['3/2', '1.5', '9/6'], reject: ['9/2', '3'], slips: [{ value: String(4.5), says: /left out the -x term/ }] }),
+  N('Find int(0, 1)', String((() => { const f = fx('frac(3, (x+1)(x+2))'); const n = 600; let s = f(0) + f(1); for (let i = 1; i < n; i += 1) s += f(i / n) * (i % 2 ? 4 : 2); return s / n / 3; })()), { shows: ['frac(3, (x+1)(x+2))'], accept: ['3ln(4/3)', 'ln(64/27)', 'ln(4/3)*3'], reject: ['3ln4-3ln3', '3(ln4-ln3)', '6ln2-3ln3', '3(2ln2-ln3)', 'ln(4/3)', '3ln(3/4)', '3ln3'], slips: [{ value: '3ln4-3ln3', says: /not a single logarithm/, equal: true }, { value: '3ln(3/4)', says: /Your answer is negative/ }, { value: 'ln(4/3)', says: /left out the factor 3/ }, { value: '3ln3', says: /added the two logarithms/ }] }),
   E('Write frac(2, x+1)-frac(3, x-2)', ['frac(2, x+1)-frac(3, x-2)'], fx('frac(2, x+1)-frac(3, x-2)'), { accept: ['(x+7)/((x+1)(2-x))', '(x+7)/((2-x)(x+1))', '(-x-7)/((x+1)(x-2))', '(-x-7)/((x-2)(x+1))', '(-x-7)/(x^2-x-2)', '-(x+7)/((x+1)(x-2))', '-(x+7)/(x^2-x-2)'], reject: ['(-x-1)/((x+1)(x-2))', '(x+7)/((x+1)(x-2))'], slips: [{ value: '(-x-1)/((x+1)(x-2))', says: /did not change the sign of the second part/, expect: fx('frac(2(x-2)-3x+3, (x+1)(x-2))') }] }),
 ];
 
