@@ -224,7 +224,7 @@
       <ol class="steps">
         <li>The denominator {m:x-2} is 0 when {m:x=2}. So the domain is {m:x != 2}.</li>
         <li>The numerator is 1, so the fraction is never 0. The output 0 is not in the range.</li>
-        <li>Every other output happens. For any number {m:k != 0}, the input {m:x=2+frac(1, k)} gives {m:f(x)=k}.</li>
+        <li>Every other output happens. To get the output k you need {m:frac(1, x-2)=k}. Turn both sides upside down: {m:x-2=frac(1, k)}, so {m:x=2+frac(1, k)}. This works for every number k except 0.</li>
         <li>The range is {m:f(x) != 0}.</li>
       </ol>
       <!-- The picture above the Key idea box (the graph of 1/(x - 2)) shows this function. -->
@@ -235,7 +235,7 @@
       <ol class="steps">
         <li>The number under the root must be at least 0: {m:x-1 >= 0}. So the domain is {m:x >= 1}.</li>
         <li>A square root is never negative, so every output is at least 0.</li>
-        <li>Every output {m:k >= 0} happens: the input {m:x=1+k^2} gives {m:f(x)=k}. The range is {m:f(x) >= 0}.</li>
+        <li>Every output {m:k >= 0} happens. To get the output k you need {m:sqrt(x-1)=k}. Square both sides: {m:x-1=k^2}, so {m:x=1+k^2}. This works for every {m:k >= 0}. The range is {m:f(x) >= 0}.</li>
       </ol>
       <figure class="figure-lg">{fig:functions-domain-sqrt}<figcaption>Look at the point {m:(1, 0)}, where the curve starts. There is no curve to the left of {m:x=1} and none below the x-axis.</figcaption></figure>
     </div>
@@ -476,7 +476,7 @@
   <div class="wrap narrow">
     <h2>4. Inverse functions</h2>
     <p>An {term:inverse-function|inverse function} undoes a function. If {m:f(2)=7} then {m:f^(-1)(7)=2}. The inverse is written {m:f^(-1)} and read &ldquo;f inverse&rdquo;. Putting an input through f and then through {m:f^(-1)} gives the input back: {m:f^(-1)(f(x))=x}. And in the other order, {m:f(f^(-1)(x))=x}.</p>
-    <p>Not every function can be undone. If two inputs give the same output, the inverse cannot tell which one to give back. Only a {term:one-to-one} function has an inverse. On a graph you can check this with the {term:horizontal-line-test|horizontal line test}.</p>
+    <p>Not every function can be undone. If two inputs give the same output, the inverse cannot tell which one to give back. Only a {term:one-to-one} function has an inverse. On a graph you can check this with the {term:horizontal-line-test|horizontal line test}. Imagine a horizontal line at every height. If any one of them meets the graph at two or more points, two inputs share that output. Then the function is many-to-one and has no inverse. If every horizontal line meets the graph at most once, the function is one-to-one.</p>
     <figure class="figure-lg">{fig:functions-not-one-one}<figcaption>Look at the dashed line {m:y=4}. It meets the curve at {m:(-2, 4)} and {m:(2, 4)}. The output 4 comes from two inputs, so {m:x^2} for all real x is many-to-one and has no inverse.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> to find {m:f^(-1)(x)}, swap the roles of input and output. The domain and the range swap too.</p>
@@ -505,7 +505,7 @@
         <li>Write {m:y=frac(x+1, x-2)}. Multiply by {m:x-2}: {m:y(x-2)=x+1}. Expand: {m:xy-2y=x+1}.</li>
         <li>Collect the x terms on one side: {m:xy-x=2y+1}. Factorise: {m:x(y-1)=2y+1}.</li>
         <li>So {m:x=frac(2y+1, y-1)}, and {m:f^(-1)(x)=frac(2x+1, x-1)}.</li>
-        <li>The domain of {m:f^(-1)} is the range of f. Write {m:f(x)=1+frac(3, x-2)}, which never equals 1. So the domain of {m:f^(-1)} is {m:x != 1}, which matches the denominator of {m:f^(-1)(x)}.</li>
+        <li>The domain of {m:f^(-1)} is the range of f. To find the range of f, write the numerator {m:x+1} as {m:(x-2)+3}. Then {m:f(x)=frac(x-2, x-2)+frac(3, x-2)=1+frac(3, x-2)}. The fraction {m:frac(3, x-2)} is never 0, so {m:f(x)} never equals 1. It takes every other value. So the domain of {m:f^(-1)} is {m:x != 1}, which matches the denominator of {m:f^(-1)(x)}.</li>
       </ol>
       <!-- No figure: this example is about the algebra. -->
     </div>
@@ -606,7 +606,8 @@
   <div class="wrap narrow">
     <h2>5. The graph of an inverse function</h2>
     <p>If f sends a to b, then {m:f^(-1)} sends b back to a. So when the point {m:(a, b)} is on the graph of {m:y=f(x)}, the point {m:(b, a)} is on the graph of {m:y=f^(-1)(x)}. The coordinates swap places.</p>
-    <p>Swapping x and y is a reflection in the line {m:y=x}. So the graph of {m:f^(-1)} is the graph of f reflected in the line {m:y=x}. To see the mirror properly, draw both axes with the same scale.</p>
+    <p>Swapping x and y is a reflection in the line {m:y=x}. Here is why. The line {m:y=x} is every point whose two coordinates are equal. With the same scale on both axes, it makes an angle of {m:45deg} with each axis. Fold the picture along that line, and the positive x-axis lands on the positive y-axis, and the positive y-axis on the positive x-axis. So a point a across and b up lands on the point b across and a up: {m:(a, b)} lands on {m:(b, a)}. Check with the points {m:(0, -1)} and {m:(-1, 0)} in the picture below. The point halfway between them is {m:(-0.5, -0.5)}, which has equal coordinates, so it is on the mirror line.</p>
+    <p>So the graph of {m:f^(-1)} is the graph of f reflected in the line {m:y=x}. To see the mirror properly, draw both axes with the same scale.</p>
     <figure class="figure-lg">{fig:functions-inverse-line}<figcaption>Look at the points {m:(0, -1)} and {m:(-1, 0)}. They are mirror images in the dotted line {m:y=x}. The point {m:(1, 1)} is on the dotted line, so it does not move.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the graph of {m:y=f^(-1)(x)} is the reflection of the graph of {m:y=f(x)} in the line {m:y=x}. The point {m:(a, b)} goes to {m:(b, a)}.</p>
@@ -1099,7 +1100,7 @@
       </div>
     </div>
     <div class="q" data-answers="x&lt;=1 or x&gt;=5;x&gt;=5 or x&lt;=1" data-mode="exact" data-marks="4">
-      <p class="qtext">[4 marks] The function f is given by {m:f(x)=sqrt((x-1)(x-5))}. Find the largest possible domain of f. Type it like 2&lt;=x&lt;=8, or like x&lt;=2 or x&gt;=8.</p>
+      <p class="qtext">[4 marks] The function f is given by {m:f(x)=sqrt((x-1)(x-5))}. Find the largest possible domain of f. Type it like 2&lt;=x&lt;=8, or like x&lt;=2 or x&gt;=8. This question also needs a quadratic inequality, from the Year 1 topic Inequalities.</p>
       <ol class="ladder"><li>The number under the root must be at least 0. Solve {m:(x-1)(x-5) >= 0}.</li><li>Sketch the curve {m:y=(x-1)(x-5)}. Where is it on or above the x-axis?</li></ol>
       <ul class="wrong">
         <li data-if="1&lt;=x&lt;=5">That is where {m:(x-1)(x-5)} is negative or 0, between the roots. The curve is a U-shape, so it is at least 0 outside the roots.</li>
@@ -1109,7 +1110,7 @@
         <p>The curve {m:y=(x-1)(x-5)} is a U-shape that crosses the x-axis at 1 and 5. It is at least 0 for {m:x <= 1} and for {m:x >= 5}. So the domain is {m:x <= 1} or {m:x >= 5}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:(x-1)(x-5) >= 0}</li>
-          <li><b>A1</b> for the critical values 1 and 5</li>
+          <li><b>A1</b> for the values 1 and 5, where {m:(x-1)(x-5)=0}</li>
           <li><b>M1</b> for choosing the outside regions</li>
           <li><b>A1</b> for {m:x <= 1} or {m:x >= 5}</li>
         </ul>
@@ -1126,7 +1127,7 @@
       <li><b>The domain and range come from the rule.</b> The formula decides which inputs break it: dividing by 0, the root of a negative number, the logarithm of a number that is not positive. The range is whatever the rule gives for the allowed inputs, so changing the domain can change the range.</li>
       <li><b>The order in {m:fg(x)} is the order of the brackets.</b> {m:f(g(x))} has g inside, and you work from the inside out. That is why the function next to x goes first.</li>
       <li><b>An inverse needs a one-to-one function.</b> To undo f you must be able to read the input back from the output. If two inputs gave the same output, you could not. A restricted domain removes the repeats.</li>
-      <li><b>The graph of an inverse is a reflection in {m:y=x}.</b> The point {m:(a, b)} is on the graph of f when {m:f(a)=b}. That is the same as {m:f^(-1)(b)=a}, so {m:(b, a)} is on the graph of {m:f^(-1)}. Swapping the two coordinates of every point is a reflection in the line {m:y=x}.</li>
+      <li><b>The graph of an inverse is a reflection in {m:y=x}.</b> The point {m:(a, b)} is on the graph of f when {m:f(a)=b}. That is the same as {m:f^(-1)(b)=a}, so {m:(b, a)} is on the graph of {m:f^(-1)}. Swapping the two coordinates of every point is a reflection in the line {m:y=x}: folding along that line lays each axis on the other, as lesson 5 shows.</li>
       <li><b>A strictly increasing function meets its inverse only on y = x.</b> Suppose {m:f(x)=f^(-1)(x)=y}. Then {m:f(x)=y} and {m:f(y)=x}. If {m:x < y}, an increasing f gives {m:f(x) < f(y)}, which says {m:y < x}. That is impossible. The case {m:x > y} fails the same way. So {m:x=y}.</li>
       <li><b>A model is a function chosen for a purpose.</b> Its domain is chosen from the situation, its range is what it can predict, and its limits show where it stops being believable. Refining a model changes the function, not the situation.</li>
     </ul>

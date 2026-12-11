@@ -216,13 +216,13 @@ export const FIGURES = {
   // ---- 4. y = 2 x 3^x after taking logs of y only: a straight line ----
   'exp-modelling-semilog': () => {
     const id = 'exp-modelling-semilog';
-    const k = Math.log10(2);
+    const logA = Math.log10(2);
     const b = Math.log10(3);
     const p = sketch(id, { xmin: -1.4, xmax: 4.6, ymin: -0.2, ymax: 2.6, keys: 1, height: 560, right: 48, xlabel: 'x', ylabel: 'log y' });
     key(p, [['curve', 'log y = 0.477x + 0.301']]);
-    draw(p, id, [{ cls: 'curve', fn: (x) => b * x + k, from: 0 }], [
-      onAxis(k, '(0, 0.301)'),
-      { x: 2, y: 2 * b + k, on: 0, label: '(2, 1.255)', dx: 18, dy: 40 },
+    draw(p, id, [{ cls: 'curve', fn: (x) => b * x + logA, from: 0 }], [
+      onAxis(logA, '(0, 0.301)'),
+      { x: 2, y: 2 * b + logA, on: 0, label: '(2, 1.255)', dx: 18, dy: 40 },
     ]);
     return finish(p, {
       id,
@@ -252,7 +252,7 @@ export const FIGURES = {
     const id = 'exp-modelling-q-semilog';
     const p = sketch(id, { xmin: -1.6, xmax: 5.4, ymin: -0.3, ymax: 3.6, keys: 1, height: 520, width: 470, right: 48, xlabel: 'x', ylabel: 'log y' });
     key(p, [['curve', 'log y against x']]);
-    // The line is log y = 0.4x + 1.2 (the page asks for b and k); it passes through the two marked points.
+    // The line is log y = 0.4x + 1.2 (the page asks for b and A); it passes through the two marked points.
     draw(p, id, [{ cls: 'curve', fn: (x) => 0.4 * x + 1.2, from: 0 }], [
       onAxis(1.2, '(0, 1.2)'),
       { x: 4, y: 2.8, on: 0, label: '(4, 2.8)', dx: 18, dy: 40 },
@@ -260,7 +260,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A straight line of log y against x through (0, 1.2) and (4, 2.8)',
-      desc: 'A solid straight line that rises from left to right. It passes through two marked points: (0, 1.2) on the vertical axis and (4, 2.8). The numbers b and k in the model are not given.',
+      desc: 'A solid straight line that rises from left to right. It passes through two marked points: (0, 1.2) on the vertical axis and (4, 2.8). The numbers b and A in the model are not given.',
     });
   },
 

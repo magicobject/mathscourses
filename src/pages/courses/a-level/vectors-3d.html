@@ -225,18 +225,18 @@
       <!-- No figure: this is arithmetic on the parts. -->
     </div>
     <div class="key">
-      <p><b>Key idea:</b> two non-zero vectors are {term:parallel-vectors|parallel} when one is a scalar multiple of the other: {m:b=k a} for some number k that is not 0.</p>
+      <p><b>Key idea:</b> two non-zero vectors are {term:parallel-vectors|parallel} when one is a scalar multiple of the other: {m:b=s a} for some number s that is not 0. The letter is s, not k, because <b>k</b> is the unit vector up the z-axis.</p>
       <ul class="tick">
-        <li>Every part of <b>a</b> is multiplied by the same k. So the three parts of <b>b</b> are in the same ratio as the three parts of <b>a</b>.</li>
-        <li>If k is negative, the vectors point in opposite directions.</li>
-        <li>If a part of <b>a</b> is 0, the matching part of <b>b</b> must be 0 as well, because {m:k*0=0}.</li>
+        <li>Every part of <b>a</b> is multiplied by the same s. So the three parts of <b>b</b> are in the same ratio as the three parts of <b>a</b>.</li>
+        <li>If s is negative, the vectors point in opposite directions.</li>
+        <li>If a part of <b>a</b> is 0, the matching part of <b>b</b> must be 0 as well, because {m:s*0=0}.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: are they parallel?</h3>
       <p>Show that {m:col(2, -4, 6)} and {m:col(-3, 6, -9)} are parallel.</p>
       <ol class="steps">
-        <li>Look for k with {m:-3=2k}. This gives {m:k=-frac(3, 2)}.</li>
+        <li>Look for s with {m:-3=2s}. This gives {m:s=-frac(3, 2)}.</li>
         <li>Check the other two parts: {m:-4*(-frac(3, 2))=6} and {m:6*(-frac(3, 2))=-9}. Both match.</li>
         <li>So {m:col(-3, 6, -9)} = {m:-frac(3, 2)} times {m:col(2, -4, 6)}. The vectors are parallel, pointing opposite ways.</li>
       </ol>
@@ -308,7 +308,7 @@
       <ul class="options">
         <li data-correct>(&minus;1, 2, &minus;3)</li>
         <li data-why="The first two parts are half of 2 and &minus;4, but 6 would need to become 3. A multiple changes every part by the same factor.">(1, &minus;2, 4)</li>
-        <li data-why="This reverses the signs of the first two parts but not the third. A multiple of the first vector would have to reverse all three, with k = &minus;1 giving (&minus;2, 4, &minus;6).">(&minus;2, 4, 6)</li>
+        <li data-why="This reverses the signs of the first two parts but not the third. A multiple of the first vector would have to reverse all three: multiplying by &minus;1 gives (&minus;2, 4, &minus;6).">(&minus;2, 4, 6)</li>
       </ul>
       <ol class="ladder"><li>Find the number that turns 2 into the first part of an option.</li><li>Check that the same number works on the other two parts.</li></ol>
       <div class="solution"><p>{m:col(-1, 2, -3)} = {m:-frac(1, 2)} times {m:col(2, -4, 6)}: {m:2*(-frac(1, 2))=-1}, {m:-4*(-frac(1, 2))=2} and {m:6*(-frac(1, 2))=-3}. The other two options do not scale all three parts by the same number.</p></div>
@@ -322,12 +322,12 @@
       <div class="solution"><p>{m:6=3*2} and {m:-3=3*(-1)}, so the scale factor is 3. Then {m:p=3*4=12}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">The vector {m:col(2, 0, -4)} is parallel to {m:col(-3, 0, k)}. Find k.</p>
+      <p class="qtext">The vector {m:col(2, 0, -4)} is parallel to {m:col(-3, 0, t)}. Find t.</p>
       <ol class="ladder"><li>Find the scale factor from the first parts. Is it positive or negative?</li><li>Use the same factor on the third parts.</li></ol>
       <ul class="wrong">
         <li data-if="-6">The scale factor from 2 to {m:-3} is negative, {m:-frac(3, 2)}. Multiplying {m:-4} by it gives a positive number.</li>
       </ul>
-      <div class="solution"><p>The scale factor is {m:frac(-3, 2)=-1.5}. The y parts are both 0, which fits. Then {m:k=-4*(-1.5)=6}.</p></div>
+      <div class="solution"><p>The scale factor is {m:frac(-3, 2)=-1.5}. The y parts are both 0, which fits. Then {m:t=-4*(-1.5)=6}.</p></div>
     </div>
   </div>
 </section>
@@ -425,8 +425,10 @@
       <p>Find the angle between {m:-i+2j+2k} and the positive x-axis, to 1 decimal place.</p>
       <ol class="steps">
         <li>The magnitude is {m:sqrt(1+4+4)=3}.</li>
-        <li>The x part is {m:-1}, so {m:cos(alpha)=frac(-1, 3)}. A negative cosine means an angle bigger than {m:90deg}.</li>
-        <li>{m:alpha=cos^(-1)(-frac(1, 3))=109.5deg}.</li>
+        <li>The x part is {m:-1}, so {m:cos(alpha)=frac(-1, 3)}. A negative cosine means an angle bigger than {m:90deg}. Here is why.</li>
+        <li>The foot of the perpendicular is on the negative x-axis, 1 unit from O. The right-angled triangle has sides 1 and 3, and it gives the angle with the negative x-axis: {m:cos^(-1)(frac(1, 3))=70.5deg}.</li>
+        <li>The positive and negative x-axis make a straight line, so the angle with the positive x-axis is {m:180deg-70.5deg=109.5deg}.</li>
+        <li>Your calculator does this in one step: {m:alpha=cos^(-1)(-frac(1, 3))=109.5deg}.</li>
       </ol>
       <!-- No figure: it is the same triangle idea. The vector points back from the y-z plane, so the angle with the x-axis is more than 90 degrees. -->
     </div>
@@ -682,10 +684,10 @@
     <p>Points are {term:collinear} when they lie on one straight line. To show it, find two vectors between the points and show that they are parallel. The vectors must also share a point, because two parallel lines in different places do not make the points collinear.</p>
     <figure class="figure-lg">{fig:vectors-3d-collinear}<figcaption>Look at the three points on one line. The arrow AB goes from A at {m:(3, 0, 0)} to B at {m:(2, 2, 1)}. The arrow BC goes from B to C at {m:(0, 6, 3)}. It points the same way as AB and is twice as long.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> three distinct points A, B and C are collinear when {m:vec(AC)=k vec(AB)} for some number k.</p>
+      <p><b>Key idea:</b> three distinct points A, B and C are collinear when {m:vec(AC)=s vec(AB)} for some number s.</p>
       <ul class="tick">
         <li>The two vectors are parallel and both start at A, so they lie on the same line.</li>
-        <li>If k is between 0 and 1, then C is between A and B. If k is more than 1, then C is beyond B. If k is negative, then C is on the other side of A.</li>
+        <li>If s is between 0 and 1, then C is between A and B. If s is more than 1, then C is beyond B. If s is negative, then C is on the other side of A.</li>
         <li>To find a ratio of lengths such as AB : BC, write one vector as a multiple of the other and read off the number.</li>
         <li>A four-sided shape ABCD, with the corners in that order, is a parallelogram when A, B and C are not on one line and {m:vec(AB)=vec(DC)}. Then {m:d=a+c-b}.</li>
       </ul>
@@ -749,13 +751,13 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: collinear points and parallelograms</h2>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">A is {m:(1, 2, 3)}, B is {m:(3, 5, 4)} and C is {m:(7, 11, 6)}. These points are collinear, and {m:vec(AC)=k vec(AB)}. Find k.</p>
+      <p class="qtext">A is {m:(1, 2, 3)}, B is {m:(3, 5, 4)} and C is {m:(7, 11, 6)}. These points are collinear, and {m:vec(AC)=s vec(AB)}. Find s.</p>
       <ol class="ladder"><li>Find {m:vec(AB)} and {m:vec(AC)}.</li><li>Divide a part of {m:vec(AC)} by the matching part of {m:vec(AB)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/3;0.333">That is the number the other way round, {m:vec(AB)=k vec(AC)}. The question asks for {m:vec(AC)=k vec(AB)}.</li>
+        <li data-if="1/3;0.333">That is the number the other way round, {m:vec(AB)=s vec(AC)}. The question asks for {m:vec(AC)=s vec(AB)}.</li>
         <li data-if="6">6 is a part of {m:vec(AC)}, not the scale factor. Divide it by the matching part of {m:vec(AB)}, which is 2.</li>
       </ul>
-      <div class="solution"><p>{m:vec(AB)=col(2, 3, 1)} and {m:vec(AC)=col(6, 9, 3)}. Each part of {m:vec(AC)} is 3 times the matching part of {m:vec(AB)}, so {m:k=3}.</p></div>
+      <div class="solution"><p>{m:vec(AB)=col(2, 3, 1)} and {m:vec(AC)=col(6, 9, 3)}. Each part of {m:vec(AC)} is 3 times the matching part of {m:vec(AB)}, so {m:s=3}.</p></div>
     </div>
     <div class="q" data-answers="1:2" data-mode="exact">
       <p class="qtext">The points A {m:(1, 2, 3)}, B {m:(3, 5, 4)} and C {m:(7, 11, 6)} are collinear. Find the ratio AB : BC in its simplest form. Type it like 3:5.</p>
@@ -963,13 +965,13 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="2 or -6" data-mode="exact">
-      <p class="qtext">A is {m:(1, -2, 3)} and B is {m:(4, k, 15)}. The distance AB is 13. Find the two possible values of k. Type them like 3 or -5.</p>
-      <ol class="ladder"><li>Write {m:AB^2} using the three differences.</li><li>Solve for the square of the k difference, then take both roots.</li></ol>
+      <p class="qtext">A is {m:(1, -2, 3)} and B is {m:(4, t, 15)}. The distance AB is 13. Find the two possible values of t. Type them like 3 or -5.</p>
+      <ol class="ladder"><li>Write {m:AB^2} using the three differences.</li><li>Solve for the square of the y difference, then take both roots.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is one of two values. {m:(k+2)^2=16} gives {m:k+2=4} or {m:k+2=-4}.</li>
-        <li data-if="-6">That is one of two values. {m:(k+2)^2=16} gives {m:k+2=4} or {m:k+2=-4}.</li>
+        <li data-if="2">That is one of two values. {m:(t+2)^2=16} gives {m:t+2=4} or {m:t+2=-4}.</li>
+        <li data-if="-6">That is one of two values. {m:(t+2)^2=16} gives {m:t+2=4} or {m:t+2=-4}.</li>
       </ul>
-      <div class="solution"><p>The differences are 3, {m:k+2} and 12. {m:9+(k+2)^2+144=169}, so {m:(k+2)^2=16}. Then {m:k+2=4} or {m:k+2=-4}, so {m:k=2} or {m:k=-6}.</p></div>
+      <div class="solution"><p>The differences are 3, {m:t+2} and 12. {m:9+(t+2)^2+144=169}, so {m:(t+2)^2=16}. Then {m:t+2=4} or {m:t+2=-4}, so {m:t=2} or {m:t=-6}.</p></div>
     </div>
     <div class="q" data-answers="6,-9,18;6i-9j+18k" data-mode="exact">
       <p class="qtext">Find the vector of magnitude 21 in the same direction as {m:col(2, -3, 6)}. Type it like (3, -2, 1).</p>
@@ -1069,12 +1071,12 @@
       <div class="solution"><p>The magnitude is {m:sqrt(4+1+4)=3}. The unit vector is {m:col(frac(-2, 3), frac(1, 3), frac(-2, 3))}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">The points A {m:(1, 2, 3)}, B {m:(3, 5, 4)} and C {m:(5, k, 5)} are collinear. Find k.</p>
+      <p class="qtext">The points A {m:(1, 2, 3)}, B {m:(3, 5, 4)} and C {m:(5, t, 5)} are collinear. Find t.</p>
       <ol class="ladder"><li>Find {m:vec(AB)} and {m:vec(AC)}.</li><li>Find the multiple from a part that has no unknown.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is the y part of {m:vec(AC)}, which is {m:k-2}. Add the 2 back to find k.</li>
+        <li data-if="6">That is the y part of {m:vec(AC)}, which is {m:t-2}. Add the 2 back to find t.</li>
       </ul>
-      <div class="solution"><p>{m:vec(AB)=col(2, 3, 1)} and {m:vec(AC)=col(4, k-2, 2)}. The multiple is 2, so {m:k-2=6} and {m:k=8}.</p></div>
+      <div class="solution"><p>{m:vec(AB)=col(2, 3, 1)} and {m:vec(AC)=col(4, t-2, 2)}. The multiple is 2, so {m:t-2=6} and {m:t=8}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A is the point (1, 2, 3) and B is the point (4, 0, 5). Which is the vector {m:vec(AB)}?</p>
@@ -1128,7 +1130,7 @@
       </div>
     </div>
     <div class="q" data-answers="21.8" data-mode="value" data-marks="4">
-      <p class="qtext">[4 marks] OABCDEFG is a cuboid with {m:vec(OA)=4i}, {m:vec(OC)=3j} and {m:vec(OD)=2k}. The corner F is opposite O. Find the angle between the diagonal OF and the base OABC, to 1 decimal place. <span class="uses"><b>Also uses:</b> <a href="trig-triangles.html">Trigonometry in triangles</a>.</span></p>
+      <p class="qtext">[4 marks] OABCDEFG is a cuboid with {m:vec(OA)=4i}, {m:vec(OC)=3j} and {m:vec(OD)=2k}. The corner F is opposite O. Find the angle between the diagonal OF and the base OABC, to 1 decimal place. The angle between a line and a flat face is the angle between the line and the line directly below it in the face. Here that is the angle FOB, because B is directly below F. <span class="uses"><b>Also uses:</b> <a href="trig-triangles.html">Trigonometry in triangles</a>.</span></p>
       <ol class="ladder"><li>Find the diagonal OB across the base. It is the shadow of OF on the base.</li><li>Use a right-angled triangle with OB along the base and the height of the cuboid.</li></ol>
       <ul class="wrong">
         <li data-if="68.2">You used the ratio the wrong way round. The height is the side opposite the angle, and OB is the side next to it.</li>

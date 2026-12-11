@@ -503,7 +503,9 @@ test('lesson 2: the asymptotes, the ranges and the periods of sec, cosec and cot
   expect(text).toContain('y=sec(x) has asymptotes at x=90deg+180deg*n, where n is any whole number. It repeats every 360\u00b0. Wherever it exists, sec(x)>=1 or sec(x)<=-1.');
   expect(text).toContain('y=cosec(x) has asymptotes at every multiple of 180\u00b0. It repeats every 360\u00b0. Wherever it exists, cosec(x)>=1 or cosec(x)<=-1.');
   expect(text).toContain('y=cot(x) has asymptotes at every multiple of 180\u00b0. It repeats every 180\u00b0. It takes every value, and it crosses the x-axis at x=90deg+180deg*n.');
-  expect(text).toContain('abs(cos(x))<=1, so where cos(x) != 0 the reciprocal satisfies abs(sec(x))>=1.');
+  expect(text).toContain('Why the gap: cos(x) is never more than 1 and never less than -1. Dividing 1 by a number between 0 and 1 gives a number that is 1 or more: frac(1, 0.5)=2. Dividing 1 by a number between -1 and 0 gives a number that is -1 or less: frac(1, -0.5)=-2. So sec(x)>=1 or sec(x)<=-1.');
+  expect(1 / 0.5).toBe(2);
+  expect(1 / -0.5).toBe(-2);
 });
 
 test('lesson 3: the two identities hold where the page says, fail to exist where it says, and the worked values are right', () => {
@@ -687,7 +689,11 @@ test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites
   expect(text).toContain('sin(sin^(-1)(x))=x and cos(cos^(-1)(x))=x, for -1<=x<=1. tan(tan^(-1)(x))=x for every x.');
   expect(text).toContain('sin^(-1)(sin(x))=x only for -90deg<=x<=90deg. cos^(-1)(cos(x))=x only for 0deg<=x<=180deg. tan^(-1)(tan(x))=x only for -90deg<x<90deg.');
   expect(text).toContain('For -1<=x<=1, both of them equal sqrt(1-x^2)');
-  expect(text).toContain('The pictures of sin^(-1)(x) and cos^(-1)(x) use radians on both axes, with the same scale each way, so the reflection in y=x is exact. The picture of tan^(-1)(x) is stretched upwards so that you can see the two asymptotes.');
+  expect(text).toContain('A mirror in the line y=x only works when both axes have the same scale. With angles in degrees that is not possible.');
+  expect(text).toContain('So the pictures of sin^(-1)(x) and cos^(-1)(x) measure angles in');
+  expect(text).toContain('A half turn, 180\u00b0, is pi radians, which is about 3.14. So 90\u00b0 is frac(pi, 2) radians, about 1.57.');
+  expect([Math.PI.toFixed(2), (Math.PI / 2).toFixed(2)]).toEqual(['3.14', '1.57']);
+  expect(text).toContain('The picture of tan^(-1)(x) is not a reflection, so it is drawn in degrees, stretched upwards so that you can see the two asymptotes.');
   expect(text).not.toContain('how an exam draws');
   expect(text).toContain('is frac(1, 1+x^2), with the angle measured in radians.');
   expect(text).toContain('Why sine, cosine and tangent need a restricted domain.');
@@ -869,10 +875,11 @@ const STATED: Record<string, Stated> = {
     segs: { diag: { a: [-1.5, -1.5], b: [3.5, 3.5] } }, equal: true,
   },
   [`${ID}-arctan`]: {
-    curves: [{ cls: 'curve', f: Math.atan, from: -7, to: 7 }],
-    points: { t1: [1, Math.PI / 4], t2: [-1, -Math.PI / 4] }, on: { t1: [0], t2: [0] },
-    labels: { t1: `(1, ${PI}/4)`, t2: `(-1, -${PI}/4)`, k1: `y = ${PI}/2`, k2: `y = -${PI}/2` }, desc: { t1: `(1, ${PI}/4)`, t2: `(-1, -${PI}/4)` },
-    hlines: { k1: Math.PI / 2, k2: -Math.PI / 2 },
+    // drawn in degrees: the angle on the y-axis is atan(x) in degrees
+    curves: [{ cls: 'curve', f: atanD, from: -7, to: 7 }],
+    points: { t1: [1, 45], t2: [-1, -45] }, on: { t1: [0], t2: [0] },
+    labels: { t1: '(1, 45\u00b0)', t2: '(-1, -45\u00b0)', k1: 'y = 90\u00b0', k2: 'y = -90\u00b0' }, desc: { t1: '(1, 45\u00b0)', t2: '(-1, -45\u00b0)' },
+    hlines: { k1: 90, k2: -90 },
   },
   [`${ID}-q-sec-line`]: {
     curves: [{ cls: 'curve', f: SECF, from: 0, to: 360 }], points: {}, on: {}, labels: { k: 'y = -3' }, desc: {}, hlines: { k: -3 }, pole: [90, 270],
@@ -1291,7 +1298,7 @@ test('the formulae are marked Learn, and the page says what the marker means', (
 });
 
 test('the first Key box names the radian bridge and the lessons never use the words "just", "simply", "obviously" or "easy"', () => {
-  expect(SOURCE).toContain('The graphs of the inverse functions in lesson 6 use radians on their axes');
+  expect(SOURCE).toContain('Two graphs in lesson 6 use radians on their axes, and lesson 6 explains the little you need');
   const text = plain(SOURCE.replace(/<!--[\s\S]*?-->/g, ' '));
   expect(text.match(/\b(just|simply|obviously|clearly|easy|easily|csc)\b/i)?.[0]).toBeUndefined();
   expect(SOURCE).not.toMatch(/data-say|Listen|<iframe/);
