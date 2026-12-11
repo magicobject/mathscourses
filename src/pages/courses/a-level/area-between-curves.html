@@ -16,8 +16,8 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Area between curves and integration as a limit</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="definite-integrals.html">Definite integrals and area</a>: integrating powers of x, putting in the limits as upper minus lower, and the area between a line and a curve. Every integral on this page is done by multiplying out any brackets and using the power rule, including roots written as powers. You also solve a quadratic or a simple cubic to find where two curves meet. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Four reminders.</b> A formula marked <b>[Learn]</b> is not given to you in the exam, so you must remember it. The rule for the area between two curves is marked <b>[Learn]</b>: treat it as a rule to remember, and not one to look up. It is the area under a curve with one more step. Most answers on this page are exact fractions, so type them like 7/2. The calculator on this page starts in degrees, and you do not need it for these questions. A strip is a thin rectangle. {m:delta x} is read as &ldquo;delta x&rdquo;: a small step along the x-axis.</p></div>
+    <div class="key"><p>This page builds on <a href="definite-integrals.html">Definite integrals and area</a>: integrating powers of x, putting in the upper limit, then the lower limit, and subtracting, and the area between a line and a curve. Every integral on this page is done by multiplying out any brackets and using the power rule, including roots written as powers. You also solve a quadratic or a simple cubic to find where two curves meet. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Four reminders.</b> A formula marked <b>[Learn]</b> is not given to you in the exam, so you must remember it. The rule for the area between two curves is marked <b>[Learn]</b>: treat it as a rule to remember, and not one to look up. It is the area under a curve with one more step. Most answers on this page are exact fractions, so type them like 7/2. The calculator on this page starts in degrees, and you do not need it for these questions. A strip is a thin rectangle. {m:delta x} is read as &ldquo;delta x&rdquo;: a small step along the x-axis. It is the same thing as the small width h in Definite integrals and area. It is written {m:delta x} here because it turns into the dx of the integral.</p></div>
   </div>
 </section>
 
@@ -83,9 +83,9 @@
       <p><b>Key idea:</b> integration as the limit of a sum.</p>
       <ul class="tick">
         <li>Take a function f that is continuous, with {m:f(x)>=0} for every x from a to b. Cut the interval into n strips of equal width {m:delta x=frac(b-a, n)}. A strip at x has area about {m:f(x) delta x}.</li>
-        <li>The total of the strips tends to the area as {m:delta x} tends to 0. In symbols: {md:A=lim(delta x -> 0) sum(x=a, b) f(x) delta x=int(a, b) f(x) dx}</li>
+        <li>The total of the strips tends to the area as {m:delta x} tends to 0. The sign &Sigma; is the Greek capital letter S, called sigma. It means &ldquo;add up all of these&rdquo;. Here it means: add up {m:f(x) delta x}, one term for each strip between {m:x=a} and {m:x=b}. In symbols: {md:A=lim(delta x -> 0) sum(x=a, b) f(x) delta x=int(a, b) f(x) dx}</li>
         <li>The integral sign is a stretched S, for &ldquo;sum&rdquo;. The dx is what {m:delta x} becomes when the strips are infinitely thin.</li>
-        <li>If f is rising on the whole interval, the left edges give the lower sum and the right edges give the upper sum. If f is falling on the whole interval, it is the other way round. In either case, with equal strips, the two sums differ by {m:abs(f(b)-f(a)) delta x}.</li>
+        <li>If f is rising on the whole interval, the left edges give the lower sum and the right edges give the upper sum. If f is falling on the whole interval, it is the other way round. In either case, with equal strips, the two sums differ by the difference between the two end heights, larger minus smaller, times {m:delta x}. This is written {m:abs(f(b)-f(a)) delta x}: the bars mean the size of the number, without a minus sign.</li>
       </ul>
     </div>
     <p>For a curve that only rises, or only falls, the gap between the two sums depends only on the heights at the two ends and on the width of a strip. Halve the width and you halve the gap. The sums squeeze the area between them.</p>
@@ -98,7 +98,7 @@
         <li>The curve rises, so the left edges give the lower sum. The heights are {m:0^2=0}, {m:0.5^2=0.25}, {m:1^2=1} and {m:1.5^2=2.25}. The lower sum is {m:0.5*(0+0.25+1+2.25)=1.75}.</li>
         <li>The right edges give the upper sum. The heights are 0.25, 1, 2.25 and {m:2^2=4}. The upper sum is {m:0.5*(0.25+1+2.25+4)=3.75}.</li>
         <li>The exact area is {m:int(0, 2) x^2 dx=frac(8, 3)}, which is 2.67 to 3 significant figures. So {m:1.75<2.67<3.75}, as it must be.</li>
-        <li>Check: upper minus lower is {m:3.75-1.75=2}. The rule gives {m:(2^2-0^2)*0.5=2}.</li>
+        <li>Check: the two lists of heights are 0, 0.25, 1, 2.25 and 0.25, 1, 2.25, 4. They share 0.25, 1 and 2.25. Only the 0 and the 4 are different. So the upper sum minus the lower sum is {m:0.5*(4-0)=2}, and {m:3.75-1.75=2}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -106,11 +106,11 @@
       <p>Find the lower sum and the upper sum for the area under {m:y=x} from {m:x=0} to {m:x=2}, with n equal strips. Then find what each sum tends to as n gets very large.</p>
       <figure class="figure-lg">{fig:area-between-curves-strips-line}<figcaption>Four strips under the line {m:y=x}. The shaded strips give the lower sum, 1.5. Each upper strip is a lower strip with a hatched 0.5 by 0.5 square on top. The four squares add 1, so the upper sum is 2.5.</figcaption></figure>
       <ol class="steps">
-        <li>The width is {m:delta x=frac(2, n)}. The strip edges are at {m:x=frac(2r, n)}, for {m:r=0, 1, 2, "...", n}.</li>
-        <li>The line rises, so the right edges, at {m:x=frac(2r, n)} for {m:r=1} to {m:n}, set the heights {m:frac(2r, n)}. The upper sum is {m:sum(r=1, n) frac(2r, n)*frac(2, n)=frac(4, n^2) sum(r=1, n) r}.</li>
+        <li>The width is {m:delta x=frac(2, n)}. The strip edges are at {m:x=frac(2r, n)}, for {m:r=0, 1, 2, "...", n}. For example, with {m:n=4} the width is 0.5 and the edges are at 0, 0.5, 1, 1.5 and 2. These are {m:frac(2r, 4)} for {m:r=0}, 1, 2, 3 and 4.</li>
+        <li>The line rises, so the right edges, at {m:x=frac(2r, n)} for {m:r=1} to {m:n}, set the heights {m:frac(2r, n)}. The upper sum is {m:frac(2, n)*frac(2, n)+frac(4, n)*frac(2, n)+"..."+frac(2n, n)*frac(2, n)}. Every term has the factor {m:frac(4, n^2)}, so take it out: {m:frac(4, n^2)(1+2+3+"..."+n)}. With the sigma sign this is written {m:frac(4, n^2) sum(r=1, n) r}.</li>
         <li>Use {m:1+2+3+"..."+n=frac(n(n+1), 2)}, which holds for every positive whole number n. To see why, write the sum twice, once backwards, and add the two lines. Each of the n columns adds to {m:n+1}, so twice the sum is {m:n(n+1)}.</li>
         <li>The upper sum is {m:frac(4, n^2)*frac(n(n+1), 2)=frac(2(n+1), n)=2+frac(2, n)}.</li>
-        <li>The lower sum uses the left edges, {m:x=frac(2r, n)} for {m:r=0} to {m:n-1}. It is {m:frac(4, n^2)*frac((n-1)n, 2)=2-frac(2, n)}.</li>
+        <li>The lower sum uses the left edges, {m:x=frac(2r, n)} for {m:r=0} to {m:n-1}. The heights add to {m:frac(2, n)} times {m:0+1+2+"..."+(n-1)}. The sum {m:1+2+"..."+(n-1)} is the formula in step 3 with {m:n-1} in place of n, so it is {m:frac((n-1)n, 2)}. The lower sum is {m:frac(4, n^2)*frac((n-1)n, 2)=frac(2(n-1), n)=2-frac(2, n)}.</li>
         <li>As n gets very large, {m:frac(2, n)} tends to 0. So both sums tend to 2.</li>
         <li>Check: the area under {m:y=x} from 0 to 2 is a triangle with base 2 and height 2, so its area is {m:frac(1, 2)*2*2=2}. Also {m:int(0, 2) x dx=2}. For {m:n=4}, the sums are 1.5 and 2.5, as in the picture.</li>
       </ol>
@@ -402,6 +402,7 @@
       <ol class="steps">
         <li>Find where the curve and the line meet: {m:x^2=2-x} gives {m:x^2+x-2=0}, so {m:(x+2)(x-1)=0}. The solution {m:x=1} gives the corner (1, 1). The other solution, {m:x=-2}, is a corner of a different region, and is not on the edge of the shaded one.</li>
         <li>The line meets the x-axis where {m:2-x=0}, at {m:x=2}.</li>
+        <li>The curve meets the x-axis where {m:x^2=0}, at {m:x=0}. That is the left-hand corner of the region, so the region runs from {m:x=0} to {m:x=2}.</li>
         <li>Split at {m:x=1}. From 0 to 1 the top is the curve: {m:int(0, 1) x^2 dx=frac(1, 3)}. From 1 to 2 the top is the line: {m:int(1, 2) (2-x) dx=(4-2)-(2-frac(1, 2))=frac(1, 2)}.</li>
         <li>The area is {m:frac(1, 3)+frac(1, 2)=frac(5, 6)}.</li>
         <li>Check: the second part is a triangle with base 1 and height 1, so its area is {m:frac(1, 2)*1*1=frac(1, 2)}.</li>
@@ -413,6 +414,7 @@
       <figure class="figure-lg">{fig:area-between-curves-piece-tangent}<figcaption>The line touches the curve at (2, 4) and meets the x-axis at (1, 0). The region is shaded.</figcaption></figure>
       <ol class="steps">
         <li>The line meets the x-axis where {m:4x-4=0}, at {m:x=1}.</li>
+        <li>The curve meets the x-axis where {m:x^2=0}, at {m:x=0}. That is the left-hand corner of the region, so the region runs from {m:x=0} to {m:x=2}.</li>
         <li>The curve is above the line for every x except where they touch, because {m:x^2-(4x-4)=x^2-4x+4=(x-2)^2}, which is never negative. So the curve is the top edge of the whole region.</li>
         <li>From 0 to 1, the bottom edge is the x-axis: {m:int(0, 1) x^2 dx=frac(1, 3)}.</li>
         <li>From 1 to 2, the bottom edge is the line, and the strip height is {m:x^2-(4x-4)=(x-2)^2}. Multiply out: {m:(x-2)^2=x^2-4x+4}. Integrate: {m:F(x)=frac(x^3, 3)-2x^2+4x}. {m:F(2)=frac(8, 3)} and {m:F(1)=frac(7, 3)}, so this part is {m:frac(8, 3)-frac(7, 3)=frac(1, 3)}.</li>
@@ -488,7 +490,7 @@
       <ul class="tick">
         <li>Suppose p and q are continuous, and {m:q(y)>=p(y)} for every y from c to d. The area of the region between the curves {m:x=p(y)} and {m:x=q(y)}, from {m:y=c} to {m:y=d}, is {md:A=int(c, d) (q(y)-p(y)) dy}</li>
         <li>This is the right-hand curve minus the left-hand curve.</li>
-        <li>Write each curve as x in terms of y. A curve such as {m:y=x^2} needs one branch: for {m:x>=0}, it is {m:x=sqrt(y)}.</li>
+        <li>Write each curve as x in terms of y. For {m:y=x^2}, each positive y comes from two x-values, {m:sqrt(y)} and {m:-sqrt(y)}. Use the half of the curve that bounds the region: for {m:x>=0}, it is {m:x=sqrt(y)}.</li>
         <li>The limits are y-values, so they are heights. They are not x-values.</li>
       </ul>
     </div>
@@ -497,7 +499,7 @@
       <p>Find the area of the region between the curve {m:y=x^2}, for {m:x>=0}, the y-axis, and the lines {m:y=1} and {m:y=4}.</p>
       <ol class="steps">
         <li>Write x in terms of y: {m:x=sqrt(y)}, because {m:x>=0}.</li>
-        <li>A strip at height y runs from the y-axis, {m:x=0}, to the curve, {m:x=sqrt(y)}. Its length is {m:sqrt(y)-0}.</li>
+        <li>A strip at height y runs from the y-axis, {m:x=0}, to the curve, {m:x=sqrt(y)}. Its length is {m:sqrt(y)-0}. So here {m:p(y)=0} and {m:q(y)=sqrt(y)}.</li>
         <li>The area is {m:int(1, 4) y^(1/2) dy}. Integrate: {m:F(y)=frac(2, 3)y^(3/2)}.</li>
         <li>{m:F(4)=frac(2, 3)*8=frac(16, 3)} and {m:F(1)=frac(2, 3)}. The area is {m:frac(16, 3)-frac(2, 3)=frac(14, 3)}.</li>
         <li>Check with vertical strips. From {m:x=0} to {m:x=1} the region is {m:4-1=3} tall, so its area is 3. From {m:x=1} to {m:x=2} it runs from the curve up to {m:y=4}: {m:int(1, 2) (4-x^2) dx=4-frac(7, 3)=frac(5, 3)}. Then {m:3+frac(5, 3)=frac(14, 3)}.</li>
@@ -579,7 +581,7 @@
       <ol class="steps">
         <li>They meet where {m:x^2=kx}, so {m:x(x-k)=0}. That gives {m:x=0} and {m:x=k}.</li>
         <li>Because {m:k>0}, the line is above the curve between 0 and k. At {m:x=frac(k, 2)} the line has height {m:frac(k^2, 2)} and the curve has height {m:frac(k^2, 4)}.</li>
-        <li>The area is {m:int(0, k) (kx-x^2) dx=frac(k*k^2, 2)-frac(k^3, 3)=frac(k^3, 6)}.</li>
+        <li>The area is {m:int(0, k) (kx-x^2) dx}. Treat k as a fixed number: {m:F(x)=frac(kx^2, 2)-frac(x^3, 3)}. Then {m:F(k)=frac(k^3, 2)-frac(k^3, 3)=frac(k^3, 6)} and {m:F(0)=0}, so the area is {m:frac(k^3, 6)}.</li>
         <li>Set it equal to 36: {m:frac(k^3, 6)=36}, so {m:k^3=216}. Then {m:k=6}, the real cube root of 216.</li>
         <li>Check: {m:int(0, 6) (6x-x^2) dx=108-72=36}.</li>
       </ol>
@@ -600,7 +602,7 @@
       <p class="qtext">The line {m:y=k}, where {m:k>0}, and the curve {m:y=x^2} enclose a region of area {m:frac(32, 3)}. Find k. Type only the number.</p>
       <ol class="ladder"><li>They meet where {m:x^2=k}. Call the positive solution a, so that {m:k=a^2}. Integrate from {m:-a} to a.</li><li>Find a first. The question asks for k, which is not the same number.</li></ol>
       <ul class="wrong"><li data-if="2">That is the x-value where the curves meet. The question asks for k, the height of the line, and {m:k=a^2}.</li></ul>
-      <div class="solution"><p>The area is {m:int(-a, a) (a^2-x^2) dx=2a^3-frac(2a^3, 3)=frac(4a^3, 3)}. Then {m:frac(4a^3, 3)=frac(32, 3)} gives {m:a^3=8}, so {m:a=2}. So {m:k=a^2=4}. Check: {m:int(-2, 2) (4-x^2) dx=16-frac(16, 3)=frac(32, 3)}.</p></div>
+      <div class="solution"><p>The area is {m:int(-a, a) (a^2-x^2) dx}. Here {m:a^2} is a fixed number, so {m:F(x)=a^2 x-frac(x^3, 3)}. Then {m:F(a)=a^3-frac(a^3, 3)=frac(2a^3, 3)} and {m:F(-a)=-a^3+frac(a^3, 3)=-frac(2a^3, 3)}. The area is {m:frac(2a^3, 3)-(-frac(2a^3, 3))=frac(4a^3, 3)}. Then {m:frac(4a^3, 3)=frac(32, 3)} gives {m:a^3=8}, so {m:a=2}. So {m:k=a^2=4}. Check: {m:int(-2, 2) (4-x^2) dx=16-frac(16, 3)=frac(32, 3)}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Given that {m:int(1, a) 3x^2 dx=63}, and that {m:a>1}, find a. Type only the number.</p>
@@ -735,8 +737,8 @@
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Several of these questions use earlier topics as well.</p>
     <div class="q" data-answers="8x-16" data-mode="exact" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] The curve C has equation {m:y=x^2}. The point A (4, 16) lies on C. Find an equation of the tangent to C at A. Type it like y=2x+1. <span class="uses"><b>Also uses:</b> <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</span></p>
-      <ol class="ladder"><li>Differentiate {m:y=x^2} to find the gradient of C at {m:x=4}.</li><li>Use {m:y-y_1=m(x-x_1)} with the point A, then make y the subject.</li></ol>
+      <p class="qtext"><b>(a)</b> [3 marks] The curve C has equation {m:y=x^2}. The point A (4, 16) lies on C. Find an equation of the tangent to C at A. Type it like y=2x+1. <span class="uses"><b>Also uses:</b> <a href="differentiation-applications.html">Tangents, normals and stationary points</a> and <a href="straight-lines.html">Straight lines</a>.</span></p>
+      <ol class="ladder"><li>Differentiate {m:y=x^2} to find the gradient of C at {m:x=4}.</li><li>Use {m:y-y_1=m(x-x_1)}, the equation of a line through a point (from Straight lines), with the point A. Then make y the subject.</li></ol>
       <ul class="wrong"><li data-if="8x-32">You multiplied out {m:8(x-4)} but did not add the 16 from {m:y-16}. The equation is {m:y=8(x-4)+16}.</li><li data-if="8x+16">Check the signs. With the point (4, 16), the formula is {m:y-16=8(x-4)}, with a minus sign in both places. That gives {m:y=8x-32+16=8x-16}.</li></ul>
       <div class="solution">
         <p>{m:frac(dy, dx)=2x}, so the gradient at {m:x=4} is 8. The tangent is {m:y-16=8(x-4)}, so {m:y=8x-16}.</p>

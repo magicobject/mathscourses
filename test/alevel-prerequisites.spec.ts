@@ -16,8 +16,6 @@ const ALLOWED_OUTSIDE_LINKS: Record<string, string> = {
     'a hint in the one mixed question on the page, which uses the power rule from Year 1 that every student has met',
   'trig-reciprocal-inverse->radians':
     'a signpost for a student who has not yet met radians; the page itself needs only 180 degrees = pi radians',
-  'curve-sketching->inequalities':
-    'a hint pointing at Year 1 inequalities for the sign of a quadratic; the topic needs no new idea from it',
   'integration-standard->trapezium-rule':
     'an optional "if you have done" remark that links an exact area to the estimate made on that page',
 };

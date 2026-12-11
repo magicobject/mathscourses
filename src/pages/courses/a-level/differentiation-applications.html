@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Tangents, normals and stationary points</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page assumes three skills. You can differentiate powers of x, including negative and fractional powers. You can write the equation of a straight line through a point with a given gradient. You know that two lines at right angles have gradients that multiply to {m:-1}. The warm-up checks all three. It covers all four English exam boards: nothing here is specific to one board.</p></div>
+    <div class="key"><p>This page assumes three skills. You can differentiate powers of x, including negative and fractional powers, from <a href="differentiation-basics.html">Differentiation from first principles</a>. You can write the equation of a straight line through a point with a given gradient, from <a href="straight-lines.html">Straight lines</a>. You know that two lines at right angles have gradients that multiply to {m:-1}. The warm-up checks all three. Lesson 3 also uses quadratic inequalities, from <a href="inequalities.html">Inequalities</a>: it reminds you of the method. It covers all four English exam boards: nothing here is specific to one board.</p></div>
   </div>
 </section>
 
@@ -70,9 +70,9 @@
     <p>You have already met the {term:tangent-to-curve|tangent} to a curve at a point. It is the straight line that touches the curve there and has the same gradient as the curve there. This lesson writes down the equation of that line.</p>
     <p>A straight line needs two things: a point on it and its gradient. The point is on the curve. The gradient is the value of the derivative at that point.</p>
     <div class="key">
-      <p><b>Key idea:</b> suppose {m:y=f(x)} has a derivative at {m:x=a}. The tangent at the point {m:(a, f(a))} is the straight line through that point with gradient {m:f'(a)}. Its equation is</p>
+      <p><b>Key idea:</b> on {m:y=x^2-4x+5} at {m:x=3}, the point is (3, 2) and the gradient is 2, so the tangent is {m:y-2=2(x-3)}. In general, write a for the x-value. Suppose {m:y=f(x)} has a derivative at {m:x=a}. The point is {m:(a, f(a))}, and the gradient is {m:f'(a)}: put a into the derivative. The tangent is the straight line through that point with gradient {m:f'(a)}. Its equation is</p>
       {md:y-f(a)=f'(a)(x-a)}
-      <p>The point comes from the equation of the curve. The gradient comes from the derivative.</p>
+      <p>This is {m:y-y_1=m(x-x_1)} with {m:x_1=a}, {m:y_1=f(a)} and {m:m=f'(a)}. The point comes from the equation of the curve. The gradient comes from the derivative.</p>
     </div>
     <figure class="figure-lg">{fig:differentiation-applications-tangent-line}<figcaption>The tangent at A (3, 2) touches the curve {m:y=x^2-4x+5}. The dashed triangle goes across 1 and up 2, so the tangent has gradient 2.</figcaption></figure>
     <p>The method has three steps. The picture below shows them for the curve above.</p>
@@ -91,7 +91,7 @@
         <li>At {m:x=3}, the gradient is {m:2(3)-4=2}.</li>
         <li>At {m:x=3}, {m:y=9-12+5=2}. The point is (3, 2). The tangent is {m:y-2=2(x-3)}, which is {m:y=2x-4}.</li>
       </ol>
-      <p>Check with the picture: the tangent crosses the x-axis where {m:2x-4=0}, at {m:x=2}.</p>
+      <p>Check: at {m:x=3}, {m:y=2*3-4=2}, so the line passes through A (3, 2).</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -166,7 +166,7 @@
     <p>To find the equation of a normal, do the same three steps as for a tangent, then use the new gradient in the last step.</p>
     <div class="worked">
       <h3>Worked example</h3>
-      <p>Find the equation of the normal to {m:y=x^2-4x+5} at the point where {m:x=3}. Give your answer in the form {m:x+by=c}, with whole numbers b and c.</p>
+      <p>Find the equation of the normal to {m:y=x^2-4x+5} at the point where {m:x=3}. Give your answer in the form {m:x+by=c}, with whole numbers b and c. This is the form {m:ax+by+c=0} from <a href="straight-lines.html">Straight lines</a>, with {m:a=1} and the number moved to the right-hand side.</p>
       <ol class="steps">
         <li>From lesson 1, the tangent at {m:x=3} has gradient 2, and the point is (3, 2).</li>
         <li>The normal has gradient {m:-frac(1, 2)}, because {m:2*(-frac(1, 2))=-1}.</li>
@@ -241,10 +241,11 @@
     <h2>3. Increasing and decreasing</h2>
     <p>A curve rises where its gradient is positive, and falls where its gradient is negative. A function is {term:increasing-function|increasing} where its graph rises as x increases. It is {term:decreasing-function|decreasing} where its graph falls as x increases.</p>
     <div class="key">
-      <p><b>Key idea:</b> on an interval where {m:frac(dy, dx) > 0} at every point, y is increasing as x increases. On an interval where {m:frac(dy, dx) < 0} at every point, y is decreasing as x increases. At a point where {m:frac(dy, dx)=0}, the tangent is horizontal.</p>
+      <p><b>Key idea:</b> on a range of x-values where {m:frac(dy, dx) > 0} at every point, y is increasing as x increases. On a range of x-values where {m:frac(dy, dx) < 0} at every point, y is decreasing as x increases. At a point where {m:frac(dy, dx)=0}, the tangent is horizontal.</p>
     </div>
     <figure class="figure-lg">{fig:differentiation-applications-increasing-decreasing}<figcaption>The curve {m:y=x^3-6x^2+9x}. It is drawn solid where it rises and dashed where it falls. The gradient is 0 at the two marked points, where the curve changes between rising and falling.</figcaption></figure>
-    <p>To find where a function is increasing or decreasing, differentiate, then solve an inequality. Solve {m:frac(dy, dx) > 0} for the values of x where it is increasing. Solve {m:frac(dy, dx) < 0} for the values where it is decreasing. The answer is a set of x-values, not y-values. (Quadratic inequalities are in the Inequalities topic: find where the quadratic is 0, then decide which parts are above and below the x-axis.)</p>
+    <p>To find where a function is increasing or decreasing, differentiate, then solve an inequality. Solve {m:frac(dy, dx) > 0} for the values of x where it is increasing. Solve {m:frac(dy, dx) < 0} for the values where it is decreasing. The answer is a set of x-values, not y-values.</p>
+    <p>Here the derivative is a quadratic, so you need to know where a quadratic is positive and where it is negative. Find where it is 0. If the number in front of {m:x^2} is positive, its graph opens upwards. So it is below the x-axis between the two roots, and above the x-axis outside them. <a href="inequalities.html">Inequalities</a> has more practice.</p>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Find the values of x for which {m:f(x)=x^3-6x^2+9x} is increasing, and the values for which it is decreasing.</p>
@@ -255,7 +256,7 @@
       </ol>
     </div>
     <figure class="figure-lg">{fig:differentiation-applications-sign-chart}<figcaption>The sign of {m:frac(dy, dx)} for {m:y=x^3-6x^2+9x}, on a number line. The two marked points are where the gradient is 0.</figcaption></figure>
-    <p>This page writes {m:x < 1} and {m:x > 3}, where the gradient is strictly positive. Including the end points, {m:x <= 1} and {m:x >= 3}, is also correct, and is the form the glossary uses: the curve never goes down on those ranges.</p>
+    <p>What about {m:x=1} and {m:x=3} themselves, where the gradient is 0? This page and its glossary leave the end points out, as in the Key idea: f is increasing for {m:x < 1} and {m:x > 3}, and decreasing for {m:1 < x < 3}. Many mark schemes also accept the end points put in, but check yours: {m:x <= 1} and {m:x >= 3}, and {m:1 <= x <= 3}. A single point where the gradient is 0 does not make the curve go up or down, so it may go with either part. Choose one form and keep to it.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find the values of x for which {m:f(x)=2x^3-3x^2-12x} is decreasing.</p>
@@ -356,7 +357,7 @@
         <li>At {m:x=0}: {m:y=0}. At {m:x=4}: {m:y=64-96=-32}. The stationary points are (0, 0) and (4, &minus;32).</li>
       </ol>
     </div>
-    <p>If the equation has a fraction or a root, rewrite it as powers of x before you differentiate. For example, take {m:y=x+frac(4, x)} for {m:x > 0}. Then {m:y=x+4x^(-1)} and {m:frac(dy, dx)=1-4x^(-2)}. Setting this equal to 0 gives {m:x^2=4}. The condition {m:x > 0} rules out {m:x=-2}, so {m:x=2}, and {m:y=2+2=4}. The stationary point is (2, 4).</p>
+    <p>If the equation has a fraction or a root, rewrite it as powers of x before you differentiate. For example, take {m:y=x+frac(4, x)} for {m:x > 0}. Then {m:y=x+4x^(-1)} and {m:frac(dy, dx)=1-4x^(-2)}. Set this equal to 0: {m:1-frac(4, x^2)=0}, so {m:frac(4, x^2)=1}. Multiply both sides by {m:x^2}: {m:4=x^2}. The condition {m:x > 0} rules out {m:x=-2}, so {m:x=2}, and {m:y=2+2=4}. The stationary point is (2, 4).</p>
   </div>
 </section>
 
@@ -383,9 +384,9 @@
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">{m:y=x+frac(4, x)}, for {m:x > 0}. Find the x-coordinate of the stationary point.</p>
-      <ol class="ladder"><li>Write {m:frac(4, x)} as {m:4x^(-1)}, then differentiate.</li><li>Set the derivative equal to 0. Only keep an answer that satisfies {m:x > 0}.</li></ol>
+      <ol class="ladder"><li>Write {m:frac(4, x)} as {m:4x^(-1)}, then differentiate.</li><li>Set the derivative equal to 0. Write {m:x^(-2)} as {m:frac(1, x^2)}, then multiply both sides by {m:x^2}.</li><li>Only keep an answer that satisfies {m:x > 0}.</li></ol>
       <ul class="wrong"><li data-if="4">You differentiated {m:4x^(-1)} as {m:-4x^(-1)}. The power must go down by 1: it becomes {m:-4x^(-2)}.</li><li data-if="-2">{m:x^2=4} has two solutions, but the question says {m:x > 0}.</li></ul>
-      <div class="solution"><p>{m:y=x+4x^(-1)}, so {m:frac(dy, dx)=1-4x^(-2)}. Setting this to 0 gives {m:x^2=4}. Since {m:x > 0}, {m:x=2}.</p></div>
+      <div class="solution"><p>{m:y=x+4x^(-1)}, so {m:frac(dy, dx)=1-4x^(-2)}. Set this to 0: {m:1-frac(4, x^2)=0}. Multiply both sides by {m:x^2}: {m:x^2-4=0}, so {m:x^2=4}. Since {m:x > 0}, {m:x=2}.</p></div>
     </div>
     <div class="q" data-answers="-16" data-mode="value">
       <p class="qtext">A curve has a stationary point at (2, &minus;16). Write down the equation of the tangent to the curve at this point. Type it like y=7.</p>
@@ -441,7 +442,7 @@
         <tr><th scope="row">{m:frac(dy, dx)} for {m:y=x^3}</th><td>0.75</td><td>0</td><td>0.75</td></tr>
       </tbody>
     </table>
-    <p>For {m:y=x^4} the gradient goes from negative to positive: (0, 0) is a minimum. For {m:y=x^3} the gradient is positive on both sides: (0, 0) is neither a maximum nor a minimum. It is called a stationary {term:point-of-inflection|point of inflection}: the tangent is horizontal there, but the curve does not turn. Points of inflection are defined in Year 2.</p>
+    <p>For {m:y=x^4} the gradient goes from negative to positive: (0, 0) is a minimum. For {m:y=x^3} the gradient is positive on both sides: (0, 0) is neither a maximum nor a minimum. It is called a stationary {term:point-of-inflection|point of inflection}: the tangent is horizontal there, but the curve does not turn. Points of inflection are defined in Year 2. In this topic, a stationary point where the gradient has the same sign on both sides is a stationary point of inflection. You may write either that or &ldquo;neither a maximum nor a minimum&rdquo;.</p>
     <figure class="figure-lg">{fig:differentiation-applications-second-derivative-zero}<figcaption>Both curves have a stationary point at (0, 0), and the second derivative is 0 at that point for both. The solid curve {m:y=x^4} has a minimum there. The dashed curve {m:y=x^3} does not.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: using both tests</h3>
@@ -449,7 +450,7 @@
       <ol class="steps">
         <li>{m:frac(dy, dx)=4x^3-12x^2=4x^2(x-3)}, which is 0 at {m:x=0} and {m:x=3}. At {m:x=0}, {m:y=0}. At {m:x=3}, {m:y=81-108=-27}.</li>
         <li>{m:frac(d^2y, dx^2)=12x^2-24x}. At {m:x=3} it is {m:108-72=36}, which is positive, so (3, &minus;27) is a minimum.</li>
-        <li>At {m:x=0} the second derivative is 0, so the test does not decide. Use the gradient. At {m:x=-1}: {m:frac(dy, dx)=-4-12=-16}. At {m:x=1}: {m:frac(dy, dx)=4-12=-8}. Both are negative, so (0, 0) is neither a maximum nor a minimum.</li>
+        <li>At {m:x=0} the second derivative is 0, so the test does not decide. Use the gradient. At {m:x=-1}: {m:frac(dy, dx)=-4-12=-16}. At {m:x=1}: {m:frac(dy, dx)=4-12=-8}. Both are negative, so (0, 0) is neither a maximum nor a minimum (a stationary point of inflection).</li>
       </ol>
     </div>
   </div>
@@ -524,20 +525,20 @@
     <h2>6. Optimisation in context</h2>
     <p>{term:optimisation|Optimisation} means finding the greatest or the least value of a quantity. Many problems fix a total, such as a length of fence or a perimeter, and ask for the best shape. The idea is the same as before: write the quantity as a function of one variable, then find where its derivative is 0.</p>
     <ol>
-      <li>Name the quantity and the variable. Use any fixed total to write the quantity in terms of one variable.</li>
+      <li>Name the quantity (call it Q) and the variable (call it x). Use any fixed total to write the quantity in terms of one variable.</li>
       <li>Differentiate, and solve {m:frac(dQ, dx)=0}.</li>
       <li>Use the second derivative, or the sign of the gradient, to check that the point is a maximum (or a minimum, whichever the question asks for).</li>
-      <li>Put the x-value into the quantity. Give the value the question asks for, with units. Check that the x-value is possible in the problem, such as a length that is positive. If it is the only stationary point in the allowed values, and those values form one unbroken range, a maximum there is the greatest value and a minimum there is the least value.</li>
+      <li>Put the x-value into the quantity. Give the value the question asks for, with units. Check that the x-value is possible in the problem, such as a length that is positive. If it is the only stationary point in the allowed values, and those values form one unbroken range, a maximum there is the greatest value and a minimum there is the least value. The reason: on an unbroken range, the gradient can change sign only at a stationary point. With only one, at a maximum, the quantity rises all the way up to it and falls all the way after it, so no other allowed x gives more.</li>
     </ol>
     <div class="key">
-      <p><b>Key idea:</b> to find the greatest or least value of a quantity Q that depends on one variable x, write Q as a function of x, solve {m:frac(dQ, dx)=0}, and check the nature of each solution. Then put the x-value into Q. This finds a maximum or a minimum where the gradient is 0, so the x-value must be allowed in the problem. If the allowed values of x stop at an end point, the quantity at the end point must be compared too.</p>
+      <p><b>Key idea:</b> to find the greatest or least value of a quantity Q that depends on one variable x, write Q as a function of x, solve {m:frac(dQ, dx)=0}, and check the nature of each solution. Then put the x-value into Q. This finds a maximum or a minimum where the gradient is 0, so the x-value must be allowed in the problem. If the allowed values of x stop at an end point, the quantity at the end point must be compared too. For example, if {m:Q=x^2} and x is allowed only from 1 to 3, there is no stationary point in that range. The greatest value is at the end point {m:x=3}, where {m:Q=9}.</p>
     </div>
     <figure class="figure-lg">{fig:differentiation-applications-optimise-rectangle}<figcaption>The area {m:A=x(20-x)} of a rectangle with perimeter 40 cm, against its width x cm. The greatest area is at the marked maximum point, (10, 100).</figcaption></figure>
     <div class="worked">
       <h3>Worked example</h3>
       <p>A rectangle has perimeter 40 cm. Its width is x cm. Find the greatest possible area.</p>
       <ol class="steps">
-        <li>The perimeter is 40, so the width plus the length is 20. The length is {m:20-x} cm. The area is {m:A=x(20-x)=20x-x^2} cm&sup2;, for {m:0 < x < 20}.</li>
+        <li>The perimeter is 40, so the width plus the length is 20. The length is {m:20-x} cm. The area is {m:A=x(20-x)=20x-x^2} cm&sup2;. The width x and the length {m:20-x} must both be positive, so {m:0 < x < 20}.</li>
         <li>{m:frac(dA, dx)=20-2x}. Set it equal to 0: {m:x=10}.</li>
         <li>{m:frac(d^2A, dx^2)=-2}, which is negative, so this is a maximum.</li>
         <li>{m:A=10*10=100}. The greatest area is 100 cm&sup2;, when the rectangle is a square of side 10 cm.</li>
@@ -567,9 +568,9 @@
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">The cost, in pounds, of making a container is {m:C=x+frac(16, x)}, for {m:x > 0}. Find the least possible value of C.</p>
-      <ol class="ladder"><li>Write {m:frac(16, x)} as {m:16x^(-1)}, then differentiate and solve {m:frac(dC, dx)=0}.</li><li>Only keep an answer that satisfies {m:x > 0}. Then put it into C.</li></ol>
+      <ol class="ladder"><li>Write {m:frac(16, x)} as {m:16x^(-1)}, then differentiate and solve {m:frac(dC, dx)=0}.</li><li>Write {m:x^(-2)} as {m:frac(1, x^2)}, then multiply both sides by {m:x^2}.</li><li>Only keep an answer that satisfies {m:x > 0}. Then put it into C.</li></ol>
       <ul class="wrong"><li data-if="4">4 is the value of x that gives the least cost. The question asks for the least value of C.</li><li data-if="20">You wrote {m:4+16}. The second term is {m:frac(16, x)}, which is {m:frac(16, 4)=4} when {m:x=4}.</li></ul>
-      <div class="solution"><p>{m:C=x+16x^(-1)}, so {m:frac(dC, dx)=1-16x^(-2)}. Set it to 0: {m:x^2=16}, so {m:x=4} (the only solution with {m:x > 0}). {m:frac(d^2C, dx^2)=32x^(-3)}, which is {m:frac(32, 64)=frac(1, 2)} at {m:x=4}: positive, a minimum. {m:C=4+4=8}.</p></div>
+      <div class="solution"><p>{m:C=x+16x^(-1)}, so {m:frac(dC, dx)=1-16x^(-2)}. Set it to 0: {m:1-frac(16, x^2)=0}. Multiply both sides by {m:x^2}: {m:x^2-16=0}, so {m:x^2=16} and {m:x=4} (the only solution with {m:x > 0}). {m:frac(d^2C, dx^2)=32x^(-3)}, which is {m:frac(32, 64)=frac(1, 2)} at {m:x=4}: positive, a minimum. {m:C=4+4=8}.</p></div>
     </div>
     <div class="q" data-answers="56.25;225/4" data-mode="value">
       <p class="qtext">A rectangle has perimeter 30 cm. Find its greatest possible area, in cm&sup2;.</p>
@@ -610,7 +611,7 @@
     </ul>
     <figure class="figure-lg">{fig:differentiation-applications-flip-minimum}<figcaption>The curve you will find. It has a minimum point at (3, &minus;2), where the tangent is horizontal, and it crosses the y-axis at (0, 7).</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> a stationary point at a known point gives two equations. The first is {m:frac(dy, dx)=0} at the x-value of the point. The second is that the y-value equals the equation of the curve at that x-value. Two equations are enough to find two unknown numbers.</p>
+      <p><b>Key idea:</b> a stationary point at a known point gives two equations. The first is {m:frac(dy, dx)=0} at the x-value of the point. The second comes from putting the coordinates of the point into the equation of the curve, because the point is on the curve. Two equations are enough to find two unknown numbers.</p>
     </div>
     <div class="worked">
       <h3>Worked example</h3>
@@ -899,7 +900,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>The tangent equation.</b> The gradient of a curve at a point is the gradient of the tangent there. A straight line is fixed by one point and its gradient, so the tangent is the line through the point on the curve with that gradient.</li>
-      <li><b>The normal.</b> A line with direction {m:(1, m)} turned through a right angle has direction {m:(-m, 1)}, and its gradient is {m:frac(1, -m)=-frac(1, m)}. So two lines at right angles have gradients that multiply to {m:-1}. If {m:m=0}, the direction {m:(-m, 1)} is {m:(0, 1)}: straight up, a vertical line.</li>
+      <li><b>The normal.</b> A line with gradient m goes across 1 and up m. Turn that step through a right angle: it becomes across {m:-m} and up 1, so the new gradient is {m:frac(1, -m)=-frac(1, m)}. So two lines at right angles have gradients that multiply to {m:-1}. If {m:m=0}, the new step is across 0 and up 1: straight up, a vertical line.</li>
       <li><b>Increasing and decreasing.</b> If the gradient is positive at every point of an interval, the curve rises as you move along it. A full proof needs ideas beyond A-level, but the picture is clear: a tangent that slopes up everywhere cannot belong to a curve that goes down.</li>
       <li><b>Stationary points.</b> A smooth curve, with no break and no corner, can only turn from rising to falling, or from falling to rising, by passing through a point where its gradient is 0. That is why the stationary points are where to look for a maximum or a minimum. The reverse is not true: {m:y=x^3} has a stationary point at the origin and does not turn.</li>
       <li><b>The second derivative test.</b> At a stationary point the gradient is 0. If {m:frac(d^2y, dx^2) > 0}, the gradient is increasing, so it is negative a little before and positive a little after: the curve goes down, then up. If {m:frac(d^2y, dx^2) < 0}, it is the other way round. If {m:frac(d^2y, dx^2)=0}, you cannot tell whether the gradient changes sign: {m:y=x^4} and {m:y=x^3} are two examples with different results.</li>

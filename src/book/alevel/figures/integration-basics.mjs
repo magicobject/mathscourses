@@ -48,7 +48,7 @@ const DRAWN = {
   'integration-basics-curve-and-gradient': () => {
     const opts = { xmin: -0.5, xmax: 3.5, xstep: 1, height: 330 };
     const top = graphWithHeight({ ...opts, ymin: -1, ymax: 10, ystep: 2 });
-    const bottom = graphWithHeight({ ...opts, ymin: -1, ymax: 8, ystep: 2 });
+    const bottom = graphWithHeight({ ...opts, ymin: -1, ymax: 8, ystep: 2, ylabel: 'dy/dx' });
     top.curve(square);
     top.tangent(square, 2, { span: 0.9 });
     top.point(2, 4, {});
@@ -56,12 +56,12 @@ const DRAWN = {
     top.text(0.2, 7.7, 'gradient at x = 2 is 4', { anchor: 'start' });
     bottom.curve((x) => 2 * x);
     bottom.point(2, 4, {});
-    bottom.text(0.2, 7.3, 'its derivative y = 2x', { cls: 'alt', anchor: 'start' });
+    bottom.text(0.2, 7.3, 'its derivative dy/dx = 2x', { cls: 'alt', anchor: 'start' });
     bottom.text(0.2, 5.7, 'height at x = 2 is 4', { anchor: 'start' });
     return stacked(top, bottom, (gap) => `<line class="guide" x1="${r(top.X(2))}" y1="${r(top.Y(4))}" x2="${r(top.X(2))}" y2="${r(gap + bottom.Y(4))}"/>`, {
       id: 'integration-basics-curve-and-gradient',
       title: 'A curve and its derivative, one above the other',
-      desc: 'Two graphs share the same x-axis. The upper graph is the curve y equals x squared with a tangent drawn at x equals 2, where the gradient is 4. The lower graph is the straight line y equals 2x, which is the derivative. At x equals 2 the lower graph is 4 high, and a dashed line joins the two points: the height of the lower graph is the gradient of the upper one.',
+      desc: 'Two graphs share the same x-axis. The upper graph is the curve y equals x squared with a tangent drawn at x equals 2, where the gradient is 4. The lower graph, with dy/dx on its vertical axis, is the straight line dy/dx equals 2x: the derivative. At x equals 2 the lower graph is 4 high, and a dashed line joins the two points: the height of the lower graph is the gradient of the upper one.',
     });
   },
 

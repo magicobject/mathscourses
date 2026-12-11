@@ -403,7 +403,7 @@ const has = (s: string) => expect(SOURCE, s).toContain(s);
 test('lesson 1: the lower and upper sums, their gap, the table, and the limit, are as the page states them', () => {
   has('Take a function f that is continuous, with {m:f(x)>=0} for every x from a to b.');
   has('{md:A=lim(delta x -> 0) sum(x=a, b) f(x) delta x=int(a, b) f(x) dx}');
-  has('If f is rising on the whole interval, the left edges give the lower sum and the right edges give the upper sum. If f is falling on the whole interval, it is the other way round. In either case, with equal strips, the two sums differ by {m:abs(f(b)-f(a)) delta x}.');
+  has('If f is rising on the whole interval, the left edges give the lower sum and the right edges give the upper sum. If f is falling on the whole interval, it is the other way round. In either case, with equal strips, the two sums differ by the difference between the two end heights, larger minus smaller, times {m:delta x}. This is written {m:abs(f(b)-f(a)) delta x}: the bars mean the size of the number, without a minus sign.');
   // rising and falling functions, many strip counts: the gap is |f(b) - f(a)| times the width, and the area is between the sums
   const funcs: [Fn, number, number, 'rising' | 'falling'][] = [[(x) => x ** 3 + 2 * x, 0, 3, 'rising'], [sq, 1, 5, 'rising'], [Math.sqrt, 0, 9, 'rising'], [(x) => 4 - x * x, 0, 2, 'falling'], [(x) => 10 / (x + 1), 0, 5, 'falling']];
   for (const [fn, a, b, dir] of funcs) {
