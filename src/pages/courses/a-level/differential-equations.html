@@ -17,7 +17,7 @@
     {prereqs}
     {words}
     <div class="key"><p>This page builds on two earlier pages. <a href="integration-substitution.html">Integration by substitution</a>: integrals such as {m:int() x e^(x^2) dx} appear when you separate the variables. <a href="exp-modelling.html">Exponential modelling</a>: the model {m:y=A e^(k x)} and what A and k mean. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Reminders.</b> A method marked <b>[Rebuild]</b> is not in this course&rsquo;s list of formulae to learn or to be given: you can rebuild it from ideas you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A first-order equation has one constant, so a general solution has one arbitrary constant. Where a bracket is positive, you may leave the bars out of a logarithm. Put brackets round the {term:denominator|denominator} of a fraction and round the power of e when it has more than one symbol. Type a power of e like e^(5x). Your specification may call the work &ldquo;solving a differential equation by separating the variables&rdquo;.</p></div>
+    <div class="key"><p><b>Reminders.</b> A method marked <b>[Rebuild]</b> is not in this course&rsquo;s list of formulae to learn or to be given: you can rebuild it from ideas you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. Where a bracket is positive, you may leave the bars out of a logarithm. Put brackets round the {term:denominator|denominator} of a fraction and round the power of e when it has more than one symbol. Type a power of e like e^(5x). Your specification may call the work &ldquo;solving a differential equation by separating the variables&rdquo;.</p></div>
   </div>
 </section>
 
@@ -108,7 +108,7 @@
       <ol class="steps">
         <li>Differentiate: {m:frac(dy, dx)=6 e^(2x)}.</li>
         <li>The right side is {m:2y=2*3 e^(2x)=6 e^(2x)}.</li>
-        <li>The two sides are equal for every x, so {m:y=3 e^(2x)} is a solution. This is a particular solution. The curves {m:y=A e^(2x)} are the general solution.</li>
+        <li>The two sides are equal for every x, so {m:y=3 e^(2x)} is a solution. This is a particular solution. Every curve {m:y=A e^(2x)} is a solution. Lesson 2 shows that there are no others, so these curves are the general solution.</li>
       </ol>
       <!-- No figure: this is a check by differentiating. -->
     </div>
@@ -191,6 +191,7 @@
         <li>Use the given condition to find c. Then rearrange to y = &hellip; if the question asks for it.</li>
         <li>A solution of {m:frac(dy, dx)=k y} always has the form {m:y=A e^(k x)}. After a logarithm, write {m:e^(k x+c)=e^c*e^(k x)=A e^(k x)}.</li>
         <li>Dividing by {m:g(y)} hides any solution where {m:g(y)=0}. Such a solution is a {term:constant-solution}. Check whether the general solution already includes it.</li>
+        <li>Integrating {m:frac(1, y)} gives {m:ln(abs(y))}, with bars. If the question says {m:y>0}, or the starting value makes the bracket positive, you may write {m:ln y} without bars. Say why when you leave them out.</li>
       </ul>
     </div>
     <div class="worked">
@@ -198,7 +199,8 @@
       <p>Solve {m:frac(dy, dx)=3y}, given that {m:y=2} when {m:x=0}.</p>
       <ol class="steps">
         <li>Separate: {m:frac(1, y) dy=3 dx}. Integrate: {m:ln(abs(y))=3x+c}.</li>
-        <li>Then {m:abs(y)=e^c e^(3x)}, so {m:y=A e^(3x)}, where A is any number.</li>
+        <li>Then {m:abs(y)=e^c e^(3x)}. The number {m:e^c} is positive. Removing the bars gives {m:y=e^c e^(3x)} or {m:y=-e^c e^(3x)}.</li>
+        <li>Write A for {m:e^c} or {m:-e^c}. Then {m:y=A e^(3x)}, and A can be any positive or negative number. {m:A=0} gives {m:y=0}, which also fits the equation, so A can be any number.</li>
         <li>Put in {m:x=0}, {m:y=2}: {m:A=2}. So {m:y=2 e^(3x)}.</li>
       </ol>
       <!-- No figure: the graph of an exponential is drawn in Exponential modelling. -->
@@ -230,7 +232,7 @@
       <ol class="steps">
         <li>Separate: {m:frac(1, y+1) dy=2 dx}. Integrate: {m:ln(abs(y+1))=2x+c}.</li>
         <li>So {m:y+1=A e^(2x)}. Put in {m:x=0}, {m:y=2}: {m:3=A}.</li>
-        <li>The solution is {m:y=3 e^(2x)-1}. The line {m:y=-1} is a constant solution, and it is in the general solution {m:y=A e^(2x)-1} when {m:A=0}.</li>
+        <li>The solution is {m:y=3 e^(2x)-1}. The line {m:y=-1} is a constant solution. Check: if {m:y=-1} for every x, then {m:frac(dy, dx)=0} and {m:2(y+1)=0}, so both sides agree. It is in the general solution {m:y=A e^(2x)-1} when {m:A=0}.</li>
       </ol>
       <!-- No figure: the graph is an exponential shifted down by 1. -->
     </div>
@@ -239,7 +241,7 @@
       <p>Solve {m:frac(dy, dx)=3x^2 y}, given that {m:y=5} when {m:x=0}.</p>
       <ol class="steps">
         <li>Separate: {m:frac(1, y) dy=} <span class="blank" data-answers="3x^2" data-mode="exact">___</span> {m:dx}.</li>
-        <li>Integrate: {m:ln y=} <span class="blank" data-answers="x^3" data-mode="exact">___</span> {m:+c}. Then {m:y=A e^(x^3)}.</li>
+        <li>The solution starts at {m:y=5}, so {m:y>0} and you may write {m:ln y} without bars. Integrate: {m:ln y=} <span class="blank" data-answers="x^3" data-mode="exact">___</span> {m:+c}. Then {m:y=A e^(x^3)}.</li>
         <li>Put in {m:x=0}, {m:y=5}: {m:A=} <span class="blank" data-answers="5">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:y=5 e^(x^3)}. Differentiate it: {m:5 e^(x^3)*3x^2=3x^2 y}.</p></details>
@@ -253,7 +255,7 @@
       <p class="qtext">Solve {m:frac(dy, dx)=5y}, given that {m:y=3} when {m:x=0}. Give y in terms of x. Type it like 2e^(4x).</p>
       <ol class="ladder"><li>Separate: {m:frac(1, y) dy=5 dx}. Integrate both sides.</li><li>You get {m:ln y=5x+c}. Then write {m:y=A e^(5x)}.</li></ol>
       <ul class="wrong"><li data-if="3e^(x/5)">You integrated {m:5 dx} as {m:frac(x, 5)}. Integrating 5 with respect to x gives {m:5x}.</li><li data-if="5e^(3x)">You swapped the two numbers. The 3 is the starting value A, and the 5 is the number in front of x.</li><li data-if="e^(5x)+3">You added the constant at the end. Taking e of {m:5x+c} gives {m:e^c e^(5x)}, so A multiplies the exponential.</li></ul>
-      <div class="solution"><p>{m:int() frac(1, y) dy=int() 5 dx} gives {m:ln y=5x+c}, so {m:y=A e^(5x)}. At {m:x=0}, {m:y=3}, so {m:A=3}. The solution is {m:y=3 e^(5x)}.</p></div>
+      <div class="solution"><p>{m:int() frac(1, y) dy=int() 5 dx} gives {m:ln y=5x+c}. No bars are needed: y starts at 3, so {m:y>0}. Then {m:y=A e^(5x)}. At {m:x=0}, {m:y=3}, so {m:A=3}. The solution is {m:y=3 e^(5x)}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Given that {m:frac(dy, dx)=frac(x, y)}, with {m:y>0}, and {m:y=5} when {m:x=3}, find the value of y when {m:x=0}. Type only the number.</p>
@@ -288,7 +290,7 @@
       <ul class="tick">
         <li>A power of y: write the root as a power and add 1, as for any power. {m:int() y^(-1/2) dy=2y^(1/2)}.</li>
         <li>An integral that needs a substitution: use the method from <a href="integration-substitution.html">Integration by substitution</a>. For {m:int() x e^(x^2) dx}, take {m:u=x^2}.</li>
-        <li>Two logarithms: if the constant is a logarithm, write it as {m:ln A}. Then {m:ln y=ln(x+1)+ln A} gives {m:y=A(x+1)}, by the product law.</li>
+        <li>Two logarithms: when both sides are logarithms, write the constant as {m:ln A} in place of c. You may do this because every number c is the logarithm of some positive number A. Then the laws of logarithms join the terms: {m:ln y=ln(x+1)+ln A} gives {m:y=A(x+1)}, by the product law.</li>
         <li>An exponential on the left: {m:int() e^y dy=e^y}. Then take the natural logarithm of both sides to get y.</li>
         <li>Find the constant after you integrate. State where the solution is defined, if the question asks.</li>
       </ul>
@@ -299,7 +301,7 @@
       <ol class="steps">
         <li>Separate: {m:y dy=x e^(x^2) dx}. The left side gives {m:frac(y^2, 2)}.</li>
         <li>For the right side, let {m:u=x^2}, so {m:x dx=frac(1, 2) du}. The integral is {m:frac(1, 2) e^(x^2)}.</li>
-        <li>So {m:y^2=e^(x^2)+C}. Put in {m:x=0}, {m:y=2}: {m:4=1+C}, so {m:C=3}. The solution is {m:y^2=e^(x^2)+3}.</li>
+        <li>So {m:frac(y^2, 2)=frac(1, 2) e^(x^2)+c}. Multiply by 2: {m:y^2=e^(x^2)+2c}. Twice a constant is still a constant, so call it C: {m:y^2=e^(x^2)+C}. Put in {m:x=0}, {m:y=2}: {m:4=1+C}, so {m:C=3}. The solution is {m:y^2=e^(x^2)+3}.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
     </div>
@@ -309,7 +311,8 @@
       <ol class="steps">
         <li>Separate: {m:y^(-1/2) dy=2 dx}. Integrate: {m:2 y^(1/2)=2x+c}.</li>
         <li>So {m:sqrt(y)=x+k}, where {m:k=frac(c, 2)}. Put in {m:x=0}, {m:y=4}: {m:2=k}.</li>
-        <li>So {m:sqrt(y)=x+2} and {m:y=(x+2)^2}. The line {m:y=0} is also a solution, and no choice of the constant gives it.</li>
+        <li>So {m:sqrt(y)=x+2} and {m:y=(x+2)^2}.</li>
+        <li>The line {m:y=0} is also a solution: its gradient is 0, and {m:2 sqrt(0)=0}, so both sides agree. You lost it in step 1, because you divided by {m:sqrt(y)}, which is not allowed when {m:y=0}. No choice of the constant gives it.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
     </div>
@@ -317,7 +320,8 @@
       <h3>Worked example: a logarithm on each side</h3>
       <p>Solve {m:frac(dy, dx)=frac(y, x+1)}, given that {m:y=6} when {m:x=2}, for {m:x>-1} and {m:y>0}.</p>
       <ol class="steps">
-        <li>Separate: {m:frac(1, y) dy=frac(1, x+1) dx}. Integrate: {m:ln y=ln(x+1)+ln A}.</li>
+        <li>Separate: {m:frac(1, y) dy=frac(1, x+1) dx}. Integrate: {m:ln y=ln(x+1)+c}. No bars are needed, because {m:y>0} and {m:x+1>0}.</li>
+        <li>Both sides are logarithms, so write c as {m:ln A}: {m:ln y=ln(x+1)+ln A}.</li>
         <li>Combine: {m:ln y=ln(A(x+1))}, so {m:y=A(x+1)}.</li>
         <li>Put in {m:x=2}, {m:y=6}: {m:6=3A}, so {m:A=2}. The solution is {m:y=2(x+1)}.</li>
       </ol>
@@ -338,7 +342,7 @@
       <p>Solve {m:frac(dy, dx)=frac(2y, x+1)}, given that {m:y=12} when {m:x=1}, for {m:x>-1} and {m:y>0}.</p>
       <ol class="steps">
         <li>Separate and integrate: {m:ln y=} <span class="blank" data-answers="2" data-mode="exact">___</span> {m:ln(x+1)+c}.</li>
-        <li>Write the constant as {m:ln A}. Then {m:y=A(x+1)^2}: the power is <span class="blank" data-answers="2">___</span>.</li>
+        <li>Write the constant as {m:ln A}, and use the power law: {m:2 ln(x+1)=ln((x+1)^2)}. Then {m:ln y=ln(A(x+1)^2)}, so {m:y=A(x+1)^2}: the power is <span class="blank" data-answers="2">___</span>.</li>
         <li>Put in {m:x=1}, {m:y=12}: {m:12=4A}, so {m:A=} <span class="blank" data-answers="3">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:y=3(x+1)^2}. Differentiate it: {m:6(x+1)=frac(2*3(x+1)^2, x+1)=frac(2y, x+1)}.</p></details>
@@ -364,7 +368,7 @@
       <p class="qtext">Given that {m:frac(dy, dx)=frac(y, 2x+1)}, for {m:x>0} and {m:y>0}, and {m:y=6} when {m:x=4}, find the value of y when {m:x=12}. Type only the number.</p>
       <ol class="ladder"><li>Separate: {m:frac(1, y) dy=frac(1, 2x+1) dx}. The integral of {m:frac(1, 2x+1)} has a factor from the 2.</li><li>You get {m:ln y=frac(1, 2) ln(2x+1)+ln A}, which gives {m:y=A sqrt(2x+1)}.</li></ol>
       <ul class="wrong"><li data-if="50/3;16.7;16.67">You integrated {m:frac(1, 2x+1)} as {m:ln(2x+1)}, with no factor one half. Dividing by the 2 in front of x gives the half.</li><li data-if="30">You took A to be 6, the value of y. A multiplies {m:sqrt(2x+1)}, and that square root is not 1 at the start.</li></ul>
-      <div class="solution"><p>{m:ln y=frac(1, 2) ln(2x+1)+c} gives {m:y=A sqrt(2x+1)}. With {m:x=4}, {m:y=6}: {m:6=3A}, so {m:A=2}. At {m:x=12}, {m:y=2 sqrt(25)=10}.</p></div>
+      <div class="solution"><p>{m:ln y=frac(1, 2) ln(2x+1)+c}. Write c as {m:ln A}, and use the power law: {m:frac(1, 2) ln(2x+1)=ln(sqrt(2x+1))}. So {m:ln y=ln(A sqrt(2x+1))}, which gives {m:y=A sqrt(2x+1)}. With {m:x=4}, {m:y=6}: {m:6=3A}, so {m:A=2}. At {m:x=12}, {m:y=2 sqrt(25)=10}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">You have reached {m:ln y=2x+c}. Which gives y in terms of x?</p>
@@ -512,9 +516,9 @@
       <h3>Worked example: cooling</h3>
       <p>A drink cools in a room at 20 degrees, with {m:frac(d theta, dt)=-k(theta-20)}. Its temperature is 80 when {m:t=0} and 50 when {m:t=10}, with t in minutes. Find {m:theta} in terms of t, and the time at which it reaches 30 degrees. Give the time to 1 decimal place.</p>
       <ol class="steps">
-        <li>Separate: {m:frac(1, theta-20) d theta=-k dt}. Integrate: {m:ln(theta-20)=-k t+c}. So {m:theta-20=A e^(-k t)}.</li>
-        <li>At {m:t=0}, {m:theta=80}: {m:A=60}. At {m:t=10}, {m:theta=50}: {m:30=60 e^(-10k)}, so {m:e^(-10k)=frac(1, 2)} and {m:k=frac(ln 2, 10)}.</li>
-        <li>So {m:theta=20+60 e^(-k t)}. For {m:theta=30}: {m:10=60 e^(-k t)}, so {m:e^(-k t)=frac(1, 6)} and {m:t=frac(ln 6, k)=frac(10 ln 6, ln 2)=25.8}, to 1 decimal place.</li>
+        <li>Separate: {m:frac(1, theta-20) d theta=-k dt}. Integrate: {m:ln(theta-20)=-k t+c}. No bars are needed: the drink is hotter than the room, so {m:theta-20>0}. So {m:theta-20=A e^(-k t)}.</li>
+        <li>At {m:t=0}, {m:theta=80}: {m:A=60}. At {m:t=10}, {m:theta=50}: {m:30=60 e^(-10k)}, so {m:e^(-10k)=frac(1, 2)}. Take logarithms: {m:-10k=ln(frac(1, 2))=-ln 2}, so {m:k=frac(ln 2, 10)}.</li>
+        <li>So {m:theta=20+60 e^(-k t)}. For {m:theta=30}: {m:10=60 e^(-k t)}, so {m:e^(-k t)=frac(1, 6)}. Take logarithms: {m:-k t=ln(frac(1, 6))=-ln 6}, so {m:t=frac(ln 6, k)=frac(10 ln 6, ln 2)=25.8}, to 1 decimal place.</li>
         <li>The temperature falls towards 20, the room temperature. It never goes below 20, which is sensible.</li>
       </ol>
       <!-- The figure above shows this curve. -->
@@ -524,8 +528,8 @@
       <h3>Worked example: a tank with an inflow and a leak</h3>
       <p>Water flows into a tank at 8 litres per minute and leaks out at a rate {m:0.2 V}, so {m:frac(dV, dt)=8-0.2V}. The tank starts empty. Find V in terms of t, and say what happens in the long run.</p>
       <ol class="steps">
-        <li>Separate: {m:frac(1, 8-0.2V) dV=dt}. Integrate: {m:-5 ln(8-0.2V)=t+c}.</li>
-        <li>So {m:ln(8-0.2V)=-0.2t+c}, and {m:8-0.2V=A e^(-0.2t)}. At {m:t=0}, {m:V=0}: {m:A=8}.</li>
+        <li>Separate: {m:frac(1, 8-0.2V) dV=dt}. Integrate. The number in front of V is {m:-0.2}, so divide by {m:-0.2}, which is the same as multiplying by {m:-5}: {m:-5 ln(8-0.2V)=t+c}. The tank starts empty, so at the start {m:8-0.2V=8}. The bracket starts positive, so no bars are needed.</li>
+        <li>Divide by {m:-5}: {m:ln(8-0.2V)=-0.2t+d}, where d is a new constant, {m:-frac(c, 5)}. So {m:8-0.2V=A e^(-0.2t)}. At {m:t=0}, {m:V=0}: {m:A=8}.</li>
         <li>Rearrange: {m:0.2V=8-8 e^(-0.2t)}, so {m:V=40-40 e^(-0.2t)}.</li>
         <li>As t grows, {m:e^(-0.2t)} tends to 0, so V tends to 40. At {m:V=40} the rate is {m:8-0.2*40=0}: this is the constant solution. A tank that starts above 40 litres falls towards 40, as the dashed curve shows. The leak grows with V until it equals the inflow.</li>
       </ol>
@@ -709,7 +713,7 @@
       <p class="qtext"><b>(b)</b> [5 marks] Using {m:k=0.05}, solve the differential equation in part (a), with {m:theta=80} when {m:t=0}, to find {m:theta} in terms of t. Type it like 10+30e^(-0.1t). <span class="uses"><b>Also uses:</b> <a href="exp-modelling.html">Exponential modelling</a>.</span></p>
       <ol class="ladder"><li>Separate: {m:frac(1, theta-20) d theta=-0.05 dt}. Integrate both sides.</li><li>The solution has the form {m:theta-20=A e^(-0.05t)}.</li></ol>
       <ul class="wrong"><li data-if="80e^(-0.05t)">You integrated {m:frac(1, theta-20)} as {m:ln theta}. The logarithm is of {m:theta-20}.</li><li data-if="20+80e^(-0.05t)">You took A to be 80. A is the starting value of {m:theta-20}, which is the temperature above the room.</li><li data-if="60e^(-0.05t)">You found {m:theta-20=60 e^(-0.05t)} and gave that as {m:theta}. Add 20 to both sides.</li></ul>
-      <div class="solution"><p>{m:int() frac(1, theta-20) d theta=int() -0.05 dt} gives {m:ln(theta-20)=-0.05t+c}, so {m:theta-20=A e^(-0.05t)}. At {m:t=0}, {m:theta=80}: {m:A=60}. So {m:theta=20+60 e^(-0.05t)}.</p>
+      <div class="solution"><p>{m:int() frac(1, theta-20) d theta=int() -0.05 dt} gives {m:ln(theta-20)=-0.05t+c}. No bars are needed: {m:theta} starts at 80, so {m:theta-20} starts at 60, which is positive. So {m:theta-20=A e^(-0.05t)}. At {m:t=0}, {m:theta=80}: {m:A=60}. So {m:theta=20+60 e^(-0.05t)}.</p>
         <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:ln(theta-20)=-0.05t+c}</li><li><b>M1</b> for using {m:theta=80} when {m:t=0}</li><li><b>A1</b> for {m:theta=20+60 e^(-0.05t)}</li></ul></div>
     </div>
     <div class="q" data-answers="13.9" data-mode="value" data-marks="3">
@@ -742,9 +746,9 @@
     </div>
     <div class="q" data-answers="50-50e^(-0.1t);50(1-e^(-0.1t));-50e^(-0.1t)+50;50-50e^(-t/10)" data-mode="exact" data-marks="5">
       <p class="qtext"><b>(b)</b> [5 marks] The tank is empty when {m:t=0}. Using {m:k=0.1}, solve the differential equation {m:frac(dV, dt)=5-0.1V} to find V in terms of t. Type it like 20-20e^(-0.5t).</p>
-      <ol class="ladder"><li>Separate: {m:frac(1, 5-0.1V) dV=dt}. Integrate: the result has a factor from the 0.1.</li><li>You get {m:-10 ln(5-0.1V)=t+c}, and so {m:5-0.1V=A e^(-0.1t)}.</li></ol>
+      <ol class="ladder"><li>Separate: {m:frac(1, 5-0.1V) dV=dt}. Integrate: the result has a factor from the 0.1.</li><li>Dividing by {m:-0.1} is the same as multiplying by {m:-10}, so you get {m:-10 ln(5-0.1V)=t+c}. The tank starts empty, so the bracket starts at 5, which is positive, and no bars are needed. Divide by {m:-10}: {m:ln(5-0.1V)=-0.1t+d}, so {m:5-0.1V=A e^(-0.1t)}.</li></ol>
       <ul class="wrong"><li data-if="5-5e^(-0.1t)">You found {m:5-0.1V=5 e^(-0.1t)} but did not divide by 0.1 when you rearranged for V.</li></ul>
-      <div class="solution"><p>{m:int() frac(1, 5-0.1V) dV=int() dt} gives {m:-10 ln(5-0.1V)=t+c}. So {m:5-0.1V=A e^(-0.1t)}. At {m:t=0}, {m:V=0}: {m:A=5}. Then {m:0.1V=5-5 e^(-0.1t)}, and {m:V=50-50 e^(-0.1t)}.</p>
+      <div class="solution"><p>{m:int() frac(1, 5-0.1V) dV=int() dt} gives {m:-10 ln(5-0.1V)=t+c}, because dividing by {m:-0.1} is the same as multiplying by {m:-10}. The tank starts empty, so the bracket starts at 5, which is positive, and no bars are needed. Divide by {m:-10}: {m:ln(5-0.1V)=-0.1t+d}, where d is a new constant. So {m:5-0.1V=A e^(-0.1t)}. At {m:t=0}, {m:V=0}: {m:A=5}. Then {m:0.1V=5-5 e^(-0.1t)}, and {m:V=50-50 e^(-0.1t)}.</p>
         <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:5-0.1V=A e^(-0.1t)}</li><li><b>M1</b> for using {m:V=0} when {m:t=0}</li><li><b>A1</b> for {m:V=50-50 e^(-0.1t)}</li></ul></div>
     </div>
     <div class="q" data-answers="50" data-mode="value" data-marks="1">

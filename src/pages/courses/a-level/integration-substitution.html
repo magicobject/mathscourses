@@ -164,7 +164,7 @@
       <p class="qtext">Which of these can you integrate by the reverse chain rule, with the bracket as the inside?</p>
       <ul class="options">
         <li data-correct>the integral of 3x^2 (x^3 + 2)^5</li>
-        <li data-why="The derivative of the inside x^2 + 2 is 2x. The front is x^2, which is x times a number of 2x. A factor of x is left over, so the method does not work.">the integral of x^2 (x^2 + 2)^5</li>
+        <li data-why="The derivative of the inside x^2 + 2 is 2x. The front is x^2, which is half of x times 2x. A factor of x is left over, so the method does not work.">the integral of x^2 (x^2 + 2)^5</li>
         <li data-why="The derivative of the inside x^3 + 2 is 3x^2. The front is 3x, which is not a number times 3x^2. A factor of x is left over.">the integral of 3x (x^3 + 2)^5</li>
       </ul>
       <ol class="ladder"><li>For each one, differentiate the bracket.</li><li>The front must be a number times that derivative. Nothing with x may be left over.</li></ol>
@@ -182,7 +182,7 @@
   <div class="wrap narrow">
     <h2>2. Substituting a new variable</h2>
     <p>Inspection needs you to see the answer. {term:integration-by-substitution} gives you steps to follow. You call the inside u. You rewrite the whole integral in u. You integrate, and you change back to x.</p>
-    <p>The key step is to replace dx. If {m:u=x^2+1}, then {m:frac(du, dx)=2x}. Treat this as {m:du=2x dx}. This is the rule for {term:du-and-dx}. Write it as {m:x dx=frac(1, 2) du}, and then every x and dx in the integral can be replaced.</p>
+    <p>The key step is to replace dx. If {m:u=x^2+1}, then {m:frac(du, dx)=2x}. Treat this as {m:du=2x dx}. This is the rule for {term:du-and-dx}. It is a short way to use the chain rule backwards: the worked example below gets the same answer as lesson 1, and Why it works, near the end of the page, explains it. Write it as {m:x dx=frac(1, 2) du}, and then every x and dx in the integral can be replaced.</p>
     <figure class="figure-lg">{fig:integration-substitution-xe-area}<figcaption>The curve y = x e<sup>x&sup2;</sup> rises from the origin to the point (1, e). The shaded area is under the curve from x = 0 to x = 1. A worked example below finds its exact value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the method of substitution. <b>[Rebuild]</b></p>
@@ -287,7 +287,7 @@
     <div class="key">
       <p><b>Key idea:</b> a leftover x. <b>[Rebuild]</b></p>
       <ul class="tick">
-        <li>Use this when {m:u} is a straight-line expression such as {m:x+1}, {m:x-2} or {m:2x+1}, or a root such as {m:1+sqrt(x)}.</li>
+        <li>Use this when {m:u} is a straight-line expression such as {m:x+1}, {m:x-2} or {m:2x+1}. Lesson 5 does the same with a root.</li>
         <li>Write x in terms of u. For {m:u=x+a}, {m:x=u-a}. For {m:u=p x+q}, {m:x=frac(u-q, p)}.</li>
         <li>Write dx in terms of du. For {m:u=p x+q}, {m:du=p dx}, so {m:dx=frac(du, p)}.</li>
         <li>Replace every x. Multiply out so that each term is a power of u, then integrate term by term.</li>
@@ -319,7 +319,8 @@
       <p>Find {m:int() frac(x, sqrt(2x+1)) dx}, with {m:u=2x+1}.</p>
       <ol class="steps">
         <li>Then {m:du=2 dx}, so {m:dx=frac(du, 2)}. Also {m:x=frac(u-1, 2)}.</li>
-        <li>Replace: {m:int() frac(u-1, 2)*frac(1, u^(1/2))*frac(1, 2) du}. This is {m:frac(1, 4) int() h(u) du}, where {m:h(u)=u^(1/2)-u^(-1/2)}.</li>
+        <li>Replace: {m:int() frac(u-1, 2)*frac(1, u^(1/2))*frac(1, 2) du}. The two halves multiply to {m:frac(1, 4)}.</li>
+        <li>Divide each term of {m:u-1} by {m:u^(1/2)}: {m:frac(u, u^(1/2))=u^(1/2)} and {m:frac(1, u^(1/2))=u^(-1/2)}. So the integral is {m:frac(1, 4) int() (u^(1/2)-u^(-1/2)) du}.</li>
         <li>Integrate: {m:frac(1, 4)(frac(2, 3) u^(3/2)-2u^(1/2))+c}. Change back: {m:frac(1, 6)(2x+1)^(3/2)-frac(1, 2)(2x+1)^(1/2)+c}.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
@@ -379,7 +380,7 @@
       <p><b>Key idea:</b> changing the limits. <b>[Rebuild]</b></p>
       <ul class="tick">
         <li>{m:int(a, b) f(g(x)) g'(x) dx=int(g(a), g(b)) f(u) du}.</li>
-        <li>Find the new limits before you start to integrate. The lower u-limit goes with the lower x-limit. The u-limits need not be in size order.</li>
+        <li>Find the new limits before you start to integrate. The lower u-limit goes with the lower x-limit. The u-limits need not be in size order: keep them in the order they come out.</li>
         <li>After you change the limits, do not change back to x. The u-limits only work in u.</li>
         <li>You may also integrate in u, change back to x, and use the x-limits. Both give the same value. Do not mix them: x-limits in an answer in u give a wrong value.</li>
         <li>State which method you use. The new limits save work and give fewer chances to slip.</li>
@@ -397,7 +398,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: a root</h3>
-      <p>Find the exact value of {m:int(0, 3) frac(x, sqrt(x+1)) dx}. This is the shaded area in the picture.</p>
+      <p>Find the exact value of {m:int(0, 3) frac(x, sqrt(x+1)) dx}. This is the shaded area in the picture below the working.</p>
       <ol class="steps">
         <li>Let {m:u=x+1}. Then {m:du=dx}, and {m:x=u-1}. New limits: when {m:x=0}, {m:u=1}. When {m:x=3}, {m:u=4}.</li>
         <li>Replace: {m:int(1, 4) frac(u-1, u^(1/2)) du}. Split the numerator: {m:frac(u-1, u^(1/2))=u^(1/2)-u^(-1/2)}.</li>
@@ -415,6 +416,18 @@
         <li>This agrees with the value in lesson 1, where an integral in x was used with the x-limits.</li>
       </ol>
       <!-- No figure: the area is drawn in lesson 1. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: u-limits that come out the wrong way round</h3>
+      <p>Find {m:int(0, 1) x(1-x^2)^2 dx} with {m:u=1-x^2}.</p>
+      <ol class="steps">
+        <li>{m:du=-2x dx}, so {m:x dx=-frac(1, 2) du}.</li>
+        <li>New limits: when {m:x=0}, {m:u=1}. When {m:x=1}, {m:u=0}. The lower x-limit gives the larger u-limit.</li>
+        <li>Keep the limits in that order: {m:int(1, 0) -frac(1, 2) u^2 du}. Do not swap them to 0 and 1: swapping gives {m:-frac(1, 6)}, the wrong sign.</li>
+        <li>An antiderivative is {m:G(u)=-frac(u^3, 6)}. The value is {m:G(0)-G(1)=0-(-frac(1, 6))=frac(1, 6)}.</li>
+        <li>The curve is above the x-axis from 0 to 1, so a positive value is what you expect.</li>
+      </ol>
+      <!-- No figure: the point of this example is the order of the u-limits, not the shape of the curve. -->
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -470,7 +483,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Choosing the substitution</h2>
-    <p>Some questions give you the substitution. Others say only &ldquo;use a suitable substitution&rdquo;. Then you must choose u. The aim is to make the integral simpler. The test is simple: the derivative of u, or a number times it, must appear in the integrand, so that du can replace it.</p>
+    <p>Some questions give you the substitution. Others say only &ldquo;use a suitable substitution&rdquo;. Then you must choose u. The aim is to make the integral simpler. There are two ways a substitution can work. The derivative of u, or a number times it, may already be in the integrand, so that du replaces it (lesson 2). Or you can write x in terms of u and replace every x (lesson 3 and the root example below).</p>
     <p>If the substitution is given, use it, even when you see another way. If you choose, look for the inside of a function. When you have picked u, differentiate it at once. If an x is left over after replacing dx, either rewrite x using u (lesson 3), or try a different u.</p>
     <figure class="figure-lg">{fig:integration-substitution-given-area}<figcaption>The curve y = 1/(1 + &radic;x) starts at (0, 1) and falls to (4, 1/3). The shaded area is under the curve from x = 0 to x = 4. A worked example below finds its exact value.</figcaption></figure>
     <div class="key">
@@ -479,7 +492,7 @@
         <li>Try u as the bracket in {m:(g(x))^n}, the expression under a root, the power of e in {m:e^(g(x))}, or the denominator of a fraction.</li>
         <li>Try u as {m:cos(x)} when {m:sin(x)} is a factor, and {m:sin(x)} when {m:cos(x)} is a factor. Mind that the derivative of {m:cos(x)} is {m:-sin(x)}.</li>
         <li>A fraction {m:frac(e^x, e^x+2)} has the denominator {m:u=e^x+2}, because {m:du=e^x dx} is in the numerator.</li>
-        <li>A root such as {m:sqrt(x)} may be chosen as part of u, as in {m:u=1+sqrt(x)}. Then {m:x=(u-1)^2}, and {m:dx=2(u-1) du}.</li>
+        <li>A root such as {m:sqrt(x)} may be chosen as part of u, as in {m:u=1+sqrt(x)}. When u contains a root, it is easier to make x the subject and find {m:frac(dx, du)}, then write dx in terms of du. Here {m:x=(u-1)^2}, so {m:frac(dx, du)=2(u-1)} and {m:dx=2(u-1) du}.</li>
         <li>Some integrals do not yield to a substitution. {m:int() x e^x dx} is one: no choice of u removes both the x and the {m:e^x}. A different method, integration by parts, is for those.</li>
       </ul>
     </div>
@@ -499,7 +512,7 @@
       <ol class="steps">
         <li>Write {m:tan(x)=frac(sin(x), cos(x))}. Let {m:u=cos(x)}. Then {m:du=-sin(x) dx}.</li>
         <li>Replace: {m:int() frac(-1, u) du=-ln(u)+c}. For {m:0<x<frac(pi, 2)}, {m:cos(x)} is positive, so no modulus is needed.</li>
-        <li>Change back: {m:-ln(cos(x))+c}. This is also {m:ln(sec(x))+c}.</li>
+        <li>Change back: {m:-ln(cos(x))+c}. This is also {m:ln(sec(x))+c}, because {m:-ln(cos(x))=ln(frac(1, cos(x)))} by the power law, and {m:frac(1, cos(x))=sec(x)}.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
     </div>
@@ -507,7 +520,7 @@
       <h3>Worked example: a given substitution that includes a root</h3>
       <p>Use {m:u=1+sqrt(x)} to find the exact value of {m:int(0, 4) frac(1, 1+sqrt(x)) dx}. This is the shaded area in the picture.</p>
       <ol class="steps">
-        <li>From {m:u=1+sqrt(x)} you get {m:sqrt(x)=u-1}, so {m:x=(u-1)^2}. Then {m:dx=2(u-1) du}.</li>
+        <li>From {m:u=1+sqrt(x)} you get {m:sqrt(x)=u-1}, so {m:x=(u-1)^2}. This time x is written in terms of u, so differentiate x with respect to u: {m:frac(dx, du)=2(u-1)}. Treat it as before: {m:dx=2(u-1) du}.</li>
         <li>New limits: when {m:x=0}, {m:u=1}. When {m:x=4}, {m:u=3}.</li>
         <li>Replace: {m:int(1, 3) frac(2(u-1), u) du=2 int(1, 3) (1-frac(1, u)) du=2(u-ln(u))}, evaluated from 1 to 3.</li>
         <li>{m:2(3-ln 3)-2(1-ln 1)=2(2-ln 3)=4-2 ln 3}. This is about 1.80.</li>
@@ -559,7 +572,7 @@
     </div>
     <div class="q" data-answers="2-2ln2;2-2ln(2);-2ln2+2;-2ln(2)+2" data-mode="value">
       <p class="qtext">Use {m:u=1+sqrt(x)} to find the exact value of {m:int(0, 1) frac(1, 1+sqrt(x)) dx}. Give your answer in the form {m:a-b ln 2}, where a and b are whole numbers. Type it like 5-3ln2.</p>
-      <ol class="ladder"><li>From {m:u=1+sqrt(x)} you get {m:x=(u-1)^2} and {m:dx=2(u-1) du}. The u-limits are 1 and 2.</li><li>The integrand is {m:frac(2(u-1), u)=2-frac(2, u)}.</li></ol>
+      <ol class="ladder"><li>From {m:u=1+sqrt(x)} you get {m:x=(u-1)^2}. Differentiate x with respect to u: {m:frac(dx, du)=2(u-1)}, so {m:dx=2(u-1) du}. The u-limits are 1 and 2.</li><li>The integrand is {m:frac(2(u-1), u)=2-frac(2, u)}.</li></ol>
       <ul class="wrong"><li data-if="ln2;ln(2)">You wrote {m:dx} as {m:du}. From {m:x=(u-1)^2} you get {m:dx=2(u-1) du}, so the integrand has a factor {m:2(u-1)}.</li><li data-if="2+2ln2;2+2ln(2);2ln2+2;2ln(2)+2">You lost a minus sign. The term {m:-frac(2, u)} integrates to {m:-2 ln(u)}.</li></ul>
       <div class="solution"><p>{m:int(1, 2) frac(2(u-1), u) du=int(1, 2) (2-frac(2, u)) du=(2u-2 ln u)} from 1 to 2. That is {m:(4-2 ln 2)-(2-0)=2-2 ln 2}.</p></div>
     </div>
@@ -645,8 +658,6 @@
       <ol class="ladder"><li>After a substitution, which letters may appear in the integral?</li><li>Can you integrate with respect to u and treat x as a number?</li></ol>
       <div class="solution"><p>The integral must be entirely in u. With {m:u=x+1}, {m:x=u-1}, so {m:int() (u-1)u^(1/2) du=frac(2, 5) u^(5/2)-frac(2, 3) u^(3/2)+c}.</p></div>
     </div>
-  </div>
-</section>
   </div>
 </section>
 <section class="ckw">

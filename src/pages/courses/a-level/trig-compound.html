@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Addition formulae, double angles and the R-form</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>: sec, cosec and cot, the identities {m:1+tan^2(theta)=sec^2(theta)} and {m:1+cot^2(theta)=cosec^2(theta)}, and the inverse functions {m:sin^(-1)}, {m:cos^(-1)} and {m:tan^(-1)}. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: {m:sin^2(theta)+cos^2(theta)=1}, {m:tan(theta)=frac(sin(theta), cos(theta))} and solving an equation for every angle in an interval. It uses <a href="trig-graphs.html">Trigonometric graphs and exact values</a> for the exact values at {m:30deg}, {m:45deg} and {m:60deg}, and the height of a wave. It uses <a href="quadratics.html">Quadratics</a> to factorise. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees on this page. The formulae are the same in radians, with only the unit changed.</p></div>
+    <div class="key"><p>This page builds on <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>: sec, cosec and cot, the identities {m:1+tan^2(theta)=sec^2(theta)} and {m:1+cot^2(theta)=cosec^2(theta)}, and the inverse functions {m:sin^(-1)}, {m:cos^(-1)} and {m:tan^(-1)}. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: {m:sin^2(theta)+cos^2(theta)=1}, {m:tan(theta)=frac(sin(theta), cos(theta))} and solving an equation for every angle in an interval. It uses <a href="trig-graphs.html">Trigonometric graphs and exact values</a> for the exact values at {m:30deg}, {m:45deg} and {m:60deg}, and the height of a wave. It uses <a href="quadratics.html">Quadratics</a> to factorise. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees on this page. Later you will meet another unit for angles, the radian, in the topic Radians, arcs and sectors. The formulae are the same there.</p></div>
     <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is printed in the formula booklet. The OCR and MEI formula booklets print the addition formulae, so they are <b>[Given]</b> there. The AQA and Edexcel lists of formulae you must learn leave them out, so check your own board&rsquo;s booklet and learn them if it does not print them. The double-angle formulae and the method for the R-form are <b>[Learn]</b>.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Type an angle as a number, like 60. Type a list of angles like 60 or 300. Type a root like sqrt(3), a fraction like 5/4 and a power like cos^2(x). Write a sum of roots like (sqrt(6)+sqrt(2))/4. Round only at the end, and round the way the question says.</p></div>
   </div>
@@ -172,28 +172,30 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Where the addition formulae come from</h2>
-    <p>The boards ask you to understand a geometrical proof of the addition formulae. MEI exams give you the starting point of the proof. The proof below uses only the distance formula, {m:sin^2+cos^2=1} and a rotation. First it proves the formula for {m:cos(A-B)}. Then the other five follow from it.</p>
+    <p>The boards ask you to understand a geometrical proof of the addition formulae. MEI exams give you the starting point of the proof. The proof below uses only Pythagoras, {m:sin^2+cos^2=1} and a rotation. First it proves the formula for {m:cos(A-B)}. Then the other five follow from it.</p>
     <figure class="figure-lg">{fig:trig-compound-circle}<figcaption>Look at the half circle of radius 1. The point P is at the angle A and the point Q is at the angle B. The picture shows {m:A=70deg} and {m:B=20deg}, but the proof does not depend on those values. The short dashed arc is the angle POQ, which is {m:A-B}.</figcaption></figure>
     <span id="proof-cos-a-minus-b"></span>
     <div class="key">
       <p><b>Proof you should understand and be able to follow.</b> The formula for {m:cos(A-B)}.</p>
       <ol class="steps">
         <li>Draw a circle of radius 1 with centre O. Mark P at the angle A and Q at the angle B. Then {m:P=(cos(A), sin(A))} and {m:Q=(cos(B), sin(B))}.</li>
-        <li>Use the distance formula: {m:PQ^2=(cos(A)-cos(B))^2+(sin(A)-sin(B))^2}. Expand both brackets. The squares group into {m:cos^2(A)+sin^2(A)=1} and {m:cos^2(B)+sin^2(B)=1}. Write {m:X=cos(A) cos(B)+sin(A) sin(B)}. Then {m:PQ^2=2-2 X}.</li>
+        <li>The distance between two points comes from Pythagoras: {m:PQ^2} is the difference of the x-coordinates, squared, plus the difference of the y-coordinates, squared. So {m:PQ^2=(cos(A)-cos(B))^2+(sin(A)-sin(B))^2}.</li>
+        <li>Expand each bracket. The first gives three terms: {m:cos^2(A)}, {m:-2 cos(A) cos(B)} and {m:cos^2(B)}. The second gives {m:sin^2(A)}, {m:-2 sin(A) sin(B)} and {m:sin^2(B)}. Add all six, and group the squares: {m:cos^2(A)+sin^2(A)=1} and {m:cos^2(B)+sin^2(B)=1}. That leaves 2, take away 2 times the bracket {m:cos(A) cos(B)+sin(A) sin(B)}. To save writing, call this bracket X. Then {m:PQ^2=2-2 X}.</li>
         <li>Turn the whole picture about O by the angle B clockwise. A turn does not change distances. Q moves to {m:(1, 0)} and P moves to the point at the angle {m:A-B}. Then the x-coordinate of P is {m:cos(A-B)} and its y-coordinate is {m:sin(A-B)}.</li>
         <li>Find {m:PQ^2} again: {m:PQ^2=(cos(A-B)-1)^2+sin^2(A-B)=2-2 cos(A-B)}.</li>
         <li>The two values of {m:PQ^2} are equal, so {m:2-2 cos(A-B)=2-2 X}. Therefore {m:cos(A-B)=X}, which is {m:cos(A-B)=cos(A) cos(B)+sin(A) sin(B)}.</li>
       </ol>
-      <p>The picture has A and B between {m:0deg} and {m:90deg}, but steps 1 to 5 use only coordinates and a turn, so they work for any angles A and B.</p>
+      <p>The picture has A and B between {m:0deg} and {m:90deg}, but steps 1 to 6 use only coordinates and a turn, so they work for any angles A and B.</p>
     </div>
     <span id="proof-other-addition-formulae"></span>
     <div class="key">
-      <p><b>Proof you should understand and be able to follow.</b> The other five formulae follow from {m:cos(A-B)}. They use {m:cos(-B)=cos(B)} and {m:sin(-B)=-sin(B)}, and {m:cos(90deg-theta)=sin(theta)} and {m:sin(90deg-theta)=cos(theta)}.</p>
+      <p><b>Proof you should understand and be able to follow.</b> The other five formulae follow from {m:cos(A-B)}. They use {m:cos(-B)=cos(B)} and {m:sin(-B)=-sin(B)}, and two rules about {m:90deg-theta} that step 2 proves.</p>
       <ol class="steps">
         <li><b>{m:cos(A+B)}.</b> Replace B by {m:-B}: {m:cos(A+B)=cos(A) cos(-B)+sin(A) sin(-B)=cos(A) cos(B)-sin(A) sin(B)}.</li>
-        <li><b>{m:sin(A+B)}.</b> Write {m:sin(A+B)=cos(90deg-A-B)=cos((90deg-A)-B)}. The formula for {m:cos(A-B)} with {m:90deg-A} in place of A gives {m:cos(90deg-A)cos(B)+sin(90deg-A)sin(B)=sin(A) cos(B)+cos(A) sin(B)}.</li>
+        <li><b>First, two rules.</b> Put {m:A=90deg} in the formula for {m:cos(A-B)}: {m:cos(90deg-B)=cos(90deg)cos(B)+sin(90deg)sin(B)=0*cos(B)+1*sin(B)=sin(B)}. So {m:cos(90deg-theta)=sin(theta)} for every angle. Now put {m:90deg-theta} in place of {m:theta}: {m:cos(theta)=sin(90deg-theta)}. So {m:sin(90deg-theta)=cos(theta)} for every angle too.</li>
+        <li><b>{m:sin(A+B)}.</b> Use the first rule with {m:theta=A+B}: {m:sin(A+B)=cos(90deg-A-B)=cos((90deg-A)-B)}. The formula for {m:cos(A-B)} with {m:90deg-A} in place of A gives {m:cos(90deg-A)cos(B)+sin(90deg-A)sin(B)}. The two rules with {m:theta=A} turn this into {m:sin(A) cos(B)+cos(A) sin(B)}.</li>
         <li><b>{m:sin(A-B)}.</b> Replace B by {m:-B} in the formula for {m:sin(A+B)}.</li>
-        <li><b>{m:tan(A+B)}.</b> Write {m:tan(A+B)=frac(sin(A+B), cos(A+B))}. Divide the numerator and the denominator by {m:cos(A) cos(B)}, which is allowed when {m:cos(A) cos(B) != 0}. This gives {m:frac(tan(A)+tan(B), 1-tan(A) tan(B))}. The formula for {m:tan(A-B)} follows in the same way.</li>
+        <li><b>{m:tan(A+B)}.</b> Write {m:tan(A+B)=frac(sin(A+B), cos(A+B))}. So {m:tan(A+B)=frac(sin(A) cos(B)+cos(A) sin(B), cos(A) cos(B)-sin(A) sin(B))}. Divide every term of the numerator and the denominator by {m:cos(A) cos(B)}, which is allowed when {m:cos(A) cos(B) != 0}. In the numerator, {m:frac(sin(A) cos(B), cos(A) cos(B))=tan(A)} and {m:frac(cos(A) sin(B), cos(A) cos(B))=tan(B)}. In the denominator, {m:frac(cos(A) cos(B), cos(A) cos(B))=1} and {m:frac(sin(A) sin(B), cos(A) cos(B))=tan(A) tan(B)}. This gives {m:frac(tan(A)+tan(B), 1-tan(A) tan(B))}. The formula for {m:tan(A-B)} follows in the same way.</li>
       </ol>
     </div>
     <div class="worked">
@@ -252,7 +254,7 @@
       <p class="qtext">Put {m:A=90deg} in {m:cos(A-B)=cos(A) cos(B)+sin(A) sin(B)}. Write {m:cos(90deg-B)} in its shortest form. Type it like cos(B).</p>
       <ol class="ladder"><li>Find {m:cos(90deg)} and {m:sin(90deg)}.</li><li>Put them in and simplify.</li></ol>
       <ul class="wrong"><li data-if="-sinB;-sin(B);-sin B">You used the formula for {m:cos(A+B)}, which has a minus. The formula for {m:cos(A-B)} has a plus.</li></ul>
-      <div class="solution"><p>{m:cos(90deg-B)=cos(90deg)cos(B)+sin(90deg)sin(B)=0*cos(B)+1*sin(B)=sin(B)}. This matches the rule that {m:cos(90deg-theta)=sin(theta)}.</p></div>
+      <div class="solution"><p>{m:cos(90deg-B)=cos(90deg)cos(B)+sin(90deg)sin(B)=0*cos(B)+1*sin(B)=sin(B)}. This is the rule used in the proof of {m:sin(A+B)}.</p></div>
     </div>
     <div class="q" data-answers="0.1;1/10" data-mode="value">
       <p class="qtext">The angles A and B satisfy {m:cos(A) cos(B)=0.3} and {m:sin(A) sin(B)=0.2}. Find {m:cos(A+B)}. Type only the number.</p>
@@ -530,7 +532,7 @@
       <p>Solve {m:3+5 cos(2x)=1} for {m:0deg<=x<=360deg}. Give your answers to 1 decimal place.</p>
       <ol class="steps">
         <li>{m:5 cos(2x)=-2}, so {m:cos(2x)=-0.4}. The interval for {m:2x} is {m:0deg<=2x<=720deg}.</li>
-        <li>{m:cos^(-1)(-0.4)=113.6deg}. The cosine is negative in quadrants 2 and 3, so the next angle is {m:360deg-113.6deg=246.4deg}. Add 360&deg; to each to stay inside the interval: {m:473.6deg} and {m:606.4deg}.</li>
+        <li>{m:cos^(-1)(-0.4)=113.6deg}. The cosine is negative in quadrants 2 and 3, so the next angle is {m:360deg-113.6deg=246.4deg}. Cosine repeats every 360&deg;, and the interval for {m:2x} goes up to {m:720deg}. So add 360&deg; to each to find two more angles: {m:473.6deg} and {m:606.4deg}. Adding 360&deg; again would go past {m:720deg}. That gives four values of {m:2x}.</li>
         <li>Halve each value of {m:2x}: {m:x=56.8deg}, {m:123.2deg}, {m:236.8deg} and {m:303.2deg}.</li>
       </ol>
       <!-- No figure: this is a calculator solution. -->
@@ -611,9 +613,9 @@
           </ul>
         </li>
         <li>In each form, {m:R cos(alpha)} is the number in front of the function the form names ({m:sin(theta)} in {m:R sin(theta+-alpha)}, {m:cos(theta)} in {m:R cos(theta+-alpha)}), and {m:R sin(alpha)} is the number in front of the other one. So {m:R cos(alpha)=a} and {m:R sin(alpha)=b}.</li>
-        <li>Then {m:R=sqrt(a^2+b^2)} and {m:tan(alpha)=frac(b, a)}, with {m:R>0} and {m:0deg<alpha<90deg}.</li>
+        <li>Square and add to get R. Divide to get {m:tan(alpha)}. Then {m:R=sqrt(a^2+b^2)} and {m:tan(alpha)=frac(b, a)}, with {m:R>0} and {m:0deg<alpha<90deg}.</li>
         <li>Method: choose the form whose signs match. Expand it with an addition formula. Compare the numbers in front of {m:sin(theta)} and {m:cos(theta)}. Then find R and {m:alpha}.</li>
-        <li>If both numbers in front are negative, take out a factor of {m:-1} first, then use a form above.</li>
+        <li>If both numbers in front are negative, take out a factor of {m:-1} first: {m:-3 sin(theta)-4 cos(theta)=-(3 sin(theta)+4 cos(theta))=-5 sin(theta+53.1deg)}. If only the first is negative, swap the order: {m:-3 sin(theta)+4 cos(theta)=4 cos(theta)-3 sin(theta)}, which matches the form {m:R cos(theta+alpha)}.</li>
         <li>R is the amplitude of the new wave, so the wave never goes above R or below {m:-R}. The angle {m:alpha} moves the wave sideways.</li>
         <li>Check your answer by expanding it, or by trying one angle on your calculator.</li>
       </ul>
@@ -624,7 +626,8 @@
       <ol class="steps">
         <li>Expand: {m:R sin(theta+alpha)=R cos(alpha) sin(theta)+R sin(alpha) cos(theta)}.</li>
         <li>Compare with {m:3 sin(theta)+4 cos(theta)}: {m:R cos(alpha)=3} and {m:R sin(alpha)=4}.</li>
-        <li>{m:R=sqrt(3^2+4^2)=5}. {m:tan(alpha)=frac(4, 3)}, so {m:alpha=53.1deg}, to 1 decimal place.</li>
+        <li>Square both equations and add: {m:R^2 cos^2(alpha)+R^2 sin^2(alpha)=3^2+4^2}. Since {m:cos^2(alpha)+sin^2(alpha)=1}, this is {m:R^2=25}, so {m:R=5}.</li>
+        <li>Divide the second equation by the first: {m:frac(R sin(alpha), R cos(alpha))=frac(4, 3)}. The R cancels, so {m:tan(alpha)=frac(4, 3)} and {m:alpha=53.1deg}, to 1 decimal place.</li>
         <li>So {m:3 sin(theta)+4 cos(theta)=5 sin(theta+53.1deg)}. Check: {m:5 cos(53.1deg)=3.00} and {m:5 sin(53.1deg)=4.00}, to 3 significant figures.</li>
       </ol>
     </div>
@@ -634,7 +637,7 @@
       <ol class="steps">
         <li>Expand: {m:R cos(theta+alpha)=R cos(alpha) cos(theta)-R sin(alpha) sin(theta)}.</li>
         <li>Compare: {m:R cos(alpha)=5} and {m:R sin(alpha)=12}.</li>
-        <li>{m:R=sqrt(5^2+12^2)=13}. {m:tan(alpha)=frac(12, 5)}, so {m:alpha=67.4deg}.</li>
+        <li>Square and add: {m:R^2=5^2+12^2=169}, so {m:R=13}. Divide the second equation by the first: {m:tan(alpha)=frac(12, 5)}, so {m:alpha=67.4deg}.</li>
         <li>So {m:5 cos(theta)-12 sin(theta)=13 cos(theta+67.4deg)}.</li>
       </ol>
       <!-- No figure: the triangle above shows the same idea, with the sides 5 and 12 in place of 3 and 4. -->
@@ -644,7 +647,7 @@
       <p>Write {m:2 sin(theta)-2 cos(theta)} in the form {m:R sin(theta-alpha)}, with {m:R>0} and {m:0deg<alpha<90deg}. Give R as a surd.</p>
       <ol class="steps">
         <li>Expand: {m:R sin(theta-alpha)=R cos(alpha) sin(theta)-R sin(alpha) cos(theta)}. Compare: {m:R cos(alpha)=2} and {m:R sin(alpha)=2}.</li>
-        <li>{m:R=sqrt(2^2+2^2)=sqrt(8)=2 sqrt(2)}. {m:tan(alpha)=frac(2, 2)=1}, so {m:alpha=45deg}.</li>
+        <li>Square and add: {m:R^2=2^2+2^2=8}, so {m:R=sqrt(8)=2 sqrt(2)}. Divide the second equation by the first: {m:tan(alpha)=frac(2, 2)=1}, so {m:alpha=45deg}.</li>
         <li>So {m:2 sin(theta)-2 cos(theta)=2 sqrt(2) sin(theta-45deg)}. Check at {m:theta=90deg}: the left side is 2, and {m:2 sqrt(2) sin(45deg)=2}.</li>
       </ol>
       <!-- No figure: the triangle has two equal short sides, so it is half a square. -->
@@ -720,14 +723,15 @@
         <li>So {m:a sin(theta)+b cos(theta)} takes every value from {m:-sqrt(a^2+b^2)} to {m:sqrt(a^2+b^2)}, and no value outside.</li>
         <li>To solve {m:a cos(theta)+b sin(theta)=c}, write it as {m:R cos(theta-alpha)=c}. Then {m:cos(theta-alpha)=frac(c, R)}. This has solutions only when {m:-R<=c<=R}.</li>
         <li>The interval for {m:theta-alpha} is the interval for {m:theta} moved by {m:alpha}. For {m:0deg<=theta<=360deg}, it is {m:-alpha<=theta-alpha<=360deg-alpha}. Find every angle in that interval, then add {m:alpha} to each.</li>
-        <li>The greatest value of {m:frac(1, k+R sin(theta+alpha))} is where the denominator is least, provided the denominator is always positive.</li>
+        <li>A fraction with numerator 1 is largest when its denominator is smallest: {m:frac(1, 2)} is bigger than {m:frac(1, 10)}. So the greatest value of {m:frac(1, k+R sin(theta+alpha))} is where the denominator is least. This works only when the denominator is always positive. If the denominator can be 0, the fraction is undefined there and has no greatest value. If it can be both positive and negative, the greatest value is not where the denominator is least.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: greatest and least values</h3>
       <p>Find the greatest and least values of {m:3 sin(x)+4 cos(x)}, and the values of x for {m:0deg<=x<=360deg} where they happen.</p>
       <ol class="steps">
-        <li>From the last lesson, {m:3 sin(x)+4 cos(x)=5 sin(x+53.13deg)}. The greatest value is 5 and the least value is {m:-5}.</li>
+        <li>From the last lesson, {m:3 sin(x)+4 cos(x)=5 sin(x+alpha)} with {m:tan(alpha)=frac(4, 3)}. That gave {m:alpha=53.1deg} to 1 decimal place. When you go on to use {m:alpha}, keep more figures, {m:alpha=53.13deg}, and round only at the end.</li>
+        <li>So the expression is {m:5 sin(x+53.13deg)}. The greatest value is 5 and the least value is {m:-5}.</li>
         <li>The greatest value is where {m:x+53.13deg=90deg}, so {m:x=36.87deg}, which is {m:36.9deg} to 1 decimal place.</li>
         <li>The least value is where {m:x+53.13deg=270deg}, so {m:x=216.87deg}, which is {m:216.9deg}. The picture shows both points.</li>
       </ol>
@@ -752,12 +756,23 @@
       </ol>
       <!-- No figure: this is a short note about using the form, and the graph in this lesson shows the same wave. -->
     </div>
+    <div class="worked">
+      <h3>Worked example: one over a wave</h3>
+      <p>Find the greatest and least values of {m:frac(1, 8+3 sin(x)+4 cos(x))}.</p>
+      <ol class="steps">
+        <li>From the first worked example, {m:3 sin(x)+4 cos(x)=5 sin(x+53.13deg)}. So the denominator is {m:8+5 sin(x+53.13deg)}.</li>
+        <li>The sine is between {m:-1} and 1, so the denominator is between {m:8-5=3} and {m:8+5=13}. It is always positive.</li>
+        <li>A fraction with numerator 1 is largest when its denominator is smallest. So the greatest value of the fraction is {m:frac(1, 3)}.</li>
+        <li>It is smallest when the denominator is largest. So the least value is {m:frac(1, 13)}.</li>
+      </ol>
+      <!-- No figure: the wave in the denominator is the one drawn in this lesson. -->
+    </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Given that {m:5 cos(x)+12 sin(x)=13 cos(x-67.4deg)}, solve {m:5 cos(x)+12 sin(x)=6.5} for {m:0deg<=x<=360deg}. Give your answers to 1 decimal place.</p>
       <ol class="steps">
         <li>The equation is {m:13 cos(x-67.4deg)=6.5}. Divide by 13. {m:cos(x-67.4deg)=}<span class="blank" data-answers="1/2;0.5">___</span>.</li>
-        <li>The interval for {m:x-67.4deg} is {m:-67.4deg<=x-67.4deg<=292.6deg}. The calculator gives {m:x-67.4deg=60deg}. Cosine is also positive below the x-axis, so the other angle in the interval is {m:x-67.4deg=}<span class="blank" data-answers="-60">___</span>&deg;.</li>
+        <li>The interval for {m:x-67.4deg} is {m:-67.4deg<=x-67.4deg<=292.6deg}. This interval includes some negative angles. The calculator gives {m:x-67.4deg=60deg}. Cosine has the same value at {m:-theta} as at {m:theta}. So the other angle in the interval is {m:x-67.4deg=}<span class="blank" data-answers="-60">___</span>&deg;. (The usual second angle, {m:300deg}, is outside the interval.)</li>
         <li>Add 67.4&deg; to each angle. {m:x=127.4deg} or {m:x=}<span class="blank" data-answers="7.4">___</span>&deg;.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:cos(x-67.4deg)=frac(6.5, 13)=frac(1, 2)}. The angles are {m:60deg} and {m:-60deg}, so {m:x=127.4deg} and {m:x=7.4deg}. Both are in the interval. The angle {m:x-67.4deg=300deg} also has cosine {m:frac(1, 2)}, but it gives {m:x=367.4deg}, which is outside the interval.</p></details>
@@ -797,6 +812,12 @@
       <ol class="ladder"><li>Find the greatest value of the left-hand side.</li><li>Compare it with 14.</li></ol>
       <ul class="wrong"><li data-if="2">The equation turns into {m:cos(x-alpha)=frac(14, 13)}, which is more than 1. A cosine is never more than 1, so there are no solutions.</li></ul>
       <div class="solution"><p>{m:R=sqrt(5^2+12^2)=13}, so {m:5 cos(x)+12 sin(x)} is never more than 13. It cannot equal 14, so there are no solutions.</p></div>
+    </div>
+    <div class="q" data-answers="1/8;0.125" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:frac(1, 25+8 sin(x)+15 cos(x))}. Type it like 2/9.</p>
+      <ol class="ladder"><li>The fraction is greatest when its denominator is least.</li><li>Write {m:8 sin(x)+15 cos(x)} as {m:R sin(x+alpha)}. Its least value is {m:-R}. Check that the denominator stays positive.</li></ol>
+      <ul class="wrong"><li data-if="1/42">You used the greatest value of the denominator. The fraction is greatest when the denominator is least.</li><li data-if="1/2;0.5">You added 8 and 15 to get R. {m:R=sqrt(8^2+15^2)}, so square each number first.</li></ul>
+      <div class="solution"><p>{m:R=sqrt(8^2+15^2)=sqrt(289)=17}. So the denominator is between {m:25-17=8} and {m:25+17=42}, and it is always positive. The fraction is greatest where the denominator is least, so its greatest value is {m:frac(1, 8)}.</p></div>
     </div>
     <div class="q" data-answers="20" data-mode="value">
       <p class="qtext">The height of a tide marker, in metres, is {m:H=10+6 sin(15t)+8 cos(15t)}, where t is in hours and the angle {m:15t} is in degrees. Find the greatest value of H. Type only the number.</p>
@@ -955,10 +976,10 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
     <div class="q" data-answers="45" data-mode="value" data-marks="4">
       <p class="qtext">[4 marks] The line {m:L_1} has gradient 3 and the line {m:L_2} has gradient {m:frac(1, 2)}. Both lines slope upwards from left to right. Find the acute angle between the two lines, in degrees. Type only the number. <span class="uses"><b>Also uses:</b> <a href="straight-lines.html">Straight lines</a>.</span></p>
-      <ol class="ladder"><li>The gradient of a line is the tangent of the angle it makes with the positive x-axis. Call the two angles A and B.</li><li>The angle between the lines is {m:A-B}. Use the tangent formula.</li></ol>
+      <ol class="ladder"><li>Gradient is rise divided by run. Draw a right-angled triangle under the line: the rise is the opposite side and the run is the adjacent side. So the gradient is the tangent of the angle the line makes with the positive x-axis. Call the two angles A and B.</li><li>The angle between the lines is {m:A-B}. Use the tangent formula.</li></ol>
       <ul class="wrong"><li data-if="1">That is {m:tan(A-B)}. The question asks for the angle, so use the inverse tangent.</li><li data-if="71.6;71.57">That is the angle that {m:L_1} makes with the x-axis. The angle between the lines is the difference of the two angles.</li><li data-if="26.6;26.57">That is the angle that {m:L_2} makes with the x-axis. The angle between the lines is the difference of the two angles.</li></ul>
       <div class="solution">
-        <p>{m:tan(A)=3} and {m:tan(B)=frac(1, 2)}. {m:tan(A-B)=frac(3-1/2, 1+3*1/2)=frac(5/2, 5/2)=1}. So the angle between the lines is {m:A-B=tan^(-1)(1)=45deg}.</p>
+        <p>A line with gradient m makes an angle with the x-axis whose tangent is m (rise over run). So {m:tan(A)=3} and {m:tan(B)=frac(1, 2)}. {m:tan(A-B)=frac(3-1/2, 1+3*1/2)=frac(5/2, 5/2)=1}. So the angle between the lines is {m:A-B=tan^(-1)(1)=45deg}.</p>
         <ul class="markscheme"><li><b>B1</b> for {m:tan(A)=3} and {m:tan(B)=frac(1, 2)}</li><li><b>M1</b> for the formula for {m:tan(A-B)}</li><li><b>A1</b> for {m:tan(A-B)=1}</li><li><b>A1</b> for {m:45deg}</li></ul>
       </div>
     </div>
@@ -1083,7 +1104,7 @@
       <li>Putting {m:tan(alpha)=frac(a, b)} the wrong way up in the R-form. {m:R sin(alpha)} is the number in front of the <em>other</em> function, and it goes in the numerator.</li>
       <li>Missing solutions at the ends of the interval, such as {m:x=0deg} and {m:x=360deg}.</li>
       <li>Trying to solve {m:a cos(x)+b sin(x)=c} when {m:c} is bigger than R in size. There are no solutions.</li>
-      <li>Having the calculator in radian mode when the question uses degrees.</li>
+      <li>Having the calculator in the wrong angle mode. Every angle on this page is in degrees, so the screen should show D or DEG.</li>
     </ul>
   </div>
 </section>

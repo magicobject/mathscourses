@@ -211,6 +211,7 @@ const CHECKS: Check[] = [
   { find: '20 cos(x)+21 sin(x)=29 cos(x-alpha). Find the smallest value of x', answer: String(r1(peak((x) => 20 * C(x) + 21 * S(x), 0, 360).at)), slips: [{ value: String(r1(atanD(20 / 21))), says: /tan\(alpha\) upside down.*21.*numerator/ }] },
   { find: 'Solve sin(x)+cos(x)=1 for', answer: listX((x) => S(x) + C(x) - 1, 0, 360), slips: [{ value: '0 or 90', says: /misses a solution.*360deg/ }] },
   { find: 'How many solutions does 5 cos(x)+12 sin(x)=14 have', answer: String(sols((x) => 5 * C(x) + 12 * S(x) - 14, 0, 360).length), slips: [{ value: '2', says: /frac\(14, 13\), which is more than 1.*no solutions/ }] },
+  { find: 'Find the greatest value of frac(1, 25+8 sin(x)+15 cos(x))', answer: String(1 / (25 + trough((x) => 8 * S(x) + 15 * C(x), 0, 360).value)), slips: [{ value: String(1 / (25 + Math.hypot(8, 15))), says: /greatest value of the denominator.*least/ }, { value: String(1 / (25 - (8 + 15))), says: /added 8 and 15.*square each number/ }] },
   { find: 'Find the greatest value of H', answer: cleanStr(Math.round(peak((t) => 10 + 6 * S(15 * t) + 8 * C(15 * t), 0, 24).value * 1e6) / 1e6), slips: [{ value: '24', says: /added all three numbers.*sqrt\(6\^2\+8\^2\)/ }] },
   // ----- flip it -----
   { find: 'cos(50deg)cos(10deg)-sin(50deg)sin(10deg)', answer: cleanStr(C(50) * C(10) - S(50) * S(10)), slips: [{ value: String(t3(C(40))), says: /That is cos\(40deg\).*cos\(A\+B\).*50deg\+10deg/ }] },
@@ -589,7 +590,7 @@ test('lesson 2: every step of the proof is right, and the other five formulae fo
   expect(Math.hypot(C(150) - C(30), S(150) - S(30))).toBeCloseTo(SQ3, 12);
   expect(2 - 2 * C(180)).toBe(4);
   const text = plain(SOURCE);
-  expect(text).toContain('The picture has A and B between 0deg and 90deg, but steps 1 to 5 use only coordinates and a turn, so they work for any angles A and B.');
+  expect(text).toContain('The picture has A and B between 0deg and 90deg, but steps 1 to 6 use only coordinates and a turn, so they work for any angles A and B.');
   expect(text).toContain('The boards ask you to understand a geometrical proof of the addition formulae. MEI exams give you the starting point of the proof.');
 });
 
@@ -795,7 +796,7 @@ test('lesson 6: the four R-forms are right for positive a and b, with R and alph
   const text = plain(SOURCE);
   expect(text).toContain('In each form, R cos(alpha) is the number in front of the function the form names');
   expect(text).toContain('Then R=sqrt(a^2+b^2) and tan(alpha)=frac(b, a), with R>0 and 0deg<alpha<90deg.');
-  expect(text).toContain('If both numbers in front are negative, take out a factor of -1 first, then use a form above.');
+  expect(text).toContain('If both numbers in front are negative, take out a factor of -1 first: -3 sin(theta)-4 cos(theta)=-(3 sin(theta)+4 cos(theta))=-5 sin(theta+53.1deg). If only the first is negative, swap the order: -3 sin(theta)+4 cos(theta)=4 cos(theta)-3 sin(theta), which matches the form R cos(theta+alpha).');
 });
 
 test('lesson 7: the range of a wave, when an equation has solutions, and the shifted interval, found by scanning', () => {
@@ -876,7 +877,7 @@ test('lesson 7: the range of a wave, when an equation has solutions, and the shi
   expect(text).toContain('So a sin(theta)+b cos(theta) takes every value from -sqrt(a^2+b^2) to sqrt(a^2+b^2), and no value outside.');
   expect(text).toContain('This has solutions only when -R<=c<=R.');
   expect(text).toContain('For 0deg<=theta<=360deg, it is -alpha<=theta-alpha<=360deg-alpha.');
-  expect(text).toContain('is where the denominator is least, provided the denominator is always positive.');
+  expect(text).toContain('is where the denominator is least. This works only when the denominator is always positive.');
 });
 
 test('every calculation {m:a=b=c} on the page is right', () => {
@@ -1365,7 +1366,7 @@ test('the page keeps to its scope: no calculus, no radians beyond a bridge, no h
   expect(text.match(/differentiat|derivative|integrat|integral|maclaurin|hyperbolic|complex number|fourier|sum-to-product|factor formulae/i)?.[0]).toBeUndefined();
   // the page is in degrees: radians are named only to say the formulae still work
   expect((plain(SOURCE).match(/radian/gi) ?? []).length).toBeLessThanOrEqual(4);
-  expect(text).toContain('Angles are in degrees on this page. The formulae are the same in radians, with only the unit changed.');
+  expect(text).toContain('Angles are in degrees on this page. Later you will meet another unit for angles, the radian, in the topic Radians, arcs and sectors. The formulae are the same there.');
   expect(plain(SOURCE)).not.toMatch(/\bpi\b|[0-9]pi|\bpi\//);
 });
 

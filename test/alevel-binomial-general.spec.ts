@@ -454,7 +454,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(why[1]).toContain('n(n - 1)/2! = (-1)(-2)/2 = 1');
   expect(why[1]).toContain('0.9048 at x = 0.1 instead of 0.909');
   // lesson 1: why (1+x)^(1/2) never stops: no factor is zero, whereas 3 stops at x^4 and -1 never stops
-  expect(correctText('Why does the expansion of (1+x)^(1/2) never stop')).toBe('No factor n - r is ever 0, because 1/2 is not a positive whole number');
+  expect(correctText('Why does the expansion of (1+x)^(1/2) never stop')).toBe('No factor in the numerator is ever 0, because 1/2 is not a positive whole number');
   expect(NEVER(n12)).toBe(true);
   expect(NEVER(F(-1))).toBe(true);
   expect(binom(F(3), 4).n).toBe(0n);
@@ -1169,7 +1169,8 @@ test('every question that asks for an expansion or an estimate states the range 
 test('the page states the condition on each general rule exactly, and each is true', () => {
   const text = plain(SOURCE);
   expect(text).toContain('The expansion of (1+x)^n, where n is negative or a fraction, is valid when abs(x) < 1. That is -1 < x < 1.');
-  expect(text).toContain('When n is a positive whole number, the factor (n-n)=0 appears and the expansion stops at the term in x^n. It is then true for every x.');
+  expect(text).toContain('When n is a positive whole number, the terms stop. Try n=2. The coefficient of x^3 is frac(2*1*0, 3!)=0, and every later coefficient also contains the factor 0. So (1+x)^2 stops at x^2. It is then true for every x.');
+  expect(text).toContain('They go down by 1 from a number that is not whole, so they never land on 0, and the terms never stop.');
   expect(text).toContain('The inequality is strict: the ends x=1 and x=-1 are not in the range.');
   expect(text).toContain('For a negative or fractional n, the expansion is valid when abs(bx) < 1.');
   expect(text).toContain('On this page a is positive.');
@@ -1179,6 +1180,8 @@ test('the page states the condition on each general rule exactly, and each is tr
   expect(text).toContain('The nCr button on your calculator needs a positive whole number n.');
   // the claims behind them, checked with exact arithmetic
   expect(binom(F(7), 8).n).toBe(0n); // the factor (n - n) = 0 in the term in x^(n+1)
+  expect(binom(F(2), 3).n).toBe(0n); // the page's example: n = 2 stops at x^2
+  expect(binom(F(2), 2).n).not.toBe(0n);
   expect(binom(F(7), 7).n).not.toBe(0n);
   expect([0.5, -0.5, 0.9].every((t) => Math.abs(floatSum(-1, 1, 1, t, 600) - 1 / (1 + t)) < 1e-6)).toBe(true);
   // |bx| = |b||x|, so |bx| < 1 is |x| < 1/|b| for b not 0 (positive and negative b)
@@ -1193,7 +1196,7 @@ test('the page states the condition on each general rule exactly, and each is tr
 
 test('the formula-sheet remarks are honest: [Given] and [Learn] are marked and no board is named for what every board needs', () => {
   const text = plain(SOURCE);
-  expect(text).toContain('[Given] The series for (1+x)^n is on the formula sheet of AQA and OCR, so you must know how to use it: check your own board\'s sheet to see exactly what it gives. On the OCR A and MEI sheets, abs(x) < 1 is printed next to the series. [Learn] You must remember how the range changes to abs(frac(bx, a)) < 1 for (a+bx)^n, and the step of taking a^n out of the bracket.');
+  expect(text).toContain('[Given] The series for (1+x)^n is on the formula sheet of AQA and OCR, so you must know how to use it: check your own board\'s sheet to see exactly what it gives. On the OCR A and MEI sheets, abs(x) < 1 is printed next to the series. The bars mean the size of x, ignoring its sign, so abs(x) < 1 means x is between -1 and 1. Lesson 2 explains this. [Learn] You must remember how the range changes to abs(frac(bx, a)) < 1 for (a+bx)^n, and the step of taking a^n out of the bracket.');
   expect((SOURCE.match(/<b>\[Given\]<\/b>/g) ?? []).length).toBe(2);
   expect((SOURCE.match(/<b>\[Learn\]<\/b>/g) ?? []).length).toBe(3);
   expect(SOURCE).not.toMatch(/\[Edx\]|\[MEI\]|\[OCR\]|\[AQA\]/);
