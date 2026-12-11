@@ -47,14 +47,21 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520 }) {
   return plane({ grid: false, ticks: false, tickLabels: false, width: W, height, top, bottom: BOTTOM, xmin, xmax, ymin, ymax });
 }
 
-/** A key row: a sample of how something is drawn, then what it is. */
+/**
+ * A key row: a sample of how something is drawn, then what it is. `shade` and `hatch` are regions (outlined in ink);
+ * `shade-strip` and `hatch-strip` are strips, and their sample is drawn exactly as a strip is (same fill or hatch, same outline).
+ */
 function keyRow(p, id, row, cls, text) {
   const y = 40 + ROW * row;
-  if (cls === 'shade' || cls === 'hatch') {
+  if (cls === 'shade' || cls === 'hatch' || cls === 'shade-strip' || cls === 'hatch-strip') {
     const x0 = LEFT;
     const pts = `${x0},${y - 20} ${x0 + 56},${y - 20} ${x0 + 56},${y + 2} ${x0},${y + 2}`;
-    p.raw(cls === 'hatch' ? `<polygon class="shade-hatch" fill="url(#hatch)" points="${pts}"/>` : `<polygon class="shade" points="${pts}"/>`);
-    p.raw(`<polyline class="axis" fill="none" points="${pts} ${x0},${y - 20}"/>`);
+    if (cls.endsWith('-strip')) {
+      p.raw(shapeOf(pts, cls === 'hatch-strip', true));
+    } else {
+      p.raw(shapeOf(pts, cls === 'hatch', false));
+      p.raw(`<polyline class="axis" fill="none" points="${pts} ${x0},${y - 20}"/>`);
+    }
   } else {
     p.raw(`<line class="${cls}" x1="${LEFT}" y1="${y - 8}" x2="${LEFT + 56}" y2="${y - 8}"/>`);
   }
@@ -80,16 +87,21 @@ function fill(p, id, { name, upper, lower = () => 0, from, to, hatch = false, la
   if (text) PENDING[id].regions.push({ name, upper, lower, from, to, text });
 }
 
-/** A filled polygon through graph points, shaded or hatched. */
-function polygon(p, pts, hatch) {
-  const poly = pts.map(([x, y]) => `${f2(p.X(x))},${f2(p.Y(y))}`).join(' ');
-  p.raw(hatch ? `<polygon class="shade-hatch" fill="url(#hatch)" points="${poly}"/>` : `<polygon class="shade" points="${poly}"/>`);
+/** One shaded or hatched polygon. A strip also carries the class `strip`, which outlines it (public/css/book-alevel.css). */
+function shapeOf(points, hatch, isStrip) {
+  const cls = `${hatch ? 'shade-hatch' : 'shade'}${isStrip ? ' strip' : ''}`;
+  return `<polygon class="${cls}"${hatch ? ' fill="url(#hatch)"' : ''} points="${points}"/>`;
+}
+
+/** A filled polygon through graph points, shaded or hatched (`isStrip`: a thin strip, outlined). */
+function polygon(p, pts, hatch, isStrip = false) {
+  p.raw(shapeOf(pts.map(([x, y]) => `${f2(p.X(x))},${f2(p.Y(y))}`).join(' '), hatch, isStrip));
 }
 
 /** A thin rectangle from y = low to y = high, from x = from to x = to (a strip). */
 function rect(p, id, { name, from, to, low = 0, high, hatch = false }) {
   ITEMS[id].push({ name, kind: 'rect', from, to, low, high, hatch });
-  polygon(p, [[from, low], [to, low], [to, high], [from, high]], hatch);
+  polygon(p, [[from, low], [to, low], [to, high], [from, high]], hatch, true);
 }
 
 /** A region between two curves of y, given as x = left(y) and x = right(y) from y = from to y = to. */
@@ -105,7 +117,7 @@ function fillY(p, id, { name, left = () => 0, right, from, to, hatch = false }) 
 /** A thin rectangle across a region of y: from x = left to x = right, from y = from to y = to. */
 function rectY(p, id, { name, left, right, from, to, hatch = true }) {
   ITEMS[id].push({ name, kind: 'rectY', left, right, from, to, hatch });
-  polygon(p, [[left, from], [right, from], [right, to], [left, to]], hatch);
+  polygon(p, [[left, from], [right, from], [right, to], [left, to]], hatch, true);
 }
 
 /** A marked point (a filled dot). With `text`, its label is placed by finish(), at the nearest clear spot. */
@@ -313,7 +325,7 @@ export const FIGURES = {
     const id = 'area-between-curves-strips-lower';
     const p = sketch(id, FIG_STRIP_RANGE);
     keyRow(p, id, 0, 'curve', 'y = x^2');
-    keyRow(p, id, 1, 'shade', 'six strips, left-edge heights');
+    keyRow(p, id, 1, 'shade-strip', 'six strips, left-edge heights');
     strips(p, id, { fn: sq, a: 0, b: 3, n: 6, kind: 'left' });
     draw(p, id, [{ name: 'f', fn: sq, from: 0, to: 3.1 }]);
     mark(p, id, { name: 'end', x: 3, y: 9, text: '(3, 9)' });
@@ -328,7 +340,7 @@ export const FIGURES = {
     const id = 'area-between-curves-strips-upper';
     const p = sketch(id, FIG_STRIP_RANGE);
     keyRow(p, id, 0, 'curve', 'y = x^2');
-    keyRow(p, id, 1, 'shade', 'six strips, right-edge heights');
+    keyRow(p, id, 1, 'shade-strip', 'six strips, right-edge heights');
     strips(p, id, { fn: sq, a: 0, b: 3, n: 6, kind: 'right' });
     draw(p, id, [{ name: 'f', fn: sq, from: 0, to: 3.1 }]);
     mark(p, id, { name: 'end', x: 3, y: 9, text: '(3, 9)' });
@@ -343,8 +355,8 @@ export const FIGURES = {
     const id = 'area-between-curves-strips-line';
     const p = sketch(id, { xmin: -0.4, xmax: 2.8, ymin: -0.3, ymax: 2.6, rows: 3, height: 560 });
     keyRow(p, id, 0, 'curve', 'y = x');
-    keyRow(p, id, 1, 'shade', 'lower strips (left-edge heights)');
-    keyRow(p, id, 2, 'hatch', 'the extra in the upper strips');
+    keyRow(p, id, 1, 'shade-strip', 'lower strips (left-edge heights)');
+    keyRow(p, id, 2, 'hatch-strip', 'the extra in the upper strips');
     strips(p, id, { fn: (x) => x, a: 0, b: 2, n: 4, kind: 'both' });
     draw(p, id, [{ name: 'f', fn: (x) => x, from: 0, to: 2.1 }]);
     mark(p, id, { name: 'end', x: 2, y: 2, text: '(2, 2)' });
@@ -359,7 +371,7 @@ export const FIGURES = {
     const id = 'area-between-curves-strips-four';
     const p = sketch(id, { xmin: -0.4, xmax: 2.8, ymin: -0.5, ymax: 5, rows: 2, height: 540 });
     keyRow(p, id, 0, 'curve', 'y = x^2');
-    keyRow(p, id, 1, 'shade', 'four equal strips under the curve');
+    keyRow(p, id, 1, 'shade-strip', 'four equal strips under the curve');
     strips(p, id, { fn: sq, a: 0, b: 2, n: 4, kind: 'left' });
     draw(p, id, [{ name: 'f', fn: sq, from: 0, to: 2.2 }]);
     return finish(p, {
@@ -374,7 +386,7 @@ export const FIGURES = {
     const down = (x) => 4 - x * x;
     const p = sketch(id, { xmin: -0.4, xmax: 2.8, ymin: -0.5, ymax: 4.8, rows: 2, height: 540 });
     keyRow(p, id, 0, 'curve', 'y = 4 - x^2');
-    keyRow(p, id, 1, 'shade', 'four strips, left-edge heights');
+    keyRow(p, id, 1, 'shade-strip', 'four strips, left-edge heights');
     strips(p, id, { fn: down, a: 0, b: 2, n: 4, kind: 'left' });
     draw(p, id, [{ name: 'f', fn: down, from: -0.2, to: 2.2 }]);
     return finish(p, {
@@ -391,7 +403,7 @@ export const FIGURES = {
     const p = sketch(id, { xmin: -0.5, xmax: 4, ymin: -1, ymax: 10, rows: 3, height: 600 });
     keyRow(p, id, 0, 'curve', 'upper curve y = 6x - x^2');
     keyRow(p, id, 1, 'curve-b', 'lower curve y = x^2');
-    keyRow(p, id, 2, 'hatch', 'one thin strip at x = 1');
+    keyRow(p, id, 2, 'hatch-strip', 'one thin strip at x = 1');
     fill(p, id, { name: 'lens', upper: up, lower: sq, from: 0, to: 3 });
     rect(p, id, { name: 'strip', from: 0.9, to: 1.1, low: 1, high: 5, hatch: true });
     draw(p, id, [{ name: 'upper', fn: up, from: 0, to: 4 }, { name: 'lower', fn: sq, cls: 'curve-b', from: 0, to: 3.2 }]);
@@ -657,7 +669,7 @@ export const FIGURES = {
     const p = sketch(id, { xmin: -1.6, xmax: 2.7, ymin: -0.6, ymax: 5.2, rows: 3, height: 640 });
     keyRow(p, id, 0, 'curve', 'y = x^2, with x at least 0');
     keyRow(p, id, 1, 'shade', 'the region, from y = 1 to y = 4');
-    keyRow(p, id, 2, 'hatch', 'one thin strip at y = 2');
+    keyRow(p, id, 2, 'hatch-strip', 'one thin strip at y = 2');
     fillY(p, id, { name: 'region', right: Math.sqrt, from: 1, to: 4 });
     rectY(p, id, { name: 'strip', left: 0, right: Math.SQRT2, from: 1.9, to: 2.1 });
     hguide(p, id, { name: 'low', y: 1, to: 1, text: 'y = 1' });
@@ -677,7 +689,7 @@ export const FIGURES = {
     const p = sketch(id, { xmin: -0.3, xmax: 1.6, ymin: -0.2, ymax: 1.6, rows: 3, height: 600 });
     keyRow(p, id, 0, 'curve', 'y = x^2');
     keyRow(p, id, 1, 'curve-b', 'y = x');
-    keyRow(p, id, 2, 'hatch', 'one thin strip at y = 0.25');
+    keyRow(p, id, 2, 'hatch-strip', 'one thin strip at y = 0.25');
     fillY(p, id, { name: 'region', left: (y) => y, right: Math.sqrt, from: 0, to: 1 });
     rectY(p, id, { name: 'strip', left: 0.25, right: 0.5, from: 0.22, to: 0.28 });
     draw(p, id, [{ name: 'parabola', fn: sq, from: 0, to: 1.25 }, { name: 'line', fn: (x) => x, cls: 'curve-b', from: 0, to: 1.5 }]);

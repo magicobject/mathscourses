@@ -885,10 +885,14 @@ test('every mapping diagram is read back from its arrows and is the rule the pag
       const from = texts.find((t) => t.side === 'L' && t.value === a.from)!;
       const to = texts.find((t) => t.side === 'R' && t.value === a.to)!;
       expect(Math.abs(a.y1 - (from.y - 8)), `${id}: arrow ${a.from} leaves its row`).toBeLessThan(1);
-      expect(Math.abs(a.y2 - (to.y - 8)), `${id}: arrow ${a.from} arrives at its row`).toBeLessThan(1);
+      // arrows that land on the same output are spread 20px apart about its row, so a lone arrow lands on the row exactly and two land within 10px of it
+      const sameLanding = arrows.filter((o) => o.to === a.to);
+      expect(Math.abs(a.y2 - (to.y - 8)), `${id}: arrow ${a.from} arrives at its row`).toBeLessThanOrEqual(sameLanding.length === 1 ? 1 : 10.5);
       expect(a.x1).toBeGreaterThan(from.x);
       expect(a.x2).toBeLessThan(to.x);
     }
+    // two arrowheads that land on one output do not overlap: their tips are at least 16px apart (a head is 14px tall)
+    for (const a of arrows) for (const o of arrows) if (a !== o && a.to === o.to) expect(Math.abs(a.y2 - o.y2), `${id}: arrows ${a.from} and ${o.from} land apart`).toBeGreaterThanOrEqual(16);
     // rows of one column are at least 40px apart, so the numbers do not touch
     for (const side of ['L', 'R']) { const ys = texts.filter((t) => t.side === side).map((t) => t.y).sort((a, b) => a - b); for (let i = 1; i < ys.length; i += 1) expect(ys[i] - ys[i - 1], `${id}: ${side} rows`).toBeGreaterThanOrEqual(40); }
   }
