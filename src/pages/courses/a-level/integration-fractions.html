@@ -75,7 +75,7 @@
   <div class="wrap narrow">
     <h2>1. One bracket in the denominator</h2>
     <p>From <a href="integration-standard.html">Integrating standard functions</a> you know that {m:int() frac(1, a x+b) dx=frac(1, a) ln(abs(a x+b))+c}. Each piece of a partial fraction with one straight-line bracket in the denominator is this rule with a number in the {term:numerator|numerator}. This lesson fixes the rule and the conditions it needs, because every later lesson ends by using it.</p>
-    <p>The rule divides by p because differentiating a logarithm of {m:p x+q} brings a factor p in. Integrating must undo that factor.</p>
+    <p>From here on this page writes the bracket as {m:p x+q}, because the letters a and b are needed for other numbers in lesson 3. The rule is then {m:int() frac(1, p x+q) dx=frac(1, p) ln(abs(p x+q))+c}. It divides by p because differentiating a logarithm of {m:p x+q} brings a factor p in. Integrating must undo that factor.</p>
     <figure class="figure-lg">{fig:integration-fractions-linear-area}<figcaption>The curve y = 3/(2x + 1) starts at (0, 3) and passes through (2, 3/5). The shaded area is under the curve from x = 0 to x = 2. A worked example below finds its exact value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> integrating {m:frac(A, p x+q)}. <b>[Rebuild]</b></p>
@@ -181,17 +181,18 @@
 <section>
   <div class="wrap narrow">
     <h2>2. A squared bracket in the denominator</h2>
-    <p>A repeated bracket gives a piece such as {m:frac(3, (x+2)^2)}. It does not give a logarithm. Write it as {m:3(x+2)^(-2)} and use the power rule. Pieces of this kind appear in lesson 4.</p>
+    <p>A repeated bracket gives a piece such as {m:frac(3, (x+2)^2)}. It does not give a logarithm. Write it as {m:3(x+2)^(-2)} and use the power rule for a linear bracket (section 8 of <a href="integration-basics.html">Integration as reverse differentiation</a>). Pieces of this kind appear in lesson 4.</p>
     <p>The comparison with lesson 1 is the point of this lesson. The power {m:-1} gives {m:ln}. The power {m:-2} gives the power {m:-1}.</p>
     <figure class="figure-lg">{fig:integration-fractions-squared-area}<figcaption>The curve y = 4/(x + 1)^2 starts at (0, 4) and passes through (1, 1). The shaded area is under the curve from x = 0 to x = 1. A worked example below finds its value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> integrating {m:frac(A, (p x+q)^2)}. <b>[Rebuild]</b></p>
       <ul class="tick">
         <li>{m:int() frac(A, (p x+q)^2) dx=-frac(A, p(p x+q))+c}, for {m:p != 0}, on any interval where {m:p x+q != 0}.</li>
-        <li>It comes from the power rule: {m:frac(A, (p x+q)^2)=A(p x+q)^(-2)}. Add 1 to the power to get {m:(p x+q)^(-1)}. Then divide by the new power, {m:-1}, and by p. The power rule here needs the division by p for the same reason as in lesson 1.</li>
+        <li>It comes from the power rule: {m:frac(A, (p x+q)^2)=A(p x+q)^(-2)}. Add 1 to the power to get {m:(p x+q)^(-1)}. Then divide by the new power, {m:-1}, and by p.</li>
+        <li>Why divide by p: by the {term:chain-rule|chain rule}, differentiating {m:(p x+q)^(-1)} brings in a factor p, the derivative of the inner function {m:p x+q}. For example, the derivative of {m:(2x+1)^(-1)} is {m:-(2x+1)^(-2)*2=-2(2x+1)^(-2)}. Integrating must undo that factor, as it did for the logarithm in lesson 1.</li>
         <li>There is no logarithm and no modulus. Only the power {m:-1} gives a logarithm. The power {m:-2} gives the power {m:-1}.</li>
         <li>If p is negative, the two minus signs make a plus. For {m:frac(A, (1-x)^2)}, {m:p=-1}, and the integral is {m:+frac(A, 1-x)}.</li>
-        <li>Check it by differentiating. The derivative of {m:-frac(A, p)(p x+q)^(-1)} is {m:frac(A, p)(p x+q)^(-2)*p=frac(A, (p x+q)^2)}.</li>
+        <li>Check it by differentiating with the chain rule. The derivative of {m:-frac(A, p)(p x+q)^(-1)} is {m:frac(A, p)(p x+q)^(-2)*p=frac(A, (p x+q)^2)}.</li>
       </ul>
     </div>
     <div class="worked">
@@ -286,7 +287,7 @@
         <li>Step 1: factorise the denominator into straight-line brackets. Step 2: write {m:frac(A, x-a)+frac(B, x-b)}, as in <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>. This needs the numerator to have a lower degree than the denominator.</li>
         <li>Step 3: multiply both sides by the denominator and put in the values of x that make a bracket 0. Each value gives one of the letters.</li>
         <li>Step 4: integrate each piece with lesson 1. Divide each letter by the number in front of x in its bracket. Step 5: add + c.</li>
-        <li>The logarithms may be combined with the log laws: {m:ln a+ln b=ln(a b)}, {m:ln a-ln b=ln(frac(a, b))} and {m:k ln a=ln(a^k)}. Leave them separate unless the question asks for a single logarithm.</li>
+        <li>The logarithms may be combined with the log laws: {m:ln m+ln n=ln(m n)}, {m:ln m-ln n=ln(frac(m, n))} and {m:k ln m=ln(m^k)}. Leave them separate unless the question asks for a single logarithm.</li>
         <li>Do not write the logarithm of the whole denominator. {m:int() frac(3x+1, (x+1)(x+2)) dx} is not {m:ln(abs((x+1)(x+2)))}, because the numerator is not the derivative of the denominator. Lesson 6 shows when that rule does apply.</li>
         <li>Check by differentiating: each logarithm gives a fraction, and adding the fractions should give the original fraction.</li>
       </ul>
@@ -438,7 +439,7 @@
       <ol class="steps">
         <li>The previous example with the repeated bracket gives {m:F(x)=ln(x-1)+2 ln(x+2)-frac(3, x+2)}.</li>
         <li>{m:F(4)=ln 3+2 ln 6-frac(1, 2)} and {m:F(2)=ln 1+2 ln 4-frac(3, 4)}.</li>
-        <li>{m:F(4)-F(2)=ln 3+2 ln 6-2 ln 4+frac(1, 4)=ln 3+2 ln(frac(3, 2))+frac(1, 4)}.</li>
+        <li>{m:F(4)-F(2)=(ln 3+2 ln 6-frac(1, 2))-(0+2 ln 4-frac(3, 4))}, because {m:ln 1=0}. The fractions give {m:-frac(1, 2)+frac(3, 4)=frac(1, 4)}. The logarithms give {m:ln 3+2 ln 6-2 ln 4=ln 3+2(ln 6-ln 4)=ln 3+2 ln(frac(3, 2))}. So {m:F(4)-F(2)=ln 3+2 ln(frac(3, 2))+frac(1, 4)}.</li>
         <li>By the log laws, {m:ln 3+2 ln(frac(3, 2))=ln(3*frac(9, 4))=ln(frac(27, 4))}. So the area is {m:ln(frac(27, 4))+frac(1, 4)}, about 2.16.</li>
       </ol>
       <!-- The figure above shows this area. -->
@@ -529,7 +530,7 @@
         <li>The denominator is {m:x^2-1=(x-1)(x+1)}. Write {m:2x=A(x+1)+B(x-1)}. Put {m:x=1}: {m:2=2A}, so {m:A=1}. Put {m:x=-1}: {m:-2=-2B}, so {m:B=1}.</li>
         <li>{m:F(x)=ln(x-1)+ln(x+1)}, because both brackets are positive for {m:x>1}.</li>
         <li>{m:F(3)-F(2)=(ln 2+ln 4)-(ln 1+ln 3)=ln 8-ln 3=ln(frac(8, 3))}.</li>
-        <li>Check with lesson 6: the numerator {m:2x} is the derivative of the denominator {m:x^2-1}, so the integral is also {m:ln(x^2-1)}. The value {m:ln 8-ln 3} is the same.</li>
+        <li>Check with the rule from Integrating standard functions for a numerator that is the derivative of the denominator: the numerator {m:2x} is the derivative of {m:x^2-1}, so the integral is also {m:ln(x^2-1)}. Lesson 6 below comes back to this choice. The value {m:ln 8-ln 3} is the same.</li>
       </ol>
       <!-- No figure: this is a calculation with limits and the log laws. -->
     </div>
@@ -618,7 +619,7 @@
           <tr><th scope="row">The numerator is the derivative of the denominator, or a multiple of it</th><td>Take the logarithm of the denominator, times the multiple. This is the rule from <a href="integration-standard.html">Integrating standard functions</a>, <b>[Given]</b> in the AQA and OCR booklets.</td></tr>
           <tr><th scope="row">The denominator has different straight-line brackets, and the numerator has a lower degree</th><td>Partial fractions, then lessons 1 to 5.</td></tr>
           <tr><th scope="row">The denominator has a repeated bracket</th><td>Partial fractions with a piece for each power. The squared piece gives a fraction.</td></tr>
-          <tr><th scope="row">The denominator is one power of x or of a bracket, and the numerator is a sum</th><td>Split into separate fractions and use the power rule or a logarithm.</td></tr>
+          <tr><th scope="row">The denominator is a power of x alone, such as {m:x^2}, and the numerator is a sum</th><td>Split into separate fractions, one for each term of the numerator. Use the power rule or a logarithm on each. A power of a bracket, such as {m:(x+1)^2}, needs the repeated-bracket form in the row above.</td></tr>
           <tr><th scope="row">The denominator is a quadratic written out</th><td>Factorise it first, then use partial fractions.</td></tr>
         </tbody>
       </table>
@@ -662,7 +663,7 @@
       <h3>Worked example: a sum in the numerator</h3>
       <p>Find {m:int() frac(x+4, x^2) dx}, for {m:x>0}.</p>
       <ol class="steps">
-        <li>The denominator is one power of x, so split the numerator: {m:frac(x+4, x^2)=frac(1, x)+frac(4, x^2)}.</li>
+        <li>The denominator is a power of x alone, so split the numerator: {m:frac(x+4, x^2)=frac(1, x)+frac(4, x^2)}.</li>
         <li>Integrate each piece: {m:int() frac(1, x) dx=ln x} and {m:int() 4x^(-2) dx=-frac(4, x)}.</li>
         <li>So the integral is {m:ln x-frac(4, x)+c}. No partial fractions are needed.</li>
       </ol>
@@ -713,7 +714,7 @@
     </div>
     <div class="q" data-answers="3ln|x|-5/x+c;3ln(x)-5/x+c;3lnx-5/x+c;c+3ln|x|-5/x;c+3ln(x)-5/x;c+3lnx-5/x;3ln|x|-5x^(-1)+c;3ln(x)-5x^(-1)+c;3lnx-5x^(-1)+c;c+3ln|x|-5x^(-1);c+3ln(x)-5x^(-1);c+3lnx-5x^(-1);-5/x+3ln|x|+c;-5/x+3ln(x)+c;-5/x+3lnx+c;c-5/x+3ln|x|;c-5/x+3ln(x);c-5/x+3lnx;-5x^(-1)+3ln|x|+c;-5x^(-1)+3ln(x)+c;-5x^(-1)+3lnx+c;c-5x^(-1)+3ln|x|;c-5x^(-1)+3ln(x);c-5x^(-1)+3lnx" data-mode="value">
       <p class="qtext">Find {m:int() frac(3x+5, x^2) dx}, for {m:x>0}. Include + c. Type it like 2ln(x)+7/x+c.</p>
-      <ol class="ladder"><li>The denominator is one power of x. Split the numerator into two terms over {m:x^2}.</li><li>One piece gives a logarithm and the other gives a fraction.</li></ol>
+      <ol class="ladder"><li>The denominator is a power of x alone. Split the numerator into two terms over {m:x^2}.</li><li>One piece gives a logarithm and the other gives a fraction.</li></ol>
       <ul class="wrong"><li data-if="3ln|x|+5/x+c;3ln(x)+5/x+c;3lnx+5/x+c;c+3ln|x|+5/x;c+3ln(x)+5/x;c+3lnx+5/x;3ln|x|+5x^(-1)+c;3ln(x)+5x^(-1)+c;3lnx+5x^(-1)+c;c+3ln|x|+5x^(-1);c+3ln(x)+5x^(-1);c+3lnx+5x^(-1);5/x+3ln|x|+c;5/x+3ln(x)+c;5/x+3lnx+c;c+5/x+3ln|x|;c+5/x+3ln(x);c+5/x+3lnx;5x^(-1)+3ln|x|+c;5x^(-1)+3ln(x)+c;5x^(-1)+3lnx+c;c+5x^(-1)+3ln|x|;c+5x^(-1)+3ln(x);c+5x^(-1)+3lnx">You lost the minus sign on the fraction. The piece {m:frac(5, x^2)} integrates to {m:-frac(5, x)}, because the new power is {m:-1}.</li><li data-if="3ln|x|-5/x;3ln(x)-5/x;3lnx-5/x;3ln|x|-5x^(-1);3ln(x)-5x^(-1);3lnx-5x^(-1);-5/x+3ln|x|;-5/x+3ln(x);-5/x+3lnx;-5x^(-1)+3ln|x|;-5x^(-1)+3ln(x);-5x^(-1)+3lnx">You left out + c. An integral without limits always ends in + c.</li></ul>
       <div class="solution"><p>{m:frac(3x+5, x^2)=frac(3, x)+frac(5, x^2)}. So {m:int() frac(3x+5, x^2) dx=3 ln x-frac(5, x)+c}.</p></div>
     </div>
@@ -728,9 +729,9 @@
       <ul class="options">
         <li data-correct>the integral of 3/((x + 1)(x + 4))</li>
         <li data-why="The numerator 2x is the derivative of the denominator, so the answer is ln(x^2 + 1) + c. The denominator also has no straight-line brackets, so it cannot be split.">the integral of 2x/(x^2 + 1)</li>
-        <li data-why="The denominator is one power of x. Split the numerator: 1/x + 3/x^2. No partial fractions are needed.">the integral of (x + 3)/x^2</li>
+        <li data-why="The denominator is a power of x alone. Split the numerator: 1/x + 3/x^2. No partial fractions are needed.">the integral of (x + 3)/x^2</li>
       </ul>
-      <ol class="ladder"><li>Partial fractions need a denominator made of different straight-line brackets.</li><li>Check the other two for a simpler method.</li></ol>
+      <ol class="ladder"><li>Partial fractions need a denominator made of straight-line brackets, different or repeated, and a numerator with a lower degree.</li><li>Check the other two for a simpler method.</li></ol>
       <div class="solution"><p>The denominator {m:(x+1)(x+4)} has two different straight-line brackets, and the numerator has a lower degree. The other two integrals have simpler methods.</p></div>
     </div>
   </div>
@@ -885,7 +886,7 @@
     </div>
     <div class="q" data-answers="-9/16;-0.5625" data-mode="value" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Find the gradient of the curve C in part (a) at the point where {m:x=1}. Type it as a fraction, like 5/8.</p>
-      <ol class="ladder"><li>Differentiate the two pieces from part (a). Write each as a power of a bracket first.</li><li>Both pieces have the power {m:-1}, so both derivatives have the power {m:-2}.</li></ol>
+      <ol class="ladder"><li>Differentiate the two pieces from part (a). Write each as a power of a bracket first.</li><li>Both pieces have the power {m:-1}, so both derivatives have the power {m:-2}. By the chain rule the derivative of {m:(x+1)^(-1)} is {m:-(x+1)^(-2)}, because the derivative of {m:x+1} is 1.</li></ol>
       <ul class="wrong"><li data-if="9/16;0.5625">You lost the minus sign. The derivative of {m:frac(2, x+1)=2(x+1)^(-1)} is {m:-2(x+1)^(-2)}, which is negative.</li><li data-if="-1/2;-0.5">You left out the second piece. The gradient is the derivative of {m:frac(2, x+1)} plus the derivative of {m:frac(1, x+3)}.</li></ul>
       <div class="solution">
         <p>{m:y=2(x+1)^(-1)+(x+3)^(-1)}, so {m:frac(dy, dx)=-2(x+1)^(-2)-(x+3)^(-2)}. At {m:x=1}: {m:-frac(2, 4)-frac(1, 16)=-frac(9, 16)}.</p>
@@ -903,7 +904,7 @@
       </div>
     </div>
     <div class="q" data-answers="3ln3-2ln2+1;3ln3-2ln(2)+1;3ln(3)-2ln2+1;3ln(3)-2ln(2)+1;3ln3+1-2ln2;3ln3+1-2ln(2);3ln(3)+1-2ln2;3ln(3)+1-2ln(2);-2ln2+3ln3+1;-2ln2+3ln(3)+1;-2ln(2)+3ln3+1;-2ln(2)+3ln(3)+1;-2ln2+1+3ln3;-2ln2+1+3ln(3);-2ln(2)+1+3ln3;-2ln(2)+1+3ln(3);1+3ln3-2ln2;1+3ln3-2ln(2);1+3ln(3)-2ln2;1+3ln(3)-2ln(2);1-2ln2+3ln3;1-2ln2+3ln(3);1-2ln(2)+3ln3;1-2ln(2)+3ln(3)" data-mode="value" data-marks="5">
-      <p class="qtext"><b>(b)</b> [5 marks] Find the exact area of the region R in part (a). Give your answer in the form {m:p ln 3+q ln 2+r}, where p, q and r are whole numbers. Type it like 5ln3-4ln2+7.</p>
+      <p class="qtext"><b>(b)</b> [5 marks] Find the exact area of the region R in part (a). Give your answer in the form {m:a ln 3+b ln 2+c}, where a, b and c are whole numbers. Type it like 5ln3-4ln2+7.</p>
       <ol class="ladder"><li>Integrate the three pieces from part (a). The squared piece gives a fraction.</li><li>Put in the limits 3 and 1 for every piece, then collect the logarithms of 2 and of 3.</li></ol>
       <ul class="wrong"><li data-if="3ln3-4ln2-1;3ln3-4ln(2)-1;3ln(3)-4ln2-1;3ln(3)-4ln(2)-1;3ln3-1-4ln2;3ln3-1-4ln(2);3ln(3)-1-4ln2;3ln(3)-1-4ln(2);-4ln2+3ln3-1;-4ln2+3ln(3)-1;-4ln(2)+3ln3-1;-4ln(2)+3ln(3)-1;-4ln2-1+3ln3;-4ln2-1+3ln(3);-4ln(2)-1+3ln3;-4ln(2)-1+3ln(3);-1+3ln3-4ln2;-1+3ln3-4ln(2);-1+3ln(3)-4ln2;-1+3ln(3)-4ln(2);-1-4ln2+3ln3;-1-4ln2+3ln(3);-1-4ln(2)+3ln3;-1-4ln(2)+3ln(3)">You put in only the upper limit. The area is the value at the upper limit minus the value at the lower limit.</li><li data-if="3ln3-2ln2-1;3ln3-2ln(2)-1;3ln(3)-2ln2-1;3ln(3)-2ln(2)-1;3ln3-1-2ln2;3ln3-1-2ln(2);3ln(3)-1-2ln2;3ln(3)-1-2ln(2);-2ln2+3ln3-1;-2ln2+3ln(3)-1;-2ln(2)+3ln3-1;-2ln(2)+3ln(3)-1;-2ln2-1+3ln3;-2ln2-1+3ln(3);-2ln(2)-1+3ln3;-2ln(2)-1+3ln(3);-1+3ln3-2ln2;-1+3ln3-2ln(2);-1+3ln(3)-2ln2;-1+3ln(3)-2ln(2);-1-2ln2+3ln3;-1-2ln2+3ln(3);-1-2ln(2)+3ln3;-1-2ln(2)+3ln(3)">For the fraction piece you subtracted the wrong way round. {m:-frac(4, x+1)} gives {m:-1-(-2)=1}, not {m:-1}.</li></ul>
       <div class="solution">
@@ -937,10 +938,10 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why partial fractions help.</b> The identity {m:frac(3x+5, (x+1)(x+2))=frac(2, x+1)+frac(1, x+2)} is true for every x where the denominator is not 0. So the two sides have the same integral. The right side is a sum, and a sum is integrated one piece at a time.</li>
-      <li><b>Why each piece is divided by p.</b> The derivative of {m:ln(p x+q)} is {m:frac(p, p x+q)}, with the factor p from the chain rule. To get {m:frac(A, p x+q)}, the logarithm must be multiplied by {m:frac(A, p)}.</li>
+      <li><b>Why each piece is divided by p.</b> The derivative of {m:ln(p x+q)} is {m:frac(p, p x+q)}. The factor p comes from the chain rule: p is the derivative of the inner function {m:p x+q}. To get {m:frac(A, p x+q)}, the logarithm must be multiplied by {m:frac(A, p)}.</li>
       <li><b>Why a squared bracket gives no logarithm.</b> The derivative of a logarithm is a power {m:-1} of a bracket. The derivative of a power {m:-1} is a power {m:-2}. So a power {m:-2} comes from a power {m:-1}, and the only power that comes from a logarithm is {m:-1}.</li>
       <li><b>Why a repeated bracket needs two pieces.</b> A single piece {m:frac(C, (x+2)^2)} cannot make every numerator over {m:(x+2)^2}: it has only one letter, and a numerator such as {m:3x+5} has two numbers in it. The piece {m:frac(B, x+2)} supplies the second.</li>
-      <li><b>Why the modulus.</b> The function {m:frac(1, x-a)} exists on both sides of {m:x=a}, but {m:ln(x-a)} exists only to the right. The graph of {m:ln(abs(x-a))} is the graph of {m:ln(x-a)} reflected in the line {m:x=a} on the left, and a reflection changes the sign of a gradient, as the derivative of {m:ln(abs(x-a))} requires.</li>
+      <li><b>Why the modulus.</b> The function {m:frac(1, x-a)} exists on both sides of {m:x=a}, but {m:ln(x-a)} exists only to the right. For {m:x<a}, the graph of {m:ln(abs(x-a))} is the graph of {m:ln(x-a)} reflected in the line {m:x=a}. A reflection changes the sign of a gradient. The mirror image of the point x is the point {m:2a-x}, where {m:ln(x-a)} has gradient {m:frac(1, a-x)}. So at x the gradient is {m:-frac(1, a-x)=frac(1, x-a)}, which is the function you are integrating. That is why {m:ln(abs(x-a))} works on both sides of {m:x=a}.</li>
       <li><b>Why an asymptote between the limits stops the integral.</b> Near an asymptote the curve climbs without limit, and the area under it grows without limit as you come closer. The logarithm has no value there, so putting in the limits gives a number that is not an area.</li>
     </ul>
     <h2>Common traps</h2>
