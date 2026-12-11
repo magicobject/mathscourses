@@ -689,11 +689,11 @@ test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites
   expect(text).toContain('sin(sin^(-1)(x))=x and cos(cos^(-1)(x))=x, for -1<=x<=1. tan(tan^(-1)(x))=x for every x.');
   expect(text).toContain('sin^(-1)(sin(x))=x only for -90deg<=x<=90deg. cos^(-1)(cos(x))=x only for 0deg<=x<=180deg. tan^(-1)(tan(x))=x only for -90deg<x<90deg.');
   expect(text).toContain('For -1<=x<=1, both of them equal sqrt(1-x^2)');
-  expect(text).toContain('A mirror in the line y=x only works when both axes have the same scale. With angles in degrees that is not possible.');
+  expect(text).toContain('A mirror in the line y=x only works when both axes have the same scale. With angles in degrees that is not practical.');
   expect(text).toContain('So the pictures of sin^(-1)(x) and cos^(-1)(x) measure angles in');
   expect(text).toContain('A half turn, 180\u00b0, is pi radians, which is about 3.14. So 90\u00b0 is frac(pi, 2) radians, about 1.57.');
   expect([Math.PI.toFixed(2), (Math.PI / 2).toFixed(2)]).toEqual(['3.14', '1.57']);
-  expect(text).toContain('The picture of tan^(-1)(x) is not a reflection, so it is drawn in degrees, stretched upwards so that you can see the two asymptotes.');
+  expect(text).toContain('The picture of tan^(-1)(x) is not drawn as a reflection on equal scales, so it is drawn in degrees, stretched upwards so that you can see the two asymptotes.');
   expect(text).not.toContain('how an exam draws');
   expect(text).toContain('is frac(1, 1+x^2), with the angle measured in radians.');
   expect(text).toContain('Why sine, cosine and tangent need a restricted domain.');

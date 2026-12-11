@@ -737,6 +737,9 @@ test('the wording the review asked for is on the page, and the numbers in it are
   expect(BODY).toContain('a little under half of its value: about 5736 pounds');
   expect(18 + 62).toBe(80);
   expect(BODY).toContain('You added 18 to 62 and used {m:T=80 e^(-k t)}');
+  // a tangent can cross the curve at a point of inflection (y = x^3 at 0), so the definition must not say it never does
+  expect(BODY).not.toContain('without cutting across');
+  expect(BODY).toContain('touches the curve at that point and points the same way as the curve there');
   expect(BODY).toContain('{m:(1+d)^t>=1+t d}');
   expect(BODY).toContain('{m:a>0} and {m:x>0}');
   expect(BODY).toContain('with {m:A>0}, use ln');
