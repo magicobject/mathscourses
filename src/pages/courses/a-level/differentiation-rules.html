@@ -80,7 +80,7 @@
     <h2>1. The chain rule</h2>
     <p>Some functions are built in two steps. Take {m:y=(3x+1)^5}. First work out {m:3x+1}. Then raise the result to the power 5. The first step is the {term:inner-and-outer-function|inner function}. The second step is the outer function. A function built like this is a {term:composite-function|function of a function}.</p>
     <p>The power rule does not work on the whole bracket, because the bracket is not x. Think about how fast each step changes. Call the value of the bracket u. At any moment u changes 3 times as fast as x, because {m:frac(du, dx)=3}. And y changes {m:5u^4} times as fast as u, because {m:frac(dy, du)=5u^4}. So y changes {m:5u^4} times 3 times as fast as x. The two rates multiply.</p>
-    <figure class="figure-lg">{fig:differentiation-rules-chain-gradient}<figcaption>Look at the point (1, e). The inside, {m:x^2}, has the value 1 there and is changing at the rate {m:2x=2}. The outside, {m:e^u}, is changing at the rate {m:e^1=e}. The two rates multiply, so the gradient is 2e, about 5.44. At (0, 1) the inside is changing at the rate 0, so the gradient is 0.</figcaption></figure>
+    <figure class="figure-lg">{fig:differentiation-rules-chain-gradient}<figcaption>This is a different function of a function, {m:y=e^(x^2)}. Here the inside is {m:u=x^2} and the outside is {m:e^u}. Look at the point (1, e). The inside has the value 1 there and is changing at the rate {m:2x=2}. The outside, {m:e^u}, is changing at the rate {m:e^1=e}. The two rates multiply, so the gradient is 2e, about 5.44. At (0, 1) the inside is changing at the rate 0, so the gradient is 0. The second worked example below does this step by step.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the {term:chain-rule|chain rule}. <b>[Learn]</b></p>
       <ul class="tick">
@@ -296,11 +296,11 @@
   <div class="wrap narrow">
     <h2>3. The product rule</h2>
     <p>Now take {m:y=x e^x}. It is two functions multiplied together: {m:x} and {m:e^x}. It is tempting to differentiate each factor and multiply the results. That does not work. Try {m:y=x*x=x^2}. Its derivative is {m:2x}. But each factor has derivative 1, and {m:1*1=1}, not {m:2x}.</p>
-    <p>The correct rule has two terms. Each factor takes a turn at being differentiated while the other is left alone.</p>
+    <p>The correct rule has two terms. Each factor takes a turn at being differentiated while the other is left alone. Check it on the same example. With {m:u=x} and {m:v=x}, the rule below gives {m:x*1+x*1=2x}, which is right. The reason for the two terms is in Why it works, near the end of this page.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:product-rule|product rule}. <b>[Learn]</b></p>
       <ul class="tick">
-        <li>If {m:y=u*v}, where u and v are both functions of x, then {m:frac(dy, dx)=u*frac(dv, dx)+v*frac(du, dx)}. Both u and v must be differentiable.</li>
+        <li>If {m:y=u*v}, where u and v are both functions of x, then {m:frac(dy, dx)=u*frac(dv, dx)+v*frac(du, dx)}. Both u and v must be {term:differentiable|differentiable} at that value of x: each must have a derivative there.</li>
         <li>In words: the first times the derivative of the second, plus the second times the derivative of the first.</li>
         <li>Name u and v. Write down {m:frac(du, dx)} and {m:frac(dv, dx)}. Then put the four pieces in the rule.</li>
         <li>If one factor is only a constant, you do not need the rule: {m:frac(d, dx)(5 sin(x))=5 cos(x)}.</li>
@@ -345,7 +345,7 @@
       <ol class="steps">
         <li>Let {m:u=x^2} and {m:v=(2x+1)^3}. Then {m:frac(du, dx)=2x}. For {m:frac(dv, dx)} use the chain rule: {m:3(2x+1)^2*2=6(2x+1)^2}.</li>
         <li>Put these in the rule: {m:frac(dy, dx)=x^2*6(2x+1)^2+(2x+1)^3*2x}.</li>
-        <li>Take out the common factor {m:2x(2x+1)^2}. The other factor is {m:3x+(2x+1)}.</li>
+        <li>Both terms contain {m:2x} and {m:(2x+1)^2}. The first term is {m:6x^2(2x+1)^2}, which is {m:2x(2x+1)^2} times {m:3x}. The second term is {m:2x(2x+1)^3}, which is {m:2x(2x+1)^2} times {m:(2x+1)}. Take out the common factor {m:2x(2x+1)^2}. What is left is {m:3x+(2x+1)=5x+1}.</li>
         <li>So the gradient function is {m:2x(2x+1)^2(5x+1)}.</li>
       </ol>
       <!-- No figure: this is an algebra example. -->
@@ -404,7 +404,7 @@
     <div class="key">
       <p><b>Key idea:</b> the {term:quotient-rule|quotient rule}. <b>[Given]</b></p>
       <ul class="tick">
-        <li>If {m:y=frac(u, v)}, where u and v are functions of x and {m:v != 0}, then {m:frac(dy, dx)=frac(v*frac(du, dx)-u*frac(dv, dx), v^2)}. Both u and v must be differentiable.</li>
+        <li>If {m:y=frac(u, v)}, where u and v are functions of x and {m:v != 0}, then {m:frac(dy, dx)=frac(v*frac(du, dx)-u*frac(dv, dx), v^2)}. Both u and v must be {term:differentiable|differentiable}: each must have a derivative at that value of x.</li>
         <li>In words: the denominator times the derivative of the numerator, minus the numerator times the derivative of the denominator, all over the denominator squared.</li>
         <li>The order matters. The denominator comes first. If you swap the two products, the answer has the wrong sign.</li>
         <li>You can also write {m:frac(u, v)} as {m:u*v^(-1)} and use the product rule and the chain rule. Both ways give the same answer.</li>
@@ -615,8 +615,8 @@
     <div class="key">
       <p><b>Key idea:</b> the {term:derivative-of-inverse|inverse rule}. <b>[Rebuild]</b></p>
       <ul class="tick">
-        <li>If x is a differentiable function of y, and {m:frac(dx, dy) != 0}, then {m:frac(dy, dx)=frac(1, frac(dx, dy))}.</li>
-        <li>Why: y is a function of x, and x is a function of y. The chain rule gives {m:frac(dy, dy)=frac(dy, dx)*frac(dx, dy)}, and {m:frac(dy, dy)=1}.</li>
+        <li>If x is a function of y that has a derivative {m:frac(dx, dy)}, and {m:frac(dx, dy) != 0}, then {m:frac(dy, dx)=frac(1, frac(dx, dy))}.</li>
+        <li>Why: y is a function of x, and x is a function of y. So the chain goes from y to x and back to y. The chain rule gives {m:frac(dy, dy)=frac(dy, dx)*frac(dx, dy)}. The left side is the rate at which y changes compared with y itself, which is 1, in the same way that {m:frac(d, dx)(x)=1}. So the two derivatives multiply to 1, and each is 1 divided by the other.</li>
         <li>The OCR, Edexcel and MEI specifications expect you to use this relation; check your own specification.</li>
         <li>The answer is written in terms of y. To find the gradient at a point, put in the y-coordinate of the point.</li>
         <li>Where {m:frac(dx, dy)=0} the tangent is vertical, and {m:frac(dy, dx)} does not exist there.</li>
@@ -648,7 +648,7 @@
       <p>Use the inverse rule to differentiate {m:y=x^(frac(1, 3))}, for {m:x>0}.</p>
       <ol class="steps">
         <li>Cube both sides: {m:x=y^3}. So {m:frac(dx, dy)=3y^2}.</li>
-        <li>Turn it upside down: {m:frac(dy, dx)=frac(1, 3y^2)}. The gradient does not exist where {m:y=0}.</li>
+        <li>Turn it upside down: {m:frac(dy, dx)=frac(1, 3y^2)}. Since {m:x>0}, y is not 0, so this gradient exists.</li>
         <li>Put {m:y=x^(frac(1, 3))} back: {m:y^2=x^(frac(2, 3))}, so {m:frac(dy, dx)=frac(1, 3x^(frac(2, 3)))=frac(1, 3)x^(-frac(2, 3))}. This agrees with the power rule.</li>
       </ol>
       <!-- No figure: this is an algebra check of a known result. -->
@@ -821,8 +821,8 @@
       <table class="data">
         <thead><tr><th scope="col">The outermost operation is</th><th scope="col">Rule</th><th scope="col">Condition</th></tr></thead>
         <tbody>
-          <tr><th scope="row">a sum, a difference or a constant multiple</th><td>differentiate each term; a constant multiplier stays</td><td>each term differentiable</td></tr>
-          <tr><th scope="row">a product {m:u*v}</th><td>{m:u*frac(dv, dx)+v*frac(du, dx)} <b>[Learn]</b></td><td>u and v differentiable</td></tr>
+          <tr><th scope="row">a sum, a difference or a constant multiple</th><td>differentiate each term; a constant multiplier stays</td><td>each term has a derivative</td></tr>
+          <tr><th scope="row">a product {m:u*v}</th><td>{m:u*frac(dv, dx)+v*frac(du, dx)} <b>[Learn]</b></td><td>u and v both have a derivative</td></tr>
           <tr><th scope="row">a quotient {m:frac(u, v)}</th><td>{m:frac(v*frac(du, dx)-u*frac(dv, dx), v^2)} <b>[Given]</b></td><td>{m:v != 0}</td></tr>
           <tr><th scope="row">a function of a function</th><td>{m:frac(dy, du)*frac(du, dx)} <b>[Learn]</b></td><td>both derivatives exist</td></tr>
           <tr><th scope="row">x given as a function of y</th><td>{m:frac(1, frac(dx, dy))} <b>[Rebuild]</b></td><td>{m:frac(dx, dy) != 0}</td></tr>
@@ -853,7 +853,7 @@
       <ol class="steps">
         <li>Let {m:u=x} and {m:v=(1-x^2)^(frac(1, 2))}. Then {m:frac(du, dx)=1}. By the chain rule, the derivative of v is {m:frac(1, 2)(1-x^2)^(-frac(1, 2))*(-2x)}, which is {m:-frac(x, sqrt(1-x^2))}.</li>
         <li>The product rule gives {m:frac(dy, dx)=x*(-frac(x, sqrt(1-x^2)))+sqrt(1-x^2)*1}.</li>
-        <li>Put the terms over the same denominator: {m:frac(-x^2+(1-x^2), sqrt(1-x^2))=frac(1-2x^2, sqrt(1-x^2))}.</li>
+        <li>Put the terms over the same denominator. Multiply the second term by {m:frac(sqrt(1-x^2), sqrt(1-x^2))}: since {m:sqrt(1-x^2)*sqrt(1-x^2)=1-x^2}, it becomes {m:frac(1-x^2, sqrt(1-x^2))}. So {m:frac(dy, dx)=frac(-x^2+(1-x^2), sqrt(1-x^2))=frac(1-2x^2, sqrt(1-x^2))}.</li>
       </ol>
       <!-- No figure: this is an algebra example. -->
     </div>
@@ -917,9 +917,9 @@
     </div>
     <div class="q" data-answers="(-2,-2);-2,-2" data-mode="value">
       <p class="qtext">The curve {m:y=x sqrt(x+3)}, for {m:x>-3}, has one stationary point. Find its coordinates. Type them like (1, 5).</p>
-      <ol class="ladder"><li>Use the product rule. The chain rule gives the derivative of the square root.</li><li>Write the gradient function as one fraction. A fraction is 0 when its numerator is 0.</li></ol>
+      <ol class="ladder"><li>Use the product rule. The chain rule gives the derivative of the square root.</li><li>Write the gradient function as one fraction over {m:2 sqrt(x+3)}. A fraction is 0 when its numerator is 0.</li></ol>
       <ul class="wrong"><li data-if="(-3,0);-3,0">At {m:x=-3} the square root is 0, but the gradient function does not exist there. The gradient is 0 where its numerator is 0.</li><li data-if="(-2,2);-2,2">You lost the sign of y. At {m:x=-2}, {m:y=-2*sqrt(1)=-2}.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=sqrt(x+3)+frac(x, 2 sqrt(x+3))=frac(3x+6, 2 sqrt(x+3))}. This is 0 when {m:x=-2}. Then {m:y=-2 sqrt(1)=-2}. The point is {m:(-2, -2)}.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=sqrt(x+3)+frac(x, 2 sqrt(x+3))}. Write the first term over {m:2 sqrt(x+3)}: {m:sqrt(x+3)=frac(2(x+3), 2 sqrt(x+3))}. So {m:frac(dy, dx)=frac(2(x+3)+x, 2 sqrt(x+3))=frac(3x+6, 2 sqrt(x+3))}. This is 0 when {m:x=-2}. Then {m:y=-2 sqrt(1)=-2}. The point is {m:(-2, -2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which description fits the differentiation of {m:y=sin(x^2) cos(x)}?</p>
@@ -937,7 +937,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from a derivative back to the function</h2>
-    <p>You have turned a function into its derivative. Now go the other way: start from a derivative and find a function that has it. Going backwards is called integration. You will meet it in Integration by substitution, which runs the chain rule backwards, and in Integration by parts, which runs the product rule backwards. Here you only spot the pattern.</p>
+    <p>You have turned a function into its derivative. Now go the other way: start from a derivative and find a function that has it. Going backwards is called integration. Two later pages run these rules backwards: Integration by substitution undoes the chain rule, and Integration by parts undoes the product rule. Here you only spot the pattern.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>Differentiate {m:(x^2+1)^3} with the chain rule. The derivative is {m:3(x^2+1)^2*2x=6x(x^2+1)^2}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>Start from {m:6x(x^2+1)^2}. Look for an expression and its derivative: {m:x^2+1} and {m:2x}. A constant disappears when you differentiate, so {m:(x^2+1)^3+5} has the same derivative. Any one answer is enough here.</p></div>
@@ -1192,7 +1192,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why the chain rule multiplies.</b> Suppose x increases by a small amount h. Then u increases by about {m:frac(du, dx)*h}, and y increases by about {m:frac(dy, du)} times that amount. So y increases by about {m:frac(dy, du)*frac(du, dx)*h}. Dividing by h gives the product. A full proof needs more care at a value of x where u does not change when x does.</li>
-      <li><b>Why the product rule has two terms.</b> When x increases by h, u becomes {m:u+Delta u} and v becomes {m:v+Delta v}. The change in the product is {m:(u+Delta u)(v+Delta v)-u*v=u*Delta v+v*Delta u+Delta u*Delta v}. Divide by h. The first two terms give {m:u*frac(dv, dx)+v*frac(du, dx)}. The last term is {m:Delta u*frac(Delta v, h)}, and {m:Delta u} tends to 0 as h does, so this term tends to 0.</li>
+      <li><b>Why the product rule has two terms.</b> When x increases by a small amount h, u changes by a small amount. Call that change {m:Delta u}, read as "delta u", and call the change in v {m:Delta v}. So u becomes {m:u+Delta u} and v becomes {m:v+Delta v}. The change in the product is {m:(u+Delta u)(v+Delta v)-u*v=u*Delta v+v*Delta u+Delta u*Delta v}. Divide by h. As h tends to 0, {m:frac(Delta v, h)} tends to {m:frac(dv, dx)} and {m:frac(Delta u, h)} tends to {m:frac(du, dx)}, so the first two terms give {m:u*frac(dv, dx)+v*frac(du, dx)}. The last term is {m:Delta u*frac(Delta v, h)}, and {m:Delta u} tends to 0 as h does, so this term tends to 0.</li>
       <li><b>Why the quotient rule has that shape.</b> Write {m:frac(u, v)=u*v^(-1)} for {m:v != 0}. The product rule gives {m:u*frac(d, dx)(v^(-1))+v^(-1)*frac(du, dx)}. By the chain rule, {m:frac(d, dx)(v^(-1))=-v^(-2)*frac(dv, dx)}. So the derivative is {m:frac(-u*frac(dv, dx), v^2)+frac(frac(du, dx), v)}. Put this over {m:v^2} to get {m:frac(v*frac(du, dx)-u*frac(dv, dx), v^2)}.</li>
       <li><b>Why the inverse rule turns the derivative upside down.</b> A reflection in the line {m:y=x} swaps the run and the rise of a tangent. A gradient {m:frac(rise, run)} becomes {m:frac(run, rise)}, which is its reciprocal, when neither is 0. The chain rule gives the same result: {m:frac(dy, dx)*frac(dx, dy)=frac(dy, dy)=1}.</li>
       <li><b>Why the derivatives of sec, cosec and cot have those forms.</b> Each is a power or a quotient of sine and cosine. The worked examples in lesson 5 derive two of them. The derivative of {m:cosec(x)=(sin(x))^(-1)} follows in the same way as the derivative of {m:sec(x)}, with sine in place of cosine.</li>

@@ -592,7 +592,14 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(undefinedAt(Math.sqrt).every((x) => x < 0) && undefinedAt(Math.sqrt).length === GRID.filter((x) => x < 0).length).toBe(true);
   expect(undefinedAt((x) => 1 / (x - 4))).toEqual([4]);
   // a polynomial of degree n has at most n roots (each root is a factor): no sample has more sign changes than its degree
-  expect(text).toContain('A polynomial of degree n has at most n roots.');
+  expect(text).toContain('A cubic has at most 3 roots.');
+  // only a continuous function of a continuous function is sure to be continuous (a step function of x is not), on the page and in the glossary
+  const glossarySource = readFileSync(join(ROOT, 'src', 'book', 'alevel', 'glossary', 'numerical.mjs'), 'utf8');
+  for (const source of [SOURCE, glossarySource]) {
+    expect(source).toContain('a continuous function of a continuous function, such as {m:e^(-x)}');
+    expect(source).not.toMatch(/and (so is )?a function of a continuous function/);
+  }
+  expect(text).toContain('In the same way a polynomial of degree n has at most n roots.');
   const polys: [number, (x: number) => number][] = [[1, (x) => 3 * x - 5], [2, q43], [3, cubTable], [4, (x) => (x - 1) * (x - 2) * (x - 3) * (x - 4)], [4, quartic]];
   for (const [n, p] of polys) expect(signChanges(Array.from({ length: 6001 }, (_, i) => p(-30 + i * 0.01))) <= n).toBe(true);
   // an even power of a factor gives no sign change at its root; an odd power does
@@ -603,7 +610,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
     expect(f(2)).toBe(0);
   }
   // the numbers that round to d decimal places run from half a unit of the last place below to half a unit above, not including the top
-  expect(text).toContain('to show a root is x to d decimal places, test the two numbers that are half a unit of the last place below and above x.');
+  expect(text).toContain('to show that a root is a given value to a given number of decimal places, test the two numbers that are half a unit of the last place below and above that value.');
   for (const [x, d] of [[1.3, 1], [1.32, 2], [2.47, 2], [0.73, 2], [2.4, 1], [1.5, 1], [0.72, 2], [2.21, 2]] as [number, number][]) {
     const u = 0.5 * 10 ** -d;
     expect(rounds(x - u, x + u, d), `${x} to ${d} dp`).toEqual([x]);

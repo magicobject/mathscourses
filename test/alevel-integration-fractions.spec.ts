@@ -555,6 +555,9 @@ test('the page states its scope, its board coverage and the conventions for typi
   expect((SOURCE.match(/data-calc=/g) ?? []).length).toBe(1);
   expect(SOURCE).toMatch(/^<main class="book strand-al-integration" data-book-page="topic" data-topic="integration-fractions" data-calc="scientific">/);
   expect([...SOURCE].filter((c) => c.charCodeAt(0) > 126)).toEqual([]);
+  // exam 3(b)'s answer form uses letters that clash with neither 3(a)'s A and B nor the bracket p x+q
+  expect(SOURCE).toContain('Give your answer in the form {m:r ln 3+s ln 2+t}, where r, s and t are whole numbers.');
+  expect(SOURCE).not.toMatch(/\{m:(a ln 3\+b ln 2\+c|p ln 3\+q ln 2\+r)\}/);
   expect(SOURCE).not.toMatch(/\b(just|simply|obviously|easy|clearly|easily)\b/i);
   expect(SOURCE).not.toMatch(/data-[a-z-]+="[^"]*[<>][^"]*"/);
   expect(SOURCE).not.toMatch(/\b(always|every|all) (exam )?boards?\b/i);

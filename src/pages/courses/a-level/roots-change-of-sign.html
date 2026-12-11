@@ -87,6 +87,7 @@
         <li>The {term:change-of-sign|change-of-sign test}: suppose f is continuous for {m:a <= x <= b}, and one of {m:f(a)} and {m:f(b)} is positive and the other is negative. Then {m:f(x)=0} for at least one x between a and b.</li>
         <li>&ldquo;At least one&rdquo; matters. There may be one root, or three, or more. The test does not say how many.</li>
         <li>Before you use the test, check that f is continuous on the whole interval. Polynomials and {m:e^x} are continuous for every x. {m:ln x} is continuous for {m:x > 0}. {m:sqrt(x)} is continuous for {m:x >= 0}. {m:frac(1, x-a)} is continuous everywhere except at {m:x=a}.</li>
+        <li>When you add, subtract or multiply continuous functions, the result is continuous too. A fraction made of continuous functions is continuous wherever its denominator is not 0, and so is a continuous function of a continuous function, such as {m:e^(-x)}. So {m:e^x-4x} is continuous for every x, and {m:ln x+x-3} is continuous for {m:x > 0}. Every exponential, such as {m:2^x}, {m:0.8^x} or {m:e^(-x)}, is continuous for every x. For the functions in this course, a break can only happen at a value of x where the formula is not defined, or where a question gives the function in separate pieces.</li>
         <li>To use the test, work out f at both ends, write down the two values, and compare the signs. If {m:f(a)=0}, then a is itself a root.</li>
       </ul>
     </div>
@@ -219,7 +220,7 @@
     <div class="key">
       <p><b>Key idea:</b> write the equation as {m:f(x)=0}, find the sign of f at each end, and finish with a sentence that says why there is a root.</p>
       <ul class="tick">
-        <li>Step 1: rearrange to {m:f(x)=0} and write down what f is. Either side may be kept: the roots are the same.</li>
+        <li>Step 1: rearrange to {m:f(x)=0} and write down what f is. You may collect the terms on either side. For {m:e^x=5-x} you can use {m:f(x)=e^x+x-5} or {m:f(x)=5-x-e^x}. Each value of one is the negative of the other, so the signs swap, but the sign change and the root are the same.</li>
         <li>Step 2: work out f at both ends of the interval. Write the values, rounded to at least 2 decimal places. If a value is close to 0, use more decimal places, so that its sign still shows. Say which is positive and which is negative.</li>
         <li>Step 3: write the conclusion: &ldquo;f is continuous, and f changes sign, so there is a root between a and b&rdquo;.</li>
         <li>The whole interval must be inside the domain of f. For {m:ln x}, both ends must be greater than 0. For {m:sqrt(x)}, both ends must be at least 0.</li>
@@ -233,7 +234,7 @@
         <li>Move every term to one side: {m:e^x+x-5=0}. Let {m:f(x)=e^x+x-5}.</li>
         <li>{m:f(1)=e+1-5=-1.28} to 2 decimal places, which is negative.</li>
         <li>{m:f(2)=e^2+2-5=4.39} to 2 decimal places, which is positive.</li>
-        <li>f is continuous, and the signs differ, so there is a root between 1 and 2.</li>
+        <li>f is continuous, because {m:e^x} and {m:x-5} are, and the signs differ, so there is a root between 1 and 2.</li>
       </ol>
       <!-- No figure: the picture of both sides of this equation is in lesson 6. -->
     </div>
@@ -350,9 +351,10 @@
     <p>The numbers that round to 1.32 are those from 1.315 up to, but not including, 1.325. So you test 1.315 and 1.325. A change of sign between them puts the root in that range.</p>
     <figure class="figure-lg">{fig:roots-change-of-sign-bounds}<figcaption>Look at the shaded stretch between 1.315 and 1.325. Every number in it rounds to 1.32 to 2 decimal places. A sign change of f between the two ends traps the root in this stretch.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> to show a root is x to d decimal places, test the two numbers that are half a unit of the last place below and above x.</p>
+      <p><b>Key idea:</b> to show that a root is a given value to a given number of decimal places, test the two numbers that are half a unit of the last place below and above that value.</p>
       <ul class="tick">
         <li>To narrow an interval, work out f at a value inside it. The root is between that value and whichever end has the opposite sign.</li>
+        <li>The test still shows only that there is a root in the shorter interval. Questions in this lesson are about an equation with one root in the starting interval, so that root is the one you are trapping. For example, {m:x^3-x-1=0} has only one root, so &ldquo;the root&rdquo; means that one. If there could be more than one root, write &ldquo;a root&rdquo; instead.</li>
         <li>To show a root is 1.3 to 1 decimal place, test 1.25 and 1.35. To show it is 1.32 to 2 decimal places, test 1.315 and 1.325. The test numbers are always half a unit of the last place either side.</li>
         <li>A change of sign between the two test numbers puts the root between them, and every number there rounds to your answer.</li>
         <li>Work out f at the two test numbers, not at the answer itself. Write the values to enough decimal places for the sign to be clear. If a value is very close to 0, use more decimal places.</li>
@@ -738,7 +740,7 @@
       <p><b>Key idea:</b> a table of values shows where the signs change, and a sketch shows how many roots to expect.</p>
       <ul class="tick">
         <li>Work out f at equally spaced values, such as 0, 1, 2, 3. Every pair of neighbours with different signs holds a root, if f is continuous.</li>
-        <li>A polynomial of degree n has at most n roots. If a table of a cubic finds 3 sign changes, there are exactly 3 roots, one in each of those intervals.</li>
+        <li>A cubic has at most 3 roots. Each root a gives a factor {m:(x-a)} (the factor theorem). Four such factors would multiply to give an {m:x^4} term, which a cubic does not have. In the same way a polynomial of degree n has at most n roots. If a table of a cubic finds 3 sign changes, there are exactly 3 roots, one in each of those intervals.</li>
         <li>To solve {m:g(x)=h(x)}, sketch both sides. Each meeting point is a root of {m:g(x)-h(x)=0}.</li>
         <li>A table can miss roots. If two roots lie between neighbouring values, both values have the same sign. Use closer values if you suspect this.</li>
         <li>The same method finds when a model reaches a target: write the target as {m:f(t)=0}, and look for a change of sign in t.</li>
@@ -1080,7 +1082,7 @@
       </div>
     </div>
     <div class="q" data-answers="10.4;10.4 days" data-mode="value" data-marks="4">
-      <p class="qtext">[4 marks] A population of insects is modelled by {m:P=50e^(0.2t)}, where t is the time in days. The population reaches 400 when {m:f(t)=0}, with {m:f(t)=50e^(0.2t)-400}. A change of sign shows that this happens between {m:t=10} and {m:t=11}. Solve {m:50e^(0.2t)=400} using logarithms. Give t to 3 significant figures. <span class="uses"><b>Also uses:</b> <a href="exp-modelling.html">Exponential modelling</a>.</span></p>
+      <p class="qtext">[4 marks] A population of insects is modelled by {m:P=50e^(0.2t)}, where t is the time in days. The population reaches 400 when {m:f(t)=0}, with {m:f(t)=50e^(0.2t)-400}. A change of sign shows that this happens between {m:t=10} and {m:t=11}. Solve {m:50e^(0.2t)=400} using logarithms. Give t to 3 significant figures. <span class="uses"><b>Also uses:</b> <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
       <ol class="ladder"><li>Divide both sides by 50. Then take natural logarithms of both sides.</li><li>{m:ln(e^(0.2t))=0.2t}. Then divide by 0.2.</li></ol>
       <ul class="wrong">
         <li data-if="2.08">You forgot to divide by 0.2. {m:0.2t=ln 8} gives {m:t=frac(ln 8, 0.2)}.</li>

@@ -67,6 +67,17 @@ export const TERMS = [
     aka: ['gradient function slope function f dash dy by dx'],
   },
   {
+    id: 'differentiable',
+    term: 'differentiable',
+    strand: 'al-differentiation',
+    level: 'Y2',
+    def: 'A function is differentiable at a value of x if it has a derivative there: the curve has one definite gradient at that point.',
+    example: ['{m:x^2} is differentiable for every x. Its derivative is {m:2x}.', '{m:sqrt(x)} is not differentiable at {m:x=0}. Its derivative {m:frac(1, 2 sqrt(x))} does not exist there, because the tangent at the origin is vertical.'],
+    watch: 'A function can be differentiable at some values of x and not at others. A rule such as the product rule needs each part to be differentiable at the value of x you are working at.',
+    see: ['derivative', 'continuous-function'],
+    aka: ['has a derivative'],
+  },
+  {
     id: 'differentiate',
     term: 'differentiate',
     strand: 'al-differentiation',

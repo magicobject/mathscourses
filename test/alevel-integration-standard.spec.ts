@@ -193,6 +193,7 @@ const CASES: Case[] = [
   // ----- warm-up and recap -----
   anti('Find int() (6x^2-4x) dx', (x) => 6 * x * x - 4 * x, XS, [S('2x^3-2x^2', (x) => 2 * x ** 3 - 2 * x * x, /left out \+ c/, { noC: true }), S('12x-4', (x) => 12 * x - 4, /That is the derivative/), S('2x^3-4x^2+c', (x) => 2 * x ** 3 - 4 * x * x, /divided the first term by its new power, but not the second/)]),
   fnc('Differentiate y=e^(3x)-4 cos(2x)', (x) => D((t) => Math.exp(3 * t) - 4 * Math.cos(2 * t), x), XS, [S('3e^(3x)-8sin(2x)', (x) => 3 * Math.exp(3 * x) - 8 * Math.sin(2 * x), /lost a minus sign/), S('e^(3x)+8sin(2x)', (x) => Math.exp(3 * x) + 8 * Math.sin(2 * x), /left out the factor k = 3/), S('3e^(3x)+4sin(2x)', (x) => 3 * Math.exp(3 * x) + 4 * Math.sin(2 * x), /left out the factor k = 2 for the cosine/)]),
+  fnc('Differentiate y=sin^2(x), for x in radians', (x) => D(sin2, x), XS, [S('2sin(x)', (x) => 2 * Math.sin(x), /did not multiply by the derivative of the inner function/), S('2cos(x)', (x) => 2 * Math.cos(x), /inside the square/)]),
   num('Work out int(1, 3) (2x+1) dx', I((x) => 2 * x + 1, 1, 3), [N('14', 3 * 3 + 3 + (1 + 1), /added the two values/), N('-10', -I((x) => 2 * x + 1, 1, 3), /subtracted the wrong way round/)]),
   num('Write ln 14-ln 2 as a single logarithm', ln(14) - ln(2), [N('ln12', ln(14 - 2), /subtracts the numbers inside/)]),
   fnc('Use cos(2x)=1-2 sin^2(x) to write', sin2, XS, [S('(1+cos(2x))/2', cos2, /That is cos\^2\(x\)/), S('1-cos(2x)', (x) => 1 - Math.cos(2 * x), /left out the division by 2/)]),
@@ -232,7 +233,7 @@ const CASES: Case[] = [
   // ----- flip it -----
   fnc('Given that int() f(x) dx=3 sin(2x)-x^2+c', (x) => D((t) => 3 * Math.sin(2 * t) - t * t, x), XS, [S('6cos(2x)-x^2', (x) => 6 * Math.cos(2 * x) - x * x, /did not differentiate the second term/), S('3cos(2x)-2x', (x) => 3 * Math.cos(2 * x) - 2 * x, /left out the factor k = 2/)]),
   fnc('Given that int() f(x) dx=ln(x^2+6)+c', (x) => D((t) => ln(t * t + 6), x), [-1.3, 0.4, 2.2], [S('1/(x^2+6)', (x) => 1 / (x * x + 6), /left out the derivative of the inside/)]),
-  num('Given that int(0, k) e^(2x) dx=12', bisect((k) => I(exp2, 0, k, 2000) - 12, 0.01, 4),[N('ln(13)/2', ln(13) / 2, /did not multiply 12 by 2/), N('ln(24)/2', ln(24) / 2, /left out the value at the lower limit/), N('(1/2)ln25', ln(5), /write it as a single logarithm/, true)]),
+  num('Given that int(0, p) e^(2x) dx=12', bisect((p) => I(exp2, 0, p, 2000) - 12, 0.01, 4),[N('ln(13)/2', ln(13) / 2, /did not multiply 12 by 2/), N('ln(24)/2', ln(24) / 2, /left out the value at the lower limit/), N('(1/2)ln25', ln(5), /write it as a single logarithm/, true)]),
   // ----- mixed review -----
   num('int(1, 2) (frac(3, x)+2x) dx', I((x) => 3 / x + 2 * x, 1, 2), [N('5.08', 3 + 3 * ln(2), /That is the decimal value/), N('3ln2', 3 * ln(2), /left out the second term/), N('3+ln2', 3 + ln(2), /did not multiply the logarithm by 3/)]),
   anti('Find the integral below. Include + c.', (x) => 3 * sec(x / 2) ** 2 - 4 * Math.sin(2 * x), [0.3, 0.9, 1.5], [S('6tan(x/2)-2cos(2x)+c', (x) => 6 * Math.tan(x / 2) - 2 * Math.cos(2 * x), /lost a minus sign/), S('(3/2)tan(x/2)+2cos(2x)+c', (x) => 1.5 * Math.tan(x / 2) + 2 * Math.cos(2 * x), /multiplied by frac\(1, 2\) in the first term/)]),
@@ -690,7 +691,7 @@ test('the page states its scope and the conditions of every rule', () => {
   expect(SOURCE).not.toMatch(/data-[a-z-]+="[^"]*[<>][^"]*"/);
   expect(SOURCE).not.toMatch(/\b(always|every|all) (exam )?boards?\b/i);
   // each lesson names the condition of its rule
-  for (const re of [/any constant \{m:k != 0\}/, /\{m:x != 0\}/, /\{m:a != 0\}/, /x in radians/, /\{m:cos\(kx\) != 0\}/, /\{m:f\(x\) != 0\}/, /for any angle A/, /For a constant \{m:k != 0\}/]) expect(SOURCE, String(re)).toMatch(re);
+  for (const re of [/any constant \{m:k != 0\}/, /\{m:x != 0\}/, /\{m:a != 0\}/, /x in radians/, /\{m:cos\(kx\) != 0\}/, /\{m:f\(x\) != 0\}/, /for any angle \{m:theta\}/, /For a constant \{m:k != 0\}/]) expect(SOURCE, String(re)).toMatch(re);
   // the marked formulae: the matching integrals are Learn, the reverse of the given derivative of tan and the squares are Rebuild, f'/f is Given
   expect(SOURCE).toContain('<p><b>Key idea:</b> integrating {m:e^(kx)}. <b>[Learn]</b></p>');
   expect(SOURCE).toContain('<p><b>Key idea:</b> integrating {m:frac(1, x)}. <b>[Learn]</b></p>');
@@ -710,8 +711,11 @@ test('the page states its scope and the conditions of every rule', () => {
   expect(SOURCE).toContain('The specifications of Edexcel and OCR list this. Check your own specification if you sit another board.');
   // everything is in radians: no degree sign or word on the page, apart from the one sentence about what degrees would do
   expect((SOURCE.match(/degree/gi) ?? []).length).toBeLessThanOrEqual(5);
-  // no derivative or rule beyond the prerequisites: no product, quotient or chain rule is used as a method (the page says the chain rule is later)
-  expect(SOURCE).toContain('A full proof uses the chain rule, on a later page.');
+  // no derivative or rule beyond the prerequisites: the chain rule is a prerequisite (differentiation-rules) and is used to check answers;
+  // the product and quotient rules are not used, and nothing says the chain rule is still to come
+  expect(SOURCE).toContain("The chain rule gives the same result in one step: the derivative of {m:ln(f(x))} is {m:frac(1, f(x))*f'(x)=frac(f'(x), f(x))}.");
+  expect(SOURCE).not.toMatch(/product rule|quotient rule/i);
+  expect(SOURCE).not.toMatch(/chain rule, on a later page/);
 });
 
 test('the page has the questions, sets, figures and sections the book asks for', () => {
@@ -752,21 +756,22 @@ test('the skip link goes to the first lesson heading (heading ids are cut at 40 
   expect(`#s-${slug}`).toBe(/href="(#s-[^"]*)">Skip to the lesson/.exec(SOURCE)?.[1]);
 });
 
-test('the first Key box links the three direct prerequisites, only those, and the warm-up links each', async () => {
+test('the first Key box links the four direct prerequisites, only those, and the warm-up links each', async () => {
   const { TOPICS } = await import('../src/book/alevel/topics.mjs');
   const row = (TOPICS as { id: string; needs: string[]; status: string; words: string[]; year: number }[]).find((t) => t.id === 'integration-standard')!;
   expect(row.status).toBe('live');
   expect(row.year).toBe(2);
-  expect([...row.needs].sort()).toEqual(['definite-integrals', 'differentiation-standard', 'integration-basics']);
+  expect([...row.needs].sort()).toEqual(['definite-integrals', 'differentiation-rules', 'differentiation-standard', 'integration-basics']);
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  expect([...key.matchAll(/href="([a-z0-9-]+)\.html/g)].map((m) => m[1]).sort()).toEqual(['definite-integrals', 'differentiation-standard', 'integration-basics']);
+  expect([...key.matchAll(/href="([a-z0-9-]+)\.html/g)].map((m) => m[1]).sort()).toEqual(['definite-integrals', 'differentiation-rules', 'differentiation-standard', 'integration-basics']);
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   for (const n of row.needs) expect(warm, n).toContain(`href="${n}.html`);
-  // the first three warm-up questions each link the page they test
-  const warmQs = warm.split('<div class="q"').slice(1, 4);
+  // the first four warm-up questions each link the page they test
+  const warmQs = warm.split('<div class="q"').slice(1, 5);
   expect(warmQs[0]).toContain('href="integration-basics.html');
   expect(warmQs[1]).toContain('href="differentiation-standard.html');
   expect(warmQs[2]).toContain('href="definite-integrals.html');
+  expect(warmQs[3]).toContain('href="differentiation-rules.html');
   const { GLOSSARY } = await import('../src/book/alevel/glossary.mjs');
   const ids = new Set((GLOSSARY as { id: string }[]).map((g) => g.id));
   for (const w of row.words) expect(ids.has(w), `glossary has ${w}`).toBe(true);
@@ -782,7 +787,7 @@ test('the first Key box links the three direct prerequisites, only those, and th
   }
   // the syllabus table agrees with the topic graph
   const syllabus = readFileSync(join(ROOT, 'docs', 'alevel-pure-syllabus.md'), 'utf8');
-  expect(syllabus).toContain('| `integration-standard` | Integrating standard functions | Y2 | `integration-basics`, `differentiation-standard`, `definite-integrals` |');
+  expect(syllabus).toContain('| `integration-standard` | Integrating standard functions | Y2 | `integration-basics`, `differentiation-standard`, `differentiation-rules`, `definite-integrals` |');
 });
 
 test('multiple-choice options are plain text: no maths markup and no spoken fractions', () => {
@@ -862,7 +867,7 @@ test('the answer checker accepts the usual typings', async () => {
   ok('Find the exact area of the region R. Type it like 3pi/4', ['2pi/3-sqrt(3)/2', '2pi/3 - sqrt(3)/2', '(2pi)/3-sqrt3/2', '2pi/3-sqrt3/2'], ['2pi/3+sqrt(3)/2', '1.23', '2pi/3']);
   ok('Find the exact y-coordinate of the stationary point where x>0', ['2-pi', '-pi+2', 'y=2-pi'], ['pi-2', '2+pi', '-1.14']);
   ok('Find the integral below. Include + c.', ['6tan(x/2)+2cos(2x)+c', '2cos(2x)+6tan(x/2)+c'], ['6tan(x/2)-2cos(2x)+c', '6tan(x/2)+2cos(2x)']);
-  ok('Given that int(0, k) e^(2x) dx=12', ['ln5', 'ln(5)', 'ln 5'], ['1.609', 'ln25', '5']);
+  ok('Given that int(0, p) e^(2x) dx=12', ['ln5', 'ln(5)', 'ln 5'], ['1.609', 'ln25', '5']);
   ok('Given that int() f(x) dx=ln(x^2+6)+c', ['2x/(x^2+6)', '2x / (x^2 + 6)', '(2x)/(x^2+6)'], ['1/(x^2+6)', '2x/x^2+6', '2x/(x^2+1)']);
   // a key given as a fraction does not accept its rounded decimal
   ok('Find the exact value of int(0, frac(pi, 6)) cos(3x) dx', ['1/3', '2/6', 'x=1/3'], ['0.333', '0.33', '3', '1/6']);
@@ -1316,6 +1321,9 @@ test('at 320px every figure label is at least 12px tall and 4px (2px on screen) 
 });
 
 test('the wording the reviews asked for is on the page', () => {
+  // the angle in the double-angle forms is theta: A is the multiplier A of the earlier lessons
+  expect(SOURCE).not.toMatch(/sin\^2\(A\)|cos\^2\(A\)|cos\(2A\)/);
+  expect(SOURCE).toContain('{m:sin^2(theta)=frac(1-cos(2theta), 2)}');
   // each rule sentence carries its condition
   expect(SOURCE).toContain('on any interval where {m:x != 0}');
   expect(SOURCE).toContain('on an interval where {m:a x+b != 0}');
@@ -1323,11 +1331,12 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('on an interval where {m:f(x) != 0}');
   expect(SOURCE).toContain('must not run across {m:x=0}');
   expect(SOURCE).toContain('If the denominator is always positive, such as {m:x^2+1}, you may write {m:ln(f(x))} with no modulus.');
-  expect(SOURCE).toContain('A reflection in the y-axis changes the sign of a gradient.');
+  expect(SOURCE).toContain('A reflection in the y-axis turns an uphill slope into a downhill slope of the same size, so the gradient at {m:x=-2} is {m:-frac(1, 2)}.');
+  expect(SOURCE).toContain('{m:-frac(1, -x)=frac(1, x)}');
   expect(SOURCE).toContain('The integral is a signed area.');
   expect(SOURCE).toContain('The case {m:k=0} is left out, because dividing by 0 is not possible.');
   expect(SOURCE).toContain('The power rule does not work on a power of cos(x).');
-  expect(SOURCE).toContain('That rule works for a power of x. For a power of a linear bracket it needs one more step: {m:int() (a x+b)^n dx=frac((a x+b)^(n+1), a(n+1))+c}, for {m:n != -1}. The bracket {m:e^x+3} is not linear, so expand it.');
+  expect(SOURCE).toContain('That rule works for a power of x. For a power of a linear bracket such as {m:(2x+1)^2} you also divide by the number in front of x (see section 8 of <a href="integration-basics.html">Integration as reverse differentiation</a>). The bracket {m:e^x+3} is not linear, so neither rule applies: expand it.');
   expect(SOURCE).not.toMatch(/rule works for a power of x, or of a linear bracket/);
   // the linear-bracket rule needs the division by a: (2x+1)^2 from 0 to 1 is 13/3, and (2x+1)^3/3 would give 26/3
   expect(I((x) => (2 * x + 1) ** 2, 0, 1)).toBeCloseTo(13 / 3, 8);
