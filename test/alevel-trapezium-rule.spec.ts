@@ -126,14 +126,15 @@ const CHECKS: Check[] = [
   { find: 'parallel sides of 2 and 5', answer: 0.5 * 1.5 * (2 + 5), slips: [{ typed: '10.5', calc: 1.5 * (2 + 5), says: /did not halve/ }, { typed: '15', calc: 2 * 5 * 1.5, says: /multiplied the three numbers/ }] },
   { find: 'from x=1 to x=4 is cut into 5 equal strips', answer: (4 - 1) / 5, slips: [{ typed: '0.5', calc: (4 - 1) / 6, says: /divided by 6, the number of y-values/ }] },
   { find: 'cut into 6 equal strips for the trapezium rule. How many y-values', answer: ys(sq, 0, 1, 6).length, slips: [{ typed: '6', calc: 6, says: /6 is the number of strips/ }] },
+  { find: 'with 7 ordinates from x=0 to x=3', answer: (3 - 0) / (7 - 1), slips: [{ typed: '3/7', calc: 3 / 7, says: /divided by 7, the number of ordinates/ }] },
   { find: 'y-values 2, 3, 5 and 8', answer: sum([[2, 3], [3, 5], [5, 8]].map(([p, q]) => 0.5 * 1 * (p + q))), slips: [{ typed: '26', calc: 1 * (2 + 3) + 1 * (3 + 5) + 1 * (5 + 8), says: /did not halve/ }] },
   // ----- 2. the trapezium rule -----
   { find: 'Use the trapezium rule with 4 strips to estimate int(0, 2) x^3 dx', answer: T.cube4, slips: [{ typed: '17', calc: noHalf(cube, 0, 2, 4), says: /did not multiply by frac\(1, 2\) h/ }, { typed: '8.5', calc: 0.5 * noHalf(cube, 0, 2, 4), says: /multiplied by h, which is 0\.5/ }] },
   { find: 'estimate int(0, 2) sqrt(1+x^2) dx', answer: sf(trap(sqrtSq, 0, 2, 4)), slips: [{ typed: '1.89', calc: notDoubled(sqrtSq, 0, 2, 4), says: /added every y-value once/ }, { typed: '3.79', calc: allDoubled(sqrtSq, 0, 2, 4), says: /doubled every y-value/ }] },
   { find: 'strips of width h=0.5. How many strips', answer: 6 / 0.5, slips: [{ typed: '3', calc: 6 * 0.5, says: /multiplied 6 by 0\.5/ }, { typed: '13', calc: 6 / 0.5 + 1, says: /13 is the number of y-values/ }] },
-  { find: 'The y-values of a curve at x=0, 1 and 2 are 3, a and 7', answer: solveLinear((a) => tableTrap([0, 1, 2], [3, a, 7]), 11), slips: [{ typed: '12', calc: solveLinear((a) => 0.5 * (3 + a + 7), 11), says: /did not double the middle y-value/ }] },
+  { find: 'The y-values of a curve at x=0, 1 and 2 are 3, p and 7', answer: solveLinear((a) => tableTrap([0, 1, 2], [3, a, 7]), 11), slips: [{ typed: '12', calc: solveLinear((a) => 0.5 * (3 + a + 7), 11), says: /did not double the middle y-value/ }] },
   // ----- 3. tables of values and the calculator -----
-  { find: 'The table gives 2^x to 2 decimal places', answer: sf(tableTrap([0, 0.5, 1, 1.5, 2], [1, 1.41, 2, 2.83, 4])), slips: [{ typed: '2.81', calc: 0.25 * sum([1, 1.41, 2, 2.83, 4]), says: /added every y-value once/ }, { typed: '17.48', calc: 1 + 4 + 2 * (1.41 + 2 + 2.83), says: /did not multiply by frac\(1, 2\) h/ }] },
+  { find: 'The table gives 3^x to 2 decimal places', answer: sf(tableTrap([0, 0.25, 0.5, 0.75, 1], [1, 1.32, 1.73, 2.28, 3])), slips: [{ typed: '1.17', calc: 0.125 * sum([1, 1.32, 1.73, 2.28, 3]), says: /added every y-value once/ }, { typed: '14.66', calc: 1 + 3 + 2 * (1.32 + 1.73 + 2.28), says: /did not multiply by frac\(1, 2\) h/ }] },
   { find: 'estimate int(0, 3) sqrt(1+x^3) dx', answer: sf(trap(sqrtCube, 0, 3, 3)), slips: [{ typed: '5.35', calc: notDoubled(sqrtCube, 0, 3, 3), says: /added every y-value once/ }] },
   { find: 'Use only the values at x=0, 2, 4 and 6', answer: tableTrap([0, 2, 4, 6], [0, 4, 16, 36]), slips: [{ typed: '38', calc: 0.5 * 1 * (0 + 36 + 2 * (4 + 16)), says: /used h = 1, the gap in the table/ }] },
   { find: 'with 2 strips to estimate int(1, 2) frac(1, x) dx', answer: sf(trap(recip, 1, 2, 2)), slips: [{ typed: '0.71', calc: 0.25 * (1 + 0.5 + 2 * 0.67), says: /0\.71 has only 2 significant figures, or comes from rounding frac\(2, 3\) to 0\.67 too early/ }] },
@@ -143,16 +144,16 @@ const CHECKS: Check[] = [
   // ----- 5. limits for the area -----
   { find: 'For y=x^2 from 0 to 2, with 2 strips, find the right-hand total R', answer: rightTotal(sq, 0, 2, 2), slips: [{ typed: '1', calc: leftTotal(sq, 0, 2, 2), says: /left-hand total L/ }] },
   { find: 'T=5.8 and the left-hand total is L=4.2', answer: 2 * 5.8 - 4.2, slips: [{ typed: '1.6', calc: 5.8 - 4.2, says: /T-L/ }, { typed: '10', calc: 5.8 + 4.2, says: /L\+T/ }] },
-  { find: 'smallest upper limit that you can get from L, T and R', answer: up2(trap(Math.exp, 0, 1, 2)), slips: [{ typed: '1.75', calc: Math.round(trap(Math.exp, 0, 1, 2) * 100) / 100, says: /T rounded to the nearest/ }, { typed: '2.19', calc: up2(rightTotal(Math.exp, 0, 1, 2)), says: /R rounded up/ }] },
+  { find: 'smallest upper bound that you can get from L, T and R', answer: up2(trap(Math.exp, 0, 1, 2)), slips: [{ typed: '1.75', calc: Math.round(trap(Math.exp, 0, 1, 2) * 100) / 100, says: /T rounded to the nearest/ }, { typed: '2.19', calc: up2(rightTotal(Math.exp, 0, 1, 2)), says: /R rounded up/ }] },
   // ----- 6. checking and improving an estimate -----
   { find: 'gives 1.4907 for int(0, 1) e^(x^2) dx', answer: sf(pct(1.4907, 1.4627), 2), slips: [{ typed: '0.019', calc: Math.abs(1.4907 - 1.4627) / 1.4627, says: /error as a fraction of the exact value/ }] },
-  { find: '4.25 for int(0, 2) x^3 dx. Use this to estimate', answer: 4.25 + 3 * 2, slips: [{ typed: '7.25', calc: 4.25 + 3, says: /added 3 once/ }] },
+  { find: '4.646 for int(1, 4) sqrt(x) dx. Use this to estimate', answer: sf(4.646 + 2 * 3), slips: [{ typed: '6.65', calc: 4.646 + 2, says: /added 2 once/ }] },
   { find: 'gives 2.6875 for int(0, 2) x^2 dx', answer: sf(pct(2.6875, 8 / 3), 2), slips: [{ typed: '0.021', calc: Math.abs(2.6875 - 8 / 3), says: /That is the error, not the percentage error/ }, { typed: '0.0078', calc: Math.abs(2.6875 - 8 / 3) / (8 / 3), says: /error as a fraction of the exact value/ }] },
   { find: 'each narrower than 0.05', answer: minStrips(2, 0.05), slips: [{ typed: '40', calc: 2 / 0.05, says: /h is exactly 0\.05/ }] },
   // ----- flip it -----
   { find: 'y-values 2, p, 6 and 9', answer: solveLinear((p) => tableTrap([0, 1, 2, 3], [2, p, 6, 9]), 14.5), slips: [{ typed: '12', calc: solveLinear((p) => 0.5 * (2 + p + 6 + 9), 14.5), says: /did not double the two middle y-values/ }, { typed: '6', calc: solveLinear((p) => 0.5 * (2 + p + 2 * 6 + 9), 14.5), says: /doubled 6 but not p/ }] },
   { find: 'uses h=0.25. How many strips', answer: (5 - 2) / 0.25, slips: [{ typed: '13', calc: (5 - 2) / 0.25 + 1, says: /13 is the number of y-values/ }, { typed: '0.75', calc: (5 - 2) * 0.25, says: /multiplied the length of the interval by h/ }] },
-  { find: 'the left-hand total is L=4.2 and the right-hand total is R=7.4', answer: (4.2 + 7.4) / 2, slips: [{ typed: '11.6', calc: 4.2 + 7.4, says: /L\+R/ }] },
+  { find: 'the left-hand total is L=3.1 and the right-hand total is R=6.5', answer: (3.1 + 6.5) / 2, slips: [{ typed: '9.6', calc: 3.1 + 6.5, says: /L\+R/ }] },
   // ----- mixed review -----
   { find: 'estimate int(1, 2) ln x dx', answer: sf(trap(lnx, 1, 2, 2)), slips: [{ typed: '1.50', calc: noHalf(lnx, 1, 2, 2), says: /did not multiply by frac\(1, 2\) h/ }] },
   { find: 'on this table to estimate the area from x=2 to x=6', answer: tableTrap([2, 3, 4, 5, 6], [1.5, 2.0, 2.4, 2.7, 2.9]), slips: [{ typed: '18.6', calc: 1.5 + 2.9 + 2 * (2.0 + 2.4 + 2.7), says: /did not multiply by frac\(1, 2\) h/ }] },
@@ -160,11 +161,11 @@ const CHECKS: Check[] = [
   { find: 'under the line y=2x+1', answer: trap((x) => 2 * x + 1, 0, 4, 2), slips: [{ typed: '15', calc: notDoubled((x) => 2 * x + 1, 0, 4, 2), says: /did not double the middle y-value/ }] },
   // ----- exam style -----
   { find: 'The diagram shows the curve y=ln x. The shaded region', answer: sf(T.ln4), slips: [{ typed: '0.778', calc: notDoubled(lnx, 1, 3, 4), says: /added every y-value once/ }, { typed: '5.13', calc: noHalf(lnx, 1, 3, 4), says: /did not multiply by frac\(1, 2\) h/ }] },
-  { find: 'The curve y=ln x only rises', answer: up2(rightTotal(lnx, 1, 3, 4)), slips: [{ typed: '1.01', calc: up2(leftTotal(lnx, 1, 3, 4)), says: /left-hand total L/ }, { typed: '1.28', calc: sf(T.ln4), says: /That is T, which is the lower limit/ }] },
+  { find: 'The curve y=ln x only rises', answer: up2(rightTotal(lnx, 1, 3, 4)), slips: [{ typed: '1.01', calc: up2(leftTotal(lnx, 1, 3, 4)), says: /left-hand total L/ }, { typed: '1.28', calc: sf(T.ln4), says: /That is T, which is the lower bound/ }] },
   { find: 'They meet at the origin', answer: 2, slips: [{ typed: '4', calc: 4, says: /That is x\^2/ }, { typed: '8', calc: 4 * 2, says: /y-coordinate/ }] },
   { find: 'estimate the area under the curve y=x^3 between x=0 and x=2', answer: T.cube4, slips: [{ typed: '17', calc: noHalf(cube, 0, 2, 4), says: /did not multiply by frac\(1, 2\) h/ }] },
-  { find: 'The region R lies between the line and the curve', answer: 0.5 * 2 * 8 - T.cube4, slips: [{ typed: '8', calc: 8, says: /area under the line only/ }, { typed: '12.25', calc: 8 + T.cube4, says: /added the two areas/ }] },
-  { find: 'Find the exact area of R by integrating', answer: exact((x) => 4 * x - x ** 3, 0, 2), slips: [{ typed: '12', calc: 8 + exact(cube, 0, 2), says: /added the two areas/ }] },
+  { find: 'The region S lies between the line and the curve', answer: 0.5 * 2 * 8 - T.cube4, slips: [{ typed: '8', calc: 8, says: /area under the line only/ }, { typed: '12.25', calc: 8 + T.cube4, says: /added the two areas/ }] },
+  { find: 'Find the exact area of S by integrating', answer: exact((x) => 4 * x - x ** 3, 0, 2), slips: [{ typed: '12', calc: 8 + exact(cube, 0, 2), says: /added the two areas/ }] },
   { find: 'Find y when x=1.5', answer: sf(2 ** 1.5), slips: [{ typed: '3', calc: 2 * 1.5, says: /multiplied 2 by 1\.5/ }] },
   { find: 'estimate int(0, 2) 2^x dx', answer: sf(T2x), slips: [{ typed: '2.81', calc: notDoubled((x) => 2 ** x, 0, 2, 4), says: /added every y-value once/ }, { typed: '17.5', calc: noHalf((x) => 2 ** x, 0, 2, 4), says: /did not multiply by frac\(1, 2\) h/ }] },
   { find: 'estimate int(0, 2) (2^(x+1)+3) dx', answer: sf(trap((x) => 2 ** (x + 1) + 3, 0, 2, 4)), slips: [{ typed: '11.7', calc: 2 * T2x + 3, says: /added 3 once/ }] },
@@ -237,7 +238,7 @@ const options = (find: string) => {
 const correctText = (find: string) => { const o = options(find); expect(o.filter((x) => x.correct).length, find).toBe(1); expect(o.length, find).toBe(3); return o.find((x) => x.correct)!.text; };
 const MC: { find: string; says: RegExp; proof: () => void }[] = [
   { find: 'What does int(1, 4) f(x) dx give', says: /^The area between the curve and the x-axis, from x = 1 to x = 4$/, proof: () => { expect(Math.min(...ys(sq, 1, 4, 100))).toBeGreaterThan(0); expect(exact(sq, 1, 4)).toBeCloseTo(21, 6); } },
-  { find: 'Why must the strips have equal width', says: /common factor of every area/, proof: () => { for (const n of [2, 3, 5, 8]) { const y = Array.from({ length: n + 1 }, (_, i) => Math.sin(i * 1.7) + 2); const h = 0.37; expect(sum(y.slice(1).map((v, i) => 0.5 * h * (y[i] + v)))).toBeCloseTo(0.5 * h * (y[0] + y[n] + 2 * sum(y.slice(1, n))), 12); } } },
+  { find: 'formula needs strips of equal width. Why', says: /common factor of every area/, proof: () => { for (const n of [2, 3, 5, 8]) { const y = Array.from({ length: n + 1 }, (_, i) => Math.sin(i * 1.7) + 2); const h = 0.37; expect(sum(y.slice(1).map((v, i) => 0.5 * h * (y[i] + v)))).toBeCloseTo(0.5 * h * (y[0] + y[n] + 2 * sum(y.slice(1, n))), 12); } } },
   { find: 'Which expression gives the estimate', says: /^1\/2 \* 2 \* \[y0 \+ y3 \+ 2\(y1 \+ y2\)\]$/, proof: () => {
     const y = [3, 5, 8, 4]; const h = 2;
     const run = (e: string) => new Function('y0', 'y1', 'y2', 'y3', `return ${e.replace(/\u00d7|\*/g, '*').replace(/1\/2/, '(1/2)').replace(/\[/g, '(').replace(/\]/g, ')').replace(/(\d)\(/g, '$1*(')};`)(...y) as number;
@@ -257,25 +258,28 @@ const MC: { find: string; says: RegExp; proof: () => void }[] = [
     }
   } },
   { find: 'int(1, 3) x^3 dx. What can you say', says: /^It is an over-estimate, because f''\(x\) = 6x is positive between 1 and 3$/, proof: () => { expect(verdict(cube, 1, 3)).toBe('over'); } },
-  { find: 'int(1, 5) ln x dx. What can you say', says: /^It is an under-estimate, because f''\(x\) = -1\/x\^2 is negative$/, proof: () => { expect(verdict(lnx, 1, 5)).toBe('under'); } },
+  { find: 'int(1, 5) ln x dx', says: /^It is an under-estimate, because f''\(x\) = -1\/x\^2 is negative$/, proof: () => { expect(verdict(lnx, 1, 5)).toBe('under'); } },
   { find: 'int(-1, 2) x^3 dx. What can you say', says: /^You cannot tell from the shape, because 6x is negative for x below 0 and positive for x above 0$/, proof: () => {
     expect(verdict(cube, -1, 2)).toBe('mixed');
     // the shape cannot decide: x^3 and -x^3 bend the same mixed way on [-1, 2] and the rule lands on opposite sides of the integral
     const e = (f: Fx) => trap(f, -1, 2, 3) - exact(f, -1, 2);
     expect(e(cube)).toBeGreaterThan(0.1); expect(e((x) => -cube(x))).toBeLessThan(-0.1);
   } },
-  { find: 'is below the x-axis for 0<=x<=2. The trapezium rule estimates the area', says: /^It is an under-estimate of the area, because the rule over-estimates the integral, and the integral is negative$/, proof: () => {
-    const f: Fx = (x) => x * x - 9; expect(Math.max(...ys(f, 0, 2, 200))).toBeLessThan(0);
-    expect(verdict(f, 0, 2)).toBe('over');
-    expect(trap(f, 0, 2, 2)).toBeGreaterThan(exact(f, 0, 2)); // the integral is over-estimated
-    expect(-trap(f, 0, 2, 2)).toBeLessThan(-exact(f, 0, 2)); // so the area is under-estimated
-    expect(trap(f, 0, 2, 2)).toBe(-15); expect(exact(f, 0, 2)).toBeCloseTo(-46 / 3, 6);
+  { find: 'is below the x-axis for 0<=x<=3. The trapezium rule estimates the area', says: /^It is an under-estimate of the area, because the rule over-estimates the integral, and the integral is negative$/, proof: () => {
+    const f: Fx = (x) => x * x - 16; expect(Math.max(...ys(f, 0, 3, 200))).toBeLessThan(0);
+    expect(verdict(f, 0, 3)).toBe('over');
+    expect(trap(f, 0, 3, 3)).toBeGreaterThan(exact(f, 0, 3)); // the integral is over-estimated
+    expect(-trap(f, 0, 3, 3)).toBeLessThan(-exact(f, 0, 3)); // so the area is under-estimated
+    expect(trap(f, 0, 3, 3)).toBe(-38.5); expect(exact(f, 0, 3)).toBeCloseTo(-39, 6);
   } },
-  { find: 'only falls and bends upwards for x>0. Which statement is true', says: /^R <= the integral <= T$/, proof: () => {
-    const I = exact(recip, 1, 3); const [t, r, l] = [trap(recip, 1, 3, 4), rightTotal(recip, 1, 3, 4), leftTotal(recip, 1, 3, 4)];
-    expect(r <= I && I <= t).toBe(true); expect(t <= I && I <= r).toBe(false); expect(l <= I && I <= t).toBe(false);
+  { find: 'only falls and bends downwards for 0<=x<=2. Which statement is true', says: /^T <= the integral <= L$/, proof: () => {
+    const g: Fx = (x) => 4 - x * x; expect(shape(g, 0, 2)).toBe('concave'); expect(d2(g, 1)).toBeCloseTo(-2, 4);
+    for (const n of [2, 4, 8]) {
+      const I = exact(g, 0, 2); const [t, r, l] = [trap(g, 0, 2, n), rightTotal(g, 0, 2, n), leftTotal(g, 0, 2, n)];
+      expect(t <= I && I <= l).toBe(true); expect(r <= I && I <= t).toBe(false); expect(l <= I && I <= t).toBe(false);
+    }
   } },
-  { find: 'Why can L and R not be used as limits', says: /^The curve falls for x below 0 and rises for x above 0, so neither total is always below the integral$/, proof: () => {
+  { find: 'Why can L and R not be used as bounds', says: /^The curve falls for x below 0 and rises for x above 0, so neither total is always below the integral$/, proof: () => {
     const I = exact(sq, -1, 1);
     for (const n of [2, 4, 6, 8]) { expect(leftTotal(sq, -1, 1, n)).toBeGreaterThan(I); expect(rightTotal(sq, -1, 1, n)).toBeGreaterThan(I); } // both totals are above, so no pair brackets the integral
     expect(shape(sq, -1, 1)).toBe('convex');
@@ -295,17 +299,17 @@ const MC: { find: string; says: RegExp; proof: () => void }[] = [
     expect(d2(recip, 2)).toBeCloseTo(2 / 8, 5);
   } },
   { find: 'Dee says', says: /^6x is negative for x below 0, so the curve bends both ways and the shape cannot decide$/, proof: () => { expect(shape(cube, -1, 1)).toBe('mixed'); expect(d2(cube, -0.5)).toBeCloseTo(-3, 4); expect(d2(cube, 0.5)).toBeCloseTo(3, 4); } },
-  { find: 'Eli says', says: /^For a falling curve, the left-hand rectangles are the taller ones, so L is an upper limit$/, proof: () => {
+  { find: 'Eli says', says: /^For a falling curve, the left-hand rectangles are the taller ones, so L is an upper bound$/, proof: () => {
     const f: Fx = (x) => 4 / x; const I = exact(f, 1, 3);
     expect(leftTotal(f, 1, 3, 4)).toBeGreaterThan(I); expect(rightTotal(f, 1, 3, 4)).toBeLessThan(I);
     expect(leftTotal(f, 1, 3, 4)).toBeCloseTo(5.1333, 3); expect(rightTotal(f, 1, 3, 4)).toBeCloseTo(3.8, 9); expect(I).toBeCloseTo(4.3944, 3);
   } },
-  { find: 'int(0, 2) e^(-x) dx. What can you say', says: /^It is an over-estimate, because the second derivative, e\^\(-x\), is positive$/, proof: () => { expect(verdict((x) => Math.exp(-x), 0, 2)).toBe('over'); } },
+  { find: 'int(0, 2) e^(-x) dx', says: /^It is an over-estimate, because the second derivative, e\^\(-x\), is positive$/, proof: () => { expect(verdict((x) => Math.exp(-x), 0, 2)).toBe('over'); } },
   { find: 'why are the first and the last y-values used once', says: /^Each end y-value is a side of one trapezium, and each other y-value is a side of two$/, proof: () => {
     for (const n of [2, 3, 6]) { const coef = Array(n + 1).fill(0); for (let i = 0; i < n; i += 1) { coef[i] += 1; coef[i + 1] += 1; } expect(coef).toEqual([1, ...Array(n - 1).fill(2), 1]); }
   } },
   { find: 'Which statement about your estimate in part (a) is correct', says: /^It is an under-estimate, because f''\(x\) = -1\/x\^2 is negative, so the curve bends downwards$/, proof: () => { expect(verdict(lnx, 1, 3)).toBe('under'); expect(T.ln4).toBeLessThan(exact(lnx, 1, 3)); } },
-  { find: 'The estimate of R in part (c) is 3.75, and the exact area is 4', says: /^The rule over-estimates the area under the curve, and that area is taken away, so the estimate of R is too small$/, proof: () => {
+  { find: 'The estimate of S in part (c) is 3.75, and the exact area is 4', says: /^The rule over-estimates the area under the curve, and that area is taken away, so the estimate of S is too small$/, proof: () => {
     expect(verdict(cube, 0, 2)).toBe('over'); expect(T.cube4).toBeGreaterThan(exact(cube, 0, 2));
     const R = exact((x) => 4 * x - cube(x), 0, 2); expect(R).toBeCloseTo(4, 9); expect(8 - T.cube4).toBeLessThan(R); expect(8 - T.cube4).toBe(3.75);
     // the curve and the line meet only at the ends of the region, and the line is above the curve between them
@@ -411,9 +415,9 @@ test('lesson 3: the tables, and using only some of the values', () => {
   expect(tableTrap([0, 2, 4, 6], [tbl[0], tbl[2], tbl[4], tbl[6]])).toBe(16); expect(tableTrap([0, 1, 2, 3, 4, 5, 6], tbl)).toBe(17);
   expect(tableTrap([0, 2, 4, 6], [0, 4, 16, 36])).toBe(76); expect(exact(sq, 0, 6)).toBeCloseTo(72, 6);
   expect(trap(sq, 0, 6, 3)).toBe(76); // using x^2 itself at 0, 2, 4, 6
-  // the table of 2^x to 2 decimal places on the page
-  expect([0, 0.5, 1, 1.5, 2].map((x) => Number((2 ** x).toFixed(2)))).toEqual([1, 1.41, 2, 2.83, 4]);
-  expect(sf(tableTrap([0, 0.5, 1, 1.5, 2], [1, 1.41, 2, 2.83, 4]))).toBe(sf(T2x));
+  // the table of 3^x to 2 decimal places on the page
+  expect([0, 0.25, 0.5, 0.75, 1].map((x) => Number((3 ** x).toFixed(2)))).toEqual([1, 1.32, 1.73, 2.28, 3]);
+  expect(sf(tableTrap([0, 0.25, 0.5, 0.75, 1], [1, 1.32, 1.73, 2.28, 3]))).toBe(sf(trap((x) => 3 ** x, 0, 1, 4)));
   // 1/x: keeping 2/3 as 0.67 early gives 0.71, not 0.708
   expect(sf(trap(recip, 1, 2, 2))).toBe(0.708); expect(0.25 * (1 + 0.5 + 2 * 0.67)).toBeCloseTo(0.71, 9);
   // a table whose gaps are not all equal is refused by the helper
@@ -496,7 +500,7 @@ test('lesson 6: error, percentage error, more strips, and one estimate from anot
   }
   // k f(x) + c: the estimate is k times the estimate for f, plus c (b - a), for the same strips
   for (const [k, c] of [[2, 1], [1, 3], [3, -2], [0.5, 4]]) for (const n of [1, 2, 4, 7]) expect(trap((x) => k * sq(x) + c, 0, 2, n)).toBeCloseTo(k * trap(sq, 0, 2, n) + c * 2, 9);
-  expect(2 * 2.75 + 1 * 2).toBe(7.5); expect(exact((x) => 2 * x * x + 1, 0, 2)).toBeCloseTo(16 / 3 + 2, 6); expect(4.25 + 3 * 2).toBe(10.25);
+  expect(2 * 2.75 + 1 * 2).toBe(7.5); expect(exact((x) => 2 * x * x + 1, 0, 2)).toBeCloseTo(16 / 3 + 2, 6); expect(4.646 + 2 * 3).toBeCloseTo(10.646, 9); expect(sf(trap((x) => Math.sqrt(x) + 2, 1, 4, 3))).toBe(10.6); expect(sf(trap(Math.sqrt, 1, 4, 3), 4)).toBe(4.646);
   expect(2 * T2x).toBeCloseTo(trap((x) => 2 ** (x + 1), 0, 2, 4), 9);
   // how many strips: the least n with h narrower than the limit
   expect(minStrips(2, 0.08)).toBe(26); expect(2 / 25).toBe(0.08); expect(minStrips(2, 0.05)).toBe(41); expect(minStrips(6, 0.3)).toBe(21);
@@ -624,12 +628,12 @@ const STATED: Record<string, Stated> = {
   'trapezium-rule-inner': {
     curves: [{ cls: 'curve', f: sq, from: 0, to: 2 }],
     points: { ...Object.fromEntries([0, 1, 2, 3].map((r) => [`y${r}`, { at: [r / 2, sq(r / 2)] as Pt, label: `y${r}`, on: 0, above: r === 0 }])), ...axisPoints([0.5, 1, 1.5, 2]) },
-    segs: {}, regions: [{ area: leftTotal(sq, 0, 2, 4), label: 'the inner rectangles' }],
+    segs: {}, regions: [{ area: leftTotal(sq, 0, 2, 4), label: 'the left-hand rectangles' }],
   },
   'trapezium-rule-outer': {
     curves: [{ cls: 'curve', f: sq, from: 0, to: 2 }],
     points: { ...Object.fromEntries([1, 2, 3, 4].map((r) => [`y${r}`, { at: [r / 2, sq(r / 2)] as Pt, label: `y${r}`, on: 0 }])), ...axisPoints([0.5, 1, 1.5, 2]) },
-    segs: {}, regions: [{ area: rightTotal(sq, 0, 2, 4), label: 'the outer rectangles' }],
+    segs: {}, regions: [{ area: rightTotal(sq, 0, 2, 4), label: 'the right-hand rectangles' }],
   },
   'trapezium-rule-q-ln': {
     curves: [{ cls: 'curve', f: lnx, from: 0.65, to: 3.3 }],
@@ -641,7 +645,7 @@ const STATED: Record<string, Stated> = {
   'trapezium-rule-q-region': {
     curves: [{ cls: 'curve', f: cube, from: 0, to: 2.2 }, { cls: 'curve-b', f: (x) => 4 * x, from: 0, to: 2.2 }],
     points: {}, segs: {},
-    regions: [{ area: exact((x) => 4 * x - cube(x), 0, 2), label: 'the region R', tol: 0.01 }],
+    regions: [{ area: exact((x) => 4 * x - cube(x), 0, 2), label: 'the region S', tol: 0.01 }],
     silent: ['(2, 8)', 'x = 2', '4.25', '3.75', '17', '12.25', ' 8 ', 'x=2'],
   },
 };
@@ -1020,7 +1024,7 @@ test('the page states the conditions on each general rule exactly, and each sent
   // lesson 5: the limits, with their conditions
   expect(text).toContain('If the curve only rises from a to b, then L<=int(a, b) y dx<=R. If it only falls, then R<=int(a, b) y dx<=L.');
   expect(text).toContain('The trapezium rule estimate is the mean of the two: T=frac(1, 2)(L+R).');
-  expect(text).toContain('Round a lower limit down and an upper limit up, so that the limits are still true.');
+  expect(text).toContain('Round a lower bound down and an upper bound up, so that the bounds are still true.');
   // lesson 6
   expect(text).toContain('The exact value must not be 0.');
   expect(text).toContain('If the curve bends the same way from a to b, doubling the number of strips gives an estimate on the same side of the exact value, and closer to it.');
@@ -1076,7 +1080,7 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   yes(strips, ['12', '12.0']); no(strips, ['13', '0.75', '3']);
   const area = get('estimate the area under the curve y=x^3 between x=0 and x=2');
   yes(area, ['4.25', '4.250', '17/4']); no(area, ['4.2', '4.3', '17']);
-  const upper = get('smallest upper limit that you can get from L, T and R');
+  const upper = get('smallest upper bound that you can get from L, T and R');
   yes(upper, ['1.76', '1.760']); no(upper, ['1.75', '2.19', '1.7539']);
   const ln = get('estimate int(1, 2) ln x dx');
   yes(ln, ['0.376']); no(ln, ['0.38', '0.37', '1.50']);

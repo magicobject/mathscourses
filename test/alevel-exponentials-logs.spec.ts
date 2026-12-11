@@ -31,8 +31,9 @@ const CASES: Case[] = [
   C('Find the value of {m:2^3*2^4}', 128, exact, [['4096', 2 ** (3 * 4)], ['16384', 4 ** 7]]),
   C('{m:9^(frac(1,2))}', 3, exact, [['4.5', 9 / 2], ['81', 9 ** 2]]),
   C('{m:(2^3)^2}', 64, exact, [['32', 2 ** (3 + 2)], ['512', 2 ** (3 ** 2)]]),
-  C('Use your calculator to find {m:e^2}', E ** 2, sf3, [['7.38', Math.floor(E ** 2 * 100) / 100], ['5.44', 2 * E]]),
+  C('Use your calculator to find {m:2^0.5}', Math.SQRT2, sf3, [['1', 2 * 0.5]]),
   // 1 exponential functions
+  C('Use your calculator to find {m:e^2}', E ** 2, sf3, [['7.38', Math.floor(E ** 2 * 100) / 100], ['5.44', 2 * E]]),
   C('when {m:x=-2} on the graph of {m:y=3^x}', 1 / 9, exact, [['-9', -(3 ** 2)], ['-6', 3 * -2], ['9', 3 ** 2]]),
   C('passes through {m:(0, 1)} and {m:(2, 9)}', Math.sqrt(9), exact, [['4.5', 9 / 2], ['81', 9 ** 2]]),
   C('y-intercept of {m:y=e^(2x)+5}', Math.exp(2 * 0) + 5, exact, [['5', 0 + 5], ['7', 2 * Math.exp(0) + 5]]),
@@ -41,23 +42,23 @@ const CASES: Case[] = [
   C('Find the value of {m:log_2 32}', log2(32), exact, [['16', 32 / 2]]),
   C('{m:log_3 (frac(1,27))}', -3, exact, [['3', 3], ['27', 1 / (1 / 27)]]),
   C('{m:ln(e^4)+e^(ln 3)}', 4 + 3, exact, [['12', 4 * 3], ['57.6', sf3(E ** 4 + 3)]]),
-  C('Solve {m:log_x 49=2}', 7, exact, [['98', 49 * 2], ['24.5', 49 / 2], ['2401', 49 ** 2]]),
+  C('Solve {m:log_x 81=2}', 9, exact, [['162', 81 * 2], ['40.5', 81 / 2], ['6561', 81 ** 2]]),
   C('Solve {m:log_2 x=-3}', 1 / 8, exact, [['-8', -(2 ** 3)], ['8', 2 ** 3], ['-6', 2 * -3]]),
   // 3 the laws
   C('{m:log_2 12-log_2 3}', log2(12 / 3), exact, [['4', 12 / 3], ['3.17', sf3(log2(12 - 3))]]),
   C('Find the value of {m:3 log_2 4}', 3 * log2(4), exact, [['8', log2(4) ** 3], ['12', 3 * 4], ['64', 4 ** 3]]),
   C('{m:log_5 2+log_5 12.5}', Math.log(2 * 12.5) / ln(5), exact, [['25', 2 * 12.5]]),
   C('find {m:log_a 18}', 0.3 + 2 * 0.48, sf3, [['0.78', 0.3 + 0.48], ['1.74', 0.3 + 3 * 0.48], ['0.144', 0.3 * 0.48]]),
-  C('Solve {m:ln x+ln 3=4}', E ** 4 / 3, sf3, [['164', sf3(3 * E ** 4)], ['54.6', sf3(E ** 4)]]),
+  C('Solve {m:ln x+ln 4=3}', E ** 3 / 4, sf3, [['80.3', sf3(4 * E ** 3)], ['20.1', sf3(E ** 3)]]),
   // 4 a^x = b
   C('Solve {m:2^x=50}', ln(50) / ln(2), sf3, [['25', 50 / 2], ['1.96', sf3(ln(50) / 2)], ['3.91', sf3(ln(50))]]),
   C('Solve {m:7^(x-1)=20}', 1 + ln(20) / ln(7), sf3, [['1.54', sf3(ln(20) / ln(7))]]),
   C('Solve {m:3^(2x)=7}', ln(7) / (2 * ln(3)), sf3, [['1.77', sf3(ln(7) / ln(3))]]),
-  C('Solve {m:2^(x+1)=3^x}. Give x', ln(2) / (ln(3) - ln(2)), sf3, [['-1.71', sf3(ln(2) / (ln(2) - ln(3)))]]),
-  C('Solve {m:3*2^x=48}', 4, exact, [['16', 48 / 3]]),
+  C('Solve {m:3^(x+1)=5^x}. Give x', ln(3) / (ln(5) - ln(3)), sf3, [['-2.15', sf3(ln(3) / (ln(3) - ln(5)))]]),
+  C('Solve {m:5*2^x=160}', Math.log2(160 / 5), exact, [['32', 160 / 5]]),
   // 5 e and ln
-  C('Solve {m:e^(2x-1)=5}', (1 + ln(5)) / 2, sf3, [['2.61', sf3(1 + ln(5))], ['0.305', sf3((ln(5) - 1) / 2)]]),
-  C('Solve {m:ln(3x+2)=4}', (E ** 4 - 2) / 3, sf3, [['18.2', sf3(E ** 4 / 3)], ['16.2', sf3(E ** 4 / 3 - 2)], ['0.667', sf3((4 - 2) / 3)]]),
+  C('Solve {m:e^(2x-3)=7}', (3 + ln(7)) / 2, sf3, [['4.95', sf3(3 + ln(7))], ['-0.527', sf3((ln(7) - 3) / 2)]]),
+  C('Solve {m:ln(2x+5)=3}', (E ** 3 - 5) / 2, sf3, [['10', sf3(E ** 3 / 2)], ['5.04', sf3(E ** 3 / 2 - 5)], ['-1', (3 - 5) / 2]]),
   C('{m:y=e^(x-1)-3} crosses the x-axis', 1 + ln(3), sf3, [['1.1', sf3(ln(3))], ['0.0986', sf3(ln(3) - 1)]]),
   C('Solve {m:ln x=-2}', E ** -2, sf3, [['-7.39', sf3(-(E ** 2))], ['7.39', sf3(E ** 2)]]),
   C('Solve {m:ln(2x-1)=0}', 1, exact, [['0.5', (0 + 1) / 2]]),
@@ -188,13 +189,15 @@ test('the exact-form questions: the right forms are equal in value and every wro
   expect(entries(a)).toContain('1.386');
   expect(Number('1.386')).toBeCloseTo(ln(4), 3);
 
-  // the curve y = e^(2x) - 4 meets the x-axis at ln 2; slips: ln 4 (no halving), 2 (2x = 4), 0.693 (a decimal)
+  // the curve y = e^(2x) - 9 meets the x-axis at ln 3; slips: ln 9 (no halving), 4.5 (2x = 9), 1.10 (a decimal)
   const b = find('exact x-coordinate of P');
-  expect(b.answers.map((x) => x.replace(/\s/g, ''))).toEqual(['ln2', 'ln(2)']);
-  expect(Math.exp(2 * ln(2)) - 4).toBeCloseTo(0, 12);
-  expect(entries(b).map((w) => w.replace(/\s/g, ''))).toEqual(['ln4', 'ln(4)', '2', '0.693']);
-  expect(sf3(ln(2))).toBe(0.693);
-  expect(ln(4) / 2).toBeCloseTo(ln(2), 12); // the slip "forgot to divide by 2" really is ln 4 over 2
+  expect(b.answers.map((x) => x.replace(/\s/g, ''))).toEqual(['ln3', 'ln(3)']);
+  expect(Math.exp(2 * ln(3)) - 9).toBeCloseTo(0, 12);
+  expect(entries(b).map((w) => w.replace(/\s/g, ''))).toEqual(['ln9', 'ln(9)', '4.5', '1.1', '1.10', '1.099']);
+  expect(9 / 2).toBe(4.5);
+  expect(sf3(ln(3))).toBe(1.1);
+  expect(Number(ln(3).toFixed(3))).toBe(1.099);
+  expect(ln(9) / 2).toBeCloseTo(ln(3), 12); // the slip "forgot to divide by 2" really is ln 9 over 2
 
   // 2 log_a 3 + log_a 4 = log_a 36; slips log_a 10 (2*3+4) and log_a 144 ((3*4)^2)
   const c = find('Write {m:2 log_a 3+log_a 4} as a single logarithm');
@@ -263,17 +266,21 @@ test('the decimals shown in the working are recomputed to the places shown', () 
     ['x=frac(ln 9, ln 4)=1.585', ln(9) / ln(4), 3],
     ['x-1=ln 3=1.0986', ln(3), 4],
     ['x=2.0986', 1 + ln(3), 4],
-    ['2x-1=ln 5=1.6094', ln(5), 4],
-    ['2x=2.6094', 1 + ln(5), 4],
-    ['3x=52.598', E ** 4 - 2, 3],
-    ['x=17.533', (E ** 4 - 2) / 3, 3],
+    ['2x-3=ln 7=1.9459', ln(7), 4],
+    ['2x=4.9459', 3 + ln(7), 4],
+    ['x=2.4730', (3 + ln(7)) / 2, 4],
+    ['2x+5=e^3=20.086', E ** 3, 3],
+    ['2x=15.086', E ** 3 - 5, 3],
+    ['x=7.543', (E ** 3 - 5) / 2, 3],
+    ['4x=e^3=20.086', E ** 3, 3],
+    ['x=5.021', E ** 3 / 4, 3],
+    ['frac(ln 3, ln 5-ln 3)=2.1507', ln(3) / (ln(5) - ln(3)), 4],
+    ['2^0.5=sqrt(2)=1.414', Math.SQRT2, 3],
     ['e^(-2)=frac(1, e^2)=0.1353', E ** -2, 4],
     ['x=e^3=20.0855', E ** 3, 4],
     ['0.5x=ln 12=2.4849', ln(12), 4],
     ['x=2*2.4849=4.9698', 2 * ln(12), 4],
     ['frac(ln 5, ln 1.2)=8.8275', ln(5) / ln(1.2), 4],
-    ['x=18.199', E ** 4 / 3, 3],
-    ['3x=e^4=54.598', E ** 4, 3],
   ];
   const problems: string[] = [];
   let checked = 0;

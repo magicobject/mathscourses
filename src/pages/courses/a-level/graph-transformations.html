@@ -70,7 +70,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Translating a graph: f(x) + a and f(x + a)</h2>
-    <p>The graph of {m:y=f(x)} shows every point {m:(x, y)} where y is the output of the {term:function} f for the input x. To transform the graph, you change the equation. A {term:translation-of-graph|translation} slides the whole graph. It does not turn it or change its size.</p>
+    <p>The graph of {m:y=f(x)} shows every point {m:(x, y)} where y is the output of the {term:function} f for the input x. The input is the number you put into f. The output is the value you get. For {m:f(x)=x^2}, the input 3 gives the output {m:f(3)=9}. To transform the graph, you change the equation. A {term:translation-of-graph|translation} slides the whole graph. It does not turn it or change its size.</p>
     <p>Here is the graph that the cubic examples on this page use. It is {m:y=f(x)}, where {m:f(x)=(x+1)(x-1)(x-3)}.</p>
     <figure class="figure-lg">{fig:graph-transformations-base}<figcaption>Look at the four marked points. The curve crosses the x-axis at {m:-1}, 1 and 3, and meets the y-axis at {m:(0, 3)}. Keep these points in mind. You will see where each one goes.</figcaption></figure>
     <p>First add a number <b>outside</b> the function: {m:y=f(x)+3}. Every y-value is 3 bigger. So every point goes up 3, and the whole graph moves up 3. For example, with the graph of {m:y=x^2}:</p>
@@ -102,7 +102,7 @@
       <ol class="steps">
         <li>The graph moves 1 to the left. Each crossing point loses 1 from its x-coordinate: {m:-1-1=-2}, {m:1-1=0} and {m:3-1=2}.</li>
         <li>For the y-axis, put {m:x=0} into {m:f(x+1)}. You get {m:f(1)=0}, so the graph meets the y-axis at {m:(0, 0)}.</li>
-        <li>Check with the brackets: {m:f(x+1)=(x+2)(x)(x-2)}. The brackets are 0 at {m:x=-2}, {m:x=0} and {m:x=2}.</li>
+        <li>Check with the brackets. To get {m:f(x+1)}, replace every x in {m:f(x)} by {m:x+1}. The brackets become {m:(x+2)}, {m:x} and {m:(x-2)}. So {m:f(x+1)=(x+2)(x)(x-2)}. The brackets are 0 at {m:x=-2}, {m:x=0} and {m:x=2}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-left}<figcaption>Look at the three marked points. The dashed curve is the solid curve moved 1 to the left. Its crossing points are {m:(-2, 0)}, {m:(0, 0)} and {m:(2, 0)}.</figcaption></figure>
     </div>
@@ -120,9 +120,10 @@
       <h3>Worked example: writing the new equation</h3>
       <p>The graph of {m:y=x^2} is moved 2 to the left and 5 down. Write the equation of the new graph.</p>
       <ol class="steps">
-        <li>Moving 2 to the left means replacing x by {m:x+2}. This gives {m:y=(x+2)^2}.</li>
+        <li>Here {m:f(x)=x^2}. Moving 2 to the left gives {m:y=f(x+2)}. Replace x by {m:x+2}: {m:y=(x+2)^2}.</li>
         <li>Moving 5 down means subtracting 5. This gives {m:y=(x+2)^2-5}.</li>
         <li>Check: the lowest point was {m:(0, 0)}. It is now at {m:(-2, -5)}, because {m:x+2=0} when {m:x=-2}.</li>
+        <li>In Quadratics you saw that the lowest point of {m:y=(x+p)^2+q} is at {m:(-p, q)}. This is the same fact.</li>
       </ol>
       <!-- No figure: the glossary picture for translation shows a parabola moved in the same way. -->
     </div>
@@ -206,8 +207,8 @@
     <div class="key">
       <p><b>Key idea:</b> a number multiplying the function stretches the graph up and down. A number multiplying x stretches it left and right, and it works the opposite way.</p>
       <ul class="tick">
-        <li>{m:y=a*f(x)} is a stretch in the y-direction with scale factor a (a positive; a negative a also reflects the graph in the x-axis). The point {m:(p, q)} goes to {m:(p, a*q)}. The roots do not move.</li>
-        <li>{m:y=f(a*x)} is a stretch in the x-direction with scale factor {m:frac(1, a)} (a positive; a negative a also reflects the graph in the y-axis). The point {m:(p, q)} goes to {m:(frac(p, a), q)}. The y-intercept does not move.</li>
+        <li>{m:y=a*f(x)} is a stretch in the y-direction with scale factor a (a positive; a negative a also reflects the graph in the x-axis, as section 3 shows). The point {m:(p, q)} goes to {m:(p, a*q)}. The roots do not move.</li>
+        <li>{m:y=f(a*x)} is a stretch in the x-direction with scale factor {m:frac(1, a)} (a positive; a negative a also reflects the graph in the y-axis, as section 3 shows). The point {m:(p, q)} goes to {m:(frac(p, a), q)}. The y-intercept does not move.</li>
         <li>If a is between 0 and 1, {m:a*f(x)} squashes the graph towards the x-axis, and {m:f(a*x)} stretches it wider.</li>
       </ul>
     </div>
@@ -446,7 +447,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. The reciprocal graph, moved</h2>
-    <p>The graph of {m:y=frac(a, x)} has two {term:branch|branches} and two {term:asymptote|asymptotes}, {m:x=0} and {m:y=0}. Now use lesson 1. The graph of {m:y=frac(a, x+b)+c} is the graph of {m:y=frac(a, x)} moved. The {m:+b} inside the bracket moves it b to the left. The {m:+c} outside moves it c up.</p>
+    <p>The graph of {m:y=frac(a, x)} has two {term:branch|branches} and two {term:asymptote|asymptotes}, {m:x=0} and {m:y=0}. Now use section 1. The graph of {m:y=frac(a, x+b)+c} is the graph of {m:y=frac(a, x)} moved. Write {m:f(x)=frac(a, x)}. Replace x by {m:x+b} and you get {m:f(x+b)=frac(a, x+b)}. So the {m:+b} in the denominator is a number inside, next to x. It moves the graph b to the left. The {m:+c} is added outside, so the graph also moves c up.</p>
     <p>The asymptotes move with the graph. The vertical asymptote {m:x=0} moves b to the left, to {m:x=-b}. The horizontal asymptote {m:y=0} moves c up, to {m:y=c}. The {term:reciprocal-graph|reciprocal graph} keeps its shape. Only its position changes.</p>
     <div class="key">
       <p><b>Key idea:</b> the graph of {m:y=frac(a, x+b)+c} has two branches and two asymptotes.</p>
@@ -462,10 +463,10 @@
       <h3>Worked example: a positive number in the numerator</h3>
       <p>Sketch {m:y=frac(6, x-3)+1}. Mark where it crosses each axis.</p>
       <ol class="steps">
-        <li>The bracket is {m:x-3}, which is 0 at {m:x=3}. The vertical asymptote is {m:x=3}. The horizontal asymptote is {m:y=1}.</li>
+        <li>The denominator is {m:x-3}, which is 0 at {m:x=3}. The vertical asymptote is {m:x=3}. The horizontal asymptote is {m:y=1}.</li>
         <li>The number 6 is positive, so the branches are in the top right and the bottom left of the point {m:(3, 1)}.</li>
         <li>y-intercept: put {m:x=0}. {m:frac(6, -3)+1=-2+1=-1}. The point is {m:(0, -1)}.</li>
-        <li>x-intercept: put {m:y=0}. {m:frac(6, x-3)=-1}, so {m:x-3=-6} and {m:x=-3}. The point is {m:(-3, 0)}.</li>
+        <li>x-intercept: put {m:y=0}. {m:frac(6, x-3)=-1}. Multiply both sides by {m:x-3}: {m:6=-(x-3)}. So {m:x-3=-6} and {m:x=-3}. The point is {m:(-3, 0)}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-recip-shift}<figcaption>Look at the two dashed lines. They are the asymptotes {m:x=3} and {m:y=1}. The dashed curve is the solid curve {m:y=frac(6, x)} moved 3 to the right and 1 up. The bottom left branch passes through {m:(-3, 0)} and {m:(0, -1)}.</figcaption></figure>
     </div>
@@ -473,10 +474,10 @@
       <h3>Worked example: a negative number in the numerator</h3>
       <p>Sketch {m:y=frac(-3, x+1)+1}. Mark where it crosses each axis.</p>
       <ol class="steps">
-        <li>The bracket {m:x+1} is 0 at {m:x=-1}. The vertical asymptote is {m:x=-1}. The horizontal asymptote is {m:y=1}.</li>
+        <li>The denominator {m:x+1} is 0 at {m:x=-1}. The vertical asymptote is {m:x=-1}. The horizontal asymptote is {m:y=1}.</li>
         <li>The number {m:-3} is negative, so the branches are in the top left and the bottom right of the point {m:(-1, 1)}.</li>
         <li>y-intercept: {m:frac(-3, 1)+1=-2}. The point is {m:(0, -2)}.</li>
-        <li>x-intercept: {m:frac(-3, x+1)=-1}, so {m:x+1=3} and {m:x=2}. The point is {m:(2, 0)}.</li>
+        <li>x-intercept: {m:frac(-3, x+1)=-1}. Multiply both sides by {m:x+1}: {m:-3=-(x+1)}. So {m:x+1=3} and {m:x=2}. The point is {m:(2, 0)}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-recip-neg}<figcaption>Look at the point where the dashed lines cross, {m:(-1, 1)}. The branch on the right passes through {m:(0, -2)} and {m:(2, 0)}. The other branch is in the top left.</figcaption></figure>
     </div>
@@ -484,7 +485,7 @@
       <h3>Worked example: reading the asymptotes</h3>
       <p>Write down the asymptotes of {m:y=frac(5, x+3)-2}.</p>
       <ol class="steps">
-        <li>The bracket {m:x+3} is 0 when {m:x=-3}. The vertical asymptote is {m:x=-3}.</li>
+        <li>The denominator {m:x+3} is 0 when {m:x=-3}. The vertical asymptote is {m:x=-3}.</li>
         <li>The number outside, {m:-2}, moves the graph down 2. The horizontal asymptote is {m:y=-2}.</li>
         <li>Check: as x gets very large, {m:frac(5, x+3)} gets close to 0, so y gets close to {m:-2}.</li>
       </ol>
@@ -519,7 +520,7 @@
       <p class="qtext">The graph of {m:y=frac(3, x+5)+1} has a vertical asymptote {m:x=k}. Find k.</p>
       <ol class="ladder"><li>The vertical asymptote is where the denominator of the fraction is 0.</li><li>Solve {m:x+5=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You copied the number from the bracket. {m:x+5=0} gives {m:x=-5}.</li>
+        <li data-if="5">You copied the number from the denominator. {m:x+5=0} gives {m:x=-5}.</li>
         <li data-if="1">That is the horizontal asymptote, {m:y=1}. The question asks for the vertical one.</li>
       </ul>
       <div class="solution"><p>The denominator is 0 when {m:x+5=0}, so {m:x=-5}. The vertical asymptote is {m:x=-5}.</p></div>
@@ -528,7 +529,7 @@
       <p class="qtext">The asymptotes of {m:y=frac(4, x-3)-2} cross at a point. Find its coordinates. Type it like (2, 5).</p>
       <ol class="ladder"><li>Find the vertical asymptote and the horizontal asymptote.</li><li>The point has the x-value of one and the y-value of the other.</li></ol>
       <ul class="wrong">
-        <li data-if="-3,2;-3, 2">You copied the signs as they are. The bracket {m:x-3} is 0 at {m:x=3}, and the {m:-2} outside moves the graph down 2.</li>
+        <li data-if="-3,2;-3, 2">You copied the signs as they are. The denominator {m:x-3} is 0 at {m:x=3}, and the {m:-2} outside moves the graph down 2.</li>
         <li data-if="-2,3;-2, 3">You gave the y-value first. A point is written with x first.</li>
       </ul>
       <div class="solution"><p>The vertical asymptote is {m:x=3}, where {m:x-3=0}. The horizontal asymptote is {m:y=-2}. They cross at {m:(3, -2)}.</p></div>
@@ -548,7 +549,7 @@
       <ol class="ladder"><li>Put {m:x=0} into the equation.</li><li>Work out {m:frac(6, 0+3)} first.</li></ol>
       <ul class="wrong">
         <li data-if="2">You left out the {m:-1}. After {m:frac(6, 3)=2}, subtract 1.</li>
-        <li data-if="-3">You used {m:-3} for the bracket. At {m:x=0}, {m:x+3=3}, not {m:-3}.</li>
+        <li data-if="-3">You used {m:-3} for the denominator. At {m:x=0}, {m:x+3=3}, not {m:-3}.</li>
       </ul>
       <div class="solution"><p>{m:frac(6, 0+3)-1=2-1=1}. The graph meets the y-axis at {m:(0, 1)}.</p></div>
     </div>
@@ -565,7 +566,7 @@
       <p class="qtext">The graph of {m:y=frac(a, x-2)+1} passes through the point {m:(0, 4)}. Find a.</p>
       <ol class="ladder"><li>Put {m:x=0} and {m:y=4} into the equation.</li><li>You get {m:4=frac(a, -2)+1}. Move the 1 across, then multiply by {m:-2}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">At {m:x=0}, the bracket {m:x-2} is {m:-2}, not 2. Check the sign of your answer.</li>
+        <li data-if="6">At {m:x=0}, the denominator {m:x-2} is {m:-2}, not 2. Check the sign of your answer.</li>
         <li data-if="-1.5;-3/2">You divided 3 by {m:-2}. {m:frac(a, -2)=3} means a is {m:3*(-2)}.</li>
       </ul>
       <div class="solution"><p>{m:4=frac(a, 0-2)+1=frac(a, -2)+1}. So {m:frac(a, -2)=3} and {m:a=3*(-2)=-6}.</p></div>
@@ -588,13 +589,13 @@
     <h2>5. Combining transformations</h2>
     <p>Often several changes happen at once, as in {m:y=2f(x-1)+3}. There are two reliable ways to deal with them.</p>
     <p><b>Follow a point.</b> Take a point {m:(p, q)} on {m:y=f(x)}. The new x-coordinate is the x that makes the inside of the bracket equal to p. Solve for it. The new y-coordinate comes from the outside: put q through the same steps as the equation. For {m:y=2f(x-1)+3}, solve {m:x-1=p} to get {m:x=p+1}. Then work out {m:2q+3}. The point goes to {m:(p+1, 2q+3)}.</p>
-    <p><b>Build the graph in steps.</b> Outside the bracket, do the steps in the order you would work out the equation for a number x. Inside the bracket, first write the bracket as {m:a(x-h)}: stretch with scale factor {m:frac(1, a)}, then move h. For {m:y=2f(x-1)+3}: move 1 to the right, then stretch in the y-direction with scale factor 2, then move 3 up. The order matters, because a stretch or a reflection changes the size of an earlier move in the same direction.</p>
+    <p><b>Build the graph in steps.</b> Outside the bracket, do the steps in the order you would work out the equation for a number x. Inside the bracket, take {m:f(2x-4)}. Write it as {m:f(2(x-2))}. Follow a point with x-coordinate p: solve {m:2(x-2)=p}. First {m:x-2=frac(p, 2)}, then {m:x=frac(p, 2)+2}. So p is halved first, then 2 is added. That is a stretch with scale factor {m:frac(1, 2)}, then a move 2 to the right. In general, take out the number in front of x first. Then stretch, then move. For {m:y=2f(x-1)+3}: move 1 to the right, then stretch in the y-direction with scale factor 2, then move 3 up. The order matters, because a stretch or a reflection changes the size of an earlier move in the same direction.</p>
     <div class="key">
       <p><b>Key idea:</b> the inside of the bracket gives the new x-coordinate. The outside gives the new y-coordinate.</p>
       <ul class="tick">
         <li>New x-coordinate: solve (the inside of the bracket) = (the old x-coordinate).</li>
         <li>New y-coordinate: put the old y-coordinate through the steps outside the bracket, in order.</li>
-        <li>A bracket such as {m:f(2x-4)} can be written {m:f(2(x-2))}. The 2 squashes the graph towards the y-axis first. Then the graph moves 2 to the right.</li>
+        <li>A bracket such as {m:f(2x-4)} can be written {m:f(2(x-2))}. The 2 squashes the graph towards the y-axis first. Then the graph moves 2 to the right. A move 4 to the right first, then the squash, gives the same graph.</li>
         <li>The order matters when two steps act in the same direction. A move up followed by a reflection in the x-axis gives a different graph from the reflection followed by the same move.</li>
       </ul>
     </div>
@@ -637,7 +638,7 @@
         <li>The lowest point {m:(0, 0)} goes to {m:(1, 0)}, then stays at {m:(1, 0)} because {m:2*0=0}, then goes to {m:(1, 3)}.</li>
         <li>y-intercept: put {m:x=0}. {m:2(0-1)^2+3=2+3=5}. The point is {m:(0, 5)}.</li>
       </ol>
-      <figure class="figure-lg">{fig:graph-transformations-combo-quad}<figcaption>Look at the lowest point {m:(1, 3)} of the dashed curve. It is narrower than the solid curve and its line of symmetry is {m:x=1}. It meets the y-axis at {m:(0, 5)}.</figcaption></figure>
+      <figure class="figure-lg">{fig:graph-transformations-combo-quad}<figcaption>Look at the lowest point {m:(1, 3)} of the dashed curve. It looks narrower than the solid curve, because every height above the lowest point is doubled. Its line of symmetry is {m:x=1}. It meets the y-axis at {m:(0, 5)}.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: the order matters</h3>
@@ -691,11 +692,11 @@
       </ul>
       <div class="solution"><p>{m:2x+6=10} gives {m:2x=4}, so {m:x=2}. Check: {m:2*2+6=10}.</p></div>
     </div>
-    <div class="q" data-answers="-x^2-3;-(x^2+3)" data-mode="exact">
-      <p class="qtext">The graph of {m:y=x^2} is moved 3 units up and then reflected in the x-axis. Write the equation of the final graph. Type it like y=x^2-5.</p>
-      <ol class="ladder"><li>Write the equation after the move up. Then reflect that graph.</li><li>A reflection in the x-axis changes the sign of the whole right-hand side.</li></ol>
-      <ul class="wrong"><li data-if="-x^2+3">That is a reflection first and then a move up. The reflection came second, so it changes the sign of {m:x^2+3}, including the 3.</li></ul>
-      <div class="solution"><p>Moving up gives {m:y=x^2+3}. Reflecting in the x-axis gives {m:y=-(x^2+3)=-x^2-3}.</p></div>
+    <div class="q" data-answers="-x^2+4;-(x^2-4);4-x^2" data-mode="exact">
+      <p class="qtext">The graph of {m:y=x^2} is moved 4 units down and then reflected in the x-axis. Write the equation of the final graph. Type it like y=x^2-5.</p>
+      <ol class="ladder"><li>Write the equation after the move down. Then reflect that graph.</li><li>A reflection in the x-axis changes the sign of the whole right-hand side.</li></ol>
+      <ul class="wrong"><li data-if="-x^2-4">That is a reflection first and then a move down. The reflection came second, so it changes the sign of {m:x^2-4}, including the {m:-4}.</li></ul>
+      <div class="solution"><p>Moving down gives {m:y=x^2-4}. Reflecting in the x-axis gives {m:y=-(x^2-4)=-x^2+4}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which description of the change from {m:y=f(x)} to {m:y=f(2x-4)} is correct?</p>
@@ -727,9 +728,9 @@
       <p><b>Key idea:</b> the same rules work on the sine curve. The cosine curve behaves in the same way.</p>
       <ul class="tick">
         <li>For a positive a, {m:y=a*sin(x)} has amplitude a. Its highest value is a and its lowest is {m:-a}. The period does not change.</li>
-        <li>For a positive b, {m:y=sin(b*x)} has period {m:frac(360deg, b)}. It is a stretch in the x-direction with scale factor {m:frac(1, b)}.</li>
-        <li>{m:y=sin(x-c)} is the curve moved c degrees to the right. If c is negative, it moves left.</li>
-        <li>{m:y=sin(x)+d} is the curve moved d up. Its highest value is {m:1+d} and its lowest is {m:-1+d}.</li>
+        <li>For a positive k, {m:y=sin(k*x)} has period {m:frac(360deg, k)}. It is a stretch in the x-direction with scale factor {m:frac(1, k)}.</li>
+        <li>{m:y=sin(x+b)} is the curve moved b degrees to the left. If b is negative, it moves right: {m:y=sin(x-60deg)} moves {m:60deg} to the right.</li>
+        <li>{m:y=sin(x)+c} is the curve moved c up. Its highest value is {m:1+c} and its lowest is {m:-1+c}.</li>
       </ul>
     </div>
     <div class="worked">
@@ -773,6 +774,7 @@
       <!-- No figure: the two pictures above show a stretch and a move, and this example adds the two numbers. -->
     </div>
     <p>Now the exponential graph. The graph of {m:y=2^x} is an {term:exponential-function|exponential function}. It passes through {m:(0, 1)} and {m:(1, 2)}, rises more and more steeply, and has the x-axis, {m:y=0}, as an asymptote. The same rules apply.</p>
+    <p>Write {m:f(x)=2^x}. Here the power is the inside, next to x. So {m:f(x+b)=2^(x+b)} and {m:f(-x)=2^(-x)}. A number added at the end, or a sign in front, is outside: {m:f(x)+c=2^x+c} and {m:-f(x)=-(2^x)}. In {m:-2^x} the minus sign is applied after the power. So {m:-2^x} means {m:-(2^x)}, not {m:(-2)^x}.</p>
     <div class="key">
       <p><b>Key idea:</b> the rules move the asymptote and the y-intercept in the way you expect.</p>
       <ul class="tick">
@@ -891,7 +893,7 @@
     <p>So far you have started with a graph and worked out what a change does to it. Now go the other way. Start with the old graph and the new graph, and find the change.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From a change to a point. Solve the inside of the bracket for the new x-coordinate. Put the old y-coordinate through the outside steps for the new y-coordinate.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From two matching points to the change. The x-coordinates give the numbers inside the bracket. The y-coordinates give the numbers outside it.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From two matching points to the change, when you are told the form of the new equation. The x-coordinates give the numbers inside the bracket. The y-coordinates give the numbers outside it.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: from two points to the equation</h3>
@@ -1165,7 +1167,7 @@
       <li>Forgetting that {m:-f(x)} changes every term, including the constant: {m:-(x^2+3)=-x^2-3}.</li>
       <li>Reading the asymptote of {m:frac(3, x+2)} as {m:x=2}. It is {m:x=-2}, where the denominator is 0.</li>
       <li>Treating the number added at the end as the vertical asymptote. In {m:frac(a, x+b)+c} it gives the horizontal asymptote {m:y=c}.</li>
-      <li>Breaking a bracket like {m:f(2x-4)} into a move of 4. Take out the 2 first: {m:f(2(x-2))} moves 2.</li>
+      <li>Reading {m:f(2x-4)} as a stretch and then a move of 4. If the stretch comes first, the move is 2: {m:f(2(x-2))}. A move of 4 to the right first, and then the stretch, also works.</li>
       <li>Drawing a branch across an asymptote, or forgetting to label both asymptotes with their equations.</li>
       <li>Giving a point as (y, x). A point is written with x first.</li>
     </ul>

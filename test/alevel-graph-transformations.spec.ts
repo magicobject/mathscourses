@@ -140,14 +140,14 @@ const CHECKS: Check[] = [
   // 4. the reciprocal graph, moved
   { find: 'has a vertical asymptote x=k', answer: (() => { const f = (x: number) => 3 / (x + 5) + 1; expect(isPole(f, -5)).toBe(true); return String(-5); })(), slips: [{ value: '5', says: /copied the number/ }, { value: String(Math.round(((x: number) => 3 / (x + 5) + 1)(1e9))), says: /horizontal asymptote/ }] },
   { find: 'The asymptotes of y=frac(4, x-3)-2 cross', answer: (() => { const f = (x: number) => 4 / (x - 3) - 2; expect(isPole(f, 3)).toBe(true); return pt([3, Math.round(f(1e9))]); })(), slips: [{ value: pt([-3, 2]), says: /copied the signs/ }, { value: pt([-2, 3]), says: /y-value first/ }] },
-  { find: 'y=frac(6, x+3)-1 meets the y-axis', answer: String(((x: number) => 6 / (x + 3) - 1)(0)), slips: [{ value: String(((x: number) => 6 / (x + 3))(0)), says: /left out the -1/ }, { value: String(6 / -3 - 1), says: /used -3 for the bracket/ }] },
+  { find: 'y=frac(6, x+3)-1 meets the y-axis', answer: String(((x: number) => 6 / (x + 3) - 1)(0)), slips: [{ value: String(((x: number) => 6 / (x + 3))(0)), says: /left out the -1/ }, { value: String(6 / -3 - 1), says: /used -3 for the denominator/ }] },
   { find: 'y=frac(4, x-1)+2 meets the x-axis', answer: String(solve((x) => 4 / (x - 1) + 2)[0]), slips: [{ value: String(solve((x) => 4 / (x - 1) - 2)[0]), says: /dropped the minus sign/ }, { value: String(-2), says: /left out the last step/ }] },
   { find: 'y=frac(a, x-2)+1 passes through the point (0, 4)', answer: String(solveA((a) => a / (0 - 2) + 1, 4)), slips: [{ value: String((4 - 1) * (0 + 2)), says: /is -2, not 2/ }, { value: String((4 - 1) / (0 - 2)), says: /divided 3 by -2/ }] },
   // 5. combining
   { find: 'y=4f(x+1)-5', answer: pt(img([2, 3], { a: 4, c: 1, d: -5 })), slips: [{ value: pt([2 + 1, 4 * 3 - 5]), says: /added 1 to the x-coordinate/ }, { value: pt([2 - 1, 4 * 3 + 5]), says: /added 5 at the end/ }] },
   { find: 'y=-f(x-3)+2', answer: pt(img([-1, 4], { a: -1, c: -3, d: 2 })), slips: [{ value: pt([-1 - 3, -4 + 2]), says: /subtracted 3 from the x-coordinate/ }, { value: pt([-1 + 3, 4 + 2]), says: /left out the minus sign/ }] },
   { find: 'y=f(2x+6) crosses the x-axis', answer: String(img([10, 0], { b: 2, c: 6 })[0]), slips: [{ value: String(10 - 6), says: /did not divide by 2/ }, { value: String(10 / 2 - 6), says: /halved 10 and then took away 6/ }] },
-  { find: 'moved 3 units up and then reflected', answer: '-x^2-3', fn: (x) => -(x * x + 3), slips: [{ value: '-x^2+3', fn: (x) => -(x * x) + 3, says: /reflection first and then a move up/ }] },
+  { find: 'moved 4 units down and then reflected', answer: '-x^2+4', fn: (x) => -(x * x - 4), slips: [{ value: '-x^2-4', fn: (x) => -(x * x) - 4, says: /reflection first and then a move down/ }] },
   { find: 'lowest point of the new graph', answer: pt(img([0, 0], { a: 3, c: 2, d: -1 })), slips: [{ value: pt(img([0, 0], { c: -2, d: -1 })), says: /copied the sign/ }, { value: pt([-2, 3 * -1]), says: /multiplied the -1 by 3/ }] },
   // 6. trigonometric and exponential graphs
   { find: 'largest value of y=4*sin(x)+2', answer: String(topOf((x) => 4 * sinD(x) + 2)), slips: [{ value: String(4 * 1), says: /largest value of 4\*sin\(x\)/ }, { value: String(4 * (1 + 2)), says: /added 2 before you multiplied/ }] },
@@ -654,7 +654,8 @@ test('the skip link goes to the first lesson heading (heading ids are cut at 40 
 
 test('the "build the graph in steps" rule is the corrected one, and it gives the f(2x-4) root 5', () => {
   const text = plain(SOURCE);
-  expect(text).toContain('Inside the bracket, first write the bracket as a(x-h): stretch with scale factor frac(1, a), then move h.');
+  expect(text).toContain('Write it as f(2(x-2)).');
+  expect(text).toContain('That is a stretch with scale factor frac(1, 2), then a move 2 to the right.');
   expect(text).toContain('move 1 to the right, then stretch in the y-direction with scale factor 2, then move 3 up');
   expect(text).toContain('changes the size of an earlier move in the same direction');
   expect(text).not.toContain('Subtract 1: a translation 1 to the right. Apply f.');
@@ -674,7 +675,7 @@ test('the page states the conditions on a and b, and the reflection facts are wo
   expect(text).toContain('a negative a also reflects the graph in the x-axis');
   expect(text).toContain('a negative a also reflects the graph in the y-axis');
   expect(text).toContain('For a positive a, y=a*sin(x) has amplitude a.');
-  expect(text).toContain('For a positive b, y=sin(b*x) has period');
+  expect(text).toContain('For a positive k, y=sin(k*x) has period');
   expect(text).toContain('if b=0 the y-axis is the asymptote');
   expect(text).toContain('If c=0 there is no x-intercept.');
   expect(text).toContain('Roots stay under a stretch in the y-direction or a reflection in the x-axis.');

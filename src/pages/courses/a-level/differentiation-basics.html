@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Differentiation from first principles</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page assumes three skills. You can expand brackets. You can write roots and reciprocals as powers of x (indices). You can find the gradient of a straight line. The warm-up checks all three. It covers all four English exam boards: nothing here is specific to one board.</p></div>
+    <div class="key"><p>This page assumes three skills. You can expand brackets. You can write roots and reciprocals as powers of x (indices). You can find the gradient of a straight line. The warm-up checks all three.</p></div>
   </div>
 </section>
 
@@ -130,10 +130,10 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Chords closing in on a tangent</h2>
-    <p>A tangent needs only one point, but we can estimate its gradient from two points. A {term:chord-of-curve|chord} is a straight line segment that joins two points on a curve. Its gradient is rise over run, like any line.</p>
+    <p>In section 1 the tangent was drawn for you, with two points marked on it. Given only the equation of a curve, you know one point on the tangent: the point where it touches. One point is not enough for rise over run. So we borrow a second point from the curve. A {term:chord-of-curve|chord} is a straight line segment that joins two points on a curve. Its gradient is rise over run, like any line.</p>
     <p>Take the point A (1, 1) on {m:y=x^2}. Pick a second point B on the curve, further to the right. Now slide B along the curve towards A. The chord AB turns, and it gets closer and closer to the tangent at A.</p>
-    <figure class="figure-lg">{fig:differentiation-basics-chords-approach}<figcaption>Three chords from A, each to a point nearer A than the last, in three line styles. Their gradients, 4, 3 and 2.5, are getting closer to the gradient of the tangent, 2.</figcaption></figure>
-    <p>Here are more chords from A, with the x-coordinate of B and the gradient of the chord AB:</p>
+    <figure class="figure-lg">{fig:differentiation-basics-chords-approach}<figcaption>Three chords from A, to P, Q and R, in three line styles. Each of P, Q and R is a position of B, nearer A than the last. Their gradients, 4, 3 and 2.5, are getting closer to the gradient of the tangent, 2.</figcaption></figure>
+    <p>Here are those three chords and two shorter ones, with the x-coordinate of B and the gradient of the chord AB:</p>
     <ul>
       <li>B at {m:x=3}: {m:frac(9-1, 3-1)=4}.</li>
       <li>B at {m:x=2}: {m:frac(4-1, 2-1)=3}.</li>
@@ -190,10 +190,10 @@
       <div class="solution"><p>Rise = 12.25 &minus; 9 = 3.25. Run = 0.5. Gradient = 3.25 &divide; 0.5 = 6.5.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The gradients of four chords of {m:y=x^2}, each starting at {m:x=2}, are 5, 4.5, 4.1 and 4.01. Each chord ends nearer to {m:x=2} than the one before. What value do the gradients get close to?</p>
-      <ol class="ladder"><li>Look at how the numbers change as the chords get shorter.</li><li>The gradient of the curve at {m:x=2} is the value they are getting close to.</li></ol>
-      <ul class="wrong"><li data-if="4.01">4.01 is the last chord in the list. The values keep getting closer, so the value they get close to is lower than 4.01.</li><li data-if="5">5 is the first chord in the list. The values get smaller as the chords get shorter, so the value they get close to is below 4.01. Look at the last few numbers.</li></ul>
-      <div class="solution"><p>5, 4.5, 4.1, 4.01, ... are getting close to 4. That is the gradient of the curve at {m:x=2}.</p></div>
+      <p class="qtext">The gradients of four chords of {m:y=x^2}, each starting at {m:x=5}, are 11, 10.5, 10.1 and 10.01. Each chord ends nearer to {m:x=5} than the one before. What value do the gradients get close to?</p>
+      <ol class="ladder"><li>Look at how the numbers change as the chords get shorter.</li><li>The gradient of the curve at {m:x=5} is the value they are getting close to.</li></ol>
+      <ul class="wrong"><li data-if="10.01">10.01 is the last chord in the list. The values keep getting closer, so the value they get close to is lower than 10.01.</li><li data-if="11">11 is the first chord in the list. The values get smaller as the chords get shorter, so the value they get close to is below 10.01. Look at the last few numbers.</li></ul>
+      <div class="solution"><p>11, 10.5, 10.1, 10.01, ... are getting close to 10. That is the gradient of the curve at {m:x=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The point B slides along a curve towards the point A. What happens to the chord AB?</p>
@@ -213,7 +213,7 @@
     <h2>3. Limits, and differentiation from first principles</h2>
     <h3>The limit idea</h3>
     <p>Look again at the chord from A (1, 1) to a point B on {m:y=x^2}. Give B the x-coordinate {m:1+h}. The number h is the run: how far B is to the right of A. (If h is negative, B is to the left. The algebra works for either sign.) So B is the point {m:(1+h, (1+h)^2)}.</p>
-    <p>The rise is {m:(1+h)^2-1=2h+h^2}. The gradient of the chord is {m:frac(2h+h^2, h)}. We may divide the {term:numerator|numerator} and the {term:denominator|denominator} by h, because h is not 0. If h were 0, B would be A and there would be no chord. So for every h that is not 0, the gradient of the chord is {m:2+h}.</p>
+    <p>Expand first: {m:(1+h)^2=1+2h+h^2}. So the rise is {m:(1+h)^2-1=2h+h^2}. The gradient of the chord is {m:frac(2h+h^2, h)}. We may divide the {term:numerator|numerator} and the {term:denominator|denominator} by h, because h is not 0. If h were 0, B would be A and there would be no chord. So for every h that is not 0, the gradient of the chord is {m:2+h}.</p>
     <figure class="figure-lg">{fig:differentiation-basics-limit-open-point}<figcaption>The gradient of the chord, {m:2+h}, plotted against h. There is a gap in the graph at {m:h=0}, because there is no chord when h is 0. The line gets close to the height 2.</figcaption></figure>
     <p>As h gets closer to 0, {m:2+h} gets closer to 2. We say that 2 is the {term:limit} of {m:2+h} as h tends to 0 (h gets close to 0), and write</p>
     {md:lim(h -> 0) (2+h)=2}
@@ -222,7 +222,7 @@
       <p><b>Key idea:</b> a limit is the value an expression gets close to as h gets close to 0. The expression does not have to reach that value, and h is never actually 0. So simplify first, while h is not 0, and then see what value the result gets close to. Do not put {m:h=0} into the fraction: it gives 0 over 0, which has no value.</p>
     </div>
     <h3>The derivative from the definition</h3>
-    <p>Now do the same at any point. Write the curve as {m:y=f(x)}, read as "f of x". It means the height of the curve at x. Let A be the point {m:(x, f(x))} and let B be the point {m:(x+h, f(x+h))}.</p>
+    <p>Now do the same at any point. Write the curve as {m:y=f(x)}, read as "f of x". It means the height of the curve at x. Let A be the point {m:(x, f(x))} and let B be the point {m:(x+h, f(x+h))}. Here {m:f(x+h)} means: put {m:x+h} into f in place of x. It is the height of the same curve, h further along. The graph has not been moved.</p>
     <figure class="figure-lg">{fig:differentiation-basics-chord-algebra}<figcaption>The run from A to B is h. The rise is {m:f(x+h)-f(x)}. The gradient of the chord is the rise divided by the run.</figcaption></figure>
     <p>The gradient of the chord is {m:frac(f(x+h)-f(x), h)}. The gradient of the curve at x is the limit of this as h tends to 0. This limit is called the {term:derivative} of f. It is written f&prime;(x), read as "f dash of x".</p>
     <div class="key">
@@ -233,7 +233,7 @@
     <p>The method is the same every time:</p>
     <ol>
       <li>Write {m:f(x+h)} and expand it.</li>
-      <li>Find {m:f(x+h)-f(x)}, divide by h and simplify. Now h should have cancelled.</li>
+      <li>Find {m:f(x+h)-f(x)}, divide by h and simplify. The h in the denominator should have cancelled. Some terms may still contain h.</li>
       <li>Let h tend to 0.</li>
     </ol>
     <span id="proof-derivative-of-x-squared"></span>
@@ -264,11 +264,11 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: limits and first principles</h2>
-    <div class="q" data-answers="2x+h;h+2x" data-mode="exact">
-      <p class="qtext">For {m:f(x)=x^2}, the rise of the chord from x to {m:x+h} is {m:2xh+h^2}. Divide it by the run, h, and simplify. Type the gradient of the chord like 5x+3h.</p>
-      <ol class="ladder"><li>The gradient of the chord is the rise divided by the run.</li><li>Divide every term in {m:2xh+h^2} by h.</li><li>Do not let h tend to 0 yet. This answer is the gradient of the chord, so it still contains h.</li></ol>
-      <ul class="wrong"><li data-if="2x">That is the value the chord gradient gets close to as h tends to 0. The question asks for the chord gradient itself, which still has the h in it.</li><li data-if="2xh+h^2;h^2+2xh">That is the rise. Divide it by the run, h.</li></ul>
-      <div class="solution"><p>{m:frac(2xh+h^2, h)=2x+h}. This is the gradient of the chord. Letting h tend to 0 would then give {m:2x}.</p></div>
+    <div class="q" data-answers="10x+5h;5h+10x" data-mode="exact">
+      <p class="qtext">For {m:f(x)=5x^2}, the rise of the chord from x to {m:x+h} is {m:10xh+5h^2}. Divide it by the run, h, and simplify. Type the gradient of the chord like 7x+2h.</p>
+      <ol class="ladder"><li>The gradient of the chord is the rise divided by the run.</li><li>Divide every term in {m:10xh+5h^2} by h.</li><li>Do not let h tend to 0 yet. This answer is the gradient of the chord, so it still contains h.</li></ol>
+      <ul class="wrong"><li data-if="10x">That is the value the chord gradient gets close to as h tends to 0. The question asks for the chord gradient itself, which still has the h in it.</li><li data-if="10xh+5h^2;5h^2+10xh">That is the rise. Divide it by the run, h.</li><li data-if="10x+5h^2;5h^2+10x">Divide every term by h, including {m:5h^2}: it becomes {m:5h}.</li></ul>
+      <div class="solution"><p>{m:frac(10xh+5h^2, h)=10x+5h}. This is the gradient of the chord. Letting h tend to 0 would then give {m:10x}.</p></div>
     </div>
     <div class="q" data-answers="6x" data-mode="exact">
       <p class="qtext">Use differentiation from first principles to find {m:f'(x)} for {m:f(x)=3x^2}. Type it like 5x.</p>
@@ -276,11 +276,11 @@
       <ul class="wrong"><li data-if="6x+3h;3h+6x">That is the gradient of the chord. For the gradient of the curve, let h tend to 0: the 3h tends to 0.</li><li data-if="2x">That is the derivative of {m:x^2}. The 3 in front multiplies the whole result.</li></ul>
       <div class="solution"><p>{m:3(x+h)^2-3x^2=3x^2+6xh+3h^2-3x^2=6xh+3h^2}. Divide by h: {m:6x+3h}. As h tends to 0, this tends to {m:6x}. So {m:f'(x)=6x}.</p></div>
     </div>
-    <div class="q" data-answers="3x^2+3xh+h^2" data-mode="exact">
-      <p class="qtext">For {m:f(x)=x^3}, use {m:(x+h)^3=x^3+3x^2h+3xh^2+h^3} to simplify the gradient of the chord, {m:frac(f(x+h)-f(x), h)}. Type it like 4x^2+5xh+h^2.</p>
-      <ol class="ladder"><li>First find {m:f(x+h)-f(x)}. The {m:x^3} terms cancel.</li><li>What is left has h in every term. Divide each term by h.</li></ol>
-      <ul class="wrong"><li data-if="3x^2">That is the value the gradient gets close to as h tends to 0. The question asks for the chord gradient, which still has h in it.</li><li data-if="3x^2h+3xh^2+h^3;h^3+3xh^2+3x^2h">That is the rise. Divide every term by the run, h.</li><li data-if="h^2">{m:(x+h)^3} is not {m:x^3+h^3}: it has four terms. The terms {m:3x^2h} and {m:3xh^2} are missing.</li></ul>
-      <div class="solution"><p>{m:f(x+h)-f(x)=3x^2h+3xh^2+h^3}. Dividing every term by h gives {m:3x^2+3xh+h^2}.</p></div>
+    <div class="q" data-answers="12x^2+12xh+4h^2" data-mode="exact">
+      <p class="qtext">For {m:f(x)=4x^3}, use {m:(x+h)^3=x^3+3x^2h+3xh^2+h^3} to simplify the gradient of the chord, {m:frac(f(x+h)-f(x), h)}. Type it like 2x^2+7xh+3h^2.</p>
+      <ol class="ladder"><li>First find {m:f(x+h)=4(x+h)^3}. Multiply every term of the expansion by 4.</li><li>Find {m:f(x+h)-f(x)}. The {m:4x^3} terms cancel.</li><li>What is left has h in every term. Divide each term by h.</li></ol>
+      <ul class="wrong"><li data-if="12x^2">That is the value the gradient gets close to as h tends to 0. The question asks for the chord gradient, which still has h in it.</li><li data-if="12x^2h+12xh^2+4h^3;4h^3+12xh^2+12x^2h">That is the rise. Divide every term by the run, h.</li><li data-if="4h^2">{m:(x+h)^3} is not {m:x^3+h^3}: it has four terms. The terms {m:3x^2h} and {m:3xh^2} are missing.</li><li data-if="3x^2+3xh+h^2;12x^2+3xh+h^2">Multiply every term of {m:(x+h)^3} by 4, not only the first.</li></ul>
+      <div class="solution"><p>{m:f(x+h)=4x^3+12x^2h+12xh^2+4h^3}. So {m:f(x+h)-f(x)=12x^2h+12xh^2+4h^3}. Dividing every term by h gives {m:12x^2+12xh+4h^2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">In first principles working you see {m:frac(2xh+h^2, h)=2x+h}. Why is it allowed to divide by h?</p>
@@ -311,14 +311,14 @@
   <div class="wrap narrow">
     <h2>4. Notation and the power rule</h2>
     <h3>Two ways to write a derivative</h3>
-    <p>If {m:y=f(x)}, the derivative can be written {m:f'(x)} or {m:frac(dy, dx)}. Say "dy by dx". The symbol means "the derivative of y with respect to x".</p>
-    <p>The letter d is not a number. It stands for "a small change in". So {m:frac(dy, dx)} is a single symbol: you cannot cancel the d's. We also write {m:frac(d, dx)(x^2)=2x}, read as "d by dx of x squared is 2x". The symbol d by dx means: {term:differentiate} what follows with respect to x.</p>
+    <p>If {m:y=f(x)}, the derivative can be written {m:f'(x)} or {m:frac(dy, dx)}. Say "dy by dx". The symbol means "the derivative of y with respect to x". "With respect to x" means x is the letter that changes: the run is measured along the x-axis.</p>
+    <p>The letter d is not a number. It stands for "a small change in". So {m:frac(dy, dx)} recalls where it came from: a small rise in y over a small run in x, in the limit. It is one symbol, not a fraction you can cancel. We also write {m:frac(d, dx)(x^2)=2x}, read as "d by dx of x squared is 2x". The symbol d by dx means: {term:differentiate} what follows with respect to x.</p>
     <h3>A pattern</h3>
-    <p>We found two results from first principles: {m:x^2} has derivative {m:2x}, and {m:x^3} has derivative {m:3x^2}. The same method shows that {m:x^4} has derivative {m:4x^3}. Two more facts. The derivative of {m:x} is 1, because the graph of {m:y=x} has gradient 1 everywhere. The derivative of a constant is 0, because the graph of {m:y=7} is horizontal.</p>
+    <p>We found two results from first principles: {m:x^2} has derivative {m:2x}, and {m:x^3} has derivative {m:3x^2}. The same method shows that {m:x^4} has derivative {m:4x^3}. ({m:(x+h)^4} starts {m:x^4+4x^3h}, and every other term has {m:h^2} or more.) Two more facts. The derivative of {m:x} is 1, because the graph of {m:y=x} has gradient 1 everywhere. The derivative of a constant is 0, because the graph of {m:y=7} is horizontal.</p>
     <div class="key">
       <p><b>Key idea (the {term:power-rule|power rule}):</b></p>
       {md:frac(d, dx)(x^n)=n x^(n-1)}
-      <p>Bring the power down to the front as a multiplier. Then subtract 1 from the power (this is "taking 1 off"). This works for every rational number n, wherever {m:x^n} is defined: whole numbers, negative numbers and fractions.</p>
+      <p>Bring the power down to the front as a multiplier. Then subtract 1 from the power (this is "taking 1 off"). This works for every rational number n, wherever both {m:x^n} and {m:n x^(n-1)} are defined: whole numbers, negative numbers and fractions.</p>
     </div>
     <figure class="figure-lg">{fig:differentiation-basics-power-rule-steps}<figcaption>The power rule in two moves, with {m:x^5} as an example.</figcaption></figure>
     <p>We have proved the rule for {m:n=2} and {m:n=3}. The proof for every positive whole number n is in "Why it works" at the end of this page. For negative and fractional n we use the rule without proof here.</p>
@@ -335,7 +335,7 @@
       <p>Find {m:frac(dy, dx)} when {m:y=4x^3-5x^2+7x-9}.</p>
       <ol class="steps">
         <li>Differentiate each term. {m:4x^3} gives {m:4*3x^2=12x^2}.</li>
-        <li>{m:-5x^2} gives {m:-5*2x=-10x}. {m:7x} is {m:7x^1}, which gives 7. The constant {m:-9} gives 0.</li>
+        <li>{m:-5x^2} gives {m:-5*2x=-10x}. {m:7x} is {m:7x^1}, which gives {m:7*1x^0}. Since {m:x^0=1}, that is 7. The constant {m:-9} gives 0.</li>
         <li>{m:frac(dy, dx)=12x^2-10x+7}.</li>
       </ol>
     </div>
@@ -345,7 +345,7 @@
       <ol class="steps">
         <li>{m:2x^5} gives {m:2*5x^4=}<span class="blank" data-mode="exact" data-answers="10x^4">___</span>.</li>
         <li>{m:6x^2} gives {m:6*2x=}<span class="blank" data-mode="exact" data-answers="12x">___</span>.</li>
-        <li>{m:-x} is {m:-1*x^1}, which gives <span class="blank" data-answers="-1">___</span>. The constant 8 gives <span class="blank" data-answers="0">___</span>.</li>
+        <li>{m:-x} is {m:-1*x^1}, which gives {m:-1*1x^0}, and {m:x^0=1}. So it gives <span class="blank" data-answers="-1">___</span>. The constant 8 gives <span class="blank" data-answers="0">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=10x^4+12x-1}. The term {m:-x} gives {m:-1}, which stays in the answer. The constant 8 gives 0, so it disappears.</p></details>
     </div>
@@ -370,7 +370,7 @@
     <div class="q" data-answers="6x-4" data-mode="exact">
       <p class="qtext">Differentiate {m:y=3x^2-4x+1} with respect to x. Type {m:frac(dy, dx)} like 5x^2-3.</p>
       <ol class="ladder"><li>Differentiate the three terms one at a time.</li><li>{m:3x^2} gives {m:6x}. {m:-4x} is {m:-4x^1}. What does it give?</li><li>The constant 1 gives 0.</li></ol>
-      <ul class="wrong"><li data-if="6x-3">The constant 1 differentiates to 0. It does not stay in the answer.</li><li data-if="6x">The term {m:-4x} does not vanish. It is {m:-4x^1}, which gives {m:-4*1=-4}.</li></ul>
+      <ul class="wrong"><li data-if="6x-3">The constant 1 differentiates to 0. It does not stay in the answer.</li><li data-if="6x">The term {m:-4x} does not vanish. It is {m:-4x^1}, which gives {m:-4*1x^0=-4}, because {m:x^0=1}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=6x-4+0=6x-4}. The terms gave {m:6x}, {m:-4} and 0.</p></div>
     </div>
     <div class="q" data-answers="0" data-mode="value">
@@ -401,7 +401,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Negative and fractional powers</h2>
-    <p>The power rule works for every rational number n, wherever {m:x^n} is defined. But a question rarely writes the powers for you. Before you differentiate, rewrite each term as a number times a power of x.</p>
+    <p>The power rule works for every rational number n, wherever both {m:x^n} and {m:n x^(n-1)} are defined. But a question rarely writes the powers for you. Before you differentiate, rewrite each term as a number times a power of x.</p>
     <ul>
       <li>A {term:negative-index|negative power} means one over the positive power: {m:frac(1, x)=x^(-1)}, {m:frac(1, x^2)=x^(-2)} and {m:frac(3, x^2)=3x^(-2)}.</li>
       <li>A {term:fractional-index|fractional power} is a root: {m:sqrt(x)=x^(1/2)}, {m:root(3, x)=x^(1/3)} and {m:frac(1, sqrt(x))=x^(-1/2)}.</li>
@@ -409,9 +409,9 @@
     </ul>
     <p>Then use the same two moves: bring the power down, then take 1 off. Take care with the arithmetic. {m:-2-1=-3}, and {m:frac(1, 2)-1=-frac(1, 2)}.</p>
     <div class="key">
-      <p><b>Key idea:</b> the power rule {m:frac(dy, dx)=n x^(n-1)} for {m:y=x^n} also holds for negative and fractional n. First write each term as a number times a power of x: {m:frac(1, x^2)=x^(-2)} and {m:sqrt(x)=x^(1/2)}. Then bring the power down and take 1 off the power. For a negative n, or an n between 0 and 1, there is no gradient at {m:x=0}.</p>
+      <p><b>Key idea:</b> the power rule {m:frac(dy, dx)=n x^(n-1)} for {m:y=x^n} also holds for negative and fractional n. First write each term as a number times a power of x: {m:frac(1, x^2)=x^(-2)} and {m:sqrt(x)=x^(1/2)}. Then bring the power down and take 1 off the power. For a negative n, or an n between 0 and 1, there is no gradient at {m:x=0}. For {m:sqrt(x)} the rule gives {m:frac(1, 2sqrt(x))}, which divides by 0 at {m:x=0}: the curve is vertical there. For {m:frac(1, x)} there is no point on the curve at {m:x=0}.</p>
     </div>
-    <figure class="figure-lg">{fig:differentiation-basics-sqrt-tangents}<figcaption>The curve {m:y=sqrt(x)} gets flatter as x increases. The power rule gives {m:frac(dy, dx)=frac(1, 2)x^(-1/2)}. At {m:x=1} the gradient is {m:frac(1, 2)}. At {m:x=4} the gradient is {m:frac(1, 2)*frac(1, 2)=frac(1, 4)}, which is smaller, as the picture shows.</figcaption></figure>
+    <figure class="figure-lg">{fig:differentiation-basics-sqrt-tangents}<figcaption>The curve {m:y=sqrt(x)} gets flatter as x increases. The power rule gives {m:frac(dy, dx)=frac(1, 2)x^(-1/2)}. At {m:x=1} the gradient is {m:frac(1, 2)}. At {m:x=4}, {m:4^(-1/2)=frac(1, sqrt(4))=frac(1, 2)}, so the gradient is {m:frac(1, 2)*frac(1, 2)=frac(1, 4)}, which is smaller, as the picture shows.</figcaption></figure>
     <figure class="figure-lg">{fig:differentiation-basics-reciprocal-tangents}<figcaption>The curve {m:y=1/x} falls everywhere, so its gradient is negative. The power rule gives {m:frac(dy, dx)=-x^(-2)=-frac(1, x^2)}. At {m:x=1} the gradient is {m:-1}. At {m:x=2} the gradient is {m:-frac(1, 4)}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example</h3>
@@ -450,11 +450,11 @@
       <ul class="wrong"><li data-if="-2x^(-1);-2x^-1;-2/x">You added 1 to the power. The rule takes 1 away: {m:-2-1=-3}.</li><li data-if="1/(2x);1/2x">{m:frac(1, x^2)} does not differentiate to {m:frac(1, 2x)}. Rewrite it as {m:x^(-2)} and use the power rule.</li><li data-if="2x^(-3);2x^-3;2/x^3">The power is {m:-2}, so the multiplier is {m:-2}, not 2. Keep the minus sign.</li></ul>
       <div class="solution"><p>{m:y=x^(-2)}, so {m:frac(dy, dx)=-2x^(-3)}. In fraction form this is {m:-frac(2, x^3)}.</p></div>
     </div>
-    <div class="q" data-answers="(1/2)x^(-1/2);1/2x^(-1/2);x^(-1/2)/2;0.5x^(-1/2);(0.5)x^(-1/2);0.5x^-0.5;1/(2x^(1/2));1/(2sqrt(x));1/(2*sqrt(x))" data-mode="exact">
-      <p class="qtext">Find {m:frac(dy, dx)} when {m:y=sqrt(x)}. Give your answer using a power of x or a fraction, like 3x^(-2/3) or 1/(4x^(2/3)).</p>
-      <ol class="ladder"><li>Rewrite {m:sqrt(x)} as a power of x.</li><li>Bring the power down as a multiplier.</li><li>New power: {m:frac(1, 2)-1}.</li></ol>
-      <ul class="wrong"><li data-if="(1/2)x^(1/2);1/2x^(1/2);0.5x^(1/2);x^(1/2)/2">You brought the one half down but did not take 1 off the power. {m:frac(1, 2)-1=-frac(1, 2)}.</li><li data-if="x^(-1/2)">You lowered the power but did not bring the one half down. Write {m:frac(1, 2)} in front of {m:x^(-1/2)}.</li></ul>
-      <div class="solution"><p>{m:y=x^(1/2)}, so {m:frac(dy, dx)=frac(1, 2)x^(-1/2)}. In fraction form this is {m:frac(1, 2sqrt(x))}.</p></div>
+    <div class="q" data-answers="(1/3)x^(-2/3);1/3x^(-2/3);x^(-2/3)/3;1/(3x^(2/3))" data-mode="exact">
+      <p class="qtext">Find {m:frac(dy, dx)} when {m:y=root(3, x)}. Give your answer using a power of x or a fraction, like 5x^(-3/4) or 1/(5x^(3/4)).</p>
+      <ol class="ladder"><li>Rewrite {m:root(3, x)} as a power of x. The cube root is the power one third.</li><li>Bring the power down as a multiplier.</li><li>New power: {m:frac(1, 3)-1}.</li></ol>
+      <ul class="wrong"><li data-if="(1/3)x^(1/3);1/3x^(1/3);x^(1/3)/3">You brought the one third down but did not take 1 off the power. {m:frac(1, 3)-1=-frac(2, 3)}.</li><li data-if="x^(-2/3)">You lowered the power but did not bring the one third down. Write {m:frac(1, 3)} in front of {m:x^(-2/3)}.</li><li data-if="(1/3)x^(4/3);1/3x^(4/3);x^(4/3)/3">You added 1 to the power. The rule takes 1 away: {m:frac(1, 3)-1=-frac(2, 3)}.</li></ul>
+      <div class="solution"><p>{m:y=x^(1/3)}, so {m:frac(dy, dx)=frac(1, 3)x^(-2/3)}. In fraction form this is {m:frac(1, 3x^(2/3))}.</p></div>
     </div>
     <div class="q" data-answers="6x^(1/2);6x^0.5;6x^(0.5);6sqrt(x);6*sqrt(x)" data-mode="exact">
       <p class="qtext">Find {m:frac(dy, dx)} when {m:y=4x^(3/2)}. Give your answer using a power of x, like 5x^(1/3), or using sqrt(x).</p>
@@ -463,20 +463,20 @@
       <div class="solution"><p>{m:4*frac(3, 2)x^(3/2-1)=6x^(1/2)}, which is {m:6sqrt(x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is the derivative of {m:y=frac(1, x)}?</p>
+      <p class="qtext">Which of these is the derivative of {m:y=frac(7, x)}?</p>
       <ul class="options">
-        <li data-correct>It is {m:-frac(1, x^2)}</li>
-        <li data-why="The power is -1, so the multiplier is -1, not 1. The sign is lost.">It is {m:frac(1, x^2)}</li>
-        <li data-why="You brought the -1 down but did not take 1 off the power. x to the power -1 becomes x to the power -2.">It is {m:-frac(1, x)}</li>
+        <li data-correct>It is {m:-frac(7, x^2)}</li>
+        <li data-why="The power is -1, so the multiplier is 7 times -1, which is -7. The sign is lost.">It is {m:frac(7, x^2)}</li>
+        <li data-why="You brought the -1 down but did not take 1 off the power. x to the power -1 becomes x to the power -2.">It is {m:-frac(7, x)}</li>
       </ul>
-      <ol class="ladder"><li>Write {m:frac(1, x)} as {m:x^(-1)}.</li><li>Bring the power, {m:-1}, down in front. Then take 1 off the power.</li></ol>
-      <div class="solution"><p>{m:y=x^(-1)}, so {m:frac(dy, dx)=-1*x^(-2)=-frac(1, x^2)}. This agrees with the picture: the curve always falls.</p></div>
+      <ol class="ladder"><li>Write {m:frac(7, x)} as {m:7x^(-1)}.</li><li>Bring the power, {m:-1}, down in front. Then take 1 off the power.</li></ol>
+      <div class="solution"><p>{m:y=7x^(-1)}, so {m:frac(dy, dx)=7*(-1)x^(-2)=-frac(7, x^2)}. The curve has the same shape as {m:y=frac(1, x)}, stretched in the y-direction, so it always falls and the gradient is negative.</p></div>
     </div>
-    <div class="q" data-answers="-1/4" data-mode="value">
-      <p class="qtext">Find the gradient of the curve {m:y=frac(1, x)} at the point where {m:x=2}. Give your answer as a fraction or a decimal.</p>
-      <ol class="ladder"><li>First find {m:frac(dy, dx)} for {m:y=x^(-1)}.</li><li>The gradient at {m:x=2} is the value of {m:frac(dy, dx)} when {m:x=2}.</li></ol>
-      <ul class="wrong"><li data-if="1/4">The curve is falling, so the gradient is negative.</li><li data-if="-1/2">That is {m:-frac(1, x)} at {m:x=2}. The derivative is {m:-frac(1, x^2)}: the power goes down by 1.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=-x^(-2)=-frac(1, x^2)}. At {m:x=2}: {m:-frac(1, 4)}. The gradient is {m:-frac(1, 4)}, which matches the picture of the tangent at {m:(2, frac(1, 2))}.</p></div>
+    <div class="q" data-answers="-1/9" data-mode="value">
+      <p class="qtext">Find the gradient of the curve {m:y=frac(1, x)} at the point where {m:x=3}. Give your answer as a fraction.</p>
+      <ol class="ladder"><li>First find {m:frac(dy, dx)} for {m:y=x^(-1)}.</li><li>The gradient at {m:x=3} is the value of {m:frac(dy, dx)} when {m:x=3}.</li></ol>
+      <ul class="wrong"><li data-if="1/9">The curve is falling, so the gradient is negative.</li><li data-if="-1/3">That is {m:-frac(1, x)} at {m:x=3}. The derivative is {m:-frac(1, x^2)}: the power goes down by 1.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=-x^(-2)=-frac(1, x^2)}. At {m:x=3}: {m:-frac(1, 3^2)=-frac(1, 9)}. The gradient is negative, which matches the picture: the curve falls everywhere.</p></div>
     </div>
   </div>
 </section>
@@ -561,7 +561,7 @@
 <section>
   <div class="wrap narrow">
     <h2>7. The second derivative</h2>
-    <p>Differentiate a derivative and you get the {term:second-derivative|second derivative}. For {m:y=f(x)} it is written {m:frac(d^2y, dx^2)}, read as "d two y by dx squared", or {m:f''(x)}, read as "f double dash of x". Both forms mean: differentiate twice.</p>
+    <p>Differentiate a derivative and you get the {term:second-derivative|second derivative}. For {m:y=f(x)} it is written {m:frac(d^2y, dx^2)}, read as "d two y by dx squared", or {m:f''(x)}, read as "f double dash of x". Both forms mean: differentiate twice. The first is short for {m:frac(d, dx)(frac(dy, dx))}: d by dx used twice.</p>
     <p>Take care with the notation. {m:frac(d^2y, dx^2)} is not the same as {m:(frac(dy, dx))^2}.</p>
     <p>The derivative tells you how steep the curve is. The second derivative tells you how fast the steepness is changing.</p>
     <div class="key">
@@ -729,6 +729,7 @@
       <p><b>Key idea:</b> the units of {m:frac(dy, dx)} are the units of y, per unit of x. If s is in metres and t is in seconds, {m:frac(ds, dt)} is in metres per second. A positive rate means y is increasing. A negative rate means y is decreasing.</p>
     </div>
     <p>The gradient of a <i>chord</i> is an average rate of change over a stretch of time. The gradient of the <i>tangent</i> is the rate of change at one moment. Differentiation finds the rate at one moment.</p>
+    <p>The letters can change. If s depends on t, differentiate with respect to t and write {m:frac(ds, dt)}. The power rule is the same: {m:t^2} gives {m:2t}.</p>
     <div class="worked">
       <h3>Worked example</h3>
       <p>A cyclist travels s metres in t seconds, where {m:s=t^2+2t} for {m:0 <= t <= 5}. Find how fast the distance is changing when {m:t=3}.</p>
@@ -778,10 +779,10 @@
       <div class="solution"><p>Rise = 14 &minus; 2 = 12. Run = 6 &minus; 2 = 4. Gradient = 12 &divide; 4 = 3. At P the distance is increasing at 3 metres per second.</p></div>
     </div>
     <div class="q" data-answers="-12" data-mode="value">
-      <p class="qtext">The temperature T &deg;C of a cup of tea after t minutes is {m:T=90-2t^2} for {m:0 <= t <= 5}. Find {m:frac(dT, dt)} when {m:t=3}. Give the number only, in &deg;C per minute.</p>
-      <ol class="ladder"><li>Differentiate T with respect to t. The constant 90 gives 0.</li><li>{m:frac(dT, dt)=-4t}.</li><li>Put {m:t=3} into {m:frac(dT, dt)}.</li></ol>
-      <ul class="wrong"><li data-if="12">The tea is cooling, so the rate of change is negative. Keep the minus sign: {m:-4*3=-12}.</li><li data-if="72">That is T when {m:t=3}, the temperature. The question asks for the rate of change.</li></ul>
-      <div class="solution"><p>{m:frac(dT, dt)=-4t}. At {m:t=3}: {m:-12}. The tea is cooling at 12 &deg;C per minute.</p></div>
+      <p class="qtext">The temperature H &deg;C of a cup of tea after t minutes is {m:H=90-2t^2} for {m:0 <= t <= 5}. Find {m:frac(dH, dt)} when {m:t=3}. Give the number only, in &deg;C per minute.</p>
+      <ol class="ladder"><li>Differentiate H with respect to t. The constant 90 gives 0.</li><li>{m:frac(dH, dt)=-4t}.</li><li>Put {m:t=3} into {m:frac(dH, dt)}.</li></ol>
+      <ul class="wrong"><li data-if="12">The tea is cooling, so the rate of change is negative. Keep the minus sign: {m:-4*3=-12}.</li><li data-if="72">That is H when {m:t=3}, the temperature. The question asks for the rate of change.</li></ul>
+      <div class="solution"><p>{m:frac(dH, dt)=-4t}. At {m:t=3}: {m:-12}. The tea is cooling at 12 &deg;C per minute.</p></div>
     </div>
   </div>
 </section>
@@ -862,7 +863,8 @@
       <h3>Worked example</h3>
       <p>A curve has {m:frac(dy, dx)=6x^2-4} and passes through (1, 5). Find its equation.</p>
       <ol class="steps">
-        <li>Undo each term. {m:6x^2} comes from {m:2x^3}, because {m:frac(d, dx)(2x^3)=6x^2}. And {m:-4} comes from {m:-4x}.</li>
+        <li>Undo each term. For {m:6x^2}: add 1 to the power to get {m:x^3}. Divide the 6 by the new power, 3, to get {m:2x^3}. Check: {m:frac(d, dx)(2x^3)=6x^2}.</li>
+        <li>For {m:-4}: it is {m:-4x^0}. Add 1 to the power to get {m:x^1}, and divide by 1. So it comes from {m:-4x}.</li>
         <li>So {m:y=2x^3-4x+c}, where c is a constant.</li>
         <li>The curve passes through (1, 5): {m:2-4+c=5}, so {m:c=7}. The equation is {m:y=2x^3-4x+7}. Check: differentiating gives {m:6x^2-4}. &#10003;</li>
       </ol>
@@ -1050,7 +1052,7 @@
         <ul class="markscheme">
           <li><b>M1</b> for expanding {m:f(x+h)} correctly</li>
           <li><b>M1</b> for forming {m:frac(f(x+h)-f(x), h)} and simplifying it to {m:8x+4h-3}</li>
-          <li><b>M1</b> for letting h tend to 0 (the limit must be shown)</li>
+          <li><b>M1</b> for letting h tend to 0 and writing the limit</li>
           <li><b>A1</b> for {m:f'(x)=8x-3}</li>
         </ul>
       </div>
@@ -1129,7 +1131,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>The tangent is the limit of chords.</b> A chord needs two different points, so h is never 0. We simplify while h is not 0, and then ask what value the chord gradient gets close to. That is how a gradient at one point comes from a gradient between two points.</li>
-      <li><b>The power rule, for positive whole n.</b> Use the {term:binomial-expansion|binomial expansion} of {m:(x+h)^n} (see <a href="binomial-positive.html">Binomial expansion</a>). The first two terms are {m:x^n} and {m:n x^(n-1) h}. Every other term has at least {m:h^2} in it. Subtract {m:x^n} and divide by h: you get {m:n x^(n-1)} plus terms that each still contain h. As h tends to 0, those terms tend to 0. What is left is {m:n x^(n-1)}.</li>
+      <li><b>The power rule, for positive whole n.</b> This uses one fact from a topic you may not have met yet (see <a href="binomial-positive.html">Binomial expansion</a>). When {m:(x+h)^n} is expanded (its {term:binomial-expansion|binomial expansion}), the first two terms are {m:x^n} and {m:n x^(n-1) h}. You have seen this for {m:n=2}: {m:(x+h)^2=x^2+2xh+h^2}. And for {m:n=3}, {m:(x+h)^3} starts {m:x^3+3x^2h}. Every other term has at least {m:h^2} in it. Subtract {m:x^n} and divide by h: you get {m:n x^(n-1)} plus terms that each still contain h. As h tends to 0, those terms tend to 0. What is left is {m:n x^(n-1)}.</li>
       <li><b>Negative and fractional powers.</b> The same rule holds, and the pictures agree: {m:y=sqrt(x)} flattens as x grows, so its gradient {m:frac(1, 2)x^(-1/2)} falls. {m:y=1/x} falls, so its gradient {m:-x^(-2)} is negative. A full proof for these needs ideas from Year 2.</li>
       <li><b>Constant multiples and sums.</b> If you multiply a function by 5, every chord gradient is multiplied by 5, and so is the limit. If you add two functions, the chord gradients add, and so do the limits.</li>
       <li><b>A constant has derivative 0.</b> Its graph is horizontal, so every chord gradient is 0.</li>
