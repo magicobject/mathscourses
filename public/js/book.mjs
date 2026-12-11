@@ -4,7 +4,7 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, squaredBracketMessage, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
 import { createMatrixGrid } from './book-matrix-grid.mjs';
 import { mathOptionName, mixedOptionName } from './book-option-name.mjs';
 import { review, isDue, sanitize } from './book-queue.mjs';
@@ -78,6 +78,19 @@ function optionParts(node) {
     if (child.localName === 'math') return [{ drawn: child.textContent, alt: child.getAttribute('alttext') ?? child.textContent }];
     return optionParts(child);
   });
+}
+
+/**
+ * The words of a question or its worked solution as a reader sees them, for the answer checker's unit rules: the question number, the
+ * Listen button and any other control are left out, and each paragraph, list item or line is set apart by a space, so "3Change 2.5 hours
+ * into minutes.Listen" reaches the checker as "Change 2.5 hours into minutes."
+ */
+function readableText(node) {
+  if (!node) return '';
+  const copy = node.cloneNode(true);
+  copy.querySelectorAll('.qnum, .listen, button, script, style').forEach((control) => control.remove());
+  copy.querySelectorAll('p, li, div, br, ol, ul, h3, h4, figure, tr').forEach((block) => { block.before(' '); block.after(' '); });
+  return copy.textContent.replace(/\s+/g, ' ').trim();
 }
 
 function shuffle(list) {
@@ -478,7 +491,7 @@ export function enhanceQuestion(q, index) {
         return;
       }
       // The question and its worked solution tell the checker which units are sensible (a typed "60 km" is not right for metres).
-      const unitContext = `${text?.textContent ?? ''} ${solution?.textContent ?? ''}`;
+      const unitContext = { question: readableText(text), solution: readableText(solution) };
       if (matches(value, answers, mode, unitContext, options)) {
         input.readOnly = true;
         if (grid) { grid.mark(matrixCellStates(value, answers)); grid.lock(); }
@@ -492,7 +505,7 @@ export function enhanceQuestion(q, index) {
         return;
       }
       if (options.form === 'squared-bracket' && !hasSquaredBracket(value) && matches(value, answers, mode, unitContext, { ...options, form: undefined })) {
-        failure(null, 'The value is right. Write it with a squared bracket, like (x+2)^2.');
+        failure(null, squaredBracketMessage(value));
         return;
       }
       const specific = wrongs.find((w) => matches(value, w.list, mode, '', modArgSettings ?? {}));
