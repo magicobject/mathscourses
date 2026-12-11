@@ -90,7 +90,7 @@
     <h2>1. A first-order rule and its closed form</h2>
     <p>A rule such as {m:u_(n+1)=3u_n-4}, with a starting value such as {m:u_1=5}, gives every term one step at a time: {m:5, 11, 29, 83, "..."}. To find {m:u_50} that way you would need fifty steps. A <b>closed form</b> is a formula for {m:u_n} that uses {m:n} directly, so any term takes one calculation.</p>
     <p>The rule has the shape {m:u_(n+1)=a*u_n+b}, where {m:a} and {m:b} are numbers. The key is a number that the rule leaves alone. The <b>fixed point</b> {m:L} is the value that does not change when you apply the rule, so it satisfies {m:L=a*L+b}. If {m:a} is not 1, this gives {m:L=frac(b, 1-a)}.</p>
-    <p>Why does {m:L} give a closed form? Take the opening example, {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and look at how far each term is from the number 2. The table shows the terms and their gaps from 2.</p>
+    <p>Why does {m:L} give a closed form? Take the opening example, {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and look at how far each term is from the fixed point. Here {m:L=3L-4} gives {m:L=2}, so measure each term's gap from 2. The table shows the terms and their gaps.</p>
     <table class="key-table">
       <caption>The terms of {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and their gaps from 2</caption>
       <thead><tr><th scope="col">Position</th><th scope="col">Term</th><th scope="col">Gap from 2</th></tr></thead>
@@ -101,7 +101,7 @@
         <tr><th scope="row">4</th><td>83</td><td>81</td></tr>
       </tbody>
     </table>
-    <p>Each gap is 3 times the one before: {m:9=3*3}, {m:27=3*9} and {m:81=3*27}. The terms themselves do not follow a simple pattern, but the gaps do.</p>
+    <p>Each gap is 3 times the one before: {m:9=3*3}, {m:27=3*9} and {m:81=3*27}. The terms themselves show no obvious pattern, but the gaps do.</p>
     <figure class="figure-lg">{fig:recurrence-relations-gap-jumps}<figcaption>The first three terms of {m:u_(n+1)=3u_n-4} on a number line, with the number {m:L=2} marked. Each term is 3 times as far from {m:L} as the one before: the gaps are 3, 9 and 27.</figcaption></figure>
     <p>Here is why. The number {m:L=2} satisfies {m:2=3*2-4}. Subtract this from the rule {m:u_(n+1)=3u_n-4}. The {m:-4} cancels, and what is left is {m:u_(n+1)-2=3u_n-3*2}, which is {m:u_(n+1)-2=3(u_n-2)}. That is what {m:L} is for: it is the one number that makes the {m:+b} disappear, so the rule for the gaps is a plain multiplication.</p>
     <p>Name the gaps {m:g_n=u_n-2}. Then {m:g_(n+1)=3g_n}. This is a geometric sequence with first term {m:g_1=5-2=3} and ratio 3. So {m:g_n=3*3^(n-1)}. The power is {m:n-1} because the first term {m:g_1} has had no multiplications yet: {m:g_2} has had one, {m:g_3} has had two, and so on.</p>

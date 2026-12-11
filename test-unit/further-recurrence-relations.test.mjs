@@ -802,3 +802,27 @@ test('the gap figure is drawn from the rule, and is placed once, with a descript
   assert.equal(((svg.match(/<circle class="pt"/g) ?? []).length), 6, 'three dots on the line and three at the ends of the bars');
   assert.equal((SOURCE.match(/\{fig:recurrence-relations-gap-jumps\}/g) ?? []).length, 1);
 });
+
+test('no dashed guide in the gap figure passes through any label', () => {
+  const svg = FIGURES['recurrence-relations-gap-jumps']();
+  const guides = [...svg.matchAll(/<line class="guide" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)]
+    .map((found) => ({ x: Number(found[1]), top: Math.min(Number(found[2]), Number(found[4])), bottom: Math.max(Number(found[2]), Number(found[4])) }));
+  assert.equal(guides.length, 4, 'one guide for L and one for each term');
+  const FONT_PX = 24; // .graph-svg .svg-t in public/css/book-alevel.css
+  const CHARACTER_PX = 0.6 * FONT_PX; // generous: bold text is about 0.55 of its size wide
+  const labels = [...svg.matchAll(/<text class="svg-t[^"]*" x="([\d.]+)" y="([\d.]+)" text-anchor="(\w+)">(.*?)<\/text>/g)].map((found) => {
+    const words = found[4].replace(/<[^>]+>/g, '').replace(/​/g, '');
+    const width = words.length * CHARACTER_PX;
+    const x = Number(found[1]);
+    const left = found[3] === 'middle' ? x - width / 2 : x;
+    return { words, left, right: left + width, top: Number(found[2]) - FONT_PX, bottom: Number(found[2]) + 0.3 * FONT_PX };
+  });
+  assert.deepEqual(labels.map((label) => label.words).sort(), ['L = 2', 'gap 27', 'gap 3', 'gap 9', 'u1 = 5', 'u2 = 11', 'u3 = 29']);
+  for (const label of labels) {
+    for (const guide of guides) {
+      const crossesAcross = guide.x >= label.left && guide.x <= label.right;
+      const crossesDown = guide.bottom >= label.top && guide.top <= label.bottom;
+      assert.ok(!(crossesAcross && crossesDown), `the guide at x = ${guide.x} runs through the label "${label.words}"`);
+    }
+  }
+});
