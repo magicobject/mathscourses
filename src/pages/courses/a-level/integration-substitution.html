@@ -419,12 +419,12 @@
     </div>
     <div class="worked">
       <h3>Worked example: u-limits that come out the wrong way round</h3>
-      <p>Find {m:int(0, 1) x(1-x^2)^3 dx} with {m:u=1-x^2}.</p>
+      <p>Find {m:int(0, 1) x(1-x^2)^2 dx} with {m:u=1-x^2}.</p>
       <ol class="steps">
         <li>{m:du=-2x dx}, so {m:x dx=-frac(1, 2) du}.</li>
         <li>New limits: when {m:x=0}, {m:u=1}. When {m:x=1}, {m:u=0}. The lower x-limit gives the larger u-limit.</li>
-        <li>Keep the limits in that order: {m:int(1, 0) -frac(1, 2) u^3 du}. Do not swap them to 0 and 1, or the sign of the answer changes.</li>
-        <li>An integral is {m:G(u)=-frac(u^4, 8)}. The value is {m:G(0)-G(1)=0-(-frac(1, 8))=frac(1, 8)}.</li>
+        <li>Keep the limits in that order: {m:int(1, 0) -frac(1, 2) u^2 du}. Do not swap them to 0 and 1: swapping gives {m:-frac(1, 6)}, the wrong sign.</li>
+        <li>An antiderivative is {m:G(u)=-frac(u^3, 6)}. The value is {m:G(0)-G(1)=0-(-frac(1, 6))=frac(1, 6)}.</li>
         <li>The curve is above the x-axis from 0 to 1, so a positive value is what you expect.</li>
       </ol>
       <!-- No figure: the point of this example is the order of the u-limits, not the shape of the curve. -->
