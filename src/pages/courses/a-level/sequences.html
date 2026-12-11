@@ -86,7 +86,7 @@
         <li>{m:u_n} is the term in position n. The positions are the whole numbers {m:1, 2, 3}, &hellip;, so n is never 0, negative, or a fraction unless the question says so.</li>
         <li>To find a term, put the position in place of n. To find {m:u_10} in {m:u_n=n^2+1}, work out {m:10^2+1}.</li>
         <li>To test whether a number k is a term, solve {m:u_n=k}. It is a term only if n is a positive whole number.</li>
-        <li>If {m:u_n=an+b}, each term is a more than the one before. Two terms give two equations, and you solve them to find a and b.</li>
+        <li>If {m:u_n=pn+q}, each term is p more than the one before, because {m:u_(n+1)-u_n=p(n+1)+q-(pn+q)=p}. Two terms give two equations, and you solve them to find p and q.</li>
         <li>A factor {m:(-1)^n} changes the sign of the terms in turn. {m:(-1)^n} is {m:-1} when n is odd and 1 when n is even.</li>
       </ul>
     </div>
@@ -123,11 +123,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: finding the rule from two terms</h3>
-      <p>The terms of a sequence follow a rule {m:u_n=an+b}. Given that {m:u_2=7} and {m:u_5=19}, find a and b.</p>
+      <p>The terms of a sequence follow a rule {m:u_n=pn+q}. Given that {m:u_2=7} and {m:u_5=19}, find p and q.</p>
       <ol class="steps">
-        <li>Write the two terms as equations: {m:2a+b=7} and {m:5a+b=19}.</li>
-        <li>Subtract the first from the second: {m:3a=12}, so {m:a=4}.</li>
-        <li>Put {m:a=4} into the first equation: {m:8+b=7}, so {m:b=-1}.</li>
+        <li>Write the two terms as equations: {m:2p+q=7} and {m:5p+q=19}.</li>
+        <li>Subtract the first from the second: {m:3p=12}, so {m:p=4}.</li>
+        <li>Put {m:p=4} into the first equation: {m:8+q=7}, so {m:q=-1}.</li>
         <li>The rule is {m:u_n=4n-1}. Check: {m:u_2=4*2-1=7} and {m:u_5=4*5-1=19}.</li>
       </ol>
       <!-- No figure: this example is about solving two equations. -->
@@ -195,13 +195,13 @@
       <div class="solution"><p>{m:n^2+3n-54=0} factorises as {m:(n+9)(n-6)=0}, so {m:n=-9} or {m:n=6}. A position is positive, so {m:n=6}. Check: {m:6^2+3*6=54}.</p></div>
     </div>
     <div class="q" data-answers="3n+1" data-mode="exact">
-      <p class="qtext">A sequence has the rule {m:u_n=an+b}. Given that {m:u_3=10} and {m:u_6=19}, find {m:u_n} in terms of n. Type only the expression, like 5n-2.</p>
-      <ol class="ladder"><li>Write each term as an equation in a and b. Subtract one equation from the other.</li><li>Put the value of a back in to find b.</li></ol>
+      <p class="qtext">A sequence has the rule {m:u_n=pn+q}. Given that {m:u_3=10} and {m:u_6=19}, find {m:u_n} in terms of n. Type only the expression, like 5n-2.</p>
+      <ol class="ladder"><li>Write each term as an equation in p and q. Subtract one equation from the other.</li><li>Put the value of p back in to find q.</li></ol>
       <ul class="wrong">
-        <li data-if="3n">You found a but left out b. With {m:u_n=3n}, the third term would be 9, not 10.</li>
-        <li data-if="3n-1">You subtracted the wrong way round when finding b. {m:3*3=9}, and 10 is 1 more than 9, so b is {m:+1}.</li>
+        <li data-if="3n">You found p but left out q. With {m:u_n=3n}, the third term would be 9, not 10.</li>
+        <li data-if="3n-1">You subtracted the wrong way round when finding q. {m:3*3=9}, and 10 is 1 more than 9, so q is {m:+1}.</li>
       </ul>
-      <div class="solution"><p>{m:3a+b=10} and {m:6a+b=19}. Subtract: {m:3a=9}, so {m:a=3}. Then {m:9+b=10}, so {m:b=1}. The rule is {m:u_n=3n+1}.</p></div>
+      <div class="solution"><p>{m:3p+q=10} and {m:6p+q=19}. Subtract: {m:3p=9}, so {m:p=3}. Then {m:9+q=10}, so {m:q=1}. The rule is {m:u_n=3n+1}.</p></div>
     </div>
     <div class="q" data-answers="-9" data-mode="value">
       <p class="qtext">A sequence is given by {m:u_n=(-1)^n(2n-1)}. Find {m:u_5}.</p>
@@ -406,7 +406,8 @@
       <ol class="steps">
         <li>{m:u_2=frac(1, 1-2)=-1}. {m:u_3=frac(1, 1-(-1))=frac(1, 2)}. {m:u_4=frac(1, 1-frac(1, 2))=2}.</li>
         <li>{m:u_4=u_1}, and each term comes only from the one before. So the terms repeat in blocks of three: {m:2, -1, frac(1, 2)}. The order is 3.</li>
-        <li>Divide: {m:100=3*33+1}. The remainder is 1, so {m:u_100=u_1=2}.</li>
+        <li>Divide: {m:100=3*33+1}. The first 99 terms are 33 whole blocks, so {m:u_99} is the last term of a block. The next term, {m:u_100}, is the first term of a new block. So {m:u_100=u_1=2}.</li>
+        <li>If the remainder is 0, the term is the last of a block. For example {m:102=3*34}, so {m:u_102=u_3=frac(1, 2)}.</li>
       </ol>
       <!-- The picture above the Key idea box (the three-dot blocks) shows exactly this sequence. -->
     </div>
@@ -502,14 +503,14 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Convergent and divergent sequences</h2>
-    <p>Some sequences settle down. The terms of {m:u_n=3-frac(1, n)} are 2, 2.5, 2.67, 2.75, and so on. They get closer and closer to 3. A sequence like this is {term:convergent}, and the number it approaches is its {term:limit-of-a-sequence|limit}. The terms need not ever reach the limit, and they may jump from one side of it to the other.</p>
+    <p>Some sequences settle down. The terms of {m:u_n=3-frac(1, n)} are 2, 2.5, 2.67, 2.75, and so on. They get closer and closer to 3, and as close to 3 as you like. A sequence like this is {term:convergent}, and the number it approaches is its {term:limit-of-a-sequence|limit}. The terms need not ever reach the limit, and they may jump from one side of it to the other.</p>
     <p>A sequence that is not convergent is {term:divergent}. Some divergent sequences grow without limit, such as {m:2, 4, 8, 16}, &hellip;. Others keep changing and never settle, such as {m:1, -1, 1, -1}, &hellip;. In this topic, you decide this by looking at what the terms do as n gets large. You do not need a formal proof.</p>
     <figure class="figure-lg">{fig:sequences-converge}<figcaption>Look at the dashed line {m:y=6}. The dots rise towards it and each dot is closer to it than the one before. No dot is above the line. The terms settle on 6, so the limit is 6.</figcaption></figure>
     <figure class="figure-lg">{fig:sequences-diverge}<figcaption>Look at the dots at {m:n=2}, {m:n=3} and {m:n=4}. They are below, above and below the axis, and each is further away than the one before. The terms never settle, so this sequence is divergent.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a sequence converges if its terms get as close as you like to one number. If a recurrence sequence converges, its limit satisfies an equation you can solve.</p>
       <ul class="tick">
-        <li>Convergent: the terms get closer and closer to one number L, the limit. Divergent: not convergent. Growing without limit, or jumping about without settling, are both divergent.</li>
+        <li>Convergent: the terms get as close as you like to one number L, the limit. Getting closer is not enough: the terms of {m:u_n=3-frac(1, n)} also get closer to 4, but they never come within 1 of it. Divergent: not convergent. Growing without limit, or jumping about without settling, are both divergent.</li>
         <li>For a rule in n, ask what happens to each part as n gets large. The fraction {m:frac(1, n)} gets close to 0, so {m:3+frac(4, n)} gets close to 3. For a fraction of two expressions in n, divide the numerator and the denominator by the highest power of n.</li>
         <li>If {m:u_(n+1)=f(u_n)} converges to L, then {m:u_n} and {m:u_(n+1)} are both close to L. So L satisfies {m:L=f(L)}. A value that satisfies this equation is a {term:fixed-point|fixed point} of f.</li>
         <li>This equation only helps when the sequence does converge. It may have more than one solution, and a solution may not fit the terms. Check the first few terms.</li>
@@ -735,7 +736,8 @@
       <p>A fish farm has 200 fish at the start. Each year the fish population grows by 10%, and then 30 fish are removed. Let {m:u_n} be the number of fish at the start of year n. Say what the model predicts, and where it stops being sensible.</p>
       <ol class="steps">
         <li>The rule is {m:u_(n+1)=1.1u_n-30} with {m:u_1=200}.</li>
-        <li>The terms are 200, 190, 179, 166.9, ... They fall every year. If the population stayed the same, {m:u=1.1u-30} would give {m:u=300}, but the farm starts below 300.</li>
+        <li>The terms are 200, 190, 179, 166.9, ... They fall every year. To see why, look at the change in one year: {m:u_(n+1)-u_n=1.1u_n-30-u_n=0.1u_n-30}. This is 0 when {m:u_n=300}, so a population of exactly 300 would stay the same. It is negative when {m:u_n < 300}. The farm starts at 200, which is below 300, so the population falls.</li>
+        <li>Each fall makes {m:u_n} smaller, so {m:0.1u_n-30} is further below 0, and the next fall is bigger: 10, then 11, then 12.1. Compare the medicine model: there the change is {m:50-0.2u_n}, which is positive below 250, so those terms rise towards 250. Here the terms move away from 300.</li>
         <li>The terms keep falling, and after enough years they are negative. A population cannot be negative, so the model stops making sense when the population reaches 0.</li>
       </ol>
       <!-- No figure: this example is about reading what a recurrence sequence does. -->
@@ -786,8 +788,8 @@
         <li data-why="The number 200 is the value that would stay the same, because 1.2 times 200 minus 40 is 200. But the first term is 150, not 200, and the terms move away from 200.">The number settles at 200</li>
         <li data-why="The first terms are 150, 140, 128, ... and they fall. The second term is 1.2 times 150 minus 40, which is 140, and that is less than 150.">The number rises without limit</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4}. Do they rise or fall?</li><li>Which number would keep the population the same? Is the first term that number?</li></ol>
-      <div class="solution"><p>{m:u_2=1.2*150-40=140} and {m:u_3=1.2*140-40=128}. The terms fall every year, and in the end they are negative. A population cannot be negative, so the model stops making sense.</p></div>
+      <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4}. Do they rise or fall?</li><li>Write the change in one year, {m:u_(n+1)-u_n}. Which number makes it 0? Is the change positive or negative at the first term?</li></ol>
+      <div class="solution"><p>{m:u_2=1.2*150-40=140} and {m:u_3=1.2*140-40=128}. The change in one year is {m:u_(n+1)-u_n=0.2u_n-40}. It is 0 when {m:u_n=200}, and negative when {m:u_n < 200}. The first term is 150, so the terms fall, and each fall is bigger than the one before. The terms fall every year, and in the end they are negative. A population cannot be negative, so the model stops making sense.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">The second fish farm has {m:u_(n+1)=1.2u_n-40} with {m:u_1=150}. Find the value of n for which {m:u_n} is first negative.</p>

@@ -204,12 +204,12 @@
     <p>Look at the picture. A solution of {m:x=g(x)} is a number that g leaves unchanged, a {term:fixed-point}. On a graph, it is where the curve {m:y=g(x)} meets the line {m:y=x}. The x-coordinate of that point is the root.</p>
     <figure class="figure-lg">{fig:iteration-meet}<figcaption>Look at the curve and the dashed line. They meet at one point on the right, {m:(1.618, 1.618)}. The dashed vertical line drops from that point to the x-axis, at {m:x=1.618}. That x-value is the root of {m:x^2-x-1=0}, and the fixed point of the rule {m:x=sqrt(x+1)}.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> a rearrangement of {m:f(x)=0} into {m:x=g(x)} gives an iterative formula, and a root of f is a fixed point of g.</p>
+      <p><b>Key idea:</b> a rearrangement of {m:f(x)=0} into {m:x=g(x)} gives an iterative formula. A fixed point of g is a root of f when you can get back from {m:x=g(x)} to {m:f(x)=0}. The reverse can fail: a root of f is a fixed point of g only if it fits {m:x=g(x)}, so a rearrangement can miss a root.</p>
       <ul class="tick">
         <li>Get one term in x on its own, and move everything else to the other side. Do the same to both sides each time, and change the sign of a term that you move across.</li>
         <li>A step is safe if it can be undone. Squaring both sides, or multiplying or dividing by an expression that can be 0, can add or lose solutions. Divide by x only if {m:x=0} is not a solution of the equation.</li>
         <li>Taking a square root gives the positive root only. So {m:x=sqrt(x+1)} can find a positive root, but never a negative one.</li>
-        <li>The same equation has many rearrangements. Each gives a different iterative formula with the same fixed points. Some of the formulae work much better than others (lesson 4).</li>
+        <li>The same equation has many rearrangements. Each gives a different iterative formula. Their fixed points are roots of the same equation, but one rearrangement can miss a root that another finds. For {m:x^2-x-1=0}, {m:x=sqrt(x+1)} misses {m:-0.618}, but {m:x=1+frac(1, x)} has it as a fixed point. Some of the formulae work much better than others (lesson 4).</li>
         <li>In a &ldquo;show that&rdquo; question, start from {m:f(x)=0}, write every step, and finish on exactly the formula in the question.</li>
       </ul>
     </div>
@@ -486,7 +486,7 @@
       <!-- No figure: the working is lists of values. -->
     </div>
     <h3>[OCR] Why the gradient decides</h3>
-    <p><b>[OCR]</b> This part is needed for OCR A only. The other boards ask you to judge from the values or from the diagram, as above. Let a be a fixed point of g, so {m:g(a)=a}. Suppose g has a gradient {m:g'(x)} that is continuous near a. Near a, the curve is close to its tangent, so each step multiplies the distance from a by about the size of {m:g'(a)}.</p>
+    <p><b>[OCR]</b> This part is needed for OCR A only. The other boards ask you to judge from the values or from the diagram, as above. Let a be a fixed point of g, so {m:g(a)=a}. Suppose g has a gradient {m:g'(x)} that is continuous near a. Near a, the curve is close to its tangent, {m:y=a+g'(a)(x-a)}. Put {m:x=x_n}: the height of the curve is {m:x_(n+1)}, so {m:x_(n+1)-a} is about {m:g'(a)(x_n-a)}. So each step multiplies the distance from a by about the size of {m:g'(a)}.</p>
     <ul class="tick">
       <li>If {m:-1 < g'(a) < 1}, the iteration converges to a from any starting value close enough to a.</li>
       <li>If {m:g'(a) > 1} or {m:g'(a) < -1}, the values move away from a, unless one of them lands exactly on a.</li>
@@ -584,7 +584,7 @@
     <h2>5. The Newton&ndash;Raphson method</h2>
     <p>The {term:newton-raphson|Newton&ndash;Raphson method} is a special iteration. It uses the tangent to the curve to move from one value to the next. Draw the curve {m:y=f(x)}, where the equation is written as {m:f(x)=0}. At a value {m:x_n}, draw the tangent. Follow it down to the x-axis. Where it meets the axis is the next value, {m:x_(n+1)}.</p>
     <figure class="figure-lg">{fig:iteration-newton}<figcaption>Look at the curve {m:y=x^2-2} and its tangent at {m:(2, 2)}. The tangent is the thick dashed line. It meets the x-axis at {m:(1.5, 0)}, which is closer to the point where the curve meets the axis. The two dots on the axis are {m:x_0=2} and {m:x_1=1.5}.</figcaption></figure>
-    <p>The formula comes from the gradient of that tangent. From {m:(x_n, f(x_n))} down to the axis, the height lost is {m:f(x_n)} and the distance across is {m:x_n-x_(n+1)}. The gradient is {m:f'(x_n)}, so {m:f'(x_n)=frac(f(x_n), x_n-x_(n+1))}. Rearranging gives the formula below. In the picture, {m:f(2)=2}, {m:f'(2)=4} and {m:2-1.5=0.5}, so {m:frac(2, 0.5)=4}.</p>
+    <p>The formula comes from the gradient of that tangent. From {m:(x_n, f(x_n))} down to the axis, the height lost is {m:f(x_n)} and the distance across is {m:x_n-x_(n+1)}. The gradient is {m:f'(x_n)}, so {m:f'(x_n)=frac(f(x_n), x_n-x_(n+1))}. Multiply both sides by {m:x_n-x_(n+1)} and divide by {m:f'(x_n)}: {m:x_n-x_(n+1)=frac(f(x_n), f'(x_n))}. Then make {m:x_(n+1)} the subject: this gives the formula below. In the picture, {m:f(2)=2}, {m:f'(2)=4} and {m:2-1.5=0.5}, so {m:frac(2, 0.5)=4}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}, where the equation is written as {m:f(x)=0}. Learn this formula.</p>
       <ul class="tick">
@@ -876,7 +876,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: values that agree but are wrong</h3>
-      <p>The iteration {m:x_(n+1)=x_n+0.01(2-x_n^2)} (a slow iteration for {m:sqrt(2)}) starts at {m:x_0=1.4}. It gives {m:x_20=1.40619} and {m:x_21=1.40641}. Both are 1.406 to 3 decimal places. Is the root of {m:x^2=2} equal to 1.406 to 3 decimal places?</p>
+      <p>The iteration {m:x_(n+1)=x_n+0.01(2-x_n^2)} (a slow iteration for {m:sqrt(2)}) starts at {m:x_0=1.4}. Its fixed points are the roots of {m:x^2=2}: putting L for both values gives {m:L=L+0.01(2-L^2)}, so {m:0.01(2-L^2)=0} and {m:L^2=2}. It gives {m:x_20=1.40619} and {m:x_21=1.40641}. Both are 1.406 to 3 decimal places. Is the root of {m:x^2=2} equal to 1.406 to 3 decimal places?</p>
       <ol class="steps">
         <li>Let {m:f(x)=x^2-2}. The numbers to test are 1.4055 and 1.4065.</li>
         <li>{m:f(1.4055)=-0.0246} and {m:f(1.4065)=-0.0218}, to 4 decimal places. Both are negative, so there is no change of sign.</li>
@@ -1028,7 +1028,7 @@
         <li data-why="Two values that are both 2.62 to 2 decimal places do agree. The problem is that agreement does not prove the accuracy of the root.">2.61549 and 2.62345 do not agree to 2 decimal places</li>
       </ul>
       <ol class="ladder"><li>What do you need to show to prove a root is correct to 2 decimal places?</li><li>Work out the root of {m:x^2=7} on your calculator.</li></ol>
-      <div class="solution"><p>The root of {m:x^2=7} is {m:sqrt(7)=2.6458}, which is 2.65 to 2 decimal places. The iteration was still moving, so agreement of two successive values proves nothing. To test 2.62, use {m:f(x)=x^2-7} at 2.615 and 2.625. It gives {m:-0.1618} and {m:-0.1094}, both negative, so there is no change of sign, and the root is not between those numbers.</p></div>
+      <div class="solution"><p>The rule is an iteration for {m:x^2=7}: a fixed point L has {m:L=L+0.05(7-L^2)}, so {m:L^2=7}. The root of {m:x^2=7} is {m:sqrt(7)=2.6458}, which is 2.65 to 2 decimal places. The iteration was still moving, so agreement of two successive values proves nothing. To test 2.62, use {m:f(x)=x^2-7} at 2.615 and 2.625. It gives {m:-0.1618} and {m:-0.1094}, both negative, so there is no change of sign, and the root is not between those numbers.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Gus says:</b> Newton&ndash;Raphson is {m:x_(n+1)=x_n-frac(f'(x_n), f(x_n))}. For {m:f(x)=x^2-2} and {m:x_0=2}, that gives {m:x_1=2-frac(4, 2)=0}. What went wrong?</p>

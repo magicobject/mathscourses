@@ -151,7 +151,7 @@ const CHECKS: Check[] = [
   val('u_n=n^2-2n+3. Find u_6', s(6 * 6 - 2 * 6 + 3), [{ value: s(6 * 6 - 2 * 6 - 3), says: /subtracted 3/ }]),
   val('u_n=3n+4. The term 40', s(solve((n) => 3 * n + 4 - 40)[0]), [{ value: s(3 * solve((n) => 3 * n + 4 - 40)[0]), says: /value of 3n/ }]),
   val('u_n=n^2+3n. The term 54', s(solve((n) => tri(n) - 54).filter((n) => n > 0)[0]), [{ value: s(solve((n) => tri(n) - 54).filter((n) => n < 0)[0]), says: /other root/ }]),
-  alg('Given that u_3=10 and u_6=19', '3n+1', (n) => aRule * n + bRule, [{ value: '3n', fn: (n) => aRule * n, says: /left out b/ }, { value: '3n-1', fn: (n) => aRule * n + (aRule * 3 - 10), says: /subtracted the wrong way round/ }]),
+  alg('Given that u_3=10 and u_6=19', '3n+1', (n) => aRule * n + bRule, [{ value: '3n', fn: (n) => aRule * n, says: /left out q/ }, { value: '3n-1', fn: (n) => aRule * n + (aRule * 3 - 10), says: /subtracted the wrong way round/ }]),
   val('u_n=(-1)^n(2n-1). Find u_5', s(alt(5)), [{ value: s(-alt(5)), says: /took \(-1\)\^5 as 1/ }]),
   // ----- 2. term-to-term rules -----
   val('u_(n+1)=3u_n-2 with u_1=4. Find u_3', s(termOf(4, (u) => 3 * u - 2, 3)), [{ value: s(termOf(4, (u) => 3 * u - 2, 2)), says: /That is u_2/ }, { value: s(termOf(4, (u) => 3 * (u - 2), 3)), says: /subtracted 2 before multiplying/ }]),
@@ -536,12 +536,12 @@ test('the numbers worked in the lessons are right', () => {
 
 test('the general rules on the page are pinned with the maths behind them', () => {
   const text = plain(SOURCE);
-  // a position-to-term rule an + b: each term is a more than the one before
+  // a position-to-term rule pn + q: each term is p more than the one before
   for (const [a, b] of [[3, -2], [4, -1], [-2, 9], [0.5, 1]]) {
     const t = positions((n) => a * n + b, 12);
     expect(t.every((v, i) => i === 0 || close(v - t[i - 1], a, 1e-9))).toBe(true);
   }
-  expect(text).toContain('If u_n=an+b, each term is a more than the one before.');
+  expect(text).toContain('If u_n=pn+q, each term is p more than the one before, because u_(n+1)-u_n=p(n+1)+q-(pn+q)=p.');
   expect(text).toContain('A number is a term of the sequence only if it sits in a whole-number position.');
   expect(text).toContain('To test whether a number k is a term, solve u_n=k. It is a term only if n is a positive whole number.');
   expect(text).toContain('(-1)^n is -1 when n is odd and 1 when n is even.');

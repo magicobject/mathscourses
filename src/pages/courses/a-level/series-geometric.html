@@ -127,7 +127,7 @@
       <h3>Worked example: finding a and r from two terms</h3>
       <p>A geometric sequence has {m:u_3=12} and {m:u_6=96}. Find r, a and {m:u_n}.</p>
       <ol class="steps">
-        <li>Divide: {m:frac(u_6, u_3)=r^3}, so {m:r^3=frac(96, 12)=8}. The only real cube root of 8 is 2, so {m:r=2}.</li>
+        <li>Write both terms with the formula: {m:u_6=a*r^5} and {m:u_3=a*r^2}. Divide: {m:frac(u_6, u_3)=frac(a*r^5, a*r^2)=r^3}. The a cancels and the indices subtract. So {m:r^3=frac(96, 12)=8}. The only real cube root of 8 is 2, so {m:r=2}.</li>
         <li>Put {m:r=2} into {m:u_3=a*r^2}: {m:12=4a}, so {m:a=3}.</li>
         <li>{m:u_n=3*2^(n-1)}. Check: {m:u_6=3*2^5=96}.</li>
       </ol>
@@ -273,7 +273,7 @@
     <div class="key">
       <p><b>Key idea:</b> the sum of the first n terms of a geometric series is {m:S_n=frac(a(1-r^n), 1-r)}, for {m:r != 1}. <b>[Given]</b></p>
       <ul class="tick">
-        <li>The same value is {m:S_n=frac(a(r^n-1), r-1)}. Use the form with a positive denominator: {m:frac(a(1-r^n), 1-r)} when {m:r < 1}, and {m:frac(a(r^n-1), r-1)} when {m:r > 1}.</li>
+        <li>The same value is {m:S_n=frac(a(r^n-1), r-1)}. Multiplying the numerator and the denominator of the first form by {m:-1} gives the second, and that does not change the value of a fraction. Use the form with a positive denominator: {m:frac(a(1-r^n), 1-r)} when {m:r < 1}, and {m:frac(a(r^n-1), r-1)} when {m:r > 1}.</li>
         <li>If {m:r=1}, every term is a and the formula cannot be used, because {m:1-r=0}. Then {m:S_n=n*a}.</li>
         <li>The sum of the terms from the pth to the qth, for {m:2 <= p <= q}, is {m:S_q-S_(p-1)}. Take away {m:S_(p-1)}, not {m:S_p}, so that the pth term stays in.</li>
         <li>If a question gives a sum, put the known values into the formula and solve for the unknown. For an unknown n you need logarithms, which lesson 4 covers.</li>
@@ -809,6 +809,7 @@
       <ul class="tick">
         <li>Increase by p%: {m:r=1+frac(p, 100)}. Decrease by p%: {m:r=1-frac(p, 100)}, for p between 0 and 100. For example, a 5% rise has {m:r=1.05} and a 20% fall has {m:r=0.8}.</li>
         <li>Say what a and n mean. If V is the value at the start, the value after n changes is {m:V*r^n}, which is the term {m:u_(n+1)} when V is {m:u_1}.</li>
+        <li>Read the question to see which count it means. &ldquo;After n years&rdquo; counts the changes from the starting value, so the power is n. &ldquo;In year n&rdquo;, with the starting value given as the amount in year 1, is the nth term, so the power is {m:n-1}.</li>
         <li>For a savings plan, each payment earns interest for a different length of time. Write the value of each payment at the end, and look for the pattern. It is a geometric series.</li>
         <li>A sum to infinity models a total that goes on and on, such as repeated bounces. The condition {m:abs(r) < 1} must hold.</li>
         <li>A model is a simplification. Say what it assumes, such as the same rate for ever, and where the answer stops being sensible.</li>
@@ -817,22 +818,22 @@
     </div>
     <div class="worked">
       <h3>Worked example: compound interest</h3>
-      <p>&pound;2000 is invested at 4% compound interest each year. Find the value after 10 years, and the first year in which the value is above &pound;3000.</p>
+      <p>&pound;2000 is invested at 4% compound interest, added at the end of each year. Find the value after 10 years. After how many whole years is the value first above &pound;3000?</p>
       <ol class="steps">
         <li>The multiplier is {m:r=1.04}. The value after n years is {m:2000*1.04^n}.</li>
         <li>After 10 years: {m:2000*1.04^10=2960.49}, to the nearest penny.</li>
-        <li>For above &pound;3000: {m:2000*1.04^n > 3000} gives {m:1.04^n > 1.5}, so {m:n > frac(ln 1.5, ln 1.04)=10.34}. {m:ln 1.04 > 0}, so the direction stays the same. The first year is the 11th.</li>
+        <li>For above &pound;3000: {m:2000*1.04^n > 3000} gives {m:1.04^n > 1.5}, so {m:n > frac(ln 1.5, ln 1.04)=10.34}. {m:ln 1.04 > 0}, so the direction stays the same. n is a whole number of years, so the value is first above &pound;3000 after 11 years.</li>
         <li>Check: after 11 years the value is {m:2000*1.04^11=3078.91}.</li>
       </ol>
       <!-- No figure: this example is a calculation with a percentage. -->
     </div>
     <div class="worked">
       <h3>Worked example: depreciation</h3>
-      <p>A machine costs &pound;10 000 and loses 25% of its value each year. Find its value after 3 years, and the first year in which it is worth less than &pound;5000.</p>
+      <p>A machine costs &pound;10 000 and loses 25% of its value each year. Find its value after 3 years. After how many whole years is it first worth less than &pound;5000?</p>
       <ol class="steps">
         <li>The multiplier is {m:r=1-frac(25, 100)=0.75}. The value after n years is {m:10000*0.75^n}.</li>
         <li>After 3 years: {m:10000*0.75^3=4218.75}. The machine is worth &pound;4218.75.</li>
-        <li>For below &pound;5000: {m:0.75^n < 0.5}. {m:ln 0.75} is negative, so flip: {m:n > frac(ln 0.5, ln 0.75)=2.41}. The first year is the 3rd.</li>
+        <li>For below &pound;5000: {m:0.75^n < 0.5}. {m:ln 0.75} is negative, so flip: {m:n > frac(ln 0.5, ln 0.75)=2.41}. It is first worth less than &pound;5000 after 3 years.</li>
         <li>This matches the picture: the dot at {m:n=3} is the first below the line.</li>
       </ol>
       <!-- The picture above the Key idea box shows the values of this machine. -->
@@ -901,10 +902,10 @@
       <div class="solution"><p>{m:2000*0.95^6=1470.18"..."}, so the population is 1470 to the nearest whole number.</p></div>
     </div>
     <div class="q" data-answers="11" data-mode="value">
-      <p class="qtext">A television costs &pound;300 and loses 10% of its value each year. Find the first year in which it is worth less than &pound;100.</p>
+      <p class="qtext">A television costs &pound;300 and loses 10% of its value each year. After how many whole years is it first worth less than &pound;100?</p>
       <ol class="ladder"><li>Write the value after n years as {m:300*0.9^n}. Make an inequality in n.</li><li>Take logarithms. {m:ln 0.9} is negative.</li></ol>
-      <ul class="wrong"><li data-if="10">After 10 years the value is &pound;104.60, which is not less than &pound;100. The inequality is {m:n > 10.43}, so the first whole year is the 11th.</li></ul>
-      <div class="solution"><p>{m:300*0.9^n < 100} gives {m:0.9^n < frac(1, 3)}, so {m:n > frac(ln(1/3), ln 0.9)=10.43}. The first year is the 11th. Check: {m:300*0.9^11=94.14}.</p></div>
+      <ul class="wrong"><li data-if="10">After 10 years the value is &pound;104.60, which is not less than &pound;100. The inequality is {m:n > 10.43}, so the first whole number of years is 11.</li><li data-if="12">You counted the price when new as year 1. The question asks how many years pass, so count the changes: after n years the value is {m:300*0.9^n}, and {m:300*0.9^11=94.14} is already below &pound;100.</li></ul>
+      <div class="solution"><p>{m:300*0.9^n < 100} gives {m:0.9^n < frac(1, 3)}, so {m:n > frac(ln(1/3), ln 0.9)=10.43}. So it is first worth less than &pound;100 after 11 years. Check: {m:300*0.9^11=94.14}.</p></div>
     </div>
     <div class="q" data-answers="5632.98" data-mode="value">
       <p class="qtext">&pound;1000 is paid into an account at the start of each year. At the end of each year, 4% interest is added. Find the value at the end of year 5, to the nearest penny.</p>
@@ -1190,7 +1191,7 @@
     </div>
     <div class="q" data-answers="13" data-mode="value" data-marks="4">
       <p class="qtext">[4 marks] A company makes a profit of &pound;40 000 in year 1. The profit then rises by 8% each year. Find the first year in which the profit is greater than &pound;100 000. <span class="uses"><b>Also uses:</b> <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
-      <ol class="ladder"><li>The profit in year n is the nth term of a geometric sequence. Find a and r.</li><li>Write an inequality in n. Take logarithms, and check your answer by working out the profits in two consecutive years.</li></ol>
+      <ol class="ladder"><li>The profit in year 1 is the first term, so the profit in year n is the nth term of a geometric sequence, with power {m:n-1}. Find a and r.</li><li>Write an inequality in n. Take logarithms, and check your answer by working out the profits in two consecutive years.</li></ol>
       <ul class="wrong"><li data-if="12">The profit in year 12 is about &pound;93 266, which is not more than &pound;100 000. The inequality is {m:n-1 > 11.9}, so the first year is the 13th.</li></ul>
       <div class="solution">
         <p>{m:u_n=40000*1.08^(n-1)}. {m:40000*1.08^(n-1) > 100000} gives {m:1.08^(n-1) > 2.5}, so {m:n-1 > frac(ln 2.5, ln 1.08)=11.9}. So {m:n-1 >= 12} and {m:n >= 13}. Check: {m:u_12=93266} and {m:u_13=100727}, both to the nearest pound.</p>
