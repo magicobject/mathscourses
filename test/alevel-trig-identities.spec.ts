@@ -865,6 +865,8 @@ test('the page states the conditions on each general rule exactly', () => {
   expect(text).toContain('For sine and cosine, k must be between -1 and 1 (including both). If it is not, there are no solutions.');
   expect(text).toContain('In each, n is any whole number: positive, negative or zero.');
   expect(text).toContain('where m is a positive number, for a<=x<=b');
+  // k is only ever the value of sin, cos or tan; the multiple of x is m
+  expect(SOURCE).not.toMatch(/\bk times|\{m:kx|divide by k\b/);
   expect(text).toContain('to solve an equation in x+c, where c is any number, for a<=x<=b');
   expect(text).toContain('For an equation of the form p sin(x)=q cos(x), where p is not 0, divide both sides by p cos(x) to get tan(x)=frac(q, p).');
   expect(text).toContain('where s stands for sin(x), cos(x) or tan(x), and a is not 0');
