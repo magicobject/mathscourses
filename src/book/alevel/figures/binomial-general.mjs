@@ -146,20 +146,34 @@ const root2 = (x) => 1 + x / 2 - (x * x) / 8;
 const recip = (x) => 1 / (1 + x);
 const cubic = (x) => 1 - x + x * x - x * x * x;
 
-/** A number line for a range of validity: the shaded range, and open dots (the ends are not included). */
-function validity(id, { min, max, range, marks, title, desc }) {
+const BAR_ROW = 52; // the height of one thin bar and its label above the number line
+const BAR_GAP = 68; // from the number line up to the lowest thin bar
+
+/**
+ * A number line for a range of validity: the shaded range, and open dots (the ends are not included). `bars` are thin labelled
+ * bars above the line, the lowest first: { from, to, text, dashed }. Two bars differ by their dashes, not by colour alone, and
+ * `rangeText` names the thick bar (the part where every bar overlaps).
+ */
+function validity(id, { min, max, range, marks, title, desc, bars = [], rangeText = '' }) {
   // Drawn 600 wide, like the graphs, so that every label is at least 12px tall on a phone.
-  const y0 = 96;
-  const height = 150;
-  LINES[id] = { min, max, range, marks, width: W, left: LEFT, right: RIGHT, y0, height };
+  const y0 = 96 + BAR_ROW * bars.length;
+  const height = 150 + BAR_ROW * bars.length;
+  LINES[id] = { min, max, range, marks, bars, rangeText, width: W, left: LEFT, right: RIGHT, y0, height };
   const X = (x) => LEFT + ((x - min) / (max - min)) * (W - LEFT - RIGHT);
   const p = plane({ grid: false, axes: false, ticks: false, tickLabels: false, width: W, height, top: 10, xmin: min, xmax: max, ymin: -1, ymax: 1 });
   p.raw(`<line class="axis" x1="${f2(LEFT - 10)}" y1="${y0}" x2="${f2(W - RIGHT)}" y2="${y0}"/>`);
   p.raw(`<polygon class="arrowhead" points="${f2(W - RIGHT + 10)},${y0} ${f2(W - RIGHT - 4)},${y0 - 7} ${f2(W - RIGHT - 4)},${y0 + 7}"/>`);
   p.raw(`<line class="curve" x1="${f2(X(range[0]))}" y1="${y0}" x2="${f2(X(range[1]))}" y2="${y0}" style="stroke-width:10"/>`);
+  bars.forEach((bar, k) => {
+    const y = y0 - BAR_GAP - BAR_ROW * k;
+    p.raw(`<line class="${bar.dashed ? 'curve-b' : 'line'}" data-bar="${k}" x1="${f2(X(bar.from))}" y1="${y}" x2="${f2(X(bar.to))}" y2="${y}"/>`);
+    for (const end of [bar.from, bar.to]) p.raw(`<line class="tick" x1="${f2(X(end))}" y1="${y - 8}" x2="${f2(X(end))}" y2="${y + 8}"/>`);
+    p.raw(`<text class="svg-t" x="${f2(X((bar.from + bar.to) / 2))}" y="${y - 14}" text-anchor="middle">${label(bar.text)}</text>`);
+  });
+  if (rangeText) p.raw(`<text class="svg-t" x="${f2(X((range[0] + range[1]) / 2))}" y="${y0 - 24}" text-anchor="middle">${label(rangeText)}</text>`);
   p.raw(`<line class="tick" x1="${f2(X(0))}" y1="${y0 - 8}" x2="${f2(X(0))}" y2="${y0 + 8}"/>`);
   p.note(X(0), y0 + 42, '0', { anchor: 'middle' });
-  p.note(W - RIGHT + 18, y0 + 8, 'x', { cls: 'alt' });
+  p.note(W - RIGHT + 18, y0 + 8, 'x'); // ink, like the axis it names
   for (const m of marks) {
     p.raw(`<circle class="pt-open" cx="${f2(X(m.at))}" cy="${y0}" r="9"/>`);
     p.raw(`<text class="svg-t" data-for="${m.text}" x="${f2(X(m.at))}" y="${y0 - 24}" text-anchor="middle">${label(m.text)}</text>`);
@@ -230,7 +244,12 @@ export const FIGURES = {
   'binomial-general-line-both': () => validity('binomial-general-line-both', {
     min: -2, max: 2, range: [-0.5, 0.5],
     marks: [{ at: -1, open: true, text: '-1' }, { at: -0.5, open: true, text: '-1/2' }, { at: 0.5, open: true, text: '1/2' }, { at: 1, open: true, text: '1' }],
+    bars: [
+      { from: -0.5, to: 0.5, text: '3/(1 - 2x): |x| < 1/2', dashed: true },
+      { from: -1, to: 1, text: '1/(1 + x): |x| < 1', dashed: false },
+    ],
+    rangeText: 'both',
     title: 'The values of x for which both pieces of a partial fraction expansion are valid, shown on a number line',
-    desc: 'A number line from -2 to 2. The first piece, 1/(1 + x), is valid between the open circles at -1 and 1. The second piece, 3/(1 - 2x), is valid between the open circles at -1/2 and 1/2. The shaded stretch from -1/2 to 1/2 is where both are valid, so it is where the whole expansion is valid.',
+    desc: 'A number line from -2 to 2 with open circles at -1, -1/2, 1/2 and 1. Two thin bars sit above it. The upper bar, solid and labelled 1/(1 + x): |x| < 1, runs from -1 to 1, the values for which the first piece is valid. The lower bar, dashed and labelled 3/(1 - 2x): |x| < 1/2, runs from -1/2 to 1/2, the values for which the second piece is valid. The thick shaded stretch on the line itself, from -1/2 to 1/2 and labelled both, is where both are valid, so it is where the whole expansion is valid.',
   }),
 };

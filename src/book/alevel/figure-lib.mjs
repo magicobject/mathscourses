@@ -15,6 +15,15 @@
 // CSS gives (do not shrink them); mark the thing the text is about (a point, a gradient, a region) directly on the
 // diagram; the <desc> says what the picture shows in words, and for a question figure never gives the answer.
 
+/**
+ * The hatch used for thin strips and hatched regions. Contrast, computed (WCAG relative luminance):
+ *   stroke #5f7299 on the pattern fill #e4eefb  4.12:1
+ *   stroke #5f7299 on the page paper #f8f5ee    4.43:1
+ * (the earlier #7d8fb3 was 2.78:1 on the fill, below the 3:1 a graphic needs). A unit test recomputes both.
+ */
+export const HATCH_FILL = '#e4eefb';
+export const HATCH_STROKE = '#5f7299';
+
 const f = (n) => (Math.round(n * 100) / 100).toString();
 const esc = (t) => String(t).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -155,7 +164,7 @@ export function plane({
     /** The finished <svg>. `id` makes the title/description ids unique on the page. */
     svg({ id, title, desc, cls = 'graph-svg', hatch = false }) {
       const wantsHatch = hatch || parts.join('').includes('url(#hatch)');
-      const hatchDef = wantsHatch ? `<pattern id="${id}-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#e4eefb"/><line x1="0" y1="0" x2="0" y2="12" stroke="#7d8fb3" stroke-width="3"/></pattern>` : '';
+      const hatchDef = wantsHatch ? `<pattern id="${id}-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${HATCH_FILL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>` : '';
       const body = parts.join('').replaceAll('url(#hatch)', `url(#${id}-hatch)`);
       return `<svg class="${cls}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc><defs>${hatchDef}${defs.join('')}</defs>${body}</svg>`;
     },
