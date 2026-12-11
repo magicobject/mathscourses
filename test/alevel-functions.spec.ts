@@ -49,7 +49,8 @@ const ENTITIES: Record<string, string> = {
   le: '\u2264', ge: '\u2265', ne: '\u2260', radic: '\u221a', pi: '\u03c0', plusmn: '+-', pound: '\u00a3',
 };
 const decode = (t: string) => t.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&([a-z0-9]+);/gi, (m, n) => ENTITIES[n] ?? m);
-const plain = (h: string) => decode(h.replace(/<[^>]+>/g, '').replace(/\{term:[^|}]*\|([^}]*)\}/g, '$1').replace(/\{term:([^}]*)\}/g, '$1').replace(/\{m:/g, '').replace(/\}/g, '')).replace(/\s+/g, ' ').trim();
+// A raw < inside {m:...} (0deg <= x) is maths, not a tag: escape it before the tags are stripped.
+const plain = (h: string) => decode(h.replace(/\{m:([^}]*)\}/g, (_m, maths: string) => maths.replace(/</g, '&lt;')).replace(/<[^>]+>/g, '').replace(/\{term:[^|}]*\|([^}]*)\}/g, '$1').replace(/\{term:([^}]*)\}/g, '$1').replace(/\{m:/g, '').replace(/\}/g, '')).replace(/\s+/g, ' ').trim();
 
 /** A typed answer as a function of one variable: an expression such as (x+3)/4, 2t-5, 3+sqrt(x-2), ln(x-4) or 36pi. */
 function algv(t: string, v = 'x'): (x: number) => number {
