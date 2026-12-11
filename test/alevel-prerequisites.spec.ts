@@ -32,22 +32,57 @@ const closureOfNeeds = (topicsById: Map<string, Topic>, id: string, seen = new S
   return seen;
 };
 
-const outsideLinks = async (): Promise<string[]> => {
-  const { TOPICS } = (await import('../src/book/alevel/topics.mjs')) as { TOPICS: Topic[] };
-  const topicsById = new Map(TOPICS.map((topic) => [topic.id, topic]));
+// Decision (owner, 11 Dec 2026): an "Also uses" line on a mixed-area exam question (<span class="uses"><b>Also uses:</b> ...)
+// may link any live Year 1 topic, because every Year 2 student has met Year 1. The rule is for links inside that span only:
+// a Year 2 topic that is not a prerequisite is still refused there, and every link elsewhere keeps the rule above.
+const ALSO_USES_SPAN = /<span class="uses"><b>Also uses:<\/b>[\s\S]*?<\/span>/g;
+
+const findOutsideLinks = (topic: Topic, source: string, topicsById: Map<string, Topic>): string[] => {
+  const forwardLookStart = source.search(/<h2>Where this goes next<\/h2>/);
+  const checked = forwardLookStart === -1 ? source : source.slice(0, forwardLookStart);
+  const allowedTopics = closureOfNeeds(topicsById, topic.id);
+  const alsoUsesRanges = [...checked.matchAll(ALSO_USES_SPAN)].map((span) => [span.index!, span.index! + span[0].length]);
   const found = new Set<string>();
-  for (const topic of TOPICS.filter((candidate) => candidate.year === 2 && candidate.status === 'live')) {
-    const source = readFileSync(join(PAGES, `${topic.id}.html`), 'utf8');
-    const forwardLookStart = source.search(/<h2>Where this goes next<\/h2>/);
-    const checked = forwardLookStart === -1 ? source : source.slice(0, forwardLookStart);
-    const allowedTopics = closureOfNeeds(topicsById, topic.id);
-    for (const match of checked.matchAll(/href="([a-z0-9-]+)\.html(?:#[^"]*)?"/g)) {
-      const linkedId = match[1];
-      if (linkedId !== topic.id && topicsById.has(linkedId) && !allowedTopics.has(linkedId)) found.add(`${topic.id}->${linkedId}`);
-    }
+  for (const match of checked.matchAll(/href="([a-z0-9-]+)\.html(?:#[^"]*)?"/g)) {
+    const linkedId = match[1];
+    const linked = topicsById.get(linkedId);
+    if (linkedId === topic.id || !linked || allowedTopics.has(linkedId)) continue;
+    const insideAlsoUses = alsoUsesRanges.some(([from, to]) => match.index! >= from && match.index! < to);
+    if (insideAlsoUses && linked.year === 1 && linked.status === 'live') continue;
+    found.add(`${topic.id}->${linkedId}`);
   }
   return [...found];
 };
+
+const outsideLinks = async (): Promise<string[]> => {
+  const { TOPICS } = (await import('../src/book/alevel/topics.mjs')) as { TOPICS: Topic[] };
+  const topicsById = new Map(TOPICS.map((topic) => [topic.id, topic]));
+  return TOPICS.filter((candidate) => candidate.year === 2 && candidate.status === 'live').flatMap((topic) =>
+    findOutsideLinks(topic, readFileSync(join(PAGES, `${topic.id}.html`), 'utf8'), topicsById));
+};
+
+test.describe('the "Also uses" exception covers that span only', () => {
+  const topicsById = new Map<string, Topic>([
+    ['page', { id: 'page', year: 2, status: 'live', needs: [] }],
+    ['year-one', { id: 'year-one', year: 1, status: 'live', needs: [] }],
+    ['year-two', { id: 'year-two', year: 2, status: 'live', needs: [] }],
+  ]);
+  const alsoUses = (href: string) => `<p class="qtext">Q <span class="uses"><b>Also uses:</b> <a href="${href}.html">T</a>.</span></p>`;
+  const page = topicsById.get('page')!;
+
+  test('a Year 1 topic inside an "Also uses" span is allowed', () => {
+    expect(findOutsideLinks(page, alsoUses('year-one'), topicsById)).toEqual([]);
+  });
+
+  test('the same link outside the span is still refused', () => {
+    expect(findOutsideLinks(page, '<p>See <a href="year-one.html">T</a>.</p>', topicsById)).toEqual(['page->year-one']);
+    expect(findOutsideLinks(page, '<p class="uses"><b>Uses:</b> <a href="year-one.html">T</a></p>', topicsById)).toEqual(['page->year-one']);
+  });
+
+  test('a Year 2 topic that is not a prerequisite is refused even inside the span', () => {
+    expect(findOutsideLinks(page, alsoUses('year-two'), topicsById)).toEqual(['page->year-two']);
+  });
+});
 
 test.describe('Year 2 pages link only to topics they are built on', () => {
   test('no link to a topic outside the prerequisites of the page, except the allowed ones', async () => {
