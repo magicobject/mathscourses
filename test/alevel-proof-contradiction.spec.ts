@@ -289,7 +289,7 @@ const MC: { find: string; correct: string }[] = [
   { find: 'Ben says:', correct: 'n-1 need not be positive. When n = 1, n-1 = 0. There is a smallest positive integer, 1' },
   { find: 'Which order of steps is correct for a proof by contradiction?', correct: 'Assume the negation, reason with valid steps, reach a contradiction, conclude that the statement is true' },
   { find: 'Which of these numbers is rational?', correct: 'sqrt2 * sqrt8' },
-  { find: 'Which fact gives the contradiction?', correct: 'sqrt3 is irrational, and here sqrt3 = p/(2q)' },
+  { find: 'Which fact gives the contradiction?', correct: 'sqrt3 is irrational, and here sqrt3 = a/(2b)' },
 ];
 
 test('multiple-choice keys: each correct option is the one listed, every multiple-choice question is listed, and each has 3 options', () => {
@@ -988,6 +988,17 @@ test('every "every", "only" and "needs" in the page text is a claim that is true
   ];
   const problems = claims.filter((c) => !instruction.test(c) && !checked.some(([re, ok]) => re.test(c) && ok()));
   expect(problems).toEqual([]);
+});
+
+test('sections 1 to 4, and every question about a root, write a rational number as a/b, because p is the prime in section 4', () => {
+  // sections 6 onward keep p/q on purpose (the quadratic proof uses a, b and c as its coefficients)
+  const sectionsOneToFour = SOURCE.slice(SOURCE.indexOf('<h2>1. '), SOURCE.indexOf('<h2>5. '));
+  expect(sectionsOneToFour.length).toBeGreaterThan(1000);
+  expect(sectionsOneToFour).not.toMatch(/frac\(p, q\)|frac\(p, 2q\)|p\/\(2q\)|p\/q/);
+  const rootQuestion = questions().find((q) => q.plain.includes('Which fact gives the contradiction?'));
+  if (!rootQuestion) throw new Error('the 2 sqrt(3) question is missing');
+  expect(rootQuestion.block).not.toMatch(/frac\(p, q\)|frac\(p, 2q\)|p\/\(2q\)|integers p and q/);
+  expect(rootQuestion.block).toContain('frac(a, 2b)');
 });
 
 test('the lessons name the limits of each rule', () => {
