@@ -198,6 +198,7 @@ const carRefined = (t) => 2000 + 13000 * Math.exp(-0.2 * t);
 
 // ---- mapping diagrams ----
 const ROWGAP = 56;
+const LANDING_GAP = 20; // the height between two arrowheads that land on the same number (a head is 14px tall)
 /** Two columns of numbers joined by arrows. `arrows` is a list of [input, output]. */
 function mapping(id, { left, right, arrows, title, desc, align = false }) {
   const n = Math.max(left.length, right.length);
@@ -216,11 +217,16 @@ function mapping(id, { left, right, arrows, title, desc, align = false }) {
   s += `<ellipse class="axis" cx="${RX}" cy="${f2(mid)}" rx="72" ry="${f2(((n - 1) * ROWGAP) / 2 + 44)}" style="fill:none;stroke-width:2.5"/>`;
   s += `<text class="svg-t alt" data-role="head" x="${LX}" y="40" text-anchor="middle">Input</text>`;
   s += `<text class="svg-t alt" data-role="head" x="${RX}" y="40" text-anchor="middle">Output</text>`;
+  // Arrows that land on the same output are spread up and down, top source first, so their heads do not overlap.
+  const landing = new Map();
+  for (const [a, b] of arrows) landing.set(b, [...(landing.get(b) ?? []), a]);
+  for (const sources of landing.values()) sources.sort((p, q) => yOf(left, p) - yOf(left, q));
   for (const [a, b] of arrows) {
+    const sources = landing.get(b);
     const y1 = yOf(left, a);
-    const y2 = yOf(right, b);
-    const x1 = LX + 36;
-    const x2 = RX - 44;
+    const y2 = yOf(right, b) + (sources.indexOf(a) - (sources.length - 1) / 2) * LANDING_GAP;
+    const x1 = LX + 30; // close to the digits it leaves, and close to the digits it reaches
+    const x2 = RX - 30;
     const ang = Math.atan2(y2 - y1, x2 - x1);
     const hx = x2 + 8 * Math.cos(ang);
     const hy = y2 + 8 * Math.sin(ang);
@@ -238,6 +244,7 @@ function mapping(id, { left, right, arrows, title, desc, align = false }) {
 }
 
 // ---- the function machine chain: an input goes through g, then through f ----
+const OUT_X = 590; // the middle of the output value and of its caption
 const chainG = (x) => 3 * x - 1;
 const chainF = (x) => x * x;
 function chain(id, { input, title, desc }) {
@@ -257,10 +264,11 @@ function chain(id, { input, title, desc }) {
   s += arrow(346, 386);
   s += box(386, 'f', chainCode.f);
   s += arrow(536, 560);
-  s += `<text class="svg-t" data-role="value" data-at="out" x="576" y="${y + 8}" text-anchor="start">${label(String(out))}</text>`;
-  s += `<text class="svg-t alt" data-role="caption" x="34" y="${y + 80}" text-anchor="start">input</text>`;
+  s += `<text class="svg-t" data-role="value" data-at="out" x="${OUT_X}" y="${y + 8}" text-anchor="middle">${label(String(out))}</text>`;
+  // each caption is centred on the value it names, so it reads as that value's label
+  s += `<text class="svg-t alt" data-role="caption" x="34" y="${y + 80}" text-anchor="middle">input</text>`;
   s += `<text class="svg-t alt" data-role="caption" x="318" y="${y + 80}" text-anchor="middle">g(${input})</text>`;
-  s += `<text class="svg-t alt" data-role="caption" x="${W - 8}" y="${y + 80}" text-anchor="end">fg(${input})</text>`;
+  s += `<text class="svg-t alt" data-role="caption" x="${OUT_X}" y="${y + 80}" text-anchor="middle">fg(${input})</text>`;
   return `<svg class="graph-svg" viewBox="0 0 ${W + 40} 220" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${s.replaceAll('<text class="svg-t', HALO)}</svg>`;
 }
 const chainCode = { g: '3x - 1', f: 'x^2' };

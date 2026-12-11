@@ -627,7 +627,7 @@ const FIG: Record<string, Fig> = {
   'differentiation-rules-sec-gradient': { curves: [{ cls: 'curve', fn: sec, from: -1.55, to: 1.55 }], points: [['q', PI / 4, Math.SQRT2]], segs: [[PI / 4, Math.SQRT2, Math.SQRT2]], desc: ['(pi/4, root 2)', 'gradient root 2', '-pi/2', 'pi/2'] },
   'differentiation-rules-inverse-reflection': { curves: [{ cls: 'curve', fn: (x) => x ** 3 + x }, { cls: 'curve-b', fn: cubeInv }], points: [['a', 1, 2], ['b', 2, 1]], segs: [[1, 2, 4], [2, 1, 0.25], [0, 0, 1]], desc: ['(1, 2)', '(2, 1)', 'gradient 4', 'gradient 1/4', 'y = x'] },
   'differentiation-rules-rates-area': { curves: [{ cls: 'curve', fn: (r) => PI * r * r, from: 0, to: 5.3 }], points: [['a', 3, 9 * PI]], segs: [[3, 9 * PI, 6 * PI]], desc: ['(3, 9pi)', 'gradient 6pi'] },
-  'differentiation-rules-combine-stationary': { curves: [{ cls: 'curve', fn: (x) => x * x * ex(-x), from: -1 }], points: [['o', 0, 0], ['m', 2, 4 / E ** 2]], segs: [[2, 4 / E ** 2, 0]], desc: ['(0, 0)', '(2, 0.54)', 'gradient 0'] },
+  'differentiation-rules-combine-stationary': { curves: [{ cls: 'curve', fn: (x) => x * x * ex(-x), from: -1 }], points: [['o', 0, 0], ['m', 2, 4 / E ** 2]], segs: [[0, 0, 0], [2, 4 / E ** 2, 0]], desc: ['(0, 0)', '(2, 0.54)', 'gradient 0'] },
   'differentiation-rules-q-wave': { curves: [{ cls: 'curve', fn: wave, from: 0, to: PI }], points: [], segs: [], desc: ['x = pi'], notDesc: ['2.68', '2.678', '-1/2', 'e^(2x)'] },
   'differentiation-rules-q-fraction': { curves: [{ cls: 'curve', fn: frac2 }], points: [['P', 0, 0.5]], segs: [], desc: ['point P'], notDesc: ['0.732', '1/2', 'x + 1'] },
 };
@@ -652,7 +652,7 @@ test('every curve and every tangent is read back from its drawn SVG and is what 
       if (c.from !== undefined) expect(Math.min(...pts.map((p) => p[0])), id).toBeGreaterThanOrEqual(c.from - 0.05);
     });
     // straight pieces: tangents (class tangent or line) with the gradient the page says, through the marked point; guides are the asymptotes and the mirror
-    const lines = [...svg.matchAll(/<line class="(tangent|line|guide)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)].map((m) => ({ cls: m[1], a: [gx(g, +m[2]), gy(g, +m[3])], b: [gx(g, +m[4]), gy(g, +m[5])] }));
+    const lines = [...svg.matchAll(/<line class="(tangent|line|guide|guide-dot)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)].map((m) => ({ cls: m[1], a: [gx(g, +m[2]), gy(g, +m[3])], b: [gx(g, +m[4]), gy(g, +m[5])] }));
     const drawn = lines.filter((l) => Math.abs(l.b[0] - l.a[0]) > 1e-6).map((l) => ({ ...l, m: (l.b[1] - l.a[1]) / (l.b[0] - l.a[0]) }));
     for (const [x0, y0, m] of spec.segs) {
       const hit = drawn.find((l) => Math.abs(l.m - m) < 0.02 * Math.max(1, Math.abs(m)) && Math.abs(l.a[1] + l.m * (x0 - l.a[0]) - y0) < 0.02 * (g.ymax - g.ymin));

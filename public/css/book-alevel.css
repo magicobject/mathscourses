@@ -97,9 +97,16 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
 .graph-svg .guide{stroke:var(--ink-soft);stroke-width:2;fill:none;stroke-dasharray:7 6;}
 .graph-svg .shade{fill:var(--tint,#e4eefb);stroke:none;}
 .graph-svg .shade-hatch{stroke:none;} /* its fill is an attribute on the shape: see shade() in figure-lib.mjs */
+/* A thin strip is outlined in its strand colour (1.5px) so its edge reads without relying on the fill. Strand colour on the paper
+   #f8f5ee: 7.85:1 for the integration strand #3a3fa8 (every strand is at least 4.5:1, see the table above). The stronger fill
+   #d3d6f0 is 1.32:1 on the paper (the pale tint was 1.14:1), so the outline, not the fill, carries the 3:1; #3a3fa8 on the fill is 5.96:1. */
+.graph-svg .strip{stroke:var(--strand,var(--navy));stroke-width:1.5;stroke-linejoin:miter;}
+.graph-svg .shade.strip{fill:#d3d6f0;}
 .graph-svg .pt{fill:var(--c-oops);stroke:var(--white);stroke-width:2.5;}
 .graph-svg .pt-open{fill:var(--white);stroke:var(--c-oops);stroke-width:3;}
 .graph-svg .tangent{stroke:var(--c-oops);stroke-width:4;fill:none;}
+.graph-svg .svg-t.tangent-t{fill:var(--c-oops);} /* a tangent's label is its own red: #a8321f on the paper #f8f5ee is 6.14:1 */
+.graph-svg .guide-dot{stroke:var(--ink-soft);stroke-width:2;fill:none;stroke-dasharray:2 7;stroke-linecap:round;} /* the mirror line: dotted, so it differs from a dashed curve */
 .graph-svg .arrowhead{fill:var(--ink);}
 .graph-svg .box{fill:var(--paper);stroke:var(--ink);stroke-width:2;}
 .graph-svg .good{stroke:var(--c-right);}
@@ -110,11 +117,11 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
   .graph-svg .svg-t.big{font-size:31px;}
 }
 @media (forced-colors:active){
-  .graph-svg .curve,.graph-svg .curve-b,.graph-svg .curve-c,.graph-svg .line,.graph-svg .axis,.graph-svg .tangent{stroke:CanvasText;}
+  .graph-svg .curve,.graph-svg .curve-b,.graph-svg .curve-c,.graph-svg .line,.graph-svg .axis,.graph-svg .tangent,.graph-svg .guide-dot{stroke:CanvasText;}
   .graph-svg .shade{fill:Canvas;stroke:CanvasText;}
   .graph-svg .pt{fill:CanvasText;}
 }
-@media print{.graph-svg .shade{fill:#e9e9e9;}.graph-svg .curve{stroke:#000;}}
+@media print{.graph-svg .shade{fill:#e9e9e9;}.graph-svg .shade.strip{fill:#d9d9d9;stroke:#000;}.graph-svg .curve{stroke:#000;}}
 
 /* ---------- the three-part layout of the A-level hub ---------- */
 .book-years{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:22px 0;}

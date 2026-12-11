@@ -82,13 +82,21 @@ function curve(p, id, name, fn, { cls = 'curve', from, to } = {}) {
   PENDING[id].curves[name] = mine;
 }
 
+/**
+ * The colour of a label follows the thing it names: a tangent's label is the tangent's red (#a8321f, 6.14:1 on the paper #f8f5ee),
+ * the mirror line's label is plain ink, and anything else (an asymptote, a curve in the strand colour) is the strand colour.
+ */
+const toneOfSegment = (cls) => (cls === 'tangent' ? ' tangent-t' : cls === 'guide-dot' ? '' : ' alt');
+
 /** A straight piece between two points of the picture (both inside it). `text` and `prefer` (graph coordinates) label it. */
 function seg(p, id, name, x1, y1, x2, y2, { cls = 'tangent', text = '', prefer = null } = {}) {
   ITEMS[id].push({ name, kind: 'seg', x1, y1, x2, y2, cls, text });
   p.raw(`<line class="${cls}" x1="${f2(p.X(x1))}" y1="${f2(p.Y(y1))}" x2="${f2(p.X(x2))}" y2="${f2(p.Y(y2))}"/>`);
   const pts = walk(p.X(x1), p.Y(y1), p.X(x2), p.Y(y2));
-  PENDING[id].trace.push(...pts);
-  if (text) PENDING[id].labels.push({ name, text, kind: 'seg', pts, prefer });
+  // an asymptote runs the whole height of the picture, so a label that cannot be placed anywhere else may cross it (the label's
+  // halo hides the dashes behind the words); every other line, and every curve, is always kept clear
+  (cls === 'guide' ? PENDING[id].asymptotes : PENDING[id].trace).push(...pts);
+  if (text) PENDING[id].labels.push({ name, text, kind: 'seg', pts, prefer, tone: toneOfSegment(cls) });
 }
 
 const tangentAt = (p, id, name, fn, dfn, a, span, opts = {}) => seg(p, id, name, a - span, fn(a) - dfn(a) * span, a + span, fn(a) + dfn(a) * span, opts);
@@ -96,13 +104,15 @@ const tangentAt = (p, id, name, fn, dfn, a, span, opts = {}) => seg(p, id, name,
 function dot(p, id, name, x, y, text, { open = false } = {}) {
   ITEMS[id].push({ name, kind: 'point', x, y, text, open });
   PENDING[id].dots.push({ name, x, y, open });
-  if (text) PENDING[id].labels.push({ name, text, kind: 'point', pts: [{ x: p.X(x), y: p.Y(y) }], prefer: null });
+  if (text) PENDING[id].labels.push({ name, text, kind: 'point', pts: [{ x: p.X(x), y: p.Y(y) }], prefer: null, tone: '' });
 }
 
 /** A name written beside a curve, near the graph point (x, y) if there is room. */
 function tag(p, id, name, curveName, x, y, text) {
   ITEMS[id].push({ name, kind: 'tag', curve: curveName, x, y, text });
-  PENDING[id].labels.push({ name, text, kind: 'tag', pts: PENDING[id].curves[curveName], prefer: [x, y] });
+  // a name written beside a dashed ink curve is ink too, so it is read with that curve
+  const drawnInInk = CURVES[id].find((c) => c.name === curveName)?.cls === 'curve-b';
+  PENDING[id].labels.push({ name, text, kind: 'tag', pts: PENDING[id].curves[curveName], prefer: [x, y], tone: drawnInInk ? '' : ' alt' });
 }
 
 const HALO = 'paint-order:stroke;stroke:var(--paper,#fff);stroke-width:8px;stroke-linejoin:round';
@@ -115,7 +125,7 @@ const HALO = 'paint-order:stroke;stroke:var(--paper,#fff);stroke-width:8px;strok
  */
 function place(p, id) {
   const g = GEOM[id];
-  const { trace, taken, labels, dots } = PENDING[id];
+  const { trace, taken, labels, dots, asymptotes } = PENDING[id];
   const circles = dots.map((d) => ({ name: d.name, cx: p.X(d.x), cy: p.Y(d.y), open: d.open }));
   const placed = [];
   const out = [];
@@ -127,10 +137,10 @@ function place(p, id) {
   const toBox = (b, q) => Math.hypot(Math.max(b.x0 - q.x, 0, q.x - b.x1), Math.max(b.y0 - q.y, 0, q.y - b.y1));
   const nearest = (b, pts) => pts.reduce((m, q) => Math.min(m, toBox(b, q)), Infinity);
   const centre = (b, pts) => pts.reduce((m, q) => Math.min(m, Math.hypot(b.cx - q.x, b.cy - q.y)), Infinity);
-  const clearWhy = (b, own) => {
+  const clearWhy = (b, own, crossAsymptotes = false) => {
     if (b.x0 < 4 || b.x1 > W - 4 || b.y0 < 4 || b.y1 > g.height - 4) return 'edge';
     for (const t of [...taken, ...placed]) if (Math.max(t.x0 - b.x1, b.x0 - t.x1) < 6 && Math.max(t.y0 - b.y1, b.y0 - t.y1) < 6) return 'label';
-    for (const q of trace) if (q.x > b.x0 - 5 && q.x < b.x1 + 5 && q.y > b.y0 - 5 && q.y < b.y1 + 5) return 'curve';
+    for (const q of crossAsymptotes ? trace : [...trace, ...asymptotes]) if (q.x > b.x0 - 5 && q.x < b.x1 + 5 && q.y > b.y0 - 5 && q.y < b.y1 + 5) return 'curve';
     for (const c of circles) if (c.cx > b.x0 - 14 && c.cx < b.x1 + 14 && c.cy > b.y0 - 14 && c.cy < b.y1 + 14) return 'dot';
     const reach = own.kind === 'point' ? 7 : 0;
     if (nearest(b, own.pts) - reach > (own.kind === 'point' ? 30 : 48)) return 'far';
@@ -138,7 +148,7 @@ function place(p, id) {
     for (const other of labels) if (other !== own && other.kind === own.kind && centre(b, other.pts) < mine + 2) return 'other';
     return '';
   };
-  const clear = (b, own) => clearWhy(b, own) === '';
+  const clear = (b, own, crossAsymptotes) => clearWhy(b, own, crossAsymptotes) === '';
   const order = { point: 0, seg: 1, tag: 2 };
   for (const l of [...labels].sort((u, v) => order[u.kind] - order[v.kind])) {
     const width = String(l.text).length;
@@ -154,10 +164,11 @@ function place(p, id) {
       }
     }
     cands.sort((u, v) => u.cost - v.cost);
-    const best = cands.map((c) => ({ ...c, b: boxOf(width, c.x, c.y, c.anchor) })).find((c) => clear(c.b, l));
+    const boxes = cands.map((c) => ({ ...c, b: boxOf(width, c.x, c.y, c.anchor) }));
+    const best = boxes.find((c) => clear(c.b, l)) ?? boxes.find((c) => clear(c.b, l, true));
     if (!best) throw new Error(`${id}: no place for the label of "${l.name}"`);
     placed.push(best.b);
-    out.push(`<text style="${HALO}" class="svg-t${l.kind === 'point' ? '' : ' alt'}" data-for="${l.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(l.text)}</text>`);
+    out.push(`<text style="${HALO}" class="svg-t${l.tone}" data-for="${l.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(l.text)}</text>`);
   }
   for (const c of circles) p.raw(`<circle class="${c.open ? 'pt-open' : 'pt'}" data-name="${c.name}" cx="${f2(c.cx)}" cy="${f2(c.cy)}" r="7"/>`);
   for (const t of out) p.raw(t);
@@ -166,6 +177,7 @@ function place(p, id) {
 const start = (id, opts) => {
   const p = sketch(id, opts);
   PENDING[id].labels = [];
+  PENDING[id].asymptotes = [];
   PENDING[id].dots = [];
   PENDING[id].curves = {};
   return p;
@@ -201,7 +213,7 @@ export const FIGURES = {
     const p = start(id, { xmin: -1.7, xmax: 1.7, ymin: -0.6, ymax: 6, height: 480 });
     curve(p, id, 'bowl', fn);
     tangentAt(p, id, 'flat', fn, dfn, 0, 0.9, { text: 'gradient 0', prefer: [0.6, 1.9] });
-    tangentAt(p, id, 'steep', fn, dfn, 1, 0.4, { cls: 'line', text: 'gradient 2e', prefer: [1.3, 2.6] });
+    tangentAt(p, id, 'steep', fn, dfn, 1, 0.4, { text: 'gradient 2e', prefer: [1.3, 2.6] });
     dot(p, id, 'a', 0, 1, '(0, 1)');
     dot(p, id, 'b', 1, E, '(1, e)');
     tag(p, id, 'eq', 'bowl', -1.3, fn(-1.3), 'y = e^(x^2)');
@@ -270,11 +282,11 @@ export const FIGURES = {
     const dfn = (x) => Math.sin(x) / Math.cos(x) ** 2;
     const p = start(id, { xmin: -2.2, xmax: 2.2, ymin: -0.7, ymax: 4.6, height: 480 });
     curve(p, id, 'sec', fn, { from: -1.55, to: 1.55 });
-    seg(p, id, 'asymR', Math.PI / 2, 2.7, Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${PIC}/2`, prefer: [Math.PI / 2, 3.6] });
-    seg(p, id, 'asymL', -Math.PI / 2, 2.7, -Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${MINUS}${PIC}/2`, prefer: [-Math.PI / 2, 3.6] });
-    tangentAt(p, id, 't1', fn, dfn, Math.PI / 4, 0.5, { cls: 'line', text: `gradient ${ROOT}2`, prefer: [1.2, 1.4] });
+    seg(p, id, 'asymR', Math.PI / 2, -0.7, Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${PIC}/2`, prefer: [Math.PI / 2, 3.6] });
+    seg(p, id, 'asymL', -Math.PI / 2, -0.7, -Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${MINUS}${PIC}/2`, prefer: [-Math.PI / 2, 3.6] });
+    tangentAt(p, id, 't1', fn, dfn, Math.PI / 4, 0.5, { text: `gradient ${ROOT}2`, prefer: [1.2, 1.4] });
     dot(p, id, 'q', Math.PI / 4, Math.SQRT2, `(${PIC}/4, ${ROOT}2)`);
-    tag(p, id, 'eq', 'sec', -1.25, fn(-1.25), 'y = sec(x)');
+    tag(p, id, 'eq', 'sec', 0, 1, 'y = sec(x)');
     return finish(p, {
       id,
       title: 'The curve y = sec(x) between x = minus pi over 2 and x = pi over 2, with a tangent at (pi over 4, root 2)',
@@ -292,8 +304,8 @@ export const FIGURES = {
     const p = start(id, { xmin: -0.8, xmax: -0.8 + side, ymin: -0.8, ymax: -0.8 + side, height: Math.round(TOP + BOTTOM + plot) });
     curve(p, id, 'cube', fn);
     curve(p, id, 'inverse', cubeInverse, { cls: 'curve-b' });
-    seg(p, id, 'mirror', -0.6, -0.6, 3.5, 3.5, { cls: 'guide', text: 'y = x', prefer: [3.1, 3.1] });
-    tangentAt(p, id, 'tanA', fn, dfn, 1, 0.38, { cls: 'line', text: 'gradient 4', prefer: [0.2, 2.6] });
+    seg(p, id, 'mirror', -0.6, -0.6, 3.5, 3.5, { cls: 'guide-dot', text: 'y = x', prefer: [3.1, 3.1] });
+    tangentAt(p, id, 'tanA', fn, dfn, 1, 0.38, { text: 'gradient 4', prefer: [0.2, 2.6] });
     tangentAt(p, id, 'tanB', cubeInverse, (x) => 1 / dfn(cubeInverse(x)), 2, 1.2, { text: 'gradient 1/4', prefer: [2.9, 0.6] });
     dot(p, id, 'a', 1, 2, '(1, 2)');
     dot(p, id, 'b', 2, 1, '(2, 1)');
@@ -328,9 +340,10 @@ export const FIGURES = {
     const id = `${P}combine-stationary`;
     const fn = (x) => x * x * Math.exp(-x);
     const dfn = (x) => (2 * x - x * x) * Math.exp(-x);
-    const p = start(id, { xmin: -1.1, xmax: 7, ymin: -0.9, ymax: 3.4, height: 440 });
+    const p = start(id, { xmin: -1.7, xmax: 7, ymin: -0.9, ymax: 3.4, height: 440 });
     curve(p, id, 'curve', fn, { from: -1 });
-    tangentAt(p, id, 'flat2', fn, dfn, 2, 1.1, { cls: 'line', text: 'gradient 0', prefer: [3.0, 0.9] });
+    tangentAt(p, id, 'flat0', fn, dfn, 0, 0.8, { text: 'gradient 0', prefer: [-0.9, -0.45] });
+    tangentAt(p, id, 'flat2', fn, dfn, 2, 1.1, { text: 'gradient 0', prefer: [3.0, 0.9] });
     dot(p, id, 'o', 0, 0, '(0, 0)');
     dot(p, id, 'm', 2, 4 / E ** 2, '(2, 0.54)');
     tag(p, id, 'eq', 'curve', 5.2, fn(5.2), 'y = x^2 e^(-x)');

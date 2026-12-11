@@ -844,7 +844,7 @@ function measure(svg: string, g: Geom) {
   const toY = (p: number) => g.ymin + ((p - vertical.y1) / (vertical.y2 - vertical.y1)) * (g.ymax - g.ymin);
   const paths = [...svg.matchAll(/<path class="([^"]*)" d="([^"]*)"\/>/g)].map((m) => ({ cls: m[1], pieces: m[2].split('M').filter(Boolean).map((piece) => piece.split('L').map((p) => { const [a, b] = p.trim().split(' ').map(Number); return [a, b] as [number, number]; })) }));
   // shaded polygons inside the plot (the key rows above the plot use the same classes and are left out)
-  const polygons = [...svg.matchAll(/<polygon class="(shade|shade-hatch)"(?: fill="[^"]*")? points="([^"]*)"\/>/g)].map((m) => ({ hatch: m[1] === 'shade-hatch', pts: m[2].trim().split(' ').map((p) => p.split(',').map(Number) as [number, number]) })).filter((p) => p.pts.some(([, y]) => y >= g.top - 1));
+  const polygons = [...svg.matchAll(/<polygon class="(shade|shade-hatch)(?: strip)?"(?: fill="[^"]*")? points="([^"]*)"\/>/g)].map((m) => ({ hatch: m[1] === 'shade-hatch', pts: m[2].trim().split(' ').map((p) => p.split(',').map(Number) as [number, number]) })).filter((p) => p.pts.some(([, y]) => y >= g.top - 1));
   const asLine = (m: RegExpMatchArray) => ({ x1: +m[1], y1: +m[2], x2: +m[3], y2: +m[4] });
   const guides = [...svg.matchAll(/<line class="guide" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)].map(asLine);
   const circles = [...svg.matchAll(/<circle class="pt" data-name="([^"]*)" cx="([\d.-]+)" cy="([\d.-]+)" r="(\d+)"\/>/g)].map((m) => ({ name: m[1], px: +m[2], py: +m[3], r: +m[4], x: toX(+m[2]), y: toY(+m[3]) }));

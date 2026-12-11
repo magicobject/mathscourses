@@ -16,6 +16,8 @@ export const GEOM = {};
 export const CURVES = {};
 /** The straight pieces of each graph (paths, tangents, guides), before they are clipped to the picture: { name, cls, from: [x, y], to: [x, y] }. */
 export const SEGMENTS = {};
+/** The direction arrowheads on a path, as pixel triangles: { name, corners: [[x, y], [x, y], [x, y]] } (the first corner is the tip). */
+export const ARROWS = {};
 /** What is marked on each graph: { name, kind: 'point', x, y, text } or { name, kind: 'vline', x, text } or { name, kind: 'hline', y, text } or { name, kind: 'dot', x, y } (a dot with no label). */
 export const ITEMS = {};
 
@@ -37,6 +39,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = '
   GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   SEGMENTS[id] = [];
+  ARROWS[id] = [];
   ITEMS[id] = [];
   PENDING[id] = { points: [], lines: [], taken: [] };
   return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax, xlabel, ylabel });
@@ -80,9 +83,36 @@ export function pathOf(g, x0, steps) {
   return out;
 }
 
-/** Draw a staircase or cobweb path from its corners. */
-function route(p, id, corners, name = 'path') {
+// Same size as the direction arrowheads of the Parametric equations figures (src/book/alevel/figures/parametric.mjs).
+const ARROW_HALF_LENGTH = 9;
+const ARROW_HALF_WIDTH = 8;
+
+/** An arrowhead centred on pixel (cx, cy), pointing along the unit direction (ux, uy). Labels keep clear of it. */
+function arrowhead(p, id, name, [cx, cy], [ux, uy]) {
+  const corners = [
+    [cx + ux * ARROW_HALF_LENGTH, cy + uy * ARROW_HALF_LENGTH],
+    [cx - ux * ARROW_HALF_LENGTH - uy * ARROW_HALF_WIDTH, cy - uy * ARROW_HALF_LENGTH + ux * ARROW_HALF_WIDTH],
+    [cx - ux * ARROW_HALF_LENGTH + uy * ARROW_HALF_WIDTH, cy - uy * ARROW_HALF_LENGTH - ux * ARROW_HALF_WIDTH],
+  ];
+  ARROWS[id].push({ name, corners });
+  p.raw(`<polygon class="arrowhead direction" data-arrow="${name}" points="${corners.map(([x, y]) => `${f2(x)},${f2(y)}`).join(' ')}"/>`);
+  const xs = corners.map(([x]) => x);
+  const ys = corners.map(([, y]) => y);
+  PENDING[id].taken.push({ x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) });
+}
+
+/**
+ * Draw a staircase or cobweb path from its corners. With `arrows`, a path that runs away shows which way it goes: an arrowhead
+ * half way up its first step, and another at the top of the picture where it leaves (the path is clipped there).
+ */
+function route(p, id, corners, name = 'path', { arrows = false } = {}) {
   for (let i = 1; i < corners.length; i += 1) seg(p, id, { name, cls: 'line', from: corners[i - 1], to: corners[i] });
+  if (!arrows) return;
+  const g = GEOM[id];
+  const [[firstX, firstStart], [, firstEnd]] = [[corners[0][0], corners[0][1]], corners[1]];
+  arrowhead(p, id, 'first-step', [p.X(firstX), p.Y((firstStart + firstEnd) / 2)], [0, firstEnd > firstStart ? -1 : 1]);
+  const leaving = corners.findIndex((corner, i) => i > 0 && corner[1] > g.ymax && corners[i - 1][1] <= g.ymax && corner[0] === corners[i - 1][0]);
+  if (leaving > 0) arrowhead(p, id, 'leaves-top', [p.X(corners[leaving][0]), p.Y(g.ymax) + ARROW_HALF_LENGTH], [0, -1]);
 }
 
 /** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve, path and other label. */
@@ -318,7 +348,7 @@ export const FIGURES = {
     keyRow(p, id, 1, 'curve-b', 'y = x');
     draw(p, id, [{ name: 'g', fn: squareRule }, { name: 'line', cls: 'curve-b', fn: identity }]);
     const path = pathOf(squareRule, START.stairOut, 3);
-    route(p, id, path);
+    route(p, id, path, 'path', { arrows: true });
     mark(p, id, { name: 'x0', x: path[0][0], y: 0, text: 'x_0' });
     mark(p, id, { name: 'meet', x: PHI, y: PHI, text: `(${r3(PHI)}, ${r3(PHI)})` });
     return finish(p, {
@@ -336,7 +366,7 @@ export const FIGURES = {
     keyRow(p, id, 1, 'curve-b', 'y = x');
     draw(p, id, [{ name: 'g', fn: poleRule, from: 1.02 }, { name: 'line', cls: 'curve-b', fn: identity }]);
     const path = pathOf(poleRule, START.cobwebOut, 4);
-    route(p, id, path);
+    route(p, id, path, 'path', { arrows: true });
     guide(p, id, { name: 'asymptote', x: 1, text: 'x = 1', at: [1, 2.6] });
     guide(p, id, { name: 'root', x: PHI, text: `x = ${r3(PHI)}`, at: [PHI, 0.5] });
     mark(p, id, { name: 'x0', x: path[0][0], y: 0, text: 'x_0' });

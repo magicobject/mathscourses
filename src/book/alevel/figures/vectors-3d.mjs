@@ -129,12 +129,13 @@ function drawGuide(st, { name, from, vec, text = '', t = 0.5 }) {
 
 /** A solid line (an edge of a shape), not a vector. Hidden edges are dashed. */
 function edge(st, o) { st.defs.push({ pts: [o.from, o.to], run: () => drawEdge(st, o) }); }
-function drawEdge(st, { name, from, to, hidden = false }) {
+function drawEdge(st, { name, from, to, hidden = false, text = '', t = 0.5 }) {
   const { p, px } = st;
   const a = px(from);
   const b = px(to);
   p.raw(`<line class="${hidden ? 'guide' : 'line'}" data-edge="${name}" data-from="${from.join(',')}" data-to="${to.join(',')}" x1="${f2(a[0])}" y1="${f2(a[1])}" x2="${f2(b[0])}" y2="${f2(b[1])}"/>`);
   st.lines.push({ a, b, owner: name });
+  if (text) st.items.push({ name, kind: 'segment', a, b, text, at: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] });
 }
 
 /** A marked point. Its label (when it has one) is placed by finish(). */
@@ -314,19 +315,20 @@ export const FIGURES = {
     const st = scene(id, {});
     arrow(st, { name: 'a', from: O, vec: A, text: 'a', hidden: true });
     arrow(st, { name: 'c', from: O, vec: C, text: 'c', hidden: true });
-    edge(st, { name: 'AB', from: A, to: B });
-    edge(st, { name: 'CB', from: C, to: B });
+    edge(st, { name: 'AB', from: A, to: B, text: '4' });
+    edge(st, { name: 'CB', from: C, to: B, text: '4' });
     edge(st, { name: 'VA', from: V, to: A });
     edge(st, { name: 'VB', from: V, to: B });
     edge(st, { name: 'VC', from: V, to: C });
     edge(st, { name: 'VO', from: V, to: O, hidden: true });
-    guide(st, { name: 'h', from: r(2, 2, 0), vec: r(0, 0, 5) });
+    guide(st, { name: 'h', from: r(2, 2, 0), vec: r(0, 0, 5), text: '5' });
     mark(st, { name: 'O', at: O, text: 'O' });
     mark(st, { name: 'A', at: A, text: 'A' });
     mark(st, { name: 'B', at: B, text: 'B' });
     mark(st, { name: 'C', at: C, text: 'C' });
     mark(st, { name: 'V', at: V, text: 'V' });
-    return finish(st, { title: 'A square-based pyramid OABCV', desc: 'A pyramid with a square base OABC lying flat, and the point V above the middle of the base. The corners are O at (0, 0, 0), A at (4, 0, 0), B at (4, 4, 0), C at (0, 4, 0) and V at (2, 2, 5). The arrows a and c go from O to A and from O to C. Solid lines join V to A, B and C, and a dashed line joins V to O. The arrows a and c lie along edges at the back of the base, so they are dashed. A dashed upright line shows the height of V above the middle of the base.' });
+    mark(st, { name: 'M', at: r(2, 2, 0), text: 'M' });
+    return finish(st, { title: 'A square-based pyramid OABCV', desc: 'A pyramid with a square base OABC lying flat, and the point V above the middle of the base. The corners are O at (0, 0, 0), A at (4, 0, 0), B at (4, 4, 0), C at (0, 4, 0) and V at (2, 2, 5). The base edges AB and CB are each labelled 4. The arrows a and c go from O to A and from O to C. Solid lines join V to A, B and C, and a dashed line joins V to O. The arrows a and c lie along edges at the back of the base, so they are dashed. A dashed upright line, labelled 5, runs from V straight down to the point M, at (2, 2, 0), the middle of the base, which is marked.' });
   },
 
   // ---- the flip: from a length back to a missing component ----
