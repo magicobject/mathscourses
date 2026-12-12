@@ -433,7 +433,7 @@ test('the numbers in the lesson text are right, and every critical value printed
   const cartonSd = CARTONS.sigma / Math.sqrt(CARTONS.n);
   assert.equal(cartonSd, 2);
   // lesson 1: one carton against the mean of 9, below 496
-  assert.ok(SOURCE.includes('so that they are a random sample of the machine&rsquo;s cartons'));
+  assert.ok(SOURCE.includes('so that they can be treated as a random sample of the machine&rsquo;s cartons'));
   assert.ok(SOURCE.includes('{m:P(X<496)=0.252493}') && showsValue('0.252493', Phi(-4 / 6)));
   assert.ok(showsValue('0.022750', Phi(-2)));
   // lesson 2 to 4: the customer's 496.3
@@ -471,7 +471,7 @@ test('the multiple-choice questions have the right option, and every number they
   assert.match(rightOption('large loaves'), /alternative hypothesis/);
   assert.match(rightOption('p-value is 0.0083'), /^Reject the null hypothesis, because 0\.0083 is less than 0\.01$/);
   assert.match(rightOption('52.3'), /at least 52\.3$/);
-    assert.match(rightOption('The sample mean is 72.5'), /^Do not reject/);
+  assert.match(rightOption('The sample mean is 72.5'), /^Do not reject/);
   assert.ok(72.5 > 72.36);
   // the which-level figure: 47.33 is 2.33 standard deviations above 45, the 1% critical value
   assert.equal(round(WHICH_LEVEL.from - WHICH_LEVEL.mu, 2), 2.33);
@@ -616,7 +616,7 @@ test('exam question 3(b): the numbers in its solution and mark scheme are worked
   const z = 0.46 / sd;
   assert.ok(z < z95 && 9.46 < 9 + z95 * sd, 'not significant at 5%');
   const where = plain(part.block);
-  for (const [shown, value] of [['0.302372', sd], ['1.521307', z], ['1.52', z], ['9.4974', 9 + 1.6449 * sd], ['9.497', 9 + z95 * sd], ['0.064091', 1 - Phi(z)], ['0.0641', 1 - Phi(z)]]) {
+  for (const [shown, value] of [['0.302372', sd], ['1.521307', z], ['1.52', z], ['9.4974', 9 + 1.6449 * sd], ['9.497', 9 + z95 * sd], ['0.064091', 1 - Phi(z)], ['0.0641', 1 - Phi(z)], ['0.0643', 1 - tableP(z)]]) {
     assert.ok(where.includes(shown), `${shown} is on the page`);
     assert.ok(showsValue(shown, value), `${shown} is ${value}`);
   }
