@@ -4,7 +4,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { histogram, boxPlot, cumulativeFrequency, scatter, normalCurve, distributionBars, tree, venn } from '../src/book/stats/figure-lib.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { histogram, boxPlot, cumulativeFrequency, scatter, normalCurve, distributionBars, tree, venn, populationGrid, HATCH_FILL, HATCH_STROKE } from '../src/book/stats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/stats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -90,6 +92,87 @@ test('the Venn diagram shows each region\'s number, or a word in its place', () 
   assert.throws(() => venn({ regions: { onlyA: 1, both: 2, onlyB: 3 }, ...meta('v') }), /neither/);
 });
 
+// WCAG relative luminance, for the colours the figures are drawn in.
+const luminanceOf = (hex) => {
+  const [red, green, blue] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+const contrastOf = (first, second) => {
+  const [lighter, darker] = [luminanceOf(first), luminanceOf(second)].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+};
+const STATS_CSS = readFileSync(join(import.meta.dirname, '..', 'public', 'css', 'book-stats.css'), 'utf8');
+const cssRule = (selector) => new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\{([^}]*)\\}`).exec(STATS_CSS)?.[1] ?? '';
+const PAPER = '#f8f5ee';
+const WHITE = '#ffffff';
+const NAVY = '#0f2440';
+const STRAND_COLOURS = ['#1a5bb0', '#6a3aa2', '#1c7338', '#ad1f5c']; // st-data, st-probability, st-distributions, st-testing
+
+test('distribution bars can highlight some values: hatched, marked with data-highlight, never colour alone', () => {
+  const svg = SAMPLES.distributionBarsHighlight();
+  const highlighted = [...svg.matchAll(/<rect class="bar-hatch"([^>]*)>/g)].map((m) => m[1]);
+  assert.equal(highlighted.length, 2);
+  assert.deepEqual(numbers(svg, 'data-x'), [0, 1, 2, 3], 'every bar still carries its value');
+  for (const tag of highlighted) {
+    assert.match(tag, /data-highlight="true"/);
+    assert.match(tag, /fill="url\(#dh-hatch\)"/, 'the hatch pattern fills the bar');
+  }
+  assert.deepEqual([...svg.matchAll(/data-highlight="true" data-x="([^"]*)"/g)].map((m) => Number(m[1])), [0, 1]);
+  assert.match(svg, /<pattern id="dh-hatch"/);
+  assert.equal([...svg.matchAll(/<rect class="bar" /g)].length, 2, 'the others are plain bars');
+  assert.doesNotMatch(SAMPLES.distributionBars(), /data-highlight|hatch/, 'no highlight: the output is unchanged');
+  assert.throws(() => distributionBars({ table: [[0, 0.5], [1, 0.5]], highlight: [2], xlabel: 'x', ...meta('d') }), /highlight 2 is not one of the values/);
+  // The stylesheet outlines a hatched bar in the strand colour and leaves its fill to the pattern.
+  const rule = cssRule('.graph-svg .bar-hatch');
+  assert.match(rule, /stroke:var\(--strand,var\(--navy\)\)/);
+  assert.doesNotMatch(rule, /fill/);
+  // Contrast (WCAG 1.4.11, 3:1 for a graphic): the stripes on their own fill and on the paper, the outline on the paper.
+  assert.ok(contrastOf(HATCH_STROKE, HATCH_FILL) >= 3, `stripes on the fill: ${contrastOf(HATCH_STROKE, HATCH_FILL).toFixed(2)}`);
+  assert.ok(contrastOf(HATCH_STROKE, PAPER) >= 3, `stripes on the paper: ${contrastOf(HATCH_STROKE, PAPER).toFixed(2)}`);
+  for (const strand of [...STRAND_COLOURS, NAVY]) {
+    assert.ok(contrastOf(strand, PAPER) >= 3 && contrastOf(strand, HATCH_FILL) >= 3, `outline ${strand}`);
+  }
+});
+
+test('the population grid numbers every unit and marks the chosen ones with a shape and a fill', () => {
+  const svg = SAMPLES.populationGrid();
+  assert.deepEqual(numbers(svg, 'data-unit'), Array.from({ length: 40 }, (_, i) => i + 1));
+  assert.deepEqual([...svg.matchAll(/data-unit="(\d+)" data-chosen="true"/g)].map((m) => Number(m[1])), [7, 18, 26, 33]);
+  assert.equal([...svg.matchAll(/data-chosen="false"/g)].length, 36);
+  assert.equal([...svg.matchAll(/<circle class="unit-mark"/g)].length, 4, 'a chosen unit is ringed by a filled circle (a shape, not only a colour)');
+  assert.match(svg, /data-unit="7" data-chosen="true"><rect class="unit-cell"[^>]*\/><circle class="unit-mark"[^>]*\/><text class="svg-t small unit-number on-mark"[^>]*>7</);
+  assert.match(svg, /data-unit="8" data-chosen="false"><rect class="unit-cell"[^>]*\/><text class="svg-t small unit-number"[^>]*>8</);
+  assert.match(svg, /data-count="40" data-columns="10"/);
+  assert.doesNotMatch(svg, /data-group/);
+  // Contrast: a chosen number is white on the navy mark; any other number is ink on white.
+  assert.match(cssRule('.graph-svg .unit-mark'), /fill:var\(--navy\)/);
+  assert.match(cssRule('.graph-svg .svg-t.on-mark'), /fill:var\(--white\)/);
+  assert.ok(contrastOf(WHITE, NAVY) >= 4.5, `white on navy: ${contrastOf(WHITE, NAVY).toFixed(2)}`);
+  assert.ok(contrastOf(NAVY, WHITE) >= 3 && contrastOf(NAVY, PAPER) >= 3, 'the mark stands out from the cell and the paper');
+});
+
+test('the population grid outlines strata or clusters with their labels, and refuses a bad layout', () => {
+  const strata = SAMPLES.populationGridStrata();
+  assert.deepEqual(attrs(strata, 'data-group'), ['Year 12', 'Year 13']);
+  assert.deepEqual(attrs(strata, 'data-group-kind'), ['stratum', 'stratum']);
+  assert.deepEqual([attrs(strata, 'data-from'), attrs(strata, 'data-to')], [['1', '21'], ['20', '40']]);
+  assert.match(strata, /class="svg-t alt group-label"[^>]*>Year 12</);
+  const clusters = SAMPLES.populationGridClusters();
+  assert.deepEqual(attrs(clusters, 'data-group'), ['Cluster A', 'Cluster B', 'Cluster C', 'Cluster D']);
+  assert.match(clusters, /<rect class="group-outline cluster"/, 'a cluster outline is dashed, a stratum outline solid');
+  assert.match(strata, /<rect class="group-outline stratum"/);
+  const grid = (extra) => () => populationGrid({ count: 20, columns: 5, ...extra, ...meta('g') });
+  assert.throws(grid({ chosen: [21] }), /unit 21 is not in the population/);
+  assert.throws(grid({ chosen: [3, 3] }), /unit 3 is chosen twice/);
+  assert.throws(grid({ groups: [{ label: 'A', kind: 'cluster', from: 3, to: 6 }] }), /must be a rectangle/);
+  assert.throws(grid({ groups: [{ label: 'A', kind: 'cluster', from: 1, to: 7 }, { label: 'B', kind: 'cluster', from: 7, to: 13 }] }), /overlap/);
+  assert.throws(grid({ groups: [{ label: 'A', kind: 'team', from: 1, to: 5 }] }), /stratum or cluster/);
+  assert.throws(grid({ groups: [{ label: '', kind: 'stratum', from: 1, to: 5 }] }), /needs a label/);
+  assert.throws(grid({ columns: 13 }), /columns/);
+  assert.throws(() => populationGrid({ count: 4, columns: 2, id: 'g', title: 'A grid', desc: '' }), /desc must not be empty/);
+  assert.match(cssRule('.graph-svg .group-outline.cluster'), /stroke-dasharray/);
+});
+
 test('every figure refuses an empty title or desc, has its title and desc linked, and fits a 720-wide viewBox', () => {
   for (const [name, draw] of Object.entries(SAMPLES)) {
     const svg = draw();
@@ -111,6 +194,10 @@ const PINNED = {
   normalCurve: '9d1a5e9f3e03a60d',
   tree: 'bee5a7422115396c',
   venn: '75b3e11945c2b9d3',
+  distributionBarsHighlight: 'd382f30b3b2bb26e',
+  populationGrid: 'd47e6a984e3e729e',
+  populationGridStrata: 'fa032326e5ce5803',
+  populationGridClusters: '62eb6decf1773f92',
 };
 
 test('every figure is deterministic and its output is pinned', () => {

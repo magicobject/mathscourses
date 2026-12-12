@@ -24,8 +24,8 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
   await question.getByRole('button', { name: 'Check' }).click();
 }
 
-// the point (-3, 4) has polar angle 2.214 (the calculator's -0.927 is half a turn away); one choice question is about writing a point
-const ANGLE_OF_MINUS_3_4 = '.q[data-answers="2.214"]';
+// the point (-2, 5) has polar angle 1.951 (the calculator's -1.190 is half a turn away); one choice question is about writing a point
+const ANGLE_OF_MINUS_2_5 = '.q[data-answers="1.951"]';
 const POINT_CHOICE = '.q[data-type="mc"]';
 const POINT_CHOICE_TEXT = 'Which polar coordinates';
 
@@ -33,12 +33,12 @@ test.describe('the Polar coordinates page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('a polar angle is marked right however the number is typed, and the calculator answer gets its own message', async ({ page }) => {
-    const q = page.locator(ANGLE_OF_MINUS_3_4);
+    const q = page.locator(ANGLE_OF_MINUS_2_5);
     await expect(q).toHaveCount(1);
-    await answer(page, q, '-0.927');
+    await answer(page, q, '-1.190');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('second quarter');
-    for (const typed of ['2.214', '2.2140']) {
+    for (const typed of ['1.951', '1.9510']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
@@ -46,11 +46,11 @@ test.describe('the Polar coordinates page marks answers as it promises', () => {
   });
 
   test('a number is marked right however it is typed, and a wrong one is not', async ({ page }) => {
-    const q = page.locator('.q[data-answers="-8.660"]').first();
+    const q = page.locator('.q[data-answers="-5"]').first();
     await expect(q).toHaveCount(1);
-    await answer(page, q, '8.66');
+    await answer(page, q, '5');
     await expect(q).not.toHaveClass(/q-correct/);
-    await answer(page, q, '-8.66');
+    await answer(page, q, '-5.0');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -164,11 +164,11 @@ test.describe('the page is accessible in the states a student sees', () => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
-      const q = page.locator(ANGLE_OF_MINUS_3_4);
-      await answer(page, q, '-0.927');
+      const q = page.locator(ANGLE_OF_MINUS_2_5);
+      await answer(page, q, '-1.190');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await answer(page, q, '2.214');
+      await answer(page, q, '1.951');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }

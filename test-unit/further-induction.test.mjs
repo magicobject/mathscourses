@@ -101,7 +101,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectConstant('{m:3^(k+1)=c*3^k}', (c, k) => 3 ** (k + 1) - c * 3 ** k, 3, [1]);
   expectNumber('Work out {m:A^2=A*A}', mul([[1, 1], [0, 1]], [[1, 1], [0, 1]])[0][1], [1 * 1]);
   expectNumber('Work out {m:frac(7^3-1, 6)}', (7 ** 3 - 1) / 6, [7 ** 3 - 1]);
-  expectConstant('{m:k(k+1)+2(k+1)=(k+1)(k+c)}', (c, k) => k * (k + 1) + 2 * (k + 1) - (k + 1) * (k + c), 2, [3]);
+  expectConstant('{m:k(k+1)+3(k+1)=(k+1)(k+c)}', (c, k) => k * (k + 1) + 3 * (k + 1) - (k + 1) * (k + c), 3, [4]);
   expectConstant('{m:(k+1)^2-k^2=2k+c}', (c, k) => (k + 1) ** 2 - k ** 2 - (2 * k + c), 1);
   // lesson 1
   expectNumber('Work out the left side when {m:n=3}', sumTo(3, (r) => 2 * r - 1), [2 * 3 - 1]);
@@ -112,49 +112,56 @@ test('every typed number answer is worked out again from the question, and each 
   // lesson 2
   assert.equal(sumTo(5, SQUARE), 55);
   expectNumber('as 55. Work out the sum of the first 6 squares', sumTo(6, SQUARE), [55 + 5 ** 2, 55 + 6]);
-  expectNumber('Work out {m:frac(n^2(n+1)^2, 4)} when {m:n=5}', sumTo(5, CUBE), [25 * 36, sumTo(4, CUBE)]);
+  expectNumber('{m:sum(r=1, n)r^3=frac(n^2(n+1)^2, 4)}. Work out the right side when {m:n=5}', sumTo(5, CUBE), [25 * 36, sumTo(4, CUBE)]);
   expectNumber('the next term is {m:(k+1)(k+2)}', 4 * 5, [3 * 4, 4 * 4]);
-  expectConstant('{m:frac(k(k+1), 2)+(k+1)=frac((k+1)(k+c), 2)}', (c, k) => (k * (k + 1)) / 2 + (k + 1) - ((k + 1) * (k + c)) / 2, 2, [1]);
+  expectConstant('{m:frac(k(k+3), 2)+(k+2)=frac((k+1)(k+c), 2)}', (c, k) => (k * (k + 3)) / 2 + (k + 2) - ((k + 1) * (k + c)) / 2, 4, [5]);
   assert.equal(sumTo(5, (r) => 2 ** r), 62);
   expectNumber('as 62. Work out the sum of the first 6 terms', sumTo(6, (r) => 2 ** r), [62 + 2 ** 5, 62 + 6]);
   // lesson 3
   expectNumber('(n-1)2^(n+1)+2}. Work out the right side when {m:n=4}', sumTo(4, (r) => r * 2 ** r), [(4 - 1) * 2 ** 4 + 2, 4 * 2 ** 5 + 2]);
   expectNumber('the next term is {m:(k+1)2^(k+1)}', 4 * 2 ** 4, [3 * 2 ** 3, 4 * 2 ** 3]);
   expectNumber('Work out {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)}', sumTo(3, (r) => 1 / (r * (r + 1))), [1 / 12, 1 / 2 + 1 / 3 + 1 / 4]);
-  expectNumber('{m:frac(2, 3)+frac(1, 12)}', 2 / 3 + 1 / 12, [(2 + 1) / (3 + 12)]);
-  expectNumber('{m:sum(r=1, n)3^(r-1)=frac(3^n-1, 2)}. Work out', sumTo(4, (r) => 3 ** (r - 1)), [81 / 2, 81 / 2 - 1]);
-  expectConstant('{m:(k-1)+(k+1)=c*k}', (c, k) => (k - 1) + (k + 1) - c * k, 2, [1, 0]);
+  expectNumber('{m:frac(3, 4)+frac(1, 20)}', 3 / 4 + 1 / 20, [(3 + 1) / (4 + 20)]);
+  expectNumber('{m:sum(r=1, n)3^(r-1)=frac(3^n-1, 2)}. Work out', sumTo(5, (r) => 3 ** (r - 1)), [243 / 2, 243 / 2 - 1]);
+  expectConstant('{m:(2k-1)+(k+1)=c*k}', (c, k) => (2 * k - 1) + (k + 1) - c * k, 3, [2, 1]);
   // lesson 4
   expectNumber('Work out {m:frac(f(2), 6)}', (7 ** 2 - 1) / 6, [7 ** 2 - 1]);
-  expectConstant('{m:7^(k+1)-7^k=m*7^k}', (c, k) => 7 ** (k + 1) - 7 ** k - c * 7 ** k, 6, [7, 1]);
-  expectConstant('{m:5^(k+1)+3=5(5^k+3)-c}', (c, k) => 5 ** (k + 1) + 3 - (5 * (5 ** k + 3) - c), 12, [5 * 3, 3]);
+  expectConstant('{m:9^(k+1)-9^k=c*9^k}', (c, k) => 9 ** (k + 1) - 9 ** k - c * 9 ** k, 8, [9, 1]);
+  expectConstant('{m:6^(k+1)+4=6(6^k+4)-c}', (c, k) => 6 ** (k + 1) + 4 - (6 * (6 ** k + 4) - c), 20, [6 * 4, 4]);
   expectNumber('Work out {m:frac(9^3-1, 8)}', (9 ** 3 - 1) / 8, [9 ** 3 / 8]);
   expectConstant('{m:8^(k+1)-1=8(8^k-1)+c}', (c, k) => 8 ** (k + 1) - 1 - (8 * (8 ** k - 1) + c), 7, [8 + 1, -7]);
   expectConstant('{m:f(k+1)-f(k)=3k^2+3k+c}', (c, k) => ((k + 1) ** 3 + 2 * (k + 1)) - (k ** 3 + 2 * k) - (3 * k ** 2 + 3 * k + c), 3, [1]);
   // lesson 5
   const M34 = [[3, -4], [1, -1]];
-  expectMatrix('Use the formula to write {m:M^3}', matrixPower(M34, 3), [matrixPower(M34, 2), M34.map((row) => row.map((x) => x ** 3))]);
-  expectNumber('top right entry of {m:mat(1, k; 0, 1)*mat(1, 1; 0, 1)} when {m:k=6}', mul([[1, 6], [0, 1]], [[1, 1], [0, 1]])[0][1], [6]);
-  expectNumber('bottom left entry of {m:mat(1, 0; 2k, 1)*mat(1, 0; 2, 1)} when {m:k=7}', mul([[1, 0], [14, 1]], [[1, 0], [2, 1]])[1][0], [14]);
+  const MG = [[2, 1], [-1, 0]];
+  const MH = [[3, -1], [4, -1]];
+  const MJ2 = [[2, 3], [1, -1]];
+  expectMatrix('Use the formula to write {m:M^3}', matrixPower(MG, 3), [matrixPower(MG, 2), MG.map((row) => row.map((x) => x ** 3))]);
+  expectNumber('top right entry of {m:mat(1, 3k; 0, 1)*mat(1, 3; 0, 1)} when {m:k=6}', mul([[1, 18], [0, 1]], [[1, 3], [0, 1]])[0][1], [18]);
+  expectNumber('bottom left entry of {m:mat(1, 0; 5k, 1)*mat(1, 0; 5, 1)} when {m:k=7}', mul([[1, 0], [35, 1]], [[1, 0], [5, 1]])[1][0], [35]);
   expectNumber('bottom right entry of {m:M^4}', matrixPower([[2, 0], [0, 3]], 4)[1][1], [3 * 4, 2 ** 4]);
-  expectNumber('bottom right entry of {m:M^10}', matrixPower(M34, 10)[1][1], [-matrixPower(M34, 10)[1][1], matrixPower(M34, 10)[0][0]]);
-  expectNumber('top left entry of {m:M^2=M*M}', mul(M34, M34)[0][0], [3 ** 2, 3 * 3 - (-4) * 1]);
+  expectNumber('bottom right entry of {m:M^12}', matrixPower(MH, 12)[1][1], [-matrixPower(MH, 12)[1][1], matrixPower(MH, 12)[0][0]]);
+  expectNumber('top left entry of {m:M^2=M*M}', mul(MJ2, MJ2)[0][0], [2 ** 2, mul(MJ2, MJ2)[0][1]]);
   // lesson 6
   const double = sequence((u) => 2 * u + 1, 1, 8);
   expectNumber('{m:u_(n+1)=2u_n+1} and {m:u_1=1}. Work out {m:u_6}', double[5], [2 ** 5, double[4]]);
-  expectNumber('Use the rule to work out {m:u_5}', 2 * 15 + 1, [2 * 15, 2 ** 4]);
-  assert.equal(double[3], 15);
+  const threeFoldPlusTwo = sequence((u) => 3 * u + 2, 1, 8);
+  assert.equal(threeFoldPlusTwo[4], 161);
+  expectNumber('Use the rule to work out {m:u_6}', threeFoldPlusTwo[5], [3 * 161, 161 + 2]);
+  assert.equal(double[6], 127);
   const triple = sequence((u) => 3 * u - 2, 2, 8);
   expectNumber('{m:u_(n+1)=3u_n-2} and {m:u_1=2}. Work out {m:u_4}', triple[3], [3 ** 3, 3 ** 4 + 1]);
   expectConstant('{m:3(3^(k-1)+1)-2=3^k+c}', (c, k) => 3 * (3 ** (k - 1) + 1) - 2 - (3 ** k + c), 1, [3 * 1]);
-  const triangular = sequence((u, n) => u + 2 * n, 0, 8);
-  expectNumber('{m:u_(n+1)=u_n+2n} and {m:u_1=0}. Work out {m:u_6}', triangular[5], [triangular[4], triangular[6]]);
-  expectNumber('Work out it when {m:k=9}', 9 * 8 + 2 * 9, [9 * 8, 9 ** 2]);
+  const addFourN = sequence((u, n) => u + 4 * n, 2, 10);
+  expectNumber('{m:u_(n+1)=u_n+4n} and {m:u_1=2}. Work out {m:u_7}', addFourN[6], [addFourN[5], addFourN[7]]);
+  addFourN.forEach((u, i) => assert.equal(u, 2 * (i + 1) ** 2 - 2 * (i + 1) + 2, 'u_n = 2n^2 - 2n + 2'));
+  expectNumber('Work out its value when {m:k=9}', 9 * 8 + 2 * 9, [9 * 8, 9 ** 2]);
   // lesson 7
   const firstComposite = range(1, 100).find((n) => !isPrime(n * n + n + 41));
   assert.deepEqual(range(1, 39).filter((n) => !isPrime(n * n + n + 41)), []);
-  expectNumber('Work out the smallest {m:n} for which it is not prime', firstComposite, [41]);
-  assert.ok(!isPrime(41 * 41 + 41 + 41), 'the n = 41 slip is also composite');
+  assert.equal(firstComposite, 40, 'the first failure is n = 40');
+  assert.ok(!isPrime(41 * 41 + 41 + 41), 'n = 41 is composite too');
+  expectConstant('{m:41^2+41+41=41*c}', (c) => 41 * 41 + 41 + 41 - 41 * c, 43, [41, 42]);
   expectNumber('{m:P(n)}: {m:sum(r=1, n)r=frac(n(n+1), 2)+1}. Work out the right side', (1 * 2) / 2 + 1, [sumTo(1, (r) => r)]);
   expectConstant('{m:7^k-1=6m}', (c, m) => 7 * 6 * m + 6 - 6 * (7 * m + c), 1, [6]);
   // flip it
@@ -164,14 +171,15 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('Find {m:a}. Type only the number.', 7, [9]);
   expectNumber('{m:sum(r=1, n)r*2^(r-1)=(n-1)2^n+c}', 1, [0]);
   assert.ok(range(1, 20).every((n) => near((n - 1) * 2 ** n + 1, sumTo(n, (r) => r * 2 ** (r - 1)))));
-  const smallestA = range(1, 20).find((a) => range(1, 30).every((n) => (5 ** n + a) % 4 === 0));
-  assert.ok([4, 7].every((a) => a !== smallestA));
-  assert.ok(range(1, 30).every((n) => (5 ** n + 7) % 4 === 0), 'a = 7 also works, but is not the smallest');
-  assert.ok(!range(1, 30).every((n) => (5 ** n + 4) % 4 === 0), 'a = 4 does not work');
-  expectNumber('Work out the smallest positive whole number {m:a}', smallestA, [4, 7]);
-  expectMatrix('{m:M^n=mat(1+2n, -4n; n, 1-2n)}. Find {m:M}.', M34, [[[1, 0], [0, 1]], matrixPower(M34, 2)]);
-  const doublingFormula = (n) => 2 ** n - 1;
-  expectNumber('{m:u_(n+1)-2u_n} has the same value', doublingFormula(6) - 2 * doublingFormula(5), [(2 ** 6 - 1) - (2 ** 6 - 1)]);
+  const smallestA = range(1, 30).find((a) => range(1, 12).every((n) => (11 ** n + a) % 10 === 0));
+  assert.ok([10, 19].every((a) => a !== smallestA));
+  assert.ok(range(1, 12).every((n) => (11 ** n + 19) % 10 === 0), 'a = 19 also works, but is not the smallest');
+  assert.ok(!range(1, 12).every((n) => (11 ** n + 10) % 10 === 0), 'a = 10 does not work');
+  expectNumber('Work out the smallest positive whole number {m:a}', smallestA, [10, 19]);
+  const MF = [[0, 1], [-1, 2]];
+  expectMatrix('{m:M^n=mat(1-n, n; -n, 1+n)}. Find {m:M}.', MF, [[[1, 0], [0, 1]], matrixPower(MF, 2)]);
+  const doublingFormula = (n) => 2 ** n + 3;
+  expectNumber('{m:u_(n+1)-2u_n} has the same value', doublingFormula(6) - 2 * doublingFormula(5), [doublingFormula(6) - doublingFormula(6), 3]);
   expectNumber('Find the 10th term. Type only the number.', 10 * 12 - 9 * 11, [10 * 12, 9 * 11]);
   expectNumber('Work out that formula when {m:k=5}', (6 ** 2 * 7 ** 2) / 4, [(5 ** 2 * 6 ** 2) / 4]);
   // mixed review
@@ -194,12 +202,11 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('as 60. Use it to work out the sum of the first 5 terms', exam(5), [60 + 4 * 7, 60 + 8]);
   const f = (n) => 4 ** n + 6 * n - 1;
   expectNumber('Work out {m:frac(f(4), 9)}', f(4) / 9, [f(4)]);
-  const ME = [[2, -1], [1, 0]];
-  expectMatrix('{m:M=mat(2, -1; 1, 0)}. Work out {m:M^2}.', matrixPower(ME, 2), [ME.map((row) => row.map((x) => x ** 2))]);
+  const ME = [[4, -9], [1, -2]];
+  expectMatrix('{m:M=mat(4, -9; 1, -2)}. Work out {m:M^2}.', matrixPower(ME, 2), [ME.map((row) => row.map((x) => x ** 2))]);
   expectNumber('Work out the bottom right entry of {m:M^9}', matrixPower(ME, 9)[1][1], [-matrixPower(ME, 9)[1][1], matrixPower(ME, 9)[0][1]]);
-  const triple5 = sequence((u) => 3 * u - 2, 2, 5);
-  expectNumber('{m:u_(n+1)=3u_n-2} and {m:u_1=2}. Work out {m:u_5}', triple5[4], [3 ** 4, 3 ** 5 + 1]);
-  expectNumber('Work out the sum of the first 5 terms as a fraction', sumTo(5, (r) => 1 / (r * (r + 1))), [1 / 30, 1 / 6]);
+  expectNumber('{m:u_(n+1)=2u_n+3} and {m:u_1=1}. Work out {m:u_5}', sequence((u) => 2 * u + 3, 1, 5)[4], [2 * 29, 29 + 3]);
+  expectNumber('Work out the sum of the first 5 terms as a fraction', sumTo(5, (r) => 1 / ((2 * r - 1) * (2 * r + 1))), [1 / 99, 5 / 9]);
 
   const left = typed.filter((question) => !covered.has(question)).map((question) => plain(question.text).slice(0, 70));
   assert.deepEqual(left, [], 'typed questions not recomputed above');
@@ -248,11 +255,11 @@ test('the formula options of the multiple-choice questions are true or false for
     });
   };
   // the formula frac(n(n+1), 2) with n = k + 1 (the other two options put k, or only one k + 1, in)
-  rightAndWrong('which expression must the working finish with', (k) => ((k + 1) * (k + 2)) / 2, [(k) => ((k + 1) * (k + 2)) / 2, (k) => (k * (k + 1)) / 2, (k) => (k * (k + 2)) / 2]);
-  // (3^k - 1)/2 + 3^k
-  rightAndWrong('Which is equal to {m:frac(3^k-1, 2)+3^k}?', (k) => (3 ** k - 1) / 2 + 3 ** k, [(k) => (3 * 3 ** k - 1) / 2, (k) => (2 * 3 ** k - 1) / 2, (k) => (3 ** (2 * k) - 1) / 2]);
-  // 2^(k+1) * 2k
-  rightAndWrong('Which is equal to {m:2^(k+1)*2k}?', (k) => 2 ** (k + 1) * 2 * k, [(k) => k * 2 ** (k + 2), (k) => k * 2 ** (k + 1), (k) => k * 2 ** (2 * k + 2)]);
+  rightAndWrong('which expression must the working finish with', (k) => (k + 1) * (2 * (k + 1) + 1), [(k) => (k + 1) * (2 * k + 3), (k) => k * (2 * k + 1), (k) => (k + 1) * (2 * k + 1)]);
+  // (5^k - 1)/4 + 5^k
+  rightAndWrong('Which is equal to {m:frac(5^k-1, 4)+5^k}?', (k) => (5 ** k - 1) / 4 + 5 ** k, [(k) => (5 * 5 ** k - 1) / 4, (k) => (4 * 5 ** k - 1) / 4, (k) => (5 ** (2 * k) - 1) / 4]);
+  // 3^(k+1) * 3k
+  rightAndWrong('Which is equal to {m:3^(k+1)*3k}?', (k) => 3 ** (k + 1) * 3 * k, [(k) => k * 3 ** (k + 2), (k) => k * 3 ** (k + 1), (k) => k * 3 ** (2 * k + 2)]);
 });
 
 test('the first lines of a step are true or false for the claim made about them', () => {
@@ -294,16 +301,24 @@ test('the spot-the-mistake claims are true: each wrong line fails a test value, 
   // Cara: half(k) + (k+1) is (k+1)(k+2)/2, and not (k+1)(k+1)/2; at k = 1 they are 3 and 2
   assert.deepEqual([half(1) + 2, (2 * 2) / 2], [3, 2]);
   for (const k of range(1, 12)) { assert.equal(half(k) + (k + 1), ((k + 1) * (k + 2)) / 2); assert.notEqual(half(k) + (k + 1), ((k + 1) * (k + 1)) / 2); }
-  // Ben: the step works for "sum = half(n) + 1" and the basis fails (1 against 2); the statement is false for every n
+  // the worked example and a question: the step works for "sum = half(n) + 1" and the basis fails (1 against 2); false for every n
   for (const k of range(1, 12)) assert.equal(half(k) + 1 + (k + 1), half(k + 1) + 1);
   assert.deepEqual([sumTo(1, (r) => r), half(1) + 1], [1, 2]);
   assert.ok(range(1, 30).every((n) => sumTo(n, (r) => r) !== half(n) + 1));
+  // Ben: sum of 2r = n(n+1) + 5: the step works and the basis fails (2 against 7); false for every n
+  for (const k of range(1, 12)) assert.equal(k * (k + 1) + 5 + 2 * (k + 1), (k + 1) * (k + 2) + 5);
+  assert.deepEqual([sumTo(1, (r) => 2 * r), 1 * 2 + 5], [2, 7]);
+  assert.ok(range(1, 30).every((n) => sumTo(n, (r) => 2 * r) !== n * (n + 1) + 5));
+  // the exam student: sum of 2r-1 = n^2 + 3: the step works and the basis fails (1 against 4); false for every n
+  for (const k of range(1, 12)) assert.equal(k ** 2 + 3 + (2 * k + 1), (k + 1) ** 2 + 3);
+  assert.deepEqual([sumTo(1, (r) => 2 * r - 1), 1 ** 2 + 3], [1, 4]);
+  assert.ok(range(1, 30).every((n) => sumTo(n, (r) => 2 * r - 1) !== n * n + 3));
   // Eve: for M = mat(1, 1; 0, 1), M^2 + M has 2 on its diagonal and M^3 has 1
   const M = [[1, 1], [0, 1]];
   assert.deepEqual(mul(M, M).map((row, i) => row.map((x, j) => x + M[i][j])), [[2, 3], [0, 2]]);
   assert.deepEqual(matrixPower(M, 3), [[1, 3], [0, 1]]);
-  // Faye: adding k^2 at k = 2 gives 9, but the sum to 3 terms is 14 (and the right line gives 5 + 9)
-  assert.deepEqual([sumTo(2, SQUARE) + 2 ** 2, sumTo(3, SQUARE), sumTo(2, SQUARE) + 3 ** 2], [9, 14, 14]);
+  // Faye: adding k^3 at k = 2 gives 17, but the sum to 3 terms is 36 (and the right line gives 9 + 27)
+  assert.deepEqual([sumTo(2, CUBE) + 2 ** 3, sumTo(3, CUBE), sumTo(2, CUBE) + 3 ** 3], [17, 36, 36]);
   // Gus: 39 cases are not a proof
   assert.ok(range(1, 39).every((n) => isPrime(n * n + n + 41)) && !isPrime(40 * 40 + 40 + 41));
   assert.equal(40 * 40 + 40 + 41, 41 * 41);
@@ -318,6 +333,10 @@ test('every result proved on the page is true for n = 1 to 25, and each line of 
     assert.equal(sumTo(n, CUBE), (n * n * (n + 1) * (n + 1)) / 4);
     assert.equal(sumTo(n, (r) => 2 * r), n * (n + 1));
     assert.equal(sumTo(n, (r) => 3 * r - 2), (n * (3 * n - 1)) / 2);
+    assert.equal(sumTo(n, (r) => 4 * r - 1), n * (2 * n + 1));
+    assert.equal(sumTo(n, (r) => r + 1), (n * (n + 3)) / 2);
+    assert.equal(sumTo(n, (r) => r * (3 * r - 1)), n * n * (n + 1));
+    assert.ok(near(sumTo(n, (r) => 1 / ((2 * r - 1) * (2 * r + 1))), n / (2 * n + 1)));
     assert.equal(sumTo(n, (r) => r * 2 ** r), (n - 1) * 2 ** (n + 1) + 2);
     assert.ok(near(sumTo(n, (r) => 1 / (r * (r + 1))), n / (n + 1)));
     assert.equal(sumTo(n, (r) => 3 ** (r - 1)), (3 ** n - 1) / 2);
@@ -340,6 +359,12 @@ test('every result proved on the page is true for n = 1 to 25, and each line of 
     assert.equal((2 ** (k + 1)) * 2 * k, k * 2 ** (k + 2));
     assert.ok(near(k / (k + 1) + 1 / ((k + 1) * (k + 2)), (k + 1) / (k + 2)));
     assert.equal(k * (k + 2) + 1, (k + 1) ** 2);
+    assert.ok(near(k / (2 * k + 1) + 1 / ((2 * k + 1) * (2 * k + 3)), (k + 1) / (2 * k + 3)));
+    assert.equal(k * (2 * k + 3) + 1, (2 * k + 1) * (k + 1));
+    assert.equal((k * (k + 3)) / 2 + (k + 2), ((k + 1) * (k + 4)) / 2);
+    assert.equal(k * (k + 3) + 2 * (k + 2), (k + 1) * (k + 4));
+    assert.equal((k * (3 * k - 1)) / 2 + 0, (k * (3 * k - 1)) / 2);
+    assert.equal((5 ** k - 1) / 4 + 5 ** k, (5 ** (k + 1) - 1) / 4);
     assert.equal((3 ** k - 1) / 2 + 3 ** k, (3 ** (k + 1) - 1) / 2);
     assert.equal((k * (k + 1) * (k + 5)) / 3 + (k + 1) * (k + 4), ((k + 1) * (k + 2) * (k + 6)) / 3);
     assert.equal(k * (k + 5) + 3 * (k + 4), k ** 2 + 8 * k + 12);
@@ -359,11 +384,15 @@ test('every divisibility result is true, and each rewriting of f(k+1) in a step 
     assert.equal((n ** 3 + 2 * n) % 3, 0);
     assert.equal((9 ** n - 1) % 8, 0);
     assert.equal((8 ** n - 1) % 7, 0);
+    assert.equal((7 ** n + 5) % 6, 0);
+    assert.equal((11 ** n + 9) % 10, 0);
     assert.equal((6 ** n - 1) % 5, 0);
   }
   for (const k of range(1, 15)) {
     assert.equal(7 ** (k + 1) - 7 ** k, 6 * 7 ** k);
     assert.equal(5 ** (k + 1) + 3, 5 * (5 ** k + 3) - 12);
+    assert.equal(6 ** (k + 1) + 4, 6 * (6 ** k + 4) - 20);
+    assert.equal(9 ** (k + 1) - 9 ** k, 8 * 9 ** k);
     for (const m of range(1, 6)) assert.equal(5 ** (k + 1) + 3 - 12 + 12, 5 * (5 ** k + 3) - 12, `m=${m}`);
     assert.equal(4 ** (k + 1) - 1, 4 * (4 ** k - 1) + 3);
     const f = (n) => 4 ** n + 6 * n - 1;
@@ -378,7 +407,7 @@ test('every divisibility result is true, and each rewriting of f(k+1) in a step 
   // the worked examples' first cases and the faded numbers
   assert.deepEqual([7 - 1, 5 + 3, 4 - 1, 4 + 6 - 1], [6, 8, 3, 9]);
   assert.deepEqual([4 ** 2 - 1, 4 ** 3 - 1, 4 * 15 + 3, 63 / 3], [15, 63, 63, 21]);
-  assert.deepEqual([5 + 3, 25 + 3, 125 + 3, 128 / 4], [8, 28, 128, 32]);
+  assert.deepEqual([7 + 5, 49 + 5, 343 + 5, 12 / 6, 54 / 6, 348 / 6], [12, 54, 348, 2, 9, 58]);
 });
 
 test('every matrix power on the page is true, and the entries of each step product are exact', () => {
@@ -390,6 +419,11 @@ test('every matrix power on the page is true, and the entries of each step produ
     [[[2, 0], [0, 5]], (n) => [[2 ** n, 0], [0, 5 ** n]]],
     [[[2, 1], [0, 2]], (n) => [[2 ** n, n * 2 ** (n - 1)], [0, 2 ** n]]],
     [[[2, -1], [1, 0]], (n) => [[n + 1, -n], [n, 1 - n]]],
+    [[[4, -9], [1, -2]], (n) => [[1 + 3 * n, -9 * n], [n, 1 - 3 * n]]],
+    [[[0, 1], [-1, 2]], (n) => [[1 - n, n], [-n, 1 + n]]],
+    [[[2, 1], [-1, 0]], (n) => [[1 + n, n], [-n, 1 - n]]],
+    [[[3, -1], [4, -1]], (n) => [[1 + 2 * n, -n], [4 * n, 1 - 2 * n]]],
+    [[[1, 2], [0, 1]], (n) => [[1, 2 * n], [0, 1]]],
   ];
   for (const [matrix, formula] of formulas) for (const n of range(1, 14)) assert.ok(sameMatrix(matrixPower(matrix, n), formula(n)), `${JSON.stringify(matrix)} to the power ${n}`);
   for (const k of range(1, 15)) {
@@ -399,6 +433,12 @@ test('every matrix power on the page is true, and the entries of each step produ
     // M = mat(2, -1; 1, 0)
     assert.deepEqual(mul([[k + 1, -k], [k, 1 - k]], [[2, -1], [1, 0]]), [[k + 2, -(k + 1)], [k + 1, -k]]);
     assert.deepEqual([2 * (k + 1) - k, 2 * k + 1 - k], [k + 2, k + 1]);
+    // M = mat(4, -9; 1, -2), the exam matrix
+    assert.deepEqual(mul([[1 + 3 * k, -9 * k], [k, 1 - 3 * k]], [[4, -9], [1, -2]]), [[3 * k + 4, -9 * (k + 1)], [k + 1, -(3 * k + 2)]]);
+    assert.deepEqual([4 * (1 + 3 * k) - 9 * k, -9 * (1 + 3 * k) + 18 * k, 4 * k + 1 - 3 * k, -9 * k - 2 * (1 - 3 * k)], [3 * k + 4, -9 * (k + 1), k + 1, -(3 * k + 2)]);
+    // the step products of the check questions
+    assert.deepEqual(mul([[1, 3 * k], [0, 1]], [[1, 3], [0, 1]]), [[1, 3 * k + 3], [0, 1]]);
+    assert.deepEqual(mul([[1, 0], [5 * k, 1]], [[1, 0], [5, 1]]), [[1, 0], [5 * k + 5, 1]]);
     // the faded example, and the first worked example
     assert.deepEqual(mul([[1, 0], [2 * k, 1]], [[1, 0], [2, 1]]), [[1, 0], [2 * k + 2, 1]]);
     assert.deepEqual(mul([[1, k], [0, 1]], [[1, 1], [0, 1]]), [[1, k + 1], [0, 1]]);
@@ -422,8 +462,20 @@ test('every sequence formula on the page is true, and each rewriting in a step i
     assert.equal(3 * 3 ** (k - 1), 3 ** k);
   }
   assert.deepEqual(tripling.slice(0, 5), [2, 4, 10, 28, 82]);
-  assert.deepEqual(growing.slice(0, 6), [0, 2, 6, 12, 20, 30]);
-  assert.deepEqual(doubling.slice(0, 6), [1, 3, 7, 15, 31, 63]);
+  const doublingAndThree = sequence((u) => 2 * u + 3, 1, 20);
+  doublingAndThree.forEach((u, i) => assert.equal(u, 2 ** (i + 2) - 3));
+  assert.deepEqual(doublingAndThree.slice(0, 5), [1, 5, 13, 29, 61]);
+  const fiveFold = sequence((u) => 5 * u + 4, 4, 12);
+  fiveFold.forEach((u, i) => assert.equal(u, 5 ** (i + 1) - 1));
+  for (const k of range(1, 12)) {
+    assert.equal(2 * (2 ** (k + 1) - 3) + 3, 2 ** (k + 2) - 3);
+    assert.equal(5 * (5 ** k - 1) + 4, 5 ** (k + 1) - 1);
+    assert.equal(2 * (2 ** (k - 1) + 3) - 3, 2 ** k + 3);
+    assert.equal(3 ** (k + 1) + 6 - 6, 3 ** (k + 1));
+    assert.equal((2 ** (k + 1) + 3) - 2 * (2 ** k + 3), -3);
+  }
+  assert.deepEqual(growing.slice(0, 8), [0, 2, 6, 12, 20, 30, 42, 56]);
+  assert.deepEqual(doubling.slice(0, 8), [1, 3, 7, 15, 31, 63, 127, 255]);
   // the rule from the formula in the flip-it section: u_n = 3^n + 2 gives u_(n+1) = 3u_n - 4
   for (const n of range(1, 15)) assert.equal(3 ** (n + 1) + 2, 3 * (3 ** n + 2) - 4);
   assert.deepEqual([3 ** 1 + 2, 3 ** 2 + 2, 3 * 5 - 4], [5, 11, 11]);
@@ -434,8 +486,10 @@ test('every sequence formula on the page is true, and each rewriting in a step i
 
 test('the worked example in the flip-it section finds a = 2, and the matrix and sum are consistent', () => {
   for (const n of range(1, 15)) assert.equal(sumTo(n, (r) => r * (r + 1)), (n * (n + 1) * (n + 2)) / 3);
-  assert.equal(sumTo(2, (r) => r * (r + 1)), 8);
-  assert.equal((2 * 3 * 4) / 3, 8);
+  for (const n of range(1, 15)) assert.equal(sumTo(n, (r) => r * (3 * r - 1)), n * n * (n + 1));
+  assert.equal(sumTo(1, (r) => r * (3 * r - 1)), 2);
+  assert.equal(sumTo(2, (r) => r * (3 * r - 1)), 12);
+  assert.equal(2 ** 2 * 3, 12);
   assert.deepEqual(matrixPower([[2, -1], [1, 0]], 2), [[3, -2], [2, -1]]);
 });
 
@@ -565,7 +619,8 @@ test('every exam part has a mark scheme with one line for each mark, and the mar
 });
 
 test('the page names the boards, the calculator advice and the later topic, links nowhere outside the site, and is plain ASCII', () => {
-  assert.match(SOURCE, /Which exam boards need this\?<\/b> Every board: AQA, Edexcel, OCR A and OCR MEI/);
+  assert.match(SOURCE, /Which exam boards need this\?<\/b> Check your own board&rsquo;s specification/);
+  assert.doesNotMatch(SOURCE, /AQA|Edexcel|OCR/, 'no exam board is named: the page cannot vouch for what each board sets');
   assert.match(SOURCE, /<b>Calculator or by hand\?<\/b>/);
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);

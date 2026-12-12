@@ -31,8 +31,8 @@ async function typeAndCheck(q: Locator, answer: string) {
   await q.getByRole('button', { name: 'Check' }).click();
 }
 
-// the acute angle between two planes, in degrees: 39.2 (the exam question)
-const PLANE_ANGLE = '.q[data-answers="39.2"]';
+// the acute angle between two planes, in degrees: 58.5 (the exam question)
+const PLANE_ANGLE = '.q[data-answers="58.5"]';
 // the solution of the exam system, a column of three
 const POINT_COLUMN = '.q[data-answers="1 | 2 | 3"]';
 // the matrix of coefficients of lesson 1, a 3 by 3 grid
@@ -43,12 +43,12 @@ test.describe('the Three planes page marks answers as it promises', () => {
 
   test('an angle is marked, a calculator left in radians gets its message, and so does using the sine', async ({ page }) => {
     const q = page.locator(PLANE_ANGLE).first();
-    await typeAndCheck(q, '0.7');
+    await typeAndCheck(q, '1');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('calculator was in radians');
-    await typeAndCheck(q, '50.8');
+    await typeAndCheck(q, '31.5');
     await expect(q.locator('.q-feedback')).toContainText('You used the sine');
-    await typeAndCheck(q, '39.2');
+    await typeAndCheck(q, '58.5');
     await expect(q).toHaveClass(/q-correct/);
   });
 
@@ -207,10 +207,10 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(PLANE_ANGLE).first();
-      await typeAndCheck(q, '50.8');
+      await typeAndCheck(q, '31.5');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await typeAndCheck(q, '39.2');
+      await typeAndCheck(q, '58.5');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }

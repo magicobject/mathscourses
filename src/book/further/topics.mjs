@@ -63,14 +63,14 @@ export const TOPICS = [
 
   // Part 2
   t('induction-further', 'Induction beyond the three standard contexts', 'proof', 2, ['induction', 'al:differentiation-rules'], 'Proving inequalities, derivatives and factorial results by induction, after guessing the pattern'),
-  t('complex-exponential-form', 'Euler\'s formula', 'complex', 2, ['argand-modulus-argument', 'al:exponentials-logs'], 'Writing a complex number as r times e to the i theta, and cos and sin as exponentials'),
-  t('de-moivre', 'De Moivre\'s theorem', 'complex', 2, ['complex-exponential-form', 'induction', 'al:binomial-positive', 'al:trig-compound'], 'Raising a complex number to a power, and turning powers of cos and sin into multiple angles and back'),
+  t('complex-exponential-form', 'Euler\'s formula', 'complex', 2, ['argand-modulus-argument', 'complex-equations', 'al:exponentials-logs'], 'Writing a complex number as r times e to the i theta, and cos and sin as exponentials'),
+  t('de-moivre', 'De Moivre\'s theorem', 'complex', 2, ['complex-exponential-form', 'induction', 'al:binomial-positive', 'al:trig-compound', 'al:series-geometric'], 'Raising a complex number to a power, and turning powers of cos and sin into multiple angles and back'),
   t('complex-roots', 'nth roots and roots of unity', 'complex', 2, ['de-moivre', 'complex-loci'], 'Finding all n nth roots of a non-zero complex number, and seeing them as the corners of a regular n-sided polygon centred on the origin'),
   t('vector-planes', 'Planes', 'vectors', 2, ['vector-lines-3d'], 'Describing a plane three ways, and finding angles and intersections with lines and other planes'),
   t('three-planes', 'Three equations, three planes', 'matrices', 2, ['simultaneous-equations-matrices', 'vector-planes'], 'Reading the solutions of three equations as three planes: meeting at a single point, meeting in a line (a sheaf), or having no common point (a prism, or two or more parallel planes)'),
   t('vector-product', 'The vector product', 'vectors', 2, ['vector-planes', 'determinants'], 'Finding a vector perpendicular to two others, and the area of a parallelogram or triangle'),
   t('vector-distances', 'Distances', 'vectors', 2, ['vector-planes', 'vector-product'], 'Finding the shortest distance from a point or a line to a line or a plane'),
-  t('method-of-differences', 'Method of differences', 'algebra', 2, ['sums-of-series', 'al:algebraic-fractions'], 'Adding a long series by cancelling terms, and splitting a term so that cancelling happens'),
+  t('method-of-differences', 'Method of differences', 'algebra', 2, ['sums-of-series', 'al:algebraic-fractions', 'al:binomial-positive'], 'Adding a long series by cancelling terms, and splitting a term so that cancelling happens'),
   t('maclaurin', 'Maclaurin series', 'calculus', 2, ['al:differentiation-rules', 'al:binomial-general'], 'Building a polynomial that copies a function near zero, and knowing where it is a good copy'),
   t('volumes-of-revolution', 'Volumes of revolution', 'calculus', 2, ['al:definite-integrals', 'al:integration-substitution', 'al:parametric'], 'Spinning an area into a solid and adding up its slices'),
   t('improper-integrals-mean-value', 'Improper integrals and mean value', 'calculus', 2, ['al:integration-parts', 'al:integration-standard'], 'Integrating to infinity or up to a point where the function is undefined, and finding the mean value of a function over an interval'),

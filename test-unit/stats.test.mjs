@@ -48,8 +48,9 @@ test('the cross-book needs are exactly the ones the design names, and every one 
   const graph = buildGraph(TOPICS.map(asPlanned), { resolveExternal });
   const refs = [...new Set([...graph.values()].flatMap((t) => t.externalNeeds.map((e) => e.ref)))].sort();
   assert.deepEqual(refs, [
-    'al:binomial-positive', 'al:curve-sketching', 'al:straight-lines',
+    'al:binomial-positive', 'al:curve-sketching', 'al:exponentials-logs', 'al:straight-lines',
     'gcse:averages', 'gcse:conditional-probability', 'gcse:histograms-cumulative-frequency', 'gcse:probability-basics',
+    'gcse:quadratic-equations', 'gcse:solving-equations', // measures; probability-laws and discrete-distributions (12 Dec 2026)
   ]);
   assert.equal(graph.get('sampling').layer, 0);
   assert.equal(graph.get('probability-laws').layer, 0);

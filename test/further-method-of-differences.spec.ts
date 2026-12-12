@@ -24,9 +24,9 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
   await question.getByRole('button', { name: 'Check' }).click();
 }
 
-// sum from 1 to 20 of (r+1)^2 - r^2 = 440, and the sum of 1/(r(r+1)) from 1 to 9 = 9/10
-const SQUARES = '.q[data-answers="440"]';
-const NINE_TENTHS = '.q[data-answers="9/10"]';
+// sum from 1 to 20 of (r+3)^2 - (r+2)^2 = 520, and the sum of 1/(r(r+1)) from 1 to 19 = 19/20
+const SQUARES = '.q[data-answers="520"]';
+const NINE_TENTHS = '.q[data-answers="19/20"]';
 const SUM_TO_INFINITY_CHOICE = '.q[data-type="mc"]';
 
 test.describe('the Method of differences page marks answers as it promises', () => {
@@ -34,19 +34,19 @@ test.describe('the Method of differences page marks answers as it promises', () 
 
   test('a whole number is marked right, and a slip gets its own message', async ({ page }) => {
     const q = page.locator(SQUARES);
-    await answer(page, q, '441');
+    await answer(page, q, '529');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('forgot the first piece');
-    await answer(page, q, '440');
+    await answer(page, q, '520');
     await expect(q).toHaveClass(/q-correct/);
   });
 
   test('a fraction is marked right however it is typed, and the last piece on its own gets its own message', async ({ page }) => {
     const q = page.locator(NINE_TENTHS).first();
-    await answer(page, q, '1/10');
+    await answer(page, q, '1/20');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('last piece on its own');
-    for (const typed of ['9/10', '18/20', '0.9']) {
+    for (const typed of ['19/20', '38/40', '0.95']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await page.reload();
@@ -173,10 +173,10 @@ test.describe('the page is accessible in the states a student sees', () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(PAGE_PATH);
       const q = page.locator(SQUARES);
-      await answer(page, q, '441');
+      await answer(page, q, '529');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await answer(page, q, '440');
+      await answer(page, q, '520');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }
