@@ -120,10 +120,11 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
-  test('X ~ B(n, p) is drawn as maths and read out as "X ~ B(..)"', async ({ page }) => {
+  test('X ~ B(n, p) is drawn as maths, the tilde as an operator, and read out as "X is distributed as B(..)"', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternative = await page.locator(`${FORMULA} .qtext math`).first().getAttribute('alttext');
-    expect(alternative ?? '').toContain('X ~ B(6, 0.3)');
+    expect(alternative ?? '').toContain('X is distributed as B(6, 0.3)');
+    expect(await page.locator(`${FORMULA} .qtext math`).first().locator('mo', { hasText: '\u223c' }).count()).toBe(1);
   });
 
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {

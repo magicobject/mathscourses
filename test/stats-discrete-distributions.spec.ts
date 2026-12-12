@@ -140,8 +140,8 @@ test.describe('the figures and tables are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-random-variables-and-their-distributions$/);
-    await expect(page.locator('#s-1-random-variables-and-their-distributions')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-random-variables-and-their-distributio$/);
+    await expect(page.locator('#s-1-random-variables-and-their-distributio')).toBeVisible();
   });
 
   test('the GCSE topic it builds on and the data set page are linked and open', async ({ page }) => {

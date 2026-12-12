@@ -85,11 +85,12 @@ test.describe('the location and spread page marks answers as it promises', () =>
   });
 
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
-    // the fifth faded example: the standard deviation of 3, 7, 8 and 10
+    // the fifth faded example: the standard deviation of 3, 7, 8 and 10 (blanks 26, 6.5 and 2.55)
     const faded = page.locator('.worked.faded').nth(4);
     const blanks = faded.locator('input.blank-input');
     await blanks.nth(0).fill('0');
     await blanks.nth(1).fill('6.5');
+    await blanks.nth(2).fill('2.55');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-wrong/);
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
@@ -124,7 +125,7 @@ test.describe('the figures and the notation are drawn', () => {
 
   test('x bar and the capital sigma are drawn as maths and read out in words', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const alternatives = await page.locator(`${EGGS} .qtext math, ${EGGS} .ladder math`).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
+    const alternatives = await page.locator(`${EGGS} .qtext math, ${EGGS} .solution math`).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
     expect(alternatives).toContain('sum of x');
     const xBar = await page.locator('.q[data-answers="11.2"] .qtext math[alttext="x bar"]').count();
     expect(xBar).toBe(1);
