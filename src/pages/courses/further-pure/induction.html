@@ -17,7 +17,7 @@
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/proof-methods.html">Proof</a>, and on <a href="sums-of-series.html">Standard sums</a> and <a href="matrices-arithmetic.html">Matrices</a> in this course. You need to know what a proof is, how to add the {m:r}th term to a sum, and how to multiply two matrices. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-idea-and-the-four-parts-of-a-proof">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. All of them name the three standard contexts: sums of series, divisibility and powers of a matrix. OCR MEI also asks you to prove a given formula for the {m:n}th term of a sequence (lesson 6). In OCR MEI the sums, the matrix powers and the {m:n}th terms are in the AS course, and divisibility comes in the second year. Proving inequalities, derivatives and factorial results is the next topic, and is only needed by OCR A and OCR MEI.</p>
+    <p><b>Which exam boards need this?</b> Check your own board&rsquo;s specification for the exact list, and for which year each part is taught in. The usual contexts are sums of series, divisibility and powers of a matrix. Some courses also ask you to prove a given formula for the {m:n}th term of a sequence (lesson 6). Proving inequalities, derivatives and factorial results is the next topic.</p>
     <p><b>Calculator or by hand?</b> A calculator can check a formula for a few values of {m:n}, or work out {m:M^2} and {m:M^3} in its matrix mode. A check is not a proof, and an induction proof has to be written out. So every question here is meant to be done by hand. The exam questions say &ldquo;prove by induction&rdquo;, and you must write the four parts.</p></div>
   </div>
 </section>
@@ -60,13 +60,13 @@
       </ul>
       <div class="solution"><p>{m:7^3-1=342} and {m:342/6=57}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:k(k+1)+2(k+1)=(k+1)(k+c)}. Find {m:c}. Type only the number.</p>
-      <ol class="ladder"><li>Both parts contain the factor {m:(k+1)}. Take it out.</li><li>What is left is {m:k+2}.</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:k(k+1)+3(k+1)=(k+1)(k+c)}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Both parts contain the factor {m:(k+1)}. Take it out.</li><li>What is left is {m:k+3}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">Take out the common bracket {m:(k+1)}. What is left in the other bracket is {m:k} and {m:2}, which make {m:k+2}.</li>
+        <li data-if="4">That adds the 1 from the bracket as well. Take out the common bracket {m:(k+1)}. What is left in the other bracket is {m:k} and {m:3}, which make {m:k+3}.</li>
       </ul>
-      <div class="solution"><p>{m:k(k+1)+2(k+1)=(k+1)(k+2)}, so {m:c=2}.</p></div>
+      <div class="solution"><p>{m:k(k+1)+3(k+1)=(k+1)(k+3)}, so {m:c=3}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">{m:(k+1)^2-k^2=2k+c}. Find {m:c}. Type only the number.</p>
@@ -191,13 +191,13 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Proving a formula for a sum</h2>
-    <p>The most common induction question gives a formula for {m:sum(r=1, n)f(r)} and asks you to prove it. The basis puts {m:n=1} into both sides. The step always has the same shape:</p>
+    <p>The most common induction question gives a formula for {m:sum(r=1, n)u_r} and asks you to prove it. The basis puts {m:n=1} into both sides. The step always has the same shape:</p>
     <ol class="steps">
-      <li>Write the sum to {m:k+1} as the sum to {m:k} plus the {m:(k+1)}th term: {m:sum(r=1, k+1)f(r)=sum(r=1, k)f(r)+f(k+1)}.</li>
+      <li>Write the sum to {m:k+1} as the sum to {m:k} plus the {m:(k+1)}th term: {m:sum(r=1, k+1)u_r=sum(r=1, k)u_r+u_(k+1)}.</li>
       <li>Replace the sum to {m:k} by its assumed formula. This is the one place the assumption is used.</li>
       <li>Add, and factorise, to reach the formula with {m:n=k+1} in every place where {m:n} appears.</li>
     </ol>
-    <p>Before you start the algebra, write the target. For {m:frac(n(n+1), 2)} with {m:n=k+1} it is {m:frac((k+1)(k+2), 2)}. Then you know what the factorising has to produce, and every {m:n} has changed to {m:k+1}.</p>
+    <p>Before you start the algebra, write the target. For {m:frac(n(n+1), 2)} with {m:n=k+1} it is {m:frac((k+1)(k+2), 2)}. Then you know what the factorising has to produce, and every {m:n} has changed to {m:k+1}. Write {m:S_k} for the sum of the first {m:k} terms, and {m:u_(k+1)} for the next term.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:S_(k+1)=S_k+u_(k+1)}. Use the assumed {m:S_k}, add the {m:(k+1)}th term, and factorise to the target, which is the formula with {m:n=k+1}.</p>
     </div>
@@ -209,7 +209,7 @@
     <div class="worked">
       <h3>Worked example: the sum of the cubes</h3>
       <p>Prove by induction that {m:sum(r=1, n)r^3=frac(n^2(n+1)^2, 4)}.</p>
-      <ol class="steps"><li><b>Basis.</b> {m:n=1}: left side {m:1^3=1}, right side {m:frac(1*4, 4)=1}. True.</li><li><b>Assumption.</b> Assume that {m:sum(r=1, k)r^3=frac(k^2(k+1)^2, 4)}.</li><li><b>Step.</b> {m:sum(r=1, k+1)r^3=frac(k^2(k+1)^2, 4)+(k+1)^3=frac((k+1)^2(k^2+4(k+1)), 4)}. Now {m:k^2+4k+4=(k+2)^2}, so the sum is {m:frac((k+1)^2(k+2)^2, 4)}, which is the formula with {m:n=k+1}.</li><li><b>Conclusion.</b> As before: true for {m:n=1}, and each case gives the next, so true for all positive whole numbers {m:n}.</li></ol>
+      <ol class="steps"><li><b>Basis.</b> {m:n=1}: left side {m:1^3=1}, right side {m:frac(1*4, 4)=1}. True.</li><li><b>Assumption.</b> Assume that {m:sum(r=1, k)r^3=frac(k^2(k+1)^2, 4)}.</li><li><b>Step.</b> {m:sum(r=1, k+1)r^3=frac(k^2(k+1)^2, 4)+(k+1)^3}. Write {m:(k+1)^3} as {m:frac(4(k+1)^3, 4)}. Both parts now have the factor {m:(k+1)^2}. Take it out: {m:frac((k+1)^2(k^2+4(k+1)), 4)}. Now {m:k^2+4k+4=(k+2)^2}, so the sum is {m:frac((k+1)^2(k+2)^2, 4)}, which is the formula with {m:n=k+1}.</li><li><b>Conclusion.</b> {m:P(1)} is true, and {m:P(k)} true makes {m:P(k+1)} true, so {m:P(n)} is true for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -232,7 +232,7 @@
       <div class="solution"><p>{m:55+6^2=55+36=91}. Check: {m:frac(6*7*13, 6)=91}.</p></div>
     </div>
     <div class="q" data-answers="225" data-mode="value">
-      <p class="qtext">Work out {m:frac(n^2(n+1)^2, 4)} when {m:n=5}. Type only the number.</p>
+      <p class="qtext">{m:sum(r=1, n)r^3=frac(n^2(n+1)^2, 4)}. Work out the right side when {m:n=5}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:n=5} into both brackets and the {m:n^2}.</li><li>{m:5^2=25} and {m:6^2=36}.</li></ol>
       <ul class="wrong">
         <li data-if="900">That is {m:25*36}, the numerator of the fraction. Divide it by 4.</li>
@@ -251,14 +251,14 @@
       <div class="solution"><p>The extra term is {m:r^2} with {m:r=k+1}, which is {m:(k+1)^2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">In the step for {m:sum(r=1, n)r=frac(n(n+1), 2)}, which expression must the working finish with?</p>
+      <p class="qtext">In the step for {m:sum(r=1, n)(4r-1)=n(2n+1)}, which expression must the working finish with?</p>
       <ul class="options">
-        <li data-correct>It is {m:frac((k+1)(k+2), 2)}</li>
-        <li data-why="That is the assumed formula, for n = k. The step has to reach the formula for n = k + 1.">It is {m:frac(k(k+1), 2)}</li>
-        <li data-why="That changes only the second n. Every n becomes k + 1, so the first bracket is k + 1 as well.">It is {m:frac(k(k+2), 2)}</li>
+        <li data-correct>It is {m:(k+1)(2k+3)}</li>
+        <li data-why="That is the assumed formula, for n = k. The step has to reach the formula for n = k + 1.">It is {m:k(2k+1)}</li>
+        <li data-why="That changes only the first n. The n inside the bracket changes as well: 2(k + 1) + 1 is 2k + 3.">It is {m:(k+1)(2k+1)}</li>
       </ul>
-      <ol class="ladder"><li>Put {m:n=k+1} into {m:frac(n(n+1), 2)}.</li><li>Both {m:n} letters change.</li></ol>
-      <div class="solution"><p>{m:frac((k+1)((k+1)+1), 2)=frac((k+1)(k+2), 2)}.</p></div>
+      <ol class="ladder"><li>Put {m:n=k+1} into {m:n(2n+1)}.</li><li>Both {m:n} letters change.</li></ol>
+      <div class="solution"><p>{m:(k+1)(2(k+1)+1)=(k+1)(2k+3)}.</p></div>
     </div>
     <div class="q" data-answers="20" data-mode="value">
       <p class="qtext">In a proof of {m:sum(r=1, n)r(r+1)=frac(n(n+1)(n+2), 3)}, the next term is {m:(k+1)(k+2)}. Work out it when {m:k=3}. Type only the number.</p>
@@ -269,13 +269,13 @@
       </ul>
       <div class="solution"><p>{m:(3+1)(3+2)=4*5=20}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:frac(k(k+1), 2)+(k+1)=frac((k+1)(k+c), 2)}. Find {m:c}. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:(k+1)} with a denominator of 2: {m:frac(2(k+1), 2)}.</li><li>Add the numerators and take out {m:(k+1)}.</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:frac(k(k+3), 2)+(k+2)=frac((k+1)(k+c), 2)}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:(k+2)} with a denominator of 2: {m:frac(2(k+2), 2)}.</li><li>Add the numerators, multiply out, and factorise.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That treats the extra {m:(k+1)} as {m:frac(k+1, 2)}. It is the whole {m:(k+1)}, which is {m:frac(2(k+1), 2)}, so the numerator has {m:2(k+1)}.</li>
+        <li data-if="5">That is the 5 in {m:k^2+5k+4}. Factorise it: {m:k^2+5k+4=(k+1)(k+4)}, so the second bracket has {m:+4}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(k(k+1)+2(k+1), 2)=frac((k+1)(k+2), 2)}, so {m:c=2}.</p></div>
+      <div class="solution"><p>{m:frac(k(k+3)+2(k+2), 2)=frac(k^2+5k+4, 2)=frac((k+1)(k+4), 2)}, so {m:c=4}.</p></div>
     </div>
     <div class="q" data-answers="126" data-mode="value">
       <p class="qtext">In a proof of {m:sum(r=1, n)2^r=2^(n+1)-2}, take {m:k=5}. The assumption gives the sum of the first 5 terms as 62. Work out the sum of the first 6 terms by adding the next term. Type only the number.</p>
@@ -314,7 +314,7 @@
     <div class="worked">
       <h3>Worked example: a sum of fractions</h3>
       <p>Prove by induction that {m:sum(r=1, n)frac(1, r(r+1))=frac(n, n+1)}.</p>
-      <ol class="steps"><li><b>Basis.</b> {m:n=1}: left side {m:frac(1, 1*2)=frac(1, 2)}, right side {m:frac(1, 2)}. True.</li><li><b>Assumption.</b> Assume that {m:sum(r=1, k)frac(1, r(r+1))=frac(k, k+1)}.</li><li><b>Step.</b> The next term is {m:frac(1, (k+1)(k+2))}. So the sum is {m:frac(k, k+1)+frac(1, (k+1)(k+2))=frac(k(k+2)+1, (k+1)(k+2))=frac(k^2+2k+1, (k+1)(k+2))=frac((k+1)^2, (k+1)(k+2))=frac(k+1, k+2)}. The target is {m:frac(k+1, (k+1)+1)=frac(k+1, k+2)}.</li><li><b>Conclusion.</b> True for {m:n=1}, and each case gives the next, so true for all positive whole numbers {m:n}, by induction.</li></ol>
+      <ol class="steps"><li><b>Basis.</b> {m:n=1}: left side {m:frac(1, 1*2)=frac(1, 2)}, right side {m:frac(1, 2)}. True.</li><li><b>Assumption.</b> Assume that {m:sum(r=1, k)frac(1, r(r+1))=frac(k, k+1)}.</li><li><b>Step.</b> The next term is {m:frac(1, (k+1)(k+2))}. The sum is {m:frac(k, k+1)+frac(1, (k+1)(k+2))}. To add fractions, the denominators must match. Multiply the numerator and denominator of the first fraction by {m:(k+2)}: {m:frac(k, k+1)=frac(k(k+2), (k+1)(k+2))}. Now add the numerators: {m:frac(k(k+2)+1, (k+1)(k+2))=frac(k^2+2k+1, (k+1)(k+2))=frac((k+1)^2, (k+1)(k+2))}. Divide the numerator and denominator by {m:(k+1)}: {m:frac(k+1, k+2)}. The target is {m:frac(k+1, (k+1)+1)=frac(k+1, k+2)}.</li><li><b>Conclusion.</b> True for {m:n=1}, and each case gives the next, so true for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -354,64 +354,64 @@
       </ul>
       <div class="solution"><p>{m:frac(6, 12)+frac(2, 12)+frac(1, 12)=frac(9, 12)=frac(3, 4)}. The formula {m:frac(n, n+1)} gives {m:frac(3, 4)}.</p></div>
     </div>
-    <div class="q" data-answers="3/4" data-mode="value">
-      <p class="qtext">In the step with {m:k=2}, you add {m:frac(2, 3)+frac(1, 12)}. Work out the total as a fraction. Type it as a fraction, such as 5/8.</p>
-      <ol class="ladder"><li>Use a common denominator of 12.</li><li>{m:frac(2, 3)=frac(8, 12)}.</li></ol>
+    <div class="q" data-answers="4/5" data-mode="value">
+      <p class="qtext">In the step with {m:k=3}, you add {m:frac(3, 4)+frac(1, 20)}. Work out the total as a fraction. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>Use a common denominator of 20.</li><li>{m:frac(3, 4)=frac(15, 20)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/5">That is {m:frac(2+1, 3+12)}, adding the numerators and the denominators. Use a common denominator, and add the numerators only.</li>
+        <li data-if="1/6">That is {m:frac(3+1, 4+20)}, adding the numerators and the denominators. Use a common denominator, and add the numerators only.</li>
       </ul>
-      <div class="solution"><p>{m:frac(8, 12)+frac(1, 12)=frac(9, 12)=frac(3, 4)}. This is {m:frac(k+1, k+2)=frac(3, 4)}.</p></div>
+      <div class="solution"><p>{m:frac(15, 20)+frac(1, 20)=frac(16, 20)=frac(4, 5)}. This is {m:frac(k+1, k+2)=frac(4, 5)}.</p></div>
     </div>
-    <div class="q" data-answers="40" data-mode="value">
-      <p class="qtext">{m:sum(r=1, n)3^(r-1)=frac(3^n-1, 2)}. Work out the right side when {m:n=4}. Type only the number.</p>
-      <ol class="ladder"><li>{m:3^4=81}.</li><li>Take away 1 first, then divide by 2.</li></ol>
+    <div class="q" data-answers="121" data-mode="value">
+      <p class="qtext">{m:sum(r=1, n)3^(r-1)=frac(3^n-1, 2)}. Work out the right side when {m:n=5}. Type only the number.</p>
+      <ol class="ladder"><li>{m:3^5=243}.</li><li>Take away 1 first, then divide by 2.</li></ol>
       <ul class="wrong">
-        <li data-if="40.5">That is {m:frac(81, 2)}. The 1 is taken away from {m:3^4} before dividing: {m:frac(81-1, 2)}.</li>
-        <li data-if="39.5">That takes the 1 away after dividing. The bracket in the numerator is {m:3^n-1}, all divided by 2.</li>
+        <li data-if="121.5">That is {m:frac(243, 2)}. The 1 is taken away from {m:3^5} before dividing: {m:frac(243-1, 2)}.</li>
+        <li data-if="120.5">That takes the 1 away after dividing. The bracket in the numerator is {m:3^n-1}, all divided by 2.</li>
       </ul>
-      <div class="solution"><p>{m:frac(81-1, 2)=40}. Check: {m:1+3+9+27=40}.</p></div>
+      <div class="solution"><p>{m:frac(243-1, 2)=121}. Check: {m:1+3+9+27+81=121}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is equal to {m:frac(3^k-1, 2)+3^k}?</p>
+      <p class="qtext">Which is equal to {m:frac(5^k-1, 4)+5^k}?</p>
       <ul class="options">
-        <li data-correct>It is {m:frac(3*3^k-1, 2)}</li>
-        <li data-why="That adds only half of the extra 3 to the power k. Writing it over 2 gives 2 times 3 to the power k, over 2, and the numerator becomes 3 times 3 to the power k, minus 1.">It is {m:frac(2*3^k-1, 2)}</li>
-        <li data-why="That multiplies the two powers of 3, which adds the powers. The step is an addition: 3 to the power k is added, not multiplied.">It is {m:frac(3^(2k)-1, 2)}</li>
+        <li data-correct>It is {m:frac(5*5^k-1, 4)}</li>
+        <li data-why="That drops the 5 to the power k that is already in the first fraction. Writing the second term over 4 gives 4 times 5 to the power k, over 4, and the numerator is 5 to the power k, minus 1, plus 4 times 5 to the power k.">It is {m:frac(4*5^k-1, 4)}</li>
+        <li data-why="That multiplies the two powers of 5, which adds the powers. The step is an addition: 5 to the power k is added, not multiplied.">It is {m:frac(5^(2k)-1, 4)}</li>
       </ul>
-      <ol class="ladder"><li>Write {m:3^k} as {m:frac(2*3^k, 2)}.</li><li>Add the numerators: {m:3^k-1+2*3^k}.</li></ol>
-      <div class="solution"><p>{m:frac(3^k-1, 2)+frac(2*3^k, 2)=frac(3*3^k-1, 2)=frac(3^(k+1)-1, 2)}.</p></div>
+      <ol class="ladder"><li>Write {m:5^k} as {m:frac(4*5^k, 4)}.</li><li>Add the numerators: {m:5^k-1+4*5^k}.</li></ol>
+      <div class="solution"><p>{m:frac(5^k-1, 4)+frac(4*5^k, 4)=frac(5*5^k-1, 4)=frac(5^(k+1)-1, 4)}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:(k-1)+(k+1)=c*k}. Find {m:c}. Type only the number.</p>
-      <ol class="ladder"><li>Remove the brackets: {m:k-1+k+1}.</li><li>The {m:-1} and {m:+1} cancel. What do the two {m:k} terms make?</li></ol>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">{m:(2k-1)+(k+1)=c*k}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Remove the brackets: {m:2k-1+k+1}.</li><li>The {m:-1} and {m:+1} cancel. What do the two {m:k} terms make?</li></ol>
       <ul class="wrong">
-        <li data-if="1">That has counted only one {m:k}. There are two: {m:k+k=2k}.</li>
-        <li data-if="0">The {m:-1} and {m:+1} cancel, but the two {m:k} terms add up. They do not cancel.</li>
+        <li data-if="2">That is the 2 from {m:2k} only. There is another {m:k} in the second bracket: {m:2k+k=3k}.</li>
+        <li data-if="1">That is the 1 from the single {m:k}. The brackets give {m:2k} and {m:k}, and these add up.</li>
       </ul>
-      <div class="solution"><p>{m:(k-1)+(k+1)=k+k-1+1=2k}, so {m:c=2}.</p></div>
+      <div class="solution"><p>{m:(2k-1)+(k+1)=2k+k-1+1=3k}, so {m:c=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is equal to {m:2^(k+1)*2k}?</p>
+      <p class="qtext">Which is equal to {m:3^(k+1)*3k}?</p>
       <ul class="options">
-        <li data-correct>It is {m:k*2^(k+2)}</li>
-        <li data-why="Multiplying by 2 raises the power by one. The 2 in 2k is a second factor of 2, so the power goes from k + 1 to k + 2.">It is {m:k*2^(k+1)}</li>
-        <li data-why="Powers are added only when two powers are multiplied. Here only one extra factor of 2 is multiplied.">It is {m:k*2^(2k+2)}</li>
+        <li data-correct>It is {m:k*3^(k+2)}</li>
+        <li data-why="Multiplying by 3 raises the power by one. The 3 in 3k is a second factor of 3, so the power goes from k + 1 to k + 2.">It is {m:k*3^(k+1)}</li>
+        <li data-why="Powers are added only when two powers are multiplied. Here only one extra factor of 3 is multiplied.">It is {m:k*3^(2k+2)}</li>
       </ul>
-      <ol class="ladder"><li>{m:2^(k+1)*2=2^(k+2)}.</li><li>What is left is the {m:k}.</li></ol>
-      <div class="solution"><p>{m:2^(k+1)*2*k=2^(k+2)*k=k*2^(k+2)}.</p></div>
+      <ol class="ladder"><li>{m:3^(k+1)*3=3^(k+2)}.</li><li>What is left is the {m:k}.</li></ol>
+      <div class="solution"><p>{m:3^(k+1)*3*k=3^(k+2)*k=k*3^(k+2)}.</p></div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap narrow">
     <h2>4. Proving divisibility</h2>
-    <p>A divisibility statement says that an expression in {m:n} is a multiple of a number for every positive whole number {m:n}: for example, {m:7^n-1} is a multiple of 6. Call the expression {m:f(n)}.</p>
+    <p>A divisibility statement says that an expression in {m:n} is a multiple of a number for every positive whole number {m:n}: for example, {m:7^n-1} is a multiple of 6. In this lesson, call the expression {m:f(n)}.</p>
     <p>The basis puts {m:n=1} into {m:f(n)} and checks that the value is a multiple. The assumption is that {m:f(k)} is a multiple of the number. The step looks at {m:f(k+1)}, and writes it using {m:f(k)}. There are two ways.</p>
     <ul class="tick">
       <li><b>Subtract.</b> Work out {m:f(k+1)-f(k)} and show that it is a multiple. Then {m:f(k+1)} is {m:f(k)} plus a multiple, so it is a multiple.</li>
       <li><b>Rewrite.</b> Write {m:f(k+1)} as {m:a*f(k)} plus a multiple, for a whole number {m:a}. Then {m:f(k+1)} is a multiple, because {m:a*f(k)} is a multiple by the assumption.</li>
     </ul>
-    <p>The conclusion should say &ldquo;{m:f(n)} is divisible by&rdquo; the number, for all positive whole numbers {m:n}. Another way to write the assumption is {m:f(k)=6m} for a whole number {m:m}.</p>
+    <p>The conclusion should say &ldquo;{m:f(n)} is divisible by&rdquo; the number, for all positive whole numbers {m:n}. Another way to write the assumption is to say that {m:f(k)} is the number times a whole number {m:m}. For the first example below it is {m:7^k-1=6m}.</p>
     <div class="key">
       <p><b>Key idea:</b> write {m:f(k+1)} as a multiple of {m:f(k)} plus a multiple of the number, or as {m:f(k)} plus a multiple of the number. Say why each part is a multiple, and then give the conclusion.</p>
     </div>
@@ -444,23 +444,23 @@
       </ul>
       <div class="solution"><p>{m:f(2)=49-1=48} and {m:48/6=8}.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">{m:7^(k+1)-7^k=m*7^k}. Find {m:m}. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:7^(k+1)} as {m:7*7^k}.</li><li>Take out {m:7^k}.</li></ol>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:9^(k+1)-9^k=c*9^k}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:9^(k+1)} as {m:9*9^k}.</li><li>Take out {m:9^k}.</li></ol>
       <ul class="wrong">
-        <li data-if="7">That is the 7 from {m:7^(k+1)} only. The second term, {m:-7^k}, takes away one {m:7^k}: {m:7-1}.</li>
-        <li data-if="1">That treats the two powers as the same. They are not: {m:7^(k+1)} is {m:7*7^k}, which is 7 copies of {m:7^k}, so taking one copy away leaves 6.</li>
+        <li data-if="9">That is the 9 from {m:9^(k+1)} only. The second term, {m:-9^k}, takes away one {m:9^k}: {m:9-1}.</li>
+        <li data-if="1">That treats the two powers as the same. They are not: {m:9^(k+1)} is {m:9*9^k}, which is 9 copies of {m:9^k}, so taking one copy away leaves 8.</li>
       </ul>
-      <div class="solution"><p>{m:7^(k+1)-7^k=7*7^k-1*7^k=6*7^k}, so {m:m=6}.</p></div>
+      <div class="solution"><p>{m:9^(k+1)-9^k=9*9^k-1*9^k=8*9^k}, so {m:c=8}.</p></div>
     </div>
-    <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">{m:5^(k+1)+3=5(5^k+3)-c}. Find {m:c}. Type only the number.</p>
-      <ol class="ladder"><li>Multiply out: {m:5(5^k+3)=5^(k+1)+15}.</li><li>To get from {m:+15} to {m:+3}, take away what?</li></ol>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">{m:6^(k+1)+4=6(6^k+4)-c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Multiply out: {m:6(6^k+4)=6^(k+1)+24}.</li><li>To get from {m:+24} to {m:+4}, take away what?</li></ol>
       <ul class="wrong">
-        <li data-if="15">That is the {m:5*3} from multiplying out. The target ends in {m:+3}, so you take away {m:15-3}.</li>
-        <li data-if="3">That is the 3 in the expression. Multiplying out gives {m:+15}, so {m:15-3} must be taken away.</li>
+        <li data-if="24">That is the {m:6*4} from multiplying out. The target ends in {m:+4}, so you take away {m:24-4}.</li>
+        <li data-if="4">That is the 4 in the expression. Multiplying out gives {m:+24}, so {m:24-4} must be taken away.</li>
       </ul>
-      <div class="solution"><p>{m:5(5^k+3)=5^(k+1)+15}, so {m:5^(k+1)+3=5(5^k+3)-15+3=5(5^k+3)-12}, and {m:c=12}.</p></div>
+      <div class="solution"><p>{m:6(6^k+4)=6^(k+1)+24}, so {m:6^(k+1)+4=6(6^k+4)-24+4=6(6^k+4)-20}, and {m:c=20}.</p></div>
     </div>
     <div class="q" data-answers="91" data-mode="value">
       <p class="qtext">{m:9^n-1} is divisible by 8. Work out {m:frac(9^3-1, 8)}. Type only the number.</p>
@@ -513,8 +513,8 @@
   <div class="wrap narrow">
     <h2>5. Proving a formula for a power of a matrix</h2>
     <p>A power of a square matrix is repeated multiplication: {m:M^3=M*M*M}. A question gives a formula for {m:M^n} with {m:n} in the entries, and asks you to prove it. Call the statement {m:P(n)}.</p>
-    <p>The basis is {m:n=1}: the formula must give {m:M} itself. Do not stop at {m:n=2}, which is not the starting case. The assumption is that {m:M^k} equals the formula for {m:n=k}. The step is {m:M^(k+1)=M^k*M}, which is the assumed matrix times {m:M}. Multiply the two matrices, and compare each entry with the formula for {m:n=k+1}.</p>
-    <p>You can also write {m:M^(k+1)=M*M^k}. Either order is correct, but be consistent, because matrix multiplication does not commute in general. Write the whole product out, and state that its entries match the formula with {m:n=k+1}.</p>
+    <p>The basis is {m:n=1}: the formula must give {m:M} itself. Do not use {m:n=2} for the basis. Working out {m:M^2} is a useful check, but the starting case is {m:n=1}. The assumption is that {m:M^k} equals the formula for {m:n=k}. The step is {m:M^(k+1)=M^k*M}, which is the assumed matrix times {m:M}. Multiply the two matrices, and compare each entry with the formula for {m:n=k+1}.</p>
+    <p>You can also write {m:M^(k+1)=M*M^k}. Either order gives the same matrix, because both are {m:k+1} copies of {m:M} multiplied together. Choose one order and keep to it. Write the whole product out, and state that its entries match the formula with {m:n=k+1}.</p>
     <div class="key">
       <p><b>Key idea:</b> basis {m:M^1=M}. Step: {m:M^(k+1)=M^k*M}, using the assumed matrix, multiplied out and compared with the formula for {m:n=k+1}.</p>
     </div>
@@ -550,30 +550,30 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: proving a formula for a power of a matrix</h2>
-    <div class="q" data-answers="7, -12 | 3, -5" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:M=mat(3, -4; 1, -1)} and {m:M^n=mat(1+2n, -4n; n, 1-2n)}. Use the formula to write {m:M^3}.</p>
-      <ol class="ladder"><li>Put {m:n=3} into each entry.</li><li>The top left entry is {m:1+2*3}.</li></ol>
+    <div class="q" data-answers="4, 3 | -3, -2" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:M=mat(2, 1; -1, 0)} and {m:M^n=mat(1+n, n; -n, 1-n)}. Use the formula to write {m:M^3}.</p>
+      <ol class="ladder"><li>Put {m:n=3} into each entry.</li><li>The top left entry is {m:1+3}.</li></ol>
       <ul class="wrong">
-        <li data-if="5, -8 | 2, -3">That is {m:M^2}, from {m:n=2}. The question asks for {m:M^3}, so put {m:n=3} in each entry.</li>
-        <li data-if="27, -64 | 1, -1">That cubes each entry of {m:M}. A power of a matrix is repeated multiplication, not a power of each entry.</li>
+        <li data-if="3, 2 | -2, -1">That is {m:M^2}, from {m:n=2}. The question asks for {m:M^3}, so put {m:n=3} in each entry.</li>
+        <li data-if="8, 1 | -1, 0">That cubes each entry of {m:M}. A power of a matrix is repeated multiplication, not a power of each entry.</li>
       </ul>
-      <div class="solution"><p>{m:M^3=mat(1+6, -12; 3, 1-6)=mat(7, -12; 3, -5)}.</p></div>
+      <div class="solution"><p>{m:M^3=mat(1+3, 3; -3, 1-3)=mat(4, 3; -3, -2)}.</p></div>
     </div>
-    <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">Work out the top right entry of {m:mat(1, k; 0, 1)*mat(1, 1; 0, 1)} when {m:k=6}. Type only the number.</p>
-      <ol class="ladder"><li>The top right entry is row 1 times column 2.</li><li>Row 1 is {m:1, k} and column 2 is {m:1, 1}.</li></ol>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">Work out the top right entry of {m:mat(1, 3k; 0, 1)*mat(1, 3; 0, 1)} when {m:k=6}. Type only the number.</p>
+      <ol class="ladder"><li>The top right entry is row 1 times column 2.</li><li>Row 1 is {m:1, 3k} and column 2 is {m:3, 1}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is {m:k}. The entry is {m:1*1+k*1}, so add the first product too.</li>
+        <li data-if="18">That is {m:3k}. The entry is {m:1*3+3k*1}, so add the first product too.</li>
       </ul>
-      <div class="solution"><p>{m:1*1+6*1=7}.</p></div>
+      <div class="solution"><p>{m:1*3+18*1=21}.</p></div>
     </div>
-    <div class="q" data-answers="16" data-mode="value">
-      <p class="qtext">Work out the bottom left entry of {m:mat(1, 0; 2k, 1)*mat(1, 0; 2, 1)} when {m:k=7}. Type only the number.</p>
-      <ol class="ladder"><li>The bottom left entry is row 2 times column 1.</li><li>Row 2 is {m:2k, 1} and column 1 is {m:1, 2}.</li></ol>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">Work out the bottom left entry of {m:mat(1, 0; 5k, 1)*mat(1, 0; 5, 1)} when {m:k=7}. Type only the number.</p>
+      <ol class="ladder"><li>The bottom left entry is row 2 times column 1.</li><li>Row 2 is {m:5k, 1} and column 1 is {m:1, 5}.</li></ol>
       <ul class="wrong">
-        <li data-if="14">That is {m:2k}. The entry is {m:2k*1+1*2}, so add the second product.</li>
+        <li data-if="35">That is {m:5k}. The entry is {m:5k*1+1*5}, so add the second product.</li>
       </ul>
-      <div class="solution"><p>{m:14*1+1*2=16}.</p></div>
+      <div class="solution"><p>{m:35*1+1*5=40}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">In the step of a proof about {m:M^n}, which is the correct way to write {m:M^(k+1)}?</p>
@@ -586,14 +586,14 @@
       <div class="solution"><p>{m:M^(k+1)=M^k*M}, and {m:M*M^k} is the same matrix.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:M=mat(1, 1; 0, 1)} and the formula is {m:M^n=mat(1, n; 0, 1)}. What does the basis step show?</p>
+      <p class="qtext">{m:M=mat(1, 2; 0, 1)} and the formula is {m:M^n=mat(1, 2n; 0, 1)}. What does the basis step show?</p>
       <ul class="options">
         <li data-correct>That the formula with {m:n=1} gives {m:M} itself</li>
-        <li data-why="That is a good check, but it is not the starting case. The basis is n = 1, and the step takes care of n = 2.">That {m:M^2=mat(1, 2; 0, 1)}</li>
+        <li data-why="That is a good check, but it is not the starting case. The basis is n = 1, and the step takes care of n = 2.">That {m:M^2=mat(1, 4; 0, 1)}</li>
         <li data-why="That is the step, not the basis.">That {m:M^k*M} equals the formula with {m:n=k+1}</li>
       </ul>
       <ol class="ladder"><li>The basis is the smallest value of {m:n}.</li><li>What is {m:M^1}?</li></ol>
-      <div class="solution"><p>With {m:n=1} the formula gives {m:mat(1, 1; 0, 1)}, which is {m:M}.</p></div>
+      <div class="solution"><p>With {m:n=1} the formula gives {m:mat(1, 2; 0, 1)}, which is {m:M}.</p></div>
     </div>
     <div class="q" data-answers="81" data-mode="value">
       <p class="qtext">{m:M=mat(2, 0; 0, 3)} and {m:M^n=mat(2^n, 0; 0, 3^n)}. Work out the bottom right entry of {m:M^4}. Type only the number.</p>
@@ -604,30 +604,30 @@
       </ul>
       <div class="solution"><p>{m:3^4=81}. Check: {m:M^2=mat(4, 0; 0, 9)}, and squaring again gives {m:mat(16, 0; 0, 81)}.</p></div>
     </div>
-    <div class="q" data-answers="-19" data-mode="value">
-      <p class="qtext">{m:M^n=mat(1+2n, -4n; n, 1-2n)}. Work out the bottom right entry of {m:M^10}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:n=10} into {m:1-2n}.</li><li>{m:2*10=20}.</li></ol>
+    <div class="q" data-answers="-23" data-mode="value">
+      <p class="qtext">{m:M^n=mat(1+2n, -n; 4n, 1-2n)}. Work out the bottom right entry of {m:M^12}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=12} into {m:1-2n}.</li><li>{m:2*12=24}.</li></ol>
       <ul class="wrong">
-        <li data-if="19">That has lost the sign. {m:1-20} is negative.</li>
-        <li data-if="21">That is {m:1+2*10}, the top left entry. The bottom right is {m:1-2n}.</li>
+        <li data-if="23">That has lost the sign. {m:1-24} is negative.</li>
+        <li data-if="25">That is {m:1+2*12}, the top left entry. The bottom right is {m:1-2n}.</li>
       </ul>
-      <div class="solution"><p>{m:1-2*10=-19}.</p></div>
+      <div class="solution"><p>{m:1-2*12=-23}.</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">{m:M=mat(3, -4; 1, -1)}. Work out the top left entry of {m:M^2=M*M}. Type only the number.</p>
-      <ol class="ladder"><li>The top left entry is row 1 times column 1.</li><li>Row 1 is {m:3, -4} and column 1 is {m:3, 1}.</li></ol>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">{m:M=mat(2, 3; 1, -1)}. Work out the top left entry of {m:M^2=M*M}. Type only the number.</p>
+      <ol class="ladder"><li>The top left entry is row 1 times column 1.</li><li>Row 1 is {m:2, 3} and column 1 is {m:2, 1}.</li></ol>
       <ul class="wrong">
-        <li data-if="9">That is {m:3^2}, squaring the entry. The entry is {m:3*3+(-4)*1}.</li>
-        <li data-if="13">That has the sign of the second product wrong. {m:(-4)*1=-4}, so {m:9-4}.</li>
+        <li data-if="4">That is {m:2^2}, squaring the entry. The entry is {m:2*2+3*1}.</li>
+        <li data-if="3">That is the top right entry, row 1 times column 2: {m:2*3+3*(-1)=3}. The top left entry uses column 1.</li>
       </ul>
-      <div class="solution"><p>{m:3*3+(-4)*1=9-4=5}.</p></div>
+      <div class="solution"><p>{m:2*2+3*1=4+3=7}.</p></div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap narrow">
     <h2>6. Proving a formula for the nth term of a sequence</h2>
-    <p>A sequence can be defined by a rule that builds each term from the one before, such as {m:u_(n+1)=2u_n+1} with {m:u_1=1}. A question may give a formula for {m:u_n} and ask you to prove it. This is part of the OCR MEI course, and other boards use the same idea in later topics.</p>
+    <p>A sequence can be defined by a rule that builds each term from the one before, such as {m:u_(n+1)=2u_n+1} with {m:u_1=1}. A question may give a formula for {m:u_n} and ask you to prove it. The same idea ends the proofs in Recurrence relations.</p>
     <p>The basis checks {m:u_1} against the formula. The assumption is that {m:u_k} equals the formula. The step starts from the <em>rule</em>, not from the formula: write {m:u_(k+1)} using the rule, replace {m:u_k} by the assumed formula, and simplify to the formula with {m:n=k+1}. Do not begin by writing the formula for {m:u_(k+1)}, because that is the result you have to reach.</p>
     <div class="key">
       <p><b>Key idea:</b> in the step, write {m:u_(k+1)} with the rule, replace {m:u_k} by the assumed formula, and simplify to the target for {m:n=k+1}.</p>
@@ -662,24 +662,24 @@
       </ul>
       <div class="solution"><p>{m:u_2=3}, {m:u_3=7}, {m:u_4=15}, {m:u_5=31}, {m:u_6=2*31+1=63}. Check: {m:2^6-1=63}.</p></div>
     </div>
-    <div class="q" data-answers="31" data-mode="value">
-      <p class="qtext">For {m:u_(n+1)=2u_n+1}, you are given that {m:u_4=15}. Use the rule to work out {m:u_5}. Type only the number.</p>
-      <ol class="ladder"><li>The rule is {m:u_(n+1)=2u_n+1}, with {m:n=4}.</li><li>{m:2*15}.</li></ol>
+    <div class="q" data-answers="485" data-mode="value">
+      <p class="qtext">For {m:u_(n+1)=3u_n+2}, you are given that {m:u_5=161}. Use the rule to work out {m:u_6}. Type only the number.</p>
+      <ol class="ladder"><li>The rule is {m:u_(n+1)=3u_n+2}, with {m:n=5}.</li><li>{m:3*161}.</li></ol>
       <ul class="wrong">
-        <li data-if="30">That is {m:2*15}. The rule also adds 1.</li>
-        <li data-if="16">That adds 1 to {m:u_4} and forgets to double it. The rule is: double {m:u_4}, then add 1.</li>
+        <li data-if="483">That is {m:3*161}. The rule also adds 2.</li>
+        <li data-if="163">That adds 2 to {m:u_5} and forgets to multiply by 3. The rule is: multiply {m:u_5} by 3, then add 2.</li>
       </ul>
-      <div class="solution"><p>{m:u_5=2*15+1=31}.</p></div>
+      <div class="solution"><p>{m:u_6=3*161+2=483+2=485}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">To prove {m:u_n=2^n-1} for {m:u_(n+1)=2u_n+1}, which is the correct start to the step?</p>
+      <p class="qtext">To prove {m:u_n=5^n-1} for {m:u_(n+1)=5u_n+4}, which is the correct start to the step?</p>
       <ul class="options">
-        <li data-correct>Write {m:u_(k+1)=2u_k+1}, and replace {m:u_k} by {m:2^k-1}</li>
-        <li data-why="That is the result you have to prove for k + 1. Start from the rule and use the assumption for u_k.">Write {m:u_(k+1)=2^(k+1)-1}, because that is the formula</li>
-        <li data-why="The rule doubles u_k, as well as adding 1. The step must use the rule exactly as given.">Write {m:u_(k+1)=u_k+1}, and replace {m:u_k} by {m:2^k-1}</li>
+        <li data-correct>Write {m:u_(k+1)=5u_k+4}, and replace {m:u_k} by {m:5^k-1}</li>
+        <li data-why="That is the result you have to prove for k + 1. Start from the rule and use the assumption for u_k.">Write {m:u_(k+1)=5^(k+1)-1}, because that is the formula</li>
+        <li data-why="The rule multiplies u_k by 5, as well as adding 4. The step must use the rule exactly as given.">Write {m:u_(k+1)=u_k+4}, and replace {m:u_k} by {m:5^k-1}</li>
       </ul>
       <ol class="ladder"><li>The step starts from the rule that builds the sequence.</li><li>Which line uses the rule and the assumption?</li></ol>
-      <div class="solution"><p>{m:u_(k+1)=2u_k+1=2(2^k-1)+1=2^(k+1)-1}.</p></div>
+      <div class="solution"><p>{m:u_(k+1)=5u_k+4=5(5^k-1)+4=5^(k+1)-1}.</p></div>
     </div>
     <div class="q" data-answers="28" data-mode="value">
       <p class="qtext">{m:u_(n+1)=3u_n-2} and {m:u_1=2}. Work out {m:u_4}. Type only the number.</p>
@@ -698,17 +698,17 @@
       </ul>
       <div class="solution"><p>{m:3(3^(k-1)+1)-2=3^k+3-2=3^k+1}, so {m:c=1}.</p></div>
     </div>
-    <div class="q" data-answers="30" data-mode="value">
-      <p class="qtext">{m:u_(n+1)=u_n+2n} and {m:u_1=0}. Work out {m:u_6}. Type only the number.</p>
-      <ol class="ladder"><li>{m:u_2=u_1+2*1}.</li><li>The terms are 0, 2, 6, 12, 20 and then {m:u_6}.</li></ol>
+    <div class="q" data-answers="86" data-mode="value">
+      <p class="qtext">{m:u_(n+1)=u_n+4n} and {m:u_1=2}. Work out {m:u_7}. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_2=u_1+4*1}.</li><li>The terms are 2, 6, 14, 26, 42, 62 and then {m:u_7}.</li></ol>
       <ul class="wrong">
-        <li data-if="20">That is {m:u_5}. The question asks for {m:u_6}, one more step: add {m:2*5}.</li>
-        <li data-if="42">That is {m:u_7}. One step too many: stop at {m:u_6=u_5+2*5}.</li>
+        <li data-if="62">That is {m:u_6}. The question asks for {m:u_7}, one more step: add {m:4*6}.</li>
+        <li data-if="114">That is {m:u_8}. One step too many: stop at {m:u_7=u_6+4*6}.</li>
       </ul>
-      <div class="solution"><p>{m:0, 2, 6, 12, 20, 30}: {m:u_6=20+2*5=30}. Check: {m:6*5=30}.</p></div>
+      <div class="solution"><p>{m:2, 6, 14, 26, 42, 62, 86}: {m:u_7=62+4*6=86}. Check: the formula {m:u_n=2n^2-2n+2} gives {m:2*49-14+2=86}.</p></div>
     </div>
     <div class="q" data-answers="90" data-mode="value">
-      <p class="qtext">{m:u_n=n(n-1)}. In the step you add {m:k(k-1)+2k}. Work out it when {m:k=9}. Type only the number.</p>
+      <p class="qtext">{m:u_n=n(n-1)}. In the step, {m:u_(k+1)=k(k-1)+2k}. Work out its value when {m:k=9}. Type only the number.</p>
       <ol class="ladder"><li>{m:k(k-1)=9*8}.</li><li>Then add {m:2k=18}.</li></ol>
       <ul class="wrong">
         <li data-if="72">That is {m:9*8}. The step also adds {m:2k=18}.</li>
@@ -743,9 +743,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Write the basis for &ldquo;{m:5^n+3} is divisible by 4&rdquo;, and check the next two cases.</p>
-      <ol class="steps"><li>{m:n=1}: {m:5+3=}<span class="blank" data-answers="8">___</span>, and {m:8/4=}<span class="blank" data-answers="2">___</span>.</li><li>{m:n=2}: {m:25+3=}<span class="blank" data-answers="28">___</span>, and {m:28/4=}<span class="blank" data-answers="7">___</span>.</li><li>{m:n=3}: {m:125+3=}<span class="blank" data-answers="128">___</span>, and {m:128/4=}<span class="blank" data-answers="32">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:5+3=8}, {m:8/4=2}, {m:25+3=28}, {m:28/4=7}, {m:125+3=128}, {m:128/4=32}. These are checks. Only the basis ({m:n=1}) and the step are the proof.</p></details>
+      <p>Write the basis for &ldquo;{m:7^n+5} is divisible by 6&rdquo;, and check the next two cases.</p>
+      <ol class="steps"><li>{m:n=1}: {m:7+5=}<span class="blank" data-answers="12">___</span>, and {m:12/6=}<span class="blank" data-answers="2">___</span>.</li><li>{m:n=2}: {m:49+5=}<span class="blank" data-answers="54">___</span>, and {m:54/6=}<span class="blank" data-answers="9">___</span>.</li><li>{m:n=3}: {m:343+5=}<span class="blank" data-answers="348">___</span>, and {m:348/6=}<span class="blank" data-answers="58">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:7+5=12}, {m:12/6=2}, {m:49+5=54}, {m:54/6=9}, {m:343+5=348}, {m:348/6=58}. These are checks. Only the basis ({m:n=1}) and the step are the proof.</p></details>
     </div>
   </div>
 </section>
@@ -772,13 +772,14 @@
       <ol class="ladder"><li>Is checking cases the same as the step?</li><li>Think of {m:n^2+n+41}.</li></ol>
       <div class="solution"><p>A check of cases is not a proof. The step shows the statement carries on for every {m:n}.</p></div>
     </div>
-    <div class="q" data-answers="40" data-mode="value">
-      <p class="qtext">{m:n^2+n+41} is prime for every whole number {m:n} from 1 to 39. Work out the smallest {m:n} for which it is not prime. Type only the number.</p>
-      <ol class="ladder"><li>Try {m:n=40}: {m:40^2+40+41}.</li><li>{m:40^2=1600}.</li></ol>
+    <div class="q" data-answers="43" data-mode="value">
+      <p class="qtext">{m:n^2+n+41} is prime for every whole number {m:n} from 1 to 39. It is not prime when {m:n=41}, because {m:41^2+41+41=41*c}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>Take out the common factor 41 from all three terms.</li><li>{m:41^2+41+41=41(41+1+1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="41">{m:41^2+41+41=41*43=1763}, which is not prime, but {m:n=40} gives {m:1681=41*41} first.</li>
+        <li data-if="41">That is the 41 that was taken out. The bracket is {m:41+1+1}.</li>
+        <li data-if="42">That has taken 41 out of only two of the three terms. The last 41 gives a third 1 in the bracket: {m:41(41+1+1)}.</li>
       </ul>
-      <div class="solution"><p>{m:40^2+40+41=1600+81=1681=41*41}, which is not prime.</p></div>
+      <div class="solution"><p>{m:41^2+41+41=1681+82=1763=41*43}, so {m:c=43}. The number 1763 has the factor 41, so it is not prime.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">{m:P(n)}: {m:sum(r=1, n)r=frac(n(n+1), 2)+1}. Work out the right side when {m:n=1}. Type only the number.</p>
@@ -818,9 +819,9 @@
     </div>
     <div class="worked">
       <h3>Worked example: an unknown number in a sum</h3>
-      <p>{m:sum(r=1, n)r(r+1)=frac(n(n+1)(n+a), 3)} is true for every positive whole number {m:n}. Find {m:a}.</p>
-      <ol class="steps"><li>Put {m:n=1}. The left side is {m:1*2=2}. The right side is {m:frac(1*2*(1+a), 3)}.</li><li>So {m:frac(2(1+a), 3)=2}, which gives {m:1+a=3} and {m:a=2}.</li></ol>
-      <p>Check with {m:n=2}: the left side is {m:2+6=8}, and {m:frac(2*3*4, 3)=8}.</p>
+      <p>{m:sum(r=1, n)r(3r-1)=n^2(n+a)} is true for every positive whole number {m:n}. Find {m:a}.</p>
+      <ol class="steps"><li>Put {m:n=1}. The left side is {m:1*2=2}. The right side is {m:1^2(1+a)=1+a}.</li><li>So {m:1+a=2}, which gives {m:a=1}.</li></ol>
+      <p>Check with {m:n=2}: the left side is {m:2+10=12}, and {m:2^2*3=12}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the matrix from its power</h3>
@@ -856,31 +857,32 @@
       </ul>
       <div class="solution"><p>{m:1=0*2+c} gives {m:c=1}. Check with {m:n=2}: {m:1+4=5}, and {m:1*4+1=5}.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Work out the smallest positive whole number {m:a} for which {m:5^n+a} is divisible by 4 for every positive whole number {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:n=1}: {m:5+a} must be a multiple of 4.</li><li>Try {m:a=1, 2, 3}.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Work out the smallest positive whole number {m:a} for which {m:11^n+a} is divisible by 10 for every positive whole number {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>Put {m:n=1}: {m:11+a} must be a multiple of 10.</li><li>Which multiple of 10 comes next after 11?</li></ol>
       <ul class="wrong">
-        <li data-if="4">With {m:a=4}, {m:5+4=9}, which is not a multiple of 4.</li>
-        <li data-if="7">{m:a=7} also works, because {m:5+7=12}, but {m:a=3} is smaller: {m:5+3=8}.</li>
+        <li data-if="10">With {m:a=10}, {m:11+10=21}, which is not a multiple of 10.</li>
+        <li data-if="19">{m:a=19} also works, because {m:11+19=30}, but {m:a=9} is smaller: {m:11+9=20}.</li>
       </ul>
-      <div class="solution"><p>{m:5+1=6}, {m:5+2=7} and {m:5+3=8}. So {m:a=3} is the smallest, and {m:5^n+3} is divisible by 4 for every {m:n}, proved in lesson 4.</p></div>
+      <div class="solution"><p>{m:11+1=12}, and so on up to {m:11+8=19}: none of these is a multiple of 10. But {m:11+9=20}, so {m:a=9} is the smallest. Then {m:11^n+9} is divisible by 10 for every {m:n}, which you can prove by induction in the way shown in lesson 4.</p></div>
     </div>
-    <div class="q" data-answers="3, -4 | 1, -1" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:M^n=mat(1+2n, -4n; n, 1-2n)}. Find {m:M}.</p>
-      <ol class="ladder"><li>{m:M} is {m:M^1}. Put {m:n=1} into every entry.</li><li>The top left entry is {m:1+2*1}.</li></ol>
+    <div class="q" data-answers="0, 1 | -1, 2" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">{m:M^n=mat(1-n, n; -n, 1+n)}. Find {m:M}.</p>
+      <ol class="ladder"><li>{m:M} is {m:M^1}. Put {m:n=1} into every entry.</li><li>The top left entry is {m:1-1}.</li></ol>
       <ul class="wrong">
         <li data-if="1, 0 | 0, 1">That is {m:n=0}, which gives the identity matrix. {m:M} is {m:M^1}, so put {m:n=1}.</li>
-        <li data-if="5, -8 | 2, -3">That is {m:n=2}, which is {m:M^2}. {m:M} is {m:M^1}.</li>
+        <li data-if="-1, 2 | -2, 3">That is {m:n=2}, which is {m:M^2}. {m:M} is {m:M^1}.</li>
       </ul>
-      <div class="solution"><p>{m:M=mat(1+2, -4; 1, 1-2)=mat(3, -4; 1, -1)}.</p></div>
+      <div class="solution"><p>{m:M=mat(1-1, 1; -1, 1+1)=mat(0, 1; -1, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">{m:u_n=2^n-1}. {m:u_(n+1)-2u_n} has the same value for every {m:n}. Find it. Type only the number.</p>
-      <ol class="ladder"><li>{m:u_(n+1)=2^(n+1)-1}, and {m:2u_n=2(2^n-1)}.</li><li>Multiply out {m:2(2^n-1)} before subtracting.</li></ol>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">{m:u_n=2^n+3}. {m:u_(n+1)-2u_n} has the same value for every {m:n}. Find it. Type only the number.</p>
+      <ol class="ladder"><li>{m:u_(n+1)=2^(n+1)+3}, and {m:2u_n=2(2^n+3)}.</li><li>Multiply out {m:2(2^n+3)} before subtracting.</li></ol>
       <ul class="wrong">
-        <li data-if="0">That has {m:2u_n=2^(n+1)-1}, with the 1 not doubled. {m:2(2^n-1)=2^(n+1)-2}.</li>
+        <li data-if="0">That has {m:2u_n=2^(n+1)+3}, with the 3 not doubled. {m:2(2^n+3)=2^(n+1)+6}.</li>
+        <li data-if="3">That has the sign the wrong way. {m:u_(n+1)-2u_n} ends with {m:3-6}, which is negative.</li>
       </ul>
-      <div class="solution"><p>{m:u_(n+1)-2u_n=2^(n+1)-1-2^(n+1)+2=1}.</p></div>
+      <div class="solution"><p>{m:u_(n+1)-2u_n=2^(n+1)+3-2^(n+1)-6=-3}.</p></div>
     </div>
     <div class="q" data-answers="21" data-mode="value">
       <p class="qtext">The sum of the first {m:n} terms of a series is {m:S_n=n(n+2)}. Find the 10th term. Type only the number.</p>
@@ -916,14 +918,14 @@
       <div class="solution"><p>The assumption is {m:P(k)} for one {m:k}. The step then shows {m:P(k+1)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> &ldquo;{m:sum(r=1, n)r=frac(n(n+1), 2)+1} is true, because if it is true for {m:n=k} then it is true for {m:n=k+1}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:sum(r=1, n)2r=n(n+1)+5} is true, because if it is true for {m:n=k} then it is true for {m:n=k+1}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>He did not check the basis. For {m:n=1} the left side is 1 and the right side is 2</li>
-        <li data-why="The step is fine: adding k + 1 to the assumed sum gives (k+1)(k+2)/2 plus 1. What is missing is the basis.">His step is wrong, because the sum to {m:k} is not {m:frac(k(k+1), 2)+1}</li>
-        <li data-why="A working step does not prove a statement. Without a true first case, the chain never starts. Here n = 1 gives 1 on one side and 2 on the other.">Nothing: a step that works is enough</li>
+        <li data-correct>He did not check the basis. For {m:n=1} the left side is 2 and the right side is 7</li>
+        <li data-why="The step is fine: adding 2(k + 1) to the assumed sum gives (k+1)(k+2) plus 5. What is missing is the basis.">His step is wrong, because the sum to {m:k} is not {m:k(k+1)+5}</li>
+        <li data-why="A working step does not prove a statement. Without a true first case, the chain never starts. Here n = 1 gives 2 on one side and 7 on the other.">Nothing: a step that works is enough</li>
       </ul>
       <ol class="ladder"><li>Which of the four parts has Ben skipped?</li><li>Check {m:n=1} on both sides.</li></ol>
-      <div class="solution"><p>The basis fails: for {m:n=1}, {m:1} and {m:frac(1*2, 2)+1=2} are not equal.</p></div>
+      <div class="solution"><p>The basis fails: for {m:n=1}, {m:2*1=2} and {m:1*2+5=7} are not equal.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cara says:</b> {m:frac(k(k+1), 2)+(k+1)=frac((k+1)(k+1), 2)}. What went wrong?</p>
@@ -956,21 +958,21 @@
       <div class="solution"><p>{m:M^3=M*M*M}, a product. For {m:M=mat(1, 1; 0, 1)}, {m:M^3=mat(1, 3; 0, 1)}, but {m:M^2+M=mat(2, 3; 0, 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Faye says:</b> {m:sum(r=1, k+1)r^2=frac(k(k+1)(2k+1), 6)+k^2}. What went wrong?</p>
+      <p class="qtext"><b>Faye says:</b> {m:sum(r=1, k+1)r^3=frac(k^2(k+1)^2, 4)+k^3}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The next term is {m:(k+1)^2}, not {m:k^2}</li>
-        <li data-why="The term k squared is already in the sum to k. For k = 2: 5 + 4 = 9, but the sum to 3 is 14.">Nothing: the new term is {m:k^2}</li>
-        <li data-why="The terms are squares, so the extra term is (k+1) squared, not k + 1.">She should have added {m:(k+1)}</li>
+        <li data-correct>The next term is {m:(k+1)^3}, not {m:k^3}</li>
+        <li data-why="The term k cubed is already in the sum to k. For k = 2: 9 + 8 = 17, but the sum to 3 terms is 36.">Nothing: the new term is {m:k^3}</li>
+        <li data-why="The terms are cubes, so the extra term is (k+1) cubed, not k + 1.">She should have added {m:(k+1)}</li>
       </ul>
       <ol class="ladder"><li>Which term is new when {m:k} terms become {m:k+1} terms?</li><li>Test with {m:k=2}.</li></ol>
-      <div class="solution"><p>The new term is the one for {m:r=k+1}, which is {m:(k+1)^2}. For {m:k=2}: {m:5+3^2=14}.</p></div>
+      <div class="solution"><p>The new term is the one for {m:r=k+1}, which is {m:(k+1)^3}. For {m:k=2}: {m:9+3^3=36}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Gus says:</b> &ldquo;I checked the formula for {m:n=1, 2, 3, 4} and 5 and it works every time, so it is proved.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Gus says:</b> &ldquo;I checked the formula for {m:n=1} to 6 and it works every time, so it is proved.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>Checking cases is not a proof. The step must be shown for every {m:k}</li>
-        <li data-why="Five checks is not enough: n squared plus n plus 41 is prime for 39 values and then fails at n = 40.">Nothing: five checks is enough</li>
-        <li data-why="No number of cases is enough. Only the step proves it for all n.">He should have checked six cases</li>
+        <li data-why="Six checks is not enough: n squared plus n plus 41 is prime for 39 values and then fails at n = 40.">Nothing: six checks is enough</li>
+        <li data-why="No number of cases is enough. Only the step proves it for all n.">He should have checked seven cases</li>
       </ul>
       <ol class="ladder"><li>Does checking cases cover every {m:n}?</li><li>What does the step do?</li></ol>
       <div class="solution"><p>The step proves that each case makes the next one true, for every {m:k}. Cases only check particular values.</p></div>
@@ -1119,60 +1121,60 @@
       <ol class="ladder"><li>Check {m:f(1)=4+6-1}.</li><li>Write {m:f(k+1)} using {m:4^(k+1)=4*4^k}, and compare it with {m:4f(k)}.</li><li>{m:f(k+1)-4f(k)} is a multiple of 9.</li></ol>
       <div class="solution"><p>{m:f(1)=4+6-1=9}, which is divisible by 9. Assume that {m:f(k)=4^k+6k-1} is divisible by 9 for some positive whole number {m:k}. Then {m:f(k+1)-4f(k)=4^(k+1)+6(k+1)-1-4*4^k-24k+4=-18k+9=-9(2k-1)}. So {m:f(k+1)=4f(k)-9(2k-1)}, which is the sum of two multiples of 9, since {m:2k-1} is a whole number. So {m:f(k+1)} is divisible by 9. The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for {m:f(1)=9}, divisible by 9</li><li><b>M1</b> for a correct expression for {m:f(k+1)}, in terms of {m:f(k)} or {m:4^k}</li><li><b>A1</b> for {m:f(k+1)-4f(k)=-18k+9} or {m:f(k+1)=4f(k)-9(2k-1)}</li><li><b>M1</b> for explaining that each part is a multiple of 9, using the assumption</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
     </div>
-    <div class="q" data-answers="3, -2 | 2, -1" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] {m:M=mat(2, -1; 1, 0)}. Work out {m:M^2}.</p>
-      <ol class="ladder"><li>{m:M^2=M*M}. Multiply row by column.</li><li>The top left entry is {m:2*2+(-1)*1}.</li></ol>
+    <div class="q" data-answers="7, -18 | 2, -5" data-mode="matrix" data-rows="2" data-cols="2" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:M=mat(4, -9; 1, -2)}. Work out {m:M^2}.</p>
+      <ol class="ladder"><li>{m:M^2=M*M}. Multiply row by column.</li><li>The top left entry is {m:4*4+(-9)*1}.</li></ol>
       <ul class="wrong">
-        <li data-if="4, 1 | 1, 0">That squares each entry of {m:M}. A power of a matrix is the matrix multiplied by itself, row by column.</li>
+        <li data-if="16, 81 | 1, 4">That squares each entry of {m:M}. A power of a matrix is the matrix multiplied by itself, row by column.</li>
       </ul>
-      <div class="solution"><p>{m:M^2=M*M}. Top row: {m:2*2+(-1)*1=3} and {m:2*(-1)+(-1)*0=-2}. Bottom row: {m:1*2+0*1=2} and {m:1*(-1)+0*0=-1}. So {m:M^2=mat(3, -2; 2, -1)}.</p><ul class="markscheme"><li><b>M1</b> for multiplying {m:M} by itself, with at least two entries correct</li><li><b>A1</b> for {m:mat(3, -2; 2, -1)}</li></ul></div>
+      <div class="solution"><p>{m:M^2=M*M}. Top row: {m:4*4+(-9)*1=7} and {m:4*(-9)+(-9)*(-2)=-18}. Bottom row: {m:1*4+(-2)*1=2} and {m:1*(-9)+(-2)*(-2)=-5}. So {m:M^2=mat(7, -18; 2, -5)}.</p><ul class="markscheme"><li><b>M1</b> for multiplying {m:M} by itself, with at least two entries correct</li><li><b>A1</b> for {m:mat(7, -18; 2, -5)}</li></ul></div>
     </div>
-    <div class="q" data-answers="-8" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(b)</b> [1 mark] It is given that {m:M^n=mat(n+1, -n; n, 1-n)}. Work out the bottom right entry of {m:M^9}. Type only the number.</p>
-      <ol class="ladder"><li>The bottom right entry is {m:1-n}.</li><li>Put {m:n=9}.</li></ol>
+    <div class="q" data-answers="-26" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] It is given that {m:M^n=mat(1+3n, -9n; n, 1-3n)}. Work out the bottom right entry of {m:M^9}. Type only the number.</p>
+      <ol class="ladder"><li>The bottom right entry is {m:1-3n}.</li><li>Put {m:n=9}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">That has lost the sign. {m:1-9} is negative.</li>
-        <li data-if="-9">That is the top right entry, {m:-n}. The bottom right is {m:1-n}.</li>
+        <li data-if="26">That has lost the sign. {m:1-27} is negative.</li>
+        <li data-if="-81">That is the top right entry, {m:-9n}. The bottom right is {m:1-3n}.</li>
       </ul>
-      <div class="solution"><p>{m:1-9=-8}.</p><ul class="markscheme"><li><b>B1</b> for -8</li></ul></div>
+      <div class="solution"><p>{m:1-3*9=-26}.</p><ul class="markscheme"><li><b>B1</b> for -26</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="5">
-      <p class="qtext">[5 marks] <b>(c)</b> Prove by induction that {m:M^n=mat(n+1, -n; n, 1-n)} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[5 marks] <b>(c)</b> Prove by induction that {m:M^n=mat(1+3n, -9n; n, 1-3n)} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Put {m:n=1} into the formula. Does it give {m:M}?</li><li>In the step, multiply {m:M^k} by {m:M}.</li><li>Compare each entry with the formula for {m:n=k+1}.</li></ol>
-      <div class="solution"><p>When {m:n=1} the formula gives {m:mat(2, -1; 1, 0)}, which is {m:M}, so the result is true for {m:n=1}. Assume that {m:M^k=mat(k+1, -k; k, 1-k)} for some positive whole number {m:k}. Then {m:M^(k+1)=M^k*M}, which is {m:mat(k+1, -k; k, 1-k)*mat(2, -1; 1, 0)}. Top row: {m:2(k+1)-k=k+2} and {m:-(k+1)}. Bottom row: {m:2k+1-k=k+1} and {m:-k}. So {m:M^(k+1)=mat(k+2, -(k+1); k+1, -k)}. The formula with {m:n=k+1} gives {m:mat((k+1)+1, -(k+1); k+1, 1-(k+1))}, which is {m:mat(k+2, -(k+1); k+1, -k)}. They match. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing that the formula with {m:n=1} gives {m:M}</li><li><b>M1</b> for {m:M^(k+1)=M^k*M}, or {m:M*M^k}, with the assumed matrix</li><li><b>A1</b> for at least two correct entries of the product</li><li><b>A1</b> for the whole product {m:mat(k+2, -(k+1); k+1, -k)}, and a comparison with the formula for {m:n=k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+      <div class="solution"><p>When {m:n=1} the formula gives {m:mat(4, -9; 1, -2)}, which is {m:M}, so the result is true for {m:n=1}. Assume that {m:M^k=mat(1+3k, -9k; k, 1-3k)} for some positive whole number {m:k}. Then {m:M^(k+1)=M^k*M}: multiply {m:mat(1+3k, -9k; k, 1-3k)} by {m:mat(4, -9; 1, -2)} on the right. Top row: {m:4(1+3k)-9k=3k+4} and {m:-9(1+3k)+18k=-9(k+1)}. Bottom row: {m:4k+1-3k=k+1} and {m:-9k-2(1-3k)=-(3k+2)}. So {m:M^(k+1)=mat(3k+4, -9(k+1); k+1, -(3k+2))}. The formula with {m:n=k+1} gives {m:mat(1+3(k+1), -9(k+1); k+1, 1-3(k+1))}, which is {m:mat(3k+4, -9(k+1); k+1, -(3k+2))}. They match. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing that the formula with {m:n=1} gives {m:M}</li><li><b>M1</b> for {m:M^(k+1)=M^k*M}, or {m:M*M^k}, with the assumed matrix</li><li><b>A1</b> for at least two correct entries of the product</li><li><b>A1</b> for the whole product {m:mat(3k+4, -9(k+1); k+1, -(3k+2))}, and a comparison with the formula for {m:n=k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
     </div>
-    <div class="q" data-answers="82" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] {m:u_(n+1)=3u_n-2} and {m:u_1=2}. Work out {m:u_5}. Type only the number.</p>
-      <ol class="ladder"><li>Find {m:u_2}, {m:u_3} and {m:u_4} first.</li><li>The terms are 2, 4, 10 and 28.</li></ol>
+    <div class="q" data-answers="61" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:u_(n+1)=2u_n+3} and {m:u_1=1}. Work out {m:u_5}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:u_2}, {m:u_3} and {m:u_4} first.</li><li>The terms are 1, 5, 13 and 29.</li></ol>
       <ul class="wrong">
-        <li data-if="81">That is {m:3^4}. The formula {m:u_n=3^(n-1)+1} also adds 1.</li>
-        <li data-if="244">That is {m:3^5+1}. The power is {m:3^(n-1)=3^4}.</li>
+        <li data-if="58">That is {m:2*29}. The rule also adds 3.</li>
+        <li data-if="32">That adds 3 to {m:u_4} and forgets to double it. The rule is: double {m:u_4}, then add 3.</li>
       </ul>
-      <div class="solution"><p>{m:u_2=4}, {m:u_3=10}, {m:u_4=28}, {m:u_5=3*28-2=82}.</p><ul class="markscheme"><li><b>M1</b> for using the rule to find at least {m:u_3} and {m:u_4}</li><li><b>A1</b> for 82</li></ul></div>
+      <div class="solution"><p>{m:u_2=5}, {m:u_3=13}, {m:u_4=29}, {m:u_5=2*29+3=61}.</p><ul class="markscheme"><li><b>M1</b> for using the rule to find at least {m:u_3} and {m:u_4}</li><li><b>A1</b> for 61</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] <b>(b)</b> Prove by induction that {m:u_n=3^(n-1)+1} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Check {m:n=1}: {m:3^0+1}.</li><li>In the step, start from the rule: {m:u_(k+1)=3u_k-2}.</li><li>Replace {m:u_k} by the assumed formula.</li></ol>
-      <div class="solution"><p>When {m:n=1} the formula gives {m:3^0+1=2}, which is {m:u_1}. So it is true for {m:n=1}. Assume that {m:u_k=3^(k-1)+1} for some positive whole number {m:k}. Then {m:u_(k+1)=3u_k-2=3(3^(k-1)+1)-2=3^k+3-2=3^k+1}. This is the formula with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for {m:u_(k+1)=3u_k-2} with {m:u_k} replaced by the assumed formula</li><li><b>A1</b> for {m:3^k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+      <p class="qtext">[4 marks] <b>(b)</b> Prove by induction that {m:u_n=2^(n+1)-3} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=1}: {m:2^2-3}.</li><li>In the step, start from the rule: {m:u_(k+1)=2u_k+3}.</li><li>Replace {m:u_k} by the assumed formula.</li></ol>
+      <div class="solution"><p>When {m:n=1} the formula gives {m:2^2-3=1}, which is {m:u_1}. So it is true for {m:n=1}. Assume that {m:u_k=2^(k+1)-3} for some positive whole number {m:k}. Then {m:u_(k+1)=2u_k+3=2(2^(k+1)-3)+3=2^(k+2)-6+3=2^(k+2)-3}. This is the formula with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for {m:u_(k+1)=2u_k+3} with {m:u_k} replaced by the assumed formula</li><li><b>A1</b> for {m:2^(k+2)-3}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
     </div>
-    <div class="q" data-answers="5/6" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] {m:sum(r=1, n)frac(1, r(r+1))=frac(n, n+1)}. Work out the sum of the first 5 terms as a fraction. Type it as a fraction, such as 5/8.</p>
-      <ol class="ladder"><li>The terms are {m:frac(1, 2), frac(1, 6), frac(1, 12), frac(1, 20), frac(1, 30)}.</li><li>Or use the formula with {m:n=5}, and check one term.</li></ol>
+    <div class="q" data-answers="5/11" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:sum(r=1, n)frac(1, (2r-1)(2r+1))=frac(n, 2n+1)}. Work out the sum of the first 5 terms as a fraction. Type it as a fraction, such as 5/8.</p>
+      <ol class="ladder"><li>The terms are {m:frac(1, 3), frac(1, 15), frac(1, 35), frac(1, 63), frac(1, 99)}.</li><li>Or use the formula with {m:n=5}, and check one term.</li></ol>
       <ul class="wrong">
-        <li data-if="1/30">That is the last term only. The sum has five terms.</li>
-        <li data-if="1/6">That is {m:frac(1, n+1)}. The numerator of the formula is {m:n=5}.</li>
+        <li data-if="1/99">That is the last term only. The sum has five terms.</li>
+        <li data-if="5/9">That is {m:frac(n, 2n-1)}. The denominator of the formula is {m:2n+1}, which is 11 when {m:n=5}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)+frac(1, 6)+frac(1, 12)+frac(1, 20)+frac(1, 30)=frac(30+10+5+3+2, 60)=frac(50, 60)=frac(5, 6)}.</p><ul class="markscheme"><li><b>M1</b> for adding the five terms with a common denominator, or for using the formula with {m:n=5}</li><li><b>A1</b> for {m:frac(5, 6)}</li></ul></div>
+      <div class="solution"><p>{m:frac(1, 3)+frac(1, 15)+frac(1, 35)+frac(1, 63)+frac(1, 99)=frac(5, 11)}. Adding one term at a time gives the totals {m:frac(1, 3)}, {m:frac(2, 5)}, {m:frac(3, 7)}, {m:frac(4, 9)} and {m:frac(5, 11)}, which is {m:frac(n, 2n+1)} with {m:n=5}.</p><ul class="markscheme"><li><b>M1</b> for adding the five terms with a common denominator, or for using the formula with {m:n=5}</li><li><b>A1</b> for {m:frac(5, 11)}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="5">
-      <p class="qtext">[5 marks] <b>(b)</b> Prove by induction that {m:sum(r=1, n)frac(1, r(r+1))=frac(n, n+1)} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Check {m:n=1}: {m:frac(1, 2)} on both sides.</li><li>In the step, add {m:frac(1, (k+1)(k+2))} to {m:frac(k, k+1)}.</li><li>Use a common denominator of {m:(k+1)(k+2)}, and factorise the numerator.</li></ol>
-      <div class="solution"><p>When {m:n=1} the left side is {m:frac(1, 1*2)=frac(1, 2)} and the right side is {m:frac(1, 2)}, so it is true for {m:n=1}. Assume that {m:sum(r=1, k)frac(1, r(r+1))=frac(k, k+1)} for some positive whole number {m:k}. Then {m:sum(r=1, k+1)frac(1, r(r+1))=frac(k, k+1)+frac(1, (k+1)(k+2))=frac(k(k+2)+1, (k+1)(k+2))=frac((k+1)^2, (k+1)(k+2))=frac(k+1, k+2)}. This is {m:frac(n, n+1)} with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for adding the {m:(k+1)}th term, {m:frac(1, (k+1)(k+2))}, to {m:frac(k, k+1)}</li><li><b>M1</b> for a common denominator of {m:(k+1)(k+2)}</li><li><b>A1</b> for {m:frac((k+1)^2, (k+1)(k+2))} or {m:frac(k^2+2k+1, (k+1)(k+2))}, and then {m:frac(k+1, k+2)}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+      <p class="qtext">[5 marks] <b>(b)</b> Prove by induction that {m:sum(r=1, n)frac(1, (2r-1)(2r+1))=frac(n, 2n+1)} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=1}: {m:frac(1, 3)} on both sides.</li><li>In the step, add {m:frac(1, (2k+1)(2k+3))} to {m:frac(k, 2k+1)}.</li><li>Multiply the numerator and denominator of {m:frac(k, 2k+1)} by {m:(2k+3)}, add the numerators, and factorise.</li></ol>
+      <div class="solution"><p>When {m:n=1} the left side is {m:frac(1, 1*3)=frac(1, 3)} and the right side is {m:frac(1, 2+1)=frac(1, 3)}, so it is true for {m:n=1}. Assume that {m:sum(r=1, k)frac(1, (2r-1)(2r+1))=frac(k, 2k+1)} for some positive whole number {m:k}. The next term is {m:frac(1, (2k+1)(2k+3))}. Multiply the numerator and denominator of {m:frac(k, 2k+1)} by {m:(2k+3)}, and add the numerators: {m:frac(k, 2k+1)+frac(1, (2k+1)(2k+3))=frac(k(2k+3)+1, (2k+1)(2k+3))}. Multiply out and factorise the numerator: {m:frac(2k^2+3k+1, (2k+1)(2k+3))=frac((2k+1)(k+1), (2k+1)(2k+3))}. Divide the numerator and denominator by {m:(2k+1)}: {m:frac(k+1, 2k+3)}. This is {m:frac(n, 2n+1)} with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for adding the {m:(k+1)}th term, {m:frac(1, (2k+1)(2k+3))}, to {m:frac(k, 2k+1)}</li><li><b>M1</b> for a common denominator of {m:(2k+1)(2k+3)}</li><li><b>A1</b> for {m:frac((2k+1)(k+1), (2k+1)(2k+3))} or {m:frac(2k^2+3k+1, (2k+1)(2k+3))}, and then {m:frac(k+1, 2k+3)}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] <b>(a)</b> A student says: &ldquo;{m:sum(r=1, n)r=frac(n(n+1), 2)+1}. If it is true for {m:n=k} then adding {m:k+1} to both sides shows it is true for {m:n=k+1}. So it is true for all {m:n}.&rdquo; Explain the error in this argument. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[3 marks] <b>(a)</b> A student says: &ldquo;{m:sum(r=1, n)(2r-1)=n^2+3}. If it is true for {m:n=k} then adding the next term, {m:2k+1}, to both sides shows it is true for {m:n=k+1}. So it is true for all {m:n}.&rdquo; Explain the error in this argument. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Which of the four parts is missing?</li><li>Check {m:n=1} on both sides.</li></ol>
-      <div class="solution"><p>The student has not checked the basis. When {m:n=1} the left side is 1 and the right side is {m:frac(1*2, 2)+1=2}, so the statement is not true for {m:n=1}. The step is correct, but a step only shows that each case would give the next one, if the first case were true. Without a true first case the chain of cases never starts, so nothing is proved. In fact the statement is false for every {m:n}.</p><ul class="markscheme"><li><b>B1</b> for saying that the basis (the case {m:n=1}) has not been checked</li><li><b>B1</b> for the check: left side 1, right side 2, so the statement is false for {m:n=1}</li><li><b>B1</b> for explaining that the step alone is not a proof, because it needs a true first case</li></ul></div>
+      <div class="solution"><p>The student has not checked the basis. When {m:n=1} the left side is 1 and the right side is {m:1^2+3=4}, so the statement is not true for {m:n=1}. The step is correct, because {m:k^2+3+(2k+1)=(k+1)^2+3}, but a step only shows that each case would give the next one, if the first case were true. Without a true first case the chain of cases never starts, so nothing is proved. In fact the statement is false for every {m:n}.</p><ul class="markscheme"><li><b>B1</b> for saying that the basis (the case {m:n=1}) has not been checked</li><li><b>B1</b> for the check: left side 1, right side 4, so the statement is false for {m:n=1}</li><li><b>B1</b> for explaining that the step alone is not a proof, because it needs a true first case</li></ul></div>
     </div>
   </div>
 </section>
@@ -1181,7 +1183,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the basis and the step prove every case.</b> The basis gives {m:P(1)}. The step says that {m:P(1)} makes {m:P(2)} true, then {m:P(2)} makes {m:P(3)} true, and so on, as far as you like. Every positive whole number is reached after finitely many steps. This is the same as saying that every non-empty set of positive whole numbers has a smallest member, so a statement that failed would have a smallest failing case, and the step shows there cannot be one.</li>
+      <li><b>Why the basis and the step prove every case.</b> The basis gives {m:P(1)}. The step says that {m:P(1)} makes {m:P(2)} true, then {m:P(2)} makes {m:P(3)} true, and so on, as far as you like. Every positive whole number is reached after finitely many steps. Here is another way to see it. Suppose the statement failed somewhere. Take the smallest {m:n} where it fails. It is not 1, because of the basis. So the case before it is true, and the step makes this case true as well. That is a contradiction, so the statement cannot fail.</li>
       <li><b>Why assuming {m:P(k)} is not going round in a circle.</b> The step does not claim that {m:P(k)} is true. It claims an &ldquo;if &hellip; then&rdquo;: if {m:P(k)} is true then {m:P(k+1)} is true. That claim can be true (and proved) while {m:P(k)} itself is unknown. The basis then supplies the first true case.</li>
       <li><b>Why the basis matters.</b> A step on its own proves nothing. {m:sum(r=1, n)r=frac(n(n+1), 2)+1} has a working step, and it is false for every {m:n}.</li>
       <li><b>Why checking cases is not enough.</b> {m:n^2+n+41} is prime for {m:n=1} to 39 and not for {m:n=40}. A pattern in the first few values can break later. Only a proof covers every {m:n}.</li>

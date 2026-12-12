@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Complex numbers &middot; Part 2</span>
       <h1>Euler's formula</h1>
-      <p class="lead">You can write a complex number as {m:r(cos theta+i sin theta)}. Euler&rsquo;s formula gives that a shorter name: {m:e^(i theta)=cos theta+i sin theta}. So a number with modulus {m:r} and argument {m:theta} is just {m:r e^(i theta)}. This page shows you the formula, how to write any number in this <b>exponential form</b>, why multiplying and dividing become the ordinary rules for powers, and how it turns {m:cos theta} and {m:sin theta} into exponentials.</p>
+      <p class="lead">You can write a complex number as {m:r(cos theta+i sin theta)}. Euler&rsquo;s formula gives that a shorter name: {m:e^(i theta)=cos theta+i sin theta}. So a number with modulus {m:r} and argument {m:theta} is {m:r e^(i theta)}. This page shows you the formula, how to write any number in this <b>exponential form</b>, why multiplying and dividing become the ordinary rules for powers, and how it turns {m:cos theta} and {m:sin theta} into exponentials.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topics, de Moivre&rsquo;s theorem and the roots of unity, which are this page with a power on the outside. It comes back in second-order differential equations, where complex roots give sines and cosines, and in further complex loci and transformations.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -15,10 +15,10 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Euler's formula</span></nav>
     {prereqs}
-    <div class="key"><p>This page builds on the topic <a href="argand-modulus-argument.html">Argand diagram and modulus-argument form</a>, and on A-level <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a>. You need to find the modulus and the principal argument of a complex number, to multiply and divide in modulus-argument form, to know the exact values of sine and cosine at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)}, and to use the laws of indices with {m:e^x}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the topics <a href="argand-modulus-argument.html">Argand diagram and modulus-argument form</a> and <a href="complex-equations.html">Polynomial equations with complex roots</a>, and on A-level <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a>. You need to find the modulus and the principal argument of a complex number, to multiply and divide in modulus-argument form, to know that the complex roots of an equation with real coefficients come in conjugate pairs, to know the exact values of sine and cosine at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)}, and to use the laws of indices with {m:e^x}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-euler-s-formula">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. All four expect you to <i>learn</i> Euler&rsquo;s formula, {m:e^(i theta)=cos theta+i sin theta}, because it is not given in the exam. They also ask you to write a number as {m:r e^(i theta)}, and to multiply and divide numbers in that form. This page also covers writing {m:cos theta} and {m:sin theta} with exponentials. De Moivre&rsquo;s theorem and roots of unity have their own pages after this one.</p>
-    <p><b>Calculator or by hand?</b> Most questions here use exact values at multiples of {m:frac(pi, 6)} and {m:frac(pi, 4)}, so you do them by hand. Where an angle is not a special one, use your calculator in <i>radian</i> mode and give the places asked. The form {m:r e^(i theta)} always uses radians: the {m:theta} in it is a number of radians, never degrees. Some calculators can show a complex number in this form. Check how yours does it, and use that afterwards to check an answer.</p></div>
+    <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. Learn Euler&rsquo;s formula, {m:e^(i theta)=cos theta+i sin theta}: you will use it too often to look it up. The boards also ask you to write a number as {m:r e^(i theta)}, and to multiply and divide numbers in that form. This page also covers writing {m:cos theta} and {m:sin theta} with exponentials. De Moivre&rsquo;s theorem and roots of unity have their own pages after this one.</p>
+    <p><b>Calculator or by hand?</b> Most questions here use exact values at multiples of {m:frac(pi, 6)} and {m:frac(pi, 4)}, so you do them by hand. Where a question asks for a decimal answer, use your calculator and give the places asked. The form {m:r e^(i theta)} always uses radians: the {m:theta} in it is a number of radians, never degrees. Some calculators can show a complex number in this form. Check how yours does it, and use that afterwards to check an answer.</p></div>
   </div>
 </section>
 
@@ -33,7 +33,7 @@
         <li>You can leave out the modulus when it is 1: <span class="typed">e^(i pi/3)</span>. A negative angle is <span class="typed">2e^(-i pi/3)</span>.</li>
         <li>The box also understands a pair, <span class="typed">(2, pi/3)</span>, and {m:r(cos theta+i sin theta)}, and reads all three as the same number. This page asks for the exponential form, so write that.</li>
         <li>For a modulus on its own, type the number, like <span class="typed">5</span> or <span class="typed">2sqrt(3)</span>. For an argument on its own, type the angle, like <span class="typed">pi/3</span> or <span class="typed">-3pi/4</span>.</li>
-        <li>Give an angle as an exact multiple of pi, unless the question asks for a decimal. Every question says which range it wants. If it says nothing, use {m:-pi<theta<=pi}.</li>
+        <li>Give an angle as an exact multiple of pi, unless the question asks for a decimal. Most questions say which range they want. If one says nothing, use {m:-pi<theta<=pi}.</li>
         <li>To give every angle that works, write the angle plus whole turns: <span class="typed">pi/4+2kpi</span>, where k is a whole number.</li>
         <li>For a number as {m:a+bi}, type it like <span class="typed">3-2i</span>, or <span class="typed">1/2+sqrt(3)i/2</span> when it has fractions and roots.</li>
       </ul>
@@ -67,12 +67,12 @@
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="(sqrt(2), 3pi/4)" data-mode="modarg">
       <p class="qtext">{m:z=-1+i}. Write {m:z} in modulus-argument form, with {m:-pi<theta<=pi}. Type it like <span class="typed">(sqrt(3), pi/3)</span>.</p>
-      <ol class="ladder"><li>{m:r=sqrt((-1)^2+1^2)}.</li><li>The number is in the second quarter: {m:theta=pi-alpha}, where {m:alpha} is the acute angle.</li></ol>
+      <ol class="ladder"><li>{m:r=sqrt((-1)^2+1^2)}.</li><li>The number is in the second quarter: {m:theta=pi-phi}, where {m:phi} is the acute angle.</li></ol>
       <ul class="wrong">
-        <li data-if="(sqrt(2), pi/4)">That is the acute angle only. In the second quarter {m:theta=pi-alpha}: {m:pi-frac(pi, 4)=frac(3pi, 4)}.</li>
+        <li data-if="(sqrt(2), pi/4)">That is the acute angle only. In the second quarter {m:theta=pi-phi}: {m:pi-frac(pi, 4)=frac(3pi, 4)}.</li>
         <li data-if="(sqrt(2), -pi/4)">That is what a calculator gives for {m:arctan(frac(1, -1))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 4)+pi=frac(3pi, 4)}.</li>
       </ul>
-      <div class="solution"><p>{m:r=sqrt(1+1)=sqrt(2)}. The acute angle is {m:alpha=arctan(1)=frac(pi, 4)}. Second quarter: {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</p></div>
+      <div class="solution"><p>{m:r=sqrt(1+1)=sqrt(2)}. The acute angle is {m:phi=arctan(1)=frac(pi, 4)}. Second quarter: {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</p></div>
     </div>
     <div class="q" data-answers="3+i" data-mode="complex">
       <p class="qtext">Work out {m:(1+i)(2-i)}. Type it like <span class="typed">3-2i</span>.</p>
@@ -110,9 +110,9 @@
     </ul>
     <p>The half-turn result is often written as <b>Euler&rsquo;s relation</b>, {m:e^(i pi)+1=0}. It joins five of the most important numbers in maths: {m:e}, {m:i}, {m:pi}, 1 and 0.</p>
     <p>Because cosine and sine repeat every full turn, so does {m:e^(i theta)}: {m:e^(i(theta+2pi))=e^(i theta)}. Two angles that differ by a whole number of turns give the same number.</p>
-    <figure class="figure-lg">{fig:complex-exponential-form-unit-circle}<figcaption>The number {m:e^(i frac(pi, 3))} on the unit circle. Its across-part is {m:cos(frac(pi, 3))=frac(1, 2)} and its up-part is {m:sin(frac(pi, 3))=frac(sqrt(3), 2)}.</figcaption></figure>
+    <figure class="figure-lg">{fig:complex-exponential-form-unit-circle}<figcaption>The number {m:z=e^(i frac(pi, 3))} on the unit circle, labelled z. Its across-part is {m:cos(frac(pi, 3))=frac(1, 2)} and its up-part is {m:sin(frac(pi, 3))=frac(sqrt(3), 2)}.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> {m:e^(i theta)=cos theta+i sin theta}, with {m:theta} in radians. It always has modulus 1 and argument {m:theta}: it is a point on the unit circle. You must <b>learn</b> this formula, because it is not given in the exam.</p>
+      <p><b>Key idea:</b> {m:e^(i theta)=cos theta+i sin theta}, with {m:theta} in radians. It always has modulus 1 and argument {m:theta}: it is a point on the unit circle. Learn this formula. You will use it too often to look it up.</p>
     </div>
     <div class="worked">
       <h3>Worked example: values on the axes</h3>
@@ -136,8 +136,8 @@
       <h3>Worked example: a negative angle</h3>
       <p>Write {m:e^(-i frac(pi, 4))} in the form {m:a+bi}.</p>
       <ol class="steps">
-        <li>The angle is {m:-frac(pi, 4)}. The cosine is even, so {m:cos(-frac(pi, 4))=cos(frac(pi, 4))=frac(sqrt(2), 2)}.</li>
-        <li>The sine is odd, so {m:sin(-frac(pi, 4))=-sin(frac(pi, 4))=-frac(sqrt(2), 2)}.</li>
+        <li>The angle is {m:-frac(pi, 4)}. The point is the mirror image, in the real axis, of the one at {m:frac(pi, 4)}. The cosine does not change, so {m:cos(-frac(pi, 4))=cos(frac(pi, 4))=frac(sqrt(2), 2)}.</li>
+        <li>The sine changes sign, so {m:sin(-frac(pi, 4))=-sin(frac(pi, 4))=-frac(sqrt(2), 2)}.</li>
         <li>So {m:e^(-i frac(pi, 4))=frac(sqrt(2), 2)-frac(sqrt(2), 2)i}: below the real axis, as a negative angle should be.</li>
       </ol>
     </div>
@@ -156,13 +156,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: Euler's formula</h2>
-    <div class="q" data-answers="-i" data-mode="complex">
-      <p class="qtext">Write {m:e^(i frac(3pi, 2))} in the form {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>{m:e^(i theta)=cos theta+i sin theta}, with {m:theta=frac(3pi, 2)}.</li><li>Three quarters of a turn: where is that on the unit circle?</li></ol>
+    <div class="q" data-answers="-1" data-mode="complex">
+      <p class="qtext">Write {m:e^(-i pi)} in the form {m:a+bi}. Type only the number.</p>
+      <ol class="ladder"><li>{m:e^(i theta)=cos theta+i sin theta}, with {m:theta=-pi}.</li><li>A negative angle is clockwise. Half a turn clockwise: where is that on the unit circle?</li></ol>
       <ul class="wrong">
-        <li data-if="i">That is {m:e^(i frac(pi, 2))}. Three quarters of a turn, {m:frac(3pi, 2)}, is straight down, not straight up: {m:cos(frac(3pi, 2))=0} and {m:sin(frac(3pi, 2))=-1}.</li>
+        <li data-if="1">That is {m:e^(0)}, no turn at all. Half a turn clockwise takes you to the other side of the circle: {m:cos(-pi)=-1} and {m:sin(-pi)=0}.</li>
       </ul>
-      <div class="solution"><p>{m:e^(i frac(3pi, 2))=cos(frac(3pi, 2))+i sin(frac(3pi, 2))=0-i=-i}.</p></div>
+      <div class="solution"><p>{m:e^(-i pi)=cos(-pi)+i sin(-pi)=-1+0i=-1}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(3)/2+i/2" data-mode="complex">
       <p class="qtext">Write {m:e^(i frac(pi, 6))} in the form {m:a+bi}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
@@ -189,13 +189,13 @@
       </ul>
       <div class="solution"><p>{m:cos(frac(5pi, 4))=-frac(sqrt(2), 2)} and {m:sin(frac(5pi, 4))=-frac(sqrt(2), 2)}, so {m:e^(i frac(5pi, 4))=-frac(sqrt(2), 2)-frac(sqrt(2), 2)i}.</p></div>
     </div>
-    <div class="q" data-answers="0" data-mode="complex">
-      <p class="qtext">Work out {m:e^(i pi)+1}. Type only the number.</p>
+    <div class="q" data-answers="2" data-mode="complex">
+      <p class="qtext">Work out {m:1-e^(i pi)}. Type only the number.</p>
       <ol class="ladder"><li>{m:e^(i pi)=cos pi+i sin pi}.</li><li>{m:cos pi} and {m:sin pi}: what are they?</li></ol>
       <ul class="wrong">
-        <li data-if="2">You used {m:e^(i pi)=1}. It is {m:e^(i pi)=cos pi+i sin pi=-1}, so {m:e^(i pi)+1=-1+1}.</li>
+        <li data-if="0">You used {m:e^(i pi)=1}. It is {m:e^(i pi)=cos pi+i sin pi=-1}, so {m:1-e^(i pi)=1-(-1)}.</li>
       </ul>
-      <div class="solution"><p>{m:e^(i pi)+1=-1+1=0}. This is Euler&rsquo;s relation.</p></div>
+      <div class="solution"><p>{m:1-e^(i pi)=1-(-1)=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is true for every real number {m:theta}?</p>
@@ -203,22 +203,22 @@
         <li data-correct>{m:e^(i theta)} has modulus 1</li>
         <li data-why="Take theta equal to pi over 2. Then e to the i theta is i, which is not real. It is real only when theta is a whole number of half turns.">{m:e^(i theta)} is a real number</li>
         <li data-why="Take theta equal to pi over 2. Cosine plus sine is 0 plus 1, which is 1, but e to the i theta is i. The formula has an i in front of the sine.">{m:e^(i theta)=cos theta+sin theta}</li>
-        <li data-why="The modulus is always 1, so the point never leaves the unit circle. A bigger theta just takes it further round the circle.">{m:e^(i theta)} gets further from the origin as {m:theta} increases</li>
+        <li data-why="The modulus is always 1, so the point never leaves the unit circle. A bigger theta only takes it further round the circle.">{m:e^(i theta)} gets further from the origin as {m:theta} increases</li>
       </ul>
       <ol class="ladder"><li>Try {m:theta=frac(pi, 2)}, where {m:e^(i theta)=i}.</li><li>Work out the modulus of {m:cos theta+i sin theta}.</li></ol>
       <div class="solution"><p>{m:abs(cos theta+i sin theta)=sqrt(cos^2 theta+sin^2 theta)=sqrt(1)=1}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The Argand diagram shows the unit circle and four points on it. Which labelled point is {m:e^(i frac(5pi, 6))}?</p>
+      <p class="qtext">The Argand diagram shows the unit circle and four points on it. Which labelled point is {m:e^(-i frac(5pi, 6))}?</p>
       <figure class="figure qfig">{fig:complex-exponential-form-choose-point}</figure>
       <ul class="options">
-        <li data-why="Point A is in the first quarter, an angle of pi over 6 anticlockwise from the real axis. Five pi over 6 is nearly a half turn.">A</li>
-        <li data-correct>B</li>
-        <li data-why="Point C is below the real axis. Five pi over 6 is a positive angle, so it is measured anticlockwise, above the real axis. Point C is e to the minus i times five pi over 6.">C</li>
-        <li data-why="Point D is below the real axis and on the right, at an angle of minus pi over 6.">D</li>
+        <li data-why="Point A is in the first quarter, above the real axis. The angle is negative, so the number is below the real axis.">A</li>
+        <li data-why="Point B is above the real axis, at an angle of five pi over 6 anticlockwise. The angle here is negative, so it is measured clockwise, below the real axis. Point B is e to the i times five pi over 6.">B</li>
+        <li data-correct>C</li>
+        <li data-why="Point D is below the real axis, but on the right, at an angle of minus pi over 6. Minus five pi over 6 is nearly a half turn clockwise, so the point is on the left.">D</li>
       </ul>
-      <ol class="ladder"><li>{m:frac(5pi, 6)} is {m:150deg}: a little less than a half turn anticlockwise.</li><li>Which quarter of the plane is it in?</li></ol>
-      <div class="solution"><p>{m:frac(5pi, 6)} is in the second quarter: left of the imaginary axis and above the real axis. That is point B, at {m:-frac(sqrt(3), 2)+frac(1, 2)i}.</p></div>
+      <ol class="ladder"><li>{m:-frac(5pi, 6)} is {m:-150deg}: a little less than a half turn clockwise.</li><li>Which quarter of the plane is it in?</li></ol>
+      <div class="solution"><p>{m:-frac(5pi, 6)} is in the third quarter: left of the imaginary axis and below the real axis. That is point C, at {m:-frac(sqrt(3), 2)-frac(1, 2)i}.</p></div>
     </div>
   </div>
 </section>
@@ -229,20 +229,20 @@
     <p>Any non-zero complex number {m:z} with modulus {m:r} and argument {m:theta} can be written {m:z=r(cos theta+i sin theta)}. Euler&rsquo;s formula turns the bracket into {m:e^(i theta)}:</p>
     <p>{m:z=r e^(i theta)}</p>
     <p>This is the <b>exponential form</b> of {m:z}. It carries the same two facts as modulus-argument form: {m:r} is the modulus, a length, so it is positive; and {m:theta} is the argument, an angle in radians. To write a number in exponential form, find {m:r} and {m:theta} exactly as in the last topic, with the same range, {m:-pi<theta<=pi} unless a question says otherwise. To get back to {m:a+bi}, use {m:a=r cos theta} and {m:b=r sin theta}.</p>
-    <p>You can also read {m:r} and {m:theta} straight off a number that is already written this way: in {m:3e^(i frac(pi, 4))} the modulus is 3 and the argument is {m:frac(pi, 4)}. Two things need care. The angle might be outside the range, so add or subtract {m:2pi} to bring it in. And a minus sign in front is not a negative modulus: {m:-2=2e^(i pi)}, so {m:-2e^(i theta)=2e^(i(theta+pi))}.</p>
+    <p>You can also read {m:r} and {m:theta} straight off a number that is already written this way: in {m:3e^(i frac(pi, 4))} the modulus is 3 and the argument is {m:frac(pi, 4)}. Two things need care. The angle might be outside the range, so add or subtract {m:2pi} to bring it in. And a minus sign in front is not a negative modulus. Multiplying by {m:-1} is a half turn, so the modulus stays the same and the angle gains {m:pi}: {m:-2e^(i theta)=2e^(i(theta+pi))}.</p>
     <p>The numbers on the axes have short exponential forms: {m:4=4e^(i*0)}, {m:-5=5e^(i pi)}, {m:3i=3e^(i frac(pi, 2))} and {m:-3i=3e^(-i frac(pi, 2))}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:z=r e^(i theta)} means modulus {m:r}, argument {m:theta}, in radians. From {m:a+bi}: {m:r=sqrt(a^2+b^2)} and the quarter gives {m:theta}. Back to {m:a+bi}: {m:a=r cos theta}, {m:b=r sin theta}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: from {m:a+bi} to exponential form</h3>
-      <p>Write {m:z=1+sqrt(3)i} and {m:w=-2+2i} in exponential form, with {m:-pi<theta<=pi}.</p>
+      <p>Write {m:z=3+3sqrt(3)i} and {m:w=-2+2i} in exponential form, with {m:-pi<theta<=pi}.</p>
       <ol class="steps">
-        <li>{m:abs(z)=sqrt(1+3)=2}. The number is in the first quarter, and {m:alpha=arctan(sqrt(3))=frac(pi, 3)}, so {m:z=2e^(i frac(pi, 3))}.</li>
-        <li>{m:abs(w)=sqrt(4+4)=2sqrt(2)}. The number is in the second quarter, and {m:alpha=arctan(frac(2, 2))=frac(pi, 4)}, so {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</li>
+        <li>{m:abs(z)=sqrt(9+27)=6}. The number is in the first quarter, and {m:phi=arctan(frac(3sqrt(3), 3))=frac(pi, 3)}, so {m:z=6e^(i frac(pi, 3))}.</li>
+        <li>{m:abs(w)=sqrt(4+4)=2sqrt(2)}. The number is in the second quarter, and {m:phi=arctan(frac(2, 2))=frac(pi, 4)}, so {m:theta=pi-frac(pi, 4)=frac(3pi, 4)}.</li>
         <li>So {m:w=2sqrt(2)e^(i frac(3pi, 4))}.</li>
       </ol>
-      <p>Check the first: {m:2e^(i frac(pi, 3))=2(frac(1, 2)+frac(sqrt(3), 2)i)=1+sqrt(3)i}.</p>
+      <p>Check the first: {m:6e^(i frac(pi, 3))=6(frac(1, 2)+frac(sqrt(3), 2)i)=3+3sqrt(3)i}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: numbers on the axes</h3>
@@ -266,7 +266,7 @@
       <p>Find the modulus and the principal argument of {m:3e^(i frac(7pi, 6))} and of {m:-2e^(i frac(pi, 4))}.</p>
       <ol class="steps">
         <li>{m:3e^(i frac(7pi, 6))}: the modulus is 3. The angle {m:frac(7pi, 6)} is bigger than {m:pi}, so take off a whole turn: {m:frac(7pi, 6)-2pi=-frac(5pi, 6)}. The argument is {m:-frac(5pi, 6)}.</li>
-        <li>{m:-2e^(i frac(pi, 4))}: the number {m:-2} is {m:2e^(i pi)}, so {m:-2e^(i frac(pi, 4))=2e^(i pi)e^(i frac(pi, 4))=2e^(i frac(5pi, 4))}.</li>
+        <li>{m:-2e^(i frac(pi, 4))}: multiplying by {m:-1} is a half turn, so the modulus stays 2 and the angle gains {m:pi}. So {m:-2e^(i frac(pi, 4))=2e^(i frac(5pi, 4))}.</li>
         <li>The modulus is 2. The angle {m:frac(5pi, 4)} is outside the range, so {m:frac(5pi, 4)-2pi=-frac(3pi, 4)}. The argument is {m:-frac(3pi, 4)}.</li>
       </ol>
     </div>
@@ -285,20 +285,20 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: exponential form</h2>
-    <div class="q" data-answers="(2, pi/6)" data-mode="modarg">
-      <p class="qtext">{m:z=sqrt(3)+i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
-      <ol class="ladder"><li>{m:r=sqrt((sqrt(3))^2+1^2)}.</li><li>First quarter: {m:theta=arctan(frac(b, a))}, with {m:b} the imaginary part.</li></ol>
+    <div class="q" data-answers="(6, pi/6)" data-mode="modarg">
+      <p class="qtext">{m:z=3sqrt(3)+3i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt((3sqrt(3))^2+3^2)}.</li><li>First quarter: {m:theta=arctan(frac(b, a))}, with {m:b} the imaginary part.</li></ol>
       <ul class="wrong">
-        <li data-if="(2, pi/3)">You divided the real part by the imaginary part. {m:tan theta=frac(b, a)}, the imaginary part over the real part: {m:arctan(frac(1, sqrt(3)))=frac(pi, 6)}.</li>
-        <li data-if="(4, pi/6)">That is {m:r^2}. Take the square root: {m:sqrt(4)=2}.</li>
+        <li data-if="(6, pi/3)">You divided the real part by the imaginary part. {m:tan theta=frac(b, a)}, the imaginary part over the real part: {m:arctan(frac(3, 3sqrt(3)))=frac(pi, 6)}.</li>
+        <li data-if="(36, pi/6)">That is {m:r^2}. Take the square root: {m:sqrt(36)=6}.</li>
       </ul>
-      <div class="solution"><p>{m:r=sqrt(3+1)=2} and {m:theta=arctan(frac(1, sqrt(3)))=frac(pi, 6)}. So {m:z=2e^(i frac(pi, 6))}.</p></div>
+      <div class="solution"><p>{m:r=sqrt(27+9)=6} and {m:theta=arctan(frac(3, 3sqrt(3)))=frac(pi, 6)}. So {m:z=6e^(i frac(pi, 6))}.</p></div>
     </div>
     <div class="q" data-answers="(3sqrt(2), 3pi/4)" data-mode="modarg">
       <p class="qtext">{m:z=-3+3i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
-      <ol class="ladder"><li>{m:r=sqrt(9+9)}, with the root simplified.</li><li>Second quarter: {m:theta=pi-alpha}.</li></ol>
+      <ol class="ladder"><li>{m:r=sqrt(9+9)}, with the root simplified.</li><li>Second quarter: {m:theta=pi-phi}.</li></ol>
       <ul class="wrong">
-        <li data-if="(3sqrt(2), pi/4)">That is the acute angle only. In the second quarter {m:theta=pi-alpha}: {m:pi-frac(pi, 4)=frac(3pi, 4)}.</li>
+        <li data-if="(3sqrt(2), pi/4)">That is the acute angle only. In the second quarter {m:theta=pi-phi}: {m:pi-frac(pi, 4)=frac(3pi, 4)}.</li>
         <li data-if="(3sqrt(2), -pi/4)">That is what a calculator gives for {m:arctan(frac(3, -3))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 4)+pi=frac(3pi, 4)}.</li>
         <li data-if="(6, 3pi/4)">You added the parts, {m:3+3}. Square each part before you add: {m:9+9=18}, and {m:sqrt(18)=3sqrt(2)}.</li>
       </ul>
@@ -313,21 +313,21 @@
       </ul>
       <div class="solution"><p>{m:-4} is on the negative real axis, so {m:abs(-4)=4}. The argument is {m:pi}, since {m:-pi} is excluded. So {m:-4=4e^(i pi)}.</p></div>
     </div>
-    <div class="q" data-answers="(sqrt(2), 7pi/4)" data-mode="modarg" data-angle-range="positive">
-      <p class="qtext">{m:z=1-i}. Write {m:z} in exponential form, with {m:0<=theta<2pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+    <div class="q" data-answers="(2sqrt(2), 7pi/4)" data-mode="modarg" data-angle-range="positive">
+      <p class="qtext">{m:z=2-2i}. Write {m:z} in exponential form, with {m:0<=theta<2pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
       <ol class="ladder"><li>Find the principal argument first. It is negative.</li><li>Add {m:2pi} to bring it into the range {m:0<=theta<2pi}.</li></ol>
       <ul class="wrong">
-        <li data-if="(sqrt(2), -pi/4)">That is the right direction, but the question wants {m:0<=theta<2pi}, and {m:-frac(pi, 4)} is negative. Add a whole turn: {m:-frac(pi, 4)+2pi=frac(7pi, 4)}.</li>
-        <li data-if="(sqrt(2), pi/4)">That is above the real axis. The number {m:1-i} is below it, so the angle, measured anticlockwise from the real axis, is nearly a whole turn.</li>
+        <li data-if="(2sqrt(2), -pi/4)">That is the right direction, but the question wants {m:0<=theta<2pi}, and {m:-frac(pi, 4)} is negative. Add a whole turn: {m:-frac(pi, 4)+2pi=frac(7pi, 4)}.</li>
+        <li data-if="(2sqrt(2), pi/4)">That is above the real axis. The number {m:2-2i} is below it, so the angle, measured anticlockwise from the real axis, is nearly a whole turn.</li>
       </ul>
-      <div class="solution"><p>{m:r=sqrt(1+1)=sqrt(2)}, and the principal argument is {m:-frac(pi, 4)}. Adding a turn: {m:-frac(pi, 4)+2pi=frac(7pi, 4)}. So {m:z=sqrt(2)e^(i frac(7pi, 4))}.</p></div>
+      <div class="solution"><p>{m:r=sqrt(4+4)=2sqrt(2)}, and the principal argument is {m:-frac(pi, 4)}. Adding a turn: {m:-frac(pi, 4)+2pi=frac(7pi, 4)}. So {m:z=2sqrt(2)e^(i frac(7pi, 4))}.</p></div>
     </div>
     <div class="q" data-answers="(2sqrt(2), -3pi/4)" data-mode="modarg">
       <p class="qtext">The Argand diagram shows the complex number {m:z}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
       <figure class="figure qfig">{fig:complex-exponential-form-find-form}</figure>
       <ol class="ladder"><li>Read the real part and the imaginary part from the diagram. Both are negative.</li><li>Third quarter: the argument is negative.</li></ol>
       <ul class="wrong">
-        <li data-if="(2sqrt(2), pi/4)">That is the acute angle only. In the third quarter, below the real axis, {m:theta=alpha-pi}, which is negative.</li>
+        <li data-if="(2sqrt(2), pi/4)">That is the acute angle only. In the third quarter, below the real axis, {m:theta=phi-pi}, which is negative.</li>
         <li data-if="(2sqrt(2), 5pi/4)">That is the right direction, but the question wants {m:-pi<theta<=pi}. Take off a whole turn: {m:frac(5pi, 4)-2pi=-frac(3pi, 4)}.</li>
         <li data-if="(8, -3pi/4)">That is {m:r^2}. Take the square root: {m:sqrt(8)=2sqrt(2)}.</li>
       </ul>
@@ -374,12 +374,12 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Multiplying and dividing</h2>
-    <p>In modulus-argument form you multiply the moduli and add the arguments, and you divide the moduli and subtract the arguments. In exponential form these rules are just the laws of indices you know from {m:e^x}. Take {m:z_1=r_1 e^(i theta_1)} and {m:z_2=r_2 e^(i theta_2)}:</p>
+    <p>In modulus-argument form you multiply the moduli and add the arguments, and you divide the moduli and subtract the arguments. In exponential form these rules look like the laws of indices you know from {m:e^x}. Multiplying adds the angles, and multiplying powers adds the indices. Why it works, at the end of the page, shows that they really are the same. Take {m:z_1=r_1 e^(i theta_1)} and {m:z_2=r_2 e^(i theta_2)}:</p>
     <p>{m:z_1z_2=r_1 e^(i theta_1)*r_2 e^(i theta_2)=r_1r_2 e^(i(theta_1+theta_2))}</p>
     <p>{m:frac(z_1, z_2)=frac(r_1 e^(i theta_1), r_2 e^(i theta_2))=frac(r_1, r_2)e^(i(theta_1-theta_2))}</p>
     <p>The moduli multiply or divide, and the arguments add or subtract, exactly as before. If the new angle falls outside the range the question asks for, add or subtract {m:2pi}.</p>
-    <p>Three special cases come up often. The reciprocal: {m:1=1e^(i*0)}, so {m:frac(1, z)=frac(1, r)e^(-i theta)}: the modulus is the reciprocal and the argument changes sign. The conjugate is the mirror image of {m:z} in the real axis, so {m:z^("*")=r e^(-i theta)}. And a number times its conjugate is {m:z*z^("*")=r e^(i theta)*r e^(-i theta)=r^2e^(0)=r^2}, which is {m:abs(z)^2}, as you saw in the topic on complex numbers.</p>
-    <figure class="figure-lg">{fig:complex-exponential-form-product}<figcaption>The product of z and w: the lengths 2 and 3 multiply to 6, and the angles add. Multiplying by w turned z through the angle of w and stretched it by the length of w.</figcaption></figure>
+    <p>Three special cases come up often. The reciprocal: {m:1=1e^(i*0)}, so {m:frac(1, z)=frac(1, r)e^(-i theta)}: the modulus is the reciprocal and the argument changes sign. The conjugate is the mirror image of {m:z} in the real axis, so {m:z^("*")=r e^(-i theta)}. And a number times its conjugate is {m:z*z^("*")=r e^(i theta)*r e^(-i theta)=r^2e^(0)=r^2}, which is {m:abs(z)^2}, as you saw in the last topic.</p>
+    <figure class="figure-lg">{fig:complex-exponential-form-product}<figcaption>The product {m:zw}, with {m:z=2e^(i frac(pi, 6))} and {m:w=3e^(i frac(pi, 3))}: the lengths 2 and 3 multiply to 6, and the angles add. Multiplying by w turned z through the angle of w and stretched it by the length of w.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:r_1 e^(i theta_1)*r_2 e^(i theta_2)=r_1r_2 e^(i(theta_1+theta_2))} and {m:frac(r_1 e^(i theta_1), r_2 e^(i theta_2))=frac(r_1, r_2)e^(i(theta_1-theta_2))}. Also {m:frac(1, z)=frac(1, r)e^(-i theta)} and {m:z^("*")=r e^(-i theta)}.</p>
     </div>
@@ -564,23 +564,23 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: cos and sin from exponentials</h2>
-    <div class="q" data-answers="1" data-mode="complex">
-      <p class="qtext">Work out {m:e^(i frac(pi, 3))+e^(-i frac(pi, 3))}. Type only the number.</p>
-      <ol class="ladder"><li>The sum of {m:e^(i theta)} and {m:e^(-i theta)} is {m:2cos theta}.</li><li>{m:cos(frac(pi, 3))=frac(1, 2)}.</li></ol>
+    <div class="q" data-answers="-sqrt(2)" data-mode="complex">
+      <p class="qtext">Work out {m:e^(i frac(3pi, 4))+e^(-i frac(3pi, 4))}. Type only the number.</p>
+      <ol class="ladder"><li>The sum of {m:e^(i theta)} and {m:e^(-i theta)} is {m:2cos theta}.</li><li>{m:cos(frac(3pi, 4))=-frac(sqrt(2), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/2">That is {m:cos(frac(pi, 3))}. The sum is twice that: {m:e^(i theta)+e^(-i theta)=2cos theta}.</li>
-        <li data-if="sqrt(3)i">That is the difference, {m:2i sin theta}. The question asks for the sum, which is {m:2cos theta}.</li>
+        <li data-if="-sqrt(2)/2">That is {m:cos(frac(3pi, 4))}. The sum is twice that: {m:e^(i theta)+e^(-i theta)=2cos theta}.</li>
+        <li data-if="sqrt(2)i">That is the difference, {m:2i sin theta}. The question asks for the sum, which is {m:2cos theta}.</li>
       </ul>
-      <div class="solution"><p>{m:e^(i frac(pi, 3))+e^(-i frac(pi, 3))=2cos(frac(pi, 3))=2*frac(1, 2)=1}.</p></div>
+      <div class="solution"><p>{m:e^(i frac(3pi, 4))+e^(-i frac(3pi, 4))=2cos(frac(3pi, 4))=2*(-frac(sqrt(2), 2))=-sqrt(2)}.</p></div>
     </div>
-    <div class="q" data-answers="i" data-mode="complex">
-      <p class="qtext">Work out {m:e^(i frac(pi, 6))-e^(-i frac(pi, 6))}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>The difference of {m:e^(i theta)} and {m:e^(-i theta)} is {m:2i sin theta}.</li><li>{m:sin(frac(pi, 6))=frac(1, 2)}.</li></ol>
+    <div class="q" data-answers="-sqrt(2)i" data-mode="complex">
+      <p class="qtext">Work out {m:e^(i frac(5pi, 4))-e^(-i frac(5pi, 4))}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>The difference of {m:e^(i theta)} and {m:e^(-i theta)} is {m:2i sin theta}.</li><li>{m:sin(frac(5pi, 4))=-frac(sqrt(2), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You left out the {m:i}. The difference is {m:2i sin theta}, which is imaginary: {m:2i*frac(1, 2)=i}.</li>
-        <li data-if="sqrt(3)">That is the sum, {m:2cos theta}. The question has a minus, so the answer is {m:2i sin theta}.</li>
+        <li data-if="-sqrt(2)">You left out the {m:i}, or found the sum, {m:2cos theta}. The difference is {m:2i sin theta}, which is imaginary: {m:2i*(-frac(sqrt(2), 2))=-sqrt(2)i}.</li>
+        <li data-if="sqrt(2)i">The sine of {m:frac(5pi, 4)} is negative, because {m:frac(5pi, 4)} is below the real axis. The sign is negative.</li>
       </ul>
-      <div class="solution"><p>{m:e^(i frac(pi, 6))-e^(-i frac(pi, 6))=2i sin(frac(pi, 6))=2i*frac(1, 2)=i}.</p></div>
+      <div class="solution"><p>{m:e^(i frac(5pi, 4))-e^(-i frac(5pi, 4))=2i sin(frac(5pi, 4))=2i*(-frac(sqrt(2), 2))=-sqrt(2)i}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="complex">
       <p class="qtext">Work out {m:frac(e^(i pi)+e^(-i pi), 2)}. Type only the number.</p>
@@ -622,15 +622,15 @@
       <div class="solution"><p>{m:e^(i theta)-e^(-i theta)=2i sin theta}, so {m:sin theta=frac(e^(i theta)-e^(-i theta), 2i)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:z=e^(i theta)}, with {m:theta} real. Which of these is {m:z+frac(1, z)}?</p>
+      <p class="qtext">{m:z=e^(i frac(pi, 6))}. Which of these is {m:z+frac(1, z)}?</p>
       <ul class="options">
-        <li data-correct>{m:2cos theta}</li>
-        <li data-why="The reciprocal of e to the i theta is e to the minus i theta, not 1. Only the modulus of z is 1, so 1 over z is z-star, not 1.">2</li>
-        <li data-why="The sum of z and its reciprocal is real, so it has no sine part. The sine comes from the difference.">{m:2i sin theta}</li>
-        <li data-why="The reciprocal is e to the minus i theta, not e to the i theta, so the two terms do not add to 2 e to the i theta.">{m:2e^(i theta)}</li>
+        <li data-correct>{m:sqrt(3)}</li>
+        <li data-why="The reciprocal of e to the i pi over 6 is e to the minus i pi over 6, not 1. Only the modulus of z is 1, so 1 over z is z-star, not 1.">2</li>
+        <li data-why="The sum of z and its reciprocal is real, so it has no imaginary part. Two i sin of pi over 6 is the difference z minus 1 over z, not the sum.">{m:i}</li>
+        <li data-why="The reciprocal is e to the minus i pi over 6, not e to the i pi over 6, so the two terms do not add to 2 e to the i pi over 6. The imaginary parts cancel.">{m:sqrt(3)+i}</li>
       </ul>
-      <ol class="ladder"><li>{m:abs(z)=1}, so {m:frac(1, z)=z^("*")=e^(-i theta)}.</li><li>Add {m:e^(i theta)} and {m:e^(-i theta)}.</li></ol>
-      <div class="solution"><p>{m:z+frac(1, z)=e^(i theta)+e^(-i theta)=2cos theta}.</p></div>
+      <ol class="ladder"><li>{m:abs(z)=1}, so {m:frac(1, z)=z^("*")=e^(-i frac(pi, 6))}.</li><li>Add {m:e^(i frac(pi, 6))} and {m:e^(-i frac(pi, 6))}.</li></ol>
+      <div class="solution"><p>{m:z+frac(1, z)=e^(i frac(pi, 6))+e^(-i frac(pi, 6))=2cos(frac(pi, 6))=sqrt(3)}.</p></div>
     </div>
   </div>
 </section>
@@ -639,8 +639,8 @@
   <div class="wrap narrow">
     <h2>5. Putting the formula to work</h2>
     <p>Three uses come up again and again.</p>
-    <p><b>A complex power.</b> The laws of indices still hold, so {m:e^(x+i y)=e^x e^(i y)=e^x(cos y+i sin y)}, for real {m:x} and {m:y}. Its modulus is {m:e^x}, which is positive, and its argument is {m:y}. The real part of the power sets the size and the imaginary part sets the angle.</p>
-    <p><b>A sum of two exponentials.</b> To add two numbers on the unit circle, take out the angle halfway between them, and then use {m:2cos} from the last section. For example {m:1+e^(i theta)=e^(i frac(theta, 2))(e^(-i frac(theta, 2))+e^(i frac(theta, 2)))=2cos(frac(theta, 2))e^(i frac(theta, 2))}. For {m:-pi<theta<pi} the factor {m:2cos(frac(theta, 2))} is positive, so it is the modulus, and the argument is {m:frac(theta, 2)}.</p>
+    <p><b>A complex power.</b> A power can have a real part and an imaginary part. We keep the laws of indices and split it: {m:e^(x+i y)=e^x e^(i y)=e^x(cos y+i sin y)}, for real {m:x} and {m:y}. That is what {m:e^(x+i y)} means. For example {m:e^(2+i pi)=e^2 e^(i pi)=-e^2}. Its modulus is {m:e^x}, which is positive, and its argument is {m:y}. The real part of the power sets the size and the imaginary part sets the angle.</p>
+    <p><b>A sum of two exponentials.</b> To add two numbers on the unit circle, take out the angle halfway between them, and then use {m:2cos} from the last section. Start with {m:1+e^(i frac(pi, 2))}. Half the angle is {m:frac(pi, 4)}. Write {m:1=e^(i frac(pi, 4))e^(-i frac(pi, 4))} and {m:e^(i frac(pi, 2))=e^(i frac(pi, 4))e^(i frac(pi, 4))}. Both have the factor {m:e^(i frac(pi, 4))}. Take it out: {m:1+e^(i frac(pi, 2))=e^(i frac(pi, 4))(e^(-i frac(pi, 4))+e^(i frac(pi, 4)))}. The bracket left is {m:2cos(frac(pi, 4))}. The same steps work for any angle {m:theta}, with {m:frac(theta, 2)} in place of {m:frac(pi, 4)}: {m:1+e^(i theta)=2cos(frac(theta, 2))e^(i frac(theta, 2))}. For {m:-pi<theta<pi} the factor {m:2cos(frac(theta, 2))} is positive, so it is the modulus, and the argument is {m:frac(theta, 2)}.</p>
     <p><b>A square.</b> By the laws of indices {m:(e^(i theta))^2=e^(2i theta)}. So if you know {m:cos theta} and {m:sin theta}, squaring {m:cos theta+i sin theta} gives {m:cos 2theta} and {m:sin 2theta}. The next topic does this for every power.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:e^(x+i y)=e^x(cos y+i sin y)}: modulus {m:e^x}, argument {m:y}. To add two terms on the unit circle, take out half the sum of the angles, and the rest is {m:2cos} of half the difference.</p>
@@ -655,11 +655,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: a sum of two terms</h3>
-      <p>Write {m:1+e^(i frac(pi, 2))} in exponential form.</p>
+      <p>Write {m:1+e^(i frac(2pi, 3))} in exponential form.</p>
       <ol class="steps">
-        <li>With {m:theta=frac(pi, 2)}: {m:1+e^(i theta)=2cos(frac(theta, 2))e^(i frac(theta, 2))=2cos(frac(pi, 4))e^(i frac(pi, 4))}.</li>
-        <li>{m:2cos(frac(pi, 4))=2*frac(sqrt(2), 2)=sqrt(2)}. So {m:1+e^(i frac(pi, 2))=sqrt(2)e^(i frac(pi, 4))}.</li>
-        <li>Check: {m:1+e^(i frac(pi, 2))=1+i}, which has modulus {m:sqrt(2)} and argument {m:frac(pi, 4)}.</li>
+        <li>With {m:theta=frac(2pi, 3)}: {m:1+e^(i theta)=2cos(frac(theta, 2))e^(i frac(theta, 2))=2cos(frac(pi, 3))e^(i frac(pi, 3))}.</li>
+        <li>{m:2cos(frac(pi, 3))=2*frac(1, 2)=1}. So {m:1+e^(i frac(2pi, 3))=e^(i frac(pi, 3))}.</li>
+        <li>Check: {m:1+e^(i frac(2pi, 3))=1-frac(1, 2)+frac(sqrt(3), 2)i=frac(1, 2)+frac(sqrt(3), 2)i}, which has modulus 1 and argument {m:frac(pi, 3)}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -696,14 +696,15 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: putting the formula to work</h2>
-    <div class="q" data-answers="2i" data-mode="complex">
-      <p class="qtext">Write {m:e^(ln 2+i frac(pi, 2))} in the form {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Split the power: {m:e^(a+b)=e^a e^b}.</li><li>{m:e^(ln 2)=2} and {m:e^(i frac(pi, 2))=i}.</li></ol>
+    <div class="q" data-answers="-4i" data-mode="complex">
+      <p class="qtext">Write {m:e^(ln 4-i frac(pi, 2))} in the form {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Split the power: {m:e^(a+b)=e^a e^b}.</li><li>{m:e^(ln 4)=4} and {m:e^(-i frac(pi, 2))=-i}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">You left out the factor {m:e^(i frac(pi, 2))}, which is {m:i}.</li>
-        <li data-if="i">You left out the factor {m:e^(ln 2)}, which is 2.</li>
+        <li data-if="4">You left out the factor {m:e^(-i frac(pi, 2))}, which is {m:-i}.</li>
+        <li data-if="-i">You left out the factor {m:e^(ln 4)}, which is 4.</li>
+        <li data-if="4i">You used {m:e^(i frac(pi, 2))=i}. The angle is negative, so the number is below the real axis: {m:e^(-i frac(pi, 2))=-i}.</li>
       </ul>
-      <div class="solution"><p>{m:e^(ln 2+i frac(pi, 2))=e^(ln 2)e^(i frac(pi, 2))=2*i=2i}.</p></div>
+      <div class="solution"><p>{m:e^(ln 4-i frac(pi, 2))=e^(ln 4)e^(-i frac(pi, 2))=4*(-i)=-4i}.</p></div>
     </div>
     <div class="q" data-answers="3/2-3sqrt(3)i/2" data-mode="complex">
       <p class="qtext">Write {m:e^(ln 3-i frac(pi, 3))} in the form {m:a+bi}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
@@ -714,14 +715,14 @@
       </ul>
       <div class="solution"><p>{m:e^(ln 3-i frac(pi, 3))=3e^(-i frac(pi, 3))=3(frac(1, 2)-frac(sqrt(3), 2)i)=frac(3, 2)-frac(3sqrt(3), 2)i}.</p></div>
     </div>
-    <div class="q" data-answers="(sqrt(3), pi/6)" data-mode="modarg">
-      <p class="qtext">Write {m:1+e^(i frac(pi, 3))} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
-      <ol class="ladder"><li>Use {m:1+e^(i theta)=2cos(frac(theta, 2))e^(i frac(theta, 2))}, with {m:theta=frac(pi, 3)}.</li><li>{m:cos(frac(pi, 6))=frac(sqrt(3), 2)}.</li></ol>
+    <div class="q" data-answers="(sqrt(3), pi/3)" data-mode="modarg">
+      <p class="qtext">Write {m:e^(i frac(pi, 6))+e^(i frac(pi, 2))} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>The angle halfway between {m:frac(pi, 6)} and {m:frac(pi, 2)} is {m:frac(pi, 3)}. Take out {m:e^(i frac(pi, 3))}.</li><li>The bracket left is {m:e^(-i frac(pi, 6))+e^(i frac(pi, 6))=2cos(frac(pi, 6))}.</li></ol>
       <ul class="wrong">
-        <li data-if="(2, pi/6)">You added the moduli: 1 and 1 are the moduli of the two terms, but the modulus of a sum is not the sum of the moduli. The modulus is {m:2cos(frac(pi, 6))=sqrt(3)}.</li>
-        <li data-if="(sqrt(3), pi/3)">That is the argument of the second term only. The sum points between the two terms, halfway: {m:frac(1, 2)*frac(pi, 3)=frac(pi, 6)}.</li>
+        <li data-if="(2, pi/3)">You added the moduli: 1 and 1 are the moduli of the two terms, but the modulus of a sum is not the sum of the moduli. The modulus is {m:2cos(frac(pi, 6))=sqrt(3)}.</li>
+        <li data-if="(sqrt(3), pi/2)">That is the argument of the second term only. The sum points between the two terms, halfway: {m:frac(1, 2)(frac(pi, 6)+frac(pi, 2))=frac(pi, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:1+e^(i frac(pi, 3))=2cos(frac(pi, 6))e^(i frac(pi, 6))=sqrt(3)e^(i frac(pi, 6))}. Check: {m:1+frac(1, 2)+frac(sqrt(3), 2)i=frac(3, 2)+frac(sqrt(3), 2)i}, with modulus {m:sqrt(frac(9, 4)+frac(3, 4))=sqrt(3)}. The argument is {m:frac(1, 2)*frac(pi, 3)=frac(pi, 6)}.</p></div>
+      <div class="solution"><p>{m:e^(i frac(pi, 3))(e^(-i frac(pi, 6))+e^(i frac(pi, 6)))=2cos(frac(pi, 6))e^(i frac(pi, 3))=sqrt(3)e^(i frac(pi, 3))}. Check: {m:frac(sqrt(3), 2)+frac(1, 2)i+i=frac(sqrt(3), 2)+frac(3, 2)i}, with modulus {m:sqrt(frac(3, 4)+frac(9, 4))=sqrt(3)}. The argument is {m:frac(1, 2)(frac(pi, 6)+frac(pi, 2))=frac(pi, 3)}.</p></div>
     </div>
     <div class="q" data-answers="(sqrt(2), -pi/4)" data-mode="modarg">
       <p class="qtext">Write {m:1+e^(-i frac(pi, 2))} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
@@ -741,14 +742,14 @@
       </ul>
       <div class="solution"><p>The halfway angle is {m:frac(pi, 2)}. {m:e^(i frac(2pi, 3))+e^(i frac(pi, 3))=e^(i frac(pi, 2))(e^(i frac(pi, 6))+e^(-i frac(pi, 6)))=i*2cos(frac(pi, 6))=sqrt(3)i}.</p></div>
     </div>
-    <div class="q" data-answers="-7/25+24i/25" data-mode="complex">
-      <p class="qtext">{m:cos theta=frac(3, 5)} and {m:sin theta=frac(4, 5)}. Find {m:e^(2i theta)} in the form {m:a+bi}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
-      <ol class="ladder"><li>{m:e^(2i theta)=(e^(i theta))^2}.</li><li>Square {m:frac(3, 5)+frac(4, 5)i}, with all four terms, and use {m:i^2=-1}.</li></ol>
+    <div class="q" data-answers="-119/169+120i/169" data-mode="complex">
+      <p class="qtext">{m:cos theta=frac(5, 13)} and {m:sin theta=frac(12, 13)}. Write {m:w=e^(2i theta)} in the form {m:a+bi}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>{m:e^(2i theta)=(e^(i theta))^2}.</li><li>Square {m:frac(5, 13)+frac(12, 13)i}, with all four terms, and use {m:i^2=-1}.</li></ol>
       <ul class="wrong">
-        <li data-if="9/25+16i/25">You squared each part separately. Multiply out the brackets: {m:(a+bi)^2=a^2+2abi+b^2i^2}, and {m:i^2=-1}.</li>
-        <li data-if="-7/25+12i/25">You left out the 2 in the middle term. {m:(a+bi)^2=a^2-b^2+2abi}, and {m:2*frac(3, 5)*frac(4, 5)=frac(24, 25)}.</li>
+        <li data-if="25/169+144i/169">You squared each part separately. Multiply out the brackets: {m:(a+bi)^2=a^2+2abi+b^2i^2}, and {m:i^2=-1}.</li>
+        <li data-if="-119/169+60i/169">You left out the 2 in the middle term. {m:(a+bi)^2=a^2-b^2+2abi}, and {m:2*frac(5, 13)*frac(12, 13)=frac(120, 169)}.</li>
       </ul>
-      <div class="solution"><p>{m:(frac(3, 5)+frac(4, 5)i)^2=frac(9, 25)-frac(16, 25)+frac(24, 25)i=-frac(7, 25)+frac(24, 25)i}.</p></div>
+      <div class="solution"><p>{m:(frac(5, 13)+frac(12, 13)i)^2=frac(25, 169)-frac(144, 169)+frac(120, 169)i=-frac(119, 169)+frac(120, 169)i}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">What are the modulus and the argument of {m:e^(3+i frac(pi, 2))}?</p>
@@ -792,9 +793,9 @@
       <div class="solution"><p>{m:e^(i theta)=cos theta+i sin theta} and {m:e^(-i theta)=cos(-theta)+i sin(-theta)=cos theta-i sin theta}. Subtracting, {m:e^(i theta)-e^(-i theta)=2i sin theta}. Dividing by {m:2i}, {m:sin theta=frac(e^(i theta)-e^(-i theta), 2i)}.</p><ul class="markscheme"><li><b>B1</b> for {m:e^(-i theta)=cos theta-i sin theta}, using that cosine is even and sine is odd</li><li><b>M1</b> for subtracting the two expressions</li><li><b>A1</b> for {m:2i sin theta} and the division by {m:2i}, with a conclusion</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] By considering {m:e^(i(alpha+beta))=e^(i alpha)e^(i beta)}, show that {m:cos(alpha+beta)=cos alpha cos beta-sin alpha sin beta}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write each side using Euler&rsquo;s formula.</li><li>Multiply out the right side, and compare the real parts.</li></ol>
-      <div class="solution"><p>{m:cos(alpha+beta)+i sin(alpha+beta)=(cos alpha+i sin alpha)(cos beta+i sin beta)=(cos alpha cos beta-sin alpha sin beta)+i(sin alpha cos beta+cos alpha sin beta)}. All of the sines and cosines are real, so compare the real parts: {m:cos(alpha+beta)=cos alpha cos beta-sin alpha sin beta}.</p><ul class="markscheme"><li><b>M1</b> for writing both sides of {m:e^(i(alpha+beta))=e^(i alpha)e^(i beta)} with Euler&rsquo;s formula</li><li><b>M1</b> for multiplying out the brackets</li><li><b>A1</b> for {m:i^2=-1} used correctly, giving the real part {m:cos alpha cos beta-sin alpha sin beta}</li><li><b>A1</b> for comparing the real parts, with a conclusion</li></ul></div>
+      <p class="qtext">[4 marks] By considering {m:e^(i(alpha-beta))=e^(i alpha)e^(-i beta)}, show that {m:cos(alpha-beta)=cos alpha cos beta+sin alpha sin beta}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write each side using Euler&rsquo;s formula. For {m:e^(-i beta)}, use {m:cos(-beta)=cos beta} and {m:sin(-beta)=-sin beta}.</li><li>Multiply out the right side, and compare the real parts.</li></ol>
+      <div class="solution"><p>{m:cos(alpha-beta)+i sin(alpha-beta)=(cos alpha+i sin alpha)(cos beta-i sin beta)=(cos alpha cos beta+sin alpha sin beta)+i(sin alpha cos beta-cos alpha sin beta)}. All of the sines and cosines are real, so compare the real parts: {m:cos(alpha-beta)=cos alpha cos beta+sin alpha sin beta}.</p><ul class="markscheme"><li><b>M1</b> for writing both sides of {m:e^(i(alpha-beta))=e^(i alpha)e^(-i beta)} with Euler&rsquo;s formula</li><li><b>B1</b> for {m:e^(-i beta)=cos beta-i sin beta}</li><li><b>M1</b> for multiplying out the brackets, with {m:i^2=-1}</li><li><b>A1</b> for comparing the real parts, with a conclusion</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] By considering {m:(e^(i theta))^2}, show that {m:cos 2theta=2cos^2 theta-1}. Write your answer on paper, then open the mark scheme.</p>
@@ -809,16 +810,16 @@
     <h2>Flip it: from the exponential form back to the number</h2>
     <p>So far you started with a number and found its exponential form. You can also go the other way. You know the exponential form, or some facts about the modulus and the angle, and you find the number.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the number to {m:r e^(i theta)}: find {m:r=sqrt(a^2+b^2)} and the angle {m:theta} from the quarter.</p><p>{m:z=-1+sqrt(3)i}: {m:r=2}, {m:theta=frac(2pi, 3)}, so {m:z=2e^(i frac(2pi, 3))}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From {m:r e^(i theta)} to the number: {m:a=r cos theta} and {m:b=r sin theta}. Or use a fact about one part to find the angle.</p><p>{m:2cos(frac(2pi, 3))=-1} and {m:2sin(frac(2pi, 3))=sqrt(3)}, so {m:2e^(i frac(2pi, 3))=-1+sqrt(3)i}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the number to {m:r e^(i theta)}: find {m:r=sqrt(a^2+b^2)} and the angle {m:theta} from the quarter.</p><p>{m:z=sqrt(3)-i}: {m:r=2}, {m:theta=-frac(pi, 6)}, so {m:z=2e^(-i frac(pi, 6))}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:r e^(i theta)} to the number: {m:a=r cos theta} and {m:b=r sin theta}. Or use a fact about one part to find the angle.</p><p>{m:2cos(-frac(pi, 6))=sqrt(3)} and {m:2sin(-frac(pi, 6))=-1}, so {m:2e^(-i frac(pi, 6))=sqrt(3)-i}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: the modulus and one part</h3>
-      <p>{m:z=4e^(i theta)}, {m:"Re"~z=2} and {m:"Im"~z>0}. Find {m:z} in the form {m:a+bi}.</p>
+      <p>{m:z=8e^(i theta)}, {m:"Re"~z=4sqrt(2)} and {m:"Im"~z<0}. Find {m:z} in the form {m:a+bi}.</p>
       <ol class="steps">
-        <li>{m:"Re"~z=4cos theta=2}, so {m:cos theta=frac(1, 2)}.</li>
-        <li>{m:theta=+-frac(pi, 3)}, and the imaginary part is positive, so {m:theta=frac(pi, 3)}.</li>
-        <li>{m:z=4e^(i frac(pi, 3))=4(frac(1, 2)+frac(sqrt(3), 2)i)=2+2sqrt(3)i}.</li>
+        <li>{m:"Re"~z=8cos theta=4sqrt(2)}, so {m:cos theta=frac(sqrt(2), 2)}.</li>
+        <li>{m:theta=+-frac(pi, 4)}, and the imaginary part is negative, so {m:theta=-frac(pi, 4)}.</li>
+        <li>{m:z=8e^(-i frac(pi, 4))=8(frac(sqrt(2), 2)-frac(sqrt(2), 2)i)=4sqrt(2)-4sqrt(2)i}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -826,7 +827,7 @@
       <p>Find {m:theta}, with {m:-pi<theta<=pi}, such that {m:e^(i theta)=-frac(sqrt(3), 2)+frac(1, 2)i}.</p>
       <ol class="steps">
         <li>{m:cos theta=-frac(sqrt(3), 2)} and {m:sin theta=frac(1, 2)}.</li>
-        <li>The cosine is negative and the sine is positive: the second quarter. The acute angle has sine {m:frac(1, 2)}, so {m:alpha=frac(pi, 6)}.</li>
+        <li>The cosine is negative and the sine is positive: the second quarter. The acute angle has sine {m:frac(1, 2)}, so {m:phi=frac(pi, 6)}.</li>
         <li>{m:theta=pi-frac(pi, 6)=frac(5pi, 6)}.</li>
       </ol>
     </div>
@@ -867,7 +868,7 @@
       <p class="qtext">{m:theta} is real, with {m:-pi<theta<=pi}, and {m:e^(i theta)=-frac(sqrt(2), 2)-frac(sqrt(2), 2)i}. Find {m:theta}. Type it like <span class="typed">pi/3</span>.</p>
       <ol class="ladder"><li>Both the cosine and the sine are negative: which quarter?</li><li>The acute angle has cosine {m:frac(sqrt(2), 2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="pi/4">That is the acute angle only. Both parts are negative, so the number is in the third quarter, and the angle is {m:alpha-pi}.</li>
+        <li data-if="pi/4">That is the acute angle only. Both parts are negative, so the number is in the third quarter, and the angle is {m:phi-pi}.</li>
         <li data-if="5pi/4">That is the right direction, but the question wants {m:-pi<theta<=pi}. Take off a whole turn: {m:frac(5pi, 4)-2pi=-frac(3pi, 4)}.</li>
         <li data-if="3pi/4">The imaginary part is negative, so the number is below the real axis, and the angle is negative. {m:frac(3pi, 4)} is above the real axis.</li>
       </ul>
@@ -919,14 +920,14 @@
       <div class="solution"><p>{m:-2e^(i frac(pi, 3))=2e^(i pi)e^(i frac(pi, 3))=2e^(i frac(4pi, 3))}, and {m:frac(4pi, 3)-2pi=-frac(2pi, 3)}. So the modulus is 2 and the argument is {m:-frac(2pi, 3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> {m:2e^(i frac(pi, 3))*3e^(i frac(pi, 6))=6e^(i frac(pi^2, 18))}. What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> {m:4e^(i frac(pi, 4))*2e^(i frac(pi, 2))=8e^(i frac(pi^2, 8))}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The arguments should be added, not multiplied. The product is {m:6e^(i frac(pi, 2))}</li>
-        <li data-why="Multiplying the moduli is exactly right for a product: 2 times 3 is 6. The mistake is in the angle.">The moduli should be added, not multiplied</li>
+        <li data-correct>The arguments should be added, not multiplied. The product is {m:8e^(i frac(3pi, 4))}</li>
+        <li data-why="Multiplying the moduli is exactly right for a product: 4 times 2 is 8. The mistake is in the angle.">The moduli should be added, not multiplied</li>
         <li data-why="The exponent of e is the angle multiplied by i. Writing it as a product is the right idea, but the angles must be added, because the exponents of powers are added when you multiply.">The {m:i} should be on the outside</li>
       </ul>
       <ol class="ladder"><li>The rule for powers: {m:e^a*e^b=e^(a+b)}.</li><li>What do you do to the two exponents?</li></ol>
-      <div class="solution"><p>{m:e^(i frac(pi, 3))*e^(i frac(pi, 6))=e^(i(frac(pi, 3)+frac(pi, 6)))=e^(i frac(pi, 2))}. So the product is {m:6e^(i frac(pi, 2))=6i}.</p></div>
+      <div class="solution"><p>{m:e^(i frac(pi, 4))*e^(i frac(pi, 2))=e^(i(frac(pi, 4)+frac(pi, 2)))=e^(i frac(3pi, 4))}. So the product is {m:8e^(i frac(3pi, 4))}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> {m:abs(e^(i theta))=abs(cos theta+i sin theta)=sqrt(cos^2 theta+(i sin theta)^2)=sqrt(cos^2 theta-sin^2 theta)}. What went wrong?</p>
@@ -949,14 +950,14 @@
       <div class="solution"><p>{m:frac(1, z)=frac(1e^(i*0), 2e^(i frac(pi, 4)))=frac(1, 2)e^(i(0-frac(pi, 4)))=frac(1, 2)e^(-i frac(pi, 4))}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Gus says:</b> {m:abs(1+e^(i frac(pi, 2)))=abs(1)+abs(e^(i frac(pi, 2)))=1+1=2}. What went wrong?</p>
+      <p class="qtext"><b>Gus says:</b> {m:abs(e^(i frac(pi, 2))+e^(-i frac(pi, 2)))=abs(e^(i frac(pi, 2)))+abs(e^(-i frac(pi, 2)))=1+1=2}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The modulus of a sum is not the sum of the moduli. {m:1+e^(i frac(pi, 2))=1+i}, with modulus {m:sqrt(2)}</li>
-        <li data-why="The number 1 has modulus 1, and e to the i pi over 2 has modulus 1. Those two values are right. The mistake is adding them.">{m:abs(e^(i frac(pi, 2)))} is not 1</li>
+        <li data-correct>The modulus of a sum is not the sum of the moduli. {m:e^(i frac(pi, 2))+e^(-i frac(pi, 2))=i+(-i)=0}, with modulus 0</li>
+        <li data-why="Both numbers have modulus 1, because both are on the unit circle. Those two values are right. The mistake is adding them.">{m:abs(e^(i frac(pi, 2)))} is not 1</li>
         <li data-why="The exponent form is not the problem: e to the i pi over 2 equals i exactly. The problem is that moduli cannot simply be added.">{m:e^(i frac(pi, 2))} is not equal to {m:i}</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:1+e^(i frac(pi, 2))} as {m:a+bi} first.</li><li>Then find the modulus of that.</li></ol>
-      <div class="solution"><p>{m:1+e^(i frac(pi, 2))=1+i}, and {m:abs(1+i)=sqrt(1+1)=sqrt(2)}, which is less than 2.</p></div>
+      <ol class="ladder"><li>Work out {m:e^(i frac(pi, 2))+e^(-i frac(pi, 2))} as {m:a+bi} first.</li><li>Then find the modulus of that.</li></ol>
+      <div class="solution"><p>{m:e^(i frac(pi, 2))+e^(-i frac(pi, 2))=i+(-i)=0}, and {m:abs(0)=0}, which is less than 2.</p></div>
     </div>
   </div>
 </section>
@@ -983,9 +984,9 @@
     </div>
     <div class="q" data-answers="(4, 5pi/6)" data-mode="modarg">
       <p class="qtext">{m:z=-2sqrt(3)+2i}. Write {m:z} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
-      <ol class="ladder"><li>{m:r=sqrt(12+4)}.</li><li>Second quarter: {m:theta=pi-alpha}, with {m:alpha=arctan(frac(2, 2sqrt(3)))}.</li></ol>
+      <ol class="ladder"><li>{m:r=sqrt(12+4)}.</li><li>Second quarter: {m:theta=pi-phi}, with {m:phi=arctan(frac(2, 2sqrt(3)))}.</li></ol>
       <ul class="wrong">
-        <li data-if="(4, pi/6)">That is the acute angle only. In the second quarter {m:theta=pi-alpha}: {m:pi-frac(pi, 6)=frac(5pi, 6)}.</li>
+        <li data-if="(4, pi/6)">That is the acute angle only. In the second quarter {m:theta=pi-phi}: {m:pi-frac(pi, 6)=frac(5pi, 6)}.</li>
         <li data-if="(4, -pi/6)">That is what a calculator gives for {m:arctan(frac(2, -2sqrt(3)))}. The number is in the second quarter, so the calculator is out by {m:pi}: {m:-frac(pi, 6)+pi=frac(5pi, 6)}.</li>
       </ul>
       <div class="solution"><p>{m:r=sqrt((-2sqrt(3))^2+2^2)=sqrt(12+4)=4}. The acute angle is {m:arctan(frac(1, sqrt(3)))=frac(pi, 6)}, so {m:theta=pi-frac(pi, 6)=frac(5pi, 6)}. So {m:z=4e^(i frac(5pi, 6))}.</p></div>
@@ -1108,112 +1109,112 @@
       <ol class="ladder"><li>Take out the factor {m:e^(i frac(theta, 2))} from {m:1+e^(i theta)}.</li><li>Use {m:e^(i alpha)+e^(-i alpha)=2cos alpha}.</li></ol>
       <div class="solution"><p>{m:1+e^(i theta)=e^(i frac(theta, 2))(e^(-i frac(theta, 2))+e^(i frac(theta, 2)))}, because {m:e^(i frac(theta, 2))*e^(-i frac(theta, 2))=1} and {m:e^(i frac(theta, 2))*e^(i frac(theta, 2))=e^(i theta)}. The bracket is {m:e^(i alpha)+e^(-i alpha)} with {m:alpha=frac(theta, 2)}, which is {m:2cos(frac(theta, 2))}. So {m:z=2cos(frac(theta, 2))e^(i frac(theta, 2))}.</p><ul class="markscheme"><li><b>M1</b> for taking out the factor {m:e^(i frac(theta, 2))}</li><li><b>A1</b> for {m:e^(i frac(theta, 2))(e^(-i frac(theta, 2))+e^(i frac(theta, 2)))}</li><li><b>M1</b> for using {m:e^(i alpha)+e^(-i alpha)=2cos alpha}</li><li><b>A1</b> for {m:2cos(frac(theta, 2))e^(i frac(theta, 2))}</li></ul></div>
     </div>
-    <div class="q" data-answers="1" data-mode="modarg" data-asks="modulus" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find {m:abs(z)} when {m:theta=frac(2pi, 3)}. Type it like <span class="typed">sqrt(7)</span>.</p>
-      <ol class="ladder"><li>The modulus is {m:2cos(frac(theta, 2))}, which is positive in this range.</li><li>{m:frac(theta, 2)=frac(pi, 3)}.</li></ol>
+    <div class="q" data-answers="sqrt(3)" data-mode="modarg" data-asks="modulus" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:abs(z)} when {m:theta=-frac(pi, 3)}. Type it like <span class="typed">sqrt(7)</span>.</p>
+      <ol class="ladder"><li>The modulus is {m:2cos(frac(theta, 2))}, which is positive in this range.</li><li>{m:frac(theta, 2)=-frac(pi, 6)}, and {m:cos(-frac(pi, 6))=cos(frac(pi, 6))}.</li></ol>
       <ul class="wrong">
         <li data-if="2">You left out the cosine. The modulus is {m:2cos(frac(theta, 2))}, not 2.</li>
-        <li data-if="-1">That is {m:2cos theta}, with {m:theta=frac(2pi, 3)}. The cosine is of half the angle, {m:frac(pi, 3)}, and a modulus is never negative.</li>
+        <li data-if="1">That is {m:2cos theta}, with {m:theta=-frac(pi, 3)}. The cosine is of half the angle, {m:-frac(pi, 6)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:abs(z)=2cos(frac(pi, 3))=2*frac(1, 2)=1}.</p>
+        <p>{m:abs(z)=2cos(-frac(pi, 6))=2*frac(sqrt(3), 2)=sqrt(3)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:2cos(frac(pi, 3))}</li>
-          <li><b>A1</b> for 1</li>
+          <li><b>M1</b> for {m:2cos(-frac(pi, 6))}</li>
+          <li><b>A1</b> for {m:sqrt(3)}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="pi/3" data-mode="modarg" data-asks="argument" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Find {m:"arg"~z} when {m:theta=frac(2pi, 3)}, with {m:-pi<theta<=pi}. Type it like <span class="typed">pi/3</span>.</p>
+    <div class="q" data-answers="-pi/6" data-mode="modarg" data-asks="argument" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find {m:"arg"~z} when {m:theta=-frac(pi, 3)}. Give the principal argument. Type it like <span class="typed">pi/3</span>.</p>
       <ol class="ladder"><li>From part (a), the argument is {m:frac(theta, 2)} when the factor {m:2cos(frac(theta, 2))} is positive.</li><li>Check that the factor is positive.</li></ol>
       <ul class="wrong">
-        <li data-if="2pi/3">That is the argument of the second term, {m:e^(i theta)}, only. The sum {m:1+e^(i theta)} points between 1 and {m:e^(i theta)}: halfway, at {m:frac(theta, 2)}.</li>
+        <li data-if="-pi/3">That is the argument of the second term, {m:e^(i theta)}, only. The sum {m:1+e^(i theta)} points between 1 and {m:e^(i theta)}: halfway, at {m:frac(theta, 2)}.</li>
       </ul>
       <div class="solution">
-        <p>The factor {m:2cos(frac(pi, 3))=1} is positive, so it is the modulus and the argument is {m:frac(theta, 2)=frac(pi, 3)}.</p>
+        <p>The factor {m:2cos(-frac(pi, 6))=sqrt(3)} is positive, so it is the modulus and the argument is {m:frac(theta, 2)=-frac(pi, 6)}.</p>
         <ul class="markscheme">
           <li><b>B1</b> for saying the factor {m:2cos(frac(theta, 2))} is positive for this {m:theta}</li>
           <li><b>M1</b> for the argument {m:frac(theta, 2)}</li>
-          <li><b>A1</b> for {m:frac(pi, 3)}</li>
+          <li><b>A1</b> for {m:-frac(pi, 6)}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="1/2+sqrt(3)i/2" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Write {m:z} in the form {m:a+bi} when {m:theta=frac(2pi, 3)}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>Write {m:e^(i frac(2pi, 3))} as {m:a+bi}.</li><li>Then add 1.</li></ol>
+    <div class="q" data-answers="3/2-sqrt(3)i/2" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Write {m:z} in the form {m:a+bi} when {m:theta=-frac(pi, 3)}. Type it like <span class="typed">3-2i</span>.</p>
+      <ol class="ladder"><li>Write {m:e^(-i frac(pi, 3))} as {m:a+bi}.</li><li>Then add 1.</li></ol>
       <ul class="wrong">
-        <li data-if="-1/2+sqrt(3)i/2">That is {m:e^(i frac(2pi, 3))} alone. The number is {m:1+e^(i theta)}, so add 1 to the real part.</li>
+        <li data-if="1/2-sqrt(3)i/2">That is {m:e^(i theta)} alone. The number is {m:1+e^(i theta)}, so add 1 to the real part.</li>
       </ul>
       <div class="solution">
-        <p>{m:e^(i frac(2pi, 3))=-frac(1, 2)+frac(sqrt(3), 2)i}, so {m:z=1-frac(1, 2)+frac(sqrt(3), 2)i=frac(1, 2)+frac(sqrt(3), 2)i}. This agrees with parts (b) and (c): modulus 1 and argument {m:frac(pi, 3)}.</p>
+        <p>{m:e^(-i frac(pi, 3))=frac(1, 2)-frac(sqrt(3), 2)i}, so {m:z=1+frac(1, 2)-frac(sqrt(3), 2)i=frac(3, 2)-frac(sqrt(3), 2)i}. This agrees with parts (b) and (c): modulus {m:sqrt(frac(9, 4)+frac(3, 4))=sqrt(3)} and argument {m:-frac(pi, 6)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for {m:cos(frac(2pi, 3))=-frac(1, 2)}</li>
+          <li><b>M1</b> for {m:cos(-frac(pi, 3))=frac(1, 2)}</li>
           <li><b>M1</b> for adding 1 to the real part</li>
-          <li><b>A1</b> for {m:frac(1, 2)+frac(sqrt(3), 2)i}</li>
+          <li><b>A1</b> for {m:frac(3, 2)-frac(sqrt(3), 2)i}</li>
         </ul>
       </div>
     </div>
     <h3>Question 3 (11 marks)</h3>
-    <div class="q" data-answers="sqrt(3)+i" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] The equation {m:z^2-2sqrt(3)z+4=0} has two complex roots. Find the root with a positive imaginary part, in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
-      <ol class="ladder"><li>Use the quadratic formula, or complete the square. The discriminant is {m:12-16}.</li><li>{m:sqrt(-4)=2i}.</li></ol>
+    <div class="q" data-answers="3+sqrt(3)i" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The equation {m:z^2-6z+12=0} has two complex roots. Find the root with a positive imaginary part, in the form {m:a+bi}. Type it like <span class="typed">2sqrt(5)+3i</span>.</p>
+      <ol class="ladder"><li>Use the quadratic formula, or complete the square. The discriminant is {m:36-48}.</li><li>{m:sqrt(-12)=2sqrt(3)i}.</li></ol>
       <ul class="wrong">
-        <li data-if="sqrt(3)-i">That is the root with a negative imaginary part. The question asks for the one with a positive imaginary part.</li>
-        <li data-if="2sqrt(3)+2i">You did not divide by 2. {m:z=frac(2sqrt(3)+-2i, 2)}: both parts are divided.</li>
+        <li data-if="3-sqrt(3)i">That is the root with a negative imaginary part. The question asks for the one with a positive imaginary part.</li>
+        <li data-if="6+2sqrt(3)i">You did not divide by 2. {m:z=frac(6+-2sqrt(3)i, 2)}: both parts are divided.</li>
       </ul>
       <div class="solution">
-        <p>{m:z=frac(2sqrt(3)+-sqrt(12-16), 2)=frac(2sqrt(3)+-2i, 2)=sqrt(3)+-i}. The root with a positive imaginary part is {m:sqrt(3)+i}.</p>
+        <p>{m:z=frac(6+-sqrt(36-48), 2)=frac(6+-2sqrt(3)i, 2)=3+-sqrt(3)i}. The root with a positive imaginary part is {m:3+sqrt(3)i}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for the quadratic formula, or completing the square, with {m:12-16}</li>
-          <li><b>B1</b> for {m:sqrt(-4)=2i}</li>
-          <li><b>A1</b> for {m:sqrt(3)+i}</li>
+          <li><b>M1</b> for the quadratic formula, or completing the square, with {m:36-48}</li>
+          <li><b>B1</b> for {m:sqrt(-12)=2sqrt(3)i}</li>
+          <li><b>A1</b> for {m:3+sqrt(3)i}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="(2, pi/6)" data-mode="modarg" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Write the root {m:sqrt(3)+i} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
-      <ol class="ladder"><li>{m:r=sqrt(3+1)}.</li><li>First quarter: {m:theta=arctan(frac(1, sqrt(3)))}.</li></ol>
+    <div class="q" data-answers="(2sqrt(3), pi/6)" data-mode="modarg" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Write the root {m:3+sqrt(3)i} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+      <ol class="ladder"><li>{m:r=sqrt(9+3)}, with the root simplified.</li><li>First quarter: {m:theta=arctan(frac(sqrt(3), 3))}.</li></ol>
       <ul class="wrong">
-        <li data-if="(2, pi/3)">You divided the real part by the imaginary part. {m:tan theta=frac(b, a)}: {m:arctan(frac(1, sqrt(3)))=frac(pi, 6)}.</li>
-        <li data-if="(4, pi/6)">That is {m:r^2}. Take the square root: {m:sqrt(4)=2}.</li>
+        <li data-if="(2sqrt(3), pi/3)">You divided the real part by the imaginary part. {m:tan theta=frac(b, a)}: {m:arctan(frac(sqrt(3), 3))=frac(pi, 6)}.</li>
+        <li data-if="(12, pi/6)">That is {m:r^2}. Take the square root: {m:sqrt(12)=2sqrt(3)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:r=sqrt(3+1)=2} and {m:theta=arctan(frac(1, sqrt(3)))=frac(pi, 6)}. So the root is {m:2e^(i frac(pi, 6))}.</p>
+        <p>{m:r=sqrt(9+3)=2sqrt(3)} and {m:theta=arctan(frac(sqrt(3), 3))=frac(pi, 6)}. So the root is {m:2sqrt(3)e^(i frac(pi, 6))}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for the modulus 2</li>
+          <li><b>B1</b> for the modulus {m:2sqrt(3)}</li>
           <li><b>A1</b> for the argument {m:frac(pi, 6)}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="(2, -pi/6)" data-mode="modarg" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] The coefficients are real, so the other root is the conjugate of the first. Write the other root in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
+    <div class="q" data-answers="(2sqrt(3), -pi/6)" data-mode="modarg" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The coefficients are real, so the other root is the conjugate of the first (see <a href="complex-equations.html">Polynomial equations with complex roots</a>). Write the other root in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
       <ol class="ladder"><li>The conjugate is the mirror image in the real axis.</li><li>The modulus stays the same. What happens to the argument?</li></ol>
       <ul class="wrong">
-        <li data-if="(2, pi/6)">That is the same root again. The conjugate is the reflection in the real axis, so the sign of the argument changes.</li>
-        <li data-if="(2, 5pi/6)">That is the mirror image in the imaginary axis, which is {m:-z^("*")}. The conjugate is the mirror image in the real axis.</li>
+        <li data-if="(2sqrt(3), pi/6)">That is the same root again. The conjugate is the reflection in the real axis, so the sign of the argument changes.</li>
+        <li data-if="(2sqrt(3), 5pi/6)">That is the mirror image in the imaginary axis, which is {m:-z^("*")}. The conjugate is the mirror image in the real axis.</li>
       </ul>
       <div class="solution">
-        <p>The other root is {m:sqrt(3)-i}, the conjugate of {m:sqrt(3)+i}. Its modulus is {m:sqrt(3+1)=2} and its argument is {m:-frac(pi, 6)}, so it is {m:2e^(-i frac(pi, 6))}.</p>
+        <p>The other root is {m:3-sqrt(3)i}, the conjugate of {m:3+sqrt(3)i}. Its modulus is {m:sqrt(9+3)=2sqrt(3)} and its argument is {m:-frac(pi, 6)}, so it is {m:2sqrt(3)e^(-i frac(pi, 6))}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for the other root {m:sqrt(3)-i}, or for saying the roots are conjugates</li>
+          <li><b>B1</b> for the other root {m:3-sqrt(3)i}, or for saying the roots are conjugates</li>
           <li><b>M1</b> for the same modulus and the argument with its sign changed</li>
-          <li><b>A1</b> for {m:2e^(-i frac(pi, 6))}</li>
+          <li><b>A1</b> for {m:2sqrt(3)e^(-i frac(pi, 6))}</li>
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="4" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Use the exponential forms to find the product of the two roots. Check that it equals the constant term of the equation. Type only the number.</p>
+    <div class="q" data-answers="12" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Use the exponential forms to find the product of the two roots. Type only the number.</p>
       <ol class="ladder"><li>Multiply the moduli, and add the arguments.</li><li>{m:e^(0)=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You forgot to multiply the moduli. {m:2e^(i frac(pi, 6))*2e^(-i frac(pi, 6))=2*2 e^(0)=4*1}.</li>
-        <li data-if="0">The arguments add to 0, but {m:e^(0)=1}, not 0. The product is {m:4*1}.</li>
+        <li data-if="1">You forgot to multiply the moduli. {m:2sqrt(3)e^(i frac(pi, 6))*2sqrt(3)e^(-i frac(pi, 6))=2sqrt(3)*2sqrt(3) e^(0)=12*1}.</li>
+        <li data-if="0">The arguments add to 0, but {m:e^(0)=1}, not 0. The product is {m:12*1}.</li>
       </ul>
       <div class="solution">
-        <p>{m:2e^(i frac(pi, 6))*2e^(-i frac(pi, 6))=4e^(i(frac(pi, 6)-frac(pi, 6)))=4e^(0)=4}. The constant term of {m:z^2-2sqrt(3)z+4=0} is 4, which is the product of the roots.</p>
+        <p>{m:2sqrt(3)e^(i frac(pi, 6))*2sqrt(3)e^(-i frac(pi, 6))=12e^(i(frac(pi, 6)-frac(pi, 6)))=12e^(0)=12}. Check: the constant term of {m:z^2-6z+12=0} is 12, which is the product of the roots.</p>
         <ul class="markscheme">
           <li><b>M1</b> for multiplying the moduli</li>
           <li><b>M1</b> for adding the arguments to get 0, and {m:e^(0)=1}</li>
-          <li><b>A1</b> for 4, with the comparison with the constant term</li>
+          <li><b>A1</b> for 12</li>
         </ul>
       </div>
     </div>
@@ -1223,19 +1224,19 @@
       <ol class="ladder"><li>{m:e^(i alpha)*e^(-i beta)=e^(i(alpha-beta))}.</li><li>Write {m:e^(-i beta)=cos beta-i sin beta}, then multiply out and compare the imaginary parts.</li></ol>
       <div class="solution"><p>{m:cos(alpha-beta)+i sin(alpha-beta)=e^(i(alpha-beta))=e^(i alpha)e^(-i beta)=(cos alpha+i sin alpha)(cos beta-i sin beta)}. Multiplying out, with {m:i^2=-1}: {m:(cos alpha cos beta+sin alpha sin beta)+i(sin alpha cos beta-cos alpha sin beta)}. All the sines and cosines are real, so comparing the imaginary parts gives {m:sin(alpha-beta)=sin alpha cos beta-cos alpha sin beta}.</p><ul class="markscheme"><li><b>M1</b> for {m:e^(i(alpha-beta))=e^(i alpha)e^(-i beta)}</li><li><b>B1</b> for {m:e^(-i beta)=cos beta-i sin beta}</li><li><b>M1</b> for multiplying out the brackets, with {m:i^2=-1}</li><li><b>A1</b> for comparing the imaginary parts, with a conclusion</li></ul></div>
     </div>
-    <div class="q" data-answers="sqrt(2)/2" data-mode="complex" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Work out {m:frac(e^(i frac(pi, 4))-e^(-i frac(pi, 4)), 2i)}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
-      <ol class="ladder"><li>Write {m:e^(i frac(pi, 4))} and {m:e^(-i frac(pi, 4))} as {m:a+bi}, or use the formula for {m:sin theta}.</li><li>Divide by {m:2i}, not by 2.</li></ol>
+    <div class="q" data-answers="1/2" data-mode="complex" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Work out {m:frac(e^(i frac(5pi, 6))-e^(-i frac(5pi, 6)), 2i)}. Type it like <span class="typed">1/2+sqrt(3)i/2</span>.</p>
+      <ol class="ladder"><li>Write {m:e^(i frac(5pi, 6))} and {m:e^(-i frac(5pi, 6))} as {m:a+bi}, or use the formula for {m:sin theta}.</li><li>Divide by {m:2i}, not by 2.</li></ol>
       <ul class="wrong">
-        <li data-if="sqrt(2)">You divided by {m:i} and not by {m:2i}. The numerator is {m:sqrt(2)i}, and {m:frac(sqrt(2)i, 2i)=frac(sqrt(2), 2)}.</li>
-        <li data-if="sqrt(2)i/2">You divided by 2 and not by {m:2i}. The numerator is {m:sqrt(2)i}, and {m:frac(sqrt(2)i, 2i)=frac(sqrt(2), 2)}, which is real.</li>
+        <li data-if="1">You divided by {m:i} and not by {m:2i}. The numerator is {m:i}, and {m:frac(i, 2i)=frac(1, 2)}.</li>
+        <li data-if="i/2">You divided by 2 and not by {m:2i}. The numerator is {m:i}, and {m:frac(i, 2i)=frac(1, 2)}, which is real.</li>
       </ul>
       <div class="solution">
-        <p>{m:e^(i frac(pi, 4))=frac(sqrt(2), 2)+frac(sqrt(2), 2)i} and {m:e^(-i frac(pi, 4))=frac(sqrt(2), 2)-frac(sqrt(2), 2)i}. The difference is {m:sqrt(2)i}. So the value is {m:frac(sqrt(2)i, 2i)=frac(sqrt(2), 2)}, which is {m:sin(frac(pi, 4))}.</p>
+        <p>{m:e^(i frac(5pi, 6))=-frac(sqrt(3), 2)+frac(1, 2)i} and {m:e^(-i frac(5pi, 6))=-frac(sqrt(3), 2)-frac(1, 2)i}. The difference is {m:i}. So the value is {m:frac(i, 2i)=frac(1, 2)}, which is {m:sin(frac(5pi, 6))}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for {m:e^(i frac(pi, 4))=frac(sqrt(2), 2)+frac(sqrt(2), 2)i} and {m:e^(-i frac(pi, 4))=frac(sqrt(2), 2)-frac(sqrt(2), 2)i}</li>
-          <li><b>M1</b> for the difference {m:sqrt(2)i}</li>
-          <li><b>A1</b> for {m:frac(sqrt(2), 2)}</li>
+          <li><b>B1</b> for {m:e^(i frac(5pi, 6))=-frac(sqrt(3), 2)+frac(1, 2)i} and {m:e^(-i frac(5pi, 6))=-frac(sqrt(3), 2)-frac(1, 2)i}</li>
+          <li><b>M1</b> for the difference {m:i}</li>
+          <li><b>A1</b> for {m:frac(1, 2)}</li>
         </ul>
       </div>
     </div>
@@ -1278,8 +1279,8 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why {m:cos theta+i sin theta} is written as {m:e^(i theta)}.</b> Multiply {m:(cos alpha+i sin alpha)(cos beta+i sin beta)}. The real part is {m:cos alpha cos beta-sin alpha sin beta=cos(alpha+beta)}, and the imaginary part is {m:sin alpha cos beta+cos alpha sin beta=sin(alpha+beta)}. So the function {m:f(theta)=cos theta+i sin theta} has {m:f(alpha)f(beta)=f(alpha+beta)}, which is the rule that powers have: {m:e^a*e^b=e^(a+b)}. Writing {m:f(theta)=e^(i theta)} keeps the laws of indices working.</li>
-      <li><b>The same from calculus.</b> Differentiate {m:f(theta)=cos theta+i sin theta} with respect to {m:theta}: {m:f'(theta)=-sin theta+i cos theta=i(cos theta+i sin theta)=i f(theta)}, and {m:f(0)=1}. That is what {m:e^(i theta)} does if you treat {m:i} like any other constant: the derivative of {m:e^(k theta)} is {m:k e^(k theta)}, and here {m:k=i}. Later, with Maclaurin series, you will see a third way: putting {m:x=i theta} into the series for {m:e^x} gives the series for {m:cos theta} plus {m:i} times the series for {m:sin theta}.</li>
-      <li><b>Why the angle is in radians.</b> The derivative of {m:sin theta} is {m:cos theta} only when {m:theta} is in radians, so the argument above works only in radians. That is why {m:e^(i theta)} always takes {m:theta} in radians.</li>
+      <li><b>If you have done A-level <a href="../a-level/differentiation-standard.html">Differentiating standard functions</a>: the same from calculus.</b> Differentiate {m:f(theta)=cos theta+i sin theta} with respect to {m:theta}: {m:f'(theta)=-sin theta+i cos theta=i(cos theta+i sin theta)=i f(theta)}, and {m:f(0)=1}. That is what {m:e^(i theta)} does if you treat {m:i} like any other constant: the derivative of {m:e^(k theta)} is {m:k e^(k theta)}, and here {m:k=i}. The topic <a href="maclaurin.html">Maclaurin series</a> gives a third way: putting {m:x=i theta} into the series for {m:e^x} gives the series for {m:cos theta} plus {m:i} times the series for {m:sin theta}.</li>
+      <li><b>Why the angle is in radians.</b> The angle {m:theta} is the same angle as in modulus-argument form, where the range {m:-pi<theta<=pi} and the turns of {m:2pi} are in radians. If you have done the calculus above, there is a second reason: the derivative of {m:sin theta} is {m:cos theta} only when {m:theta} is in radians.</li>
       <li><b>Modulus 1.</b> {m:abs(cos theta+i sin theta)^2=cos^2 theta+sin^2 theta=1}, so {m:e^(i theta)} is on the unit circle, and {m:r e^(i theta)} has modulus {m:r}.</li>
       <li><b>Multiplying and dividing.</b> They follow from the index laws, and they are the same facts as the compound angle formulae, as the proofs above show. Dividing is multiplying by {m:e^(-i theta_2)} over {m:r_2}, because {m:frac(1, r_2e^(i theta_2))=frac(1, r_2)e^(-i theta_2)}.</li>
       <li><b>The conjugate and the reciprocal.</b> The conjugate of {m:cos theta+i sin theta} is {m:cos theta-i sin theta=cos(-theta)+i sin(-theta)=e^(-i theta)}, because cosine is even and sine is odd. On the unit circle {m:z*z^("*")=1}, so {m:frac(1, z)=z^("*")=e^(-i theta)}.</li>
